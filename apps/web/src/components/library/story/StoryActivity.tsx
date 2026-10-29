@@ -25,6 +25,9 @@ import type {
 import styles from './story.module.css'
 import {
   ACTIVITY_LABELS,
+  nextSubmitHandoff,
+  shouldFocusSubmitResult,
+  type SubmitHandoff,
   acceptsActivityResponse,
   activityNoticeText,
   feedbackHeadline,
@@ -76,6 +79,9 @@ export function StoryActivity({
   live.current = { viewerId, slot, auth, calls }
   const headRef = useRef<HTMLParagraphElement>(null)
   const focusedFor = useRef<StoryActivityFeedback | null>(null)
+  // T-0271 제출 → 결과 초점 인계(nextSubmitHandoff) — 제출 단추에서 기다린 경우에만, 떠나면 취소
+  const submitHandoff = useRef<SubmitHandoff>('idle')
+  const submitBtnRef = useRef<HTMLButtonElement>(null)
   // 「다시 골라 보기」로 누른 단추가 사라진다 — 선택지가 다시 그려진 직후 첫 radio 로 초점을 한 번 옮긴다
   const optionsRef = useRef<HTMLFieldSetElement>(null)
   const refocusOptions = useRef(false)
@@ -120,7 +126,7 @@ export function StoryActivity({
     // eslint-disable-next-line react-hooks/exhaustive-deps -- 결속 키가 바뀔 때만 다시 조회한다
   }, [viewerId, slot.releaseKey, slot.activityId, authToken])
 
-  const submit = () => {
+  const submit = (onButton = false) => {
     if (state.phase !== 'ready' || state.submitting || state.feedback || !state.selected) return
     const choice = state.selected
     const key = newKey()
@@ -128,19 +134,24 @@ export function StoryActivity({
       dispatch({ type: 'reset' })
       return
     }
+    submitHandoff.current = nextSubmitHandoff(submitHandoff.current, { type: 'submit', onButton }).state
     dispatch({ type: 'submit' })
     void calls
       .submit({ releaseKey: key.releaseKey, activityId: key.activityId, choice, expectedViewerId: key.viewerId })
       .catch((): StoryLearnerResult<StoryActivityFeedback> => ({ ok: false, code: 'temporary', message: '', retryable: true }))
       .then((result) => {
         if (result.ok ? !acceptsActivityResponse(key, now(), result.data) : key.generation !== genRef.current || !live.current.auth.isCurrent(key.authToken)) return
+        if (!result.ok) submitHandoff.current = nextSubmitHandoff(submitHandoff.current, { type: 'fail' }).state
         dispatch({ type: 'submitted', result })
       })
   }
 
   const select = (optionId: string) => {
     // 제출 대기 중에 다른 것을 고르면 세대를 올려 늦은 결과를 버린다
-    if (state.phase === 'ready' && state.submitting) genRef.current += 1
+    if (state.phase === 'ready' && state.submitting) {
+      genRef.current += 1
+      submitHandoff.current = nextSubmitHandoff(submitHandoff.current, { type: 'changed' }).state
+    }
     dispatch({ type: 'select', optionId })
   }
 
@@ -148,8 +159,40 @@ export function StoryActivity({
   useEffect(() => {
     if (!feedback || focusedFor.current === feedback) return
     focusedFor.current = feedback
-    headRef.current?.focus({ preventScroll: false })
+    const r = nextSubmitHandoff(submitHandoff.current, { type: 'success' })
+    submitHandoff.current = r.state
+    if (r.focus && shouldFocusSubmitResult(document.activeElement, document.body, submitBtnRef.current)) headRef.current?.focus({ preventScroll: false })
   }, [feedback])
+  // 제출을 기다리는 동안 학습자가 떠나면(누름 · 다른 요소로 초점 · 창/탭 이탈) 인계를 취소한다
+  const submitPending = state.phase === 'ready' && state.submitting
+  useEffect(() => {
+    if (!submitPending) return
+    const leave = (e: Event) => {
+      if (e.type === 'focusout' && !(e as FocusEvent).relatedTarget) return
+      submitHandoff.current = nextSubmitHandoff(submitHandoff.current, { type: 'leave' }).state
+    }
+    const enter = (e: Event) => {
+      submitHandoff.current = nextSubmitHandoff(submitHandoff.current, { type: 'focusin', toAllowed: e.target === submitBtnRef.current || e.target === headRef.current }).state
+    }
+    const away = () => {
+      submitHandoff.current = nextSubmitHandoff(submitHandoff.current, { type: 'windowAway' }).state
+    }
+    const visibility = () => {
+      if (document.visibilityState === 'hidden') away()
+    }
+    document.addEventListener('pointerdown', leave, true)
+    document.addEventListener('focusout', leave, true)
+    document.addEventListener('focusin', enter, true)
+    window.addEventListener('blur', away)
+    document.addEventListener('visibilitychange', visibility)
+    return () => {
+      document.removeEventListener('pointerdown', leave, true)
+      document.removeEventListener('focusout', leave, true)
+      document.removeEventListener('focusin', enter, true)
+      window.removeEventListener('blur', away)
+      document.removeEventListener('visibilitychange', visibility)
+    }
+  }, [submitPending])
   useEffect(() => {
     if (!refocusOptions.current || feedback) return
     const first = optionsRef.current?.querySelector<HTMLInputElement>('input[type="radio"]')
@@ -233,7 +276,8 @@ export function StoryActivity({
             className={styles.cta}
             aria-disabled={!selected || submitting ? 'true' : undefined}
             aria-busy={submitting ? 'true' : undefined}
-            onClick={submit}
+            ref={submitBtnRef}
+            onClick={(event) => submit(document.activeElement === event.currentTarget)}
             data-story-activity-submit
           >
             {ACTIVITY_LABELS.submit}
