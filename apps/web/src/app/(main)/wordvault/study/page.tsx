@@ -18,7 +18,7 @@ import { createClient } from '@/lib/supabase/server'
 import { vocabRowToWord, type BrowseWord } from '@/lib/wordvault/browse-queries'
 import { loadArticleSetMembership } from '@/lib/wordvault/set-membership-query'
 import type { SetMembership } from '@/lib/wordvault/source-filter'
-import { conditionParts, parseStudyFilter, scopeSourceStudyWords, sourceStudyReturnHref, studyReopenHref } from '@/lib/wordvault/source-study'
+import { applyConditionsThenCap, conditionParts, parseStudyFilter, scopeSourceStudyWords, sourceStudyReturnHref, studyReopenHref } from '@/lib/wordvault/source-study'
 import { stateFilterLabel, toStateFilterValue } from '@/lib/wordvault/state-filter'
 import { fetchAllStudyVocabulariesOrdered, fetchStudyVocabularies, scopeStateStudyRows, STUDY_SESSION_CAP } from '@/lib/wordvault/study-queries'
 
@@ -85,6 +85,28 @@ export default async function WordVaultStudyPage({ searchParams }: PageProps) {
         words = scoped.words
         total = scoped.total
       }
+    } catch {
+      error = 'load'
+    }
+    return (
+      <WordVaultViewerGate viewerId={user.id} reopenHref={reopenHref}>
+        <WordVaultStudyClient words={words} viewerId={user.id} backHref={backHref} source={{ total, conditions, error }} />
+      </WordVaultViewerGate>
+    )
+  }
+
+  // 일반 목록에서 검색 · 난이도와 함께 온 세션(T-0272) — 본인 전체 단어(due 우선) → 검색 → 난이도 → 상한 50, 끝 · 빈 상태 · 실패에서 그 목록으로.
+  //   검색은 목록과 같은 부분 일치 규칙이다(정확히 그 낱말만이 아니다). 조건 없는 /wordvault/study 는 아래 기존 경로 그대로.
+  if (parsed.kind === 'all-scoped') {
+    const backHref = sourceStudyReturnHref(safeFrom, '')
+    const conditions = ['전체 목록', ...conditionParts(parsed)].join(' · ')
+    let words: BrowseWord[] = []
+    let total = 0
+    let error: 'load' | undefined
+    try {
+      const scoped = applyConditionsThenCap((await fetchAllStudyVocabulariesOrdered(supabase, user.id)).map((r, i) => vocabRowToWord(r, i)), parsed, STUDY_SESSION_CAP)
+      words = scoped.words
+      total = scoped.total
     } catch {
       error = 'load'
     }

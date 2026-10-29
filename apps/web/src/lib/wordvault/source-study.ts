@@ -19,6 +19,8 @@ export type StudyFilter =
   /** 기억 상태 목록에 검색 · 난이도가 함께 걸린 경우 — 상태 → 검색 → 난이도 → 상한 순(2026-10-28) */
   | { kind: 'state-scoped'; key: StateFilterKey; query: string; level: LevelParam | null }
   | { kind: 'source'; filter: string; query: string; level: LevelParam | null }
+  /** 일반(전체) 목록에 검색 · 난이도가 걸린 경우 — 본인 전체 단어 → 검색 → 난이도 → 상한(T-0272). 조건 없는 진입은 기존 none 그대로 */
+  | { kind: 'all-scoped'; query: string; level: LevelParam | null }
   | { kind: 'invalid' }
 
 /**
@@ -29,9 +31,14 @@ export type StudyFilter =
  */
 export function parseStudyFilter(raw: unknown, rawQuery?: unknown, rawLevel?: unknown): StudyFilter {
   if (Array.isArray(raw)) return { kind: 'invalid' }
-  if (raw === undefined || raw === null) return { kind: 'none' }
-  if (typeof raw !== 'string') return { kind: 'invalid' }
-  if (!raw.trim() || raw.trim() === 'all') return { kind: 'none' }
+  if (raw !== undefined && raw !== null && typeof raw !== 'string') return { kind: 'invalid' }
+  if (raw === undefined || raw === null || !raw.trim() || raw.trim() === 'all') {
+    // 일반 목록에서 검색 · 난이도와 함께 온 진입만 그 조건 범위로 — 조건 없는 주소의 의미는 그대로(none)
+    if ((rawQuery === undefined || rawQuery === null) && (rawLevel === undefined || rawLevel === null)) return { kind: 'none' }
+    const cond = parseConditions(rawQuery, rawLevel)
+    if (!cond) return { kind: 'invalid' } // 반복 · 모르는 q/level — 전체로 넓히지 않는다
+    return cond.query || cond.level ? { kind: 'all-scoped', ...cond } : { kind: 'none' }
+  }
   const v = normalizeSourceFilter(raw)
   const isText = v.startsWith('text:')
   const isSet = v.startsWith('set:')
@@ -142,6 +149,10 @@ export function studyReopenHref(parsed: StudyFilter, rawFilter: unknown, rawLeve
   if (parsed.kind === 'invalid') reopen.set('filter', 'invalid')
   else if (parsed.kind === 'source') {
     reopen.set('filter', parsed.filter)
+    if (parsed.query) reopen.set('q', parsed.query)
+    if (typeof rawLevel === 'string' && parsed.level) reopen.set('level', rawLevel.trim())
+  } else if (parsed.kind === 'all-scoped') {
+    reopen.set('filter', 'all')
     if (parsed.query) reopen.set('q', parsed.query)
     if (typeof rawLevel === 'string' && parsed.level) reopen.set('level', rawLevel.trim())
   } else if (parsed.kind === 'state-scoped') {
