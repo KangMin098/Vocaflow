@@ -169,6 +169,8 @@ export function StoryActivity({
     if (!submitPending) return
     const leave = (e: Event) => {
       if (e.type === 'focusout' && !(e as FocusEvent).relatedTarget) return
+      // 기다리는 제출 단추를 다시 눌러도 학습자는 그 자리에 있다 — 취소하지 않는다
+      if (e.type === 'pointerdown' && e.target instanceof Node && submitBtnRef.current?.contains(e.target)) return
       submitHandoff.current = nextSubmitHandoff(submitHandoff.current, { type: 'leave' }).state
     }
     const enter = (e: Event) => {

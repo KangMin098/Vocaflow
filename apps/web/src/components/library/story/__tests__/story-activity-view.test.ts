@@ -296,6 +296,8 @@ describe('T-0271 — 제출 → 결과 초점 인계(nextSubmitHandoff)', () => 
     expect(src).toMatch(/if \(r\.focus && shouldFocusSubmitResult\(document\.activeElement, document\.body, submitBtnRef\.current\)\) headRef\.current\?\.focus/)
     expect(src).toMatch(/if \(!result\.ok\) submitHandoff\.current = nextSubmitHandoff\(submitHandoff\.current, \{ type: 'fail' \}\)\.state/)
     expect(src).toContain("{ type: 'changed' }")
+    // 대기 중 제출 단추 재클릭(pointerdown)은 취소하지 않는다
+    expect(src).toContain("e.type === 'pointerdown' && e.target instanceof Node && submitBtnRef.current?.contains(e.target)")
     for (const t of ["'pointerdown', leave, true", "'focusout', leave, true", "'focusin', enter, true", "'blur', away", "'visibilitychange', visibility"]) expect(src).toContain(t)
   })
 })
