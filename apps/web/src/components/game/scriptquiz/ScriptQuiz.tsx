@@ -10,9 +10,10 @@
 import { AlertTriangle, ArrowLeft, ArrowRight, BookOpen, Check, Clock, Play, RefreshCw, Sparkles, X } from 'lucide-react'
 import Link from 'next/link'
 import { useSearchParams } from 'next/navigation'
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 
 import { MOCK_PASSAGE, MOCK_SESSION } from './mock-data'
+import { scriptQuizSessionScope } from './session-scope'
 import type { AnswerState, QuizAnswer, QuizQuestion, QuizScreen, QuizSession } from './types'
 
 import { NextActionCard } from '@/components/recommend/NextActionCard'
@@ -82,7 +83,14 @@ export interface ScriptQuizProps {
   returnTo?: QuizReturnTarget
 }
 
-export function ScriptQuiz({ showKorean = false, textId, session: sessionProp, passageText, returnTo }: ScriptQuizProps = {}) {
+export function ScriptQuiz(props: ScriptQuizProps = {}) {
+  const session = props.session ?? MOCK_SESSION
+  const passage = props.session ? props.passageText : MOCK_PASSAGE
+  // Reset before any question-index-dependent render; equal values retain progress.
+  return <ScriptQuizSession key={scriptQuizSessionScope(session, props.textId, passage)} {...props} />
+}
+
+function ScriptQuizSession({ showKorean = false, textId, session: sessionProp, passageText, returnTo }: ScriptQuizProps) {
   const session = sessionProp ?? MOCK_SESSION
   const passage = sessionProp ? passageText : MOCK_PASSAGE
 
@@ -103,6 +111,23 @@ export function ScriptQuiz({ showKorean = false, textId, session: sessionProp, p
   const [gradeError, setGradeError] = useState<string | null>(null)
   /** 채점 뒤 근거 문장 짚기 — 문항마다 새로. 기록·점수에 넣지 않는다. */
   const [evidencePick, setEvidencePick] = useState<EvidencePick>(null)
+  const mounted = useRef(true)
+  const feedbackTimer = useRef<number | null>(null)
+
+  function clearFeedbackTimer() {
+    if (feedbackTimer.current !== null) {
+      window.clearTimeout(feedbackTimer.current)
+      feedbackTimer.current = null
+    }
+  }
+
+  useEffect(() => {
+    mounted.current = true
+    return () => {
+      mounted.current = false
+      clearFeedbackTimer()
+    }
+  }, [])
 
   const currentQ = session.questions[currentIdx]
   const totalQ = session.questions.length
@@ -126,7 +151,7 @@ export function ScriptQuiz({ showKorean = false, textId, session: sessionProp, p
       void handleAnswer(-1) // 시간 초과
       return
     }
-    const t = setTimeout(() => setSecondsLeft((s) => s - 1), 1000)
+    const t = setTimeout(() => { if (mounted.current) setSecondsLeft((s) => s - 1) }, 1000)
     return () => clearTimeout(t)
     // handleAnswer 는 currentIdx · currentQ 캡처 — 의도된 stale closure
     // (currentIdx 변경 시 secondsLeft가 리셋되어 useEffect 재실행)
@@ -190,6 +215,8 @@ export function ScriptQuiz({ showKorean = false, textId, session: sessionProp, p
 
   // ── 시작 ──
   function startQuiz() {
+    if (!mounted.current || totalQ === 0) return
+    clearFeedbackTimer()
     setScreen('question')
     setCurrentIdx(0)
     setSelectedIdx(null)
@@ -209,7 +236,7 @@ export function ScriptQuiz({ showKorean = false, textId, session: sessionProp, p
   //   그건 곧 **시작하기를 누르기 전에 페이지 소스에 정답표가 다 있었다**는 뜻이다.
   //   지금은 답을 서버로 보내고 정답·근거를 **그때 하나만** 받는다(DCP 와 같은 모양).
   async function handleAnswer(idx: number) {
-    if (answerState !== 'idle') return
+    if (!mounted.current || !currentQ || answerState !== 'idle') return
     const timeMs = Date.now() - questionStartedAt
     const q = currentQ
 
@@ -221,12 +248,14 @@ export function ScriptQuiz({ showKorean = false, textId, session: sessionProp, p
     try {
       res = await gradeScriptQuizAnswer(session.source, q.id, idx)
     } catch (e) {
+      if (!mounted.current) return
       // 채점 실패를 오답으로 번역하지 않는다 — 다시 고를 수 있는 상태로 되돌린다.
       setGradeError(e instanceof Error ? e.message : '연결이 끊겼어요.')
       setSelectedIdx(null)
       setAnswerState('idle')
       return
     }
+    if (!mounted.current) return
     if (!res.ok) {
       setGradeError(res.error)
       setSelectedIdx(null)
@@ -250,12 +279,17 @@ export function ScriptQuiz({ showKorean = false, textId, session: sessionProp, p
       },
     ])
     // 오버레이만 800ms 뒤 사라진다. **화면은 그대로 남는다** — 넘기는 것은 학습자다.
-    window.setTimeout(() => setFeedback(null), FEEDBACK_DURATION)
+    clearFeedbackTimer()
+    feedbackTimer.current = window.setTimeout(() => {
+      feedbackTimer.current = null
+      if (mounted.current) setFeedback(null)
+    }, FEEDBACK_DURATION)
   }
 
   // ── 다음 문항 / 마무리 — 학습자가 누른다 ──
   function goNext() {
-    if (answerState !== 'answered') return
+    if (!mounted.current || answerState !== 'answered') return
+    clearFeedbackTimer()
     if (currentIdx + 1 >= totalQ) {
       finishSession(answers)
       setScreen('result')
@@ -273,6 +307,7 @@ export function ScriptQuiz({ showKorean = false, textId, session: sessionProp, p
   }
 
   function finishSession(finalAnswers: QuizAnswer[]) {
+    if (!mounted.current) return
     // §17 [4] L4d 통합 검증 — 텍스트 단위 결과 (Plan B)
     // textId 미지정 시 session.textTitle 을 stable key 로 사용 (Phase 2: real textId 교체)
     const correctCount = finalAnswers.filter((a) => a.isCorrect).length
@@ -428,6 +463,11 @@ function StartScreen({
         <h2 className="mt-4 font-english text-[24px] font-[700] text-[var(--t1)] md:text-[28px]">
           {session.textTitle}
         </h2>
+        {session.questions.length === 0 && (
+          <p role="status" className="mt-4 break-keep font-body text-[14px] text-[var(--t2)]">
+            아직 풀 수 있는 문항이 없어요
+          </p>
+        )}
         {session.textChapter && (
           <p className="mt-1 font-display text-[14px] font-[600] text-[var(--t2)]">
             {session.textChapter}
@@ -470,7 +510,8 @@ function StartScreen({
       {/* Start 버튼 */}
       <button
         onClick={onStart}
-        className="mt-8 inline-flex items-center gap-2 rounded-[var(--r-full)] bg-[var(--p)] px-10 py-4 font-display text-[16px] font-[700] text-[var(--on-p)] shadow-[0_4px_0_var(--p-dark),var(--sh-md)] transition-all duration-[var(--dur-normal)] hover:bg-[var(--p-hover)] active:translate-y-1 active:shadow-[0_2px_0_var(--p-dark)]"
+        disabled={session.questions.length === 0}
+        className="mt-8 inline-flex items-center gap-2 rounded-[var(--r-full)] bg-[var(--p)] px-10 py-4 font-display text-[16px] font-[700] text-[var(--on-p)] shadow-[0_4px_0_var(--p-dark),var(--sh-md)] transition-all duration-[var(--dur-normal)] hover:bg-[var(--p-hover)] active:translate-y-1 active:shadow-[0_2px_0_var(--p-dark)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--p)] disabled:cursor-not-allowed disabled:opacity-50"
       >
         <Play size={16} strokeWidth={2.5} aria-hidden />
         시작하기
