@@ -6,7 +6,7 @@
 // 상태: 준비 중(창작 공급 SQL 미적용) · 계획 확정 전 · 받은 자료 0 · 받을 수 있는 자료 없음(승인 대기) · 오류 — 각각 다른 문구.
 'use client'
 
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import { PackageOpen } from 'lucide-react'
 
@@ -74,7 +74,14 @@ export function supplyOutcome(raw: unknown): SupplyOutcome {
 }
 
 /** kind=support — 이 Workspace 의 보조 TASK 자료(T-0056). 시험 id · 제목이 중심 카드와 겹치지 않게 접미사 · TASK 이름을 붙인다 */
-export function AuthoredSupplyCard({ task, template, planSaved, past, ctx, kind = 'core', taskName, viewer = null }: { task: string; template: string; planSaved: boolean; past: boolean; ctx?: MapReturnCtx; kind?: 'core' | 'support' | 'instructional'; taskName?: string; viewer?: string | null }) {
+type AuthoredSupplyCardProps = { task: string; template: string; planSaved: boolean; past: boolean; ctx?: MapReturnCtx; kind?: 'core' | 'support' | 'instructional'; taskName?: string; viewer?: string | null }
+
+export function AuthoredSupplyCard(props: AuthoredSupplyCardProps) {
+  // A new TASK starts a fresh list before any prior rows or pending responses render.
+  return <TaskSupplyCard key={props.task} {...props} />
+}
+
+function TaskSupplyCard({ task, template, planSaved, past, ctx, kind = 'core', taskName, viewer = null }: AuthoredSupplyCardProps) {
   // T-0083 — instructional = 학습 전용 보조 진입(원리 설명 · 안내 연습만 · 서버가 교수 2역할만 수요로 만든다)
   const tid = (x: string) => (kind === 'support' ? x.replace('ws-authored', 'ws-authored-support') : kind === 'instructional' ? x.replace('ws-authored', 'ws-authored-learn') : x)
   const hid = kind === 'core' ? 'ws-authored' : `ws-authored-${kind === 'instructional' ? 'learn-' : ''}` + task.replace(/[^a-z0-9]/gi, '-')
@@ -82,14 +89,27 @@ export function AuthoredSupplyCard({ task, template, planSaved, past, ctx, kind 
   const [busy, setBusy] = useState(false)
   const [msg, setMsg] = useState<string | null>(null)
   const [outcome, setOutcome] = useState<SupplyOutcome | null>(null)
+  const mounted = useRef(true)
+  const loading = useRef(false)
+  useEffect(() => {
+    mounted.current = true
+    return () => { mounted.current = false }
+  }, [])
 
   const load = useCallback(async () => {
+    if (!mounted.current || loading.current) return
+    loading.current = true
+    setListed({ status: 'loading' })
     try {
-      const r = await fetch(`/api/csat/authored?task=${encodeURIComponent(task)}`, { cache: 'no-store' })
+      const r = await Promise.resolve().then(() => fetch(`/api/csat/authored?task=${encodeURIComponent(task)}`, { cache: 'no-store' }))
       const j = await r.json().catch(() => null)
+      if (!mounted.current) return
       if (!r.ok || !j) { setListed({ status: 'error' }); return }
-      setListed(j.status === 'not_installed' ? { status: 'not_installed' } : { status: 'installed', rows: j.rows as Row[] })
-    } catch { setListed({ status: 'error' }) }
+      if (j.status === 'not_installed') setListed({ status: 'not_installed' })
+      else if (j.status === 'installed' && Array.isArray(j.rows)) setListed({ status: 'installed', rows: j.rows as Row[] })
+      else setListed({ status: 'error' })
+    } catch { if (mounted.current) setListed({ status: 'error' }) }
+    finally { loading.current = false }
   }, [task])
   useEffect(() => { void load() }, [load])
 
@@ -132,9 +152,14 @@ export function AuthoredSupplyCard({ task, template, planSaved, past, ctx, kind 
           </button>
         )}
       </div>
-      {listed.status === 'loading' && <p className={p.cardDesc}>불러오는 중…</p>}
+      {listed.status === 'loading' && <p className={p.cardDesc} role="status">불러오는 중…</p>}
       {listed.status === 'not_installed' && <p className={p.cardDesc} data-testid={tid('ws-authored-preparing')}>자료 공급을 준비하고 있어요 — 승인된 자료가 생기면 여기서 받을 수 있어요.</p>}
-      {listed.status === 'error' && <p className={p.cardDesc} role="alert">받은 자료를 불러오지 못했어요. 잠시 뒤 다시 열어 주세요.</p>}
+      {listed.status === 'error' && (
+        <div className={p.cardDesc} role="alert">
+          <p>받은 자료를 불러오지 못했어요. 잠시 뒤 다시 확인해 주세요.</p>
+          <button type="button" className={p.whitePill} style={{ minHeight: 44 }} onClick={() => void load()} data-testid={tid('ws-authored-recheck')}>다시 확인하기</button>
+        </div>
+      )}
       {listed.status === 'installed' && rows.length === 0 && <p className={p.cardDesc} data-testid={tid('ws-authored-empty')}>아직 받은 자료가 없어요.{!planSaved && ' 학습계획을 먼저 확정해 주세요.'}</p>}
       {rows.length > 0 && (
         <ul className={u.needList} data-testid={tid('ws-authored-list')}>
