@@ -1,0 +1,665 @@
+{
+  "task_id": "T-0277",
+  "thread_uuid": "01a18bfd-1649-75a2-b5ca-77dcef99d211",
+  "observed_at": "2026-10-30T09:02:48.163Z",
+  "contract_sha256": "1ea20ee521415ccd190e62ae88fa24c5a13830dedf8a11ccd56dbb3ca0ad333d",
+  "options": {
+    "controlRoot": "D:/workspace/Vocaflow-AI-Control",
+    "codexHomes": [
+      "D:/cx"
+    ],
+    "requestRoots": [],
+    "now": "2026-10-30T09:02:48.163Z"
+  },
+  "actual_gui": "NOT_RUN",
+  "installed_extension": "UNCHANGED_0.1.1",
+  "main_integration": "NOT_RUN",
+  "task_counts": {
+    "READY": 8,
+    "COMPLETED": 222,
+    "BLOCKED": 5,
+    "REVIEW": 31,
+    "FAILED": 9,
+    "IN_PROGRESS": 2
+  },
+  "tasks_query_state": "OK",
+  "tasks": [
+    {
+      "id": "T-0274",
+      "recordedState": "COMPLETED",
+      "executionState": "UNKNOWN",
+      "runBindingState": "INACTIVE_RECORDED_RUN",
+      "runBindingReasons": [
+        "Only an unended IN_PROGRESS run can be bound to current execution."
+      ],
+      "verifiedCommit": "f961be0355d74826994011f56d4b347ed89c64d1",
+      "reviewRecord": "verification/reviews/T-0274-master-independent-20261030.md"
+    },
+    {
+      "id": "T-0275",
+      "recordedState": "COMPLETED",
+      "executionState": "UNKNOWN",
+      "runBindingState": "INACTIVE_RECORDED_RUN",
+      "runBindingReasons": [
+        "Only an unended IN_PROGRESS run can be bound to current execution."
+      ],
+      "verifiedCommit": "b32cda55e2a66cda98a71b5c359ced5a902b86ca",
+      "reviewRecord": "verification/reviews/T-0275-master-independent-20261030.md"
+    },
+    {
+      "id": "T-0276",
+      "recordedState": "IN_PROGRESS",
+      "executionState": "UNKNOWN",
+      "runBindingState": "IDENTITY_MISMATCH",
+      "runBindingReasons": [
+        "Task run host/PID differs from the current executor."
+      ],
+      "verifiedCommit": null,
+      "reviewRecord": null
+    },
+    {
+      "id": "T-0277",
+      "recordedState": "IN_PROGRESS",
+      "executionState": "UNKNOWN",
+      "runBindingState": "IDENTITY_MISMATCH",
+      "runBindingReasons": [
+        "Task run host/PID differs from the current executor."
+      ],
+      "verifiedCommit": null,
+      "reviewRecord": null
+    }
+  ],
+  "reviews": [
+    {
+      "id": "T-0275-master-independent-20261030.md",
+      "taskId": "T-0275",
+      "verdict": "APPROVE",
+      "commit": "b32cda55e2a66cda98a71b5c359ced5a902b86ca",
+      "bindingState": "BOUND",
+      "consumed": true,
+      "taskRecordedState": "COMPLETED",
+      "observedAt": null,
+      "sourcePath": "D:/workspace/Vocaflow-AI-Control/verification/reviews/T-0275-master-independent-20261030.md"
+    },
+    {
+      "id": "T-0274-master-independent-20261030.md",
+      "taskId": "T-0274",
+      "verdict": "APPROVE",
+      "commit": "f961be0355d74826994011f56d4b347ed89c64d1",
+      "bindingState": "BOUND",
+      "consumed": true,
+      "taskRecordedState": "COMPLETED",
+      "observedAt": null,
+      "sourcePath": "D:/workspace/Vocaflow-AI-Control/verification/reviews/T-0274-master-independent-20261030.md"
+    }
+  ],
+  "dashboard_tasks": [
+    {
+      "id": "task:T-0276",
+      "label": "T-0276 · PairFlip 연속 힌트의 독립 노출 시간 보장",
+      "description": "codex-plan-batch-repair · 기록 IN_PROGRESS · 실행 UNKNOWN"
+    },
+    {
+      "id": "task:T-0277",
+      "label": "T-0277 · 사이드바 공식 Markdown 검토 기록 수집 누락 보정 패킷",
+      "description": "codex-story-focus-verify · 기록 IN_PROGRESS · 실행 UNKNOWN"
+    },
+    {
+      "id": "task:T-0274",
+      "label": "T-0274 · T-0241 후속 보정: 미확인 안내 유지와 읽기 재확인 초점",
+      "description": "codex-plan-batch-repair · 기록 COMPLETED · 실행 UNKNOWN"
+    },
+    {
+      "id": "task:T-0275",
+      "label": "T-0275 · T-0271 보정본 직접 대조·독립 수용 근거 결속",
+      "description": "codex-story-focus-verify · 기록 COMPLETED · 실행 UNKNOWN"
+    }
+  ],
+  "errors": [
+    {
+      "code": "REVIEW_READ_ERROR",
+      "source": "D:/workspace/Vocaflow-AI-Control/verification/reviews/T-0194-codex-packet-3d9e3e886.md"
+    },
+    {
+      "code": "REVIEW_READ_ERROR",
+      "source": "D:/workspace/Vocaflow-AI-Control/verification/reviews/T-0193-codex-final-fddb6b5d2.md"
+    },
+    {
+      "code": "REVIEW_READ_ERROR",
+      "source": "D:/workspace/Vocaflow-AI-Control/verification/reviews/T-0192-codex-review-cedd62c7e.md"
+    },
+    {
+      "code": "REVIEW_READ_ERROR",
+      "source": "D:/workspace/Vocaflow-AI-Control/verification/reviews/T-0191-codex-review-d4534c92a.md"
+    },
+    {
+      "code": "REVIEW_READ_ERROR",
+      "source": "D:/workspace/Vocaflow-AI-Control/verification/reviews/T-0190-codex-review-8a9c46cb7.md"
+    },
+    {
+      "code": "REVIEW_READ_ERROR",
+      "source": "D:/workspace/Vocaflow-AI-Control/verification/reviews/T-0189-codex-review-41cb6bbf9.md"
+    },
+    {
+      "code": "REVIEW_READ_ERROR",
+      "source": "D:/workspace/Vocaflow-AI-Control/verification/reviews/T-0188-codex-review-8d548bc7b.md"
+    },
+    {
+      "code": "REVIEW_READ_ERROR",
+      "source": "D:/workspace/Vocaflow-AI-Control/verification/reviews/T-0187-codex-review-a81139c7b.md"
+    },
+    {
+      "code": "REVIEW_READ_ERROR",
+      "source": "D:/workspace/Vocaflow-AI-Control/verification/reviews/T-0186-codex-review-26d501a8b.md"
+    },
+    {
+      "code": "REVIEW_READ_ERROR",
+      "source": "D:/workspace/Vocaflow-AI-Control/verification/reviews/T-0184-codex-review-1535273dd.md"
+    },
+    {
+      "code": "REVIEW_READ_ERROR",
+      "source": "D:/workspace/Vocaflow-AI-Control/verification/reviews/T-0180-r3-ui-evidence-reject.md"
+    },
+    {
+      "code": "REVIEW_READ_ERROR",
+      "source": "D:/workspace/Vocaflow-AI-Control/verification/reviews/T-0180-codex-review-r2-1be389dd9.md"
+    },
+    {
+      "code": "REVIEW_READ_ERROR",
+      "source": "D:/workspace/Vocaflow-AI-Control/verification/reviews/T-0178-codex-review-afd2fd55a.md"
+    },
+    {
+      "code": "REVIEW_READ_ERROR",
+      "source": "D:/workspace/Vocaflow-AI-Control/verification/reviews/T-0177-codex-review-aa052bff3.md"
+    },
+    {
+      "code": "REVIEW_READ_ERROR",
+      "source": "D:/workspace/Vocaflow-AI-Control/verification/reviews/T-0175-codex-review-r2-8c31bd7e7.md"
+    },
+    {
+      "code": "REVIEW_READ_ERROR",
+      "source": "D:/workspace/Vocaflow-AI-Control/verification/reviews/T-0174-lcp-story-s4-codex.md"
+    },
+    {
+      "code": "REVIEW_READ_ERROR",
+      "source": "D:/workspace/Vocaflow-AI-Control/verification/reviews/T-0173-codex-review-5117071b3.md"
+    },
+    {
+      "code": "REVIEW_READ_ERROR",
+      "source": "D:/workspace/Vocaflow-AI-Control/verification/reviews/T-0172-codex-review-r4-c5421bd26.md"
+    },
+    {
+      "code": "REVIEW_READ_ERROR",
+      "source": "D:/workspace/Vocaflow-AI-Control/verification/reviews/T-0171-codex-review-3e60aa08d.md"
+    },
+    {
+      "code": "REVIEW_READ_ERROR",
+      "source": "D:/workspace/Vocaflow-AI-Control/verification/reviews/T-0170-codex-track-review-r2.md"
+    },
+    {
+      "code": "REVIEW_READ_ERROR",
+      "source": "D:/workspace/Vocaflow-AI-Control/verification/reviews/T-0168-codex-review-3b1b3a43c.md"
+    },
+    {
+      "code": "REVIEW_READ_ERROR",
+      "source": "D:/workspace/Vocaflow-AI-Control/verification/reviews/T-0166-codex-review-ba5620244.md"
+    },
+    {
+      "code": "REVIEW_READ_ERROR",
+      "source": "D:/workspace/Vocaflow-AI-Control/verification/reviews/T-0164-codex-review-0ef4f090a.md"
+    },
+    {
+      "code": "REVIEW_READ_ERROR",
+      "source": "D:/workspace/Vocaflow-AI-Control/verification/reviews/T-0163-codex-judgment-r2.md"
+    },
+    {
+      "code": "REVIEW_READ_ERROR",
+      "source": "D:/workspace/Vocaflow-AI-Control/verification/reviews/T-0162-20261024.md"
+    },
+    {
+      "code": "REVIEW_READ_ERROR",
+      "source": "D:/workspace/Vocaflow-AI-Control/verification/reviews/T-0161-codex-review-r2-b024322f1.md"
+    },
+    {
+      "code": "REVIEW_READ_ERROR",
+      "source": "D:/workspace/Vocaflow-AI-Control/verification/reviews/T-0159-codex-review-3a1cb8bdc.md"
+    },
+    {
+      "code": "REVIEW_READ_ERROR",
+      "source": "D:/workspace/Vocaflow-AI-Control/verification/reviews/T-0158-codex-review-c5a5e79f3.md"
+    },
+    {
+      "code": "REVIEW_READ_ERROR",
+      "source": "D:/workspace/Vocaflow-AI-Control/verification/reviews/T-0157-codex-review-2528daccf.md"
+    },
+    {
+      "code": "REVIEW_READ_ERROR",
+      "source": "D:/workspace/Vocaflow-AI-Control/verification/reviews/T-0156-codex-review-54c772cbc.md"
+    },
+    {
+      "code": "REVIEW_READ_ERROR",
+      "source": "D:/workspace/Vocaflow-AI-Control/verification/reviews/T-0155-codex-review-0fc14099e.md"
+    },
+    {
+      "code": "REVIEW_READ_ERROR",
+      "source": "D:/workspace/Vocaflow-AI-Control/verification/reviews/T-0154-codex-review-85ccafbc0.md"
+    },
+    {
+      "code": "REVIEW_READ_ERROR",
+      "source": "D:/workspace/Vocaflow-AI-Control/verification/reviews/T-0153-codex-review-e1d8ad030.md"
+    },
+    {
+      "code": "REVIEW_READ_ERROR",
+      "source": "D:/workspace/Vocaflow-AI-Control/verification/reviews/T-0152-codex-review-r4-62cf24485.md"
+    },
+    {
+      "code": "REVIEW_READ_ERROR",
+      "source": "D:/workspace/Vocaflow-AI-Control/verification/reviews/T-0150-codex-review-7f7fd045a.md"
+    },
+    {
+      "code": "REVIEW_READ_ERROR",
+      "source": "D:/workspace/Vocaflow-AI-Control/verification/reviews/T-0149-codex-review-3615f718e.md"
+    },
+    {
+      "code": "REVIEW_READ_ERROR",
+      "source": "D:/workspace/Vocaflow-AI-Control/verification/reviews/T-0148-codex-review-8044153b8.md"
+    },
+    {
+      "code": "REVIEW_READ_ERROR",
+      "source": "D:/workspace/Vocaflow-AI-Control/verification/reviews/T-0147-codex-review-r9-20261024.md"
+    },
+    {
+      "code": "REVIEW_READ_ERROR",
+      "source": "D:/workspace/Vocaflow-AI-Control/verification/reviews/T-0145-codex-review-e08a522af.md"
+    },
+    {
+      "code": "REVIEW_READ_ERROR",
+      "source": "D:/workspace/Vocaflow-AI-Control/verification/reviews/T-0144-codex-review-r2-20261024.md"
+    },
+    {
+      "code": "REVIEW_READ_ERROR",
+      "source": "D:/workspace/Vocaflow-AI-Control/verification/reviews/T-0143-codex-final2-955d6766a.md"
+    },
+    {
+      "code": "REVIEW_READ_ERROR",
+      "source": "D:/workspace/Vocaflow-AI-Control/verification/reviews/T-0142-codex-review-7f0983141.md"
+    },
+    {
+      "code": "REVIEW_READ_ERROR",
+      "source": "D:/workspace/Vocaflow-AI-Control/verification/reviews/T-0141-codex-review-ff57a8b2b.md"
+    },
+    {
+      "code": "REVIEW_READ_ERROR",
+      "source": "D:/workspace/Vocaflow-AI-Control/verification/reviews/T-0139-codex-review-810a463ac-r2.md"
+    },
+    {
+      "code": "REVIEW_READ_ERROR",
+      "source": "D:/workspace/Vocaflow-AI-Control/verification/reviews/T-0138-codex-review-102245ee9.md"
+    },
+    {
+      "code": "REVIEW_READ_ERROR",
+      "source": "D:/workspace/Vocaflow-AI-Control/verification/reviews/T-0137-claude-review-fb6bf663e.md"
+    },
+    {
+      "code": "REVIEW_READ_ERROR",
+      "source": "D:/workspace/Vocaflow-AI-Control/verification/reviews/T-0136-R2-claude-review-81d6732b2.md"
+    },
+    {
+      "code": "REVIEW_READ_ERROR",
+      "source": "D:/workspace/Vocaflow-AI-Control/verification/reviews/T-0133-20261023.md"
+    },
+    {
+      "code": "REVIEW_READ_ERROR",
+      "source": "D:/workspace/Vocaflow-AI-Control/verification/reviews/T-0132-20261023.md"
+    },
+    {
+      "code": "REVIEW_READ_ERROR",
+      "source": "D:/workspace/Vocaflow-AI-Control/verification/reviews/T-0130-20261023.md"
+    },
+    {
+      "code": "REVIEW_READ_ERROR",
+      "source": "D:/workspace/Vocaflow-AI-Control/verification/reviews/T-0129-20261023.md"
+    },
+    {
+      "code": "REVIEW_READ_ERROR",
+      "source": "D:/workspace/Vocaflow-AI-Control/verification/reviews/T-0128-20261023.md"
+    },
+    {
+      "code": "REVIEW_READ_ERROR",
+      "source": "D:/workspace/Vocaflow-AI-Control/verification/reviews/T-0127-20261023.md"
+    },
+    {
+      "code": "REVIEW_READ_ERROR",
+      "source": "D:/workspace/Vocaflow-AI-Control/verification/reviews/T-0126-20261023.md"
+    },
+    {
+      "code": "REVIEW_READ_ERROR",
+      "source": "D:/workspace/Vocaflow-AI-Control/verification/reviews/T-0125-20261023.md"
+    },
+    {
+      "code": "REVIEW_READ_ERROR",
+      "source": "D:/workspace/Vocaflow-AI-Control/verification/reviews/T-0124-20261023.md"
+    },
+    {
+      "code": "REVIEW_READ_ERROR",
+      "source": "D:/workspace/Vocaflow-AI-Control/verification/reviews/T-0123-20261023.md"
+    },
+    {
+      "code": "REVIEW_READ_ERROR",
+      "source": "D:/workspace/Vocaflow-AI-Control/verification/reviews/T-0122-20261023.md"
+    },
+    {
+      "code": "REVIEW_READ_ERROR",
+      "source": "D:/workspace/Vocaflow-AI-Control/verification/reviews/T-0121-20261023.md"
+    },
+    {
+      "code": "REVIEW_READ_ERROR",
+      "source": "D:/workspace/Vocaflow-AI-Control/verification/reviews/T-0120-20261023.md"
+    },
+    {
+      "code": "REVIEW_READ_ERROR",
+      "source": "D:/workspace/Vocaflow-AI-Control/verification/reviews/T-0119-20261023.md"
+    },
+    {
+      "code": "REVIEW_READ_ERROR",
+      "source": "D:/workspace/Vocaflow-AI-Control/verification/reviews/T-0118-20261023.md"
+    },
+    {
+      "code": "REVIEW_READ_ERROR",
+      "source": "D:/workspace/Vocaflow-AI-Control/verification/reviews/T-0117-20261023.md"
+    },
+    {
+      "code": "REVIEW_READ_ERROR",
+      "source": "D:/workspace/Vocaflow-AI-Control/verification/reviews/T-0116-20261023.md"
+    },
+    {
+      "code": "REVIEW_READ_ERROR",
+      "source": "D:/workspace/Vocaflow-AI-Control/verification/reviews/T-0115-20261023.md"
+    },
+    {
+      "code": "REVIEW_READ_ERROR",
+      "source": "D:/workspace/Vocaflow-AI-Control/verification/reviews/T-0114-20261023.md"
+    },
+    {
+      "code": "REVIEW_READ_ERROR",
+      "source": "D:/workspace/Vocaflow-AI-Control/verification/reviews/T-0113-20261023.md"
+    },
+    {
+      "code": "REVIEW_READ_ERROR",
+      "source": "D:/workspace/Vocaflow-AI-Control/verification/reviews/T-0112-20261023.md"
+    },
+    {
+      "code": "REVIEW_READ_ERROR",
+      "source": "D:/workspace/Vocaflow-AI-Control/verification/reviews/T-0111-20261023.md"
+    },
+    {
+      "code": "REVIEW_READ_ERROR",
+      "source": "D:/workspace/Vocaflow-AI-Control/verification/reviews/T-0110-codex-r2-20261023.md"
+    },
+    {
+      "code": "REVIEW_READ_ERROR",
+      "source": "D:/workspace/Vocaflow-AI-Control/verification/reviews/T-0109-20261023.md"
+    },
+    {
+      "code": "REVIEW_READ_ERROR",
+      "source": "D:/workspace/Vocaflow-AI-Control/verification/reviews/T-0108-20261023.md"
+    },
+    {
+      "code": "REVIEW_READ_ERROR",
+      "source": "D:/workspace/Vocaflow-AI-Control/verification/reviews/T-0107-20261023.md"
+    },
+    {
+      "code": "REVIEW_READ_ERROR",
+      "source": "D:/workspace/Vocaflow-AI-Control/verification/reviews/T-0106-20261023.md"
+    },
+    {
+      "code": "REVIEW_READ_ERROR",
+      "source": "D:/workspace/Vocaflow-AI-Control/verification/reviews/T-0105-20261023.md"
+    },
+    {
+      "code": "REVIEW_READ_ERROR",
+      "source": "D:/workspace/Vocaflow-AI-Control/verification/reviews/T-0104-20261023.md"
+    },
+    {
+      "code": "REVIEW_READ_ERROR",
+      "source": "D:/workspace/Vocaflow-AI-Control/verification/reviews/T-0103-20261023.md"
+    },
+    {
+      "code": "REVIEW_READ_ERROR",
+      "source": "D:/workspace/Vocaflow-AI-Control/verification/reviews/T-0101-20261023.md"
+    },
+    {
+      "code": "REVIEW_READ_ERROR",
+      "source": "D:/workspace/Vocaflow-AI-Control/verification/reviews/T-0100-20261023.md"
+    },
+    {
+      "code": "REVIEW_READ_ERROR",
+      "source": "D:/workspace/Vocaflow-AI-Control/verification/reviews/T-0099-owner-20261023T053908-80374f.md"
+    },
+    {
+      "code": "REVIEW_READ_ERROR",
+      "source": "D:/workspace/Vocaflow-AI-Control/verification/reviews/T-0097-20261023.md"
+    },
+    {
+      "code": "REVIEW_READ_ERROR",
+      "source": "D:/workspace/Vocaflow-AI-Control/verification/reviews/T-0096-codex-r2-20261023.md"
+    },
+    {
+      "code": "REVIEW_READ_ERROR",
+      "source": "D:/workspace/Vocaflow-AI-Control/verification/reviews/T-0095-20261023.md"
+    },
+    {
+      "code": "REVIEW_READ_ERROR",
+      "source": "D:/workspace/Vocaflow-AI-Control/verification/reviews/T-0094-20261023.md"
+    },
+    {
+      "code": "REVIEW_READ_ERROR",
+      "source": "D:/workspace/Vocaflow-AI-Control/verification/reviews/T-0093-codex-r2-20261023.md"
+    },
+    {
+      "code": "REVIEW_READ_ERROR",
+      "source": "D:/workspace/Vocaflow-AI-Control/verification/reviews/T-0092-20261023.md"
+    },
+    {
+      "code": "REVIEW_READ_ERROR",
+      "source": "D:/workspace/Vocaflow-AI-Control/verification/reviews/T-0090-20261023.md"
+    },
+    {
+      "code": "REVIEW_READ_ERROR",
+      "source": "D:/workspace/Vocaflow-AI-Control/verification/reviews/T-0089-20261023.md"
+    },
+    {
+      "code": "REVIEW_READ_ERROR",
+      "source": "D:/workspace/Vocaflow-AI-Control/verification/reviews/T-0088-20261023.md"
+    },
+    {
+      "code": "REVIEW_READ_ERROR",
+      "source": "D:/workspace/Vocaflow-AI-Control/verification/reviews/T-0052-owner-20261020T020756-5a3895.md"
+    },
+    {
+      "code": "REVIEW_READ_ERROR",
+      "source": "D:/workspace/Vocaflow-AI-Control/verification/reviews/T-0019-owner-20261010T070421-5c0687.md"
+    },
+    {
+      "code": "REVIEW_READ_ERROR",
+      "source": "D:/workspace/Vocaflow-AI-Control/verification/reviews/T-0018-orch-20261010T013938-dbe72f-r1.md"
+    },
+    {
+      "code": "REVIEW_READ_ERROR",
+      "source": "D:/workspace/Vocaflow-AI-Control/verification/reviews/T-0017-orch-20261010T010805-966a2a-r3.md"
+    },
+    {
+      "code": "REVIEW_READ_ERROR",
+      "source": "D:/workspace/Vocaflow-AI-Control/verification/reviews/T-0016-orch-20261009T233009-a5639d-r3.md"
+    },
+    {
+      "code": "REVIEW_READ_ERROR",
+      "source": "D:/workspace/Vocaflow-AI-Control/verification/reviews/T-0015-orch-20261009T210833-8546aa-r1.md"
+    },
+    {
+      "code": "REVIEW_READ_ERROR",
+      "source": "D:/workspace/Vocaflow-AI-Control/verification/reviews/T-0014-codex-d97f09408.md"
+    },
+    {
+      "code": "REVIEW_READ_ERROR",
+      "source": "D:/workspace/Vocaflow-AI-Control/verification/reviews/T-0013-orch-20261009T095753-1731c2-r2.md"
+    },
+    {
+      "code": "REVIEW_READ_ERROR",
+      "source": "D:/workspace/Vocaflow-AI-Control/verification/reviews/T-0012-orch-20261009T013719-8fcc95-r2.md"
+    },
+    {
+      "code": "REVIEW_READ_ERROR",
+      "source": "D:/workspace/Vocaflow-AI-Control/verification/reviews/T-0011-orch-20261009T012319-d76f4c-r1.md"
+    },
+    {
+      "code": "REVIEW_READ_ERROR",
+      "source": "D:/workspace/Vocaflow-AI-Control/verification/reviews/T-0010-orch-20261009T012319-d76f4c-r2.md"
+    },
+    {
+      "code": "REVIEW_READ_ERROR",
+      "source": "D:/workspace/Vocaflow-AI-Control/verification/reviews/T-0009-orch-20261009T011333-ca9cce-r1.md"
+    },
+    {
+      "code": "REVIEW_READ_ERROR",
+      "source": "D:/workspace/Vocaflow-AI-Control/verification/reviews/T-0008-orch-20261008T235208-44646b-r1.md"
+    },
+    {
+      "code": "REVIEW_READ_ERROR",
+      "source": "D:/workspace/Vocaflow-AI-Control/verification/reviews/T-0007-codex-r1.md"
+    },
+    {
+      "code": "REVIEW_READ_ERROR",
+      "source": "D:/workspace/Vocaflow-AI-Control/verification/reviews/T-0006-codex-r2.md"
+    },
+    {
+      "code": "REVIEW_READ_ERROR",
+      "source": "D:/workspace/Vocaflow-AI-Control/verification/reviews/T-0004-codex-review-r3-374925825.md"
+    },
+    {
+      "code": "REVIEW_READ_ERROR",
+      "source": "D:/workspace/Vocaflow-AI-Control/verification/reviews/T-0145-codex-audit-542a5ea99.json"
+    },
+    {
+      "code": "REVIEW_READ_ERROR",
+      "source": "D:/workspace/Vocaflow-AI-Control/verification/reviews/T-0063-r1-rejection-receipt.json"
+    }
+  ],
+  "original_source_hashes": [
+    {
+      "name": "chain.cjs",
+      "expected": "2ff36304fbc560dba772fe756fcfffec44a1815fa40fa26484c3f671a75d7fab",
+      "actual": "2ff36304fbc560dba772fe756fcfffec44a1815fa40fa26484c3f671a75d7fab",
+      "unchanged": true
+    },
+    {
+      "name": "collector.cjs",
+      "expected": "9503e7c583ddae0eeabfbb8d8d96accf7022cf2fb94d5c5d8b1a6cf05f15a588",
+      "actual": "9503e7c583ddae0eeabfbb8d8d96accf7022cf2fb94d5c5d8b1a6cf05f15a588",
+      "unchanged": true
+    },
+    {
+      "name": "collector.test.cjs",
+      "expected": "139384d1049da3802f467308e038b44f94ef49c30e73004dd94e5c65080af180",
+      "actual": "139384d1049da3802f467308e038b44f94ef49c30e73004dd94e5c65080af180",
+      "unchanged": true
+    },
+    {
+      "name": "dashboard.cjs",
+      "expected": "79020870188c9963661f0f9d8f423438411f08adeb20d2556ca51f00840a3074",
+      "actual": "79020870188c9963661f0f9d8f423438411f08adeb20d2556ca51f00840a3074",
+      "unchanged": true
+    },
+    {
+      "name": "dashboard.test.cjs",
+      "expected": "7e86002d71f861a1afe49bafb2637805e00e51cf50fefe062a3468fd2bea66e7",
+      "actual": "7e86002d71f861a1afe49bafb2637805e00e51cf50fefe062a3468fd2bea66e7",
+      "unchanged": true
+    },
+    {
+      "name": "data.cjs",
+      "expected": "0d7a8e84b002876d2b91e05683e2dad51f720876258b4622a06ed6debebc6c5b",
+      "actual": "0d7a8e84b002876d2b91e05683e2dad51f720876258b4622a06ed6debebc6c5b",
+      "unchanged": true
+    },
+    {
+      "name": "execution-model.cjs",
+      "expected": "655773cf420212bab5f73f62ae364516fb928bda21958e9baab52616042c11e1",
+      "actual": "655773cf420212bab5f73f62ae364516fb928bda21958e9baab52616042c11e1",
+      "unchanged": true
+    },
+    {
+      "name": "execution-model.test.cjs",
+      "expected": "96f7bfcd7cc580d3a39cf1c61dacba9dcb4c63d2635489ce4fb04d2500328362",
+      "actual": "96f7bfcd7cc580d3a39cf1c61dacba9dcb4c63d2635489ce4fb04d2500328362",
+      "unchanged": true
+    },
+    {
+      "name": "extension.cjs",
+      "expected": "ba7c1271b5c26f471d9273f9759b9d73564b0a79c9375530eeb80da017c00b61",
+      "actual": "ba7c1271b5c26f471d9273f9759b9d73564b0a79c9375530eeb80da017c00b61",
+      "unchanged": true
+    },
+    {
+      "name": "extension.test.cjs",
+      "expected": "1306e42c7bd34ede0f213ff4527898e66790d891972df0481011d5752965f196",
+      "actual": "1306e42c7bd34ede0f213ff4527898e66790d891972df0481011d5752965f196",
+      "unchanged": true
+    },
+    {
+      "name": "package.cjs",
+      "expected": "ceeff6433c79cc48dd1a533760592c9a92c42d38b461c52cba2b94809bc6ba79",
+      "actual": "ceeff6433c79cc48dd1a533760592c9a92c42d38b461c52cba2b94809bc6ba79",
+      "unchanged": true
+    },
+    {
+      "name": "package.json",
+      "expected": "2244034e64c164fc2fb8812fb83698a05fbe0ff8eaac52c49b8a294f1c7083d1",
+      "actual": "2244034e64c164fc2fb8812fb83698a05fbe0ff8eaac52c49b8a294f1c7083d1",
+      "unchanged": true
+    },
+    {
+      "name": "README.md",
+      "expected": "a8f8c1483041eb8187cec4eccb58453caec6ce18fa043291bb32758c81653417",
+      "actual": "a8f8c1483041eb8187cec4eccb58453caec6ce18fa043291bb32758c81653417",
+      "unchanged": true
+    },
+    {
+      "name": "structure.cjs",
+      "expected": "bd14a296794078e4ada2d75dbc4faed101a936a932cce5ffa842b63742582f11",
+      "actual": "bd14a296794078e4ada2d75dbc4faed101a936a932cce5ffa842b63742582f11",
+      "unchanged": true
+    },
+    {
+      "name": "structure.test.cjs",
+      "expected": "b790cf08fddc56dafaf17e48aeba4473b54d04b5b4cb0642c8e8dfa6d0e8d4cc",
+      "actual": "b790cf08fddc56dafaf17e48aeba4473b54d04b5b4cb0642c8e8dfa6d0e8d4cc",
+      "unchanged": true
+    }
+  ],
+  "readonly_fixture_sources": [
+    {
+      "path": "D:/workspace/Vocaflow-AI-Control/runtime/sidebar-redesign-20261030/r0/live-snapshot.json",
+      "sha256": "042d5e885a3d7e61be05414833cc6ff21a37dac6ab7e85bac657245a93fb14bb"
+    },
+    {
+      "path": "D:/workspace/Vocaflow-AI-Control/state/GOAL_STATUS.json",
+      "sha256": "87757ac34e4dac40db515ce2620b141d619a38f32d399296fe305ebc845362da"
+    }
+  ],
+  "isolated_implementation_hashes": [
+    {
+      "name": "collector.cjs",
+      "sha256": "bc9cb79c3fc42f7aadbcf4cbc117a64de66cd4f00034096bc9f9bf7ba2d10bfa"
+    },
+    {
+      "name": "collector.test.cjs",
+      "sha256": "7ade798a092ed2af4aa2e1dec2a677b2627ba8427f6c6066d0fe6d521f88e43a"
+    }
+  ],
+  "limitations": [
+    "VFC recorded IN_PROGRESS is distinct from proved live RUNNING.",
+    "Official owner current_session lacks host; fallback executor identity is insufficient. Birth and fresh activity must also be independently established.",
+    "No original source change, extension installation, VFC state write, or GUI validation performed."
+  ]
+}
