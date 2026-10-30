@@ -17,6 +17,7 @@ import {
   Square,
 } from 'lucide-react'
 
+import { dictationRetryHref } from '@/lib/dictation/return'
 import { compareContours, scoreFeedback, type ComparisonScore } from '@/lib/echo/dtw-comparator'
 import { extractPitchContour, type PitchContour } from '@/lib/echo/pitch-extractor'
 import {
@@ -629,10 +630,10 @@ export function EchoMatchPlayer({
               )}
               {error.kind === 'unsupported' && (
                 <Link
-                  href="/dictate"
+                  href={dictationRetryHref({ textId }, `/text/${encodeURIComponent(textId)}?mode=read`)}
                   className="mt-2 inline-flex min-h-[44px] items-center gap-2 rounded-[var(--r-sm)] border border-[color-mix(in_srgb,var(--error)_30%,transparent)] bg-[var(--bg)] px-4 font-display text-[11px] font-[700] text-[var(--error-ink)] transition-colors hover:bg-[var(--error-light)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--p)] focus-visible:ring-offset-2"
                 >
-                  받아쓰기로 연습하기
+                  이 글로 받아쓰기 준비
                 </Link>
               )}
             </div>
