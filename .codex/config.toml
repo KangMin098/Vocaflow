@@ -8,22 +8,24 @@ project_doc_max_bytes = 32768
 # 개발 단계 네트워크 사용 승인(2026-10-20). 활성 관리형 정책은 별도로 적용된다.
 network_access = true
 
+# Codex hooks live here; Claude hooks stay in .claude/settings.json.
+# Resolve scripts from the active worktree, including starts in subdirectories.
 [[hooks.SessionStart]]
 
 [[hooks.SessionStart.hooks]]
 type = "command"
-command = "node agents/scripts/handoff-inject.mjs --agent codex"
-commandWindows = 'node agents\scripts\handoff-inject.mjs --agent codex'
+command = 'node "$(git rev-parse --show-toplevel)/agents/scripts/handoff-inject.mjs" --agent codex'
+commandWindows = 'node "$(git rev-parse --show-toplevel)/agents/scripts/handoff-inject.mjs" --agent codex'
 timeout = 15
 statusMessage = "인수인계·잠금 확인"
 
 [[hooks.PreToolUse]]
-matcher = "^Bash$"
+matcher = '^(Bash|PowerShell|shell|local_shell|exec_command|container\.exec)$'
 
 [[hooks.PreToolUse.hooks]]
 type = "command"
-command = "node agents/scripts/guard.mjs --agent codex"
-commandWindows = 'node agents\scripts\guard.mjs --agent codex'
+command = 'node "$(git rev-parse --show-toplevel)/agents/scripts/guard.mjs" --agent codex'
+commandWindows = 'node "$(git rev-parse --show-toplevel)/agents/scripts/guard.mjs" --agent codex'
 timeout = 180
 statusMessage = "파괴 명령·커밋 전 검사"
 
