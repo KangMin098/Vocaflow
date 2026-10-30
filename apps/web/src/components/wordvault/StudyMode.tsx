@@ -43,19 +43,17 @@ export interface StudyModeProps {
 interface RatingConfig {
   rate: 1 | 2 | 3 | 4 | 5
   label: string
-  srs: string
   className: string
 }
 
 // 간격반복 자기평가 5단. Again/Hard/Easy 는 SRS 에서 통용되는 말이라 학습자가 다른 앱에서
 // 이미 만났을 가능성이 높다 — 굳이 새 말을 만들지 않는다. 3단은 Again~Hard 사이라 Fair.
-// srs 는 다음 복습까지의 간격 힌트다(버튼 아래 작은 글씨).
 const RATINGS: RatingConfig[] = [
-  { rate: 1, label: 'Again', srs: '10 min', className: 'rate-1' },
-  { rate: 2, label: 'Hard', srs: '1 day', className: 'rate-2' },
-  { rate: 3, label: 'Fair', srs: '3 days', className: 'rate-3' },
-  { rate: 4, label: 'Easy', srs: '7 days', className: 'rate-4' },
-  { rate: 5, label: 'Perfect', srs: '14 days', className: 'rate-5' },
+  { rate: 1, label: 'Again', className: 'rate-1' },
+  { rate: 2, label: 'Hard', className: 'rate-2' },
+  { rate: 3, label: 'Fair', className: 'rate-3' },
+  { rate: 4, label: 'Easy', className: 'rate-4' },
+  { rate: 5, label: 'Perfect', className: 'rate-5' },
 ]
 
 export function StudyMode({ words, onExit, viewerId, authSource }: StudyModeProps) {
@@ -376,6 +374,7 @@ export function StudyMode({ words, onExit, viewerId, authSource }: StudyModeProp
 
       {/* 평가 (예문 공개 후) */}
       {state === 'example-shown' && (
+        <>
         <div className="mb-s-4 grid grid-cols-5 gap-s-2">
           {RATINGS.map((r) => (
             <button
@@ -396,12 +395,13 @@ export function StudyMode({ words, onExit, viewerId, authSource }: StudyModeProp
               <div className="font-display text-xs font-bold tracking-[-0.01em] text-t1">
                 {r.label}
               </div>
-              <div className="mt-px hidden font-mono text-[9px] font-medium text-t3 sm:block">
-                {r.srs}
-              </div>
             </button>
           ))}
         </div>
+        <p className="mb-s-4 text-center font-body text-xs leading-relaxed text-t2 break-keep">
+          다음 복습 시점은 평가와 현재 기억 상태에 따라 정해져요.
+        </p>
+        </>
       )}
 
       {/* 단축키 안내 */}
