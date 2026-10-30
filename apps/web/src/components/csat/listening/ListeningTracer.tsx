@@ -107,6 +107,7 @@ export function ListeningTracer({ fixtures, initialKey, loadAnalysis, initialAna
   )
   const mounted = useRef(true)
   const requests = useRef(new Map<string, symbol>())
+  const automaticScope = useRef<{ scope: string; loader: typeof loadAnalysis } | null>(null)
   useEffect(() => {
     mounted.current = true
     return () => { mounted.current = false }
@@ -146,6 +147,12 @@ export function ListeningTracer({ fixtures, initialKey, loadAnalysis, initialAna
   const scope = analysisScope(baseFx, st)
   const currentScope = useRef(scope)
   currentScope.current = scope
+  const validScopesByKey = useRef(new Map<string, string>())
+  validScopesByKey.current = new Map(fixtures.map((fixture) => [fixture.key, analysisScope(fixture, snap.byItem[fixture.key] ?? initialItemState())]))
+  const validScopes = new Set(validScopesByKey.current.values())
+  for (const pendingScope of requests.current.keys()) {
+    if (!validScopes.has(pendingScope)) requests.current.delete(pendingScope)
+  }
   const entry = analysis[baseFx.key]
   const an = entry?.scope === scope ? entry.value : undefined
   const analysisStatus = an?.status
@@ -161,9 +168,9 @@ export function ListeningTracer({ fixtures, initialKey, loadAnalysis, initialAna
     const token = Symbol('analysis-request')
     requests.current.set(scope, token)
     setAnalysis((p) => ({ ...p, [key]: { scope, value: { status: 'loading' } } }))
-    const valid = () => mounted.current && currentScope.current === scope && requests.current.get(scope) === token
+    const valid = () => mounted.current && validScopesByKey.current.get(key) === scope && requests.current.get(scope) === token
     try {
-      const result = await loadAnalysis(key, st.judgments)
+      const result = await Promise.resolve().then(() => loadAnalysis(key, st.judgments))
       if (valid()) setAnalysis((p) => ({ ...p, [key]: { scope, value: toAnalysisState(key, result) } }))
     } catch {
       if (valid()) setAnalysis((p) => ({ ...p, [key]: { scope, value: { status: 'failure' } } }))
@@ -174,8 +181,12 @@ export function ListeningTracer({ fixtures, initialKey, loadAnalysis, initialAna
 
   // A stale loading entry is restarted when returning to that item, never stranded.
   useEffect(() => {
+    const enteringScope = automaticScope.current?.scope !== scope || automaticScope.current.loader !== loadAnalysis
+    automaticScope.current = { scope, loader: loadAnalysis }
     if (!st.submitted || !loadAnalysis) return
     if (analysisStatus && analysisStatus !== 'idle' && analysisStatus !== 'loading') return
+    // Loading paints are not new attempts: a fast failure may settle before that paint.
+    if (analysisStatus === 'loading' && !enteringScope) return
     void requestAnalysis()
   }, [scope, st.submitted, loadAnalysis, analysisStatus, requestAnalysis])
   const level = shownLevel(st, ctx)
