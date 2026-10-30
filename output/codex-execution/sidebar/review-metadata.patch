@@ -1,0 +1,99 @@
+diff --git a/tools/vocaflow-development-panel/collector.cjs b/tools/vocaflow-development-panel/collector.cjs
+index 16f600f99..d21b8529d 100644
+--- a/tools/vocaflow-development-panel/collector.cjs
++++ b/tools/vocaflow-development-panel/collector.cjs
+@@ -15,6 +15,21 @@ function safeJson(file) {
+   const stat = fs.statSync(file); if (!stat.isFile() || stat.size > BUDGET.jsonBytes) throw Object.assign(new Error('JSON_LIMIT'), { code: 'READ_LIMIT' });
+   return JSON.parse(fs.readFileSync(file, 'utf8'));
+ }
++function reviewMetadata(file) {
++  if (path.extname(file).toLowerCase() !== '.md') return safeJson(file);
++  const stat = fs.statSync(file); if (!stat.isFile() || stat.size > BUDGET.jsonBytes) throw new Error('REVIEW_LIMIT');
++  const text = fs.readFileSync(file, 'utf8');
++  // Match official review records: the final JSON fence is authoritative.
++  // An invalid/unclosed final block must never fall back to an older approval.
++  const opening = [...text.matchAll(/^```json[ \t]*\r?$/gm)].at(-1);
++  if (!opening) throw new Error('REVIEW_FENCE');
++  const body = text.slice(opening.index + opening[0].length).replace(/^\r?\n/, '');
++  const closing = /^```[ \t]*\r?$/m.exec(body);
++  if (!closing) throw new Error('REVIEW_FENCE');
++  const metadata = JSON.parse(body.slice(0, closing.index));
++  if (!metadata || typeof metadata !== 'object' || Array.isArray(metadata)) throw new Error('REVIEW_OBJECT');
++  return metadata;
++}
+ function inside(root, file) { const relative = path.relative(path.resolve(root), path.resolve(file)); return relative === '' || (!relative.startsWith('..') && !path.isAbsolute(relative)); }
+ function listDirectory(dir) { return fs.readdirSync(dir, { withFileTypes: true }).filter(e => !e.isSymbolicLink()); }
+ function readableFile(root, file) { try { return inside(fs.realpathSync(root), fs.realpathSync(file)); } catch { return false; } }
+@@ -349,10 +364,16 @@ async function collectSnapshot(options = {}, deps = {}) {
+   const reviewDir = path.join(controlRoot, 'verification', 'reviews');
+   try {
+     const referenced = new Set(snapshot.tasks.map(t => t.reviewRecord && path.basename(t.reviewRecord)).filter(Boolean));
+-    const files = listDirectory(reviewDir).filter(e => e.isFile() && /^T-\d{4}[^/]*\.json$/i.test(e.name)).sort((a, b) => Number(referenced.has(b.name)) - Number(referenced.has(a.name)) || b.name.localeCompare(a.name));
++    const referencedPaths = new Set(snapshot.tasks.filter(t => t.reviewRecord).map(t => path.resolve(controlRoot, t.reviewRecord)));
++    const files = listDirectory(reviewDir).filter(e => e.isFile() && (/^T-\d{4}[^/]*\.json$/i.test(e.name) || (/^T-\d{4}[^/]*\.md$/i.test(e.name) && referencedPaths.has(path.resolve(reviewDir, e.name))))).sort((a, b) => Number(referenced.has(b.name)) - Number(referenced.has(a.name)) || b.name.localeCompare(a.name));
+     for (const e of files.slice(0, BUDGET.reviews)) {
+       const file = path.join(reviewDir, e.name); if (!readableFile(reviewDir, file)) continue;
+-      try { const row = M.review(safeJson(file), M.localPath(file), snapshot.tasks); row.consumed = snapshot.tasks.some(t => t.reviewRecord && path.resolve(controlRoot, t.reviewRecord) === path.resolve(file)); snapshot.reviews.push(row); }
++      try {
++        const row = M.review(reviewMetadata(file), M.localPath(file), snapshot.tasks);
++        const references = snapshot.tasks.filter(t => t.reviewRecord && path.resolve(controlRoot, t.reviewRecord) === path.resolve(file));
++        if (path.extname(file).toLowerCase() === '.md' && !references.some(t => t.id === row.taskId)) throw new Error('REVIEW_TASK_MISMATCH');
++        row.consumed = references.length > 0; snapshot.reviews.push(row);
++      }
+       catch { snapshot.errors.push(errorRow(file, 'REVIEW_READ_ERROR', 'Whitelisted review metadata unavailable.')); }
+     }
+     snapshot.sources.push({ id: 'reviews', kind: 'reviews', path: M.localPath(reviewDir), status: files.length > BUDGET.reviews ? 'LIMITED' : 'OK', limit: BUDGET.reviews });
+
+diff --git a/tools/vocaflow-development-panel/collector.test.cjs b/tools/vocaflow-development-panel/collector.test.cjs
+index 82f02f8f3..7d511c1b4 100644
+--- a/tools/vocaflow-development-panel/collector.test.cjs
++++ b/tools/vocaflow-development-panel/collector.test.cjs
+@@ -85,6 +85,48 @@ test('review SHA tracks latest run and consumed review remains independent of ta
+   const raw = state([{ task_id: 'T-0001', status: 'REVIEW', run_seq: 2, acceptance: ['x'], evidence: [{ run_seq: 2, commit: sha }], review_record: 'verification/reviews/T-0001-review.json' }]);
+   const s = await collectSnapshot({ controlRoot: root, now }, deps(raw)); assert.equal(s.reviews[0].bindingState, 'STALE'); assert.equal(s.reviews[0].consumed, true); assert.equal(s.tasks[0].recordedState, 'REVIEW'); assert.doesNotMatch(JSON.stringify(s), /SENTINEL_/);
+ });
++function markdownReviewFixture(t, text, reference = 'verification/reviews/T-0001-master.md') {
++  const root = temp(t); const file = path.join(root, 'verification/reviews/T-0001-master.md'); write(file, text);
++  const raw = state([{ task_id: 'T-0001', status: 'COMPLETED', verified_commit: sha, review_record: reference }]);
++  return { root, file, raw };
++}
++const reviewFence = value => '```json\n' + JSON.stringify(value) + '\n```';
++test('referenced Markdown final JSON object binds consumed review without exposing prose or extra fields', async t => {
++  const metadata = { task_id: 'T-0001', commit: sha, verdict: 'APPROVE', findings: ['SENTINEL_FINDING'], secret: 'SENTINEL_KEY' };
++  for (const newline of ['\n', '\r\n']) {
++    const text = ['SENTINEL_PROSE', reviewFence({ ...metadata, verdict: 'REJECT' }), 'SENTINEL_INSTRUCTION', reviewFence(metadata), 'SENTINEL_TRAILING'].join('\n').replace(/\n/g, newline);
++    const f = markdownReviewFixture(t, text); const before = fs.readFileSync(f.file);
++    const s = await collectSnapshot({ controlRoot: f.root, now }, deps(f.raw));
++    assert.equal(s.reviews.length, 1); assert.equal(s.reviews[0].verdict, 'APPROVE'); assert.equal(s.reviews[0].bindingState, 'BOUND'); assert.equal(s.reviews[0].consumed, true);
++    assert.equal(s.tasks[0].recordedState, 'COMPLETED'); assert.doesNotMatch(JSON.stringify(s), /SENTINEL_/); assert.deepEqual(fs.readFileSync(f.file), before);
++  }
++});
++test('referenced Markdown malformed final metadata fails closed without fallback or prose disclosure', async t => {
++  const valid = reviewFence({ task_id: 'T-0001', commit: sha, verdict: 'APPROVE' });
++  for (const malformed of ['SENTINEL_NO_FENCE', '```json\n{}', '```json\nSENTINEL_BAD_JSON\n```', '```json\n[]\n```', '```json\nnull\n```', '```json\n"SENTINEL_STRING"\n```', '```JSON\n{}\n```']) {
++    const f = markdownReviewFixture(t, valid + '\n' + malformed);
++    // Prose after a closed JSON block is permitted; absence of any JSON block is not.
++    if (malformed === 'SENTINEL_NO_FENCE' || malformed.startsWith('```JSON')) write(f.file, malformed);
++    const s = await collectSnapshot({ controlRoot: f.root, now }, deps(f.raw));
++    assert.equal(s.reviews.length, 0, malformed); assert.equal(s.errors.filter(e => e.code === 'REVIEW_READ_ERROR').length, 1, malformed); assert.doesNotMatch(JSON.stringify(s), /SENTINEL_/);
++  }
++});
++test('Markdown review discovery requires exact in-directory task reference and preserves byte bounds', async t => {
++  const valid = reviewFence({ task_id: 'T-0001', commit: sha, verdict: 'APPROVE' });
++  for (const reference of [null, '../outside/T-0001-master.md', 'verification/other/T-0001-master.md']) {
++    const f = markdownReviewFixture(t, valid, reference); const s = await collectSnapshot({ controlRoot: f.root, now }, deps(f.raw)); assert.equal(s.reviews.length, 0, String(reference));
++  }
++  const f = markdownReviewFixture(t, valid); write(f.file, 'SENTINEL_OVERSIZE'.repeat(140000));
++  const s = await collectSnapshot({ controlRoot: f.root, now }, deps(f.raw)); assert.equal(s.reviews.length, 0); assert.ok(s.errors.some(e => e.code === 'REVIEW_READ_ERROR')); assert.doesNotMatch(JSON.stringify(s), /SENTINEL_/);
++});
++test('Markdown metadata cannot claim another task and realpath escape is never read', async t => {
++  const f = markdownReviewFixture(t, reviewFence({ task_id: 'T-0002', commit: sha, verdict: 'APPROVE' }));
++  const mismatch = await collectSnapshot({ controlRoot: f.root, now }, deps(f.raw)); assert.equal(mismatch.reviews.length, 0); assert.ok(mismatch.errors.some(e => e.code === 'REVIEW_READ_ERROR'));
++  write(f.file, reviewFence({ task_id: 'T-0001', commit: sha, verdict: 'APPROVE', secret: 'SENTINEL_ESCAPE' }));
++  const realpath = fs.realpathSync;
++  t.mock.method(fs, 'realpathSync', file => path.resolve(file) === path.resolve(f.file) ? path.join(f.root, 'outside.md') : realpath(file));
++  const escaped = await collectSnapshot({ controlRoot: f.root, now }, deps(f.raw)); assert.equal(escaped.reviews.length, 0); assert.doesNotMatch(JSON.stringify(escaped), /SENTINEL_ESCAPE/);
++});
+ test('changed main HEAD is freshly read; Git dirty/ancestry unknown rather than false', t => {
+   const root = temp(t); const metadata = path.join(root, 'plain-metadata-fixture'); write(path.join(metadata, 'HEAD'), 'ref: refs/heads/main'); write(path.join(metadata, 'refs/heads/main'), sha);
+   const first = readGitMetadata(root, [{ id: 'T-1', verifiedCommit: sha }], now, metadata); assert.equal(first[0].mainHead, sha); assert.equal(first[1].ancestryState, 'UNKNOWN'); assert.equal(first[0].dirty, 'UNKNOWN');
