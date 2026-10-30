@@ -258,6 +258,8 @@ export function usePairFlipSession({ level, mode, pairs, onComplete, paused = fa
 
   // ── 힌트 사용 — 무작위 매칭 안 된 쌍 1초 reveal ─────────────
   const useHint = useCallback(() => {
+    // 콜백마다 고정한 토큰을 카드에 붙인다. React가 updater를 재평가해도 다른 힌트와 섞이지 않는다.
+    const hintToken = Symbol('pairflip-hint')
     setSession((s) => {
       if (s.hintsUsed >= 2) return s
       if (s.phase !== 'idle' && s.phase !== 'reveal_first') return s
@@ -278,7 +280,7 @@ export function usePairFlipSession({ level, mode, pairs, onComplete, paused = fa
         hintsUsed: s.hintsUsed + 1,
         score: Math.max(0, s.score + PAIRFLIP_SCORE.hintPenalty),
         cards: s.cards.map((c) =>
-          pickedCardIds.includes(c.id) ? { ...c, state: 'flipped' } : c,
+          pickedCardIds.includes(c.id) ? { ...c, state: 'flipped', hintToken } : c,
         ),
       }
     })
@@ -286,8 +288,8 @@ export function usePairFlipSession({ level, mode, pairs, onComplete, paused = fa
       setSession((s) => ({
         ...s,
         cards: s.cards.map((c) => {
-          // 힌트로 노출된 카드만 다시 covered (매칭 등 다른 상태 변경은 보존)
-          if (c.state === 'flipped' && !s.selectedCardIds.includes(c.id)) {
+          // 이 힌트가 노출한 카드만 덮는다. 다른 힌트의 1초 노출과 선택·매칭은 보존한다.
+          if ((c as typeof c & { hintToken?: symbol }).hintToken === hintToken && c.state === 'flipped' && !s.selectedCardIds.includes(c.id)) {
             return { ...c, state: 'covered' as const }
           }
           return c
