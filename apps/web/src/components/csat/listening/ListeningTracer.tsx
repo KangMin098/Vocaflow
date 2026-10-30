@@ -7,7 +7,7 @@
 'use client'
 
 import { Check, CircleSlash, Link2, ShieldAlert, X } from 'lucide-react'
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 
 import { EXPOSURE_LABELS, EXPOSURE_LEVELS, canTransition, exposureView, type ExposureContext, type ExposureLevel } from '@/lib/csat/listening/exposure'
 import type { ClientTraceCandidate as TraceCandidate, ClientTraceFixture as ListeningTraceFixture } from '@/lib/csat/listening/fixtures'
@@ -98,9 +98,20 @@ export interface ListeningTracerProps {
 }
 
 export function ListeningTracer({ fixtures, initialKey, loadAnalysis, initialAnalysis, audioFactory, initialSnapshot }: ListeningTracerProps) {
-  const [analysis, setAnalysis] = useState<Record<string, AnalysisState>>(initialAnalysis ?? {})
   const fallbackKey = fixtures.some((f) => f.key === initialKey) ? (initialKey as string) : fixtures[0].key
   const [snap, setSnap] = useState<TracerSnapshot>(initialSnapshot ?? { selectedKey: fallbackKey, byItem: {} })
+  const [analysis, setAnalysis] = useState<Record<string, { scope: string; value: AnalysisState }>>(() =>
+    Object.fromEntries(fixtures.filter((f) => initialAnalysis?.[f.key]).map((f) => [f.key, {
+      scope: analysisScope(f, snap.byItem[f.key] ?? initialItemState()), value: initialAnalysis![f.key],
+    }])),
+  )
+  const mounted = useRef(true)
+  const requests = useRef(new Map<string, symbol>())
+  const automaticScope = useRef<{ scope: string; loader: typeof loadAnalysis } | null>(null)
+  useEffect(() => {
+    mounted.current = true
+    return () => { mounted.current = false }
+  }, [])
   const [hydrated, setHydrated] = useState(false)
   const skipLoad = useRef(initialSnapshot !== undefined)
   const [pickedCandidate, setPickedCandidate] = useState<string | null>(null)
@@ -133,23 +144,51 @@ export function ListeningTracer({ fixtures, initialKey, loadAnalysis, initialAna
 
   const baseFx = fixtures.find((f) => f.key === snap.selectedKey) ?? fixtures[0]
   const st: ItemTraceState = snap.byItem[baseFx.key] ?? initialItemState()
-  const an = analysis[baseFx.key]
+  const scope = analysisScope(baseFx, st)
+  const currentScope = useRef(scope)
+  currentScope.current = scope
+  const validScopesByKey = useRef(new Map<string, string>())
+  validScopesByKey.current = new Map(fixtures.map((fixture) => [fixture.key, analysisScope(fixture, snap.byItem[fixture.key] ?? initialItemState())]))
+  const validScopes = new Set(validScopesByKey.current.values())
+  for (const pendingScope of requests.current.keys()) {
+    if (!validScopes.has(pendingScope)) requests.current.delete(pendingScope)
+  }
+  const entry = analysis[baseFx.key]
+  const an = entry?.scope === scope ? entry.value : undefined
+  const analysisStatus = an?.status
   // 분석이 'open' 으로 도착했을 때만 정답이 담긴 픽스처로 바꾼다
   const fx = an?.status === 'open' ? an.fixture : baseFx
   const reveal = analysisReveal(an)
   const ctx: ExposureContext = { submitted: st.submitted, reveal }
 
-  // 제출(또는 제출 상태 복원) 뒤에만 서버에 분석을 묻는다
-  useEffect(() => {
-    if (!st.submitted || !loadAnalysis) return
+  // The synchronous token guards repeated input before React paints loading.
+  const requestAnalysis = useCallback(async () => {
+    if (!mounted.current || currentScope.current !== scope || !st.submitted || !loadAnalysis || requests.current.has(scope)) return
     const key = baseFx.key
-    if (analysis[key] && analysis[key].status !== 'idle') return
-    setAnalysis((p) => ({ ...p, [key]: { status: 'loading' } }))
-    loadAnalysis(key, st.judgments).then(
-      (r) => setAnalysis((p) => ({ ...p, [key]: toAnalysisState(key, r) })),
-      () => setAnalysis((p) => ({ ...p, [key]: { status: 'failure' } })),
-    )
-  }, [st.submitted, st.judgments, baseFx.key, loadAnalysis, analysis])
+    const token = Symbol('analysis-request')
+    requests.current.set(scope, token)
+    setAnalysis((p) => ({ ...p, [key]: { scope, value: { status: 'loading' } } }))
+    const valid = () => mounted.current && validScopesByKey.current.get(key) === scope && requests.current.get(scope) === token
+    try {
+      const result = await Promise.resolve().then(() => loadAnalysis(key, st.judgments))
+      if (valid()) setAnalysis((p) => ({ ...p, [key]: { scope, value: toAnalysisState(key, result) } }))
+    } catch {
+      if (valid()) setAnalysis((p) => ({ ...p, [key]: { scope, value: { status: 'failure' } } }))
+    } finally {
+      if (requests.current.get(scope) === token) requests.current.delete(scope)
+    }
+  }, [scope, st.submitted, st.judgments, loadAnalysis, baseFx.key])
+
+  // A stale loading entry is restarted when returning to that item, never stranded.
+  useEffect(() => {
+    const enteringScope = automaticScope.current?.scope !== scope || automaticScope.current.loader !== loadAnalysis
+    automaticScope.current = { scope, loader: loadAnalysis }
+    if (!st.submitted || !loadAnalysis) return
+    if (analysisStatus && analysisStatus !== 'idle' && analysisStatus !== 'loading') return
+    // Loading paints are not new attempts: a fast failure may settle before that paint.
+    if (analysisStatus === 'loading' && !enteringScope) return
+    void requestAnalysis()
+  }, [scope, st.submitted, loadAnalysis, analysisStatus, requestAnalysis])
   const level = shownLevel(st, ctx)
   const view = exposureView(st.level, ctx)
   const audio = useListeningAudio(fx.audio, audioFactory)
@@ -221,7 +260,7 @@ export function ListeningTracer({ fixtures, initialKey, loadAnalysis, initialAna
             서버·DB 연동 미검증
           </span>
           <span className="rounded-[var(--r-md)] border border-[var(--bd)] px-2 py-1 break-keep">로컬 자료 · 전사 검수 전(NOT_VERIFIED)</span>
-          <span className="rounded-[var(--r-md)] border border-[var(--bd)] px-2 py-1 break-keep">분석: {ANALYSIS_TEXT[an?.status ?? 'idle']}</span>
+          <span role="status" aria-live="polite" className="rounded-[var(--r-md)] border border-[var(--bd)] px-2 py-1 break-keep">분석: {ANALYSIS_TEXT[an?.status ?? 'idle']}</span>
         </div>
         <h1 className="text-[length:max(var(--csat-fs-min),calc(18.5px*var(--csat-fs-scale)))] font-bold leading-snug break-keep">{fx.stem}</h1>
         <p className="text-[length:max(var(--csat-fs-min),calc(15px*var(--csat-fs-scale)))] text-[var(--t2)] break-keep">{fx.prompt}</p>
@@ -430,6 +469,12 @@ export function ListeningTracer({ fixtures, initialKey, loadAnalysis, initialAna
             </p>
           )}
 
+          {st.submitted && an?.status === 'failure' && loadAnalysis ? (
+            <button type="button" className={`${BTN} ${OFF}`} onClick={() => { void requestAnalysis() }}>
+              분석 다시 불러오기
+            </button>
+          ) : null}
+
           {view.rationales ? (
             <section aria-label="분석과 비교" data-testid="compare" className="flex flex-col gap-2 border-t border-[var(--bd)] pt-2">
               <h3 className="text-[length:max(var(--csat-fs-min),calc(14px*var(--csat-fs-scale)))] font-bold">분석과 비교</h3>
@@ -473,6 +518,10 @@ export function ListeningTracer({ fixtures, initialKey, loadAnalysis, initialAna
       </div>
     </div>
   )
+}
+
+function analysisScope(fixture: ListeningTraceFixture, state: ItemTraceState): string {
+  return JSON.stringify([fixture, state.submitted, Object.keys(state.judgments).sort().map((id) => [id, state.judgments[id].verdict, state.judgments[id].utteranceId])])
 }
 
 function rankBelow(a: ExposureLevel, b: ExposureLevel): boolean {
