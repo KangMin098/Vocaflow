@@ -59,12 +59,20 @@ test('D8: Claude → Codex → Claude 왕복', () => {
   assert.equal(node('handoff.mjs', '--validate').status, 0)
   // Codex 가 아직 잠금을 못 잡는다 — Claude 가 놓아야 한다
   assert.equal(node('lock.mjs', 'acquire', 'codex', '--pid', String(holder.pid)).status, 3)
+  const locked = JSON.parse(node('handoff-inject.mjs', '--agent', 'codex').stdout).hookSpecificOutput
+  assert.equal(locked.hookEventName, 'SessionStart')
+  assert.match(locked.additionalContext, /\[잠금\].*claude/)
+  assert.match(locked.additionalContext, /\[인수인계 도착\] claude → codex/)
   assert.equal(node('lock.mjs', 'release', 'claude', '--pid', String(holder.pid)).status, 0)
 
   // ② Codex 세션 시작 — 주입을 받고, 이어졌는지 확인하고, 일한다
   const inj = node('handoff-inject.mjs', '--agent', 'codex')
-  assert.match(inj.stdout, /\[인수인계 도착\] claude → codex/)
-  assert.match(inj.stdout, /b\.txt 가 커밋된다/)
+  assert.equal(inj.status, 0)
+  assert.equal(inj.stderr, '')
+  const injected = JSON.parse(inj.stdout).hookSpecificOutput
+  assert.equal(injected.hookEventName, 'SessionStart')
+  assert.match(injected.additionalContext, /\[인수인계 도착\] claude → codex/)
+  assert.match(injected.additionalContext, /b\.txt 가 커밋된다/)
   assert.doesNotMatch(node('handoff-inject.mjs', '--agent', 'claude').stdout, /\[인수인계 도착\]/, '다른 에이전트에게 인수인계를 주입하지 않는다(개발 모드 안내는 별개)')
   assert.equal(node('handoff.mjs', '--verify').status, 0)
   assert.equal(node('handoff.mjs', '--ack', 'codex').status, 0)

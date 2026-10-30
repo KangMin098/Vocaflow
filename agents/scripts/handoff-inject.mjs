@@ -78,9 +78,17 @@ export function injection(agent) {
   return out.join('\n')
 }
 
+/** Codex parses bracket-prefixed text as JSON; Claude keeps its existing plain-text context. */
+export function sessionStartOutput(agent, text) {
+  if (!text) return ''
+  return (agent === 'codex'
+    ? JSON.stringify({ hookSpecificOutput: { hookEventName: 'SessionStart', additionalContext: text } })
+    : text) + '\n'
+}
+
 if (isMain(import.meta.url)) {
   const i = process.argv.indexOf('--agent')
-  const text = injection(i === -1 ? 'unknown' : process.argv[i + 1])
-  if (text) process.stdout.write(text + '\n')
+  const agent = i === -1 ? 'unknown' : process.argv[i + 1]
+  process.stdout.write(sessionStartOutput(agent, injection(agent)))
   process.exit(0)
 }

@@ -5,6 +5,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import test from 'node:test'
 import { ROOT } from '../lib.mjs'
+import { sessionStartOutput } from '../handoff-inject.mjs'
 
 const config = fs.readFileSync(path.join(ROOT, '.codex/config.toml'), 'utf8').replace(/\r\n/g, '\n')
 const shell = process.platform === 'win32' ? 'powershell.exe' : 'sh'
@@ -67,6 +68,18 @@ test('configured Codex guard denies destructive Git and unapproved DB deploy fro
 
 test('configured SessionStart resolves the current worktree from a subdirectory', () => {
   const output = invoke(handler('SessionStart'), path.join(ROOT, 'agents'), {})
-  assert.ok(output.length > 0)
-  assert.doesNotMatch(output, /MODULE_NOT_FOUND|Cannot find module/)
+  const result = JSON.parse(output)
+  assert.equal(result.hookSpecificOutput.hookEventName, 'SessionStart')
+  assert.ok(result.hookSpecificOutput.additionalContext.length > 0)
+  assert.doesNotMatch(result.hookSpecificOutput.additionalContext, /MODULE_NOT_FOUND|Cannot find module/)
+})
+
+test('SessionStart wraps Codex context losslessly and leaves Claude text unchanged', () => {
+  const text = '[개발 모드 LOCAL_FAST]\n[잠금] 다른 작업자\n"quoted" C:\\work\\project'
+  assert.deepEqual(JSON.parse(sessionStartOutput('codex', text)), {
+    hookSpecificOutput: { hookEventName: 'SessionStart', additionalContext: text },
+  })
+  assert.equal(sessionStartOutput('claude', text), text + '\n')
+  assert.equal(sessionStartOutput('codex', ''), '')
+  assert.equal(sessionStartOutput('claude', ''), '')
 })
