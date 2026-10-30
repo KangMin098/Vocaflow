@@ -108,5 +108,5 @@ export const unsupportedError: EchoError = {
   kind: 'unsupported',
   title: '이 브라우저에서는 따라읽기를 쓸 수 없어요',
   message:
-    '원어민 음성 합성에 필요한 WASM 을 이 브라우저가 지원하지 않아요. 최신 Chrome·Edge·Safari 에서 열면 바로 됩니다. 그동안은 받아쓰기로 같은 문장을 연습할 수 있어요.',
+    '이 브라우저에서는 원어민 음성 합성에 필요한 기능을 쓸 수 없어요. 다른 브라우저에서 다시 시도하거나, 같은 글로 받아쓰기를 준비해 보세요.',
 }
