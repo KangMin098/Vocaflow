@@ -1,0 +1,104 @@
+{
+  "task_id": "T-0274",
+  "owner_id": "codex-plan-batch-repair",
+  "child_thread_uuid": "01a18b43-c0c1-7960-8e84-bcafc23a5573",
+  "first_code_write_utc": "2026-10-30T06:54:19.5535315Z",
+  "observed_at": "2026-10-30T07:01:50.680Z",
+  "source": [
+    {
+      "path": "apps/web/src/components/plan/PlanClient.tsx",
+      "sha256": "3fe25e802e5880b49375b091e36316a612b37d2b0b8c948742932b36278829d0"
+    },
+    {
+      "path": "apps/web/src/components/plan/__tests__/plan-read-state.test.tsx",
+      "sha256": "d94bcd9c8c76ae4487a5c9a0c46857b1492b0e97f7694fa64fda03d99f849904"
+    }
+  ],
+  "commands": [
+    {
+      "command": "pnpm.cmd exec vitest related --run src/components/plan/PlanClient.tsx --exclude **/*.{integration,live}.test.ts",
+      "cwd": "apps/web",
+      "exit_code": 0,
+      "passed": 50,
+      "skipped": 0,
+      "artifact": {
+        "path": "D:/workspace/Vocaflow-main-serving/.vfc-runs/execution-plan/output/codex-execution/plan/unit.log",
+        "sha256": "15eb2229f29489fb0b06f60002d514be9d2b9710bc63615c7eaa5cf4b3f13106"
+      }
+    },
+    {
+      "command": "pnpm.cmd exec tsc --noEmit --incremental false -p .",
+      "cwd": "apps/web",
+      "exit_code": 0,
+      "stdout": "empty",
+      "evidence": "Execution tool session52328 completed exit0; empty output produces no Tee-Object log file."
+    },
+    {
+      "command": "pnpm.cmd exec eslint src/components/plan/PlanClient.tsx src/components/plan/__tests__/plan-read-state.test.tsx",
+      "cwd": "apps/web",
+      "exit_code": 0,
+      "stdout": "empty",
+      "evidence": "Execution tool session34728 completed exit0; empty output produces no Tee-Object log file."
+    },
+    {
+      "command": "node output/codex-execution/plan/build.mjs",
+      "cwd": ".",
+      "exit_code": 0,
+      "evidence": "Tool session32773; corrected/fixed-baseline/two mutants built; Tailwind CSS built."
+    },
+    {
+      "command": "node output/codex-execution/plan/probe.cjs",
+      "cwd": ".",
+      "exit_code": 0,
+      "corrected_passed": 12,
+      "corrected_total": 12,
+      "mutations": [
+        {
+          "variant": "baseline",
+          "expected_failures_observed": 8
+        },
+        {
+          "variant": "mutant-warning",
+          "expected_failures_observed": 2
+        },
+        {
+          "variant": "mutant-focus",
+          "expected_failures_observed": 6
+        }
+      ],
+      "artifact": {
+        "path": "D:/workspace/Vocaflow-main-serving/.vfc-runs/execution-plan/output/codex-execution/plan/browser-results.json",
+        "sha256": "bc65c5dff6a0a76579244c796296ac7791d69889924f2b22267bf53678619219"
+      }
+    },
+    {
+      "command": "node output/codex-execution/plan/general-probe.cjs",
+      "cwd": ".",
+      "exit_code": 0,
+      "passed": 4,
+      "total": 4,
+      "artifact": {
+        "path": "D:/workspace/Vocaflow-main-serving/.vfc-runs/execution-plan/output/codex-execution/plan/general-browser-results.json",
+        "sha256": "83ac118e375a87236a8e7030fc8a3f857c76842e457987afd1f1f88869f98166"
+      }
+    }
+  ],
+  "preparation_failures": [
+    {
+      "command": "pnpm exec vitest run ...",
+      "result": "PowerShell pnpm.ps1 refused by execution policy; used existing official pnpm.cmd launcher without changing policy."
+    },
+    {
+      "command": "first bounded probe launches",
+      "result": "Stopped with control-C: exact button label omitted existing count text, then write-completion awaited conditionally absent plan-writing-note; harness corrected before definitive run. Not product failures or passed runs."
+    }
+  ],
+  "limits": [
+    "Real app route/AuthDB/RLS/storage NOT_RUN",
+    "Live DB/network calls zero; savePlanItem is a mock and its call count is not DB writes",
+    "Actual web fonts/decorative illustration NOT_RUN; network denied",
+    "Screen-reader and real learner effects NOT_RUN",
+    "No commit, VFC evidence submission, final independent acceptance or integration by child"
+  ],
+  "unchanged_scope": "No server action, stored payload construction, owner guard, batch duplicate guard or generation check changed; source diff is confined to retaining batch notices and recognizing the initiating retry control."
+}

@@ -165,6 +165,8 @@ export function PlanClient({
   }
   const readGen = useRef(0)
   const retryRef = useRef<HTMLButtonElement | null>(null)
+  const batchRetryRef = useRef<HTMLButtonElement | null>(null)
+  const retryFocusTarget = useRef<HTMLButtonElement | null>(null)
   const headingRef = useRef<HTMLHeadingElement | null>(null)
   const focusAfterReload = useRef(false)
   // 재시도 성공 뒤 초점(r6) — 제목이 **실제로 그려져 초점을 받은 뒤에만** 표식을 지운다.
@@ -250,7 +252,10 @@ export function PlanClient({
     // 쓰기 중에는 재조회하지 않는다(r6) — 낡은 읽기 결과가 낙관적 변경을 덮지 않게 · 이미 재조회 중이면 다시 부르지 않는다(r8)
     if (writing || (reloadInFlight.current !== null && reloadInFlight.current === readGen.current)) return
     // 누른 순간 재시도 단추에 초점이 있었는가(r8) — 재조회 중 단추가 disabled 되면 초점이 풀리므로 시작할 때 기억한다
-    const fromRetry = typeof document !== 'undefined' && document.activeElement === retryRef.current
+    const retryButton = typeof document !== 'undefined'
+      ? [retryRef.current, batchRetryRef.current].find((button) => button !== null && document.activeElement === button) ?? null
+      : null
+    const fromRetry = retryButton !== null
     let succeeded = false
     const gen = ++readGen.current
     reloadInFlight.current = gen
@@ -301,7 +306,10 @@ export function PlanClient({
       if (reloadInFlight.current === gen) reloadInFlight.current = null
       if (gen === readGen.current) setReloading(false)
       // 키보드로 재시도했는데 다시 실패 · 예외(r10) — 단추가 다시 활성이 된 뒤 그 단추로 초점을 돌려준다(아래 effect)
-      if (fromRetry && !succeeded && gen === readGen.current) focusRetryAfter.current = true
+      if (fromRetry && !succeeded && gen === readGen.current) {
+        retryFocusTarget.current = retryButton
+        focusRetryAfter.current = true
+      }
     }
   }
   const [, startTransition] = useTransition()
@@ -344,9 +352,10 @@ export function PlanClient({
   // 재시도 실패 뒤 초점 복구(r10) — 단추가 다시 활성이고, 사용자가 초점을 다른 곳으로 옮기지 않았을 때(body)만
   useEffect(() => {
     if (!focusRetryAfter.current || reloading) return
-    const b = retryRef.current
-    if (!b || b.disabled) return
+    const b = retryFocusTarget.current
+    if (!b || !b.isConnected || b.disabled) return
     focusRetryAfter.current = false
+    retryFocusTarget.current = null
     const a = typeof document !== 'undefined' ? document.activeElement : null
     if (!a || a === document.body) b.focus()
   })
@@ -581,7 +590,7 @@ export function PlanClient({
     if (batchRunning.current || adding) return
     batchRunning.current = true
     setError(null)
-    setBatchResult(null)
+    // 앞선 batch의 미확인은 읽기 재확인이 성공할 때까지 안내도 유지한다.
     setAdding(true)
     startTransition(async () => {
       const savedIds: string[] = []
@@ -639,7 +648,12 @@ export function PlanClient({
       })
       if (unknown.length > 0) setUnknownIds((prev) => new Set([...prev, ...unknown.map((u) => u.id)]))
       const unprocessed = picks.slice(next).map((p) => p.title)
-      if (unknown.length > 0 || unprocessed.length > 0) setBatchResult({ saved: savedIds.length, unknown: unknown.map((u) => u.title), unprocessed })
+      setBatchResult((previous) => {
+        const unresolved = [...(previous?.unknown ?? []), ...unknown.map((u) => u.title)]
+        return unresolved.length > 0 || unprocessed.length > 0
+          ? { saved: savedIds.length, unknown: unresolved, unprocessed }
+          : null
+      })
       } finally {
         // 어떤 경로로 끝나도 담기 상태를 푼다(r10) — 남으면 읽기 재시도까지 잠긴다
         setAdding(false)
@@ -813,6 +827,7 @@ export function PlanClient({
               </p>
               <button
                 type="button"
+                ref={batchRetryRef}
                 onClick={() => void reloadPlan()}
                 disabled={writing || reloading}
                 data-testid="plan-batch-recheck"

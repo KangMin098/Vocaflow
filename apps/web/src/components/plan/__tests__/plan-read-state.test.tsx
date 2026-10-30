@@ -178,7 +178,8 @@ describe('리뷰 r5 — props 의 소유자 판정 · 재시도 성공 초점', 
   })
   it('[P2] 키보드 재시도 성공 → 계획 제목(tabIndex -1 · 링)으로 초점', () => {
     const x = src()
-    expect(x).toContain("const fromRetry = typeof document !== 'undefined' && document.activeElement === retryRef.current")
+    expect(x).toContain('[retryRef.current, batchRetryRef.current].find((button) => button !== null && document.activeElement === button)')
+    expect(x).toContain('const fromRetry = retryButton !== null')
     expect(x).toContain('if (fromRetry) focusAfterReload.current = true')
     // r6 — 표식은 제목이 실제로 초점을 받은 뒤에만 지운다(아래 r6 테스트)
     expect(x).toContain('el.focus()')
@@ -267,8 +268,8 @@ describe('리뷰 r10 — 쓰기 상태 반드시 해제 · 재시도 실패 뒤 
   })
   it('[P2] 키보드 재시도가 다시 실패하면 단추가 다시 활성이 된 뒤 그 단추로 초점(사용자가 옮기지 않았을 때만)', () => {
     const x = src()
-    expect(x).toContain('if (fromRetry && !succeeded && gen === readGen.current) focusRetryAfter.current = true')
-    expect(x).toMatch(/if \(!focusRetryAfter\.current \|\| reloading\) return\s*\n\s*const b = retryRef\.current\s*\n\s*if \(!b \|\| b\.disabled\) return/)
+    expect(x).toMatch(/if \(fromRetry && !succeeded && gen === readGen\.current\) \{\s*retryFocusTarget\.current = retryButton\s*focusRetryAfter\.current = true/)
+    expect(x).toMatch(/if \(!focusRetryAfter\.current \|\| reloading\) return\s*\n\s*const b = retryFocusTarget\.current\s*\n\s*if \(!b \|\| !b\.isConnected \|\| b\.disabled\) return/)
     expect(x).toContain('if (!a || a === document.body) b.focus()')
   })
 })
@@ -414,5 +415,17 @@ describe('T-0241 — 일괄 담기 결과: 저장됨 · 미확인 · 미처리',
     expect(batch()).toMatch(/if \(picks\.some\(\(p\) => unknownIds\.has\(p\.id\)\)\) \{\s*\n\s*setError\(/)
     expect(src()).toMatch(/setWriteUnknown\(false\)[\s\S]{0,200}setUnknownIds\(new Set\(\)\)\s*\n\s*setBatchResult\(null\)/)
     expect(src()).toContain('data-testid="plan-batch-recheck"')
+  })
+  it('후속 batch가 이전 미확인 안내를 지우지 않고, 성공적인 읽기만 안내를 해제한다', () => {
+    expect(batch()).not.toContain('setBatchResult(null)')
+    expect(batch()).toContain('const unresolved = [...(previous?.unknown ?? []), ...unknown.map((u) => u.title)]')
+    expect(batch()).toContain('{ saved: savedIds.length, unknown: unresolved, unprocessed }')
+    const x = src()
+    expect(x.match(/setBatchResult\(null\)/g)).toHaveLength(1)
+  })
+  it('두 읽기 재시도 단추는 서로 다른 ref를 사용한다', () => {
+    const x = src()
+    expect(x).toMatch(/ref=\{retryRef\}[\s\S]{0,240}data-testid="plan-read-retry"/)
+    expect(x).toMatch(/ref=\{batchRetryRef\}[\s\S]{0,160}data-testid="plan-batch-recheck"/)
   })
 })

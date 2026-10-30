@@ -1,0 +1,1936 @@
+{
+  "observed_at": "2026-10-30T07:00:33.960Z",
+  "environment": "Actual PlanClient and StoryAuthGuard; Auth/actions mocked; route-fulfilled Chromium; network denied; real AuthDB NOT_RUN",
+  "corrected_passed": 12,
+  "corrected_total": 12,
+  "mutations": [
+    {
+      "variant": "baseline",
+      "expected_failures_observed": 8
+    },
+    {
+      "variant": "mutant-warning",
+      "expected_failures_observed": 2
+    },
+    {
+      "variant": "mutant-focus",
+      "expected_failures_observed": 6
+    }
+  ],
+  "results": [
+    {
+      "variant": "corrected",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "scene": "warning",
+      "mode": "success",
+      "checks": {
+        "warning_during_next_batch": true,
+        "warning_after_next_success": true,
+        "unknown_count_one": true,
+        "retransmit_zero": true,
+        "confirmation_still_available": true,
+        "only_expected_save": true,
+        "no_page_errors": true,
+        "no_external_api_requests": true,
+        "touch_target_44": true,
+        "no_horizontal_overflow": true
+      },
+      "calls": [
+        "a1",
+        "a2"
+      ],
+      "screenshot": "warning-none-success-1280.png",
+      "errors": [],
+      "unexpected_requests": [],
+      "passed": true
+    },
+    {
+      "variant": "corrected",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "scene": "focus-success",
+      "mode": "success",
+      "target": "plan-batch-recheck",
+      "checks": {
+        "keyboard_reached": true,
+        "focus_destination": true,
+        "read_once": true,
+        "read_never_writes": true,
+        "warning_cleared": true,
+        "visible_focus": true,
+        "only_expected_save": true,
+        "no_page_errors": true,
+        "no_external_api_requests": true,
+        "no_horizontal_overflow": true
+      },
+      "writes_before": [
+        "false:a1"
+      ],
+      "active": "plan-heading",
+      "writes_after": [
+        "false:a1"
+      ],
+      "focus_style": {
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "outlineColor": "rgb(113, 75, 208)",
+        "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 2px, rgb(84, 47, 156) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+        "focusVisible": true
+      },
+      "calls": [
+        "a1"
+      ],
+      "screenshot": "focus-success-plan-batch-recheck-success-1280.png",
+      "errors": [],
+      "unexpected_requests": [],
+      "passed": true
+    },
+    {
+      "variant": "corrected",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "scene": "dual-focus",
+      "mode": "failed",
+      "target": "plan-batch-recheck",
+      "checks": {
+        "two_independent_controls": true,
+        "keyboard_reached": true,
+        "focus_destination": true,
+        "read_once": true,
+        "read_never_writes": true,
+        "unknown_retained": true,
+        "visible_focus": true,
+        "only_expected_save": true,
+        "no_page_errors": true,
+        "no_external_api_requests": true,
+        "touch_target_44": true,
+        "no_horizontal_overflow": true
+      },
+      "writes_before": [
+        "throw:a1"
+      ],
+      "active": "plan-batch-recheck",
+      "writes_after": [
+        "throw:a1"
+      ],
+      "focus_style": {
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "outlineColor": "rgba(0, 0, 0, 0)",
+        "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 1px, rgb(84, 47, 156) 0px 0px 0px 3px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+        "focusVisible": true
+      },
+      "calls": [
+        "a1"
+      ],
+      "screenshot": "dual-focus-plan-batch-recheck-failed-1280.png",
+      "errors": [],
+      "unexpected_requests": [],
+      "passed": true
+    },
+    {
+      "variant": "corrected",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "scene": "dual-focus",
+      "mode": "failed",
+      "target": "plan-read-retry",
+      "checks": {
+        "two_independent_controls": true,
+        "keyboard_reached": true,
+        "focus_destination": true,
+        "read_once": true,
+        "read_never_writes": true,
+        "unknown_retained": true,
+        "visible_focus": true,
+        "only_expected_save": true,
+        "no_page_errors": true,
+        "no_external_api_requests": true,
+        "touch_target_44": true,
+        "no_horizontal_overflow": true
+      },
+      "writes_before": [
+        "throw:a1"
+      ],
+      "active": "plan-read-retry",
+      "writes_after": [
+        "throw:a1"
+      ],
+      "focus_style": {
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "outlineColor": "rgba(0, 0, 0, 0)",
+        "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 1px, rgb(84, 47, 156) 0px 0px 0px 3px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+        "focusVisible": true
+      },
+      "calls": [
+        "a1"
+      ],
+      "screenshot": "dual-focus-plan-read-retry-failed-1280.png",
+      "errors": [],
+      "unexpected_requests": [],
+      "passed": true
+    },
+    {
+      "variant": "corrected",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "scene": "dual-focus",
+      "mode": "throw",
+      "target": "plan-batch-recheck",
+      "checks": {
+        "two_independent_controls": true,
+        "keyboard_reached": true,
+        "focus_destination": true,
+        "read_once": true,
+        "read_never_writes": true,
+        "unknown_retained": true,
+        "visible_focus": true,
+        "only_expected_save": true,
+        "no_page_errors": true,
+        "no_external_api_requests": true,
+        "touch_target_44": true,
+        "no_horizontal_overflow": true
+      },
+      "writes_before": [
+        "throw:a1"
+      ],
+      "active": "plan-batch-recheck",
+      "writes_after": [
+        "throw:a1"
+      ],
+      "focus_style": {
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "outlineColor": "rgba(0, 0, 0, 0)",
+        "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 1px, rgb(84, 47, 156) 0px 0px 0px 3px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+        "focusVisible": true
+      },
+      "calls": [
+        "a1"
+      ],
+      "screenshot": "dual-focus-plan-batch-recheck-throw-1280.png",
+      "errors": [],
+      "unexpected_requests": [],
+      "passed": true
+    },
+    {
+      "variant": "corrected",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "scene": "dual-focus",
+      "mode": "throw",
+      "target": "plan-read-retry",
+      "checks": {
+        "two_independent_controls": true,
+        "keyboard_reached": true,
+        "focus_destination": true,
+        "read_once": true,
+        "read_never_writes": true,
+        "unknown_retained": true,
+        "visible_focus": true,
+        "only_expected_save": true,
+        "no_page_errors": true,
+        "no_external_api_requests": true,
+        "touch_target_44": true,
+        "no_horizontal_overflow": true
+      },
+      "writes_before": [
+        "throw:a1"
+      ],
+      "active": "plan-read-retry",
+      "writes_after": [
+        "throw:a1"
+      ],
+      "focus_style": {
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "outlineColor": "rgba(0, 0, 0, 0)",
+        "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 1px, rgb(84, 47, 156) 0px 0px 0px 3px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+        "focusVisible": true
+      },
+      "calls": [
+        "a1"
+      ],
+      "screenshot": "dual-focus-plan-read-retry-throw-1280.png",
+      "errors": [],
+      "unexpected_requests": [],
+      "passed": true
+    },
+    {
+      "variant": "corrected",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "scene": "warning",
+      "mode": "success",
+      "checks": {
+        "warning_during_next_batch": true,
+        "warning_after_next_success": true,
+        "unknown_count_one": true,
+        "retransmit_zero": true,
+        "confirmation_still_available": true,
+        "only_expected_save": true,
+        "no_page_errors": true,
+        "no_external_api_requests": true,
+        "touch_target_44": true,
+        "no_horizontal_overflow": true
+      },
+      "calls": [
+        "a1",
+        "a2"
+      ],
+      "screenshot": "warning-none-success-1440.png",
+      "errors": [],
+      "unexpected_requests": [],
+      "passed": true
+    },
+    {
+      "variant": "corrected",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "scene": "focus-success",
+      "mode": "success",
+      "target": "plan-batch-recheck",
+      "checks": {
+        "keyboard_reached": true,
+        "focus_destination": true,
+        "read_once": true,
+        "read_never_writes": true,
+        "warning_cleared": true,
+        "visible_focus": true,
+        "only_expected_save": true,
+        "no_page_errors": true,
+        "no_external_api_requests": true,
+        "no_horizontal_overflow": true
+      },
+      "writes_before": [
+        "false:a1"
+      ],
+      "active": "plan-heading",
+      "writes_after": [
+        "false:a1"
+      ],
+      "focus_style": {
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "outlineColor": "rgb(113, 75, 208)",
+        "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 2px, rgb(84, 47, 156) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+        "focusVisible": true
+      },
+      "calls": [
+        "a1"
+      ],
+      "screenshot": "focus-success-plan-batch-recheck-success-1440.png",
+      "errors": [],
+      "unexpected_requests": [],
+      "passed": true
+    },
+    {
+      "variant": "corrected",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "scene": "dual-focus",
+      "mode": "failed",
+      "target": "plan-batch-recheck",
+      "checks": {
+        "two_independent_controls": true,
+        "keyboard_reached": true,
+        "focus_destination": true,
+        "read_once": true,
+        "read_never_writes": true,
+        "unknown_retained": true,
+        "visible_focus": true,
+        "only_expected_save": true,
+        "no_page_errors": true,
+        "no_external_api_requests": true,
+        "touch_target_44": true,
+        "no_horizontal_overflow": true
+      },
+      "writes_before": [
+        "throw:a1"
+      ],
+      "active": "plan-batch-recheck",
+      "writes_after": [
+        "throw:a1"
+      ],
+      "focus_style": {
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "outlineColor": "rgba(0, 0, 0, 0)",
+        "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 1px, rgb(84, 47, 156) 0px 0px 0px 3px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+        "focusVisible": true
+      },
+      "calls": [
+        "a1"
+      ],
+      "screenshot": "dual-focus-plan-batch-recheck-failed-1440.png",
+      "errors": [],
+      "unexpected_requests": [],
+      "passed": true
+    },
+    {
+      "variant": "corrected",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "scene": "dual-focus",
+      "mode": "failed",
+      "target": "plan-read-retry",
+      "checks": {
+        "two_independent_controls": true,
+        "keyboard_reached": true,
+        "focus_destination": true,
+        "read_once": true,
+        "read_never_writes": true,
+        "unknown_retained": true,
+        "visible_focus": true,
+        "only_expected_save": true,
+        "no_page_errors": true,
+        "no_external_api_requests": true,
+        "touch_target_44": true,
+        "no_horizontal_overflow": true
+      },
+      "writes_before": [
+        "throw:a1"
+      ],
+      "active": "plan-read-retry",
+      "writes_after": [
+        "throw:a1"
+      ],
+      "focus_style": {
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "outlineColor": "rgba(0, 0, 0, 0)",
+        "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 1px, rgb(84, 47, 156) 0px 0px 0px 3px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+        "focusVisible": true
+      },
+      "calls": [
+        "a1"
+      ],
+      "screenshot": "dual-focus-plan-read-retry-failed-1440.png",
+      "errors": [],
+      "unexpected_requests": [],
+      "passed": true
+    },
+    {
+      "variant": "corrected",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "scene": "dual-focus",
+      "mode": "throw",
+      "target": "plan-batch-recheck",
+      "checks": {
+        "two_independent_controls": true,
+        "keyboard_reached": true,
+        "focus_destination": true,
+        "read_once": true,
+        "read_never_writes": true,
+        "unknown_retained": true,
+        "visible_focus": true,
+        "only_expected_save": true,
+        "no_page_errors": true,
+        "no_external_api_requests": true,
+        "touch_target_44": true,
+        "no_horizontal_overflow": true
+      },
+      "writes_before": [
+        "throw:a1"
+      ],
+      "active": "plan-batch-recheck",
+      "writes_after": [
+        "throw:a1"
+      ],
+      "focus_style": {
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "outlineColor": "rgba(0, 0, 0, 0)",
+        "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 1px, rgb(84, 47, 156) 0px 0px 0px 3px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+        "focusVisible": true
+      },
+      "calls": [
+        "a1"
+      ],
+      "screenshot": "dual-focus-plan-batch-recheck-throw-1440.png",
+      "errors": [],
+      "unexpected_requests": [],
+      "passed": true
+    },
+    {
+      "variant": "corrected",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "scene": "dual-focus",
+      "mode": "throw",
+      "target": "plan-read-retry",
+      "checks": {
+        "two_independent_controls": true,
+        "keyboard_reached": true,
+        "focus_destination": true,
+        "read_once": true,
+        "read_never_writes": true,
+        "unknown_retained": true,
+        "visible_focus": true,
+        "only_expected_save": true,
+        "no_page_errors": true,
+        "no_external_api_requests": true,
+        "touch_target_44": true,
+        "no_horizontal_overflow": true
+      },
+      "writes_before": [
+        "throw:a1"
+      ],
+      "active": "plan-read-retry",
+      "writes_after": [
+        "throw:a1"
+      ],
+      "focus_style": {
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "outlineColor": "rgba(0, 0, 0, 0)",
+        "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 1px, rgb(84, 47, 156) 0px 0px 0px 3px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+        "focusVisible": true
+      },
+      "calls": [
+        "a1"
+      ],
+      "screenshot": "dual-focus-plan-read-retry-throw-1440.png",
+      "errors": [],
+      "unexpected_requests": [],
+      "passed": true
+    },
+    {
+      "variant": "baseline",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "scene": "warning",
+      "mode": "success",
+      "checks": {
+        "warning_during_next_batch": false,
+        "warning_after_next_success": false,
+        "unknown_count_one": false,
+        "retransmit_zero": true,
+        "confirmation_still_available": false,
+        "only_expected_save": true,
+        "no_page_errors": true,
+        "no_external_api_requests": true
+      },
+      "calls": [
+        "a1",
+        "a2"
+      ],
+      "errors": [],
+      "unexpected_requests": [],
+      "passed": false
+    },
+    {
+      "variant": "baseline",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "scene": "focus-success",
+      "mode": "success",
+      "target": "plan-batch-recheck",
+      "checks": {
+        "keyboard_reached": true,
+        "focus_destination": false,
+        "read_once": true,
+        "read_never_writes": true,
+        "warning_cleared": true,
+        "visible_focus": false,
+        "only_expected_save": true,
+        "no_page_errors": true,
+        "no_external_api_requests": true
+      },
+      "writes_before": [
+        "false:a1"
+      ],
+      "active": null,
+      "writes_after": [
+        "false:a1"
+      ],
+      "focus_style": {
+        "outlineStyle": "none",
+        "outlineWidth": "3px",
+        "outlineColor": "rgb(57, 51, 63)",
+        "boxShadow": "none",
+        "focusVisible": false
+      },
+      "calls": [
+        "a1"
+      ],
+      "errors": [],
+      "unexpected_requests": [],
+      "passed": false
+    },
+    {
+      "variant": "baseline",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "scene": "dual-focus",
+      "mode": "failed",
+      "target": "plan-batch-recheck",
+      "checks": {
+        "two_independent_controls": true,
+        "keyboard_reached": true,
+        "focus_destination": false,
+        "read_once": true,
+        "read_never_writes": true,
+        "unknown_retained": true,
+        "visible_focus": false,
+        "only_expected_save": true,
+        "no_page_errors": true,
+        "no_external_api_requests": true
+      },
+      "writes_before": [
+        "throw:a1"
+      ],
+      "active": null,
+      "writes_after": [
+        "throw:a1"
+      ],
+      "focus_style": {
+        "outlineStyle": "none",
+        "outlineWidth": "3px",
+        "outlineColor": "rgb(57, 51, 63)",
+        "boxShadow": "none",
+        "focusVisible": false
+      },
+      "calls": [
+        "a1"
+      ],
+      "errors": [],
+      "unexpected_requests": [],
+      "passed": false
+    },
+    {
+      "variant": "baseline",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "scene": "dual-focus",
+      "mode": "failed",
+      "target": "plan-read-retry",
+      "checks": {
+        "two_independent_controls": true,
+        "keyboard_reached": true,
+        "focus_destination": true,
+        "read_once": true,
+        "read_never_writes": true,
+        "unknown_retained": true,
+        "visible_focus": true,
+        "only_expected_save": true,
+        "no_page_errors": true,
+        "no_external_api_requests": true
+      },
+      "writes_before": [
+        "throw:a1"
+      ],
+      "active": "plan-read-retry",
+      "writes_after": [
+        "throw:a1"
+      ],
+      "focus_style": {
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "outlineColor": "rgba(0, 0, 0, 0)",
+        "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 1px, rgb(84, 47, 156) 0px 0px 0px 3px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+        "focusVisible": true
+      },
+      "calls": [
+        "a1"
+      ],
+      "errors": [],
+      "unexpected_requests": [],
+      "passed": true
+    },
+    {
+      "variant": "baseline",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "scene": "dual-focus",
+      "mode": "throw",
+      "target": "plan-batch-recheck",
+      "checks": {
+        "two_independent_controls": true,
+        "keyboard_reached": true,
+        "focus_destination": false,
+        "read_once": true,
+        "read_never_writes": true,
+        "unknown_retained": true,
+        "visible_focus": false,
+        "only_expected_save": true,
+        "no_page_errors": true,
+        "no_external_api_requests": true
+      },
+      "writes_before": [
+        "throw:a1"
+      ],
+      "active": null,
+      "writes_after": [
+        "throw:a1"
+      ],
+      "focus_style": {
+        "outlineStyle": "none",
+        "outlineWidth": "3px",
+        "outlineColor": "rgb(57, 51, 63)",
+        "boxShadow": "none",
+        "focusVisible": false
+      },
+      "calls": [
+        "a1"
+      ],
+      "errors": [],
+      "unexpected_requests": [],
+      "passed": false
+    },
+    {
+      "variant": "baseline",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "scene": "dual-focus",
+      "mode": "throw",
+      "target": "plan-read-retry",
+      "checks": {
+        "two_independent_controls": true,
+        "keyboard_reached": true,
+        "focus_destination": true,
+        "read_once": true,
+        "read_never_writes": true,
+        "unknown_retained": true,
+        "visible_focus": true,
+        "only_expected_save": true,
+        "no_page_errors": true,
+        "no_external_api_requests": true
+      },
+      "writes_before": [
+        "throw:a1"
+      ],
+      "active": "plan-read-retry",
+      "writes_after": [
+        "throw:a1"
+      ],
+      "focus_style": {
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "outlineColor": "rgba(0, 0, 0, 0)",
+        "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 1px, rgb(84, 47, 156) 0px 0px 0px 3px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+        "focusVisible": true
+      },
+      "calls": [
+        "a1"
+      ],
+      "errors": [],
+      "unexpected_requests": [],
+      "passed": true
+    },
+    {
+      "variant": "baseline",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "scene": "warning",
+      "mode": "success",
+      "checks": {
+        "warning_during_next_batch": false,
+        "warning_after_next_success": false,
+        "unknown_count_one": false,
+        "retransmit_zero": true,
+        "confirmation_still_available": false,
+        "only_expected_save": true,
+        "no_page_errors": true,
+        "no_external_api_requests": true
+      },
+      "calls": [
+        "a1",
+        "a2"
+      ],
+      "errors": [],
+      "unexpected_requests": [],
+      "passed": false
+    },
+    {
+      "variant": "baseline",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "scene": "focus-success",
+      "mode": "success",
+      "target": "plan-batch-recheck",
+      "checks": {
+        "keyboard_reached": true,
+        "focus_destination": false,
+        "read_once": true,
+        "read_never_writes": true,
+        "warning_cleared": true,
+        "visible_focus": false,
+        "only_expected_save": true,
+        "no_page_errors": true,
+        "no_external_api_requests": true
+      },
+      "writes_before": [
+        "false:a1"
+      ],
+      "active": null,
+      "writes_after": [
+        "false:a1"
+      ],
+      "focus_style": {
+        "outlineStyle": "none",
+        "outlineWidth": "3px",
+        "outlineColor": "rgb(57, 51, 63)",
+        "boxShadow": "none",
+        "focusVisible": false
+      },
+      "calls": [
+        "a1"
+      ],
+      "errors": [],
+      "unexpected_requests": [],
+      "passed": false
+    },
+    {
+      "variant": "baseline",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "scene": "dual-focus",
+      "mode": "failed",
+      "target": "plan-batch-recheck",
+      "checks": {
+        "two_independent_controls": true,
+        "keyboard_reached": true,
+        "focus_destination": false,
+        "read_once": true,
+        "read_never_writes": true,
+        "unknown_retained": true,
+        "visible_focus": false,
+        "only_expected_save": true,
+        "no_page_errors": true,
+        "no_external_api_requests": true
+      },
+      "writes_before": [
+        "throw:a1"
+      ],
+      "active": null,
+      "writes_after": [
+        "throw:a1"
+      ],
+      "focus_style": {
+        "outlineStyle": "none",
+        "outlineWidth": "3px",
+        "outlineColor": "rgb(57, 51, 63)",
+        "boxShadow": "none",
+        "focusVisible": false
+      },
+      "calls": [
+        "a1"
+      ],
+      "errors": [],
+      "unexpected_requests": [],
+      "passed": false
+    },
+    {
+      "variant": "baseline",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "scene": "dual-focus",
+      "mode": "failed",
+      "target": "plan-read-retry",
+      "checks": {
+        "two_independent_controls": true,
+        "keyboard_reached": true,
+        "focus_destination": true,
+        "read_once": true,
+        "read_never_writes": true,
+        "unknown_retained": true,
+        "visible_focus": true,
+        "only_expected_save": true,
+        "no_page_errors": true,
+        "no_external_api_requests": true
+      },
+      "writes_before": [
+        "throw:a1"
+      ],
+      "active": "plan-read-retry",
+      "writes_after": [
+        "throw:a1"
+      ],
+      "focus_style": {
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "outlineColor": "rgba(0, 0, 0, 0)",
+        "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 1px, rgb(84, 47, 156) 0px 0px 0px 3px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+        "focusVisible": true
+      },
+      "calls": [
+        "a1"
+      ],
+      "errors": [],
+      "unexpected_requests": [],
+      "passed": true
+    },
+    {
+      "variant": "baseline",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "scene": "dual-focus",
+      "mode": "throw",
+      "target": "plan-batch-recheck",
+      "checks": {
+        "two_independent_controls": true,
+        "keyboard_reached": true,
+        "focus_destination": false,
+        "read_once": true,
+        "read_never_writes": true,
+        "unknown_retained": true,
+        "visible_focus": false,
+        "only_expected_save": true,
+        "no_page_errors": true,
+        "no_external_api_requests": true
+      },
+      "writes_before": [
+        "throw:a1"
+      ],
+      "active": null,
+      "writes_after": [
+        "throw:a1"
+      ],
+      "focus_style": {
+        "outlineStyle": "none",
+        "outlineWidth": "3px",
+        "outlineColor": "rgb(57, 51, 63)",
+        "boxShadow": "none",
+        "focusVisible": false
+      },
+      "calls": [
+        "a1"
+      ],
+      "errors": [],
+      "unexpected_requests": [],
+      "passed": false
+    },
+    {
+      "variant": "baseline",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "scene": "dual-focus",
+      "mode": "throw",
+      "target": "plan-read-retry",
+      "checks": {
+        "two_independent_controls": true,
+        "keyboard_reached": true,
+        "focus_destination": true,
+        "read_once": true,
+        "read_never_writes": true,
+        "unknown_retained": true,
+        "visible_focus": true,
+        "only_expected_save": true,
+        "no_page_errors": true,
+        "no_external_api_requests": true
+      },
+      "writes_before": [
+        "throw:a1"
+      ],
+      "active": "plan-read-retry",
+      "writes_after": [
+        "throw:a1"
+      ],
+      "focus_style": {
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "outlineColor": "rgba(0, 0, 0, 0)",
+        "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 1px, rgb(84, 47, 156) 0px 0px 0px 3px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+        "focusVisible": true
+      },
+      "calls": [
+        "a1"
+      ],
+      "errors": [],
+      "unexpected_requests": [],
+      "passed": true
+    },
+    {
+      "variant": "mutant-warning",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "scene": "warning",
+      "mode": "success",
+      "checks": {
+        "warning_during_next_batch": false,
+        "warning_after_next_success": false,
+        "unknown_count_one": false,
+        "retransmit_zero": true,
+        "confirmation_still_available": false,
+        "only_expected_save": true,
+        "no_page_errors": true,
+        "no_external_api_requests": true
+      },
+      "calls": [
+        "a1",
+        "a2"
+      ],
+      "errors": [],
+      "unexpected_requests": [],
+      "passed": false
+    },
+    {
+      "variant": "mutant-warning",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "scene": "focus-success",
+      "mode": "success",
+      "target": "plan-batch-recheck",
+      "checks": {
+        "keyboard_reached": true,
+        "focus_destination": true,
+        "read_once": true,
+        "read_never_writes": true,
+        "warning_cleared": true,
+        "visible_focus": true,
+        "only_expected_save": true,
+        "no_page_errors": true,
+        "no_external_api_requests": true
+      },
+      "writes_before": [
+        "false:a1"
+      ],
+      "active": "plan-heading",
+      "writes_after": [
+        "false:a1"
+      ],
+      "focus_style": {
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "outlineColor": "rgb(113, 75, 208)",
+        "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 2px, rgb(84, 47, 156) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+        "focusVisible": true
+      },
+      "calls": [
+        "a1"
+      ],
+      "errors": [],
+      "unexpected_requests": [],
+      "passed": true
+    },
+    {
+      "variant": "mutant-warning",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "scene": "dual-focus",
+      "mode": "failed",
+      "target": "plan-batch-recheck",
+      "checks": {
+        "two_independent_controls": true,
+        "keyboard_reached": true,
+        "focus_destination": true,
+        "read_once": true,
+        "read_never_writes": true,
+        "unknown_retained": true,
+        "visible_focus": true,
+        "only_expected_save": true,
+        "no_page_errors": true,
+        "no_external_api_requests": true
+      },
+      "writes_before": [
+        "throw:a1"
+      ],
+      "active": "plan-batch-recheck",
+      "writes_after": [
+        "throw:a1"
+      ],
+      "focus_style": {
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "outlineColor": "rgba(0, 0, 0, 0)",
+        "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 1px, rgb(84, 47, 156) 0px 0px 0px 3px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+        "focusVisible": true
+      },
+      "calls": [
+        "a1"
+      ],
+      "errors": [],
+      "unexpected_requests": [],
+      "passed": true
+    },
+    {
+      "variant": "mutant-warning",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "scene": "dual-focus",
+      "mode": "failed",
+      "target": "plan-read-retry",
+      "checks": {
+        "two_independent_controls": true,
+        "keyboard_reached": true,
+        "focus_destination": true,
+        "read_once": true,
+        "read_never_writes": true,
+        "unknown_retained": true,
+        "visible_focus": true,
+        "only_expected_save": true,
+        "no_page_errors": true,
+        "no_external_api_requests": true
+      },
+      "writes_before": [
+        "throw:a1"
+      ],
+      "active": "plan-read-retry",
+      "writes_after": [
+        "throw:a1"
+      ],
+      "focus_style": {
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "outlineColor": "rgba(0, 0, 0, 0)",
+        "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 1px, rgb(84, 47, 156) 0px 0px 0px 3px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+        "focusVisible": true
+      },
+      "calls": [
+        "a1"
+      ],
+      "errors": [],
+      "unexpected_requests": [],
+      "passed": true
+    },
+    {
+      "variant": "mutant-warning",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "scene": "dual-focus",
+      "mode": "throw",
+      "target": "plan-batch-recheck",
+      "checks": {
+        "two_independent_controls": true,
+        "keyboard_reached": true,
+        "focus_destination": true,
+        "read_once": true,
+        "read_never_writes": true,
+        "unknown_retained": true,
+        "visible_focus": true,
+        "only_expected_save": true,
+        "no_page_errors": true,
+        "no_external_api_requests": true
+      },
+      "writes_before": [
+        "throw:a1"
+      ],
+      "active": "plan-batch-recheck",
+      "writes_after": [
+        "throw:a1"
+      ],
+      "focus_style": {
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "outlineColor": "rgba(0, 0, 0, 0)",
+        "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 1px, rgb(84, 47, 156) 0px 0px 0px 3px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+        "focusVisible": true
+      },
+      "calls": [
+        "a1"
+      ],
+      "errors": [],
+      "unexpected_requests": [],
+      "passed": true
+    },
+    {
+      "variant": "mutant-warning",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "scene": "dual-focus",
+      "mode": "throw",
+      "target": "plan-read-retry",
+      "checks": {
+        "two_independent_controls": true,
+        "keyboard_reached": true,
+        "focus_destination": true,
+        "read_once": true,
+        "read_never_writes": true,
+        "unknown_retained": true,
+        "visible_focus": true,
+        "only_expected_save": true,
+        "no_page_errors": true,
+        "no_external_api_requests": true
+      },
+      "writes_before": [
+        "throw:a1"
+      ],
+      "active": "plan-read-retry",
+      "writes_after": [
+        "throw:a1"
+      ],
+      "focus_style": {
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "outlineColor": "rgba(0, 0, 0, 0)",
+        "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 1px, rgb(84, 47, 156) 0px 0px 0px 3px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+        "focusVisible": true
+      },
+      "calls": [
+        "a1"
+      ],
+      "errors": [],
+      "unexpected_requests": [],
+      "passed": true
+    },
+    {
+      "variant": "mutant-warning",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "scene": "warning",
+      "mode": "success",
+      "checks": {
+        "warning_during_next_batch": false,
+        "warning_after_next_success": false,
+        "unknown_count_one": false,
+        "retransmit_zero": true,
+        "confirmation_still_available": false,
+        "only_expected_save": true,
+        "no_page_errors": true,
+        "no_external_api_requests": true
+      },
+      "calls": [
+        "a1",
+        "a2"
+      ],
+      "errors": [],
+      "unexpected_requests": [],
+      "passed": false
+    },
+    {
+      "variant": "mutant-warning",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "scene": "focus-success",
+      "mode": "success",
+      "target": "plan-batch-recheck",
+      "checks": {
+        "keyboard_reached": true,
+        "focus_destination": true,
+        "read_once": true,
+        "read_never_writes": true,
+        "warning_cleared": true,
+        "visible_focus": true,
+        "only_expected_save": true,
+        "no_page_errors": true,
+        "no_external_api_requests": true
+      },
+      "writes_before": [
+        "false:a1"
+      ],
+      "active": "plan-heading",
+      "writes_after": [
+        "false:a1"
+      ],
+      "focus_style": {
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "outlineColor": "rgb(113, 75, 208)",
+        "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 2px, rgb(84, 47, 156) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+        "focusVisible": true
+      },
+      "calls": [
+        "a1"
+      ],
+      "errors": [],
+      "unexpected_requests": [],
+      "passed": true
+    },
+    {
+      "variant": "mutant-warning",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "scene": "dual-focus",
+      "mode": "failed",
+      "target": "plan-batch-recheck",
+      "checks": {
+        "two_independent_controls": true,
+        "keyboard_reached": true,
+        "focus_destination": true,
+        "read_once": true,
+        "read_never_writes": true,
+        "unknown_retained": true,
+        "visible_focus": true,
+        "only_expected_save": true,
+        "no_page_errors": true,
+        "no_external_api_requests": true
+      },
+      "writes_before": [
+        "throw:a1"
+      ],
+      "active": "plan-batch-recheck",
+      "writes_after": [
+        "throw:a1"
+      ],
+      "focus_style": {
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "outlineColor": "rgba(0, 0, 0, 0)",
+        "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 1px, rgb(84, 47, 156) 0px 0px 0px 3px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+        "focusVisible": true
+      },
+      "calls": [
+        "a1"
+      ],
+      "errors": [],
+      "unexpected_requests": [],
+      "passed": true
+    },
+    {
+      "variant": "mutant-warning",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "scene": "dual-focus",
+      "mode": "failed",
+      "target": "plan-read-retry",
+      "checks": {
+        "two_independent_controls": true,
+        "keyboard_reached": true,
+        "focus_destination": true,
+        "read_once": true,
+        "read_never_writes": true,
+        "unknown_retained": true,
+        "visible_focus": true,
+        "only_expected_save": true,
+        "no_page_errors": true,
+        "no_external_api_requests": true
+      },
+      "writes_before": [
+        "throw:a1"
+      ],
+      "active": "plan-read-retry",
+      "writes_after": [
+        "throw:a1"
+      ],
+      "focus_style": {
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "outlineColor": "rgba(0, 0, 0, 0)",
+        "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 1px, rgb(84, 47, 156) 0px 0px 0px 3px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+        "focusVisible": true
+      },
+      "calls": [
+        "a1"
+      ],
+      "errors": [],
+      "unexpected_requests": [],
+      "passed": true
+    },
+    {
+      "variant": "mutant-warning",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "scene": "dual-focus",
+      "mode": "throw",
+      "target": "plan-batch-recheck",
+      "checks": {
+        "two_independent_controls": true,
+        "keyboard_reached": true,
+        "focus_destination": true,
+        "read_once": true,
+        "read_never_writes": true,
+        "unknown_retained": true,
+        "visible_focus": true,
+        "only_expected_save": true,
+        "no_page_errors": true,
+        "no_external_api_requests": true
+      },
+      "writes_before": [
+        "throw:a1"
+      ],
+      "active": "plan-batch-recheck",
+      "writes_after": [
+        "throw:a1"
+      ],
+      "focus_style": {
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "outlineColor": "rgba(0, 0, 0, 0)",
+        "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 1px, rgb(84, 47, 156) 0px 0px 0px 3px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+        "focusVisible": true
+      },
+      "calls": [
+        "a1"
+      ],
+      "errors": [],
+      "unexpected_requests": [],
+      "passed": true
+    },
+    {
+      "variant": "mutant-warning",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "scene": "dual-focus",
+      "mode": "throw",
+      "target": "plan-read-retry",
+      "checks": {
+        "two_independent_controls": true,
+        "keyboard_reached": true,
+        "focus_destination": true,
+        "read_once": true,
+        "read_never_writes": true,
+        "unknown_retained": true,
+        "visible_focus": true,
+        "only_expected_save": true,
+        "no_page_errors": true,
+        "no_external_api_requests": true
+      },
+      "writes_before": [
+        "throw:a1"
+      ],
+      "active": "plan-read-retry",
+      "writes_after": [
+        "throw:a1"
+      ],
+      "focus_style": {
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "outlineColor": "rgba(0, 0, 0, 0)",
+        "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 1px, rgb(84, 47, 156) 0px 0px 0px 3px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+        "focusVisible": true
+      },
+      "calls": [
+        "a1"
+      ],
+      "errors": [],
+      "unexpected_requests": [],
+      "passed": true
+    },
+    {
+      "variant": "mutant-focus",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "scene": "warning",
+      "mode": "success",
+      "checks": {
+        "warning_during_next_batch": true,
+        "warning_after_next_success": true,
+        "unknown_count_one": true,
+        "retransmit_zero": true,
+        "confirmation_still_available": true,
+        "only_expected_save": true,
+        "no_page_errors": true,
+        "no_external_api_requests": true
+      },
+      "calls": [
+        "a1",
+        "a2"
+      ],
+      "errors": [],
+      "unexpected_requests": [],
+      "passed": true
+    },
+    {
+      "variant": "mutant-focus",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "scene": "focus-success",
+      "mode": "success",
+      "target": "plan-batch-recheck",
+      "checks": {
+        "keyboard_reached": true,
+        "focus_destination": false,
+        "read_once": true,
+        "read_never_writes": true,
+        "warning_cleared": true,
+        "visible_focus": false,
+        "only_expected_save": true,
+        "no_page_errors": true,
+        "no_external_api_requests": true
+      },
+      "writes_before": [
+        "false:a1"
+      ],
+      "active": null,
+      "writes_after": [
+        "false:a1"
+      ],
+      "focus_style": {
+        "outlineStyle": "none",
+        "outlineWidth": "3px",
+        "outlineColor": "rgb(57, 51, 63)",
+        "boxShadow": "none",
+        "focusVisible": false
+      },
+      "calls": [
+        "a1"
+      ],
+      "errors": [],
+      "unexpected_requests": [],
+      "passed": false
+    },
+    {
+      "variant": "mutant-focus",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "scene": "dual-focus",
+      "mode": "failed",
+      "target": "plan-batch-recheck",
+      "checks": {
+        "two_independent_controls": true,
+        "keyboard_reached": true,
+        "focus_destination": false,
+        "read_once": true,
+        "read_never_writes": true,
+        "unknown_retained": true,
+        "visible_focus": false,
+        "only_expected_save": true,
+        "no_page_errors": true,
+        "no_external_api_requests": true
+      },
+      "writes_before": [
+        "throw:a1"
+      ],
+      "active": null,
+      "writes_after": [
+        "throw:a1"
+      ],
+      "focus_style": {
+        "outlineStyle": "none",
+        "outlineWidth": "3px",
+        "outlineColor": "rgb(57, 51, 63)",
+        "boxShadow": "none",
+        "focusVisible": false
+      },
+      "calls": [
+        "a1"
+      ],
+      "errors": [],
+      "unexpected_requests": [],
+      "passed": false
+    },
+    {
+      "variant": "mutant-focus",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "scene": "dual-focus",
+      "mode": "failed",
+      "target": "plan-read-retry",
+      "checks": {
+        "two_independent_controls": true,
+        "keyboard_reached": true,
+        "focus_destination": true,
+        "read_once": true,
+        "read_never_writes": true,
+        "unknown_retained": true,
+        "visible_focus": true,
+        "only_expected_save": true,
+        "no_page_errors": true,
+        "no_external_api_requests": true
+      },
+      "writes_before": [
+        "throw:a1"
+      ],
+      "active": "plan-read-retry",
+      "writes_after": [
+        "throw:a1"
+      ],
+      "focus_style": {
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "outlineColor": "rgba(0, 0, 0, 0)",
+        "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 1px, rgb(84, 47, 156) 0px 0px 0px 3px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+        "focusVisible": true
+      },
+      "calls": [
+        "a1"
+      ],
+      "errors": [],
+      "unexpected_requests": [],
+      "passed": true
+    },
+    {
+      "variant": "mutant-focus",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "scene": "dual-focus",
+      "mode": "throw",
+      "target": "plan-batch-recheck",
+      "checks": {
+        "two_independent_controls": true,
+        "keyboard_reached": true,
+        "focus_destination": false,
+        "read_once": true,
+        "read_never_writes": true,
+        "unknown_retained": true,
+        "visible_focus": false,
+        "only_expected_save": true,
+        "no_page_errors": true,
+        "no_external_api_requests": true
+      },
+      "writes_before": [
+        "throw:a1"
+      ],
+      "active": null,
+      "writes_after": [
+        "throw:a1"
+      ],
+      "focus_style": {
+        "outlineStyle": "none",
+        "outlineWidth": "3px",
+        "outlineColor": "rgb(57, 51, 63)",
+        "boxShadow": "none",
+        "focusVisible": false
+      },
+      "calls": [
+        "a1"
+      ],
+      "errors": [],
+      "unexpected_requests": [],
+      "passed": false
+    },
+    {
+      "variant": "mutant-focus",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "scene": "dual-focus",
+      "mode": "throw",
+      "target": "plan-read-retry",
+      "checks": {
+        "two_independent_controls": true,
+        "keyboard_reached": true,
+        "focus_destination": true,
+        "read_once": true,
+        "read_never_writes": true,
+        "unknown_retained": true,
+        "visible_focus": true,
+        "only_expected_save": true,
+        "no_page_errors": true,
+        "no_external_api_requests": true
+      },
+      "writes_before": [
+        "throw:a1"
+      ],
+      "active": "plan-read-retry",
+      "writes_after": [
+        "throw:a1"
+      ],
+      "focus_style": {
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "outlineColor": "rgba(0, 0, 0, 0)",
+        "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 1px, rgb(84, 47, 156) 0px 0px 0px 3px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+        "focusVisible": true
+      },
+      "calls": [
+        "a1"
+      ],
+      "errors": [],
+      "unexpected_requests": [],
+      "passed": true
+    },
+    {
+      "variant": "mutant-focus",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "scene": "warning",
+      "mode": "success",
+      "checks": {
+        "warning_during_next_batch": true,
+        "warning_after_next_success": true,
+        "unknown_count_one": true,
+        "retransmit_zero": true,
+        "confirmation_still_available": true,
+        "only_expected_save": true,
+        "no_page_errors": true,
+        "no_external_api_requests": true
+      },
+      "calls": [
+        "a1",
+        "a2"
+      ],
+      "errors": [],
+      "unexpected_requests": [],
+      "passed": true
+    },
+    {
+      "variant": "mutant-focus",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "scene": "focus-success",
+      "mode": "success",
+      "target": "plan-batch-recheck",
+      "checks": {
+        "keyboard_reached": true,
+        "focus_destination": false,
+        "read_once": true,
+        "read_never_writes": true,
+        "warning_cleared": true,
+        "visible_focus": false,
+        "only_expected_save": true,
+        "no_page_errors": true,
+        "no_external_api_requests": true
+      },
+      "writes_before": [
+        "false:a1"
+      ],
+      "active": null,
+      "writes_after": [
+        "false:a1"
+      ],
+      "focus_style": {
+        "outlineStyle": "none",
+        "outlineWidth": "3px",
+        "outlineColor": "rgb(57, 51, 63)",
+        "boxShadow": "none",
+        "focusVisible": false
+      },
+      "calls": [
+        "a1"
+      ],
+      "errors": [],
+      "unexpected_requests": [],
+      "passed": false
+    },
+    {
+      "variant": "mutant-focus",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "scene": "dual-focus",
+      "mode": "failed",
+      "target": "plan-batch-recheck",
+      "checks": {
+        "two_independent_controls": true,
+        "keyboard_reached": true,
+        "focus_destination": false,
+        "read_once": true,
+        "read_never_writes": true,
+        "unknown_retained": true,
+        "visible_focus": false,
+        "only_expected_save": true,
+        "no_page_errors": true,
+        "no_external_api_requests": true
+      },
+      "writes_before": [
+        "throw:a1"
+      ],
+      "active": null,
+      "writes_after": [
+        "throw:a1"
+      ],
+      "focus_style": {
+        "outlineStyle": "none",
+        "outlineWidth": "3px",
+        "outlineColor": "rgb(57, 51, 63)",
+        "boxShadow": "none",
+        "focusVisible": false
+      },
+      "calls": [
+        "a1"
+      ],
+      "errors": [],
+      "unexpected_requests": [],
+      "passed": false
+    },
+    {
+      "variant": "mutant-focus",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "scene": "dual-focus",
+      "mode": "failed",
+      "target": "plan-read-retry",
+      "checks": {
+        "two_independent_controls": true,
+        "keyboard_reached": true,
+        "focus_destination": true,
+        "read_once": true,
+        "read_never_writes": true,
+        "unknown_retained": true,
+        "visible_focus": true,
+        "only_expected_save": true,
+        "no_page_errors": true,
+        "no_external_api_requests": true
+      },
+      "writes_before": [
+        "throw:a1"
+      ],
+      "active": "plan-read-retry",
+      "writes_after": [
+        "throw:a1"
+      ],
+      "focus_style": {
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "outlineColor": "rgba(0, 0, 0, 0)",
+        "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 1px, rgb(84, 47, 156) 0px 0px 0px 3px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+        "focusVisible": true
+      },
+      "calls": [
+        "a1"
+      ],
+      "errors": [],
+      "unexpected_requests": [],
+      "passed": true
+    },
+    {
+      "variant": "mutant-focus",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "scene": "dual-focus",
+      "mode": "throw",
+      "target": "plan-batch-recheck",
+      "checks": {
+        "two_independent_controls": true,
+        "keyboard_reached": true,
+        "focus_destination": false,
+        "read_once": true,
+        "read_never_writes": true,
+        "unknown_retained": true,
+        "visible_focus": false,
+        "only_expected_save": true,
+        "no_page_errors": true,
+        "no_external_api_requests": true
+      },
+      "writes_before": [
+        "throw:a1"
+      ],
+      "active": null,
+      "writes_after": [
+        "throw:a1"
+      ],
+      "focus_style": {
+        "outlineStyle": "none",
+        "outlineWidth": "3px",
+        "outlineColor": "rgb(57, 51, 63)",
+        "boxShadow": "none",
+        "focusVisible": false
+      },
+      "calls": [
+        "a1"
+      ],
+      "errors": [],
+      "unexpected_requests": [],
+      "passed": false
+    },
+    {
+      "variant": "mutant-focus",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "scene": "dual-focus",
+      "mode": "throw",
+      "target": "plan-read-retry",
+      "checks": {
+        "two_independent_controls": true,
+        "keyboard_reached": true,
+        "focus_destination": true,
+        "read_once": true,
+        "read_never_writes": true,
+        "unknown_retained": true,
+        "visible_focus": true,
+        "only_expected_save": true,
+        "no_page_errors": true,
+        "no_external_api_requests": true
+      },
+      "writes_before": [
+        "throw:a1"
+      ],
+      "active": "plan-read-retry",
+      "writes_after": [
+        "throw:a1"
+      ],
+      "focus_style": {
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "outlineColor": "rgba(0, 0, 0, 0)",
+        "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 1px, rgb(84, 47, 156) 0px 0px 0px 3px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+        "focusVisible": true
+      },
+      "calls": [
+        "a1"
+      ],
+      "errors": [],
+      "unexpected_requests": [],
+      "passed": true
+    }
+  ]
+}
