@@ -10,7 +10,10 @@
 import { AlertTriangle, ArrowLeft, ArrowRight, BookOpen, Check, Clock, Play, RefreshCw, Sparkles, X } from 'lucide-react'
 import Link from 'next/link'
 import { useSearchParams } from 'next/navigation'
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useContext, useEffect, useMemo, useRef, useState } from 'react'
+
+import { GameIdentityNotice } from '@/components/game/GameIdentityNotice'
+import { browserStoryAuthSource, StoryAuthSourceContext, useStoryAuthGuard, type StoryAuthGuard, type StoryAuthSource, type StoryAuthStatus } from '@/components/library/story/use-story-auth-guard'
 
 import { MOCK_PASSAGE, MOCK_SESSION } from './mock-data'
 import { scriptQuizSessionScope } from './session-scope'
@@ -71,6 +74,8 @@ const QUESTION_TIME_LIMIT = 30 // sec — 한 문제당 권장 시간
 // Component
 // ══════════════════════════════════════════════════════════════
 export interface ScriptQuizProps {
+  /** Cookie-verified page viewer; null is confirmed anonymous, omission is unverified. */
+  viewerId?: string | null
   /** 한국어 번역 보조 표시 여부 — hub 토글에서 결정 */
   showKorean?: boolean
   /** 스크립트 식별자 — 미지정 시 session.textTitle 을 stable key 로 사용 */
@@ -84,13 +89,19 @@ export interface ScriptQuizProps {
 }
 
 export function ScriptQuiz(props: ScriptQuizProps = {}) {
+  const injectedSource = useContext(StoryAuthSourceContext)
+  const authSource = useMemo(() => injectedSource ?? browserStoryAuthSource(), [injectedSource])
+  const { guard, status } = useStoryAuthGuard(props.viewerId ?? null, authSource)
   const session = props.session ?? MOCK_SESSION
   const passage = props.session ? props.passageText : MOCK_PASSAGE
+  // A changed account destroys the old quiz; returning to A does not restore it.
+  if (props.viewerId === undefined || status === 'changed') return <GameIdentityNotice status={status === 'changed' ? 'changed' : 'checking'} reopenHref="/scriptquiz" />
   // Reset before any question-index-dependent render; equal values retain progress.
-  return <ScriptQuizSession key={scriptQuizSessionScope(session, props.textId, passage)} {...props} />
+  return <ScriptQuizSession key={JSON.stringify([props.viewerId, scriptQuizSessionScope(session, props.textId, passage)])} {...props} guard={guard} authStatus={status} authSource={authSource} />
 }
 
-function ScriptQuizSession({ showKorean = false, textId, session: sessionProp, passageText, returnTo }: ScriptQuizProps) {
+interface BoundSessionProps extends ScriptQuizProps { guard: StoryAuthGuard; authStatus: StoryAuthStatus; authSource: StoryAuthSource }
+function ScriptQuizSession({ showKorean = false, textId, session: sessionProp, passageText, returnTo, viewerId, guard, authStatus, authSource }: BoundSessionProps) {
   const session = sessionProp ?? MOCK_SESSION
   const passage = sessionProp ? passageText : MOCK_PASSAGE
 
@@ -113,6 +124,38 @@ function ScriptQuizSession({ showKorean = false, textId, session: sessionProp, p
   const [evidencePick, setEvidencePick] = useState<EvidencePick>(null)
   const mounted = useRef(true)
   const feedbackTimer = useRef<number | null>(null)
+  const finishing = useRef(false)
+  const gradeAttempt = useRef(0)
+  const grading = useRef(false)
+  const pendingChecks = useRef(new Set<() => void>())
+  const permitted = (generation?: number) => mounted.current && (generation === undefined ? guard.status === 'same' : guard.isCurrent(generation))
+
+  function confirmViewer(): Promise<number | null> {
+    return new Promise((resolve) => {
+      let settled = false
+      let generation: number | null = null
+      let unsubscribe = () => {}
+      const finish = (value: number | null) => {
+        if (settled) return
+        settled = true
+        unsubscribe()
+        pendingChecks.current.delete(cancel)
+        resolve(value)
+      }
+      const cancel = () => finish(null)
+      const inspect = () => {
+        if (generation === null || guard.status === 'checking') return
+        finish(permitted(generation) ? generation : null)
+      }
+      pendingChecks.current.add(cancel)
+      unsubscribe = guard.subscribe(inspect)
+      try {
+        guard.recheck(authSource)
+        generation = guard.generation
+        inspect()
+      } catch { finish(null) }
+    })
+  }
 
   function clearFeedbackTimer() {
     if (feedbackTimer.current !== null) {
@@ -123,11 +166,24 @@ function ScriptQuizSession({ showKorean = false, textId, session: sessionProp, p
 
   useEffect(() => {
     mounted.current = true
+    const checks = pendingChecks.current
     return () => {
       mounted.current = false
       clearFeedbackTimer()
+      for (const cancel of [...checks]) cancel()
     }
   }, [])
+
+  useEffect(() => {
+    if (authStatus === 'same') return
+    gradeAttempt.current += 1
+    const wasGrading = grading.current
+    grading.current = false
+    clearFeedbackTimer()
+    setFeedback(null)
+    setAnswerState((value) => value === 'grading' ? 'idle' : value)
+    if (wasGrading) setSelectedIdx(null)
+  }, [authStatus])
 
   const currentQ = session.questions[currentIdx]
   const totalQ = session.questions.length
@@ -146,22 +202,24 @@ function ScriptQuizSession({ showKorean = false, textId, session: sessionProp, p
   // 채점을 기다리는 동안(`grading`)과 채점 실패 뒤에는 멈춘다 — 안 그러면 네트워크가
   // 죽은 동안 시간이 흘러 「시간 초과」가 다시 실패하는 고리가 된다.
   useEffect(() => {
-    if (screen !== 'question' || answerState !== 'idle' || gradeError) return
+    if (authStatus !== 'same' || screen !== 'question' || answerState !== 'idle' || gradeError) return
     if (secondsLeft <= 0) {
       void handleAnswer(-1) // 시간 초과
       return
     }
-    const t = setTimeout(() => { if (mounted.current) setSecondsLeft((s) => s - 1) }, 1000)
+    const generation = guard.token()
+    const t = setTimeout(() => { if (permitted(generation)) setSecondsLeft((s) => s - 1) }, 1000)
     return () => clearTimeout(t)
     // handleAnswer 는 currentIdx · currentQ 캡처 — 의도된 stale closure
     // (currentIdx 변경 시 secondsLeft가 리셋되어 useEffect 재실행)
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [secondsLeft, screen, answerState, gradeError])
+  }, [secondsLeft, screen, answerState, gradeError, authStatus])
 
   // ── 답한 뒤 Enter/Space 로 다음 ── (「다음」 버튼과 같은 동작 — 손을 안 옮겨도 되게)
   useEffect(() => {
     if (screen !== 'question' || answerState !== 'answered') return
     const handler = (e: KeyboardEvent) => {
+      if (!permitted()) return
       // 근거를 고르는 동안에는 Enter/Space 가 포커스된 문장 버튼을 누른다 — 다음으로 넘기지 않는다.
       if (pickingEvidence && evidenceChoice) {
         const num = parseInt(e.key, 10)
@@ -185,6 +243,7 @@ function ScriptQuizSession({ showKorean = false, textId, session: sessionProp, p
   useEffect(() => {
     if (screen !== 'question' || answerState !== 'idle') return
     const handler = (e: KeyboardEvent) => {
+      if (!permitted()) return
       const max = currentQ.options.length
       const num = parseInt(e.key, 10)
       if (!isNaN(num) && num >= 1 && num <= max) {
@@ -215,7 +274,8 @@ function ScriptQuizSession({ showKorean = false, textId, session: sessionProp, p
 
   // ── 시작 ──
   function startQuiz() {
-    if (!mounted.current || totalQ === 0) return
+    if (!permitted() || totalQ === 0 || (finishing.current && screen !== 'result')) return
+    finishing.current = false
     clearFeedbackTimer()
     setScreen('question')
     setCurrentIdx(0)
@@ -236,7 +296,10 @@ function ScriptQuizSession({ showKorean = false, textId, session: sessionProp, p
   //   그건 곧 **시작하기를 누르기 전에 페이지 소스에 정답표가 다 있었다**는 뜻이다.
   //   지금은 답을 서버로 보내고 정답·근거를 **그때 하나만** 받는다(DCP 와 같은 모양).
   async function handleAnswer(idx: number) {
-    if (!mounted.current || !currentQ || answerState !== 'idle') return
+    if (!permitted() || !currentQ || answerState !== 'idle' || grading.current || finishing.current) return
+    const generation = guard.token()
+    const attempt = ++gradeAttempt.current
+    grading.current = true
     const timeMs = Date.now() - questionStartedAt
     const q = currentQ
 
@@ -248,14 +311,16 @@ function ScriptQuizSession({ showKorean = false, textId, session: sessionProp, p
     try {
       res = await gradeScriptQuizAnswer(session.source, q.id, idx)
     } catch (e) {
-      if (!mounted.current) return
+      if (!permitted(generation) || attempt !== gradeAttempt.current) return
+      grading.current = false
       // 채점 실패를 오답으로 번역하지 않는다 — 다시 고를 수 있는 상태로 되돌린다.
       setGradeError(e instanceof Error ? e.message : '연결이 끊겼어요.')
       setSelectedIdx(null)
       setAnswerState('idle')
       return
     }
-    if (!mounted.current) return
+    if (!permitted(generation) || attempt !== gradeAttempt.current) return
+    grading.current = false
     if (!res.ok) {
       setGradeError(res.error)
       setSelectedIdx(null)
@@ -282,17 +347,16 @@ function ScriptQuizSession({ showKorean = false, textId, session: sessionProp, p
     clearFeedbackTimer()
     feedbackTimer.current = window.setTimeout(() => {
       feedbackTimer.current = null
-      if (mounted.current) setFeedback(null)
+      if (permitted(generation)) setFeedback(null)
     }, FEEDBACK_DURATION)
   }
 
   // ── 다음 문항 / 마무리 — 학습자가 누른다 ──
   function goNext() {
-    if (!mounted.current || answerState !== 'answered') return
+    if (!permitted() || answerState !== 'answered' || finishing.current) return
     clearFeedbackTimer()
     if (currentIdx + 1 >= totalQ) {
-      finishSession(answers)
-      setScreen('result')
+      void finishSession(answers)
       return
     }
     setCurrentIdx((i) => i + 1)
@@ -306,24 +370,19 @@ function ScriptQuizSession({ showKorean = false, textId, session: sessionProp, p
     setQuestionStartedAt(Date.now())
   }
 
-  function finishSession(finalAnswers: QuizAnswer[]) {
-    if (!mounted.current) return
+  async function finishSession(finalAnswers: QuizAnswer[]) {
+    if (!permitted() || finishing.current) return
+    finishing.current = true
+    const generation = guard.token()
     // §17 [4] L4d 통합 검증 — 텍스트 단위 결과 (Plan B)
     // textId 미지정 시 session.textTitle 을 stable key 로 사용 (Phase 2: real textId 교체)
     const correctCount = finalAnswers.filter((a) => a.isCorrect).length
     const totalCount = finalAnswers.length
     const accuracy = totalCount > 0 ? (correctCount / totalCount) * 100 : 0
-    pushPendingTextResult({
-      textId: textId ?? session.textTitle,
-      accuracy,
-      correctCount,
-      totalCount,
-      completedAt: new Date().toISOString(),
-      module: 'scriptquiz',
-    })
     // scores 영속화 (fire-and-forget) — sessionStorage pending 은 소비자가 없어
     // 여기서 직접 적재해야 daily_activity/최근활동/주간리포트에 반영된다.
-    void recordGameScore({
+    await recordGameScore({
+      expectedUserId: viewerId ?? null,
       module: 'scriptquiz',
       score: correctCount * 20,
       totalQuestions: totalCount,
@@ -335,6 +394,13 @@ function ScriptQuizSession({ showKorean = false, textId, session: sessionProp, p
       content: session.content,
       metadata: { textTitle: session.textTitle, textChapter: session.textChapter },
     })
+    // void completion is not proof of an INSERT. Recheck the live viewer before
+    // publishing any local pending/result state; a changed/failed baseline is not anonymous.
+    if (!permitted(generation)) return
+    const confirmedGeneration = await confirmViewer()
+    if (confirmedGeneration === null || !permitted(confirmedGeneration)) return
+    pushPendingTextResult({ textId: textId ?? session.textTitle, accuracy, correctCount, totalCount, completedAt: new Date().toISOString(), module: 'scriptquiz' })
+    setScreen('result')
   }
 
   // ── Result 통계 ──
@@ -348,6 +414,8 @@ function ScriptQuizSession({ showKorean = false, textId, session: sessionProp, p
         : 0
     return { correct, wrong, accuracy, avgTimeSec }
   }, [answers])
+
+  if (authStatus !== 'same') return <GameIdentityNotice status={authStatus} reopenHref="/scriptquiz" />
 
   return (
     <div className="relative min-h-screen overflow-hidden bg-[var(--bg2)]">
@@ -372,7 +440,7 @@ function ScriptQuizSession({ showKorean = false, textId, session: sessionProp, p
           showKorean={showKorean}
           evidenceChoice={evidenceChoice}
           evidencePick={evidencePick}
-          onEvidencePick={setEvidencePick}
+          onEvidencePick={(pick) => { if (permitted()) setEvidencePick(pick) }}
         />
       )}
 

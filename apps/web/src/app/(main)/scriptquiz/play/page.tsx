@@ -38,22 +38,33 @@ export default async function ScriptQuizPlayPage({
   let session: QuizSession | null = null
   let passageText: string | undefined
   const isBookPath = scope.kind === 'book'
+  let client: SupabaseClient<Database>
+  let viewerId: string | null
+  try {
+    client = (await createClient()) as unknown as SupabaseClient<Database>
+    const { data: { user }, error } = await client.auth.getUser()
+    if (error) throw error
+    viewerId = user?.id ?? null
+  } catch {
+    return (
+      <main role="alert" className="mx-auto flex min-h-[60vh] max-w-xl flex-col items-start justify-center gap-4 px-6 py-16 break-keep">
+        <h1 className="text-xl font-semibold">로그인 상태를 확인하지 못했어요</h1>
+        <p>계정을 확인한 뒤 퀴즈를 다시 열어 주세요. 결과를 기록하지 않았어요.</p>
+        <Link href="/scriptquiz" className="inline-flex min-h-[44px] items-center rounded-lg border px-5 py-3 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2">다른 퀴즈 고르기</Link>
+      </main>
+    )
+  }
 
   if (scope.kind === 'book') {
     // 큐레이션 챕터 퀴즈 — 공유(비로그인 게이트는 미들웨어). RPC 는 SECURITY DEFINER.
-    const client = (await createClient()) as unknown as SupabaseClient<Database>
     session = await fetchChapterQuizSession(client, scope.bookId, scope.chapterIdx)
     if (session && scope.textId)
-      passageText = await readOwnPassage(ownPassageDeps(client), scope.textId, { bookId: scope.bookId, chapterIdx: scope.chapterIdx })
+      passageText = await readOwnPassage(ownPassageDeps(client, viewerId), scope.textId, { bookId: scope.bookId, chapterIdx: scope.chapterIdx })
   } else if (scope.kind === 'text') {
     // 개인 스크립트 퀴즈 (quiz_questions · per user+text)
-    const client = (await createClient()) as unknown as SupabaseClient<Database>
-    const {
-      data: { user },
-    } = await client.auth.getUser()
-    if (user) {
-      session = await fetchQuizSession(client, user.id, scope.textId)
-      if (session) passageText = await readOwnPassage(ownPassageDeps(client), scope.textId, null)
+    if (viewerId) {
+      session = await fetchQuizSession(client, viewerId, scope.textId)
+      if (session) passageText = await readOwnPassage(ownPassageDeps(client, viewerId), scope.textId, null)
     }
   }
 
@@ -114,6 +125,7 @@ export default async function ScriptQuizPlayPage({
       {/* textId 는 점수 기록의 texts FK 로도 쓰인다 — 도서 챕터 경로는 예전처럼 비워 둔다(content_ref 로 귀속). */}
       <EvidenceReaderProvider value={readerContext}>
         <ScriptQuiz
+          viewerId={viewerId}
           showKorean={showKorean}
           textId={isBookPath ? undefined : textId}
           session={session ?? undefined}
@@ -125,10 +137,10 @@ export default async function ScriptQuizPlayPage({
   )
 }
 
-function ownPassageDeps(client: SupabaseClient<Database>): OwnPassageDeps {
+function ownPassageDeps(client: SupabaseClient<Database>, viewerId: string | null): OwnPassageDeps {
   const loose = client as unknown as SupabaseClient
   return {
-    currentUserId: async () => (await client.auth.getUser()).data.user?.id ?? null,
+    currentUserId: async () => viewerId,
     findOwnText: async (textId, userId) => {
       const { data, error } = await loose
         .from('texts')
