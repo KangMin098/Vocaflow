@@ -3,7 +3,7 @@
 import { describe, expect, it } from 'vitest'
 
 import { applySourceFilter, type SetMembership } from '@/lib/wordvault/source-filter'
-import { currentBrowseHref, parseStudyFilter, scopeSourceStudyWords, sourceStudyHref, sourceStudyReturnHref } from '@/lib/wordvault/source-study'
+import { applyConditionsThenCap, currentBrowseHref, parseStudyFilter, studyReopenHref, scopeSourceStudyWords, sourceStudyHref, sourceStudyReturnHref } from '@/lib/wordvault/source-study'
 
 const TA = '00000000-0000-4000-8000-0000000000a1'
 const TB = '00000000-0000-4000-8000-0000000000b1'
@@ -98,5 +98,44 @@ describe('복귀 · 진입 주소', () => {
     expect(parseStudyFilter(u.searchParams.get('filter'), u.searchParams.get('q') ?? undefined, u.searchParams.get('level') ?? undefined)).toMatchObject({ kind: 'source', filter: `set:${SA}`, query: 'har' })
     expect(sourceStudyReturnHref(u.searchParams.get('from'), `set:${SA}`)).toBe(from)
     expect(new URL(sourceStudyHref({ filter: `text:${TA}`, level: 'all', from: '/wordvault/browse' }), 'http://x').searchParams.has('level')).toBe(false)
+  })
+})
+
+describe('T-0272 일반 목록 검색 · 난이도 → 뜻 떠올리기', () => {
+  it('filter 없음/all + 검색 · 난이도 → all-scoped(같은 조건) · 조건 없는 주소는 기존 none', () => {
+    expect(parseStudyFilter('all', 'har')).toEqual({ kind: 'all-scoped', query: 'har', level: null })
+    expect(parseStudyFilter(undefined, undefined, 'b')).toMatchObject({ kind: 'all-scoped', query: '', level: { kind: 'class', value: 'b' } })
+    expect(parseStudyFilter('all', 'har', 'B1')).toMatchObject({ kind: 'all-scoped', query: 'har', level: { kind: 'cefr', value: 'B1' } })
+    expect(parseStudyFilter(undefined)).toEqual({ kind: 'none' })
+    expect(parseStudyFilter('all')).toEqual({ kind: 'none' })
+    expect(parseStudyFilter('all', '  ', 'all')).toEqual({ kind: 'none' })
+  })
+
+  it('잘못된 · 반복 조건은 전체 학습으로 넓히지 않는다(invalid)', () => {
+    expect(parseStudyFilter('all', ['a', 'b'])).toEqual({ kind: 'invalid' })
+    expect(parseStudyFilter('all', 'har', 'zz')).toEqual({ kind: 'invalid' })
+    expect(parseStudyFilter(undefined, undefined, ['a', 'b'])).toEqual({ kind: 'invalid' })
+  })
+
+  it('목록과 같은 낱말 집합: 검색 → 난이도 → 그 뒤 상한(상한 뒤의 적격 단어도 순서대로 들어온다)', () => {
+    const many = Array.from({ length: 60 }, (_, i) => w(100 + i, i % 2 ? `other${i}` : `har${i}`, null, null, i % 3 ? 'B1' : 'A1'))
+    const parsed = parseStudyFilter('all', 'har', 'b')
+    if (parsed.kind !== 'all-scoped') throw new Error('kind')
+    const r = applyConditionsThenCap(many, parsed, 50)
+    const expected = many.filter((x) => x.word.includes('har') && x.level === 'B1')
+    expect(r.total).toBe(expected.length)
+    expect(r.words.map((x) => x.id)).toEqual(expected.slice(0, 50).map((x) => x.id))
+    expect(applyConditionsThenCap(many, { query: 'zzz', level: null }, 50)).toEqual({ words: [], total: 0 })
+  })
+
+  it('진입 · 다시 열기 주소: filter=all 과 같은 q · level · 목록 복귀', () => {
+    const href = sourceStudyHref({ filter: 'all', query: 'har', level: 'b', from: '/wordvault/browse?filter=all&q=har&level=b' })
+    const u = new URL(href, 'https://x')
+    expect(u.pathname).toBe('/wordvault/study')
+    expect([u.searchParams.get('filter'), u.searchParams.get('q'), u.searchParams.get('level')]).toEqual(['all', 'har', 'b'])
+    const parsed = parseStudyFilter('all', 'har', 'b')
+    expect(studyReopenHref(parsed, 'all', 'b', '/wordvault/browse?q=har')).toBe('/wordvault/study?filter=all&q=har&level=b&from=%2Fwordvault%2Fbrowse%3Fq%3Dhar')
+    expect(sourceStudyReturnHref('/wordvault/browse?filter=all&q=har', '')).toBe('/wordvault/browse?filter=all&q=har')
+    expect(sourceStudyReturnHref(undefined, '')).toBe('/wordvault/browse')
   })
 })

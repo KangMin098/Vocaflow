@@ -428,6 +428,19 @@ export function WordVaultBrowseClient({
                 />
               )}
 
+              {/* ── 일반(전체) 목록에 검색 · 난이도가 걸려 있으면 그 결과 범위로 뜻 떠올리기(T-0272) — 조건이 없거나 결과 0개면 없다 ── */}
+              {scriptFilter === 'all' && !bookContext && (searchQuery.trim() !== '' || parseLevelParam(levelFilter) !== null) && (
+                <SourceRecallEntry
+                  href={sourceStudyHref({
+                    filter: 'all',
+                    query: searchQuery,
+                    level: levelFilter,
+                    from: currentBrowseHref(new URLSearchParams(searchParams?.toString() ?? ''), { filter: 'all', query: searchQuery, level: levelFilter }),
+                  })}
+                  count={words.length}
+                />
+              )}
+
               {/* ── 듣기 옵션 ── */}
               <ListenPanel
               allWords={words}
