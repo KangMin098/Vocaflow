@@ -28,7 +28,7 @@ describe('reviewed Grass evidence is exact revision-bound post-grade annotation 
   })
   it.each([
     ['267ef969-2a3a-4dc9-b6b7-a85246df543f', ITEMS[0]],
-    [ARTICLE, 'b69f287f-7d20-4770-8b88-8dfe0050ad0f'],
+    [ARTICLE, '00000000-0000-4000-8000-000000000099'],
     [null, ITEMS[0]], [ARTICLE, null],
   ])('wrong or absent identities %j/%j are unaffected', (article, item) => {
     expect(reviewedArticleEvidence(article, item, passage)).toBeUndefined()
@@ -59,5 +59,111 @@ describe('UTF16 supporting span safety', () => {
     for (const spans of [null, [], [[0, 5]], [[0, 5], null], [[0, 5, 6], [6, 10]]]) {
       expect(uniqueReviewedQuotes('alpha beta gamma', spans as never)).toBeUndefined()
     }
+  })
+})
+
+const REMAINING_REVIEWED_ITEMS = [
+  {
+    "articleId": "267ef969-2a3a-4dc9-b6b7-a85246df543f",
+    "itemId": "b69f287f-7d20-4770-8b88-8dfe0050ad0f",
+    "type": "title",
+    "payload": {
+      "choices": [
+        "The House Where Lincoln Went to Think",
+        "Five Kilometers by Horse Each Morning",
+        "How Washington Escaped the Summer Heat",
+        "The Soldiers' Home and Its Wide Grounds",
+        "Guarding a President During a Long War"
+      ],
+      "passage": "About five kilometers from the White House in Washington, D.C., stands an historic building closely linked to one of America’s most famous presidents: Abraham Lincoln. The building, known as President Lincoln's Cottage, is where Lincoln spent about one-fourth of his time while in office. And he made some very important decisions while there. Summertime can get very hot in Washington, D.C. So, President Lincoln used a country house to escape the worst of the heat. Each morning and evening, Lincoln rode between the two houses on horseback, unguarded. The trip took about thirty minutes. The large house he rode to was on the grounds of the Soldiers’ Home. The house stood on much higher ground than the White House, so the wind kept it cooler. It was also quiet -- a place to think. Lincoln spent much of his time there writing.",
+      "stem_ko": "다음 글의 제목으로 가장 적절한 것은?",
+      "underline": null,
+      "choice_language": "en",
+      "summary_sentence": null
+    },
+    "passageSha256": "780700b24cbb375bbf809cedac71ab31126c93afe2ea9f40ed7f2968c3d59b2a",
+    "spans": [
+      [
+        289,
+        343
+      ],
+      [
+        748,
+        832
+      ]
+    ]
+  },
+  {
+    "articleId": "267ef969-2a3a-4dc9-b6b7-a85246df543f",
+    "itemId": "b72011b0-91e1-46bc-bf35-d2ef20f1aaea",
+    "type": "topic",
+    "payload": {
+      "choices": [
+        "the design of American presidential homes",
+        "a quiet house where Lincoln did his thinking",
+        "how horses were used in the 1860s",
+        "the history of the Soldiers' Home grounds",
+        "why summers in Washington are so very hot"
+      ],
+      "passage": "About five kilometers from the White House in Washington, D.C., stands an historic building closely linked to one of America’s most famous presidents: Abraham Lincoln. The building, known as President Lincoln's Cottage, is where Lincoln spent about one-fourth of his time while in office. And he made some very important decisions while there. Summertime can get very hot in Washington, D.C. So, President Lincoln used a country house to escape the worst of the heat. Each morning and evening, Lincoln rode between the two houses on horseback, unguarded. The trip took about thirty minutes. The large house he rode to was on the grounds of the Soldiers’ Home. The house stood on much higher ground than the White House, so the wind kept it cooler. It was also quiet -- a place to think. Lincoln spent much of his time there writing.",
+      "stem_ko": "다음 글의 주제로 가장 적절한 것은?",
+      "underline": null,
+      "choice_language": "en",
+      "summary_sentence": null
+    },
+    "passageSha256": "780700b24cbb375bbf809cedac71ab31126c93afe2ea9f40ed7f2968c3d59b2a",
+    "spans": [
+      [
+        289,
+        343
+      ],
+      [
+        748,
+        832
+      ]
+    ]
+  },
+  {
+    "articleId": "9eb7e569-b9de-40ab-b45d-5e4eb1a77626",
+    "itemId": "f236272e-e139-4a08-af64-dad4e59b76f5",
+    "type": "title",
+    "payload": {
+      "choices": [
+        "How to Finish Every Project on Time",
+        "Taking On More Than We Can Handle",
+        "Why Busy People Are the Happiest",
+        "The Joy of Many Hobbies at Once",
+        "A Word From VOA Learning English"
+      ],
+      "passage": "And now, Words and Their Stories, from VOA Learning English. Today we talk about our busy lives. Many people have family and work responsibilities. We might have religious or community activities. Taking care of our health is also important. And let’s not forget about our personal projects, our interests, and our friendships. With everything on our plate, it is easy to feel overwhelmed, overextended, and overcommitted. However, if we try to do too much, we may spread ourselves too thin. This expression means we have taken on too much. We are pushed to the limit. People who are spread too thin, take on too many jobs, projects, or goals. The heavy load requires more energy or attention than they possess. If we work on many projects simultaneously, or at the same time, it is possible that none will get done well, if they get done at all.",
+      "stem_ko": "다음 글의 제목으로 가장 적절한 것은?",
+      "underline": null,
+      "choice_language": "en",
+      "summary_sentence": null
+    },
+    "passageSha256": "e24ba5a765e25ff6b8ce8dfa727de80be185b22a10364511080c526fe975a2a7",
+    "spans": [
+      [
+        423,
+        568
+      ],
+      [
+        712,
+        846
+      ]
+    ]
+  }
+] as const
+
+describe('remaining reviewed material descriptors', () => {
+  it.each(REMAINING_REVIEWED_ITEMS)('remaining reviewed item $itemId has both exact references', item => {
+    expect(createHash('sha256').update(item.payload.passage, 'utf8').digest('hex')).toBe(item.passageSha256)
+    expect(reviewedArticleEvidence(item.articleId, item.itemId, item.payload.passage)).toEqual({ itemId: item.itemId, passageSha256: item.passageSha256, passage: item.payload.passage, quotes: item.spans.map(([s, e]) => item.payload.passage.slice(s, e)) })
+  })
+  it.each(REMAINING_REVIEWED_ITEMS)('remaining reviewed item $itemId rejects wrong identities and revision drift', item => {
+    expect(reviewedArticleEvidence('00000000-0000-4000-8000-000000000099', item.itemId, item.payload.passage)).toBeUndefined()
+    expect(reviewedArticleEvidence(item.articleId, '00000000-0000-4000-8000-000000000099', item.payload.passage)).toBeUndefined()
+    expect(reviewedArticleEvidence(item.articleId, item.itemId, 'X' + item.payload.passage.slice(1))).toBeUndefined()
+    expect(reviewedArticleEvidence(item.articleId, item.itemId, item.payload.passage + ' ')).toBeUndefined()
   })
 })

@@ -132,8 +132,8 @@ describe('reviewed evidence is attached only after a valid Grass grade receipt',
   it('other article or current candidate is unaffected even when the passage happens to match', async () => {
     prepare()
     expect(await submitArticlePractice(CTX, title, { choice: 2 })).not.toHaveProperty('reviewedEvidence')
-    prepare(ITEM)
-    expect(await submitArticlePractice(ctx, ITEM, { choice: 2 })).not.toHaveProperty('reviewedEvidence')
+    prepare('00000000-0000-4000-8000-000000000099')
+    expect(await submitArticlePractice(ctx, '00000000-0000-4000-8000-000000000099', { choice: 2 })).not.toHaveProperty('reviewedEvidence')
   })
   it('withdrawn candidates and account mismatch stop before grading or annotation', async () => {
     prepare()
@@ -353,5 +353,139 @@ describe('loadArticlePractice 단어 출처(vocab) — Reader §4.7 과 같은 �
     state.rpc = { data: [], error: null }
     expect((await loadArticlePractice(ART)).ok).toBe(false)
     expect(state.setQueries).toEqual([])
+  })
+})
+
+const REMAINING_REVIEWED_ITEMS = [
+  {
+    "articleId": "267ef969-2a3a-4dc9-b6b7-a85246df543f",
+    "itemId": "b69f287f-7d20-4770-8b88-8dfe0050ad0f",
+    "type": "title",
+    "payload": {
+      "choices": [
+        "The House Where Lincoln Went to Think",
+        "Five Kilometers by Horse Each Morning",
+        "How Washington Escaped the Summer Heat",
+        "The Soldiers' Home and Its Wide Grounds",
+        "Guarding a President During a Long War"
+      ],
+      "passage": "About five kilometers from the White House in Washington, D.C., stands an historic building closely linked to one of America’s most famous presidents: Abraham Lincoln. The building, known as President Lincoln's Cottage, is where Lincoln spent about one-fourth of his time while in office. And he made some very important decisions while there. Summertime can get very hot in Washington, D.C. So, President Lincoln used a country house to escape the worst of the heat. Each morning and evening, Lincoln rode between the two houses on horseback, unguarded. The trip took about thirty minutes. The large house he rode to was on the grounds of the Soldiers’ Home. The house stood on much higher ground than the White House, so the wind kept it cooler. It was also quiet -- a place to think. Lincoln spent much of his time there writing.",
+      "stem_ko": "다음 글의 제목으로 가장 적절한 것은?",
+      "underline": null,
+      "choice_language": "en",
+      "summary_sentence": null
+    },
+    "passageSha256": "780700b24cbb375bbf809cedac71ab31126c93afe2ea9f40ed7f2968c3d59b2a",
+    "spans": [
+      [
+        289,
+        343
+      ],
+      [
+        748,
+        832
+      ]
+    ]
+  },
+  {
+    "articleId": "267ef969-2a3a-4dc9-b6b7-a85246df543f",
+    "itemId": "b72011b0-91e1-46bc-bf35-d2ef20f1aaea",
+    "type": "topic",
+    "payload": {
+      "choices": [
+        "the design of American presidential homes",
+        "a quiet house where Lincoln did his thinking",
+        "how horses were used in the 1860s",
+        "the history of the Soldiers' Home grounds",
+        "why summers in Washington are so very hot"
+      ],
+      "passage": "About five kilometers from the White House in Washington, D.C., stands an historic building closely linked to one of America’s most famous presidents: Abraham Lincoln. The building, known as President Lincoln's Cottage, is where Lincoln spent about one-fourth of his time while in office. And he made some very important decisions while there. Summertime can get very hot in Washington, D.C. So, President Lincoln used a country house to escape the worst of the heat. Each morning and evening, Lincoln rode between the two houses on horseback, unguarded. The trip took about thirty minutes. The large house he rode to was on the grounds of the Soldiers’ Home. The house stood on much higher ground than the White House, so the wind kept it cooler. It was also quiet -- a place to think. Lincoln spent much of his time there writing.",
+      "stem_ko": "다음 글의 주제로 가장 적절한 것은?",
+      "underline": null,
+      "choice_language": "en",
+      "summary_sentence": null
+    },
+    "passageSha256": "780700b24cbb375bbf809cedac71ab31126c93afe2ea9f40ed7f2968c3d59b2a",
+    "spans": [
+      [
+        289,
+        343
+      ],
+      [
+        748,
+        832
+      ]
+    ]
+  },
+  {
+    "articleId": "9eb7e569-b9de-40ab-b45d-5e4eb1a77626",
+    "itemId": "f236272e-e139-4a08-af64-dad4e59b76f5",
+    "type": "title",
+    "payload": {
+      "choices": [
+        "How to Finish Every Project on Time",
+        "Taking On More Than We Can Handle",
+        "Why Busy People Are the Happiest",
+        "The Joy of Many Hobbies at Once",
+        "A Word From VOA Learning English"
+      ],
+      "passage": "And now, Words and Their Stories, from VOA Learning English. Today we talk about our busy lives. Many people have family and work responsibilities. We might have religious or community activities. Taking care of our health is also important. And let’s not forget about our personal projects, our interests, and our friendships. With everything on our plate, it is easy to feel overwhelmed, overextended, and overcommitted. However, if we try to do too much, we may spread ourselves too thin. This expression means we have taken on too much. We are pushed to the limit. People who are spread too thin, take on too many jobs, projects, or goals. The heavy load requires more energy or attention than they possess. If we work on many projects simultaneously, or at the same time, it is possible that none will get done well, if they get done at all.",
+      "stem_ko": "다음 글의 제목으로 가장 적절한 것은?",
+      "underline": null,
+      "choice_language": "en",
+      "summary_sentence": null
+    },
+    "passageSha256": "e24ba5a765e25ff6b8ce8dfa727de80be185b22a10364511080c526fe975a2a7",
+    "spans": [
+      [
+        423,
+        568
+      ],
+      [
+        712,
+        846
+      ]
+    ]
+  }
+] as const
+
+describe('remaining reviewed annotations post-grade', () => {
+  const prepareRemaining = (item: typeof REMAINING_REVIEWED_ITEMS[number], passage: string = item.payload.passage) => {
+    state.textContent = item.payload.passage
+    state.articleBody = item.payload.passage
+    state.rpc = { data: [{ id: item.itemId, type: item.type, paragraph_idx: 0, payload: { ...item.payload, passage } }], error: null }
+  }
+  it.each(REMAINING_REVIEWED_ITEMS.flatMap(item => [true, false].map(correct => ({ item, correct }))))('remaining reviewed $item.itemId correct=$correct keeps one grade RPC', async ({ item, correct }) => {
+    prepareRemaining(item)
+    state.submit.data = { correct, attempt_id: '99999999-9999-4999-8999-999999999999', answer_key: correct ? null : { rationale_ko: 'controlled receipt' } }
+    const result = await submitArticlePractice({ ...CTX, articleId: item.articleId }, item.itemId, { choice: 2 })
+    expect(result.ok).toBe(true)
+    if (!result.ok) return
+    expect(result.reviewedEvidence).toEqual({ itemId: item.itemId, passageSha256: item.passageSha256, passage: item.payload.passage, quotes: item.spans.map(([s, e]) => item.payload.passage.slice(s, e)) })
+    expect(state.submitCalls).toHaveLength(1)
+    expect(state.rpcCalls).toEqual(['get_chapter_content', 'article_practice_items', 'submit_article_practice'])
+  })
+  it.each(REMAINING_REVIEWED_ITEMS)('remaining reviewed $itemId loader has no early references', async item => {
+    prepareRemaining(item)
+    const result = await loadArticlePractice(item.articleId)
+    expect(result.ok).toBe(true)
+    expect(result).not.toHaveProperty('reviewedEvidence')
+    if (result.ok) expect(result.items[0]).not.toHaveProperty('reviewedEvidence')
+    expect(state.submitCalls).toHaveLength(0)
+  })
+  it.each(REMAINING_REVIEWED_ITEMS)('remaining reviewed $itemId grade failure or malformed attempt has no optional data', async item => {
+    prepareRemaining(item)
+    state.submit.data = { correct: true, attempt_id: 'not-a-uuid' }
+    expect((await submitArticlePractice({ ...CTX, articleId: item.articleId }, item.itemId, { choice: 2 })).ok).toBe(false)
+    state.submit.error = { message: 'controlled rejection' }
+    expect(await submitArticlePractice({ ...CTX, articleId: item.articleId }, item.itemId, { choice: 2 })).toEqual({ ok: false, error: 'controlled rejection' })
+    expect(state.submitCalls).toHaveLength(2)
+  })
+  it.each(REMAINING_REVIEWED_ITEMS)('remaining reviewed $itemId revision drift keeps original successful grade', async item => {
+    prepareRemaining(item, item.payload.passage + ' ')
+    const result = await submitArticlePractice({ ...CTX, articleId: item.articleId }, item.itemId, { choice: 2 })
+    expect(result.ok).toBe(true)
+    expect(result).not.toHaveProperty('reviewedEvidence')
+    expect(state.submitCalls).toHaveLength(1)
   })
 })
