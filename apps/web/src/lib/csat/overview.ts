@@ -33,8 +33,10 @@ const TRUTH = { true: '내용은 원문과 맞음', false: '내용이 원문과 
 const FIT = { satisfies: '발문 요구를 충족', fails: '발문 요구를 충족하지 못함', unknown: '요구 충족 여부 미확정' }
 
 /** An undisclosed graph is constant, including topology and counts. */
-export function buildOverview({ disclosed, inquiry, support, blocks, pairs }: {
+export function buildOverview({ disclosed, inquiry, support, blocks, pairs, currentSlug = '', carry = '' }: {
   disclosed: boolean; inquiry: InquiryRecord | null; support: MeaningSupportView | null; blocks: TheaterBlock[]; pairs: V3PairView[]
+  /** Current item and return query already validated by the item page. */
+  currentSlug?: string; carry?: string
 }): OverviewGraph {
   if (!disclosed) return { disclosed: false, nodes: [], edges: [] }
   const nodes: OverviewNode[] = []
@@ -61,7 +63,7 @@ export function buildOverview({ disclosed, inquiry, support, blocks, pairs }: {
     for (const b of support?.splitOk ? support.bridges : []) if (b.designClaimIndices.length) for (const id of b.meaningIds) edge(`meaning:${id}`, 'design', '설계 해석의 참조', 'interpretation')
   }
   if (inquiry?.principle) add({ id: 'principle', kind: 'principle', label: '다음 글에 가져갈 원리', category: '조건부 원리', body: [inquiry.principle.statement, ...inquiry.principle.when_applies.map(t => `적용 조건 · ${t}`), ...inquiry.principle.when_not.map(t => `적용하지 않는 경우 · ${t}`)], sentences: [], scene: 'principle', target: 'analysis:procedure', x: 1000, y: bottom })
-  for (const [i, p] of pairs.entries()) add({ id: `comparison:${p.pairId}`, kind: 'comparison', label: p.otherLabel, category: '기출 비교', body: [p.focus, ...p.shared, ...p.differences.map(d => d.text), p.limitation].filter(Boolean), sentences: [...new Set(p.mappings.flatMap(m => m.self.sentences))], scene: 'compare', target: null, x: 1020, y: bottom + 100 + i * 82, href: `/csat/item/${p.otherSlug}?view=overview&scene=compare&pair=${encodeURIComponent(p.pairId)}` })
+  for (const [i, p] of pairs.entries()) add({ id: `comparison:${p.pairId}`, kind: 'comparison', label: p.otherLabel, category: '기출 비교', body: [p.focus, ...p.shared, ...p.differences.map(d => d.text), p.limitation].filter(Boolean), sentences: [...new Set(p.mappings.flatMap(m => m.self.sentences))], scene: 'compare', target: null, x: 1020, y: bottom + 100 + i * 82, href: `/csat/item/${p.otherSlug}?view=overview&scene=compare&pair=${encodeURIComponent(p.pairId)}${currentSlug ? `&back=${encodeURIComponent(currentSlug)}` : ''}${carry}` })
   // Keep actual supplemental analysis (including vocabulary) and its lecture targets.
   const structured = nodes.length > 0
   const extra = blocks.filter(b => b.kind !== 'head' && b.body.length && !nodes.some(n => n.target === b.key))

@@ -23,13 +23,15 @@ const memory = new Map<string, { camera: Camera; selected: string | null }>()
 const ICON = { task: BookOpen, meaning: GitBranch, option: GitBranch, design: Sparkles, principle: Network, comparison: FileText, analysis: FileText }
 const HOME: Camera = { x: -8, y: 8, scale: .8 }
 
-export function AnalysisOverview({ itemId, version, title, typeName, disclosed, inquiry, support, blocks, pairs, skeleton, paper, source, onSource, onReveal, revealPending, revealFailed, onDetail, steps, cursor, onPlay, onStep, interrupted }: {
+export function AnalysisOverview({ itemId, version, title, typeName, disclosed, inquiry, support, blocks, pairs, skeleton, paper, source, onSource, onReveal, revealPending, revealFailed, onDetail, steps, cursor, onPlay, onStep, interrupted, currentSlug = '', carry = '', returnTo = null }: {
   itemId: string; version: number | null; title: string; typeName: string | null; disclosed: boolean
   inquiry: InquiryRecord | null; support: MeaningSupportView | null; blocks: TheaterBlock[]; pairs: V3PairView[]; skeleton: SkeletonSentence[] | null
   paper: { catalog: LearnerCatalog; examId: string; no: number }; source: PaperPassage | null
   onSource: (value: PaperPassage) => void; onReveal: () => Promise<boolean>; revealPending: boolean; revealFailed: boolean
   onDetail: (scene: SceneId) => void; steps: TheaterStep[]; cursor: number; onPlay: (from: number) => void; onStep: (index: number) => void
   interrupted: boolean
+  /** The item page owns validation of these existing comparison-return values. */
+  currentSlug?: string; carry?: string; returnTo?: { href: string; label: string } | null
 }) {
   const lec = useLecture()
   const scope = `${itemId}@${version ?? 'none'}:${inquiry?.v3?.units_hash ?? ''}`
@@ -44,7 +46,7 @@ export function AnalysisOverview({ itemId, version, title, typeName, disclosed, 
   const [list, setList] = useState(false)
   const [activeSentence, setActiveSentence] = useState<{ start: number; end: number } | null>(null)
   const drag = useRef<{ pointer: number; x: number; y: number; camera: Camera } | null>(null)
-  const graph = useMemo(() => buildOverview({ disclosed, inquiry, support, blocks, pairs }), [disclosed, inquiry, support, blocks, pairs])
+  const graph = useMemo(() => buildOverview({ disclosed, inquiry, support, blocks, pairs, currentSlug, carry }), [disclosed, inquiry, support, blocks, pairs, currentSlug, carry])
   const chosen = graph.nodes.find(n => n.id === selected) ?? graph.nodes[0] ?? null
   const compared = graph.nodes.find(n => n.id === second) ?? null
   const passage = source?.itemId === itemId ? source.passage : null
@@ -231,6 +233,7 @@ export function AnalysisOverview({ itemId, version, title, typeName, disclosed, 
             {lec && chosen.target && steps.some(s => s.targetKey === chosen.target) ? <button type="button" onClick={playHere}><Headphones size={15} /> 여기부터 듣기</button> : null}
             <button type="button" onClick={() => { event('detail', chosen.kind); onDetail(chosen.scene) }}>상세 분석 열기<ArrowRight size={15} /></button>
             {chosen.href ? <Link href={chosen.href}>비교 문항 열기</Link> : null}
+            {chosen.kind === 'comparison' && returnTo ? <Link href={returnTo.href} data-testid="overview-compare-return">← {returnTo.label}로 돌아가기</Link> : null}
           </div>
         </section> : null}
         <div className={styles.zoom} role="group" aria-label="캔버스 확대 조절"><button type="button" aria-label="캔버스 축소" disabled={camera.scale <= .5} onClick={() => zoom(-.1)}><Minus size={17} /></button><output>{Math.round(camera.scale * 100)}%</output><button type="button" aria-label="캔버스 확대" disabled={camera.scale >= 1.5} onClick={() => zoom(.1)}><Plus size={17} /></button><button type="button" onClick={fit}>맞춤</button></div>

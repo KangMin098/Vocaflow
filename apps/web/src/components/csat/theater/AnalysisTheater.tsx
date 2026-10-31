@@ -1479,6 +1479,7 @@ export function AnalysisTheater({
         <AnalysisOverview
           key={`${itemId}@${analysisVersion ?? 'none'}`}
           itemId={itemId} version={analysisVersion} title={title} typeName={typeName}
+          currentSlug={currentSlug} carry={carry} returnTo={compareReturn}
           disclosed={Boolean(revealed) && !withheld} inquiry={inquiry} support={ms}
           blocks={shownBlocks} pairs={v3Pairs} skeleton={map?.sentences ?? null}
           paper={paper} source={quotePassage} onSource={setQuotePassage}

@@ -2,7 +2,9 @@
 import { describe, expect, it } from 'vitest'
 import { buildOverview, connectedNodes, overviewLectureNode, overviewRanges } from '../overview'
 import { highlightParts } from '../reflow/text-highlights'
-import type { InquiryRecord } from '../inquiry/labels'
+import type { InquiryRecord, V3PairView } from '../inquiry/labels'
+import { mapReturnQuery, parseMapReturn } from '../map-return'
+import { browseReturn } from '../browse-url'
 import type { MeaningSupportView } from '../meaning-support/labels'
 
 const inquiry: InquiryRecord = {
@@ -22,6 +24,13 @@ const inquiry: InquiryRecord = {
   },
 }
 const input = { disclosed: true, inquiry, support: null, blocks: [], pairs: [] }
+const comparison: V3PairView = {
+  pairId: 'pair A/B?x=1&y=2', kind: 'same_structure', focus: 'Compare scope.',
+  otherSlug: 'M2706-38', otherLabel: 'Comparison B', mappings: [], shared: [], differences: [],
+  principle: null, limitation: 'These two items only.',
+}
+const comparisonHref = (context: { currentSlug?: string; carry?: string } = {}) =>
+  buildOverview({ ...input, pairs: [comparison], ...context }).nodes.find(n => n.kind === 'comparison')!.href!
 
 describe('한눈에 분석의 자료·공개·원문 연결', () => {
   it('공개 전에는 자료·노드 수·연결 구조를 전혀 투영하지 않는다', () => {
@@ -76,5 +85,43 @@ describe('한눈에 분석의 자료·공개·원문 연결', () => {
     const parts = highlightParts(text, 0, text.length, [{ start: 0, end: 7 }, { start: 4, end: 13 }, { start: -1, end: 20 }])
     expect(parts.map(p => p.text).join('')).toBe(text)
     expect(parts.filter(p => p.marked).map(p => p.text).join('')).toBe('One two three')
+  })
+})
+
+describe('한눈에 분석의 검증된 비교 복귀 문맥', () => {
+  it('문맥을 공급하지 않는 기존 호출은 원래 비교 링크를 유지한다', () => {
+    expect(comparisonHref()).toBe(`/csat/item/M2706-38?view=overview&scene=compare&pair=${encodeURIComponent(comparison.pairId)}`)
+  })
+  it('일반 진입은 현재 문항으로 돌아갈 back과 정확한 pair만 보존한다', () => {
+    const url = new URL(comparisonHref({ currentSlug: '2026-38' }), 'http://fixture')
+    expect(url.pathname).toBe('/csat/item/M2706-38')
+    expect(Object.fromEntries(url.searchParams)).toEqual({ view: 'overview', scene: 'compare', pair: comparison.pairId, back: '2026-38' })
+  })
+  it('기존 지도 파서가 검증한 전체 문맥을 상대 문항까지 유지한다', () => {
+    const ctx = parseMapReturn({ task: 'B6-FIND-1', ws: 'ws.central-meaning', step: 'evidence', map_task: 'r.central_meaning', map_ws: '11111111-1111-4111-8111-111111111111', map_plan: '3', map_goal: '7', map_av: '4' })
+    const carry = `&from=map${mapReturnQuery(ctx)}`
+    const url = new URL(comparisonHref({ currentSlug: '2026-38', carry }), 'http://fixture')
+    expect(url.searchParams.get('back')).toBe('2026-38')
+    for (const [key, value] of new URLSearchParams(carry.slice(1))) expect(url.searchParams.get(key)).toBe(value)
+    expect(url.searchParams.get('pair')).toBe(comparison.pairId)
+  })
+  it('기존 서가 복귀 검증을 통과한 검색 조건은 지도 진입으로 바꾸지 않는다', () => {
+    const ret = browseReturn('/csat/browse?q=scope&type=blank')!
+    expect(ret).toBeTruthy()
+    const url = new URL(comparisonHref({ currentSlug: '2026-38', carry: `&ret=${encodeURIComponent(ret)}` }), 'http://fixture')
+    expect(url.searchParams.get('ret')).toBe(ret)
+    expect(url.searchParams.has('from')).toBe(false)
+    expect(url.searchParams.get('back')).toBe('2026-38')
+  })
+  it('페이지의 기존 파서가 버린 외부·무효 문맥을 새 링크가 지어내지 않는다', () => {
+    const ret = browseReturn('https://foreign.example/csat/browse')
+    const map = mapReturnQuery(parseMapReturn({ map_task: 'https://foreign.example', map_ws: 'bad', map_plan: '-1', map_goal: '0', map_av: 'NaN', ws: 'ws.bad/../path', step: 'admin' }))
+    expect(ret).toBeNull()
+    expect(map).toBe('')
+    const url = new URL(comparisonHref({ currentSlug: '2026-38', carry: `${ret ? `&ret=${encodeURIComponent(ret)}` : ''}${map}` }), 'http://fixture')
+    expect([...url.searchParams.keys()]).toEqual(['view', 'scene', 'pair', 'back'])
+  })
+  it('문맥이 있어도 비공개 그래프와 비교 노드는 그대로 비운다', () => {
+    expect(buildOverview({ ...input, disclosed: false, pairs: [comparison], currentSlug: '2026-38', carry: '&from=map&map_goal=7' })).toEqual({ disclosed: false, nodes: [], edges: [] })
   })
 })
