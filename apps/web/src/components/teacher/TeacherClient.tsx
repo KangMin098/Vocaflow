@@ -7,7 +7,7 @@ import { ArrowRight, Check, Copy, Plus, Users } from 'lucide-react'
 import { AreaHero } from '@/components/layout/AreaHero'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
-import { useState, useTransition } from 'react'
+import { useEffect, useId, useRef, useState, useTransition } from 'react'
 
 import {
   createClass,
@@ -18,6 +18,83 @@ import {
 } from '@/lib/teacher/class-actions'
 import { SpotState } from '@/components/ui/SpotState'
 import { inviteUrl } from '@/lib/teacher/invite-link'
+
+function InviteCopyControl({ c, requests }: { c: TeacherClass; requests: { current: number } }) {
+  const fieldId = useId()
+  const mounted = useRef(false)
+  const attempt = useRef(0)
+  const timer = useRef<ReturnType<typeof setTimeout> | null>(null)
+  const [feedback, setFeedback] = useState<{ status: 'copied' | 'failed'; url: string } | null>(null)
+
+  useEffect(() => {
+    mounted.current = true
+    return () => {
+      mounted.current = false
+      attempt.current += 1
+      if (timer.current !== null) clearTimeout(timer.current)
+    }
+  }, [])
+
+  async function copy() {
+    const currentAttempt = ++attempt.current
+    const currentRequest = ++requests.current
+    const current = () => mounted.current && attempt.current === currentAttempt && requests.current === currentRequest
+    if (timer.current !== null) clearTimeout(timer.current)
+    setFeedback(null)
+    const url = inviteUrl(window.location.origin, c.invite_code)
+    try {
+      const written = navigator.clipboard?.writeText(url)
+      if (!written) throw new Error('Clipboard unavailable')
+      await written
+    } catch {
+      if (current()) setFeedback({ status: 'failed', url })
+      return
+    }
+    if (!current()) return
+    setFeedback({ status: 'copied', url })
+    timer.current = setTimeout(() => {
+      if (mounted.current && attempt.current === currentAttempt) setFeedback(null)
+    }, 1500)
+    // Only a completed programmatic copy is sharing telemetry; manual fallback is not.
+    void Promise.resolve().then(() => noteInviteShared()).catch(() => {})
+  }
+
+  return (
+    <>
+      <button
+        type="button"
+        onClick={() => void copy()}
+        className="inline-flex min-h-11 items-center gap-2 rounded-[var(--r-md)] border border-[var(--bd)] bg-[var(--bg2)] px-3 py-2 font-mono text-[13px] font-[700] tracking-[0.12em] text-[var(--t1)] transition-colors hover:border-[var(--p)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--p)]"
+        aria-label={`${c.name} 초대 링크 복사 (코드 ${c.invite_code})`}
+        title="초대 링크가 복사돼요 — 학생이 누르면 바로 참여 화면으로 갑니다"
+      >
+        {c.invite_code}
+        {feedback?.status === 'copied' ? (
+          <Check size={13} className="text-[var(--success)]" aria-hidden />
+        ) : (
+          <Copy size={13} className="text-[var(--t2)]" aria-hidden />
+        )}
+      </button>
+      {feedback?.status === 'failed' && (
+        <div className="w-full min-w-0 space-y-2">
+          <p role="alert" className="m-0 break-keep font-body text-[12.5px] leading-[1.6] text-[var(--error-ink)]">
+            초대 링크를 복사하지 못했어요. 아래 주소를 선택해 직접 복사해 주세요.
+          </p>
+          <label htmlFor={fieldId} className="block break-keep font-display text-[12px] font-[700] text-[var(--t2)]">
+            {c.name} 초대 링크
+          </label>
+          <input
+            id={fieldId}
+            readOnly
+            value={feedback.url}
+            onFocus={(event) => event.currentTarget.select()}
+            className="block min-h-11 w-full min-w-0 rounded-[var(--r-md)] border border-[var(--bd)] bg-[var(--bg2)] px-3 font-mono text-[12px] text-[var(--t1)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--p)]"
+          />
+        </div>
+      )}
+    </>
+  )
+}
 
 export function TeacherClient({
   classes,
@@ -54,7 +131,7 @@ export function TeacherClient({
   const [name, setName] = useState('')
   const [code, setCode] = useState('')
   const [error, setError] = useState<string | null>(null)
-  const [copied, setCopied] = useState<string | null>(null)
+  const copyRequests = useRef(0)
 
   /** 내 학급 중 한 곳이라도 학생이 있는가 — "다음 할 일" 이 갈리는 기준. */
   const hasStudents = classes.some((c) => c.member_count > 0)
@@ -101,21 +178,6 @@ export function TeacherClient({
    * 코드 자체는 화면에 계속 보인다 — 링크를 못 여는 상황(칠판·인쇄물·구두 전달)에서
    * 손으로 넣을 수 있어야 하고, 그 입력창도 이 화면에 그대로 있다.
    */
-  function copy(c: string) {
-    // clipboard 가 없는 환경(비보안 컨텍스트 등)에서는 undefined 라 .then 이 터진다.
-    const origin = typeof window === 'undefined' ? '' : window.location.origin
-    const written = navigator.clipboard?.writeText(inviteUrl(origin, c))
-    if (!written) return
-
-    void written.then(() => {
-      setCopied(c)
-      setTimeout(() => setCopied(null), 1500)
-      // 복사가 실제로 끝난 뒤에만 기록한다 — 실패한 복사는 공유가 아니다.
-      // 기록이 실패해도 화면은 아무 영향을 받지 않는다(서버 액션이 삼킨다).
-      void noteInviteShared()
-    })
-  }
-
   return (
     <div className="mx-auto flex max-w-3xl flex-col gap-6 px-4 py-10">
       {/* DD-68 — 서가 · 만화와 같은 구역 머리. 타일은 교실(tile-teacher), 수치 알약은 청록. */}
@@ -199,7 +261,7 @@ export function TeacherClient({
             {classes.map((c) => (
               <li
                 key={c.id}
-                className="flex items-center gap-3 rounded-[var(--r-lg)] border border-[var(--bd)] bg-[var(--bg)] p-4"
+                className="flex flex-wrap items-center gap-3 rounded-[var(--r-lg)] border border-[var(--bd)] bg-[var(--bg)] p-4"
               >
                 <div className="min-w-0 flex-1">
                   <p className="truncate font-display text-[14px] font-[700] text-[var(--t1)]">
@@ -220,20 +282,7 @@ export function TeacherClient({
                     </p>
                   )}
                 </div>
-                <button
-                  type="button"
-                  onClick={() => copy(c.invite_code)}
-                  className="inline-flex items-center gap-2 rounded-[var(--r-md)] border border-[var(--bd)] bg-[var(--bg2)] px-3 py-2 font-mono text-[13px] font-[700] tracking-[0.12em] text-[var(--t1)] transition-colors hover:border-[var(--p)]"
-                  aria-label={`${c.name} 초대 링크 복사 (코드 ${c.invite_code})`}
-                  title="초대 링크가 복사돼요 — 학생이 누르면 바로 참여 화면으로 갑니다"
-                >
-                  {c.invite_code}
-                  {copied === c.invite_code ? (
-                    <Check size={13} className="text-[var(--success)]" aria-hidden />
-                  ) : (
-                    <Copy size={13} className="text-[var(--t2)]" aria-hidden />
-                  )}
-                </button>
+                <InviteCopyControl key={`${c.id}:${c.invite_code}`} c={c} requests={copyRequests} />
               </li>
             ))}
           </ul>
