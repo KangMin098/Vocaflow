@@ -21,7 +21,7 @@
 
 'use client'
 
-import { useTransition } from 'react'
+import { useEffect, useRef, useTransition } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { ArrowRight, ClipboardCheck, Clock, ExternalLink, Loader2, Target, Volume2 } from 'lucide-react'
@@ -70,6 +70,12 @@ export function ArticleCard({
 }) {
   const router = useRouter()
   const [pending, startTransition] = useTransition()
+  const mounted = useRef(false)
+  const request = useRef(0)
+  useEffect(() => {
+    mounted.current = true
+    return () => { mounted.current = false; request.current += 1 }
+  }, [article.id])
 
   const src = sourceMeta(article.source)
   const cefr = article.cefr_level
@@ -115,9 +121,17 @@ export function ArticleCard({
     // 새 탭·다운로드 등 브라우저 고유 동작은 가로채지 않는다.
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return
     e.preventDefault()
+    const attempt = ++request.current
     startTransition(async () => {
-      const res = await startArticleLearning(article.id)
-      router.push(res.ok ? `/text/${res.textId}?mode=read` : href)
+      let destination = href
+      try {
+        const res = await startArticleLearning(article.id)
+        if (res.ok) destination = `/text/${res.textId}?mode=read`
+      } catch {
+        // The existing resolver can still show this public article after a start failure.
+      }
+      if (!mounted.current || request.current !== attempt) return
+      router.push(destination)
     })
   }
 

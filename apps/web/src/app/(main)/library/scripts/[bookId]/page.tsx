@@ -172,8 +172,13 @@ export default async function LibraryScriptsResolve({ params }: PageProps) {
 
   // 로그인 사용자는 곧장 학습으로. (실패하면 아래 미리보기로 떨어진다 — 목록으로 튕기지 않는다.)
   if (user) {
-    const res = await startArticleLearning(id)
-    if (res.ok) redirect(`/text/${res.textId}?mode=read`)
+    let res: Awaited<ReturnType<typeof startArticleLearning>> | null = null
+    try {
+      res = await startArticleLearning(id)
+    } catch {
+      // A start failure may follow a partial save; only keep the existing public preview.
+    }
+    if (res?.ok) redirect(`/text/${res.textId}?mode=read`)
   }
 
   const [nextUp, vocab] = await Promise.all([
