@@ -200,6 +200,7 @@ export function AppHeader() {
             className="absolute inset-x-0 top-full px-4 pb-6 lg:px-10"
           >
             <Panel
+              menuKey={e.key}
               panel={e.panel}
               label={e.label}
               says={e.says}
@@ -297,12 +298,14 @@ function BarEntry({
 
 // ── 패널 — 옅은 면 한 장 + 열 + 얇은 선(참조 Solutions · Resources · Company 공통 골격) ──
 function Panel({
+  menuKey,
   panel,
   label,
   says,
   current,
   onNavigate,
 }: {
+  menuKey: string
   panel: MenuPanel
   label: string
   says?: string
@@ -311,6 +314,7 @@ function Panel({
 }) {
   return (
     <div
+      data-learner-megamenu={menuKey}
       className={`${panel.tone} mx-auto w-full max-w-[1040px] rounded-[22px] p-5 motion-safe:animate-[vf-dropdown-in_var(--dur-slow)_var(--ease-out-quint)_both]`}
     >
       {/* 참조에는 패널 제목 줄이 없다 — 왼쪽 위 눈썹이 그 일을 한다. 우리도 머리를 따로 두지 않고
@@ -390,15 +394,16 @@ function Panel({
 
 /** 흐름 번호 — 순서이지 진도가 아니다. 화면에선 배지가, 스크린리더에선 문장이 말한다. */
 function StepBadge({ step }: { step: Step }) {
+  const accent = `var(--menu-step-ink, ${step.accent})`
   return (
     <>
       <span
         aria-hidden="true"
         className="inline-flex h-[17px] w-[17px] shrink-0 items-center justify-center rounded-full border font-mono text-[9.5px] font-[700] tabular-nums"
         style={{
-          borderColor: `color-mix(in srgb, ${step.accent} 60%, transparent)`,
-          color: step.accent,
-          backgroundColor: `color-mix(in srgb, ${step.accent} 12%, transparent)`,
+          borderColor: `color-mix(in srgb, ${accent} 60%, transparent)`,
+          color: accent,
+          backgroundColor: `color-mix(in srgb, ${accent} 12%, transparent)`,
         }}
       >
         {step.n}

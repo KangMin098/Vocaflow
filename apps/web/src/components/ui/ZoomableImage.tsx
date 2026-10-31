@@ -44,6 +44,7 @@ export function ZoomableImage({ src, alt = '', className = '' }: Props) {
       />
       {open && (
         <div
+          data-image-lightbox
           role="dialog"
           aria-modal="true"
           aria-label={alt || '삽화 확대'}

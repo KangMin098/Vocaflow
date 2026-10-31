@@ -161,7 +161,7 @@ export function VocabSetCarousel({ sets, subscribedIds, pendingId, isLoggedIn, o
   if (items.length === 0) return null
 
   return (
-    <div className="flex flex-col items-center gap-5">
+    <div data-vocab-carousel className="flex flex-col items-center gap-5">
       {/* 카테고리 탭 (다차원 레벨 전환) */}
       <div
         role="tablist"
@@ -210,7 +210,7 @@ export function VocabSetCarousel({ sets, subscribedIds, pendingId, isLoggedIn, o
                 //   인디고 한 덩어리)이 첫 화면에서 가장 큰 색 면적이었다 — 판면의 색은 주묵 하나다.
                 isActive
                   ? { backgroundColor: 'var(--t1)', color: 'var(--bg)', boxShadow: `inset 0 -3px 0 ${cc.tint}` }
-                  : { backgroundColor: cc.tint, color: cc.ink }
+                  : { backgroundColor: `var(--vocab-category-tint, ${cc.tint})`, color: `var(--vocab-category-ink, ${cc.ink})` }
               }
             >
               {/* DD-68 · tines-mapping §18 — 분류 소품(참조 칩 앞 아이콘 자리). 소품이 없는 분류는 글자만 */}
@@ -257,6 +257,7 @@ export function VocabSetCarousel({ sets, subscribedIds, pendingId, isLoggedIn, o
             </div>
             <div className="flex shrink-0 items-center gap-2">
               <button
+                data-vocab-preview
                 type="button"
                 onClick={() => void openDetail(activeSet)}
                 aria-label={`${activeSet.title} 상세`}
@@ -265,6 +266,7 @@ export function VocabSetCarousel({ sets, subscribedIds, pendingId, isLoggedIn, o
                 <Eye size={16} aria-hidden />
               </button>
               <button
+                data-vocab-action
                 type="button"
                 onClick={() => onToggle(activeSet)}
                 disabled={pendingId === activeSet.id}

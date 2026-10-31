@@ -1,5 +1,46 @@
 # 참조 사이트(Tines) 구간 → Vocaflow 화면 매핑
 
+## 2026-10-31 색상 적용 목록
+
+최신 요청은 기존 학습자 화면·팝업·기타 디자인 요소의 색상 적용이다. 아래 라우트의 목록/상세/입력/선택/팝업은 같은 스킨을 공유한다. `[]`는 실제 자료 ID로 열어야 하는 동적 화면이며, 소스의 적용 범위와 실제 정상 렌더 검증은 구별한다. 이번 조사에서 일반 화면 94개(공개·인증·개발용 `/hub-lab` 포함), 별도 CSAT 14개를 파일 시스템에서 확인했다. 관리자와 모바일 디자인은 제외한다.
+
+| 적용 화면 전체 | 참조 화면 | 적용할 색 역할 |
+|---|---|---|
+| `/hub` | [홈](https://www.tines.com/) | 크림 지면, acc55 제목/본문, 진한 보라 CTA, 보라 USP 면/크림 글자 |
+| `/library`, `/library/books`, `/library/books/[bookId]` | [Library](https://www.tines.com/library/), [Customers](https://www.tines.com/customers/) | acc65 본문/분류, 라벤더 검색, 초록 면/짙은 초록 콘텐츠 |
+| `/library/scripts`, `/library/scripts/[bookId]`, `/library/stories`, `/library/stories/[releaseKey]` | [Library](https://www.tines.com/library/), [사례 상세](https://www.tines.com/case-studies/omada-health/) | 크림 본문, 살구 콘텐츠 면/갈색 잉크, 보라 조작 |
+| `/library/vocab` | [Library](https://www.tines.com/library/) | 분홍 콘텐츠 면/분홍 잉크, 보라 필터·검색·팝업 |
+| `/library/textbooks`, `/library/textbooks/[series]`, `/library/textbooks/[series]/[step]`, `/library/textbooks/[series]/[step]/practice` | [University](https://www.tines.com/university/), [Library](https://www.tines.com/library/) | 라벤더 구획, 보라 제목·탭, 문항의 살구 활동면 |
+| `/my`, `/my/books`, `/my/books/[bookId]`, `/my/texts`, `/my/words`, `/text`(books/scripts/vocab/textbooks 보기) | [Library](https://www.tines.com/library/) | 크림 지면, 자료별 틴트/잉크, 공통 선택·검색·상세 색 |
+| `/text/new`, `/text/[id]`, `/text/[id]/comic` | [사례 상세](https://www.tines.com/case-studies/omada-health/), [Book a demo](https://www.tines.com/book-a-demo/) | 본문·보조 영역·입력·툴팁·읽기 설정의 같은 보라/크림 팔레트 |
+| `/comics`, `/comics/adapted`, `/comics/adapted/[bookId]`, `/comics/restored`, `/comics/restored/[slug]` | [Library](https://www.tines.com/library/), [Customers](https://www.tines.com/customers/) | 노랑 자료 식별, 크림 상세, 보라 조작·테두리 |
+| `/wordvault`, `/wordvault/browse`, `/wordvault/study`, `/wordvault/review` | [Library](https://www.tines.com/library/), [University](https://www.tines.com/university/) | 보관 분홍 면, 재인 라벤더 면, 보라 조작; 기억 4색은 학습 의미색 |
+| `/flashcard`, `/flashcard/play`, `/pairflip`, `/pairflip/play`, `/pairflip/results`, `/wordblitz` | [University](https://www.tines.com/university/) | 크림 작업면, 라벤더 재인 구획, 보라 선택·다음 행동 |
+| `/spellforge`, `/spellforge/play` | [University](https://www.tines.com/university/) | 노랑 생성 구획/갈색 잉크, 보라 입력·조작 |
+| `/scriptquiz`, `/scriptquiz/play`, `/practice/dcp`, `/practice/dcp/session`, `/practice/article/[articleId]` | [University](https://www.tines.com/university/), [Library](https://www.tines.com/library/) | 살구 추론 구획/갈색 잉크, 크림 문제·보라 조작 |
+| `/dictate`, `/dictate/setup`, `/dictate/session`, `/dictate/results`, `/text/[id]/echo` | [University](https://www.tines.com/university/), [Book a demo](https://www.tines.com/book-a-demo/) | 청록 청취 구획/짙은 청록 잉크, 보라 입력·조작 |
+| `/practice`, `/arcade`, `/arcade/ranking` | [University](https://www.tines.com/university/), [제품](https://www.tines.com/3b/) | 크림 목록, 활동별 틴트/잉크, 보라 선택·탭 |
+| `/play/cascade`, `/play/connections`, `/play/daily-blitz`, `/play/ghost-race`, `/play/glyph-tongue`, `/play/letter-forge`, `/play/lexicon-detective`, `/play/lexicon-estate`, `/play/lexicon-hands`, `/play/morpheme-rules`, `/play/morphmerge`, `/play/pirate-quest`, `/play/silent-rule`, `/play/word-customs`, `/play/word-economy`, `/play/word-orrery`, `/play/wordblitz`, `/play/wordfall-cadence`, `/play/wordsmith-vigil` | [University](https://www.tines.com/university/), [제품](https://www.tines.com/3b/) | 공통 게임 작업면·글자·조작·브리핑·결과의 크림/보라·활동 틴트; 정오 상태와 게임 정보는 구별 |
+| `/diagnostic`, `/diagnostic/history`, `/fit`, `/fit/s/[payload]` | [Security](https://www.tines.com/solutions/security/), [제품](https://www.tines.com/3b/) | 크림 지면, 청록 요약 구획, 보라 선택·입력·탭 |
+| `/dashboard`, `/reports`, `/plan` | [제품](https://www.tines.com/3b/), [Security](https://www.tines.com/solutions/security/) | 크림 지면, 청록 회고면/잉크, 보라 조작; 기억·차트 의미색 별도 |
+| `/settings`, `/login`, `/signup`, `/reset-password`, `/verify-email`, `/join/[code]`, `/teacher` | [Book a demo](https://www.tines.com/book-a-demo/) | 보라 글자·입력선·버튼, 크림/라벤더 구획, 오류/성공 의미색 |
+| `/video`, `/video/[id]` | [Library](https://www.tines.com/library/), [제품](https://www.tines.com/3b/) | 크림 지면, 보라 제목·조작·영상 팝업 |
+| `/`, `/about`, `/pricing`, `/privacy`, `/terms`, `/sitemap` | [홈](https://www.tines.com/), [제품](https://www.tines.com/3b/), [Pricing](https://www.tines.com/pricing/), [Legal](https://www.tines.com/legal/) | 목적별 크림·보라·틴트 면/잉크; 공개 화면의 기존 팔레트와 공유 |
+| `/hub-lab` | [홈](https://www.tines.com/) | 개발용 비교 화면에도 같은 공통 팔레트. 실제 학습자 화면 수용으로 세지 않음 |
+| `/csat`, `/csat/browse`, `/csat/diagnosis`, `/csat/diagnosis/attempts/new`, `/csat/dissect`, `/csat/factory/[deliveryId]`, `/csat/formulas`, `/csat/item/[slug]`, `/csat/learn/[id]`, `/csat/listening`, `/csat/practice`, `/csat/practice/[slug]`, `/csat/record`, `/csat/space` | [사용자 지정 3B](https://stone-spinach.3b.dev/) | 별도 CSAT 공통 토큰과 body 포털. 로그인 후 실제 앱·팝업을 확인하며 Tines 웹사이트 색을 덮지 않음 |
+
+| 공통/팝업 | 참조와 색 속성 |
+|---|---|
+| 학습자 메가메뉴 Read·Practice·Growth | 홈의 Discover/Product 메뉴: 라벤더·보라50/60·초록5 면, 각 면 잉크, 14% 테두리, 호버·초점 |
+| 전역 검색 | 홈 Open search: 크림 패널, 보라55 14% 선, 보라65 5% 그림자, 옅은 입력 줄 |
+| 도서·시리즈·단어장·만화 상세, 게임 브리핑, 활동 선택, 확인 창 | Library 상세·검색과 University: 크림 패널, 보라 제목/테두리/조작, 내용별 틴트 |
+| 단어 풀이·읽기 설정·음성 선택·장 목록·툴팁·토스트 | Library Overview 드롭다운과 검색의 패널/선/그림자; 성공·오류는 의미색 |
+| CSAT 학습 상세·기출 찾기·기록·목표·단계 팝업 | stone-spinach 앱의 대응 상태를 로그인 후 측정. 로그인 화면은 앱 검증 증거가 아님 |
+
+2026-10-31 원본 속성: Tines `--acc55 = color(display-p3 .4203 .3017 .7863)`, `--acc65 = color(display-p3 .3454 .2253 .6586)`, `--acc70 = color(display-p3 .3082 .192 .5906)`, `--pageBg = #fcf9f5`. 다색은 `--c-green5/70`, `--c-orange5/70`, `--c-pink5/70`, `--c-teal5/70`, `--c-yellow5/70`, 라벤더는 `--acc5/65`를 사용한다. 라이브러리·University·Security·폼의 실제 측정이며 sRGB 변환 근사값으로 바꾸지 않는다. 실행 측정과 캡처는 비공개 로컬 `tmp/tines-color-20261031/`에 두고 인증 파일·학습자 데이터는 커밋하지 않는다.
+
+이번 적용 검증: 일반 94개 라우트의 스타일 경계·대화상자·테마 등 격리 검사 146개와 Tines 계산 색상 17개 대조를 통과했다. 실제 앱은 개발 검증 계정과 비로그인으로 33개 경로·88개 경로/폭/테마 조건을 확인했으며, 공개 메뉴·검색·도서/단어장 상세의 키보드 열기·Escape·초점 복귀 28건도 통과했다. 초기에 로딩/하이드레이션 대기가 부족했던 게임·진단·검색은 대기를 보완한 별도 재검사에서 확인했다. 게임의 안내 팝업 캡처는 플레이/채점 완료 증거가 아니며, 계획 화면의 일부 지연 이미지도 전체 자산 검증으로 세지 않는다. `/csat`의 Tines 색 제외와 실제 기존 화면 렌더는 확인했지만 **stone-spinach 내부 화면·팝업의 신규 실측 대조는 인증 미확보로 미완료**다. 기존 CSAT 색을 새로 검증했다고 표시하지 않는다.
+
 > 2026-09-21 · 작성 Claude Code · DD-68(「가장 닮음」 1단계)의 적용 지도.
 > **사실의 출처**: 참조 쪽은 생성물 [`refs/tines/sections-summary.md`](refs/tines/sections-summary.md)
 > (`scripts/design/extract-sections.mjs` — 33페이지 · 구간 약 200 · 팝업류 6) · [`components-summary.md`](refs/tines/components-summary.md)(컴포넌트 313 · DOM 실재 156) ·

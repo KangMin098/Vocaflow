@@ -1,36 +1,96 @@
 /* packages/design-tokens/src/skins/learner-pc.css */
-/* 2026-10-20: Tines uses multiple surface/ink pairs. Brand purple is a role, not every text node.
-   Web-only PC overlay. Base tines.css / tines.ts and mobile/3B values remain unchanged.
-   Warm neutral reading text is an application adaptation; tint/ink pairs reuse the measured palette. */
+/* 2026-10-31: measured tines.com home, Library, University, Security and demo form.
+   Preserve authored Display P3 colors instead of approximating them with gray text or diluted tints.
+   This PC overlay also reaches body portals. CSAT uses its separate 3B reference. */
 @media screen and (min-width: 1024px) {
   :root[data-skin="tines"]:has([data-learner-pc-color="tines"]) {
-    --t1: #39333f;
-    --t2: #655e6b;
-    --t3: #746b7c;
-    --t4: rgba(57, 51, 63, 0.2);
-    --bd: #dfd8e2;
-    --bd-input: #94829f;
-    --bd-strong: #a597b0;
+    --tines-purple-5: color(display-p3 .9191 .9094 .9823);
+    --tines-purple-10: color(display-p3 .8552 .843 .9926);
+    --tines-purple-15: color(display-p3 .7908 .7766 1);
+    --tines-purple-20: color(display-p3 .728 .7102 1);
+    --tines-purple-50: color(display-p3 .4583 .3429 .848);
+    --tines-purple-55: color(display-p3 .4203 .3017 .7863);
+    --tines-purple-60: color(display-p3 .3827 .2622 .7236);
+    --tines-purple-65: color(display-p3 .3454 .2253 .6586);
+    --tines-purple-70: color(display-p3 .3082 .192 .5906);
+    --tines-cream: #fcf9f5;
+    --p: var(--tines-purple-70);
+    --p-hover: var(--tines-purple-60);
+    --p-light: var(--tines-purple-5);
+    --p-dark: var(--tines-purple-70);
+    --on-p: var(--tines-cream);
+    --on-p-tint: var(--tines-purple-65);
+    --ju: var(--tines-purple-55);
+    --ju-light: var(--tines-purple-5);
+    --ju-wash: color-mix(in srgb, var(--tines-purple-55) 13%, transparent);
+    --on-ju: var(--tines-cream);
+    --t1: var(--tines-purple-65);
+    --t2: var(--tines-purple-55);
+    --t3: var(--tines-purple-55);
+    --t4: color-mix(in srgb, var(--tines-purple-55) 20%, transparent);
+    --bd: var(--tines-purple-20);
+    --bd-input: var(--tines-purple-10);
+    --bd-strong: var(--tines-purple-15);
+    --tint-lavender: var(--tines-purple-5);
+    --tint-lavender-ink: var(--tines-purple-65);
+    --tint-green: color(display-p3 .8767 .9214 .8862);
+    --tint-green-ink: color(display-p3 0 .3565 .219);
+    --tint-peach: color(display-p3 .9833 .8834 .8064);
+    --tint-peach-ink: color(display-p3 .498 .2115 .1111);
+    --tint-pink: color(display-p3 .9751 .8875 .9121);
+    --tint-pink-ink: color(display-p3 .5302 .2122 .3733);
+    --tint-teal: color(display-p3 .8417 .9497 .93);
+    --tint-teal-ink: color(display-p3 0 .3461 .3529);
+    --tint-yellow: color(display-p3 .9894 .918 .8083);
+    --tint-yellow-ink: color(display-p3 .4767 .3036 .1367);
+    --deep-purple: var(--tines-purple-55);
+    --deep-ink: color(display-p3 .2329 .1436 .4384);
+    --deep-green: color(display-p3 0 .4901 .3084);
+    --deep-orange: color(display-p3 .7212 .3264 .1443);
+    --deep-magenta: color(display-p3 .5302 .2122 .3733);
+    --on-deep: var(--tines-cream);
+    --dialog-backdrop: color-mix(in srgb, var(--tines-cream) 72%, transparent);
+    --dialog-blur: 6px;
+    --sh-float: 0 20px 60px color-mix(in srgb, var(--tines-purple-65) 5%, transparent);
     --area-ink: var(--t1);
     --area-tint: var(--bg3);
     --area-surface: var(--area-tint);
-    --ju-ink: var(--area-ink);
+    --ju-ink: var(--t1);
     --learner-text: var(--t1);
     --learner-meta: var(--t2);
     --learner-line: var(--bd);
   }
   :root[data-skin="tines"][data-theme="dark"]:has([data-learner-pc-color="tines"]) {
-    --bg: #1d1c23;
-    --bg2: #26242d;
-    --bg3: #302d37;
-    --canvas: #1d1c23;
-    --t1: #eee8ee;
-    --t2: #c7bfcb;
-    --t3: #b1a7b8;
-    --t4: rgba(238, 232, 238, 0.2);
-    --bd: #47404f;
-    --bd-input: #8b7c99;
-    --bd-strong: #a294ae;
+    /* Dark presentation uses the reference purple ladder; its light surface values are not inverted. */
+    --bg: color(display-p3 .0937 .0727 .1432);
+    --bg2: color(display-p3 .1215 .09 .1987);
+    --bg3: color(display-p3 .1576 .1093 .2748);
+    --canvas: var(--bg);
+    --p: var(--tines-purple-20);
+    --p-hover: var(--tines-purple-15);
+    --p-light: var(--bg3);
+    --p-dark: var(--tines-purple-10);
+    --on-p: var(--bg);
+    --on-p-tint: var(--tines-purple-10);
+    --ju: var(--tines-purple-20);
+    --ju-light: var(--bg3);
+    --ju-wash: color-mix(in srgb, var(--tines-purple-20) 16%, transparent);
+    --on-ju: var(--bg);
+    --t1: var(--tines-purple-10);
+    --t2: var(--tines-purple-15);
+    --t3: var(--tines-purple-20);
+    --t4: color-mix(in srgb, var(--tines-purple-10) 20%, transparent);
+    --bd: color(display-p3 .2712 .1627 .5198);
+    --bd-input: var(--bd);
+    --bd-strong: var(--tines-purple-60);
+    --tint-lavender: var(--bg3);
+    --tint-lavender-ink: var(--tines-purple-10);
+    --tint-green: #0a221b; --tint-green-ink: #a8dcbd;
+    --tint-peach: #2d1812; --tint-peach-ink: #ffc79c;
+    --tint-pink: #3e192a; --tint-pink-ink: #ffb3d6;
+    --tint-teal: #0c1d21; --tint-teal-ink: #9fe0dc;
+    --tint-yellow: #2c1912; --tint-yellow-ink: #ffd88c;
+    --dialog-backdrop: color-mix(in srgb, var(--bg) 72%, transparent);
   }
   /* Assign the same role to list/detail/session siblings; do not recolor the brand or game boards. */
   :root[data-skin="tines"]:has([data-learner-pc-palette="green"]) { --area-ink: var(--tint-green-ink); --area-tint: var(--tint-green); }
@@ -39,10 +99,10 @@
   :root[data-skin="tines"]:has([data-learner-pc-palette="teal"]) { --area-ink: var(--tint-teal-ink); --area-tint: var(--tint-teal); }
   :root[data-skin="tines"]:has([data-learner-pc-palette="yellow"]) { --area-ink: var(--tint-yellow-ink); --area-tint: var(--tint-yellow); }
   :root[data-skin="tines"]:has([data-learner-pc-palette="lavender"]) { --area-ink: var(--tint-lavender-ink); --area-tint: var(--tint-lavender); }
-  /* Repeated work gets less colored area, never weaker text contrast or a popularity score. */
-  :root[data-skin="tines"]:has([data-learner-pc-cadence="frequent"]) { --area-surface: color-mix(in srgb, var(--area-tint) 32%, var(--bg)); }
-  :root:has([data-learner-pc-color="tines"]):not(:has([data-learner-pc-mode="game"])) h1:not(:where([class*="tone-"] *)) { color: var(--area-ink); }
-  :root:has([data-learner-pc-color="tines"]) [data-dialog-title]:not(:where([class*="tone-"] *)) { color: var(--area-ink); }
+  /* Use the measured surface, without an additional app-specific white/gray wash. */
+  :root[data-skin="tines"]:has([data-learner-pc-cadence="frequent"]) { --area-surface: var(--area-tint); }
+  :root:has([data-learner-pc-color="tines"]):not(:has([data-learner-pc-mode="game"])) h1:not(:where([class*="tone-"] *)) { color: var(--t1); }
+  :root:has([data-learner-pc-color="tines"]) [data-dialog-title]:not(:where([class*="tone-"] *)) { color: var(--t1); }
   :root:has([data-learner-pc-color="tines"]) [data-dialog-title] [data-learning-activity="recall"] { color: var(--tint-lavender-ink); }
   :root:has([data-learner-pc-color="tines"]) [data-dialog-title] [data-learning-activity="produce"] { color: var(--tint-yellow-ink); }
   :root:has([data-learner-pc-color="tines"]) [data-dialog-title] [data-learning-activity="reason"] { color: var(--tint-peach-ink); }
@@ -50,12 +110,69 @@
   /* Custom properties alone do not recompute an ancestor's inherited color on a tint surface. */
   :root:has([data-learner-pc-color="tines"]) :is(.tone-lavender, .tone-green, .tone-peach, .tone-yellow, .tone-pink, .tone-teal, .tone-deep-purple, .tone-deep-green, .tone-deep-orange, .tone-deep-magenta, .tone-deep-ink, .tone-deep-charcoal) { color: var(--t1); }
 
+  /* Home uses acc55 for both headline and copy; Library/University use acc65. */
+  :root[data-skin="tines"]:not([data-theme="dark"]):has(.hub-reference) { --t1: var(--tines-purple-55); }
+  /* Book a demo uses a lavender page and a white form surface. */
+  :root[data-skin="tines"]:not([data-theme="dark"]):has(.auth-reference) { --bg: #ebe8fc; --canvas: var(--bg); --t1: #5d38ae; }
+  :root[data-skin="tines"]:not([data-theme="dark"]) .auth-reference__form { background: #fff; }
+  :root[data-skin="tines"]:not([data-theme="dark"]) .auth-reference__form input:not([type="checkbox"]) { background: #fff; }
+  :root[data-skin="tines"][data-theme="dark"] .auth-reference__form { background: var(--bg2); }
+  :root:has([data-learner-pc-color="tines"]) .auth-reference__art { --t1: var(--tint-lavender-ink); --t2: var(--t1); }
+  :root:has([data-learner-pc-color="tines"]) [data-learner-megamenu] {
+    border: 1px solid color-mix(in srgb, var(--t1) 14%, transparent);
+    --bdf: var(--t1);
+  }
+  :root:has([data-learner-pc-color="tines"]) [data-learner-megamenu="library"] {
+    --t1: var(--tint-lavender-ink); --t2: var(--t1); --t3: var(--t1);
+    background: var(--tint-lavender);
+  }
+  :root:has([data-learner-pc-color="tines"]) [data-learner-megamenu="practice"] {
+    --t1: var(--tines-cream); --t2: var(--t1); --t3: var(--t1); --p: var(--t1); --menu-step-ink: var(--t1);
+    background: var(--tines-purple-50);
+  }
+  :root:has([data-learner-pc-color="tines"]) [data-learner-megamenu="practice"] > div:first-child > div {
+    background: var(--tines-purple-60);
+  }
+  :root:has([data-learner-pc-color="tines"]) [data-learner-megamenu="growth"] {
+    --t1: var(--tint-green-ink); --t2: var(--t1); --t3: var(--t1);
+    background: var(--tint-green);
+  }
+  :root:has([data-learner-pc-color="tines"]) header[aria-label="주 메뉴"] :is(button[aria-controls], button[aria-label="검색 (Ctrl+K)"]):is(:hover, [aria-expanded="true"]) { background: var(--tint-lavender); }
+  :root:has([data-learner-pc-color="tines"]) header[aria-label="주 메뉴"] { --ju: var(--t1); }
+  :root:has([data-learner-pc-color="tines"]) header[aria-label="주 메뉴"] button[aria-label="검색 (Ctrl+K)"] { background: var(--tint-lavender); }
+  :root:has([data-learner-pc-color="tines"]) :is(.books-reference__rail, .catalog-reference__rail) { --ju: var(--t1); --t2: var(--t1); }
+  :root:has([data-learner-pc-color="tines"]) [data-search-overlay] { background: transparent; backdrop-filter: none; }
+  :root:has([data-learner-pc-color="tines"]) [data-search-panel] {
+    background: var(--bg); color: var(--t1); border-radius: 16px;
+    border-color: color-mix(in srgb, var(--ju) 14%, transparent);
+    box-shadow: var(--sh-float); backdrop-filter: none;
+  }
+  :root:has([data-learner-pc-color="tines"]) [data-search-input-row] { background: color-mix(in srgb, var(--tint-lavender) 25%, var(--bg)); }
+  :root:has([data-learner-pc-color="tines"]) [data-vocab-carousel] {
+    --vocab-category-tint: var(--tint-pink);
+    --vocab-category-ink: var(--tint-pink-ink);
+  }
+  :root:has([data-learner-pc-color="tines"]) [data-vocab-carousel] :is(h2, p) { color: var(--t1); }
+  :root:has([data-learner-pc-color="tines"]) [data-vocab-action] { background: var(--p); color: var(--on-p); }
+  :root:has([data-learner-pc-color="tines"]) [data-vocab-action]:hover { background: var(--p-hover); }
+  :root:has([data-learner-pc-color="tines"]) :is([data-vocab-action], [data-vocab-preview]):focus-visible { outline-color: var(--p); }
+  :root:has([data-learner-pc-color="tines"]) [data-vocab-preview] { background: var(--tint-lavender); color: var(--tint-lavender-ink); }
+  :root:has([data-learner-pc-color="tines"]) [data-image-lightbox] { background: color-mix(in srgb, var(--deep-ink) 90%, transparent); }
+  :root:has([data-learner-pc-color="tines"]) [data-image-lightbox] > button {
+    width: 44px; height: 44px; background: var(--bg); color: var(--t1); --tw-ring-color: var(--p);
+  }
+  /* Native game geometry remains; its atmospheric paint now uses the same learning-site surfaces. */
+  :root:has([data-learner-pc-mode="game"]) .gk-root { --combo: var(--p); --streak: var(--tint-green-ink); }
+  :root:has([data-learner-pc-mode="game"]) .gk-atmos-grad { background: var(--bg); }
+  :root:has([data-learner-pc-mode="game"]) .gk-atmos-glow { background: var(--area-tint); opacity: .25; }
+  :root:has([data-learner-pc-mode="game"]) .gk-atmos-vig { box-shadow: none; }
+
   /* Reading recommendations are small content surfaces, not a single colored hero block. */
   :root:has([data-learner-pc-color="tines"]) .book-feature-card {
-    --t1: inherit;
-    --t2: inherit;
-    --t3: inherit;
-    background: color-mix(in srgb, var(--tint-green) 48%, var(--bg));
+    --t1: var(--tint-green-ink);
+    --t2: var(--t1);
+    --t3: var(--t1);
+    background: var(--tint-green);
     border: 0;
     border-radius: 18px;
     padding: 24px;
@@ -66,12 +183,12 @@
 
   /* Recall/history and vocabulary are different tasks; their content has different ink/surface pairs. */
   :root:has([data-learner-pc-color="tines"]) .dashboard-reference__memory {
-    --t1: inherit; --t2: inherit; --t3: inherit;
+    --t1: var(--tint-teal-ink); --t2: var(--t1); --t3: var(--t1);
     --ju-ink: var(--tint-teal-ink);
-    padding: 28px; border-radius: 18px; background: color-mix(in srgb, var(--tint-teal) 32%, var(--bg));
+    padding: 28px; border-radius: 18px; background: var(--tint-teal);
   }
   :root:has([data-learner-pc-color="tines"]) .dashboard-reference__memory .growth-memory-detail {
-    --t1: inherit; --t2: inherit; --t3: inherit;
+    --t1: var(--tint-teal-ink); --t2: var(--t1); --t3: var(--t1);
     --ju: var(--tint-teal-ink); --ju-ink: var(--tint-teal-ink);
   }
   :root:has([data-learner-pc-color="tines"]) .dashboard-reference__history > div > section:first-child {
@@ -84,7 +201,8 @@
     padding: 0; border-radius: 0; background: transparent;
   }
   :root:has([data-learner-pc-color="tines"]) .vault-reference > .vault-reference__identity > .grid {
-    padding: 24px; border-radius: 18px; background: color-mix(in srgb, var(--tint-pink) 24%, var(--bg));
+    --t1: var(--tint-pink-ink); --t2: var(--t1); --t3: var(--t1);
+    padding: 24px; border-radius: 18px; background: var(--tint-pink);
   }
   :root:has([data-learner-pc-color="tines"]) .vault-reference > section[aria-label="단어 수준 지도"] {
     --t1: inherit; --t2: inherit; --t3: inherit;
@@ -95,13 +213,15 @@
     padding: 28px; border-radius: 18px; background: var(--bg2); border-top: 2px solid var(--p);
   }
   :root:has([data-learner-pc-color="tines"]) [data-learning-material="article"] {
-    --t1: inherit; --t2: inherit; --t3: inherit;
-    background: color-mix(in srgb, var(--tint-peach) 24%, var(--bg));
+    --t1: var(--tint-peach-ink); --t2: var(--t1); --t3: var(--t1);
+    background: var(--tint-peach);
     color: var(--t1); background-image: none;
   }
-  :root:has([data-learner-pc-color="tines"]) .hub-reference [data-hub-benefits] a[data-learning-palette] { background: var(--bg2); color: var(--t1); }
-  :root:has([data-learner-pc-color="tines"]) .hub-reference [data-hub-benefits] a[data-learning-palette="teal"] { background: color-mix(in srgb, var(--tint-teal) 48%, var(--bg)); color: var(--tint-teal-ink); }
-  :root:has([data-learner-pc-color="tines"]) .hub-reference [data-hub-benefits] a[data-learning-palette="pink"] { background: color-mix(in srgb, var(--tint-pink) 48%, var(--bg)); color: var(--tint-pink-ink); }
+  :root:has([data-learner-pc-color="tines"]) .hub-reference [data-hub-benefits] a[data-learning-palette] {
+    --t1: var(--tines-cream); --t2: var(--t1); --t3: var(--t1);
+    background: var(--tines-purple-55); color: var(--t1);
+    border-color: color-mix(in srgb, var(--t1) 14%, transparent);
+  }
 
   /* Activity/material identity is explicit; the old rotation remains a small-screen compatibility layer. */
   [data-learner-tone="lavender"] { --learning-surface: var(--tint-lavender); --learning-ink: var(--tint-lavender-ink); }
@@ -111,15 +231,15 @@
   [data-learner-tone="pink"] { --learning-surface: var(--tint-pink); --learning-ink: var(--tint-pink-ink); }
   [data-learner-tone="teal"] { --learning-surface: var(--tint-teal); --learning-ink: var(--tint-teal-ink); }
   :root:has([data-learner-pc-color="tines"]) [data-learner-tone] {
-    --t1: var(--learner-text);
-    --t2: var(--learner-meta);
-    --t3: var(--learner-meta);
+    --t1: var(--learning-ink);
+    --t2: var(--t1);
+    --t3: var(--t1);
     --bd: var(--learner-line);
     --ju: var(--p);
     --on-ju: var(--on-p);
     --p-light: color-mix(in srgb, var(--p) 12%, transparent);
     --on-p-tint: var(--p);
-    background: color-mix(in srgb, var(--learning-surface) 24%, var(--bg));
+    background: var(--learning-surface);
     color: var(--t1);
   }
   :root:has([data-learner-pc-color="tines"]) [data-learner-facet] :is(h2, [data-facet-label]) { color: var(--learning-ink); }

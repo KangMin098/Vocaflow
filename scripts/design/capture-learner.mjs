@@ -28,10 +28,12 @@ const { chromium } = require_('@playwright/test')
 const BASE = process.env.CAPTURE_BASE_URL || 'http://localhost:3000'
 const USER = {
   email: process.env.PLAYWRIGHT_RUNTIME_EMAIL || 'runtime-test-0705@vocaflow.dev',
-  password: process.env.PLAYWRIGHT_RUNTIME_PASSWORD ?? (() => { throw new Error('PLAYWRIGHT_RUNTIME_PASSWORD 가 없다 — apps/web/.env.local (CI: 저장소 시크릿)') })(),
+  password: process.env.PLAYWRIGHT_RUNTIME_PASSWORD,
 }
 
 const args = process.argv.slice(2)
+const manualLogin = args.includes('--manual-login')
+const anonymousOnly = args.includes('--anonymous-only')
 const arg = (name, fallback) => {
   const i = args.indexOf(`--${name}`)
   return i >= 0 ? args[i + 1] : fallback
@@ -51,6 +53,55 @@ const serverSha = arg('sha', 'unknown')
 const blockWrites = args.includes('--block-writes')
 const blocked = []
 const fullPage = !args.includes('--fold')
+const probePopups = args.includes('--probe-popups')
+const popupResults = []
+
+async function waitForClickHandler(page, trigger) {
+  const element = await trigger.elementHandle()
+  await page.waitForFunction(element => Object.keys(element).some(key => key.startsWith('__reactProps') && typeof element[key]?.onClick === 'function'), element, { timeout: 20000 })
+}
+
+async function checkPopups(page, route, key) {
+  const record = async (name, action) => {
+    try { await action(); popupResults.push({ route, key, name, ok: true }); console.log(`POPUP PASS ${name} ${key}`) }
+    catch (error) { popupResults.push({ route, key, name, ok: false, error: String(error).slice(0, 200) }); console.log(`POPUP FAIL ${name} ${key}`) }
+  }
+  if (route === '/library/books') for (const trigger of await page.locator('header[aria-label="주 메뉴"] button[aria-controls]').all()) {
+    const name = (await trigger.innerText()).trim().replace(/[^a-z]/gi, '')
+    await record('menu-' + name, async () => {
+      await waitForClickHandler(page, trigger)
+      await trigger.focus(); await page.keyboard.press('Enter')
+      const id = await trigger.getAttribute('aria-controls')
+      await page.locator(`[id="${id}"]`).waitFor({ state: 'visible' })
+      await page.screenshot({ path: path.join(outDir, `${key}-menu-${name}.png`) })
+      await page.keyboard.press('Escape')
+      if (await trigger.getAttribute('aria-expanded') !== 'false') throw new Error('Menu did not close')
+    })
+  }
+  const actions = []
+  if (route === '/library/books') actions.push(['book-detail', page.locator('.book-feature-card').first()])
+  if (route === '/library/vocab') actions.push(['deck-detail', page.locator('[data-vocab-preview]').first()])
+  actions.push(['search', page.getByRole('button', { name: '검색 (Ctrl+K)', exact: true }).first()])
+  for (const [name, trigger] of actions) if (await trigger.count()) await record(name, async () => {
+    await waitForClickHandler(page, trigger)
+    await trigger.scrollIntoViewIfNeeded(); await trigger.focus(); await page.keyboard.press('Enter')
+    const dialog = page.getByRole('dialog').last()
+    await dialog.waitFor({ state: 'visible', timeout: 15000 })
+    await page.waitForFunction(() => {
+      const dialog = [...document.querySelectorAll('[role="dialog"]')].filter(element => element.getClientRects().length).at(-1)
+      if (!dialog) return false
+      for (let element = dialog; element; element = element.parentElement) {
+        if (Number(getComputedStyle(element).opacity) < .98) return false
+      }
+      return true
+    })
+    await page.screenshot({ path: path.join(outDir, `${key}-${name}.png`) })
+    await page.keyboard.press('Tab')
+    if (!await dialog.evaluate(element => element.contains(document.activeElement))) throw new Error('Focus left the dialog')
+    await page.keyboard.press('Escape'); await dialog.waitFor({ state: 'hidden' })
+    if (!await trigger.evaluate(element => document.activeElement === element)) throw new Error('Focus did not return to the trigger')
+  })
+}
 
 // 인증 확인용 첫 /hub 방문도 학습 진입 이벤트를 보낸다. 캡처 루프뿐 아니라
 // 새 컨텍스트를 만든 즉시 쓰기를 막고, /api 밖의 Server Action POST도 막는다.
@@ -86,12 +137,33 @@ function learnerRoutes() {
 }
 
 const routes = only ? only.split(',') : wantAll ? learnerRoutes() : ['/hub', '/flashcard/play', '/wordvault/browse']
+if (anonymousOnly) for (const route of routes) anon.add(route)
 
 // 쿼리가 붙은 라우트도 파일 이름이 되게 한다(Windows 는 ? : * 를 못 쓴다).
 const slug = (r) => (r === '/' ? 'root' : r.slice(1).replace(/[/?&=:*"<>|]/g, '_'))
 
 async function login(page) {
   await page.goto(`${BASE}/login`, { waitUntil: 'domcontentloaded' })
+  if (manualLogin) {
+    console.log('열린 브라우저에서 로그인해 주세요. 인증 정보는 출력하지 않습니다 (최대 10분).')
+    // Account flows may replace/close the original tab. Read cookie metadata from the context,
+    // never document.cookie (which throws on browser error pages and ignores other tabs).
+    const context = page.context(), deadline = Date.now() + 600_000
+    while (Date.now() < deadline) {
+      if (!context.browser()?.isConnected()) throw new Error('검증 브라우저가 닫혔습니다. 로그인 프로필은 로컬에 보존합니다.')
+      const authenticated = (await context.cookies(BASE)).some(cookie => /^sb-.+-auth-token(?:\.\d+)?$/.test(cookie.name))
+      if (authenticated) {
+        const verification = await context.newPage()
+        try {
+          await verification.goto(`${BASE}/hub`, { waitUntil: 'domcontentloaded', timeout: 120_000 })
+          if (new URL(verification.url()).pathname === '/hub') return
+        } finally { await verification.close() }
+      }
+      await new Promise(resolve => setTimeout(resolve, 1000))
+    }
+    throw new Error('인증 대기 시간이 끝났습니다. 로그인/비밀번호 재설정 화면은 정상 앱 검증이 아닙니다.')
+  }
+  if (!USER.password) throw new Error('저장된 인증 또는 PLAYWRIGHT_RUNTIME_PASSWORD가 필요합니다. 직접 로그인하려면 --manual-login을 사용하세요.')
   await page.waitForTimeout(900)
   await page.fill('input[type="email"]', USER.email)
   await page.fill('input[type="password"]', USER.password)
@@ -114,12 +186,23 @@ const STATE_FILE = path.join(ROOT, 'apps/web/playwright-auth/.auth-design-captur
 const run = async () => {
   fs.mkdirSync(outDir, { recursive: true })
   fs.mkdirSync(path.dirname(STATE_FILE), { recursive: true })
-  const browser = await chromium.launch()
+  const manualContext = manualLogin ? await chromium.launchPersistentContext(path.join(ROOT, 'apps/web/playwright-auth/manual-local'), { headless: false, viewport: { width: 1440, height: 900 }, args: ['--remote-debugging-port=0'] }) : null
+  const browser = manualContext?.browser() ?? await chromium.launch()
   try {
   // 파일 나이로 정상 세션을 버리지 않는다. 아래 실제 /hub 접근으로 유효성을 확인한다.
   const fresh = fs.existsSync(STATE_FILE)
   let ctx
-  if (fresh) {
+  if (anonymousOnly) {
+    ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } })
+    await guardWrites(ctx)
+  } else if (manualContext) {
+    ctx = manualContext
+    await guardWrites(ctx)
+    const page = ctx.pages()[0] ?? await ctx.newPage()
+    await login(page)
+    await ctx.storageState({ path: STATE_FILE })
+    await page.close()
+  } else if (fresh) {
     ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, storageState: STATE_FILE })
     await guardWrites(ctx)
     // ⚠️ 파일 나이만 보고 믿지 않는다. 공유 계정이라 다른 세션 로그인이 이쪽 토큰을 회전시키면
@@ -199,14 +282,15 @@ const run = async () => {
           h1: document.querySelector('h1')?.textContent?.trim().slice(0, 80) ?? null,
           skin: document.documentElement.getAttribute('data-skin'),
           dataTheme: document.documentElement.getAttribute('data-theme'),
-          errorLike: /문제가 생겼|오류가 발생|찾을 수 없|Application error|Unhandled Runtime Error/.test(document.body.innerText.slice(0, 4000)),
-          loadingLike: /(?:불러오는 중|불러오고 있어|로딩 중|Loading[.…]*)/i.test((document.querySelector('main') ?? document.body).innerText.slice(0, 4000)),
+          errorLike: /문제가 생겼|오류가 발생|찾을 수 없|Application error|Unhandled Runtime Error/.test(document.body?.innerText.slice(0, 4000) ?? ''),
+          loadingLike: !document.body || /(?:불러오는 중|불러오고 있어|로딩 중|Loading[.…]*)/i.test((document.querySelector('main') ?? document.body)?.innerText.slice(0, 4000) ?? ''),
         }))
         const ok = !probe.errorLike && !probe.loadingLike
         // 오류/로딩 캡처는 별도 파일에 남겨 정상 화면을 덮지 않는다.
         const captureFile = ok ? file : file.replace(/\.png$/, '-unverified.png')
         await p.screenshot({ path: captureFile, fullPage })
         report.push({ ...meta, landed, ok, ...probe, images: imgs, file: path.relative(ROOT, captureFile).split(path.sep).join('/') })
+        if (ok && probePopups) await checkPopups(p, r, path.basename(file, '.png'))
         process.stdout.write(
           `${ok ? '✓' : '✗'} ${r} @${w}${landed !== r ? ` → ${landed}` : ''}` +
           `${imgs.pending > 0 ? ` · ⚠ 그림 ${imgs.pending}/${imgs.total} 못 받음(캡처가 흔들릴 수 있다)` : ''}\n`,
@@ -220,10 +304,11 @@ const run = async () => {
   }
   await ctx.close()
   saveCaptureReport(outDir, report, routes.length * widths.length * themes.length)
+  if (probePopups) fs.writeFileSync(path.join(outDir, '_popups.json'), JSON.stringify(popupResults, null, 2))
   if (blockWrites) fs.writeFileSync(path.join(outDir, '_blocked-writes.txt'), blocked.join('\n'))
   const ok = report.filter((r) => r.ok).length
   console.log(`\n캡처 ${ok}/${report.length} → ${outDir}`)
-  if (ok !== report.length) process.exitCode = 1
+  if (ok !== report.length || popupResults.some(row => !row.ok)) process.exitCode = 1
   } finally {
     // Authentication can fail before the route loop. Close the browser on that path too.
     await browser.close()

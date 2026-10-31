@@ -44,7 +44,8 @@ try{for(const width of dialogsOnly||routesOnly?[]:[1440,1280])for(const theme of
    await p.locator('.books-reference__grid').evaluate(e=>e.append(e.firstElementChild))
    assert.equal(await p.locator('.book-feature-card').last().evaluate(e=>getComputedStyle(e).backgroundColor),before,'Reordering must preserve material color')
    await p.locator('.books-reference__grid').evaluate(e=>e.prepend(e.lastElementChild))
-  }else assert.ok(new Set(m.colors.map(x=>x.bg)).size>=2,'Content roles must stay distinguishable')
+  }else if(view==='hub')assert.equal(new Set(m.colors.map(x=>x.bg)).size,1,'Home USP cards share the measured purple surface')
+  else assert.ok(new Set(m.colors.map(x=>x.bg)).size>=2,'Content roles must stay distinguishable')
   m.textContrast=await p.evaluate(()=>{
    const canvas=document.createElement('canvas');canvas.width=canvas.height=1;const ctx=canvas.getContext('2d')
    const lum=rgb=>{const v=rgb.slice(0,3).map(x=>{x/=255;return x<=.04045?x/12.92:((x+.055)/1.055)**2.4});return v[0]*.2126+v[1]*.7152+v[2]*.0722}
@@ -63,6 +64,18 @@ try{for(const width of dialogsOnly||routesOnly?[]:[1440,1280])for(const theme of
 }
  if(!representativesOnly){
  const c=await browser.newContext({viewport:{width:1440,height:900}}),p=await c.newPage()
+ if(process.env.COLOR_REFERENCE)await check('measured Tines color properties',async()=>{
+  const reference=JSON.parse(fs.readFileSync(process.env.COLOR_REFERENCE,'utf8')).find(row=>row.id==='home'&&!row.error)?.m?.rootColors
+  assert.ok(reference,'A successfully measured reference page is required')
+  const mapping={'--p':'--acc70','--ju':'--acc55','--t1':'--acc65','--t2':'--acc55','--bd':'--acc20','--bd-input':'--acc10','--tint-lavender':'--acc5','--tint-green':'--c-green5','--tint-green-ink':'--c-green70','--tint-peach':'--c-orange5','--tint-peach-ink':'--c-orange70','--tint-pink':'--c-pink5','--tint-pink-ink':'--c-pink70','--tint-teal':'--c-teal5','--tint-teal-ink':'--c-teal70','--tint-yellow':'--c-yellow5','--tint-yellow-ink':'--c-yellow70'}
+  await p.goto(`${base}/?view=roles&route=/settings`);await p.locator('h1').waitFor()
+  const colors=await p.evaluate(({mapping,reference})=>Object.entries(mapping).map(([token,key])=>{
+   const actual=document.createElement('span'),expected=document.createElement('span');actual.style.color=`var(${token})`;expected.style.color=reference[key];document.body.append(actual,expected)
+   const row={token,reference:key,actual:getComputedStyle(actual).color,expected:getComputedStyle(expected).color};actual.remove();expected.remove();return row
+  }),{mapping,reference})
+  assert.ok(colors.every(row=>row.actual===row.expected),'Effective colors must equal the measured reference, including P3 components')
+  return{colors,scope:'computed color equality against the measured public Tines page; no claim of full app acceptance'}
+ })
  const audit=JSON.parse(fs.readFileSync(process.env.COLOR_ROUTE_AUDIT||'tmp/color-route-audit/route-colors.json','utf8'))
  for(const row of dialogsOnly?[]:audit.rows.filter(r=>!process.env.COLOR_ROUTE_FILTER||process.env.COLOR_ROUTE_FILTER.split(',').includes(r.route)))await check('route style boundary '+row.route,async()=>{
   await p.goto(`${base}/?view=roles&route=${encodeURIComponent(row.route)}`);await p.locator('h1').waitFor()
@@ -73,13 +86,13 @@ try{for(const width of dialogsOnly||routesOnly?[]:[1440,1280])for(const theme of
    assert.deepEqual(semantics,{group:row.group,attention:row.attention,cadence:row.cadence,priority:row.priority})
    if(row.cadence==='frequent'){
     const surfaces=await p.evaluate(()=>{const a=document.createElement('span'),b=document.createElement('span');a.style.background='var(--area-surface)';b.style.background='var(--area-tint)';document.body.append(a,b);const result=[getComputedStyle(a).backgroundColor,getComputedStyle(b).backgroundColor];a.remove();b.remove();return result})
-    assert.notEqual(surfaces[0],surfaces[1],'Repeated work must use a quieter surface, not full category tint')
+    assert.equal(surfaces[0],surfaces[1],'Use the measured Tines tint without an additional app-specific wash')
    }
   }
   const ink=await p.evaluate(palette=>{const s=getComputedStyle(document.documentElement);return s.getPropertyValue(palette==='neutral'?'--t1':`--tint-${palette}-ink`).trim()},row.palette)
   assert.equal(m.area,ink,'Area color must actually resolve to the assigned family, not neutral fallback')
   if(!row.route.startsWith('/play/')){
-   const expected=await p.evaluate(focus=>{const e=document.createElement('span');e.style.color=focus?'var(--t1)':'var(--area-ink)';document.body.append(e);const color=getComputedStyle(e).color;e.remove();return color},row.attention==='focus')
+   const expected=await p.evaluate(()=>{const e=document.createElement('span');e.style.color='var(--t1)';document.body.append(e);const color=getComputedStyle(e).color;e.remove();return color})
    assert.equal(m.heading,expected)
   }else{
    // A native board owns its title color. Compare against its own explicit style, not a theme assumption.
@@ -91,7 +104,7 @@ try{for(const width of dialogsOnly||routesOnly?[]:[1440,1280])for(const theme of
  const representative=[...new Map(audit.rows.map(r=>[r.palette,r])).values()]
  for(const theme of routesOnly?[]:['light','dark'])for(const width of[1440,1280])for(const row of representative)await check(`palette dialog ${row.palette} ${width} ${theme}`,async()=>{
   await p.setViewportSize({width,height:900});await p.goto(`${base}/?view=roles&theme=${theme}&route=${encodeURIComponent(row.route)}`);await p.getByRole('button',{name:'팝업 확인'}).click();const d=p.getByRole('dialog');await d.waitFor()
-  const m=await d.locator('[data-dialog-title]').evaluate(e=>{const probe=document.createElement('span');probe.style.color='var(--area-ink)';e.append(probe);const expected=getComputedStyle(probe).color;probe.remove();return{heading:getComputedStyle(e).color,expected,background:getComputedStyle(document.documentElement).getPropertyValue('--bg').trim()}})
+  const m=await d.locator('[data-dialog-title]').evaluate(e=>{const probe=document.createElement('span');probe.style.color='var(--t1)';e.append(probe);const expected=getComputedStyle(probe).color;probe.remove();return{heading:getComputedStyle(e).color,expected,background:getComputedStyle(document.documentElement).getPropertyValue('--bg').trim()}})
   assert.equal(m.heading,m.expected)
   await p.screenshot({path:`${out}/palette-${row.palette}@${width}-${theme}.png`,fullPage:true})
   await p.evaluate(()=>{window.fixtureUnwind=new Promise(resolve=>addEventListener('popstate',resolve,{once:true}))})

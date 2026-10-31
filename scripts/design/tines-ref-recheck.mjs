@@ -26,6 +26,8 @@ const arg = (name, fallback) => {
 const outDir = path.resolve(ROOT, arg('out', 'tmp/tines-ref/recheck'))
 const widths = arg('widths', '1440,1280').split(',').map(Number)
 const onlyIds = arg('only', '') ? new Set(arg('only', '').split(',')) : null
+const manualLogin = args.includes('--manual-login')
+const referenceState = path.join(ROOT, 'apps/web/playwright-auth/.auth-3b-reference.json')
 
 /** 학습자 화면 유형에 대응하는 참조 템플릿(learner-tines-plan S0b). */
 const PAGES = [
@@ -40,10 +42,23 @@ const PAGES = [
   { id: 'book-demo', url: 'https://www.tines.com/book-a-demo/' },
   { id: 'legal', url: 'https://www.tines.com/legal/' },
   { id: 'not-found', url: 'https://www.tines.com/this-page-does-not-exist-vocaflow-check/' },
+  { id: 'csat-reference', url: 'https://stone-spinach.3b.dev/' },
 ]
 
 /** 페이지 안에서 계산 스타일을 잰다 — 숫자만 돌려준다(본문·이미지는 가져오지 않는다). */
 function measure() {
+  const root = getComputedStyle(document.documentElement)
+  const colorProperties = (el) => {
+    const style = getComputedStyle(el)
+    return { color: style.color, background: style.backgroundColor, border: style.borderTopColor, outline: style.outlineColor, shadow: style.boxShadow }
+  }
+  const rootColors = Object.fromEntries([...root].filter(name => name.startsWith('--') && CSS.supports('color', root.getPropertyValue(name).trim())).map(name => [name, root.getPropertyValue(name).trim()]))
+  const surfaces = [...document.querySelectorAll('body *')].flatMap(el => {
+    const r = el.getBoundingClientRect(), style = getComputedStyle(el)
+    if (r.width < 120 || r.height < 40 || style.visibility === 'hidden' || style.opacity === '0' || style.backgroundColor === 'rgba(0, 0, 0, 0)') return []
+    if (el.parentElement && getComputedStyle(el.parentElement).backgroundColor === style.backgroundColor) return []
+    return [{ tag: el.tagName.toLowerCase(), class: String(el.className?.baseVal ?? el.className).slice(0, 150), ...colorProperties(el) }]
+  })
   const px = (v) => Math.round(parseFloat(v) * 10) / 10
   const pick = (el) => {
     if (!el) return null
@@ -76,6 +91,10 @@ function measure() {
       return { h: Math.round(s.getBoundingClientRect().height), bg: cs.backgroundColor }
     }).filter((s) => s.h > 80)
   return {
+    rootColors,
+    pageBackground: root.backgroundColor,
+    surfaces,
+    controls: [...document.querySelectorAll('input,select,textarea,a[href*="demo"],button[type="submit"]')].filter(el => el.getBoundingClientRect().width > 0).map(colorProperties),
     title: document.title.slice(0, 80),
     docHeight: document.documentElement.scrollHeight,
     bodyBg: getComputedStyle(document.body).backgroundColor,
@@ -142,6 +161,14 @@ async function openStates(page, id) {
         .map((e) => (e.getAttribute('aria-label') || e.textContent || '').trim().slice(0, 30))
         .filter(Boolean).slice(0, 20))
     states.megaMenu = await clickAndMeasure(page, 'Product', 80, `${id}-megamenu`)
+    const product = page.getByRole('button', { name: 'Product', exact: true }).first()
+    if (await product.getAttribute('aria-expanded') === 'true') await product.click()
+    states.solutions = await clickAndMeasure(page, 'Solutions', 80, `${id}-solutions`)
+    const solutions = page.getByRole('button', { name: 'Solutions', exact: true }).first()
+    if (await solutions.getAttribute('aria-expanded') === 'true') await solutions.click()
+    states.discover = await clickAndMeasure(page, 'Discover', 80, `${id}-discover`)
+    const discover = page.getByRole('button', { name: 'Discover', exact: true }).first()
+    if (await discover.getAttribute('aria-expanded') === 'true') await discover.click()
     states.search = await clickAndMeasure(page, 'Open search', 80, `${id}-search`)
   }
   // 앵커형 드롭다운(우리 팝오버에 가장 가까운 역할) — Library 의 하위 내비 「Overview ▾」
@@ -174,15 +201,36 @@ const run = async () => {
   for (const w of widths) for (const p of PAGES.filter((x) => !onlyIds || onlyIds.has(x.id))) {
     // 페이지마다 브라우저를 새로 띄운다 — 긴 홈 전체 캡처 한 번에 브라우저가 죽으면
     // 같은 폭의 나머지가 모두 실패했다(2026-10-18 1차 실행 11/22).
-    const browser = await chromium.launch()
-    const ctx = await browser.newContext({ viewport: { width: w, height: 900 }, locale: 'en-US', reducedMotion: 'reduce' })
-    const page = await ctx.newPage()
+    const persistent = manualLogin && p.id === 'csat-reference' ? await chromium.launchPersistentContext(path.join(ROOT, 'apps/web/playwright-auth/manual-3b'), { headless: false, viewport: { width: w, height: 900 }, locale: 'en-US', reducedMotion: 'reduce', args: ['--remote-debugging-port=0'] }) : null
+    const browser = persistent?.browser() ?? await chromium.launch({ headless: !manualLogin })
+    const ctx = persistent ?? await browser.newContext({ viewport: { width: w, height: 900 }, locale: 'en-US', reducedMotion: 'reduce', ...(p.id === 'csat-reference' && fs.existsSync(referenceState) ? { storageState: referenceState } : {}) })
+    let page = ctx.pages()[0] ?? await ctx.newPage()
     {
       const row = { id: p.id, url: p.url, width: w, at: new Date().toISOString() }
       try {
         const res = await page.goto(p.url, { waitUntil: 'domcontentloaded', timeout: 45_000 })
         row.status = res?.status() ?? null
         await page.waitForTimeout(3500)
+        if (p.id === 'csat-reference' && new URL(page.url()).hostname !== new URL(p.url).hostname) {
+          if (!manualLogin) throw new Error('reference login required — use --manual-login; a login page is not app evidence')
+          console.log('3B 참조 창에서 로그인해 주세요. 로그인 상태만 비공개 로컬 파일에 보관합니다 (최대 10분).')
+          const deadline = Date.now() + 600_000
+          let authenticatedPage = null
+          while (Date.now() < deadline) {
+            if (!browser.isConnected()) throw new Error('reference browser closed before app authentication completed')
+            authenticatedPage = ctx.pages().find(candidate => {
+              try { return new URL(candidate.url()).hostname === new URL(p.url).hostname } catch { return false }
+            })
+            if (authenticatedPage) break
+            await new Promise(resolve => setTimeout(resolve, 1000))
+          }
+          if (!authenticatedPage) throw new Error('reference authentication timed out')
+          page = authenticatedPage
+          await page.waitForTimeout(3500)
+          if (new URL(page.url()).hostname !== new URL(p.url).hostname) throw new Error('reference login did not reach the requested app')
+          fs.mkdirSync(path.dirname(referenceState), { recursive: true })
+          await ctx.storageState({ path: referenceState })
+        }
         row.finalUrl = page.url()
         // 쿠키 배너는 기록한 뒤 「거절」로 닫는다 — 열지 않으면 아래 상태 확인을 가린다.
         const reject = page.getByRole('button', { name: /reject|decline|deny/i }).first()
@@ -210,6 +258,7 @@ const run = async () => {
   const merged = [...prev.filter((r) => !results.some((n) => key(n) === key(r))), ...results]
   fs.writeFileSync(file, JSON.stringify(merged, null, 2))
   console.log(`\n${results.filter((r) => !r.error).length}/${results.length} → ${outDir}`)
+  if (results.some(r => r.error || r.status >= 400)) process.exitCode = 1
 }
 
 run().catch((e) => { console.error(e); process.exit(1) })
