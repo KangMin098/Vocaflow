@@ -201,3 +201,41 @@ export function quoteWordIndex(unitText: string, option: StoryActivityOption, co
   if (option.end > unitText.length || unitText.slice(option.start, option.end) !== option.quote) return null
   return countWords(unitText.slice(0, option.start))
 }
+
+/**
+ * T-0271 — 제출 → 결과 초점 인계(T-0259 DcpPlayer nextFeedbackHandoff 와 같은 전이 · Story 제출에만).
+ * 제출 단추에서 제출하면 armed · 기다리는 동안 학습자가 떠나면(어디든 누름 · 다른 요소로 초점 이동 · 창/탭 이탈) cancelled ·
+ * 성공은 armed 일 때만 결과 제목으로 1회 · 실패 · 선택 변경은 idle. 재렌더는 상태를 바꾸지 않는다.
+ */
+export type SubmitHandoff = 'idle' | 'armed' | 'cancelled'
+export type SubmitHandoffEvent =
+  | { type: 'submit'; onButton: boolean }
+  | { type: 'leave' }
+  | { type: 'focusin'; toAllowed: boolean }
+  | { type: 'windowAway' }
+  | { type: 'success' }
+  | { type: 'fail' }
+  | { type: 'changed' }
+
+export function nextSubmitHandoff(state: SubmitHandoff, ev: SubmitHandoffEvent): { state: SubmitHandoff; focus: boolean } {
+  switch (ev.type) {
+    case 'submit':
+      return { state: ev.onButton ? 'armed' : 'idle', focus: false }
+    case 'leave':
+    case 'windowAway':
+      return { state: state === 'armed' ? 'cancelled' : state, focus: false }
+    case 'focusin':
+      return { state: state === 'armed' && !ev.toAllowed ? 'cancelled' : state, focus: false }
+    case 'success':
+      return { state: 'idle', focus: state === 'armed' }
+    case 'fail':
+    case 'changed':
+      return { state: 'idle', focus: false }
+  }
+}
+
+/** 결과 제목으로 옮겨도 되는가 — 초점이 사라졌거나(body · 연결 끊김) 아직 제출 단추에 있을 때만(사용자가 옮긴 곳은 빼앗지 않는다). */
+export function shouldFocusSubmitResult(active: unknown, body: unknown, submitButton: unknown): boolean {
+  const a = active as { isConnected?: boolean } | null
+  return !a || a === body || a.isConnected === false || (submitButton !== null && a === submitButton)
+}

@@ -254,3 +254,50 @@ describe('T-0252 일시 실패 · 선택 변경 구별 · 다시 시도 이어�
     expect(nextReloadHandoff(true, { type: 'blur', toElement: false })).toBe(true)
   })
 })
+
+describe('T-0271 — 제출 → 결과 초점 인계(nextSubmitHandoff)', () => {
+  it('제출 단추에서 제출 → 성공이면 1회 · 단추 밖 제출은 이동 없음', async () => {
+    const { nextSubmitHandoff } = await import('../story-activity-view')
+    const armed = nextSubmitHandoff('idle', { type: 'submit', onButton: true })
+    expect(armed).toEqual({ state: 'armed', focus: false })
+    expect(nextSubmitHandoff(armed.state, { type: 'success' })).toEqual({ state: 'idle', focus: true })
+    expect(nextSubmitHandoff('idle', { type: 'submit', onButton: false }).state).toBe('idle')
+    expect(nextSubmitHandoff('idle', { type: 'success' }).focus).toBe(false)
+  })
+  it('기다리는 동안 누름 · 다른 요소 focusin · 창 이탈 → 취소, 단추 · 결과 제목 focusin 은 유지', async () => {
+    const { nextSubmitHandoff } = await import('../story-activity-view')
+    for (const ev of [{ type: 'leave' }, { type: 'windowAway' }, { type: 'focusin', toAllowed: false }] as const) {
+      const r = nextSubmitHandoff('armed', ev)
+      expect(r.state).toBe('cancelled')
+      expect(nextSubmitHandoff(r.state, { type: 'success' }).focus).toBe(false)
+    }
+    expect(nextSubmitHandoff('armed', { type: 'focusin', toAllowed: true }).state).toBe('armed')
+  })
+  it('실패 · 선택 변경 뒤 오래된 인계가 남지 않는다', async () => {
+    const { nextSubmitHandoff } = await import('../story-activity-view')
+    for (const ev of [{ type: 'fail' }, { type: 'changed' }] as const) {
+      const r = nextSubmitHandoff('armed', ev)
+      expect(r.state).toBe('idle')
+      expect(nextSubmitHandoff(r.state, { type: 'success' }).focus).toBe(false)
+    }
+  })
+  it('shouldFocusSubmitResult — body · 끊긴 요소 · 제출 단추일 때만', async () => {
+    const { shouldFocusSubmitResult } = await import('../story-activity-view')
+    const body = {}, btn = { isConnected: true }, other = { isConnected: true }
+    expect(shouldFocusSubmitResult(body, body, btn)).toBe(true)
+    expect(shouldFocusSubmitResult(null, body, btn)).toBe(true)
+    expect(shouldFocusSubmitResult({ isConnected: false }, body, btn)).toBe(true)
+    expect(shouldFocusSubmitResult(btn, body, btn)).toBe(true)
+    expect(shouldFocusSubmitResult(other, body, btn)).toBe(false)
+  })
+  it('StoryActivity 소스 결속 — 결과 effect 는 인계 전이로만 · 기다리는 동안 이탈 감시 · 실패 · 선택 변경 idle', () => {
+    const src = readFileSync(path.resolve(__dirname, '../StoryActivity.tsx'), 'utf8')
+    expect(src).toContain("onClick={(event) => submit(document.activeElement === event.currentTarget)}")
+    expect(src).toMatch(/if \(r\.focus && shouldFocusSubmitResult\(document\.activeElement, document\.body, submitBtnRef\.current\)\) headRef\.current\?\.focus/)
+    expect(src).toMatch(/if \(!result\.ok\) submitHandoff\.current = nextSubmitHandoff\(submitHandoff\.current, \{ type: 'fail' \}\)\.state/)
+    expect(src).toContain("{ type: 'changed' }")
+    // 대기 중 제출 단추 재클릭(pointerdown)은 취소하지 않는다
+    expect(src).toContain("e.type === 'pointerdown' && e.target instanceof Node && submitBtnRef.current?.contains(e.target)")
+    for (const t of ["'pointerdown', leave, true", "'focusout', leave, true", "'focusin', enter, true", "'blur', away", "'visibilitychange', visibility"]) expect(src).toContain(t)
+  })
+})
