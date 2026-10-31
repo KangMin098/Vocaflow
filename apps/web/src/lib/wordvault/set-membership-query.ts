@@ -17,7 +17,7 @@ import { normalizeSourceFilter } from './source-filter'
 /** reader(T-0214): 본인이 연 같은 기사 글(texts · source_url article:<id>)의 본문이 지금 기사 본문과 같을 때만 —
  *  textId · 본문 해시(Reader 와 같은 contentHash) · 낱말 → 그 글 본문에서 **유일한 한 문장** 번호. 없거나 실패면 reader 자체가 없다. */
 export type SetMembershipReader = { textId: string; hash: string; anchors: Record<string, number> }
-export type SetMembershipPayload = { setId: string; words: string[]; contexts?: Record<string, string>; reader?: SetMembershipReader } | { setId: string; error: true }
+export type SetMembershipPayload = { setId: string; words: string[]; articleId?: string; contexts?: Record<string, string>; reader?: SetMembershipReader } | { setId: string; error: true }
 
 /** Reader(layout)가 읽는 출처와 같은 열 — v_text_content 의 본문 · 단락 오프셋(T-0214 Codex P1: texts 에는 paragraph_offsets 가 없다). */
 export const READER_TEXT_SOURCE = { table: 'v_text_content', columns: 'id, content, paragraph_offsets' } as const
@@ -134,9 +134,9 @@ export async function loadArticleSetMembership(client: SupabaseClient, rawFilter
       }
       if (rows.length < PAGE) break
     }
-    if (Object.keys(contexts).length === 0) return { setId, words }
+    if (Object.keys(contexts).length === 0) return { setId, words, articleId }
     const reader = await loadOwnArticleReader(client, articleId, body, contexts)
-    return reader ? { setId, words, contexts, reader } : { setId, words, contexts }
+    return reader ? { setId, words, contexts, reader, articleId } : { setId, words, contexts, articleId }
   } catch {
     return { setId, error: true }
   }

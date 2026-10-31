@@ -15,7 +15,7 @@ import { ILLO_30_NO_REVIEW_TODAY } from '@/components/illustrations/generated/il
 import { StudyMode } from '@/components/wordvault/StudyMode'
 import type { WordItem } from '@/components/wordvault/types'
 import { vocabMapLink } from '@/lib/csat/map-return'
-import { NEXT_READING_CHOICE } from '@/lib/learner/next-reading-choice'
+import { articleNextPracticeChoice, NEXT_READING_CHOICE } from '@/lib/learner/next-reading-choice'
 import { studyMaterialScope } from './study-material-scope'
 
 const useLifetimeEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect
@@ -45,6 +45,8 @@ interface WordVaultStudyClientProps {
    * error: invalid(잘못된 주소) · load(단어 조회 실패) · membership(기사 단어장 낱말 확인 실패) — 「0개」 와 구별한다.
    */
   source?: { total: number; conditions: string; error?: 'invalid' | 'load' | 'membership' } | null
+  /** RSC verified this article belongs to the exact successfully loaded article-set session; never inferred from a return URL. */
+  articleContext?: { setId: string; articleId: string } | null
 }
 
 /** 지도에서 온 어휘 학습의 위치 안내 — 이 복습은 학습 활동이지 지도 근거가 아니다(V1 직접 확인 도구 없음) */
@@ -77,7 +79,7 @@ export function MapReturnBar({ href, note, next }: { href: string; note?: string
 }
 
 export function WordVaultStudyClient(props: WordVaultStudyClientProps) {
-  const scope = studyMaterialScope(props.words, [props.viewerId === undefined ? 'unbound' : 'bound', props.viewerId ?? null, props.mode ?? 'study', props.backHref ?? '/wordvault', props.mapBack ?? null, props.source ? [props.source.conditions, props.source.error ?? null] : null, props.loadFailed ?? false])
+  const scope = studyMaterialScope(props.words, [props.viewerId === undefined ? 'unbound' : 'bound', props.viewerId ?? null, props.mode ?? 'study', props.backHref ?? '/wordvault', props.mapBack ?? null, props.source ? [props.source.conditions, props.source.error ?? null] : null, props.loadFailed ?? false, props.articleContext ? [props.articleContext.setId, props.articleContext.articleId] : null])
   if (!props.mapBack) return <StudyBody key={scope} {...props} />
   return (
     <>
@@ -95,6 +97,7 @@ function StudyBody({
   loadFailed = false,
   viewerId,
   source = null,
+  articleContext = null,
 }: WordVaultStudyClientProps) {
   const router = useRouter()
   const [done, setDone] = useState(false)
@@ -204,7 +207,7 @@ function StudyBody({
    *    폭죽·트로피는 쓰지 않는다(CLAUDE.md: 차분한 "오늘 잘 마쳤어요" 를 선호).
    */
   if (done) {
-    return <StudyDoneScreen count={words.length} screenName={screenName} backHref={backHref} mapBack={mapBack} source={source} />
+    return <StudyDoneScreen count={words.length} screenName={screenName} backHref={backHref} mapBack={mapBack} source={source} articleContext={articleContext} />
   }
 
   return (
@@ -252,13 +255,18 @@ export function StudyDoneScreen({
   backHref,
   mapBack,
   source,
+  articleContext = null,
 }: {
   count: number
   screenName: string
   backHref: string
   mapBack: WordVaultStudyClientProps['mapBack']
   source: WordVaultStudyClientProps['source']
+  articleContext?: WordVaultStudyClientProps['articleContext']
 }) {
+  const nextChoice = !mapBack && count > 0 && source && !source.error && articleContext
+    ? articleNextPracticeChoice(articleContext.articleId)
+    : NEXT_READING_CHOICE
   return (
       <div className="mx-auto flex max-w-[480px] flex-col items-center px-s-4 py-s-16 text-center">
         <h1 className="sr-only">{screenName} 완료</h1>
@@ -295,8 +303,8 @@ export function StudyDoneScreen({
           {/* R0 — 어휘 복습 뒤 다음에 읽을 글을 스스로 고르는 보조 선택(기사 연습 완료와 같은 서가 · 같은 문구).
               지도에서 온 복습은 지도가 다음 단계를 정하므로 넣지 않는다. 처방 · 평가 · 기록이 아니다. */}
           {!mapBack && (
-          <Link href={NEXT_READING_CHOICE.href} data-testid="study-done-next-reading" className="inline-flex min-h-[44px] items-center justify-center rounded-md px-s-5 font-display text-[13px] font-semibold text-t2 no-underline transition-colors duration-normal hover:bg-bg2 hover:text-t1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--p)]">
-            {NEXT_READING_CHOICE.label}
+          <Link href={nextChoice.href} data-testid="study-done-next-reading" className="inline-flex min-h-[44px] items-center justify-center rounded-md px-s-5 font-display text-[13px] font-semibold text-t2 no-underline transition-colors duration-normal hover:bg-bg2 hover:text-t1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--p)]">
+            {nextChoice.label}
           </Link>
           )}
         </div>

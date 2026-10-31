@@ -13,6 +13,7 @@ import { redirect } from 'next/navigation'
 
 import { WordVaultStudyClient } from '@/components/wordvault/WordVaultStudyClient'
 import { WordVaultViewerGate } from '@/components/wordvault/WordVaultBrowseClient'
+import { parseArticlePracticeChoiceMode } from '@/lib/learner/next-reading-choice'
 import { sanitizeInternalPath, resolveSessionReturnHref } from '@/lib/layout/session-return'
 import { createClient } from '@/lib/supabase/server'
 import { vocabRowToWord, type BrowseWord } from '@/lib/wordvault/browse-queries'
@@ -73,6 +74,7 @@ export default async function WordVaultStudyPage({ searchParams }: PageProps) {
     let words: BrowseWord[] = []
     let total = 0
     let error: 'load' | 'membership' | undefined
+    let articleContext: { setId: string; articleId: string } | null = null
     try {
       const [rows, payload] = await Promise.all([
         fetchAllStudyVocabulariesOrdered(supabase, user.id),
@@ -84,13 +86,18 @@ export default async function WordVaultStudyPage({ searchParams }: PageProps) {
       else {
         words = scoped.words
         total = scoped.total
+        // Only the successful membership for this exact requested set carries verified article metadata.
+        if (payload && !('error' in payload) && parsed.filter === `set:${payload.setId}`) {
+          const mode = parseArticlePracticeChoiceMode('available', payload.articleId)
+          if (mode) articleContext = { setId: payload.setId, articleId: mode.excludeArticleId }
+        }
       }
     } catch {
       error = 'load'
     }
     return (
       <WordVaultViewerGate viewerId={user.id} reopenHref={reopenHref}>
-        <WordVaultStudyClient words={words} viewerId={user.id} backHref={backHref} source={{ total, conditions, error }} />
+        <WordVaultStudyClient words={words} viewerId={user.id} backHref={backHref} source={{ total, conditions, error }} articleContext={articleContext} />
       </WordVaultViewerGate>
     )
   }

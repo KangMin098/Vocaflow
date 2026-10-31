@@ -19,7 +19,7 @@ export function parseArticlePracticeChoiceMode(practice: unknown, exclude: unkno
   return { kind: 'available', excludeArticleId: exclude.toLowerCase() }
 }
 
-/** 기사 연습 완료에서만 쓰는 선택. 일반 Flashcard·WordVault의 공개 선택은 바꾸지 않는다. */
+/** 기사 연습 · 검증된 기사 단어장 복습 완료의 선택. 일반 Flashcard·WordVault의 공개 선택은 바꾸지 않는다. */
 export function articleNextPracticeChoice(articleId: string): { href: string; label: string } {
   const mode = parseArticlePracticeChoiceMode('available', articleId)
   if (!mode) return NEXT_READING_CHOICE
