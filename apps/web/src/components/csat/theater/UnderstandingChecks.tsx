@@ -100,10 +100,15 @@ function CheckItem({
   //   고른 때의 결속값(문항 · 판본 · 분할)에 묶는다: 판본 · 분할이 바뀌면 단추 · 안내를 모두 지운다(지난 번호가 새 지도에 붙지 않게).
   //   시도 수 · 틀린 번호 · 결과는 결속과 무관하게 그대로 둔다(기록 · 채점 불변)
   const [pickState, setPickState] = useState<{ k: number; binding: string | null; located: 'shown' | 'unavailable' | null } | null>(null)
+  const [referenceLocation, setReferenceLocation] = useState<{ k: number; binding: string; located: 'shown' | 'unavailable' } | null>(null)
   const current = pickState && pickState.binding === locateBinding ? pickState : null
   const lastPick = current ? current.k : null
   const located = current ? current.located : null
   const settled = result ?? (done && !review ? (done.revealed ? 'revealed' : 'correct') : null)
+  const registeredReferences = check.kind === 'evidence' && settled && onLocate && locateBinding != null
+    ? [...new Set(check.correct.filter((k) => Number.isInteger(k) && k >= 0 && k < check.sentenceCount))]
+    : []
+  const referenceCurrent = referenceLocation && referenceLocation.binding === locateBinding ? referenceLocation : null
 
   const record = (correct: boolean, n: number, revealed: boolean) =>
     onRecord({
@@ -193,6 +198,34 @@ function CheckItem({
                 : ''}
           </span>
         </p>
+      ) : null}
+      {registeredReferences.length > 0 && check.kind === 'evidence' && onLocate && locateBinding != null ? (
+        <div className={styles.quiet}>
+          <span className="break-keep">등록된 근거 문장 위치</span>
+          <div className={styles.explainChoices} role="group" aria-label="등록된 근거 문장 위치">
+            {registeredReferences.map((k) => (
+              <button
+                key={k}
+                type="button"
+                className="break-keep"
+                data-testid="check-reference-locate"
+                onClick={() => {
+                  const shown = onLocate(k, check.sentenceCount)
+                  setReferenceLocation({ k, binding: locateBinding, located: shown ? 'shown' : 'unavailable' })
+                }}
+              >
+                등록된 근거 {k + 1}번 문장 지도에서 보기
+              </button>
+            ))}
+          </div>
+          <span role="status" className="break-keep" data-testid="check-reference-locate-status">
+            {referenceCurrent?.located === 'shown'
+              ? ` 지도에 ${referenceCurrent.k + 1}번 문장을 표시했어요 — 등록된 근거의 위치예요.`
+              : referenceCurrent?.located === 'unavailable'
+                ? ' 이 문항은 지도 문장 번호가 맞지 않아 위치를 표시할 수 없어요.'
+                : ''}
+          </span>
+        </div>
       ) : null}
     </div>
   )
