@@ -38,6 +38,7 @@ export function MicroPause({
   return (
     <div
       role="dialog"
+      data-learner-popup-surface="pause"
       aria-label="정답 확인"
       className={`fixed inset-0 z-[75] flex items-center justify-center bg-[var(--reading-bg)] transition-opacity duration-[var(--dur-slow)] ease-[var(--ease)] ${
         visible ? 'pointer-events-auto opacity-100' : 'pointer-events-none opacity-0'

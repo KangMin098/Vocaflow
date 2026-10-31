@@ -187,6 +187,7 @@ function ToastItem({
   return (
     <div
       role="alert"
+      data-learner-toast={toast.type}
       className={cn(
         "pointer-events-auto",
         "flex items-start gap-s-3",
@@ -213,10 +214,11 @@ function ToastItem({
         onClick={handleClose}
         aria-label="알림 닫기"
         className={cn(
-          "shrink-0 w-6 h-6 rounded",
+          "shrink-0 w-11 h-11 rounded",
           "flex items-center justify-center",
           "text-t3 hover:text-t1 hover:bg-bg3",
           "transition-colors duration-normal",
+          "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--p)]",
         )}
       >
         <X size={14} />

@@ -190,6 +190,7 @@ export function Dialog({
         if (closeOnBackdrop && !closeDisabled && e.target === e.currentTarget) onClose()
       }}
       role="presentation"
+      data-learner-popup-backdrop=""
     >
       {/* 이전/다음 — 참조는 패널 **바깥** 좌우에 둔다. 목록을 닫지 않고 넘기는 자리다. */}
       {onPrev && (
@@ -217,6 +218,7 @@ export function Dialog({
         ref={panelRef}
         tabIndex={-1}
         role="dialog"
+        data-learner-popup-surface="dialog"
         aria-modal="true"
         aria-labelledby={ariaLabel ? undefined : titleId}
         aria-label={ariaLabel}

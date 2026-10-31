@@ -174,7 +174,7 @@ export default function PdModernReader({ issueId, pages: pagesProp, title: title
       {/* 단어 뜻 — 차분한 하단 시트(Calm UI·모달 오버레이 학습중단 최소화: 하단 고정, 본문 계속 보임) */}
       {vocab && (
         <div className="fixed inset-x-0 bottom-0 z-50 flex justify-center px-3 pb-4" role="dialog" aria-modal="true" aria-label={`${vocab} 뜻`}>
-          <div className="w-full max-w-[560px] rounded-[var(--r-lg)] border border-[var(--bd)] bg-[var(--bg)] p-4 shadow-[0_-4px_24px_rgba(0,0,0,0.18)]">
+          <div data-learner-popup-surface="comic" className="w-full max-w-[560px] rounded-[var(--r-lg)] border border-[var(--bd)] bg-[var(--bg)] p-4 shadow-[0_-4px_24px_rgba(0,0,0,0.18)]">
             <div className="flex items-start gap-2">
               <div className="min-w-0 flex-1">
                 <div className="flex items-center gap-2">

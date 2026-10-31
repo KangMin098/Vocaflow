@@ -489,8 +489,8 @@ export function ComicReader({ textId, bookTitle, pages, libraryBookId = null, in
 
       {/* 단어 팝오버 (실 모달) */}
       {vocab && (
-        <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/40 p-4 sm:items-center" onClick={() => setVocab(null)}>
-          <div ref={dialogRef} role="dialog" aria-modal="true" aria-label={`${vocab} 학습`} className="w-full max-w-sm rounded-[var(--r-lg)] border border-[var(--bd)] bg-[var(--bg)] p-5 shadow-[var(--sh-lg)]" onClick={(e) => e.stopPropagation()}>
+        <div data-learner-popup-backdrop="" className="fixed inset-0 z-50 flex items-end justify-center bg-black/40 p-4 sm:items-center" onClick={() => setVocab(null)}>
+          <div data-learner-popup-surface="comic" ref={dialogRef} role="dialog" aria-modal="true" aria-label={`${vocab} 학습`} className="w-full max-w-sm rounded-[var(--r-lg)] border border-[var(--bd)] bg-[var(--bg)] p-5 shadow-[var(--sh-lg)]" onClick={(e) => e.stopPropagation()}>
             <div className="flex items-baseline gap-2">
               <p className="font-display text-[22px] font-[800] text-[var(--t1)]">{vocab}</p>
               {vocabInfo?.pos && <span className="font-body text-[12px] italic text-[var(--t2)]">{vocabInfo.pos}</span>}

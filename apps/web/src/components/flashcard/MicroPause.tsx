@@ -15,6 +15,7 @@ export function MicroPause({ visible, message, currentIdx, total }: MicroPausePr
   return (
     <div
       role="status"
+      data-learner-popup-surface="pause"
       aria-live="polite"
       className={`fixed inset-0 z-[75] flex items-center justify-center bg-[var(--reading-bg)] transition-opacity duration-[var(--dur-slow)] ease-[var(--ease)] ${visible ? 'pointer-events-auto opacity-100' : 'pointer-events-none opacity-0'} `}
     >

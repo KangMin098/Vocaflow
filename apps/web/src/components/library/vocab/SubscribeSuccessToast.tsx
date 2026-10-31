@@ -74,6 +74,7 @@ export function SubscribeSuccessToast({ data, onClose }: Props) {
   return (
     <div
       role="status"
+      data-learner-toast="success"
       aria-live="polite"
       className="fixed bottom-6 left-1/2 z-[60] flex w-[min(440px,calc(100vw-32px))] -translate-x-1/2 items-start gap-3 rounded-[var(--r-lg)] border-l-[3.5px] border-[var(--success)] bg-[var(--success-light)] px-4 py-3 shadow-[var(--sh-lg)]"
     >

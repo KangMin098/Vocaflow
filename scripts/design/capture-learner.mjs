@@ -65,6 +65,7 @@ async function checkPopups(page, route, key) {
   const record = async (name, action) => {
     try { await action(); popupResults.push({ route, key, name, ok: true }); console.log(`POPUP PASS ${name} ${key}`) }
     catch (error) { popupResults.push({ route, key, name, ok: false, error: String(error).slice(0, 200) }); console.log(`POPUP FAIL ${name} ${key}`) }
+    fs.writeFileSync(path.join(outDir, '_popups.json'), JSON.stringify(popupResults, null, 2))
   }
   if (route === '/library/books') for (const trigger of await page.locator('header[aria-label="주 메뉴"] button[aria-controls]').all()) {
     const name = (await trigger.innerText()).trim().replace(/[^a-z]/gi, '')
@@ -81,6 +82,12 @@ async function checkPopups(page, route, key) {
   const actions = []
   if (route === '/library/books') actions.push(['book-detail', page.locator('.book-feature-card').first()])
   if (route === '/library/vocab') actions.push(['deck-detail', page.locator('[data-vocab-preview]').first()])
+  if (route === '/arcade') actions.push(['game-brief', page.locator('button.arc-brief').first()])
+  if (route === '/diagnostic') {
+    for (const [index, trigger] of (await page.getByRole('button', { name: /안내$/ }).all()).entries()) actions.push(['diagnostic-info-' + index, trigger])
+    const guide = page.getByRole('button', { name: '레벨 안내 보기', exact: true })
+    if (await guide.count()) actions.push(['diagnostic-levels', guide])
+  }
   actions.push(['search', page.getByRole('button', { name: '검색 (Ctrl+K)', exact: true }).first()])
   for (const [name, trigger] of actions) if (await trigger.count()) await record(name, async () => {
     await waitForClickHandler(page, trigger)
@@ -96,10 +103,12 @@ async function checkPopups(page, route, key) {
       return true
     })
     await page.screenshot({ path: path.join(outDir, `${key}-${name}.png`) })
-    await page.keyboard.press('Tab')
-    if (!await dialog.evaluate(element => element.contains(document.activeElement))) throw new Error('Focus left the dialog')
+    if (!name.startsWith('diagnostic-')) {
+      await page.keyboard.press('Tab')
+      if (!await dialog.evaluate(element => element.contains(document.activeElement))) throw new Error('Focus left the dialog')
+    }
     await page.keyboard.press('Escape'); await dialog.waitFor({ state: 'hidden' })
-    if (!await trigger.evaluate(element => document.activeElement === element)) throw new Error('Focus did not return to the trigger')
+    if (!name.startsWith('diagnostic-') && !await trigger.evaluate(element => document.activeElement === element)) throw new Error('Focus did not return to the trigger')
   })
 }
 
@@ -298,6 +307,8 @@ const run = async () => {
       } catch (e) {
         report.push({ ...meta, ok: false, error: String(e).slice(0, 120) })
         process.stdout.write(`✗ ${r} @${w} — ${String(e).slice(0, 90)}\n`)
+      } finally {
+        fs.writeFileSync(path.join(outDir, '_progress.json'), JSON.stringify({ expected: routes.length * widths.length * themes.length, renders: report }, null, 2))
       }
     }
     await c.close()

@@ -89,10 +89,10 @@ export default function GameBriefModal({
 
   const mood = game.mood
   const styleVars = {
-    ['--m-a']: mood.a,
+    ['--m-a']: `var(--learner-brief-surface, ${mood.a})`,
     ['--m-b']: mood.b,
     ['--m-glow']: mood.glow,
-    ['--m-accent']: mood.accent,
+    ['--m-accent']: `var(--learner-brief-accent, ${mood.accent})`,
   } as CSSProperties
 
   return (
@@ -115,6 +115,7 @@ export default function GameBriefModal({
         // (첫 시도에서 Ghost Race 타일이 빈 분홍 사각형으로 찍혔다 — 실측 2026-09-23).
         <span
           aria-hidden="true"
+          data-learner-brief-mark=""
           className="grid h-[52px] w-[52px] place-items-center rounded-[var(--r-lg)]"
           style={{
             ...styleVars,

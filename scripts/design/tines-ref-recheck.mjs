@@ -27,6 +27,7 @@ const outDir = path.resolve(ROOT, arg('out', 'tmp/tines-ref/recheck'))
 const widths = arg('widths', '1440,1280').split(',').map(Number)
 const onlyIds = arg('only', '') ? new Set(arg('only', '').split(',')) : null
 const manualLogin = args.includes('--manual-login')
+const reuseProfile = args.includes('--reuse-profile')
 const referenceState = path.join(ROOT, 'apps/web/playwright-auth/.auth-3b-reference.json')
 
 /** 학습자 화면 유형에 대응하는 참조 템플릿(learner-tines-plan S0b). */
@@ -201,7 +202,7 @@ const run = async () => {
   for (const w of widths) for (const p of PAGES.filter((x) => !onlyIds || onlyIds.has(x.id))) {
     // 페이지마다 브라우저를 새로 띄운다 — 긴 홈 전체 캡처 한 번에 브라우저가 죽으면
     // 같은 폭의 나머지가 모두 실패했다(2026-10-18 1차 실행 11/22).
-    const persistent = manualLogin && p.id === 'csat-reference' ? await chromium.launchPersistentContext(path.join(ROOT, 'apps/web/playwright-auth/manual-3b'), { headless: false, viewport: { width: w, height: 900 }, locale: 'en-US', reducedMotion: 'reduce', args: ['--remote-debugging-port=0'] }) : null
+    const persistent = (manualLogin || reuseProfile) && p.id === 'csat-reference' ? await chromium.launchPersistentContext(path.join(ROOT, 'apps/web/playwright-auth/manual-3b'), { headless: !manualLogin, viewport: { width: w, height: 900 }, locale: 'en-US', reducedMotion: 'reduce', args: ['--remote-debugging-port=0'] }) : null
     const browser = persistent?.browser() ?? await chromium.launch({ headless: !manualLogin })
     const ctx = persistent ?? await browser.newContext({ viewport: { width: w, height: 900 }, locale: 'en-US', reducedMotion: 'reduce', ...(p.id === 'csat-reference' && fs.existsSync(referenceState) ? { storageState: referenceState } : {}) })
     let page = ctx.pages()[0] ?? await ctx.newPage()

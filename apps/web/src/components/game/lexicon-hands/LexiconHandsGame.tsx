@@ -1298,7 +1298,7 @@ export function LexiconHandsGame({ wordPool, scopeKind = 'mine', onExit, onCorre
                     <JokerGlyph glyph={j.glyph} />
                     <span>{j.name}</span>
                   </button>
-                  {open && <span className="lh-joker-pop" role="note">{j.desc}</span>}
+                  {open && <span data-learner-popup-surface="game-note" className="lh-joker-pop" role="note">{j.desc}</span>}
                 </div>
               );
             })}

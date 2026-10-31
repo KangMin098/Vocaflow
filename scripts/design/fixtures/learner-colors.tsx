@@ -11,6 +11,7 @@ import {Frame} from '../../../apps/web/src/components/ui/ios/Frame'
 import {TypePopover} from '../../../apps/web/src/components/workspace/TypePopover'
 import {UspCards} from '../../../apps/web/src/components/hub/portal/sections'
 import {Dialog} from '../../../apps/web/src/components/ui/Dialog'
+import {PopupFixture} from './learner-popups'
 import type {PublishedBook} from '../../../apps/web/src/lib/library/published-book'
 import {editorialScene} from '../../../apps/web/src/lib/design/editorial-art'
 
@@ -25,6 +26,7 @@ const scenes:Record<string,string>={hub:'journey-v4',books:'library-v4',dashboar
 
 function Fixture(){
  const[selection,setSelection]=useState<string|null>(null),[type,setType]=useState(false),[dialog,setDialog]=useState(false)
+ if(view==='popups')return <><LearnerColorScope/><PopupFixture/></>
  if(view==='roles')return <><LearnerColorScope/><main style={{maxWidth:1060,margin:'64px auto',padding:40}}><p>실제 화면이 아닌 공통 스타일 경계 검사 · 합성 내용 · DB 연결 없음</p><h1 style={{fontSize:44,margin:'28px 0'}}>콘텐츠의 색 역할</h1><p data-body-copy style={{color:'var(--t2)'}}>설명과 읽는 글은 중성색으로 유지합니다.</p><section style={{background:'var(--area-surface)',color:'var(--area-ink)',borderRadius:16,padding:28,margin:'32px 0'}}><h2>구역의 제목과 옅은 콘텐츠 면</h2><p>의미색·학습 상태와 구분합니다.</p></section><button style={{background:'var(--p)',color:'var(--on-p)',minHeight:44,padding:'0 24px',borderRadius:24}} onClick={()=>setDialog(true)}>팝업 확인</button>{dialog&&<Dialog title="이어지는 콘텐츠" onClose={()=>setDialog(false)}><p>팝업의 설명은 읽기 색, 제목은 현재 구역의 색을 사용합니다.</p></Dialog>}</main></>
  const intro=<header style={{display:'grid',gridTemplateColumns:'1fr 360px',alignItems:'center',gap:48,minHeight:260}}><div><p style={{fontSize:13,color:'var(--t3)'}}>색 역할 검증 · 가상 자료</p><h1 style={{fontSize:48,lineHeight:1.15,margin:'16px 0'}}>{names[view]}</h1><p style={{color:'var(--t2)',fontSize:16}}>본문과 보조 문구, 콘텐츠 면의 역할을 구분합니다.</p></div><img src={editorialScene(`scene-${scenes[view]}`)} width="360" height="240" style={{objectFit:'contain'}} alt="" /></header>
  return <>

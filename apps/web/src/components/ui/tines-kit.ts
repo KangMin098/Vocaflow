@@ -56,9 +56,9 @@ export const CARD = {
  *   CARD — 본문 위 떠 있는 내용 면(단어 풀이 · 회상 카드 · 보조 풀이 · 추천). 참조 홈 검색 패널: 모서리 16 · 1px 보라 14% · 옅은 그림자 0 20px 60px 5%.
  * 테두리 색은 `--ju-ink`/`--ju` 를 섞어 다크에서도 같은 관계를 유지한다(참조에는 다크 화면이 없다 — 자체 대응).
  */
-export const POPOVER_MENU = 'rounded-[10px] border border-[color-mix(in_srgb,var(--ju-ink)_12%,transparent)] bg-[var(--bg)]'
+export const POPOVER_MENU = 'vf-popover-menu rounded-[10px] border border-[color-mix(in_srgb,var(--ju-ink)_12%,transparent)] bg-[var(--bg)]'
 export const POPOVER_CARD =
-  'rounded-[16px] border border-[color-mix(in_srgb,var(--ju)_14%,transparent)] bg-[var(--bg)] shadow-[0_20px_60px_color-mix(in_srgb,var(--t1)_5%,transparent)]'
+  'vf-popover-card rounded-[16px] border border-[color-mix(in_srgb,var(--ju)_14%,transparent)] bg-[var(--bg)] shadow-[0_20px_60px_color-mix(in_srgb,var(--t1)_5%,transparent)]'
 
 /** 분절 — 반투명 트랙 + 켠 칸 크림 (참조 aria-pressed 10.5px · 45px) */
 export const SEG = {

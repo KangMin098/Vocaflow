@@ -159,7 +159,77 @@
   :root:has([data-learner-pc-color="tines"]) [data-vocab-preview] { background: var(--tint-lavender); color: var(--tint-lavender-ink); }
   :root:has([data-learner-pc-color="tines"]) [data-image-lightbox] { background: color-mix(in srgb, var(--deep-ink) 90%, transparent); }
   :root:has([data-learner-pc-color="tines"]) [data-image-lightbox] > button {
-    width: 44px; height: 44px; background: var(--bg); color: var(--t1); --tw-ring-color: var(--p);
+    width: 44px; height: 44px; background: var(--learner-popup-bg); color: var(--learner-popup-ink); --tw-ring-color: var(--p);
+  }
+  :root:has([data-learner-pc-color="tines"]) [data-image-lightbox] > img { box-shadow: var(--learner-popup-shadow); }
+  :root:has([data-learner-pc-color="tines"]) [data-image-lightbox] > p { color: var(--tines-cream); }
+  /* Portals and locally tinted readers share the measured search/menu paint.
+     Resolve these at the route root so a green card or dim reader cannot turn
+     an independently floating cream popup's text green or cream-on-cream. */
+  :root:has([data-learner-pc-color="tines"]) {
+    --learner-popup-bg: var(--bg);
+    --learner-popup-ink: var(--t1);
+    --learner-popup-copy: var(--t2);
+    --learner-popup-border: color-mix(in srgb, var(--ju) 14%, transparent);
+    --learner-popup-shadow: var(--sh-float);
+    --learner-brief-surface: var(--tines-purple-60);
+    --learner-brief-accent: var(--tines-purple-10);
+  }
+  :root:has([data-learner-pc-color="tines"]) [data-learner-popup-backdrop] {
+    background: var(--dialog-backdrop);
+    backdrop-filter: blur(var(--dialog-blur));
+  }
+  :root:has([data-learner-pc-color="tines"]) :is([data-learner-popup-surface], .vf-popover-menu, .vf-popover-card, [data-learner-toast]) {
+    --bg: var(--learner-popup-bg);
+    --t1: var(--learner-popup-ink);
+    --t2: var(--learner-popup-copy);
+    --t3: var(--t2);
+    --bd: var(--learner-popup-border);
+    --ju-ink: var(--t1);
+    background: var(--bg);
+    color: var(--t1);
+    border-color: var(--bd);
+    box-shadow: var(--learner-popup-shadow);
+  }
+  :root:has([data-learner-pc-color="tines"]) .vf-popover-menu {
+    border-color: color-mix(in srgb, var(--learner-popup-ink) 12%, transparent);
+    box-shadow: none;
+  }
+  :root:has([data-learner-pc-color="tines"]) [data-learner-toast] {
+    border-top: 1px solid var(--bd);
+    border-right: 1px solid var(--bd);
+    border-bottom: 1px solid var(--bd);
+    /* The original semantic left stripe and icon remain distinguishable. */
+  }
+  :root:has([data-learner-pc-color="tines"]) [data-learner-tooltip="default"] {
+    --t1: var(--p);
+    background: var(--p);
+    color: var(--on-p);
+    box-shadow: var(--learner-popup-shadow);
+  }
+  :root:has([data-learner-pc-color="tines"]) [data-learner-toast="success"] { border-left-color: var(--success); }
+  :root:has([data-learner-pc-color="tines"]) [data-learner-toast="error"] { border-left-color: var(--error); }
+  :root:has([data-learner-pc-color="tines"]) [data-learner-toast="info"] { border-left-color: var(--info); }
+  :root:has([data-learner-pc-color="tines"]) [data-learner-toast="warning"] { border-left-color: var(--warning); }
+  /* Product's dark purple inset remains distinct from its cream modal shell. */
+  :root:has([data-learner-pc-color="tines"]) [data-learner-brief-mark] {
+    background: var(--tines-purple-60) !important;
+    border-color: var(--learner-popup-border) !important;
+  }
+  :root:has([data-learner-pc-color="tines"]) .bf-stage {
+    background: var(--tines-purple-50); color: var(--tines-cream);
+    border-color: color-mix(in srgb, var(--tines-cream) 14%, transparent);
+  }
+  :root:has([data-learner-pc-color="tines"]) .bf-stage :is(.bb, .bb-prompt, .bb-doc, .bb-ev-col, .bf-trial-box, .bf-type-in) {
+    background: var(--tines-purple-60);
+  }
+  :root:has([data-learner-pc-color="tines"]) .bf-stage :is(.bf-sec-title, .bf-sec-note, .bf-fig-cap, .bf-trial-title, .bf-trial-msg, .bf-type-in, .bb-prompt-label, .bb-prompt-value, .bb-prompt-note, .bb-head, .bb-doc-row dt, .bb-doc-row dd, .bb-tile-sub, .bb-ch-line) { color: var(--tines-cream); }
+  :root:has([data-learner-pc-color="tines"]) .bf-stage :is(.bb-tile, .bb-ch):not([data-state="good"], [data-state="bad"], [data-tone="danger"]) {
+    background: var(--tines-purple-65); color: var(--tines-cream);
+    border-color: color-mix(in srgb, var(--tines-cream) 20%, transparent);
+  }
+  :root:has([data-learner-pc-color="tines"]) .bf-stage :is(.bb-tile, .bb-ch)[data-state="on"] {
+    background: var(--tines-purple-70); border-color: var(--tines-cream);
   }
   /* Native game geometry remains; its atmospheric paint now uses the same learning-site surfaces. */
   :root:has([data-learner-pc-mode="game"]) .gk-root { --combo: var(--p); --streak: var(--tint-green-ink); }

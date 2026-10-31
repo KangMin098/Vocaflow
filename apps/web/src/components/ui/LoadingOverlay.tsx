@@ -36,6 +36,7 @@ export function LoadingOverlay({
   const overlay = (
     <div
       role="status"
+      data-learner-popup-backdrop=""
       aria-live="polite"
       className={cn(
         inline ? "absolute" : "fixed",
@@ -46,6 +47,7 @@ export function LoadingOverlay({
       )}
     >
       <div
+        data-learner-popup-surface="loading"
         className={cn(
           "bg-bg rounded-xl px-s-12 py-s-10",
           "shadow-[0_12px_40px_rgba(0,0,0,0.12)]",

@@ -79,6 +79,7 @@ export function SheetContainer({
         type="button"
         onClick={disableBackdropClose ? undefined : onClose}
         aria-label="시트 닫기"
+        data-learner-popup-backdrop=""
         tabIndex={disableBackdropClose ? -1 : 0}
         className={cn(
           'absolute inset-0 bg-[rgba(15,23,42,0.4)]',
@@ -89,6 +90,7 @@ export function SheetContainer({
 
       {/* sheet */}
       <div
+        data-learner-popup-surface="sheet"
         className={cn(
           'absolute inset-x-0 bottom-0',
           heightClass,

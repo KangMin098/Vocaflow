@@ -115,6 +115,8 @@ export function Tooltip({
         <span
           id={tooltipId}
           role="tooltip"
+          data-learner-tooltip={color}
+          data-tooltip-position={position}
           className={cn(
             "absolute z-50 pointer-events-none",
             "px-s-3 py-s-2 rounded-md shadow-md",

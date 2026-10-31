@@ -32,7 +32,45 @@ const check=async(name,run)=>{if(process.env.COLOR_CHECK_FILTER&&!process.env.CO
 const dialogsOnly=process.argv.includes('--dialogs-only')
 const representativesOnly=process.argv.includes('--representatives-only')
 const routesOnly=process.argv.includes('--routes-only')
-try{for(const width of dialogsOnly||routesOnly?[]:[1440,1280])for(const theme of['light','dark']){
+const popupsOnly=process.argv.includes('--popups-only')
+try{
+ if(popupsOnly)for(const width of[1440,1280])for(const theme of['light','dark']){
+  const c=await browser.newContext({viewport:{width,height:1000},colorScheme:theme,reducedMotion:'reduce'})
+  await c.route('**/*',r=>{const req=r.request(),u=new URL(req.url());if(u.origin===base&&req.method()==='GET')return r.continue();blocked.push(u.pathname);return r.abort('blockedbyclient')})
+  const p=await c.newPage()
+  for(const kind of['dialog','tinted-dialog','game-brief','confirm','danger','sheet','loading','type','voice','modes','chapters','gloss','insight','recommendation','subscribe','spell-pause','flash-pause','tooltip-default','tooltip-info','tooltip-warning','tooltip-error','toast-success','toast-error','toast-info','toast-warning','image'])await check(`popup ${kind} ${width} ${theme}`,async()=>{
+   const errors=[];const onError=e=>errors.push(e.message);p.on('pageerror',onError)
+   try{
+    await p.goto(`${base}/?view=popups&route=/library/books&popup=${kind}&theme=${theme}`);await p.locator('h1').waitFor();await p.evaluate(()=>document.fonts.ready)
+    const trigger=kind==='image'?p.getByRole('img',{name:'격리 삽화'}):kind==='modes'?p.getByRole('button',{name:/읽기·듣기/}):kind==='voice'?p.getByRole('button',{name:'음성 선택'}):kind==='recommendation'?p.getByRole('button',{name:'다음 단계 추천'}):p.getByRole('button',{name:'열기',exact:true})
+    if(kind.startsWith('tooltip-'))await trigger.focus();else await trigger.click()
+    const selector=kind==='image'?'[data-image-lightbox]':kind.startsWith('tooltip-')?'[data-learner-tooltip]':kind.startsWith('toast-')||kind==='subscribe'?'[data-learner-toast]':kind==='voice'||kind==='type'||kind==='chapters'||kind==='modes'?'.vf-popover-menu:visible':kind==='gloss'||kind==='recommendation'?'.vf-popover-card':`[data-learner-popup-surface="${kind==='sheet'?'sheet':kind==='loading'?'loading':kind==='insight'?'drawer':kind.endsWith('-pause')?'pause':'dialog'}"]`
+    const popup=kind==='flash-pause'?p.locator(selector).last():p.locator(selector).first()
+    await popup.waitFor();await p.waitForTimeout(400)
+    const metrics=await popup.evaluate((e,kind)=>{
+     const s=getComputedStyle(e),root=getComputedStyle(document.documentElement),resolve=value=>{const el=document.createElement('span');el.style.color=value;document.body.append(el);const v=getComputedStyle(el).color;el.remove();return v}
+     return{background:s.backgroundColor,color:s.color,border:s.borderTopColor,shadow:s.boxShadow,expectedBackground:resolve(kind==='image'?'color-mix(in srgb,var(--deep-ink) 90%,transparent)':kind.startsWith('tooltip-')?`var(--${kind==='tooltip-default'?'p':kind.slice(8)})`:'var(--learner-popup-bg)'),expectedColor:resolve('var(--learner-popup-ink)'),opacity:s.opacity,semanticBorder:s.borderLeftColor,semanticExpected:kind.startsWith('toast-')||kind==='subscribe'?resolve(`var(--${kind==='subscribe'?'success':kind.slice(6)})`):null,overflow:document.documentElement.scrollWidth>innerWidth+1,rootInk:root.getPropertyValue('--t1').trim()}
+    },kind)
+    assert.equal(metrics.background,metrics.expectedBackground,'Floating surface must use its own route colors, even inside a green parent')
+    if(!kind.startsWith('tooltip-')&&kind!=='image')assert.equal(metrics.color,metrics.expectedColor)
+    if(kind==='image'){
+     const closeColor=await popup.getByRole('button',{name:'닫기'}).evaluate(e=>getComputedStyle(e).color)
+     assert.equal(closeColor,metrics.expectedColor,'A lightbox close control must not inherit its green parent ink')
+    }
+    if(metrics.semanticExpected)assert.equal(metrics.semanticBorder,metrics.semanticExpected,'Semantic status stripe remains intact')
+    assert.equal(metrics.opacity,'1');assert.equal(metrics.overflow,false);assert.deepEqual(errors,[])
+    await p.screenshot({path:`${out}/popup-${kind}@${width}-${theme}.png`})
+    if(['dialog','tinted-dialog','game-brief','confirm','danger','sheet','type','voice','modes','chapters','gloss','insight','recommendation','image'].includes(kind)){
+     await p.keyboard.press('Escape');await p.waitForTimeout(250)
+     assert.ok(await popup.count()===0||await popup.evaluate(e=>getComputedStyle(e).opacity==='0'||e.getAttribute('aria-hidden')==='true'),'Escape closes the popup')
+    }else if(kind.startsWith('toast-')){await popup.getByRole('button',{name:'알림 닫기'}).click();await popup.waitFor({state:'detached'})}
+    else if(kind==='subscribe'){await popup.getByRole('button').last().click();await popup.waitFor({state:'detached'})}
+    return{kind,width,theme,metrics,scope:'actual popup component and CSS, synthetic props; no DB calls or full app acceptance'}
+   }finally{p.off('pageerror',onError)}
+  })
+  await c.close()
+ }
+ for(const width of dialogsOnly||routesOnly||popupsOnly?[]:[1440,1280])for(const theme of['light','dark']){
  const c=await browser.newContext({viewport:{width,height:1000},colorScheme:theme,reducedMotion:'reduce'});await c.route('**/*',r=>{const req=r.request(),u=new URL(req.url());if(u.origin===base&&req.method()==='GET')return r.continue();blocked.push(u.pathname);return r.abort('blockedbyclient')});const p=await c.newPage()
  for(const view of['hub','books','dashboard','vault'])await check(`${view} ${width} ${theme}`,async()=>{
   await p.goto(`${base}/?view=${view}&theme=${theme}`);await p.locator('h1').waitFor();await p.evaluate(()=>document.fonts.ready)
@@ -62,7 +100,7 @@ try{for(const width of dialogsOnly||routesOnly?[]:[1440,1280])for(const theme of
  })
  await c.close()
 }
- if(!representativesOnly){
+ if(!representativesOnly&&!popupsOnly){
  const c=await browser.newContext({viewport:{width:1440,height:900}}),p=await c.newPage()
  if(process.env.COLOR_REFERENCE)await check('measured Tines color properties',async()=>{
   const reference=JSON.parse(fs.readFileSync(process.env.COLOR_REFERENCE,'utf8')).find(row=>row.id==='home'&&!row.error)?.m?.rootColors

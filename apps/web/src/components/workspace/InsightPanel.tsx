@@ -70,6 +70,7 @@ export function InsightPanel({
       <div
         onClick={onClose}
         aria-hidden="true"
+        data-learner-popup-backdrop=""
         className={`fixed inset-0 z-[80] bg-black/40 backdrop-blur-[2px] transition-opacity duration-[var(--dur-slow)] ${isOpen ? 'pointer-events-auto opacity-100' : 'pointer-events-none opacity-0'} `}
       />
 
@@ -78,6 +79,7 @@ export function InsightPanel({
         ref={panelRef}
         tabIndex={-1}
         role="dialog"
+        data-learner-popup-surface="drawer"
         aria-modal={isOpen ? true : undefined}
         aria-label="학습 인사이트"
         aria-hidden={!isOpen}

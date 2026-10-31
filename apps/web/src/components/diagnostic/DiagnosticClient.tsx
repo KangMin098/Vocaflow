@@ -1431,11 +1431,13 @@ function InfoModal({
       role="dialog"
       aria-modal="true"
       aria-label={`${p.title} 안내`}
+      data-learner-popup-backdrop=""
       onClick={onClose}
       className="fixed inset-0 z-[100] flex items-end justify-center bg-black/50 p-0 backdrop-blur-sm sm:items-center sm:p-4"
     >
       <div
         onClick={(e) => e.stopPropagation()}
+        data-learner-popup-surface="diagnostic"
         className="max-h-[88vh] w-full max-w-md overflow-y-auto rounded-t-[var(--r-2xl)] bg-[var(--bg)] shadow-[var(--sh-xl)] sm:rounded-[var(--r-2xl)]"
       >
         {/* 헤더 밴드 */}
@@ -1577,11 +1579,13 @@ function LevelGuideModal({
       role="dialog"
       aria-modal="true"
       aria-label="레벨 안내"
+      data-learner-popup-backdrop=""
       onClick={onClose}
       className="fixed inset-0 z-[100] flex items-end justify-center bg-black/50 p-0 backdrop-blur-sm sm:items-center sm:p-4"
     >
       <div
         onClick={(e) => e.stopPropagation()}
+        data-learner-popup-surface="diagnostic"
         className="flex max-h-[88vh] w-full max-w-md flex-col rounded-t-[var(--r-2xl)] bg-[var(--bg)] shadow-[var(--sh-xl)] sm:rounded-[var(--r-2xl)]"
       >
         {/* 헤더 */}

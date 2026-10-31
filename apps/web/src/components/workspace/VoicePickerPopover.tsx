@@ -8,6 +8,7 @@
 
 import { useEffect, useRef, useState } from 'react'
 import { ChevronDown, Pause, Play, Volume2 } from 'lucide-react'
+import { POPOVER_MENU } from '@/components/ui/tines-kit'
 
 import { useTTS, type VoiceQuality } from '@/lib/workspace/tts-controller'
 
@@ -89,7 +90,7 @@ export function VoicePickerPopover() {
       {open && (
         <div
           role="menu"
-          className="absolute bottom-[calc(100%+8px)] right-0 z-[80] flex max-h-[60vh] w-[300px] flex-col overflow-hidden rounded-[var(--r-lg)] border border-[var(--bd)] bg-[var(--bg)] shadow-[var(--sh-xl)]"
+          className={`${POPOVER_MENU} absolute bottom-[calc(100%+8px)] right-0 z-[80] flex max-h-[60vh] w-[300px] flex-col overflow-hidden`}
         >
           <header className="flex items-center justify-between border-b border-[var(--bd)] px-3 py-2">
             <span className="font-display text-[11px] font-[700] uppercase tracking-wider text-[var(--t2)]">
