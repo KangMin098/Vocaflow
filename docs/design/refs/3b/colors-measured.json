@@ -1,0 +1,588 @@
+{
+  "source": "https://stone-spinach.3b.dev/",
+  "asset": "https://assets.3b.dev/assets/entry-9af0aca2c6aea7fc30a9e72aac4a349ed9d9c5f8051a67ac26abdd3b56d07e58.css",
+  "sha256": "359d04dca0cfbdb62dfcfb836f02a13876df154a5cbbdd615688816b99d9f962",
+  "scope": "Public bootstrap stylesheet tokens, computed in Chromium; no authenticated internal screen or popup observation",
+  "themes": {
+    "light": {
+      "--text-primary": {
+        "authored": "light-dark(color(display-p3 .0509 .0521 .0859),color(display-p3 .9862 .9769 .9624))",
+        "computed": "color(display-p3 0.0509 0.0521 0.0859)"
+      },
+      "--text-secondary": {
+        "authored": "light-dark(color(display-p3 .3707 .3735 .4175),color(display-p3 .5534 .5565 .6037))",
+        "computed": "color(display-p3 0.3707 0.3735 0.4175)"
+      },
+      "--text-white": {
+        "authored": "color(display-p3 1 1 1)",
+        "computed": "color(display-p3 1 1 1)"
+      },
+      "--text-invert": {
+        "authored": "light-dark(color(display-p3 .9862 .9769 .9624),color(display-p3 .0509 .0521 .0859))",
+        "computed": "color(display-p3 0.9862 0.9769 0.9624)"
+      },
+      "--surface-primary": {
+        "authored": "light-dark(color(display-p3 1 1 1),color(display-p3 .0906 .0808 .1221))",
+        "computed": "color(display-p3 1 1 1)"
+      },
+      "--surface-secondary": {
+        "authored": "light-dark(color(display-p3 .9822 .9775 .9701),color(display-p3 .0509 .0521 .0859))",
+        "computed": "color(display-p3 0.9822 0.9775 0.9701)"
+      },
+      "--surface-popover": {
+        "authored": "light-dark(color(display-p3 1 1 1),color(display-p3 .154 .1459 .1892))",
+        "computed": "color(display-p3 1 1 1)"
+      },
+      "--surface-hover": {
+        "authored": "light-dark(color(display-p3 .9718 .9687 .9616),color(display-p3 .1043 .0948 .1366))",
+        "computed": "color(display-p3 0.9718 0.9687 0.9616)"
+      },
+      "--border-alpha": {
+        "authored": "light-dark(#0d0d171a,#fcf9f514)",
+        "computed": "rgba(13, 13, 23, 0.1)"
+      },
+      "--gray-200": {
+        "authored": "light-dark(color(display-p3 .9295 .9203 .906),color(display-p3 .1445 .1465 .1845))",
+        "computed": "color(display-p3 0.9295 0.9203 0.906)"
+      },
+      "--gray-400": {
+        "authored": "light-dark(color(display-p3 .8139 .8049 .791),color(display-p3 .2534 .2559 .2972))",
+        "computed": "color(display-p3 0.8139 0.8049 0.791)"
+      },
+      "--gray-600": {
+        "authored": "light-dark(color(display-p3 .568 .5597 .5467),color(display-p3 .4718 .4749 .5207))",
+        "computed": "color(display-p3 0.568 0.5597 0.5467)"
+      },
+      "--gray-800": {
+        "authored": "light-dark(color(display-p3 .287 .2796 .2682),color(display-p3 .7354 .7389 .7885))",
+        "computed": "color(display-p3 0.287 0.2796 0.2682)"
+      },
+      "--gray-1000": {
+        "authored": "light-dark(color(display-p3 .1004 .0941 .0844),color(display-p3 .9525 .9561 1.0082))",
+        "computed": "color(display-p3 0.1004 0.0941 0.0844)"
+      },
+      "--red-200": {
+        "authored": "light-dark(color(display-p3 1.0299 .881 .8491),color(display-p3 .2288 .1071 .1002))",
+        "computed": "color(display-p3 1.0299 0.881 0.8491)"
+      },
+      "--red-400": {
+        "authored": "light-dark(color(display-p3 1.0369 .7966 .7544),color(display-p3 .6344 .2042 .1793))",
+        "computed": "color(display-p3 1.0369 0.7966 0.7544)"
+      },
+      "--red-600": {
+        "authored": "color(display-p3 .871 .3525 .3157)",
+        "computed": "color(display-p3 0.871 0.3525 0.3157)"
+      },
+      "--red-800": {
+        "authored": "light-dark(color(display-p3 .6344 .2042 .1793),color(display-p3 1.0369 .7966 .7544))",
+        "computed": "color(display-p3 0.6344 0.2042 0.1793)"
+      },
+      "--red-1000": {
+        "authored": "light-dark(color(display-p3 .2288 .1071 .1002),color(display-p3 1.0299 .881 .8491))",
+        "computed": "color(display-p3 0.2288 0.1071 0.1002)"
+      },
+      "--orange-200": {
+        "authored": "light-dark(color(display-p3 1.0581 .8897 .786),color(display-p3 .2262 .127 .0872))",
+        "computed": "color(display-p3 1.0581 0.8897 0.786)"
+      },
+      "--orange-400": {
+        "authored": "light-dark(color(display-p3 1.0646 .8213 .6768),color(display-p3 .6368 .3044 .0946))",
+        "computed": "color(display-p3 1.0646 0.8213 0.6768)"
+      },
+      "--orange-600": {
+        "authored": "color(display-p3 .887 .4805 .232)",
+        "computed": "color(display-p3 0.887 0.4805 0.232)"
+      },
+      "--orange-800": {
+        "authored": "light-dark(color(display-p3 .6368 .3044 .0946),color(display-p3 1.0646 .8213 .6768))",
+        "computed": "color(display-p3 0.6368 0.3044 0.0946)"
+      },
+      "--orange-1000": {
+        "authored": "light-dark(color(display-p3 .2262 .127 .0872),color(display-p3 1.0581 .8897 .786))",
+        "computed": "color(display-p3 0.2262 0.127 0.0872)"
+      },
+      "--green-200": {
+        "authored": "light-dark(color(display-p3 .8998 .9319 .906),color(display-p3 .0643 .1729 .1302))",
+        "computed": "color(display-p3 0.8998 0.9319 0.906)"
+      },
+      "--green-400": {
+        "authored": "light-dark(color(display-p3 .8115 .8907 .8359),color(display-p3 -.0864 .4461 .2765))",
+        "computed": "color(display-p3 0.8115 0.8907 0.8359)"
+      },
+      "--green-600": {
+        "authored": "color(display-p3 .2545 .6339 .4474)",
+        "computed": "color(display-p3 0.2545 0.6339 0.4474)"
+      },
+      "--green-800": {
+        "authored": "light-dark(color(display-p3 -.0864 .4461 .2765),color(display-p3 .8115 .8907 .8359))",
+        "computed": "color(display-p3 -0.0864 0.4461 0.2765)"
+      },
+      "--green-1000": {
+        "authored": "light-dark(color(display-p3 .0643 .1729 .1302),color(display-p3 .8998 .9319 .906))",
+        "computed": "color(display-p3 0.0643 0.1729 0.1302)"
+      },
+      "--teal-200": {
+        "authored": "light-dark(color(display-p3 .8802 .9441 .9309),color(display-p3 .066 .1743 .1877))",
+        "computed": "color(display-p3 0.8802 0.9441 0.9309)"
+      },
+      "--teal-400": {
+        "authored": "light-dark(color(display-p3 .7793 .9097 .8921),color(display-p3 -.1562 .4695 .4669))",
+        "computed": "color(display-p3 0.7793 0.9097 0.8921)"
+      },
+      "--teal-600": {
+        "authored": "color(display-p3 .1849 .6649 .6446)",
+        "computed": "color(display-p3 0.1849 0.6649 0.6446)"
+      },
+      "--teal-800": {
+        "authored": "light-dark(color(display-p3 -.1562 .4695 .4669),color(display-p3 .7793 .9097 .8921))",
+        "computed": "color(display-p3 -0.1562 0.4695 0.4669)"
+      },
+      "--teal-1000": {
+        "authored": "light-dark(color(display-p3 .066 .1743 .1877),color(display-p3 .8802 .9441 .9309))",
+        "computed": "color(display-p3 0.066 0.1743 0.1877)"
+      },
+      "--purple-200": {
+        "authored": "light-dark(color(display-p3 .9238 .9119 .9846),color(display-p3 .1576 .1093 .2748))",
+        "computed": "color(display-p3 0.9238 0.9119 0.9846)"
+      },
+      "--purple-400": {
+        "authored": "light-dark(color(display-p3 .8668 .8464 .9956),color(display-p3 .3827 .2622 .7236))",
+        "computed": "color(display-p3 0.8668 0.8464 0.9956)"
+      },
+      "--purple-600": {
+        "authored": "color(display-p3 .5529 .4612 .9281)",
+        "computed": "color(display-p3 0.5529 0.4612 0.9281)"
+      },
+      "--purple-800": {
+        "authored": "light-dark(color(display-p3 .3827 .2622 .7236),color(display-p3 .8668 .8464 .9956))",
+        "computed": "color(display-p3 0.3827 0.2622 0.7236)"
+      },
+      "--purple-1000": {
+        "authored": "light-dark(color(display-p3 .1576 .1093 .2748),color(display-p3 .9238 .9119 .9846))",
+        "computed": "color(display-p3 0.1576 0.1093 0.2748)"
+      },
+      "--pink-200": {
+        "authored": "light-dark(color(display-p3 1.0222 .8775 .9326),color(display-p3 .2247 .1061 .164))",
+        "computed": "color(display-p3 1.0222 0.8775 0.9326)"
+      },
+      "--pink-400": {
+        "authored": "light-dark(color(display-p3 1.0242 .7934 .8951),color(display-p3 .6243 .2098 .4349))",
+        "computed": "color(display-p3 1.0242 0.7934 0.8951)"
+      },
+      "--pink-600": {
+        "authored": "color(display-p3 .8596 .3662 .642)",
+        "computed": "color(display-p3 0.8596 0.3662 0.642)"
+      },
+      "--pink-800": {
+        "authored": "light-dark(color(display-p3 .6243 .2098 .4349),color(display-p3 1.0242 .7934 .8951))",
+        "computed": "color(display-p3 0.6243 0.2098 0.4349)"
+      },
+      "--pink-1000": {
+        "authored": "light-dark(color(display-p3 .2247 .1061 .164),color(display-p3 1.0222 .8775 .9326))",
+        "computed": "color(display-p3 0.2247 0.1061 0.164)"
+      },
+      "--sky-200": {
+        "authored": "light-dark(color(display-p3 .8987 .9293 .9446),color(display-p3 .0865 .1552 .2244))",
+        "computed": "color(display-p3 0.8987 0.9293 0.9446)"
+      },
+      "--sky-400": {
+        "authored": "light-dark(color(display-p3 .8103 .8832 .9235),color(display-p3 -.0075 .4073 .5926))",
+        "computed": "color(display-p3 0.8103 0.8832 0.9235)"
+      },
+      "--sky-600": {
+        "authored": "color(display-p3 .2617 .5991 .7783)",
+        "computed": "color(display-p3 0.2617 0.5991 0.7783)"
+      },
+      "--sky-800": {
+        "authored": "light-dark(color(display-p3 -.0075 .4073 .5926),color(display-p3 .8103 .8832 .9235))",
+        "computed": "color(display-p3 -0.0075 0.4073 0.5926)"
+      },
+      "--sky-1000": {
+        "authored": "light-dark(color(display-p3 .0865 .1552 .2244),color(display-p3 .8987 .9293 .9446))",
+        "computed": "color(display-p3 0.0865 0.1552 0.2244)"
+      },
+      "--yellow-200": {
+        "authored": "light-dark(color(display-p3 1.0417 .9107 .7155),color(display-p3 .2166 .1348 .0848))",
+        "computed": "color(display-p3 1.0417 0.9107 0.7155)"
+      },
+      "--yellow-400": {
+        "authored": "light-dark(color(display-p3 1.032 .8561 .5914),color(display-p3 .5883 .3535 -.003))",
+        "computed": "color(display-p3 1.032 0.8561 0.5914)"
+      },
+      "--yellow-600": {
+        "authored": "color(display-p3 .8093 .551 .1296)",
+        "computed": "color(display-p3 0.8093 0.551 0.1296)"
+      },
+      "--yellow-800": {
+        "authored": "light-dark(color(display-p3 .5883 .3535 -.003),color(display-p3 1.032 .8561 .5914))",
+        "computed": "color(display-p3 0.5883 0.3535 -0.003)"
+      },
+      "--yellow-1000": {
+        "authored": "light-dark(color(display-p3 .2166 .1348 .0848),color(display-p3 1.0417 .9107 .7155))",
+        "computed": "color(display-p3 0.2166 0.1348 0.0848)"
+      },
+      "--transparent": {
+        "authored": "#fff0",
+        "computed": "rgba(255, 255, 255, 0)"
+      },
+      "--alpha16": {
+        "authored": "light-dark(color(display-p3 .3107 .2012 .0284/.16),color(display-p3 .8792 .8858 .9915/.16))",
+        "computed": "color(display-p3 0.3107 0.2012 0.0284 / 0.16)"
+      },
+      "--alpha8": {
+        "authored": "light-dark(color(display-p3 .3107 .2012 .0284/.08),color(display-p3 .8792 .8858 .9915/.08))",
+        "computed": "color(display-p3 0.3107 0.2012 0.0284 / 0.08)"
+      },
+      "--alpha4": {
+        "authored": "light-dark(color(display-p3 .3107 .2012 .0284/.04),color(display-p3 .8792 .8858 .9915/.04))",
+        "computed": "color(display-p3 0.3107 0.2012 0.0284 / 0.04)"
+      },
+      "--alpha2": {
+        "authored": "light-dark(color(display-p3 .3107 .2012 .0284/.02),color(display-p3 .8792 .8858 .9915/.02))",
+        "computed": "color(display-p3 0.3107 0.2012 0.0284 / 0.02)"
+      },
+      "--alpha24-invert": {
+        "authored": "light-dark(#ffffff3d,#0d0d173d)",
+        "computed": "rgba(255, 255, 255, 0.24)"
+      },
+      "--alpha80-invert": {
+        "authored": "light-dark(#fffc,#0d0d17cc)",
+        "computed": "rgba(255, 255, 255, 0.8)"
+      },
+      "--tooltip-bg": {
+        "authored": "color(display-p3 .154 .1459 .1892)",
+        "computed": "color(display-p3 0.154 0.1459 0.1892)"
+      },
+      "--tooltip-fg": {
+        "authored": "color(display-p3 .9862 .9769 .9624)",
+        "computed": "color(display-p3 0.9862 0.9769 0.9624)"
+      },
+      "--tooltip-fg-muted": {
+        "authored": "color(display-p3 .9862 .9769 .9624/.7)",
+        "computed": "color(display-p3 0.9862 0.9769 0.9624 / 0.7)"
+      },
+      "--tooltip-fg-subtle": {
+        "authored": "color(display-p3 .9862 .9769 .9624/.5)",
+        "computed": "color(display-p3 0.9862 0.9769 0.9624 / 0.5)"
+      },
+      "--tooltip-highlight": {
+        "authored": "color(display-p3 .9862 .9769 .9624/.15)",
+        "computed": "color(display-p3 0.9862 0.9769 0.9624 / 0.15)"
+      },
+      "--modal-backdrop": {
+        "authored": "color(display-p3 .0509 .0521 .0859/.16)",
+        "computed": "color(display-p3 0.0509 0.0521 0.0859 / 0.16)"
+      },
+      "--control-bg": {
+        "authored": "light-dark(color(display-p3 .0509 .0521 .0859),color(display-p3 .9862 .9769 .9624))",
+        "computed": "color(display-p3 0.0509 0.0521 0.0859)"
+      },
+      "--control-fg": {
+        "authored": "light-dark(color(display-p3 .9862 .9769 .9624),color(display-p3 .0509 .0521 .0859))",
+        "computed": "color(display-p3 0.9862 0.9769 0.9624)"
+      },
+      "--elevation-low": {
+        "authored": "0 6px 12px 0 color(display-p3 .0509 .0521 .0859/.04), 0 1px 3px 0 color(display-p3 .0509 .0521 .0859/.05), 0 1px 0 0 color(display-p3 .0509 .0521 .0859/.02)",
+        "computed": "color(display-p3 0.0509 0.0521 0.0859 / 0.04) 0px 6px 12px 0px, color(display-p3 0.0509 0.0521 0.0859 / 0.05) 0px 1px 3px 0px, color(display-p3 0.0509 0.0521 0.0859 / 0.02) 0px 1px 0px 0px"
+      },
+      "--elevation-low-up": {
+        "authored": "0 -6px 12px 0 color(display-p3 .0509 .0521 .0859/.04), 0 -1px 3px 0 color(display-p3 .0509 .0521 .0859/.05), 0 -1px 0 0 color(display-p3 .0509 .0521 .0859/.02)",
+        "computed": "color(display-p3 0.0509 0.0521 0.0859 / 0.04) 0px -6px 12px 0px, color(display-p3 0.0509 0.0521 0.0859 / 0.05) 0px -1px 3px 0px, color(display-p3 0.0509 0.0521 0.0859 / 0.02) 0px -1px 0px 0px"
+      },
+      "--elevation-high": {
+        "authored": "0 154px 43px 0 color(display-p3 .0509 .0521 .0859/0), 0 98px 39px 0 color(display-p3 .0509 .0521 .0859/.01), 0 55px 33px 0 color(display-p3 .0509 .0521 .0859/.03), 0 25px 25px 0 color(display-p3 .0509 .0521 .0859/.05), 0 6px 14px 0 color(display-p3 .0509 .0521 .0859/.06)",
+        "computed": "color(display-p3 0.0509 0.0521 0.0859 / 0) 0px 154px 43px 0px, color(display-p3 0.0509 0.0521 0.0859 / 0.01) 0px 98px 39px 0px, color(display-p3 0.0509 0.0521 0.0859 / 0.03) 0px 55px 33px 0px, color(display-p3 0.0509 0.0521 0.0859 / 0.05) 0px 25px 25px 0px, color(display-p3 0.0509 0.0521 0.0859 / 0.06) 0px 6px 14px 0px"
+      }
+    },
+    "dark": {
+      "--text-primary": {
+        "authored": "light-dark(color(display-p3 .0509 .0521 .0859),color(display-p3 .9862 .9769 .9624))",
+        "computed": "color(display-p3 0.9862 0.9769 0.9624)"
+      },
+      "--text-secondary": {
+        "authored": "light-dark(color(display-p3 .3707 .3735 .4175),color(display-p3 .5534 .5565 .6037))",
+        "computed": "color(display-p3 0.5534 0.5565 0.6037)"
+      },
+      "--text-white": {
+        "authored": "color(display-p3 1 1 1)",
+        "computed": "color(display-p3 1 1 1)"
+      },
+      "--text-invert": {
+        "authored": "light-dark(color(display-p3 .9862 .9769 .9624),color(display-p3 .0509 .0521 .0859))",
+        "computed": "color(display-p3 0.0509 0.0521 0.0859)"
+      },
+      "--surface-primary": {
+        "authored": "light-dark(color(display-p3 1 1 1),color(display-p3 .0906 .0808 .1221))",
+        "computed": "color(display-p3 0.0906 0.0808 0.1221)"
+      },
+      "--surface-secondary": {
+        "authored": "light-dark(color(display-p3 .9822 .9775 .9701),color(display-p3 .0509 .0521 .0859))",
+        "computed": "color(display-p3 0.0509 0.0521 0.0859)"
+      },
+      "--surface-popover": {
+        "authored": "light-dark(color(display-p3 1 1 1),color(display-p3 .154 .1459 .1892))",
+        "computed": "color(display-p3 0.154 0.1459 0.1892)"
+      },
+      "--surface-hover": {
+        "authored": "light-dark(color(display-p3 .9718 .9687 .9616),color(display-p3 .1043 .0948 .1366))",
+        "computed": "color(display-p3 0.1043 0.0948 0.1366)"
+      },
+      "--border-alpha": {
+        "authored": "light-dark(#0d0d171a,#fcf9f514)",
+        "computed": "rgba(252, 249, 245, 0.08)"
+      },
+      "--gray-200": {
+        "authored": "light-dark(color(display-p3 .9295 .9203 .906),color(display-p3 .1445 .1465 .1845))",
+        "computed": "color(display-p3 0.1445 0.1465 0.1845)"
+      },
+      "--gray-400": {
+        "authored": "light-dark(color(display-p3 .8139 .8049 .791),color(display-p3 .2534 .2559 .2972))",
+        "computed": "color(display-p3 0.2534 0.2559 0.2972)"
+      },
+      "--gray-600": {
+        "authored": "light-dark(color(display-p3 .568 .5597 .5467),color(display-p3 .4718 .4749 .5207))",
+        "computed": "color(display-p3 0.4718 0.4749 0.5207)"
+      },
+      "--gray-800": {
+        "authored": "light-dark(color(display-p3 .287 .2796 .2682),color(display-p3 .7354 .7389 .7885))",
+        "computed": "color(display-p3 0.7354 0.7389 0.7885)"
+      },
+      "--gray-1000": {
+        "authored": "light-dark(color(display-p3 .1004 .0941 .0844),color(display-p3 .9525 .9561 1.0082))",
+        "computed": "color(display-p3 0.9525 0.9561 1.0082)"
+      },
+      "--red-200": {
+        "authored": "light-dark(color(display-p3 1.0299 .881 .8491),color(display-p3 .2288 .1071 .1002))",
+        "computed": "color(display-p3 0.2288 0.1071 0.1002)"
+      },
+      "--red-400": {
+        "authored": "light-dark(color(display-p3 1.0369 .7966 .7544),color(display-p3 .6344 .2042 .1793))",
+        "computed": "color(display-p3 0.6344 0.2042 0.1793)"
+      },
+      "--red-600": {
+        "authored": "color(display-p3 .871 .3525 .3157)",
+        "computed": "color(display-p3 0.871 0.3525 0.3157)"
+      },
+      "--red-800": {
+        "authored": "light-dark(color(display-p3 .6344 .2042 .1793),color(display-p3 1.0369 .7966 .7544))",
+        "computed": "color(display-p3 1.0369 0.7966 0.7544)"
+      },
+      "--red-1000": {
+        "authored": "light-dark(color(display-p3 .2288 .1071 .1002),color(display-p3 1.0299 .881 .8491))",
+        "computed": "color(display-p3 1.0299 0.881 0.8491)"
+      },
+      "--orange-200": {
+        "authored": "light-dark(color(display-p3 1.0581 .8897 .786),color(display-p3 .2262 .127 .0872))",
+        "computed": "color(display-p3 0.2262 0.127 0.0872)"
+      },
+      "--orange-400": {
+        "authored": "light-dark(color(display-p3 1.0646 .8213 .6768),color(display-p3 .6368 .3044 .0946))",
+        "computed": "color(display-p3 0.6368 0.3044 0.0946)"
+      },
+      "--orange-600": {
+        "authored": "color(display-p3 .887 .4805 .232)",
+        "computed": "color(display-p3 0.887 0.4805 0.232)"
+      },
+      "--orange-800": {
+        "authored": "light-dark(color(display-p3 .6368 .3044 .0946),color(display-p3 1.0646 .8213 .6768))",
+        "computed": "color(display-p3 1.0646 0.8213 0.6768)"
+      },
+      "--orange-1000": {
+        "authored": "light-dark(color(display-p3 .2262 .127 .0872),color(display-p3 1.0581 .8897 .786))",
+        "computed": "color(display-p3 1.0581 0.8897 0.786)"
+      },
+      "--green-200": {
+        "authored": "light-dark(color(display-p3 .8998 .9319 .906),color(display-p3 .0643 .1729 .1302))",
+        "computed": "color(display-p3 0.0643 0.1729 0.1302)"
+      },
+      "--green-400": {
+        "authored": "light-dark(color(display-p3 .8115 .8907 .8359),color(display-p3 -.0864 .4461 .2765))",
+        "computed": "color(display-p3 -0.0864 0.4461 0.2765)"
+      },
+      "--green-600": {
+        "authored": "color(display-p3 .2545 .6339 .4474)",
+        "computed": "color(display-p3 0.2545 0.6339 0.4474)"
+      },
+      "--green-800": {
+        "authored": "light-dark(color(display-p3 -.0864 .4461 .2765),color(display-p3 .8115 .8907 .8359))",
+        "computed": "color(display-p3 0.8115 0.8907 0.8359)"
+      },
+      "--green-1000": {
+        "authored": "light-dark(color(display-p3 .0643 .1729 .1302),color(display-p3 .8998 .9319 .906))",
+        "computed": "color(display-p3 0.8998 0.9319 0.906)"
+      },
+      "--teal-200": {
+        "authored": "light-dark(color(display-p3 .8802 .9441 .9309),color(display-p3 .066 .1743 .1877))",
+        "computed": "color(display-p3 0.066 0.1743 0.1877)"
+      },
+      "--teal-400": {
+        "authored": "light-dark(color(display-p3 .7793 .9097 .8921),color(display-p3 -.1562 .4695 .4669))",
+        "computed": "color(display-p3 -0.1562 0.4695 0.4669)"
+      },
+      "--teal-600": {
+        "authored": "color(display-p3 .1849 .6649 .6446)",
+        "computed": "color(display-p3 0.1849 0.6649 0.6446)"
+      },
+      "--teal-800": {
+        "authored": "light-dark(color(display-p3 -.1562 .4695 .4669),color(display-p3 .7793 .9097 .8921))",
+        "computed": "color(display-p3 0.7793 0.9097 0.8921)"
+      },
+      "--teal-1000": {
+        "authored": "light-dark(color(display-p3 .066 .1743 .1877),color(display-p3 .8802 .9441 .9309))",
+        "computed": "color(display-p3 0.8802 0.9441 0.9309)"
+      },
+      "--purple-200": {
+        "authored": "light-dark(color(display-p3 .9238 .9119 .9846),color(display-p3 .1576 .1093 .2748))",
+        "computed": "color(display-p3 0.1576 0.1093 0.2748)"
+      },
+      "--purple-400": {
+        "authored": "light-dark(color(display-p3 .8668 .8464 .9956),color(display-p3 .3827 .2622 .7236))",
+        "computed": "color(display-p3 0.3827 0.2622 0.7236)"
+      },
+      "--purple-600": {
+        "authored": "color(display-p3 .5529 .4612 .9281)",
+        "computed": "color(display-p3 0.5529 0.4612 0.9281)"
+      },
+      "--purple-800": {
+        "authored": "light-dark(color(display-p3 .3827 .2622 .7236),color(display-p3 .8668 .8464 .9956))",
+        "computed": "color(display-p3 0.8668 0.8464 0.9956)"
+      },
+      "--purple-1000": {
+        "authored": "light-dark(color(display-p3 .1576 .1093 .2748),color(display-p3 .9238 .9119 .9846))",
+        "computed": "color(display-p3 0.9238 0.9119 0.9846)"
+      },
+      "--pink-200": {
+        "authored": "light-dark(color(display-p3 1.0222 .8775 .9326),color(display-p3 .2247 .1061 .164))",
+        "computed": "color(display-p3 0.2247 0.1061 0.164)"
+      },
+      "--pink-400": {
+        "authored": "light-dark(color(display-p3 1.0242 .7934 .8951),color(display-p3 .6243 .2098 .4349))",
+        "computed": "color(display-p3 0.6243 0.2098 0.4349)"
+      },
+      "--pink-600": {
+        "authored": "color(display-p3 .8596 .3662 .642)",
+        "computed": "color(display-p3 0.8596 0.3662 0.642)"
+      },
+      "--pink-800": {
+        "authored": "light-dark(color(display-p3 .6243 .2098 .4349),color(display-p3 1.0242 .7934 .8951))",
+        "computed": "color(display-p3 1.0242 0.7934 0.8951)"
+      },
+      "--pink-1000": {
+        "authored": "light-dark(color(display-p3 .2247 .1061 .164),color(display-p3 1.0222 .8775 .9326))",
+        "computed": "color(display-p3 1.0222 0.8775 0.9326)"
+      },
+      "--sky-200": {
+        "authored": "light-dark(color(display-p3 .8987 .9293 .9446),color(display-p3 .0865 .1552 .2244))",
+        "computed": "color(display-p3 0.0865 0.1552 0.2244)"
+      },
+      "--sky-400": {
+        "authored": "light-dark(color(display-p3 .8103 .8832 .9235),color(display-p3 -.0075 .4073 .5926))",
+        "computed": "color(display-p3 -0.0075 0.4073 0.5926)"
+      },
+      "--sky-600": {
+        "authored": "color(display-p3 .2617 .5991 .7783)",
+        "computed": "color(display-p3 0.2617 0.5991 0.7783)"
+      },
+      "--sky-800": {
+        "authored": "light-dark(color(display-p3 -.0075 .4073 .5926),color(display-p3 .8103 .8832 .9235))",
+        "computed": "color(display-p3 0.8103 0.8832 0.9235)"
+      },
+      "--sky-1000": {
+        "authored": "light-dark(color(display-p3 .0865 .1552 .2244),color(display-p3 .8987 .9293 .9446))",
+        "computed": "color(display-p3 0.8987 0.9293 0.9446)"
+      },
+      "--yellow-200": {
+        "authored": "light-dark(color(display-p3 1.0417 .9107 .7155),color(display-p3 .2166 .1348 .0848))",
+        "computed": "color(display-p3 0.2166 0.1348 0.0848)"
+      },
+      "--yellow-400": {
+        "authored": "light-dark(color(display-p3 1.032 .8561 .5914),color(display-p3 .5883 .3535 -.003))",
+        "computed": "color(display-p3 0.5883 0.3535 -0.003)"
+      },
+      "--yellow-600": {
+        "authored": "color(display-p3 .8093 .551 .1296)",
+        "computed": "color(display-p3 0.8093 0.551 0.1296)"
+      },
+      "--yellow-800": {
+        "authored": "light-dark(color(display-p3 .5883 .3535 -.003),color(display-p3 1.032 .8561 .5914))",
+        "computed": "color(display-p3 1.032 0.8561 0.5914)"
+      },
+      "--yellow-1000": {
+        "authored": "light-dark(color(display-p3 .2166 .1348 .0848),color(display-p3 1.0417 .9107 .7155))",
+        "computed": "color(display-p3 1.0417 0.9107 0.7155)"
+      },
+      "--transparent": {
+        "authored": "#fff0",
+        "computed": "rgba(255, 255, 255, 0)"
+      },
+      "--alpha16": {
+        "authored": "light-dark(color(display-p3 .3107 .2012 .0284/.16),color(display-p3 .8792 .8858 .9915/.16))",
+        "computed": "color(display-p3 0.8792 0.8858 0.9915 / 0.16)"
+      },
+      "--alpha8": {
+        "authored": "light-dark(color(display-p3 .3107 .2012 .0284/.08),color(display-p3 .8792 .8858 .9915/.08))",
+        "computed": "color(display-p3 0.8792 0.8858 0.9915 / 0.08)"
+      },
+      "--alpha4": {
+        "authored": "light-dark(color(display-p3 .3107 .2012 .0284/.04),color(display-p3 .8792 .8858 .9915/.04))",
+        "computed": "color(display-p3 0.8792 0.8858 0.9915 / 0.04)"
+      },
+      "--alpha2": {
+        "authored": "light-dark(color(display-p3 .3107 .2012 .0284/.02),color(display-p3 .8792 .8858 .9915/.02))",
+        "computed": "color(display-p3 0.8792 0.8858 0.9915 / 0.02)"
+      },
+      "--alpha24-invert": {
+        "authored": "light-dark(#ffffff3d,#0d0d173d)",
+        "computed": "rgba(13, 13, 23, 0.24)"
+      },
+      "--alpha80-invert": {
+        "authored": "light-dark(#fffc,#0d0d17cc)",
+        "computed": "rgba(13, 13, 23, 0.8)"
+      },
+      "--tooltip-bg": {
+        "authored": "color(display-p3 .154 .1459 .1892)",
+        "computed": "color(display-p3 0.154 0.1459 0.1892)"
+      },
+      "--tooltip-fg": {
+        "authored": "color(display-p3 .9862 .9769 .9624)",
+        "computed": "color(display-p3 0.9862 0.9769 0.9624)"
+      },
+      "--tooltip-fg-muted": {
+        "authored": "color(display-p3 .9862 .9769 .9624/.7)",
+        "computed": "color(display-p3 0.9862 0.9769 0.9624 / 0.7)"
+      },
+      "--tooltip-fg-subtle": {
+        "authored": "color(display-p3 .9862 .9769 .9624/.5)",
+        "computed": "color(display-p3 0.9862 0.9769 0.9624 / 0.5)"
+      },
+      "--tooltip-highlight": {
+        "authored": "color(display-p3 .9862 .9769 .9624/.15)",
+        "computed": "color(display-p3 0.9862 0.9769 0.9624 / 0.15)"
+      },
+      "--modal-backdrop": {
+        "authored": "color(display-p3 .0509 .0521 .0859/.16)",
+        "computed": "color(display-p3 0.0509 0.0521 0.0859 / 0.16)"
+      },
+      "--control-bg": {
+        "authored": "light-dark(color(display-p3 .0509 .0521 .0859),color(display-p3 .9862 .9769 .9624))",
+        "computed": "color(display-p3 0.9862 0.9769 0.9624)"
+      },
+      "--control-fg": {
+        "authored": "light-dark(color(display-p3 .9862 .9769 .9624),color(display-p3 .0509 .0521 .0859))",
+        "computed": "color(display-p3 0.0509 0.0521 0.0859)"
+      },
+      "--elevation-low": {
+        "authored": "0 6px 12px 0 color(display-p3 .0509 .0521 .0859/.04), 0 1px 3px 0 color(display-p3 .0509 .0521 .0859/.05), 0 1px 0 0 color(display-p3 .0509 .0521 .0859/.02)",
+        "computed": "color(display-p3 0.0509 0.0521 0.0859 / 0.04) 0px 6px 12px 0px, color(display-p3 0.0509 0.0521 0.0859 / 0.05) 0px 1px 3px 0px, color(display-p3 0.0509 0.0521 0.0859 / 0.02) 0px 1px 0px 0px"
+      },
+      "--elevation-low-up": {
+        "authored": "0 -6px 12px 0 color(display-p3 .0509 .0521 .0859/.04), 0 -1px 3px 0 color(display-p3 .0509 .0521 .0859/.05), 0 -1px 0 0 color(display-p3 .0509 .0521 .0859/.02)",
+        "computed": "color(display-p3 0.0509 0.0521 0.0859 / 0.04) 0px -6px 12px 0px, color(display-p3 0.0509 0.0521 0.0859 / 0.05) 0px -1px 3px 0px, color(display-p3 0.0509 0.0521 0.0859 / 0.02) 0px -1px 0px 0px"
+      },
+      "--elevation-high": {
+        "authored": "0 154px 43px 0 color(display-p3 .0509 .0521 .0859/0), 0 98px 39px 0 color(display-p3 .0509 .0521 .0859/.01), 0 55px 33px 0 color(display-p3 .0509 .0521 .0859/.03), 0 25px 25px 0 color(display-p3 .0509 .0521 .0859/.05), 0 6px 14px 0 color(display-p3 .0509 .0521 .0859/.06)",
+        "computed": "color(display-p3 0.0509 0.0521 0.0859 / 0) 0px 154px 43px 0px, color(display-p3 0.0509 0.0521 0.0859 / 0.01) 0px 98px 39px 0px, color(display-p3 0.0509 0.0521 0.0859 / 0.03) 0px 55px 33px 0px, color(display-p3 0.0509 0.0521 0.0859 / 0.05) 0px 25px 25px 0px, color(display-p3 0.0509 0.0521 0.0859 / 0.06) 0px 6px 14px 0px"
+      }
+    }
+  }
+}

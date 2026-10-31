@@ -478,7 +478,7 @@
 .bubble[aria-checked='true'] span {
   border-color: var(--p);
   background: var(--p);
-  color: #fff;
+  color: var(--csat-ref-text-white, #fff);
 }
 
 .sticky {
@@ -822,13 +822,13 @@
   width: 14px;
   height: 14px;
   border-radius: 999px;
-  background: #fff;
+  background: var(--csat-ref-text-white, #fff);
   box-shadow: 0 1px 2px rgb(0 0 0 / 0.2);
   transition: transform var(--dur-fast) var(--ease);
 }
 
 .toggle[aria-checked='true'] span {
-  background: #16a34a;
+  background: var(--csat-ref-green-800, #16a34a);
 }
 
 .toggle[aria-checked='true'] span::after {
@@ -1076,7 +1076,7 @@ a.tagChip:hover {
 .overlay {
   --m-card: #f9f8f6;
   --m-bd: #ebe9e4;
-  --m-field: #ffffff;
+  --m-field: var(--csat-ref-text-white, #ffffff);
   --m-field-ro: #f2f0eb;
   --m-chip: #f2f1ee;
   --m-t2: #6b6862;
@@ -1100,7 +1100,7 @@ a.tagChip:hover {
   height: 34px;
   border-color: var(--m-bd);
   border-radius: 10px;
-  background: #fff;
+  background: var(--csat-ref-text-white, #fff);
 }
 
 .modalSub {
@@ -1196,14 +1196,14 @@ a.tagChip:hover {
   min-height: 44px;
   border-color: var(--m-bd);
   border-radius: 8px;
-  background: #fff;
+  background: var(--csat-ref-text-white, #fff);
 }
 
 .modal .tableWrap,
 .modal .miniSheet {
   border-color: var(--m-bd);
   border-radius: 12px;
-  background: #fff;
+  background: var(--csat-ref-text-white, #fff);
 }
 
 .modal .table th {
@@ -1234,7 +1234,7 @@ a.tagChip:hover {
 .modal .avatar {
   border: 1px solid var(--m-bd);
   border-radius: 8px;
-  background: #fff;
+  background: var(--csat-ref-text-white, #fff);
   color: var(--m-t1);
 }
 
@@ -1278,7 +1278,17 @@ a.tagChip:hover {
 
 /* PC dialogs share the measured 3B frame; only their bodies scroll. */
 @media (min-width: 900px) {
-  .modal { width: min(var(--csat-modal-w), calc(100vw - var(--csat-modal-inset))); height: min(var(--csat-modal-h), calc(100dvh - var(--csat-modal-inset))); overflow: hidden; border-radius: 16px; }
+  .overlay {
+    --m-card: var(--csat-ref-surface-secondary);
+    --m-bd: var(--csat-ref-border-alpha);
+    --m-field: var(--csat-ref-surface-primary);
+    --m-field-ro: var(--csat-ref-surface-hover);
+    --m-chip: var(--csat-ref-gray-200);
+    --m-t1: var(--csat-ref-text-primary);
+    --m-t2: var(--csat-ref-text-secondary);
+    background: var(--csat-overlay);
+  }
+  .modal { width: min(var(--csat-modal-w), calc(100vw - var(--csat-modal-inset))); height: min(var(--csat-modal-h), calc(100dvh - var(--csat-modal-inset))); overflow: hidden; border-radius: 16px; box-shadow: var(--csat-ref-elevation-low); }
   .modal .modalHead { height: var(--csat-modal-head); flex: none; padding: 0 16px; }
   .modal .modalFoot { height: var(--csat-modal-foot); flex: none; padding: 0 16px; }
 }
@@ -1326,8 +1336,8 @@ a.tagChip:hover {
   width: 34px;
   height: 34px;
   border-radius: 10px;
-  background: color-mix(in srgb, var(--tint, #8b8984) 16%, #fff);
-  color: color-mix(in srgb, var(--tint, #8b8984) 80%, #000);
+  background: color-mix(in srgb, var(--tint, var(--csat-ref-text-secondary, #8b8984)) 16%, var(--csat-ref-text-white, #fff));
+  color: color-mix(in srgb, var(--tint, var(--csat-ref-text-secondary, #8b8984)) 80%, var(--csat-ref-text-primary, #000));
   font-family: var(--font-mono, ui-monospace, monospace);
   font-size: 12px;
   font-weight: 700;
@@ -1335,21 +1345,21 @@ a.tagChip:hover {
 
 .tintRound {
   border-radius: 999px;
-  background: var(--tint, #8b8984);
-  color: #fff;
+  background: var(--tint, var(--csat-ref-text-secondary, #8b8984));
+  color: var(--csat-ref-text-white, #fff);
   font-family: var(--font-sans);
 }
 
 .tintChip {
-  background: color-mix(in srgb, var(--tint, #8b8984) 13%, #fff) !important;
-  color: color-mix(in srgb, var(--tint, #8b8984) 75%, #000) !important;
+  background: color-mix(in srgb, var(--tint, var(--csat-ref-text-secondary, #8b8984)) 13%, var(--csat-ref-text-white, #fff)) !important;
+  color: color-mix(in srgb, var(--tint, var(--csat-ref-text-secondary, #8b8984)) 75%, var(--csat-ref-text-primary, #000)) !important;
 }
 
 /* 흰 안쪽 목록 — 「Member」 카드처럼 라벨 왼쪽 · 값 칸 오른쪽 */
 .kv {
   border: 1px solid var(--m-bd, var(--bd));
   border-radius: 12px;
-  background: #fff;
+  background: var(--csat-ref-text-white, #fff);
 }
 
 .kvRow {
@@ -1392,34 +1402,34 @@ a.tagChip:hover {
   bottom: 10px;
   width: 3px;
   border-radius: 999px;
-  background: color-mix(in srgb, var(--tint, var(--m-bd)) 70%, #fff);
+  background: color-mix(in srgb, var(--tint, var(--m-bd)) 70%, var(--csat-ref-text-white, #fff));
 }
 
 .modal .line .lineNo {
-  color: color-mix(in srgb, var(--tint, var(--m-t2)) 85%, #000);
+  color: color-mix(in srgb, var(--tint, var(--m-t2)) 85%, var(--csat-ref-text-primary, #000));
 }
 
 .modal .line:focus-visible,
 .modal .line:focus-within {
-  background: color-mix(in srgb, var(--tint, var(--m-chip)) 7%, #fff);
+  background: color-mix(in srgb, var(--tint, var(--m-chip)) 7%, var(--csat-ref-text-white, #fff));
 }
 
 .modal .bubble span {
   border-color: var(--m-bd);
-  background: #fff;
+  background: var(--csat-ref-text-white, #fff);
   color: var(--m-t2);
   font-variant-numeric: tabular-nums;
 }
 
 .modal .bubble:hover span {
-  border-color: color-mix(in srgb, var(--tint, var(--m-t1)) 60%, #fff);
-  color: color-mix(in srgb, var(--tint, var(--m-t1)) 85%, #000);
+  border-color: color-mix(in srgb, var(--tint, var(--m-t1)) 60%, var(--csat-ref-text-white, #fff));
+  color: color-mix(in srgb, var(--tint, var(--m-t1)) 85%, var(--csat-ref-text-primary, #000));
 }
 
 .modal .bubble[aria-checked='true'] span {
   border-color: var(--tint, var(--m-t1));
-  background: color-mix(in srgb, var(--tint, var(--m-t1)) 75%, #000);
-  color: #fff;
+  background: color-mix(in srgb, var(--tint, var(--m-t1)) 75%, var(--csat-ref-text-primary, #000));
+  color: var(--csat-ref-text-white, #fff);
 }
 
 .areaChips {
@@ -1434,8 +1444,8 @@ a.tagChip:hover {
   height: 20px;
   padding: 0 7px;
   border-radius: 6px;
-  background: color-mix(in srgb, var(--tint, #8b8984) 13%, #fff);
-  color: color-mix(in srgb, var(--tint, #8b8984) 70%, #000);
+  background: color-mix(in srgb, var(--tint, var(--csat-ref-text-secondary, #8b8984)) 13%, var(--csat-ref-text-white, #fff));
+  color: color-mix(in srgb, var(--tint, var(--csat-ref-text-secondary, #8b8984)) 70%, var(--csat-ref-text-primary, #000));
   font-size: 10.5px;
   font-weight: 600;
 }
@@ -1448,7 +1458,7 @@ a.tagChip:hover {
   padding: 14px;
   border: 1px solid var(--m-bd, var(--bd));
   border-radius: 12px;
-  background: #fff;
+  background: var(--csat-ref-text-white, #fff);
 }
 
 .cellTile {
@@ -1464,8 +1474,8 @@ a.tagChip:hover {
 }
 
 .cellTile[data-wrong='true'] {
-  background: var(--tint, #8b8984);
-  color: #fff;
+  background: var(--tint, var(--csat-ref-text-secondary, #8b8984));
+  color: var(--csat-ref-text-white, #fff);
   font-weight: 700;
 }
 
@@ -1495,7 +1505,7 @@ a.tagChip:hover {
   display: block;
   height: 100%;
   border-radius: 999px;
-  background: var(--tint, #8b8984);
+  background: var(--tint, var(--csat-ref-text-secondary, #8b8984));
 }
 
 /* 입력 신뢰도 안내(Record Quality Layer) — 진단에서 뺀 기록이 있을 때만 */

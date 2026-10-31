@@ -93,7 +93,7 @@
 }
 
 .primary:hover {
-  background: #000;
+  background: var(--csat-ref-text-primary, #000);
 }
 
 .primary:disabled {

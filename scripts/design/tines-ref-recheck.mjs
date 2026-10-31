@@ -13,10 +13,61 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { createRequire } from 'node:module'
 import { fileURLToPath } from 'node:url'
+import { createHash } from 'node:crypto'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 const require_ = createRequire(path.join(ROOT, 'apps/web/package.json'))
 const { chromium } = require_('@playwright/test')
+
+/** Public app bootstrap CSS is available before SAML; no authenticated app claim. */
+async function measure3bAssets() {
+  const source = 'https://stone-spinach.3b.dev/'
+  const response = await fetch(source)
+  if (!response.ok) throw new Error(`Reference bootstrap HTTP ${response.status}`)
+  const html = await response.text()
+  const asset = html.match(/https:\/\/assets\.3b\.dev\/assets\/[^"'<>]+\.css/)?.[0]
+  if (!asset) throw new Error('No public 3B stylesheet in the requested app bootstrap')
+  const styles = await fetch(asset)
+  if (!styles.ok) throw new Error(`Reference stylesheet HTTP ${styles.status}`)
+  const css = await styles.text(), postcss = require_('postcss'), names = new Set()
+  const parsed = postcss.parse(css)
+  // Only token declarations are rendered. Do not execute app scripts or import fonts/assets.
+  const tokenCss = []
+  parsed.walkRules(rule => {
+    if (rule.selector !== ':root') return
+    const declarations = (rule.nodes ?? []).filter(node => node.type === 'decl' && node.prop.startsWith('--'))
+    if (!declarations.length) return
+    declarations.forEach(node => names.add(node.prop))
+    const body = `:root{${declarations.map(node => `${node.prop}:${node.value}`).join(';')}}`
+    tokenCss.push(rule.parent.type === 'atrule' && rule.parent.name === 'supports' ? `@supports ${rule.parent.params}{${body}}` : body)
+  })
+  const browser = await chromium.launch(), context = await browser.newContext(), page = await context.newPage()
+  await context.route('**/*', route => route.abort())
+  const themes = {}
+  try {
+    for (const theme of ['light', 'dark']) {
+      await page.setContent(`<html><head><style>${tokenCss.join('\n')}html{color-scheme:${theme}}</style></head><body></body></html>`)
+      themes[theme] = await page.evaluate(names => {
+        const style = getComputedStyle(document.documentElement), result = {}
+        for (const name of names) {
+          const authored = style.getPropertyValue(name).trim(), probe = document.createElement('span')
+          if (CSS.supports('color', authored)) {
+            probe.style.color = `var(${name})`;document.body.append(probe)
+            result[name] = { authored, computed: getComputedStyle(probe).color };probe.remove()
+          } else if (name.startsWith('--elevation-')) {
+            probe.style.boxShadow = `var(${name})`;document.body.append(probe)
+            result[name] = { authored, computed: getComputedStyle(probe).boxShadow };probe.remove()
+          }
+        }
+        return result
+      }, [...names])
+    }
+  } finally { await browser.close() }
+  fs.mkdirSync(outDir, { recursive: true })
+  const result = { source, asset, sha256: createHash('sha256').update(css).digest('hex'), scope: 'Public bootstrap stylesheet tokens, computed in Chromium; no authenticated internal screen or popup observation', themes }
+  fs.writeFileSync(path.join(outDir, '_3b-colors.json'), JSON.stringify(result, null, 2))
+  console.log(`3B public stylesheet: ${Object.keys(themes.light).length} properties in each theme → ${outDir}`)
+}
 
 const args = process.argv.slice(2)
 const arg = (name, fallback) => {
@@ -197,6 +248,7 @@ async function openStates(page, id) {
 }
 
 const run = async () => {
+  if (args.includes('--assets-only')) return measure3bAssets()
   fs.mkdirSync(outDir, { recursive: true })
   const results = []
   for (const w of widths) for (const p of PAGES.filter((x) => !onlyIds || onlyIds.has(x.id))) {

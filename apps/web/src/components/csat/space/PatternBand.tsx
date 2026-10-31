@@ -51,15 +51,15 @@ function Shape({ shape, index }: { shape: PatternShape; index: number }) {
  * 진한 면은 큰 줄에만 간다. 명령 상자 뒤(가운데)는 비워 둔다.
  */
 const GRID_FILL: Record<SpaceTone, { soft: string; deep: string }> = {
-  lavender: { soft: '#ddd6fb', deep: '#8b6cf0' },
-  pink: { soft: '#fbc8e2', deep: '#e8499a' },
-  green: { soft: '#cfe8da', deep: '#0a9a63' },
-  peach: { soft: '#fbc8e2', deep: '#e8499a' },
-  yellow: { soft: '#ddd6fb', deep: '#8b6cf0' },
-  teal: { soft: '#cfe8da', deep: '#0a9a63' },
+  lavender: { soft: 'var(--csat-ref-purple-400, #ddd6fb)', deep: 'var(--csat-ref-purple-600, #8b6cf0)' },
+  pink: { soft: 'var(--csat-ref-pink-400, #fbc8e2)', deep: 'var(--csat-ref-pink-600, #e8499a)' },
+  green: { soft: 'var(--csat-ref-green-400, #cfe8da)', deep: 'var(--csat-ref-green-600, #0a9a63)' },
+  peach: { soft: 'var(--csat-ref-pink-400, #fbc8e2)', deep: 'var(--csat-ref-pink-600, #e8499a)' },
+  yellow: { soft: 'var(--csat-ref-purple-400, #ddd6fb)', deep: 'var(--csat-ref-purple-600, #8b6cf0)' },
+  teal: { soft: 'var(--csat-ref-green-400, #cfe8da)', deep: 'var(--csat-ref-green-600, #0a9a63)' },
 }
 const GRID_R = 38
-const GRID_BASE = ['#ececec', '#f2f2f2', '#e7e7e7']
+const GRID_BASE = ['var(--csat-ref-gray-200, #ececec)', 'var(--csat-ref-surface-hover, #f2f2f2)', 'var(--csat-ref-gray-200, #e7e7e7)']
 const CLUSTERS = [
   { x: 0.24, y: 0.8, reach: 0.2 },
   { x: 0.84, y: 0.55, reach: 0.3 },

@@ -1,0 +1,84 @@
+/* packages/design-tokens/src/skins/csat-reference.css */
+/* Measured public bootstrap CSS of stone-spinach.3b.dev, 2026-10-31.
+ * Source CSS SHA-256: 359d04dca0cfbdb62dfcfb836f02a13876df154a5cbbdd615688816b99d9f962
+ * Keep the existing CSAT light workspace in both app themes.
+ * Token equality is not an authenticated reference-screen acceptance claim.
+ */
+@media (min-width: 900px) {
+  :root[data-skin]:has([data-design-scope="csat"]) {
+    color-scheme: light;
+    --csat-ref-text-primary: light-dark(color(display-p3 .0509 .0521 .0859),color(display-p3 .9862 .9769 .9624));
+    --csat-ref-text-secondary: light-dark(color(display-p3 .3707 .3735 .4175),color(display-p3 .5534 .5565 .6037));
+    --csat-ref-text-white: color(display-p3 1 1 1);
+    --csat-ref-text-invert: light-dark(color(display-p3 .9862 .9769 .9624),color(display-p3 .0509 .0521 .0859));
+    --csat-ref-surface-primary: light-dark(color(display-p3 1 1 1),color(display-p3 .0906 .0808 .1221));
+    --csat-ref-surface-secondary: light-dark(color(display-p3 .9822 .9775 .9701),color(display-p3 .0509 .0521 .0859));
+    --csat-ref-surface-popover: light-dark(color(display-p3 1 1 1),color(display-p3 .154 .1459 .1892));
+    --csat-ref-surface-hover: light-dark(color(display-p3 .9718 .9687 .9616),color(display-p3 .1043 .0948 .1366));
+    --csat-ref-border-alpha: light-dark(#0d0d171a,#fcf9f514);
+    --csat-ref-gray-200: light-dark(color(display-p3 .9295 .9203 .906),color(display-p3 .1445 .1465 .1845));
+    --csat-ref-gray-400: light-dark(color(display-p3 .8139 .8049 .791),color(display-p3 .2534 .2559 .2972));
+    --csat-ref-gray-600: light-dark(color(display-p3 .568 .5597 .5467),color(display-p3 .4718 .4749 .5207));
+    --csat-ref-gray-800: light-dark(color(display-p3 .287 .2796 .2682),color(display-p3 .7354 .7389 .7885));
+    --csat-ref-gray-1000: light-dark(color(display-p3 .1004 .0941 .0844),color(display-p3 .9525 .9561 1.0082));
+    --csat-ref-red-200: light-dark(color(display-p3 1.0299 .881 .8491),color(display-p3 .2288 .1071 .1002));
+    --csat-ref-red-400: light-dark(color(display-p3 1.0369 .7966 .7544),color(display-p3 .6344 .2042 .1793));
+    --csat-ref-red-600: color(display-p3 .871 .3525 .3157);
+    --csat-ref-red-800: light-dark(color(display-p3 .6344 .2042 .1793),color(display-p3 1.0369 .7966 .7544));
+    --csat-ref-red-1000: light-dark(color(display-p3 .2288 .1071 .1002),color(display-p3 1.0299 .881 .8491));
+    --csat-ref-orange-200: light-dark(color(display-p3 1.0581 .8897 .786),color(display-p3 .2262 .127 .0872));
+    --csat-ref-orange-400: light-dark(color(display-p3 1.0646 .8213 .6768),color(display-p3 .6368 .3044 .0946));
+    --csat-ref-orange-600: color(display-p3 .887 .4805 .232);
+    --csat-ref-orange-800: light-dark(color(display-p3 .6368 .3044 .0946),color(display-p3 1.0646 .8213 .6768));
+    --csat-ref-orange-1000: light-dark(color(display-p3 .2262 .127 .0872),color(display-p3 1.0581 .8897 .786));
+    --csat-ref-green-200: light-dark(color(display-p3 .8998 .9319 .906),color(display-p3 .0643 .1729 .1302));
+    --csat-ref-green-400: light-dark(color(display-p3 .8115 .8907 .8359),color(display-p3 -.0864 .4461 .2765));
+    --csat-ref-green-600: color(display-p3 .2545 .6339 .4474);
+    --csat-ref-green-800: light-dark(color(display-p3 -.0864 .4461 .2765),color(display-p3 .8115 .8907 .8359));
+    --csat-ref-green-1000: light-dark(color(display-p3 .0643 .1729 .1302),color(display-p3 .8998 .9319 .906));
+    --csat-ref-teal-200: light-dark(color(display-p3 .8802 .9441 .9309),color(display-p3 .066 .1743 .1877));
+    --csat-ref-teal-400: light-dark(color(display-p3 .7793 .9097 .8921),color(display-p3 -.1562 .4695 .4669));
+    --csat-ref-teal-600: color(display-p3 .1849 .6649 .6446);
+    --csat-ref-teal-800: light-dark(color(display-p3 -.1562 .4695 .4669),color(display-p3 .7793 .9097 .8921));
+    --csat-ref-teal-1000: light-dark(color(display-p3 .066 .1743 .1877),color(display-p3 .8802 .9441 .9309));
+    --csat-ref-purple-200: light-dark(color(display-p3 .9238 .9119 .9846),color(display-p3 .1576 .1093 .2748));
+    --csat-ref-purple-400: light-dark(color(display-p3 .8668 .8464 .9956),color(display-p3 .3827 .2622 .7236));
+    --csat-ref-purple-600: color(display-p3 .5529 .4612 .9281);
+    --csat-ref-purple-800: light-dark(color(display-p3 .3827 .2622 .7236),color(display-p3 .8668 .8464 .9956));
+    --csat-ref-purple-1000: light-dark(color(display-p3 .1576 .1093 .2748),color(display-p3 .9238 .9119 .9846));
+    --csat-ref-pink-200: light-dark(color(display-p3 1.0222 .8775 .9326),color(display-p3 .2247 .1061 .164));
+    --csat-ref-pink-400: light-dark(color(display-p3 1.0242 .7934 .8951),color(display-p3 .6243 .2098 .4349));
+    --csat-ref-pink-600: color(display-p3 .8596 .3662 .642);
+    --csat-ref-pink-800: light-dark(color(display-p3 .6243 .2098 .4349),color(display-p3 1.0242 .7934 .8951));
+    --csat-ref-pink-1000: light-dark(color(display-p3 .2247 .1061 .164),color(display-p3 1.0222 .8775 .9326));
+    --csat-ref-sky-200: light-dark(color(display-p3 .8987 .9293 .9446),color(display-p3 .0865 .1552 .2244));
+    --csat-ref-sky-400: light-dark(color(display-p3 .8103 .8832 .9235),color(display-p3 -.0075 .4073 .5926));
+    --csat-ref-sky-600: color(display-p3 .2617 .5991 .7783);
+    --csat-ref-sky-800: light-dark(color(display-p3 -.0075 .4073 .5926),color(display-p3 .8103 .8832 .9235));
+    --csat-ref-sky-1000: light-dark(color(display-p3 .0865 .1552 .2244),color(display-p3 .8987 .9293 .9446));
+    --csat-ref-yellow-200: light-dark(color(display-p3 1.0417 .9107 .7155),color(display-p3 .2166 .1348 .0848));
+    --csat-ref-yellow-400: light-dark(color(display-p3 1.032 .8561 .5914),color(display-p3 .5883 .3535 -.003));
+    --csat-ref-yellow-600: color(display-p3 .8093 .551 .1296);
+    --csat-ref-yellow-800: light-dark(color(display-p3 .5883 .3535 -.003),color(display-p3 1.032 .8561 .5914));
+    --csat-ref-yellow-1000: light-dark(color(display-p3 .2166 .1348 .0848),color(display-p3 1.0417 .9107 .7155));
+    --csat-ref-transparent: #fff0;
+    --csat-ref-alpha16: light-dark(color(display-p3 .3107 .2012 .0284/.16),color(display-p3 .8792 .8858 .9915/.16));
+    --csat-ref-alpha8: light-dark(color(display-p3 .3107 .2012 .0284/.08),color(display-p3 .8792 .8858 .9915/.08));
+    --csat-ref-alpha4: light-dark(color(display-p3 .3107 .2012 .0284/.04),color(display-p3 .8792 .8858 .9915/.04));
+    --csat-ref-alpha2: light-dark(color(display-p3 .3107 .2012 .0284/.02),color(display-p3 .8792 .8858 .9915/.02));
+    --csat-ref-alpha24-invert: light-dark(#ffffff3d,#0d0d173d);
+    --csat-ref-alpha80-invert: light-dark(#fffc,#0d0d17cc);
+    --csat-ref-tooltip-bg: color(display-p3 .154 .1459 .1892);
+    --csat-ref-tooltip-fg: color(display-p3 .9862 .9769 .9624);
+    --csat-ref-tooltip-fg-muted: color(display-p3 .9862 .9769 .9624/.7);
+    --csat-ref-tooltip-fg-subtle: color(display-p3 .9862 .9769 .9624/.5);
+    --csat-ref-tooltip-highlight: color(display-p3 .9862 .9769 .9624/.15);
+    --csat-ref-modal-backdrop: color(display-p3 .0509 .0521 .0859/.16);
+    --csat-ref-control-bg: light-dark(color(display-p3 .0509 .0521 .0859),color(display-p3 .9862 .9769 .9624));
+    --csat-ref-control-fg: light-dark(color(display-p3 .9862 .9769 .9624),color(display-p3 .0509 .0521 .0859));
+    --csat-ref-elevation-low: 0 6px 12px 0 color(display-p3 .0509 .0521 .0859/.04), 0 1px 3px 0 color(display-p3 .0509 .0521 .0859/.05), 0 1px 0 0 color(display-p3 .0509 .0521 .0859/.02);
+    --csat-ref-elevation-low-up: 0 -6px 12px 0 color(display-p3 .0509 .0521 .0859/.04), 0 -1px 3px 0 color(display-p3 .0509 .0521 .0859/.05), 0 -1px 0 0 color(display-p3 .0509 .0521 .0859/.02);
+    --csat-ref-elevation-high: 0 154px 43px 0 color(display-p3 .0509 .0521 .0859/0), 0 98px 39px 0 color(display-p3 .0509 .0521 .0859/.01), 0 55px 33px 0 color(display-p3 .0509 .0521 .0859/.03), 0 25px 25px 0 color(display-p3 .0509 .0521 .0859/.05), 0 6px 14px 0 color(display-p3 .0509 .0521 .0859/.06);
+  }
+}
+

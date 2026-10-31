@@ -3,8 +3,8 @@
  * 값의 출처: docs/design/refs/3b/meaning-panel/spec.json card(bg · border · radius · insetX) — 눈대중이 아니라 참조 측정값(T-0050 E02 참조 비교 FAIL 수정).
  */
 .result {
-  --ar-card-bg: #fbf9f7;
-  --ar-card-border: #e2e1e0;
+  --ar-card-bg: var(--csat-ref-surface-secondary, #fbf9f7);
+  --ar-card-border: var(--csat-ref-border-alpha, #e2e1e0);
   --ar-card-radius: 12px;
   --ar-card-inset-x: 24px;
   background: var(--ar-card-bg);

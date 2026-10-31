@@ -31,7 +31,7 @@
   padding: 10px 12px 10px 14px;
   border-radius: 14px;
   background: var(--m-bg);
-  border: 1px solid #0d0d1714;
+  border: 1px solid var(--csat-ref-border-alpha, #0d0d1714);
   box-shadow: var(--m-elev);
 }
 .goalIcon {
@@ -41,7 +41,7 @@
   height: 36px;
   border-radius: 10px;
   background: var(--m-ink);
-  color: #fcf9f5;
+  color: var(--csat-ref-text-invert, #fcf9f5);
   flex: none;
 }
 .goalText {
@@ -70,7 +70,7 @@
   gap: 6px;
   min-height: 44px;
   padding: 0 14px;
-  border: 1px solid #0d0d1726;
+  border: 1px solid var(--csat-ref-border-alpha, #0d0d1726);
   border-radius: 999px;
   background: var(--m-bg);
   color: var(--m-ink);
@@ -88,7 +88,7 @@
   padding: 22px 22px 18px;
   border-radius: 16px;
   background: var(--m-bg);
-  border: 1px solid #0d0d1714;
+  border: 1px solid var(--csat-ref-border-alpha, #0d0d1714);
   box-shadow: var(--m-elev);
 }
 .path {
@@ -110,7 +110,7 @@
   left: calc(50% + 32px);
   right: calc(-50% + 32px);
   height: 2px;
-  background: #0d0d1726;
+  background: var(--csat-ref-border-alpha, #0d0d1726);
   z-index: 0;
 }
 .connector::after {
@@ -154,8 +154,8 @@
   width: 52px;
   height: 52px;
   border-radius: 50%;
-  background: #fff;
-  border: 1.5px solid #0d0d1726;
+  background: var(--csat-ref-text-white, #fff);
+  border: 1.5px solid var(--csat-ref-border-alpha, #0d0d1726);
   color: var(--m-ink);
   transition: box-shadow var(--dur-fast, 0.15s), transform var(--dur-fast, 0.15s);
 }
@@ -176,14 +176,14 @@
   white-space: nowrap;
   background: var(--m-canvas);
   color: var(--m-ink2);
-  border: 1px dashed #0d0d1726;
+  border: 1px dashed var(--csat-ref-border-alpha, #0d0d1726);
 }
 .step[data-e='observed'] .stepBadge,
 .listenBtn[data-e='observed'] .listenBadge,
 .badge[data-e='observed'] {
   border-style: solid;
   color: var(--m-ink);
-  background: #fff;
+  background: var(--csat-ref-text-white, #fff);
 }
 .step[data-e='observed'] .stepIcon {
   border-color: var(--m-ink);
@@ -191,7 +191,7 @@
 .step[data-e='focus'] .stepIcon {
   background: var(--m-ink);
   border-color: var(--m-ink);
-  color: #fcf9f5;
+  color: var(--csat-ref-text-invert, #fcf9f5);
   box-shadow: 0 0 0 6px #0d0d1712;
 }
 .step[data-e='focus'] .stepBadge,
@@ -199,7 +199,7 @@
   border-style: solid;
   border-color: var(--m-ink);
   background: var(--m-ink);
-  color: #fcf9f5;
+  color: var(--csat-ref-text-invert, #fcf9f5);
 }
 .step[data-e='verified'] .stepBadge,
 .badge[data-e='verified'] {
@@ -246,7 +246,7 @@
   gap: 6px;
   min-height: 44px;
   padding: 0 12px;
-  border: 1px solid #0d0d1714;
+  border: 1px solid var(--csat-ref-border-alpha, #0d0d1714);
   border-radius: 999px;
   background: var(--m-bg);
   color: var(--m-ink);
@@ -274,8 +274,8 @@
   gap: 10px;
   padding: 22px 24px;
   border-radius: 16px;
-  background: linear-gradient(135deg, #0d0d17 0%, #262632 100%);
-  color: #f4f2ef;
+  background: linear-gradient(135deg, var(--csat-ref-text-primary, #0d0d17) 0%, var(--csat-ref-text-primary, #262632) 100%);
+  color: var(--csat-ref-gray-200, #f4f2ef);
   box-shadow: 0 18px 40px -18px #0d0d1780;
 }
 .focusEyebrow {
@@ -283,7 +283,7 @@
   font-size: max(var(--csat-fs-min), calc(12px * var(--csat-fs-scale)));
   font-weight: 500;
   letter-spacing: 0.04em;
-  color: #c9c6c0;
+  color: var(--csat-ref-gray-400, #c9c6c0);
 }
 .focusTitle {
   display: flex;
@@ -306,10 +306,10 @@
   max-width: 52ch;
   font-size: max(var(--csat-fs-min), calc(13.5px * var(--csat-fs-scale)));
   line-height: 1.65;
-  color: #dcd9d3;
+  color: var(--csat-ref-gray-400, #dcd9d3);
 }
 .focusWhy strong {
-  color: #fff;
+  color: var(--csat-ref-text-white, #fff);
   font-weight: 600;
 }
 .cta {
@@ -321,8 +321,8 @@
   padding: 0 20px;
   border: 0;
   border-radius: 999px;
-  background: #fcf9f5;
-  color: #0d0d17;
+  background: var(--csat-ref-text-invert, #fcf9f5);
+  color: var(--csat-ref-text-primary, #0d0d17);
   font: inherit;
   font-size: max(var(--csat-fs-min), calc(14px * var(--csat-fs-scale)));
   font-weight: 600;
@@ -330,11 +330,11 @@
   cursor: pointer;
 }
 .cta:hover {
-  background: #fff;
+  background: var(--csat-ref-text-white, #fff);
 }
 .cta:focus-visible,
 .nextCand:focus-visible {
-  outline: 2px solid #fcf9f5;
+  outline: 2px solid var(--csat-ref-text-invert, #fcf9f5);
   outline-offset: 2px;
 }
 .nextCand {
@@ -345,7 +345,7 @@
   padding: 0;
   border: 0;
   background: transparent;
-  color: #c9c6c0;
+  color: var(--csat-ref-gray-400, #c9c6c0);
   font: inherit;
   font-size: max(var(--csat-fs-min), calc(12.5px * var(--csat-fs-scale)));
   cursor: pointer;
@@ -365,23 +365,23 @@
   padding-left: 1.2em;
   font-size: max(var(--csat-fs-min), calc(13.5px * var(--csat-fs-scale)));
   line-height: 1.7;
-  color: #f4f2ef;
+  color: var(--csat-ref-gray-200, #f4f2ef);
   word-break: keep-all;
 }
 .distRead {
   margin: 0;
   font-size: max(var(--csat-fs-min), calc(13px * var(--csat-fs-scale)));
   line-height: 1.65;
-  color: #dcd9d3;
+  color: var(--csat-ref-gray-400, #dcd9d3);
   word-break: keep-all;
 }
 .distTime {
   margin: 0;
   font-size: max(var(--csat-fs-min), calc(12px * var(--csat-fs-scale)));
-  color: #c9c6c0;
+  color: var(--csat-ref-gray-400, #c9c6c0);
 }
 .nextCand strong {
-  color: #fff;
+  color: var(--csat-ref-text-white, #fff);
 }
 .journey {
   display: flex;
@@ -391,7 +391,7 @@
   padding: 20px 22px;
   border-radius: 16px;
   background: var(--m-bg);
-  border: 1px solid #0d0d1714;
+  border: 1px solid var(--csat-ref-border-alpha, #0d0d1714);
   box-shadow: var(--m-elev);
 }
 .journeyList {
@@ -440,7 +440,7 @@
 }
 .journeyStep[data-state='now'] .journeyDot {
   border: 3px solid var(--m-ink);
-  background: #fff;
+  background: var(--csat-ref-text-white, #fff);
 }
 .detailLink {
   display: inline-flex;
@@ -450,7 +450,7 @@
   min-height: 44px;
   padding: 0 14px;
   border-radius: 999px;
-  border: 1px solid #0d0d1726;
+  border: 1px solid var(--csat-ref-border-alpha, #0d0d1726);
   color: var(--m-ink);
   font-size: max(var(--csat-fs-min), calc(12.5px * var(--csat-fs-scale)));
   font-weight: 500;
@@ -472,7 +472,7 @@
   height: 30px;
   border-radius: 9px;
   background: var(--m-ink);
-  color: #fcf9f5;
+  color: var(--csat-ref-text-invert, #fcf9f5);
   flex: none;
 }
 .sheetTitle {
@@ -506,7 +506,7 @@
   background: var(--m-canvas);
 }
 .now {
-  background: #fff;
+  background: var(--csat-ref-text-white, #fff);
   border: 1.5px solid var(--m-ink);
 }
 .blockH {
@@ -542,7 +542,7 @@
   gap: 10px;
   padding: 10px 12px;
   border-radius: 10px;
-  border: 1px solid #0d0d1714;
+  border: 1px solid var(--csat-ref-border-alpha, #0d0d1714);
   background: var(--m-bg);
 }
 .taskDone {
@@ -653,7 +653,7 @@
   gap: 0;
   border-radius: 16px;
   background: var(--m-bg);
-  border: 1px solid #0d0d1714;
+  border: 1px solid var(--csat-ref-border-alpha, #0d0d1714);
   box-shadow: var(--m-elev);
 }
 .goalCell {
@@ -666,7 +666,7 @@
   word-break: keep-all;
 }
 .goalCell + .goalCell {
-  border-left: 1px solid #0d0d1714;
+  border-left: 1px solid var(--csat-ref-border-alpha, #0d0d1714);
 }
 .cellLabel {
   display: flex;
@@ -723,7 +723,7 @@
   grid-column: 1 / -1;
   margin: 0;
   padding: 8px 18px;
-  border-top: 1px solid #0d0d1714;
+  border-top: 1px solid var(--csat-ref-border-alpha, #0d0d1714);
   font-size: max(var(--csat-fs-min), calc(11.5px * var(--csat-fs-scale)));
   color: var(--m-ink2);
   word-break: keep-all;
@@ -775,8 +775,8 @@
   min-height: 44px;
   padding: 0 14px;
   border-radius: 999px;
-  border: 1px solid #0d0d1726;
-  background: #fff;
+  border: 1px solid var(--csat-ref-border-alpha, #0d0d1726);
+  background: var(--csat-ref-text-white, #fff);
   color: var(--m-ink);
   font: inherit;
   cursor: pointer;
@@ -784,7 +784,7 @@
 .bandBtn[aria-pressed='true'] {
   background: var(--m-ink);
   border-color: var(--m-ink);
-  color: #fcf9f5;
+  color: var(--csat-ref-text-invert, #fcf9f5);
 }
 .bandBtn:focus-visible,
 .protoItem:focus-visible {
@@ -815,7 +815,7 @@
   gap: 2px;
   padding: 8px 10px;
   border-radius: 8px;
-  border: 1px dashed #0d0d1726;
+  border: 1px dashed var(--csat-ref-border-alpha, #0d0d1726);
   font-size: max(var(--csat-fs-min), calc(11.5px * var(--csat-fs-scale)));
   color: var(--m-ink2);
   word-break: keep-all;

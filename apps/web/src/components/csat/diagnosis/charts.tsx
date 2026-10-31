@@ -3,7 +3,7 @@
 // 진단 보드의 작은 시각 요소 — 도넛 · 세로 막대 · 레이더 · 스파크라인. 모두 SVG, 정지(모션 0).
 // 색은 스킨 토큰(--p 강조 · --t1 잉크 · --bd 선 · --bg3 빈 칸). 숫자는 글자로도 함께 적는다(색만으로 전하지 않음).
 
-const PALETTE = ['var(--p)', 'var(--t1)', '#22a06b', '#e5487d', '#3b82f6', '#f59e0b', '#8a8278', '#14b8a6', '#a855f7']
+const PALETTE = ['var(--p)', 'var(--t1)', 'var(--csat-ref-green-600, #22a06b)', 'var(--csat-ref-pink-600, #e5487d)', 'var(--csat-ref-sky-600, #3b82f6)', 'var(--csat-ref-yellow-600, #f59e0b)', '#8a8278', 'var(--csat-ref-teal-600, #14b8a6)', 'var(--csat-ref-purple-600, #a855f7)']
 
 export function seriesColor(i: number) {
   return PALETTE[i % PALETTE.length]

@@ -39,12 +39,12 @@ test('known GET writers and authenticated article prefetches are blocked before 
   let handler
   const blocked = []
   await blockLearningWrites({ route: async (_, callback) => { handler = callback }, cookies: async () => [{ name: 'sb-fixture-auth-token.0' }] }, blocked)
-  for (const pathname of ['/text/existing', '/text/existing/echo', '/teacher', '/library/scripts/article-id?_rsc=prefetch', '/join/code']) {
+  for (const pathname of ['/text/existing', '/text/existing/echo', '/teacher', '/library/scripts/article-id?_rsc=prefetch', '/join/code', '/csat/learn/delivered?d=fixture', '/csat/factory/delivery?_rsc=prefetch']) {
     let aborted = false
     await handler({ request: () => ({ method: () => 'GET', url: () => `http://localhost:3000${pathname}` }), continue: () => assert.fail('Server GET writer was forwarded'), abort: () => { aborted = true } })
     assert.equal(aborted, true)
   }
-  assert.equal(blocked.length, 5)
+  assert.equal(blocked.length, 7)
 })
 
 test('anonymous public article preview remains readable while private text creation screen is just a read', async () => {

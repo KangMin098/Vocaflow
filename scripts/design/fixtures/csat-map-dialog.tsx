@@ -1,5 +1,5 @@
 // scripts/design/fixtures/csat-map-dialog.tsx — real UI, synthetic view, no DB.
-import React, { useState } from 'react'
+import React, { useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { build } from '../../../apps/web/src/components/csat/diagnosis/map/__tests__/r5-inspector-fixture'
 import { MapScreen } from '../../../apps/web/src/components/csat/diagnosis/map/MapScreen'
@@ -14,6 +14,7 @@ import { GoalPopover, useGoal } from '../../../apps/web/src/components/csat/diag
 import { StepSheet } from '../../../apps/web/src/components/csat/diagnosis/map/StepSheet'
 import { learnerPath } from '../../../apps/web/src/lib/csat/map/learner-path'
 import { HomeLanding } from '../../../apps/web/src/components/csat/home/HomeLanding'
+import { OriginalPaperReader } from '../../../apps/web/src/components/csat/theater/OriginalPaperReader'
 
 const railPage = new URLSearchParams(location.search).get('rail') as RailPlace | null
 const mapRestore = new URLSearchParams(location.search)
@@ -26,16 +27,18 @@ fixture.data.tasks = []
 fixture.data.nodes = []
 function Popups() {
   const [popup, setPopup] = useState<string | null>(null)
+  const underlineRef = useRef<HTMLSpanElement>(null)
   const g = useGoal(fixture.data)
   const close = () => setPopup(null)
   const exam = { id: 'synthetic-exam', label: '합성 검증 회차', organizer: 'edu_office' as const, kind: 'mock', grade: 1, year: 2026, month: 3 }
   const record = { sessionId: 'synthetic-session', examId: exam.id, label: exam.label, takenAt: '2026-10-22', raw: 0, grade: 9, mode: 'live' as const, wrong: 45, listening: 0, reading: 0, answers: Array.from({ length: 45 }, (_, i) => ({ no: i + 1, chosen: null, correct: false })), quality: 'complete' as const, qualityReasons: [] }
   return <div className={m.root}>
-    <nav aria-label="합성 UI 검증">{['finder', 'record', 'record-detail', 'step'].map(kind => <button key={kind} type="button" data-testid={`fixture-${kind}`} onClick={() => setPopup(kind)}>{kind}</button>)}<GoalPopover data={fixture.data} g={g} trigger={({ toggle, open, id }) => <button type="button" data-testid="fixture-goal" aria-controls={id} aria-expanded={open} onClick={toggle}>goal</button>} /></nav>
+    <nav aria-label="합성 UI 검증">{['finder', 'record', 'record-detail', 'step', 'paper'].map(kind => <button key={kind} type="button" data-testid={`fixture-${kind}`} onClick={() => setPopup(kind)}>{kind}</button>)}<GoalPopover data={fixture.data} g={g} trigger={({ toggle, open, id }) => <button type="button" data-testid="fixture-goal" aria-controls={id} aria-expanded={open} onClick={toggle}>goal</button>} /></nav>
     {popup === 'finder' && <ItemFinderDialog origin="home" initial={EMPTY_SELECTION} hrefFor={() => '/csat'} onClose={close} />}
     {popup === 'record' && <RecordModal exams={[exam]} today="2026-10-22" closeHref="/csat" diagnosisBase="/csat/diagnosis" />}
     {popup === 'record-detail' && <RecordDetailModal record={record as never} wrongs={[]} typeNames={{}} closeHref="/csat" diagnosisHref="/csat/diagnosis" deleteEndpoint="/fixture-no-delete" />}
     {popup === 'step' && <StepSheet data={fixture.data} step={learnerPath(fixture.data.model, fixture.data.settings).read[0]} tasks={{ done: new Set(), toggle() {}, err: null } as never} onClose={close} />}
+    {popup === 'paper' && <OriginalPaperReader no={34} crop={{url:'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="600" height="400"%3E%3Crect width="600" height="400" fill="white"/%3E%3Ctext x="40" y="60"%3ESynthetic paper - no real exam%3C/text%3E%3C/svg%3E'} as never} view={{rects:[]} as never} underlineRef={underlineRef}/>}
   </div>
 }
 createRoot(document.getElementById('root')!).render(<div data-design-scope="csat" className={location.search.includes('home') && !railPage ? undefined : s.root}>

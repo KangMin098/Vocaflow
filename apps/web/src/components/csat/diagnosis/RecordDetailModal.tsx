@@ -167,7 +167,7 @@ export function RecordDetailModal({
                     <div className={s.sectionDesc}>
                       {confirm ? '한 번 더 누르면 지워져요. 되돌릴 수 없어요.' : '이 시험의 답안을 지우고 진단을 다시 계산해요.'}
                     </div>
-                    {error && <div role="alert" className={s.sectionDesc} style={{ color: '#dc2626' }}>{error}</div>}
+                    {error && <div role="alert" className={s.sectionDesc} style={{ color: 'var(--csat-ref-red-800, #dc2626)' }}>{error}</div>}
                   </div>
                   <button type="button" className={s.danger} disabled={busy} onClick={remove}>
                     {busy ? '지우는 중…' : confirm ? '정말 삭제' : '기록 삭제'}

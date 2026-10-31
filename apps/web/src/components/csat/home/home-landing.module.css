@@ -3,14 +3,14 @@
  */
 /* 3B 참조 대응(docs/design/refs/3b/home-browse/spec.json) — 값은 여기 변수로만. home-browse-geometry.test.ts 가 명세와 대조 */
 .canvas {
-  --hl-card-bg: #fbf9f7;
-  --hl-card-border: #e2e1e0;
+  --hl-card-bg: var(--csat-ref-surface-secondary, #fbf9f7);
+  --hl-card-border: var(--csat-ref-border-alpha, #e2e1e0);
   --hl-card-radius: 12px;
   --hl-card-pad-y: 26px;
   --hl-card-inset-x: 24px;
-  --hl-pill-soft-bg: #f4f1ed;
-  --hl-primary-bg: #0d0d17;
-  --hl-primary-fg: #fcf9f5;
+  --hl-pill-soft-bg: var(--csat-ref-gray-200, #f4f1ed);
+  --hl-primary-bg: var(--csat-ref-text-primary, #0d0d17);
+  --hl-primary-fg: var(--csat-ref-text-invert, #fcf9f5);
   --hl-radius-pill: 9999px;
   --hl-min-target: 44px;
   display: grid; gap: 16px; padding-bottom: 32px;
@@ -66,5 +66,5 @@
   .map :global([data-testid='unified-map'][data-workspace-first='true']) { gap: 0; padding: 0; border: 1px solid var(--csat-line); border-radius: 16px; background: var(--csat-panel); overflow: hidden; }
   .startFlow { display: flex; align-items: center; gap: 10px; margin-top: 8px; }
   .startFlow > [role='listitem'] { display: inline-flex; align-items: center; gap: 6px; padding: 4px 8px; border: 0; background: transparent; color: var(--csat-ink); font-size: 11px; }
-  .primary { background: var(--csat-control) !important; color: #fff !important; }
+  .primary { background: var(--csat-control) !important; color: var(--csat-ref-text-white, #fff) !important; }
 }

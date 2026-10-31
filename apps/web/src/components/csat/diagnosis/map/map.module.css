@@ -1,8 +1,8 @@
 /* apps/web/src/components/csat/diagnosis/map/map.module.css
  *
- * 학습 지도 — 레퍼런스(neon-currant · Tines 3B 앱) 실측 토큰을 이 범위(.root)에서만 쓴다(2026-10-02 번들 CSS 실측).
+ * 학습 지도 — stone-spinach 3B 공개 CSS의 P3 토큰을 공통 PC 스킨에서 상속한다(2026-10-31).
  * 글자 먹색 #0d0d17 · 보조 #5e5f6b · 면 #fff / #fbf9f7 · 선 #0d0d171a · 회색 사다리 #eeebe7 #d0cdc9 #918f8b ·
- * 상태 = green/yellow/red-600 · 트랙 = sky/purple/pink-600. 기존 /csat 화면 값은 건드리지 않는다.
+ * 상태 = green/yellow/red-600 · 트랙 = sky/purple/pink-600. 작은 화면은 기존 값으로 폴백한다.
  * 색은 상태의 보조일 뿐 — 모든 상태는 글자로도 보인다. 한글은 keep-all(I7). 터치 타깃 44px.
  */
 
@@ -30,28 +30,28 @@
   --p-gap: 18px;
   --p-card-px: 31px;
   --p-card-py: 26px;
-  --m-bg: var(--csat-panel, #fff);
-  --m-canvas: var(--csat-canvas, #fbf9f7);
-  --m-ink: var(--csat-ink, #0d0d17);
-  --m-ink2: var(--csat-ink2, #5e5f6b);
-  --m-line: var(--csat-line, #0d0d171a);
-  --m-hover: var(--csat-hover, #f8f7f5);
-  --m-g200: var(--csat-soft, #eeebe7);
-  --m-g400: var(--csat-edge, #d0cdc9);
-  --m-g600: var(--csat-muted, #918f8b);
-  --m-met: #00a370;
-  --m-met-ink: #006d4b;
-  --m-met-bg: #e4eee7;
-  --m-near: #d68b00;
-  --m-near-ink: #9a5a00;
-  --m-near-bg: #ffebd0;
-  --m-short: #f04e49;
-  --m-short-ink: #b02727;
-  --m-short-bg: #ffe5e0;
-  --m-t1: #009bca;
-  --m-t2: #9274f4;
-  --m-t3: #ed52a6;
-  --m-elev: 0 6px 12px 0 #0d0d170a, 0 1px 3px 0 #0d0d170d, 0 1px 0 0 #0d0d1705;
+  --m-bg: var(--csat-panel, var(--csat-ref-text-white, #fff));
+  --m-canvas: var(--csat-canvas, var(--csat-ref-surface-secondary, #fbf9f7));
+  --m-ink: var(--csat-ink, var(--csat-ref-text-primary, #0d0d17));
+  --m-ink2: var(--csat-ink2, var(--csat-ref-text-secondary, #5e5f6b));
+  --m-line: var(--csat-line, var(--csat-ref-border-alpha, #0d0d171a));
+  --m-hover: var(--csat-hover, var(--csat-ref-surface-hover, #f8f7f5));
+  --m-g200: var(--csat-soft, var(--csat-ref-gray-200, #eeebe7));
+  --m-g400: var(--csat-edge, var(--csat-ref-gray-400, #d0cdc9));
+  --m-g600: var(--csat-muted, var(--csat-ref-gray-600, #918f8b));
+  --m-met: var(--csat-ref-green-600, #00a370);
+  --m-met-ink: var(--csat-ref-green-800, #006d4b);
+  --m-met-bg: var(--csat-ref-green-200, #e4eee7);
+  --m-near: var(--csat-ref-yellow-600, #d68b00);
+  --m-near-ink: var(--csat-ref-yellow-800, #9a5a00);
+  --m-near-bg: var(--csat-ref-yellow-200, #ffebd0);
+  --m-short: var(--csat-ref-red-600, #f04e49);
+  --m-short-ink: var(--csat-ref-red-800, #b02727);
+  --m-short-bg: var(--csat-ref-red-200, #ffe5e0);
+  --m-t1: var(--csat-ref-sky-600, #009bca);
+  --m-t2: var(--csat-ref-purple-600, #9274f4);
+  --m-t3: var(--csat-ref-pink-600, #ed52a6);
+  --m-elev: var(--csat-ref-elevation-low, 0 6px 12px 0 #0d0d170a, 0 1px 3px 0 #0d0d170d, 0 1px 0 0 #0d0d1705);
   color: var(--m-ink);
   background: var(--m-canvas);
   word-break: keep-all;
@@ -99,7 +99,7 @@
 /* 경로 안의 미확정 연결선(basis ≠ direct) — 경로임은 보이되 확정 경로처럼 진하게 칠하지 않는다(점선 유지 · rev4.0 GAP-07) */
 .hasSel .edgeOnUnconfirmed {
   opacity: 1;
-  stroke: #9a968f;
+  stroke: var(--csat-ref-text-secondary, #9a968f);
   stroke-width: 1.3;
 }
 .edge {
@@ -124,16 +124,16 @@
   color: var(--m-ink);
 }
 .tileT1 {
-  background: #e3edf1;
-  color: #00688d;
+  background: var(--csat-ref-sky-200, #e3edf1);
+  color: var(--csat-ref-sky-800, #00688d);
 }
 .tileT2 {
-  background: #ece8fd;
-  color: #6741bf;
+  background: var(--csat-ref-purple-200, #ece8fd);
+  color: var(--csat-ref-purple-800, #6741bf);
 }
 .tileT3 {
-  background: #ffe4ee;
-  color: #ad2a71;
+  background: var(--csat-ref-pink-200, #ffe4ee);
+  color: var(--csat-ref-pink-800, #ad2a71);
 }
 
 /* 막대 = 채움(성취) + 눈금(목표) */
@@ -232,9 +232,9 @@
   min-height: 40px;
   padding: 4px 8px 4px 10px;
   background: var(--m-bg);
-  border: 1px solid #0d0d1714;
+  border: 1px solid var(--csat-ref-border-alpha, #0d0d1714);
   border-radius: 999px;
-  box-shadow: 0 6px 16px #0d0d1714;
+  box-shadow: 0 6px 16px var(--csat-ref-border-alpha, #0d0d1714);
   font-size: max(var(--csat-fs-min), calc(11.5px * var(--csat-fs-scale)));
   color: var(--m-ink2);
 }
@@ -262,7 +262,7 @@
   padding: 0 11px;
   border: 0;
   border-radius: 999px;
-  background: #f4f2ef;
+  background: var(--csat-ref-gray-200, #f4f2ef);
   font: inherit;
   font-size: max(var(--csat-fs-min), calc(11.5px * var(--csat-fs-scale)));
   color: var(--m-ink);
@@ -290,7 +290,7 @@
 }
 .pillToggleOn {
   background: var(--m-ink);
-  color: #fcf9f5;
+  color: var(--csat-ref-text-invert, #fcf9f5);
 }
 .legendItem {
   display: inline-flex;
@@ -340,7 +340,7 @@
   min-width: 34px;
   margin: 7px 2px;
   padding: 0 12px;
-  border: 1px solid #0d0d1714;
+  border: 1px solid var(--csat-ref-border-alpha, #0d0d1714);
   border-radius: 999px;
   background: var(--m-bg);
   font: inherit;
@@ -364,7 +364,7 @@
 .chipOn {
   background: var(--m-ink);
   border-color: var(--m-ink);
-  color: #fcf9f5;
+  color: var(--csat-ref-text-invert, #fcf9f5);
 }
 .goalForm {
   display: flex;
@@ -388,7 +388,7 @@
   /* 44px 터치 타깃(AGENTS 접근성) — 입력 칸은 ::after 눌림 확장이 없어 보이는 높이를 맞춘다(2026-10-08) */
   height: 44px;
   padding: 0 10px;
-  border: 1px solid #0d0d1714;
+  border: 1px solid var(--csat-ref-border-alpha, #0d0d1714);
   border-radius: 8px;
   background: var(--m-bg);
   font: inherit;
@@ -404,7 +404,7 @@
   border: 0;
   border-radius: 999px;
   background: var(--m-ink);
-  color: #fcf9f5;
+  color: var(--csat-ref-text-invert, #fcf9f5);
   font: inherit;
   font-size: max(var(--csat-fs-min), calc(12px * var(--csat-fs-scale)));
   font-weight: 500;
@@ -423,7 +423,7 @@
   overflow: auto;
   overscroll-behavior: contain;
   background: var(--m-canvas);
-  border: 1px solid #e2e1e0;
+  border: 1px solid var(--csat-ref-border-alpha, #e2e1e0);
   border-radius: 10px;
 }
 .stage {
@@ -491,7 +491,7 @@
   overflow: hidden;
   text-align: left;
   background: var(--m-bg);
-  border: 1px solid #e8e6e3;
+  border: 1px solid var(--csat-ref-gray-200, #e8e6e3);
   border-radius: 8px;
   cursor: pointer;
   font: inherit;
@@ -576,7 +576,7 @@
   padding: 12px 12px 14px;
   text-align: left;
   background: var(--m-bg);
-  border: 1px solid #e8e6e3;
+  border: 1px solid var(--csat-ref-gray-200, #e8e6e3);
   border-radius: 8px;
   cursor: pointer;
   font: inherit;
@@ -629,7 +629,7 @@
   padding: 14px 16px 12px;
   border-radius: 14px;
   background: var(--m-bg);
-  border: 1px solid #0d0d1714;
+  border: 1px solid var(--csat-ref-border-alpha, #0d0d1714);
   box-shadow: 0 18px 40px -12px #0d0d1740, var(--m-elev);
   display: flex;
   flex-direction: column;
@@ -675,7 +675,7 @@
 }
 .popScore {
   padding-top: 8px;
-  border-top: 1px solid #0d0d170f;
+  border-top: 1px solid var(--csat-ref-border-alpha, #0d0d170f);
 }
 /* ── 노드 마우스 상호작용(2026-10-07 · 참조 3B): 연결선 드러내기 · 오른쪽 ⋯ → 상세 ── */
 .nodeWrap {
@@ -720,7 +720,7 @@
 }
 .edgeHover {
   opacity: 1;
-  stroke: #9a968f;
+  stroke: var(--csat-ref-text-secondary, #9a968f);
   stroke-width: 1.4;
 }
 .hasHover .edge:not(.edgeHover) {
@@ -789,6 +789,7 @@
 
 @media (min-width: 900px) {
   .root { --m-elev: none; }
+  .pop { box-shadow: var(--csat-ref-elevation-low); }
   .edge { stroke: var(--csat-edge); }
   .hasSel .edgeOn { stroke: var(--csat-accent); }
 }

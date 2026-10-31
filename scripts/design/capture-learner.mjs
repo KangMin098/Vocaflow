@@ -83,6 +83,12 @@ async function checkPopups(page, route, key) {
   if (route === '/library/books') actions.push(['book-detail', page.locator('.book-feature-card').first()])
   if (route === '/library/vocab') actions.push(['deck-detail', page.locator('[data-vocab-preview]').first()])
   if (route === '/arcade') actions.push(['game-brief', page.locator('button.arc-brief').first()])
+  if (route.startsWith('/csat')) {
+    const finder = page.getByTestId('home-finder-open')
+    if (await finder.count()) actions.push(['csat-finder', finder])
+    const paper = page.getByTestId('paper-reader-open')
+    if (await paper.count()) actions.push(['csat-paper', paper])
+  }
   if (route === '/diagnostic') {
     for (const [index, trigger] of (await page.getByRole('button', { name: /안내$/ }).all()).entries()) actions.push(['diagnostic-info-' + index, trigger])
     const guide = page.getByRole('button', { name: '레벨 안내 보기', exact: true })

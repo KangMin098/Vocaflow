@@ -7,30 +7,30 @@
 /* 참조(3B) 색·서체 — 극장 안에서만 토큰을 덮는다. 앱의 크림·세리프·보라 대신
    흰 면 + 쿨 그레이 + Inter + 검정 글자, 코드 칩은 주황, 카드는 블루그레이·민트·라벤더. */
 .workspace {
-  --bg: var(--csat-panel, #ffffff);
-  --bg2: var(--csat-canvas, #f7f6f3);
+  --bg: var(--csat-panel, var(--csat-ref-text-white, #ffffff));
+  --bg2: var(--csat-canvas, var(--csat-ref-surface-hover, #f7f6f3));
   --bg3: var(--csat-soft, #efeee9);
   --bd: var(--csat-line, #e6e4df);
-  --t1: var(--csat-ink, #18181b);
+  --t1: var(--csat-ink, var(--csat-ref-text-primary, #18181b));
   --t2: var(--csat-ink2, #52525b);
   /* 참조값 #8e8e96 은 #f7f6f3 위 3.0:1 — 11px 시간 · 알약 · 범례가 WCAG AA 미달(axe 2026-10-10). 접근성이 참조보다 앞선다 */
   --t3: var(--csat-muted, #6c6c72);
-  --p: var(--csat-accent, #7c5cfa);
-  --p-light: #f1edfe;
+  --p: var(--csat-accent, var(--csat-ref-purple-800, #7c5cfa));
+  --p-light: var(--csat-ref-purple-200, #f1edfe);
   /* --p(#7c5cfa) 글자는 --p-light 위 3.83:1 · 흰 바탕 4.4:1 — AA 미달(axe 2026-10-26 · T-0181). 작은 강조 글자는 한 단계 진하게(5.8 · 6.7:1) */
-  --p-ink: var(--csat-accent-ink, #5b3fd6);
-  --on-p: #ffffff;
-  --ju: #16a34a;
-  --ju-light: #e8f5ec;
-  --ju-ink: #166534; /* #15803d 는 --ju-light 위 4.46:1 — AA 미달(axe · 작업공간 W4). 한 단계 진하게 */
-  --success: #16a34a;
-  --code: #c2410c;
-  --tint-lavender: #efeafd;
-  --tint-green: #e7f1ea;
-  --tint-peach: #e9eef3;
-  --tint-yellow: #e9eef3;
-  --tint-pink: #e9eef3;
-  --tint-teal: #e9eef3;
+  --p-ink: var(--csat-accent-ink, var(--csat-ref-purple-800, #5b3fd6));
+  --on-p: var(--csat-ref-text-white, #ffffff);
+  --ju: var(--csat-ref-green-800, #16a34a);
+  --ju-light: var(--csat-ref-green-200, #e8f5ec);
+  --ju-ink: var(--csat-ref-green-800, #166534); /* Reference dark green keeps AA contrast on its light tint. */
+  --success: var(--csat-ref-green-800, #16a34a);
+  --code: var(--csat-ref-orange-800, #c2410c);
+  --tint-lavender: var(--csat-ref-purple-200, #efeafd);
+  --tint-green: var(--csat-ref-green-200, #e7f1ea);
+  --tint-peach: var(--csat-ref-sky-200, #e9eef3);
+  --tint-yellow: var(--csat-ref-sky-200, #e9eef3);
+  --tint-pink: var(--csat-ref-sky-200, #e9eef3);
+  --tint-teal: var(--csat-ref-sky-200, #e9eef3);
   --font-sans: var(--font-admin-sans), 'Pretendard', system-ui, sans-serif;
   --font-display: var(--font-sans);
   --font-serif: var(--font-sans);
@@ -90,7 +90,7 @@
 .rate:hover { border-color: var(--t2); color: var(--t1); }
 .play {
   display: inline-flex; align-items: center; gap: 7px; min-height: 36px; padding: 0 16px;
-  border-radius: 8px; background: var(--t1); color: #fff; font-size: 12.5px; font-weight: 500;
+  border-radius: 8px; background: var(--t1); color: var(--csat-ref-text-white, #fff); font-size: 12.5px; font-weight: 500;
   transition: opacity var(--dur-normal) var(--ease);
 }
 .play:hover { opacity: .88; }
@@ -145,29 +145,29 @@
 }
 .paperNotes { font-size: 11.5px; line-height: 1.7; color: var(--t2); white-space: pre-wrap; text-align: right; }
 .paperSentence { display: block; min-height: 44px; width: 100%; margin: 0; padding: 4px 2px; text-align: left; font: inherit; color: inherit; white-space: pre-wrap; border-radius: 5px; }
-.paperSentence:hover, .paperSentence[aria-pressed='true'] { background: #eeebfd; }
+.paperSentence:hover, .paperSentence[aria-pressed='true'] { background: var(--csat-ref-purple-200, #eeebfd); }
 .paperSentencePicker { margin-top: 12px; font-size: 13px; }
 .paperSentencePicker summary { display: flex; align-items: center; min-height: 44px; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
 .paperSentencePicker > div { display: flex; flex-wrap: wrap; gap: 4px; }
 .paperSentencePicker button { min-width: 44px; min-height: 44px; padding: 4px; border: 1px solid var(--bd); border-radius: 6px; }
-.paperSentencePicker button[aria-pressed='true'] { background: #eeebfd; font-weight: 600; }
+.paperSentencePicker button[aria-pressed='true'] { background: var(--csat-ref-purple-200, #eeebfd); font-weight: 600; }
 .paperSentencePicker p { margin-top: 10px; font-family: 'Lora', Georgia, serif; line-height: 1.75; }
 .paperChoices { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; }
 .paperChoices li { display: flex; gap: 8px; padding: 6px 8px; border-radius: 8px; font-size: 13px; line-height: 1.6; }
 .paperChoices li:hover { background: var(--bg3); }
 .paperChoices li > span:first-child { flex-shrink: 0; color: var(--t3); }
-.paperCrop { width: 100%; height: auto; border: 1px solid var(--bd); border-radius: 10px; background: #fff; }
+.paperCrop { width: 100%; height: auto; border: 1px solid var(--bd); border-radius: 10px; background: var(--csat-ref-text-white, #fff); }
 /* F08 — 원본 크롭 위 밑줄 강조(크롭 비율 좌표 · 확대/축소 무관). 색 + 아래 굵은 선(형태)으로 */
 .paperCropWrap { position: relative; }
 .paperCropWrap .paperCrop { display: block; }
 .paperExpand, .paperReaderTools button { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-width: 44px; min-height: 44px; padding: 0 10px; border: 1px solid var(--bd); border-radius: 8px; background: var(--bg); color: var(--t1); font-size: 13px; }
 .paperExpand { margin-bottom: 8px; }
-.paperCropOpen { display: block; width: 100%; min-height: 44px; padding: 0; border: 0; border-radius: 10px; background: #fff; text-align: left; cursor: zoom-in; }
+.paperCropOpen { display: block; width: 100%; min-height: 44px; padding: 0; border: 0; border-radius: 10px; background: var(--csat-ref-text-white, #fff); text-align: left; cursor: zoom-in; }
 .paperReaderDialog { width: min(1100px, calc(100vw - 48px)); max-width: min(1100px, calc(100vw - 48px)) !important; }
 .paperReaderTools { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
 .paperReaderTools output { min-width: 48px; text-align: center; font-variant-numeric: tabular-nums; }
 .paperReaderTools button:disabled { opacity: .45; cursor: default; }
-.paperReaderScroll { max-height: 70dvh; overflow: auto; padding: 4px; background: #fff; }
+.paperReaderScroll { max-height: 70dvh; overflow: auto; padding: 4px; background: var(--csat-ref-text-white, #fff); }
 .paperReaderScroll .paperCropWrap { margin-inline: auto; }
 .paperReaderScroll .paperCrop { max-width: none; }
 .paperExpand:focus-visible, .paperCropOpen:focus-visible, .paperReaderTools button:focus-visible, .paperReaderScroll:focus-visible { outline: 2px solid var(--p); outline-offset: 2px; }
@@ -186,7 +186,7 @@
 .composerHead { display: flex; align-items: center; gap: 8px; padding: 10px 12px 6px; font-size: 12.5px; color: var(--t2); }
 .avatar {
   display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%;
-  background: var(--t1); color: #fff; font-size: 10px; font-weight: 600;
+  background: var(--t1); color: var(--csat-ref-text-white, #fff); font-size: 10px; font-weight: 600;
 }
 .composerActions { display: flex; flex-wrap: wrap; gap: 5px; padding: 0 12px 10px; }
 .composerActions :is(button, a) {
@@ -342,15 +342,15 @@
 .cards { display: flex; gap: 10px; padding: 4px 12px 12px; overflow-x: auto; scroll-snap-type: x proximity; }
 .card {
   position: relative; flex: 0 0 11.5rem; scroll-snap-align: start; text-align: left; min-height: 52px; padding: 9px 12px 9px 18px;
-  border: 1px solid transparent; border-radius: 8px; --stripe: #3b82c4;
+  border: 1px solid transparent; border-radius: 8px; --stripe: var(--csat-ref-sky-800, #3b82c4);
   background: var(--tint-lavender); color: var(--t1);
   transition: box-shadow var(--dur-normal) var(--ease), opacity var(--dur-normal) var(--ease);
 }
 .card[data-tint='green'] { background: var(--tint-green); --stripe: var(--success, #2E7D5A); }
-.card[data-tint='peach'] { background: var(--tint-peach); --stripe: #3b82c4; }
-.card[data-tint='yellow'] { background: var(--tint-yellow); --stripe: #3b82c4; }
-.card[data-tint='pink'] { background: var(--tint-pink); --stripe: #3b82c4; }
-.card[data-tint='teal'] { background: var(--tint-teal); --stripe: #3b82c4; }
+.card[data-tint='peach'] { background: var(--tint-peach); --stripe: var(--csat-ref-sky-800, #3b82c4); }
+.card[data-tint='yellow'] { background: var(--tint-yellow); --stripe: var(--csat-ref-sky-800, #3b82c4); }
+.card[data-tint='pink'] { background: var(--tint-pink); --stripe: var(--csat-ref-sky-800, #3b82c4); }
+.card[data-tint='teal'] { background: var(--tint-teal); --stripe: var(--csat-ref-sky-800, #3b82c4); }
 .card::after {
   content: ''; position: absolute; left: 8px; top: 10px; bottom: 10px; width: 3px; border-radius: 2px;
   background: var(--stripe); pointer-events: none;
@@ -417,9 +417,9 @@
   background: var(--bg); font-size: 13px; color: var(--t2);
 }
 .gateRow button:hover { border-color: var(--t3); color: var(--t1); }
-.gateRow button[aria-pressed='true'] { border-color: var(--t1); background: var(--t1); color: #fff; }
+.gateRow button[aria-pressed='true'] { border-color: var(--t1); background: var(--t1); color: var(--csat-ref-text-white, #fff); }
 .gateActions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding-top: 4px; }
-.gatePrimary { min-height: 44px; padding: 0 16px; border-radius: 8px; background: var(--t1); color: #fff; font-size: 13px; font-weight: 500; }
+.gatePrimary { min-height: 44px; padding: 0 16px; border-radius: 8px; background: var(--t1); color: var(--csat-ref-text-white, #fff); font-size: 13px; font-weight: 500; }
 .gatePrimary:disabled { opacity: .35; cursor: not-allowed; }
 .gateQuiet { min-height: 44px; padding: 0 12px; border-radius: 8px; font-size: 12.5px; color: var(--t2); text-decoration: underline; text-underline-offset: 3px; }
 .play:disabled { opacity: .45; cursor: not-allowed; }
@@ -451,8 +451,8 @@
 .doneNote { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; font-size: 12.5px; color: var(--t2); }
 /* T-0217 — 예약 뒤 초점을 받는 표시: 프로그램 초점이라 :focus 로도 보인다(마우스로 눌러도 위치가 보이게) */
 .doneNote:focus, .doneNote:focus-visible { outline: 2px solid var(--p); outline-offset: 2px; border-radius: 8px; }
-.composerActions .finishBtn { border-color: var(--t1); background: var(--t1); color: #fff; }
-.composerActions .finishBtn:hover { color: #fff; opacity: .9; }
+.composerActions .finishBtn { border-color: var(--t1); background: var(--t1); color: var(--csat-ref-text-white, #fff); }
+.composerActions .finishBtn:hover { color: var(--csat-ref-text-white, #fff); opacity: .9; }
 .resume { width: 100%; font-size: 12px; color: var(--t2); }
 .resumeNote { padding: 0 12px 8px; font-size: 12px; color: var(--t2); }
 
@@ -657,17 +657,17 @@
 /* v3.1 보강 — 원문 이해 판의 누름 대상은 44px(학습 화면 접근성 규칙) · 구절 대응 행 · 문제지 표시 · 이어 온 맥락 */
 /* 3B 참조 대응(docs/design/refs/3b/meaning-panel/spec.json) — 값은 여기 변수로만 쓴다. meaning-panel-geometry.test.ts 가 명세와 대조한다 */
 .msPanel {
-  --msp-card-bg: #fbf9f7;
-  --msp-card-border: #e2e1e0;
+  --msp-card-bg: var(--csat-ref-surface-secondary, #fbf9f7);
+  --msp-card-border: var(--csat-ref-border-alpha, #e2e1e0);
   --msp-card-radius: 12px;
   --msp-card-gap: 16px;
   --msp-card-inset-x: 24px;
   --msp-card-pad-y: 26px;
-  --msp-field-bg: #ffffff;
+  --msp-field-bg: var(--csat-ref-text-white, #ffffff);
   --msp-field-h: 34px;
-  --msp-pill-active-bg: #f8f7f5;
+  --msp-pill-active-bg: var(--csat-ref-surface-hover, #f8f7f5);
   --msp-pill-active-h: 30px;
-  --msp-pill-soft-bg: #f4f1ed;
+  --msp-pill-soft-bg: var(--csat-ref-gray-200, #f4f1ed);
   --msp-pill-soft-h: 24px;
   --msp-min-target: 44px;
   display: grid; gap: var(--msp-card-gap); margin: 0 0 12px; padding: 0; border: 0;
@@ -790,10 +790,10 @@
   height: var(--csat-workspace-dock-item); padding: 0 0 0 3px; border: 1px solid transparent; border-radius: 10px;
   background: var(--dock-tint); box-shadow: inset 3px 0 0 var(--dock-ink);
 }
-.dockGroup[data-tint='blue'] { --dock-tint: #e9eef3; --dock-ink: #4f6b84; }
-.dockGroup[data-tint='lavender'] { --dock-tint: #efeafd; --dock-ink: #6d4fd8; }
-.dockGroup[data-tint='mint'] { --dock-tint: #e7f1ea; --dock-ink: #2f7a4b; }
-.dockGroup[data-tint='peach'] { --dock-tint: #f3ece4; --dock-ink: #8a5a2b; }
+.dockGroup[data-tint='blue'] { --dock-tint: var(--csat-ref-sky-200, #e9eef3); --dock-ink: var(--csat-ref-sky-800, #4f6b84); }
+.dockGroup[data-tint='lavender'] { --dock-tint: var(--csat-ref-purple-200, #efeafd); --dock-ink: var(--csat-ref-purple-800, #6d4fd8); }
+.dockGroup[data-tint='mint'] { --dock-tint: var(--csat-ref-green-200, #e7f1ea); --dock-ink: var(--csat-ref-green-800, #2f7a4b); }
+.dockGroup[data-tint='peach'] { --dock-tint: var(--csat-ref-orange-200, #f3ece4); --dock-ink: var(--csat-ref-orange-800, #8a5a2b); }
 .dockGroup[data-active='true'] { border-color: var(--dock-ink); background: var(--bg); }
 .dockTitle {
   flex: 1; min-width: var(--csat-workspace-target); min-height: var(--csat-workspace-target); padding: 0 0 0 7px; text-align: left; /* 오른쪽 여백 · 그룹 간격 각 2px → 제목 4px: 메인 최소 폭 712 에서 「비교와 원리」 가 1px 잘리던 결함(T-0152 r3) */
@@ -815,7 +815,7 @@
 /* 아이콘 이름 — 호버 · 키보드 포커스에서 보인다(title 만으로 이름을 주지 않는다) */
 .dockTip {
   position: absolute; bottom: calc(100% + 4px); left: 50%; transform: translateX(-50%); z-index: 6;
-  padding: 3px 7px; border-radius: 6px; background: var(--t1); color: #fff; font-size: 11px; white-space: nowrap;
+  padding: 3px 7px; border-radius: 6px; background: var(--t1); color: var(--csat-ref-text-white, #fff); font-size: 11px; white-space: nowrap;
   opacity: 0; pointer-events: none; transition: opacity var(--dur-fast, 120ms) var(--ease);
 }
 .dockIcon:hover .dockTip, .dockIcon:focus-visible .dockTip { opacity: 1; }
@@ -889,10 +889,10 @@
   .msPhrase { border-color: var(--csat-line); }
   .msPhrase:hover, .msPhrase[aria-pressed='true'], .msPanel .cmpFilters button[aria-pressed='true'] { background: var(--csat-hover); }
   .msPanel .back { background: var(--csat-soft); }
-  .dockGroup[data-tint='blue'] { --dock-tint: var(--csat-blue); --dock-ink: #45687b; }
+  .dockGroup[data-tint='blue'] { --dock-tint: var(--csat-blue); --dock-ink: var(--csat-ref-sky-800, #45687b); }
   .dockGroup[data-tint='lavender'] { --dock-tint: var(--csat-soft); --dock-ink: var(--csat-ink); }
-  .dockGroup[data-tint='mint'] { --dock-tint: var(--csat-green); --dock-ink: #286447; }
-  .dockGroup[data-tint='peach'] { --dock-tint: var(--csat-peach); --dock-ink: #8b4827; }
+  .dockGroup[data-tint='mint'] { --dock-tint: var(--csat-green); --dock-ink: var(--csat-ref-green-800, #286447); }
+  .dockGroup[data-tint='peach'] { --dock-tint: var(--csat-peach); --dock-ink: var(--csat-ref-orange-800, #8b4827); }
   .play { background: var(--csat-control); }
 }
 

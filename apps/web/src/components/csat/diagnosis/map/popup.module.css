@@ -14,7 +14,7 @@
   align-items: center;
   justify-content: center;
   padding: 24px;
-  background: #0d0d1729;
+  background: var(--csat-ref-modal-backdrop, #0d0d1729);
 }
 .modal {
   display: flex;
@@ -23,7 +23,7 @@
   height: min(var(--p-h), calc(100dvh - 64px));
   border-radius: 16px;
   background: var(--m-bg);
-  box-shadow: 0 24px 64px #0d0d1730, 0 0 0 1px #0d0d170d;
+  box-shadow: var(--csat-ref-elevation-low, 0 24px 64px #0d0d1730, 0 0 0 1px #0d0d170d);
   color: var(--m-ink);
   word-break: keep-all;
 }
@@ -41,7 +41,7 @@
   height: var(--p-head);
   flex: none;
   padding: 0 10px 0 16px;
-  border-bottom: 1px solid #0d0d170f;
+  border-bottom: 1px solid var(--csat-ref-border-alpha, #0d0d170f);
 }
 .who {
   display: flex;
@@ -57,7 +57,7 @@
   width: 32px;
   height: 32px;
   border-radius: 8px;
-  background: #f4f2ef;
+  background: var(--csat-ref-gray-200, #f4f2ef);
   font-size: max(var(--csat-fs-min), calc(10.5px * var(--csat-fs-scale)));
   font-weight: 600;
   letter-spacing: -0.02em;
@@ -100,7 +100,7 @@
 }
 .tabOn,
 .tab:hover .tabOn {
-  background: #f4f2ef;
+  background: var(--csat-ref-gray-200, #f4f2ef);
   color: var(--m-ink);
   font-weight: 500;
 }
@@ -138,7 +138,7 @@
   height: var(--p-foot);
   flex: none;
   padding: 0 16px;
-  border-top: 1px solid #0d0d170f;
+  border-top: 1px solid var(--csat-ref-border-alpha, #0d0d170f);
 }
 .pillBtn,
 .whitePill {
@@ -157,12 +157,12 @@
 }
 .pillBtn {
   background: var(--m-ink);
-  color: #fcf9f5;
+  color: var(--csat-ref-text-invert, #fcf9f5);
 }
 .whitePill {
   background: var(--m-bg);
   color: var(--m-ink);
-  box-shadow: 0 0 0 1px #0d0d1714;
+  box-shadow: 0 0 0 1px var(--csat-ref-border-alpha, #0d0d1714);
 }
 .whitePill:hover {
   background: var(--m-hover);
@@ -251,7 +251,7 @@
   padding: 0 16px;
   margin-bottom: 12px;
   background: var(--m-bg);
-  border: 1px solid #0d0d1714;
+  border: 1px solid var(--csat-ref-border-alpha, #0d0d1714);
   border-radius: 10px;
   color: var(--m-ink2);
   cursor: text;
@@ -274,7 +274,7 @@
 }
 .listBox {
   background: var(--m-bg);
-  border: 1px solid #0d0d1714;
+  border: 1px solid var(--csat-ref-border-alpha, #0d0d1714);
   border-radius: 10px;
   overflow: hidden;
 }
@@ -294,7 +294,7 @@
   min-height: 56px;
   padding: 10px 16px;
   border: 0;
-  border-top: 1px solid #0d0d170f;
+  border-top: 1px solid var(--csat-ref-border-alpha, #0d0d170f);
   background: none;
   font: inherit;
   text-align: left;
@@ -316,26 +316,26 @@
   width: 32px;
   height: 32px;
   border-radius: 8px;
-  background: #f4f2ef;
+  background: var(--csat-ref-gray-200, #f4f2ef);
   color: var(--m-ink);
   font-size: max(var(--csat-fs-min), calc(11px * var(--csat-fs-scale)));
   font-weight: 600;
 }
 .tileTeal {
-  background: #ddf1ed;
-  color: #007472;
+  background: var(--csat-ref-teal-200, #ddf1ed);
+  color: var(--csat-ref-teal-800, #007472);
 }
 .tilePink {
-  background: #ffe4ee;
-  color: #ad2a71;
+  background: var(--csat-ref-pink-200, #ffe4ee);
+  color: var(--csat-ref-pink-800, #ad2a71);
 }
 .tileSky {
-  background: #e3edf1;
-  color: #00688d;
+  background: var(--csat-ref-sky-200, #e3edf1);
+  color: var(--csat-ref-sky-800, #00688d);
 }
 .tilePurple {
-  background: #ece8fd;
-  color: #6741bf;
+  background: var(--csat-ref-purple-200, #ece8fd);
+  color: var(--csat-ref-purple-800, #6741bf);
 }
 .rowText {
   display: flex;
@@ -410,7 +410,7 @@
 }
 .chipInk {
   background: var(--m-ink);
-  color: #fcf9f5;
+  color: var(--csat-ref-text-invert, #fcf9f5);
 }
 
 /* ── 큰 숫자 · 막대 · 글 ── */
@@ -516,7 +516,7 @@
 }
 .stageDesc {
   font-size: max(var(--csat-fs-min), calc(12px * var(--csat-fs-scale)));
-  color: #5e5f6b;
+  color: var(--csat-ref-text-secondary, #5e5f6b);
   word-break: keep-all;
 }
 /* 안내 팁 — 아이콘 + 짧은 라벨, 마우스 · 포커스에 전문(2026-10-07) */
@@ -530,17 +530,17 @@
   gap: 5px;
   min-height: 28px;
   padding: 0 10px;
-  border: 1px solid #0d0d1714;
+  border: 1px solid var(--csat-ref-border-alpha, #0d0d1714);
   border-radius: 999px;
-  background: #fff;
-  color: #5e5f6b;
+  background: var(--csat-ref-text-white, #fff);
+  color: var(--csat-ref-text-secondary, #5e5f6b);
   font: inherit;
   font-size: max(var(--csat-fs-min), calc(11.5px * var(--csat-fs-scale)));
   cursor: help;
 }
 .tipBtn:hover {
-  color: #0d0d17;
-  border-color: #0d0d1729;
+  color: var(--csat-ref-text-primary, #0d0d17);
+  border-color: var(--csat-ref-modal-backdrop, #0d0d1729);
 }
 .tipBody {
   position: absolute;
@@ -551,8 +551,8 @@
   max-width: 320px;
   padding: 10px 12px;
   border-radius: 10px;
-  background: #0d0d17;
-  color: #f4f2ef;
+  background: var(--csat-ref-text-primary, #0d0d17);
+  color: var(--csat-ref-gray-200, #f4f2ef);
   font-size: max(var(--csat-fs-min), calc(12px * var(--csat-fs-scale)));
   line-height: 1.6;
   font-weight: 400;
@@ -599,7 +599,7 @@
   border-radius: 8px;
   background: linear-gradient(180deg, #f8f6f3, #efece8);
   box-shadow: inset 0 0 0 1px #0d0d170d;
-  color: #0d0d17;
+  color: var(--csat-ref-text-primary, #0d0d17);
   flex: none;
 }
 .tipCompact {
@@ -639,7 +639,7 @@
 /* Shared neutral surface hierarchy; structural references are in DESIGN.md. */
 @media (min-width: 900px) {
   .overlay { background: var(--csat-overlay); }
-  .modal { width: min(var(--csat-modal-w), calc(100vw - var(--csat-modal-inset))); height: min(var(--csat-modal-h), calc(100dvh - var(--csat-modal-inset))); overflow: hidden; box-shadow: 0 18px 60px #0d0d171a; border: 1px solid var(--csat-line); }
+  .modal { width: min(var(--csat-modal-w), calc(100vw - var(--csat-modal-inset))); height: min(var(--csat-modal-h), calc(100dvh - var(--csat-modal-inset))); overflow: hidden; box-shadow: var(--csat-ref-elevation-low); border: 1px solid var(--csat-line); }
   .head { height: var(--csat-modal-head); }
   .body { min-height: 0; }
   .foot { height: var(--csat-modal-foot); flex: none; }
@@ -649,7 +649,7 @@
   .close:hover { background: var(--csat-soft); }
   .card { border-color: var(--csat-line); }
   .cardIcon { background: var(--csat-soft); color: var(--csat-ink); box-shadow: none; }
-  .pillBtn { background: var(--csat-control); color: #fff; }
+  .pillBtn { background: var(--csat-control); color: var(--csat-ref-text-white, #fff); }
 }
 
 /* One workspace frame: fixed identity and tab rows, one scrolling content region. */

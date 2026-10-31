@@ -1,7 +1,8 @@
 /* packages/design-tokens/src/skins/csat-app.css
- * PC CSAT: neutral surfaces restored per user correction, 2026-10-22.
+ * PC CSAT: measured stone-spinach public app palette, 2026-10-31.
  * Geometry remains in docs/design/refs/3b/access-map/spec.json; memory/status colors keep their meaning.
  */
+@import './csat-reference.css';
 @media (min-width: 900px) {
   :root[data-skin]:has([data-design-scope="csat"]) {
     --csat-modal-w: 680px;
@@ -9,46 +10,93 @@
     --csat-modal-head: 56px;
     --csat-modal-foot: 56px;
     --csat-modal-inset: 64px;
-    --csat-canvas: #faf9f7;
-    --csat-panel: #ffffff;
-    --csat-soft: #efeeec;
-    --csat-hover: #f8f7f5;
-    --csat-line: #e8e7e4;
-    --csat-divider: #eeeceb;
-    --csat-ink: #18181b;
-    --csat-ink2: #56565c;
-    --csat-muted: #6e6e74;
-    --csat-accent: #7c5cfa;
+    --csat-canvas: var(--csat-ref-surface-secondary);
+    --csat-panel: var(--csat-ref-surface-primary);
+    --csat-popover: var(--csat-ref-surface-popover);
+    --csat-soft: var(--csat-ref-gray-200);
+    --csat-hover: var(--csat-ref-surface-hover);
+    --csat-line: var(--csat-ref-border-alpha);
+    --csat-divider: var(--csat-ref-border-alpha);
+    --csat-ink: var(--csat-ref-text-primary);
+    --csat-ink2: var(--csat-ref-text-secondary);
+    --csat-muted: var(--csat-ref-text-secondary);
+    --csat-accent: var(--csat-ref-purple-800);
     /* 강조색을 글자로 쓸 때(링크 · 눌린 보기 전환) — 흰·연한 면에서 4.5:1 이상(T-0181 axe color-contrast) */
-    --csat-accent-ink: #5b3fd6;
-    --csat-control: #18181b;
-    --csat-edge: #dedbd6;
-    --csat-overlay: #0d0d1729;
-    --csat-green: #dceee4;
-    --csat-teal: #d9efed;
-    --csat-peach: #ffe5d7;
-    --csat-pink: #fce0ed;
-    --csat-blue: #e0edf2;
+    --csat-accent-ink: var(--csat-ref-purple-800);
+    --csat-control: var(--csat-ref-control-bg);
+    --csat-edge: var(--csat-ref-gray-400);
+    --csat-overlay: var(--csat-ref-modal-backdrop);
+    --csat-green: var(--csat-ref-green-200);
+    --csat-teal: var(--csat-ref-teal-200);
+    --csat-peach: var(--csat-ref-orange-200);
+    --csat-pink: var(--csat-ref-pink-200);
+    --csat-blue: var(--csat-ref-sky-200);
     --bg: var(--csat-panel);
     --bg2: var(--csat-canvas);
     --bg3: var(--csat-soft);
     --canvas: var(--csat-canvas);
     --bd: var(--csat-line);
-    --bdf: var(--csat-accent);
+    --bd-input: var(--csat-line);
+    --bdf: var(--csat-control);
     --t1: var(--csat-ink);
     --t2: var(--csat-ink2);
     --t3: var(--csat-muted);
-    --p: var(--csat-accent);
+    --t4: var(--csat-ref-gray-400);
+    --ti: var(--csat-ref-text-invert);
+    --p: var(--csat-control);
     --p-light: var(--csat-soft);
     --p-hover: var(--csat-ink);
     --p-dark: var(--csat-control);
-    --on-p: #ffffff;
+    --on-p: var(--csat-ref-control-fg);
+    --ju: var(--csat-control);
+    --ju-ink: var(--csat-ink);
+    --ju-light: var(--csat-soft);
+    --on-ju: var(--csat-ref-control-fg);
+    --tint-lavender: var(--csat-ref-purple-200);
+    --tint-lavender-ink: var(--csat-ref-purple-800);
+    --tint-green: var(--csat-ref-green-200);
+    --tint-green-ink: var(--csat-ref-green-800);
+    --tint-peach: var(--csat-ref-orange-200);
+    --tint-peach-ink: var(--csat-ref-orange-800);
+    --tint-pink: var(--csat-ref-pink-200);
+    --tint-pink-ink: var(--csat-ref-pink-800);
+    --tint-teal: var(--csat-ref-teal-200);
+    --tint-teal-ink: var(--csat-ref-teal-800);
+    --tint-yellow: var(--csat-ref-yellow-200);
+    --tint-yellow-ink: var(--csat-ref-yellow-800);
+    --success: var(--csat-ref-green-800);
+    --success-light: var(--csat-ref-green-200);
+    --success-ink: var(--csat-ref-green-800);
+    --error: var(--csat-ref-red-800);
+    --error-light: var(--csat-ref-red-200);
+    --error-ink: var(--csat-ref-red-800);
+    --warning: var(--csat-ref-orange-800);
+    --warning-light: var(--csat-ref-orange-200);
+    --warning-ink: var(--csat-ref-orange-800);
+    --info: var(--csat-ref-sky-800);
+    --info-light: var(--csat-ref-sky-200);
+    --info-ink: var(--csat-ref-sky-800);
+    --dialog-backdrop: var(--csat-overlay);
+    --dialog-blur: 0px;
+    --sh-float: var(--csat-ref-elevation-low);
     --font-sans: var(--font-admin-sans), 'Pretendard', system-ui, sans-serif;
     --font-display: var(--font-sans);
     --font-serif: var(--font-sans);
     --font-body: var(--font-sans);
     --font-ko-display: var(--font-sans);
     --font-mono: var(--font-admin-mono), ui-monospace, monospace;
-    --sh-overlay: 0 18px 60px #0d0d171a;
+    --sh-overlay: var(--csat-ref-elevation-low);
+  }
+  :root:has([data-design-scope="csat"]) :is(.vf-popover-menu, .vf-popover-card, [data-learner-popup-surface]) {
+    background: var(--csat-popover); color: var(--csat-ink);
+    border-color: var(--csat-line); box-shadow: var(--csat-ref-elevation-low);
+  }
+  :root:has([data-design-scope="csat"]) [data-learner-popup-backdrop] {
+    background: var(--csat-overlay); backdrop-filter: none;
+  }
+  :root:has([data-design-scope="csat"]) [data-learner-tooltip="default"] {
+    --t1: var(--csat-ref-tooltip-bg);
+    background: var(--csat-ref-tooltip-bg); color: var(--csat-ref-tooltip-fg);
+    box-shadow: var(--csat-ref-elevation-low);
   }
 }

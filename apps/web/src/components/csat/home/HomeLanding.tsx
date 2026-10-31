@@ -116,11 +116,11 @@ export function HomeLanding({
           {/* ① 첫 제안 — 지도 초점이 맡는 경우에는 짧은 안내만 두고 지도 카드로 보낸다 */}
           <section className={l.suggest} aria-label="먼저 할 일" data-testid="home-suggest" data-kind={suggest}>
             <svg className={l.bannerArt} aria-hidden="true" data-testid="home-banner-art">
-              <defs><pattern id={bannerId} width="192" height="192" patternUnits="userSpaceOnUse"><rect width="192" height="192" fill="#f6f6f5" /><path d="M0 0h96a48 48 0 0 1-96 0M96 96h96a48 48 0 0 1-96 0" fill="#ececeb" /><circle cx="48" cy="144" r="48" fill="#f0f0ee" /><circle cx="144" cy="48" r="48" fill="#f9f9f8" /></pattern></defs>
+              <defs><pattern id={bannerId} width="192" height="192" patternUnits="userSpaceOnUse"><rect width="192" height="192" fill="var(--csat-ref-surface-secondary, #f6f6f5)" /><path d="M0 0h96a48 48 0 0 1-96 0M96 96h96a48 48 0 0 1-96 0" fill="var(--csat-ref-gray-200, #ececeb)" /><circle cx="48" cy="144" r="48" fill="var(--csat-ref-gray-200, #f0f0ee)" /><circle cx="144" cy="48" r="48" fill="var(--csat-ref-surface-hover, #f9f9f8)" /></pattern></defs>
               <rect width="100%" height="100%" fill={`url(#${bannerId})`} />
-              <path d="M0 0h96v48a48 48 0 0 0 48 48h48v96h-48a48 48 0 0 1-48-48A48 48 0 0 0 48 96 48 48 0 0 1 0 48Z" fill="#00aaa4" />
-              <circle cx="48" cy="144" r="48" fill="#00a676" /><circle cx="144" cy="144" r="48" fill="#00a676" /><circle cx="48" cy="240" r="48" fill="#eb4ca5" /><circle cx="144" cy="240" r="48" fill="#00aaa4" /><circle cx="240" cy="240" r="48" fill="#00a676" />
-              <svg x="100%" y="100%" width="1" height="1" overflow="visible"><circle cx="-48" cy="0" r="48" fill="#00a676" /><circle cx="-144" cy="0" r="48" fill="#00aaa4" /><circle cx="-240" cy="0" r="48" fill="#c9e6d5" /><circle cx="-336" cy="0" r="48" fill="#00a676" /></svg>
+              <path d="M0 0h96v48a48 48 0 0 0 48 48h48v96h-48a48 48 0 0 1-48-48A48 48 0 0 0 48 96 48 48 0 0 1 0 48Z" fill="var(--csat-ref-teal-600, #00aaa4)" />
+              <circle cx="48" cy="144" r="48" fill="var(--csat-ref-green-600, #00a676)" /><circle cx="144" cy="144" r="48" fill="var(--csat-ref-green-600, #00a676)" /><circle cx="48" cy="240" r="48" fill="var(--csat-ref-pink-600, #eb4ca5)" /><circle cx="144" cy="240" r="48" fill="var(--csat-ref-teal-600, #00aaa4)" /><circle cx="240" cy="240" r="48" fill="var(--csat-ref-green-600, #00a676)" />
+              <svg x="100%" y="100%" width="1" height="1" overflow="visible"><circle cx="-48" cy="0" r="48" fill="var(--csat-ref-green-600, #00a676)" /><circle cx="-144" cy="0" r="48" fill="var(--csat-ref-teal-600, #00aaa4)" /><circle cx="-240" cy="0" r="48" fill="var(--csat-ref-green-400, #c9e6d5)" /><circle cx="-336" cy="0" r="48" fill="var(--csat-ref-green-600, #00a676)" /></svg>
             </svg>
             <div className={l.suggestCard}>
             <div className={l.suggestHeading}><Compass size={15} aria-hidden="true" /><span>지금 이어갈 학습</span><span className={l.suggestBadge}>내 학습 공간</span></div>

@@ -24,7 +24,7 @@ const built = await build({
       a.path.includes('analytics') ? 'export function track(){}' : 'export function composeV4(){return globalThis.fixtureView} export function confirmLinksOf(){return {}} export function savedTransferOf(){return {}}' }))
   } }],
 })
-const css = fs.readFileSync('apps/web/.next-dev/static/css/app/layout.css', 'utf8') + '\n' + fs.readFileSync('packages/design-tokens/src/skins/csat-app.css', 'utf8') + '\n' + built.outputFiles.find(f => f.path.endsWith('.css')).text
+const css = fs.readFileSync('apps/web/.next-dev/static/css/app/layout.css', 'utf8') + '\n' + fs.readFileSync('packages/design-tokens/src/skins/csat-reference.css', 'utf8') + '\n' + fs.readFileSync('packages/design-tokens/src/skins/csat-app.css', 'utf8') + '\n' + built.outputFiles.find(f => f.path.endsWith('.css')).text
 const js = built.outputFiles.find(f => f.path.endsWith('.js')).text
 const server = http.createServer((req, res) => {
   res.setHeader('Content-Type', req.url === '/app.js' ? 'application/javascript' : req.url === '/app.css' ? 'text/css' : 'text/html; charset=utf-8')
@@ -53,6 +53,32 @@ try {
     await page.goto(base, { waitUntil: 'networkidle' })
     const node = page.locator('[data-node="r.central_meaning"]')
     await node.waitFor()
+    const reference = JSON.parse(fs.readFileSync('docs/design/refs/3b/colors-measured.json', 'utf8'))
+    const colors = await page.evaluate(expected => Object.entries(expected).map(([name, value]) => {
+      const probe = document.createElement('span'), property = name.startsWith('--elevation-') ? 'boxShadow' : 'color'
+      probe.style[property] = `var(--csat-ref-${name.slice(2)})`;document.body.append(probe)
+      const computed = getComputedStyle(probe)[property];probe.remove()
+      return { name, actual: computed, expected: value.computed }
+    }), reference.themes.light)
+    assert.ok(colors.every(row => row.actual === row.expected), 'All measured 3B token colors/shadows must match; CSAT keeps its light workspace in both app themes')
+    results.push({ width, theme, referenceColors: colors, source: reference.asset, scope: 'public app CSS equality, not authenticated reference UI acceptance' })
+    if (process.env.CSAT_POPUP_COLORS_ONLY) {
+      for (const popup of ['finder','record','record-detail','step','goal','paper']) {
+        const popupPage=await context.newPage();await popupPage.goto(base,{waitUntil:'networkidle'})
+        await popupPage.getByTestId(`fixture-${popup}`).click()
+        if(popup==='paper')await popupPage.getByTestId('paper-reader-open').click()
+        const dialog=popupPage.getByRole('dialog');await dialog.waitFor()
+        const frame=popup.startsWith('record')?dialog.locator(':scope > div').first():dialog
+        const paint=await frame.evaluate(el=>{const s=getComputedStyle(el);return{background:s.backgroundColor,color:s.color,shadow:s.boxShadow}})
+        assert.equal(paint.background,reference.themes.light['--surface-primary'].computed,popup+' background')
+        assert.equal(paint.color,reference.themes.light['--text-primary'].computed,popup+' text')
+        assert.equal(paint.shadow,reference.themes.light['--elevation-low'].computed,popup+' shadow')
+        results.push({popup,width,theme,paint,scope:'computed actual component paint versus public 3B stylesheet'})
+        console.log(`PASS popup paint ${popup} ${width} ${theme}`)
+        await popupPage.close()
+      }
+      await context.close();continue
+    }
     const dimensions = await page.getByTestId('umap-node').evaluateAll(nodes => nodes.map(node => { const r = node.getBoundingClientRect(); return { w: r.width, h: r.height } }))
     assert.ok(dimensions.every(r => r.w <= 206 && r.h === 46 && r.w >= 44), 'Every core TASK uses compact accessible cards')
     const stableContext = [await page.getByTestId('unified-map').getAttribute('data-selected'), page.url()]
@@ -64,7 +90,9 @@ try {
     assert.ok(previewLines.length > 0 && previewLines.every(pair => pair.includes('r.relation')), 'Near a TASK previews only its connections')
     const lineVisibility = await page.locator('path[data-active="true"]').evaluateAll(paths => {
       const luminance = color => {
-        const rgb = color.match(/[\d.]+/g).slice(0, 3).map(Number).map(n => n / 255).map(n => n <= .04045 ? n / 12.92 : ((n + .055) / 1.055) ** 2.4)
+        const canvas = document.createElement('canvas');canvas.width = canvas.height = 1
+        const ctx = canvas.getContext('2d');ctx.fillStyle = color;ctx.fillRect(0, 0, 1, 1)
+        const rgb = [...ctx.getImageData(0, 0, 1, 1).data].slice(0, 3).map(n => n / 255).map(n => n <= .04045 ? n / 12.92 : ((n + .055) / 1.055) ** 2.4)
         return rgb[0] * .2126 + rgb[1] * .7152 + rgb[2] * .0722
       }
       const background = luminance(getComputedStyle(document.querySelector('[data-testid="umap-canvas"]')).backgroundColor)
@@ -186,6 +214,23 @@ try {
     assert.equal(overflow, 0)
     assert.deepEqual(errors, [])
     results.push({ width, theme, dialogs: 1, sameDialogAcrossTabs: true, focusRestored: true, overflow, errors })
+    const paperPage = await context.newPage()
+    await paperPage.goto(base, { waitUntil: 'networkidle' });await paperPage.getByTestId('fixture-paper').click()
+    await paperPage.getByTestId('paper-reader-open').click()
+    const paperDialog = paperPage.getByRole('dialog');await paperDialog.waitFor()
+    const paperColors = await paperDialog.evaluate(el => {
+      const reference = document.createElement('span');reference.style.color='var(--csat-ref-surface-primary)';document.body.append(reference)
+      const expected=getComputedStyle(reference).color;reference.remove()
+      return { background:getComputedStyle(el).backgroundColor, expected }
+    })
+    assert.equal(paperColors.background,paperColors.expected)
+    await paperPage.getByRole('button',{name:'원문 확대',exact:true}).click()
+    assert.equal(await paperPage.getByTestId('paper-reader-frame').evaluate(el=>el.style.width),'125%')
+    await paperPage.screenshot({path:`${out}/paper-${width}-${theme}.png`})
+    await paperPage.keyboard.press('Escape');await paperDialog.waitFor({state:'detached'})
+    assert.equal(await paperPage.getByTestId('paper-reader-open').evaluate(el=>el===document.activeElement),true)
+    results.push({width,theme,popup:'paper',colors:paperColors,scope:'actual reader component, synthetic image; not actual PDF retrieval'})
+    await paperPage.close()
     for (const popup of ['finder', 'record', 'record-detail', 'step', 'goal']) {
       const popupPage = await context.newPage(), popupErrors = []
       popupPage.on('pageerror', e => popupErrors.push(e.message))
@@ -369,7 +414,26 @@ try {
   await entryPage.screenshot({ path: `${out}/home-first-entry-1918.png`, fullPage: true })
   results.push({ firstDevice: true, width: 1918, height: 982, workspaceDefault: true, expandedRail: true })
   await entryPage.close()
+  const boundary = await browser.newPage({ viewport: { width: 899, height: 900 } })
+  await boundary.route('**/*', route => {
+    const request=route.request(),url=new URL(request.url())
+    if(request.method()!=='GET'||url.origin!==base){forbidden.push(request.method()+' '+url.pathname);return route.abort()}
+    if(url.pathname.startsWith('/api/'))return route.fulfill({json:{status:'installed',rows:[],sources:0}})
+    return route.continue()
+  })
+  await boundary.goto(base,{waitUntil:'networkidle'})
+  const boundaryState=()=>boundary.evaluate(()=>{
+    const s=getComputedStyle(document.documentElement)
+    return{reference:s.getPropertyValue('--csat-ref-text-primary').trim(),memory:Object.fromEntries(['stable','shaky','risk','new'].map(k=>[k,s.getPropertyValue('--memory-'+k).trim()]))}
+  })
+  const small=await boundaryState();assert.equal(small.reference,'')
+  await boundary.setViewportSize({width:900,height:900})
+  const pc=await boundaryState();assert.notEqual(pc.reference,'');assert.deepEqual(pc.memory,small.memory)
+  await boundary.evaluate(()=>document.querySelector('[data-design-scope="csat"]').removeAttribute('data-design-scope'))
+  const outside=await boundaryState();assert.equal(outside.reference,'');assert.deepEqual(outside.memory,small.memory)
+  results.push({boundary:'PC 900px, CSAT marker, memory semantics',small,pc,outside})
+  await boundary.close()
   assert.deepEqual(forbidden, [], 'No account, DB or mutation requests')
   console.table(results.filter(r => r.compactTasks || r.restoredTask).map(r => ({ 화면: r.restoredTask || `${r.width} ${r.theme}`, '참조 높이(px)': 46, '구현 높이(px)': r.height || r.coreCard[1], '최대 폭(px)': r.maxWidth || r.coreCard[0], '근접/포커스': 'PASS' })))
-  console.table(results.filter(r => r.popup && r.width === 1440 && r.theme === 'light').map(r => ({ 팝업: r.popup, '참조(px)': `${spec.w}×${spec.h} / ${spec.headH} / ${spec.footH}`, '구현(px)': `${r.dimensions.box.join('×')} / ${r.dimensions.head} / ${r.dimensions.foot}` })))
+  console.table(results.filter(r => r.dimensions && r.width === 1440 && r.theme === 'light').map(r => ({ 팝업: r.popup, '참조(px)': `${spec.w}×${spec.h} / ${spec.headH} / ${spec.footH}`, '구현(px)': `${r.dimensions.box.join('×')} / ${r.dimensions.head} / ${r.dimensions.foot}` })))
 } finally { await browser.close(); server.close(); fs.writeFileSync(`${out}/result.json`, JSON.stringify({ results, forbidden }, null, 2)) }

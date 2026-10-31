@@ -6,10 +6,11 @@ export async function blockLearningWrites(context, blocked = []) {
     const url = new URL(request.url())
     if (['GET', 'HEAD'].includes(request.method()) && ['localhost', '127.0.0.1', '[::1]'].includes(url.hostname)) {
       const privateText = /^\/text\/[^/]+/.test(url.pathname) && url.pathname !== '/text/new'
+      const csatExposure = /^\/csat\/(learn|factory)\/[^/]+/.test(url.pathname)
       const articleOrJoin = /^\/library\/scripts\/[^/]+/.test(url.pathname) || url.pathname.startsWith('/join/')
       const cookies = articleOrJoin && context.cookies ? await context.cookies(url.origin) : []
       const authenticatedWriter = articleOrJoin && (!context.cookies || cookies.some(cookie => /auth-token(?:\.\d+)?$/.test(cookie.name)))
-      if (privateText || url.pathname === '/teacher' || authenticatedWriter) {
+      if (privateText || csatExposure || url.pathname === '/teacher' || authenticatedWriter) {
         blocked.push(`SERVER_GET ${request.method()} ${url.pathname.slice(0, 80)}`)
         return route.abort('blockedbyclient')
       }
