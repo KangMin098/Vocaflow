@@ -5,7 +5,7 @@
 // 재생 실패(네트워크 · 디코드 · 자동재생 거부)는 'error' 로 드러낸다.
 // 로직은 DOM 없이 시험할 수 있게 `createAudioController` 에 두고, 훅은 구독만 한다.
 
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 
 import { isAudioPlayable } from '@/lib/csat/listening/validate'
 import type { ListeningAudioSource } from '@/lib/csat/listening/types'
@@ -32,6 +32,8 @@ export interface AudioSnapshot {
   rate: PlaybackRate
   /** 구간 반복 중이면 그 끝(ms) */
   segmentEndMs: number | null
+  /** Current owned element can retry an error; absent legacy fields fail closed. */
+  canRetry?: boolean
 }
 
 export interface AudioController {
@@ -45,14 +47,18 @@ export interface AudioController {
 }
 
 export function createAudioController(source: ListeningAudioSource, factory: AudioFactory = defaultFactory): AudioController {
-  let snap: AudioSnapshot = { status: 'no-source', rate: 1, segmentEndMs: null }
+  let disposed = false
+  let playAttempt = 0
+  let el: AudioLike | null = null
+  let snap: AudioSnapshot = { status: 'no-source', rate: 1, segmentEndMs: null, canRetry: false }
   const subs = new Set<(s: AudioSnapshot) => void>()
   const set = (p: Partial<AudioSnapshot>) => {
+    if (disposed) return
     snap = { ...snap, ...p }
+    snap.canRetry = snap.status === 'error' && el !== null
     subs.forEach((f) => f(snap))
   }
 
-  let el: AudioLike | null = null
   const listeners: [string, () => void][] = []
   if (isAudioPlayable(source) && source.url) {
     try {
@@ -81,12 +87,16 @@ export function createAudioController(source: ListeningAudioSource, factory: Aud
   }
 
   const start = () => {
-    if (!el) return
+    if (!el || disposed) return
+    const attempt = ++playAttempt
+    const fail = () => {
+      if (attempt === playAttempt) set({ status: 'error' })
+    }
     try {
       const p = el.play()
-      if (p && typeof (p as Promise<void>).catch === 'function') (p as Promise<void>).catch(() => set({ status: 'error' }))
+      if (p && typeof (p as Promise<void>).catch === 'function') (p as Promise<void>).catch(fail)
     } catch {
-      set({ status: 'error' })
+      fail()
     }
   }
 
@@ -112,6 +122,10 @@ export function createAudioController(source: ListeningAudioSource, factory: Aud
       start()
     },
     dispose() {
+      if (disposed) return
+      disposed = true
+      playAttempt++
+      snap = { ...snap, canRetry: false }
       if (el) {
         for (const [t, f] of listeners) el.removeEventListener(t, f)
         try {
@@ -133,31 +147,33 @@ export interface ListeningAudio extends AudioSnapshot {
   playSegment: (startMs: number, endMs: number) => void
 }
 
-const NO_SOURCE: AudioSnapshot = { status: 'no-source', rate: 1, segmentEndMs: null }
+const NO_SOURCE: AudioSnapshot = { status: 'no-source', rate: 1, segmentEndMs: null, canRetry: false }
 
 export function useListeningAudio(source: ListeningAudioSource, factory: AudioFactory = defaultFactory): ListeningAudio {
-  const [ctl, setCtl] = useState<AudioController | null>(null)
-  const [snap, setSnap] = useState<AudioSnapshot>(() => (isAudioPlayable(source) ? { ...NO_SOURCE, status: 'idle' } : NO_SOURCE))
   const { kind, url, rights } = source
+  const binding = useMemo(() => ({ kind, url, rights, factory }), [kind, url, rights, factory])
+  const currentBinding = useRef(binding)
+  currentBinding.current = binding
+  const [owned, setOwned] = useState<{ binding: typeof binding; ctl: AudioController; snap: AudioSnapshot } | null>(null)
   useEffect(() => {
     // 오디오 요소는 브라우저에서만 만든다(서버 렌더는 no-source)
-    const c = createAudioController({ kind, url, rights }, factory)
-    setCtl(c)
-    setSnap(c.get())
-    const off = c.subscribe(setSnap)
+    const c = createAudioController(binding, binding.factory)
+    setOwned({ binding, ctl: c, snap: c.get() })
+    const off = c.subscribe((snap) => setOwned((old) => old?.ctl === c ? { ...old, snap } : old))
     return () => {
       off()
       c.dispose()
     }
-  }, [kind, url, rights, factory])
+  }, [binding])
+  const active = owned?.binding === binding ? owned : null
   return useMemo(
     () => ({
-      ...snap,
-      toggle: () => ctl?.toggle(),
-      pause: () => ctl?.pause(),
-      setRate: (r: PlaybackRate) => ctl?.setRate(r),
-      playSegment: (s: number, e: number) => ctl?.playSegment(s, e),
+      ...(active?.snap ?? (isAudioPlayable(binding) ? { ...NO_SOURCE, status: 'idle' as const } : NO_SOURCE)),
+      toggle: () => { if (currentBinding.current === binding) active?.ctl.toggle() },
+      pause: () => { if (currentBinding.current === binding) active?.ctl.pause() },
+      setRate: (r: PlaybackRate) => { if (currentBinding.current === binding) active?.ctl.setRate(r) },
+      playSegment: (s: number, e: number) => { if (currentBinding.current === binding) active?.ctl.playSegment(s, e) },
     }),
-    [snap, ctl],
+    [active, binding],
   )
 }
