@@ -45,7 +45,7 @@ describe('loadArticleSetMembership — 원문 문장', () => {
       { word: 'rain', source_sentence: null },
     ] })
     const r = await loadArticleSetMembership(client, `set:${A}`)
-    expect(r).toEqual({ setId: A, words: ['drought', 'harvest', 'flooding', 'rain'], contexts: { drought: 'The drought ruined the harvest in many villages.' } })
+    expect(r).toEqual({ setId: A, words: ['drought', 'harvest', 'flooding', 'rain'], articleId: set.curation_query.article_id, contexts: { drought: 'The drought ruined the harvest in many villages.' } })
     // 같은 세 조회만(N+1 없음) — 필드만 더했다
     expect(log.from).toEqual(['shared_word_sets', 'library_articles', 'shared_words'])
     expect(log.selects).toContain('library_articles:status, copyright_safe_in_kr, content')
@@ -54,18 +54,18 @@ describe('loadArticleSetMembership — 원문 문장', () => {
   })
   it('확인된 문장이 하나도 없으면 contexts 없이 기존 모양 그대로(목록 판정 불변)', async () => {
     const { client } = fake({ rows: [{ word: 'harvest', source_sentence: 'Not in this article at all.' }] })
-    expect(await loadArticleSetMembership(client, `set:${A}`)).toEqual({ setId: A, words: ['harvest'] })
+    expect(await loadArticleSetMembership(client, `set:${A}`)).toEqual({ setId: A, words: ['harvest'], articleId: set.curation_query.article_id })
   })
   it('본문이 비면 문장 없음 · 권리 불가 기사는 기존대로 null(문장도 없음)', async () => {
     const empty = fake({ article: { status: 'published', copyright_safe_in_kr: true, content: null }, rows: [{ word: 'drought', source_sentence: 'The drought ruined the harvest in many villages.' }] })
-    expect(await loadArticleSetMembership(empty.client, `set:${A}`)).toEqual({ setId: A, words: ['drought'] })
+    expect(await loadArticleSetMembership(empty.client, `set:${A}`)).toEqual({ setId: A, words: ['drought'], articleId: set.curation_query.article_id })
     const unsafe = fake({ article: { status: 'published', copyright_safe_in_kr: false, content: BODY }, rows: [{ word: 'drought', source_sentence: 'The drought ruined the harvest in many villages.' }] })
     expect(await loadArticleSetMembership(unsafe.client, `set:${A}`)).toBeNull()
     expect(unsafe.log.from).not.toContain('shared_words')
   })
   it('낱말 이름이 객체 키와 같아도 섞이지 않는다', async () => {
     const { client } = fake({ rows: [{ word: 'constructor', source_sentence: 'Farmers waited for rain.' }] })
-    expect(await loadArticleSetMembership(client, `set:${A}`)).toEqual({ setId: A, words: ['constructor'], contexts: { constructor: 'Farmers waited for rain.' } })
+    expect(await loadArticleSetMembership(client, `set:${A}`)).toEqual({ setId: A, words: ['constructor'], articleId: set.curation_query.article_id, contexts: { constructor: 'Farmers waited for rain.' } })
   })
 })
 
@@ -89,6 +89,6 @@ describe('짧은 원문 문장(Codex P2 회귀)', () => {
   })
   it('loadArticleSetMembership 에서도 짧은 문장이 contexts 로', async () => {
     const { client } = fake({ article: { status: 'published', copyright_safe_in_kr: true, content: SHORT_BODY }, rows: [{ word: 'resist', source_sentence: 'Resist!' }] })
-    expect(await loadArticleSetMembership(client, `set:${A}`)).toEqual({ setId: A, words: ['resist'], contexts: { resist: 'Resist!' } })
+    expect(await loadArticleSetMembership(client, `set:${A}`)).toEqual({ setId: A, words: ['resist'], articleId: set.curation_query.article_id, contexts: { resist: 'Resist!' } })
   })
 })

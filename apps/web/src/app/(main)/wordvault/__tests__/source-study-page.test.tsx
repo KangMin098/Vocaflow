@@ -1,6 +1,7 @@
 // apps/web/src/app/(main)/wordvault/__tests__/source-study-page.test.tsx
 // /wordvault/study 출처 세션 RSC + Browse 진입: 범위 · 0개 ≠ 실패 · 잘못된 주소 · 같은 목록 복귀 · 계정 guard · state: 경로 보존. DB 없음
 import { renderToStaticMarkup, renderToString } from 'react-dom/server'
+import type { ComponentProps, ReactElement } from 'react'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 const TA = '00000000-0000-4000-8000-0000000000a1'
@@ -31,7 +32,7 @@ vi.mock('@/lib/wordvault/set-membership-actions', () => ({ fetchArticleSetMember
 import StudyPage from '../study/page'
 import { StoryAuthSourceContext, type StoryAuthSource } from '@/components/library/story/use-story-auth-guard'
 import { WordVaultBrowseClient } from '@/components/wordvault/WordVaultBrowseClient'
-import { StudyDoneScreen } from '@/components/wordvault/WordVaultStudyClient'
+import { StudyDoneScreen, WordVaultStudyClient } from '@/components/wordvault/WordVaultStudyClient'
 import { StoryVaultReturnBar } from '@/components/library/story/StoryVaultReturn'
 import { resolveSessionReturnHref } from '@/lib/layout/session-return'
 import { vocabRowToWord } from '@/lib/wordvault/browse-queries'
@@ -102,6 +103,47 @@ describe('/wordvault/study 출처 세션', () => {
     const html = renderToString(<StoryAuthSourceContext.Provider value={knownAs('u2')}>{await StudyPage({ searchParams: { filter: `text:${TA}` } })}</StoryAuthSourceContext.Provider>)
     expect(html).not.toContain('orbit')
     expect(html).not.toContain('vocab-source-study-scope')
+  })
+})
+
+describe('기사 단어장 완료 선택의 RSC 결속', () => {
+  const articleId = 'dddddddd-dddd-4ddd-8ddd-dddddddddddd'
+  const props = async (sp: Record<string, string | string[]>) => {
+    const tree = await StudyPage({ searchParams: sp })
+    return (tree.props as { children: ReactElement<ComponentProps<typeof WordVaultStudyClient>> }).children.props
+  }
+  it('성공한 정확한 세트 payload의 기사 UUID만 정규화해 전달한다', async () => {
+    h.membership = { setId: SA, articleId: articleId.toUpperCase(), words: ['flooding', 'harvest'] }
+    const p = await props({ filter: `set:${SA}`, from: back })
+    expect(p.articleContext).toEqual({ setId: SA, articleId })
+    expect(p.words.map(w => w.word)).toEqual(['flooding', 'harvest'])
+    expect(p.backHref).toBe(back)
+  })
+  it.each([
+    null,
+    { setId: SA, error: true },
+    { setId: TA, articleId, words: ['flooding'] },
+    { setId: SA, words: ['flooding'] },
+    { setId: SA, articleId: 'not-a-uuid', words: ['flooding'] },
+  ])('미확인·실패·다른 세트·잘못된 기사 metadata는 전달하지 않는다: %j', async payload => {
+    h.membership = payload
+    expect((await props({ filter: `set:${SA}` })).articleContext).toBeNull()
+  })
+  it('범위 조회가 실패하면 유효한 metadata가 있어도 완료 선택에 쓰지 않는다', async () => {
+    h.membership = { setId: SA, articleId, words: ['flooding'] }
+    h.fail = true
+    const p = await props({ filter: `set:${SA}` })
+    expect(p.articleContext).toBeNull()
+    expect(p.source?.error).toBe('load')
+  })
+  it.each([`text:${TA}`, 'all', 'state:new'])('다른 범위 %s에는 기사 문맥을 주입하지 않는다', async filter => {
+    h.membership = { setId: SA, articleId, words: ['flooding'] }
+    expect((await props({ filter })).articleContext ?? null).toBeNull()
+  })
+  it('from/Reader 주소의 기사 UUID를 metadata 대신 추정하지 않는다', async () => {
+    h.membership = null
+    const p = await props({ filter: `set:${SA}`, from: `/wordvault/browse?filter=set%3A${SA}&article=${articleId}` })
+    expect(p.articleContext).toBeNull()
   })
 })
 

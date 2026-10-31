@@ -2,6 +2,7 @@
 import { describe, expect, it } from 'vitest'
 import { studyMaterialScope } from '../study-material-scope'
 import type { WordItem } from '../types'
+import { WordVaultStudyClient } from '../WordVaultStudyClient'
 
 const harbor: WordItem = { id: 1, word: 'harbor', pos: 'n.', meaning: '항구', exampleEn: 'The ship entered the harbor.', level: 'B1', levelClass: 'b', mastery: 1, lastDays: 0, nextDays: 0 }
 const apple: WordItem = { ...harbor, id: 2, word: 'apple', meaning: '사과', exampleEn: 'An apple lay on the desk.' }
@@ -28,5 +29,18 @@ describe('ordered lexical material identity', () => {
       ['viewer-b', ...original.slice(1)], ['viewer-a', 'review', ...original.slice(2)],
       ['viewer-a', 'study', '/wordvault', 'source-a'], ['viewer-a', 'study', original[2], 'source-b'],
     ]) expect(studyMaterialScope([harbor], context)).not.toBe(initial)
+  })
+})
+
+describe('기사 세트 문맥의 실제 StudyBody lifetime', () => {
+  const props = { words: [harbor], viewerId: 'viewer-a', source: { total: 1, conditions: '이 목록' }, articleContext: { setId: 'set-a', articleId: 'article-a' } }
+  const key = (p: Parameters<typeof WordVaultStudyClient>[0]) => WordVaultStudyClient(p).key
+  it('동일한 값의 새 props는 유지하고 기사/세트/계정이 바뀌면 old done Body를 교체한다', () => {
+    const original = key(props)
+    expect(key({ ...props, articleContext: { ...props.articleContext } })).toBe(original)
+    expect(key({ ...props, articleContext: { ...props.articleContext, articleId: 'article-b' } })).not.toBe(original)
+    expect(key({ ...props, articleContext: { ...props.articleContext, setId: 'set-b' } })).not.toBe(original)
+    expect(key({ ...props, viewerId: 'viewer-b' })).not.toBe(original)
+    expect(key({ ...props, articleContext: null })).not.toBe(original)
   })
 })

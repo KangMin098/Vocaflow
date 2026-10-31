@@ -56,7 +56,7 @@ function fakeClient(opts: { set?: unknown; setErr?: unknown; words?: string[]; w
 describe('loadArticleSetMembership', () => {
   const art = { id: A, category: 'library_article', is_published: true, curation_query: { article_id: 'art-1' } }
   it('발행 기사 세트면 정본 낱말', async () => {
-    expect(await loadArticleSetMembership(fakeClient({ set: art, words: ['flooding', 'harvest'] }), `set:${A}`)).toEqual({ setId: A, words: ['flooding', 'harvest'] })
+    expect(await loadArticleSetMembership(fakeClient({ set: art, words: ['flooding', 'harvest'] }), `set:${A}`)).toEqual({ setId: A, words: ['flooding', 'harvest'], articleId: 'art-1' })
   })
   it('세트 필터 아님·도서 세트·미발행·없는 세트는 null(기존 origin 판정)', async () => {
     expect(await loadArticleSetMembership(fakeClient({ set: art }), `text:${T}`)).toBeNull()
