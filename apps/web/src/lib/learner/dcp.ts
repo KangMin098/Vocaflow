@@ -57,6 +57,13 @@ export interface DcpGradeOk {
   attemptId: string | null
   /** order: {source_order} / insert: {position} / 선택지: {answer:1..5, rationale_ko} / 정답이면 null */
   answerKey: Record<string, unknown> | null
+  /** Optional reviewed support examples, attached only after a verified article-practice grade receipt. */
+  reviewedEvidence?: {
+    itemId: string
+    passageSha256: string
+    passage: string
+    quotes: string[]
+  }
 }
 
 /**

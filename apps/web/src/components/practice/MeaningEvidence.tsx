@@ -45,6 +45,69 @@ export function EvidenceLongListHint({ n }: { n: number }) {
   )
 }
 
+/** 서버가 묶은 성공 피드백의 현재 지문만 비교한다. 같은 ID의 수정 지문으로 근거를 넘기지 않는다. */
+export function reviewedEvidenceQuotes(itemId: string, passage: unknown, evidence: unknown): [string, string] | null {
+  if (typeof passage !== 'string' || !evidence || typeof evidence !== 'object' || Array.isArray(evidence)) return null
+  const value = evidence as Record<string, unknown>
+  if (value.itemId !== itemId || value.passage !== passage || typeof value.passageSha256 !== 'string' || !/^[a-f0-9]{64}$/i.test(value.passageSha256)) return null
+  if (!Array.isArray(value.quotes) || value.quotes.length !== 2) return null
+  const [first, second] = value.quotes
+  if (typeof first !== 'string' || typeof second !== 'string' || !first.trim() || !second.trim() || first === second) return null
+  if ([first, second].some(quote => passage.indexOf(quote) < 0 || passage.indexOf(quote) !== passage.lastIndexOf(quote))) return null
+  return [first, second]
+}
+
+/** 예시는 한 번에 한 곳만. 문장을 바꿔 짚어도 현재 예시와 견주며, 근거 선택을 판정하지 않는다. */
+function ReviewedEvidenceCompare({ sentence, quotes }: { sentence: string; quotes: readonly [string, string] }) {
+  const [open, setOpen] = useState(false)
+  const [at, setAt] = useState<0 | 1>(0)
+  return (
+    <section className="flex flex-col gap-3 border-t border-[var(--bd)] pt-3" aria-label="검토된 근거 예시와 비교" data-testid="meaning-reviewed-evidence">
+      <button
+        type="button"
+        aria-expanded={open}
+        onClick={() => setOpen(value => !value)}
+        data-testid="meaning-reviewed-toggle"
+        className="inline-flex min-h-[44px] items-center self-start rounded-[var(--r-md)] px-3 font-display text-[12.5px] font-[700] text-[var(--t1)] underline-offset-2 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--p)]"
+      >
+        {open ? '검토된 근거 예시 접기' : '검토된 근거 예시와 견주기 (선택)'}
+      </button>
+      {open && (
+        <>
+          <p className="break-keep font-body text-[12px] leading-relaxed text-[var(--t2)]" data-testid="meaning-reviewed-note">
+            핵심 내용을 뒷받침하는 예시 두 곳이에요. 다른 근거도 가능해요. 내가 짚은 문장과의 비교는 채점하거나 기록하지 않아요.
+          </p>
+          <div role="group" aria-label="근거 예시 선택" className="flex flex-wrap gap-2">
+            {([0, 1] as const).map(index => (
+              <button
+                key={index}
+                type="button"
+                aria-pressed={at === index}
+                onClick={() => setAt(index)}
+                className="inline-flex min-h-[44px] items-center gap-1.5 rounded-[var(--r-md)] border px-3 font-display text-[12.5px] font-[700] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--p)]"
+                style={at === index ? { borderColor: 'var(--p)', background: 'var(--p-light)', color: 'var(--t1)' } : { borderColor: 'var(--bd)', background: 'var(--bg)', color: 'var(--t2)' }}
+              >
+                {at === index && <Check size={13} aria-hidden />}
+                근거 예시 {index + 1}
+              </button>
+            ))}
+          </div>
+          <div className="grid gap-3 md:grid-cols-2" aria-live="polite">
+            <div className="rounded-[var(--r-md)] border border-[var(--bd)] bg-[var(--bg)] p-3">
+              <p className="mb-1 font-display text-[11.5px] font-[700] text-[var(--t2)]">내가 짚은 문장</p>
+              <blockquote className="break-words font-english text-[13.5px] leading-relaxed text-[var(--t1)]" data-testid="meaning-reviewed-learner">{sentence}</blockquote>
+            </div>
+            <div className="rounded-[var(--r-md)] border border-[var(--bd)] bg-[var(--bg)] p-3">
+              <p className="mb-1 font-display text-[11.5px] font-[700] text-[var(--t2)]">검토된 근거 예시 {at + 1}</p>
+              <blockquote className="break-words font-english text-[13.5px] leading-relaxed text-[var(--t1)]" data-testid="meaning-reviewed-quote">{quotes[at]}</blockquote>
+            </div>
+          </div>
+        </>
+      )}
+    </section>
+  )
+}
+
 export function MeaningEvidence({
   sentences,
   explanation,
@@ -52,6 +115,7 @@ export function MeaningEvidence({
   correct,
   stem = null,
   choices = null,
+  reviewedQuotes = null,
 }: {
   sentences: string[]
   explanation: string | null
@@ -63,6 +127,8 @@ export function MeaningEvidence({
   stem?: string | null
   /** 원래 선택지 그대로 — 다른 선택지 하나와 견줄 때만 쓴다. 새 정답 · 표현을 만들지 않는다 */
   choices?: string[] | null
+  /** 같은 성공 피드백·지문에 결속된 두 예시만 호출부가 검증해 준다. 없으면 기존 경험 그대로. */
+  reviewedQuotes?: readonly [string, string] | null
 }) {
   const [picked, setPicked] = useState<number | null>(null)
   const [skipped, setSkipped] = useState(false)
@@ -182,6 +248,9 @@ export function MeaningEvidence({
             해설이 말하는 근거와 내가 짚은 문장이 같은 내용을 가리키는지 견주어 보세요. 다른 문장을 다시 짚어도 돼요.
           </p>
         </div>
+      )}
+      {picked !== null && reviewedQuotes && sentences[picked] && (
+        <ReviewedEvidenceCompare key={JSON.stringify(reviewedQuotes)} sentence={sentences[picked]} quotes={reviewedQuotes} />
       )}
       {others.length > 0 && chosen && (
         <div className="flex flex-col gap-2 border-t border-[var(--bd)] pt-3" data-testid="meaning-compare">

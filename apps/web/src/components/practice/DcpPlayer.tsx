@@ -28,7 +28,7 @@ import { isUnderlineChoiceDcpType, type DcpUnderlinePayload } from '@/lib/learne
 import { gradeDcpItem, recordDcpErrorCause } from '@/lib/learner/dcp-actions'
 
 import { DcpChoiceItem, DcpInsertItem, DcpOrderItem, DcpUnderlineChoiceItem } from './DcpItems'
-import { MeaningEvidence } from './MeaningEvidence'
+import { MeaningEvidence, reviewedEvidenceQuotes } from './MeaningEvidence'
 import { insertSeamCandidates } from '@vocaflow/library-pipeline/insert-coordinates'
 import { meaningEvidenceSentences, isMeaningEvidenceType, preEvidenceSentences } from '@/lib/learner/meaning-evidence'
 import { PreEvidenceNote, preEvidenceFor, type PreEvidenceSnapshot } from './PreEvidence'
@@ -666,7 +666,7 @@ function Feedback({
         const sentences = meaningEvidenceSentences(item.type, choicePayload?.passage)
         return sentences ? (
           <MeaningEvidence
-            key={item.id}
+            key={JSON.stringify([item.id, result.attemptId, choicePayload?.passage ?? null])}
             sentences={sentences}
             explanation={pickExplanationText(result.answerKey ?? null)}
             chosen={submittedChoice(item, submitted)}
@@ -674,6 +674,7 @@ function Feedback({
             // 원래 발문 · 선택지 그대로(채점 전에도 보던 것) — 다른 선택지 하나와 견주기. 새 정답 · 조회 없음
             stem={choicePayload?.stemKo ?? null}
             choices={choicePayload?.choices ?? null}
+            reviewedQuotes={reviewedEvidenceQuotes(item.id, choicePayload?.passage, result.reviewedEvidence)}
           />
         ) : null
       })()}
