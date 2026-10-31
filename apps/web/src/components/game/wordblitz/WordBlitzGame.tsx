@@ -123,6 +123,7 @@ import {
 } from '@/components/game/_shared/gamekit';
 
 import { MISTAKE_STYLES, MistakeCompare, addMiss, type MissEntry } from './WordBlitzMistakes';
+import { buildQuestionOptions, hasSafeReverseBoard, levenshtein } from './question-options';
 
 /**
  * 정답을 이미 보여준 뒤의 입력인가(재출제 · 리빌 후 재조우 · 좁은 창의 시간 초과 · 방치).
@@ -570,22 +571,6 @@ const CARD_BY_ID: Record<string, CardDef> = Object.fromEntries(
 // ─── 유사도 (오답 후보 난이도) ────────────────────────────────────────────
 // 완전 무작위 오답은 "첫 글자만 봐도 풀림" → 인출이 아니라 스캔이 된다.
 // 철자 근접·같은 품사·같은 어미를 점수화해 후반에 강제로 섞는다.
-function levenshtein(a: string, b: string): number {
-  const m = a.length;
-  const n = b.length;
-  if (m === 0) return n;
-  if (n === 0) return m;
-  let prev = Array.from({ length: n + 1 }, (_, i) => i);
-  for (let i = 1; i <= m; i++) {
-    const cur = [i];
-    for (let j = 1; j <= n; j++) {
-      cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
-    }
-    prev = cur;
-  }
-  return prev[n];
-}
-
 function nearness(cand: Word, target: Word): number {
   const a = cand.en.toLowerCase();
   const b = target.en.toLowerCase();
@@ -622,14 +607,6 @@ function koTokens(ko: string): string[] {
  * 같은 문항에 서면 정답이 둘이 된다 — 유사도를 높인 순간 이 사고가 실제로 가능해진다.
  * 오답 후보에서 아예 제외한다. 난이도는 '닮은 것'으로 올리되 '같은 것'으로 올리지 않는다.
  */
-function koAmbiguous(cand: Word, target: Word): boolean {
-  const a = cand.ko.replace(/\s+/g, '');
-  const b = target.ko.replace(/\s+/g, '');
-  if (!a || !b) return false;
-  if (a === b || a.includes(b) || b.includes(a)) return true;
-  return levenshtein(a, b) <= 1;
-}
-
 function koNearness(cand: Word, target: Word): number {
   const a = cand.ko.replace(/\s+/g, '');
   const b = target.ko.replace(/\s+/g, '');
@@ -886,15 +863,9 @@ export function WordBlitzGame({
    * '역방향' 카드를 제안해도 되는가 — 어떤 표적을 뽑아도 **뜻이 겹치지 않는 오답**으로
    * 보드를 다 채울 수 있어야 한다. 작은 풀에서 뜻이 비슷한 단어가 몇 개만 있어도
    * 역방향 문항은 '정답이 둘'이 되거나 선택지가 줄어(=쉬워져) 배수만 챙기는 카드가 된다.
-   * 60 초과 풀은 실패 사례가 없고 O(n²) 비용만 커서 통과시킨다(마운트 1회 계산).
+   * 풀 크기와 무관하게 검사하되 표적마다 필요한 안전 후보를 찾으면 멈춘다.
    */
-  const reverseSafe = useMemo(() => {
-    if (pool.length > 60) return true;
-    const need = Math.min(maxTiles - 1, pool.length - 1);
-    return pool.every(
-      (t) => pool.filter((w) => w.en !== t.en && !koAmbiguous(w, t)).length >= need,
-    );
-  }, [pool, maxTiles]);
+  const reverseSafe = useMemo(() => hasSafeReverseBoard(pool, maxTiles), [pool, maxTiles]);
 
   const sfx = useSfx();
   const mutedRef = useRef(false);
@@ -924,7 +895,7 @@ export function WordBlitzGame({
   const [srMsg, setSrMsg] = useState('');
   const [cleared, setCleared] = useState(false);
   /** 'idle' = 연속 시간 초과로 조용히 마침. 끝화면 문구만 바뀐다(비난 없이). */
-  const [endReason, setEndReason] = useState<'lives' | 'clear' | 'idle'>('lives');
+  const [endReason, setEndReason] = useState<'lives' | 'clear' | 'idle' | 'options'>('lives');
   const [finalBest, setFinalBest] = useState<{ prev: number | null; improved: boolean }>({
     prev: null,
     improved: false,
@@ -1081,33 +1052,9 @@ export function WordBlitzGame({
    */
   const buildOptions = useCallback(
     (target: Word, tiles: number, hardness: number, form: Form, forceNearest: boolean): Word[] => {
-      const all = pool.filter((w) => w.en !== target.en);
-      // 역방향은 타일이 ko — 뜻이 사실상 같은 후보를 빼야 '정답 둘'이 안 생긴다.
-      const safe = form === 'en' ? all.filter((w) => !koAmbiguous(w, target)) : all;
-      // v08.2 — 종전에는 안전 후보가 tiles−1 에 모자라면 통째로 원본(모호한 후보 포함)으로
-      // 되돌렸다. 작은 풀에서는 그 분기가 실제로 열려 '정답이 둘로 보이는 문항'이 생긴다.
-      // 이제는 **선택지를 한두 개 줄여서라도** 안전 후보만 쓴다 — 3지선다가 정답 둘보다 낫다.
-      // ('역방향' 카드 자체가 reverseSafe 게이트를 통과해야 나오므로 여기 걸리는 일은 사실상 없다.)
-      const others = safe.length >= 2 ? safe : all;
-      const n = clamp(Math.min(tiles, others.length + 1), 2, tiles);
-      if (others.length <= n - 1) return shuffle([target, ...others]);
-      const want = clamp(hardness, 0, n - 1);
-      let similar: Word[] = [];
-      if (want > 0) {
-        const near = form === 'en' ? koNearness : nearness;
-        const ranked = [...others].sort((a, b) => near(b, target) - near(a, target));
-        // want=1 → 상위 3, want=2 → 상위 4, want=4 → 상위 7. others 가 9여도 전체가 되지 않는다.
-        // v08.2 — 풀이 작으면 그 값이 others 를 통째로 덮어 다시 무작위와 같아진다(E4 재발).
-        // 밴드는 **가능한 한 최소 1개를 밖에 남긴다**: others 5 · want 3 이면 상위 4에서 뽑는다.
-        const bandCap = Math.max(want + 1, others.length - 1);
-        const bandSize = clamp(Math.min(Math.ceil(want * 1.5) + 1, bandCap), want + 1, others.length);
-        const band = ranked.slice(0, bandSize);
-        const forced = forceNearest ? band.slice(0, 1) : [];
-        similar = [...forced, ...shuffle(band.slice(forced.length)).slice(0, want - forced.length)];
-      }
-      const chosenSet = new Set(similar.map((w) => w.en));
-      const rest = shuffle(others.filter((w) => !chosenSet.has(w.en))).slice(0, n - 1 - similar.length);
-      return shuffle([target, ...similar, ...rest]);
+      return buildQuestionOptions(pool, target, tiles, hardness, form, forceNearest, {
+        shuffle, clamp, nearness, koNearness,
+      });
     },
     [pool],
   );
@@ -1154,7 +1101,16 @@ export function WordBlitzGame({
       // 그대로 두면 '역방향'이 난이도를 **낮추면서** 배수를 주는 공짜 카드가 된다(E1·E2).
       const baseHard = hardnessFor(progressAt(shotNo, totalShots)) + (form === 'en' ? 1 : 0);
       const options = buildOptions(target, n, baseHard + m.confuse, form, m.confuse > 0 || form === 'en');
-      // 창은 **실제로 렌더될 타일 수**로 잰다 — 안전 후보가 모자라 보드가 줄면 여유도 줄어야 한다.
+      if (form === 'en' && options.length !== n) {
+        // Do not publish/grade a deficient board or keep a reverse bonus on a different direction.
+        setEndReason('options');
+        setCleared(false);
+        setPhase('done');
+        setQuestion(null);
+        questionRef.current = null;
+        return;
+      }
+      // 창은 **실제로 렌더될 타일 수**로 잰다.
       const windowMs = windowFor(m, shotNo, totalShots, form, promptText, options.length);
 
       keyRef.current += 1;
@@ -1442,13 +1398,13 @@ export function WordBlitzGame({
 
   // ── 최종 기록 제출 ──
   useEffect(() => {
-    if (phase !== 'done') return;
+    if (phase !== 'done' || endReason === 'options') return;
     const r = best.submit(scoreRef.current);
     setFinalBest({ prev: r.prev, improved: r.improved });
     if (cleared) sfx.fanfare();
     // best.submit 은 렌더마다 새 함수 — phase 전이 1회만 돌게 의도적으로 제외한다.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [phase]);
+  }, [phase, endReason]);
 
   // ── 마운트 / 정리 ──
   useEffect(() => {
@@ -1624,7 +1580,9 @@ export function WordBlitzGame({
               ? '끝까지 버텼어요'
               : endReason === 'idle'
                 ? '잠시 쉬었다 이어가요'
-                : '오늘 잘 마쳤어요'
+                : endReason === 'options'
+                  ? '뜻이 겹쳐 이번 판을 멈췄어요'
+                  : '오늘 잘 마쳤어요'
           }
           celebrate={cleared}
           badge={badge}
@@ -1634,7 +1592,7 @@ export function WordBlitzGame({
             { num: `🔥 ${combo.best}`, label: '최고 콤보' },
             { num: `${Math.min(stage + 1, stages)}/${stages}단계`, label: `배수 ×${mods.mult.toFixed(2)}` },
           ]}
-          best={{ prev: finalBest.prev, now: score, label: '점수', improved: finalBest.improved }}
+          best={endReason === 'options' ? undefined : { prev: finalBest.prev, now: score, label: '점수', improved: finalBest.improved }}
           restartLabel="한 판 더"
           restartHint={restartHint}
           reveal={
