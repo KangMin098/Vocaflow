@@ -78,6 +78,19 @@ describe('잠정 첫 목표 토글', () => {
     expect(h.actions.gradeDcpItem).not.toHaveBeenCalled()
     expect(h.actions.recordDcpErrorCause).not.toHaveBeenCalled()
   })
+  it('목표 선택과 무관하게 완료 화면의 선택적 공개 목록 링크만 전달한다', () => {
+    render(true, false)
+    render(true, true)
+    for (const props of h.dcp) {
+      expect(props.doneChoice).toEqual({ href: '/library/scripts', label: '다른 짧은 글 살펴보기' })
+      expect(props.backHref).toBe('#fit-reading-trial')
+      expect(props.backCta).toBe('체험 닫기')
+      expect(props.revisit).toBe(true)
+      expect(props.onBack).toBeTypeOf('function')
+    }
+    expect(h.actions.gradeDcpItem).not.toHaveBeenCalled()
+    expect(h.actions.recordDcpErrorCause).not.toHaveBeenCalled()
+  })
   it('저장소를 쓰지 않는다(localStorage · sessionStorage · cookie · learning_goal 없음)', () => {
     const src = fs.readFileSync(path.join(__dirname, '../../../components/textfit/ReadingTrial.tsx'), 'utf8')
     expect(src).not.toMatch(/localStorage|sessionStorage|document\.cookie|learning_goal|supabase/)

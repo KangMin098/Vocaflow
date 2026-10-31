@@ -99,6 +99,7 @@ export function ReadingTrial() {
             revisit
             causeChips={false}
             doneCopy={trialDoneCopy}
+            doneChoice={{ href: '/library/scripts', label: '다른 짧은 글 살펴보기' }}
             backHref="#fit-reading-trial"
             backCta="체험 닫기"
             onBack={close}
