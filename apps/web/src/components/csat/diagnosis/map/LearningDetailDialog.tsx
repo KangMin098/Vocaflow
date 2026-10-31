@@ -2,7 +2,7 @@
 // One persistent dialog for map TASKs, linked workspaces, evidence and editable plans.
 'use client'
 
-import { ArrowRight, ClipboardList, FileSearch, LayoutList, PlayCircle, Info, Target } from 'lucide-react'
+import { ArrowRight, ClipboardList, FileSearch, LayoutList, PlayCircle, Target } from 'lucide-react'
 import Link from 'next/link'
 import { useEffect, useRef, type KeyboardEvent } from 'react'
 import { track } from '@/lib/analytics/client'
@@ -18,6 +18,8 @@ import { withMapReturn } from '@/lib/csat/map-return'
 import { MapDialog } from './MapDialog'
 import { BLOCKED_LABEL, EVIDENCE_V62_LABEL, NEED_V62_LABEL, TaskInspector, type ReturnRef } from './TaskInspector'
 import { WorkspaceContent } from './WorkspaceModal'
+import { TaskLearningScene } from './TaskLearningScene'
+import { VocabLearningCard } from './VocabLearningCard'
 import { Amount, StageTrack, wsIcon, WS_STATE_LABEL } from './WorkspaceList'
 import d from './detail.module.css'
 import p from './popup.module.css'
@@ -61,7 +63,7 @@ export function LearningDetailDialog({ state, ins, row, rows, view, data, past, 
     head={<>
       <span className={d.identityIcon} aria-hidden="true">{taskMode ? ins.task.display : <Icon size={18} />}</span>
       <div className={d.identity}><span className={d.eyebrow}>{taskMode ? `${DOMAIN_NAME[ins.task.domain]} · 학습지도` : '학습 Workspace'}</span><h2 id="learning-detail-title" className={d.title}>{title}</h2></div>
-      {row && <span className={d.state}>{WS_STATE_LABEL[row.state]}</span>}
+      {!taskMode && row && <span className={d.state}>{WS_STATE_LABEL[row.state]}</span>}
     </>}
     navigation={<div className={d.tabs} role="tablist" aria-label="학습 상세 보기">{tabs.map(t => <button key={t.id} id={`detail-tab-${t.id}`} type="button" role="tab" aria-selected={tab === t.id} aria-controls="learning-detail-panel" tabIndex={tab === t.id ? 0 : -1} disabled={t.id === 'plan' && !hasPlan} className={d.tab} onClick={() => selectTab(t.id)} onKeyDown={onKey} data-testid={t.id === 'plan' ? 'ws-tab-plan' : t.id === 'overview' ? 'ws-tab-overview' : 'detail-tab-evidence'}><t.Icon size={15} aria-hidden="true" />{t.label}</button>)}</div>}
     foot={<><span className={d.footNote}>{past ? '과거 기준 · 보기 전용' : '실제 수행 기록 기준'}</span>{next && !past ? <Link className={p.pillBtn} data-testid="ws-modal-next" href={withMapReturn(next.href, outgoingCtx(data.v4?.saved, state.task ?? row?.next?.task ?? ins.task.id, row?.id ?? null))}><PlayCircle size={14} aria-hidden="true" />{next.label}<ArrowRight size={14} aria-hidden="true" /></Link> : <button type="button" className={p.pillBtn} onClick={onClose}>닫기</button>}</>}
@@ -69,13 +71,15 @@ export function LearningDetailDialog({ state, ins, row, rows, view, data, past, 
     <div ref={panelRef} id="learning-detail-panel" role="tabpanel" aria-labelledby={`detail-tab-${tab}`} className={d.panel} data-tab={tab}>
       {tab === 'evidence' ? <div className={d.evidence}><TaskInspector key={ins.task.id} embedded ins={ins} view={view} data={data} past={past} restoreWs={row?.id ?? null} planOpen={false} onTogglePlan={id => onPickWorkspace(id, 'plan')} returned={notes} returnRef={returnRef} /></div> : <>
         {tab === 'overview' && taskMode && <div className={d.taskOverview}>
-          <section className={d.summary} aria-labelledby="detail-task-summary"><h3 id="detail-task-summary" className={d.sectionTitle}><Target size={18} aria-hidden="true" />{title}</h3><dl className={d.facts}><div><dt>지금 근거</dt><dd data-testid="pop-evidence">{EVIDENCE_V62_LABEL[ins.now.evidence]}</dd></div><div><dt>목표까지</dt><dd>{ins.now.need ? NEED_V62_LABEL[ins.now.need] : view.toBe ? '이 목표에서 지금 요구 없음' : '목표를 정하면 보여요'}</dd></div></dl><details className={d.fold}><summary><Info size={14} aria-hidden="true" />무엇을 확인하나요?</summary><p className="break-keep">{taskOf(ins.task.id).learner_criterion}</p></details><button type="button" className={d.textButton} onClick={() => selectTab('evidence')} data-testid="pop-detail"><FileSearch size={15} aria-hidden="true" />기출 근거와 학습 경로<ArrowRight size={14} aria-hidden="true" /></button></section>
-          <section className={d.connections} aria-labelledby="detail-workspaces"><h3 id="detail-workspaces">연결 Workspace</h3>{links.length ? links.map(link => { const target = rows.find(r => r.id === link.id)!; const WsIcon = wsIcon(target.id); return <button key={link.id} type="button" className={d.connection} onClick={() => onPickWorkspace(link.id)} data-testid="detail-workspace-link"><WsIcon size={19} aria-hidden="true" /><span><strong>{target.name}</strong><small>{link.link === 'core' ? '중심 TASK' : '지원 TASK'} · {WS_STATE_LABEL[target.state]}</small></span><ArrowRight size={14} aria-hidden="true" /></button> }) : <p data-testid="pop-no-ws">{ins.task.hold ? '측정 방법이 정해지면 Workspace가 생겨요.' : '이 TASK를 다루는 자료를 준비하고 있어요. 부족하다는 뜻은 아니에요.'}</p>}</section>
+          <TaskLearningScene task={ins.task.id} criterion={taskOf(ins.task.id).learner_criterion}/>
+          <section className={d.recordStrip} aria-label="내 확인 상태"><Target size={18} aria-hidden="true"/><div><span data-testid="pop-evidence">{EVIDENCE_V62_LABEL[ins.now.evidence]}</span>{ins.now.need && <small>{NEED_V62_LABEL[ins.now.need]}</small>}</div><button type="button" className={d.textButton} onClick={() => selectTab('evidence')} data-testid="pop-detail">내 기록·기출 보기<ArrowRight size={14} aria-hidden="true"/></button></section>
+          {ins.task.id==='v.core_meaning' && !past && <VocabLearningCard compact kind="support" taskName={title} ctx={outgoingCtx(data.v4?.saved, ins.task.id, row?.id??null)}/>}
+          <section className={d.connections} aria-labelledby="detail-workspaces"><h3 id="detail-workspaces">함께 연습할 학습 묶음</h3>{links.length ? links.map(link => { const target = rows.find(r => r.id === link.id)!; const WsIcon = wsIcon(target.id); return <button key={link.id} type="button" className={d.connection} onClick={() => onPickWorkspace(link.id)} data-testid="detail-workspace-link"><WsIcon size={19} aria-hidden="true" /><span><strong>{target.name}</strong><small>{link.link === 'core' ? '이 힘을 중심으로 연습해요' : '다른 힘과 함께 연습해요'}</small></span><ArrowRight size={14} aria-hidden="true" /></button> }) : <p data-testid="pop-no-ws">이 학습의 자료를 준비하고 있어요.</p>}</section>
         </div>}
-        {row ? <>
+        {row && (!taskMode || tab==='plan') ? <>
           {tab === 'overview' && <div className={d.workspaceStrip}><strong>{row.name}</strong><StageTrack row={row} /><Amount row={row} /></div>}
           <div className={tab === 'overview' ? d.workspaceOverview : d.plan}><WorkspaceContent row={row} view={view} data={data} past={past} goal={goal} reason={reason} tab={tab === 'plan' ? 'plan' : 'overview'} onPickTask={onPickTask} returned={returned} /></div>
-        </> : <section className={d.empty}><h3>학습 자료 준비 상태</h3><p>{BLOCKED_LABEL[ins.blocked ?? 'no_next_activity']}</p></section>}
+        </> : !taskMode ? <section className={d.empty}><h3>학습 자료 준비 상태</h3><p>{BLOCKED_LABEL[ins.blocked ?? 'no_next_activity']}</p></section> : null}
       </>}
     </div>
   </MapDialog>

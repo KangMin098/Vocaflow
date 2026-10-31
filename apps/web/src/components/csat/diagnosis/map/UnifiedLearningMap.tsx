@@ -350,7 +350,7 @@ function UnifiedLearningMapView({ data, mode, recordHref, asOf, restore = null, 
         <div className={u.canvasHead}>
           <h2 id="umap-h" className={u.h}>학습지도</h2>
           <p className={u.headNote}>
-            영역 {graph.domains.length} · TASK {graph.counts.tasks}(측정 중 {graph.counts.nonHold} · 보류 {graph.counts.hold}) · 번호 = 먼저 볼 순서
+            영역 {graph.domains.length} · 학습 항목 {graph.counts.tasks} · 번호 = 먼저 볼 순서
             <a href="#ws-h" className={u.wsJump} data-testid="umap-ws-jump" onClick={(e) => {
               e.preventDefault()
               const heading = document.getElementById('ws-h')
@@ -460,7 +460,7 @@ function UnifiedLearningMapView({ data, mode, recordHref, asOf, restore = null, 
           <span className={u.lgItem}><span className={u.lgCore} aria-hidden="true" />중심</span>
           <span className={u.lgItem}><span className={u.lgSupport} aria-hidden="true" />지원</span>
           <span className={u.lgItem}><span className={u.lgSolid} aria-hidden="true" />구성 연결</span>
-          <span className={u.lgItem}><span className={u.lgDash} aria-hidden="true" />연구 중</span>
+          <span className={u.lgItem}><span className={u.lgDash} aria-hidden="true" />확인 중인 연결</span>
           <span className={u.lgItem}><span className={u.lgInt} aria-hidden="true" />통합 관찰</span>
         </p>
         </div>
@@ -488,9 +488,9 @@ function UnifiedLearningMapView({ data, mode, recordHref, asOf, restore = null, 
         <LearningDetailDialog
           state={modal} ins={ins} row={modalRow} rows={rows} view={view} data={data} past={past} goal={g.goal}
           reason={modalRow?.id === view.plan.primary?.id && view.plan.reason ? REASON_LABEL[view.plan.reason] : null}
-          notes={restore?.mapTask === selected ? notes : null}
+          notes={restore?.mapTask === selected && (restore.mapItem || restore.mapAttempt) ? notes : null}
           returnRef={restore ? { item: restore.mapItem ?? null, attempt: restore.mapAttempt ?? null } : null}
-          returned={restore?.mapTask && modalRow && (modalRow.core.includes(restore.mapTask as TaskId) || modalRow.support.includes(restore.mapTask as TaskId)) ? { task: restore.mapTask as TaskId, lines: returnLinesFor(restore.mapTask as TaskId, view, data, modalRow.id, notes, { item: restore.mapItem ?? null, attempt: restore.mapAttempt ?? null }) } : null}
+          returned={restore?.mapTask && (restore.mapItem || restore.mapAttempt) && modalRow && (modalRow.core.includes(restore.mapTask as TaskId) || modalRow.support.includes(restore.mapTask as TaskId)) ? { task: restore.mapTask as TaskId, lines: returnLinesFor(restore.mapTask as TaskId, view, data, modalRow.id, notes, { item: restore.mapItem ?? null, attempt: restore.mapAttempt ?? null }) } : null}
           onTab={(tab) => setModal(current => current ? { ...current, tab } : null)}
           onClose={closeModal}
           onPickTask={(id) => chooseTask(id, true)}

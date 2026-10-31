@@ -115,7 +115,7 @@ describe('Codex P2 — 화면 원장에 연구 사례 지문 키가 실린다', 
     expect(loadSrc).not.toContain('compactLedger(studyLedger, assessCandidates)')
     expect(loadSrc).not.toContain('loadExposureLedger(db, userId, ledgerCandidates)')
     expect(loadSrc).toContain('executableTransferTargets(targets, assessmentExposure)')
-    expect(src).toContain("exposure: data.v4?.assessmentExposure ?? { status: 'error', failed: [] }")
+    expect(src).not.toContain('supplyFor(') // supply diagnostics belong to administration, not learner links.
   })
   it('압축 후보에 연구 사례가 있으면 그 지문 키가 남는다(없으면 사라진다)', () => {
     const full: ExposureLedger = { status: 'ok', events: [], passageKeys: { '2026#22': 'a', '2015#32': 'b' } }

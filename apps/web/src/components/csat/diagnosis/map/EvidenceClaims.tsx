@@ -8,6 +8,19 @@ import type { AttemptEvidence, EvidenceView } from '@/lib/csat/map/v62/evidence-
 import { CURRENT_CHECK_LABEL } from '@/lib/csat/map/v62/evidence-claims'
 
 import u from './unified.module.css'
+import d from './detail.module.css'
+import { CircleCheck, Wrench, Repeat2, Clock3 } from 'lucide-react'
+
+/** Learner popup projection: no annotation, qualification, delivery or review diagnostics. */
+export function LearnerEvidenceSummary({e}:{e:EvidenceView}) {
+  const rows=[
+    {name:'혼자 확인',Icon:CircleCheck,value:e.ledger==='unknown'?'기록 확인 필요':CURRENT_CHECK_LABEL[e.currentCheck.status]},
+    {name:'바로잡기',Icon:Wrench,value:REPAIR_LABEL[e.instructionPath.repair]},
+    {name:'다른 글 적용',Icon:Repeat2,value:transferText(e)},
+    {name:'다른 날 다시 확인',Icon:Clock3,value:'아직 확인 기록 없음'},
+  ]
+  return <div className={d.recordSummary} data-testid="learner-evidence-summary"><ul>{rows.map(r=><li key={r.name}><r.Icon size={19} aria-hidden="true"/><span>{r.name}</span><strong>{r.value}</strong></li>)}</ul><p>연습한 기록과 혼자 판단한 기록을 따로 살펴봐요.</p></div>
+}
 
 const TRANSFER_LABEL: Record<EvidenceView['newPassageTransfer']['status'], string> = {
   none: '아직 없어요',

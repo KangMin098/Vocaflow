@@ -16,6 +16,7 @@ test.beforeEach(async({page})=>{
 test('dynamic task selection changes learning meaning and related paths without grading clicks',async({page})=>{
   await page.getByRole('button',{name:/문맥 의미 선택/}).first().click()
   await expect(page.locator('#managed-task-title')).toHaveText('문맥 의미 선택')
+  await page.getByText('연습 방법·확인 범위',{exact:true}).click()
   await expect(page.getByText('별도 예문: The objective is clear.',{exact:false})).toBeVisible()
   expect(new URL(page.url()).searchParams.get('map_task')).toBe('v.contextual_sense')
   await page.getByRole('button',{name:'학습 묶음',exact:true}).click()

@@ -303,6 +303,8 @@ export type PublicEvent =
         source?: 'task' | 'workspace'
         tab?: 'overview' | 'evidence' | 'plan'
         view?: 'board' | 'list' | 'workspace' | 'map'
+        /** Authored learning-map example comparison; navigation only, never mastery. */
+        comparison?: 0 | 1
       }
     }
   /** 문항 해설에서 목록으로 돌아갔다(막다른 길 해소). */

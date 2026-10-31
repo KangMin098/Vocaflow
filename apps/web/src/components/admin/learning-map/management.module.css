@@ -8,8 +8,11 @@
   font-family: var(--font-body);
   font-size: 14px;
   word-break: keep-all;
-  max-width: 1600px;
-  margin: 0 auto;
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+  align-self: stretch;
+  margin: 0;
   padding: 0 0 32px;
 }
 .root :is(button,input,select,textarea,a) { font: inherit; }

@@ -142,7 +142,7 @@ function TaskSupplyCard({ task, template, planSaved, past, ctx, kind = 'core', t
           <h3 id={hid} className={p.cardTitle}>{kind === 'support' ? <>받은 자료 · 보조 TASK {taskName ?? task}</> : kind === 'instructional' ? <>학습 자료 · {taskName ?? task}</> : '받은 자료'}</h3>
           {kind === 'instructional'
             ? <p className={p.cardDesc} data-testid={tid('ws-authored-scope')}>원리 설명 · 안내 연습으로 배우는 자료예요. 이 힘의 혼자 확인은 아직 준비 중이라 여기서 받은 풀이는 연습 기록으로만 남고, 이 묶음의 계획 · 확인 결과는 바뀌지 않아요.</p>
-            : <p className={p.cardDesc}>지금 계획에 맞춰 검수 · 승인된 자료만 받아요. 혼자 확인 · 다른 글 적용 자료는 처음 보는 글이에요.</p>}
+            : <p className={p.cardDesc}>지금 계획에 맞는 자료로 연습해요. 혼자 확인할 때는 처음 보는 글을 풀어요.</p>}
         </div>
         {listed.status === 'installed' && !past && (
           <button type="button" className={p.whitePill} onClick={request} disabled={busy || !planSaved} data-testid={tid('ws-authored-request')}
@@ -153,7 +153,7 @@ function TaskSupplyCard({ task, template, planSaved, past, ctx, kind = 'core', t
         )}
       </div>
       {listed.status === 'loading' && <p className={p.cardDesc} role="status">불러오는 중…</p>}
-      {listed.status === 'not_installed' && <p className={p.cardDesc} data-testid={tid('ws-authored-preparing')}>자료 공급을 준비하고 있어요 — 승인된 자료가 생기면 여기서 받을 수 있어요.</p>}
+      {listed.status === 'not_installed' && <p className={p.cardDesc} data-testid={tid('ws-authored-preparing')}>이 학습의 자료를 준비하고 있어요.</p>}
       {listed.status === 'error' && (
         <div className={p.cardDesc} role="alert">
           <p>받은 자료를 불러오지 못했어요. 잠시 뒤 다시 확인해 주세요.</p>

@@ -3,6 +3,8 @@
 레퍼런스는 전체 화면의 복제 대상이 아니다. 무엇을 채택하고 무엇을 적용하지 않을지 적는다.
 현재 저장소에 있는 근거부터 사용한다. 이미지가 오래됐으면 해당 화면을 새로 캡처한다.
 
+2026-11-01 학습지도 팝업 재설계: [Tines 3B 공개 제품 화면](https://www.tines.com/3b/)과 [IT frontend 공개 예시](https://www.tines.com/v5-assets/images/home/team-tabs/it-frontend.jpg)를 직접 확인했다. 짧은 라벨·한눈에 비교할 수 있는 구획·선택/상태의 시각 차이와, 기존 `refs/3b/access-map/spec.json`의 680×760 모달·고정 머리/바닥·단일 내부 스크롤을 적용한다. 참조의 관리용 KPI·로그·장식 삽화는 학습자에게 옮기지 않는다. 학습 장면의 두 문장/낱말과 의미 연결은 Vocaflow 교수 목적에 맞춘 번안이다. `stone-spinach.3b.dev` 내부는 이 회차에 접근하지 못했으므로 로그인한 참조 팝업을 새로 실측했다고 주장하지 않는다. 공개 이미지와 제품의 변경 전후 캡처는 로컬 `docs/design/shots/learning-map-management/`에서 확인하며 커밋하지 않는다.
+
 2026-10-31 학습지도 관리자 스타일 보완: [Interface Design](https://github.com/Dammyjay93/interface-design/blob/main/.claude/skills/interface-design/SKILL.md)의 시각 위계·일관된 밀도·입력/미리보기 지면 구분을 참고했다(`lazyweb-apply-design-best-practices`로 원문 확인). 적용 범위는 `/admin/csat/learning-map`이다. 기존 3B 관리자 먹색·Inter·의미색 토큰을 유지하며 외부 스킬의 서체 교체·전체 관리자 재설계·새 패키지는 채택하지 않았다. 정의 선택/편집/학습자 미리보기의 세 영역과 상태/주요 행동을 구분하고 긴 검사 목록은 키보드로도 스크롤한다. 이 화면의 별도 골든 및 외부 포트폴리오 비교 기준은 없으며, 같은 인증 상태의 변경 전후 1280/1440px 캡처로 확인한다. 캡처는 `docs/design/shots/learning-map-management-before-style/`와 `docs/design/shots/learning-map-management/`의 로컬 파일이며 커밋하지 않는다.
 
 | 근거 | 참고하는 부분 | 적용 범위 |
