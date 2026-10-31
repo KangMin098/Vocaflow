@@ -3,6 +3,8 @@
 레퍼런스는 전체 화면의 복제 대상이 아니다. 무엇을 채택하고 무엇을 적용하지 않을지 적는다.
 현재 저장소에 있는 근거부터 사용한다. 이미지가 오래됐으면 해당 화면을 새로 캡처한다.
 
+2026-10-31 학습지도 관리자 스타일 보완: [Interface Design](https://github.com/Dammyjay93/interface-design/blob/main/.claude/skills/interface-design/SKILL.md)의 시각 위계·일관된 밀도·입력/미리보기 지면 구분을 참고했다(`lazyweb-apply-design-best-practices`로 원문 확인). 적용 범위는 `/admin/csat/learning-map`이다. 기존 3B 관리자 먹색·Inter·의미색 토큰을 유지하며 외부 스킬의 서체 교체·전체 관리자 재설계·새 패키지는 채택하지 않았다. 정의 선택/편집/학습자 미리보기의 세 영역과 상태/주요 행동을 구분하고 긴 검사 목록은 키보드로도 스크롤한다. 이 화면의 별도 골든 및 외부 포트폴리오 비교 기준은 없으며, 같은 인증 상태의 변경 전후 1280/1440px 캡처로 확인한다. 캡처는 `docs/design/shots/learning-map-management-before-style/`와 `docs/design/shots/learning-map-management/`의 로컬 파일이며 커밋하지 않는다.
+
 | 근거 | 참고하는 부분 | 적용 범위 |
 |---|---|---|
 | [01-research](01-research.md) | 기존 조사와 시각 정체성의 근거 | 외부 사례의 현재 모습·링크는 다시 확인 |
