@@ -156,6 +156,7 @@ export function ArticlePracticeBridge({
       doneCopy={articlePracticeDoneCopy}
       nextChoice={ARTICLE_NEXT_CHOICE}
       doneChoice={articleVocabDoneChoice(textId, vocab)}
+      answeringReference={readingText ? <ArticleReadingReference text={readingText} /> : undefined}
       afterFeedback={readingText ? <ArticleReadingReference text={readingText} /> : undefined}
       // R0-REVISIT-READ-01 — 완료 뒤 다시 보기에도 같은 검증 본문(새 조회 없음 · 접힌 채 시작)
       revisitExtra={readingText ? <ArticleReadingReference text={readingText} /> : undefined}

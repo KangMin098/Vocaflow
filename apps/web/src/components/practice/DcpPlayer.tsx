@@ -51,6 +51,7 @@ export function DcpPlayer({
   nextChoice,
   doneChoice,
   afterFeedback,
+  answeringReference,
   preEvidence = false,
   revisitExtra,
   feedbackFocus = false,
@@ -101,6 +102,12 @@ export function DcpPlayer({
    * 문항마다 새로 그린다(key) · 완료 뒤 다시 보기에는 넣지 않는다.
    */
   afterFeedback?: ReactNode
+  /**
+   * 답을 고르는 동안의 참고 영역(opt-in) — 기사 연습 다리만 검증한 원문을 넣는다.
+   * 채점 대기에도 같은 문항의 펼침 상태를 유지하고, 다음 문항에서는 접힌 채 새로 시작한다.
+   * 채점 뒤·완료·다시 보기에는 넣지 않는다(각각의 기존 보조 영역을 쓴다).
+   */
+  answeringReference?: ReactNode
   /**
    * R0-PRE-EVIDENCE-01 — 제목 · 주제 문항의 제출 전 선택적 본문 짚기(opt-in). 기사 연습 다리만 켠다.
    * 짚은 문장은 grade · onGraded 에 넣지 않는다 — 성공한 피드백과 메모리 안의 같은 재방문 기록에만 둔다.
@@ -452,6 +459,11 @@ export function DcpPlayer({
           />
         )}
       </div>
+      {(phase === 'answering' || phase === 'grading') && answeringReference && (
+        <div key={`answering-reference-${idx}-${item.id}`}>
+          {answeringReference}
+        </div>
+      )}
     </section>
   )
 }
