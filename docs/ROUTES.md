@@ -475,6 +475,10 @@ POST `{ id, action: "revalidate" }`: 원문을 보존하고 한 행의 판정 �
 
 ### `/api/admin/csat/*` (2)
 
+2026-10-31 추가: `/admin/csat/learning-map` — 교육체계·학습 구성·개정/적용·운영 확인. `GET /api/admin/csat/learning-map`은 admin/curator 조회(선택 `?release=<uuid>` 과거판), `POST`는 active admin만 개정 생성·저장·검수·적용·복귀. 같은 출처·저장 revision·기준 적용판을 확인한다. 일반 학습자 접근은 401/403이다.
+
+학습자 `/csat/map-plan`과 `GET|POST /api/csat/learning-map/plan` — 본인만 자료 계획 조회·저장. 현재 공개판의 자료 구성은 서버가 결정하며 계획에 적용판을 결속한다. `/csat/diagnosis?tab=map&map_legacy=1`은 기존 평가·저장 계획을 잇는 호환 경로다. 과거 기준 `asof`는 기존 재분석 계약을 유지한다. 새 경로의 학습자 근거·정답 공개 및 자료 권리 검사는 기존 실행 화면에서 유지한다.
+
 | 경로 | 비고 |
 |---|---|
 | `GET /api/admin/csat/items` | 문항 감사 802행 — 검수 통과와 별개로 여섯 칸(정답 근거·근거 인용·오답 배제·절차·어휘·시간)이 찼는지 판정한다. `?item=<id>` 는 그 문항의 분석 전문. 평가원 지문·선지 원문은 조회 컬럼에 없다 |

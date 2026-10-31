@@ -298,3 +298,6 @@ apps/web/output/goal-outcome-*
 
 # 학습 지도 데이터 확대 — 원문 · 정답이 든 로컬 입력(커밋 금지)
 scripts/csat/map/v62/data/local/
+
+# Generated isolated learning-map browser harness (no source artifacts).
+/apps/web/test-results-csat-map-management/

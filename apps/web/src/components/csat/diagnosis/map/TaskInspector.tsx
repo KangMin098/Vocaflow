@@ -17,7 +17,7 @@ import type { MapPageData } from '@/lib/csat/map/load'
 import { withMapReturn } from '@/lib/csat/map-return'
 import { studyHref, studyVersionsOf } from './study-av'
 import { outgoingCtx } from '@/lib/csat/map/v62/return-ctx'
-import { BEHAVIORS, BEHAVIOR_STATUS_LABEL, researchFor } from '@/lib/csat/map/v62/research'
+import { BEHAVIORS, BEHAVIOR_STATUS_LABEL } from '@/lib/csat/map/v62/research'
 import { studyItemsFor } from '@/lib/csat/map/v62/study-items'
 import { ranksOf } from '@/lib/csat/map/v62/rank'
 import { entriesFor, researchTypeOf } from '@/lib/csat/bridge/entry'
@@ -44,20 +44,12 @@ function learnerText(s: string | null | undefined): string {
   return (s ?? '').replace(/\s*\([^)]*[A-Za-z]{4,}[^)]*\)/g, '').split('·').map((x) => x.trim()).filter((x) => x && !/[A-Za-z]{4,}/.test(x)).join(' · ')
 }
 
-const REL_LABEL: Record<string, string> = { direct: '직접 관련', indirect: '간접 관련', not_applicable: '관련 없음', unknown: '판단 보류' }
-const ROLE_LABEL: Record<string, string> = { model_explanation: '모델 설명', guided_practice: '지도 연습', independent_check: '독립 확인', transfer: '전이', delayed_check: '지연 확인', source_analysis: '원문 분석' }
 // 문항 유형 코드 → 학습자 말(연구 원장 코드 그대로 보이지 않게)
-const TYPE_LABEL: Record<string, string> = {
-  'R-TOPIC': '주제', 'R-TITLE': '제목', 'R-CLAIM': '주장', 'R-GIST': '요지', 'R-PURPOSE': '목적', 'R-MOOD': '심경', 'R-FACT': '내용 일치', 'R-CHART': '도표',
-  'R-BLANK': '빈칸', 'R-BLANK2': '빈칸', 'R-ORDER': '순서', 'R-INSERT': '삽입', 'R-GRAMMAR': '어법', 'R-VOCAB': '어휘', 'R-SUMMARY': '요약', 'R-IRRELEVANT': '무관한 문장',
-}
 import type { V4View } from '@/lib/csat/map/v4/compose'
 import { DOMAIN_NAME, linesOfTask, taskOf, templateOf } from '@/lib/csat/map/v4/definition'
 import { NEED_LABEL } from '@/lib/csat/map/v4/to-be'
 import { STAGE_BLOCKED_LABEL, STAGE_LABEL, type StageKey } from '@/lib/csat/map/v4/workspace'
-import { GAP_LABEL, type LedgerKey } from '@/lib/csat/map/v62/coverage'
-import { DOMAIN_QUESTION, type InspectorEvidence, type ResearchFlag, type TaskInspectorDTO } from '@/lib/csat/map/v62/graph'
-import type { SupportStatus } from '@/lib/csat/map/v62/inventory'
+import { DOMAIN_QUESTION, type InspectorEvidence, type TaskInspectorDTO } from '@/lib/csat/map/v62/graph'
 import type { NotActionableReason } from '@/lib/csat/map/v62/rank'
 import { MAINTAIN_PASSED_LABEL } from '@/lib/csat/map/v62/maintenance-state'
 
@@ -93,22 +85,6 @@ export const BLOCKED_LABEL: Record<NotActionableReason, string> = {
   no_next_activity: '지금 바로 할 활동은 없어요',
   // T-0082 — 지금 확인 통과 · 유지 확인 기준 미정(앞 단계 미완료 · 숙달 아님)
   maintain_pending: MAINTAIN_PASSED_LABEL,
-}
-
-const FLAG_LABEL: Record<ResearchFlag, string> = {
-  independence_hold: '다른 TASK 와 따로 관찰되는지 연구 중',
-  reclassification_candidate: '분류를 다시 검토하는 중',
-  definition_split_candidate: '정의를 나누어 볼지 연구 중',
-  inference_gate_pending: '추론 분류 연구 게이트 전',
-}
-
-const SUPPORT_LABEL: Record<SupportStatus, string> = { supported: '지원', partial: '일부 지원', unsupported: '아직 없음', unknown: '확인 전' }
-const LEDGER_LABEL: Record<Exclude<LedgerKey, 'ExamInventoryCoverage'>, string> = {
-  ReasoningCoverage: '기출 분석',
-  TaskLinkCoverage: '기출 ↔ TASK 연결',
-  InstructionCoverage: '학습 방법 · 자료',
-  AssessmentCoverage: '직접 확인 과제',
-  GoalSupportCoverage: '목표 지원(위의 최솟값)',
 }
 
 /** 이 TASK 의 기존 라인과 겹치는 지도 단계(상세 근거 시트) — 없으면 null */
@@ -185,7 +161,6 @@ export function TaskInspector({ ins, view, data, past, restoreWs, planOpen, onTo
   const unknownRel = view.toBe?.relevanceUnknown.includes(t.id) ?? false
   const home = homeWsOf(t.id, view, restoreWs)
   const behaviors = BEHAVIORS[t.id] ?? []
-  const research = researchFor(t.id)
   // 기출 해부로 열어도 되는 문항(노출 규칙) — 이 TASK 를 직접 확인하는 과제 키의 확인 · 전이 문항을 대조한다
   const keys = checkKeysOfTask(t.id)
   const confirmAll = confirmLinksOf(data)
@@ -325,7 +300,6 @@ export function TaskInspector({ ins, view, data, past, restoreWs, planOpen, onTo
             <dt>다 했다고 보는 기준</dt>
             <dd>{def.learner_criterion}</dd>
           </dl>
-          {t.researchFlag && <p className={u.fine}>{FLAG_LABEL[t.researchFlag]} — 표시 순서만 바뀔 수 있고 기록은 그대로예요.</p>}
           {ins.now.timingHeld > 0 && <p className={u.fine} data-testid="inspector-timing-held" data-n={ins.now.timingHeld}>확인 문항 {ins.now.timingHeld}개는 해설 열람 시각과 제출 순서를 확인할 수 없어 이번 독립 확인에 반영하지 않았어요 — 틀렸다는 뜻이 아니에요.</p>}
           <p className={u.fine}>근거 상태는 실력 점수가 아니에요. 확인 전 · 보류는 부족하다는 뜻이 아니에요.</p>
         </section>
@@ -464,7 +438,7 @@ export function TaskInspector({ ins, view, data, past, restoreWs, planOpen, onTo
 
         {/* P-M4d — 자세한 근거(기출 · 출제 논리 · 판정 범위 · 연구)는 접어 둔다. 기본 화면은 「지금 · 목표 · 다음 행동 · 학습 경로 · 자료」 */}
         <details className={u.insSec} data-testid="inspector-detail" aria-labelledby="ins-exam">
-          <summary id="ins-exam" className={u.insH}><FileSearch size={14} aria-hidden="true" />자세한 근거 — 기출 · 출제 논리 · 연구</summary>
+          <summary id="ins-exam" className={u.insH}><FileSearch size={14} aria-hidden="true" />기출 근거와 확인 범위</summary>
           <p className={u.p}>{def.goal}</p>
           <dl className={u.kv}>
             <dt>어떤 기출에서</dt>
@@ -496,52 +470,10 @@ export function TaskInspector({ ins, view, data, past, restoreWs, planOpen, onTo
               </ul>
             </div>
           )}
-          {research && (
-            <details className={u.sub} data-testid="inspector-research">
-              <summary className={u.subH}>연구 근거 v1.4 · 사람 검수 전</summary>
-              {research.definition && <p className={u.fine}>연구 정의: {research.definition}</p>}
-              {research.reviews.length > 0 && (
-                <>
-                  <p className={u.fine}>원문을 확인한 AI 두 명이 이 TASK 와 기출의 관련을 따로 판정했어요(사람 검수 · 학생 자료 아님). 갈린 판정은 그대로 둬요.</p>
-                  <ul className={u.ledger}>
-                    {research.reviews.map((r) => (
-                      <li key={r.item} data-agree={r.agree}>
-                        <span>{r.item} · {TYPE_LABEL[r.type] ?? r.type}</span>
-                        <span className={u.ledgerVal}>{r.agree ? REL_LABEL[r.first] : `${REL_LABEL[r.first]} / ${r.second ? REL_LABEL[r.second] : '?'} · 갈림`}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </>
-              )}
-              {research.activities.length > 0 && (
-                <p className={u.fine}>
-                  설계된 학습 활동 {research.activities.length}개({research.activities.map((a) => ROLE_LABEL[a.role] ?? a.role).join(' · ')}) · 채점 기준 {research.activities.reduce((s, a) => s + a.facets, 0)}개 — 콘텐츠 검수(R2) · 채점 독립성(R3) 전이라 아직 학습자에게 내보내지 않아요.
-                </p>
-              )}
-              <p className={u.fine}>출처 {research.source.branch}@{research.source.commit} · 자동 후보는 쓰지 않아요.</p>
-            </details>
-          )}
+
         </details>
 
-        <details className={u.insSec} data-testid="inspector-coverage">
-          <summary className={u.insH}>결과와 개선 · 지원 상태</summary>
-          {ins.coverage ? (
-            <>
-              <ul className={u.ledger}>
-                {(Object.keys(LEDGER_LABEL) as (keyof typeof LEDGER_LABEL)[]).map((k) => (
-                  <li key={k} data-status={ins.coverage!.ledgers[k].status}>
-                    <span>{LEDGER_LABEL[k]}</span>
-                    <span className={u.ledgerVal}>{SUPPORT_LABEL[ins.coverage!.ledgers[k].status]}</span>
-                  </li>
-                ))}
-              </ul>
-              <p className={u.fine}>플랫폼이 아직 채우지 못한 것: {ins.coverage.gaps.map((g) => GAP_LABEL[g]).join(' · ')}. 학생의 부족이 아니에요.</p>
-            </>
-          ) : (
-            <p className={u.fine}>지원 상태를 계산하지 않았어요.</p>
-          )}
-          <p className={u.fine}>정의 {ins.versions.canon} · 지도 {ins.versions.v62} · 기준 {ins.versions.asOf.slice(0, 10)}{ins.versions.mode === 'past_reanalysis' ? ' · 과거 기준 재분석' : ''}</p>
-        </details>
+
       </div>
 
       {sheet && <StepSheet embedded={embedded} data={data} step={sheet} tasks={tasks} onClose={() => {

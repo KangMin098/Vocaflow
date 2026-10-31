@@ -25,6 +25,7 @@ import { redirect } from 'next/navigation'
 
 import type { NeedId } from '@/components/csat/home/CsatRail'
 import { HomeLanding } from '@/components/csat/home/HomeLanding'
+import { MapScreen } from '@/components/csat/diagnosis/map/MapScreen'
 import { SpaceScreen } from '@/components/csat/space/SpaceScreen'
 import { learnerSession, loadHomeDiagnosis } from '@/lib/csat/diagnosis/learner'
 import { parseHomeReturn, type HomeFocusKind, type MapLoadState } from '@/lib/csat/home-suggestion'
@@ -110,5 +111,6 @@ async function MapHome({ from, item, restore }: { from?: string; item?: string; 
       console.error('[csat-home map progress]', e)
     }
   }
-  return <HomeLanding exams={exams} map={map} mapData={mapData} focusKind={focusKind} returned={returned} restore={restore} progress={progress} />
+  const mapSlot = mapData && (map === 'ok' || map === 'withheld') ? <MapScreen data={mapData} view="core" base="/csat/diagnosis" restore={restore} workspaceFirst /> : null
+  return <HomeLanding exams={exams} map={map} mapSlot={mapSlot} focusKind={focusKind} returned={returned} restore={restore} progress={progress} />
 }

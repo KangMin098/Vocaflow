@@ -330,6 +330,7 @@ export type PublicEvent =
   | { name: 'csat_meaning_relation_opened'; props: { kind: 'add' | 'example' | 'contrast' | 'concession' | 'cause' | 'condition' | 'reference' | 'temporal' | 'purpose' | 'other'; from: 'unit' | 'trace' } }
   | { name: 'csat_meaning_whole_traced'; props: { target: 'step' | 'link' | 'boundary' } }
   | { name: 'csat_meaning_bridge_followed'; props: { scene: 'judgment' | 'design' } }
+  /** track also covers selecting a versioned learning-map workspace; no free-form IDs. */
   | { name: 'csat_map_node_opened'; props: { kind: 'goal' | 'axis' | 'line' | 'principle' | 'track' | 'task' } }
   | { name: 'csat_map_goal_set'; props: { goal: number } }
   | { name: 'csat_map_task_toggled'; props: { done: boolean } }

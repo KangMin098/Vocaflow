@@ -10,7 +10,7 @@
 
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
-import { useEffect, useId, useRef, useState } from 'react'
+import { useEffect, useId, useRef, useState, type ReactNode } from 'react'
 import { AlertTriangle, ArrowRight, ClipboardCheck, ListChecks, CornerUpLeft, Library, Compass } from 'lucide-react'
 
 import { track } from '@/lib/analytics/client'
@@ -19,11 +19,9 @@ import { pickHomeSuggestion, type HomeFocusKind, type MapLoadState } from '@/lib
 import { toItemSlug } from '@/lib/csat/item-slug'
 import { reviewsDue, unfinishedSessions } from '@/lib/csat/learning-session'
 import type { MapProgress } from '@/lib/csat/map/home-progress'
-import type { MapPageData } from '@/lib/csat/map/load'
 import { mapReturnQuery, type MapReturnCtx } from '@/lib/csat/map-return'
 
 import { MapPreparing } from '../diagnosis/map/MapPreparing'
-import { MapScreen } from '../diagnosis/map/MapScreen'
 import styles from '../space/space.module.css'
 import { ContinueCard } from './ContinueCard'
 import { CsatRail } from './CsatRail'
@@ -32,12 +30,11 @@ import l from './home-landing.module.css'
 import { useCsatRecord } from './useCsatRecord'
 
 /** 지도 화면의 기록 · 상세 주소는 진단 화면 그대로(UX §7 — root 에서 MapScreen 을 재사용할 때 base 유지) */
-const MAP_BASE = '/csat/diagnosis'
 
 export function HomeLanding({
   exams,
   map,
-  mapData,
+  mapSlot = null,
   focusKind,
   returned,
   restore = null,
@@ -45,7 +42,9 @@ export function HomeLanding({
 }: {
   exams: { exam_id: string; label: string; items: number }[]
   map: MapLoadState
-  mapData: MapPageData | null
+  /** Compatibility for older render fixtures; raw map inputs are never serialized here. */
+  mapData?: null
+  mapSlot?: ReactNode
   focusKind: HomeFocusKind | null
   /** 문항에서 돌아왔으면 그 문항(slug · 라벨) */
   returned: { slug: string; label: string } | null
@@ -255,8 +254,8 @@ export function HomeLanding({
 
           {/* ② 핵심 학습 지도 */}
           <section className={l.map} aria-label="학습 지도" data-testid="home-map" data-map={map}>
-            {(map === 'ok' || map === 'withheld') && mapData ? (
-              <MapScreen key={`${restore?.ws ?? ""}|${restore?.step ?? ""}|${restore?.task ?? ""}`} data={mapData} view="core" base={MAP_BASE} restore={restore} workspaceFirst />
+            {(map === 'ok' || map === 'withheld') && mapSlot ? (
+              mapSlot
             ) : map === 'preparing' ? (
               <MapPreparing />
             ) : null}
