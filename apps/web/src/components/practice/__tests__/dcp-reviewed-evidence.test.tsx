@@ -2,8 +2,10 @@
 import { renderToStaticMarkup } from 'react-dom/server'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import type { DcpGradeOk, DcpItem } from '@/lib/learner/dcp'
+import type { ComponentProps } from 'react'
+type CapturedEvidence = ComponentProps<typeof import('../MeaningEvidence').MeaningEvidence>
 
-const h = vi.hoisted(() => ({ seed: [] as unknown[], captured: null as any, actions: { gradeDcpItem: vi.fn(), recordDcpErrorCause: vi.fn() } }))
+const h = vi.hoisted(() => ({ seed: [] as unknown[], captured: null as CapturedEvidence | null, actions: { gradeDcpItem: vi.fn(), recordDcpErrorCause: vi.fn() } }))
 vi.mock('react', async () => {
   const actual = await vi.importActual<typeof import('react')>('react')
   return { ...actual, useState: (init: unknown) => actual.useState(h.seed.length ? h.seed.shift() : init) }
@@ -11,7 +13,7 @@ vi.mock('react', async () => {
 vi.mock('@/lib/learner/dcp-actions', () => h.actions)
 vi.mock('../MeaningEvidence', async () => {
   const actual = await vi.importActual<typeof import('../MeaningEvidence')>('../MeaningEvidence')
-  return { ...actual, MeaningEvidence: (props: any) => { h.captured = props; return null } }
+  return { ...actual, MeaningEvidence: (props: CapturedEvidence) => { h.captured = props; return null } }
 })
 
 import { DcpPlayer, revisitable } from '../DcpPlayer'
@@ -35,22 +37,23 @@ describe('DcpPlayer same-feedback optional reference plumbing', () => {
   })
   it.each([true, false])('successful correct/incorrect feedback passes only validated quotes (%s)', correct => {
     const html = render('graded', result(correct))
-    expect(h.captured.reviewedQuotes).toEqual(['bakery opens early', 'owner bakes by hand'])
-    expect(h.captured.correct).toBe(correct)
+    expect(h.captured!.reviewedQuotes).toEqual(['bakery opens early', 'owner bakes by hand'])
+    expect(h.captured!.correct).toBe(correct)
     expect(html).toContain('Existing explanation')
     expect(h.actions.gradeDcpItem).not.toHaveBeenCalled()
     expect(h.actions.recordDcpErrorCause).not.toHaveBeenCalled()
   })
   it('an older same-ID passage or wrong item never supplies references to new feedback material', () => {
     render('graded', result(), { ...item, payload: { ...item.payload, passage: PASSAGE + ' ' } })
-    expect(h.captured.reviewedQuotes).toBeNull()
+    expect(h.captured!.reviewedQuotes).toBeNull()
     render('graded', { ...result(), reviewedEvidence: { ...result().reviewedEvidence!, itemId: 'another-item' } })
-    expect(h.captured.reviewedQuotes).toBeNull()
+    expect(h.captured!.reviewedQuotes).toBeNull()
   })
   it('legacy feedback has its original explanation and no optional references', () => {
-    const { reviewedEvidence: _unused, ...legacy } = result()
+    const legacy = { ...result() }
+    delete legacy.reviewedEvidence
     const html = render('graded', legacy)
-    expect(h.captured.reviewedQuotes).toBeNull()
+    expect(h.captured!.reviewedQuotes).toBeNull()
     expect(html).toContain('Existing explanation')
   })
   it('the existing seen-feedback object boundary rejects a replacement same-ID item', () => {

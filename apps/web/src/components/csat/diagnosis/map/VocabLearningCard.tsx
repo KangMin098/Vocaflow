@@ -12,8 +12,9 @@ import { withMapReturn, type MapReturnCtx } from '@/lib/csat/map-return'
 
 import p from './popup.module.css'
 
-export function VocabLearningCard({ kind, taskName, ctx }: { kind: 'core' | 'support'; taskName: string; ctx: MapReturnCtx }) {
+export function VocabLearningCard({ kind, taskName, ctx, compact=false }: { kind: 'core' | 'support'; taskName: string; ctx: MapReturnCtx; compact?:boolean }) {
   const href = withMapReturn('/wordvault/review', { ...ctx, mapItem: null, mapAttempt: null })
+  if(compact)return <section className={p.card} data-testid="ws-vocab"><div className={p.cardHead}><div><h3 className={p.cardTitle}>내 단어로 연습하기</h3><p className={p.cardDesc}>뜻을 떠올리고, 다시 만날 때 기억하는지 살펴봐요.</p></div><Link className={p.whitePill} href={href} data-testid="ws-vocab-review"><BookOpen size={16} aria-hidden="true"/>단어 복습</Link></div></section>
   return (
     <section className={p.card} aria-labelledby="ws-vocab-h" data-testid="ws-vocab" data-task="v.core_meaning">
       <div className={p.cardHead}>

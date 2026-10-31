@@ -41,18 +41,15 @@ import { instrumentHashesFor } from './v62/instrument-hashes'
 import { practiceResultsFor, transferKeysOf, type AttemptRow, type FirstAttemptRow, type PracticeResult, type ReviewRow } from './practice-results'
 import { buildMapModel, type MapEdgeRow, type MapModel, type MapNodeRow, type MapRaw, type MapSettings, type MapTaskRow, type SnapshotInput } from './model'
 import { selectReferenceExams, type ExamCandidate, type RefItem } from './target'
-import { loadSupplyLedger } from './v62/supply-store'
 import type { SupplyLedger } from './v62/supply-ledger'
 import { compactLedger, executableTransferTargets, unexposedForAssessment, type ExposureLedger, type FqReader } from './v62/assessment-exposure'
 import { currentItemTask } from '@/lib/knowledge/item-tasks'
-import { loadExposureLedger, loadFqReader } from './v62/exposure-ledger'
+import { loadExposureLedger } from './v62/exposure-ledger'
 import type { FinalBindingRead } from './v62/final-assessment'
 import { loadFinalAssessment } from './v62/final-assessment-store'
-import { checkKeysOfTask, checkedTaskOfKey } from './v4/definition'
 import { authoredKeysOf } from '@/lib/knowledge/authored/tasks'
 import { isAuthoredRef } from '@/lib/knowledge/authored/authored-items'
 import { applyAuthoredBindings } from '@/lib/csat/authored/evidence'
-import type { TaskId } from './v4/types'
 import RESEARCH_V14 from './v62/research-v14.data.json'
 
 /** 지도 기출 목록에 오를 수 있는 연구 합의 사례(studyItemsFor 와 같은 조건) */
@@ -125,8 +122,8 @@ export interface MapV4Input {
   repairTargets: Record<string, { target: string; href: string; label: string; role: 'model_explanation' | 'guided_practice' }[]>
   /** 저장된 학습계획(4차) — 저장 구조가 없으면 status 'not_installed'(화면은 이 기기 초안 모드) */
   saved: SavedPlans
-  /** v6.2 P-F8e — Workspace id → 영속 주문 · 공급 기록(표가 없으면 not_installed · 실패는 error). 「주문됨 · 공급 완료」의 유일한 근거 */
-  supplyLedger: Record<string, SupplyLedger>
+  /** Legacy fixture compatibility only; the learner loader no longer queries or emits supply diagnostics. */
+  supplyLedger?: Record<string, SupplyLedger>
   /** #281 E01 — 확인 · 전이 후보의 학습자 노출(모든 원장 · 같은 지문). 못 읽으면 error — 평가 후보 0 */
   assessmentExposure?: ExposureLedger
   /** T-0159 — 실행 가능 여부로 거르기 전의 전이 예약 문항(과제 키별). 화면 기출 목록의 보호 입력 — 링크 목록(transferTargets)과 다르다 */
@@ -135,7 +132,7 @@ export interface MapV4Input {
   studyExposure?: ExposureLedger
   /** T-0186 — 기출 해부 후보 문항(ref)별 현재 분석 판본(최신 published version · 문항 화면 · 판단 결속과 같은 값). 보류 · 판정 실패 · 모름은 키 없음 */
   studyAnalysisVersions?: Record<string, number>
-  /** #281 E04 — 정식 자격(I1) reader 상태. 설치 전이면 not_installed */
+  /** Legacy fixture compatibility only; qualification diagnostics stay in the server-side execution/admin tools. */
   fqReader?: FqReader
   /** LM-G1.3a — 계산에 쓴 저장 목표(최신 이력 행 · 없으면 null)와 목표 시험 범위 · 지원 상태 · 실제 기준 시험 */
   target?: { goal: GoalVersion | null; scope: { exam: GoalExam | null; status: ScopeStatus; reason: string | null; exams: { id: string; label: string }[] } }
@@ -647,12 +644,6 @@ export async function loadMapPage(db: Db, userId: string, now: Date): Promise<Ma
   }
 
   // 저장된 운영량은 단계 판정의 입력이다. 실제 조회 실패는 기본량으로 대체하지 않고 오류 경계로 보낸다.
-  // v6.2 P-F8e — 저장된 Workspace 마다 주문 · 공급 기록(읽기만). 못 읽으면 error — 화면은 주문 단계를 표시하지 않는다
-  const supplyLedger: Record<string, SupplyLedger> = Object.fromEntries(await Promise.all(
-    Object.values(saved.byTemplate).map(async (w) => [w.workspaceId, await loadSupplyLedger(db, userId, w.workspaceId).catch((e) => { console.error('[csat-map v62 supply ledger]', e); return { status: 'error' } as SupplyLedger })] as const),
-  ))
-
-  // #281 E01 · E04 — 확인 · 전이 후보의 노출(모든 원장)과 정식 자격 reader. 실패는 error 로 남겨 화면이 「미노출」로 보지 않게 한다
   const assessCandidates = [...new Set([...Object.values(practiceLinks).flatMap((l) => l.confirm.map((c) => c.target)), ...Object.values(transferTargets).flatMap((xs) => xs.map((x) => x.target))])]
   // T-0159 — 지도 기출 목록 보호 전용 원장(평가 원장과 분리 — 후보에 따라 이벤트가 달라지므로 섞으면 평가 · 전이 공급 결과가 바뀐다).
   //   후보 = 확인 · 전이 후보 + 연구 합의 사례. 화면 기출 목록만 읽는다
@@ -665,24 +656,6 @@ export async function loadMapPage(db: Db, userId: string, now: Date): Promise<Ma
   // T-0186 — 기출 해부 링크에 실을 현재 분석 판본(판본 번호만 · 보류 문항 제외 · 한 번에 읽기)
   const studyAnalysisVersions = await loadStudyAnalysisVersions(db, studyCandidates).catch((e): Record<string, number> => { console.error('[csat-map study analysis versions]', e); return {} })
   const studyExposure = compactLedger(studyLedger, studyCandidates)
-  // 정식 자격 — 원장은 관리자 전용 RLS 라 서버 전용 클라이언트로만 판정한다(없으면 적격 0건). 현재 주석 해시는 TASK 의 확인 과제 키가 하나일 때만 대 본다
-  let fqAdmin: SupabaseClient | null = null
-  try { fqAdmin = createAdminClient() as unknown as SupabaseClient } catch { fqAdmin = null }
-  const fqReader = await loadFqReader(db, {
-    admin: fqAdmin,
-    refs: assessCandidates,
-    tasks: [...new Set([...Object.keys(transferTargets), ...Object.values(practiceLinks).flatMap((l) => l.confirm.map((c) => c.taskKey))].map(checkedTaskOfKey).filter((t): t is TaskId => !!t))],
-    currentAnnotation: async (task, ref) => {
-      const keys = checkKeysOfTask(task as TaskId)
-      if (keys.length !== 1) return null
-      // 현재 채점 레지스트리의 주석(ref = version · hash). 원문 조회 오류는 던져 FQ error 로(자료 부재 = null 과 구분)
-      const live = currentItemTask(ref)
-      if (!live || live.def.key !== keys[0]) return null
-      if (!(await anchorGate(ref, db, true))) return null
-      return { ref: live.ann.version, hash: live.def.hash(live.ann) }
-    },
-  }).catch((): FqReader => ({ status: 'error' }))
-
   const transferReserved = Object.fromEntries(Object.entries(transferTargets).map(([key, xs]) => [key, xs.map((x) => x.target)]))
   for (const [key, targets] of Object.entries(transferTargets)) {
     transferTargets[key] = executableTransferTargets(targets, assessmentExposure)
@@ -703,12 +676,10 @@ export async function loadMapPage(db: Db, userId: string, now: Date): Promise<Ma
       transferTargets,
       repairTargets,
       saved,
-      supplyLedger,
       assessmentExposure,
       transferReserved,
       studyExposure,
       studyAnalysisVersions,
-      fqReader,
       // LM-G1.3a — 계산에 쓴 목표(저장 이력 그대로) · 목표 시험 범위와 지원 상태(미지원은 다른 시험으로 대신하지 않는다)
       target: { goal: goalVersion, scope: { exam: scope.exam, status: scope.status, reason: scope.reason, exams: selection.exams.map((e) => ({ id: e.id, label: e.label })) } },
       profileWeeklyMinutes,

@@ -1,7 +1,6 @@
 // apps/web/src/components/csat/diagnosis/map/__tests__/r5-inspector-states.test.tsx
 // R5 r.central_meaning TaskInspector 8 상태 — ISOLATED FIXTURE(합성 기록 · 고정 시각 · DB 0). 개발 DB · 실제 학습자 증거가 아니다.
 // R5_STATES_OUT=<경로> 를 주면 상태별 관찰 DOM 문구 표를 그 파일에 쓴다(docs/research/r5-screen-states-20261018/STATES.md).
-import { writeFileSync } from 'node:fs'
 
 import { describe, expect, it, vi } from 'vitest'
 
@@ -14,7 +13,6 @@ import { ledgerKey } from '@/lib/csat/map/v62/supply-ledger'
 
 import { act, att, OTHER_TRANSFER_REF, pick, render, TASK, TRANSFER_REF, type Fixture } from './r5-inspector-fixture'
 
-const IDS = ['inspector-ability', 'inspector-supply-bucket', 'inspector-fallback', 'inspector-principle-path', 'inspector-return-summary', 'inspector-fq'] as const
 const eligible = (task: string, ref = TRANSFER_REF) => ({ ref, task, role: 'transfer', qualificationId: `q-${task}-${ref}` })
 
 // 확인 문항 2개 독립 오답(직접 확인 · 보완 필요) → 같은 문항 바로잡기 성공 → 단계 = 다른 글에 적용
@@ -45,100 +43,30 @@ const STATES: { id: string; name: string; f: Fixture }[] = [
 
 const R = Object.fromEntries(STATES.map((s) => [s.id, render(s.f)]))
 const one = (id: string, testid: string) => pick(R[id].html, testid)
-const buckets = (id: string) => one(id, 'inspector-supply-bucket').map((b) => b.attrs['data-bucket'])
 
-describe('R5 TaskInspector — 공통 불변식(모든 상태)', () => {
-  it.each(STATES.map((s) => [s.id, s.name]))('%s %s — 숙달 % 없음 · 능력 · FQ 줄이 있다', (id) => {
-    const html = R[id].html
-    expect(html).not.toMatch(/\d\s*%|숙달도|마스터/)
-    expect(one(id, 'inspector-ability')).toHaveLength(1)
-    expect(one(id, 'inspector-fq')).toHaveLength(1)
+describe('학습자 기록과 관리 진단 정보의 분리',()=>{
+  it.each(STATES.map(s=>[s.id,s.name]))('%s %s — 공급·검수 원장을 노출하지 않는다',id=>{
+    const html=R[id].html
+    for(const tid of ['inspector-supply','inspector-fq','inspector-ledger-note','inspector-supply-bucket','inspector-behaviors','inspector-principle-path'])expect(pick(html,tid)).toEqual([])
+    expect(html).not.toMatch(/정식 자격|적격 자료|납품 완료|자격 검수|라인 수준|AI 2명/)
   })
-  it.each(STATES.map((s) => [s.id, s.name]))('%s %s — unreviewed 는 「검수된 자료 있음 · 납품 완료」로 보이지 않고, 대안은 정식 공급이 없을 때만 숨는다', (id) => {
-    for (const b of one(id, 'inspector-supply-bucket')) {
-      if (b.attrs['data-bucket'] === 'unreviewed') expect(b.text).not.toMatch(/검수된 자료 있음|납품 완료|공급 완료/)
-    }
-    const formal = buckets(id).some((b) => b === 'qualified' || b === 'delivered')
-    expect(one(id, 'inspector-fallback').length).toBe(formal ? 0 : 1)
-    if (!formal) expect(one(id, 'inspector-ability')[0].attrs['data-progress']).toContain('goal_unconfirmable')
+  it.each(STATES.map(s=>[s.id,s.name]))('%s %s — 실제 상태와 계획 경로를 남기며 숙달 점수를 만들지 않는다',id=>{
+    expect(one(id,'inspector-evidence')).toHaveLength(1)
+    expect(one(id,'inspector-need')).toHaveLength(1)
+    expect(R[id].html).not.toMatch(/\d\s*%|숙달도|마스터/)
+    expect(one(id,'inspector-plan-toggle')).toHaveLength(1)
+  })
+  it('해설을 먼저 본 활동은 독립 수행으로 승격하지 않는다',()=>{
+    expect(R['5'].ins.now.observed?.independent??0).toBe(0)
+    expect(R['5'].html).not.toContain('다시 확인 통과')
+  })
+  it('적격·납품 표시 제거가 기존 전이 단계 계산을 바꾸지 않는다',()=>{
+    for(const id of ['3','4','4b','6','8'])expect(R[id].ins.plan?.stage).toBe('transfer')
+  })
+  it('정상 진입에는 복귀 요약이 없고 실제 복귀의 계획 변경은 보존한다',()=>{
+    expect(one('1','inspector-return-summary')).toEqual([])
+    expect(one('7a','inspector-return-summary')[0].text).toContain('그대로')
+    expect(one('7b','inspector-return-summary')[0].text).toContain('확인 문항 풀이 2개')
+    expect(R['7b'].ins.now.observed?.independent).toBe(R['7a'].ins.now.observed?.independent)
   })
 })
-
-describe('R5 TaskInspector — 상태별', () => {
-  it('① 목표 없음 · 기록 없음 — 측정 전 · 목표 연결은 말하지 않음 · FQ 미설치', () => {
-    const a = one('1', 'inspector-ability')[0]
-    expect(a.attrs['data-progress']).toBe('not_measured goal_unconfirmable')
-    expect(a.text).toContain('목표를 정하지 않아')
-    expect(one('1', 'inspector-fq')[0]).toMatchObject({ attrs: { 'data-fq': 'not_installed' }, text: '정식 자격 기록이 아직 설치되지 않았어요' })
-    expect(one('1', 'inspector-return-summary')).toEqual([])
-  })
-  it('② 목표 있음 · 자료 없음 — 필요하다고 말하되 측정 전 · 적격 0건 · 대안 행동', () => {
-    const a = one('2', 'inspector-ability')[0]
-    expect(a.text).toContain('지금 필요해요')
-    expect(a.attrs['data-progress']).toBe('not_measured goal_unconfirmable')
-    expect(buckets('2')).toEqual(['unreviewed'])
-    expect(one('2', 'inspector-fq')[0].text).toBe('정식 자격 기록 설치됨 · 이 TASK 적격 자료 0건 · 자격 검증 대기')
-    expect(one('2', 'inspector-fallback')[0].text).toContain('독립 근거로는 세지 않아요')
-  })
-  it('③ 적격 자료 있음(2020#24 전이) — qualified · 대안 숨김 · FQ 1건 · 목표 확인 불가 문구 없음', () => {
-    expect(R['3'].ins.plan?.stage).toBe('transfer')
-    expect(buckets('3')).toEqual(['qualified'])
-    expect(one('3', 'inspector-supply-bucket')[0].text).toBe('검수된 자료 있음 · 지금 학습할 수 있어요')
-    expect(one('3', 'inspector-fallback')).toEqual([])
-    expect(one('3', 'inspector-fq')[0].text).toBe('정식 자격 기록 설치됨 · 이 TASK 적격 자료 1건')
-    expect(one('3', 'inspector-ability')[0].attrs['data-progress']).toBe('independent_evidence')
-  })
-  it('④ 납품됨(유효 수량 = 요청 수량) — delivered · 대안 숨김 / ④b 유효 수량 미확인은 unreviewed · 대안 유지', () => {
-    expect(buckets('4')).toEqual(['delivered'])
-    expect(one('4', 'inspector-supply-bucket')[0].text).toBe('납품 완료 · 공급 완료')
-    expect(one('4', 'inspector-fallback')).toEqual([])
-    expect(one('4', 'inspector-fq')[0].text).toContain('적격 자료 0건')
-    expect(buckets('4b')).toEqual(['unreviewed'])
-    expect(one('4b', 'inspector-supply-bucket')[0].text).toBe('자격 검수 전 · 공급 기록 있음 · 수량 확인 전')
-    expect(one('4b', 'inspector-fallback')).toHaveLength(1)
-  })
-  it('⑤ 학습 수행만(해설 먼저 봄) — practice_done 이지 independent_evidence 아님', () => {
-    const p = one('5', 'inspector-ability')[0].attrs['data-progress'].split(' ')
-    expect(p).toContain('practice_done')
-    expect(p).not.toContain('independent_evidence')
-    expect(R['5'].ins.now.observed?.independent ?? 0).toBe(0)
-  })
-  it('⑥ 전이 대기 — 전이 단계 · 자격 전 · 원리 경로 6단계 중 전이는 과제 링크', () => {
-    expect(R['6'].ins.plan?.stage).toBe('transfer')
-    expect(buckets('6')).toEqual(['unreviewed'])
-    const p = one('6', 'inspector-principle-path')[0]
-    expect(p.text).toContain('6. 처음 보는 지문에 적용')
-    expect(R['6'].html).toMatch(/data-step="transfer"><a [^>]*data-testid="inspector-principle-link"/)
-  })
-  it('⑦ 복귀 — 계획 그대로면 버전과 함께 「그대로」, 바뀌었으면 「그대로」라고 하지 않는다', () => {
-    const kept = one('7a', 'inspector-return-summary')
-    expect(kept).toHaveLength(1)
-    expect(kept[0].text).toContain('저장한 학습계획 v3 · 목표 v7 은 그대로예요')
-    const changed = one('7b', 'inspector-return-summary')
-    expect(changed).toHaveLength(1)
-    expect(changed[0].text).not.toContain('그대로예요')
-    expect(changed[0].text).toContain('기록됨: R5 확인 문항 풀이 2개')
-  })
-  it('⑧ 철회 · 대체 — 다른 TASK 적격은 세지 않고 무효 납품은 미검수로 돌아간다', () => {
-    expect(buckets('8')).toEqual(['unreviewed'])
-    expect(one('8', 'inspector-fq')[0].text).toBe('정식 자격 기록 설치됨 · 이 TASK 적격 자료 0건 · 자격 검증 대기')
-    expect(one('8', 'inspector-fallback')).toHaveLength(1)
-    expect(one('8', 'inspector-ability')[0].attrs['data-progress']).toContain('goal_unconfirmable')
-  })
-})
-
-const out = process.env.R5_STATES_OUT
-if (out) {
-  it('상태 표 쓰기', () => {
-    const cell = (s: string) => s.replace(/\|/g, '\\|')
-    const rows = STATES.map((s) => {
-      const parts = IDS.map((t) => {
-        const hits = one(s.id, t)
-        if (hits.length === 0) return `**${t}**: (없음)`
-        return hits.map((h) => `**${t}**${h.attrs['data-bucket'] ? `[${h.attrs['data-bucket']}]` : ''}${h.attrs['data-progress'] ? `[${h.attrs['data-progress']}]` : ''}${h.attrs['data-fq'] ? `[${h.attrs['data-fq']}]` : ''}: ${h.text}`).join('<br>')
-      })
-      return `| ${s.id} | ${s.name} | ${R[s.id].ins.plan?.stage ?? '-'} | ${cell(parts.join('<br>'))} |`
-    })
-    writeFileSync(out, `${rows.join('\n')}\n`, 'utf8')
-  })
-}

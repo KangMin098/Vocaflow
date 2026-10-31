@@ -22,6 +22,14 @@ describe('learner map separation',()=>{
   it('removes research-review ledgers and platform coverage from the original learner detail',()=>{
     const src=fs.readFileSync(path.resolve(process.cwd(),'src/components/csat/diagnosis/map/TaskInspector.tsx'),'utf8')
     expect(src).not.toContain('data-testid="inspector-research"');expect(src).not.toContain('data-testid="inspector-coverage"')
-    expect(src).toContain('EvidenceBlock');expect(src).toContain('inspector-study-why')
+    expect(src).toContain('LearnerEvidenceSummary');expect(src).toContain('inspector-study-why')
+    expect(src).not.toContain('FQ_READER_LABEL');expect(src).not.toContain('BEHAVIOR_STATUS_LABEL')
+  })
+  it('does not query or serialize administrative supply and qualification diagnostics',()=>{
+    const src=fs.readFileSync(path.resolve(process.cwd(),'src/lib/csat/map/load.ts'),'utf8')
+    expect(src).not.toContain('loadSupplyLedger(');expect(src).not.toContain('loadFqReader(')
+    expect(src).not.toMatch(/^\s+supplyLedger,$/m);expect(src).not.toMatch(/^\s+fqReader,$/m)
+    expect(src).toContain('executableTransferTargets(targets, assessmentExposure)')
+    expect(src).toContain('compactLedger(studyLedger, studyCandidates)')
   })
 })
