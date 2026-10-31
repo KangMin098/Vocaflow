@@ -6,7 +6,7 @@
 import { cn } from '@/lib/utils/cn'
 import Link from 'next/link'
 import { Eye, FileText, Settings as SettingsIcon, Volume2 } from 'lucide-react'
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { applyReview, createNewCard } from '@/lib/srs'
 import { studyRatingToFsrs } from '@/lib/srs/rating-mapper'
 import { cacheCard, getCachedCard, getSrsQueueOwner } from '@/lib/srs/session-storage'
@@ -19,6 +19,9 @@ import { useSessionEscape } from '@/components/layout/session-escape'
 import { nativeControlOwnsKey } from '@/lib/ui/learner-keyboard-scope'
 import { useSpeech } from './hooks/useSpeech'
 import type { StudyState, WordItem } from './types'
+import { studyMaterialScope } from './study-material-scope'
+
+const useLifetimeEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect
 
 export interface StudyModeProps {
   /** 학습할 단어 목록 */
@@ -56,13 +59,19 @@ const RATINGS: RatingConfig[] = [
   { rate: 5, label: 'Perfect', className: 'rate-5' },
 ]
 
-export function StudyMode({ words, onExit, viewerId, authSource }: StudyModeProps) {
+export function StudyMode(props: StudyModeProps) {
+  return <StudyLifetime key={studyMaterialScope(props.words, [props.viewerId === undefined ? 'unbound' : 'bound', props.viewerId ?? null])} {...props} />
+}
+
+function StudyLifetime({ words, onExit, viewerId, authSource }: StudyModeProps) {
+  const activeRef = useRef(true)
   // ── 학습 주인 결속 ── 전역 대기열 주인(queueOwner)은 계정 전환을 따라간다. A 화면의 평가가 B 전환 뒤 들어오면
   //   B 의 큐가 되므로, 지금 같은 사람으로 확인됐고 대기열 주인이 다른 사람이 아닐 때만 평가를 넣는다(주인 미상 = 보류 항목, T-0172).
   const { guard, status: authStatus } = useStoryAuthGuard(viewerId ?? null, authSource)
   const guardRef = useRef(guard)
   guardRef.current = guard
   const ownsSession = useCallback(() => {
+    if (!activeRef.current) return false
     if (viewerId === undefined) return true
     if (guardRef.current.status !== 'same') return false
     const q = getSrsQueueOwner()
@@ -77,13 +86,17 @@ export function StudyMode({ words, onExit, viewerId, authSource }: StudyModeProp
   //   cancel 은 브라우저 전역(speechSynthesis.cancel)이라, **이 세션이 시작해 아직 끝나지 않은 발화가 있을 때만** 부른다 —
   //   학습 화면을 떠나며 다른 화면이 막 시작한 발화까지 끊지 않게(리뷰 P3).
   const ownUtteranceRef = useRef(0)
+  const speechGenerationRef = useRef(0)
   const speak = useCallback(
     (text: string, opts: Parameters<typeof rawSpeak>[1] = {}) => {
-      ownUtteranceRef.current += 1
+      if (!activeRef.current) return
+      const generation = ++speechGenerationRef.current
+      ownUtteranceRef.current = 1
       rawSpeak(text, {
         ...opts,
         onEnd: () => {
-          ownUtteranceRef.current = Math.max(0, ownUtteranceRef.current - 1)
+          if (!activeRef.current || speechGenerationRef.current !== generation) return
+          ownUtteranceRef.current = 0
           opts.onEnd?.()
         },
       })
@@ -93,12 +106,20 @@ export function StudyMode({ words, onExit, viewerId, authSource }: StudyModeProp
   const cancelOwnSpeech = useCallback(() => {
     if (ownUtteranceRef.current === 0) return
     ownUtteranceRef.current = 0
+    speechGenerationRef.current += 1
+    if (activeRef.current) setIsPlayingMain(false)
     cancelSpeech()
   }, [cancelSpeech])
   useEffect(() => {
     if (viewerId !== undefined && authStatus !== 'same') cancelOwnSpeech()
   }, [viewerId, authStatus, cancelOwnSpeech])
-  useEffect(() => () => cancelOwnSpeech(), [cancelOwnSpeech])
+  useLifetimeEffect(() => {
+    activeRef.current = true
+    return () => {
+      activeRef.current = false
+      cancelOwnSpeech()
+    }
+  }, [cancelOwnSpeech])
   const w = words[studyIndex]
   const progress = words.length > 0 ? Math.round((studyIndex / words.length) * 100) : 0
 
@@ -110,6 +131,7 @@ export function StudyMode({ words, onExit, viewerId, authSource }: StudyModeProp
   const flushedRef = useRef(false)
   const finish = useCallback(
     (reason: 'completed' | 'aborted') => {
+      if (!activeRef.current) return
       if (!flushedRef.current) {
         flushedRef.current = true
         void flushPendingSession()
@@ -129,6 +151,7 @@ export function StudyMode({ words, onExit, viewerId, authSource }: StudyModeProp
   }, [reset])
 
   const revealMeaning = useCallback(() => {
+    if (!activeRef.current) return
     setState((prev) => {
       if (prev === 'hidden') return 'meaning-shown'
       if (prev === 'meaning-shown') return 'example-shown'
@@ -137,6 +160,7 @@ export function StudyMode({ words, onExit, viewerId, authSource }: StudyModeProp
   }, [])
 
   const revealExample = useCallback(() => {
+    if (!activeRef.current) return
     setState('example-shown')
   }, [])
 
@@ -172,7 +196,7 @@ export function StudyMode({ words, onExit, viewerId, authSource }: StudyModeProp
       setStudyIndex(next)
       setState('hidden')
     },
-    [w, studyIndex, words.length, finish, ownsSession]
+    [w, studyIndex, words.length, finish, ownsSession, viewerId]
   )
 
   const playMain = useCallback(() => {
@@ -186,6 +210,7 @@ export function StudyMode({ words, onExit, viewerId, authSource }: StudyModeProp
 
   const playSlow = useCallback(() => {
     if (!w || !ownsSession()) return
+    setIsPlayingMain(false)
     speak(w.word, { rate: 0.6 })
   }, [w, speak, ownsSession])
 
