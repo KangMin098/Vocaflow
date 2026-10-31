@@ -411,9 +411,13 @@ export function SpellForge({ textId, textTitle, words, backHref, content, viewer
         finalCorrect: false,
         timeSpentMs: 0,
       })
+      if (isComplete) {
+        setShowCompletion(true)
+        return
+      }
       skipWord()
     }
-  }, [currentWord, hintCount, recordRating, skipWord, ownsSession, markMissed])
+  }, [currentWord, hintCount, recordRating, skipWord, ownsSession, markMissed, isComplete])
 
   // Esc = 건너뛰기 — 화면이 그렇게 광고한다. 셸도 같은 키로 세션을 닫고 있어서,
   // 예전에는 한 번의 Esc 가 단어를 건너뛰는 **동시에** 세션 밖으로 내보냈다(v08.7 [B1]).
