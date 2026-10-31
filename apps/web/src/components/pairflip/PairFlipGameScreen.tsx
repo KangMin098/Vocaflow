@@ -64,7 +64,7 @@ export function PairFlipGameScreen({ config, pairs, content, viewerId, authSourc
   })
 
   // 판을 다 못 맞추고 떠나도 그때까지 맞춘 짝의 평가는 남는다 — 서버가 멱등하다.
-  useSrsFlushOnLeave()
+  const preparationBlockedRef = useRef(false)
 
   /** 완주로 점수를 남겼는가 — 아래 언마운트 기록이 같은 판을 두 번 적지 않게 한다. */
   const completedRef = useRef(false)
@@ -72,6 +72,7 @@ export function PairFlipGameScreen({ config, pairs, content, viewerId, authSourc
   // 확인 중에 끝난 판(이미 진행 중이던 짝 전이 등)은 붙잡아 두었다가 같은 사람으로 다시 확인되면 처리한다 · 바뀌면 버린다
   const pendingCompleteRef = useRef<PairFlipResultData | null>(null)
   const onComplete = useRef((result: PairFlipResultData) => {
+    if (preparationBlockedRef.current) return
     // 바뀐 · 확인 중인 판의 완료는 기록하지 않고 결과 화면으로도 옮기지 않는다(저장 성공으로 치지 않는다)
     if (!usable()) {
       if (guardRef.current.status === 'checking') pendingCompleteRef.current = result
@@ -137,11 +138,11 @@ export function PairFlipGameScreen({ config, pairs, content, viewerId, authSourc
     // 약간의 지연으로 마지막 매칭 애니메이션 완료 후 이동
     setTimeout(() => {
       // 그 사이 계정이 바뀌었으면 옮기지 않는다(안내 화면이 남는다)
-      if (usable()) router.replace('/pairflip/results')
+      if (usable() && !preparationBlockedRef.current) router.replace('/pairflip/results')
     }, 1400)
   }).current
 
-  const { session, config: levelConfig, remainingTime, handleCardClick: rawCardClick, useHint: rawUseHint } =
+  const { session, preparationBlocked, config: levelConfig, remainingTime, handleCardClick: rawCardClick, useHint: rawUseHint } =
     usePairFlipSession({
       level: config.level,
       mode: config.mode,
@@ -150,6 +151,8 @@ export function PairFlipGameScreen({ config, pairs, content, viewerId, authSourc
       // 같은 사람으로 확인되지 않은 동안(checking · changed) 시간을 쓰지 않는다
       paused: authStatus !== 'same',
     })
+  preparationBlockedRef.current = preparationBlocked
+  useSrsFlushOnLeave(!preparationBlocked)
   // 입력은 **실행 시점**에 경계를 읽는다 — 화면이 안내로 바뀐 뒤 남은 옛 콜백(이미 잡힌 이벤트)이 판을 바꾸지 않게
   //   (Codex 반례 2026-10-27: checking 중 옛 카드 콜백 두 번 → 같은 A 확인 뒤 매칭 0→2)
   const handleCardClick: typeof rawCardClick = (...args) => {
@@ -157,12 +160,13 @@ export function PairFlipGameScreen({ config, pairs, content, viewerId, authSourc
   }
   const useHint: typeof rawUseHint = (...args) => (usable() ? rawUseHint(...args) : undefined) as ReturnType<typeof rawUseHint>
   useEffect(() => {
+    if (preparationBlocked) { pendingCompleteRef.current = null; return }
     if (authStatus === 'same' && pendingCompleteRef.current) {
       const r = pendingCompleteRef.current
       pendingCompleteRef.current = null
       onComplete(r)
     } else if (authStatus === 'changed') pendingCompleteRef.current = null
-  }, [authStatus, onComplete])
+  }, [authStatus, onComplete, preparationBlocked])
 
   // ── 리소스 컨텍스트 + 진행도를 SessionFrame 셸에 주입 ─────────
   // Phase 2: WordVault 컬렉션 연동 시 resource label/position 동적 반영
@@ -177,7 +181,7 @@ export function PairFlipGameScreen({ config, pairs, content, viewerId, authSourc
   useEffect(
     () => () => {
       const s = sessionRef.current
-      if (completedRef.current || s.matchedPairs === 0 || !usable()) return
+      if (preparationBlockedRef.current || completedRef.current || s.matchedPairs === 0 || !usable()) return
       const levelPairCount = PAIRFLIP_LEVELS.find((l) => l.id === config.level)?.pairCount ?? 0
       const usingReal = !!pairs && pairs.length >= levelPairCount
       void writeScore({
@@ -249,6 +253,13 @@ export function PairFlipGameScreen({ config, pairs, content, viewerId, authSourc
 
   // 계정 경계 — 같은 사람으로 긍정 확인될 때만 카드 · 힌트 · 입력을 그린다
   if (authStatus !== 'same') return <GameIdentityNotice status={authStatus} />
+  if (preparationBlocked) return (
+    <main data-testid="pairflip-cue-preparation" className="flex min-h-screen flex-col items-center justify-center gap-5 px-6 text-center break-keep">
+      <h1 className="text-xl font-semibold">뜻으로 구별할 수 있는 카드가 부족해요</h1>
+      <p className="text-[var(--t2)]">다른 단어 모음을 선택해 다시 준비해 주세요.</p>
+      <button type="button" onClick={() => router.push('/pairflip')} className="min-h-11 rounded-lg border px-5 py-3 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4">단어 모음으로 돌아가기</button>
+    </main>
+  )
 
   return (
     <div
