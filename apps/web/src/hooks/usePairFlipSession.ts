@@ -80,6 +80,13 @@ export function usePairFlipSession({ level, mode, pairs, onComplete, paused = fa
     activeRef.current = !preparationBlocked && !paused
     return () => { activeRef.current = false }
   }, [preparationBlocked, paused])
+  // A temporary account check blocks new input, not expiry of this board's own hint.
+  const lifetimeRef = useRef(!preparationBlocked)
+  lifetimeRef.current = !preparationBlocked
+  useEffect(() => {
+    lifetimeRef.current = !preparationBlocked
+    return () => { lifetimeRef.current = false }
+  }, [preparationBlocked])
 
   // ── 타이머 ───────────────────────────────────────────────────
   useEffect(() => {
@@ -308,7 +315,7 @@ export function usePairFlipSession({ level, mode, pairs, onComplete, paused = fa
       }
     })
     setTimeout(() => {
-      if (!activeRef.current) return
+      if (!lifetimeRef.current) return
       setSession((s) => ({
         ...s,
         cards: s.cards.map((c) => {

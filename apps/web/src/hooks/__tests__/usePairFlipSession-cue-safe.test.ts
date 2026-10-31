@@ -88,3 +88,34 @@ it('changed level/mode latches neutral state and cannot silently reuse the old b
   expect(next.preparationBlocked).toBe(true); expect(next.session.cards).toEqual([])
   expect(render(options).preparationBlocked).toBe(true)
 })
+it('expires a token-owned hint during account recheck and does not revive it on same-account return', () => {
+  const options: Options = { level: 'easy', mode: 'word_meaning', pairs: pool(4) }
+  render(options).useHint()
+  expect(render(options).session.cards.filter(c => c.state === 'flipped')).toHaveLength(2)
+  vi.advanceTimersByTime(500)
+  const paused = render({ ...options, paused: true })
+  paused.useHint(); paused.handleCardClick('p0-w')
+  vi.advanceTimersByTime(500)
+  const during = render({ ...options, paused: true })
+  expect(during.session.cards.filter(c => c.state === 'flipped')).toHaveLength(0)
+  expect(during.session.hintsUsed).toBe(1); expect(during.session.totalAttempts).toBe(0)
+  const resumed = render(options)
+  expect(resumed.session.cards.filter(c => c.state === 'flipped')).toHaveLength(0)
+  expect(resumed.session.hintsUsed).toBe(1)
+})
+it('pending hint expiry cannot mutate an invalidated or unmounted session', () => {
+  const options: Options = { level: 'easy', mode: 'word_meaning', pairs: pool(4) }
+  render(options).useHint(); const hinted = render(options).session.cards
+  render({ ...options, pairs: pool(4).map(p => ({ ...p, meaning: 'same' })) })
+  vi.advanceTimersByTime(1000)
+  expect((d.slots[0] as { cards: unknown }).cards).toBe(hinted)
+  d.effects.forEach(e => e.cleanup?.())
+  expect((d.slots[0] as { cards: unknown }).cards).toBe(hinted)
+})
+it('pending hint expiry is inert after unmount even when the pool was valid', () => {
+  const options: Options = { level: 'easy', mode: 'word_meaning', pairs: pool(4) }
+  render(options).useHint(); const hinted = render(options).session.cards
+  d.effects.forEach(e => e.cleanup?.())
+  vi.advanceTimersByTime(1000)
+  expect((d.slots[0] as { cards: unknown }).cards).toBe(hinted)
+})
