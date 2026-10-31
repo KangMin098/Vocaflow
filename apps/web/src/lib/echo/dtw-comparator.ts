@@ -18,6 +18,17 @@ export interface ComparisonScore {
   overall: number
 }
 
+/** Availability is measurement evidence, independent of the resulting performance score. */
+export function comparisonAvailability(reference: PitchContour, user: PitchContour): {
+  available: boolean
+  referenceVoicedFrames: number
+  userVoicedFrames: number
+} {
+  const referenceVoicedFrames = voicedFrames(reference).frequencies.length
+  const userVoicedFrames = voicedFrames(user).frequencies.length
+  return { available: referenceVoicedFrames >= 4 && userVoicedFrames >= 4, referenceVoicedFrames, userVoicedFrames }
+}
+
 // ── 보정 상수 (2026-07-07 재설계 — 구 절대값 비교의 구조적 0점 해소) ──
 // pitch: 화자 평균 제거 후 semitone 편차 — 자연 억양 기복이 ±3~6st 이므로
 //        DTW 평균 5st 편차에서 0점 (동일 곡선 ~0.5st → 90+)
@@ -57,8 +68,8 @@ export function compareContours(
   const refV = voicedFrames(reference)
   const userV = voicedFrames(user)
 
-  // 빈 voiced — 점수 0
-  if (refV.frequencies.length < 4 || userV.frequencies.length < 4) {
+  // Legacy sentinel retained; callers must distinguish availability before using a score.
+  if (!comparisonAvailability(reference, user).available) {
     return { pitch: 0, energy: 0, timing: 0, overall: 0 }
   }
 

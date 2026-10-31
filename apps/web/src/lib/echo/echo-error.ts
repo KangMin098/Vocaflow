@@ -22,6 +22,15 @@ export interface EchoError {
   title: string
   /** 왜 그런지 + 다음 한 걸음 */
   message: string
+  /** Measurement unavailable is a neutral recovery state, not a performance failure. */
+  tone?: 'neutral'
+}
+
+export const comparisonUnavailableError: EchoError = {
+  kind: 'compare',
+  tone: 'neutral',
+  title: '비교에 필요한 음성 정보가 부족해요',
+  message: '이번 녹음은 점수나 기록에 반영되지 않았어요. 같은 문장을 다시 시도하거나 다음 문장으로 넘어갈 수 있어요.',
 }
 
 /** 원문 메시지는 콘솔로만 남긴다 — 화면에는 한국어 안내만 낸다. */

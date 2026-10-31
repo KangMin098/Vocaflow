@@ -18,7 +18,7 @@ import {
 } from 'lucide-react'
 
 import { dictationRetryHref } from '@/lib/dictation/return'
-import { compareContours, scoreFeedback, type ComparisonScore } from '@/lib/echo/dtw-comparator'
+import { comparisonAvailability, compareContours, scoreFeedback, type ComparisonScore } from '@/lib/echo/dtw-comparator'
 import { extractPitchContour, type PitchContour } from '@/lib/echo/pitch-extractor'
 import {
   playAudioBuffer,
@@ -28,6 +28,7 @@ import {
 } from '@/lib/echo/audio-recorder'
 import {
   compareError,
+  comparisonUnavailableError,
   micError,
   modelError,
   playbackError,
@@ -363,11 +364,26 @@ export function EchoMatchPlayer({
 
       // 사용자 음성 분석
       const userC = extractPitchContour(audioBuffer)
-      setUserContour(userC)
 
       // Piper reference contour — Phase 1 에서 캐시됨 (synthetic 제거)
-      const cached = refCacheRef.current.get(sentenceMaterialKey(sentence))
-      const refC = cached?.contour ?? userC // fallback (이론적으로 unreachable)
+      const key = sentenceMaterialKey(sentence)
+      const cached = refCacheRef.current.get(key)
+      const refC = cached?.contour
+      const availability = refC ? comparisonAvailability(refC, userC) : null
+      if (!refC || !availability?.available) {
+        // Retry may rebuild only this invalid reference; valid cached examples stay intact.
+        if (!availability || availability.referenceVoicedFrames < 4) refCacheRef.current.delete(key)
+        userTakeRef.current = null
+        setScore(null)
+        setHeard(null)
+        setWordRatio(null)
+        setRefContour(null)
+        setUserContour(null)
+        setError(comparisonUnavailableError)
+        setPhase('idle')
+        return
+      }
+      setUserContour(userC)
       setRefContour(refC)
 
       const result = compareContours(refC, userC)
@@ -589,17 +605,17 @@ export function EchoMatchPlayer({
       {(piperLoading || modelProgress || error) && (
         <div
           className={`rounded-[var(--r-md)] border p-3 ${
-            error
+            error && error.tone !== 'neutral'
               ? 'border-[var(--bde)] bg-[var(--error-light)]'
               : 'border-[color-mix(in_srgb,var(--p)_30%,transparent)] bg-[var(--p-light)]'
           }`}
         >
           {error ? (
-            <div role="alert">
-              <p className="font-display text-[11px] font-[700] uppercase tracking-wider text-[var(--error-ink)]">
+            <div role={error.tone === 'neutral' ? 'status' : 'alert'}>
+              <p className={`font-display text-[11px] font-[700] uppercase tracking-wider ${error.tone === 'neutral' ? 'text-[var(--t1)]' : 'text-[var(--error-ink)]'}`}>
                 {error.title}
               </p>
-              <p className="mt-1 break-keep font-body text-[12px] leading-relaxed text-[var(--error-ink)]">
+              <p className={`mt-1 break-keep font-body text-[12px] leading-relaxed ${error.tone === 'neutral' ? 'text-[var(--t2)]' : 'text-[var(--error-ink)]'}`}>
                 {error.message}
               </p>
               {/* 복구는 **고장 난 것**을 되돌려야 한다 —
@@ -748,7 +764,7 @@ export function EchoMatchPlayer({
           type="button"
           onClick={handlePrev}
           disabled={currentIdx === 0 || phase === 'recording'}
-          className="inline-flex items-center gap-2 rounded-[var(--r-md)] border border-[var(--bd)] bg-[var(--bg)] px-3 py-2 font-display text-[12px] font-[600] text-[var(--t2)] transition-colors hover:bg-[var(--bg2)] disabled:cursor-not-allowed disabled:opacity-30"
+          className="inline-flex min-h-[44px] items-center gap-2 rounded-[var(--r-md)] border border-[var(--bd)] bg-[var(--bg)] px-3 py-2 font-display text-[12px] font-[600] text-[var(--t2)] transition-colors hover:bg-[var(--bg2)] disabled:cursor-not-allowed disabled:opacity-30"
         >
           <ChevronLeft size={13} aria-hidden /> 이전
         </button>
@@ -757,7 +773,7 @@ export function EchoMatchPlayer({
           <button
             type="button"
             onClick={handleUserRetry}
-            className="inline-flex items-center gap-2 rounded-[var(--r-md)] border border-[var(--bd)] bg-[var(--bg)] px-3 py-2 font-display text-[12px] font-[600] text-[var(--t2)] transition-colors hover:bg-[var(--bg2)]"
+            className="inline-flex min-h-[44px] items-center gap-2 rounded-[var(--r-md)] border border-[var(--bd)] bg-[var(--bg)] px-3 py-2 font-display text-[12px] font-[600] text-[var(--t2)] transition-colors hover:bg-[var(--bg2)]"
           >
             <RotateCcw size={13} aria-hidden /> 다시
           </button>
@@ -767,7 +783,7 @@ export function EchoMatchPlayer({
           type="button"
           onClick={handleNext}
           disabled={currentIdx === last || phase === 'recording'}
-          className="inline-flex items-center gap-2 rounded-[var(--r-md)] bg-[var(--p)] px-3 py-2 font-display text-[12px] font-[700] text-[var(--on-p)] transition-colors hover:bg-[var(--p-hover)] disabled:cursor-not-allowed disabled:opacity-30"
+          className="inline-flex min-h-[44px] items-center gap-2 rounded-[var(--r-md)] bg-[var(--p)] px-3 py-2 font-display text-[12px] font-[700] text-[var(--on-p)] transition-colors hover:bg-[var(--p-hover)] disabled:cursor-not-allowed disabled:opacity-30"
         >
           다음 <ChevronRight size={13} aria-hidden />
         </button>
@@ -863,7 +879,7 @@ function PhaseController({
       <button
         type="button"
         onClick={onRetry}
-        className="inline-flex items-center gap-2 rounded-[var(--r-full)] border border-[var(--success)] bg-[var(--bg)] px-4 py-2 font-display text-[12px] font-[700] text-[var(--success)] transition-colors hover:bg-[var(--success-light)]"
+        className="inline-flex min-h-[44px] items-center gap-2 rounded-[var(--r-full)] border border-[var(--success)] bg-[var(--bg)] px-4 py-2 font-display text-[12px] font-[700] text-[var(--success)] transition-colors hover:bg-[var(--success-light)]"
       >
         <RotateCcw size={12} aria-hidden /> 한 번 더
       </button>
