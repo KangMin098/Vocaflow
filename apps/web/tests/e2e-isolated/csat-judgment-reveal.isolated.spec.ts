@@ -162,6 +162,36 @@ async function matchBaseline(page: Page, name: string, shot: Buffer) {
 const dom = (page: Page) => page.evaluate(() => [document.getElementById('root')?.outerHTML ?? '', JSON.stringify((window as unknown as { __props: unknown }).__props)].join(' '))
 
 for (const width of [1280, 1440]) {
+  test.describe(`한눈에 분석 공개 경계 PC ${width}`, () => {
+    test.use({ viewport: { width, height: 1000 } })
+    test('추가 환경 진입은 공개하지 않고 명시적 요청 뒤에만 관계 자료를 연다', async ({ page }) => {
+      const { calls } = await open(page, '2023#30')
+      await page.getByTestId('overview-open').click()
+      await expect(page.getByTestId('analysis-overview')).toBeVisible()
+      await expect(page.getByTestId('overview-node')).toHaveCount(0)
+      for (const secret of Object.values(SECRET)) expect(await dom(page)).not.toContain(secret)
+      expect(calls).toEqual([])
+      await page.getByRole('button', { name: '정답·해설을 포함해 관계 보기' }).click()
+      await expect(page.getByTestId('overview-node').first()).toBeVisible()
+      expect(calls).toHaveLength(1)
+      await page.getByRole('button', { name: '상세 분석 열기', exact: true }).click()
+      await expect(page.getByTestId('analysis-overview')).toHaveCount(0)
+      expect(calls).toHaveLength(1)
+    })
+    test('공개 요청 실패는 관계·정답 자료를 숨기고 다시 시도할 수 있다', async ({ page }) => {
+      await open(page, '2023#30')
+      await page.route('**/judgment', route => route.fulfill({ status: 503, contentType: 'application/json', body: '{"ok":false}' }))
+      await page.getByTestId('overview-open').click()
+      await page.getByRole('button', { name: '정답·해설을 포함해 관계 보기' }).click()
+      await expect(page.getByTestId('overview-reveal-gate').getByRole('status')).toContainText('열지 못했어요')
+      await expect(page.getByTestId('overview-node')).toHaveCount(0)
+      for (const secret of Object.values(SECRET)) expect(await dom(page)).not.toContain(secret)
+      await expect(page.getByRole('button', { name: '정답·해설을 포함해 관계 보기' })).toBeEnabled()
+    })
+  })
+}
+
+for (const width of [1280, 1440]) {
   test.describe(`T-0147 판단 장면 정답 지연 · PC ${width}`, () => {
     test.use({ viewport: { width, height: 1000 } })
 

@@ -65,7 +65,7 @@ export default async function CsatItemTheaterPage({
   searchParams,
 }: {
   params: Promise<{ slug: string }>
-  searchParams: Promise<{ scene?: string | string[]; judgmentView?: string | string[]; check?: string; from?: string; pair?: string | string[]; back?: string | string[]; meaning?: string | string[]; depth?: string | string[]; rel?: string | string[]; bridge?: string | string[]; ret?: string | string[]; task?: string | string[]; ws?: string | string[]; step?: string | string[]; map_task?: string | string[]; map_ws?: string | string[]; map_plan?: string | string[]; map_goal?: string | string[] }>
+  searchParams: Promise<{ view?: string | string[]; scene?: string | string[]; judgmentView?: string | string[]; check?: string; from?: string; pair?: string | string[]; back?: string | string[]; meaning?: string | string[]; depth?: string | string[]; rel?: string | string[]; bridge?: string | string[]; ret?: string | string[]; task?: string | string[]; ws?: string | string[]; step?: string | string[]; map_task?: string | string[]; map_ws?: string | string[]; map_plan?: string | string[]; map_goal?: string | string[] }>
 }) {
   const { slug } = await params
   const sp = await searchParams
@@ -193,6 +193,7 @@ export default async function CsatItemTheaterPage({
       // 지금 읽은 분석 버전과 같은 버전으로 만든 탐구 데이터만 — 다르면 stale 로 빼고 기존 블록만 보인다
       inquiry={initial.inquiry}
       initialScene={parsedScene.scene}
+      initialOverview={first(sp.view) === 'overview'}
       meaningSupport={loaded.meaningSupport}
       initialMeaning={msParams?.unitId ?? null}
       initialDepth={msParams?.depth ?? 'brief'}

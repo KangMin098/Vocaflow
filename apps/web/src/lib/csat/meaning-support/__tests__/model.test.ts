@@ -94,6 +94,11 @@ describe('URL 파서 · 빌더', () => {
 })
 
 describe('선택 헬퍼 · 초안', () => {
+  it('한눈에 분석 환경은 장면 URL에서도 유지하고 알 수 없는 view 값은 버린다', () => {
+    const build = (view: string) => new URL(`http://x${buildItemUrl(new URL(`http://x/csat/item/2026-34?view=${view}`), { scene: 'meaning', meaning: 'u1', depth: 'brief' })}`)
+    expect(build('overview').searchParams.get('view')).toBe('overview')
+    expect(build('unknown').searchParams.get('view')).toBeNull()
+  })
   it('문장 → unit 0 · 1 · 여러 개(설명을 만들지 않음)', () => {
     expect(unitsForSentence(view, 3)).toEqual([])
     expect(unitsForSentence(view, 6).map((u) => u.id)).toEqual(['u1'])

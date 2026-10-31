@@ -225,6 +225,10 @@ export type PublicEvent =
       name: 'csat_paper_view_changed'
       props: { action: 'open' | 'close' | 'zoom' | 'fit'; zoom: number }
     }
+  | {
+      name: 'csat_overview_action'
+      props: { action: 'enter' | 'select' | 'source' | 'compare' | 'zoom' | 'fit' | 'fullscreen' | 'follow' | 'detail' | 'lecture'; kind: 'none' | 'task' | 'meaning' | 'option' | 'design' | 'principle' | 'comparison' | 'analysis'; zoom: number }
+    }
   /**
    * 기출 홈(`/csat`)을 열었을 때 **학습자가 어느 상태였나** — 지속 학습 지표의 분모(docs/csat/ia-design.md §5).
    * 진입 자체는 `screen_viewed` 가 센다. 이것은 기기/서버 기록을 읽은 **뒤** 한 번만 보낸다.
@@ -646,6 +650,7 @@ const EVENT_REGISTRY: Record<PublicEventName, true> = {
   csat_session_explained: true,
   csat_paper_read: true,
   csat_paper_view_changed: true,
+  csat_overview_action: true,
   csat_home_viewed: true,
   csat_resume_clicked: true,
   csat_review_started: true,

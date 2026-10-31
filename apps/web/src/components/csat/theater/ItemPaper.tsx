@@ -12,7 +12,7 @@
 //    (`process.env.NODE_ENV` 는 빌드 때 상수로 박힌다) — 학습자는 본인이 받은 PDF 를 놓는다.
 
 import { RotateCcw } from 'lucide-react'
-import { useEffect, useState, useRef } from 'react'
+import { Fragment, useEffect, useState, useRef } from 'react'
 
 import { PaperDrop } from '@/components/csat/session/PaperDrop'
 import { cropEntryOf, readPaper } from '@/lib/csat/reflow/read-paper'
@@ -23,6 +23,8 @@ import type { LearnerCatalog } from '@/lib/csat/session/catalog'
 import { loadPaper, savePaper } from '@/lib/csat/session/store'
 import { isKiceExam } from '@/lib/csat/exam-id'
 import { CIRCLED } from '@/lib/csat/theater'
+import { splitSentences } from '@/lib/csat/passage-skeleton'
+import { highlightParts, type TextRange } from '@/lib/csat/reflow/text-highlights'
 
 import styles from './theater.module.css'
 import { OriginalPaperReader } from './OriginalPaperReader'
@@ -54,13 +56,16 @@ export interface PaperPassage {
   status?: 'loading' | 'missing' | 'unreadable' | 'ready'
 }
 
-export function ItemPaper({ catalog, examId, no, onPassageChange, highlight = null, mark = null }: {
+export function ItemPaper({ catalog, examId, no, onPassageChange, highlight = null, highlights, onSentenceSelect, autoScroll = true, mark = null }: {
   catalog: LearnerCatalog
   examId: string
   no: number
   onPassageChange?: (value: PaperPassage) => void
   /** v3.1 원문 대조로 찾은 구절(지문 문자열 범위) — 기기 문제지 글자 위에만 표시한다 */
   highlight?: { start: number; end: number } | null
+  highlights?: TextRange[]
+  autoScroll?: boolean
+  onSentenceSelect?: (range: TextRange) => void
   /** F08 — 원본 크롭 위에 짚을 밑줄: 고른 선지(choice) 또는 함축 밑줄 어구(implied). 대응이 확실할 때만 그린다 */
   mark?: CropMarkRequest | null
 }) {
@@ -103,11 +108,11 @@ export function ItemPaper({ catalog, examId, no, onPassageChange, highlight = nu
   const underlineRef = useRef<HTMLSpanElement>(null)
   const markKey = mark ? (mark.kind === 'choice' ? `c${mark.n}` : 'i') : ''
   useEffect(() => {
-    underlineRef.current?.scrollIntoView({ block: 'nearest' })
-  }, [markKey, paper])
+    if (autoScroll) underlineRef.current?.scrollIntoView({ block: 'nearest' })
+  }, [markKey, paper, autoScroll])
   useEffect(() => {
-    markRef.current?.scrollIntoView({ block: 'nearest' })
-  }, [highlight?.start, highlight?.end])
+    if (autoScroll) markRef.current?.scrollIntoView({ block: 'nearest' })
+  }, [highlight?.start, highlight?.end, autoScroll])
 
   if (paper === null) {
     return (
@@ -149,6 +154,12 @@ export function ItemPaper({ catalog, examId, no, onPassageChange, highlight = nu
       <RotateCcw size={12} aria-hidden /> 문제지 다시 놓기
     </button>
   )
+  const selectedRanges = highlights ?? (highlight ? [highlight] : [])
+  const sentenceSpans = splitSentences(item.passage)
+  const isSelected = (span: TextRange) => selectedRanges.some(r => r.start < span.end && r.end > span.start)
+  const renderText = (start: number, end: number) => highlightParts(item.passage, start, end, selectedRanges).map((part, i) => part.marked
+    ? <mark key={part.start} ref={i === 0 || part.start === selectedRanges[0]?.start ? markRef : undefined} className={styles.paperMark} data-testid="paper-highlight">{part.text}</mark>
+    : <Fragment key={part.start}>{part.text}</Fragment>)
 
   if (!item.ok || item.needsOriginal) {
     // 크롭과 밑줄 위치는 같은 PDF(해시)에서 함께 만든 것만 — 다른 문제지의 좌표를 이 크롭에 얹지 않는다
@@ -171,6 +182,13 @@ export function ItemPaper({ catalog, examId, no, onPassageChange, highlight = nu
             {view.label}
           </p>
         ) : null}
+        {onSentenceSelect && item.passage ? (
+          <details className={styles.paperSentencePicker}>
+            <summary>문장으로 근거 찾기</summary>
+            <div role="group" aria-label="원문 문장 선택">{sentenceSpans.map((span, i) => <button key={span.start} type="button" aria-label={`${i + 1}번 문장 · ${item.passage.slice(span.start, span.end)}`} aria-pressed={isSelected(span)} onClick={() => onSentenceSelect(span)}>{i + 1}</button>)}</div>
+            {selectedRanges.length ? <p lang="en">{selectedRanges.filter(r => r.start >= 0 && r.end <= item.passage.length).map(r => item.passage.slice(r.start, r.end)).join(' ')}</p> : null}
+          </details>
+        ) : null}
         {again}
       </div>
     )
@@ -181,17 +199,8 @@ export function ItemPaper({ catalog, examId, no, onPassageChange, highlight = nu
       <p className={styles.paperStem}>
         <b>{no}.</b> {item.stem}
       </p>
-      <p className={styles.paperPassage} lang="en">
-        {highlight && highlight.end > highlight.start && highlight.end <= item.passage.length ? (
-          <>
-            {item.passage.slice(0, highlight.start)}
-            <mark ref={markRef} className={styles.paperMark} data-testid="paper-highlight">{item.passage.slice(highlight.start, highlight.end)}</mark>
-            {item.passage.slice(highlight.end)}
-          </>
-        ) : (
-          item.passage
-        )}
-      </p>
+      {onSentenceSelect ? <div className={styles.paperPassage} lang="en">{sentenceSpans.map((span, i) => <button type="button" className={styles.paperSentence} key={span.start} aria-label={`${i + 1}번 문장 · ${item.passage.slice(span.start, span.end)}`} aria-pressed={isSelected(span)} onClick={() => onSentenceSelect(span)}>{renderText(span.start, span.end)}</button>)}</div>
+        : <p className={styles.paperPassage} lang="en">{renderText(0, item.passage.length)}</p>}
       {item.notes.length ? (
         <p className={styles.paperNotes} lang="en">
           {item.notes.join('\n')}

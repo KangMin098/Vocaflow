@@ -88,6 +88,7 @@ import { groupOf, rememberScene, type DockGroupId } from '@/lib/csat/inquiry/doc
 import { sceneKey, tabMemory } from '@/lib/csat/item-tab-memory'
 import { buildLearningSummary, hasWrittenHistory } from '@/lib/csat/system-learning'
 import { ItemPaper, type PaperPassage } from './ItemPaper'
+import { AnalysisOverview } from './AnalysisOverview'
 import { EvidenceQuote } from './EvidenceQuote'
 import { GateDiff } from './PredictGate'
 import { SelfExplain } from './SelfExplain'
@@ -273,7 +274,9 @@ export function AnalysisTheater({
   meaningNormalized = false,
   finder = null,
   lectureDisclosure = null,
+  initialOverview = false,
 }: {
+  initialOverview?: boolean
   title: string
   typeName: string | null
   points: number | null
@@ -579,6 +582,7 @@ export function AnalysisTheater({
     })
   }
   const [tab, setTab] = useState<TabId>('analysis')
+  const [overview, setOverview] = useState(initialOverview)
   const [scene, setScene] = useState<SceneId>(initialScene)
   // 판단 도구 공개 provider — 문항(slug)마다 새로 만든다(멱등 키가 다른 문항으로 넘어가지 않게)
   const judgmentReveal = useMemo(() => judgmentRouteProvider(toItemSlug(itemId)), [itemId])
@@ -795,6 +799,7 @@ export function AnalysisTheater({
     // 뒤로가기 · 앞으로가기 — 장면 · 의미 · 깊이 · 관계 · 이어 온 맥락을 **주소에서** 되살린다(서버와 같은 파서 · allowlist)
     const onPop = () => {
       const q = new URL(window.location.href).searchParams
+      setOverview(q.get('view') === 'overview')
       const sc = parseScene(q.get('scene')).scene
       stashScene()
       setScene(sc)
@@ -967,7 +972,7 @@ export function AnalysisTheater({
       const body = (await res.json().catch(() => null)) as { ok?: boolean; reveal?: AnswerReveal } | null
       if (!res.ok || !body?.ok || !body.reveal) throw new Error(String(res.status))
       // 강의(전체 · 경계 계속)로 연 경우는 포커스 요청을 남기지 않는다(T-0140)
-      pendingRevealFocus.current = source === 'judgment_scene'
+      pendingRevealFocus.current = source === 'judgment_scene' && !overview
       setRevealed(body.reveal)
       setAnswerConsent(true)
       setRevealState('idle')
@@ -1259,7 +1264,16 @@ export function AnalysisTheater({
     if (id !== scene) selectScene(id)
   }
   const toolTabs = TABS.filter((t) => t.id !== 'analysis')
+  const selectEnvironment = (next: boolean, how: 'push' | 'replace' = 'push') => {
+    setOverview(next)
+    setTab('analysis')
+    const url = new URL(window.location.href)
+    if (next) url.searchParams.set('view', 'overview')
+    else url.searchParams.delete('view')
+    window.history[how === 'push' ? 'pushState' : 'replaceState'](window.history.state, '', url)
+  }
   const openTool = (id: TabId) => {
+    if (overview) selectEnvironment(false)
     if (tab === 'analysis') explainScroll.current = blocksRef.current?.scrollTop ?? 0
     setTab(tab === id ? 'analysis' : id)
   }
@@ -1274,6 +1288,10 @@ export function AnalysisTheater({
         <h1 className={styles.docTitle}>{title}</h1>
         {typeName ? <span className={styles.tag}>{typeName}</span> : null}
         {points ? <span className={styles.tag}>{points}점</span> : null}
+        <div className={styles.environmentTabs} role="group" aria-label="분석 환경">
+          <button type="button" aria-pressed={!overview} onClick={() => selectEnvironment(false)}>기존 분석</button>
+          <button type="button" aria-pressed={overview} onClick={() => selectEnvironment(true)} data-testid="overview-open">한눈에 분석</button>
+        </div>
         <nav className={styles.crumbs} aria-label="목록으로">
           {finderBack ? (
             <Link className={styles.back} href={finderBack} data-testid="item-finder-back">
@@ -1423,7 +1441,7 @@ export function AnalysisTheater({
       {/* 강의 안내 줄 — 학습자가 강의를 한 번 시작한 뒤로는 끝나도 같은 자리 · 같은 높이로 남는다
           (재생 시작 = 학습자 동작으로 한 번 생기고, 강의 진행 · 종료로는 끼었다 빠지며 본문을 밀지 않는다).
           따라가기 단추는 사라지지 않고 켜짐/꺼짐만 바뀐다 — 라벨은 고정, 상태는 aria-pressed 하나로 */}
-      {lec && lectureStarted ? (
+      {lec && lectureStarted && !overview ? (
         <div className={styles.lectureOffer} data-testid="lecture-offer" ref={offerRef} tabIndex={-1}>
           <button
             type="button"
@@ -1457,7 +1475,19 @@ export function AnalysisTheater({
         </span>
       ) : null}
 
-      <div className={styles.body} ref={bodyRef}>
+      {overview ? (
+        <AnalysisOverview
+          key={`${itemId}@${analysisVersion ?? 'none'}`}
+          itemId={itemId} version={analysisVersion} title={title} typeName={typeName}
+          disclosed={Boolean(revealed) && !withheld} inquiry={inquiry} support={ms}
+          blocks={shownBlocks} pairs={v3Pairs} skeleton={map?.sentences ?? null}
+          paper={paper} source={quotePassage} onSource={setQuotePassage}
+          onReveal={() => requestReveal('judgment_scene')} revealPending={revealState === 'pending'} revealFailed={revealState === 'failed'}
+          onDetail={(id) => { selectEnvironment(false, 'replace'); selectScene(id) }}
+          steps={steps} cursor={cursor} onPlay={requestPlay} onStep={goto}
+          interrupted={Boolean(chooser || atBoundary)}
+        />
+      ) : <div className={styles.body} ref={bodyRef}>
         {/* ── 원문 열: 기출문제 원본(기기 문제지) + 문항 행동 줄 ───────────────── */}
         <aside className={styles.rail} aria-label="기출문제 원본" data-testid="workspace-paper">
           <PaperResizer bodyRef={bodyRef} />
@@ -1993,7 +2023,7 @@ export function AnalysisTheater({
           {/* ── 하단 탐구 도크: 네 요소 · 일곱 장면(강의 큐 카드를 대신한다 — 차례는 강의 도구의 「진행」) ── */}
           <InquiryDock current={scene} last={lastByGroup} onSelect={(id) => pickScene(id)} />
         </section>
-      </div>
+      </div>}
       {finder && finderOpen ? (
         <ItemFinderDialog
           origin={finderOpen}
