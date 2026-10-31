@@ -1,5 +1,8 @@
 # CHANGELOG
 
+- fix(wordblitz): 일반 한국어 단서에서 구별 가능한 정답·보기 수를 확보하고 부족하면 기록 없는 중립 준비 안내로 전환 — 기존 검증 재사용, 실제 Auth·DB·공개 플래그 활성화·학습 효과 NOT_RUN (T-0287 77adb404e).
+- feat(reading): 읽기 체험을 명시적으로 마친 뒤 「다른 짧은 글 살펴보기」로 공개 목록 /library/scripts 선택 제공 — 기본 비활성·기존 검증 유지, 실제 Auth·DB·공개 플래그 활성화·학습 효과 NOT_RUN (T-0289 a6f75f0af).
+- fix(pairflip): 요청한 수의 구별 가능한 영어·뜻·ID 카드만 준비하고 부족하면 중립 안내·기록 차단, 계정 확인으로 입력이 멈춰도 유효한 힌트는 만료 — 기존 검증 재사용, 실제 Auth·DB·공개 플래그 활성화·학습 효과 NOT_RUN (T-0290 e2fb688af).
 - feat(teacher): 받은 과제 낱말마다 「내 단어장에서 <낱말> 찾기」(영어 낱말 꼴만, from=/teacher, prefetch 0) — 서버 viewerId 와 브라우저 신원이 같을 때만 노출(확인 중·전환·로그아웃 0). Codex 리뷰 1회 반려 뒤 NO_FINDINGS, 실 /teacher·세션 전환 NOT_RUN (T-0273 3239c8ce4)
 - fix(scriptquiz): 답한 뒤 근거 버튼에 초점이 있을 때 Enter/Space 가 다음 문항으로 넘기지 않고(nativeControlOwnsKey), 다음 단추·본문 단축키는 1문항 전진 유지. Codex 리뷰 NO_FINDINGS (T-0269 06926a960)
 - test(teacher): assignment-rls·invite-rpc 실DB 통합 테스트 2개를 기존 mutating DB gate(allowMutatingSharedDbTests) 뒤에 둠 — 자격 증명만으로는 실행되지 않음(15 skipped), describe 밖 부작용 0 정적 단언·CRLF 회귀. Codex 리뷰 1회 반려 뒤 NO_FINDINGS, 실DB NOT_RUN (T-0244 6d811656e)
