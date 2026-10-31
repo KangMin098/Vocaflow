@@ -11,9 +11,11 @@ vi.mock('next/link', async () => {
   return { default: ({ href, prefetch, children, ...r }: { href: string; prefetch?: boolean; children?: unknown }) => createElement('a', { href, 'data-prefetch': prefetch === undefined ? 'default' : String(prefetch), ...r }, children as never) }
 })
 vi.mock('@/lib/articles/start-learning', () => ({ startArticleLearning: async () => ({ ok: false }) }))
+vi.mock('@/hooks/useUserVLevel', () => ({ useUserVLevel: () => 5 }))
 
 import { classifyPracticeAvailability, practiceReadyArticles } from '@/lib/learner/article-practice-availability'
 import { FIRST_ARTICLE_GOAL_LABEL, FirstArticleGoal } from '@/components/library/browse/FirstArticleGoal'
+import { ScriptsBrowser } from '@/components/library/browse/ScriptsBrowser'
 
 const A = '267ef969-2a3a-4dc9-b6b7-a85246df543f'
 const B = '11111111-1111-4111-8111-111111111111'
@@ -94,5 +96,41 @@ describe('FirstArticleGoal — 화면', () => {
     const h = html({ articles: [art(A)], practice: { state: 'ok', counts: { [A]: 2 } }, userVLevel: 5, initialOpen: true })
     const goal = h.slice(0, h.indexOf('first-article-goal-list'))
     for (const w of ['진단', '수준에 맞', '추천', '보장', '달성']) expect(goal).not.toContain(w)
+  })
+
+  it('다른 연습 진입은 바로 열고 현재 글·중복·연습 없는 글·서가 밖 id를 제외한다', () => {
+    const h = html({ articles: [art(A.toUpperCase()), art(B), art(B.toUpperCase()), art('33333333-3333-4333-8333-333333333333')], practice: { state: 'ok', counts: { [A]: 2, [B]: 1, [OUTSIDE]: 5 } }, userVLevel: 5, practiceMode: { kind: 'available', excludeArticleId: A.toUpperCase() } })
+    expect(h).toContain('연습 있는 다른 글 고르기')
+    expect(h).toContain('연습이 준비된 글 1편')
+    expect(h.match(new RegExp(`href="/library/scripts/${B}"`, 'g'))).toHaveLength(1)
+    expect(h).not.toContain(`/library/scripts/${A.toUpperCase()}`)
+    expect(h).not.toContain(OUTSIDE)
+    expect(h).not.toContain('33333333-3333-4333-8333-333333333333')
+    expect(h).not.toContain('first-article-goal-open')
+  })
+  it('다른 연습의 성공한 0건·조회 실패·로그아웃을 구분하고 로그인 복귀 문맥은 검증한 값만 쓴다', () => {
+    const props = { articles: [art(A)], userVLevel: 5, practiceMode: { kind: 'available', excludeArticleId: A } } as const
+    const empty = html({ ...props, articles: [...props.articles], practice: { state: 'ok', counts: { [A]: 2 } } })
+    const failed = html({ ...props, articles: [...props.articles], practice: { state: 'failed' } })
+    const signedOut = html({ ...props, articles: [...props.articles], practice: { state: 'signed_out' } })
+    expect(empty).toContain('방금 본 글을 제외하면 지금 연습이 준비된 글이 없어요. 아래 전체 목록에서 읽을 글을 골라도 돼요.')
+    expect(failed).toContain('first-article-goal-failed')
+    expect(failed).not.toContain('first-article-goal-empty')
+    expect(signedOut).toContain('first-article-goal-signed-out')
+    expect(signedOut).toContain(`/login?next=${encodeURIComponent(`/library/scripts?practice=available&exclude=${A}`)}`)
+    expect(signedOut).not.toContain('first-article-goal-empty')
+  })
+  it('다른 연습은 시리즈보다 우선하지만 전체 시리즈 링크·재고는 그대로 둔다', () => {
+    const h = renderToStaticMarkup(<ScriptsBrowser articles={[art(A), art(B)]} series="listen" practice={{ state: 'ok', counts: { [A]: 2, [B]: 1 } }} practiceMode={{ kind: 'available', excludeArticleId: A }} />).replace(/<!-- -->/g, '')
+    expect(h).toContain('first-article-goal-list')
+    expect(h).toContain('/library/scripts?series=listen')
+    expect(h).toContain('2편')
+    expect(h).not.toContain('시리즈 목록</button>')
+  })
+  it('전체 서가 조회 실패를 연습 0건으로 바꾸지 않는다', () => {
+    const h = renderToStaticMarkup(<ScriptsBrowser articles={[]} series={null} loadError practice={{ state: 'ok', counts: { [A]: 2 } }} practiceMode={{ kind: 'available', excludeArticleId: A }} />)
+    expect(h).toContain('first-article-goal-failed')
+    expect(h).toContain('지금 글 목록을 불러오지 못했어요')
+    expect(h).not.toContain('first-article-goal-empty')
   })
 })

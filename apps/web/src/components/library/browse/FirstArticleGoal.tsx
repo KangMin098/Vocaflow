@@ -14,6 +14,8 @@ import { ClipboardCheck, X } from 'lucide-react'
 
 import type { PublishedArticle } from '@/lib/articles/types'
 import { practiceReadyArticles, type ArticlePracticeAvailability } from '@/lib/learner/article-practice-availability'
+import { articleNextPracticeChoice, type ArticlePracticeChoiceMode } from '@/lib/learner/next-reading-choice'
+import { loginUrlWithReturn } from '@/lib/auth/redirect'
 
 import { ArticleCard } from './ArticleCard'
 
@@ -27,14 +29,16 @@ export function FirstArticleGoal({
   practice,
   userVLevel,
   initialOpen = false,
+  practiceMode,
 }: {
   articles: PublishedArticle[]
   practice: ArticlePracticeAvailability | null
   userVLevel: number
-  /** 테스트용 — 화면은 언제나 닫힌 채로 시작한다. */
+  /** 일반 진입은 닫힌 채 시작한다. 다른 연습 선택 문맥만 처음부터 연다. */
   initialOpen?: boolean
+  practiceMode?: ArticlePracticeChoiceMode
 }) {
-  const [open, setOpen] = useState(initialOpen)
+  const [open, setOpen] = useState(initialOpen || practiceMode !== undefined)
   const openerRef = useRef<HTMLButtonElement>(null)
   const titleRef = useRef<HTMLHeadingElement>(null)
   // 학습자가 연 직후에만 초점을 제목으로 옮긴다(여는 단추가 사라지므로). 첫 렌더에는 옮기지 않는다.
@@ -45,7 +49,14 @@ export function FirstArticleGoal({
       titleRef.current?.focus()
     }
   }, [open])
-  const ready = useMemo(() => practiceReadyArticles(articles, practice), [articles, practice])
+  const ready = useMemo(() => {
+    const result = practiceReadyArticles(articles, practice)
+    return result.state === 'ok' && practiceMode
+      ? { ...result, items: result.items.filter(({ article }) => article.id.toLowerCase() !== practiceMode.excludeArticleId.toLowerCase()) }
+      : result
+  }, [articles, practice, practiceMode])
+  const nextPractice = practiceMode ? articleNextPracticeChoice(practiceMode.excludeArticleId) : null
+  const label = nextPractice?.label ?? FIRST_ARTICLE_GOAL_LABEL
 
   const close = () => {
     setOpen(false)
@@ -67,7 +78,7 @@ export function FirstArticleGoal({
           className={`inline-flex min-h-11 w-full max-w-full items-center gap-2 rounded-[var(--r-md)] border border-[var(--bd)] bg-[var(--bg)] px-4 py-2 text-left font-display text-[13.5px] font-[700] text-[var(--t1)] transition-colors duration-[var(--dur-normal)] hover:border-[var(--t1)] sm:w-fit ${FOCUS}`}
         >
           <ClipboardCheck size={16} aria-hidden className="shrink-0 text-[var(--p)]" />
-          <span className="break-keep">{FIRST_ARTICLE_GOAL_LABEL}</span>
+          <span className="break-keep">{label}</span>
         </button>
       </section>
     )
@@ -83,10 +94,10 @@ export function FirstArticleGoal({
         <div className="flex min-w-0 flex-col gap-1">
           <span className="font-display text-[11px] font-[800] uppercase tracking-[0.09em] text-[var(--p)]">이 방문에서 해 볼 임시 목표</span>
           <h2 id="first-article-goal-title" ref={titleRef} tabIndex={-1} className="break-keep outline-none font-display text-[16px] font-[800] leading-[1.3] text-[var(--t1)]">
-            {FIRST_ARTICLE_GOAL_LABEL}
+            {label}
           </h2>
           <p className="break-keep font-body text-[13px] leading-[1.45] text-[var(--t2)]">
-            연습 문항이 준비된 글만 모았어요. 한 편을 직접 골라 읽고 문항으로 핵심을 확인해 보세요.
+            {practiceMode ? '방금 본 글을 빼고, 연습이 준비된 다른 글을 직접 골라 읽어 보세요.' : '연습 문항이 준비된 글만 모았어요. 한 편을 직접 골라 읽고 문항으로 핵심을 확인해 보세요.'}
           </p>
         </div>
         <button
@@ -102,7 +113,7 @@ export function FirstArticleGoal({
       {ready.state === 'signed_out' && (
         <p data-testid="first-article-goal-signed-out" className="break-keep font-body text-[13.5px] text-[var(--t1)]">
           연습이 준비된 글은 로그인한 뒤에 볼 수 있어요.{' '}
-          <Link href="/login?next=%2Flibrary%2Fscripts" prefetch={false} className={`inline-flex min-h-11 min-w-11 items-center justify-center rounded-[var(--r-sm)] px-1 font-[700] text-[var(--p)] underline underline-offset-2 ${FOCUS}`}>
+          <Link href={loginUrlWithReturn(nextPractice?.href ?? '/library/scripts')} prefetch={false} className={`inline-flex min-h-11 min-w-11 items-center justify-center rounded-[var(--r-sm)] px-1 font-[700] text-[var(--p)] underline underline-offset-2 ${FOCUS}`}>
             로그인
           </Link>
         </p>
@@ -114,7 +125,7 @@ export function FirstArticleGoal({
       )}
       {ready.state === 'ok' && ready.items.length === 0 && (
         <p data-testid="first-article-goal-empty" role="status" className="break-keep font-body text-[13.5px] text-[var(--t1)]">
-          지금 서가에는 연습 문항이 준비된 글이 없어요. 아래 전체 목록에서 읽을 글을 골라 보세요.
+          {practiceMode ? '방금 본 글을 제외하면 지금 연습이 준비된 글이 없어요. 아래 전체 목록에서 읽을 글을 골라도 돼요.' : '지금 서가에는 연습 문항이 준비된 글이 없어요. 아래 전체 목록에서 읽을 글을 골라 보세요.'}
         </p>
       )}
       {ready.state === 'ok' && ready.items.length > 0 && (

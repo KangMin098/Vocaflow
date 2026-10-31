@@ -16,7 +16,7 @@ import { DcpPlayer } from '@/components/practice/DcpPlayer'
 import { useStoryAuthGuard, type StoryAuthGuard } from '@/components/library/story/use-story-auth-guard'
 import type { DcpGradeResult, DcpItem } from '@/lib/learner/dcp'
 import { submitArticlePractice, type ArticlePracticeContext, type ArticleVocabSource } from '@/lib/learner/article-practice-actions'
-import { NEXT_READING_CHOICE } from '@/lib/learner/next-reading-choice'
+import { articleNextPracticeChoice, NEXT_READING_CHOICE } from '@/lib/learner/next-reading-choice'
 import { readerSource, textSourceFilter } from '@/lib/wordvault/source-filter'
 
 /**
@@ -154,7 +154,7 @@ export function ArticlePracticeBridge({
       causeHref={{ vocab: articleVocabHref(textId, vocab) }}
       causeLabel={articleVocabLabel(vocab)}
       doneCopy={articlePracticeDoneCopy}
-      nextChoice={ARTICLE_NEXT_CHOICE}
+      nextChoice={articleNextPracticeChoice(articleId)}
       doneChoice={articleVocabDoneChoice(textId, vocab)}
       answeringReference={readingText ? <ArticleReadingReference text={readingText} /> : undefined}
       afterFeedback={readingText ? <ArticleReadingReference text={readingText} /> : undefined}

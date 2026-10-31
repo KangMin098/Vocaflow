@@ -15,6 +15,7 @@ import { pagedSelect } from '@/lib/supabase/paged-select'
 import type { PublishedArticle } from '@/lib/articles/types'
 import { MATERIAL_LABEL } from '@/lib/learner/plan-activities'
 import { loadArticlePracticeAvailability } from '@/lib/learner/article-practice-availability'
+import { parseArticlePracticeChoiceMode } from '@/lib/learner/next-reading-choice'
 
 /** 수치 알약 — 1.1만처럼 한국어 단위로 접는다(도서 화면과 같은 규칙). */
 const COUNT = new Intl.NumberFormat('ko-KR', { notation: 'compact', maximumFractionDigits: 1 })
@@ -32,8 +33,9 @@ export const dynamic = 'force-dynamic'
 export default async function LibraryScriptsPage({
   searchParams,
 }: {
-  searchParams: { series?: string }
+  searchParams: { series?: string | string[]; practice?: string | string[]; exclude?: string | string[] }
 }) {
+  const practiceMode = parseArticlePracticeChoiceMode(searchParams.practice, searchParams.exclude)
   const client = (await createClient()) as unknown as SupabaseClient
 
   // published + copyright_safe 아티클 (RLS anyone_read_published_safe_articles 기준 일치)
@@ -96,7 +98,7 @@ export default async function LibraryScriptsPage({
           }
         />
 
-        <ScriptsBrowser articles={articles} series={searchParams.series ?? null} loadError={loadError} practice={practice} />
+        <ScriptsBrowser articles={articles} series={typeof searchParams.series === 'string' ? searchParams.series : null} loadError={loadError} practice={practice} practiceMode={practiceMode} />
       </div>
     </LibraryBrowseFrame>
   )
