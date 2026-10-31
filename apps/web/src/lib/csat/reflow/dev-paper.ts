@@ -15,13 +15,26 @@ import { homedir } from 'node:os'
 
 import { parseExamId } from '../exam-id'
 
-const DEFAULT_DIRS = [
-  path.join(homedir(), 'Documents/영어/수능영어기출/수능기출'),
-  path.join(homedir(), 'Documents/영어/모의평가'),
-  'D:/refs/csat-papers',
-  'C:/Users/Administrator/Documents/영어/수능영어기출/수능기출',
-  'C:/Users/Administrator/Documents/영어/모의평가',
-]
+function defaultDirs(): string[] {
+  // Windows Documents can be redirected to a personal or organization OneDrive.
+  // Resolve these at lookup time so environment overrides and restored PCs work alike.
+  const documentRoots = [
+    path.join(homedir(), 'Documents'),
+    ...[process.env.OneDrive, process.env.OneDriveConsumer, process.env.OneDriveCommercial]
+      .filter((root): root is string => Boolean(root))
+      .map((root) => path.join(root, 'Documents')),
+    path.join(homedir(), 'OneDrive/Documents'),
+  ]
+  return [...new Set([
+    ...documentRoots.flatMap((root) => [
+      path.join(root, '영어/수능영어기출/수능기출'),
+      path.join(root, '영어/모의평가'),
+    ]),
+    'D:/refs/csat-papers',
+    'C:/Users/Administrator/Documents/영어/수능영어기출/수능기출',
+    'C:/Users/Administrator/Documents/영어/모의평가',
+  ])]
+}
 
 /** 개발 서버에서만 켠다. 프로덕션 빌드에서는 어떤 경우에도 false. */
 export function devPaperEnabled(): boolean {
@@ -30,7 +43,7 @@ export function devPaperEnabled(): boolean {
 
 function dirs(): string[] {
   const env = process.env.CSAT_LOCAL_PAPER_DIRS
-  return (env ? env.split(';') : DEFAULT_DIRS).map((d) => d.trim()).filter(Boolean)
+  return (env ? env.split(';') : defaultDirs()).map((d) => d.trim()).filter(Boolean)
 }
 
 /**

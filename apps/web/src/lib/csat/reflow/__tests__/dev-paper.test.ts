@@ -1,5 +1,8 @@
 // apps/web/src/lib/csat/reflow/__tests__/dev-paper.test.ts
+// apps/web/src/lib/csat/reflow/__tests__/dev-paper.test.ts
 import fs from 'node:fs'
+import { homedir } from 'node:os'
+import path from 'node:path'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
 import { localPaperPath, matchesExam } from '../dev-paper'
@@ -43,12 +46,53 @@ describe('개발 모드에서만 켜진다', () => {
     vi.stubEnv('NODE_ENV', 'production')
     expect(localPaperPath('2026')).toBeNull()
   })
+  it('복원된 OneDrive Documents에서 수능과 모평 문제지를 찾는다', () => {
+    vi.stubEnv('NODE_ENV', 'development')
+    vi.stubEnv('CSAT_LOCAL_PAPERS', '')
+    vi.stubEnv('CSAT_LOCAL_PAPER_DIRS', '')
+    vi.stubEnv('OneDrive', 'D:/restored-personal-drive')
+    const root = path.join('D:/restored-personal-drive', 'Documents/영어')
+    vi.spyOn(fs, 'readdirSync').mockImplementation(((dir: fs.PathLike) => {
+      if (String(dir) === path.join(root, '수능영어기출/수능기출')) return ['2025_영어영역_문제지.pdf']
+      if (String(dir) === path.join(root, '모의평가')) return ['202706_영어영역_문제지.pdf']
+      throw new Error('directory missing')
+    }) as typeof fs.readdirSync)
+    expect(localPaperPath('2025')).toBe(path.join(root, '수능영어기출/수능기출/2025_영어영역_문제지.pdf'))
+    expect(localPaperPath('M2706')).toBe(path.join(root, '모의평가/202706_영어영역_문제지.pdf'))
+  })
+  it('OneDrive 환경변수가 없어도 사용자 폴더의 복원 위치를 찾는다', () => {
+    vi.stubEnv('NODE_ENV', 'development')
+    vi.stubEnv('CSAT_LOCAL_PAPERS', '')
+    vi.stubEnv('CSAT_LOCAL_PAPER_DIRS', '')
+    vi.stubEnv('OneDrive', '')
+    vi.stubEnv('OneDriveConsumer', '')
+    vi.stubEnv('OneDriveCommercial', '')
+    const root = path.join(homedir(), 'OneDrive/Documents/영어/모의평가')
+    vi.spyOn(fs, 'readdirSync').mockImplementation(((dir: fs.PathLike) => {
+      if (String(dir) === root) return ['202706_영어영역_문제지.pdf']
+      throw new Error('directory missing')
+    }) as typeof fs.readdirSync)
+    expect(localPaperPath('M2706')).toBe(path.join(root, '202706_영어영역_문제지.pdf'))
+  })
+  it('명시적으로 설정한 문제지 폴더를 기본 위치보다 우선한다', () => {
+    vi.stubEnv('NODE_ENV', 'development')
+    vi.stubEnv('CSAT_LOCAL_PAPERS', '')
+    vi.stubEnv('CSAT_LOCAL_PAPER_DIRS', 'D:/custom-papers')
+    vi.spyOn(fs, 'readdirSync').mockReturnValue(['2025_영어영역_문제지.pdf'] as never)
+    expect(localPaperPath('2025')).toBe(path.join('D:/custom-papers', '2025_영어영역_문제지.pdf'))
+    expect(fs.readdirSync).toHaveBeenCalledTimes(1)
+  })
   it('이상한 회차 id 는 파일 이름으로 흘려보내지 않는다', () => {
     vi.stubEnv('NODE_ENV', 'development')
     expect(localPaperPath('../../etc')).toBeNull()
   })
-  it.runIf(fs.existsSync('C:/Users/Administrator/Documents/영어/모의평가'))('이 PC 에서 29회차가 모두 잡힌다', () => {
+  it.runIf(
+    fs.existsSync('C:/Users/Administrator/Documents/영어/모의평가') ||
+    fs.existsSync(path.join(homedir(), 'OneDrive/Documents/영어/모의평가')),
+  )('이 PC 에서 29회차가 모두 잡힌다', () => {
     vi.stubEnv('NODE_ENV', 'development')
+    vi.stubEnv('CSAT_LOCAL_PAPERS', '')
+    vi.stubEnv('CSAT_LOCAL_PAPER_DIRS', '')
     const missing = EXAMS.filter((e) => !localPaperPath(e))
     expect(missing).toEqual([])
   })
