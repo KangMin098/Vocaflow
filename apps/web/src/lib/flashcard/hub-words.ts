@@ -16,6 +16,7 @@ import { createInitialSRS } from '@/lib/srs/sm2'
 import { rowToCard, type VocabularyRow } from '@/lib/srs/supabase-adapter'
 import { blankSurface } from '@/lib/text/surface-match'
 import { fetchStudyVocabularies } from '@/lib/wordvault/study-queries'
+import type { VocabRow } from '@/lib/wordvault/browse-queries'
 import { fetchDictExtras, exampleKey } from '@/lib/flashcard/dict-extras'
 import type { FlashcardWord } from '@/types/flashcard'
 
@@ -28,7 +29,14 @@ export async function fetchDueFlashcardWords(
   userId: string,
 ): Promise<FlashcardWord[]> {
   const rows = await fetchStudyVocabularies(client, userId)
+  return adaptPersonalFlashcardRows(client, rows)
+}
 
+/** 개인 단어 행의 ID·뜻·FSRS를 유지한다. 범위와 상한은 호출부가 먼저 확정한다. */
+export async function adaptPersonalFlashcardRows(
+  client: SupabaseClient<Database>,
+  rows: readonly VocabRow[],
+): Promise<FlashcardWord[]> {
   // 사전 부가정보(연어+다의어+어원)는 vocabularies 가 아닌 shared_dictionary/word_root_links 소유
   // → 단어 배치로 보강(scoped-words 공용 헬퍼). 정답면 절제 노출(Progressive Disclosure). 실패해도 카드 렌더 그대로.
   const extras = await fetchDictExtras(
