@@ -102,8 +102,8 @@ describe('리뷰 r2 — 쓰기 계정 경계 · props 교체(소스 결속 · �
     const s = src()
     const batch = s.slice(s.indexOf('function commitSourceBatch'), s.indexOf('// 담은 항목 즉시 저장'))
     expect(batch).toMatch(/const token = guard\.token\(\)\s*\n\s*if \(!canWrite\(token\)\) \{/)
-    expect(batch).toMatch(/for \(const m of picks\) \{[\s\S]*?if \(!canWrite\(token\)\) break\s*\n[\s\S]*?const res = await safeSave\(/)
-    expect(batch).toMatch(/setAdding\(false\)\s*\n\s*if \(!canWrite\(token\)\) return/)
+    expect(batch).toMatch(/for \(; next < picks\.length; next\+\+\) \{[\s\S]*?if \(!canWrite\(token\)\) break\s*\n[\s\S]*?const res = await safeSave\(/)
+    expect(batch).toMatch(/setAdding\(false\)\s*\n(\s*\/\/[^\n]*\n)?\s*if \(!canWrite\(token\)\) return/)
   })
   it('[P1] 단건 추가 · 수정 · 삭제도 쓰기 전에 계정 확인', () => {
     const s = src()
@@ -178,7 +178,8 @@ describe('리뷰 r5 — props 의 소유자 판정 · 재시도 성공 초점', 
   })
   it('[P2] 키보드 재시도 성공 → 계획 제목(tabIndex -1 · 링)으로 초점', () => {
     const x = src()
-    expect(x).toContain("const fromRetry = typeof document !== 'undefined' && document.activeElement === retryRef.current")
+    expect(x).toContain('[retryRef.current, batchRetryRef.current].find((button) => button !== null && document.activeElement === button)')
+    expect(x).toContain('const fromRetry = retryButton !== null')
     expect(x).toContain('if (fromRetry) focusAfterReload.current = true')
     // r6 — 표식은 제목이 실제로 초점을 받은 뒤에만 지운다(아래 r6 테스트)
     expect(x).toContain('el.focus()')
@@ -267,8 +268,8 @@ describe('리뷰 r10 — 쓰기 상태 반드시 해제 · 재시도 실패 뒤 
   })
   it('[P2] 키보드 재시도가 다시 실패하면 단추가 다시 활성이 된 뒤 그 단추로 초점(사용자가 옮기지 않았을 때만)', () => {
     const x = src()
-    expect(x).toContain('if (fromRetry && !succeeded && gen === readGen.current) focusRetryAfter.current = true')
-    expect(x).toMatch(/if \(!focusRetryAfter\.current \|\| reloading\) return\s*\n\s*const b = retryRef\.current\s*\n\s*if \(!b \|\| b\.disabled\) return/)
+    expect(x).toMatch(/if \(fromRetry && !succeeded && gen === readGen\.current\) \{\s*retryFocusTarget\.current = retryButton\s*focusRetryAfter\.current = true/)
+    expect(x).toMatch(/if \(!focusRetryAfter\.current \|\| reloading\) return\s*\n\s*const b = retryFocusTarget\.current\s*\n\s*if \(!b \|\| !b\.isConnected \|\| b\.disabled\) return/)
     expect(x).toContain('if (!a || a === document.body) b.focus()')
   })
 })
@@ -389,5 +390,42 @@ describe('T-0251 — 쓰기보다 먼저 출발한 snapshot 은 반영하지 않
     expect(typeof at).toBe('number')
     expect(at).toBeGreaterThanOrEqual(before)
     expect(at).toBeLessThanOrEqual(Date.now())
+  })
+})
+
+describe('T-0241 — 일괄 담기 결과: 저장됨 · 미확인 · 미처리', () => {
+  const src = () => fs.readFileSync(path.resolve(__dirname, '../PlanClient.tsx'), 'utf8')
+  const batch = () => { const x = src(); return x.slice(x.indexOf('function commitSourceBatch'), x.indexOf('// 담은 항목 즉시 저장')) }
+  it('중복 발송 0 — 진행 중 ref · adding 이면 다시 보내지 않는다', () => {
+    expect(batch()).toMatch(/if \(batchRunning\.current \|\| adding\) return\s*\n\s*batchRunning\.current = true/)
+    expect(batch()).toMatch(/finally \{[\s\S]*?batchRunning\.current = false/)
+  })
+  it('ok + 유효 id 만 저장됨 · 나머지(ok:false · throw · id 없음)는 미확인 · 루프 밖은 미처리', () => {
+    const b = batch()
+    expect(b).toMatch(/if \(!\(res\.ok && res\.id\)\) \{\s*\n\s*unknown\.push\(m\)\s*\n\s*continue/)
+    expect(b).toContain('const unprocessed = picks.slice(next).map((p) => p.title)')
+  })
+  it('저장된 것만 선택에서 빼고 미확인 · 미처리 선택은 남긴다 · 미확인 표식', () => {
+    const b = batch()
+    expect(b).toMatch(/for \(const id of savedIds\) n\.delete\(id\)/)
+    expect(b).not.toContain('setArtSel(new Set())')
+    expect(b).toContain('setUnknownIds((prev) => new Set([...prev, ...unknown.map((u) => u.id)]))')
+  })
+  it('미확인 자동 · 직접 재전송 0 — 미확인 자료가 섞이면 담기 거부 · 다시 읽어 확인해야 풀림', () => {
+    expect(batch()).toMatch(/if \(picks\.some\(\(p\) => unknownIds\.has\(p\.id\)\)\) \{\s*\n\s*setError\(/)
+    expect(src()).toMatch(/setWriteUnknown\(false\)[\s\S]{0,200}setUnknownIds\(new Set\(\)\)\s*\n\s*setBatchResult\(null\)/)
+    expect(src()).toContain('data-testid="plan-batch-recheck"')
+  })
+  it('후속 batch가 이전 미확인 안내를 지우지 않고, 성공적인 읽기만 안내를 해제한다', () => {
+    expect(batch()).not.toContain('setBatchResult(null)')
+    expect(batch()).toContain('const unresolved = [...(previous?.unknown ?? []), ...unknown.map((u) => u.title)]')
+    expect(batch()).toContain('{ saved: savedIds.length, unknown: unresolved, unprocessed }')
+    const x = src()
+    expect(x.match(/setBatchResult\(null\)/g)).toHaveLength(1)
+  })
+  it('두 읽기 재시도 단추는 서로 다른 ref를 사용한다', () => {
+    const x = src()
+    expect(x).toMatch(/ref=\{retryRef\}[\s\S]{0,240}data-testid="plan-read-retry"/)
+    expect(x).toMatch(/ref=\{batchRetryRef\}[\s\S]{0,160}data-testid="plan-batch-recheck"/)
   })
 })

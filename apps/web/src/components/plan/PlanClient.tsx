@@ -165,6 +165,8 @@ export function PlanClient({
   }
   const readGen = useRef(0)
   const retryRef = useRef<HTMLButtonElement | null>(null)
+  const batchRetryRef = useRef<HTMLButtonElement | null>(null)
+  const retryFocusTarget = useRef<HTMLButtonElement | null>(null)
   const headingRef = useRef<HTMLHeadingElement | null>(null)
   const focusAfterReload = useRef(false)
   // 재시도 성공 뒤 초점(r6) — 제목이 **실제로 그려져 초점을 받은 뒤에만** 표식을 지운다.
@@ -250,7 +252,10 @@ export function PlanClient({
     // 쓰기 중에는 재조회하지 않는다(r6) — 낡은 읽기 결과가 낙관적 변경을 덮지 않게 · 이미 재조회 중이면 다시 부르지 않는다(r8)
     if (writing || (reloadInFlight.current !== null && reloadInFlight.current === readGen.current)) return
     // 누른 순간 재시도 단추에 초점이 있었는가(r8) — 재조회 중 단추가 disabled 되면 초점이 풀리므로 시작할 때 기억한다
-    const fromRetry = typeof document !== 'undefined' && document.activeElement === retryRef.current
+    const retryButton = typeof document !== 'undefined'
+      ? [retryRef.current, batchRetryRef.current].find((button) => button !== null && document.activeElement === button) ?? null
+      : null
+    const fromRetry = retryButton !== null
     let succeeded = false
     const gen = ++readGen.current
     reloadInFlight.current = gen
@@ -292,13 +297,19 @@ export function PlanClient({
       setConfirmed(true)
       setReadFailed(false)
       setWriteUnknown(false)
+      // 다시 읽어 확인했다(T-0241) — 미확인 표식을 풀고 결과 안내를 닫는다(이제 사용자가 다시 고를 수 있다)
+      setUnknownIds(new Set())
+      setBatchResult(null)
     } catch {
       if (gen === readGen.current) setReadFailed(true)
     } finally {
       if (reloadInFlight.current === gen) reloadInFlight.current = null
       if (gen === readGen.current) setReloading(false)
       // 키보드로 재시도했는데 다시 실패 · 예외(r10) — 단추가 다시 활성이 된 뒤 그 단추로 초점을 돌려준다(아래 effect)
-      if (fromRetry && !succeeded && gen === readGen.current) focusRetryAfter.current = true
+      if (fromRetry && !succeeded && gen === readGen.current) {
+        retryFocusTarget.current = retryButton
+        focusRetryAfter.current = true
+      }
     }
   }
   const [, startTransition] = useTransition()
@@ -307,6 +318,11 @@ export function PlanClient({
   const [draft, setDraft] = useState<Draft | null>(null)
   const [editId, setEditId] = useState<string | null>(null)
   const [adding, setAdding] = useState(false)
+  // 일괄 담기 결과(T-0241) — 저장됨 · 저장 여부 미확인 · 미처리(보내지 않음)를 나눠 보인다.
+  //   미확인은 자동으로도 같은 담기로도 다시 보내지 않는다 — 계획을 다시 읽어 확인한 뒤에만(unknownIds 해제) 다시 고를 수 있다
+  const [batchResult, setBatchResult] = useState<{ saved: number; unknown: string[]; unprocessed: string[] } | null>(null)
+  const [unknownIds, setUnknownIds] = useState<Set<string>>(() => new Set())
+  const batchRunning = useRef(false)
   /** 쓰기 결과를 확인하지 못함(r12) — 읽기 실패 고지와 같은 자리에 재조회 단추를 보인다. 재조회 성공 시 해제 */
   const [writeUnknown, setWriteUnknown] = useState(false)
   /** 서버 액션이 던져도(네트워크 등) 기존 실패 계약으로 — 쓰기 상태(adding · pendingWrites)가 남지 않게(r10) */
@@ -336,9 +352,10 @@ export function PlanClient({
   // 재시도 실패 뒤 초점 복구(r10) — 단추가 다시 활성이고, 사용자가 초점을 다른 곳으로 옮기지 않았을 때(body)만
   useEffect(() => {
     if (!focusRetryAfter.current || reloading) return
-    const b = retryRef.current
-    if (!b || b.disabled) return
+    const b = retryFocusTarget.current
+    if (!b || !b.isConnected || b.disabled) return
     focusRetryAfter.current = false
+    retryFocusTarget.current = null
     const a = typeof document !== 'undefined' ? document.activeElement : null
     if (!a || a === document.body) b.focus()
   })
@@ -556,20 +573,34 @@ export function PlanClient({
     const weekdays = Array.from(artDays).sort((a, b) => a - b)
     const pool =
       type === 'script' ? materials.scripts : type === 'word_set' ? materials.wordSets : materials.articles
+    // 시작할 때 고정(T-0241) — 자료 · 활동 · 요일 · 소유자 · 세대. 도중 탭 · 선택이 바뀌어도 이 batch 에만 결속한다
     const picks = pool.filter((a) => artSel.has(a.id))
+    // 저장 여부 미확인 항목은 다시 읽어 확인하기 전에는 보내지 않는다(직접 재전송 0)
+    if (picks.some((p) => unknownIds.has(p.id))) {
+      setError('저장 여부를 확인하지 못한 자료가 있어요. 먼저 계획을 다시 불러와 확인해 주세요.')
+      return
+    }
     const token = guard.token()
     if (!canWrite(token)) {
       if (ownerId === null) setError(NO_OWNER)
       return
     }
     if (reloading) return
+    // 연속 클릭 · Enter 로 같은 batch 를 두 번 보내지 않는다(렌더 전에도 막히게 ref)
+    if (batchRunning.current || adding) return
+    batchRunning.current = true
     setError(null)
+    // 앞선 batch의 미확인은 읽기 재확인이 성공할 때까지 안내도 유지한다.
     setAdding(true)
     startTransition(async () => {
+      const savedIds: string[] = []
+      const unknown: MaterialOption[] = []
+      let next = 0
       try {
       const added: PlanItem[] = []
-      for (const m of picks) {
-        // 각 쓰기 직전 — 계정이 바뀌었으면 남은 선택을 새 계정에 저장하지 않고 멈춘다
+      for (; next < picks.length; next++) {
+        const m = picks[next]
+        // 각 쓰기 직전 — 계정이 바뀌었으면 남은 선택을 새 계정에 저장하지 않고 멈춘다(남은 것은 미처리)
         if (!canWrite(token)) break
         const res = await safeSave({
           materialType: type,
@@ -579,7 +610,13 @@ export function PlanClient({
           weekdays,
           expectedOwner: owner,
         })
-        if (res.ok && res.id) {
+        // ok + 유효 id 만 저장됨. ok:false · throw(safeSave) · id 없는 성공은 저장 여부 미확인
+        if (!(res.ok && res.id)) {
+          unknown.push(m)
+          continue
+        }
+        savedIds.push(m.id)
+        {
           added.push({
             id: res.id,
             materialType: type,
@@ -600,16 +637,27 @@ export function PlanClient({
         }
       }
       setAdding(false)
+      // 계정이 바뀌었으면 늦은 결과를 이 화면에 싣지 않는다(경계 안내가 대신한다)
       if (!canWrite(token)) return
-      if (added.length === 0) {
-        setError('추가에 실패했어요.')
-        return
-      }
       setItems((prev) => [...prev, ...added])
-      setArtSel(new Set())
+      // 저장된 것만 선택에서 뺀다 — 미확인 · 미처리 선택은 남긴다
+      setArtSel((prev) => {
+        const n = new Set(prev)
+        for (const id of savedIds) n.delete(id)
+        return n
+      })
+      if (unknown.length > 0) setUnknownIds((prev) => new Set([...prev, ...unknown.map((u) => u.id)]))
+      const unprocessed = picks.slice(next).map((p) => p.title)
+      setBatchResult((previous) => {
+        const unresolved = [...(previous?.unknown ?? []), ...unknown.map((u) => u.title)]
+        return unresolved.length > 0 || unprocessed.length > 0
+          ? { saved: savedIds.length, unknown: unresolved, unprocessed }
+          : null
+      })
       } finally {
         // 어떤 경로로 끝나도 담기 상태를 푼다(r10) — 남으면 읽기 재시도까지 잠긴다
         setAdding(false)
+        batchRunning.current = false
       }
     })
   }
@@ -763,6 +811,40 @@ export function PlanClient({
         weekDates={weekDates}
         onSelect={editExisting}
       />
+
+      {/* 일괄 담기 결과(T-0241) — 저장됨 · 미확인 · 미처리를 나눠 말한다. 미확인은 다시 읽어 확인하기 전에는 다시 보내지 않는다 */}
+      {batchResult && (
+        <div role="status" data-testid="plan-batch-result" className="flex flex-col gap-2 rounded-[var(--r-md)] border border-[var(--bd)] bg-[var(--bg)] px-4 py-3">
+          <p className="m-0 break-keep font-body text-[13px] leading-relaxed text-[var(--t1)]">
+            <b className="tabular-nums">{batchResult.saved}개</b> 저장됨
+            {batchResult.unknown.length > 0 && <> · <b className="tabular-nums" data-testid="plan-batch-unknown-count">{batchResult.unknown.length}개</b> 저장 여부 미확인</>}
+            {batchResult.unprocessed.length > 0 && <> · <b className="tabular-nums" data-testid="plan-batch-unprocessed-count">{batchResult.unprocessed.length}개</b> 보내지 않음</>}
+          </p>
+          {batchResult.unknown.length > 0 && (
+            <div className="flex flex-wrap items-center gap-2">
+              <p className="m-0 min-w-0 flex-1 break-keep font-body text-[12.5px] text-[var(--t2)]" data-testid="plan-batch-unknown">
+                저장 여부를 확인하지 못했어요({batchResult.unknown.join(', ')}). 다시 보내면 겹칠 수 있어 먼저 계획을 다시 불러와 확인해 주세요.
+              </p>
+              <button
+                type="button"
+                ref={batchRetryRef}
+                onClick={() => void reloadPlan()}
+                disabled={writing || reloading}
+                data-testid="plan-batch-recheck"
+                className="inline-flex min-h-11 items-center gap-1.5 rounded-[var(--r-md)] border border-[var(--bd)] px-3 font-display text-[12.5px] font-[700] text-[var(--t1)] hover:bg-[var(--bg2)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--p)] focus-visible:ring-offset-1"
+              >
+                <RotateCw size={13} aria-hidden />
+                계획 다시 불러와 확인
+              </button>
+            </div>
+          )}
+          {batchResult.unprocessed.length > 0 && (
+            <p className="m-0 break-keep font-body text-[12.5px] text-[var(--t2)]" data-testid="plan-batch-unprocessed">
+              보내지 않은 자료({batchResult.unprocessed.join(', ')})는 선택에 그대로 남겨 두었어요.
+            </p>
+          )}
+        </div>
+      )}
 
       {/* 컴포저 (2-pane) */}
       <section

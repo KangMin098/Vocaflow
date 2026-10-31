@@ -1,0 +1,61 @@
+{
+  "observed_at": "2026-10-30T07:00:36.004Z",
+  "results": [
+    {
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "mode": "failed",
+      "keyboard": true,
+      "active": "plan-read-retry",
+      "same_dom_node": true,
+      "read_once": true,
+      "writes_zero": true,
+      "errors": [],
+      "passed": true
+    },
+    {
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "mode": "throw",
+      "keyboard": true,
+      "active": "plan-read-retry",
+      "same_dom_node": true,
+      "read_once": true,
+      "writes_zero": true,
+      "errors": [],
+      "passed": true
+    },
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "mode": "failed",
+      "keyboard": true,
+      "active": "plan-read-retry",
+      "same_dom_node": true,
+      "read_once": true,
+      "writes_zero": true,
+      "errors": [],
+      "passed": true
+    },
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "mode": "throw",
+      "keyboard": true,
+      "active": "plan-read-retry",
+      "same_dom_node": true,
+      "read_once": true,
+      "writes_zero": true,
+      "errors": [],
+      "passed": true
+    }
+  ]
+}
