@@ -31,6 +31,9 @@ vi.mock('@/lib/wordvault/set-membership-actions', () => ({ fetchArticleSetMember
 import StudyPage from '../study/page'
 import { StoryAuthSourceContext, type StoryAuthSource } from '@/components/library/story/use-story-auth-guard'
 import { WordVaultBrowseClient } from '@/components/wordvault/WordVaultBrowseClient'
+import { StudyDoneScreen } from '@/components/wordvault/WordVaultStudyClient'
+import { StoryVaultReturnBar } from '@/components/library/story/StoryVaultReturn'
+import { resolveSessionReturnHref } from '@/lib/layout/session-return'
 import { vocabRowToWord } from '@/lib/wordvault/browse-queries'
 import { parseStudyFilter, studyReopenHref } from '@/lib/wordvault/source-study'
 
@@ -194,7 +197,14 @@ describe('기억 상태 목록 + 검색 · 난이도 세션', () => {
 
 describe('Browse 출처 목록의 진입', () => {
   const words = () => h.rows.map((r, i) => vocabRowToWord(r as never, i))
-  const browse = () => renderToStaticMarkup(<WordVaultBrowseClient words={words()} textChips={[{ id: `text:${TA}`, label: '글 A', count: 1 }]} setChips={[]} />)
+  const browse = (extra: Partial<Parameters<typeof WordVaultBrowseClient>[0]> = {}) => renderToStaticMarkup(<WordVaultBrowseClient words={words()} textChips={[{ id: `text:${TA}`, label: '글 A', count: 1 }]} setChips={[]} {...extra} />)
+  const entry = (html: string) => {
+    const marker = html.indexOf('data-testid="vocab-source-recall-start"')
+    if (marker < 0) return null
+    const start = html.lastIndexOf('<a', marker)
+    const tag = html.slice(start, html.indexOf('>', start))
+    return new URL(tag.match(/href="([^"]+)"/)![1].replaceAll('&amp;', '&'), 'http://x')
+  }
   it('text: 목록 = 출처 · 검색 · 난이도 · 같은 목록 복귀를 실은 44px 진입', () => {
     h.search = `filter=text:${TA}&q=orb&level=b`
     const html = browse()
@@ -219,10 +229,71 @@ describe('Browse 출처 목록의 진입', () => {
     expect([u.pathname, u.searchParams.get('filter'), u.searchParams.get('q'), u.searchParams.get('level')]).toEqual(['/wordvault/study', 'state:new', 'orb', 'b'])
     expect(u.searchParams.get('from')).toBe('/wordvault/browse?filter=state%3Anew&q=orb&level=b')
   })
-  it('전체 · state: 목록에는 출처 진입 없음', () => {
+  it('기본 전체 목록은 한 번 진입하고 state: 목록은 기존 별도 진입을 쓴다', () => {
     h.search = ''
-    expect(browse()).not.toContain('vocab-source-recall')
+    const html = browse()
+    expect(html.match(/data-testid="vocab-source-recall-start"/g)).toHaveLength(1)
+    expect(entry(html)?.searchParams.get('filter')).toBe('all')
     h.search = 'filter=state:new'
     expect(browse()).not.toContain('vocab-source-recall')
+  })
+  it.each([1, 50, 51])('기본 전체 %i개: 선택 없이 전체 범위 한 진입 · 검색/난이도 없음', (count) => {
+    h.rows = Array.from({ length: count }, (_, i) => row(`r${i}`, `word${i}`, null, null))
+    const html = browse()
+    const href = entry(html)!
+    expect(html.match(/data-testid="vocab-source-recall-start"/g)).toHaveLength(1)
+    expect(href.pathname).toBe('/wordvault/study')
+    expect(href.searchParams.get('filter')).toBe('all')
+    expect(href.searchParams.has('q')).toBe(false)
+    expect(href.searchParams.has('level')).toBe(false)
+    expect(href.searchParams.get('from')).toBe('/wordvault/browse?filter=all')
+    expect(html.includes('중 복습이 급한 50개')).toBe(count > 50)
+  })
+  it('0개에는 기본 전체 진입을 만들지 않는다', () => {
+    h.rows = []
+    expect(entry(browse())).toBeNull()
+  })
+  it.each(['q=orb', 'level=b', 'q=orb&level=b'])('기존 검색/난이도 전체 진입 %s는 중복되지 않는다', (search) => {
+    h.search = search
+    const html = browse()
+    const href = entry(html)!
+    expect(html.match(/data-testid="vocab-source-recall-start"/g)).toHaveLength(1)
+    expect(href.searchParams.get('filter')).toBe('all')
+    for (const [key, value] of new URLSearchParams(search)) expect(href.searchParams.get(key)).toBe(value)
+  })
+  it('공백 검색/유효하지 않은 레벨은 기본 전체로, 0개 검색 결과에는 진입 없음', () => {
+    h.search = 'q=%20%20&level=invalid'
+    const href = entry(browse())!
+    expect(href.searchParams.has('q')).toBe(false)
+    expect(href.searchParams.has('level')).toBe(false)
+    h.search = 'q=not-present'
+    expect(entry(browse())).toBeNull()
+  })
+  it('기본 지도·도서 문맥에는 새 전체 진입을 더하지 않는다', () => {
+    expect(entry(browse({ mapBack: '/csat?from=map' }))).toBeNull()
+    expect(entry(browse({ bookContext: { bookId: 'book-a', bookTitle: 'Book A', chapterIdx: 0, currentTextId: null, chapters: [] } }))).toBeNull()
+    h.search = 'q=orb'
+    expect(entry(browse({ mapBack: '/csat?from=map' }))?.searchParams.get('q')).toBe('orb')
+  })
+  it.each([`text:${TA}`, `set:${SA}`])('기존 %s 출처 진입도 한 번만 남는다', (filter) => {
+    h.search = new URLSearchParams({ filter }).toString()
+    const html = browse()
+    expect(html.match(/data-testid="vocab-source-recall-start"/g)).toHaveLength(1)
+    expect(entry(html)?.searchParams.get('filter')).toBe(filter)
+  })
+  it('Story 문맥은 실제 전체 진입의 중첩 from → 완료 복귀 → 같은 Story 링크에 남는다', () => {
+    const releaseKey = `lsr_${'a'.repeat(32)}`
+    h.search = new URLSearchParams({ story_release: releaseKey, story_unit: '1' }).toString()
+    const href = entry(browse())!
+    const from = href.searchParams.get('from')!
+    const backHref = resolveSessionReturnHref(from, null, '/wordvault')
+    const back = new URL(backHref, 'http://x')
+    expect(back.searchParams.get('story_release')).toBe(releaseKey)
+    expect(back.searchParams.get('story_unit')).toBe('1')
+    expect(back.searchParams.get('filter')).toBe('all')
+    const done = renderToStaticMarkup(<StudyDoneScreen count={1} screenName="학습" backHref={backHref} mapBack={null} source={null} />)
+    expect(done).toContain(`href="${backHref.replaceAll('&', '&amp;')}"`)
+    const returned = renderToStaticMarkup(<StoryVaultReturnBar state={{ status: 'ok', releaseKey, unitIndex: 1, unitCount: 2, title: 'Synthetic Story' }} />)
+    expect(returned).toContain(`href="/library/stories/${releaseKey}?unit=1"`)
   })
 })
