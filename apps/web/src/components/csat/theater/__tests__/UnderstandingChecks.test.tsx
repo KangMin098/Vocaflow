@@ -2,7 +2,7 @@
 //
 // 이해 확인 · 비교 쌍(M4) — 정답 번호를 다시 묻지 않는다 · 선택 참여 · 지난 결과 표시 · 비교 쌍이 없으면 칸이 없다.
 import { renderToStaticMarkup } from 'react-dom/server'
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 
 import type { CheckAttempt } from '@/lib/csat/dissect'
 import type { UnderstandingCheck } from '@/lib/csat/understanding-check'
@@ -14,6 +14,75 @@ const checks: UnderstandingCheck[] = [
   { kind: 'lure', choice: 2, options: ['반대 진술', '부분 사실', '무관', '범위 과대'], correct: '부분 사실' },
 ]
 const noop = () => {}
+
+describe('등록된 근거 위치 — 이해 확인이 끝난 뒤 명시적으로 보기', () => {
+  const saved = (revealed = false): CheckAttempt[] => [
+    { id: 'saved', item: '2026#22', kind: 'evidence', correct: !revealed, tries: revealed ? 2 : 1, revealed, at: 1, afterExplanation: true },
+  ]
+
+  it.each([false, true])('지난 결과(revealed=%s)는 새 선택 없이 등록된 근거만 제공하고 렌더만으로 이동·기록하지 않는다', (revealed) => {
+    const onLocate = vi.fn(() => true)
+    const onRecord = vi.fn()
+    const html = renderToStaticMarkup(
+      <UnderstandingChecks itemId="2026#22" checks={[checks[0]]} saved={saved(revealed)} onRecord={onRecord} onLocate={onLocate} locateBinding="current-map" />,
+    )
+    expect(html).toContain('aria-label="등록된 근거 문장 위치"')
+    expect(html).toContain('등록된 근거 4번 문장 지도에서 보기')
+    expect(html).not.toContain('data-testid="check-locate"')
+    expect(html).not.toContain('선택한 4번 문장')
+    expect(onLocate).not.toHaveBeenCalled()
+    expect(onRecord).not.toHaveBeenCalled()
+  })
+
+  it('유효한 0 기반 정수만 중복 없이 입력 순서대로 1 기반 이름으로 제공한다', () => {
+    const evidence: UnderstandingCheck = { kind: 'evidence', sentenceCount: 5, correct: [3, 1, 3, -1, 5, 1.5, Number.NaN, 0, 4] }
+    const html = renderToStaticMarkup(
+      <UnderstandingChecks itemId="2026#22" checks={[evidence]} saved={saved(true)} onRecord={noop} onLocate={() => true} locateBinding="current-map" />,
+    )
+    const labels = [...html.matchAll(/data-testid="check-reference-locate"[^>]*>([^<]*)</g)].map((match) => match[1])
+    expect(labels).toEqual([
+      '등록된 근거 4번 문장 지도에서 보기',
+      '등록된 근거 2번 문장 지도에서 보기',
+      '등록된 근거 1번 문장 지도에서 보기',
+      '등록된 근거 5번 문장 지도에서 보기',
+    ])
+  })
+
+  it('결과가 없거나 복습으로 지난 결과를 초기화하면 등록된 근거 이동을 열지 않는다', () => {
+    for (const props of [{ saved: [], review: false }, { saved: saved(true), review: true }]) {
+      const html = renderToStaticMarkup(
+        <UnderstandingChecks itemId="2026#22" checks={[checks[0]]} {...props} onRecord={noop} onLocate={() => true} locateBinding="current-map" />,
+      )
+      expect(html).not.toContain('data-testid="check-reference-locate"')
+    }
+  })
+
+  it('지도 callback 또는 현재 결속값이 없으면 지난 결과가 있어도 등록된 근거 이동을 열지 않는다', () => {
+    for (const props of [
+      { onLocate: undefined, locateBinding: 'current-map' },
+      { onLocate: () => true, locateBinding: undefined },
+      { onLocate: () => true, locateBinding: null },
+    ]) {
+      const html = renderToStaticMarkup(
+        <UnderstandingChecks itemId="2026#22" checks={[checks[0]]} saved={saved(true)} onRecord={noop} {...props} />,
+      )
+      expect(html).not.toContain('data-testid="check-reference-locate"')
+    }
+  })
+
+  it('유효한 등록 근거가 없거나 오답 성분 확인이면 이동 단추를 만들지 않는다', () => {
+    const lureSaved: CheckAttempt[] = [{ ...saved()[0], kind: 'lure' }]
+    for (const props of [
+      { checks: [{ kind: 'evidence' as const, sentenceCount: 5, correct: [-1, 5, 0.5, Number.NaN] }], saved: saved() },
+      { checks: [checks[1]], saved: lureSaved },
+    ]) {
+      const html = renderToStaticMarkup(
+        <UnderstandingChecks itemId="2026#22" {...props} onRecord={noop} onLocate={() => true} locateBinding="current-map" />,
+      )
+      expect(html).not.toContain('data-testid="check-reference-locate"')
+    }
+  })
+})
 
 describe('이해 확인 카드', () => {
   it('근거 문장 번호와 바뀐 성분을 묻는다 — 정답 선지 번호를 다시 고르게 하지 않는다', () => {
