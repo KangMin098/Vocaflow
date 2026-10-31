@@ -428,8 +428,12 @@ export function WordVaultBrowseClient({
                 />
               )}
 
-              {/* ── 일반(전체) 목록에 검색 · 난이도가 걸려 있으면 그 결과 범위로 뜻 떠올리기(T-0272) — 조건이 없거나 결과 0개면 없다 ── */}
-              {scriptFilter === 'all' && !bookContext && (searchQuery.trim() !== '' || parseLevelParam(levelFilter) !== null) && (
+              {/* ── 전체 목록의 뜻 떠올리기 — 기존 검색 · 난이도 범위(T-0272)와 지도 밖 기본 전체 목록. 0개는 진입하지 않는다. ── */}
+              {scriptFilter === 'all' && !bookContext && (
+                searchQuery.trim() !== '' ||
+                parseLevelParam(levelFilter) !== null ||
+                (!mapBack && searchQuery.trim() === '' && parseLevelParam(levelFilter) === null)
+              ) && (
                 <SourceRecallEntry
                   href={sourceStudyHref({
                     filter: 'all',
