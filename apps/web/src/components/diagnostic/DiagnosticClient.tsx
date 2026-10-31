@@ -271,6 +271,7 @@ export function DiagnosticClient({
   const [phase, setPhase] = useState<Phase>('start')
   /** 결과 화면의 1차 CTA(구독 + 학습 시작)가 진행 중인가 — 이중 제출 방지. */
   const [starting, setStarting] = useState(false)
+  const startingRecommendation = useRef(false)
   /** 보관된 진행 — 시작 화면에서 "이어서 하기" 로 제시한다. 없으면 null. 본인 · 확인된 신원일 때만 채운다. */
   const [saved, setSaved] = useState<ProgressRecord | null>(null)
   /** 이어서 할 수 없는 이유(문항판이 바뀜 등) — 섞지 않고 말한 뒤 새 시작을 고르게 한다. */
@@ -684,9 +685,8 @@ export function DiagnosticClient({
    *   빈 상태 화면이 다시 `/library` 로 내보내는, 아무 결정도 받지 않는 중간 화면이었다.
    *   여기서 추천 세트 하나를 구독하면 `subscribeSet` 이 첫 세션 분량(최대 40개, 도서 챕터
    *   세트는 `commit_chapter_vocab` 이 정하는 8~30개)을 `vocabularies` 에 넣고,
-   *   `/flashcard/play` 는 스코프 없이 들어와도 그 단어를 앞에서부터 세션으로 연다
-   *   (`fetchStudyVocabularies` 는 due 로 거르지 않고 `next_review_at` nullsFirst 정렬이라
-   *    **막 담은 단어가 맨 앞에 온다** — 실측 근거).
+   *   성공 뒤에는 그 세트의 정본 표제어와 본인 단어가 겹치는 개인 카드만 연다.
+   *   다른 출처에서 먼저 보유했던 단어도 기존 개인 ID·뜻·FSRS를 그대로 쓴다.
    *
    * ⚠️ **자동 구독이 아니라 버튼이 하는 일이다.** 학습자 데이터에 쓰는 동작을 화면이 조용히
    *    대신하지 않는다 — 라벨이 세트 이름을 말하고, 구독은 `/library/vocab` 에서 해지된다.
@@ -694,7 +694,8 @@ export function DiagnosticClient({
    * 실패해도 막다른 화면을 만들지 않는다(D4) — 사유를 말하고 `/hub` 로 보낸다.
    */
   async function startWithRecommendation(rec: Recommendation) {
-    if (starting) return
+    if (starting || startingRecommendation.current) return
+    startingRecommendation.current = true
     setStarting(true)
     try {
       const res = await subscribeSet(rec.set_id)
@@ -707,11 +708,13 @@ export function DiagnosticClient({
         router.push('/hub')
         return
       }
-      router.push('/flashcard/play')
+      const query = new URLSearchParams({ set: rec.set_id, owned: '1', limit: '40', from: '/diagnostic' })
+      router.push(`/flashcard/play?${query.toString()}`)
     } catch {
       toast.error('단어장을 담지 못했어요. 오늘 할 일에서 이어가 주세요.')
       router.push('/hub')
     } finally {
+      startingRecommendation.current = false
       setStarting(false)
     }
   }

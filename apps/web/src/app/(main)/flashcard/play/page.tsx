@@ -3,6 +3,7 @@
 //
 // ?set={챕터 단어장 id} | ?text={스크립트 texts.id} 가 있으면 그 자료의 단어를
 // 실제로 fetch (lib/flashcard/scoped-words). 없으면 사용자 SRS 큐의 due 단어(lib/flashcard/hub-words).
+// ?owned=1&set=… 은 게시된 세트의 정본 표제어와 본인 단어의 교집합만 개인 FSRS 카드로 연다.
 
 import type { SupabaseClient } from '@supabase/supabase-js'
 import type { Database } from '@vocaflow/types'
@@ -13,7 +14,9 @@ import { contentRefFromScope } from '@/lib/content/content-ref'
 import { ResourceContext } from '@/components/layout/ResourceContext'
 import { fetchDueFlashcardWords } from '@/lib/flashcard/hub-words'
 import { fetchScopedFlashcardWords } from '@/lib/flashcard/scoped-words'
+import { fetchOwnedSetFlashcardWords, ownedSetSessionLinks, parseOwnedSetScope } from '@/lib/flashcard/owned-set-words'
 import { resolveSessionReturnHref, sanitizeInternalPath } from '@/lib/layout/session-return'
+import { loginUrlWithReturn } from '@/lib/auth/redirect'
 import { createClient } from '@/lib/supabase/server'
 
 export const metadata = {
@@ -21,10 +24,33 @@ export const metadata = {
 }
 
 interface PageProps {
-  searchParams?: { set?: string; text?: string; chapter?: string; from?: string; limit?: string }
+  searchParams?: { set?: string; text?: string; chapter?: string; from?: string; limit?: string; owned?: string | string[] }
 }
 
 export default async function FlashcardPlayPage({ searchParams }: PageProps) {
+  const owned = parseOwnedSetScope(searchParams)
+  if (owned.kind !== 'none') {
+    const { reopenHref, backHref } = ownedSetSessionLinks(searchParams)
+    if (owned.kind === 'invalid') return <ScopedUnavailable retryHref={reopenHref} backHref={backHref} />
+    try {
+      const client = (await createClient()) as unknown as SupabaseClient<Database>
+      const { data: { user }, error } = await client.auth.getUser()
+      if (error) return <ScopedUnavailable retryHref={reopenHref} backHref={backHref} />
+      if (!user) return <HubEmpty reason="auth" loginHref={loginUrlWithReturn(reopenHref)} />
+      const scoped = await fetchOwnedSetFlashcardWords(client, user.id, owned.setId, owned.limit)
+      if (!scoped) return <ScopedUnavailable retryHref={reopenHref} backHref={backHref} />
+      return (
+        <FlashcardViewerGate viewerId={user.id} reopenHref={reopenHref}>
+          {scoped.words.length > 0 ? <>
+            <ResourceContext resource={{ type: 'vocab', label: scoped.title, position: '이 단어장의 내 단어', href: '/wordvault' }} total={scoped.words.length} />
+            <FlashcardSession initialWords={scoped.words} backHref={backHref} content={contentRefFromScope({ set: owned.setId })} />
+          </> : <ScopedEmpty title={scoped.title} backHref={backHref} owned />}
+        </FlashcardViewerGate>
+      )
+    } catch {
+      return <ScopedUnavailable retryHref={reopenHref} backHref={backHref} />
+    }
+  }
   const set = searchParams?.set
   const text = searchParams?.text
   // 세트 내 특정 챕터만 학습 (?set=…&chapter=N) — 유효 양수만
@@ -123,7 +149,7 @@ export default async function FlashcardPlayPage({ searchParams }: PageProps) {
   )
 }
 
-function HubEmpty({ reason }: { reason: 'auth' | 'empty' }) {
+function HubEmpty({ reason, loginHref = '/login' }: { reason: 'auth' | 'empty'; loginHref?: string }) {
   return (
     <div className="mx-auto flex max-w-md flex-col items-center gap-4 px-6 py-24 text-center">
       <div className="select-none text-4xl" aria-hidden>
@@ -138,7 +164,7 @@ function HubEmpty({ reason }: { reason: 'auth' | 'empty' }) {
           : '단어장에 단어를 추가하면 SRS 큐에서 복습 카드가 채워져요. 본문에서 단어를 모으거나 단어장을 살펴보세요.'}
       </p>
       <a
-        href={reason === 'auth' ? '/login' : '/wordvault'}
+        href={reason === 'auth' ? loginHref : '/wordvault'}
         className="rounded-[var(--r-md)] bg-[var(--ju)] px-5 py-3 font-display text-[13px] font-[700] text-[var(--on-ju)] transition-colors hover:bg-[var(--ju-ink)]"
       >
         {reason === 'auth' ? '로그인' : '내 단어장으로'}
@@ -178,7 +204,7 @@ function ScopedUnavailable({ retryHref, backHref }: { retryHref: string; backHre
 }
 
 // 읽던 글 등 출처(?from · ?text)가 있으면 그곳으로 먼저 돌려보낸다 — 비어 있다고 hub·단어장으로만 내보내지 않는다(검증은 resolveSessionReturnHref).
-function ScopedEmpty({ title, backHref = '/flashcard' }: { title: string | null; backHref?: string }) {
+function ScopedEmpty({ title, backHref = '/flashcard', owned = false }: { title: string | null; backHref?: string; owned?: boolean }) {
   const hasReturn = returnable(backHref)
   return (
     <div className="mx-auto flex max-w-md flex-col items-center gap-4 px-6 py-24 text-center">
@@ -186,10 +212,10 @@ function ScopedEmpty({ title, backHref = '/flashcard' }: { title: string | null;
         🃏
       </div>
       <h1 className="break-keep font-editorial text-[16px] font-[700] text-[var(--t1)]">
-        {title ? `"${title}" 에 학습할 단어가 아직 없어요` : '학습할 단어가 없어요'}
+        {owned ? `"${title}" 에서 학습할 내 단어가 아직 없어요` : title ? `"${title}" 에 학습할 단어가 아직 없어요` : '학습할 단어가 없어요'}
       </h1>
       <p className="break-keep font-body text-[13px] leading-relaxed text-[var(--t2)]">
-        이 자료의 단어장이 비어 있어요. 본문에서 단어를 추가하거나 단어장을 먼저 살펴보세요.
+        {owned ? '이 단어장에서 담은 단어가 내 단어장에 없어요. 단어장을 살펴보거나 진단으로 돌아가세요.' : '이 자료의 단어장이 비어 있어요. 본문에서 단어를 추가하거나 단어장을 먼저 살펴보세요.'}
       </p>
       {hasReturn && (
         <a
