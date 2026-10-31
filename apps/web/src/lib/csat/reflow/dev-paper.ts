@@ -11,10 +11,14 @@
 
 import fs from 'node:fs'
 import path from 'node:path'
+import { homedir } from 'node:os'
 
 import { parseExamId } from '../exam-id'
 
 const DEFAULT_DIRS = [
+  path.join(homedir(), 'Documents/영어/수능영어기출/수능기출'),
+  path.join(homedir(), 'Documents/영어/모의평가'),
+  'D:/refs/csat-papers',
   'C:/Users/Administrator/Documents/영어/수능영어기출/수능기출',
   'C:/Users/Administrator/Documents/영어/모의평가',
 ]

@@ -27,6 +27,17 @@ describe('로컬 문제지 파일 이름 대응', () => {
 describe('개발 모드에서만 켜진다', () => {
   afterEach(() => {
     vi.unstubAllEnvs()
+    vi.restoreAllMocks()
+  })
+  it('이전 PC 경로가 없어도 공용 로컬 문제지를 찾는다', () => {
+    vi.stubEnv('NODE_ENV', 'development')
+    vi.stubEnv('CSAT_LOCAL_PAPERS', '')
+    vi.stubEnv('CSAT_LOCAL_PAPER_DIRS', '')
+    vi.spyOn(fs, 'readdirSync').mockImplementation(((dir: fs.PathLike) => {
+      if (String(dir) === 'D:/refs/csat-papers') return ['2026_영어영역_문제지.pdf']
+      throw new Error('directory missing')
+    }) as typeof fs.readdirSync)
+    expect(localPaperPath('2026')?.replaceAll('\\', '/')).toBe('D:/refs/csat-papers/2026_영어영역_문제지.pdf')
   })
   it('프로덕션에서는 로컬 경로를 내주지 않는다', () => {
     vi.stubEnv('NODE_ENV', 'production')

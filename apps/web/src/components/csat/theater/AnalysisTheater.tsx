@@ -98,6 +98,7 @@ import { hashTag } from '@/lib/csat/dissect'
 import { SessionDone } from './SessionDone'
 import { InquiryDock } from './InquiryDock'
 import { PaperResizer } from './PaperResizer'
+import { EvidenceResizer } from './EvidenceResizer'
 import { ReasoningNoteForm } from './ReasoningNoteForm'
 import { SystemLearningSummary } from './SystemLearningSummary'
 import { V3CompareExplorer, type PairWithheldView } from './V3CompareExplorer'
@@ -445,6 +446,7 @@ export function AnalysisTheater({
   const ready = useRef(false)
   // 기출 원문 열 폭(PaperResizer 가 --paper-w 를 이 격자에 건다)
   const bodyRef = useRef<HTMLDivElement | null>(null)
+  const panesRef = useRef<HTMLDivElement>(null)
   // 기기 저장(IndexedDB) 실패 — 기록은 이 탭 메모리에만 있다. 완료처럼 보여도 창을 닫으면 사라진다고 알린다
   const [saveFailed, setSaveFailed] = useState(false)
   const persist = (fn: (r: DissectionRecord) => DissectionRecord) =>
@@ -1549,7 +1551,8 @@ export function AnalysisTheater({
               <TypeJudgment key={`${judgmentItem.id}@${judgmentItem.version.analysisVersion}:${judgmentItem.version.unitsHash}`} item={judgmentItem} reveal={judgmentReveal} stages={['first']} />
             </section>
           ) : null}
-          <div className={styles.panes} data-collapsed={evidenceCollapsed}>
+          <div className={styles.panes} data-collapsed={evidenceCollapsed} ref={panesRef}>
+            {!evidenceCollapsed ? <EvidenceResizer panesRef={panesRef} /> : null}
             {/* ── 근거·관계 판: 선택한 근거의 위치 · 관계 ── */}
             {!evidenceCollapsed ? (
               <section className={styles.pane} aria-label="근거·관계" data-testid="pane-evidence" data-view={showRelation ? 'relation' : 'map'}>
