@@ -22,7 +22,8 @@ vi.mock('react', async () => {
 })
 
 import { DcpPlayer } from '../DcpPlayer'
-import { ARTICLE_NEXT_CHOICE } from '../ArticlePracticeBridge'
+import { ARTICLE_NEXT_CHOICE, ArticlePracticeBridge } from '../ArticlePracticeBridge'
+import { StoryAuthSourceContext } from '@/components/library/story/use-story-auth-guard'
 
 const ITEM: DcpItem = {
   id: 'a',
@@ -71,9 +72,24 @@ describe('DcpPlayer nextChoice', () => {
 
 describe('opt-in 경계 — 기사 연습 다리만 켠다', () => {
   const src = (p: string) => fs.readFileSync(path.resolve(__dirname, p), 'utf8')
-  it('다리는 서가로 고정된 nextChoice 를 넘긴다', () => {
+  it('공개 기본 선택은 보존하고 실제 다리 완료에만 현재 글을 뺀 다른 연습 선택을 넘긴다', () => {
     expect(ARTICLE_NEXT_CHOICE).toEqual({ href: '/library/scripts', label: '다른 글 살펴보기' })
-    expect(src('../ArticlePracticeBridge.tsx')).toContain('nextChoice={ARTICLE_NEXT_CHOICE}')
+    const articleId = '267ef969-2a3a-4dc9-b6b7-a85246df543f'
+    const renderBridge = () => renderToString(
+      <StoryAuthSourceContext.Provider value={{ subscribe: () => () => {}, currentUserId: async () => 'fixture-user', testOnlyKnownUserId: () => 'fixture-user' }}>
+        <ArticlePracticeBridge articleId={articleId} textId="text-a" ownerId="fixture-user" items={[ITEM]} vocab={{ kind: 'text' }} />
+      </StoryAuthSourceContext.Provider>,
+    )
+    h.done = false
+    expect(renderBridge()).not.toContain('연습 있는 다른 글 고르기')
+    h.done = true
+    const html = renderBridge()
+    expect(html).toContain('연습 있는 다른 글 고르기')
+    expect(html).toContain(`/library/scripts?practice=available&amp;exclude=${articleId}`)
+    expect(html).toContain('href="/text/text-a"')
+    expect(html).toContain('이 글의 단어 살펴보기')
+    expect(h.actions.gradeDcpItem).not.toHaveBeenCalled()
+    expect(h.actions.recordDcpErrorCause).not.toHaveBeenCalled()
   })
   it('다른 호출부(교재 · DCP 세션 · 공장 · /fit 체험 · dev)는 넘기지 않는다', () => {
     for (const p of [

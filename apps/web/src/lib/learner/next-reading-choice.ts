@@ -5,3 +5,26 @@
 // 쓰는 곳: 기사 연습 완료(ArticlePracticeBridge) · Flashcard 완료(CompletionState) · WordVault 학습 완료(StudyDoneScreen).
 
 export const NEXT_READING_CHOICE = { href: '/library/scripts', label: '다른 글 살펴보기' } as const
+
+export interface ArticlePracticeChoiceMode {
+  kind: 'available'
+  excludeArticleId: string
+}
+
+const ARTICLE_ID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
+
+/** 단일한 명시 값만 다른 연습 선택 문맥으로 읽는다. 권한·연습 가능 여부는 기존 서가 조회가 정한다. */
+export function parseArticlePracticeChoiceMode(practice: unknown, exclude: unknown): ArticlePracticeChoiceMode | undefined {
+  if (practice !== 'available' || typeof exclude !== 'string' || !ARTICLE_ID.test(exclude)) return undefined
+  return { kind: 'available', excludeArticleId: exclude.toLowerCase() }
+}
+
+/** 기사 연습 완료에서만 쓰는 선택. 일반 Flashcard·WordVault의 공개 선택은 바꾸지 않는다. */
+export function articleNextPracticeChoice(articleId: string): { href: string; label: string } {
+  const mode = parseArticlePracticeChoiceMode('available', articleId)
+  if (!mode) return NEXT_READING_CHOICE
+  return {
+    href: `/library/scripts?practice=available&exclude=${encodeURIComponent(mode.excludeArticleId)}`,
+    label: '연습 있는 다른 글 고르기',
+  }
+}

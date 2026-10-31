@@ -44,6 +44,28 @@ describe('서가 「연습 있음」 — 페이지 1회 조회', () => {
     expect(h.calls).toEqual([])
     expect((h.captured as { practice: unknown }).practice).toEqual({ state: 'signed_out' })
   })
+  it('단일 available + UUID만 선택 문맥으로 넘기고 전체 목록·시리즈 값은 보존한다', async () => {
+    h.calls = []; h.user = 'u1'
+    const articleId = '267ef969-2a3a-4dc9-b6b7-a85246df543f'
+    renderToStaticMarkup(await LibraryScriptsPage({ searchParams: { practice: 'available', exclude: articleId.toUpperCase(), series: 'listen' } }))
+    expect(h.calls).toEqual(['article_practice_availability'])
+    expect(h.captured).toMatchObject({ practiceMode: { kind: 'available', excludeArticleId: articleId }, series: 'listen', articles: [{ id: articleId }, { id: '11111111-1111-4111-8111-111111111111' }] })
+  })
+  it('배열·반복·형식 오류는 추가 조회 없이 일반 서가로 넘긴다', async () => {
+    const articleId = '267ef969-2a3a-4dc9-b6b7-a85246df543f'
+    const invalid: Parameters<typeof LibraryScriptsPage>[0]['searchParams'][] = [
+      {}, { practice: 'available' }, { practice: 'all', exclude: articleId },
+      { practice: ['available', 'available'], exclude: articleId },
+      { practice: 'available', exclude: [articleId, articleId] },
+      { practice: 'available', exclude: 'not-an-article' },
+    ]
+    for (const searchParams of invalid) {
+      h.calls = []; h.user = 'u1'
+      renderToStaticMarkup(await LibraryScriptsPage({ searchParams }))
+      expect((h.captured as { practiceMode: unknown }).practiceMode).toBeUndefined()
+      expect(h.calls).toEqual(['article_practice_availability'])
+    }
+  })
 })
 
 describe('ArticleCard 「연습 있음」', () => {

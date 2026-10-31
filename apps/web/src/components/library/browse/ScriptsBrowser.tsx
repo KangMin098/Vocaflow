@@ -38,6 +38,7 @@ import {
 } from '@/lib/articles/source-map'
 import type { PublishedArticle } from '@/lib/articles/types'
 import type { ArticlePracticeAvailability } from '@/lib/learner/article-practice-availability'
+import type { ArticlePracticeChoiceMode } from '@/lib/learner/next-reading-choice'
 
 import { ShelfEmptyState } from '@/components/library/shared/ShelfEmptyState'
 
@@ -80,6 +81,7 @@ export function ScriptsBrowser({
   series,
   loadError = false,
   practice = null,
+  practiceMode,
 }: {
   articles: PublishedArticle[]
   /** `?series=` — 서버가 읽어 넘긴다. 상태가 아니라 주소가 이 화면의 단일 출처다. */
@@ -88,6 +90,8 @@ export function ScriptsBrowser({
   loadError?: boolean
   /** T-0215 — 연습이 설치된 기사(서버 1회 조회). 없거나 실패 · 로그아웃이면 카드에 표시 없음 */
   practice?: ArticlePracticeAvailability | null
+  /** 검증된 이 방문의 선택 문맥. 공개 카탈로그 자체의 범위·건수는 바꾸지 않는다. */
+  practiceMode?: ArticlePracticeChoiceMode
 }) {
   const userV = useUserVLevel()
   const router = useRouter()
@@ -96,10 +100,19 @@ export function ScriptsBrowser({
   const [infoKey, setInfoKey] = useState<TrackKey | null>(null)
 
   const map = useMemo(() => buildScriptsMap(articles, userV), [articles, userV])
+  const goal = (
+    <FirstArticleGoal
+      key={practiceMode ? `available:${practiceMode.excludeArticleId}` : 'ordinary'}
+      articles={articles}
+      practice={practiceMode && loadError ? { state: 'failed' } : practice}
+      userVLevel={userV}
+      practiceMode={practiceMode}
+    />
+  )
 
   if (articles.length === 0) {
     // 「없다」와 「못 읽었다」를 가른다 — 발행 293편이 그대로인데 0을 말하면 거짓말이다.
-    return loadError ? (
+    const empty = loadError ? (
       <ShelfEmptyState
         tone="error"
         title="지금 글 목록을 불러오지 못했어요"
@@ -117,11 +130,12 @@ export function ScriptsBrowser({
         ctaLabel="도서 보러 가기"
       />
     )
+    return practiceMode ? <div className="flex flex-col gap-7">{goal}{empty}</div> : empty
   }
 
   // ── 상세면 (`?series=`) ──
   // 없는 키가 오면 진입면으로 떨어진다 — 주소를 손으로 고쳐도 빈 화면이 나오지 않는다.
-  const selectedStat = series ? map.tracks.find((t) => t.track.key === series) ?? null : null
+  const selectedStat = !practiceMode && series ? map.tracks.find((t) => t.track.key === series) ?? null : null
   if (selectedStat) {
     return (
       <SeriesDetail
@@ -166,7 +180,7 @@ export function ScriptsBrowser({
       </section>
 
       {/* R0-C2-01 — 선택적 임시 목표. 열어도 아래 전체 탐색은 그대로 남는다(방문 상태만 · 추가 요청 0). */}
-      <FirstArticleGoal articles={articles} practice={practice} userVLevel={userV} />
+      {goal}
 
       {/* ② 추천 시리즈 — 히어로 1개 */}
       {hero && (
