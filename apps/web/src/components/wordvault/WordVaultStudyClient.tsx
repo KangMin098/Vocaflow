@@ -6,7 +6,7 @@
 
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
-import { useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Check } from 'lucide-react'
 import { Gwonjeom } from '@/components/ui/press/Gwonjeom'
 import { Illustration } from '@/components/illustrations/Illustration'
@@ -16,6 +16,9 @@ import { StudyMode } from '@/components/wordvault/StudyMode'
 import type { WordItem } from '@/components/wordvault/types'
 import { vocabMapLink } from '@/lib/csat/map-return'
 import { NEXT_READING_CHOICE } from '@/lib/learner/next-reading-choice'
+import { studyMaterialScope } from './study-material-scope'
+
+const useLifetimeEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect
 
 interface WordVaultStudyClientProps {
   words: WordItem[]
@@ -74,11 +77,12 @@ export function MapReturnBar({ href, note, next }: { href: string; note?: string
 }
 
 export function WordVaultStudyClient(props: WordVaultStudyClientProps) {
-  if (!props.mapBack) return <StudyBody {...props} />
+  const scope = studyMaterialScope(props.words, [props.viewerId === undefined ? 'unbound' : 'bound', props.viewerId ?? null, props.mode ?? 'study', props.backHref ?? '/wordvault', props.mapBack ?? null, props.source ? [props.source.conditions, props.source.error ?? null] : null, props.loadFailed ?? false])
+  if (!props.mapBack) return <StudyBody key={scope} {...props} />
   return (
     <>
       <MapReturnBar href={props.mapBack} />
-      <StudyBody {...props} />
+      <StudyBody key={scope} {...props} />
     </>
   )
 }
@@ -94,6 +98,11 @@ function StudyBody({
 }: WordVaultStudyClientProps) {
   const router = useRouter()
   const [done, setDone] = useState(false)
+  const activeRef = useRef(true)
+  useLifetimeEffect(() => {
+    activeRef.current = true
+    return () => { activeRef.current = false }
+  }, [])
 
   const screenName = mode === 'review' ? '복습' : '학습'
 
@@ -211,6 +220,7 @@ function StudyBody({
         words={words}
         viewerId={viewerId}
         onExit={(reason) => {
+          if (!activeRef.current) return
           if (reason === 'completed') {
             setDone(true)
             return
