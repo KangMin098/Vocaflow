@@ -10,13 +10,15 @@ import fs from 'node:fs'
 
 import { NextResponse } from 'next/server'
 
-import { devPaperEnabled, localPaperPath } from '@/lib/csat/reflow/dev-paper'
 import { createClient } from '@/lib/supabase/server'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
 
 export async function GET(req: Request) {
+  // Keep development-only personal PDF directories out of production file tracing.
+  if (process.env.NODE_ENV !== 'development') return NextResponse.json({ ok: false }, { status: 404 })
+  const { devPaperEnabled, localPaperPath } = await import('@/lib/csat/reflow/dev-paper')
   if (!devPaperEnabled()) return NextResponse.json({ ok: false }, { status: 404 })
   const supabase = await createClient()
   const {

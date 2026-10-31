@@ -5,6 +5,7 @@
 // 지도 테이블이 없거나 시드 전이면 null(화면은 「준비 중」). 그 밖의 오류는 던진다 — 오류를 빈 지도로 삼키지 않는다.
 
 import 'server-only'
+import { readLearnerCatalog, type ManagedMapRead } from './management/server'
 import { createHash } from 'node:crypto'
 import { canonicalJson } from './v62/canonical-json'
 
@@ -68,6 +69,8 @@ export interface MapSourceRow {
 }
 
 export interface MapPageData {
+  /** Public-only catalog projection; private reviews and definitions stay on the server. */
+  managedMap?: ManagedMapRead
   /** 서버가 이 화면을 계산한 시각(ISO) — 화면의 기한 판정은 이 값으로만(시계를 직접 읽지 않는다) */
   now?: string
   /** 관찰값 보류 사유 — none · held(보류 시험 기록) · failed(판정 실패 = 오류). 없으면 none 으로 읽는다 */
@@ -686,7 +689,9 @@ export async function loadMapPage(db: Db, userId: string, now: Date): Promise<Ma
     transferItems[key] = new Set(transferTargets[key].map(l => l.passageKey)).size
   }
 
+  const managedMap = await readLearnerCatalog(db as SupabaseClient).catch(() => ({ status: 'error' as const, catalog: null }))
   return {
+    managedMap,
     now: now.toISOString(),
     // 관찰값을 싣지 않은 이유 — 보류 시험 기록(held) · 판정 실패(failed). 화면이 「기록 없음」 으로 오해하지 않게(v3 M1)
     heldGate: heldDecision.failed ? 'failed' : heldDecision.held ? 'held' : 'none',
