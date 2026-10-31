@@ -12,6 +12,7 @@ import {
   pairAttemptsToFSRSRating,
 } from '@/components/pairflip/constants'
 import { buildPairFlipCards, MOCK_PAIRS, type PairFlipMockWord } from '@/components/pairflip/mock-data'
+import { pairFlipPoolIdentity, selectCueSafePairs } from '@/components/pairflip/cue-safe-board'
 import { PF_DIMS } from '@/components/pairflip/theme'
 import type {
   PairFlipLevel,
@@ -43,10 +44,13 @@ export function usePairFlipSession({ level, mode, pairs, onComplete, paused = fa
 
   // 초기 카드 — pair 수만큼 추출 후 셔플.
   // 실 페어가 레벨 pairCount 이상이면 실데이터, 아니면 mock 폴백(win-condition 보존).
-  const initialCards = useMemo(() => {
-    const source = pairs && pairs.length >= config.pairCount ? pairs : MOCK_PAIRS
-    return buildPairFlipCards(source.slice(0, config.pairCount))
-  }, [config.pairCount, pairs])
+  const source = pairs && pairs.length >= config.pairCount ? pairs : MOCK_PAIRS
+  const poolIdentity = pairFlipPoolIdentity(source, level, mode)
+  const preparedPairs = useMemo(() => selectCueSafePairs(source, config.pairCount),
+    // Value identity intentionally catches mutated pools and preserves equivalent rerenders.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [poolIdentity, config.pairCount])
+  const initialCards = useMemo(() => buildPairFlipCards(preparedPairs), [preparedPairs])
 
   const [session, setSession] = useState<PairFlipSession>(() => ({
     level,
@@ -66,13 +70,24 @@ export function usePairFlipSession({ level, mode, pairs, onComplete, paused = fa
 
   const [remainingTime, setRemainingTime] = useState(config.timeLimit)
   const completedRef = useRef(false)
+  const boundPool = useRef(poolIdentity)
+  const invalidated = useRef(false)
+  if (boundPool.current !== poolIdentity) invalidated.current = true
+  const preparationBlocked = preparedPairs.length !== config.pairCount || invalidated.current
+  const activeRef = useRef(!preparationBlocked && !paused)
+  activeRef.current = !preparationBlocked && !paused
+  useEffect(() => {
+    activeRef.current = !preparationBlocked && !paused
+    return () => { activeRef.current = false }
+  }, [preparationBlocked, paused])
 
   // ── 타이머 ───────────────────────────────────────────────────
   useEffect(() => {
     if (session.phase === 'won' || session.phase === 'lost') return
-    if (paused) return
+    if (preparationBlocked || paused) return
     const interval = setInterval(() => {
       setRemainingTime((t) => {
+        if (!activeRef.current) return t
         if (t <= 1) {
           clearInterval(interval)
           setSession((s) =>
@@ -86,10 +101,11 @@ export function usePairFlipSession({ level, mode, pairs, onComplete, paused = fa
       })
     }, 1000)
     return () => clearInterval(interval)
-  }, [session.phase, paused])
+  }, [session.phase, paused, preparationBlocked])
 
   // ── 종료 시 onComplete 호출 ───────────────────────────────────
   useEffect(() => {
+    if (preparationBlocked) return
     if (session.phase !== 'won' && session.phase !== 'lost') return
     if (completedRef.current) return
     completedRef.current = true
@@ -122,12 +138,14 @@ export function usePairFlipSession({ level, mode, pairs, onComplete, paused = fa
       phase: session.phase,
     }
     onComplete?.(result)
-  }, [session, level, mode, config.pairCount, remainingTime, onComplete])
+  }, [session, level, mode, config.pairCount, remainingTime, onComplete, preparationBlocked])
 
   // ── 카드 클릭 핸들러 ─────────────────────────────────────────
   const handleCardClick = useCallback(
     (cardId: string) => {
+      if (!activeRef.current) return
       setSession((s) => {
+        if (!activeRef.current) return s
         if (s.phase === 'won' || s.phase === 'lost') return s
         if (s.phase === 'matched' || s.phase === 'mismatched') return s
 
@@ -221,9 +239,11 @@ export function usePairFlipSession({ level, mode, pairs, onComplete, paused = fa
 
   // ── matched / mismatched 자동 전환 ──────────────────────────
   useEffect(() => {
+    if (preparationBlocked) return
     if (session.phase === 'matched') {
       const t = setTimeout(() => {
         setSession((s) => {
+          if (!activeRef.current) return s
           if (s.phase !== 'matched') return s
           const allMatched = s.matchedPairs >= config.pairCount
           return {
@@ -241,6 +261,7 @@ export function usePairFlipSession({ level, mode, pairs, onComplete, paused = fa
     if (session.phase === 'mismatched') {
       const t = setTimeout(() => {
         setSession((s) => {
+          if (!activeRef.current) return s
           if (s.phase !== 'mismatched') return s
           return {
             ...s,
@@ -254,13 +275,15 @@ export function usePairFlipSession({ level, mode, pairs, onComplete, paused = fa
       }, PF_DIMS.mismatchHoldDuration)
       return () => clearTimeout(t)
     }
-  }, [session.phase, config.pairCount])
+  }, [session.phase, config.pairCount, preparationBlocked, paused])
 
   // ── 힌트 사용 — 무작위 매칭 안 된 쌍 1초 reveal ─────────────
   const useHint = useCallback(() => {
+    if (!activeRef.current) return
     // 콜백마다 고정한 토큰을 카드에 붙인다. React가 updater를 재평가해도 다른 힌트와 섞이지 않는다.
     const hintToken = Symbol('pairflip-hint')
     setSession((s) => {
+      if (!activeRef.current) return s
       if (s.hintsUsed >= 2) return s
       if (s.phase !== 'idle' && s.phase !== 'reveal_first') return s
 
@@ -285,6 +308,7 @@ export function usePairFlipSession({ level, mode, pairs, onComplete, paused = fa
       }
     })
     setTimeout(() => {
+      if (!activeRef.current) return
       setSession((s) => ({
         ...s,
         cards: s.cards.map((c) => {
@@ -300,10 +324,11 @@ export function usePairFlipSession({ level, mode, pairs, onComplete, paused = fa
 
   // ── 헬퍼: 현재 phase 가 카드 클릭 가능한지 ─────────────────
   const canClick: PairFlipPhase[] = ['idle', 'reveal_first']
-  const isClickable = canClick.includes(session.phase)
+  const isClickable = !preparationBlocked && canClick.includes(session.phase)
 
   return {
-    session,
+    session: preparationBlocked ? { ...session, cards: [], selectedCardIds: [] } : session,
+    preparationBlocked,
     config,
     remainingTime,
     handleCardClick,
