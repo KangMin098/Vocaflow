@@ -29,10 +29,12 @@ function defaultDirs(): string[] {
     ...documentRoots.flatMap((root) => [
       path.join(root, '영어/수능영어기출/수능기출'),
       path.join(root, '영어/모의평가'),
+      path.join(root, '영어/학력평가'),
     ]),
     'D:/refs/csat-papers',
     'C:/Users/Administrator/Documents/영어/수능영어기출/수능기출',
     'C:/Users/Administrator/Documents/영어/모의평가',
+    'C:/Users/Administrator/Documents/영어/학력평가',
   ])]
 }
 
@@ -52,10 +54,12 @@ function dirs(): string[] {
  *   모의평가 `M2706` → `202706_영어영역_문제지.pdf`
  */
 export function matchesExam(examId: string, file: string): boolean {
-  if (!file.toLowerCase().endsWith('.pdf') || file.includes('정답')) return false
-  // 문법은 `exam-id.ts` 한곳이 읽는다. 개발 폴더에는 평가원 원본만 있다 — 학평은 짝이 없다
+  if (!file.toLowerCase().endsWith('.pdf') || /정답|해설|대본/.test(file)) return false
   const p = parseExamId(examId)
-  if (p?.kind === 'hakpyeong') return false
+  if (p?.kind === 'hakpyeong') {
+    const match = /^(\d{4})학년도\s+(\d{1,2})월\s+고([123])\s+전국연합학력평가.*문제지\.pdf$/i.exec(file)
+    return Boolean(match && Number(match[1]) === p.examYear && Number(match[2]) === p.month && Number(match[3]) === p.grade)
+  }
   if (p?.kind === 'mock') return file.startsWith(`${p.schoolYear}${String(p.month).padStart(2, '0')}_`)
   const ab = examId.match(/^(\d{4})([AB])$/)
   if (ab) return file.startsWith(`${ab[1]}_`) && file.includes(`영어${ab[2]}`)
@@ -64,7 +68,7 @@ export function matchesExam(examId: string, file: string): boolean {
 
 /** 그 회차의 로컬 문제지 경로 — 없거나 개발 모드가 아니면 null */
 export function localPaperPath(examId: string): string | null {
-  if (!devPaperEnabled() || !/^(M\d{4}|\d{4}[AB]?)$/.test(examId)) return null
+  if (!devPaperEnabled() || !parseExamId(examId)) return null
   for (const dir of dirs()) {
     let files: string[]
     try {

@@ -25,6 +25,7 @@ import { isKiceExam } from '@/lib/csat/exam-id'
 import { CIRCLED } from '@/lib/csat/theater'
 
 import styles from './theater.module.css'
+import { OriginalPaperReader } from './OriginalPaperReader'
 
 const DEV = process.env.NODE_ENV === 'development'
 
@@ -71,19 +72,25 @@ export function ItemPaper({ catalog, examId, no, onPassageChange, highlight = nu
     let alive = true
     void (async () => {
       const cached = await loadPaper(examId, REFLOW_VERSION)
-      if (cached || !DEV) {
+      const cachedItem = cached?.items.find(i => i.no === no)
+      const image = cropEntryOf(examId, no)
+      // Text is cached on the device, but original images live only in this tab.
+      // Rebuild a required image from the local PDF after refresh instead of asking for it again.
+      const needsImage = cachedItem && (!cachedItem.ok || cachedItem.needsOriginal)
+      const missingImage = needsImage && (!image || image.sha !== cached?.sha256)
+      if ((cached && !missingImage) || !DEV) {
         if (alive) setPaper(cached ?? 'missing')
         return
       }
       const local = await devPaper(catalog, examId).catch(() => null)
       if (!alive) return
       setFromDev(local != null)
-      setPaper(local ?? 'missing')
+      setPaper(local ?? cached ?? 'missing')
     })()
     return () => {
       alive = false
     }
-  }, [catalog, examId])
+  }, [catalog, examId, no])
 
   const item = !paper || paper === 'missing' || paper.exam_id !== examId
     ? null : paper.items.find((i) => i.no === no) ?? null
@@ -151,21 +158,7 @@ export function ItemPaper({ catalog, examId, no, onPassageChange, highlight = nu
     return (
       <div data-testid="item-paper-crop">
         {crop ? (
-          <div className={styles.paperCropWrap} data-testid="paper-crop-frame">
-            {/* eslint-disable-next-line @next/next/no-img-element -- 탭 메모리의 data URL(서버 이미지 아님) */}
-            <img className={styles.paperCrop} src={crop.url} alt={`${no}번 문항 — 문제지 그대로`} />
-            {/* 위치는 크롭 이미지 비율(%) — 확대 · 축소 · 문제지 폭 조절에도 같은 자리 */}
-            {view.rects.map((r, i) => (
-              <span
-                key={i}
-                ref={i === 0 ? underlineRef : undefined}
-                className={styles.paperUnderline}
-                style={{ left: `${r.left * 100}%`, top: `${r.top * 100}%`, width: `${r.width * 100}%`, height: `${r.height * 100}%` }}
-                data-testid="paper-underline"
-                aria-hidden="true"
-              />
-            ))}
-          </div>
+          <OriginalPaperReader no={no} crop={crop} view={view} underlineRef={underlineRef} />
         ) : (
           <p className={styles.quiet}>{item.originalUnavailable
             ? '원본 문제 영역을 표시하지 못했어요. PDF를 직접 열어 확인하거나 다른 문제지를 놓아 주세요.'
@@ -185,7 +178,6 @@ export function ItemPaper({ catalog, examId, no, onPassageChange, highlight = nu
 
   return (
     <article className={styles.paper} data-testid="item-paper" data-source={fromDev ? 'dev-local' : 'device'}>
-      {fromDev ? <p className={styles.devBadge}>개발 모드 · 로컬 문제지에서 읽음</p> : null}
       <p className={styles.paperStem}>
         <b>{no}.</b> {item.stem}
       </p>

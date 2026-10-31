@@ -2,7 +2,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { cropOf, readPaper } from '../read-paper'
 
-const { getDocument } = vi.hoisted(() => ({ getDocument: vi.fn() }))
+const { getDocument, destroyLoading } = vi.hoisted(() => ({ getDocument: vi.fn(), destroyLoading: vi.fn(async () => {}) }))
 vi.mock('pdfjs-dist', () => ({ getDocument, GlobalWorkerOptions: {}, OPS: {} }))
 const exam = 'H2603G1'
 const png = 'data:image/png;base64,iVBORw0KGgo='
@@ -21,7 +21,7 @@ function arrange(canRender: boolean, renderRejects = false) {
     getOperatorList: async () => ({ fnArray: [], argsArray: [] }),
     render: () => ({ promise: renderRejects ? Promise.reject(new Error('Original render failed')) : Promise.resolve() }),
   }
-  getDocument.mockReturnValue({ promise: Promise.resolve({ numPages: 1, getPage: async () => page, destroy: async () => {} }) })
+  getDocument.mockReturnValue({ promise: Promise.resolve({ numPages: 1, getPage: async () => page }), destroy: destroyLoading })
   vi.stubGlobal('fetch', vi.fn(async () => new Response(JSON.stringify({ ok: true, known: true, exam_id: exam,
     anchors: { form_pages: 1, items: [{ no: 44, p: 1, col: 0, x: 88, y: 1000, w: 12, h: 13.5 }] },
   }))))
@@ -45,6 +45,7 @@ describe.each(['X-REFER', 'R-IMPLY'])('실제 readPaper의 %s 원본 영역 보�
     expect(result.paper.items[0]).toMatchObject({ ok: true, needsOriginal: true })
     expect(cropOf(exam, 44)).toBe(png)
     expect(JSON.stringify(result.paper)).not.toContain('data:image')
+    expect(destroyLoading).toHaveBeenCalledTimes(1)
   })
   it('원본 렌더링 실패를 세고 이전 파일의 그림을 재사용하지 않는다', async () => {
     arrange(true); await read(type)

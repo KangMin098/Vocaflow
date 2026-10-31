@@ -1,5 +1,4 @@
 // apps/web/src/lib/csat/reflow/__tests__/dev-paper.test.ts
-// apps/web/src/lib/csat/reflow/__tests__/dev-paper.test.ts
 import fs from 'node:fs'
 import { homedir } from 'node:os'
 import path from 'node:path'
@@ -24,6 +23,14 @@ describe('로컬 문제지 파일 이름 대응', () => {
     expect(matchesExam('2014A', '2014_영어B-홀수형_문제.pdf')).toBe(false)
     expect(matchesExam('M2506', '202506_영어영역_문제지.pdf')).toBe(true)
     expect(matchesExam('2025', '202506_영어영역_문제지.pdf')).toBe(false)
+  })
+  it('학평은 실제 시행연도·월·학년이 모두 같은 문제지만 고른다', () => {
+    expect(matchesExam('H2503G1', '2025학년도 3월 고1 전국연합학력평가 문제지.pdf')).toBe(true)
+    expect(matchesExam('H2503G1', '2025학년도 3월 고2 전국연합학력평가 문제지.pdf')).toBe(false)
+    expect(matchesExam('H2503G1', '2025학년도 6월 고1 전국연합학력평가 문제지.pdf')).toBe(false)
+    expect(matchesExam('H2503G1', '2024학년도 3월 고1 전국연합학력평가 문제지.pdf')).toBe(false)
+    expect(matchesExam('H2503G1', '2025학년도 3월 고1 전국연합학력평가 정답 및 해설.pdf')).toBe(false)
+    expect(matchesExam('H2503G3', '2025학년도 3월 고3 대학수학능력시험 모의평가 문제지.pdf')).toBe(false)
   })
 })
 
@@ -81,6 +88,13 @@ describe('개발 모드에서만 켜진다', () => {
     vi.spyOn(fs, 'readdirSync').mockReturnValue(['2025_영어영역_문제지.pdf'] as never)
     expect(localPaperPath('2025')).toBe(path.join('D:/custom-papers', '2025_영어영역_문제지.pdf'))
     expect(fs.readdirSync).toHaveBeenCalledTimes(1)
+  })
+  it('학평 회차도 복원된 문제지 검색 경로를 사용한다', () => {
+    vi.stubEnv('NODE_ENV', 'development')
+    vi.stubEnv('CSAT_LOCAL_PAPERS', '')
+    vi.stubEnv('CSAT_LOCAL_PAPER_DIRS', 'D:/restored-papers')
+    vi.spyOn(fs, 'readdirSync').mockReturnValue(['2025학년도 3월 고1 전국연합학력평가 문제지.pdf'] as never)
+    expect(localPaperPath('H2503G1')).toBe(path.join('D:/restored-papers', '2025학년도 3월 고1 전국연합학력평가 문제지.pdf'))
   })
   it('이상한 회차 id 는 파일 이름으로 흘려보내지 않는다', () => {
     vi.stubEnv('NODE_ENV', 'development')

@@ -136,6 +136,7 @@ describe('허용 이벤트 목록', () => {
     'csat_session_started',
     'csat_session_explained',
     'csat_paper_read',
+    'csat_paper_view_changed',
     // 기출 오답 지도 · 계획(관리자 뷰) — 훈련 2종은 2026-09-17 에 은퇴
     'csat_atlas_scoped',
     'csat_plan_speed_set',

@@ -13,6 +13,7 @@ import { detectAnchors, examIdFromText } from './detect'
 import { MARK_LINE_MIN, fragsOfContent, hlinesOfOps } from './pdf-frags'
 import { CROP_PAD, CROP_PAD_TOP, CROP_SCALE, cropRects, markerKindOf, paperMarks, type CropRect, type MarkerKind } from './paper-marks'
 import { REFLOW_VERSION, VISUAL_PAPER_TYPES, reflowExam } from './reflow'
+import { printedBounds, previewRect } from './crop-preview'
 import type { CachedPaper, PageFrags, ReflowAnchors, ReflowBox, ReflowItem } from './types'
 
 type PdfDoc = {
@@ -85,7 +86,10 @@ async function openPdf(data: Uint8Array): Promise<PdfDoc> {
   // 사내망·오프라인에서 조용히 멈춘다(옛 오버레이와 같은 판단).
   const pdfjs = await import('pdfjs-dist')
   pdfjs.GlobalWorkerOptions.workerSrc = new URL('pdfjs-dist/build/pdf.worker.min.mjs', import.meta.url).toString()
-  return (await pdfjs.getDocument({ data, verbosity: 0 }).promise) as unknown as PdfDoc
+  const loading = pdfjs.getDocument({ data, verbosity: 0 })
+  const doc = await loading.promise
+  // PDF.js 6 owns worker cleanup on the loading task, not on the document proxy.
+  return { numPages: doc.numPages, getPage: (n: number) => doc.getPage(n), destroy: () => loading.destroy() } as unknown as PdfDoc
 }
 
 async function framesOf(doc: PdfDoc): Promise<PageFrags[]> {
@@ -109,7 +113,7 @@ async function framesOf(doc: PdfDoc): Promise<PageFrags[]> {
 const SCALE = CROP_SCALE
 
 /** 추출 실패 문항 — 그 문항이 차지한 단 조각을 2.5배로 그린다. 여러 조각이면 세로로 잇는다. */
-async function renderCrop(doc: PdfDoc, pages: PageFrags[], boxes: ReflowBox[], gutter: number): Promise<string | null> {
+async function renderCrop(doc: PdfDoc, pages: PageFrags[], boxes: ReflowBox[], gutter: number): Promise<{ url: string; bounds: CropRect } | null> {
   if (!boxes.length || typeof document === 'undefined') return null
   const parts: HTMLCanvasElement[] = []
   for (const b of boxes) {
@@ -142,7 +146,23 @@ async function renderCrop(doc: PdfDoc, pages: PageFrags[], boxes: ReflowBox[], g
     ctx.drawImage(c, 0, y)
     y += c.height
   }
-  return out.toDataURL('image/png')
+  const full = { left: 0, top: 0, width: 1, height: 1 }
+  try {
+    const bounds = printedBounds(ctx.getImageData(0, 0, out.width, out.height).data, out.width, out.height)
+    if (bounds && (bounds.width < 1 || bounds.height < 1)) {
+      const trimmed = document.createElement('canvas')
+      trimmed.width = Math.round(bounds.width * out.width)
+      trimmed.height = Math.round(bounds.height * out.height)
+      const target = trimmed.getContext('2d')
+      if (target) {
+        target.drawImage(out, Math.round(bounds.left * out.width), Math.round(bounds.top * out.height), trimmed.width, trimmed.height, 0, 0, trimmed.width, trimmed.height)
+        return { url: trimmed.toDataURL('image/png'), bounds }
+      }
+    }
+  } catch {
+    // If pixel access fails, retain the complete original and its original coordinates.
+  }
+  return { url: out.toDataURL('image/png'), bounds: full }
 }
 
 export type ReadResult =
@@ -201,8 +221,11 @@ export async function readPaper(file: File, opt: ReadOptions): Promise<ReadResul
       if (!it.ok || it.needsOriginal) {
         if (!it.ok) failed += 1
         let url: string | null = null
+        let bounds: CropRect = { left: 0, top: 0, width: 1, height: 1 }
         try {
-          url = await renderCrop(doc, pages, it.boxes, gutterX)
+          const rendered = await renderCrop(doc, pages, it.boxes, gutterX)
+          url = rendered?.url ?? null
+          bounds = rendered?.bounds ?? bounds
         } catch {
           // One failed original crop must not discard other readable items.
         }
@@ -211,6 +234,10 @@ export async function readPaper(file: File, opt: ReadOptions): Promise<ReadResul
         if (url) {
           try {
             marks = cropMarksOf(pages, it.boxes, gutterX, opt.typeOf(examId, it.no))
+            if (marks) {
+              const project = (rects: CropRect[]) => rects.map(r => previewRect(r, bounds)).filter(r => r.width > 0 && r.height > 0)
+              marks = { ...marks, byMarker: Object.fromEntries(Object.entries(marks.byMarker).map(([n, rects]) => [n, project(rects)])), implied: marks.implied ? project(marks.implied) : null }
+            }
           } catch {
             marks = null
           }
