@@ -40,20 +40,25 @@ function readPref(): VoiceEngine | null {
 const NEURAL_TIMEOUT_MS = 20_000
 
 /** 제한 시간 안에 안 끝나면 거부한다 — 호출부가 폴백을 탈 수 있게. */
-function withTimeout<T>(p: Promise<T>, ms: number): Promise<T> {
-  return new Promise<T>((resolve, reject) => {
-    const t = setTimeout(() => reject(new Error('neural-timeout')), ms)
+function withTimeout(p: Promise<void>, ms: number): { promise: Promise<void>; cancel: () => void } {
+  let cancel = () => {}
+  const promise = new Promise<void>((resolve, reject) => {
+    let settled = false
+    const finish = (error?: unknown, failed = false) => {
+      if (settled) return
+      settled = true
+      clearTimeout(t)
+      if (failed) reject(error)
+      else resolve()
+    }
+    const t = setTimeout(() => finish(new Error('neural-timeout'), true), ms)
+    cancel = () => finish()
     p.then(
-      (v) => {
-        clearTimeout(t)
-        resolve(v)
-      },
-      (e) => {
-        clearTimeout(t)
-        reject(e)
-      },
+      () => finish(),
+      (error) => finish(error, true),
     )
   })
+  return { promise, cancel }
 }
 
 export function useAudioControl() {
@@ -67,6 +72,22 @@ export function useAudioControl() {
   /** 신경망 음성 준비 중(첫 사용 모델 다운로드) — UI 가 침묵의 이유를 설명한다 */
   const [preparing, setPreparing] = useState(false)
   const [neuralFailed, setNeuralFailed] = useState(false)
+  const generation = useRef(0)
+  const mounted = useRef(true)
+  const timeoutRef = useRef<ReturnType<typeof withTimeout> | null>(null)
+  const engineRef = useRef(engine)
+  const failedRef = useRef(neuralFailed)
+  engineRef.current = engine
+  failedRef.current = neuralFailed
+  const current = useCallback((gen: number) => mounted.current && gen === generation.current, [])
+  const invalidate = useCallback(() => {
+    generation.current += 1
+    timeoutRef.current?.cancel()
+    timeoutRef.current = null
+    systemRef.current?.cancel()
+    neuralRef.current?.cancel()
+    return generation.current
+  }, [])
 
   if (systemRef.current === null && typeof window !== 'undefined') {
     systemRef.current = new AudioController()
@@ -76,62 +97,81 @@ export function useAudioControl() {
   }
 
   useEffect(() => {
+    mounted.current = true
     let cancelled = false
     void hasEnglishVoice().then((ok) => {
       if (cancelled) return
       setEnglishVoiceAvailable(ok)
       const pref = readPref()
-      if (pref) setEngine(pref)
+      if (pref) { engineRef.current = pref; setEngine(pref) }
     })
     return () => {
       cancelled = true
-      systemRef.current?.cancel()
-      neuralRef.current?.cancel()
+      mounted.current = false
+      invalidate()
     }
-  }, [])
+  }, [invalidate])
 
   const chooseEngine = useCallback((next: VoiceEngine) => {
+    if (!mounted.current) return
+    invalidate()
+    engineRef.current = next
+    failedRef.current = false
+    setIsPlaying(false)
+    setPreparing(false)
+    setIteration(0)
     setEngine(next)
     setNeuralFailed(false)
     if (typeof window !== 'undefined') window.localStorage.setItem(PREF_KEY, next)
-  }, [])
+  }, [invalidate])
 
   const stop = useCallback(() => {
-    systemRef.current?.cancel()
-    neuralRef.current?.cancel()
+    invalidate()
+    if (!mounted.current) return
     setIsPlaying(false)
     setIteration(0)
     setPreparing(false)
-  }, [])
+  }, [invalidate])
 
   const play = useCallback(
     async (text: string, rate: number, voiceURI?: string) => {
+      if (!mounted.current) return
+      const gen = invalidate()
       setIsPlaying(true)
+      setIteration(0)
+      setPreparing(false)
       try {
-        if (engine === 'neural' && neuralRef.current && !neuralFailed) {
+        if (engineRef.current === 'neural' && neuralRef.current && !failedRef.current) {
           setPreparing(true)
           try {
             // ⏱ 시간 제한이 없으면 **버튼이 죽는다.** 모델(ONNX 런타임·음성)을 못 받으면
             //   합성 Promise 가 영영 안 끝나고, isPlaying 이 참에 갇혀 재생 버튼이
             //   '정지' 로 바뀐 채 아무 소리도 안 난다 — 학습자에겐 "듣기가 안 된다".
             //   (사용자 신고 2026-08-16. 엔진 선택은 localStorage 에 남아 매번 재현된다.)
-            await withTimeout(neuralRef.current.speak(text, rate), NEURAL_TIMEOUT_MS)
+            const timer = withTimeout(neuralRef.current.speak(text, rate), NEURAL_TIMEOUT_MS)
+            timeoutRef.current = timer
+            await timer.promise
+            if (!current(gen)) return
+            if (timeoutRef.current === timer) timeoutRef.current = null
             setPreparing(false)
             return
           } catch {
+            if (!current(gen)) return
+            neuralRef.current.cancel()
+            timeoutRef.current = null
             // 합성 실패·시간 초과 — 이번 재생부터 시스템 음성으로 되돌린다.
             setPreparing(false)
             setNeuralFailed(true)
+            failedRef.current = true
           }
         }
-        await systemRef.current?.speak({ text, rate, voiceURI })
+        if (current(gen)) await systemRef.current?.speak({ text, rate, voiceURI })
       } finally {
         // 어떤 경로로 끝나든 **반드시** 푼다. 여기서 안 풀면 버튼이 영영 안 눌린다.
-        setIsPlaying(false)
-        setPreparing(false)
+        if (current(gen)) { setIsPlaying(false); setPreparing(false) }
       }
     },
-    [engine, neuralFailed],
+    [current, invalidate],
   )
 
   const repeat = useCallback(
@@ -142,37 +182,44 @@ export function useAudioControl() {
       pauseMs: number = 1500,
       voiceURI?: string,
     ) => {
+      if (!mounted.current) return
+      const gen = invalidate()
       setIsPlaying(true)
       setIteration(0)
       try {
-        if (engine === 'neural' && neuralRef.current && !neuralFailed) {
+        if (engineRef.current === 'neural' && neuralRef.current && !failedRef.current) {
           setPreparing(true)
           try {
             // 반복 재생은 회차마다 시간이 드니 한 회차 기준으로 넉넉히 잡는다.
-            await withTimeout(
+            const timer = withTimeout(
               neuralRef.current.repeat(text, times, rate, pauseMs, (c) => {
+                if (!current(gen)) return
                 setPreparing(false)
                 setIteration(c)
               }),
               NEURAL_TIMEOUT_MS * Math.max(1, times),
             )
+            timeoutRef.current = timer
+            await timer.promise
+            if (!current(gen)) return
+            if (timeoutRef.current === timer) timeoutRef.current = null
             setPreparing(false)
             return
           } catch {
+            if (!current(gen)) return
+            neuralRef.current.cancel()
+            timeoutRef.current = null
             setPreparing(false)
             setNeuralFailed(true)
+            failedRef.current = true
           }
         }
-        await systemRef.current?.repeat(text, times, rate, pauseMs, voiceURI, (current) =>
-          setIteration(current),
-        )
+        if (current(gen)) await systemRef.current?.repeat(text, times, rate, pauseMs, voiceURI, (iteration) => { if (current(gen)) setIteration(iteration) })
       } finally {
-        setIsPlaying(false)
-        setPreparing(false)
-        setIteration(0)
+        if (current(gen)) { setIsPlaying(false); setPreparing(false); setIteration(0) }
       }
     },
-    [engine, neuralFailed],
+    [current, invalidate],
   )
 
   /** 다음 문항 문장 선합성 — 재생 버튼을 눌렀을 때의 침묵 제거. */

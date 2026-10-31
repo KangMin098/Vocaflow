@@ -69,28 +69,45 @@ async function bufferFor(text: string): Promise<AudioBuffer> {
  */
 export class NeuralVoiceController {
   private source: AudioBufferSourceNode | null = null
-  private cancelled = false
+  private generation = 0
+  private pending = new Set<() => void>()
 
   /** 한 번 발화. 합성 실패 시 throw — 호출부가 Web Speech 로 되돌린다. */
   async speak(text: string, rate: number): Promise<void> {
-    this.cancelled = false
-    const buffer = await bufferFor(text)
-    if (this.cancelled) return
-    const c = ctx()
-    if (c.state === 'suspended') await c.resume()
+    return this.speakWithin(this.supersede(), text, rate)
+  }
 
-    return new Promise((resolve) => {
+  private async speakWithin(gen: number, text: string, rate: number): Promise<void> {
+    if (gen !== this.generation) return
+    const buffer = await this.waitFor(bufferFor(text), gen)
+    if (!buffer || gen !== this.generation) return
+    const c = ctx()
+    if (c.state === 'suspended') await this.waitFor(c.resume(), gen)
+    if (gen !== this.generation) return
+
+    return new Promise((resolve, reject) => {
       const src = c.createBufferSource()
       src.buffer = buffer
       // playbackRate 는 음높이도 함께 바꾼다 — 파일 헤더의 트레이드오프 항목 참조.
       src.playbackRate.value = Math.max(0.5, Math.min(rate, 1.5))
       src.connect(c.destination)
-      src.onended = () => {
-        this.source = null
+      let done = false
+      const finish = () => {
+        if (done) return
+        done = true
+        this.pending.delete(finish)
+        if (this.source === src) this.source = null
         resolve()
       }
+      src.onended = finish
+      this.pending.add(finish)
       this.source = src
-      src.start()
+      try { src.start() } catch (error) {
+        done = true
+        this.pending.delete(finish)
+        if (this.source === src) this.source = null
+        reject(error)
+      }
     })
   }
 
@@ -102,36 +119,63 @@ export class NeuralVoiceController {
     pauseMs: number,
     onIteration?: (current: number) => void,
   ): Promise<void> {
+    const gen = this.supersede()
     for (let i = 0; i < times; i++) {
-      if (this.cancelled) return
+      if (gen !== this.generation) return
       onIteration?.(i + 1)
-      await this.speak(text, rate)
-      if (this.cancelled || i === times - 1) break
-      await this.silence(pauseMs)
+      await this.speakWithin(gen, text, rate)
+      if (gen !== this.generation || i === times - 1) break
+      await this.silence(pauseMs, gen)
     }
   }
 
   cancel(): void {
-    this.cancelled = true
-    if (this.source) {
+    this.supersede()
+  }
+
+  private supersede(): number {
+    this.generation += 1
+    const source = this.source
+    this.source = null
+    if (source) {
       try {
-        this.source.stop()
+        source.stop()
       } catch {
         /* 이미 끝난 소스 — 무시 */
       }
-      this.source = null
     }
+    for (const finish of [...this.pending]) finish()
+    return this.generation
   }
 
-  private silence(ms: number): Promise<void> {
+  /** Late synthesis/resume failures are handled, but cannot reactivate a cancelled call. */
+  private waitFor<T>(promise: Promise<T>, gen: number): Promise<T | undefined> {
+    return new Promise((resolve, reject) => {
+      let done = false
+      const cancel = () => { if (!done) { done = true; this.pending.delete(cancel); resolve(undefined) } }
+      this.pending.add(cancel)
+      promise.then(value => {
+        if (done) return
+        done = true
+        this.pending.delete(cancel)
+        resolve(gen === this.generation ? value : undefined)
+      }, error => {
+        if (done) return
+        done = true
+        this.pending.delete(cancel)
+        if (gen === this.generation) reject(error)
+        else resolve(undefined)
+      })
+      if (gen !== this.generation) cancel()
+    })
+  }
+
+  private silence(ms: number, gen: number): Promise<void> {
     return new Promise((resolve) => {
-      const started = Date.now()
-      const tick = setInterval(() => {
-        if (this.cancelled || Date.now() - started >= ms) {
-          clearInterval(tick)
-          resolve()
-        }
-      }, 80)
+      const finish = () => { clearTimeout(timer); this.pending.delete(finish); resolve() }
+      const timer = setTimeout(finish, ms)
+      this.pending.add(finish)
+      if (gen !== this.generation) finish()
     })
   }
 }
