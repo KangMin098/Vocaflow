@@ -103,7 +103,7 @@ export function DcpPlayer({
   afterFeedback?: ReactNode
   /**
    * R0-PRE-EVIDENCE-01 — 제목 · 주제 문항의 제출 전 선택적 본문 짚기(opt-in). 기사 연습 다리만 켠다.
-   * 짚은 문장은 grade · onGraded · seen 에 넣지 않는다 — 성공한 피드백에 「이번 제출 당시 짚은 문장」 으로만 보인다.
+   * 짚은 문장은 grade · onGraded 에 넣지 않는다 — 성공한 피드백과 메모리 안의 같은 재방문 기록에만 둔다.
    */
   preEvidence?: boolean
   /**
@@ -210,7 +210,8 @@ export function DcpPlayer({
     if (!item) return
     setGradeError(null)
     setSubmitted(answer)
-    setPreSnap(preSentences && pre ? { item, sentence: pre.sentence } : null)
+    const submissionPre = preSentences && pre ? { item, sentence: pre.sentence } : null
+    setPreSnap(submissionPre)
     if (feedbackFocus) {
       // 제출할 때 초점이 이 문항의 제출 단추에 있었는가 — 아니면 인계하지 않는다
       const active = typeof document === 'undefined' ? null : (document.activeElement as HTMLElement | null)
@@ -237,7 +238,7 @@ export function DcpPlayer({
       return
     }
     setResult(res)
-    if (revisit) setSeen((s) => [...s, { item, result: res, submitted: answer }])
+    if (revisit) setSeen((s) => [...s, { item, result: res, submitted: answer, pre: submissionPre }])
     onGraded?.(item, res)
     if (res.correct) setCorrectCount((c) => c + 1)
     setPhase('graded')
@@ -525,7 +526,7 @@ export function shouldShowCauseFailure(x: {
 }
 
 /** 이번 세션에서 채점에 성공해 공개된 피드백 한 건 — 당시 제출 · 당시 서버 결과 그대로 */
-export interface SeenFeedback { item: DcpItem; result: DcpGradeOk; submitted: Record<string, unknown> }
+export interface SeenFeedback { item: DcpItem; result: DcpGradeOk; submitted: Record<string, unknown>; pre?: PreEvidenceSnapshot<DcpItem> | null }
 
 /** 다시 볼 수 있는 것 — 지금 items 에 있는 **같은 문항 객체**에 묶인 기록만(자료가 바뀌면 옛 피드백은 사라진다) */
 export function revisitable(seen: SeenFeedback[], items: DcpItem[]): SeenFeedback[] {
@@ -534,6 +535,8 @@ export function revisitable(seen: SeenFeedback[], items: DcpItem[]): SeenFeedbac
 
 /** 완료 뒤 「이미 본 해설 다시 보기 · 안내 복습」 — 새 채점 · 기록 없음, 원인 칩 없음, 「요약으로」 로 돌아간다 */
 export function DcpRevisitView({ entry, items, headRef, onBack, extra = null }: { entry: SeenFeedback; items: DcpItem[]; headRef?: Ref<HTMLHeadingElement>; onBack: () => void; extra?: ReactNode }) {
+  const eligible = items.includes(entry.item) && isChoiceDcpType(entry.item.type) && preEvidenceSentences(entry.item.type, (entry.item.payload as DcpChoicePayload).passage)
+  const pre = eligible ? preEvidenceFor(entry.pre ?? null, entry.item) : null
   return (
     <section aria-label="이미 본 해설 다시 보기" className="flex flex-col gap-3">
       <h2
@@ -545,7 +548,7 @@ export function DcpRevisitView({ entry, items, headRef, onBack, extra = null }: 
         이미 본 해설 다시 보기 · 안내 복습 — {items.indexOf(entry.item) + 1}번 문항, 그때 고른 답과 받은 해설 그대로예요.
       </h2>
       <div className="rounded-[var(--r-lg)] border border-[var(--bd)] bg-[var(--bg2)] p-4 shadow-[var(--sh-sm)]">
-        <Feedback item={entry.item} result={entry.result} submitted={entry.submitted} cause={null} onCause={() => {}} onNext={onBack} isLast review extra={extra} />
+        <Feedback item={entry.item} result={entry.result} submitted={entry.submitted} cause={null} onCause={() => {}} onNext={onBack} isLast review extra={extra} pre={pre ? <PreEvidenceNote sentence={pre.sentence} /> : null} />
       </div>
     </section>
   )
@@ -585,7 +588,7 @@ function Feedback({
   causeLabel?: Partial<Record<DcpErrorCause, string>>
   /** 호출자가 넣은 보조 영역 — 진행 중 피드백(afterFeedback) · 완료 뒤 다시 보기(revisitExtra, opt-in) */
   extra?: ReactNode
-  /** 이번 제출 당시 짚은 문장(R0-PRE-EVIDENCE-01) — 진행 중 성공 피드백에서만 */
+  /** 이번 제출 당시 짚은 문장 — 성공 피드백과 같은 메모리 기록의 안내 복습에서만 */
   pre?: ReactNode
   /** T-0259 — 진행 중 피드백 제목(초점 인계 대상, opt-in) */
   titleRef?: Ref<HTMLParagraphElement>
