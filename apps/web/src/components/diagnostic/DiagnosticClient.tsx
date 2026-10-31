@@ -1343,7 +1343,10 @@ export function DiagnosticClient({
         if (isTrack) {
           return (
             <button
-              onClick={() => router.push('/diagnostic')}
+              onClick={() => {
+                setError(null)
+                setPhase('start')
+              }}
               className="min-h-[44px] w-full rounded-[var(--r-md)] bg-[var(--ju)] px-6 py-4 font-display text-[16px] font-[700] text-[var(--on-ju)] shadow-[var(--sh-sm)] transition-all duration-[var(--dur-normal)] hover:bg-[var(--ju-ink)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--p)] active:scale-[0.97]"
             >
               다른 진단 받기
