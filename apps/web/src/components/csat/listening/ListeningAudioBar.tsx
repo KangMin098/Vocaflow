@@ -7,6 +7,7 @@
 import { AlertTriangle, Pause, Play, Repeat, VolumeX } from 'lucide-react'
 
 import type { ListeningAudioSource } from '@/lib/csat/listening/types'
+import { isAudioPlayable } from '@/lib/csat/listening/validate'
 
 import { PLAYBACK_RATES, type ListeningAudio } from './useListeningAudio'
 
@@ -25,9 +26,13 @@ export interface ListeningAudioBarProps {
 }
 
 export function ListeningAudioBar({ source, audio, segment }: ListeningAudioBarProps) {
-  const noSource = audio.status === 'no-source'
-  const failed = audio.status === 'error'
+  const noSource = !isAudioPlayable(source) || audio.status === 'no-source'
+  const failed = !noSource && audio.status === 'error'
   const off = noSource || failed
+  const retry = failed && audio.canRetry === true
+  const playOff = noSource || (failed && !retry)
+  const playing = !noSource && audio.status === 'playing'
+  const playLabel = playing ? '일시정지' : retry ? '다시 재생' : '재생'
   return (
     <section aria-label="음성 재생" className="flex flex-wrap items-center gap-2 rounded-[var(--r-lg)] border border-[var(--bd)] bg-[var(--bg2)] p-3">
       {noSource ? (
@@ -50,12 +55,12 @@ export function ListeningAudioBar({ source, audio, segment }: ListeningAudioBarP
           type="button"
           className={`${BTN} ${OFF}`}
           onClick={audio.toggle}
-          disabled={off}
-          aria-label={audio.status === 'playing' ? '일시정지' : '재생'}
-          title={off ? '재생할 음원이 없다' : undefined}
+          disabled={playOff}
+          aria-label={playLabel}
+          title={playOff ? (noSource ? '재생할 음원이 없다' : '재생을 다시 준비해야 한다') : undefined}
         >
-          {audio.status === 'playing' ? <Pause size={16} aria-hidden="true" /> : <Play size={16} aria-hidden="true" />}
-          {audio.status === 'playing' ? '일시정지' : '재생'}
+          {playing ? <Pause size={16} aria-hidden="true" /> : <Play size={16} aria-hidden="true" />}
+          {playLabel}
         </button>
         <button
           type="button"
