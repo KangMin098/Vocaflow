@@ -75,8 +75,8 @@ describe('safe question options', () => {
     expect(result).toHaveLength(6);
     expect(result.some((w) => w.en.startsWith('excluded-'))).toBe(false);
   });
-  it.each(['ko', 'context'] as const)('preserves the existing %s board candidate behavior', (form) => {
-    const result = options(poolForTarget(0), 4, form);
+  it('preserves the existing cloze candidate behavior where sentence context is present', () => {
+    const result = options(poolForTarget(0), 4, 'context');
     expect(result).toHaveLength(4);
     expect(result).toContain(target);
   });
@@ -92,5 +92,39 @@ describe('safe question options', () => {
     expect(result).toHaveLength(6);
     expect(result).toContain(chosen);
     expect(result.filter((w) => w !== chosen).every((w) => !koAmbiguous(w, chosen))).toBe(true);
+  });
+});
+
+describe('ordinary Korean cue safety', () => {
+  it('rejects the exact eight-word same-cue fixture, not a fabricated word shortage', () => {
+    const pool = ['calm', 'quiet', 'silent', 'still', 'peaceful', 'serene', 'tranquil', 'placid']
+      .map((en) => ({ en, ko: '고요한', pos: 'adj' }));
+    expect(pool).toHaveLength(8);
+    expect(buildQuestionOptions(pool, pool[0], 4, 2, 'ko', false, tools)).toEqual([]);
+  });
+  it.each([0, 1, 2])('never restores ambiguous English distractors with only %i safe candidates', (count) => {
+    expect(options(poolForTarget(count), 4, 'ko')).toEqual([]);
+  });
+  it.each([4, 6])('retains exact %i-choice ordinary boards only with enough distinct meanings', (tiles) => {
+    expect(options(poolForTarget(tiles - 2), tiles, 'ko')).toEqual([]);
+    const result = options(poolForTarget(tiles - 1), tiles, 'ko');
+    expect(result).toHaveLength(tiles);
+    expect(result.filter((w) => w.en === target.en)).toHaveLength(1);
+    expect(result.filter((w) => w.en !== target.en).every((w) => !koAmbiguous(w, target))).toBe(true);
+  });
+  it('filters equal, whitespace, contained and current-near meanings in the ordinary direction', () => {
+    const ambiguous = ['고요한', '고 요 한', '고요한 마음', '고요', '고요함'].map((ko, i) => word(`excluded-${i}`, ko));
+    const result = options([target, ...ambiguous, ...safePool(8)], 6, 'ko');
+    expect(result).toHaveLength(6);
+    expect(result.some((w) => w.en.startsWith('excluded-'))).toBe(false);
+  });
+  it('keeps safe ordinary and reverse boards alongside unchanged cloze behavior', () => {
+    const pool = Object.freeze(safePool(8).map((w) => Object.freeze({ ...w }))), chosen = pool[2];
+    for (const form of ['ko', 'en', 'context'] as const) {
+      const result = buildQuestionOptions(pool, chosen, 6, 2, form, true, tools);
+      expect(result).toHaveLength(6);
+      expect(result).toContain(chosen);
+    }
+    expect(pool.map((w) => w.en)).toEqual(safePool(8).map((w) => w.en));
   });
 });

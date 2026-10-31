@@ -49,16 +49,17 @@ interface OptionTools {
   koNearness(candidate: Word, target: Word): number;
 }
 
-/** Existing ranking/selection algorithm with a fail-closed reverse candidate set. */
+/** Existing ranking/selection algorithm with fail-closed meaning-cue candidates. */
 export function buildQuestionOptions(
   pool: readonly Word[], target: Word, tiles: number, hardness: number,
   form: 'ko' | 'en' | 'context', forceNearest: boolean, tools: OptionTools,
 ): Word[] {
   const { shuffle, clamp, nearness, koNearness } = tools;
   const all = pool.filter((w) => w.en !== target.en);
-  const others = form === 'en' ? all.filter((w) => !koAmbiguous(w, target)) : all;
-  // Never replace scarce safe candidates with ambiguous ones or shrink a reverse board.
-  if (form === 'en' && others.length < tiles - 1) return [];
+  const meaningCue = form === 'en' || form === 'ko';
+  const others = meaningCue ? all.filter((w) => !koAmbiguous(w, target)) : all;
+  // Plain meaning cues need a full safe board in either direction; cloze stays unchanged.
+  if (meaningCue && others.length < tiles - 1) return [];
   const n = clamp(Math.min(tiles, others.length + 1), 2, tiles);
   if (others.length <= n - 1) return shuffle([target, ...others]);
   const want = clamp(hardness, 0, n - 1);

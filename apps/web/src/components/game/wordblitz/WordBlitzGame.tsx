@@ -89,6 +89,7 @@
 
 'use client';
 
+import Link from 'next/link';
 import {
   memo,
   useCallback,
@@ -1101,7 +1102,7 @@ export function WordBlitzGame({
       // 그대로 두면 '역방향'이 난이도를 **낮추면서** 배수를 주는 공짜 카드가 된다(E1·E2).
       const baseHard = hardnessFor(progressAt(shotNo, totalShots)) + (form === 'en' ? 1 : 0);
       const options = buildOptions(target, n, baseHard + m.confuse, form, m.confuse > 0 || form === 'en');
-      if (form === 'en' && options.length !== n) {
+      if (form !== 'context' && options.length !== n) {
         // Do not publish/grade a deficient board or keep a reverse bonus on a different direction.
         setEndReason('options');
         setCleared(false);
@@ -1505,6 +1506,21 @@ export function WordBlitzGame({
 
   if (!enoughWords) {
     return <NotEnoughWords need={MIN_POOL} onExit={onExit} />;
+  }
+
+  if (phase === 'done' && endReason === 'options' && answered === 0) {
+    return (
+      <div className="gk-empty break-keep" role="alert" data-testid="wbz-meaning-overlap">
+        <GameKitStyles />
+        <h1 className="gk-empty-title">뜻이 겹쳐 보기를 준비하지 못했어요</h1>
+        <p className="gk-empty-sub">단어 수는 충분하지만, 뜻으로 구별할 수 있는 보기가 부족해요. 다른 단어를 골라 다시 열어 주세요.</p>
+        <div className="gk-done-actions">
+          <button type="button" className="gk-btn" onClick={handleRestart}>다시 확인하기</button>
+          {onExit && <button type="button" className="gk-btn gk-btn--primary" onClick={handleExit}>다른 단어 고르기</button>}
+          {wordsLink && <Link href={wordsLink.href} className="gk-btn gk-btn--link">{wordsLink.label}</Link>}
+        </div>
+      </div>
+    );
   }
 
   const accuracy = answered > 0 ? Math.round((correctCount / answered) * 100) : 0;
