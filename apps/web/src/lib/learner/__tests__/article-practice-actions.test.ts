@@ -1,6 +1,8 @@
 // apps/web/src/lib/learner/__tests__/article-practice-actions.test.ts
 // 서버 loader·제출의 경계 — Supabase 클라이언트와 기존 채점은 대역(실제 Auth·DB·RPC 는 NOT_RUN).
 import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { readFileSync } from 'node:fs'
+import { resolve } from 'node:path'
 
 const ART = '267ef969-2a3a-4dc9-b6b7-a85246df543f'
 const ITEM = 'b69f287f-7d20-4770-8b88-8dfe0050ad0f'
@@ -16,6 +18,7 @@ const state = {
   profileError: null as null | { message: string },
   submit: { data: { correct: true, attempt_id: '99999999-9999-4999-8999-999999999999', answer_key: null } as unknown, error: null as null | { message: string } },
   submitCalls: [] as unknown[],
+  rpcCalls: [] as string[],
   textId: 'text-1',
   /** getUser 가 차례로 돌려줄 값(비면 user) — 관문 통과 뒤 계정 확인 실패를 만든다 */
   userSeq: [] as Array<string | null>,
@@ -50,10 +53,12 @@ vi.mock('@/lib/supabase/server', () => ({
         : t === 'texts' ? query({ id: state.textId })
           : t === 'shared_word_sets' ? setQuery()
           : query({ content: state.articleBody }),
-    rpc: async (fn: string, args: unknown) =>
-      fn === 'get_chapter_content' ? { data: state.textContent, error: null }
+    rpc: async (fn: string, args: unknown) => {
+      state.rpcCalls.push(fn)
+      return fn === 'get_chapter_content' ? { data: state.textContent, error: null }
         : fn === 'submit_article_practice' ? (state.submitCalls.push(args), state.submit)
-          : state.rpc,
+          : state.rpc
+    },
   }),
 }))
 
@@ -63,7 +68,82 @@ import { loadArticlePractice, submitArticlePractice } from '../article-practice-
 const CTX = { articleId: ART, textId: 'text-1', ownerId: 'user-me' }
 
 beforeEach(() => {
+  state.rpcCalls = []
   Object.assign(state, { user: 'user-me', status: 'active', textContent: BODY, articleBody: BODY, rpc: { data: [row], error: null }, profileError: null, submit: { data: { correct: true, attempt_id: '99999999-9999-4999-8999-999999999999', answer_key: null }, error: null }, submitCalls: [], textId: 'text-1', userSeq: [], set: null, setError: null, setQueries: [] })
+})
+
+describe('reviewed evidence is attached only after a valid Grass grade receipt', () => {
+  const articleId = '9c168596-028f-4517-a2f1-e97c942590a9'
+  const title = 'ee5a3e66-ee79-489f-b639-5a74c9b97a71'
+  const topic = '417b9e52-a732-40ab-ab07-973c14455533'
+  const sql = readFileSync(resolve(process.cwd(), '../../supabase/migrations/20261028115511_grass_r0_apply_v3.sql'), 'utf8')
+  const match = sql.match(/'ee5a3e66-ee79-489f-b639-5a74c9b97a71'::uuid, 'title', '((?:[^']|'')*)'::jsonb/)!
+  const payload = JSON.parse(match[1].replaceAll("''", "'")) as typeof row.payload
+  const ctx = { ...CTX, articleId }
+  const prepare = (itemId = title, passage = payload.passage) => {
+    state.textContent = payload.passage
+    state.articleBody = payload.passage
+    state.rpc = { data: [{ ...row, id: itemId, payload: { ...payload, passage } }], error: null }
+  }
+  it.each([[title, true], [title, false], [topic, true], [topic, false]] as const)('success correct/incorrect %s/%s has reviewed examples with exactly the original grade RPC count', async (item, correct) => {
+    prepare(item)
+    state.submit.data = { correct, attempt_id: '99999999-9999-4999-8999-999999999999', answer_key: correct ? null : { answer: 2, rationale_ko: 'controlled receipt' } }
+    const result = await submitArticlePractice(ctx, item, { choice: correct ? 2 : 1 })
+    expect(result.ok).toBe(true)
+    if (!result.ok) return
+    expect(result.correct).toBe(correct)
+    expect(result.reviewedEvidence).toEqual({ itemId: item, passageSha256: '91334324b439f35af83519e93a7d11231b9113cf3865b84937321d641735c3b1', passage: payload.passage, quotes: [payload.passage.slice(474, 615), payload.passage.slice(1127, 1248)] })
+    expect(state.submitCalls).toHaveLength(1)
+    expect(state.rpcCalls).toEqual(['get_chapter_content', 'article_practice_items', 'submit_article_practice'])
+  })
+  it('loader/pre-submit candidates never gain optional reference metadata', async () => {
+    prepare()
+    state.rpc.data = [{ ...row, id: title, reviewedEvidence: { quotes: ['untrusted'] }, payload: { ...payload, reviewedEvidence: { quotes: ['untrusted'] }, spans: [[0, 10]] } }]
+    const result = await loadArticlePractice(articleId)
+    expect(result.ok).toBe(true)
+    if (!result.ok) return
+    expect(result).not.toHaveProperty('reviewedEvidence')
+    expect(result.items[0]).not.toHaveProperty('reviewedEvidence')
+    expect(result.items[0].payload).not.toHaveProperty('reviewedEvidence')
+    expect(result.items[0].payload).not.toHaveProperty('spans')
+    expect(state.submitCalls).toHaveLength(0)
+  })
+  it.each([undefined, null, '', 'not-a-uuid'])('malformed attempt %j remains failure without reference data', async attempt => {
+    prepare()
+    state.submit.data = { correct: true, attempt_id: attempt }
+    const result = await submitArticlePractice(ctx, title, { choice: 2 })
+    expect(result.ok).toBe(false)
+    expect(result).not.toHaveProperty('reviewedEvidence')
+    expect(state.submitCalls).toHaveLength(1)
+  })
+  it('grade RPC rejection remains the original failure', async () => {
+    prepare()
+    state.submit.error = { message: 'controlled grade rejection' }
+    expect(await submitArticlePractice(ctx, title, { choice: 2 })).toEqual({ ok: false, error: 'controlled grade rejection' })
+    expect(state.submitCalls).toHaveLength(1)
+  })
+  it.each([payload.passage + ' ', 'X' + payload.passage.slice(1), payload.passage.replace('Springtime is', 'Springtime  is')])('same item with drifted passage keeps its grade but no optional data', async passage => {
+    prepare(title, passage)
+    const result = await submitArticlePractice(ctx, title, { choice: 2 })
+    expect(result.ok).toBe(true)
+    expect(result).not.toHaveProperty('reviewedEvidence')
+    expect(state.submitCalls).toHaveLength(1)
+  })
+  it('other article or current candidate is unaffected even when the passage happens to match', async () => {
+    prepare()
+    expect(await submitArticlePractice(CTX, title, { choice: 2 })).not.toHaveProperty('reviewedEvidence')
+    prepare(ITEM)
+    expect(await submitArticlePractice(ctx, ITEM, { choice: 2 })).not.toHaveProperty('reviewedEvidence')
+  })
+  it('withdrawn candidates and account mismatch stop before grading or annotation', async () => {
+    prepare()
+    state.rpc.data = []
+    expect((await submitArticlePractice(ctx, title, { choice: 2 })).ok).toBe(false)
+    state.rpc.data = [row]
+    state.user = 'other-account'
+    expect((await submitArticlePractice(ctx, title, { choice: 2 })).ok).toBe(false)
+    expect(state.submitCalls).toHaveLength(0)
+  })
 })
 
 describe('loadArticlePractice', () => {

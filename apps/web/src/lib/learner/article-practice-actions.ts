@@ -16,6 +16,7 @@ import type { SupabaseClient } from '@supabase/supabase-js'
 
 import type { DcpGradeResult } from '@/lib/learner/dcp'
 import { createClient } from '@/lib/supabase/server'
+import { reviewedArticleEvidence } from './reviewed-article-evidence'
 
 import {
   checkArticlePracticeAccess,
@@ -167,7 +168,8 @@ export async function submitArticlePractice(
   if (!access.ok) return { ok: false, error: '이 글의 연습을 지금 열 수 없어요.' }
   if (access.textId !== context.textId) return { ok: false, error: '처음 연 글과 다른 글이에요. 글을 다시 열어 주세요.' }
   const c = await candidates(client, access.articleId)
-  if (!c.ok || !c.items.some((i) => i.id === itemId)) return { ok: false, error: '이 문항은 지금 이 글의 연습이 아니에요.' }
+  const matchedItem = c.ok ? c.items.find((i) => i.id === itemId) : undefined
+  if (!matchedItem) return { ok: false, error: '이 문항은 지금 이 글의 연습이 아니에요.' }
   // 제출은 서버 wrapper(submit_article_practice, 제안 SQL)가 같은 트랜잭션에서 행을 잠그고 현재성을 다시 본 뒤
   // 기존 grade_dcp_item 에 넘긴다 — 앱의 사전 조회만으로는 조회와 채점 사이 판본 변경을 막지 못한다.
   const { data, error } = await client.rpc('submit_article_practice', {
@@ -177,7 +179,10 @@ export async function submitArticlePractice(
     p_choice: choice,
   })
   if (error) return { ok: false, error: error.message }
-  return readGradeReceipt(data)
+  const receipt = readGradeReceipt(data)
+  if (!receipt.ok) return receipt
+  const reviewedEvidence = reviewedArticleEvidence(access.articleId, matchedItem.id, matchedItem.payload.passage)
+  return reviewedEvidence ? { ...receipt, reviewedEvidence } : receipt
 }
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
