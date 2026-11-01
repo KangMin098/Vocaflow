@@ -113,4 +113,46 @@ describe('AudioController — 정지가 다음 재생을 죽이지 않는다', (
     vi.useRealTimers()
     await expect(p).resolves.toBeUndefined()
   })
+
+  it('반복의 선택 onError — 첫 실제 오류에서 1회 알리고 남은 회차·쉼 없이 멈춘다(resolve 유지)', async () => {
+    const synth = (globalThis as unknown as { speechSynthesis: { speak: unknown } }).speechSynthesis
+    ;(synth as { speak: (u: { text: string; onerror?: (e: unknown) => void }) => void }).speak = (u) => {
+      spoken.push(u.text)
+      setTimeout(() => u.onerror?.({ error: 'synthesis-failed' }), 0)
+    }
+    const c = new AudioController()
+    const onError = vi.fn()
+    const onIteration = vi.fn()
+    // 쉼 5초 — 멈추지 않으면 이 테스트가 시간 안에 못 끝난다
+    await expect(c.repeat('rep', 3, 1, 5_000, undefined, onIteration, onError)).resolves.toBeUndefined()
+    expect(spoken).toEqual(['rep'])
+    expect(onError).toHaveBeenCalledTimes(1)
+    expect(onError.mock.calls[0][0]).toEqual({ error: 'synthesis-failed' })
+    expect(onIteration).toHaveBeenCalledTimes(1)
+  })
+
+  it('반복: interrupted · canceled 는 오류가 아니다 — 알리지 않고 회차를 이어 간다', async () => {
+    const synth = (globalThis as unknown as { speechSynthesis: { speak: unknown } }).speechSynthesis
+    let n = 0
+    ;(synth as { speak: (u: { text: string; onerror?: (e: unknown) => void }) => void }).speak = (u) => {
+      spoken.push(u.text)
+      const error = n++ === 0 ? 'interrupted' : 'canceled'
+      setTimeout(() => u.onerror?.({ error }), 0)
+    }
+    const c = new AudioController()
+    const onError = vi.fn()
+    await expect(c.repeat('rep', 2, 1, 0, undefined, undefined, onError)).resolves.toBeUndefined()
+    expect(spoken).toEqual(['rep', 'rep'])
+    expect(onError).not.toHaveBeenCalled()
+  })
+
+  it('반복: onError 없는 기존 호출은 오류가 나도 회차를 그대로 돈다(기본 동작 무변경)', async () => {
+    const synth = (globalThis as unknown as { speechSynthesis: { speak: unknown } }).speechSynthesis
+    ;(synth as { speak: (u: { text: string; onerror?: (e: unknown) => void }) => void }).speak = (u) => {
+      spoken.push(u.text)
+      setTimeout(() => u.onerror?.({ error: 'synthesis-failed' }), 0)
+    }
+    await expect(new AudioController().repeat('old', 2, 1, 0)).resolves.toBeUndefined()
+    expect(spoken).toEqual(['old', 'old'])
+  })
 })
