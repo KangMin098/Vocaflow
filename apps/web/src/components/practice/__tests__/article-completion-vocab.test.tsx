@@ -107,9 +107,14 @@ describe('opt-in 경계', () => {
   it('다른 DcpPlayer 호출부는 doneChoice 를 넘기지 않는다', () => {
     const src = (p: string) => fs.readFileSync(path.resolve(__dirname, p), 'utf8')
     // dcp-next-choice.test 와 같은 호출부 목록(교재 · DCP 세션 · 공장 · /fit 체험 · dev) + 교재 다리
-    for (const p of ['../TextbookPracticeBridge.tsx', '../../../app/(main)/practice/dcp/session/page.tsx', '../../../app/(main)/library/textbooks/[series]/[step]/practice/page.tsx', '../../csat/factory/FactoryDcpRunner.tsx', '../../textfit/ReadingTrial.tsx', '../../../app/dev/insert-feedback/dev.tsx', '../../../app/dev/meaning-evidence/dev.tsx', '../../../app/dev/vocab-practice/VocabPracticeDev.tsx']) {
+    for (const p of ['../TextbookPracticeBridge.tsx', '../../../app/(main)/practice/dcp/session/page.tsx', '../../../app/(main)/library/textbooks/[series]/[step]/practice/page.tsx', '../../csat/factory/FactoryDcpRunner.tsx', '../../../app/dev/insert-feedback/dev.tsx', '../../../app/dev/meaning-evidence/dev.tsx', '../../../app/dev/vocab-practice/VocabPracticeDev.tsx']) {
       expect(src(p)).not.toContain('doneChoice')
     }
     expect(src('../ArticlePracticeBridge.tsx')).toContain('doneChoice={articleVocabDoneChoice(textId, vocab)}')
+    // /fit 체험(ReadingTrial)은 승인된 공개 목록 선택(a6f75f0af)만 넘긴다 — 기사 소유 낱말 helper 는 쓰지 않는다
+    const trial = src('../../textfit/ReadingTrial.tsx')
+    expect(trial).toContain("doneChoice={{ href: '/library/scripts', label: '다른 짧은 글 살펴보기' }}")
+    expect(trial.match(/doneChoice/g)).toHaveLength(1)
+    expect(trial).not.toContain('articleVocabDoneChoice')
   })
 })
