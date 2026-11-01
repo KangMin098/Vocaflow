@@ -1,0 +1,62 @@
+[
+  {
+    "schema": "r0.single-mc.public/1",
+    "materialId": "r0-grass-main-01",
+    "draftId": "r0pr-draft-grass-main-01",
+    "sourceId": "0fd835a17f8aabac91373d18606e1e34658ce8eb53ee232ad3993148451d5289",
+    "excerptId": "b84f3dfeee11887f02f2de370032e8c8e318d00ea56826eefedd626ca95a639c",
+    "promptVersion": "6a4671cec81e8895519d0fef132969da782970ad060cf111f502f6edefe34274",
+    "rubricRevision": "1b0fd963a5343d12d2412c6efdcdd6ecdcdc11bac5ff7fd9ebb71a5bb2cbcc09",
+    "qualificationRevision": "b393cc3e27d73ce51c3351165708cbe528b69dc3d71946727db19c62f05120a0",
+    "contentHash": "0d4e2764b1e8a3a301eb7efc664ba96e68f3471cafbab12e480d13ba56ca999b",
+    "qualificationStatus": "HOLD",
+    "installation": "NOT_INSTALLED",
+    "personExposure": "UNKNOWN",
+    "materialStatus": "CANDIDATE_MATERIAL_ONLY",
+    "passage": "Springtime is a time of renewal and growth. Many plants end their long winter sleep and form new buds and shoots. Beautiful flowers will soon be showing their bright colors. And the grass will grow thicker and greener again.\nSome flowers bloom in a very noticeable way but that is not the case with grass. Imagine you are sitting in a grassy field. And you have only one job – to watch the grass grow. That does not sound very interesting. In fact, it sounds really boring.\nThat idea is what gives us the expression “like watching grass grow.” We use this expression to describe an experience that is uninteresting. Another good word to describe it is tedious.\nWe use this expression in many situations. Let’s hear a few examples:\nAfter the politician won his campaign, he gave a two-hour long acceptance speech. Two hours! It was as much fun as watching grass grow.\nI really don’t like watching long sports games. It’s like watching grass grow.",
+    "stemKo": "Which of the following best states the main idea of the passage?",
+    "choices": [
+      "Spring is the season when plants wake up and begin to grow again.",
+      "The expression \"like watching grass grow\" is used to describe an experience that is very boring.",
+      "Politicians usually give acceptance speeches that last about two hours.",
+      "Grass grows more slowly than flowers, so people rarely notice it.",
+      "Sitting in a grassy field is a good way to relax and enjoy spring."
+    ],
+    "attribution": {
+      "credit": "Anna Matteo wrote this story for VOA Learning English",
+      "publisher": "VOA Learning English",
+      "publisherHome": "https://learningenglish.voanews.com",
+      "media": "excluded"
+    }
+  },
+  {
+    "schema": "r0.single-mc.public/1",
+    "materialId": "r0-spread-main-01",
+    "draftId": "r0pr-draft-spread-main-01",
+    "sourceId": "7d82b9c1928583e5c791b7c25a14fc6b9c402797dba1da68d7cd7e10dbbcfe33",
+    "excerptId": "2d2d59696875952bfcb40747e3d0d312e239f01dcb44bd649c039168ee4aada6",
+    "promptVersion": "7540bbd1dbbc7f9a6914526e28ba3c5153e437eb25d624fc1306b62b25231c59",
+    "rubricRevision": "1b0fd963a5343d12d2412c6efdcdd6ecdcdc11bac5ff7fd9ebb71a5bb2cbcc09",
+    "qualificationRevision": "b393cc3e27d73ce51c3351165708cbe528b69dc3d71946727db19c62f05120a0",
+    "contentHash": "2c95bed67711195f69b7cd58ca9e04c43ecac254548bbbec1d8614aceaa85334",
+    "qualificationStatus": "HOLD",
+    "installation": "NOT_INSTALLED",
+    "personExposure": "UNKNOWN",
+    "materialStatus": "CANDIDATE_MATERIAL_ONLY",
+    "passage": "Today we talk about our busy lives. Many people have family and work responsibilities. We might have religious or community activities. Taking care of our health is also important. And let’s not forget about our personal projects, our interests, and our friendships.\nWith everything on our plate, it is easy to feel overwhelmed, overextended, and overcommitted.\nHowever, if we try to do too much, we may spread ourselves too thin. This expression means we have taken on too much. We are pushed to the limit.\nPeople who are spread too thin, take on too many jobs, projects, or goals. The heavy load requires more energy or attention than they possess.\nIf we work on many projects simultaneously, or at the same time, it is possible that none will get done well, if they get done at all. And it is possible such multitasking could stress us out.",
+    "stemKo": "Which of the following best states the main idea of the passage?",
+    "choices": [
+      "Many people have both family and work responsibilities.",
+      "Working on many projects at the same time is the best way to finish them.",
+      "Religious and community activities matter more than personal projects.",
+      "If we take on more than we can handle, we may do nothing well and feel stressed.",
+      "Taking care of our health is the most important responsibility we have."
+    ],
+    "attribution": {
+      "credit": "Anna Matteo wrote this story for VOA Learning English",
+      "publisher": "VOA Learning English",
+      "publisherHome": "https://learningenglish.voanews.com",
+      "media": "excluded"
+    }
+  }
+]
