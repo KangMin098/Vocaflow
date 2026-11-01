@@ -52,8 +52,8 @@ export interface PracticeResult {
   transfer: { attempts: number; latestCorrect: boolean | null } | null
   /** 이 문항에 잡힌 가장 이른 「다시 보기」 예약(삭제되지 않은 세션) */
   reviewAt: string | null
-  /** 다음 행동 — 결과에서 바로 정해지는 닫힌 열거. 최근이 오답이면 retry, 예약일이 지났으면 review */
-  next: 'retry' | 'review' | 'move_on' | 'start'
+  /** 다음 행동 — 미판정은 ungraded, 최근 오답은 retry, 정답 뒤 예약일이 지났으면 review */
+  next: 'retry' | 'review' | 'move_on' | 'start' | 'ungraded'
 }
 
 export function summarizePractice(rows: AttemptRow[], first: FirstAttemptRow | null, extra: { transfers?: AttemptRow[]; reviews?: ReviewRow[]; now?: Date } = {}): PracticeResult {
@@ -73,11 +73,11 @@ export function summarizePractice(rows: AttemptRow[], first: FirstAttemptRow | n
   // 아직 하지 않은 예약만 — 예약 시각 뒤에 이 문항을 다시 확인했으면 그 예약은 끝난 것이다
   const reviewAt = (extra.reviews ?? [])
     // 끝난 예약 = 예약 시각 뒤에 **같은 문항**을 다시 확인한 것 — 다른 확인 문항의 시도로 이 문항의 예약을 지우지 않는다(Codex P1)
-    .filter((r) => r.review_at && !r.deleted_at && !sorted.some((a) => a.item_ref === r.item_ref && a.answered_at >= (r.review_at as string)))
+    .filter((r) => r.review_at && !r.deleted_at && !sorted.some((a) => (a.is_correct === true || a.is_correct === false) && a.item_ref === r.item_ref && a.answered_at >= (r.review_at as string)))
     .map((r) => r.review_at as string).sort()[0] ?? null
   // 예약일 비교는 주입한 now 로만(시계를 직접 읽지 않는다)
   const reviewDue = !!(reviewAt && extra.now && new Date(reviewAt).getTime() <= extra.now.getTime())
-  const next: PracticeResult['next'] = !latest ? 'start' : !latest.is_correct ? 'retry' : reviewDue ? 'review' : 'move_on'
+  const next: PracticeResult['next'] = !latest ? 'start' : latest.is_correct === null ? 'ungraded' : latest.is_correct === false ? 'retry' : reviewDue ? 'review' : 'move_on'
   return { attempts: sorted.length, firstCorrect, firstIndependent, latestCorrect: latest?.is_correct ?? null, latestAt: latest?.answered_at ?? null, transfer, reviewAt, next }
 }
 
