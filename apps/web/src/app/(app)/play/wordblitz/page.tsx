@@ -175,6 +175,7 @@ function WordBlitzRound({
       <ResourceContext resource={gameResourceContext(scope)} />
       <WordBlitzGame
         wordPool={wordPool}
+        practiceScope={scope}
         wordsLink={wordBlitzWordsLink(scope)}
         onExit={() => {
           session.flush();
