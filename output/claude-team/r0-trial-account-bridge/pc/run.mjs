@@ -63,6 +63,10 @@ const html = `<!doctype html><html lang="ko"><head><meta charset="utf-8"><title>
 
 const results = []
 const shots = []
+/** PC_ONLY=f02 — F02(로컬 종료) 바뀐 케이스만 돈다. 결과는 measurements-f02.json */
+const ONLY = process.env.PC_ONLY ?? null
+/** 로컬 종료가 해서는 안 되는 전역 단정 */
+const GLOBAL_CLAIM = /아무것도 연결되지 않았|연결을 해제했|해제했어요|삭제했|지웠어요|모든 (기록|데이터)를/
 const ck = (width, name, pass, detail) => results.push({ width, name, pass: Boolean(pass), detail })
 const browser = await chromium.launch()
 
@@ -119,6 +123,7 @@ for (const width of [1280, 1440]) {
   }
 
   try {
+    if (ONLY !== 'f02') {
     // ── 1. 수락: 마운트만으로 호출 없음 → 키보드만으로 확인 · 동의 · 연결 ──
     await open('consent')
     ck(width, '마운트만으로 연산 호출 없음(prepare 자동 호출 없음)', (await W(() => window.__CALLS__)).length === 0, await W(() => window.__CALLS__))
@@ -268,11 +273,11 @@ for (const width of [1280, 1440]) {
     await tid('trial-link-agree').check()
     await tid('trial-link-accept').click()
     await tid('trial-link-error').waitFor()
-    ck(width, '다른 계정 대기 → 「이 연결 그만두기」 · 다시 시도 없음', (await tid('trial-link-abandon').count()) === 1 && (await tid('trial-link-retry').count()) === 0)
+    ck(width, '다른 계정 대기 → 「이 브라우저에서 연결 흐름 끝내기」 · 다시 시도 없음', (await tid('trial-link-abandon').count()) === 1 && (await tid('trial-link-retry').count()) === 0)
     await shot('9-pending-other-account')
     await tid('trial-link-abandon').click()
     await tid('trial-link-abandoned').waitFor()
-    ck(width, '그만두기 → abandon 호출 · 비연결 안내', (await W(() => window.__CALLS__)).at(-1) === 'abandon')
+    ck(width, '끝내기 → abandon 호출 · 브라우저 로컬 종료 안내', (await W(() => window.__CALLS__)).at(-1) === 'abandon')
 
     for (const code of ['already_linked_other', 'chain_frozen', 'duplicate_cookie', 'no_chain']) {
       await open('consent', () => {})
@@ -439,6 +444,46 @@ for (const width of [1280, 1440]) {
     ck(width, '이미 해제(link_withdrawn) → 「이미 해제돼 있어요」', (await tid('trial-link-withdrawn').getAttribute('data-replayed')) === '1')
 
     ck(width, '외부 요청 없음', net.length === 0, net)
+    }
+    // ── F02 — 로컬 종료(abandon): 브라우저 로컬 문구 · 전역 단정 없음 · 실패는 결과 불명 ──
+    const toOtherAccount = async (abandonResp) => {
+      await open('consent')
+      await W((a) => { window.__Q__.claim = [{ ok: false, code: 'pending_other_account' }]; if (a !== undefined) window.__Q__.abandon = [a] }, abandonResp)
+      await tid('trial-link-prepare').click()
+      await tid('trial-link-agree').check()
+      await tid('trial-link-accept').click()
+      await tid('trial-link-error').waitFor()
+    }
+    await toOtherAccount()
+    const exitBtn = tid('trial-link-abandon')
+    ck(width, 'F02 pending_other_account → 끝내기 단추 문구 「이 브라우저에서 연결 흐름 끝내기」', (await exitBtn.innerText()).trim() === '이 브라우저에서 연결 흐름 끝내기', await exitBtn.innerText())
+    await p.locator('body').click({ position: { x: 2, y: 2 } })
+    let ff = await tabTo('trial-link-abandon')
+    ck(width, 'F02 Tab → 끝내기 단추 초점 · 보이는 표시', ff?.testid === 'trial-link-abandon' && ff.focusVisible && ff.visible, ff)
+    const exitH = await exitBtn.evaluate((e) => e.getBoundingClientRect().height)
+    ck(width, 'F02 끝내기 단추 44px 이상', exitH >= 44, exitH)
+    await shot('f02-1-exit-offer')
+    await p.keyboard.press('Enter')
+    await tid('trial-link-abandoned').waitFor()
+    const done = await tid('trial-link-abandoned').innerText()
+    ck(width, 'F02 끝내기 → abandon 1회 · 「이 브라우저의 체험 연결 흐름을 끝냈어요」 · 해제·삭제 아님 명시', (await W(() => window.__CALLS__)).filter((c) => c === 'abandon').length === 1 && /이 브라우저의 체험 연결 흐름을 끝냈어요/.test(done) && /해제하거나 지우지 않아요/.test(done), done)
+    ck(width, 'F02 끝낸 화면에 전역 단정 없음', !GLOBAL_CLAIM.test(await p.locator('#root').innerText()), await p.locator('#root').innerText())
+    await shot('f02-2-exited')
+
+    for (const [label, resp] of [['throw', 'throw'], ['store_unavailable', { ok: false, code: 'store_unavailable' }]]) {
+      await toOtherAccount(resp)
+      await tid('trial-link-abandon').click()
+      await tid('trial-link-unknown').waitFor()
+      await p.waitForTimeout(300)
+      const body = await p.locator('#root').innerText()
+      ck(width, `F02 끝내기 ${label} → 결과 불명(op=abandon) · 끝냈어요 표기 없음 · 전역 단정 없음`, (await tid('trial-link-unknown').getAttribute('data-op')) === 'abandon' && (await tid('trial-link-abandoned').count()) === 0 && !/끝냈어요/.test(body) && !GLOBAL_CLAIM.test(body), body.slice(0, 300))
+      ck(width, `F02 끝내기 ${label} → 자동 재전송 없음(abandon 1회)`, (await W(() => window.__CALLS__)).filter((c) => c === 'abandon').length === 1)
+      if (label === 'throw') await shot('f02-3-exit-unknown')
+      await tid('trial-link-check-status').click()
+      await tid('trial-link-summary').waitFor()
+      ck(width, `F02 ${label} 상태 확인 → prepare(읽기 재확인)만 · abandon 재전송 없음`, (await W(() => window.__CALLS__)).filter((c) => c === 'abandon').length === 1 && (await W(() => window.__CALLS__)).at(-1) === 'prepare', await W(() => window.__CALLS__))
+    }
+    ck(width, 'F02 외부 요청 없음', net.length === 0, net)
   } catch (e) {
     ck(width, '검사 실행', false, String(e?.stack ?? e).slice(0, 800))
   }
@@ -451,7 +496,8 @@ const sha = (f) => createHash('sha256').update(fs.readFileSync(f)).digest('hex')
 const failed = results.filter((r) => !r.pass)
 const head = execFileSync('git', ['rev-parse', 'HEAD'], { cwd: root }).toString().trim()
 const dirty = execFileSync('git', ['status', '--porcelain', '--', 'apps/web/src/components/textfit', 'apps/web/src/lib/textfit'], { cwd: root }).toString().trim()
-fs.writeFileSync(path.join(here, 'measurements.json'), JSON.stringify({
+fs.writeFileSync(path.join(here, ONLY ? `measurements-${ONLY}.json` : 'measurements.json'), JSON.stringify({
+  only: ONLY,
   observed_at: new Date().toISOString(),
   head,
   ui_sources_dirty: Boolean(dirty),
