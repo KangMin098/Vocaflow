@@ -33,9 +33,9 @@ export const TRIAL_LINK_PAGE_PATH = '/fit/link'
 //   옛 익명 머리 재사용 = 체인 동결 / 이미 소비된 대기 핸들의 같은 소유자 재시도 = 저장된 원래 결과(replayed) — 서로 다른 경로.
 //   다른 소유자는 항상 거부. 연결 철회 · 보존 절차는 활성화 선행 조건(이 TASK 범위에서 관문 꺼짐 유지).
 /** POST /api/fit/trial 의 연산 — 본문 `{ op, ... }` */
-export type TrialLinkOp = 'record' | 'prepare' | 'claim' | 'decline' | 'abandon'
+export type TrialLinkOp = 'record' | 'prepare' | 'claim' | 'decline' | 'abandon' | 'withdraw'
 /** GET /api/fit/trial → 로그인 소유자의 연결된 체험 결과(TrialLinkedResultResponse) */
-export const TRIAL_LINK_OPS: readonly TrialLinkOp[] = ['record', 'prepare', 'claim', 'decline', 'abandon']
+export const TRIAL_LINK_OPS: readonly TrialLinkOp[] = ['record', 'prepare', 'claim', 'decline', 'abandon', 'withdraw']
 
 // ── 쿠키(이름만 — 값은 서버만 안다) ────────────────────────────────────
 export const TRIAL_HEAD_COOKIE = '__Host-vf-fit-trial'
@@ -68,12 +68,19 @@ export interface TrialClaimInput {
   consent: { version: typeof TRIAL_LINK_CONSENT_VERSION; scope: typeof TRIAL_LINK_SCOPE; accept: true }
 }
 
+/** 철회(S03 · CONTRACT §2.2) — 자기 연결 하나를 비파괴 분리. 원장 · 동의 감사 기록은 남는다(전부 삭제 아님) */
+export interface TrialWithdrawInput {
+  op: 'withdraw'
+  linkId: string
+}
+
 export type TrialLinkRequest =
   | TrialRecordInput
   | { op: 'prepare' }
   | TrialClaimInput
   | { op: 'decline' }
   | { op: 'abandon' }
+  | TrialWithdrawInput
 
 // ── 결과 ───────────────────────────────────────────────────────────────
 /** 체험 기록의 출처 — 항상 안내(guided) 연습. 독립 성공 · 숙달 · 진단 점수가 아니다 */
@@ -135,6 +142,15 @@ export interface TrialDeclineResult {
   status: 'declined'
 }
 
+export interface TrialWithdrawResult {
+  ok: true
+  status: 'withdrawn'
+  linkId: string
+  withdrawnAt: string
+  /** 같은 소유자의 반복 철회 — 처음 시각을 그대로 돌려준 것 */
+  replayed: boolean
+}
+
 export interface TrialAbandonResult {
   ok: true
   status: 'abandoned'
@@ -176,6 +192,9 @@ export type TrialLinkErrorCode =
   | 'pending_other_account'
   | 'already_linked_other'
   | 'consent_required'
+  | 'link_missing'
+  | 'link_other_account'
+  | 'link_withdrawn'
   | 'store_unavailable'
 
 export interface TrialLinkError {
@@ -197,6 +216,9 @@ export const TRIAL_LINK_ERROR_STATUS: Record<TrialLinkErrorCode, number> = {
   pending_missing: 404,
   pending_other_account: 403,
   already_linked_other: 409,
+  link_missing: 404,
+  link_other_account: 403,
+  link_withdrawn: 410,
   consent_required: 400,
   store_unavailable: 503,
 }
@@ -210,6 +232,7 @@ export interface TrialLinkClient {
   claim(): Promise<TrialLinkResponse<TrialClaimResult>>
   decline(): Promise<TrialLinkResponse<TrialDeclineResult>>
   abandon(): Promise<TrialLinkResponse<TrialAbandonResult>>
+  withdraw(linkId: string): Promise<TrialLinkResponse<TrialWithdrawResult>>
   result(): Promise<TrialLinkResponse<TrialLinkedResultResponse>>
 }
 
@@ -248,6 +271,9 @@ export const isTrialPrepareResult = (d: Obj): boolean => {
 export const isTrialClaimResult = (d: Obj): boolean =>
   d.status === 'linked' && str(d.linkId) && time(d.linkedAt) && (d.recordId === null || str(d.recordId)) &&
   typeof d.replayed === 'boolean'
+
+export const isTrialWithdrawResult = (d: Obj): boolean =>
+  d.status === 'withdrawn' && str(d.linkId) && time(d.withdrawnAt) && typeof d.replayed === 'boolean'
 
 export const isTrialLinkedResultResponse = (d: Obj): boolean =>
   Array.isArray(d.records) &&
@@ -294,6 +320,7 @@ export function createTrialLinkFetchClient(fetchImpl: typeof fetch = fetch): Tri
       }, isTrialClaimResult),
     decline: () => call<TrialDeclineResult>({ method: 'POST', body: { op: 'decline' } }, (d) => d.status === 'declined'),
     abandon: () => call<TrialAbandonResult>({ method: 'POST', body: { op: 'abandon' } }, (d) => d.status === 'abandoned'),
+    withdraw: (linkId) => call<TrialWithdrawResult>({ method: 'POST', body: { op: 'withdraw', linkId } }, isTrialWithdrawResult),
     result: () => call<TrialLinkedResultResponse>({ method: 'GET' }, isTrialLinkedResultResponse),
   }
 }
