@@ -10,7 +10,7 @@ export function PopupSection({ id, title, description, icon: Icon, step, aside, 
   id: string; title: string; description?: string; icon?: LucideIcon; step?: number; aside?: ReactNode; children: ReactNode
 }) {
   return <section className={s.section} aria-labelledby={id}>
-    <div className={s.heading}>{step !== undefined ? <span className={s.step} aria-label={`단계 ${step}`}>{step}</span> : Icon ? <span className={s.tile}><Icon size={18} aria-hidden="true" /></span> : null}<div className={s.headingText}><h3 id={id}>{title}</h3>{description && <p>{description}</p>}</div>{aside && <div className={s.aside}>{aside}</div>}</div>
+    <div className={s.heading}>{Icon && <span className={s.headingIcon}><Icon size={16} aria-hidden="true" /></span>}<div className={s.headingText}><h3 id={id}>{step !== undefined && <span className={s.step} aria-hidden="true">단계 {step}: </span>}{title}</h3>{description && <p>{description}</p>}</div>{aside && <div className={s.aside}>{aside}</div>}</div>
     {children}
   </section>
 }
