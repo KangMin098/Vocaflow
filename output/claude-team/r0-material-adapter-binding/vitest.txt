@@ -1,0 +1,16 @@
+The CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.
+◇ injected env (0) from ..\..\.env.local // tip: ⌘ enable debugging { debug: true }
+◇ injected env (0) from .env.local // tip: ⌘ override existing { override: true }
+
+ RUN  v1.6.1 D:/workspace/vocaflow-reader-keyboard-wordpicker/apps/web
+
+ ✓ src/lib/learner/__tests__/r0-single-mc-adapter.test.ts  (13 tests) 172ms
+ ✓ src/lib/learner/__tests__/r0-single-mc-pc.test.ts  (7 tests) 3293ms
+ ✓ src/lib/learner/__tests__/r0-single-mc-material.test.ts  (11 tests) 18ms
+
+ Test Files  3 passed (3)
+      Tests  31 passed (31)
+   Start at  21:47:39
+   Duration  5.57s (transform 175ms, setup 0ms, collect 606ms, tests 3.48s, environment 1ms, prepare 532ms)
+
+EXIT=0
