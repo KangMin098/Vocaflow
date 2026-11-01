@@ -1,0 +1,27 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+◇ injected env (0) from ..\..\.env.local // tip: ⌘ custom filepath { path: '/custom/path/.env' }
+◇ injected env (0) from .env.local // tip: ⌘ multiple files { path: ['.env.local', '.env'] }
+
+ RUN  v1.6.1 D:/workspace/vocaflow-dictation-relisten-recovery/apps/web
+
+ ✓ src/lib/dictation/__tests__/retry-missed.test.ts  (24 tests) 9ms
+ ✓ src/lib/dictation/__tests__/adaptation.test.ts  (28 tests) 10ms
+ ✓ src/lib/dictation/__tests__/audio-control.test.ts  (7 tests) 191ms
+ ✓ src/lib/dictation/__tests__/neural-voice.test.ts  (7 tests) 30ms
+ ✓ src/lib/dictation/__tests__/recent-resume.test.ts  (7 tests) 10ms
+ ✓ src/components/dictation/__tests__/results-retry-missed.test.tsx  (7 tests) 16ms
+ ✓ src/lib/dictation/__tests__/restore-read-failure.test.ts  (11 tests) 5ms
+ ✓ src/lib/dictation/__tests__/session-owner.test.ts  (5 tests) 8ms
+ ✓ src/lib/dictation/__tests__/targets-graded.test.ts  (8 tests) 5ms
+ ✓ src/lib/dictation/__tests__/read-session-detail.test.ts  (7 tests) 11ms
+ ✓ src/lib/dictation/__tests__/custom-stash.test.ts  (10 tests) 3ms
+ ✓ src/lib/dictation/__tests__/hint.test.ts  (5 tests) 5ms
+ ✓ src/lib/dictation/__tests__/persist-owner.test.ts  (2 tests) 5ms
+ ✓ src/lib/dictation/__tests__/return.test.ts  (4 tests) 4ms
+
+ Test Files  14 passed (14)
+      Tests  132 passed (132)
+   Start at  23:58:47
+   Duration  6.76s (transform 425ms, setup 2ms, collect 1.65s, tests 312ms, environment 3ms, prepare 2.26s)
+
+EXIT=0

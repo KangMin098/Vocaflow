@@ -166,7 +166,8 @@ export async function createDictationSession(
   return session
 }
 
-export type DictationSessionStatus = 'loading' | 'ready' | 'not-found' | 'completed'
+/** unavailable = DB 복원을 **읽지 못했다**(오류 · 예외 · 불량 결과) — 못 찾음(not-found)과 다르다. 같은 세션 다시 읽기만 안전하다 */
+export type DictationSessionStatus = 'loading' | 'ready' | 'not-found' | 'completed' | 'unavailable'
 
 export interface SubmitOutcome {
   result: ScoringResult
@@ -176,40 +177,47 @@ export interface SubmitOutcome {
 }
 
 export function useDictationSession(sessionId: string | null) {
-  const [session, setSession] = useState<DictationSession | null>(null)
-  const [status, setStatus] = useState<DictationSessionStatus>('loading')
+  const [sessionState, setSession] = useState<DictationSession | null>(null)
+  const [statusState, setStatus] = useState<DictationSessionStatus>('loading')
+  /** 지금 상태(세션 · status)가 어느 sessionId 의 것인가 — id 가 바뀐 직후 옛 세션을 내보내지 않는다 */
+  const [boundId, setBoundId] = useState<string | null | undefined>(undefined)
+  /** 같은 세션 다시 읽기 진행 중(화면의 대기 표시) */
+  const [restoring, setRestoring] = useState(false)
   const [finishResult, setFinishResult] = useState<CompleteResult | null>(null)
   // 완주 적재는 정확히 1회 (StrictMode 이중 마운트·재렌더 방어)
   const finishedRef = useRef(false)
+  // 복원 요청 세대 — 다시 읽기 · id 변경 · 언마운트마다 올린다. 옛 응답은 상태 · 캐시를 건드리지 못한다
+  const requestRef = useRef(0)
+  // 한 번에 읽기 하나 — 같은 프레임의 연속 「다시 시도」도 동기적으로 막는다
+  const pendingRef = useRef(false)
 
-  useEffect(() => {
-    if (!sessionId) {
-      setStatus('not-found')
-      return
-    }
-    // ① 이 기기 캐시 — 있으면 즉시(왕복 없음)
-    const cached = getSession(sessionId)
-    if (cached) {
-      setSession(cached)
-      setStatus('ready')
-      return
-    }
-    // ② DB 복원 — 다른 기기·시크릿창·캐시 정리 후의 정본 경로.
-    //    캐시를 유일한 원본으로 두던 동안, 세션 URL 은 시작한 기기 밖에서 **영영 열리지
-    //    않았다**(사용자 신고 2026-08-15). 어디까지 풀었는지는 적재된 시도가 말한다.
-    if (sessionId.startsWith('local-')) {
-      setStatus('not-found')
-      return
-    }
-    let mounted = true
+  const live = boundId === sessionId
+  const session = live ? sessionState : null
+  const status: DictationSessionStatus = live ? statusState : 'loading'
+
+  const settle = useCallback((id: string | null, next: DictationSessionStatus, s: DictationSession | null) => {
+    setSession(s)
+    setStatus(next)
+    setBoundId(id)
+  }, [])
+
+  /** DB 복원 한 번 — 읽기만 한다(세션 생성 · 시작 · 제출 · 완주 없음). 성공한 읽기만 세션 · 캐시를 만든다 */
+  const restore = useCallback((id: string) => {
+    const token = ++requestRef.current
+    pendingRef.current = true
     void (async () => {
-      const { session: restored, reason } = await restoreDictationSession(
-        createClient(),
-        sessionId,
-      )
-      if (!mounted) return
-      if (!restored) {
-        setStatus(reason === 'done' ? 'completed' : 'not-found')
+      let r: Awaited<ReturnType<typeof restoreDictationSession>>
+      try {
+        r = await restoreDictationSession(createClient(), id)
+      } catch {
+        r = { session: null, reason: 'unavailable' }
+      }
+      if (token !== requestRef.current) return
+      pendingRef.current = false
+      setRestoring(false)
+      const restored = r.session
+      if (!restored || r.reason !== 'ok') {
+        settle(id, r.reason === 'done' ? 'completed' : r.reason === 'unavailable' ? 'unavailable' : 'not-found', null)
         return
       }
       // 주인 = 실제로 읽힌 행의 user_id(restore 가 돌려준다). 응답 뒤에 다시 조회한 신원을 붙이면, 그 사이 다른 탭에서
@@ -221,13 +229,48 @@ export function useDictationSession(sessionId: string | null) {
       } as DictationSession
       // 복원한 것을 이 기기에도 남긴다 — 다음 문항부터는 왕복이 없다
       saveSession(revived)
-      setSession(revived)
-      setStatus('ready')
+      settle(id, 'ready', revived)
     })()
-    return () => {
-      mounted = false
+  }, [settle])
+
+  useEffect(() => {
+    // 앞 id 의 요청은 무효 — 늦게 와도 반영하지 않는다
+    requestRef.current += 1
+    pendingRef.current = false
+    setRestoring(false)
+    if (!sessionId) {
+      settle(null, 'not-found', null)
+      return
     }
-  }, [sessionId])
+    // ① 이 기기 캐시 — 있으면 즉시(왕복 없음)
+    const cached = getSession(sessionId)
+    if (cached) {
+      settle(sessionId, 'ready', cached)
+      return
+    }
+    // ② DB 복원 — 다른 기기·시크릿창·캐시 정리 후의 정본 경로.
+    //    캐시를 유일한 원본으로 두던 동안, 세션 URL 은 시작한 기기 밖에서 **영영 열리지
+    //    않았다**(사용자 신고 2026-08-15). 어디까지 풀었는지는 적재된 시도가 말한다.
+    if (sessionId.startsWith('local-')) {
+      settle(sessionId, 'not-found', null)
+      return
+    }
+    restore(sessionId)
+    return () => {
+      requestRef.current += 1
+      pendingRef.current = false
+    }
+  }, [sessionId, restore, settle])
+
+  /**
+   * 읽지 못한 복원을 **같은 세션으로** 다시 읽는다 — 사용자가 누를 때만(자동 재시도 없음).
+   * 새 세션을 만들거나 시작 · 제출 · 완주하지 않는다. 읽는 중이면 무시한다.
+   */
+  const retryRestore = useCallback(() => {
+    if (!sessionId || !live || statusState !== 'unavailable' || pendingRef.current) return
+    setRestoring(true)
+    restore(sessionId)
+  }, [sessionId, live, statusState, restore])
 
   const persist = useCallback((next: DictationSession) => {
     setSession(next)
@@ -472,6 +515,8 @@ export function useDictationSession(sessionId: string | null) {
     progress,
     isComplete,
     finishResult,
+    restoring,
+    retryRestore,
     submitAnswer,
     consumeHint,
     noteReplay,

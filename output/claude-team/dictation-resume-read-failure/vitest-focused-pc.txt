@@ -1,0 +1,15 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+◇ injected env (0) from ..\..\.env.local // tip: ⌘ custom filepath { path: '/custom/path/.env' }
+◇ injected env (0) from .env.local // tip: ⌘ custom filepath { path: '/custom/path/.env' }
+
+ RUN  v1.6.1 D:/workspace/vocaflow-dictation-relisten-recovery/apps/web
+
+ ✓ src/components/dictation/__tests__/session-restore-retry.test.tsx  (17 tests) 5048ms
+ ✓ src/lib/dictation/__tests__/restore-read-failure.test.ts  (11 tests) 5ms
+
+ Test Files  2 passed (2)
+      Tests  28 passed (28)
+   Start at  23:58:30
+   Duration  6.81s (transform 202ms, setup 0ms, collect 906ms, tests 5.05s, environment 0ms, prepare 407ms)
+
+EXIT=0

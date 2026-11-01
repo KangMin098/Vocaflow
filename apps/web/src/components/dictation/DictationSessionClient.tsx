@@ -86,6 +86,8 @@ export function DictationSessionClient() {
     currentItem,
     progress,
     isComplete,
+    restoring,
+    retryRestore,
     submitAnswer,
     consumeHint,
     noteReplay,
@@ -342,6 +344,44 @@ export function DictationSessionClient() {
   }
   // 세션 주인과 브라우저 신원이 같다고 확인되기 전 · 바뀐 뒤에는 문장 · 입력을 그리지 않는다
   if (session && authStatus !== 'same') return <GameIdentityNotice status={authStatus} />
+
+  // 복원을 읽지 못함 — 「없음」도 「처음부터」도 아니다. 문장 · 진행을 그리지 않고, 같은 세션 다시 읽기만 제안한다(T-0373)
+  if (status === 'unavailable' && sessionId) {
+    return (
+      <div className="mx-auto flex max-w-md flex-col items-center gap-4 px-4 py-16 text-center" role="alert" data-dictation-restore="unavailable">
+        <span className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-[var(--bg2)] text-[var(--t2)]">
+          <RotateCw size={20} aria-hidden />
+        </span>
+        <div>
+          <h2 className="break-keep font-display text-[16px] font-[700] text-[var(--t1)]">
+            진행 중이던 받아쓰기를 지금 불러오지 못했어요
+          </h2>
+          <p className="mt-1.5 break-keep font-body text-[13px] leading-relaxed text-[var(--t2)]">
+            연결이 끊겼거나 잠시 응답이 없었어요. 푼 기록은 지워지지 않았어요 — 같은 받아쓰기를 다시 불러와 이어서 풀 수 있어요.
+          </p>
+        </div>
+        <div className="flex flex-wrap items-center justify-center gap-2">
+          <button
+            type="button"
+            onClick={retryRestore}
+            disabled={restoring}
+            aria-busy={restoring}
+            className={`inline-flex min-h-[44px] items-center gap-2 rounded-[var(--r-md)] px-4 font-display text-[13px] font-[700] text-[var(--ti)] shadow-[var(--sh-sm)] transition-transform hover:-translate-y-0.5 disabled:cursor-wait disabled:opacity-70 ${FOCUS_RING}`}
+            style={{ background: `linear-gradient(135deg, ${DICTATION_ACCENT}, #1D4ED8)` }}
+          >
+            <RotateCw size={14} aria-hidden className={restoring ? 'animate-spin motion-reduce:animate-none' : undefined} />
+            {restoring ? '다시 불러오는 중…' : '같은 받아쓰기 다시 불러오기'}
+          </button>
+          <a
+            href={from ?? '/dictate'}
+            className={`inline-flex min-h-[44px] items-center rounded-[var(--r-md)] border border-[var(--bd)] px-4 font-display text-[13px] font-[700] text-[var(--t1)] hover:bg-[var(--bg2)] ${FOCUS_RING}`}
+          >
+            {from ? '들어온 곳으로' : '받아쓰기로'}
+          </a>
+        </div>
+      </div>
+    )
+  }
 
   // 세션 미발견 — DB 에도 문항이 없는 경우다(이 컬럼 이전 세션 · 비로그인 로컬 세션)
   if (status === 'not-found') {

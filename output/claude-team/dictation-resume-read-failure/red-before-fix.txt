@@ -1,0 +1,232 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+◇ injected env (0) from ..\..\.env.local // tip: ◈ encrypted .env [www.dotenvx.com]
+◇ injected env (0) from .env.local // tip: ◈ secrets for agents [www.dotenvx.com]
+
+ RUN  v1.6.1 D:/workspace/vocaflow-dictation-relisten-recovery/apps/web
+
+ ❯ src/lib/dictation/__tests__/restore-read-failure.test.ts  (11 tests | 5 failed) 15ms
+   ❯ src/lib/dictation/__tests__/restore-read-failure.test.ts > restoreDictationSession — 읽기 실패는 부재 · 진행 0 이 아니다 > 세션 조회 오류 → unavailable(못 찾음 아님) · 시도는 묻지 않는다
+     → expected { session: null, reason: 'not-found' } to deeply equal { Object (session, reason) }
+   ❯ src/lib/dictation/__tests__/restore-read-failure.test.ts > restoreDictationSession — 읽기 실패는 부재 · 진행 0 이 아니다 > 시도 조회 오류 → unavailable(진행 0 으로 복원하지 않는다)
+     → expected { session: { id: 's-1', …(12) }, …(1) } to deeply equal { Object (session, reason) }
+   ❯ src/lib/dictation/__tests__/restore-read-failure.test.ts > restoreDictationSession — 읽기 실패는 부재 · 진행 0 이 아니다 > 시도 결과 null(오류 없음) → unavailable — null 은 [] 가 아니다
+     → expected { session: { id: 's-1', …(12) }, …(1) } to deeply equal { Object (session, reason) }
+   ❯ src/lib/dictation/__tests__/restore-read-failure.test.ts > restoreDictationSession — 읽기 실패는 부재 · 진행 0 이 아니다 > 시도 행이 불량(item_idx 가 수가 아님 · 음수) → unavailable
+     → [{"item_idx":"2"}]: expected { session: { id: 's-1', …(12) }, …(1) } to deeply equal { Object (session, reason) }
+   ❯ src/lib/dictation/__tests__/restore-read-failure.test.ts > restoreDictationSession — 읽기 실패는 부재 · 진행 0 이 아니다 > 세션 조회 예외 · 시도 조회 예외 → unavailable
+     → expected 'not-found' to be 'unavailable' // Object.is equality
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/lib/dictation/__tests__/restore-read-failure.test.ts > restoreDictationSession — 읽기 실패는 부재 · 진행 0 이 아니다 > 세션 조회 오류 → unavailable(못 찾음 아님) · 시도는 묻지 않는다
+AssertionError: expected { session: null, reason: 'not-found' } to deeply equal { Object (session, reason) }
+
+- Expected
++ Received
+
+  Object {
+-   "reason": "unavailable",
++   "reason": "not-found",
+    "session": null,
+  }
+
+ ❯ src/lib/dictation/__tests__/restore-read-failure.test.ts:43:60
+     41|   it('세션 조회 오류 → unavailable(못 찾음 아님) · 시도는 묻지 않는다'…
+     42|     const f = fake({ data: null, error: { message: 'timeout' } })
+     43|     expect(await restoreDictationSession(f.client, 's-1')).toEqual({ s…
+       |                                                            ^
+     44|     expect(f.calls).toEqual(['dictation_sessions'])
+     45|   })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  src/lib/dictation/__tests__/restore-read-failure.test.ts > restoreDictationSession — 읽기 실패는 부재 · 진행 0 이 아니다 > 시도 조회 오류 → unavailable(진행 0 으로 복원하지 않는다)
+AssertionError: expected { session: { id: 's-1', …(12) }, …(1) } to deeply equal { Object (session, reason) }
+
+- Expected
++ Received
+
+  Object {
+-   "reason": "unavailable",
+-   "session": null,
++   "reason": "ok",
++   "session": Object {
++     "chapterIdx": null,
++     "config": Object {
++       "scoring": "smart",
++     },
++     "currentIndex": 0,
++     "id": "s-1",
++     "items": Array [
++       Object {
++         "index": 0,
++       },
++       Object {
++         "index": 1,
++       },
++       Object {
++         "index": 2,
++       },
++       Object {
++         "index": 3,
++       },
++       Object {
++         "index": 4,
++       },
++     ],
++     "libraryBookId": null,
++     "owner": "u-owner",
++     "resourceTitle": "T",
++     "sharedSetId": null,
++     "sourceKind": "text",
++     "startedAt": 1793491200000,
++     "textId": null,
++     "totalHintsUsed": 0,
++   },
+  }
+
+ ❯ src/lib/dictation/__tests__/restore-read-failure.test.ts:49:15
+     47|   it('시도 조회 오류 → unavailable(진행 0 으로 복원하지 않는다)', asyn…
+     48|     const r = await restoreDictationSession(fake({ data: ROW, error: n…
+     49|     expect(r).toEqual({ session: null, reason: 'unavailable' })
+       |               ^
+     50|   })
+     51| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  src/lib/dictation/__tests__/restore-read-failure.test.ts > restoreDictationSession — 읽기 실패는 부재 · 진행 0 이 아니다 > 시도 결과 null(오류 없음) → unavailable — null 은 [] 가 아니다
+AssertionError: expected { session: { id: 's-1', …(12) }, …(1) } to deeply equal { Object (session, reason) }
+
+- Expected
++ Received
+
+  Object {
+-   "reason": "unavailable",
+-   "session": null,
++   "reason": "ok",
++   "session": Object {
++     "chapterIdx": null,
++     "config": Object {
++       "scoring": "smart",
++     },
++     "currentIndex": 0,
++     "id": "s-1",
++     "items": Array [
++       Object {
++         "index": 0,
++       },
++       Object {
++         "index": 1,
++       },
++       Object {
++         "index": 2,
++       },
++       Object {
++         "index": 3,
++       },
++       Object {
++         "index": 4,
++       },
++     ],
++     "libraryBookId": null,
++     "owner": "u-owner",
++     "resourceTitle": "T",
++     "sharedSetId": null,
++     "sourceKind": "text",
++     "startedAt": 1793491200000,
++     "textId": null,
++     "totalHintsUsed": 0,
++   },
+  }
+
+ ❯ src/lib/dictation/__tests__/restore-read-failure.test.ts:54:15
+     52|   it('시도 결과 null(오류 없음) → unavailable — null 은 [] 가 아니다',…
+     53|     const r = await restoreDictationSession(fake({ data: ROW, error: n…
+     54|     expect(r).toEqual({ session: null, reason: 'unavailable' })
+       |               ^
+     55|   })
+     56| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  src/lib/dictation/__tests__/restore-read-failure.test.ts > restoreDictationSession — 읽기 실패는 부재 · 진행 0 이 아니다 > 시도 행이 불량(item_idx 가 수가 아님 · 음수) → unavailable
+AssertionError: [{"item_idx":"2"}]: expected { session: { id: 's-1', …(12) }, …(1) } to deeply equal { Object (session, reason) }
+
+- Expected
++ Received
+
+  Object {
+-   "reason": "unavailable",
+-   "session": null,
++   "reason": "ok",
++   "session": Object {
++     "chapterIdx": null,
++     "config": Object {
++       "scoring": "smart",
++     },
++     "currentIndex": 4,
++     "id": "s-1",
++     "items": Array [
++       Object {
++         "index": 0,
++       },
++       Object {
++         "index": 1,
++       },
++       Object {
++         "index": 2,
++       },
++       Object {
++         "index": 3,
++       },
++       Object {
++         "index": 4,
++       },
++     ],
++     "libraryBookId": null,
++     "owner": "u-owner",
++     "resourceTitle": "T",
++     "sharedSetId": null,
++     "sourceKind": "text",
++     "startedAt": 1793491200000,
++     "textId": null,
++     "totalHintsUsed": 0,
++   },
+  }
+
+ ❯ src/lib/dictation/__tests__/restore-read-failure.test.ts:60:38
+     58|     for (const bad of [[{ item_idx: '2' }], [{ item_idx: -1 }], [{}], …
+     59|       const r = await restoreDictationSession(fake({ data: ROW, error:…
+     60|       expect(r, JSON.stringify(bad)).toEqual({ session: null, reason: …
+       |                                      ^
+     61|     }
+     62|   })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  src/lib/dictation/__tests__/restore-read-failure.test.ts > restoreDictationSession — 읽기 실패는 부재 · 진행 0 이 아니다 > 세션 조회 예외 · 시도 조회 예외 → unavailable
+AssertionError: expected 'not-found' to be 'unavailable' // Object.is equality
+
+- Expected
++ Received
+
+- unavailable
++ not-found
+
+ ❯ src/lib/dictation/__tests__/restore-read-failure.test.ts:65:81
+     63| 
+     64|   it('세션 조회 예외 · 시도 조회 예외 → unavailable', async () => {
+     65|     expect((await restoreDictationSession(fake('throw').client, 's-1')…
+       |                                                                                 ^
+     66|     expect((await restoreDictationSession(fake({ data: ROW, error: nul…
+     67|   })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+ Test Files  1 failed (1)
+      Tests  5 failed | 6 passed (11)
+   Start at  23:55:42
+   Duration  1.08s (transform 130ms, setup 0ms, collect 337ms, tests 15ms, environment 0ms, prepare 146ms)
+
+EXIT=1
