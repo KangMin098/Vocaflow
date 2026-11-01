@@ -14,13 +14,17 @@
 //
 // Calm UI: 정답률을 붉게 압박하지 않는다. 확인 여부는 채움/빈 점 + 글자로 말한다
 // (색만으로 정보를 전달하지 않는다 — 색맹 대응).
+//
+// loadFailed — 서버가 대기열을 읽지 못했을 때. 「읽은 챕터가 없어요」 · 샘플 · 통계 · 챕터 링크를 하나도 그리지 않고
+// 읽기 실패와 「다시 불러오기」(router.refresh 만, 자동 재시도 없음) · 책 읽으러 가기만 둔다.
 
 'use client'
 
-import { ArrowRight, BookOpen, Check, Languages } from 'lucide-react'
+import { ArrowRight, BookOpen, Check, Languages, RotateCcw } from 'lucide-react'
 import Link from 'next/link'
 import { SpotState } from '@/components/ui/SpotState'
-import { useState } from 'react'
+import { useRouter } from 'next/navigation'
+import { useEffect, useRef, useState, useTransition } from 'react'
 
 import type { QueueBook, QueueChapter, QuizQueue } from '@/lib/scriptquiz/queue'
 
@@ -44,12 +48,17 @@ function daysAgo(iso: string): string {
 export function ScriptQuizQueue({
   queue,
   hasCatalog,
+  loadFailed = false,
 }: {
   queue: QuizQueue
   /** 퀴즈 자체가 하나도 없는지 — 빈 상태 문구를 가른다(내가 안 읽은 것 vs 아직 안 만들어진 것) */
   hasCatalog: boolean
+  /** 서버가 대기열 · 카탈로그 · 로그인 확인 중 하나를 읽지 못했다 — queue 는 그리지 않는다 */
+  loadFailed?: boolean
 }) {
   const [showKorean, setShowKorean] = useState(false)
+  if (loadFailed) return <QueueReadFailure />
+
   const ko = showKorean ? '&ko=1' : ''
   const playHref = (bookId: string, ch: number) => `/scriptquiz/play?book=${bookId}&ch=${ch}${ko}`
 
@@ -111,6 +120,73 @@ export function ScriptQuizQueue({
           aria-label="한국어 번역 보기"
         />
       </label>
+    </div>
+  )
+}
+
+/** 읽기 실패 — 「없다」고 말하지 않는다. 다시 불러오기는 서버 읽기만, 진행 중 한 번만. */
+function QueueReadFailure() {
+  const router = useRouter()
+  const [pending, startTransition] = useTransition()
+  const [retried, setRetried] = useState(false)
+  // 같은 프레임의 두 번째 클릭은 pending 이 그려지기 전이라 막히지 않는다
+  const latch = useRef(false)
+
+  function retry() {
+    if (latch.current) return
+    latch.current = true
+    setRetried(true)
+    startTransition(() => router.refresh())
+  }
+  useEffect(() => {
+    if (!pending) latch.current = false
+  }, [pending])
+
+  return (
+    <div className="mx-auto flex max-w-[760px] flex-col gap-6 px-4 py-8 md:px-6 md:py-10">
+      <header>
+        <h1 className="font-editorial text-[30px] font-[500] leading-[1.15] tracking-[-0.014em] text-[var(--t1)] md:text-[36px]">
+          읽은 것 확인하기
+        </h1>
+      </header>
+      <section
+        data-testid="sq-queue-read-failure"
+        className="flex flex-col items-start gap-3 rounded-[var(--r-lg)] border border-[var(--bd)] bg-[var(--bg)] p-5"
+      >
+        <p role="alert" className="font-display text-[15px] font-[700] text-[var(--t1)] [word-break:keep-all]">
+          확인 대기열을 불러오지 못했어요
+        </p>
+        <p className="max-w-[46ch] font-body text-[13px] leading-[1.7] text-[var(--t2)] [word-break:keep-all]">
+          읽은 챕터가 없다는 뜻은 아니에요. 다시 불러오기는 저장된 기록을 읽기만 해요.
+        </p>
+        <div className="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onClick={retry}
+            // disabled 대신 aria-disabled — 진행 중에도 키보드 초점이 버튼에 남는다(연타는 latch 가 막는다)
+            aria-disabled={pending}
+            aria-busy={pending}
+            data-testid="sq-queue-retry"
+            className="inline-flex min-h-[44px] items-center gap-2 rounded-[var(--r-md)] px-5 font-display text-[13px] font-[700] shadow-[var(--sh-sm)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--p)] focus-visible:ring-offset-2 aria-disabled:opacity-60"
+            style={{ backgroundColor: ACCENT, color: ON_ACCENT }}
+          >
+            <RotateCcw size={14} strokeWidth={2.2} className={pending ? 'animate-spin motion-reduce:animate-none' : ''} aria-hidden />
+            {pending ? '불러오는 중…' : '다시 불러오기'}
+          </button>
+          <Link
+            href="/library/books"
+            className="inline-flex min-h-[44px] items-center gap-2 rounded-[var(--r-md)] border border-[var(--bd)] px-4 font-display text-[13px] font-[700] text-[var(--t2)] hover:text-[var(--t1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--p)]"
+          >
+            책 읽으러 가기
+            <ArrowRight size={14} strokeWidth={2.2} aria-hidden />
+          </Link>
+        </div>
+        {retried && !pending && (
+          <p role="status" className="font-body text-[12px] text-[var(--t2)] [word-break:keep-all]">
+            다시 시도했지만 아직 불러오지 못했어요.
+          </p>
+        )}
+      </section>
     </div>
   )
 }

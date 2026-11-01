@@ -11,8 +11,8 @@ import type { Database } from '@vocaflow/types'
 
 import { ScriptQuizQueue } from '@/components/game/scriptquiz/ScriptQuizQueue'
 import { Screen } from '@/components/ui/ios'
-import { fetchChapterQuizCatalog } from '@/lib/scriptquiz/questions'
-import { fetchScriptQuizQueue, type QuizQueue } from '@/lib/scriptquiz/queue'
+import { loadScriptQuizHub } from '@/lib/scriptquiz/hub-state'
+import type { QuizQueue } from '@/lib/scriptquiz/queue'
 import { createClient } from '@/lib/supabase/server'
 
 export const metadata = {
@@ -24,29 +24,16 @@ const EMPTY: QuizQueue = { books: [], next: null, unconfirmed: 0, readTotal: 0 }
 
 export default async function ScriptQuizHubPage() {
   const client = (await createClient()) as unknown as SupabaseClient<Database>
-  const {
-    data: { user },
-  } = await client.auth.getUser()
-
-  let queue: QuizQueue = EMPTY
-  let hasCatalog = false
-  try {
-    // 카탈로그 유무는 빈 상태 문구를 가른다 — "내가 안 읽었다" 와 "아직 안 만들어졌다" 는
-    // 학습자가 해야 할 일이 정반대다(읽으러 가기 vs 기다리기).
-    const [q, catalog] = await Promise.all([
-      fetchScriptQuizQueue(client, user?.id ?? null),
-      fetchChapterQuizCatalog(client),
-    ])
-    queue = q
-    hasCatalog = catalog.length > 0
-  } catch (e) {
-    // 조회 실패 — 빈 상태로 degrade 하되 원인은 남긴다(침묵 삼킴 금지)
-    console.warn('[scriptquiz] queue fetch failed:', e instanceof Error ? e.message : e)
-  }
+  // 대기열 · 카탈로그 · 인증 조회 중 하나라도 실패하면 빈 상태가 아니라 읽기 실패(다시 불러오기)다.
+  const hub = await loadScriptQuizHub(client)
 
   return (
     <Screen width="content" background="bg2" padX="md">
-      <ScriptQuizQueue queue={queue} hasCatalog={hasCatalog} />
+      {hub.status === 'ok' ? (
+        <ScriptQuizQueue queue={hub.queue} hasCatalog={hub.hasCatalog} />
+      ) : (
+        <ScriptQuizQueue queue={EMPTY} hasCatalog={false} loadFailed />
+      )}
     </Screen>
   )
 }
