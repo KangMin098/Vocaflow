@@ -16,15 +16,23 @@
 //    지금은 `lib/learner/recent-activity-query.ts` 가 서버에서 두 쿼리로 읽어 props 로 준다.
 //    훅·`createClient()`·`fetch` 를 이 파일에 다시 들이지 말 것.
 //
+// 개인 기록의 주인 결속(T-0336): 서버가 준 viewerId 를 기존 useStoryAuthGuard 로 브라우저 신원과 맞춘다.
+//   확인 전(checking) · 바뀜(changed — 다른 계정 · 로그아웃)에는 개인 칸 · 링크를 그리지 않는다.
+//   「읽기 연습」 링크는 누르는 순간에도 **지금 살아 있는 경계**가 그 주인을 같다고 보는지 다시 확인한다 —
+//   마지막 렌더의 불리언만 믿으면 붙잡힌 A 핸들러가 B · 로그아웃 뒤에도 A 의 링크를 연다.
+//
 // 클라이언트 컴포넌트로 남는 이유는 **조회가 아니라 [다시 시도]** 하나다 —
 // 서버 데이터를 다시 받아야 하므로 `router.refresh()` 가 필요하고, 그동안 버튼이 죽은
 // 것처럼 보이면 안 되므로 `useTransition` 을 쓴다. 값 자체는 서버 HTML 에 이미 찍혀 있다.
 
 'use client'
 
-import { useTransition } from 'react'
+import { useLayoutEffect, useRef, useTransition } from 'react'
+import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { Activity, RotateCcw } from 'lucide-react'
+
+import { useStoryAuthGuard, type StoryAuthGuard } from '@/components/library/story/use-story-auth-guard'
 
 import { activityLabel } from '@/lib/framework/registry'
 import type {
@@ -80,6 +88,16 @@ export function RecentActivity({ data }: { data: RecentActivityData }) {
   const router = useRouter()
   /** [다시 시도] 가 서버 렌더를 다시 받는 동안 — 버튼이 죽은 것처럼 보이면 안 된다. */
   const [retrying, startRetry] = useTransition()
+  const { guard, status } = useStoryAuthGuard(data.viewerId)
+  // 지금 마운트된 화면의 경계 — 붙잡힌 옛 핸들러는 자기 경계가 이것과 같고 same 일 때만 링크를 연다
+  const live = useRef<StoryAuthGuard | null>(null)
+  useLayoutEffect(() => {
+    live.current = guard
+    return () => {
+      if (live.current === guard) live.current = null
+    }
+  }, [guard])
+  const retry = () => startRetry(() => router.refresh())
 
   // 조회 실패를 빈 목록으로 뭉개지 않는다 — 0 은 "세어 보니 없다" 는 뜻의 숫자다.
   if (data.failed) {
@@ -94,7 +112,7 @@ export function RecentActivity({ data }: { data: RecentActivityData }) {
         </p>
         <button
           type="button"
-          onClick={() => startRetry(() => router.refresh())}
+          onClick={retry}
           disabled={retrying}
           className="inline-flex min-h-[44px] shrink-0 items-center justify-center gap-2 rounded-[var(--r-sm)] border border-[color-mix(in_srgb,var(--error)_30%,transparent)] bg-[var(--bg)] px-4 font-display text-[12px] font-[700] text-[var(--error-ink)] transition-colors duration-[var(--dur-normal)] ease-[var(--ease)] hover:bg-[var(--error-light)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--p)] focus-visible:ring-offset-2 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60"
         >
@@ -105,8 +123,13 @@ export function RecentActivity({ data }: { data: RecentActivityData }) {
     )
   }
 
-  const activities = data.items
+  // 개인 기록은 브라우저 신원이 서버의 주인과 같다고 확인된 뒤에만 그린다
+  const owned = status === 'same'
+  const activities = owned ? data.items : []
   const groups = groupRuns(activities)
+  const allowOpen = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    if (live.current !== guard || guard.status !== 'same') e.preventDefault()
+  }
 
   return (
     <section
@@ -133,17 +156,35 @@ export function RecentActivity({ data }: { data: RecentActivityData }) {
       <ul
         // 가로 스크롤 영역은 키보드로도 스크롤할 수 있어야 한다(axe scrollable-region-focusable).
         tabIndex={0}
-        className="flex flex-1 items-center gap-2 overflow-x-auto rounded-[var(--r-sm)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color-mix(in_srgb,var(--p)_40%,transparent)] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        className="flex flex-1 items-center gap-2 overflow-x-auto px-1 py-1 rounded-[var(--r-sm)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color-mix(in_srgb,var(--p)_40%,transparent)] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         role="list"
       >
-        {groups.length === 0 ? (
+        {!owned ? (
+          <li className="break-keep font-body text-[12px] text-[var(--t2)]" data-auth={status}>
+            {status === 'checking' ? '내 기록인지 확인하고 있어요' : '계정이 바뀌어 이전 기록을 숨겼어요'}
+          </li>
+        ) : groups.length === 0 ? (
           <li className="break-keep font-body text-[12px] text-[var(--t2)]">
             아직 학습 활동이 없어요 · 첫 학습을 시작해보세요
           </li>
         ) : (
-          groups.map((g) => <ActivityChip key={g.head.id} item={g.head} runLength={g.length} />)
+          groups.map((g) => <ActivityChip key={g.head.id} item={g.head} runLength={g.length} onOpen={allowOpen} />)
         )}
       </ul>
+      {owned && data.partial && (
+        <p role="status" className="flex shrink-0 items-center gap-2 break-keep font-body text-[12px] text-[var(--error-ink)]">
+          읽기 연습 기록 일부를 못 불러왔어요
+          <button
+            type="button"
+            onClick={retry}
+            disabled={retrying}
+            className="inline-flex min-h-[44px] items-center gap-1 rounded-[var(--r-sm)] border border-[var(--bd)] bg-[var(--bg)] px-3 font-display text-[12px] font-[700] text-[var(--t1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--p)] focus-visible:ring-offset-2 disabled:opacity-60"
+          >
+            <RotateCcw size={12} className={retrying ? 'animate-spin' : undefined} aria-hidden />
+            다시 시도
+          </button>
+        </p>
+      )}
     </section>
   )
 }
@@ -167,7 +208,9 @@ function groupRuns(items: readonly ActivityItem[]): { head: ActivityItem; length
   const runs: { head: ActivityItem; length: number }[] = []
   for (const item of items) {
     const last = runs[runs.length - 1]
-    if (last && last.head.module === item.module && last.head.score === item.score) {
+    // 학습 기록 · 점수만 접는다 — 연습 시도는 시도 · 기사 · 문항마다 따로다(서로 다른 시도를 한 칸으로 접지 않는다)
+    const foldable = (x: ActivityItem) => x.source === 'record' || x.source === 'score'
+    if (last && foldable(last.head) && foldable(item) && last.head.module === item.module && last.head.score === item.score) {
       last.length += 1
       continue
     }
@@ -176,7 +219,16 @@ function groupRuns(items: readonly ActivityItem[]): { head: ActivityItem; length
   return runs
 }
 
-function ActivityChip({ item, runLength }: { item: ActivityItem; runLength: number }) {
+function ActivityChip({
+  item,
+  runLength,
+  onOpen,
+}: {
+  item: ActivityItem
+  runLength: number
+  onOpen: (e: React.MouseEvent<HTMLAnchorElement>) => void
+}) {
+  if (item.module === null) return <PracticeChip item={item} onOpen={onOpen} />
   const color = MODULE_COLOR[item.module] ?? 'var(--t3)'
   // 모듈 별칭 → 레지스트리 이름 → (그래도 없으면) id. 예전에는 마지막 단계가 곧바로
   // 학습자 화면에 슬러그를 뱉었다.
@@ -226,6 +278,50 @@ function ActivityChip({ item, runLength }: { item: ActivityItem; runLength: numb
         <span className="font-mono text-[10px] tabular-nums text-[var(--t2)]">
           · {item.relativeTime}
         </span>
+      </span>
+    </li>
+  )
+}
+
+/**
+ * 연습 시도 칸 — 검증된 본인 기사 연습이면 그 기사 제목과 「다시 연습」 링크(새 연습 · 지난 결과 복원 아님).
+ * 검증 못 한 시도는 「연습 기록」 일반 라벨 · 이동 없음. 정오는 기호 + 글자로(색만으로 전하지 않는다). 점수 · 능력 합산 없음.
+ */
+function PracticeChip({ item, onOpen }: { item: ActivityItem; onOpen: (e: React.MouseEvent<HTMLAnchorElement>) => void }) {
+  const result = item.isCorrect ? '✓ 맞힘' : '✗ 다시 볼 것'
+  const name = item.source === 'reading_practice' ? '읽기 연습' : '연습 기록'
+  const inner = (
+    <>
+      <span className="font-display text-[11px] font-[700] text-[var(--t1)]">{name}</span>
+      {item.source === 'reading_practice' && (
+        <span className="max-w-[16rem] truncate font-english text-[11px] text-[var(--t1)]">{item.textTitle}</span>
+      )}
+      <span className="font-display text-[11px] font-[600] text-[var(--t1)]">{result}</span>
+      <span className="font-mono text-[10px] tabular-nums text-[var(--t2)]">· {item.relativeTime}</span>
+    </>
+  )
+  if (item.source === 'reading_practice' && item.href) {
+    return (
+      <li data-source="reading_practice">
+        <Link
+          href={item.href}
+          onClick={onOpen}
+          aria-label={`${name} ${result}, ${item.relativeTime} — ${item.textTitle} · 이 기사 연습을 새로 다시 열기`}
+          className="inline-flex min-h-[44px] shrink-0 items-center gap-2 whitespace-nowrap rounded-[var(--r-full)] border border-[var(--bd)] bg-[var(--bg2)] px-3 hover:border-[var(--p)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--p)] focus-visible:ring-offset-2"
+        >
+          {inner}
+          <span className="font-display text-[11px] font-[700] text-[var(--p)]">다시 연습 →</span>
+        </Link>
+      </li>
+    )
+  }
+  return (
+    <li data-source="practice_record">
+      <span
+        aria-label={`${name} ${result}, ${item.relativeTime}`}
+        className="inline-flex h-7 shrink-0 items-center gap-2 whitespace-nowrap rounded-[var(--r-full)] border border-dashed border-[var(--bd)] bg-[var(--bg2)] px-3"
+      >
+        {inner}
       </span>
     </li>
   )

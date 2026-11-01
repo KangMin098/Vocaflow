@@ -1,0 +1,248 @@
+The CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.
+◇ injected env (0) from ..\..\.env.local // tip: ⌘ override existing { override: true }
+◇ injected env (0) from .env.local // tip: ⌘ custom filepath { path: '/custom/path/.env' }
+
+ RUN  v1.6.1 D:/workspace/vocaflow-u03/apps/web
+
+ ❯ src/components/dashboard/__tests__/recent-activity-article-practice.test.tsx  (6 tests | 5 failed) 62351ms
+   ❯ src/components/dashboard/__tests__/recent-activity-article-practice.test.tsx > RecentActivity — 읽기 연습 칸과 주인 결속 > 확인 전(checking)에는 개인 칸 · 링크 0, 같은 사람으로 확인되면 5칸 · 시도마다 따로 · 제목 링크
+     → expected +0 to be 1 // Object.is equality
+   ❯ src/components/dashboard/__tests__/recent-activity-article-practice.test.tsx > RecentActivity — 읽기 연습 칸과 주인 결속 > 같은 사람이면 클릭 · Tab+Enter 로 다시 연습이 열린다(브라우저 링크 이동 1회씩)
+     → locator.click: Timeout 30000ms exceeded.
+Call log:
+  - waiting for locator('a[href^="/practice/article/"]').first()
+
+   ❯ src/components/dashboard/__tests__/recent-activity-article-practice.test.tsx > RecentActivity — 읽기 연습 칸과 주인 결속 > 로그아웃되면 칸 · 링크를 숨기고, 붙잡아 둔 A 링크 핸들러도 이동을 막는다
+     → page.evaluate: TypeError: Cannot convert undefined or null to object
+    at Object.keys (<anonymous>)
+    at window.__keep (http://127.0.0.1:53599/:27265:22)
+    at eval (eval at evaluate (:302:30), <anonymous>:1:11)
+    at eval (eval at evaluate (:302:30), <anonymous>:1:20)
+    at eval (<anonymous>)
+    at UtilityScript.evaluate (<anonymous>:302:30)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+   ❯ src/components/dashboard/__tests__/recent-activity-article-practice.test.tsx > RecentActivity — 읽기 연습 칸과 주인 결속 > A→B 전환(늦은 A props 포함): B 화면에서 A 의 칸 · 링크 0, 붙잡힌 A 핸들러 이동 0
+     → page.evaluate: TypeError: Cannot convert undefined or null to object
+    at Object.keys (<anonymous>)
+    at window.__keep (http://127.0.0.1:53599/:27265:22)
+    at eval (eval at evaluate (:302:30), <anonymous>:1:11)
+    at eval (eval at evaluate (:302:30), <anonymous>:1:20)
+    at eval (<anonymous>)
+    at UtilityScript.evaluate (<anonymous>:302:30)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+   ❯ src/components/dashboard/__tests__/recent-activity-article-practice.test.tsx > RecentActivity — 읽기 연습 칸과 주인 결속 > 일부 실패(partial)는 기존 칸을 유지하고 「일부를 못 불러왔어요」 + 다시 시도(router.refresh)
+     → locator.textContent: Timeout 30000ms exceeded.
+Call log:
+  - waiting for getByRole('status')
+
+stderr | src/lib/learner/__tests__/recent-activity-query.test.ts > fetchRecentActivity — 기사 연습 포함 > 기존 원천 실패 정책은 그대로 — 학습 기록 실패면 failed
+[recent-activity] read failed: { message: 'x' }
+
+ ❯ src/lib/learner/__tests__/recent-activity-query.test.ts  (6 tests | 5 failed) 16ms
+   ❯ src/lib/learner/__tests__/recent-activity-query.test.ts > fetchRecentActivity — 기사 연습 포함 > 본인 필터 · 읽는 열 · 5행 상한 · 기사마다 RPC 1회 · 제목 1회(공개+저작권 · 검증된 id 만)
+     → Cannot read properties of undefined (reading 'ops')
+   ❯ src/lib/learner/__tests__/recent-activity-query.test.ts > fetchRecentActivity — 기사 연습 포함 > 시간순 상위 5 · 원천 접두로 같은 id 가 겹치지 않음 · 검증+제목만 링크 · 제목 없는 B 는 일반 칸
+     → expected undefined to be false // Object.is equality
+   ❯ src/lib/learner/__tests__/recent-activity-query.test.ts > fetchRecentActivity — 기사 연습 포함 > RPC 가 배열이 아니거나 오류 → 그 기사는 일반 칸 + partial, 다른 기록은 유지
+     → expected undefined to be true // Object.is equality
+   ❯ src/lib/learner/__tests__/recent-activity-query.test.ts > fetchRecentActivity — 기사 연습 포함 > 시도 조회 실패 → partial(기존 기록 유지 · 거짓 0 아님) / 제목 조회 실패 → partial + 링크 없음
+     → expected [ Array(3) ] to deeply equal [ false, true, [ 'lr:1', 'sc:1' ] ]
+   ❯ src/lib/learner/__tests__/recent-activity-query.test.ts > fetchRecentActivity — 기사 연습 포함 > 비로그인은 빈 상태 · 조회 없음
+     → expected { items: [], failed: false } to deeply equal { items: [], failed: false, …(2) }
+ ❯ src/lib/learner/__tests__/article-practice-activity.test.ts  (0 test)
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/lib/learner/__tests__/article-practice-activity.test.ts [ src/lib/learner/__tests__/article-practice-activity.test.ts ]
+Error: Failed to load url ../article-practice-activity (resolved id: ../article-practice-activity) in D:/workspace/vocaflow-u03/apps/web/src/lib/learner/__tests__/article-practice-activity.test.ts. Does the file exist?
+ ❯ loadAndTransform ../../node_modules/.pnpm/vite@5.4.21_@types+node@20.19.39_terser@5.51.2/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:51969:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/11]⎯
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 10 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/components/dashboard/__tests__/recent-activity-article-practice.test.tsx > RecentActivity — 읽기 연습 칸과 주인 결속 > 확인 전(checking)에는 개인 칸 · 링크 0, 같은 사람으로 확인되면 5칸 · 시도마다 따로 · 제목 링크
+AssertionError: expected +0 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ src/components/dashboard/__tests__/recent-activity-article-practice.test.tsx:131:66
+    129|   it('확인 전(checking)에는 개인 칸 · 링크 0, 같은 사람으로 확인되면 5…
+    130|     await mount(MIXED)
+    131|     expect(await page.locator('[data-auth="checking"]').count()).toBe(…
+       |                                                                  ^
+    132|     expect(await links().count()).toBe(0)
+    133|     await baseline('user-A')
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/11]⎯
+
+ FAIL  src/components/dashboard/__tests__/recent-activity-article-practice.test.tsx > RecentActivity — 읽기 연습 칸과 주인 결속 > 같은 사람이면 클릭 · Tab+Enter 로 다시 연습이 열린다(브라우저 링크 이동 1회씩)
+TimeoutError: locator.click: Timeout 30000ms exceeded.
+Call log:
+  - waiting for locator('a[href^="/practice/article/"]').first()
+
+ ❯ src/components/dashboard/__tests__/recent-activity-article-practice.test.tsx:151:27
+    149|     await baseline('user-A')
+    150|     await tick()
+    151|     await links().first().click()
+       |                           ^
+    152|     await links().nth(2).focus()
+    153|     await page.keyboard.press('Enter')
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/11]⎯
+
+ FAIL  src/components/dashboard/__tests__/recent-activity-article-practice.test.tsx > RecentActivity — 읽기 연습 칸과 주인 결속 > 로그아웃되면 칸 · 링크를 숨기고, 붙잡아 둔 A 링크 핸들러도 이동을 막는다
+Error: page.evaluate: TypeError: Cannot convert undefined or null to object
+    at Object.keys (<anonymous>)
+    at window.__keep (http://127.0.0.1:53599/:27265:22)
+    at eval (eval at evaluate (:302:30), <anonymous>:1:11)
+    at eval (eval at evaluate (:302:30), <anonymous>:1:20)
+    at eval (<anonymous>)
+    at UtilityScript.evaluate (<anonymous>:302:30)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+ ❯ window.__keep ../../../../../:27265:22
+ ❯ w src/components/dashboard/__tests__/recent-activity-article-practice.test.tsx:117:40
+
+ ❯ src/components/dashboard/__tests__/recent-activity-article-practice.test.tsx:161:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/11]⎯
+
+ FAIL  src/components/dashboard/__tests__/recent-activity-article-practice.test.tsx > RecentActivity — 읽기 연습 칸과 주인 결속 > A→B 전환(늦은 A props 포함): B 화면에서 A 의 칸 · 링크 0, 붙잡힌 A 핸들러 이동 0
+Error: page.evaluate: TypeError: Cannot convert undefined or null to object
+    at Object.keys (<anonymous>)
+    at window.__keep (http://127.0.0.1:53599/:27265:22)
+    at eval (eval at evaluate (:302:30), <anonymous>:1:11)
+    at eval (eval at evaluate (:302:30), <anonymous>:1:20)
+    at eval (<anonymous>)
+    at UtilityScript.evaluate (<anonymous>:302:30)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+ ❯ window.__keep ../../../../../:27265:22
+ ❯ w src/components/dashboard/__tests__/recent-activity-article-practice.test.tsx:117:40
+
+ ❯ src/components/dashboard/__tests__/recent-activity-article-practice.test.tsx:174:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/11]⎯
+
+ FAIL  src/components/dashboard/__tests__/recent-activity-article-practice.test.tsx > RecentActivity — 읽기 연습 칸과 주인 결속 > 일부 실패(partial)는 기존 칸을 유지하고 「일부를 못 불러왔어요」 + 다시 시도(router.refresh)
+TimeoutError: locator.textContent: Timeout 30000ms exceeded.
+Call log:
+  - waiting for getByRole('status')
+
+ ❯ src/components/dashboard/__tests__/recent-activity-article-practice.test.tsx:198:43
+    196|     await tick()
+    197|     expect(await page.locator('ul[role="list"] > li').count()).toBe(1)
+    198|     expect(await page.getByRole('status').textContent()).toContain('읽…
+       |                                           ^
+    199|     await page.getByRole('status').getByRole('button', { name: '다시 …
+    200|     expect(await w((x) => x.__refresh)).toBe(1)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/11]⎯
+
+ FAIL  src/lib/learner/__tests__/recent-activity-query.test.ts > fetchRecentActivity — 기사 연습 포함 > 본인 필터 · 읽는 열 · 5행 상한 · 기사마다 RPC 1회 · 제목 1회(공개+저작권 · 검증된 id 만)
+TypeError: Cannot read properties of undefined (reading 'ops')
+ ❯ src/lib/learner/__tests__/recent-activity-query.test.ts:80:16
+     78|     await fetchRecentActivity()
+     79|     const att = callFor('csat_item_attempts')
+     80|     expect(att.ops).toEqual([
+       |                ^
+     81|       ['select', ['id, text_id, dcp_item_id, is_correct, responded_at'…
+     82|       ['eq', ['user_id', 'user-A']],
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/11]⎯
+
+ FAIL  src/lib/learner/__tests__/recent-activity-query.test.ts > fetchRecentActivity — 기사 연습 포함 > 시간순 상위 5 · 원천 접두로 같은 id 가 겹치지 않음 · 검증+제목만 링크 · 제목 없는 B 는 일반 칸
+AssertionError: expected undefined to be false // Object.is equality
+
+- Expected: 
+false
+
++ Received: 
+undefined
+
+ ❯ src/lib/learner/__tests__/recent-activity-query.test.ts:105:23
+    103|     const r = await fetchRecentActivity()
+    104|     expect(r.failed).toBe(false)
+    105|     expect(r.partial).toBe(false)
+       |                       ^
+    106|     expect(r.viewerId).toBe('user-A')
+    107|     expect(r.items.map((i) => [i.id, i.source, i.href, i.textTitle, i.…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/11]⎯
+
+ FAIL  src/lib/learner/__tests__/recent-activity-query.test.ts > fetchRecentActivity — 기사 연습 포함 > RPC 가 배열이 아니거나 오류 → 그 기사는 일반 칸 + partial, 다른 기록은 유지
+AssertionError: expected undefined to be true // Object.is equality
+
+- Expected: 
+true
+
++ Received: 
+undefined
+
+ ❯ src/lib/learner/__tests__/recent-activity-query.test.ts:122:23
+    120|     const r = await fetchRecentActivity()
+    121|     expect(r.failed).toBe(false)
+    122|     expect(r.partial).toBe(true)
+       |                       ^
+    123|     expect(r.items.filter((i) => i.source === 'reading_practice')).toH…
+    124|     expect(r.items[0].id).toBe('lr:1')
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/11]⎯
+
+ FAIL  src/lib/learner/__tests__/recent-activity-query.test.ts > fetchRecentActivity — 기사 연습 포함 > 시도 조회 실패 → partial(기존 기록 유지 · 거짓 0 아님) / 제목 조회 실패 → partial + 링크 없음
+AssertionError: expected [ Array(3) ] to deeply equal [ false, true, [ 'lr:1', 'sc:1' ] ]
+
+- Expected
++ Received
+
+  Array [
+    false,
+-   true,
++   undefined,
+    Array [
+      "lr:1",
+      "sc:1",
+    ],
+  ]
+
+ ❯ src/lib/learner/__tests__/recent-activity-query.test.ts:131:61
+    129|     db.tables.csat_item_attempts = { data: null, error: { message: 'de…
+    130|     let r = await fetchRecentActivity()
+    131|     expect([r.failed, r.partial, r.items.map((i) => i.id)]).toEqual([f…
+       |                                                             ^
+    132|     beforeEachReset()
+    133|     db.tables.library_articles = { data: null, error: { message: 'x' }…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/11]⎯
+
+ FAIL  src/lib/learner/__tests__/recent-activity-query.test.ts > fetchRecentActivity — 기사 연습 포함 > 비로그인은 빈 상태 · 조회 없음
+AssertionError: expected { items: [], failed: false } to deeply equal { items: [], failed: false, …(2) }
+
+- Expected
++ Received
+
+  Object {
+    "failed": false,
+    "items": Array [],
+-   "partial": false,
+-   "viewerId": null,
+  }
+
+ ❯ src/lib/learner/__tests__/recent-activity-query.test.ts:149:15
+    147|     db.user = null
+    148|     const r = await fetchRecentActivity()
+    149|     expect(r).toEqual({ items: [], failed: false, partial: false, view…
+       |               ^
+    150|     expect(db.calls).toHaveLength(0)
+    151|     expect(db.rpcCalls).toHaveLength(0)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/11]⎯
+
+ Test Files  3 failed (3)
+      Tests  10 failed | 2 passed (12)
+   Start at  17:28:37
+   Duration  63.90s (transform 98ms, setup 1ms, collect 478ms, tests 62.37s, environment 0ms, prepare 395ms)
+

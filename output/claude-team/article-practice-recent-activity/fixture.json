@@ -1,0 +1,62 @@
+{
+  "failed": false,
+  "partial": false,
+  "viewerId": "user-A",
+  "items": [
+    {
+      "id": "lr:1",
+      "source": "record",
+      "module": "flashcard",
+      "href": null,
+      "textTitle": "Vocab T",
+      "score": null,
+      "isCorrect": true,
+      "relativeTime": "1분 전",
+      "createdAt": "2026-11-01T08:59:00Z"
+    },
+    {
+      "id": "pa:1",
+      "source": "reading_practice",
+      "module": null,
+      "href": "/practice/article/11111111-1111-4111-8111-111111111111",
+      "textTitle": "Lincoln at Gettysburg",
+      "score": null,
+      "isCorrect": true,
+      "relativeTime": "2분 전",
+      "createdAt": "2026-11-01T08:58:00Z"
+    },
+    {
+      "id": "pa:2",
+      "source": "reading_practice",
+      "module": null,
+      "href": "/practice/article/11111111-1111-4111-8111-111111111111",
+      "textTitle": "Lincoln at Gettysburg",
+      "score": null,
+      "isCorrect": false,
+      "relativeTime": "3분 전",
+      "createdAt": "2026-11-01T08:57:00Z"
+    },
+    {
+      "id": "pa:3",
+      "source": "reading_practice",
+      "module": null,
+      "href": "/practice/article/22222222-2222-4222-8222-222222222222",
+      "textTitle": "River Towns",
+      "score": null,
+      "isCorrect": true,
+      "relativeTime": "4분 전",
+      "createdAt": "2026-11-01T08:56:00Z"
+    },
+    {
+      "id": "pa:4",
+      "source": "practice_record",
+      "module": null,
+      "href": null,
+      "textTitle": "연습 기록",
+      "score": null,
+      "isCorrect": true,
+      "relativeTime": "5분 전",
+      "createdAt": "2026-11-01T08:55:00Z"
+    }
+  ]
+}
