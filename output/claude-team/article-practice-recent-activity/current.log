@@ -1,0 +1,28 @@
+The CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.
+◇ injected env (0) from ..\..\.env.local // tip: ⌘ custom filepath { path: '/custom/path/.env' }
+◇ injected env (0) from .env.local // tip: ◈ encrypted .env [www.dotenvx.com]
+
+ RUN  v1.6.1 D:/workspace/vocaflow-u03/apps/web
+
+ ✓ src/components/library/story/__tests__/story-render.test.tsx  (59 tests) 329ms
+ ✓ src/components/library/story/__tests__/story-reader-session.test.ts  (46 tests) 136ms
+ ✓ src/components/library/story/__tests__/story-activity-view.test.ts  (25 tests) 13ms
+ ✓ src/components/library/story/__tests__/story-view.test.ts  (22 tests) 15ms
+ ✓ src/components/dashboard/__tests__/recent-activity-article-practice.test.tsx  (6 tests) 2684ms
+ ✓ src/components/library/story/__tests__/story-return-anchor.test.tsx  (22 tests) 15ms
+ ✓ src/lib/learner/__tests__/recent-activity-query.test.ts  (6 tests) 10ms
+stderr | src/lib/learner/__tests__/recent-activity-query.test.ts > fetchRecentActivity — 기사 연습 포함 > 기존 원천 실패 정책은 그대로 — 학습 기록 실패면 failed
+[recent-activity] read failed: { message: 'x' }
+
+ ✓ src/components/dashboard/__tests__/growth-empty-states.test.tsx  (11 tests) 32ms
+ ✓ src/components/library/story/__tests__/story-vault-after.test.tsx  (7 tests) 9ms
+ ✓ src/components/library/story/__tests__/complete-control-focus.test.tsx  (4 tests) 9ms
+ ✓ src/components/library/story/__tests__/story-revisit-return.test.tsx  (3 tests) 17ms
+ ✓ src/lib/learner/__tests__/article-practice-activity.test.ts  (5 tests) 5ms
+ ✓ src/components/dashboard/__tests__/manage-report-age.test.ts  (5 tests) 5ms
+
+ Test Files  13 passed (13)
+      Tests  221 passed (221)
+   Start at  17:31:42
+   Duration  12.62s (transform 1.20s, setup 3ms, collect 4.03s, tests 3.28s, environment 3ms, prepare 2.43s)
+

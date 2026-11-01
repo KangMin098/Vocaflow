@@ -1,0 +1,100 @@
+{
+  "ok": true,
+  "external": 0,
+  "res": [
+    {
+      "url": "http://127.0.0.1:4336/?w=1280",
+      "width": 1280,
+      "checkingLinks": 0,
+      "first": "UL",
+      "focus": {
+        "tag": "A",
+        "href": "/practice/article/11111111-1111-4111-8111-111111111111",
+        "outline": "solid 2px rgba(0, 0, 0, 0)",
+        "shadow": "rgb(255, 255, 255) 0px 0px 0px 2px, rgb(15, 37, 64) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+        "w": 344.609375,
+        "h": 44
+      },
+      "focusVisible": true,
+      "nativeAfterEnter": [
+        "/practice/article/11111111-1111-4111-8111-111111111111"
+      ],
+      "counts": {
+        "lis": 5,
+        "links": [
+          {
+            "href": "/practice/article/11111111-1111-4111-8111-111111111111",
+            "h": 44
+          },
+          {
+            "href": "/practice/article/11111111-1111-4111-8111-111111111111",
+            "h": 44
+          },
+          {
+            "href": "/practice/article/22222222-2222-4222-8222-222222222222",
+            "h": 44
+          }
+        ],
+        "partial": "읽기 연습 기록 일부를 못 불러왔어요다시 시도",
+        "retryH": 44
+      },
+      "overflow": false,
+      "afterLogout": {
+        "links": 0,
+        "lis": 1,
+        "text": "계정이 바뀌어 이전 기록을 숨겼어요"
+      },
+      "screenshots": [
+        "recent-1280-focus.png",
+        "recent-1280-logout.png"
+      ]
+    },
+    {
+      "url": "http://127.0.0.1:4336/?w=1440",
+      "width": 1440,
+      "checkingLinks": 0,
+      "first": "UL",
+      "focus": {
+        "tag": "A",
+        "href": "/practice/article/11111111-1111-4111-8111-111111111111",
+        "outline": "solid 2px rgba(0, 0, 0, 0)",
+        "shadow": "rgb(255, 255, 255) 0px 0px 0px 2px, rgb(15, 37, 64) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+        "w": 344.609375,
+        "h": 44
+      },
+      "focusVisible": true,
+      "nativeAfterEnter": [
+        "/practice/article/11111111-1111-4111-8111-111111111111"
+      ],
+      "counts": {
+        "lis": 5,
+        "links": [
+          {
+            "href": "/practice/article/11111111-1111-4111-8111-111111111111",
+            "h": 44
+          },
+          {
+            "href": "/practice/article/11111111-1111-4111-8111-111111111111",
+            "h": 44
+          },
+          {
+            "href": "/practice/article/22222222-2222-4222-8222-222222222222",
+            "h": 44
+          }
+        ],
+        "partial": "읽기 연습 기록 일부를 못 불러왔어요다시 시도",
+        "retryH": 44
+      },
+      "overflow": false,
+      "afterLogout": {
+        "links": 0,
+        "lis": 1,
+        "text": "계정이 바뀌어 이전 기록을 숨겼어요"
+      },
+      "screenshots": [
+        "recent-1440-focus.png",
+        "recent-1440-logout.png"
+      ]
+    }
+  ]
+}

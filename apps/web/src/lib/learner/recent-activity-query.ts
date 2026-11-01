@@ -33,15 +33,25 @@ import type { SupabaseClient } from '@supabase/supabase-js'
 import { createClient } from '@/lib/supabase/server'
 import { formatRelativeTime } from '@/lib/utils/relative-time'
 
+import { readArticlePractice } from './article-practice-activity'
+
 import type { Enums } from '@vocaflow/types'
 
 export type ActivityModuleId = Enums<'module_id'>
 
 /** 칩 한 개분. 화면은 이 객체만 보고 그린다 — 여기 없는 값은 그리지 않는다. */
 export interface RecentActivityItem {
-  /** 출처를 접두사로 구분한다(`lr:` 학습기록 · `sc:` 점수) — 두 테이블의 id 가 겹칠 수 있다 */
+  /** 출처를 접두사로 구분한다(`lr:` 학습기록 · `sc:` 점수 · `pa:` 기사 연습 시도) — 테이블끼리 id 가 겹칠 수 있다 */
   id: string
-  module: ActivityModuleId
+  /**
+   * 화면 전용 닫힌 원천(DB module enum 아님). reading_practice = 기존 RPC 로 검증된 본인 기사 연습 ·
+   * practice_record = 검증 못 한 연습 시도(일반 라벨 · 이동 없음)
+   */
+  source: 'record' | 'score' | 'reading_practice' | 'practice_record'
+  /** 학습 기록 · 점수의 모듈. 연습 시도는 null */
+  module: ActivityModuleId | null
+  /** 검증된 기사 연습만 — 그 연습을 **새로 다시 여는** 주소(지난 결과 복원 아님). 그 밖은 null */
+  href: string | null
   textTitle: string
   /** 게임 점수. 학습 기록에는 없다(null) */
   score: number | null
@@ -57,6 +67,10 @@ export interface RecentActivityData {
   items: RecentActivityItem[]
   /** 조회 자체가 실패했는가 — "아직 없어요" 와 "못 읽었다" 를 화면이 구별해야 한다 */
   failed: boolean
+  /** 기사 연습 쪽(시도 · 검증 · 제목)만 일부 못 읽었다 — 기존 기록은 그대로 보이고 「일부를 못 불러왔어요」를 함께 보인다 */
+  partial: boolean
+  /** 이 기록의 주인(서버 auth.getUser). 화면이 브라우저 신원과 맞을 때만 개인 칸 · 링크를 그린다 */
+  viewerId: string | null
 }
 
 /** 칩으로 그리는 최대 개수. 그 위는 「전체」 링크의 몫이다. */
@@ -87,11 +101,11 @@ type ScoreRow = {
   texts: { title: string } | null
 }
 
-export const EMPTY_RECENT_ACTIVITY: RecentActivityData = { items: [], failed: false }
+export const EMPTY_RECENT_ACTIVITY: RecentActivityData = { items: [], failed: false, partial: false, viewerId: null }
 
 /** 실패 상태 — 화면이 「못 불러왔어요 + 다시 시도」를 그린다. */
-export function failedRecentActivity(): RecentActivityData {
-  return { items: [], failed: true }
+export function failedRecentActivity(viewerId: string | null = null): RecentActivityData {
+  return { items: [], failed: true, partial: false, viewerId }
 }
 
 /**
@@ -110,7 +124,7 @@ export const fetchRecentActivity = cache(async (): Promise<RecentActivityData> =
 
   const lc = client as unknown as SupabaseClient
 
-  const [records, scores] = await Promise.all([
+  const [records, scores, practice] = await Promise.all([
     lc
       .from('learning_records')
       .select('id, module, attempted_at, is_correct, vocabularies(texts(title))')
@@ -123,13 +137,15 @@ export const fetchRecentActivity = cache(async (): Promise<RecentActivityData> =
       .eq('user_id', user.id)
       .order('created_at', { ascending: false })
       .limit(SCAN_LIMIT),
+    // 본인 기사 연습 시도 5건 + 기사마다 기존 RPC 검증 1회 + 제목 1회(lib/learner/article-practice-activity.ts)
+    readArticlePractice(lc, user.id, SCAN_LIMIT).catch(() => ({ items: [], partial: true })),
   ])
 
   // 한쪽만 실패해도 실패로 본다 — 반쪽 목록을 "최근 활동" 이라 부르면 그것도 거짓이다.
   if (records.error || scores.error) {
     // eslint-disable-next-line no-console
     console.error('[recent-activity] read failed:', records.error ?? scores.error)
-    return failedRecentActivity()
+    return failedRecentActivity(user.id)
   }
 
   const merged: RecentActivityItem[] = []
@@ -138,7 +154,9 @@ export const fetchRecentActivity = cache(async (): Promise<RecentActivityData> =
     if (!r.attempted_at) continue
     merged.push({
       id: `lr:${r.id}`,
+      source: 'record',
       module: r.module,
+      href: null,
       textTitle: r.vocabularies?.texts?.title ?? '단어장',
       score: null,
       isCorrect: r.is_correct,
@@ -150,7 +168,9 @@ export const fetchRecentActivity = cache(async (): Promise<RecentActivityData> =
     if (!s.created_at) continue
     merged.push({
       id: `sc:${s.id}`,
+      source: 'score',
       module: s.module,
+      href: null,
       textTitle: s.texts?.title ?? '게임 세션',
       score: s.score,
       isCorrect: null,
@@ -159,7 +179,21 @@ export const fetchRecentActivity = cache(async (): Promise<RecentActivityData> =
     })
   }
 
+  for (const a of practice.items) {
+    merged.push({
+      id: a.id,
+      source: a.kind,
+      module: null,
+      href: a.href,
+      textTitle: a.articleTitle ?? '연습 기록',
+      score: null,
+      isCorrect: a.isCorrect,
+      relativeTime: formatRelativeTime(a.respondedAt),
+      createdAt: a.respondedAt,
+    })
+  }
+
   merged.sort((a, b) => (a.createdAt < b.createdAt ? 1 : a.createdAt > b.createdAt ? -1 : 0))
 
-  return { items: merged.slice(0, CHIP_LIMIT), failed: false }
+  return { items: merged.slice(0, CHIP_LIMIT), failed: false, partial: practice.partial, viewerId: user.id }
 })
