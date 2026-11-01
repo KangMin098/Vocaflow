@@ -29,7 +29,7 @@
 
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useId, useRef, useState } from 'react'
 
 import { ArrowRight, BookOpenText, Loader2 } from 'lucide-react'
 import Link from 'next/link'
@@ -41,6 +41,12 @@ import type { PrescriptionCandidate } from '@/lib/learner/prescription-actions'
 
 /** 고르는 자리에 5개는 많다 — 작업기억 ~4 항목(학습원칙 ⑥). */
 const SHOWN = 3
+
+/**
+ * 전송 뒤 알 수 없는 실패(네트워크 · 서버 오류) 문구. 원래 예외 내용은 보여주지 않고,
+ * 서버에서 무엇이 됐는지 모르므로 "만들어지지 않았다" 고도 말하지 않는다.
+ */
+const OPEN_FAILED = '글을 열지 못했어요. 이 글을 다시 눌러 주세요.'
 
 export function TodayReading({ candidates }: { candidates: PrescriptionCandidate[] }) {
   const shown = candidates.slice(0, SHOWN)
@@ -73,6 +79,18 @@ function ReadingRow({ candidate }: { candidate: PrescriptionCandidate }) {
   const router = useRouter()
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
+  const errorId = useId()
+  // 같은 프레임의 클릭 · Enter · Space 가 두 번 보내지 않도록 — state 는 다음 렌더에야 보인다
+  const inFlight = useRef(false)
+  // 늦게 온 결과가 이미 사라졌거나 바뀐 행을 이동시키지 않도록 지금 행의 정체를 들고 있는다
+  const identity = `${candidate.kind}:${candidate.id}`
+  const current = useRef<string | null>(identity)
+  useEffect(() => {
+    current.current = identity
+    return () => {
+      current.current = null
+    }
+  }, [identity])
 
   const meta = [
     candidate.cefrLevel,
@@ -81,7 +99,7 @@ function ReadingRow({ candidate }: { candidate: PrescriptionCandidate }) {
 
   // 행 자체의 조판 — 채워진 버튼을 쓰지 않는다(단일 CTA 규칙).
   const rowClass =
-    'group flex w-full items-baseline gap-3 rounded-[var(--r-md)] px-2 py-3 text-left no-underline motion-safe:transition-colors motion-safe:duration-[var(--dur-ios-fast)] hover:bg-[var(--bg2)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--p)] disabled:cursor-progress disabled:opacity-70'
+    'group flex min-h-[44px] w-full items-baseline gap-3 rounded-[var(--r-md)] px-2 py-3 text-left no-underline motion-safe:transition-colors motion-safe:duration-[var(--dur-ios-fast)] hover:bg-[var(--bg2)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--p)] aria-disabled:cursor-progress aria-disabled:opacity-70'
 
   const inner = (
     <>
@@ -124,26 +142,47 @@ function ReadingRow({ candidate }: { candidate: PrescriptionCandidate }) {
   }
 
   async function open() {
-    if (busy) return
+    if (inFlight.current) return
+    inFlight.current = true
+    const started = identity
     setBusy(true)
     setError(null)
-    const res = await startArticleLearning(candidate.id)
-    if (res.ok) {
-      router.push(`/text/${res.textId}?mode=read`)
-      return
+    let failure: string
+    try {
+      const res = await startArticleLearning(candidate.id)
+      if (current.current !== started) return
+      if (res.ok && typeof res.textId === 'string' && res.textId.length > 0) {
+        // 이동 중에는 잠근 채로 둔다 — 두 번째 열기를 보내지 않는다
+        router.push(`/text/${res.textId}?mode=read`)
+        return
+      }
+      failure = res.ok ? OPEN_FAILED : res.error
+    } catch {
+      if (current.current !== started) return
+      failure = OPEN_FAILED
     }
     // 실패를 삼키지 않는다 — 조용히 아무 일도 안 일어나면 "눌리지 않는 행" 이 된다.
-    setError(res.error)
+    // 자동으로 다시 보내지 않는다: 같은 행을 학습자가 다시 누를 때만.
+    inFlight.current = false
+    setError(failure)
     setBusy(false)
   }
 
   return (
     <>
-      <button type="button" onClick={open} disabled={busy} className={rowClass}>
+      <button
+        type="button"
+        onClick={open}
+        // disabled 가 아니라 aria-disabled — 끄면 키보드 초점이 body 로 떨어져 실패 뒤 그 자리에서 다시 누를 수 없다.
+        // 중복 전송은 inFlight 가 막는다.
+        aria-disabled={busy || undefined}
+        aria-describedby={error ? errorId : undefined}
+        className={rowClass}
+      >
         {inner}
       </button>
       {error && (
-        <p role="alert" className="px-2 pb-2 font-body text-[12px] text-[var(--t2)]">
+        <p id={errorId} role="alert" className="break-keep px-2 pb-2 font-body text-[12px] text-[var(--t2)]">
           {error}
         </p>
       )}
