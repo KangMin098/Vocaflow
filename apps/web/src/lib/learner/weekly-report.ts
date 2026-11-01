@@ -95,19 +95,34 @@ export async function generateWeeklyReport(
   return { ok: true }
 }
 
-/** 최근 주간 리포트 N개 (최신순). */
-export async function fetchRecentReports(limit = 8): Promise<WeeklyReport[]> {
-  const client = await createClient()
-  const {
-    data: { user },
-  } = await client.auth.getUser()
-  if (!user) return []
+/**
+ * 최근 주간 리포트 읽기 결과. 읽지 못한 것(로그인 확인 불가 · 조회 실패)을 「리포트 없음」과 섞지 않는다 —
+ * 빈 목록은 `ok` 에서만 나온다.
+ */
+export type RecentReportsRead =
+  | { status: 'ok'; reports: WeeklyReport[] }
+  | { status: 'unauthenticated' }
+  | { status: 'error' }
 
-  const { data } = await loose(client)
-    .from('weekly_reports')
-    .select('week_start, total_minutes, total_words, total_reviews, by_module, empathetic_note, generated_at')
-    .eq('user_id', user.id)
-    .order('week_start', { ascending: false })
-    .limit(limit)
-  return (data ?? []) as WeeklyReport[]
+/** 최근 주간 리포트 N개 (최신순). 읽기만 한다 — 생성 · upsert 는 generateWeeklyReport 뿐. */
+export async function fetchRecentReports(limit = 8): Promise<RecentReportsRead> {
+  try {
+    const client = await createClient()
+    const {
+      data: { user },
+      error: authError,
+    } = await client.auth.getUser()
+    if (authError || !user) return { status: 'unauthenticated' }
+
+    const { data, error } = await loose(client)
+      .from('weekly_reports')
+      .select('week_start, total_minutes, total_words, total_reviews, by_module, empathetic_note, generated_at')
+      .eq('user_id', user.id)
+      .order('week_start', { ascending: false })
+      .limit(limit)
+    if (error) return { status: 'error' }
+    return { status: 'ok', reports: (data ?? []) as WeeklyReport[] }
+  } catch {
+    return { status: 'error' }
+  }
 }

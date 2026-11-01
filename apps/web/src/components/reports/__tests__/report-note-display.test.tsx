@@ -20,7 +20,7 @@ const OLD = {
 
 describe('주간 리포트 코멘트 표시', () => {
   it('저장된 옛 과장 문구 대신 저장 합계로 활동만 말한다(DB 무변경)', () => {
-    const html = renderToString(<ReportsClient reports={[OLD as never]} />)
+    const html = renderToString(<ReportsClient read={{ status: 'ok', reports: [OLD as never] }} />)
     expect(html).not.toContain('기억을 단단하게')
     expect(html).toContain('활동을 센 기록이라 기억·실력이 달라졌는지는 알 수 없어요')
     expect(html).toContain('120분')
