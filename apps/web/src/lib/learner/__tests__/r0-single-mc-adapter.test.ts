@@ -12,9 +12,9 @@ import { responseOf, type AttemptWrite } from '@/lib/knowledge/practice-writer'
 
 import { createR0McAdapter, mapServerReply, toUiDisplayItem, uiToRevisions, type R0Transport, type R0UiBinding } from '../r0-single-mc-adapter'
 import * as contract from '../r0-single-mc-contract'
-import { captureOwnRows, lookupR0McManifest, r0McPublicDescriptor, toR0McEnvelope, type R0McManifestEntryShape } from '../r0-single-mc-material'
+import { lookupR0McManifest, ownRowCapture, r0McPublicDescriptor, toR0McEnvelope, type R0McManifestEntryShape } from '../r0-single-mc-material'
 import * as server from '../r0-single-mc-server'
-import type { StoredAttemptRow } from '../r0-single-mc-store'
+import type { R0McStore, StoredAttemptRow } from '../r0-single-mc-store'
 
 const USER = '11111111-1111-4111-8111-111111111111'
 const S1 = 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa'
@@ -59,32 +59,38 @@ const qualifiedFixture = async (id: string) => {
   return e ? { ...e, qualification: { ...e.qualification, status: 'qualified' as const } } : null
 }
 
-function deps(over: Partial<Record<string, unknown>> = {}) {
+function deps(over: Partial<Record<string, unknown>> = {}, s: R0McStore = store) {
   let t = 0
   return {
     verifiedUserId: async () => USER,
     lookupManifest: (id: string) => manifestFixture(id),
     currentEligibility: async () => 'eligible' as const, // FIXTURE_ONLY
     isSyntheticUser: async () => true,
-    loadStore: () => captured.store,
+    loadStore: () => s,
     now: () => new Date(Date.UTC(2026, 10, 1, 12, 0, t++)).toISOString(),
     ...over,
   }
 }
-let captured: ReturnType<typeof captureOwnRows<MemStore>>
+/** 서버 쪽 한 요청 — 요청마다 새 캡처(공유 「마지막 행」 없음) + 실제 0367 함수 + 최소 봉투 */
+async function submitEnvelope(req: unknown, over: Partial<Record<string, unknown>> = {}) {
+  const cap = ownRowCapture(store)
+  return toR0McEnvelope(await server.submitR0SingleMc(req, deps(over, cap.store) as never), cap.rows())
+}
+async function statusEnvelope(req: unknown, over: Partial<Record<string, unknown>> = {}) {
+  const cap = ownRowCapture(store)
+  return toR0McEnvelope(await server.readR0SingleMcStatus(req, deps(over, cap.store) as never), cap.rows())
+}
 
-/** 서버 쪽 전송 — 실제 0367 함수 + 저장 행 contentHash 봉투. 보낸 본문을 기록한다 */
+/** 서버 쪽 전송 — 보낸 본문을 기록한다 */
 function serverTransport(over: Partial<Record<string, unknown>> = {}): R0Transport {
   return {
     submit: async (req) => {
       sent.push({ kind: 'submit', req })
-      const r = await server.submitR0SingleMc(req, deps(over) as never)
-      return toR0McEnvelope(r, captured.lastRow())
+      return submitEnvelope(req, over)
     },
     readStatus: async (req) => {
       sent.push({ kind: 'status', req })
-      const r = await server.readR0SingleMcStatus(req, deps(over) as never)
-      return toR0McEnvelope(r, captured.lastRow())
+      return statusEnvelope(req, over)
     },
   }
 }
@@ -97,7 +103,6 @@ function uiBinding(id: string, viewerContext = 'viewer-epoch-1', attemptId = S1)
 
 beforeEach(() => {
   store = new MemStore()
-  captured = captureOwnRows(store)
   manifestFixture = qualifiedFixture
   sent = []
 })
@@ -202,7 +207,7 @@ describe('T-0366 ↔ T-0367 합성(병합된 실제 seam)', () => {
     const d = desc(GRASS)
     const b = uiBinding(GRASS)
     await createR0McAdapter(d, serverTransport()).submit({ binding: b, chosen: 2 })
-    const good = toR0McEnvelope(await server.readR0SingleMcStatus({ attemptSessionId: S1 }, deps() as never), captured.lastRow()) as Record<string, unknown>
+    const good = (await statusEnvelope({ attemptSessionId: S1 })) as Record<string, unknown>
     expect(contract.checkReceipt(mapServerReply(good, d, b, 2), b, 2)).toEqual({ kind: 'result', result: 'met' })
     const rc = good.receipt as Record<string, unknown>
     const rev = rc.revisions as Record<string, unknown>
@@ -265,36 +270,75 @@ describe('클라이언트 안전', () => {
   })
 })
 
-describe('최소 봉투 — contentHash 는 자기 행(parseStoredRow)에서만', () => {
+describe('최소 봉투 — contentHash 는 이 요청이 읽은 자기 행(parseStoredRow)에서만', () => {
   it('stored 봉투는 정확히 status · receipt · contentHash, 그 밖은 status 하나', async () => {
     const b = uiBinding(GRASS)
     await createR0McAdapter(desc(GRASS), serverTransport()).submit({ binding: b, chosen: 2 })
-    const res = await server.readR0SingleMcStatus({ attemptSessionId: S1 }, deps() as never)
-    const env = toR0McEnvelope(res, captured.lastRow())
+    const env = await statusEnvelope({ attemptSessionId: S1 })
     expect(Object.keys(env).sort()).toEqual(['contentHash', 'receipt', 'status'])
-    expect((env as { contentHash: string }).contentHash).toBe(server.parseStoredRow(store.rows[0] as unknown as StoredAttemptRow)!.contentHash)
+    expect((env as { contentHash: string }).contentHash).toBe(server.parseStoredRow(store.rows[0])!.contentHash)
     expect(JSON.stringify(env)).not.toMatch(/"key"|user_id|client_mutation_id|11111111-1111/)
-    expect(toR0McEnvelope({ status: 'blocked', reason: 'not_qualified' }, null)).toEqual({ status: 'blocked' })
-    expect(toR0McEnvelope({ status: 'empty' }, null)).toEqual({ status: 'empty' })
+    expect(toR0McEnvelope({ status: 'blocked', reason: 'not_qualified' }, [])).toEqual({ status: 'blocked' })
+    expect(toR0McEnvelope({ status: 'empty' }, [])).toEqual({ status: 'empty' })
   })
 
-  it('자기 행이 없거나 · 해시 형식이 깨졌거나 · 행 영수증이 결과와 다르면 unconfirmed(→ 화면 unknown)', async () => {
+  it('자기 행이 없거나 · 해시 형식이 깨졌거나 · 행 영수증이 결과와 다르면 해시 없이 보류(mismatched → 화면 hold)', async () => {
     const b = uiBinding(GRASS)
     await createR0McAdapter(desc(GRASS), serverTransport()).submit({ binding: b, chosen: 2 })
     const res = await server.readR0SingleMcStatus({ attemptSessionId: S1 }, deps() as never)
-    const row = captured.lastRow()!
-    expect(toR0McEnvelope(res, null)).toEqual({ status: 'unconfirmed' })
-    expect(toR0McEnvelope(res, { ...row, content_hash: 'bad hash!' })).toEqual({ status: 'unconfirmed' })
-    expect(toR0McEnvelope(res, { ...row, is_correct: !row.is_correct })).toEqual({ status: 'unconfirmed' })
-    expect(mapServerReply(toR0McEnvelope(res, null), desc(GRASS), b, 2)).toEqual({ status: 'unknown' })
+    const row = store.rows[0]
+    const variants: StoredAttemptRow[][] = [
+      [],
+      [{ ...row, content_hash: 'bad hash!' }],
+      [{ ...row, is_correct: !row.is_correct }],
+      [{ ...row, response: { ...(row.response as object), choice: 3 } }],
+      [{ ...row, response: { ...(row.response as object), client_session_id: S2 } }],
+    ]
+    for (const rows of variants) {
+      const env = toR0McEnvelope(res, rows)
+      expect(env).toEqual({ status: 'mismatched' })
+      expect(mapServerReply(env, desc(GRASS), b, 2)).toEqual({ status: 'hold', reason: 'server_hold' })
+    }
+  })
+
+  it('반례: 옛 행(A, 이전 자료 해시)과 현재 행(B)을 동시에 읽어도 A 영수증에는 A 행 해시만 붙는다', async () => {
+    // A — 이전 자료 내용으로 저장된 옛 시도(저장 당시 해시 OLD), B — 현재 자료로 저장된 시도
+    await submitEnvelope({ attemptSessionId: S1, materialId: GRASS, revisions: uiToRevisions(desc(GRASS)), choice: 2 })
+    await submitEnvelope({ attemptSessionId: S2, materialId: GRASS, revisions: uiToRevisions(desc(GRASS)), choice: 5 })
+    const OLD = 'o'.repeat(64)
+    store.rows[0].content_hash = OLD
+    // 끼어들기: A 의 읽기를 붙잡아 두고 B 의 읽기 · 봉투를 먼저 끝낸 뒤 A 를 놓아준다
+    const orig = store.readOwn.bind(store)
+    let releaseA!: () => void
+    const gateA = new Promise<void>((r) => { releaseA = r })
+    const aMutation = server.r0McMutationId(USER, S1)
+    store.readOwn = async (a) => {
+      const row = await orig(a)
+      if (a.clientMutationId === aMutation) await gateA
+      return row
+    }
+    const pA = statusEnvelope({ attemptSessionId: S1 })
+    const envB = await statusEnvelope({ attemptSessionId: S2 })
+    releaseA()
+    const envA = await pA
+    expect((envA as { contentHash: string }).contentHash).toBe(OLD)
+    expect((envB as { contentHash: string }).contentHash).toBe(desc(GRASS).contentHash)
+    // 같은 캡처에 두 행이 다 들어와도(공유 상태 흉내) 영수증과 같은 행의 해시만 고른다 · 다른 행만 있으면 보류
+    const resA = await server.readR0SingleMcStatus({ attemptSessionId: S1 }, deps() as never)
+    expect((toR0McEnvelope(resA, [store.rows[1], store.rows[0]]) as { contentHash: string }).contentHash).toBe(OLD)
+    expect(toR0McEnvelope(resA, [store.rows[1]])).toEqual({ status: 'mismatched' })
+    // 클라이언트: 옛 A 영수증은 현재 서술 해시와 달라 결과가 아니다
+    const b = uiBinding(GRASS, 'viewer-epoch-1', S1)
+    expect(mapServerReply(envA, desc(GRASS), b, 2)).toEqual({ status: 'hold', reason: 'receipt_mismatch' })
   })
 
   it('캡처한 행은 사본 — 저장소 행이 나중에 바뀌어도 이미 읽은 해시는 그대로', async () => {
     const b = uiBinding(GRASS)
     await createR0McAdapter(desc(GRASS), serverTransport()).submit({ binding: b, chosen: 2 })
-    await server.readR0SingleMcStatus({ attemptSessionId: S1 }, deps() as never)
-    const before = captured.lastRow()!.content_hash
+    const cap = ownRowCapture(store)
+    await server.readR0SingleMcStatus({ attemptSessionId: S1 }, deps({}, cap.store) as never)
+    const before = cap.rows()[0].content_hash
     store.rows[0].content_hash = 'e'.repeat(64)
-    expect(captured.lastRow()!.content_hash).toBe(before)
+    expect(cap.rows()[0].content_hash).toBe(before)
   })
 })

@@ -15,7 +15,7 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 
 import { responseOf, type AttemptWrite } from '@/lib/knowledge/practice-writer'
 
-import { captureOwnRows, lookupR0McManifest, r0McPublicDescriptor, toR0McEnvelope } from '../r0-single-mc-material'
+import { lookupR0McManifest, ownRowCapture, r0McPublicDescriptor, toR0McEnvelope } from '../r0-single-mc-material'
 import { submitR0SingleMc } from '../r0-single-mc-server'
 import type { StoredAttemptRow } from '../r0-single-mc-store'
 
@@ -98,7 +98,7 @@ async function realStoredReply(materialId: string, choice: number): Promise<unkn
     readOwn: async (a: { userId: string; clientMutationId: string }) => rows.find((r) => r.user_id === a.userId && r.client_mutation_id === a.clientMutationId) ?? null,
     listOwn: async () => rows,
   }
-  const cap = captureOwnRows(mem)
+  const cap = ownRowCapture(mem)
   const d = r0McPublicDescriptor(materialId)!
   const r = await submitR0SingleMc(
     { attemptSessionId: S1, materialId, revisions: { draft: d.draftId, source: d.sourceId, excerpt: d.excerptId, prompt: d.promptVersion, rubric: d.rubricRevision }, choice },
@@ -111,7 +111,7 @@ async function realStoredReply(materialId: string, choice: number): Promise<unkn
       now: () => '2026-11-01T12:00:00.000Z',
     },
   )
-  return toR0McEnvelope(r, cap.lastRow())
+  return toR0McEnvelope(r, cap.rows())
 }
 
 beforeAll(async () => {

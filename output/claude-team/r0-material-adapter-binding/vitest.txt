@@ -1,19 +1,19 @@
 The CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.
-◇ injected env (0) from ..\..\.env.local // tip: ◈ encrypted .env [www.dotenvx.com]
-◇ injected env (0) from .env.local // tip: ⌘ override existing { override: true }
+◇ injected env (0) from ..\..\.env.local // tip: ⌘ custom filepath { path: '/custom/path/.env' }
+◇ injected env (0) from .env.local // tip: ◈ secrets for agents [www.dotenvx.com]
 
  RUN  v1.6.1 D:/workspace/vocaflow-reader-keyboard-wordpicker/apps/web
 
- ✓ src/lib/learner/__tests__/r0-single-mc-server.test.ts  (47 tests) 53ms
- ✓ src/components/practice/__tests__/R0SingleMcTask.test.tsx  (42 tests) 10888ms
- ✓ src/lib/learner/__tests__/r0-single-mc-adapter.test.ts  (16 tests) 18ms
- ✓ src/lib/learner/__tests__/r0-single-mc-pc.test.ts  (7 tests) 2637ms
- ✓ src/lib/learner/__tests__/r0-single-mc-material.test.ts  (11 tests) 12ms
- ✓ src/lib/learner/__tests__/r0-single-mc-contract.test.ts  (13 tests) 5ms
+ ✓ src/lib/learner/__tests__/r0-single-mc-server.test.ts  (47 tests) 58ms
+ ✓ src/components/practice/__tests__/R0SingleMcTask.test.tsx  (42 tests) 10334ms
+ ✓ src/lib/learner/__tests__/r0-single-mc-adapter.test.ts  (17 tests) 18ms
+ ✓ src/lib/learner/__tests__/r0-single-mc-pc.test.ts  (7 tests) 2854ms
+ ✓ src/lib/learner/__tests__/r0-single-mc-material.test.ts  (11 tests) 15ms
+ ✓ src/lib/learner/__tests__/r0-single-mc-contract.test.ts  (13 tests) 6ms
 
  Test Files  6 passed (6)
-      Tests  136 passed (136)
-   Start at  21:52:32
-   Duration  18.14s (transform 226ms, setup 0ms, collect 1.95s, tests 13.61s, environment 1ms, prepare 920ms)
+      Tests  137 passed (137)
+   Start at  21:57:57
+   Duration  16.71s (transform 186ms, setup 1ms, collect 1.02s, tests 13.29s, environment 1ms, prepare 993ms)
 
 EXIT=0

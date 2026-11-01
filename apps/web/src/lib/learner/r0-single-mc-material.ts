@@ -224,44 +224,53 @@ export function r0McPublicDescriptor(materialId: string): R0McPublicDescriptor |
 // ── 전송 봉투(서버 쪽) ───────────────────────────────────────────
 // T-0367 은 저장 당시 content_hash 를 안에서 검증하지만 공개 영수증(R0McReceipt)에는 싣지 않는다.
 // 그래서 서버 쪽에서만 **최소 봉투**를 만든다: stored 일 때 { status, receipt, contentHash } — contentHash 는
-// 이 요청 주체의 자기 행(user_id + mutation id 로 거른 readOwn 결과)을 parseStoredRow 로 검증해 얻은 값이다.
+// 이 요청이 읽은 자기 행(user_id + mutation id 로 거른 readOwn 결과)을 parseStoredRow 로 검증한 값이다.
 // 클라이언트 입력 · 현재 목록 값 · 추정으로 채우지 않는다. 그 밖의 상태는 { status } 만 싣는다(사유 · 키 없음).
+//
+// 캡처는 **요청마다 새로** 만든다 — 요청끼리 공유하는 「마지막 행」이 있으면 동시에 도는 다른 시도의 행 해시가
+// 이 영수증에 붙을 수 있다. 붙이기 전에 행 영수증이 돌려줄 영수증과 정확히 같은지 확인하고, 없거나 다르면 보류한다.
 
-/** 저장소의 readOwn 을 감싸 마지막으로 읽은 자기 행의 **사본**을 기억한다(쓰기 · 다른 메서드는 원래 객체 그대로) */
-export function captureOwnRows<S extends R0McStore>(store: S): { store: S; lastRow: () => StoredAttemptRow | null } {
-  let last: StoredAttemptRow | null = null
+/** 요청 하나 전용 — 이 요청 안에서 readOwn 이 돌려준 자기 행의 **사본**만 모은다(쓰기 · 다른 메서드는 원래 객체 그대로) */
+export function ownRowCapture<S extends R0McStore>(store: S): { store: S; rows: () => readonly StoredAttemptRow[] } {
+  const seen: StoredAttemptRow[] = []
   const wrapped = Object.create(store) as S
   wrapped.readOwn = async (a) => {
-    last = null
     const row = await store.readOwn(a)
-    last = row ? structuredClone(row) : null
+    if (row) seen.push(structuredClone(row))
     return row
   }
-  return { store: wrapped, lastRow: () => last }
+  return { store: wrapped, rows: () => [...seen] }
 }
 
 export type R0McEnvelope =
   | { status: 'stored'; receipt: R0McReceipt; contentHash: string }
   | { status: Exclude<R0McSubmitResult['status'] | R0McStatusResult['status'], 'stored'> }
 
-/**
- * 서버 결과 + 자기 행 → 최소 봉투. stored 인데 자기 행이 없거나 parseStoredRow 를 통과하지 못하거나
- * 행의 영수증이 결과 영수증과 다르면 저장됐다고 말하지 않는다(unconfirmed — 클라이언트는 unknown).
- */
-export function toR0McEnvelope(result: R0McSubmitResult | R0McStatusResult, ownRow: StoredAttemptRow | null): R0McEnvelope {
-  if (result.status !== 'stored') return { status: result.status }
-  const parsed = parseStoredRow(ownRow)
-  if (!parsed) return { status: 'unconfirmed' }
-  const a = parsed.receipt
-  const b = result.receipt
-  const same =
+const REV_KEYS = ['draft', 'source', 'excerpt', 'prompt', 'rubric'] as const
+
+function sameReceipt(a: R0McReceipt, b: R0McReceipt): boolean {
+  return (
     a.attemptSessionId === b.attemptSessionId &&
     a.materialId === b.materialId &&
-    a.qualificationRevision === b.qualificationRevision &&
+    REV_KEYS.every((k) => a.revisions[k] === b.revisions[k]) &&
     a.choice === b.choice &&
+    a.qualificationRevision === b.qualificationRevision &&
     a.correct === b.correct &&
-    a.answeredAt === b.answeredAt &&
-    (['draft', 'source', 'excerpt', 'prompt', 'rubric'] as const).every((k) => a.revisions[k] === b.revisions[k])
-  if (!same) return { status: 'unconfirmed' }
-  return { status: 'stored', receipt: b, contentHash: parsed.contentHash }
+    a.answeredAt === b.answeredAt
+  )
+}
+
+/**
+ * 서버 결과 + 이 요청이 읽은 자기 행들 → 최소 봉투. stored 인데 돌려줄 영수증과 정확히 같은 행
+ * (시도 · 자료 · 개정 다섯 · 선택 · 자격 개정 · 정오 · 시각)이 없으면 해시를 붙이지 않고 보류(mismatched)한다.
+ */
+export function toR0McEnvelope(result: R0McSubmitResult | R0McStatusResult, ownRows: readonly StoredAttemptRow[]): R0McEnvelope {
+  if (result.status !== 'stored') return { status: result.status }
+  for (const row of ownRows) {
+    const parsed = parseStoredRow(row)
+    if (parsed && sameReceipt(parsed.receipt, result.receipt)) {
+      return { status: 'stored', receipt: result.receipt, contentHash: parsed.contentHash }
+    }
+  }
+  return { status: 'mismatched' }
 }
