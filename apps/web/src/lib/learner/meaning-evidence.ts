@@ -36,9 +36,35 @@ function protectAbbreviations(text: string): string {
 
 /** 짚을 후보 문장 — 지문을 문장으로 나눈 것. 두 문장이 안 되면 짚을 것이 없어 null(화면이 그리지 않는다). */
 export function meaningEvidenceSentences(type: unknown, passage: string | null | undefined): string[] | null {
-  if (!isMeaningEvidenceType(type) || typeof passage !== 'string') return null
+  return isMeaningEvidenceType(type) ? passageEvidenceSentences(passage) : null
+}
+
+/** 유형을 보지 않는 순수 문장 나누기(약어 보호 포함) — 두 문장이 안 되면 null. 근거 짚기 후보는 모두 이 함수 하나로 나눈다. */
+export function passageEvidenceSentences(passage: string | null | undefined): string[] | null {
+  if (typeof passage !== 'string') return null
   const sentences = splitSentences(protectAbbreviations(passage)).map((s) => s.split(DOT).join('.'))
   return sentences.length >= 2 ? sentences : null
+}
+
+/**
+ * 채점 뒤 검토된 예시가 있는 선택지 유형(T-0327) — 빈칸 · 내용 일치는 중심 의미 유형이 아니라 근거 짚기를 열지 않았다.
+ * 이 두 유형은 **검증된 현재 채점 영수증의 예시 두 곳**(reviewedEvidenceQuotes 결과)이 있을 때만 후보 문장을 연다.
+ * 전역 허용 · 유형 바꿔치기 · snippet/해설 추론 없음. 제출 전 짚기(preEvidenceSentences)는 그대로 제목 · 주제만.
+ */
+export const REVIEWED_CHOICE_EVIDENCE_TYPES = ['blank', 'content_match'] as const
+
+export function isReviewedChoiceEvidenceType(type: unknown): boolean {
+  return typeof type === 'string' && (REVIEWED_CHOICE_EVIDENCE_TYPES as readonly string[]).includes(type)
+}
+
+/** 빈칸 · 내용 일치의 채점 뒤 후보 — 검증된 예시 두 곳(quotes)이 없거나 지문이 두 문장이 안 되면 null(화면이 생략) */
+export function reviewedChoiceEvidenceSentences(
+  type: unknown,
+  passage: string | null | undefined,
+  quotes: readonly [string, string] | null | undefined,
+): string[] | null {
+  if (!isReviewedChoiceEvidenceType(type) || !Array.isArray(quotes) || quotes.length !== 2) return null
+  return passageEvidenceSentences(passage)
 }
 
 /** 제출 전 선택적 짚기를 붙이는 유형 — 기사 연습의 제목 · 주제만(R0-PRE-EVIDENCE-01). 다른 유형 · 호출자는 그대로 */

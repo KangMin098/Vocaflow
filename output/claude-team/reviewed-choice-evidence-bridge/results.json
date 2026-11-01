@@ -1,0 +1,1193 @@
+{
+  "observed_at": "2026-11-01T07:21:38.203Z",
+  "origin": "http://127.0.0.1:60395",
+  "base_commit": "ce4be316eef21bb2e22b35b76c0326306c9e0c2e",
+  "inputs": {
+    "helper": "a7102040437ed6323dd628d1955f3a81c11f449dbf67d84363f32c6e4fafc0bc",
+    "publicInput": "05541f45d9c7f886838b131f0bf036268a7e3d44887018414cc8221de1cc15da",
+    "frozenReceipts": "54b4dbe60adb9e0c49210ca6f8f6e21fd27bc4b09690485296ac183dbb1b686d"
+  },
+  "scope": "isolated component harness on real 127.0.0.1 HTTP; app globals.css compiled; grade/cause doubled; NOT real Auth/ENTRY/GRADE/DB/usability",
+  "total": 115,
+  "failed": 0,
+  "results": [
+    {
+      "width": 0,
+      "variant": "-",
+      "item": "-",
+      "name": "실제 helper 영수증 = 동결 receipts.f0140600b.json",
+      "pass": true
+    },
+    {
+      "width": 0,
+      "variant": "-",
+      "item": "-",
+      "name": "입력 해시(helper a7102040… · 공개 입력 05541f45… · 동결 54b4dbe6…)",
+      "pass": true,
+      "detail": {
+        "helper": "a7102040437ed6323dd628d1955f3a81c11f449dbf67d84363f32c6e4fafc0bc",
+        "publicInput": "05541f45d9c7f886838b131f0bf036268a7e3d44887018414cc8221de1cc15da",
+        "frozenReceipts": "54b4dbe60adb9e0c49210ca6f8f6e21fd27bc4b09690485296ac183dbb1b686d"
+      }
+    },
+    {
+      "width": 0,
+      "variant": "-",
+      "item": "-",
+      "name": "두 문항 모두 영수증(예시 두 곳)",
+      "pass": true,
+      "detail": [
+        "blank",
+        "content_match"
+      ]
+    },
+    {
+      "width": 1280,
+      "variant": "base",
+      "item": "blank",
+      "name": "제출 전: 근거 짚기 없음",
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "variant": "base",
+      "item": "blank",
+      "name": "Tab 으로 2번 선택지",
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "variant": "base",
+      "item": "blank",
+      "name": "Tab 으로 제출",
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "variant": "base",
+      "item": "blank",
+      "name": "채점 대역 정확히 1회 · {choice:2}",
+      "pass": true,
+      "detail": {
+        "grade": [
+          {
+            "id": "6c9cc335-bbdc-4bd4-b1d4-465ce41ae6b7",
+            "answer": {
+              "choice": 2
+            }
+          }
+        ],
+        "cause": 0
+      }
+    },
+    {
+      "width": 1280,
+      "variant": "base",
+      "item": "blank",
+      "name": "기준선: 유효 영수증이 있어도 근거 짚기 0 (숨은 비교 재현)",
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "variant": "base",
+      "item": "blank",
+      "name": "추가 채점 0 · 원인 기록 0 · 저장소 변화 0",
+      "pass": true,
+      "detail": {
+        "calls": {
+          "grade": [
+            {
+              "id": "6c9cc335-bbdc-4bd4-b1d4-465ce41ae6b7",
+              "answer": {
+                "choice": 2
+              }
+            }
+          ],
+          "cause": 0
+        },
+        "store": [
+          0,
+          0,
+          ""
+        ]
+      }
+    },
+    {
+      "width": 1280,
+      "variant": "base",
+      "item": "blank",
+      "name": "외부 요청 0",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "width": 1280,
+      "variant": "base",
+      "item": "blank",
+      "name": "페이지 오류 없음",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "width": 1280,
+      "variant": "base",
+      "item": "content_match",
+      "name": "제출 전: 근거 짚기 없음",
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "variant": "base",
+      "item": "content_match",
+      "name": "Tab 으로 2번 선택지",
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "variant": "base",
+      "item": "content_match",
+      "name": "Tab 으로 제출",
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "variant": "base",
+      "item": "content_match",
+      "name": "채점 대역 정확히 1회 · {choice:2}",
+      "pass": true,
+      "detail": {
+        "grade": [
+          {
+            "id": "f48c06f0-fa00-4a1c-bd95-256836c0f2d7",
+            "answer": {
+              "choice": 2
+            }
+          }
+        ],
+        "cause": 0
+      }
+    },
+    {
+      "width": 1280,
+      "variant": "base",
+      "item": "content_match",
+      "name": "기준선: 유효 영수증이 있어도 근거 짚기 0 (숨은 비교 재현)",
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "variant": "base",
+      "item": "content_match",
+      "name": "추가 채점 0 · 원인 기록 0 · 저장소 변화 0",
+      "pass": true,
+      "detail": {
+        "calls": {
+          "grade": [
+            {
+              "id": "f48c06f0-fa00-4a1c-bd95-256836c0f2d7",
+              "answer": {
+                "choice": 2
+              }
+            }
+          ],
+          "cause": 0
+        },
+        "store": [
+          0,
+          0,
+          ""
+        ]
+      }
+    },
+    {
+      "width": 1280,
+      "variant": "base",
+      "item": "content_match",
+      "name": "외부 요청 0",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "width": 1280,
+      "variant": "base",
+      "item": "content_match",
+      "name": "페이지 오류 없음",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "width": 1280,
+      "variant": "final",
+      "item": "blank",
+      "name": "제출 전: 근거 짚기 없음",
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "variant": "final",
+      "item": "blank",
+      "name": "Tab 으로 2번 선택지",
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "variant": "final",
+      "item": "blank",
+      "name": "Tab 으로 제출",
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "variant": "final",
+      "item": "blank",
+      "name": "채점 대역 정확히 1회 · {choice:2}",
+      "pass": true,
+      "detail": {
+        "grade": [
+          {
+            "id": "6c9cc335-bbdc-4bd4-b1d4-465ce41ae6b7",
+            "answer": {
+              "choice": 2
+            }
+          }
+        ],
+        "cause": 0
+      }
+    },
+    {
+      "width": 1280,
+      "variant": "final",
+      "item": "blank",
+      "name": "최종: 채점 뒤 근거 짚기 표시",
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "variant": "final",
+      "item": "blank",
+      "name": "후보 문장 2개 이상",
+      "pass": true,
+      "detail": 13
+    },
+    {
+      "width": 1280,
+      "variant": "final",
+      "item": "blank",
+      "name": "Tab 으로 첫 후보 문장",
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "variant": "final",
+      "item": "blank",
+      "name": "후보 초점: :focus-visible + 보이는 표시(불투명 outline>0 또는 불투명 blur/spread>0 그림자)",
+      "pass": true,
+      "detail": {
+        "text": "And now, Words and Their Stories, from VOA Learning English.",
+        "focusVisible": true,
+        "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 0px, rgb(15, 37, 64) 0px 0px 0px 2px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+        "outline": "solid 2px rgba(0, 0, 0, 0)",
+        "visibleShadow": true,
+        "visibleOutline": false
+      }
+    },
+    {
+      "width": 1280,
+      "variant": "final",
+      "item": "blank",
+      "name": "Tab 으로 검토 예시 토글",
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "variant": "final",
+      "item": "blank",
+      "name": "토글 초점 보이는 표시",
+      "pass": true,
+      "detail": {
+        "text": "검토된 근거 예시와 견주기 (선택)",
+        "focusVisible": true,
+        "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 0px, rgb(15, 37, 64) 0px 0px 0px 2px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+        "outline": "solid 2px rgba(0, 0, 0, 0)",
+        "visibleShadow": true,
+        "visibleOutline": false
+      }
+    },
+    {
+      "width": 1280,
+      "variant": "final",
+      "item": "blank",
+      "name": "내가 짚은 문장 = 고른 후보",
+      "pass": true,
+      "detail": {
+        "own": "It is fun to talk about our favorite dishes.",
+        "learnerQ": "It is fun to talk about our favorite dishes."
+      }
+    },
+    {
+      "width": 1280,
+      "variant": "final",
+      "item": "blank",
+      "name": "예시 1 = 영수증 quotes[0] 그대로",
+      "pass": true,
+      "detail": "Our signature is how we sign our names."
+    },
+    {
+      "width": 1280,
+      "variant": "final",
+      "item": "blank",
+      "name": "예시 2 단추로 Tab",
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "variant": "final",
+      "item": "blank",
+      "name": "예시 2 = 영수증 quotes[1] 그대로",
+      "pass": true,
+      "detail": "I am often asked to make them, especially for holiday parties."
+    },
+    {
+      "width": 1280,
+      "variant": "final",
+      "item": "blank",
+      "name": "근거 정답/오답 판정 · 추가 제출 없음",
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "variant": "final",
+      "item": "blank",
+      "name": "근거 영역 단추 44px 이상",
+      "pass": true,
+      "detail": 44
+    },
+    {
+      "width": 1280,
+      "variant": "final",
+      "item": "blank",
+      "name": "가로 넘침 없음",
+      "pass": true,
+      "detail": {
+        "minBtn": 44,
+        "docOver": 0,
+        "over": []
+      }
+    },
+    {
+      "width": 1280,
+      "variant": "final",
+      "item": "blank",
+      "name": "추가 채점 0 · 원인 기록 0 · 저장소 변화 0",
+      "pass": true,
+      "detail": {
+        "calls": {
+          "grade": [
+            {
+              "id": "6c9cc335-bbdc-4bd4-b1d4-465ce41ae6b7",
+              "answer": {
+                "choice": 2
+              }
+            }
+          ],
+          "cause": 0
+        },
+        "store": [
+          0,
+          0,
+          ""
+        ]
+      }
+    },
+    {
+      "width": 1280,
+      "variant": "final",
+      "item": "blank",
+      "name": "외부 요청 0",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "width": 1280,
+      "variant": "final",
+      "item": "blank",
+      "name": "페이지 오류 없음",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "width": 1280,
+      "variant": "final",
+      "item": "content_match",
+      "name": "제출 전: 근거 짚기 없음",
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "variant": "final",
+      "item": "content_match",
+      "name": "Tab 으로 2번 선택지",
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "variant": "final",
+      "item": "content_match",
+      "name": "Tab 으로 제출",
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "variant": "final",
+      "item": "content_match",
+      "name": "채점 대역 정확히 1회 · {choice:2}",
+      "pass": true,
+      "detail": {
+        "grade": [
+          {
+            "id": "f48c06f0-fa00-4a1c-bd95-256836c0f2d7",
+            "answer": {
+              "choice": 2
+            }
+          }
+        ],
+        "cause": 0
+      }
+    },
+    {
+      "width": 1280,
+      "variant": "final",
+      "item": "content_match",
+      "name": "최종: 채점 뒤 근거 짚기 표시",
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "variant": "final",
+      "item": "content_match",
+      "name": "후보 문장 2개 이상",
+      "pass": true,
+      "detail": 12
+    },
+    {
+      "width": 1280,
+      "variant": "final",
+      "item": "content_match",
+      "name": "Tab 으로 첫 후보 문장",
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "variant": "final",
+      "item": "content_match",
+      "name": "후보 초점: :focus-visible + 보이는 표시(불투명 outline>0 또는 불투명 blur/spread>0 그림자)",
+      "pass": true,
+      "detail": {
+        "text": "And now, Words and Their Stories, from VOA Learning English.",
+        "focusVisible": true,
+        "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 0px, rgb(15, 37, 64) 0px 0px 0px 2px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+        "outline": "solid 2px rgba(0, 0, 0, 0)",
+        "visibleShadow": true,
+        "visibleOutline": false
+      }
+    },
+    {
+      "width": 1280,
+      "variant": "final",
+      "item": "content_match",
+      "name": "Tab 으로 검토 예시 토글",
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "variant": "final",
+      "item": "content_match",
+      "name": "토글 초점 보이는 표시",
+      "pass": true,
+      "detail": {
+        "text": "검토된 근거 예시와 견주기 (선택)",
+        "focusVisible": true,
+        "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 0px, rgb(15, 37, 64) 0px 0px 0px 2px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+        "outline": "solid 2px rgba(0, 0, 0, 0)",
+        "visibleShadow": true,
+        "visibleOutline": false
+      }
+    },
+    {
+      "width": 1280,
+      "variant": "final",
+      "item": "content_match",
+      "name": "내가 짚은 문장 = 고른 후보",
+      "pass": true,
+      "detail": {
+        "own": "It is fun to talk about our favorite dishes.",
+        "learnerQ": "It is fun to talk about our favorite dishes."
+      }
+    },
+    {
+      "width": 1280,
+      "variant": "final",
+      "item": "content_match",
+      "name": "예시 1 = 영수증 quotes[0] 그대로",
+      "pass": true,
+      "detail": "So, a signature dish is a dish we are known for making well."
+    },
+    {
+      "width": 1280,
+      "variant": "final",
+      "item": "content_match",
+      "name": "예시 2 단추로 Tab",
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "variant": "final",
+      "item": "content_match",
+      "name": "예시 2 = 영수증 quotes[1] 그대로",
+      "pass": true,
+      "detail": "My signature dish is sweet potato rosemary dinner rolls."
+    },
+    {
+      "width": 1280,
+      "variant": "final",
+      "item": "content_match",
+      "name": "근거 정답/오답 판정 · 추가 제출 없음",
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "variant": "final",
+      "item": "content_match",
+      "name": "근거 영역 단추 44px 이상",
+      "pass": true,
+      "detail": 44
+    },
+    {
+      "width": 1280,
+      "variant": "final",
+      "item": "content_match",
+      "name": "가로 넘침 없음",
+      "pass": true,
+      "detail": {
+        "minBtn": 44,
+        "docOver": 0,
+        "over": []
+      }
+    },
+    {
+      "width": 1280,
+      "variant": "final",
+      "item": "content_match",
+      "name": "추가 채점 0 · 원인 기록 0 · 저장소 변화 0",
+      "pass": true,
+      "detail": {
+        "calls": {
+          "grade": [
+            {
+              "id": "f48c06f0-fa00-4a1c-bd95-256836c0f2d7",
+              "answer": {
+                "choice": 2
+              }
+            }
+          ],
+          "cause": 0
+        },
+        "store": [
+          0,
+          0,
+          ""
+        ]
+      }
+    },
+    {
+      "width": 1280,
+      "variant": "final",
+      "item": "content_match",
+      "name": "외부 요청 0",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "width": 1280,
+      "variant": "final",
+      "item": "content_match",
+      "name": "페이지 오류 없음",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "width": 1440,
+      "variant": "base",
+      "item": "blank",
+      "name": "제출 전: 근거 짚기 없음",
+      "pass": true
+    },
+    {
+      "width": 1440,
+      "variant": "base",
+      "item": "blank",
+      "name": "Tab 으로 2번 선택지",
+      "pass": true
+    },
+    {
+      "width": 1440,
+      "variant": "base",
+      "item": "blank",
+      "name": "Tab 으로 제출",
+      "pass": true
+    },
+    {
+      "width": 1440,
+      "variant": "base",
+      "item": "blank",
+      "name": "채점 대역 정확히 1회 · {choice:2}",
+      "pass": true,
+      "detail": {
+        "grade": [
+          {
+            "id": "6c9cc335-bbdc-4bd4-b1d4-465ce41ae6b7",
+            "answer": {
+              "choice": 2
+            }
+          }
+        ],
+        "cause": 0
+      }
+    },
+    {
+      "width": 1440,
+      "variant": "base",
+      "item": "blank",
+      "name": "기준선: 유효 영수증이 있어도 근거 짚기 0 (숨은 비교 재현)",
+      "pass": true
+    },
+    {
+      "width": 1440,
+      "variant": "base",
+      "item": "blank",
+      "name": "추가 채점 0 · 원인 기록 0 · 저장소 변화 0",
+      "pass": true,
+      "detail": {
+        "calls": {
+          "grade": [
+            {
+              "id": "6c9cc335-bbdc-4bd4-b1d4-465ce41ae6b7",
+              "answer": {
+                "choice": 2
+              }
+            }
+          ],
+          "cause": 0
+        },
+        "store": [
+          0,
+          0,
+          ""
+        ]
+      }
+    },
+    {
+      "width": 1440,
+      "variant": "base",
+      "item": "blank",
+      "name": "외부 요청 0",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "width": 1440,
+      "variant": "base",
+      "item": "blank",
+      "name": "페이지 오류 없음",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "width": 1440,
+      "variant": "base",
+      "item": "content_match",
+      "name": "제출 전: 근거 짚기 없음",
+      "pass": true
+    },
+    {
+      "width": 1440,
+      "variant": "base",
+      "item": "content_match",
+      "name": "Tab 으로 2번 선택지",
+      "pass": true
+    },
+    {
+      "width": 1440,
+      "variant": "base",
+      "item": "content_match",
+      "name": "Tab 으로 제출",
+      "pass": true
+    },
+    {
+      "width": 1440,
+      "variant": "base",
+      "item": "content_match",
+      "name": "채점 대역 정확히 1회 · {choice:2}",
+      "pass": true,
+      "detail": {
+        "grade": [
+          {
+            "id": "f48c06f0-fa00-4a1c-bd95-256836c0f2d7",
+            "answer": {
+              "choice": 2
+            }
+          }
+        ],
+        "cause": 0
+      }
+    },
+    {
+      "width": 1440,
+      "variant": "base",
+      "item": "content_match",
+      "name": "기준선: 유효 영수증이 있어도 근거 짚기 0 (숨은 비교 재현)",
+      "pass": true
+    },
+    {
+      "width": 1440,
+      "variant": "base",
+      "item": "content_match",
+      "name": "추가 채점 0 · 원인 기록 0 · 저장소 변화 0",
+      "pass": true,
+      "detail": {
+        "calls": {
+          "grade": [
+            {
+              "id": "f48c06f0-fa00-4a1c-bd95-256836c0f2d7",
+              "answer": {
+                "choice": 2
+              }
+            }
+          ],
+          "cause": 0
+        },
+        "store": [
+          0,
+          0,
+          ""
+        ]
+      }
+    },
+    {
+      "width": 1440,
+      "variant": "base",
+      "item": "content_match",
+      "name": "외부 요청 0",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "width": 1440,
+      "variant": "base",
+      "item": "content_match",
+      "name": "페이지 오류 없음",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "width": 1440,
+      "variant": "final",
+      "item": "blank",
+      "name": "제출 전: 근거 짚기 없음",
+      "pass": true
+    },
+    {
+      "width": 1440,
+      "variant": "final",
+      "item": "blank",
+      "name": "Tab 으로 2번 선택지",
+      "pass": true
+    },
+    {
+      "width": 1440,
+      "variant": "final",
+      "item": "blank",
+      "name": "Tab 으로 제출",
+      "pass": true
+    },
+    {
+      "width": 1440,
+      "variant": "final",
+      "item": "blank",
+      "name": "채점 대역 정확히 1회 · {choice:2}",
+      "pass": true,
+      "detail": {
+        "grade": [
+          {
+            "id": "6c9cc335-bbdc-4bd4-b1d4-465ce41ae6b7",
+            "answer": {
+              "choice": 2
+            }
+          }
+        ],
+        "cause": 0
+      }
+    },
+    {
+      "width": 1440,
+      "variant": "final",
+      "item": "blank",
+      "name": "최종: 채점 뒤 근거 짚기 표시",
+      "pass": true
+    },
+    {
+      "width": 1440,
+      "variant": "final",
+      "item": "blank",
+      "name": "후보 문장 2개 이상",
+      "pass": true,
+      "detail": 13
+    },
+    {
+      "width": 1440,
+      "variant": "final",
+      "item": "blank",
+      "name": "Tab 으로 첫 후보 문장",
+      "pass": true
+    },
+    {
+      "width": 1440,
+      "variant": "final",
+      "item": "blank",
+      "name": "후보 초점: :focus-visible + 보이는 표시(불투명 outline>0 또는 불투명 blur/spread>0 그림자)",
+      "pass": true,
+      "detail": {
+        "text": "And now, Words and Their Stories, from VOA Learning English.",
+        "focusVisible": true,
+        "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 0px, rgb(15, 37, 64) 0px 0px 0px 2px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+        "outline": "solid 2px rgba(0, 0, 0, 0)",
+        "visibleShadow": true,
+        "visibleOutline": false
+      }
+    },
+    {
+      "width": 1440,
+      "variant": "final",
+      "item": "blank",
+      "name": "Tab 으로 검토 예시 토글",
+      "pass": true
+    },
+    {
+      "width": 1440,
+      "variant": "final",
+      "item": "blank",
+      "name": "토글 초점 보이는 표시",
+      "pass": true,
+      "detail": {
+        "text": "검토된 근거 예시와 견주기 (선택)",
+        "focusVisible": true,
+        "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 0px, rgb(15, 37, 64) 0px 0px 0px 2px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+        "outline": "solid 2px rgba(0, 0, 0, 0)",
+        "visibleShadow": true,
+        "visibleOutline": false
+      }
+    },
+    {
+      "width": 1440,
+      "variant": "final",
+      "item": "blank",
+      "name": "내가 짚은 문장 = 고른 후보",
+      "pass": true,
+      "detail": {
+        "own": "It is fun to talk about our favorite dishes.",
+        "learnerQ": "It is fun to talk about our favorite dishes."
+      }
+    },
+    {
+      "width": 1440,
+      "variant": "final",
+      "item": "blank",
+      "name": "예시 1 = 영수증 quotes[0] 그대로",
+      "pass": true,
+      "detail": "Our signature is how we sign our names."
+    },
+    {
+      "width": 1440,
+      "variant": "final",
+      "item": "blank",
+      "name": "예시 2 단추로 Tab",
+      "pass": true
+    },
+    {
+      "width": 1440,
+      "variant": "final",
+      "item": "blank",
+      "name": "예시 2 = 영수증 quotes[1] 그대로",
+      "pass": true,
+      "detail": "I am often asked to make them, especially for holiday parties."
+    },
+    {
+      "width": 1440,
+      "variant": "final",
+      "item": "blank",
+      "name": "근거 정답/오답 판정 · 추가 제출 없음",
+      "pass": true
+    },
+    {
+      "width": 1440,
+      "variant": "final",
+      "item": "blank",
+      "name": "근거 영역 단추 44px 이상",
+      "pass": true,
+      "detail": 44
+    },
+    {
+      "width": 1440,
+      "variant": "final",
+      "item": "blank",
+      "name": "가로 넘침 없음",
+      "pass": true,
+      "detail": {
+        "minBtn": 44,
+        "docOver": 0,
+        "over": []
+      }
+    },
+    {
+      "width": 1440,
+      "variant": "final",
+      "item": "blank",
+      "name": "추가 채점 0 · 원인 기록 0 · 저장소 변화 0",
+      "pass": true,
+      "detail": {
+        "calls": {
+          "grade": [
+            {
+              "id": "6c9cc335-bbdc-4bd4-b1d4-465ce41ae6b7",
+              "answer": {
+                "choice": 2
+              }
+            }
+          ],
+          "cause": 0
+        },
+        "store": [
+          0,
+          0,
+          ""
+        ]
+      }
+    },
+    {
+      "width": 1440,
+      "variant": "final",
+      "item": "blank",
+      "name": "외부 요청 0",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "width": 1440,
+      "variant": "final",
+      "item": "blank",
+      "name": "페이지 오류 없음",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "width": 1440,
+      "variant": "final",
+      "item": "content_match",
+      "name": "제출 전: 근거 짚기 없음",
+      "pass": true
+    },
+    {
+      "width": 1440,
+      "variant": "final",
+      "item": "content_match",
+      "name": "Tab 으로 2번 선택지",
+      "pass": true
+    },
+    {
+      "width": 1440,
+      "variant": "final",
+      "item": "content_match",
+      "name": "Tab 으로 제출",
+      "pass": true
+    },
+    {
+      "width": 1440,
+      "variant": "final",
+      "item": "content_match",
+      "name": "채점 대역 정확히 1회 · {choice:2}",
+      "pass": true,
+      "detail": {
+        "grade": [
+          {
+            "id": "f48c06f0-fa00-4a1c-bd95-256836c0f2d7",
+            "answer": {
+              "choice": 2
+            }
+          }
+        ],
+        "cause": 0
+      }
+    },
+    {
+      "width": 1440,
+      "variant": "final",
+      "item": "content_match",
+      "name": "최종: 채점 뒤 근거 짚기 표시",
+      "pass": true
+    },
+    {
+      "width": 1440,
+      "variant": "final",
+      "item": "content_match",
+      "name": "후보 문장 2개 이상",
+      "pass": true,
+      "detail": 12
+    },
+    {
+      "width": 1440,
+      "variant": "final",
+      "item": "content_match",
+      "name": "Tab 으로 첫 후보 문장",
+      "pass": true
+    },
+    {
+      "width": 1440,
+      "variant": "final",
+      "item": "content_match",
+      "name": "후보 초점: :focus-visible + 보이는 표시(불투명 outline>0 또는 불투명 blur/spread>0 그림자)",
+      "pass": true,
+      "detail": {
+        "text": "And now, Words and Their Stories, from VOA Learning English.",
+        "focusVisible": true,
+        "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 0px, rgb(15, 37, 64) 0px 0px 0px 2px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+        "outline": "solid 2px rgba(0, 0, 0, 0)",
+        "visibleShadow": true,
+        "visibleOutline": false
+      }
+    },
+    {
+      "width": 1440,
+      "variant": "final",
+      "item": "content_match",
+      "name": "Tab 으로 검토 예시 토글",
+      "pass": true
+    },
+    {
+      "width": 1440,
+      "variant": "final",
+      "item": "content_match",
+      "name": "토글 초점 보이는 표시",
+      "pass": true,
+      "detail": {
+        "text": "검토된 근거 예시와 견주기 (선택)",
+        "focusVisible": true,
+        "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 0px, rgb(15, 37, 64) 0px 0px 0px 2px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+        "outline": "solid 2px rgba(0, 0, 0, 0)",
+        "visibleShadow": true,
+        "visibleOutline": false
+      }
+    },
+    {
+      "width": 1440,
+      "variant": "final",
+      "item": "content_match",
+      "name": "내가 짚은 문장 = 고른 후보",
+      "pass": true,
+      "detail": {
+        "own": "It is fun to talk about our favorite dishes.",
+        "learnerQ": "It is fun to talk about our favorite dishes."
+      }
+    },
+    {
+      "width": 1440,
+      "variant": "final",
+      "item": "content_match",
+      "name": "예시 1 = 영수증 quotes[0] 그대로",
+      "pass": true,
+      "detail": "So, a signature dish is a dish we are known for making well."
+    },
+    {
+      "width": 1440,
+      "variant": "final",
+      "item": "content_match",
+      "name": "예시 2 단추로 Tab",
+      "pass": true
+    },
+    {
+      "width": 1440,
+      "variant": "final",
+      "item": "content_match",
+      "name": "예시 2 = 영수증 quotes[1] 그대로",
+      "pass": true,
+      "detail": "My signature dish is sweet potato rosemary dinner rolls."
+    },
+    {
+      "width": 1440,
+      "variant": "final",
+      "item": "content_match",
+      "name": "근거 정답/오답 판정 · 추가 제출 없음",
+      "pass": true
+    },
+    {
+      "width": 1440,
+      "variant": "final",
+      "item": "content_match",
+      "name": "근거 영역 단추 44px 이상",
+      "pass": true,
+      "detail": 44
+    },
+    {
+      "width": 1440,
+      "variant": "final",
+      "item": "content_match",
+      "name": "가로 넘침 없음",
+      "pass": true,
+      "detail": {
+        "minBtn": 44,
+        "docOver": 0,
+        "over": []
+      }
+    },
+    {
+      "width": 1440,
+      "variant": "final",
+      "item": "content_match",
+      "name": "추가 채점 0 · 원인 기록 0 · 저장소 변화 0",
+      "pass": true,
+      "detail": {
+        "calls": {
+          "grade": [
+            {
+              "id": "f48c06f0-fa00-4a1c-bd95-256836c0f2d7",
+              "answer": {
+                "choice": 2
+              }
+            }
+          ],
+          "cause": 0
+        },
+        "store": [
+          0,
+          0,
+          ""
+        ]
+      }
+    },
+    {
+      "width": 1440,
+      "variant": "final",
+      "item": "content_match",
+      "name": "외부 요청 0",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "width": 1440,
+      "variant": "final",
+      "item": "content_match",
+      "name": "페이지 오류 없음",
+      "pass": true,
+      "detail": []
+    }
+  ]
+}

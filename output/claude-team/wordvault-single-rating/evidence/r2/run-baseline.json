@@ -1,0 +1,248 @@
+{
+  "mode": "baseline",
+  "url_origin": "http://127.0.0.1 (real node http server)",
+  "manifest": {
+    "mode": "baseline",
+    "source_ref": "ef7f79cecd85c2971567ae485a86f053f7372eeb",
+    "head": "159b11fcc4a3e5594a99f6e6a82e1630eaa1efdf",
+    "study_sha256": "f930292417ad15caa9f0115dba91069a717d24ca33356462a3efbddb54b37559",
+    "app_js_sha256": "1510a2bb6ff17f6ec04f83b28678fbbd10b32116bf03e691ec50b39644caf7a8",
+    "css_bytes": 404676
+  },
+  "results": {
+    "same_task_double_click": {
+      "applyReview": 2,
+      "cacheCard": 2,
+      "enqueue": [
+        "harbor@2026-11-01T07:21:40.240Z",
+        "harbor@2026-11-01T07:21:40.245Z"
+      ],
+      "enqueueWords": [
+        "harbor",
+        "harbor"
+      ],
+      "onExit": 0,
+      "flush": 0,
+      "pageErrors": []
+    },
+    "same_task_click_and_key": {
+      "applyReview": 2,
+      "cacheCard": 2,
+      "enqueue": [
+        "harbor@2026-11-01T07:21:40.825Z",
+        "harbor@2026-11-01T07:21:40.828Z"
+      ],
+      "enqueueWords": [
+        "harbor",
+        "harbor"
+      ],
+      "onExit": 0,
+      "flush": 0,
+      "pageErrors": []
+    },
+    "same_task_key_repeat": {
+      "applyReview": 2,
+      "cacheCard": 2,
+      "enqueue": [
+        "harbor@2026-11-01T07:21:41.481Z",
+        "harbor@2026-11-01T07:21:41.485Z"
+      ],
+      "enqueueWords": [
+        "harbor",
+        "harbor"
+      ],
+      "onExit": 0,
+      "flush": 0,
+      "pageErrors": []
+    },
+    "native_key_hold_repeat": {
+      "applyReview": 1,
+      "cacheCard": 1,
+      "enqueue": [
+        "harbor@2026-11-01T07:21:42.273Z"
+      ],
+      "enqueueWords": [
+        "harbor"
+      ],
+      "onExit": 0,
+      "flush": 0,
+      "pageErrors": []
+    },
+    "native_dblclick": {
+      "applyReview": 1,
+      "cacheCard": 1,
+      "enqueue": [
+        "harbor@2026-11-01T07:21:43.208Z"
+      ],
+      "enqueueWords": [
+        "harbor"
+      ],
+      "onExit": 0,
+      "flush": 0,
+      "pageErrors": []
+    },
+    "retained_previous_callback": {
+      "applyReview": 2,
+      "cacheCard": 2,
+      "enqueue": [
+        "harbor@2026-11-01T07:21:44.047Z",
+        "harbor@2026-11-01T07:21:44.104Z"
+      ],
+      "enqueueWords": [
+        "harbor",
+        "harbor"
+      ],
+      "onExit": 0,
+      "flush": 0,
+      "pageErrors": []
+    },
+    "account_changed_retained": {
+      "applyReview": 0,
+      "cacheCard": 0,
+      "enqueue": [],
+      "enqueueWords": [],
+      "onExit": 0,
+      "flush": 0,
+      "pageErrors": []
+    },
+    "legit_three_words": {
+      "applyReview": 3,
+      "cacheCard": 3,
+      "enqueue": [
+        "harbor@2026-11-01T07:21:45.780Z",
+        "lantern@2026-11-01T07:21:45.854Z",
+        "meadow@2026-11-01T07:21:45.902Z"
+      ],
+      "enqueueWords": [
+        "harbor",
+        "lantern",
+        "meadow"
+      ],
+      "onExit": 1,
+      "flush": 1,
+      "pageErrors": []
+    },
+    "last_word_double_click": {
+      "applyReview": 2,
+      "cacheCard": 2,
+      "enqueue": [
+        "meadow@2026-11-01T07:21:46.757Z",
+        "meadow@2026-11-01T07:21:46.757Z"
+      ],
+      "enqueueWords": [
+        "meadow",
+        "meadow"
+      ],
+      "onExit": 2,
+      "flush": 1,
+      "pageErrors": []
+    }
+  },
+  "pc": {
+    "1280": {
+      "focus": {
+        "tag": "BUTTON",
+        "text": "1Again",
+        "w": 123.1875,
+        "h": 74,
+        "outline": "solid 3px rgb(93, 56, 174)",
+        "boxShadow": "none",
+        "outlineOk": true,
+        "shadowOk": false
+      },
+      "focusPass": true,
+      "size44": true,
+      "progressBefore": "0%",
+      "progressAfter": "33%",
+      "hiddenAgain": true,
+      "afterEnter": {
+        "applyReview": 1,
+        "cacheCard": 1,
+        "enqueue": [
+          "harbor@2026-11-01T07:21:48.065Z"
+        ],
+        "enqueueWords": [
+          "harbor"
+        ],
+        "onExit": 0,
+        "flush": 0
+      },
+      "stress": {
+        "applyReview": 5,
+        "cacheCard": 5,
+        "enqueue": [
+          "lantern@2026-11-01T07:21:48.249Z",
+          "lantern@2026-11-01T07:21:48.250Z",
+          "lantern@2026-11-01T07:21:48.251Z",
+          "lantern@2026-11-01T07:21:48.251Z",
+          "lantern@2026-11-01T07:21:48.252Z"
+        ],
+        "enqueueWords": [
+          "lantern",
+          "lantern",
+          "lantern",
+          "lantern",
+          "lantern"
+        ],
+        "onExit": 0,
+        "flush": 0
+      },
+      "screenshot": "pc-baseline-1280.png",
+      "screenshot_sha256": "c991304d0f6573ffa81fa1fc6c46f54d312cf69bfa78fffa2fb99e5a02caef3b",
+      "pageErrors": []
+    },
+    "1440": {
+      "focus": {
+        "tag": "BUTTON",
+        "text": "1Again",
+        "w": 123.1875,
+        "h": 74,
+        "outline": "solid 3px rgb(93, 56, 174)",
+        "boxShadow": "none",
+        "outlineOk": true,
+        "shadowOk": false
+      },
+      "focusPass": true,
+      "size44": true,
+      "progressBefore": "0%",
+      "progressAfter": "33%",
+      "hiddenAgain": true,
+      "afterEnter": {
+        "applyReview": 1,
+        "cacheCard": 1,
+        "enqueue": [
+          "harbor@2026-11-01T07:21:49.065Z"
+        ],
+        "enqueueWords": [
+          "harbor"
+        ],
+        "onExit": 0,
+        "flush": 0
+      },
+      "stress": {
+        "applyReview": 5,
+        "cacheCard": 5,
+        "enqueue": [
+          "lantern@2026-11-01T07:21:49.131Z",
+          "lantern@2026-11-01T07:21:49.132Z",
+          "lantern@2026-11-01T07:21:49.133Z",
+          "lantern@2026-11-01T07:21:49.133Z",
+          "lantern@2026-11-01T07:21:49.133Z"
+        ],
+        "enqueueWords": [
+          "lantern",
+          "lantern",
+          "lantern",
+          "lantern",
+          "lantern"
+        ],
+        "onExit": 0,
+        "flush": 0
+      },
+      "screenshot": "pc-baseline-1440.png",
+      "screenshot_sha256": "7e985bab7d5834432fbaa791d165856632f31e88c8e6fc792063fe6ed5151b84",
+      "pageErrors": []
+    }
+  },
+  "at": "2026-11-01T07:21:50.340Z"
+}
