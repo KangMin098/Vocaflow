@@ -6,10 +6,12 @@ import type { Word } from '@/types/library'
 import type { SupportToken } from '@/lib/workspace/support'
 import type { ChapterMarker } from '@/lib/reader/chapter-marker'
 import { Pause, Play } from 'lucide-react'
-import { Fragment, useEffect, useRef, useState } from 'react'
+import { Fragment, useEffect, useMemo, useRef, useState } from 'react'
 
 import { ZoomableImage } from '@/components/ui/ZoomableImage'
 import { publicSourceHref } from '@/lib/reader/public-source-href'
+
+import { LOOKUP_TOKEN_SOURCE, ReaderWordPicker, collectLookupSurfaces } from './ReaderWordPicker'
 
 interface SentencePart {
   text: string
@@ -70,8 +72,13 @@ interface ReadingUniverseProps {
   chapterMeta?: ChapterMeta
   /** 읽기-중 이해 지원 토큰 탭 — RecallCard 와 분리된 수동 gloss */
   onSupportTap?: (support: SupportToken, anchorRect: DOMRect) => void
-  /** 학습 대상·노이즈가 아닌 평범한 단어 클릭 — 사전 lookup (WordLookupPopover) */
-  onWordLookup?: (surface: string, anchorRect: DOMRect) => void
+  /**
+   * 학습 대상·노이즈가 아닌 평범한 단어 클릭 — 사전 lookup (WordLookupPopover).
+   * 본문 직접 누름은 예전처럼 두 인자. 키보드 낱말 고르기(T-0331)는 셋째 인자로 누른 단추(초점 복귀 대상)를 준다.
+   */
+  onWordLookup?: (surface: string, anchorRect: DOMRect, opener?: HTMLElement) => void
+  /** T-0331 — 지금 자료의 범위(부모가 아는 글 id 등). 문단 내용과 합쳐 범위가 바뀌면 낱말 고르기 상태를 버린다 */
+  lookupScope?: string
   /** 지원 토큰 표시 여부 (레벨 적응형 — 기본 표시) */
   showSupport?: boolean
   /** 기사 글의 공개 원문 주소 — 장 표식 출처가 있으면 그쪽이 우선(중복 표시 없음) */
@@ -92,7 +99,7 @@ interface ReadingUniverseProps {
 // 클릭은 컨테이너 위임 핸들러가 처리.
 function renderLookupTokens(text: string): React.ReactNode[] {
   const nodes: React.ReactNode[] = []
-  const regex = /([A-Za-z][A-Za-z'’\-]*)|([^A-Za-z]+)/g
+  const regex = new RegExp(LOOKUP_TOKEN_SOURCE, 'g')
   let m: RegExpExecArray | null
   let key = 0
   while ((m = regex.exec(text)) !== null) {
@@ -130,6 +137,7 @@ export function ReadingUniverse({
   anchorSentenceId = null,
   anchorAutoMove = true,
   onAnchorMoved,
+  lookupScope = '',
 }: ReadingUniverseProps) {
   const hoverTimerRef = useRef<NodeJS.Timeout | null>(null)
   const [activeWordId, setActiveWordId] = useState<string | null>(null)
@@ -191,6 +199,31 @@ export function ReadingUniverse({
     if (surface) onWordLookup(surface, el.getBoundingClientRect())
   }
 
+  // T-0331 — 키보드 낱말 고르기. 범위 = 부모 범위 + 지금 그린 문단 내용. 범위가 바뀌면 key 로 고르기 상태를 같은 렌더에서 버리고,
+  // 예전 범위의 단추가 늦게 불려도(남은 핸들러) 새 자료로 조회하지 않는다. 언마운트 뒤에도 무동작.
+  const lookupSurfaces = useMemo(() => collectLookupSurfaces(paragraphs), [paragraphs])
+  const scopeKey = useMemo(
+    () =>
+      JSON.stringify([
+        lookupScope,
+        paragraphs.map((p) => (p.chapterMarker ? null : p.sentences.map((s) => s.parts.map((part) => part.text)))),
+      ]),
+    [lookupScope, paragraphs],
+  )
+  const scopeRef = useRef(scopeKey)
+  scopeRef.current = scopeKey
+  const aliveRef = useRef(true)
+  useEffect(() => {
+    aliveRef.current = true
+    return () => {
+      aliveRef.current = false
+    }
+  }, [])
+  const pickerLookup = (surface: string, rect: DOMRect, opener: HTMLElement) => {
+    if (!aliveRef.current || scopeRef.current !== scopeKey || !opener.isConnected) return
+    onWordLookup?.(surface, rect, opener)
+  }
+
   // v06.53 — 그림책 삽화 idx→url 맵 (해당 문단 위에 렌더). StoryWeaver 등.
   const illusByIdx = new Map<number, { url: string; alt?: string }>()
   for (const it of illustrations ?? []) {
@@ -232,6 +265,10 @@ export function ReadingUniverse({
         <p className="mb-6 text-right">
           <SourceLink href={sourceHref} />
         </p>
+      )}
+
+      {onWordLookup && lookupSurfaces.length > 0 && (
+        <ReaderWordPicker key={scopeKey} surfaces={lookupSurfaces} onLookup={pickerLookup} />
       )}
 
       {/* Reading Text */}
