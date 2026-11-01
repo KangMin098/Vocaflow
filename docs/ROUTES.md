@@ -74,6 +74,7 @@ POST `{ id, action: "revalidate" }`: 원문을 보존하고 한 행의 판정 �
 | `dev/tts-probe` | `/dev/tts-probe` | 개발 | **강의 TTS 프로브(Gate 0)** — 강의 재생에 쓰는 어댑터·엔진을 그대로 돌려 음성 목록·경계 이벤트·40초 발화·큐 연속 재생·낭독 속도를 잰다. `?auto=1` 이면 열자마자 돌고 `window.__TTS_PROBE__` 에 남긴다(하네스 `scripts/csat-lecture/tts-probe.mts`) |
 | `dev/replica/*` | `/dev/replica/tines-home` · `/dev/replica/tines-app` · `/dev/replica/ours-home` · `/dev/replica/ours-app` | **개발 전용 · 배포 차단** | **실물 우선 전환(DD-62) Stage 2 의 자** — 참조 사이트의 판면을 `docs/design/refs/tines/computed.json` 실측값에서 그대로 재현한 내부 복제다. 제품 화면이 아니고 어떤 화면도 이것을 import 하지 않는다. 가드 2겹: `dev/replica/layout.tsx` 가 프로덕션에서 `notFound()`(`REPLICA_ROUTES=on` 일 때만 열린다) + robots `noindex`. 완료 판정은 `node scripts/design/replica-diff.mjs`(홈 픽셀 차이 ≤2% · 앱 상자 ±8px). `ours-*` 는 같은 렌더러·같은 청사진에 **치환 네 가지만**(색·서체·그림·문구) 얹은 것이라 `--ours` 검사가 띠·상자 자리 어긋남 **0** 을 요구한다 |
 | `dev/vocab-practice` | `/dev/vocab-practice` | **개발 전용 · 배포 차단** | **어휘 연습 실행기 격리 화면(v6.2 P-F8d)** — 교재 vocab_choice 유형을 기존 `DcpPlayer` + `DcpUnderlineChoiceItem` 으로 푼다. 합성 문항 · 로컬 채점 · 기록 없음. 프로덕션에서 `notFound()`(`DEV_PRACTICE_ROUTES=on` 일 때만). DB 채점 확장(승인안 A3) 전까지 학습자 화면에 이 유형이 나가지 않는다 |
+| `dev/r0-single-mc` | `/dev/r0-single-mc?material=<목록 id>&attempt=<소문자 uuid>` | **개발 전용 · 기본 꺼짐** | **R0 출처 결속 단일 객관식 이음(T-0375/T-0376)** — 프로덕션 `notFound()` · 서버 전용 `R0_SINGLE_MC_DEV=1` 일 때만(관문이 인증 · 저장소보다 먼저). 같은 시도의 자기 상태를 먼저 읽어 stored 는 읽기 전용 최소 결과(제출 0), ready 만 문항(`R0SingleMcTask`). 개인 내용은 `useStoryAuthGuard` 가 same 일 때만. 새 시도 ID 는 「시작」에서만. 현재 자료 HOLD · 자격 UNKNOWN 이라 문항은 열리지 않는다. 메뉴 · 분석 이벤트 없음 · 평가 · 효과 증거 아님 |
 
 ---
 
