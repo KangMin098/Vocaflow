@@ -2,14 +2,17 @@
 //
 // 진단 history — user_level_snapshots audit chain 시각화
 // Server Component: 본인 snapshots 조회 → 클라이언트 timeline 렌더
+// 읽기 실패는 빈 기록이 아니다 — read-history 가 ok/signed_out/unavailable 로 나누고, 실패면 다시 불러오기를 준다.
 
 import Link from 'next/link'
 import Image from 'next/image'
 import { ArrowLeft } from 'lucide-react'
 
 import { Card, Screen } from '@/components/ui/ios'
-import { createClient } from '@/lib/supabase/server'
 import { HistoryTimeline } from '@/components/diagnostic/HistoryTimeline'
+import { HistoryReadState } from '@/components/diagnostic/history/HistoryReadState'
+
+import { readDiagnosticHistory } from './read-history'
 
 export const metadata = {
   title: '진단 History',
@@ -19,12 +22,9 @@ export const metadata = {
 export const dynamic = 'force-dynamic'
 
 export default async function DiagnosticHistoryPage() {
-  const supabase = await createClient()
-  const {
-    data: { user },
-  } = await supabase.auth.getUser()
+  const read = await readDiagnosticHistory()
 
-  if (!user) {
+  if (read.status === 'signed_out') {
     return (
       <Screen width="content" background="bg2" padX="md">
         <div className="py-8">
@@ -33,14 +33,6 @@ export default async function DiagnosticHistoryPage() {
       </Screen>
     )
   }
-
-  const { data: snapshots, error } = await supabase
-    .from('user_level_snapshots')
-    .select(
-      'id, v_level, previous_v_level, v_level_delta, taken_reason, taken_at, snapshot_type, triggered_by, v_level_meta, snapshot_meta',
-    )
-    .eq('user_id', user.id)
-    .order('taken_at', { ascending: false })
 
   return (
     <Screen width="content" background="bg2" padX="md">
@@ -66,15 +58,13 @@ export default async function DiagnosticHistoryPage() {
           <Image src="/illustrations/tines/scene-history-route-v1.webp" alt="" width={1200} height={800} sizes="320px" className="account-reference__scene hidden lg:block" />
         </header>
 
-        {error && (
-          <Card size="md" elevation={1}>
-            <p className="font-body text-[var(--ios-red)]">{error.message}</p>
-          </Card>
-        )}
-
-        <Card size="lg">
-          <HistoryTimeline snapshots={(snapshots ?? []) as unknown as Parameters<typeof HistoryTimeline>[0]['snapshots']} />
-        </Card>
+        <HistoryReadState unavailable={read.status !== 'ok'}>
+          {read.status === 'ok' && (
+            <Card size="lg">
+              <HistoryTimeline snapshots={read.snapshots as unknown as Parameters<typeof HistoryTimeline>[0]['snapshots']} />
+            </Card>
+          )}
+        </HistoryReadState>
       </div>
     </Screen>
   )
