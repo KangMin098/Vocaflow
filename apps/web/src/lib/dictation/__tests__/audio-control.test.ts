@@ -113,4 +113,19 @@ describe('AudioController — 정지가 다음 재생을 죽이지 않는다', (
     vi.useRealTimers()
     await expect(p).resolves.toBeUndefined()
   })
+
+  it('반복의 선택 onError — 회차 오류를 알리되 반복은 여전히 resolve 로 끝난다(기존 호출 무변경)', async () => {
+    const synth = (globalThis as unknown as { speechSynthesis: { speak: unknown } }).speechSynthesis
+    ;(synth as { speak: (u: { text: string; onerror?: (e: unknown) => void }) => void }).speak = (u) => {
+      spoken.push(u.text)
+      setTimeout(() => u.onerror?.({ error: 'synthesis-failed' }), 0)
+    }
+    const c = new AudioController()
+    const onError = vi.fn()
+    await expect(c.repeat('rep', 2, 1, 0, undefined, undefined, onError)).resolves.toBeUndefined()
+    expect(onError).toHaveBeenCalledTimes(2)
+    expect(onError.mock.calls[0][0]).toEqual({ error: 'synthesis-failed' })
+    // onError 없이 부르는 기존 호출도 그대로 끝난다
+    await expect(c.repeat('old', 1, 1, 0)).resolves.toBeUndefined()
+  })
 })

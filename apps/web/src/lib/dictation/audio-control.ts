@@ -111,7 +111,9 @@ export class AudioController {
     rate: number,
     pauseMs: number = 1500,
     voiceURI?: string,
-    onIteration?: (current: number) => void
+    onIteration?: (current: number) => void,
+    /** 회차 발화의 기기 오류(선택) — speak 의 onError 와 같다. 호출은 여전히 resolve 로 끝난다. */
+    onError?: (e: SpeechSynthesisErrorEvent) => void
   ): Promise<void> {
     // 반복 전체가 하나의 재생이다 — 시작 시점의 세대를 들고 다니며 "아직 최신인가" 만 본다.
     const gen = this.supersede();
@@ -119,7 +121,7 @@ export class AudioController {
       if (gen !== this.generation) return;
       onIteration?.(i + 1);
       // speak 은 자기 세대를 다시 올리므로, 그 값을 이어받아 다음 회차 판정에 쓴다.
-      await this.speakWithin(gen, { text, rate, voiceURI });
+      await this.speakWithin(gen, { text, rate, voiceURI, onError });
       if (gen !== this.generation || i === times - 1) break;
       await this.delay(pauseMs, gen);
     }

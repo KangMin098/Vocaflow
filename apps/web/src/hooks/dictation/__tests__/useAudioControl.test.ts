@@ -26,7 +26,7 @@ beforeEach(() => {
 })
 afterEach(() => { d.effects.forEach(e => e.cleanup?.()); vi.useRealTimers(); vi.unstubAllGlobals() })
 it('system remains default, explicit neural choice preserves preference and repeat arguments', async () => {
-  expect(render().engine).toBe('system'); await render().play('one', 0.8); expect(d.systemSpeak).toHaveBeenCalledWith({ text: 'one', rate: 0.8, voiceURI: undefined })
+  expect(render().engine).toBe('system'); await render().play('one', 0.8); expect(d.systemSpeak).toHaveBeenCalledWith({ text: 'one', rate: 0.8, voiceURI: undefined, onError: expect.any(Function) })
   render().chooseEngine('neural'); await render().repeat('two', 3, 0.9, 500)
   expect(window.localStorage.setItem).toHaveBeenCalledWith('vocaflow:dictation:voice-engine', 'neural'); expect(d.neuralRepeat.mock.calls[0].slice(0, 4)).toEqual(['two', 3, 0.9, 500])
 })

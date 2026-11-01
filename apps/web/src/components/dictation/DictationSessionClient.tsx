@@ -538,6 +538,16 @@ export function DictationSessionClient() {
             </div>
           </div>
 
+          {audio.speechFailed && !audio.isPlaying && (
+            <p
+              role="status"
+              data-testid="dictation-speech-failed"
+              className="mt-2 break-keep font-body text-[12px] text-[var(--t2)]"
+            >
+              이 기기 음성으로 문장을 읽지 못했어요. 재생 버튼이나 Space 를 눌러 다시 들어 보세요.
+            </p>
+          )}
+
           {/* 목소리 선택 — 기본은 시스템 음성(속도를 낮춰도 음높이가 보존된다).
               신경망 음성은 기기에 영어 음성이 없거나, 늘 같은 목소리로 듣고 싶을 때. */}
           {audio.neuralSupported && (

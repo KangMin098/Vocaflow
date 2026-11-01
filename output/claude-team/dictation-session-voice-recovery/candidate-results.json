@@ -1,0 +1,754 @@
+{
+  "tag": "candidate",
+  "head": "3171f72cfc9d95ea182d741dcf1b50b4db46a90c",
+  "origin_host": "127.0.0.1",
+  "dist": "dist",
+  "bundle": {
+    "index.html": "5719ee35f4e61cbb1a106c39609f2a446d4a706892b9fdeab1d32a78fd29304a",
+    "app.js": "dcb7bb1e1a7036664db18302cd6eb14b7647b28f3831be69a884690c7825df18",
+    "tw.css": "aa4e6c3809523ab1511bc145ecdaa76defcd8392ae7cb4f7674929068165342f"
+  },
+  "external_blocked": [],
+  "checks": [
+    {
+      "vp": 1280,
+      "name": "Tab reaches Play with strict visible focus",
+      "pass": true,
+      "detail": {
+        "label": "재생",
+        "testid": null,
+        "outline": "solid 2px rgba(0, 0, 0, 0)",
+        "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 2px, rgb(15, 37, 64) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+        "visible": true,
+        "w": 56,
+        "h": 56
+      }
+    },
+    {
+      "vp": 1280,
+      "name": "single play onerror → role=status near Play",
+      "pass": true,
+      "detail": {
+        "status": [
+          {
+            "role": "status",
+            "text": "이 기기 음성으로 문장을 읽지 못했어요. 재생 버튼이나 Space 를 눌러 다시 들어 보세요."
+          }
+        ],
+        "playLabel": "재생",
+        "spoken": [
+          "The cats sat down by the window."
+        ],
+        "writes": [
+          "noteReplay"
+        ],
+        "fetches": 0,
+        "overflow": 0
+      }
+    },
+    {
+      "vp": 1280,
+      "name": "repeat onerror → role=status, busy cleared",
+      "pass": true,
+      "detail": {
+        "status": [
+          {
+            "role": "status",
+            "text": "이 기기 음성으로 문장을 읽지 못했어요. 재생 버튼이나 Space 를 눌러 다시 들어 보세요."
+          }
+        ],
+        "playLabel": "재생",
+        "spoken": [
+          "The cats sat down by the window.",
+          "The cats sat down by the window.",
+          "The cats sat down by the window."
+        ],
+        "writes": [
+          "noteReplay",
+          "noteReplay"
+        ],
+        "fetches": 0,
+        "overflow": 0
+      }
+    },
+    {
+      "vp": 1280,
+      "name": "no raw error text",
+      "pass": true,
+      "detail": "이 기기 음성으로 문장을 읽지 못했어요. 재생 버튼이나 Space 를 눌러 다시 들어 보세요."
+    },
+    {
+      "vp": 1280,
+      "name": "no auto retry (spoken = 1 single + 2 repeat)",
+      "pass": true,
+      "detail": [
+        "The cats sat down by the window.",
+        "The cats sat down by the window.",
+        "The cats sat down by the window."
+      ]
+    },
+    {
+      "vp": 1280,
+      "name": "Play focused with visible ring, >=44px",
+      "pass": true,
+      "detail": {
+        "label": "재생",
+        "testid": null,
+        "outline": "solid 2px rgba(0, 0, 0, 0)",
+        "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 2px, rgb(15, 37, 64) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+        "visible": true,
+        "w": 56,
+        "h": 56
+      }
+    },
+    {
+      "vp": 1280,
+      "name": "overflow 0",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "vp": 1280,
+      "name": "status visible below Play within viewport",
+      "pass": true,
+      "detail": {
+        "box": {
+          "x": 301,
+          "y": 237.5,
+          "width": 678,
+          "height": 18
+        },
+        "pbox": {
+          "x": 301,
+          "y": 173.5,
+          "width": 56,
+          "height": 56
+        }
+      }
+    },
+    {
+      "vp": 1280,
+      "name": "Play retry clears at start and after success",
+      "pass": true,
+      "detail": {
+        "sC0": {
+          "status": [],
+          "playLabel": "정지",
+          "spoken": [
+            "The cats sat down by the window.",
+            "The cats sat down by the window.",
+            "The cats sat down by the window.",
+            "The cats sat down by the window."
+          ],
+          "writes": [
+            "noteReplay",
+            "noteReplay",
+            "noteReplay"
+          ],
+          "fetches": 0,
+          "overflow": 0
+        },
+        "sC": {
+          "status": [],
+          "playLabel": "재생",
+          "spoken": [
+            "The cats sat down by the window.",
+            "The cats sat down by the window.",
+            "The cats sat down by the window.",
+            "The cats sat down by the window.",
+            "The cats sat down by the window."
+          ],
+          "writes": [
+            "noteReplay",
+            "noteReplay",
+            "noteReplay"
+          ],
+          "fetches": 0,
+          "overflow": 0
+        }
+      }
+    },
+    {
+      "vp": 1280,
+      "name": "Space retry clears, same sentence",
+      "pass": true,
+      "detail": [
+        "The cats sat down by the window.",
+        "The cats sat down by the window."
+      ]
+    },
+    {
+      "vp": 1280,
+      "name": "old play late error does not mark new play",
+      "pass": true,
+      "detail": {
+        "status": [],
+        "playLabel": "정지",
+        "spoken": [
+          "The cats sat down by the window.",
+          "The cats sat down by the window.",
+          "The cats sat down by the window.",
+          "The cats sat down by the window.",
+          "The cats sat down by the window.",
+          "The cats sat down by the window.",
+          "The cats sat down by the window.",
+          "The cats sat down by the window.",
+          "The cats sat down by the window."
+        ],
+        "writes": [
+          "noteReplay",
+          "noteReplay",
+          "noteReplay",
+          "noteReplay",
+          "noteReplay",
+          "noteReplay",
+          "noteReplay"
+        ],
+        "fetches": 0,
+        "overflow": 0
+      }
+    },
+    {
+      "vp": 1280,
+      "name": "user stop (interrupted) is not failure",
+      "pass": true,
+      "detail": {
+        "status": [],
+        "playLabel": "재생",
+        "spoken": [
+          "The cats sat down by the window.",
+          "The cats sat down by the window.",
+          "The cats sat down by the window.",
+          "The cats sat down by the window.",
+          "The cats sat down by the window.",
+          "The cats sat down by the window.",
+          "The cats sat down by the window.",
+          "The cats sat down by the window.",
+          "The cats sat down by the window."
+        ],
+        "writes": [
+          "noteReplay",
+          "noteReplay",
+          "noteReplay",
+          "noteReplay",
+          "noteReplay",
+          "noteReplay",
+          "noteReplay"
+        ],
+        "fetches": 0,
+        "overflow": 0
+      }
+    },
+    {
+      "vp": 1280,
+      "name": "old question late error: no status on new question",
+      "pass": true,
+      "detail": {
+        "status": [],
+        "playLabel": "재생",
+        "spoken": [
+          "The cats sat down by the window.",
+          "The cats sat down by the window.",
+          "The cats sat down by the window.",
+          "The cats sat down by the window.",
+          "The cats sat down by the window.",
+          "The cats sat down by the window.",
+          "The cats sat down by the window.",
+          "The cats sat down by the window.",
+          "The cats sat down by the window.",
+          "The cats sat down by the window."
+        ],
+        "writes": [
+          "noteReplay",
+          "noteReplay",
+          "noteReplay",
+          "noteReplay",
+          "noteReplay",
+          "noteReplay",
+          "noteReplay",
+          "noteReplay",
+          "skip"
+        ],
+        "fetches": 0,
+        "overflow": 0
+      }
+    },
+    {
+      "vp": 1280,
+      "name": "unmount + late error: no page errors",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "vp": 1280,
+      "name": "writes: only existing per-play noteReplay (9 deliberate plays: A1 B1 C1 D2 E2 F1 G1) + skip; no submit/hint/neural/fetch",
+      "pass": true,
+      "detail": {
+        "writes": [
+          "noteReplay",
+          "noteReplay",
+          "noteReplay",
+          "noteReplay",
+          "noteReplay",
+          "noteReplay",
+          "noteReplay",
+          "noteReplay",
+          "skip",
+          "noteReplay"
+        ],
+        "fetches": 0
+      }
+    },
+    {
+      "vp": 1280,
+      "name": "neuralSupported=false: status still shown",
+      "pass": true,
+      "detail": {
+        "noVoicePicker": true,
+        "sH": {
+          "status": [
+            {
+              "role": "status",
+              "text": "이 기기 음성으로 문장을 읽지 못했어요. 재생 버튼이나 Space 를 눌러 다시 들어 보세요."
+            }
+          ],
+          "playLabel": "재생",
+          "spoken": [
+            "The cats sat down by the window."
+          ],
+          "writes": [
+            "noteReplay"
+          ],
+          "fetches": 0,
+          "overflow": 0
+        }
+      }
+    },
+    {
+      "vp": 1440,
+      "name": "Tab reaches Play with strict visible focus",
+      "pass": true,
+      "detail": {
+        "label": "재생",
+        "testid": null,
+        "outline": "solid 2px rgba(0, 0, 0, 0)",
+        "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 2px, rgb(15, 37, 64) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+        "visible": true,
+        "w": 56,
+        "h": 56
+      }
+    },
+    {
+      "vp": 1440,
+      "name": "single play onerror → role=status near Play",
+      "pass": true,
+      "detail": {
+        "status": [
+          {
+            "role": "status",
+            "text": "이 기기 음성으로 문장을 읽지 못했어요. 재생 버튼이나 Space 를 눌러 다시 들어 보세요."
+          }
+        ],
+        "playLabel": "재생",
+        "spoken": [
+          "The cats sat down by the window."
+        ],
+        "writes": [
+          "noteReplay"
+        ],
+        "fetches": 0,
+        "overflow": 0
+      }
+    },
+    {
+      "vp": 1440,
+      "name": "repeat onerror → role=status, busy cleared",
+      "pass": true,
+      "detail": {
+        "status": [
+          {
+            "role": "status",
+            "text": "이 기기 음성으로 문장을 읽지 못했어요. 재생 버튼이나 Space 를 눌러 다시 들어 보세요."
+          }
+        ],
+        "playLabel": "재생",
+        "spoken": [
+          "The cats sat down by the window.",
+          "The cats sat down by the window.",
+          "The cats sat down by the window."
+        ],
+        "writes": [
+          "noteReplay",
+          "noteReplay"
+        ],
+        "fetches": 0,
+        "overflow": 0
+      }
+    },
+    {
+      "vp": 1440,
+      "name": "no raw error text",
+      "pass": true,
+      "detail": "이 기기 음성으로 문장을 읽지 못했어요. 재생 버튼이나 Space 를 눌러 다시 들어 보세요."
+    },
+    {
+      "vp": 1440,
+      "name": "no auto retry (spoken = 1 single + 2 repeat)",
+      "pass": true,
+      "detail": [
+        "The cats sat down by the window.",
+        "The cats sat down by the window.",
+        "The cats sat down by the window."
+      ]
+    },
+    {
+      "vp": 1440,
+      "name": "Play focused with visible ring, >=44px",
+      "pass": true,
+      "detail": {
+        "label": "재생",
+        "testid": null,
+        "outline": "solid 2px rgba(0, 0, 0, 0)",
+        "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 2px, rgb(15, 37, 64) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+        "visible": true,
+        "w": 56,
+        "h": 56
+      }
+    },
+    {
+      "vp": 1440,
+      "name": "overflow 0",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "vp": 1440,
+      "name": "status visible below Play within viewport",
+      "pass": true,
+      "detail": {
+        "box": {
+          "x": 381,
+          "y": 237.5,
+          "width": 678,
+          "height": 18
+        },
+        "pbox": {
+          "x": 381,
+          "y": 173.5,
+          "width": 56,
+          "height": 56
+        }
+      }
+    },
+    {
+      "vp": 1440,
+      "name": "Play retry clears at start and after success",
+      "pass": true,
+      "detail": {
+        "sC0": {
+          "status": [],
+          "playLabel": "정지",
+          "spoken": [
+            "The cats sat down by the window.",
+            "The cats sat down by the window.",
+            "The cats sat down by the window.",
+            "The cats sat down by the window."
+          ],
+          "writes": [
+            "noteReplay",
+            "noteReplay",
+            "noteReplay"
+          ],
+          "fetches": 0,
+          "overflow": 0
+        },
+        "sC": {
+          "status": [],
+          "playLabel": "재생",
+          "spoken": [
+            "The cats sat down by the window.",
+            "The cats sat down by the window.",
+            "The cats sat down by the window.",
+            "The cats sat down by the window.",
+            "The cats sat down by the window."
+          ],
+          "writes": [
+            "noteReplay",
+            "noteReplay",
+            "noteReplay"
+          ],
+          "fetches": 0,
+          "overflow": 0
+        }
+      }
+    },
+    {
+      "vp": 1440,
+      "name": "Space retry clears, same sentence",
+      "pass": true,
+      "detail": [
+        "The cats sat down by the window.",
+        "The cats sat down by the window."
+      ]
+    },
+    {
+      "vp": 1440,
+      "name": "old play late error does not mark new play",
+      "pass": true,
+      "detail": {
+        "status": [],
+        "playLabel": "정지",
+        "spoken": [
+          "The cats sat down by the window.",
+          "The cats sat down by the window.",
+          "The cats sat down by the window.",
+          "The cats sat down by the window.",
+          "The cats sat down by the window.",
+          "The cats sat down by the window.",
+          "The cats sat down by the window.",
+          "The cats sat down by the window.",
+          "The cats sat down by the window."
+        ],
+        "writes": [
+          "noteReplay",
+          "noteReplay",
+          "noteReplay",
+          "noteReplay",
+          "noteReplay",
+          "noteReplay",
+          "noteReplay"
+        ],
+        "fetches": 0,
+        "overflow": 0
+      }
+    },
+    {
+      "vp": 1440,
+      "name": "user stop (interrupted) is not failure",
+      "pass": true,
+      "detail": {
+        "status": [],
+        "playLabel": "재생",
+        "spoken": [
+          "The cats sat down by the window.",
+          "The cats sat down by the window.",
+          "The cats sat down by the window.",
+          "The cats sat down by the window.",
+          "The cats sat down by the window.",
+          "The cats sat down by the window.",
+          "The cats sat down by the window.",
+          "The cats sat down by the window.",
+          "The cats sat down by the window."
+        ],
+        "writes": [
+          "noteReplay",
+          "noteReplay",
+          "noteReplay",
+          "noteReplay",
+          "noteReplay",
+          "noteReplay",
+          "noteReplay"
+        ],
+        "fetches": 0,
+        "overflow": 0
+      }
+    },
+    {
+      "vp": 1440,
+      "name": "old question late error: no status on new question",
+      "pass": true,
+      "detail": {
+        "status": [],
+        "playLabel": "재생",
+        "spoken": [
+          "The cats sat down by the window.",
+          "The cats sat down by the window.",
+          "The cats sat down by the window.",
+          "The cats sat down by the window.",
+          "The cats sat down by the window.",
+          "The cats sat down by the window.",
+          "The cats sat down by the window.",
+          "The cats sat down by the window.",
+          "The cats sat down by the window.",
+          "The cats sat down by the window."
+        ],
+        "writes": [
+          "noteReplay",
+          "noteReplay",
+          "noteReplay",
+          "noteReplay",
+          "noteReplay",
+          "noteReplay",
+          "noteReplay",
+          "noteReplay",
+          "skip"
+        ],
+        "fetches": 0,
+        "overflow": 0
+      }
+    },
+    {
+      "vp": 1440,
+      "name": "unmount + late error: no page errors",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "vp": 1440,
+      "name": "writes: only existing per-play noteReplay (9 deliberate plays: A1 B1 C1 D2 E2 F1 G1) + skip; no submit/hint/neural/fetch",
+      "pass": true,
+      "detail": {
+        "writes": [
+          "noteReplay",
+          "noteReplay",
+          "noteReplay",
+          "noteReplay",
+          "noteReplay",
+          "noteReplay",
+          "noteReplay",
+          "noteReplay",
+          "skip",
+          "noteReplay"
+        ],
+        "fetches": 0
+      }
+    },
+    {
+      "vp": 1440,
+      "name": "neuralSupported=false: status still shown",
+      "pass": true,
+      "detail": {
+        "noVoicePicker": true,
+        "sH": {
+          "status": [
+            {
+              "role": "status",
+              "text": "이 기기 음성으로 문장을 읽지 못했어요. 재생 버튼이나 Space 를 눌러 다시 들어 보세요."
+            }
+          ],
+          "playLabel": "재생",
+          "spoken": [
+            "The cats sat down by the window."
+          ],
+          "writes": [
+            "noteReplay"
+          ],
+          "fetches": 0,
+          "overflow": 0
+        }
+      }
+    }
+  ],
+  "pass": 32,
+  "fail": 0,
+  "results": [
+    {
+      "vp": 1280,
+      "step": "single+repeat onerror",
+      "sA": {
+        "status": [
+          {
+            "role": "status",
+            "text": "이 기기 음성으로 문장을 읽지 못했어요. 재생 버튼이나 Space 를 눌러 다시 들어 보세요."
+          }
+        ],
+        "playLabel": "재생",
+        "spoken": [
+          "The cats sat down by the window."
+        ],
+        "writes": [
+          "noteReplay"
+        ],
+        "fetches": 0,
+        "overflow": 0
+      },
+      "sB": {
+        "status": [
+          {
+            "role": "status",
+            "text": "이 기기 음성으로 문장을 읽지 못했어요. 재생 버튼이나 Space 를 눌러 다시 들어 보세요."
+          }
+        ],
+        "playLabel": "재생",
+        "spoken": [
+          "The cats sat down by the window.",
+          "The cats sat down by the window.",
+          "The cats sat down by the window."
+        ],
+        "writes": [
+          "noteReplay",
+          "noteReplay"
+        ],
+        "fetches": 0,
+        "overflow": 0
+      },
+      "fB": {
+        "label": "재생",
+        "testid": null,
+        "outline": "solid 2px rgba(0, 0, 0, 0)",
+        "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 2px, rgb(15, 37, 64) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+        "visible": true,
+        "w": 56,
+        "h": 56
+      }
+    },
+    {
+      "vp": 1280,
+      "errors": []
+    },
+    {
+      "vp": 1440,
+      "step": "single+repeat onerror",
+      "sA": {
+        "status": [
+          {
+            "role": "status",
+            "text": "이 기기 음성으로 문장을 읽지 못했어요. 재생 버튼이나 Space 를 눌러 다시 들어 보세요."
+          }
+        ],
+        "playLabel": "재생",
+        "spoken": [
+          "The cats sat down by the window."
+        ],
+        "writes": [
+          "noteReplay"
+        ],
+        "fetches": 0,
+        "overflow": 0
+      },
+      "sB": {
+        "status": [
+          {
+            "role": "status",
+            "text": "이 기기 음성으로 문장을 읽지 못했어요. 재생 버튼이나 Space 를 눌러 다시 들어 보세요."
+          }
+        ],
+        "playLabel": "재생",
+        "spoken": [
+          "The cats sat down by the window.",
+          "The cats sat down by the window.",
+          "The cats sat down by the window."
+        ],
+        "writes": [
+          "noteReplay",
+          "noteReplay"
+        ],
+        "fetches": 0,
+        "overflow": 0
+      },
+      "fB": {
+        "label": "재생",
+        "testid": null,
+        "outline": "solid 2px rgba(0, 0, 0, 0)",
+        "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 2px, rgb(15, 37, 64) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+        "visible": true,
+        "w": 56,
+        "h": 56
+      }
+    },
+    {
+      "vp": 1440,
+      "errors": []
+    }
+  ]
+}

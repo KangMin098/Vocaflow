@@ -13,6 +13,10 @@
 //
 // 신경망 합성이 실패하면(다운로드 실패·WASM 미지원) 그 자리에서 시스템 음성으로 되돌린다 —
 // 받아쓰기 도중 소리가 안 나는 것보다 목소리가 바뀌는 편이 낫다.
+//
+// 기기 음성이 발화 오류(onerror)를 내면 AudioController 는 resolve 로 끝난다 — 그대로면 버튼만
+// 조용히 「재생」으로 돌아간다. 그래서 최신 재생의 오류만 speechFailed 로 알린다. 정지·문항 전환이
+// 끊은 발화(interrupted · canceled), 옛 재생, 화면 이탈 뒤 오류는 실패가 아니다. 자동 재시도·엔진 전환은 없다.
 
 'use client'
 
@@ -61,6 +65,11 @@ function withTimeout(p: Promise<void>, ms: number): { promise: Promise<void>; ca
   return { promise, cancel }
 }
 
+/** 정지·새 재생이 끊어서 난 오류 — 실패가 아니다 */
+function isStopError(e: SpeechSynthesisErrorEvent | undefined): boolean {
+  return e?.error === 'interrupted' || e?.error === 'canceled'
+}
+
 export function useAudioControl() {
   const systemRef = useRef<AudioController | null>(null)
   const neuralRef = useRef<NeuralVoiceController | null>(null)
@@ -72,6 +81,8 @@ export function useAudioControl() {
   /** 신경망 음성 준비 중(첫 사용 모델 다운로드) — UI 가 침묵의 이유를 설명한다 */
   const [preparing, setPreparing] = useState(false)
   const [neuralFailed, setNeuralFailed] = useState(false)
+  /** 최신 재생에서 기기 음성이 오류를 냈다 — 다음 재생 · 정지 · 엔진 선택 때 지운다 */
+  const [speechFailed, setSpeechFailed] = useState(false)
   const generation = useRef(0)
   const mounted = useRef(true)
   const timeoutRef = useRef<ReturnType<typeof withTimeout> | null>(null)
@@ -80,6 +91,12 @@ export function useAudioControl() {
   engineRef.current = engine
   failedRef.current = neuralFailed
   const current = useCallback((gen: number) => mounted.current && gen === generation.current, [])
+  const failIfCurrent = useCallback(
+    (gen: number) => (e: SpeechSynthesisErrorEvent) => {
+      if (!isStopError(e) && current(gen)) setSpeechFailed(true)
+    },
+    [current],
+  )
   const invalidate = useCallback(() => {
     generation.current += 1
     timeoutRef.current?.cancel()
@@ -122,6 +139,7 @@ export function useAudioControl() {
     setIteration(0)
     setEngine(next)
     setNeuralFailed(false)
+    setSpeechFailed(false)
     if (typeof window !== 'undefined') window.localStorage.setItem(PREF_KEY, next)
   }, [invalidate])
 
@@ -131,6 +149,7 @@ export function useAudioControl() {
     setIsPlaying(false)
     setIteration(0)
     setPreparing(false)
+    setSpeechFailed(false)
   }, [invalidate])
 
   const play = useCallback(
@@ -140,6 +159,7 @@ export function useAudioControl() {
       setIsPlaying(true)
       setIteration(0)
       setPreparing(false)
+      setSpeechFailed(false)
       try {
         if (engineRef.current === 'neural' && neuralRef.current && !failedRef.current) {
           setPreparing(true)
@@ -165,13 +185,13 @@ export function useAudioControl() {
             failedRef.current = true
           }
         }
-        if (current(gen)) await systemRef.current?.speak({ text, rate, voiceURI })
+        if (current(gen)) await systemRef.current?.speak({ text, rate, voiceURI, onError: failIfCurrent(gen) })
       } finally {
         // 어떤 경로로 끝나든 **반드시** 푼다. 여기서 안 풀면 버튼이 영영 안 눌린다.
         if (current(gen)) { setIsPlaying(false); setPreparing(false) }
       }
     },
-    [current, invalidate],
+    [current, invalidate, failIfCurrent],
   )
 
   const repeat = useCallback(
@@ -186,6 +206,7 @@ export function useAudioControl() {
       const gen = invalidate()
       setIsPlaying(true)
       setIteration(0)
+      setSpeechFailed(false)
       try {
         if (engineRef.current === 'neural' && neuralRef.current && !failedRef.current) {
           setPreparing(true)
@@ -214,12 +235,12 @@ export function useAudioControl() {
             failedRef.current = true
           }
         }
-        if (current(gen)) await systemRef.current?.repeat(text, times, rate, pauseMs, voiceURI, (iteration) => { if (current(gen)) setIteration(iteration) })
+        if (current(gen)) await systemRef.current?.repeat(text, times, rate, pauseMs, voiceURI, (iteration) => { if (current(gen)) setIteration(iteration) }, failIfCurrent(gen))
       } finally {
         if (current(gen)) { setIsPlaying(false); setPreparing(false); setIteration(0) }
       }
     },
-    [current, invalidate],
+    [current, invalidate, failIfCurrent],
   )
 
   /** 다음 문항 문장 선합성 — 재생 버튼을 눌렀을 때의 침묵 제거. */
@@ -243,5 +264,6 @@ export function useAudioControl() {
     neuralSupported: isPiperSupported(),
     preparing,
     neuralFailed,
+    speechFailed,
   }
 }
