@@ -3,11 +3,11 @@
   "sources": [
     {
       "path": "apps/web/src/components/library/browse/SavedReadingGoals.tsx",
-      "sha256": "145cfacf36c9af7bc944ebe90041bf178805c4f15a90d80ae1cf185b3a21e792"
+      "sha256": "cee0d3ba0eea7e52378a326e482ab6db0329f588088fe01bbe7724fd4dcd4d49"
     },
     {
       "path": "apps/web/src/lib/learner/reading-goals/controller.ts",
-      "sha256": "7c1dca3563d2805e38dde3ccf85917da2aa42212cc299baa6bd6a3dfad01d5ea"
+      "sha256": "79a65abd4a4930bad290f2cf70e9c3c11c8320af559244f2fa545e8941bb1a3f"
     },
     {
       "path": "apps/web/src/lib/learner/reading-goals/template.ts",
@@ -15,11 +15,11 @@
     },
     {
       "path": "apps/web/src/lib/learner/reading-goals/validation.ts",
-      "sha256": "44e69a94b3e84f5c2b118deda4dd865ff65200c3d00652f0c60209755a21948f"
+      "sha256": "6894f5e831f12c30e9a83e640079199834aacce8ba21b6d10dcb1a15c226b9de"
     },
     {
       "path": "apps/web/src/lib/learner/reading-goals/types.ts",
-      "sha256": "4fa383b46f2410bddefb7e392696be7a0433938952db3e67a77d28aa40077c84"
+      "sha256": "cf81f01b58296d0cd030e926d53c1cf666bbe3683fdf34000ad262f8fd1b0638"
     }
   ],
   "doubles": [
@@ -348,7 +348,7 @@
     },
     {
       "file": "pc1280-8-goal-history.png",
-      "sha256": "094ed2dbf0bf258448916258f7a93ff1dd9dd4ffddcaf936764fd1e2e7d3a865"
+      "sha256": "2676f7bbc96b10dc339d641ec7ed7150f7ea64d193add64e4c7a7fc276ea3dce"
     },
     {
       "file": "pc1440-1-signed-out.png",
@@ -380,7 +380,7 @@
     },
     {
       "file": "pc1440-8-goal-history.png",
-      "sha256": "a4a2969ea6ba9141c538151be636080271799733706c7e26e79839a87873d87b"
+      "sha256": "22c31d5f5b6c533d2943daf841aa9ec90cfc5d75b7a24eb08cbae6cc01936566"
     }
   ]
 }

@@ -21,7 +21,7 @@ const createReq = { requestKey: key(1), action: 'create' as const, goalId: null,
 function deferredPort() {
   const calls: Array<{ kind: string; arg: unknown; resolve: (v: unknown) => void; reject: (e: unknown) => void }> = []
   const rec = (kind: string, arg?: unknown) => new Promise<never>((resolve, reject) => calls.push({ kind, arg, resolve: resolve as (v: unknown) => void, reject }))
-  const port: ReadingGoalPort = { load: () => rec('load'), append: (r) => rec('append', r), statusByRequestKey: (k) => rec('status', k) }
+  const port: ReadingGoalPort = { load: (o) => rec('load', o), append: (o, r) => rec('append', { o, r }), statusByRequestKey: (o, k) => rec('status', { o, k }) }
   let n = 0
   return { port, calls, newKey: () => key(++n) }
 }
@@ -45,31 +45,31 @@ describe('validation', () => {
     expect(isRevision({ ...rev(1, 'create', key(1)), templateId: 'X' })).toBe(false)
   })
   it('load: 실패 모양은 null(빈 목록으로 접지 않음)', () => {
-    expect(parseLoad({ state: 'unavailable' })).toEqual({ state: 'unavailable' })
-    expect(parseLoad({ state: 'own', ownerId: A, goals: [], history: [] })).toMatchObject({ state: 'own', goals: [] })
-    expect(parseLoad({ state: 'own', ownerId: 'x', goals: [], history: [] })).toBeNull()
-    expect(parseLoad({ state: 'own', ownerId: A, goals: [{}], history: [] })).toBeNull()
-    expect(parseLoad(null)).toBeNull()
+    expect(parseLoad({ state: 'unavailable' }, A)).toEqual({ state: 'unavailable' })
+    expect(parseLoad({ state: 'own', ownerId: A, goals: [], history: [] }, A)).toMatchObject({ state: 'own', goals: [] })
+    expect(parseLoad({ state: 'own', ownerId: 'x', goals: [], history: [] }, A)).toBeNull()
+    expect(parseLoad({ state: 'own', ownerId: A, goals: [{}], history: [] }, A)).toBeNull()
+    expect(parseLoad(null, A)).toBeNull()
   })
   it('append: 이 요청의 개정만 저장, 다른 키 · 기준이면 unconfirmed', () => {
-    expect(checkAppend({ status: 'appended', revision: rev(1, 'create', key(1)) }, createReq)).toMatchObject({ kind: 'saved' })
-    expect(checkAppend({ status: 'appended', revision: rev(1, 'create', key(2)) }, createReq)).toEqual({ kind: 'unconfirmed' })
+    expect(checkAppend({ status: 'appended', ownerId: A, revision: rev(1, 'create', key(1)) }, createReq, A)).toMatchObject({ kind: 'saved' })
+    expect(checkAppend({ status: 'appended', ownerId: A, revision: rev(1, 'create', key(2)) }, createReq, A)).toEqual({ kind: 'unconfirmed' })
     expect(revisionAnswers(rev(2, 'pause', key(5)), { ...createReq, requestKey: key(5), action: 'pause', goalId: G, expectedPreviousRevision: 2 })).toBe(false)
-    expect(checkAppend('x', createReq)).toEqual({ kind: 'unconfirmed' })
-    expect(checkAppend({ status: 'invalid' }, createReq)).toEqual({ kind: 'invalid' })
+    expect(checkAppend('x', createReq, A)).toEqual({ kind: 'unconfirmed' })
+    expect(checkAppend({ status: 'invalid' }, createReq, A)).toEqual({ kind: 'invalid' })
   })
   it('key status: 같은 키 다른 본문 → conflict, 다른 키 → unavailable', () => {
-    expect(checkKeyStatus({ status: 'found', revision: rev(1, 'create', key(1)) }, createReq)).toMatchObject({ kind: 'saved' })
-    expect(checkKeyStatus({ status: 'found', revision: { ...rev(1, 'create', key(1)), templateVersion: 2 } }, createReq)).toMatchObject({ kind: 'conflict' })
-    expect(checkKeyStatus({ status: 'found', revision: rev(1, 'create', key(9)) }, createReq)).toEqual({ kind: 'unavailable' })
-    expect(checkKeyStatus({ status: 'absent' }, createReq)).toEqual({ kind: 'absent' })
+    expect(checkKeyStatus({ status: 'found', ownerId: A, revision: rev(1, 'create', key(1)) }, createReq, A)).toMatchObject({ kind: 'saved' })
+    expect(checkKeyStatus({ status: 'found', ownerId: A, revision: { ...rev(1, 'create', key(1)), templateVersion: 2 } }, createReq, A)).toMatchObject({ kind: 'conflict' })
+    expect(checkKeyStatus({ status: 'found', ownerId: A, revision: rev(1, 'create', key(9)) }, createReq, A)).toEqual({ kind: 'unavailable' })
+    expect(checkKeyStatus({ status: 'absent', ownerId: A }, createReq, A)).toEqual({ kind: 'absent' })
   })
 })
 
 describe('controller', () => {
   it('동기 상태 전이 — 같은 틱 두 번 confirm 은 append 1회 · 키 유지', async () => {
     const p = deferredPort()
-    const c = new ReadingGoalController(p.port, p.newKey)
+    const c = new ReadingGoalController(p.port, p.newKey, A, () => true)
     void c.load()
     p.calls[0].resolve({ state: 'own', ownerId: A, goals: [], history: [] })
     await flush()
@@ -83,7 +83,7 @@ describe('controller', () => {
 
   it('unconfirmed 에서는 confirm(재전송) 불가 — 상태 읽기 먼저', async () => {
     const p = deferredPort()
-    const c = new ReadingGoalController(p.port, p.newKey)
+    const c = new ReadingGoalController(p.port, p.newKey, A, () => true)
     void c.load()
     p.calls[0].resolve({ state: 'own', ownerId: A, goals: [], history: [] })
     await flush()
@@ -104,19 +104,66 @@ describe('controller', () => {
       append: () => { throw new Error('x') },
       statusByRequestKey: () => { throw new Error('x') },
     }
-    const c = new ReadingGoalController(thrower, () => key(1))
+    const c = new ReadingGoalController(thrower, () => key(1), A, () => true)
     await c.load()
     expect(c.getSnapshot().view).toBe('unavailable')
   })
 
   it('dispose 뒤 응답은 버린다', async () => {
     const p = deferredPort()
-    const c = new ReadingGoalController(p.port, p.newKey)
+    const c = new ReadingGoalController(p.port, p.newKey, A, () => true)
     void c.load()
     c.dispose()
     p.calls[0].resolve({ state: 'own', ownerId: A, goals: [rev(1, 'create', key(1))], history: [] })
     await flush()
     expect(c.getSnapshot().view).toBe('loading')
+  })
+})
+
+describe('주인 결속 · 관문(Root F)', () => {
+  it('응답 ownerId 가 다르거나 없으면 거부(owner_mismatch) — load · append · status', () => {
+    expect(parseLoad({ state: 'own', ownerId: 'bbbbbbbb-0000-4000-8000-00000000000b', goals: [], history: [] }, A)).toBe('owner_mismatch')
+    expect(checkAppend({ status: 'appended', ownerId: 'bbbbbbbb-0000-4000-8000-00000000000b', revision: rev(1, 'create', key(1)) }, createReq, A)).toEqual({ kind: 'owner_mismatch' })
+    expect(checkAppend({ status: 'replayed', revision: rev(1, 'create', key(1)) }, createReq, A)).toEqual({ kind: 'owner_mismatch' })
+    expect(checkAppend({ status: 'conflict', current: rev(1, 'create', key(9)) }, createReq, A)).toEqual({ kind: 'owner_mismatch' })
+    expect(checkKeyStatus({ status: 'absent' }, createReq, A)).toEqual({ kind: 'owner_mismatch' })
+    expect(checkKeyStatus({ status: 'found', ownerId: 'x', revision: rev(1, 'create', key(1)) }, createReq, A)).toEqual({ kind: 'owner_mismatch' })
+  })
+
+  it('두 번째 create 의 conflict(기존 목표 최신 개정)는 같은 템플릿일 때만 충돌로 인정', () => {
+    const existing = rev(2, 'pause', key(50))
+    expect(checkAppend({ status: 'conflict', ownerId: A, current: existing }, createReq, A)).toEqual({ kind: 'conflict', current: existing })
+  })
+
+  it('관문이 닫히면 load · append · status 모두 포트 0, 포트에는 expectedOwnerId 를 넘긴다', async () => {
+    const p = deferredPort()
+    let open = true
+    const c = new ReadingGoalController(p.port, p.newKey, A, () => open)
+    void c.load()
+    expect(p.calls[0]).toMatchObject({ kind: 'load', arg: A })
+    p.calls[0].resolve({ state: 'own', ownerId: A, goals: [rev(1, 'create', key(1))], history: [] })
+    await flush()
+    open = false
+    c.change(G, 'pause')
+    c.draftCreate()
+    c.confirm(CREATE_OP)
+    void c.load()
+    expect(p.calls).toHaveLength(1)
+    open = true
+    c.change(G, 'pause')
+    expect(p.calls[1]).toMatchObject({ kind: 'append', arg: { o: A } })
+  })
+
+  it('dispose 된 컨트롤러는 붙잡힌 핸들러로도 포트 0', async () => {
+    const p = deferredPort()
+    const c = new ReadingGoalController(p.port, p.newKey, A, () => true)
+    void c.load()
+    p.calls[0].resolve({ state: 'own', ownerId: A, goals: [rev(1, 'create', key(1))], history: [] })
+    await flush()
+    const retained = () => c.change(G, 'pause')
+    c.dispose()
+    retained()
+    expect(p.calls).toHaveLength(1)
   })
 })
 

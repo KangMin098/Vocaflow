@@ -34,7 +34,7 @@ let root = null
 window.__mount = (viewerId) => {
   if (root) flushSync(() => root.unmount())
   root = createRoot(document.getElementById('root'))
-  const port = { load: () => rec('load'), append: (r) => rec('append', r), statusByRequestKey: (k) => rec('status', k) }
+  const port = { load: (o) => rec('load', o), append: (o, r) => rec('append', { o, r }), statusByRequestKey: (o, k) => rec('status', { o, k }) }
   flushSync(() => root.render(createElement('div', { style: { maxWidth: '720px', margin: '0 auto', padding: '32px 24px' } }, createElement(SavedReadingGoals, { viewerId, port, authSource, newRequestKey: () => '00000000-0000-4000-8000-' + String(++n).padStart(12, '0') }))))
 }
 window.__ready = true`
@@ -146,7 +146,7 @@ for (const width of [1280, 1440]) {
   await mount(A, { state: 'own', ownerId: A, goals: [R1], history: [R1] })
   await page.getByRole('button', { name: '잠시 멈추기' }).click()
   await tick()
-  await settleLast({ status: 'conflict', current: R2 })
+  await settleLast({ status: 'conflict', ownerId: A, current: R2 })
   await common('충돌')
   await shot('7-conflict')
 

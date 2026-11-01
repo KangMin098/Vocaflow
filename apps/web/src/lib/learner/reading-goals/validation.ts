@@ -40,11 +40,12 @@ export function isRevision(v: unknown): v is ReadingGoalRevision {
   return typeof v.recordedAt === 'string' && !Number.isNaN(Date.parse(v.recordedAt))
 }
 
-/** load 결과 — 모양이 틀리면 null(호출 쪽이 unavailable 로 다룬다) */
-export function parseLoad(v: unknown): ReadingGoalLoad | null {
+/** load 결과 — 모양이 틀리면 null(호출 쪽이 unavailable 로 다룬다), 다른 주인이면 'owner_mismatch' */
+export function parseLoad(v: unknown, expectedOwnerId: string): ReadingGoalLoad | null | 'owner_mismatch' {
   if (!isObj(v)) return null
   if (v.state === 'signed_out' || v.state === 'unavailable') return { state: v.state }
   if (v.state !== 'own' || !isLowerUuid(v.ownerId) || !Array.isArray(v.goals) || !Array.isArray(v.history)) return null
+  if (v.ownerId !== expectedOwnerId) return 'owner_mismatch'
   if (!v.goals.every(isRevision) || !v.history.every(isRevision)) return null
   return { state: 'own', ownerId: v.ownerId, goals: v.goals.map((r) => ({ ...r })), history: v.history.map((r) => ({ ...r })) }
 }
@@ -67,17 +68,25 @@ export type CheckedAppend =
   | { kind: 'unconfirmed' }
   | { kind: 'invalid' }
   | { kind: 'signed_out' }
+  /** 서버가 확인한 주인이 기대한 주인과 다르다 — 표시 · 상태 갱신 · 다음 요청 전에 거부 */
+  | { kind: 'owner_mismatch' }
+
+/** 성공류 응답은 ownerId 가 기대한 주인과 같아야 한다(없으면 거부) */
+function ownerOk(r: Record<string, unknown>, expectedOwnerId: string): boolean {
+  return r.ownerId === expectedOwnerId
+}
 
 /** append 결과 판정 — 모양이 틀리거나 다른 요청의 개정이면 「확인 안 됨」(같은 키로 상태 읽기) */
-export function checkAppend(raw: unknown, req: ReadingGoalAppendRequest): CheckedAppend {
+export function checkAppend(raw: unknown, req: ReadingGoalAppendRequest, expectedOwnerId: string): CheckedAppend {
   if (!isObj(raw)) return { kind: 'unconfirmed' }
   const r = raw as Partial<ReadingGoalAppendResult> & Record<string, unknown>
+  if ((r.status === 'appended' || r.status === 'replayed' || r.status === 'conflict') && !ownerOk(r, expectedOwnerId)) return { kind: 'owner_mismatch' }
   if (r.status === 'appended' || r.status === 'replayed') {
     return isRevision(r.revision) && revisionAnswers(r.revision, req) ? { kind: 'saved', revision: { ...r.revision } } : { kind: 'unconfirmed' }
   }
   if (r.status === 'conflict') {
     const cur = r.current
-    return isRevision(cur) && (req.goalId === null || cur.goalId === req.goalId) ? { kind: 'conflict', current: { ...cur } } : { kind: 'unconfirmed' }
+    return isRevision(cur) && (req.goalId === null ? cur.templateId === req.templateId : cur.goalId === req.goalId) ? { kind: 'conflict', current: { ...cur } } : { kind: 'unconfirmed' }
   }
   if (r.status === 'invalid') return { kind: 'invalid' }
   if (r.status === 'signed_out') return { kind: 'signed_out' }
@@ -91,10 +100,12 @@ export type CheckedKeyStatus =
   | { kind: 'signed_out' }
   /** 같은 키에 다른 본문이 기록돼 있다 — 이 요청은 저장되지 않았다 */
   | { kind: 'conflict'; current: ReadingGoalRevision }
+  | { kind: 'owner_mismatch' }
 
-export function checkKeyStatus(raw: unknown, req: ReadingGoalAppendRequest): CheckedKeyStatus {
+export function checkKeyStatus(raw: unknown, req: ReadingGoalAppendRequest, expectedOwnerId: string): CheckedKeyStatus {
   if (!isObj(raw)) return { kind: 'unavailable' }
   const r = raw as Partial<ReadingGoalKeyStatus> & Record<string, unknown>
+  if ((r.status === 'found' || r.status === 'absent') && !ownerOk(r, expectedOwnerId)) return { kind: 'owner_mismatch' }
   if (r.status === 'found') {
     if (!isRevision(r.revision) || r.revision.requestKey !== req.requestKey) return { kind: 'unavailable' }
     return revisionAnswers(r.revision, req) ? { kind: 'saved', revision: { ...r.revision } } : { kind: 'conflict', current: { ...r.revision } }

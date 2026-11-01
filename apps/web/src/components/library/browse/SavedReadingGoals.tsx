@@ -53,21 +53,29 @@ const EMPTY: ReadingGoalSnapshot = { view: 'loading', ownerId: null, goals: [], 
 const noop = () => () => {}
 
 export function SavedReadingGoals({ viewerId, port, newRequestKey = defaultKey, authSource }: Props) {
-  const { status: auth } = useStoryAuthGuard(viewerId, authSource)
+  const { guard, status: auth } = useStoryAuthGuard(viewerId, authSource)
 
-  // 주인 · 포트마다 컨트롤러 하나 — 렌더 중에 바꿔 첫 렌더부터 옛 주인의 상태를 읽지 않는다
-  const ref = useRef<{ viewerId: string | null; port: ReadingGoalPort; c: ReadingGoalController | null } | null>(null)
-  if (!ref.current || ref.current.viewerId !== viewerId || ref.current.port !== port) {
-    ref.current = { viewerId, port, c: viewerId ? new ReadingGoalController(port, newRequestKey) : null }
+  // 주인 · 포트 · 인증 경계 · 인증 세대마다 컨트롤러 하나(단조) — 렌더 중에 바꿔 첫 렌더부터 옛 주인의 상태를 읽지 않는다.
+  // 컨트롤러는 만들 때의 인증 토큰으로만 열린다: 그 뒤 인증이 바뀌면(세대 증가) 영영 닫혀, 붙잡힌 옛 핸들러도 포트를 부르지 못한다.
+  const ref = useRef<{ viewerId: string | null; port: ReadingGoalPort; guard: typeof guard; gen: number; c: ReadingGoalController | null } | null>(null)
+  const gen = guard.generation
+  if (!ref.current || ref.current.viewerId !== viewerId || ref.current.port !== port || ref.current.guard !== guard || ref.current.gen !== gen) {
+    const token = guard.token()
+    const owner = viewerId
+    ref.current = { viewerId, port, guard, gen, c: owner ? new ReadingGoalController(port, newRequestKey, owner, () => guard.accepts(token, owner)) : null }
   }
   const c = ref.current.c
 
   useEffect(() => {
     if (!c) return
     c.activate()
-    void c.load()
     return () => c.dispose()
   }, [c])
+
+  // 인증이 같은 사람으로 확인된 뒤에만 처음 읽는다(확인 전 · 바뀜이면 포트 0)
+  useEffect(() => {
+    if (c && auth === 'same') void c.loadIfIdle()
+  }, [c, auth])
 
   const snap = useSyncExternalStore(c ? c.subscribe : noop, c ? c.getSnapshot : () => EMPTY, c ? c.getSnapshot : () => EMPTY)
 
@@ -93,6 +101,12 @@ export function SavedReadingGoals({ viewerId, port, newRequestKey = defaultKey, 
     body = (
       <p role="status" className={P}>
         목표를 불러오는 중이에요.
+      </p>
+    )
+  } else if (snap.view === 'owner_mismatch') {
+    body = (
+      <p role="status" className={P}>
+        다른 계정의 응답이 와서 목표를 숨겼어요. 지금 계정으로 다시 열어 주세요.
       </p>
     )
   } else if (snap.view === 'unavailable') {
