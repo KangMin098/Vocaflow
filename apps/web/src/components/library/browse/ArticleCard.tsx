@@ -21,7 +21,7 @@
 
 'use client'
 
-import { useEffect, useRef, useState, useTransition } from 'react'
+import { useLayoutEffect, useMemo, useRef, useState, useTransition } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { ArrowRight, ClipboardCheck, Clock, ExternalLink, Loader2, Target, Volume2 } from 'lucide-react'
@@ -70,22 +70,19 @@ export function ArticleCard({
 }) {
   const router = useRouter()
   const [, startTransition] = useTransition()
-  // 진행 중인 학습 시작 요청 — 이 글(article.id)에서 동시에 하나만. startTransition 의 isPending 은
-  // await 너머까지 유지되지 않으므로 실제 요청 수명을 ref(동기 잠금) + state(표시)로 따로 든다.
-  const [busy, setBusy] = useState(false)
-  const inflight = useRef(false)
-  const mounted = useRef(false)
-  const request = useRef(0)
-  useEffect(() => {
-    mounted.current = true
-    return () => {
-      // 글이 바뀌거나 사라지면 옛 요청은 무효 — 늦게 온 응답은 이동도, 새 글의 잠금 해제도 못 한다
-      mounted.current = false
-      request.current += 1
-      inflight.current = false
-      setBusy(false)
-    }
-  }, [article.id])
+  // 학습 시작 수명 — article.id 가 바뀔 때마다(A→B→A 포함) 새 객체. 같은 id 의 메타 재렌더는 같은 수명을 유지한다.
+  // 잠금(inflight)은 수명마다 따로라 늦게 끝난 옛 요청이 새 수명의 잠금을 풀 수 없다.
+  // startTransition 의 isPending 은 await 너머까지 유지되지 않으므로 표시는 「어느 수명이 진행 중인가」 state 로 든다.
+  const scope = useMemo(() => ({ id: article.id, alive: false, inflight: false }), [article.id])
+  const current = useRef(scope)
+  const [busyScope, setBusyScope] = useState<typeof scope | null>(null)
+  // 새 수명의 첫 화면부터 옛 수명의 진행 표시를 물려받지 않는다(수동 정리 전에도)
+  const busy = busyScope === scope
+  useLayoutEffect(() => {
+    scope.alive = true
+    current.current = scope
+    return () => { scope.alive = false }
+  }, [scope])
 
   const src = sourceMeta(article.source)
   const cefr = article.cefr_level
@@ -131,11 +128,11 @@ export function ArticleCard({
     // 새 탭·다운로드 등 브라우저 고유 동작은 가로채지 않는다.
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return
     e.preventDefault()
+    // 이 핸들러의 수명이 지금 마운트된 현재 수명이 아니면(옛 글 · 언마운트 뒤 붙잡힌 핸들러) 시작하지 않는다.
     // 진행 중이면 반복 클릭 · Enter(aria-disabled 의 pointer-events 로는 안 막힌다)를 버린다 — action 0 · 이동 0
-    if (inflight.current) return
-    inflight.current = true
-    setBusy(true)
-    const attempt = ++request.current
+    if (!scope.alive || current.current !== scope || scope.inflight) return
+    scope.inflight = true
+    setBusyScope(scope)
     void (async () => {
       let destination = href
       try {
@@ -144,10 +141,10 @@ export function ArticleCard({
       } catch {
         // The existing resolver can still show this public article after a start failure.
       }
-      if (!mounted.current || request.current !== attempt) return
-      // 끝나면 다시 열어 둔다(카드가 남아 있으면 다음 명시적 클릭만 새 시작) — 자동 재시도는 하지 않는다
-      inflight.current = false
-      setBusy(false)
+      if (!scope.alive || current.current !== scope) return
+      // 끝나면 이 수명만 다시 열어 둔다(카드가 남아 있으면 다음 명시적 클릭만 새 시작) — 자동 재시도는 하지 않는다
+      scope.inflight = false
+      setBusyScope((s) => (s === scope ? null : s))
       startTransition(() => router.push(destination))
     })()
   }

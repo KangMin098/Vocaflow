@@ -48,6 +48,9 @@ const base = { title: 'A quiet harbour', author: 'Staff', source: 'voa', source_
 let root = null
 window.__mount = (props) => { if (!root) root = createRoot(document.getElementById('root')); flushSync(() => root.render(createElement('div', { style: { maxWidth: '560px', padding: '24px' } }, createElement(ArticleCard, { userVLevel: 5, ...props, article: { ...base, ...props.article } })))) }
 window.__unmount = () => { flushSync(() => root.unmount()); root = null }
+// 붙잡아 둔 핸들러 — 링크 이중의 현재 React props.onClick 을 보관했다가 나중에 직접 부른다
+window.__keep = () => { const a = document.querySelector('article > a'); const k = Object.keys(a).find((x) => x.startsWith('__reactProps$')); window.__kept = a[k].onClick }
+window.__callKept = () => window.__kept({ button: 0, metaKey: false, ctrlKey: false, shiftKey: false, altKey: false, defaultPrevented: true, preventDefault() {} })
 window.__ready = true`
 
 export async function buildHarness(card: string, css = ''): Promise<string> {
@@ -205,6 +208,63 @@ for (const featured of [false, true]) {
       await settle(1, 'ok')
       await tick()
       expect((await counts()).pushes).toEqual(['/text/T-B?mode=read'])
+    })
+
+    it('Root 반례 1 — 핸들러 A 를 붙잡고 B 를 그려 효과까지 비운 뒤 A 를 부르면 action 0', async () => {
+      await mount({ article: { id: 'A' }, featured })
+      await page.evaluate(() => (window as unknown as { __keep: () => void }).__keep())
+      await mount({ article: { id: 'B' }, featured })
+      await tick()
+      await page.evaluate(() => (window as unknown as { __callKept: () => void }).__callKept())
+      await tick()
+      expect(await counts()).toEqual({ calls: [], pushes: [], native: [] })
+    })
+
+    it('Root 반례 2 — 쉬는 중 언마운트 뒤 붙잡힌 핸들러를 부르면 action 0', async () => {
+      await mount({ article: { id: 'A' }, featured })
+      await page.evaluate(() => (window as unknown as { __keep: () => void }).__keep())
+      await page.evaluate(() => (window as unknown as W).__unmount())
+      await page.evaluate(() => (window as unknown as { __callKept: () => void }).__callKept())
+      await tick()
+      expect(await counts()).toEqual({ calls: [], pushes: [], native: [] })
+    })
+
+    it('Root 반례 3 — A 진행 중 B 의 첫 화면은 진행 표시를 물려받지 않는다', async () => {
+      await mount({ article: { id: 'A' }, featured })
+      await link().focus()
+      await page.keyboard.press('Enter')
+      expect(await link().getAttribute('aria-disabled')).toBe('true')
+      const first = await page.evaluate((f) => {
+        ;(window as unknown as W).__mount({ article: { id: 'B' }, featured: f })
+        return document.querySelector('article > a')!.getAttribute('aria-disabled')
+      }, featured)
+      expect(first).toBeNull()
+    })
+
+    it('Root 반례 4 — A→B→A: 가장 오래된 A 핸들러 · 응답은 새 A 에서 시작 · 이동 · 잠금 해제 0', async () => {
+      await mount({ article: { id: 'A' }, featured })
+      await page.evaluate(() => (window as unknown as { __keep: () => void }).__keep())
+      await link().focus()
+      await page.keyboard.press('Enter') // 옛 A 진행 중
+      await mount({ article: { id: 'B' }, featured })
+      await mount({ article: { id: 'A' }, featured })
+      await tick()
+      expect(await link().getAttribute('aria-disabled')).toBeNull()
+      await page.evaluate(() => (window as unknown as { __callKept: () => void }).__callKept())
+      await tick()
+      expect((await counts()).calls).toEqual(['A'])
+      await link().focus()
+      await page.keyboard.press('Enter') // 새 A
+      await settle(0, 'ok') // 옛 A 늦은 응답
+      await tick()
+      expect(await counts()).toEqual({ calls: ['A', 'A'], pushes: [], native: [] })
+      expect(await link().getAttribute('aria-disabled')).toBe('true')
+      await page.keyboard.press('Enter')
+      await tick()
+      expect((await counts()).calls).toEqual(['A', 'A'])
+      await settle(1, 'ok')
+      await tick()
+      expect((await counts()).pushes).toEqual(['/text/T-A?mode=read'])
     })
 
     it('진행 중 언마운트 뒤 응답은 이동하지 않는다', async () => {
