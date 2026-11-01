@@ -1,0 +1,187 @@
+{
+  "url_origin": "http://127.0.0.1 (real node http server)",
+  "sources": {
+    "src/components/wordvault/ListenPanel.tsx": "cb38ccbcf12f2e0bbf8b6d2c09fadcbcd7c61149987afa2c956541bf45777d2d",
+    "src/components/wordvault/hooks/useListenQueue.ts": "4000a68ecc5b3e77cee06a0145bce2e536072ca9c213a56d7e540f33de1d3432",
+    "src/components/wordvault/hooks/useSpeech.ts": "23172e7f434bcf0baf35683e406c8c2c694c888ccd2d1a9641841fd18819e317"
+  },
+  "app_js_sha256": "b2954a1f8adc3b4be4db3b29b1b340fe7819b1872438e8ba5396b80edc592ff7",
+  "checks": [
+    {
+      "name": "1280 2x aria-pressed",
+      "ok": true,
+      "detail": "true"
+    },
+    {
+      "name": "1280 progress 2/2 shown",
+      "ok": true,
+      "detail": "2 / 2"
+    },
+    {
+      "name": "1280 2x selected list",
+      "ok": true,
+      "detail": [
+        "harbor",
+        "meadow",
+        "harbor",
+        "meadow"
+      ]
+    },
+    {
+      "name": "1280 stopped after 2 passes",
+      "ok": true,
+      "detail": {
+        "isPlaying": false,
+        "isPaused": false,
+        "index": 1,
+        "len": 0,
+        "repeat": 2
+      }
+    },
+    {
+      "name": "1280 loop advanced past one pass",
+      "ok": true,
+      "detail": 9
+    },
+    {
+      "name": "1280 keyboard reached Stop",
+      "ok": true,
+      "detail": {
+        "label": "정지",
+        "w": 44,
+        "h": 44,
+        "outline": "solid 2px rgb(113, 75, 208)",
+        "boxShadow": "none"
+      }
+    },
+    {
+      "name": "1280 Stop 44px",
+      "ok": true,
+      "detail": {
+        "label": "정지",
+        "w": 44,
+        "h": 44,
+        "outline": "solid 2px rgb(113, 75, 208)",
+        "boxShadow": "none"
+      }
+    },
+    {
+      "name": "1280 stopped by keyboard, no further speech",
+      "ok": true,
+      "detail": {
+        "before": 9,
+        "afterStop": 9
+      }
+    },
+    {
+      "name": "1280 no page errors",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "1440 2x aria-pressed",
+      "ok": true,
+      "detail": "true"
+    },
+    {
+      "name": "1440 progress 2/2 shown",
+      "ok": true,
+      "detail": "2 / 2"
+    },
+    {
+      "name": "1440 2x selected list",
+      "ok": true,
+      "detail": [
+        "harbor",
+        "meadow",
+        "harbor",
+        "meadow"
+      ]
+    },
+    {
+      "name": "1440 stopped after 2 passes",
+      "ok": true,
+      "detail": {
+        "isPlaying": false,
+        "isPaused": false,
+        "index": 1,
+        "len": 0,
+        "repeat": 2
+      }
+    },
+    {
+      "name": "1440 loop advanced past one pass",
+      "ok": true,
+      "detail": 9
+    },
+    {
+      "name": "1440 keyboard reached Stop",
+      "ok": true,
+      "detail": {
+        "label": "정지",
+        "w": 44,
+        "h": 44,
+        "outline": "solid 2px rgb(113, 75, 208)",
+        "boxShadow": "none"
+      }
+    },
+    {
+      "name": "1440 Stop 44px",
+      "ok": true,
+      "detail": {
+        "label": "정지",
+        "w": 44,
+        "h": 44,
+        "outline": "solid 2px rgb(113, 75, 208)",
+        "boxShadow": "none"
+      }
+    },
+    {
+      "name": "1440 stopped by keyboard, no further speech",
+      "ok": true,
+      "detail": {
+        "before": 9,
+        "afterStop": 9
+      }
+    },
+    {
+      "name": "1440 no page errors",
+      "ok": true,
+      "detail": []
+    }
+  ],
+  "pass": 18,
+  "fail": 0,
+  "pc": {
+    "1280": {
+      "pc-1280-idle.png": "d007ece6cbcee232f63bcf16430eb33142bac196a93eb6dfdcf05ecff21477e6",
+      "pc-1280-playing.png": "6d9932cb5bfb17416b72b1e5d77320b0ddbbe4aaf9d7088d4786c49475bd92c5",
+      "pc-1280-stop-focus.png": "1ad53645b77529e5b7d94e3af1aa2761414f6bb5c227f2cbc67b5cf97b4a3541",
+      "focus": {
+        "label": "정지",
+        "w": 44,
+        "h": 44,
+        "outline": "solid 2px rgb(113, 75, 208)",
+        "boxShadow": "none"
+      }
+    },
+    "1440": {
+      "pc-1440-idle.png": "b0318567184de780098a30f574862b05da3791feede6691d52f0a3bb33c97f97",
+      "pc-1440-playing.png": "9c628cc10e5c190b340b9caf05b77d6ba7ecec1f170b6bdeabff5bb1ecd9703f",
+      "pc-1440-stop-focus.png": "6d703f501157efc7c24814e30d530c2604cfeb303224c9f236ea0eed5e78cbe1",
+      "focus": {
+        "label": "정지",
+        "w": 44,
+        "h": 44,
+        "outline": "solid 2px rgb(113, 75, 208)",
+        "boxShadow": "none"
+      }
+    }
+  },
+  "not_run": [
+    "actual device sound",
+    "OS voices",
+    "human learner effect",
+    "real Auth/DB"
+  ]
+}

@@ -330,7 +330,8 @@ export function ListenPanel({
           ))}
         </SettingGroup>
 
-        <SettingGroup label="반복">
+        {/* 목록 반복 — 낱말 하나가 아니라 고른 목록 전체를 1번·2번·멈출 때까지 되풀이한다 */}
+        <SettingGroup label="목록 반복">
           {REPEAT_OPTS.map((opt) => (
             <OptBtn
               key={opt.value}
@@ -349,7 +350,7 @@ export function ListenPanel({
 // ─── 보조 컴포넌트 ───
 function SettingGroup({ label, children }: { label: string; children: React.ReactNode }) {
   return (
-    <div className="flex flex-col gap-s-2">
+    <div role="group" aria-label={label} className="flex flex-col gap-s-2">
       <div className="font-display text-[11px] font-semibold uppercase tracking-[0.05em] text-t3">
         {label}
       </div>
@@ -371,6 +372,7 @@ function OptBtn({
     <button
       type="button"
       onClick={onClick}
+      aria-pressed={active}
       // ⚠️ 실측 26px 였다(기준 44px) — 속도·간격·반복·내용 칩 **8종 전부**.
       //    칩 자체를 44px 로 키우면 설정 줄이 두 배가 돼 화면을 잡아먹는다.
       //    → 보이는 알약은 그대로 두고 **세로 패딩으로 히트영역만** 44px 로 만든다.
