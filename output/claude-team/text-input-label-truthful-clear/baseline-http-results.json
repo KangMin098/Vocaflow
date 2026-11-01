@@ -1,0 +1,177 @@
+{
+  "mode": "baseline-3171f72cf",
+  "url": "http://127.0.0.1:62958/index.html",
+  "observed_at": "2026-11-01T09:15:15.874Z",
+  "viewports": {
+    "1280": {
+      "checks": [
+        {
+          "name": "label click focuses textarea",
+          "pass": false,
+          "detail": {
+            "tag": "BODY",
+            "text": "새 스크립트 추가직접 입력 · 파일 · URL허브— 새",
+            "label": null,
+            "visible": false,
+            "outline": "none 3px rgb(26, 23, 20)",
+            "shadow": "none",
+            "h": 1439,
+            "w": 1280
+          }
+        },
+        {
+          "name": "min-length text associated via aria-describedby",
+          "pass": false,
+          "detail": ""
+        },
+        {
+          "name": "no false 자동 감지: 영어 for Korean text",
+          "pass": false,
+          "detail": "안녕하세요 반갑습니다2 단어·11 / 50,000·자동 감지: 영어지우기"
+        },
+        {
+          "name": "truthful English-text instruction",
+          "pass": false,
+          "detail": "안녕하세요 반갑습니다2 단어·11 / 50,000·자동 감지: 영어지우기"
+        },
+        {
+          "name": "Tab reaches 지우기 with strict visible focus and ≥44px",
+          "pass": false,
+          "detail": {
+            "tag": "BUTTON",
+            "text": "지우기",
+            "label": null,
+            "visible": true,
+            "outline": "solid 2px rgb(15, 37, 64)",
+            "shadow": "none",
+            "h": 23,
+            "w": 63
+          }
+        },
+        {
+          "name": "clear empties textarea once (button unmounted)",
+          "pass": true,
+          "detail": 0
+        },
+        {
+          "name": "after clear focus returns to textarea",
+          "pass": false,
+          "detail": {
+            "tag": "BODY",
+            "text": "새 스크립트 추가직접 입력 · 파일 · URL허브— 새",
+            "label": null,
+            "visible": false,
+            "outline": "none 3px rgb(26, 23, 20)",
+            "shadow": "none",
+            "h": 1439,
+            "w": 1280
+          }
+        },
+        {
+          "name": "no truncation over 50k (value kept, alert shown, save disabled)",
+          "pass": true,
+          "detail": 51000
+        },
+        {
+          "name": "no horizontal overflow",
+          "pass": true
+        },
+        {
+          "name": "no DB writes / external / page errors",
+          "pass": true,
+          "detail": {
+            "writes": [],
+            "external": [],
+            "errors": []
+          }
+        }
+      ]
+    },
+    "1440": {
+      "checks": [
+        {
+          "name": "label click focuses textarea",
+          "pass": false,
+          "detail": {
+            "tag": "BODY",
+            "text": "새 스크립트 추가직접 입력 · 파일 · URL허브— 새",
+            "label": null,
+            "visible": false,
+            "outline": "none 3px rgb(26, 23, 20)",
+            "shadow": "none",
+            "h": 1439,
+            "w": 1440
+          }
+        },
+        {
+          "name": "min-length text associated via aria-describedby",
+          "pass": false,
+          "detail": ""
+        },
+        {
+          "name": "no false 자동 감지: 영어 for Korean text",
+          "pass": false,
+          "detail": "안녕하세요 반갑습니다2 단어·11 / 50,000·자동 감지: 영어지우기"
+        },
+        {
+          "name": "truthful English-text instruction",
+          "pass": false,
+          "detail": "안녕하세요 반갑습니다2 단어·11 / 50,000·자동 감지: 영어지우기"
+        },
+        {
+          "name": "Tab reaches 지우기 with strict visible focus and ≥44px",
+          "pass": false,
+          "detail": {
+            "tag": "BUTTON",
+            "text": "지우기",
+            "label": null,
+            "visible": true,
+            "outline": "solid 2px rgb(15, 37, 64)",
+            "shadow": "none",
+            "h": 23,
+            "w": 63
+          }
+        },
+        {
+          "name": "clear empties textarea once (button unmounted)",
+          "pass": true,
+          "detail": 0
+        },
+        {
+          "name": "after clear focus returns to textarea",
+          "pass": false,
+          "detail": {
+            "tag": "BODY",
+            "text": "새 스크립트 추가직접 입력 · 파일 · URL허브— 새",
+            "label": null,
+            "visible": false,
+            "outline": "none 3px rgb(26, 23, 20)",
+            "shadow": "none",
+            "h": 1439,
+            "w": 1440
+          }
+        },
+        {
+          "name": "no truncation over 50k (value kept, alert shown, save disabled)",
+          "pass": true,
+          "detail": 51000
+        },
+        {
+          "name": "no horizontal overflow",
+          "pass": true
+        },
+        {
+          "name": "no DB writes / external / page errors",
+          "pass": true,
+          "detail": {
+            "writes": [],
+            "external": [],
+            "errors": []
+          }
+        }
+      ]
+    }
+  },
+  "failed": 12,
+  "total": 20
+}

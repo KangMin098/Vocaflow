@@ -377,9 +377,9 @@ export default function TextViewerNewPage() {
                       className="mb-s-2 block font-mono text-[10px] font-semibold uppercase tracking-wider text-t3"
                     >
                       본문 <span className="text-error">*</span>{' '}
-                      <span className="text-t3">최소 {CONTENT_MIN}자</span>
+                      <span id="text-content-min" className="text-t3">최소 {CONTENT_MIN}자</span>
                     </label>
-                    <TextInput value={text} onChange={setText} onClear={() => setText('')} />
+                    <TextInput id="text-content" describedBy="text-content-min" value={text} onChange={setText} onClear={() => setText('')} />
                   </div>
 
                   <div className="mb-s-6">

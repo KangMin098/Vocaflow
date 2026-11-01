@@ -16,7 +16,7 @@
 'use client'
 
 import { Trash2, TriangleAlert } from 'lucide-react'
-import { useMemo } from 'react'
+import { useMemo, useRef } from 'react'
 
 /** 단일 스크립트 본문 상한 — 50분 강연(≈8,000단어)까지 여유로 수용. */
 export const CONTENT_MAX = 50_000
@@ -27,6 +27,10 @@ export interface TextInputProps {
   onClear?: () => void
   maxLength?: number
   placeholder?: string
+  /** 화면의 보이는 이름표(label htmlFor)가 가리킬 textarea id */
+  id?: string
+  /** 입력 조건(최소 글자 수 등)을 적은 요소 id — 입력란 설명으로 연결(aria-describedby) */
+  describedBy?: string
 }
 
 export function TextInput({
@@ -35,7 +39,10 @@ export function TextInput({
   onClear,
   maxLength = CONTENT_MAX,
   placeholder = '여기에 영어 스크립트를 입력하거나 붙여넣으세요...\n\nThe quick brown fox jumps over the lazy dog.',
+  id,
+  describedBy,
 }: TextInputProps) {
+  const textareaRef = useRef<HTMLTextAreaElement>(null)
   // 단어 수 계산
   const stats = useMemo(() => {
     const trimmed = value.trim()
@@ -53,6 +60,9 @@ export function TextInput({
       {/* Textarea — maxLength 속성 없음(의도적).
           하드 절단은 학습자의 글을 말없이 버린다. 넘치면 아래에서 알린다. */}
       <textarea
+        ref={textareaRef}
+        id={id}
+        aria-describedby={describedBy}
         value={value}
         onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder}
@@ -97,21 +107,22 @@ export function TextInput({
             </span>
           </div>
 
-          {value && (
-            <>
-              <span className="text-t3">·</span>
-              <span className="text-success">자동 감지: 영어</span>
-            </>
-          )}
+          {/* 언어를 판정하지 않는다 — 예전 「자동 감지: 영어」 는 내용과 무관하게 떴다(T-0343). 사실인 안내만 */}
+          <span className="text-t3">·</span>
+          <span className="break-keep normal-case tracking-normal text-t2">영어로 된 글을 넣어 주세요</span>
         </div>
 
         {value && onClear && (
           <button
             type="button"
-            onClick={onClear}
-            className="inline-flex items-center gap-s-1 rounded-md px-s-2 py-s-1 font-mono text-[10px] uppercase tracking-wider text-t3 transition-colors duration-normal hover:bg-error-light hover:text-error"
+            onClick={() => {
+              onClear()
+              // 단추는 비우면 사라진다 — 초점을 본문 입력란으로(문서 처음으로 떨어지지 않게)
+              textareaRef.current?.focus()
+            }}
+            className="inline-flex min-h-11 min-w-11 items-center justify-center gap-s-1 rounded-md px-s-3 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--p)] font-mono text-[10px] uppercase tracking-wider text-t3 transition-colors duration-normal hover:bg-error-light hover:text-error"
           >
-            <Trash2 size={11} />
+            <Trash2 size={11} aria-hidden="true" />
             지우기
           </button>
         )}
