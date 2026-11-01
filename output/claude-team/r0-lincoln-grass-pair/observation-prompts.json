@@ -1,0 +1,33 @@
+{
+  "audience": "learner_display",
+  "items": [
+    {
+      "label": "A",
+      "item_id": "b69f287f-7d20-4770-8b88-8dfe0050ad0f",
+      "stem_ko": "다음 글의 제목으로 가장 적절한 것은?",
+      "passage": "About five kilometers from the White House in Washington, D.C., stands an historic building closely linked to one of America’s most famous presidents: Abraham Lincoln. The building, known as President Lincoln's Cottage, is where Lincoln spent about one-fourth of his time while in office. And he made some very important decisions while there. Summertime can get very hot in Washington, D.C. So, President Lincoln used a country house to escape the worst of the heat. Each morning and evening, Lincoln rode between the two houses on horseback, unguarded. The trip took about thirty minutes. The large house he rode to was on the grounds of the Soldiers’ Home. The house stood on much higher ground than the White House, so the wind kept it cooler. It was also quiet -- a place to think. Lincoln spent much of his time there writing.",
+      "choices": [
+        "The House Where Lincoln Went to Think",
+        "Five Kilometers by Horse Each Morning",
+        "How Washington Escaped the Summer Heat",
+        "The Soldiers' Home and Its Wide Grounds",
+        "Guarding a President During a Long War"
+      ],
+      "choice_language": "en"
+    },
+    {
+      "label": "B",
+      "item_id": "ee5a3e66-ee79-489f-b639-5a74c9b97a71",
+      "stem_ko": "다음 글의 제목으로 가장 적절한 것은?",
+      "passage": "Springtime is a time of renewal and growth. Many plants end their long winter sleep and form new buds and shoots. Beautiful flowers will soon be showing their bright colors. And the grass will grow thicker and greener again. Some flowers bloom in a very noticeable way but that is not the case with grass. Imagine you are sitting in a grassy field. And you have only one job – to watch the grass grow. That does not sound very interesting. In fact, it sounds really boring. That idea is what gives us the expression “like watching grass grow.” We use this expression to describe an experience that is uninteresting. Another good word to describe it is tedious. We use this expression in many situations. Let’s hear a few examples: After the politician won his campaign, he gave a two-hour long acceptance speech. Two hours! It was as much fun as watching grass grow. I really don’t like watching long sports games. It’s like watching grass grow. Now, grass grows on the ground all the time. And usually, we don’t give it much thought. If you stand in one place for a long time, the grass will continue to grow under your feet. For people who are always active, always moving, always on-the-go, we can say they don't let grass grow under their feet. We can also say beneath their feet. And sometimes we use this expression as a command. Let’s hear some examples: Don’t let the grass grow beneath your feet. Get back to work. She certainly doesn’t let the grass grow under her feet. She’s been traveling non-stop for over a year.",
+      "choices": [
+        "How Spring Brings New Life to Every Plant",
+        "Two Grass Expressions: Dull Tasks and Busy People",
+        "Why Long Speeches Make Every Audience Tired",
+        "Simple Tips for Growing Thicker, Greener Grass",
+        "Sports Games That Last Too Long to Enjoy"
+      ],
+      "choice_language": "en"
+    }
+  ]
+}
