@@ -1,0 +1,42 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+◇ injected env (0) from ..\..\.env.local // tip: ⌘ suppress logs { quiet: true }
+◇ injected env (0) from .env.local // tip: ◈ encrypted .env [www.dotenvx.com]
+
+[7m[1m[36m RUN [39m[22m[27m [36mv1.6.1[39m [90mD:/workspace/vocaflow-diagnostic-unknown-words/apps/web[39m
+
+[90mstderr[2m | src/lib/textfit/__tests__/trial-link-server.test.ts[2m > [22m[2m실패 닫힘[2m > [22m[2m저장소 생성 실패(env 없음 등) → 503 · 성공 쿠키 없음[22m[39m
+[fit-trial] 저장소 실패: double
+
+[90mstderr[2m | src/lib/textfit/__tests__/trial-link-server.test.ts[2m > [22m[2m실패 닫힘[2m > [22m[2mRPC 오류 · 모르는 모양도 store_unavailable 로 닫힌다[22m[39m
+[fit-trial] 저장소 실패: fit_trial_record
+[fit-trial] 저장소 실패: fit_trial_record
+[fit-trial] 저장소 실패: fit_trial_record
+[fit-trial] 저장소 실패: fit_trial_record
+
+[90mstderr[2m | src/lib/textfit/__tests__/trial-link-server.test.ts[2m > [22m[2mP01 성공 모양 검사[2m > [22m[2mrecord 저장소 성공 맨 ok → 503 · 쿠키 없음[22m[39m
+[fit-trial] 저장소 실패: fit_trial_record
+
+[90mstderr[2m | src/lib/textfit/__tests__/trial-link-server.test.ts[2m > [22m[2mP01 성공 모양 검사[2m > [22m[2mrecord 저장소 성공 record_id 없음 → 503 · 쿠키 없음[22m[39m
+[fit-trial] 저장소 실패: fit_trial_record
+
+[90mstderr[2m | src/lib/textfit/__tests__/trial-link-server.test.ts[2m > [22m[2mP01 성공 모양 검사[2m > [22m[2mrecord 저장소 성공 시각 깨짐 → 503 · 쿠키 없음[22m[39m
+[fit-trial] 저장소 실패: fit_trial_record
+
+[90mstderr[2m | src/lib/textfit/__tests__/trial-link-server.test.ts[2m > [22m[2mP01 성공 모양 검사[2m > [22m[2mrecord 저장소 성공 응답 수 0 → 503 · 쿠키 없음[22m[39m
+[fit-trial] 저장소 실패: fit_trial_record
+
+[90mstderr[2m | src/lib/textfit/__tests__/trial-link-server.test.ts[2m > [22m[2mP01 성공 모양 검사[2m > [22m[2mrecord 저장소 성공 정오 문자열 → 503 · 쿠키 없음[22m[39m
+[fit-trial] 저장소 실패: fit_trial_record
+
+[90mstderr[2m | src/lib/textfit/__tests__/trial-link-server.test.ts[2m > [22m[2mF02 로컬 종료(abandon)는 머리 · 대기 쿠키를 둘 다 지운다[2m > [22m[2m저장소 실패는 성공이 아니다 — 503 · 대기 쿠키 유지[22m[39m
+[fit-trial] 저장소 실패: fit_trial_abandon
+
+ [32m✓[39m src/lib/textfit/__tests__/trial-link-server.test.ts [2m ([22m[2m35 tests[22m[2m)[22m[90m 24[2mms[22m[39m
+ [32m✓[39m src/app/api/fit/trial/route.test.ts [2m ([22m[2m13 tests[22m[2m)[22m[90m 87[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m2 passed[39m[22m[90m (2)[39m
+[2m      Tests [22m [1m[32m48 passed[39m[22m[90m (48)[39m
+[2m   Start at [22m 08:35:16
+[2m   Duration [22m 1.85s[2m (transform 109ms, setup 0ms, collect 231ms, tests 111ms, environment 0ms, prepare 415ms)[22m
+
+EXIT=0
