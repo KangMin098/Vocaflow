@@ -118,6 +118,21 @@ export interface RecentSessionRow {
   totalItems: number
   completedAt: string | null
   startedAt: string
+  /**
+   * 이 행에서 바로 이어 풀 수 있어 보이는가 — 목록의 행별 「이어서」 근거.
+   * 미완주이고 `items` 첫 원소의 `index` 가 숫자 0(현재 작성기 형식)일 때만 true.
+   * 형식 힌트일 뿐 복원 성공을 보장하지 않는다 — 실제 복원은 세션 화면이 다시 확인한다.
+   * 결과 상세(`SessionDetail`)는 이 값을 읽지 않으므로 선택 필드다.
+   */
+  canResume?: boolean
+}
+
+/**
+ * `items->0->index` 숫자 별칭만으로 이어하기 가능 여부를 정한다.
+ * null · 빈 배열 · 스칼라 · 인덱스 없음 · 문자열 '0' · 0 이 아닌 수 · 완주 → false.
+ */
+export function canResumeRecentRow(r: { completed_at?: unknown; resume_item_index?: unknown }): boolean {
+  return !r.completed_at && r.resume_item_index === 0
 }
 
 export async function fetchRecentDictationSessions(
@@ -128,7 +143,8 @@ export async function fetchRecentDictationSessions(
     const { data, error } = await client
       .from('dictation_sessions')
       .select(
-        'id, title, source_kind, avg_accuracy, completed_items, total_items, completed_at, started_at',
+        // 문항 본문(items)은 내려받지 않는다 — 첫 원소의 숫자 index 하나만 별칭으로 읽는다.
+        'id, title, source_kind, avg_accuracy, completed_items, total_items, completed_at, started_at, resume_item_index:items->0->index',
       )
       .order('started_at', { ascending: false })
       .limit(limit)
@@ -142,6 +158,7 @@ export async function fetchRecentDictationSessions(
       totalItems: Number(r.total_items ?? 0),
       completedAt: (r.completed_at as string | null) ?? null,
       startedAt: String(r.started_at),
+      canResume: canResumeRecentRow(r),
     }))
   } catch {
     return []
