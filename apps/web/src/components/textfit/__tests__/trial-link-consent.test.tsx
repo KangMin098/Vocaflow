@@ -29,6 +29,17 @@ const NODE_BUILTIN_STUB = {
 }
 
 const ANALYTICS_DOUBLE = `export function track(e) { (globalThis.__track ??= []).push(e.name) }`
+// useUser 대역 — 확인된 로그인 사용자를 창에서 바꾼다(실제 Auth 없음)
+const AUTH_DOUBLE = `
+import { useSyncExternalStore } from 'react'
+let user = { id: 'viewer-A' }
+const subs = new Set()
+globalThis.__setUser = (id) => { user = id ? { id } : null; subs.forEach((f) => f()) }
+export function useUser() {
+  const u = useSyncExternalStore((f) => (subs.add(f), () => subs.delete(f)), () => user)
+  return { user: u, profile: null, role: 'user', isLoading: false, isAuthenticated: !!u }
+}
+`
 const ENTRY = `
 import { createRoot } from 'react-dom/client'
 import { ReadingTrial } from '@/components/textfit/ReadingTrial'
@@ -49,11 +60,22 @@ const DEFAULTS = {
   withdraw: (linkId) => ({ ok: true, status: 'withdrawn', linkId, withdrawnAt: '2026-11-01T02:00:00.000Z', replayed: false }),
   result: () => ({ ok: true, records: [{ recordId: 'r1', linkId: 'l1', itemId: 'fit-trial-hero-topic', choice: 1, correct: true, responseCount: 2, firstAt: SUMMARY.firstAt, lastAt: SUMMARY.lastAt, linkedAt: '2026-11-01T01:06:00.000Z', assistance: 'guided', consentVersion: 'fit-trial-link-consent/v1' }] }),
 }
-const op = (name) => async (input) => { w.__calls.push(input ? { op: name, input } : { op: name }); const q = w.__plan[name]; const next = q && q.length ? q.shift() : null; return next ?? DEFAULTS[name](input) }
+w.__held = []
+w.__release = () => { const q = w.__held; w.__held = []; q.forEach((f) => f()) }
+// 계획 항목: 응답 객체 · { __hold: 응답 } (해제 때까지 대기) · { __throw: true } (네트워크 예외) · null (기본값)
+const op = (name) => async (input) => {
+  w.__calls.push(input ? { op: name, input } : { op: name })
+  const q = w.__plan[name]
+  const next = q && q.length ? q.shift() : null
+  if (next && next.__throw) throw new Error('network')
+  if (next && next.__hold) return new Promise((res) => w.__held.push(() => res(next.__hold)))
+  return next ?? DEFAULTS[name](input)
+}
 const client = { record: op('record'), prepare: op('prepare'), claim: op('claim'), decline: op('decline'), abandon: op('abandon'), withdraw: op('withdraw'), result: op('result') }
 const mode = new URL(location.href).searchParams.get('m')
 const root = createRoot(document.getElementById('root'))
 root.render(mode === 'off' ? <ReadingTrial /> : mode === 'on' ? <ReadingTrial linkEnabled linkClient={client} /> : <TrialLinkConsent client={client} />)
+w.__unmount = () => root.unmount()
 `
 
 let browser: Browser
@@ -64,6 +86,7 @@ beforeAll(async () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 't0359b-'))
   fs.writeFileSync(path.join(dir, 'analytics.ts'), ANALYTICS_DOUBLE)
   fs.writeFileSync(path.join(dir, 'entry.tsx'), ENTRY)
+  fs.writeFileSync(path.join(dir, 'auth.tsx'), AUTH_DOUBLE)
   await esbuild.build({
     entryPoints: [path.join(dir, 'entry.tsx')],
     bundle: true,
@@ -79,6 +102,7 @@ beforeAll(async () => {
     plugins: [NODE_BUILTIN_STUB],
     alias: {
       '@/lib/analytics/client': path.join(dir, 'analytics.ts'),
+      '@/hooks/useAuth': path.join(dir, 'auth.tsx'),
       'server-only': path.join(web, 'src/test/server-only-stub.ts'),
       '@': path.join(web, 'src'),
     },
@@ -154,11 +178,11 @@ describe('ReadingTrial 연결 어댑터 (마운트 · chromium)', () => {
     await page.close()
   }, 60_000)
 
-  it('켜짐 · 저장 실패 — 저장되지 않았다고 말하고 연결 권유 없음, 직접 재시도로만 다시 보낸다', async () => {
-    const page = await fresh('on', { record: [{ ok: false, code: 'store_unavailable' }] })
+  it('켜짐 · 확정 거부(rate_limited) — 기록하지 않았다고 말하고 연결 권유 없음, 직접 재시도로만 다시 보낸다', async () => {
+    const page = await fresh('on', { record: [{ ok: false, code: 'rate_limited' }] })
     await answer(page, 3)
     await tid(page, 'fit-trial-record-failed').waitFor()
-    expect(await page.textContent('body')).toContain('저장되지 않았어요')
+    expect(await page.textContent('body')).toContain('기록하지 않았어요')
     expect(await tid(page, 'fit-trial-record-saved').count()).toBe(0)
     expect(await tid(page, 'fit-trial-link-login').count()).toBe(0)
     await settle(page)
@@ -168,6 +192,23 @@ describe('ReadingTrial 연결 어댑터 (마운트 · chromium)', () => {
     await tid(page, 'fit-trial-record-saved').waitFor()
     expect(await calls(page)).toEqual(['record', 'record'])
     await page.close()
+  }, 60_000)
+
+  it('켜짐 · 응답 확인 실패(네트워크 · store_unavailable) — 결과를 말하지 않고 「결과를 확인하지 못했어요」, 자동 재전송 0', async () => {
+    for (const plan of [{ __throw: true }, { ok: false, code: 'store_unavailable' }]) {
+      const page = await fresh('on', { record: [plan] })
+      await answer(page, 3)
+      await tid(page, 'fit-trial-record-unknown').waitFor()
+      const t = (await page.textContent('body')) ?? ''
+      expect(t).toContain('결과를 확인하지 못했어요')
+      expect(t).not.toContain('저장되지 않았어요')
+      expect(t).not.toContain('기록하지 않았어요')
+      expect(await tid(page, 'fit-trial-record-saved').count()).toBe(0)
+      expect(await tid(page, 'fit-trial-link-login').getAttribute('href')).toBe('/login?next=%2Ffit%2Flink')
+      await settle(page)
+      expect(await calls(page)).toEqual(['record'])
+      await page.close()
+    }
   }, 60_000)
 })
 
@@ -214,18 +255,77 @@ describe('TrialLinkConsent (마운트 · chromium)', () => {
     await page.close()
   }, 60_000)
 
-  it('연결 실패 → 연결됨 없음 · 직접 재시도 성공', async () => {
-    const page = await fresh('consent', { claim: [{ ok: false, code: 'store_unavailable' }] })
+  it('연결 확정 거부(rate_limited) → 연결 안 됨 · 직접 재시도 성공', async () => {
+    const page = await fresh('consent', { claim: [{ ok: false, code: 'rate_limited' }] })
     await tid(page, 'trial-link-prepare').click()
     await tid(page, 'trial-link-agree').check()
     await tid(page, 'trial-link-accept').click()
     await tid(page, 'trial-link-error').waitFor()
-    expect(await tid(page, 'trial-link-error').getAttribute('data-code')).toBe('store_unavailable')
     expect(await page.textContent('body')).toContain('이 계정에 연결되지 않았어요')
     expect(await tid(page, 'trial-link-linked').count()).toBe(0)
     await tid(page, 'trial-link-retry').click()
     await tid(page, 'trial-link-records').waitFor()
     expect(await calls(page)).toEqual(['prepare', 'claim', 'claim', 'result'])
+    await page.close()
+  }, 60_000)
+
+  it('연결 뒤 응답 확인 실패(서버는 이미 연결) — 결과를 말하지 않고 상태 확인(result)만, claim 재전송 0', async () => {
+    for (const plan of [{ __throw: true }, { ok: false, code: 'store_unavailable' }]) {
+      const page = await fresh('consent', { claim: [plan] })
+      await tid(page, 'trial-link-prepare').click()
+      await tid(page, 'trial-link-agree').check()
+      await tid(page, 'trial-link-accept').click()
+      await tid(page, 'trial-link-unknown').waitFor()
+      const t = (await page.textContent('body')) ?? ''
+      expect(t).toContain('결과를 확인하지 못했어요')
+      expect(t).not.toContain('연결되지 않았어요')
+      expect(t).not.toContain('연결했어요')
+      expect(await tid(page, 'trial-link-retry').count()).toBe(0)
+      await settle(page)
+      expect(await calls(page)).toEqual(['prepare', 'claim'])
+      await tid(page, 'trial-link-check-status').click()
+      await tid(page, 'trial-link-records').waitFor()
+      expect(await page.textContent('body')).toContain('연결된 체험 기록을 확인했어요')
+      expect(await calls(page)).toEqual(['prepare', 'claim', 'result'])
+      await page.close()
+    }
+  }, 60_000)
+
+  it('U02 — A 의 claim 이 대기 중 사용자 B 로 바뀌면 A 의 늦은 성공을 적용하지 않고 A 요약도 사라진다', async () => {
+    const page = await fresh('consent', { claim: [{ __hold: { ok: true, status: 'linked', linkId: 'l1', linkedAt: '2026-11-01T01:06:00.000Z', recordId: 'r1', replayed: false } }] })
+    await tid(page, 'trial-link-prepare').click()
+    await tid(page, 'trial-link-agree').check()
+    await tid(page, 'trial-link-accept').click()
+    await tid(page, 'trial-link-busy').waitFor()
+    await page.evaluate(() => (window as unknown as { __setUser: (id: string) => void }).__setUser('viewer-B'))
+    await tid(page, 'trial-link-prepare').waitFor()
+    expect(await tid(page, 'trial-link-summary').count()).toBe(0)
+    await page.evaluate(() => (window as unknown as { __release: () => void }).__release())
+    await settle(page)
+    expect(await tid(page, 'trial-link-linked').count()).toBe(0)
+    expect(await tid(page, 'trial-link-summary').count()).toBe(0)
+    expect(await tid(page, 'trial-link-prepare').count()).toBe(1)
+    expect(await calls(page)).toEqual(['prepare', 'claim'])
+    // 로그아웃 — 비공개 화면 없이 로그인 안내만
+    await page.evaluate(() => (window as unknown as { __setUser: (id: string | null) => void }).__setUser(null))
+    await tid(page, 'trial-link-signed-out').waitFor()
+    expect(await tid(page, 'trial-link-prepare').count()).toBe(0)
+    expect((page as Page & { __errors: string[] }).__errors).toEqual([])
+    await page.close()
+  }, 60_000)
+
+  it('U02 — 대기 중 언마운트하면 늦은 응답을 적용하지 않는다(후속 result 호출 0 · 오류 0)', async () => {
+    const page = await fresh('consent', { claim: [{ __hold: { ok: true, status: 'linked', linkId: 'l1', linkedAt: '2026-11-01T01:06:00.000Z', recordId: 'r1', replayed: false } }] })
+    await tid(page, 'trial-link-prepare').click()
+    await tid(page, 'trial-link-agree').check()
+    await tid(page, 'trial-link-accept').click()
+    await tid(page, 'trial-link-busy').waitFor()
+    await page.evaluate(() => (window as unknown as { __unmount: () => void }).__unmount())
+    await page.evaluate(() => (window as unknown as { __release: () => void }).__release())
+    await settle(page)
+    expect(await calls(page)).toEqual(['prepare', 'claim'])
+    expect(await page.locator('[data-testid="trial-link"]').count()).toBe(0)
+    expect((page as Page & { __errors: string[] }).__errors).toEqual([])
     await page.close()
   }, 60_000)
 
@@ -320,12 +420,16 @@ describe('TrialLinkConsent (마운트 · chromium)', () => {
     expect(await tid(b, 'trial-link-withdraw-retry').count()).toBe(0)
     expect(await tid(b, 'trial-link-withdrawn').count()).toBe(0)
     await b.close()
-    const c = await linked({ withdraw: [{ ok: true, status: 'withdrawn' }, { ok: false, code: 'store_unavailable' }] })
+    // 모양이 어긋난 성공 → 알 수 없음 → 상태 확인(아직 연결) → 확정 거부(rate_limited) → 직접 재시도 → 해제됨
+    const c = await linked({ withdraw: [{ ok: true, status: 'withdrawn' }, { ok: false, code: 'rate_limited' }] })
     await tid(c, 'trial-link-withdraw').click()
     await tid(c, 'trial-link-withdraw-confirm-btn').click()
-    await tid(c, 'trial-link-withdraw-failed').waitFor()
+    await tid(c, 'trial-link-withdraw-unknown').waitFor()
+    expect(await c.textContent('body')).toContain('결과를 확인하지 못했어요')
     expect(await tid(c, 'trial-link-withdrawn').count()).toBe(0)
-    await tid(c, 'trial-link-withdraw-retry').click()
+    await tid(c, 'trial-link-withdraw-check').click()
+    await tid(c, 'trial-link-still-linked').waitFor()
+    await tid(c, 'trial-link-withdraw').click()
     await tid(c, 'trial-link-withdraw-confirm-btn').click()
     await tid(c, 'trial-link-withdraw-failed').waitFor()
     await tid(c, 'trial-link-withdraw-retry').click()
@@ -334,4 +438,15 @@ describe('TrialLinkConsent (마운트 · chromium)', () => {
     expect((await calls(c)).filter((x) => x === 'withdraw').length).toBe(3)
     await c.close()
   }, 90_000)
+
+  it('연결 해제 뒤 네트워크 실패 — 결과를 말하지 않고 상태 확인에서 사라졌으면 해제됨, withdraw 재전송 0', async () => {
+    const page = await linked({ withdraw: [{ __throw: true }], result: [null, { ok: true, records: [] }] })
+    await tid(page, 'trial-link-withdraw').click()
+    await tid(page, 'trial-link-withdraw-confirm-btn').click()
+    await tid(page, 'trial-link-withdraw-unknown').waitFor()
+    await tid(page, 'trial-link-withdraw-check').click()
+    await tid(page, 'trial-link-withdrawn').waitFor()
+    expect((await calls(page)).filter((x) => x === 'withdraw').length).toBe(1)
+    await page.close()
+  }, 60_000)
 })

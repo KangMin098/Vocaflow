@@ -8,11 +8,12 @@
 //   계측 없음 — 새 이벤트는 DB 허용 목록(CHECK) 변경이 필요해 이 TASK 범위 밖이다(보고된 공백).
 'use client'
 
-import { useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import Link from 'next/link'
 import { Link2, RotateCcw } from 'lucide-react'
 
 import { BTN, CARD } from '@/components/ui/tines-kit'
+import { useUser } from '@/hooks/useAuth'
 import type { DcpGradeResult } from '@/lib/learner/dcp'
 import {
   TRIAL_LINK_PAGE_PATH,
@@ -51,7 +52,27 @@ export const TRIAL_LINK_ERROR_COPY: Record<TrialLinkErrorCode, { text: string; r
   link_missing: { text: '해제할 연결을 찾지 못했어요.', retry: false },
   link_other_account: { text: '이 연결은 지금 로그인한 계정의 것이 아니라 해제할 수 없어요.', retry: false },
   link_withdrawn: { text: '이 연결은 이미 해제돼 있어요.', retry: false },
-  store_unavailable: { text: '저장소에 닿지 못해 처리하지 않았어요. 아무것도 저장 · 연결되지 않았어요.', retry: true },
+  // 네트워크 · 해석 실패도 이 코드로 온다(fetch 어댑터) — 서버가 이미 처리했을 수 있어 「바뀌지 않았다」고 말하지 않는다
+  store_unavailable: { text: '서버 응답을 확인하지 못했어요.', retry: true },
+}
+
+/** U03 — 변경 요청 뒤 store_unavailable(네트워크 · 해석 실패 포함)은 결과를 알 수 없다. 그 밖의 코드는 쓰기 전 확정 거부다 */
+const isUnknownOutcome = (code: TrialLinkErrorCode) => code === 'store_unavailable'
+
+/** U02 — 마운트 수명 · 세대 가드. 언마운트 뒤나 더 새 요청이 시작된 뒤 도착한 응답은 버린다 */
+function useLiveGuard() {
+  const alive = useRef(true)
+  const gen = useRef(0)
+  useEffect(() => {
+    alive.current = true
+    return () => {
+      alive.current = false
+    }
+  }, [])
+  return () => {
+    const my = ++gen.current
+    return () => alive.current && my === gen.current
+  }
 }
 
 const fmt = (iso: string | null) => (iso ? new Date(iso).toLocaleString('ko-KR', { dateStyle: 'medium', timeStyle: 'short' }) : '—')
@@ -62,6 +83,8 @@ export type TrialRecordStatus =
   | { kind: 'saving' }
   | { kind: 'saved'; responseCount: number }
   | { kind: 'failed'; code: TrialLinkErrorCode }
+  /** 요청은 나갔는데 응답을 확인하지 못함 — 서버가 기록했을 수도, 아닐 수도 있다 */
+  | { kind: 'unknown' }
 
 function toChoice(v: unknown): TrialChoice | null {
   const n = Number(v)
@@ -93,7 +116,7 @@ export async function recordChoice(
   choice: TrialChoice,
 ): Promise<{ status: TrialRecordStatus; graded: DcpGradeResult | null }> {
   const r = await client.record({ itemId: TRIAL_ITEM_ID, sourceHash: TRIAL_EXCERPT_SHA256, choice }).catch(() => null)
-  if (!r) return { status: { kind: 'failed', code: 'store_unavailable' }, graded: null }
+  if (!r || (!r.ok && isUnknownOutcome(r.code))) return { status: { kind: 'unknown' }, graded: null }
   if (!r.ok) return { status: { kind: 'failed', code: r.code }, graded: null }
   return {
     status: { kind: 'saved', responseCount: r.responseCount },
@@ -110,11 +133,28 @@ export function TrialRecordNotice({ status, onRetry }: { status: TrialRecordStat
         이 브라우저에 체험 답을 기록하는 중…
       </p>
     )
+  if (status.kind === 'unknown')
+    return (
+      <div role="alert" className="flex flex-col gap-2" data-testid="fit-trial-record-unknown">
+        <p className="m-0 break-keep font-body text-[12.5px] text-[var(--t1)]">
+          결과를 확인하지 못했어요 — 이 답이 이 브라우저에 기록됐는지 알 수 없어요. 연습은 그대로 이어져요. 로그인하면 연결 화면에서 실제로 남은 기록을 확인할 수 있어요.
+        </p>
+        <div className="flex flex-wrap gap-2">
+          <Link href={TRIAL_LINK_LOGIN_HREF} prefetch={false} className={BTN.soft} data-testid="fit-trial-link-login">
+            로그인하고 기록 확인하기
+          </Link>
+          <button type="button" onClick={onRetry} className={BTN.secondary} data-testid="fit-trial-record-retry">
+            <RotateCcw size={15} strokeWidth={2} aria-hidden />
+            이 답 다시 기록하기
+          </button>
+        </div>
+      </div>
+    )
   if (status.kind === 'failed')
     return (
       <div role="alert" className="flex flex-wrap items-center gap-3" data-testid="fit-trial-record-failed" data-code={status.code}>
         <p className="m-0 break-keep font-body text-[12.5px] text-[var(--t1)]">
-          체험 답을 기록하지 못했어요 — 저장되지 않았어요. {TRIAL_LINK_ERROR_COPY[status.code].text}
+          체험 답을 기록하지 않았어요. {TRIAL_LINK_ERROR_COPY[status.code].text}
         </p>
         {TRIAL_LINK_ERROR_COPY[status.code].retry && (
           <button type="button" onClick={onRetry} className={BTN.secondary} data-testid="fit-trial-record-retry">
@@ -149,19 +189,62 @@ type Step =
   | { kind: 'error'; code: TrialLinkErrorCode; retryOp: 'prepare' | 'claim' | 'decline' | 'abandon' | 'result'; summary: TrialLinkSummary | null }
   | { kind: 'declined' }
   | { kind: 'abandoned' }
-  | { kind: 'linked'; records: TrialLinkedRecord[] | null; replayed: boolean }
+  /** checked = 결과 확인(복구)으로 읽은 것 — 「방금 연결했어요」라고 말하지 않는다 */
+  | { kind: 'linked'; records: TrialLinkedRecord[] | null; replayed: boolean; checked?: boolean }
+  /** U03 — 변경 요청 뒤 응답 확인 실패. 결과를 말하지 않고 내 상태 확인만 준다(변경 자동 재전송 없음) */
+  | { kind: 'unknown'; op: 'claim' | 'decline' | 'abandon' }
 
+/**
+ * U02 — 비공개 화면 · 동의 상태 · 핸들러를 지금 확인된 로그인 사용자에 묶는다.
+ *   사용자가 바뀌면 key 로 안쪽을 새로 마운트해 이전 사용자의 요약 · 결과 · 동의 상태를 버리고,
+ *   이전 사용자 요청의 늦은 응답은 언마운트 가드가 버린다.
+ */
 export function TrialLinkConsent({ client: given }: { client?: TrialLinkClient }) {
   const client = useMemo(() => given ?? createTrialLinkFetchClient(), [given])
+  const { user, isLoading } = useUser()
+  return (
+    <section className={`${CARD.line} flex flex-col gap-4 p-4 md:p-6`} data-testid="trial-link" aria-labelledby="trial-link-title">
+      <h1 id="trial-link-title" className="m-0 break-keep font-display text-[20px] font-[700] text-[var(--t1)]">
+        체험 기록을 내 계정에 연결할까요?
+      </h1>
+      <p className="m-0 break-keep font-body text-[13px] text-[var(--t2)]">
+        연결은 선택이에요. 연결하지 않아도 가입 · 학습은 그대로 이어져요. 먼저 무엇이 연결되는지 정확히 확인해요.
+      </p>
+      {isLoading ? (
+        <p role="status" className="m-0 break-keep font-body text-[13px] text-[var(--t2)]" data-testid="trial-link-viewer-loading">
+          로그인 상태를 확인하는 중…
+        </p>
+      ) : !user ? (
+        <div className="flex flex-col gap-3" data-testid="trial-link-signed-out">
+          <p className="m-0 break-keep font-body text-[13.5px] text-[var(--t1)]">로그인한 계정에서만 연결할 수 있어요. 로그인 뒤 이 화면으로 돌아와요.</p>
+          <div className="flex flex-wrap gap-2">
+            <Link href={TRIAL_LINK_LOGIN_HREF} prefetch={false} className={BTN.primary} data-testid="trial-link-login">
+              로그인하기
+            </Link>
+            <Link href={TRIAL_LINK_SIGNUP_HREF} prefetch={false} className={BTN.secondary} data-testid="trial-link-signup">
+              가입하기
+            </Link>
+          </div>
+        </div>
+      ) : (
+        <ViewerConsent key={user.id} client={client} />
+      )}
+    </section>
+  )
+}
+
+function ViewerConsent({ client }: { client: TrialLinkClient }) {
   const [step, setStep] = useState<Step>({ kind: 'start' })
   /** 동의 — 기본 NO. 체크해야만 연결 버튼이 열린다 */
   const [agree, setAgree] = useState(false)
   const lastSummary = useRef<TrialLinkSummary | null>(null)
   const inflight = useRef(false)
+  const begin = useLiveGuard()
 
-  async function run(op: 'prepare' | 'claim' | 'decline' | 'abandon' | 'result', replayed = false) {
+  async function run(op: 'prepare' | 'claim' | 'decline' | 'abandon' | 'result', replayed = false, checked = false) {
     if (inflight.current) return
     inflight.current = true
+    const current = begin()
     setStep({ kind: 'busy', op })
     try {
       const r = await (op === 'prepare'
@@ -174,9 +257,12 @@ export function TrialLinkConsent({ client: given }: { client?: TrialLinkClient }
               ? client.abandon()
               : client.result()
       ).catch(() => ({ ok: false as const, code: 'store_unavailable' as const }))
+      // 언마운트(사용자 전환 포함) 뒤 · 더 새 요청 뒤 도착한 응답은 성공이든 실패든 적용하지 않는다
+      if (!current()) return
       if (!r.ok) {
         // 연결은 서버가 성공했는데 결과 읽기만 실패 — 연결됨은 사실이므로 그대로 두고 결과만 다시 읽게 한다
-        if (op === 'result') setStep({ kind: 'linked', records: null, replayed })
+        if (op === 'result') setStep({ kind: 'linked', records: null, replayed, checked })
+        else if ((op === 'claim' || op === 'decline' || op === 'abandon') && isUnknownOutcome(r.code)) setStep({ kind: 'unknown', op })
         else setStep({ kind: 'error', code: r.code, retryOp: op, summary: lastSummary.current })
         return
       }
@@ -184,7 +270,7 @@ export function TrialLinkConsent({ client: given }: { client?: TrialLinkClient }
         lastSummary.current = r.summary
         setAgree(false)
         setStep({ kind: 'summary', summary: r.summary })
-      } else if ('records' in r) setStep({ kind: 'linked', records: r.records, replayed })
+      } else if ('records' in r) setStep({ kind: 'linked', records: r.records, replayed, checked })
       else if (r.status === 'declined') setStep({ kind: 'declined' })
       else if (r.status === 'abandoned') setStep({ kind: 'abandoned' })
       else if (r.status === 'linked') {
@@ -198,14 +284,7 @@ export function TrialLinkConsent({ client: given }: { client?: TrialLinkClient }
 
   const s = step
   return (
-    <section className={`${CARD.line} flex flex-col gap-4 p-4 md:p-6`} data-testid="trial-link" aria-labelledby="trial-link-title">
-      <h1 id="trial-link-title" className="m-0 break-keep font-display text-[20px] font-[700] text-[var(--t1)]">
-        체험 기록을 내 계정에 연결할까요?
-      </h1>
-      <p className="m-0 break-keep font-body text-[13px] text-[var(--t2)]">
-        연결은 선택이에요. 연결하지 않아도 가입 · 학습은 그대로 이어져요. 먼저 무엇이 연결되는지 정확히 확인해요.
-      </p>
-
+    <div className="flex flex-col gap-4" data-testid="trial-link-viewer">
       {s.kind === 'start' && (
         <button type="button" onClick={() => void run('prepare')} className={`${BTN.primary} self-start`} data-testid="trial-link-prepare">
           연결할 기록 확인하기
@@ -223,7 +302,7 @@ export function TrialLinkConsent({ client: given }: { client?: TrialLinkClient }
       {s.kind === 'error' && (
         <div role="alert" className="flex flex-col gap-3" data-testid="trial-link-error" data-code={s.code}>
           <p className="m-0 break-keep font-body text-[13.5px] text-[var(--t1)]">
-            {TRIAL_LINK_ERROR_COPY[s.code].text} {s.retryOp === 'claim' ? '이 계정에 연결되지 않았어요.' : ''}
+            {TRIAL_LINK_ERROR_COPY[s.code].text} {s.retryOp === 'claim' && !isUnknownOutcome(s.code) ? '이 계정에 연결되지 않았어요.' : ''}
           </p>
           <div className="flex flex-wrap gap-2">
             {TRIAL_LINK_ERROR_COPY[s.code].retry && (
@@ -249,6 +328,27 @@ export function TrialLinkConsent({ client: given }: { client?: TrialLinkClient }
         </div>
       )}
 
+      {s.kind === 'unknown' && (
+        <div role="alert" className="flex flex-col gap-3" data-testid="trial-link-unknown" data-op={s.op}>
+          <p className="m-0 break-keep font-body text-[13.5px] text-[var(--t1)]">
+            결과를 확인하지 못했어요. 요청이 서버에서 처리됐을 수도, 아닐 수도 있어요. 다시 보내지 말고 지금 상태를 먼저 확인해요.
+          </p>
+          <div className="flex flex-wrap gap-2">
+            <button
+              type="button"
+              onClick={() => void (s.op === 'claim' ? run('result', false, true) : run('prepare'))}
+              className={BTN.primary}
+              data-testid="trial-link-check-status"
+            >
+              내 연결 상태 확인하기
+            </button>
+            <Link href={CONTINUE_HREF} prefetch={false} className={BTN.soft} data-testid="trial-link-continue">
+              연결 없이 계속하기
+            </Link>
+          </div>
+        </div>
+      )}
+
       {s.kind === 'declined' && (
         <Done testid="trial-link-declined" text="연결하지 않았어요. 체험 기록은 이 계정에 붙지 않았고, 가입 · 학습은 그대로 이어져요." />
       )}
@@ -258,12 +358,23 @@ export function TrialLinkConsent({ client: given }: { client?: TrialLinkClient }
         <div className="flex flex-col gap-3" data-testid="trial-link-linked" data-replayed={s.replayed ? '1' : '0'}>
           <p role="status" className="m-0 break-keep font-body text-[13.5px] font-[700] text-[var(--t1)]">
             <Link2 size={15} strokeWidth={2} aria-hidden className="mr-1 inline" />
-            {s.replayed ? '이미 이 계정에 연결돼 있던 기록이에요(다시 옮기지 않았어요).' : '이 계정에 연결했어요.'}
+            {s.checked
+              ? '이 계정에 연결된 체험 기록을 확인했어요.'
+              : s.replayed
+                ? '이미 이 계정에 연결돼 있던 기록이에요(다시 옮기지 않았어요).'
+                : '이 계정에 연결했어요.'}
           </p>
-          {s.records === null ? (
+          {s.records !== null && s.records.length === 0 ? (
+            <div className="flex flex-col gap-2" data-testid="trial-link-none">
+              <p className="m-0 break-keep font-body text-[13px] text-[var(--t1)]">이 계정에 연결된 체험 기록이 없어요.</p>
+              <button type="button" onClick={() => void run('prepare')} className={`${BTN.secondary} self-start`} data-testid="trial-link-prepare-again">
+                연결할 기록 다시 확인하기
+              </button>
+            </div>
+          ) : s.records === null ? (
             <div role="alert" className="flex flex-wrap items-center gap-3" data-testid="trial-link-result-failed">
               <p className="m-0 break-keep font-body text-[13px] text-[var(--t1)]">연결된 기록을 불러오지 못했어요.</p>
-              <button type="button" onClick={() => void run('result', s.replayed)} className={BTN.secondary} data-testid="trial-link-result-retry">
+              <button type="button" onClick={() => void run('result', s.replayed, s.checked)} className={BTN.secondary} data-testid="trial-link-result-retry">
                 <RotateCcw size={15} strokeWidth={2} aria-hidden />
                 다시 불러오기
               </button>
@@ -286,7 +397,7 @@ export function TrialLinkConsent({ client: given }: { client?: TrialLinkClient }
           </Link>
         </div>
       )}
-    </section>
+    </div>
   )
 }
 
@@ -375,34 +486,71 @@ type Withdraw =
   | { kind: 'withdrawn'; replayed: boolean }
   | { kind: 'refused'; code: TrialLinkErrorCode }
   | { kind: 'failed'; code: TrialLinkErrorCode }
-
-/** 서버가 「거절」한 코드 — 다시 시도해도 결과가 같다. 그 밖은 실패(저장소 · 요청 문제)로 재시도를 준다 */
-const WITHDRAW_REFUSED: ReadonlySet<TrialLinkErrorCode> = new Set<TrialLinkErrorCode>(['link_missing', 'link_other_account', 'unauthenticated', 'gate_disabled', 'bad_request'])
+  /** U03 — 응답 확인 실패 · 모양이 어긋난 성공: 해제됐는지 알 수 없다 */
+  | { kind: 'unknown' }
+  | { kind: 'checking' }
+  /** 상태 확인 결과 아직 연결돼 있음 */
+  | { kind: 'still-linked' }
 
 /** 연결된 기록 하나의 의도적 해제 — 확인 단계 · 취소 · 정확한 범위 문구 · 정직한 결과 */
 export function WithdrawControl({ client, linkId }: { client: TrialLinkClient; linkId: string }) {
   const [w, setW] = useState<Withdraw>({ kind: 'idle' })
   const inflight = useRef(false)
+  const begin = useLiveGuard()
   async function go() {
     if (inflight.current) return
     inflight.current = true
+    const current = begin()
     setW({ kind: 'busy' })
     try {
       const r = await client.withdraw(linkId).catch(() => null)
-      // 모양이 어긋난 성공은 실패로 본다(해제됐다고 말하지 않는다)
+      if (!current()) return
       if (r && r.ok && isTrialWithdrawResult(r as unknown as Record<string, unknown>) && r.linkId === linkId) setW({ kind: 'withdrawn', replayed: r.replayed })
       else if (r && !r.ok && r.code === 'link_withdrawn') setW({ kind: 'withdrawn', replayed: true })
-      else if (r && !r.ok && WITHDRAW_REFUSED.has(r.code)) setW({ kind: 'refused', code: r.code })
-      else setW({ kind: 'failed', code: r && !r.ok ? r.code : 'store_unavailable' })
+      // 응답 없음 · 해석 실패 · 모양이 어긋난 성공 · store_unavailable — 결과를 말하지 않는다
+      else if (!r || r.ok || isUnknownOutcome(r.code)) setW({ kind: 'unknown' })
+      else if (TRIAL_LINK_ERROR_COPY[r.code].retry) setW({ kind: 'failed', code: r.code })
+      else setW({ kind: 'refused', code: r.code })
     } finally {
       inflight.current = false
     }
   }
-  if (w.kind === 'idle')
+  /** 읽기 전용 상태 확인(result) — 해제를 다시 보내지 않는다 */
+  async function check() {
+    if (inflight.current) return
+    inflight.current = true
+    const current = begin()
+    setW({ kind: 'checking' })
+    try {
+      const r = await client.result().catch(() => null)
+      if (!current()) return
+      if (!r || !r.ok) setW({ kind: 'unknown' })
+      else setW(r.records.some((x) => x.linkId === linkId) ? { kind: 'still-linked' } : { kind: 'withdrawn', replayed: true })
+    } finally {
+      inflight.current = false
+    }
+  }
+  if (w.kind === 'unknown' || w.kind === 'checking')
     return (
-      <button type="button" onClick={() => setW({ kind: 'confirm' })} className={`${BTN.secondary} mt-2`} data-testid="trial-link-withdraw">
-        연결 해제
-      </button>
+      <div role="alert" className="mt-2 flex flex-wrap items-center gap-2" data-testid="trial-link-withdraw-unknown">
+        <p className="m-0 break-keep text-[13px] text-[var(--t1)]">결과를 확인하지 못했어요 — 해제됐는지 알 수 없어요. 다시 보내지 말고 상태를 먼저 확인해요.</p>
+        <button type="button" disabled={w.kind === 'checking'} onClick={() => void check()} className={BTN.secondary} data-testid="trial-link-withdraw-check">
+          {w.kind === 'checking' ? '확인하는 중…' : '연결 상태 확인하기'}
+        </button>
+      </div>
+    )
+  if (w.kind === 'idle' || w.kind === 'still-linked')
+    return (
+      <div className="mt-2 flex flex-wrap items-center gap-2">
+        {w.kind === 'still-linked' && (
+          <p role="status" className="m-0 break-keep text-[13px] text-[var(--t1)]" data-testid="trial-link-still-linked">
+            확인해 보니 이 기록은 아직 연결돼 있어요.
+          </p>
+        )}
+        <button type="button" onClick={() => setW({ kind: 'confirm' })} className={BTN.secondary} data-testid="trial-link-withdraw">
+          연결 해제
+        </button>
+      </div>
     )
   if (w.kind === 'confirm' || w.kind === 'busy')
     return (
