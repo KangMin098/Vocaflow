@@ -1,5 +1,5 @@
 // D:/workspace/Vocaflow-AI-Control/runtime/execution-coordinator/r0-trial-link-pilot-prep/run.pilot.mjs
-// R0-TRIAL-LINK-LOOPBACK-PILOT-R2-ED8627B5 — loopback dev-only active pilot of the integrated trial-link bridge.
+// R0-TRIAL-LINK-LOOPBACK-PILOT-R2-E4387638 — loopback dev-only active pilot of the integrated trial-link bridge.
 // PREPARED ONLY. Structure follows dashboard-auth-readonly-r3-c2a46424/run.r3.mjs; none of its approvals, markers, credentials or tokens are reused.
 //
 //   node run.pilot.mjs                       → preflight only (no browser writes, no Auth, no DB). Prints PREPARED_NOT_EXECUTED.

@@ -91,7 +91,14 @@ export async function runPreflightStages({ chromium, origin, timeoutMs = 20000, 
   }
   try {
     stage = 'browser_launch'
-    browser = await withTimeout(chromium.launch(launchOptions), timeoutMs)
+    // 네이티브 기한(Playwright launch timeout)이 1차 경계다. 바깥 기한은 보조 안전망 — 그 뒤 늦게 성공한 브라우저는 반드시 닫는다(고아 방지)
+    const launching = chromium.launch({ ...launchOptions, timeout: timeoutMs })
+    try {
+      browser = await withTimeout(launching, timeoutMs + 1000)
+    } catch (e) {
+      launching.then((late) => late?.close?.()).catch(() => {})
+      throw e
+    }
     save(stage, 'pass')
 
     stage = 'context_create'
@@ -122,6 +129,8 @@ export async function runPreflightStages({ chromium, origin, timeoutMs = 20000, 
     if (r?.error) throw new Error('cookie probe error')
     // 지우기 실패도 거부로 본다 — 남은 시험 쿠키를 성공으로 넘기지 않는다
     if (!r?.read || !r?.removed) throw new CookieRejected()
+    // 탐침 전용 catch-all route 를 걷어 낸 뒤에만 넘긴다 — 원래의 무장 해제 수집기가 이어받는다(0 → wx 표식 → 무장 → 첫 쓰기 순서 불변)
+    await withTimeout(context.unroute('**/*'), timeoutMs)
     save(stage, 'pass')
     return { ok: true, browser, context, page, stages: rows }
   } catch (err) {

@@ -1,8 +1,8 @@
 {
   "_comment": "TEMPLATE — not an approval. R2 needs Root independent prep acceptance AND a fresh exact user approval; the consumed R1 approval 20e6017c is never reused.",
   "approved": false,
-  "scope": "R0-TRIAL-LINK-LOOPBACK-PILOT-R2-ED8627B5",
-  "source_head": "ed8627b5a51995cdad7386595e3767682383679c",
+  "scope": "R0-TRIAL-LINK-LOOPBACK-PILOT-R2-E4387638",
+  "source_head": "e4387638a73c458a9e2dde9df8e92b11aa116b25",
   "packet_sha256": {
     "collector.pilot.mjs": "<sha256>",
     "run.pilot.mjs": "<sha256>",
@@ -54,5 +54,5 @@
   "d2_link_events_allowed": true,
   "expires_at": "<ISO, short window>",
   "approved_by": "<user, session, quote>",
-  "source_root": "<isolated checkout at ed8627b5>"
+  "source_root": "<isolated checkout at e4387638>"
 }

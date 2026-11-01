@@ -1,5 +1,5 @@
 // D:/workspace/Vocaflow-AI-Control/runtime/execution-coordinator/r0-trial-link-pilot-prep/start-server.pilot.mjs
-// R0-TRIAL-LINK-LOOPBACK-PILOT-R2-ED8627B5 — the separate loopback Next dev process for the pilot. PREPARED ONLY.
+// R0-TRIAL-LINK-LOOPBACK-PILOT-R2-E4387638 — the separate loopback Next dev process for the pilot. PREPARED ONLY.
 //
 //   node start-server.pilot.mjs            → prints the exact plan, starts nothing
 //   node start-server.pilot.mjs --start    → starts `next dev -H 127.0.0.1 -p 3311` from apps/web with a FRESH unique NEXT_DIST_DIR

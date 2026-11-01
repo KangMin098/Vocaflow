@@ -1,8 +1,8 @@
 {
-  "request_id": "R0-TRIAL-LINK-LOOPBACK-PILOT-R2-ED8627B5",
+  "request_id": "R0-TRIAL-LINK-LOOPBACK-PILOT-R2-E4387638",
   "task_id": "T-0374",
   "status": "PREPARED_NOT_EXECUTED_ROOT_ACCEPTANCE_AND_FRESH_USER_APPROVAL_REQUIRED",
-  "source_head": "ed8627b5a51995cdad7386595e3767682383679c",
+  "source_head": "e4387638a73c458a9e2dde9df8e92b11aa116b25",
   "server": {
     "kind": "separate loopback next dev process started by start-server.pilot.mjs (node + next CLI directly, no shell wrapper)",
     "cwd": "D:/workspace/vocaflow-u03/apps/web",
@@ -235,14 +235,14 @@
     "usability or learning effect",
     "production / deployed environments"
   ],
-  "source_pins_note": "LF-normalized content sha256 at ed8627b5 (git blobs), so a core.autocrlf=true checkout verifies identically. Adds apps/web/tsconfig.json (base, must stay byte-unchanged) and apps/web/scripts/pilot-tsconfig.mjs (selector). next-env.d.ts is git-ignored: if present before start it must stay byte-identical; if absent it may be created by Next and is removed at cleanup only by exact hash. Never re-pinned during a run.",
+  "source_pins_note": "LF-normalized content sha256 at e4387638 (git blobs), so a core.autocrlf=true checkout verifies identically. Adds apps/web/tsconfig.json (base, must stay byte-unchanged) and apps/web/scripts/pilot-tsconfig.mjs (selector). next-env.d.ts is git-ignored: if present before start it must stay byte-identical; if absent it may be created by Next and is removed at cleanup only by exact hash. Never re-pinned during a run.",
   "supersedes": [
     "R0-TRIAL-LINK-LOOPBACK-PILOT-20261101-2D3E3440-ISOLATED (consumed approval 20e6017c; STOPPED_EVIDENCE_REQUIRED_NO_RETRY in PREFLIGHT before arming/Auth; never rerun or reused)",
     "R0-TRIAL-LINK-LOOPBACK-PILOT-20261101-2D3E3440",
     "R0-TRIAL-LINK-LOOPBACK-PILOT-20261101-002AFBC9",
     "R0-TRIAL-LINK-LOOPBACK-PILOT-20261101-586CBD84"
   ],
-  "source_root": "isolated detached checkout at source_head (lead moves D:/workspace/vocaflow-u03 or a fresh isolated checkout to ed8627b5 before start; clean, no .env.local)",
+  "source_root": "isolated detached checkout at source_head (lead moves D:/workspace/vocaflow-u03 or a fresh isolated checkout to e4387638 before start; clean, no .env.local)",
   "config_root": "D:/workspace/Vocaflow-main-serving/apps/web/.env.local — read into memory only by start-server/run, passed to the child env; never copied or printed; dev-project hostname check kept",
   "source_sha256_lf": {
     "apps/web/src/lib/textfit/trial-link-contract.ts": "432dcd0e98ce879c52e5114616bbd6771c7524651f53627097f39835c0c7383c",
@@ -265,7 +265,7 @@
     "apps/web/tsconfig.json": "0c4cb315522402166f3eac8c7a1cdafc4737213a24b82a678046d416eb72f90d",
     "apps/web/scripts/pilot-tsconfig.mjs": "af6d21cc08058df4d5ee2163e3e7e452b8f80f044c19386836fbbe684a7a48ae"
   },
-  "r1_stop_note": "R1 stopped with stop.code UNCLASSIFIED after 8 positive prechecks and before any HOST_COOKIE row or marker; the retained proof cannot tell whether browser launch, context, navigation or cookie access threw. No root cause is asserted (favicon is NOT claimed as the cause). R2 replaces that span with classified stages.",
+  "r1_stop_note": "R1 stopped with stop.code UNCLASSIFIED after 8 positive prechecks and before any HOST_COOKIE row or marker; the retained proof cannot tell whether browser launch, context, navigation or cookie access threw. The original collector allows that favicon.ico GET, so a collector refusal is NOT the cause, and favicon is not claimed as the cause. The original result does not hold enough diagnostics to recover the actual exception: the cause is UNKNOWN. R2 replaces that span with classified stages (native bounded launch timeout, late-launched browser closed, probe-only route removed before the original disarmed collector takes over).",
   "packet_files": [
     "collector.pilot.mjs (byte-identical to R1)",
     "verify.pilot.mjs (byte-identical to R1)",
