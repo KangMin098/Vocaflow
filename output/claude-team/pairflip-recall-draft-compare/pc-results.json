@@ -1,0 +1,322 @@
+{
+  "observed_at": "2026-11-01T06:41:46.822Z",
+  "widths": {
+    "1280": {
+      "saves_after_mount": 1,
+      "recall_rows": 2,
+      "draft_fields_total": 2,
+      "labels": [
+        "떠올린 뜻 (선택 · 적지 않아도 열 수 있어요)",
+        "떠올린 뜻 (선택 · 적지 않아도 열 수 있어요)"
+      ],
+      "input_reached_by_tab": true,
+      "input_focus_ring": "rgb(255, 255, 255) 0px 0px 0px 0px, rgb(245, 158, 11) 0px 0px 0px 2px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+      "tab_from_input_reaches_reveal": true,
+      "button_focus_ring": "rgb(255, 255, 255) 0px 0px 0px 0px, rgb(245, 158, 11) 0px 0px 0px 2px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+      "after_enter": {
+        "expanded": "true",
+        "mine": "아끼다 <b>x</b>",
+        "compareHtmlHasB": false,
+        "registered": "소중히 여기다"
+      },
+      "after_space": {
+        "expanded": "false",
+        "draft": "아끼다 <b>x</b>",
+        "compare": 0
+      },
+      "after_reopen_draft": "아끼다 <b>x</b>",
+      "empty_reveal": {
+        "expanded": "true",
+        "mine": "적지 않음"
+      },
+      "sizes": [
+        44,
+        44,
+        44,
+        44
+      ],
+      "overflow": {
+        "doc": false,
+        "rows": []
+      },
+      "saves_after_interaction": 1,
+      "same_rerender": {
+        "word": "cherish",
+        "draft": "아끼다 <b>x</b>",
+        "expanded": "true",
+        "compare": 1
+      },
+      "same_id_changed": {
+        "word": "treasure",
+        "draft": "",
+        "expanded": "false",
+        "compare": 0
+      },
+      "after_stale_callbacks": {
+        "word": "treasure",
+        "draft": "",
+        "expanded": "false",
+        "compare": 0
+      },
+      "new_result": {
+        "word": "cherish",
+        "draft": "",
+        "expanded": "false",
+        "compare": 0
+      },
+      "saves_after_replacements": 3,
+      "after_account_switch": {
+        "recall_rows": 0,
+        "saves": 3
+      },
+      "network_attempts": [],
+      "storage_writes": 0,
+      "page_errors": []
+    },
+    "1440": {
+      "saves_after_mount": 1,
+      "recall_rows": 2,
+      "draft_fields_total": 2,
+      "labels": [
+        "떠올린 뜻 (선택 · 적지 않아도 열 수 있어요)",
+        "떠올린 뜻 (선택 · 적지 않아도 열 수 있어요)"
+      ],
+      "input_reached_by_tab": true,
+      "input_focus_ring": "rgb(255, 255, 255) 0px 0px 0px 0px, rgb(245, 158, 11) 0px 0px 0px 2px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+      "tab_from_input_reaches_reveal": true,
+      "button_focus_ring": "rgb(255, 255, 255) 0px 0px 0px 0px, rgb(245, 158, 11) 0px 0px 0px 2px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+      "after_enter": {
+        "expanded": "true",
+        "mine": "아끼다 <b>x</b>",
+        "compareHtmlHasB": false,
+        "registered": "소중히 여기다"
+      },
+      "after_space": {
+        "expanded": "false",
+        "draft": "아끼다 <b>x</b>",
+        "compare": 0
+      },
+      "after_reopen_draft": "아끼다 <b>x</b>",
+      "empty_reveal": {
+        "expanded": "true",
+        "mine": "적지 않음"
+      },
+      "sizes": [
+        44,
+        44,
+        44,
+        44
+      ],
+      "overflow": {
+        "doc": false,
+        "rows": []
+      },
+      "saves_after_interaction": 1,
+      "same_rerender": {
+        "word": "cherish",
+        "draft": "아끼다 <b>x</b>",
+        "expanded": "true",
+        "compare": 1
+      },
+      "same_id_changed": {
+        "word": "treasure",
+        "draft": "",
+        "expanded": "false",
+        "compare": 0
+      },
+      "after_stale_callbacks": {
+        "word": "treasure",
+        "draft": "",
+        "expanded": "false",
+        "compare": 0
+      },
+      "new_result": {
+        "word": "cherish",
+        "draft": "",
+        "expanded": "false",
+        "compare": 0
+      },
+      "saves_after_replacements": 3,
+      "after_account_switch": {
+        "recall_rows": 0,
+        "saves": 3
+      },
+      "network_attempts": [],
+      "storage_writes": 0,
+      "page_errors": []
+    }
+  },
+  "checks": [
+    {
+      "width": 1280,
+      "name": "2 recall rows / 2 draft fields only (attempts>=3)",
+      "ok": true
+    },
+    {
+      "width": 1280,
+      "name": "visible labels",
+      "ok": true
+    },
+    {
+      "width": 1280,
+      "name": "Tab reaches field then reveal",
+      "ok": true
+    },
+    {
+      "width": 1280,
+      "name": "focus ring visible",
+      "ok": true
+    },
+    {
+      "width": 1280,
+      "name": "Enter reveals own draft (escaped) + registered meaning",
+      "ok": true
+    },
+    {
+      "width": 1280,
+      "name": "Space hides, draft kept; reopen keeps draft",
+      "ok": true
+    },
+    {
+      "width": 1280,
+      "name": "empty draft reveal",
+      "ok": true
+    },
+    {
+      "width": 1280,
+      "name": ">=44px",
+      "ok": true
+    },
+    {
+      "width": 1280,
+      "name": "no overflow",
+      "ok": true
+    },
+    {
+      "width": 1280,
+      "name": "no extra saves from typing/reveal",
+      "ok": true
+    },
+    {
+      "width": 1280,
+      "name": "same-result rerender keeps draft+reveal",
+      "ok": true
+    },
+    {
+      "width": 1280,
+      "name": "same pairId text change resets",
+      "ok": true
+    },
+    {
+      "width": 1280,
+      "name": "stale callbacks inert",
+      "ok": true
+    },
+    {
+      "width": 1280,
+      "name": "new result resets",
+      "ok": true
+    },
+    {
+      "width": 1280,
+      "name": "saves = one per distinct result object (baseline effect only)",
+      "ok": true
+    },
+    {
+      "width": 1280,
+      "name": "gate unmount on account change, no save",
+      "ok": true
+    },
+    {
+      "width": 1280,
+      "name": "no network / storage / page errors",
+      "ok": true
+    },
+    {
+      "width": 1440,
+      "name": "2 recall rows / 2 draft fields only (attempts>=3)",
+      "ok": true
+    },
+    {
+      "width": 1440,
+      "name": "visible labels",
+      "ok": true
+    },
+    {
+      "width": 1440,
+      "name": "Tab reaches field then reveal",
+      "ok": true
+    },
+    {
+      "width": 1440,
+      "name": "focus ring visible",
+      "ok": true
+    },
+    {
+      "width": 1440,
+      "name": "Enter reveals own draft (escaped) + registered meaning",
+      "ok": true
+    },
+    {
+      "width": 1440,
+      "name": "Space hides, draft kept; reopen keeps draft",
+      "ok": true
+    },
+    {
+      "width": 1440,
+      "name": "empty draft reveal",
+      "ok": true
+    },
+    {
+      "width": 1440,
+      "name": ">=44px",
+      "ok": true
+    },
+    {
+      "width": 1440,
+      "name": "no overflow",
+      "ok": true
+    },
+    {
+      "width": 1440,
+      "name": "no extra saves from typing/reveal",
+      "ok": true
+    },
+    {
+      "width": 1440,
+      "name": "same-result rerender keeps draft+reveal",
+      "ok": true
+    },
+    {
+      "width": 1440,
+      "name": "same pairId text change resets",
+      "ok": true
+    },
+    {
+      "width": 1440,
+      "name": "stale callbacks inert",
+      "ok": true
+    },
+    {
+      "width": 1440,
+      "name": "new result resets",
+      "ok": true
+    },
+    {
+      "width": 1440,
+      "name": "saves = one per distinct result object (baseline effect only)",
+      "ok": true
+    },
+    {
+      "width": 1440,
+      "name": "gate unmount on account change, no save",
+      "ok": true
+    },
+    {
+      "width": 1440,
+      "name": "no network / storage / page errors",
+      "ok": true
+    }
+  ],
+  "pass": true
+}

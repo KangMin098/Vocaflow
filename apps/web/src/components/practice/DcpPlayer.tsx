@@ -458,6 +458,7 @@ export function DcpPlayer({
         ) : (
           <DcpInsertItem
             payload={item.payload as DcpInsertPayload}
+            itemIdentity={item}
             submitting={phase === 'grading'}
             onSubmit={handleSubmit}
           />
