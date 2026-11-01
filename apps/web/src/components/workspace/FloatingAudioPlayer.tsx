@@ -556,6 +556,8 @@ function LibriVoxBody({
   useEffect(() => {
     playGen.current++
     setFailedSrc(null)
+    // 숨겨져도(소스 browser) 마운트는 남는다 — 비활성이 되면 대기 중이던 다음 파트 자동 재생을 버린다
+    if (!active) autoPlayNextRef.current = false
   }, [currentPart?.url, active])
   useEffect(() => () => {
     playGen.current++
@@ -563,6 +565,7 @@ function LibriVoxBody({
 
   /** play() 한 번 — 거부는 삼키지 않고, 같은 세대 · 같은 소스 · 활성일 때만 실패로 보인다 */
   function attemptPlay(el: HTMLAudioElement) {
+    if (!activeRef.current) return
     const gen = ++playGen.current
     const src = srcRef.current
     setFailedSrc(null)
@@ -592,12 +595,14 @@ function LibriVoxBody({
     }
     // 네이티브 미디어 오류(파일을 못 받음 · 해독 실패) — 활성일 때 지금 소스의 실패로 보인다
     const onError = () => {
-      if (!el.error || !activeRef.current) return
+      if (!activeRef.current) return
       setPlaying(false)
       setFailedSrc(srcRef.current)
     }
     const onPause = () => setPlaying(false)
     const onEnded = () => {
+      // 비활성(숨김)일 때 늦게 온 ended 는 파트를 넘기거나 뒤에서 다시 재생하지 않는다
+      if (!activeRef.current) return
       if (partIdxRef.current < partsLenRef.current - 1) {
         autoPlayNextRef.current = true
         setPartIdx(partIdxRef.current + 1)
@@ -632,6 +637,7 @@ function LibriVoxBody({
     if (!el) return
     if (autoPlayNextRef.current) {
       autoPlayNextRef.current = false
+      if (!activeRef.current) return
       el.playbackRate = rateRef.current
       attemptPlay(el)
     }

@@ -41,14 +41,20 @@ describe('결선 — 거부를 삼키지 않고 지금 소스에만 묶는다', 
     expect(body).toContain('if (gen !== playGen.current || !activeRef.current || srcRef.current !== src) return')
   })
   it('소스 · 파트 · 활성 전환과 언마운트가 세대를 올리고 실패를 비운다', () => {
-    expect(body).toMatch(/playGen\.current\+\+\s+setFailedSrc\(null\)\s+\}, \[currentPart\?\.url, active\]\)/)
+    expect(body).toMatch(/playGen\.current\+\+\s+setFailedSrc\(null\)\s+\/\/[^\n]*\n\s+if \(!active\) autoPlayNextRef\.current = false\s+\}, \[currentPart\?\.url, active\]\)/)
     expect(body).toMatch(/useEffect\(\(\) => \(\) => \{\s+playGen\.current\+\+\s+\}, \[\]\)/)
   })
   it('네이티브 미디어 오류는 활성일 때 지금 소스 실패, 정상 play 이벤트는 안내를 지운다', () => {
     expect(body).toContain("el.addEventListener('error', onError)")
     expect(body).toContain("el.removeEventListener('error', onError)")
-    expect(body).toMatch(/if \(!el\.error \|\| !activeRef\.current\) return/)
+    expect(body).toMatch(/const onError = \(\) => \{\s+if \(!activeRef\.current\) return/)
     expect(body).toMatch(/const onPlay = \(\) => \{\s+setPlaying\(true\)\s+setFailedSrc\(null\)/)
+  })
+  it('숨김(소스 browser · 마운트 유지) 중에는 ended · 자동 다음 파트 · play 가 모두 멈춘다', () => {
+    expect(body).toMatch(/const onEnded = \(\) => \{\s+\/\/[^\n]*\n\s+if \(!activeRef\.current\) return\s+if \(partIdxRef/)
+    expect(body).toMatch(/autoPlayNextRef\.current = false\s+if \(!activeRef\.current\) return\s+el\.playbackRate = rateRef\.current/)
+    expect(body).toMatch(/function attemptPlay\(el: HTMLAudioElement\) \{\s+if \(!activeRef\.current\) return/)
+    expect(body).toMatch(/if \(!active\) autoPlayNextRef\.current = false\s+\}, \[currentPart\?\.url, active\]\)/)
   })
   it('다시 시도는 학습자 단추로만 · 같은 지금 소스 · 44px · 보이는 초점 · 자동 재시도 없음', () => {
     expect(body).toContain("if (!el || !failedSrc || failedSrc !== currentPart?.url) return")

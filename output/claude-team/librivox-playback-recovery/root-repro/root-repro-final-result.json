@@ -1,0 +1,40 @@
+{
+  "source": "D:\\workspace\\vocaflow-diagnostic-unknown-words\\apps\\web\\src\\components\\workspace\\FloatingAudioPlayer.tsx",
+  "sourceSha256": "409110827d416a4e78d20ae2dd5fe5c1ab061702e1bdeee8dfdf87250d30cf9e",
+  "actualComponent": true,
+  "auth": false,
+  "db": false,
+  "audioNetwork": false,
+  "results": [
+    {
+      "scenario": "manual-reject",
+      "plays": 1,
+      "pageErrors": [],
+      "visibleErrorText": 1,
+      "visibleStatus": [
+        "원어민 음성을 재생하지 못했어요. 브라우저가 재생을 막았거나 파일을 불러오지 못했을 수 있어요. 다시 시도"
+      ],
+      "externalRequests": []
+    },
+    {
+      "scenario": "native-error",
+      "plays": 0,
+      "pageErrors": [],
+      "visibleErrorText": 1,
+      "visibleStatus": [
+        "원어민 음성을 재생하지 못했어요. 브라우저가 재생을 막았거나 파일을 불러오지 못했을 수 있어요. 다시 시도"
+      ],
+      "externalRequests": []
+    },
+    {
+      "scenario": "auto-next-reject",
+      "plays": 1,
+      "pageErrors": [],
+      "visibleErrorText": 1,
+      "visibleStatus": [
+        "원어민 음성을 재생하지 못했어요. 브라우저가 재생을 막았거나 파일을 불러오지 못했을 수 있어요. 다시 시도"
+      ],
+      "externalRequests": []
+    }
+  ]
+}

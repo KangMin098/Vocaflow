@@ -9,6 +9,8 @@ import { createRequire } from 'node:module'
 import { fileURLToPath } from 'node:url'
 
 const baseline = process.argv.includes('--baseline')
+// 2회차(T-0341 숨김 ended 수정) 산출물은 새 파일로 — 1회차 파일을 덮지 않는다
+const R = baseline ? '' : '-r2'
 const here = path.dirname(fileURLToPath(import.meta.url))
 const out = path.resolve(here, '..')
 const web = path.resolve(here, '../../../../apps/web')
@@ -107,7 +109,7 @@ for (const width of [1280, 1440]) {
   ok('manual reject handled (no unhandledrejection) + role=status feedback + retry', r1.media.unhandled === 0 && /재생하지 못했어요/.test(r1.status) && r1.retry, r1)
   await tick(500)
   ok('no auto-retry loop after failure', (await M()).plays.length === 1, await M())
-  await page.screenshot({ path: path.join(out, `pc-${width}-manual-failure.png`) })
+  await page.screenshot({ path: path.join(out, `pc-${width}${R}-manual-failure.png`) })
 
   // 키보드로 다시 시도 — 엄격 초점 · 44px · 같은 소스
   await setMode('resolve')
@@ -118,7 +120,7 @@ for (const width of [1280, 1440]) {
   ok('Tab reaches retry · strict visible focus · ≥44px', reached && f.visible && f.h >= 44 && f.w >= 44, f)
   const overflow = await page.evaluate(() => ({ doc: document.documentElement.scrollWidth - window.innerWidth, status: (() => { const n = document.querySelector('[data-testid="librivox-status"]'); return n ? n.scrollWidth - n.clientWidth : null })() }))
   ok('no horizontal overflow', overflow.doc <= 0 && (overflow.status ?? 0) <= 0, overflow)
-  await page.screenshot({ path: path.join(out, `pc-${width}-retry-focus.png`) })
+  await page.screenshot({ path: path.join(out, `pc-${width}${R}-retry-focus.png`) })
   await page.keyboard.press('Enter'); await tick()
   let m = await M()
   ok('Enter retry: one play of SAME current source, feedback cleared, playing', m.plays.length === 2 && m.plays[1] === r1.src && (await statusText()) === '' && !!(await page.$('button[aria-label="일시정지"]:visible')), { m, status: await statusText() })
@@ -138,15 +140,32 @@ for (const width of [1280, 1440]) {
   // 3 네이티브 미디어 오류 → 피드백, 다시 시도는 같은 소스를 load + play
   await page.$eval('audio', (a) => { Object.defineProperty(a, 'error', { configurable: true, value: { code: 4 } }); a.__paused = true; a.dispatchEvent(new Event('error')) }); await tick()
   ok('native media error → feedback', /재생하지 못했어요/.test(await statusText()), await statusText())
-  await page.screenshot({ path: path.join(out, `pc-${width}-native-error.png`) })
+  await page.screenshot({ path: path.join(out, `pc-${width}${R}-native-error.png`) })
   const loads0 = (await M()).loads
   await page.focus('[data-testid="librivox-retry"]'); await page.keyboard.press('Enter'); await tick()
   m = await M()
   ok('native-error retry: load+play same source once', m.loads === loads0 + 1 && m.plays.at(-1) === '/fake-media/a2.mp3' && (await statusText()) === '', m)
   await page.$eval('audio', (a) => { Object.defineProperty(a, 'error', { configurable: true, value: null }) })
 
+  // 3b 숨김(소스 browser · 마운트 유지) 중 늦게 온 ended — 파트를 넘기지도 다시 재생하지도 않는다
+  await page.$eval('audio', (a) => { Object.defineProperty(a, 'error', { configurable: true, value: null }) })
+  await setMode('resolve')
+  await page.click('#h-src-librivox'); await tick()
+  await page.$eval('audio', (a) => a.pause()); await tick()
+  await page.evaluate(() => { const b = [...document.querySelectorAll('button')].find((x) => x.getAttribute('aria-label') === '이전 파트' && x.offsetParent); if (b && !b.disabled) b.click() })
+  await tick()
+  const srcBefore = await audioSrc()
+  await pressPlay()
+  await page.click('#h-src-browser'); await tick()
+  const hb = { src: await audioSrc(), plays: (await M()).plays.length }
+  await page.$eval('audio', (a) => a.dispatchEvent(new Event('ended'))); await tick(400)
+  const ha = { src: await audioSrc(), plays: (await M()).plays.length, status: await statusText() }
+  ok('hidden ended (source browser, still mounted): part unchanged, 0 new plays, no status', srcBefore === '/fake-media/a1.mp3' && ha.src === hb.src && ha.plays === hb.plays && ha.status === '', { srcBefore, hb, ha })
+  await page.click('#h-src-librivox'); await tick()
+  ok('back to librivox after hidden ended: still part 1, no status, no restart', (await audioSrc()) === '/fake-media/a1.mp3' && (await statusText()) === '' && (await M()).plays.length === hb.plays)
+  await page.$eval('audio', (a) => a.pause()); await tick()
+
   // 4 늦은 거부 — A 다음 B · 소스 browser · 언마운트
-  await page.locator('button[aria-label="일시정지"]:visible').click(); await tick()
   await setMode('defer')
   await pressPlay()
   await page.click('#h-ch-b'); await tick()
@@ -178,6 +197,6 @@ for (const width of [1280, 1440]) {
 await browser.close()
 server.close()
 results.failed = failed
-fs.writeFileSync(path.join(out, baseline ? 'baseline-http-results.json' : 'pc-http-results.json'), JSON.stringify(results, null, 2))
+fs.writeFileSync(path.join(out, baseline ? 'baseline-http-results.json' : `pc-http-results${R}.json`), JSON.stringify(results, null, 2))
 console.log(JSON.stringify(baseline ? results : { failed, viewports: Object.fromEntries(Object.entries(results.viewports).map(([k, v]) => [k, { pass: v.pass, fail: v.fail, failing: v.checks.filter((c) => !c.pass).map((c) => c.name) }])) }, null, 2))
 process.exit(failed ? 1 : 0)
