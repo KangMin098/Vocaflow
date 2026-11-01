@@ -1,0 +1,70 @@
+{
+  "mode": "current",
+  "origin": "http://127.0.0.1 (real node http server, ephemeral port)",
+  "manifest": {
+    "mode": "current",
+    "source_ref": "worktree",
+    "head": "fee32907d8a5af78d7e65c5a6592f05b5476846e",
+    "trace_sha256": "71c4514dc450602edaabdee7cef5cdf69dc706fd3586d5e94021dc1ed0e0a21f",
+    "horizon_sha256": "b22ac35fd5e7532ad7802d62afb1639bfa2203cd237527f243f1cc5968f218e9",
+    "app_js_sha256": "a24579965cdf52fb0a79d0ecf1aadbd813380c84bb0d9ffbea0d593eb9ffa152"
+  },
+  "results": {
+    "1280": {
+      "stats": {
+        "학습일": "28일 중 3일",
+        "리뷰": "11건",
+        "리뷰한 단어": "4개"
+      },
+      "aria": "최근 28일 중 3일 학습, 리뷰 11건, 리뷰한 단어 4개",
+      "bars": 3,
+      "barTitles": [
+        "10/30 · 리뷰 4건 · 단어 4개",
+        "10/31 · 리뷰 4건 · 단어 3개",
+        "11/1 · 리뷰 3건 · 단어 3개"
+      ],
+      "fixture": {
+        "distinctExpected": 4,
+        "uniqueWords28": 4,
+        "dailyWordSum": 10,
+        "reviews": 11
+      },
+      "card": {
+        "w": 572,
+        "h": 279.5
+      },
+      "overflowX": false,
+      "screenshot": "pc-current-1280.png",
+      "screenshot_sha256": "1019347f5f8de3dfe9ee9cafc66ba965edb02949575c2413ff9a4548dcea2029",
+      "pageErrors": []
+    },
+    "1440": {
+      "stats": {
+        "학습일": "28일 중 3일",
+        "리뷰": "11건",
+        "리뷰한 단어": "4개"
+      },
+      "aria": "최근 28일 중 3일 학습, 리뷰 11건, 리뷰한 단어 4개",
+      "bars": 3,
+      "barTitles": [
+        "10/30 · 리뷰 4건 · 단어 4개",
+        "10/31 · 리뷰 4건 · 단어 3개",
+        "11/1 · 리뷰 3건 · 단어 3개"
+      ],
+      "fixture": {
+        "distinctExpected": 4,
+        "uniqueWords28": 4,
+        "dailyWordSum": 10,
+        "reviews": 11
+      },
+      "card": {
+        "w": 572,
+        "h": 279.5
+      },
+      "overflowX": false,
+      "screenshot": "pc-current-1440.png",
+      "screenshot_sha256": "b2d519dbfcf4a4247d6f88c83719e490d96f10bdf6f07d2e8a3eaf52f33c2e6c",
+      "pageErrors": []
+    }
+  }
+}

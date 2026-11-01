@@ -1,0 +1,70 @@
+{
+  "mode": "baseline",
+  "origin": "http://127.0.0.1 (real node http server, ephemeral port)",
+  "manifest": {
+    "mode": "baseline",
+    "source_ref": "fee32907d8a5af78d7e65c5a6592f05b5476846e",
+    "head": "fee32907d8a5af78d7e65c5a6592f05b5476846e",
+    "trace_sha256": "98d5a2dd9211dc28eb400be4bbd29d5ef7bcd6efb728ecd338009c354d2754a7",
+    "horizon_sha256": null,
+    "app_js_sha256": "8530e46486546a0fc9846e5b0481eaf1134651fc0f86ed6614b436e64e6db866"
+  },
+  "results": {
+    "1280": {
+      "stats": {
+        "학습일": "28일 중 3일",
+        "리뷰": "11건",
+        "단어": "10개"
+      },
+      "aria": "최근 28일 중 3일 학습, 리뷰 11건, 단어 10개",
+      "bars": 3,
+      "barTitles": [
+        "10/30 · 리뷰 4건 · 단어 4개",
+        "10/31 · 리뷰 4건 · 단어 3개",
+        "11/1 · 리뷰 3건 · 단어 3개"
+      ],
+      "fixture": {
+        "distinctExpected": 4,
+        "uniqueWords28": null,
+        "dailyWordSum": 10,
+        "reviews": 11
+      },
+      "card": {
+        "w": 572,
+        "h": 279.5
+      },
+      "overflowX": false,
+      "screenshot": "pc-baseline-1280.png",
+      "screenshot_sha256": "3c577649dde2837ad6e278de6837034aee28b486149aecdb86a0118ad9938a89",
+      "pageErrors": []
+    },
+    "1440": {
+      "stats": {
+        "학습일": "28일 중 3일",
+        "리뷰": "11건",
+        "단어": "10개"
+      },
+      "aria": "최근 28일 중 3일 학습, 리뷰 11건, 단어 10개",
+      "bars": 3,
+      "barTitles": [
+        "10/30 · 리뷰 4건 · 단어 4개",
+        "10/31 · 리뷰 4건 · 단어 3개",
+        "11/1 · 리뷰 3건 · 단어 3개"
+      ],
+      "fixture": {
+        "distinctExpected": 4,
+        "uniqueWords28": null,
+        "dailyWordSum": 10,
+        "reviews": 11
+      },
+      "card": {
+        "w": 572,
+        "h": 279.5
+      },
+      "overflowX": false,
+      "screenshot": "pc-baseline-1440.png",
+      "screenshot_sha256": "55e446fc396fe3e75182e164139b03f8d7648a56b03698c65ec5498ca779582b",
+      "pageErrors": []
+    }
+  }
+}
