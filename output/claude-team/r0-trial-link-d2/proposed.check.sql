@@ -15,9 +15,14 @@
 --   · 정의 sha256 = 3a5bf338d85d2cf1ce1aec73210528433eaf855d270e221c4bb30a94beab231d
 --   · fit_trial_link_ 이 아직 정의에 없음
 -- 사후 단언(실패 닫힘):
---   · 정의 sha256 = 6e9577d0b5d68dd1dce053ca70f2df0df805e91200c80c476601cbf4eae553e3
---     (기대 정의 전문: expected-after.definition.txt — 20261028015035 적용 결과와 같은 평탄 OR 역파싱을 가정해 계산했다.
---      역파싱이 다르면 적용이 되돌려질 뿐 데이터는 바뀌지 않는다)
+--   · 정의 sha256 = 2f8653c2d7a55beb0172139b0232c4124ab6f9c1b9a1ec9c0868dbcde5a0530b
+--     기대 정의 전문: expected-after.definition.txt. 결정적 유도(식 트리를 자르지 않는다):
+--       원래 정의 = 'CHECK ((' || L || '))' 이고 L 은 최상위 OR 피연산자 목록 `(event = ANY (...)) OR … OR (event = ANY (...))` 전체다
+--       (정규식 ^CHECK \(\((.*)\)\)$ 로 꺼낸다 — 바깥 두 겹만 벗기고 각 ANY(ARRAY[…]) 의 괄호는 그대로 둔다).
+--       아래 DDL 은 check (<원래 CHECK 안 식> or (event = any (array[...두 이름...]))) 이고, Postgres 는 중첩 OR 를 한 BoolExpr 로
+--       평탄화해 'CHECK ((' || L || ' OR (event = ANY (ARRAY[''fit_trial_link_opened''::text, ''fit_trial_link_action''::text]))))' 로 되읽는다.
+--       같은 평탄화는 스냅숏 자체가 증거다(story_* 뒤 20261028015035 의 fit_trial_* 가 같은 층의 OR 피연산자로 붙어 있다).
+--     되읽은 정의가 다르면 사후 단언이 예외를 내고 트랜잭션 전체가 되돌려진다(데이터 무변경).
 --   · convalidated = true · 새 두 이름이 정의에 있음 · 행 수 불변
 -- 메타데이터: 제약 설명이 있으면 다시 붙인다. 마이그레이션 이름 제안 = fit_trial_link_telemetry_events
 --   (apply_migration 으로 적용하면 supabase_migrations 에 한 행이 기록된다).
@@ -26,6 +31,10 @@
 --   수신구가 두 이벤트를 세션 · 클라이언트 생성 전에 버린다(기본값이 꺼짐). 이미 들어간 행은 지우지 않는다.
 -- 제약 되돌리기가 필요하면 별도 승인: 두 이름의 행이 0 일 때만 원래 정의(af34…)로 DROP/ADD 를 다시 한다 — 행이 있으면 중단(삭제하지 않는다).
 
+-- 트랜잭션 경계: 아래 BEGIN … COMMIT 한 덩어리가 전부다. SET LOCAL · LOCK · DROP/ADD · 사후 단언이 모두 그 안에서 돌고,
+--   DO 블록이 예외를 내면 COMMIT 은 ROLLBACK 으로 끝난다(잠금은 COMMIT/ROLLBACK 에서 풀린다). apply_migration 처럼 바깥에서
+--   이미 트랜잭션을 여는 실행기에서는 BEGIN/COMMIT 두 줄을 빼고 그 실행기의 단일 트랜잭션을 경계로 삼는다.
+begin;
 set local lock_timeout = '3s';
 set local statement_timeout = '60s';
 lock table public.funnel_events in access exclusive mode;
@@ -34,7 +43,7 @@ do $$
 declare
   v_snapshot_md5 constant text := 'af34458710b52fdc08ee0ce8554288e9';
   v_snapshot_sha constant text := '3a5bf338d85d2cf1ce1aec73210528433eaf855d270e221c4bb30a94beab231d';
-  v_expected_sha constant text := '6e9577d0b5d68dd1dce053ca70f2df0df805e91200c80c476601cbf4eae553e3';
+  v_expected_sha constant text := '2f8653c2d7a55beb0172139b0232c4124ab6f9c1b9a1ec9c0868dbcde5a0530b';
   v_def text;
   v_valid boolean;
   v_comment text;
@@ -96,3 +105,5 @@ begin
   end if;
 end
 $$;
+
+commit;
