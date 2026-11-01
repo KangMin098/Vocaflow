@@ -1,0 +1,353 @@
+{
+  "variant": "after",
+  "observed_at": "2026-11-01T10:04:05.293Z",
+  "url": "http://127.0.0.1:58170/index.html?b=after",
+  "bundle_sha256": {
+    "/index.html": "27f14fe51c5b18a743e3007c409c0565e9deb78a3d8609cb92df2fc89e930753",
+    "/dist/after.js": "6f8011ac74fa6410e741b4db8bc55cd3d8f46ead5cd1796a757329b88ef113e8",
+    "/dist/app.css": "f3e12e0f3c7c6df617a84de3f3abd77817133835dae0efe3ebac15269a136919"
+  },
+  "widths": {
+    "1280": {
+      "delayed_value": "catxy",
+      "delayed_slots": [
+        {
+          "label": "글자 1, 입력: c",
+          "text": "c",
+          "cls": "neutral",
+          "visible": true
+        },
+        {
+          "label": "글자 2, 입력: a",
+          "text": "a",
+          "cls": "neutral",
+          "visible": true
+        },
+        {
+          "label": "글자 3, 입력: t",
+          "text": "t",
+          "cls": "neutral",
+          "visible": true
+        },
+        {
+          "label": "넘친 글자 1, 입력: x",
+          "text": "x",
+          "cls": "neutral",
+          "visible": true
+        },
+        {
+          "label": "넘친 글자 2, 입력: y",
+          "text": "y",
+          "cls": "neutral",
+          "visible": true
+        }
+      ],
+      "delayed_visible_chars": "catxy",
+      "delayed_confirm_focus": {
+        "tag": "BUTTON",
+        "text": "정답 확인Enter",
+        "aria": null,
+        "opacity": 1,
+        "ariaHidden": false,
+        "height": 47,
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "outlineColor": "rgb(15, 37, 64)",
+        "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(59, 130, 246, 0.25) 0px 4px 12px 0px",
+        "judged": {
+          "outline": true,
+          "shadow": true,
+          "visible": true
+        }
+      },
+      "delayed_external": 0,
+      "delayed_errors": [],
+      "realtime_value": "cbtxy",
+      "realtime_slots": [
+        {
+          "label": "글자 1, 입력: c",
+          "text": "c",
+          "cls": "correct",
+          "visible": true
+        },
+        {
+          "label": "글자 2, 입력: b",
+          "text": "b",
+          "cls": "error",
+          "visible": true
+        },
+        {
+          "label": "글자 3, 입력: t",
+          "text": "t",
+          "cls": "correct",
+          "visible": true
+        },
+        {
+          "label": "넘친 글자 1, 입력: x",
+          "text": "x",
+          "cls": "neutral",
+          "visible": true
+        },
+        {
+          "label": "넘친 글자 2, 입력: y",
+          "text": "y",
+          "cls": "neutral",
+          "visible": true
+        }
+      ],
+      "realtime_visible_chars": "cbtxy",
+      "confirm_dom": {
+        "present": true,
+        "disabled": true,
+        "tabIndex": -1,
+        "ariaHidden": true
+      },
+      "realtime_tab_seq": [
+        {
+          "tag": "BUTTON",
+          "text": "Tab힌트 (잠깐 보기)",
+          "aria": null,
+          "opacity": 1,
+          "ariaHidden": false,
+          "height": 44,
+          "visible_focus": true
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Esc건너뛰기",
+          "aria": null,
+          "opacity": 1,
+          "ariaHidden": false,
+          "height": 44,
+          "visible_focus": true
+        },
+        {
+          "tag": "BODY",
+          "text": "EN하네스 · Chapter 1Wor",
+          "aria": null,
+          "opacity": 1,
+          "ariaHidden": false,
+          "height": 900,
+          "visible_focus": false
+        }
+      ],
+      "realtime_invisible_stops": [],
+      "realtime_confirm_stops": 0,
+      "overflow": false,
+      "realtime_external": 0,
+      "realtime_errors": []
+    },
+    "1440": {
+      "delayed_value": "catxy",
+      "delayed_slots": [
+        {
+          "label": "글자 1, 입력: c",
+          "text": "c",
+          "cls": "neutral",
+          "visible": true
+        },
+        {
+          "label": "글자 2, 입력: a",
+          "text": "a",
+          "cls": "neutral",
+          "visible": true
+        },
+        {
+          "label": "글자 3, 입력: t",
+          "text": "t",
+          "cls": "neutral",
+          "visible": true
+        },
+        {
+          "label": "넘친 글자 1, 입력: x",
+          "text": "x",
+          "cls": "neutral",
+          "visible": true
+        },
+        {
+          "label": "넘친 글자 2, 입력: y",
+          "text": "y",
+          "cls": "neutral",
+          "visible": true
+        }
+      ],
+      "delayed_visible_chars": "catxy",
+      "delayed_confirm_focus": {
+        "tag": "BUTTON",
+        "text": "정답 확인Enter",
+        "aria": null,
+        "opacity": 1,
+        "ariaHidden": false,
+        "height": 47,
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "outlineColor": "rgb(15, 37, 64)",
+        "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(59, 130, 246, 0.25) 0px 4px 12px 0px",
+        "judged": {
+          "outline": true,
+          "shadow": true,
+          "visible": true
+        }
+      },
+      "delayed_external": 0,
+      "delayed_errors": [],
+      "realtime_value": "cbtxy",
+      "realtime_slots": [
+        {
+          "label": "글자 1, 입력: c",
+          "text": "c",
+          "cls": "correct",
+          "visible": true
+        },
+        {
+          "label": "글자 2, 입력: b",
+          "text": "b",
+          "cls": "error",
+          "visible": true
+        },
+        {
+          "label": "글자 3, 입력: t",
+          "text": "t",
+          "cls": "correct",
+          "visible": true
+        },
+        {
+          "label": "넘친 글자 1, 입력: x",
+          "text": "x",
+          "cls": "neutral",
+          "visible": true
+        },
+        {
+          "label": "넘친 글자 2, 입력: y",
+          "text": "y",
+          "cls": "neutral",
+          "visible": true
+        }
+      ],
+      "realtime_visible_chars": "cbtxy",
+      "confirm_dom": {
+        "present": true,
+        "disabled": true,
+        "tabIndex": -1,
+        "ariaHidden": true
+      },
+      "realtime_tab_seq": [
+        {
+          "tag": "BUTTON",
+          "text": "Tab힌트 (잠깐 보기)",
+          "aria": null,
+          "opacity": 1,
+          "ariaHidden": false,
+          "height": 44,
+          "visible_focus": true
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Esc건너뛰기",
+          "aria": null,
+          "opacity": 1,
+          "ariaHidden": false,
+          "height": 44,
+          "visible_focus": true
+        },
+        {
+          "tag": "BODY",
+          "text": "EN하네스 · Chapter 1Wor",
+          "aria": null,
+          "opacity": 1,
+          "ariaHidden": false,
+          "height": 900,
+          "visible_focus": false
+        }
+      ],
+      "realtime_invisible_stops": [],
+      "realtime_confirm_stops": 0,
+      "overflow": false,
+      "realtime_external": 0,
+      "realtime_errors": []
+    }
+  },
+  "checks": [
+    {
+      "width": 1280,
+      "name": "S1 delayed: input value kept untruncated",
+      "ok": true
+    },
+    {
+      "width": 1280,
+      "name": "S1 delayed: every typed char visible incl. overflow",
+      "ok": true
+    },
+    {
+      "width": 1280,
+      "name": "S1 delayed: no pre-submit correctness on any slot",
+      "ok": true
+    },
+    {
+      "width": 1280,
+      "name": "S1 realtime: every typed char visible incl. overflow",
+      "ok": true
+    },
+    {
+      "width": 1280,
+      "name": "S1 realtime: overflow chars carry no correctness signal",
+      "ok": true
+    },
+    {
+      "width": 1280,
+      "name": "S2 realtime: hidden Confirm never a Tab stop / not announced",
+      "ok": true
+    },
+    {
+      "width": 1280,
+      "name": "S2 delayed: visible Confirm strict visible focus",
+      "ok": true
+    },
+    {
+      "width": 1280,
+      "name": "no overflow / external requests / page errors",
+      "ok": true
+    },
+    {
+      "width": 1440,
+      "name": "S1 delayed: input value kept untruncated",
+      "ok": true
+    },
+    {
+      "width": 1440,
+      "name": "S1 delayed: every typed char visible incl. overflow",
+      "ok": true
+    },
+    {
+      "width": 1440,
+      "name": "S1 delayed: no pre-submit correctness on any slot",
+      "ok": true
+    },
+    {
+      "width": 1440,
+      "name": "S1 realtime: every typed char visible incl. overflow",
+      "ok": true
+    },
+    {
+      "width": 1440,
+      "name": "S1 realtime: overflow chars carry no correctness signal",
+      "ok": true
+    },
+    {
+      "width": 1440,
+      "name": "S2 realtime: hidden Confirm never a Tab stop / not announced",
+      "ok": true
+    },
+    {
+      "width": 1440,
+      "name": "S2 delayed: visible Confirm strict visible focus",
+      "ok": true
+    },
+    {
+      "width": 1440,
+      "name": "no overflow / external requests / page errors",
+      "ok": true
+    }
+  ],
+  "pass": true
+}

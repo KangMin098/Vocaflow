@@ -20,6 +20,8 @@ export function InputSlots({
   onClick,
 }: InputSlotsProps) {
   const chars = target.split('')
+  // 목표보다 길게 친 글자도 그대로 보인다(자르지 않음). 제출 전이므로 정오 색 없이 중립으로만 그린다.
+  const overflow = input.slice(chars.length).split('')
 
   return (
     <div
@@ -100,6 +102,16 @@ export function InputSlots({
           </div>
         )
       })}
+      {overflow.map((ch, i) => (
+        <div
+          key={`over-${i}`}
+          data-testid="sf-slot-overflow"
+          className="relative flex h-[60px] w-12 items-center justify-center rounded-[var(--r-md)] border-2 border-dashed border-[var(--slot-typed-bd)] bg-[var(--slot-typed-bg)] font-mono text-[28px] font-[700] lowercase text-[var(--slot-typed-text)]"
+          aria-label={`넘친 글자 ${i + 1}, 입력: ${ch}`}
+        >
+          {ch}
+        </div>
+      ))}
     </div>
   )
 }
