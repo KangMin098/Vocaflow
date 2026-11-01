@@ -1,0 +1,9 @@
+ ✓ src/components/text-extract/__tests__/ExtractionPanel.context.test.tsx > ExtractionPanel — 맥락에 묶인 결과 · 안전한 담기 (마운트 · chromium) > 지난 맥락의 손잡이(담기 · 알아요)를 새 맥락 커밋 뒤 / 언마운트 뒤에 불러도 쓰기 0 · 판정 RPC 0 925ms
+ ✓ src/components/text-extract/__tests__/ExtractionPanel.context.test.tsx > ExtractionPanel — 맥락에 묶인 결과 · 안전한 담기 (마운트 · chromium) > 완료된 A → B 전환: 같은 작업 안(그리기 전)에 A 단어 · 담기 · 인쇄 내보내기가 사라진다 496ms
+ ✓ src/components/text-extract/__tests__/ExtractionPanel.context.test.tsx > ExtractionPanel — 맥락에 묶인 결과 · 안전한 담기 (마운트 · chromium) > 진행 중 A → B → A: 옛 A 응답은 되살아나지 않는다(옛 오류도 새 화면에 안 뜬다) 451ms
+ ✓ src/components/text-extract/__tests__/ExtractionPanel.context.test.tsx > ExtractionPanel — 맥락에 묶인 결과 · 안전한 담기 (마운트 · chromium) > 같은 본문이어도 textId 또는 ownerId 가 바뀌면 무효화 · 정확히 같은 맥락 재렌더는 유지 509ms
+ ✓ src/components/text-extract/__tests__/ExtractionPanel.context.test.tsx > ExtractionPanel — 맥락에 묶인 결과 · 안전한 담기 (마운트 · chromium) > 담기의 getUser 가 기다리는 동안 맥락이 바뀌면 쓰기 0 · onSaved 0 437ms
+ ✓ src/components/text-extract/__tests__/ExtractionPanel.context.test.tsx > ExtractionPanel — 맥락에 묶인 결과 · 안전한 담기 (마운트 · chromium) > 같은 프레임 두 번 담기 → 쓰기 1 · 실패하면 다시 담을 수 있다 515ms
+ ✓ src/components/text-extract/__tests__/ExtractionPanel.context.test.tsx > ExtractionPanel — 맥락에 묶인 결과 · 안전한 담기 (마운트 · chromium) > 옛 어원 응답 · 옛 판정 실패는 새 추출 결과를 덮지 않는다 568ms
+ ✓ src/components/text-extract/__tests__/ExtractionPanel.context.test.tsx > ExtractionPanel — 맥락에 묶인 결과 · 안전한 담기 (마운트 · chromium) > 정상 B 담기: B 문장 예문 · 현재 text_id 만 · 계정 불일치는 그대로 거부 595ms
+      Tests  8 passed (8)

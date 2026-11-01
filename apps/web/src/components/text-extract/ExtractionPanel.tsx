@@ -11,7 +11,7 @@
 
 'use client'
 
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 
 import { chunkForIn } from '@/lib/supabase/paged-select'
 import { CheckCircle2, ChevronDown, ChevronUp, Loader2, TrendingUp, User, FileText, Target, GraduationCap, Briefcase, Repeat, Star, Shuffle } from 'lucide-react'
@@ -165,7 +165,19 @@ function buildReasons(r: ExtractedWord): Reason[] {
   return reasons
 }
 
-export function ExtractionPanel({ text, textId, ownerId, defaultStrategy = 'user', onSaved, assignmentTitle = '' }: ExtractionPanelProps) {
+/**
+ * T-0350 — 패널 상태는 정확히 이 맥락(본문 · textId · ownerId)에 묶인다. 맥락이 바뀌면 key 로 새 인스턴스가 되어
+ * **첫 렌더부터** 이전 글의 결과 · 선택 · 담기 · 학급 보내기 · 성공/오류가 보이지 않는다(effect 로 비우면 한 번은 그려진다).
+ * 이전 인스턴스의 늦은 응답(추출 · 어원 · 판정 · 저장)은 수명 가드로 버린다 — A→B→A 에서도 옛 A 응답은 되살아나지 않는다.
+ */
+export function ExtractionPanel(props: ExtractionPanelProps) {
+  // ownerId 는 「없음(undefined)」 과 「null」 이 담기 검사에서 다르다 — 키에서도 합치지 않는다
+  const presence = (v: string | null | undefined) => (v === undefined ? ['u'] : v === null ? ['n'] : ['s', v])
+  const contextKey = JSON.stringify([props.text, presence(props.textId), presence(props.ownerId)])
+  return <ExtractionPanelInner key={contextKey} {...props} />
+}
+
+function ExtractionPanelInner({ text, textId, ownerId, defaultStrategy = 'user', onSaved, assignmentTitle = '' }: ExtractionPanelProps) {
   const [strategy, setStrategy] = useState<LevelStrategy>(defaultStrategy)
   const [displayPct, setDisplayPct] = useState<DisplayPct>(25)
   const [loading, setLoading] = useState(false)
@@ -180,6 +192,19 @@ export function ExtractionPanel({ text, textId, ownerId, defaultStrategy = 'user
   const [expandedWord, setExpandedWord] = useState<string | null>(null)
   const [saving, setSaving] = useState(false)
   const [savedCount, setSavedCount] = useState<number | null>(null)
+
+  // 수명 · 최신 요청 · 중복 누름 가드(T-0350). 맥락이 바뀌면 이 인스턴스는 사라지고 alive=false 가 된다.
+  // 레이아웃 정리 — 새 맥락이 커밋되는 그 순간(그리기 · 사용자 입력 전)에 옛 인스턴스를 무효화한다(passive effect 는 늦다).
+  const aliveRef = useRef(true)
+  useLayoutEffect(() => {
+    aliveRef.current = true
+    return () => {
+      aliveRef.current = false
+    }
+  }, [])
+  const extractSeqRef = useRef(0)
+  const extractingRef = useRef(false)
+  const savingRef = useRef(false)
 
   // 내가 가르치는 학급 — 패널이 스스로 불러온다. 호출부마다 배선하면 한 곳이 빠지는 순간
   // 그 화면에서만 조용히 사라진다(그리고 아무도 눈치채지 못한다).
@@ -264,6 +289,18 @@ export function ExtractionPanel({ text, textId, ownerId, defaultStrategy = 'user
   }, [results, displayPct])
 
   async function handleExtract() {
+    // 같은 프레임 두 번 누름 → 한 번만. 최신 요청만 결과 · 오류 · 어원 · 사전 갭 기록을 쓴다.
+    if (!aliveRef.current || extractingRef.current) return
+    extractingRef.current = true
+    const seq = ++extractSeqRef.current
+    try {
+      await runExtract(() => aliveRef.current && extractSeqRef.current === seq)
+    } finally {
+      extractingRef.current = false
+    }
+  }
+
+  async function runExtract(isCurrent: () => boolean) {
     if (tokenization.words.length === 0) {
       setError('추출할 영문 단어가 없어요')
       return
@@ -277,6 +314,7 @@ export function ExtractionPanel({ text, textId, ownerId, defaultStrategy = 'user
 
     const supabase = createClient()
     const { data: userData } = await supabase.auth.getUser()
+    if (!isCurrent()) return
     if (!userData.user?.id) {
       setError('로그인이 필요해요')
       setLoading(false)
@@ -290,6 +328,7 @@ export function ExtractionPanel({ text, textId, ownerId, defaultStrategy = 'user
       p_limit: 0, // 전체 — 클라이언트 % chip 으로 슬라이스
     })
 
+    if (!isCurrent()) return
     if (rpcErr) {
       setError(rpcErr.message)
       setLoading(false)
@@ -330,6 +369,7 @@ export function ExtractionPanel({ text, textId, ownerId, defaultStrategy = 'user
         ),
       )
         .then((results) => {
+          if (!isCurrent()) return
           const rows2 = results.flatMap(
             (res) => (res.data ?? []) as unknown as { word: string; word_roots: { root: string; gloss_ko: string } | null }[],
           )
@@ -354,7 +394,8 @@ export function ExtractionPanel({ text, textId, ownerId, defaultStrategy = 'user
       .rpc('unresolved_dict_words', { p_words: tokenization.words })
       .then(({ data: unresolved, error: unresolvedErr }) => {
         const lemmas = (unresolved ?? []) as unknown as string[]
-        if (unresolvedErr || lemmas.length === 0) return
+        // 맥락이 지났으면 사전 갭 기록을 시작하지 않는다
+        if (!isCurrent() || unresolvedErr || lemmas.length === 0) return
         // 하이픈 전체형은 **부분이 이미 해석되면 사전 갭이 아니다**.
         //   토크나이저가 "machine-learning" 을 부분(machine·learning)과 전체 둘 다
         //   후보로 올리므로, 전체형은 대개 미해석으로 남는다. 그걸 그대로 백로그에
@@ -383,6 +424,8 @@ export function ExtractionPanel({ text, textId, ownerId, defaultStrategy = 'user
   // "알아요/몰라요" — 학습자가 추출을 직접 교정. lemma(표제어) 단위 저장.
   //   known: 학습셋에서 빼고(선택 해제) 다음 추출부터 제외. unknown: 학습 유지.
   async function markFamiliarity(r: ExtractedWord, verdict: 'known' | 'unknown') {
+    // 지난 맥락의 손잡이로 불리면 아무것도 쓰지 않는다
+    if (!aliveRef.current) return
     const lemma = r.matched_via_surface ?? r.word // 통합 추출: matched_via_surface = 해소 표제어
     setFamiliar((f) => ({ ...f, [r.word]: verdict }))
     if (verdict === 'known') {
@@ -398,12 +441,16 @@ export function ExtractionPanel({ text, textId, ownerId, defaultStrategy = 'user
     // 판정이 "성공한 것처럼 보이며" 전부 유실됐다(20260719 drop → 20260812 복원).
     // 실패를 학습자에게 알리고 화면 표시도 되돌린다 — 저장 안 된 판정을 저장된 것처럼
     // 보여주는 것이 이 화면에서 가장 나쁜 거짓말이다.
+    const seq = extractSeqRef.current
     const supabase = createClient()
+    if (!aliveRef.current) return
     const { error: rpcErr } = await supabase.rpc('set_word_familiarity', {
       p_lemma: lemma,
       p_verdict: verdict,
       p_v_level: r.v_level,
     })
+    // 맥락이 바뀌었거나 그사이 다시 추출했으면 옛 판정 실패로 새 화면을 되돌리지 않는다
+    if (!aliveRef.current || extractSeqRef.current !== seq) return
     if (rpcErr) {
       setFamiliar((f) => {
         const next = { ...f }
@@ -443,11 +490,24 @@ export function ExtractionPanel({ text, textId, ownerId, defaultStrategy = 'user
   }, [displayedResults])
 
   async function handleSave() {
-    if (!results || selected.size === 0) return
+    if (!aliveRef.current || !results || selected.size === 0) return
+    // 같은 프레임 두 번 누름 → 쓰기 한 번. 끝나면(실패 포함) 다시 누를 수 있다.
+    if (savingRef.current) return
+    savingRef.current = true
+    try {
+      await runSave(displayedResults ?? results, new Set(selected))
+    } finally {
+      savingRef.current = false
+    }
+  }
+
+  /** 누른 순간의 결과 · 선택을 스냅숏으로 저장한다. 맥락이 지나면(인스턴스 종료) 쓰기 · 성공 표시 · onSaved 를 하지 않는다. */
+  async function runSave(snapResults: ExtractedWord[], snapSelected: Set<string>) {
     setSaving(true)
     setError(null)
     const supabase = createClient()
     const { data: userData } = await supabase.auth.getUser()
+    if (!aliveRef.current) return
     if (!userData.user?.id) {
       setError('로그인이 필요해요')
       setSaving(false)
@@ -459,8 +519,8 @@ export function ExtractionPanel({ text, textId, ownerId, defaultStrategy = 'user
       return
     }
 
-    const rows = (displayedResults ?? results)
-      .filter((r) => selected.has(r.word))
+    const rows = snapResults
+      .filter((r) => snapSelected.has(r.word))
       .map((r) => {
         // SRS 키 = 표제어(matched_via_surface) → galloped/gallops 형태별로 안 쪼개짐.
         //   학습자가 본 실제 형태·품사는 extracted_* 로 보존.
@@ -485,10 +545,14 @@ export function ExtractionPanel({ text, textId, ownerId, defaultStrategy = 'user
         }
       })
 
+    // 쓰기 직전 한 번 더 — 맥락이 지났으면 쓰지 않는다
+    if (!aliveRef.current) return
     const { error: insertErr, count } = await supabase
       .from('vocabularies')
       .upsert(rows, { onConflict: 'user_id,word', ignoreDuplicates: true, count: 'exact' })
 
+    // 이미 보낸 쓰기는 취소했다고 하지 않는다 — 다만 지난 맥락의 성공을 새 화면에 띄우거나 onSaved 를 부르지 않는다
+    if (!aliveRef.current) return
     if (insertErr) {
       setError(insertErr.message)
       setSaving(false)
