@@ -1,0 +1,237 @@
+{
+  "request": "R0-SOURCE-BOUND-SINGLE-MC-20261101",
+  "sources": [
+    {
+      "path": "apps/web/src/components/practice/R0SingleMcTask.tsx",
+      "sha256": "79293c152d88730a856bb82488f3708c73b0c0bab9d1cb4523e613d0203b468a"
+    },
+    {
+      "path": "apps/web/src/components/practice/DcpItems.tsx",
+      "sha256": "2515d62447665f603d27347313689193feec42723eb58e9d00c2aa4a9b4ae63c"
+    },
+    {
+      "path": "apps/web/src/lib/learner/r0-single-mc-contract.ts",
+      "sha256": "81b6f39122281091ad7b0d6cfe1023c0c9c450b2695955bdb407730297541dd2"
+    }
+  ],
+  "fixture": "synthetic item · opaque rubric marker (real rubric NOT approved here)",
+  "adapter": "in-page deferred double",
+  "live_auth": false,
+  "db_writes": 0,
+  "network_external": 0,
+  "results": [
+    {
+      "width": 1280,
+      "name": "보류: 문항 · 버튼 0",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "width": 1280,
+      "name": "보류: 가로 넘침 0",
+      "pass": true,
+      "detail": "overflow=0"
+    },
+    {
+      "width": 1280,
+      "name": "Tab 첫 초점 = 선택지 1 · 보이는 초점",
+      "pass": true,
+      "detail": "{\"tag\":\"BUTTON\",\"role\":\"radio\",\"visible\":true}"
+    },
+    {
+      "width": 1280,
+      "name": "선택지 5개 뒤 Tab = 제출 · 보이는 초점",
+      "pass": true,
+      "detail": "{\"tag\":\"BUTTON\",\"role\":null,\"visible\":true}"
+    },
+    {
+      "width": 1280,
+      "name": "모든 버튼 ≥44px",
+      "pass": true,
+      "detail": "min=44"
+    },
+    {
+      "width": 1280,
+      "name": "보통: 가로 넘침 0",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "width": 1280,
+      "name": "대기 중 Enter 2회 → submit 1",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "width": 1280,
+      "name": "미확정: 상태 확인 버튼 ≥44px",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "width": 1280,
+      "name": "상태 확인 버튼 보이는 초점",
+      "pass": true,
+      "detail": "{\"tag\":\"BUTTON\",\"role\":null,\"visible\":true}"
+    },
+    {
+      "width": 1280,
+      "name": "결과(unmet): 과제 하나 · 영어 실력 전체 아님 문구",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "width": 1280,
+      "name": "결과: 가로 넘침 0",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "width": 1280,
+      "name": "다른 시도 영수증 → 보류 안내",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "width": 1280,
+      "name": "페이지 오류 0",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "width": 1440,
+      "name": "보류: 문항 · 버튼 0",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "width": 1440,
+      "name": "보류: 가로 넘침 0",
+      "pass": true,
+      "detail": "overflow=0"
+    },
+    {
+      "width": 1440,
+      "name": "Tab 첫 초점 = 선택지 1 · 보이는 초점",
+      "pass": true,
+      "detail": "{\"tag\":\"BUTTON\",\"role\":\"radio\",\"visible\":true}"
+    },
+    {
+      "width": 1440,
+      "name": "선택지 5개 뒤 Tab = 제출 · 보이는 초점",
+      "pass": true,
+      "detail": "{\"tag\":\"BUTTON\",\"role\":null,\"visible\":true}"
+    },
+    {
+      "width": 1440,
+      "name": "모든 버튼 ≥44px",
+      "pass": true,
+      "detail": "min=44"
+    },
+    {
+      "width": 1440,
+      "name": "보통: 가로 넘침 0",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "width": 1440,
+      "name": "대기 중 Enter 2회 → submit 1",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "width": 1440,
+      "name": "미확정: 상태 확인 버튼 ≥44px",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "width": 1440,
+      "name": "상태 확인 버튼 보이는 초점",
+      "pass": true,
+      "detail": "{\"tag\":\"BUTTON\",\"role\":null,\"visible\":true}"
+    },
+    {
+      "width": 1440,
+      "name": "결과(unmet): 과제 하나 · 영어 실력 전체 아님 문구",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "width": 1440,
+      "name": "결과: 가로 넘침 0",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "width": 1440,
+      "name": "다른 시도 영수증 → 보류 안내",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "width": 1440,
+      "name": "페이지 오류 0",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "width": "all",
+      "name": "외부 요청 0",
+      "pass": true,
+      "detail": "external=0"
+    }
+  ],
+  "pass": true,
+  "screenshots": [
+    {
+      "file": "pc1280-1-hold.png",
+      "sha256": "776beb396b7cd246621a35029d938f659c730d62885f87af8c9709eeed7f13fe"
+    },
+    {
+      "file": "pc1280-2-normal-focus.png",
+      "sha256": "de7d2d2ef42a9743ce0992fa9f1e4c03db1a2ba95d7ee39b7ea08b6dc781e1e6"
+    },
+    {
+      "file": "pc1280-3-pending.png",
+      "sha256": "a0aaf846e3a5ac3e51396278e21ab4ed8a003fe487a87bc2fef99fa8b1b9814e"
+    },
+    {
+      "file": "pc1280-4-unknown.png",
+      "sha256": "e2d8ba0e977000c0b30f80ad32d7501dd95c9f723709744d5d36c3917b11d6af"
+    },
+    {
+      "file": "pc1280-5-result-unmet.png",
+      "sha256": "b6bd6333dfcf662272e4d8af19b5bd311e774a0fd1f1921158dceffb7ab89632"
+    },
+    {
+      "file": "pc1280-6-mismatch-hold.png",
+      "sha256": "c6c948315c973648146360ec0d8f77d9bce718566f91b78f2f0c999665ef9fee"
+    },
+    {
+      "file": "pc1440-1-hold.png",
+      "sha256": "4fac949ec629e555a528b66aeb21df1567ed5e24c76e37cc4cc019bdb2f5494b"
+    },
+    {
+      "file": "pc1440-2-normal-focus.png",
+      "sha256": "f1d140f3f0697bf75bc644a3e8efc5c3b245325ea4c7a34f71b0db3784e373e4"
+    },
+    {
+      "file": "pc1440-3-pending.png",
+      "sha256": "5a368028fbaa23ab8a56870313dd3e729cc07fe66d3eab6b2ba70177031233ba"
+    },
+    {
+      "file": "pc1440-4-unknown.png",
+      "sha256": "10acb74bd9c2d11da68a433ac7d71854e5f07329ecd50716f3cc83cc03e02816"
+    },
+    {
+      "file": "pc1440-5-result-unmet.png",
+      "sha256": "42249365bdcb1adb1c2fbc0d3ec64a016f691487f2aa43616e233b41f5448bee"
+    },
+    {
+      "file": "pc1440-6-mismatch-hold.png",
+      "sha256": "73ef408c74aa66aa5f334c5c1bd936428dcab37fbb16dd534b5720729eb54666"
+    }
+  ]
+}
