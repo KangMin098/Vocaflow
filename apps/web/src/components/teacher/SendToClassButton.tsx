@@ -13,7 +13,7 @@
 
 import { Check, Loader2, Send } from 'lucide-react'
 import Link from 'next/link'
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
 import type { AssignmentWord } from '@/lib/teacher/assignment-actions'
 import { createAssignment } from '@/lib/teacher/assignment-actions'
@@ -28,13 +28,47 @@ interface Props {
   defaultTitle?: string
 }
 
+/** 보낸 결과 한 건 — 그 요청을 보낼 때 묶은 맥락(학급 · 이름 · 낱말 전체) 그대로다. */
+interface Delivery {
+  wordsKey: string
+  classId: string
+  className: string
+  title: string
+  count: number
+}
+
+/** 낱말 payload 전체(w · m · v · 순서)로 맥락을 가른다 — 개수가 같아도 다른 선택이면 다른 맥락이다. */
+function wordsKeyOf(words: AssignmentWord[]): string {
+  return JSON.stringify(words.map((x) => [x.w, x.m ?? null, x.v ?? null]))
+}
+
 export function SendToClassButton({ classes, words, defaultTitle = '' }: Props) {
   const [open, setOpen] = useState(false)
-  const [classId, setClassId] = useState(classes[0]?.id ?? '')
+  // null = 아직 고르지 않음. 학급 목록이 늦게 와도(ExtractionPanel 은 비동기로 읽는다) 펼칠 때
+  // 그때의 첫 학급을 고른다. 고른 학급이 목록에서 사라지면 다른 학급으로 옮기지 않고 비운다.
+  const [pick, setPick] = useState<string | null>(null)
   const [title, setTitle] = useState(defaultTitle)
   const [busy, setBusy] = useState(false)
-  const [sent, setSent] = useState(false)
-  const [error, setError] = useState<string | null>(null)
+  const [sent, setSent] = useState<Delivery | null>(null)
+  const [other, setOther] = useState<Delivery | null>(null)
+  const [error, setError] = useState<{ wordsKey: string; message: string } | null>(null)
+  // 같은 프레임의 두 번째 클릭·Enter 는 state 가 바뀌기 전에 들어온다 — ref 로 막는다
+  const inflight = useRef(false)
+  const alive = useRef(true)
+  const latest = useRef({ wordsKey: '', classId: '', title: '' })
+
+  useEffect(() => {
+    alive.current = true
+    return () => {
+      alive.current = false
+    }
+  }, [])
+
+  const wordsKey = wordsKeyOf(words)
+  const lost = pick !== null && !classes.some((c) => c.id === pick)
+  const classId = pick === null ? (classes[0]?.id ?? '') : lost ? '' : pick
+  const effectiveTitle = title.trim() || '단어 과제'
+  latest.current = { wordsKey, classId, title: effectiveTitle }
 
   if (words.length === 0) return null
 
@@ -52,37 +86,76 @@ export function SendToClassButton({ classes, words, defaultTitle = '' }: Props) 
     )
   }
 
+  function handleOpen() {
+    // 펼치는 순간 보이는 학급을 「고른 학급」으로 고정한다 — 그 뒤 목록이 바뀌어도 몰래 옮기지 않는다
+    if (pick === null && classes[0]) setPick(classes[0].id)
+    setOpen(true)
+  }
+
   async function handleSend() {
+    if (inflight.current || !classId) return
+    inflight.current = true
+    // 보내는 순간의 맥락을 통째로 묶는다 — 응답이 늦게 와도 이 묶음에만 결과를 붙인다
+    const snap: Delivery = {
+      wordsKey,
+      classId,
+      className: classes.find((c) => c.id === classId)?.name ?? '',
+      title: effectiveTitle,
+      count: words.length,
+    }
+    const payload = words.map((x) => ({ ...x }))
     setBusy(true)
     setError(null)
+    setOther(null)
+    let res: { ok: boolean; error?: string } | null = null
+    let thrown = false
     try {
-      const res = await createAssignment(classId, title.trim() || '단어 과제', words)
-      if (!res.ok) {
-        setError(res.error ?? '보내지 못했어요.')
-        return
-      }
-      setSent(true)
+      res = await createAssignment(snap.classId, snap.title, payload)
+    } catch {
+      thrown = true
+    }
+    inflight.current = false
+    if (!alive.current) return
+    setBusy(false)
+    const now = latest.current
+    const same = now.wordsKey === snap.wordsKey && now.classId === snap.classId && now.title === snap.title
+    if (thrown || !res?.ok) {
+      // 이미 떠난 요청은 취소됐다고 말할 수 없다 — 던짐은 「확인하지 못함」으로 알린다
+      const message = thrown
+        ? '보냈는지 확인하지 못했어요. 보낸 과제 목록을 확인한 뒤 다시 보내 주세요.'
+        : (res?.error ?? '보내지 못했어요.')
+      setError({ wordsKey: snap.wordsKey, message })
+      return
+    }
+    if (same) {
+      setSent(snap)
       setOpen(false)
-    } finally {
-      setBusy(false)
+    } else {
+      // 요청 중에 낱말 · 학급 · 이름이 바뀌었다 — 지금 초안은 아직 보내지 않은 것이다
+      setOther(snap)
     }
   }
 
-  if (sent) {
+  if (sent && sent.wordsKey === wordsKey && !open) {
     return (
       <p className="m-0 flex items-center gap-2 font-body text-[13px] text-[var(--t2)]">
         <Check size={15} aria-hidden style={{ color: 'var(--memory-stable)' }} />
-        학급에 보냈어요 — 학생 화면 <b>클래스</b>에서 받아 볼 수 있어요.
+        <span>
+          <b>{sent.className}</b>에 「{sent.title}」({sent.count}개)를 보냈어요 — 학생 화면{' '}
+          <b>클래스</b>에서 받아 볼 수 있어요.
+        </span>
       </p>
     )
   }
+
+  const shownError = error && error.wordsKey === wordsKey ? error.message : null
 
   return (
     <div className="flex flex-col gap-3">
       {!open ? (
         <button
           type="button"
-          onClick={() => setOpen(true)}
+          onClick={handleOpen}
           className="inline-flex min-h-[44px] w-fit items-center gap-2 rounded-[var(--r-md)] border border-[var(--p)] bg-[var(--ju)] px-4 font-display text-[13px] font-[600] text-[var(--bg)] transition-all duration-[var(--dur-normal)] hover:brightness-110 active:translate-y-px focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--p)] motion-reduce:transition-none"
         >
           <Send size={14} aria-hidden />
@@ -94,9 +167,16 @@ export function SendToClassButton({ classes, words, defaultTitle = '' }: Props) 
             <span className="font-display text-[12px] font-[700] text-[var(--t1)]">학급</span>
             <select
               value={classId}
-              onChange={(e) => setClassId(e.target.value)}
+              onChange={(e) => setPick(e.target.value)}
+              aria-invalid={lost || undefined}
+              aria-describedby={lost ? 'send-class-lost' : undefined}
               className="min-h-[44px] rounded-[var(--r-md)] border border-[var(--bd)] bg-[var(--bg)] px-3 font-body text-[13.5px] text-[var(--t1)] focus:border-[var(--p)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--p)]"
             >
+              {!classId && (
+                <option value="" disabled>
+                  학급을 고르세요
+                </option>
+              )}
               {classes.map((c) => (
                 <option key={c.id} value={c.id}>
                   {c.name} ({c.member_count}명)
@@ -104,6 +184,15 @@ export function SendToClassButton({ classes, words, defaultTitle = '' }: Props) 
               ))}
             </select>
           </label>
+          {lost && (
+            <p
+              id="send-class-lost"
+              role="alert"
+              className="m-0 font-body text-[12.5px] text-[var(--memory-risk-ink)]"
+            >
+              고른 학급이 목록에서 사라졌어요. 보낼 학급을 다시 골라 주세요.
+            </p>
+          )}
 
           <label className="flex flex-col gap-2">
             <span className="font-display text-[12px] font-[700] text-[var(--t1)]">
@@ -122,12 +211,19 @@ export function SendToClassButton({ classes, words, defaultTitle = '' }: Props) 
             지문은 보내지 않고 <b>낱말과 뜻만</b> 전달돼요.
           </p>
 
-          {error && (
+          {other && (
+            <p role="status" className="m-0 font-body text-[12.5px] leading-[1.6] text-[var(--t2)]">
+              앞서 보낸 요청 — <b>{other.className}</b>에 「{other.title}」({other.count}개)는
+              보냈어요. 지금 고른 내용은 아직 보내지 않았어요.
+            </p>
+          )}
+
+          {shownError && (
             <p
               role="alert"
               className="m-0 font-body text-[12.5px] text-[var(--memory-risk-ink)]"
             >
-              {error}
+              {shownError}
             </p>
           )}
 
@@ -136,6 +232,7 @@ export function SendToClassButton({ classes, words, defaultTitle = '' }: Props) 
               type="button"
               onClick={handleSend}
               disabled={busy || !classId}
+              aria-busy={busy || undefined}
               className="inline-flex min-h-[44px] items-center gap-2 rounded-[var(--r-md)] border border-[var(--p)] bg-[var(--ju)] px-4 font-display text-[13px] font-[600] text-[var(--bg)] transition-all duration-[var(--dur-normal)] hover:brightness-110 active:translate-y-px focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--p)] disabled:cursor-not-allowed disabled:opacity-50 motion-reduce:transition-none"
             >
               {busy ? (
@@ -143,7 +240,7 @@ export function SendToClassButton({ classes, words, defaultTitle = '' }: Props) 
               ) : (
                 <Send size={14} aria-hidden />
               )}
-              보내기
+              {busy ? '보내는 중' : `보내기 (${words.length}개)`}
             </button>
             <button
               type="button"

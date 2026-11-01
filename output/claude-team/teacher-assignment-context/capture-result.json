@@ -1,0 +1,201 @@
+{
+  "task": "T-0353",
+  "source": {
+    "path": "apps/web/src/components/teacher/SendToClassButton.tsx",
+    "sha256": "3a428d1e7aabce89c3a9bb120c6c4d5dd674e1e0ed73b279bab26e3bc3edeead"
+  },
+  "doubles": [
+    "@/lib/teacher/assignment-actions",
+    "@/lib/teacher/class-actions",
+    "next/link"
+  ],
+  "live_auth": false,
+  "db_writes": 0,
+  "results": [
+    {
+      "width": 1280,
+      "name": "Tab 첫 초점 = 열기 버튼 · 보이는 초점",
+      "pass": true,
+      "detail": "{\"tag\":\"BUTTON\",\"outline\":true,\"ring\":false}"
+    },
+    {
+      "width": 1280,
+      "name": "Enter 로 펼침 · 첫 학급 선택됨",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "width": 1280,
+      "name": "선택 상자 초점 보임",
+      "pass": true,
+      "detail": "{\"tag\":\"SELECT\",\"outline\":true,\"ring\":true}"
+    },
+    {
+      "width": 1280,
+      "name": "보내기 버튼 초점 보임",
+      "pass": true,
+      "detail": "{\"tag\":\"BUTTON\",\"outline\":true,\"ring\":false}"
+    },
+    {
+      "width": 1280,
+      "name": "모든 조작 대상 ≥44px",
+      "pass": true,
+      "detail": "min=44"
+    },
+    {
+      "width": 1280,
+      "name": "대기 중 Enter 2회 → action 1",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "width": 1280,
+      "name": "보낸 값 = c2 · 고친 이름 · 3개",
+      "pass": true,
+      "detail": "{\"c\":\"c2\",\"t\":\"9월 모의 21번\",\"n\":3}"
+    },
+    {
+      "width": 1280,
+      "name": "실패 → role=alert 오류 · 다시 누를 수 있음",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "width": 1280,
+      "name": "재시도 성공 → 2반 · 이름 · 개수 표시",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "width": 1280,
+      "name": "고른 학급 사라짐 → 비움 · 보내기 막힘 · 안내",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "width": 1440,
+      "name": "Tab 첫 초점 = 열기 버튼 · 보이는 초점",
+      "pass": true,
+      "detail": "{\"tag\":\"BUTTON\",\"outline\":true,\"ring\":false}"
+    },
+    {
+      "width": 1440,
+      "name": "Enter 로 펼침 · 첫 학급 선택됨",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "width": 1440,
+      "name": "선택 상자 초점 보임",
+      "pass": true,
+      "detail": "{\"tag\":\"SELECT\",\"outline\":true,\"ring\":true}"
+    },
+    {
+      "width": 1440,
+      "name": "보내기 버튼 초점 보임",
+      "pass": true,
+      "detail": "{\"tag\":\"BUTTON\",\"outline\":true,\"ring\":false}"
+    },
+    {
+      "width": 1440,
+      "name": "모든 조작 대상 ≥44px",
+      "pass": true,
+      "detail": "min=44"
+    },
+    {
+      "width": 1440,
+      "name": "대기 중 Enter 2회 → action 1",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "width": 1440,
+      "name": "보낸 값 = c2 · 고친 이름 · 3개",
+      "pass": true,
+      "detail": "{\"c\":\"c2\",\"t\":\"9월 모의 21번\",\"n\":3}"
+    },
+    {
+      "width": 1440,
+      "name": "실패 → role=alert 오류 · 다시 누를 수 있음",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "width": 1440,
+      "name": "재시도 성공 → 2반 · 이름 · 개수 표시",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "width": 1440,
+      "name": "고른 학급 사라짐 → 비움 · 보내기 막힘 · 안내",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "width": "all",
+      "name": "외부 요청 0",
+      "pass": true,
+      "detail": "external=0"
+    }
+  ],
+  "pass": true,
+  "screenshots": [
+    {
+      "file": "pc1280-1-closed-focus.png",
+      "sha256": "2dcc9b20fac1efbbc0a8277bacf502e19fd18301d417fc3d8533d79fc877b687"
+    },
+    {
+      "file": "pc1280-2-open.png",
+      "sha256": "a17538d527c731768fd0ee18d3a7ad0bf964804cc79cfac8c8bbc100276d9639"
+    },
+    {
+      "file": "pc1280-3-select-edit.png",
+      "sha256": "7e539ea929d2c0de4948a7340ebc18e621f7dd8dc08148134dfebeb6b38264ea"
+    },
+    {
+      "file": "pc1280-4-sending.png",
+      "sha256": "c0264471dd8377bb63d3660024b71c1fa01dc2485348ee35d74fccd625593c1e"
+    },
+    {
+      "file": "pc1280-5-failure.png",
+      "sha256": "c1fc223f5c82812576dcab2a644078dd17ea8ab1865ea5f99871262b3d8abeb0"
+    },
+    {
+      "file": "pc1280-6-sent.png",
+      "sha256": "922bfe6eb9237b328d6bd364a699e628cf0896cd0877869bb0910594fa7c9930"
+    },
+    {
+      "file": "pc1280-7-class-removed.png",
+      "sha256": "c00cf5c773380e08f42ec4417162e955843275100eb529c18939dc2fa3c7c383"
+    },
+    {
+      "file": "pc1440-1-closed-focus.png",
+      "sha256": "5d1bf2ead156479c77311626f51d3773744d4d920b0f7c29488b9af54fd8e5c8"
+    },
+    {
+      "file": "pc1440-2-open.png",
+      "sha256": "9f0811ddf89e791af1b53001e8e373f989053bc37f4c5ce9d9f01cb18dda1b4d"
+    },
+    {
+      "file": "pc1440-3-select-edit.png",
+      "sha256": "6ddfecea3dbbe6c0c60df952f253b9719791fe47af07918c9df38878ba21c0ad"
+    },
+    {
+      "file": "pc1440-4-sending.png",
+      "sha256": "437f6a5bd046f505e33c101613bf6a1916234741833764d1b71861d960bca37f"
+    },
+    {
+      "file": "pc1440-5-failure.png",
+      "sha256": "c5745dc132bcfd170fbdb68822e626231a006c7bbedfa585a94be1cfbb0f1084"
+    },
+    {
+      "file": "pc1440-6-sent.png",
+      "sha256": "e00da4d077e3848ad9cb696803b198d2785cd512b4385cda38194666ec5b6a56"
+    },
+    {
+      "file": "pc1440-7-class-removed.png",
+      "sha256": "5b2db9b13d538e3d84a42c3f50ceea89cd0e5729e08d93fddb38bfaf0b3102d5"
+    }
+  ]
+}
