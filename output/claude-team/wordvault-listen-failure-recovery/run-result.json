@@ -1,0 +1,332 @@
+{
+  "url_origin": "http://127.0.0.1 (real node http server)",
+  "sources": {
+    "src/components/wordvault/ListenPanel.tsx": "566904708b4175a69c102af1f6c6a669bc90fe6151865d151de5a9f221d3bf20",
+    "src/components/wordvault/hooks/useListenQueue.ts": "bfe60d3dec5a65184f17765a77d5e36503a452ca6a378ebf76b5aba0ca95c6e6",
+    "src/components/wordvault/hooks/useSpeech.ts": "8725a3a062eb69882a73451af0dd8ed4c9abadee17862ee09ee4c6fda3dcf1cf"
+  },
+  "app_js_sha256": "5394dede29fd3fa91ce2082d4a601e8688ad593af52d52b43735d9962e07dea8",
+  "checks": [
+    {
+      "name": "1280 native error → failed, same index, still in context",
+      "ok": true,
+      "detail": {
+        "isPlaying": true,
+        "isPaused": false,
+        "index": 1,
+        "len": 3,
+        "failed": true
+      }
+    },
+    {
+      "name": "1280 no auto-advance after error",
+      "ok": true,
+      "detail": [
+        "harbor",
+        "lantern"
+      ]
+    },
+    {
+      "name": "1280 failure alert visible",
+      "ok": true,
+      "detail": "「lantern」을 재생하지 못했어요. 들은 것으로 넘기지 않았어요 — 다시 듣거나, 다음 낱말로 넘어가거나, 정지할 수 있어요.다시 듣기"
+    },
+    {
+      "name": "1280 status says 재생 실패, not 재생 중",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "1280 pause disabled while failed",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "1280 no horizontal overflow",
+      "ok": true,
+      "detail": {
+        "sw": 910,
+        "cw": 910,
+        "doc": 1280,
+        "vw": 1280
+      }
+    },
+    {
+      "name": "1280 keyboard reaches 다시 듣기",
+      "ok": true,
+      "detail": {
+        "text": "다시 듣기",
+        "label": null,
+        "w": 109.578125,
+        "h": 44,
+        "outline": "solid 3px rgb(252, 249, 245)",
+        "outlineOk": true
+      }
+    },
+    {
+      "name": "1280 다시 듣기 44px + visible focus",
+      "ok": true,
+      "detail": {
+        "text": "다시 듣기",
+        "label": null,
+        "w": 109.578125,
+        "h": 44,
+        "outline": "solid 3px rgb(252, 249, 245)",
+        "outlineOk": true
+      }
+    },
+    {
+      "name": "1280 retry replays same word once",
+      "ok": true,
+      "detail": [
+        "harbor",
+        "lantern",
+        "lantern"
+      ]
+    },
+    {
+      "name": "1280 failure cleared after retry",
+      "ok": true,
+      "detail": {
+        "isPlaying": true,
+        "isPaused": false,
+        "index": 1,
+        "len": 3,
+        "failed": false
+      }
+    },
+    {
+      "name": "1280 after retry success advances normally to meadow",
+      "ok": true,
+      "detail": [
+        "harbor",
+        "lantern",
+        "lantern",
+        "meadow"
+      ]
+    },
+    {
+      "name": "1280 sync throw → failed at lantern, not stranded",
+      "ok": true,
+      "detail": {
+        "isPlaying": true,
+        "isPaused": false,
+        "index": 1,
+        "len": 3,
+        "failed": true
+      }
+    },
+    {
+      "name": "1280 space retry dispatches once",
+      "ok": true,
+      "detail": [
+        "harbor",
+        "lantern",
+        "lantern",
+        "meadow",
+        "THROW:lantern",
+        "lantern"
+      ]
+    },
+    {
+      "name": "1280 keyboard Stop clears playing + failure",
+      "ok": true,
+      "detail": {
+        "isPlaying": false,
+        "isPaused": false,
+        "index": 1,
+        "len": 0,
+        "failed": false
+      }
+    },
+    {
+      "name": "1280 no speech after stop",
+      "ok": true,
+      "detail": [
+        "harbor",
+        "lantern",
+        "lantern",
+        "meadow",
+        "THROW:lantern",
+        "lantern"
+      ]
+    },
+    {
+      "name": "1280 no page errors",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "1440 native error → failed, same index, still in context",
+      "ok": true,
+      "detail": {
+        "isPlaying": true,
+        "isPaused": false,
+        "index": 1,
+        "len": 3,
+        "failed": true
+      }
+    },
+    {
+      "name": "1440 no auto-advance after error",
+      "ok": true,
+      "detail": [
+        "harbor",
+        "lantern"
+      ]
+    },
+    {
+      "name": "1440 failure alert visible",
+      "ok": true,
+      "detail": "「lantern」을 재생하지 못했어요. 들은 것으로 넘기지 않았어요 — 다시 듣거나, 다음 낱말로 넘어가거나, 정지할 수 있어요.다시 듣기"
+    },
+    {
+      "name": "1440 status says 재생 실패, not 재생 중",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "1440 pause disabled while failed",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "1440 no horizontal overflow",
+      "ok": true,
+      "detail": {
+        "sw": 910,
+        "cw": 910,
+        "doc": 1440,
+        "vw": 1440
+      }
+    },
+    {
+      "name": "1440 keyboard reaches 다시 듣기",
+      "ok": true,
+      "detail": {
+        "text": "다시 듣기",
+        "label": null,
+        "w": 109.578125,
+        "h": 44,
+        "outline": "solid 3px rgb(252, 249, 245)",
+        "outlineOk": true
+      }
+    },
+    {
+      "name": "1440 다시 듣기 44px + visible focus",
+      "ok": true,
+      "detail": {
+        "text": "다시 듣기",
+        "label": null,
+        "w": 109.578125,
+        "h": 44,
+        "outline": "solid 3px rgb(252, 249, 245)",
+        "outlineOk": true
+      }
+    },
+    {
+      "name": "1440 retry replays same word once",
+      "ok": true,
+      "detail": [
+        "harbor",
+        "lantern",
+        "lantern"
+      ]
+    },
+    {
+      "name": "1440 failure cleared after retry",
+      "ok": true,
+      "detail": {
+        "isPlaying": true,
+        "isPaused": false,
+        "index": 1,
+        "len": 3,
+        "failed": false
+      }
+    },
+    {
+      "name": "1440 after retry success advances normally to meadow",
+      "ok": true,
+      "detail": [
+        "harbor",
+        "lantern",
+        "lantern",
+        "meadow"
+      ]
+    },
+    {
+      "name": "1440 sync throw → failed at lantern, not stranded",
+      "ok": true,
+      "detail": {
+        "isPlaying": true,
+        "isPaused": false,
+        "index": 1,
+        "len": 3,
+        "failed": true
+      }
+    },
+    {
+      "name": "1440 space retry dispatches once",
+      "ok": true,
+      "detail": [
+        "harbor",
+        "lantern",
+        "lantern",
+        "meadow",
+        "THROW:lantern",
+        "lantern"
+      ]
+    },
+    {
+      "name": "1440 keyboard Stop clears playing + failure",
+      "ok": true,
+      "detail": {
+        "isPlaying": false,
+        "isPaused": false,
+        "index": 1,
+        "len": 0,
+        "failed": false
+      }
+    },
+    {
+      "name": "1440 no speech after stop",
+      "ok": true,
+      "detail": [
+        "harbor",
+        "lantern",
+        "lantern",
+        "meadow",
+        "THROW:lantern",
+        "lantern"
+      ]
+    },
+    {
+      "name": "1440 no page errors",
+      "ok": true,
+      "detail": []
+    }
+  ],
+  "pass": 32,
+  "fail": 0,
+  "pc": {
+    "1280": {
+      "pc-1280-error.png": "eec9b2a8f00fd80bcab0299443f2e17bf40b5a51a2330c1ba832ade1da496bed",
+      "pc-1280-retry-focus.png": "cda9213b179b25b9708fad41b516fff83eadfa160fb2d79e22577607985664ca",
+      "pc-1280-after-retry.png": "9fdfae9d5b34776754873ca1f6b084ab434ec085f9d032afccc4fd8e9efd7b50",
+      "pc-1280-stopped.png": "e6ccabde1c118ba3f85602511500ca15e056cb96ea578c326c6ec9894cf3eed5"
+    },
+    "1440": {
+      "pc-1440-error.png": "80e01fde33d33d2e8de6ae822672c7890acbbc00ae45a021737e9805be48dd97",
+      "pc-1440-retry-focus.png": "70c2e574dcb42c71a4143eb00162ba36736e9b59adf3bd0b97a2ace02d9492c4",
+      "pc-1440-after-retry.png": "84ae35db0a53c1656496a6224c48d1848e34ad880d7f6b29a6307a198cc14a09",
+      "pc-1440-stopped.png": "ecee5f4af3245e7a5d42064d92c13b1412f9fccd006bf1dfcdaca7b044fb51de"
+    }
+  },
+  "not_run": [
+    "actual device sound",
+    "OS voices",
+    "human learner effect",
+    "real Auth/DB",
+    "WordVaultBrowseClient full page mount"
+  ]
+}
