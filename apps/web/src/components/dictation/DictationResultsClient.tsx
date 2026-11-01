@@ -167,14 +167,42 @@ export function DictationResultsClient() {
     () => (detail ? missedRetryPayload(detail.session.title, detail.attempts) : null),
     [detail],
   )
+  const retryAuthEpoch = epochRef.current.gen
+  const retryGuardGeneration = guard.generation
+  // 상태와 동작은 이 결과·확정 신원 세대에만 속한다. 새 렌더는 effect 정리 전에도 옛 동작을 폐기한다.
+  const retryScope = useMemo<MissedRetryScope>(
+    () => ({ active: true, handedOff: false, detail, guard, authEpoch: retryAuthEpoch, guardGeneration: retryGuardGeneration }),
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- 재확인·재조회·복귀 주소 변경도 옛 동작을 폐기하는 경계다
+    [detail, guard, retryAuthEpoch, retryGuardGeneration, authStatus, authGen, reloadSeq, from],
+  )
+  const retryScopeRef = useRef(retryScope)
+  if (retryScopeRef.current !== retryScope) retryScopeRef.current.active = false
+  retryScopeRef.current = retryScope
+  const [retryFailure, setRetryFailure] = useState<MissedRetryScope | null>(null)
+  useEffect(() => {
+    retryScope.active = true
+    return () => { retryScope.active = false }
+  }, [retryScope])
   const retryMissed = useCallback(() => {
     // 실행 시점 판정 — 누르는 순간에도 주인 확인(same)과 유효 snapshot 이어야 남의 결과 문장을 넘기지 않는다.
     if (!missedRetry || !replayAllowed(liveRef.current, snapshotForAllow)) return
+    if (retryScope.handedOff || !missedRetryAllowed(retryScope, retryScopeRef.current, liveRef.current, epochRef.current.gen)) return
+    // 저장은 동기적이다. 성공한 넘김은 연속 클릭·키 입력에서도 한 번만 실행한다. 실패한 경우만 명시 재시도를 연다.
+    retryScope.handedOff = true
     // 봉투는 확정된 결과 주인에게 묶는다 — 설정 화면은 그때 확정된 계정이 같을 때만 꺼낸다.
-    if (!stashMissedRetry(snapshotForAllow?.session.userId ?? null, missedRetry)) return
+    const stashed = stashMissedRetry(snapshotForAllow?.session.userId ?? null, missedRetry)
+    if (!missedRetryAllowed(retryScope, retryScopeRef.current, liveRef.current, epochRef.current.gen)) return
+    if (!stashed) {
+      retryScope.handedOff = false
+      setRetryFailure(retryScope)
+      return
+    }
+    setRetryFailure(null)
     // 들어온 자리(?from=)를 잇는다 — 설정 → 세션 → 결과가 같은 from 을 넘겨 닫기 · Esc · 결과 복귀가 읽던 글로 간다(없거나 불량이면 기존 경로 그대로)
     router.push(withDictationFrom(MISSED_RETRY_HREF, from))
-  }, [missedRetry, snapshotForAllow, router, from])
+  }, [missedRetry, snapshotForAllow, router, from, retryScope, epochRef])
+  const retryFailed = reviewEnabled && retryFailure === retryScope &&
+    missedRetryAllowed(retryScope, retryScopeRef.current, liveRef.current, epochRef.current.gen)
 
   const recommendation = useNextAction()
 
@@ -468,6 +496,7 @@ export function DictationResultsClient() {
         from={from}
         missedCount={reviewEnabled && missedRetry ? missedRetry.items.length : 0}
         onRetryMissed={retryMissed}
+        retryFailed={retryFailed}
       />
     </div>
   )
@@ -524,6 +553,27 @@ export function replayAllowed(
     !!mine.session.userId &&
     live.guard.status === 'same'
   )
+}
+
+interface MissedRetryScope {
+  active: boolean
+  handedOff: boolean
+  detail: SessionDetail | null
+  guard: { status: string; generation: number }
+  authEpoch: number
+  guardGeneration: number
+}
+
+/** 복습 준비의 현재 실행 경계. 기존 신원·snapshot 판정에 수명과 인증 재확인 세대만 더한다. */
+export function missedRetryAllowed(
+  scope: MissedRetryScope,
+  currentScope: MissedRetryScope,
+  live: { guard: { status: string }; detail: SessionDetail | null },
+  authEpoch: number,
+): boolean {
+  return scope === currentScope && scope.active && scope.authEpoch === authEpoch &&
+    scope.guardGeneration === scope.guard.generation && live.guard === scope.guard &&
+    replayAllowed(live, scope.detail)
 }
 
 /** 결과 화면 전용 발화 — 기존 AudioController 의 시스템 음성만 쓴다(신경망 준비 · 다운로드 · 음성 선호 변경 없음). */
@@ -741,27 +791,43 @@ export function DictationResultActions({
   from,
   missedCount = 0,
   onRetryMissed,
+  retryFailed = false,
 }: {
   retry: DictationRetrySource
   from: string | null
   /** 다시 받아쓸 틀림·건너뜀 문항 수 — 0 이면(모두 맞힘 · 주인 확인 전) 그리지 않는다 */
   missedCount?: number
   onRetryMissed?: () => void
+  retryFailed?: boolean
 }) {
   return (
     <>
       {/* 틀린 문항만 다시 — 같은 자료 전체가 아니라 이번에 놓친 원래 문항들로만 새 받아쓰기를 시작한다(원 기록은 그대로) */}
       {missedCount > 0 && onRetryMissed && (
+        <>
         <button
           type="button"
           onClick={onRetryMissed}
           data-testid="dictation-retry-missed"
           data-missed-count={missedCount}
+          aria-describedby={retryFailed ? 'dictation-retry-missed-status' : undefined}
           className="flex min-h-[44px] items-center justify-center gap-2 rounded-[var(--r-md)] border border-[var(--p)] bg-[var(--p-light)] py-3 font-display text-[13px] font-[700] text-[var(--on-p-tint)] transition-colors hover:bg-[var(--bg2)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--p)] focus-visible:ring-offset-2"
         >
           <ListRestart size={14} aria-hidden />
           틀린 문항 {missedCount}개만 다시 받아쓰기
         </button>
+        {retryFailed && (
+          <p
+            id="dictation-retry-missed-status"
+            data-testid="dictation-retry-missed-status"
+            role="status"
+            aria-live="polite"
+            className="break-keep font-body text-[13px] leading-relaxed text-[var(--t2)]"
+          >
+            다시 받아쓰기를 준비하지 못했어요. 지금 결과는 그대로 볼 수 있어요. 다시 시도해 주세요.
+          </p>
+        )}
+        </>
       )}
       {/* 들어온 자리로 — 읽던 글일 수도 다른 학습 화면일 수도 있어 제목 · 소속을 지어 말하지 않는다 */}
       {from && (
