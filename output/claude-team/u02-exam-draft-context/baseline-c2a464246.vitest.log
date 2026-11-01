@@ -1,0 +1,180 @@
+The CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.
+◇ injected env (0) from ..\..\.env.local // tip: ⌘ custom filepath { path: '/custom/path/.env' }
+◇ injected env (0) from .env.local // tip: ⌁ auth for agents [www.vestauth.com]
+
+ RUN  v1.6.1 D:/workspace/vocaflow-u03/apps/web
+
+ ❯ src/components/csat/diagnosis/__tests__/RecordModal.draft-context.test.tsx  (10 tests | 7 failed) 8272ms
+   ❯ src/components/csat/diagnosis/__tests__/RecordModal.draft-context.test.tsx > RecordModal — 답안 초안은 고른 회차에 묶인다 (마운트 · chromium) > A 답안 → B 선택: 답안이 비고 저장이 잠기며, B 를 적으면 B 회차 · B 답안만 POST 한다
+     → expected [ '1번 3', '2번 4' ] to deeply equal []
+   ❯ src/components/csat/diagnosis/__tests__/RecordModal.draft-context.test.tsx > RecordModal — 답안 초안은 고른 회차에 묶인다 (마운트 · chromium) > A → B → A: 앞선 A 답안이 되살아나지 않는다
+     → expected [ '1번 3', '2번 4' ] to deeply equal []
+   ❯ src/components/csat/diagnosis/__tests__/RecordModal.draft-context.test.tsx > RecordModal — 답안 초안은 고른 회차에 묶인다 (마운트 · chromium) > 종류 · 학년 변경은 회차를 지우고 답안 초안도 지운다
+     → expected [ '1번 3', '2번 4' ] to deeply equal []
+   ❯ src/components/csat/diagnosis/__tests__/RecordModal.draft-context.test.tsx > RecordModal — 답안 초안은 고른 회차에 묶인다 (마운트 · chromium) > 실패 뒤 다시 저장은 같은 clientKey, 새 회차로 바꾸면 새 clientKey
+     → expected 1 to be +0 // Object.is equality
+   ❯ src/components/csat/diagnosis/__tests__/RecordModal.draft-context.test.tsx > RecordModal — 답안 초안은 고른 회차에 묶인다 (마운트 · chromium) > 같은 프레임에 저장을 두 번 눌러도 POST 는 하나
+     → expected [ { …(3) }, { …(3) } ] to have a length of 1 but got 2
+   ❯ src/components/csat/diagnosis/__tests__/RecordModal.draft-context.test.tsx > RecordModal — 답안 초안은 고른 회차에 묶인다 (마운트 · chromium) > 보낸 뒤 맥락 무효화(회차 목록에서 A 가 빠짐): 늦은 성공 · 실패가 새 초안을 완료/오류로 만들지 않는다
+     → expected { done: true, refresh: 1, tracked: 1 } to deeply equal { done: false, refresh: +0, …(1) }
+   ❯ src/components/csat/diagnosis/__tests__/RecordModal.draft-context.test.tsx > RecordModal — 답안 초안은 고른 회차에 묶인다 (마운트 · chromium) > 보낸 뒤 맥락 무효화(대리 대상 userId 변경): 늦은 성공 · 실패가 새 초안을 완료/오류로 만들지 않는다
+     → expected [ '1번 3', '2번 4' ] to deeply equal []
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 7 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/components/csat/diagnosis/__tests__/RecordModal.draft-context.test.tsx > RecordModal — 답안 초안은 고른 회차에 묶인다 (마운트 · chromium) > A 답안 → B 선택: 답안이 비고 저장이 잠기며, B 를 적으면 B 회차 · B 답안만 POST 한다
+AssertionError: expected [ '1번 3', '2번 4' ] to deeply equal []
+
+- Expected
++ Received
+
+- Array []
++ Array [
++   "1번 3",
++   "2번 4",
++ ]
+
+ ❯ src/components/csat/diagnosis/__tests__/RecordModal.draft-context.test.tsx:184:32
+    182|     await shot(page, 'B-exam-tab')
+    183|     await sheetTab(page)
+    184|     expect(await chosen(page)).toEqual([])
+       |                                ^
+    185|     expect(await saveBtn(page).isDisabled()).toBe(true)
+    186|     expect(await page.locator('nav[aria-label="기록 단계"] button:has-…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/7]⎯
+
+ FAIL  src/components/csat/diagnosis/__tests__/RecordModal.draft-context.test.tsx > RecordModal — 답안 초안은 고른 회차에 묶인다 (마운트 · chromium) > A → B → A: 앞선 A 답안이 되살아나지 않는다
+AssertionError: expected [ '1번 3', '2번 4' ] to deeply equal []
+
+- Expected
++ Received
+
+- Array []
++ Array [
++   "1번 3",
++   "2번 4",
++ ]
+
+ ❯ src/components/csat/diagnosis/__tests__/RecordModal.draft-context.test.tsx:211:32
+    209|     await pickExam(page, 'H1-A')
+    210|     await sheetTab(page)
+    211|     expect(await chosen(page)).toEqual([])
+       |                                ^
+    212|     expect(await saveBtn(page).isDisabled()).toBe(true)
+    213|     await page.close()
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/7]⎯
+
+ FAIL  src/components/csat/diagnosis/__tests__/RecordModal.draft-context.test.tsx > RecordModal — 답안 초안은 고른 회차에 묶인다 (마운트 · chromium) > 종류 · 학년 변경은 회차를 지우고 답안 초안도 지운다
+AssertionError: expected [ '1번 3', '2번 4' ] to deeply equal []
+
+- Expected
++ Received
+
+- Array []
++ Array [
++   "1번 3",
++   "2번 4",
++ ]
+
+ ❯ src/components/csat/diagnosis/__tests__/RecordModal.draft-context.test.tsx:225:32
+    223|     await pickExam(page, 'H1-A')
+    224|     await sheetTab(page)
+    225|     expect(await chosen(page)).toEqual([])
+       |                                ^
+    226|     await bubble(page, 1, 3)
+    227|     await examTab(page)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/7]⎯
+
+ FAIL  src/components/csat/diagnosis/__tests__/RecordModal.draft-context.test.tsx > RecordModal — 답안 초안은 고른 회차에 묶인다 (마운트 · chromium) > 실패 뒤 다시 저장은 같은 clientKey, 새 회차로 바꾸면 새 clientKey
+AssertionError: expected 1 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ src/components/csat/diagnosis/__tests__/RecordModal.draft-context.test.tsx:268:58
+    266|     await examTab(page)
+    267|     await pickExam(page, 'H1-B')
+    268|     expect(await page.locator('[role="alert"]').count()).toBe(0)
+       |                                                          ^
+    269|     await sheetTab(page)
+    270|     await bubble(page, 1, 2)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/7]⎯
+
+ FAIL  src/components/csat/diagnosis/__tests__/RecordModal.draft-context.test.tsx > RecordModal — 답안 초안은 고른 회차에 묶인다 (마운트 · chromium) > 같은 프레임에 저장을 두 번 눌러도 POST 는 하나
+AssertionError: expected [ { …(3) }, { …(3) } ] to have a length of 1 but got 2
+
+- Expected
++ Received
+
+- 1
++ 2
+
+ ❯ src/components/csat/diagnosis/__tests__/RecordModal.draft-context.test.tsx:304:31
+    302|     })
+    303|     await settle(page)
+    304|     expect(await posts(page)).toHaveLength(1)
+       |                               ^
+    305|     await respond(page, 0, true, OK)
+    306|     await page.waitForSelector('text=진단에 반영했어요')
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/7]⎯
+
+ FAIL  src/components/csat/diagnosis/__tests__/RecordModal.draft-context.test.tsx > RecordModal — 답안 초안은 고른 회차에 묶인다 (마운트 · chromium) > 보낸 뒤 맥락 무효화(회차 목록에서 A 가 빠짐): 늦은 성공 · 실패가 새 초안을 완료/오류로 만들지 않는다
+AssertionError: expected { done: true, refresh: 1, tracked: 1 } to deeply equal { done: false, refresh: +0, …(1) }
+
+- Expected
++ Received
+
+  Object {
+-   "done": false,
+-   "refresh": 0,
+-   "tracked": 0,
++   "done": true,
++   "refresh": 1,
++   "tracked": 1,
+  }
+
+ ❯ src/components/csat/diagnosis/__tests__/RecordModal.draft-context.test.tsx:336:21
+    334|         tracked: ((window as unknown as W).__tracked ?? []).length,
+    335|       }))
+    336|       expect(after).toEqual({ done: false, refresh: 0, tracked: 0 })
+       |                     ^
+    337|       await shot(page, `late-${patch}`)
+    338|       // 새 초안은 바로 쓸 수 있다 — 옛 저장 잠금이 남지 않는다
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/7]⎯
+
+ FAIL  src/components/csat/diagnosis/__tests__/RecordModal.draft-context.test.tsx > RecordModal — 답안 초안은 고른 회차에 묶인다 (마운트 · chromium) > 보낸 뒤 맥락 무효화(대리 대상 userId 변경): 늦은 성공 · 실패가 새 초안을 완료/오류로 만들지 않는다
+AssertionError: expected [ '1번 3', '2번 4' ] to deeply equal []
+
+- Expected
++ Received
+
+- Array []
++ Array [
++   "1번 3",
++   "2번 4",
++ ]
+
+ ❯ src/components/csat/diagnosis/__tests__/RecordModal.draft-context.test.tsx:327:36
+    325|       if (patch === 'user') {
+    326|         await sheetTab(page)
+    327|         expect(await chosen(page)).toEqual([])
+       |                                    ^
+    328|       }
+    329|       await respond(page, 0, true, OK)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/7]⎯
+
+ Test Files  1 failed (1)
+      Tests  7 failed | 3 passed (10)
+   Start at  20:04:06
+   Duration  9.65s (transform 61ms, setup 1ms, collect 532ms, tests 8.27s, environment 0ms, prepare 179ms)
+

@@ -4,6 +4,8 @@
 //   [시험] 종류 · 학년 · 회차 선택 + 응시일 + 「다시 푼 기출」 토글
 //   [답안] 1~45 고른 번호(모르면 비움) — 키보드 1~5 · 0/Backspace · ↑↓
 // 저장하면 같은 모달에 점수 · 등급 · 틀린 문항을 보이고 「완료」로 닫는다. 채점은 서버가 정답표로.
+// 답안 초안은 고른 회차(+ 기록 대상 endpoint · userId)에 묶인다 — 회차가 바뀌면 답안 · 결과 · 오류를 비우고 clientKey 를 새로 뽑는다.
+// 같은 회차의 재렌더 · 탭 왕복 · 응시일 · 다시 푼 기출 편집은 초안을 지킨다. 초안이 바뀐 뒤 늦게 온 옛 저장 응답은 버린다.
 
 'use client'
 
@@ -54,6 +56,10 @@ export function RecordModal({
   const [error, setError] = useState<string | null>(null)
   const [result, setResult] = useState<{ sessionId: string; raw: number; grade: number | null; wrong: number[] } | null>(null)
   const clientKey = useRef<string>(crypto.randomUUID())
+  /** 지금 초안의 세대 — 저장 응답은 보낼 때의 세대와 같을 때만 반영한다 */
+  const draftGen = useRef(0)
+  /** 보낸 세대 — 같은 프레임 두 번 저장을 렌더 전에 막는다 */
+  const inflight = useRef<number | null>(null)
   const lines = useRef<(HTMLDivElement | null)[]>([])
 
   const options = useMemo(
@@ -64,6 +70,34 @@ export function RecordModal({
     [exams, group, grade],
   )
   const exam = exams.find((e) => e.id === examId) ?? null
+
+  // 초안을 새로 — 답안 · 결과 · 오류 · 저장 중 표시를 비우고 재시도 키를 새로 뽑는다(보낸 요청은 취소하지 못하니 응답만 버린다)
+  const resetDraft = () => {
+    draftGen.current += 1
+    inflight.current = null
+    clientKey.current = crypto.randomUUID()
+    setChoices({})
+    setResult(null)
+    setError(null)
+    setSaving(false)
+  }
+  const selectExam = (id: string) => {
+    if (id === examId) return
+    resetDraft()
+    setExamId(id)
+  }
+  // 바깥에서 초안의 맥락이 바뀌면(대리 대상 · endpoint · 고른 회차가 목록에서 빠짐) 그리기 전에 초안을 새로
+  const target = `${endpoint}\n${userId ?? ''}`
+  const [seenTarget, setSeenTarget] = useState(target)
+  if (seenTarget !== target) {
+    setSeenTarget(target)
+    resetDraft()
+  }
+  if (examId !== '' && !exam) {
+    resetDraft()
+    setExamId('')
+    setTab('exam')
+  }
   const answered = Object.values(choices).filter((v) => v != null).length
   const locked = saving || result !== null
 
@@ -97,7 +131,10 @@ export function RecordModal({
   }
 
   const save = async () => {
-    if (!exam) return
+    if (!exam || inflight.current !== null || result) return
+    const gen = draftGen.current
+    inflight.current = gen
+    const live = () => draftGen.current === gen
     setSaving(true)
     setError(null)
     try {
@@ -108,14 +145,18 @@ export function RecordModal({
         body: JSON.stringify({ ...(userId ? { userId } : {}), examId: exam.id, mode: retake ? 'retake' : 'live', takenAt, clientKey: clientKey.current, choices: sheet }),
       })
       const json = await res.json()
+      if (!live()) return
       if (!res.ok) throw new Error(json.error ?? '저장하지 못했어요')
       setResult({ sessionId: json.sessionId, raw: json.raw, grade: json.grade, wrong: json.wrong ?? [] })
       if (!userId) track({ name: 'csat_dx_attempt_saved', props: { ready: Boolean(json.ready), retake, answered } })
       router.refresh()
     } catch (e) {
-      setError(e instanceof Error ? e.message : '저장하지 못했어요')
+      if (live()) setError(e instanceof Error ? e.message : '저장하지 못했어요')
     } finally {
-      setSaving(false)
+      if (live()) {
+        inflight.current = null
+        setSaving(false)
+      }
     }
   }
 
@@ -159,21 +200,21 @@ export function RecordModal({
                 <div className={s.fieldRow}>
                   <label className={s.field}>
                     <span className={s.fieldLabel}>종류</span>
-                    <select className={s.select} disabled={locked} value={group} onChange={(e) => { setGroup(e.target.value as Group); setExamId('') }}>
+                    <select className={s.select} disabled={locked} value={group} onChange={(e) => { setGroup(e.target.value as Group); selectExam('') }}>
                       {(Object.keys(GROUP_LABEL) as Group[]).map((g) => <option key={g} value={g}>{GROUP_LABEL[g]}</option>)}
                     </select>
                   </label>
                   {group === 'hakpyeong' && (
                     <label className={s.field}>
                       <span className={s.fieldLabel}>학년</span>
-                      <select className={s.select} disabled={locked} value={grade} onChange={(e) => { setGrade(Number(e.target.value)); setExamId('') }}>
+                      <select className={s.select} disabled={locked} value={grade} onChange={(e) => { setGrade(Number(e.target.value)); selectExam('') }}>
                         {[1, 2, 3].map((g) => <option key={g} value={g}>고{g}</option>)}
                       </select>
                     </label>
                   )}
                   <label className={s.field} style={group === 'hakpyeong' ? undefined : { gridColumn: 'span 2' }}>
                     <span className={s.fieldLabel}>회차</span>
-                    <select className={s.select} disabled={locked} value={examId} onChange={(e) => setExamId(e.target.value)}>
+                    <select className={s.select} disabled={locked} value={examId} onChange={(e) => selectExam(e.target.value)}>
                       <option value="">회차 선택</option>
                       {options.map((e) => <option key={e.id} value={e.id}>{e.label}</option>)}
                     </select>

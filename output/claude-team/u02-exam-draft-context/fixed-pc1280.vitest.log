@@ -1,0 +1,13 @@
+The CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.
+◇ injected env (0) from ..\..\.env.local // tip: ⌘ custom filepath { path: '/custom/path/.env' }
+◇ injected env (0) from .env.local // tip: ◈ encrypted .env [www.dotenvx.com]
+
+ RUN  v1.6.1 D:/workspace/vocaflow-u03/apps/web
+
+ ✓ src/components/csat/diagnosis/__tests__/RecordModal.draft-context.test.tsx  (10 tests) 9547ms
+
+ Test Files  1 passed (1)
+      Tests  10 passed (10)
+   Start at  20:04:25
+   Duration  10.49s (transform 47ms, setup 0ms, collect 390ms, tests 9.55s, environment 0ms, prepare 152ms)
+
