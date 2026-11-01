@@ -1,6 +1,7 @@
 // output/claude-team/r0-trial-account-bridge/pc/harness.tsx
 // T-0359 C 격리 PC 하네스 — 실제 TrialLinkConsent · ReadingTrial 을 마운트하고 TrialLinkClient 만 window 제어 대역으로 바꾼다.
 //   로그인 · DB · 서버 라우트 없음. ?view=consent | trial-off | trial-on
+import { useSyncExternalStore } from 'react'
 import { createRoot } from 'react-dom/client'
 import { TrialLinkConsent } from '@/components/textfit/TrialLinkConsent'
 import { ReadingTrial } from '@/components/textfit/ReadingTrial'
@@ -77,10 +78,18 @@ const client: TrialLinkClient = {
 }
 
 const view = new URLSearchParams(location.search).get('view') ?? 'consent'
+/** U02 — 마운트 토글(대기 중 언마운트 검사) */
+let mounted = true
+const mountSubs = new Set<() => void>()
+;(window as unknown as { __SET_MOUNTED__: (v: boolean) => void }).__SET_MOUNTED__ = (v) => {
+  mounted = v
+  mountSubs.forEach((f) => f())
+}
 function App() {
+  const isMounted = useSyncExternalStore((f) => (mountSubs.add(f), () => mountSubs.delete(f)), () => mounted)
   return (
     <main style={{ maxWidth: 720, margin: '24px auto', padding: '0 24px' }}>
-      {view === 'consent' && <TrialLinkConsent client={client} />}
+      {view === 'consent' && isMounted && <TrialLinkConsent client={client} />}
       {view === 'trial-off' && <ReadingTrial />}
       {view === 'trial-on' && <ReadingTrial linkEnabled linkClient={client} />}
     </main>
