@@ -1,0 +1,68 @@
+{
+  "artifact": "R0-BOUND-MC-RUBRIC-QUALIFICATION-20261101 v1 qualification",
+  "task_id": "T-0365",
+  "depends_on": "T-0361",
+  "rubric_revision": "r0-bound-mc-rubric-20261101-v1",
+  "intended_slice": "C-RD1 explicit meaning feeding C-RD3 central-vs-supporting integration; idiom meaning stated in each excerpt",
+  "statuses": {
+    "candidate": "CANDIDATE_READY_FOR_FURTHER_QUALIFICATION",
+    "empirical_pair_comparability": "NOT_ESTABLISHED",
+    "rights_additional_proof": "NOT_PROVIDED",
+    "rights_note": "Only current DB flags published/copyright_safe_in_kr=true from Root snapshot; no new rights or publication approval inferred.",
+    "person_exposure": "UNKNOWN",
+    "participants_consent": "NOT_PROVIDED",
+    "product_assessment_installation": "NONE"
+  },
+  "known_differences": {
+    "genre_structure": "Grass builds from a concrete scene to the idiom then usage examples; SpreadThin builds from a list of responsibilities to the idiom then consequences.",
+    "length": "Grass 167 vs SpreadThin 147 words (measured).",
+    "vocabulary": "Grass: renewal, buds, shoots, tedious, acceptance speech. SpreadThin: overwhelmed, overextended, overcommitted, simultaneously, multitasking. Different low-frequency loads; not quantified.",
+    "knowledge": "Grass draws on physical imagery of grass/spring; SpreadThin on everyday workload experience. Prior familiarity unknown.",
+    "inference": "Grass key restates an explicit definition; SpreadThin key requires joining the definition with a separate consequence sentence (slightly more integration).",
+    "option_cues": "Both keys are the longest option and quote the idiom wording (Grass explicitly in quotation marks); length/lexical-overlap cue present in both, not equalized.",
+    "second_idiom": "Each source later introduces a second expression (grass under feet / bite off more than you can chew) that is excluded from both excerpts."
+  },
+  "known_differences_summary": {
+    "length_words": {
+      "grass": 167,
+      "spread": 147
+    },
+    "idiom": "one idiom each; second expressions excluded",
+    "inference": "Spread key joins definition with a separate consequence sentence",
+    "longest_key_cue": "both keys are the longest option; not equalized"
+  },
+  "reviewer_annotations": [
+    {
+      "id": "T0361-R1",
+      "unit": "spread",
+      "note": "Spread key 4 paraphrases the idea; it does not literally quote the idiom (corrects the manifest's generalized \"quote the idiom wording\").",
+      "changes_key": false
+    },
+    {
+      "id": "T0361-R2",
+      "unit": "grass",
+      "option": 5,
+      "note": "Grass option 5 is an unsupported positive recommendation, not a strict logical contradiction (boring does not logically exclude relaxing).",
+      "changes_key": false
+    }
+  ],
+  "producer_originals_preserved": true,
+  "not_claimed": [
+    "empirical_equivalence",
+    "unseen_clearance",
+    "study_consent",
+    "actual_administration",
+    "independent_performance",
+    "retention",
+    "transfer",
+    "causal_effect",
+    "rights_clearance",
+    "READY_ASSESSMENT",
+    "growth"
+  ],
+  "current_database_requeried": false,
+  "learner_records_created": false,
+  "applied_to_db": false,
+  "review_status": "AI_REVIEWED_PENDING_INDEPENDENT",
+  "producer": "claude (trees-mate)"
+}

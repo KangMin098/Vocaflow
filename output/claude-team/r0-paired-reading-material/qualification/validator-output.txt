@@ -1,0 +1,74 @@
+PASS T-0361 manifest.json byte-identical
+PASS T-0361 learner-prompts.json byte-identical
+PASS T-0361 review-keys.json byte-identical
+PASS T-0361 build.mjs byte-identical
+PASS T-0361 validate.mjs byte-identical
+PASS T-0361 validator-output.txt byte-identical
+PASS Root public-input snapshot sha
+PASS design authority D2_rev1_2_original sha
+PASS design authority D2_rev1_2_codex_review sha
+PASS design authority D3_rev1_0_original sha
+PASS design authority D3_rev1_0_receipt sha
+PASS design authority D6_rev1_0_original sha
+PASS design authority D6_rev1_0_review sha
+PASS design authority T0361_root_review sha
+PASS D2 §5 order present in original
+PASS D2 Codex C01–C13 rows present
+PASS D3 C-RD1/C-RD3 present
+PASS D3 S01–S03 present
+PASS D6 §3.2 present
+PASS Root T-0361 annotations present
+PASS rubric/qualification deterministic from pinned inputs
+PASS two units
+PASS keys Grass 2 / Spread 4
+PASS grass excerpt sha bound
+PASS grass options bound
+PASS grass key bound to review key
+PASS grass draft/source/published ids distinct
+PASS grass single component, partial local
+PASS spread excerpt sha bound
+PASS spread options bound
+PASS spread key bound to review key
+PASS spread draft/source/published ids distinct
+PASS spread single component, partial local
+PASS rubric revision + T-0361 commit
+PASS no subscore/score/threshold/growth fields
+PASS exclusions declared
+PASS qualification statuses exact
+PASS known differences preserved from T-0361
+PASS reviewer annotations kept, keys unchanged
+PASS no DB / learner records
+PASS student material free of key/rationale/title/URL framing
+PASS fixture grass correct valid choice -> TASK_SUCCESS
+PASS fixture spread correct valid choice -> TASK_SUCCESS
+PASS fixture grass wrong valid choice (secondary detail 1) -> TASK_FAILURE
+PASS fixture spread wrong valid choice 2 -> TASK_FAILURE
+PASS fixture blank choice -> HOLD
+PASS fixture out-of-range choice 6 -> HOLD
+PASS fixture non-integer partial choice -> HOLD
+PASS fixture known attempt, response lost -> HOLD
+PASS fixture known attempt, rubric revision lost -> HOLD
+PASS fixture known attempt, person binding lost -> HOLD
+PASS fixture no attempt -> UNCONFIRMED
+PASS fixture page visit only -> UNCONFIRMED
+PASS fixture bound result without start log (C10) -> TASK_SUCCESS
+PASS fixture exposure verified none -> TASK_SUCCESS
+PASS fixture exposure unknown -> HOLD
+PASS fixture exposure missing field -> HOLD
+PASS fixture exposure known: read published article -> HOLD
+PASS fixture exposure known: published item answered -> HOLD
+PASS fixture help during attempt (glossary) -> HOLD
+PASS fixture answer exposed during attempt -> HOLD
+PASS fixture rights not verified (current status) -> HOLD
+PASS fixture source revision mismatch -> HOLD
+PASS fixture unit identity mismatch -> HOLD
+PASS blank is invalid evidence, not wrong
+PASS all hold reasons recorded
+PASS multiple attempts preserved separately (success, failure, hold)
+PASS no aggregation across attempts
+PASS same-attempt reread not a new attempt
+PASS unbound views only -> unconfirmed
+PASS started attempt without submission -> hold
+PASS conflicting submissions same attempt -> hold
+
+RESULT PASS pass=72 fail=0

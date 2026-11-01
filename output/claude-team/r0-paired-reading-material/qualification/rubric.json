@@ -1,0 +1,143 @@
+{
+  "artifact": "R0-BOUND-MC-RUBRIC-QUALIFICATION-20261101 v1 rubric",
+  "task_id": "T-0365",
+  "depends_on": "T-0361",
+  "rubric_revision": "r0-bound-mc-rubric-20261101-v1",
+  "t0361_commit": "2ef905af792ef2da406b615a52157a02ec1c5342",
+  "t0361_artifacts": {
+    "manifest.json": "1b52bdfc1d845f915596f18ae1b7ae901637f0ab36ae7b080ead125a2521213e",
+    "learner-prompts.json": "f3e7b4b4ce8c9f2f26c41313ebc3c104c72dc22e5eb0765bb5037f1e7099628a",
+    "review-keys.json": "3ef10e37f94030ff12e934681d05eb84e0f786cdb1e9ccc9751c299cdb9dbe4b",
+    "build.mjs": "9f6b38b2067093df9c323cb12068182dda6de4a310e6ca7e065c199c48c39341",
+    "validate.mjs": "7ae93b40f06f9759884d6e585c45cd0d1777b060442001d22f295877a25f950a",
+    "validator-output.txt": "abcb8bd5c856d2f0da0bf40f8f7fe59494380ca72b4c841bf40fe2e5d9870eb6"
+  },
+  "review_keys_revision_sha256": "3ef10e37f94030ff12e934681d05eb84e0f786cdb1e9ccc9751c299cdb9dbe4b",
+  "design_authority": {
+    "D2_rev1_2_original": {
+      "path": "D:/workspace/Vocaflow/output/platform-audit-20261025/evidence/stage1-design-receipts/S1-D2/rev-1.2/ORIGINAL.md",
+      "sha256": "205ce23d86b86cf1317612a4311dc8ec164ebaa3dd7bad79184df28a4c7b585d",
+      "used": "§5 판정 규칙·배타 우선순위·경계"
+    },
+    "D2_rev1_2_codex_review": {
+      "path": "D:/workspace/Vocaflow/output/platform-audit-20261025/S1-D2_REV1_2_REVIEW.md",
+      "sha256": "3b361439726b5ee32474da05ddc931cbca6971593d3be5e6d3e6d65d1482a916",
+      "used": "C01–C13 판정 사례"
+    },
+    "D3_rev1_0_original": {
+      "path": "D:/workspace/Vocaflow/output/platform-audit-20261025/evidence/stage1-design-receipts/S1-D3/rev-1.0/ORIGINAL.md",
+      "sha256": "e29bd5392e53f971f7ee984e914698c6fdc795c334ac6ba402df4e954015a6f4",
+      "used": "C-RD1 명시 의미 · C-RD3 전체 의미(중심/부연 구분)"
+    },
+    "D3_rev1_0_receipt": {
+      "path": "D:/workspace/Vocaflow/output/platform-audit-20261025/evidence/stage1-design-receipts/S1-D3/rev-1.0/receipt.json",
+      "sha256": "9a6bafb3f48840166f6159f7d5aab0d0905324dfc8ce036ee58d872dfc59b0d2",
+      "used": "S01 V-level 진단 단위 · S02 시도 대 facet 통과 · S03 직접 공급≠현재 적격"
+    },
+    "D6_rev1_0_original": {
+      "path": "D:/workspace/Vocaflow/output/platform-audit-20261025/evidence/stage1-design-receipts/S1-D6/rev-1.0/ORIGINAL.md",
+      "sha256": "457e9423393fbca1411da0c944fe207494735344fa2fa136dc9a5b0d3aa6eb06",
+      "used": "§3 시도 단위·판정 순서·반례 · §4 소량 절차 · §5 비교 설계 · §10 가상 비판"
+    },
+    "D6_rev1_0_review": {
+      "path": "D:/workspace/Vocaflow/output/platform-audit-20261025/S1-D6_RECEIPT_REVIEW.md",
+      "sha256": "80a5d077224f7bce430141ea3fcd198df57ccba414586e96f965b9955b675748",
+      "used": "D6 별도 검토"
+    },
+    "T0361_root_review": {
+      "path": "D:/workspace/Vocaflow-AI-Control/verification/reviews/T-0361-final-independent-20261101.md",
+      "sha256": "e3a5e5bea409bcaed72e0fe7034e3106b5212f922c1af9647e928c19128311c1",
+      "used": "Spread key 의역 · Grass5 근거 없는 권고 주석"
+    }
+  },
+  "decision_vocabulary_note": "D2 rev1.2 §5 document language, not a DB enum.",
+  "order": [
+    "1 no reliable attempt/submission and no unit-bound valid result -> UNCONFIRMED (C04/C05); page visit is not an attempt",
+    "2 attempt known but any of identity/source revision/rubric revision/rights/exposure/help/procedure/required response missing or invalid -> HOLD (C06-C09, C11)",
+    "3 eligible complete keyed choice -> TASK_SUCCESS (C01)",
+    "4 eligible complete other valid choice -> TASK_FAILURE (C03); partial not instantiated"
+  ],
+  "attempts": {
+    "same_attempt_reread": "not a new attempt (D6 §3.2 refresh/view)",
+    "multiple_attempts": "each attempt judged and retained separately; prior results not deleted or copied (C12/C13)",
+    "aggregation": "AGGREGATION_UNDETERMINED (no latest/best/mean selection)"
+  },
+  "exposure_rule": "Prior exposure to the published article, its published items, overlapping excerpt, help or answers invalidates that person's unseen claim; incomplete history is UNKNOWN -> HOLD; a different draft ID is never fresh by itself. CSAT-only exposure ledgers are not used with article UUIDs.",
+  "student_material_rule": "Learner prompts carry no key/rationale/quotes and no revealing title or source URL framing.",
+  "not_included": [
+    "reasoning_subscore",
+    "free_writing_scoring",
+    "general_english_score",
+    "mastery",
+    "period",
+    "sample_size",
+    "threshold",
+    "growth_claim"
+  ],
+  "units": [
+    {
+      "unit_name": "grass",
+      "draft_id": "r0pr-draft-grass-main-01",
+      "rubric_revision": "r0-bound-mc-rubric-20261101-v1",
+      "source_article_id": "9c168596-028f-4517-a2f1-e97c942590a9",
+      "source_body_sha256": "094e6793032672f3d8a4d9761841d8ff41303285a5eea0c4ef1ec67a9e0f4b3a",
+      "existing_published_item_id_not_used": "ee5a3e66-ee79-489f-b639-5a74c9b97a71",
+      "excerpt_char_range": [
+        59,
+        1004
+      ],
+      "excerpt_sha256_utf8": "b84f3dfeee11887f02f2de370032e8c8e318d00ea56826eefedd626ca95a639c",
+      "stem_en": "Which of the following best states the main idea of the passage?",
+      "options_sha256": "6e322e880e7457ef90b1f0f701b445596dfe3f942cf1ad37709cfc97a68efc79",
+      "options": [
+        "Spring is the season when plants wake up and begin to grow again.",
+        "The expression \"like watching grass grow\" is used to describe an experience that is very boring.",
+        "Politicians usually give acceptance speeches that last about two hours.",
+        "Grass grows more slowly than flowers, so people rarely notice it.",
+        "Sitting in a grassy field is a good way to relax and enjoy spring."
+      ],
+      "key": 2,
+      "key_option_text": "The expression \"like watching grass grow\" is used to describe an experience that is very boring.",
+      "construct": "C-RD3 central/supporting distinction resting on C-RD1 explicit meaning (D3 rev1.0)",
+      "observable_component": "ONE authored multiple-choice selection of the unique best central-meaning option",
+      "component_count": 1,
+      "component_equals_whole_criterion": true,
+      "success_rule": "eligible complete response === key",
+      "failure_rule": "eligible complete response in 1..5 and !== key",
+      "partial": "partial_not_instantiated (local to this one-component unit; D2 partial achievement is not removed globally)",
+      "invalid_response": "blank / out-of-range / partial selection = invalid required evidence -> HOLD, never auto-wrong"
+    },
+    {
+      "unit_name": "spread",
+      "draft_id": "r0pr-draft-spread-main-01",
+      "rubric_revision": "r0-bound-mc-rubric-20261101-v1",
+      "source_article_id": "9eb7e569-b9de-40ab-b45d-5e4eb1a77626",
+      "source_body_sha256": "1bd1594063df20588d8ba9d2aecfb3187bed3659f5a3688ef5216f3481f54e13",
+      "existing_published_item_id_not_used": "f236272e-e139-4a08-af64-dad4e59b76f5",
+      "excerpt_char_range": [
+        61,
+        904
+      ],
+      "excerpt_sha256_utf8": "2d2d59696875952bfcb40747e3d0d312e239f01dcb44bd649c039168ee4aada6",
+      "stem_en": "Which of the following best states the main idea of the passage?",
+      "options_sha256": "66e51f29b4d7e9cc9c83ce976b0e4616c5e4f8cbd22eda04a65297522997aa32",
+      "options": [
+        "Many people have both family and work responsibilities.",
+        "Working on many projects at the same time is the best way to finish them.",
+        "Religious and community activities matter more than personal projects.",
+        "If we take on more than we can handle, we may do nothing well and feel stressed.",
+        "Taking care of our health is the most important responsibility we have."
+      ],
+      "key": 4,
+      "key_option_text": "If we take on more than we can handle, we may do nothing well and feel stressed.",
+      "construct": "C-RD3 central/supporting distinction resting on C-RD1 explicit meaning (D3 rev1.0)",
+      "observable_component": "ONE authored multiple-choice selection of the unique best central-meaning option",
+      "component_count": 1,
+      "component_equals_whole_criterion": true,
+      "success_rule": "eligible complete response === key",
+      "failure_rule": "eligible complete response in 1..5 and !== key",
+      "partial": "partial_not_instantiated (local to this one-component unit; D2 partial achievement is not removed globally)",
+      "invalid_response": "blank / out-of-range / partial selection = invalid required evidence -> HOLD, never auto-wrong"
+    }
+  ]
+}
