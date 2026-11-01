@@ -1,0 +1,19 @@
+{
+  "actualComponentFixture": "D:/workspace/vocaflow-diagnostic-unknown-words/output/claude-team/librivox-playback-recovery/harness/dist",
+  "case": "active native play, switch to browser source, queued ended from old native playback",
+  "before": {
+    "plays": [
+      "/fake-media/a1.mp3"
+    ],
+    "src": "/fake-media/a1.mp3"
+  },
+  "after": {
+    "plays": [
+      "/fake-media/a1.mp3"
+    ],
+    "src": "/fake-media/a1.mp3"
+  },
+  "nativePlayRestarted": false,
+  "errors": [],
+  "media": "synthetic, no real audio/Auth/DB"
+}

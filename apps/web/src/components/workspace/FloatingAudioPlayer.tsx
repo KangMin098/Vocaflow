@@ -161,6 +161,7 @@ export function FloatingAudioPlayer({
               parts={parts}
               partIdx={partIdx}
               setPartIdx={setPartIdx}
+              active={source === 'librivox'}
             />
           </div>
         )}
@@ -519,14 +520,19 @@ function LibriVoxBody({
   parts,
   partIdx,
   setPartIdx,
+  active,
 }: {
   audio: ChapterAudio
   audioRef: React.RefObject<HTMLAudioElement>
   parts: ChapterAudioPart[]
   partIdx: number
   setPartIdx: (i: number) => void
+  /** 지금 원어민 보이스가 활성 소스인가 — 아니면 늦게 온 재생 실패를 보이지 않는다 */
+  active: boolean
 }) {
   const [playing, setPlaying] = useState(false)
+  /** 재생 실패(T-0341) — 그 실패가 난 소스 URL 에 묶는다. 지금 소스와 같을 때만 보인다(자동 재시도 없음) */
+  const [failedSrc, setFailedSrc] = useState<string | null>(null)
   const [cur, setCur] = useState(0)
   const [dur, setDur] = useState(parts[partIdx]?.secs ?? audio.secs ?? 0)
   const [rate, setRate] = useState(1.0)
@@ -541,6 +547,40 @@ function LibriVoxBody({
   const rateRef = useRef(rate)
   rateRef.current = rate
   const autoPlayNextRef = useRef(false)
+  const srcRef = useRef(currentPart?.url ?? null)
+  srcRef.current = currentPart?.url ?? null
+  const activeRef = useRef(active)
+  activeRef.current = active
+  /** 재생 시도 세대 — 파트 · 챕터 교체 · 소스 전환 · 언마운트가 올리면 그 전 시도의 늦은 거부는 버린다 */
+  const playGen = useRef(0)
+  useEffect(() => {
+    playGen.current++
+    setFailedSrc(null)
+    // 숨겨져도(소스 browser) 마운트는 남는다 — 비활성이 되면 대기 중이던 다음 파트 자동 재생을 버린다
+    if (!active) autoPlayNextRef.current = false
+  }, [currentPart?.url, active])
+  useEffect(() => () => {
+    playGen.current++
+  }, [])
+
+  /** play() 한 번 — 거부는 삼키지 않고, 같은 세대 · 같은 소스 · 활성일 때만 실패로 보인다 */
+  function attemptPlay(el: HTMLAudioElement) {
+    if (!activeRef.current) return
+    const gen = ++playGen.current
+    const src = srcRef.current
+    setFailedSrc(null)
+    let p: Promise<void> | undefined
+    try {
+      p = el.play()
+    } catch {
+      p = Promise.reject(new Error('play threw'))
+    }
+    if (p && typeof p.catch === 'function')
+      p.catch(() => {
+        if (gen !== playGen.current || !activeRef.current || srcRef.current !== src) return
+        setFailedSrc(src)
+      })
+  }
 
   useEffect(() => {
     const el = audioRef.current
@@ -549,9 +589,20 @@ function LibriVoxBody({
     const onMeta = () => {
       if (Number.isFinite(el.duration) && el.duration > 0) setDur(el.duration)
     }
-    const onPlay = () => setPlaying(true)
+    const onPlay = () => {
+      setPlaying(true)
+      setFailedSrc(null)
+    }
+    // 네이티브 미디어 오류(파일을 못 받음 · 해독 실패) — 활성일 때 지금 소스의 실패로 보인다
+    const onError = () => {
+      if (!activeRef.current) return
+      setPlaying(false)
+      setFailedSrc(srcRef.current)
+    }
     const onPause = () => setPlaying(false)
     const onEnded = () => {
+      // 비활성(숨김)일 때 늦게 온 ended 는 파트를 넘기거나 뒤에서 다시 재생하지 않는다
+      if (!activeRef.current) return
       if (partIdxRef.current < partsLenRef.current - 1) {
         autoPlayNextRef.current = true
         setPartIdx(partIdxRef.current + 1)
@@ -565,6 +616,7 @@ function LibriVoxBody({
     el.addEventListener('play', onPlay)
     el.addEventListener('pause', onPause)
     el.addEventListener('ended', onEnded)
+    el.addEventListener('error', onError)
     setPlaying(!el.paused)
     setCur(el.currentTime)
     if (Number.isFinite(el.duration) && el.duration > 0) setDur(el.duration)
@@ -574,6 +626,7 @@ function LibriVoxBody({
       el.removeEventListener('play', onPlay)
       el.removeEventListener('pause', onPause)
       el.removeEventListener('ended', onEnded)
+      el.removeEventListener('error', onError)
     }
   }, [audioRef, setPartIdx])
 
@@ -584,9 +637,9 @@ function LibriVoxBody({
     if (!el) return
     if (autoPlayNextRef.current) {
       autoPlayNextRef.current = false
+      if (!activeRef.current) return
       el.playbackRate = rateRef.current
-      const p = el.play()
-      if (p && typeof p.catch === 'function') p.catch(() => {})
+      attemptPlay(el)
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [partIdx])
@@ -604,11 +657,21 @@ function LibriVoxBody({
     if (!el) return
     if (el.paused) {
       el.playbackRate = rate
-      void el.play()
+      attemptPlay(el)
     } else {
       el.pause()
     }
   }
+
+  /** 같은 지금 소스를 학습자가 한 번 다시 시도 — 미디어 오류였으면 그 소스를 다시 불러온 뒤 재생 */
+  function retry() {
+    const el = audioRef.current
+    if (!el || !failedSrc || failedSrc !== currentPart?.url) return
+    if (el.error) el.load()
+    el.playbackRate = rate
+    attemptPlay(el)
+  }
+  const failed = active && !!failedSrc && failedSrc === currentPart?.url
 
   function skip(deltaSec: number) {
     const el = audioRef.current
@@ -636,6 +699,25 @@ function LibriVoxBody({
   }
 
   return (
+    <div className="flex flex-col gap-1">
+    {/* 재생 실패 안내 — 상태 영역은 늘 두고 내용만 바꾼다(읽어 주기). 다시 시도는 학습자가 고를 때만 */}
+    <div role="status" data-testid="librivox-status" className={failed ? 'flex flex-wrap items-center gap-2 py-1' : ''}>
+      {failed && (
+        <>
+          <p className="min-w-0 flex-1 break-keep font-body text-[12px] leading-snug text-[var(--t1)]">
+            원어민 음성을 재생하지 못했어요. 브라우저가 재생을 막았거나 파일을 불러오지 못했을 수 있어요.
+          </p>
+          <button
+            type="button"
+            onClick={retry}
+            data-testid="librivox-retry"
+            className={`inline-flex min-h-[44px] min-w-[44px] shrink-0 items-center gap-1 rounded-full border border-[var(--bd)] px-4 font-display text-[12px] font-[600] text-[var(--t1)] transition-colors hover:bg-[var(--bg2)] ${RING}`}
+          >
+            <RotateCcw size={13} aria-hidden /> 다시 시도
+          </button>
+        </>
+      )}
+    </div>
     <div className="flex items-center gap-2">
       {/* 성우 — 최소화 (작게·truncate·모바일 숨김. 전체 이름은 title) */}
       <span
@@ -710,6 +792,7 @@ function LibriVoxBody({
           <ExternalLink size={13} aria-hidden />
         </a>
       )}
+    </div>
     </div>
   )
 }
