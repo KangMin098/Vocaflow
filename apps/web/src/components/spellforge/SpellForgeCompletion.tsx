@@ -11,6 +11,7 @@ import { NextActionCard } from '@/components/recommend/NextActionCard'
 import type { ContentRef } from '@/lib/content/content-ref'
 import type { RecommendedAction } from '@/lib/recommend/types'
 import { useRecordGameScore } from '@/lib/scores/record-score'
+import { MissedWordRetype, missedRetypeScope, type MissedRetypeSession } from './MissedWordRetype'
 
 interface SpellForgeCompletionProps {
   totalWords: number
@@ -27,6 +28,8 @@ interface SpellForgeCompletionProps {
   viewerId?: string | null
   /** 이 판에서 놓친 낱말 — 건너뛴 것 · 한 번 이상 틀린 것. 화면 복기용(기록하지 않는다). */
   missedWords?: MissedWord[]
+  /** Current parent session capability; absence preserves existing recap-only callers. */
+  retypeSession?: MissedRetypeSession
 }
 
 /** skipped = 건너뜀 · retried = 틀린 뒤 다시 입력 */
@@ -44,7 +47,7 @@ const MISS_LABEL: Record<MissKind, string> = { skipped: '건너뜀', retried: '�
 const FOCUS = 'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--p)]'
 
 /** 놓친 낱말 한 줄 — 뜻을 보고 철자를 먼저 떠올린 뒤 「철자 확인」으로 대조한다. 확인은 기록하지 않는다. */
-export function MissedWordRow({ miss }: { miss: MissedWord }) {
+export function MissedWordRow({ miss, retypeSession }: { miss: MissedWord; retypeSession?: MissedRetypeSession }) {
   const [shown, setShown] = useState(false)
   const id = useId()
   return (
@@ -85,6 +88,9 @@ export function MissedWordRow({ miss }: { miss: MissedWord }) {
           내 단어장에서 이 낱말 찾기
         </Link>
       ) : null}
+      {retypeSession && (
+        <MissedWordRetype key={missedRetypeScope(retypeSession.key, miss.word, miss.kind, retypeSession.available)} word={miss.word} session={retypeSession} hideSpelling={() => setShown(false)} />
+      )}
     </li>
   )
 }
@@ -103,6 +109,7 @@ export function SpellForgeCompletion({
   recommendation,
   viewerId,
   missedWords = [],
+  retypeSession,
 }: SpellForgeCompletionProps) {
   // 마운트 시점에 durationMs 1회 캡처 — 이후 리렌더에 영향 없음
   const [durationMs] = useState(() => Date.now() - startedAt.getTime())
@@ -154,7 +161,7 @@ export function SpellForgeCompletion({
             </h2>
             <ul className="flex flex-col gap-2">
               {missedWords.map((m) => (
-                <MissedWordRow key={`${m.word.id}|${m.word.text}`} miss={m} />
+                <MissedWordRow key={`${m.word.id}|${m.word.text}`} miss={m} retypeSession={retypeSession} />
               ))}
             </ul>
           </section>
