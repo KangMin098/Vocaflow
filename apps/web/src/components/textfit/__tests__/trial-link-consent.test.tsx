@@ -46,10 +46,11 @@ const DEFAULTS = {
   claim: () => ({ ok: true, status: 'linked', linkId: 'l1', linkedAt: '2026-11-01T01:06:00.000Z', recordId: 'r1', replayed: false }),
   decline: () => ({ ok: true, status: 'declined' }),
   abandon: () => ({ ok: true, status: 'abandoned' }),
+  withdraw: (linkId) => ({ ok: true, status: 'withdrawn', linkId, withdrawnAt: '2026-11-01T02:00:00.000Z', replayed: false }),
   result: () => ({ ok: true, records: [{ recordId: 'r1', linkId: 'l1', itemId: 'fit-trial-hero-topic', choice: 1, correct: true, responseCount: 2, firstAt: SUMMARY.firstAt, lastAt: SUMMARY.lastAt, linkedAt: '2026-11-01T01:06:00.000Z', assistance: 'guided', consentVersion: 'fit-trial-link-consent/v1' }] }),
 }
 const op = (name) => async (input) => { w.__calls.push(input ? { op: name, input } : { op: name }); const q = w.__plan[name]; const next = q && q.length ? q.shift() : null; return next ?? DEFAULTS[name](input) }
-const client = { record: op('record'), prepare: op('prepare'), claim: op('claim'), decline: op('decline'), abandon: op('abandon'), result: op('result') }
+const client = { record: op('record'), prepare: op('prepare'), claim: op('claim'), decline: op('decline'), abandon: op('abandon'), withdraw: op('withdraw'), result: op('result') }
 const mode = new URL(location.href).searchParams.get('m')
 const root = createRoot(document.getElementById('root'))
 root.render(mode === 'off' ? <ReadingTrial /> : mode === 'on' ? <ReadingTrial linkEnabled linkClient={client} /> : <TrialLinkConsent client={client} />)
@@ -275,4 +276,62 @@ describe('TrialLinkConsent (마운트 · chromium)', () => {
     expect(await tid(page, 'trial-link-continue').getAttribute('href')).toBe('/dashboard')
     await page.close()
   }, 60_000)
+
+  async function linked(plan: Record<string, unknown[]> = {}) {
+    const page = await fresh('consent', plan)
+    await tid(page, 'trial-link-prepare').click()
+    await tid(page, 'trial-link-agree').check()
+    await tid(page, 'trial-link-accept').click()
+    await tid(page, 'trial-link-records').waitFor()
+    return page
+  }
+
+  it('연결 해제 — 확인 단계의 범위 문구 · 취소는 호출 0 · 확인 뒤 해제됨', async () => {
+    const page = await linked()
+    await tid(page, 'trial-link-withdraw').click()
+    const scope = (await tid(page, 'trial-link-withdraw-scope').textContent()) ?? ''
+    expect(scope).toContain('1건만')
+    expect(scope).toContain('비공개 감사 기록으로 남아요')
+    expect(scope).toContain('모든 데이터를 지우는 것이 아니에요')
+    await tid(page, 'trial-link-withdraw-cancel').click()
+    expect(await calls(page)).toEqual(['prepare', 'claim', 'result'])
+    await tid(page, 'trial-link-withdraw').focus()
+    await page.keyboard.press('Enter')
+    await tid(page, 'trial-link-withdraw-confirm-btn').focus()
+    await page.keyboard.press('Enter')
+    await tid(page, 'trial-link-withdrawn').waitFor()
+    expect(await tid(page, 'trial-link-withdrawn').getAttribute('data-replayed')).toBe('0')
+    const c = await page.evaluate(() => (window as unknown as W).__calls)
+    expect(c.at(-1)).toEqual({ op: 'withdraw', input: 'l1' })
+    await page.close()
+  }, 60_000)
+
+  it('연결 해제 — 이미 해제 · 거절 · 실패 → 재시도 · 모양 어긋난 성공은 실패', async () => {
+    const a = await linked({ withdraw: [{ ok: false, code: 'link_withdrawn' }] })
+    await tid(a, 'trial-link-withdraw').click()
+    await tid(a, 'trial-link-withdraw-confirm-btn').click()
+    await tid(a, 'trial-link-withdrawn').waitFor()
+    expect(await tid(a, 'trial-link-withdrawn').getAttribute('data-replayed')).toBe('1')
+    await a.close()
+    const b = await linked({ withdraw: [{ ok: false, code: 'link_other_account' }] })
+    await tid(b, 'trial-link-withdraw').click()
+    await tid(b, 'trial-link-withdraw-confirm-btn').click()
+    await tid(b, 'trial-link-withdraw-refused').waitFor()
+    expect(await tid(b, 'trial-link-withdraw-retry').count()).toBe(0)
+    expect(await tid(b, 'trial-link-withdrawn').count()).toBe(0)
+    await b.close()
+    const c = await linked({ withdraw: [{ ok: true, status: 'withdrawn' }, { ok: false, code: 'store_unavailable' }] })
+    await tid(c, 'trial-link-withdraw').click()
+    await tid(c, 'trial-link-withdraw-confirm-btn').click()
+    await tid(c, 'trial-link-withdraw-failed').waitFor()
+    expect(await tid(c, 'trial-link-withdrawn').count()).toBe(0)
+    await tid(c, 'trial-link-withdraw-retry').click()
+    await tid(c, 'trial-link-withdraw-confirm-btn').click()
+    await tid(c, 'trial-link-withdraw-failed').waitFor()
+    await tid(c, 'trial-link-withdraw-retry').click()
+    await tid(c, 'trial-link-withdraw-confirm-btn').click()
+    await tid(c, 'trial-link-withdrawn').waitFor()
+    expect((await calls(c)).filter((x) => x === 'withdraw').length).toBe(3)
+    await c.close()
+  }, 90_000)
 })

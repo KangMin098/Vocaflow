@@ -17,6 +17,7 @@ import type { DcpGradeResult } from '@/lib/learner/dcp'
 import {
   TRIAL_LINK_PAGE_PATH,
   createTrialLinkFetchClient,
+  isTrialWithdrawResult,
   type TrialChoice,
   type TrialLinkClient,
   type TrialLinkErrorCode,
@@ -47,6 +48,9 @@ export const TRIAL_LINK_ERROR_COPY: Record<TrialLinkErrorCode, { text: string; r
   pending_other_account: { text: '이 연결 대기는 다른 계정에서 시작됐어요. 그 계정으로 로그인하거나 이 연결을 그만둘 수 있어요.', retry: false },
   already_linked_other: { text: '이 체험 기록은 이미 다른 계정에 연결돼 있어요. 이 계정에는 옮기지 않아요.', retry: false },
   consent_required: { text: '연결하려면 동의를 직접 선택해야 해요.', retry: false },
+  link_missing: { text: '해제할 연결을 찾지 못했어요.', retry: false },
+  link_other_account: { text: '이 연결은 지금 로그인한 계정의 것이 아니라 해제할 수 없어요.', retry: false },
+  link_withdrawn: { text: '이 연결은 이미 해제돼 있어요.', retry: false },
   store_unavailable: { text: '저장소에 닿지 못해 처리하지 않았어요. 아무것도 저장 · 연결되지 않았어요.', retry: true },
 }
 
@@ -272,6 +276,7 @@ export function TrialLinkConsent({ client: given }: { client?: TrialLinkClient }
                   <span className="mt-1 block text-[12px] text-[var(--t2)]" data-testid="trial-link-provenance">
                     안내(guided) 연습 기록 — 독립 평가 · 진단 점수 · 숙달이 아니며 다른 학습 기록과 따로 보여요.
                   </span>
+                  <WithdrawControl client={client} linkId={r.linkId} />
                 </li>
               ))}
             </ul>
@@ -358,6 +363,78 @@ function Done({ testid, text }: { testid: string; text: string }) {
       <Link href={CONTINUE_HREF} prefetch={false} className={`${BTN.primary} self-start`} data-testid="trial-link-continue">
         계속하기
       </Link>
+    </div>
+  )
+}
+
+// ── 연결 해제(S03) ──────────────────────────────────────────────────────
+type Withdraw =
+  | { kind: 'idle' }
+  | { kind: 'confirm' }
+  | { kind: 'busy' }
+  | { kind: 'withdrawn'; replayed: boolean }
+  | { kind: 'refused'; code: TrialLinkErrorCode }
+  | { kind: 'failed'; code: TrialLinkErrorCode }
+
+/** 서버가 「거절」한 코드 — 다시 시도해도 결과가 같다. 그 밖은 실패(저장소 · 요청 문제)로 재시도를 준다 */
+const WITHDRAW_REFUSED: ReadonlySet<TrialLinkErrorCode> = new Set<TrialLinkErrorCode>(['link_missing', 'link_other_account', 'unauthenticated', 'gate_disabled', 'bad_request'])
+
+/** 연결된 기록 하나의 의도적 해제 — 확인 단계 · 취소 · 정확한 범위 문구 · 정직한 결과 */
+export function WithdrawControl({ client, linkId }: { client: TrialLinkClient; linkId: string }) {
+  const [w, setW] = useState<Withdraw>({ kind: 'idle' })
+  const inflight = useRef(false)
+  async function go() {
+    if (inflight.current) return
+    inflight.current = true
+    setW({ kind: 'busy' })
+    try {
+      const r = await client.withdraw(linkId).catch(() => null)
+      // 모양이 어긋난 성공은 실패로 본다(해제됐다고 말하지 않는다)
+      if (r && r.ok && isTrialWithdrawResult(r as unknown as Record<string, unknown>) && r.linkId === linkId) setW({ kind: 'withdrawn', replayed: r.replayed })
+      else if (r && !r.ok && r.code === 'link_withdrawn') setW({ kind: 'withdrawn', replayed: true })
+      else if (r && !r.ok && WITHDRAW_REFUSED.has(r.code)) setW({ kind: 'refused', code: r.code })
+      else setW({ kind: 'failed', code: r && !r.ok ? r.code : 'store_unavailable' })
+    } finally {
+      inflight.current = false
+    }
+  }
+  if (w.kind === 'idle')
+    return (
+      <button type="button" onClick={() => setW({ kind: 'confirm' })} className={`${BTN.secondary} mt-2`} data-testid="trial-link-withdraw">
+        연결 해제
+      </button>
+    )
+  if (w.kind === 'confirm' || w.kind === 'busy')
+    return (
+      <div role="group" aria-label="연결 해제 확인" className="mt-2 flex flex-col gap-2" data-testid="trial-link-withdraw-confirm">
+        <p className="m-0 break-keep text-[13px] text-[var(--t1)]" data-testid="trial-link-withdraw-scope">
+          이 안내 연습 기록 1건만 이 계정과의 연결을 끊어요. 다른 학습 기록은 그대로예요. 연결 · 해제 이력은 비공개 감사 기록으로 남아요 — 모든 데이터를 지우는 것이 아니에요.
+        </p>
+        <div className="flex flex-wrap gap-2">
+          <button type="button" disabled={w.kind === 'busy'} onClick={() => void go()} className={BTN.primary} data-testid="trial-link-withdraw-confirm-btn">
+            {w.kind === 'busy' ? '해제하는 중…' : '이 기록 연결 해제하기'}
+          </button>
+          <button type="button" disabled={w.kind === 'busy'} onClick={() => setW({ kind: 'idle' })} className={BTN.secondary} data-testid="trial-link-withdraw-cancel">
+            취소
+          </button>
+        </div>
+      </div>
+    )
+  if (w.kind === 'withdrawn')
+    return (
+      <p role="status" className="m-0 mt-2 break-keep text-[13px] text-[var(--t1)]" data-testid="trial-link-withdrawn" data-replayed={w.replayed ? '1' : '0'}>
+        {w.replayed ? '이 기록은 이미 연결이 해제돼 있어요.' : '이 기록 1건의 연결을 해제했어요. 비공개 감사 기록은 남아 있어요.'}
+      </p>
+    )
+  return (
+    <div role="alert" className="mt-2 flex flex-wrap items-center gap-2" data-testid={w.kind === 'refused' ? 'trial-link-withdraw-refused' : 'trial-link-withdraw-failed'} data-code={w.code}>
+      <p className="m-0 break-keep text-[13px] text-[var(--t1)]">연결을 해제하지 않았어요. {TRIAL_LINK_ERROR_COPY[w.code].text}</p>
+      {w.kind === 'failed' && (
+        <button type="button" onClick={() => setW({ kind: 'confirm' })} className={BTN.secondary} data-testid="trial-link-withdraw-retry">
+          <RotateCcw size={15} strokeWidth={2} aria-hidden />
+          다시 시도
+        </button>
+      )}
     </div>
   )
 }
