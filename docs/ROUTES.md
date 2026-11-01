@@ -241,6 +241,7 @@ POST `{ id, action: "revalidate" }`: 원문을 보존하고 한 행의 판정 �
 |---|---|
 | `/about` | 소개 |
 | **`/fit`** | **지문 난이도 진단** — 로그인 없이 학년별 어휘 커버리지 곡선. 가입 전 가치 노출(교사 채널 CAC 0). 분석은 `/api/fit`(서버 메모리 맵 + IP 레이트리밋) · 입력 지문 미저장 · 학습자 표면 아님(F5 분모 제외) · 색인 대상. **교육과정 기본 어휘 축**(`curriculum_bands` RPC, 익명) + **인쇄 학습지**(A4 목록·빈칸, `document.body` portal — 결과 화면 안에 두면 빈 장이 딸려 나온다) |
+| `/api/fit/trial` | **고정 예시 체험 기록 · 명시 동의 계정 연결**(T-0359, 기본 꺼짐) — POST `op` record·abandon(익명) · prepare·claim·decline(세션 getUser) · GET 소유자 연결 결과. `__Host-` HttpOnly 회전 체인 쿠키 · 해시만 저장 · 서버 관문 `FIT_TRIAL_LINK_ENABLED`·화면 관문 `NEXT_PUBLIC_FIT_TRIAL_LINK` 꺼지면 404. DB `fit_trial_*` 는 제안 SQL만(미적용) · 계약 `docs/r0/anon-account/CONTRACT.md` |
 | **`/fit/s/[payload]`** | **공유받은 결과** — 결과가 URL 에 통째로 담긴다(서버 저장 0). `opengraph-image.tsx` 가 학년별 곡선을 그린 미리보기 PNG 생성(edge 런타임). `noindex` + canonical→`/fit`. ⚠️ 쿼리(`?r=`)가 아니라 **경로 세그먼트**인 이유: `opengraph-image` 는 `searchParams` 를 못 받는다 |
 | **`/join/[code]`** | **학급 초대 링크** — 교사가 복사하는 것이 코드가 아니라 이 주소다. 그전에는 맨 코드 6자였고, 받은 학생은 ①주소 찾기 ②가입 ③`클래스` 화면 찾기 ④붙여넣기 넷을 스스로 해야 했다(③은 도달할 이유가 없는 화면). 익명에게 학급 이름·인원을 **가입 전에** 보여준다(`peek_class_by_code`). 참여는 버튼 한 번 — 공개 GET 이 가입을 일으키면 링크 미리보기·prefetch 만으로 들어간다. `noindex, nofollow`(초대는 받은 사람의 것) · sitemap 제외 |
 | `/pricing` | 요금 |

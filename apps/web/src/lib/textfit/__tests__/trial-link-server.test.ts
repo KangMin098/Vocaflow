@@ -1,0 +1,121 @@
+// apps/web/src/lib/textfit/__tests__/trial-link-server.test.ts
+//
+// T-0359 서버 관문 · 출처 · 실패 닫힘 — 저장소 대역(double)으로 「특권 클라이언트를 만들기 전에 거부」를 센다.
+import { describe, expect, it, vi } from 'vitest'
+
+import { TRIAL_EXCERPT_SHA256, TRIAL_ITEM_ID } from '../reading-trial'
+import { TokenBucketLimiter } from '../rate-limit'
+import { TRIAL_HEAD_COOKIE, isTrialLinkServerEnabled } from '../trial-link-contract'
+import { handleTrialLink, readHostCookie, type TrialLinkDeps } from '../trial-link-server'
+import { TrialStoreUnavailable, createRpcTrialLinkStore, type TrialLinkStore } from '../trial-link-store'
+
+const ORIGIN = 'https://vocaflow.test'
+const RECORD = { op: 'record', itemId: TRIAL_ITEM_ID, sourceHash: TRIAL_EXCERPT_SHA256, choice: 1 }
+
+function req(body: unknown, headers: Record<string, string> = { origin: ORIGIN }, method = 'POST') {
+  return new Request(`${ORIGIN}/api/fit/trial`, { method, headers, body: method === 'POST' ? JSON.stringify(body) : undefined })
+}
+
+function mkDeps(over: Partial<TrialLinkDeps> = {}) {
+  const makeStore = vi.fn((): TrialLinkStore => {
+    throw new TrialStoreUnavailable('double')
+  })
+  const getUserId = vi.fn(async () => 'u')
+  const deps: TrialLinkDeps = {
+    env: { FIT_TRIAL_LINK_ENABLED: '1' },
+    getUserId,
+    makeStore,
+    limiter: new TokenBucketLimiter({ capacity: 100, refillPerSecond: 1, idleTtlMs: 60_000, maxKeys: 10 }),
+    now: () => 0,
+    ...over,
+  }
+  return { deps, makeStore: over.makeStore ?? makeStore, getUserId: over.getUserId ?? getUserId }
+}
+
+describe('서버 관문(FIT_TRIAL_LINK_ENABLED)', () => {
+  it.each([undefined, '', '0', 'true', 'yes', ' 1'])('값 %j 은 꺼짐', (v) => {
+    expect(isTrialLinkServerEnabled({ FIT_TRIAL_LINK_ENABLED: v })).toBe(false)
+  })
+  it('기본 process.env 에서 꺼짐(이 TASK 는 env 를 켜지 않는다)', () => {
+    expect(isTrialLinkServerEnabled()).toBe(false)
+  })
+  it.each(['record', 'prepare', 'claim', 'decline', 'abandon'])('꺼져 있으면 %s 직접 요청도 404 · 저장소 · 세션 미생성', async (op) => {
+    const { deps, makeStore, getUserId } = mkDeps({ env: {} })
+    const res = await handleTrialLink(req(op === 'record' ? RECORD : { op }), deps)
+    expect(res.status).toBe(404)
+    expect(await res.json()).toEqual({ ok: false, code: 'gate_disabled' })
+    expect(makeStore).not.toHaveBeenCalled()
+    expect(getUserId).not.toHaveBeenCalled()
+    expect(res.headers.get('set-cookie')).toBeNull()
+  })
+  it('꺼져 있으면 GET 결과 조회도 404', async () => {
+    const { deps, makeStore } = mkDeps({ env: {} })
+    expect((await handleTrialLink(req(null, {}, 'GET'), deps)).status).toBe(404)
+    expect(makeStore).not.toHaveBeenCalled()
+  })
+})
+
+describe('출처 · 쿠키 · 한도 — 저장소 전에 거부', () => {
+  it.each([
+    ['Origin 없음', {}],
+    ['다른 출처', { origin: 'https://evil.test' }],
+    ['cross-site', { origin: ORIGIN, 'sec-fetch-site': 'cross-site' }],
+  ])('%s → bad_origin', async (_n, h) => {
+    const { deps, makeStore } = mkDeps()
+    const res = await handleTrialLink(req(RECORD, h as Record<string, string>), deps)
+    expect((await res.json()).code).toBe('bad_origin')
+    expect(makeStore).not.toHaveBeenCalled()
+  })
+  it('레이트리밋 초과 → 429', async () => {
+    const { deps, makeStore } = mkDeps({ limiter: new TokenBucketLimiter({ capacity: 0, refillPerSecond: 0.001, idleTtlMs: 1, maxKeys: 1 }) })
+    expect((await handleTrialLink(req(RECORD), deps)).status).toBe(429)
+    expect(makeStore).not.toHaveBeenCalled()
+  })
+  it('readHostCookie: 중복은 무효 · 형식 밖 값은 없음 처리', () => {
+    const v = 'a'.repeat(43)
+    expect(readHostCookie(`${TRIAL_HEAD_COOKIE}=${v}`, TRIAL_HEAD_COOKIE)).toEqual({ ok: true, value: v })
+    expect(readHostCookie(`${TRIAL_HEAD_COOKIE}=${v}; x=1; ${TRIAL_HEAD_COOKIE}=${v}`, TRIAL_HEAD_COOKIE)).toEqual({ ok: false })
+    expect(readHostCookie(`${TRIAL_HEAD_COOKIE}=short`, TRIAL_HEAD_COOKIE)).toEqual({ ok: true, value: null })
+  })
+  it('본문 상한 초과 → bad_request', async () => {
+    const { deps, makeStore } = mkDeps()
+    const res = await handleTrialLink(req({ ...RECORD, pad: 'x'.repeat(2000) }), deps)
+    expect(res.status).toBe(400)
+    expect(makeStore).not.toHaveBeenCalled()
+  })
+})
+
+describe('실패 닫힘', () => {
+  it('저장소 생성 실패(env 없음 등) → 503 · 성공 쿠키 없음', async () => {
+    const { deps } = mkDeps()
+    const res = await handleTrialLink(req(RECORD), deps)
+    expect(res.status).toBe(503)
+    expect(await res.json()).toEqual({ ok: false, code: 'store_unavailable' })
+    expect(res.headers.get('set-cookie')).toBeNull()
+  })
+  it('RPC 오류 · 모르는 모양도 store_unavailable 로 닫힌다', async () => {
+    for (const rpc of [
+      async () => ({ data: null, error: { message: 'down' } }),
+      async () => ({ data: { weird: 1 }, error: null }),
+      async () => ({ data: { ok: false }, error: null }),
+      async () => {
+        throw new Error('net')
+      },
+    ]) {
+      const { deps } = mkDeps({ makeStore: () => createRpcTrialLinkStore(rpc) })
+      const res = await handleTrialLink(req(RECORD), deps)
+      expect(res.status).toBe(503)
+      expect(res.headers.get('set-cookie')).toBeNull()
+    }
+  })
+  it('getUser 가 던지면 unauthenticated · 저장소 미생성', async () => {
+    const { deps, makeStore } = mkDeps({
+      getUserId: async () => {
+        throw new Error('auth down')
+      },
+    })
+    const res = await handleTrialLink(req({ op: 'prepare' }, { origin: ORIGIN, cookie: `${TRIAL_HEAD_COOKIE}=${'a'.repeat(43)}` }), deps)
+    expect((await res.json()).code).toBe('unauthenticated')
+    expect(makeStore).not.toHaveBeenCalled()
+  })
+})
