@@ -1,0 +1,7 @@
+M1-grant-insert: ℹ pass 15 ℹ fail 1 
+M2-no-rls: ℹ pass 14 ℹ fail 2 
+M3-no-replay-compare: ℹ pass 15 ℹ fail 1 
+M4-no-expected-check: ℹ pass 14 ℹ fail 2 
+M5-service-writer: ℹ pass 4 ℹ fail 12 
+M6-no-trigger: ℹ pass 5 ℹ fail 11 
+M7-foreign-goal: ℹ pass 14 ℹ fail 2 
