@@ -1,0 +1,384 @@
+{
+  "task": "T-0376",
+  "sources": [
+    {
+      "path": "apps/web/src/components/practice/r0-single-mc-shell/R0SingleMcShell.tsx",
+      "sha256": "9d24efb01557384cfd25f8a5a487341576304d6767f2876ca6edaf8ba8e7bf12"
+    },
+    {
+      "path": "apps/web/src/components/practice/R0SingleMcTask.tsx",
+      "sha256": "6f0a3d9803046d570e34826859a3933573a8aa765c89d3080a1f8b9f29e9384c"
+    },
+    {
+      "path": "apps/web/src/components/practice/DcpItems.tsx",
+      "sha256": "2515d62447665f603d27347313689193feec42723eb58e9d00c2aa4a9b4ae63c"
+    }
+  ],
+  "doubles": [
+    "server actions (deferred)",
+    "router replace/refresh (recorded)",
+    "auth source (sync known uid)",
+    "newAttemptId",
+    "next/link",
+    "@/lib/supabase/client (throws)"
+  ],
+  "fixture": "SYNTHETIC descriptor — not real material, not qualification",
+  "live_auth": false,
+  "db": 0,
+  "network_external": 0,
+  "results": [
+    {
+      "width": 1280,
+      "name": "HOLD: 지문 · 선택지 0",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "width": 1280,
+      "name": "HOLD: Tab = 목록 링크 · 보이는 초점",
+      "pass": true,
+      "detail": "{\"tag\":\"A\",\"text\":\"개발 화면 목록으로\",\"visible\":true}"
+    },
+    {
+      "width": 1280,
+      "name": "HOLD: 가로 넘침 0",
+      "pass": true,
+      "detail": "overflow=0"
+    },
+    {
+      "width": 1280,
+      "name": "HOLD: 버튼 · 링크 ≥44px",
+      "pass": true,
+      "detail": "min=44"
+    },
+    {
+      "width": 1280,
+      "name": "읽기 실패: Tab = 다시 읽기 · 보이는 초점",
+      "pass": true,
+      "detail": "{\"tag\":\"BUTTON\",\"text\":\"같은 시도 다시 읽기\",\"visible\":true}"
+    },
+    {
+      "width": 1280,
+      "name": "읽기 실패: Enter 2회 → refresh 1 · 제출 0",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "width": 1280,
+      "name": "읽기 실패: 가로 넘침 0",
+      "pass": true,
+      "detail": "overflow=0"
+    },
+    {
+      "width": 1280,
+      "name": "읽기 실패: 버튼 · 링크 ≥44px",
+      "pass": true,
+      "detail": "min=44"
+    },
+    {
+      "width": 1280,
+      "name": "준비: 지문 미표시",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "width": 1280,
+      "name": "준비: 가로 넘침 0",
+      "pass": true,
+      "detail": "overflow=0"
+    },
+    {
+      "width": 1280,
+      "name": "준비: 버튼 · 링크 ≥44px",
+      "pass": true,
+      "detail": "min=44"
+    },
+    {
+      "width": 1280,
+      "name": "ready: Tab 첫 초점 = 선택지 · 보이는 초점",
+      "pass": true,
+      "detail": "{\"tag\":\"BUTTON\",\"text\":\"1Natural conditions \",\"visible\":true}"
+    },
+    {
+      "width": 1280,
+      "name": "ready: 제출 버튼 초점",
+      "pass": true,
+      "detail": "{\"tag\":\"BUTTON\",\"text\":\"제출\",\"visible\":true}"
+    },
+    {
+      "width": 1280,
+      "name": "ready: 가로 넘침 0",
+      "pass": true,
+      "detail": "overflow=0"
+    },
+    {
+      "width": 1280,
+      "name": "ready: 버튼 · 링크 ≥44px",
+      "pass": true,
+      "detail": "min=44"
+    },
+    {
+      "width": 1280,
+      "name": "대기: Enter 2회 → submit 1",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "width": 1280,
+      "name": "대기: 진행 문구",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "width": 1280,
+      "name": "미확정: 상태 확인만",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "width": 1280,
+      "name": "미확정: 가로 넘침 0",
+      "pass": true,
+      "detail": "overflow=0"
+    },
+    {
+      "width": 1280,
+      "name": "미확정: 버튼 · 링크 ≥44px",
+      "pass": true,
+      "detail": "min=44"
+    },
+    {
+      "width": 1280,
+      "name": "stored: 최소 결과 · 문항 · 제출 0",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "width": 1280,
+      "name": "stored: 가로 넘침 0",
+      "pass": true,
+      "detail": "overflow=0"
+    },
+    {
+      "width": 1280,
+      "name": "stored: 버튼 · 링크 ≥44px",
+      "pass": true,
+      "detail": "min=44"
+    },
+    {
+      "width": 1280,
+      "name": "페이지 오류 0",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "width": 1440,
+      "name": "HOLD: 지문 · 선택지 0",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "width": 1440,
+      "name": "HOLD: Tab = 목록 링크 · 보이는 초점",
+      "pass": true,
+      "detail": "{\"tag\":\"A\",\"text\":\"개발 화면 목록으로\",\"visible\":true}"
+    },
+    {
+      "width": 1440,
+      "name": "HOLD: 가로 넘침 0",
+      "pass": true,
+      "detail": "overflow=0"
+    },
+    {
+      "width": 1440,
+      "name": "HOLD: 버튼 · 링크 ≥44px",
+      "pass": true,
+      "detail": "min=44"
+    },
+    {
+      "width": 1440,
+      "name": "읽기 실패: Tab = 다시 읽기 · 보이는 초점",
+      "pass": true,
+      "detail": "{\"tag\":\"BUTTON\",\"text\":\"같은 시도 다시 읽기\",\"visible\":true}"
+    },
+    {
+      "width": 1440,
+      "name": "읽기 실패: Enter 2회 → refresh 1 · 제출 0",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "width": 1440,
+      "name": "읽기 실패: 가로 넘침 0",
+      "pass": true,
+      "detail": "overflow=0"
+    },
+    {
+      "width": 1440,
+      "name": "읽기 실패: 버튼 · 링크 ≥44px",
+      "pass": true,
+      "detail": "min=44"
+    },
+    {
+      "width": 1440,
+      "name": "준비: 지문 미표시",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "width": 1440,
+      "name": "준비: 가로 넘침 0",
+      "pass": true,
+      "detail": "overflow=0"
+    },
+    {
+      "width": 1440,
+      "name": "준비: 버튼 · 링크 ≥44px",
+      "pass": true,
+      "detail": "min=44"
+    },
+    {
+      "width": 1440,
+      "name": "ready: Tab 첫 초점 = 선택지 · 보이는 초점",
+      "pass": true,
+      "detail": "{\"tag\":\"BUTTON\",\"text\":\"1Natural conditions \",\"visible\":true}"
+    },
+    {
+      "width": 1440,
+      "name": "ready: 제출 버튼 초점",
+      "pass": true,
+      "detail": "{\"tag\":\"BUTTON\",\"text\":\"제출\",\"visible\":true}"
+    },
+    {
+      "width": 1440,
+      "name": "ready: 가로 넘침 0",
+      "pass": true,
+      "detail": "overflow=0"
+    },
+    {
+      "width": 1440,
+      "name": "ready: 버튼 · 링크 ≥44px",
+      "pass": true,
+      "detail": "min=44"
+    },
+    {
+      "width": 1440,
+      "name": "대기: Enter 2회 → submit 1",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "width": 1440,
+      "name": "대기: 진행 문구",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "width": 1440,
+      "name": "미확정: 상태 확인만",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "width": 1440,
+      "name": "미확정: 가로 넘침 0",
+      "pass": true,
+      "detail": "overflow=0"
+    },
+    {
+      "width": 1440,
+      "name": "미확정: 버튼 · 링크 ≥44px",
+      "pass": true,
+      "detail": "min=44"
+    },
+    {
+      "width": 1440,
+      "name": "stored: 최소 결과 · 문항 · 제출 0",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "width": 1440,
+      "name": "stored: 가로 넘침 0",
+      "pass": true,
+      "detail": "overflow=0"
+    },
+    {
+      "width": 1440,
+      "name": "stored: 버튼 · 링크 ≥44px",
+      "pass": true,
+      "detail": "min=44"
+    },
+    {
+      "width": 1440,
+      "name": "페이지 오류 0",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "width": "all",
+      "name": "외부 요청 0",
+      "pass": true,
+      "detail": "external=0"
+    }
+  ],
+  "pass": true,
+  "screenshots": [
+    {
+      "file": "pc1280-1-hold.png",
+      "sha256": "1dfabb4675ba408ee35a3ba76d02b25939a16f3326bb1b6e7880eddec091a995"
+    },
+    {
+      "file": "pc1280-2-read-failure.png",
+      "sha256": "90e4a03ee5061e87503a903cbabd35eb406a7e1f3bc46f025f84f3da3424f1eb"
+    },
+    {
+      "file": "pc1280-3-prepare.png",
+      "sha256": "429c530d1d6fa21b6ef8d4eb9185c588c23ec98a9ba3623845c4cacbc5f372ae"
+    },
+    {
+      "file": "pc1280-4-ready-fixture.png",
+      "sha256": "8ab8da286020a4105096873f4b82e444ce55d229e8b4843eb97c77942406696a"
+    },
+    {
+      "file": "pc1280-5-pending.png",
+      "sha256": "437589ed49bf4349b9fde65eacee16103e4fe13c416b1fcdd56668278a2c629b"
+    },
+    {
+      "file": "pc1280-6-unknown.png",
+      "sha256": "f932eb73a3e55d5e3333256801e711c4977d6141246df743a44c8f516b93f575"
+    },
+    {
+      "file": "pc1280-7-stored-readonly.png",
+      "sha256": "2ab422727ee5b7ffa5e6215a3dd161d032e6ac867d7e69ee195cb894950070aa"
+    },
+    {
+      "file": "pc1440-1-hold.png",
+      "sha256": "15e232b1891f2681316a27043c69c2e6a7c8bddb33679d178077012608ebf7be"
+    },
+    {
+      "file": "pc1440-2-read-failure.png",
+      "sha256": "41c2c11d43e94d51f654caf47a57feae29e07cc73cede8bc9c01039597aa505f"
+    },
+    {
+      "file": "pc1440-3-prepare.png",
+      "sha256": "16d472b0d4763258e9b67e2f0f9ef1bc6d94d5ce9bb8357c7a7b65b54b3793a5"
+    },
+    {
+      "file": "pc1440-4-ready-fixture.png",
+      "sha256": "f46a106cd21b478ab61cc901fff6f5c9d76d336bfe18438a32d13e36f8417713"
+    },
+    {
+      "file": "pc1440-5-pending.png",
+      "sha256": "db08dc6b87c3aa4af84e870d914052e17e3a710dcf073d8cf2123b96bc9900b0"
+    },
+    {
+      "file": "pc1440-6-unknown.png",
+      "sha256": "2e0110adc52a20ea77aaa8d7a143491489125d9f7e381bfe29ce4a5d2f6cf96d"
+    },
+    {
+      "file": "pc1440-7-stored-readonly.png",
+      "sha256": "0aec7ecc0067560dc587a61fc3a6d884595370f9433badb2951010547f43ef31"
+    }
+  ]
+}
