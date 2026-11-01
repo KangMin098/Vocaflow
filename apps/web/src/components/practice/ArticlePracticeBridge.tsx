@@ -1,5 +1,5 @@
 // apps/web/src/components/practice/ArticlePracticeBridge.tsx
-// R0 — 읽은 같은 기사의 중심 의미 안내 연습을 기존 DcpPlayer 로 그린다(/practice/article/[articleId]).
+// R0 — 읽은 같은 기사의 발췌문 안내 연습을 기존 DcpPlayer 로 그린다(/practice/article/[articleId]).
 // 채점은 서버 제출(submitArticlePractice → submit_article_practice)로만, 복귀는 그 본인 글로.
 // DcpPlayer 의 기존 prop 만 쓴다 — grade·doneCopy·backHref·nextChoice(완료 뒤 「다른 글 살펴보기」, opt-in).
 //
@@ -83,7 +83,7 @@ export function makeArticleGrade(context: ArticlePracticeContext, guard: Pick<St
 export function articlePracticeDoneCopy({ total, correct }: { total: number; correct: number }) {
   return {
     title: `${total}문제 중 ${correct}문제를 맞혔어요`,
-    body: '읽은 글의 발췌문으로 중심 의미를 고르는 안내 연습이었어요. 글로 돌아가 근거를 다시 확인할 수 있어요.',
+    body: '읽은 글의 발췌문으로 선택지를 고르는 안내 연습이었어요. 글로 돌아가 근거를 다시 확인할 수 있어요.',
   }
 }
 
