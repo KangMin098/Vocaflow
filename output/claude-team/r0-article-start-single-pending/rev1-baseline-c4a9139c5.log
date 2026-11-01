@@ -1,0 +1,118 @@
+The CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.
+◇ injected env (0) from ..\..\.env.local // tip: ◈ encrypted .env [www.dotenvx.com]
+◇ injected env (0) from .env.local // tip: ◈ secrets for agents [www.dotenvx.com]
+
+ RUN  v1.6.1 D:/workspace/vocaflow-u03/apps/web
+
+ ❯ src/components/library/browse/__tests__/article-start-single-pending.test.tsx  (24 tests | 8 failed) 13930ms
+   ❯ src/components/library/browse/__tests__/article-start-single-pending.test.tsx > ArticleCard normal — 학습 시작은 진행 중 한 번 > Root 반례 1 — 핸들러 A 를 붙잡고 B 를 그려 효과까지 비운 뒤 A 를 부르면 action 0
+     → expected { calls: [ 'A' ], pushes: [], …(1) } to deeply equal { calls: [], pushes: [], native: [] }
+   ❯ src/components/library/browse/__tests__/article-start-single-pending.test.tsx > ArticleCard normal — 학습 시작은 진행 중 한 번 > Root 반례 2 — 쉬는 중 언마운트 뒤 붙잡힌 핸들러를 부르면 action 0
+     → expected { calls: [ 'A' ], pushes: [], …(1) } to deeply equal { calls: [], pushes: [], native: [] }
+   ❯ src/components/library/browse/__tests__/article-start-single-pending.test.tsx > ArticleCard normal — 학습 시작은 진행 중 한 번 > Root 반례 3 — A 진행 중 B 의 첫 화면은 진행 표시를 물려받지 않는다
+     → expected 'true' to be null
+   ❯ src/components/library/browse/__tests__/article-start-single-pending.test.tsx > ArticleCard normal — 학습 시작은 진행 중 한 번 > Root 반례 4 — A→B→A: 가장 오래된 A 핸들러 · 응답은 새 A 에서 시작 · 이동 · 잠금 해제 0
+     → expected [ 'A', 'A' ] to deeply equal [ 'A' ]
+   ❯ src/components/library/browse/__tests__/article-start-single-pending.test.tsx > ArticleCard featured — 학습 시작은 진행 중 한 번 > Root 반례 1 — 핸들러 A 를 붙잡고 B 를 그려 효과까지 비운 뒤 A 를 부르면 action 0
+     → expected { calls: [ 'A' ], pushes: [], …(1) } to deeply equal { calls: [], pushes: [], native: [] }
+   ❯ src/components/library/browse/__tests__/article-start-single-pending.test.tsx > ArticleCard featured — 학습 시작은 진행 중 한 번 > Root 반례 2 — 쉬는 중 언마운트 뒤 붙잡힌 핸들러를 부르면 action 0
+     → expected { calls: [ 'A' ], pushes: [], …(1) } to deeply equal { calls: [], pushes: [], native: [] }
+   ❯ src/components/library/browse/__tests__/article-start-single-pending.test.tsx > ArticleCard featured — 학습 시작은 진행 중 한 번 > Root 반례 3 — A 진행 중 B 의 첫 화면은 진행 표시를 물려받지 않는다
+     → expected 'true' to be null
+   ❯ src/components/library/browse/__tests__/article-start-single-pending.test.tsx > ArticleCard featured — 학습 시작은 진행 중 한 번 > Root 반례 4 — A→B→A: 가장 오래된 A 핸들러 · 응답은 새 A 에서 시작 · 이동 · 잠금 해제 0
+     → expected [ 'A', 'A' ] to deeply equal [ 'A' ]
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 8 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/components/library/browse/__tests__/article-start-single-pending.test.tsx > ArticleCard normal — 학습 시작은 진행 중 한 번 > Root 반례 1 — 핸들러 A 를 붙잡고 B 를 그려 효과까지 비운 뒤 A 를 부르면 action 0
+ FAIL  src/components/library/browse/__tests__/article-start-single-pending.test.tsx > ArticleCard featured — 학습 시작은 진행 중 한 번 > Root 반례 1 — 핸들러 A 를 붙잡고 B 를 그려 효과까지 비운 뒤 A 를 부르면 action 0
+AssertionError: expected { calls: [ 'A' ], pushes: [], …(1) } to deeply equal { calls: [], pushes: [], native: [] }
+
+- Expected
++ Received
+
+  Object {
+-   "calls": Array [],
++   "calls": Array [
++     "A",
++   ],
+    "native": Array [],
+    "pushes": Array [],
+  }
+
+ ❯ src/components/library/browse/__tests__/article-start-single-pending.test.tsx:220:30
+    218|       await page.evaluate(() => (window as unknown as { __callKept: ()…
+    219|       await tick()
+    220|       expect(await counts()).toEqual({ calls: [], pushes: [], native: …
+       |                              ^
+    221|     })
+    222| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/8]⎯
+
+ FAIL  src/components/library/browse/__tests__/article-start-single-pending.test.tsx > ArticleCard normal — 학습 시작은 진행 중 한 번 > Root 반례 2 — 쉬는 중 언마운트 뒤 붙잡힌 핸들러를 부르면 action 0
+ FAIL  src/components/library/browse/__tests__/article-start-single-pending.test.tsx > ArticleCard featured — 학습 시작은 진행 중 한 번 > Root 반례 2 — 쉬는 중 언마운트 뒤 붙잡힌 핸들러를 부르면 action 0
+AssertionError: expected { calls: [ 'A' ], pushes: [], …(1) } to deeply equal { calls: [], pushes: [], native: [] }
+
+- Expected
++ Received
+
+  Object {
+-   "calls": Array [],
++   "calls": Array [
++     "A",
++   ],
+    "native": Array [],
+    "pushes": Array [],
+  }
+
+ ❯ src/components/library/browse/__tests__/article-start-single-pending.test.tsx:229:30
+    227|       await page.evaluate(() => (window as unknown as { __callKept: ()…
+    228|       await tick()
+    229|       expect(await counts()).toEqual({ calls: [], pushes: [], native: …
+       |                              ^
+    230|     })
+    231| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/8]⎯
+
+ FAIL  src/components/library/browse/__tests__/article-start-single-pending.test.tsx > ArticleCard normal — 학습 시작은 진행 중 한 번 > Root 반례 3 — A 진행 중 B 의 첫 화면은 진행 표시를 물려받지 않는다
+ FAIL  src/components/library/browse/__tests__/article-start-single-pending.test.tsx > ArticleCard featured — 학습 시작은 진행 중 한 번 > Root 반례 3 — A 진행 중 B 의 첫 화면은 진행 표시를 물려받지 않는다
+AssertionError: expected 'true' to be null
+ ❯ src/components/library/browse/__tests__/article-start-single-pending.test.tsx:241:21
+    239|         return document.querySelector('article > a')!.getAttribute('ar…
+    240|       }, featured)
+    241|       expect(first).toBeNull()
+       |                     ^
+    242|     })
+    243| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/8]⎯
+
+ FAIL  src/components/library/browse/__tests__/article-start-single-pending.test.tsx > ArticleCard normal — 학습 시작은 진행 중 한 번 > Root 반례 4 — A→B→A: 가장 오래된 A 핸들러 · 응답은 새 A 에서 시작 · 이동 · 잠금 해제 0
+ FAIL  src/components/library/browse/__tests__/article-start-single-pending.test.tsx > ArticleCard featured — 학습 시작은 진행 중 한 번 > Root 반례 4 — A→B→A: 가장 오래된 A 핸들러 · 응답은 새 A 에서 시작 · 이동 · 잠금 해제 0
+AssertionError: expected [ 'A', 'A' ] to deeply equal [ 'A' ]
+
+- Expected
++ Received
+
+  Array [
+    "A",
++   "A",
+  ]
+
+ ❯ src/components/library/browse/__tests__/article-start-single-pending.test.tsx:255:38
+    253|       await page.evaluate(() => (window as unknown as { __callKept: ()…
+    254|       await tick()
+    255|       expect((await counts()).calls).toEqual(['A'])
+       |                                      ^
+    256|       await link().focus()
+    257|       await page.keyboard.press('Enter') // 새 A
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/8]⎯
+
+ Test Files  1 failed (1)
+      Tests  8 failed | 16 passed (24)
+   Start at  16:42:48
+   Duration  20.95s (transform 505ms, setup 0ms, collect 1.81s, tests 13.93s, environment 0ms, prepare 1.25s)
+

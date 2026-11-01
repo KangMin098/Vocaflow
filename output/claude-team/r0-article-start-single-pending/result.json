@@ -1,0 +1,158 @@
+{
+  "ok": true,
+  "external": 0,
+  "res": [
+    {
+      "url": "http://127.0.0.1:4329/",
+      "featured": false,
+      "width": 1280,
+      "focus": {
+        "tag": "A",
+        "href": "/library/scripts/A",
+        "outline": "solid 3px rgb(26, 23, 20)",
+        "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+        "w": 512,
+        "h": 187
+      },
+      "focusVisible": true,
+      "cardSize": [
+        512,
+        187
+      ],
+      "originalLink44": true,
+      "pending": {
+        "calls": 1,
+        "pushes": 0,
+        "native": 0,
+        "ariaDisabled": "true",
+        "focusedStill": true
+      },
+      "settled": {
+        "calls": 1,
+        "pushes": [
+          "/text/T1?mode=read"
+        ],
+        "ariaDisabled": null
+      },
+      "overflow": false,
+      "screenshots": [
+        "normal-1280-focus.png",
+        "normal-1280-pending.png"
+      ]
+    },
+    {
+      "url": "http://127.0.0.1:4329/",
+      "featured": false,
+      "width": 1440,
+      "focus": {
+        "tag": "A",
+        "href": "/library/scripts/A",
+        "outline": "solid 3px rgb(26, 23, 20)",
+        "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+        "w": 512,
+        "h": 187
+      },
+      "focusVisible": true,
+      "cardSize": [
+        512,
+        187
+      ],
+      "originalLink44": true,
+      "pending": {
+        "calls": 1,
+        "pushes": 0,
+        "native": 0,
+        "ariaDisabled": "true",
+        "focusedStill": true
+      },
+      "settled": {
+        "calls": 1,
+        "pushes": [
+          "/text/T1?mode=read"
+        ],
+        "ariaDisabled": null
+      },
+      "overflow": false,
+      "screenshots": [
+        "normal-1440-focus.png",
+        "normal-1440-pending.png"
+      ]
+    },
+    {
+      "url": "http://127.0.0.1:4329/",
+      "featured": true,
+      "width": 1280,
+      "focus": {
+        "tag": "A",
+        "href": "/library/scripts/A",
+        "outline": "solid 3px rgb(26, 23, 20)",
+        "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+        "w": 512,
+        "h": 349.25
+      },
+      "focusVisible": true,
+      "cardSize": [
+        512,
+        349.25
+      ],
+      "originalLink44": true,
+      "pending": {
+        "calls": 1,
+        "pushes": 0,
+        "native": 0,
+        "ariaDisabled": "true",
+        "focusedStill": true
+      },
+      "settled": {
+        "calls": 1,
+        "pushes": [
+          "/text/T1?mode=read"
+        ],
+        "ariaDisabled": null
+      },
+      "overflow": false,
+      "screenshots": [
+        "featured-1280-focus.png",
+        "featured-1280-pending.png"
+      ]
+    },
+    {
+      "url": "http://127.0.0.1:4329/",
+      "featured": true,
+      "width": 1440,
+      "focus": {
+        "tag": "A",
+        "href": "/library/scripts/A",
+        "outline": "solid 3px rgb(26, 23, 20)",
+        "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+        "w": 512,
+        "h": 349.25
+      },
+      "focusVisible": true,
+      "cardSize": [
+        512,
+        349.25
+      ],
+      "originalLink44": true,
+      "pending": {
+        "calls": 1,
+        "pushes": 0,
+        "native": 0,
+        "ariaDisabled": "true",
+        "focusedStill": true
+      },
+      "settled": {
+        "calls": 1,
+        "pushes": [
+          "/text/T1?mode=read"
+        ],
+        "ariaDisabled": null
+      },
+      "overflow": false,
+      "screenshots": [
+        "featured-1440-focus.png",
+        "featured-1440-pending.png"
+      ]
+    }
+  ]
+}

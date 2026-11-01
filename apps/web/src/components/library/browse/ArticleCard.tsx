@@ -21,7 +21,7 @@
 
 'use client'
 
-import { useEffect, useRef, useTransition } from 'react'
+import { useLayoutEffect, useMemo, useRef, useState, useTransition } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { ArrowRight, ClipboardCheck, Clock, ExternalLink, Loader2, Target, Volume2 } from 'lucide-react'
@@ -69,13 +69,20 @@ export function ArticleCard({
   prefetch?: boolean
 }) {
   const router = useRouter()
-  const [pending, startTransition] = useTransition()
-  const mounted = useRef(false)
-  const request = useRef(0)
-  useEffect(() => {
-    mounted.current = true
-    return () => { mounted.current = false; request.current += 1 }
-  }, [article.id])
+  const [, startTransition] = useTransition()
+  // 학습 시작 수명 — article.id 가 바뀔 때마다(A→B→A 포함) 새 객체. 같은 id 의 메타 재렌더는 같은 수명을 유지한다.
+  // 잠금(inflight)은 수명마다 따로라 늦게 끝난 옛 요청이 새 수명의 잠금을 풀 수 없다.
+  // startTransition 의 isPending 은 await 너머까지 유지되지 않으므로 표시는 「어느 수명이 진행 중인가」 state 로 든다.
+  const scope = useMemo(() => ({ id: article.id, alive: false, inflight: false }), [article.id])
+  const current = useRef(scope)
+  const [busyScope, setBusyScope] = useState<typeof scope | null>(null)
+  // 새 수명의 첫 화면부터 옛 수명의 진행 표시를 물려받지 않는다(수동 정리 전에도)
+  const busy = busyScope === scope
+  useLayoutEffect(() => {
+    scope.alive = true
+    current.current = scope
+    return () => { scope.alive = false }
+  }, [scope])
 
   const src = sourceMeta(article.source)
   const cefr = article.cefr_level
@@ -121,8 +128,12 @@ export function ArticleCard({
     // 새 탭·다운로드 등 브라우저 고유 동작은 가로채지 않는다.
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return
     e.preventDefault()
-    const attempt = ++request.current
-    startTransition(async () => {
+    // 이 핸들러의 수명이 지금 마운트된 현재 수명이 아니면(옛 글 · 언마운트 뒤 붙잡힌 핸들러) 시작하지 않는다.
+    // 진행 중이면 반복 클릭 · Enter(aria-disabled 의 pointer-events 로는 안 막힌다)를 버린다 — action 0 · 이동 0
+    if (!scope.alive || current.current !== scope || scope.inflight) return
+    scope.inflight = true
+    setBusyScope(scope)
+    void (async () => {
       let destination = href
       try {
         const res = await startArticleLearning(article.id)
@@ -130,9 +141,12 @@ export function ArticleCard({
       } catch {
         // The existing resolver can still show this public article after a start failure.
       }
-      if (!mounted.current || request.current !== attempt) return
-      router.push(destination)
-    })
+      if (!scope.alive || current.current !== scope) return
+      // 끝나면 이 수명만 다시 열어 둔다(카드가 남아 있으면 다음 명시적 클릭만 새 시작) — 자동 재시도는 하지 않는다
+      scope.inflight = false
+      setBusyScope((s) => (s === scope ? null : s))
+      startTransition(() => router.push(destination))
+    })()
   }
 
   const SourceBadge = (
@@ -202,7 +216,7 @@ export function ArticleCard({
           prefetch={prefetch}
           onClick={handleLearn}
           // `<a>` 에는 disabled 가 없다 — 진행 중임을 보조기술에 알리고 재클릭만 막는다.
-          aria-disabled={pending || undefined}
+          aria-disabled={busy || undefined}
           className="group flex w-full flex-col gap-3 rounded-[var(--r-lg)] border p-5 text-left shadow-[var(--sh-xs)] transition-all duration-[var(--dur-normal)] ease-[var(--ease)] hover:-translate-y-0.5 hover:shadow-[var(--sh-md)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--p)] focus-visible:ring-offset-2 aria-disabled:pointer-events-none aria-disabled:opacity-60"
           style={{ borderColor: `color-mix(in srgb, ${src.color} 28%, var(--bd))`, backgroundColor: `color-mix(in srgb, ${src.color} 4%, var(--bg))` }}
         >
@@ -229,7 +243,7 @@ export function ArticleCard({
           {Meta}
           {Tags}
           <span className="mt-1 inline-flex items-center gap-2 font-display text-[13px] font-[700] text-[var(--p)]">
-            {pending ? <Loader2 size={14} className="animate-spin" aria-hidden /> : null}
+            {busy ? <Loader2 size={14} className="animate-spin" aria-hidden /> : null}
             읽기 시작
             <ArrowRight size={14} aria-hidden className="transition-transform group-hover:translate-x-0.5" />
           </span>
@@ -246,7 +260,7 @@ export function ArticleCard({
         href={href}
         prefetch={prefetch}
         onClick={handleLearn}
-        aria-disabled={pending || undefined}
+        aria-disabled={busy || undefined}
         className="group flex h-full w-full flex-col gap-3 rounded-[var(--r-lg)] border border-[var(--bd)] bg-[var(--bg)] p-4 pr-9 text-left shadow-[var(--sh-xs)] transition-all duration-[var(--dur-normal)] ease-[var(--ease)] hover:-translate-y-0.5 hover:border-[color-mix(in_srgb,var(--p)_50%,var(--bd))] hover:shadow-[var(--sh-md)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--p)] focus-visible:ring-offset-2 aria-disabled:pointer-events-none aria-disabled:opacity-60"
       >
         <span className="flex items-center gap-2">
@@ -267,7 +281,7 @@ export function ArticleCard({
           {Meta}
           {Tags}
         </div>
-        {pending && (
+        {busy && (
           <span aria-hidden className="absolute inset-0 flex items-center justify-center rounded-[var(--r-lg)] bg-[color-mix(in_srgb,var(--bg)_60%,transparent)]">
             <Loader2 size={16} className="animate-spin text-[var(--p)]" />
           </span>
