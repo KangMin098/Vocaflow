@@ -433,7 +433,8 @@ const dirty = execFileSync('git', ['status', '--porcelain', '--', 'apps/web/src/
 fs.writeFileSync(path.join(here, 'measurements.json'), JSON.stringify({
   observed_at: new Date().toISOString(),
   head,
-  ui_sources_dirty: dirty ? dirty.split('\n') : [],
+  ui_sources_dirty: Boolean(dirty),
+  ui_sources_dirty_paths: dirty ? dirty.split('\n') : [],
   scope: 'isolated component harness; TrialLinkClient doubled; NOT real Auth/DB/route/usability',
   total: results.length,
   failed: failed.length,
