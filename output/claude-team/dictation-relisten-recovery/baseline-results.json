@@ -1,0 +1,174 @@
+{
+  "tag": "baseline",
+  "head": "ef7f79cecd85c2971567ae485a86f053f7372eeb",
+  "origin_host": "127.0.0.1",
+  "dist": "dist-base",
+  "bundle": {
+    "index.html": "5719ee35f4e61cbb1a106c39609f2a446d4a706892b9fdeab1d32a78fd29304a",
+    "app.js": "5317bbc28c5767def751bf6ee0a64821b49e8cf91d90711655e4f33b3b32a795",
+    "tw.css": "67b39268f80fc1268885b83b22d4b31e5f558796f11aaf7941854c06b3cf848d"
+  },
+  "external_blocked": [],
+  "checks": [
+    {
+      "vp": 1280,
+      "name": "tab-focus-row0-relisten-visible",
+      "pass": true,
+      "detail": {
+        "label": "1번 문장 다시 듣기",
+        "testid": "attempt-relisten",
+        "outline": "solid 2px rgba(0, 0, 0, 0)",
+        "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 2px, rgb(15, 37, 64) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+        "visible": true,
+        "w": 94.21875,
+        "h": 44
+      }
+    },
+    {
+      "vp": 1280,
+      "name": "baseline-silent: no status after native onerror",
+      "pass": true,
+      "detail": {
+        "status": [
+          [],
+          []
+        ],
+        "buttons": [
+          "다시 듣기",
+          "다시 듣기"
+        ],
+        "expected": [
+          "The cats sat down by the window.",
+          "She opened the second door slowly."
+        ],
+        "spoken": [
+          "The cats sat down by the window."
+        ],
+        "cancels": 2,
+        "writes": [],
+        "fetches": 0,
+        "overflow": 0
+      }
+    },
+    {
+      "vp": 1440,
+      "name": "tab-focus-row0-relisten-visible",
+      "pass": true,
+      "detail": {
+        "label": "1번 문장 다시 듣기",
+        "testid": "attempt-relisten",
+        "outline": "solid 2px rgba(0, 0, 0, 0)",
+        "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 2px, rgb(15, 37, 64) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+        "visible": true,
+        "w": 94.21875,
+        "h": 44
+      }
+    },
+    {
+      "vp": 1440,
+      "name": "baseline-silent: no status after native onerror",
+      "pass": true,
+      "detail": {
+        "status": [
+          [],
+          []
+        ],
+        "buttons": [
+          "다시 듣기",
+          "다시 듣기"
+        ],
+        "expected": [
+          "The cats sat down by the window.",
+          "She opened the second door slowly."
+        ],
+        "spoken": [
+          "The cats sat down by the window."
+        ],
+        "cancels": 2,
+        "writes": [],
+        "fetches": 0,
+        "overflow": 0
+      }
+    }
+  ],
+  "pass": 4,
+  "fail": 0,
+  "results": [
+    {
+      "vp": 1280,
+      "step": "native-onerror",
+      "state": {
+        "status": [
+          [],
+          []
+        ],
+        "buttons": [
+          "다시 듣기",
+          "다시 듣기"
+        ],
+        "expected": [
+          "The cats sat down by the window.",
+          "She opened the second door slowly."
+        ],
+        "spoken": [
+          "The cats sat down by the window."
+        ],
+        "cancels": 2,
+        "writes": [],
+        "fetches": 0,
+        "overflow": 0
+      },
+      "focus": {
+        "label": "1번 문장 다시 듣기",
+        "testid": "attempt-relisten",
+        "outline": "solid 2px rgba(0, 0, 0, 0)",
+        "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 2px, rgb(15, 37, 64) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+        "visible": true,
+        "w": 94.21875,
+        "h": 44
+      }
+    },
+    {
+      "vp": 1280,
+      "errors": []
+    },
+    {
+      "vp": 1440,
+      "step": "native-onerror",
+      "state": {
+        "status": [
+          [],
+          []
+        ],
+        "buttons": [
+          "다시 듣기",
+          "다시 듣기"
+        ],
+        "expected": [
+          "The cats sat down by the window.",
+          "She opened the second door slowly."
+        ],
+        "spoken": [
+          "The cats sat down by the window."
+        ],
+        "cancels": 2,
+        "writes": [],
+        "fetches": 0,
+        "overflow": 0
+      },
+      "focus": {
+        "label": "1번 문장 다시 듣기",
+        "testid": "attempt-relisten",
+        "outline": "solid 2px rgba(0, 0, 0, 0)",
+        "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 2px, rgb(15, 37, 64) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+        "visible": true,
+        "w": 94.21875,
+        "h": 44
+      }
+    },
+    {
+      "vp": 1440,
+      "errors": []
+    }
+  ]
+}
