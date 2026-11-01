@@ -31,7 +31,7 @@ import { DcpChoiceItem, DcpInsertItem, DcpOrderItem, DcpUnderlineChoiceItem } fr
 import { MeaningEvidence, reviewedEvidenceQuotes } from './MeaningEvidence'
 import { BlankContextCompare } from './BlankContextCompare'
 import { insertSeamCandidates } from '@vocaflow/library-pipeline/insert-coordinates'
-import { meaningEvidenceSentences, isMeaningEvidenceType, preEvidenceSentences } from '@/lib/learner/meaning-evidence'
+import { meaningEvidenceSentences, isMeaningEvidenceType, preEvidenceSentences, reviewedChoiceEvidenceSentences } from '@/lib/learner/meaning-evidence'
 import { PreEvidenceNote, preEvidenceFor, type PreEvidenceSnapshot } from './PreEvidence'
 
 type Phase = 'answering' | 'grading' | 'graded' | 'done'
@@ -670,7 +670,9 @@ function Feedback({
       {/* 중심 의미 유형 — 채점 뒤 본문 근거 짚기 → 해설과 나란히(판정 없음 · 건너뛰기 가능 · 문항마다 새로) */}
       {(() => {
         const choicePayload = item.payload as DcpChoicePayload | undefined
-        const sentences = meaningEvidenceSentences(item.type, choicePayload?.passage)
+        // 검토된 예시는 지금 문항 · 지금 지문 · 예시 두 곳이 모두 맞을 때만(영수증 검증). 빈칸 · 내용 일치는 이 검증이 있어야만 후보를 연다(T-0327)
+        const reviewedQuotes = reviewedEvidenceQuotes(item.id, choicePayload?.passage, result.reviewedEvidence)
+        const sentences = meaningEvidenceSentences(item.type, choicePayload?.passage) ?? reviewedChoiceEvidenceSentences(item.type, choicePayload?.passage, reviewedQuotes)
         return sentences ? (
           <MeaningEvidence
             key={JSON.stringify([item.id, result.attemptId, choicePayload?.passage ?? null])}
@@ -681,7 +683,7 @@ function Feedback({
             // 원래 발문 · 선택지 그대로(채점 전에도 보던 것) — 다른 선택지 하나와 견주기. 새 정답 · 조회 없음
             stem={choicePayload?.stemKo ?? null}
             choices={choicePayload?.choices ?? null}
-            reviewedQuotes={reviewedEvidenceQuotes(item.id, choicePayload?.passage, result.reviewedEvidence)}
+            reviewedQuotes={reviewedQuotes}
           />
         ) : null
       })()}
