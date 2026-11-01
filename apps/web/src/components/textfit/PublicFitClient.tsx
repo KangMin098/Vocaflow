@@ -60,6 +60,42 @@ const PRIMARY_BUTTON =
 
 // 예시 지문은 `lib/textfit/sample.ts` 가 정본이다 — 서버가 미리 분석한 문장과 같아야 한다.
 
+/**
+ * 지문 판면을 인쇄에 **실을 수 있는가** — 지금 보이는 결과가 지금 입력칸의 그 원문을 분석한 것일 때만.
+ *
+ * 기본 인쇄는 낱말 장뿐이다(조작면이 「지문은 인쇄되지 않아요」 라고 말한다). 원문을 함께 내보내는 것은
+ * 교사가 고르는 일이고, 그 선택은 **그 결과·그 원문**에만 유효하다 — 분석 중 · 오류 · 새 입력의 첫 화면 ·
+ * 공유 결과(원문이 없다)에서는 고를 수 없다.
+ */
+export function canPrintPassage({
+  profile,
+  profileSource,
+  analysed,
+  loading,
+  error,
+  viewingShared,
+  hasTokens,
+}: {
+  profile: LevelProfile | null
+  /** 이 결과를 낸 원문(정확한 분석 입력). 공유 결과는 `null`. */
+  profileSource: string | null
+  analysed: string
+  loading: boolean
+  error: string | null
+  viewingShared: boolean
+  hasTokens: boolean
+}): boolean {
+  return (
+    profile !== null &&
+    profileSource !== null &&
+    profileSource === analysed &&
+    !loading &&
+    error === null &&
+    !viewingShared &&
+    hasTokens
+  )
+}
+
 interface Props {
   /**
    * 공유 링크(`?r=`)로 들어왔을 때 서버가 미리 해독해 넘긴 결과.
@@ -105,6 +141,18 @@ export function PublicFitClient({
     startsWithSample ? initialSampleSurfaces : null,
   )
   const [level, setLevel] = useState<ProfileLevel>(DEFAULT_LEVEL)
+  /** 지금 결과를 낸 원문 — 예시는 FIT_SAMPLE, 분석은 그때의 입력, 공유는 없음(`null`). */
+  const [profileSource, setProfileSource] = useState<string | null>(startsWithSample ? FIT_SAMPLE : null)
+  /**
+   * 자료 세대 — 입력을 바꾸거나 예시를 다시 부르거나 새 결과가 올 때마다 하나 오른다.
+   * 「지문도 인쇄」 선택은 고른 세대에만 묶인다 — A→B→A 로 돌아와도 예전 선택이 살아나지 않는다.
+   */
+  const [sourceGen, setSourceGen] = useState(0)
+  const [passageChoice, setPassageChoice] = useState<{
+    gen: number
+    profile: LevelProfile
+    source: string
+  } | null>(null)
   /** 입력칸을 보고 있는가 — 칠해진 지문이 없거나, 「지문 바꾸기」 를 눌렀을 때. */
   const [editing, setEditing] = useState(!(startsWithSample && initialSampleSurfaces))
   const [sheetOpen, setSheetOpen] = useState(false)
@@ -156,6 +204,9 @@ export function PublicFitClient({
         .then((p) => {
           if (!alive) return
           setProfile(p)
+          setProfileSource(analysed)
+          setSourceGen((g) => g + 1)
+          setPassageChoice(null)
           setSurfaces(p.surfaces ?? {})
           setError(null)
           // 붙여 넣은 지문이면 곧바로 칠해진 모습으로 — 입력칸이 곧 결과다.
@@ -208,6 +259,9 @@ export function PublicFitClient({
   /** 입력칸을 바꾸는 모든 경로 — 예시 결과에서 벗어난다(빈 문자열이면 결과도 비워진다). */
   function replaceText(next: string) {
     setText(next)
+    // 자료가 바뀌면 지문 인쇄 선택은 그 자리에서 풀린다 — 새 자료는 새로 골라야 한다.
+    setSourceGen((g) => g + 1)
+    setPassageChoice(null)
     setViewingSample(false)
     if (next.trim().length === 0) {
       setEditing(true)
@@ -221,10 +275,16 @@ export function PublicFitClient({
     if (initialSample && initialSampleSurfaces) {
       setText(FIT_SAMPLE)
       setProfile(initialSample)
+      setProfileSource(FIT_SAMPLE)
+      setSourceGen((g) => g + 1)
+      setPassageChoice(null)
       setSurfaces(initialSampleSurfaces)
       setViewingSample(true)
       setViewingShared(false)
       setError(null)
+      // 분석 중에 예시로 돌아오면 그 요청은 정리(abort)되며 `finally` 가 로딩을 끄지 않는다 —
+      // 예시 결과는 이미 확정된 것이므로 여기서 끈다(안 끄면 지문 선택이 영영 막힌다).
+      setLoading(false)
       setEditing(false)
       return
     }
@@ -313,6 +373,30 @@ export function PublicFitClient({
 
   const showPainted = !editing && tokens !== null
   const empty = text.trim().length === 0 && !viewingShared
+  const passageAvailable = canPrintPassage({
+    profile,
+    profileSource,
+    analysed,
+    loading,
+    error,
+    viewingShared,
+    hasTokens: tokens !== null,
+  })
+  const includePassage =
+    passageAvailable &&
+    passageChoice !== null &&
+    passageChoice.gen === sourceGen &&
+    passageChoice.profile === profile &&
+    passageChoice.source === analysed
+
+  function choosePassage(on: boolean) {
+    if (!on || !passageAvailable || !profile) {
+      setPassageChoice(null)
+      return
+    }
+    setPassageChoice({ gen: sourceGen, profile, source: analysed })
+  }
+
   const glossCount = profile && profile.uniqueContentWords > 0 ? buildGloss(profile, tokens, level).length : 0
 
   return (
@@ -466,15 +550,28 @@ export function PublicFitClient({
                 mode={worksheetMode}
                 onModeChange={setWorksheetMode}
                 wordCount={profile.hardestWords.length}
+                passage={{
+                  available: passageAvailable,
+                  checked: includePassage,
+                  onChange: choosePassage,
+                  unavailable: profileSource === null || viewingShared ? 'no-source' : 'not-ready',
+                }}
               />
             </div>
           )}
 
-          {/* 화면에 안 보인다 — 인쇄에서만 켜진다(globals.css 의 .vf-sheet). 첫 장이 위 판면이다. */}
+          {/*
+            화면에 안 보인다 — 인쇄에서만 켜진다(globals.css 의 .vf-sheet).
+            지문 판면은 교사가 「지문도 함께 인쇄」 를 고른 그 자료일 때만 첫 장이 된다. 기본은 낱말 장뿐.
+          */}
           <Worksheet
             profile={profile}
             mode={worksheetMode}
-            prelude={<ClassSheet profile={profile} tokens={tokens} level={level} variant="print" />}
+            prelude={
+              includePassage ? (
+                <ClassSheet profile={profile} tokens={tokens} level={level} variant="print" />
+              ) : undefined
+            }
           />
           <span className="sr-only" aria-live="polite">
             {sheetOpen ? `한 장이 펼쳐졌어요 — 난외 풀이 ${glossCount}개` : ''}

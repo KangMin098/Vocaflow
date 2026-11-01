@@ -27,12 +27,25 @@ const SPREAD_THIN: ReviewedDescriptor = {
   passageSha256: 'e24ba5a765e25ff6b8ce8dfa727de80be185b22a10364511080c526fe975a2a7',
   spans: [[423, 568], [712, 846]],
 }
+// DishUp shares one article, but its two items carry different passages, so each passage keeps its own descriptor.
+const DISHUP_BLANK: ReviewedDescriptor = {
+  articleId: '62fd54db-ce5d-479a-b897-f0732c0da664',
+  passageSha256: '99e4ccc6a796aff23b3f43612ff23e8874fa3a695d2b2df2ee5f1bdea1ace03a',
+  spans: [[395, 434], [557, 619]],
+}
+const DISHUP_CONTENT_MATCH: ReviewedDescriptor = {
+  articleId: '62fd54db-ce5d-479a-b897-f0732c0da664',
+  passageSha256: '559abaea8877e4358ef8d461caadf809d60b472c52ad3e2c08c80c3e3a8388eb',
+  spans: [[435, 495], [524, 580]],
+}
 const DESCRIPTORS = new Map<string, ReviewedDescriptor>([
   ['ee5a3e66-ee79-489f-b639-5a74c9b97a71', GRASS],
   ['417b9e52-a732-40ab-ab07-973c14455533', GRASS],
   ['b69f287f-7d20-4770-8b88-8dfe0050ad0f', LINCOLN],
   ['b72011b0-91e1-46bc-bf35-d2ef20f1aaea', LINCOLN],
   ['f236272e-e139-4a08-af64-dad4e59b76f5', SPREAD_THIN],
+  ['6c9cc335-bbdc-4bd4-b1d4-465ce41ae6b7', DISHUP_BLANK],
+  ['f48c06f0-fa00-4a1c-bd95-256836c0f2d7', DISHUP_CONTENT_MATCH],
 ])
 
 /** Exact UTF16/end-exclusive slices must be bounded, distinct, nonblank and unique at the declared positions. */

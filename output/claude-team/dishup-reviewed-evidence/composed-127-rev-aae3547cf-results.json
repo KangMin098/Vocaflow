@@ -1,0 +1,335 @@
+{
+  "observed_at": "2026-11-01T07:57:39.642Z",
+  "origin": "http://127.0.0.1:50173",
+  "failures": 0,
+  "results": [
+    {
+      "width": 1280,
+      "type": "blank",
+      "item": "6c9cc335-bbdc-4bd4-b1d4-465ce41ae6b7",
+      "checks": [
+        {
+          "name": "evidence candidates after grade",
+          "ok": true,
+          "detail": {
+            "list": 13
+          }
+        },
+        {
+          "name": "no comparison before pick",
+          "ok": true,
+          "detail": {
+            "before": 0
+          }
+        },
+        {
+          "name": "comparison section rendered",
+          "ok": true,
+          "detail": {
+            "sections": 1
+          }
+        },
+        {
+          "name": "toggle present after pick",
+          "ok": true,
+          "detail": null
+        },
+        {
+          "name": "collapsed by default",
+          "ok": true,
+          "detail": null
+        },
+        {
+          "name": "support 1 exact",
+          "ok": true,
+          "detail": "Our signature is how we sign our names."
+        },
+        {
+          "name": "support 2 exact",
+          "ok": true,
+          "detail": "I am often asked to make them, especially for holiday parties."
+        },
+        {
+          "name": "focus >=44",
+          "ok": true,
+          "detail": {
+            "h": 44
+          }
+        },
+        {
+          "name": "buttons >=44",
+          "ok": true,
+          "detail": {
+            "small": 0
+          }
+        },
+        {
+          "name": "no overflow",
+          "ok": true,
+          "detail": null
+        },
+        {
+          "name": "grade once, extra calls 0",
+          "ok": true,
+          "detail": {
+            "fetch": 0,
+            "xhr": 0,
+            "beacon": 0,
+            "storage": 0,
+            "grade": 1,
+            "cause": 0,
+            "foreign": []
+          }
+        }
+      ],
+      "candidates": 13,
+      "sections": 1
+    },
+    {
+      "width": 1280,
+      "type": "content_match",
+      "item": "f48c06f0-fa00-4a1c-bd95-256836c0f2d7",
+      "checks": [
+        {
+          "name": "evidence candidates after grade",
+          "ok": true,
+          "detail": {
+            "list": 12
+          }
+        },
+        {
+          "name": "no comparison before pick",
+          "ok": true,
+          "detail": {
+            "before": 0
+          }
+        },
+        {
+          "name": "comparison section rendered",
+          "ok": true,
+          "detail": {
+            "sections": 1
+          }
+        },
+        {
+          "name": "toggle present after pick",
+          "ok": true,
+          "detail": null
+        },
+        {
+          "name": "collapsed by default",
+          "ok": true,
+          "detail": null
+        },
+        {
+          "name": "support 1 exact",
+          "ok": true,
+          "detail": "So, a signature dish is a dish we are known for making well."
+        },
+        {
+          "name": "support 2 exact",
+          "ok": true,
+          "detail": "My signature dish is sweet potato rosemary dinner rolls."
+        },
+        {
+          "name": "focus >=44",
+          "ok": true,
+          "detail": {
+            "h": 44
+          }
+        },
+        {
+          "name": "buttons >=44",
+          "ok": true,
+          "detail": {
+            "small": 0
+          }
+        },
+        {
+          "name": "no overflow",
+          "ok": true,
+          "detail": null
+        },
+        {
+          "name": "grade once, extra calls 0",
+          "ok": true,
+          "detail": {
+            "fetch": 0,
+            "xhr": 0,
+            "beacon": 0,
+            "storage": 0,
+            "grade": 1,
+            "cause": 0,
+            "foreign": []
+          }
+        }
+      ],
+      "candidates": 12,
+      "sections": 1
+    },
+    {
+      "width": 1440,
+      "type": "blank",
+      "item": "6c9cc335-bbdc-4bd4-b1d4-465ce41ae6b7",
+      "checks": [
+        {
+          "name": "evidence candidates after grade",
+          "ok": true,
+          "detail": {
+            "list": 13
+          }
+        },
+        {
+          "name": "no comparison before pick",
+          "ok": true,
+          "detail": {
+            "before": 0
+          }
+        },
+        {
+          "name": "comparison section rendered",
+          "ok": true,
+          "detail": {
+            "sections": 1
+          }
+        },
+        {
+          "name": "toggle present after pick",
+          "ok": true,
+          "detail": null
+        },
+        {
+          "name": "collapsed by default",
+          "ok": true,
+          "detail": null
+        },
+        {
+          "name": "support 1 exact",
+          "ok": true,
+          "detail": "Our signature is how we sign our names."
+        },
+        {
+          "name": "support 2 exact",
+          "ok": true,
+          "detail": "I am often asked to make them, especially for holiday parties."
+        },
+        {
+          "name": "focus >=44",
+          "ok": true,
+          "detail": {
+            "h": 44
+          }
+        },
+        {
+          "name": "buttons >=44",
+          "ok": true,
+          "detail": {
+            "small": 0
+          }
+        },
+        {
+          "name": "no overflow",
+          "ok": true,
+          "detail": null
+        },
+        {
+          "name": "grade once, extra calls 0",
+          "ok": true,
+          "detail": {
+            "fetch": 0,
+            "xhr": 0,
+            "beacon": 0,
+            "storage": 0,
+            "grade": 1,
+            "cause": 0,
+            "foreign": []
+          }
+        }
+      ],
+      "candidates": 13,
+      "sections": 1
+    },
+    {
+      "width": 1440,
+      "type": "content_match",
+      "item": "f48c06f0-fa00-4a1c-bd95-256836c0f2d7",
+      "checks": [
+        {
+          "name": "evidence candidates after grade",
+          "ok": true,
+          "detail": {
+            "list": 12
+          }
+        },
+        {
+          "name": "no comparison before pick",
+          "ok": true,
+          "detail": {
+            "before": 0
+          }
+        },
+        {
+          "name": "comparison section rendered",
+          "ok": true,
+          "detail": {
+            "sections": 1
+          }
+        },
+        {
+          "name": "toggle present after pick",
+          "ok": true,
+          "detail": null
+        },
+        {
+          "name": "collapsed by default",
+          "ok": true,
+          "detail": null
+        },
+        {
+          "name": "support 1 exact",
+          "ok": true,
+          "detail": "So, a signature dish is a dish we are known for making well."
+        },
+        {
+          "name": "support 2 exact",
+          "ok": true,
+          "detail": "My signature dish is sweet potato rosemary dinner rolls."
+        },
+        {
+          "name": "focus >=44",
+          "ok": true,
+          "detail": {
+            "h": 44
+          }
+        },
+        {
+          "name": "buttons >=44",
+          "ok": true,
+          "detail": {
+            "small": 0
+          }
+        },
+        {
+          "name": "no overflow",
+          "ok": true,
+          "detail": null
+        },
+        {
+          "name": "grade once, extra calls 0",
+          "ok": true,
+          "detail": {
+            "fetch": 0,
+            "xhr": 0,
+            "beacon": 0,
+            "storage": 0,
+            "grade": 1,
+            "cause": 0,
+            "foreign": []
+          }
+        }
+      ],
+      "candidates": 12,
+      "sections": 1
+    }
+  ]
+}

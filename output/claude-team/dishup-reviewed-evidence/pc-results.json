@@ -1,0 +1,478 @@
+{
+  "observed_at": "2026-11-01T06:56:47.557Z",
+  "failures": 0,
+  "results": [
+    {
+      "width": 1280,
+      "item": "6c9cc335-bbdc-4bd4-b1d4-465ce41ae6b7",
+      "type": "blank",
+      "mode": "direct",
+      "checks": [
+        {
+          "name": "learner sentence pressed by keyboard",
+          "ok": true,
+          "detail": "And now, Words and Their Stories, from VOA Learning English."
+        },
+        {
+          "name": "comparison collapsed by default",
+          "ok": true,
+          "detail": null
+        },
+        {
+          "name": "toggle expands via keyboard",
+          "ok": true,
+          "detail": null
+        },
+        {
+          "name": "learner sentence shown",
+          "ok": true,
+          "detail": "And now, Words and Their Stories, from VOA Learning English."
+        },
+        {
+          "name": "support 1 exact quote",
+          "ok": true,
+          "detail": "Our signature is how we sign our names."
+        },
+        {
+          "name": "support 2 exact quote via Space",
+          "ok": true,
+          "detail": "I am often asked to make them, especially for holiday parties."
+        },
+        {
+          "name": "focused control >=44px with visible ring",
+          "ok": true,
+          "detail": {
+            "h": 44,
+            "shadow": "rgb(255, 255, 255) 0px 0px 0px 0px, rgb(15, 37, 64) 0px 0px 0px 2px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+          }
+        },
+        {
+          "name": "all buttons >=44px",
+          "ok": true,
+          "detail": {
+            "small": 0
+          }
+        },
+        {
+          "name": "no horizontal overflow",
+          "ok": true,
+          "detail": {
+            "overflow": 0
+          }
+        },
+        {
+          "name": "comparison-caused extra calls 0",
+          "ok": true,
+          "detail": {
+            "fetch": 0,
+            "xhr": 0,
+            "beacon": 0,
+            "storage": 0,
+            "grade": 0,
+            "cause": 0,
+            "foreign": []
+          }
+        }
+      ]
+    },
+    {
+      "width": 1280,
+      "item": "6c9cc335-bbdc-4bd4-b1d4-465ce41ae6b7",
+      "type": "blank",
+      "mode": "composed",
+      "checks": [
+        {
+          "name": "grade double called once",
+          "ok": true,
+          "detail": {
+            "grade": 1,
+            "cause": 0
+          }
+        },
+        {
+          "name": "composed comparison rendered (observation)",
+          "ok": false,
+          "detail": {
+            "shown": 0
+          },
+          "observation": true
+        },
+        {
+          "name": "no horizontal overflow",
+          "ok": true,
+          "detail": {
+            "overflow": 0
+          }
+        },
+        {
+          "name": "comparison-caused extra calls 0",
+          "ok": true,
+          "detail": {
+            "fetch": 0,
+            "xhr": 0,
+            "beacon": 0,
+            "storage": 0,
+            "grade": 1,
+            "cause": 0,
+            "foreign": []
+          }
+        }
+      ],
+      "composedReviewedEvidenceSections": 0
+    },
+    {
+      "width": 1280,
+      "item": "f48c06f0-fa00-4a1c-bd95-256836c0f2d7",
+      "type": "content_match",
+      "mode": "direct",
+      "checks": [
+        {
+          "name": "learner sentence pressed by keyboard",
+          "ok": true,
+          "detail": "And now, Words and Their Stories, from VOA Learning English."
+        },
+        {
+          "name": "comparison collapsed by default",
+          "ok": true,
+          "detail": null
+        },
+        {
+          "name": "toggle expands via keyboard",
+          "ok": true,
+          "detail": null
+        },
+        {
+          "name": "learner sentence shown",
+          "ok": true,
+          "detail": "And now, Words and Their Stories, from VOA Learning English."
+        },
+        {
+          "name": "support 1 exact quote",
+          "ok": true,
+          "detail": "So, a signature dish is a dish we are known for making well."
+        },
+        {
+          "name": "support 2 exact quote via Space",
+          "ok": true,
+          "detail": "My signature dish is sweet potato rosemary dinner rolls."
+        },
+        {
+          "name": "focused control >=44px with visible ring",
+          "ok": true,
+          "detail": {
+            "h": 44,
+            "shadow": "rgb(255, 255, 255) 0px 0px 0px 0px, rgb(15, 37, 64) 0px 0px 0px 2px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+          }
+        },
+        {
+          "name": "all buttons >=44px",
+          "ok": true,
+          "detail": {
+            "small": 0
+          }
+        },
+        {
+          "name": "no horizontal overflow",
+          "ok": true,
+          "detail": {
+            "overflow": 0
+          }
+        },
+        {
+          "name": "comparison-caused extra calls 0",
+          "ok": true,
+          "detail": {
+            "fetch": 0,
+            "xhr": 0,
+            "beacon": 0,
+            "storage": 0,
+            "grade": 0,
+            "cause": 0,
+            "foreign": []
+          }
+        }
+      ]
+    },
+    {
+      "width": 1280,
+      "item": "f48c06f0-fa00-4a1c-bd95-256836c0f2d7",
+      "type": "content_match",
+      "mode": "composed",
+      "checks": [
+        {
+          "name": "grade double called once",
+          "ok": true,
+          "detail": {
+            "grade": 1,
+            "cause": 0
+          }
+        },
+        {
+          "name": "composed comparison rendered (observation)",
+          "ok": false,
+          "detail": {
+            "shown": 0
+          },
+          "observation": true
+        },
+        {
+          "name": "no horizontal overflow",
+          "ok": true,
+          "detail": {
+            "overflow": 0
+          }
+        },
+        {
+          "name": "comparison-caused extra calls 0",
+          "ok": true,
+          "detail": {
+            "fetch": 0,
+            "xhr": 0,
+            "beacon": 0,
+            "storage": 0,
+            "grade": 1,
+            "cause": 0,
+            "foreign": []
+          }
+        }
+      ],
+      "composedReviewedEvidenceSections": 0
+    },
+    {
+      "width": 1440,
+      "item": "6c9cc335-bbdc-4bd4-b1d4-465ce41ae6b7",
+      "type": "blank",
+      "mode": "direct",
+      "checks": [
+        {
+          "name": "learner sentence pressed by keyboard",
+          "ok": true,
+          "detail": "And now, Words and Their Stories, from VOA Learning English."
+        },
+        {
+          "name": "comparison collapsed by default",
+          "ok": true,
+          "detail": null
+        },
+        {
+          "name": "toggle expands via keyboard",
+          "ok": true,
+          "detail": null
+        },
+        {
+          "name": "learner sentence shown",
+          "ok": true,
+          "detail": "And now, Words and Their Stories, from VOA Learning English."
+        },
+        {
+          "name": "support 1 exact quote",
+          "ok": true,
+          "detail": "Our signature is how we sign our names."
+        },
+        {
+          "name": "support 2 exact quote via Space",
+          "ok": true,
+          "detail": "I am often asked to make them, especially for holiday parties."
+        },
+        {
+          "name": "focused control >=44px with visible ring",
+          "ok": true,
+          "detail": {
+            "h": 44,
+            "shadow": "rgb(255, 255, 255) 0px 0px 0px 0px, rgb(15, 37, 64) 0px 0px 0px 2px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+          }
+        },
+        {
+          "name": "all buttons >=44px",
+          "ok": true,
+          "detail": {
+            "small": 0
+          }
+        },
+        {
+          "name": "no horizontal overflow",
+          "ok": true,
+          "detail": {
+            "overflow": 0
+          }
+        },
+        {
+          "name": "comparison-caused extra calls 0",
+          "ok": true,
+          "detail": {
+            "fetch": 0,
+            "xhr": 0,
+            "beacon": 0,
+            "storage": 0,
+            "grade": 0,
+            "cause": 0,
+            "foreign": []
+          }
+        }
+      ]
+    },
+    {
+      "width": 1440,
+      "item": "6c9cc335-bbdc-4bd4-b1d4-465ce41ae6b7",
+      "type": "blank",
+      "mode": "composed",
+      "checks": [
+        {
+          "name": "grade double called once",
+          "ok": true,
+          "detail": {
+            "grade": 1,
+            "cause": 0
+          }
+        },
+        {
+          "name": "composed comparison rendered (observation)",
+          "ok": false,
+          "detail": {
+            "shown": 0
+          },
+          "observation": true
+        },
+        {
+          "name": "no horizontal overflow",
+          "ok": true,
+          "detail": {
+            "overflow": 0
+          }
+        },
+        {
+          "name": "comparison-caused extra calls 0",
+          "ok": true,
+          "detail": {
+            "fetch": 0,
+            "xhr": 0,
+            "beacon": 0,
+            "storage": 0,
+            "grade": 1,
+            "cause": 0,
+            "foreign": []
+          }
+        }
+      ],
+      "composedReviewedEvidenceSections": 0
+    },
+    {
+      "width": 1440,
+      "item": "f48c06f0-fa00-4a1c-bd95-256836c0f2d7",
+      "type": "content_match",
+      "mode": "direct",
+      "checks": [
+        {
+          "name": "learner sentence pressed by keyboard",
+          "ok": true,
+          "detail": "And now, Words and Their Stories, from VOA Learning English."
+        },
+        {
+          "name": "comparison collapsed by default",
+          "ok": true,
+          "detail": null
+        },
+        {
+          "name": "toggle expands via keyboard",
+          "ok": true,
+          "detail": null
+        },
+        {
+          "name": "learner sentence shown",
+          "ok": true,
+          "detail": "And now, Words and Their Stories, from VOA Learning English."
+        },
+        {
+          "name": "support 1 exact quote",
+          "ok": true,
+          "detail": "So, a signature dish is a dish we are known for making well."
+        },
+        {
+          "name": "support 2 exact quote via Space",
+          "ok": true,
+          "detail": "My signature dish is sweet potato rosemary dinner rolls."
+        },
+        {
+          "name": "focused control >=44px with visible ring",
+          "ok": true,
+          "detail": {
+            "h": 44,
+            "shadow": "rgb(255, 255, 255) 0px 0px 0px 0px, rgb(15, 37, 64) 0px 0px 0px 2px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+          }
+        },
+        {
+          "name": "all buttons >=44px",
+          "ok": true,
+          "detail": {
+            "small": 0
+          }
+        },
+        {
+          "name": "no horizontal overflow",
+          "ok": true,
+          "detail": {
+            "overflow": 0
+          }
+        },
+        {
+          "name": "comparison-caused extra calls 0",
+          "ok": true,
+          "detail": {
+            "fetch": 0,
+            "xhr": 0,
+            "beacon": 0,
+            "storage": 0,
+            "grade": 0,
+            "cause": 0,
+            "foreign": []
+          }
+        }
+      ]
+    },
+    {
+      "width": 1440,
+      "item": "f48c06f0-fa00-4a1c-bd95-256836c0f2d7",
+      "type": "content_match",
+      "mode": "composed",
+      "checks": [
+        {
+          "name": "grade double called once",
+          "ok": true,
+          "detail": {
+            "grade": 1,
+            "cause": 0
+          }
+        },
+        {
+          "name": "composed comparison rendered (observation)",
+          "ok": false,
+          "detail": {
+            "shown": 0
+          },
+          "observation": true
+        },
+        {
+          "name": "no horizontal overflow",
+          "ok": true,
+          "detail": {
+            "overflow": 0
+          }
+        },
+        {
+          "name": "comparison-caused extra calls 0",
+          "ok": true,
+          "detail": {
+            "fetch": 0,
+            "xhr": 0,
+            "beacon": 0,
+            "storage": 0,
+            "grade": 1,
+            "cause": 0,
+            "foreign": []
+          }
+        }
+      ],
+      "composedReviewedEvidenceSections": 0
+    }
+  ]
+}
