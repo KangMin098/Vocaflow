@@ -11,7 +11,7 @@
 
 'use client'
 
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 
 import { chunkForIn } from '@/lib/supabase/paged-select'
 import { CheckCircle2, ChevronDown, ChevronUp, Loader2, TrendingUp, User, FileText, Target, GraduationCap, Briefcase, Repeat, Star, Shuffle } from 'lucide-react'
@@ -171,7 +171,9 @@ function buildReasons(r: ExtractedWord): Reason[] {
  * 이전 인스턴스의 늦은 응답(추출 · 어원 · 판정 · 저장)은 수명 가드로 버린다 — A→B→A 에서도 옛 A 응답은 되살아나지 않는다.
  */
 export function ExtractionPanel(props: ExtractionPanelProps) {
-  const contextKey = JSON.stringify([props.text, props.textId ?? null, props.ownerId ?? null])
+  // ownerId 는 「없음(undefined)」 과 「null」 이 담기 검사에서 다르다 — 키에서도 합치지 않는다
+  const presence = (v: string | null | undefined) => (v === undefined ? ['u'] : v === null ? ['n'] : ['s', v])
+  const contextKey = JSON.stringify([props.text, presence(props.textId), presence(props.ownerId)])
   return <ExtractionPanelInner key={contextKey} {...props} />
 }
 
@@ -192,8 +194,9 @@ function ExtractionPanelInner({ text, textId, ownerId, defaultStrategy = 'user',
   const [savedCount, setSavedCount] = useState<number | null>(null)
 
   // 수명 · 최신 요청 · 중복 누름 가드(T-0350). 맥락이 바뀌면 이 인스턴스는 사라지고 alive=false 가 된다.
+  // 레이아웃 정리 — 새 맥락이 커밋되는 그 순간(그리기 · 사용자 입력 전)에 옛 인스턴스를 무효화한다(passive effect 는 늦다).
   const aliveRef = useRef(true)
-  useEffect(() => {
+  useLayoutEffect(() => {
     aliveRef.current = true
     return () => {
       aliveRef.current = false
@@ -287,7 +290,7 @@ function ExtractionPanelInner({ text, textId, ownerId, defaultStrategy = 'user',
 
   async function handleExtract() {
     // 같은 프레임 두 번 누름 → 한 번만. 최신 요청만 결과 · 오류 · 어원 · 사전 갭 기록을 쓴다.
-    if (extractingRef.current) return
+    if (!aliveRef.current || extractingRef.current) return
     extractingRef.current = true
     const seq = ++extractSeqRef.current
     try {
@@ -421,6 +424,8 @@ function ExtractionPanelInner({ text, textId, ownerId, defaultStrategy = 'user',
   // "알아요/몰라요" — 학습자가 추출을 직접 교정. lemma(표제어) 단위 저장.
   //   known: 학습셋에서 빼고(선택 해제) 다음 추출부터 제외. unknown: 학습 유지.
   async function markFamiliarity(r: ExtractedWord, verdict: 'known' | 'unknown') {
+    // 지난 맥락의 손잡이로 불리면 아무것도 쓰지 않는다
+    if (!aliveRef.current) return
     const lemma = r.matched_via_surface ?? r.word // 통합 추출: matched_via_surface = 해소 표제어
     setFamiliar((f) => ({ ...f, [r.word]: verdict }))
     if (verdict === 'known') {
@@ -438,6 +443,7 @@ function ExtractionPanelInner({ text, textId, ownerId, defaultStrategy = 'user',
     // 보여주는 것이 이 화면에서 가장 나쁜 거짓말이다.
     const seq = extractSeqRef.current
     const supabase = createClient()
+    if (!aliveRef.current) return
     const { error: rpcErr } = await supabase.rpc('set_word_familiarity', {
       p_lemma: lemma,
       p_verdict: verdict,
@@ -484,7 +490,7 @@ function ExtractionPanelInner({ text, textId, ownerId, defaultStrategy = 'user',
   }, [displayedResults])
 
   async function handleSave() {
-    if (!results || selected.size === 0) return
+    if (!aliveRef.current || !results || selected.size === 0) return
     // 같은 프레임 두 번 누름 → 쓰기 한 번. 끝나면(실패 포함) 다시 누를 수 있다.
     if (savingRef.current) return
     savingRef.current = true

@@ -1,0 +1,6 @@
+ × src/components/text-extract/__tests__/ExtractionPanel.context.test.tsx > ExtractionPanel — 맥락에 묶인 결과 · 안전한 담기 (마운트 · chromium) > 지난 맥락의 손잡이(담기 · 알아요)를 새 맥락 커밋 뒤 / 언마운트 뒤에 불러도 쓰기 0 · 판정 RPC 0 1153ms
+   → expected { upserts: +0, familiarity: 1 } to deeply equal { upserts: +0, familiarity: +0 }
+ × src/components/text-extract/__tests__/ExtractionPanel.context.test.tsx > ExtractionPanel — 맥락에 묶인 결과 · 안전한 담기 (마운트 · chromium) > 같은 본문이어도 textId 또는 ownerId 가 바뀌면 무효화 · 정확히 같은 맥락 재렌더는 유지 541ms
+   → expected { m: true, sel: 1 } to deeply equal { m: false, sel: +0 }
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  2 failed | 6 skipped (8)

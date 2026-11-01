@@ -76,7 +76,18 @@ function App() {
   window.__setCtx = (t, id, owner) => flushSync(() => setC({ t, id, owner }))
   return <ToastProvider><ExtractionPanel text={texts[c.t]} textId={c.id} ownerId={c.owner} defaultStrategy="text" onSaved={(n) => window.__saved.push(n)} /></ToastProvider>
 }
-createRoot(document.getElementById('root')).render(<App />)
+const root = createRoot(document.getElementById('root'))
+root.render(<App />)
+window.__unmount = () => flushSync(() => root.unmount())
+// 화면에서 사라진 뒤에도 남아 있는 옛 손잡이(React props 의 onClick)를 잡아 둔다 — 지난 맥락에서 불려도 쓰지 않아야 한다
+window.__grab = () => {
+  const props = (el) => el && el[Object.keys(el).find((k) => k.startsWith('__reactProps'))]
+  const save = [...document.querySelectorAll('button')].find((b) => /개 담기/.test(b.textContent ?? ''))
+  const known = document.querySelector('button[aria-label$="알아요 — 추출에서 제외"]')
+  window.__old = { save: props(save)?.onClick, known: props(known)?.onClick }
+  return Boolean(window.__old.save && window.__old.known)
+}
+window.__fireOld = () => { window.__old.save?.(); window.__old.known?.() }
 `
 
 const WIDTH = Number(process.env.T0350_WIDTH ?? 1280)
@@ -151,7 +162,30 @@ const extract = async (page: Page) => {
 const body = (page: Page) => page.evaluate(() => document.body.textContent ?? '')
 const settle = (page: Page) => page.evaluate(() => new Promise((r) => setTimeout(r, 50)))
 
+const writes = (page: Page) =>
+  page.evaluate(() => {
+    const w = window as unknown as { __db: { calls: string[]; upserts: unknown[] } }
+    return { upserts: w.__db.upserts.length, familiarity: w.__db.calls.filter((c) => c === 'set_word_familiarity').length }
+  })
+
 describe('ExtractionPanel — 맥락에 묶인 결과 · 안전한 담기 (마운트 · chromium)', () => {
+  it('지난 맥락의 손잡이(담기 · 알아요)를 새 맥락 커밋 뒤 / 언마운트 뒤에 불러도 쓰기 0 · 판정 RPC 0', async () => {
+    const page = await fresh()
+    await extract(page)
+    expect(await page.evaluate(() => (window as unknown as { __grab: () => boolean }).__grab())).toBe(true)
+    await page.evaluate(() => { const w = window as unknown as { __setCtx: (t: string, id: string) => void; __fireOld: () => void }; w.__setCtx('B', 't1'); w.__fireOld() })
+    await settle(page)
+    expect(await writes(page)).toEqual({ upserts: 0, familiarity: 0 })
+    // 언마운트 뒤
+    await page.evaluate(() => { const w = window as unknown as { __setCtx: (t: string, id: string) => void }; w.__setCtx('A', 't1') })
+    await extract(page)
+    await page.evaluate(() => { const w = window as unknown as { __grab: () => boolean; __unmount: () => void; __fireOld: () => void }; w.__grab(); w.__unmount(); w.__fireOld() })
+    await settle(page)
+    expect(await writes(page)).toEqual({ upserts: 0, familiarity: 0 })
+    expect((page as Page & { __errors: string[] }).__errors).toEqual([])
+    await page.close()
+  }, 60_000)
+
   it('완료된 A → B 전환: 같은 작업 안(그리기 전)에 A 단어 · 담기 · 인쇄 내보내기가 사라진다', async () => {
     const page = await fresh()
     await extract(page)
@@ -202,6 +236,14 @@ describe('ExtractionPanel — 맥락에 묶인 결과 · 안전한 담기 (마�
     await extract(page)
     const byOwner = await page.evaluate(() => { (window as unknown as { __setCtx: (t: string, id: string, o: string) => void }).__setCtx('A', 't2', 'u1'); return document.body.textContent?.includes('mariner') })
     expect(byOwner).toBe(false)
+    // ownerId 없음(undefined) ↔ null — 같은 본문 · textId 여도 다른 맥락(담기 검사가 둘을 다르게 다룬다)
+    await page.evaluate(() => { (window as unknown as { __setCtx: (t: string, id: string, o?: string) => void }).__setCtx('A', 't2', undefined) })
+    await extract(page)
+    const toNull = await page.evaluate(() => { (window as unknown as { __setCtx: (t: string, id: string, o: null) => void }).__setCtx('A', 't2', null); return { m: document.body.textContent?.includes('mariner'), sel: document.querySelectorAll('[aria-label$="담기 선택"]').length } })
+    expect(toNull).toEqual({ m: false, sel: 0 })
+    await extract(page)
+    const toUndef = await page.evaluate(() => { (window as unknown as { __setCtx: (t: string, id: string, o?: string) => void }).__setCtx('A', 't2', undefined); return document.body.textContent?.includes('mariner') })
+    expect(toUndef).toBe(false)
     await page.close()
   }, 60_000)
 
