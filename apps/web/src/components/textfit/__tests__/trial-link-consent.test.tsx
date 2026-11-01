@@ -449,4 +449,48 @@ describe('TrialLinkConsent (마운트 · chromium)', () => {
     expect((await calls(page)).filter((x) => x === 'withdraw').length).toBe(1)
     await page.close()
   }, 60_000)
+
+  it('F01 — claim 결과 불명 뒤 상태 확인도 실패하면 연결됨이라 말하지 않고 불명 유지 · 읽기 전용 재확인', async () => {
+    const page = await fresh('consent', { claim: [{ ok: false, code: 'store_unavailable' }], result: [{ ok: false, code: 'store_unavailable' }, { __throw: true }] })
+    await tid(page, 'trial-link-prepare').click()
+    await tid(page, 'trial-link-agree').check()
+    await tid(page, 'trial-link-accept').click()
+    await tid(page, 'trial-link-unknown').waitFor()
+    for (let i = 0; i < 2; i++) {
+      await tid(page, 'trial-link-check-status').click()
+      await tid(page, 'trial-link-unknown').waitFor()
+      const t = (await page.textContent('body')) ?? ''
+      expect(t).toContain('결과를 확인하지 못했어요')
+      expect(t).not.toMatch(/연결했어요|연결된 체험 기록을 확인했어요|연결돼 있던/)
+      expect(await tid(page, 'trial-link-linked').count()).toBe(0)
+    }
+    await tid(page, 'trial-link-check-status').click()
+    await tid(page, 'trial-link-records').waitFor()
+    expect(await calls(page)).toEqual(['prepare', 'claim', 'result', 'result', 'result'])
+    await page.close()
+  }, 60_000)
+
+  it('F01 — 상태 확인 성공 · 빈 결과는 중립 제목과 정직한 빈 상태', async () => {
+    const page = await fresh('consent', { claim: [{ ok: false, code: 'store_unavailable' }], result: [{ ok: true, records: [] }] })
+    await tid(page, 'trial-link-prepare').click()
+    await tid(page, 'trial-link-agree').check()
+    await tid(page, 'trial-link-accept').click()
+    await tid(page, 'trial-link-check-status').click()
+    await tid(page, 'trial-link-none').waitFor()
+    const t = (await page.textContent('body')) ?? ''
+    expect(t).toContain('연결 상태를 확인했어요')
+    expect(t).toContain('연결된 체험 기록이 없어요')
+    expect(t).not.toMatch(/연결했어요|연결된 체험 기록을 확인했어요/)
+    await page.close()
+  }, 60_000)
+
+  it('F01 — 실제 claim 성공 뒤 결과 읽기만 실패하면 연결됨 유지 + 다시 불러오기(기존 동작)', async () => {
+    const page = await fresh('consent', { result: [{ ok: false, code: 'store_unavailable' }] })
+    await tid(page, 'trial-link-prepare').click()
+    await tid(page, 'trial-link-agree').check()
+    await tid(page, 'trial-link-accept').click()
+    await tid(page, 'trial-link-result-failed').waitFor()
+    expect(await page.textContent('body')).toContain('이 계정에 연결했어요')
+    await page.close()
+  }, 60_000)
 })

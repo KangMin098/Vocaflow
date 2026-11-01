@@ -260,8 +260,10 @@ function ViewerConsent({ client }: { client: TrialLinkClient }) {
       // 언마운트(사용자 전환 포함) 뒤 · 더 새 요청 뒤 도착한 응답은 성공이든 실패든 적용하지 않는다
       if (!current()) return
       if (!r.ok) {
-        // 연결은 서버가 성공했는데 결과 읽기만 실패 — 연결됨은 사실이므로 그대로 두고 결과만 다시 읽게 한다
-        if (op === 'result') setStep({ kind: 'linked', records: null, replayed, checked })
+        // F01 — 상태 확인(checked) 읽기 실패: 성공한 claim 영수증이 없으므로 결과 불명 그대로(읽기 전용 재확인만)
+        if (op === 'result' && checked) setStep({ kind: 'unknown', op: 'claim' })
+        // claim 성공 영수증이 있고 결과 읽기만 실패 — 연결됨은 사실이므로 그대로 두고 결과만 다시 읽게 한다
+        else if (op === 'result') setStep({ kind: 'linked', records: null, replayed })
         else if ((op === 'claim' || op === 'decline' || op === 'abandon') && isUnknownOutcome(r.code)) setStep({ kind: 'unknown', op })
         else setStep({ kind: 'error', code: r.code, retryOp: op, summary: lastSummary.current })
         return
@@ -359,7 +361,9 @@ function ViewerConsent({ client }: { client: TrialLinkClient }) {
           <p role="status" className="m-0 break-keep font-body text-[13.5px] font-[700] text-[var(--t1)]">
             <Link2 size={15} strokeWidth={2} aria-hidden className="mr-1 inline" />
             {s.checked
-              ? '이 계정에 연결된 체험 기록을 확인했어요.'
+              ? s.records !== null && s.records.length === 0
+                ? '이 계정의 체험 기록 연결 상태를 확인했어요.'
+                : '이 계정에 연결된 체험 기록을 확인했어요.'
               : s.replayed
                 ? '이미 이 계정에 연결돼 있던 기록이에요(다시 옮기지 않았어요).'
                 : '이 계정에 연결했어요.'}
