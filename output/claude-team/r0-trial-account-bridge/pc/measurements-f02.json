@@ -1,0 +1,222 @@
+{
+  "only": "f02",
+  "observed_at": "2026-11-01T11:50:18.206Z",
+  "head": "256ade83fdd2d6780caa800198c487a7c82480f2",
+  "ui_sources_dirty": false,
+  "ui_sources_dirty_paths": [],
+  "scope": "isolated component harness; TrialLinkClient doubled; NOT real Auth/DB/route/usability",
+  "total": 26,
+  "failed": 0,
+  "results": [
+    {
+      "width": 1280,
+      "name": "F02 pending_other_account → 끝내기 단추 문구 「이 브라우저에서 연결 흐름 끝내기」",
+      "pass": true,
+      "detail": "이 브라우저에서 연결 흐름 끝내기"
+    },
+    {
+      "width": 1280,
+      "name": "F02 Tab → 끝내기 단추 초점 · 보이는 표시",
+      "pass": true,
+      "detail": {
+        "testid": "trial-link-abandon",
+        "focusVisible": true,
+        "visible": true,
+        "boxShadow": "none",
+        "outline": "solid 2px rgb(15, 37, 64)"
+      }
+    },
+    {
+      "width": 1280,
+      "name": "F02 끝내기 단추 44px 이상",
+      "pass": true,
+      "detail": 44
+    },
+    {
+      "width": 1280,
+      "name": "F02 끝내기 → abandon 1회 · 「이 브라우저의 체험 연결 흐름을 끝냈어요」 · 해제·삭제 아님 명시",
+      "pass": true,
+      "detail": "이 브라우저의 체험 연결 흐름을 끝냈어요. 이미 계정에 연결된 기록이 있다면 그대로예요 — 이 동작은 연결을 해제하거나 지우지 않아요.\n\n계속하기"
+    },
+    {
+      "width": 1280,
+      "name": "F02 끝낸 화면에 전역 단정 없음",
+      "pass": true,
+      "detail": "체험 기록을 내 계정에 연결할까요?\n\n연결은 선택이에요. 연결하지 않아도 가입 · 학습은 그대로 이어져요. 먼저 무엇이 연결되는지 정확히 확인해요.\n\n이 브라우저의 체험 연결 흐름을 끝냈어요. 이미 계정에 연결된 기록이 있다면 그대로예요 — 이 동작은 연결을 해제하거나 지우지 않아요.\n\n계속하기"
+    },
+    {
+      "width": 1280,
+      "name": "F02 끝내기 throw → 결과 불명(op=abandon) · 끝냈어요 표기 없음 · 전역 단정 없음",
+      "pass": true,
+      "detail": "체험 기록을 내 계정에 연결할까요?\n\n연결은 선택이에요. 연결하지 않아도 가입 · 학습은 그대로 이어져요. 먼저 무엇이 연결되는지 정확히 확인해요.\n\n결과를 확인하지 못했어요. 요청이 서버에서 처리됐을 수도, 아닐 수도 있어요. 다시 보내지 말고 지금 상태를 먼저 확인해요.\n\n내 연결 상태 확인하기\n연결 없이 계속하기"
+    },
+    {
+      "width": 1280,
+      "name": "F02 끝내기 throw → 자동 재전송 없음(abandon 1회)",
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "name": "F02 throw 상태 확인 → prepare(읽기 재확인)만 · abandon 재전송 없음",
+      "pass": true,
+      "detail": [
+        "prepare",
+        "claim",
+        "abandon",
+        "prepare"
+      ]
+    },
+    {
+      "width": 1280,
+      "name": "F02 끝내기 store_unavailable → 결과 불명(op=abandon) · 끝냈어요 표기 없음 · 전역 단정 없음",
+      "pass": true,
+      "detail": "체험 기록을 내 계정에 연결할까요?\n\n연결은 선택이에요. 연결하지 않아도 가입 · 학습은 그대로 이어져요. 먼저 무엇이 연결되는지 정확히 확인해요.\n\n결과를 확인하지 못했어요. 요청이 서버에서 처리됐을 수도, 아닐 수도 있어요. 다시 보내지 말고 지금 상태를 먼저 확인해요.\n\n내 연결 상태 확인하기\n연결 없이 계속하기"
+    },
+    {
+      "width": 1280,
+      "name": "F02 끝내기 store_unavailable → 자동 재전송 없음(abandon 1회)",
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "name": "F02 store_unavailable 상태 확인 → prepare(읽기 재확인)만 · abandon 재전송 없음",
+      "pass": true,
+      "detail": [
+        "prepare",
+        "claim",
+        "abandon",
+        "prepare"
+      ]
+    },
+    {
+      "width": 1280,
+      "name": "F02 외부 요청 없음",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "width": 1280,
+      "name": "페이지 오류 없음",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "width": 1440,
+      "name": "F02 pending_other_account → 끝내기 단추 문구 「이 브라우저에서 연결 흐름 끝내기」",
+      "pass": true,
+      "detail": "이 브라우저에서 연결 흐름 끝내기"
+    },
+    {
+      "width": 1440,
+      "name": "F02 Tab → 끝내기 단추 초점 · 보이는 표시",
+      "pass": true,
+      "detail": {
+        "testid": "trial-link-abandon",
+        "focusVisible": true,
+        "visible": true,
+        "boxShadow": "none",
+        "outline": "solid 2px rgb(15, 37, 64)"
+      }
+    },
+    {
+      "width": 1440,
+      "name": "F02 끝내기 단추 44px 이상",
+      "pass": true,
+      "detail": 44
+    },
+    {
+      "width": 1440,
+      "name": "F02 끝내기 → abandon 1회 · 「이 브라우저의 체험 연결 흐름을 끝냈어요」 · 해제·삭제 아님 명시",
+      "pass": true,
+      "detail": "이 브라우저의 체험 연결 흐름을 끝냈어요. 이미 계정에 연결된 기록이 있다면 그대로예요 — 이 동작은 연결을 해제하거나 지우지 않아요.\n\n계속하기"
+    },
+    {
+      "width": 1440,
+      "name": "F02 끝낸 화면에 전역 단정 없음",
+      "pass": true,
+      "detail": "체험 기록을 내 계정에 연결할까요?\n\n연결은 선택이에요. 연결하지 않아도 가입 · 학습은 그대로 이어져요. 먼저 무엇이 연결되는지 정확히 확인해요.\n\n이 브라우저의 체험 연결 흐름을 끝냈어요. 이미 계정에 연결된 기록이 있다면 그대로예요 — 이 동작은 연결을 해제하거나 지우지 않아요.\n\n계속하기"
+    },
+    {
+      "width": 1440,
+      "name": "F02 끝내기 throw → 결과 불명(op=abandon) · 끝냈어요 표기 없음 · 전역 단정 없음",
+      "pass": true,
+      "detail": "체험 기록을 내 계정에 연결할까요?\n\n연결은 선택이에요. 연결하지 않아도 가입 · 학습은 그대로 이어져요. 먼저 무엇이 연결되는지 정확히 확인해요.\n\n결과를 확인하지 못했어요. 요청이 서버에서 처리됐을 수도, 아닐 수도 있어요. 다시 보내지 말고 지금 상태를 먼저 확인해요.\n\n내 연결 상태 확인하기\n연결 없이 계속하기"
+    },
+    {
+      "width": 1440,
+      "name": "F02 끝내기 throw → 자동 재전송 없음(abandon 1회)",
+      "pass": true
+    },
+    {
+      "width": 1440,
+      "name": "F02 throw 상태 확인 → prepare(읽기 재확인)만 · abandon 재전송 없음",
+      "pass": true,
+      "detail": [
+        "prepare",
+        "claim",
+        "abandon",
+        "prepare"
+      ]
+    },
+    {
+      "width": 1440,
+      "name": "F02 끝내기 store_unavailable → 결과 불명(op=abandon) · 끝냈어요 표기 없음 · 전역 단정 없음",
+      "pass": true,
+      "detail": "체험 기록을 내 계정에 연결할까요?\n\n연결은 선택이에요. 연결하지 않아도 가입 · 학습은 그대로 이어져요. 먼저 무엇이 연결되는지 정확히 확인해요.\n\n결과를 확인하지 못했어요. 요청이 서버에서 처리됐을 수도, 아닐 수도 있어요. 다시 보내지 말고 지금 상태를 먼저 확인해요.\n\n내 연결 상태 확인하기\n연결 없이 계속하기"
+    },
+    {
+      "width": 1440,
+      "name": "F02 끝내기 store_unavailable → 자동 재전송 없음(abandon 1회)",
+      "pass": true
+    },
+    {
+      "width": 1440,
+      "name": "F02 store_unavailable 상태 확인 → prepare(읽기 재확인)만 · abandon 재전송 없음",
+      "pass": true,
+      "detail": [
+        "prepare",
+        "claim",
+        "abandon",
+        "prepare"
+      ]
+    },
+    {
+      "width": 1440,
+      "name": "F02 외부 요청 없음",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "width": 1440,
+      "name": "페이지 오류 없음",
+      "pass": true,
+      "detail": []
+    }
+  ],
+  "screenshots": [
+    {
+      "file": "pc-1280-f02-1-exit-offer.png",
+      "sha256": "9823ebe9d82197750bac23c86267c9b29436a485701c28e17e594d0210aa91b4"
+    },
+    {
+      "file": "pc-1280-f02-2-exited.png",
+      "sha256": "9a6eb2d32d3c4780d6d7e22e883bb113c1e60d0bc6dab6a2c7cbc0276e6350dd"
+    },
+    {
+      "file": "pc-1280-f02-3-exit-unknown.png",
+      "sha256": "d699880736d38ffd34f1177f65120b489da20c565517b183392cb4b6a3bab90c"
+    },
+    {
+      "file": "pc-1440-f02-1-exit-offer.png",
+      "sha256": "1394bd0ceb9d1096be806240a003991fd84749fb9afa31d160b85469a3da08da"
+    },
+    {
+      "file": "pc-1440-f02-2-exited.png",
+      "sha256": "82afa9bf13decfaf14a953db067ebfd10ccae90f95fc48703a31718bf5f4a0d8"
+    },
+    {
+      "file": "pc-1440-f02-3-exit-unknown.png",
+      "sha256": "f116cdc7ca14ba664dfda061c7ebb747d3c3d8ea4b6fa83c649e44060a5f27e1"
+    }
+  ]
+}

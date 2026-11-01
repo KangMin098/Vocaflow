@@ -6,13 +6,15 @@
 //   DB 허용 목록은 20261028015035_fit_trial_telemetry_events 로 이미 적용됐다. 목표 토글 · 닫기 · 다시 보기 · 채점 실패는 보내지 않는다.
 'use client'
 
-import { useId, useRef, useState } from 'react'
+import { useId, useMemo, useRef, useState } from 'react'
 import { BookOpenCheck, X } from 'lucide-react'
 
 import { DcpPlayer } from '@/components/practice/DcpPlayer'
 import { track } from '@/lib/analytics/client'
 import { BTN, CARD } from '@/components/ui/tines-kit'
 import { TRIAL_ITEM, TRIAL_WORD_HELP, gradeTrial, inertCause, trialDoneCopy } from '@/lib/textfit/reading-trial'
+import { TRIAL_LINK_PUBLIC_ENABLED, createTrialLinkFetchClient, type TrialChoice, type TrialLinkClient } from '@/lib/textfit/trial-link-contract'
+import { TrialRecordNotice, createLinkedTrialGrade, recordChoice, type TrialRecordStatus } from '@/components/textfit/TrialLinkConsent'
 
 const ITEMS = [TRIAL_ITEM]
 
@@ -21,10 +23,34 @@ export const TRIAL_GOAL_LABEL = '짧은 영어 글을 읽고 핵심 내용을 �
 export const TRIAL_GOAL_REASON = '핵심 내용을 확인하는 목표라서, 짧은 글의 중심 내용을 고르고 본문 문장 근거와 해설을 비교하는 안내 연습을 먼저 권해요.'
 export const TRIAL_GOAL_NOTES = ['이번 체험에서만 선택하며 저장하지 않아요', '독해 실력을 측정한 추천이 아니에요'] as const
 
-export function ReadingTrial() {
+/**
+ * T-0359 — 계정 연결 다리는 선택 참여다. `linkEnabled` 기본값 = TRIAL_LINK_PUBLIC_ENABLED(기본 꺼짐).
+ *   꺼져 있으면 grade 는 예전 그대로 로컬 gradeTrial 이고 네트워크 · 쓰기가 없다.
+ */
+export function ReadingTrial({ linkEnabled = TRIAL_LINK_PUBLIC_ENABLED, linkClient }: { linkEnabled?: boolean; linkClient?: TrialLinkClient } = {}) {
   const [open, setOpen] = useState(false)
+  const lastChoice = useRef<TrialChoice | null>(null)
+  const client = useMemo(() => (linkEnabled ? (linkClient ?? createTrialLinkFetchClient()) : null), [linkEnabled, linkClient])
+  const grade = useMemo(
+    () =>
+      client
+        ? createLinkedTrialGrade(client, gradeTrial, (st, choice) => {
+            lastChoice.current = choice
+            setRecord(st)
+          })
+        : gradeTrial,
+    [client],
+  )
+  /** 저장 실패 뒤 학습자가 직접 누를 때만 같은 답을 한 번 더 보낸다(자동 재전송 없음) */
+  const retryRecord = async () => {
+    if (!client || lastChoice.current === null) return
+    setRecord({ kind: 'saving' })
+    setRecord((await recordChoice(client, lastChoice.current)).status)
+  }
   // 잠정 목표 — 토글해도 아래 DcpPlayer 의 자리 · key · items · grade 는 그대로다(답 · 근거 · 제출 수 보존)
   const [goal, setGoal] = useState(false)
+  // 연결 기록 상태 — open · goal 다음 자리(상태 순서를 기존 회귀가 심는다). 꺼져 있으면 idle 그대로라 아무것도 그리지 않는다
+  const [record, setRecord] = useState<TrialRecordStatus>({ kind: 'idle' })
   const panelId = useId()
   const openerRef = useRef<HTMLButtonElement | null>(null)
   /** 닫힌 → 열린 사용자 동작에서만 센다 */
@@ -94,7 +120,7 @@ export function ReadingTrial() {
           </details>
           <DcpPlayer
             items={ITEMS}
-            grade={gradeTrial}
+            grade={grade}
             recordCause={inertCause}
             revisit
             causeChips={false}
@@ -105,6 +131,7 @@ export function ReadingTrial() {
             onBack={close}
             onGraded={onGraded}
           />
+          {client && <TrialRecordNotice status={record} onRetry={() => void retryRecord()} />}
         </div>
       )}
     </div>
