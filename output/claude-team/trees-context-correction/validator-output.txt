@@ -1,0 +1,63 @@
+PASS input hash trees-recovered-independent-input.json
+PASS input hash TREES_INDEPENDENT_REVIEW.md
+PASS artifact records pinned input hashes
+PASS current_database_requeried=false, applied_to_db=false, r0_eligible=false
+PASS exactly 5 patches
+PASS patch 1 full row id 92fc5bff-2d51-4591-a6b3-0f963fc2c015 + input sha
+PASS patch 1 has before
+PASS patch 1 has after
+PASS patch 1 has semantic_reason
+PASS patch 1 has review_status
+PASS patch 1 allowed field shared_word.meaning_ko
+PASS patch 1 row exists in set a6957c33-4931-44dc-83be-98a446a4028b
+PASS patch 1 before == input
+PASS patch 1 additive (original sense kept as prefix)
+PASS patch 2 full row id e7a8d2d1-956f-4572-8f12-c7a4e74400de + input sha
+PASS patch 2 has before
+PASS patch 2 has after
+PASS patch 2 has semantic_reason
+PASS patch 2 has review_status
+PASS patch 2 allowed field shared_word.meaning_ko
+PASS patch 2 row exists in set a6957c33-4931-44dc-83be-98a446a4028b
+PASS patch 2 before == input
+PASS patch 2 additive (original sense kept as prefix)
+PASS patch 3 full row id 99b2f816-f191-48a8-89be-ee789b379a34 + input sha
+PASS patch 3 has before
+PASS patch 3 has after
+PASS patch 3 has semantic_reason
+PASS patch 3 has review_status
+PASS patch 3 allowed field shared_word.meaning_ko
+PASS patch 3 row exists in set a6957c33-4931-44dc-83be-98a446a4028b
+PASS patch 3 before == input
+PASS patch 3 additive (original sense kept as prefix)
+PASS patch 4 full row id 5308d884-d403-487c-93b0-23a7a5a9e584 + input sha
+PASS patch 4 has before
+PASS patch 4 has after
+PASS patch 4 has semantic_reason
+PASS patch 4 has review_status
+PASS patch 4 allowed field article_practice_item.k.rationale_ko
+PASS patch 4 question row exists
+PASS patch 4 before == input
+PASS patch 4 answer unchanged (1)
+PASS patch 5 full row id 0000b6c4-5974-40e7-b682-38abd0efbb9c + input sha
+PASS patch 5 has before
+PASS patch 5 has after
+PASS patch 5 has semantic_reason
+PASS patch 5 has review_status
+PASS patch 5 allowed field article_practice_item.k.rationale_ko
+PASS patch 5 question row exists
+PASS patch 5 before == input
+PASS patch 5 answer unchanged (3)
+PASS patch rows distinct
+PASS diff paths after apply = 5
+PASS diff path allowed $.inputs.toolu_01UDgFp4uzRFcUGfBUbLHCfx.rows.7.k
+PASS diff path allowed $.inputs.toolu_01UDgFp4uzRFcUGfBUbLHCfx.rows.8.k
+PASS diff path allowed $.inputs.toolu_01NTh4C8axdxDdhzkHFx26NC.rows.0.words.0.row.meaning_ko
+PASS diff path allowed $.inputs.toolu_01NTh4C8axdxDdhzkHFx26NC.rows.0.words.8.row.meaning_ko
+PASS diff path allowed $.inputs.toolu_01NTh4C8axdxDdhzkHFx26NC.rows.0.words.12.row.meaning_ko
+PASS question 5308d884-d403-487c-93b0-23a7a5a9e584 k keys other than rationale_ko unchanged
+PASS question 0000b6c4-5974-40e7-b682-38abd0efbb9c k keys other than rationale_ko unchanged
+PASS title answer 1, topic answer 3
+PASS rainforest canopy example preserved
+PASS grammar_fix while item not patched
+RESULT PASS
