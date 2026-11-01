@@ -192,7 +192,28 @@ for (const width of [1280, 1440]) {
     await tid('trial-link-accept').click()
     await tid('trial-link-check-status').click()
     await tid('trial-link-none').waitFor()
+    const noneText = await tid('trial-link-linked').innerText()
     ck(width, 'U03 상태 확인 결과 0건 → 「연결된 체험 기록이 없어요」 · claim 재전송 없음', (await W(() => window.__CALLS__)).filter((c) => c === 'claim').length === 1)
+    ck(width, 'F01 0건 → 중립 제목 「연결 상태를 확인했어요」 · 「연결된 체험 기록을 확인했어요」 없음', /이 계정의 체험 기록 연결 상태를 확인했어요\./.test(noneText) && !/연결된 체험 기록을 확인했어요|연결했어요|연결돼 있던/.test(noneText), noneText)
+    // F01 — claim 불명 뒤 상태 확인(result)도 실패: 결과 불명 유지 · 연결 단정 없음 · 다시 확인은 result 만
+    for (const [cl, rs] of [['throw', 'throw'], ['throw', { ok: false, code: 'store_unavailable' }], [{ ok: false, code: 'store_unavailable' }, 'throw'], [{ ok: false, code: 'store_unavailable' }, { ok: false, code: 'store_unavailable' }]]) {
+      const label = `claim ${cl === 'throw' ? 'throw' : 'store_unavailable'} · result ${rs === 'throw' ? 'throw' : 'store_unavailable'}`
+      await open('consent')
+      await W(([a, b]) => { window.__Q__.claim = [a]; window.__Q__.result = [b, b] }, [cl, rs])
+      await tid('trial-link-prepare').click()
+      await tid('trial-link-agree').check()
+      await tid('trial-link-accept').click()
+      await tid('trial-link-check-status').click()
+      await p.waitForTimeout(300)
+      await tid('trial-link-unknown').waitFor()
+      const body = await p.locator('#root').innerText()
+      ck(width, `F01 ${label} → trial-link-unknown 유지 · 연결 단정 문구 없음 · linked 0`, (await tid('trial-link-unknown').count()) === 1 && !/연결했어요|연결된 체험 기록을 확인했어요|연결돼 있던/.test(body) && (await tid('trial-link-linked').count()) === 0, body.slice(0, 300))
+      await tid('trial-link-check-status').click()
+      await p.waitForTimeout(300)
+      await tid('trial-link-unknown').waitFor()
+      ck(width, `F01 ${label} → 다시 확인은 result 만 · claim 1회`, JSON.stringify(await W(() => window.__CALLS__)) === '["prepare","claim","result","result"]' && (await tid('trial-link-linked').count()) === 0, await W(() => window.__CALLS__))
+      if (cl === 'throw' && rs === 'throw') await shot('6c-claim-check-failed')
+    }
     await shot('6b-claim-checked-none')
 
     // 이중 제출 잠금 — 진행 중 연타

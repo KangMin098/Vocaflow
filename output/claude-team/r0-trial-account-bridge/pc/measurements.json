@@ -1,10 +1,12 @@
 {
-  "observed_at": "2026-11-01T11:35:41.279Z",
-  "head": "9be36dcf39e51448d47087d3fd212902ae315925",
-  "ui_sources_dirty": false,
-  "ui_sources_dirty_paths": [],
+  "observed_at": "2026-11-01T11:43:19.661Z",
+  "head": "8d58aa4fa610bec1af19ff010b45741ae1ce9372",
+  "ui_sources_dirty": true,
+  "ui_sources_dirty_paths": [
+    "M apps/web/src/lib/textfit/__tests__/__snapshots__/profile.test.ts.snap"
+  ],
   "scope": "isolated component harness; TrialLinkClient doubled; NOT real Auth/DB/route/usability",
-  "total": 128,
+  "total": 146,
   "failed": 0,
   "results": [
     {
@@ -183,6 +185,80 @@
       "width": 1280,
       "name": "U03 상태 확인 결과 0건 → 「연결된 체험 기록이 없어요」 · claim 재전송 없음",
       "pass": true
+    },
+    {
+      "width": 1280,
+      "name": "F01 0건 → 중립 제목 「연결 상태를 확인했어요」 · 「연결된 체험 기록을 확인했어요」 없음",
+      "pass": true,
+      "detail": "이 계정의 체험 기록 연결 상태를 확인했어요.\n\n이 계정에 연결된 체험 기록이 없어요.\n\n연결할 기록 다시 확인하기\n계속하기"
+    },
+    {
+      "width": 1280,
+      "name": "F01 claim throw · result throw → trial-link-unknown 유지 · 연결 단정 문구 없음 · linked 0",
+      "pass": true,
+      "detail": "체험 기록을 내 계정에 연결할까요?\n\n연결은 선택이에요. 연결하지 않아도 가입 · 학습은 그대로 이어져요. 먼저 무엇이 연결되는지 정확히 확인해요.\n\n결과를 확인하지 못했어요. 요청이 서버에서 처리됐을 수도, 아닐 수도 있어요. 다시 보내지 말고 지금 상태를 먼저 확인해요.\n\n내 연결 상태 확인하기\n연결 없이 계속하기"
+    },
+    {
+      "width": 1280,
+      "name": "F01 claim throw · result throw → 다시 확인은 result 만 · claim 1회",
+      "pass": true,
+      "detail": [
+        "prepare",
+        "claim",
+        "result",
+        "result"
+      ]
+    },
+    {
+      "width": 1280,
+      "name": "F01 claim throw · result store_unavailable → trial-link-unknown 유지 · 연결 단정 문구 없음 · linked 0",
+      "pass": true,
+      "detail": "체험 기록을 내 계정에 연결할까요?\n\n연결은 선택이에요. 연결하지 않아도 가입 · 학습은 그대로 이어져요. 먼저 무엇이 연결되는지 정확히 확인해요.\n\n결과를 확인하지 못했어요. 요청이 서버에서 처리됐을 수도, 아닐 수도 있어요. 다시 보내지 말고 지금 상태를 먼저 확인해요.\n\n내 연결 상태 확인하기\n연결 없이 계속하기"
+    },
+    {
+      "width": 1280,
+      "name": "F01 claim throw · result store_unavailable → 다시 확인은 result 만 · claim 1회",
+      "pass": true,
+      "detail": [
+        "prepare",
+        "claim",
+        "result",
+        "result"
+      ]
+    },
+    {
+      "width": 1280,
+      "name": "F01 claim store_unavailable · result throw → trial-link-unknown 유지 · 연결 단정 문구 없음 · linked 0",
+      "pass": true,
+      "detail": "체험 기록을 내 계정에 연결할까요?\n\n연결은 선택이에요. 연결하지 않아도 가입 · 학습은 그대로 이어져요. 먼저 무엇이 연결되는지 정확히 확인해요.\n\n결과를 확인하지 못했어요. 요청이 서버에서 처리됐을 수도, 아닐 수도 있어요. 다시 보내지 말고 지금 상태를 먼저 확인해요.\n\n내 연결 상태 확인하기\n연결 없이 계속하기"
+    },
+    {
+      "width": 1280,
+      "name": "F01 claim store_unavailable · result throw → 다시 확인은 result 만 · claim 1회",
+      "pass": true,
+      "detail": [
+        "prepare",
+        "claim",
+        "result",
+        "result"
+      ]
+    },
+    {
+      "width": 1280,
+      "name": "F01 claim store_unavailable · result store_unavailable → trial-link-unknown 유지 · 연결 단정 문구 없음 · linked 0",
+      "pass": true,
+      "detail": "체험 기록을 내 계정에 연결할까요?\n\n연결은 선택이에요. 연결하지 않아도 가입 · 학습은 그대로 이어져요. 먼저 무엇이 연결되는지 정확히 확인해요.\n\n결과를 확인하지 못했어요. 요청이 서버에서 처리됐을 수도, 아닐 수도 있어요. 다시 보내지 말고 지금 상태를 먼저 확인해요.\n\n내 연결 상태 확인하기\n연결 없이 계속하기"
+    },
+    {
+      "width": 1280,
+      "name": "F01 claim store_unavailable · result store_unavailable → 다시 확인은 result 만 · claim 1회",
+      "pass": true,
+      "detail": [
+        "prepare",
+        "claim",
+        "result",
+        "result"
+      ]
     },
     {
       "width": 1280,
@@ -631,6 +707,80 @@
       "width": 1440,
       "name": "U03 상태 확인 결과 0건 → 「연결된 체험 기록이 없어요」 · claim 재전송 없음",
       "pass": true
+    },
+    {
+      "width": 1440,
+      "name": "F01 0건 → 중립 제목 「연결 상태를 확인했어요」 · 「연결된 체험 기록을 확인했어요」 없음",
+      "pass": true,
+      "detail": "이 계정의 체험 기록 연결 상태를 확인했어요.\n\n이 계정에 연결된 체험 기록이 없어요.\n\n연결할 기록 다시 확인하기\n계속하기"
+    },
+    {
+      "width": 1440,
+      "name": "F01 claim throw · result throw → trial-link-unknown 유지 · 연결 단정 문구 없음 · linked 0",
+      "pass": true,
+      "detail": "체험 기록을 내 계정에 연결할까요?\n\n연결은 선택이에요. 연결하지 않아도 가입 · 학습은 그대로 이어져요. 먼저 무엇이 연결되는지 정확히 확인해요.\n\n결과를 확인하지 못했어요. 요청이 서버에서 처리됐을 수도, 아닐 수도 있어요. 다시 보내지 말고 지금 상태를 먼저 확인해요.\n\n내 연결 상태 확인하기\n연결 없이 계속하기"
+    },
+    {
+      "width": 1440,
+      "name": "F01 claim throw · result throw → 다시 확인은 result 만 · claim 1회",
+      "pass": true,
+      "detail": [
+        "prepare",
+        "claim",
+        "result",
+        "result"
+      ]
+    },
+    {
+      "width": 1440,
+      "name": "F01 claim throw · result store_unavailable → trial-link-unknown 유지 · 연결 단정 문구 없음 · linked 0",
+      "pass": true,
+      "detail": "체험 기록을 내 계정에 연결할까요?\n\n연결은 선택이에요. 연결하지 않아도 가입 · 학습은 그대로 이어져요. 먼저 무엇이 연결되는지 정확히 확인해요.\n\n결과를 확인하지 못했어요. 요청이 서버에서 처리됐을 수도, 아닐 수도 있어요. 다시 보내지 말고 지금 상태를 먼저 확인해요.\n\n내 연결 상태 확인하기\n연결 없이 계속하기"
+    },
+    {
+      "width": 1440,
+      "name": "F01 claim throw · result store_unavailable → 다시 확인은 result 만 · claim 1회",
+      "pass": true,
+      "detail": [
+        "prepare",
+        "claim",
+        "result",
+        "result"
+      ]
+    },
+    {
+      "width": 1440,
+      "name": "F01 claim store_unavailable · result throw → trial-link-unknown 유지 · 연결 단정 문구 없음 · linked 0",
+      "pass": true,
+      "detail": "체험 기록을 내 계정에 연결할까요?\n\n연결은 선택이에요. 연결하지 않아도 가입 · 학습은 그대로 이어져요. 먼저 무엇이 연결되는지 정확히 확인해요.\n\n결과를 확인하지 못했어요. 요청이 서버에서 처리됐을 수도, 아닐 수도 있어요. 다시 보내지 말고 지금 상태를 먼저 확인해요.\n\n내 연결 상태 확인하기\n연결 없이 계속하기"
+    },
+    {
+      "width": 1440,
+      "name": "F01 claim store_unavailable · result throw → 다시 확인은 result 만 · claim 1회",
+      "pass": true,
+      "detail": [
+        "prepare",
+        "claim",
+        "result",
+        "result"
+      ]
+    },
+    {
+      "width": 1440,
+      "name": "F01 claim store_unavailable · result store_unavailable → trial-link-unknown 유지 · 연결 단정 문구 없음 · linked 0",
+      "pass": true,
+      "detail": "체험 기록을 내 계정에 연결할까요?\n\n연결은 선택이에요. 연결하지 않아도 가입 · 학습은 그대로 이어져요. 먼저 무엇이 연결되는지 정확히 확인해요.\n\n결과를 확인하지 못했어요. 요청이 서버에서 처리됐을 수도, 아닐 수도 있어요. 다시 보내지 말고 지금 상태를 먼저 확인해요.\n\n내 연결 상태 확인하기\n연결 없이 계속하기"
+    },
+    {
+      "width": 1440,
+      "name": "F01 claim store_unavailable · result store_unavailable → 다시 확인은 result 만 · claim 1회",
+      "pass": true,
+      "detail": [
+        "prepare",
+        "claim",
+        "result",
+        "result"
+      ]
     },
     {
       "width": 1440,
@@ -930,8 +1080,12 @@
       "sha256": "ba0079f298a1867febc5d87dab4c2321398c065ae7940f350d9a1525c38f6874"
     },
     {
+      "file": "pc-1280-6c-claim-check-failed.png",
+      "sha256": "d699880736d38ffd34f1177f65120b489da20c565517b183392cb4b6a3bab90c"
+    },
+    {
       "file": "pc-1280-6b-claim-checked-none.png",
-      "sha256": "6391243fe48e0b4488b84aa1f3d439cba1c06aeaad71116dc25af0721689ca75"
+      "sha256": "d699880736d38ffd34f1177f65120b489da20c565517b183392cb4b6a3bab90c"
     },
     {
       "file": "pc-1280-7-result-failed.png",
@@ -955,11 +1109,11 @@
     },
     {
       "file": "pc-1280-11-trial-on-record-failed.png",
-      "sha256": "7150ad345bab54dd93a465be6de4e093152b575b5a1fec860eea8801fcabab76"
+      "sha256": "a0e3a03fa63552e5d25835c08b8d7a22a8cf355ffd1cb8f74ace8c6f4435c918"
     },
     {
       "file": "pc-1280-12-trial-on-saved.png",
-      "sha256": "6f4083da68eb82efde635ae70a26ec6f8c4ae0229e0a5704cb813b195c958d10"
+      "sha256": "b71bf06fdb76921f1f3ab0fc6268933157e2c5d4c55ef942fcdab97b6e9e2d43"
     },
     {
       "file": "pc-1280-13-withdraw-confirm.png",
@@ -1010,8 +1164,12 @@
       "sha256": "b92294b938bf714bdbc6280239137275d8ff0d27b0fb37bed4fa428d573a4117"
     },
     {
+      "file": "pc-1440-6c-claim-check-failed.png",
+      "sha256": "f116cdc7ca14ba664dfda061c7ebb747d3c3d8ea4b6fa83c649e44060a5f27e1"
+    },
+    {
       "file": "pc-1440-6b-claim-checked-none.png",
-      "sha256": "0d671d2979dc8bf6098fa5155356d9b680135a03e9204a289ea74cb7781b45b0"
+      "sha256": "f116cdc7ca14ba664dfda061c7ebb747d3c3d8ea4b6fa83c649e44060a5f27e1"
     },
     {
       "file": "pc-1440-7-result-failed.png",
@@ -1035,11 +1193,11 @@
     },
     {
       "file": "pc-1440-11-trial-on-record-failed.png",
-      "sha256": "da648fa2f8d8a1dd3a1e88139323d9d8848abff4cd42051368c737f2971555e4"
+      "sha256": "dbe1e0d56d7525ef5495abc1b53ac5f2024404133155a41c1c9888943d650519"
     },
     {
       "file": "pc-1440-12-trial-on-saved.png",
-      "sha256": "35051e341d14b20dbc3b4bc1d5f787f96fca52523fcc30da3a7c97e997f5ce57"
+      "sha256": "d8d803279b4b88534d21ad93b6b348c517ad45eb25e57e1bab83a0ab691fe9f5"
     },
     {
       "file": "pc-1440-13-withdraw-confirm.png",
@@ -1055,7 +1213,7 @@
     },
     {
       "file": "pc-1440-15b-withdraw-unconfirmed.png",
-      "sha256": "0064ccf79e9d713a0af5d347d85cae41bfbea7812177e913deb6a182d72a14f2"
+      "sha256": "d015e0264b7f55f5ba8d207383b604c6d6f8a8b503b2265d4d7c3719a5b4eee6"
     },
     {
       "file": "pc-1440-17-user-switch-b.png",
