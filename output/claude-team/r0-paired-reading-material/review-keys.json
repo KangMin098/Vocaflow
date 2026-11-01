@@ -1,0 +1,92 @@
+{
+  "artifact": "R0-PAIRED-READING-MATERIAL-PREP-20261101 v1 review-only keys",
+  "review_only": true,
+  "items": [
+    {
+      "draft_id": "r0pr-draft-grass-main-01",
+      "key": 2,
+      "options": {
+        "1": {
+          "role": "TRUE_BUT_SECONDARY_DETAIL",
+          "reason": "True of the opening, but the spring scene only sets up the expression; most of the excerpt explains and illustrates the idiom.",
+          "quotes": [
+            "Springtime is a time of renewal and growth.",
+            "That idea is what gives us the expression"
+          ]
+        },
+        "2": {
+          "role": "KEY",
+          "reason": "The excerpt names the expression, states its meaning, and gives two usage examples; this integrates the whole excerpt.",
+          "quotes": [
+            "That idea is what gives us the expression “like watching grass grow.”",
+            "We use this expression to describe an experience that is uninteresting."
+          ]
+        },
+        "3": {
+          "role": "EXAMPLE_OVERGENERALIZED",
+          "reason": "One example mentions one politician's two-hour speech; it does not say politicians usually do this, and it is only an illustration of the idiom.",
+          "quotes": [
+            "he gave a two-hour long acceptance speech"
+          ]
+        },
+        "4": {
+          "role": "UNSUPPORTED_COMPARISON",
+          "reason": "The text contrasts how noticeably flowers bloom, not growth speed, and never claims people rarely notice grass for that reason.",
+          "quotes": [
+            "Some flowers bloom in a very noticeable way but that is not the case with grass."
+          ]
+        },
+        "5": {
+          "role": "CONTRADICTED",
+          "reason": "The text says watching grass grow in a field sounds boring, the opposite of relaxing enjoyment.",
+          "quotes": [
+            "That does not sound very interesting. In fact, it sounds really boring."
+          ]
+        }
+      }
+    },
+    {
+      "draft_id": "r0pr-draft-spread-main-01",
+      "key": 4,
+      "options": {
+        "1": {
+          "role": "TRUE_BUT_SECONDARY_DETAIL",
+          "reason": "True of the opening list, but it only sets up the problem of having too much; it is not what the excerpt concludes.",
+          "quotes": [
+            "Many people have family and work responsibilities."
+          ]
+        },
+        "2": {
+          "role": "CONTRADICTED",
+          "reason": "The text warns that working on many projects simultaneously may mean none get done well.",
+          "quotes": [
+            "If we work on many projects simultaneously, or at the same time"
+          ]
+        },
+        "3": {
+          "role": "UNSUPPORTED_RANKING",
+          "reason": "Activities are listed side by side; the text never ranks them.",
+          "quotes": [
+            "We might have religious or community activities."
+          ]
+        },
+        "4": {
+          "role": "KEY",
+          "reason": "Integrates the idiom meaning (taking on too much) with the stated consequences (poor results, stress).",
+          "quotes": [
+            "This expression means we have taken on too much.",
+            "it is possible that none will get done well, if they get done at all",
+            "such multitasking could stress us out"
+          ]
+        },
+        "5": {
+          "role": "DISTORTED_DETAIL",
+          "reason": "The text says health is \"also important\", one item in a list, not the most important.",
+          "quotes": [
+            "Taking care of our health is also important."
+          ]
+        }
+      }
+    }
+  ]
+}
