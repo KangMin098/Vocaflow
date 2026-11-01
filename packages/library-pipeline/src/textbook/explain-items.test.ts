@@ -800,3 +800,53 @@ describe('무관 해설이 본시험에서 역효과 나는 전략을 가르치�
     expect(e.ko).toContain('빼고 읽으면')
   })
 })
+
+describe('explainGrammarFix — 지시어는 머리 명사가 확정될 때만', () => {
+  // 실측 보존 문항(Trees 111eabb1, payload sha 81b5cf4b…) — `while` 은 접속사다.
+  //   예전 해설은 「"while"가 단수이므로 "that"가 맞고」라는 없는 규칙을 적었다.
+  const TREES_STEM =
+    'And they found those while higher tree canopy is generally associated with lower allostatic load, that was not the case for the most vulnerable groups.'
+
+  it('접속사 while 을 명사로 부르지 않는다 — 머리가 없으면 쓰지 않는다', () => {
+    const e = explainGrammarFix({ stem: TREES_STEM }, { rule: 'demonstrative', text: 'that' })
+    expect(e).toBeNull()
+  })
+
+  it('관사·동사 앞의 지시어도 수 근거로 쓰지 않는다', () => {
+    expect(explainGrammarFix({ stem: 'He said those the plan worked well for everyone.' }, { rule: 'demonstrative', text: 'that' })).toBeNull()
+    expect(explainGrammarFix({ stem: 'We knew those was the hardest part of the climb.' }, { rule: 'demonstrative', text: 'that' })).toBeNull()
+  })
+
+  it('바로 뒤 명사의 수로 고친다', () => {
+    const e = explainGrammarFix({ stem: 'Researchers measured these tree near the river last spring.' }, { rule: 'demonstrative', text: 'this' })
+    expect(e).not.toBeNull()
+    expect(e!.ko).toContain('"tree"')
+    expect(e!.ko).toContain('고치면 "Researchers measured this tree near the river last spring." 가 된다.')
+  })
+
+  it('수식어를 건너뛰고 머리 명사를 근거로 쓴다', () => {
+    const e = explainGrammarFix({ stem: 'They studied this protected trees in the city park.' }, { rule: 'demonstrative', text: 'these' })
+    expect(e).not.toBeNull()
+    expect(e!.ko).toContain('"trees"')
+    expect(e!.ko).not.toContain('"protected"')
+    expect(e!.ko).toContain('"this protected trees" 의 "this"')
+    expect(e!.ko).toContain('They studied these protected trees in the city park.')
+  })
+
+  it('형태로 못 가르는 형용사가 끼면 지어내지 않는다', () => {
+    // headNounAt 은 tall 을 머리로 본다 — 수가 맞아 보이므로 설명하지 않는다(null).
+    expect(explainGrammarFix({ stem: 'They studied this tall trees in the city park.' }, { rule: 'demonstrative', text: 'these' })).toBeNull()
+  })
+
+  it('여러 지시어 중 실제로 어긋난 자리만 고친다', () => {
+    const stem = 'This park has these trees, and those tree by the gate is the oldest.'
+    const e = explainGrammarFix({ stem }, { rule: 'demonstrative', text: 'that' })
+    expect(e).not.toBeNull()
+    expect(e!.ko).toContain('This park has these trees, and that tree by the gate is the oldest.')
+  })
+
+  it('정답이 그 자리와 맞지 않으면 쓰지 않는다', () => {
+    // these → this 가 맞는 자리인데 정답이 that 이면 근거가 어긋난다.
+    expect(explainGrammarFix({ stem: 'Researchers measured these tree near the river last spring.' }, { rule: 'demonstrative', text: 'that' })).toBeNull()
+  })
+})

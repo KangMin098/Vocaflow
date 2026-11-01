@@ -537,8 +537,10 @@ export function explainGrammarFix(payload: Json, answerKey: Json): ItemExplanati
   const spec = rule ? RULE_KO[rule] : null
   if (!spec) return null
 
-  // 틀린 자리를 찾는다 — 규칙을 어긴 토큰은 하나뿐이도록 만들어졌다.
   const tokens = stem.split(/\s+/)
+  if (rule === 'demonstrative') return explainDemonstrativeFix(tokens, correct, spec)
+
+  // 틀린 자리를 찾는다 — 규칙을 어긴 토큰은 하나뿐이도록 만들어졌다.
   let wrong = ''
   let next = ''
   for (let i = 0; i < tokens.length - 1; i += 1) {
@@ -548,12 +550,6 @@ export function explainGrammarFix(payload: Json, answerKey: Json): ItemExplanati
     if (!n) continue
     if (rule === 'article' && (w === 'a' || w === 'an')) {
       if (standardArticle(n) !== w) { wrong = raw; next = n; break }
-    }
-    if (rule === 'demonstrative' && ['this', 'that', 'these', 'those'].includes(w)) {
-      const plural = looksPlural(n)
-      if (plural === null) continue
-      const isPluralWord = w === 'these' || w === 'those'
-      if (plural !== isPluralWord) { wrong = raw; next = looksModifier(n) ? '' : n; break }
     }
   }
   if (!wrong) return null
@@ -565,6 +561,66 @@ export function explainGrammarFix(payload: Json, answerKey: Json): ItemExplanati
     `고치면 "${quoteAround(fixed, `${correct} ${next}`, 130)}" 가 된다.`,
   ]
   return finish(parts.join(' '), 'grammar_fix')
+}
+
+/** 지시어 짝 — 수만 바꾼다. 정답이 이 짝이 아니면 수 일치로 설명할 수 없다. */
+const DEMONSTRATIVE_COUNTERPART: Record<string, string> = {
+  this: 'these', these: 'this', that: 'those', those: 'that',
+}
+
+/**
+ * 지시어 고쳐 쓰기 — **머리 명사가 확정될 때만** 수 일치로 설명한다.
+ *
+ * ⚠️ 바로 뒤 낱말에 `looksPlural` 을 대면 안 된다(실측 2026-11-01, Trees 111eabb1).
+ *   `they found those while…` 에서 `while`(접속사)이 –s 로 안 끝나 「단수」로 판정됐고,
+ *   해설이 **「"while"가 단수이므로 "that"가 맞고」** 라는 없는 규칙을 적었다. 그 `that` 은
+ *   지시사가 아니라 명사절 접속사다. 머리 찾기는 생성기의 `headNounAt` 이 정본이다 —
+ *   기능어가 먼저 나오면 명사구가 아니므로 빈 문자열을 준다. 그러면 **쓰지 않는다**(null).
+ *
+ * 정답도 맞물려야 한다: 틀린 지시어의 짝이 정답일 때만 쓴다(수만 다른 짝).
+ * 고친 문장은 **찾은 그 자리 토큰만** 바꿔 만든다 — 같은 낱말의 다른 자리를 고치지 않는다.
+ */
+function explainDemonstrativeFix(
+  tokens: ReadonlyArray<string>,
+  correct: string,
+  spec: { why: (wrong: string, right: string, next: string) => string },
+): ItemExplanation | null {
+  const right = correct.toLowerCase().replace(/[^a-z]/g, '')
+  const lower = (t: string) => t.toLowerCase().replace(/[^a-z']/g, '')
+  for (let i = 0; i < tokens.length - 1; i += 1) {
+    const token = tokens[i] ?? ''
+    const raw = bare(token)
+    const w = raw.toLowerCase()
+    if (!(w in DEMONSTRATIVE_COUNTERPART)) continue
+    // 지시어 뒤에 부호가 붙으면 거기서 명사구가 끊긴다.
+    if (/[^A-Za-z']$/.test(token)) continue
+    const head = headNounAt(tokens, i + 1)
+    if (!head) continue
+    const plural = looksPlural(head)
+    if (plural === null) continue
+    const isPluralWord = w === 'these' || w === 'those'
+    if (plural === isPluralWord) continue
+    // 어긋난 자리를 찾았다 — 정답이 그 짝이 아니면 근거가 맞물리지 않는다.
+    if (DEMONSTRATIVE_COUNTERPART[w] !== right) return null
+    let headIdx = -1
+    for (let k = i + 1; k < Math.min(tokens.length, i + 4); k += 1) {
+      if (lower(tokens[k] ?? '') === head) { headIdx = k; break }
+    }
+    if (headIdx < 0) return null
+    const headWord = bare(tokens[headIdx] ?? '')
+    const replacement = /^[A-Z]/.test(raw) ? right.charAt(0).toUpperCase() + right.slice(1) : right
+    const fixedTokens = [...tokens]
+    fixedTokens[i] = token.replace(raw, replacement)
+    const wrongPhrase = tokens.slice(i, headIdx + 1).map(bare).join(' ')
+    const rightPhrase = fixedTokens.slice(i, headIdx + 1).map(bare).join(' ')
+    const parts: string[] = [
+      `"${wrongPhrase}" 의 "${raw}"${josa(raw, I_GA)} 틀렸다.`,
+      spec.why(raw, replacement, headWord),
+      `고치면 "${quoteAround(fixedTokens.join(' '), rightPhrase, 130)}" 가 된다.`,
+    ]
+    return finish(parts.join(' '), 'grammar_fix')
+  }
+  return null
 }
 
 // ── 영작 배열 ───────────────────────────────────────────────────────

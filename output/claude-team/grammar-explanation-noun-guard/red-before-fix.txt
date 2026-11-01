@@ -1,0 +1,89 @@
+
+ RUN  v1.6.1 D:/workspace/vocaflow-dictation-relisten-recovery/packages/library-pipeline
+
+ ❯ src/textbook/explain-items.test.ts  (68 tests | 5 failed) 38ms
+   ❯ src/textbook/explain-items.test.ts > explainGrammarFix — 지시어는 머리 명사가 확정될 때만 > 접속사 while 을 명사로 부르지 않는다 — 머리가 없으면 쓰지 않는다
+     → expected { …(4) } to be null
+   ❯ src/textbook/explain-items.test.ts > explainGrammarFix — 지시어는 머리 명사가 확정될 때만 > 관사·동사 앞의 지시어도 수 근거로 쓰지 않는다
+     → expected { …(4) } to be null
+   ❯ src/textbook/explain-items.test.ts > explainGrammarFix — 지시어는 머리 명사가 확정될 때만 > 바로 뒤 명사의 수로 고친다
+     → expected '"these tree" 의 "these"가 틀렸다. 지시어는 뒤 명…' not to contain 'these tree'
+   ❯ src/textbook/explain-items.test.ts > explainGrammarFix — 지시어는 머리 명사가 확정될 때만 > 수식어를 건너뛰고 머리 명사를 근거로 쓴다
+     → expected null not to be null
+   ❯ src/textbook/explain-items.test.ts > explainGrammarFix — 지시어는 머리 명사가 확정될 때만 > 정답이 그 자리와 맞지 않으면 쓰지 않는다
+     → expected { …(4) } to be null
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/textbook/explain-items.test.ts > explainGrammarFix — 지시어는 머리 명사가 확정될 때만 > 접속사 while 을 명사로 부르지 않는다 — 머리가 없으면 쓰지 않는다
+AssertionError: expected { …(4) } to be null
+ ❯ src/textbook/explain-items.test.ts:812:15
+    810|   it('접속사 while 을 명사로 부르지 않는다 — 머리가 없으면 쓰지 않는다…
+    811|     const e = explainGrammarFix({ stem: TREES_STEM }, { rule: 'demonst…
+    812|     expect(e).toBeNull()
+       |               ^
+    813|   })
+    814| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  src/textbook/explain-items.test.ts > explainGrammarFix — 지시어는 머리 명사가 확정될 때만 > 관사·동사 앞의 지시어도 수 근거로 쓰지 않는다
+AssertionError: expected { …(4) } to be null
+ ❯ src/textbook/explain-items.test.ts:816:134
+    814| 
+    815|   it('관사·동사 앞의 지시어도 수 근거로 쓰지 않는다', () => {
+    816|     expect(explainGrammarFix({ stem: 'He said those the plan worked we…
+       |                                                                                                                                      ^
+    817|     expect(explainGrammarFix({ stem: 'We knew those was the hardest pa…
+    818|   })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  src/textbook/explain-items.test.ts > explainGrammarFix — 지시어는 머리 명사가 확정될 때만 > 바로 뒤 명사의 수로 고친다
+AssertionError: expected '"these tree" 의 "these"가 틀렸다. 지시어는 뒤 명…' not to contain 'these tree'
+
+- Expected
++ Received
+
+- these tree
++ "these tree" 의 "these"가 틀렸다. 지시어는 뒤 명사의 수에 맞춘다 — "tree"가 단수이므로 "this"가 맞고 "these"는 틀리다. 고치면 "Researchers measured this tree near the river last spring." 가 된다.
+
+ ❯ src/textbook/explain-items.test.ts:825:23
+    823|     expect(e!.ko).toContain('"tree"')
+    824|     expect(e!.ko).toContain('this tree near the river')
+    825|     expect(e!.ko).not.toContain('these tree')
+       |                       ^
+    826|   })
+    827| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  src/textbook/explain-items.test.ts > explainGrammarFix — 지시어는 머리 명사가 확정될 때만 > 수식어를 건너뛰고 머리 명사를 근거로 쓴다
+AssertionError: expected null not to be null
+ ❯ src/textbook/explain-items.test.ts:830:19
+    828|   it('수식어를 건너뛰고 머리 명사를 근거로 쓴다', () => {
+    829|     const e = explainGrammarFix({ stem: 'They studied this tall trees …
+    830|     expect(e).not.toBeNull()
+       |                   ^
+    831|     expect(e!.ko).toContain('"trees"')
+    832|     expect(e!.ko).not.toContain('"tall"이 ')
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  src/textbook/explain-items.test.ts > explainGrammarFix — 지시어는 머리 명사가 확정될 때만 > 정답이 그 자리와 맞지 않으면 쓰지 않는다
+AssertionError: expected { …(4) } to be null
+ ❯ src/textbook/explain-items.test.ts:845:145
+    843|   it('정답이 그 자리와 맞지 않으면 쓰지 않는다', () => {
+    844|     // these → this 가 맞는 자리인데 정답이 that 이면 근거가 어긋난다.
+    845|     expect(explainGrammarFix({ stem: 'Researchers measured these tree …
+       |                                                                                                                                                 ^
+    846|   })
+    847| })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+ Test Files  1 failed (1)
+      Tests  5 failed | 63 passed (68)
+   Start at  19:50:06
+   Duration  800ms (transform 195ms, setup 0ms, collect 252ms, tests 38ms, environment 0ms, prepare 167ms)
+
