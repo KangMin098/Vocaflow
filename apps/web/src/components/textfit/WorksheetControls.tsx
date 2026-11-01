@@ -23,15 +23,27 @@ const MODES: ReadonlyArray<{ key: WorksheetMode; label: string; hint: string }> 
   { key: 'quiz', label: '빈칸 확인', hint: '뜻을 비운 쪽지시험' },
 ]
 
+/** 지문 판면을 함께 인쇄할지 — 기본은 꺼짐. 원문이 없는 결과(공유)에서는 고를 수 없다. */
+export interface PassagePrintChoice {
+  available: boolean
+  checked: boolean
+  onChange: (on: boolean) => void
+  /** 고를 수 없는 이유 — 원문이 없는 결과인가, 아직 지금 원문의 결과가 확정되지 않았나(분석 중·오류). */
+  unavailable?: 'no-source' | 'not-ready'
+}
+
 export function WorksheetControls({
   mode,
   onModeChange,
   wordCount,
+  passage,
 }: {
   mode: WorksheetMode
   onModeChange: (m: WorksheetMode) => void
   wordCount: number
+  passage?: PassagePrintChoice
 }) {
+  const withPassage = passage?.available === true && passage.checked
   if (wordCount === 0) return null
 
   function print() {
@@ -50,7 +62,7 @@ export function WorksheetControls({
           수업에 쓰기
         </h2>
         <p className="m-0 font-mono text-[10.5px] text-[var(--t3)]">
-          낱말 {wordCount}개 · A4
+          {withPassage ? '지문 1장 + ' : ''}낱말 {wordCount}개 · A4
         </p>
       </div>
 
@@ -77,9 +89,38 @@ export function WorksheetControls({
         })}
       </div>
 
-      <p className="m-0 font-body text-[12.5px] leading-[1.65] text-[var(--t2)]">
-        {MODES.find((m) => m.key === mode)?.hint} — <b>지문은 인쇄되지 않아요.</b> 붙여넣은 글은
-        저장하지 않고, 낱말과 뜻만 옮깁니다.
+      {passage && (
+        <label
+          className={`flex min-h-11 w-fit items-center gap-2.5 font-body text-[13px] text-[var(--t1)] ${
+            passage.available ? 'cursor-pointer' : 'cursor-not-allowed text-[var(--t3)]'
+          }`}
+        >
+          <input
+            type="checkbox"
+            checked={passage.available && passage.checked}
+            disabled={!passage.available}
+            onChange={(e) => passage.onChange(e.target.checked)}
+            className="h-5 w-5 accent-[var(--p)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--p)] disabled:cursor-not-allowed"
+          />
+          지문 판면도 첫 장에 함께 인쇄
+        </label>
+      )}
+
+      <p className="m-0 break-keep font-body text-[12.5px] leading-[1.65] text-[var(--t2)]">
+        {withPassage ? '지문 1장 + ' : ''}
+        {MODES.find((m) => m.key === mode)?.hint} —{' '}
+        {withPassage ? (
+          <b>위 판면(지문)이 첫 장으로 인쇄돼요.</b>
+        ) : passage && !passage.available ? (
+          <b>
+            {passage.unavailable === 'no-source'
+              ? '원문이 없는 결과라 지문은 인쇄되지 않아요.'
+              : '지금 지문의 결과가 확정되면 고를 수 있어요 — 지금은 지문이 인쇄되지 않아요.'}
+          </b>
+        ) : (
+          <b>지문은 인쇄되지 않아요.</b>
+        )}{' '}
+        붙여넣은 글은 저장하지 않습니다.
       </p>
 
       <button

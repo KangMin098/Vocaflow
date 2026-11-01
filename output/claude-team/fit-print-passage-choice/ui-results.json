@@ -1,0 +1,393 @@
+{
+ "total": 58,
+ "passed": 58,
+ "failed": 0,
+ "results": [
+  {
+   "name": "baseline-9bbd954c3 copy says passage not printed",
+   "ok": true,
+   "detail": "목록 1장 + 빈칸 1장 — 지문은 인쇄되지 않아요. 붙여넣은 글은 저장하지 않고, 낱말과 뜻만 옮깁니다."
+  },
+  {
+   "name": "baseline-9bbd954c3 print DOM nevertheless contains passage",
+   "ok": true,
+   "detail": "Scientistshavelongassumedthatmemorydecaysatapredictableratebutrecentevidencesugg"
+  },
+  {
+   "name": "sample default unchecked @1280",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "sample default print excludes passage @1280",
+   "ok": true,
+   "detail": 2
+  },
+  {
+   "name": "sample default copy @1280",
+   "ok": true,
+   "detail": "목록 1장 + 빈칸 1장 — 지문은 인쇄되지 않아요. 붙여넣은 글은 저장하지 않습니다."
+  },
+  {
+   "name": "checkbox reached by Tab + visible focus + 44px label @1280",
+   "ok": true,
+   "detail": {
+    "tag": "INPUT",
+    "type": "checkbox",
+    "text": "지문 판면도 첫 장에 함께 인쇄",
+    "outline": true,
+    "shadow": false,
+    "ow": "2px",
+    "oc": "rgb(15, 37, 64)",
+    "h": 20,
+    "labelH": 44
+   }
+  },
+  {
+   "name": "Space checks @1280",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "checked print includes exact sample passage @1280",
+   "ok": true,
+   "detail": "Scientistshavelongassumedthatmemorydecaysatapredictablerateb"
+  },
+  {
+   "name": "checked copy/count consistent @1280",
+   "ok": true,
+   "detail": {
+    "hdr": "지문 1장 + 낱말 30개 · A4",
+    "copy1": "지문 1장 + 목록 1장 + 빈칸 1장 — 위 판면(지문)이 첫 장으로 인쇄돼요. 붙여넣은 글은 저장하지 않습니다."
+   }
+  },
+  {
+   "name": "mode 어휘 목록 checked: passage + 1 word section(s) (ClassSheet print is not a section) @1280",
+   "ok": true,
+   "detail": 1
+  },
+  {
+   "name": "mode 빈칸 확인 checked: passage + 1 word section(s) (ClassSheet print is not a section) @1280",
+   "ok": true,
+   "detail": 1
+  },
+  {
+   "name": "mode 둘 다 checked: passage + 2 word section(s) (ClassSheet print is not a section) @1280",
+   "ok": true,
+   "detail": 2
+  },
+  {
+   "name": "print media only sheet, no overflow @1280",
+   "ok": true,
+   "detail": {
+    "sheet": "block",
+    "root": "none",
+    "over": false
+   }
+  },
+  {
+   "name": "uncheck removes passage @1280",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "print button focus @1280",
+   "ok": true,
+   "detail": {
+    "tag": "BUTTON",
+    "type": "button",
+    "text": "인쇄 · PDF 저장",
+    "outline": true,
+    "shadow": false,
+    "ow": "2px",
+    "oc": "rgb(15, 37, 64)",
+    "h": 44,
+    "labelH": null
+   }
+  },
+  {
+   "name": "window.print double once @1280",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "B first paint: no prior opt-in, disabled, no old passage @1280",
+   "ok": true,
+   "detail": {
+    "checked": false,
+    "enabled": false,
+    "sampleInPrint": false
+   }
+  },
+  {
+   "name": "B accepted: available but unchecked, excluded @1280",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "B checked prints exact B, not sample @1280",
+   "ok": true,
+   "detail": "Photosynthesistransformssunlightintochemicalenergywithinchlo"
+  },
+  {
+   "name": "C pending: disabled, nothing from B or C printed @1280",
+   "ok": true,
+   "detail": {
+    "checked": false,
+    "enabled": false,
+    "t": "어휘 목록학년 ____ 반 ____ 이름 ____________수능 심화"
+   }
+  },
+  {
+   "name": "C accepted: unchecked, excluded @1280",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "back to sample: no resurrection @1280",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "pending copy is not-ready (not \"no source\") @1280",
+   "ok": true,
+   "detail": "목록 1장 + 빈칸 1장 — 지금 지문의 결과가 확정되면 고를 수 있어요 — 지금은 지문이 인쇄되지 않아요. 붙여넣은 글은 저장하지 않습니다."
+  },
+  {
+   "name": "pending -> sample: checkbox available + unchecked @1280",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "late old response cannot override sample choice @1280",
+   "ok": true,
+   "detail": {
+    "checked": true,
+    "enabled": true,
+    "t": "Scientistshavelongassumedthatmemorydecay"
+   }
+  },
+  {
+   "name": "sample choice not resurrected after A->B->A @1280",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "no new network paths (only /api/fit + analytics) @1280",
+   "ok": true,
+   "detail": [
+    "/api/analytics/event",
+    "/api/analytics/event",
+    "/api/analytics/event",
+    "/api/fit",
+    "/api/analytics/event",
+    "/api/fit",
+    "/api/analytics/event",
+    "/api/fit"
+   ]
+  },
+  {
+   "name": "shared: checkbox disabled + unchecked @1280",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "shared: copy explains no source @1280",
+   "ok": true,
+   "detail": "목록 1장 + 빈칸 1장 — 원문이 없는 결과라 지문은 인쇄되지 않아요. 붙여넣은 글은 저장하지 않습니다."
+  },
+  {
+   "name": "shared: print has word pages only @1280",
+   "ok": true,
+   "detail": 2
+  },
+  {
+   "name": "sample default unchecked @1440",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "sample default print excludes passage @1440",
+   "ok": true,
+   "detail": 2
+  },
+  {
+   "name": "sample default copy @1440",
+   "ok": true,
+   "detail": "목록 1장 + 빈칸 1장 — 지문은 인쇄되지 않아요. 붙여넣은 글은 저장하지 않습니다."
+  },
+  {
+   "name": "checkbox reached by Tab + visible focus + 44px label @1440",
+   "ok": true,
+   "detail": {
+    "tag": "INPUT",
+    "type": "checkbox",
+    "text": "지문 판면도 첫 장에 함께 인쇄",
+    "outline": true,
+    "shadow": false,
+    "ow": "2px",
+    "oc": "rgb(15, 37, 64)",
+    "h": 20,
+    "labelH": 44
+   }
+  },
+  {
+   "name": "Space checks @1440",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "checked print includes exact sample passage @1440",
+   "ok": true,
+   "detail": "Scientistshavelongassumedthatmemorydecaysatapredictablerateb"
+  },
+  {
+   "name": "checked copy/count consistent @1440",
+   "ok": true,
+   "detail": {
+    "hdr": "지문 1장 + 낱말 30개 · A4",
+    "copy1": "지문 1장 + 목록 1장 + 빈칸 1장 — 위 판면(지문)이 첫 장으로 인쇄돼요. 붙여넣은 글은 저장하지 않습니다."
+   }
+  },
+  {
+   "name": "mode 어휘 목록 checked: passage + 1 word section(s) (ClassSheet print is not a section) @1440",
+   "ok": true,
+   "detail": 1
+  },
+  {
+   "name": "mode 빈칸 확인 checked: passage + 1 word section(s) (ClassSheet print is not a section) @1440",
+   "ok": true,
+   "detail": 1
+  },
+  {
+   "name": "mode 둘 다 checked: passage + 2 word section(s) (ClassSheet print is not a section) @1440",
+   "ok": true,
+   "detail": 2
+  },
+  {
+   "name": "print media only sheet, no overflow @1440",
+   "ok": true,
+   "detail": {
+    "sheet": "block",
+    "root": "none",
+    "over": false
+   }
+  },
+  {
+   "name": "uncheck removes passage @1440",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "print button focus @1440",
+   "ok": true,
+   "detail": {
+    "tag": "BUTTON",
+    "type": "button",
+    "text": "인쇄 · PDF 저장",
+    "outline": true,
+    "shadow": false,
+    "ow": "2px",
+    "oc": "rgb(15, 37, 64)",
+    "h": 44,
+    "labelH": null
+   }
+  },
+  {
+   "name": "window.print double once @1440",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "B first paint: no prior opt-in, disabled, no old passage @1440",
+   "ok": true,
+   "detail": {
+    "checked": false,
+    "enabled": false,
+    "sampleInPrint": false
+   }
+  },
+  {
+   "name": "B accepted: available but unchecked, excluded @1440",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "B checked prints exact B, not sample @1440",
+   "ok": true,
+   "detail": "Photosynthesistransformssunlightintochemicalenergywithinchlo"
+  },
+  {
+   "name": "C pending: disabled, nothing from B or C printed @1440",
+   "ok": true,
+   "detail": {
+    "checked": false,
+    "enabled": false,
+    "t": "어휘 목록학년 ____ 반 ____ 이름 ____________수능 심화"
+   }
+  },
+  {
+   "name": "C accepted: unchecked, excluded @1440",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "back to sample: no resurrection @1440",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "pending copy is not-ready (not \"no source\") @1440",
+   "ok": true,
+   "detail": "목록 1장 + 빈칸 1장 — 지금 지문의 결과가 확정되면 고를 수 있어요 — 지금은 지문이 인쇄되지 않아요. 붙여넣은 글은 저장하지 않습니다."
+  },
+  {
+   "name": "pending -> sample: checkbox available + unchecked @1440",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "late old response cannot override sample choice @1440",
+   "ok": true,
+   "detail": {
+    "checked": true,
+    "enabled": true,
+    "t": "Scientistshavelongassumedthatmemorydecay"
+   }
+  },
+  {
+   "name": "sample choice not resurrected after A->B->A @1440",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "no new network paths (only /api/fit + analytics) @1440",
+   "ok": true,
+   "detail": [
+    "/api/analytics/event",
+    "/api/analytics/event",
+    "/api/analytics/event",
+    "/api/fit",
+    "/api/analytics/event",
+    "/api/fit",
+    "/api/analytics/event",
+    "/api/fit"
+   ]
+  },
+  {
+   "name": "shared: checkbox disabled + unchecked @1440",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "shared: copy explains no source @1440",
+   "ok": true,
+   "detail": "목록 1장 + 빈칸 1장 — 원문이 없는 결과라 지문은 인쇄되지 않아요. 붙여넣은 글은 저장하지 않습니다."
+  },
+  {
+   "name": "shared: print has word pages only @1440",
+   "ok": true,
+   "detail": 2
+  }
+ ]
+}
