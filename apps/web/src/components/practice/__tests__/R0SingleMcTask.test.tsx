@@ -9,7 +9,7 @@ import { chromium, type Browser, type Page } from '@playwright/test'
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest'
 
 const WEB = resolve(__dirname, '../../../..')
-const SRC = resolve(WEB, 'src/components/practice/R0SingleMcTask.tsx')
+const SRC = process.env.R0_TASK_SRC ? resolve(process.env.R0_TASK_SRC) : resolve(WEB, 'src/components/practice/R0SingleMcTask.tsx')
 
 const vitestRequire = createRequire(createRequire(resolve(WEB, 'package.json')).resolve('vitest/package.json'))
 interface Resolved { path: string; namespace?: string }
@@ -28,11 +28,20 @@ import { R0SingleMcTask } from '__src__'
 window.__calls = []
 const call = (kind) => (req) => new Promise((resolve, reject) => { window.__calls.push({ kind, req: JSON.parse(JSON.stringify(req)), resolve, reject }) })
 let root = null
-window.__mount = ({ routed = true, read = true, noAdapter = false, ...props }) => {
+// syncThrow: 어댑터 호출 자체가 동기로 던진다(호출 기록은 남긴다)
+const thrower = (kind) => (req) => { window.__calls.push({ kind, req: JSON.parse(JSON.stringify(req)), resolve() {}, reject() {} }); throw new Error('transport unavailable') }
+window.__mount = ({ routed = true, read = true, noAdapter = false, syncThrow = null, ...props }) => {
   if (!root) root = createRoot(document.getElementById('root'))
-  const adapter = noAdapter ? undefined : { routed, submit: routed ? call('submit') : undefined, readStatus: read ? call('read') : undefined }
+  const adapter = noAdapter ? undefined : {
+    routed,
+    submit: routed ? (syncThrow === 'submit' ? thrower('submit') : call('submit')) : undefined,
+    readStatus: read ? (syncThrow === 'read' ? thrower('read') : call('read')) : undefined,
+  }
   flushSync(() => root.render(createElement('div', { style: { maxWidth: '720px', margin: '0 auto', padding: '32px 24px' } }, createElement(R0SingleMcTask, { ...props, adapter }))))
 }
+// 붙잡아 둔 핸들러 — 지금 그 요소의 React props.onClick 을 보관했다가 화면이 바뀐 뒤 직접 부른다
+window.__keep = (sel) => { const el = [...document.querySelectorAll('button')].find((b) => b.textContent.trim() === sel); const k = Object.keys(el).find((x) => x.startsWith('__reactProps$')); window.__kept = el[k].onClick }
+window.__callKept = () => window.__kept({ preventDefault() {} })
 window.__unmount = () => { flushSync(() => root.unmount()); root = null }
 window.__ready = true`
 
@@ -317,4 +326,87 @@ describe('결속 교체 · 늦은 응답', () => {
     await tick()
     expect((await calls()).length).toBe(2)
   })
+})
+
+describe('F01 — 동기 throw 도 미확정으로', () => {
+  it('submit 이 동기로 던지면 대기에 갇히지 않고 첫 응답 유지 · 미확정 · 같은 시도 상태 확인', async () => {
+    await mount({ ...BASE, syncThrow: 'submit' })
+    await answer(4)
+    expect(await text()).not.toContain('보내는 중')
+    expect(await text()).toContain('4번 응답이 처리됐는지 확인하지 못했어요')
+    expect(await checked()).toEqual([false, false, false, true, false])
+    expect(await submitBtn().isDisabled()).toBe(true)
+    await page.getByRole('button', { name: '이 응답의 상태 확인' }).click()
+    await tick()
+    const cs = await calls()
+    expect(cs.map((c) => c.kind)).toEqual(['submit', 'read'])
+    expect(cs[1].req).toEqual(cs[0].req)
+    await resolveCall(1, receipt({ chosen: 4 }))
+    await tick()
+    expect(await text()).toContain('이 문항의 기준을 충족했어요')
+  })
+
+  it('readStatus 가 동기로 던지면 reading 이 풀리고 다시 확인할 수 있다', async () => {
+    await mount({ ...BASE, syncThrow: 'read' })
+    await answer(2)
+    await rejectCall(0)
+    await tick()
+    await page.getByRole('button', { name: '이 응답의 상태 확인' }).click()
+    await tick()
+    expect(await text()).toContain('아직도 확인하지 못했어요')
+    const again = page.getByRole('button', { name: '이 응답의 상태 확인' })
+    expect(await again.isEnabled()).toBe(true)
+    expect(await again.getAttribute('aria-busy')).toBeNull()
+    await again.click()
+    await tick()
+    expect((await calls()).map((c) => c.kind)).toEqual(['submit', 'read', 'read'])
+  })
+})
+
+describe('F02 — 붙잡힌 옛 핸들러는 진입에서 막힌다', () => {
+  const keep = (label: string) => page.evaluate((l) => (window as unknown as { __keep: (s: string) => void }).__keep(l), label)
+  const callKept = () => page.evaluate(() => (window as unknown as { __callKept: () => void }).__callKept())
+
+  for (const [name, next] of [
+    ['A→B 출처 교체', { ...BASE, item: ITEM_B }],
+    ['A→시도 교체', { ...BASE, attemptId: 'att-2' }],
+    ['A→보는 맥락 교체', { ...BASE, viewerContext: 'ctx-2' }],
+    ['A→hold', { ...BASE, eligibility: 'hold' }],
+    ['A→unknown 적격', { ...BASE, eligibility: 'unknown' }],
+    ['A→연결 안 됨', { ...BASE, routed: false }],
+    ['A→언마운트', null],
+  ] as const) {
+    it(`제출 핸들러: ${name} 뒤 호출 → 어댑터 0 · 상태 변화 0`, async () => {
+      await mount(BASE)
+      await choice(3).click()
+      await keep('제출')
+      if (next) await mount(next)
+      else await page.evaluate(() => (window as unknown as W).__unmount())
+      const before = next ? await text() : ''
+      await callKept()
+      await tick()
+      expect(await calls()).toEqual([])
+      if (next) expect(await text()).toBe(before)
+    })
+  }
+
+  for (const [name, next] of [
+    ['A→B 출처 교체', { ...BASE, item: ITEM_B }],
+    ['A→hold', { ...BASE, eligibility: 'hold' }],
+    ['A→연결 안 됨', { ...BASE, routed: false }],
+    ['A→언마운트', null],
+  ] as const) {
+    it(`상태 확인 핸들러: ${name} 뒤 호출 → readStatus 0`, async () => {
+      await mount(BASE)
+      await answer(3)
+      await rejectCall(0)
+      await tick()
+      await keep('이 응답의 상태 확인')
+      if (next) await mount(next)
+      else await page.evaluate(() => (window as unknown as W).__unmount())
+      await callKept()
+      await tick()
+      expect((await calls()).map((c) => c.kind)).toEqual(['submit'])
+    })
+  }
 })

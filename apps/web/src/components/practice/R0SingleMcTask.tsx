@@ -59,6 +59,15 @@ interface TaskState {
 
 let seqCounter = 0
 
+/** 동기 throw 도 거부된 Promise 로 — 호출 자체가 던지면 .then 사슬 밖으로 새어 대기에 갇힌다 */
+function invoke(f: () => Promise<unknown>): Promise<unknown> {
+  try {
+    return Promise.resolve(f())
+  } catch (e) {
+    return Promise.reject(e)
+  }
+}
+
 const NOTE = 'm-0 font-body text-[13px] leading-relaxed break-keep'
 const BOX = 'flex flex-col gap-2 rounded-[var(--r-md)] border p-4'
 const ACTION =
@@ -86,6 +95,7 @@ export function R0SingleMcTask({ item, viewerContext, attemptId, eligibility, ad
   const [state, setState] = useState<TaskState | null>(null)
   // 같은 프레임 두 번째 클릭 · Enter · Space 는 state 가 바뀌기 전에 들어온다 — 세대별 ref 잠금
   const dispatched = useRef<Generation | null>(null)
+  const reading = useRef<Generation | null>(null)
   const alive = useRef(true)
   useEffect(() => {
     alive.current = true
@@ -96,6 +106,12 @@ export function R0SingleMcTask({ item, viewerContext, attemptId, eligibility, ad
 
   const current = state && state.gen === gen ? state : null
   const isCurrent = (g: Generation) => alive.current && genRef.current === g
+
+  // 마지막 렌더의 진입 조건 — 붙잡혀 있던 옛 핸들러도 이 값으로 진입을 판정한다(세대 · 적격 · 연결)
+  const live = useRef<{ gen: Generation; open: boolean; adapter: R0SingleMcAdapter }>({ gen, open: false, adapter })
+  live.current = { gen, open: !!binding && eligibility === 'eligible' && adapter.routed && !!adapter.submit, adapter }
+  /** 핸들러 진입 가드 — 잠금 · state · 어댑터 호출보다 먼저 */
+  const mayEnter = (g: Generation) => alive.current && live.current.gen === g && genRef.current === g && live.current.open
 
   if (!display || !binding) {
     return <Hold title="이 과제를 열 수 없어요">문항 정보가 갖춰지지 않았어요. 준비되면 다시 열립니다.</Hold>
@@ -111,7 +127,6 @@ export function R0SingleMcTask({ item, viewerContext, attemptId, eligibility, ad
     return <Hold title="응답을 받을 연결이 없어요">이 화면은 아직 응답을 보낼 곳에 연결되지 않았어요.</Hold>
   }
 
-  const submit = adapter.submit
   const readStatus = adapter.readStatus
   const b = binding
 
@@ -129,27 +144,41 @@ export function R0SingleMcTask({ item, viewerContext, attemptId, eligibility, ad
 
   function handleSubmit({ choice }: { choice: number }) {
     const g = gen
-    if (dispatched.current === g) return
+    if (!mayEnter(g) || dispatched.current === g) return
+    const submit = live.current.adapter.submit
+    if (!submit) return
     dispatched.current = g
     if (!isValidChoice(choice)) {
       setState({ gen: g, chosen: choice, phase: { kind: 'invalid' } })
       return
     }
     setState({ gen: g, chosen: choice, phase: { kind: 'pending' } })
-    submit({ binding: b, chosen: choice }).then(
+    invoke(() => submit({ binding: b, chosen: choice })).then(
       (raw) => settle(g, choice, raw, false),
       () => isCurrent(g) && setState({ gen: g, chosen: choice, phase: { kind: 'unknown', reading: false, checkedAgain: false } }),
     )
   }
 
   function handleRead() {
-    if (!current || current.phase.kind !== 'unknown' || current.phase.reading || !readStatus) return
     const g = gen
+    if (!mayEnter(g)) return
+    const read = live.current.adapter.readStatus
+    if (!current || current.phase.kind !== 'unknown' || current.phase.reading || !read || reading.current === g) return
+    reading.current = g
+    const release = () => {
+      if (reading.current === g) reading.current = null
+    }
     const chosen = current.chosen
     setState({ gen: g, chosen, phase: { kind: 'unknown', reading: true, checkedAgain: current.phase.checkedAgain } })
-    readStatus({ binding: b, chosen }).then(
-      (raw) => settle(g, chosen, raw, true),
-      () => isCurrent(g) && setState({ gen: g, chosen, phase: { kind: 'unknown', reading: false, checkedAgain: true } }),
+    invoke(() => read({ binding: b, chosen })).then(
+      (raw) => {
+        release()
+        settle(g, chosen, raw, true)
+      },
+      () => {
+        release()
+        if (isCurrent(g)) setState({ gen: g, chosen, phase: { kind: 'unknown', reading: false, checkedAgain: true } })
+      },
     )
   }
 
