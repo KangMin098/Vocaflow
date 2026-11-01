@@ -24,15 +24,22 @@
 import { useMemo, useState } from 'react'
 import { Printer } from 'lucide-react'
 
-import { PrintSheet, type SheetMode, type SheetRow } from '@/components/worksheet/PrintSheet'
+import {
+  MAX_SHEET_ROWS,
+  planSheetPages,
+  PrintSheet,
+  type SheetMode,
+  type SheetRow,
+} from '@/components/worksheet/PrintSheet'
 import type { AssignmentWord } from '@/lib/teacher/assignment-actions'
 import type { TeacherClass } from '@/lib/teacher/class-actions'
 import { inviteUrl } from '@/lib/teacher/invite-link'
 
-const MODES: ReadonlyArray<{ key: SheetMode; label: string; hint: string }> = [
-  { key: 'both', label: '둘 다', hint: '목록 1장 + 빈칸 1장' },
-  { key: 'list', label: '어휘 목록', hint: '뜻이 적힌 나눠 주는 유인물' },
-  { key: 'quiz', label: '빈칸 확인', hint: '뜻을 비운 쪽지시험' },
+// 장 수는 고르는 낱말 수에 따라 달라진다 — 상수로 적지 않고 실제 장 계획에서 센다.
+const MODES: ReadonlyArray<{ key: SheetMode; label: string; hint: (pages: number) => string }> = [
+  { key: 'both', label: '둘 다', hint: (n) => `목록 ${n}장 + 빈칸 ${n}장` },
+  { key: 'list', label: '어휘 목록', hint: (n) => `뜻이 적힌 나눠 주는 유인물 ${n}장` },
+  { key: 'quiz', label: '빈칸 확인', hint: (n) => `뜻을 비운 쪽지시험 ${n}장` },
 ]
 
 export function ClassWorksheet({
@@ -61,13 +68,17 @@ export function ClassWorksheet({
 
   if (rows.length === 0) return null
 
+  // 고른 낱말을 **전부** 싣는다 — 24개가 넘으면 장을 나눈다(PrintSheet 의 `paginate`).
+  const perKind = planSheetPages(rows, 'list', true).length
+  const sheets = planSheetPages(rows, mode, true).length
+
   const origin = typeof window === 'undefined' ? '' : window.location.origin
   const qr = chosen ? { url: inviteUrl(origin, chosen.invite_code), caption: '우리 반에\n들어오기' } : null
 
   const meta = [
     title?.trim() || null,
     chosen ? chosen.name : null,
-    `낱말 ${Math.min(rows.length, 24)}개`,
+    `낱말 ${rows.length}개`,
   ]
     .filter(Boolean)
     .join(' · ')
@@ -81,7 +92,9 @@ export function ClassWorksheet({
         <h3 className="m-0 font-display text-[13px] font-[700] text-[var(--t1)]">
           유인물로 뽑기
         </h3>
-        <span className="font-mono text-[10.5px] text-[var(--t3)]">A4 · 낱말 {Math.min(rows.length, 24)}개</span>
+        <span aria-live="polite" className="font-mono text-[10.5px] text-[var(--t3)]">
+          A4 {sheets}장 · 낱말 {rows.length}개
+        </span>
       </div>
 
       {classes.length > 1 && (
@@ -92,7 +105,7 @@ export function ClassWorksheet({
           <select
             value={chosen?.id ?? ''}
             onChange={(e) => setClassId(e.target.value)}
-            className="h-11 rounded-[var(--r-md)] border border-[var(--bd)] bg-[var(--bg)] px-3 font-body text-[13.5px] text-[var(--t1)] focus:border-[var(--p)] focus:outline-none"
+            className="h-11 rounded-[var(--r-md)] border border-[var(--bd)] bg-[var(--bg)] px-3 font-body text-[13.5px] text-[var(--t1)] focus:border-[var(--p)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--p)]"
           >
             {classes.map((c) => (
               <option key={c.id} value={c.id}>
@@ -112,7 +125,7 @@ export function ClassWorksheet({
               type="button"
               role="radio"
               aria-checked={on}
-              title={m.hint}
+              title={m.hint(perKind)}
               onClick={() => setMode(m.key)}
               className={`inline-flex min-h-11 items-center rounded-[var(--r-md)] border px-4 font-display text-[13px] font-[600] transition-colors duration-[var(--dur-normal)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--p)] motion-reduce:transition-none ${
                 on
@@ -139,6 +152,11 @@ export function ClassWorksheet({
         <b>지문은 인쇄되지 않아요.</b>
       </p>
 
+      <p className="m-0 break-keep font-body text-[12.5px] leading-[1.65] text-[var(--t2)]">
+        {MODES.find((m) => m.key === mode)?.hint(perKind)}
+        {perKind > 1 && ` · 한 장에 ${MAX_SHEET_ROWS}개씩, 번호는 1–${rows.length}로 이어져요.`}
+      </p>
+
       <button
         type="button"
         onClick={() => window.setTimeout(() => window.print(), 0)}
@@ -156,6 +174,7 @@ export function ClassWorksheet({
         mode={mode}
         qr={qr}
         showMarkColumn={false}
+        paginate
       />
     </section>
   )

@@ -59,9 +59,54 @@ export interface PrintSheetProps {
    * 없으면 예전과 같다(교사 학급 학습지는 쓰지 않는다).
    */
   prelude?: ReactNode
+  /**
+   * 24줄을 넘는 낱말을 **여러 장으로 나눠 전부** 싣는가(기본 `false` — 예전처럼 앞 24개만).
+   * 켜면 목록 장들 → 빈칸 장들 순서로 나오고, 번호는 장을 넘어 1..N 으로 이어진다 —
+   * 목록 7번과 빈칸 7번이 같은 낱말이어야 채점이 된다.
+   */
+  paginate?: boolean
 }
 
-export function PrintSheet({
+/** 종이 한 장 — 뜻을 싣는지 · 몇 번부터 · 어떤 낱말들 · 같은 종류 안에서 몇째 장인지. */
+export interface SheetPagePlan {
+  answers: boolean
+  /** 이 장 첫 줄의 0-기준 위치. 번호는 `start + i + 1`. */
+  start: number
+  rows: SheetRow[]
+  /** 같은 종류(목록 또는 빈칸) 안에서 0-기준 순서와 전체 장 수. */
+  index: number
+  total: number
+}
+
+/**
+ * 어떤 장이 어떤 순서로 나오는지 — 그리는 것과 세는 것(화면의 「몇 장」)이 같은 계산을 본다.
+ * 입력 `rows` 는 고치지 않는다.
+ */
+export function planSheetPages(rows: readonly SheetRow[], mode: SheetMode, paginate = false): SheetPagePlan[] {
+  const source = paginate ? rows : rows.slice(0, MAX_SHEET_ROWS)
+  const chunks: { start: number; rows: SheetRow[] }[] = []
+  for (let start = 0; start < source.length; start += MAX_SHEET_ROWS) {
+    chunks.push({ start, rows: source.slice(start, start + MAX_SHEET_ROWS) })
+  }
+  const kinds: boolean[] = []
+  if (mode === 'list' || mode === 'both') kinds.push(true)
+  if (mode === 'quiz' || mode === 'both') kinds.push(false)
+  return kinds.flatMap((answers) =>
+    chunks.map((c, index) => ({ answers, start: c.start, rows: c.rows, index, total: chunks.length })),
+  )
+}
+
+export function PrintSheet(props: PrintSheetProps) {
+  // portal 은 DOM 이 있어야 한다 — 서버 렌더에서는 아무것도 그리지 않는다.
+  const [mounted, setMounted] = useState(false)
+  useEffect(() => setMounted(true), [])
+
+  if (!mounted || planSheetPages(props.rows, props.mode, props.paginate).length === 0) return null
+  return createPortal(<PrintSheetPages {...props} />, document.body)
+}
+
+/** portal 안에 들어가는 종이 묶음 — portal 없이도 그려 볼 수 있게 따로 둔다. */
+export function PrintSheetPages({
   heading,
   meta,
   rows,
@@ -70,39 +115,38 @@ export function PrintSheet({
   qr,
   showMarkColumn = true,
   prelude,
+  paginate = false,
 }: PrintSheetProps) {
-  // portal 은 DOM 이 있어야 한다 — 서버 렌더에서는 아무것도 그리지 않는다.
-  const [mounted, setMounted] = useState(false)
-  useEffect(() => setMounted(true), [])
+  const pages = planSheetPages(rows, mode, paginate)
+  if (pages.length === 0) return null
+  const totalRows = paginate ? rows.length : pages[0].rows.length
 
-  const capped = rows.slice(0, MAX_SHEET_ROWS)
-  if (!mounted || capped.length === 0) return null
-
-  const showList = mode === 'list' || mode === 'both'
-  const showQuiz = mode === 'quiz' || mode === 'both'
-
-  const page = (answers: boolean) => (
-    <Page
-      title={answers ? heading.list : heading.quiz}
-      meta={meta}
-      rows={capped}
-      answers={answers}
-      legend={legend}
-      qr={qr ?? null}
-      showMarkColumn={showMarkColumn}
-    />
-  )
-
-  return createPortal(
+  return (
     // 화면에서는 `hidden`, 인쇄에서만 `.vf-sheet` 규칙이 켠다.
     <div className="vf-sheet hidden" aria-hidden>
       {prelude}
-      {showList && <div className={prelude ? 'vf-page-break' : undefined}>{page(true)}</div>}
-      {showQuiz && (
-        <div className={showList || prelude ? 'vf-page-break' : undefined}>{page(false)}</div>
-      )}
-    </div>,
-    document.body,
+      {pages.map((p, i) => (
+        <div
+          key={`${p.answers ? 'list' : 'quiz'}-${p.index}`}
+          className={i > 0 || prelude ? 'vf-page-break' : undefined}
+        >
+          <Page
+            title={p.answers ? heading.list : heading.quiz}
+            meta={
+              paginate
+                ? `${meta} · ${p.start + 1}–${p.start + p.rows.length}번 / ${totalRows}개 · ${p.index + 1}/${p.total}장`
+                : meta
+            }
+            rows={p.rows}
+            start={p.start}
+            answers={p.answers}
+            legend={legend}
+            qr={qr ?? null}
+            showMarkColumn={showMarkColumn}
+          />
+        </div>
+      ))}
+    </div>
   )
 }
 
@@ -110,6 +154,7 @@ function Page({
   title,
   meta,
   rows,
+  start,
   answers,
   legend,
   qr,
@@ -118,6 +163,8 @@ function Page({
   title: string
   meta: string
   rows: SheetRow[]
+  /** 장을 넘어 이어지는 번호의 시작(0-기준). */
+  start: number
   /** 뜻을 인쇄하는가. `false` 면 빈칸지다. */
   answers: boolean
   legend?: string
@@ -149,8 +196,8 @@ function Page({
         </thead>
         <tbody>
           {rows.map((r, i) => (
-            <tr key={`${r.word}-${i}`}>
-              <Td align="center">{i + 1}</Td>
+            <tr key={`${r.word}-${start + i}`}>
+              <Td align="center">{start + i + 1}</Td>
               <Td>
                 <span style={{ fontWeight: 700 }}>{r.word}</span>
               </Td>

@@ -1,0 +1,3039 @@
+{
+ "total": 393,
+ "passed": 393,
+ "failed": 0,
+ "results": [
+  {
+   "name": "baseline-171f97d73 caps 49->24 per kind",
+   "ok": true,
+   "detail": {
+    "pages": [
+     24,
+     24
+    ],
+    "hdr": "A4 · 낱말 24개"
+   }
+  },
+  {
+   "name": "baseline header says 24",
+   "ok": true,
+   "detail": "A4 · 낱말 24개"
+  },
+  {
+   "name": "default markup identical list n=0 prelude=false",
+   "ok": true,
+   "detail": {
+    "len": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "name": "default markup identical list n=0 prelude=true",
+   "ok": true,
+   "detail": {
+    "len": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "name": "default markup identical list n=1 prelude=false",
+   "ok": true,
+   "detail": {
+    "len": [
+     10220,
+     10220
+    ]
+   }
+  },
+  {
+   "name": "default markup identical list n=1 prelude=true",
+   "ok": true,
+   "detail": {
+    "len": [
+     10267,
+     10267
+    ]
+   }
+  },
+  {
+   "name": "default markup identical list n=24 prelude=false",
+   "ok": true,
+   "detail": {
+    "len": [
+     20785,
+     20785
+    ]
+   }
+  },
+  {
+   "name": "default markup identical list n=24 prelude=true",
+   "ok": true,
+   "detail": {
+    "len": [
+     20832,
+     20832
+    ]
+   }
+  },
+  {
+   "name": "default markup identical list n=25 prelude=false",
+   "ok": true,
+   "detail": {
+    "len": [
+     20785,
+     20785
+    ]
+   }
+  },
+  {
+   "name": "default markup identical list n=25 prelude=true",
+   "ok": true,
+   "detail": {
+    "len": [
+     20832,
+     20832
+    ]
+   }
+  },
+  {
+   "name": "default markup identical list n=49 prelude=false",
+   "ok": true,
+   "detail": {
+    "len": [
+     20785,
+     20785
+    ]
+   }
+  },
+  {
+   "name": "default markup identical list n=49 prelude=true",
+   "ok": true,
+   "detail": {
+    "len": [
+     20832,
+     20832
+    ]
+   }
+  },
+  {
+   "name": "default markup identical quiz n=0 prelude=false",
+   "ok": true,
+   "detail": {
+    "len": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "name": "default markup identical quiz n=0 prelude=true",
+   "ok": true,
+   "detail": {
+    "len": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "name": "default markup identical quiz n=1 prelude=false",
+   "ok": true,
+   "detail": {
+    "len": [
+     10217,
+     10217
+    ]
+   }
+  },
+  {
+   "name": "default markup identical quiz n=1 prelude=true",
+   "ok": true,
+   "detail": {
+    "len": [
+     10264,
+     10264
+    ]
+   }
+  },
+  {
+   "name": "default markup identical quiz n=24 prelude=false",
+   "ok": true,
+   "detail": {
+    "len": [
+     20709,
+     20709
+    ]
+   }
+  },
+  {
+   "name": "default markup identical quiz n=24 prelude=true",
+   "ok": true,
+   "detail": {
+    "len": [
+     20756,
+     20756
+    ]
+   }
+  },
+  {
+   "name": "default markup identical quiz n=25 prelude=false",
+   "ok": true,
+   "detail": {
+    "len": [
+     20709,
+     20709
+    ]
+   }
+  },
+  {
+   "name": "default markup identical quiz n=25 prelude=true",
+   "ok": true,
+   "detail": {
+    "len": [
+     20756,
+     20756
+    ]
+   }
+  },
+  {
+   "name": "default markup identical quiz n=49 prelude=false",
+   "ok": true,
+   "detail": {
+    "len": [
+     20709,
+     20709
+    ]
+   }
+  },
+  {
+   "name": "default markup identical quiz n=49 prelude=true",
+   "ok": true,
+   "detail": {
+    "len": [
+     20756,
+     20756
+    ]
+   }
+  },
+  {
+   "name": "default markup identical both n=0 prelude=false",
+   "ok": true,
+   "detail": {
+    "len": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "name": "default markup identical both n=0 prelude=true",
+   "ok": true,
+   "detail": {
+    "len": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "name": "default markup identical both n=1 prelude=false",
+   "ok": true,
+   "detail": {
+    "len": [
+     20405,
+     20405
+    ]
+   }
+  },
+  {
+   "name": "default markup identical both n=1 prelude=true",
+   "ok": true,
+   "detail": {
+    "len": [
+     20452,
+     20452
+    ]
+   }
+  },
+  {
+   "name": "default markup identical both n=24 prelude=false",
+   "ok": true,
+   "detail": {
+    "len": [
+     41462,
+     41462
+    ]
+   }
+  },
+  {
+   "name": "default markup identical both n=24 prelude=true",
+   "ok": true,
+   "detail": {
+    "len": [
+     41509,
+     41509
+    ]
+   }
+  },
+  {
+   "name": "default markup identical both n=25 prelude=false",
+   "ok": true,
+   "detail": {
+    "len": [
+     41462,
+     41462
+    ]
+   }
+  },
+  {
+   "name": "default markup identical both n=25 prelude=true",
+   "ok": true,
+   "detail": {
+    "len": [
+     41509,
+     41509
+    ]
+   }
+  },
+  {
+   "name": "default markup identical both n=49 prelude=false",
+   "ok": true,
+   "detail": {
+    "len": [
+     41462,
+     41462
+    ]
+   }
+  },
+  {
+   "name": "default markup identical both n=49 prelude=true",
+   "ok": true,
+   "detail": {
+    "len": [
+     41509,
+     41509
+    ]
+   }
+  },
+  {
+   "name": "n=0 @1280 renders nothing",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "focus visible 둘 다 @1280 n=1",
+   "ok": true,
+   "detail": {
+    "tag": "BUTTON",
+    "text": "둘 다",
+    "role": "radio",
+    "outline": true,
+    "shadow": false,
+    "oc": "rgb(15, 37, 64)",
+    "ow": "2px",
+    "os": "solid",
+    "h": 44,
+    "w": 64.578125
+   }
+  },
+  {
+   "name": "count header 둘 다 @1280 n=1",
+   "ok": true,
+   "detail": "A4 2장 · 낱말 1개"
+  },
+  {
+   "name": "both hint @1280 n=1",
+   "ok": true,
+   "detail": "목록 1장 + 빈칸 1장"
+  },
+  {
+   "name": "print media shows only sheet 둘 다 @1280 n=1",
+   "ok": true,
+   "detail": {
+    "sheet": "block",
+    "root": "none"
+   }
+  },
+  {
+   "name": "page count 둘 다 @1280 n=1",
+   "ok": true,
+   "detail": [
+    "어휘 목록",
+    "어휘 확인"
+   ]
+  },
+  {
+   "name": "all words in order 어휘 목록 @1280 n=1",
+   "ok": true,
+   "detail": 1
+  },
+  {
+   "name": "meaning cells 어휘 목록 @1280 n=1",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "meta 어휘 목록 p1 @1280 n=1",
+   "ok": true,
+   "detail": "7과 본문 · 1반 · 낱말 1개 · 1–1번 / 1개 · 1/1장"
+  },
+  {
+   "name": "geometry 어휘 목록 p1 @1280 n=1",
+   "ok": true,
+   "detail": {
+    "h": 232,
+    "max": 1017,
+    "w": 1280,
+    "font": "12px"
+   }
+  },
+  {
+   "name": "all words in order 어휘 확인 @1280 n=1",
+   "ok": true,
+   "detail": 1
+  },
+  {
+   "name": "meaning cells 어휘 확인 @1280 n=1",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "meta 어휘 확인 p1 @1280 n=1",
+   "ok": true,
+   "detail": "7과 본문 · 1반 · 낱말 1개 · 1–1번 / 1개 · 1/1장"
+  },
+  {
+   "name": "geometry 어휘 확인 p1 @1280 n=1",
+   "ok": true,
+   "detail": {
+    "h": 232,
+    "max": 1017,
+    "w": 1280,
+    "font": "12px"
+   }
+  },
+  {
+   "name": "focus visible 어휘 목록 @1280 n=1",
+   "ok": true,
+   "detail": {
+    "tag": "BUTTON",
+    "text": "어휘 목록",
+    "role": "radio",
+    "outline": true,
+    "shadow": false,
+    "oc": "rgb(15, 37, 64)",
+    "ow": "2px",
+    "os": "solid",
+    "h": 44,
+    "w": 90.578125
+   }
+  },
+  {
+   "name": "count header 어휘 목록 @1280 n=1",
+   "ok": true,
+   "detail": "A4 1장 · 낱말 1개"
+  },
+  {
+   "name": "print media shows only sheet 어휘 목록 @1280 n=1",
+   "ok": true,
+   "detail": {
+    "sheet": "block",
+    "root": "none"
+   }
+  },
+  {
+   "name": "page count 어휘 목록 @1280 n=1",
+   "ok": true,
+   "detail": [
+    "어휘 목록"
+   ]
+  },
+  {
+   "name": "all words in order 어휘 목록 @1280 n=1",
+   "ok": true,
+   "detail": 1
+  },
+  {
+   "name": "meaning cells 어휘 목록 @1280 n=1",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "meta 어휘 목록 p1 @1280 n=1",
+   "ok": true,
+   "detail": "7과 본문 · 1반 · 낱말 1개 · 1–1번 / 1개 · 1/1장"
+  },
+  {
+   "name": "geometry 어휘 목록 p1 @1280 n=1",
+   "ok": true,
+   "detail": {
+    "h": 232,
+    "max": 1017,
+    "w": 1280,
+    "font": "12px"
+   }
+  },
+  {
+   "name": "focus visible 빈칸 확인 @1280 n=1",
+   "ok": true,
+   "detail": {
+    "tag": "BUTTON",
+    "text": "빈칸 확인",
+    "role": "radio",
+    "outline": true,
+    "shadow": false,
+    "oc": "rgb(15, 37, 64)",
+    "ow": "2px",
+    "os": "solid",
+    "h": 44,
+    "w": 90.578125
+   }
+  },
+  {
+   "name": "count header 빈칸 확인 @1280 n=1",
+   "ok": true,
+   "detail": "A4 1장 · 낱말 1개"
+  },
+  {
+   "name": "print media shows only sheet 빈칸 확인 @1280 n=1",
+   "ok": true,
+   "detail": {
+    "sheet": "block",
+    "root": "none"
+   }
+  },
+  {
+   "name": "page count 빈칸 확인 @1280 n=1",
+   "ok": true,
+   "detail": [
+    "어휘 확인"
+   ]
+  },
+  {
+   "name": "all words in order 어휘 확인 @1280 n=1",
+   "ok": true,
+   "detail": 1
+  },
+  {
+   "name": "meaning cells 어휘 확인 @1280 n=1",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "meta 어휘 확인 p1 @1280 n=1",
+   "ok": true,
+   "detail": "7과 본문 · 1반 · 낱말 1개 · 1–1번 / 1개 · 1/1장"
+  },
+  {
+   "name": "geometry 어휘 확인 p1 @1280 n=1",
+   "ok": true,
+   "detail": {
+    "h": 232,
+    "max": 1017,
+    "w": 1280,
+    "font": "12px"
+   }
+  },
+  {
+   "name": "focus visible 둘 다 @1280 n=24",
+   "ok": true,
+   "detail": {
+    "tag": "BUTTON",
+    "text": "둘 다",
+    "role": "radio",
+    "outline": true,
+    "shadow": false,
+    "oc": "rgb(15, 37, 64)",
+    "ow": "2px",
+    "os": "solid",
+    "h": 44,
+    "w": 64.578125
+   }
+  },
+  {
+   "name": "count header 둘 다 @1280 n=24",
+   "ok": true,
+   "detail": "A4 2장 · 낱말 24개"
+  },
+  {
+   "name": "both hint @1280 n=24",
+   "ok": true,
+   "detail": "목록 1장 + 빈칸 1장"
+  },
+  {
+   "name": "print media shows only sheet 둘 다 @1280 n=24",
+   "ok": true,
+   "detail": {
+    "sheet": "block",
+    "root": "none"
+   }
+  },
+  {
+   "name": "page count 둘 다 @1280 n=24",
+   "ok": true,
+   "detail": [
+    "어휘 목록",
+    "어휘 확인"
+   ]
+  },
+  {
+   "name": "all words in order 어휘 목록 @1280 n=24",
+   "ok": true,
+   "detail": 24
+  },
+  {
+   "name": "meaning cells 어휘 목록 @1280 n=24",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "meta 어휘 목록 p1 @1280 n=24",
+   "ok": true,
+   "detail": "7과 본문 · 1반 · 낱말 24개 · 1–24번 / 24개 · 1/1장"
+  },
+  {
+   "name": "geometry 어휘 목록 p1 @1280 n=24",
+   "ok": true,
+   "detail": {
+    "h": 899,
+    "max": 1017,
+    "w": 1280,
+    "font": "12px"
+   }
+  },
+  {
+   "name": "all words in order 어휘 확인 @1280 n=24",
+   "ok": true,
+   "detail": 24
+  },
+  {
+   "name": "meaning cells 어휘 확인 @1280 n=24",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "meta 어휘 확인 p1 @1280 n=24",
+   "ok": true,
+   "detail": "7과 본문 · 1반 · 낱말 24개 · 1–24번 / 24개 · 1/1장"
+  },
+  {
+   "name": "geometry 어휘 확인 p1 @1280 n=24",
+   "ok": true,
+   "detail": {
+    "h": 899,
+    "max": 1017,
+    "w": 1280,
+    "font": "12px"
+   }
+  },
+  {
+   "name": "focus visible 어휘 목록 @1280 n=24",
+   "ok": true,
+   "detail": {
+    "tag": "BUTTON",
+    "text": "어휘 목록",
+    "role": "radio",
+    "outline": true,
+    "shadow": false,
+    "oc": "rgb(15, 37, 64)",
+    "ow": "2px",
+    "os": "solid",
+    "h": 44,
+    "w": 90.578125
+   }
+  },
+  {
+   "name": "count header 어휘 목록 @1280 n=24",
+   "ok": true,
+   "detail": "A4 1장 · 낱말 24개"
+  },
+  {
+   "name": "print media shows only sheet 어휘 목록 @1280 n=24",
+   "ok": true,
+   "detail": {
+    "sheet": "block",
+    "root": "none"
+   }
+  },
+  {
+   "name": "page count 어휘 목록 @1280 n=24",
+   "ok": true,
+   "detail": [
+    "어휘 목록"
+   ]
+  },
+  {
+   "name": "all words in order 어휘 목록 @1280 n=24",
+   "ok": true,
+   "detail": 24
+  },
+  {
+   "name": "meaning cells 어휘 목록 @1280 n=24",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "meta 어휘 목록 p1 @1280 n=24",
+   "ok": true,
+   "detail": "7과 본문 · 1반 · 낱말 24개 · 1–24번 / 24개 · 1/1장"
+  },
+  {
+   "name": "geometry 어휘 목록 p1 @1280 n=24",
+   "ok": true,
+   "detail": {
+    "h": 899,
+    "max": 1017,
+    "w": 1280,
+    "font": "12px"
+   }
+  },
+  {
+   "name": "focus visible 빈칸 확인 @1280 n=24",
+   "ok": true,
+   "detail": {
+    "tag": "BUTTON",
+    "text": "빈칸 확인",
+    "role": "radio",
+    "outline": true,
+    "shadow": false,
+    "oc": "rgb(15, 37, 64)",
+    "ow": "2px",
+    "os": "solid",
+    "h": 44,
+    "w": 90.578125
+   }
+  },
+  {
+   "name": "count header 빈칸 확인 @1280 n=24",
+   "ok": true,
+   "detail": "A4 1장 · 낱말 24개"
+  },
+  {
+   "name": "print media shows only sheet 빈칸 확인 @1280 n=24",
+   "ok": true,
+   "detail": {
+    "sheet": "block",
+    "root": "none"
+   }
+  },
+  {
+   "name": "page count 빈칸 확인 @1280 n=24",
+   "ok": true,
+   "detail": [
+    "어휘 확인"
+   ]
+  },
+  {
+   "name": "all words in order 어휘 확인 @1280 n=24",
+   "ok": true,
+   "detail": 24
+  },
+  {
+   "name": "meaning cells 어휘 확인 @1280 n=24",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "meta 어휘 확인 p1 @1280 n=24",
+   "ok": true,
+   "detail": "7과 본문 · 1반 · 낱말 24개 · 1–24번 / 24개 · 1/1장"
+  },
+  {
+   "name": "geometry 어휘 확인 p1 @1280 n=24",
+   "ok": true,
+   "detail": {
+    "h": 899,
+    "max": 1017,
+    "w": 1280,
+    "font": "12px"
+   }
+  },
+  {
+   "name": "focus visible 둘 다 @1280 n=25",
+   "ok": true,
+   "detail": {
+    "tag": "BUTTON",
+    "text": "둘 다",
+    "role": "radio",
+    "outline": true,
+    "shadow": false,
+    "oc": "rgb(15, 37, 64)",
+    "ow": "2px",
+    "os": "solid",
+    "h": 44,
+    "w": 64.578125
+   }
+  },
+  {
+   "name": "count header 둘 다 @1280 n=25",
+   "ok": true,
+   "detail": "A4 4장 · 낱말 25개"
+  },
+  {
+   "name": "both hint @1280 n=25",
+   "ok": true,
+   "detail": "목록 2장 + 빈칸 2장"
+  },
+  {
+   "name": "print media shows only sheet 둘 다 @1280 n=25",
+   "ok": true,
+   "detail": {
+    "sheet": "block",
+    "root": "none"
+   }
+  },
+  {
+   "name": "page count 둘 다 @1280 n=25",
+   "ok": true,
+   "detail": [
+    "어휘 목록",
+    "어휘 목록",
+    "어휘 확인",
+    "어휘 확인"
+   ]
+  },
+  {
+   "name": "all words in order 어휘 목록 @1280 n=25",
+   "ok": true,
+   "detail": 25
+  },
+  {
+   "name": "meaning cells 어휘 목록 @1280 n=25",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "meta 어휘 목록 p1 @1280 n=25",
+   "ok": true,
+   "detail": "7과 본문 · 1반 · 낱말 25개 · 1–24번 / 25개 · 1/2장"
+  },
+  {
+   "name": "geometry 어휘 목록 p1 @1280 n=25",
+   "ok": true,
+   "detail": {
+    "h": 899,
+    "max": 1017,
+    "w": 1280,
+    "font": "12px"
+   }
+  },
+  {
+   "name": "meta 어휘 목록 p2 @1280 n=25",
+   "ok": true,
+   "detail": "7과 본문 · 1반 · 낱말 25개 · 25–25번 / 25개 · 2/2장"
+  },
+  {
+   "name": "geometry 어휘 목록 p2 @1280 n=25",
+   "ok": true,
+   "detail": {
+    "h": 232,
+    "max": 1017,
+    "w": 1280,
+    "font": "12px"
+   }
+  },
+  {
+   "name": "all words in order 어휘 확인 @1280 n=25",
+   "ok": true,
+   "detail": 25
+  },
+  {
+   "name": "meaning cells 어휘 확인 @1280 n=25",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "meta 어휘 확인 p1 @1280 n=25",
+   "ok": true,
+   "detail": "7과 본문 · 1반 · 낱말 25개 · 1–24번 / 25개 · 1/2장"
+  },
+  {
+   "name": "geometry 어휘 확인 p1 @1280 n=25",
+   "ok": true,
+   "detail": {
+    "h": 899,
+    "max": 1017,
+    "w": 1280,
+    "font": "12px"
+   }
+  },
+  {
+   "name": "meta 어휘 확인 p2 @1280 n=25",
+   "ok": true,
+   "detail": "7과 본문 · 1반 · 낱말 25개 · 25–25번 / 25개 · 2/2장"
+  },
+  {
+   "name": "geometry 어휘 확인 p2 @1280 n=25",
+   "ok": true,
+   "detail": {
+    "h": 232,
+    "max": 1017,
+    "w": 1280,
+    "font": "12px"
+   }
+  },
+  {
+   "name": "focus visible 어휘 목록 @1280 n=25",
+   "ok": true,
+   "detail": {
+    "tag": "BUTTON",
+    "text": "어휘 목록",
+    "role": "radio",
+    "outline": true,
+    "shadow": false,
+    "oc": "rgb(15, 37, 64)",
+    "ow": "2px",
+    "os": "solid",
+    "h": 44,
+    "w": 90.578125
+   }
+  },
+  {
+   "name": "count header 어휘 목록 @1280 n=25",
+   "ok": true,
+   "detail": "A4 2장 · 낱말 25개"
+  },
+  {
+   "name": "print media shows only sheet 어휘 목록 @1280 n=25",
+   "ok": true,
+   "detail": {
+    "sheet": "block",
+    "root": "none"
+   }
+  },
+  {
+   "name": "page count 어휘 목록 @1280 n=25",
+   "ok": true,
+   "detail": [
+    "어휘 목록",
+    "어휘 목록"
+   ]
+  },
+  {
+   "name": "all words in order 어휘 목록 @1280 n=25",
+   "ok": true,
+   "detail": 25
+  },
+  {
+   "name": "meaning cells 어휘 목록 @1280 n=25",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "meta 어휘 목록 p1 @1280 n=25",
+   "ok": true,
+   "detail": "7과 본문 · 1반 · 낱말 25개 · 1–24번 / 25개 · 1/2장"
+  },
+  {
+   "name": "geometry 어휘 목록 p1 @1280 n=25",
+   "ok": true,
+   "detail": {
+    "h": 899,
+    "max": 1017,
+    "w": 1280,
+    "font": "12px"
+   }
+  },
+  {
+   "name": "meta 어휘 목록 p2 @1280 n=25",
+   "ok": true,
+   "detail": "7과 본문 · 1반 · 낱말 25개 · 25–25번 / 25개 · 2/2장"
+  },
+  {
+   "name": "geometry 어휘 목록 p2 @1280 n=25",
+   "ok": true,
+   "detail": {
+    "h": 232,
+    "max": 1017,
+    "w": 1280,
+    "font": "12px"
+   }
+  },
+  {
+   "name": "focus visible 빈칸 확인 @1280 n=25",
+   "ok": true,
+   "detail": {
+    "tag": "BUTTON",
+    "text": "빈칸 확인",
+    "role": "radio",
+    "outline": true,
+    "shadow": false,
+    "oc": "rgb(15, 37, 64)",
+    "ow": "2px",
+    "os": "solid",
+    "h": 44,
+    "w": 90.578125
+   }
+  },
+  {
+   "name": "count header 빈칸 확인 @1280 n=25",
+   "ok": true,
+   "detail": "A4 2장 · 낱말 25개"
+  },
+  {
+   "name": "print media shows only sheet 빈칸 확인 @1280 n=25",
+   "ok": true,
+   "detail": {
+    "sheet": "block",
+    "root": "none"
+   }
+  },
+  {
+   "name": "page count 빈칸 확인 @1280 n=25",
+   "ok": true,
+   "detail": [
+    "어휘 확인",
+    "어휘 확인"
+   ]
+  },
+  {
+   "name": "all words in order 어휘 확인 @1280 n=25",
+   "ok": true,
+   "detail": 25
+  },
+  {
+   "name": "meaning cells 어휘 확인 @1280 n=25",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "meta 어휘 확인 p1 @1280 n=25",
+   "ok": true,
+   "detail": "7과 본문 · 1반 · 낱말 25개 · 1–24번 / 25개 · 1/2장"
+  },
+  {
+   "name": "geometry 어휘 확인 p1 @1280 n=25",
+   "ok": true,
+   "detail": {
+    "h": 899,
+    "max": 1017,
+    "w": 1280,
+    "font": "12px"
+   }
+  },
+  {
+   "name": "meta 어휘 확인 p2 @1280 n=25",
+   "ok": true,
+   "detail": "7과 본문 · 1반 · 낱말 25개 · 25–25번 / 25개 · 2/2장"
+  },
+  {
+   "name": "geometry 어휘 확인 p2 @1280 n=25",
+   "ok": true,
+   "detail": {
+    "h": 232,
+    "max": 1017,
+    "w": 1280,
+    "font": "12px"
+   }
+  },
+  {
+   "name": "focus visible 둘 다 @1280 n=48",
+   "ok": true,
+   "detail": {
+    "tag": "BUTTON",
+    "text": "둘 다",
+    "role": "radio",
+    "outline": true,
+    "shadow": false,
+    "oc": "rgb(15, 37, 64)",
+    "ow": "2px",
+    "os": "solid",
+    "h": 44,
+    "w": 64.578125
+   }
+  },
+  {
+   "name": "count header 둘 다 @1280 n=48",
+   "ok": true,
+   "detail": "A4 4장 · 낱말 48개"
+  },
+  {
+   "name": "both hint @1280 n=48",
+   "ok": true,
+   "detail": "목록 2장 + 빈칸 2장"
+  },
+  {
+   "name": "print media shows only sheet 둘 다 @1280 n=48",
+   "ok": true,
+   "detail": {
+    "sheet": "block",
+    "root": "none"
+   }
+  },
+  {
+   "name": "page count 둘 다 @1280 n=48",
+   "ok": true,
+   "detail": [
+    "어휘 목록",
+    "어휘 목록",
+    "어휘 확인",
+    "어휘 확인"
+   ]
+  },
+  {
+   "name": "all words in order 어휘 목록 @1280 n=48",
+   "ok": true,
+   "detail": 48
+  },
+  {
+   "name": "meaning cells 어휘 목록 @1280 n=48",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "meta 어휘 목록 p1 @1280 n=48",
+   "ok": true,
+   "detail": "7과 본문 · 1반 · 낱말 48개 · 1–24번 / 48개 · 1/2장"
+  },
+  {
+   "name": "geometry 어휘 목록 p1 @1280 n=48",
+   "ok": true,
+   "detail": {
+    "h": 899,
+    "max": 1017,
+    "w": 1280,
+    "font": "12px"
+   }
+  },
+  {
+   "name": "meta 어휘 목록 p2 @1280 n=48",
+   "ok": true,
+   "detail": "7과 본문 · 1반 · 낱말 48개 · 25–48번 / 48개 · 2/2장"
+  },
+  {
+   "name": "geometry 어휘 목록 p2 @1280 n=48",
+   "ok": true,
+   "detail": {
+    "h": 899,
+    "max": 1017,
+    "w": 1280,
+    "font": "12px"
+   }
+  },
+  {
+   "name": "all words in order 어휘 확인 @1280 n=48",
+   "ok": true,
+   "detail": 48
+  },
+  {
+   "name": "meaning cells 어휘 확인 @1280 n=48",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "meta 어휘 확인 p1 @1280 n=48",
+   "ok": true,
+   "detail": "7과 본문 · 1반 · 낱말 48개 · 1–24번 / 48개 · 1/2장"
+  },
+  {
+   "name": "geometry 어휘 확인 p1 @1280 n=48",
+   "ok": true,
+   "detail": {
+    "h": 899,
+    "max": 1017,
+    "w": 1280,
+    "font": "12px"
+   }
+  },
+  {
+   "name": "meta 어휘 확인 p2 @1280 n=48",
+   "ok": true,
+   "detail": "7과 본문 · 1반 · 낱말 48개 · 25–48번 / 48개 · 2/2장"
+  },
+  {
+   "name": "geometry 어휘 확인 p2 @1280 n=48",
+   "ok": true,
+   "detail": {
+    "h": 899,
+    "max": 1017,
+    "w": 1280,
+    "font": "12px"
+   }
+  },
+  {
+   "name": "focus visible 어휘 목록 @1280 n=48",
+   "ok": true,
+   "detail": {
+    "tag": "BUTTON",
+    "text": "어휘 목록",
+    "role": "radio",
+    "outline": true,
+    "shadow": false,
+    "oc": "rgb(15, 37, 64)",
+    "ow": "2px",
+    "os": "solid",
+    "h": 44,
+    "w": 90.578125
+   }
+  },
+  {
+   "name": "count header 어휘 목록 @1280 n=48",
+   "ok": true,
+   "detail": "A4 2장 · 낱말 48개"
+  },
+  {
+   "name": "print media shows only sheet 어휘 목록 @1280 n=48",
+   "ok": true,
+   "detail": {
+    "sheet": "block",
+    "root": "none"
+   }
+  },
+  {
+   "name": "page count 어휘 목록 @1280 n=48",
+   "ok": true,
+   "detail": [
+    "어휘 목록",
+    "어휘 목록"
+   ]
+  },
+  {
+   "name": "all words in order 어휘 목록 @1280 n=48",
+   "ok": true,
+   "detail": 48
+  },
+  {
+   "name": "meaning cells 어휘 목록 @1280 n=48",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "meta 어휘 목록 p1 @1280 n=48",
+   "ok": true,
+   "detail": "7과 본문 · 1반 · 낱말 48개 · 1–24번 / 48개 · 1/2장"
+  },
+  {
+   "name": "geometry 어휘 목록 p1 @1280 n=48",
+   "ok": true,
+   "detail": {
+    "h": 899,
+    "max": 1017,
+    "w": 1280,
+    "font": "12px"
+   }
+  },
+  {
+   "name": "meta 어휘 목록 p2 @1280 n=48",
+   "ok": true,
+   "detail": "7과 본문 · 1반 · 낱말 48개 · 25–48번 / 48개 · 2/2장"
+  },
+  {
+   "name": "geometry 어휘 목록 p2 @1280 n=48",
+   "ok": true,
+   "detail": {
+    "h": 899,
+    "max": 1017,
+    "w": 1280,
+    "font": "12px"
+   }
+  },
+  {
+   "name": "focus visible 빈칸 확인 @1280 n=48",
+   "ok": true,
+   "detail": {
+    "tag": "BUTTON",
+    "text": "빈칸 확인",
+    "role": "radio",
+    "outline": true,
+    "shadow": false,
+    "oc": "rgb(15, 37, 64)",
+    "ow": "2px",
+    "os": "solid",
+    "h": 44,
+    "w": 90.578125
+   }
+  },
+  {
+   "name": "count header 빈칸 확인 @1280 n=48",
+   "ok": true,
+   "detail": "A4 2장 · 낱말 48개"
+  },
+  {
+   "name": "print media shows only sheet 빈칸 확인 @1280 n=48",
+   "ok": true,
+   "detail": {
+    "sheet": "block",
+    "root": "none"
+   }
+  },
+  {
+   "name": "page count 빈칸 확인 @1280 n=48",
+   "ok": true,
+   "detail": [
+    "어휘 확인",
+    "어휘 확인"
+   ]
+  },
+  {
+   "name": "all words in order 어휘 확인 @1280 n=48",
+   "ok": true,
+   "detail": 48
+  },
+  {
+   "name": "meaning cells 어휘 확인 @1280 n=48",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "meta 어휘 확인 p1 @1280 n=48",
+   "ok": true,
+   "detail": "7과 본문 · 1반 · 낱말 48개 · 1–24번 / 48개 · 1/2장"
+  },
+  {
+   "name": "geometry 어휘 확인 p1 @1280 n=48",
+   "ok": true,
+   "detail": {
+    "h": 899,
+    "max": 1017,
+    "w": 1280,
+    "font": "12px"
+   }
+  },
+  {
+   "name": "meta 어휘 확인 p2 @1280 n=48",
+   "ok": true,
+   "detail": "7과 본문 · 1반 · 낱말 48개 · 25–48번 / 48개 · 2/2장"
+  },
+  {
+   "name": "geometry 어휘 확인 p2 @1280 n=48",
+   "ok": true,
+   "detail": {
+    "h": 899,
+    "max": 1017,
+    "w": 1280,
+    "font": "12px"
+   }
+  },
+  {
+   "name": "focus visible 둘 다 @1280 n=49",
+   "ok": true,
+   "detail": {
+    "tag": "BUTTON",
+    "text": "둘 다",
+    "role": "radio",
+    "outline": true,
+    "shadow": false,
+    "oc": "rgb(15, 37, 64)",
+    "ow": "2px",
+    "os": "solid",
+    "h": 44,
+    "w": 64.578125
+   }
+  },
+  {
+   "name": "count header 둘 다 @1280 n=49",
+   "ok": true,
+   "detail": "A4 6장 · 낱말 49개"
+  },
+  {
+   "name": "both hint @1280 n=49",
+   "ok": true,
+   "detail": "목록 3장 + 빈칸 3장"
+  },
+  {
+   "name": "print media shows only sheet 둘 다 @1280 n=49",
+   "ok": true,
+   "detail": {
+    "sheet": "block",
+    "root": "none"
+   }
+  },
+  {
+   "name": "page count 둘 다 @1280 n=49",
+   "ok": true,
+   "detail": [
+    "어휘 목록",
+    "어휘 목록",
+    "어휘 목록",
+    "어휘 확인",
+    "어휘 확인",
+    "어휘 확인"
+   ]
+  },
+  {
+   "name": "all words in order 어휘 목록 @1280 n=49",
+   "ok": true,
+   "detail": 49
+  },
+  {
+   "name": "meaning cells 어휘 목록 @1280 n=49",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "meta 어휘 목록 p1 @1280 n=49",
+   "ok": true,
+   "detail": "7과 본문 · 1반 · 낱말 49개 · 1–24번 / 49개 · 1/3장"
+  },
+  {
+   "name": "geometry 어휘 목록 p1 @1280 n=49",
+   "ok": true,
+   "detail": {
+    "h": 899,
+    "max": 1017,
+    "w": 1280,
+    "font": "12px"
+   }
+  },
+  {
+   "name": "meta 어휘 목록 p2 @1280 n=49",
+   "ok": true,
+   "detail": "7과 본문 · 1반 · 낱말 49개 · 25–48번 / 49개 · 2/3장"
+  },
+  {
+   "name": "geometry 어휘 목록 p2 @1280 n=49",
+   "ok": true,
+   "detail": {
+    "h": 899,
+    "max": 1017,
+    "w": 1280,
+    "font": "12px"
+   }
+  },
+  {
+   "name": "meta 어휘 목록 p3 @1280 n=49",
+   "ok": true,
+   "detail": "7과 본문 · 1반 · 낱말 49개 · 49–49번 / 49개 · 3/3장"
+  },
+  {
+   "name": "geometry 어휘 목록 p3 @1280 n=49",
+   "ok": true,
+   "detail": {
+    "h": 232,
+    "max": 1017,
+    "w": 1280,
+    "font": "12px"
+   }
+  },
+  {
+   "name": "all words in order 어휘 확인 @1280 n=49",
+   "ok": true,
+   "detail": 49
+  },
+  {
+   "name": "meaning cells 어휘 확인 @1280 n=49",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "meta 어휘 확인 p1 @1280 n=49",
+   "ok": true,
+   "detail": "7과 본문 · 1반 · 낱말 49개 · 1–24번 / 49개 · 1/3장"
+  },
+  {
+   "name": "geometry 어휘 확인 p1 @1280 n=49",
+   "ok": true,
+   "detail": {
+    "h": 899,
+    "max": 1017,
+    "w": 1280,
+    "font": "12px"
+   }
+  },
+  {
+   "name": "meta 어휘 확인 p2 @1280 n=49",
+   "ok": true,
+   "detail": "7과 본문 · 1반 · 낱말 49개 · 25–48번 / 49개 · 2/3장"
+  },
+  {
+   "name": "geometry 어휘 확인 p2 @1280 n=49",
+   "ok": true,
+   "detail": {
+    "h": 899,
+    "max": 1017,
+    "w": 1280,
+    "font": "12px"
+   }
+  },
+  {
+   "name": "meta 어휘 확인 p3 @1280 n=49",
+   "ok": true,
+   "detail": "7과 본문 · 1반 · 낱말 49개 · 49–49번 / 49개 · 3/3장"
+  },
+  {
+   "name": "geometry 어휘 확인 p3 @1280 n=49",
+   "ok": true,
+   "detail": {
+    "h": 232,
+    "max": 1017,
+    "w": 1280,
+    "font": "12px"
+   }
+  },
+  {
+   "name": "focus visible 어휘 목록 @1280 n=49",
+   "ok": true,
+   "detail": {
+    "tag": "BUTTON",
+    "text": "어휘 목록",
+    "role": "radio",
+    "outline": true,
+    "shadow": false,
+    "oc": "rgb(15, 37, 64)",
+    "ow": "2px",
+    "os": "solid",
+    "h": 44,
+    "w": 90.578125
+   }
+  },
+  {
+   "name": "count header 어휘 목록 @1280 n=49",
+   "ok": true,
+   "detail": "A4 3장 · 낱말 49개"
+  },
+  {
+   "name": "print media shows only sheet 어휘 목록 @1280 n=49",
+   "ok": true,
+   "detail": {
+    "sheet": "block",
+    "root": "none"
+   }
+  },
+  {
+   "name": "page count 어휘 목록 @1280 n=49",
+   "ok": true,
+   "detail": [
+    "어휘 목록",
+    "어휘 목록",
+    "어휘 목록"
+   ]
+  },
+  {
+   "name": "all words in order 어휘 목록 @1280 n=49",
+   "ok": true,
+   "detail": 49
+  },
+  {
+   "name": "meaning cells 어휘 목록 @1280 n=49",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "meta 어휘 목록 p1 @1280 n=49",
+   "ok": true,
+   "detail": "7과 본문 · 1반 · 낱말 49개 · 1–24번 / 49개 · 1/3장"
+  },
+  {
+   "name": "geometry 어휘 목록 p1 @1280 n=49",
+   "ok": true,
+   "detail": {
+    "h": 899,
+    "max": 1017,
+    "w": 1280,
+    "font": "12px"
+   }
+  },
+  {
+   "name": "meta 어휘 목록 p2 @1280 n=49",
+   "ok": true,
+   "detail": "7과 본문 · 1반 · 낱말 49개 · 25–48번 / 49개 · 2/3장"
+  },
+  {
+   "name": "geometry 어휘 목록 p2 @1280 n=49",
+   "ok": true,
+   "detail": {
+    "h": 899,
+    "max": 1017,
+    "w": 1280,
+    "font": "12px"
+   }
+  },
+  {
+   "name": "meta 어휘 목록 p3 @1280 n=49",
+   "ok": true,
+   "detail": "7과 본문 · 1반 · 낱말 49개 · 49–49번 / 49개 · 3/3장"
+  },
+  {
+   "name": "geometry 어휘 목록 p3 @1280 n=49",
+   "ok": true,
+   "detail": {
+    "h": 232,
+    "max": 1017,
+    "w": 1280,
+    "font": "12px"
+   }
+  },
+  {
+   "name": "focus visible 빈칸 확인 @1280 n=49",
+   "ok": true,
+   "detail": {
+    "tag": "BUTTON",
+    "text": "빈칸 확인",
+    "role": "radio",
+    "outline": true,
+    "shadow": false,
+    "oc": "rgb(15, 37, 64)",
+    "ow": "2px",
+    "os": "solid",
+    "h": 44,
+    "w": 90.578125
+   }
+  },
+  {
+   "name": "count header 빈칸 확인 @1280 n=49",
+   "ok": true,
+   "detail": "A4 3장 · 낱말 49개"
+  },
+  {
+   "name": "print media shows only sheet 빈칸 확인 @1280 n=49",
+   "ok": true,
+   "detail": {
+    "sheet": "block",
+    "root": "none"
+   }
+  },
+  {
+   "name": "page count 빈칸 확인 @1280 n=49",
+   "ok": true,
+   "detail": [
+    "어휘 확인",
+    "어휘 확인",
+    "어휘 확인"
+   ]
+  },
+  {
+   "name": "all words in order 어휘 확인 @1280 n=49",
+   "ok": true,
+   "detail": 49
+  },
+  {
+   "name": "meaning cells 어휘 확인 @1280 n=49",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "meta 어휘 확인 p1 @1280 n=49",
+   "ok": true,
+   "detail": "7과 본문 · 1반 · 낱말 49개 · 1–24번 / 49개 · 1/3장"
+  },
+  {
+   "name": "geometry 어휘 확인 p1 @1280 n=49",
+   "ok": true,
+   "detail": {
+    "h": 899,
+    "max": 1017,
+    "w": 1280,
+    "font": "12px"
+   }
+  },
+  {
+   "name": "meta 어휘 확인 p2 @1280 n=49",
+   "ok": true,
+   "detail": "7과 본문 · 1반 · 낱말 49개 · 25–48번 / 49개 · 2/3장"
+  },
+  {
+   "name": "geometry 어휘 확인 p2 @1280 n=49",
+   "ok": true,
+   "detail": {
+    "h": 899,
+    "max": 1017,
+    "w": 1280,
+    "font": "12px"
+   }
+  },
+  {
+   "name": "meta 어휘 확인 p3 @1280 n=49",
+   "ok": true,
+   "detail": "7과 본문 · 1반 · 낱말 49개 · 49–49번 / 49개 · 3/3장"
+  },
+  {
+   "name": "geometry 어휘 확인 p3 @1280 n=49",
+   "ok": true,
+   "detail": {
+    "h": 232,
+    "max": 1017,
+    "w": 1280,
+    "font": "12px"
+   }
+  },
+  {
+   "name": "n=0 @1440 renders nothing",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "focus visible 둘 다 @1440 n=1",
+   "ok": true,
+   "detail": {
+    "tag": "BUTTON",
+    "text": "둘 다",
+    "role": "radio",
+    "outline": true,
+    "shadow": false,
+    "oc": "rgb(15, 37, 64)",
+    "ow": "2px",
+    "os": "solid",
+    "h": 44,
+    "w": 64.578125
+   }
+  },
+  {
+   "name": "count header 둘 다 @1440 n=1",
+   "ok": true,
+   "detail": "A4 2장 · 낱말 1개"
+  },
+  {
+   "name": "both hint @1440 n=1",
+   "ok": true,
+   "detail": "목록 1장 + 빈칸 1장"
+  },
+  {
+   "name": "print media shows only sheet 둘 다 @1440 n=1",
+   "ok": true,
+   "detail": {
+    "sheet": "block",
+    "root": "none"
+   }
+  },
+  {
+   "name": "page count 둘 다 @1440 n=1",
+   "ok": true,
+   "detail": [
+    "어휘 목록",
+    "어휘 확인"
+   ]
+  },
+  {
+   "name": "all words in order 어휘 목록 @1440 n=1",
+   "ok": true,
+   "detail": 1
+  },
+  {
+   "name": "meaning cells 어휘 목록 @1440 n=1",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "meta 어휘 목록 p1 @1440 n=1",
+   "ok": true,
+   "detail": "7과 본문 · 1반 · 낱말 1개 · 1–1번 / 1개 · 1/1장"
+  },
+  {
+   "name": "geometry 어휘 목록 p1 @1440 n=1",
+   "ok": true,
+   "detail": {
+    "h": 232,
+    "max": 1017,
+    "w": 1440,
+    "font": "12px"
+   }
+  },
+  {
+   "name": "all words in order 어휘 확인 @1440 n=1",
+   "ok": true,
+   "detail": 1
+  },
+  {
+   "name": "meaning cells 어휘 확인 @1440 n=1",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "meta 어휘 확인 p1 @1440 n=1",
+   "ok": true,
+   "detail": "7과 본문 · 1반 · 낱말 1개 · 1–1번 / 1개 · 1/1장"
+  },
+  {
+   "name": "geometry 어휘 확인 p1 @1440 n=1",
+   "ok": true,
+   "detail": {
+    "h": 232,
+    "max": 1017,
+    "w": 1440,
+    "font": "12px"
+   }
+  },
+  {
+   "name": "focus visible 어휘 목록 @1440 n=1",
+   "ok": true,
+   "detail": {
+    "tag": "BUTTON",
+    "text": "어휘 목록",
+    "role": "radio",
+    "outline": true,
+    "shadow": false,
+    "oc": "rgb(15, 37, 64)",
+    "ow": "2px",
+    "os": "solid",
+    "h": 44,
+    "w": 90.578125
+   }
+  },
+  {
+   "name": "count header 어휘 목록 @1440 n=1",
+   "ok": true,
+   "detail": "A4 1장 · 낱말 1개"
+  },
+  {
+   "name": "print media shows only sheet 어휘 목록 @1440 n=1",
+   "ok": true,
+   "detail": {
+    "sheet": "block",
+    "root": "none"
+   }
+  },
+  {
+   "name": "page count 어휘 목록 @1440 n=1",
+   "ok": true,
+   "detail": [
+    "어휘 목록"
+   ]
+  },
+  {
+   "name": "all words in order 어휘 목록 @1440 n=1",
+   "ok": true,
+   "detail": 1
+  },
+  {
+   "name": "meaning cells 어휘 목록 @1440 n=1",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "meta 어휘 목록 p1 @1440 n=1",
+   "ok": true,
+   "detail": "7과 본문 · 1반 · 낱말 1개 · 1–1번 / 1개 · 1/1장"
+  },
+  {
+   "name": "geometry 어휘 목록 p1 @1440 n=1",
+   "ok": true,
+   "detail": {
+    "h": 232,
+    "max": 1017,
+    "w": 1440,
+    "font": "12px"
+   }
+  },
+  {
+   "name": "focus visible 빈칸 확인 @1440 n=1",
+   "ok": true,
+   "detail": {
+    "tag": "BUTTON",
+    "text": "빈칸 확인",
+    "role": "radio",
+    "outline": true,
+    "shadow": false,
+    "oc": "rgb(15, 37, 64)",
+    "ow": "2px",
+    "os": "solid",
+    "h": 44,
+    "w": 90.578125
+   }
+  },
+  {
+   "name": "count header 빈칸 확인 @1440 n=1",
+   "ok": true,
+   "detail": "A4 1장 · 낱말 1개"
+  },
+  {
+   "name": "print media shows only sheet 빈칸 확인 @1440 n=1",
+   "ok": true,
+   "detail": {
+    "sheet": "block",
+    "root": "none"
+   }
+  },
+  {
+   "name": "page count 빈칸 확인 @1440 n=1",
+   "ok": true,
+   "detail": [
+    "어휘 확인"
+   ]
+  },
+  {
+   "name": "all words in order 어휘 확인 @1440 n=1",
+   "ok": true,
+   "detail": 1
+  },
+  {
+   "name": "meaning cells 어휘 확인 @1440 n=1",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "meta 어휘 확인 p1 @1440 n=1",
+   "ok": true,
+   "detail": "7과 본문 · 1반 · 낱말 1개 · 1–1번 / 1개 · 1/1장"
+  },
+  {
+   "name": "geometry 어휘 확인 p1 @1440 n=1",
+   "ok": true,
+   "detail": {
+    "h": 232,
+    "max": 1017,
+    "w": 1440,
+    "font": "12px"
+   }
+  },
+  {
+   "name": "focus visible 둘 다 @1440 n=24",
+   "ok": true,
+   "detail": {
+    "tag": "BUTTON",
+    "text": "둘 다",
+    "role": "radio",
+    "outline": true,
+    "shadow": false,
+    "oc": "rgb(15, 37, 64)",
+    "ow": "2px",
+    "os": "solid",
+    "h": 44,
+    "w": 64.578125
+   }
+  },
+  {
+   "name": "count header 둘 다 @1440 n=24",
+   "ok": true,
+   "detail": "A4 2장 · 낱말 24개"
+  },
+  {
+   "name": "both hint @1440 n=24",
+   "ok": true,
+   "detail": "목록 1장 + 빈칸 1장"
+  },
+  {
+   "name": "print media shows only sheet 둘 다 @1440 n=24",
+   "ok": true,
+   "detail": {
+    "sheet": "block",
+    "root": "none"
+   }
+  },
+  {
+   "name": "page count 둘 다 @1440 n=24",
+   "ok": true,
+   "detail": [
+    "어휘 목록",
+    "어휘 확인"
+   ]
+  },
+  {
+   "name": "all words in order 어휘 목록 @1440 n=24",
+   "ok": true,
+   "detail": 24
+  },
+  {
+   "name": "meaning cells 어휘 목록 @1440 n=24",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "meta 어휘 목록 p1 @1440 n=24",
+   "ok": true,
+   "detail": "7과 본문 · 1반 · 낱말 24개 · 1–24번 / 24개 · 1/1장"
+  },
+  {
+   "name": "geometry 어휘 목록 p1 @1440 n=24",
+   "ok": true,
+   "detail": {
+    "h": 899,
+    "max": 1017,
+    "w": 1440,
+    "font": "12px"
+   }
+  },
+  {
+   "name": "all words in order 어휘 확인 @1440 n=24",
+   "ok": true,
+   "detail": 24
+  },
+  {
+   "name": "meaning cells 어휘 확인 @1440 n=24",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "meta 어휘 확인 p1 @1440 n=24",
+   "ok": true,
+   "detail": "7과 본문 · 1반 · 낱말 24개 · 1–24번 / 24개 · 1/1장"
+  },
+  {
+   "name": "geometry 어휘 확인 p1 @1440 n=24",
+   "ok": true,
+   "detail": {
+    "h": 899,
+    "max": 1017,
+    "w": 1440,
+    "font": "12px"
+   }
+  },
+  {
+   "name": "focus visible 어휘 목록 @1440 n=24",
+   "ok": true,
+   "detail": {
+    "tag": "BUTTON",
+    "text": "어휘 목록",
+    "role": "radio",
+    "outline": true,
+    "shadow": false,
+    "oc": "rgb(15, 37, 64)",
+    "ow": "2px",
+    "os": "solid",
+    "h": 44,
+    "w": 90.578125
+   }
+  },
+  {
+   "name": "count header 어휘 목록 @1440 n=24",
+   "ok": true,
+   "detail": "A4 1장 · 낱말 24개"
+  },
+  {
+   "name": "print media shows only sheet 어휘 목록 @1440 n=24",
+   "ok": true,
+   "detail": {
+    "sheet": "block",
+    "root": "none"
+   }
+  },
+  {
+   "name": "page count 어휘 목록 @1440 n=24",
+   "ok": true,
+   "detail": [
+    "어휘 목록"
+   ]
+  },
+  {
+   "name": "all words in order 어휘 목록 @1440 n=24",
+   "ok": true,
+   "detail": 24
+  },
+  {
+   "name": "meaning cells 어휘 목록 @1440 n=24",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "meta 어휘 목록 p1 @1440 n=24",
+   "ok": true,
+   "detail": "7과 본문 · 1반 · 낱말 24개 · 1–24번 / 24개 · 1/1장"
+  },
+  {
+   "name": "geometry 어휘 목록 p1 @1440 n=24",
+   "ok": true,
+   "detail": {
+    "h": 899,
+    "max": 1017,
+    "w": 1440,
+    "font": "12px"
+   }
+  },
+  {
+   "name": "focus visible 빈칸 확인 @1440 n=24",
+   "ok": true,
+   "detail": {
+    "tag": "BUTTON",
+    "text": "빈칸 확인",
+    "role": "radio",
+    "outline": true,
+    "shadow": false,
+    "oc": "rgb(15, 37, 64)",
+    "ow": "2px",
+    "os": "solid",
+    "h": 44,
+    "w": 90.578125
+   }
+  },
+  {
+   "name": "count header 빈칸 확인 @1440 n=24",
+   "ok": true,
+   "detail": "A4 1장 · 낱말 24개"
+  },
+  {
+   "name": "print media shows only sheet 빈칸 확인 @1440 n=24",
+   "ok": true,
+   "detail": {
+    "sheet": "block",
+    "root": "none"
+   }
+  },
+  {
+   "name": "page count 빈칸 확인 @1440 n=24",
+   "ok": true,
+   "detail": [
+    "어휘 확인"
+   ]
+  },
+  {
+   "name": "all words in order 어휘 확인 @1440 n=24",
+   "ok": true,
+   "detail": 24
+  },
+  {
+   "name": "meaning cells 어휘 확인 @1440 n=24",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "meta 어휘 확인 p1 @1440 n=24",
+   "ok": true,
+   "detail": "7과 본문 · 1반 · 낱말 24개 · 1–24번 / 24개 · 1/1장"
+  },
+  {
+   "name": "geometry 어휘 확인 p1 @1440 n=24",
+   "ok": true,
+   "detail": {
+    "h": 899,
+    "max": 1017,
+    "w": 1440,
+    "font": "12px"
+   }
+  },
+  {
+   "name": "focus visible 둘 다 @1440 n=25",
+   "ok": true,
+   "detail": {
+    "tag": "BUTTON",
+    "text": "둘 다",
+    "role": "radio",
+    "outline": true,
+    "shadow": false,
+    "oc": "rgb(15, 37, 64)",
+    "ow": "2px",
+    "os": "solid",
+    "h": 44,
+    "w": 64.578125
+   }
+  },
+  {
+   "name": "count header 둘 다 @1440 n=25",
+   "ok": true,
+   "detail": "A4 4장 · 낱말 25개"
+  },
+  {
+   "name": "both hint @1440 n=25",
+   "ok": true,
+   "detail": "목록 2장 + 빈칸 2장"
+  },
+  {
+   "name": "print media shows only sheet 둘 다 @1440 n=25",
+   "ok": true,
+   "detail": {
+    "sheet": "block",
+    "root": "none"
+   }
+  },
+  {
+   "name": "page count 둘 다 @1440 n=25",
+   "ok": true,
+   "detail": [
+    "어휘 목록",
+    "어휘 목록",
+    "어휘 확인",
+    "어휘 확인"
+   ]
+  },
+  {
+   "name": "all words in order 어휘 목록 @1440 n=25",
+   "ok": true,
+   "detail": 25
+  },
+  {
+   "name": "meaning cells 어휘 목록 @1440 n=25",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "meta 어휘 목록 p1 @1440 n=25",
+   "ok": true,
+   "detail": "7과 본문 · 1반 · 낱말 25개 · 1–24번 / 25개 · 1/2장"
+  },
+  {
+   "name": "geometry 어휘 목록 p1 @1440 n=25",
+   "ok": true,
+   "detail": {
+    "h": 899,
+    "max": 1017,
+    "w": 1440,
+    "font": "12px"
+   }
+  },
+  {
+   "name": "meta 어휘 목록 p2 @1440 n=25",
+   "ok": true,
+   "detail": "7과 본문 · 1반 · 낱말 25개 · 25–25번 / 25개 · 2/2장"
+  },
+  {
+   "name": "geometry 어휘 목록 p2 @1440 n=25",
+   "ok": true,
+   "detail": {
+    "h": 232,
+    "max": 1017,
+    "w": 1440,
+    "font": "12px"
+   }
+  },
+  {
+   "name": "all words in order 어휘 확인 @1440 n=25",
+   "ok": true,
+   "detail": 25
+  },
+  {
+   "name": "meaning cells 어휘 확인 @1440 n=25",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "meta 어휘 확인 p1 @1440 n=25",
+   "ok": true,
+   "detail": "7과 본문 · 1반 · 낱말 25개 · 1–24번 / 25개 · 1/2장"
+  },
+  {
+   "name": "geometry 어휘 확인 p1 @1440 n=25",
+   "ok": true,
+   "detail": {
+    "h": 899,
+    "max": 1017,
+    "w": 1440,
+    "font": "12px"
+   }
+  },
+  {
+   "name": "meta 어휘 확인 p2 @1440 n=25",
+   "ok": true,
+   "detail": "7과 본문 · 1반 · 낱말 25개 · 25–25번 / 25개 · 2/2장"
+  },
+  {
+   "name": "geometry 어휘 확인 p2 @1440 n=25",
+   "ok": true,
+   "detail": {
+    "h": 232,
+    "max": 1017,
+    "w": 1440,
+    "font": "12px"
+   }
+  },
+  {
+   "name": "focus visible 어휘 목록 @1440 n=25",
+   "ok": true,
+   "detail": {
+    "tag": "BUTTON",
+    "text": "어휘 목록",
+    "role": "radio",
+    "outline": true,
+    "shadow": false,
+    "oc": "rgb(15, 37, 64)",
+    "ow": "2px",
+    "os": "solid",
+    "h": 44,
+    "w": 90.578125
+   }
+  },
+  {
+   "name": "count header 어휘 목록 @1440 n=25",
+   "ok": true,
+   "detail": "A4 2장 · 낱말 25개"
+  },
+  {
+   "name": "print media shows only sheet 어휘 목록 @1440 n=25",
+   "ok": true,
+   "detail": {
+    "sheet": "block",
+    "root": "none"
+   }
+  },
+  {
+   "name": "page count 어휘 목록 @1440 n=25",
+   "ok": true,
+   "detail": [
+    "어휘 목록",
+    "어휘 목록"
+   ]
+  },
+  {
+   "name": "all words in order 어휘 목록 @1440 n=25",
+   "ok": true,
+   "detail": 25
+  },
+  {
+   "name": "meaning cells 어휘 목록 @1440 n=25",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "meta 어휘 목록 p1 @1440 n=25",
+   "ok": true,
+   "detail": "7과 본문 · 1반 · 낱말 25개 · 1–24번 / 25개 · 1/2장"
+  },
+  {
+   "name": "geometry 어휘 목록 p1 @1440 n=25",
+   "ok": true,
+   "detail": {
+    "h": 899,
+    "max": 1017,
+    "w": 1440,
+    "font": "12px"
+   }
+  },
+  {
+   "name": "meta 어휘 목록 p2 @1440 n=25",
+   "ok": true,
+   "detail": "7과 본문 · 1반 · 낱말 25개 · 25–25번 / 25개 · 2/2장"
+  },
+  {
+   "name": "geometry 어휘 목록 p2 @1440 n=25",
+   "ok": true,
+   "detail": {
+    "h": 232,
+    "max": 1017,
+    "w": 1440,
+    "font": "12px"
+   }
+  },
+  {
+   "name": "focus visible 빈칸 확인 @1440 n=25",
+   "ok": true,
+   "detail": {
+    "tag": "BUTTON",
+    "text": "빈칸 확인",
+    "role": "radio",
+    "outline": true,
+    "shadow": false,
+    "oc": "rgb(15, 37, 64)",
+    "ow": "2px",
+    "os": "solid",
+    "h": 44,
+    "w": 90.578125
+   }
+  },
+  {
+   "name": "count header 빈칸 확인 @1440 n=25",
+   "ok": true,
+   "detail": "A4 2장 · 낱말 25개"
+  },
+  {
+   "name": "print media shows only sheet 빈칸 확인 @1440 n=25",
+   "ok": true,
+   "detail": {
+    "sheet": "block",
+    "root": "none"
+   }
+  },
+  {
+   "name": "page count 빈칸 확인 @1440 n=25",
+   "ok": true,
+   "detail": [
+    "어휘 확인",
+    "어휘 확인"
+   ]
+  },
+  {
+   "name": "all words in order 어휘 확인 @1440 n=25",
+   "ok": true,
+   "detail": 25
+  },
+  {
+   "name": "meaning cells 어휘 확인 @1440 n=25",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "meta 어휘 확인 p1 @1440 n=25",
+   "ok": true,
+   "detail": "7과 본문 · 1반 · 낱말 25개 · 1–24번 / 25개 · 1/2장"
+  },
+  {
+   "name": "geometry 어휘 확인 p1 @1440 n=25",
+   "ok": true,
+   "detail": {
+    "h": 899,
+    "max": 1017,
+    "w": 1440,
+    "font": "12px"
+   }
+  },
+  {
+   "name": "meta 어휘 확인 p2 @1440 n=25",
+   "ok": true,
+   "detail": "7과 본문 · 1반 · 낱말 25개 · 25–25번 / 25개 · 2/2장"
+  },
+  {
+   "name": "geometry 어휘 확인 p2 @1440 n=25",
+   "ok": true,
+   "detail": {
+    "h": 232,
+    "max": 1017,
+    "w": 1440,
+    "font": "12px"
+   }
+  },
+  {
+   "name": "focus visible 둘 다 @1440 n=48",
+   "ok": true,
+   "detail": {
+    "tag": "BUTTON",
+    "text": "둘 다",
+    "role": "radio",
+    "outline": true,
+    "shadow": false,
+    "oc": "rgb(15, 37, 64)",
+    "ow": "2px",
+    "os": "solid",
+    "h": 44,
+    "w": 64.578125
+   }
+  },
+  {
+   "name": "count header 둘 다 @1440 n=48",
+   "ok": true,
+   "detail": "A4 4장 · 낱말 48개"
+  },
+  {
+   "name": "both hint @1440 n=48",
+   "ok": true,
+   "detail": "목록 2장 + 빈칸 2장"
+  },
+  {
+   "name": "print media shows only sheet 둘 다 @1440 n=48",
+   "ok": true,
+   "detail": {
+    "sheet": "block",
+    "root": "none"
+   }
+  },
+  {
+   "name": "page count 둘 다 @1440 n=48",
+   "ok": true,
+   "detail": [
+    "어휘 목록",
+    "어휘 목록",
+    "어휘 확인",
+    "어휘 확인"
+   ]
+  },
+  {
+   "name": "all words in order 어휘 목록 @1440 n=48",
+   "ok": true,
+   "detail": 48
+  },
+  {
+   "name": "meaning cells 어휘 목록 @1440 n=48",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "meta 어휘 목록 p1 @1440 n=48",
+   "ok": true,
+   "detail": "7과 본문 · 1반 · 낱말 48개 · 1–24번 / 48개 · 1/2장"
+  },
+  {
+   "name": "geometry 어휘 목록 p1 @1440 n=48",
+   "ok": true,
+   "detail": {
+    "h": 899,
+    "max": 1017,
+    "w": 1440,
+    "font": "12px"
+   }
+  },
+  {
+   "name": "meta 어휘 목록 p2 @1440 n=48",
+   "ok": true,
+   "detail": "7과 본문 · 1반 · 낱말 48개 · 25–48번 / 48개 · 2/2장"
+  },
+  {
+   "name": "geometry 어휘 목록 p2 @1440 n=48",
+   "ok": true,
+   "detail": {
+    "h": 899,
+    "max": 1017,
+    "w": 1440,
+    "font": "12px"
+   }
+  },
+  {
+   "name": "all words in order 어휘 확인 @1440 n=48",
+   "ok": true,
+   "detail": 48
+  },
+  {
+   "name": "meaning cells 어휘 확인 @1440 n=48",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "meta 어휘 확인 p1 @1440 n=48",
+   "ok": true,
+   "detail": "7과 본문 · 1반 · 낱말 48개 · 1–24번 / 48개 · 1/2장"
+  },
+  {
+   "name": "geometry 어휘 확인 p1 @1440 n=48",
+   "ok": true,
+   "detail": {
+    "h": 899,
+    "max": 1017,
+    "w": 1440,
+    "font": "12px"
+   }
+  },
+  {
+   "name": "meta 어휘 확인 p2 @1440 n=48",
+   "ok": true,
+   "detail": "7과 본문 · 1반 · 낱말 48개 · 25–48번 / 48개 · 2/2장"
+  },
+  {
+   "name": "geometry 어휘 확인 p2 @1440 n=48",
+   "ok": true,
+   "detail": {
+    "h": 899,
+    "max": 1017,
+    "w": 1440,
+    "font": "12px"
+   }
+  },
+  {
+   "name": "focus visible 어휘 목록 @1440 n=48",
+   "ok": true,
+   "detail": {
+    "tag": "BUTTON",
+    "text": "어휘 목록",
+    "role": "radio",
+    "outline": true,
+    "shadow": false,
+    "oc": "rgb(15, 37, 64)",
+    "ow": "2px",
+    "os": "solid",
+    "h": 44,
+    "w": 90.578125
+   }
+  },
+  {
+   "name": "count header 어휘 목록 @1440 n=48",
+   "ok": true,
+   "detail": "A4 2장 · 낱말 48개"
+  },
+  {
+   "name": "print media shows only sheet 어휘 목록 @1440 n=48",
+   "ok": true,
+   "detail": {
+    "sheet": "block",
+    "root": "none"
+   }
+  },
+  {
+   "name": "page count 어휘 목록 @1440 n=48",
+   "ok": true,
+   "detail": [
+    "어휘 목록",
+    "어휘 목록"
+   ]
+  },
+  {
+   "name": "all words in order 어휘 목록 @1440 n=48",
+   "ok": true,
+   "detail": 48
+  },
+  {
+   "name": "meaning cells 어휘 목록 @1440 n=48",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "meta 어휘 목록 p1 @1440 n=48",
+   "ok": true,
+   "detail": "7과 본문 · 1반 · 낱말 48개 · 1–24번 / 48개 · 1/2장"
+  },
+  {
+   "name": "geometry 어휘 목록 p1 @1440 n=48",
+   "ok": true,
+   "detail": {
+    "h": 899,
+    "max": 1017,
+    "w": 1440,
+    "font": "12px"
+   }
+  },
+  {
+   "name": "meta 어휘 목록 p2 @1440 n=48",
+   "ok": true,
+   "detail": "7과 본문 · 1반 · 낱말 48개 · 25–48번 / 48개 · 2/2장"
+  },
+  {
+   "name": "geometry 어휘 목록 p2 @1440 n=48",
+   "ok": true,
+   "detail": {
+    "h": 899,
+    "max": 1017,
+    "w": 1440,
+    "font": "12px"
+   }
+  },
+  {
+   "name": "focus visible 빈칸 확인 @1440 n=48",
+   "ok": true,
+   "detail": {
+    "tag": "BUTTON",
+    "text": "빈칸 확인",
+    "role": "radio",
+    "outline": true,
+    "shadow": false,
+    "oc": "rgb(15, 37, 64)",
+    "ow": "2px",
+    "os": "solid",
+    "h": 44,
+    "w": 90.578125
+   }
+  },
+  {
+   "name": "count header 빈칸 확인 @1440 n=48",
+   "ok": true,
+   "detail": "A4 2장 · 낱말 48개"
+  },
+  {
+   "name": "print media shows only sheet 빈칸 확인 @1440 n=48",
+   "ok": true,
+   "detail": {
+    "sheet": "block",
+    "root": "none"
+   }
+  },
+  {
+   "name": "page count 빈칸 확인 @1440 n=48",
+   "ok": true,
+   "detail": [
+    "어휘 확인",
+    "어휘 확인"
+   ]
+  },
+  {
+   "name": "all words in order 어휘 확인 @1440 n=48",
+   "ok": true,
+   "detail": 48
+  },
+  {
+   "name": "meaning cells 어휘 확인 @1440 n=48",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "meta 어휘 확인 p1 @1440 n=48",
+   "ok": true,
+   "detail": "7과 본문 · 1반 · 낱말 48개 · 1–24번 / 48개 · 1/2장"
+  },
+  {
+   "name": "geometry 어휘 확인 p1 @1440 n=48",
+   "ok": true,
+   "detail": {
+    "h": 899,
+    "max": 1017,
+    "w": 1440,
+    "font": "12px"
+   }
+  },
+  {
+   "name": "meta 어휘 확인 p2 @1440 n=48",
+   "ok": true,
+   "detail": "7과 본문 · 1반 · 낱말 48개 · 25–48번 / 48개 · 2/2장"
+  },
+  {
+   "name": "geometry 어휘 확인 p2 @1440 n=48",
+   "ok": true,
+   "detail": {
+    "h": 899,
+    "max": 1017,
+    "w": 1440,
+    "font": "12px"
+   }
+  },
+  {
+   "name": "focus visible 둘 다 @1440 n=49",
+   "ok": true,
+   "detail": {
+    "tag": "BUTTON",
+    "text": "둘 다",
+    "role": "radio",
+    "outline": true,
+    "shadow": false,
+    "oc": "rgb(15, 37, 64)",
+    "ow": "2px",
+    "os": "solid",
+    "h": 44,
+    "w": 64.578125
+   }
+  },
+  {
+   "name": "count header 둘 다 @1440 n=49",
+   "ok": true,
+   "detail": "A4 6장 · 낱말 49개"
+  },
+  {
+   "name": "both hint @1440 n=49",
+   "ok": true,
+   "detail": "목록 3장 + 빈칸 3장"
+  },
+  {
+   "name": "print media shows only sheet 둘 다 @1440 n=49",
+   "ok": true,
+   "detail": {
+    "sheet": "block",
+    "root": "none"
+   }
+  },
+  {
+   "name": "page count 둘 다 @1440 n=49",
+   "ok": true,
+   "detail": [
+    "어휘 목록",
+    "어휘 목록",
+    "어휘 목록",
+    "어휘 확인",
+    "어휘 확인",
+    "어휘 확인"
+   ]
+  },
+  {
+   "name": "all words in order 어휘 목록 @1440 n=49",
+   "ok": true,
+   "detail": 49
+  },
+  {
+   "name": "meaning cells 어휘 목록 @1440 n=49",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "meta 어휘 목록 p1 @1440 n=49",
+   "ok": true,
+   "detail": "7과 본문 · 1반 · 낱말 49개 · 1–24번 / 49개 · 1/3장"
+  },
+  {
+   "name": "geometry 어휘 목록 p1 @1440 n=49",
+   "ok": true,
+   "detail": {
+    "h": 899,
+    "max": 1017,
+    "w": 1440,
+    "font": "12px"
+   }
+  },
+  {
+   "name": "meta 어휘 목록 p2 @1440 n=49",
+   "ok": true,
+   "detail": "7과 본문 · 1반 · 낱말 49개 · 25–48번 / 49개 · 2/3장"
+  },
+  {
+   "name": "geometry 어휘 목록 p2 @1440 n=49",
+   "ok": true,
+   "detail": {
+    "h": 899,
+    "max": 1017,
+    "w": 1440,
+    "font": "12px"
+   }
+  },
+  {
+   "name": "meta 어휘 목록 p3 @1440 n=49",
+   "ok": true,
+   "detail": "7과 본문 · 1반 · 낱말 49개 · 49–49번 / 49개 · 3/3장"
+  },
+  {
+   "name": "geometry 어휘 목록 p3 @1440 n=49",
+   "ok": true,
+   "detail": {
+    "h": 232,
+    "max": 1017,
+    "w": 1440,
+    "font": "12px"
+   }
+  },
+  {
+   "name": "all words in order 어휘 확인 @1440 n=49",
+   "ok": true,
+   "detail": 49
+  },
+  {
+   "name": "meaning cells 어휘 확인 @1440 n=49",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "meta 어휘 확인 p1 @1440 n=49",
+   "ok": true,
+   "detail": "7과 본문 · 1반 · 낱말 49개 · 1–24번 / 49개 · 1/3장"
+  },
+  {
+   "name": "geometry 어휘 확인 p1 @1440 n=49",
+   "ok": true,
+   "detail": {
+    "h": 899,
+    "max": 1017,
+    "w": 1440,
+    "font": "12px"
+   }
+  },
+  {
+   "name": "meta 어휘 확인 p2 @1440 n=49",
+   "ok": true,
+   "detail": "7과 본문 · 1반 · 낱말 49개 · 25–48번 / 49개 · 2/3장"
+  },
+  {
+   "name": "geometry 어휘 확인 p2 @1440 n=49",
+   "ok": true,
+   "detail": {
+    "h": 899,
+    "max": 1017,
+    "w": 1440,
+    "font": "12px"
+   }
+  },
+  {
+   "name": "meta 어휘 확인 p3 @1440 n=49",
+   "ok": true,
+   "detail": "7과 본문 · 1반 · 낱말 49개 · 49–49번 / 49개 · 3/3장"
+  },
+  {
+   "name": "geometry 어휘 확인 p3 @1440 n=49",
+   "ok": true,
+   "detail": {
+    "h": 232,
+    "max": 1017,
+    "w": 1440,
+    "font": "12px"
+   }
+  },
+  {
+   "name": "focus visible 어휘 목록 @1440 n=49",
+   "ok": true,
+   "detail": {
+    "tag": "BUTTON",
+    "text": "어휘 목록",
+    "role": "radio",
+    "outline": true,
+    "shadow": false,
+    "oc": "rgb(15, 37, 64)",
+    "ow": "2px",
+    "os": "solid",
+    "h": 44,
+    "w": 90.578125
+   }
+  },
+  {
+   "name": "count header 어휘 목록 @1440 n=49",
+   "ok": true,
+   "detail": "A4 3장 · 낱말 49개"
+  },
+  {
+   "name": "print media shows only sheet 어휘 목록 @1440 n=49",
+   "ok": true,
+   "detail": {
+    "sheet": "block",
+    "root": "none"
+   }
+  },
+  {
+   "name": "page count 어휘 목록 @1440 n=49",
+   "ok": true,
+   "detail": [
+    "어휘 목록",
+    "어휘 목록",
+    "어휘 목록"
+   ]
+  },
+  {
+   "name": "all words in order 어휘 목록 @1440 n=49",
+   "ok": true,
+   "detail": 49
+  },
+  {
+   "name": "meaning cells 어휘 목록 @1440 n=49",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "meta 어휘 목록 p1 @1440 n=49",
+   "ok": true,
+   "detail": "7과 본문 · 1반 · 낱말 49개 · 1–24번 / 49개 · 1/3장"
+  },
+  {
+   "name": "geometry 어휘 목록 p1 @1440 n=49",
+   "ok": true,
+   "detail": {
+    "h": 899,
+    "max": 1017,
+    "w": 1440,
+    "font": "12px"
+   }
+  },
+  {
+   "name": "meta 어휘 목록 p2 @1440 n=49",
+   "ok": true,
+   "detail": "7과 본문 · 1반 · 낱말 49개 · 25–48번 / 49개 · 2/3장"
+  },
+  {
+   "name": "geometry 어휘 목록 p2 @1440 n=49",
+   "ok": true,
+   "detail": {
+    "h": 899,
+    "max": 1017,
+    "w": 1440,
+    "font": "12px"
+   }
+  },
+  {
+   "name": "meta 어휘 목록 p3 @1440 n=49",
+   "ok": true,
+   "detail": "7과 본문 · 1반 · 낱말 49개 · 49–49번 / 49개 · 3/3장"
+  },
+  {
+   "name": "geometry 어휘 목록 p3 @1440 n=49",
+   "ok": true,
+   "detail": {
+    "h": 232,
+    "max": 1017,
+    "w": 1440,
+    "font": "12px"
+   }
+  },
+  {
+   "name": "focus visible 빈칸 확인 @1440 n=49",
+   "ok": true,
+   "detail": {
+    "tag": "BUTTON",
+    "text": "빈칸 확인",
+    "role": "radio",
+    "outline": true,
+    "shadow": false,
+    "oc": "rgb(15, 37, 64)",
+    "ow": "2px",
+    "os": "solid",
+    "h": 44,
+    "w": 90.578125
+   }
+  },
+  {
+   "name": "count header 빈칸 확인 @1440 n=49",
+   "ok": true,
+   "detail": "A4 3장 · 낱말 49개"
+  },
+  {
+   "name": "print media shows only sheet 빈칸 확인 @1440 n=49",
+   "ok": true,
+   "detail": {
+    "sheet": "block",
+    "root": "none"
+   }
+  },
+  {
+   "name": "page count 빈칸 확인 @1440 n=49",
+   "ok": true,
+   "detail": [
+    "어휘 확인",
+    "어휘 확인",
+    "어휘 확인"
+   ]
+  },
+  {
+   "name": "all words in order 어휘 확인 @1440 n=49",
+   "ok": true,
+   "detail": 49
+  },
+  {
+   "name": "meaning cells 어휘 확인 @1440 n=49",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "meta 어휘 확인 p1 @1440 n=49",
+   "ok": true,
+   "detail": "7과 본문 · 1반 · 낱말 49개 · 1–24번 / 49개 · 1/3장"
+  },
+  {
+   "name": "geometry 어휘 확인 p1 @1440 n=49",
+   "ok": true,
+   "detail": {
+    "h": 899,
+    "max": 1017,
+    "w": 1440,
+    "font": "12px"
+   }
+  },
+  {
+   "name": "meta 어휘 확인 p2 @1440 n=49",
+   "ok": true,
+   "detail": "7과 본문 · 1반 · 낱말 49개 · 25–48번 / 49개 · 2/3장"
+  },
+  {
+   "name": "geometry 어휘 확인 p2 @1440 n=49",
+   "ok": true,
+   "detail": {
+    "h": 899,
+    "max": 1017,
+    "w": 1440,
+    "font": "12px"
+   }
+  },
+  {
+   "name": "meta 어휘 확인 p3 @1440 n=49",
+   "ok": true,
+   "detail": "7과 본문 · 1반 · 낱말 49개 · 49–49번 / 49개 · 3/3장"
+  },
+  {
+   "name": "geometry 어휘 확인 p3 @1440 n=49",
+   "ok": true,
+   "detail": {
+    "h": 232,
+    "max": 1017,
+    "w": 1440,
+    "font": "12px"
+   }
+  },
+  {
+   "name": "select keyboard (Tab) focus visible",
+   "ok": true,
+   "detail": {
+    "tag": "SELECT",
+    "text": "1반2반",
+    "role": null,
+    "outline": true,
+    "shadow": false,
+    "oc": "rgb(15, 37, 64)",
+    "ow": "2px",
+    "os": "solid",
+    "h": 44,
+    "w": 686
+   }
+  },
+  {
+   "name": "class switch QR on every page",
+   "ok": true,
+   "detail": [
+    "127.0.0.1:53034/join/BBB222우리 반에\n들어오기",
+    "127.0.0.1:53034/join/BBB222우리 반에\n들어오기",
+    "127.0.0.1:53034/join/BBB222우리 반에\n들어오기",
+    "127.0.0.1:53034/join/BBB222우리 반에\n들어오기",
+    "127.0.0.1:53034/join/BBB222우리 반에\n들어오기",
+    "127.0.0.1:53034/join/BBB222우리 반에\n들어오기"
+   ]
+  },
+  {
+   "name": "print button focus visible",
+   "ok": true,
+   "detail": {
+    "tag": "BUTTON",
+    "text": "인쇄 · PDF 저장",
+    "role": null,
+    "outline": true,
+    "shadow": false,
+    "oc": "rgb(15, 37, 64)",
+    "ow": "2px",
+    "os": "solid",
+    "h": 44,
+    "w": 158.625
+   }
+  },
+  {
+   "name": "window.print double called once",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "headless print render 49 both = 6 A4 pages (no trailing blank)",
+   "ok": true,
+   "detail": 6
+  }
+ ]
+}
