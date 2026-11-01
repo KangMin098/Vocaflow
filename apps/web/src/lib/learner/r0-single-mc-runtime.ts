@@ -22,7 +22,7 @@ import { createClient as createServiceClient, type SupabaseClient } from '@supab
 import { isSyntheticAccount } from '@/lib/knowledge/practice'
 
 import { resolvePriorArticleContact } from './r0-prior-article-contact'
-import { r0McItemRef, readR0SingleMcStatus, submitR0SingleMc, type R0McDeps, type R0McEligibility, type R0McReceipt } from './r0-single-mc-server'
+import { parseR0McSubmit, r0McItemRef, readR0SingleMcStatus, submitR0SingleMc, type R0McDeps, type R0McEligibility, type R0McReceipt } from './r0-single-mc-server'
 import {
   R0_MC_MATERIAL_IDS,
   lookupR0McManifest,
@@ -285,10 +285,18 @@ export async function loadR0SingleMc(params: { material?: unknown; attempt?: unk
   return { state: 'ready', ownerId, attemptId, materialId, descriptor }
 }
 
-/** 주인 확인 — 새 getUser 와 기대 주인이 다르면 읽기 · 쓰기 0 */
-async function guardOwner(expectedOwnerId: unknown, deps: R0McRuntimeDeps): Promise<{ ok: true; user: R0McVerifiedUser } | { ok: false; result: R0McActionResult }> {
+/**
+ * 주인 확인 — 관문 → 기대 주인 형식 → **정확한 DTO 사전 검증**(dtoOk) → 새 getUser → 비교.
+ * 잘못된 DTO 는 인증을 포함한 어떤 의존성도 부르지 않는다. 새 getUser 와 기대 주인이 다르면 읽기 · 쓰기 0
+ */
+async function guardOwner(
+  expectedOwnerId: unknown,
+  dtoOk: boolean,
+  deps: R0McRuntimeDeps,
+): Promise<{ ok: true; user: R0McVerifiedUser } | { ok: false; result: R0McActionResult }> {
   if (!isR0McRuntimeEnabled(deps.env)) return { ok: false, result: { status: 'off' } }
   if (typeof expectedOwnerId !== 'string' || !UUID_LOWER.test(expectedOwnerId)) return { ok: false, result: { status: 'invalid' } }
+  if (!dtoOk) return { ok: false, result: { status: 'invalid' } }
   const f = await freshUser(deps)
   if (!f.ok) return { ok: false, result: { status: f.status } }
   // 화면을 그린 계정과 지금 계정이 다르면 아무것도 읽거나 쓰지 않는다(계정 전환 뒤 남은 액션)
@@ -297,13 +305,16 @@ async function guardOwner(expectedOwnerId: unknown, deps: R0McRuntimeDeps): Prom
 }
 
 /** 같은 시도의 자기 상태 읽기(읽기 전용) */
-export async function readR0McStatusAction(expectedOwnerId: unknown, dto: unknown, deps: R0McRuntimeDeps): Promise<R0McActionResult> {
-  const g = await guardOwner(expectedOwnerId, deps)
-  if (!g.ok) return g.result
+function parseStatusDto(dto: unknown): R0McStatusDto | null {
   const d = dto as Record<string, unknown> | null
-  if (!d || typeof d !== 'object' || Array.isArray(d) || Object.keys(d).length !== 1 || typeof d.attemptSessionId !== 'string' || !UUID_LOWER.test(d.attemptSessionId)) {
-    return { status: 'invalid' }
-  }
+  if (!d || typeof d !== 'object' || Array.isArray(d) || Object.keys(d).length !== 1) return null
+  return typeof d.attemptSessionId === 'string' && UUID_LOWER.test(d.attemptSessionId) ? { attemptSessionId: d.attemptSessionId } : null
+}
+
+export async function readR0McStatusAction(expectedOwnerId: unknown, dto: unknown, deps: R0McRuntimeDeps): Promise<R0McActionResult> {
+  const d = parseStatusDto(dto)
+  const g = await guardOwner(expectedOwnerId, d !== null, deps)
+  if (!g.ok || !d) return g.ok ? { status: 'invalid' } : g.result
   let db: SupabaseClient
   try {
     db = await deps.sessionDb()
@@ -315,7 +326,9 @@ export async function readR0McStatusAction(expectedOwnerId: unknown, dto: unknow
 
 /** 첫 응답 제출 — 닫힌 네 키 요청을 그대로 T-0367 서버로. 불확실한 결과는 상태 읽기만(자동 재기록 없음) */
 export async function submitR0McAction(expectedOwnerId: unknown, dto: unknown, deps: R0McRuntimeDeps): Promise<R0McActionResult> {
-  const g = await guardOwner(expectedOwnerId, deps)
+  // 기존 T-0367 파서로 닫힌 네 키를 인증 전에 확인한다(새 파서 없음). 시도 uuid 는 소문자만
+  const parsed = parseR0McSubmit(dto)
+  const g = await guardOwner(expectedOwnerId, parsed !== null && UUID_LOWER.test(parsed.attemptSessionId), deps)
   if (!g.ok) return g.result
   const user = g.user
   let db: SupabaseClient

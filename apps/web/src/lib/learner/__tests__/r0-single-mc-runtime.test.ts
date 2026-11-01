@@ -166,7 +166,7 @@ describe('인증', () => {
     expect(a.db.queries).toHaveLength(0)
     const b = mk({ user: 'throw' })
     expect((await loadR0SingleMc({ material: MAT, attempt: ATT }, b.deps)).state).toBe('unavailable')
-    expect(await submitR0McAction(A, {}, b.deps)).toEqual({ status: 'unavailable' })
+    expect(await submitR0McAction(A, { attemptSessionId: ATT, materialId: MAT, revisions: await revisionsOf(), choice: 2 }, b.deps)).toEqual({ status: 'unavailable' })
     expect(b.db.queries).toHaveLength(0)
   })
 
@@ -178,6 +178,28 @@ describe('인증', () => {
     expect(db.queries).toHaveLength(0)
     expect(db.rpc).toHaveLength(0)
     expect(n.session + n.service + n.manifest).toBe(0)
+  })
+
+  it('유효한 기대 주인 + 잘못된 DTO → invalid · getUser 포함 의존성 0(읽기 · 제출 모두)', async () => {
+    const rev = await revisionsOf()
+    const good = { attemptSessionId: ATT, materialId: MAT, revisions: rev, choice: 2 }
+    const reads: unknown[] = [null, [], [{ attemptSessionId: ATT }], { attemptSessionId: 'x' }, { attemptSessionId: ATT.toUpperCase() }, { attemptSessionId: ATT, extra: 1 }, {}]
+    const submits: unknown[] = [
+      null, [], [good], { ...good, attemptSessionId: 'x' }, { ...good, attemptSessionId: ATT.toUpperCase() },
+      { ...good, userId: A }, { ...good, correct: true }, { ...good, choice: 6 }, { ...good, revisions: { ...rev, extra: 'x' } },
+    ]
+    for (const dto of reads) {
+      const { deps, n, db } = mk()
+      expect(await readR0McStatusAction(A, dto, deps)).toEqual({ status: 'invalid' })
+      expect(n).toEqual({ getUser: 0, session: 0, service: 0, manifest: 0, eligibility: 0 })
+      expect(db.queries.length + db.rpc.length).toBe(0)
+    }
+    for (const dto of submits) {
+      const { deps, n, db } = mk()
+      expect(await submitR0McAction(A, dto, deps)).toEqual({ status: 'invalid' })
+      expect(n).toEqual({ getUser: 0, session: 0, service: 0, manifest: 0, eligibility: 0 })
+      expect(db.queries.length + db.rpc.length).toBe(0)
+    }
   })
 
   it('기대 주인이 uuid 가 아니면 invalid · 인증 전에 막힘', async () => {
