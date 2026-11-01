@@ -1,0 +1,25 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+◇ injected env (0) from ..\..\.env.local // tip: ⌘ multiple files { path: ['.env.local', '.env'] }
+◇ injected env (0) from .env.local // tip: ◈ secrets for agents [www.dotenvx.com]
+
+ RUN  v1.6.1 D:/workspace/vocaflow-diagnostic-unknown-words/apps/web
+
+ ✓ src/components/game/scriptquiz/__tests__/queue-read-failure.mounted.test.tsx  (8 tests) 4242ms
+ ✓ src/app/(main)/scriptquiz/__tests__/page.test.tsx  (7 tests) 36ms
+stderr | src/app/(main)/scriptquiz/__tests__/page.test.tsx > ScriptQuiz 진입면 읽기 상태 > 대기열만 실패 → 읽기 실패(빈 상태 · 샘플 아님)
+[scriptquiz] hub read failed: pagedSelect failed
+
+stderr | src/app/(main)/scriptquiz/__tests__/page.test.tsx > ScriptQuiz 진입면 읽기 상태 > 카탈로그만 실패 → 성공한 대기열을 완전한 것처럼 보이지 않는다
+[scriptquiz] hub read failed: rpc failed
+
+stderr | src/app/(main)/scriptquiz/__tests__/page.test.tsx > ScriptQuiz 진입면 읽기 상태 > getUser 오류 · throw → 읽기 실패, 다른 사람(null)로 조회하지 않는다
+[scriptquiz] hub read failed: auth down
+
+ ✓ src/components/game/scriptquiz/__tests__/ScriptQuizQueue.render.test.tsx  (6 tests) 40ms
+ ✓ src/lib/scriptquiz/__tests__/hub-state.test.ts  (3 tests) 4ms
+
+ Test Files  4 passed (4)
+      Tests  24 passed (24)
+   Start at  23:37:14
+   Duration  7.03s (transform 231ms, setup 1ms, collect 1.26s, tests 4.32s, environment 1ms, prepare 651ms)
+

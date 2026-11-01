@@ -1,0 +1,46 @@
+{
+  "1280": {
+    "retry": {
+      "tag": "BUTTON",
+      "testid": "sq-queue-retry",
+      "href": null,
+      "text": "다시 불러오기",
+      "visible": true,
+      "h": 44,
+      "w": 144.578125
+    },
+    "escape": {
+      "tag": "A",
+      "testid": null,
+      "href": "/library/books",
+      "text": "책 읽으러 가기",
+      "visible": true,
+      "h": 44,
+      "w": 143.140625
+    },
+    "overflow": 0,
+    "refreshes": 1
+  },
+  "1440": {
+    "retry": {
+      "tag": "BUTTON",
+      "testid": "sq-queue-retry",
+      "href": null,
+      "text": "다시 불러오기",
+      "visible": true,
+      "h": 44,
+      "w": 144.578125
+    },
+    "escape": {
+      "tag": "A",
+      "testid": null,
+      "href": "/library/books",
+      "text": "책 읽으러 가기",
+      "visible": true,
+      "h": 44,
+      "w": 143.140625
+    },
+    "overflow": 0,
+    "refreshes": 1
+  }
+}

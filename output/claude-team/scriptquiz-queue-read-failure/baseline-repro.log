@@ -1,0 +1,87 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+◇ injected env (0) from ..\..\.env.local // tip: ⌁ auth for agents [www.vestauth.com]
+◇ injected env (0) from .env.local // tip: ⌘ override existing { override: true }
+
+ RUN  v1.6.1 D:/workspace/vocaflow-diagnostic-unknown-words/apps/web
+
+stderr | src/app/(main)/scriptquiz/__tests__/page.test.tsx > ScriptQuiz 진입면 읽기 상태 > 대기열만 실패 → 읽기 실패(빈 상태 · 샘플 아님)
+[scriptquiz] queue fetch failed: pagedSelect failed
+
+stderr | src/app/(main)/scriptquiz/__tests__/page.test.tsx > ScriptQuiz 진입면 읽기 상태 > 카탈로그만 실패 → 성공한 대기열을 완전한 것처럼 보이지 않는다
+[scriptquiz] queue fetch failed: rpc failed
+
+ ❯ src/app/(main)/scriptquiz/__tests__/page.test.tsx  (7 tests | 3 failed) 41ms
+   ❯ src/app/(main)/scriptquiz/__tests__/page.test.tsx > ScriptQuiz 진입면 읽기 상태 > 대기열만 실패 → 읽기 실패(빈 상태 · 샘플 아님)
+     → expected '<div class="min-h-dvh bg-[var(--canva…' to contain '확인 대기열을 불러오지 못했어요'
+   ❯ src/app/(main)/scriptquiz/__tests__/page.test.tsx > ScriptQuiz 진입면 읽기 상태 > 카탈로그만 실패 → 성공한 대기열을 완전한 것처럼 보이지 않는다
+     → expected '<div class="min-h-dvh bg-[var(--canva…' to contain '확인 대기열을 불러오지 못했어요'
+   ❯ src/app/(main)/scriptquiz/__tests__/page.test.tsx > ScriptQuiz 진입면 읽기 상태 > getUser 오류 · throw → 읽기 실패, 다른 사람(null)로 조회하지 않는다
+     → expected '<div class="min-h-dvh bg-[var(--canva…' to contain '확인 대기열을 불러오지 못했어요'
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/app/(main)/scriptquiz/__tests__/page.test.tsx > ScriptQuiz 진입면 읽기 상태 > 대기열만 실패 → 읽기 실패(빈 상태 · 샘플 아님)
+AssertionError: expected '<div class="min-h-dvh bg-[var(--canva…' to contain '확인 대기열을 불러오지 못했어요'
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 확인 대기열을 불러오지 못했어요[39m
+[31m+ <div class="min-h-dvh bg-[var(--canvas,var(--bg2))] pl-[env(safe-area-inset-left)] pr-[env(safe-area-inset-right)]"><main class="mx-auto w-full max-w-[var(--ios-content-max)] px-4"><div class="mx-auto flex max-w-[760px] flex-col gap-6 px-4 py-8 md:px-6 md:py-10"><header class="flex flex-wrap items-baseline gap-x-3 gap-y-1"><h1 class="font-editorial text-[30px] font-[500] leading-[1.15] tracking-[-0.014em] text-[var(--t1)] md:text-[36px]">읽은 것 확인하기</h1></header><section><div role="status" class="flex flex-col gap-3 py-6 items-center text-center"><img alt="" loading="lazy" width="1328" height="1328" decoding="async" data-nimg="1" class="w-[140px] select-none" style="color:transparent" srcSet="/_next/image?url=%2Fillustrations%2Ftines%2Fspot-empty-page.webp&amp;w=1920&amp;q=75 1x, /_next/image?url=%2Fillustrations%2Ftines%2Fspot-empty-page.webp&amp;w=3840&amp;q=75 2x" src="/_next/image?url=%2Fillustrations%2Ftines%2Fspot-empty-page.webp&amp;w=3840&amp;q=75"/><h3 class="mt-1 break-keep font-serif font-[400] leading-[1.15] text-[var(--t1)] text-[24px] md:text-[28px]">준비된 챕터 퀴즈가 없어요</h3><p class="max-w-[46ch] break-keep font-body text-[15px] leading-[1.65] text-[var(--t2)]">도서 큐레이션이 끝나면 챕터별 확인 문항이 생겨요. 먼저 샘플로 흐름만 볼 수 있어요.</p><div class="mt-2 flex flex-wrap gap-2 justify-center"><a class="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full px-5 font-display text-[14px] font-[700] tracking-[0.02em] no-underline transition-colors duration-[var(--dur-quick)] disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--p)] bg-[var(--p)] text-[var(--on-p)] hover:bg-[var(--ju)]" href="/scriptquiz/play">샘플 체험</a></div></div></section><label class="flex items-center gap-3 rounded-[var(--r-md)] border border-[var(--bd)] bg-[var(--bg2)] p-3"><span class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[var(--r-sm)] bg-[var(--bg)] text-[var(--p)]" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-languages" aria-hidden="true"><path d="m5 8 6 6"></path><path d="m4 14 6-6 2-3"></path><path d="M2 5h12"></path><path d="M7 2h1"></path><path d="m22 22-5-10-5 10"></path><path d="M14 18h6"></path></svg></span><span class="min-w-0 flex-1"><span class="block font-display text-[13px] font-[600] text-[var(--t1)]">한국어 번역 보기</span><span class="block font-body text-[11px] text-[var(--t2)]">질문·선택지 아래 작은 글씨로 — 영어로만 보고 싶다면 꺼 두세요</span></span><input type="checkbox" class="h-4 w-4 cursor-pointer accent-[var(--p)]" aria-label="한국어 번역 보기"/></label></div></main></div>[39m
+
+ ❯ expectFailure src/app/(main)/scriptquiz/__tests__/page.test.tsx:68:16
+     66| 
+     67| function expectFailure(html: string) {
+     68|   expect(html).toContain(FAILED)
+       |                ^
+     69|   expect(html).toContain('다시 불러오기')
+     70|   expect(html).toContain('href="/library/books"')
+ ❯ src/app/(main)/scriptquiz/__tests__/page.test.tsx:79:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  src/app/(main)/scriptquiz/__tests__/page.test.tsx > ScriptQuiz 진입면 읽기 상태 > 카탈로그만 실패 → 성공한 대기열을 완전한 것처럼 보이지 않는다
+AssertionError: expected '<div class="min-h-dvh bg-[var(--canva…' to contain '확인 대기열을 불러오지 못했어요'
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 확인 대기열을 불러오지 못했어요[39m
+[31m+ <div class="min-h-dvh bg-[var(--canvas,var(--bg2))] pl-[env(safe-area-inset-left)] pr-[env(safe-area-inset-right)]"><main class="mx-auto w-full max-w-[var(--ios-content-max)] px-4"><div class="mx-auto flex max-w-[760px] flex-col gap-6 px-4 py-8 md:px-6 md:py-10"><header class="flex flex-wrap items-baseline gap-x-3 gap-y-1"><h1 class="font-editorial text-[30px] font-[500] leading-[1.15] tracking-[-0.014em] text-[var(--t1)] md:text-[36px]">읽은 것 확인하기</h1></header><section><div role="status" class="flex flex-col gap-3 py-6 items-center text-center"><img alt="" loading="lazy" width="1328" height="1328" decoding="async" data-nimg="1" class="w-[140px] select-none" style="color:transparent" srcSet="/_next/image?url=%2Fillustrations%2Ftines%2Fspot-empty-page.webp&amp;w=1920&amp;q=75 1x, /_next/image?url=%2Fillustrations%2Ftines%2Fspot-empty-page.webp&amp;w=3840&amp;q=75 2x" src="/_next/image?url=%2Fillustrations%2Ftines%2Fspot-empty-page.webp&amp;w=3840&amp;q=75"/><h3 class="mt-1 break-keep font-serif font-[400] leading-[1.15] text-[var(--t1)] text-[24px] md:text-[28px]">준비된 챕터 퀴즈가 없어요</h3><p class="max-w-[46ch] break-keep font-body text-[15px] leading-[1.65] text-[var(--t2)]">도서 큐레이션이 끝나면 챕터별 확인 문항이 생겨요. 먼저 샘플로 흐름만 볼 수 있어요.</p><div class="mt-2 flex flex-wrap gap-2 justify-center"><a class="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full px-5 font-display text-[14px] font-[700] tracking-[0.02em] no-underline transition-colors duration-[var(--dur-quick)] disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--p)] bg-[var(--p)] text-[var(--on-p)] hover:bg-[var(--ju)]" href="/scriptquiz/play">샘플 체험</a></div></div></section><label class="flex items-center gap-3 rounded-[var(--r-md)] border border-[var(--bd)] bg-[var(--bg2)] p-3"><span class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[var(--r-sm)] bg-[var(--bg)] text-[var(--p)]" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-languages" aria-hidden="true"><path d="m5 8 6 6"></path><path d="m4 14 6-6 2-3"></path><path d="M2 5h12"></path><path d="M7 2h1"></path><path d="m22 22-5-10-5 10"></path><path d="M14 18h6"></path></svg></span><span class="min-w-0 flex-1"><span class="block font-display text-[13px] font-[600] text-[var(--t1)]">한국어 번역 보기</span><span class="block font-body text-[11px] text-[var(--t2)]">질문·선택지 아래 작은 글씨로 — 영어로만 보고 싶다면 꺼 두세요</span></span><input type="checkbox" class="h-4 w-4 cursor-pointer accent-[var(--p)]" aria-label="한국어 번역 보기"/></label></div></main></div>[39m
+
+ ❯ expectFailure src/app/(main)/scriptquiz/__tests__/page.test.tsx:68:16
+     66| 
+     67| function expectFailure(html: string) {
+     68|   expect(html).toContain(FAILED)
+       |                ^
+     69|   expect(html).toContain('다시 불러오기')
+     70|   expect(html).toContain('href="/library/books"')
+ ❯ src/app/(main)/scriptquiz/__tests__/page.test.tsx:85:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  src/app/(main)/scriptquiz/__tests__/page.test.tsx > ScriptQuiz 진입면 읽기 상태 > getUser 오류 · throw → 읽기 실패, 다른 사람(null)로 조회하지 않는다
+AssertionError: expected '<div class="min-h-dvh bg-[var(--canva…' to contain '확인 대기열을 불러오지 못했어요'
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 확인 대기열을 불러오지 못했어요[39m
+[31m+ <div class="min-h-dvh bg-[var(--canvas,var(--bg2))] pl-[env(safe-area-inset-left)] pr-[env(safe-area-inset-right)]"><main class="mx-auto w-full max-w-[var(--ios-content-max)] px-4"><div class="mx-auto flex max-w-[760px] flex-col gap-6 px-4 py-8 md:px-6 md:py-10"><header class="flex flex-wrap items-baseline gap-x-3 gap-y-1"><h1 class="font-editorial text-[30px] font-[500] leading-[1.15] tracking-[-0.014em] text-[var(--t1)] md:text-[36px]">읽은 것 확인하기</h1></header><section><div role="status" class="flex flex-col gap-3 py-6 items-center text-center"><img alt="" loading="lazy" width="1328" height="1328" decoding="async" data-nimg="1" class="w-[140px] select-none" style="color:transparent" srcSet="/_next/image?url=%2Fillustrations%2Ftines%2Fspot-empty-page.webp&amp;w=1920&amp;q=75 1x, /_next/image?url=%2Fillustrations%2Ftines%2Fspot-empty-page.webp&amp;w=3840&amp;q=75 2x" src="/_next/image?url=%2Fillustrations%2Ftines%2Fspot-empty-page.webp&amp;w=3840&amp;q=75"/><h3 class="mt-1 break-keep font-serif font-[400] leading-[1.15] text-[var(--t1)] text-[24px] md:text-[28px]">아직 읽은 챕터가 없어요</h3><p class="max-w-[46ch] break-keep font-body text-[15px] leading-[1.65] text-[var(--t2)]">독해 확인은 읽은 뒤에 뜻이 있어요. 한 챕터를 먼저 읽고 오면 여기에 나타나요.</p><div class="mt-2 flex flex-wrap gap-2 justify-center"><a class="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full px-5 font-display text-[14px] font-[700] tracking-[0.02em] no-underline transition-colors duration-[var(--dur-quick)] disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--p)] bg-[var(--p)] text-[var(--on-p)] hover:bg-[var(--ju)]" href="/library/books">읽을 책 고르기</a></div></div></section><label class="flex items-center gap-3 rounded-[var(--r-md)] border border-[var(--bd)] bg-[var(--bg2)] p-3"><span class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[var(--r-sm)] bg-[var(--bg)] text-[var(--p)]" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-languages" aria-hidden="true"><path d="m5 8 6 6"></path><path d="m4 14 6-6 2-3"></path><path d="M2 5h12"></path><path d="M7 2h1"></path><path d="m22 22-5-10-5 10"></path><path d="M14 18h6"></path></svg></span><span class="min-w-0 flex-1"><span class="block font-display text-[13px] font-[600] text-[var(--t1)]">한국어 번역 보기</span><span class="block font-body text-[11px] text-[var(--t2)]">질문·선택지 아래 작은 글씨로 — 영어로만 보고 싶다면 꺼 두세요</span></span><input type="checkbox" class="h-4 w-4 cursor-pointer accent-[var(--p)]" aria-label="한국어 번역 보기"/></label></div></main></div>[39m
+
+ ❯ expectFailure src/app/(main)/scriptquiz/__tests__/page.test.tsx:68:16
+     66| 
+     67| function expectFailure(html: string) {
+     68|   expect(html).toContain(FAILED)
+       |                ^
+     69|   expect(html).toContain('다시 불러오기')
+     70|   expect(html).toContain('href="/library/books"')
+ ❯ src/app/(main)/scriptquiz/__tests__/page.test.tsx:91:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 4 passed (7)
+   Start at  23:35:13
+   Duration  1.11s (transform 231ms, setup 0ms, collect 625ms, tests 41ms, environment 0ms, prepare 226ms)
+
