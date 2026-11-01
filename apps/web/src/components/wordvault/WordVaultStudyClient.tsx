@@ -16,7 +16,7 @@ import { StudyMode } from '@/components/wordvault/StudyMode'
 import type { WordItem } from '@/components/wordvault/types'
 import { vocabMapLink } from '@/lib/csat/map-return'
 import { articleNextPracticeChoice, NEXT_READING_CHOICE } from '@/lib/learner/next-reading-choice'
-import { studyMaterialScope } from './study-material-scope'
+import { articleRecallMaterialScope, resolveArticleRecallContext, studyMaterialScope, type ArticleRecallContext } from './study-material-scope'
 
 const useLifetimeEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect
 
@@ -47,6 +47,8 @@ interface WordVaultStudyClientProps {
   source?: { total: number; conditions: string; error?: 'invalid' | 'load' | 'membership' } | null
   /** RSC verified this article belongs to the exact successfully loaded article-set session; never inferred from a return URL. */
   articleContext?: { setId: string; articleId: string } | null
+  /** Same successful article-set payload, restricted to this session's exact selected words. */
+  articleRecallContext?: ArticleRecallContext | null
 }
 
 /** 지도에서 온 어휘 학습의 위치 안내 — 이 복습은 학습 활동이지 지도 근거가 아니다(V1 직접 확인 도구 없음) */
@@ -79,12 +81,14 @@ export function MapReturnBar({ href, note, next }: { href: string; note?: string
 }
 
 export function WordVaultStudyClient(props: WordVaultStudyClientProps) {
-  const scope = studyMaterialScope(props.words, [props.viewerId === undefined ? 'unbound' : 'bound', props.viewerId ?? null, props.mode ?? 'study', props.backHref ?? '/wordvault', props.mapBack ?? null, props.source ? [props.source.conditions, props.source.error ?? null] : null, props.loadFailed ?? false, props.articleContext ? [props.articleContext.setId, props.articleContext.articleId] : null])
-  if (!props.mapBack) return <StudyBody key={scope} {...props} />
+  const articleRecallContext = props.source && !props.source.error && !props.loadFailed && props.articleContext?.setId === props.articleRecallContext?.setId && props.articleContext?.articleId === props.articleRecallContext?.articleId
+    ? resolveArticleRecallContext(props.words, props.articleRecallContext) : null
+  const scope = studyMaterialScope(props.words, [props.viewerId === undefined ? 'unbound' : 'bound', props.viewerId ?? null, props.mode ?? 'study', props.backHref ?? '/wordvault', props.mapBack ?? null, props.source ? [props.source.conditions, props.source.error ?? null] : null, props.loadFailed ?? false, props.articleContext ? [props.articleContext.setId, props.articleContext.articleId] : null, articleRecallMaterialScope(props.words, articleRecallContext)])
+  if (!props.mapBack) return <StudyBody key={scope} {...props} articleRecallContext={articleRecallContext} />
   return (
     <>
       <MapReturnBar href={props.mapBack} />
-      <StudyBody key={scope} {...props} />
+      <StudyBody key={scope} {...props} articleRecallContext={articleRecallContext} />
     </>
   )
 }
@@ -98,6 +102,7 @@ function StudyBody({
   viewerId,
   source = null,
   articleContext = null,
+  articleRecallContext = null,
 }: WordVaultStudyClientProps) {
   const router = useRouter()
   const [done, setDone] = useState(false)
@@ -222,6 +227,7 @@ function StudyBody({
       <StudyMode
         words={words}
         viewerId={viewerId}
+        articleRecallContext={articleRecallContext}
         onExit={(reason) => {
           if (!activeRef.current) return
           if (reason === 'completed') {
