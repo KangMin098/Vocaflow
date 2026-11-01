@@ -1,0 +1,302 @@
+// output/claude-team/r0-trial-account-bridge/pc/run.mjs
+// T-0359 C 격리 PC 검사 — 실제 TrialLinkConsent · ReadingTrial 을 1280 · 1440 에서 마운트한다. TrialLinkClient 만 대역.
+// node output/claude-team/r0-trial-account-bridge/pc/run.mjs   →  measurements.json · pc-*.png
+// 「격리 컴포넌트 검사」다. 실제 인증 · DB · 라우트 E2E · 사용성 검증이 아니다.
+import fs from 'node:fs'
+import path from 'node:path'
+import { execFileSync } from 'node:child_process'
+import { createHash } from 'node:crypto'
+import { createRequire } from 'node:module'
+import { fileURLToPath } from 'node:url'
+
+const here = path.dirname(fileURLToPath(import.meta.url))
+const root = path.resolve(here, '../../../..')
+const web = path.join(root, 'apps/web')
+const require = createRequire(path.join(web, 'package.json'))
+const { chromium } = require('@playwright/test')
+const esbuild = require(require.resolve('esbuild', { paths: [web, path.resolve(web, '../../node_modules/.pnpm/esbuild@0.28.1/node_modules')] }))
+const out = path.join(here, 'build')
+fs.mkdirSync(out, { recursive: true })
+
+const file = path.join(out, 'harness.js')
+await esbuild.build({
+  entryPoints: [path.join(here, 'harness.tsx')],
+  bundle: true, outfile: file, format: 'esm', jsx: 'automatic', logLevel: 'warning',
+  define: { 'process.env.NODE_ENV': '"development"', 'process.env': '{}' },
+  nodePaths: [path.join(web, 'node_modules')],
+  loader: { '.css': 'empty' },
+  plugins: [{
+    name: 'alias',
+    setup(b) {
+      b.onResolve({ filter: /^@\/lib\/learner\/dcp-actions$/ }, () => ({ path: 'dcp-actions', namespace: 'stub' }))
+      b.onResolve({ filter: /^@\/lib\/analytics\/client$/ }, () => ({ path: 'analytics', namespace: 'stub' }))
+      b.onResolve({ filter: /^next\/link$/ }, () => ({ path: 'link', namespace: 'stub' }))
+      b.onLoad({ filter: /^dcp-actions$/, namespace: 'stub' }, () => ({ contents: 'export const gradeDcpItem=()=>{throw new Error("real grade")};export const recordDcpErrorCause=()=>{throw new Error("real record")}', loader: 'js' }))
+      b.onLoad({ filter: /^analytics$/, namespace: 'stub' }, () => ({ contents: 'export const track=()=>{}', loader: 'js' }))
+      b.onLoad({ filter: /^link$/, namespace: 'stub' }, () => ({ contents: 'import {createElement} from "react";export default function L({href,children,prefetch,...p}){return createElement("a",{href,"data-prefetch":String(prefetch),...p},children)}', loader: 'js', resolveDir: web }))
+      b.onResolve({ filter: /^@\// }, async (a) => {
+        const r = await b.resolve('./' + a.path.slice(2), { resolveDir: path.join(web, 'src'), kind: a.kind })
+        return { path: r.path, errors: r.errors }
+      })
+    },
+  }],
+})
+const js = fs.readFileSync(file, 'utf8')
+
+const twIn = path.join(out, 'tw.in.css')
+const twOut = path.join(out, 'tw.css')
+fs.writeFileSync(twIn, '@tailwind base;\n@tailwind components;\n@tailwind utilities;\n')
+const content = [
+  path.join(web, 'src/components/textfit') + '/*.tsx',
+  path.join(web, 'src/components/practice') + '/*.tsx',
+  path.join(web, 'src/components/ui') + '/*.ts*',
+].map((p) => p.split(path.sep).join('/')).join(',')
+execFileSync(process.execPath, [path.join(web, 'node_modules/tailwindcss/lib/cli.js'), '-c', path.join(web, 'tailwind.config.ts'), '--content', content, '-i', twIn, '-o', twOut], { cwd: web, stdio: 'pipe' })
+const tokens = fs.readFileSync(path.join(root, 'packages/design-tokens/src/tokens.css'), 'utf8')
+const tw = fs.readFileSync(twOut, 'utf8')
+const html = `<!doctype html><html lang="ko"><head><meta charset="utf-8"><title>체험 연결 격리 화면</title><style>${tokens}</style><style>${tw}</style></head><body><div id="root"></div><script type="module">${js.replace(/<\/script/g, '<\\/script')}</script></body></html>`
+
+const results = []
+const shots = []
+const ck = (width, name, pass, detail) => results.push({ width, name, pass: Boolean(pass), detail })
+const browser = await chromium.launch()
+
+const FOCUS_PROBE = () => {
+  const el = document.activeElement
+  if (!el) return null
+  const cs = getComputedStyle(el)
+  const clear = (c) => /rgba\([^)]*,\s*0\)$/.test(c.trim()) || c.trim() === 'transparent'
+  const shadows = cs.boxShadow === 'none' ? [] : cs.boxShadow.split(/,(?![^(]*\))/).map((s) => {
+    const color = (s.match(/rgba?\([^)]*\)/) ?? ['transparent'])[0]
+    const nums = s.replace(color, '').trim().split(/\s+/).map(parseFloat)
+    return { color, blur: nums[2] ?? 0, spread: nums[3] ?? 0 }
+  })
+  return {
+    testid: el.getAttribute('data-testid'),
+    focusVisible: el.matches(':focus-visible'),
+    visible: shadows.some((s) => !clear(s.color) && (s.blur > 0 || s.spread > 0)) || (cs.outlineStyle !== 'none' && parseFloat(cs.outlineWidth) > 0 && !clear(cs.outlineColor)),
+    boxShadow: cs.boxShadow,
+    outline: `${cs.outlineStyle} ${cs.outlineWidth} ${cs.outlineColor}`,
+  }
+}
+/** 보이는 조작 요소의 최소 높이 · 폭(체크박스는 label 영역을 잰다) */
+const TARGETS = () => [...document.querySelectorAll('#root button, #root a, #root label')]
+  .filter((e) => e.getClientRects().length && !(e.tagName !== 'LABEL' && e.closest('label')))
+  .map((e) => { const r = e.getBoundingClientRect(); return { id: e.getAttribute('data-testid') ?? e.tagName + ':' + e.textContent.trim().slice(0, 20), h: Math.round(r.height * 10) / 10, w: Math.round(r.width * 10) / 10 } })
+
+for (const width of [1280, 1440]) {
+  const ctx = await browser.newContext({ viewport: { width, height: 900 } })
+  const p = await ctx.newPage()
+  const errors = []
+  const net = []
+  p.on('pageerror', (e) => errors.push(String(e)))
+  p.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()) })
+  p.on('request', (r) => { if (!r.url().startsWith('http://harness.local/')) net.push(r.url()) })
+  await p.route('http://harness.local/**', (r) => r.fulfill({ contentType: 'text/html', body: html }))
+  const W = (fn, arg) => p.evaluate(fn, arg)
+  const tid = (t) => p.locator(`[data-testid="${t}"]`)
+  const open = async (view, setup) => {
+    await p.goto(`http://harness.local/?view=${view}`)
+    await p.waitForSelector('#root > main > *')
+    if (setup) await W(setup)
+  }
+  const shot = async (name) => {
+    const f = path.join(here, `pc-${width}-${name}.png`)
+    await p.screenshot({ path: f, fullPage: true })
+    shots.push(f)
+  }
+  const tabTo = async (testid, max = 30) => {
+    for (let i = 0; i < max; i += 1) {
+      await p.keyboard.press('Tab')
+      if ((await W(() => document.activeElement?.getAttribute('data-testid'))) === testid) return W(FOCUS_PROBE)
+    }
+    return W(FOCUS_PROBE)
+  }
+
+  try {
+    // ── 1. 수락: 마운트만으로 호출 없음 → 키보드만으로 확인 · 동의 · 연결 ──
+    await open('consent')
+    ck(width, '마운트만으로 연산 호출 없음(prepare 자동 호출 없음)', (await W(() => window.__CALLS__)).length === 0, await W(() => window.__CALLS__))
+    await shot('1-start')
+    await p.locator('body').click({ position: { x: 2, y: 2 } })
+    let f = await tabTo('trial-link-prepare')
+    ck(width, 'Tab → 「연결할 기록 확인하기」 초점 · 보이는 표시', f?.testid === 'trial-link-prepare' && f.focusVisible && f.visible, f)
+    await p.keyboard.press('Enter')
+    await tid('trial-link-summary').waitFor()
+    const sumText = await tid('trial-link-summary').innerText()
+    ck(width, '요약: 기록 1건 · 응답 2회 · guided · 만료 표기', /1건/.test(sumText) && /응답 2회/.test(sumText) && /guided/.test(sumText) && /대기 만료/.test(sumText), sumText.slice(0, 300))
+    ck(width, '동의 기본 NO · 연결 단추 잠김', !(await tid('trial-link-agree').isChecked()) && !(await tid('trial-link-accept').isEnabled()))
+    f = await tabTo('trial-link-agree')
+    ck(width, 'Tab → 동의 체크박스 초점 · 보이는 표시', f?.testid === 'trial-link-agree' && f.focusVisible && f.visible, f)
+    await shot('2-summary-agree-focus')
+    await p.keyboard.press('Space')
+    ck(width, 'Space 로 동의 → 연결 단추 열림', (await tid('trial-link-agree').isChecked()) && (await tid('trial-link-accept').isEnabled()))
+    f = await tabTo('trial-link-accept', 3)
+    ck(width, 'Tab → 「동의하고 연결하기」 초점 · 보이는 표시', f?.testid === 'trial-link-accept' && f.focusVisible && f.visible, f)
+    const targets = await W(TARGETS)
+    const small = targets.filter((t) => t.h < 44)
+    ck(width, '요약 화면 조작 요소 모두 44px 이상', small.length === 0, { small, all: targets })
+    await p.keyboard.press('Enter')
+    await tid('trial-link-records').waitFor()
+    ck(width, '수락: claim → result 순서로만 호출', JSON.stringify(await W(() => window.__CALLS__)) === '["prepare","claim","result"]', await W(() => window.__CALLS__))
+    const linked = await tid('trial-link-linked').innerText()
+    ck(width, '연결됨 · 기록 1건 · guided 출처(독립 평가 아님) 표기', /연결했어요/.test(linked) && (await tid('trial-link-record').count()) === 1 && /독립 평가/.test(linked), linked.slice(0, 300))
+    await shot('3-linked')
+
+    // ── 2. 거절: claim 없음 ──
+    await open('consent')
+    await tid('trial-link-prepare').click()
+    await tid('trial-link-decline').click()
+    await tid('trial-link-declined').waitFor()
+    ck(width, '거절: claim · result 호출 없음 · 비연결 안내', JSON.stringify(await W(() => window.__CALLS__)) === '["prepare","decline"]' && /붙지 않았/.test(await tid('trial-link-declined').innerText()), await W(() => window.__CALLS__))
+    await shot('4-declined')
+
+    // ── 3. 실패 · 다시 시도 ──
+    await open('consent', () => { window.__Q__.prepare = [{ ok: false, code: 'store_unavailable' }] })
+    await tid('trial-link-prepare').click()
+    await tid('trial-link-error').waitFor()
+    ck(width, 'prepare 저장소 실패 → alert · 저장/연결됨 문구 없음', (await tid('trial-link-error').getAttribute('data-code')) === 'store_unavailable' && !/연결했어요/.test(await p.locator('#root').innerText()))
+    f = await (async () => { await p.locator('body').click({ position: { x: 2, y: 2 } }); return tabTo('trial-link-retry') })()
+    ck(width, 'Tab → 「다시 시도」 초점 · 보이는 표시', f?.testid === 'trial-link-retry' && f.focusVisible && f.visible, f)
+    await shot('5-prepare-failed-retry-focus')
+    await p.keyboard.press('Enter')
+    await tid('trial-link-summary').waitFor()
+    ck(width, '다시 시도 → 요약 복구', JSON.stringify(await W(() => window.__CALLS__)) === '["prepare","prepare"]')
+
+    await open('consent', () => { window.__Q__.claim = ['throw'] })
+    await tid('trial-link-prepare').click()
+    await tid('trial-link-agree').check()
+    await tid('trial-link-accept').click()
+    await tid('trial-link-error').waitFor()
+    const ce = await tid('trial-link-error').innerText()
+    ck(width, 'claim 네트워크 실패 → 「연결되지 않았어요」 · 연결 표기 없음', /연결되지 않았어요/.test(ce) && (await tid('trial-link-linked').count()) === 0, ce)
+    await shot('6-claim-failed')
+    await tid('trial-link-retry').click()
+    await tid('trial-link-records').waitFor()
+    ck(width, 'claim 다시 시도 → 연결 · 결과', JSON.stringify(await W(() => window.__CALLS__)) === '["prepare","claim","claim","result"]', await W(() => window.__CALLS__))
+
+    // 이중 제출 잠금 — 진행 중 연타
+    await open('consent', () => { window.__HOLD__.claim = true })
+    await tid('trial-link-prepare').click()
+    await tid('trial-link-agree').check()
+    await tid('trial-link-accept').click()
+    await tid('trial-link-busy').waitFor()
+    ck(width, '진행 중: 연결 단추 사라짐(연타 불가) · status 안내', (await tid('trial-link-accept').count()) === 0 && (await tid('trial-link-busy').getAttribute('role')) === 'status')
+    await W(() => { window.__HOLD__.claim = false; window.__RELEASE__?.() })
+    await tid('trial-link-records').waitFor()
+    ck(width, '진행 중 연타에도 claim 1회', (await W(() => window.__CALLS__)).filter((c) => c === 'claim').length === 1)
+
+    // 응답 유실 재시도(replayed)
+    await open('consent', () => { window.__Q__.claim = [{ ok: true, status: 'linked', linkId: 'l-1', linkedAt: '2026-11-01T01:04:00.000Z', recordId: 'r-1', replayed: true }] })
+    await tid('trial-link-prepare').click()
+    await tid('trial-link-agree').check()
+    await tid('trial-link-accept').click()
+    await tid('trial-link-records').waitFor()
+    ck(width, 'replayed → 「다시 옮기지 않았어요」', (await tid('trial-link-linked').getAttribute('data-replayed')) === '1' && /다시 옮기지 않았/.test(await tid('trial-link-linked').innerText()))
+
+    // 결과 읽기만 실패 → 연결됨 유지 + 다시 불러오기
+    await open('consent', () => { window.__Q__.result = [{ ok: false, code: 'store_unavailable' }] })
+    await tid('trial-link-prepare').click()
+    await tid('trial-link-agree').check()
+    await tid('trial-link-accept').click()
+    await tid('trial-link-result-failed').waitFor()
+    ck(width, '결과 읽기 실패: 연결됨 사실 유지 · 다시 불러오기 단추', /연결했어요/.test(await tid('trial-link-linked').innerText()) && (await tid('trial-link-result-retry').count()) === 1)
+    await shot('7-result-failed')
+    await tid('trial-link-result-retry').click()
+    await tid('trial-link-records').waitFor()
+    ck(width, '다시 불러오기 → 기록 표시 · claim 재호출 없음', (await W(() => window.__CALLS__)).filter((c) => c === 'claim').length === 1)
+
+    // 만료 — 다시 시도 없음 · 계속하기
+    await open('consent', () => { window.__Q__.claim = [{ ok: false, code: 'expired' }] })
+    await tid('trial-link-prepare').click()
+    await tid('trial-link-agree').check()
+    await tid('trial-link-accept').click()
+    await tid('trial-link-error').waitFor()
+    ck(width, '만료 → 다시 시도 없음 · 「연결 없이 계속하기」', (await tid('trial-link-retry').count()) === 0 && (await tid('trial-link-continue').count()) === 1)
+
+    // ── 4. 계정 맥락 오류 ──
+    await open('consent', () => { window.__Q__.prepare = [{ ok: false, code: 'unauthenticated' }] })
+    await tid('trial-link-prepare').click()
+    await tid('trial-link-error').waitFor()
+    const login = await tid('trial-link-login').getAttribute('href')
+    ck(width, '비로그인 → 로그인 링크(next=/fit/link) · prefetch 꺼짐 · 다시 시도 없음', login === '/login?next=%2Ffit%2Flink' && (await tid('trial-link-login').getAttribute('data-prefetch')) === 'false' && (await tid('trial-link-retry').count()) === 0, login)
+    await shot('8-unauthenticated')
+
+    await open('consent', () => { window.__Q__.claim = [{ ok: false, code: 'pending_other_account' }] })
+    await tid('trial-link-prepare').click()
+    await tid('trial-link-agree').check()
+    await tid('trial-link-accept').click()
+    await tid('trial-link-error').waitFor()
+    ck(width, '다른 계정 대기 → 「이 연결 그만두기」 · 다시 시도 없음', (await tid('trial-link-abandon').count()) === 1 && (await tid('trial-link-retry').count()) === 0)
+    await shot('9-pending-other-account')
+    await tid('trial-link-abandon').click()
+    await tid('trial-link-abandoned').waitFor()
+    ck(width, '그만두기 → abandon 호출 · 비연결 안내', (await W(() => window.__CALLS__)).at(-1) === 'abandon')
+
+    for (const code of ['already_linked_other', 'chain_frozen', 'duplicate_cookie', 'no_chain']) {
+      await open('consent', () => {})
+      await W((c) => { window.__Q__[c === 'already_linked_other' ? 'claim' : 'prepare'] = [{ ok: false, code: c }] }, code)
+      await tid('trial-link-prepare').click()
+      if (code === 'already_linked_other') { await tid('trial-link-agree').check(); await tid('trial-link-accept').click() }
+      await tid('trial-link-error').waitFor()
+      ck(width, `${code} → alert · 다시 시도 없음 · 연결 표기 없음`, (await tid('trial-link-error').getAttribute('data-code')) === code && (await tid('trial-link-retry').count()) === 0 && (await tid('trial-link-linked').count()) === 0)
+    }
+
+    // 넘침 · break-keep
+    const layout = await W(() => ({
+      docOver: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+      h1Break: getComputedStyle(document.querySelector('#trial-link-title')).wordBreak,
+    }))
+    ck(width, '가로 넘침 없음 · 제목 break-keep', layout.docOver <= 0 && layout.h1Break === 'keep-all', layout)
+
+    // ── 5. 기본 꺼짐 회귀 — ReadingTrial(관문 미지정) ──
+    await open('trial-off')
+    await tid('fit-trial-open').click()
+    await p.getByText('how familiar and unfamiliar words affect reading differently').click()
+    await p.getByRole('button', { name: '제출', exact: true }).click()
+    await p.waitForTimeout(300)
+    const offState = await W(() => ({ calls: window.__CALLS__.length, fetches: window.__FETCH_CALLS__.length }))
+    ck(width, '기본 꺼짐: 연결 클라이언트 · fetch 호출 0', offState.calls === 0 && offState.fetches === 0, offState)
+    ck(width, '기본 꺼짐: 기록 · 연결 안내 없음', (await p.locator('[data-testid^="fit-trial-record"], [data-testid^="fit-trial-link"]').count()) === 0)
+    await shot('10-default-off')
+
+    // 켜진 어댑터: 서버 채점 · 실패는 저장되지 않음 표기
+    await open('trial-on', () => { window.__Q__.record = [{ ok: false, code: 'store_unavailable' }] })
+    await tid('fit-trial-open').click()
+    await p.getByText('how familiar and unfamiliar words affect reading differently').click()
+    await p.getByRole('button', { name: '제출', exact: true }).click()
+    await tid('fit-trial-record-failed').waitFor()
+    ck(width, '켜짐 · 기록 실패 → 「저장되지 않았어요」 · 다시 기록하기', /저장되지 않았/.test(await tid('fit-trial-record-failed').innerText()) && (await tid('fit-trial-record-retry').count()) === 1)
+    await shot('11-trial-on-record-failed')
+    await tid('fit-trial-record-retry').click()
+    await tid('fit-trial-record-saved').waitFor()
+    ck(width, '다시 기록 → 저장 안내 · 로그인/가입 링크 next=/fit/link', (await tid('fit-trial-link-login').getAttribute('href')) === '/login?next=%2Ffit%2Flink' && (await tid('fit-trial-link-signup').getAttribute('href')) === '/signup?next=%2Ffit%2Flink')
+    ck(width, '다시 기록은 학습자 클릭 1회만(자동 재전송 없음)', (await W(() => window.__CALLS__)).filter((c) => c === 'record').length === 2, await W(() => window.__CALLS__))
+    await shot('12-trial-on-saved')
+
+    ck(width, '외부 요청 없음', net.length === 0, net)
+  } catch (e) {
+    ck(width, '검사 실행', false, String(e?.stack ?? e).slice(0, 800))
+  }
+  ck(width, '페이지 오류 없음', errors.length === 0, errors.slice(0, 5))
+  await ctx.close()
+}
+await browser.close()
+
+const sha = (f) => createHash('sha256').update(fs.readFileSync(f)).digest('hex')
+const failed = results.filter((r) => !r.pass)
+const head = execFileSync('git', ['rev-parse', 'HEAD'], { cwd: root }).toString().trim()
+const dirty = execFileSync('git', ['status', '--porcelain', '--', 'apps/web/src/components/textfit', 'apps/web/src/lib/textfit'], { cwd: root }).toString().trim()
+fs.writeFileSync(path.join(here, 'measurements.json'), JSON.stringify({
+  observed_at: new Date().toISOString(),
+  head,
+  ui_sources_dirty: dirty ? dirty.split('\n') : [],
+  scope: 'isolated component harness; TrialLinkClient doubled; NOT real Auth/DB/route/usability',
+  total: results.length,
+  failed: failed.length,
+  results,
+  screenshots: shots.map((f) => ({ file: path.basename(f), sha256: sha(f) })),
+}, null, 2))
+console.log(`${results.length - failed.length}/${results.length} pass`)
+for (const r of failed) console.log('FAIL', r.width, r.name, JSON.stringify(r.detail))
+process.exit(failed.length ? 1 : 0)
