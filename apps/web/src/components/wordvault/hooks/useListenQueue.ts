@@ -9,6 +9,11 @@
 // 늦게 도착하는 콜백 막기 — 음성 `onEnd` 와 타이머는 정지·재시작·건너뛰기 뒤에도 온다.
 //   `cancel()` 은 읽던 낱말의 `onEnd` 를 부르므로, 막지 않으면 예전 재생이 새 재생을 한 칸 밀거나
 //   다음 회차를 두 번 시작한다. 그래서 재생 한 걸음마다 토큰을 새로 매기고, 토큰이 바뀐 콜백은 버린다.
+//
+// 재생 실패 — 못 들은 낱말을 들은 것으로 세지 않는다. useSpeech 의 onError 를 받아,
+//   실패(미지원 · 합성 오류 · 동기 예외)면 같은 낱말 · 같은 순서 · 같은 회차에 멈추고 `failed` 를 세운다.
+//   자동으로 넘어가거나 다시 읽지 않는다 — 학습자가 다시 듣기 · 다음 · 이전 · 정지 중에 고른다.
+//   다시 듣기는 지금 낱말 한 걸음(낱말 → 예문)을 처음부터 한 번 읽는다.
 
 'use client'
 
@@ -27,6 +32,10 @@ export interface UseListenQueueReturn {
   togglePause: () => void
   next: () => void
   prev: () => void
+  /** 지금 낱말 재생이 실패해 멈춰 있는가 — 재생 맥락(목록 · 위치 · 회차)은 그대로다 */
+  failed: boolean
+  /** 실패한 지금 낱말을 처음부터 다시 읽는다. 실패 상태가 아니면 아무것도 하지 않는다 */
+  retry: () => void
   /** 영어 음성이 설치돼 있는가 — 없으면 재생돼도 영어 발음이 아닐 수 있다 */
   englishVoice: boolean
 }
@@ -38,6 +47,8 @@ export function useListenQueue(settings: ListenSettings): UseListenQueueReturn {
   const [isPlaying, setIsPlaying] = useState(false)
   const [isPaused, setIsPaused] = useState(false)
   const [currentIndex, setCurrentIndex] = useState(0)
+  const [failed, setFailed] = useState(false)
+  const failedRef = useRef(false)
   const queueRef = useRef<WordItem[]>([])
   const playingRef = useRef(false)
   const pausedRef = useRef(false)
@@ -74,15 +85,21 @@ export function useListenQueue(settings: ListenSettings): UseListenQueueReturn {
     timersRef.current.clear()
   }, [])
 
+  const clearFailed = useCallback(() => {
+    failedRef.current = false
+    setFailed(false)
+  }, [])
+
   const stopQueue = useCallback(() => {
     invalidate()
+    clearFailed()
     playingRef.current = false
     pausedRef.current = false
     cancel()
     setIsPlaying(false)
     setIsPaused(false)
     queueRef.current = []
-  }, [cancel, invalidate])
+  }, [cancel, clearFailed, invalidate])
 
   // 순환 참조(playStep ↔ advance)는 ref 로 잇는다.
   const advanceRef = useRef<() => void>(() => {})
@@ -111,21 +128,42 @@ export function useListenQueue(settings: ListenSettings): UseListenQueueReturn {
       }, settingsRef.current.gap * 1000)
     }
 
+    // 이 걸음의 실패 — 넘어가지 않고 멈춘다. 늦게 오는 이 걸음의 onEnd·타이머는 토큰을 바꿔 버린다.
+    const fail = () => {
+      if (settled || !alive()) return
+      settled = true
+      invalidate()
+      failedRef.current = true
+      setFailed(true)
+      // 실패 중에는 일시정지가 없다 — 재개가 몰래 다시 읽지 않게 한다.
+      pausedRef.current = false
+      setIsPaused(false)
+    }
+    const say = (text: string, rate: number, onEnd: () => void) => {
+      try {
+        speakRef.current(text, { rate, onEnd, onError: fail })
+      } catch {
+        fail()
+      }
+    }
+
     const r = settingsRef.current.speed
     if (settingsRef.current.content === 'word-example') {
-      speakRef.current(w.word, {
-        rate: r,
-        onEnd: () => {
-          // 멈춤 뒤·건너뛴 뒤에는 예문을 읽지 않는다 — cancel 이 낱말의 onEnd 를 부른다.
-          if (!alive()) return
-          later(() => {
-            if (!alive() || pausedRef.current) return
-            speakRef.current(w.exampleEn, { rate: r * 0.95, onEnd: complete })
-          }, EXAMPLE_DELAY_MS)
-        },
+      say(w.word, r, () => {
+        // 멈춤 뒤·건너뛴 뒤에는 예문을 읽지 않는다 — cancel 이 낱말의 onEnd 를 부른다.
+        if (!alive()) return
+        // 예문은 선택이다 — 없으면 읽은 척하지 않고 이 걸음을 끝낸다.
+        if (!w.exampleEn?.trim()) {
+          complete()
+          return
+        }
+        later(() => {
+          if (!alive() || pausedRef.current) return
+          say(w.exampleEn, r * 0.95, complete)
+        }, EXAMPLE_DELAY_MS)
       })
     } else {
-      speakRef.current(w.word, { rate: r, onEnd: complete })
+      say(w.word, r, complete)
     }
   }, [invalidate, later])
 
@@ -151,6 +189,7 @@ export function useListenQueue(settings: ListenSettings): UseListenQueueReturn {
       // 이전 재생의 늦은 콜백이 새 목록을 밀지 못하게 먼저 끊는다.
       invalidate()
       cancel()
+      clearFailed()
       if (queue.length === 0) {
         stopQueue()
         return
@@ -169,11 +208,12 @@ export function useListenQueue(settings: ListenSettings): UseListenQueueReturn {
       setCurrentIndex(0)
       playStep()
     },
-    [cancel, invalidate, playStep, stopQueue]
+    [cancel, clearFailed, invalidate, playStep, stopQueue]
   )
 
   const togglePause = useCallback(() => {
-    if (!playingRef.current) return
+    // 실패 중 일시정지·재개는 아무것도 하지 않는다 — 다시 듣기는 학습자가 명시적으로 고른다.
+    if (!playingRef.current || failedRef.current) return
     if (pausedRef.current) {
       pausedRef.current = false
       setIsPaused(false)
@@ -194,17 +234,27 @@ export function useListenQueue(settings: ListenSettings): UseListenQueueReturn {
     cancel()
     // 일시정지 중 건너뛰면 재개할 때 새 낱말을 처음부터 읽는다.
     stepDoneRef.current = false
+    clearFailed()
     advance()
-  }, [advance, cancel, invalidate])
+  }, [advance, cancel, clearFailed, invalidate])
 
   const prev = useCallback(() => {
     if (!playingRef.current) return
     invalidate()
     cancel()
     stepDoneRef.current = false
+    clearFailed()
     indexRef.current = Math.max(0, indexRef.current - 1)
     playStep()
-  }, [cancel, invalidate, playStep])
+  }, [cancel, clearFailed, invalidate, playStep])
+
+  const retry = useCallback(() => {
+    // 실패가 아닐 때(이미 다시 듣는 중 · 두 번째 눌림) 는 아무것도 하지 않는다 — 같은 낱말을 겹쳐 읽지 않는다.
+    if (!playingRef.current || !failedRef.current) return
+    clearFailed()
+    stepDoneRef.current = false
+    playStep()
+  }, [clearFailed, playStep])
 
   // 화면을 떠나면 남은 타이머·콜백이 아무것도 하지 못하게 한다.
   useEffect(
@@ -230,6 +280,8 @@ export function useListenQueue(settings: ListenSettings): UseListenQueueReturn {
     togglePause,
     next,
     prev,
+    failed,
+    retry,
     englishVoice,
   }
 }

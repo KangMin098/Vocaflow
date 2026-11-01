@@ -12,6 +12,7 @@ import {
   Headphones,
   Pause,
   Play,
+  RotateCcw,
   Shuffle,
   SkipBack,
   SkipForward,
@@ -61,6 +62,13 @@ export interface ListenPanelProps {
    * 그 사실을 말해 주지 않으면 학습자는 "발음이 이상하다" 를 자기 귀 탓으로 돌린다.
    */
   englishVoice?: boolean
+  /**
+   * 지금 낱말 재생이 실패해 멈춰 있는가. 참이면 「재생 중」이라고 말하지 않고 실패를 보여 주며,
+   * 다시 듣기(같은 낱말) · 정지 · 이전/다음을 학습자가 고른다. 자동으로 넘어가거나 다시 읽지 않는다.
+   */
+  failed?: boolean
+  /** 실패한 지금 낱말을 처음부터 다시 듣는다 */
+  onRetry?: () => void
 }
 
 const CONTENT_OPTS: { value: ListenContent; label: string }[] = [
@@ -91,6 +99,8 @@ export function ListenPanel({
   queueLength,
   currentWord,
   englishVoice = true,
+  failed = false,
+  onRetry,
 }: ListenPanelProps) {
   const selectedCount = selectedIds.size
 
@@ -139,10 +149,16 @@ export function ListenPanel({
             <div
               className={cn(
                 'mt-px text-xs font-medium',
-                isPlaying ? 'text-learn-fresh font-semibold' : 'text-t3'
+                failed
+                  ? 'font-semibold text-[var(--error-ink)]'
+                  : isPlaying
+                    ? 'text-learn-fresh font-semibold'
+                    : 'text-t3'
               )}
             >
-              {isPlaying ? (
+              {failed ? (
+                '재생 실패'
+              ) : isPlaying ? (
                 <>
                   <span
                     className="bg-learn-known mr-[5px] inline-block h-[6px] w-[6px] animate-[pulse-dot_1.2s_ease-in-out_infinite] rounded-full"
@@ -234,10 +250,34 @@ export function ListenPanel({
             <span>
               {currentIndex + 1} / {queueLength}
             </span>
-            <span className="text-learn-fresh font-bold">
-              {currentWord ? `▶ ${currentWord.word}` : '대기 중'}
+            <span className={cn('font-bold', failed ? 'text-[var(--error-ink)]' : 'text-learn-fresh')}>
+              {currentWord ? `${failed ? '' : '▶ '}${currentWord.word}` : '대기 중'}
             </span>
           </div>
+        </div>
+      )}
+
+      {/*
+        재생 실패 — 못 들은 낱말을 들은 것으로 넘기지 않는다. 무엇이 안 됐는지와 고를 수 있는 행동을 한 줄로.
+        초점을 빼앗지 않는다(검색 입력 중일 수 있다) — Tab 으로 바로 닿는 위치에 둔다.
+      */}
+      {isPlaying && failed && (
+        <div
+          role="alert"
+          className="mt-s-3 flex flex-wrap items-center justify-between gap-s-3 rounded-[var(--r-md)] border border-[var(--error)] bg-[var(--error-light)] px-s-3 py-s-2"
+        >
+          <p className="break-keep text-xs font-medium leading-relaxed text-[var(--error-ink)]">
+            {currentWord ? `「${currentWord.word}」` : '이 낱말'}을 재생하지 못했어요. 들은 것으로 넘기지 않았어요 — 다시
+            듣거나, 다음 낱말로 넘어가거나, 정지할 수 있어요.
+          </p>
+          <button
+            type="button"
+            onClick={onRetry}
+            className="inline-flex min-h-[44px] items-center gap-s-2 rounded-md bg-[var(--p)] px-s-4 py-s-2 font-display text-[13px] font-bold text-[var(--on-p)] shadow-sm transition-all duration-fast hover:opacity-90"
+          >
+            <RotateCcw size={13} aria-hidden />
+            <span>다시 듣기</span>
+          </button>
         </div>
       )}
 
@@ -255,7 +295,9 @@ export function ListenPanel({
           <button
             type="button"
             onClick={onTogglePause}
-            className="flex h-11 w-11 items-center justify-center rounded-full bg-p text-bg shadow-sm transition-all duration-fast hover:bg-p-hover hover:shadow-md"
+            // 실패 중에는 일시정지·재개가 몰래 다시 읽지 않도록 막는다 — 다시 듣기는 위 단추로만.
+            disabled={failed}
+            className="flex h-11 w-11 items-center justify-center rounded-full bg-p text-bg shadow-sm transition-all duration-fast hover:bg-p-hover hover:shadow-md disabled:cursor-not-allowed disabled:opacity-40"
             aria-label="일시정지/재개"
           >
             {isPaused ? <Play size={14} /> : <Pause size={14} />}

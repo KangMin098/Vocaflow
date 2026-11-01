@@ -1,0 +1,429 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+◇ injected env (0) from ..\..\.env.local // tip: ◈ secrets for agents [www.dotenvx.com]
+◇ injected env (0) from .env.local // tip: ⌘ override existing { override: true }
+
+[7m[1m[36m RUN [39m[22m[27m [36mv1.6.1[39m [90mD:/workspace/vocaflow-accepted-bundle-20261101/apps/web[39m
+
+ [32m✓[39m src/components/wordvault/hooks/__tests__/listen-queue-repeat.test.tsx [2m ([22m[2m27 tests[22m[2m)[22m[90m 13[2mms[22m[39m
+ [33m❯[39m src/components/wordvault/hooks/__tests__/listen-queue-failure.test.tsx [2m ([22m[2m18 tests[22m [2m|[22m [31m17 failed[39m[2m)[22m[90m 24[2mms[22m[39m
+[31m   [33m❯[31m src/components/wordvault/hooks/__tests__/listen-queue-failure.test.tsx[2m > [22m실패하면 넘어가지 않는다[2m > [22m네이티브 오류 → 같은 낱말에 멈추고 실패 상태, 재생 맥락 유지[39m
+[31m     → expected [ 'A', 'B' ] to deeply equal [ 'A' ][39m
+[31m   [33m❯[31m src/components/wordvault/hooks/__tests__/listen-queue-failure.test.tsx[2m > [22m실패하면 넘어가지 않는다[2m > [22mspeak 동기 예외 → 갇히지 않고 실패 상태, 다시 듣기로 복구[39m
+[31m     → expected [Function] to not throw an error but 'Error: speak threw' was thrown[39m
+[31m   [33m❯[31m src/components/wordvault/hooks/__tests__/listen-queue-failure.test.tsx[2m > [22m실패하면 넘어가지 않는다[2m > [22m오류 뒤 늦은 onend 가 와도 넘어가지 않는다[39m
+[31m     → expected [ 'A', 'B' ] to deeply equal [ 'A' ][39m
+[31m   [33m❯[31m src/components/wordvault/hooks/__tests__/listen-queue-failure.test.tsx[2m > [22m실패하면 넘어가지 않는다[2m > [22m회차 마지막 낱말 실패는 회차를 세지 않는다 — 다시 듣기 후 정상 2회차[39m
+[31m     → api.retry is not a function[39m
+[31m   [33m❯[31m src/components/wordvault/hooks/__tests__/listen-queue-failure.test.tsx[2m > [22m실패하면 넘어가지 않는다[2m > [22m실패 중 일시정지는 아무것도 하지 않는다(암묵적 다시 듣기 없음)[39m
+[31m     → expected [ 'A', 'B' ] to deeply equal [ 'A' ][39m
+[31m   [33m❯[31m src/components/wordvault/hooks/__tests__/listen-queue-failure.test.tsx[2m > [22m다시 듣기[2m > [22m같은 낱말부터 다시 → 성공하면 A 다음 B 로 정상 진행[39m
+[31m     → api.retry is not a function[39m
+[31m   [33m❯[31m src/components/wordvault/hooks/__tests__/listen-queue-failure.test.tsx[2m > [22m다시 듣기[2m > [22m빠르게 여러 번 눌러도 한 번만 다시 읽는다[39m
+[31m     → api.retry is not a function[39m
+[31m   [33m❯[31m src/components/wordvault/hooks/__tests__/listen-queue-failure.test.tsx[2m > [22m다시 듣기[2m > [22m실패가 아닐 때 다시 듣기는 아무것도 하지 않는다[39m
+[31m     → api.retry is not a function[39m
+[31m   [33m❯[31m src/components/wordvault/hooks/__tests__/listen-queue-failure.test.tsx[2m > [22m다시 듣기[2m > [22m예문 실패 → 다시 듣기는 같은 걸음을 낱말부터[39m
+[31m     → expected [ 'A', 'A ex.', 'B' ] to deeply equal [ 'A', 'A ex.' ][39m
+[31m   [33m❯[31m src/components/wordvault/hooks/__tests__/listen-queue-failure.test.tsx[2m > [22m다시 듣기[2m > [22m섞은 순서와 회차는 다시 듣기 뒤에도 그대로[39m
+[31m     → api.retry is not a function[39m
+[31m   [33m❯[31m src/components/wordvault/hooks/__tests__/listen-queue-failure.test.tsx[2m > [22m빈 예문(선택)[2m > [22m빈 예문은 낱말 뒤 건너뛴다 — 읽은 척하지 않고 멈추지 않는다[39m
+[31m     → expected [ 'A', '   ', 'B' ] to deeply equal [ 'A', 'B' ][39m
+[31m   [33m❯[31m src/components/wordvault/hooks/__tests__/listen-queue-failure.test.tsx[2m > [22m옛 걸음의 콜백은 새 걸음에 닿지 않는다[2m > [22m실패 후 다음 → 실패 해제, 옛 A 오류는 B 를 실패시키지 않는다[39m
+[31m     → expected undefined to be false // Object.is equality[39m
+[31m   [33m❯[31m src/components/wordvault/hooks/__tests__/listen-queue-failure.test.tsx[2m > [22m옛 걸음의 콜백은 새 걸음에 닿지 않는다[2m > [22m실패 후 이전 → 실패 해제하고 그 낱말을 읽는다[39m
+[31m     → expected undefined to be false // Object.is equality[39m
+[31m   [33m❯[31m src/components/wordvault/hooks/__tests__/listen-queue-failure.test.tsx[2m > [22m옛 걸음의 콜백은 새 걸음에 닿지 않는다[2m > [22m정지는 실패 상태를 지운다 — 늦은 오류도 다시 세우지 않는다[39m
+[31m     → expected undefined to be false // Object.is equality[39m
+[31m   [33m❯[31m src/components/wordvault/hooks/__tests__/listen-queue-failure.test.tsx[2m > [22m옛 걸음의 콜백은 새 걸음에 닿지 않는다[2m > [22m재시작: 이전 목록의 늦은 오류가 새 목록을 실패시키지 않는다[39m
+[31m     → expected undefined to be false // Object.is equality[39m
+[31m   [33m❯[31m src/components/wordvault/hooks/__tests__/listen-queue-failure.test.tsx[2m > [22m옛 걸음의 콜백은 새 걸음에 닿지 않는다[2m > [22m다음 · 이전의 cancel 이 부른 오류는 새 걸음을 실패시키지 않는다[39m
+[31m     → expected undefined to be false // Object.is equality[39m
+[31m   [33m❯[31m src/components/wordvault/hooks/__tests__/listen-queue-failure.test.tsx[2m > [22m옛 걸음의 콜백은 새 걸음에 닿지 않는다[2m > [22m다시 듣기 중 옛 실패 발화의 onend 가 와도 두 칸 가지 않는다[39m
+[31m     → api.retry is not a function[39m
+ [33m❯[39m src/components/wordvault/hooks/__tests__/speech-failure.test.tsx [2m ([22m[2m9 tests[22m [2m|[22m [31m5 failed[39m[2m)[22m[90m 12[2mms[22m[39m
+[31m   [33m❯[31m src/components/wordvault/hooks/__tests__/speech-failure.test.tsx[2m > [22monError 를 받는 호출자[2m > [22m미지원 브라우저 → onError 한 번, onEnd 없음[39m
+[31m     → expected "spy" to be called 1 times, but got 0 times[39m
+[31m   [33m❯[31m src/components/wordvault/hooks/__tests__/speech-failure.test.tsx[2m > [22monError 를 받는 호출자[2m > [22m네이티브 onerror → onError 한 번, 늦은 onend 는 무시[39m
+[31m     → expected "spy" to be called 1 times, but got 0 times[39m
+[31m   [33m❯[31m src/components/wordvault/hooks/__tests__/speech-failure.test.tsx[2m > [22monError 를 받는 호출자[2m > [22m생성자 동기 예외 → 던지지 않고 onError 한 번[39m
+[31m     → expected [Function] to not throw an error but 'Error: ctor failed' was thrown[39m
+[31m   [33m❯[31m src/components/wordvault/hooks/__tests__/speech-failure.test.tsx[2m > [22monError 를 받는 호출자[2m > [22mspeak 동기 예외 → 던지지 않고 onError 한 번[39m
+[31m     → expected [Function] to not throw an error but 'Error: speak failed' was thrown[39m
+[31m   [33m❯[31m src/components/wordvault/hooks/__tests__/speech-failure.test.tsx[2m > [22monError 가 없는 예전 호출자 — 동작 그대로[2m > [22mattachCompletion 에 onError 를 주면 오류는 onError 로만[39m
+[31m     → expected "spy" to be called 1 times, but got 0 times[39m
+ [32m✓[39m src/components/wordvault/hooks/__tests__/speech-delivery.test.ts [2m ([22m[2m11 tests[22m[2m)[22m[90m 4[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯[1m[7m Failed Tests 22 [27m[22m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/components/wordvault/hooks/__tests__/listen-queue-failure.test.tsx[2m > [22m실패하면 넘어가지 않는다[2m > [22m네이티브 오류 → 같은 낱말에 멈추고 실패 상태, 재생 맥락 유지
+[31m[1mAssertionError[22m: expected [ 'A', 'B' ] to deeply equal [ 'A' ][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  Array [[22m
+[2m    "A",[22m
+[31m+   "B",[39m
+[2m  ][22m
+
+[36m [2m❯[22m src/components/wordvault/hooks/__tests__/listen-queue-failure.test.tsx:[2m94:20[22m[39m
+    [90m 92| [39m    [34mfail[39m()
+    [90m 93| [39m    vi[33m.[39m[34madvanceTimersByTime[39m([34m10_000[39m)
+    [90m 94| [39m    [34mexpect[39m([34msaid[39m())[33m.[39m[34mtoEqual[39m([[32m'A'[39m])
+    [90m   | [39m                   [31m^[39m
+    [90m 95| [39m    [34mexpect[39m(api[33m.[39mfailed)[33m.[39m[34mtoBe[39m([35mtrue[39m)
+    [90m 96| [39m    [34mexpect[39m(api[33m.[39misPlaying)[33m.[39m[34mtoBe[39m([35mtrue[39m)
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/22]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/components/wordvault/hooks/__tests__/listen-queue-failure.test.tsx[2m > [22m실패하면 넘어가지 않는다[2m > [22mspeak 동기 예외 → 갇히지 않고 실패 상태, 다시 듣기로 복구
+[31m[1mAssertionError[22m: expected [Function] to not throw an error but 'Error: speak threw' was thrown[39m
+
+[32m- Expected:[39m 
+undefined
+
+[31m+ Received:[39m 
+"Error: speak threw"
+
+[36m [2m❯[22m src/components/wordvault/hooks/__tests__/listen-queue-failure.test.tsx:[2m104:46[22m[39m
+    [90m102| [39m    [34mmount[39m()
+    [90m103| [39m    speech[33m.[39mthrowNext [33m=[39m [35mtrue[39m
+    [90m104| [39m    [34mexpect[39m(() [33m=>[39m api[33m.[39m[34mstartQueue[39m([[33mA[39m[33m,[39m [33mB[39m]))[33m.[39mnot[33m.[39m[34mtoThrow[39m()
+    [90m   | [39m                                             [31m^[39m
+    [90m105| [39m    [34mexpect[39m(api[33m.[39mfailed)[33m.[39m[34mtoBe[39m([35mtrue[39m)
+    [90m106| [39m    [34mexpect[39m(api[33m.[39misPlaying)[33m.[39m[34mtoBe[39m([35mtrue[39m)
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/22]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/components/wordvault/hooks/__tests__/listen-queue-failure.test.tsx[2m > [22m실패하면 넘어가지 않는다[2m > [22m오류 뒤 늦은 onend 가 와도 넘어가지 않는다
+[31m[1mAssertionError[22m: expected [ 'A', 'B' ] to deeply equal [ 'A' ][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  Array [[22m
+[2m    "A",[22m
+[31m+   "B",[39m
+[2m  ][22m
+
+[36m [2m❯[22m src/components/wordvault/hooks/__tests__/listen-queue-failure.test.tsx:[2m120:20[22m[39m
+    [90m118| [39m    u[33m.[39m[34monEnd[39m[33m?.[39m()
+    [90m119| [39m    vi[33m.[39m[34madvanceTimersByTime[39m([34m10_000[39m)
+    [90m120| [39m    [34mexpect[39m([34msaid[39m())[33m.[39m[34mtoEqual[39m([[32m'A'[39m])
+    [90m   | [39m                   [31m^[39m
+    [90m121| [39m    [34mexpect[39m(api[33m.[39mfailed)[33m.[39m[34mtoBe[39m([35mtrue[39m)
+    [90m122| [39m  })
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/22]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/components/wordvault/hooks/__tests__/listen-queue-failure.test.tsx[2m > [22m실패하면 넘어가지 않는다[2m > [22m회차 마지막 낱말 실패는 회차를 세지 않는다 — 다시 듣기 후 정상 2회차
+[31m[1mTypeError[22m: api.retry is not a function[39m
+[36m [2m❯[22m src/components/wordvault/hooks/__tests__/listen-queue-failure.test.tsx:[2m130:9[22m[39m
+    [90m128| [39m    vi[33m.[39m[34madvanceTimersByTime[39m([34m10_000[39m)
+    [90m129| [39m    [34mexpect[39m(api[33m.[39misPlaying)[33m.[39m[34mtoBe[39m([35mtrue[39m)
+    [90m130| [39m    api[33m.[39m[34mretry[39m()
+    [90m   | [39m        [31m^[39m
+    [90m131| [39m    [35mfor[39m ([35mlet[39m i [33m=[39m [34m0[39m[33m;[39m i [33m<[39m [34m3[39m[33m;[39m i[33m++[39m) [34mfinish[39m()
+    [90m132| [39m    [34mexpect[39m([34msaid[39m())[33m.[39m[34mtoEqual[39m([[32m'A'[39m[33m,[39m [32m'B'[39m[33m,[39m [32m'B'[39m[33m,[39m [32m'A'[39m[33m,[39m [32m'B'[39m])
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/22]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/components/wordvault/hooks/__tests__/listen-queue-failure.test.tsx[2m > [22m실패하면 넘어가지 않는다[2m > [22m실패 중 일시정지는 아무것도 하지 않는다(암묵적 다시 듣기 없음)
+[31m[1mAssertionError[22m: expected [ 'A', 'B' ] to deeply equal [ 'A' ][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  Array [[22m
+[2m    "A",[22m
+[31m+   "B",[39m
+[2m  ][22m
+
+[36m [2m❯[22m src/components/wordvault/hooks/__tests__/listen-queue-failure.test.tsx:[2m142:20[22m[39m
+    [90m140| [39m    api[33m.[39m[34mtogglePause[39m()[33m;[39m api[33m.[39m[34mtogglePause[39m()
+    [90m141| [39m    vi[33m.[39m[34madvanceTimersByTime[39m([34m5000[39m)
+    [90m142| [39m    [34mexpect[39m([34msaid[39m())[33m.[39m[34mtoEqual[39m([[32m'A'[39m])
+    [90m   | [39m                   [31m^[39m
+    [90m143| [39m    [34mexpect[39m(api[33m.[39misPaused)[33m.[39m[34mtoBe[39m([35mfalse[39m)
+    [90m144| [39m    [34mexpect[39m(api[33m.[39mfailed)[33m.[39m[34mtoBe[39m([35mtrue[39m)
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/22]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/components/wordvault/hooks/__tests__/listen-queue-failure.test.tsx[2m > [22m다시 듣기[2m > [22m같은 낱말부터 다시 → 성공하면 A 다음 B 로 정상 진행
+[31m[1mTypeError[22m: api.retry is not a function[39m
+[36m [2m❯[22m src/components/wordvault/hooks/__tests__/listen-queue-failure.test.tsx:[2m153:9[22m[39m
+    [90m151| [39m    api[33m.[39m[34mstartQueue[39m([[33mA[39m[33m,[39m [33mB[39m])
+    [90m152| [39m    [34mfail[39m()
+    [90m153| [39m    api[33m.[39m[34mretry[39m()
+    [90m   | [39m        [31m^[39m
+    [90m154| [39m    [34mexpect[39m(api[33m.[39mfailed)[33m.[39m[34mtoBe[39m([35mfalse[39m)
+    [90m155| [39m    [34mexpect[39m([34msaid[39m())[33m.[39m[34mtoEqual[39m([[32m'A'[39m[33m,[39m [32m'A'[39m])
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/22]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/components/wordvault/hooks/__tests__/listen-queue-failure.test.tsx[2m > [22m다시 듣기[2m > [22m빠르게 여러 번 눌러도 한 번만 다시 읽는다
+[31m[1mTypeError[22m: api.retry is not a function[39m
+[36m [2m❯[22m src/components/wordvault/hooks/__tests__/listen-queue-failure.test.tsx:[2m165:9[22m[39m
+    [90m163| [39m    api[33m.[39m[34mstartQueue[39m([[33mA[39m[33m,[39m [33mB[39m])
+    [90m164| [39m    [34mfail[39m()
+    [90m165| [39m    api[33m.[39m[34mretry[39m()[33m;[39m api[33m.[39m[34mretry[39m()[33m;[39m api[33m.[39m[34mretry[39m()
+    [90m   | [39m        [31m^[39m
+    [90m166| [39m    [34mexpect[39m([34msaid[39m())[33m.[39m[34mtoEqual[39m([[32m'A'[39m[33m,[39m [32m'A'[39m])
+    [90m167| [39m  })
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/22]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/components/wordvault/hooks/__tests__/listen-queue-failure.test.tsx[2m > [22m다시 듣기[2m > [22m실패가 아닐 때 다시 듣기는 아무것도 하지 않는다
+[31m[1mTypeError[22m: api.retry is not a function[39m
+[36m [2m❯[22m src/components/wordvault/hooks/__tests__/listen-queue-failure.test.tsx:[2m172:9[22m[39m
+    [90m170| [39m    [34mmount[39m()
+    [90m171| [39m    api[33m.[39m[34mstartQueue[39m([[33mA[39m[33m,[39m [33mB[39m])
+    [90m172| [39m    api[33m.[39m[34mretry[39m()
+    [90m   | [39m        [31m^[39m
+    [90m173| [39m    [34mexpect[39m([34msaid[39m())[33m.[39m[34mtoEqual[39m([[32m'A'[39m])
+    [90m174| [39m  })
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/22]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/components/wordvault/hooks/__tests__/listen-queue-failure.test.tsx[2m > [22m다시 듣기[2m > [22m예문 실패 → 다시 듣기는 같은 걸음을 낱말부터
+[31m[1mAssertionError[22m: expected [ 'A', 'A ex.', 'B' ] to deeply equal [ 'A', 'A ex.' ][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  Array [[22m
+[2m    "A",[22m
+[2m    "A ex.",[22m
+[31m+   "B",[39m
+[2m  ][22m
+
+[36m [2m❯[22m src/components/wordvault/hooks/__tests__/listen-queue-failure.test.tsx:[2m182:20[22m[39m
+    [90m180| [39m    [34mfail[39m() [90m// 예문 실패[39m
+    [90m181| [39m    vi[33m.[39m[34madvanceTimersByTime[39m([34m10_000[39m)
+    [90m182| [39m    [34mexpect[39m([34msaid[39m())[33m.[39m[34mtoEqual[39m([[32m'A'[39m[33m,[39m [32m'A ex.'[39m])
+    [90m   | [39m                   [31m^[39m
+    [90m183| [39m    [34mexpect[39m(api[33m.[39mfailed)[33m.[39m[34mtoBe[39m([35mtrue[39m)
+    [90m184| [39m    api[33m.[39m[34mretry[39m()
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/22]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/components/wordvault/hooks/__tests__/listen-queue-failure.test.tsx[2m > [22m다시 듣기[2m > [22m섞은 순서와 회차는 다시 듣기 뒤에도 그대로
+[31m[1mTypeError[22m: api.retry is not a function[39m
+[36m [2m❯[22m src/components/wordvault/hooks/__tests__/listen-queue-failure.test.tsx:[2m193:27[22m[39m
+    [90m191| [39m    [34mmount[39m({ repeat[33m:[39m [34m2[39m[33m,[39m shuffle[33m:[39m [35mtrue[39m })
+    [90m192| [39m    api[33m.[39m[34mstartQueue[39m([[33mA[39m[33m,[39m [33mB[39m[33m,[39m [33mC[39m])
+    [90m193| [39m    [34mfinish[39m()[33m;[39m [34mfail[39m()[33m;[39m api[33m.[39m[34mretry[39m()
+    [90m   | [39m                          [31m^[39m
+    [90m194| [39m    [35mfor[39m ([35mlet[39m i [33m=[39m [34m0[39m[33m;[39m i [33m<[39m [34m5[39m[33m;[39m i[33m++[39m) [34mfinish[39m()
+    [90m195| [39m    [35mconst[39m s [33m=[39m [34msaid[39m()
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/22]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/components/wordvault/hooks/__tests__/listen-queue-failure.test.tsx[2m > [22m빈 예문(선택)[2m > [22m빈 예문은 낱말 뒤 건너뛴다 — 읽은 척하지 않고 멈추지 않는다
+[31m[1mAssertionError[22m: expected [ 'A', '   ', 'B' ] to deeply equal [ 'A', 'B' ][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  Array [[22m
+[2m    "A",[22m
+[31m+   "   ",[39m
+[2m    "B",[22m
+[2m  ][22m
+
+[36m [2m❯[22m src/components/wordvault/hooks/__tests__/listen-queue-failure.test.tsx:[2m208:20[22m[39m
+    [90m206| [39m    api[33m.[39m[34mstartQueue[39m([[34mw[39m([34m1[39m[33m,[39m [32m'A'[39m[33m,[39m [32m'   '[39m)[33m,[39m [34mw[39m([34m2[39m[33m,[39m [32m'B'[39m[33m,[39m [32m''[39m)])
+    [90m207| [39m    [34mfinish[39m()[33m;[39m [34mfinish[39m()
+    [90m208| [39m    [34mexpect[39m([34msaid[39m())[33m.[39m[34mtoEqual[39m([[32m'A'[39m[33m,[39m [32m'B'[39m])
+    [90m   | [39m                   [31m^[39m
+    [90m209| [39m    [34mexpect[39m(api[33m.[39misPlaying)[33m.[39m[34mtoBe[39m([35mfalse[39m)
+    [90m210| [39m    [34mexpect[39m(api[33m.[39mfailed)[33m.[39m[34mtoBe[39m([35mfalse[39m)
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/22]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/components/wordvault/hooks/__tests__/listen-queue-failure.test.tsx[2m > [22m옛 걸음의 콜백은 새 걸음에 닿지 않는다[2m > [22m실패 후 다음 → 실패 해제, 옛 A 오류는 B 를 실패시키지 않는다
+[31m[1mAssertionError[22m: expected undefined to be false // Object.is equality[39m
+
+[32m- Expected:[39m 
+false
+
+[31m+ Received:[39m 
+undefined
+
+[36m [2m❯[22m src/components/wordvault/hooks/__tests__/listen-queue-failure.test.tsx:[2m222:24[22m[39m
+    [90m220| [39m    api[33m.[39m[34mnext[39m()
+    [90m221| [39m    a[33m.[39m[34monError[39m[33m?.[39m()
+    [90m222| [39m    [34mexpect[39m(api[33m.[39mfailed)[33m.[39m[34mtoBe[39m([35mfalse[39m)
+    [90m   | [39m                       [31m^[39m
+    [90m223| [39m    [34mexpect[39m([34msaid[39m())[33m.[39m[34mtoEqual[39m([[32m'A'[39m[33m,[39m [32m'B'[39m])
+    [90m224| [39m    [34mfinish[39m()
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/22]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/components/wordvault/hooks/__tests__/listen-queue-failure.test.tsx[2m > [22m옛 걸음의 콜백은 새 걸음에 닿지 않는다[2m > [22m실패 후 이전 → 실패 해제하고 그 낱말을 읽는다
+[31m[1mAssertionError[22m: expected undefined to be false // Object.is equality[39m
+
+[32m- Expected:[39m 
+false
+
+[31m+ Received:[39m 
+undefined
+
+[36m [2m❯[22m src/components/wordvault/hooks/__tests__/listen-queue-failure.test.tsx:[2m233:24[22m[39m
+    [90m231| [39m    [34mfinish[39m()[33m;[39m [34mfail[39m()
+    [90m232| [39m    api[33m.[39m[34mprev[39m()
+    [90m233| [39m    [34mexpect[39m(api[33m.[39mfailed)[33m.[39m[34mtoBe[39m([35mfalse[39m)
+    [90m   | [39m                       [31m^[39m
+    [90m234| [39m    [34mexpect[39m([34msaid[39m())[33m.[39m[34mtoEqual[39m([[32m'A'[39m[33m,[39m [32m'B'[39m[33m,[39m [32m'A'[39m])
+    [90m235| [39m  })
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/22]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/components/wordvault/hooks/__tests__/listen-queue-failure.test.tsx[2m > [22m옛 걸음의 콜백은 새 걸음에 닿지 않는다[2m > [22m정지는 실패 상태를 지운다 — 늦은 오류도 다시 세우지 않는다
+[31m[1mAssertionError[22m: expected undefined to be false // Object.is equality[39m
+
+[32m- Expected:[39m 
+false
+
+[31m+ Received:[39m 
+undefined
+
+[36m [2m❯[22m src/components/wordvault/hooks/__tests__/listen-queue-failure.test.tsx:[2m244:24[22m[39m
+    [90m242| [39m    api[33m.[39m[34mstopQueue[39m()
+    [90m243| [39m    a[33m.[39m[34monError[39m[33m?.[39m()
+    [90m244| [39m    [34mexpect[39m(api[33m.[39mfailed)[33m.[39m[34mtoBe[39m([35mfalse[39m)
+    [90m   | [39m                       [31m^[39m
+    [90m245| [39m    [34mexpect[39m(api[33m.[39misPlaying)[33m.[39m[34mtoBe[39m([35mfalse[39m)
+    [90m246| [39m  })
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/22]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/components/wordvault/hooks/__tests__/listen-queue-failure.test.tsx[2m > [22m옛 걸음의 콜백은 새 걸음에 닿지 않는다[2m > [22m재시작: 이전 목록의 늦은 오류가 새 목록을 실패시키지 않는다
+[31m[1mAssertionError[22m: expected undefined to be false // Object.is equality[39m
+
+[32m- Expected:[39m 
+false
+
+[31m+ Received:[39m 
+undefined
+
+[36m [2m❯[22m src/components/wordvault/hooks/__tests__/listen-queue-failure.test.tsx:[2m254:24[22m[39m
+    [90m252| [39m    api[33m.[39m[34mstartQueue[39m([[33mB[39m[33m,[39m [33mC[39m]) [90m// 새 speak 가 A 를 interrupted 오류로 끝낸[39m…
+    [90m253| [39m    a[33m.[39m[34monError[39m[33m?.[39m()
+    [90m254| [39m    [34mexpect[39m(api[33m.[39mfailed)[33m.[39m[34mtoBe[39m([35mfalse[39m)
+    [90m   | [39m                       [31m^[39m
+    [90m255| [39m    [34mfinish[39m()
+    [90m256| [39m    [34mexpect[39m([34msaid[39m())[33m.[39m[34mtoEqual[39m([[32m'A'[39m[33m,[39m [32m'B'[39m[33m,[39m [32m'C'[39m])
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/22]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/components/wordvault/hooks/__tests__/listen-queue-failure.test.tsx[2m > [22m옛 걸음의 콜백은 새 걸음에 닿지 않는다[2m > [22m다음 · 이전의 cancel 이 부른 오류는 새 걸음을 실패시키지 않는다
+[31m[1mAssertionError[22m: expected undefined to be false // Object.is equality[39m
+
+[32m- Expected:[39m 
+false
+
+[31m+ Received:[39m 
+undefined
+
+[36m [2m❯[22m src/components/wordvault/hooks/__tests__/listen-queue-failure.test.tsx:[2m263:24[22m[39m
+    [90m261| [39m    api[33m.[39m[34mstartQueue[39m([[33mA[39m[33m,[39m [33mB[39m[33m,[39m [33mC[39m])
+    [90m262| [39m    api[33m.[39m[34mnext[39m()[33m;[39m api[33m.[39m[34mprev[39m()
+    [90m263| [39m    [34mexpect[39m(api[33m.[39mfailed)[33m.[39m[34mtoBe[39m([35mfalse[39m)
+    [90m   | [39m                       [31m^[39m
+    [90m264| [39m    [34mexpect[39m([34msaid[39m())[33m.[39m[34mtoEqual[39m([[32m'A'[39m[33m,[39m [32m'B'[39m[33m,[39m [32m'A'[39m])
+    [90m265| [39m  })
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/22]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/components/wordvault/hooks/__tests__/listen-queue-failure.test.tsx[2m > [22m옛 걸음의 콜백은 새 걸음에 닿지 않는다[2m > [22m다시 듣기 중 옛 실패 발화의 onend 가 와도 두 칸 가지 않는다
+[31m[1mTypeError[22m: api.retry is not a function[39m
+[36m [2m❯[22m src/components/wordvault/hooks/__tests__/listen-queue-failure.test.tsx:[2m271:17[22m[39m
+    [90m269| [39m    api[33m.[39m[34mstartQueue[39m([[33mA[39m[33m,[39m [33mB[39m[33m,[39m [33mC[39m])
+    [90m270| [39m    [35mconst[39m a1 [33m=[39m [34mlast[39m()
+    [90m271| [39m    [34mfail[39m()[33m;[39m api[33m.[39m[34mretry[39m()
+    [90m   | [39m                [31m^[39m
+    [90m272| [39m    a1[33m.[39m[34monEnd[39m[33m?.[39m()
+    [90m273| [39m    vi[33m.[39m[34madvanceTimersByTime[39m([34m5000[39m)
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/22]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/components/wordvault/hooks/__tests__/speech-failure.test.tsx[2m > [22monError 를 받는 호출자[2m > [22m미지원 브라우저 → onError 한 번, onEnd 없음
+[31m[1mAssertionError[22m: expected "spy" to be called 1 times, but got 0 times[39m
+[36m [2m❯[22m src/components/wordvault/hooks/__tests__/speech-failure.test.tsx:[2m58:21[22m[39m
+    [90m 56| [39m    [35mconst[39m onEnd [33m=[39m vi[33m.[39m[34mfn[39m()[33m,[39m onError [33m=[39m vi[33m.[39m[34mfn[39m()
+    [90m 57| [39m    [34mspeakApi[39m()([32m'A'[39m[33m,[39m { onEnd[33m,[39m onError })
+    [90m 58| [39m    [34mexpect[39m(onError)[33m.[39m[34mtoHaveBeenCalledTimes[39m([34m1[39m)
+    [90m   | [39m                    [31m^[39m
+    [90m 59| [39m    [34mexpect[39m(onEnd)[33m.[39mnot[33m.[39m[34mtoHaveBeenCalled[39m()
+    [90m 60| [39m  })
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/22]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/components/wordvault/hooks/__tests__/speech-failure.test.tsx[2m > [22monError 를 받는 호출자[2m > [22m네이티브 onerror → onError 한 번, 늦은 onend 는 무시
+[31m[1mAssertionError[22m: expected "spy" to be called 1 times, but got 0 times[39m
+[36m [2m❯[22m src/components/wordvault/hooks/__tests__/speech-failure.test.tsx:[2m68:21[22m[39m
+    [90m 66| [39m    spoken[[34m0[39m][33m.[39m[34monend[39m[33m?.[39m()
+    [90m 67| [39m    spoken[[34m0[39m][33m.[39m[34monerror[39m[33m?.[39m({ error[33m:[39m [32m'synthesis-failed'[39m })
+    [90m 68| [39m    [34mexpect[39m(onError)[33m.[39m[34mtoHaveBeenCalledTimes[39m([34m1[39m)
+    [90m   | [39m                    [31m^[39m
+    [90m 69| [39m    [34mexpect[39m(onEnd)[33m.[39mnot[33m.[39m[34mtoHaveBeenCalled[39m()
+    [90m 70| [39m  })
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/22]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/components/wordvault/hooks/__tests__/speech-failure.test.tsx[2m > [22monError 를 받는 호출자[2m > [22m생성자 동기 예외 → 던지지 않고 onError 한 번
+[31m[1mAssertionError[22m: expected [Function] to not throw an error but 'Error: ctor failed' was thrown[39m
+
+[32m- Expected:[39m 
+undefined
+
+[31m+ Received:[39m 
+"Error: ctor failed"
+
+[36m [2m❯[22m src/components/wordvault/hooks/__tests__/speech-failure.test.tsx:[2m84:59[22m[39m
+    [90m 82| [39m    throwOn [33m=[39m [32m'ctor'[39m
+    [90m 83| [39m    [35mconst[39m onEnd [33m=[39m vi[33m.[39m[34mfn[39m()[33m,[39m onError [33m=[39m vi[33m.[39m[34mfn[39m()
+    [90m 84| [39m    [34mexpect[39m(() [33m=>[39m [34mspeakApi[39m()([32m'A'[39m[33m,[39m { onEnd[33m,[39m onError }))[33m.[39mnot[33m.[39m[34mtoThrow[39m()
+    [90m   | [39m                                                          [31m^[39m
+    [90m 85| [39m    [34mexpect[39m(onError)[33m.[39m[34mtoHaveBeenCalledTimes[39m([34m1[39m)
+    [90m 86| [39m    [34mexpect[39m(onEnd)[33m.[39mnot[33m.[39m[34mtoHaveBeenCalled[39m()
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/22]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/components/wordvault/hooks/__tests__/speech-failure.test.tsx[2m > [22monError 를 받는 호출자[2m > [22mspeak 동기 예외 → 던지지 않고 onError 한 번
+[31m[1mAssertionError[22m: expected [Function] to not throw an error but 'Error: speak failed' was thrown[39m
+
+[32m- Expected:[39m 
+undefined
+
+[31m+ Received:[39m 
+"Error: speak failed"
+
+[36m [2m❯[22m src/components/wordvault/hooks/__tests__/speech-failure.test.tsx:[2m92:59[22m[39m
+    [90m 90| [39m    throwOn [33m=[39m [32m'speak'[39m
+    [90m 91| [39m    [35mconst[39m onEnd [33m=[39m vi[33m.[39m[34mfn[39m()[33m,[39m onError [33m=[39m vi[33m.[39m[34mfn[39m()
+    [90m 92| [39m    [34mexpect[39m(() [33m=>[39m [34mspeakApi[39m()([32m'A'[39m[33m,[39m { onEnd[33m,[39m onError }))[33m.[39mnot[33m.[39m[34mtoThrow[39m()
+    [90m   | [39m                                                          [31m^[39m
+    [90m 93| [39m    [34mexpect[39m(onError)[33m.[39m[34mtoHaveBeenCalledTimes[39m([34m1[39m)
+    [90m 94| [39m    [34mexpect[39m(onEnd)[33m.[39mnot[33m.[39m[34mtoHaveBeenCalled[39m()
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[21/22]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/components/wordvault/hooks/__tests__/speech-failure.test.tsx[2m > [22monError 가 없는 예전 호출자 — 동작 그대로[2m > [22mattachCompletion 에 onError 를 주면 오류는 onError 로만
+[31m[1mAssertionError[22m: expected "spy" to be called 1 times, but got 0 times[39m
+[36m [2m❯[22m src/components/wordvault/hooks/__tests__/speech-failure.test.tsx:[2m127:17[22m[39m
+    [90m125| [39m    [34mattachCompletion[39m(u [35mas[39m never[33m,[39m done[33m,[39m err)
+    [90m126| [39m    u[33m.[39m[34monerror[39m[33m?.[39m()[33m;[39m u[33m.[39m[34monend[39m[33m?.[39m()
+    [90m127| [39m    [34mexpect[39m(err)[33m.[39m[34mtoHaveBeenCalledTimes[39m([34m1[39m)
+    [90m   | [39m                [31m^[39m
+    [90m128| [39m    [34mexpect[39m(done)[33m.[39mnot[33m.[39m[34mtoHaveBeenCalled[39m()
+    [90m129| [39m  })
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22/22]⎯[22m[39m
+
+[2m Test Files [22m [1m[31m2 failed[39m[22m[2m | [22m[1m[32m2 passed[39m[22m[90m (4)[39m
+[2m      Tests [22m [1m[31m22 failed[39m[22m[2m | [22m[1m[32m43 passed[39m[22m[90m (65)[39m
+[2m   Start at [22m 22:10:45
+[2m   Duration [22m 1.34s[2m (transform 116ms, setup 0ms, collect 193ms, tests 53ms, environment 1ms, prepare 532ms)[22m
+
