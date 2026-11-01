@@ -1,0 +1,280 @@
+{
+  "request_id": "R0-TRIAL-LINK-LOOPBACK-PILOT-R2-E4387638",
+  "task_id": "T-0374",
+  "status": "PREPARED_NOT_EXECUTED_ROOT_ACCEPTANCE_AND_FRESH_USER_APPROVAL_REQUIRED",
+  "source_head": "e4387638a73c458a9e2dde9df8e92b11aa116b25",
+  "server": {
+    "kind": "separate loopback next dev process started by start-server.pilot.mjs (node + next CLI directly, no shell wrapper)",
+    "cwd": "D:/workspace/vocaflow-u03/apps/web",
+    "host": "127.0.0.1",
+    "port": 3311,
+    "next_dist_dir": ".next-pilot-trial-link-<8 hex> — fresh per start; bound to tsconfig.pilot-<same 8 hex>.json",
+    "flags_set_only": {
+      "NEXT_PUBLIC_FIT_READING_TRIAL": "1",
+      "NEXT_PUBLIC_FIT_TRIAL_LINK": "1",
+      "FIT_TRIAL_LINK_ENABLED": "1"
+    },
+    "flags_scope": "process environment of this one child process only; private config values from CONFIG_ROOT are passed in memory; no .env file is copied, printed or edited",
+    "never": [
+      "shared :3000 server",
+      ".env* edits",
+      "deployed environments",
+      "next build",
+      "deleting other distDirs"
+    ],
+    "stop": "operator stops the child (Ctrl+C) after verify; the fresh distDir is local build output the operator may remove afterwards",
+    "receipt": {
+      "file": "server-receipt.pilot.json (wx, written by start-server --start; runtime output, not part of the frozen packet)",
+      "fields": [
+        "request_id",
+        "pid",
+        "cwd",
+        "host",
+        "port",
+        "dist_dir",
+        "source_head",
+        "source_pins_sha256",
+        "pins_verified_at_start",
+        "flags_set (names only)",
+        "started_at"
+      ],
+      "runner_checks": [
+        "receipt matches scope (request, head, port, host, cwd, dist pattern, pins hash)",
+        "the PID listening on 127.0.0.1:3311 has the receipt PID in its ancestry and equals the distDir owner PID (.dev-server-owner.json, cwd = D:/workspace/vocaflow-u03/apps/web)",
+        "compiled server artifacts in that distDir carry sourcesContent identical (LF-normalized) to the frozen files for the API route, trial-link server/store/contract, the /fit/link page and TrialLinkConsent"
+      ]
+    },
+    "tsconfig": {
+      "selector_env": "VOCAFLOW_PILOT_TSCONFIG (dev phase only; validated in apps/web/scripts/pilot-tsconfig.mjs: exact name tsconfig.pilot-<8hex>.json, same directory, regular file, NEXT_DIST_DIR must be .next-pilot-trial-link-<same hex>; production/invalid/traversal/mismatch fail closed; unset = current behaviour)",
+      "owned_file": "created with wx from the unchanged base tsconfig.json, include pre-extended with <dist>/types/**/*.ts so Next has nothing to write",
+      "tracked_checked": [
+        "apps/web/tsconfig.json",
+        "apps/web/next.config.mjs",
+        "apps/web/next-env.d.ts (ignored; created-when-absent tolerated)"
+      ],
+      "on_deviation": "STOP TRACKED_BYTES_CHANGED with safe relative path + hashes; never git checkout/reset/restore live source",
+      "cleanup": "server-cleanup.pilot.json (wx): only files proven owned by name + hash; no recursive or shared deletion; distDir left for the operator"
+    }
+  },
+  "secure_host_cookie_on_loopback": {
+    "server_cookie": "__Host-vf-fit-trial / __Host-vf-fit-trial-pending: Path=/; HttpOnly; Secure; SameSite=Lax; no Domain",
+    "why_http_loopback_works": "Chromium treats http://127.0.0.1 (and localhost) as a potentially trustworthy origin and accepts Secure cookies, including the __Host- prefix (Secure + Path=/ + no Domain), from it. https is therefore not required for 127.0.0.1 in Chromium. Other browsers or a non-loopback host would require https.",
+    "preflight_proof": "before any write, the browser context sets a client-side probe '__Host-vf-pilot-probe=1; Secure; Path=/' on the pilot origin, reads it back, then expires it. No server write is involved. If it is not accepted the run stops with HOST_COOKIE_REJECTED_ON_LOOPBACK (then https loopback would be required and a new packet is needed).",
+    "browser": "Playwright Chromium (bundled with apps/web @playwright/test)"
+  },
+  "db_prerequisites": {
+    "fit_trial_sql": {
+      "sha256": "fd9602538ee112603005de6f4c1b6cf42609b1e1b25aab82edba68d4751d20b1",
+      "status": "APPLIED to jajenrevcbmrpaliomxv under explicit user approval (T-0359)",
+      "record": "D:/workspace/Vocaflow-AI-Control/runtime/execution-coordinator/t0359-sql-approval/apply-record.json",
+      "postcheck": "5 tables, 0 rows, 10 functions (8 service_role-executable, 0 anon/authenticated)",
+      "functions_expected": {
+        "total": 10,
+        "service_role_rpcs": [
+          "fit_trial_record",
+          "fit_trial_prepare",
+          "fit_trial_pending_summary",
+          "fit_trial_claim",
+          "fit_trial_decline",
+          "fit_trial_abandon",
+          "fit_trial_withdraw",
+          "fit_trial_result"
+        ],
+        "internal": [
+          "fit_trial_freeze",
+          "fit_trial_summary"
+        ],
+        "anon_or_authenticated_exec": 0
+      }
+    },
+    "d2_check": {
+      "sha256": "8f9d209f7adb96b0dfc6fe79b04edf4441bac6d57afcf15e3d58c5e6ee021970",
+      "status": "APPLIED (T-0360)",
+      "definition_sha256": "2f8653c2d7a55beb0172139b0232c4124ab6f9c1b9a1ec9c0868dbcde5a0530b",
+      "record": "D:/workspace/Vocaflow-AI-Control/runtime/execution-coordinator/t0360-check-approval/apply-record.json",
+      "consequence": "event budget is the <=7 path"
+    },
+    "run_time_recheck": "before.json must still show: 5 tables present, 10 fit_trial functions with exactly the 8 RPCs service_role-executable and the 2 internal ones not, 0 anon/authenticated, D2 allowed with definition sha 2f8653c2…; any difference stops the run (NOT_READY / D2_DEFINITION_CHANGED). This packet never applies SQL."
+  },
+  "planned_flow": [
+    "anon: open /fit, open the reading trial, answer once -> POST record 1",
+    "A: click the saved-notice login link -> /login?next=/fit/link -> normal password grant 1",
+    "A: /fit/link -> 「연결할 기록 확인하기」 -> POST prepare 1",
+    "A: tick consent -> 「동의하고 연결하기」 -> POST claim 1 (explicit consent) -> GET result 1 (by UI)",
+    "B (separate context, no trial cookies): /login?next=/fit/link -> normal password grant 1; GET result -> records [] ; POST withdraw with A's linkId -> 403 link_other_account",
+    "A (same page, no reload): 「연결 해제」 -> confirm -> POST withdraw 1",
+    "A: GET result -> the record is absent"
+  ],
+  "api_call_budget": {
+    "POST record": 1,
+    "POST prepare": 1,
+    "POST claim": 1,
+    "POST withdraw (A)": 1,
+    "POST withdraw (B, denied)": 1,
+    "POST decline": 0,
+    "POST abandon": 0,
+    "GET result": 3
+  },
+  "db_bounds_new_tables_only": {
+    "fit_trial_chains": {
+      "ins": 1,
+      "upd": 2,
+      "del": 0
+    },
+    "fit_trial_tokens": {
+      "ins": 1,
+      "upd": 1,
+      "del": 0
+    },
+    "fit_trial_records": {
+      "ins": 1,
+      "upd": 2,
+      "del": 0
+    },
+    "fit_trial_pending": {
+      "ins": 1,
+      "upd": 1,
+      "del": 0
+    },
+    "fit_trial_claims": {
+      "ins": 1,
+      "upd": 2,
+      "del": 0
+    },
+    "total": {
+      "ins": 5,
+      "upd": 8,
+      "del": 0
+    }
+  },
+  "db_other_tables": "every other public table: ins=upd=del=0, except funnel_events ins <= event budget. Learning tables (learning_records, scores, csat_item_attempts, reading_sessions, daily_activity, user_stats, vocabularies, srs/ review tables) must show 0. The dev DB is shared: any non-zero delta on another table makes the result STOPPED_INCONCLUSIVE, never PASS.",
+  "db_measurement": "read-only SQL db-snapshot.pilot.sql (pg_stat_user_tables n_tup_ins/n_tup_upd/n_tup_del + row counts + CHECK definition + function existence), taken by the operator before and after through the existing read-only Supabase MCP execute_sql; verify.pilot.mjs computes deltas. Statistics are flushed asynchronously: the after snapshot is taken >= 5 s after the last request.",
+  "funnel_event_allowlist": {
+    "if_d2_applied": {
+      "fit_viewed": 1,
+      "fit_trial_opened": 1,
+      "fit_trial_answered": 1,
+      "fit_trial_link_opened": 2,
+      "fit_trial_link_action": {
+        "claim": 1,
+        "withdraw": 1
+      },
+      "max_total": 7
+    },
+    "if_d2_not_applied": {
+      "fit_viewed": 1,
+      "fit_trial_opened": 1,
+      "fit_trial_answered": 1,
+      "max_total": 3,
+      "blocked": [
+        "fit_trial_link_opened",
+        "fit_trial_link_action"
+      ]
+    },
+    "every_other_event": "blocked in the browser before it leaves (route abort), counted as blocked",
+    "external": "all PostHog / third-party hosts blocked; navigator.sendBeacon disabled so events go through fetch and can be counted",
+    "no_refresh_no_remount": "no page.reload, no re-navigation of an open consent page; A keeps one /fit/link page from prepare to the final result",
+    "active_path": "if_d2_applied (D2 applied, T-0360) — max_total 7; if the run-time snapshot disagrees the run stops instead of switching paths"
+  },
+  "auth": {
+    "password_grants": {
+      "A": 1,
+      "B": 1
+    },
+    "zero": [
+      "refresh_token grant",
+      "logout",
+      "revoke",
+      "signup",
+      "recover",
+      "magic link / otp",
+      "user update"
+    ],
+    "implicit_effects": [
+      "each normal password grant creates one Auth session and an initial refresh-token record",
+      "last_sign_in_at and Auth audit/security log entries change; no exact audit row count is promised",
+      "the server-side Supabase client (middleware/route getUser) only reads the fresh session; a server-side refresh is not expected within a run shorter than the 1 h access-token lifetime but cannot be intercepted by the browser router, so it is listed as an unobservable residual"
+    ],
+    "accounts": "existing private dev cohort config D:/workspace/Vocaflow-AI-Control/.env.lcp-story-dev-e2e.local, prefixes VFC_STORY_DEV_LEARNER_A / VFC_STORY_DEV_LEARNER_B, cohort VFC_STORY_DEV_COHORT; read in memory only, values never printed or stored"
+  },
+  "run_rules": [
+    "one-shot wx marker execution-used.pilot.json; if it exists the run refuses",
+    "no automatic retry of any request; an ambiguous write (no response / 5xx / network) stops the run with a closed code",
+    "no HAR, trace, video, storageState, cookie jar or raw response persistence",
+    "no user IDs, emails, tokens, cookie values or linkIds stored; linkId stays in memory only",
+    "result file holds closed codes, counts and booleans only",
+    "F01: until the marker exists every write-capable request (analytics events, /api/fit/trial, Auth token, backend writes, non-GET to the pilot) is blocked as PRE_ARM_BLOCKED; no app page is opened before the marker",
+    "F02: result records sanitized started_at (marker time) and finished_at (after the last allowed response); verify requires before.taken_at <= started_at and after.taken_at >= finished_at + 5 s"
+  ],
+  "preflight_checks_before_first_write": [
+    "SOURCE_SHA_MATCH: isolated checkout HEAD == source_head, tracked tree clean, LF-normalized pins match",
+    "PACKET_PIN_MATCH: approval packet_sha256 equals the eight packet files",
+    "DB_BEFORE_SNAPSHOT_PRESENT: unchanged from R1 (5 tables, 10 functions / 8 service_role RPCs, D2 sha 2f8653c2…, cohort >= 2)",
+    "SERVER_IS_PILOT + GATES_EXPECTED + HEADERS_MATCH + LINK_PAGE_GATE_ON: unchanged from R1",
+    "SERVER_RECEIPT_MATCH + RECEIPT_PROCESS_OWNS_PORT + SERVED_FROM_FROZEN_SOURCE: unchanged from R1",
+    "TRACKED_BYTES_CHANGED (must pass) + PILOT_TSCONFIG_SELECTED: after startup and the first required compilation (both trial routes compiled)",
+    "PREFLIGHT STAGES (P1): browser_launch -> context_create -> probe_navigate (unique exact-origin GET fulfilled by Playwright as empty text/html; every other request aborted) -> probe_cookie_set_read_remove (dedicated __Host-vf-pilot-probe cookie). Each 30 s bounded; failure persists {stage, error_class in timeout|security|cookie_rejected|browser_unavailable|unexpected} and the disarmed zero counters, then STOP PREFLIGHT_STAGE_FAILED",
+    "HOST_COOKIE_ON_LOOPBACK: recorded only after the four stages pass",
+    "COLLECTOR_READY: unchanged (disarmed, all counters 0, nothing blocked)",
+    "then: wx marker -> arm -> first write-capable navigation (/fit); unchanged"
+  ],
+  "forbidden": [
+    "applying SQL / DDL",
+    "service-role key use by the runner itself (only the pilot server route uses its existing server env, as designed)",
+    "new accounts",
+    "existing session/token/cookie reuse",
+    "decline / abandon calls",
+    "page reloads",
+    "touching :3000",
+    "editing .env*",
+    "commits"
+  ],
+  "not_run": [
+    "concurrency / multi-connection locking",
+    "real assistive technology",
+    "usability or learning effect",
+    "production / deployed environments"
+  ],
+  "source_pins_note": "LF-normalized content sha256 at e4387638 (git blobs), so a core.autocrlf=true checkout verifies identically. Adds apps/web/tsconfig.json (base, must stay byte-unchanged) and apps/web/scripts/pilot-tsconfig.mjs (selector). next-env.d.ts is git-ignored: if present before start it must stay byte-identical; if absent it may be created by Next and is removed at cleanup only by exact hash. Never re-pinned during a run.",
+  "supersedes": [
+    "R0-TRIAL-LINK-LOOPBACK-PILOT-20261101-2D3E3440-ISOLATED (consumed approval 20e6017c; STOPPED_EVIDENCE_REQUIRED_NO_RETRY in PREFLIGHT before arming/Auth; never rerun or reused)",
+    "R0-TRIAL-LINK-LOOPBACK-PILOT-20261101-2D3E3440",
+    "R0-TRIAL-LINK-LOOPBACK-PILOT-20261101-002AFBC9",
+    "R0-TRIAL-LINK-LOOPBACK-PILOT-20261101-586CBD84"
+  ],
+  "source_root": "isolated detached checkout at source_head (lead moves D:/workspace/vocaflow-u03 or a fresh isolated checkout to e4387638 before start; clean, no .env.local)",
+  "config_root": "D:/workspace/Vocaflow-main-serving/apps/web/.env.local — read into memory only by start-server/run, passed to the child env; never copied or printed; dev-project hostname check kept",
+  "source_sha256_lf": {
+    "apps/web/src/lib/textfit/trial-link-contract.ts": "432dcd0e98ce879c52e5114616bbd6771c7524651f53627097f39835c0c7383c",
+    "apps/web/src/lib/textfit/trial-link-server.ts": "402ed5abfc6eae1851ab417dd87c94edefb38bfdf6227652c494fc876edba72e",
+    "apps/web/src/lib/textfit/trial-link-store.ts": "288a8ba46f3a09952d62fc88bd336ed0e2fd3c117ea198f74c6661fda7ca4ebf",
+    "apps/web/src/app/api/fit/trial/route.ts": "91cb74a982fa4759e1fb1bfee97516d737f4f67dfe196aced83cee1069ed5329",
+    "apps/web/src/app/(marketing)/fit/link/page.tsx": "b9dd385a5c9f3b35173c0dbc7f1857dd7160b8d9c512b2a661ed4ea1e09fbcbd",
+    "apps/web/src/app/(marketing)/fit/page.tsx": "191b35f10ddb0a09b73064df94fc732dccf1a5271abd219ad9f998a5e364ab57",
+    "apps/web/src/components/textfit/TrialLinkConsent.tsx": "51c5855592b8d0af48f5de5afc5e784efa47fab4344e52b524fddfb2f03fa48a",
+    "apps/web/src/components/textfit/ReadingTrial.tsx": "7dc3b343028693a10e81e9a2efd9aa2f2d530ac1714dcded327d03e9732c2c03",
+    "apps/web/src/lib/textfit/reading-trial.ts": "4e2dfc574940d865203e718396655b778a37e63495ccffac9ef8582800852878",
+    "apps/web/src/lib/analytics/events.ts": "0fe80cba854eb11d61b8479c8fd2b5542a9a7b1b76692935b8bd465ad1feddb1",
+    "apps/web/src/lib/analytics/client.ts": "29f4aa0611a7ec7cdc769a5d69a3e16d25ce4eb39add307416d19ed10f88a681",
+    "apps/web/src/app/api/analytics/event/route.ts": "9faca58f0cb29ad3ac9f452e7d6a716a042e061d6fed7a46254993217740fdf7",
+    "apps/web/src/app/(auth)/login/page.tsx": "7e678416af16c3ab4e932b3d457df12c70f9aec674dbe66f2ac55a471afbfdca",
+    "apps/web/src/middleware.ts": "c5cd06c6e60a146438e16679d7db22ca0cb9a6c4a7df84f4467ad8490aa813e9",
+    "apps/web/next.config.mjs": "4bd502534e754143e8c10e5a577cec11a8c2227bfbdb25596d7aa0b4801ab582",
+    "output/claude-team/r0-trial-account-bridge/proposed.apply.sql": "fd9602538ee112603005de6f4c1b6cf42609b1e1b25aab82edba68d4751d20b1",
+    "output/claude-team/r0-trial-link-d2/proposed.check.sql": "8f9d209f7adb96b0dfc6fe79b04edf4441bac6d57afcf15e3d58c5e6ee021970",
+    "apps/web/tsconfig.json": "0c4cb315522402166f3eac8c7a1cdafc4737213a24b82a678046d416eb72f90d",
+    "apps/web/scripts/pilot-tsconfig.mjs": "af6d21cc08058df4d5ee2163e3e7e452b8f80f044c19386836fbbe684a7a48ae"
+  },
+  "r1_stop_note": "R1 stopped with stop.code UNCLASSIFIED after 8 positive prechecks and before any HOST_COOKIE row or marker; the retained proof cannot tell whether browser launch, context, navigation or cookie access threw. The original collector allows that favicon.ico GET, so a collector refusal is NOT the cause, and favicon is not claimed as the cause. The original result does not hold enough diagnostics to recover the actual exception: the cause is UNKNOWN. R2 replaces that span with classified stages (native bounded launch timeout, late-launched browser closed, probe-only route removed before the original disarmed collector takes over).",
+  "packet_files": [
+    "collector.pilot.mjs (byte-identical to R1)",
+    "verify.pilot.mjs (byte-identical to R1)",
+    "db-snapshot.pilot.sql (byte-identical to R1)",
+    "run.pilot.mjs",
+    "start-server.pilot.mjs",
+    "scope.pilot.json",
+    "preflight-stages.mjs",
+    "pilot-tsconfig-owned.mjs"
+  ],
+  "budgets_note": "flow, API budget, Auth A1/B1, DB bounds ins5/upd8/del0, funnel <=7 and forbidden list are unchanged from R1; nothing is larger"
+}
