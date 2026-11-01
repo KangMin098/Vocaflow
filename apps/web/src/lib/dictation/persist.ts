@@ -123,19 +123,26 @@ export async function startDictationSession(
  *
  * `items` 가 NULL 이면 이 컬럼(20260815060000) 이전에 만들어진 세션이다 — 복원할 수 없고,
  * 화면이 그 사실을 그대로 말해야 한다(없는 것을 있는 척 지어내지 않는다).
+ *
+ * `unavailable` = **읽지 못했다**(세션 · 시도 조회 오류, 예외, 시도 결과 불량). 확정된 부재(not-found)와
+ * 다르다 — 오류를 「없음」으로, null 을 「시도 0개」로 바꾸면 이미 푼 문항을 처음부터 다시 풀게 된다(T-0373).
+ * 이 경우 세션을 만들지 않는다 — 같은 세션을 다시 읽어 보는 것만 안전하다.
  */
+export type RestoreReason = 'ok' | 'not-found' | 'no-items' | 'done' | 'unavailable'
+
 export async function restoreDictationSession(
   client: SupabaseClient,
   sessionId: string,
-): Promise<{ session: RestoredSession | null; reason: 'ok' | 'not-found' | 'no-items' | 'done' }> {
+): Promise<{ session: RestoredSession | null; reason: RestoreReason }> {
   try {
-    const { data } = await client
+    const { data, error } = await client
       .from('dictation_sessions')
       .select(
         'id, user_id, title, source_kind, text_id, library_book_id, chapter_idx, shared_set_id, config, items, started_at, completed_at, total_hints',
       )
       .eq('id', sessionId)
       .maybeSingle()
+    if (error) return { session: null, reason: 'unavailable' }
     if (!data) return { session: null, reason: 'not-found' }
 
     const row = data as Record<string, unknown>
@@ -144,13 +151,19 @@ export async function restoreDictationSession(
     const items = Array.isArray(row.items) ? (row.items as DictationItem[]) : null
     if (!items || items.length === 0) return { session: null, reason: 'no-items' }
 
-    const { data: aData } = await client
+    const { data: aData, error: aErr } = await client
       .from('dictation_attempts')
       .select('item_idx')
       .eq('session_id', sessionId)
       .order('item_idx', { ascending: false })
       .limit(1)
-    const lastIdx = ((aData ?? []) as Array<{ item_idx: number }>)[0]?.item_idx
+    // 시도 결과는 오류 없는 **배열**이어야 한다 — 오류 · null 을 빈 배열로 읽으면 진행이 0 으로 둔갑한다
+    if (aErr || !Array.isArray(aData)) return { session: null, reason: 'unavailable' }
+    const top = aData[0] as { item_idx?: unknown } | null | undefined
+    if (aData.length > 0 && !(top && typeof top.item_idx === 'number' && Number.isInteger(top.item_idx) && top.item_idx >= 0)) {
+      return { session: null, reason: 'unavailable' }
+    }
+    const lastIdx = top ? (top.item_idx as number) : undefined
     const currentIndex = lastIdx == null ? 0 : Math.min(lastIdx + 1, items.length - 1)
 
     return {
@@ -173,7 +186,7 @@ export async function restoreDictationSession(
       reason: 'ok',
     }
   } catch {
-    return { session: null, reason: 'not-found' }
+    return { session: null, reason: 'unavailable' }
   }
 }
 
