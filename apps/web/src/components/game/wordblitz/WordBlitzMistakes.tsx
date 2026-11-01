@@ -2,7 +2,7 @@
 //
 // 끝화면 부록 — 이번 판에서 놓친 단어를 "당시 질문 · 내 선택 · 정답" 으로 나란히 대조한다.
 //
-// 이 화면은 보여 주기만 한다. 고르기·이동·닫기는 점수·콤보·재출제·FSRS·기록 콜백 어느 것도
+// 판 기록 대조와 선택적 로컬 안내 복습이다. 고르기·이동·닫기는 점수·콤보·재출제·FSRS·기록 콜백 어느 것도
 // 부르지 않는다 — 펼쳐 본 것을 이해·숙달의 증거로 세지 않기 위해서다(새 제출·기록·TTS 없음).
 // 상태는 현재 판의 메모리뿐이다. 판이 다시 시작되거나 라운드가 remount 되면 함께 사라지고,
 // 과거 판을 복원하거나 서버에서 다시 읽지 않는다.
@@ -17,6 +17,8 @@ import { useLayoutEffect, useRef, useState } from 'react';
 
 import type { Word } from '@/components/game/_shared/gamekit';
 
+import { WordBlitzRechoice, captureMissedQuestion, copyMissWord, missedFace as face, rechoiceFor, rechoiceIdentity, type MissedQuestion, type RechoiceCapability } from './WordBlitzRechoice';
+
 /** 프롬프트 형태 — ko: 뜻→단어 / en: 단어→뜻(역방향) / context: 예문 빈칸→단어 */
 export type MissForm = 'ko' | 'en' | 'context';
 
@@ -30,6 +32,8 @@ export interface MissEntry {
   prompt: string;
   /** 이번 판에서 이 단어를 놓친 횟수(처음 포함). */
   times: number;
+  /** 실제 첫 질문의 안전한 선택지 — 예전 기록에는 없으며 새로 추정하지 않는다. */
+  question?: MissedQuestion;
 }
 
 /** 오답 하나를 판 기록에 더한다 — en 기준 중복 제거, 처음 놓친 순간 보존. */
@@ -38,7 +42,11 @@ export function addMiss(
   miss: Omit<MissEntry, 'times'>,
 ): MissEntry[] {
   const i = prev.findIndex((m) => m.target.en === miss.target.en);
-  if (i < 0) return [...prev, { ...miss, times: 1 }];
+  if (i < 0) return [...prev, {
+    ...miss, target: copyMissWord(miss.target), chosen: miss.chosen ? copyMissWord(miss.chosen) : null,
+    question: miss.question ? captureMissedQuestion({ form: miss.question.form, promptText: miss.question.prompt, target: miss.question.target, options: miss.question.options }, miss.question.materialKey) : undefined,
+    times: 1,
+  }];
   return prev.map((m, j) => (j === i ? { ...m, times: m.times + 1 } : m));
 }
 
@@ -48,13 +56,11 @@ const FORM_LABEL: Record<MissForm, string> = {
   context: '예문 빈칸에 들어갈 단어 고르기',
 };
 
-/** 역방향(en) 출제에서는 선택지가 뜻이었다 — 그때 본 면을 먼저 보여 준다. */
-function face(w: Word, form: MissForm): { main: string; sub: string } {
-  return form === 'en' ? { main: w.ko, sub: w.en } : { main: w.en, sub: w.ko };
-}
-
-export function MistakeCompare({ misses }: { misses: MissEntry[] }) {
+export function MistakeCompare({ misses, practice }: { misses: MissEntry[]; practice?: RechoiceCapability }) {
   const [open, setOpen] = useState<number | null>(null);
+  const [practiceKey, setPracticeKey] = useState<string | null>(null);
+  const practiceButton = useRef<HTMLButtonElement>(null);
+  const practiceReturn = useRef(false);
   /** 단어(en) → 목록 버튼 */
   const itemRefs = useRef(new Map<string, HTMLButtonElement>());
   /** 「대조 닫기」 직후 한 번만 돌려줄 단어(en). 쓰고 나면 비운다 */
@@ -66,14 +72,32 @@ export function MistakeCompare({ misses }: { misses: MissEntry[] }) {
     returnTo.current = null;
     itemRefs.current.get(key)?.focus();
   }, [open]);
-  if (misses.length === 0) return null;
   const cur = open !== null ? misses[open] : null;
+  const question = cur ? rechoiceFor(cur, practice) : null;
+  const availableKey = cur && question ? rechoiceIdentity(cur, question) : null;
+  let practicing = practiceKey !== null;
+  if (practicing && practiceKey !== availableKey) {
+    practicing = false;
+    setPracticeKey(null);
+  }
+  useLayoutEffect(() => {
+    if (practiceKey !== null || !practiceReturn.current) return;
+    practiceReturn.current = false;
+    if (practiceButton.current) practiceButton.current.focus();
+    else if (cur) itemRefs.current.get(cur.target.en)?.focus();
+  }, [practiceKey, cur]);
+  if (misses.length === 0) return null;
 
   return (
     <div className="wbz-recap">
       <p className="wbz-recap-title" id="wbz-recap-title">
         이번 판에서 놓친 단어 {misses.length}개
       </p>
+      {practicing && cur && question && practice ? (
+        <WordBlitzRechoice key={availableKey} miss={cur} question={question} capability={practice} formLabel={FORM_LABEL[cur.form]}
+          onClose={() => { practiceReturn.current = true; setPracticeKey(null); }}
+          onNext={misses.length > 1 ? () => { practiceReturn.current = true; setPracticeKey(null); setOpen(((open ?? 0) + 1) % misses.length); } : undefined} />
+      ) : <>
       <p className="wbz-mx-lead">단어를 고르면 그때의 질문과 내 선택을 정답과 나란히 볼 수 있어요.</p>
       <ul className="wbz-mx-list" aria-labelledby="wbz-recap-title">
         {misses.map((m, i) => (
@@ -131,6 +155,11 @@ export function MistakeCompare({ misses }: { misses: MissEntry[] }) {
                 <span>{cur.target.example}</span>
               </p>
             )}
+            {question && practice && <button ref={practiceButton} type="button" className="wbz-mx-btn"
+              data-testid="wbz-rechoice-open" onClick={() => {
+                const current = rechoiceFor(cur, practice);
+                if (current) setPracticeKey(rechoiceIdentity(cur, current));
+              }}>같은 질문 다시 고르기</button>}
             <div className="wbz-mx-nav">
               {misses.length > 1 && (
                 <button
@@ -155,6 +184,7 @@ export function MistakeCompare({ misses }: { misses: MissEntry[] }) {
           </section>
         )}
       </div>
+      </>}
     </div>
   );
 }
@@ -191,4 +221,13 @@ export const MISTAKE_STYLES = `
     background: var(--bg); color: var(--t1); font: inherit; font-size: 13.5px; font-weight: 700; cursor: pointer;
   }
   .wbz-mx-btn:hover { background: var(--bg2, var(--bg)); }
+  .wbz-rx-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .wbz-rx-option { width: 100%; padding: 10px 12px; text-align: left; overflow-wrap: anywhere; }
+  .wbz-rx-option > span { font-size: 12px; color: var(--t3); margin-right: 6px; }
+  .wbz-rx-results { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .wbz-rx-side { min-width: 0; }
+  .wbz-rx-side .wbz-mx-main, .wbz-rx-side .wbz-mx-sub { overflow-wrap: anywhere; word-break: normal; }
+  .wbz-rx-result-title { margin: 0 0 10px; font-size: 15px; color: var(--t1); word-break: keep-all; }
+  .wbz-rx-result-title:focus-visible { outline: 2px solid var(--p); outline-offset: 2px; }
+  .wbz-rx .wbz-mx-nav { flex-wrap: wrap; }
 `;

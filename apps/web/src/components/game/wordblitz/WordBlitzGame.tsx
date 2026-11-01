@@ -94,6 +94,7 @@ import {
   memo,
   useCallback,
   useEffect,
+  useLayoutEffect,
   useMemo,
   useRef,
   useState,
@@ -124,6 +125,7 @@ import {
 } from '@/components/game/_shared/gamekit';
 
 import { MISTAKE_STYLES, MistakeCompare, addMiss, type MissEntry } from './WordBlitzMistakes';
+import { advanceRechoiceMaterial, captureMissedQuestion, createRechoiceMaterial, isRechoiceMaterialCurrent, type RechoiceScope } from './WordBlitzRechoice';
 import { buildQuestionOptions, hasSafeReverseBoard, levenshtein } from './question-options';
 
 /**
@@ -154,6 +156,8 @@ interface WordBlitzGameProps {
   enableSpeech?: boolean;
   /** 끝화면의 「단어 목록」 — 호출부가 범위(set·text)로 정한다. 없으면 버튼 없음. */
   wordsLink?: { href: string; label: string };
+  /** 호출부가 확정한 자료. 새 안내 복습에만 쓰며 링크로 추정하지 않는다. */
+  practiceScope?: RechoiceScope;
 }
 
 // ─── 맛보기 뱅크 (wordPool 이 없을 때만) ─────────────────────────────────
@@ -372,6 +376,8 @@ interface Question {
   isLapse: boolean;
   stage: number;
   shot: number;
+  /** 이 질문을 만든 판의 자료 세대. 자료가 바뀐 옛 판에서는 안내 복습을 열지 않는다. */
+  practiceMaterialKey: string | null;
 }
 
 interface Mods {
@@ -838,6 +844,7 @@ export function WordBlitzGame({
   onRestart,
   enableSpeech = true,
   wordsLink,
+  practiceScope,
 }: WordBlitzGameProps) {
   const pool = useMemo(() => {
     const p = wordPool && wordPool.length > 0 ? wordPool : BANK;
@@ -849,6 +856,19 @@ export function WordBlitzGame({
       return true;
     });
   }, [wordPool]);
+
+  const sourceWords = wordPool && wordPool.length > 0 ? wordPool : BANK;
+  const practiceLive = useRef(createRechoiceMaterial(practiceScope, sourceWords));
+  advanceRechoiceMaterial(practiceLive.current, practiceScope, sourceWords);
+  const roundPracticeKey = useRef(practiceLive.current.token);
+  useLayoutEffect(() => {
+    const current = practiceLive.current;
+    current.active = true;
+    return () => { current.active = false; };
+  }, []);
+  const canPractice = useCallback((key: string) => {
+    return isRechoiceMaterialCurrent(practiceLive.current, key);
+  }, []);
 
   // ── 판의 형태는 전부 풀 크기의 함수다(v08.2) ──
   const stages = stagesFor(pool.length);
@@ -1126,6 +1146,7 @@ export function WordBlitzGame({
         isLapse,
         stage: stageIdx,
         shot: shotIdx,
+        practiceMaterialKey: roundPracticeKey.current && canPractice(roundPracticeKey.current) ? roundPracticeKey.current : null,
       };
       questionRef.current = q;
       answeredGuardRef.current = false;
@@ -1140,7 +1161,7 @@ export function WordBlitzGame({
       setGained(0);
       setPhase('playing');
     },
-    [buildOptions, drawTarget, maxTiles, totalShots],
+    [buildOptions, drawTarget, maxTiles, totalShots, canPractice],
   );
 
   const startShotRef = useRef(startShot);
@@ -1309,6 +1330,7 @@ export function WordBlitzGame({
             chosen: chosen && chosen.en !== q.target.en ? chosen : null,
             form: q.form,
             prompt: q.promptText,
+            question: q.practiceMaterialKey && canPractice(q.practiceMaterialKey) ? captureMissedQuestion(q, q.practiceMaterialKey) : undefined,
           }),
         );
         const tail = practice ? '연습 사격이라 목숨은 그대로예요.' : `남은 목숨 ${nextLives}.`;
@@ -1361,7 +1383,7 @@ export function WordBlitzGame({
         isCorrect ? REVEAL_OK_MS : REVEAL_MISS_MS,
       );
     },
-    [combo, endRun, maxLapseRepeats, onCorrect, onWrong, sfx, speak],
+    [combo, endRun, maxLapseRepeats, onCorrect, onWrong, sfx, speak, canPractice],
   );
 
   const answerRef = useRef(answer);
@@ -1492,6 +1514,7 @@ export function WordBlitzGame({
     setCorrectCount(0);
     setPerfectStages(0);
     setMissed([]);
+    roundPracticeKey.current = practiceLive.current.token;
     setCleared(false);
     setEndReason('lives');
     setFlash(null);
@@ -1612,7 +1635,7 @@ export function WordBlitzGame({
           restartLabel="한 판 더"
           restartHint={restartHint}
           reveal={
-            missed.length > 0 ? <MistakeCompare misses={missed} /> : undefined
+            missed.length > 0 ? <MistakeCompare misses={missed} practice={{ key: practiceLive.current.token, canPractice }} /> : undefined
           }
           footer={
             pickedCards.length > 0 ? (
