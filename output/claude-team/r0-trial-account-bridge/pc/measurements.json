@@ -1,0 +1,1227 @@
+{
+  "observed_at": "2026-11-01T11:43:19.661Z",
+  "head": "8d58aa4fa610bec1af19ff010b45741ae1ce9372",
+  "ui_sources_dirty": true,
+  "ui_sources_dirty_paths": [
+    "M apps/web/src/lib/textfit/__tests__/__snapshots__/profile.test.ts.snap"
+  ],
+  "scope": "isolated component harness; TrialLinkClient doubled; NOT real Auth/DB/route/usability",
+  "total": 146,
+  "failed": 0,
+  "results": [
+    {
+      "width": 1280,
+      "name": "마운트만으로 연산 호출 없음(prepare 자동 호출 없음)",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "width": 1280,
+      "name": "Tab → 「연결할 기록 확인하기」 초점 · 보이는 표시",
+      "pass": true,
+      "detail": {
+        "testid": "trial-link-prepare",
+        "focusVisible": true,
+        "visible": true,
+        "boxShadow": "none",
+        "outline": "solid 2px rgb(15, 37, 64)"
+      }
+    },
+    {
+      "width": 1280,
+      "name": "요약: 기록 1건 · 응답 2회 · guided · 만료 표기",
+      "pass": true,
+      "detail": "연결될 기록\n1건 (응답 2회, 최신 답만)\n기간\n2026. 11. 1. 오전 10:00 ~ 2026. 11. 1. 오전 10:03\n모듈\n/fit 고정 예시 읽기 체험 (fit-reading-trial)\n성격\n안내(guided) 연습 — 해설을 함께 본 기록이며 독립 평가가 아니에요\n대기 만료\n2026. 11. 1. 오전 10:18 — 지나면 연결하지 않고 끝나요\n위 기록 1건만 이 계정에 연결하는 데 동의해요\n동의하고 연결하기\n연결하지 않기"
+    },
+    {
+      "width": 1280,
+      "name": "동의 기본 NO · 연결 단추 잠김",
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "name": "Tab → 동의 체크박스 초점 · 보이는 표시",
+      "pass": true,
+      "detail": {
+        "testid": "trial-link-agree",
+        "focusVisible": true,
+        "visible": true,
+        "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 0px, rgb(15, 37, 64) 0px 0px 0px 2px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+        "outline": "solid 2px rgba(0, 0, 0, 0)"
+      }
+    },
+    {
+      "width": 1280,
+      "name": "Space 로 동의 → 연결 단추 열림",
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "name": "Tab → 「동의하고 연결하기」 초점 · 보이는 표시",
+      "pass": true,
+      "detail": {
+        "testid": "trial-link-accept",
+        "focusVisible": true,
+        "visible": true,
+        "boxShadow": "none",
+        "outline": "solid 2px rgb(15, 37, 64)"
+      }
+    },
+    {
+      "width": 1280,
+      "name": "요약 화면 조작 요소 모두 44px 이상",
+      "pass": true,
+      "detail": {
+        "small": [],
+        "all": [
+          {
+            "id": "LABEL:위 기록 1건만 이 계정에 연결하는 ",
+            "h": 44,
+            "w": 622
+          },
+          {
+            "id": "trial-link-accept",
+            "h": 44,
+            "w": 159.5
+          },
+          {
+            "id": "trial-link-decline",
+            "h": 44,
+            "w": 132.9
+          }
+        ]
+      }
+    },
+    {
+      "width": 1280,
+      "name": "수락: claim → result 순서로만 호출",
+      "pass": true,
+      "detail": [
+        "prepare",
+        "claim",
+        "result"
+      ]
+    },
+    {
+      "width": 1280,
+      "name": "연결됨 · 기록 1건 · guided 출처(독립 평가 아님) 표기",
+      "pass": true,
+      "detail": "이 계정에 연결했어요.\n\n고정 예시 문항 · 고른 답 1번 · 맞힘 · 응답 2회 · 2026. 11. 1. 오전 10:00 ~ 2026. 11. 1. 오전 10:03\n안내(guided) 연습 기록 — 독립 평가 · 진단 점수 · 숙달이 아니며 다른 학습 기록과 따로 보여요.\n연결 해제\n계속하기"
+    },
+    {
+      "width": 1280,
+      "name": "거절: claim · result 호출 없음 · 비연결 안내",
+      "pass": true,
+      "detail": [
+        "prepare",
+        "decline"
+      ]
+    },
+    {
+      "width": 1280,
+      "name": "prepare 저장소 실패 → alert · 저장/연결됨 문구 없음",
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "name": "Tab → 「다시 시도」 초점 · 보이는 표시",
+      "pass": true,
+      "detail": {
+        "testid": "trial-link-retry",
+        "focusVisible": true,
+        "visible": true,
+        "boxShadow": "none",
+        "outline": "solid 2px rgb(15, 37, 64)"
+      }
+    },
+    {
+      "width": 1280,
+      "name": "다시 시도 → 요약 복구",
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "name": "U03 claim 네트워크 throw → 「결과를 확인하지 못했어요」 · 연결됨/연결 안 됨 단정 없음 · 다시 시도 단추 없음",
+      "pass": true,
+      "detail": "결과를 확인하지 못했어요. 요청이 서버에서 처리됐을 수도, 아닐 수도 있어요. 다시 보내지 말고 지금 상태를 먼저 확인해요.\n\n내 연결 상태 확인하기\n연결 없이 계속하기"
+    },
+    {
+      "width": 1280,
+      "name": "U03 네트워크 throw: 자동 재전송 없음(claim 1회)",
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "name": "U03 네트워크 throw: 상태 확인은 result 만 · 「연결된 기록을 확인했어요」",
+      "pass": true,
+      "detail": [
+        "prepare",
+        "claim",
+        "result"
+      ]
+    },
+    {
+      "width": 1280,
+      "name": "U03 claim store_unavailable → 「결과를 확인하지 못했어요」 · 연결됨/연결 안 됨 단정 없음 · 다시 시도 단추 없음",
+      "pass": true,
+      "detail": "결과를 확인하지 못했어요. 요청이 서버에서 처리됐을 수도, 아닐 수도 있어요. 다시 보내지 말고 지금 상태를 먼저 확인해요.\n\n내 연결 상태 확인하기\n연결 없이 계속하기"
+    },
+    {
+      "width": 1280,
+      "name": "U03 store_unavailable: 자동 재전송 없음(claim 1회)",
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "name": "U03 store_unavailable: 상태 확인은 result 만 · 「연결된 기록을 확인했어요」",
+      "pass": true,
+      "detail": [
+        "prepare",
+        "claim",
+        "result"
+      ]
+    },
+    {
+      "width": 1280,
+      "name": "U03 상태 확인 결과 0건 → 「연결된 체험 기록이 없어요」 · claim 재전송 없음",
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "name": "F01 0건 → 중립 제목 「연결 상태를 확인했어요」 · 「연결된 체험 기록을 확인했어요」 없음",
+      "pass": true,
+      "detail": "이 계정의 체험 기록 연결 상태를 확인했어요.\n\n이 계정에 연결된 체험 기록이 없어요.\n\n연결할 기록 다시 확인하기\n계속하기"
+    },
+    {
+      "width": 1280,
+      "name": "F01 claim throw · result throw → trial-link-unknown 유지 · 연결 단정 문구 없음 · linked 0",
+      "pass": true,
+      "detail": "체험 기록을 내 계정에 연결할까요?\n\n연결은 선택이에요. 연결하지 않아도 가입 · 학습은 그대로 이어져요. 먼저 무엇이 연결되는지 정확히 확인해요.\n\n결과를 확인하지 못했어요. 요청이 서버에서 처리됐을 수도, 아닐 수도 있어요. 다시 보내지 말고 지금 상태를 먼저 확인해요.\n\n내 연결 상태 확인하기\n연결 없이 계속하기"
+    },
+    {
+      "width": 1280,
+      "name": "F01 claim throw · result throw → 다시 확인은 result 만 · claim 1회",
+      "pass": true,
+      "detail": [
+        "prepare",
+        "claim",
+        "result",
+        "result"
+      ]
+    },
+    {
+      "width": 1280,
+      "name": "F01 claim throw · result store_unavailable → trial-link-unknown 유지 · 연결 단정 문구 없음 · linked 0",
+      "pass": true,
+      "detail": "체험 기록을 내 계정에 연결할까요?\n\n연결은 선택이에요. 연결하지 않아도 가입 · 학습은 그대로 이어져요. 먼저 무엇이 연결되는지 정확히 확인해요.\n\n결과를 확인하지 못했어요. 요청이 서버에서 처리됐을 수도, 아닐 수도 있어요. 다시 보내지 말고 지금 상태를 먼저 확인해요.\n\n내 연결 상태 확인하기\n연결 없이 계속하기"
+    },
+    {
+      "width": 1280,
+      "name": "F01 claim throw · result store_unavailable → 다시 확인은 result 만 · claim 1회",
+      "pass": true,
+      "detail": [
+        "prepare",
+        "claim",
+        "result",
+        "result"
+      ]
+    },
+    {
+      "width": 1280,
+      "name": "F01 claim store_unavailable · result throw → trial-link-unknown 유지 · 연결 단정 문구 없음 · linked 0",
+      "pass": true,
+      "detail": "체험 기록을 내 계정에 연결할까요?\n\n연결은 선택이에요. 연결하지 않아도 가입 · 학습은 그대로 이어져요. 먼저 무엇이 연결되는지 정확히 확인해요.\n\n결과를 확인하지 못했어요. 요청이 서버에서 처리됐을 수도, 아닐 수도 있어요. 다시 보내지 말고 지금 상태를 먼저 확인해요.\n\n내 연결 상태 확인하기\n연결 없이 계속하기"
+    },
+    {
+      "width": 1280,
+      "name": "F01 claim store_unavailable · result throw → 다시 확인은 result 만 · claim 1회",
+      "pass": true,
+      "detail": [
+        "prepare",
+        "claim",
+        "result",
+        "result"
+      ]
+    },
+    {
+      "width": 1280,
+      "name": "F01 claim store_unavailable · result store_unavailable → trial-link-unknown 유지 · 연결 단정 문구 없음 · linked 0",
+      "pass": true,
+      "detail": "체험 기록을 내 계정에 연결할까요?\n\n연결은 선택이에요. 연결하지 않아도 가입 · 학습은 그대로 이어져요. 먼저 무엇이 연결되는지 정확히 확인해요.\n\n결과를 확인하지 못했어요. 요청이 서버에서 처리됐을 수도, 아닐 수도 있어요. 다시 보내지 말고 지금 상태를 먼저 확인해요.\n\n내 연결 상태 확인하기\n연결 없이 계속하기"
+    },
+    {
+      "width": 1280,
+      "name": "F01 claim store_unavailable · result store_unavailable → 다시 확인은 result 만 · claim 1회",
+      "pass": true,
+      "detail": [
+        "prepare",
+        "claim",
+        "result",
+        "result"
+      ]
+    },
+    {
+      "width": 1280,
+      "name": "진행 중: 연결 단추 사라짐(연타 불가) · status 안내",
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "name": "진행 중 연타에도 claim 1회",
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "name": "replayed → 「다시 옮기지 않았어요」",
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "name": "결과 읽기 실패: 연결됨 사실 유지 · 다시 불러오기 단추",
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "name": "다시 불러오기 → 기록 표시 · claim 재호출 없음",
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "name": "만료 → 다시 시도 없음 · 「연결 없이 계속하기」",
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "name": "비로그인 → 로그인 링크(next=/fit/link) · prefetch 꺼짐 · 다시 시도 없음",
+      "pass": true,
+      "detail": "/login?next=%2Ffit%2Flink"
+    },
+    {
+      "width": 1280,
+      "name": "다른 계정 대기 → 「이 연결 그만두기」 · 다시 시도 없음",
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "name": "그만두기 → abandon 호출 · 비연결 안내",
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "name": "already_linked_other → alert · 다시 시도 없음 · 연결 표기 없음",
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "name": "chain_frozen → alert · 다시 시도 없음 · 연결 표기 없음",
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "name": "duplicate_cookie → alert · 다시 시도 없음 · 연결 표기 없음",
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "name": "no_chain → alert · 다시 시도 없음 · 연결 표기 없음",
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "name": "가로 넘침 없음 · 제목 break-keep",
+      "pass": true,
+      "detail": {
+        "docOver": 0,
+        "h1Break": "keep-all"
+      }
+    },
+    {
+      "width": 1280,
+      "name": "기본 꺼짐: 연결 클라이언트 · fetch 호출 0",
+      "pass": true,
+      "detail": {
+        "calls": 0,
+        "fetches": 0
+      }
+    },
+    {
+      "width": 1280,
+      "name": "기본 꺼짐: 기록 · 연결 안내 없음",
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "name": "U03 켜짐 · 기록 불명 → 「결과를 확인하지 못했어요」 · 저장됨 표기 없음 · 자동 재전송 없음",
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "name": "켜짐 · 기록 실패(rate_limited) → 「기록하지 않았어요」 · 다시 기록하기",
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "name": "다시 기록 → 저장 안내 · 로그인/가입 링크 next=/fit/link",
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "name": "다시 기록은 학습자 클릭 1회만(자동 재전송 없음)",
+      "pass": true,
+      "detail": [
+        "record",
+        "record"
+      ]
+    },
+    {
+      "width": 1280,
+      "name": "해제: Tab → 「연결 해제」 초점 · 보이는 표시",
+      "pass": true,
+      "detail": {
+        "testid": "trial-link-withdraw",
+        "focusVisible": true,
+        "visible": true,
+        "boxShadow": "none",
+        "outline": "solid 2px rgb(15, 37, 64)"
+      }
+    },
+    {
+      "width": 1280,
+      "name": "해제 확인 단계: 범위 문구(1건 · 다른 기록 그대로 · 감사 기록 남음) · 아직 호출 0",
+      "pass": true,
+      "detail": "이 안내 연습 기록 1건만 이 계정과의 연결을 끊어요. 다른 학습 기록은 그대로예요. 연결 · 해제 이력은 비공개 감사 기록으로 남아요 — 모든 데이터를 지우는 것이 아니에요."
+    },
+    {
+      "width": 1280,
+      "name": "해제 확인 단추 44px 이상",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "width": 1280,
+      "name": "Tab → 「취소」 초점 · 보이는 표시",
+      "pass": true,
+      "detail": {
+        "testid": "trial-link-withdraw-cancel",
+        "focusVisible": true,
+        "visible": true,
+        "boxShadow": "none",
+        "outline": "solid 2px rgb(15, 37, 64)"
+      }
+    },
+    {
+      "width": 1280,
+      "name": "취소 → 확인 닫힘 · 연결 유지 · 호출 0",
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "name": "해제 성공 → 「해제했어요」 · withdraw 1회 · 그 기록 linkId",
+      "pass": true,
+      "detail": [
+        "l-1"
+      ]
+    },
+    {
+      "width": 1280,
+      "name": "해제 실패 → 「해제하지 않았어요」 · 해제됨 표기 없음 · 다시 시도 단추",
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "name": "다시 시도 → 확인 단계로(자동 재전송 없음)",
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "name": "다른 linkId 로 온 성공 → 해제됨으로 보이지 않음(결과 불명)",
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "name": "U03 해제 throw → 「결과를 확인하지 못했어요」 · 해제됨 표기 없음(아직 연결)",
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "name": "U03 해제 상태 확인 → 아직 연결 · withdraw 1회 · 확인은 result",
+      "pass": true,
+      "detail": [
+        "prepare",
+        "claim",
+        "result",
+        "withdraw",
+        "result"
+      ]
+    },
+    {
+      "width": 1280,
+      "name": "U03 해제 throw → 「결과를 확인하지 못했어요」 · 해제됨 표기 없음(해제됨)",
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "name": "U03 해제 상태 확인 → 해제됨 · withdraw 1회 · 확인은 result",
+      "pass": true,
+      "detail": [
+        "prepare",
+        "claim",
+        "result",
+        "withdraw",
+        "result"
+      ]
+    },
+    {
+      "width": 1280,
+      "name": "U02 늦은 A prepare → B 화면에 A 요약 없음 · 새 시작 상태",
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "name": "U02 늦은 A claim → B 화면에 A 성공 · A 기록 없음 · result 미호출",
+      "pass": true,
+      "detail": [
+        "prepare",
+        "claim"
+      ]
+    },
+    {
+      "width": 1280,
+      "name": "U02 로그아웃 → 비로그인 안내 · 연결 조작 없음",
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "name": "U02 사용자 확인 중 → 연결 조작 없음",
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "name": "U02 대기 중 언마운트 → 늦은 응답 뒤 result 미호출 · 추가 호출 없음",
+      "pass": true,
+      "detail": [
+        "prepare",
+        "claim"
+      ]
+    },
+    {
+      "width": 1280,
+      "name": "U02 다시 마운트 → 새 시작(이전 진행 상태 없음)",
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "name": "다른 계정 연결 → 거부 안내 · 다시 시도 없음",
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "name": "이미 해제(link_withdrawn) → 「이미 해제돼 있어요」",
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "name": "외부 요청 없음",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "width": 1280,
+      "name": "페이지 오류 없음",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "width": 1440,
+      "name": "마운트만으로 연산 호출 없음(prepare 자동 호출 없음)",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "width": 1440,
+      "name": "Tab → 「연결할 기록 확인하기」 초점 · 보이는 표시",
+      "pass": true,
+      "detail": {
+        "testid": "trial-link-prepare",
+        "focusVisible": true,
+        "visible": true,
+        "boxShadow": "none",
+        "outline": "solid 2px rgb(15, 37, 64)"
+      }
+    },
+    {
+      "width": 1440,
+      "name": "요약: 기록 1건 · 응답 2회 · guided · 만료 표기",
+      "pass": true,
+      "detail": "연결될 기록\n1건 (응답 2회, 최신 답만)\n기간\n2026. 11. 1. 오전 10:00 ~ 2026. 11. 1. 오전 10:03\n모듈\n/fit 고정 예시 읽기 체험 (fit-reading-trial)\n성격\n안내(guided) 연습 — 해설을 함께 본 기록이며 독립 평가가 아니에요\n대기 만료\n2026. 11. 1. 오전 10:18 — 지나면 연결하지 않고 끝나요\n위 기록 1건만 이 계정에 연결하는 데 동의해요\n동의하고 연결하기\n연결하지 않기"
+    },
+    {
+      "width": 1440,
+      "name": "동의 기본 NO · 연결 단추 잠김",
+      "pass": true
+    },
+    {
+      "width": 1440,
+      "name": "Tab → 동의 체크박스 초점 · 보이는 표시",
+      "pass": true,
+      "detail": {
+        "testid": "trial-link-agree",
+        "focusVisible": true,
+        "visible": true,
+        "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 0px, rgb(15, 37, 64) 0px 0px 0px 2px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+        "outline": "solid 2px rgba(0, 0, 0, 0)"
+      }
+    },
+    {
+      "width": 1440,
+      "name": "Space 로 동의 → 연결 단추 열림",
+      "pass": true
+    },
+    {
+      "width": 1440,
+      "name": "Tab → 「동의하고 연결하기」 초점 · 보이는 표시",
+      "pass": true,
+      "detail": {
+        "testid": "trial-link-accept",
+        "focusVisible": true,
+        "visible": true,
+        "boxShadow": "none",
+        "outline": "solid 2px rgb(15, 37, 64)"
+      }
+    },
+    {
+      "width": 1440,
+      "name": "요약 화면 조작 요소 모두 44px 이상",
+      "pass": true,
+      "detail": {
+        "small": [],
+        "all": [
+          {
+            "id": "LABEL:위 기록 1건만 이 계정에 연결하는 ",
+            "h": 44,
+            "w": 622
+          },
+          {
+            "id": "trial-link-accept",
+            "h": 44,
+            "w": 159.5
+          },
+          {
+            "id": "trial-link-decline",
+            "h": 44,
+            "w": 132.9
+          }
+        ]
+      }
+    },
+    {
+      "width": 1440,
+      "name": "수락: claim → result 순서로만 호출",
+      "pass": true,
+      "detail": [
+        "prepare",
+        "claim",
+        "result"
+      ]
+    },
+    {
+      "width": 1440,
+      "name": "연결됨 · 기록 1건 · guided 출처(독립 평가 아님) 표기",
+      "pass": true,
+      "detail": "이 계정에 연결했어요.\n\n고정 예시 문항 · 고른 답 1번 · 맞힘 · 응답 2회 · 2026. 11. 1. 오전 10:00 ~ 2026. 11. 1. 오전 10:03\n안내(guided) 연습 기록 — 독립 평가 · 진단 점수 · 숙달이 아니며 다른 학습 기록과 따로 보여요.\n연결 해제\n계속하기"
+    },
+    {
+      "width": 1440,
+      "name": "거절: claim · result 호출 없음 · 비연결 안내",
+      "pass": true,
+      "detail": [
+        "prepare",
+        "decline"
+      ]
+    },
+    {
+      "width": 1440,
+      "name": "prepare 저장소 실패 → alert · 저장/연결됨 문구 없음",
+      "pass": true
+    },
+    {
+      "width": 1440,
+      "name": "Tab → 「다시 시도」 초점 · 보이는 표시",
+      "pass": true,
+      "detail": {
+        "testid": "trial-link-retry",
+        "focusVisible": true,
+        "visible": true,
+        "boxShadow": "none",
+        "outline": "solid 2px rgb(15, 37, 64)"
+      }
+    },
+    {
+      "width": 1440,
+      "name": "다시 시도 → 요약 복구",
+      "pass": true
+    },
+    {
+      "width": 1440,
+      "name": "U03 claim 네트워크 throw → 「결과를 확인하지 못했어요」 · 연결됨/연결 안 됨 단정 없음 · 다시 시도 단추 없음",
+      "pass": true,
+      "detail": "결과를 확인하지 못했어요. 요청이 서버에서 처리됐을 수도, 아닐 수도 있어요. 다시 보내지 말고 지금 상태를 먼저 확인해요.\n\n내 연결 상태 확인하기\n연결 없이 계속하기"
+    },
+    {
+      "width": 1440,
+      "name": "U03 네트워크 throw: 자동 재전송 없음(claim 1회)",
+      "pass": true
+    },
+    {
+      "width": 1440,
+      "name": "U03 네트워크 throw: 상태 확인은 result 만 · 「연결된 기록을 확인했어요」",
+      "pass": true,
+      "detail": [
+        "prepare",
+        "claim",
+        "result"
+      ]
+    },
+    {
+      "width": 1440,
+      "name": "U03 claim store_unavailable → 「결과를 확인하지 못했어요」 · 연결됨/연결 안 됨 단정 없음 · 다시 시도 단추 없음",
+      "pass": true,
+      "detail": "결과를 확인하지 못했어요. 요청이 서버에서 처리됐을 수도, 아닐 수도 있어요. 다시 보내지 말고 지금 상태를 먼저 확인해요.\n\n내 연결 상태 확인하기\n연결 없이 계속하기"
+    },
+    {
+      "width": 1440,
+      "name": "U03 store_unavailable: 자동 재전송 없음(claim 1회)",
+      "pass": true
+    },
+    {
+      "width": 1440,
+      "name": "U03 store_unavailable: 상태 확인은 result 만 · 「연결된 기록을 확인했어요」",
+      "pass": true,
+      "detail": [
+        "prepare",
+        "claim",
+        "result"
+      ]
+    },
+    {
+      "width": 1440,
+      "name": "U03 상태 확인 결과 0건 → 「연결된 체험 기록이 없어요」 · claim 재전송 없음",
+      "pass": true
+    },
+    {
+      "width": 1440,
+      "name": "F01 0건 → 중립 제목 「연결 상태를 확인했어요」 · 「연결된 체험 기록을 확인했어요」 없음",
+      "pass": true,
+      "detail": "이 계정의 체험 기록 연결 상태를 확인했어요.\n\n이 계정에 연결된 체험 기록이 없어요.\n\n연결할 기록 다시 확인하기\n계속하기"
+    },
+    {
+      "width": 1440,
+      "name": "F01 claim throw · result throw → trial-link-unknown 유지 · 연결 단정 문구 없음 · linked 0",
+      "pass": true,
+      "detail": "체험 기록을 내 계정에 연결할까요?\n\n연결은 선택이에요. 연결하지 않아도 가입 · 학습은 그대로 이어져요. 먼저 무엇이 연결되는지 정확히 확인해요.\n\n결과를 확인하지 못했어요. 요청이 서버에서 처리됐을 수도, 아닐 수도 있어요. 다시 보내지 말고 지금 상태를 먼저 확인해요.\n\n내 연결 상태 확인하기\n연결 없이 계속하기"
+    },
+    {
+      "width": 1440,
+      "name": "F01 claim throw · result throw → 다시 확인은 result 만 · claim 1회",
+      "pass": true,
+      "detail": [
+        "prepare",
+        "claim",
+        "result",
+        "result"
+      ]
+    },
+    {
+      "width": 1440,
+      "name": "F01 claim throw · result store_unavailable → trial-link-unknown 유지 · 연결 단정 문구 없음 · linked 0",
+      "pass": true,
+      "detail": "체험 기록을 내 계정에 연결할까요?\n\n연결은 선택이에요. 연결하지 않아도 가입 · 학습은 그대로 이어져요. 먼저 무엇이 연결되는지 정확히 확인해요.\n\n결과를 확인하지 못했어요. 요청이 서버에서 처리됐을 수도, 아닐 수도 있어요. 다시 보내지 말고 지금 상태를 먼저 확인해요.\n\n내 연결 상태 확인하기\n연결 없이 계속하기"
+    },
+    {
+      "width": 1440,
+      "name": "F01 claim throw · result store_unavailable → 다시 확인은 result 만 · claim 1회",
+      "pass": true,
+      "detail": [
+        "prepare",
+        "claim",
+        "result",
+        "result"
+      ]
+    },
+    {
+      "width": 1440,
+      "name": "F01 claim store_unavailable · result throw → trial-link-unknown 유지 · 연결 단정 문구 없음 · linked 0",
+      "pass": true,
+      "detail": "체험 기록을 내 계정에 연결할까요?\n\n연결은 선택이에요. 연결하지 않아도 가입 · 학습은 그대로 이어져요. 먼저 무엇이 연결되는지 정확히 확인해요.\n\n결과를 확인하지 못했어요. 요청이 서버에서 처리됐을 수도, 아닐 수도 있어요. 다시 보내지 말고 지금 상태를 먼저 확인해요.\n\n내 연결 상태 확인하기\n연결 없이 계속하기"
+    },
+    {
+      "width": 1440,
+      "name": "F01 claim store_unavailable · result throw → 다시 확인은 result 만 · claim 1회",
+      "pass": true,
+      "detail": [
+        "prepare",
+        "claim",
+        "result",
+        "result"
+      ]
+    },
+    {
+      "width": 1440,
+      "name": "F01 claim store_unavailable · result store_unavailable → trial-link-unknown 유지 · 연결 단정 문구 없음 · linked 0",
+      "pass": true,
+      "detail": "체험 기록을 내 계정에 연결할까요?\n\n연결은 선택이에요. 연결하지 않아도 가입 · 학습은 그대로 이어져요. 먼저 무엇이 연결되는지 정확히 확인해요.\n\n결과를 확인하지 못했어요. 요청이 서버에서 처리됐을 수도, 아닐 수도 있어요. 다시 보내지 말고 지금 상태를 먼저 확인해요.\n\n내 연결 상태 확인하기\n연결 없이 계속하기"
+    },
+    {
+      "width": 1440,
+      "name": "F01 claim store_unavailable · result store_unavailable → 다시 확인은 result 만 · claim 1회",
+      "pass": true,
+      "detail": [
+        "prepare",
+        "claim",
+        "result",
+        "result"
+      ]
+    },
+    {
+      "width": 1440,
+      "name": "진행 중: 연결 단추 사라짐(연타 불가) · status 안내",
+      "pass": true
+    },
+    {
+      "width": 1440,
+      "name": "진행 중 연타에도 claim 1회",
+      "pass": true
+    },
+    {
+      "width": 1440,
+      "name": "replayed → 「다시 옮기지 않았어요」",
+      "pass": true
+    },
+    {
+      "width": 1440,
+      "name": "결과 읽기 실패: 연결됨 사실 유지 · 다시 불러오기 단추",
+      "pass": true
+    },
+    {
+      "width": 1440,
+      "name": "다시 불러오기 → 기록 표시 · claim 재호출 없음",
+      "pass": true
+    },
+    {
+      "width": 1440,
+      "name": "만료 → 다시 시도 없음 · 「연결 없이 계속하기」",
+      "pass": true
+    },
+    {
+      "width": 1440,
+      "name": "비로그인 → 로그인 링크(next=/fit/link) · prefetch 꺼짐 · 다시 시도 없음",
+      "pass": true,
+      "detail": "/login?next=%2Ffit%2Flink"
+    },
+    {
+      "width": 1440,
+      "name": "다른 계정 대기 → 「이 연결 그만두기」 · 다시 시도 없음",
+      "pass": true
+    },
+    {
+      "width": 1440,
+      "name": "그만두기 → abandon 호출 · 비연결 안내",
+      "pass": true
+    },
+    {
+      "width": 1440,
+      "name": "already_linked_other → alert · 다시 시도 없음 · 연결 표기 없음",
+      "pass": true
+    },
+    {
+      "width": 1440,
+      "name": "chain_frozen → alert · 다시 시도 없음 · 연결 표기 없음",
+      "pass": true
+    },
+    {
+      "width": 1440,
+      "name": "duplicate_cookie → alert · 다시 시도 없음 · 연결 표기 없음",
+      "pass": true
+    },
+    {
+      "width": 1440,
+      "name": "no_chain → alert · 다시 시도 없음 · 연결 표기 없음",
+      "pass": true
+    },
+    {
+      "width": 1440,
+      "name": "가로 넘침 없음 · 제목 break-keep",
+      "pass": true,
+      "detail": {
+        "docOver": 0,
+        "h1Break": "keep-all"
+      }
+    },
+    {
+      "width": 1440,
+      "name": "기본 꺼짐: 연결 클라이언트 · fetch 호출 0",
+      "pass": true,
+      "detail": {
+        "calls": 0,
+        "fetches": 0
+      }
+    },
+    {
+      "width": 1440,
+      "name": "기본 꺼짐: 기록 · 연결 안내 없음",
+      "pass": true
+    },
+    {
+      "width": 1440,
+      "name": "U03 켜짐 · 기록 불명 → 「결과를 확인하지 못했어요」 · 저장됨 표기 없음 · 자동 재전송 없음",
+      "pass": true
+    },
+    {
+      "width": 1440,
+      "name": "켜짐 · 기록 실패(rate_limited) → 「기록하지 않았어요」 · 다시 기록하기",
+      "pass": true
+    },
+    {
+      "width": 1440,
+      "name": "다시 기록 → 저장 안내 · 로그인/가입 링크 next=/fit/link",
+      "pass": true
+    },
+    {
+      "width": 1440,
+      "name": "다시 기록은 학습자 클릭 1회만(자동 재전송 없음)",
+      "pass": true,
+      "detail": [
+        "record",
+        "record"
+      ]
+    },
+    {
+      "width": 1440,
+      "name": "해제: Tab → 「연결 해제」 초점 · 보이는 표시",
+      "pass": true,
+      "detail": {
+        "testid": "trial-link-withdraw",
+        "focusVisible": true,
+        "visible": true,
+        "boxShadow": "none",
+        "outline": "solid 2px rgb(15, 37, 64)"
+      }
+    },
+    {
+      "width": 1440,
+      "name": "해제 확인 단계: 범위 문구(1건 · 다른 기록 그대로 · 감사 기록 남음) · 아직 호출 0",
+      "pass": true,
+      "detail": "이 안내 연습 기록 1건만 이 계정과의 연결을 끊어요. 다른 학습 기록은 그대로예요. 연결 · 해제 이력은 비공개 감사 기록으로 남아요 — 모든 데이터를 지우는 것이 아니에요."
+    },
+    {
+      "width": 1440,
+      "name": "해제 확인 단추 44px 이상",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "width": 1440,
+      "name": "Tab → 「취소」 초점 · 보이는 표시",
+      "pass": true,
+      "detail": {
+        "testid": "trial-link-withdraw-cancel",
+        "focusVisible": true,
+        "visible": true,
+        "boxShadow": "none",
+        "outline": "solid 2px rgb(15, 37, 64)"
+      }
+    },
+    {
+      "width": 1440,
+      "name": "취소 → 확인 닫힘 · 연결 유지 · 호출 0",
+      "pass": true
+    },
+    {
+      "width": 1440,
+      "name": "해제 성공 → 「해제했어요」 · withdraw 1회 · 그 기록 linkId",
+      "pass": true,
+      "detail": [
+        "l-1"
+      ]
+    },
+    {
+      "width": 1440,
+      "name": "해제 실패 → 「해제하지 않았어요」 · 해제됨 표기 없음 · 다시 시도 단추",
+      "pass": true
+    },
+    {
+      "width": 1440,
+      "name": "다시 시도 → 확인 단계로(자동 재전송 없음)",
+      "pass": true
+    },
+    {
+      "width": 1440,
+      "name": "다른 linkId 로 온 성공 → 해제됨으로 보이지 않음(결과 불명)",
+      "pass": true
+    },
+    {
+      "width": 1440,
+      "name": "U03 해제 throw → 「결과를 확인하지 못했어요」 · 해제됨 표기 없음(아직 연결)",
+      "pass": true
+    },
+    {
+      "width": 1440,
+      "name": "U03 해제 상태 확인 → 아직 연결 · withdraw 1회 · 확인은 result",
+      "pass": true,
+      "detail": [
+        "prepare",
+        "claim",
+        "result",
+        "withdraw",
+        "result"
+      ]
+    },
+    {
+      "width": 1440,
+      "name": "U03 해제 throw → 「결과를 확인하지 못했어요」 · 해제됨 표기 없음(해제됨)",
+      "pass": true
+    },
+    {
+      "width": 1440,
+      "name": "U03 해제 상태 확인 → 해제됨 · withdraw 1회 · 확인은 result",
+      "pass": true,
+      "detail": [
+        "prepare",
+        "claim",
+        "result",
+        "withdraw",
+        "result"
+      ]
+    },
+    {
+      "width": 1440,
+      "name": "U02 늦은 A prepare → B 화면에 A 요약 없음 · 새 시작 상태",
+      "pass": true
+    },
+    {
+      "width": 1440,
+      "name": "U02 늦은 A claim → B 화면에 A 성공 · A 기록 없음 · result 미호출",
+      "pass": true,
+      "detail": [
+        "prepare",
+        "claim"
+      ]
+    },
+    {
+      "width": 1440,
+      "name": "U02 로그아웃 → 비로그인 안내 · 연결 조작 없음",
+      "pass": true
+    },
+    {
+      "width": 1440,
+      "name": "U02 사용자 확인 중 → 연결 조작 없음",
+      "pass": true
+    },
+    {
+      "width": 1440,
+      "name": "U02 대기 중 언마운트 → 늦은 응답 뒤 result 미호출 · 추가 호출 없음",
+      "pass": true,
+      "detail": [
+        "prepare",
+        "claim"
+      ]
+    },
+    {
+      "width": 1440,
+      "name": "U02 다시 마운트 → 새 시작(이전 진행 상태 없음)",
+      "pass": true
+    },
+    {
+      "width": 1440,
+      "name": "다른 계정 연결 → 거부 안내 · 다시 시도 없음",
+      "pass": true
+    },
+    {
+      "width": 1440,
+      "name": "이미 해제(link_withdrawn) → 「이미 해제돼 있어요」",
+      "pass": true
+    },
+    {
+      "width": 1440,
+      "name": "외부 요청 없음",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "width": 1440,
+      "name": "페이지 오류 없음",
+      "pass": true,
+      "detail": []
+    }
+  ],
+  "screenshots": [
+    {
+      "file": "pc-1280-1-start.png",
+      "sha256": "2b89c93832cc3087d954c59aef8ed1a5b3ba8410baa5a52c0019d0f5e6f50526"
+    },
+    {
+      "file": "pc-1280-2-summary-agree-focus.png",
+      "sha256": "59bd5dd966e10509287d3a362c7d847ff6d6c1701671ec4dea2df695585943f1"
+    },
+    {
+      "file": "pc-1280-3-linked.png",
+      "sha256": "2ed4957f0450cb7f6b9df3576cb42ba23e29ce5872eebbddfcb57564213a1576"
+    },
+    {
+      "file": "pc-1280-4-declined.png",
+      "sha256": "e413d9db028e120fbf977b231da17d80a8f415c08cd8bce79e6e68ad4a9722b5"
+    },
+    {
+      "file": "pc-1280-5-prepare-failed-retry-focus.png",
+      "sha256": "b106c63eeb271b561df5e9b9bf49829b067fc49b0c1f2a681622247f9ba6fc70"
+    },
+    {
+      "file": "pc-1280-6-claim-unconfirmed.png",
+      "sha256": "ba0079f298a1867febc5d87dab4c2321398c065ae7940f350d9a1525c38f6874"
+    },
+    {
+      "file": "pc-1280-6c-claim-check-failed.png",
+      "sha256": "d699880736d38ffd34f1177f65120b489da20c565517b183392cb4b6a3bab90c"
+    },
+    {
+      "file": "pc-1280-6b-claim-checked-none.png",
+      "sha256": "d699880736d38ffd34f1177f65120b489da20c565517b183392cb4b6a3bab90c"
+    },
+    {
+      "file": "pc-1280-7-result-failed.png",
+      "sha256": "94fb3f37b1dd1297335334b4f5cb2ef099ddf8cebdaaedc2eefce46a9e885c2d"
+    },
+    {
+      "file": "pc-1280-8-unauthenticated.png",
+      "sha256": "3ecb8db17cdcc29cf9fcb7bfbd5fea66b4b1f89613bf915e7ba5f3396d9a00ce"
+    },
+    {
+      "file": "pc-1280-9-pending-other-account.png",
+      "sha256": "b1635aed105b86d432729d5d06cb86b6707cca8280c897bc58972b679f96002e"
+    },
+    {
+      "file": "pc-1280-10-default-off.png",
+      "sha256": "27042ce7dfaad83663ccd76c84dba44127bdc7b90fd6c019c9c23e577c544256"
+    },
+    {
+      "file": "pc-1280-11b-trial-on-record-unconfirmed.png",
+      "sha256": "df5b7102a0790cd07396a663051326602202243e87d94fc7fcdd7a8bdf7c90ba"
+    },
+    {
+      "file": "pc-1280-11-trial-on-record-failed.png",
+      "sha256": "a0e3a03fa63552e5d25835c08b8d7a22a8cf355ffd1cb8f74ace8c6f4435c918"
+    },
+    {
+      "file": "pc-1280-12-trial-on-saved.png",
+      "sha256": "b71bf06fdb76921f1f3ab0fc6268933157e2c5d4c55ef942fcdab97b6e9e2d43"
+    },
+    {
+      "file": "pc-1280-13-withdraw-confirm.png",
+      "sha256": "cd278076d64c826f1a0ce4b06c0363a6aa2ea10595b08625f1d2bfebf65459d1"
+    },
+    {
+      "file": "pc-1280-14-withdrawn.png",
+      "sha256": "4d44346d0479efe0748155cab69084c5d744b2f3e338708c588b09dd644d7036"
+    },
+    {
+      "file": "pc-1280-15-withdraw-failed.png",
+      "sha256": "fca0fd57a47d8eb5809fedae03afd06edcbdb89bfc3b5621e6138272c426390f"
+    },
+    {
+      "file": "pc-1280-15b-withdraw-unconfirmed.png",
+      "sha256": "f6196f0f2ac63dfb9545144c4007d4b1fd0360ee4a5b2a69aff60072ebea420b"
+    },
+    {
+      "file": "pc-1280-17-user-switch-b.png",
+      "sha256": "2b89c93832cc3087d954c59aef8ed1a5b3ba8410baa5a52c0019d0f5e6f50526"
+    },
+    {
+      "file": "pc-1280-16-withdraw-refused.png",
+      "sha256": "e0a4ee69349d14fde01f4749c3dc4d7a12b688265d17d46cb6908f5a7c0a4cfb"
+    },
+    {
+      "file": "pc-1440-1-start.png",
+      "sha256": "3a278984d9482ab59802ce3f56741169b9e76562c73a4f1cd4742b1b984fd5b4"
+    },
+    {
+      "file": "pc-1440-2-summary-agree-focus.png",
+      "sha256": "e93089f38d2aa6a2dad608d5a3b3041f9262ebeb01229aa0bdfe4931029b0c44"
+    },
+    {
+      "file": "pc-1440-3-linked.png",
+      "sha256": "9ae01f04c0a661d240ce0a9fa2a71c7ee32f5a262b414f6a9834596a9b882a0b"
+    },
+    {
+      "file": "pc-1440-4-declined.png",
+      "sha256": "c14c68f6ee46c1dac15e58ee76e78c2915571ec6df75a73b30aa82009f32504c"
+    },
+    {
+      "file": "pc-1440-5-prepare-failed-retry-focus.png",
+      "sha256": "ce1814b8208b9c52619b6c1ea5ff311bd8a88c3c140c9ce320e2cc40756309a3"
+    },
+    {
+      "file": "pc-1440-6-claim-unconfirmed.png",
+      "sha256": "b92294b938bf714bdbc6280239137275d8ff0d27b0fb37bed4fa428d573a4117"
+    },
+    {
+      "file": "pc-1440-6c-claim-check-failed.png",
+      "sha256": "f116cdc7ca14ba664dfda061c7ebb747d3c3d8ea4b6fa83c649e44060a5f27e1"
+    },
+    {
+      "file": "pc-1440-6b-claim-checked-none.png",
+      "sha256": "f116cdc7ca14ba664dfda061c7ebb747d3c3d8ea4b6fa83c649e44060a5f27e1"
+    },
+    {
+      "file": "pc-1440-7-result-failed.png",
+      "sha256": "d9c68247fbff2f1df9c93da4d764d27d971e640cacdeaa09d81dcf654bc97787"
+    },
+    {
+      "file": "pc-1440-8-unauthenticated.png",
+      "sha256": "be379defe7a98c66e1e898303eb9840a642f89a524b840936ef3a66ba00d4741"
+    },
+    {
+      "file": "pc-1440-9-pending-other-account.png",
+      "sha256": "0bae6148dd9ce01fd6813f1d153ede1eb954dffd53c1c0ab1255b6bbebbadf68"
+    },
+    {
+      "file": "pc-1440-10-default-off.png",
+      "sha256": "01bc15d1fdc4932510255b37c43bbd00fe6e2867f674558a6c161ee16f9fdc14"
+    },
+    {
+      "file": "pc-1440-11b-trial-on-record-unconfirmed.png",
+      "sha256": "5bb70a05aa38b5a13145d2ac4d2d71d16718684d6069d3af42a5d7e8044ed0f5"
+    },
+    {
+      "file": "pc-1440-11-trial-on-record-failed.png",
+      "sha256": "dbe1e0d56d7525ef5495abc1b53ac5f2024404133155a41c1c9888943d650519"
+    },
+    {
+      "file": "pc-1440-12-trial-on-saved.png",
+      "sha256": "d8d803279b4b88534d21ad93b6b348c517ad45eb25e57e1bab83a0ab691fe9f5"
+    },
+    {
+      "file": "pc-1440-13-withdraw-confirm.png",
+      "sha256": "db6c174269e0e035962db79769f3c7cd804b33f6563a61919b99acd5c00b1e7a"
+    },
+    {
+      "file": "pc-1440-14-withdrawn.png",
+      "sha256": "f26ce5a5f08024442e3bc0a5470dfceeb624f932897fdd091c0e0203f4ea520a"
+    },
+    {
+      "file": "pc-1440-15-withdraw-failed.png",
+      "sha256": "e999aad2f96a8af654c6623ab737eb033e570d4babe7f4ed08221a595fd4a9db"
+    },
+    {
+      "file": "pc-1440-15b-withdraw-unconfirmed.png",
+      "sha256": "d015e0264b7f55f5ba8d207383b604c6d6f8a8b503b2265d4d7c3719a5b4eee6"
+    },
+    {
+      "file": "pc-1440-17-user-switch-b.png",
+      "sha256": "3a278984d9482ab59802ce3f56741169b9e76562c73a4f1cd4742b1b984fd5b4"
+    },
+    {
+      "file": "pc-1440-16-withdraw-refused.png",
+      "sha256": "0389a746b7185d141e2440ae93ca3717f0226537349c28a37699a4187998d1c7"
+    }
+  ]
+}

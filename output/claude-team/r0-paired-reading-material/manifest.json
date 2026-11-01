@@ -1,0 +1,76 @@
+{
+  "artifact": "R0-PAIRED-READING-MATERIAL-PREP-20261101 v1",
+  "task_id": "T-0361",
+  "input": {
+    "path": "D:/workspace/Vocaflow-AI-Control/runtime/execution-coordinator/r0-grass-spread-qualification/current.public-inputs.readonly.json",
+    "sha256": "62bc810adf7298d9906333578ca3fd8c865915b0d3365ac02da3916e06869bb8",
+    "observed_at_utc": "2026-11-01 11:41:45 UTC"
+  },
+  "current_database_requeried": false,
+  "sql_executed": false,
+  "applied_to_db": false,
+  "published": false,
+  "excerpts": {
+    "grass": {
+      "draft_id": "r0pr-draft-grass-main-01",
+      "source_article_id": "9c168596-028f-4517-a2f1-e97c942590a9",
+      "source_title": "'Watching the Grass Grow' Is Not Fun",
+      "source_url": "https://learningenglish.voanews.com/a/watching-the-grass-grow-is-not-fun/8003108.html",
+      "source_body_sha256": "094e6793032672f3d8a4d9761841d8ff41303285a5eea0c4ef1ec67a9e0f4b3a",
+      "existing_published_item_id": "ee5a3e66-ee79-489f-b639-5a74c9b97a71",
+      "char_start": 59,
+      "char_end": 1004,
+      "excerpt_sha256_utf8": "b84f3dfeee11887f02f2de370032e8c8e318d00ea56826eefedd626ca95a639c",
+      "word_count": 167,
+      "starts_at_sentence": "Springtime is a time of renewal and growth.",
+      "ends_at_sentence": "It’s like watching grass grow."
+    },
+    "spread": {
+      "draft_id": "r0pr-draft-spread-main-01",
+      "source_article_id": "9eb7e569-b9de-40ab-b45d-5e4eb1a77626",
+      "source_title": "Sometimes We 'Spread Ourself Too Thin'",
+      "source_url": "https://learningenglish.voanews.com/a/sometimes-we-spread-ourself-too-thin-/7940837.html",
+      "source_body_sha256": "1bd1594063df20588d8ba9d2aecfb3187bed3659f5a3688ef5216f3481f54e13",
+      "existing_published_item_id": "f236272e-e139-4a08-af64-dad4e59b76f5",
+      "char_start": 61,
+      "char_end": 904,
+      "excerpt_sha256_utf8": "2d2d59696875952bfcb40747e3d0d312e239f01dcb44bd649c039168ee4aada6",
+      "word_count": 147,
+      "starts_at_sentence": "Today we talk about our busy lives.",
+      "ends_at_sentence": "And it is possible such multitasking could stress us out."
+    }
+  },
+  "word_count_note": "Measured whitespace tokens, descriptive only. Drafting band ~140-170 is structural, not a difficulty cutoff.",
+  "alignment": {
+    "operation": "Both: integrate the central idea (idiom meaning + its use/consequence) versus a true-but-secondary opening detail and distorted/contradicted details.",
+    "genre": "Both: VOA Learning English \"Words and Their Stories\" idiom explanation, same author (Anna Matteo).",
+    "idiom_dependence": "Both: one idiom carries the central idea; its meaning is stated explicitly in the excerpt.",
+    "option_form": "Both: five English declarative sentences; key position differs (2 vs 4) to avoid a shared position cue.",
+    "help_conditions": "Both: no glossary, audio or hints; the source glossary is not part of either excerpt."
+  },
+  "remaining_differences": {
+    "genre_structure": "Grass builds from a concrete scene to the idiom then usage examples; SpreadThin builds from a list of responsibilities to the idiom then consequences.",
+    "length": "Grass 167 vs SpreadThin 147 words (measured).",
+    "vocabulary": "Grass: renewal, buds, shoots, tedious, acceptance speech. SpreadThin: overwhelmed, overextended, overcommitted, simultaneously, multitasking. Different low-frequency loads; not quantified.",
+    "knowledge": "Grass draws on physical imagery of grass/spring; SpreadThin on everyday workload experience. Prior familiarity unknown.",
+    "inference": "Grass key restates an explicit definition; SpreadThin key requires joining the definition with a separate consequence sentence (slightly more integration).",
+    "option_cues": "Both keys are the longest option and quote the idiom wording (Grass explicitly in quotation marks); length/lexical-overlap cue present in both, not equalized.",
+    "second_idiom": "Each source later introduces a second expression (grass under feet / bite off more than you can chew) that is excluded from both excerpts."
+  },
+  "exposure": {
+    "status": "UNKNOWN",
+    "note": "No learner history queried. Prospective administration needs participant-specific prior read/help/answer checks; prior guided exposure to either article or its published items makes that task ineligible for that learner's unseen evaluation. Article UUIDs are not CSAT item refs and no CSAT exposure ledger is used."
+  },
+  "pair_verdict": "CANDIDATE_MATERIAL_ONLY",
+  "not_claimed": [
+    "difficulty_equivalence",
+    "unseen_status",
+    "study_consent",
+    "actual_administration",
+    "efficacy_pass",
+    "READY_ASSESSMENT",
+    "rights_clearance"
+  ],
+  "review_status": "AI_REVIEWED_PENDING_INDEPENDENT",
+  "producer": "claude (trees-mate)"
+}

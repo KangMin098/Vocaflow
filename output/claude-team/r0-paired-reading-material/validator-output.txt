@@ -1,0 +1,59 @@
+PASS input file sha256 pinned
+PASS manifest records input sha
+PASS draft ids unique
+PASS draft ids distinct from published item ids and source ids
+PASS grass source body sha
+PASS grass published item id recorded and distinct
+PASS grass prompt passage == exact contiguous source slice [59,1004)
+PASS grass excerpt utf8 sha
+PASS grass sentence-bounded unique excerpt
+PASS grass word count disclosed (167)
+PASS grass five nonempty distinct options
+PASS grass prompt choices == spec
+PASS grass key in 1..5
+PASS grass reason for every option
+PASS grass exactly one KEY role at key
+PASS grass every option has reason + quote
+PASS grass every quote occurs exactly once in excerpt
+PASS grass quotes unique across options
+PASS grass no option is a verbatim lift of the passage
+PASS spread source body sha
+PASS spread published item id recorded and distinct
+PASS spread prompt passage == exact contiguous source slice [61,904)
+PASS spread excerpt utf8 sha
+PASS spread sentence-bounded unique excerpt
+PASS spread word count disclosed (147)
+PASS spread five nonempty distinct options
+PASS spread prompt choices == spec
+PASS spread key in 1..5
+PASS spread reason for every option
+PASS spread exactly one KEY role at key
+PASS spread every option has reason + quote
+PASS spread every quote occurs exactly once in excerpt
+PASS spread quotes unique across options
+PASS spread no option is a verbatim lift of the passage
+PASS learner prompts have no answer/rationale fields
+PASS learner prompts contain no rationale text
+PASS learner prompt schema exact
+PASS keys marked review_only
+PASS key positions differ across pair
+PASS no DB / SQL / publication
+PASS exposure UNKNOWN
+PASS pair verdict honest
+PASS not_claimed difficulty_equivalence
+PASS not_claimed unseen_status
+PASS not_claimed efficacy_pass
+PASS not_claimed READY_ASSESSMENT
+PASS no difficulty scores / thresholds / pass rates
+PASS alignment.operation
+PASS alignment.genre
+PASS alignment.idiom_dependence
+PASS alignment.option_form
+PASS alignment.help_conditions
+PASS differences.genre_structure
+PASS differences.length
+PASS differences.vocabulary
+PASS differences.knowledge
+PASS differences.inference
+PASS differences.option_cues
+RESULT PASS
