@@ -1,14 +1,12 @@
 {
-  "observed_at": "2026-11-01T11:23:48.971Z",
-  "head": "a407dfb7cb26b56f0ee88b7c1394f54e2ed95a22",
+  "observed_at": "2026-11-01T11:26:32.442Z",
+  "head": "17fa7b188a27cd780a4a15d0ce982687dc36bd81",
   "ui_sources_dirty": [
-    "M apps/web/src/lib/textfit/__tests__/trial-link-server.test.ts",
-    " M apps/web/src/lib/textfit/__tests__/trial-link.pglite.test.ts",
-    " M apps/web/src/lib/textfit/trial-link-server.ts",
-    " M apps/web/src/lib/textfit/trial-link-store.ts"
+    "M apps/web/src/components/textfit/TrialLinkConsent.tsx",
+    " M apps/web/src/lib/textfit/__tests__/trial-link.pglite.test.ts"
   ],
   "scope": "isolated component harness; TrialLinkClient doubled; NOT real Auth/DB/route/usability",
-  "total": 74,
+  "total": 96,
   "failed": 0,
   "results": [
     {
@@ -108,7 +106,7 @@
       "width": 1280,
       "name": "연결됨 · 기록 1건 · guided 출처(독립 평가 아님) 표기",
       "pass": true,
-      "detail": "이 계정에 연결했어요.\n\n고정 예시 문항 · 고른 답 1번 · 맞힘 · 응답 2회 · 2026. 11. 1. 오전 10:00 ~ 2026. 11. 1. 오전 10:03\n안내(guided) 연습 기록 — 독립 평가 · 진단 점수 · 숙달이 아니며 다른 학습 기록과 따로 보여요.\n계속하기"
+      "detail": "이 계정에 연결했어요.\n\n고정 예시 문항 · 고른 답 1번 · 맞힘 · 응답 2회 · 2026. 11. 1. 오전 10:00 ~ 2026. 11. 1. 오전 10:03\n안내(guided) 연습 기록 — 독립 평가 · 진단 점수 · 숙달이 아니며 다른 학습 기록과 따로 보여요.\n연결 해제\n계속하기"
     },
     {
       "width": 1280,
@@ -265,6 +263,80 @@
         "record",
         "record"
       ]
+    },
+    {
+      "width": 1280,
+      "name": "해제: Tab → 「연결 해제」 초점 · 보이는 표시",
+      "pass": true,
+      "detail": {
+        "testid": "trial-link-withdraw",
+        "focusVisible": true,
+        "visible": true,
+        "boxShadow": "none",
+        "outline": "solid 2px rgb(15, 37, 64)"
+      }
+    },
+    {
+      "width": 1280,
+      "name": "해제 확인 단계: 범위 문구(1건 · 다른 기록 그대로 · 감사 기록 남음) · 아직 호출 0",
+      "pass": true,
+      "detail": "이 안내 연습 기록 1건만 이 계정과의 연결을 끊어요. 다른 학습 기록은 그대로예요. 연결 · 해제 이력은 비공개 감사 기록으로 남아요 — 모든 데이터를 지우는 것이 아니에요."
+    },
+    {
+      "width": 1280,
+      "name": "해제 확인 단추 44px 이상",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "width": 1280,
+      "name": "Tab → 「취소」 초점 · 보이는 표시",
+      "pass": true,
+      "detail": {
+        "testid": "trial-link-withdraw-cancel",
+        "focusVisible": true,
+        "visible": true,
+        "boxShadow": "none",
+        "outline": "solid 2px rgb(15, 37, 64)"
+      }
+    },
+    {
+      "width": 1280,
+      "name": "취소 → 확인 닫힘 · 연결 유지 · 호출 0",
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "name": "해제 성공 → 「해제했어요」 · withdraw 1회 · 그 기록 linkId",
+      "pass": true,
+      "detail": [
+        "l-1"
+      ]
+    },
+    {
+      "width": 1280,
+      "name": "해제 실패 → 「해제하지 않았어요」 · 해제됨 표기 없음 · 다시 시도 단추",
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "name": "다시 시도 → 확인 단계로(자동 재전송 없음)",
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "name": "다른 linkId 로 온 성공 → 해제됨으로 보이지 않음",
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "name": "다른 계정 연결 → 거부 안내 · 다시 시도 없음",
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "name": "이미 해제(link_withdrawn) → 「이미 해제돼 있어요」",
+      "pass": true
     },
     {
       "width": 1280,
@@ -375,7 +447,7 @@
       "width": 1440,
       "name": "연결됨 · 기록 1건 · guided 출처(독립 평가 아님) 표기",
       "pass": true,
-      "detail": "이 계정에 연결했어요.\n\n고정 예시 문항 · 고른 답 1번 · 맞힘 · 응답 2회 · 2026. 11. 1. 오전 10:00 ~ 2026. 11. 1. 오전 10:03\n안내(guided) 연습 기록 — 독립 평가 · 진단 점수 · 숙달이 아니며 다른 학습 기록과 따로 보여요.\n계속하기"
+      "detail": "이 계정에 연결했어요.\n\n고정 예시 문항 · 고른 답 1번 · 맞힘 · 응답 2회 · 2026. 11. 1. 오전 10:00 ~ 2026. 11. 1. 오전 10:03\n안내(guided) 연습 기록 — 독립 평가 · 진단 점수 · 숙달이 아니며 다른 학습 기록과 따로 보여요.\n연결 해제\n계속하기"
     },
     {
       "width": 1440,
@@ -535,6 +607,80 @@
     },
     {
       "width": 1440,
+      "name": "해제: Tab → 「연결 해제」 초점 · 보이는 표시",
+      "pass": true,
+      "detail": {
+        "testid": "trial-link-withdraw",
+        "focusVisible": true,
+        "visible": true,
+        "boxShadow": "none",
+        "outline": "solid 2px rgb(15, 37, 64)"
+      }
+    },
+    {
+      "width": 1440,
+      "name": "해제 확인 단계: 범위 문구(1건 · 다른 기록 그대로 · 감사 기록 남음) · 아직 호출 0",
+      "pass": true,
+      "detail": "이 안내 연습 기록 1건만 이 계정과의 연결을 끊어요. 다른 학습 기록은 그대로예요. 연결 · 해제 이력은 비공개 감사 기록으로 남아요 — 모든 데이터를 지우는 것이 아니에요."
+    },
+    {
+      "width": 1440,
+      "name": "해제 확인 단추 44px 이상",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "width": 1440,
+      "name": "Tab → 「취소」 초점 · 보이는 표시",
+      "pass": true,
+      "detail": {
+        "testid": "trial-link-withdraw-cancel",
+        "focusVisible": true,
+        "visible": true,
+        "boxShadow": "none",
+        "outline": "solid 2px rgb(15, 37, 64)"
+      }
+    },
+    {
+      "width": 1440,
+      "name": "취소 → 확인 닫힘 · 연결 유지 · 호출 0",
+      "pass": true
+    },
+    {
+      "width": 1440,
+      "name": "해제 성공 → 「해제했어요」 · withdraw 1회 · 그 기록 linkId",
+      "pass": true,
+      "detail": [
+        "l-1"
+      ]
+    },
+    {
+      "width": 1440,
+      "name": "해제 실패 → 「해제하지 않았어요」 · 해제됨 표기 없음 · 다시 시도 단추",
+      "pass": true
+    },
+    {
+      "width": 1440,
+      "name": "다시 시도 → 확인 단계로(자동 재전송 없음)",
+      "pass": true
+    },
+    {
+      "width": 1440,
+      "name": "다른 linkId 로 온 성공 → 해제됨으로 보이지 않음",
+      "pass": true
+    },
+    {
+      "width": 1440,
+      "name": "다른 계정 연결 → 거부 안내 · 다시 시도 없음",
+      "pass": true
+    },
+    {
+      "width": 1440,
+      "name": "이미 해제(link_withdrawn) → 「이미 해제돼 있어요」",
+      "pass": true
+    },
+    {
+      "width": 1440,
       "name": "외부 요청 없음",
       "pass": true,
       "detail": []
@@ -557,7 +703,7 @@
     },
     {
       "file": "pc-1280-3-linked.png",
-      "sha256": "86fde3c01bbedef0edd22f34a59fc6a3996663d67ebb6371b03892ebb371edc1"
+      "sha256": "2ed4957f0450cb7f6b9df3576cb42ba23e29ce5872eebbddfcb57564213a1576"
     },
     {
       "file": "pc-1280-4-declined.png",
@@ -589,11 +735,27 @@
     },
     {
       "file": "pc-1280-11-trial-on-record-failed.png",
-      "sha256": "9967195c1e4c8f301c94478c11a669218bb5fa56f7bec017c28bc8c763083c23"
+      "sha256": "a65a413d3a5c58ce4d0dd35dbee47a641b992ed7b2097fd41771d1aad8f4db77"
     },
     {
       "file": "pc-1280-12-trial-on-saved.png",
-      "sha256": "f0248443e63523353451fd161e9ddc59b6fe7ee574634a06b87843858b2dac54"
+      "sha256": "0efe45b4c038dd33fb6342fa8b280dd0d0ff6b79e9c7c3ae8f2fbd3c739b48f2"
+    },
+    {
+      "file": "pc-1280-13-withdraw-confirm.png",
+      "sha256": "cd278076d64c826f1a0ce4b06c0363a6aa2ea10595b08625f1d2bfebf65459d1"
+    },
+    {
+      "file": "pc-1280-14-withdrawn.png",
+      "sha256": "4d44346d0479efe0748155cab69084c5d744b2f3e338708c588b09dd644d7036"
+    },
+    {
+      "file": "pc-1280-15-withdraw-failed.png",
+      "sha256": "31c8cc0a7072e679ec6bedcb4485dca5480f593dc1f622a07e931b89ae9dd5bb"
+    },
+    {
+      "file": "pc-1280-16-withdraw-refused.png",
+      "sha256": "e0a4ee69349d14fde01f4749c3dc4d7a12b688265d17d46cb6908f5a7c0a4cfb"
     },
     {
       "file": "pc-1440-1-start.png",
@@ -605,7 +767,7 @@
     },
     {
       "file": "pc-1440-3-linked.png",
-      "sha256": "0c612b947ce0549d8c613c9a589897171a48e9f8efb14dca1fd4fedb6b24bf9b"
+      "sha256": "9ae01f04c0a661d240ce0a9fa2a71c7ee32f5a262b414f6a9834596a9b882a0b"
     },
     {
       "file": "pc-1440-4-declined.png",
@@ -641,7 +803,23 @@
     },
     {
       "file": "pc-1440-12-trial-on-saved.png",
-      "sha256": "584f4e542a887c0e65aec529ba2b41b3b7291909c5d76f2ef7284be1ed1b3a61"
+      "sha256": "03e07c119e157074e0e025e8b4ba4a7e6e4f70df6e13be84ede54d04ca591cbe"
+    },
+    {
+      "file": "pc-1440-13-withdraw-confirm.png",
+      "sha256": "db6c174269e0e035962db79769f3c7cd804b33f6563a61919b99acd5c00b1e7a"
+    },
+    {
+      "file": "pc-1440-14-withdrawn.png",
+      "sha256": "f26ce5a5f08024442e3bc0a5470dfceeb624f932897fdd091c0e0203f4ea520a"
+    },
+    {
+      "file": "pc-1440-15-withdraw-failed.png",
+      "sha256": "418f74f7a56808abf3937722bb678cafe1475c6ea695f34fb40a867a0138074e"
+    },
+    {
+      "file": "pc-1440-16-withdraw-refused.png",
+      "sha256": "0389a746b7185d141e2440ae93ca3717f0226537349c28a37699a4187998d1c7"
     }
   ]
 }

@@ -46,6 +46,7 @@ const DEFAULTS: Record<Op, unknown> = {
   claim: { ok: true, status: 'linked', linkId: 'l-1', linkedAt: '2026-11-01T01:04:00.000Z', recordId: 'r-1', replayed: false },
   decline: { ok: true, status: 'declined' },
   abandon: { ok: true, status: 'abandoned' },
+  withdraw: { ok: true, status: 'withdrawn', linkId: 'l-1', withdrawnAt: '2026-11-01T01:10:00.000Z', replayed: false },
   result: {
     ok: true,
     records: [{ recordId: 'r-1', linkId: 'l-1', itemId: 'fit-trial-1', choice: 1, correct: true, responseCount: 2, firstAt: summary.firstAt, lastAt: summary.lastAt, linkedAt: '2026-11-01T01:04:00.000Z', assistance: 'guided', consentVersion: summary.consentVersion }],
@@ -69,6 +70,10 @@ const client: TrialLinkClient = {
   decline: op('decline'),
   abandon: op('abandon'),
   result: op('result'),
+  withdraw: (async (linkId: string) => {
+    ;(window as unknown as { __WITHDRAW_ARGS__: string[] }).__WITHDRAW_ARGS__ = [...((window as unknown as { __WITHDRAW_ARGS__?: string[] }).__WITHDRAW_ARGS__ ?? []), linkId]
+    return op('withdraw')()
+  }) as TrialLinkClient['withdraw'],
 }
 
 const view = new URLSearchParams(location.search).get('view') ?? 'consent'
