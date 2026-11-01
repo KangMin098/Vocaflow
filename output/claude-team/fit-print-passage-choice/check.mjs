@@ -166,6 +166,37 @@ for (const vw of [1280, 1440]) {
     await page.getByRole('button', { name: '예시 지문' }).click()
     await page.waitForTimeout(100)
     check(`back to sample: no resurrection @${vw}`, !(await box(page).isChecked()) && (await box(page).isEnabled()) && !(await sheetText(page)).includes(SAMPLE_HEAD), null)
+
+    // ── 5b) Root 경계(R2): 입력 분석 보류 중 → 이미 확정된 예시 선택 → 체크 상자가 열리고 해제 상태.
+    await box(page).check()
+    await page.evaluate(() => {
+      window.__hold = true
+      window.__ignoreAbort = true
+    })
+    await page.getByRole('button', { name: '지문 바꾸기' }).click().catch(() => {})
+    await page.locator('#fit-input').fill(TEXT_B)
+    await page.waitForTimeout(900)
+    const pendCopy = await page.locator('section[aria-label="수업에 쓰기"] p').last().textContent()
+    check(`pending copy is not-ready (not "no source") @${vw}`, /확정되면 고를 수 있어요/.test(pendCopy) && !/원문이 없는/.test(pendCopy) && !(await box(page).isEnabled()), pendCopy)
+    await page.getByRole('button', { name: '예시 지문' }).click()
+    await page.waitForTimeout(150)
+    check(`pending -> sample: checkbox available + unchecked @${vw}`, (await box(page).isEnabled()) && !(await box(page).isChecked()) && !(await sheetText(page)).includes(SAMPLE_HEAD), null)
+    await box(page).check()
+    // 늦은 옛 응답(취소됐지만 도착) — 결과·선택을 덮지 못한다.
+    await page.evaluate(() => {
+      window.__hold = false
+      for (const r of window.__release.splice(0)) r()
+    })
+    await page.waitForTimeout(400)
+    const late = { checked: await box(page).isChecked(), enabled: await box(page).isEnabled(), t: norm(await sheetText(page)) }
+    check(`late old response cannot override sample choice @${vw}`, late.checked && late.enabled && late.t.includes(norm(SAMPLE)) && !late.t.includes('Photosynthesis'), { ...late, t: late.t.slice(0, 40) })
+    await box(page).uncheck()
+    await page.getByRole('button', { name: '지문 바꾸기' }).click().catch(() => {})
+    await page.locator('#fit-input').fill(TEXT_B)
+    await page.getByRole('button', { name: '예시 지문' }).click()
+    await page.waitForTimeout(150)
+    check(`sample choice not resurrected after A->B->A @${vw}`, !(await box(page).isChecked()), null)
+    await page.evaluate(() => (window.__ignoreAbort = false))
     const fetches = await page.evaluate(() => window.__fetches)
     check(`no new network paths (only /api/fit + analytics) @${vw}`, fetches.every((u) => /\/api\/fit$|\/api\/analytics\/event$/.test(u)), fetches)
     await page.close()

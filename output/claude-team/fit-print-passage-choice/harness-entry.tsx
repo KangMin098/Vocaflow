@@ -61,7 +61,8 @@ window.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
   if (url.endsWith('/api/fit')) {
     const body = JSON.parse(String(init?.body)) as { counts: Record<string, number>; totalTokens: number }
     if (w.__hold) await new Promise<void>((r) => w.__release.push(r))
-    if (init?.signal?.aborted) throw new DOMException('aborted', 'AbortError')
+    // __ignoreAbort: 취소된 요청에도 늦은 응답이 도착하는 경우를 흉내 낸다(클라이언트의 alive 가드를 본다).
+    if (init?.signal?.aborted && !(window as unknown as { __ignoreAbort?: boolean }).__ignoreAbort) throw new DOMException('aborted', 'AbortError')
     return new Response(JSON.stringify(analyse(body.counts, body.totalTokens)), { status: 200 })
   }
   if (url.includes('/api/analytics/')) return new Response('{}', { status: 200 })

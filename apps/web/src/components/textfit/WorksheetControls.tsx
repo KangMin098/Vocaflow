@@ -28,6 +28,8 @@ export interface PassagePrintChoice {
   available: boolean
   checked: boolean
   onChange: (on: boolean) => void
+  /** 고를 수 없는 이유 — 원문이 없는 결과인가, 아직 지금 원문의 결과가 확정되지 않았나(분석 중·오류). */
+  unavailable?: 'no-source' | 'not-ready'
 }
 
 export function WorksheetControls({
@@ -110,7 +112,11 @@ export function WorksheetControls({
         {withPassage ? (
           <b>위 판면(지문)이 첫 장으로 인쇄돼요.</b>
         ) : passage && !passage.available ? (
-          <b>원문이 없는 결과라 지문은 인쇄되지 않아요.</b>
+          <b>
+            {passage.unavailable === 'no-source'
+              ? '원문이 없는 결과라 지문은 인쇄되지 않아요.'
+              : '지금 지문의 결과가 확정되면 고를 수 있어요 — 지금은 지문이 인쇄되지 않아요.'}
+          </b>
         ) : (
           <b>지문은 인쇄되지 않아요.</b>
         )}{' '}

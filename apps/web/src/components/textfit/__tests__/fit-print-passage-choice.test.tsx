@@ -33,7 +33,7 @@ describe('canPrintPassage', () => {
   })
 })
 
-const controls = (passage?: { available: boolean; checked: boolean }) =>
+const controls = (passage?: { available: boolean; checked: boolean; unavailable?: 'no-source' | 'not-ready' }) =>
   renderToStaticMarkup(
     <WorksheetControls
       mode="both"
@@ -60,11 +60,17 @@ describe('WorksheetControls 지문 선택', () => {
     expect(html).not.toContain('지문은 인쇄되지 않아요.')
   })
   it('원문 없는 결과: 체크 상자는 꺼져 있고 고른 값이 남아 있어도 체크되지 않는다', () => {
-    const html = controls({ available: false, checked: true })
+    const html = controls({ available: false, checked: true, unavailable: 'no-source' })
     expect(html).toMatch(/<input type="checkbox"[^>]*disabled=""/)
     expect(html).not.toMatch(/<input type="checkbox"[^>]*checked=""/)
     expect(html).toContain('원문이 없는 결과라 지문은 인쇄되지 않아요.')
     expect(html).not.toContain('지문 1장')
+  })
+  it('분석 중·오류(원문은 있으나 결과 미확정): 「원문이 없다」 고 말하지 않는다', () => {
+    const html = controls({ available: false, checked: false, unavailable: 'not-ready' })
+    expect(html).toMatch(/<input type="checkbox"[^>]*disabled=""/)
+    expect(html).toContain('결과가 확정되면 고를 수 있어요')
+    expect(html).not.toContain('원문이 없는 결과')
   })
   it('선택을 넘기지 않는 호출자는 예전처럼 체크 상자 없이 「지문은 인쇄되지 않아요」', () => {
     const html = controls()

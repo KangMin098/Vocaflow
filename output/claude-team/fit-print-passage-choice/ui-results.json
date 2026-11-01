@@ -1,6 +1,6 @@
 {
- "total": 50,
- "passed": 50,
+ "total": 58,
+ "passed": 58,
  "failed": 0,
  "results": [
   {
@@ -149,6 +149,30 @@
    "detail": null
   },
   {
+   "name": "pending copy is not-ready (not \"no source\") @1280",
+   "ok": true,
+   "detail": "목록 1장 + 빈칸 1장 — 지금 지문의 결과가 확정되면 고를 수 있어요 — 지금은 지문이 인쇄되지 않아요. 붙여넣은 글은 저장하지 않습니다."
+  },
+  {
+   "name": "pending -> sample: checkbox available + unchecked @1280",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "late old response cannot override sample choice @1280",
+   "ok": true,
+   "detail": {
+    "checked": true,
+    "enabled": true,
+    "t": "Scientistshavelongassumedthatmemorydecay"
+   }
+  },
+  {
+   "name": "sample choice not resurrected after A->B->A @1280",
+   "ok": true,
+   "detail": null
+  },
+  {
    "name": "no new network paths (only /api/fit + analytics) @1280",
    "ok": true,
    "detail": [
@@ -158,7 +182,8 @@
     "/api/fit",
     "/api/analytics/event",
     "/api/fit",
-    "/api/analytics/event"
+    "/api/analytics/event",
+    "/api/fit"
    ]
   },
   {
@@ -312,6 +337,30 @@
    "detail": null
   },
   {
+   "name": "pending copy is not-ready (not \"no source\") @1440",
+   "ok": true,
+   "detail": "목록 1장 + 빈칸 1장 — 지금 지문의 결과가 확정되면 고를 수 있어요 — 지금은 지문이 인쇄되지 않아요. 붙여넣은 글은 저장하지 않습니다."
+  },
+  {
+   "name": "pending -> sample: checkbox available + unchecked @1440",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "late old response cannot override sample choice @1440",
+   "ok": true,
+   "detail": {
+    "checked": true,
+    "enabled": true,
+    "t": "Scientistshavelongassumedthatmemorydecay"
+   }
+  },
+  {
+   "name": "sample choice not resurrected after A->B->A @1440",
+   "ok": true,
+   "detail": null
+  },
+  {
    "name": "no new network paths (only /api/fit + analytics) @1440",
    "ok": true,
    "detail": [
@@ -321,7 +370,8 @@
     "/api/fit",
     "/api/analytics/event",
     "/api/fit",
-    "/api/analytics/event"
+    "/api/analytics/event",
+    "/api/fit"
    ]
   },
   {

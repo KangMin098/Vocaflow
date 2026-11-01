@@ -282,6 +282,9 @@ export function PublicFitClient({
       setViewingSample(true)
       setViewingShared(false)
       setError(null)
+      // 분석 중에 예시로 돌아오면 그 요청은 정리(abort)되며 `finally` 가 로딩을 끄지 않는다 —
+      // 예시 결과는 이미 확정된 것이므로 여기서 끈다(안 끄면 지문 선택이 영영 막힌다).
+      setLoading(false)
       setEditing(false)
       return
     }
@@ -547,7 +550,12 @@ export function PublicFitClient({
                 mode={worksheetMode}
                 onModeChange={setWorksheetMode}
                 wordCount={profile.hardestWords.length}
-                passage={{ available: passageAvailable, checked: includePassage, onChange: choosePassage }}
+                passage={{
+                  available: passageAvailable,
+                  checked: includePassage,
+                  onChange: choosePassage,
+                  unavailable: profileSource === null || viewingShared ? 'no-source' : 'not-ready',
+                }}
               />
             </div>
           )}
