@@ -6,6 +6,7 @@ import { Clock, RefreshCw } from 'lucide-react'
 import Link from 'next/link'
 
 import { NEXT_READING_CHOICE } from '@/lib/learner/next-reading-choice'
+import { sanitizeInternalPath } from '@/lib/layout/session-return'
 
 import { NextActionCard } from '@/components/recommend/NextActionCard'
 import type { ContentRef } from '@/lib/content/content-ref'
@@ -32,6 +33,7 @@ export function CompletionState({
   recommendation,
 }: CompletionStateProps) {
   const totalMinutes = Math.round(stats.durationSeconds / 60)
+  const safeBackHref = sanitizeInternalPath(backHref)
 
   // 이번 세션에 「몰라요 · 어려워요」로 자기평가한 카드 수(again + hard). 확정된 복습 일정이 아니다 —
   // SessionStats 에는 다음 복습 시각이 없으므로 「내일 오전」 같은 일정을 약속하지 않는다(T-0260).
@@ -96,7 +98,7 @@ export function CompletionState({
                   //    단어를 눌러도 그냥 허브가 열렸다 — 링크가 장식이었다.
                   //    실제로 그 낱말을 보여 줄 수 있는 곳으로 보낸다(`?q=` 는
                   //    `lib/wordvault/list-params` 가 읽는다).
-                  href={`/wordvault/browse?q=${encodeURIComponent(dw.word.text)}`}
+                  href={`/wordvault/browse?q=${encodeURIComponent(dw.word.text)}${safeBackHref ? `&from=${encodeURIComponent(safeBackHref)}` : ''}`}
                   className="flex items-center gap-3 rounded-[var(--r-md)] border border-[var(--bd)] bg-[var(--bg)] px-4 py-3 text-left no-underline transition-all duration-[var(--dur-normal)] hover:translate-x-0.5 hover:border-[var(--p)] hover:shadow-[var(--sh-sm)]"
                 >
                   <span // 「어려웠던 단어」의 시도 횟수다 — **오류가 아니라 주의**다.
