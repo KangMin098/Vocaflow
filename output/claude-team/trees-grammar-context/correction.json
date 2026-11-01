@@ -1,0 +1,55 @@
+{
+  "artifact": "TREES-GRAMMAR-CONTEXT-CORRECTION-20261101 v1",
+  "task_id": "T-0355",
+  "inputs": {
+    "trees-recovered-independent-input.json": "64492b49d411aa272d013190f33c62d70291d2870adb9b42497b3a0f4d8ed268",
+    "TREES_INDEPENDENT_REVIEW.md": "7ccc6c058c11203ac29831eda15b596524404d4610ecd33055c5630634e0724b"
+  },
+  "snapshot_recovered_at": "2026-10-28T02:45:40.736Z",
+  "current_database_requeried": false,
+  "applied_to_db": false,
+  "r0_eligible": false,
+  "item": {
+    "input_key": "toolu_01UDgFp4uzRFcUGfBUbLHCfx",
+    "row_id": "111eabb1-3796-4cb6-a9f6-93bdb16b102f",
+    "type": "grammar_fix",
+    "payload_sha256": "81b5cf4b16c8248bbbd1ba00650a6cdda2d51dc7e5d032fcd83abe1f929cabe5",
+    "answer_key_sha256": "bffa62e4078ec2649ee60f3c546ffb6c464d8a4493eb3ec4676ba2ef1118bebb",
+    "serialization": "sha256(UTF-8 bytes of stored p / k JSON text, as-is) — equals row.ps/ks and r0-next-candidate-r2-hashes.json"
+  },
+  "original": {
+    "payload": "{\"hint\": null, \"stem\": \"And they found those while higher tree canopy is generally associated with lower allostatic load, that was not the case for the most vulnerable groups.\", \"context\": \"Using Centers for Disease Control and Prevention data related to 40,307 adults matched with satellite maps of tree cover, Pearson’s team analyzed data for every census block in the country.\", \"prompt_ko\": \"어법상 틀린 낱말을 찾아 바르게 고쳐 쓰시오.\", \"sentence_idx\": 1}",
+    "answer_key": "{\"rule\": \"demonstrative\", \"text\": \"that\", \"explanation_ko\": \"\\\"those while\\\" 의 \\\"those\\\"가 틀렸다. 지시어는 뒤 명사의 수에 맞춘다 — \\\"while\\\"가 단수이므로 \\\"that\\\"가 맞고 \\\"those\\\"는 틀리다. 고치면 \\\"And they found that while higher tree canopy is generally associated with lower…\\\" 가 된다.\", \"explanation_writer\": \"grammar_fix\"}"
+  },
+  "unchanged": {
+    "stem": "And they found those while higher tree canopy is generally associated with lower allostatic load, that was not the case for the most vulnerable groups.",
+    "options": null,
+    "answer_text": "that",
+    "rule": "demonstrative"
+  },
+  "target": {
+    "wrong_token": "those",
+    "char_offset": 15,
+    "occurrence": "first and only \"those\" in stem",
+    "replacement": "that",
+    "distinct_from": "later \"that was not the case\" at char 98 (demonstrative subject pronoun, not the target)",
+    "repaired_sentence": "And they found that while higher tree canopy is generally associated with lower allostatic load, that was not the case for the most vulnerable groups."
+  },
+  "proposed": {
+    "field_path": "k.explanation_ko",
+    "before": "\"those while\" 의 \"those\"가 틀렸다. 지시어는 뒤 명사의 수에 맞춘다 — \"while\"가 단수이므로 \"that\"가 맞고 \"those\"는 틀리다. 고치면 \"And they found that while higher tree canopy is generally associated with lower…\" 가 된다.",
+    "after": "\"those while\" 의 \"those\"가 틀렸다. \"found\" 뒤에는 무엇을 알아냈는지 담는 절이 와야 하고, 그 절을 이끄는 접속사 \"that\"이 필요하다. \"while\"은 명사가 아니라 그 that절 안에서 양보(~이긴 하지만)를 여는 접속사다 — \"while higher tree canopy is generally associated with lower allostatic load\" 가 양보 부분, \"that was not the case for the most vulnerable groups\" 가 that절의 본뜻이다. 뒤쪽 \"that was not the case\"의 \"that\"은 앞 내용을 가리키는 지시대명사로, 고칠 대상이 아니다. 고치면 \"And they found that while higher tree canopy is generally associated with lower allostatic load, that was not the case for the most vulnerable groups.\" 가 된다.",
+    "semantic_reason": "원 해설은 \"while\"을 단수 명사로 보고 지시어 수 일치로 설명해 틀린 문법을 가르친다. 실제 구조는 found + that 명사절(내용절)이며 while은 그 안의 양보 종속절을 연다. 정답 텍스트 \"that\"·stem·rule 값은 그대로다.",
+    "linguistic_descriptor": "complementizer",
+    "descriptor_status": "LINGUISTIC_REVIEW_DESCRIPTOR_NOT_APPROVED_ENUM",
+    "original_rule_assessment": "rule=\"demonstrative\" is unsupported for this use",
+    "classification_consumer_compatibility": "NEEDS_CONSUMER_REVIEW"
+  },
+  "review_status": "AI_REVIEWED_PENDING_INDEPENDENT",
+  "producer": "claude (trees-mate)",
+  "out_of_scope": [
+    "rule enum 변경·마이그레이션, 다른 Trees 문항·어휘·본문",
+    "Trees 권리/사진/난이도·R0 적격성 PASS",
+    "DB/SQL/update/발행/학습자 기록"
+  ]
+}
