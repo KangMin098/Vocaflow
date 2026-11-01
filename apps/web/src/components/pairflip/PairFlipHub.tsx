@@ -13,11 +13,11 @@
 import { Activity, ChevronRight, Layers, Shuffle } from 'lucide-react'
 import { Gwonjeom } from '@/components/ui/press/Gwonjeom'
 import { useRouter } from 'next/navigation'
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 
 import { ModuleHero } from '@/components/hub/ModuleHero'
 
-import { STORAGE_KEYS } from './constants'
+import { PAIRFLIP_PLAY_HREF, storeReplayConfig } from './replay'
 import { PairFlipLevelSelector } from './PairFlipLevelSelector'
 import { GamePoolPanel } from '@/components/hub/GamePoolPanel'
 
@@ -49,6 +49,14 @@ const LEARNING_EFFECTS = [
  */
 const MIN_PAIRS = 4
 
+function sessionStore(): Storage | null {
+  try {
+    return typeof window === 'undefined' ? null : window.sessionStorage
+  } catch {
+    return null
+  }
+}
+
 export function PairFlipHub({
   stats = STATS_ZERO,
   poolWords = [],
@@ -63,6 +71,8 @@ export function PairFlipHub({
   const router = useRouter()
   const [level, setLevel] = useState<PairFlipLevel>('normal')
   const [mode, setMode] = useState<PairFlipMode>('word_meaning')
+  const [storeFailed, setStoreFailed] = useState(false)
+  const started = useRef(false)
 
   const isCold = stats.gamesPlayed === 0
   const note = isCold
@@ -70,13 +80,15 @@ export function PairFlipHub({
     : `Best ${stats.bestScore.toLocaleString()} · 최고 콤보 ×${stats.maxCombo} — 더 높은 점수에 도전`
 
   const handleStart = () => {
+    if (started.current) return
     const config: PairFlipConfig = { level, mode }
-    try {
-      sessionStorage.setItem(STORAGE_KEYS.config, JSON.stringify(config))
-    } catch {
-      /* sessionStorage 사용 불가 — query string fallback 확장 가능 */
+    if (!storeReplayConfig(config, sessionStore())) {
+      setStoreFailed(true)
+      return
     }
-    router.push('/pairflip/play')
+    started.current = true
+    setStoreFailed(false)
+    router.push(PAIRFLIP_PLAY_HREF)
   }
 
   return (
@@ -232,7 +244,7 @@ export function PairFlipHub({
           <p className="mb-2.5 font-display text-[11px] font-[600] tracking-[0.04em] text-[var(--t2)]">
             난이도
           </p>
-          <PairFlipLevelSelector selected={level} onChange={setLevel} />
+          <PairFlipLevelSelector selected={level} onChange={(next) => { setLevel(next); setStoreFailed(false) }} />
         </div>
 
         {/* Mode */}
@@ -240,7 +252,7 @@ export function PairFlipHub({
           <p className="mb-2.5 font-display text-[11px] font-[600] tracking-[0.04em] text-[var(--t2)]">
             매칭 모드
           </p>
-          <PairFlipModeSelector selected={mode} onChange={setMode} />
+          <PairFlipModeSelector selected={mode} onChange={(next) => { setMode(next); setStoreFailed(false) }} />
         </div>
 
         {/* CTA — Editorial 골드/네이비, 다만 hub 안에 정렬 */}
@@ -248,6 +260,7 @@ export function PairFlipHub({
           type="button"
           onClick={handleStart}
           aria-label="게임 시작"
+          aria-describedby={storeFailed ? 'pairflip-start-error' : undefined}
           className="group inline-flex w-full items-center justify-center gap-2 rounded-[var(--r-md)] py-4 font-display text-[15px] font-[700] tracking-[0.01em] transition-all duration-[var(--dur-normal)] ease-[var(--ease-spring)] hover:-translate-y-0.5 active:translate-y-[1px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F59E0B] focus-visible:ring-offset-2 md:text-[16px]"
           style={{
             background: `linear-gradient(135deg, ${PF_COLORS.coverFrom} 0%, ${PF_COLORS.coverMid} 60%, ${PF_COLORS.coverTo} 100%)`,
@@ -263,6 +276,11 @@ export function PairFlipHub({
             →
           </span>
         </button>
+        {storeFailed ? (
+          <p id="pairflip-start-error" role="status" data-testid="pairflip-start-failed" className="mt-3 break-keep font-body text-[13px] leading-relaxed text-[var(--t2)]">
+            선택한 설정을 확인하지 못해 시작하지 않았어요. 고른 난이도와 모드는 유지했어요. 브라우저 저장 공간을 확인한 뒤 시작하기를 다시 눌러 주세요.
+          </p>
+        ) : null}
       </section>
     </div>
   )
