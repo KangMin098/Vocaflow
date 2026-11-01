@@ -1,0 +1,152 @@
+The CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.
+◇ injected env (0) from ..\..\.env.local // tip: ◈ secrets for agents [www.dotenvx.com]
+◇ injected env (0) from .env.local // tip: ⌘ override existing { override: true }
+
+ RUN  v1.6.1 D:/workspace/vocaflow-u03/apps/web
+
+ ❯ src/components/library/browse/__tests__/article-start-single-pending.test.tsx  (16 tests | 10 failed) 5437ms
+   ❯ src/components/library/browse/__tests__/article-start-single-pending.test.tsx > ArticleCard normal — 학습 시작은 진행 중 한 번 > Enter 를 거듭 눌러도 진행 중에는 action 1 · 이동 0, 끝나면 한 번 이동하고 다시 열린다
+     → expected { calls: [ 'A', 'A', 'A' ], …(2) } to deeply equal { calls: [ 'A' ], pushes: [], …(1) }
+   ❯ src/components/library/browse/__tests__/article-start-single-pending.test.tsx > ArticleCard normal — 학습 시작은 진행 중 한 번 > 같은 틱의 반복 클릭(click() 2회)도 action 1
+     → expected { calls: [ 'A', 'A' ], …(2) } to deeply equal { calls: [ 'A' ], pushes: [], …(1) }
+   ❯ src/components/library/browse/__tests__/article-start-single-pending.test.tsx > ArticleCard normal — 학습 시작은 진행 중 한 번 > 마우스 주 버튼 연속 클릭도 action 1
+     → expected [ 'A', 'A' ] to deeply equal [ 'A' ]
+   ❯ src/components/library/browse/__tests__/article-start-single-pending.test.tsx > ArticleCard normal — 학습 시작은 진행 중 한 번 > 같은 id 의 메타 재렌더는 진행 중 요청을 유지한다(중복 시작 없음)
+     → expected [ 'A', 'A' ] to deeply equal [ 'A' ]
+   ❯ src/components/library/browse/__tests__/article-start-single-pending.test.tsx > ArticleCard normal — 학습 시작은 진행 중 한 번 > id 가 A→B 로 바뀌면 새 기회 — A 응답은 B 로 이동하지도 B 잠금을 풀지도 않는다(순서 뒤바뀜 포함)
+     → expected null to be 'true' // Object.is equality
+   ❯ src/components/library/browse/__tests__/article-start-single-pending.test.tsx > ArticleCard featured — 학습 시작은 진행 중 한 번 > Enter 를 거듭 눌러도 진행 중에는 action 1 · 이동 0, 끝나면 한 번 이동하고 다시 열린다
+     → expected { calls: [ 'A', 'A', 'A' ], …(2) } to deeply equal { calls: [ 'A' ], pushes: [], …(1) }
+   ❯ src/components/library/browse/__tests__/article-start-single-pending.test.tsx > ArticleCard featured — 학습 시작은 진행 중 한 번 > 같은 틱의 반복 클릭(click() 2회)도 action 1
+     → expected { calls: [ 'A', 'A' ], …(2) } to deeply equal { calls: [ 'A' ], pushes: [], …(1) }
+   ❯ src/components/library/browse/__tests__/article-start-single-pending.test.tsx > ArticleCard featured — 학습 시작은 진행 중 한 번 > 마우스 주 버튼 연속 클릭도 action 1
+     → expected [ 'A', 'A' ] to deeply equal [ 'A' ]
+   ❯ src/components/library/browse/__tests__/article-start-single-pending.test.tsx > ArticleCard featured — 학습 시작은 진행 중 한 번 > 같은 id 의 메타 재렌더는 진행 중 요청을 유지한다(중복 시작 없음)
+     → expected [ 'A', 'A' ] to deeply equal [ 'A' ]
+   ❯ src/components/library/browse/__tests__/article-start-single-pending.test.tsx > ArticleCard featured — 학습 시작은 진행 중 한 번 > id 가 A→B 로 바뀌면 새 기회 — A 응답은 B 로 이동하지도 B 잠금을 풀지도 않는다(순서 뒤바뀜 포함)
+     → expected null to be 'true' // Object.is equality
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 10 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/components/library/browse/__tests__/article-start-single-pending.test.tsx > ArticleCard normal — 학습 시작은 진행 중 한 번 > Enter 를 거듭 눌러도 진행 중에는 action 1 · 이동 0, 끝나면 한 번 이동하고 다시 열린다
+ FAIL  src/components/library/browse/__tests__/article-start-single-pending.test.tsx > ArticleCard featured — 학습 시작은 진행 중 한 번 > Enter 를 거듭 눌러도 진행 중에는 action 1 · 이동 0, 끝나면 한 번 이동하고 다시 열린다
+AssertionError: expected { calls: [ 'A', 'A', 'A' ], …(2) } to deeply equal { calls: [ 'A' ], pushes: [], …(1) }
+
+- Expected
++ Received
+
+  Object {
+    "calls": Array [
+      "A",
++     "A",
++     "A",
+    ],
+    "native": Array [],
+    "pushes": Array [],
+  }
+
+ ❯ src/components/library/browse/__tests__/article-start-single-pending.test.tsx:125:30
+    123|       await page.keyboard.press('Enter')
+    124|       await tick()
+    125|       expect(await counts()).toEqual({ calls: ['A'], pushes: [], nativ…
+       |                              ^
+    126|       expect(await link().getAttribute('aria-disabled')).toBe('true')
+    127|       await settle(0, 'ok')
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/10]⎯
+
+ FAIL  src/components/library/browse/__tests__/article-start-single-pending.test.tsx > ArticleCard normal — 학습 시작은 진행 중 한 번 > 같은 틱의 반복 클릭(click() 2회)도 action 1
+ FAIL  src/components/library/browse/__tests__/article-start-single-pending.test.tsx > ArticleCard featured — 학습 시작은 진행 중 한 번 > 같은 틱의 반복 클릭(click() 2회)도 action 1
+AssertionError: expected { calls: [ 'A', 'A' ], …(2) } to deeply equal { calls: [ 'A' ], pushes: [], …(1) }
+
+- Expected
++ Received
+
+  Object {
+    "calls": Array [
+      "A",
++     "A",
+    ],
+    "native": Array [],
+    "pushes": Array [],
+  }
+
+ ❯ src/components/library/browse/__tests__/article-start-single-pending.test.tsx:140:30
+    138|       await link().evaluate((a: HTMLElement) => { a.click(); a.click()…
+    139|       await tick()
+    140|       expect(await counts()).toEqual({ calls: ['A'], pushes: [], nativ…
+       |                              ^
+    141|     })
+    142| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/10]⎯
+
+ FAIL  src/components/library/browse/__tests__/article-start-single-pending.test.tsx > ArticleCard normal — 학습 시작은 진행 중 한 번 > 마우스 주 버튼 연속 클릭도 action 1
+ FAIL  src/components/library/browse/__tests__/article-start-single-pending.test.tsx > ArticleCard featured — 학습 시작은 진행 중 한 번 > 마우스 주 버튼 연속 클릭도 action 1
+AssertionError: expected [ 'A', 'A' ] to deeply equal [ 'A' ]
+
+- Expected
++ Received
+
+  Array [
+    "A",
++   "A",
+  ]
+
+ ❯ src/components/library/browse/__tests__/article-start-single-pending.test.tsx:149:38
+    147|       await page.mouse.click(box.x + 20, box.y + box.height / 2)
+    148|       await tick()
+    149|       expect((await counts()).calls).toEqual(['A'])
+       |                                      ^
+    150|     })
+    151| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/10]⎯
+
+ FAIL  src/components/library/browse/__tests__/article-start-single-pending.test.tsx > ArticleCard normal — 학습 시작은 진행 중 한 번 > 같은 id 의 메타 재렌더는 진행 중 요청을 유지한다(중복 시작 없음)
+ FAIL  src/components/library/browse/__tests__/article-start-single-pending.test.tsx > ArticleCard featured — 학습 시작은 진행 중 한 번 > 같은 id 의 메타 재렌더는 진행 중 요청을 유지한다(중복 시작 없음)
+AssertionError: expected [ 'A', 'A' ] to deeply equal [ 'A' ]
+
+- Expected
++ Received
+
+  Array [
+    "A",
++   "A",
+  ]
+
+ ❯ src/components/library/browse/__tests__/article-start-single-pending.test.tsx:182:38
+    180|       await page.keyboard.press('Enter')
+    181|       await tick()
+    182|       expect((await counts()).calls).toEqual(['A'])
+       |                                      ^
+    183|       expect(await link().getAttribute('aria-disabled')).toBe('true')
+    184|       await settle(0, 'ok')
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/10]⎯
+
+ FAIL  src/components/library/browse/__tests__/article-start-single-pending.test.tsx > ArticleCard normal — 학습 시작은 진행 중 한 번 > id 가 A→B 로 바뀌면 새 기회 — A 응답은 B 로 이동하지도 B 잠금을 풀지도 않는다(순서 뒤바뀜 포함)
+ FAIL  src/components/library/browse/__tests__/article-start-single-pending.test.tsx > ArticleCard featured — 학습 시작은 진행 중 한 번 > id 가 A→B 로 바뀌면 새 기회 — A 응답은 B 로 이동하지도 B 잠금을 풀지도 않는다(순서 뒤바뀜 포함)
+AssertionError: expected null to be 'true' // Object.is equality
+
+- Expected: 
+"true"
+
++ Received: 
+null
+
+ ❯ src/components/library/browse/__tests__/article-start-single-pending.test.tsx:201:58
+    199|       await tick()
+    200|       expect(await counts()).toEqual({ calls: ['A', 'B'], pushes: [], …
+    201|       expect(await link().getAttribute('aria-disabled')).toBe('true')
+       |                                                          ^
+    202|       await page.keyboard.press('Enter')
+    203|       await tick()
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/10]⎯
+
+ Test Files  1 failed (1)
+      Tests  10 failed | 6 passed (16)
+   Start at  16:36:20
+   Duration  7.64s (transform 88ms, setup 0ms, collect 884ms, tests 5.44s, environment 0ms, prepare 383ms)
+
