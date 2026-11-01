@@ -8,7 +8,7 @@
 
 'use client'
 
-import { ArrowRight, ClipboardList, LayoutList, PlayCircle, Target, Network, Route, FolderOpen, Search, Wrench, Repeat2, CircleCheck, Info } from 'lucide-react'
+import { ArrowRight, ClipboardList, LayoutList, PlayCircle, Target, Network, Route, Search, Wrench, Repeat2, CircleCheck, Info } from 'lucide-react'
 import Link from 'next/link'
 
 import type { MapPageData } from '@/lib/csat/map/load'
@@ -24,8 +24,8 @@ import { AUTHORED_TASKS } from '@/lib/knowledge/authored/tasks'
 import { AuthoredSupplyCard } from './AuthoredSupplyCard'
 import { FactoryDcpCard } from './FactoryDcpCard'
 import { supplementsOfTemplate } from '@/lib/csat/map/v62/instructional-supplement'
-import { EvidenceChips } from './EvidenceClaims'
 import { MapDialog } from './MapDialog'
+import { PopupList, PopupRow, PopupSection } from './PopupContent'
 import { PlanSection } from './PlanSection'
 import { VocabLearningCard } from './VocabLearningCard'
 import p from './popup.module.css'
@@ -120,15 +120,31 @@ export function WorkspaceContent({ row, view, data, past, goal, reason, tab, onP
         </div>
       ) : (
         <>
-          <section className={p.card} aria-labelledby="ws-purpose">
-            <h3 id="ws-purpose" className={`${p.cardTitle} ${d.sectionTitle}`}><Target size={17} aria-hidden="true" />학습 목표</h3>
-            <p className={p.cardDesc}>{row.goal ?? READINESS_LABEL[row.readiness ?? ''] ?? '자료를 준비하고 있어요.'}</p>
-            {reason && <details className={d.fold}><summary><Info size={14} aria-hidden="true" />현재 준비 상태</summary><p className="break-keep">{reason}</p></details>}
-            {row.core[0] && view.evidence?.[row.core[0]] && <EvidenceChips e={view.evidence[row.core[0]]!} testId="ws-evidence-claims" />}
-          </section>
+          <PopupList label="학습 목표"><PopupRow icon={Target} title="학습 목표" description={row.goal ?? READINESS_LABEL[row.readiness ?? ''] ?? '자료를 준비하고 있어요.'} /></PopupList>
+          {reason && <details className={d.fold}><summary><Info size={14} aria-hidden="true" />현재 준비 상태</summary><p className="break-keep">{reason}</p></details>}
 
-          <section className={p.card} aria-labelledby="ws-rel">
-            <h3 id="ws-rel" className={`${p.cardTitle} ${d.sectionTitle}`}><Network size={17} aria-hidden="true" />연결된 학습</h3>
+          <PopupSection id="ws-stages" title="학습 흐름" icon={Route} aside={<Amount row={row} />}>
+            <ol className={d.timeline} aria-label="학습 순서와 준비된 문항">
+              {STAGES.map((k) => {
+                const s = row.stages?.[k] ?? null
+                const now = row.stage === k
+                const done = !!s && !s.ready && s.blocked === null
+                const StageIcon = STAGE_ICON[k]
+                return (
+                  <li key={k} className={d.timelineStep} data-testid="ws-stage" data-stage={k} data-now={now} data-ready={s?.ready ?? false} data-done={done}>
+                    <span className={d.timelineIcon}><StageIcon size={17} aria-hidden="true" /></span>
+                    <div className={d.timelineText}><strong>{STAGE_LABEL[k]}</strong><span>
+                      {!s ? '준비 중' : now && coreTp?.quantity.planned != null ? `지금 · 수행 ${coreTp.quantity.done} / ${coreTp.quantity.planned}` : s.ready ? (s.count !== null ? `할 수 있어요 · ${s.count}문항` : '할 수 있어요') : done ? '마쳤어요' : STAGE_BLOCKED_LABEL[s.blocked!]}
+                    </span></div>
+                    <span className={d.timelineCount}>{now ? <small>지금 단계</small> : null}<strong>{s?.count ?? '—'}</strong><small>준비된 문항</small></span>
+                  </li>
+                )
+              })}
+            </ol>
+            <details className={d.fold}><summary><Info size={14} aria-hidden="true" />단계와 문항 수의 의미</summary><p className="break-keep">확인 결과에 따라 다음 단계가 열려요. 모든 단계를 꼭 거치지는 않아요. 문항 수는 준비된 자료이며 실력 점수가 아니에요. 「—」는 준비 수를 아직 확인할 수 없다는 뜻이에요.</p></details>
+          </PopupSection>
+
+          <PopupSection id="ws-rel" title="연결된 학습" description="항목을 선택하면 예문으로 살펴볼 수 있어요." icon={Network}>
             {row.core.length + row.support.length > 0 ? (
               <div className={u.relMap} data-testid="ws-rel">
                 <ul className={u.relCol} aria-label="중심 TASK">
@@ -150,48 +166,9 @@ export function WorkspaceContent({ row, view, data, past, goal, reason, tab, onP
             ) : (
               <p className={p.cardDesc}>준비가 끝나면 연결된 TASK 가 보여요.</p>
             )}
-          </section>
+          </PopupSection>
 
-          <section className={p.card} aria-labelledby="ws-stages">
-            <div className={p.cardHead}>
-              <div>
-                <h3 id="ws-stages" className={`${p.cardTitle} ${d.sectionTitle}`}><Route size={17} aria-hidden="true" />학습 흐름</h3>
-              </div>
-              <Amount row={row} />
-            </div>
-            <ol className={u.flow}>
-              {STAGES.map((k) => {
-                const s = row.stages?.[k] ?? null
-                const now = row.stage === k
-                const done = !!s && !s.ready && s.blocked === null
-                const StageIcon = STAGE_ICON[k]
-                return (
-                  <li key={k} className={u.flowStep} data-testid="ws-stage" data-stage={k} data-now={now} data-ready={s?.ready ?? false} data-done={done}>
-                    <span className={d.stageIcon}><StageIcon size={17} aria-hidden="true" /></span>
-                    <span className={u.flowName}>{STAGE_LABEL[k]}</span>
-                    <span className={u.flowNote}>
-                      {!s ? '준비 중' : now && coreTp?.quantity.planned != null ? `지금 · 수행 ${coreTp.quantity.done} / ${coreTp.quantity.planned}` : s.ready ? (s.count !== null ? `할 수 있어요 · ${s.count}문항` : '할 수 있어요') : done ? '마쳤어요' : STAGE_BLOCKED_LABEL[s.blocked!]}
-                    </span>
-                  </li>
-                )
-              })}
-            </ol>
-            <details className={d.fold}><summary><Info size={14} aria-hidden="true" />단계가 열리는 기준</summary><p className="break-keep">확인 결과에 따라 다음 단계가 열려요. 모든 단계를 꼭 거치지는 않아요.</p></details>
-          </section>
 
-          <section className={p.card} aria-labelledby="ws-need">
-            <h3 id="ws-need" className={`${p.cardTitle} ${d.sectionTitle}`}><FolderOpen size={17} aria-hidden="true" />준비된 문항</h3>
-            {row.stages ? (
-              <ul className={d.resources}>
-                <li><Search size={17} aria-hidden="true" /><span>확인</span><strong>{row.stages.check.count ?? '—'}</strong><small>안 본 문항</small></li>
-                <li><Wrench size={17} aria-hidden="true" /><span>바로잡기</span><strong>{row.stages.repair.count ?? '—'}</strong><small>문항</small></li>
-                <li><Repeat2 size={17} aria-hidden="true" /><span>다른 글 적용</span><strong>{row.stages.transfer.count ?? '—'}</strong><small>문항</small></li>
-              </ul>
-            ) : (
-              <p className={p.cardDesc}>{READINESS_LABEL[row.readiness ?? ''] ?? '자료를 준비하고 있어요'} — 준비 전에는 학습 가능으로 보이지 않아요.</p>
-            )}
-            <details className={d.fold}><summary><Info size={14} aria-hidden="true" />문항 수의 의미</summary><p className="break-keep">문항 수는 자료 준비 상태이며 실력 점수가 아니에요. TASK별 상태는 「근거 · 학습 경로」 탭에서 볼 수 있어요.</p></details>
-          </section>
 
           {row.core[0] && AUTHORED_TASKS.includes(row.core[0]) && (
             <AuthoredSupplyCard viewer={data.v4?.viewer ?? null} task={row.core[0]} template={row.id} planSaved={!!data.v4?.saved?.byTemplate[row.id]} past={past} ctx={outgoingCtx(data.v4?.saved, row.core[0], row.id)} />
