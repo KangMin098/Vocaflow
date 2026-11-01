@@ -46,16 +46,16 @@ describe('ReaderWordPicker 마크업', () => {
   it('낱말이 없으면 아무것도 그리지 않는다', () => {
     expect(renderToString(<ReaderWordPicker surfaces={[]} onLookup={noop} />)).toBe('')
   })
-  it('접힌 단추(44px · 보이는 초점 · aria-expanded=false) + 숨은 패널에 이름표 붙은 select · 뜻 보기', () => {
+  it('접힌 단추(44px · 보이는 초점 · aria-expanded=false)만 — 접힌 동안 select · 뜻 보기는 그리지 않는다(R2)', () => {
     const html = renderToString(<ReaderWordPicker surfaces={['The', 'keeper']} onLookup={noop} />)
     expect(html).toContain('aria-expanded="false"')
+    expect(html).not.toContain('aria-controls')
     expect(html).toContain('min-h-11')
     expect(html).toContain('focus-visible:outline-2')
-    expect(html).toMatch(/<div id="[^"]+" hidden=""/)
-    expect(html).toMatch(/<label for="([^"]+)"[^>]*>본문 낱말<\/label><select id="\1"/)
-    expect(html.match(/<option /g)).toHaveLength(2)
-    expect(html).toContain('뜻 보기')
     expect(html).toContain('break-keep')
+    expect(html).not.toContain('<select')
+    expect(html).not.toContain('<option')
+    expect(html).not.toContain('뜻 보기')
   })
   it('렌더만으로 조회하지 않는다', () => {
     const onLookup = vi.fn()
@@ -78,7 +78,6 @@ describe('ReadingUniverse 배선', () => {
     expect(html.match(/data-reader-word-picker/g)).toHaveLength(1)
     expect(html).toContain('data-lookup="keeper"')
     expect(html).not.toMatch(/data-lookup="[^"]*"[^>]*tabindex|tabindex="0"[^>]*data-lookup/)
-    expect(html).not.toContain('<option value="lantern"')
   })
   it('학습 대상만 있는 문단이면 단추 없음', () => {
     expect(
@@ -91,7 +90,7 @@ describe('ReadingUniverse 배선', () => {
     const html = renderToString(
       <ReadingUniverse paragraphs={[para([{ text: 'Monsieur', support }, { text: ' walked' }])]} isFocusMode={false} onWordHover={noop} onSentencePlay={noop} playingSentenceId={null} onWordLookup={noop} showSupport={false} />,
     )
-    expect(html).toContain('<option value="walked"')
-    expect(html).not.toContain('<option value="Monsieur"')
+    expect(html.match(/data-reader-word-picker/g)).toHaveLength(1)
+    expect(collectLookupSurfaces([para([{ text: 'Monsieur', support }, { text: ' walked' }])])).toEqual(['walked'])
   })
 })

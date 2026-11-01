@@ -8,6 +8,7 @@ import Link from 'next/link'
 import { NEXT_READING_CHOICE } from '@/lib/learner/next-reading-choice'
 import { sanitizeInternalPath } from '@/lib/layout/session-return'
 
+import { DifficultWordRecall } from '@/components/flashcard/DifficultWordRecall'
 import { NextActionCard } from '@/components/recommend/NextActionCard'
 import type { ContentRef } from '@/lib/content/content-ref'
 import type { RecommendedAction } from '@/lib/recommend/types'
@@ -89,38 +90,12 @@ export function CompletionState({
         {stats.difficultWords.length > 0 && (
           <div className="mb-8">
             <SectionTitle>어려웠던 단어</SectionTitle>
-            <div className="flex flex-col gap-2">
-              {stats.difficultWords.map((dw) => (
-                <Link
-                  key={dw.word.id}
-                  // ⚠️ `/flashcard?word=<id>` 로 보내고 있었는데 **`/flashcard` 는
-                  //    searchParams 를 한 줄도 읽지 않는다**(실측 2026-08-30). 어려웠던
-                  //    단어를 눌러도 그냥 허브가 열렸다 — 링크가 장식이었다.
-                  //    실제로 그 낱말을 보여 줄 수 있는 곳으로 보낸다(`?q=` 는
-                  //    `lib/wordvault/list-params` 가 읽는다).
-                  href={`/wordvault/browse?q=${encodeURIComponent(dw.word.text)}${safeBackHref ? `&from=${encodeURIComponent(safeBackHref)}` : ''}`}
-                  className="flex items-center gap-3 rounded-[var(--r-md)] border border-[var(--bd)] bg-[var(--bg)] px-4 py-3 text-left no-underline transition-all duration-[var(--dur-normal)] hover:translate-x-0.5 hover:border-[var(--p)] hover:shadow-[var(--sh-sm)]"
-                >
-                  <span // 「어려웠던 단어」의 시도 횟수다 — **오류가 아니라 주의**다.
-                    // 오류색(빨강)으로 세면 완료 화면이 성과를 비난하는 자리가 된다
-                    // (CLAUDE.md 절대금지 「정답률 빨간 글씨 압박」 · DESIGN_SYSTEM §🎯 D6).
-                    className="flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-full bg-[var(--warning-light)] font-display text-[11px] font-[800] text-[var(--warning-ink)]">
-                    {dw.attemptCount}
-                  </span>
-                  <span className="min-w-0 flex-1">
-                    <span className="block font-english text-[16px] font-[600] text-[var(--t1)]">
-                      {dw.word.text}
-                    </span>
-                    <span className="block font-body text-[12px] text-[var(--t2)]">
-                      {dw.word.meaning}
-                    </span>
-                  </span>
-                  <span aria-hidden="true" className="text-[var(--t2)]">
-                    →
-                  </span>
-                </Link>
-              ))}
-            </div>
+            <DifficultWordRecall
+              stats={stats}
+              lookupHref={(word) =>
+                `/wordvault/browse?q=${encodeURIComponent(word.text)}${safeBackHref ? `&from=${encodeURIComponent(safeBackHref)}` : ''}`
+              }
+            />
           </div>
         )}
 

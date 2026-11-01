@@ -1,0 +1,247 @@
+{
+  "mode": "baseline",
+  "url_origin": "http://127.0.0.1 (real node http server)",
+  "manifest": {
+    "mode": "baseline",
+    "head": "ef7f79cecd85c2971567ae485a86f053f7372eeb",
+    "study_sha256": "f930292417ad15caa9f0115dba91069a717d24ca33356462a3efbddb54b37559",
+    "app_js_sha256": "1510a2bb6ff17f6ec04f83b28678fbbd10b32116bf03e691ec50b39644caf7a8",
+    "css_bytes": 404676
+  },
+  "results": {
+    "same_task_double_click": {
+      "applyReview": 2,
+      "cacheCard": 2,
+      "enqueue": [
+        "harbor@2026-11-01T07:15:10.418Z",
+        "harbor@2026-11-01T07:15:10.428Z"
+      ],
+      "enqueueWords": [
+        "harbor",
+        "harbor"
+      ],
+      "onExit": 0,
+      "flush": 0,
+      "pageErrors": []
+    },
+    "same_task_click_and_key": {
+      "applyReview": 2,
+      "cacheCard": 2,
+      "enqueue": [
+        "harbor@2026-11-01T07:15:10.989Z",
+        "harbor@2026-11-01T07:15:10.993Z"
+      ],
+      "enqueueWords": [
+        "harbor",
+        "harbor"
+      ],
+      "onExit": 0,
+      "flush": 0,
+      "pageErrors": []
+    },
+    "same_task_key_repeat": {
+      "applyReview": 2,
+      "cacheCard": 2,
+      "enqueue": [
+        "harbor@2026-11-01T07:15:11.538Z",
+        "harbor@2026-11-01T07:15:11.542Z"
+      ],
+      "enqueueWords": [
+        "harbor",
+        "harbor"
+      ],
+      "onExit": 0,
+      "flush": 0,
+      "pageErrors": []
+    },
+    "native_key_hold_repeat": {
+      "applyReview": 1,
+      "cacheCard": 1,
+      "enqueue": [
+        "harbor@2026-11-01T07:15:12.085Z"
+      ],
+      "enqueueWords": [
+        "harbor"
+      ],
+      "onExit": 0,
+      "flush": 0,
+      "pageErrors": []
+    },
+    "native_dblclick": {
+      "applyReview": 1,
+      "cacheCard": 1,
+      "enqueue": [
+        "harbor@2026-11-01T07:15:12.746Z"
+      ],
+      "enqueueWords": [
+        "harbor"
+      ],
+      "onExit": 0,
+      "flush": 0,
+      "pageErrors": []
+    },
+    "retained_previous_callback": {
+      "applyReview": 2,
+      "cacheCard": 2,
+      "enqueue": [
+        "harbor@2026-11-01T07:15:13.420Z",
+        "harbor@2026-11-01T07:15:13.458Z"
+      ],
+      "enqueueWords": [
+        "harbor",
+        "harbor"
+      ],
+      "onExit": 0,
+      "flush": 0,
+      "pageErrors": []
+    },
+    "account_changed_retained": {
+      "applyReview": 0,
+      "cacheCard": 0,
+      "enqueue": [],
+      "enqueueWords": [],
+      "onExit": 0,
+      "flush": 0,
+      "pageErrors": []
+    },
+    "legit_three_words": {
+      "applyReview": 3,
+      "cacheCard": 3,
+      "enqueue": [
+        "harbor@2026-11-01T07:15:14.611Z",
+        "lantern@2026-11-01T07:15:14.670Z",
+        "meadow@2026-11-01T07:15:14.712Z"
+      ],
+      "enqueueWords": [
+        "harbor",
+        "lantern",
+        "meadow"
+      ],
+      "onExit": 1,
+      "flush": 1,
+      "pageErrors": []
+    },
+    "last_word_double_click": {
+      "applyReview": 2,
+      "cacheCard": 2,
+      "enqueue": [
+        "meadow@2026-11-01T07:15:15.339Z",
+        "meadow@2026-11-01T07:15:15.340Z"
+      ],
+      "enqueueWords": [
+        "meadow",
+        "meadow"
+      ],
+      "onExit": 2,
+      "flush": 1,
+      "pageErrors": []
+    }
+  },
+  "pc": {
+    "1280": {
+      "focus": {
+        "tag": "BUTTON",
+        "text": "1Again",
+        "w": 123.1875,
+        "h": 74,
+        "outline": "solid 3px rgb(93, 56, 174)",
+        "boxShadow": "none",
+        "outlineOk": true,
+        "shadowOk": false
+      },
+      "focusPass": true,
+      "size44": true,
+      "progressBefore": "0%",
+      "progressAfter": "33%",
+      "hiddenAgain": true,
+      "afterEnter": {
+        "applyReview": 1,
+        "cacheCard": 1,
+        "enqueue": [
+          "harbor@2026-11-01T07:15:15.981Z"
+        ],
+        "enqueueWords": [
+          "harbor"
+        ],
+        "onExit": 0,
+        "flush": 0
+      },
+      "stress": {
+        "applyReview": 5,
+        "cacheCard": 5,
+        "enqueue": [
+          "lantern@2026-11-01T07:15:16.051Z",
+          "lantern@2026-11-01T07:15:16.052Z",
+          "lantern@2026-11-01T07:15:16.053Z",
+          "lantern@2026-11-01T07:15:16.053Z",
+          "lantern@2026-11-01T07:15:16.053Z"
+        ],
+        "enqueueWords": [
+          "lantern",
+          "lantern",
+          "lantern",
+          "lantern",
+          "lantern"
+        ],
+        "onExit": 0,
+        "flush": 0
+      },
+      "screenshot": "pc-baseline-1280.png",
+      "screenshot_sha256": "5015aa7004a90e80d304ff5e5aa55a9c1e3fe3ee9869596dcbdf10b382d80c11",
+      "pageErrors": []
+    },
+    "1440": {
+      "focus": {
+        "tag": "BUTTON",
+        "text": "1Again",
+        "w": 123.1875,
+        "h": 74,
+        "outline": "solid 3px rgb(93, 56, 174)",
+        "boxShadow": "none",
+        "outlineOk": true,
+        "shadowOk": false
+      },
+      "focusPass": true,
+      "size44": true,
+      "progressBefore": "0%",
+      "progressAfter": "33%",
+      "hiddenAgain": true,
+      "afterEnter": {
+        "applyReview": 1,
+        "cacheCard": 1,
+        "enqueue": [
+          "harbor@2026-11-01T07:15:16.713Z"
+        ],
+        "enqueueWords": [
+          "harbor"
+        ],
+        "onExit": 0,
+        "flush": 0
+      },
+      "stress": {
+        "applyReview": 5,
+        "cacheCard": 5,
+        "enqueue": [
+          "lantern@2026-11-01T07:15:16.766Z",
+          "lantern@2026-11-01T07:15:16.766Z",
+          "lantern@2026-11-01T07:15:16.767Z",
+          "lantern@2026-11-01T07:15:16.768Z",
+          "lantern@2026-11-01T07:15:16.768Z"
+        ],
+        "enqueueWords": [
+          "lantern",
+          "lantern",
+          "lantern",
+          "lantern",
+          "lantern"
+        ],
+        "onExit": 0,
+        "flush": 0
+      },
+      "screenshot": "pc-baseline-1440.png",
+      "screenshot_sha256": "8dbe8d235d4344223257f0ce1b7d22caba9fd76588884528add17d2ec9ac6ea2",
+      "pageErrors": []
+    }
+  },
+  "at": "2026-11-01T07:15:17.645Z"
+}

@@ -1,0 +1,119 @@
+{
+  "mode": "baseline-ef7f79cec",
+  "url": "http://127.0.0.1:58609/index.html",
+  "observed_at": "2026-11-01T08:15:54.519Z",
+  "viewports": {
+    "1280": {
+      "checks": [
+        {
+          "name": "prose lookup spans never tabbable",
+          "pass": true
+        },
+        {
+          "name": "sentence play buttons unchanged (3)",
+          "pass": true
+        },
+        {
+          "name": "BASELINE gap: no keyboard control reaches ordinary-word dictionary",
+          "pass": true,
+          "detail": [
+            "라이브러리로 돌아가기",
+            "북마크 추가",
+            "타이포 설정",
+            "집중 모드",
+            "Read",
+            "읽기·듣기2/4",
+            "단어0/2",
+            "연습0/6",
+            "문장 1 듣기",
+            "문장 2 듣기",
+            "Monsieur — 도움말 보기",
+            "Gatsby — 도움말 보기",
+            "문장 3 듣기",
+            "문장",
+            "단락",
+            "전체",
+            "따라하기",
+            "재생",
+            "재생 속도 1x",
+            "음성 선택"
+          ]
+        },
+        {
+          "name": "BASELINE pointer lookup works (1 rpc)",
+          "pass": true
+        },
+        {
+          "name": "no DB writes / external requests / page errors",
+          "pass": true,
+          "detail": {
+            "ioEnd": {
+              "storage": 1,
+              "tts": 0,
+              "writes": 0
+            },
+            "external": [],
+            "errors": []
+          }
+        }
+      ]
+    },
+    "1440": {
+      "checks": [
+        {
+          "name": "prose lookup spans never tabbable",
+          "pass": true
+        },
+        {
+          "name": "sentence play buttons unchanged (3)",
+          "pass": true
+        },
+        {
+          "name": "BASELINE gap: no keyboard control reaches ordinary-word dictionary",
+          "pass": true,
+          "detail": [
+            "라이브러리로 돌아가기",
+            "북마크 추가",
+            "타이포 설정",
+            "집중 모드",
+            "Read",
+            "읽기·듣기2/4",
+            "단어0/2",
+            "연습0/6",
+            "문장 1 듣기",
+            "문장 2 듣기",
+            "Monsieur — 도움말 보기",
+            "Gatsby — 도움말 보기",
+            "문장 3 듣기",
+            "문장",
+            "단락",
+            "전체",
+            "따라하기",
+            "재생",
+            "재생 속도 1x",
+            "음성 선택"
+          ]
+        },
+        {
+          "name": "BASELINE pointer lookup works (1 rpc)",
+          "pass": true
+        },
+        {
+          "name": "no DB writes / external requests / page errors",
+          "pass": true,
+          "detail": {
+            "ioEnd": {
+              "storage": 1,
+              "tts": 0,
+              "writes": 0
+            },
+            "external": [],
+            "errors": []
+          }
+        }
+      ]
+    }
+  },
+  "failed": 0,
+  "total": 10
+}

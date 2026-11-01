@@ -72,13 +72,15 @@ export function ReaderWordPicker({ surfaces, onLookup }: ReaderWordPickerProps) 
         type="button"
         className={CONTROL}
         aria-expanded={expanded}
-        aria-controls={panelId}
+        aria-controls={expanded ? panelId : undefined}
         onClick={() => setExpanded((v) => !v)}
       >
         <BookOpen size={14} aria-hidden="true" />
         본문 낱말 뜻 찾기
       </button>
-      <div id={panelId} hidden={!expanded} className="flex min-w-0 flex-wrap items-center gap-2">
+      {/* 접혔을 때는 패널을 그리지 않는다 — hidden 과 flex 를 함께 쓰면 flex 가 이겨 select · 「뜻 보기」 가 보이고 Tab 에 걸렸다(T-0331 R2) */}
+      {expanded && (
+      <div id={panelId} className="flex min-w-0 flex-wrap items-center gap-2">
         <label htmlFor={selectId} className="break-keep font-body text-[13px] text-[var(--t2)]">
           본문 낱말
         </label>
@@ -107,6 +109,7 @@ export function ReaderWordPicker({ surfaces, onLookup }: ReaderWordPickerProps) 
           뜻 보기
         </button>
       </div>
+      )}
     </div>
   )
 }

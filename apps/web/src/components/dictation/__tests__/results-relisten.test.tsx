@@ -96,11 +96,12 @@ describe('ResultsRelisten', () => {
     expect(sp.speak).toHaveBeenCalledTimes(1)
   })
 
-  it('발화 실패도 재생 상태를 푼다', async () => {
+  it('발화 실패도 재생 상태를 풀고 그 행에 실패를 남긴다', async () => {
     const p = new ResultsRelisten({ speak: () => Promise.reject(new Error('x')), cancel: vi.fn() })
     p.toggle(0, 'a')
     await flush()
     expect(p.playingIdx).toBeNull()
+    expect(p.getFailed()).toBe(0)
   })
 })
 

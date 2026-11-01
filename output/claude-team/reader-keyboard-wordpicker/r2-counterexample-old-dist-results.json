@@ -1,0 +1,789 @@
+{
+  "mode": "current",
+  "url": "http://127.0.0.1:65048/index.html",
+  "observed_at": "2026-11-01T08:27:57.495Z",
+  "viewports": {
+    "1280": {
+      "checks": [
+        {
+          "name": "prose lookup spans never tabbable",
+          "pass": true
+        },
+        {
+          "name": "sentence play buttons unchanged (3)",
+          "pass": true
+        },
+        {
+          "name": "Tab reaches collapsed toggle",
+          "pass": true,
+          "detail": 9
+        },
+        {
+          "name": "toggle focus visible + 44px",
+          "pass": true,
+          "detail": {
+            "tag": "BUTTON",
+            "text": "본문 낱말 뜻 찾기",
+            "role": null,
+            "label": null,
+            "visible": true,
+            "outline": "solid 2px rgb(15, 37, 64)",
+            "shadow": "none",
+            "h": 44,
+            "w": 151
+          }
+        },
+        {
+          "name": "toggle collapsed aria-expanded=false",
+          "pass": true
+        },
+        {
+          "name": "R2 collapsed(initial): select/meaning not visible",
+          "pass": false,
+          "detail": {
+            "select": true,
+            "meaning": true,
+            "selectInDom": true,
+            "meaningInDom": true,
+            "expanded": "false"
+          }
+        },
+        {
+          "name": "R2 collapsed(initial): Tab cannot reach select/meaning",
+          "pass": false,
+          "detail": [
+            "SELECT:Thewell-knownkeeperdidn’tlosetheatnights",
+            "BUTTON:뜻 보기",
+            "BUTTON:문장 1 듣기"
+          ]
+        },
+        {
+          "name": "R2 expanded: select/meaning visible",
+          "pass": true,
+          "detail": {
+            "select": true,
+            "meaning": true,
+            "selectInDom": true,
+            "meaningInDom": true,
+            "expanded": "true"
+          }
+        },
+        {
+          "name": "R2 re-collapsed: select/meaning not visible",
+          "pass": false,
+          "detail": {
+            "select": true,
+            "meaning": true,
+            "selectInDom": true,
+            "meaningInDom": true,
+            "expanded": "false"
+          }
+        },
+        {
+          "name": "R2 re-collapsed: focus stays on toggle",
+          "pass": true,
+          "detail": {
+            "tag": "BUTTON",
+            "text": "본문 낱말 뜻 찾기",
+            "role": null,
+            "label": null,
+            "visible": true,
+            "outline": "solid 2px rgb(15, 37, 64)",
+            "shadow": "none",
+            "h": 44,
+            "w": 151
+          }
+        },
+        {
+          "name": "R2 re-collapsed: Tab cannot reach select/meaning",
+          "pass": false,
+          "detail": [
+            "SELECT:Thewell-knownkeeperdidn’tlosetheatnights",
+            "BUTTON:뜻 보기",
+            "BUTTON:문장 1 듣기"
+          ]
+        },
+        {
+          "name": "expanded aria-expanded=true",
+          "pass": true
+        },
+        {
+          "name": "Tab reaches labelled select",
+          "pass": true,
+          "detail": {
+            "tag": "SELECT",
+            "text": "Thewell-knownkeeperdidn’tlosetheatnights",
+            "role": null,
+            "label": null,
+            "visible": true,
+            "outline": "solid 2px rgb(15, 37, 64)",
+            "shadow": "none",
+            "h": 44,
+            "w": 260
+          }
+        },
+        {
+          "name": "options = ordinary surfaces, first-reading order, exact dedupe",
+          "pass": true,
+          "detail": [
+            "The",
+            "well-known",
+            "keeper",
+            "didn’t",
+            "lose",
+            "the",
+            "at",
+            "night",
+            "said",
+            "keeper's",
+            "door",
+            "was",
+            "open",
+            "Then",
+            "antidisestablishmentarianism-inspired",
+            "walked",
+            "home"
+          ]
+        },
+        {
+          "name": "excludes tracked/support words",
+          "pass": true
+        },
+        {
+          "name": "select has visible label",
+          "pass": true,
+          "detail": "본문 낱말"
+        },
+        {
+          "name": "long word option: select width capped ≤260",
+          "pass": true,
+          "detail": 260
+        },
+        {
+          "name": "keyboard selection moved to didn’t",
+          "pass": true
+        },
+        {
+          "name": "expand/select: 0 lookup/TTS/storage/write",
+          "pass": true,
+          "detail": {
+            "io0": {
+              "storage": 1,
+              "tts": 0,
+              "writes": 0
+            },
+            "io1": {
+              "storage": 1,
+              "tts": 0,
+              "writes": 0
+            }
+          }
+        },
+        {
+          "name": "no horizontal overflow",
+          "pass": true
+        },
+        {
+          "name": "Tab reaches meaning button",
+          "pass": true,
+          "detail": {
+            "tag": "BUTTON",
+            "text": "뜻 보기",
+            "role": null,
+            "label": null,
+            "visible": true,
+            "outline": "solid 2px rgb(15, 37, 64)",
+            "shadow": "none",
+            "h": 44,
+            "w": 70
+          }
+        },
+        {
+          "name": "explicit meaning: exactly 1 lookup with surface",
+          "pass": true,
+          "detail": [
+            "didn’t"
+          ]
+        },
+        {
+          "name": "popup is existing WordLookupPopover nonmodal",
+          "pass": true
+        },
+        {
+          "name": "popup anchored at activated button",
+          "pass": true,
+          "detail": {
+            "btnRect": {
+              "x": 823.296875,
+              "y": 199.25,
+              "width": 69.578125,
+              "height": 44,
+              "top": 199.25,
+              "right": 892.875,
+              "bottom": 243.25,
+              "left": 823.296875
+            },
+            "dlg": {
+              "x": 823.296875,
+              "y": 249.25,
+              "width": 288,
+              "height": 148.75,
+              "top": 249.25,
+              "right": 1111.296875,
+              "bottom": 398,
+              "left": 823.296875
+            }
+          }
+        },
+        {
+          "name": "popup shows double meaning",
+          "pass": true,
+          "detail": "didn’tn.B1V3didn’t 뜻(이중)"
+        },
+        {
+          "name": "focus moved into popup (visible ring)",
+          "pass": true,
+          "detail": {
+            "tag": "DIV",
+            "text": "didn’tn.B1V3didn’t 뜻(이중)",
+            "role": "dialog",
+            "label": "didn’t 뜻",
+            "visible": true,
+            "outline": "solid 2px rgb(15, 37, 64)",
+            "shadow": "rgb(255, 255, 255) 0px 0px 0px 0px, rgb(15, 37, 64) 0px 0px 0px 2px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+            "h": 149,
+            "w": 288
+          }
+        },
+        {
+          "name": "Esc closes popup",
+          "pass": true
+        },
+        {
+          "name": "Esc restores focus to meaning button",
+          "pass": true,
+          "detail": {
+            "tag": "BUTTON",
+            "text": "뜻 보기",
+            "role": null,
+            "label": null,
+            "visible": true,
+            "outline": "solid 2px rgb(15, 37, 64)",
+            "shadow": "none",
+            "h": 44,
+            "w": 70
+          }
+        },
+        {
+          "name": "Esc restore without scroll",
+          "pass": true
+        },
+        {
+          "name": "close button exists",
+          "pass": true
+        },
+        {
+          "name": "button close closes popup",
+          "pass": true
+        },
+        {
+          "name": "button close restores focus to meaning button",
+          "pass": true,
+          "detail": {
+            "tag": "BUTTON",
+            "text": "뜻 보기",
+            "role": null,
+            "label": null,
+            "visible": true,
+            "outline": "solid 2px rgb(15, 37, 64)",
+            "shadow": "none",
+            "h": 44,
+            "w": 70
+          }
+        },
+        {
+          "name": "Tab inside popup keeps it open",
+          "pass": true,
+          "detail": 2
+        },
+        {
+          "name": "Tab departure closes and keeps user focus (not opener)",
+          "pass": true,
+          "detail": {
+            "tag": "BUTTON",
+            "text": "문장",
+            "role": "tab",
+            "label": null,
+            "visible": true,
+            "outline": "solid 2px rgba(26, 23, 20, 0.718)",
+            "shadow": "rgba(251, 250, 246, 0.03) 0px 0px 0px 0.0659px, rgba(15, 37, 64, 0.03) 0px 0px 0px 0.1318px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+            "h": 24,
+            "w": 37
+          }
+        },
+        {
+          "name": "outside click closes, focus not forced to opener",
+          "pass": true
+        },
+        {
+          "name": "scroll closes, no focus return",
+          "pass": true
+        },
+        {
+          "name": "pointer path popup is legacy (not nonmodal)",
+          "pass": true
+        },
+        {
+          "name": "after pointer path, Esc does not return to keyboard opener",
+          "pass": true
+        },
+        {
+          "name": "support tap replaces keyboard popup",
+          "pass": true
+        },
+        {
+          "name": "after support path, focus not returned to opener",
+          "pass": true
+        },
+        {
+          "name": "same-scope rerender preserves expanded + selection",
+          "pass": true
+        },
+        {
+          "name": "textId change: popup gone, picker collapsed/reset",
+          "pass": false
+        },
+        {
+          "name": "textId change: no extra lookup",
+          "pass": true
+        },
+        {
+          "name": "body change: options from new paragraphs",
+          "pass": true
+        },
+        {
+          "name": "delayed focus return does not focus new material",
+          "pass": true
+        },
+        {
+          "name": "failure: existing feedback, not busy, no meaning",
+          "pass": true,
+          "detail": "The뜻을 불러오지 못했어요연결 상태를 확인하고 다시 시도해 주세요.뜻 다시 불러오기사전에 없는 단어예요외국어·고유명사이거나 인식 오류일 수 있"
+        },
+        {
+          "name": "loading: existing aria-busy=true",
+          "pass": true
+        },
+        {
+          "name": "only tracked/support material: no picker",
+          "pass": true
+        },
+        {
+          "name": "no DB writes / external requests / page errors",
+          "pass": true,
+          "detail": {
+            "ioEnd": {
+              "storage": 1,
+              "tts": 0,
+              "writes": 0
+            },
+            "external": [],
+            "errors": []
+          }
+        }
+      ]
+    },
+    "1440": {
+      "checks": [
+        {
+          "name": "prose lookup spans never tabbable",
+          "pass": true
+        },
+        {
+          "name": "sentence play buttons unchanged (3)",
+          "pass": true
+        },
+        {
+          "name": "Tab reaches collapsed toggle",
+          "pass": true,
+          "detail": 9
+        },
+        {
+          "name": "toggle focus visible + 44px",
+          "pass": true,
+          "detail": {
+            "tag": "BUTTON",
+            "text": "본문 낱말 뜻 찾기",
+            "role": null,
+            "label": null,
+            "visible": true,
+            "outline": "solid 2px rgb(15, 37, 64)",
+            "shadow": "none",
+            "h": 44,
+            "w": 151
+          }
+        },
+        {
+          "name": "toggle collapsed aria-expanded=false",
+          "pass": true
+        },
+        {
+          "name": "R2 collapsed(initial): select/meaning not visible",
+          "pass": false,
+          "detail": {
+            "select": true,
+            "meaning": true,
+            "selectInDom": true,
+            "meaningInDom": true,
+            "expanded": "false"
+          }
+        },
+        {
+          "name": "R2 collapsed(initial): Tab cannot reach select/meaning",
+          "pass": false,
+          "detail": [
+            "SELECT:Thewell-knownkeeperdidn’tlosetheatnights",
+            "BUTTON:뜻 보기",
+            "BUTTON:문장 1 듣기"
+          ]
+        },
+        {
+          "name": "R2 expanded: select/meaning visible",
+          "pass": true,
+          "detail": {
+            "select": true,
+            "meaning": true,
+            "selectInDom": true,
+            "meaningInDom": true,
+            "expanded": "true"
+          }
+        },
+        {
+          "name": "R2 re-collapsed: select/meaning not visible",
+          "pass": false,
+          "detail": {
+            "select": true,
+            "meaning": true,
+            "selectInDom": true,
+            "meaningInDom": true,
+            "expanded": "false"
+          }
+        },
+        {
+          "name": "R2 re-collapsed: focus stays on toggle",
+          "pass": true,
+          "detail": {
+            "tag": "BUTTON",
+            "text": "본문 낱말 뜻 찾기",
+            "role": null,
+            "label": null,
+            "visible": true,
+            "outline": "solid 2px rgb(15, 37, 64)",
+            "shadow": "none",
+            "h": 44,
+            "w": 151
+          }
+        },
+        {
+          "name": "R2 re-collapsed: Tab cannot reach select/meaning",
+          "pass": false,
+          "detail": [
+            "SELECT:Thewell-knownkeeperdidn’tlosetheatnights",
+            "BUTTON:뜻 보기",
+            "BUTTON:문장 1 듣기"
+          ]
+        },
+        {
+          "name": "expanded aria-expanded=true",
+          "pass": true
+        },
+        {
+          "name": "Tab reaches labelled select",
+          "pass": true,
+          "detail": {
+            "tag": "SELECT",
+            "text": "Thewell-knownkeeperdidn’tlosetheatnights",
+            "role": null,
+            "label": null,
+            "visible": true,
+            "outline": "solid 2px rgb(15, 37, 64)",
+            "shadow": "none",
+            "h": 44,
+            "w": 260
+          }
+        },
+        {
+          "name": "options = ordinary surfaces, first-reading order, exact dedupe",
+          "pass": true,
+          "detail": [
+            "The",
+            "well-known",
+            "keeper",
+            "didn’t",
+            "lose",
+            "the",
+            "at",
+            "night",
+            "said",
+            "keeper's",
+            "door",
+            "was",
+            "open",
+            "Then",
+            "antidisestablishmentarianism-inspired",
+            "walked",
+            "home"
+          ]
+        },
+        {
+          "name": "excludes tracked/support words",
+          "pass": true
+        },
+        {
+          "name": "select has visible label",
+          "pass": true,
+          "detail": "본문 낱말"
+        },
+        {
+          "name": "long word option: select width capped ≤260",
+          "pass": true,
+          "detail": 260
+        },
+        {
+          "name": "keyboard selection moved to didn’t",
+          "pass": true
+        },
+        {
+          "name": "expand/select: 0 lookup/TTS/storage/write",
+          "pass": true,
+          "detail": {
+            "io0": {
+              "storage": 1,
+              "tts": 0,
+              "writes": 0
+            },
+            "io1": {
+              "storage": 1,
+              "tts": 0,
+              "writes": 0
+            }
+          }
+        },
+        {
+          "name": "no horizontal overflow",
+          "pass": true
+        },
+        {
+          "name": "Tab reaches meaning button",
+          "pass": true,
+          "detail": {
+            "tag": "BUTTON",
+            "text": "뜻 보기",
+            "role": null,
+            "label": null,
+            "visible": true,
+            "outline": "solid 2px rgb(15, 37, 64)",
+            "shadow": "none",
+            "h": 44,
+            "w": 70
+          }
+        },
+        {
+          "name": "explicit meaning: exactly 1 lookup with surface",
+          "pass": true,
+          "detail": [
+            "didn’t"
+          ]
+        },
+        {
+          "name": "popup is existing WordLookupPopover nonmodal",
+          "pass": true
+        },
+        {
+          "name": "popup anchored at activated button",
+          "pass": true,
+          "detail": {
+            "btnRect": {
+              "x": 903.296875,
+              "y": 199.25,
+              "width": 69.578125,
+              "height": 44,
+              "top": 199.25,
+              "right": 972.875,
+              "bottom": 243.25,
+              "left": 903.296875
+            },
+            "dlg": {
+              "x": 903.296875,
+              "y": 249.25,
+              "width": 288,
+              "height": 148.75,
+              "top": 249.25,
+              "right": 1191.296875,
+              "bottom": 398,
+              "left": 903.296875
+            }
+          }
+        },
+        {
+          "name": "popup shows double meaning",
+          "pass": true,
+          "detail": "didn’tn.B1V3didn’t 뜻(이중)"
+        },
+        {
+          "name": "focus moved into popup (visible ring)",
+          "pass": true,
+          "detail": {
+            "tag": "DIV",
+            "text": "didn’tn.B1V3didn’t 뜻(이중)",
+            "role": "dialog",
+            "label": "didn’t 뜻",
+            "visible": true,
+            "outline": "solid 2px rgb(15, 37, 64)",
+            "shadow": "rgb(255, 255, 255) 0px 0px 0px 0px, rgb(15, 37, 64) 0px 0px 0px 2px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+            "h": 149,
+            "w": 288
+          }
+        },
+        {
+          "name": "Esc closes popup",
+          "pass": true
+        },
+        {
+          "name": "Esc restores focus to meaning button",
+          "pass": true,
+          "detail": {
+            "tag": "BUTTON",
+            "text": "뜻 보기",
+            "role": null,
+            "label": null,
+            "visible": true,
+            "outline": "solid 2px rgb(15, 37, 64)",
+            "shadow": "none",
+            "h": 44,
+            "w": 70
+          }
+        },
+        {
+          "name": "Esc restore without scroll",
+          "pass": true
+        },
+        {
+          "name": "close button exists",
+          "pass": true
+        },
+        {
+          "name": "button close closes popup",
+          "pass": true
+        },
+        {
+          "name": "button close restores focus to meaning button",
+          "pass": true,
+          "detail": {
+            "tag": "BUTTON",
+            "text": "뜻 보기",
+            "role": null,
+            "label": null,
+            "visible": true,
+            "outline": "solid 2px rgb(15, 37, 64)",
+            "shadow": "none",
+            "h": 44,
+            "w": 70
+          }
+        },
+        {
+          "name": "Tab inside popup keeps it open",
+          "pass": true,
+          "detail": 2
+        },
+        {
+          "name": "Tab departure closes and keeps user focus (not opener)",
+          "pass": true,
+          "detail": {
+            "tag": "BUTTON",
+            "text": "문장",
+            "role": "tab",
+            "label": null,
+            "visible": true,
+            "outline": "solid 2px rgba(26, 23, 20, 0.718)",
+            "shadow": "rgba(251, 250, 246, 0.03) 0px 0px 0px 0.0650069px, rgba(15, 37, 64, 0.03) 0px 0px 0px 0.130014px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+            "h": 24,
+            "w": 37
+          }
+        },
+        {
+          "name": "outside click closes, focus not forced to opener",
+          "pass": true
+        },
+        {
+          "name": "scroll closes, no focus return",
+          "pass": true
+        },
+        {
+          "name": "pointer path popup is legacy (not nonmodal)",
+          "pass": true
+        },
+        {
+          "name": "after pointer path, Esc does not return to keyboard opener",
+          "pass": true
+        },
+        {
+          "name": "support tap replaces keyboard popup",
+          "pass": true
+        },
+        {
+          "name": "after support path, focus not returned to opener",
+          "pass": true
+        },
+        {
+          "name": "same-scope rerender preserves expanded + selection",
+          "pass": true
+        },
+        {
+          "name": "textId change: popup gone, picker collapsed/reset",
+          "pass": false
+        },
+        {
+          "name": "textId change: no extra lookup",
+          "pass": true
+        },
+        {
+          "name": "body change: options from new paragraphs",
+          "pass": true
+        },
+        {
+          "name": "delayed focus return does not focus new material",
+          "pass": true
+        },
+        {
+          "name": "failure: existing feedback, not busy, no meaning",
+          "pass": true,
+          "detail": "The뜻을 불러오지 못했어요연결 상태를 확인하고 다시 시도해 주세요.뜻 다시 불러오기사전에 없는 단어예요외국어·고유명사이거나 인식 오류일 수 있"
+        },
+        {
+          "name": "loading: existing aria-busy=true",
+          "pass": true
+        },
+        {
+          "name": "only tracked/support material: no picker",
+          "pass": true
+        },
+        {
+          "name": "no DB writes / external requests / page errors",
+          "pass": true,
+          "detail": {
+            "ioEnd": {
+              "storage": 1,
+              "tts": 0,
+              "writes": 0
+            },
+            "external": [],
+            "errors": []
+          }
+        }
+      ]
+    }
+  },
+  "failed": 10,
+  "total": 98
+}

@@ -1,0 +1,190 @@
+{
+  "observed_at": "2026-11-01T06:50:59.653Z",
+  "url": "http://127.0.0.1:57431/index.html",
+  "bundle_sha256": {
+    "/index.html": "df5e1d868d79a0d3d7be88dc5842201d02572bf49d28d14d3983766931b59e05",
+    "/dist/app.js": "b40e1ebc27f7813201e1e5af1ba0270996c8e9141466cdd15cfd79a9b62e3f88",
+    "/dist/app.css": "ce36e53093fdcf96e2533d7dca819009f9b3d1a29c68b8a0aef141ae4e52e3f4"
+  },
+  "widths": {
+    "1280": {
+      "input_focus": {
+        "active": true,
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "outlineColor": "rgba(0, 0, 0, 0)",
+        "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 0px, rgb(245, 158, 11) 0px 0px 0px 2px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+        "judged": {
+          "outline": false,
+          "shadow": true,
+          "visible": true
+        }
+      },
+      "button_focus": {
+        "active": true,
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "outlineColor": "rgba(0, 0, 0, 0)",
+        "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 0px, rgb(245, 158, 11) 0px 0px 0px 2px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+        "judged": {
+          "outline": false,
+          "shadow": true,
+          "visible": true
+        }
+      },
+      "after_enter": {
+        "expanded": "true",
+        "mine": "아끼다 <b>x</b>",
+        "registered": "소중히 여기다",
+        "escaped": true
+      },
+      "after_space": {
+        "expanded": "false",
+        "compare": 0,
+        "draft": "아끼다 <b>x</b>"
+      },
+      "after_reopen": {
+        "expanded": "true",
+        "draft": "아끼다 <b>x</b>"
+      },
+      "sizes": [
+        44,
+        44,
+        44,
+        44
+      ],
+      "overflow": {
+        "doc": false,
+        "rows": []
+      },
+      "external_requests": [],
+      "page_errors": []
+    },
+    "1440": {
+      "input_focus": {
+        "active": true,
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "outlineColor": "rgba(0, 0, 0, 0)",
+        "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 0px, rgb(245, 158, 11) 0px 0px 0px 2px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+        "judged": {
+          "outline": false,
+          "shadow": true,
+          "visible": true
+        }
+      },
+      "button_focus": {
+        "active": true,
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "outlineColor": "rgba(0, 0, 0, 0)",
+        "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 0px, rgb(245, 158, 11) 0px 0px 0px 2px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+        "judged": {
+          "outline": false,
+          "shadow": true,
+          "visible": true
+        }
+      },
+      "after_enter": {
+        "expanded": "true",
+        "mine": "아끼다 <b>x</b>",
+        "registered": "소중히 여기다",
+        "escaped": true
+      },
+      "after_space": {
+        "expanded": "false",
+        "compare": 0,
+        "draft": "아끼다 <b>x</b>"
+      },
+      "after_reopen": {
+        "expanded": "true",
+        "draft": "아끼다 <b>x</b>"
+      },
+      "sizes": [
+        44,
+        44,
+        44,
+        44
+      ],
+      "overflow": {
+        "doc": false,
+        "rows": []
+      },
+      "external_requests": [],
+      "page_errors": []
+    }
+  },
+  "checks": [
+    {
+      "width": 1280,
+      "name": "input focused via Tab with visible focus",
+      "ok": true
+    },
+    {
+      "width": 1280,
+      "name": "reveal button focused via Tab with visible focus",
+      "ok": true
+    },
+    {
+      "width": 1280,
+      "name": "Enter reveals own draft (escaped) + registered meaning",
+      "ok": true
+    },
+    {
+      "width": 1280,
+      "name": "Space hides, draft kept; Enter reopens",
+      "ok": true
+    },
+    {
+      "width": 1280,
+      "name": ">=44px controls",
+      "ok": true
+    },
+    {
+      "width": 1280,
+      "name": "no overflow",
+      "ok": true
+    },
+    {
+      "width": 1280,
+      "name": "no external requests / page errors",
+      "ok": true
+    },
+    {
+      "width": 1440,
+      "name": "input focused via Tab with visible focus",
+      "ok": true
+    },
+    {
+      "width": 1440,
+      "name": "reveal button focused via Tab with visible focus",
+      "ok": true
+    },
+    {
+      "width": 1440,
+      "name": "Enter reveals own draft (escaped) + registered meaning",
+      "ok": true
+    },
+    {
+      "width": 1440,
+      "name": "Space hides, draft kept; Enter reopens",
+      "ok": true
+    },
+    {
+      "width": 1440,
+      "name": ">=44px controls",
+      "ok": true
+    },
+    {
+      "width": 1440,
+      "name": "no overflow",
+      "ok": true
+    },
+    {
+      "width": 1440,
+      "name": "no external requests / page errors",
+      "ok": true
+    }
+  ],
+  "pass": true
+}

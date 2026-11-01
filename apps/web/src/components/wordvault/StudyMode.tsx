@@ -170,9 +170,15 @@ function StudyLifetime({ words, onExit, viewerId, authSource, articleRecallConte
     setState('example-shown')
   }, [])
 
+  // 지금 보이는 단어 한 장의 평가 기회 — 단어마다 한 번만 쓴다(T-0325). 같은 task 안의 click 두 번 · click+숫자 키 ·
+  //   붙잡아 둔 앞 단어의 콜백은 재렌더 전 같은 studyIndex 를 들고 오므로, 기록 · 캐시 · 대기열에 닿기 **전에** 소비한다.
+  //   예외가 나도 되돌리지 않는다 — 대기열에 들어갔는지 모르는 평가를 자동으로 다시 넣지 않는다.
+  const ratedIndexRef = useRef(-1)
   const rateWord = useCallback(
     (rate: 1 | 2 | 3 | 4 | 5) => {
       if (!ownsSession()) return
+      if (ratedIndexRef.current >= studyIndex) return
+      ratedIndexRef.current = studyIndex
       if (w) {
         // §17 [4] 기억 축 — FSRS applyReview (자가평가 1~5 → Rating). 세션 캐시는 단어 텍스트 키.
         const key = w.word.toLowerCase()
@@ -246,7 +252,7 @@ function StudyLifetime({ words, onExit, viewerId, authSource, articleRecallConte
         if (state === 'hidden') revealMeaning()
         else if (state === 'meaning-shown') revealExample()
         else playMain()
-      } else if (['1', '2', '3', '4', '5'].includes(e.key) && state === 'example-shown') {
+      } else if (['1', '2', '3', '4', '5'].includes(e.key) && state === 'example-shown' && !e.repeat) {
         rateWord(parseInt(e.key) as 1 | 2 | 3 | 4 | 5)
       }
     }

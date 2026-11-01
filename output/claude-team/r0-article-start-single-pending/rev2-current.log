@@ -1,0 +1,13 @@
+The CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.
+◇ injected env (0) from ..\..\.env.local // tip: ⌘ multiple files { path: ['.env.local', '.env'] }
+◇ injected env (0) from .env.local // tip: ⌁ auth for agents [www.vestauth.com]
+
+ RUN  v1.6.1 D:/workspace/vocaflow-u03/apps/web
+
+ ✓ src/components/library/browse/__tests__/article-start-single-pending.test.tsx  (24 tests) 9986ms
+
+ Test Files  1 passed (1)
+      Tests  24 passed (24)
+   Start at  16:43:15
+   Duration  12.82s (transform 96ms, setup 1ms, collect 1.22s, tests 9.99s, environment 0ms, prepare 333ms)
+

@@ -104,6 +104,34 @@ for (const width of [1280, 1440]) {
     ok('Tab reaches collapsed toggle', steps > 0, steps)
     await strictFocus('toggle focus visible + 44px', isToggle)
     ok('toggle collapsed aria-expanded=false', (await page.getAttribute('[data-reader-word-picker] > button', 'aria-expanded')) === 'false')
+    // R2 — 접힘 → 펼침 → 접힘: 각 단계의 실제 계산 가시성 · 접힌 동안 Tab 이 select · 뜻 보기에 닿지 않는다
+    const panelVis = () => page.evaluate(() => {
+      const root = document.querySelector('[data-reader-word-picker]')
+      const vis = (el) => { if (!el) return false; const cs = getComputedStyle(el); const r = el.getBoundingClientRect(); return cs.display !== 'none' && cs.visibility !== 'hidden' && r.width > 0 && r.height > 0 && el.offsetParent !== null }
+      const sel = root.querySelector('select'); const btn = [...root.querySelectorAll('button')].find((b) => b.textContent.trim() === '뜻 보기')
+      return { select: vis(sel), meaning: vis(btn), selectInDom: !!sel, meaningInDom: !!btn, expanded: root.querySelector(':scope > button').getAttribute('aria-expanded') }
+    })
+    const tabSkipsPanel = async () => {
+      const seen = []
+      for (let i = 0; i < 3; i++) { await page.keyboard.press('Tab'); seen.push(await focusInfo()) }
+      return { pass: !seen.some((f) => f.tag === 'SELECT' || isMeaning(f)), seen: seen.map((f) => f.tag + ':' + (f.label ?? f.text)) }
+    }
+    const c1 = await panelVis()
+    ok('R2 collapsed(initial): select/meaning not visible', c1.expanded === 'false' && !c1.select && !c1.meaning, c1)
+    await page.screenshot({ path: path.join(out, `pc-${width}-r2-collapsed.png`) })
+    const t1 = await tabSkipsPanel()
+    ok('R2 collapsed(initial): Tab cannot reach select/meaning', t1.pass, t1.seen)
+    await page.focus('[data-reader-word-picker] > button'); await page.keyboard.press('Enter')
+    const e1 = await panelVis()
+    ok('R2 expanded: select/meaning visible', e1.expanded === 'true' && e1.select && e1.meaning, e1)
+    await page.screenshot({ path: path.join(out, `pc-${width}-r2-expanded.png`) })
+    await page.keyboard.press('Enter')
+    const c2 = await panelVis()
+    ok('R2 re-collapsed: select/meaning not visible', c2.expanded === 'false' && !c2.select && !c2.meaning, c2)
+    await strictFocus('R2 re-collapsed: focus stays on toggle', isToggle)
+    const t2 = await tabSkipsPanel()
+    ok('R2 re-collapsed: Tab cannot reach select/meaning', t2.pass, t2.seen)
+    await page.focus('[data-reader-word-picker] > button')
     const io0 = await io()
     // 2 펼치기 · 고르기 → 조회 0
     await page.keyboard.press('Enter')
@@ -192,13 +220,13 @@ for (const width of [1280, 1440]) {
     await page.focus('[data-reader-word-picker] button:has-text("뜻 보기")'); await page.keyboard.press('Enter'); await page.waitForSelector('[data-word-lookup="nonmodal"]')
     const before = (await lookups()).length
     await page.evaluate(() => window.__setMaterial('T2', 'A')); await raf()
-    ok('textId change: popup gone, picker collapsed/reset', !(await dialog()) && (await page.getAttribute('[data-reader-word-picker] > button', 'aria-expanded')) === 'false' && (await page.$eval('[data-reader-word-picker] select', (s) => s.value)) === 'The')
+    ok('textId change: popup gone, picker collapsed/reset', !(await dialog()) && (await page.getAttribute('[data-reader-word-picker] > button', 'aria-expanded')) === 'false' && !(await page.$('[data-reader-word-picker] select')) && (await (async () => { await page.click('[data-reader-word-picker] > button'); const v = await page.$eval('[data-reader-word-picker] select', (s) => s.value); await page.click('[data-reader-word-picker] > button'); return v })()) === 'The')
     ok('textId change: no extra lookup', (await lookups()).length === before)
     // 13 같은 id · 본문 변경 → 새 자료 목록
     await page.evaluate(() => window.__setMaterial('T2', 'B')); await raf()
+    await page.click('[data-reader-word-picker] > button')
     ok('body change: options from new paragraphs', JSON.stringify(await page.$$eval('[data-reader-word-picker] option', (o) => o.map((x) => x.value))) === JSON.stringify(['A', 'quiet', 'river', 'runs', 'north']))
     // 14 Esc 직후 같은 틱에 자료 변경 → 늦은 초점 복귀가 새 자료로 가지 않는다
-    await page.click('[data-reader-word-picker] > button')
     await page.focus('[data-reader-word-picker] button:has-text("뜻 보기")'); await page.keyboard.press('Enter'); await page.waitForSelector('[data-word-lookup="nonmodal"]'); await raf()
     await page.evaluate(() => { document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true })); window.__setMaterial('T3', 'A') })
     await raf()

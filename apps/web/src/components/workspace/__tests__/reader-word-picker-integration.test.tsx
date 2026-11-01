@@ -27,6 +27,8 @@ vi.mock('@/lib/supabase/client', () => {
 import WorkspacePage from '@/app/(main)/text/[id]/page'
 import { TextContentProvider, type TextContentData } from '@/app/(main)/text/[id]/text-content-context'
 import { ToastProvider } from '@/components/ui/Toast'
+import { annotateSupport } from '@/app/(main)/text/[id]/text-content-helpers'
+import { collectLookupSurfaces } from '../ReaderWordPicker'
 import type { Word } from '@/types/library'
 
 const tracked = { id: 'w1', text: 'lantern', meaning: '', pronunciation: '', pos: 'noun', status: 'new', exampleSentence: '' } as Word
@@ -58,10 +60,12 @@ const render = (paragraphs: TextContentData['paragraphs']) =>
 
 describe('Reader 페이지 — 키보드 낱말 고르기 배선', () => {
   it('실제 부모가 onWordLookup 을 넘기므로 고르기 단추가 있고, 목록은 평범한 낱말(지원 · 학습 대상 제외)', () => {
-    const html = render([{ id: 0, sentences: [{ id: 0, parts: [{ text: 'Monsieur Gatsby met the keeper. The ' }, { text: 'lantern', word: tracked }, { text: ' glowed.' }] }] }])
+    const para = [{ id: 0, sentences: [{ id: 0, parts: [{ text: 'Monsieur Gatsby met the keeper. The ' }, { text: 'lantern', word: tracked }, { text: ' glowed.' }] }] }]
+    const html = render(para)
     expect(html.match(/data-reader-word-picker/g)).toHaveLength(1)
-    const opts = [...html.matchAll(/<option value="([^"]+)"/g)].map((m) => m[1])
-    expect(opts).toEqual(['met', 'the', 'keeper', 'The', 'glowed'])
+    // 접힌 첫 화면 — select 는 펼친 뒤에만 그린다(R2). 목록 정책은 페이지와 같은 annotateSupport 결과로 본다
+    expect(html).not.toContain('<select')
+    expect(collectLookupSurfaces(annotateSupport(para))).toEqual(['met', 'the', 'keeper', 'The', 'glowed'])
     // 사전 창은 누르기 전에는 없다 · 렌더만으로 조회 · 쓰기 0
     expect(html).not.toContain('data-word-lookup')
     expect(db.rpc).not.toContain('lookup_word_meaning')
