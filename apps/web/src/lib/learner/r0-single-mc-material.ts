@@ -195,6 +195,15 @@ export async function lookupR0McManifest(materialId: string): Promise<R0McManife
   return u ? manifestOf(u) : null
 }
 
+/**
+ * 사전 접촉 판독(T-0369)에 넘길 **신뢰 출처 참조** — 이 목록의 원문 기사 UUID 만(T-0375 서버 전용 접근자).
+ *   연결 문항 · 노출 ref 는 이 목록에 근거가 없으므로 빈 목록이다(지어내지 않는다 — 빈 목록은 조회하지 않는다).
+ */
+export function r0McSourceArticleRef(materialId: string): { articleId: string } | null {
+  const u = UNITS.find((x) => x.materialId === materialId)
+  return u ? { articleId: u.sourceArticleId } : null
+}
+
 /** 키 없는 공개 서술 — 허용 목록 필드만 새 객체로 */
 export function r0McPublicDescriptor(materialId: string): R0McPublicDescriptor | null {
   const u = UNITS.find((x) => x.materialId === materialId)
