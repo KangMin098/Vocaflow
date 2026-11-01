@@ -309,8 +309,12 @@ export function ClaimPractice(props: {
         {props.history.length > 0 && (
           <ol className={styles.history} aria-label="최근 기록">
             {props.history.map((h, i) => (
-              <li key={i} data-hit={h.claimHit === true}>
-                {h.claimHit ? '찾음' : '놓침'}
+              <li
+                key={i}
+                data-hit={h.claimHit === null ? undefined : h.claimHit}
+                data-grade={h.claimHit === null ? 'ungraded' : undefined}
+              >
+                {h.claimHit === true ? '찾음' : h.claimHit === false ? '놓침' : '판정 없음'}
                 {h.phase === 'transfer' ? ' · 다른 유형' : ''}
                 {h.helpLevel === 'viewed_first' ? ' · 해설 먼저' : ''}
               </li>
