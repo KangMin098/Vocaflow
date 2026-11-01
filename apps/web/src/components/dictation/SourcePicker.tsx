@@ -213,6 +213,8 @@ function QuickPaste() {
   const [title, setTitle] = useState('')
   const [script, setScript] = useState('')
   const [error, setError] = useState<string | null>(null)
+  // 저장 실패는 글 길이 문제가 아니다 — 입력란을 틀렸다고 표시하지 않는다
+  const [storageFailed, setStorageFailed] = useState(false)
 
   const submit = () => {
     const text = script.trim()
@@ -221,7 +223,12 @@ function QuickPaste() {
       return
     }
     setError(null)
-    stashCustomScript({ title: title.trim() || '붙여넣은 글', script: text })
+    // 넘기지 못했으면 이동하지 않는다 — 이동하면 준비 화면이 앞서 넣은 다른 글을 읽는다
+    if (!stashCustomScript({ title: title.trim() || '붙여넣은 글', script: text })) {
+      setStorageFailed(true)
+      return
+    }
+    setStorageFailed(false)
     router.push('/dictate/setup?custom=1')
   }
 
@@ -256,7 +263,7 @@ function QuickPaste() {
         }}
         placeholder="영어 스크립트를 붙여넣으세요 (최소 20자)"
         aria-label="붙여넣을 영어 스크립트"
-        aria-invalid={error != null}
+        aria-invalid={error != null && !storageFailed}
         rows={4}
         className={`resize-none rounded-[var(--r-sm)] border bg-[var(--bg)] px-3 py-2 font-body text-[13px] focus:outline-none focus:ring-2 focus:ring-[color-mix(in_srgb,var(--p)_20%,transparent)] ${
           error
@@ -269,6 +276,11 @@ function QuickPaste() {
           {error}
         </p>
       )}
+      {storageFailed && (
+        <p id="dictation-quickpaste-storage-error" role="alert" className="break-keep font-body text-[12px] leading-relaxed text-[var(--warning)]">
+          이 브라우저에 글을 넘기지 못해 아직 이동하지 않았어요. 입력한 글은 그대로 있어요 — 「받아쓰기 준비」를 다시 눌러 주세요.
+        </p>
+      )}
       <p className="font-body text-[11px] leading-relaxed text-[var(--t2)]">
         이 글은 자료 목록에 저장되지 않아요. 받아쓴 기록과 단어 복습은 그대로 남습니다.
       </p>
@@ -279,14 +291,15 @@ function QuickPaste() {
             setOpen(false)
             setError(null)
           }}
-          className="flex-1 rounded-[var(--r-sm)] border border-[var(--bd)] py-2 font-display text-[12px] font-[600] text-[var(--t2)] transition-colors hover:bg-[var(--bg3)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--p)] focus-visible:ring-offset-2"
+          className="min-h-[44px] flex-1 rounded-[var(--r-sm)] border border-[var(--bd)] py-2 font-display text-[12px] font-[600] text-[var(--t2)] transition-colors hover:bg-[var(--bg3)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--p)] focus-visible:ring-offset-2"
         >
           취소
         </button>
         <button
           type="button"
           onClick={submit}
-          className="flex-1 rounded-[var(--r-sm)] bg-[var(--p)] py-2 font-display text-[12px] font-[600] text-[var(--on-p)] transition-colors hover:bg-[var(--p-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--p)] focus-visible:ring-offset-2"
+          aria-describedby={storageFailed ? 'dictation-quickpaste-storage-error' : undefined}
+          className="min-h-[44px] flex-1 rounded-[var(--r-sm)] bg-[var(--p)] py-2 font-display text-[12px] font-[600] text-[var(--on-p)] transition-colors hover:bg-[var(--p-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--p)] focus-visible:ring-offset-2"
         >
           받아쓰기 준비
         </button>
