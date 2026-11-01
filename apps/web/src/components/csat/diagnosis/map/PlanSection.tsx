@@ -31,6 +31,7 @@ import { outgoingCtx } from '@/lib/csat/map/v62/return-ctx'
 import n from './needs.module.css'
 import d from './detail.module.css'
 import { PlanChangeSummary } from './PlanChangeSummary'
+import { PopupSection } from './PopupContent'
 
 const UNRESOLVED_LABEL: Record<TaskPlan['unresolved'][number], string> = {
   transfer_shortage: '기본 적용 계획보다 자료가 부족해요',
@@ -307,7 +308,8 @@ export function PlanSection({ view, reason, past, saved, viewer, goal }: { view:
       {saved?.error && <p className={n.fine} data-testid="plan-change-unavailable">저장한 계획을 불러오지 못해 무엇이 바뀌는지 비교할 수 없어요.</p>}
       {reason && <details className={d.fold}><summary><Info size={14} aria-hidden="true" />계획 준비 상태</summary><p className={n.sub}>{reason}</p></details>}
       {legacyDraft && <p className={n.sub}>목표 버전이 없는 이전 기기 초안은 보관하고, 지금 계획에 자동 적용하지 않아요.</p>}
-      <ol className={n.planList}>
+      <PopupSection id="plan-adjust-h" title="학습 순서와 분량 조정" description="이번에 연습할 양과 순서를 정해요. 확인 결과는 바뀌지 않아요." step={1}>
+      <ol className={`${n.planList} ${d.planRows}`}>
         {shown.tasks.map((p, i) => {
           const isCore = view.core.includes(p.task)
           const home = p.stage === 'transfer' && !isCore ? templates().find(w => w.core.includes(p.task)) : null
@@ -364,8 +366,10 @@ export function PlanSection({ view, reason, past, saved, viewer, goal }: { view:
           )
         })}
       </ol>
+      </PopupSection>
 
       {!past && store && (
+        <PopupSection id="plan-save-h" title="내 계획으로 저장" description="조정한 내용을 확인하고 저장해 주세요." step={2}>
         <div className={n.saveBox} data-testid="plan-save-box">
           <label className={n.saveField}>
             <span>바꾼 이유</span>
@@ -395,6 +399,7 @@ export function PlanSection({ view, reason, past, saved, viewer, goal }: { view:
             </p>
           )}
         </div>
+        </PopupSection>
       )}
 
       {store && sw && sw.history.length > 0 && (

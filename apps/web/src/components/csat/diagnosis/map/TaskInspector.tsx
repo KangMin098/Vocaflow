@@ -7,7 +7,7 @@
 
 'use client'
 
-import { ArrowRight, ChevronDown, PlayCircle } from 'lucide-react'
+import { ArrowRight, ChevronDown, PlayCircle, Target, ClipboardCheck, Route, FileText } from 'lucide-react'
 import Link from 'next/link'
 
 import { track } from '@/lib/analytics/client'
@@ -40,8 +40,10 @@ import { MAINTAIN_PASSED_LABEL } from '@/lib/csat/map/v62/maintenance-state'
 import { integratedObservation, OBSERVATION_LABEL, OBSERVATION_NOTE } from '@/lib/csat/map/v4/observation'
 
 import { LearnerEvidenceSummary } from './EvidenceClaims'
+import { PopupSection } from './PopupContent'
 import { taskLabel } from './WorkspaceList'
 import u from './unified.module.css'
+import d from './detail.module.css'
 
 export const EVIDENCE_V62_LABEL: Record<InspectorEvidence, string> = {
   unmeasurable: '확인 활동 준비 중',
@@ -219,9 +221,8 @@ export function TaskInspector({ ins, view, data, past, restoreWs, planOpen, onTo
             <ul className={u.ledger}>{summary.map((x) => <li key={x} className="break-keep">{x}</li>)}</ul>
           </section>
         )}
-        <section className={u.insSec} aria-labelledby="ins-now">
-          <h3 id="ins-now" className={u.insH}>현재와 목표</h3>
-          <dl className={u.kv}>
+        <PopupSection id="ins-now" title="현재와 목표" icon={Target}>
+          <dl className={d.evidenceTable}>
             <dt>지금 근거</dt>
             <dd data-testid="inspector-evidence" data-evidence={ins.now.evidence}>{EVIDENCE_V62_LABEL[ins.now.evidence]}</dd>
             {ins.now.observed && ins.now.observed.independent > 0 && (
@@ -239,17 +240,15 @@ export function TaskInspector({ ins, view, data, past, restoreWs, planOpen, onTo
           </dl>
           {ins.now.timingHeld > 0 && <p className={u.fine} data-testid="inspector-timing-held" data-n={ins.now.timingHeld}>확인 문항 {ins.now.timingHeld}개는 해설 열람 시각과 제출 순서를 확인할 수 없어 이번 독립 확인에 반영하지 않았어요 — 틀렸다는 뜻이 아니에요.</p>}
           <p className={u.fine}>근거 상태는 실력 점수가 아니에요. 확인 전 · 보류는 부족하다는 뜻이 아니에요.</p>
-        </section>
+        </PopupSection>
 
         {view.evidence?.[t.id] && (
-          <section className={u.insSec} aria-labelledby="ins-claims">
-            <h3 id="ins-claims" className={u.insH}>기록으로 말할 수 있는 것</h3>
+          <PopupSection id="ins-claims" title="기록으로 말할 수 있는 것" icon={ClipboardCheck}>
             <LearnerEvidenceSummary e={view.evidence[t.id]!} />
-          </section>
+          </PopupSection>
         )}
 
-        <section className={u.insSec} aria-labelledby="ins-plan">
-          <h3 id="ins-plan" className={u.insH}>학습 경로 · 필요한 자료</h3>
+        <PopupSection id="ins-plan" title="학습 경로 · 필요한 자료" icon={Route}>
           {ws && home ? (
             <>
               <p className={u.p}><strong>{templateOf(home)?.name ?? ws.name}</strong> — {ws.goal}</p>
@@ -288,7 +287,7 @@ export function TaskInspector({ ins, view, data, past, restoreWs, planOpen, onTo
                 </p>
               )}
               {entry.entries.length > 0 ? (
-                <ul className={u.studyList}>
+                <ul className={`${u.studyList} ${d.examRows}`}>
                   {entry.entries.map((e) => {
                     const r = e.rationale
                     return (
@@ -298,7 +297,7 @@ export function TaskInspector({ ins, view, data, past, restoreWs, planOpen, onTo
                           className={u.studyLink}
                           data-testid="inspector-study-link"
                         >
-                          {e.item.replace('#', ' · ')}번
+                          <FileText size={17} aria-hidden="true" />{e.item.replace('#', ' · ')}번
                           <span className={u.bStatus}>{r.why.basis === 'attempted_check_item' ? '이미 풀어 본 확인 문항' : 'AI 분석 학습 예시'}</span>
                         </Link>
                         <details className={u.fine}><summary>이 기출을 보는 이유</summary><p className={u.studyWhy} data-testid="inspector-study-why">
@@ -324,7 +323,7 @@ export function TaskInspector({ ins, view, data, past, restoreWs, planOpen, onTo
               )}
             </div>
           )}
-        </section>
+        </PopupSection>
 
       </div>
 

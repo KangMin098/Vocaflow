@@ -16,6 +16,7 @@ import { wsOfTask, type WsRow } from '@/lib/csat/map/v62/workspace-list'
 import { withMapReturn } from '@/lib/csat/map-return'
 
 import { MapDialog } from './MapDialog'
+import { PopupList, PopupRow, PopupSection } from './PopupContent'
 import { BLOCKED_LABEL, EVIDENCE_V62_LABEL, NEED_V62_LABEL, TaskInspector, type ReturnRef } from './TaskInspector'
 import { WorkspaceContent } from './WorkspaceModal'
 import { TaskLearningScene } from './TaskLearningScene'
@@ -74,7 +75,9 @@ export function LearningDetailDialog({ state, ins, row, rows, view, data, past, 
           <TaskLearningScene task={ins.task.id} criterion={taskOf(ins.task.id).learner_criterion}/>
           <section className={d.recordStrip} aria-label="내 확인 상태"><Target size={18} aria-hidden="true"/><div><span data-testid="pop-evidence">{EVIDENCE_V62_LABEL[ins.now.evidence]}</span>{ins.now.need && <small>{NEED_V62_LABEL[ins.now.need]}</small>}</div><button type="button" className={d.textButton} onClick={() => selectTab('evidence')} data-testid="pop-detail">내 기록·기출 보기<ArrowRight size={14} aria-hidden="true"/></button></section>
           {ins.task.id==='v.core_meaning' && !past && <VocabLearningCard compact kind="support" taskName={title} ctx={outgoingCtx(data.v4?.saved, ins.task.id, row?.id??null)}/>}
-          <section className={d.connections} aria-labelledby="detail-workspaces"><h3 id="detail-workspaces">함께 연습할 학습 묶음</h3>{links.length ? links.map(link => { const target = rows.find(r => r.id === link.id)!; const WsIcon = wsIcon(target.id); return <button key={link.id} type="button" className={d.connection} onClick={() => onPickWorkspace(link.id)} data-testid="detail-workspace-link"><WsIcon size={19} aria-hidden="true" /><span><strong>{target.name}</strong><small>{link.link === 'core' ? '이 힘을 중심으로 연습해요' : '다른 힘과 함께 연습해요'}</small></span><ArrowRight size={14} aria-hidden="true" /></button> }) : <p data-testid="pop-no-ws">이 학습의 자료를 준비하고 있어요.</p>}</section>
+          <PopupSection id="detail-workspaces" title="함께 연습할 학습 묶음" icon={LayoutList}>
+            {links.length ? <PopupList label="연결된 학습 묶음">{links.map(link => { const target = rows.find(r => r.id === link.id)!; return <PopupRow key={link.id} icon={wsIcon(target.id)} title={target.name} description={link.link === 'core' ? '이 힘을 중심으로 연습해요' : '다른 힘과 함께 연습해요'} end={link.link === 'core' ? '중심' : '함께'} onClick={() => onPickWorkspace(link.id)} testId="detail-workspace-link" /> })}</PopupList> : <p data-testid="pop-no-ws">이 학습의 자료를 준비하고 있어요.</p>}
+          </PopupSection>
         </div>}
         {row && (!taskMode || tab==='plan') ? <>
           {tab === 'overview' && <div className={d.workspaceStrip}><strong>{row.name}</strong><StageTrack row={row} /><Amount row={row} /></div>}

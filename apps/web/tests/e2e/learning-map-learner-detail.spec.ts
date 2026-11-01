@@ -70,3 +70,30 @@ test('dark and reduced motion preserve comparison, and larger text stays inside 
   expect(await dialog.evaluate(e=>e.scrollWidth>e.clientWidth)).toBe(false)
   await expect(page.locator('[role="dialog"]')).toHaveCount(1)
 })
+
+test('workspace uses a timeline and the plan uses grouped steps inside one scroll boundary',async({page})=>{
+  const writes:string[]=[]
+  page.on('request',r=>{if(r.method()==='POST'&&new URL(r.url()).pathname.startsWith('/api/csat/'))writes.push(r.url())})
+  await page.goto(map);await page.locator('[data-node="v.contextual_sense"]').click()
+  await page.getByTestId('detail-workspace-link').first().click()
+  const dialog=page.getByTestId('ws-modal')
+  const timeline=dialog.getByRole('list',{name:'학습 순서와 준비된 문항'})
+  await expect(timeline.getByTestId('ws-stage')).toHaveCount(4)
+  await expect(dialog.getByRole('group',{name:'학습 목표',exact:true})).toBeVisible()
+  await expect(dialog.getByTestId('ws-stage').first()).toBeVisible()
+  await expect(dialog.getByRole('heading',{name:'준비된 문항',exact:true})).toHaveCount(0)
+  for(const tab of ['ws-tab-overview','detail-tab-evidence','ws-tab-plan']){
+    await page.getByTestId(tab).click()
+    await expect(page.locator('[role="dialog"]')).toHaveCount(1)
+    expect((await new AxeBuilder({page}).include('[data-testid="ws-modal"]').withTags(['wcag2a','wcag2aa','wcag21aa']).analyze()).violations).toEqual([])
+    expect(await dialog.evaluate(e=>e.scrollWidth>e.clientWidth)).toBe(false)
+  }
+  await expect(dialog.getByRole('heading',{name:'학습 순서와 분량 조정',exact:true})).toBeVisible()
+  const saveHeading=dialog.getByRole('heading',{name:'내 계획으로 저장',exact:true})
+  await saveHeading.scrollIntoViewIfNeeded();await expect(saveHeading).toBeVisible()
+  await expect(dialog.getByTestId('plan-reason')).toBeVisible()
+  await expect(dialog.getByTestId('plan-note')).toBeVisible()
+  await expect(dialog.getByRole('tab',{name:'학습계획',exact:true})).toBeVisible()
+  await expect(dialog.getByRole('button',{name:'닫기',exact:true}).last()).toBeVisible()
+  expect(writes).toEqual([])
+})
