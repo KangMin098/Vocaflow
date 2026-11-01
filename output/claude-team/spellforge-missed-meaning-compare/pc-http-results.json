@@ -1,0 +1,612 @@
+{
+  "observed_at": "2026-11-01T08:27:41.594Z",
+  "url": "http://127.0.0.1:61579/index.html",
+  "bundle_sha256": {
+    "/index.html": "df5e1d868d79a0d3d7be88dc5842201d02572bf49d28d14d3983766931b59e05",
+    "/dist/app.js": "820dbfc665b6665b45fb2cabb7cc3b5ce6ae6cd1a970fc4c9c4aea5ffbd8579d",
+    "/dist/app.css": "ce36e53093fdcf96e2533d7dca819009f9b3d1a29c68b8a0aef141ae4e52e3f4"
+  },
+  "widths": {
+    "1280": {
+      "openers": 2,
+      "blank_row_opener": 0,
+      "tab_order": [
+        "철자 확인",
+        "sf-miss-retype-open",
+        "sf-miss-meaning-open"
+      ],
+      "opener_focus": {
+        "testid": "sf-miss-meaning-open",
+        "text": "영어 보고 뜻 떠올리기",
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "outlineColor": "rgb(15, 37, 64)",
+        "boxShadow": "none",
+        "inRow": true,
+        "expected": "sf-miss-meaning-open",
+        "judged": {
+          "outline": true,
+          "shadow": false,
+          "visible": true
+        },
+        "ok": true
+      },
+      "after_open": {
+        "draft_focus": {
+          "testid": "sf-miss-meaning-draft",
+          "text": "",
+          "outlineStyle": "solid",
+          "outlineWidth": "2px",
+          "outlineColor": "rgb(15, 37, 64)",
+          "boxShadow": "none",
+          "inRow": true,
+          "expected": "sf-miss-meaning-draft",
+          "judged": {
+            "outline": true,
+            "shadow": false,
+            "visible": true
+          },
+          "ok": true
+        },
+        "word": "resilient",
+        "retype": 0,
+        "first_error": 0,
+        "old_meaning_visible": 0,
+        "other_row_normal": 1
+      },
+      "ime_enter_result": 0,
+      "ime_value": "회복 <b>x</b> & 탄력",
+      "reveal_focus": {
+        "testid": "sf-miss-meaning-reveal",
+        "text": "등록된 뜻과 견주기",
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "outlineColor": "rgb(15, 37, 64)",
+        "boxShadow": "none",
+        "inRow": true,
+        "expected": "sf-miss-meaning-reveal",
+        "judged": {
+          "outline": true,
+          "shadow": false,
+          "visible": true
+        },
+        "ok": true
+      },
+      "revealed": {
+        "own": "회복 <b>x</b> & 탄력",
+        "registered": "어려움이나 충격을 겪은 뒤에도 원래 상태로 빠르게 되돌아오는 힘이 있는, 아주 긴 등록 뜻 설명이 줄바꿈되는지 보는 문장",
+        "escaped": true,
+        "grade_words": 0
+      },
+      "same_source": {
+        "draft": "회복 <b>x</b> & 탄력",
+        "result": 1
+      },
+      "close_focus": {
+        "testid": "sf-miss-meaning-close",
+        "text": "뜻 떠올리기 닫기",
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "outlineColor": "rgb(15, 37, 64)",
+        "boxShadow": "none",
+        "inRow": true,
+        "expected": "sf-miss-meaning-close",
+        "judged": {
+          "outline": true,
+          "shadow": false,
+          "visible": true
+        },
+        "ok": true
+      },
+      "after_close": {
+        "meaning": 0,
+        "retype_open": 1,
+        "first_error_hidden": true,
+        "focus": {
+          "testid": "sf-miss-meaning-open",
+          "text": "영어 보고 뜻 떠올리기",
+          "outlineStyle": "solid",
+          "outlineWidth": "2px",
+          "outlineColor": "rgb(15, 37, 64)",
+          "boxShadow": "none",
+          "inRow": true,
+          "expected": "sf-miss-meaning-open",
+          "judged": {
+            "outline": true,
+            "shadow": false,
+            "visible": true
+          },
+          "ok": true
+        }
+      },
+      "empty": {
+        "own": "쓰지 않음",
+        "registered": "소중히 여기다"
+      },
+      "exclusive_open": {
+        "retype": 0,
+        "meaning": 1
+      },
+      "exclusive_close": {
+        "retype_input": 0,
+        "meaning": 0
+      },
+      "identity_change_first_paint": {
+        "meaning": 0,
+        "opener": 1
+      },
+      "new_identity_draft_empty": true,
+      "stale": {
+        "meaning": 1,
+        "draft": "B 초안",
+        "result": 0,
+        "focus": "sf-miss-meaning-draft"
+      },
+      "revoked": {
+        "result": 0,
+        "draft": "B 초안",
+        "still_open": 1,
+        "focus": "sf-miss-meaning-draft"
+      },
+      "restored_same": {
+        "draft": "B 초안"
+      },
+      "new_key": {
+        "meaning": 0,
+        "openers": 2
+      },
+      "avail_off": {
+        "meaning": 0
+      },
+      "avail_restored": {
+        "meaning": 0,
+        "openers": 2,
+        "focus": null
+      },
+      "reopen_after_restore_empty": true,
+      "aba": {
+        "meaning": 0,
+        "openers": 2,
+        "focus": null
+      },
+      "sizes": [
+        [
+          "sf-miss-meaning-draft",
+          44
+        ],
+        [
+          "sf-miss-meaning-reveal",
+          44
+        ],
+        [
+          "sf-miss-meaning-close",
+          44
+        ],
+        [
+          null,
+          44
+        ],
+        [
+          "sf-miss-retype-open",
+          44
+        ],
+        [
+          "sf-miss-meaning-open",
+          44
+        ],
+        [
+          null,
+          44
+        ],
+        [
+          "sf-miss-retype-open",
+          44
+        ]
+      ],
+      "overflow": {
+        "doc": false,
+        "rows": []
+      },
+      "scores": 1,
+      "external_requests": [],
+      "page_errors": []
+    },
+    "1440": {
+      "openers": 2,
+      "blank_row_opener": 0,
+      "tab_order": [
+        "철자 확인",
+        "sf-miss-retype-open",
+        "sf-miss-meaning-open"
+      ],
+      "opener_focus": {
+        "testid": "sf-miss-meaning-open",
+        "text": "영어 보고 뜻 떠올리기",
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "outlineColor": "rgb(15, 37, 64)",
+        "boxShadow": "none",
+        "inRow": true,
+        "expected": "sf-miss-meaning-open",
+        "judged": {
+          "outline": true,
+          "shadow": false,
+          "visible": true
+        },
+        "ok": true
+      },
+      "after_open": {
+        "draft_focus": {
+          "testid": "sf-miss-meaning-draft",
+          "text": "",
+          "outlineStyle": "solid",
+          "outlineWidth": "2px",
+          "outlineColor": "rgb(15, 37, 64)",
+          "boxShadow": "none",
+          "inRow": true,
+          "expected": "sf-miss-meaning-draft",
+          "judged": {
+            "outline": true,
+            "shadow": false,
+            "visible": true
+          },
+          "ok": true
+        },
+        "word": "resilient",
+        "retype": 0,
+        "first_error": 0,
+        "old_meaning_visible": 0,
+        "other_row_normal": 1
+      },
+      "ime_enter_result": 0,
+      "ime_value": "회복 <b>x</b> & 탄력",
+      "reveal_focus": {
+        "testid": "sf-miss-meaning-reveal",
+        "text": "등록된 뜻과 견주기",
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "outlineColor": "rgb(15, 37, 64)",
+        "boxShadow": "none",
+        "inRow": true,
+        "expected": "sf-miss-meaning-reveal",
+        "judged": {
+          "outline": true,
+          "shadow": false,
+          "visible": true
+        },
+        "ok": true
+      },
+      "revealed": {
+        "own": "회복 <b>x</b> & 탄력",
+        "registered": "어려움이나 충격을 겪은 뒤에도 원래 상태로 빠르게 되돌아오는 힘이 있는, 아주 긴 등록 뜻 설명이 줄바꿈되는지 보는 문장",
+        "escaped": true,
+        "grade_words": 0
+      },
+      "same_source": {
+        "draft": "회복 <b>x</b> & 탄력",
+        "result": 1
+      },
+      "close_focus": {
+        "testid": "sf-miss-meaning-close",
+        "text": "뜻 떠올리기 닫기",
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "outlineColor": "rgb(15, 37, 64)",
+        "boxShadow": "none",
+        "inRow": true,
+        "expected": "sf-miss-meaning-close",
+        "judged": {
+          "outline": true,
+          "shadow": false,
+          "visible": true
+        },
+        "ok": true
+      },
+      "after_close": {
+        "meaning": 0,
+        "retype_open": 1,
+        "first_error_hidden": true,
+        "focus": {
+          "testid": "sf-miss-meaning-open",
+          "text": "영어 보고 뜻 떠올리기",
+          "outlineStyle": "solid",
+          "outlineWidth": "2px",
+          "outlineColor": "rgb(15, 37, 64)",
+          "boxShadow": "none",
+          "inRow": true,
+          "expected": "sf-miss-meaning-open",
+          "judged": {
+            "outline": true,
+            "shadow": false,
+            "visible": true
+          },
+          "ok": true
+        }
+      },
+      "empty": {
+        "own": "쓰지 않음",
+        "registered": "소중히 여기다"
+      },
+      "exclusive_open": {
+        "retype": 0,
+        "meaning": 1
+      },
+      "exclusive_close": {
+        "retype_input": 0,
+        "meaning": 0
+      },
+      "identity_change_first_paint": {
+        "meaning": 0,
+        "opener": 1
+      },
+      "new_identity_draft_empty": true,
+      "stale": {
+        "meaning": 1,
+        "draft": "B 초안",
+        "result": 0,
+        "focus": "sf-miss-meaning-draft"
+      },
+      "revoked": {
+        "result": 0,
+        "draft": "B 초안",
+        "still_open": 1,
+        "focus": "sf-miss-meaning-draft"
+      },
+      "restored_same": {
+        "draft": "B 초안"
+      },
+      "new_key": {
+        "meaning": 0,
+        "openers": 2
+      },
+      "avail_off": {
+        "meaning": 0
+      },
+      "avail_restored": {
+        "meaning": 0,
+        "openers": 2,
+        "focus": null
+      },
+      "reopen_after_restore_empty": true,
+      "aba": {
+        "meaning": 0,
+        "openers": 2,
+        "focus": null
+      },
+      "sizes": [
+        [
+          "sf-miss-meaning-draft",
+          44
+        ],
+        [
+          "sf-miss-meaning-reveal",
+          44
+        ],
+        [
+          "sf-miss-meaning-close",
+          44
+        ],
+        [
+          null,
+          44
+        ],
+        [
+          "sf-miss-retype-open",
+          44
+        ],
+        [
+          "sf-miss-meaning-open",
+          44
+        ],
+        [
+          null,
+          44
+        ],
+        [
+          "sf-miss-retype-open",
+          44
+        ]
+      ],
+      "overflow": {
+        "doc": false,
+        "rows": []
+      },
+      "scores": 1,
+      "external_requests": [],
+      "page_errors": []
+    }
+  },
+  "checks": [
+    {
+      "width": 1280,
+      "name": "opener only on rows with capability + meaning (2 of 3)",
+      "ok": true
+    },
+    {
+      "width": 1280,
+      "name": "Tab order retype opener -> meaning opener, opener visible focus",
+      "ok": true
+    },
+    {
+      "width": 1280,
+      "name": "open replaces meaning/first error/retype; English word; draft focused visibly",
+      "ok": true
+    },
+    {
+      "width": 1280,
+      "name": "IME composing Enter does not reveal; composed text kept",
+      "ok": true
+    },
+    {
+      "width": 1280,
+      "name": "reveal visible focus; Enter shows escaped draft + registered meaning, no grade",
+      "ok": true
+    },
+    {
+      "width": 1280,
+      "name": "same-source rerender/copies retain draft + reveal",
+      "ok": true
+    },
+    {
+      "width": 1280,
+      "name": "close restores normal row and focuses opener visibly",
+      "ok": true
+    },
+    {
+      "width": 1280,
+      "name": "empty draft shows 쓰지 않음",
+      "ok": true
+    },
+    {
+      "width": 1280,
+      "name": "mutually exclusive with retype",
+      "ok": true
+    },
+    {
+      "width": 1280,
+      "name": "identity change resets before first paint; new draft empty",
+      "ok": true
+    },
+    {
+      "width": 1280,
+      "name": "stale close/reveal A inert on B",
+      "ok": true
+    },
+    {
+      "width": 1280,
+      "name": "revoked capability: no reveal/edit/close/focus move",
+      "ok": true
+    },
+    {
+      "width": 1280,
+      "name": "new session key closes; old close inert",
+      "ok": true
+    },
+    {
+      "width": 1280,
+      "name": "availability off->on: stays closed, no focus move, deliberate reopen starts empty",
+      "ok": true
+    },
+    {
+      "width": 1280,
+      "name": "A->B->A: stays closed; stale A close moves no focus",
+      "ok": true
+    },
+    {
+      "width": 1280,
+      "name": ">=44px controls",
+      "ok": true
+    },
+    {
+      "width": 1280,
+      "name": "no overflow",
+      "ok": true
+    },
+    {
+      "width": 1280,
+      "name": "score callback once, 0 extra",
+      "ok": true
+    },
+    {
+      "width": 1280,
+      "name": "no external requests / page errors",
+      "ok": true
+    },
+    {
+      "width": 1440,
+      "name": "opener only on rows with capability + meaning (2 of 3)",
+      "ok": true
+    },
+    {
+      "width": 1440,
+      "name": "Tab order retype opener -> meaning opener, opener visible focus",
+      "ok": true
+    },
+    {
+      "width": 1440,
+      "name": "open replaces meaning/first error/retype; English word; draft focused visibly",
+      "ok": true
+    },
+    {
+      "width": 1440,
+      "name": "IME composing Enter does not reveal; composed text kept",
+      "ok": true
+    },
+    {
+      "width": 1440,
+      "name": "reveal visible focus; Enter shows escaped draft + registered meaning, no grade",
+      "ok": true
+    },
+    {
+      "width": 1440,
+      "name": "same-source rerender/copies retain draft + reveal",
+      "ok": true
+    },
+    {
+      "width": 1440,
+      "name": "close restores normal row and focuses opener visibly",
+      "ok": true
+    },
+    {
+      "width": 1440,
+      "name": "empty draft shows 쓰지 않음",
+      "ok": true
+    },
+    {
+      "width": 1440,
+      "name": "mutually exclusive with retype",
+      "ok": true
+    },
+    {
+      "width": 1440,
+      "name": "identity change resets before first paint; new draft empty",
+      "ok": true
+    },
+    {
+      "width": 1440,
+      "name": "stale close/reveal A inert on B",
+      "ok": true
+    },
+    {
+      "width": 1440,
+      "name": "revoked capability: no reveal/edit/close/focus move",
+      "ok": true
+    },
+    {
+      "width": 1440,
+      "name": "new session key closes; old close inert",
+      "ok": true
+    },
+    {
+      "width": 1440,
+      "name": "availability off->on: stays closed, no focus move, deliberate reopen starts empty",
+      "ok": true
+    },
+    {
+      "width": 1440,
+      "name": "A->B->A: stays closed; stale A close moves no focus",
+      "ok": true
+    },
+    {
+      "width": 1440,
+      "name": ">=44px controls",
+      "ok": true
+    },
+    {
+      "width": 1440,
+      "name": "no overflow",
+      "ok": true
+    },
+    {
+      "width": 1440,
+      "name": "score callback once, 0 extra",
+      "ok": true
+    },
+    {
+      "width": 1440,
+      "name": "no external requests / page errors",
+      "ok": true
+    }
+  ],
+  "pass": true
+}
