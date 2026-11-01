@@ -343,10 +343,13 @@ export async function handleTrialLink(req: Request, deps: TrialLinkDeps): Promis
       }
 
       case 'abandon': {
-        if (!head.value) return json({ ok: true, status: 'abandoned' }, 200, [cookieClear(TRIAL_HEAD_COOKIE)])
+        // F02: 이 브라우저의 연결 흐름 종료 — 성공하면 머리 · 대기 쿠키를 **둘 다** 지운다.
+        //   남의 대기 핸들 · 원장 · 기록은 건드리지 않는다(decline · claim · withdraw 없음). 이미 계정에 연결된 기록도 그대로다.
+        const exit = [cookieClear(TRIAL_HEAD_COOKIE), cookieClear(TRIAL_PENDING_COOKIE)]
+        if (!head.value) return json({ ok: true, status: 'abandoned' }, 200, exit)
         const r = await deps.makeStore().abandon({ headHash: hashTrialSecret(head.value) })
         if (!r.ok && r.code !== 'no_chain') return fail(r.code, [cookieClear(TRIAL_HEAD_COOKIE)])
-        return json({ ok: true, status: 'abandoned' }, 200, [cookieClear(TRIAL_HEAD_COOKIE)])
+        return json({ ok: true, status: 'abandoned' }, 200, exit)
       }
     }
   } catch (e) {

@@ -5,7 +5,7 @@ import { describe, expect, it, vi } from 'vitest'
 
 import { TRIAL_EXCERPT_SHA256, TRIAL_ITEM_ID } from '../reading-trial'
 import { TokenBucketLimiter } from '../rate-limit'
-import { TRIAL_HEAD_COOKIE, createTrialLinkFetchClient, isTrialLinkServerEnabled } from '../trial-link-contract'
+import { TRIAL_HEAD_COOKIE, TRIAL_PENDING_COOKIE, createTrialLinkFetchClient, isTrialLinkServerEnabled } from '../trial-link-contract'
 import { handleTrialLink, readHostCookie, type TrialLinkDeps } from '../trial-link-server'
 import { TrialStoreUnavailable, createRpcTrialLinkStore, type TrialLinkStore } from '../trial-link-store'
 
@@ -167,5 +167,56 @@ describe('P01 성공 모양 검사', () => {
     const rec = { ok: true, recordId: 'r', recordedAt: T, version: 1, correct: true, answerKey: { explanation_ko: 'x' }, responseCount: 1, assistance: 'guided' }
     expect(await createTrialLinkFetchClient(respond(rec)).record(CHOICE)).toEqual(rec)
     expect(await createTrialLinkFetchClient(respond({ ...rec, assistance: 'independent' })).record(CHOICE)).toEqual({ ok: false, code: 'store_unavailable' })
+  })
+})
+
+describe('F02 로컬 종료(abandon)는 머리 · 대기 쿠키를 둘 다 지운다', () => {
+  const H = 'a'.repeat(43)
+  const P = 'p'.repeat(43)
+  const cleared = (res: Response) =>
+    res.headers
+      .getSetCookie()
+      .filter((c) => /Max-Age=0/.test(c))
+      .map((c) => c.slice(0, c.indexOf('=')))
+      .sort()
+  function storeWith(abandon: TrialLinkStore['abandon']) {
+    const calls: string[] = []
+    const store = new Proxy({} as TrialLinkStore, {
+      get: (_t, k: string) => {
+        if (k === 'abandon') return (a: { headHash: string }) => (calls.push('abandon'), abandon(a))
+        return () => {
+          calls.push(k)
+          throw new Error(`unexpected ${k}`)
+        }
+      },
+    })
+    return { store, calls }
+  }
+  it('머리 없음 + 다른 계정 대기 쿠키 → 둘 다 삭제 · 저장소 연산 없음', async () => {
+    const { deps, makeStore } = mkDeps()
+    const res = await handleTrialLink(req({ op: 'abandon' }, { origin: ORIGIN, cookie: `${TRIAL_PENDING_COOKIE}=${P}` }), deps)
+    expect(await res.json()).toEqual({ ok: true, status: 'abandoned' })
+    expect(cleared(res)).toEqual([TRIAL_HEAD_COOKIE, TRIAL_PENDING_COOKIE].sort())
+    expect(makeStore).not.toHaveBeenCalled()
+  })
+  it.each([
+    ['정상 머리', { ok: true } as const],
+    ['허용된 no_chain', { ok: false, code: 'no_chain' } as const],
+  ])('%s 종료 → 둘 다 삭제 · abandon RPC 한 번만', async (_n, outcome) => {
+    const { store, calls } = storeWith(async () => outcome)
+    const { deps } = mkDeps({ makeStore: () => store })
+    const res = await handleTrialLink(req({ op: 'abandon' }, { origin: ORIGIN, cookie: `${TRIAL_HEAD_COOKIE}=${H}; ${TRIAL_PENDING_COOKIE}=${P}` }), deps)
+    expect(res.status).toBe(200)
+    expect(cleared(res)).toEqual([TRIAL_HEAD_COOKIE, TRIAL_PENDING_COOKIE].sort())
+    expect(calls).toEqual(['abandon'])
+  })
+  it('저장소 실패는 성공이 아니다 — 503 · 대기 쿠키 유지', async () => {
+    const { store } = storeWith(async () => {
+      throw new TrialStoreUnavailable('fit_trial_abandon')
+    })
+    const { deps } = mkDeps({ makeStore: () => store })
+    const res = await handleTrialLink(req({ op: 'abandon' }, { origin: ORIGIN, cookie: `${TRIAL_HEAD_COOKIE}=${H}; ${TRIAL_PENDING_COOKIE}=${P}` }), deps)
+    expect(res.status).toBe(503)
+    expect(res.headers.get('set-cookie')).toBeNull()
   })
 })
