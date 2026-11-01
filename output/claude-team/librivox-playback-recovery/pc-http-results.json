@@ -1,0 +1,541 @@
+{
+  "mode": "change",
+  "media": "FAKE — HTMLMediaElement.play/pause/load/paused overridden in page; no real audio decoded or heard",
+  "url": "http://127.0.0.1:63446/index.html",
+  "observed_at": "2026-11-01T09:11:54.347Z",
+  "viewports": {
+    "1280": {
+      "checks": [
+        {
+          "name": "manual reject handled (no unhandledrejection) + role=status feedback + retry",
+          "pass": true,
+          "detail": {
+            "status": "원어민 음성을 재생하지 못했어요. 브라우저가 재생을 막았거나 파일을 불러오지 못했을 수 있어요. 다시 시도",
+            "retry": true,
+            "media": {
+              "mode": "reject",
+              "plays": [
+                "/fake-media/a1.mp3"
+              ],
+              "loads": 0,
+              "pending": 0,
+              "unhandled": 0,
+              "fetch": 0,
+              "xhr": 0,
+              "storage": 0
+            },
+            "src": "/fake-media/a1.mp3"
+          }
+        },
+        {
+          "name": "no auto-retry loop after failure",
+          "pass": true,
+          "detail": {
+            "mode": "reject",
+            "plays": [
+              "/fake-media/a1.mp3"
+            ],
+            "loads": 0,
+            "pending": 0,
+            "unhandled": 0,
+            "fetch": 0,
+            "xhr": 0,
+            "storage": 0
+          }
+        },
+        {
+          "name": "Tab reaches retry · strict visible focus · ≥44px",
+          "pass": true,
+          "detail": {
+            "tag": "BUTTON",
+            "text": "다시 시도",
+            "label": null,
+            "testid": "librivox-retry",
+            "visible": true,
+            "outline": "solid 2px rgba(0, 0, 0, 0)",
+            "shadow": "rgb(251, 250, 246) 0px 0px 0px 2px, rgb(15, 37, 64) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+            "h": 44,
+            "w": 103.21875
+          }
+        },
+        {
+          "name": "no horizontal overflow",
+          "pass": true,
+          "detail": {
+            "doc": 0,
+            "status": 0
+          }
+        },
+        {
+          "name": "Enter retry: one play of SAME current source, feedback cleared, playing",
+          "pass": true,
+          "detail": {
+            "m": {
+              "mode": "resolve",
+              "plays": [
+                "/fake-media/a1.mp3",
+                "/fake-media/a1.mp3"
+              ],
+              "loads": 0,
+              "pending": 0,
+              "unhandled": 0,
+              "fetch": 0,
+              "xhr": 0,
+              "storage": 0
+            },
+            "status": ""
+          }
+        },
+        {
+          "name": "auto-next reject: handled, feedback for part 2",
+          "pass": true,
+          "detail": {
+            "m": {
+              "mode": "reject",
+              "plays": [
+                "/fake-media/a1.mp3",
+                "/fake-media/a1.mp3",
+                "/fake-media/a2.mp3"
+              ],
+              "loads": 0,
+              "pending": 0,
+              "unhandled": 0,
+              "fetch": 0,
+              "xhr": 0,
+              "storage": 0
+            },
+            "status": "원어민 음성을 재생하지 못했어요. 브라우저가 재생을 막았거나 파일을 불러오지 못했을 수 있어요. 다시 시도"
+          }
+        },
+        {
+          "name": "auto-next: no loop",
+          "pass": true
+        },
+        {
+          "name": "Space retry plays same part 2",
+          "pass": true,
+          "detail": {
+            "mode": "resolve",
+            "plays": [
+              "/fake-media/a1.mp3",
+              "/fake-media/a1.mp3",
+              "/fake-media/a2.mp3",
+              "/fake-media/a2.mp3"
+            ],
+            "loads": 0,
+            "pending": 0,
+            "unhandled": 0,
+            "fetch": 0,
+            "xhr": 0,
+            "storage": 0
+          }
+        },
+        {
+          "name": "native media error → feedback",
+          "pass": true,
+          "detail": "원어민 음성을 재생하지 못했어요. 브라우저가 재생을 막았거나 파일을 불러오지 못했을 수 있어요. 다시 시도"
+        },
+        {
+          "name": "native-error retry: load+play same source once",
+          "pass": true,
+          "detail": {
+            "mode": "resolve",
+            "plays": [
+              "/fake-media/a1.mp3",
+              "/fake-media/a1.mp3",
+              "/fake-media/a2.mp3",
+              "/fake-media/a2.mp3",
+              "/fake-media/a2.mp3"
+            ],
+            "loads": 1,
+            "pending": 0,
+            "unhandled": 0,
+            "fetch": 0,
+            "xhr": 0,
+            "storage": 0
+          }
+        },
+        {
+          "name": "stale A rejection after chapter B: no B failure, no restart",
+          "pass": true,
+          "detail": {
+            "m": {
+              "mode": "defer",
+              "plays": [
+                "/fake-media/a1.mp3",
+                "/fake-media/a1.mp3",
+                "/fake-media/a2.mp3",
+                "/fake-media/a2.mp3",
+                "/fake-media/a2.mp3",
+                "/fake-media/a2.mp3"
+              ],
+              "loads": 1,
+              "pending": 0,
+              "unhandled": 0,
+              "fetch": 0,
+              "xhr": 0,
+              "storage": 0
+            },
+            "status": ""
+          }
+        },
+        {
+          "name": "stale rejection after source browser: no failure on return, no restart",
+          "pass": true,
+          "detail": {
+            "m": {
+              "mode": "defer",
+              "plays": [
+                "/fake-media/a1.mp3",
+                "/fake-media/a1.mp3",
+                "/fake-media/a2.mp3",
+                "/fake-media/a2.mp3",
+                "/fake-media/a2.mp3",
+                "/fake-media/a2.mp3",
+                "/fake-media/b1.mp3"
+              ],
+              "loads": 1,
+              "pending": 0,
+              "unhandled": 0,
+              "fetch": 0,
+              "xhr": 0,
+              "storage": 0
+            },
+            "status": ""
+          }
+        },
+        {
+          "name": "stale rejection after unmount: nothing (no error/unhandled/restart)",
+          "pass": true,
+          "detail": {
+            "m": {
+              "mode": "defer",
+              "plays": [
+                "/fake-media/a1.mp3",
+                "/fake-media/a1.mp3",
+                "/fake-media/a2.mp3",
+                "/fake-media/a2.mp3",
+                "/fake-media/a2.mp3",
+                "/fake-media/a2.mp3",
+                "/fake-media/b1.mp3",
+                "/fake-media/b1.mp3"
+              ],
+              "loads": 1,
+              "pending": 0,
+              "unhandled": 0,
+              "fetch": 0,
+              "xhr": 0,
+              "storage": 0
+            },
+            "errors": []
+          }
+        },
+        {
+          "name": "failure UI made no fetch/xhr/storage writes",
+          "pass": true,
+          "detail": {
+            "mode": "defer",
+            "plays": [
+              "/fake-media/a1.mp3",
+              "/fake-media/a1.mp3",
+              "/fake-media/a2.mp3",
+              "/fake-media/a2.mp3",
+              "/fake-media/a2.mp3",
+              "/fake-media/a2.mp3",
+              "/fake-media/b1.mp3",
+              "/fake-media/b1.mp3"
+            ],
+            "loads": 1,
+            "pending": 0,
+            "unhandled": 0,
+            "fetch": 0,
+            "xhr": 0,
+            "storage": 0
+          }
+        },
+        {
+          "name": "no external requests · no media file fetched from server",
+          "pass": true,
+          "detail": {
+            "external": [],
+            "served": []
+          }
+        },
+        {
+          "name": "no page errors",
+          "pass": true,
+          "detail": []
+        }
+      ],
+      "pass": 16,
+      "fail": 0
+    },
+    "1440": {
+      "checks": [
+        {
+          "name": "manual reject handled (no unhandledrejection) + role=status feedback + retry",
+          "pass": true,
+          "detail": {
+            "status": "원어민 음성을 재생하지 못했어요. 브라우저가 재생을 막았거나 파일을 불러오지 못했을 수 있어요. 다시 시도",
+            "retry": true,
+            "media": {
+              "mode": "reject",
+              "plays": [
+                "/fake-media/a1.mp3"
+              ],
+              "loads": 0,
+              "pending": 0,
+              "unhandled": 0,
+              "fetch": 0,
+              "xhr": 0,
+              "storage": 0
+            },
+            "src": "/fake-media/a1.mp3"
+          }
+        },
+        {
+          "name": "no auto-retry loop after failure",
+          "pass": true,
+          "detail": {
+            "mode": "reject",
+            "plays": [
+              "/fake-media/a1.mp3"
+            ],
+            "loads": 0,
+            "pending": 0,
+            "unhandled": 0,
+            "fetch": 0,
+            "xhr": 0,
+            "storage": 0
+          }
+        },
+        {
+          "name": "Tab reaches retry · strict visible focus · ≥44px",
+          "pass": true,
+          "detail": {
+            "tag": "BUTTON",
+            "text": "다시 시도",
+            "label": null,
+            "testid": "librivox-retry",
+            "visible": true,
+            "outline": "solid 2px rgba(0, 0, 0, 0)",
+            "shadow": "rgb(251, 250, 246) 0px 0px 0px 2px, rgb(15, 37, 64) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+            "h": 44,
+            "w": 103.21875
+          }
+        },
+        {
+          "name": "no horizontal overflow",
+          "pass": true,
+          "detail": {
+            "doc": 0,
+            "status": 0
+          }
+        },
+        {
+          "name": "Enter retry: one play of SAME current source, feedback cleared, playing",
+          "pass": true,
+          "detail": {
+            "m": {
+              "mode": "resolve",
+              "plays": [
+                "/fake-media/a1.mp3",
+                "/fake-media/a1.mp3"
+              ],
+              "loads": 0,
+              "pending": 0,
+              "unhandled": 0,
+              "fetch": 0,
+              "xhr": 0,
+              "storage": 0
+            },
+            "status": ""
+          }
+        },
+        {
+          "name": "auto-next reject: handled, feedback for part 2",
+          "pass": true,
+          "detail": {
+            "m": {
+              "mode": "reject",
+              "plays": [
+                "/fake-media/a1.mp3",
+                "/fake-media/a1.mp3",
+                "/fake-media/a2.mp3"
+              ],
+              "loads": 0,
+              "pending": 0,
+              "unhandled": 0,
+              "fetch": 0,
+              "xhr": 0,
+              "storage": 0
+            },
+            "status": "원어민 음성을 재생하지 못했어요. 브라우저가 재생을 막았거나 파일을 불러오지 못했을 수 있어요. 다시 시도"
+          }
+        },
+        {
+          "name": "auto-next: no loop",
+          "pass": true
+        },
+        {
+          "name": "Space retry plays same part 2",
+          "pass": true,
+          "detail": {
+            "mode": "resolve",
+            "plays": [
+              "/fake-media/a1.mp3",
+              "/fake-media/a1.mp3",
+              "/fake-media/a2.mp3",
+              "/fake-media/a2.mp3"
+            ],
+            "loads": 0,
+            "pending": 0,
+            "unhandled": 0,
+            "fetch": 0,
+            "xhr": 0,
+            "storage": 0
+          }
+        },
+        {
+          "name": "native media error → feedback",
+          "pass": true,
+          "detail": "원어민 음성을 재생하지 못했어요. 브라우저가 재생을 막았거나 파일을 불러오지 못했을 수 있어요. 다시 시도"
+        },
+        {
+          "name": "native-error retry: load+play same source once",
+          "pass": true,
+          "detail": {
+            "mode": "resolve",
+            "plays": [
+              "/fake-media/a1.mp3",
+              "/fake-media/a1.mp3",
+              "/fake-media/a2.mp3",
+              "/fake-media/a2.mp3",
+              "/fake-media/a2.mp3"
+            ],
+            "loads": 1,
+            "pending": 0,
+            "unhandled": 0,
+            "fetch": 0,
+            "xhr": 0,
+            "storage": 0
+          }
+        },
+        {
+          "name": "stale A rejection after chapter B: no B failure, no restart",
+          "pass": true,
+          "detail": {
+            "m": {
+              "mode": "defer",
+              "plays": [
+                "/fake-media/a1.mp3",
+                "/fake-media/a1.mp3",
+                "/fake-media/a2.mp3",
+                "/fake-media/a2.mp3",
+                "/fake-media/a2.mp3",
+                "/fake-media/a2.mp3"
+              ],
+              "loads": 1,
+              "pending": 0,
+              "unhandled": 0,
+              "fetch": 0,
+              "xhr": 0,
+              "storage": 0
+            },
+            "status": ""
+          }
+        },
+        {
+          "name": "stale rejection after source browser: no failure on return, no restart",
+          "pass": true,
+          "detail": {
+            "m": {
+              "mode": "defer",
+              "plays": [
+                "/fake-media/a1.mp3",
+                "/fake-media/a1.mp3",
+                "/fake-media/a2.mp3",
+                "/fake-media/a2.mp3",
+                "/fake-media/a2.mp3",
+                "/fake-media/a2.mp3",
+                "/fake-media/b1.mp3"
+              ],
+              "loads": 1,
+              "pending": 0,
+              "unhandled": 0,
+              "fetch": 0,
+              "xhr": 0,
+              "storage": 0
+            },
+            "status": ""
+          }
+        },
+        {
+          "name": "stale rejection after unmount: nothing (no error/unhandled/restart)",
+          "pass": true,
+          "detail": {
+            "m": {
+              "mode": "defer",
+              "plays": [
+                "/fake-media/a1.mp3",
+                "/fake-media/a1.mp3",
+                "/fake-media/a2.mp3",
+                "/fake-media/a2.mp3",
+                "/fake-media/a2.mp3",
+                "/fake-media/a2.mp3",
+                "/fake-media/b1.mp3",
+                "/fake-media/b1.mp3"
+              ],
+              "loads": 1,
+              "pending": 0,
+              "unhandled": 0,
+              "fetch": 0,
+              "xhr": 0,
+              "storage": 0
+            },
+            "errors": []
+          }
+        },
+        {
+          "name": "failure UI made no fetch/xhr/storage writes",
+          "pass": true,
+          "detail": {
+            "mode": "defer",
+            "plays": [
+              "/fake-media/a1.mp3",
+              "/fake-media/a1.mp3",
+              "/fake-media/a2.mp3",
+              "/fake-media/a2.mp3",
+              "/fake-media/a2.mp3",
+              "/fake-media/a2.mp3",
+              "/fake-media/b1.mp3",
+              "/fake-media/b1.mp3"
+            ],
+            "loads": 1,
+            "pending": 0,
+            "unhandled": 0,
+            "fetch": 0,
+            "xhr": 0,
+            "storage": 0
+          }
+        },
+        {
+          "name": "no external requests · no media file fetched from server",
+          "pass": true,
+          "detail": {
+            "external": [],
+            "served": []
+          }
+        },
+        {
+          "name": "no page errors",
+          "pass": true,
+          "detail": []
+        }
+      ],
+      "pass": 16,
+      "fail": 0
+    }
+  },
+  "failed": 0
+}

@@ -1,0 +1,123 @@
+{
+  "mode": "baseline",
+  "media": "FAKE — HTMLMediaElement.play/pause/load/paused overridden in page; no real audio decoded or heard",
+  "url": "http://127.0.0.1:61923/index.html",
+  "observed_at": "2026-11-01T09:11:11.592Z",
+  "viewports": {
+    "1280": {
+      "manual_reject": {
+        "status": "",
+        "retry": false,
+        "media": {
+          "mode": "reject",
+          "plays": [
+            "/fake-media/a1.mp3"
+          ],
+          "loads": 0,
+          "pending": 0,
+          "unhandled": 1,
+          "fetch": 0,
+          "xhr": 0,
+          "storage": 0
+        },
+        "src": "/fake-media/a1.mp3"
+      },
+      "auto_next_reject": {
+        "status": "",
+        "media": {
+          "mode": "reject",
+          "plays": [
+            "/fake-media/a1.mp3",
+            "/fake-media/a1.mp3",
+            "/fake-media/a2.mp3"
+          ],
+          "loads": 0,
+          "pending": 0,
+          "unhandled": 1,
+          "fetch": 0,
+          "xhr": 0,
+          "storage": 0
+        },
+        "src": "/fake-media/a2.mp3"
+      },
+      "native_error": {
+        "status": "",
+        "media": {
+          "mode": "reject",
+          "plays": [
+            "/fake-media/a1.mp3",
+            "/fake-media/a1.mp3",
+            "/fake-media/a2.mp3"
+          ],
+          "loads": 0,
+          "pending": 0,
+          "unhandled": 1,
+          "fetch": 0,
+          "xhr": 0,
+          "storage": 0
+        }
+      },
+      "errors": [
+        "NotAllowedError: fake: not allowed"
+      ]
+    },
+    "1440": {
+      "manual_reject": {
+        "status": "",
+        "retry": false,
+        "media": {
+          "mode": "reject",
+          "plays": [
+            "/fake-media/a1.mp3"
+          ],
+          "loads": 0,
+          "pending": 0,
+          "unhandled": 1,
+          "fetch": 0,
+          "xhr": 0,
+          "storage": 0
+        },
+        "src": "/fake-media/a1.mp3"
+      },
+      "auto_next_reject": {
+        "status": "",
+        "media": {
+          "mode": "reject",
+          "plays": [
+            "/fake-media/a1.mp3",
+            "/fake-media/a1.mp3",
+            "/fake-media/a2.mp3"
+          ],
+          "loads": 0,
+          "pending": 0,
+          "unhandled": 1,
+          "fetch": 0,
+          "xhr": 0,
+          "storage": 0
+        },
+        "src": "/fake-media/a2.mp3"
+      },
+      "native_error": {
+        "status": "",
+        "media": {
+          "mode": "reject",
+          "plays": [
+            "/fake-media/a1.mp3",
+            "/fake-media/a1.mp3",
+            "/fake-media/a2.mp3"
+          ],
+          "loads": 0,
+          "pending": 0,
+          "unhandled": 1,
+          "fetch": 0,
+          "xhr": 0,
+          "storage": 0
+        }
+      },
+      "errors": [
+        "NotAllowedError: fake: not allowed"
+      ]
+    }
+  },
+  "failed": 0
+}
