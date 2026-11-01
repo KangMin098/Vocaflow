@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest'
 
 import { practiceResultsFor, summarizePractice, type AttemptRow } from '../practice-results'
 
-const row = (is_correct: boolean, answered_at: string, task_key = 'claim-support', item_ref = '2022#20'): AttemptRow => ({ task_key, item_ref, is_correct, answered_at })
+const row = (is_correct: boolean | null, answered_at: string, task_key = 'claim-support', item_ref = '2022#20'): AttemptRow => ({ task_key, item_ref, is_correct, answered_at })
 
 describe('summarizePractice', () => {
   it('수행이 없으면 start', () => {
@@ -63,6 +63,62 @@ describe('복습 · 전이', () => {
     const rows = [row(true, '2026-10-08T10:00:00Z')]
     expect(summarizePractice(rows, null, { reviews: [{ item_ref: '2022#20', review_at: '2026-10-15T00:00:00Z', deleted_at: '2026-10-16T00:00:00Z' }], now }).reviewAt).toBeNull()
     expect(summarizePractice(rows, null, { reviews: [{ item_ref: '2022#20', review_at: '2026-10-15T00:00:00Z', deleted_at: null }] }).next).toBe('move_on')
+  })
+})
+
+describe('미판정 기록 · 다시 보기 예약 보존', () => {
+  const now = new Date('2026-10-20T00:00:00Z')
+  const before = '2026-10-08T10:00:00Z'
+  const after = '2026-10-16T10:00:00Z'
+  const reserved = '2026-10-15T00:00:00Z'
+  const review = (at: string, item_ref = '2022#20') => ({ item_ref, review_at: at, deleted_at: null })
+
+  it('미판정만 있어도 시도 · 원본 시각 · null을 보존하고 ungraded로 안내한다', () => {
+    const rows = [row(null, after)]
+    const original = structuredClone(rows)
+    expect(summarizePractice(rows, null, { now })).toMatchObject({ attempts: 1, firstCorrect: null, firstIndependent: null, latestCorrect: null, latestAt: after, reviewAt: null, next: 'ungraded' })
+    expect(rows).toEqual(original)
+  })
+
+  it.each([true, false])('이전 판정이 %s여도 최근 null을 이전 결과로 바꾸지 않는다', (known) => {
+    const first = { task_key: 'claim-support', item_ref: '2022#20', is_correct: known, help_level: 'viewed_first', after_explanation: false }
+    const r = summarizePractice([row(null, after), row(known, before)], first, { now })
+    expect(r).toMatchObject({ attempts: 2, firstCorrect: known, firstIndependent: false, latestCorrect: null, latestAt: after, next: 'ungraded' })
+  })
+
+  it.each([reserved, '2026-10-25T00:00:00Z'])('미판정은 기한 전후와 관계없이 예약 %s를 남긴다', (at) => {
+    const rows = [row(true, before), row(null, after)]
+    expect(summarizePractice(rows, null, { reviews: [review(at)], now })).toMatchObject({ attempts: 2, firstCorrect: true, latestCorrect: null, reviewAt: at, next: 'ungraded' })
+  })
+
+  it.each([true, false])('예약 시각과 같은 시각의 실제 %s 판정은 그 문항의 예약을 끝낸다', (known) => {
+    const r = summarizePractice([row(null, before), row(known, reserved)], null, { reviews: [review(reserved)], now })
+    expect(r).toMatchObject({ attempts: 2, firstCorrect: null, latestCorrect: known, latestAt: reserved, reviewAt: null, next: known ? 'move_on' : 'retry' })
+  })
+
+  it.each([true, false])('이미 실제 %s 재확인으로 끝낸 예약은 뒤의 null 때문에 되살아나지 않는다', (known) => {
+    const r = summarizePractice([row(true, before), row(known, reserved), row(null, after)], null, { reviews: [review(reserved)], now })
+    expect(r).toMatchObject({ attempts: 3, firstCorrect: true, latestCorrect: null, latestAt: after, reviewAt: null, next: 'ungraded' })
+  })
+
+  it('다른 문항의 판정은 남은 예약을 끝내지 않고 전이 원본 null도 그대로 둔다', () => {
+    const links = { task: { href: '/csat/item/2022-20#principle', label: '확인', itemId: '2022#20', target: '2022#20', taskKey: 'claim-support', confirm: [] } }
+    const rows = [row(true, before), row(null, after, 'claim-support', '2023#22'), { ...row(false, after), phase: 'transfer' }]
+    const r = practiceResultsFor(links, rows, [], [review(reserved)], now).task
+    expect(r).toMatchObject({ attempts: 1, firstCorrect: true, latestCorrect: true, reviewAt: reserved, next: 'review', transfer: { attempts: 1, latestCorrect: null } })
+  })
+
+  it('A 실제 판정과 B 미판정이 함께 와도 B 예약과 전체 시도 횟수를 보존한다', () => {
+    const confirm = ['2022#20', '2021#20'].map((target) => ({ target, taskKey: 'claim-support', href: `/csat/item/${target.replace('#', '-')}`, label: target }))
+    const links = { task: { ...confirm[0], itemId: '2022#20', confirm } }
+    const rows = [row(true, before), row(false, reserved), row(null, after, 'claim-support', '2021#20')]
+    const r = practiceResultsFor(links, rows, [], [review(reserved), review(reserved, '2021#20')], now).task
+    expect(r).toMatchObject({ attempts: 3, firstCorrect: true, latestCorrect: null, latestAt: after, reviewAt: reserved, next: 'ungraded', transfer: null })
+  })
+
+  it('삭제된 예약은 최신 미판정이어도 복원하지 않는다', () => {
+    const r = summarizePractice([row(null, after)], null, { reviews: [{ ...review(reserved), deleted_at: after }], now })
+    expect(r).toMatchObject({ reviewAt: null, next: 'ungraded' })
   })
 })
 
