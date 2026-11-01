@@ -89,6 +89,8 @@ export interface MemoryHorizon {
   streak: number
   /** 최근 28일 중 리뷰가 있었던 날 수 */
   activeDays: number
+  /** days28 의 날짜(KST) 안에서 리뷰한 **서로 다른** 내 단어 수 — 날짜별 수를 더하면 같은 단어가 날마다 다시 세진다 */
+  uniqueWords28: number
   reach: Reach
 }
 
@@ -97,6 +99,37 @@ const KST_MS = 9 * 3_600_000
 /** KST 기준 'YYYY-MM-DD' (offsetDays 만큼 과거/미래). */
 function kstDateIso(offsetDays = 0): string {
   return new Date(Date.now() + KST_MS + offsetDays * 86_400_000).toISOString().slice(0, 10)
+}
+
+/**
+ * 28일 흐름 — 이미 읽어 온 리뷰 행만으로 날짜별 막대와 **서로 다른 단어 수**를 함께 만든다(T-0348).
+ *
+ * 날짜별 고유 단어 수를 더하면 같은 단어 3개를 사흘 복습한 학습자가 「단어 9개」를 본다.
+ * 그래서 화면에 보이는 날짜(`dates`, KST) 안의 vocabulary_id 를 따로 한 번만 센다 — null 과 범위 밖 날짜는 넣지 않는다.
+ * 개인 단어장 id 수일 뿐 익힌 어휘 수가 아니다.
+ */
+export function buildTrace28(
+  rows: ReadonlyArray<{ vocabulary_id: string | null; attempted_at: string }>,
+  dates: readonly string[],
+): { days28: TraceDay[]; uniqueWords28: number } {
+  const shown = new Set(dates)
+  const byDate = new Map<string, { reviews: number; words: Set<string> }>()
+  const unique = new Set<string>()
+  for (const r of rows) {
+    const d = toKstDate(r.attempted_at)
+    const cell = byDate.get(d) ?? { reviews: 0, words: new Set<string>() }
+    cell.reviews += 1
+    if (r.vocabulary_id) {
+      cell.words.add(r.vocabulary_id)
+      if (shown.has(d)) unique.add(r.vocabulary_id)
+    }
+    byDate.set(d, cell)
+  }
+  const days28 = dates.map((d) => {
+    const cell = byDate.get(d)
+    return { date: d, reviews: cell?.reviews ?? 0, words: cell?.words.size ?? 0 }
+  })
+  return { days28, uniqueWords28: unique.size }
 }
 
 /** UTC timestamptz → KST 날짜 문자열. */
@@ -223,23 +256,12 @@ export const fetchMemoryHorizon = cache(async (): Promise<MemoryHorizon | null> 
   }
 
   // ── 28일 실제 흐름 (리뷰 기준) ──
-  const byDate = new Map<string, { reviews: number; words: Set<string> }>()
-  for (const r of (reviewRows ?? []) as Array<{
-    vocabulary_id: string | null
-    attempted_at: string
-  }>) {
-    const d = toKstDate(r.attempted_at)
-    const cell = byDate.get(d) ?? { reviews: 0, words: new Set<string>() }
-    cell.reviews += 1
-    if (r.vocabulary_id) cell.words.add(r.vocabulary_id)
-    byDate.set(d, cell)
-  }
-  const days28: TraceDay[] = []
-  for (let i = 27; i >= 0; i--) {
-    const d = kstDateIso(-i)
-    const cell = byDate.get(d)
-    days28.push({ date: d, reviews: cell?.reviews ?? 0, words: cell?.words.size ?? 0 })
-  }
+  const dates28: string[] = []
+  for (let i = 27; i >= 0; i--) dates28.push(kstDateIso(-i))
+  const { days28, uniqueWords28 } = buildTrace28(
+    (reviewRows ?? []) as Array<{ vocabulary_id: string | null; attempted_at: string }>,
+    dates28,
+  )
 
   // ── streak — **자체 계산하지 않는다.**
   //    셸 상태 띠가 `fetchGrowthStats().streak` 을 그리고 있으므로, 이 화면이 따로 세면
@@ -267,7 +289,7 @@ export const fetchMemoryHorizon = cache(async (): Promise<MemoryHorizon | null> 
   // ── 빈도 밴드 ──
   const reach = await fetchReach(lc, vocab)
 
-  return { ladder, rescued, days28, streak, activeDays, reach }
+  return { ladder, rescued, days28, streak, activeDays, uniqueWords28, reach }
 })
 
 /**

@@ -33,20 +33,24 @@ export function ActivityTrace({
   days,
   streak,
   activeDays,
+  uniqueWords,
 }: {
   days: TraceDay[]
   streak: number
   activeDays: number
+  /**
+   * 이 28일 동안 리뷰한 서로 다른 단어 수(memory-horizon `uniqueWords28`) — 날짜별 수의 합이 아니다.
+   * 모르면 칸을 그리지 않는다 — 날짜별 수를 더해 대신 채우면 같은 단어가 날마다 다시 세진다(T-0348).
+   */
+  uniqueWords?: number
 }) {
-  const { totalReviews, totalWords, peak, rhythm, bestWeekday } = useMemo(() => {
+  const { totalReviews, peak, rhythm, bestWeekday } = useMemo(() => {
     let reviews = 0
-    let words = 0
     let max = 1
     // 요일별 리듬 — 월(0)~일(6). 4주치를 요일로 접으면 "나는 언제 하는 사람인가" 가 보인다.
     const byWeekday = Array.from({ length: 7 }, () => 0)
     for (const d of days) {
       reviews += d.reviews
-      words += d.words
       if (d.reviews > max) max = d.reviews
       // 'YYYY-MM-DD' 를 KST 자정 기준으로 읽는다. UTC 로 파싱하면 요일이 하루 밀린다.
       const dow = new Date(`${d.date}T00:00:00+09:00`).getUTCDay()
@@ -55,7 +59,7 @@ export function ActivityTrace({
     const peakWeekday = Math.max(...byWeekday)
     const rhythm = byWeekday.map((v) => (peakWeekday > 0 ? v / peakWeekday : 0))
     const bestWeekday = peakWeekday > 0 ? byWeekday.indexOf(peakWeekday) : -1
-    return { totalReviews: reviews, totalWords: words, peak: max, rhythm, bestWeekday }
+    return { totalReviews: reviews, peak: max, rhythm, bestWeekday }
   }, [days])
 
   // SVG 치수 — 28개 막대 한 행.
@@ -93,7 +97,7 @@ export function ActivityTrace({
       <div
         className="mt-4 w-full"
         role="img"
-        aria-label={`최근 28일 중 ${activeDays}일 학습, 리뷰 ${totalReviews}건, 단어 ${totalWords}개`}
+        aria-label={`최근 28일 중 ${activeDays}일 학습, 리뷰 ${totalReviews}건${uniqueWords === undefined ? '' : `, 리뷰한 단어 ${uniqueWords}개`}`}
       >
         <svg
           width="100%"
@@ -163,8 +167,12 @@ export function ActivityTrace({
         <Stat label="학습일" value={`${days.length}일 중 ${activeDays}일`} />
         <Divider />
         <Stat label="리뷰" value={`${totalReviews.toLocaleString()}건`} />
-        <Divider />
-        <Stat label="단어" value={`${totalWords.toLocaleString()}개`} />
+        {uniqueWords !== undefined && (
+          <>
+            <Divider />
+            <Stat label="리뷰한 단어" value={`${uniqueWords.toLocaleString()}개`} />
+          </>
+        )}
       </dl>
 
       {/* 요일 리듬 — "나는 언제 하는 사람인가".

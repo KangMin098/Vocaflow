@@ -143,6 +143,7 @@ export default async function DashboardPage() {
                 days={horizon.days28}
                 streak={horizon.streak}
                 activeDays={horizon.activeDays}
+                uniqueWords={horizon.uniqueWords28}
               />
             </div>
           </div>
