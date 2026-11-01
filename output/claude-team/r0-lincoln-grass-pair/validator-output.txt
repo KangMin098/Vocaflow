@@ -1,0 +1,53 @@
+PASS input hash mc-cfb-items.json
+PASS input hash r0-lincoln-current-qualification.json
+PASS input hash r0-c-reading-input-bundle.json
+PASS input hash grass-items.draft.json
+PASS input hash grass-r0.apply.v3.proposal.sql
+PASS input hash GRASS_LOCAL_REVIEW_AND_NEXT_DELTA.md
+PASS Lincoln b69f287f-7d20-4770-8b88-8dfe0050ad0f title key 1
+PASS Lincoln task passage sha == pinned 780700b2…
+PASS Lincoln article id + body sha (qualification)
+PASS Lincoln PG payload/key sha in qualification
+PASS Grass ee5a3e66-ee79-489f-b639-5a74c9b97a71 title key 2 (SQL text, not executed)
+PASS Grass article id + body sha (bundle)
+PASS Grass task passage is an excerpt of the article body (not substituted)
+PASS Grass passage is not the full article body
+PASS Grass SQL constant == draft choices/key/rationale
+PASS comparison records pinned input hashes
+PASS requeried=false, sql_executed=false
+PASS verdict enum CANDIDATE_ONLY
+PASS verdict reasons present
+PASS not_claimed difficulty_equivalence
+PASS not_claimed unseen_status
+PASS not_claimed efficacy_pass
+PASS not_claimed source_ready
+PASS full item ids in comparison
+PASS keys 1/2 in comparison
+PASS passage sha in comparison
+PASS distinct complete tasks
+PASS differences.genre
+PASS differences.topic_vocabulary
+PASS differences.idiom
+PASS differences.length
+PASS differences.inferential_demand
+PASS differences.answer_position
+PASS differences.direction_effects
+PASS differences.exposure
+PASS differences.prevents_pre_post_comparability
+PASS construct is hypothesis
+PASS lincoln decisive quotes inside task passage
+PASS lincoln every distractor explained
+PASS grass decisive quotes inside task passage
+PASS grass every distractor explained
+PASS observation fields only UNKNOWN/NOT_RUN
+PASS two prompts, two keys
+PASS prompt file has no answer/rationale keys
+PASS prompt file contains no rationale text
+PASS prompt schema exact
+PASS prompt A byte-value == original
+PASS prompt B byte-value == original
+PASS review key A == original key/rationale
+PASS review key B == original key/rationale
+PASS no duplicate observation of same passage (no title+topic pair)
+PASS topic siblings excluded
+RESULT PASS

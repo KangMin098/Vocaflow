@@ -1,0 +1,17 @@
+{
+  "audience": "review_only_never_display",
+  "items": [
+    {
+      "label": "A",
+      "item_id": "b69f287f-7d20-4770-8b88-8dfe0050ad0f",
+      "answer": 1,
+      "rationale_ko": "글이 그 집을 설명하는 마지막 말이 제목이 된다 — \"It was also quiet -- a place to think\" 이고 \"he made some very important decisions while there\" 다. 그래서 ①이다. ②③④는 배경이고 ⑤는 오히려 \"unguarded\" 와 어긋난다."
+    },
+    {
+      "label": "B",
+      "item_id": "ee5a3e66-ee79-489f-b639-5a74c9b97a71",
+      "answer": 2,
+      "rationale_ko": "글은 \"like watching grass grow\"(지루한 경험)와 \"they don't let grass grow under their feet\"(늘 바쁘게 움직이는 사람) 두 표현을 차례로 설명한다. 그래서 ②가 제목이다. ①④는 봄·잔디 장면을 표현의 출발점으로 쓴 것을 식물 이야기로 오해한 것이고, ③⑤는 예문 하나씩일 뿐이라 나머지는 오답이다."
+    }
+  ]
+}
