@@ -80,8 +80,14 @@ describe('판본 · 식별자 반례 — 하나라도 바뀌면 닫힌다', () =
     expect(await load({ item: { id: 'H1906G1#41', no: 41 } }, 'H1906G1#41')).toEqual({ item: null, reason: 'no_tool' })
     expect(readBinding()).toBe(false)
   })
-  it('같은 id 인데 유형이 바뀜(R-ORDER · R-MOOD) → no_tool', async () => {
-    for (const type_id of ['R-ORDER', 'R-MOOD']) expect(await load({ item: { type_id } })).toEqual({ item: null, reason: 'no_tool' })
+  it('같은 id 인데 유형이 바뀜(R-ORDER · R-MOOD) → 결속을 읽기 전 닫힘', async () => {
+    for (const type_id of ['R-ORDER', 'R-MOOD']) expect(await load({ item: { type_id } })).toEqual({ item: null, reason: 'pilot_version' })
+    expect(readBinding()).toBe(false)
+  })
+  it('Root r1 반례: 같은 원문 · units v3 · 분석 v3 · 정답 2 에서 유형만 R-IRRELEVANT(전역 first) → 결속 · DTO 전에 닫힘', async () => {
+    const out = await load({ item: { type_id: 'R-IRRELEVANT' } })
+    expect(out).toEqual({ item: null, reason: 'pilot_version' })
+    expect(readBinding()).toBe(false)
   })
   it('원문이 바뀜(원문 해시 불일치) → 닫힘', async () => {
     const out = await load({ item: { passage: `${String(real.item.passage)} ` }, units: null, inputHash: 'e'.repeat(64) })
@@ -140,6 +146,13 @@ describe('공식 정답 집합 고정 {2} — 첫 DTO 전에 닫힌다(서버 �
 })
 
 describe('기존 범위는 그대로', () => {
+  it('고정 문항이 아닌 R-IRRELEVANT(first)는 기존처럼 결속 단계까지 간다(다른 id 로 같은 자료)', async () => {
+    const out = await load({ item: { id: 'H1906G1#41', no: 41, type_id: 'R-IRRELEVANT' } }, 'H1906G1#41')
+    const reason = 'reason' in out ? out.reason : null
+    expect(reason).not.toBe('pilot_version')
+    expect(reason).not.toBe('no_tool')
+    expect(readBinding()).toBe(true)
+  })
   it('ORDER 파일럿 H2609G2#36 은 여전히 열린다(정답 고정 대상 아님)', async () => {
     const order = orderInput as unknown as Input
     const out = await loadBoundJudgmentItem(db(order), 'H2609G2#36', 1)

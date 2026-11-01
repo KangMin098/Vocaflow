@@ -1,0 +1,35 @@
+The CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.
+◇ injected env (0) from ..\..\.env.local // tip: ◈ encrypted .env [www.dotenvx.com]
+◇ injected env (0) from .env.local // tip: ⌘ custom filepath { path: '/custom/path/.env' }
+
+ RUN  v1.6.1 D:/workspace/vocaflow-reader-keyboard-wordpicker/apps/web
+
+stderr | src/app/api/csat/item/[slug]/judgment/route.test.ts > 판단 라우트 — 기록 뒤에만 정답 > 기록 실패 → 503 · 정답 자료 없음 · 공개 자료를 만들지도 않는다
+[csat-judgment] exposure record failed 42501
+
+stderr | src/app/api/csat/item/[slug]/judgment/route.test.ts > 판단 라우트 — 기록 뒤에만 정답 > 기록 id 가 없으면(커밋 확인 실패) 503
+[csat-judgment] exposure record failed no-id
+
+ ✓ src/app/api/csat/item/[slug]/judgment/route.test.ts  (19 tests) 18ms
+stdout | src/app/api/csat/item/[slug]/judgment/bound-item-summary-pilot.test.ts > 공식 정답 집합 고정 {2} — 첫 DTO 전에 닫힌다(서버 전용) > 보류 · 강의 · 분석 없음 관문은 그대로 먼저/함께 지킨다
+[reveal-gate] embargo — 보류 시험 { fn: 'csat_ec_embargoed_items', held: 1 }
+
+ ✓ src/app/api/csat/item/[slug]/judgment/bound-item-summary-pilot.test.ts  (16 tests) 13ms
+ ✓ src/components/csat/judgment/__tests__/type-judgment-pilot.test.tsx  (7 tests) 31ms
+ ✓ src/app/api/csat/item/[slug]/judgment/bound-item-pilot.test.ts  (11 tests) 10ms
+stdout | src/app/api/csat/item/[slug]/judgment/bound-item-pilot.test.ts > 파일럿 밖은 기존처럼 닫힌다 > 보류 문항 → held(정답 표를 읽기 전)
+[reveal-gate] embargo — 보류 시험 { fn: 'csat_ec_embargoed_items', held: 1 }
+
+ ✓ src/app/api/csat/item/[slug]/judgment/route-summary-pilot.test.ts  (3 tests) 15ms
+ ✓ src/lib/csat/judgment/__tests__/pilot.test.ts  (10 tests) 4ms
+stdout | src/app/api/csat/item/[slug]/judgment/__tests__/bound-item-gate.test.ts > loadBoundJudgmentItem — Reveal Gate > 판정 클라이언트를 따로 넘기면 그쪽으로 판정한다
+[reveal-gate] embargo — 보류 시험 { fn: 'csat_ec_embargoed_items', held: 1 }
+
+ ✓ src/app/api/csat/item/[slug]/judgment/__tests__/bound-item-gate.test.ts  (5 tests) 13ms
+ ✓ src/app/api/csat/item/[slug]/judgment/bound-item.test.ts  (4 tests) 9ms
+
+ Test Files  8 passed (8)
+      Tests  75 passed (75)
+   Start at  08:28:05
+   Duration  4.99s (transform 779ms, setup 0ms, collect 2.10s, tests 113ms, environment 1ms, prepare 1.17s)
+

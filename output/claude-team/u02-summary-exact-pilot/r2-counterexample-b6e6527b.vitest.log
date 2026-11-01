@@ -1,0 +1,146 @@
+The CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.
+◇ injected env (0) from ..\..\.env.local // tip: ⌁ auth for agents [www.vestauth.com]
+◇ injected env (0) from .env.local // tip: ⌘ suppress logs { quiet: true }
+
+ RUN  v1.6.1 D:/workspace/vocaflow-reader-keyboard-wordpicker/apps/web
+
+stdout | src/app/api/csat/item/[slug]/judgment/bound-item-summary-pilot.test.ts > 공식 정답 집합 고정 {2} — 첫 DTO 전에 닫힌다(서버 전용) > 보류 · 강의 · 분석 없음 관문은 그대로 먼저/함께 지킨다
+[reveal-gate] embargo — 보류 시험 { fn: 'csat_ec_embargoed_items', held: 1 }
+
+ ❯ src/app/api/csat/item/[slug]/judgment/bound-item-summary-pilot.test.ts  (16 tests | 2 failed) 24ms
+   ❯ src/app/api/csat/item/[slug]/judgment/bound-item-summary-pilot.test.ts > 판본 · 식별자 반례 — 하나라도 바뀌면 닫힌다 > 같은 id 인데 유형이 바뀜(R-ORDER · R-MOOD) → 결속을 읽기 전 닫힘
+     → expected { item: null, reason: 'no_tool' } to deeply equal { item: null, reason: 'pilot_version' }
+   ❯ src/app/api/csat/item/[slug]/judgment/bound-item-summary-pilot.test.ts > 판본 · 식별자 반례 — 하나라도 바뀌면 닫힌다 > Root r1 반례: 같은 원문 · units v3 · 분석 v3 · 정답 2 에서 유형만 R-IRRELEVANT(전역 first) → 결속 · DTO 전에 닫힘
+     → expected { item: { id: 'H1906G1#40', …(7) } } to deeply equal { item: null, reason: 'pilot_version' }
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/app/api/csat/item/[slug]/judgment/bound-item-summary-pilot.test.ts > 판본 · 식별자 반례 — 하나라도 바뀌면 닫힌다 > 같은 id 인데 유형이 바뀜(R-ORDER · R-MOOD) → 결속을 읽기 전 닫힘
+AssertionError: expected { item: null, reason: 'no_tool' } to deeply equal { item: null, reason: 'pilot_version' }
+
+- Expected
++ Received
+
+  Object {
+    "item": null,
+-   "reason": "pilot_version",
++   "reason": "no_tool",
+  }
+
+ ❯ src/app/api/csat/item/[slug]/judgment/bound-item-summary-pilot.test.ts:84:92
+     82|   })
+     83|   it('같은 id 인데 유형이 바뀜(R-ORDER · R-MOOD) → 결속을 읽기 전 닫힘…
+     84|     for (const type_id of ['R-ORDER', 'R-MOOD']) expect(await load({ i…
+       |                                                                                            ^
+     85|     expect(readBinding()).toBe(false)
+     86|   })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/app/api/csat/item/[slug]/judgment/bound-item-summary-pilot.test.ts > 판본 · 식별자 반례 — 하나라도 바뀌면 닫힌다 > Root r1 반례: 같은 원문 · units v3 · 분석 v3 · 정답 2 에서 유형만 R-IRRELEVANT(전역 first) → 결속 · DTO 전에 닫힘
+AssertionError: expected { item: { id: 'H1906G1#40', …(7) } } to deeply equal { item: null, reason: 'pilot_version' }
+
+- Expected
++ Received
+
+  Object {
+-   "item": null,
+-   "reason": "pilot_version",
++   "item": Object {
++     "choices": Array [
++       "effective …… frustration",
++       "effective …… success",
++       "discouraging …… cooperation",
++       "discouraging …… failure",
++       "common …… difficulty",
++     ],
++     "examId": "H1906G1",
++     "id": "H1906G1#40",
++     "no": 40,
++     "stem": "다음 글의 내용을 한 문장으로 요약하고자 한다. 빈칸 (A), (B)에 들어갈 말로 가장 적절한 것은?",
++     "typeId": "R-IRRELEVANT",
++     "units": Array [
++       Object {
++         "id": "u1",
++         "kind": "sentence",
++         "n": 1,
++         "text": "What really works to motivate people to achieve their goals?",
++       },
++       Object {
++         "id": "u2",
++         "kind": "sentence",
++         "n": 2,
++         "text": "In one study, researchers looked at how people respond to life challenges including getting a job, taking an exam, or undergoing surgery.",
++       },
++       Object {
++         "id": "u3",
++         "kind": "sentence",
++         "n": 3,
++         "text": "For each of these conditions, the researchers also measured how much these participants fantasized about positive outcomes and how much they actually expected a positive outcome.",
++       },
++       Object {
++         "id": "u4",
++         "kind": "sentence",
++         "n": 4,
++         "text": "What’s the difference really between fantasy and expectation?",
++       },
++       Object {
++         "id": "u5",
++         "kind": "sentence",
++         "n": 5,
++         "text": "While fantasy involves imagining an idealized future, expectation is actually based on a person’s past experiences.",
++       },
++       Object {
++         "id": "u6",
++         "kind": "sentence",
++         "n": 6,
++         "text": "So what did the researchers find?",
++       },
++       Object {
++         "id": "u7",
++         "kind": "sentence",
++         "n": 7,
++         "text": "The results revealed that those who had engaged in fantasizing about the desired future did worse in all three conditions.",
++       },
++       Object {
++         "id": "u8",
++         "kind": "sentence",
++         "n": 8,
++         "text": "Those who had more positive expectations for success did better in the following weeks, months, and years.",
++       },
++       Object {
++         "id": "u9",
++         "kind": "sentence",
++         "n": 9,
++         "text": "These individuals were more likely to have found jobs, passed their exams, or successfully recovered from their surgery.  Positive expectations are more (A) than fantasizing about a desired future, and they are likely to increase your chances of (B) in achieving goals.",
++       },
++       Object {
++         "id": "u10",
++         "kind": "sentence",
++         "n": 10,
++         "text": "(A) (B)",
++       },
++     ],
++     "version": Object {
++       "analysisVersion": 3,
++       "unitsHash": "b327bacbc55987542a4d54f4079b2450bc87f20f6667944a2b51a995d9ef8c72",
++       "unitsVersion": 3,
++     },
++   },
+  }
+
+ ❯ src/app/api/csat/item/[slug]/judgment/bound-item-summary-pilot.test.ts:89:17
+     87|   it('Root r1 반례: 같은 원문 · units v3 · 분석 v3 · 정답 2 에서 유형…
+     88|     const out = await load({ item: { type_id: 'R-IRRELEVANT' } })
+     89|     expect(out).toEqual({ item: null, reason: 'pilot_version' })
+       |                 ^
+     90|     expect(readBinding()).toBe(false)
+     91|   })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 14 passed (16)
+   Start at  08:27:09
+   Duration  626ms (transform 142ms, setup 0ms, collect 294ms, tests 24ms, environment 0ms, prepare 127ms)
+
