@@ -25,7 +25,7 @@
 // (3) 75자 이상이 되도록 쓴다. 473자를 넘으면 인용을 줄인다 — 길면 안 읽는다.
 
 import { hasFinalConsonant } from './explain'
-import { headNounAt, looksModifier as looksModifierShared, looksPlural, standardArticle } from './grammar-choice'
+import { candidateAt, headNounAt, looksModifier as looksModifierShared, looksPlural, standardArticle } from './grammar-choice'
 
 /** 시장 규격 — `market-spec.json` 의 `explanation.lengthChars` p25/p90 실측값. */
 export const EXPLANATION_CHARS = { min: 75, max: 473 } as const
@@ -607,12 +607,14 @@ function explainDemonstrativeFix(
       if (lower(tokens[k] ?? '') === head) { headIdx = k; break }
     }
     if (headIdx < 0) return null
-    // ⚠️ **머리 뒤에 또 내용어가 오면 무엇이 머리인지 모른다**(Root F01, 2026-11-01).
+    // ⚠️ **고친 명사구를 생성기의 자로 다시 잰다**(Root F01, 2026-11-01).
     //   `these tall trees` 에서 `tall` 을 단수 명사로 불러 맞는 영어를 `this tall trees` 로
-    //   「고쳤다」. 생성기는 같은 자리를 `isUnambiguousNounHead` 로 막지만 그 함수는 비공개라
-    //   공개된 `headNounAt` 으로 보수적으로 묻는다 — 뒤에서 머리가 또 잡히면 쓰지 않는다.
-    //   대가: `tree near the river` 처럼 닫힌 기능어 목록에 없는 낱말이 뒤따르는 자리도 null 이다.
-    if (headNounAt(tokens, headIdx + 1)) return null
+    //   「고쳤다」. 생성기 `candidateAt` 은 비공개 `isUnambiguousNounHead` 로 이 자리를 막는다 —
+    //   고친 지시어 + 머리부터의 합성 구를 넣어, 같은 규칙으로 원래 틀린 형태를 만들 수 있을 때만 쓴다.
+    //   합성 구는 검증에만 쓰고 출력은 원문 한 토큰 교체다. 대가: 머리 뒤가 닫힌 기능어 목록 밖
+    //   (`tree near the river`)이면 확정할 수 없어 null 이다.
+    const probe = candidateAt([right, tokens[headIdx] ?? '', ...tokens.slice(headIdx + 1)], 0, 0)
+    if (!probe || probe.rule !== 'demonstrative' || probe.broken.toLowerCase() !== w) return null
     const headWord = bare(tokens[headIdx] ?? '')
     const replacement = /^[A-Z]/.test(raw) ? right.charAt(0).toUpperCase() + right.slice(1) : right
     const fixedTokens = [...tokens]

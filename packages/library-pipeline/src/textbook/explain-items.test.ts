@@ -833,11 +833,15 @@ describe('explainGrammarFix — 지시어는 머리 명사가 확정될 때만',
     expect(e!.ko).toContain('They studied these protected trees in the city park.')
   })
 
-  // ⚠️ 정밀도 대가(Root F01): 머리 뒤에 닫힌 기능어 목록(headNounAt)으로 분류할 수 없는
+  // ⚠️ 정밀도 대가(Root F01): 고친 구를 생성기 candidateAt 으로 다시 재며, 머리 뒤에 닫힌 기능어 목록으로 분류할 수 없는
   //   낱말이 오면 무엇이 머리인지 확정할 수 없어 **쓰지 않는다**(null) — 맞는 해설을 일부 잃는다.
   it('형용사+명사 — 양쪽 수 방향 모두 맞는 영어를 고치지 않는다', () => {
     expect(explainGrammarFix({ stem: 'They studied these tall trees in the city park.' }, { rule: 'demonstrative', text: 'this' })).toBeNull()
     expect(explainGrammarFix({ stem: 'They studied this tall tree in the city park.' }, { rule: 'demonstrative', text: 'these' })).toBeNull()
+  })
+
+  it('수식어가 길게 이어져도 형태로 못 가르는 형용사가 머리로 잡히면 쓰지 않는다', () => {
+    expect(explainGrammarFix({ stem: 'They studied these tall old-growth protected trees in the city park.' }, { rule: 'demonstrative', text: 'this' })).toBeNull()
   })
 
   it('class members — 머리가 확정되면 쓰고, 뒤에 내용어가 또 오면 쓰지 않는다', () => {
