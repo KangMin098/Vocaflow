@@ -167,3 +167,101 @@ describe('remaining reviewed material descriptors', () => {
     expect(reviewedArticleEvidence(item.articleId, item.itemId, item.payload.passage + ' ')).toBeUndefined()
   })
 })
+
+// DishUp public-input.exact.json SHA 05541f45…cc15da: one article, two distinct item passages.
+const DISHUP_REVIEWED_ITEMS = [
+  {
+    "articleId": "62fd54db-ce5d-479a-b897-f0732c0da664",
+    "itemId": "6c9cc335-bbdc-4bd4-b1d4-465ce41ae6b7",
+    "type": "blank",
+    "payload": {
+      "choices": [
+        "we serve on a very special plate",
+        "we eat only on holidays",
+        "we are known for making well",
+        "we learned from our parents",
+        "we cook for the first time"
+      ],
+      "passage": "And now, Words and Their Stories, from VOA Learning English. Food is a popular subject with many people around the world. It is fun to talk about our favorite dishes. It is even more fun to share a favorite dish with others. Today we talk about the word “dish.” A dish can be the object on which you serve food. But, a dish can also mean a specially prepared food. Do you have a signature dish? Our signature is how we sign our names. So, a signature dish is a dish ____. In a way, it identifies us. My signature dish is sweet potato rosemary dinner rolls. I am often asked to make them, especially for holiday parties.",
+      "stem_ko": "다음 빈칸에 들어갈 말로 가장 알맞은 것은?",
+      "underline": null,
+      "choice_language": "en",
+      "summary_sentence": null
+    },
+    "passageSha256": "99e4ccc6a796aff23b3f43612ff23e8874fa3a695d2b2df2ee5f1bdea1ace03a",
+    "spans": [
+      [
+        395,
+        434
+      ],
+      [
+        557,
+        619
+      ]
+    ]
+  },
+  {
+    "articleId": "62fd54db-ce5d-479a-b897-f0732c0da664",
+    "itemId": "f48c06f0-fa00-4a1c-bd95-256836c0f2d7",
+    "type": "content_match",
+    "payload": {
+      "choices": [
+        "dish 는 음식을 담아 내는 그릇을 가리킬 수 있다",
+        "dish 는 조리된 음식도 뜻한다",
+        "signature 는 본래 이름을 쓰는 방식을 가리킨다",
+        "대표 요리는 어떤 면에서 그 사람을 드러낸다",
+        "글쓴이의 대표 요리는 고구마 로즈메리 수프다"
+      ],
+      "passage": "And now, Words and Their Stories, from VOA Learning English. Food is a popular subject with many people around the world. It is fun to talk about our favorite dishes. It is even more fun to share a favorite dish with others. Today we talk about the word “dish.” A dish can be the object on which you serve food. But, a dish can also mean a specially prepared food. Do you have a signature dish? Our signature is how we sign our names. So, a signature dish is a dish we are known for making well. In a way, it identifies us. My signature dish is sweet potato rosemary dinner rolls.",
+      "stem_ko": "글의 내용과 일치하지 않는 것은?",
+      "underline": null,
+      "choice_language": "ko",
+      "summary_sentence": null
+    },
+    "passageSha256": "559abaea8877e4358ef8d461caadf809d60b472c52ad3e2c08c80c3e3a8388eb",
+    "spans": [
+      [
+        435,
+        495
+      ],
+      [
+        524,
+        580
+      ]
+    ]
+  }
+] as const
+
+describe('DishUp reviewed descriptors are bound per item passage', () => {
+  const [blank, contentMatch] = DISHUP_REVIEWED_ITEMS
+  it('uses two distinct exact passages for the same article', () => {
+    expect(blank.articleId).toBe(contentMatch.articleId)
+    expect(blank.payload.passage).not.toBe(contentMatch.payload.passage)
+    for (const item of DISHUP_REVIEWED_ITEMS) expect(createHash('sha256').update(item.payload.passage, 'utf8').digest('hex')).toBe(item.passageSha256)
+  })
+  it('returns the frozen exact supporting quotes', () => {
+    expect(reviewedArticleEvidence(blank.articleId, blank.itemId, blank.payload.passage)?.quotes).toEqual(['Our signature is how we sign our names.', 'I am often asked to make them, especially for holiday parties.'])
+    expect(reviewedArticleEvidence(contentMatch.articleId, contentMatch.itemId, contentMatch.payload.passage)?.quotes).toEqual(['So, a signature dish is a dish we are known for making well.', 'My signature dish is sweet potato rosemary dinner rolls.'])
+  })
+  it.each(DISHUP_REVIEWED_ITEMS)('DishUp $itemId has both exact references', item => {
+    expect(reviewedArticleEvidence(item.articleId, item.itemId, item.payload.passage)).toEqual({ itemId: item.itemId, passageSha256: item.passageSha256, passage: item.payload.passage, quotes: item.spans.map(([s, e]) => item.payload.passage.slice(s, e)) })
+  })
+  it('crossing the two passages yields no support', () => {
+    expect(reviewedArticleEvidence(blank.articleId, blank.itemId, contentMatch.payload.passage)).toBeUndefined()
+    expect(reviewedArticleEvidence(contentMatch.articleId, contentMatch.itemId, blank.payload.passage)).toBeUndefined()
+  })
+  it.each(DISHUP_REVIEWED_ITEMS)('DishUp $itemId rejects wrong identities, whitespace and revision drift', item => {
+    const p = item.payload.passage
+    expect(reviewedArticleEvidence('9c168596-028f-4517-a2f1-e97c942590a9', item.itemId, p)).toBeUndefined()
+    expect(reviewedArticleEvidence(item.articleId, '00000000-0000-4000-8000-000000000099', p)).toBeUndefined()
+    for (const drift of [p + ' ', ' ' + p, p.replace('signature dish', 'signature  dish'), p.replace(/\n/, '\r\n'), 'X' + p.slice(1), p.slice(0, -1)]) {
+      if (drift !== p) expect(reviewedArticleEvidence(item.articleId, item.itemId, drift)).toBeUndefined()
+    }
+  })
+  it('malformed spans over the DishUp passage give no partial set', () => {
+    const p = blank.payload.passage
+    expect(uniqueReviewedQuotes(p, [[395, 434]])).toBeUndefined()
+    expect(uniqueReviewedQuotes(p, [[395, 434], [557, 620]])).toBeUndefined()
+    expect(uniqueReviewedQuotes(p, [[395, 434], [395, 434]])).toBeUndefined()
+  })
+})

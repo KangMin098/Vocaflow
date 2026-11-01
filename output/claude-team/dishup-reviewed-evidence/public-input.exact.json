@@ -1,0 +1,104 @@
+{
+  "request_id": "DISHUP-R0-ELIGIBILITY-PREP-20261101",
+  "provenance": {
+    "project_ref": "jajenrevcbmrpaliomxv",
+    "observed_at": "2026-11-01T02:28:39.81201+00:00",
+    "source": "Exact retained result of authorized public-content SELECT. No fresh SQL for this file.",
+    "scope": "Public article and two existing MCQ payloads; no learner identities, authentication data or full answer-key bodies.",
+    "hash_methods": {
+      "article_body_sha256": "PostgreSQL encode(sha256(convert_to(content,'UTF8')),'hex')",
+      "payload_sha256": "PostgreSQL encode(sha256(convert_to(payload::text,'UTF8')),'hex'); PostgreSQL jsonb text canonicalization, not JSON.stringify output",
+      "answer_key_sha256": "PostgreSQL encode(sha256(convert_to(answer_key::text,'UTF8')),'hex'); expected answer numbers retained, full key bodies intentionally omitted",
+      "fixture_file_sha256": "Compute over the resulting UTF-8 file bytes separately; does not equal the PostgreSQL jsonb hashes."
+    }
+  },
+  "article": {
+    "id": "62fd54db-ce5d-479a-b897-f0732c0da664",
+    "title": "How to 'Dish Up' Something Good",
+    "author": "VOA Learning English",
+    "source": "voa",
+    "status": "published",
+    "content": "And now, Words and Their Stories, from VOA Learning English.\nFood is a popular subject with many people around the world. It is fun to talk about our favorite dishes. It is even more fun to share a favorite dish with others.\nToday we talk about the word “dish.” A dish can be the object on which you serve food. But, a dish can also mean a specially prepared food.\nDo you have a signature dish? Our signature is how we sign our names. So, a signature dish is a dish we are known for making well. In a way, it identifies us.\nMy signature dish is sweet potato rosemary dinner rolls. I am often asked to make them, especially for holiday parties. In my circle of friends, I am known for this dish. When the rolls are on the table, people know that I made them.\nA tasty dish is something that makes a table look good and inviting. Sometimes the same can be said about a person. Someone who is good-looking can be called a dish. While this usage might be a bit dated, it is still used.\nNow, let’s talk about the verb “dish.”\n“To dish” can mean to talk about private or personal information. It might be gossip. But I can also dish about myself. For example, a friend may ask me to dish about my new job.\nI could also use a phrasal verb form and say my friend want me to dish out all the interesting details.\nNow, to dish up something means to put food on a dish for someone to eat. However, it can also mean sharing personal details, our own and others.\nWe can also dish out things, like jokes or even insults.\nSome people like to tease or insult. They can dish out jokes and insults all day long. But sometimes these same people do not like it if you do the same to them.\nWe have a saying for just such people. We say, “They can dish it out, but they can’t take it.” They are able and willing to share harsh thoughts, criticisms, or insults about others, but they do not think they, themselves, deserve such treatment.\nAnd that’s Words and Their Stories.\nUntil next time, I’m Anna Matteo.\nAnna Matteo wrote this story for VOA Learning English.\n______________________________________________________\nsignature – n. the name of a person written with his or her own hand\ngossip – n. rumor or report of a personal nature\ntease – v. to make fun of\nharsh – adj. excessively critical or negative",
+    "license": "PD-Government",
+    "cefr_level": "A2",
+    "source_url": "https://learningenglish.voanews.com/a/how-to-dish-up-something-good/7980848.html",
+    "updated_at": "2026-09-07T14:03:29.569569+00:00",
+    "word_count": 425,
+    "body_sha256": "dc8c20437508bf8430ee039e731176fe9751680e1b14458472f0fdce74ffe4df",
+    "display_only": false,
+    "license_class": "public_domain",
+    "article_v_level": 2,
+    "copyright_safe_in_kr": true
+  },
+  "items": [
+    {
+      "id": "6c9cc335-bbdc-4bd4-b1d4-465ce41ae6b7",
+      "type": "blank",
+      "payload": {
+        "choices": [
+          "we serve on a very special plate",
+          "we eat only on holidays",
+          "we are known for making well",
+          "we learned from our parents",
+          "we cook for the first time"
+        ],
+        "passage": "And now, Words and Their Stories, from VOA Learning English. Food is a popular subject with many people around the world. It is fun to talk about our favorite dishes. It is even more fun to share a favorite dish with others. Today we talk about the word “dish.” A dish can be the object on which you serve food. But, a dish can also mean a specially prepared food. Do you have a signature dish? Our signature is how we sign our names. So, a signature dish is a dish ____. In a way, it identifies us. My signature dish is sweet potato rosemary dinner rolls. I am often asked to make them, especially for holiday parties.",
+        "stem_ko": "다음 빈칸에 들어갈 말로 가장 알맞은 것은?",
+        "underline": null,
+        "choice_language": "en",
+        "summary_sentence": null
+      },
+      "expected_answer": 3,
+      "payload_sha256_pg_jsonb_text": "ca29d698885fe8d25f8da3e4e642456033541d3fb3ad5c7274018526632fcf5f",
+      "answer_key_sha256_pg_jsonb_text": "6e63fcfb95955d65592629fd7cf63ee6c3885415ccf62499d14d56b561ddb1b7"
+    },
+    {
+      "id": "f48c06f0-fa00-4a1c-bd95-256836c0f2d7",
+      "type": "content_match",
+      "payload": {
+        "choices": [
+          "dish 는 음식을 담아 내는 그릇을 가리킬 수 있다",
+          "dish 는 조리된 음식도 뜻한다",
+          "signature 는 본래 이름을 쓰는 방식을 가리킨다",
+          "대표 요리는 어떤 면에서 그 사람을 드러낸다",
+          "글쓴이의 대표 요리는 고구마 로즈메리 수프다"
+        ],
+        "passage": "And now, Words and Their Stories, from VOA Learning English. Food is a popular subject with many people around the world. It is fun to talk about our favorite dishes. It is even more fun to share a favorite dish with others. Today we talk about the word “dish.” A dish can be the object on which you serve food. But, a dish can also mean a specially prepared food. Do you have a signature dish? Our signature is how we sign our names. So, a signature dish is a dish we are known for making well. In a way, it identifies us. My signature dish is sweet potato rosemary dinner rolls.",
+        "stem_ko": "글의 내용과 일치하지 않는 것은?",
+        "underline": null,
+        "choice_language": "ko",
+        "summary_sentence": null
+      },
+      "expected_answer": 5,
+      "payload_sha256_pg_jsonb_text": "ac05fc2aac0dc376e064d9364df6dc565dd2e11f5e049e95e83e0433728171e1",
+      "answer_key_sha256_pg_jsonb_text": "6f787294d43ffa7017d6fa675ec0181f93ddb4953b23b2b8e91356b2bb646512"
+    }
+  ],
+  "published_set_metadata": [
+    {
+      "id": "ee3b9f86-4216-4de4-8ea7-df982603061a",
+      "words": 7,
+      "is_published": true
+    }
+  ],
+  "current_word_row": null,
+  "unavailable_cached_inputs": [
+    "The separate shared_words table-word row SELECT was not retained in the tool cache. Do not reconstruct a complete row. Root already received the exact selected values, primary-key ID and PostgreSQL full-row CAS hash in the prior message."
+  ],
+  "official_sources": [
+    {
+      "url": "https://learningenglish.voanews.com/a/how-to-dish-up-something-good/7980848.html",
+      "verified": "VOA Learning English article; Anna Matteo author credit. Third-party AFP photograph excluded."
+    },
+    {
+      "url": "https://learningenglish.voanews.com/p/6021.html",
+      "verified": "VOA-exclusive material public-domain statement; third-party content remains separately restricted."
+    }
+  ],
+  "limitations": [
+    "Not content publication or rights approval.",
+    "A2/V2 and 425-word metadata are not measured learner suitability.",
+    "No claim current article-practice getter includes these items.",
+    "Existing full article wording and existing blank marker preserved without normalization."
+  ]
+}
