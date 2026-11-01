@@ -1,0 +1,13 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+◇ injected env (0) from ..\..\.env.local // tip: ◈ encrypted .env [www.dotenvx.com]
+◇ injected env (0) from .env.local // tip: ⌁ auth for agents [www.vestauth.com]
+
+ RUN  v1.6.1 D:/workspace/vocaflow-dictation-relisten-recovery/apps/web
+
+ ✓ src/components/dictation/__tests__/hub-recent-resume.test.tsx  (5 tests) 2207ms
+
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  21:09:10
+   Duration  3.28s (transform 35ms, setup 0ms, collect 460ms, tests 2.21s, environment 0ms, prepare 158ms)
+

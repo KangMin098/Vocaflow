@@ -260,6 +260,17 @@ export function DictationHubClient({ data, viewerId }: { data: DictationHubData;
                       결과
                     </Link>
                   )}
+                  {/* 미완주 중 현재 형식으로 이어받을 수 있는 행만 — 그 세션 자신의 URL 로 이동만 한다 */}
+                  {!done && s.canResume === true && (
+                    <Link
+                      href={`/dictate/session?sessionId=${encodeURIComponent(s.id)}`}
+                      aria-label={`${s.title} 이어서 풀기`}
+                      className="inline-flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center gap-1 rounded-[var(--r-sm)] border border-[var(--bd)] bg-[var(--bg2)] px-3 font-display text-[12px] font-[600] text-[var(--t1)] transition-colors hover:border-[var(--p)] hover:bg-[var(--p-light)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--p)] focus-visible:ring-offset-2"
+                    >
+                      <Play size={12} className="text-[var(--p)]" aria-hidden />
+                      이어서
+                    </Link>
+                  )}
                 </li>
               )
             })}
