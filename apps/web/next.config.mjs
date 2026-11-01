@@ -7,6 +7,7 @@ import {
   PHASE_PRODUCTION_SERVER,
 } from 'next/constants.js'
 import { pruneDistDirs } from './scripts/dist-dir-retention.mjs'
+import { selectPilotTsconfig } from './scripts/pilot-tsconfig.mjs'
 
 // ══════════════════════════════════════════════════════════════════
 // distDir 소유권 — dev 서버가 쓰는 디렉터리를 빌드가 지우지 못하게 한다
@@ -341,10 +342,12 @@ export default (phase) => {
   const parallelCiChecks = process.env.CI === 'true'
     && /^[0-9a-f]{40}$/.test(process.env.GITHUB_SHA || '')
     && process.env.VOCAFLOW_STATIC_CHECK_SHA === process.env.GITHUB_SHA
+  // 개발 파일럿만 자기 소유 형제 tsconfig 를 고른다(T-0374). 없으면 null — 지금 동작 그대로. 잘못된 값은 여기서 던진다.
+  const tsconfigPath = selectPilotTsconfig({ isDev, env: process.env, cwd: process.cwd() })
   return {
     ...nextConfig,
     distDir,
     eslint: { ...nextConfig.eslint, ignoreDuringBuilds: parallelCiChecks },
-    typescript: { ignoreBuildErrors: parallelCiChecks },
+    typescript: { ignoreBuildErrors: parallelCiChecks, ...(tsconfigPath ? { tsconfigPath } : {}) },
   }
 }
