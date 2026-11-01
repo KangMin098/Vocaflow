@@ -32,7 +32,7 @@ function assertSanitized(rec) {
 }
 
 // ── 가짜 브라우저(단계별 결함 주입) ──
-function fakeChromium({ hangAt = null, throwAt = null, evaluateResult = { error: null, read: true, removed: true }, onClose = () => {} } = {}) {
+function fakeChromium({ hangAt = null, throwAt = null, evaluateResult = { error: null, read: true, removed: true }, onClose = () => {}, log = [], lateLaunchMs = null } = {}) {
   const hang = () => new Promise(() => {})
   const maybe = (stage, v) => (hangAt === stage ? hang() : throwAt?.stage === stage ? Promise.reject(throwAt.err) : Promise.resolve(v))
   const page = {
@@ -40,9 +40,16 @@ function fakeChromium({ hangAt = null, throwAt = null, evaluateResult = { error:
     url: () => 'http://127.0.0.1:3311/__vf-pilot-probe-x',
     evaluate: () => maybe('probe_cookie_set_read_remove', evaluateResult),
   }
-  const context = { route: () => Promise.resolve(), newPage: () => Promise.resolve(page) }
+  const context = { route: () => (log.push('route'), Promise.resolve()), unroute: () => (log.push('unroute'), Promise.resolve()), newPage: () => Promise.resolve(page) }
   const browser = { newContext: () => maybe('context_create', context), close: async () => onClose() }
-  return { launch: () => maybe('browser_launch', browser) }
+  return {
+    launch: (opts) => {
+      log.push({ launch_timeout: opts?.timeout })
+      // 기한 뒤에 늦게 성공하는 브라우저
+      if (lateLaunchMs !== null) return new Promise((res) => setTimeout(() => res(browser), lateLaunchMs))
+      return maybe('browser_launch', browser)
+    },
+  }
 }
 
 test('실제 Chromium: 루프백 정확 출처 탐침 → 단계 4개 통과 · 나머지 요청은 모두 차단(route abort)', async () => {
@@ -240,4 +247,32 @@ test('추적 바이트 비교 · 소유 파일만 정리', () => {
   } finally {
     fs.rmSync(d, { recursive: true, force: true })
   }
+})
+
+test('launch: 네이티브 기한 전달 · 기한 뒤 늦게 성공한 브라우저도 닫는다(고아 없음)', async () => {
+  let closed = 0
+  const log = []
+  // 바깥 안전망은 timeoutMs + 1000 이므로, 그보다 늦게 성공하는 경우를 만든다
+  const r = await runPreflightStages({ chromium: fakeChromium({ lateLaunchMs: 1300, onClose: () => closed++, log }), origin: 'http://127.0.0.1:3311', timeoutMs: 50 })
+  assert.deepEqual(r, { ok: false, stage: 'browser_launch', error_class: 'timeout' })
+  assert.deepEqual(log[0], { launch_timeout: 50 })
+  assert.equal(closed, 0) // 아직 도착 전
+  await new Promise((res) => setTimeout(res, 1500))
+  assert.equal(closed, 1) // 늦게 도착한 브라우저를 닫았다
+})
+
+test('성공 시 탐침 전용 catch-all route 를 걷어 낸 뒤 넘긴다(route → unroute 순서)', async () => {
+  const log = []
+  const r = await runPreflightStages({ chromium: fakeChromium({ log }), origin: 'http://127.0.0.1:3311', timeoutMs: 200 })
+  assert.equal(r.ok, true)
+  assert.deepEqual(log.filter((x) => typeof x === 'string'), ['route', 'unroute'])
+})
+
+test('실제 Chromium: 성공 뒤 탐침 route 가 남지 않는다 — 같은 탐침 URL 이 더는 채워지지 않음', async () => {
+  // 루프백 discard 포트(9) — 리스너가 없어 route 가 없으면 연결 거부, 탐침 route 가 남아 있으면 200 이 된다(외부 네트워크 없음)
+  const r = await runPreflightStages({ chromium, origin: 'http://127.0.0.1:9', timeoutMs: 30000 })
+  assert.equal(r.ok, true)
+  const again = await r.page.goto(r.page.url(), { timeout: 10000 }).then((res) => res?.status() ?? null, () => 'failed')
+  await r.browser.close()
+  assert.equal(again, 'failed')
 })
