@@ -1,0 +1,519 @@
+{
+  "url": "http://127.0.0.1:59733/index.html",
+  "observed_at": "2026-11-01T07:06:37.480Z",
+  "viewports": {
+    "1280": {
+      "checks": [
+        {
+          "name": "lookup hrefs unchanged",
+          "pass": true,
+          "detail": [
+            "/wordvault/browse?q=resilient&from=%2Ftext%2FT%3Fmode%3Dread%23s3",
+            "/wordvault/browse?q=void&from=%2Ftext%2FT%3Fmode%3Dread%23s3",
+            "/wordvault/browse?q=context&from=%2Ftext%2FT%3Fmode%3Dread%23s3"
+          ]
+        },
+        {
+          "name": "default list shows meanings",
+          "pass": true
+        },
+        {
+          "name": "recall buttons only for words with meaning",
+          "pass": true
+        },
+        {
+          "name": "empty meaning: honest unavailable",
+          "pass": true
+        },
+        {
+          "name": "no button nested in link",
+          "pass": true
+        },
+        {
+          "name": "Tab reaches w1 recall button (visible focus, 44px)",
+          "pass": true,
+          "detail": {
+            "tag": "BUTTON",
+            "text": "다시 떠올리기",
+            "id": "",
+            "aria": "resilient 뜻 다시 떠올리기 (채점 없음)",
+            "value": "",
+            "visible": true,
+            "outline": "solid 2px rgb(15, 37, 64)",
+            "shadow": "none",
+            "h": 68,
+            "w": 116.578125
+          }
+        },
+        {
+          "name": "start focuses optional draft input",
+          "pass": true,
+          "detail": {
+            "tag": "INPUT",
+            "text": "",
+            "id": "difficult-recall-draft",
+            "aria": null,
+            "value": "",
+            "visible": true,
+            "outline": "solid 2px rgb(15, 37, 64)",
+            "shadow": "none",
+            "h": 44,
+            "w": 558
+          }
+        },
+        {
+          "name": "active: all section meanings hidden (incl. attributes)",
+          "pass": true,
+          "detail": 2459
+        },
+        {
+          "name": "active: unscored label visible",
+          "pass": true
+        },
+        {
+          "name": "active: optional draft label visible",
+          "pass": true
+        },
+        {
+          "name": "draft capped at 60 chars",
+          "pass": true,
+          "detail": 60
+        },
+        {
+          "name": "Tab reaches reveal button",
+          "pass": true,
+          "detail": {
+            "tag": "BUTTON",
+            "text": "뜻 확인하고 비교",
+            "id": "",
+            "aria": null,
+            "value": "",
+            "visible": true,
+            "outline": "solid 2px rgb(15, 37, 64)",
+            "shadow": "none",
+            "h": 44,
+            "w": 134.140625
+          }
+        },
+        {
+          "name": "reveal: escaped own draft vs registered meaning",
+          "pass": true,
+          "detail": {
+            "text": "내가 떠올린 뜻<b>x</b> 회복zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz등록된 뜻회복력 있는",
+            "bold": 0
+          }
+        },
+        {
+          "name": "reveal: other words meanings still hidden",
+          "pass": true
+        },
+        {
+          "name": "hide keeps same-word draft",
+          "pass": true
+        },
+        {
+          "name": "re-reveal works",
+          "pass": true
+        },
+        {
+          "name": "Tab reaches next button",
+          "pass": true,
+          "detail": {
+            "tag": "BUTTON",
+            "text": "다음 단어",
+            "id": "",
+            "aria": null,
+            "value": "",
+            "visible": true,
+            "outline": "solid 2px rgb(15, 37, 64)",
+            "shadow": "none",
+            "h": 44,
+            "w": 90.578125
+          }
+        },
+        {
+          "name": "next focuses empty draft",
+          "pass": true,
+          "detail": {
+            "tag": "INPUT",
+            "text": "",
+            "id": "difficult-recall-draft",
+            "aria": null,
+            "value": "",
+            "visible": true,
+            "outline": "solid 2px rgb(15, 37, 64)",
+            "shadow": "none",
+            "h": 44,
+            "w": 558
+          }
+        },
+        {
+          "name": "next word hidden & skips missing meaning",
+          "pass": true
+        },
+        {
+          "name": "last word: no next, list-return button",
+          "pass": true
+        },
+        {
+          "name": "compare without draft says not entered",
+          "pass": true
+        },
+        {
+          "name": "close returns focus to actual trigger (w1)",
+          "pass": true,
+          "detail": {
+            "tag": "BUTTON",
+            "text": "다시 떠올리기",
+            "id": "",
+            "aria": "resilient 뜻 다시 떠올리기 (채점 없음)",
+            "value": "",
+            "visible": true,
+            "outline": "solid 2px rgb(15, 37, 64)",
+            "shadow": "none",
+            "h": 68,
+            "w": 116.578125
+          }
+        },
+        {
+          "name": "list restored with meanings",
+          "pass": true
+        },
+        {
+          "name": "unchanged rerender preserves state",
+          "pass": true
+        },
+        {
+          "name": "replacement resets before first display (no stale panel frame)",
+          "pass": true,
+          "detail": {
+            "seen": [
+              false
+            ],
+            "panel": false
+          }
+        },
+        {
+          "name": "replacement shows new result list",
+          "pass": true
+        },
+        {
+          "name": "stale callbacks cannot mutate new result",
+          "pass": true
+        },
+        {
+          "name": "stale callbacks inert on new active word",
+          "pass": true
+        },
+        {
+          "name": "new stats object (same words) resets to list",
+          "pass": true
+        },
+        {
+          "name": "score hook saves stay at baseline 1; no restart",
+          "pass": true,
+          "detail": {
+            "fetch": 0,
+            "xhr": 0,
+            "storage": 0,
+            "beacon": 0,
+            "score": 1,
+            "restarts": 0
+          }
+        },
+        {
+          "name": "0 fetch/xhr/storage/beacon",
+          "pass": true,
+          "detail": {
+            "fetch": 0,
+            "xhr": 0,
+            "storage": 0,
+            "beacon": 0,
+            "score": 1,
+            "restarts": 0
+          }
+        },
+        {
+          "name": "0 external requests / page errors",
+          "pass": true,
+          "detail": {
+            "external": [],
+            "errors": []
+          }
+        },
+        {
+          "name": "controls >= 44px",
+          "pass": true,
+          "detail": [
+            44,
+            44,
+            44,
+            44
+          ]
+        },
+        {
+          "name": "no horizontal overflow",
+          "pass": true
+        }
+      ],
+      "pass": true
+    },
+    "1440": {
+      "checks": [
+        {
+          "name": "lookup hrefs unchanged",
+          "pass": true,
+          "detail": [
+            "/wordvault/browse?q=resilient&from=%2Ftext%2FT%3Fmode%3Dread%23s3",
+            "/wordvault/browse?q=void&from=%2Ftext%2FT%3Fmode%3Dread%23s3",
+            "/wordvault/browse?q=context&from=%2Ftext%2FT%3Fmode%3Dread%23s3"
+          ]
+        },
+        {
+          "name": "default list shows meanings",
+          "pass": true
+        },
+        {
+          "name": "recall buttons only for words with meaning",
+          "pass": true
+        },
+        {
+          "name": "empty meaning: honest unavailable",
+          "pass": true
+        },
+        {
+          "name": "no button nested in link",
+          "pass": true
+        },
+        {
+          "name": "Tab reaches w1 recall button (visible focus, 44px)",
+          "pass": true,
+          "detail": {
+            "tag": "BUTTON",
+            "text": "다시 떠올리기",
+            "id": "",
+            "aria": "resilient 뜻 다시 떠올리기 (채점 없음)",
+            "value": "",
+            "visible": true,
+            "outline": "solid 2px rgb(15, 37, 64)",
+            "shadow": "none",
+            "h": 68,
+            "w": 116.578125
+          }
+        },
+        {
+          "name": "start focuses optional draft input",
+          "pass": true,
+          "detail": {
+            "tag": "INPUT",
+            "text": "",
+            "id": "difficult-recall-draft",
+            "aria": null,
+            "value": "",
+            "visible": true,
+            "outline": "solid 2px rgb(15, 37, 64)",
+            "shadow": "none",
+            "h": 44,
+            "w": 558
+          }
+        },
+        {
+          "name": "active: all section meanings hidden (incl. attributes)",
+          "pass": true,
+          "detail": 2459
+        },
+        {
+          "name": "active: unscored label visible",
+          "pass": true
+        },
+        {
+          "name": "active: optional draft label visible",
+          "pass": true
+        },
+        {
+          "name": "draft capped at 60 chars",
+          "pass": true,
+          "detail": 60
+        },
+        {
+          "name": "Tab reaches reveal button",
+          "pass": true,
+          "detail": {
+            "tag": "BUTTON",
+            "text": "뜻 확인하고 비교",
+            "id": "",
+            "aria": null,
+            "value": "",
+            "visible": true,
+            "outline": "solid 2px rgb(15, 37, 64)",
+            "shadow": "none",
+            "h": 44,
+            "w": 134.140625
+          }
+        },
+        {
+          "name": "reveal: escaped own draft vs registered meaning",
+          "pass": true,
+          "detail": {
+            "text": "내가 떠올린 뜻<b>x</b> 회복zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz등록된 뜻회복력 있는",
+            "bold": 0
+          }
+        },
+        {
+          "name": "reveal: other words meanings still hidden",
+          "pass": true
+        },
+        {
+          "name": "hide keeps same-word draft",
+          "pass": true
+        },
+        {
+          "name": "re-reveal works",
+          "pass": true
+        },
+        {
+          "name": "Tab reaches next button",
+          "pass": true,
+          "detail": {
+            "tag": "BUTTON",
+            "text": "다음 단어",
+            "id": "",
+            "aria": null,
+            "value": "",
+            "visible": true,
+            "outline": "solid 2px rgb(15, 37, 64)",
+            "shadow": "none",
+            "h": 44,
+            "w": 90.578125
+          }
+        },
+        {
+          "name": "next focuses empty draft",
+          "pass": true,
+          "detail": {
+            "tag": "INPUT",
+            "text": "",
+            "id": "difficult-recall-draft",
+            "aria": null,
+            "value": "",
+            "visible": true,
+            "outline": "solid 2px rgb(15, 37, 64)",
+            "shadow": "none",
+            "h": 44,
+            "w": 558
+          }
+        },
+        {
+          "name": "next word hidden & skips missing meaning",
+          "pass": true
+        },
+        {
+          "name": "last word: no next, list-return button",
+          "pass": true
+        },
+        {
+          "name": "compare without draft says not entered",
+          "pass": true
+        },
+        {
+          "name": "close returns focus to actual trigger (w1)",
+          "pass": true,
+          "detail": {
+            "tag": "BUTTON",
+            "text": "다시 떠올리기",
+            "id": "",
+            "aria": "resilient 뜻 다시 떠올리기 (채점 없음)",
+            "value": "",
+            "visible": true,
+            "outline": "solid 2px rgb(15, 37, 64)",
+            "shadow": "none",
+            "h": 68,
+            "w": 116.578125
+          }
+        },
+        {
+          "name": "list restored with meanings",
+          "pass": true
+        },
+        {
+          "name": "unchanged rerender preserves state",
+          "pass": true
+        },
+        {
+          "name": "replacement resets before first display (no stale panel frame)",
+          "pass": true,
+          "detail": {
+            "seen": [
+              false
+            ],
+            "panel": false
+          }
+        },
+        {
+          "name": "replacement shows new result list",
+          "pass": true
+        },
+        {
+          "name": "stale callbacks cannot mutate new result",
+          "pass": true
+        },
+        {
+          "name": "stale callbacks inert on new active word",
+          "pass": true
+        },
+        {
+          "name": "new stats object (same words) resets to list",
+          "pass": true
+        },
+        {
+          "name": "score hook saves stay at baseline 1; no restart",
+          "pass": true,
+          "detail": {
+            "fetch": 0,
+            "xhr": 0,
+            "storage": 0,
+            "beacon": 0,
+            "score": 1,
+            "restarts": 0
+          }
+        },
+        {
+          "name": "0 fetch/xhr/storage/beacon",
+          "pass": true,
+          "detail": {
+            "fetch": 0,
+            "xhr": 0,
+            "storage": 0,
+            "beacon": 0,
+            "score": 1,
+            "restarts": 0
+          }
+        },
+        {
+          "name": "0 external requests / page errors",
+          "pass": true,
+          "detail": {
+            "external": [],
+            "errors": []
+          }
+        },
+        {
+          "name": "controls >= 44px",
+          "pass": true,
+          "detail": [
+            44,
+            44,
+            44,
+            44
+          ]
+        },
+        {
+          "name": "no horizontal overflow",
+          "pass": true
+        }
+      ],
+      "pass": true
+    }
+  },
+  "pass": true
+}
