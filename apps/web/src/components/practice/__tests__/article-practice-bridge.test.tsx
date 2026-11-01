@@ -7,6 +7,8 @@ vi.mock('@/lib/learner/dcp-actions', () => ({ gradeDcpItem: vi.fn(), recordDcpEr
 
 import { StoryAuthSourceContext, type StoryAuthSource } from '@/components/library/story/use-story-auth-guard'
 import type { StoryAuthStatus } from '@/components/library/story/use-story-auth-guard'
+import { keepCentralMeaningRows, toDcpChoiceItem } from '@/lib/learner/article-practice-contract'
+import { isMeaningEvidenceType } from '@/lib/learner/meaning-evidence'
 import { ArticlePracticeBridge, articlePracticeDoneCopy, makeArticleGrade } from '../ArticlePracticeBridge'
 
 const ART = '267ef969-2a3a-4dc9-b6b7-a85246df543f'
@@ -65,6 +67,28 @@ describe('ArticlePracticeBridge', () => {
     const c = articlePracticeDoneCopy({ total: 2, correct: 1 })
     expect(c.title).toBe('2문제 중 1문제를 맞혔어요')
     expect(c.body).toContain('발췌문')
+    expect(c.body).not.toMatch(/제목|주제|중심 의미/)
     expect(`${c.title} ${c.body}`).not.toMatch(/실력|향상|단단|이해하셨/)
+  })
+  it.each(['title', 'topic', 'blank', 'content_match'] as const)('getter 모양의 %s 행을 실제 어댑터 → Bridge → 정상 선택지 플레이어로 그린다', (type) => {
+    const payload = { passage: 'Families can ____ food. They share a meal.', stem_ko: `물음 ${type}`, choices: ['first', 'second', 'third', 'fourth', 'fifth'], answer: 3, rationale_ko: 'DO_NOT_EXPOSE' }
+    const items = keepCentralMeaningRows([{ id: item.id, type, payload, answer_key: { answer: 3 } }]).map(toDcpChoiceItem)
+    const html = renderToString(
+      <StoryAuthSourceContext.Provider value={as('user-a')}>
+        <ArticlePracticeBridge articleId={ART} textId="text-a" ownerId="user-a" items={items} vocab={{ kind: 'text' }} />
+      </StoryAuthSourceContext.Provider>,
+    )
+    expect(items[0].type).toBe(type)
+    expect(html).toContain(payload.passage)
+    expect(html).toContain(payload.stem_ko)
+    expect(html.match(/role="radio"/g)).toHaveLength(5)
+    expect(html).not.toContain('DO_NOT_EXPOSE')
+    expect(html).not.toContain('answer_key')
+    expect(html).not.toContain('data-testid="meaning-evidence"')
+    if (type === 'title' || type === 'topic') expect(html).toContain('data-testid="pre-evidence"')
+    else {
+      expect(html).not.toContain('data-testid="pre-evidence"')
+      expect(isMeaningEvidenceType(items[0].type)).toBe(false)
+    }
   })
 })

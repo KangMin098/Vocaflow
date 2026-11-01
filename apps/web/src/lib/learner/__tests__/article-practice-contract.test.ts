@@ -1,7 +1,7 @@
 // apps/web/src/lib/learner/__tests__/article-practice-contract.test.ts
 import { createHash } from 'node:crypto'
 import { describe, expect, it, vi } from 'vitest'
-import { articleMarker, checkArticlePracticeAccess, keepCentralMeaningRows, readCentralMeaningChoice, type ArticlePracticeDeps } from '../article-practice-contract'
+import { articleMarker, checkArticlePracticeAccess, keepCentralMeaningRows, readCentralMeaningChoice, toDcpChoiceItem, type ArticlePracticeDeps } from '../article-practice-contract'
 
 const ART = '035b1c37-6ede-4bf6-88bb-ef583aaf6994'
 const OTHER = '11111111-1111-4111-8111-111111111111'
@@ -60,8 +60,30 @@ describe('keepCentralMeaningRows — 알려진 화면 필드만 재조립', () =
     expect(keepCentralMeaningRows([ok])).toEqual([{ id: ID, type: 'title', payload: { passage: 'P', stem_ko: 'S', choices: ['a', 'b', 'c', 'd', 'e'] } }])
   })
   it('깨진 행은 건너뛰고 정상 행은 남긴다(예외 없음)', () => {
-    const rows = [null, 'x', { id: 'arbitrary', type: 'title', payload: {} }, { id: ID, type: 'title', payload: [] }, { id: ID, type: 'blank', payload: ok.payload }, { id: ID, type: 'topic', payload: { passage: 'P', choices: ['a'] } }, ok]
+    const rows = [null, 'x', { id: 'arbitrary', type: 'title', payload: {} }, { id: ID, type: 'title', payload: [] }, { id: ID, type: 'main_point', payload: ok.payload }, { id: ID, type: 'topic', payload: { passage: 'P', choices: ['a'] } }, ok]
     expect(keepCentralMeaningRows(rows).map((r) => r.id)).toEqual([ID])
     expect(keepCentralMeaningRows(null)).toEqual([])
+  })
+  it.each(['title', 'topic', 'blank', 'content_match'] as const)('검수 후보 %s는 원래 유형과 본문 · 발문 · 다섯 선택지만 플레이어로 보낸다', (type) => {
+    const payload = { ...ok.payload, passage: 'Families can ____ food. They share a meal.', stem_ko: `물음 ${type}`, choice_language: 'en', answer_key: { answer: 3 }, reviewedEvidence: { quotes: ['untrusted'] } }
+    const [kept] = keepCentralMeaningRows([{ ...ok, type, answer_key: { answer: 3 }, payload }])
+    expect(kept).toEqual({ id: ID, type, payload: { passage: payload.passage, stem_ko: payload.stem_ko, choices: payload.choices, choice_language: 'en' } })
+    expect(toDcpChoiceItem(kept)).toEqual({ id: ID, type, paragraphIdx: 0, payload: { passage: payload.passage, choices: payload.choices, stemKo: payload.stem_ko, underline: null, summarySentence: null } })
+    expect(toDcpChoiceItem(kept)).not.toHaveProperty('answer_key')
+    expect(toDcpChoiceItem(kept).payload).not.toHaveProperty('reviewedEvidence')
+  })
+  it.each(['order', 'insert', 'summary', 'main_point', 'implication', 'long_title', '', null])('이 어댑터 밖의 유형 %j는 계속 거른다', (type) => {
+    expect(keepCentralMeaningRows([{ ...ok, type }])).toEqual([])
+  })
+  it.each(['blank', 'content_match'] as const)('%s도 기존 UUID · 빈 본문/발문 · 다섯 문자열 경계를 그대로 지킨다', (type) => {
+    const broken = [
+      { ...ok, type, id: 'bad' },
+      { ...ok, type, payload: { ...ok.payload, passage: ' ' } },
+      { ...ok, type, payload: { ...ok.payload, stem_ko: '' } },
+      { ...ok, type, payload: { ...ok.payload, choices: ['a', 'b', 'c', 'd'] } },
+      { ...ok, type, payload: { ...ok.payload, choices: ['a', 'b', 'c', 'd', 'e', 'f'] } },
+      { ...ok, type, payload: { ...ok.payload, choices: ['a', 'b', 3, 'd', 'e'] } },
+    ]
+    expect(keepCentralMeaningRows(broken)).toEqual([])
   })
 })

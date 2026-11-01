@@ -9,7 +9,7 @@ vi.mock('@/lib/learner/article-practice-actions', () => ({ loadArticlePractice: 
 vi.mock('@/components/practice/ArticlePracticeBridge', () => ({ ArticlePracticeBridge: () => null }))
 vi.mock('@/components/ui/ios', () => ({ Screen: ({ children }: { children: unknown }) => children }))
 
-import ArticlePracticePage from '../page'
+import ArticlePracticePage, { metadata } from '../page'
 import { ARTICLE_PRACTICE_REASON } from '@/lib/learner/article-practice-copy'
 
 const render = async (res: unknown) => {
@@ -45,5 +45,15 @@ describe('연습 실패 뒤 읽던 글 복귀', () => {
     const html = await render({ ok: true, textId: 't1', ownerId: 'u', items: [], vocab: { kind: 'text' } })
     expect(hrefs(html)).toEqual(['/text/t1'])
     expect(html).not.toContain('article-practice-return')
+  })
+  it.each(['blank', 'content_match'] as const)('%s 성공도 발췌문 선택 연습으로 소개하고 기존 복귀를 유지한다', async (type) => {
+    const html = await render({ ok: true, textId: 't1', ownerId: 'u', items: [{ id: 'item', type, paragraphIdx: 0, payload: { passage: 'P', stemKo: 'S', choices: ['a', 'b', 'c', 'd', 'e'], underline: null, summarySentence: null } }], vocab: { kind: 'text' } })
+    expect(metadata.title).toBe('글 발췌문 연습')
+    expect(metadata.description).toContain('발췌문')
+    expect(html).toContain('글 발췌문 연습')
+    expect(html).toContain('물음에 맞는 선택지를 골라 봐요')
+    expect(html).not.toContain('제목 · 주제를 골라')
+    expect(html).not.toContain('글 중심 의미 연습')
+    expect(hrefs(html)).toEqual(['/text/t1'])
   })
 })

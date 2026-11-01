@@ -177,7 +177,7 @@ describe('loadArticlePractice 읽던 글 복귀(T-0206)', () => {
     for (const [rpc, reason] of [
       [{ data: null, error: { code: '42883', message: 'x' } }, 'not_installed'],
       [{ data: null, error: { code: 'XX000', message: 'x' } }, 'query_failed'],
-      [{ data: [{ ...row, type: 'blank' }], error: null }, 'no_items'],
+      [{ data: [{ ...row, type: 'main_point' }], error: null }, 'no_items'],
     ] as const) {
       state.rpc = rpc as typeof state.rpc
       expect(await loadArticlePractice(ART)).toEqual({ ok: false, reason, returnTextId: 'text-own-9' })
@@ -287,6 +287,48 @@ describe('submitArticlePractice', () => {
     state.profileError = { message: 'XX000' }
     expect((await submitArticlePractice(CTX, ITEM, { choice: 1 })).ok).toBe(false)
     expect(state.submitCalls).toEqual([])
+  })
+})
+
+describe('article reviewed choice adapter — getter와 같은 문항의 단일 서버 제출', () => {
+  it.each(['title', 'topic', 'blank', 'content_match'] as const)('%s 후보를 원래 유형으로 읽고 같은 article/item/choice만 채점 wrapper에 보낸다', async (type) => {
+    const payload = { ...row.payload, passage: 'Families can ____ food. They share a meal.', stem_ko: `물음 ${type}`, answer: 3, rationale_ko: 'DO_NOT_EXPOSE' }
+    state.rpc = { data: [{ ...row, type, payload, answer_key: { answer: 3 } }], error: null }
+    const loaded = await loadArticlePractice(ART)
+    expect(loaded.ok).toBe(true)
+    if (!loaded.ok) return
+    expect(loaded.items[0]).toMatchObject({ id: ITEM, type, payload: { passage: payload.passage, stemKo: payload.stem_ko, choices: payload.choices } })
+    expect(loaded.items[0]).not.toHaveProperty('answer_key')
+    expect(loaded.items[0].payload).not.toHaveProperty('answer')
+    expect(loaded.items[0].payload).not.toHaveProperty('rationale_ko')
+    expect(state.submitCalls).toHaveLength(0)
+    const result = await submitArticlePractice(CTX, loaded.items[0].id, { choice: 3 })
+    expect(result).toEqual({ ok: true, correct: true, attemptId: '99999999-9999-4999-8999-999999999999', answerKey: null })
+    expect(state.submitCalls).toEqual([{ p_article_id: ART, p_text_id: 'text-1', p_item_id: ITEM, p_choice: 3 }])
+    expect(state.rpcCalls).toEqual(['get_chapter_content', 'article_practice_items', 'get_chapter_content', 'article_practice_items', 'submit_article_practice'])
+  })
+  it.each(['blank', 'content_match'] as const)('%s의 누락 · 문자열 · 범위 밖 선택은 서버 제출 전에 거부한다', async (type) => {
+    state.rpc = { data: [{ ...row, type }], error: null }
+    for (const choice of [undefined, null, '3', 0, 6, 2.5]) expect((await submitArticlePractice(CTX, ITEM, { choice })).ok).toBe(false)
+    expect(state.submitCalls).toHaveLength(0)
+  })
+  it.each(['blank', 'content_match'] as const)('%s 제출 오류는 오답 결과로 바꾸지 않는다', async (type) => {
+    state.rpc = { data: [{ ...row, type }], error: null }
+    state.submit.error = { message: 'Controlled unavailable grade' }
+    expect(await submitArticlePractice(CTX, ITEM, { choice: 3 })).toEqual({ ok: false, error: 'Controlled unavailable grade' })
+    expect(state.submitCalls).toHaveLength(1)
+  })
+  it.each(['blank', 'content_match'] as const)('%s도 계정 교체 · 현재 본문 변경 · 후보 철회 때 채점하지 않는다', async (type) => {
+    state.rpc = { data: [{ ...row, type }], error: null }
+    state.user = 'other-account'
+    expect((await submitArticlePractice(CTX, ITEM, { choice: 3 })).ok).toBe(false)
+    state.user = CTX.ownerId
+    state.textContent = 'old article body'
+    expect((await submitArticlePractice(CTX, ITEM, { choice: 3 })).ok).toBe(false)
+    state.textContent = BODY
+    state.rpc = { data: [], error: null }
+    expect((await submitArticlePractice(CTX, ITEM, { choice: 3 })).ok).toBe(false)
+    expect(state.submitCalls).toHaveLength(0)
   })
 })
 

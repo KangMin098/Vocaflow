@@ -1,6 +1,6 @@
 // apps/web/src/app/(main)/practice/article/[articleId]/page.tsx
 //
-// R0 — 읽은 같은 기사의 **발췌문** 중심 의미 안내 연습. 진입은 그 기사를 연 본인 글 화면(/text/[id])의 링크.
+// R0 — 읽은 같은 기사의 **발췌문** 안내 연습. 진입은 그 기사를 연 본인 글 화면(/text/[id])의 링크.
 // loader(loadArticlePractice)가 본인 글 · 현재 판본 · 계정 · 검수 후보를 확인하고, 실패 사유마다 그대로 말한다 —
 // 다른 기사 · 레벨 풀 · 데모로 대신하지 않는다. 정답은 제출 전 보이지 않는다(조회 함수가 돌려주지 않는다).
 // ⚠️ 원문을 읽은 뒤의 연습이다 — 독립 수행 · 새 자료 전이 · 학습 효과의 근거가 아니다.
@@ -14,8 +14,8 @@ import { loadArticlePractice } from '@/lib/learner/article-practice-actions'
 import { ARTICLE_PRACTICE_REASON } from '@/lib/learner/article-practice-copy'
 
 export const metadata = {
-  title: '글 중심 의미 연습',
-  description: '읽은 글의 발췌문으로 제목 · 주제를 골라 보는 안내 연습',
+  title: '글 발췌문 연습',
+  description: '읽은 글의 발췌문으로 물음에 맞는 선택지를 고르는 안내 연습',
 }
 
 export const dynamic = 'force-dynamic'
@@ -33,9 +33,9 @@ export default async function ArticlePracticePage({ params }: { params: { articl
             <ArrowLeft size={13} strokeWidth={2} aria-hidden />
             {res.ok ? '읽던 글로' : '글 목록으로'}
           </Link>
-          <h1 className="break-keep font-display text-[20px] font-[800] text-[var(--t1)]">글 중심 의미 연습</h1>
+          <h1 className="break-keep font-display text-[20px] font-[800] text-[var(--t1)]">글 발췌문 연습</h1>
           <p className="break-keep font-body text-[12.5px] leading-relaxed text-[var(--t2)]">
-            읽은 글의 <strong className="font-[700]">발췌문</strong>으로 제목 · 주제를 골라 봐요. 글 전체를 평가하는 시험이 아니라 읽은 뒤의 안내 연습이에요.
+            읽은 글의 <strong className="font-[700]">발췌문</strong>에서 물음에 맞는 선택지를 골라 봐요. 글 전체를 평가하는 시험이 아니라 읽은 뒤의 안내 연습이에요.
           </p>
         </header>
         {res.ok ? (
