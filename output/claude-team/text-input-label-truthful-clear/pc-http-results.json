@@ -1,0 +1,177 @@
+{
+  "mode": "current",
+  "url": "http://127.0.0.1:59382/index.html",
+  "observed_at": "2026-11-01T09:15:12.736Z",
+  "viewports": {
+    "1280": {
+      "checks": [
+        {
+          "name": "label click focuses textarea",
+          "pass": true,
+          "detail": {
+            "tag": "TEXTAREA",
+            "text": "",
+            "label": "학습할 본문",
+            "visible": false,
+            "outline": "solid 2px rgba(0, 0, 0, 0)",
+            "shadow": "none",
+            "h": 304,
+            "w": 1022
+          }
+        },
+        {
+          "name": "min-length text associated via aria-describedby",
+          "pass": true,
+          "detail": "최소 50자"
+        },
+        {
+          "name": "no false 자동 감지: 영어 for Korean text",
+          "pass": true,
+          "detail": "안녕하세요 반갑습니다2 단어·11 / 50,000·영어로 된 글을 넣어 주세요지우기"
+        },
+        {
+          "name": "truthful English-text instruction",
+          "pass": true,
+          "detail": "안녕하세요 반갑습니다2 단어·11 / 50,000·영어로 된 글을 넣어 주세요지우기"
+        },
+        {
+          "name": "Tab reaches 지우기 with strict visible focus and ≥44px",
+          "pass": true,
+          "detail": {
+            "tag": "BUTTON",
+            "text": "지우기",
+            "label": null,
+            "visible": true,
+            "outline": "solid 2px rgb(15, 37, 64)",
+            "shadow": "none",
+            "h": 44,
+            "w": 71
+          }
+        },
+        {
+          "name": "clear empties textarea once (button unmounted)",
+          "pass": true,
+          "detail": 0
+        },
+        {
+          "name": "after clear focus returns to textarea",
+          "pass": true,
+          "detail": {
+            "tag": "TEXTAREA",
+            "text": "",
+            "label": "학습할 본문",
+            "visible": false,
+            "outline": "solid 2px rgba(0, 0, 0, 0)",
+            "shadow": "none",
+            "h": 304,
+            "w": 1022
+          }
+        },
+        {
+          "name": "no truncation over 50k (value kept, alert shown, save disabled)",
+          "pass": true,
+          "detail": 51000
+        },
+        {
+          "name": "no horizontal overflow",
+          "pass": true
+        },
+        {
+          "name": "no DB writes / external / page errors",
+          "pass": true,
+          "detail": {
+            "writes": [],
+            "external": [],
+            "errors": []
+          }
+        }
+      ]
+    },
+    "1440": {
+      "checks": [
+        {
+          "name": "label click focuses textarea",
+          "pass": true,
+          "detail": {
+            "tag": "TEXTAREA",
+            "text": "",
+            "label": "학습할 본문",
+            "visible": false,
+            "outline": "solid 2px rgba(0, 0, 0, 0)",
+            "shadow": "none",
+            "h": 304,
+            "w": 1022
+          }
+        },
+        {
+          "name": "min-length text associated via aria-describedby",
+          "pass": true,
+          "detail": "최소 50자"
+        },
+        {
+          "name": "no false 자동 감지: 영어 for Korean text",
+          "pass": true,
+          "detail": "안녕하세요 반갑습니다2 단어·11 / 50,000·영어로 된 글을 넣어 주세요지우기"
+        },
+        {
+          "name": "truthful English-text instruction",
+          "pass": true,
+          "detail": "안녕하세요 반갑습니다2 단어·11 / 50,000·영어로 된 글을 넣어 주세요지우기"
+        },
+        {
+          "name": "Tab reaches 지우기 with strict visible focus and ≥44px",
+          "pass": true,
+          "detail": {
+            "tag": "BUTTON",
+            "text": "지우기",
+            "label": null,
+            "visible": true,
+            "outline": "solid 2px rgb(15, 37, 64)",
+            "shadow": "none",
+            "h": 44,
+            "w": 71
+          }
+        },
+        {
+          "name": "clear empties textarea once (button unmounted)",
+          "pass": true,
+          "detail": 0
+        },
+        {
+          "name": "after clear focus returns to textarea",
+          "pass": true,
+          "detail": {
+            "tag": "TEXTAREA",
+            "text": "",
+            "label": "학습할 본문",
+            "visible": false,
+            "outline": "solid 2px rgba(0, 0, 0, 0)",
+            "shadow": "none",
+            "h": 304,
+            "w": 1022
+          }
+        },
+        {
+          "name": "no truncation over 50k (value kept, alert shown, save disabled)",
+          "pass": true,
+          "detail": 51000
+        },
+        {
+          "name": "no horizontal overflow",
+          "pass": true
+        },
+        {
+          "name": "no DB writes / external / page errors",
+          "pass": true,
+          "detail": {
+            "writes": [],
+            "external": [],
+            "errors": []
+          }
+        }
+      ]
+    }
+  },
+  "failed": 0,
+  "total": 20
+}
