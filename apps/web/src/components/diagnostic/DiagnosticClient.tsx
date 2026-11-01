@@ -37,6 +37,7 @@ import {
   type KV,
   type ProgressRecord,
 } from './progress-store'
+import { DiagnosticUnknownWords } from './DiagnosticUnknownWords'
 import {
   ArrowRight,
   CheckCircle2,
@@ -301,6 +302,9 @@ export function DiagnosticClient({
   const [infoTest, setInfoTest] = useState<TestInfo | null>(null)
   const [levelGuideOpen, setLevelGuideOpen] = useState(false)
   const [levels, setLevels] = useState<LevelDef[]>([])
+  /** 지금 결과를 만든 문항 · 응답 묶음(T-0332) — 결과로 넘어갈 때만 채우고, 새 시작 · 재개가 받아들여지면 비운다 */
+  const [resultSource, setResultSource] = useState<{ key: number; questions: Question[]; responses: Response[] } | null>(null)
+  const resultSeq = useRef(0)
 
   // V-Level 정의(SSoT) — 결과 평가 + 레벨 안내에 사용
   useEffect(() => {
@@ -440,6 +444,7 @@ export function DiagnosticClient({
     setSaved(null)
     setLastCtx(null)
     setStoreOk(true)
+    setResultSource(null)
     setQuestions(data)
     setCurrentIdx(0)
     setResponses([])
@@ -484,6 +489,7 @@ export function DiagnosticClient({
         return
       }
       setResumeBlocked(null)
+      setResultSource(null)
       setSelectedTest(test)
       setQuestions(data)
       setResponses(plan.responses)
@@ -663,6 +669,8 @@ export function DiagnosticClient({
     }
     if (authGone()) return
     setPhase('results')
+    // 단어 목록은 이 제출 묶음(ctx)에서만 — 화면 state 의 questions · responses 를 다시 읽지 않는다(같은 틱이라 한 번에 그려진다)
+    setResultSource({ key: ++resultSeq.current, questions: qs, responses: finalResponses })
   }
 
   async function loadRecommendations(userId: string, selectedInterests: string[]): Promise<Recommendation[]> {
@@ -1287,6 +1295,11 @@ export function DiagnosticClient({
           ))}
         </ul>
       </section>
+
+      {/* 내가 모른다고 답한 단어 — 이번 결과 묶음 · 본인 확인 동안만(view 가 results 일 때) */}
+      {resultSource && (
+        <DiagnosticUnknownWords sourceKey={resultSource.key} questions={resultSource.questions} responses={resultSource.responses} />
+      )}
 
       {/* 진행 방안 */}
       <section className="mb-6 rounded-[var(--r-lg)] border border-[var(--bd)] bg-[var(--bg)] p-5 shadow-[var(--sh-sm)]">
