@@ -28,6 +28,7 @@ let db: PGlite
 const SIGS: Record<string, string> = {
   fit_trial_record: 'p_head_hash => $1::text, p_new_head_hash => $2::text, p_choice => $3::int, p_correct => $4::boolean, p_goal_selected => $5::boolean',
   fit_trial_prepare: 'p_head_hash => $1::text, p_user => $2::uuid, p_pending_hash => $3::text',
+  fit_trial_pending_summary: 'p_pending_hash => $1::text, p_user => $2::uuid',
   fit_trial_claim: 'p_pending_hash => $1::text, p_user => $2::uuid, p_consent_version => $3::text, p_consent_scope => $4::text',
   fit_trial_decline: 'p_pending_hash => $1::text, p_user => $2::uuid',
   fit_trial_abandon: 'p_head_hash => $1::text',
@@ -357,22 +358,25 @@ describe.sequential('prepare · 동의 · 청구', () => {
     expect(await owned(B)).toBe(0)
   })
 
-  it('prepare 응답 유실: 같은 계정이 옛 머리로 다시 prepare → 핸들 재발급, 다른 계정이면 동결', async () => {
+  it('S01: 무효화된 머리는 같은 계정이라도 prepare 불가 — 동결, 새 핸들 · 연장 없음', async () => {
     const br = new Browser()
     await br.record(1)
     const head = br.jar.get(TRIAL_HEAD_COOKIE)!
     br.user = A
     await br.prepare()
     const firstHandle = br.jar.get(TRIAL_PENDING_COOKIE)!
+    const [before] = await q<{ e: string }>('select expires_at::text e from public.fit_trial_pending')
+    br.jar.delete(TRIAL_PENDING_COOKIE) // 대기 핸들 쿠키 없이 옛 머리만 남은 상태(응답 유실)
     br.jar.set(TRIAL_HEAD_COOKIE, head)
     const p2 = await br.prepare()
-    expect(p2.status).toBe(200)
-    const secondHandle = br.jar.get(TRIAL_PENDING_COOKIE)!
-    expect(secondHandle).not.toBe(firstHandle)
-    const stale = new Browser(A)
-    stale.jar.set(TRIAL_PENDING_COOKIE, firstHandle)
-    expect((await stale.claim()).body.code).toBe('pending_missing')
-    expect((await br.claim()).body.ok).toBe(true)
+    expect(p2.body.code).toBe('chain_frozen')
+    expect(br.jar.has(TRIAL_PENDING_COOKIE)).toBe(false)
+    expect(await q('select handle_hash from public.fit_trial_pending')).toHaveLength(1)
+    const [after] = await q<{ e: string }>('select expires_at::text e from public.fit_trial_pending')
+    expect(after.e).toBe(before.e)
+    br.jar.set(TRIAL_PENDING_COOKIE, firstHandle)
+    expect((await br.claim()).body.code).toBe('chain_frozen')
+    expect(await owned(A)).toBe(0)
 
     const b2 = new Browser()
     await b2.record(1)
@@ -383,6 +387,42 @@ describe.sequential('prepare · 동의 · 청구', () => {
     other.jar.set(TRIAL_HEAD_COOKIE, h2)
     expect((await other.prepare()).body.code).toBe('chain_frozen')
     expect((await b2.claim()).body.code).toBe('chain_frozen')
+  })
+
+  it('U01: 새로고침 재진입 — 같은 소유자의 열린 대기 핸들이면 원래 요약 · 만료, 회전 · 쿠키 변경 · 청구 없음', async () => {
+    const br = new Browser()
+    await br.record(4)
+    br.user = A
+    const p1 = await br.prepare()
+    const handle = br.jar.get(TRIAL_PENDING_COOKIE)!
+    const p2 = await br.prepare()
+    expect(p2.status).toBe(200)
+    expect(p2.setCookies).toHaveLength(0)
+    expect(p2.body.summary).toEqual(p1.body.summary)
+    expect(br.jar.get(TRIAL_PENDING_COOKIE)).toBe(handle)
+    expect(await q('select handle_hash from public.fit_trial_pending')).toHaveLength(1)
+    expect(await owned(A)).toBe(0)
+    const other = new Browser(B)
+    other.jar.set(TRIAL_PENDING_COOKIE, handle)
+    expect((await other.prepare()).body.code).toBe('pending_other_account')
+    await db.exec(`update public.fit_trial_pending set expires_at = now() - interval '1 second'`)
+    const p3 = await br.prepare()
+    expect(p3.body.code).toBe('expired')
+    expect(br.jar.has(TRIAL_PENDING_COOKIE)).toBe(false)
+    expect(await owned(A)).toBe(0)
+  })
+
+  it('U01: 소비된 핸들로 prepare 재진입은 요약을 주지 않는다(청구 결과 재생은 claim 만)', async () => {
+    const br = new Browser()
+    await br.record(1)
+    br.user = A
+    await br.prepare()
+    const handle = br.jar.get(TRIAL_PENDING_COOKIE)!
+    await br.claim()
+    br.jar.set(TRIAL_PENDING_COOKIE, handle)
+    expect((await br.prepare()).body.code).toBe('pending_missing')
+    br.jar.set(TRIAL_PENDING_COOKIE, handle)
+    expect((await br.claim()).body).toMatchObject({ ok: true, replayed: true })
   })
 
   it('이미 소유된 행은 건드리지 않는다(user_id is null 인 행만 갱신)', async () => {
@@ -417,6 +457,6 @@ describe.sequential('prepare · 동의 · 청구', () => {
     expect((await br.call('POST', { op: 'abandon' })).body).toEqual({ ok: true, status: 'abandoned' })
     br.jar.set(TRIAL_HEAD_COOKIE, head)
     br.user = A
-    expect((await br.prepare()).body.code).toBe('chain_closed')
+    expect((await br.prepare()).body.code).toBe('chain_frozen')
   })
 })

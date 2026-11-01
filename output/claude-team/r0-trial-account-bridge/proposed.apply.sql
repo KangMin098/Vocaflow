@@ -6,11 +6,11 @@
 --
 -- 범위: `/fit` 고정 예시 문항(fit-trial-hero-topic) 하나의 안내(guided) 기록만. 일반 이벤트 시스템 아님.
 --   기존 학습 테이블(learning_sessions · csat_item_attempts · funnel_events 등)을 읽거나 쓰지 않는다.
---   새 테이블 5 · SECURITY DEFINER 함수 6. 삭제(DROP · DELETE · TRUNCATE) 문 없음.
+--   새 테이블 5 · SECURITY DEFINER 함수 7. 삭제(DROP · DELETE · TRUNCATE) 문 없음.
 --
 -- 권한 모델:
 --   · 표 5개: RLS 켜고 정책 0 · public/anon/authenticated/service_role 의 모든 표 권한 회수 → 직접 읽기·쓰기 불가.
---   · 함수 6개: SECURITY DEFINER · search_path='' · public/anon/authenticated 실행 회수 · service_role 만 실행.
+--   · 함수 7개: SECURITY DEFINER · search_path='' · public/anon/authenticated 실행 회수 · service_role 만 실행.
 --     서버(trial-link-store 의 목적 한정 서비스 클라이언트)가 관문 · 출처 · 쿠키 검사 · getUser 뒤에만 부른다.
 --   · 비밀: 토큰 · 대기 핸들은 서버가 만든 ≥256bit 난수의 sha256 hex 만 받는다(원문 저장 없음).
 --   · 개인정보: IP · UA · 자유 문자열 컬럼 없음. 열거 · 불리언 · 정수 · 시각 · uuid 만.
@@ -197,7 +197,6 @@ returns jsonb language plpgsql security definer set search_path = '' as $$
 declare
   v_tok   public.fit_trial_tokens%rowtype;
   v_chain public.fit_trial_chains%rowtype;
-  v_open  public.fit_trial_pending%rowtype;
   v_exp   timestamptz := now() + interval '15 minutes';
 begin
   if p_user is null or p_head_hash is null or p_pending_hash is null or p_pending_hash !~ '^[0-9a-f]{64}$' then
@@ -210,20 +209,8 @@ begin
   select * into v_chain from public.fit_trial_chains where id = v_tok.chain_id for update;
 
   if v_tok.used_at is not null then
-    -- 같은 계정의 prepare 응답 유실: 이 머리로 만든 열린 핸들이 이 user 것이면 핸들만 재발급
-    select * into v_open from public.fit_trial_pending
-     where chain_id = v_chain.id and from_head = p_head_hash
-       and replaced_at is null and declined_at is null and consumed_at is null for update;
-    if found and v_chain.status = 'pending' and v_open.user_id = p_user and v_open.expires_at > now()
-       and v_chain.expires_at > now() then
-      update public.fit_trial_pending set replaced_at = now() where handle_hash = v_open.handle_hash;
-      insert into public.fit_trial_pending (handle_hash, chain_id, user_id, from_head, expires_at)
-      values (p_pending_hash, v_chain.id, p_user, p_head_hash, v_exp);
-      return public.fit_trial_summary(v_chain.id, v_exp);
-    end if;
-    if v_chain.status in ('claimed', 'declined', 'abandoned') then
-      return jsonb_build_object('ok', false, 'code', 'chain_closed');
-    end if;
+    -- 무효화된 익명 머리는 같은 계정이라도 다시 쓸 수 없다 — 재사용은 체인 동결(CONTRACT §2.1).
+    -- prepare 응답 유실 복구는 대기 핸들 쿠키로만(fit_trial_pending_summary) — 옛 머리로 핸들을 새로 만들지 않는다.
     perform public.fit_trial_freeze(v_chain.id, 'token_reuse');
     return jsonb_build_object('ok', false, 'code', 'chain_frozen');
   end if;
@@ -243,6 +230,36 @@ begin
   insert into public.fit_trial_pending (handle_hash, chain_id, user_id, from_head, expires_at)
   values (p_pending_hash, v_chain.id, p_user, p_head_hash, v_exp);
   return public.fit_trial_summary(v_chain.id, v_exp);
+end $$;
+
+-- 3-2b. 재진입 요약: 같은 소유자의 열린(미소비 · 미교체 · 미거부 · 미만료) 대기 핸들 — 회전 · 연장 · 청구 없음, 원래 만료 그대로
+create function public.fit_trial_pending_summary(p_pending_hash text, p_user uuid)
+returns jsonb language plpgsql security definer set search_path = '' as $$
+declare
+  v_p     public.fit_trial_pending%rowtype;
+  v_chain public.fit_trial_chains%rowtype;
+begin
+  if p_user is null or p_pending_hash is null then
+    return jsonb_build_object('ok', false, 'code', 'bad_request');
+  end if;
+  select * into v_p from public.fit_trial_pending where handle_hash = p_pending_hash;
+  if not found or v_p.consumed_at is not null or v_p.replaced_at is not null or v_p.declined_at is not null then
+    return jsonb_build_object('ok', false, 'code', 'pending_missing');
+  end if;
+  if v_p.user_id <> p_user then
+    return jsonb_build_object('ok', false, 'code', 'pending_other_account');
+  end if;
+  select * into v_chain from public.fit_trial_chains where id = v_p.chain_id;
+  if v_chain.status = 'frozen' then
+    return jsonb_build_object('ok', false, 'code', 'chain_frozen');
+  end if;
+  if v_chain.status <> 'pending' then
+    return jsonb_build_object('ok', false, 'code', 'pending_missing');
+  end if;
+  if v_p.expires_at <= now() or v_chain.expires_at <= now() then
+    return jsonb_build_object('ok', false, 'code', 'expired');
+  end if;
+  return public.fit_trial_summary(v_chain.id, v_p.expires_at);
 end $$;
 
 -- 3-3. 소비: 대기 핸들 · 세션 user · 동의(버전 · 범위)가 같은 트랜잭션에서 일치할 때만
@@ -361,6 +378,7 @@ revoke all on function
   public.fit_trial_summary(uuid, timestamptz),
   public.fit_trial_record(text, text, integer, boolean, boolean),
   public.fit_trial_prepare(text, uuid, text),
+  public.fit_trial_pending_summary(text, uuid),
   public.fit_trial_claim(text, uuid, text, text),
   public.fit_trial_decline(text, uuid),
   public.fit_trial_abandon(text),
@@ -370,6 +388,7 @@ from public, anon, authenticated, service_role;
 grant execute on function
   public.fit_trial_record(text, text, integer, boolean, boolean),
   public.fit_trial_prepare(text, uuid, text),
+  public.fit_trial_pending_summary(text, uuid),
   public.fit_trial_claim(text, uuid, text, text),
   public.fit_trial_decline(text, uuid),
   public.fit_trial_abandon(text),
@@ -383,7 +402,7 @@ commit;
 --   라우트가 서비스 클라이언트를 만들기 전에 404 gate_disabled 로 거부한다.
 -- 단계 B(DB, 데이터 보존):
 --   revoke execute on function public.fit_trial_record(text, text, integer, boolean, boolean),
---     public.fit_trial_prepare(text, uuid, text), public.fit_trial_claim(text, uuid, text, text),
+--     public.fit_trial_prepare(text, uuid, text), public.fit_trial_pending_summary(text, uuid), public.fit_trial_claim(text, uuid, text, text),
 --     public.fit_trial_decline(text, uuid), public.fit_trial_abandon(text), public.fit_trial_result(uuid)
 --   from service_role;
 --   → 모든 쓰기 · 읽기 경로가 닫히고 표 · 원장은 그대로 남는다(감사 가능).

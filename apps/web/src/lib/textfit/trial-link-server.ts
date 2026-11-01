@@ -27,11 +27,12 @@ import {
   type TrialChoice,
   type TrialClaimResult,
   type TrialLinkErrorCode,
+  type TrialLinkSummary,
   type TrialLinkedResultResponse,
   type TrialPrepareResult,
   type TrialRecordResult,
 } from './trial-link-contract'
-import { TrialStoreUnavailable, type TrialLinkStore } from './trial-link-store'
+import { TrialStoreUnavailable, type StoreSummaryRow, type TrialLinkStore } from './trial-link-store'
 
 export interface TrialLinkDeps {
   env: Record<string, string | undefined>
@@ -260,30 +261,25 @@ export async function handleTrialLink(req: Request, deps: TrialLinkDeps): Promis
       case 'prepare': {
         const userId = await safeUser(deps)
         if (!userId) return fail('unauthenticated')
+        if (!pending.value && !head.value) return fail('no_chain')
+        const store = deps.makeStore()
+        // U01: 재진입 — 같은 소유자의 열린 대기 핸들이 있으면 그 요약(원래 만료)만 돌려준다. 회전 · 쿠키 변경 · 청구 없음.
+        //   무효화된 머리로는 복구하지 않는다(머리 재사용은 체인 동결).
+        if (pending.value) {
+          const p = await store.pendingSummary({ pendingHash: hashTrialSecret(pending.value), userId })
+          if (p.ok) return json({ ok: true, summary: toSummary(p) } satisfies TrialPrepareResult, 200)
+          if (p.code !== 'pending_missing' && p.code !== 'expired') return fail(p.code)
+          if (!head.value) return fail(p.code, [cookieClear(TRIAL_PENDING_COOKIE)])
+        }
         if (!head.value) return fail('no_chain')
         const handle = secret()
-        const r = await deps.makeStore().prepare({
+        const r = await store.prepare({
           headHash: hashTrialSecret(head.value),
           userId,
           pendingHash: hashTrialSecret(handle),
         })
         if (!r.ok) return fail(r.code, CHAIN_DEAD.has(r.code) ? [cookieClear(TRIAL_HEAD_COOKIE)] : [])
-        const out: TrialPrepareResult = {
-          ok: true,
-          summary: {
-            module: TRIAL_LINK_MODULE,
-            itemId: TRIAL_ITEM_ID,
-            recordCount: Number(r.record_count) > 0 ? 1 : 0,
-            responseCount: Number(r.response_count),
-            firstAt: r.first_at,
-            lastAt: r.last_at,
-            latestCorrect: r.latest_correct,
-            assistance: 'guided',
-            consentVersion: TRIAL_LINK_CONSENT_VERSION,
-            scope: TRIAL_LINK_SCOPE,
-            pendingExpiresAt: r.pending_expires_at,
-          },
-        }
+        const out: TrialPrepareResult = { ok: true, summary: toSummary(r) }
         // 회전: 로그인 전 머리는 지우고 user 결속 대기 핸들만 남긴다(기록 이관 없음)
         return json(out, 200, [cookieClear(TRIAL_HEAD_COOKIE), cookieSet(TRIAL_PENDING_COOKIE, handle, PENDING_MAX_AGE)])
       }
@@ -334,6 +330,22 @@ export async function handleTrialLink(req: Request, deps: TrialLinkDeps): Promis
     // 값 · 해시 · 쿠키를 로그에 남기지 않는다 — 함수 이름만
     console.warn('[fit-trial] 저장소 실패:', e instanceof TrialStoreUnavailable ? e.fn : 'unknown')
     return fail('store_unavailable')
+  }
+}
+
+function toSummary(r: StoreSummaryRow): TrialLinkSummary {
+  return {
+    module: TRIAL_LINK_MODULE,
+    itemId: TRIAL_ITEM_ID,
+    recordCount: r.record_count > 0 ? 1 : 0,
+    responseCount: r.response_count,
+    firstAt: r.first_at,
+    lastAt: r.last_at,
+    latestCorrect: r.latest_correct,
+    assistance: 'guided',
+    consentVersion: TRIAL_LINK_CONSENT_VERSION,
+    scope: TRIAL_LINK_SCOPE,
+    pendingExpiresAt: r.pending_expires_at,
   }
 }
 

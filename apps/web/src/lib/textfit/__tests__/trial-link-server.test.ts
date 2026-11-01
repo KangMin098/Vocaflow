@@ -5,7 +5,7 @@ import { describe, expect, it, vi } from 'vitest'
 
 import { TRIAL_EXCERPT_SHA256, TRIAL_ITEM_ID } from '../reading-trial'
 import { TokenBucketLimiter } from '../rate-limit'
-import { TRIAL_HEAD_COOKIE, isTrialLinkServerEnabled } from '../trial-link-contract'
+import { TRIAL_HEAD_COOKIE, createTrialLinkFetchClient, isTrialLinkServerEnabled } from '../trial-link-contract'
 import { handleTrialLink, readHostCookie, type TrialLinkDeps } from '../trial-link-server'
 import { TrialStoreUnavailable, createRpcTrialLinkStore, type TrialLinkStore } from '../trial-link-store'
 
@@ -117,5 +117,47 @@ describe('실패 닫힘', () => {
     const res = await handleTrialLink(req({ op: 'prepare' }, { origin: ORIGIN, cookie: `${TRIAL_HEAD_COOKIE}=${'a'.repeat(43)}` }), deps)
     expect((await res.json()).code).toBe('unauthenticated')
     expect(makeStore).not.toHaveBeenCalled()
+  })
+})
+
+describe('P01 성공 모양 검사', () => {
+  const T = '2026-11-01T00:00:00.000Z'
+  const CHOICE = { itemId: TRIAL_ITEM_ID, sourceHash: TRIAL_EXCERPT_SHA256, choice: 1 } as const
+  it.each([
+    ['맨 ok', { ok: true }],
+    ['record_id 없음', { ok: true, recorded_at: T, correct: true, response_count: 1 }],
+    ['시각 깨짐', { ok: true, record_id: 'r', recorded_at: 'nope', correct: true, response_count: 1 }],
+    ['응답 수 0', { ok: true, record_id: 'r', recorded_at: T, correct: true, response_count: 0 }],
+    ['정오 문자열', { ok: true, record_id: 'r', recorded_at: T, correct: 'yes', response_count: 1 }],
+  ])('record 저장소 성공 %s → 503 · 쿠키 없음', async (_n, data) => {
+    const { deps } = mkDeps({ makeStore: () => createRpcTrialLinkStore(async () => ({ data, error: null })) })
+    const res = await handleTrialLink(req(RECORD), deps)
+    expect(res.status).toBe(503)
+    expect(res.headers.get('set-cookie')).toBeNull()
+  })
+  it('claim · prepare · pendingSummary · result 저장소 맨 ok 도 store_unavailable', async () => {
+    const store = createRpcTrialLinkStore(async () => ({ data: { ok: true }, error: null }))
+    await expect(store.claim({ pendingHash: 'h', userId: 'u', consentVersion: 'v', consentScope: 's' })).rejects.toBeInstanceOf(TrialStoreUnavailable)
+    await expect(store.prepare({ headHash: 'h', userId: 'u', pendingHash: 'p' })).rejects.toBeInstanceOf(TrialStoreUnavailable)
+    await expect(store.pendingSummary({ pendingHash: 'p', userId: 'u' })).rejects.toBeInstanceOf(TrialStoreUnavailable)
+    await expect(store.result({ userId: 'u' })).rejects.toBeInstanceOf(TrialStoreUnavailable)
+    const empty = createRpcTrialLinkStore(async () => ({ data: { ok: true, records: [] }, error: null }))
+    expect(await empty.result({ userId: 'u' })).toEqual({ ok: true, records: [] })
+    const badRow = createRpcTrialLinkStore(async () => ({ data: { ok: true, records: [{ record_id: 'r' }] }, error: null }))
+    await expect(badRow.result({ userId: 'u' })).rejects.toBeInstanceOf(TrialStoreUnavailable)
+  })
+  it('fetch 클라이언트: 맨 ok · 필드 누락 성공은 store_unavailable, 올바른 성공은 통과', async () => {
+    const respond = (body: unknown) => (async () => new Response(JSON.stringify(body), { status: 200 })) as unknown as typeof fetch
+    const bare = createTrialLinkFetchClient(respond({ ok: true }))
+    for (const r of [await bare.record(CHOICE), await bare.prepare(), await bare.claim(), await bare.decline(), await bare.abandon(), await bare.result()]) {
+      expect(r).toEqual({ ok: false, code: 'store_unavailable' })
+    }
+    expect(await createTrialLinkFetchClient(respond({ ok: true, status: 'linked', linkId: 'l', linkedAt: T, recordId: null })).claim()).toEqual({ ok: false, code: 'store_unavailable' })
+    const good = { ok: true, status: 'linked', linkId: 'l', linkedAt: T, recordId: 'r', replayed: false }
+    expect(await createTrialLinkFetchClient(respond(good)).claim()).toEqual(good)
+    expect(await createTrialLinkFetchClient(respond({ ok: true, records: [] })).result()).toEqual({ ok: true, records: [] })
+    const rec = { ok: true, recordId: 'r', recordedAt: T, version: 1, correct: true, answerKey: { explanation_ko: 'x' }, responseCount: 1, assistance: 'guided' }
+    expect(await createTrialLinkFetchClient(respond(rec)).record(CHOICE)).toEqual(rec)
+    expect(await createTrialLinkFetchClient(respond({ ...rec, assistance: 'independent' })).record(CHOICE)).toEqual({ ok: false, code: 'store_unavailable' })
   })
 })

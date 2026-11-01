@@ -25,6 +25,8 @@ export const TRIAL_LINK_API_PATH = '/api/fit/trial'
 /** 동의 화면(로그인 · 가입 뒤 next 로 돌아오는 곳) */
 export const TRIAL_LINK_PAGE_PATH = '/fit/link'
 
+// U01: prepare 는 대기 핸들 쿠키를 먼저 본다 — 같은 소유자의 열린 핸들이면 원래 요약 · 만료를 돌려준다(회전 · 청구 없음).
+//   무효화된 익명 머리로는 복구하지 않는다(재사용 = 동결, 같은 계정도). P01: 성공 응답은 연산별 필수 필드를 검사한다.
 // S01(봉인 보충): GET /api/fit/trial · GET /fit/link · RSC 렌더 · prefetch · refresh 는 **읽기 전용** —
 //   쿠키 설정 · 회전 · prepare · 동의 · 거부 · 청구는 인증 · 출처 · 중복 쿠키 검사를 거친 POST 로만 한다.
 //   서버 컴포넌트는 쿠키를 바꾸지 않는다(진입 링크는 prefetch={false} + 명시적 대기 UX).
@@ -218,9 +220,52 @@ function asError(v: unknown): TrialLinkError {
   return { ok: false, code: typeof code === 'string' && ERROR_CODES.has(code) ? (code as TrialLinkErrorCode) : 'store_unavailable' }
 }
 
+// ── 성공 모양 검사(P01) — 필수 필드가 없거나 틀린 성공은 store_unavailable 로 본다 ──
+type Obj = Record<string, unknown>
+const str = (v: unknown) => typeof v === 'string' && v.length > 0
+const time = (v: unknown) => str(v) && !Number.isNaN(Date.parse(v as string))
+const count = (v: unknown, min = 0) => typeof v === 'number' && Number.isInteger(v) && v >= min
+const choice = (v: unknown) => count(v, 1) && (v as number) <= 5
+
+export const isTrialRecordResult = (d: Obj): boolean =>
+  str(d.recordId) && time(d.recordedAt) && d.version === 1 && typeof d.correct === 'boolean' &&
+  count(d.responseCount, 1) && d.assistance === 'guided' &&
+  typeof d.answerKey === 'object' && d.answerKey !== null && str((d.answerKey as Obj).explanation_ko)
+
+export const isTrialPrepareResult = (d: Obj): boolean => {
+  const s = d.summary as Obj | undefined
+  if (typeof s !== 'object' || s === null) return false
+  const base =
+    s.module === TRIAL_LINK_MODULE && s.itemId === TRIAL_ITEM_ID && (s.recordCount === 0 || s.recordCount === 1) &&
+    count(s.responseCount) && s.assistance === 'guided' && s.consentVersion === TRIAL_LINK_CONSENT_VERSION &&
+    s.scope === TRIAL_LINK_SCOPE && time(s.pendingExpiresAt)
+  if (!base) return false
+  return s.recordCount === 0
+    ? (s.firstAt === null || time(s.firstAt)) && (s.lastAt === null || time(s.lastAt))
+    : time(s.firstAt) && time(s.lastAt) && typeof s.latestCorrect === 'boolean' && count(s.responseCount, 1)
+}
+
+export const isTrialClaimResult = (d: Obj): boolean =>
+  d.status === 'linked' && str(d.linkId) && time(d.linkedAt) && (d.recordId === null || str(d.recordId)) &&
+  typeof d.replayed === 'boolean'
+
+export const isTrialLinkedResultResponse = (d: Obj): boolean =>
+  Array.isArray(d.records) &&
+  d.records.every((r: unknown) => {
+    const x = r as Obj
+    return (
+      typeof x === 'object' && x !== null && str(x.recordId) && str(x.linkId) && x.itemId === TRIAL_ITEM_ID &&
+      choice(x.choice) && typeof x.correct === 'boolean' && count(x.responseCount, 1) && time(x.firstAt) &&
+      time(x.lastAt) && time(x.linkedAt) && x.assistance === 'guided' && str(x.consentVersion)
+    )
+  })
+
 /** fetch 기반 기본 어댑터 — 같은 출처 · 쿠키 포함. 네트워크 실패 · 모르는 응답은 store_unavailable(성공으로 보이지 않는다) */
 export function createTrialLinkFetchClient(fetchImpl: typeof fetch = fetch): TrialLinkClient {
-  async function call<T>(init: { method: 'GET' } | { method: 'POST'; body: TrialLinkRequest }): Promise<TrialLinkResponse<T>> {
+  async function call<T>(
+    init: { method: 'GET' } | { method: 'POST'; body: TrialLinkRequest },
+    guard: (d: Obj) => boolean,
+  ): Promise<TrialLinkResponse<T>> {
     try {
       const res = await fetchImpl(TRIAL_LINK_API_PATH, {
         method: init.method,
@@ -230,22 +275,25 @@ export function createTrialLinkFetchClient(fetchImpl: typeof fetch = fetch): Tri
         body: init.method === 'POST' ? JSON.stringify(init.body) : undefined,
       })
       const json: unknown = await res.json().catch(() => null)
-      if (res.ok && (json as { ok?: unknown } | null)?.ok === true) return json as T
+      const d = json as Obj | null
+      if (res.ok && d && typeof d === 'object' && d.ok === true) {
+        return guard(d) ? (json as T) : { ok: false, code: 'store_unavailable' }
+      }
       return asError(json)
     } catch {
       return { ok: false, code: 'store_unavailable' }
     }
   }
   return {
-    record: (input) => call<TrialRecordResult>({ method: 'POST', body: { op: 'record', ...input } }),
-    prepare: () => call<TrialPrepareResult>({ method: 'POST', body: { op: 'prepare' } }),
+    record: (input) => call<TrialRecordResult>({ method: 'POST', body: { op: 'record', ...input } }, isTrialRecordResult),
+    prepare: () => call<TrialPrepareResult>({ method: 'POST', body: { op: 'prepare' } }, isTrialPrepareResult),
     claim: () =>
       call<TrialClaimResult>({
         method: 'POST',
         body: { op: 'claim', consent: { version: TRIAL_LINK_CONSENT_VERSION, scope: TRIAL_LINK_SCOPE, accept: true } },
-      }),
-    decline: () => call<TrialDeclineResult>({ method: 'POST', body: { op: 'decline' } }),
-    abandon: () => call<TrialAbandonResult>({ method: 'POST', body: { op: 'abandon' } }),
-    result: () => call<TrialLinkedResultResponse>({ method: 'GET' }),
+      }, isTrialClaimResult),
+    decline: () => call<TrialDeclineResult>({ method: 'POST', body: { op: 'decline' } }, (d) => d.status === 'declined'),
+    abandon: () => call<TrialAbandonResult>({ method: 'POST', body: { op: 'abandon' } }, (d) => d.status === 'abandoned'),
+    result: () => call<TrialLinkedResultResponse>({ method: 'GET' }, isTrialLinkedResultResponse),
   }
 }

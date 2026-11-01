@@ -1,10 +1,10 @@
 // apps/web/src/lib/textfit/trial-link-store.ts
 //
-// 체험 연결 저장소 — `fit_trial_*` 좁은 SECURITY DEFINER RPC 6개만 부르는 어댑터(T-0359).
+// 체험 연결 저장소 — `fit_trial_*` 좁은 SECURITY DEFINER RPC 7개만 부르는 어댑터(T-0359).
 //   SQL 제안: output/claude-team/r0-trial-account-bridge/proposed.apply.sql(미적용).
 //
 // 서비스 클라이언트는 **목적 한정**이다: analytics 이벤트 라우트와 같은 방식으로 만들되
-//   (createServiceClient(url, key, { auth: { persistSession: false } })) 밖으로는 `rpc` 6개만 내보낸다.
+//   (createServiceClient(url, key, { auth: { persistSession: false } })) 밖으로는 `rpc` 7개만 내보낸다.
 //   `createAdminClient` 는 쓰지 않는다 — 그 계약은 requireAdmin 을 전제한다.
 //   이 팩토리는 서버 관문 · 출처 · 쿠키 검사(필요하면 getUser) 뒤에만 불린다(trial-link-server 가 보장).
 //
@@ -66,6 +66,8 @@ export interface TrialLinkStore {
     goalSelected: boolean | null
   }): Promise<StoreOutcome<StoreRecordRow>>
   prepare(a: { headHash: string; userId: string; pendingHash: string }): Promise<StoreOutcome<StoreSummaryRow>>
+  /** 재진입: 같은 소유자의 열린 대기 핸들 요약(원래 만료) — 회전 · 청구 없음 */
+  pendingSummary(a: { pendingHash: string; userId: string }): Promise<StoreOutcome<StoreSummaryRow>>
   claim(a: {
     pendingHash: string
     userId: string
@@ -88,6 +90,7 @@ export type TrialRpc = (fn: string, args: Record<string, unknown>) => Promise<{ 
 export const TRIAL_LINK_RPCS = [
   'fit_trial_record',
   'fit_trial_prepare',
+  'fit_trial_pending_summary',
   'fit_trial_claim',
   'fit_trial_decline',
   'fit_trial_abandon',
@@ -95,17 +98,65 @@ export const TRIAL_LINK_RPCS = [
 ] as const
 type TrialRpcName = (typeof TRIAL_LINK_RPCS)[number]
 
-/** RPC 하나를 부르고 jsonb 결과를 검사한다 — 오류 · 비객체 · ok 누락은 모두 Unavailable */
-async function call<T>(rpc: TrialRpc, fn: TrialRpcName, args: Record<string, unknown>): Promise<StoreOutcome<T>> {
+// ── 성공 모양 검사 — 연산마다 필수 필드. 맞지 않으면 성공으로 보지 않는다(P01) ──────
+const isStr = (v: unknown): v is string => typeof v === 'string' && v.length > 0
+const isTime = (v: unknown): boolean => isStr(v) && !Number.isNaN(Date.parse(v))
+const isCount = (v: unknown): boolean => typeof v === 'number' && Number.isInteger(v) && v >= 0
+const isTimeOrNull = (v: unknown): boolean => v === null || isTime(v)
+
+type Guard = (d: Record<string, unknown>) => boolean
+
+export const isRecordRow: Guard = (d) =>
+  isStr(d.record_id) && isTime(d.recorded_at) && typeof d.correct === 'boolean' && isCount(d.response_count) && (d.response_count as number) >= 1
+
+export const isSummaryRow: Guard = (d) =>
+  (d.record_count === 0 || d.record_count === 1) &&
+  isCount(d.response_count) &&
+  isTimeOrNull(d.first_at) &&
+  isTimeOrNull(d.last_at) &&
+  (d.latest_correct === null || typeof d.latest_correct === 'boolean') &&
+  isTime(d.pending_expires_at) &&
+  // 기록이 있으면 시각 · 정오 · 응답 수가 모두 있어야 한다
+  (d.record_count === 0 || (isTime(d.first_at) && isTime(d.last_at) && typeof d.latest_correct === 'boolean' && (d.response_count as number) >= 1))
+
+export const isClaimRow: Guard = (d) =>
+  typeof d.replayed === 'boolean' && isStr(d.link_id) && isTime(d.linked_at) && (d.record_id === null || isStr(d.record_id))
+
+const isLinkedRow = (r: unknown): boolean => {
+  if (typeof r !== 'object' || r === null) return false
+  const x = r as Record<string, unknown>
+  return (
+    isStr(x.record_id) &&
+    isStr(x.link_id) &&
+    x.item_id === 'fit-trial-hero-topic' &&
+    typeof x.choice === 'number' && Number.isInteger(x.choice) && x.choice >= 1 && x.choice <= 5 &&
+    typeof x.correct === 'boolean' &&
+    isCount(x.response_count) && (x.response_count as number) >= 1 &&
+    isTime(x.first_at) && isTime(x.last_at) && isTime(x.linked_at) &&
+    x.assistance === 'guided' &&
+    isStr(x.consent_version)
+  )
+}
+/** 자기 결과 읽기만 빈 배열을 허용한다 */
+export const isResultRows: Guard = (d) => Array.isArray(d.records) && d.records.every(isLinkedRow)
+
+const isEmptyOk: Guard = () => true
+
+/** RPC 하나를 부르고 jsonb 결과를 검사한다 — 오류 · 비객체 · ok 누락 · 성공 모양 불일치는 모두 Unavailable */
+async function call<T>(rpc: TrialRpc, fn: TrialRpcName, args: Record<string, unknown>, guard: Guard): Promise<StoreOutcome<T>> {
   let res: { data: unknown; error: unknown }
   try {
     res = await rpc(fn, args)
   } catch {
     throw new TrialStoreUnavailable(fn)
   }
-  const d = res.data as { ok?: unknown; code?: unknown } | null
-  if (res.error || !d || typeof d !== 'object' || typeof d.ok !== 'boolean') throw new TrialStoreUnavailable(fn)
-  if (d.ok === false && typeof d.code !== 'string') throw new TrialStoreUnavailable(fn)
+  const d = res.data as Record<string, unknown> | null
+  if (res.error || !d || typeof d !== 'object' || Array.isArray(d) || typeof d.ok !== 'boolean') throw new TrialStoreUnavailable(fn)
+  if (d.ok === false) {
+    if (typeof d.code !== 'string') throw new TrialStoreUnavailable(fn)
+    return d as StoreRejected
+  }
+  if (!guard(d)) throw new TrialStoreUnavailable(fn)
   return d as StoreOutcome<T>
 }
 
@@ -119,19 +170,21 @@ export function createRpcTrialLinkStore(rpc: TrialRpc): TrialLinkStore {
         p_choice: a.choice,
         p_correct: a.correct,
         p_goal_selected: a.goalSelected,
-      }),
+      }, isRecordRow),
     prepare: (a) =>
-      call(rpc, 'fit_trial_prepare', { p_head_hash: a.headHash, p_user: a.userId, p_pending_hash: a.pendingHash }),
+      call(rpc, 'fit_trial_prepare', { p_head_hash: a.headHash, p_user: a.userId, p_pending_hash: a.pendingHash }, isSummaryRow),
+    pendingSummary: (a) =>
+      call(rpc, 'fit_trial_pending_summary', { p_pending_hash: a.pendingHash, p_user: a.userId }, isSummaryRow),
     claim: (a) =>
       call(rpc, 'fit_trial_claim', {
         p_pending_hash: a.pendingHash,
         p_user: a.userId,
         p_consent_version: a.consentVersion,
         p_consent_scope: a.consentScope,
-      }),
-    decline: (a) => call(rpc, 'fit_trial_decline', { p_pending_hash: a.pendingHash, p_user: a.userId }),
-    abandon: (a) => call(rpc, 'fit_trial_abandon', { p_head_hash: a.headHash }),
-    result: (a) => call(rpc, 'fit_trial_result', { p_user: a.userId }),
+      }, isClaimRow),
+    decline: (a) => call(rpc, 'fit_trial_decline', { p_pending_hash: a.pendingHash, p_user: a.userId }, isEmptyOk),
+    abandon: (a) => call(rpc, 'fit_trial_abandon', { p_head_hash: a.headHash }, isEmptyOk),
+    result: (a) => call(rpc, 'fit_trial_result', { p_user: a.userId }, isResultRows),
   }
 }
 
