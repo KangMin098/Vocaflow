@@ -60,7 +60,11 @@ const MAX_REFS = 50
 /** 현재 시도 · 세션을 빼고 볼 때 한 번에 읽는 행 수 — 다 차면 잘림(unknown) */
 const EXCLUDE_WINDOW = 5
 
-type Channel = { kind: 'positive'; reason: PriorContactReason } | { kind: 'none' } | { kind: 'unknown'; cause: PriorContactUnknownCause }
+/** positive 의 malformed = 같은 채널에 잘못된 원소도 있었다(근거는 유지 · coverage partial) */
+type Channel =
+  | { kind: 'positive'; reason: PriorContactReason; malformed?: true }
+  | { kind: 'none' }
+  | { kind: 'unknown'; cause: PriorContactUnknownCause }
 
 function validList(v: readonly string[], re: RegExp): string[] | null {
   if (!Array.isArray(v) || v.length > MAX_REFS) return null
@@ -109,8 +113,10 @@ function isRow(r: unknown): r is Record<string, unknown> {
 function existence(res: Rows, reason: PriorContactReason, validId: (v: unknown) => boolean): Channel {
   if (res.error) return { kind: 'unknown', cause: 'query_error' }
   if (!Array.isArray(res.data)) return { kind: 'unknown', cause: 'malformed_response' }
-  if (!res.data.every((r) => isRow(r) && validId(r.id))) return { kind: 'unknown', cause: 'malformed_response' }
-  return res.data.length > 0 ? { kind: 'positive', reason } : { kind: 'none' }
+  const valid = res.data.filter((r) => isRow(r) && validId(r.id)).length
+  const malformed = valid < res.data.length
+  if (valid > 0) return malformed ? { kind: 'positive', reason, malformed: true } : { kind: 'positive', reason }
+  return malformed ? { kind: 'unknown', cause: 'malformed_response' } : { kind: 'none' }
 }
 
 /**
@@ -120,19 +126,22 @@ function existence(res: Rows, reason: PriorContactReason, validId: (v: unknown) 
 function existenceExcluding(res: Rows, field: string, current: string | null, reason: PriorContactReason, allowNull: boolean): Channel {
   if (res.error) return { kind: 'unknown', cause: 'query_error' }
   if (!Array.isArray(res.data)) return { kind: 'unknown', cause: 'malformed_response' }
-  const rows = res.data as unknown[]
-  for (const r of rows) {
-    if (!isRow(r) || !(field in r)) return { kind: 'unknown', cause: 'malformed_response' }
-    const v = r[field]
-    if (!(isUuid(v) || (allowNull && v === null))) return { kind: 'unknown', cause: 'malformed_response' }
+  // 한 행씩 검증 — 유효한 행의 근거는 잘못된 행이 섞여도 버리지 않는다
+  const valid: Array<Record<string, unknown>> = []
+  let malformed = false
+  for (const r of res.data as unknown[]) {
+    if (isRow(r) && field in r && (isUuid(r[field]) || (allowNull && r[field] === null))) valid.push(r)
+    else malformed = true
   }
-  return excludeValid(rows as Array<Record<string, unknown>>, field, current, reason)
+  const c = excludeValid(valid, field, current, reason, res.data.length)
+  if (c.kind === 'positive') return malformed ? { ...c, malformed: true } : c
+  return malformed ? { kind: 'unknown', cause: 'malformed_response' } : c
 }
 
-function excludeValid(rows: Array<Record<string, unknown>>, field: string, current: string | null, reason: PriorContactReason): Channel {
+function excludeValid(rows: Array<Record<string, unknown>>, field: string, current: string | null, reason: PriorContactReason, returned: number): Channel {
   // NULL(옛 행) 또는 현재와 다른 값은 접촉이다
   if (rows.some((r) => current === null || r[field] !== current)) return { kind: 'positive', reason }
-  if (rows.length >= EXCLUDE_WINDOW) return { kind: 'unknown', cause: 'truncated' }
+  if (returned >= EXCLUDE_WINDOW) return { kind: 'unknown', cause: 'truncated' }
   return { kind: 'none' }
 }
 
@@ -196,6 +205,7 @@ export async function resolvePriorArticleContact(input: PriorContactInput, deps:
   const causes: PriorContactUnknownCause[] = []
   for (const c of channels) {
     if (c.kind === 'positive' && !reasons.includes(c.reason)) reasons.push(c.reason)
+    if (c.kind === 'positive' && c.malformed && !causes.includes('malformed_response')) causes.push('malformed_response')
     if (c.kind === 'unknown' && !causes.includes(c.cause)) causes.push(c.cause)
   }
   if (reasons.length > 0) return { status: 'not_cleared', reasons, coverage: causes.length > 0 ? 'partial' : 'complete' }

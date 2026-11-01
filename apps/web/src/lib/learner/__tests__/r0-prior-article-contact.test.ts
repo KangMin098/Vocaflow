@@ -256,6 +256,14 @@ describe('잘못된 원소는 근거가 아니다(unknown) · 다른 채널의 �
     }
   })
 
+  it('같은 채널 안 유효 NULL 옛 행 + undefined 행 → 근거 유지 · not_cleared · partial', async () => {
+    const CUR = { ...FULL, current: { clientMutationId: MUT, clientSessionId: SES } }
+    const { r } = await run(CUR, (q) =>
+      q.table === 'learning_task_attempts' ? { data: [{ client_mutation_id: null }, { client_mutation_id: undefined }], error: null } : none,
+    )
+    expect(r).toEqual({ status: 'not_cleared', reasons: ['prior_r0_attempt'], coverage: 'partial' })
+  })
+
   it('한 채널이 잘못된 원소여도 다른 채널의 유효 근거는 not_cleared · partial', async () => {
     const { r } = await run(FULL, (q) =>
       q.table === 'texts' ? one({ id: ROW }) : q.table === 'learning_sessions' ? { data: [{}], error: null } : none,
