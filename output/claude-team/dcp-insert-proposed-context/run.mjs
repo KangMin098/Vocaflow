@@ -1,6 +1,6 @@
 // output/claude-team/dcp-insert-proposed-context/run.mjs
 // T-0321 격리 PC 검사 — 실제 DcpPlayer/DcpInsertItem 을 1280·1440 에서 마운트한다. 채점 대역 · 로그인/DB/저장 없음.
-// node output/claude-team/dcp-insert-proposed-context/run.mjs   →  results.json · *.png
+// node output/claude-team/dcp-insert-proposed-context/run.mjs   →  results-r2.json(r1: results.json 보존) · *.png
 // 「격리 컴포넌트 검사」다. 실제 인증 제품 E2E · 사용성 검증이 아니다.
 import fs from 'node:fs'
 import path from 'node:path'
@@ -107,8 +107,22 @@ for (const width of [1280, 1440]) {
       await p.keyboard.press('Tab')
       if ((await W(() => document.activeElement?.getAttribute('aria-label'))) === '1번째 위치에 삽입') break
     }
-    const ring = await W(() => getComputedStyle(document.activeElement).boxShadow)
-    ck(width, 'Tab 초점 표시(focus-visible ring)', ring && ring !== 'none', ring)
+    const focus = await W(() => {
+      const el = document.activeElement
+      const cs = getComputedStyle(el)
+      const clear = (c) => /rgba\([^)]*,\s*0\)$/.test(c.trim()) || c.trim() === 'transparent'
+      // box-shadow 목록을 쉼표로 나눈다(rgb(...) 안 쉼표 제외) — 각 그림자: 색 · x y blur spread
+      const shadows = cs.boxShadow === 'none' ? [] : cs.boxShadow.split(/,(?![^(]*\))/).map((s) => {
+        const color = (s.match(/rgba?\([^)]*\)/) ?? ['transparent'])[0]
+        const nums = s.replace(color, '').trim().split(/\s+/).map(parseFloat)
+        return { color, blur: nums[2] ?? 0, spread: nums[3] ?? 0 }
+      })
+      const visibleShadow = shadows.some((s) => !clear(s.color) && (s.blur > 0 || s.spread > 0))
+      const visibleOutline = cs.outlineStyle !== 'none' && parseFloat(cs.outlineWidth) > 0 && !clear(cs.outlineColor)
+      return { label: el.getAttribute('aria-label'), focusVisible: el.matches(':focus-visible'), boxShadow: cs.boxShadow, outline: `${cs.outlineStyle} ${cs.outlineWidth} ${cs.outlineColor}`, visibleShadow, visibleOutline }
+    })
+    ck(width, 'Tab 초점: 기대 컨트롤(1번째 슬롯)', focus.label === '1번째 위치에 삽입' && focus.focusVisible, focus)
+    ck(width, 'Tab 초점 표시: 불투명 outline(폭>0) 또는 불투명·blur/spread>0 box-shadow', focus.visibleShadow || focus.visibleOutline, focus)
     await p.keyboard.press('Enter')
     ck(width, 'Enter 로 첫 자리 선택 → 첫 자리 정직 표기', JSON.stringify(await parts()) === '["start","inserted","after"]', await parts())
     ck(width, '선택해도 채점 호출 없음(자동 제출 없음)', (await W(() => window.__GRADE_CALLS__.length)) === 0)
@@ -185,7 +199,7 @@ for (const width of [1280, 1440]) {
 }
 await browser.close()
 const failed = results.filter((r) => !r.pass)
-fs.writeFileSync(path.join(here, 'results.json'), JSON.stringify({ observed_at: new Date().toISOString(), scope: 'isolated component harness; grade/auth/persistence doubled; NOT real Auth/DB/usability', total: results.length, failed: failed.length, results }, null, 2))
+fs.writeFileSync(path.join(here, 'results-r2.json'), JSON.stringify({ observed_at: new Date().toISOString(), scope: 'isolated component harness; grade/auth/persistence doubled; NOT real Auth/DB/usability', total: results.length, failed: failed.length, results }, null, 2))
 console.log(`${results.length - failed.length}/${results.length} pass`)
 for (const f of failed) console.log('FAIL', f.width, f.name, JSON.stringify(f.detail))
 process.exit(failed.length ? 1 : 0)

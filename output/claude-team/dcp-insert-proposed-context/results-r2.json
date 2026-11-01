@@ -1,0 +1,379 @@
+{
+  "observed_at": "2026-11-01T06:48:32.095Z",
+  "scope": "isolated component harness; grade/auth/persistence doubled; NOT real Auth/DB/usability",
+  "total": 53,
+  "failed": 0,
+  "results": [
+    {
+      "width": 1280,
+      "name": "기준선: 슬롯을 골라도 재구성 글 없음(편집 전)",
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "name": "처음에는 재구성 글 없음",
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "name": "Tab 초점: 기대 컨트롤(1번째 슬롯)",
+      "pass": true,
+      "detail": {
+        "label": "1번째 위치에 삽입",
+        "focusVisible": true,
+        "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+        "outline": "solid 3px rgba(26, 23, 20, 0.62)",
+        "visibleShadow": false,
+        "visibleOutline": true
+      }
+    },
+    {
+      "width": 1280,
+      "name": "Tab 초점 표시: 불투명 outline(폭>0) 또는 불투명·blur/spread>0 box-shadow",
+      "pass": true,
+      "detail": {
+        "label": "1번째 위치에 삽입",
+        "focusVisible": true,
+        "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+        "outline": "solid 3px rgba(26, 23, 20, 0.62)",
+        "visibleShadow": false,
+        "visibleOutline": true
+      }
+    },
+    {
+      "width": 1280,
+      "name": "Enter 로 첫 자리 선택 → 첫 자리 정직 표기",
+      "pass": true,
+      "detail": [
+        "start",
+        "inserted",
+        "after"
+      ]
+    },
+    {
+      "width": 1280,
+      "name": "선택해도 채점 호출 없음(자동 제출 없음)",
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "name": "Space 로 다른 자리(2번째) → 바로 교체",
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "name": "가운데: 앞 → 넣은 → 뒤 읽기 순서",
+      "pass": true,
+      "detail": "내가 고른 위치(2번째)에 넣어 읽기\n앞 문장:\nThe archive opened in 1921 with only three rooms.\n넣은 문장Over the following decades, however, donations steadily filled every shelf and corridor.\n뒤 문장:\nNotwithstanding the ext"
+    },
+    {
+      "width": 1280,
+      "name": "정답 여부 · 등록 위치 문구 없음",
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "name": "마지막 자리 정직 표기",
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "name": "조작 요소 모두 44px 이상",
+      "pass": true,
+      "detail": 44
+    },
+    {
+      "width": 1280,
+      "name": "가로 넘침 없음(문서 · 미리보기 · 카드 내부)",
+      "pass": true,
+      "detail": {
+        "minBtn": 44,
+        "docOver": 0,
+        "figOver": 0,
+        "over": 0,
+        "capBreak": "keep-all"
+      }
+    },
+    {
+      "width": 1280,
+      "name": "한국어 라벨 break-keep",
+      "pass": true,
+      "detail": "keep-all"
+    },
+    {
+      "width": 1280,
+      "name": "같은 문항 재렌더: 선택 유지",
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "name": "제출 중: 슬롯 · 제출 모두 잠김",
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "name": "제출 중 미리보기 유지",
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "name": "제출은 정확히 1회 · {position} 그대로",
+      "pass": true,
+      "detail": [
+        {
+          "id": "insert-1",
+          "answer": {
+            "position": 2
+          }
+        }
+      ]
+    },
+    {
+      "width": 1280,
+      "name": "채점 실패(같은 묶음): 선택 · 미리보기 유지",
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "name": "실패 뒤 다시 제출 가능",
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "name": "교체(sameId): 첫 렌더부터 선택 없음",
+      "pass": true,
+      "detail": {
+        "preview": false,
+        "pressed": 0
+      }
+    },
+    {
+      "width": 1280,
+      "name": "교체(sameId): 제출 잠김",
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "name": "교체(changedText): 첫 렌더부터 선택 없음",
+      "pass": true,
+      "detail": {
+        "preview": false,
+        "pressed": 0
+      }
+    },
+    {
+      "width": 1280,
+      "name": "교체(changedText): 제출 잠김",
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "name": "교체(other): 첫 렌더부터 선택 없음",
+      "pass": true,
+      "detail": {
+        "preview": false,
+        "pressed": 0
+      }
+    },
+    {
+      "width": 1280,
+      "name": "교체(other): 제출 잠김",
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "name": "외부 요청 없음",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "width": 1280,
+      "name": "페이지 오류 없음",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "width": 1440,
+      "name": "처음에는 재구성 글 없음",
+      "pass": true
+    },
+    {
+      "width": 1440,
+      "name": "Tab 초점: 기대 컨트롤(1번째 슬롯)",
+      "pass": true,
+      "detail": {
+        "label": "1번째 위치에 삽입",
+        "focusVisible": true,
+        "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+        "outline": "solid 3px rgba(26, 23, 20, 0.62)",
+        "visibleShadow": false,
+        "visibleOutline": true
+      }
+    },
+    {
+      "width": 1440,
+      "name": "Tab 초점 표시: 불투명 outline(폭>0) 또는 불투명·blur/spread>0 box-shadow",
+      "pass": true,
+      "detail": {
+        "label": "1번째 위치에 삽입",
+        "focusVisible": true,
+        "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+        "outline": "solid 3px rgba(26, 23, 20, 0.62)",
+        "visibleShadow": false,
+        "visibleOutline": true
+      }
+    },
+    {
+      "width": 1440,
+      "name": "Enter 로 첫 자리 선택 → 첫 자리 정직 표기",
+      "pass": true,
+      "detail": [
+        "start",
+        "inserted",
+        "after"
+      ]
+    },
+    {
+      "width": 1440,
+      "name": "선택해도 채점 호출 없음(자동 제출 없음)",
+      "pass": true
+    },
+    {
+      "width": 1440,
+      "name": "Space 로 다른 자리(2번째) → 바로 교체",
+      "pass": true
+    },
+    {
+      "width": 1440,
+      "name": "가운데: 앞 → 넣은 → 뒤 읽기 순서",
+      "pass": true,
+      "detail": "내가 고른 위치(2번째)에 넣어 읽기\n앞 문장:\nThe archive opened in 1921 with only three rooms.\n넣은 문장Over the following decades, however, donations steadily filled every shelf and corridor.\n뒤 문장:\nNotwithstanding the ext"
+    },
+    {
+      "width": 1440,
+      "name": "정답 여부 · 등록 위치 문구 없음",
+      "pass": true
+    },
+    {
+      "width": 1440,
+      "name": "마지막 자리 정직 표기",
+      "pass": true
+    },
+    {
+      "width": 1440,
+      "name": "조작 요소 모두 44px 이상",
+      "pass": true,
+      "detail": 44
+    },
+    {
+      "width": 1440,
+      "name": "가로 넘침 없음(문서 · 미리보기 · 카드 내부)",
+      "pass": true,
+      "detail": {
+        "minBtn": 44,
+        "docOver": 0,
+        "figOver": 0,
+        "over": 0,
+        "capBreak": "keep-all"
+      }
+    },
+    {
+      "width": 1440,
+      "name": "한국어 라벨 break-keep",
+      "pass": true,
+      "detail": "keep-all"
+    },
+    {
+      "width": 1440,
+      "name": "같은 문항 재렌더: 선택 유지",
+      "pass": true
+    },
+    {
+      "width": 1440,
+      "name": "제출 중: 슬롯 · 제출 모두 잠김",
+      "pass": true
+    },
+    {
+      "width": 1440,
+      "name": "제출 중 미리보기 유지",
+      "pass": true
+    },
+    {
+      "width": 1440,
+      "name": "제출은 정확히 1회 · {position} 그대로",
+      "pass": true,
+      "detail": [
+        {
+          "id": "insert-1",
+          "answer": {
+            "position": 2
+          }
+        }
+      ]
+    },
+    {
+      "width": 1440,
+      "name": "채점 실패(같은 묶음): 선택 · 미리보기 유지",
+      "pass": true
+    },
+    {
+      "width": 1440,
+      "name": "실패 뒤 다시 제출 가능",
+      "pass": true
+    },
+    {
+      "width": 1440,
+      "name": "교체(sameId): 첫 렌더부터 선택 없음",
+      "pass": true,
+      "detail": {
+        "preview": false,
+        "pressed": 0
+      }
+    },
+    {
+      "width": 1440,
+      "name": "교체(sameId): 제출 잠김",
+      "pass": true
+    },
+    {
+      "width": 1440,
+      "name": "교체(changedText): 첫 렌더부터 선택 없음",
+      "pass": true,
+      "detail": {
+        "preview": false,
+        "pressed": 0
+      }
+    },
+    {
+      "width": 1440,
+      "name": "교체(changedText): 제출 잠김",
+      "pass": true
+    },
+    {
+      "width": 1440,
+      "name": "교체(other): 첫 렌더부터 선택 없음",
+      "pass": true,
+      "detail": {
+        "preview": false,
+        "pressed": 0
+      }
+    },
+    {
+      "width": 1440,
+      "name": "교체(other): 제출 잠김",
+      "pass": true
+    },
+    {
+      "width": 1440,
+      "name": "외부 요청 없음",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "width": 1440,
+      "name": "페이지 오류 없음",
+      "pass": true,
+      "detail": []
+    }
+  ]
+}
