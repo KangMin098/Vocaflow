@@ -6,7 +6,7 @@
 import Link from 'next/link'
 import { readerScopeQuery, readerWordsHref } from '@/lib/wordvault/source-filter'
 import { useRouter, useSearchParams } from 'next/navigation'
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { ArrowLeft, ArrowRight } from 'lucide-react'
 
 import { SpellForge } from '@/components/spellforge/SpellForge'
@@ -25,7 +25,7 @@ import { ReadingUniverse } from '@/components/workspace/ReadingUniverse'
 import { RecallCard } from '@/components/workspace/RecallCard'
 import { ShadowReadAlong } from '@/components/workspace/ShadowReadAlong'
 import { SupportGloss } from '@/components/workspace/SupportGloss'
-import { WordLookupPopover } from '@/components/library/reader/WordLookupPopover'
+import { WordLookupPopover, type WordLookupCloseReason } from '@/components/library/reader/WordLookupPopover'
 import { UnifiedHeader } from '@/components/workspace/UnifiedHeader'
 import type { ChapterDisplayStatus } from '@/components/workspace/CompleteChapterButton'
 
@@ -216,6 +216,9 @@ export default function WorkspacePage({ params }: PageProps) {
   const [supportAnchor, setSupportAnchor] = useState<DOMRect | null>(null)
   const [lookupSurface, setLookupSurface] = useState<string | null>(null)
   const [lookupAnchor, setLookupAnchor] = useState<DOMRect | null>(null)
+  // T-0331 — 키보드 낱말 고르기로 연 창만: 누른 단추(초점 복귀) · 연 범위. 다른 길(학습 카드 · 지원 · 본문 누름)로 열면 버린다.
+  const [lookupKeyboardScope, setLookupKeyboardScope] = useState<string | null>(null)
+  const lookupOpenerRef = useRef<HTMLElement | null>(null)
   const tts = useTTS()
   // v06.32 — 듣기 player 항상 가시화 (사용자 명시 요청)
   const [audioVisible, setAudioVisible] = useState(true)
@@ -299,6 +302,8 @@ export default function WorkspacePage({ params }: PageProps) {
       setSupportAnchor(null)
       setLookupSurface(null)
       setLookupAnchor(null)
+      setLookupKeyboardScope(null)
+      lookupOpenerRef.current = null
       setRecallWord(word)
       setRecallAnchor(anchorRect)
       setRecallIllustration(illustrationUrl ?? null)
@@ -318,6 +323,8 @@ export default function WorkspacePage({ params }: PageProps) {
     setRecallAnchor(null)
     setLookupSurface(null)
     setLookupAnchor(null)
+    setLookupKeyboardScope(null)
+    lookupOpenerRef.current = null
     setSupportToken(support)
     setSupportAnchor(anchorRect)
   }, [])
@@ -327,20 +334,54 @@ export default function WorkspacePage({ params }: PageProps) {
     setSupportAnchor(null)
   }, [])
 
+  // T-0331 — 지금 자료 범위 = 글 id + 지금 그린 문단 내용(새 DB 필드 없음). 키보드로 연 창은 이 범위가 같을 때만 그린다(렌더 중 판정 — effect 전에 낡은 창이 보이지 않는다).
+  const lookupScope = useMemo(
+    () => JSON.stringify([ctx.textId, paragraphs.map((p) => p.sentences.map((s) => s.parts.map((part) => part.text)))]),
+    [ctx.textId, paragraphs],
+  )
+  const lookupScopeRef = useRef(lookupScope)
+  lookupScopeRef.current = lookupScope
+  useEffect(() => {
+    return () => {
+      // 언마운트 뒤 늦은 초점 복귀 무동작
+      lookupOpenerRef.current = null
+      lookupScopeRef.current = ''
+    }
+  }, [])
+
   // 평범한 단어 클릭 — 사전 lookup (학습 대상·노이즈 아님). SRS·단어장 진입 없음.
-  const handleWordLookup = useCallback((surface: string, anchorRect: DOMRect) => {
+  // 본문 누름은 두 인자(opener 없음) — 키보드 opener 를 버린다. 키보드 낱말 고르기는 opener 와 함께 와서 비모달 초점 창을 연다.
+  const handleWordLookup = useCallback((surface: string, anchorRect: DOMRect, opener?: HTMLElement) => {
     setRecallWord(null)
     setRecallAnchor(null)
     setSupportToken(null)
     setSupportAnchor(null)
+    lookupOpenerRef.current = opener ?? null
+    setLookupKeyboardScope(opener ? lookupScopeRef.current : null)
     setLookupSurface(surface)
     setLookupAnchor(anchorRect)
   }, [])
 
-  const handleLookupClose = useCallback(() => {
+  const handleLookupClose = useCallback((reason?: WordLookupCloseReason) => {
+    const opener = lookupOpenerRef.current
+    const scope = lookupScopeRef.current
+    lookupOpenerRef.current = null
+    setLookupKeyboardScope(null)
     setLookupSurface(null)
     setLookupAnchor(null)
+    // Esc · 닫기 단추만 연 단추로 되돌린다(스크롤 없이). 바깥 누름 · Tab 이탈 · 스크롤은 사용자가 옮긴 곳에 둔다.
+    if (!opener || (reason !== 'escape' && reason !== 'button')) return
+    requestAnimationFrame(() => {
+      if (lookupScopeRef.current !== scope || !opener.isConnected) return
+      opener.focus({ preventScroll: true })
+    })
   }, [])
+
+  // 키보드로 연 창인데 범위가 바뀌었으면 그리지 않는다
+  const lookupStale = lookupKeyboardScope !== null && lookupKeyboardScope !== lookupScope
+  useEffect(() => {
+    if (lookupStale) handleLookupClose()
+  }, [lookupStale, handleLookupClose])
 
   // v06.32 — paragraphs → SentenceItem[] (TTS controller queue)
   const sentenceItems: SentenceItem[] = useMemo(() => {
@@ -473,7 +514,7 @@ export default function WorkspacePage({ params }: PageProps) {
       setIsInsightOpen(false)
       handleRecallClose()
       handleSupportClose()
-      handleLookupClose()
+      handleLookupClose('escape')
     },
   })
 
@@ -594,6 +635,7 @@ export default function WorkspacePage({ params }: PageProps) {
         onAnchorMoved={onAnchorMoved}
         onSupportTap={handleSupportTap}
         onWordLookup={handleWordLookup}
+        lookupScope={ctx.textId ?? ''}
       />
 
       {/* R0 — 이 기사의 발췌 연습: 있음 → 링크 · 없음 → 없음 · 조회 실패 → 안내 + 연습 페이지 링크(T-0204) */}
@@ -650,12 +692,13 @@ export default function WorkspacePage({ params }: PageProps) {
         onClose={handleSupportClose}
       />
 
-      {lookupSurface && lookupAnchor && (
+      {lookupSurface && lookupAnchor && !lookupStale && (
         <WordLookupPopover
             desktopLearner
           surface={lookupSurface}
           anchorRect={lookupAnchor}
           onClose={handleLookupClose}
+          nonmodalFocus={lookupKeyboardScope !== null}
         />
       )}
 
