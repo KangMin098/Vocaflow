@@ -1,0 +1,58 @@
+{
+  "_comment": "TEMPLATE — not an approval. R2 needs Root independent prep acceptance AND a fresh exact user approval; the consumed R1 approval 20e6017c is never reused.",
+  "approved": false,
+  "scope": "R0-TRIAL-LINK-LOOPBACK-PILOT-R2-ED8627B5",
+  "source_head": "ed8627b5a51995cdad7386595e3767682383679c",
+  "packet_sha256": {
+    "collector.pilot.mjs": "<sha256>",
+    "run.pilot.mjs": "<sha256>",
+    "verify.pilot.mjs": "<sha256>",
+    "db-snapshot.pilot.sql": "<sha256>",
+    "start-server.pilot.mjs": "<sha256>",
+    "scope.pilot.json": "<sha256>",
+    "preflight-stages.mjs": "<sha256>",
+    "pilot-tsconfig-owned.mjs": "<sha256>"
+  },
+  "local_origin": "http://127.0.0.1:3311",
+  "auth_logins_max": {
+    "A": 1,
+    "B": 1
+  },
+  "db_bounds": {
+    "fit_trial_chains": {
+      "ins": 1,
+      "upd": 2,
+      "del": 0
+    },
+    "fit_trial_tokens": {
+      "ins": 1,
+      "upd": 1,
+      "del": 0
+    },
+    "fit_trial_records": {
+      "ins": 1,
+      "upd": 2,
+      "del": 0
+    },
+    "fit_trial_pending": {
+      "ins": 1,
+      "upd": 1,
+      "del": 0
+    },
+    "fit_trial_claims": {
+      "ins": 1,
+      "upd": 2,
+      "del": 0
+    },
+    "total": {
+      "ins": 5,
+      "upd": 8,
+      "del": 0
+    }
+  },
+  "fit_trial_sql_applied_confirmed": "true expected — applied per t0359-sql-approval/apply-record.json; set only after reviewing before.json",
+  "d2_link_events_allowed": true,
+  "expires_at": "<ISO, short window>",
+  "approved_by": "<user, session, quote>",
+  "source_root": "<isolated checkout at ed8627b5>"
+}

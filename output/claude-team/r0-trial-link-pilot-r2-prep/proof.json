@@ -1,0 +1,87 @@
+{
+  "request_id": "R0-TRIAL-LINK-LOOPBACK-PILOT-R2-ED8627B5",
+  "task_id": "T-0374",
+  "contract": "TRIAL-LINK-PILOT-PREFLIGHT-R2-PREP-20261101 v1 (normalized 260c5080)",
+  "code_sha": "ed8627b5a51995cdad7386595e3767682383679c",
+  "status": "PREPARED_NOT_EXECUTED",
+  "executed": {
+    "actual_pilot": false,
+    "auth": false,
+    "db": false,
+    "sql": false,
+    "private_config_in_tests": false,
+    "optional_startup_probe": "NOT_RUN"
+  },
+  "verification": {
+    "synthetic_tests": {
+      "command": "node --test output/claude-team/r0-trial-link-pilot-r2-prep/r2-prep.test.mjs",
+      "exit": 0,
+      "tests": 16,
+      "pass": 16,
+      "fail": 0,
+      "skipped": 0,
+      "includes": [
+        "real Chromium loopback probe: 4 stages pass, all other requests aborted",
+        "real Chromium non-loopback http origin: Secure __Host- cookie rejected -> cookie_rejected + browser closed",
+        "timeout at each of 4 stages",
+        "SecurityError (in page / thrown)",
+        "browser_unavailable / unexpected classes",
+        "cookie read or remove failure -> cookie_rejected",
+        "no marker/arm/write before every preflight passes",
+        "selector default null, production/invalid/traversal/mismatch/missing/directory fail closed",
+        "next.config default export: no tsconfigPath when unset; throws in non-dev phase when set",
+        "installed Next 14.2.35 writeConfigurationDefaults: pre-included pilot config untouched, control pilot config gets dist/types, base bytes preserved; unselected base would change (root cause)",
+        "installed Next writeAppTypeDeclarations: next-env.d.ts independent of distDir, no rewrite when identical",
+        "tracked-byte deviation + owned-only cleanup"
+      ]
+    },
+    "tsc": {
+      "command": "pnpm exec tsc --noEmit -p apps/web",
+      "exit": 0
+    },
+    "eslint": {
+      "command": "pnpm exec eslint next.config.mjs scripts/pilot-tsconfig.mjs",
+      "exit": 0,
+      "errors": 0,
+      "warnings": 1,
+      "warning_note": "pre-existing import/no-anonymous-default-export on the unchanged default export line"
+    }
+  },
+  "r1_preserved": "central runtime/r0-trial-link-pilot-prep untouched (read only); approval 20e6017c not reused",
+  "packet_unchanged_from_r1": [
+    "collector.pilot.mjs",
+    "verify.pilot.mjs",
+    "db-snapshot.pilot.sql"
+  ],
+  "packet_sha256": {
+    "approval.pilot.TEMPLATE.json": "6849066c37768dc632be2edd43c5bef807bb2660c158600d00c98830fe8ee763",
+    "collector.pilot.mjs": "c7ef970d2c7c9346226d0ce36c17944190a2fcce57937d3f9e311f23e74ffe8f",
+    "db-snapshot.pilot.sql": "5e8a97372a0fa99ad9e6b2af68ce0feae76e5c18b333dc4e56cf36710bd6f007",
+    "pilot-tsconfig-owned.mjs": "1d40f84a69537991d07500cd688d33c68a978f992f8c57baf44d9a79283c19b1",
+    "preflight-stages.mjs": "6cad6c6fbad38d9f5183346971f111eb06637e65c29a7c6a227faa83e56f34c2",
+    "run.pilot.mjs": "d29351618ea3dc4d2a3ff199e7f08630f623fa08dd625c22a54cc2985649a22a",
+    "scope.pilot.json": "40ef4e410eb57db7039c40e056014382c07cfbc0f7278cc55aef109aafbf856a",
+    "start-server.pilot.mjs": "086d0d123bcdc9c49e24b7ab7af7890a03123b07f46a4a86bb01e1eb3441f451",
+    "verify.pilot.mjs": "ed73e71e0c0b47be1f35043c5af583b05519d03ec4719775d6f8d49fb8c68e09"
+  },
+  "code_sha256": {
+    "apps/web/next.config.mjs": "6af75c3b99093f49aaf85d3a53df4b66cd2be8f0fb50339ef2fa61396d4c05d4",
+    "apps/web/scripts/pilot-tsconfig.mjs": "af6d21cc08058df4d5ee2163e3e7e452b8f80f044c19386836fbbe684a7a48ae",
+    "output/claude-team/r0-trial-link-pilot-r2-prep/preflight-stages.mjs": "2cdbb61e80e314e9b6951f98b46b90a77c9a474237cf172cce67ef126c930c45",
+    "output/claude-team/r0-trial-link-pilot-r2-prep/pilot-tsconfig-owned.mjs": "10677dd2694a93c08939627ae6894dce24492a0412024504e5a3ebb768768368",
+    "output/claude-team/r0-trial-link-pilot-r2-prep/r2-prep.test.mjs": "0fac5ad52491b2be1d200c89dd1d7f811cf423db376c9e219e5abba63255e3ae"
+  },
+  "next_env_note": "next-env.d.ts is git-ignored and its content is fixed by Next (not distDir-dependent); no additional source change needed",
+  "not_run": [
+    "actual pilot",
+    "optional isolated startup probe",
+    "real Auth/DB",
+    "concurrency",
+    "usability/learning effect"
+  ],
+  "requires_before_execution": [
+    "Root independent prep acceptance",
+    "isolated checkout moved to ed8627b5 (or the merged commit containing it, then re-pin)",
+    "fresh exact user approval for the R2 packet hashes"
+  ]
+}
