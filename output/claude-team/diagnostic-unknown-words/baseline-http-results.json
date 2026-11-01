@@ -1,0 +1,24 @@
+{
+  "mode": "baseline",
+  "url": "http://127.0.0.1:63514/index.html",
+  "observed_at": "2026-11-01T07:51:00.610Z",
+  "viewports": {
+    "1280": {
+      "results_screen": true,
+      "improve_point_present": true,
+      "unknown_section_count": 0,
+      "wordvault_links": [],
+      "diagnostic_words_on_result_screen": [],
+      "errors": []
+    },
+    "1440": {
+      "results_screen": true,
+      "improve_point_present": true,
+      "unknown_section_count": 0,
+      "wordvault_links": [],
+      "diagnostic_words_on_result_screen": [],
+      "errors": []
+    }
+  },
+  "failed": 0
+}

@@ -1,0 +1,400 @@
+{
+  "mode": "change",
+  "url": "http://127.0.0.1:53587/index.html",
+  "observed_at": "2026-11-01T08:24:11.718Z",
+  "viewports": {
+    "1280": {
+      "checks": [
+        {
+          "name": "existing level/confidence kept",
+          "pass": true
+        },
+        {
+          "name": "existing improve point kept",
+          "pass": true
+        },
+        {
+          "name": "own-response label, not score",
+          "pass": true
+        },
+        {
+          "name": "collapsed by default · count = unique non-blank unknown surfaces (2)",
+          "pass": true,
+          "detail": {
+            "expanded": "false",
+            "text": "2개 단어 보기",
+            "controls": "diag-unknown-list-1"
+          }
+        },
+        {
+          "name": "no links before explicit expand",
+          "pass": true
+        },
+        {
+          "name": "keyboard reaches toggle",
+          "pass": true
+        },
+        {
+          "name": "toggle strict focus",
+          "pass": true,
+          "detail": {
+            "tag": "BUTTON",
+            "text": "2개 단어 보기",
+            "href": null,
+            "expanded": "false",
+            "visible": true,
+            "outline": "solid 2px rgb(15, 37, 64)",
+            "shadow": "none",
+            "h": 44,
+            "w": 115.6875
+          }
+        },
+        {
+          "name": "Enter expands · aria-controls points at list",
+          "pass": true,
+          "detail": {
+            "expanded": "true",
+            "controls": "diag-unknown-list-1"
+          }
+        },
+        {
+          "name": "reading order · dedupe · blank skipped · helper hrefs",
+          "pass": true,
+          "detail": [
+            "/wordvault/browse?q=resilient",
+            "/wordvault/browse?q=antidisestablishmentarianismcharacteristically"
+          ]
+        },
+        {
+          "name": "honest link label",
+          "pass": true
+        },
+        {
+          "name": "first link strict focus",
+          "pass": true,
+          "detail": {
+            "tag": "A",
+            "text": "resilient내 단어장에서 찾기",
+            "href": "/wordvault/browse?q=resilient",
+            "expanded": null,
+            "visible": true,
+            "outline": "solid 2px rgb(15, 37, 64)",
+            "shadow": "none",
+            "h": 44,
+            "w": 730
+          }
+        },
+        {
+          "name": "long-word link strict focus",
+          "pass": true,
+          "detail": {
+            "tag": "A",
+            "text": "antidisestablishmentarianismcharacteristically내 단어장에서 찾기",
+            "href": "/wordvault/browse?q=antidisestablishmentarianismcharacteristically",
+            "expanded": null,
+            "visible": true,
+            "outline": "solid 2px rgb(15, 37, 64)",
+            "shadow": "none",
+            "h": 44,
+            "w": 730
+          }
+        },
+        {
+          "name": "long word: no horizontal overflow",
+          "pass": true,
+          "detail": {
+            "doc": 0,
+            "links": [
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "name": "expand + select: no fetch/xhr/beacon/insert/rpc/router",
+          "pass": true,
+          "detail": {
+            "before": {
+              "fetch": 0,
+              "xhr": 0,
+              "beacon": 0,
+              "nav": 0,
+              "insert": 1,
+              "rpc": 1,
+              "pushes": 0
+            },
+            "afterSelect": {
+              "fetch": 0,
+              "xhr": 0,
+              "beacon": 0,
+              "nav": 1,
+              "insert": 1,
+              "rpc": 1,
+              "pushes": 0
+            }
+          }
+        },
+        {
+          "name": "same-source rerender keeps expanded",
+          "pass": true
+        },
+        {
+          "name": "known-only: truthful no-unknown message, no toggle/link",
+          "pass": true,
+          "detail": "내가 모른다고 답한 단어이번 진단에서 「모릅니다」를 고른 내 응답이에요. 정답 · 오답이나 측정된 실력이 아니에요.이번 진단에서 「모릅니다」로 답한 단어가 없어요."
+        },
+        {
+          "name": "no old words shown after replacement",
+          "pass": true,
+          "detail": []
+        },
+        {
+          "name": "replacement result starts collapsed with new count (1)",
+          "pass": true,
+          "detail": {
+            "expanded": "false",
+            "text": "1개 단어 보기"
+          }
+        },
+        {
+          "name": "replacement: still no old words/links appeared",
+          "pass": true,
+          "detail": []
+        },
+        {
+          "name": "Space expands → only new unknown",
+          "pass": true,
+          "detail": [
+            "/wordvault/browse?q=void"
+          ]
+        },
+        {
+          "name": "account change hides list and words",
+          "pass": true
+        },
+        {
+          "name": "writes only through transport doubles (3 inserts · 3 analyze rpc)",
+          "pass": true,
+          "detail": {
+            "fetch": 0,
+            "xhr": 0,
+            "beacon": 0,
+            "nav": 1,
+            "insert": 3,
+            "rpc": 3,
+            "pushes": 0
+          }
+        },
+        {
+          "name": "no external requests",
+          "pass": true,
+          "detail": []
+        },
+        {
+          "name": "no page errors",
+          "pass": true,
+          "detail": []
+        }
+      ],
+      "pass": 24,
+      "fail": 0
+    },
+    "1440": {
+      "checks": [
+        {
+          "name": "existing level/confidence kept",
+          "pass": true
+        },
+        {
+          "name": "existing improve point kept",
+          "pass": true
+        },
+        {
+          "name": "own-response label, not score",
+          "pass": true
+        },
+        {
+          "name": "collapsed by default · count = unique non-blank unknown surfaces (2)",
+          "pass": true,
+          "detail": {
+            "expanded": "false",
+            "text": "2개 단어 보기",
+            "controls": "diag-unknown-list-1"
+          }
+        },
+        {
+          "name": "no links before explicit expand",
+          "pass": true
+        },
+        {
+          "name": "keyboard reaches toggle",
+          "pass": true
+        },
+        {
+          "name": "toggle strict focus",
+          "pass": true,
+          "detail": {
+            "tag": "BUTTON",
+            "text": "2개 단어 보기",
+            "href": null,
+            "expanded": "false",
+            "visible": true,
+            "outline": "solid 2px rgb(15, 37, 64)",
+            "shadow": "none",
+            "h": 44,
+            "w": 115.6875
+          }
+        },
+        {
+          "name": "Enter expands · aria-controls points at list",
+          "pass": true,
+          "detail": {
+            "expanded": "true",
+            "controls": "diag-unknown-list-1"
+          }
+        },
+        {
+          "name": "reading order · dedupe · blank skipped · helper hrefs",
+          "pass": true,
+          "detail": [
+            "/wordvault/browse?q=resilient",
+            "/wordvault/browse?q=antidisestablishmentarianismcharacteristically"
+          ]
+        },
+        {
+          "name": "honest link label",
+          "pass": true
+        },
+        {
+          "name": "first link strict focus",
+          "pass": true,
+          "detail": {
+            "tag": "A",
+            "text": "resilient내 단어장에서 찾기",
+            "href": "/wordvault/browse?q=resilient",
+            "expanded": null,
+            "visible": true,
+            "outline": "solid 2px rgb(15, 37, 64)",
+            "shadow": "none",
+            "h": 44,
+            "w": 730
+          }
+        },
+        {
+          "name": "long-word link strict focus",
+          "pass": true,
+          "detail": {
+            "tag": "A",
+            "text": "antidisestablishmentarianismcharacteristically내 단어장에서 찾기",
+            "href": "/wordvault/browse?q=antidisestablishmentarianismcharacteristically",
+            "expanded": null,
+            "visible": true,
+            "outline": "solid 2px rgb(15, 37, 64)",
+            "shadow": "none",
+            "h": 44,
+            "w": 730
+          }
+        },
+        {
+          "name": "long word: no horizontal overflow",
+          "pass": true,
+          "detail": {
+            "doc": 0,
+            "links": [
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "name": "expand + select: no fetch/xhr/beacon/insert/rpc/router",
+          "pass": true,
+          "detail": {
+            "before": {
+              "fetch": 0,
+              "xhr": 0,
+              "beacon": 0,
+              "nav": 0,
+              "insert": 1,
+              "rpc": 1,
+              "pushes": 0
+            },
+            "afterSelect": {
+              "fetch": 0,
+              "xhr": 0,
+              "beacon": 0,
+              "nav": 1,
+              "insert": 1,
+              "rpc": 1,
+              "pushes": 0
+            }
+          }
+        },
+        {
+          "name": "same-source rerender keeps expanded",
+          "pass": true
+        },
+        {
+          "name": "known-only: truthful no-unknown message, no toggle/link",
+          "pass": true,
+          "detail": "내가 모른다고 답한 단어이번 진단에서 「모릅니다」를 고른 내 응답이에요. 정답 · 오답이나 측정된 실력이 아니에요.이번 진단에서 「모릅니다」로 답한 단어가 없어요."
+        },
+        {
+          "name": "no old words shown after replacement",
+          "pass": true,
+          "detail": []
+        },
+        {
+          "name": "replacement result starts collapsed with new count (1)",
+          "pass": true,
+          "detail": {
+            "expanded": "false",
+            "text": "1개 단어 보기"
+          }
+        },
+        {
+          "name": "replacement: still no old words/links appeared",
+          "pass": true,
+          "detail": []
+        },
+        {
+          "name": "Space expands → only new unknown",
+          "pass": true,
+          "detail": [
+            "/wordvault/browse?q=void"
+          ]
+        },
+        {
+          "name": "account change hides list and words",
+          "pass": true
+        },
+        {
+          "name": "writes only through transport doubles (3 inserts · 3 analyze rpc)",
+          "pass": true,
+          "detail": {
+            "fetch": 0,
+            "xhr": 0,
+            "beacon": 0,
+            "nav": 1,
+            "insert": 3,
+            "rpc": 3,
+            "pushes": 0
+          }
+        },
+        {
+          "name": "no external requests",
+          "pass": true,
+          "detail": []
+        },
+        {
+          "name": "no page errors",
+          "pass": true,
+          "detail": []
+        }
+      ],
+      "pass": 24,
+      "fail": 0
+    }
+  },
+  "failed": 0
+}
