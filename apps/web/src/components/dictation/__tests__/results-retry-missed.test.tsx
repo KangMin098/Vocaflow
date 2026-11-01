@@ -44,7 +44,9 @@ describe('DictationResultActions — 틀린 문항만 다시', () => {
     expect(src).toMatch(/missedCount=\{reviewEnabled && missedRetry \? missedRetry\.items\.length : 0\}/)
     expect(src).toMatch(/if \(!missedRetry \|\| !replayAllowed\(liveRef\.current, snapshotForAllow\)\) return/)
     // 봉투는 확정된 결과 주인에게 묶고, 못 두면 이동하지 않는다 — 붙여넣기 전역 키(stashCustomScript)는 쓰지 않는다(리뷰 P1)
-    expect(src).toMatch(/if \(!stashMissedRetry\(snapshotForAllow\?\.session\.userId \?\? null, missedRetry\)\) return[\s\S]{0,200}?router\.push\(withDictationFrom\(MISSED_RETRY_HREF, from\)\)\n\s*\}, \[missedRetry, snapshotForAllow, router, from\]\)/)
+    // 실패 피드백이 생겨도 계정 봉투·동일 복귀 경로를 쓴다. 실패 시 이동 0은 새 수명 테스트와 실제 mounted QA로 검증한다.
+    expect(src).toContain('stashMissedRetry(snapshotForAllow?.session.userId ?? null, missedRetry)')
+    expect(src).toContain('router.push(withDictationFrom(MISSED_RETRY_HREF, from))')
     expect(src).not.toMatch(/router\.push\(MISSED_RETRY_HREF\)/)
     expect(src).not.toMatch(/stashCustomScript/)
     expect(src).toMatch(/missedRetryPayload\(detail\.session\.title, detail\.attempts\)/)
