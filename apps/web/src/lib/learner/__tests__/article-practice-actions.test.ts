@@ -531,3 +531,122 @@ describe('remaining reviewed annotations post-grade', () => {
     expect(state.submitCalls).toHaveLength(1)
   })
 })
+
+// DishUp public-input.exact.json SHA 05541f45…cc15da: one article, two distinct item passages.
+const DISHUP_REVIEWED_ITEMS = [
+  {
+    "articleId": "62fd54db-ce5d-479a-b897-f0732c0da664",
+    "itemId": "6c9cc335-bbdc-4bd4-b1d4-465ce41ae6b7",
+    "type": "blank",
+    "payload": {
+      "choices": [
+        "we serve on a very special plate",
+        "we eat only on holidays",
+        "we are known for making well",
+        "we learned from our parents",
+        "we cook for the first time"
+      ],
+      "passage": "And now, Words and Their Stories, from VOA Learning English. Food is a popular subject with many people around the world. It is fun to talk about our favorite dishes. It is even more fun to share a favorite dish with others. Today we talk about the word “dish.” A dish can be the object on which you serve food. But, a dish can also mean a specially prepared food. Do you have a signature dish? Our signature is how we sign our names. So, a signature dish is a dish ____. In a way, it identifies us. My signature dish is sweet potato rosemary dinner rolls. I am often asked to make them, especially for holiday parties.",
+      "stem_ko": "다음 빈칸에 들어갈 말로 가장 알맞은 것은?",
+      "underline": null,
+      "choice_language": "en",
+      "summary_sentence": null
+    },
+    "passageSha256": "99e4ccc6a796aff23b3f43612ff23e8874fa3a695d2b2df2ee5f1bdea1ace03a",
+    "spans": [
+      [
+        395,
+        434
+      ],
+      [
+        557,
+        619
+      ]
+    ]
+  },
+  {
+    "articleId": "62fd54db-ce5d-479a-b897-f0732c0da664",
+    "itemId": "f48c06f0-fa00-4a1c-bd95-256836c0f2d7",
+    "type": "content_match",
+    "payload": {
+      "choices": [
+        "dish 는 음식을 담아 내는 그릇을 가리킬 수 있다",
+        "dish 는 조리된 음식도 뜻한다",
+        "signature 는 본래 이름을 쓰는 방식을 가리킨다",
+        "대표 요리는 어떤 면에서 그 사람을 드러낸다",
+        "글쓴이의 대표 요리는 고구마 로즈메리 수프다"
+      ],
+      "passage": "And now, Words and Their Stories, from VOA Learning English. Food is a popular subject with many people around the world. It is fun to talk about our favorite dishes. It is even more fun to share a favorite dish with others. Today we talk about the word “dish.” A dish can be the object on which you serve food. But, a dish can also mean a specially prepared food. Do you have a signature dish? Our signature is how we sign our names. So, a signature dish is a dish we are known for making well. In a way, it identifies us. My signature dish is sweet potato rosemary dinner rolls.",
+      "stem_ko": "글의 내용과 일치하지 않는 것은?",
+      "underline": null,
+      "choice_language": "ko",
+      "summary_sentence": null
+    },
+    "passageSha256": "559abaea8877e4358ef8d461caadf809d60b472c52ad3e2c08c80c3e3a8388eb",
+    "spans": [
+      [
+        435,
+        495
+      ],
+      [
+        524,
+        580
+      ]
+    ]
+  }
+] as const
+
+describe('DishUp reviewed annotations post-grade', () => {
+  const prepareDishUp = (item: typeof DISHUP_REVIEWED_ITEMS[number], passage: string = item.payload.passage) => {
+    state.textContent = item.payload.passage
+    state.articleBody = item.payload.passage
+    state.rpc = { data: [{ id: item.itemId, type: item.type, paragraph_idx: 0, payload: { ...item.payload, passage } }], error: null }
+  }
+  it.each(DISHUP_REVIEWED_ITEMS.flatMap(item => [true, false].map(correct => ({ item, correct }))))('DishUp $item.itemId correct=$correct attaches support after one grade RPC', async ({ item, correct }) => {
+    prepareDishUp(item)
+    state.submit.data = { correct, attempt_id: '99999999-9999-4999-8999-999999999999', answer_key: correct ? null : { rationale_ko: 'controlled receipt' } }
+    const result = await submitArticlePractice({ ...CTX, articleId: item.articleId }, item.itemId, { choice: 2 })
+    expect(result.ok).toBe(true)
+    if (!result.ok) return
+    expect(result.reviewedEvidence).toEqual({ itemId: item.itemId, passageSha256: item.passageSha256, passage: item.payload.passage, quotes: item.spans.map(([s, e]) => item.payload.passage.slice(s, e)) })
+    expect(state.submitCalls).toHaveLength(1)
+    expect(state.rpcCalls).toEqual(['get_chapter_content', 'article_practice_items', 'submit_article_practice'])
+  })
+  it.each(DISHUP_REVIEWED_ITEMS)('DishUp $itemId loader exposes no support before submit', async item => {
+    prepareDishUp(item)
+    const result = await loadArticlePractice(item.articleId)
+    expect(result.ok).toBe(true)
+    expect(result).not.toHaveProperty('reviewedEvidence')
+    if (result.ok) expect(result.items[0]).not.toHaveProperty('reviewedEvidence')
+    expect(state.submitCalls).toHaveLength(0)
+  })
+  it.each(DISHUP_REVIEWED_ITEMS)('DishUp $itemId failed, malformed or partial receipt has no support', async item => {
+    const ctx = { ...CTX, articleId: item.articleId }
+    prepareDishUp(item)
+    for (const data of [{ correct: true, attempt_id: 'not-a-uuid' }, { correct: true }, { attempt_id: '99999999-9999-4999-8999-999999999999' }, null]) {
+      state.submit.data = data
+      const result = await submitArticlePractice(ctx, item.itemId, { choice: 2 })
+      expect(result.ok).toBe(false)
+      expect(result).not.toHaveProperty('reviewedEvidence')
+    }
+    state.submit.error = { message: 'controlled rejection' }
+    expect(await submitArticlePractice(ctx, item.itemId, { choice: 2 })).toEqual({ ok: false, error: 'controlled rejection' })
+  })
+  it('crossed DishUp passage keeps the grade but attaches nothing', async () => {
+    const [blank, contentMatch] = DISHUP_REVIEWED_ITEMS
+    prepareDishUp(blank, contentMatch.payload.passage)
+    state.textContent = contentMatch.payload.passage
+    state.articleBody = contentMatch.payload.passage
+    const result = await submitArticlePractice({ ...CTX, articleId: blank.articleId }, blank.itemId, { choice: 2 })
+    expect(result.ok).toBe(true)
+    expect(result).not.toHaveProperty('reviewedEvidence')
+  })
+  it.each(DISHUP_REVIEWED_ITEMS)('DishUp $itemId whitespace drift or wrong article keeps grade without support', async item => {
+    prepareDishUp(item, item.payload.passage + ' ')
+    const drifted = await submitArticlePractice({ ...CTX, articleId: item.articleId }, item.itemId, { choice: 2 })
+    expect(drifted.ok).toBe(true)
+    expect(drifted).not.toHaveProperty('reviewedEvidence')
+    prepareDishUp(item)
+    expect(await submitArticlePractice(CTX, item.itemId, { choice: 2 })).not.toHaveProperty('reviewedEvidence')
+  })
+})
