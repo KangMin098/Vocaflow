@@ -1,0 +1,64 @@
+{
+  "1280": {
+    "back": {
+      "tag": "A",
+      "testid": null,
+      "text": "진단으로 돌아가기",
+      "visible": true,
+      "outline": "solid 2px rgb(15, 37, 64)",
+      "h": 44,
+      "w": 688
+    },
+    "retry": {
+      "tag": "BUTTON",
+      "testid": "history-read-retry",
+      "text": "다시 불러오기",
+      "visible": true,
+      "outline": "solid 2px rgb(15, 37, 64)",
+      "h": 44,
+      "w": 136.578125
+    },
+    "status": {
+      "tag": "P",
+      "testid": "history-read-status",
+      "text": "진단 기록을 다시 불러왔어요.",
+      "visible": true,
+      "outline": "solid 2px rgb(15, 37, 64)",
+      "h": 19.5,
+      "w": 688
+    },
+    "overflow": 0,
+    "refreshes": 1
+  },
+  "1440": {
+    "back": {
+      "tag": "A",
+      "testid": null,
+      "text": "진단으로 돌아가기",
+      "visible": true,
+      "outline": "solid 2px rgb(15, 37, 64)",
+      "h": 44,
+      "w": 688
+    },
+    "retry": {
+      "tag": "BUTTON",
+      "testid": "history-read-retry",
+      "text": "다시 불러오기",
+      "visible": true,
+      "outline": "solid 2px rgb(15, 37, 64)",
+      "h": 44,
+      "w": 136.578125
+    },
+    "status": {
+      "tag": "P",
+      "testid": "history-read-status",
+      "text": "진단 기록을 다시 불러왔어요.",
+      "visible": true,
+      "outline": "solid 2px rgb(15, 37, 64)",
+      "h": 19.5,
+      "w": 688
+    },
+    "overflow": 0,
+    "refreshes": 1
+  }
+}
