@@ -15,6 +15,7 @@ PASS Grass passage is not the full article body
 PASS Grass SQL constant == draft choices/key/rationale
 PASS comparison records pinned input hashes
 PASS requeried=false, sql_executed=false
+PASS three judgements separate: CANDIDATE / INSUFFICIENT / UNKNOWN
 PASS verdict enum CANDIDATE_ONLY
 PASS verdict reasons present
 PASS not_claimed difficulty_equivalence

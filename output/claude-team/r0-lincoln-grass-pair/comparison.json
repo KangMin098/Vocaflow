@@ -70,7 +70,7 @@
         "It was also quiet -- a place to think.",
         "Lincoln spent much of his time there writing."
       ],
-      "demand": "흩어진 세부(결정·조용함·생각·글쓰기)를 묶어 그 집의 의미를 추론해야 한다. 지문에 중심 문장이 명시돼 있지 않다.",
+      "demand": "지문에 명시된 목적 단서(\"It was also quiet -- a place to think\"·중요한 결정·글쓰기)를 거리·말·부지·더위 같은 배경 세부와 구별해 통합한다.",
       "distractors": {
         "2": "참인 세부(말을 타고 오감) — 중심 아님",
         "3": "더위를 피한 동기만 일반화 — 부차 세부를 Washington 전체로 확대",
@@ -84,7 +84,7 @@
         "We use this expression to describe an experience that is uninteresting.",
         "we can say they don't let grass grow under their feet."
       ],
-      "demand": "두 관용 표현을 차례로 설명하는 구조가 \"expression\" 같은 메타언어 표지로 드러나 있다. 열거 구조를 알아채면 정답이 비교적 직접 보인다.",
+      "demand": "두 관용 표현과 각각의 예문 쌍이 \"expression\" 같은 메타언어 표지로 명시돼 있다.",
       "distractors": {
         "1": "도입 봄 장면을 글의 주제로 오해",
         "3": "예문 하나(긴 연설)만 확대",
@@ -98,19 +98,25 @@
     "topic_vocabulary": "Lincoln: 고유명사·역사 배경(Soldiers’ Home, one-fourth). Grass: 관용구 2개(like watching grass grow / not let grass grow under one’s feet)·tedious·on-the-go.",
     "idiom": "Grass 는 관용구 이해 자체가 정답 근거다. Lincoln 은 관용구가 없다. 관용 지식 유무가 성패를 가를 수 있어 같은 구성개념을 재는지 불확실하다.",
     "length": "Lincoln 142어 vs Grass 274어 — 약 1.9배 차이.",
-    "inferential_demand": "Lincoln 은 암시된 중심을 추론, Grass 는 명시적 열거 구조를 요약. 추론 부담 방향이 다르다.",
+    "inferential_demand": "Lincoln 은 명시된 목적 단서를 배경 세부와 통합하고, Grass 는 명시된 두 관용구/예문 쌍을 묶는다. 어느 쪽이 더 어렵다는 방향은 측정되지 않았고 주장하지 않는다.",
     "answer_position": "Lincoln 정답 ①, Grass 정답 ②. 두 문항뿐이라 위치 단서·편향을 판정할 수 없다.",
     "option_length_cue": "Grass 정답 ②가 가장 긴 선택지 중 하나이고 콜론 구조라 형식 단서가 될 수 있다. Lincoln 정답은 길이 단서가 약하다. 측정하지 않은 가설이다.",
     "direction_effects": "어느 쪽을 먼저 보느냐(Lincoln→Grass / Grass→Lincoln)의 순서 효과는 알 수 없다(NOT_RUN).",
     "exposure": "두 지문 모두 같은 지문의 topic 문항과 함께 안내 연습으로 이미 노출될 수 있다. 미노출(unseen)을 주장하지 않는다.",
     "prevents_pre_post_comparability": true,
-    "prevents_reason": "장르·관용 지식·길이·추론 방향이 달라 사전/사후 점수 차를 학습 효과로 해석할 수 없다. 난이도 동등성도 측정되지 않았다."
+    "prevents_reason": "장르·관용 지식·길이(약 142어 vs 274어)가 다르고 난이도가 측정되지 않아 사전/사후 점수 차를 학습 효과로 해석할 수 없다. 난이도 동등성도 측정되지 않았다."
   },
   "verdict": "CANDIDATE_ONLY",
+  "judgements": {
+    "main_construct": "CANDIDATE",
+    "measurement_difficulty_equivalence": "INSUFFICIENT",
+    "measurement_reason": "장르(역사 설명문 vs 관용 표현 교육 글)·관용 지식 의존·길이(약 142어 vs 274어)가 다르고 난이도는 측정되지 않았다.",
+    "real_learner_exposure": "UNKNOWN"
+  },
   "verdict_reasons": [
     "두 문항 모두 고정 입력에서 ID·정답·지문이 확인되고 서로 다른 완결 과제다.",
     "둘 다 \"제목 = 중심 의미 vs 부차 세부\" 형식이라 넓은 구성개념 가설의 후보로는 둘 수 있다.",
-    "그러나 장르·관용 지식·길이·추론 방향 차이로 난이도 동등·사전/사후 비교 가능성은 성립하지 않는다. 비교 가능 쌍(SOURCE_READY)이나 효과 측정 도구로 쓰지 않는다."
+    "그러나 장르·관용 지식·길이(약 142어 vs 274어) 차이와 난이도 미측정으로 난이도 동등·사전/사후 비교 가능성은 성립하지 않는다. 비교 가능 쌍(SOURCE_READY)이나 효과 측정 도구로 쓰지 않는다."
   ],
   "not_claimed": [
     "difficulty_equivalence",

@@ -30,6 +30,7 @@ const P = load('observation-prompts.json');
 const K = load('observation-review-keys.json');
 ok(isDeepStrictEqual(c.inputs, Object.fromEntries(INPUTS.map((i) => [i.path, i.sha256]))), 'comparison records pinned input hashes');
 ok(c.current_database_requeried === false && c.sql_executed === false, 'requeried=false, sql_executed=false');
+ok(c.judgements?.main_construct === 'CANDIDATE' && c.judgements.measurement_difficulty_equivalence === 'INSUFFICIENT' && c.judgements.real_learner_exposure === 'UNKNOWN', 'three judgements separate: CANDIDATE / INSUFFICIENT / UNKNOWN');
 ok(['CANDIDATE_ONLY', 'NOT_COMPARABLE', 'INSUFFICIENT'].includes(c.verdict), `verdict enum ${c.verdict}`);
 ok(Array.isArray(c.verdict_reasons) && c.verdict_reasons.length > 0, 'verdict reasons present');
 for (const n of ['difficulty_equivalence', 'unseen_status', 'efficacy_pass', 'source_ready']) ok(c.not_claimed.includes(n), `not_claimed ${n}`);
