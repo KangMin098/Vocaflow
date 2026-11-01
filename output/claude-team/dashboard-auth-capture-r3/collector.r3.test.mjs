@@ -103,6 +103,47 @@ test('닫힌 뒤 응답: text() 가 닫은 뒤 성공 · 실패해도 처리되�
   assert.ok(!JSON.stringify(c.codes).includes('secret'))
 })
 
+test('Root 반례: 끝나지 않는 본문 — waitForSources 는 기한에서 false, settleAll 은 기한에서 false + 코드(PASS 아님 · 무한 대기 아님)', async () => {
+  let t = 0
+  const c = createScriptCollector({ origin: ORIGIN, now: () => t, sleep: async (ms) => { t += ms } })
+  const never = new Promise(() => {})
+  c.onResponse(fakeResponse('/_next/static/chunks/app/dash.js', () => never))
+  assert.equal(c.pendingCount, 1)
+  const found = await Promise.race([c.waitForSources([REL], 1000, 100), new Promise((r) => setTimeout(() => r('HANG'), 2000))])
+  assert.equal(found, false)
+  assert.ok(t >= 1000 && t < 1200)
+  c.close()
+  const t0 = t
+  const settled = await Promise.race([c.settleAll(500), new Promise((r) => setTimeout(() => r('HANG'), 2000))])
+  assert.equal(settled, false)
+  assert.ok(t - t0 >= 500 && t - t0 < 600)
+  assert.deepEqual(c.codes, ['DASHBOARD_CLIENT_MODULE_MISSING', 'CAPTURE_SETTLE_TIMEOUT'])
+  assert.equal(c.scripts.length, 0)
+})
+
+test('끝나지 않는 본문이 있어도 다른 응답의 모듈은 기한 안에 찾아 통과한다(기다림이 막히지 않음)', async () => {
+  let t = 0
+  const c = createScriptCollector({ origin: ORIGIN, now: () => t, sleep: async (ms) => { t += ms; await tick() } })
+  c.onResponse(fakeResponse('/_next/static/chunks/hang.js', () => new Promise(() => {})))
+  c.onResponse(fakeResponse('/_next/static/chunks/app/dash.js', async () => chunk(SRC)))
+  assert.equal(await c.waitForSources([REL, REL2], 1000, 100), true)
+  assert.ok(t < 1000)
+})
+
+test('기한 안에 늦게 거부되는 본문: 바로 코드로 처리 · 처리되지 않은 거부 0', async () => {
+  const before = unhandled
+  let t = 0
+  const c = createScriptCollector({ origin: ORIGIN, now: () => t, sleep: async (ms) => { t += ms; await tick() } })
+  const d = deferred()
+  c.onResponse(fakeResponse('/_next/static/chunks/x.js', () => d.promise))
+  setTimeout(() => d.reject(new Error('closed')), 5)
+  await new Promise((r) => setTimeout(r, 20))
+  assert.equal(await c.settleAll(1000), true)
+  await tick()
+  assert.equal(unhandled, before)
+  assert.deepEqual(c.codes, ['CAPTURE_BODY_UNAVAILABLE'])
+})
+
 test('범위 밖 응답(다른 origin · 비 JS · 200 아님)은 읽지 않는다', async () => {
   const c = createScriptCollector({ origin: ORIGIN })
   let reads = 0
@@ -187,7 +228,8 @@ test('후보 스크립트 정적 계약: 예산 · 승인 · 일회성 · 순서
   assert.ok(ready > 0 && ready < capture && capture < attest && attest < loginB)
   // 닫기: 수집기 close → 브라우저 close → settleAll → 저장
   const fin = src.slice(src.indexOf('} finally {'))
-  assert.ok(fin.indexOf('c.close()') < fin.indexOf('browser.close()') && fin.indexOf('browser.close()') < fin.indexOf('settleAll()') && fin.indexOf('settleAll()') < fin.indexOf('save()'))
+  assert.ok(fin.indexOf('c.close()') < fin.indexOf('browser.close()') && fin.indexOf('browser.close()') < fin.indexOf('settleAll(5000)') && fin.indexOf('settleAll(5000)') < fin.indexOf('save()'))
+  assert.ok(fin.indexOf("code: 'CAPTURE_SETTLE_TIMEOUT'") > 0 && fin.indexOf("code: 'CAPTURE_SETTLE_TIMEOUT'") < fin.indexOf('save()'))
   assert.ok(!/proof\.stop = \{[^}]*message/.test(src))
 })
 

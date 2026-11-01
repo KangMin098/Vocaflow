@@ -4,7 +4,8 @@
 //   브라우저를 닫은 뒤 늦은 response.text() 가 처리되지 않은 거부로 터졌다.
 // R3: ① 응답 본문 읽기는 즉시 안전하게 정착(settle)시킨다 — 거부도 코드 하나로 기록, 결코 던지지 않는다.
 //     ② 검증 전, 필요한 클라이언트 소스가 실제 캡처될 때까지 기한 안에서 기다린다(없으면 MISSING · 다르면 STALE).
-//     ③ close() 뒤 도착하는 응답은 버리고, settleAll() 로 모든 대기 약속을 정착시킨 뒤 끝낸다.
+//     ③ close() 뒤 도착하는 응답은 버리고, settleAll(기한) 로 대기 약속을 정착시킨 뒤 끝낸다.
+//     ④ 두 기다림 모두 기한이 있다 — 끝나지 않는 response.text() 를 기다리지 않는다(Root 리뷰: 무기한 대기).
 // 진단은 닫힌 코드만 — 인증 · 응답 본문 · URL · 자격 정보는 담지 않는다.
 import { createHash } from 'node:crypto'
 
@@ -19,6 +20,7 @@ export const CODES = Object.freeze([
   'SERVED_SOURCE_STALE',
   'SERVER_SOURCE_MISSING',
   'COLLECTOR_CLOSED',
+  'CAPTURE_SETTLE_TIMEOUT',
 ])
 
 /** sourceMappingURL(data:) 안 sourcesContent 중 rel 로 끝나는 것들 */
@@ -87,7 +89,7 @@ export function createScriptCollector({ origin, now = () => Date.now(), sleep = 
     async waitForSources(rels, timeoutMs, stepMs = 50) {
       const deadline = now() + timeoutMs
       for (;;) {
-        await Promise.all([...pending])
+        // 진행 중인 읽기는 기다리지 않는다 — 끝난 읽기는 스스로 scripts 에 들어온다. 매 단계 기한을 먼저 본다.
         if (closed) {
           note('COLLECTOR_CLOSED')
           return false
@@ -104,8 +106,18 @@ export function createScriptCollector({ origin, now = () => Date.now(), sleep = 
       closed = true
     },
     /** 남은 읽기를 모두 정착시킨다(거부하지 않는다) */
-    async settleAll() {
-      while (pending.size) await Promise.all([...pending])
+    async settleAll(timeoutMs = 5000) {
+      // 기한 경주 — 끝나지 않는 본문이 남으면 코드 하나를 남기고 돌아온다. 남은 약속은 이미 처리기가 붙어 있어 나중에 거부돼도 새지 않는다.
+      const deadline = now() + timeoutMs
+      while (pending.size) {
+        const left = deadline - now()
+        if (left <= 0) {
+          note('CAPTURE_SETTLE_TIMEOUT')
+          return false
+        }
+        await Promise.race([Promise.all([...pending]), sleep(Math.min(left, 50))])
+      }
+      return true
     },
   }
 }

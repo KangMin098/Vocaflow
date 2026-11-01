@@ -195,7 +195,14 @@ try {
   for (const c of collectors) c.close()
   if (browser) await browser.close().catch(() => {})
   // Every capture read settles (never rejects); late bodies after close are ignored by code, not by an unhandled rejection.
-  for (const c of collectors) await c.settleAll()
+  let settled = true
+  for (const c of collectors) if (!(await c.settleAll(5000))) settled = false
+  // 끝나지 않은 캡처 읽기가 남았으면 PASS 로 두지 않는다 — 기한이 있는 안전한 중단 코드로 끝낸다
+  if (!settled) {
+    if (proof.status !== 'STOPPED_EVIDENCE_REQUIRED_NO_RETRY') proof.stop = { phase: 'CLOSE', code: 'CAPTURE_SETTLE_TIMEOUT' }
+    proof.status = 'STOPPED_EVIDENCE_REQUIRED_NO_RETRY'
+    process.exitCode = 1
+  }
   proof.capture_codes = [...new Set(collectors.flatMap((c) => c.codes))]
   save()
   auth.clear()

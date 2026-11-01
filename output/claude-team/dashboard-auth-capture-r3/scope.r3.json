@@ -1,7 +1,7 @@
 {
   "request_id": "DASHBOARD-AUTH-READONLY-AB-20261101-R3",
   "task_id": "T-0347",
-  "prepared_at_utc": "2026-11-01T09:59:04.032Z",
+  "prepared_at_utc": "2026-11-01T10:01:15.862Z",
   "status": "PREPARED_NOT_EXECUTED",
   "source_head_at_preparation": "fee32907d8a5af78d7e65c5a6592f05b5476846e",
   "source_sha256": {
@@ -102,12 +102,18 @@
     },
     {
       "rev": "R3",
-      "at": "2026-11-01T09:59:04.032Z",
+      "at": "2026-11-01T10:01:15.862Z",
       "by": "team-pilot-a (Claude)",
       "note": "capture/attestation ordering + close-safe settlement; no execution"
+    },
+    {
+      "rev": "R3.1",
+      "at": "2026-11-01T10:01:39.208Z",
+      "by": "team-pilot-a (Claude)",
+      "note": "Root review: waitForSources/settleAll bounded by deadline (no await on never-settling response.text); CAPTURE_SETTLE_TIMEOUT stops run (never PASS); no execution"
     }
   ],
-  "collector_sha256": "5327813a58528f6968a84bfc5e2a3011ac80b4805cfcaa339106a3f838d76037",
+  "collector_sha256": "f0df40a33255c402ce6ebeb5afab3adf4190a2bf34b8fd8942a0296b5fc64413",
   "r3_files": {
     "script": "run.r3.mjs",
     "collector": "collector.r3.mjs",
