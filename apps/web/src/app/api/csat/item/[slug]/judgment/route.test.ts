@@ -24,6 +24,7 @@ vi.mock('@/lib/csat/diagnosis/route-helpers', async () => {
       return {
         userId: st.user,
         email: 'learner@example.com',
+        synthetic: true,
         db: {
           rpc: async (name: string, args: Record<string, unknown>) => {
             st.calls.push(`rpc:${name}:${args.p_kind}:${args.p_source}:${args.p_item_ref}:${args.p_analysis_version}`)

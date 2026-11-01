@@ -22,7 +22,6 @@ import { canRevealItem, revealHeldResponse } from '@/lib/csat/embargo-gate'
 import { fromItemSlug } from '@/lib/csat/item-slug'
 import { loadTheaterAnswer } from '@/lib/csat/judgment-reveal'
 import { loadCsatItemExplain } from '@/lib/csat/learner'
-import { isSyntheticEmail } from '@/lib/knowledge/practice'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
@@ -85,7 +84,7 @@ export async function POST(req: Request, { params }: { params: Promise<{ slug: s
     p_lecture_digest: null,
     p_cue_id: null,
     p_occurred_at: new Date().toISOString(),
-    p_synthetic: isSyntheticEmail(ctx.email),
+    p_synthetic: ctx.synthetic,
   })
   if (recErr || data == null) {
     console.error('[csat-judgment] exposure record failed', recErr?.code ?? 'no-id')
