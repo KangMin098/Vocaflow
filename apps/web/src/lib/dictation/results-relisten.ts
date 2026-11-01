@@ -5,8 +5,12 @@
 //
 // 행 전환·정지·화면 이탈·계정 변경 때 기존 AudioController.cancel() 을 쓴다.
 // 취소 뒤 늦게 끝난 발화 Promise 가 새 재생 상태를 지우지 않도록 토큰으로 최신 여부만 본다.
+//
+// 발화 실패(speak 가 reject 하거나 동기로 throw) — 최신 토큰일 때만 그 행에 실패 상태를 남긴다.
+// 자동 재시도는 없다. 같은 행의 버튼을 다시 누르면(명시적 재시도) · 다른 행을 시작하면 · 정지 · 무효화 때 지운다.
 
 export interface RelistenSpeaker {
+  /** 끝까지 읽으면 resolve, 기기 음성이 실패하면 reject(원인 문구는 화면에 쓰지 않는다). */
   speak: (text: string) => Promise<void>
   cancel: () => void
 }
@@ -14,6 +18,7 @@ export interface RelistenSpeaker {
 export class ResultsRelisten {
   private token = 0
   private playing: number | null = null
+  private failed: number | null = null
   private readonly listeners = new Set<() => void>()
 
   private disposed = false
@@ -47,7 +52,11 @@ export class ResultsRelisten {
   /** 이 플레이어가 재생 중일 때만 정지(공용 cancel 을 남의 발화에 쓰지 않는다). */
   private stopOwn(): void {
     if (this.playing !== null) this.stop()
-    else this.token++
+    else {
+      this.token++
+      // 이미 멈춘 상태의 무효화도 옛 실패 안내를 지운다.
+      this.update(null, null)
+    }
   }
 
   get playingIdx(): number | null {
@@ -63,9 +72,13 @@ export class ResultsRelisten {
 
   getPlaying = (): number | null => this.playing
 
-  private set(next: number | null) {
-    if (this.playing === next) return
-    this.playing = next
+  /** 마지막 발화가 실패한 행(없으면 null). */
+  getFailed = (): number | null => this.failed
+
+  private update(playing: number | null, failed: number | null) {
+    if (this.playing === playing && this.failed === failed) return
+    this.playing = playing
+    this.failed = failed
     for (const fn of this.listeners) fn()
   }
 
@@ -85,21 +98,27 @@ export class ResultsRelisten {
     }
     const mine = ++this.token
     this.speaker.cancel()
-    this.set(idx)
-    void this.speaker.speak(text).then(
-      () => {
-        if (mine === this.token) this.set(null)
-      },
-      () => {
-        if (mine === this.token) this.set(null)
-      },
-    )
+    // 새 시작(같은 행 재시도 포함)은 옛 실패 안내를 지운다.
+    this.update(idx, null)
+    const fail = () => {
+      if (mine === this.token && !this.disposed) this.update(null, idx)
+    }
+    let run: Promise<void>
+    try {
+      run = this.speaker.speak(text)
+    } catch {
+      fail()
+      return
+    }
+    void run.then(() => {
+      if (mine === this.token) this.update(null, null)
+    }, fail)
   }
 
   stop(): void {
     if (this.disposed) return
     this.token++
     this.speaker.cancel()
-    this.set(null)
+    this.update(null, null)
   }
 }

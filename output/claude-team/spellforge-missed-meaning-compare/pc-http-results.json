@@ -1,9 +1,9 @@
 {
-  "observed_at": "2026-11-01T08:18:37.375Z",
-  "url": "http://127.0.0.1:52907/index.html",
+  "observed_at": "2026-11-01T08:27:41.594Z",
+  "url": "http://127.0.0.1:61579/index.html",
   "bundle_sha256": {
     "/index.html": "df5e1d868d79a0d3d7be88dc5842201d02572bf49d28d14d3983766931b59e05",
-    "/dist/app.js": "529163d7ee706c1f05f113cfc6774bc8c7c72466c507755f5464a881e3429f15",
+    "/dist/app.js": "820dbfc665b6665b45fb2cabb7cc3b5ce6ae6cd1a970fc4c9c4aea5ffbd8579d",
     "/dist/app.css": "ce36e53093fdcf96e2533d7dca819009f9b3d1a29c68b8a0aef141ae4e52e3f4"
   },
   "widths": {
@@ -154,6 +154,20 @@
       "new_key": {
         "meaning": 0,
         "openers": 2
+      },
+      "avail_off": {
+        "meaning": 0
+      },
+      "avail_restored": {
+        "meaning": 0,
+        "openers": 2,
+        "focus": null
+      },
+      "reopen_after_restore_empty": true,
+      "aba": {
+        "meaning": 0,
+        "openers": 2,
+        "focus": null
       },
       "sizes": [
         [
@@ -345,6 +359,20 @@
         "meaning": 0,
         "openers": 2
       },
+      "avail_off": {
+        "meaning": 0
+      },
+      "avail_restored": {
+        "meaning": 0,
+        "openers": 2,
+        "focus": null
+      },
+      "reopen_after_restore_empty": true,
+      "aba": {
+        "meaning": 0,
+        "openers": 2,
+        "focus": null
+      },
       "sizes": [
         [
           "sf-miss-meaning-draft",
@@ -456,6 +484,16 @@
     },
     {
       "width": 1280,
+      "name": "availability off->on: stays closed, no focus move, deliberate reopen starts empty",
+      "ok": true
+    },
+    {
+      "width": 1280,
+      "name": "A->B->A: stays closed; stale A close moves no focus",
+      "ok": true
+    },
+    {
+      "width": 1280,
       "name": ">=44px controls",
       "ok": true
     },
@@ -537,6 +575,16 @@
     {
       "width": 1440,
       "name": "new session key closes; old close inert",
+      "ok": true
+    },
+    {
+      "width": 1440,
+      "name": "availability off->on: stays closed, no focus move, deliberate reopen starts empty",
+      "ok": true
+    },
+    {
+      "width": 1440,
+      "name": "A->B->A: stays closed; stale A close moves no focus",
       "ok": true
     },
     {

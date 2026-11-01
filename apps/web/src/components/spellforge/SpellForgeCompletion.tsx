@@ -73,7 +73,15 @@ export function MissedWordRow({ miss, retypeSession }: { miss: MissedWord; retyp
     openerRef.current?.focus()
   })
   const capable = canRecallMeaning(retypeSession, miss.word)
-  const meaningOpen = capable && scope !== null && meaningScope === scope
+  // 신원 · 권한이 바뀐 것을 보면 연 주인을 버린다 — A→B→A · 권한 회복 뒤에도 다시 열 때까지 닫혀 있다.
+  const observed = `${scope}|${capable}`
+  const [seen, setSeen] = useState(observed)
+  if (seen !== observed) {
+    setSeen(observed)
+    setMeaningScope(null)
+    openRef.current = null
+  }
+  const meaningOpen = seen === observed && capable && scope !== null && meaningScope === scope
   const allowedFor = (s: string | null) => () => live.current && s !== null && scopeRef.current === s && canRecallMeaning(retypeSession, miss.word)
   const openMeaning = () => {
     if (!allowedFor(scope)()) return

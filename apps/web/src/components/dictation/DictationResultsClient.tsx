@@ -576,10 +576,26 @@ export function missedRetryAllowed(
     replayAllowed(live, scope.detail)
 }
 
-/** 결과 화면 전용 발화 — 기존 AudioController 의 시스템 음성만 쓴다(신경망 준비 · 다운로드 · 음성 선호 변경 없음). */
-function systemSpeaker(): RelistenSpeaker {
-  const ctl = new AudioController()
-  return { speak: (text) => ctl.speak({ text, rate: 1 }), cancel: () => ctl.cancel() }
+/**
+ * 결과 화면 전용 발화 — 기존 AudioController 의 시스템 음성만 쓴다(신경망 준비 · 다운로드 · 음성 선호 변경 없음).
+ * AudioController.speak 는 onerror 뒤에도 resolve 하므로, 여기서 onError 를 보고 실패를 reject 로 바꾼다.
+ * 정지·행 전환이 끊은 발화(interrupted · canceled)는 실패가 아니다.
+ */
+export function systemSpeaker(ctl: AudioController = new AudioController()): RelistenSpeaker {
+  return {
+    speak: async (text) => {
+      let failed = false
+      await ctl.speak({
+        text,
+        rate: 1,
+        onError: (e) => {
+          if (e?.error !== 'interrupted' && e?.error !== 'canceled') failed = true
+        },
+      })
+      if (failed) throw new Error('relisten-speech-failed')
+    },
+    cancel: () => ctl.cancel(),
+  }
 }
 
 /**
@@ -627,6 +643,7 @@ export function DictationAttemptRows({
     })
   }, [subscribeAllow, player])
   const playingIdx = useSyncExternalStore(player.subscribe, player.getPlaying, player.getPlaying)
+  const failedIdx = useSyncExternalStore(player.subscribe, player.getFailed, player.getFailed)
   const [openIdx, setOpenIdx] = useState<number | null>(null)
   const [voiceOk, setVoiceOk] = useState<boolean | null>(voiceAvailable ?? null)
 
@@ -720,6 +737,15 @@ export function DictationAttemptRows({
                       {openIdx === a.itemIdx ? '당시 피드백 접기' : '당시 피드백'}
                     </button>
                   </div>
+                  )}
+                  {canPlay && failedIdx === a.itemIdx && (
+                    <p
+                      role="status"
+                      data-testid="attempt-relisten-failed"
+                      className="mt-2 break-keep font-body text-[12px] text-[var(--t2)]"
+                    >
+                      이 기기 음성으로 문장을 읽지 못했어요. 「다시 듣기」를 누르면 다시 시도해요.
+                    </p>
                   )}
                   {reviewEnabled && openIdx === a.itemIdx && <AttemptFeedback attempt={a} />}
                 </div>

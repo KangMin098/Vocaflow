@@ -158,6 +158,25 @@ for (const width of [1280, 1440]) {
   await h('newKey')
   await page.evaluate(() => window.__bClose())
   r.new_key = { meaning: await page.locator('[data-testid="sf-miss-meaning"]').count(), openers: await page.locator('[data-testid="sf-miss-meaning-open"]').count() }
+  // 11) T-0335 보정 — 지켜본 권한 · 신원 전이 뒤 되돌아와도 자동으로 다시 열리지 않는다 · 초점도 안 옮긴다
+  await h('keyA')
+  await tid(row1, 'sf-miss-meaning-open').click()
+  await page.keyboard.type('C 초안')
+  await h('availOff')
+  r.avail_off = { meaning: await page.locator('[data-testid="sf-miss-meaning"]').count() }
+  await h('availOn')
+  await page.waitForTimeout(50)
+  r.avail_restored = { meaning: await page.locator('[data-testid="sf-miss-meaning"]').count(), openers: await page.locator('[data-testid="sf-miss-meaning-open"]').count(), focus: (await focusInfo()).testid }
+  await tid(row1, 'sf-miss-meaning-open').click()
+  r.reopen_after_restore_empty = (await tid(row1, 'sf-miss-meaning-draft').inputValue()) === ''
+  await page.keyboard.type('D 초안')
+  await keepHandler(tid(row1, 'sf-miss-meaning-close'), '__aClose', 'onClick')
+  await h('newKey')
+  await h('keyA')
+  await page.evaluate(() => window.__aClose())
+  await page.waitForTimeout(50)
+  r.aba = { meaning: await page.locator('[data-testid="sf-miss-meaning"]').count(), openers: await page.locator('[data-testid="sf-miss-meaning-open"]').count(), focus: (await focusInfo()).testid }
+  await page.screenshot({ path: resolve(out, `pc-http-${width}-aba-closed.png`), fullPage: true })
   // 크기 · 넘침(열고 견준 상태)
   await tid(row0, 'sf-miss-meaning-open').click()
   await tid(row0, 'sf-miss-meaning-reveal').click()
@@ -191,6 +210,8 @@ for (const [w, r] of Object.entries(results.widths)) {
   c('stale close/reveal A inert on B', r.stale.meaning === 1 && r.stale.draft === 'B 초안' && r.stale.result === 0 && r.stale.focus === 'sf-miss-meaning-draft')
   c('revoked capability: no reveal/edit/close/focus move', r.revoked.result === 0 && r.revoked.draft === 'B 초안' && r.revoked.still_open === 1 && r.revoked.focus === 'sf-miss-meaning-draft' && r.restored_same.draft === 'B 초안')
   c('new session key closes; old close inert', r.new_key.meaning === 0 && r.new_key.openers === 2)
+  c('availability off->on: stays closed, no focus move, deliberate reopen starts empty', r.avail_off.meaning === 0 && r.avail_restored.meaning === 0 && r.avail_restored.openers === 2 && r.avail_restored.focus !== 'sf-miss-meaning-open' && r.avail_restored.focus !== 'sf-miss-meaning-draft' && r.reopen_after_restore_empty)
+  c('A->B->A: stays closed; stale A close moves no focus', r.aba.meaning === 0 && r.aba.openers === 2 && r.aba.focus !== 'sf-miss-meaning-open' && r.aba.focus !== 'sf-miss-meaning-draft')
   c('>=44px controls', r.sizes.length >= 5 && r.sizes.every(([, x]) => x >= 44))
   c('no overflow', !r.overflow.doc && r.overflow.rows.length === 0)
   c('score callback once, 0 extra', r.scores === 1)

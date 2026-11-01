@@ -15,13 +15,14 @@ const A: MissedWord[] = [
   { word: { id: 'w3', text: 'blank', meaning: ' ' }, kind: 'skipped' },
 ]
 const startedAt = new Date(Date.now() - 120000)
-let ctl: { setMisses: (m: MissedWord[]) => void; setKey: (k: string) => void; bump: () => void } | null = null
+let ctl: { setMisses: (m: MissedWord[]) => void; setKey: (k: string) => void; setAvail: (a: boolean) => void; bump: () => void } | null = null
 function App() {
   const [misses, setMisses] = useState(A)
   const [key, setKey] = useState('session-a')
+  const [avail, setAvail] = useState(true)
   const [, setN] = useState(0)
-  ctl = { setMisses, setKey, bump: () => setN((n) => n + 1) }
-  const session = { key, available: true, canRetype: (k: string) => window.__allow && k === key }
+  ctl = { setMisses, setKey, setAvail, bump: () => setN((n) => n + 1) }
+  const session = { key, available: avail, canRetype: (k: string) => window.__allow && k === key }
   return <SpellForgeCompletion totalWords={5} correctCount={3} startedAt={startedAt} backHref="/text/t1?mode=read" viewerId="u-1" missedWords={misses} retypeSession={session} />
 }
 window.__h = {
@@ -29,6 +30,9 @@ window.__h = {
   copyMisses: () => flushSync(() => ctl!.setMisses(A.map((m) => ({ ...m, word: { ...m.word } })))),
   reviseFirst: () => flushSync(() => ctl!.setMisses([{ ...A[0], word: { ...A[0].word, meaning: '회복력 있는' } }, A[1], A[2]])),
   newKey: () => flushSync(() => ctl!.setKey('session-b')),
+  keyA: () => flushSync(() => ctl!.setKey('session-a')),
+  availOff: () => flushSync(() => ctl!.setAvail(false)),
+  availOn: () => flushSync(() => ctl!.setAvail(true)),
   revoke: () => { window.__allow = false },
   restore: () => { window.__allow = true; flushSync(() => ctl!.bump()) },
 }

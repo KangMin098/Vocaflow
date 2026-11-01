@@ -19,7 +19,8 @@ import { missedRetypeScope } from '../MissedWordRetype'
 const miss = { word: { id: 'w1', text: 'Resilient', meaning: '회복력 있는' }, kind: 'retried' as const, firstError: 'resilent', vaultSearchHref: '/wordvault/browse?q=Resilient' }
 const session = (over: Partial<{ key: string; available: boolean; canRetype: () => boolean }> = {}) => ({ key: 'session-a', available: true, canRetype: () => true, ...over })
 const scope = (s = session()) => missedRetypeScope(s.key, miss.word, miss.kind, s.available)
-// useState 순서: 행 shown · 행 meaningScope · (열렸을 때) 초안 draft · revealed
+const obs = (s = session(), capable = true) => `${scope(s)}|${capable}`
+// useState 순서: 행 shown · 행 meaningScope · 행 seen(마지막으로 본 신원|권한) · (열렸을 때) 초안 draft · revealed
 const row = (seed: unknown[] = [], s = session(), m = miss) => {
   h.seed = seed
   return renderToStaticMarkup(<ul><MissedWordRow miss={m} retypeSession={s} /></ul>)
@@ -53,7 +54,7 @@ describe('여는 단추 — 지금 세션 권한과 뜻 · 철자가 있을 때�
 
 describe('열었을 때 — 행의 뜻 · 첫 오답 · 철자 다시 쓰기 영역을 대신한다', () => {
   it('영어 낱말 · 보이는 레이블의 선택 칸(60자) · 채점 안 함 안내, 등록된 뜻은 견주기 전 숨김', () => {
-    const html = row([true, scope()])
+    const html = row([true, scope(), obs()])
     expect(html).toContain('data-testid="sf-miss-meaning-word">Resilient<')
     expect(html).toMatch(/<label for="[^"]+-draft"[^>]*>내가 떠올린 뜻 /)
     expect(html).toContain(`maxLength="${MEANING_DRAFT_MAX}"`)
@@ -67,13 +68,13 @@ describe('열었을 때 — 행의 뜻 · 첫 오답 · 철자 다시 쓰기 영
     expect(html).not.toContain('sf-miss-meaning-open')
   })
   it('빈 초안으로 견주면 「쓰지 않음」 + 등록된 뜻, 정오 판정 문구 없음', () => {
-    const html = row([false, scope(), '', true])
+    const html = row([false, scope(), obs(), '', true])
     expect(html).toMatch(/data-testid="sf-miss-meaning-own"[^>]*><span[^>]*>쓰지 않음<\/span>/)
     expect(html).toContain('data-testid="sf-miss-meaning-registered" class="m-0 break-keep font-body text-[15px] font-[600] text-[var(--t1)]">회복력 있는<')
     expect(html).not.toMatch(/맞아요|틀렸|정답|같아요|달라요/)
   })
   it('입력한 초안은 이스케이프된 채 그대로', () => {
-    const html = row([false, scope(), '<b>회복</b> & 탄력', true])
+    const html = row([false, scope(), obs(), '<b>회복</b> & 탄력', true])
     expect(html).toContain('&lt;b&gt;회복&lt;/b&gt; &amp; 탄력')
     expect(html).not.toContain('<b>회복</b>')
   })
@@ -81,6 +82,22 @@ describe('열었을 때 — 행의 뜻 · 첫 오답 · 철자 다시 쓰기 영
     expect(row([false, scope(session({ key: 'old' }))])).toContain('sf-miss-meaning-open')
     expect(row([false, scope()], session({ canRetype: () => false }))).not.toContain('sf-miss-meaning')
     expect(row([false, scope()], session({ available: false }))).not.toContain('sf-miss-meaning')
+  })
+})
+
+describe('T-0335 보정 — 지켜본 신원 · 권한 전이는 연 주인을 버린다(자동 재열림 없음)', () => {
+  it('A 열림 → available=false 를 본 뒤 같은 A 로 권한 회복 → 닫힌 일반 행', () => {
+    const offA = obs(session({ available: false }), false)
+    expect(row([false, scope(), offA])).toContain('sf-miss-meaning-open')
+    expect(row([false, scope(), offA])).not.toContain('sf-miss-meaning-draft')
+  })
+  it('A 열림 → B 를 본 뒤 A 로 돌아옴 → 닫힌 일반 행', () => {
+    const seenB = obs(session({ key: 'session-b' }))
+    expect(row([false, scope(), seenB])).toContain('sf-miss-meaning-open')
+    expect(row([false, scope(), seenB])).not.toContain('sf-miss-meaning-draft')
+  })
+  it('전이가 없으면 같은 A 는 열린 채 유지', () => {
+    expect(row([false, scope(), obs()])).toContain('sf-miss-meaning-draft')
   })
 })
 
