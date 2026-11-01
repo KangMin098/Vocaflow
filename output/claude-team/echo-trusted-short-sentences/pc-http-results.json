@@ -1,0 +1,292 @@
+{
+  "observed_at": "2026-11-01T09:34:04.538Z",
+  "url": "http://127.0.0.1:51251/index.html",
+  "bundle_sha256": {
+    "/index.html": "df5e1d868d79a0d3d7be88dc5842201d02572bf49d28d14d3983766931b59e05",
+    "/dist/app.js": "b38bb1039a1f7427efcdcabeb9b7cea44e42cd14204222b4d9c5d0ed482b287c",
+    "/dist/app.css": "f3e12e0f3c7c6df617a84de3f3abd77817133835dae0efe3ebac15269a136919"
+  },
+  "widths": {
+    "1280": {
+      "sentences": [
+        {
+          "id": "T-0",
+          "text": "She ran to the door.",
+          "chapterIdx": 1
+        },
+        {
+          "id": "T-s1",
+          "text": "Go!",
+          "chapterIdx": 1
+        },
+        {
+          "id": "T-1",
+          "text": "He stopped and looked back at the long and winding road behind them.",
+          "chapterIdx": 1
+        },
+        {
+          "id": "T-s3",
+          "text": "I!",
+          "chapterIdx": 1
+        },
+        {
+          "id": "T-2",
+          "text": "Then the night was quiet.",
+          "chapterIdx": 1
+        }
+      ],
+      "grant_label": " 마이크 사용 허용",
+      "walk": [
+        {
+          "label": "문장 1 / 5",
+          "text": "She ran to the door."
+        },
+        {
+          "label": "문장 2 / 5",
+          "text": "Go!"
+        },
+        {
+          "label": "문장 3 / 5",
+          "text": "He stopped and looked back at the long and winding road behind them."
+        },
+        {
+          "label": "문장 4 / 5",
+          "text": "I!"
+        },
+        {
+          "label": "문장 5 / 5",
+          "text": "Then the night was quiet."
+        }
+      ],
+      "next_focus": {
+        "active": true,
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "outlineColor": "rgb(15, 37, 64)",
+        "boxShadow": "none",
+        "judged": {
+          "outline": true,
+          "shadow": false,
+          "visible": true
+        }
+      },
+      "prev_focus": {
+        "active": true,
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "outlineColor": "rgb(15, 37, 64)",
+        "boxShadow": "none",
+        "judged": {
+          "outline": true,
+          "shadow": false,
+          "visible": true
+        }
+      },
+      "after_prev": {
+        "label": "문장 4 / 5",
+        "text": "I!"
+      },
+      "sizes": [
+        44,
+        44
+      ],
+      "overflow": {
+        "doc": false
+      },
+      "calls": {
+        "loadSoundLemmas": 1,
+        "requestMicAccess": 1,
+        "ensurePiperSession": 1
+      },
+      "external_requests": [],
+      "page_errors": []
+    },
+    "1440": {
+      "sentences": [
+        {
+          "id": "T-0",
+          "text": "She ran to the door.",
+          "chapterIdx": 1
+        },
+        {
+          "id": "T-s1",
+          "text": "Go!",
+          "chapterIdx": 1
+        },
+        {
+          "id": "T-1",
+          "text": "He stopped and looked back at the long and winding road behind them.",
+          "chapterIdx": 1
+        },
+        {
+          "id": "T-s3",
+          "text": "I!",
+          "chapterIdx": 1
+        },
+        {
+          "id": "T-2",
+          "text": "Then the night was quiet.",
+          "chapterIdx": 1
+        }
+      ],
+      "grant_label": " 마이크 사용 허용",
+      "walk": [
+        {
+          "label": "문장 1 / 5",
+          "text": "She ran to the door."
+        },
+        {
+          "label": "문장 2 / 5",
+          "text": "Go!"
+        },
+        {
+          "label": "문장 3 / 5",
+          "text": "He stopped and looked back at the long and winding road behind them."
+        },
+        {
+          "label": "문장 4 / 5",
+          "text": "I!"
+        },
+        {
+          "label": "문장 5 / 5",
+          "text": "Then the night was quiet."
+        }
+      ],
+      "next_focus": {
+        "active": true,
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "outlineColor": "rgb(15, 37, 64)",
+        "boxShadow": "none",
+        "judged": {
+          "outline": true,
+          "shadow": false,
+          "visible": true
+        }
+      },
+      "prev_focus": {
+        "active": true,
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "outlineColor": "rgb(15, 37, 64)",
+        "boxShadow": "none",
+        "judged": {
+          "outline": true,
+          "shadow": false,
+          "visible": true
+        }
+      },
+      "after_prev": {
+        "label": "문장 4 / 5",
+        "text": "I!"
+      },
+      "sizes": [
+        44,
+        44
+      ],
+      "overflow": {
+        "doc": false
+      },
+      "calls": {
+        "loadSoundLemmas": 1,
+        "requestMicAccess": 1,
+        "ensurePiperSession": 1
+      },
+      "external_requests": [],
+      "page_errors": []
+    }
+  },
+  "checks": [
+    {
+      "width": 1280,
+      "name": "assembled ids: legacy T-0..T-2 unchanged, shorts T-s1/T-s3 in place",
+      "ok": true
+    },
+    {
+      "width": 1280,
+      "name": "keyboard walk shows each sentence in order incl. Go!/I!",
+      "ok": true
+    },
+    {
+      "width": 1280,
+      "name": "Enter on 이전 returns to I!",
+      "ok": true
+    },
+    {
+      "width": 1280,
+      "name": "다음 focused via Tab with visible focus",
+      "ok": true
+    },
+    {
+      "width": 1280,
+      "name": "이전 focused with visible focus",
+      "ok": true
+    },
+    {
+      "width": 1280,
+      "name": ">=44px footer controls",
+      "ok": true
+    },
+    {
+      "width": 1280,
+      "name": "no overflow",
+      "ok": true
+    },
+    {
+      "width": 1280,
+      "name": "no save/record/recording/synthesis/track calls",
+      "ok": true
+    },
+    {
+      "width": 1280,
+      "name": "no external requests / page errors",
+      "ok": true
+    },
+    {
+      "width": 1440,
+      "name": "assembled ids: legacy T-0..T-2 unchanged, shorts T-s1/T-s3 in place",
+      "ok": true
+    },
+    {
+      "width": 1440,
+      "name": "keyboard walk shows each sentence in order incl. Go!/I!",
+      "ok": true
+    },
+    {
+      "width": 1440,
+      "name": "Enter on 이전 returns to I!",
+      "ok": true
+    },
+    {
+      "width": 1440,
+      "name": "다음 focused via Tab with visible focus",
+      "ok": true
+    },
+    {
+      "width": 1440,
+      "name": "이전 focused with visible focus",
+      "ok": true
+    },
+    {
+      "width": 1440,
+      "name": ">=44px footer controls",
+      "ok": true
+    },
+    {
+      "width": 1440,
+      "name": "no overflow",
+      "ok": true
+    },
+    {
+      "width": 1440,
+      "name": "no save/record/recording/synthesis/track calls",
+      "ok": true
+    },
+    {
+      "width": 1440,
+      "name": "no external requests / page errors",
+      "ok": true
+    }
+  ],
+  "pass": true
+}

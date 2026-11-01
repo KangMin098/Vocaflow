@@ -13,7 +13,7 @@ import { createClient } from '@/lib/supabase/server'
 import { splitIntoSentences } from '@/lib/echo/sentence-splitter'
 import type { EchoSentence } from '@/components/echo/EchoMatchPlayer'
 import { EchoMatchPlayerDynamic } from '@/components/echo/EchoMatchPlayerDynamic'
-import { stripLeadingChapterMarker } from '@/lib/reader/chapter-marker'
+import { assembleEchoSentences } from '@/lib/echo/assemble-echo-sentences'
 
 interface PageProps {
   params: { id: string }
@@ -24,19 +24,6 @@ export const metadata = {
 }
 
 export const dynamic = 'force-dynamic'
-
-/** sentence_offsets (cumulative start positions) → content slice 배열. */
-function sentencesFromOffsets(content: string, offsets: number[] | null): string[] {
-  if (!offsets || offsets.length === 0) return []
-  const out: string[] = []
-  for (let i = 0; i < offsets.length; i++) {
-    const start = offsets[i]!
-    const end = i + 1 < offsets.length ? offsets[i + 1]! : content.length
-    const text = content.slice(start, end).trim()
-    if (text.length >= 4) out.push(text)
-  }
-  return out
-}
 
 export default async function EchoModePage({ params }: PageProps) {
   console.log('[Echo] page start, id:', params.id)
@@ -68,6 +55,8 @@ export default async function EchoModePage({ params }: PageProps) {
   let bookTitle: string | null = null
   let chapterContent: string | null = t.content
   let sentenceOffsets: number[] | null = null
+  // T-0345 — 참조 content_chunks 행을 실제로 읽었을 때만 짧은 줄을 끼운다(실패 뒤 offsets 는 예전 그대로 쓰되 끼우지 않음)
+  let trustedChunk = false
 
   // library_book chapter — library_chapters_master JOIN content_chunks 에서 본문 fetch
   if (t.library_book_id && t.chapter_idx != null) {
@@ -106,7 +95,10 @@ export default async function EchoModePage({ params }: PageProps) {
           .maybeSingle()
         if (ccErr) console.error('[Echo] content_chunks err:', ccErr)
         const chunkRow = chunk as { content: string } | null
-        if (chunkRow?.content) chapterContent = chunkRow.content
+        if (chunkRow?.content) {
+          chapterContent = chunkRow.content
+          trustedChunk = true
+        }
         sentenceOffsets = c.sentence_offsets ?? null
         console.log('[Echo] content_chunks fetched. len:', chunkRow?.content?.length ?? 0)
       }
@@ -115,25 +107,16 @@ export default async function EchoModePage({ params }: PageProps) {
     }
   }
 
-  // sentence 추출 — sentence_offsets 우선, fallback splitIntoSentences
-  let rawSentences: string[] = []
-  if (chapterContent) {
-    if (sentenceOffsets && sentenceOffsets.length > 0) {
-      rawSentences = sentencesFromOffsets(chapterContent, sentenceOffsets)
-    } else {
-      rawSentences = splitIntoSentences(chapterContent)
-    }
-  }
-
-  // 첫 문장에 장 표식 줄(제목 + U+001E + 원문 URL)이 붙어 있으면 표시에서만 걷어낸다(원본 · DB 그대로).
-  //   id 는 원래 순번으로 먼저 매긴다 — 걷어낸 뒤 매기면 기록과 연결된 문장 id 가 한 칸씩 밀린다.
-  const sentences: EchoSentence[] = rawSentences
-    .map((s, idx) => ({
-      id: `${t.id}-${idx}`,
-      text: idx === 0 ? stripLeadingChapterMarker(s).text : s,
-      chapterIdx: t.chapter_idx ?? undefined,
-    }))
-    .filter((s) => s.text.trim().length > 0)
+  // sentence 추출 — sentence_offsets 우선, fallback splitIntoSentences.
+  //   예전 id(4자 이상 조각 순번) · 장 표식 처리 · 순서는 그대로, 믿을 수 있는 장 본문일 때만 짧은 줄을 `-s<offset 순번>` 으로 끼운다.
+  const sentences: EchoSentence[] = assembleEchoSentences({
+    textId: t.id,
+    chapterIdx: t.chapter_idx,
+    content: chapterContent,
+    offsets: sentenceOffsets,
+    trustedChunk,
+    split: splitIntoSentences,
+  })
   console.log('[Echo] sentences ready, count:', sentences.length)
 
   const chapterTitle =
