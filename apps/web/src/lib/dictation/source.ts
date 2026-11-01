@@ -408,12 +408,21 @@ export interface CustomScript {
   script: string
 }
 
-export function stashCustomScript(payload: CustomScript): void {
-  if (typeof window === 'undefined') return
+/**
+ * 붙여넣은 글을 넘긴다. **그대로 읽히는 것까지 확인했을 때만** true.
+ *
+ * 쓰기가 실패하면(quota·권한·SSR) 앞서 넣어 둔 다른 글이 키에 남아 있어, 이동하면
+ * 준비 화면이 그 옛 글을 읽는다. 그래서 호출부는 false 면 이동하지 않는다.
+ * 옛 값을 지우거나 다른 곳에 저장하지 않는다 — 고른 글은 화면에 남고 다시 시도한다.
+ */
+export function stashCustomScript(payload: CustomScript): boolean {
+  if (typeof window === 'undefined') return false
+  const raw = JSON.stringify(payload)
   try {
-    window.sessionStorage.setItem(CUSTOM_SCRIPT_KEY, JSON.stringify(payload))
+    window.sessionStorage.setItem(CUSTOM_SCRIPT_KEY, raw)
+    return window.sessionStorage.getItem(CUSTOM_SCRIPT_KEY) === raw
   } catch {
-    /* quota 초과 등 — 호출부가 null 로 degrade */
+    return false
   }
 }
 
