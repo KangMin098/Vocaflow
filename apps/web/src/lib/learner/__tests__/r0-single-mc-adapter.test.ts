@@ -1,48 +1,20 @@
 // apps/web/src/lib/learner/__tests__/r0-single-mc-adapter.test.ts
 //
-// T-0368 합성 — 실제 T-0367 서버 함수(83e7f3d5) · 실제 T-0366 checkReceipt(f80e92b2)를 동결 커밋에서 꺼내
-//   이 브랜치의 자료 목록 · 어댑터와 Node 안에서 잇는다. 두 seam 파일은 병합하지 않는다(임시 폴더로 읽기만).
+// T-0368 합성 — 수락 · 병합된 실제 T-0367 서버 함수와 T-0366 checkReceipt 를 이 브랜치의 자료 목록 · 어댑터와 Node 안에서 잇는다.
 // 이중(double)은 명시적이다: 인증 주체 · 자격 · 합성 여부 · 저장소(메모리) · 전송. 실제 Auth · DB · 네트워크 0.
 // 자격 qualified · eligible 은 **기술 합성용 픽스처**다 — 실제 승인 · 설치가 아니다(FIXTURE_ONLY).
-import { execFileSync } from 'node:child_process'
 import fs from 'node:fs'
-import os from 'node:os'
 import path from 'node:path'
 
-import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest'
+import { beforeEach, describe, expect, it } from 'vitest'
 
 import { responseOf, type AttemptWrite } from '@/lib/knowledge/practice-writer'
 
 import { createR0McAdapter, mapServerReply, toUiDisplayItem, uiToRevisions, type R0Transport, type R0UiBinding } from '../r0-single-mc-adapter'
-import { captureOwnRows, lookupR0McManifest, r0McPublicDescriptor, withStoredContentHash, type R0McManifestEntryShape } from '../r0-single-mc-material'
-
-const SEAMS = {
-  '0366': { repo: 'D:/workspace/vocaflow-teacher-worksheet-pages', commit: 'f80e92b2', files: ['apps/web/src/lib/learner/r0-single-mc-contract.ts'] },
-  '0367': { repo: 'D:/workspace/Vocaflow-pilot-c', commit: '83e7f3d5', files: ['apps/web/src/lib/learner/r0-single-mc-server.ts', 'apps/web/src/lib/learner/r0-single-mc-store.ts'] },
-}
-const HAVE_SEAMS = Object.values(SEAMS).every((s) => fs.existsSync(s.repo))
-
-type Server = typeof import('./seam-types').server
-type Contract = typeof import('./seam-types').contract
-let server: Server
-let contract: Contract
-let tmp = ''
-
-beforeAll(async () => {
-  if (!HAVE_SEAMS) return
-  tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'r0-seams-'))
-  for (const s of Object.values(SEAMS)) {
-    for (const f of s.files) {
-      const src = execFileSync('git', ['-C', s.repo, 'show', `${s.commit}:${f}`], { encoding: 'utf8' })
-      fs.writeFileSync(path.join(tmp, path.basename(f)), src)
-    }
-  }
-  server = (await import(/* @vite-ignore */ path.join(tmp, 'r0-single-mc-server.ts'))) as Server
-  contract = (await import(/* @vite-ignore */ path.join(tmp, 'r0-single-mc-contract.ts'))) as Contract
-}, 60_000)
-afterAll(() => {
-  if (tmp) fs.rmSync(tmp, { recursive: true, force: true })
-})
+import * as contract from '../r0-single-mc-contract'
+import { captureOwnRows, lookupR0McManifest, r0McPublicDescriptor, toR0McEnvelope, type R0McManifestEntryShape } from '../r0-single-mc-material'
+import * as server from '../r0-single-mc-server'
+import type { StoredAttemptRow } from '../r0-single-mc-store'
 
 const USER = '11111111-1111-4111-8111-111111111111'
 const S1 = 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa'
@@ -50,7 +22,7 @@ const S2 = 'bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb'
 const GRASS = 'r0-grass-main-01'
 const SPREAD = 'r0-spread-main-01'
 
-type Row = Record<string, unknown>
+type Row = StoredAttemptRow
 /** 메모리 저장소 — learning_attempt_submit 의 (user, mutation) 유일성만 흉내 낸다. ⚠️ 실제 SQL 동시성 아님 */
 class MemStore {
   rows: Array<Row & { user_id: string; client_mutation_id: string }> = []
@@ -107,12 +79,12 @@ function serverTransport(over: Partial<Record<string, unknown>> = {}): R0Transpo
     submit: async (req) => {
       sent.push({ kind: 'submit', req })
       const r = await server.submitR0SingleMc(req, deps(over) as never)
-      return withStoredContentHash(r, captured.lastRow())
+      return toR0McEnvelope(r, captured.lastRow())
     },
     readStatus: async (req) => {
       sent.push({ kind: 'status', req })
       const r = await server.readR0SingleMcStatus(req, deps(over) as never)
-      return withStoredContentHash(r, captured.lastRow())
+      return toR0McEnvelope(r, captured.lastRow())
     },
   }
 }
@@ -130,7 +102,7 @@ beforeEach(() => {
   sent = []
 })
 
-describe.skipIf(!HAVE_SEAMS)('T-0366 ↔ T-0367 합성(동결 seam)', () => {
+describe('T-0366 ↔ T-0367 합성(병합된 실제 seam)', () => {
   it('사상 표: 다섯 ID ↔ revisions, materialId 는 따로, viewerContext 는 보내지 않는다', async () => {
     const d = desc(GRASS)
     const b = uiBinding(GRASS)
@@ -230,7 +202,7 @@ describe.skipIf(!HAVE_SEAMS)('T-0366 ↔ T-0367 합성(동결 seam)', () => {
     const d = desc(GRASS)
     const b = uiBinding(GRASS)
     await createR0McAdapter(d, serverTransport()).submit({ binding: b, chosen: 2 })
-    const good = withStoredContentHash(await server.readR0SingleMcStatus({ attemptSessionId: S1 }, deps() as never), captured.lastRow()) as Record<string, unknown>
+    const good = toR0McEnvelope(await server.readR0SingleMcStatus({ attemptSessionId: S1 }, deps() as never), captured.lastRow()) as Record<string, unknown>
     expect(contract.checkReceipt(mapServerReply(good, d, b, 2), b, 2)).toEqual({ kind: 'result', result: 'met' })
     const rc = good.receipt as Record<string, unknown>
     const rev = rc.revisions as Record<string, unknown>
@@ -290,5 +262,39 @@ describe('클라이언트 안전', () => {
   it('자료 모듈은 server-only', () => {
     const src = fs.readFileSync(path.resolve(__dirname, '../r0-single-mc-material.ts'), 'utf8')
     expect(src).toMatch(/^import 'server-only'$/m)
+  })
+})
+
+describe('최소 봉투 — contentHash 는 자기 행(parseStoredRow)에서만', () => {
+  it('stored 봉투는 정확히 status · receipt · contentHash, 그 밖은 status 하나', async () => {
+    const b = uiBinding(GRASS)
+    await createR0McAdapter(desc(GRASS), serverTransport()).submit({ binding: b, chosen: 2 })
+    const res = await server.readR0SingleMcStatus({ attemptSessionId: S1 }, deps() as never)
+    const env = toR0McEnvelope(res, captured.lastRow())
+    expect(Object.keys(env).sort()).toEqual(['contentHash', 'receipt', 'status'])
+    expect((env as { contentHash: string }).contentHash).toBe(server.parseStoredRow(store.rows[0] as unknown as StoredAttemptRow)!.contentHash)
+    expect(JSON.stringify(env)).not.toMatch(/"key"|user_id|client_mutation_id|11111111-1111/)
+    expect(toR0McEnvelope({ status: 'blocked', reason: 'not_qualified' }, null)).toEqual({ status: 'blocked' })
+    expect(toR0McEnvelope({ status: 'empty' }, null)).toEqual({ status: 'empty' })
+  })
+
+  it('자기 행이 없거나 · 해시 형식이 깨졌거나 · 행 영수증이 결과와 다르면 unconfirmed(→ 화면 unknown)', async () => {
+    const b = uiBinding(GRASS)
+    await createR0McAdapter(desc(GRASS), serverTransport()).submit({ binding: b, chosen: 2 })
+    const res = await server.readR0SingleMcStatus({ attemptSessionId: S1 }, deps() as never)
+    const row = captured.lastRow()!
+    expect(toR0McEnvelope(res, null)).toEqual({ status: 'unconfirmed' })
+    expect(toR0McEnvelope(res, { ...row, content_hash: 'bad hash!' })).toEqual({ status: 'unconfirmed' })
+    expect(toR0McEnvelope(res, { ...row, is_correct: !row.is_correct })).toEqual({ status: 'unconfirmed' })
+    expect(mapServerReply(toR0McEnvelope(res, null), desc(GRASS), b, 2)).toEqual({ status: 'unknown' })
+  })
+
+  it('캡처한 행은 사본 — 저장소 행이 나중에 바뀌어도 이미 읽은 해시는 그대로', async () => {
+    const b = uiBinding(GRASS)
+    await createR0McAdapter(desc(GRASS), serverTransport()).submit({ binding: b, chosen: 2 })
+    await server.readR0SingleMcStatus({ attemptSessionId: S1 }, deps() as never)
+    const before = captured.lastRow()!.content_hash
+    store.rows[0].content_hash = 'e'.repeat(64)
+    expect(captured.lastRow()!.content_hash).toBe(before)
   })
 })

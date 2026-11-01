@@ -17,6 +17,15 @@ import 'server-only'
 
 import { createHash } from 'node:crypto'
 
+import {
+  parseStoredRow,
+  type R0McManifestEntry,
+  type R0McReceipt,
+  type R0McStatusResult,
+  type R0McSubmitResult,
+} from './r0-single-mc-server'
+import type { R0McStore, StoredAttemptRow } from './r0-single-mc-store'
+
 /** T-0365(dc244e90) rubric.json · qualification.json 파일 sha256 */
 export const R0_RUBRIC_SHA256 = '1b0fd963a5343d12d2412c6efdcdd6ecdcdc11bac5ff7fd9ebb71a5bb2cbcc09'
 export const R0_RUBRIC_REVISION_NAME = 'r0-bound-mc-rubric-20261101-v1'
@@ -176,6 +185,10 @@ function manifestOf(u: AuthoredUnit): R0McManifestEntryShape {
 
 export const R0_MC_MATERIAL_IDS: readonly string[] = UNITS.map((u) => u.materialId)
 
+// 구조 타입이 실제 T-0367 목록 항목에 그대로 들어가는지 컴파일 시점에 고정
+const _manifestFits = (e: R0McManifestEntryShape): R0McManifestEntry => e
+void _manifestFits
+
 /** T-0367 deps.lookupManifest 에 그대로 넣는 조회 — 매번 새 객체(호출자가 고쳐도 목록은 그대로) */
 export async function lookupR0McManifest(materialId: string): Promise<R0McManifestEntryShape | null> {
   const u = UNITS.find((x) => x.materialId === materialId)
@@ -209,29 +222,46 @@ export function r0McPublicDescriptor(materialId: string): R0McPublicDescriptor |
 }
 
 // ── 전송 봉투(서버 쪽) ───────────────────────────────────────────
-// T-0367 영수증에는 저장 당시 contentHash 가 없다. 클라이언트가 서술의 contentHash 와 대조할 수 있도록
-// 서버가 **자기 행에서 읽은 그 값**을 영수증 옆에 붙인다(현재 목록 값으로 대신 채우지 않는다).
+// T-0367 은 저장 당시 content_hash 를 안에서 검증하지만 공개 영수증(R0McReceipt)에는 싣지 않는다.
+// 그래서 서버 쪽에서만 **최소 봉투**를 만든다: stored 일 때 { status, receipt, contentHash } — contentHash 는
+// 이 요청 주체의 자기 행(user_id + mutation id 로 거른 readOwn 결과)을 parseStoredRow 로 검증해 얻은 값이다.
+// 클라이언트 입력 · 현재 목록 값 · 추정으로 채우지 않는다. 그 밖의 상태는 { status } 만 싣는다(사유 · 키 없음).
 
-export interface OwnRowReader<R> {
-  readOwn(a: { userId: string; clientMutationId: string }): Promise<R | null>
-}
-
-/** 저장소의 readOwn 을 감싸 마지막으로 읽은 행을 기억한다(쓰기 · 다른 메서드는 원래 객체 그대로) */
-export function captureOwnRows<S extends OwnRowReader<unknown>>(store: S): { store: S; lastRow: () => unknown } {
-  let last: unknown = null
+/** 저장소의 readOwn 을 감싸 마지막으로 읽은 자기 행의 **사본**을 기억한다(쓰기 · 다른 메서드는 원래 객체 그대로) */
+export function captureOwnRows<S extends R0McStore>(store: S): { store: S; lastRow: () => StoredAttemptRow | null } {
+  let last: StoredAttemptRow | null = null
   const wrapped = Object.create(store) as S
   wrapped.readOwn = async (a) => {
     last = null
     const row = await store.readOwn(a)
-    last = row
+    last = row ? structuredClone(row) : null
     return row
   }
   return { store: wrapped, lastRow: () => last }
 }
 
-/** stored 결과에만 저장 행의 content_hash 를 붙인다. 행 해시가 없으면 붙이지 않는다(클라이언트가 보류) */
-export function withStoredContentHash<T extends { status: string }>(result: T, lastRow: unknown): T & { contentHash?: string } {
-  if (result.status !== 'stored') return result
-  const h = lastRow && typeof lastRow === 'object' ? (lastRow as { content_hash?: unknown }).content_hash : undefined
-  return typeof h === 'string' ? { ...result, contentHash: h } : result
+export type R0McEnvelope =
+  | { status: 'stored'; receipt: R0McReceipt; contentHash: string }
+  | { status: Exclude<R0McSubmitResult['status'] | R0McStatusResult['status'], 'stored'> }
+
+/**
+ * 서버 결과 + 자기 행 → 최소 봉투. stored 인데 자기 행이 없거나 parseStoredRow 를 통과하지 못하거나
+ * 행의 영수증이 결과 영수증과 다르면 저장됐다고 말하지 않는다(unconfirmed — 클라이언트는 unknown).
+ */
+export function toR0McEnvelope(result: R0McSubmitResult | R0McStatusResult, ownRow: StoredAttemptRow | null): R0McEnvelope {
+  if (result.status !== 'stored') return { status: result.status }
+  const parsed = parseStoredRow(ownRow)
+  if (!parsed) return { status: 'unconfirmed' }
+  const a = parsed.receipt
+  const b = result.receipt
+  const same =
+    a.attemptSessionId === b.attemptSessionId &&
+    a.materialId === b.materialId &&
+    a.qualificationRevision === b.qualificationRevision &&
+    a.choice === b.choice &&
+    a.correct === b.correct &&
+    a.answeredAt === b.answeredAt &&
+    (['draft', 'source', 'excerpt', 'prompt', 'rubric'] as const).every((k) => a.revisions[k] === b.revisions[k])
+  if (!same) return { status: 'unconfirmed' }
+  return { status: 'stored', receipt: b, contentHash: parsed.contentHash }
 }

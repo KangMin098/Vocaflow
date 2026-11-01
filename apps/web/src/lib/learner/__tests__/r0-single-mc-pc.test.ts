@@ -1,15 +1,13 @@
 // apps/web/src/lib/learner/__tests__/r0-single-mc-pc.test.ts
 //
-// T-0368 화면 합성 — 동결 T-0366 R0SingleMcTask(f80e92b2)를 이 브랜치의 키 없는 공개 서술(실제 167 · 147 단어 지문)과
+// T-0368 화면 합성 — 수락 · 병합된 T-0366 R0SingleMcTask 를 이 브랜치의 키 없는 공개 서술(실제 167 · 147 단어 지문)과
 //   클라이언트 어댑터로 브라우저(chromium)에 마운트한다. 서버 응답은 Node 에서 실제 T-0367 함수로 만든 값을 그대로 넘긴다.
 // 이중(double): 전송(창 전역) · 저장소(메모리) · 인증 주체 · 자격(FIXTURE_ONLY). 실제 Auth · DB · 네트워크 0.
 // R0_PC_CSS(빌드한 앱 CSS) · R0_PC_SHOTS(저장 폴더)를 주면 1280 · 1440 화면을 찍는다.
-import { execFileSync } from 'node:child_process'
 import fs from 'node:fs'
 import http from 'node:http'
 import { createRequire } from 'node:module'
 import type { AddressInfo } from 'node:net'
-import os from 'node:os'
 import path from 'node:path'
 
 import { chromium, type Browser, type Page } from '@playwright/test'
@@ -17,12 +15,11 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 
 import { responseOf, type AttemptWrite } from '@/lib/knowledge/practice-writer'
 
-import { captureOwnRows, lookupR0McManifest, r0McPublicDescriptor, withStoredContentHash } from '../r0-single-mc-material'
+import { captureOwnRows, lookupR0McManifest, r0McPublicDescriptor, toR0McEnvelope } from '../r0-single-mc-material'
+import { submitR0SingleMc } from '../r0-single-mc-server'
+import type { StoredAttemptRow } from '../r0-single-mc-store'
 
 const WEB = path.resolve(__dirname, '../../../..')
-const REPO66 = 'D:/workspace/vocaflow-teacher-worksheet-pages'
-const REPO67 = 'D:/workspace/Vocaflow-pilot-c'
-const HAVE = fs.existsSync(REPO66) && fs.existsSync(REPO67)
 const CSS = process.env.R0_PC_CSS ? fs.readFileSync(path.resolve(process.env.R0_PC_CSS), 'utf8') : ''
 const SHOTS = process.env.R0_PC_SHOTS ? path.resolve(process.env.R0_PC_SHOTS) : null
 
@@ -39,7 +36,6 @@ const esbuild = createRequire(vitestRequire.resolve('vite'))('esbuild') as {
 const S1 = 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa'
 const USER = '11111111-1111-4111-8111-111111111111'
 
-let tmp = ''
 let server: http.Server
 let browser: Browser
 let page: Page
@@ -81,10 +77,8 @@ async function buildHarness(): Promise<string> {
     plugins: [{
       name: 'seams',
       setup(b) {
-        b.onResolve({ filter: /^__task__$/ }, () => ({ path: path.join(tmp, 'R0SingleMcTask.tsx') }))
+        b.onResolve({ filter: /^__task__$/ }, () => ({ path: path.resolve(WEB, 'src/components/practice/R0SingleMcTask.tsx') }))
         b.onResolve({ filter: /^__adapter__$/ }, () => ({ path: path.resolve(WEB, 'src/lib/learner/r0-single-mc-adapter.ts') }))
-        b.onResolve({ filter: /^@\/lib\/learner\/r0-single-mc-contract$/ }, () => ({ path: path.join(tmp, 'r0-single-mc-contract.ts') }))
-        b.onResolve({ filter: /^\.\/DcpItems$/ }, () => ({ path: path.resolve(WEB, 'src/components/practice/DcpItems.tsx') }))
         b.onResolve({ filter: /^@\// }, async (a) => b.resolve('./src/' + a.path.slice(2), { resolveDir: WEB, kind: a.kind }))
       },
     }],
@@ -95,8 +89,7 @@ async function buildHarness(): Promise<string> {
 
 /** 실제 T-0367 제출 한 번 — FIXTURE_ONLY 자격으로 저장 응답 봉투를 만든다 */
 async function realStoredReply(materialId: string, choice: number): Promise<unknown> {
-  const srv = await import(/* @vite-ignore */ path.join(tmp, 'r0-single-mc-server.ts'))
-  const rows: Array<Record<string, unknown>> = []
+  const rows: Array<StoredAttemptRow & { user_id: string; client_mutation_id: string }> = []
   const mem = {
     submit: async (w: AttemptWrite) => {
       rows.push({ user_id: w.userId, client_mutation_id: w.clientMutationId, item_ref: w.itemRef, task_key: w.taskKey, content_hash: w.contentHash, phase: w.phase, help_level: w.helpLevel, is_correct: w.isCorrect, answered_at: w.answeredAt, synthetic: w.synthetic, application_id: w.applicationId, response: responseOf(w) })
@@ -107,7 +100,7 @@ async function realStoredReply(materialId: string, choice: number): Promise<unkn
   }
   const cap = captureOwnRows(mem)
   const d = r0McPublicDescriptor(materialId)!
-  const r = await srv.submitR0SingleMc(
+  const r = await submitR0SingleMc(
     { attemptSessionId: S1, materialId, revisions: { draft: d.draftId, source: d.sourceId, excerpt: d.excerptId, prompt: d.promptVersion, rubric: d.rubricRevision }, choice },
     {
       verifiedUserId: async () => USER,
@@ -118,17 +111,10 @@ async function realStoredReply(materialId: string, choice: number): Promise<unkn
       now: () => '2026-11-01T12:00:00.000Z',
     },
   )
-  return withStoredContentHash(r, cap.lastRow())
+  return toR0McEnvelope(r, cap.lastRow())
 }
 
 beforeAll(async () => {
-  if (!HAVE) return
-  tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'r0-pc-'))
-  const get = (repo: string, c: string, f: string) => fs.writeFileSync(path.join(tmp, path.basename(f)), execFileSync('git', ['-C', repo, 'show', `${c}:${f}`], { encoding: 'utf8' }))
-  get(REPO66, 'f80e92b2', 'apps/web/src/components/practice/R0SingleMcTask.tsx')
-  get(REPO66, 'f80e92b2', 'apps/web/src/lib/learner/r0-single-mc-contract.ts')
-  get(REPO67, '83e7f3d5', 'apps/web/src/lib/learner/r0-single-mc-server.ts')
-  get(REPO67, '83e7f3d5', 'apps/web/src/lib/learner/r0-single-mc-store.ts')
   replies.grassMet = await realStoredReply('r0-grass-main-01', 2)
   replies.spreadUnmet = await realStoredReply('r0-spread-main-01', 1)
   const html = await buildHarness()
@@ -143,7 +129,6 @@ beforeAll(async () => {
 afterAll(async () => {
   await browser?.close()
   server?.close()
-  if (tmp) fs.rmSync(tmp, { recursive: true, force: true })
   expect(external).toBe(0)
 })
 
@@ -167,7 +152,7 @@ async function chooseByKeyboard(n: number) {
   await page.keyboard.press('Enter')
 }
 
-describe.skipIf(!HAVE)('실제 T-0366 화면 + 키 없는 실제 지문 + 어댑터', () => {
+describe('실제 T-0366 화면 + 키 없는 실제 지문 + 어댑터', () => {
   for (const width of [1280, 1440]) {
     it(`PC${width}: Grass 167단어 · 키보드 선택 → 실제 0367 저장 영수증 → met`, async () => {
       await open(width, 'r0-grass-main-01', replies.grassMet)
