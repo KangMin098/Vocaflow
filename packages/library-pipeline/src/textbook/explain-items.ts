@@ -607,6 +607,12 @@ function explainDemonstrativeFix(
       if (lower(tokens[k] ?? '') === head) { headIdx = k; break }
     }
     if (headIdx < 0) return null
+    // ⚠️ **머리 뒤에 또 내용어가 오면 무엇이 머리인지 모른다**(Root F01, 2026-11-01).
+    //   `these tall trees` 에서 `tall` 을 단수 명사로 불러 맞는 영어를 `this tall trees` 로
+    //   「고쳤다」. 생성기는 같은 자리를 `isUnambiguousNounHead` 로 막지만 그 함수는 비공개라
+    //   공개된 `headNounAt` 으로 보수적으로 묻는다 — 뒤에서 머리가 또 잡히면 쓰지 않는다.
+    //   대가: `tree near the river` 처럼 닫힌 기능어 목록에 없는 낱말이 뒤따르는 자리도 null 이다.
+    if (headNounAt(tokens, headIdx + 1)) return null
     const headWord = bare(tokens[headIdx] ?? '')
     const replacement = /^[A-Z]/.test(raw) ? right.charAt(0).toUpperCase() + right.slice(1) : right
     const fixedTokens = [...tokens]

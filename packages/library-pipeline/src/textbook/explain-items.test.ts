@@ -818,10 +818,10 @@ describe('explainGrammarFix — 지시어는 머리 명사가 확정될 때만',
   })
 
   it('바로 뒤 명사의 수로 고친다', () => {
-    const e = explainGrammarFix({ stem: 'Researchers measured these tree near the river last spring.' }, { rule: 'demonstrative', text: 'this' })
+    const e = explainGrammarFix({ stem: 'Researchers measured these tree in the river valley last spring.' }, { rule: 'demonstrative', text: 'this' })
     expect(e).not.toBeNull()
     expect(e!.ko).toContain('"tree"')
-    expect(e!.ko).toContain('고치면 "Researchers measured this tree near the river last spring." 가 된다.')
+    expect(e!.ko).toContain('고치면 "Researchers measured this tree in the river valley last spring." 가 된다.')
   })
 
   it('수식어를 건너뛰고 머리 명사를 근거로 쓴다', () => {
@@ -831,6 +831,25 @@ describe('explainGrammarFix — 지시어는 머리 명사가 확정될 때만',
     expect(e!.ko).not.toContain('"protected"')
     expect(e!.ko).toContain('"this protected trees" 의 "this"')
     expect(e!.ko).toContain('They studied these protected trees in the city park.')
+  })
+
+  // ⚠️ 정밀도 대가(Root F01): 머리 뒤에 닫힌 기능어 목록(headNounAt)으로 분류할 수 없는
+  //   낱말이 오면 무엇이 머리인지 확정할 수 없어 **쓰지 않는다**(null) — 맞는 해설을 일부 잃는다.
+  it('형용사+명사 — 양쪽 수 방향 모두 맞는 영어를 고치지 않는다', () => {
+    expect(explainGrammarFix({ stem: 'They studied these tall trees in the city park.' }, { rule: 'demonstrative', text: 'this' })).toBeNull()
+    expect(explainGrammarFix({ stem: 'They studied this tall tree in the city park.' }, { rule: 'demonstrative', text: 'these' })).toBeNull()
+  })
+
+  it('class members — 머리가 확정되면 쓰고, 뒤에 내용어가 또 오면 쓰지 않는다', () => {
+    const e = explainGrammarFix({ stem: 'Later this class members were invited to speak.' }, { rule: 'demonstrative', text: 'these' })
+    expect(e).not.toBeNull()
+    expect(e!.ko).toContain('"members"')
+    expect(e!.ko).toContain('Later these class members were invited to speak.')
+    expect(explainGrammarFix({ stem: 'Later this class members list was posted.' }, { rule: 'demonstrative', text: 'these' })).toBeNull()
+  })
+
+  it('머리 뒤가 목록 밖 낱말이면 보수적으로 쓰지 않는다(공개된 정밀도 대가)', () => {
+    expect(explainGrammarFix({ stem: 'Researchers measured these tree near the river last spring.' }, { rule: 'demonstrative', text: 'this' })).toBeNull()
   })
 
   it('형태로 못 가르는 형용사가 끼면 지어내지 않는다', () => {
@@ -847,6 +866,6 @@ describe('explainGrammarFix — 지시어는 머리 명사가 확정될 때만',
 
   it('정답이 그 자리와 맞지 않으면 쓰지 않는다', () => {
     // these → this 가 맞는 자리인데 정답이 that 이면 근거가 어긋난다.
-    expect(explainGrammarFix({ stem: 'Researchers measured these tree near the river last spring.' }, { rule: 'demonstrative', text: 'that' })).toBeNull()
+    expect(explainGrammarFix({ stem: 'Researchers measured these tree in the river valley last spring.' }, { rule: 'demonstrative', text: 'that' })).toBeNull()
   })
 })

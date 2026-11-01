@@ -1,0 +1,10 @@
+
+ RUN  v1.6.1 D:/workspace/vocaflow-dictation-relisten-recovery/packages/library-pipeline
+
+ ✓ src/textbook/explain-items.test.ts  (72 tests) 71ms
+
+ Test Files  1 passed (1)
+      Tests  72 passed (72)
+   Start at  20:11:45
+   Duration  2.00s (transform 712ms, setup 0ms, collect 1.13s, tests 71ms, environment 0ms, prepare 343ms)
+
