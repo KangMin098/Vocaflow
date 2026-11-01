@@ -1,0 +1,358 @@
+{
+ "url": "127.0.0.1 (ephemeral port)",
+ "total": 24,
+ "passed": 24,
+ "failed": 0,
+ "measurements": [
+  {
+   "viewport": 1280,
+   "target": "클래스 이름",
+   "isExpected": true,
+   "focusVisible": true,
+   "outlineStyle": "solid",
+   "outlineWidth": "2px",
+   "outlineColor": "rgba(0, 0, 0, 0)",
+   "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 0px, rgb(15, 37, 64) 0px 0px 0px 2px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+   "height": 44,
+   "overflow": false,
+   "strictPass": true
+  },
+  {
+   "viewport": 1280,
+   "target": "개설",
+   "isExpected": true,
+   "focusVisible": true,
+   "outlineStyle": "solid",
+   "outlineWidth": "2px",
+   "outlineColor": "rgb(15, 37, 64)",
+   "boxShadow": "none",
+   "height": 44,
+   "overflow": false,
+   "strictPass": true
+  },
+  {
+   "viewport": 1280,
+   "target": "초대코드",
+   "isExpected": true,
+   "focusVisible": true,
+   "outlineStyle": "solid",
+   "outlineWidth": "2px",
+   "outlineColor": "rgba(0, 0, 0, 0)",
+   "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 0px, rgb(15, 37, 64) 0px 0px 0px 2px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+   "height": 44,
+   "overflow": false,
+   "strictPass": true
+  },
+  {
+   "viewport": 1280,
+   "target": "참여하기",
+   "isExpected": true,
+   "focusVisible": true,
+   "outlineStyle": "solid",
+   "outlineWidth": "2px",
+   "outlineColor": "rgb(15, 37, 64)",
+   "boxShadow": "none",
+   "height": 44,
+   "overflow": false,
+   "strictPass": true
+  },
+  {
+   "viewport": 1440,
+   "target": "클래스 이름",
+   "isExpected": true,
+   "focusVisible": true,
+   "outlineStyle": "solid",
+   "outlineWidth": "2px",
+   "outlineColor": "rgba(0, 0, 0, 0)",
+   "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 0px, rgb(15, 37, 64) 0px 0px 0px 2px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+   "height": 44,
+   "overflow": false,
+   "strictPass": true
+  },
+  {
+   "viewport": 1440,
+   "target": "개설",
+   "isExpected": true,
+   "focusVisible": true,
+   "outlineStyle": "solid",
+   "outlineWidth": "2px",
+   "outlineColor": "rgb(15, 37, 64)",
+   "boxShadow": "none",
+   "height": 44,
+   "overflow": false,
+   "strictPass": true
+  },
+  {
+   "viewport": 1440,
+   "target": "초대코드",
+   "isExpected": true,
+   "focusVisible": true,
+   "outlineStyle": "solid",
+   "outlineWidth": "2px",
+   "outlineColor": "rgba(0, 0, 0, 0)",
+   "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 0px, rgb(15, 37, 64) 0px 0px 0px 2px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+   "height": 44,
+   "overflow": false,
+   "strictPass": true
+  },
+  {
+   "viewport": 1440,
+   "target": "참여하기",
+   "isExpected": true,
+   "focusVisible": true,
+   "outlineStyle": "solid",
+   "outlineWidth": "2px",
+   "outlineColor": "rgb(15, 37, 64)",
+   "boxShadow": "none",
+   "height": 44,
+   "overflow": false,
+   "strictPass": true
+  }
+ ],
+ "checks": [
+  {
+   "name": "empty state: buttons disabled, input ring visible @1280",
+   "ok": true,
+   "detail": {
+    "ring": "rgb(255, 255, 255) 0px 0px 0px 0px, rgb(15, 37, 64) 0px 0px 0px 2px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+    "disabled": [
+     true,
+     true
+    ]
+   }
+  },
+  {
+   "name": "empty state: Tab skips disabled 개설 to 초대코드 @1280",
+   "ok": true,
+   "detail": "초대코드"
+  },
+  {
+   "name": "invite code uppercase + max 6 unchanged @1280",
+   "ok": true,
+   "detail": "ABC123"
+  },
+  {
+   "name": "class name typing unchanged @1280",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "클래스 이름 strict focus @1280",
+   "ok": true,
+   "detail": {
+    "target": "클래스 이름",
+    "isExpected": true,
+    "focusVisible": true,
+    "outlineStyle": "solid",
+    "outlineWidth": "2px",
+    "outlineColor": "rgba(0, 0, 0, 0)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 0px, rgb(15, 37, 64) 0px 0px 0px 2px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+    "height": 44,
+    "overflow": false,
+    "strictPass": true
+   }
+  },
+  {
+   "name": "클래스 이름 >=44px, no overflow @1280",
+   "ok": true,
+   "detail": {
+    "h": 44,
+    "overflow": false
+   }
+  },
+  {
+   "name": "개설 strict focus @1280",
+   "ok": true,
+   "detail": {
+    "target": "개설",
+    "isExpected": true,
+    "focusVisible": true,
+    "outlineStyle": "solid",
+    "outlineWidth": "2px",
+    "outlineColor": "rgb(15, 37, 64)",
+    "boxShadow": "none",
+    "height": 44,
+    "overflow": false,
+    "strictPass": true
+   }
+  },
+  {
+   "name": "개설 >=44px, no overflow @1280",
+   "ok": true,
+   "detail": {
+    "h": 44,
+    "overflow": false
+   }
+  },
+  {
+   "name": "초대코드 strict focus @1280",
+   "ok": true,
+   "detail": {
+    "target": "초대코드",
+    "isExpected": true,
+    "focusVisible": true,
+    "outlineStyle": "solid",
+    "outlineWidth": "2px",
+    "outlineColor": "rgba(0, 0, 0, 0)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 0px, rgb(15, 37, 64) 0px 0px 0px 2px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+    "height": 44,
+    "overflow": false,
+    "strictPass": true
+   }
+  },
+  {
+   "name": "초대코드 >=44px, no overflow @1280",
+   "ok": true,
+   "detail": {
+    "h": 44,
+    "overflow": false
+   }
+  },
+  {
+   "name": "참여하기 strict focus @1280",
+   "ok": true,
+   "detail": {
+    "target": "참여하기",
+    "isExpected": true,
+    "focusVisible": true,
+    "outlineStyle": "solid",
+    "outlineWidth": "2px",
+    "outlineColor": "rgb(15, 37, 64)",
+    "boxShadow": "none",
+    "height": 44,
+    "overflow": false,
+    "strictPass": true
+   }
+  },
+  {
+   "name": "참여하기 >=44px, no overflow @1280",
+   "ok": true,
+   "detail": {
+    "h": 44,
+    "overflow": false
+   }
+  },
+  {
+   "name": "empty state: buttons disabled, input ring visible @1440",
+   "ok": true,
+   "detail": {
+    "ring": "rgb(255, 255, 255) 0px 0px 0px 0px, rgb(15, 37, 64) 0px 0px 0px 2px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+    "disabled": [
+     true,
+     true
+    ]
+   }
+  },
+  {
+   "name": "empty state: Tab skips disabled 개설 to 초대코드 @1440",
+   "ok": true,
+   "detail": "초대코드"
+  },
+  {
+   "name": "invite code uppercase + max 6 unchanged @1440",
+   "ok": true,
+   "detail": "ABC123"
+  },
+  {
+   "name": "class name typing unchanged @1440",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "클래스 이름 strict focus @1440",
+   "ok": true,
+   "detail": {
+    "target": "클래스 이름",
+    "isExpected": true,
+    "focusVisible": true,
+    "outlineStyle": "solid",
+    "outlineWidth": "2px",
+    "outlineColor": "rgba(0, 0, 0, 0)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 0px, rgb(15, 37, 64) 0px 0px 0px 2px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+    "height": 44,
+    "overflow": false,
+    "strictPass": true
+   }
+  },
+  {
+   "name": "클래스 이름 >=44px, no overflow @1440",
+   "ok": true,
+   "detail": {
+    "h": 44,
+    "overflow": false
+   }
+  },
+  {
+   "name": "개설 strict focus @1440",
+   "ok": true,
+   "detail": {
+    "target": "개설",
+    "isExpected": true,
+    "focusVisible": true,
+    "outlineStyle": "solid",
+    "outlineWidth": "2px",
+    "outlineColor": "rgb(15, 37, 64)",
+    "boxShadow": "none",
+    "height": 44,
+    "overflow": false,
+    "strictPass": true
+   }
+  },
+  {
+   "name": "개설 >=44px, no overflow @1440",
+   "ok": true,
+   "detail": {
+    "h": 44,
+    "overflow": false
+   }
+  },
+  {
+   "name": "초대코드 strict focus @1440",
+   "ok": true,
+   "detail": {
+    "target": "초대코드",
+    "isExpected": true,
+    "focusVisible": true,
+    "outlineStyle": "solid",
+    "outlineWidth": "2px",
+    "outlineColor": "rgba(0, 0, 0, 0)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 0px, rgb(15, 37, 64) 0px 0px 0px 2px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+    "height": 44,
+    "overflow": false,
+    "strictPass": true
+   }
+  },
+  {
+   "name": "초대코드 >=44px, no overflow @1440",
+   "ok": true,
+   "detail": {
+    "h": 44,
+    "overflow": false
+   }
+  },
+  {
+   "name": "참여하기 strict focus @1440",
+   "ok": true,
+   "detail": {
+    "target": "참여하기",
+    "isExpected": true,
+    "focusVisible": true,
+    "outlineStyle": "solid",
+    "outlineWidth": "2px",
+    "outlineColor": "rgb(15, 37, 64)",
+    "boxShadow": "none",
+    "height": 44,
+    "overflow": false,
+    "strictPass": true
+   }
+  },
+  {
+   "name": "참여하기 >=44px, no overflow @1440",
+   "ok": true,
+   "detail": {
+    "h": 44,
+    "overflow": false
+   }
+  }
+ ]
+}

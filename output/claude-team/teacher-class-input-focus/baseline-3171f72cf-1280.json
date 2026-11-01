@@ -1,0 +1,50 @@
+[
+ {
+  "target": "input[aria-label=\"클래스 이름\"]",
+  "isExpected": true,
+  "active": "INPUT[클래스 이름]",
+  "focusVisible": true,
+  "outlineStyle": "solid",
+  "outlineWidth": "2px",
+  "outlineColor": "rgba(0, 0, 0, 0)",
+  "boxShadow": "none",
+  "borderColor": "rgb(15, 37, 64)",
+  "strictPass": false
+ },
+ {
+  "target": "개설",
+  "isExpected": true,
+  "active": "BUTTON(개설)",
+  "focusVisible": true,
+  "outlineStyle": "solid",
+  "outlineWidth": "2px",
+  "outlineColor": "rgb(15, 37, 64)",
+  "boxShadow": "none",
+  "borderColor": "rgb(229, 231, 235)",
+  "strictPass": true
+ },
+ {
+  "target": "input[aria-label=\"초대코드\"]",
+  "isExpected": true,
+  "active": "INPUT[초대코드]",
+  "focusVisible": true,
+  "outlineStyle": "solid",
+  "outlineWidth": "2px",
+  "outlineColor": "rgba(0, 0, 0, 0)",
+  "boxShadow": "none",
+  "borderColor": "rgb(15, 37, 64)",
+  "strictPass": false
+ },
+ {
+  "target": "참여하기",
+  "isExpected": true,
+  "active": "BUTTON(참여하기)",
+  "focusVisible": true,
+  "outlineStyle": "solid",
+  "outlineWidth": "2px",
+  "outlineColor": "rgb(15, 37, 64)",
+  "boxShadow": "none",
+  "borderColor": "rgb(224, 219, 208)",
+  "strictPass": true
+ }
+]

@@ -216,7 +216,7 @@ export function TeacherClient({
             onChange={(e) => setName(e.target.value)}
             placeholder="예: 3-2반 영어"
             aria-label="클래스 이름"
-            className="h-11 rounded-[var(--r-md)] border border-[var(--bd)] bg-[var(--bg2)] px-3 font-body text-[14px] text-[var(--t1)] focus:border-[var(--p)] focus:outline-none"
+            className="h-11 rounded-[var(--r-md)] border border-[var(--bd)] bg-[var(--bg2)] px-3 font-body text-[14px] text-[var(--t1)] focus:border-[var(--p)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--p)]"
           />
           <button
             type="button"
@@ -236,7 +236,7 @@ export function TeacherClient({
             placeholder="ABC123"
             aria-label="초대코드"
             maxLength={6}
-            className="h-11 rounded-[var(--r-md)] border border-[var(--bd)] bg-[var(--bg2)] px-3 font-mono text-[14px] uppercase tracking-[0.15em] text-[var(--t1)] focus:border-[var(--p)] focus:outline-none"
+            className="h-11 rounded-[var(--r-md)] border border-[var(--bd)] bg-[var(--bg2)] px-3 font-mono text-[14px] uppercase tracking-[0.15em] text-[var(--t1)] focus:border-[var(--p)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--p)]"
           />
           <button
             type="button"
