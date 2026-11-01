@@ -1,0 +1,351 @@
+{
+  "mode": "current",
+  "origin": "http://127.0.0.1 (real node http server, ephemeral port)",
+  "manifest": {
+    "mode": "current",
+    "source_ref": "worktree",
+    "head": "1e18fb170be2befebcd304fc88c8ac48bdc694a3",
+    "sources_sha256": {
+      "apps/web/src/lib/learner/wayfinder.ts": "e393fe28a5f3e01b61c072a192528a119870204e7985fb473819fdc31524d851",
+      "apps/web/src/components/hub/portal/sections.tsx": "274601226c00fdfc172d7666ceca261c592f61080b8c7f07fdc112987762df9e"
+    },
+    "app_js_sha256": "621151feb7570f150c8f79f44e7d6c0a8c75087d1118539df5a00eb9dcbf4f54",
+    "css_bytes": 404847
+  },
+  "results": {
+    "four_done_one_locked@1280": {
+      "flow": "4/4",
+      "flowTitle": true,
+      "steps": [
+        {
+          "href": "/flashcard/play",
+          "text": "복습완료",
+          "h": 44
+        },
+        {
+          "href": "/library/books",
+          "text": "듣기완료",
+          "h": 44
+        },
+        {
+          "href": "/library/books?r",
+          "text": "읽기완료",
+          "h": 44
+        },
+        {
+          "href": "/syntax",
+          "text": "구문완료",
+          "h": 44
+        }
+      ],
+      "model": {
+        "phase": "complete",
+        "done": 4,
+        "total": 4,
+        "now": {
+          "kicker": "오늘",
+          "headline": "오늘 할 것을 다 마쳤어요",
+          "cta": "지나온 길 보기",
+          "href": "/dashboard"
+        }
+      },
+      "lockedLinkPresent": false,
+      "remainingLabels": 0,
+      "overflowX": false,
+      "focus": [
+        {
+          "href": "/flashcard/play",
+          "w": 207,
+          "h": 44,
+          "outline": "solid 2px rgb(84, 47, 156)",
+          "boxShadow": "none",
+          "pass": true
+        },
+        {
+          "href": "/library/books",
+          "w": 207,
+          "h": 44,
+          "outline": "solid 2px rgb(84, 47, 156)",
+          "boxShadow": "none",
+          "pass": true
+        },
+        {
+          "href": "/library/books?r",
+          "w": 207,
+          "h": 44,
+          "outline": "solid 2px rgb(84, 47, 156)",
+          "boxShadow": "none",
+          "pass": true
+        },
+        {
+          "href": "/syntax",
+          "w": 207,
+          "h": 44,
+          "outline": "solid 2px rgb(84, 47, 156)",
+          "boxShadow": "none",
+          "pass": true
+        }
+      ],
+      "focusAllPass": true,
+      "screenshot": "pc-current-four_done_one_locked-1280.png",
+      "screenshot_sha256": "bed3223f1798234993af03b5a0bf36166fe381d9193e3a72d4372eb5659c8788",
+      "pageErrors": []
+    },
+    "all_locked@1280": {
+      "flow": null,
+      "flowTitle": false,
+      "steps": [],
+      "model": {
+        "phase": "ready",
+        "done": 0,
+        "total": 0,
+        "now": {
+          "kicker": "지금",
+          "headline": "아직 준비된 오늘 할 일이 없어요 — 읽을 글을 골라 시작해요",
+          "cta": "읽을 글 고르기",
+          "href": "/library/scripts"
+        }
+      },
+      "lockedLinkPresent": false,
+      "remainingLabels": 0,
+      "overflowX": false,
+      "focus": [],
+      "focusAllPass": true,
+      "screenshot": "pc-current-all_locked-1280.png",
+      "screenshot_sha256": "f5c2539ac34c834a6c43a48fadb55fb2084f9ff93f62a880e068637a57e770d3",
+      "pageErrors": []
+    },
+    "mixed@1280": {
+      "flow": "1/3",
+      "flowTitle": true,
+      "steps": [
+        {
+          "href": "/flashcard/play",
+          "text": "복습완료",
+          "h": 44
+        },
+        {
+          "href": "/library/books",
+          "text": "읽기지금 할 차례",
+          "h": 44.00000762939453
+        },
+        {
+          "href": "/check",
+          "text": "Practice남음",
+          "h": 44
+        }
+      ],
+      "model": {
+        "phase": "moving",
+        "done": 1,
+        "total": 3,
+        "now": {
+          "kicker": "다음",
+          "headline": "읽기 — 오늘 할 것",
+          "cta": "읽기 시작",
+          "href": "/library/books"
+        }
+      },
+      "lockedLinkPresent": false,
+      "remainingLabels": 1,
+      "overflowX": false,
+      "focus": [
+        {
+          "href": "/flashcard/play",
+          "w": 207,
+          "h": 44,
+          "outline": "solid 2px rgb(84, 47, 156)",
+          "boxShadow": "none",
+          "pass": true
+        },
+        {
+          "href": "/library/books",
+          "w": 207,
+          "h": 44,
+          "outline": "solid 2px rgb(84, 47, 156)",
+          "boxShadow": "none",
+          "pass": true
+        },
+        {
+          "href": "/check",
+          "w": 207,
+          "h": 44,
+          "outline": "solid 2px rgb(84, 47, 156)",
+          "boxShadow": "none",
+          "pass": true
+        }
+      ],
+      "focusAllPass": true,
+      "screenshot": "pc-current-mixed-1280.png",
+      "screenshot_sha256": "3dbc35d1b3bc279d511546deb5eac2d71b8afed4b509dcd2b680f40122580aa0",
+      "pageErrors": []
+    },
+    "four_done_one_locked@1440": {
+      "flow": "4/4",
+      "flowTitle": true,
+      "steps": [
+        {
+          "href": "/flashcard/play",
+          "text": "복습완료",
+          "h": 44
+        },
+        {
+          "href": "/library/books",
+          "text": "듣기완료",
+          "h": 44
+        },
+        {
+          "href": "/library/books?r",
+          "text": "읽기완료",
+          "h": 44
+        },
+        {
+          "href": "/syntax",
+          "text": "구문완료",
+          "h": 44
+        }
+      ],
+      "model": {
+        "phase": "complete",
+        "done": 4,
+        "total": 4,
+        "now": {
+          "kicker": "오늘",
+          "headline": "오늘 할 것을 다 마쳤어요",
+          "cta": "지나온 길 보기",
+          "href": "/dashboard"
+        }
+      },
+      "lockedLinkPresent": false,
+      "remainingLabels": 0,
+      "overflowX": false,
+      "focus": [
+        {
+          "href": "/flashcard/play",
+          "w": 207,
+          "h": 44,
+          "outline": "solid 2px rgb(84, 47, 156)",
+          "boxShadow": "none",
+          "pass": true
+        },
+        {
+          "href": "/library/books",
+          "w": 207,
+          "h": 44,
+          "outline": "solid 2px rgb(84, 47, 156)",
+          "boxShadow": "none",
+          "pass": true
+        },
+        {
+          "href": "/library/books?r",
+          "w": 207,
+          "h": 44,
+          "outline": "solid 2px rgb(84, 47, 156)",
+          "boxShadow": "none",
+          "pass": true
+        },
+        {
+          "href": "/syntax",
+          "w": 207,
+          "h": 44.00001525878906,
+          "outline": "solid 2px rgb(84, 47, 156)",
+          "boxShadow": "none",
+          "pass": true
+        }
+      ],
+      "focusAllPass": true,
+      "screenshot": "pc-current-four_done_one_locked-1440.png",
+      "screenshot_sha256": "f476a47654803d727b41505e81752e06bc99d45d38c50709f056b7b05e2dc3de",
+      "pageErrors": []
+    },
+    "all_locked@1440": {
+      "flow": null,
+      "flowTitle": false,
+      "steps": [],
+      "model": {
+        "phase": "ready",
+        "done": 0,
+        "total": 0,
+        "now": {
+          "kicker": "지금",
+          "headline": "아직 준비된 오늘 할 일이 없어요 — 읽을 글을 골라 시작해요",
+          "cta": "읽을 글 고르기",
+          "href": "/library/scripts"
+        }
+      },
+      "lockedLinkPresent": false,
+      "remainingLabels": 0,
+      "overflowX": false,
+      "focus": [],
+      "focusAllPass": true,
+      "screenshot": "pc-current-all_locked-1440.png",
+      "screenshot_sha256": "45bb6f7c250f33bdb60055514e9a03d0613e46f2d0423397c371cf835a4a16fb",
+      "pageErrors": []
+    },
+    "mixed@1440": {
+      "flow": "1/3",
+      "flowTitle": true,
+      "steps": [
+        {
+          "href": "/flashcard/play",
+          "text": "복습완료",
+          "h": 44
+        },
+        {
+          "href": "/library/books",
+          "text": "읽기지금 할 차례",
+          "h": 44
+        },
+        {
+          "href": "/check",
+          "text": "Practice남음",
+          "h": 44
+        }
+      ],
+      "model": {
+        "phase": "moving",
+        "done": 1,
+        "total": 3,
+        "now": {
+          "kicker": "다음",
+          "headline": "읽기 — 오늘 할 것",
+          "cta": "읽기 시작",
+          "href": "/library/books"
+        }
+      },
+      "lockedLinkPresent": false,
+      "remainingLabels": 1,
+      "overflowX": false,
+      "focus": [
+        {
+          "href": "/flashcard/play",
+          "w": 207,
+          "h": 44,
+          "outline": "solid 2px rgb(84, 47, 156)",
+          "boxShadow": "none",
+          "pass": true
+        },
+        {
+          "href": "/library/books",
+          "w": 207,
+          "h": 44,
+          "outline": "solid 2px rgb(84, 47, 156)",
+          "boxShadow": "none",
+          "pass": true
+        },
+        {
+          "href": "/check",
+          "w": 207,
+          "h": 44,
+          "outline": "solid 2px rgb(84, 47, 156)",
+          "boxShadow": "none",
+          "pass": true
+        }
+      ],
+      "focusAllPass": true,
+      "screenshot": "pc-current-mixed-1440.png",
+      "screenshot_sha256": "6c0a2c00d400c9d282a2b3a9e5b922151b2d3b25578a1d064d917484a923e173",
+      "pageErrors": []
+    }
+  }
+}
