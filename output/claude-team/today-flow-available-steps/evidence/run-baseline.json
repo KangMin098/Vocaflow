@@ -1,0 +1,485 @@
+{
+  "mode": "baseline",
+  "origin": "http://127.0.0.1 (real node http server, ephemeral port)",
+  "manifest": {
+    "mode": "baseline",
+    "source_ref": "1e18fb170be2befebcd304fc88c8ac48bdc694a3",
+    "head": "1e18fb170be2befebcd304fc88c8ac48bdc694a3",
+    "sources_sha256": {
+      "apps/web/src/lib/learner/wayfinder.ts": "f94336ffef5924df1220c58f616d251aaea126e78645bb2aabc206a9796d142e",
+      "apps/web/src/components/hub/portal/sections.tsx": "4fe5f254c6df400f6e0bc40344098d006a7f0d7e618c98409b8b3c4cfb4d7c7d"
+    },
+    "app_js_sha256": "2fb050924047e42d6554b90cc8f4908f7af1903f089ae42ac4deecf8ca827c59",
+    "css_bytes": 404847
+  },
+  "results": {
+    "four_done_one_locked@1280": {
+      "flow": "4/5",
+      "flowTitle": true,
+      "steps": [
+        {
+          "href": "/flashcard/play",
+          "text": "복습완료",
+          "h": 40
+        },
+        {
+          "href": "/library/books",
+          "text": "듣기완료",
+          "h": 40
+        },
+        {
+          "href": "/library/books?r",
+          "text": "읽기완료",
+          "h": 40
+        },
+        {
+          "href": "/syntax",
+          "text": "구문완료",
+          "h": 40
+        },
+        {
+          "href": "/locked-practice",
+          "text": "Practice남음",
+          "h": 40
+        }
+      ],
+      "model": {
+        "phase": "complete",
+        "done": 4,
+        "total": 5,
+        "now": {
+          "kicker": "오늘",
+          "headline": "오늘 할 것을 다 마쳤어요",
+          "cta": "지나온 길 보기",
+          "href": "/dashboard"
+        }
+      },
+      "lockedLinkPresent": true,
+      "remainingLabels": 1,
+      "overflowX": false,
+      "focus": [
+        {
+          "href": "/flashcard/play",
+          "w": 207,
+          "h": 40,
+          "outline": "solid 2px rgb(84, 47, 156)",
+          "boxShadow": "none",
+          "pass": true
+        },
+        {
+          "href": "/library/books",
+          "w": 207,
+          "h": 40,
+          "outline": "solid 2px rgb(84, 47, 156)",
+          "boxShadow": "none",
+          "pass": true
+        },
+        {
+          "href": "/library/books?r",
+          "w": 207,
+          "h": 40,
+          "outline": "solid 2px rgb(84, 47, 156)",
+          "boxShadow": "none",
+          "pass": true
+        },
+        {
+          "href": "/syntax",
+          "w": 207,
+          "h": 40,
+          "outline": "solid 2px rgb(84, 47, 156)",
+          "boxShadow": "none",
+          "pass": true
+        },
+        {
+          "href": "/locked-practice",
+          "w": 207,
+          "h": 40,
+          "outline": "solid 2px rgb(84, 47, 156)",
+          "boxShadow": "none",
+          "pass": true
+        }
+      ],
+      "focusAllPass": false,
+      "screenshot": "pc-baseline-four_done_one_locked-1280.png",
+      "screenshot_sha256": "504d6dcffef2ee776c9c5171aaaa36a9a80aa58351a0a18b01f72e2650a4841f",
+      "pageErrors": []
+    },
+    "all_locked@1280": {
+      "flow": "1/3",
+      "flowTitle": true,
+      "steps": [
+        {
+          "href": "/flashcard/play",
+          "text": "복습남음",
+          "h": 40
+        },
+        {
+          "href": "/library/books",
+          "text": "듣기완료",
+          "h": 39.99999237060547
+        },
+        {
+          "href": "/locked-practice",
+          "text": "Practice남음",
+          "h": 40
+        }
+      ],
+      "model": {
+        "phase": "complete",
+        "done": 1,
+        "total": 3,
+        "now": {
+          "kicker": "오늘",
+          "headline": "오늘 할 것을 다 마쳤어요",
+          "cta": "지나온 길 보기",
+          "href": "/dashboard"
+        }
+      },
+      "lockedLinkPresent": true,
+      "remainingLabels": 2,
+      "overflowX": false,
+      "focus": [
+        {
+          "href": "/flashcard/play",
+          "w": 207,
+          "h": 40,
+          "outline": "solid 2px rgb(84, 47, 156)",
+          "boxShadow": "none",
+          "pass": true
+        },
+        {
+          "href": "/library/books",
+          "w": 207,
+          "h": 39.99999237060547,
+          "outline": "solid 2px rgb(84, 47, 156)",
+          "boxShadow": "none",
+          "pass": true
+        },
+        {
+          "href": "/locked-practice",
+          "w": 207,
+          "h": 40,
+          "outline": "solid 2px rgb(84, 47, 156)",
+          "boxShadow": "none",
+          "pass": true
+        }
+      ],
+      "focusAllPass": false,
+      "screenshot": "pc-baseline-all_locked-1280.png",
+      "screenshot_sha256": "6d5274948e4f7aadeec3851914cdb6dbae90eb0f65c9d43d7bb3c525ef58aeb5",
+      "pageErrors": []
+    },
+    "mixed@1280": {
+      "flow": "1/4",
+      "flowTitle": true,
+      "steps": [
+        {
+          "href": "/flashcard/play",
+          "text": "복습완료",
+          "h": 40
+        },
+        {
+          "href": "/locked-listen",
+          "text": "듣기남음",
+          "h": 40
+        },
+        {
+          "href": "/library/books",
+          "text": "읽기지금 할 차례",
+          "h": 40
+        },
+        {
+          "href": "/check",
+          "text": "Practice남음",
+          "h": 40
+        }
+      ],
+      "model": {
+        "phase": "moving",
+        "done": 1,
+        "total": 4,
+        "now": {
+          "kicker": "다음",
+          "headline": "읽기 — 오늘 할 것",
+          "cta": "읽기 시작",
+          "href": "/library/books"
+        }
+      },
+      "lockedLinkPresent": true,
+      "remainingLabels": 2,
+      "overflowX": false,
+      "focus": [
+        {
+          "href": "/flashcard/play",
+          "w": 207,
+          "h": 40,
+          "outline": "solid 2px rgb(84, 47, 156)",
+          "boxShadow": "none",
+          "pass": true
+        },
+        {
+          "href": "/locked-listen",
+          "w": 207,
+          "h": 40,
+          "outline": "solid 2px rgb(84, 47, 156)",
+          "boxShadow": "none",
+          "pass": true
+        },
+        {
+          "href": "/library/books",
+          "w": 207,
+          "h": 40,
+          "outline": "solid 2px rgb(84, 47, 156)",
+          "boxShadow": "none",
+          "pass": true
+        },
+        {
+          "href": "/check",
+          "w": 207,
+          "h": 40,
+          "outline": "solid 2px rgb(84, 47, 156)",
+          "boxShadow": "none",
+          "pass": true
+        }
+      ],
+      "focusAllPass": false,
+      "screenshot": "pc-baseline-mixed-1280.png",
+      "screenshot_sha256": "aab5b35864bf12facd0f3945e0732ad62987c577733abe92b808cedfb2d30288",
+      "pageErrors": []
+    },
+    "four_done_one_locked@1440": {
+      "flow": "4/5",
+      "flowTitle": true,
+      "steps": [
+        {
+          "href": "/flashcard/play",
+          "text": "복습완료",
+          "h": 40
+        },
+        {
+          "href": "/library/books",
+          "text": "듣기완료",
+          "h": 40
+        },
+        {
+          "href": "/library/books?r",
+          "text": "읽기완료",
+          "h": 40
+        },
+        {
+          "href": "/syntax",
+          "text": "구문완료",
+          "h": 40
+        },
+        {
+          "href": "/locked-practice",
+          "text": "Practice남음",
+          "h": 40
+        }
+      ],
+      "model": {
+        "phase": "complete",
+        "done": 4,
+        "total": 5,
+        "now": {
+          "kicker": "오늘",
+          "headline": "오늘 할 것을 다 마쳤어요",
+          "cta": "지나온 길 보기",
+          "href": "/dashboard"
+        }
+      },
+      "lockedLinkPresent": true,
+      "remainingLabels": 1,
+      "overflowX": false,
+      "focus": [
+        {
+          "href": "/flashcard/play",
+          "w": 207,
+          "h": 40,
+          "outline": "solid 2px rgb(84, 47, 156)",
+          "boxShadow": "none",
+          "pass": true
+        },
+        {
+          "href": "/library/books",
+          "w": 207,
+          "h": 40,
+          "outline": "solid 2px rgb(84, 47, 156)",
+          "boxShadow": "none",
+          "pass": true
+        },
+        {
+          "href": "/library/books?r",
+          "w": 207,
+          "h": 40,
+          "outline": "solid 2px rgb(84, 47, 156)",
+          "boxShadow": "none",
+          "pass": true
+        },
+        {
+          "href": "/syntax",
+          "w": 207,
+          "h": 40,
+          "outline": "solid 2px rgb(84, 47, 156)",
+          "boxShadow": "none",
+          "pass": true
+        },
+        {
+          "href": "/locked-practice",
+          "w": 207,
+          "h": 40.00001525878906,
+          "outline": "solid 2px rgb(84, 47, 156)",
+          "boxShadow": "none",
+          "pass": true
+        }
+      ],
+      "focusAllPass": false,
+      "screenshot": "pc-baseline-four_done_one_locked-1440.png",
+      "screenshot_sha256": "a56e559cc10fee3ad178d535fdaec0ea5b299c4e23be2b8bdccfe2d328fccc0a",
+      "pageErrors": []
+    },
+    "all_locked@1440": {
+      "flow": "1/3",
+      "flowTitle": true,
+      "steps": [
+        {
+          "href": "/flashcard/play",
+          "text": "복습남음",
+          "h": 40
+        },
+        {
+          "href": "/library/books",
+          "text": "듣기완료",
+          "h": 40
+        },
+        {
+          "href": "/locked-practice",
+          "text": "Practice남음",
+          "h": 40
+        }
+      ],
+      "model": {
+        "phase": "complete",
+        "done": 1,
+        "total": 3,
+        "now": {
+          "kicker": "오늘",
+          "headline": "오늘 할 것을 다 마쳤어요",
+          "cta": "지나온 길 보기",
+          "href": "/dashboard"
+        }
+      },
+      "lockedLinkPresent": true,
+      "remainingLabels": 2,
+      "overflowX": false,
+      "focus": [
+        {
+          "href": "/flashcard/play",
+          "w": 207,
+          "h": 40,
+          "outline": "solid 2px rgb(84, 47, 156)",
+          "boxShadow": "none",
+          "pass": true
+        },
+        {
+          "href": "/library/books",
+          "w": 207,
+          "h": 40,
+          "outline": "solid 2px rgb(84, 47, 156)",
+          "boxShadow": "none",
+          "pass": true
+        },
+        {
+          "href": "/locked-practice",
+          "w": 207,
+          "h": 40,
+          "outline": "solid 2px rgb(84, 47, 156)",
+          "boxShadow": "none",
+          "pass": true
+        }
+      ],
+      "focusAllPass": false,
+      "screenshot": "pc-baseline-all_locked-1440.png",
+      "screenshot_sha256": "5dc7b2f8eb2b757defc00f75fc4ea2a6d3d32e40761900eed2c64dc4c4f03760",
+      "pageErrors": []
+    },
+    "mixed@1440": {
+      "flow": "1/4",
+      "flowTitle": true,
+      "steps": [
+        {
+          "href": "/flashcard/play",
+          "text": "복습완료",
+          "h": 40
+        },
+        {
+          "href": "/locked-listen",
+          "text": "듣기남음",
+          "h": 40
+        },
+        {
+          "href": "/library/books",
+          "text": "읽기지금 할 차례",
+          "h": 40
+        },
+        {
+          "href": "/check",
+          "text": "Practice남음",
+          "h": 40
+        }
+      ],
+      "model": {
+        "phase": "moving",
+        "done": 1,
+        "total": 4,
+        "now": {
+          "kicker": "다음",
+          "headline": "읽기 — 오늘 할 것",
+          "cta": "읽기 시작",
+          "href": "/library/books"
+        }
+      },
+      "lockedLinkPresent": true,
+      "remainingLabels": 2,
+      "overflowX": false,
+      "focus": [
+        {
+          "href": "/flashcard/play",
+          "w": 207,
+          "h": 40,
+          "outline": "solid 2px rgb(84, 47, 156)",
+          "boxShadow": "none",
+          "pass": true
+        },
+        {
+          "href": "/locked-listen",
+          "w": 207,
+          "h": 40,
+          "outline": "solid 2px rgb(84, 47, 156)",
+          "boxShadow": "none",
+          "pass": true
+        },
+        {
+          "href": "/library/books",
+          "w": 207,
+          "h": 40,
+          "outline": "solid 2px rgb(84, 47, 156)",
+          "boxShadow": "none",
+          "pass": true
+        },
+        {
+          "href": "/check",
+          "w": 207,
+          "h": 40,
+          "outline": "solid 2px rgb(84, 47, 156)",
+          "boxShadow": "none",
+          "pass": true
+        }
+      ],
+      "focusAllPass": false,
+      "screenshot": "pc-baseline-mixed-1440.png",
+      "screenshot_sha256": "d7d2f19e73cdaa9733a75531ba05f3e9da8b7a870089ee41b1091fe96b00e9f2",
+      "pageErrors": []
+    }
+  }
+}

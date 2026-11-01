@@ -253,3 +253,56 @@ describe('곡선은 움직일 때만 그린다 (실측 2026-09-05 · 수평선 �
     expect(hasForecastCurve(forecastMemory(reviewedCards(5, 2, 4), NOW, 7))).toBe(true)
   })
 })
+
+describe('오늘의 흐름은 잠기지 않은 블록만 센다 (T-0339)', () => {
+  const build = (bs: WayfinderBlock[], isDiagnosed = true) =>
+    buildWayfinder({
+      blocks: bs,
+      isDiagnosed,
+      pathname: '/',
+      reach: computeReach(BOOKS_BY_LEVEL, BOOKS_TOTAL, isDiagnosed ? 7 : null),
+      forecast: forecastMemory([], NOW, 7),
+      past: { activeDays: 0, prevActiveDays: 0, streak: 0 },
+      counts: { attention: 0, fresh: 0 },
+    })
+  const lock = (bs: WayfinderBlock[], ...idx: number[]) => bs.map((b, i) => (idx.includes(i) ? { ...b, locked: true } : b))
+
+  it('네 개 완료 + 잠긴 확인 하나 → 4/4 · 완료 문구 · 잠긴 단계는 링크로 없다', () => {
+    const bs = blocks(4)
+    const m = build(lock(bs, 4))
+    expect([m.steps.length, m.done, m.total, m.phase]).toEqual([4, 4, 4, 'complete'])
+    expect(m.now.headline).toBe('오늘 할 것을 다 마쳤어요')
+    expect(m.steps.map((s) => s.href)).toEqual(bs.slice(0, 4).map((b) => b.href))
+    expect(m.steps.some((s) => s.key === 'check')).toBe(false)
+  })
+  it('잠긴 블록은 완료여도 세지 않는다', () => {
+    const m = build(lock(blocks(2), 1))
+    expect([m.done, m.total]).toEqual([1, 4])
+    expect(m.steps.map((s) => s.key)).toEqual(['review', 'read', 'syntax', 'check'])
+  })
+  it('섞여 있으면 첫 사용 가능 미완료가 지금이고, 순서 · 주소 · 이름 · 완료 값은 그대로', () => {
+    const bs = lock(blocks(1), 1)
+    const m = build(bs)
+    expect(m.steps.filter((s) => s.current).map((s) => s.key)).toEqual(['read'])
+    expect(m.now.href).toBe('/읽기')
+    expect(m.steps.map(({ key, name, href, done }) => ({ key, name, href, done }))).toEqual(
+      bs.filter((b) => !b.locked).map(({ key, name, href, done }) => ({ key, name, href, done })),
+    )
+    expect([m.phase, m.done, m.total]).toEqual(['moving', 1, 4])
+  })
+  it('진단됐는데 전부 잠김 → 단계 0 · 0/0 · ready · 읽을 글 고르기(/library/scripts) — 완료도 진단도 아니다', () => {
+    const m = build(lock(blocks(2), 0, 1, 2, 3, 4))
+    expect([m.steps.length, m.done, m.total, m.phase]).toEqual([0, 0, 0, 'ready'])
+    expect(m.now.href).toBe('/library/scripts')
+    expect(m.now.headline).toContain('준비된 오늘 할 일이 없어요')
+  })
+  it('미진단 · 처방 빈 배열은 기존 진단 안내 그대로', () => {
+    expect(build(blocks(0), false).phase).toBe('undiagnosed')
+    expect(build([], true).phase).toBe('undiagnosed')
+    expect(build([], true).now.href).toBe('/diagnostic')
+  })
+  it('전부 사용 가능하면 기존과 같다', () => {
+    const m = build(blocks(2))
+    expect([m.steps.length, m.done, m.total, m.phase]).toEqual([5, 2, 5, 'moving'])
+  })
+})

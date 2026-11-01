@@ -184,13 +184,16 @@ export interface WayfinderInput {
 
 export function buildWayfinder(input: WayfinderInput): WayfinderModel {
   const surface = surfaceForPath(input.pathname)
-  const blocks = input.blocks
+  // 오늘의 흐름 = 잠기지 않은 블록 **하나의 투영**(T-0339). 단계 · 지금 · 완료 수 · 전체 수가 모두 이것만 센다 —
+  //   잠긴 블록을 전체 수에만 넣으면 「다 마쳤어요」와 4/5 가 같이 뜨고, 갈 수 없는 단계가 「남음」 링크로 남았다.
+  //   잠금은 처방이 정한다(today-blocks) — 여기서 풀거나 새로 판정하지 않는다.
+  const blocks = input.blocks.filter((b) => !b.locked)
   const done = blocks.filter((b) => b.done).length
   const total = blocks.length
 
-  // 지금 눌러야 할 단계 = 아직 안 했고 잠기지 않은 **첫** 블록.
+  // 지금 눌러야 할 단계 = 아직 안 한 **첫** 블록.
   // 처방 순서가 곧 근거 순서다(복습 → 듣기 → 읽기 → 구문 → 확인) — 여기서 다시 정렬하지 않는다.
-  const currentIdx = blocks.findIndex((b) => !b.done && !b.locked)
+  const currentIdx = blocks.findIndex((b) => !b.done)
 
   const steps: WayfinderStep[] = blocks.map((b, i) => ({
     key: b.key,
@@ -203,9 +206,19 @@ export function buildWayfinder(input: WayfinderInput): WayfinderModel {
   let phase: WayfinderPhase
   let now: WayfinderNow
 
-  if (!input.isDiagnosed || total === 0) {
+  if (!input.isDiagnosed || input.blocks.length === 0) {
     phase = 'undiagnosed'
     now = diagnosticStep(input.reach, input.counts.fresh)
+  } else if (total === 0) {
+    // 진단됐고 처방도 있지만 전부 잠겼다 — 완료도 진단 필요도 아니다. 기존 국면 ready(시작 전) 로 두고 읽을거리로 보낸다.
+    //   단계가 없으므로 레일의 0/0 은 그려지지 않는다(steps.length 가드).
+    phase = 'ready'
+    now = {
+      kicker: '지금',
+      headline: '아직 준비된 오늘 할 일이 없어요 — 읽을 글을 골라 시작해요',
+      cta: '읽을 글 고르기',
+      href: '/library/scripts',
+    }
   } else if (currentIdx === -1) {
     phase = 'complete'
     now = {

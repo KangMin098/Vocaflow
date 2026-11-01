@@ -117,3 +117,29 @@ describe('제품 액자 — 살아 있는 조각 (tines-mapping §29-5)', () => 
     expect(out).toMatch(/stroke-dasharray/)
   })
 })
+
+describe('오늘의 흐름 — 잠긴 단계는 세지도 잇지도 않는다 (T-0339)', () => {
+  const FIVE: WayfinderBlock[] = [
+    { key: 'review', name: '복습', headline: '복습', href: '/flashcard/play', done: true, locked: false },
+    { key: 'listen', name: '듣기', headline: '듣기', href: '/listen', done: true, locked: false },
+    { key: 'read', name: '읽기', headline: '읽기', href: '/library/books', done: true, locked: false },
+    { key: 'syntax', name: '구문', headline: '구문', href: '/syntax', done: true, locked: false },
+    { key: 'check', name: 'Practice', headline: '확인', href: '/locked-practice', done: false, locked: true },
+  ]
+  it('네 개 완료 + 잠긴 하나 → 4/4 이고 잠긴 단계 링크 · 「남음」이 없다', () => {
+    const out = html(FIVE).replace(/<!-- -->/g, '')
+    expect(out).toMatch(/data-today-flow[^>]*>4\/4</)
+    expect(out).not.toContain('/locked-practice')
+    expect(out).not.toContain('>남음<')
+  })
+  it('전부 잠기면 흐름 레일(0/0)을 그리지 않는다', () => {
+    const out = html(FIVE.map((b) => ({ ...b, locked: true })))
+    expect(out).not.toContain('data-today-flow')
+    expect(out).not.toContain('오늘의 흐름')
+  })
+  it('흐름 단계 링크는 44px 이상', () => {
+    const out = html()
+    const flow = out.slice(out.indexOf('<ol'), out.indexOf('</ol>'))
+    expect(flow.match(/min-h-\[44px\]/g) ?? []).toHaveLength(3)
+  })
+})
