@@ -1,0 +1,304 @@
+{
+  "mode": "change",
+  "url": "http://127.0.0.1:62369/index.html",
+  "observed_at": "2026-11-01T08:44:48.324Z",
+  "viewports": {
+    "1280": {
+      "checks": [
+        {
+          "name": "no reading link during question",
+          "pass": true
+        },
+        {
+          "name": "no reading link during question",
+          "pass": true
+        },
+        {
+          "name": "no reading link during question",
+          "pass": true
+        },
+        {
+          "name": "no reading link during question",
+          "pass": true
+        },
+        {
+          "name": "no reading link during question",
+          "pass": true
+        },
+        {
+          "name": "track result: exactly one native link to /library/scripts, prefetch=false",
+          "pass": true,
+          "detail": [
+            {
+              "href": "/library/scripts",
+              "prefetch": "false"
+            }
+          ]
+        },
+        {
+          "name": "honest note: separate from vocab diagnosis, not level-fit",
+          "pass": true
+        },
+        {
+          "name": "another-diagnostic CTA kept",
+          "pass": true
+        },
+        {
+          "name": "T-0332 unknown-word section kept",
+          "pass": true
+        },
+        {
+          "name": "tab order: another diagnostic → reading link",
+          "pass": true
+        },
+        {
+          "name": "reading link strict focus ≥44px",
+          "pass": true,
+          "detail": {
+            "tag": "A",
+            "text": "읽을 짧은 글 직접 고르기",
+            "href": "/library/scripts",
+            "testid": "diag-first-reading",
+            "visible": true,
+            "outline": "solid 2px rgb(15, 37, 64)",
+            "shadow": "none",
+            "h": 44,
+            "w": 772
+          }
+        },
+        {
+          "name": "no horizontal overflow (copy · link)",
+          "pass": true,
+          "detail": {
+            "doc": 0,
+            "note": 0,
+            "link": 0
+          }
+        },
+        {
+          "name": "Enter on link: native nav to exact href only — no fetch/xhr/beacon/insert/rpc/router push",
+          "pass": true,
+          "detail": {
+            "before": {
+              "fetch": 0,
+              "xhr": 0,
+              "beacon": 0,
+              "nav": [],
+              "insert": 1,
+              "rpc": 1,
+              "pushes": []
+            },
+            "after": {
+              "fetch": 0,
+              "xhr": 0,
+              "beacon": 0,
+              "nav": [
+                "/library/scripts"
+              ],
+              "insert": 1,
+              "rpc": 1,
+              "pushes": []
+            }
+          }
+        },
+        {
+          "name": "one diagnostic = one insert + one analyze rpc (render/link add none)",
+          "pass": true,
+          "detail": {
+            "fetch": 0,
+            "xhr": 0,
+            "beacon": 0,
+            "nav": [
+              "/library/scripts"
+            ],
+            "insert": 1,
+            "rpc": 1,
+            "pushes": []
+          }
+        },
+        {
+          "name": "another diagnostic: back to start, result/link cleared",
+          "pass": true
+        },
+        {
+          "name": "no reading link during question",
+          "pass": true
+        },
+        {
+          "name": "no reading link during question",
+          "pass": true
+        },
+        {
+          "name": "base result: no reading link, existing no-recommendation CTA kept",
+          "pass": true,
+          "detail": []
+        },
+        {
+          "name": "changed account: no reading link",
+          "pass": true
+        },
+        {
+          "name": "no external requests",
+          "pass": true,
+          "detail": []
+        },
+        {
+          "name": "no page errors",
+          "pass": true,
+          "detail": []
+        }
+      ],
+      "pass": 21,
+      "fail": 0
+    },
+    "1440": {
+      "checks": [
+        {
+          "name": "no reading link during question",
+          "pass": true
+        },
+        {
+          "name": "no reading link during question",
+          "pass": true
+        },
+        {
+          "name": "no reading link during question",
+          "pass": true
+        },
+        {
+          "name": "no reading link during question",
+          "pass": true
+        },
+        {
+          "name": "no reading link during question",
+          "pass": true
+        },
+        {
+          "name": "track result: exactly one native link to /library/scripts, prefetch=false",
+          "pass": true,
+          "detail": [
+            {
+              "href": "/library/scripts",
+              "prefetch": "false"
+            }
+          ]
+        },
+        {
+          "name": "honest note: separate from vocab diagnosis, not level-fit",
+          "pass": true
+        },
+        {
+          "name": "another-diagnostic CTA kept",
+          "pass": true
+        },
+        {
+          "name": "T-0332 unknown-word section kept",
+          "pass": true
+        },
+        {
+          "name": "tab order: another diagnostic → reading link",
+          "pass": true
+        },
+        {
+          "name": "reading link strict focus ≥44px",
+          "pass": true,
+          "detail": {
+            "tag": "A",
+            "text": "읽을 짧은 글 직접 고르기",
+            "href": "/library/scripts",
+            "testid": "diag-first-reading",
+            "visible": true,
+            "outline": "solid 2px rgb(15, 37, 64)",
+            "shadow": "none",
+            "h": 44,
+            "w": 772
+          }
+        },
+        {
+          "name": "no horizontal overflow (copy · link)",
+          "pass": true,
+          "detail": {
+            "doc": 0,
+            "note": 0,
+            "link": 0
+          }
+        },
+        {
+          "name": "Enter on link: native nav to exact href only — no fetch/xhr/beacon/insert/rpc/router push",
+          "pass": true,
+          "detail": {
+            "before": {
+              "fetch": 0,
+              "xhr": 0,
+              "beacon": 0,
+              "nav": [],
+              "insert": 1,
+              "rpc": 1,
+              "pushes": []
+            },
+            "after": {
+              "fetch": 0,
+              "xhr": 0,
+              "beacon": 0,
+              "nav": [
+                "/library/scripts"
+              ],
+              "insert": 1,
+              "rpc": 1,
+              "pushes": []
+            }
+          }
+        },
+        {
+          "name": "one diagnostic = one insert + one analyze rpc (render/link add none)",
+          "pass": true,
+          "detail": {
+            "fetch": 0,
+            "xhr": 0,
+            "beacon": 0,
+            "nav": [
+              "/library/scripts"
+            ],
+            "insert": 1,
+            "rpc": 1,
+            "pushes": []
+          }
+        },
+        {
+          "name": "another diagnostic: back to start, result/link cleared",
+          "pass": true
+        },
+        {
+          "name": "no reading link during question",
+          "pass": true
+        },
+        {
+          "name": "no reading link during question",
+          "pass": true
+        },
+        {
+          "name": "base result: no reading link, existing no-recommendation CTA kept",
+          "pass": true,
+          "detail": []
+        },
+        {
+          "name": "changed account: no reading link",
+          "pass": true
+        },
+        {
+          "name": "no external requests",
+          "pass": true,
+          "detail": []
+        },
+        {
+          "name": "no page errors",
+          "pass": true,
+          "detail": []
+        }
+      ],
+      "pass": 21,
+      "fail": 0
+    }
+  },
+  "failed": 0
+}

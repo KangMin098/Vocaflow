@@ -11,6 +11,7 @@
 'use client'
 
 import { Fragment, useEffect, useRef, useState } from 'react'
+import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { subscribeSet } from '@/app/(main)/library/vocab/actions'
 import { useToast } from '@/components/ui/Toast'
@@ -1358,15 +1359,29 @@ export function DiagnosticClient({
       {(() => {
         if (isTrack) {
           return (
-            <button
-              onClick={() => {
-                setError(null)
-                setPhase('start')
-              }}
-              className="min-h-[44px] w-full rounded-[var(--r-md)] bg-[var(--ju)] px-6 py-4 font-display text-[16px] font-[700] text-[var(--on-ju)] shadow-[var(--sh-sm)] transition-all duration-[var(--dur-normal)] hover:bg-[var(--ju-ink)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--p)] active:scale-[0.97]"
-            >
-              다른 진단 받기
-            </button>
+            <div className="flex flex-col gap-2">
+              <button
+                onClick={() => {
+                  setError(null)
+                  setPhase('start')
+                }}
+                className="min-h-[44px] w-full rounded-[var(--r-md)] bg-[var(--ju)] px-6 py-4 font-display text-[16px] font-[700] text-[var(--on-ju)] shadow-[var(--sh-sm)] transition-all duration-[var(--dur-normal)] hover:bg-[var(--ju-ink)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--p)] active:scale-[0.97]"
+              >
+                다른 진단 받기
+              </button>
+              {/* T-0338 — 첫 읽을거리는 학습자가 직접 고른다. 어휘 진단과 별개이고 읽기 수준 맞춤 추천이 아니다(조회 플래그 · 자동 이동 없음) */}
+              <Link
+                href="/library/scripts"
+                prefetch={false}
+                className="flex min-h-[44px] w-full items-center justify-center rounded-[var(--r-md)] border border-[var(--bd)] bg-[var(--bg)] px-6 font-display text-[14px] font-[600] text-[var(--t1)] transition-colors hover:bg-[var(--bg2)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--p)]"
+                data-testid="diag-first-reading"
+              >
+                <span className="break-keep">읽을 짧은 글 직접 고르기</span>
+              </Link>
+              <p className="break-keep text-center font-body text-[12px] text-[var(--t2)]" data-testid="diag-first-reading-note">
+                어휘 진단과는 별개예요 — 이 결과에 맞춘 읽기 수준 추천이 아니라, 글 목록에서 직접 고르는 길이에요.
+              </p>
+            </div>
           )
         }
 

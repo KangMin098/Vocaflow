@@ -1,0 +1,24 @@
+{
+  "mode": "baseline",
+  "url": "http://127.0.0.1:49312/index.html",
+  "observed_at": "2026-11-01T08:44:40.584Z",
+  "viewports": {
+    "1280": {
+      "track_result": true,
+      "library_scripts_links": [],
+      "another_diagnostic_cta": true,
+      "level_fit_note": false,
+      "unknown_words_section": 1,
+      "errors": []
+    },
+    "1440": {
+      "track_result": true,
+      "library_scripts_links": [],
+      "another_diagnostic_cta": true,
+      "level_fit_note": false,
+      "unknown_words_section": 1,
+      "errors": []
+    }
+  },
+  "failed": 0
+}
