@@ -1,0 +1,8 @@
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 7 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected true to be false // Object.is equality
+AssertionError: expected [ 'A', 'A', 'A' ] to deeply equal [ 'A' ]
+AssertionError: expected [ '/text/?mode=read' ] to deeply equal []
+AssertionError: expected [ '/text/T-A?mode=read' ] to deeply equal []
+AssertionError: expected [ '/text/T-A?mode=read' ] to deeply equal []
+AssertionError: expected [ '/text/T-A?mode=read' ] to deeply equal []
+      Tests  7 failed | 3 passed | 1 skipped (11)
