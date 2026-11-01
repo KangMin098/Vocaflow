@@ -1,0 +1,30 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+◇ injected env (0) from ..\..\.env.local // tip: ⌘ custom filepath { path: '/custom/path/.env' }
+◇ injected env (0) from .env.local // tip: ⌘ custom filepath { path: '/custom/path/.env' }
+
+ RUN  v1.6.1 D:/workspace/vocaflow-dictation-relisten-recovery/apps/web
+
+ ❯ src/components/dictation/__tests__/session-restore-retry.test.tsx  (18 tests | 1 failed | 17 skipped) 1312ms
+   ❯ src/components/dictation/__tests__/session-restore-retry.test.tsx > useDictationSession — 복원 읽기 실패와 같은 세션 다시 읽기 > 레이아웃 시점: B 커밋 뒤 · B 의 수동 effect 전에 A 가 끝나도 A 캐시 저장 · A 확정이 없다(A→B→A 포함)
+     → expected { id: 's-a', …(14) } to be null
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/components/dictation/__tests__/session-restore-retry.test.tsx > useDictationSession — 복원 읽기 실패와 같은 세션 다시 읽기 > 레이아웃 시점: B 커밋 뒤 · B 의 수동 effect 전에 A 가 끝나도 A 캐시 저장 · A 확정이 없다(A→B→A 포함)
+AssertionError: expected { id: 's-a', …(14) } to be null
+ ❯ src/components/dictation/__tests__/session-restore-retry.test.tsx:293:33
+    291|     expect(await page.evaluate(() => (window as unknown as { __order: …
+    292|     // saveSession(A) 와 settle(A) 는 같은 분기 — 캐시가 비어 있으면 …
+    293|     expect(await cached('s-a')).toBeNull()
+       |                                 ^
+    294|     expect(await hook()).toMatchObject({ status: 'loading', sessionId:…
+    295|     // A → B → A: 다시 A 로 와도 옛 A 요청은 살아나지 않는다 — 새 A 읽…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 17 skipped (18)
+   Start at  00:02:07
+   Duration  2.44s (transform 51ms, setup 0ms, collect 374ms, tests 1.31s, environment 0ms, prepare 142ms)
+
+EXIT=1

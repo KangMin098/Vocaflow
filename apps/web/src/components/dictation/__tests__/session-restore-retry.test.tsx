@@ -56,7 +56,7 @@ export function usePathname() { return '/dictate/session' }`,
   '@/lib/srs/flush-actions': `export async function flushPendingSrsResults() { window.__writes.push('fsrs') }`,
 }
 
-const ENTRY = `import { createElement, useEffect } from 'react'
+const ENTRY = `import { createElement, startTransition, useEffect, useLayoutEffect } from 'react'
 import { createRoot } from 'react-dom/client'
 import { flushSync } from 'react-dom'
 import { DictationSessionClient } from '__client__'
@@ -70,9 +70,18 @@ function Probe({ id }) {
   useEffect(() => { window.__hook = { status: h.status, sessionId: h.session ? h.session.id : null, owner: h.session ? h.session.owner : null, index: h.session ? h.session.currentIndex : null, restoring: h.restoring }; window.__retry = h.retryRestore })
   return null
 }
+// 레이아웃 시점 훅 — id 가 바뀐 커밋의 layout 단계(수동 effect 전)에서 테스트가 준 함수를 한 번 부른다
+function Gate({ id }) {
+  useLayoutEffect(() => { const f = window.__onLayout; if (f) { window.__onLayout = null; f(id) } }, [id])
+  useEffect(() => { if (window.__order) window.__order.push('passive:' + id) }, [id])
+  return createElement(Probe, { id })
+}
 let root = null
 window.__mountHook = (id) => { root = createRoot(document.getElementById('root')); flushSync(() => root.render(createElement(Probe, { id }))) }
 window.__rerenderHook = (id) => flushSync(() => root.render(createElement(Probe, { id })))
+// flushSync 없이 — 수동 effect 가 스케줄러(다음 매크로태스크)로 미뤄진다
+window.__renderGateAsync = (id) => startTransition(() => root.render(createElement(Gate, { id })))
+window.__mountGate = (id) => { root = createRoot(document.getElementById('root')); flushSync(() => root.render(createElement(Gate, { id }))) }
 window.__unmount = () => flushSync(() => root.unmount())
 window.__mountClient = (search) => { window.__search = search; root = createRoot(document.getElementById('root')); flushSync(() => root.render(createElement(DictationSessionClient))) }
 window.__ready = true`
@@ -260,6 +269,44 @@ describe('useDictationSession — 복원 읽기 실패와 같은 세션 다시 �
     await answer(3, OK([]))
     await settle()
     expect(await hook()).toMatchObject({ status: 'ready', sessionId: 's-b', index: 0 })
+  })
+
+  it('레이아웃 시점: B 커밋 뒤 · B 의 수동 effect 전에 A 가 끝나도 A 캐시 저장 · A 확정이 없다(A→B→A 포함)', async () => {
+    await page.evaluate(() => (window as unknown as { __mountGate: (id: string) => void }).__mountGate('s-a'))
+    await answer(0, OK(row('s-a')))
+    await settle()
+    expect(await calls()).toEqual(['dictation_sessions:maybeSingle', 'dictation_attempts:limit'])
+    // B 를 커밋하는 layout 단계에서 A 의 시도 조회를 푼다 — 마이크로태스크라 B 의 수동 effect 보다 먼저 돈다
+    await page.evaluate(() => {
+      const w = window as unknown as { __onLayout: ((id: string) => void) | null; __calls: Array<{ res: (v: unknown) => void }>; __renderGateAsync: (id: string) => void; __order: string[] }
+      w.__order = []
+      w.__onLayout = (id) => { w.__order.push('layout:' + id); w.__calls[1]!.res({ data: [{ item_idx: 1 }], error: null })
+        // 무거운 커밋 흉내 — 스케줄러 시간 조각(5ms)을 넘겨, 수동 effect 전에 마이크로태스크(A 의 완료)가 돌게 한다
+        const t0 = performance.now(); while (performance.now() - t0 < 30) { /* busy */ }
+        Promise.resolve().then(() => Promise.resolve()).then(() => Promise.resolve()).then(() => w.__order.push('A-settled-window')) }
+      w.__renderGateAsync('s-b')
+    })
+    await settle()
+    // 순서 실측: A 의 완료 창(마이크로태스크)이 B 의 수동 effect 보다 먼저
+    expect(await page.evaluate(() => (window as unknown as { __order: string[] }).__order)).toEqual(['layout:s-b', 'A-settled-window', 'passive:s-b'])
+    // saveSession(A) 와 settle(A) 는 같은 분기 — 캐시가 비어 있으면 둘 다 일어나지 않았다
+    expect(await cached('s-a')).toBeNull()
+    expect(await hook()).toMatchObject({ status: 'loading', sessionId: null })
+    // A → B → A: 다시 A 로 와도 옛 A 요청은 살아나지 않는다 — 새 A 읽기만 반영된다
+    const before = (await calls()).length
+    await page.evaluate(() => (window as unknown as W).__rerenderHook('s-a'))
+    await settle()
+    expect(await cached('s-a')).toBeNull()
+    const c = await calls()
+    expect(c.length).toBeGreaterThan(before)
+    // 새 A 읽기에 답한다(B 의 조회는 버려진 채 둔다)
+    const lastSession = c.lastIndexOf('dictation_sessions:maybeSingle')
+    await answer(lastSession, OK(row('s-a')))
+    await settle()
+    await answer((await calls()).length - 1, OK([{ item_idx: 3 }]))
+    await settle()
+    expect(await hook()).toMatchObject({ status: 'ready', sessionId: 's-a', index: 4 })
+    expect(await cached('s-a')).toMatchObject({ currentIndex: 4 })
   })
 
   it('준비된 A 에서 B 로 바뀌면 B 를 읽는 동안 A 를 내보내지 않는다', async () => {

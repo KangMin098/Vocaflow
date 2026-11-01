@@ -11,7 +11,7 @@
 
 'use client'
 
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 
 import { createClient } from '@/lib/supabase/client'
 import { deriveErrorTags } from '@/lib/dictation/error-tags'
@@ -167,6 +167,9 @@ export async function createDictationSession(
 }
 
 /** unavailable = DB 복원을 **읽지 못했다**(오류 · 예외 · 불량 결과) — 못 찾음(not-found)과 다르다. 같은 세션 다시 읽기만 안전하다 */
+/** 서버 렌더에서는 layout effect 가 경고만 내므로 effect 로 대신한다(브라우저에서는 layout) */
+const useCommitEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect
+
 export type DictationSessionStatus = 'loading' | 'ready' | 'not-found' | 'completed' | 'unavailable'
 
 export interface SubmitOutcome {
@@ -212,6 +215,7 @@ export function useDictationSession(sessionId: string | null) {
       } catch {
         r = { session: null, reason: 'unavailable' }
       }
+      // 캐시 쓰기 · 확정 전에 세대를 본다 — 무효가 된 요청은 아무것도 남기지 않는다
       if (token !== requestRef.current) return
       pendingRef.current = false
       setRestoring(false)
@@ -227,14 +231,27 @@ export function useDictationSession(sessionId: string | null) {
         persisted: true,
         resourceSubtitle: '',
       } as DictationSession
-      // 복원한 것을 이 기기에도 남긴다 — 다음 문항부터는 왕복이 없다
+      // 복원한 것을 이 기기에도 남긴다 — 다음 문항부터는 왕복이 없다(쓰기 직전 세대 재확인)
+      if (token !== requestRef.current) return
       saveSession(revived)
       settle(id, 'ready', revived)
     })()
   }, [settle])
 
+  // ⚠️ 무효화는 **커밋 시점(layout)** 에 한다(Root 반례 2026-11-02). 수동 effect 정리에만 두면, 새 id B 가 커밋된 뒤
+  //   B 의 수동 effect 가 돌기 전에 끝난 A 의 복원이 세대 검사를 통과해 A 를 캐시에 쓰고 확정했다.
+  //   세대는 단조 증가라 A → B → A 에서도 옛 A 요청은 살아나지 않는다.
+  useCommitEffect(() => {
+    requestRef.current += 1
+    pendingRef.current = false
+    return () => {
+      requestRef.current += 1
+      pendingRef.current = false
+    }
+  }, [sessionId])
+
   useEffect(() => {
-    // 앞 id 의 요청은 무효 — 늦게 와도 반영하지 않는다
+    // 앞 id 의 요청은 무효 — 늦게 와도 반영하지 않는다(커밋 시점 무효화와 겹쳐도 세대만 더 오른다)
     requestRef.current += 1
     pendingRef.current = false
     setRestoring(false)
