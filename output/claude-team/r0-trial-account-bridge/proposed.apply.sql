@@ -25,7 +25,13 @@
 -- 알려진 한계(명시):
 --   · 기록 응답 유실: fit_trial_record 가 커밋된 뒤 응답이 브라우저에 닿지 않으면 새 머리 쿠키가 없다.
 --     다음 요청이 옛 머리를 보내면 재사용으로 판정돼 체인이 동결된다(닫힌 쪽 실패 — 그 기록은 비연결로 남는다).
---   · 단일 프로세스 PGlite 로만 검증 — 다중 연결 잠금 경합은 미검증.
+--   · 단일 프로세스 PGlite 로만 검증 — 다중 프로세스 · 다중 연결 잠금 경합과 교착 부재는 PGlite 로 증명할 수 없다.
+--
+-- 잠금 순서(S04, 교착 방지): 모든 쓰기 함수는 **체인 먼저**다.
+--   ① 자식 행(token · pending · claim)을 잠그지 않고 읽어 chain_id 를 찾는다 → ② chains FOR UPDATE
+--   → ③ 자식 행을 FOR UPDATE 로 다시 읽어 상태 · 소유자 · 만료를 재검증 → ④ 그 뒤 tokens/pending/claims/records 순으로 쓴다.
+--   record · prepare · claim · decline · abandon · withdraw 와 내부 freeze(체인 잠금 보유 상태에서만 호출) 모두 같은 순서.
+--   chain_id 는 자식 행에서 바뀌지 않으므로 ①과 ③ 사이에 다른 체인으로 옮겨질 수 없다.
 
 begin;
 
@@ -140,6 +146,7 @@ create function public.fit_trial_record(
   p_head_hash text, p_new_head_hash text, p_choice integer, p_correct boolean, p_goal_selected boolean
 ) returns jsonb language plpgsql security definer set search_path = '' as $$
 declare
+  v_cid   uuid;
   v_tok   public.fit_trial_tokens%rowtype;
   v_chain public.fit_trial_chains%rowtype;
   v_rec   public.fit_trial_records%rowtype;
@@ -156,11 +163,13 @@ begin
             p_choice, p_correct, p_goal_selected)
     returning * into v_rec;
   else
-    select * into v_tok from public.fit_trial_tokens where token_hash = p_head_hash for update;
+    -- 체인 먼저 잠근다(S04): 잠그지 않고 체인을 찾고 → 체인 FOR UPDATE → 토큰 FOR UPDATE 로 다시 읽어 검증
+    select chain_id into v_cid from public.fit_trial_tokens where token_hash = p_head_hash;
     if not found then
       return jsonb_build_object('ok', false, 'code', 'no_chain');
     end if;
-    select * into v_chain from public.fit_trial_chains where id = v_tok.chain_id for update;
+    select * into v_chain from public.fit_trial_chains where id = v_cid for update;
+    select * into v_tok from public.fit_trial_tokens where token_hash = p_head_hash for update;
     if v_tok.used_at is not null then
       perform public.fit_trial_freeze(v_chain.id, 'token_reuse');
       return jsonb_build_object('ok', false, 'code', 'chain_frozen');
@@ -206,6 +215,7 @@ $$;
 create function public.fit_trial_prepare(p_head_hash text, p_user uuid, p_pending_hash text)
 returns jsonb language plpgsql security definer set search_path = '' as $$
 declare
+  v_cid   uuid;
   v_tok   public.fit_trial_tokens%rowtype;
   v_chain public.fit_trial_chains%rowtype;
   v_exp   timestamptz := now() + interval '15 minutes';
@@ -213,11 +223,12 @@ begin
   if p_user is null or p_head_hash is null or p_pending_hash is null or p_pending_hash !~ '^[0-9a-f]{64}$' then
     return jsonb_build_object('ok', false, 'code', 'bad_request');
   end if;
-  select * into v_tok from public.fit_trial_tokens where token_hash = p_head_hash for update;
+  select chain_id into v_cid from public.fit_trial_tokens where token_hash = p_head_hash;
   if not found then
     return jsonb_build_object('ok', false, 'code', 'no_chain');
   end if;
-  select * into v_chain from public.fit_trial_chains where id = v_tok.chain_id for update;
+  select * into v_chain from public.fit_trial_chains where id = v_cid for update;
+  select * into v_tok from public.fit_trial_tokens where token_hash = p_head_hash for update;
 
   if v_tok.used_at is not null then
     -- 무효화된 익명 머리는 같은 계정이라도 다시 쓸 수 없다 — 재사용은 체인 동결(CONTRACT §2.1).
@@ -277,6 +288,7 @@ end $$;
 create function public.fit_trial_claim(p_pending_hash text, p_user uuid, p_consent_version text, p_consent_scope text)
 returns jsonb language plpgsql security definer set search_path = '' as $$
 declare
+  v_cid   uuid;
   v_p     public.fit_trial_pending%rowtype;
   v_chain public.fit_trial_chains%rowtype;
   v_claim public.fit_trial_claims%rowtype;
@@ -290,11 +302,12 @@ begin
      or p_consent_scope is distinct from 'fit-reading-trial:guided-record:v1' then
     return jsonb_build_object('ok', false, 'code', 'consent_required');
   end if;
-  select * into v_p from public.fit_trial_pending where handle_hash = p_pending_hash for update;
+  select chain_id into v_cid from public.fit_trial_pending where handle_hash = p_pending_hash;
   if not found then
     return jsonb_build_object('ok', false, 'code', 'pending_missing');
   end if;
-  select * into v_chain from public.fit_trial_chains where id = v_p.chain_id for update;
+  select * into v_chain from public.fit_trial_chains where id = v_cid for update;
+  select * into v_p from public.fit_trial_pending where handle_hash = p_pending_hash for update;
 
   if v_p.consumed_at is not null then
     select * into v_claim from public.fit_trial_claims where id = v_p.claim_id;
@@ -342,10 +355,16 @@ end $$;
 create function public.fit_trial_decline(p_pending_hash text, p_user uuid)
 returns jsonb language plpgsql security definer set search_path = '' as $$
 declare
-  v_p public.fit_trial_pending%rowtype;
+  v_cid uuid;
+  v_p   public.fit_trial_pending%rowtype;
 begin
+  select chain_id into v_cid from public.fit_trial_pending where handle_hash = p_pending_hash;
+  if not found then
+    return jsonb_build_object('ok', false, 'code', 'pending_missing');
+  end if;
+  perform 1 from public.fit_trial_chains where id = v_cid for update;
   select * into v_p from public.fit_trial_pending where handle_hash = p_pending_hash for update;
-  if not found or v_p.consumed_at is not null or v_p.replaced_at is not null then
+  if v_p.consumed_at is not null or v_p.consumed_at is not null or v_p.replaced_at is not null then
     return jsonb_build_object('ok', false, 'code', 'pending_missing');
   end if;
   if v_p.user_id <> p_user then
@@ -378,16 +397,19 @@ end $$;
 create function public.fit_trial_withdraw(p_link uuid, p_user uuid)
 returns jsonb language plpgsql security definer set search_path = '' as $$
 declare
+  v_cid   uuid;
   v_claim public.fit_trial_claims%rowtype;
   v_now   timestamptz := now();
 begin
   if p_link is null or p_user is null then
     return jsonb_build_object('ok', false, 'code', 'bad_request');
   end if;
-  select * into v_claim from public.fit_trial_claims where id = p_link for update;
+  select chain_id into v_cid from public.fit_trial_claims where id = p_link;
   if not found then
     return jsonb_build_object('ok', false, 'code', 'link_missing');
   end if;
+  perform 1 from public.fit_trial_chains where id = v_cid for update;
+  select * into v_claim from public.fit_trial_claims where id = p_link for update;
   if v_claim.user_id <> p_user then
     return jsonb_build_object('ok', false, 'code', 'link_other_account');
   end if;

@@ -536,3 +536,16 @@ describe.sequential('S03 철회(비파괴 분리)', () => {
   })
 })
 
+
+describe('S04 잠금 순서(정적 확인 — 동시성 증명 아님)', () => {
+  it('쓰기 함수마다 첫 FOR UPDATE 는 fit_trial_chains', () => {
+    const sql = fs.readFileSync(SQL, 'utf8')
+    for (const fn of ['fit_trial_record', 'fit_trial_prepare', 'fit_trial_claim', 'fit_trial_decline', 'fit_trial_abandon', 'fit_trial_withdraw']) {
+      const start = sql.indexOf(`create function public.${fn}(`)
+      const body = sql.slice(start, sql.indexOf('end $$;', start))
+      const locks = body.split('\n').filter((l) => /for update/.test(l) && !l.trim().startsWith('--'))
+      expect(locks.length, fn).toBeGreaterThan(0)
+      expect(locks[0], fn).toContain('public.fit_trial_chains')
+    }
+  })
+})
