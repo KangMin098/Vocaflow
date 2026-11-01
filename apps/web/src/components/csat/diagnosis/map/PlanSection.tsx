@@ -263,6 +263,7 @@ export function PlanSection({ view, reason, past, saved, viewer, goal }: { view:
 
   return (
     <section className={n.plan} aria-labelledby="plan-h" data-testid="plan-section" data-ws={view.workspace} data-draft={dirty ? 'yes' : 'no'} data-store={store ? 'installed' : 'not_installed'} data-saved-version={savedVersion}>
+      <div className={d.planSummary}>
       <div className={n.planHead}>
         <h3 id="plan-h" className={n.planTitle}>「{t?.name ?? view.workspace}」 학습계획</h3>
         {shown.progress ? (
@@ -308,6 +309,7 @@ export function PlanSection({ view, reason, past, saved, viewer, goal }: { view:
       {saved?.error && <p className={n.fine} data-testid="plan-change-unavailable">저장한 계획을 불러오지 못해 무엇이 바뀌는지 비교할 수 없어요.</p>}
       {reason && <details className={d.fold}><summary><Info size={14} aria-hidden="true" />계획 준비 상태</summary><p className={n.sub}>{reason}</p></details>}
       {legacyDraft && <p className={n.sub}>목표 버전이 없는 이전 기기 초안은 보관하고, 지금 계획에 자동 적용하지 않아요.</p>}
+      </div>
       <PopupSection id="plan-adjust-h" title="학습 순서와 분량 조정" description="이번에 연습할 양과 순서를 정해요. 확인 결과는 바뀌지 않아요." step={1}>
       <ol className={`${n.planList} ${d.planRows}`}>
         {shown.tasks.map((p, i) => {

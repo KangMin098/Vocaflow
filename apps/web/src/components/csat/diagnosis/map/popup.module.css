@@ -652,12 +652,15 @@
   .pillBtn { background: var(--csat-control); color: var(--csat-ref-text-white, #fff); }
 }
 
-/* One workspace frame: fixed identity and tab rows, one scrolling content region. */
+/* Reference connector frame: identity and tabs in one header, one scrolling body. */
 @media (min-width: 900px) {
-  .detailModal { width: min(var(--csat-modal-w), calc(100vw - var(--csat-modal-inset))); height: min(var(--csat-modal-h), calc(100dvh - var(--csat-modal-inset))); overflow: hidden; }
-  .detailModal > .body { background: var(--m-canvas); padding: 18px; }
-  .detailModal > .head { padding-left: 18px; }
+  .detailModal { width: min(var(--csat-modal-w), calc(100vw - var(--csat-modal-inset))); height: min(var(--csat-modal-h), calc(100dvh - var(--csat-modal-inset))); overflow: hidden; font-family:var(--font-admin-sans), 'IBM Plex Sans KR', sans-serif; font-weight:400; box-shadow:var(--csat-ref-elevation-high); border:0.5px solid var(--m-line); }
+  .detailModal :is(h2,h3,h4,button,input,select,textarea) { font-family:inherit; }
+  .detailModal > .body { background: var(--m-bg); padding: 16px; }
+  .detailModal > .head { padding:0 10px 0 16px; gap:4px; }
   .detailModal > .foot { min-height: 56px; background: var(--m-bg); }
+  .detailModal .pillBtn { height:32px; padding:0 12px; font-weight:450; }
+  .detailModal .pillBtn::after { top:-6px; bottom:-6px; }
   .embeddedSheet { border: 1px solid var(--m-line); border-radius: 12px; margin-top: 16px; background: var(--m-bg); }
   .embeddedSheet > .body { overflow: visible; }
 }
