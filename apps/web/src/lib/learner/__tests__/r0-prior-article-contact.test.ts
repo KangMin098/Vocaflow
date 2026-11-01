@@ -53,7 +53,10 @@ class FakeClient {
 }
 
 const none = { data: [], error: null }
-const one = (row: Record<string, unknown> = { id: 'x' }) => ({ data: [row], error: null })
+const ROW = '12121212-1212-4121-8121-121212121212'
+const one = (row: Record<string, unknown> = { id: ROW }) => ({ data: [row], error: null })
+/** 표에 맞는 유효 id 행 — 노출 원장 id 는 bigint */
+const idRow = (q: Q) => one({ id: q.table === 'learning_exposures' ? 42 : ROW })
 
 function run(input: PriorContactInput, answer: (q: Q) => Answer, user: () => Promise<string | null> = async () => U) {
   const fc = new FakeClient(answer)
@@ -158,7 +161,7 @@ describe('판정 — 근거는 not_cleared, 근거 없음 · 오류는 unknown',
     ['연결 문항 시도', (q: Q) => q.table === 'csat_item_attempts' && q.in.length > 0, 'prior_article_item_attempt'],
     ['노출(정답 · 힌트)', (q: Q) => q.table === 'learning_exposures', 'prior_exposure_record'],
   ] as const)('%s → not_cleared', async (_n, hit, reason) => {
-    const { r } = await run(FULL, (q) => (hit(q) ? one() : none))
+    const { r } = await run(FULL, (q) => (hit(q) ? idRow(q) : none))
     expect(r).toEqual({ status: 'not_cleared', reasons: [reason], coverage: 'complete' })
   })
 
@@ -231,10 +234,48 @@ describe('현재 시도 제외 · NULL 옛 행 · 삭제 세션', () => {
   })
 })
 
+describe('잘못된 원소는 근거가 아니다(unknown) · 다른 채널의 유효 근거는 유지(partial)', () => {
+  it('존재 채널 [null] · [{}] · 잘못된 id → unknown(malformed)', async () => {
+    for (const bad of [{ data: [null], error: null }, { data: [{}], error: null }, { data: [{ id: 'x' }], error: null }]) {
+      const { r } = await run(BARE, (q) => (q.table === 'texts' ? bad : none))
+      expect(r).toEqual({ status: 'unknown', causes: ['malformed_response'] })
+    }
+    const { r } = await run(FULL, (q) => (q.table === 'learning_exposures' ? one({ id: ROW }) : none))
+    expect(r).toEqual({ status: 'unknown', causes: ['malformed_response'] })
+  })
+
+  it('제외 채널 undefined · 객체 · 세션 NULL → unknown(malformed) — 접촉으로 세지 않는다', async () => {
+    const CUR = { ...FULL, current: { clientMutationId: MUT, clientSessionId: SES } }
+    for (const [table, row] of [
+      ['learning_task_attempts', { client_mutation_id: undefined }],
+      ['learning_task_attempts', { client_mutation_id: { id: MUT } }],
+      ['learning_sessions', { client_session_id: null }],
+    ] as const) {
+      const { r } = await run(CUR, (q) => (q.table === table ? one(row) : none))
+      expect(r, `${table} ${JSON.stringify(row)}`).toEqual({ status: 'unknown', causes: ['malformed_response'] })
+    }
+  })
+
+  it('한 채널이 잘못된 원소여도 다른 채널의 유효 근거는 not_cleared · partial', async () => {
+    const { r } = await run(FULL, (q) =>
+      q.table === 'texts' ? one({ id: ROW }) : q.table === 'learning_sessions' ? { data: [{}], error: null } : none,
+    )
+    expect(r).toEqual({ status: 'not_cleared', reasons: ['prior_material_available'], coverage: 'partial' })
+  })
+})
+
 describe('최소 출력', () => {
   it('결과에 user id · 기사 id · 문항 id · ref · 시도 id 가 없다', async () => {
-    const { r } = await run({ ...FULL, current: { clientMutationId: MUT, clientSessionId: SES } }, () => one({ id: 'row', client_mutation_id: null, client_session_id: null }))
+    const OTHER = '99999999-9999-4999-8999-999999999999'
+    const { r } = await run({ ...FULL, current: { clientMutationId: MUT, clientSessionId: SES } }, (q) =>
+      q.table === 'learning_task_attempts'
+        ? one({ client_mutation_id: null })
+        : q.table === 'learning_sessions'
+          ? one({ client_session_id: OTHER })
+          : idRow(q),
+    )
+    expect(r.status).toBe('not_cleared')
     const s = JSON.stringify(r)
-    for (const raw of [U, ART, IT1, IT2, MUT, SES, R0, 'csat-x-1', 'row']) expect(s).not.toContain(raw)
+    for (const raw of [U, ART, IT1, IT2, MUT, SES, R0, 'csat-x-1', ROW, OTHER, '42']) expect(s).not.toContain(raw)
   })
 })

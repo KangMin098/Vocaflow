@@ -96,21 +96,40 @@ export function validatePriorContactInput(i: PriorContactInput): {
 
 type Rows = { data: unknown; error: unknown }
 
-/** 존재만 본다 — 오류 · 배열 아님은 unknown, 한 행이라도 있으면 근거 */
-function existence(res: Rows, reason: PriorContactReason): Channel {
+const isUuid = (v: unknown) => typeof v === 'string' && UUID_RE.test(v)
+/** bigint 열 — PostgREST 는 숫자 또는 숫자 문자열로 돌려준다 */
+const isBigintId = (v: unknown) =>
+  (typeof v === 'number' && Number.isSafeInteger(v) && v > 0) || (typeof v === 'string' && /^[1-9][0-9]{0,18}$/.test(v))
+
+function isRow(r: unknown): r is Record<string, unknown> {
+  return typeof r === 'object' && r !== null && !Array.isArray(r)
+}
+
+/** 존재만 본다 — 오류 · 배열 아님 · 고른 id 가 유효하지 않은 행([null] · [{}] 등)은 unknown, 유효한 행이 있으면 근거 */
+function existence(res: Rows, reason: PriorContactReason, validId: (v: unknown) => boolean): Channel {
   if (res.error) return { kind: 'unknown', cause: 'query_error' }
   if (!Array.isArray(res.data)) return { kind: 'unknown', cause: 'malformed_response' }
+  if (!res.data.every((r) => isRow(r) && validId(r.id))) return { kind: 'unknown', cause: 'malformed_response' }
   return res.data.length > 0 ? { kind: 'positive', reason } : { kind: 'none' }
 }
 
-/** 현재 행을 뺀 존재 — 남은 행이 하나라도 있으면 근거, 창이 현재 행으로만 가득 찼으면 잘림 */
-function existenceExcluding(res: Rows, field: string, current: string | null, reason: PriorContactReason): Channel {
+/**
+ * 현재 행을 뺀 존재 — 남은 행이 하나라도 있으면 근거, 창이 현재 행으로만 가득 찼으면 잘림.
+ * 고른 값은 유효한 uuid 이거나(allowNull 이면) 명시적 NULL(옛 행)만 받는다 — undefined · 객체는 malformed(unknown)
+ */
+function existenceExcluding(res: Rows, field: string, current: string | null, reason: PriorContactReason, allowNull: boolean): Channel {
   if (res.error) return { kind: 'unknown', cause: 'query_error' }
   if (!Array.isArray(res.data)) return { kind: 'unknown', cause: 'malformed_response' }
-  const rows = res.data as Array<Record<string, unknown>>
+  const rows = res.data as unknown[]
   for (const r of rows) {
-    if (typeof r !== 'object' || r === null || !(field in r)) return { kind: 'unknown', cause: 'malformed_response' }
+    if (!isRow(r) || !(field in r)) return { kind: 'unknown', cause: 'malformed_response' }
+    const v = r[field]
+    if (!(isUuid(v) || (allowNull && v === null))) return { kind: 'unknown', cause: 'malformed_response' }
   }
+  return excludeValid(rows as Array<Record<string, unknown>>, field, current, reason)
+}
+
+function excludeValid(rows: Array<Record<string, unknown>>, field: string, current: string | null, reason: PriorContactReason): Channel {
   // NULL(옛 행) 또는 현재와 다른 값은 접촉이다
   if (rows.some((r) => current === null || r[field] !== current)) return { kind: 'positive', reason }
   if (rows.length >= EXCLUDE_WINDOW) return { kind: 'unknown', cause: 'truncated' }
@@ -140,23 +159,23 @@ export async function resolvePriorArticleContact(input: PriorContactInput, deps:
   const db = deps.client
   const tasks: Array<Promise<Channel>> = [
     settle(db.from('texts').select('id').eq('user_id', userId).eq('source_url', `article:${v.articleId}`).limit(1)).then((r) =>
-      existence(r, 'prior_material_available'),
+      existence(r, 'prior_material_available', isUuid),
     ),
     settle(db.from('csat_item_attempts').select('id').eq('user_id', userId).eq('text_id', v.articleId).limit(1)).then((r) =>
-      existence(r, 'prior_article_item_attempt'),
+      existence(r, 'prior_article_item_attempt', isUuid),
     ),
   ]
   if (v.items.length > 0) {
     tasks.push(
       settle(db.from('csat_item_attempts').select('id').eq('user_id', userId).in('dcp_item_id', v.items).limit(1)).then((r) =>
-        existence(r, 'prior_article_item_attempt'),
+        existence(r, 'prior_article_item_attempt', isUuid),
       ),
     )
   }
   if (v.exposures.length > 0) {
     tasks.push(
       settle(db.from('learning_exposures').select('id').eq('user_id', userId).in('item_ref', v.exposures).limit(1)).then((r) =>
-        existence(r, 'prior_exposure_record'),
+        existence(r, 'prior_exposure_record', isBigintId),
       ),
     )
   }
@@ -164,11 +183,11 @@ export async function resolvePriorArticleContact(input: PriorContactInput, deps:
     tasks.push(
       settle(
         db.from('learning_task_attempts').select('client_mutation_id').eq('user_id', userId).in('item_ref', v.r0).limit(EXCLUDE_WINDOW),
-      ).then((r) => existenceExcluding(r, 'client_mutation_id', v.current?.clientMutationId ?? null, 'prior_r0_attempt')),
+      ).then((r) => existenceExcluding(r, 'client_mutation_id', v.current?.clientMutationId ?? null, 'prior_r0_attempt', true)),
       // deleted_at 으로 거르지 않는다 — 삭제 표시 세션도 접촉
       settle(
         db.from('learning_sessions').select('client_session_id').eq('user_id', userId).in('item_ref', v.r0).limit(EXCLUDE_WINDOW),
-      ).then((r) => existenceExcluding(r, 'client_session_id', v.current?.clientSessionId ?? null, 'prior_r0_session')),
+      ).then((r) => existenceExcluding(r, 'client_session_id', v.current?.clientSessionId ?? null, 'prior_r0_session', false)),
     )
   }
 
