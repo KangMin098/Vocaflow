@@ -6,17 +6,26 @@
 --
 -- 범위: `/fit` 고정 예시 문항(fit-trial-hero-topic) 하나의 안내(guided) 기록만. 일반 이벤트 시스템 아님.
 --   기존 학습 테이블(learning_sessions · csat_item_attempts · funnel_events 등)을 읽거나 쓰지 않는다.
---   새 테이블 5 · SECURITY DEFINER 함수 7. 삭제(DROP · DELETE · TRUNCATE) 문 없음.
+--   새 테이블 5 · SECURITY DEFINER 함수 8.   삭제(DROP · DELETE · TRUNCATE) 문 없음.
 --
 -- 권한 모델:
 --   · 표 5개: RLS 켜고 정책 0 · public/anon/authenticated/service_role 의 모든 표 권한 회수 → 직접 읽기·쓰기 불가.
---   · 함수 7개: SECURITY DEFINER · search_path='' · public/anon/authenticated 실행 회수 · service_role 만 실행.
+--   · 함수 8개: SECURITY DEFINER · search_path='' · public/anon/authenticated 실행 회수 · service_role 만 실행.
 --     서버(trial-link-store 의 목적 한정 서비스 클라이언트)가 관문 · 출처 · 쿠키 검사 · getUser 뒤에만 부른다.
 --   · 비밀: 토큰 · 대기 핸들은 서버가 만든 ≥256bit 난수의 sha256 hex 만 받는다(원문 저장 없음).
 --   · 개인정보: IP · UA · 자유 문자열 컬럼 없음. 열거 · 불리언 · 정수 · 시각 · uuid 만.
 --
 -- 보존 기한(제안 정책 — 자동 삭제 없음): 익명 체인 30일(expires_at) · 대기 핸들 15분.
 --   만료된 체인 · 핸들은 함수가 연결을 거부한다(청구 불가). 실제 정리(삭제)는 별도 DB 승인 전 HOLD.
+--
+-- 연결 철회(CONTRACT §2.2, S03): fit_trial_withdraw 가 소유자 확인 뒤 records.user_id 를 NULL 로 되돌리고
+--   claims.withdrawn_at 을 한 번만 찍는다(비파괴 분리). 원장 · 동의 · 첫 소비자 기록은 감사용으로 제안 보존 기한 동안 남는다 —
+--   「모든 데이터 삭제」가 아니다. 체인은 claimed(종단)로 남아 재청구 · 다른 계정 이전이 불가하다. DELETE 없음.
+--
+-- 알려진 한계(명시):
+--   · 기록 응답 유실: fit_trial_record 가 커밋된 뒤 응답이 브라우저에 닿지 않으면 새 머리 쿠키가 없다.
+--     다음 요청이 옛 머리를 보내면 재사용으로 판정돼 체인이 동결된다(닫힌 쪽 실패 — 그 기록은 비연결로 남는다).
+--   · 단일 프로세스 PGlite 로만 검증 — 다중 연결 잠금 경합은 미검증.
 
 begin;
 
@@ -95,7 +104,9 @@ create table public.fit_trial_claims (
   consent_scope   text not null check (consent_scope = 'fit-reading-trial:guided-record:v1'),
   consented_at    timestamptz not null default now(),
   record_id       uuid references public.fit_trial_records (id),
-  linked_count    integer not null check (linked_count in (0, 1))
+  linked_count    integer not null check (linked_count in (0, 1)),
+  -- 소유자 철회 시각 — 한 번만 찍힌다. 철회 뒤 이 연결은 재청구 · 재연결 불가
+  withdrawn_at    timestamptz
 );
 create index fit_trial_claims_user_idx on public.fit_trial_claims (user_id);
 
@@ -287,6 +298,9 @@ begin
 
   if v_p.consumed_at is not null then
     select * into v_claim from public.fit_trial_claims where id = v_p.claim_id;
+    if v_claim.user_id = p_user and v_claim.withdrawn_at is not null then
+      return jsonb_build_object('ok', false, 'code', 'link_withdrawn');
+    end if;
     if v_claim.user_id = p_user then
       return jsonb_build_object('ok', true, 'replayed', true, 'link_id', v_claim.id,
         'linked_at', v_claim.consented_at, 'record_id', v_claim.record_id);
@@ -360,6 +374,34 @@ begin
   return jsonb_build_object('ok', true);
 end $$;
 
+-- 3-5b. 철회(비파괴 분리): 소유자 확인 → 원장 · 기록 잠금 → withdrawn_at 1회 · records.user_id = NULL. 다른 것은 바꾸지 않는다
+create function public.fit_trial_withdraw(p_link uuid, p_user uuid)
+returns jsonb language plpgsql security definer set search_path = '' as $$
+declare
+  v_claim public.fit_trial_claims%rowtype;
+  v_now   timestamptz := now();
+begin
+  if p_link is null or p_user is null then
+    return jsonb_build_object('ok', false, 'code', 'bad_request');
+  end if;
+  select * into v_claim from public.fit_trial_claims where id = p_link for update;
+  if not found then
+    return jsonb_build_object('ok', false, 'code', 'link_missing');
+  end if;
+  if v_claim.user_id <> p_user then
+    return jsonb_build_object('ok', false, 'code', 'link_other_account');
+  end if;
+  if v_claim.withdrawn_at is not null then
+    return jsonb_build_object('ok', true, 'replayed', true, 'link_id', v_claim.id, 'withdrawn_at', v_claim.withdrawn_at);
+  end if;
+  if v_claim.record_id is not null then
+    perform 1 from public.fit_trial_records where id = v_claim.record_id for update;
+    update public.fit_trial_records set user_id = null where id = v_claim.record_id and user_id = p_user;
+  end if;
+  update public.fit_trial_claims set withdrawn_at = v_now where id = v_claim.id;
+  return jsonb_build_object('ok', true, 'replayed', false, 'link_id', v_claim.id, 'withdrawn_at', v_now);
+end $$;
+
 -- 3-6. 소유자 결과: 세션 user 의 연결된 체험 기록만
 create function public.fit_trial_result(p_user uuid)
 returns jsonb language sql security definer set search_path = '' as $$
@@ -370,7 +412,7 @@ returns jsonb language sql security definer set search_path = '' as $$
       order by c.consented_at), '[]'::jsonb))
   from public.fit_trial_records r
   join public.fit_trial_claims c on c.record_id = r.id and c.user_id = r.user_id
-  where p_user is not null and r.user_id = p_user;
+  where p_user is not null and r.user_id = p_user and c.withdrawn_at is null;
 $$;
 
 revoke all on function
@@ -382,6 +424,7 @@ revoke all on function
   public.fit_trial_claim(text, uuid, text, text),
   public.fit_trial_decline(text, uuid),
   public.fit_trial_abandon(text),
+  public.fit_trial_withdraw(uuid, uuid),
   public.fit_trial_result(uuid)
 from public, anon, authenticated, service_role;
 
@@ -392,6 +435,7 @@ grant execute on function
   public.fit_trial_claim(text, uuid, text, text),
   public.fit_trial_decline(text, uuid),
   public.fit_trial_abandon(text),
+  public.fit_trial_withdraw(uuid, uuid),
   public.fit_trial_result(uuid)
 to service_role;
 
@@ -403,7 +447,8 @@ commit;
 -- 단계 B(DB, 데이터 보존):
 --   revoke execute on function public.fit_trial_record(text, text, integer, boolean, boolean),
 --     public.fit_trial_prepare(text, uuid, text), public.fit_trial_pending_summary(text, uuid), public.fit_trial_claim(text, uuid, text, text),
---     public.fit_trial_decline(text, uuid), public.fit_trial_abandon(text), public.fit_trial_result(uuid)
+--     public.fit_trial_decline(text, uuid), public.fit_trial_abandon(text), public.fit_trial_withdraw(uuid, uuid),
+--     public.fit_trial_result(uuid)
 --   from service_role;
 --   → 모든 쓰기 · 읽기 경로가 닫히고 표 · 원장은 그대로 남는다(감사 가능).
 -- 단계 C(삭제 — 이 제안에 포함하지 않음): 표 · 함수 DROP 이나 만료 행 정리는 데이터 삭제이므로

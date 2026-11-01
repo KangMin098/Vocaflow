@@ -31,6 +31,7 @@ import {
   type TrialLinkedResultResponse,
   type TrialPrepareResult,
   type TrialRecordResult,
+  type TrialWithdrawResult,
 } from './trial-link-contract'
 import { TrialStoreUnavailable, type StoreSummaryRow, type TrialLinkStore } from './trial-link-store'
 
@@ -121,6 +122,9 @@ type Parsed =
   | { op: 'claim'; consentOk: boolean }
   | { op: 'decline' }
   | { op: 'abandon' }
+  | { op: 'withdraw'; linkId: string }
+
+const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/
 
 function onlyKeys(o: Record<string, unknown>, keys: string[]): boolean {
   return Object.keys(o).every((k) => keys.includes(k))
@@ -150,6 +154,9 @@ export function parseTrialBody(raw: unknown): Parsed | null {
         k.accept === true
       return { op: 'claim', consentOk }
     }
+    case 'withdraw':
+      if (!onlyKeys(o, ['op', 'linkId'])) return null
+      return typeof o.linkId === 'string' && UUID_RE.test(o.linkId) ? { op: 'withdraw', linkId: o.linkId } : null
     case 'prepare':
     case 'decline':
     case 'abandon':
@@ -317,6 +324,22 @@ export async function handleTrialLink(req: Request, deps: TrialLinkDeps): Promis
         const r = await deps.makeStore().decline({ pendingHash: hashTrialSecret(pending.value), userId })
         if (!r.ok) return fail(r.code, r.code === 'pending_missing' ? [cookieClear(TRIAL_PENDING_COOKIE)] : [])
         return json({ ok: true, status: 'declined' }, 200, [cookieClear(TRIAL_PENDING_COOKIE)])
+      }
+
+      case 'withdraw': {
+        // 자기 연결만 비파괴 분리 — 쿠키는 건드리지 않는다
+        const userId = await safeUser(deps)
+        if (!userId) return fail('unauthenticated')
+        const r = await deps.makeStore().withdraw({ linkId: body.linkId, userId })
+        if (!r.ok) return fail(r.code)
+        const out: TrialWithdrawResult = {
+          ok: true,
+          status: 'withdrawn',
+          linkId: r.link_id,
+          withdrawnAt: r.withdrawn_at,
+          replayed: r.replayed,
+        }
+        return json(out, 200)
       }
 
       case 'abandon': {

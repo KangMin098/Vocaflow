@@ -39,7 +39,7 @@ describe('서버 관문(FIT_TRIAL_LINK_ENABLED)', () => {
   it('기본 process.env 에서 꺼짐(이 TASK 는 env 를 켜지 않는다)', () => {
     expect(isTrialLinkServerEnabled()).toBe(false)
   })
-  it.each(['record', 'prepare', 'claim', 'decline', 'abandon'])('꺼져 있으면 %s 직접 요청도 404 · 저장소 · 세션 미생성', async (op) => {
+  it.each(['record', 'prepare', 'claim', 'decline', 'abandon', 'withdraw'])('꺼져 있으면 %s 직접 요청도 404 · 저장소 · 세션 미생성', async (op) => {
     const { deps, makeStore, getUserId } = mkDeps({ env: {} })
     const res = await handleTrialLink(req(op === 'record' ? RECORD : { op }), deps)
     expect(res.status).toBe(404)
@@ -145,6 +145,14 @@ describe('P01 성공 모양 검사', () => {
     expect(await empty.result({ userId: 'u' })).toEqual({ ok: true, records: [] })
     const badRow = createRpcTrialLinkStore(async () => ({ data: { ok: true, records: [{ record_id: 'r' }] }, error: null }))
     await expect(badRow.result({ userId: 'u' })).rejects.toBeInstanceOf(TrialStoreUnavailable)
+  })
+  it('withdraw 저장소 · 클라이언트 성공 모양 검사', async () => {
+    const bad = createRpcTrialLinkStore(async () => ({ data: { ok: true, link_id: 'l' }, error: null }))
+    await expect(bad.withdraw({ linkId: 'l', userId: 'u' })).rejects.toBeInstanceOf(TrialStoreUnavailable)
+    const respond = (body: unknown) => (async () => new Response(JSON.stringify(body), { status: 200 })) as unknown as typeof fetch
+    expect(await createTrialLinkFetchClient(respond({ ok: true, status: 'withdrawn' })).withdraw('l')).toEqual({ ok: false, code: 'store_unavailable' })
+    const good = { ok: true, status: 'withdrawn', linkId: 'l', withdrawnAt: T, replayed: false }
+    expect(await createTrialLinkFetchClient(respond(good)).withdraw('l')).toEqual(good)
   })
   it('fetch 클라이언트: 맨 ok · 필드 누락 성공은 store_unavailable, 올바른 성공은 통과', async () => {
     const respond = (body: unknown) => (async () => new Response(JSON.stringify(body), { status: 200 })) as unknown as typeof fetch

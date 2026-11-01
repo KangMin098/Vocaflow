@@ -1,10 +1,10 @@
 // apps/web/src/lib/textfit/trial-link-store.ts
 //
-// 체험 연결 저장소 — `fit_trial_*` 좁은 SECURITY DEFINER RPC 7개만 부르는 어댑터(T-0359).
+// 체험 연결 저장소 — `fit_trial_*` 좁은 SECURITY DEFINER RPC 8개만 부르는 어댑터(T-0359).
 //   SQL 제안: output/claude-team/r0-trial-account-bridge/proposed.apply.sql(미적용).
 //
 // 서비스 클라이언트는 **목적 한정**이다: analytics 이벤트 라우트와 같은 방식으로 만들되
-//   (createServiceClient(url, key, { auth: { persistSession: false } })) 밖으로는 `rpc` 7개만 내보낸다.
+//   (createServiceClient(url, key, { auth: { persistSession: false } })) 밖으로는 `rpc` 8개만 내보낸다.
 //   `createAdminClient` 는 쓰지 않는다 — 그 계약은 requireAdmin 을 전제한다.
 //   이 팩토리는 서버 관문 · 출처 · 쿠키 검사(필요하면 getUser) 뒤에만 불린다(trial-link-server 가 보장).
 //
@@ -42,6 +42,12 @@ export interface StoreClaimRow {
   record_id: string | null
 }
 
+export interface StoreWithdrawRow {
+  replayed: boolean
+  link_id: string
+  withdrawn_at: string
+}
+
 export interface StoreLinkedRow {
   record_id: string
   link_id: string
@@ -76,6 +82,7 @@ export interface TrialLinkStore {
   }): Promise<StoreOutcome<StoreClaimRow>>
   decline(a: { pendingHash: string; userId: string }): Promise<StoreOutcome<object>>
   abandon(a: { headHash: string }): Promise<StoreOutcome<object>>
+  withdraw(a: { linkId: string; userId: string }): Promise<StoreOutcome<StoreWithdrawRow>>
   result(a: { userId: string }): Promise<StoreOutcome<{ records: StoreLinkedRow[] }>>
 }
 
@@ -94,6 +101,7 @@ export const TRIAL_LINK_RPCS = [
   'fit_trial_claim',
   'fit_trial_decline',
   'fit_trial_abandon',
+  'fit_trial_withdraw',
   'fit_trial_result',
 ] as const
 type TrialRpcName = (typeof TRIAL_LINK_RPCS)[number]
@@ -121,6 +129,9 @@ export const isSummaryRow: Guard = (d) =>
 
 export const isClaimRow: Guard = (d) =>
   typeof d.replayed === 'boolean' && isStr(d.link_id) && isTime(d.linked_at) && (d.record_id === null || isStr(d.record_id))
+
+export const isWithdrawRow: Guard = (d) =>
+  typeof d.replayed === 'boolean' && isStr(d.link_id) && isTime(d.withdrawn_at)
 
 const isLinkedRow = (r: unknown): boolean => {
   if (typeof r !== 'object' || r === null) return false
@@ -184,6 +195,7 @@ export function createRpcTrialLinkStore(rpc: TrialRpc): TrialLinkStore {
       }, isClaimRow),
     decline: (a) => call(rpc, 'fit_trial_decline', { p_pending_hash: a.pendingHash, p_user: a.userId }, isEmptyOk),
     abandon: (a) => call(rpc, 'fit_trial_abandon', { p_head_hash: a.headHash }, isEmptyOk),
+    withdraw: (a) => call(rpc, 'fit_trial_withdraw', { p_link: a.linkId, p_user: a.userId }, isWithdrawRow),
     result: (a) => call(rpc, 'fit_trial_result', { p_user: a.userId }, isResultRows),
   }
 }

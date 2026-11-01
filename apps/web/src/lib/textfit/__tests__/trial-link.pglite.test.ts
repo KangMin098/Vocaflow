@@ -32,6 +32,7 @@ const SIGS: Record<string, string> = {
   fit_trial_claim: 'p_pending_hash => $1::text, p_user => $2::uuid, p_consent_version => $3::text, p_consent_scope => $4::text',
   fit_trial_decline: 'p_pending_hash => $1::text, p_user => $2::uuid',
   fit_trial_abandon: 'p_head_hash => $1::text',
+  fit_trial_withdraw: 'p_link => $1::uuid, p_user => $2::uuid',
   fit_trial_result: 'p_user => $1::uuid',
 }
 
@@ -460,3 +461,78 @@ describe.sequential('prepare · 동의 · 청구', () => {
     expect((await br.prepare()).body.code).toBe('chain_frozen')
   })
 })
+
+describe.sequential('S03 철회(비파괴 분리)', () => {
+  async function linked() {
+    const br = new Browser()
+    await br.record(2)
+    br.user = A
+    await br.prepare()
+    const handle = br.jar.get(TRIAL_PENDING_COOKIE)!
+    const c = await br.claim()
+    return { br, handle, linkId: c.body.linkId as string, recordId: c.body.recordId as string }
+  }
+
+  it('소유자 철회 → records.user_id NULL · withdrawn_at 1회 · 원장 · 첫 소비자 · 체인 종단 보존, GET 에서 숨김', async () => {
+    const { br, linkId, recordId } = await linked()
+    const [before] = await q<Record<string, unknown>>('select user_id, pending_hash, consented_at::text t, anon_token_hash, record_id from public.fit_trial_claims')
+    const w = await br.call('POST', { op: 'withdraw', linkId })
+    expect(w.status).toBe(200)
+    expect(w.body).toMatchObject({ ok: true, status: 'withdrawn', linkId, replayed: false })
+    expect(w.setCookies).toHaveLength(0)
+    expect(await owned(A)).toBe(0)
+    expect(await q('select id from public.fit_trial_records where id=$1 and user_id is null', [recordId])).toHaveLength(1)
+    const [after] = await q<Record<string, unknown>>('select user_id, pending_hash, consented_at::text t, anon_token_hash, record_id from public.fit_trial_claims')
+    expect(after).toEqual(before)
+    expect((await q<{ s: string }>('select status s from public.fit_trial_chains'))[0].s).toBe('claimed')
+    expect((await q<{ c: string | null }>('select consumed_at::text c from public.fit_trial_pending'))[0].c).not.toBeNull()
+    expect((await br.call('GET')).body).toEqual({ ok: true, records: [] })
+  })
+
+  it('같은 소유자 반복은 무해(replayed · 처음 시각) · 다른 계정 거부 · 없는 링크 · 잘못된 linkId', async () => {
+    const { br, linkId } = await linked()
+    const first = await br.call('POST', { op: 'withdraw', linkId })
+    const again = await br.call('POST', { op: 'withdraw', linkId })
+    expect(again.body).toMatchObject({ ok: true, replayed: true, withdrawnAt: first.body.withdrawnAt })
+    const [n] = await q<{ n: number }>('select count(*)::int n from public.fit_trial_claims where withdrawn_at is not null')
+    expect(n.n).toBe(1)
+    expect((await new Browser(B).call('POST', { op: 'withdraw', linkId })).body.code).toBe('link_other_account')
+    expect((await br.call('POST', { op: 'withdraw', linkId: '33333333-3333-4333-8333-333333333333' })).body.code).toBe('link_missing')
+    expect((await br.call('POST', { op: 'withdraw', linkId: 'nope' })).body.code).toBe('bad_request')
+    expect((await br.call('POST', { op: 'withdraw', linkId, userId: A })).body.code).toBe('bad_request')
+    expect((await new Browser(null).call('POST', { op: 'withdraw', linkId })).body.code).toBe('unauthenticated')
+  })
+
+  it('다른 계정의 철회 시도는 소유자 연결을 바꾸지 않는다', async () => {
+    const { linkId } = await linked()
+    await new Browser(B).call('POST', { op: 'withdraw', linkId })
+    expect(await owned(A)).toBe(1)
+    expect(await q('select id from public.fit_trial_claims where withdrawn_at is not null')).toHaveLength(0)
+  })
+
+  it('철회 뒤 claim 재생은 link_withdrawn — linked 아님 · 재연결 없음, 다른 계정은 already_linked_other', async () => {
+    const { br, handle, linkId } = await linked()
+    await br.call('POST', { op: 'withdraw', linkId })
+    br.jar.set(TRIAL_PENDING_COOKIE, handle)
+    const r = await br.claim()
+    expect(r.body).toEqual({ ok: false, code: 'link_withdrawn' })
+    expect(await owned(A)).toBe(0)
+    const thief = new Browser(B)
+    thief.jar.set(TRIAL_PENDING_COOKIE, handle)
+    expect((await thief.claim()).body.code).toBe('already_linked_other')
+    expect(await owned(B)).toBe(0)
+    br.jar.set(TRIAL_PENDING_COOKIE, handle)
+    expect((await br.prepare()).body.code).toBe('pending_missing')
+  })
+
+  it('withdraw RPC 는 service_role 만 · DELETE 문 없음', async () => {
+    for (const role of ['anon', 'authenticated']) {
+      const [r] = await q<{ a: boolean }>(`select has_function_privilege($1, 'public.fit_trial_withdraw(uuid,uuid)', 'execute') a`, [role])
+      expect(r.a).toBe(false)
+    }
+    const [s] = await q<{ a: boolean }>(`select has_function_privilege('service_role', 'public.fit_trial_withdraw(uuid,uuid)', 'execute') a`)
+    expect(s.a).toBe(true)
+    expect(fs.readFileSync(SQL, 'utf8').replace(/--.*$/gm, '')).not.toMatch(/\b(delete|drop|truncate)\b/i)
+  })
+})
+
