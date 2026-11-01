@@ -1,16 +1,11 @@
 {
-  "observed_at": "2026-11-01T11:18:07.517Z",
-  "head": "d6be705716faf38e33fcd366e3b9ba9f711d9246",
+  "observed_at": "2026-11-01T11:23:48.971Z",
+  "head": "a407dfb7cb26b56f0ee88b7c1394f54e2ed95a22",
   "ui_sources_dirty": [
-    "M apps/web/src/components/textfit/ReadingTrial.tsx",
-    " M apps/web/src/lib/textfit/__tests__/__snapshots__/profile.test.ts.snap",
-    " M apps/web/src/lib/textfit/__tests__/trial-link-server.test.ts",
+    "M apps/web/src/lib/textfit/__tests__/trial-link-server.test.ts",
     " M apps/web/src/lib/textfit/__tests__/trial-link.pglite.test.ts",
-    " M apps/web/src/lib/textfit/trial-link-contract.ts",
     " M apps/web/src/lib/textfit/trial-link-server.ts",
-    " M apps/web/src/lib/textfit/trial-link-store.ts",
-    "?? apps/web/src/components/textfit/TrialLinkConsent.tsx",
-    "?? apps/web/src/components/textfit/__tests__/trial-link-consent.test.tsx"
+    " M apps/web/src/lib/textfit/trial-link-store.ts"
   ],
   "scope": "isolated component harness; TrialLinkClient doubled; NOT real Auth/DB/route/usability",
   "total": 74,
@@ -594,11 +589,11 @@
     },
     {
       "file": "pc-1280-11-trial-on-record-failed.png",
-      "sha256": "981fd0407763cf60563f3387c0a049d66ee8b97ce9abe57afc7bbca9683b98f7"
+      "sha256": "9967195c1e4c8f301c94478c11a669218bb5fa56f7bec017c28bc8c763083c23"
     },
     {
       "file": "pc-1280-12-trial-on-saved.png",
-      "sha256": "be25e642d2156eac1e357cdca361afb769319e6850fdf4a7aeca27efc705b0a6"
+      "sha256": "f0248443e63523353451fd161e9ddc59b6fe7ee574634a06b87843858b2dac54"
     },
     {
       "file": "pc-1440-1-start.png",
@@ -642,11 +637,11 @@
     },
     {
       "file": "pc-1440-11-trial-on-record-failed.png",
-      "sha256": "959e135f952ea347877705ca99473beb58cc7c68c12a67a64fd1b87ca062d39a"
+      "sha256": "2355101dc7c458a11b59eab1807468d72522c7ec4f819ff555957cfd0603c1f7"
     },
     {
       "file": "pc-1440-12-trial-on-saved.png",
-      "sha256": "03e07c119e157074e0e025e8b4ba4a7e6e4f70df6e13be84ede54d04ca591cbe"
+      "sha256": "584f4e542a887c0e65aec529ba2b41b3b7291909c5d76f2ef7284be1ed1b3a61"
     }
   ]
 }
