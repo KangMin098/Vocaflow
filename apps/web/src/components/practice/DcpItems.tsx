@@ -6,7 +6,7 @@
 
 'use client'
 
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { ChevronDown, ChevronUp } from 'lucide-react'
 
 import type { DcpChoicePayload, DcpInsertPayload, DcpOrderPayload } from '@/lib/learner/dcp'
@@ -87,28 +87,82 @@ function MoveButton({ dir, disabled, onClick }: { dir: 'up' | 'down'; disabled: 
 
 // ────────────────────────────────────────────────────────────
 // insert — remaining 사이 슬롯에 insert_sentence 삽입 위치 선택
+//
+// 슬롯을 고르면 **그 자리에 넣어 읽은 모습**(앞 문장 · 넣은 문장 · 뒤 문장)을 바로 보여 준다.
+// 학습자가 제안한 위치를 읽어 보는 탐색일 뿐이다 — 맞았는지 · 등록 정답 위치 · 설명 · 점수 · 저장 · 자동 제출 없음.
+// 제출은 그대로 {position} 한 번.
 // ────────────────────────────────────────────────────────────
+
+/** 고른 위치가 묶이는 대상 — 문항(없으면 payload) · payload 객체 · 실제로 보이는 글. 하나라도 바뀌면 선택은 무효. */
+export interface DcpInsertBinding {
+  identity: unknown
+  payload: unknown
+  insert: string
+  remaining: string
+}
+
+/** 깨진 payload 도 그리기만 한다 — 없는 문장을 만들지 않는다(배열이 아니면 빈 글 · 문자열 아닌 칸은 빈 문장). */
+export function insertView(payload: DcpInsertPayload | null | undefined): { remaining: string[]; insert: string } {
+  const raw = payload && Array.isArray(payload.remaining) ? payload.remaining : []
+  return {
+    remaining: raw.map((s) => (typeof s === 'string' ? s : '')),
+    insert: payload && typeof payload.insert_sentence === 'string' ? payload.insert_sentence : '',
+  }
+}
+
+export function sameInsertBinding(a: DcpInsertBinding, b: DcpInsertBinding): boolean {
+  return a.identity === b.identity && a.payload === b.payload && a.insert === b.insert && a.remaining === b.remaining
+}
+
+/** 고른 자리의 앞 · 뒤 문장. 첫 자리면 앞이, 마지막 자리면 뒤가 null — 빈 문장도 없는 것으로 친다. */
+export function proposedContext(remaining: string[], position: number): { before: string | null; after: string | null } {
+  const at = (i: number) => {
+    const s = remaining[i]
+    return typeof s === 'string' && s.trim() ? s : null
+  }
+  return { before: position > 0 ? at(position - 1) : null, after: at(position) }
+}
+
 export function DcpInsertItem({
   payload,
   submitting,
   onSubmit,
+  itemIdentity,
 }: {
   payload: DcpInsertPayload
   submitting: boolean
   onSubmit: (answer: { position: number }) => void
+  /** 부모가 넘기는 문항 객체 — 없으면(직접 호출) payload 가 대신한다. */
+  itemIdentity?: unknown
 }) {
-  const { remaining, insert_sentence } = payload
-  const [pos, setPos] = useState<number | null>(null)
+  const { remaining, insert } = insertView(payload)
+  const binding: DcpInsertBinding = {
+    identity: itemIdentity ?? payload,
+    payload,
+    insert,
+    remaining: JSON.stringify(remaining),
+  }
+  const [picked, setPicked] = useState<{ binding: DcpInsertBinding; pos: number } | null>(null)
+  // 다른 문항 · 같은 id 의 새 판본 · 글이 바뀌면 첫 렌더부터 선택이 없다(effect 뒤가 아니라 렌더 중에 비운다).
+  // 같은 문항 그대로의 재렌더(채점 실패 포함)는 묶음이 같아 남는다.
+  const live = picked !== null && sameInsertBinding(picked.binding, binding)
+  if (picked !== null && !live) setPicked(null)
+  const pos = live ? picked.pos : null
+  // 예전 렌더의 핸들러는 지금 묶음과 다르면 아무것도 하지 않는다.
+  const current = useRef(binding)
+  current.current = binding
+  const isCurrent = (b: DcpInsertBinding) => sameInsertBinding(b, current.current)
+
   // 슬롯 0..remaining.length (각 문장 앞 + 마지막 뒤)
   const slots = Array.from({ length: remaining.length + 1 }, (_, i) => i)
 
   return (
     <div className="flex flex-col gap-3">
-      <p className="font-body text-[13px] text-[var(--t2)]">아래 문장이 들어갈 위치를 고르세요.</p>
+      <p className="break-keep font-body text-[13px] text-[var(--t2)]">아래 문장이 들어갈 위치를 고르세요.</p>
       <div
-        className="rounded-[var(--r-md)] border border-[var(--p)] bg-[var(--p-light)] p-3 font-body text-[13px] font-[600] leading-relaxed text-[var(--t1)]"
+        className="rounded-[var(--r-md)] border border-[var(--p)] bg-[var(--p-light)] p-3 font-body text-[13px] font-[600] leading-relaxed text-[var(--t1)] [overflow-wrap:anywhere]"
       >
-        {insert_sentence}
+        {insert}
       </div>
 
       <div className="flex flex-col gap-1">
@@ -117,11 +171,13 @@ export function DcpInsertItem({
             <SlotButton
               selected={pos === slot}
               disabled={submitting}
-              onClick={() => setPos(slot)}
+              onClick={() => {
+                if (isCurrent(binding)) setPicked({ binding, pos: slot })
+              }}
               index={slot}
             />
             {slot < remaining.length && (
-              <p className="rounded-[var(--r-sm)] bg-[var(--bg)] px-3 py-2 font-body text-[13px] leading-relaxed text-[var(--t1)]">
+              <p className="rounded-[var(--r-sm)] bg-[var(--bg)] px-3 py-2 font-body text-[13px] leading-relaxed text-[var(--t1)] [overflow-wrap:anywhere]">
                 {remaining[slot]}
               </p>
             )}
@@ -129,8 +185,64 @@ export function DcpInsertItem({
         ))}
       </div>
 
-      <SubmitButton disabled={submitting || pos === null} onClick={() => pos !== null && onSubmit({ position: pos })} />
+      <div aria-live="polite" data-testid="dcp-insert-preview-region">
+        {pos !== null && <InsertProposedContext remaining={remaining} insert={insert} position={pos} />}
+      </div>
+
+      <SubmitButton
+        disabled={submitting || pos === null}
+        onClick={() => {
+          if (pos !== null && isCurrent(binding)) onSubmit({ position: pos })
+        }}
+      />
     </div>
+  )
+}
+
+/** 고른 위치에 넣어 읽은 모습 — 앞 문장(있으면) · 넣은 문장 · 뒤 문장(있으면) 순서. 정답 여부는 말하지 않는다. */
+export function InsertProposedContext({ remaining, insert, position }: { remaining: string[]; insert: string; position: number }) {
+  const { before, after } = proposedContext(remaining, position)
+  const first = position === 0
+  const last = position >= remaining.length
+  return (
+    <figure
+      data-testid="dcp-insert-preview"
+      data-position={position}
+      className="flex flex-col gap-2 rounded-[var(--r-md)] border border-dashed border-[var(--bd)] bg-[var(--bg)] p-3"
+    >
+      <figcaption className="break-keep font-display text-[12px] font-[700] text-[var(--t2)]">
+        내가 고른 위치({position + 1}번째)에 넣어 읽기
+      </figcaption>
+      <ol className="flex flex-col gap-1.5 font-body text-[13px] leading-relaxed">
+        {before !== null ? (
+          <li data-part="before" className="text-[var(--t2)] [overflow-wrap:anywhere]">
+            <span className="sr-only">앞 문장: </span>
+            {before}
+          </li>
+        ) : (
+          <li data-part="start" className="break-keep font-display text-[12px] text-[var(--t3)]">
+            {first ? '글의 첫 자리 — 앞 문장 없음' : '앞 문장 없음'}
+          </li>
+        )}
+        <li
+          data-part="inserted"
+          className="border-l-[3px] border-[var(--p)] pl-2 font-[600] text-[var(--t1)] [overflow-wrap:anywhere]"
+        >
+          <span className="mr-1.5 break-keep font-display text-[11px] font-[700] text-[var(--on-p-tint)]">넣은 문장</span>
+          {insert || <span className="font-display text-[12px] font-[400] text-[var(--t3)]">(삽입 문장 없음)</span>}
+        </li>
+        {after !== null ? (
+          <li data-part="after" className="text-[var(--t2)] [overflow-wrap:anywhere]">
+            <span className="sr-only">뒤 문장: </span>
+            {after}
+          </li>
+        ) : (
+          <li data-part="end" className="break-keep font-display text-[12px] text-[var(--t3)]">
+            {last ? '글의 마지막 자리 — 뒤 문장 없음' : '뒤 문장 없음'}
+          </li>
+        )}
+      </ol>
+    </figure>
   )
 }
 
