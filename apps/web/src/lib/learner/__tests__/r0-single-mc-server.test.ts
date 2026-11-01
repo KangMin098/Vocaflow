@@ -64,6 +64,7 @@ class FakeDb {
         if (prior) {
           const same =
             JSON.stringify(prior.response) === JSON.stringify(args.p_response) &&
+            prior.content_hash === args.p_content_hash &&
             prior.answered_at === args.p_answered_at &&
             prior.is_correct === args.p_is_correct
           outcome = same ? 'duplicate' : 'conflict'
@@ -73,6 +74,7 @@ class FakeDb {
             client_mutation_id: args.p_mutation,
             item_ref: args.p_item_ref,
             task_key: args.p_task_key,
+            content_hash: args.p_content_hash,
             phase: args.p_phase,
             help_level: args.p_help_level,
             is_correct: args.p_is_correct,
@@ -339,6 +341,65 @@ describe('경쟁 · 유실 · 재읽기', () => {
     db.failReads = true
     expect((await submitR0SingleMc(REQ, deps(db).d)).status).toBe('unavailable')
     expect(db.rpcCalls).toHaveLength(0)
+  })
+})
+
+describe('F01 저장 당시 자료 해시 결속', () => {
+  const H2 = 'k'.repeat(64)
+  const withHash = (h: string) => async () => ({ ...ENTRY, contentHash: h })
+
+  it('같은 이름표 · 같은 선택이어도 저장 해시 H1 ≠ 현재 H2 → 재전송은 conflict · 새 쓰기 0', async () => {
+    const db = new FakeDb()
+    await submitR0SingleMc(REQ, deps(db).d)
+    const calls = db.rpcCalls.length
+    const r = await submitR0SingleMc(REQ, deps(db, { lookupManifest: withHash(H2) }).d)
+    expect(r).toEqual({ status: 'conflict' })
+    expect(db.rpcCalls.length).toBe(calls)
+    expect(db.rows).toHaveLength(1)
+    expect(db.rows[0].content_hash).toBe(ENTRY.contentHash)
+  })
+
+  it('동시 경쟁: 다른 해시로 들어온 요청은 RPC conflict 뒤 재읽기로도 성공이 되지 않는다', async () => {
+    const db = new FakeDb()
+    let release!: () => void
+    db.gate = new Promise((r) => (release = r))
+    const p1 = submitR0SingleMc(REQ, deps(db).d)
+    const p2 = submitR0SingleMc(REQ, deps(db, { lookupManifest: withHash(H2) }).d)
+    await new Promise((r) => setTimeout(r, 0))
+    release()
+    const [r1, r2] = await Promise.all([p1, p2])
+    expect(r1.status).toBe('stored')
+    expect(r2).toEqual({ status: 'conflict' })
+    expect(db.rows).toHaveLength(1)
+    expect(db.rows[0].content_hash).toBe(ENTRY.contentHash)
+  })
+
+  it('대조: 같은 해시 H1 재전송은 원래 영수증 그대로', async () => {
+    const db = new FakeDb()
+    const first = await submitR0SingleMc(REQ, deps(db).d)
+    const again = await submitR0SingleMc(REQ, deps(db, { lookupManifest: withHash(ENTRY.contentHash) }).d)
+    expect(again).toEqual({ ...first, replayed: true })
+    expect(db.rpcCalls).toHaveLength(1)
+  })
+
+  it('저장 해시가 없거나 깨진 행은 영수증이 아니다(재전송 conflict · 상태 mismatched)', async () => {
+    const db = new FakeDb()
+    await submitR0SingleMc(REQ, deps(db).d)
+    db.rows[0].content_hash = null
+    expect((await submitR0SingleMc(REQ, deps(db).d)).status).toBe('conflict')
+    expect(await readR0SingleMcStatus({ attemptSessionId: S1 }, deps(db).d)).toEqual({ status: 'mismatched' })
+  })
+
+  it('상태 · 이력은 현재 목록이 H2 여도 저장된 H1 영수증을 그대로(재채점 없음)', async () => {
+    const db = new FakeDb()
+    const first = await submitR0SingleMc(REQ, deps(db).d)
+    const d2 = deps(db, { lookupManifest: withHash(H2) }).d
+    const st = await readR0SingleMcStatus({ attemptSessionId: S1 }, d2)
+    const h = await listR0SingleMcHistory(d2)
+    if (first.status !== 'stored') throw new Error()
+    expect(st).toEqual({ status: 'stored', receipt: first.receipt })
+    expect(h).toEqual({ status: 'ok', receipts: [first.receipt], malformed: 0 })
+    expect(db.rows[0].content_hash).toBe(ENTRY.contentHash)
   })
 })
 

@@ -16,6 +16,8 @@ import { g2Writer, type AttemptWrite, type WriteOutcome } from '@/lib/knowledge/
 export interface StoredAttemptRow {
   item_ref: unknown
   task_key: unknown
+  /** 저장 당시의 자료 해시(불변) — 재전송 · 충돌 정리에서 현재 목록 해시와 비교한다 */
+  content_hash: unknown
   phase: unknown
   help_level: unknown
   is_correct: unknown
@@ -34,7 +36,7 @@ export interface R0McStore {
   listOwn(a: { userId: string; taskKey: string; limit: number }): Promise<StoredAttemptRow[]>
 }
 
-const COLUMNS = 'item_ref, task_key, phase, help_level, is_correct, answered_at, synthetic, application_id, response'
+const COLUMNS = 'item_ref, task_key, content_hash, phase, help_level, is_correct, answered_at, synthetic, application_id, response'
 
 export function createR0McStore(db: SupabaseClient): R0McStore {
   const writer = g2Writer(db, { atomic: true })

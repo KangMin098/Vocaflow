@@ -154,9 +154,19 @@ function sameRevisions(a: R0McRevisions, b: R0McRevisions): boolean {
   return REV_KEYS.every((k) => a[k] === b[k])
 }
 
-/** 저장된 행 → 영수증. 모양이 하나라도 어긋나면 null(저장됐다고 말하지 않는다). 현재 목록으로 재채점하지 않는다 */
+const HASH_RE = /^[A-Za-z0-9._:-]{1,128}$/
+
+/** 저장된 행 → 영수증 + 저장 당시 자료 해시. 모양이 하나라도 어긋나면 null. 현재 목록으로 재채점하지 않는다 */
+export function parseStoredRow(row: StoredAttemptRow | null): { receipt: R0McReceipt; contentHash: string } | null {
+  if (!row || typeof row.content_hash !== 'string' || !HASH_RE.test(row.content_hash)) return null
+  const receipt = receiptFromRow(row)
+  return receipt ? { receipt, contentHash: row.content_hash } : null
+}
+
+/** 저장된 행 → 영수증(해시 검증은 parseStoredRow). 모양이 하나라도 어긋나면 null(저장됐다고 말하지 않는다) */
 export function receiptFromRow(row: StoredAttemptRow | null): R0McReceipt | null {
   if (!row || !isObj(row.response)) return null
+  if (typeof row.content_hash !== 'string' || !HASH_RE.test(row.content_hash)) return null
   const r = row.response
   const ctx = r.r0_mc
   if (!isObj(ctx) || ctx.schema !== R0_MC_SCHEMA) return null
@@ -188,9 +198,12 @@ export function receiptFromRow(row: StoredAttemptRow | null): R0McReceipt | null
   }
 }
 
-/** 의미 비교 — 시각은 비교하지 않는다(동시 동일 요청의 serverNow 차이를 같은 영수증으로 정리) */
-function sameSemantic(rc: R0McReceipt, req: R0McSubmitRequest, entry: R0McManifestEntry): boolean {
+/** 의미 비교 — 시각은 비교하지 않는다(동시 동일 요청의 serverNow 차이를 같은 영수증으로 정리).
+ *  저장 당시 자료 해시가 현재 신뢰 목록의 해시와 정확히 같아야 한다 — 이름표가 같아도 내용이 바뀌었으면 conflict(F01) */
+function sameSemantic(stored: { receipt: R0McReceipt; contentHash: string }, req: R0McSubmitRequest, entry: R0McManifestEntry): boolean {
+  const rc = stored.receipt
   return (
+    stored.contentHash === entry.contentHash &&
     rc.attemptSessionId === req.attemptSessionId &&
     rc.materialId === req.materialId &&
     sameRevisions(rc.revisions, req.revisions) &&
@@ -240,18 +253,18 @@ export async function submitR0SingleMc(raw: unknown, deps: R0McDeps): Promise<R0
   }
 
   const clientMutationId = r0McMutationId(userId, req.attemptSessionId)
-  const readBack = async (): Promise<R0McReceipt | 'missing' | 'malformed' | 'error'> => {
+  const readBack = async (): Promise<{ receipt: R0McReceipt; contentHash: string } | 'missing' | 'malformed' | 'error'> => {
     const r = await safe(() => store.readOwn({ userId, clientMutationId }))
     if (!r.ok) return 'error'
     if (!r.v) return 'missing'
-    return receiptFromRow(r.v) ?? 'malformed'
+    return parseStoredRow(r.v) ?? 'malformed'
   }
 
   // 이미 같은 시도가 있으면 쓰지 않는다 — 같은 의미면 원래 영수증, 다르면 conflict
   const prior = await readBack()
   if (prior === 'error') return { status: 'unavailable' }
   if (prior === 'malformed') return { status: 'conflict' }
-  if (prior !== 'missing') return sameSemantic(prior, req, entry) ? { status: 'stored', receipt: prior, replayed: true } : { status: 'conflict' }
+  if (prior !== 'missing') return sameSemantic(prior, req, entry) ? { status: 'stored', receipt: prior.receipt, replayed: true } : { status: 'conflict' }
 
   const w: AttemptWrite = {
     userId,
@@ -293,7 +306,7 @@ export async function submitR0SingleMc(raw: unknown, deps: R0McDeps): Promise<R0
     return { status: 'unconfirmed' }
   }
   if (!sameSemantic(after, req, entry)) return { status: 'conflict' }
-  return { status: 'stored', receipt: after, replayed: dispatched !== 'inserted' }
+  return { status: 'stored', receipt: after.receipt, replayed: dispatched !== 'inserted' }
 }
 
 /** 한 시도의 상태 — 읽기만(세션 · 변경 · 노출 · 시도 0) */
