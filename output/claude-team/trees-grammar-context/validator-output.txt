@@ -1,0 +1,23 @@
+PASS input hash trees-recovered-independent-input.json
+PASS input hash TREES_INDEPENDENT_REVIEW.md
+PASS exactly one source row for item
+PASS payload preimage sha
+PASS answer-key preimage sha
+PASS artifact targets exact item
+PASS artifact records pinned preimages
+PASS artifact records pinned input hashes
+PASS original preserved verbatim
+PASS stem/answer/rule unchanged
+PASS options unchanged (none in source)
+PASS current_database_requeried=false, not applied, not eligible
+PASS only k.explanation_ko proposed, before matches
+PASS target is the first/only "those"
+PASS repaired sentence = single-token replacement
+PASS target distinct from later "that was not the case"
+PASS proposed explanation shows full repaired sentence
+PASS explains found + that-clause + concessive while
+PASS no singular-noun agreement claim
+PASS allowlisted descriptors only
+PASS no extra proposed keys
+
+RESULT pass=21 fail=0
