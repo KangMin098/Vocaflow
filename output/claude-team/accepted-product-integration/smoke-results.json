@@ -1,0 +1,177 @@
+{
+  "candidate_sha": "9b02e20a198eff2b7edd15ce7abc23c40492827c",
+  "observed_at": "2026-11-01T07:24:45.286Z",
+  "origin": "http://127.0.0.1:62670",
+  "scope": "isolated component smoke over real 127.0.0.1 HTTP; Auth/grade/record/supabase/router doubled; NOT real Auth/DB E2E or usability",
+  "bundle_sha256": {
+    "/index.html": "1702b5f400c628a0d1061b8465a6c5eb79fb1155da11d21e9cafdf0e1ca63983",
+    "/dist/app.js": "baef968e098d77a6c1869506b18b85b002d8b04aa7f6b0373de93f5fde107b99",
+    "/dist/app.css": "0bb37c52eb1eac5663c7be360effe7a78b53a16244522b72fd2e7a36222585b0",
+    "/dist/tw.css": "5a99b6f0d88016ecd338e73f61be17c668a357067a23be4f263f10ffd9dc3636"
+  },
+  "widths": {
+    "1280": {
+      "dcp": {
+        "url": "http://127.0.0.1:62670/index.html?c=dcp",
+        "focus": {
+          "tag": "BUTTON",
+          "label": "1번째 위치에 삽입",
+          "testid": null,
+          "text": "↳ 여기",
+          "outline": "solid 3px rgba(26, 23, 20, 0.62)",
+          "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+          "visible": true
+        },
+        "focus_ok": true,
+        "action": {
+          "parts": [
+            "before",
+            "inserted",
+            "after"
+          ],
+          "ok": true
+        },
+        "overflow_px": 0,
+        "page_errors": [],
+        "external_requests": [],
+        "pass": true
+      },
+      "pairflip": {
+        "url": "http://127.0.0.1:62670/index.html?c=pairflip",
+        "focus": {
+          "tag": "INPUT",
+          "label": null,
+          "testid": "pf-recall-draft",
+          "text": "",
+          "outline": "solid 2px rgba(0, 0, 0, 0)",
+          "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 0px, rgb(245, 158, 11) 0px 0px 0px 2px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+          "visible": true
+        },
+        "focus_ok": true,
+        "action": {
+          "mine": "아끼다",
+          "text": "내가 적은 뜻\n아끼다\n등록된 뜻\n소중히 여기다\n\n채점하지 않아요 — 두 뜻을 직접 견줘 보세요.",
+          "ok": true
+        },
+        "overflow_px": 0,
+        "page_errors": [],
+        "external_requests": [],
+        "pass": true
+      },
+      "claim": {
+        "url": "http://127.0.0.1:62670/index.html?c=claim",
+        "focus": {
+          "tag": "SELECT",
+          "label": null,
+          "testid": null,
+          "text": "",
+          "outline": "solid 2px rgb(15, 37, 64)",
+          "boxShadow": "none",
+          "visible": true
+        },
+        "focus_ok": true,
+        "action": {
+          "items": [
+            "찾음",
+            "놓침 · 다른 유형",
+            "판정 없음 · 해설 먼저"
+          ],
+          "ok": true
+        },
+        "overflow_px": 0,
+        "page_errors": [],
+        "external_requests": [],
+        "pass": true
+      }
+    },
+    "1440": {
+      "dcp": {
+        "url": "http://127.0.0.1:62670/index.html?c=dcp",
+        "focus": {
+          "tag": "BUTTON",
+          "label": "1번째 위치에 삽입",
+          "testid": null,
+          "text": "↳ 여기",
+          "outline": "solid 2px rgba(26, 23, 20, 0.608)",
+          "boxShadow": "rgba(255, 255, 255, 0.016) 0px 0px 0px 0px, rgba(15, 37, 64, 0.016) 0px 0px 0px 0.0345348px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+          "visible": true
+        },
+        "focus_ok": true,
+        "action": {
+          "parts": [
+            "before",
+            "inserted",
+            "after"
+          ],
+          "ok": true
+        },
+        "overflow_px": 0,
+        "page_errors": [],
+        "external_requests": [],
+        "pass": true
+      },
+      "pairflip": {
+        "url": "http://127.0.0.1:62670/index.html?c=pairflip",
+        "focus": {
+          "tag": "INPUT",
+          "label": null,
+          "testid": "pf-recall-draft",
+          "text": "",
+          "outline": "solid 2px rgba(0, 0, 0, 0)",
+          "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 0px, rgb(245, 158, 11) 0px 0px 0px 2px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+          "visible": true
+        },
+        "focus_ok": true,
+        "action": {
+          "mine": "아끼다",
+          "text": "내가 적은 뜻\n아끼다\n등록된 뜻\n소중히 여기다\n\n채점하지 않아요 — 두 뜻을 직접 견줘 보세요.",
+          "ok": true
+        },
+        "overflow_px": 0,
+        "page_errors": [],
+        "external_requests": [],
+        "pass": true
+      },
+      "claim": {
+        "url": "http://127.0.0.1:62670/index.html?c=claim",
+        "focus": {
+          "tag": "SELECT",
+          "label": null,
+          "testid": null,
+          "text": "",
+          "outline": "solid 2px rgb(15, 37, 64)",
+          "boxShadow": "none",
+          "visible": true
+        },
+        "focus_ok": true,
+        "action": {
+          "items": [
+            "찾음",
+            "놓침 · 다른 유형",
+            "판정 없음 · 해설 먼저"
+          ],
+          "ok": true
+        },
+        "overflow_px": 0,
+        "page_errors": [],
+        "external_requests": [],
+        "pass": true
+      }
+    }
+  },
+  "counts": {
+    "1280": {
+      "pass": 3,
+      "total": 3,
+      "page_errors": 0,
+      "external_requests": 0
+    },
+    "1440": {
+      "pass": 3,
+      "total": 3,
+      "page_errors": 0,
+      "external_requests": 0
+    }
+  },
+  "pass": true
+}

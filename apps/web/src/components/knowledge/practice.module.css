@@ -19,6 +19,7 @@
 .history { display: flex; flex-wrap: wrap; gap: 6px; }
 .history li { font-size: 12px; padding: 2px 8px; border-radius: 6px; border: 1px dashed var(--bd); color: var(--t2); }
 .history li[data-hit='true'] { border-style: solid; color: var(--t1); }
+.history li[data-grade='ungraded'] { border-style: dotted; font-style: italic; }
 
 .steps { display: grid; gap: 8px; }
 .steps li { display: flex; gap: 12px; align-items: flex-start; padding: 10px 12px; border-radius: 10px; border: 1px solid transparent; }

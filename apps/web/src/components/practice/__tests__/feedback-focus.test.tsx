@@ -72,7 +72,7 @@ describe('배선 — 기사 연습만 opt-in · 전이 함수로만 판정', () 
   const bridge = fs.readFileSync(path.resolve(__dirname, '../ArticlePracticeBridge.tsx'), 'utf8')
   it('기본 꺼짐 · 기사 다리만 켠다 · 교재 다리는 켜지 않는다', () => {
     expect(player).toContain('feedbackFocus = false,')
-    expect(bridge).toMatch(/\n\s+feedbackFocus\n/)
+    expect(bridge).toMatch(/\r?\n\s+feedbackFocus\r?\n/)
     expect(fs.readFileSync(path.resolve(__dirname, '../TextbookPracticeBridge.tsx'), 'utf8')).not.toContain('feedbackFocus')
   })
   it('제출 · 대기 중 이탈 · 성공/실패가 모두 nextFeedbackHandoff 를 거친다', () => {

@@ -79,7 +79,7 @@ export function PairFlipResultScreen({ result }: ResultScreenProps) {
         </section>
 
         {/* 학습 단어 리스트 */}
-        <PairFlipPairsList pairs={result.pairResults} />
+        <PairFlipPairsList pairs={result.pairResults} resultIdentity={result} />
 
         {/* 다음 액션 */}
         <PairFlipNextActionCard accuracy={accuracy} replay={replayConfigFrom(result)} />
