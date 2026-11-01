@@ -51,7 +51,7 @@ export function SendToClassButton({ classes, words, defaultTitle = '' }: Props) 
   const [busy, setBusy] = useState(false)
   const [sent, setSent] = useState<Delivery | null>(null)
   const [other, setOther] = useState<Delivery | null>(null)
-  const [error, setError] = useState<{ wordsKey: string; message: string } | null>(null)
+  const [error, setError] = useState<{ ctx: string; message: string } | null>(null)
   // 같은 프레임의 두 번째 클릭·Enter 는 state 가 바뀌기 전에 들어온다 — ref 로 막는다
   const inflight = useRef(false)
   const alive = useRef(true)
@@ -69,6 +69,8 @@ export function SendToClassButton({ classes, words, defaultTitle = '' }: Props) 
   const classId = pick === null ? (classes[0]?.id ?? '') : lost ? '' : pick
   const effectiveTitle = title.trim() || '단어 과제'
   latest.current = { wordsKey, classId, title: effectiveTitle }
+  // 오류는 학급 · 이름 · 낱말 전체 묶음에 붙는다 — 하나라도 바뀌면 그 오류는 지금 초안의 것이 아니다
+  const ctx = JSON.stringify([wordsKey, classId, effectiveTitle])
 
   if (words.length === 0) return null
 
@@ -124,7 +126,7 @@ export function SendToClassButton({ classes, words, defaultTitle = '' }: Props) 
       const message = thrown
         ? '보냈는지 확인하지 못했어요. 보낸 과제 목록을 확인한 뒤 다시 보내 주세요.'
         : (res?.error ?? '보내지 못했어요.')
-      setError({ wordsKey: snap.wordsKey, message })
+      setError({ ctx: JSON.stringify([snap.wordsKey, snap.classId, snap.title]), message })
       return
     }
     if (same) {
@@ -148,7 +150,7 @@ export function SendToClassButton({ classes, words, defaultTitle = '' }: Props) 
     )
   }
 
-  const shownError = error && error.wordsKey === wordsKey ? error.message : null
+  const shownError = error && error.ctx === ctx ? error.message : null
 
   return (
     <div className="flex flex-col gap-3">

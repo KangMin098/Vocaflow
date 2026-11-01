@@ -218,6 +218,31 @@ describe('SendToClassButton — 성공은 그 맥락에만', () => {
   })
 })
 
+describe('SendToClassButton — 실패도 그 맥락에만(F01)', () => {
+  for (const how of ['notok', 'throw'] as const) {
+    it(`C1/이름A 대기 → C2/이름B 로 바꾼 뒤 늦은 ${how} 는 C2/이름B 초안에 오류를 붙이지 않는다`, async () => {
+      await mount({ classes: [C1, C2], words: W1, defaultTitle: '이름A' })
+      await openBtn().click()
+      await sendBtn().click()
+      await select().selectOption('c2')
+      await titleInput().fill('이름B')
+      await settle(0, how)
+      await tick()
+      expect(await page.getByRole('alert').count()).toBe(0)
+      expect(await text()).not.toContain('보냈어요')
+      expect(await calls()).toEqual([{ classId: 'c1', title: '이름A', words: W1 }])
+      expect(await sendBtn().isEnabled()).toBe(true)
+      // 원래 맥락으로 되돌리면 그 실패가 다시 보인다(사라진 것이 아니라 그 맥락의 것)
+      await select().selectOption('c1')
+      await titleInput().fill('이름A')
+      expect(await page.getByRole('alert').count()).toBe(1)
+      await sendBtn().click()
+      await tick()
+      expect((await calls()).length).toBe(2)
+    })
+  }
+})
+
 describe('SendToClassButton — 한 번만 · 실패 · 재시도', () => {
   it('같은 프레임 이중 클릭은 action 1회', async () => {
     await mount({ classes: [C1], words: W1 })
