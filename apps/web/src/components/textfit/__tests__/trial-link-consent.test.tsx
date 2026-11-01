@@ -493,4 +493,30 @@ describe('TrialLinkConsent (마운트 · chromium)', () => {
     expect(await page.textContent('body')).toContain('이 계정에 연결했어요')
     await page.close()
   }, 60_000)
+
+  it('F02 — 다른 계정 대기(prepare) → 이 브라우저 연결 흐름 끝내기: abandon 1회 · 로컬 종료 문구 · 전역 단정 없음', async () => {
+    const page = await fresh('consent', { prepare: [{ ok: false, code: 'pending_other_account' }] })
+    await tid(page, 'trial-link-prepare').click()
+    await tid(page, 'trial-link-error').waitFor()
+    await tid(page, 'trial-link-abandon').focus()
+    await page.keyboard.press('Enter')
+    await tid(page, 'trial-link-abandoned').waitFor()
+    const t = (await tid(page, 'trial-link-abandoned').textContent()) ?? ''
+    expect(t).toContain('이 브라우저의 체험 연결 흐름을 끝냈어요')
+    expect(t).toContain('이미 계정에 연결된 기록이 있다면 그대로예요')
+    expect(t).not.toMatch(/아무것도 연결되지 않았|지웠어요|삭제했어요|해제했어요/)
+    expect(await calls(page)).toEqual(['prepare', 'abandon'])
+    await page.close()
+  }, 60_000)
+
+  it('F02 — 끝내기 요청 자체가 실패하면 결과 불명 유지(끝냈다고 말하지 않음 · 자동 재전송 0)', async () => {
+    const page = await fresh('consent', { prepare: [{ ok: false, code: 'pending_other_account' }], abandon: [{ __throw: true }] })
+    await tid(page, 'trial-link-prepare').click()
+    await tid(page, 'trial-link-abandon').click()
+    await tid(page, 'trial-link-unknown').waitFor()
+    expect(await tid(page, 'trial-link-abandoned').count()).toBe(0)
+    await settle(page)
+    expect(await calls(page)).toEqual(['prepare', 'abandon'])
+    await page.close()
+  }, 60_000)
 })

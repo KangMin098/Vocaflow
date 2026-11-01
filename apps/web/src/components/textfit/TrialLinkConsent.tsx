@@ -46,7 +46,7 @@ export const TRIAL_LINK_ERROR_COPY: Record<TrialLinkErrorCode, { text: string; r
   chain_closed: { text: '이 체험 기록은 이미 연결 · 거절 · 포기로 끝났어요.', retry: false },
   expired: { text: '연결 대기 시간이 지나 연결하지 않았어요.', retry: false },
   pending_missing: { text: '연결 대기 정보가 없어요. 기록 확인부터 다시 해 주세요.', retry: false },
-  pending_other_account: { text: '이 연결 대기는 다른 계정에서 시작됐어요. 그 계정으로 로그인하거나 이 연결을 그만둘 수 있어요.', retry: false },
+  pending_other_account: { text: '이 연결 대기는 다른 계정에서 시작됐어요. 그 계정으로 로그인하거나, 이 브라우저의 연결 흐름만 끝낼 수 있어요.', retry: false },
   already_linked_other: { text: '이 체험 기록은 이미 다른 계정에 연결돼 있어요. 이 계정에는 옮기지 않아요.', retry: false },
   consent_required: { text: '연결하려면 동의를 직접 선택해야 해요.', retry: false },
   link_missing: { text: '해제할 연결을 찾지 못했어요.', retry: false },
@@ -320,7 +320,7 @@ function ViewerConsent({ client }: { client: TrialLinkClient }) {
             )}
             {s.code === 'pending_other_account' && (
               <button type="button" onClick={() => void run('abandon')} className={BTN.secondary} data-testid="trial-link-abandon">
-                이 연결 그만두기
+                이 브라우저에서 연결 흐름 끝내기
               </button>
             )}
             <Link href={CONTINUE_HREF} prefetch={false} className={BTN.soft} data-testid="trial-link-continue">
@@ -354,7 +354,7 @@ function ViewerConsent({ client }: { client: TrialLinkClient }) {
       {s.kind === 'declined' && (
         <Done testid="trial-link-declined" text="연결하지 않았어요. 체험 기록은 이 계정에 붙지 않았고, 가입 · 학습은 그대로 이어져요." />
       )}
-      {s.kind === 'abandoned' && <Done testid="trial-link-abandoned" text="이 연결을 그만뒀어요. 아무것도 연결되지 않았어요." />}
+      {s.kind === 'abandoned' && <Done testid="trial-link-abandoned" text="이 브라우저의 체험 연결 흐름을 끝냈어요. 이미 계정에 연결된 기록이 있다면 그대로예요 — 이 동작은 연결을 해제하거나 지우지 않아요." />}
 
       {s.kind === 'linked' && (
         <div className="flex flex-col gap-3" data-testid="trial-link-linked" data-replayed={s.replayed ? '1' : '0'}>
