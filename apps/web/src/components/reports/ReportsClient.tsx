@@ -1,17 +1,22 @@
 // apps/web/src/components/reports/ReportsClient.tsx
 // 주간 Report Card 목록 + "이번 주 갱신"(server action). Calm UI · 격려 코멘트 Lora italic.
+// 목록을 읽지 못하면 빈 상태 대신 읽기 실패와 「다시 불러오기」(router.refresh · 읽기 전용)를 보여 준다.
 
 'use client'
 
-import { ArrowRight, CalendarRange, Clock, RefreshCw } from 'lucide-react'
+import { ArrowRight, CalendarRange, Clock, RefreshCw, RotateCcw } from 'lucide-react'
 import { Gwonjeom } from '@/components/ui/press/Gwonjeom'
 import Link from 'next/link'
 import Image from 'next/image'
 import { useRouter } from 'next/navigation'
-import { useState, useTransition } from 'react'
+import { useEffect, useRef, useState, useTransition } from 'react'
 
 import { composeActivityNote } from '@/lib/learner/report-note'
-import { generateWeeklyReport, type WeeklyReport } from '@/lib/learner/weekly-report'
+import {
+  generateWeeklyReport,
+  type RecentReportsRead,
+  type WeeklyReport,
+} from '@/lib/learner/weekly-report'
 
 const MODULE_LABEL: Record<string, string> = {
   flashcard: 'Flashcard',
@@ -22,10 +27,23 @@ const MODULE_LABEL: Record<string, string> = {
   dictation: 'Dictation',
 }
 
-export function ReportsClient({ reports }: { reports: WeeklyReport[] }) {
+export function ReportsClient({ read }: { read: RecentReportsRead }) {
   const router = useRouter()
   const [pending, startTransition] = useTransition()
+  const [reloading, startReload] = useTransition()
   const [error, setError] = useState<string | null>(null)
+  // 같은 프레임의 두 번째 클릭은 transition 의 pending 이 그려지기 전이라 버튼이 아직 살아 있다.
+  const reloadLatch = useRef(false)
+
+  /** 서버 읽기만 다시 한다(router.refresh) — 리포트를 만들거나 저장하지 않는다. 결과는 새 read prop 이 대신한다. */
+  function reload() {
+    if (reloadLatch.current) return
+    reloadLatch.current = true
+    startReload(() => router.refresh())
+  }
+  useEffect(() => {
+    if (!reloading) reloadLatch.current = false
+  }, [reloading])
 
   function refresh() {
     setError(null)
@@ -49,6 +67,7 @@ export function ReportsClient({ reports }: { reports: WeeklyReport[] }) {
           <h1 className="font-editorial text-[20px] font-[800] text-[var(--t1)]">주간 리포트</h1>
           <p className="font-body text-[12px] text-[var(--t2)]">주마다 학습을 차분히 돌아봐요</p>
         </div>
+        {read.status !== 'unauthenticated' && (
         <button
           type="button"
           onClick={refresh}
@@ -59,6 +78,7 @@ export function ReportsClient({ reports }: { reports: WeeklyReport[] }) {
           <RefreshCw size={13} strokeWidth={2} className={pending ? 'animate-spin' : ''} aria-hidden />
           {pending ? '갱신 중…' : '이번 주 갱신'}
         </button>
+        )}
         <Image src="/illustrations/tines/scene-report-analysis-v1.webp" alt="" width={1200} height={800} sizes="320px" className="account-reference__scene hidden lg:block" />
       </header>
 
@@ -68,7 +88,9 @@ export function ReportsClient({ reports }: { reports: WeeklyReport[] }) {
         </p>
       )}
 
-      {reports.length === 0 ? (
+      {read.status !== 'ok' ? (
+        <ReadFailure status={read.status} reloading={reloading} onReload={reload} />
+      ) : read.reports.length === 0 ? (
         <div className="flex flex-col items-center gap-3 rounded-[var(--r-lg)] border border-[var(--bd)] bg-[var(--bg)] px-6 py-16 text-center">
           <span className="select-none text-4xl" aria-hidden>
             🗓️
@@ -94,7 +116,7 @@ export function ReportsClient({ reports }: { reports: WeeklyReport[] }) {
       ) : (
         <>
           <ul className="flex flex-col gap-4">
-            {reports.map((r) => (
+            {read.reports.map((r) => (
               <li key={r.week_start}>
                 <ReportCard report={r} />
               </li>
@@ -110,6 +132,55 @@ export function ReportsClient({ reports }: { reports: WeeklyReport[] }) {
           </Link>
         </>
       )}
+    </div>
+  )
+}
+
+/** 읽기 실패 — 「리포트 없음」이라고 말하지 않는다. 로그인 확인 실패면 저장된 리포트를 하나도 보이지 않는다. */
+function ReadFailure({
+  status,
+  reloading,
+  onReload,
+}: {
+  status: 'unauthenticated' | 'error'
+  reloading: boolean
+  onReload: () => void
+}) {
+  return (
+    <div
+      data-testid="reports-read-failure"
+      data-status={status}
+      className="flex flex-col items-center gap-3 rounded-[var(--r-lg)] border border-[var(--bd)] bg-[var(--bg)] px-6 py-12 text-center"
+    >
+      <p role="alert" className="font-display text-[15px] font-[700] text-[var(--t1)] [word-break:keep-all]">
+        {status === 'unauthenticated'
+          ? '로그인을 확인하지 못해 리포트를 불러오지 못했어요'
+          : '리포트를 불러오지 못했어요'}
+      </p>
+      <p className="font-body text-[13px] leading-relaxed text-[var(--t2)] [word-break:keep-all]">
+        리포트가 없다는 뜻은 아니에요. 다시 불러오기는 저장된 리포트를 읽기만 하고 새로 만들지 않아요.
+      </p>
+      <div className="flex flex-wrap items-center justify-center gap-2">
+        <button
+          type="button"
+          onClick={onReload}
+          disabled={reloading}
+          aria-busy={reloading}
+          data-testid="reports-read-retry"
+          className="inline-flex min-h-[44px] items-center gap-2 rounded-[var(--r-md)] bg-[var(--ju)] px-4 py-2 font-display text-[13px] font-[700] text-[var(--on-ju)] disabled:opacity-60"
+        >
+          <RotateCcw size={14} strokeWidth={2.2} className={reloading ? 'animate-spin motion-reduce:animate-none' : ''} aria-hidden />
+          {reloading ? '불러오는 중…' : '다시 불러오기'}
+        </button>
+        {status === 'unauthenticated' && (
+          <Link
+            href="/login?next=/reports"
+            className="inline-flex min-h-[44px] items-center gap-2 rounded-[var(--r-md)] border border-[var(--bd)] px-4 py-2 font-display text-[13px] font-[700] text-[var(--t2)] transition-colors hover:border-[var(--p)] hover:text-[var(--p)]"
+          >
+            로그인하기
+          </Link>
+        )}
+      </div>
     </div>
   )
 }

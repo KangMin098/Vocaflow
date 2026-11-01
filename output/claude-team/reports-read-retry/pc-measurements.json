@@ -1,0 +1,48 @@
+{
+  "1280": {
+    "login": {
+      "tag": "A",
+      "text": "로그인하기",
+      "visible": true,
+      "outline": "solid 2px rgb(15, 37, 64)",
+      "h": 44,
+      "w": 99
+    },
+    "retry": {
+      "tag": "BUTTON",
+      "text": "다시 불러오기",
+      "visible": true,
+      "outline": "solid 2px rgb(15, 37, 64)",
+      "h": 44,
+      "w": 136.578125
+    },
+    "overflow": 0,
+    "counts": {
+      "generate": 0,
+      "refreshes": 1
+    }
+  },
+  "1440": {
+    "login": {
+      "tag": "A",
+      "text": "로그인하기",
+      "visible": true,
+      "outline": "solid 2px rgb(15, 37, 64)",
+      "h": 44,
+      "w": 99
+    },
+    "retry": {
+      "tag": "BUTTON",
+      "text": "다시 불러오기",
+      "visible": true,
+      "outline": "solid 2px rgb(15, 37, 64)",
+      "h": 44,
+      "w": 136.578125
+    },
+    "overflow": 0,
+    "counts": {
+      "generate": 0,
+      "refreshes": 1
+    }
+  }
+}
