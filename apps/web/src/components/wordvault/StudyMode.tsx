@@ -6,7 +6,7 @@
 import { cn } from '@/lib/utils/cn'
 import Link from 'next/link'
 import { Eye, FileText, Settings as SettingsIcon, Volume2 } from 'lucide-react'
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from 'react'
 import { applyReview, createNewCard } from '@/lib/srs'
 import { studyRatingToFsrs } from '@/lib/srs/rating-mapper'
 import { cacheCard, getCachedCard, getSrsQueueOwner } from '@/lib/srs/session-storage'
@@ -19,7 +19,7 @@ import { useSessionEscape } from '@/components/layout/session-escape'
 import { nativeControlOwnsKey } from '@/lib/ui/learner-keyboard-scope'
 import { useSpeech } from './hooks/useSpeech'
 import type { StudyState, WordItem } from './types'
-import { studyMaterialScope } from './study-material-scope'
+import { articleRecallMaterialScope, resolveArticleRecallContext, studyMaterialScope, type ArticleRecallContext } from './study-material-scope'
 
 const useLifetimeEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect
 
@@ -41,6 +41,8 @@ export interface StudyModeProps {
   viewerId?: string | null
   /** 시험 · 하네스 주입(없으면 StoryAuthSourceContext → 실제 브라우저 세션) */
   authSource?: StoryAuthSource
+  /** Verified source sentence, separate from the learner's personal example. */
+  articleRecallContext?: ArticleRecallContext | null
 }
 
 interface RatingConfig {
@@ -60,10 +62,11 @@ const RATINGS: RatingConfig[] = [
 ]
 
 export function StudyMode(props: StudyModeProps) {
-  return <StudyLifetime key={studyMaterialScope(props.words, [props.viewerId === undefined ? 'unbound' : 'bound', props.viewerId ?? null])} {...props} />
+  const articleRecallContext = resolveArticleRecallContext(props.words, props.articleRecallContext)
+  return <StudyLifetime key={studyMaterialScope(props.words, [props.viewerId === undefined ? 'unbound' : 'bound', props.viewerId ?? null, articleRecallMaterialScope(props.words, articleRecallContext)])} {...props} articleRecallContext={articleRecallContext} />
 }
 
-function StudyLifetime({ words, onExit, viewerId, authSource }: StudyModeProps) {
+function StudyLifetime({ words, onExit, viewerId, authSource, articleRecallContext }: StudyModeProps) {
   const activeRef = useRef(true)
   // ── 학습 주인 결속 ── 전역 대기열 주인(queueOwner)은 계정 전환을 따라간다. A 화면의 평가가 B 전환 뒤 들어오면
   //   B 의 큐가 되므로, 지금 같은 사람으로 확인됐고 대기열 주인이 다른 사람이 아닐 때만 평가를 넣는다(주인 미상 = 보류 항목, T-0172).
@@ -79,6 +82,8 @@ function StudyLifetime({ words, onExit, viewerId, authSource }: StudyModeProps) 
   }, [viewerId])
   const [studyIndex, setStudyIndex] = useState(0)
   const [state, setState] = useState<StudyState>('hidden')
+  const [articleContextOpen, setArticleContextOpen] = useState(false)
+  const articleContextId = useId()
   const [isPlayingMain, setIsPlayingMain] = useState(false)
 
   const { speak: rawSpeak, cancel: cancelSpeech } = useSpeech()
@@ -121,6 +126,7 @@ function StudyLifetime({ words, onExit, viewerId, authSource }: StudyModeProps) 
     }
   }, [cancelOwnSpeech])
   const w = words[studyIndex]
+  const articleSentence = w && articleRecallContext && Object.prototype.hasOwnProperty.call(articleRecallContext.sentences, w.word) ? articleRecallContext.sentences[w.word] : null
   const progress = words.length > 0 ? Math.round((studyIndex / words.length) * 100) : 0
 
   // **종료 조작을 안 거쳐도** 평가가 남는다 — 세션 틀의 「세션 닫기」(링크) · 뒤로가기 · 새로고침으로
@@ -195,6 +201,7 @@ function StudyLifetime({ words, onExit, viewerId, authSource }: StudyModeProps) 
       }
       setStudyIndex(next)
       setState('hidden')
+      setArticleContextOpen(false)
     },
     [w, studyIndex, words.length, finish, ownsSession, viewerId]
   )
@@ -380,6 +387,7 @@ function StudyLifetime({ words, onExit, viewerId, authSource }: StudyModeProps) 
               <div className="mb-s-4 font-body text-[24px] font-bold leading-[1.35] tracking-[-0.015em] text-t1">
                 {w.meaning}
               </div>
+              {articleSentence && <p className="mb-s-2 text-left font-body text-xs text-t2 break-keep">내 예문</p>}
               <div className="border-learn-fresh rounded-xl border-l-[3px] bg-bg2 px-s-5 py-s-4 text-left">
                 <div
                   className={cn(
@@ -392,6 +400,26 @@ function StudyLifetime({ words, onExit, viewerId, authSource }: StudyModeProps) 
                   {w.exampleEn}
                 </div>
               </div>
+            </div>
+          )}
+          {state !== 'hidden' && articleSentence && ownsSession() && (
+            <div className="mt-s-4 w-full text-left">
+              <button
+                type="button"
+                data-testid="study-article-context-toggle"
+                aria-expanded={articleContextOpen}
+                aria-controls={articleContextId}
+                onClick={() => { if (ownsSession()) setArticleContextOpen((open) => !open) }}
+                className="inline-flex min-h-[44px] items-center rounded-lg border border-bd bg-bg2 px-s-4 py-s-3 font-display text-sm font-semibold text-t1 transition-colors hover:bg-bg3 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--p)] break-keep"
+              >
+                {articleContextOpen ? '이 기사의 문장 접기' : '이 기사의 문장 보기'}
+              </button>
+              {articleContextOpen && (
+                <section id={articleContextId} data-testid="study-article-context" aria-label="읽은 기사 문장" className="mt-s-3 rounded-xl border border-bd bg-bg2 px-s-5 py-s-4">
+                  <p className="mb-s-2 font-body text-xs font-semibold text-t2 break-keep">읽은 기사 문장</p>
+                  <p className="font-serif text-base leading-[1.7] text-t1 [overflow-wrap:anywhere]">{articleSentence}</p>
+                </section>
+              )}
             </div>
           )}
         </div>

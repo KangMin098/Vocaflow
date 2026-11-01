@@ -12,6 +12,7 @@ import type { SupabaseClient } from '@supabase/supabase-js'
 import { redirect } from 'next/navigation'
 
 import { WordVaultStudyClient } from '@/components/wordvault/WordVaultStudyClient'
+import { resolveArticleRecallContext, type ArticleRecallContext } from '@/components/wordvault/study-material-scope'
 import { WordVaultViewerGate } from '@/components/wordvault/WordVaultBrowseClient'
 import { parseArticlePracticeChoiceMode } from '@/lib/learner/next-reading-choice'
 import { sanitizeInternalPath, resolveSessionReturnHref } from '@/lib/layout/session-return'
@@ -75,6 +76,7 @@ export default async function WordVaultStudyPage({ searchParams }: PageProps) {
     let total = 0
     let error: 'load' | 'membership' | undefined
     let articleContext: { setId: string; articleId: string } | null = null
+    let articleRecallContext: ArticleRecallContext | null = null
     try {
       const [rows, payload] = await Promise.all([
         fetchAllStudyVocabulariesOrdered(supabase, user.id),
@@ -89,7 +91,10 @@ export default async function WordVaultStudyPage({ searchParams }: PageProps) {
         // Only the successful membership for this exact requested set carries verified article metadata.
         if (payload && !('error' in payload) && parsed.filter === `set:${payload.setId}`) {
           const mode = parseArticlePracticeChoiceMode('available', payload.articleId)
-          if (mode) articleContext = { setId: payload.setId, articleId: mode.excludeArticleId }
+          if (mode) {
+            articleContext = { setId: payload.setId, articleId: mode.excludeArticleId }
+            articleRecallContext = resolveArticleRecallContext(words, { ...articleContext, sentences: payload.contexts ?? {} })
+          }
         }
       }
     } catch {
@@ -97,7 +102,7 @@ export default async function WordVaultStudyPage({ searchParams }: PageProps) {
     }
     return (
       <WordVaultViewerGate viewerId={user.id} reopenHref={reopenHref}>
-        <WordVaultStudyClient words={words} viewerId={user.id} backHref={backHref} source={{ total, conditions, error }} articleContext={articleContext} />
+        <WordVaultStudyClient words={words} viewerId={user.id} backHref={backHref} source={{ total, conditions, error }} articleContext={articleContext} articleRecallContext={articleRecallContext} />
       </WordVaultViewerGate>
     )
   }
