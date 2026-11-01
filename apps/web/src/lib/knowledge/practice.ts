@@ -363,6 +363,16 @@ export function isSyntheticEmail(email: string | null | undefined): boolean {
   return (SYNTHETIC_EMAIL_DOMAINS as readonly string[]).includes(d)
 }
 
+/** 서버 getUser로 확인한 계정만 전달한다. user_metadata·요청 플래그는 출처 판정에 쓰지 않는다. */
+export function isSyntheticAccount(user: { email?: string | null; app_metadata?: unknown } | null | undefined): boolean {
+  if (isSyntheticEmail(user?.email)) return true
+  const metadata = user?.app_metadata
+  if (!metadata || typeof metadata !== 'object' || Array.isArray(metadata)) return false
+  const app = metadata as Record<string, unknown>
+  if (!Object.hasOwn(app, 'vfc_actor') || !Object.hasOwn(app, 'vfc_dev_run')) return false
+  return app.vfc_actor === 'ai_development' && typeof app.vfc_dev_run === 'string' && app.vfc_dev_run.trim().length > 0
+}
+
 /** 내 복습 — 이 학습자의 Practice 복습 예약 한 줄(세션) */
 export interface ReviewSession {
   item_ref: string | null

@@ -9,7 +9,6 @@ import { NextResponse } from 'next/server'
 
 import { learnerContext, readJson } from '@/lib/csat/diagnosis/route-helpers'
 import { fromItemSlug } from '@/lib/csat/item-slug'
-import { isSyntheticEmail } from '@/lib/knowledge/practice'
 import { stableUuid } from '@/lib/knowledge/practice-writer'
 
 export const runtime = 'nodejs'
@@ -47,7 +46,7 @@ export async function POST(req: Request, { params }: { params: Promise<{ slug: s
     p_steps: 1,
     p_help_level: help,
     p_at: revealedAt,
-    p_synthetic: isSyntheticEmail(ctx.email),
+    p_synthetic: ctx.synthetic,
     p_explanation_viewed_at: revealedAt,
   })
   if (error) {
