@@ -92,7 +92,7 @@ for (const width of [1280, 1440]) {
   ok(width, 'single play onerror → role=status near Play', sA.status.length === 1 && sA.status[0].role === 'status' && sA.playLabel === '재생', sA)
   ok(width, 'repeat onerror → role=status, busy cleared', sB.status.length === 1 && sB.playLabel === '재생', sB)
   ok(width, 'no raw error text', !/synthesis|failed|error|interrupted/i.test(sB.status[0]?.text ?? ''), sB.status[0]?.text)
-  ok(width, 'no auto retry (spoken = 1 single + 2 repeat)', sB.spoken.length === 3, sB.spoken)
+  ok(width, 'repeat stops at first real error, no auto retry (spoken = 1 single + 1 repeat of 2)', sB.spoken.length === 2, sB.spoken)
   ok(width, 'Play focused with visible ring, >=44px', fB.label === '재생' && fB.visible && fB.w >= 44 && fB.h >= 44, fB)
   ok(width, 'overflow 0', sB.overflow <= 0, sB.overflow)
   const box = await p.locator('[data-testid="dictation-speech-failed"]').boundingBox()
