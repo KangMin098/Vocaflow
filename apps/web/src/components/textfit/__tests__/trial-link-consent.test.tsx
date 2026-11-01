@@ -28,7 +28,8 @@ const NODE_BUILTIN_STUB = {
   },
 }
 
-const ANALYTICS_DOUBLE = `export function track(e) { (globalThis.__track ??= []).push(e.name) }`
+// 계측 대역 — 이름 · 속성을 그대로 모은다. __trackThrow 면 싱크 실패(던짐)를 흉내 낸다
+const ANALYTICS_DOUBLE = `export function track(e) { (globalThis.__track ??= []).push({ name: e.name, props: e.props }); if (globalThis.__trackThrow) throw new Error('sink down') }`
 // useUser 대역 — 확인된 로그인 사용자를 창에서 바꾼다(실제 Auth 없음)
 const AUTH_DOUBLE = `
 import { useSyncExternalStore } from 'react'
@@ -517,6 +518,119 @@ describe('TrialLinkConsent (마운트 · chromium)', () => {
     expect(await tid(page, 'trial-link-abandoned').count()).toBe(0)
     await settle(page)
     expect(await calls(page)).toEqual(['prepare', 'abandon'])
+    await page.close()
+  }, 60_000)
+})
+
+// ── T-0360 계측 배선 — 마운트한 실제 화면 · 대역 track 싱크 ─────────────────────
+type TW = { __track?: { name: string; props: Record<string, unknown> }[]; __trackThrow?: boolean }
+const tracked = (page: Page) => page.evaluate(() => (window as unknown as TW).__track ?? [])
+const linkEvents = async (page: Page) => (await tracked(page)).filter((e) => e.name.startsWith('fit_trial_link_'))
+const OPENED = { name: 'fit_trial_link_opened', props: {} }
+const ACTION = (action: string) => ({ name: 'fit_trial_link_action', props: { action } })
+
+describe('TrialLinkConsent 계측 (T-0360)', () => {
+  it('진입 1회({}) — 다시 그리기(동의 토글 · 요약)에는 다시 보내지 않고, 로그아웃 화면에는 보내지 않는다', async () => {
+    const page = await fresh('consent')
+    await settle(page)
+    expect(await linkEvents(page)).toEqual([OPENED])
+    await tid(page, 'trial-link-prepare').click()
+    await tid(page, 'trial-link-agree').check()
+    await tid(page, 'trial-link-agree').uncheck()
+    await settle(page)
+    // prepare 는 행동 목록 밖 · 렌더 · 완료는 세지 않는다
+    expect(await linkEvents(page)).toEqual([OPENED])
+    await page.evaluate(() => (window as unknown as { __setUser: (id: string | null) => void }).__setUser(null))
+    await tid(page, 'trial-link-signed-out').waitFor()
+    await settle(page)
+    expect(await linkEvents(page)).toEqual([OPENED])
+    await page.close()
+  }, 60_000)
+
+  it('claim · decline — 명시적 클릭만 {action}, 완료 · 결과 읽기는 세지 않는다 · 식별자 없음', async () => {
+    const a = await fresh('consent')
+    await tid(a, 'trial-link-prepare').click()
+    await tid(a, 'trial-link-agree').check()
+    await tid(a, 'trial-link-accept').click()
+    await tid(a, 'trial-link-records').waitFor()
+    await settle(a)
+    expect(await linkEvents(a)).toEqual([OPENED, ACTION('claim')])
+    await a.close()
+
+    const b = await fresh('consent')
+    await tid(b, 'trial-link-prepare').click()
+    await tid(b, 'trial-link-decline').click()
+    await tid(b, 'trial-link-declined').waitFor()
+    expect(await linkEvents(b)).toEqual([OPENED, ACTION('decline')])
+    for (const e of await linkEvents(b)) expect(Object.keys(e.props).every((k) => k === 'action')).toBe(true)
+    await b.close()
+  }, 60_000)
+
+  it('withdraw — 확인 버튼만 센다(열기 · 취소는 아님) · 결과 불명 뒤 상태 확인은 status', async () => {
+    const page = await fresh('consent', { withdraw: [{ __throw: true }], result: [null, { ok: true, records: [] }] })
+    await tid(page, 'trial-link-prepare').click()
+    await tid(page, 'trial-link-agree').check()
+    await tid(page, 'trial-link-accept').click()
+    await tid(page, 'trial-link-records').waitFor()
+    await tid(page, 'trial-link-withdraw').click()
+    await tid(page, 'trial-link-withdraw-cancel').click()
+    expect(await linkEvents(page)).toEqual([OPENED, ACTION('claim')])
+    await tid(page, 'trial-link-withdraw').click()
+    await tid(page, 'trial-link-withdraw-confirm-btn').click()
+    await tid(page, 'trial-link-withdraw-unknown').waitFor()
+    await tid(page, 'trial-link-withdraw-check').click()
+    await tid(page, 'trial-link-withdrawn').waitFor()
+    expect(await linkEvents(page)).toEqual([OPENED, ACTION('claim'), ACTION('withdraw'), ACTION('status')])
+    await page.close()
+  }, 60_000)
+
+  it('status · abandon — U03 상태 확인 · F02 끝내기 클릭, 실패 · 재시도 자동 전송은 세지 않는다', async () => {
+    const a = await fresh('consent', { claim: [{ ok: false, code: 'store_unavailable' }], result: [{ ok: false, code: 'store_unavailable' }] })
+    await tid(a, 'trial-link-prepare').click()
+    await tid(a, 'trial-link-agree').check()
+    await tid(a, 'trial-link-accept').click()
+    await tid(a, 'trial-link-unknown').waitFor()
+    await tid(a, 'trial-link-check-status').click()
+    await tid(a, 'trial-link-unknown').waitFor()
+    await settle(a)
+    expect(await linkEvents(a)).toEqual([OPENED, ACTION('claim'), ACTION('status')])
+    await a.close()
+
+    const b = await fresh('consent', { prepare: [{ ok: false, code: 'pending_other_account' }], abandon: [{ __throw: true }] })
+    await tid(b, 'trial-link-prepare').click()
+    await tid(b, 'trial-link-abandon').click()
+    await tid(b, 'trial-link-unknown').waitFor()
+    await settle(b)
+    expect(await linkEvents(b)).toEqual([OPENED, ACTION('abandon')])
+    await b.close()
+  }, 60_000)
+
+  it('대기 중 반복 클릭(무시되는 클릭)은 세지 않는다', async () => {
+    const page = await fresh('consent', { decline: [{ __hold: { ok: true, status: 'declined' } }] })
+    await tid(page, 'trial-link-prepare').click()
+    await tid(page, 'trial-link-decline').click()
+    await tid(page, 'trial-link-busy').waitFor()
+    await page.evaluate(() => (window as unknown as { __release: () => void }).__release())
+    await tid(page, 'trial-link-declined').waitFor()
+    expect((await linkEvents(page)).filter((e) => e.name === 'fit_trial_link_action')).toEqual([ACTION('decline')])
+    await page.close()
+  }, 60_000)
+
+  it('계측 싱크가 던져도 동의 흐름은 그대로(진입 · claim · 결과)', async () => {
+    const page = await browser.newPage({ viewport: { width: 1280, height: 900 } })
+    const errors: string[] = []
+    page.on('pageerror', (e) => errors.push(String(e)))
+    await page.addInitScript(() => {
+      ;(window as unknown as TW).__trackThrow = true
+    })
+    await page.route('**/*', (r) => (r.request().url().startsWith('http://127.0.0.1') ? r.continue() : r.abort()))
+    await page.goto(`${base}?m=consent`)
+    await tid(page, 'trial-link-prepare').click()
+    await tid(page, 'trial-link-agree').check()
+    await tid(page, 'trial-link-accept').click()
+    await tid(page, 'trial-link-records').waitFor()
+    expect(await calls(page)).toEqual(['prepare', 'claim', 'result'])
+    expect(errors).toEqual([])
     await page.close()
   }, 60_000)
 })
