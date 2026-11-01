@@ -74,6 +74,14 @@ export type PublicEvent =
    */
   | { name: 'fit_trial_answered'; props: Record<string, never> }
   /**
+   * 체험 결과 연결 동의 화면이 **켜진 상태로 그려졌다**(FIT_TRIAL_LINK_ENABLED). 속성 없음 — 계정 · 링크 · 토큰 · 문항 · 답은 싣지 않는다.
+   */
+  | { name: 'fit_trial_link_opened'; props: Record<string, never> }
+  /**
+   * 동의 화면에서 학습자가 **직접 누른** 행동 하나. 완료 · 재시도 · 다시 그리기는 세지 않는다. 속성은 action 하나뿐(서버가 정확히 검사한다).
+   */
+  | { name: 'fit_trial_link_action'; props: { action: TrialLinkAction } }
+  /**
    * 랜딩 진입 — 검색·공유가 도착하는 지점의 분모.
    *
    * 2026-08-26 이전 이 자리는 개발용 화면 인덱스였고 랜딩 자체가 없었다. 이제 sitemap 의
@@ -605,6 +613,24 @@ export type PublicEvent =
 
 export type PublicEventName = PublicEvent['name']
 
+/** 동의 화면 행동 — 닫힌 열거형. 자유 문자열 · 식별자는 이 목록 밖이다. */
+export const TRIAL_LINK_ACTIONS = ['claim', 'decline', 'withdraw', 'status', 'abandon'] as const
+export type TrialLinkAction = (typeof TRIAL_LINK_ACTIONS)[number]
+
+/**
+ * 연결 동의 두 이벤트의 **정확한** 속성 검사 — 일반 isSafeProps(짧은 문자열 허용)보다 좁다.
+ * opened 는 {} 만, action 은 { action: 열거형 } 만. 다른 키가 하나라도 있으면 거부한다. 다른 이름은 null(해당 없음).
+ */
+export function trialLinkPropsValid(name: string, props: unknown): boolean | null {
+  if (name !== 'fit_trial_link_opened' && name !== 'fit_trial_link_action') return null
+  if (props === null || typeof props !== 'object' || Array.isArray(props)) return false
+  if (Object.getPrototypeOf(props) !== Object.prototype) return false
+  const keys = Object.keys(props)
+  if (name === 'fit_trial_link_opened') return keys.length === 0
+  const action = (props as Record<string, unknown>)['action']
+  return keys.length === 1 && keys[0] === 'action' && (TRIAL_LINK_ACTIONS as readonly unknown[]).includes(action)
+}
+
 /**
  * 허용 이벤트 이름 — 런타임 검사용(타입은 빌드 후 사라진다).
  *
@@ -632,6 +658,8 @@ const EVENT_REGISTRY: Record<PublicEventName, true> = {
   fit_sheet_opened: true,
   fit_trial_opened: true,
   fit_trial_answered: true,
+  fit_trial_link_opened: true,
+  fit_trial_link_action: true,
   landing_viewed: true,
   landing_cta_clicked: true,
   catalog_viewed: true,

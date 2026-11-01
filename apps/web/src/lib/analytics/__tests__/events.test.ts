@@ -105,6 +105,8 @@ describe('허용 이벤트 목록', () => {
     'fit_sheet_opened',
     'fit_trial_opened',
     'fit_trial_answered',
+    'fit_trial_link_opened',
+    'fit_trial_link_action',
     'landing_viewed',
     'landing_cta_clicked',
     'catalog_viewed',

@@ -5,7 +5,8 @@
 //   흐름: 「연결할 기록 확인」(prepare, POST — 마운트 때 자동 호출하지 않는다) → 정확한 요약 → 동의 기본 NO →
 //         명시적 연결(claim) 또는 연결하지 않기(decline) → 서버 성공 뒤에만 연결된 결과(result)를 보인다.
 //   저장 · 연결 실패는 절대 「저장됨 · 연결됨」으로 보이지 않는다. 거절 · 만료는 가입 · 학습을 막지 않는다.
-//   계측 없음 — 새 이벤트는 DB 허용 목록(CHECK) 변경이 필요해 이 TASK 범위 밖이다(보고된 공백).
+//   계측(T-0360): 로그인 사용자의 동의 화면이 처음 그려질 때 fit_trial_link_opened 1회 · 명시적 클릭만 fit_trial_link_action{action}.
+//   완료 · 재시도 · 다시 그리기 · 실패는 보내지 않는다. 식별자 · 답 · 정오는 싣지 않는다. 계측 실패는 동의 흐름을 막지 않는다.
 'use client'
 
 import { useEffect, useMemo, useRef, useState } from 'react'
@@ -13,6 +14,8 @@ import Link from 'next/link'
 import { Link2, RotateCcw } from 'lucide-react'
 
 import { BTN, CARD } from '@/components/ui/tines-kit'
+import { track } from '@/lib/analytics/client'
+import type { TrialLinkAction } from '@/lib/analytics/events'
 import { useUser } from '@/hooks/useAuth'
 import type { DcpGradeResult } from '@/lib/learner/dcp'
 import {
@@ -72,6 +75,15 @@ function useLiveGuard() {
   return () => {
     const my = ++gen.current
     return () => alive.current && my === gen.current
+  }
+}
+
+/** 명시적 클릭 한 번 → action 한 건. 계측이 던져도 화면 동작은 이어진다 */
+function emitAction(action: TrialLinkAction) {
+  try {
+    track({ name: 'fit_trial_link_action', props: { action } })
+  } catch {
+    // 계측은 부가 정보 — 동의 흐름을 막지 않는다
   }
 }
 
@@ -240,6 +252,22 @@ function ViewerConsent({ client }: { client: TrialLinkClient }) {
   const lastSummary = useRef<TrialLinkSummary | null>(null)
   const inflight = useRef(false)
   const begin = useLiveGuard()
+  // 진입 1회 — 다시 그리기 · StrictMode 이중 실행에는 다시 보내지 않는다(사용자 전환은 key 로 새 화면이라 새로 센다)
+  const opened = useRef(false)
+  useEffect(() => {
+    if (opened.current) return
+    opened.current = true
+    try {
+      track({ name: 'fit_trial_link_opened', props: {} })
+    } catch {
+      // 계측 실패는 화면에 영향 없음
+    }
+  }, [])
+  /** 사용자가 직접 누른 행동 — 진행 중 요청이 있어 무시되는 클릭은 세지 않는다 */
+  function act(action: TrialLinkAction, go: () => Promise<void>) {
+    if (!inflight.current) emitAction(action)
+    void go()
+  }
 
   async function run(op: 'prepare' | 'claim' | 'decline' | 'abandon' | 'result', replayed = false, checked = false) {
     if (inflight.current) return
@@ -299,7 +327,7 @@ function ViewerConsent({ client }: { client: TrialLinkClient }) {
         </p>
       )}
 
-      {s.kind === 'summary' && <SummaryView summary={s.summary} agree={agree} setAgree={setAgree} run={run} />}
+      {s.kind === 'summary' && <SummaryView summary={s.summary} agree={agree} setAgree={setAgree} run={async (op) => act(op, () => run(op))} />}
 
       {s.kind === 'error' && (
         <div role="alert" className="flex flex-col gap-3" data-testid="trial-link-error" data-code={s.code}>
@@ -319,7 +347,7 @@ function ViewerConsent({ client }: { client: TrialLinkClient }) {
               </Link>
             )}
             {s.code === 'pending_other_account' && (
-              <button type="button" onClick={() => void run('abandon')} className={BTN.secondary} data-testid="trial-link-abandon">
+              <button type="button" onClick={() => act('abandon', () => run('abandon'))} className={BTN.secondary} data-testid="trial-link-abandon">
                 이 브라우저에서 연결 흐름 끝내기
               </button>
             )}
@@ -338,7 +366,7 @@ function ViewerConsent({ client }: { client: TrialLinkClient }) {
           <div className="flex flex-wrap gap-2">
             <button
               type="button"
-              onClick={() => void (s.op === 'claim' ? run('result', false, true) : run('prepare'))}
+              onClick={() => act('status', () => (s.op === 'claim' ? run('result', false, true) : run('prepare')))}
               className={BTN.primary}
               data-testid="trial-link-check-status"
             >
@@ -538,7 +566,10 @@ export function WithdrawControl({ client, linkId }: { client: TrialLinkClient; l
     return (
       <div role="alert" className="mt-2 flex flex-wrap items-center gap-2" data-testid="trial-link-withdraw-unknown">
         <p className="m-0 break-keep text-[13px] text-[var(--t1)]">결과를 확인하지 못했어요 — 해제됐는지 알 수 없어요. 다시 보내지 말고 상태를 먼저 확인해요.</p>
-        <button type="button" disabled={w.kind === 'checking'} onClick={() => void check()} className={BTN.secondary} data-testid="trial-link-withdraw-check">
+        <button type="button" disabled={w.kind === 'checking'} onClick={() => {
+          if (!inflight.current) emitAction('status')
+          void check()
+        }} className={BTN.secondary} data-testid="trial-link-withdraw-check">
           {w.kind === 'checking' ? '확인하는 중…' : '연결 상태 확인하기'}
         </button>
       </div>
@@ -563,7 +594,10 @@ export function WithdrawControl({ client, linkId }: { client: TrialLinkClient; l
           이 안내 연습 기록 1건만 이 계정과의 연결을 끊어요. 다른 학습 기록은 그대로예요. 연결 · 해제 이력은 비공개 감사 기록으로 남아요 — 모든 데이터를 지우는 것이 아니에요.
         </p>
         <div className="flex flex-wrap gap-2">
-          <button type="button" disabled={w.kind === 'busy'} onClick={() => void go()} className={BTN.primary} data-testid="trial-link-withdraw-confirm-btn">
+          <button type="button" disabled={w.kind === 'busy'} onClick={() => {
+              if (!inflight.current) emitAction('withdraw')
+              void go()
+            }} className={BTN.primary} data-testid="trial-link-withdraw-confirm-btn">
             {w.kind === 'busy' ? '해제하는 중…' : '이 기록 연결 해제하기'}
           </button>
           <button type="button" disabled={w.kind === 'busy'} onClick={() => setW({ kind: 'idle' })} className={BTN.secondary} data-testid="trial-link-withdraw-cancel">
