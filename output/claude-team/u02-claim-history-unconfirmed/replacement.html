@@ -1,0 +1,660 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><style>/* packages/design-tokens/src/tokens.css
+   ★★ CSS Variables 본체 — 웹 SSoT.
+   apps/web/src/app/globals.css 에서 @import '@vocaflow/design-tokens/tokens.css' 로 로드.
+   값 변경 시 colors.ts 와 동기화 필수.
+
+   v06.36 — iOS/iPadOS HIG 토큰 도입:
+   · iOS 시스템 컬러 (--ios-*)
+   · iOS 반경 스케일 (--r-ios-*)
+   · iOS 그림자 + 컬러 글로우 (--sh-ios-*)
+   · iOS 모션 (--ease-ios, --dur-ios-*)
+   · iOS 머터리얼 + 글라스 (--mat-glass-*)
+   · iOS 콘텐츠 인셋 (--ios-inset-*)
+*/
+
+:root {
+  /* ═══════════════════════════════════════════════════════════
+     v06.37 — iOS HIG 색상 풀 정렬.
+     이전 Tailwind slate/blue → Apple System Colors + iOS Label.
+     모든 클릭/액센트 토큰 = iOS System Blue. 캔버스 = systemGroupedBackground.
+     ═══════════════════════════════════════════════════════════ */
+
+  /* ═════════════════════════════════════════════════════════════
+     v06.39 — Reading Room Art Direction
+     ─────────────────────────────────────────────────────────────
+     컨셉: "조용한 서재 / 문학적 도구". 금고에서 꺼낸 종이와 잉크,
+     절제된 한 줄기 금빛. iOS 정합 (Card/Frame/Screen/SegmentControl/
+     Capsule/StatPill/ActivityRing/PrimaryButton/GlassBar/SheetContainer/
+     Motion/Accessibility) 골격 그대로 유지 + 토큰 값만 교체.
+
+     기존 정체성과 정합:
+     · WordVault = 금고/서재
+     · Calm UI = 자극 절제
+     · Memory Decay = 기억을 환경으로
+     · PairFlip = 이미 검증된 네이비/골드 톤
+     · Lora = display 폰트로 승격 (Dual Coding 시그니처)
+     ═════════════════════════════════════════════════════════════ */
+
+  /* ─────── Brand = Deep Ink (contemporary depth, NOT "old map" navy) ─────── */
+  /*  v06.40 — 세계 최고 수준 벤치마크 (Linear/Apple Books/Notion) 정제 후:
+      이전 #1E3A5F 는 살짝 19세기 톤. 더 깊은 #0F2540 으로 contemporary edge */
+  --p: #0F2540;          /* deep ink (modern editorial) */
+  --p-hover: #081832;
+  --p-light: #E3E8EE;    /* pale tint */
+  /* v07 — --p 면 위에 얹는 글자색. 라이트 --p(#0F2540)는 흰 글자 15.45:1 로 안전하지만,
+     다크 --p(#6B9BD1)는 흰 글자가 2.90:1 이라 AA 미달이었다(2026-08-09 axe: "내 레벨" 배지).
+     칠하는 색이 테마마다 뒤집히므로 글자색도 토큰으로 뒤집는다. */
+  --on-p: #FFFFFF;
+  /* --p-light(pale tint) 위에 얹는 글자색. 라이트는 --p 자체가 12.54:1 로 안전하지만,
+     다크는 tint 가 반투명 파랑이라 --p(#6B9BD1)로 쓰면 4.32:1 로 미달이었다(2026-08-09 axe). */
+  --on-p-tint: #0F2540;
+  /* semantic 채움(critical/success 등) 위 글자 — 라이트는 흰색이 안전하다 */
+  --on-semantic: #FFFFFF;
+  --p-dark: #051428;
+
+  /* Active = Muted Gold — 시그니처 모먼트 ONLY (Linear single-accent 원칙)
+     v06.40 — 적용 면적 5% 미만으로 제한 (HubHero CTA, streak chip, 보상 모먼트만) */
+  --active: #B0843A;     /* muted gold (살짝 less yellow) — 면/아이콘/테두리용 */
+  --active-light: #F4EAD3;
+  /* v07 — 골드를 "작은 글자"로 쓸 때의 잉크. --active(#B0843A)는 종이(--bg) 위에서 3.24:1 이라
+     WCAG AA(본문 4.5:1)를 못 넘긴다(2026-08-09 axe 실측). 면/아이콘은 --active, 글자는 이 토큰. */
+  --on-active: #1A1714;  /* --active(금색) 채움 위의 글자 — 5.28:1. --ti(종이)는 3.24 로 미달 */
+  --active-ink: #7E5A1B; /* gold ink — on --bg 5.97 · --bg2 5.49 · gold/amber tint 5.1~5.2 (전부 AA) */
+
+  /* ═══════════════════════════════════════════════════════════════════════
+     v07 주묵(朱墨) — **면적을 가진 유일한 브랜드 색.**
+     ───────────────────────────────────────────────────────────────────────
+     왜 필요했나 (실측 2026-09-16, `/dashboard` 로그인 상태):
+       본문 텍스트 노드 144개 중 **136개(94%)가 같은 잉크 한 색의 알파 3단계**였고
+       (`--t1` / `--t2` / `--t3`), 브랜드 액센트인 `--active`(금색)를 글자로 쓴 노드는 **0개**였다.
+       배경도 크림 두 색이 전부. 차분한 게 아니라 **색이 없었다** — 차분함과 무기억성은 다르다.
+       스크린샷 한 장으로 알아보려면 "이 서비스의 색" 이 화면에 **면적으로** 있어야 한다.
+
+     왜 주묵인가: 선생이 붉은 붓으로 책장에 남기는 표식 — 한국 학습 정서의 원형이고,
+     설명이 필요 없다. 금색(`--active`)이 "보상의 순간" 을 맡고, 주묵은 **구조**를 맡는다
+     (상단 띠 · 1차 CTA · 완료 표식 · 권점 · 활성 탭).
+
+     ⚠️ **오답에 쓰지 않는다.** 주묵은 *앱이 페이지에 남기는 표식*이지 *학습자에 대한 평가*가
+        아니다. 학습자의 틀린 답·위험 상태는 아래 `--learn-*` / `--memory-*` 언어와 표식·문장이
+        말한다(CLAUDE.md 「정답률 빨간 글씨 압박 금지」· 철학 3 Empathetic Feedback).
+        규칙만 적어 두면 반드시 새어 나가므로 회귀가 잡는다
+        (`apps/web/src/components/__tests__/learning-tone.test.ts`).
+
+     대비 실측(WCAG 2.1):
+       · `--ju` 글자 on `--bg`(#FBFAF6)      5.20:1  ✓ AA
+       · 흰 글자(`--on-ju`) on `--ju` 채움     5.13:1  ✓ AA
+       · `--ju-ink` 글자 on `--bg`            6.34:1  ✓ AA (작은 글자용)
+     ═══════════════════════════════════════════════════════════════════════ */
+  --ju: #C0392B;          /* 주묵 — 면·선·표식. 브랜드가 면적으로 존재하는 자리 */
+  --ju-ink: #A8342A;      /* 작은 글자용 잉크 — tint 위에서도 AA */
+  --ju-light: #F5E4E0;    /* 옅은 주묵 tint — 붓 자국·활성 행 배경 */
+  --ju-wash: rgba(192, 57, 43, 0.13);  /* 숫자 뒤 붓 자국(skew 해서 쓴다) */
+  --on-ju: #FFF7F0;       /* 주묵 채움 위의 글자 */
+
+  /* v07 — 분류용 여섯 번째 색조. 학습자 화면에는 **정보를 나르는 팔레트**가 둘 있다
+     (POS 배지 8색 · 사이드바 그룹 6색). 그 개수를 지면 색조로 옮기려면 잉크·금·초록·앰버·
+     틸·회색만으로는 한 자리가 모자란다. 형광 핑크(#EC4899)가 맡던 자리를 muted plum 이 받는다.
+     ⚠️ 주묵과 헷갈리지 않아야 한다 — 색상환에서 붉은 쪽이 아니라 **자주 쪽**으로 뺐다.
+     대비: 종이(--bg) 위 6.25:1 · 흰 글자 위 5.35:1 (둘 다 AA). */
+  --accent-plum: #7A4A6B;
+
+  /* ─────── Semantic = paper-tone (채도 하향 · sophisticated) ─────── */
+  /*  v06.40 — Reflect/Bear 정제: 더 muted, 덜 mustard */
+  --success: #2E7D5A;       /* muted forest green — 달성 */
+  --success-light: #E1EFE6;
+  --error: #9C3A30;         /* deeper warm red — 회복 (덜 saturated) */
+  --error-light: #F4E0DC;
+  --warning: #B5803A;       /* deeper warm amber — 주의 (덜 mustard) */
+  --warning-light: #F2E8D2;
+  --info: #50697F;          /* dusty blue-gray — 정보 (흰 글자 5.72:1 · 이전 #5B7A98 은 4.49 로 경계 미달) */
+  --info-light: #E1E8EF;
+
+  /* v07 — semantic 색을 *-light tint 위에 글자로 얹을 때의 잉크.
+     실측(2026-08-09 axe): success 4.21 · warning 2.82 · info 3.63 로 AA 미달이었다.
+     면(tint)·아이콘·테두리는 위 원색, 글자는 아래 잉크. */
+  --success-ink: #1F6B49;  /* on --success-light 5.43:1 */
+  --error-ink:   #8A3128;  /* on --error-light 6.49:1 */
+  --warning-ink: #7A5200;  /* on --warning-light 5.68:1 */
+  --info-ink:    #3E5771;  /* on --info-light 6.05:1 */
+
+  /* ─────── Surface = Paper (less yellow, more contemporary) ─────── */
+  /*  v06.40 — Apple Books 정합: #FAFAF6 정도가 modern editorial.
+      이전 #FAF8F3 은 너무 yellow → vintage 느낌. 살짝 cooler 로 정제 */
+  --bg: #FBFAF6;       /* contemporary off-white paper (덜 yellow, 살짝 warm) */
+  --bg2: #F4F0E9;      /* page canvas (cleaner contrast) */
+  --bg3: #ECE6DA;      /* page edge fill */
+
+  /* ─────── Text = Ink (warm-brown, NOT pure black) ─────── */
+  /*  v06.40 — Apple Books / Substack 정합 잉크 톤 */
+  --t1: #1A1714;                       /* ink primary — 살짝 더 deeper */
+  /* ── 잉크 계단 — **둘 다 AA(4.5:1)를 넘는다** (실측 2026-08-22) ─────────────
+     이전 값 --t2 0.62 / --t3 0.38 에서 **--t3 가 양쪽 테마 모두 미달**이었고
+     라이트가 더 나빴다(라이트 2.38:1 · 다크 3.16:1). 학습자 20화면을 전수로 재니
+     대비 미달 92건 중 **72건이 이 토큰 하나**였다.
+
+     ⚠️ --t3 만 올릴 수 없었다. 세 지면(--bg/--bg2/--bg3) × 두 테마에서 AA 를 넘는
+        최소 알파가 **0.62** 인데 그건 당시 --t2 의 값이라, 그대로 올리면 두 단계가
+        하나로 붕괴한다. 그래서 **둘을 함께** 올려 간격을 유지한다.
+          --t3 0.62 → 최악 4.63 (AA 통과)
+          --t2 0.74 → 최악 6.80 (1.47배 간격)
+     --t4 는 장식 전용이라 그대로 둔다(1.52:1) — 글자를 담지 않는다. */
+  --t2: rgba(26, 23, 20, 0.74);         /* secondary ink — AA 6.80 */
+  --t3: rgba(26, 23, 20, 0.62);         /* tertiary ink  — AA 4.63 */
+
+  /* ── CEFR 배지 — **없던 토큰이다** (실측 2026-08-22) ─────────────────────
+     `components/library/CEFRBadge.tsx` 가 `var(--cefr-A1-bg)` 식으로 12개를 참조하는데
+     이 파일에 **하나도 정의돼 있지 않았다.** 정의되지 않은 var() 는 예외를 내지 않고
+     선언을 통째로 버린다 — 배지는 배경 없이 렌더되고 글자색은 조상에서 상속받는다.
+     다크에서 `/library`·`/library/books` 의 A1~C2 배지가 **1.08:1**(사실상 안 보임)이었다.
+
+     이 저장소가 "색상 하드코딩 금지" 를 지키느라 var() 를 썼는데 토큰이 없어서
+     오히려 색을 잃은 경우다 — **var() 는 오타를 알려 주지 않는다.**
+
+     값은 계열로 읽히게 잡았다: A 초록(기초) · B 파랑(중급) · C 보라~자주(고급).
+     전부 AA 통과(라이트 6.83~8.73 · 다크 8.40~9.18). */
+  --cefr-A1-bg: #E3F2E8;  --cefr-A1-text: #155D38;
+  --cefr-A2-bg: #DFF0E4;  --cefr-A2-text: #14532D;
+  --cefr-B1-bg: #E2ECF8;  --cefr-B1-text: #1B4F86;
+  --cefr-B2-bg: #DDE7F7;  --cefr-B2-text: #173F7A;
+  --cefr-C1-bg: #EDE6F7;  --cefr-C1-text: #4C2A85;
+  --cefr-C2-bg: #F3E4EC;  --cefr-C2-text: #7A2350;
+  /* ── 강조색을 **글자로** 쓸 때의 잉크 (실측 2026-08-22) ────────────────────
+     게임·모듈 강조색은 면(버튼·배지 배경)을 칠하라고 만든 색이다. 그런데 여러 화면이
+     그 색을 **글자색**으로 쓰고 있었다 — pairflip 의 순서 표시 01/02/03 이 앰버
+     #F59E0B 로 --bg2 위에 얹혀 **1.89:1** 이었다(기준 4.5). 15건이 이 하나에서 나왔다.
+
+     ⚠️ **한 색으로는 두 테마를 못 맞춘다.** #F59E0B 는 다크에서 8.53:1 로 좋고
+        라이트에서 1.89:1 로 실패한다. 반대로 #B45309 는 라이트 4.42 · 다크 3.65 다.
+        면(강조색)은 그대로 두고, **글자로 쓸 때만** 이 토큰을 쓴다.
+     세 지면(--bg/--bg2/--bg3) 최악 기준으로 골랐다. */
+
+  /* ── 표지 위에 얹는 칩 — **테마와 무관하게 고정** (실측 2026-08-22) ──────────
+     책 표지·아트워크 위에 흰 칩을 얹고 그 위에 글자를 쓴다. 표지는 테마를 따라
+     뒤집히지 않으므로 **칩도 뒤집으면 안 된다.**
+
+     ⚠️ 그런데 `bg-white/95` (하드코딩) 에 `text-[var(--t1)]` (테마 토큰) 을 짝지어 놨었다.
+        라이트에서는 흰 바탕에 검은 글자로 멀쩡했지만, **다크에서 --t1 이 크림색으로
+        뒤집히면서 흰 칩 위 크림 글자 = 1.08:1** 이 됐다(사실상 안 보임).
+        `text-[var(--p)]` 짝도 같은 이유로 2.88:1.
+        면은 고정인데 잉크만 뒤집히는 짝 — 두 화면(/library · /library/books)에서 28건.
+
+     그래서 **의도적으로 고정인 토큰**을 따로 둔다. 다크 블록에서 재정의하지 않는 것이
+     이 토큰의 계약이다. 하드코딩 금지 규칙의 예외가 아니라, "이 표면은 테마 밖" 이라는
+     사실을 토큰으로 적은 것이다. */
+  --chip-cover-bg: rgba(255, 255, 255, 0.95);
+  --chip-cover-ink: #1A1714;   /* 위 배경에서 15.9:1 */
+  --chip-cover-brand: #0F2540; /* 위 배경에서 14.4:1 */
+
+  --t4: rgba(26, 23, 20, 0.20);         /* quaternary ink */
+  --ti: #FBFAF6;                       /* on-tint = paper */
+
+  /* ─────── Border = Paper hairline (subtler, 거의 안 보이게) ─────── */
+  /*  v06.40 — Linear 정합: hairline 거의 visible 직전 (전반 여백이 구조 담당) */
+  --bd: #E0DBD0;        /* paper hairline (subtler) */
+  /* 모눈 무대 — 삽화·증명 액자·공개 히어로·빈 상태의 바탕에만(학습 중 0). 1px 선 · 24px(--s-6) 간격.
+     투명 혼합이라 --bg · --bg2 어느 면 위에서도 같은 옅기(대비 ≈1.1:1). 그릴 때는 SVG <pattern> 만 —
+     CSS linear-gradient 로 그리면 평균 신호 라쳇 gradient 가 는다. 03-system §3-9 · DD-24 */
+  --grid-line: color-mix(in srgb, var(--bd) 40%, transparent);
+  --bdf: #0F2540;       /* focused = deep ink */
+  --bde: #9C3A30;       /* error border */
+
+  /* ─────── Game Specific — 변경 금지 ─────── */
+  --gold: #EAB308;
+  --silver: #94A3B8;
+  --bronze: #D97706;
+  --combo: #8B5CF6;
+  --streak: #EC4899;
+
+  /* ─────── Admin Console accent (관리자 콘솔 전용 보라 액센트) ─────── */
+  --admin: #8B5CF6;         /* accent — 활성 탭/단계·텍스트·focus ring */
+  --admin-strong: #6D28D9;  /* solid CTA 배경(흰 텍스트) / 활성 보더 */
+
+  /* ═══════════════════════════════════════════════════════════════════════
+     v07 그림자 — **뜨지 않는다. 그어진다.**
+     ───────────────────────────────────────────────────────────────────────
+     실측 2026-09-16: 학습자 447파일에 `shadow-[var(--sh-*)]` 235회 + `border-[var(--bd)]`
+     681회가 흩어져 있었고, 실행 화면에서는 어느 라우트든 "크림 바탕 + 헤어라인 + 라운드 +
+     약한 그림자" **한 가지 형태**로만 그려졌다(라우트당 서로 다른 radius 4가지 · 배경색 3가지).
+     그래서 카드 열 장을 쌓으면 열 장이 전부 같은 무게다 — 위계가 글자 크기로만 생긴다.
+
+     「주묵 판면」은 인쇄 지면의 문법이다. 지면에서 요소는 **떠 있지 않고 괘선으로 갈린다.**
+     그래서 그림자 토큰을 **헤어라인 링**으로 바꾼다 — 컴포넌트 235곳을 손대지 않고
+     `box-shadow` 한 줄의 의미만 바꾸면 그 자리가 전부 "판면" 이 된다.
+     (완전히 0으로 두지 않는 이유: 카드면 `--bg` 와 캔버스 `--bg2` 의 톤차가 3% 밖에 안 돼서
+      경계가 아예 사라진다. 뜨는 대신 **그어진 것**으로 남긴다.)
+
+     예외는 하나 — 실제로 떠 있어야 하는 것(모달·시트·토스트)은 `--sh-float` 를 쓴다.
+     ═══════════════════════════════════════════════════════════════════════ */
+  --sh-xs: 0 0 0 1px var(--bd);
+  --sh-sm: 0 0 0 1px var(--bd);
+  --sh-md: 0 0 0 1px var(--bd);
+  --sh-lg: 0 0 0 1px var(--bd);
+  --sh-xl: 0 0 0 1px var(--bd);
+  /* 진짜로 떠야 하는 것 — 모달 · 바텀시트 · 토스트 · 팝오버 */
+  --sh-float: 0 0 0 1px var(--bd), 0 18px 48px -12px rgba(26, 23, 20, .22);
+  /* 참조 작성값에서 온 실제 그림자 — 위 --sh-xs…xl(링)은 그대로 두고 새 이름으로 더한다 · DD-65
+     refs/tines/css-authored-summary.md §그림자 (em 값은 16px 로 환산) */
+  --sh-soft: 0 1px 3px rgba(0, 0, 0, .06);
+  --sh-drop: 0 16px 16px -8px rgba(0, 0, 0, .10);
+  --sh-overlay: 0 24px 80px rgba(0, 0, 0, .25);
+  /* backdrop-filter 흐림 — 참조 작성값 8 · 12(최빈) · 20px */
+  --blur-sm: 8px;
+  --blur-md: 12px;
+  --blur-lg: 20px;
+
+  /* ═══════════════════════════════════════════════════════════════════════
+     v07 Radius — **하나의 램프로 접는다.**
+     이전에는 legacy(6/8/12/16/24)와 iOS(6/8/12/14/18/24/32/38) **두 벌**이 동시에 살아
+     있어서 화면마다 어느 쪽을 집는지가 달랐고, 한 화면에 4가지 라운드가 섞였다(실측).
+     판면 언어에서는 모서리가 주인공이 아니다 — 거의 직각으로 내리고 `--r-full` 만 남긴다
+     (아바타·칩처럼 원형이 의미인 자리).
+     ⚠️ 이름은 그대로 둔다. 484 + 172 + 223회 쓰인 클래스를 바꾸면 반드시 누락이 생긴다.
+     ═══════════════════════════════════════════════════════════════════════ */
+  --r-sm: 2px;
+  --r-md: 3px;
+  --r-lg: 4px;
+  --r-xl: 5px;
+  --r-2xl: 6px;
+  /* 틴트 면(DD-68) — 스킨이 참조 틴트 6색을 준다. 기본은 기존 옅은 의미색을 가리킨다(새 색 0). */
+  --tint-lavender: var(--bg3);
+  --tint-green: var(--success-light);
+  --tint-peach: var(--warning-light);
+  --tint-yellow: var(--active-light);
+  --tint-pink: var(--error-light);
+  --tint-teal: var(--info-light);
+  /* 틴트 위 글자 · 진한 면(DD-68 §13-1) — 스킨을 끄면 기존 의미색 잉크를 가리킨다 */
+  --tint-lavender-ink: var(--on-p-tint);
+  --tint-green-ink: var(--success-ink);
+  --tint-peach-ink: var(--warning-ink);
+  --tint-yellow-ink: var(--active-ink);
+  --tint-pink-ink: var(--error-ink);
+  --tint-teal-ink: var(--info-ink);
+  --deep-purple: var(--p);
+  --deep-green: var(--success-ink);
+  --deep-orange: var(--warning-ink);
+  --deep-magenta: var(--error-ink);
+  --deep-ink: var(--t1);
+  --deep-charcoal: var(--t1);
+  --on-deep: var(--bg);
+  --bd-input: var(--bd);
+
+  /* 6px 상한 해제 뒤 추가(DD-65) — 참조 작성값 8 · 12(--radius) · 16(--cardRadius) · 24px */
+  --r-3xl: 8px;
+  --r-4xl: 12px;
+  --r-5xl: 16px;
+  --r-6xl: 24px;
+  --r-full: 9999px;
+
+  /* ─────── Spacing — 4px 기반 ─────── */
+  --s-0: 0px;
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 20px;
+  --s-6: 24px;
+  --s-8: 32px;
+  --s-10: 40px;
+  --s-12: 48px;
+  --s-16: 64px;
+  --s-24: 96px;   /* 공개 화면 섹션 간격 — 390 (03-system §3-9 · DD-24) */
+  --s-40: 160px;  /* 공개 화면 섹션 간격 — 1280+ */
+
+  /* ─────── Motion (legacy) ─────── */
+  --dur-fast: 100ms;
+  --dur-quick: 150ms;   /* 참조 작성값 최빈(33회) — docs/design/refs/tines/css-authored-summary.md · DD-64 */
+  --dur-normal: 200ms;
+  --dur-slow: 300ms;
+  --dur-slower: 500ms;
+  --ease: cubic-bezier(.4, 0, .2, 1);
+  --ease-in: cubic-bezier(.4, 0, 1, 1);
+  --ease-out: cubic-bezier(0, 0, .2, 1);
+  --ease-spring: cubic-bezier(.34, 1.56, .64, 1);
+  /* 진입(드롭다운·패널이 나타날 때) — 참조 작성 이징 최빈(23회). 기존 --ease 는 그대로 둔다 · DD-64 */
+  --ease-out-quint: cubic-bezier(.22, 1, .36, 1);
+  /* 반복(무한) 모션 한 바퀴 — 참조 작성값 2s · 4s · 30s(흐르는 띠) · DD-65 */
+  --dur-loop-fast: 2s;
+  --dur-loop: 4s;
+  --dur-loop-slow: 30s;
+
+  /* ═══════════════════════════════════════════════════════
+     iOS / iPadOS HIG 토큰 (v06.36)
+     SF Symbols · System Colors · Materials · Motion 정합
+     ═══════════════════════════════════════════════════════ */
+
+  /* ─────── iOS System Colors (light) ─────── */
+  /*  Apple HIG 시스템 컬러. UI 의미별 액센트로 사용 (브랜드 --p 와 별도) */
+  --ios-red: #FF3B30;
+  --ios-orange: #FF9500;
+  --ios-yellow: #FFCC00;
+  --ios-green: #34C759;
+  --ios-mint: #00C7BE;
+  --ios-teal: #30B0C7;
+  --ios-cyan: #32ADE6;
+  --ios-blue: #007AFF;
+  --ios-indigo: #5856D6;
+  --ios-purple: #7A4A6B;   /* v07 — 원색 보라(#AF52DE) → 자두. 학습자 표면의 「연보라 포인트」 잔여 (docs/design/05-report §5-2) · 흰 글자 6.96:1 */
+  --ios-pink: #FF2D55;
+  --ios-brown: #A2845E;
+
+  /* iOS Gray scale — 6 단계 (system gray 1~6) */
+  --ios-gray-1: #8E8E93;
+  --ios-gray-2: #AEAEB2;
+  --ios-gray-3: #C7C7CC;
+  --ios-gray-4: #D1D1D6;
+  --ios-gray-5: #E5E5EA;
+  --ios-gray-6: #F2F2F7;
+
+  /* iOS Vivid (강조 — 다크 호환) */
+  --ios-red-vivid: #FF453A;
+  --ios-orange-vivid: #FF9F0A;
+  --ios-yellow-vivid: #FFD60A;
+  --ios-green-vivid: #30D158;
+  --ios-blue-vivid: #0A84FF;
+  --ios-indigo-vivid: #5E5CE6;
+  --ios-purple-vivid: #C79AB6;  /* v07 — 다크 자두 (= --accent-plum 다크) · #1A1714 위 7.42:1 */
+  --ios-pink-vivid: #FF375F;
+
+  /* iOS 컬러 light tint — bg 용 (UI 캡슐 배지) */
+  --ios-red-tint: #FFE5E5;
+  --ios-orange-tint: #FFF1E5;
+  --ios-yellow-tint: #FEF3C7;
+  --ios-green-tint: #E8F8EE;
+  --ios-blue-tint: #E5F2FF;
+  --ios-purple-tint: #F4ECF1;
+  --ios-pink-tint: #FCE7F3;
+
+  /* v07 — tint 위에 얹는 "글자용" 잉크.
+     iOS 원색(--ios-green #34C759 등)을 같은 계열 tint 위에 글자로 쓰면 2.0~3.5:1 로
+     WCAG AA(4.5:1) 를 전부 미달한다(2026-08-09 axe 실측: green 2.02 · orange 1.99 · red 2.97).
+     면(tint)과 글자(ink)를 분리한다 — 배경은 그대로, 글자만 깊게. */
+  --ios-red-ink: #B3261E;     /* on --ios-red-tint 5.48:1 */
+  --ios-orange-ink: #8A4B00;  /* on --ios-orange-tint 6.14:1 */
+  --ios-yellow-ink: #92400E;  /* on --ios-yellow-tint 6.37:1 (기존 값 유지) */
+  --ios-green-ink: #1F6B49;   /* on --ios-green-tint 5.86:1 */
+  --ios-blue-ink: #005BBB;    /* on --ios-blue-tint 5.75:1 */
+  --ios-purple-ink: #6A3F5D;  /* on --ios-purple-tint 7.30:1 (v07 자두) */
+  --ios-pink-ink: #B01142;    /* on --ios-pink-tint 5.94:1 */
+
+  /* iOS Status Bar / Label 대비 텍스트 */
+  --ios-label-primary: var(--t1);
+  --ios-label-secondary: var(--t2);
+  --ios-label-tertiary: var(--t3);
+  --ios-label-quaternary: var(--t4);
+
+  /* ─────── iOS Radius 스케일 — v07 에서 위 램프로 접었다 ─────── */
+  /*  ⚠️ 값만 바꾸고 이름은 남긴다(`rounded-ios-2xl` 등을 쓰는 화면이 많다).
+      "iOS 카드" 가 "판면 패널" 이 되는 지점이 바로 여기다. */
+  --r-ios-xs: 2px;
+  --r-ios-sm: 2px;
+  --r-ios-md: 3px;
+  --r-ios-lg: 4px;
+  --r-ios-xl: 4px;
+  --r-ios-2xl: 6px;
+  --r-ios-3xl: 8px;
+  --r-ios-modal: 10px;  /* 시트·모달은 실제로 떠 있으므로 조금 남긴다 */
+  --r-ios-pill: 9999px;
+
+  /* ─────── iOS Shadow — v07 헤어라인 링으로 전환 (위 §그림자 주석 참조) ─────── */
+  --sh-ios-1: 0 0 0 1px var(--bd);
+  --sh-ios-2: 0 0 0 1px var(--bd);
+  --sh-ios-3: 0 0 0 1px var(--bd);
+  /* 4 단계만 "뜨는" 것으로 남긴다 — 실제로 떠야 하는 표면(시트·팝오버)이 이 단계를 쓴다 */
+  --sh-ios-4: 0 0 0 1px var(--bd), 0 18px 48px -12px rgba(26, 23, 20, .22);
+  --sh-ios-button: none;
+
+  /* v06.40 Reading Room glow — Linear/Things 3 정합 (절제) */
+  --sh-ios-glow-tint: 0 4px 16px rgba(15, 37, 64, .20);      /* deep ink — Primary CTA */
+  --sh-ios-glow-blue: 0 4px 16px rgba(91, 122, 152, .18);    /* dusty blue — info */
+  --sh-ios-glow-green: 0 4px 16px rgba(46, 125, 90, .16);    /* muted green — success */
+  --sh-ios-glow-red: 0 4px 16px rgba(156, 58, 48, .18);      /* warm red — critical */
+  --sh-ios-glow-orange: 0 4px 16px rgba(176, 132, 58, .18);  /* muted gold — golden moment ONLY */
+
+  /* ─────── Material (paper translucent — v06.40 정제 톤) ─────── */
+  --mat-glass-bg-thin: rgba(251, 250, 246, .72);
+  --mat-glass-bg-regular: rgba(251, 250, 246, .85);
+  --mat-glass-bg-thick: rgba(251, 250, 246, .92);
+  --mat-glass-filter: blur(20px) saturate(1.5);
+  --mat-glass-filter-strong: blur(40px) saturate(1.8);
+
+  /* ─────── iOS Motion ─────── */
+  /*  iOS Spring · Standard easing */
+  --ease-ios-standard: cubic-bezier(.4, 0, .2, 1);
+  --ease-ios-emphasized: cubic-bezier(.2, 0, 0, 1);    /* emphasized in/out */
+  --ease-ios-spring: cubic-bezier(.34, 1.56, .64, 1);  /* gentle spring */
+  --ease-ios-spring-bouncy: cubic-bezier(.5, 1.8, .5, 1); /* bouncy */
+
+  --dur-ios-fast: 150ms;   /* tap response, capsule swap */
+  --dur-ios-normal: 250ms;  /* card hover, segment switch */
+  --dur-ios-slow: 400ms;    /* ring fill, page transition */
+  --dur-ios-slower: 700ms;  /* hero reveal, splash */
+
+  /* ─────── iOS Layout Inset ─────── */
+  /*  iOS Reading 폭, contents margin (iPad ≈ 720pt) */
+  --ios-content-max: 820px;
+  --ios-content-wide-max: 1024px;
+  /* 서가(탐색) 폭 — 참조 tines.com/library 실측: 본문 = 뷰포트 − 좌우 40px, 1440 에서 1360(2026-10-18 layout-measure). */
+  --content-shelf-max: 1440px;
+  --ios-inset-x: 20px;       /* iPhone safe area horizontal */
+  --ios-inset-x-compact: 16px;
+  --ios-inset-y: 24px;       /* section vertical rhythm */
+  --ios-card-gap: 16px;      /* between cards */
+
+  /* iOS 헤더 (NavBar) */
+  --ios-navbar-h: 52px;
+  --ios-toolbar-h: 49px;
+  --ios-tabbar-h: 83px;
+
+  /* iOS Typography 추가 (SF Display 정합) */
+  --ios-font-display: 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Plus Jakarta Sans', system-ui, sans-serif;
+  --ios-font-text: 'SF Pro Text', -apple-system, BlinkMacSystemFont, 'DM Sans', system-ui, sans-serif;
+  --ios-font-mono: 'SF Mono', 'JetBrains Mono', ui-monospace, monospace;
+
+  /* iOS Type ramp (HIG large title → caption) — 모든 letter-spacing tight */
+  --ios-text-large-title: 700 34px/40px var(--ios-font-display);
+  --ios-text-title-1: 700 28px/34px var(--ios-font-display);
+  --ios-text-title-2: 700 22px/28px var(--ios-font-display);
+  --ios-text-title-3: 600 20px/25px var(--ios-font-display);
+  --ios-text-headline: 600 17px/22px var(--ios-font-text);
+  --ios-text-body: 400 17px/22px var(--ios-font-text);
+  --ios-text-callout: 400 16px/21px var(--ios-font-text);
+  --ios-text-subheadline: 400 15px/20px var(--ios-font-text);
+  --ios-text-footnote: 400 13px/18px var(--ios-font-text);
+  --ios-text-caption-1: 400 12px/16px var(--ios-font-text);
+  --ios-text-caption-2: 400 11px/13px var(--ios-font-text);
+}
+
+[data-theme="dark"] {
+  /* ─────── Dark = Reflect/Linear 정합 (warm dark, NOT 순흑) ─────── */
+  --p: #6B9BD1;          /* lighter ink navy — 다크 contrast */
+  --p-hover: #87B0DC;
+  --p-light: rgba(107, 155, 209, 0.18);
+  --p-dark: #4F84BC;
+  --on-p: #231D17;       /* 다크의 밝은 --p 위에는 잉크 글자 (5.74:1) */
+  --on-p-tint: #A9C8E8;  /* 다크 tint 위 7.24:1 */
+  /* 다크 semantic 면은 밝은 톤이라 흰 글자가 4.18:1 로 미달 → 잉크 글자 */
+  --on-semantic: #FFFFFF;
+
+  /* 주묵 다크 — 라이트 값(#C0392B)은 어두운 지면 위에서 3.07:1 로 AA 미달이다(실측).
+     어두운 배경에서는 밝은 쪽이 대비를 얻으므로 뒤집는다: #E0705C on --bg 5.27 · --bg2 5.79. */
+  --ju: #E0705C;
+  --ju-ink: #E0705C;
+  --ju-light: rgba(224, 112, 92, 0.18);
+  --ju-wash: rgba(224, 112, 92, 0.20);
+  --on-ju: #231D17;      /* 다크의 밝은 주묵 채움 위에는 잉크 글자 */
+  --accent-plum: #C79AB6;  /* 다크 — 어두운 지면 위에서는 밝은 쪽이 대비를 얻는다(7.0:1) */
+
+  --active: #D4A856;     /* lighter muted gold */
+  --active-light: rgba(212, 168, 86, 0.18);
+  /* 다크에서는 --active 자체가 어두운 배경 위 5:1 이상 → 같은 값 사용(별도 어둡게 할 필요 없음) */
+  --on-active: #231D17;  /* 다크 금색은 더 밝아 잉크가 7.57:1 */
+  --active-ink: #D4A856; /* gold ink — on dark --bg 4.93:1 / --bg2 5.41:1 (AA) */
+  /* 다크: tint 가 어두운 반투명이라 밝은 원색이 그대로 글자로 통한다 */
+  --success-ink: #7FC49E;  /* dark tint 위 6.23:1 — 원색(#5BA47D)은 4.27 로 미달 */
+  --error-ink:   #EE9A90;  /* dark tint 위 6.20:1 */
+  --warning-ink: #D9A441;
+  --info-ink:    #9DB6CE;
+  --success: #5BA47D;
+  --success-light: rgba(91, 164, 125, 0.18);
+  /* 다크 --error 는 "채움"으로도 쓰인다(critical 버튼). #C25E54 는 흰 글자 4.18 · 잉크 3.99 로
+     어느 쪽 글자도 AA 를 못 넘겼다(2026-08-09 axe) → 흰 글자가 통하는 깊이로 조정(5.91).
+     글자용 밝은 빨강은 --error-ink 가 따로 담당한다. */
+  --error: #A8443A;
+  --error-light: rgba(194, 94, 84, 0.18);
+  --warning: #CEA254;
+  --warning-light: rgba(206, 162, 84, 0.18);
+  --info: #8AA8C0;
+  --info-light: rgba(138, 168, 192, 0.18);
+
+  /* Admin Console accent — 다크 contrast 위해 밝은 변형 */
+  --admin: #A78BFA;
+  --admin-strong: #8B5CF6;
+
+  /* v06.40 — 살짝 더 cool dark (덜 brown, 더 contemporary editorial dark) */
+  --bg: #231D17;         /* card (warm dark paper, 살짝 lighter) */
+  --bg2: #181410;        /* canvas (warm dark) */
+  --bg3: #2D261F;        /* fill */
+
+  /* Warm paper text on warm dark */
+  --t1: #F0EAE0;
+  /* 라이트와 같은 계단 — 위 주석 참조. 다크가 더 여유 있지만 값을 맞춰 둔다. */
+  --t2: rgba(240, 234, 224, 0.74);
+  --t3: rgba(240, 234, 224, 0.62);
+
+  /* CEFR 배지 — 다크. 계열은 같고 명암만 뒤집는다(위 주석 참조). */
+  --cefr-A1-bg: #17301F;  --cefr-A1-text: #8FD9AC;
+  --cefr-A2-bg: #16301E;  --cefr-A2-text: #93DDAE;
+  --cefr-B1-bg: #152738;  --cefr-B1-text: #9CC6EE;
+  --cefr-B2-bg: #141F33;  --cefr-B2-text: #A6C3F0;
+  --cefr-C1-bg: #241B33;  --cefr-C1-text: #C9AEEC;
+  --cefr-C2-bg: #301A26;  --cefr-C2-text: #EFA9C6;
+  /* 강조색 잉크 — 다크. 면은 그대로, 글자만 뒤집는다(위 주석 참조). */
+
+  --t4: rgba(240, 234, 224, 0.20);
+  --ti: #F0EAE0;
+
+  --bd: #3D362D;         /* warm hairline dark */
+  --grid-line: color-mix(in srgb, var(--bd) 55%, transparent);
+  --bdf: #6B9BD1;
+
+  /* ─────── iOS Dark — Vivid 컬러 사용 (HIG 다크 모드 spec) ─────── */
+  --ios-red: var(--ios-red-vivid);
+  --ios-orange: var(--ios-orange-vivid);
+  --ios-yellow: var(--ios-yellow-vivid);
+  --ios-green: var(--ios-green-vivid);
+  --ios-blue: var(--ios-blue-vivid);
+  --ios-indigo: var(--ios-indigo-vivid);
+  --ios-purple: var(--ios-purple-vivid);
+  --ios-pink: var(--ios-pink-vivid);
+
+  /* Gray scale flipped */
+  --ios-gray-1: #8E8E93;
+  --ios-gray-2: #636366;
+  --ios-gray-3: #48484A;
+  --ios-gray-4: #3A3A3C;
+  --ios-gray-5: #2C2C2E;
+  --ios-gray-6: #1C1C1E;
+
+  /* Dark tints (deeper) */
+  --ios-red-tint: rgba(255, 69, 58, .15);
+  --ios-orange-tint: rgba(255, 159, 10, .15);
+  --ios-yellow-tint: rgba(255, 214, 10, .15);
+  --ios-green-tint: rgba(48, 209, 88, .15);
+  --ios-blue-tint: rgba(10, 132, 255, .15);
+  --ios-purple-tint: rgba(199, 154, 182, .15);
+  --ios-pink-tint: rgba(255, 55, 95, .15);
+
+  /* 다크에서는 tint 가 어두운 반투명이라 vivid 원색이 그대로 밝은 글자로 통한다
+     (어두운 배경 위 밝은 색 = 대비 확보). 라이트처럼 어둡게 만들면 오히려 안 보인다. */
+  --ios-red-ink: var(--ios-red-vivid);
+  --ios-orange-ink: var(--ios-orange-vivid);
+  --ios-yellow-ink: var(--ios-yellow-vivid);
+  --ios-green-ink: var(--ios-green-vivid);
+  --ios-blue-ink: var(--ios-blue-vivid);
+  --ios-purple-ink: var(--ios-purple-vivid);
+  --ios-pink-ink: var(--ios-pink-vivid);
+
+  /* Glass dark — v06.40 정제 */
+  --mat-glass-bg-thin: rgba(35, 29, 23, .72);
+  --mat-glass-bg-regular: rgba(35, 29, 23, .85);
+  --mat-glass-bg-thick: rgba(35, 29, 23, .92);
+
+  /* Shadows softer in dark */
+  --sh-ios-1: 0 1px 2px rgba(0, 0, 0, .35);
+  --sh-ios-2: 0 1px 2px rgba(0, 0, 0, .35), 0 8px 24px -12px rgba(0, 0, 0, .5);
+  --sh-ios-3: 0 2px 4px rgba(0, 0, 0, .4), 0 12px 32px -8px rgba(0, 0, 0, .55);
+  --sh-ios-4: 0 4px 8px rgba(0, 0, 0, .45), 0 20px 48px -8px rgba(0, 0, 0, .6);
+  --sh-soft: 0 1px 3px rgba(0, 0, 0, .35);
+  --sh-drop: 0 16px 16px -8px rgba(0, 0, 0, .5);
+  --sh-overlay: 0 24px 80px rgba(0, 0, 0, .6);
+}
+
+/* apps/web/src/components/knowledge/practice.module.css */
+/* 학습 원리 과제 — /csat 학습 판면(learning-home .shell, 42rem) 안의 차분한 한 단. 색은 토큰만. */
+.page { color: var(--t1); word-break: keep-all; display: grid; gap: 28px; padding-bottom: 48px; }
+.page :is(button, a, select):focus-visible { outline: 2px solid var(--p); outline-offset: 3px; }
+.page h1, .page h2, .page h3 { font-family: var(--font-ko-display), serif; font-weight: 400; letter-spacing: -.02em; }
+.page h1 { font-size: clamp(28px, 3.2vw, 40px); line-height: 1.2; }
+.page h2 { font-size: 20px; line-height: 1.4; margin-bottom: 10px; }
+.page h3 { font-size: 18px; }
+
+.preview { font-size: 13px; line-height: 1.6; padding: 10px 14px; border: 1px dashed var(--bd); border-radius: 10px; background: var(--bg2); }
+.head { display: grid; gap: 10px; padding-top: 16px; }
+.eyebrow { font-family: var(--font-mono), monospace; font-size: 11px; font-weight: 700; letter-spacing: .1em; color: var(--t2); }
+.why { font-size: 15px; line-height: 1.8; color: var(--t2); max-width: 34em; }
+
+.state { border: 1px solid var(--bd); border-radius: 12px; padding: 18px 20px; display: grid; gap: 10px; }
+.state p { font-size: 14px; line-height: 1.75; }
+.badge { display: inline-flex; align-items: center; min-height: 28px; padding: 0 10px; border-radius: 999px; font-size: 12px; font-weight: 700; border: 1px solid var(--bd); background: var(--bg2); }
+.badge[data-state='confirmed'] { background: var(--tint-lavender); color: var(--tint-lavender-ink); border-color: transparent; }
+.history { display: flex; flex-wrap: wrap; gap: 6px; }
+.history li { font-size: 12px; padding: 2px 8px; border-radius: 6px; border: 1px dashed var(--bd); color: var(--t2); }
+.history li[data-hit='true'] { border-style: solid; color: var(--t1); }
+.history li[data-grade='ungraded'] { border-style: dotted; font-style: italic; }
+
+.steps { display: grid; gap: 8px; }
+.steps li { display: flex; gap: 12px; align-items: flex-start; padding: 10px 12px; border-radius: 10px; border: 1px solid transparent; }
+.steps li[aria-current='step'] { border-color: var(--bd); background: var(--bg2); }
+/* 오류 초점이 강조한 단계 — 색만이 아니라 「천천히」 표시를 함께(접근성) */
+.steps li[data-emphasis='true'] { border-color: var(--p); }
+.steps li[data-emphasis='true'] b::after { content: ' · 이번에 천천히'; font-weight: 500; color: var(--t2); }
+.stepNo { flex-shrink: 0; display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 8px; background: color-mix(in srgb, var(--t1) 12%, var(--bg)); font-family: var(--font-mono), monospace; font-size: 11px; font-weight: 700; }
+.steps b { display: block; font-size: 14px; font-weight: 600; }
+.detail { display: block; font-size: 13px; line-height: 1.7; color: var(--t2); margin-top: 2px; }
+
+.picker { display: grid; gap: 8px; }
+.selectLabel { display: grid; gap: 6px; font-size: 13px; font-weight: 600; }
+.selectLabel select { min-height: 44px; padding: 0 12px; border-radius: 10px; border: 1px solid var(--bd); background: var(--bg); color: var(--t1); font-size: 14px; }
+.note { font-size: 13px; line-height: 1.7; color: var(--t2); }
+
+.task { display: grid; gap: 14px; border-top: 1px solid var(--bd); padding-top: 24px; }
+.bars { display: grid; gap: 6px; }
+.bar { --w: 100%; display: flex; align-items: center; justify-content: space-between; gap: 8px; width: var(--w); min-width: 132px; min-height: 44px; padding: 0 12px; border-radius: 8px; border: 1px solid var(--bd); background: var(--bg); color: var(--t1); font-size: 13px; text-align: left; cursor: pointer; transition: background var(--dur-quick) var(--ease), border-color var(--dur-quick) var(--ease); }
+.bar:hover:not(:disabled) { background: var(--bg2); }
+.bar:disabled { cursor: default; }
+.bar[data-evidence] { border-style: solid; border-width: 2px; border-color: color-mix(in srgb, var(--p) 55%, var(--bd)); }
+.bar[data-claim] { border-width: 2px; border-color: var(--p); background: color-mix(in srgb, var(--p) 10%, var(--bg)); }
+.bar[data-trap] { border-style: dashed; border-width: 2px; }
+.bar[data-key] { border-width: 2px; border-color: var(--t1); box-shadow: inset 4px 0 0 var(--t1); }
+.barNo { font-family: var(--font-mono), monospace; font-size: 12px; font-weight: 700; }
+.barTags { font-size: 12px; font-weight: 600; color: var(--t2); }
+
+.answer { display: grid; gap: 14px; }
+.answer fieldset { display: grid; gap: 8px; border: 0; padding: 0; margin: 0; }
+.answer legend { font-size: 14px; font-weight: 600; margin-bottom: 8px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.chips button { min-height: 44px; min-width: 44px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--bd); background: var(--bg); color: var(--t1); font-size: 14px; cursor: pointer; }
+.chips button[aria-pressed='true'] { background: var(--t1); color: var(--bg); border-color: var(--t1); }
+.primary { min-height: 44px; padding: 0 20px; border-radius: 999px; border: 0; background: var(--p); color: var(--on-p); font-size: 14px; font-weight: 700; cursor: pointer; justify-self: start; }
+.primary:disabled { opacity: .5; cursor: not-allowed; }
+.link { display: inline-flex; align-items: center; min-height: 44px; padding: 0 6px; font-size: 14px; text-decoration: underline; text-underline-offset: 3px; color: var(--t1); }
+.error { font-size: 13px; color: var(--t1); border-left: 3px solid var(--t1); padding-left: 10px; }
+.result { display: grid; gap: 10px; border: 1px solid var(--bd); border-radius: 12px; padding: 18px 20px; background: var(--bg2); }
+.result p { font-size: 14px; line-height: 1.75; }
+.next { font-weight: 600; }
+
+@media (prefers-reduced-motion: reduce) {
+  .bar { transition: none; }
+}
+
+body{margin:0;padding:24px;font-family:sans-serif;background:var(--bg,#fff);color:var(--t1,#222)}</style></head><body><div class="page" data-knowledge-practice="true"><header class="head"><p class="eyebrow">주장과 근거</p><h1>주장 문장 먼저 찾기</h1><p class="why">글 속 문장들이 주장과 어떤 관계인지 — 이유를 대며 떠받치는지, 같은 말을 다시 하는지, 필자가 반박하는 생각인지 — 가려 보면 주장이 어디 있는지 분명해져요. 문제지를 펴고 문장 번호로 직접 가려 봐요.</p></header><section class="state" aria-labelledby="cap-state"><h2 id="cap-state">지금 내 상태</h2><p><strong class="badge" data-state="unconfirmed">아직 판단하지 않음</strong> 기록이 더 쌓이면 판단해요.</p><ol class="history" aria-label="최근 기록"><li data-grade="ungraded">판정 없음</li><li data-hit="true">찾음</li></ol></section><section aria-labelledby="how"><h2 id="how">이렇게 해요</h2><ol class="steps"><li aria-current="step"><span class="stepNo">1</span><span><b>주장 문장 고르기</b><span class="detail">문제지에서 글쓴이가 끝내 말하려는 문장을 찾아 그 번호의 막대를 눌러요.</span></span></li><li><span class="stepNo">2</span><span><b>근거 문장 고르기</b><span class="detail">그 주장을 떠받치는 문장을 모두 눌러요. 없다고 생각하면 넘어가도 돼요.</span></span></li><li><span class="stepNo">3</span><span><b>관계 정하기 · 답 고르기</b><span class="detail">표시된 문장이 주장과 어떤 관계인지 고르고, 문제지에서 고른 답과 확신을 남겨요.</span></span></li><li><span class="stepNo">4</span><span><b>맞춰 보기</b><span class="detail">기록이 저장된 뒤에 주장 · 근거 문장이 표시돼요.</span></span></li></ol></section><section class="picker" aria-labelledby="pick"><h2 id="pick">문항 고르기</h2><label class="selectLabel"><span>풀 문항</span><select><optgroup label="연습(주장 · 요지)"><option value="i1">2025 6월 22번 · claim</option></optgroup></select></label><p class="note">추천은 순서일 뿐이에요. 원하는 문항으로 언제든 바꿔도 돼요.</p></section></div></body></html>

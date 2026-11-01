@@ -1,0 +1,163 @@
+{
+  "blocked": 0,
+  "res": [
+    {
+      "url": "http://127.0.0.1:4327/mixed.html",
+      "width": 1280,
+      "items": [
+        {
+          "text": "찾음",
+          "hit": "true",
+          "grade": null,
+          "border": "solid",
+          "overflow": false
+        },
+        {
+          "text": "판정 없음 · 다른 유형 · 해설 먼저",
+          "hit": null,
+          "grade": "ungraded",
+          "border": "dotted",
+          "overflow": false
+        },
+        {
+          "text": "놓침",
+          "hit": "false",
+          "grade": null,
+          "border": "dashed",
+          "overflow": false
+        },
+        {
+          "text": "판정 없음",
+          "hit": null,
+          "grade": "ungraded",
+          "border": "dotted",
+          "overflow": false
+        },
+        {
+          "text": "놓침 · 다른 유형 · 해설 먼저",
+          "hit": "false",
+          "grade": null,
+          "border": "dashed",
+          "overflow": false
+        }
+      ],
+      "docOverflow": false,
+      "focus": {
+        "tag": "SELECT",
+        "text": "2025 6월 22번 · claim",
+        "outline": "solid 2px rgb(15, 37, 64)",
+        "shadow": "none"
+      },
+      "focusVisible": true,
+      "shot": "mixed-1280.png"
+    },
+    {
+      "url": "http://127.0.0.1:4327/mixed.html",
+      "width": 1440,
+      "items": [
+        {
+          "text": "찾음",
+          "hit": "true",
+          "grade": null,
+          "border": "solid",
+          "overflow": false
+        },
+        {
+          "text": "판정 없음 · 다른 유형 · 해설 먼저",
+          "hit": null,
+          "grade": "ungraded",
+          "border": "dotted",
+          "overflow": false
+        },
+        {
+          "text": "놓침",
+          "hit": "false",
+          "grade": null,
+          "border": "dashed",
+          "overflow": false
+        },
+        {
+          "text": "판정 없음",
+          "hit": null,
+          "grade": "ungraded",
+          "border": "dotted",
+          "overflow": false
+        },
+        {
+          "text": "놓침 · 다른 유형 · 해설 먼저",
+          "hit": "false",
+          "grade": null,
+          "border": "dashed",
+          "overflow": false
+        }
+      ],
+      "docOverflow": false,
+      "focus": {
+        "tag": "SELECT",
+        "text": "2025 6월 22번 · claim",
+        "outline": "solid 2px rgb(15, 37, 64)",
+        "shadow": "none"
+      },
+      "focusVisible": true,
+      "shot": "mixed-1440.png"
+    },
+    {
+      "url": "http://127.0.0.1:4327/replacement.html",
+      "width": 1280,
+      "items": [
+        {
+          "text": "판정 없음",
+          "hit": null,
+          "grade": "ungraded",
+          "border": "dotted",
+          "overflow": false
+        },
+        {
+          "text": "찾음",
+          "hit": "true",
+          "grade": null,
+          "border": "solid",
+          "overflow": false
+        }
+      ],
+      "docOverflow": false,
+      "focus": {
+        "tag": "SELECT",
+        "text": "2025 6월 22번 · claim",
+        "outline": "solid 2px rgb(15, 37, 64)",
+        "shadow": "none"
+      },
+      "focusVisible": true,
+      "shot": "replacement-1280.png"
+    },
+    {
+      "url": "http://127.0.0.1:4327/replacement.html",
+      "width": 1440,
+      "items": [
+        {
+          "text": "판정 없음",
+          "hit": null,
+          "grade": "ungraded",
+          "border": "dotted",
+          "overflow": false
+        },
+        {
+          "text": "찾음",
+          "hit": "true",
+          "grade": null,
+          "border": "solid",
+          "overflow": false
+        }
+      ],
+      "docOverflow": false,
+      "focus": {
+        "tag": "SELECT",
+        "text": "2025 6월 22번 · claim",
+        "outline": "solid 2px rgb(15, 37, 64)",
+        "shadow": "none"
+      },
+      "focusVisible": true,
+      "shot": "replacement-1440.png"
+    }
+  ]
+}
