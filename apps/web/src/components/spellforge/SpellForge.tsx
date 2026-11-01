@@ -2,7 +2,7 @@
 
 'use client'
 
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { useStoryAuthGuard, type StoryAuthSource } from '@/components/library/story/use-story-auth-guard'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
@@ -27,6 +27,7 @@ import { useSpellForgeSession } from '@/hooks/useSpellForgeSession'
 import { useTypingMode } from '@/hooks/useTypingMode'
 
 import { SpellForgeCompletion, type MissKind } from './SpellForgeCompletion'
+import { mayRetype, missedRetypeMaterial, type RetypeWord } from './MissedWordRetype'
 
 import { useSessionEscape } from '@/components/layout/session-escape'
 import { nativeControlOwnsKey } from '@/lib/ui/learner-keyboard-scope'
@@ -97,6 +98,8 @@ const SUCCESS_MESSAGES = [
   { icon: '🏆', message: '스펠링 마스터.' },
 ]
 
+const useLifetimeEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect
+
 export function SpellForge({ textId, textTitle, words, backHref, content, viewerId, authSource }: SpellForgeProps) {
   const inputRef = useRef<HTMLInputElement>(null)
   // ── 연습 주인 결속 ── 전역 대기열 주인은 계정 전환을 따라간다. 옛 A 화면의 새 평가가 B 전환 뒤 들어오면 B 의 큐가 되므로,
@@ -156,6 +159,21 @@ export function SpellForge({ textId, textTitle, words, backHref, content, viewer
   const [firstErrors, setFirstErrors] = useState<FirstErrors>(NO_FIRST_ERRORS)
   // 판 결속 — 본인 · 자료 id · 판 시작 · 지금 props 의 자료 · 낱말(id + 철자). 같은 인스턴스에서 props 가 바뀌면 키가 달라져 즉시 숨고(렌더) 비운다(effect)
   const firstErrorKey = firstErrorOwner(viewerId, textId, session.startedAt.getTime(), firstErrorMaterial(content, words))
+  // Recap never teaches a stale session word after parent material/actor replacement.
+  // This is a child capability, not a key/remount of the score-recording completion.
+  const recapMaterial = missedRetypeMaterial(textId, content, words)
+  const recapOrigin = useRef({ viewerId, material: missedRetypeMaterial(session.textId, content, session.words) })
+  const recapActive = useRef(true)
+  useLifetimeEffect(() => { recapActive.current = true; return () => { recapActive.current = false } }, [])
+  const recapKey = JSON.stringify([firstErrorKey, recapMaterial, viewerId === undefined ? 'legacy' : authStatus])
+  const recapAvailable = viewerId !== null && (viewerId === undefined || authStatus === 'same') && ownsSession()
+    && recapOrigin.current.viewerId === viewerId && recapOrigin.current.material === recapMaterial
+  const recapLive = useRef({ key: recapKey, available: recapAvailable, words, sessionWords: session.words, ownsSession })
+  recapLive.current = { key: recapKey, available: recapAvailable, words, sessionWords: session.words, ownsSession }
+  const canRetype = useCallback((key: string, word: RetypeWord) => {
+    const live = recapLive.current
+    return mayRetype(live, key, word, recapActive.current)
+  }, [])
   useEffect(() => {
     setFirstErrors((prev) => (prev.owner === '' || prev.owner === firstErrorKey ? prev : NO_FIRST_ERRORS))
   }, [firstErrorKey])
@@ -509,6 +527,7 @@ export function SpellForge({ textId, textTitle, words, backHref, content, viewer
         content={content}
         recommendation={recommendation}
         viewerId={viewerId}
+        retypeSession={{ key: recapKey, available: recapAvailable, canRetype }}
         missedWords={session.words
           .filter((w) => missed[w.id])
           .map((w) => ({
