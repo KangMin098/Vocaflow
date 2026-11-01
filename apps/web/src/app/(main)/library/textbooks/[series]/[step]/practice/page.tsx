@@ -130,10 +130,18 @@ export default async function TextbookPracticePage({
               {signedOut
                 ? '채점과 기록이 계정에 쌓이기 때문에 로그인이 필요해요. 로그인하면 이 화면으로 돌아옵니다.'
                 : unavailable
-                  ? '잠시 문제가 있었어요. 잠시 뒤 다시 열어 볼까요?'
+                  ? '같은 교재 연습을 다시 열어 보거나 서가에서 다른 계단을 고를 수 있어요.'
                   : '이 계단에는 아직 풀 수 있는 연습 문항이 준비되지 않았어요. 다른 계단을 펼쳐 볼까요?'}
             </p>
             <div className="flex flex-wrap items-center justify-center gap-2">
+              {!signedOut && unavailable && (
+                <a
+                  href={`/library/textbooks/${series}/${step}/practice`}
+                  className="inline-flex min-h-[44px] items-center rounded-[var(--r-md)] border border-[var(--bd)] bg-[var(--bg)] px-5 font-display text-[14px] font-[700] text-[var(--t1)] no-underline transition-colors hover:border-[var(--p)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--p)]"
+                >
+                  이 연습 다시 열기
+                </a>
+              )}
               {signedOut && (
                 <Link
                   href={loginHref}
