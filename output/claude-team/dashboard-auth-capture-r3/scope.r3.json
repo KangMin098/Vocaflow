@@ -1,0 +1,126 @@
+{
+  "request_id": "DASHBOARD-AUTH-READONLY-AB-20261101-R3",
+  "task_id": "T-0347",
+  "prepared_at_utc": "2026-11-01T09:59:04.032Z",
+  "status": "PREPARED_NOT_EXECUTED",
+  "source_head_at_preparation": "fee32907d8a5af78d7e65c5a6592f05b5476846e",
+  "source_sha256": {
+    "apps/web/src/app/layout.tsx": "3bf9e0d28e19750a983c52fba1c9c00358ff65c72cdeb50aa4fdbe9924792154",
+    "apps/web/src/app/(main)/layout.tsx": "ab27f6bfb7fc0e4fb6b12c7fcda100e745d16843b852c7de29892886c1270fd8",
+    "apps/web/src/app/(main)/dashboard/page.tsx": "2ff984d54a9e3522268996c79904137751ad8b93abb2fe3c880a97602aecd37a",
+    "apps/web/src/app/(auth)/login/page.tsx": "7e678416af16c3ab4e932b3d457df12c70f9aec674dbe66f2ac55a471afbfdca",
+    "apps/web/src/components/dashboard/RecentActivity.tsx": "7eda64d19c3f2cc38bde625fde365153a10a2441c5e82ed431bfc3f685f2aa9e",
+    "apps/web/src/components/library/story/use-story-auth-guard.ts": "72c1d8764398d7f80ba38657bf06340329752be49459f498a85b1360b2492c1f",
+    "apps/web/src/components/layout/AppHeader.tsx": "a5e361125eaff1b28d421f7152078098dd7042687df604fc2bba7f285fdf5f93",
+    "apps/web/src/components/layout/ScreenViewTracker.tsx": "942f679069cc17ce5f0d25cf1b526618367c2b1fd37ff863a47f8d79c3566013",
+    "apps/web/src/lib/learner/recent-activity-query.ts": "6a5510cf44292276049f86f338e050e98e5269d0062a8b0d514cfaa14b632ed9",
+    "apps/web/src/lib/learner/article-practice-activity.ts": "a9778b1f0b21aa4c953f2322dbbe1ea6f84fb140bf8e0e8737f99a480a740014",
+    "apps/web/src/lib/learner/manage-overview.ts": "fd27f939f21b63c9122fa9264898ab38539e6f801e327fa38d863ee3ce682c6a",
+    "apps/web/src/lib/learner/memory-horizon.ts": "f79b94a1f0cee6fae1b36f598e54746627b05a064e4785deda8ce81614307d5c",
+    "apps/web/src/lib/learner/plan-actions.ts": "2908c33162894bcf771e6a10f7c68c9757a3d544fc984f928a4a8da2e3961c47",
+    "apps/web/src/lib/learner/prescription-actions.ts": "68f4717812af6f5d59fd86d844305947e3d359863f23564146bf2e2b1f83e304",
+    "apps/web/src/lib/learner/wayfinder-query.ts": "c15aadd12d3d8132166cfe61de983d43584e5921672fe24d43c6e097eb89f5c6",
+    "apps/web/src/lib/learner/growth-stats.ts": "185151a67c0cb332f4a325471fc9cc73e7da6de7f190e187ec420a36d797d203",
+    "apps/web/src/lib/learner/library-reach.ts": "712591de634f8f910e291c92984ef8d0b1e7cb7a1e187e38d6b7ab7bc820674e",
+    "apps/web/src/lib/learner/today-status-query.ts": "02f54cc62a529c7e1948acefc00136b220708984599cf0866c69ccd98a5b5dba",
+    "apps/web/src/middleware.ts": "c5cd06c6e60a146438e16679d7db22ca0cb9a6c4a7df84f4467ad8490aa813e9"
+  },
+  "private_credentials_presence": {
+    "learner_a": true,
+    "learner_b": true
+  },
+  "new_approval_required": true,
+  "max_auth_logins": {
+    "A": 1,
+    "B": 1
+  },
+  "max_learner_writes": 0,
+  "forbidden": [
+    "practice route navigation",
+    "learner/content/DB writes",
+    "logout/revoke/delete",
+    "refresh-token grant",
+    "existing session/token/cookie reuse",
+    "new accounts",
+    "service keys",
+    "raw auth/response persistence"
+  ],
+  "auth_implicit_effects": [
+    "normal password logins may create up to two Auth sessions and initial refresh-token records",
+    "Auth sign-in timestamps and security/audit events may change",
+    "ordinary server Auth getUser with fresh cookies is read-only; refresh-token grants are blocked in browser, no explicit SDK refresh",
+    "no exact Auth audit row count guaranteed"
+  ],
+  "rpc_metadata_current_dev_db": {
+    "source": "official Supabase execute_sql SELECT pg_get_functiondef",
+    "project_ref": "jajenrevcbmrpaliomxv",
+    "csat_source_is_eligible_md5": "40cd484469466ef782588a4b29ea7933",
+    "derive_learner_stage_md5": "ceb108957927d1712250e418cc5d48e8",
+    "is_admin_or_curator_md5": "f73f5b7f62b48233ac150a9e6b71944b",
+    "article_practice_items_md5": "b6ed81c4b8a657706c929978b456fa4e",
+    "review": "read SELECT-only function bodies; prescribe_today is catalog volatility VOLATILE but body and called functions have no DML",
+    "prescribe_today_md5": "c6af846cf4238b8d3567ffca6a2a8802",
+    "csat_source_is_gradeable_md5": "4157d67a3f9aa883c90ac4df2a08a722",
+    "user_cohort": "official readonly aggregate: two active user-role AI-development accounts; exact actor identity checked at execution normal getUser"
+  },
+  "approval_required_fields": [
+    "approved=true",
+    "scope=request_id",
+    "script_sha256=exact proposed run.r3.mjs SHA",
+    "auth_logins_max={A:1,B:1}",
+    "learner_writes_max=0",
+    "readonly_database_metadata_confirmed=true",
+    "source_head=current exact server source SHA",
+    "local_origin=http://127.0.0.1:<existing verified server port>",
+    "expires_at=short new deadline",
+    "scope_sha256=exact proposed scope.r3.json SHA",
+    "collector_sha256=exact collector.r3.mjs SHA (also pinned in scope.r3.json)"
+  ],
+  "limitations": [
+    "No Auth/login/application route executed during preparation",
+    "read-only expected candidate comparison does not independently reimplement RPC eligibility",
+    "actual SQL proof is metadata/source read; before execution recheck if schema changed",
+    "same-browser second normal sign-in must reach actual cross-tab auth event; otherwise evidence required without synthetic event injection",
+    "no assertion of whole-dashboard privacy beyond RecentActivity"
+  ],
+  "execution_sequence": [
+    "Require main branch and pinned current working source before any Auth",
+    "Fresh normal A UI login once, actual readonly first dashboard SSR",
+    "Extract actual .next-dev server page.js inline source maps for recent-activity-query and article-practice-activity; match exact sourcesContent SHA after explicit CRLF-to-LF normalization",
+    "Capture actual HTTP client JS responses and match RecentActivity/use-story-auth-guard sourcesContent to pins",
+    "If missing/stale/ambiguous stop with A login consumed and B login not attempted; no retry or learner writes",
+    "Only after successful genuine source attestation perform remaining A own/cross RLS checks and fresh normal B login once, B checks and actual A-to-B clearing"
+  ],
+  "revision_history": [
+    {
+      "script_sha256": "8267c315164c810307b1581c6e3bd53fc90b2eda5c463f4bfdf5827b800d6670",
+      "scope": "scope.rev1.6684203f.json",
+      "script": "run.rev1.8267c315.mjs",
+      "scope_sha256": "6684203fc57dbbc67bcc488e45a2e8c7d326813e263caefc9f7f1b6a44218576",
+      "revision": "rev1",
+      "status": "preserved not executed, superseded preparation"
+    },
+    {
+      "rev": "R3",
+      "at": "2026-11-01T09:59:04.032Z",
+      "by": "team-pilot-a (Claude)",
+      "note": "capture/attestation ordering + close-safe settlement; no execution"
+    }
+  ],
+  "collector_sha256": "5327813a58528f6968a84bfc5e2a3011ac80b4805cfcaa339106a3f838d76037",
+  "r3_files": {
+    "script": "run.r3.mjs",
+    "collector": "collector.r3.mjs",
+    "scope": "scope.r3.json",
+    "one_shot_marker": "execution-used.r3.json (wx)",
+    "result": "result.r3.json",
+    "approval": "new approval file supplied via --approval; R2 approval.r2.json/execution-used.json/result.json are never read or reused"
+  },
+  "r3_change": "R2 attested after load before the dashboard client chunk joined capture, then a late response.text rejected after browser close. R3 waits for recent section auth-ready, then for the actual dashboard client module sourcesContent (30s budget), attests exact server/client compiled sources before B, settles every capture read through page/browser close, and records only closed phase/code diagnostics.",
+  "r2_reference": {
+    "folder": "D:/workspace/Vocaflow-AI-Control/runtime/execution-coordinator/dashboard-auth-readonly-prep/",
+    "run_sha256": "0835b478bb625d70ac8f4136b3fa8847c4476b5b6ba5ced9545262a73454c642",
+    "scope_sha256": "79fb4008c9251ecfaaa01678c7a0e04b2f4f4eea3b71ec0a68482ebc7f55ebdf",
+    "status": "CLOSED A1/B0/learner0 — not passed, grant/marker not reusable"
+  }
+}
