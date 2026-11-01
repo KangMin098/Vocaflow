@@ -4,6 +4,8 @@
 // 'first' 유형(R-IRRELEVANT)은 기존대로 그 유형 전체. 그 밖의 유형은 **파일럿 한 문항 · 한 판본**에만 연다(U02-ORDER-PILOT-01).
 // R-ORDER 를 전역 유형 집합이나 'first' 단계에 넣지 않는다 — 다른 R-ORDER 문항 · 다른 판본은 기존처럼 닫힌다.
 // 정본: U02_ORDER_PILOT_SCOPE_20261029.md(sha 962a743a…) · 적격 검증 mc-u02-order-prep-2.json(main f0f2df49b 실 입력).
+// 두 번째 파일럿 R-SUMMARY H1906G1#40(U02-SUMMARY-EXACT-PILOT-20261101) — 근거 u02-summary-current-readonly-20261101.json(sha 58daa3fa…) ·
+// continuation(sha 362e4731…). 이 문항의 공식 정답 집합 고정은 서버 전용(bound-item.ts) — 여기에 정답을 두지 않는다.
 // 클라이언트 · 서버 공용(정답 · 분석 없이 식별자 · 해시만 담는다).
 
 /** 'first' 단계로 연결된 유형 — 문항 전체에 연다 */
@@ -28,6 +30,14 @@ export const JUDGMENT_PILOTS: readonly JudgmentPilot[] = [
     unitsVersion: 1,
     unitsHash: '138a1c06dad25b467641b80a2dfaaa62f040be95f4bd08abf70ad39595b54a28',
     analysisVersion: 1,
+  },
+  {
+    itemId: 'H1906G1#40',
+    typeId: 'R-SUMMARY',
+    inputHash: 'f7f84aa0c19cc09743b9a4f9e96caf3ef6e67b14562d114c5fd324cc4307f391',
+    unitsVersion: 3,
+    unitsHash: 'b327bacbc55987542a4d54f4079b2450bc87f20f6667944a2b51a995d9ef8c72',
+    analysisVersion: 3,
   },
 ]
 

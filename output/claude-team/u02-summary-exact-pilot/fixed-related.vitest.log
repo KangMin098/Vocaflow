@@ -1,0 +1,74 @@
+The CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.
+◇ injected env (0) from ..\..\.env.local // tip: ◈ secrets for agents [www.dotenvx.com]
+◇ injected env (0) from .env.local // tip: ⌘ enable debugging { debug: true }
+
+ RUN  v1.6.1 D:/workspace/vocaflow-reader-keyboard-wordpicker/apps/web
+
+ ✓ src/lib/csat/binding/__tests__/binding.real.test.ts  (44 tests) 199ms
+ ✓ src/components/csat/judgment/__tests__/summary-pilot.pc.test.tsx  (2 tests) 4710ms
+ ✓ src/app/api/csat/item/[slug]/judgment/route.test.ts  (19 tests) 83ms
+stderr | src/app/api/csat/item/[slug]/judgment/route.test.ts > 판단 라우트 — 기록 뒤에만 정답 > 기록 실패 → 503 · 정답 자료 없음 · 공개 자료를 만들지도 않는다
+[csat-judgment] exposure record failed 42501
+
+stderr | src/app/api/csat/item/[slug]/judgment/route.test.ts > 판단 라우트 — 기록 뒤에만 정답 > 기록 id 가 없으면(커밋 확인 실패) 503
+[csat-judgment] exposure record failed no-id
+
+ ✓ src/lib/csat/judgment/__tests__/info-match.test.ts  (18 tests) 93ms
+ ✓ src/app/api/csat/item/[slug]/judgment/bound-item-summary-pilot.test.ts  (14 tests) 51ms
+stdout | src/app/api/csat/item/[slug]/judgment/bound-item-summary-pilot.test.ts > 공식 정답 집합 고정 {2} — 첫 DTO 전에 닫힌다(서버 전용) > 보류 · 강의 · 분석 없음 관문은 그대로 먼저/함께 지킨다
+[reveal-gate] embargo — 보류 시험 { fn: 'csat_ec_embargoed_items', held: 1 }
+
+ ✓ src/lib/csat/judgment/__tests__/r-order.test.ts  (19 tests) 63ms
+ ✓ src/lib/csat/judgment/__tests__/r-grammar.test.ts  (14 tests) 69ms
+ ✓ src/lib/csat/binding/__tests__/note-footnote.test.ts  (15 tests) 45ms
+ ✓ src/lib/csat/judgment/__tests__/server.test.ts  (18 tests) 42ms
+stdout | src/lib/csat/judgment/__tests__/server.test.ts > loadJudgmentReveal > 보류 문항 → 정답 자료를 내지 않고 정답 · 해설 컬럼을 select 하지도 않는다(T-0178)
+[reveal-gate] embargo — 보류 시험 { fn: 'csat_ec_embargoed_items', held: 1 }
+
+stdout | src/lib/csat/judgment/__tests__/server.test.ts > loadJudgmentReveal > 보류 시험 → 정답 자료를 내지 않고 정답 · 해설 컬럼을 select 하지도 않는다(T-0178)
+[reveal-gate] embargo — 보류 시험 { fn: 'csat_ec_embargoed_exams', held: 1 }
+
+stderr | src/lib/csat/judgment/__tests__/server.test.ts > loadJudgmentReveal > 판정 실패(fail-closed) → 정답 자료를 내지 않고 정답 · 해설 컬럼을 select 하지도 않는다(T-0178)
+[reveal-gate] gate_failure — 판정 실패를 보류로 본다 { fn: 'csat_ec_embargoed_items', reason: 'gate boom', n: 1 }
+[reveal-gate] gate_failure — 판정 실패를 보류로 본다 { fn: 'csat_ec_embargoed_exams', reason: 'gate boom', n: 1 }
+
+stdout | src/lib/csat/judgment/__tests__/server.test.ts > loadJudgmentReveal > 판정 클라이언트를 따로 넘기면 그쪽으로 판정한다
+[reveal-gate] embargo — 보류 시험 { fn: 'csat_ec_embargoed_items', held: 1 }
+
+ ✓ src/lib/csat/judgment/__tests__/contract.test.ts  (30 tests) 201ms
+ ✓ src/lib/csat/judgment/__tests__/r-mood.test.ts  (12 tests) 41ms
+ ✓ src/lib/csat/judgment/__tests__/r-summary.test.ts  (14 tests) 36ms
+ ✓ src/components/csat/judgment/__tests__/type-judgment-pilot.test.tsx  (7 tests) 142ms
+ ✓ src/components/csat/judgment/__tests__/OrderTool.compare.test.tsx  (8 tests) 91ms
+ ✓ src/lib/csat/judgment/__tests__/r-irrelevant.test.ts  (19 tests) 45ms
+ ✓ src/app/api/csat/item/[slug]/judgment/bound-item-pilot.test.ts  (11 tests) 39ms
+stdout | src/app/api/csat/item/[slug]/judgment/bound-item-pilot.test.ts > 파일럿 밖은 기존처럼 닫힌다 > 보류 문항 → held(정답 표를 읽기 전)
+[reveal-gate] embargo — 보류 시험 { fn: 'csat_ec_embargoed_items', held: 1 }
+
+ ✓ src/app/api/csat/item/[slug]/judgment/route-summary-pilot.test.ts  (3 tests) 49ms
+ ✓ src/lib/csat/judgment/__tests__/pilot.test.ts  (10 tests) 24ms
+ ✓ src/components/csat/judgment/__tests__/IrrelevantTool.compare.test.tsx  (9 tests) 71ms
+ ✓ src/lib/csat/binding/__tests__/pdf-values.test.ts  (10 tests) 47ms
+ ✓ src/lib/csat/judgment/__tests__/provider.test.ts  (9 tests) 52ms
+ ✓ src/app/api/csat/item/[slug]/judgment/__tests__/bound-item-gate.test.ts  (5 tests) 40ms
+stdout | src/app/api/csat/item/[slug]/judgment/__tests__/bound-item-gate.test.ts > loadBoundJudgmentItem — Reveal Gate > 판정 클라이언트를 따로 넘기면 그쪽으로 판정한다
+[reveal-gate] embargo — 보류 시험 { fn: 'csat_ec_embargoed_items', held: 1 }
+
+ ✓ src/components/csat/judgment/__tests__/reveal-focus.test.ts  (5 tests) 23ms
+ ✓ src/app/api/csat/item/[slug]/judgment/bound-item.test.ts  (4 tests) 42ms
+ ✓ src/components/csat/judgment/__tests__/OrderTool.compare-locate.test.tsx  (4 tests) 14ms
+ ✓ src/components/csat/judgment/__tests__/IrrelevantTool.compare-locate.test.tsx  (5 tests) 15ms
+ ✓ src/components/csat/judgment/__tests__/evidence-locate.test.tsx  (6 tests) 36ms
+ ✓ src/components/csat/judgment/__tests__/InfoMatchTool.test.tsx  (6 tests) 102ms
+ ✓ src/components/csat/judgment/__tests__/OrderTool.test.tsx  (5 tests) 102ms
+ ↓ src/lib/csat/judgment/__tests__/server.live.test.ts  (8 tests | 8 skipped)
+ ✓ src/components/csat/judgment/__tests__/SummaryTool.test.tsx  (4 tests) 20ms
+ ✓ src/components/csat/judgment/__tests__/IrrelevantTool.test.tsx  (5 tests) 83ms
+ ✓ src/components/csat/judgment/__tests__/GrammarTool.test.tsx  (3 tests) 71ms
+ ✓ src/components/csat/judgment/__tests__/MoodTool.test.tsx  (2 tests) 72ms
+
+ Test Files  33 passed | 1 skipped (34)
+      Tests  359 passed | 8 skipped (367)
+   Start at  01:26:55
+   Duration  56.75s (transform 3.53s, setup 7ms, collect 13.37s, tests 6.81s, environment 24ms, prepare 18.02s)
+

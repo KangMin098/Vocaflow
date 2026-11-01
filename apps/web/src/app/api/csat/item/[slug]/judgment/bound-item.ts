@@ -14,6 +14,7 @@ import path from 'node:path'
 import type { SupabaseClient } from '@supabase/supabase-js'
 
 import { bindItem, toJudgmentItem, type AnalysisRow, type ItemRow, type UnitsRow } from '@/lib/csat/binding/adapter'
+import { answerSetOf } from '@/lib/csat/binding/answers'
 import { judgmentItemValidity } from '@/lib/csat/binding/invalidate'
 import { canRevealItem, type GateDeps } from '@/lib/csat/embargo-gate'
 import type { PdfAnchorFile } from '@/lib/csat/binding/pdf'
@@ -26,6 +27,24 @@ import { FIRST_JUDGMENT_TYPES, judgmentBindingInScope, judgmentToolInScope } fro
 export const JUDGMENT_STAGES = ['first'] as const
 /** 'first' 단계 유형(TypeJudgment.JUDGMENT_TOOLS 와 같다) — 범위 판정 정본은 lib/csat/judgment/pilot.ts(파일럿 한 문항은 judgmentToolInScope) */
 export const JUDGMENT_TOOL_TYPES: ReadonlySet<string> = FIRST_JUDGMENT_TYPES
+
+/**
+ * 파일럿 문항의 공식 정답 집합 고정(서버 전용 · U02-SUMMARY-EXACT-PILOT-20261101) — 클라이언트 공용 pilot.ts 에는 두지 않는다.
+ * 원문 · units · 분석 판본이 같아도 정답 열만 바뀌면(예: answer 2→3 · 분석은 옛 v3) 기존 결속은 막지 못한다 — 첫 DTO 전에 닫는다.
+ * 단일 열(answer)과 집합(answers)이 서로 맞고, 둘 다 고정 집합과 정확히 같을 때만 연다(어긋난 옛 행 · 복수 정답도 닫힌다).
+ */
+const PILOT_OFFICIAL_ANSWERS: Readonly<Record<string, readonly number[]>> = {
+  'H1906G1#40|R-SUMMARY': [2],
+}
+
+function pilotAnswersHold(row: ItemRow, itemId: string): boolean {
+  const pinned = PILOT_OFFICIAL_ANSWERS[`${itemId}|${row.type_id}`]
+  if (!pinned) return true
+  const set = answerSetOf(row)
+  const answers = Array.isArray(row.answers) ? [...row.answers].sort((a, b) => a - b) : []
+  const same = (xs: readonly number[]) => xs.length === pinned.length && xs.every((n, i) => n === pinned[i])
+  return !set.legacyMismatch && !set.multiple && same(set.answers) && same(answers) && row.answer != null && same([row.answer])
+}
 
 export type BoundJudgment = { item: JudgmentItem } | { item: null; reason: string }
 
@@ -58,6 +77,8 @@ export async function loadBoundJudgmentItem(db: SupabaseClient, itemId: string, 
   if (!row) return { item: null, reason: 'no_item' }
   // 도구가 없는 유형 · 파일럿 밖 문항은 결속을 읽지도 않는다(U02-ORDER-PILOT-01 — R-ORDER 는 파일럿 한 문항만)
   if (!judgmentToolInScope(row.type_id, itemId)) return { item: null, reason: 'no_tool' }
+  // 파일럿의 공식 정답 집합이 고정과 다르면(정답 열만 바뀜 · 어긋난/복수 정답 행) 결속 · DTO 를 만들기 전에 닫는다 — 응답에 정답 값은 없다
+  if (!pilotAnswersHold(row, itemId)) return { item: null, reason: 'pilot_version' }
   // 강의가 있는 문항에는 도구를 붙이지 않는다(T-0161 r2 · 강의 진행 × 도구 조작 동시 노출은 실물 검증 전)
   if (lectureMeta(itemId)) return { item: null, reason: 'lecture_present' }
   const [u, an] = await Promise.all([
