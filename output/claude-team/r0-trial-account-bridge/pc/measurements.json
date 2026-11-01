@@ -1,12 +1,10 @@
 {
-  "observed_at": "2026-11-01T11:26:32.442Z",
-  "head": "17fa7b188a27cd780a4a15d0ce982687dc36bd81",
-  "ui_sources_dirty": [
-    "M apps/web/src/components/textfit/TrialLinkConsent.tsx",
-    " M apps/web/src/lib/textfit/__tests__/trial-link.pglite.test.ts"
-  ],
+  "observed_at": "2026-11-01T11:35:41.279Z",
+  "head": "9be36dcf39e51448d47087d3fd212902ae315925",
+  "ui_sources_dirty": false,
+  "ui_sources_dirty_paths": [],
   "scope": "isolated component harness; TrialLinkClient doubled; NOT real Auth/DB/route/usability",
-  "total": 96,
+  "total": 128,
   "failed": 0,
   "results": [
     {
@@ -141,20 +139,50 @@
     },
     {
       "width": 1280,
-      "name": "claim 네트워크 실패 → 「연결되지 않았어요」 · 연결 표기 없음",
+      "name": "U03 claim 네트워크 throw → 「결과를 확인하지 못했어요」 · 연결됨/연결 안 됨 단정 없음 · 다시 시도 단추 없음",
       "pass": true,
-      "detail": "저장소에 닿지 못해 처리하지 않았어요. 아무것도 저장 · 연결되지 않았어요. 이 계정에 연결되지 않았어요.\n\n다시 시도\n연결 없이 계속하기"
+      "detail": "결과를 확인하지 못했어요. 요청이 서버에서 처리됐을 수도, 아닐 수도 있어요. 다시 보내지 말고 지금 상태를 먼저 확인해요.\n\n내 연결 상태 확인하기\n연결 없이 계속하기"
     },
     {
       "width": 1280,
-      "name": "claim 다시 시도 → 연결 · 결과",
+      "name": "U03 네트워크 throw: 자동 재전송 없음(claim 1회)",
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "name": "U03 네트워크 throw: 상태 확인은 result 만 · 「연결된 기록을 확인했어요」",
       "pass": true,
       "detail": [
         "prepare",
         "claim",
+        "result"
+      ]
+    },
+    {
+      "width": 1280,
+      "name": "U03 claim store_unavailable → 「결과를 확인하지 못했어요」 · 연결됨/연결 안 됨 단정 없음 · 다시 시도 단추 없음",
+      "pass": true,
+      "detail": "결과를 확인하지 못했어요. 요청이 서버에서 처리됐을 수도, 아닐 수도 있어요. 다시 보내지 말고 지금 상태를 먼저 확인해요.\n\n내 연결 상태 확인하기\n연결 없이 계속하기"
+    },
+    {
+      "width": 1280,
+      "name": "U03 store_unavailable: 자동 재전송 없음(claim 1회)",
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "name": "U03 store_unavailable: 상태 확인은 result 만 · 「연결된 기록을 확인했어요」",
+      "pass": true,
+      "detail": [
+        "prepare",
         "claim",
         "result"
       ]
+    },
+    {
+      "width": 1280,
+      "name": "U03 상태 확인 결과 0건 → 「연결된 체험 기록이 없어요」 · claim 재전송 없음",
+      "pass": true
     },
     {
       "width": 1280,
@@ -247,7 +275,12 @@
     },
     {
       "width": 1280,
-      "name": "켜짐 · 기록 실패 → 「저장되지 않았어요」 · 다시 기록하기",
+      "name": "U03 켜짐 · 기록 불명 → 「결과를 확인하지 못했어요」 · 저장됨 표기 없음 · 자동 재전송 없음",
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "name": "켜짐 · 기록 실패(rate_limited) → 「기록하지 않았어요」 · 다시 기록하기",
       "pass": true
     },
     {
@@ -325,7 +358,79 @@
     },
     {
       "width": 1280,
-      "name": "다른 linkId 로 온 성공 → 해제됨으로 보이지 않음",
+      "name": "다른 linkId 로 온 성공 → 해제됨으로 보이지 않음(결과 불명)",
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "name": "U03 해제 throw → 「결과를 확인하지 못했어요」 · 해제됨 표기 없음(아직 연결)",
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "name": "U03 해제 상태 확인 → 아직 연결 · withdraw 1회 · 확인은 result",
+      "pass": true,
+      "detail": [
+        "prepare",
+        "claim",
+        "result",
+        "withdraw",
+        "result"
+      ]
+    },
+    {
+      "width": 1280,
+      "name": "U03 해제 throw → 「결과를 확인하지 못했어요」 · 해제됨 표기 없음(해제됨)",
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "name": "U03 해제 상태 확인 → 해제됨 · withdraw 1회 · 확인은 result",
+      "pass": true,
+      "detail": [
+        "prepare",
+        "claim",
+        "result",
+        "withdraw",
+        "result"
+      ]
+    },
+    {
+      "width": 1280,
+      "name": "U02 늦은 A prepare → B 화면에 A 요약 없음 · 새 시작 상태",
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "name": "U02 늦은 A claim → B 화면에 A 성공 · A 기록 없음 · result 미호출",
+      "pass": true,
+      "detail": [
+        "prepare",
+        "claim"
+      ]
+    },
+    {
+      "width": 1280,
+      "name": "U02 로그아웃 → 비로그인 안내 · 연결 조작 없음",
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "name": "U02 사용자 확인 중 → 연결 조작 없음",
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "name": "U02 대기 중 언마운트 → 늦은 응답 뒤 result 미호출 · 추가 호출 없음",
+      "pass": true,
+      "detail": [
+        "prepare",
+        "claim"
+      ]
+    },
+    {
+      "width": 1280,
+      "name": "U02 다시 마운트 → 새 시작(이전 진행 상태 없음)",
       "pass": true
     },
     {
@@ -482,20 +587,50 @@
     },
     {
       "width": 1440,
-      "name": "claim 네트워크 실패 → 「연결되지 않았어요」 · 연결 표기 없음",
+      "name": "U03 claim 네트워크 throw → 「결과를 확인하지 못했어요」 · 연결됨/연결 안 됨 단정 없음 · 다시 시도 단추 없음",
       "pass": true,
-      "detail": "저장소에 닿지 못해 처리하지 않았어요. 아무것도 저장 · 연결되지 않았어요. 이 계정에 연결되지 않았어요.\n\n다시 시도\n연결 없이 계속하기"
+      "detail": "결과를 확인하지 못했어요. 요청이 서버에서 처리됐을 수도, 아닐 수도 있어요. 다시 보내지 말고 지금 상태를 먼저 확인해요.\n\n내 연결 상태 확인하기\n연결 없이 계속하기"
     },
     {
       "width": 1440,
-      "name": "claim 다시 시도 → 연결 · 결과",
+      "name": "U03 네트워크 throw: 자동 재전송 없음(claim 1회)",
+      "pass": true
+    },
+    {
+      "width": 1440,
+      "name": "U03 네트워크 throw: 상태 확인은 result 만 · 「연결된 기록을 확인했어요」",
       "pass": true,
       "detail": [
         "prepare",
         "claim",
+        "result"
+      ]
+    },
+    {
+      "width": 1440,
+      "name": "U03 claim store_unavailable → 「결과를 확인하지 못했어요」 · 연결됨/연결 안 됨 단정 없음 · 다시 시도 단추 없음",
+      "pass": true,
+      "detail": "결과를 확인하지 못했어요. 요청이 서버에서 처리됐을 수도, 아닐 수도 있어요. 다시 보내지 말고 지금 상태를 먼저 확인해요.\n\n내 연결 상태 확인하기\n연결 없이 계속하기"
+    },
+    {
+      "width": 1440,
+      "name": "U03 store_unavailable: 자동 재전송 없음(claim 1회)",
+      "pass": true
+    },
+    {
+      "width": 1440,
+      "name": "U03 store_unavailable: 상태 확인은 result 만 · 「연결된 기록을 확인했어요」",
+      "pass": true,
+      "detail": [
+        "prepare",
         "claim",
         "result"
       ]
+    },
+    {
+      "width": 1440,
+      "name": "U03 상태 확인 결과 0건 → 「연결된 체험 기록이 없어요」 · claim 재전송 없음",
+      "pass": true
     },
     {
       "width": 1440,
@@ -588,7 +723,12 @@
     },
     {
       "width": 1440,
-      "name": "켜짐 · 기록 실패 → 「저장되지 않았어요」 · 다시 기록하기",
+      "name": "U03 켜짐 · 기록 불명 → 「결과를 확인하지 못했어요」 · 저장됨 표기 없음 · 자동 재전송 없음",
+      "pass": true
+    },
+    {
+      "width": 1440,
+      "name": "켜짐 · 기록 실패(rate_limited) → 「기록하지 않았어요」 · 다시 기록하기",
       "pass": true
     },
     {
@@ -666,7 +806,79 @@
     },
     {
       "width": 1440,
-      "name": "다른 linkId 로 온 성공 → 해제됨으로 보이지 않음",
+      "name": "다른 linkId 로 온 성공 → 해제됨으로 보이지 않음(결과 불명)",
+      "pass": true
+    },
+    {
+      "width": 1440,
+      "name": "U03 해제 throw → 「결과를 확인하지 못했어요」 · 해제됨 표기 없음(아직 연결)",
+      "pass": true
+    },
+    {
+      "width": 1440,
+      "name": "U03 해제 상태 확인 → 아직 연결 · withdraw 1회 · 확인은 result",
+      "pass": true,
+      "detail": [
+        "prepare",
+        "claim",
+        "result",
+        "withdraw",
+        "result"
+      ]
+    },
+    {
+      "width": 1440,
+      "name": "U03 해제 throw → 「결과를 확인하지 못했어요」 · 해제됨 표기 없음(해제됨)",
+      "pass": true
+    },
+    {
+      "width": 1440,
+      "name": "U03 해제 상태 확인 → 해제됨 · withdraw 1회 · 확인은 result",
+      "pass": true,
+      "detail": [
+        "prepare",
+        "claim",
+        "result",
+        "withdraw",
+        "result"
+      ]
+    },
+    {
+      "width": 1440,
+      "name": "U02 늦은 A prepare → B 화면에 A 요약 없음 · 새 시작 상태",
+      "pass": true
+    },
+    {
+      "width": 1440,
+      "name": "U02 늦은 A claim → B 화면에 A 성공 · A 기록 없음 · result 미호출",
+      "pass": true,
+      "detail": [
+        "prepare",
+        "claim"
+      ]
+    },
+    {
+      "width": 1440,
+      "name": "U02 로그아웃 → 비로그인 안내 · 연결 조작 없음",
+      "pass": true
+    },
+    {
+      "width": 1440,
+      "name": "U02 사용자 확인 중 → 연결 조작 없음",
+      "pass": true
+    },
+    {
+      "width": 1440,
+      "name": "U02 대기 중 언마운트 → 늦은 응답 뒤 result 미호출 · 추가 호출 없음",
+      "pass": true,
+      "detail": [
+        "prepare",
+        "claim"
+      ]
+    },
+    {
+      "width": 1440,
+      "name": "U02 다시 마운트 → 새 시작(이전 진행 상태 없음)",
       "pass": true
     },
     {
@@ -711,11 +923,15 @@
     },
     {
       "file": "pc-1280-5-prepare-failed-retry-focus.png",
-      "sha256": "d8a8ee3dfef17936d6df6cdb516fdf8eb165e03e5816a6466fe7084d5a2d31c9"
+      "sha256": "b106c63eeb271b561df5e9b9bf49829b067fc49b0c1f2a681622247f9ba6fc70"
     },
     {
-      "file": "pc-1280-6-claim-failed.png",
-      "sha256": "e0bec6f48fcc5ee817441f98989b878c34adabd2c84bc3e46f995561f7f82ce8"
+      "file": "pc-1280-6-claim-unconfirmed.png",
+      "sha256": "ba0079f298a1867febc5d87dab4c2321398c065ae7940f350d9a1525c38f6874"
+    },
+    {
+      "file": "pc-1280-6b-claim-checked-none.png",
+      "sha256": "6391243fe48e0b4488b84aa1f3d439cba1c06aeaad71116dc25af0721689ca75"
     },
     {
       "file": "pc-1280-7-result-failed.png",
@@ -734,12 +950,16 @@
       "sha256": "27042ce7dfaad83663ccd76c84dba44127bdc7b90fd6c019c9c23e577c544256"
     },
     {
+      "file": "pc-1280-11b-trial-on-record-unconfirmed.png",
+      "sha256": "df5b7102a0790cd07396a663051326602202243e87d94fc7fcdd7a8bdf7c90ba"
+    },
+    {
       "file": "pc-1280-11-trial-on-record-failed.png",
-      "sha256": "a65a413d3a5c58ce4d0dd35dbee47a641b992ed7b2097fd41771d1aad8f4db77"
+      "sha256": "7150ad345bab54dd93a465be6de4e093152b575b5a1fec860eea8801fcabab76"
     },
     {
       "file": "pc-1280-12-trial-on-saved.png",
-      "sha256": "0efe45b4c038dd33fb6342fa8b280dd0d0ff6b79e9c7c3ae8f2fbd3c739b48f2"
+      "sha256": "6f4083da68eb82efde635ae70a26ec6f8c4ae0229e0a5704cb813b195c958d10"
     },
     {
       "file": "pc-1280-13-withdraw-confirm.png",
@@ -751,7 +971,15 @@
     },
     {
       "file": "pc-1280-15-withdraw-failed.png",
-      "sha256": "31c8cc0a7072e679ec6bedcb4485dca5480f593dc1f622a07e931b89ae9dd5bb"
+      "sha256": "fca0fd57a47d8eb5809fedae03afd06edcbdb89bfc3b5621e6138272c426390f"
+    },
+    {
+      "file": "pc-1280-15b-withdraw-unconfirmed.png",
+      "sha256": "f6196f0f2ac63dfb9545144c4007d4b1fd0360ee4a5b2a69aff60072ebea420b"
+    },
+    {
+      "file": "pc-1280-17-user-switch-b.png",
+      "sha256": "2b89c93832cc3087d954c59aef8ed1a5b3ba8410baa5a52c0019d0f5e6f50526"
     },
     {
       "file": "pc-1280-16-withdraw-refused.png",
@@ -775,11 +1003,15 @@
     },
     {
       "file": "pc-1440-5-prepare-failed-retry-focus.png",
-      "sha256": "56988e700b19f928302b8a7827d0757710a09c8fb965b047f46b5f5db4d37fee"
+      "sha256": "ce1814b8208b9c52619b6c1ea5ff311bd8a88c3c140c9ce320e2cc40756309a3"
     },
     {
-      "file": "pc-1440-6-claim-failed.png",
-      "sha256": "3d38ff097dacc70a4ac5645e516caea48474cd4da4e237c82f9bc65ace08c4c1"
+      "file": "pc-1440-6-claim-unconfirmed.png",
+      "sha256": "b92294b938bf714bdbc6280239137275d8ff0d27b0fb37bed4fa428d573a4117"
+    },
+    {
+      "file": "pc-1440-6b-claim-checked-none.png",
+      "sha256": "0d671d2979dc8bf6098fa5155356d9b680135a03e9204a289ea74cb7781b45b0"
     },
     {
       "file": "pc-1440-7-result-failed.png",
@@ -798,12 +1030,16 @@
       "sha256": "01bc15d1fdc4932510255b37c43bbd00fe6e2867f674558a6c161ee16f9fdc14"
     },
     {
+      "file": "pc-1440-11b-trial-on-record-unconfirmed.png",
+      "sha256": "5bb70a05aa38b5a13145d2ac4d2d71d16718684d6069d3af42a5d7e8044ed0f5"
+    },
+    {
       "file": "pc-1440-11-trial-on-record-failed.png",
-      "sha256": "2355101dc7c458a11b59eab1807468d72522c7ec4f819ff555957cfd0603c1f7"
+      "sha256": "da648fa2f8d8a1dd3a1e88139323d9d8848abff4cd42051368c737f2971555e4"
     },
     {
       "file": "pc-1440-12-trial-on-saved.png",
-      "sha256": "03e07c119e157074e0e025e8b4ba4a7e6e4f70df6e13be84ede54d04ca591cbe"
+      "sha256": "35051e341d14b20dbc3b4bc1d5f787f96fca52523fcc30da3a7c97e997f5ce57"
     },
     {
       "file": "pc-1440-13-withdraw-confirm.png",
@@ -815,7 +1051,15 @@
     },
     {
       "file": "pc-1440-15-withdraw-failed.png",
-      "sha256": "418f74f7a56808abf3937722bb678cafe1475c6ea695f34fb40a867a0138074e"
+      "sha256": "e999aad2f96a8af654c6623ab737eb033e570d4babe7f4ed08221a595fd4a9db"
+    },
+    {
+      "file": "pc-1440-15b-withdraw-unconfirmed.png",
+      "sha256": "0064ccf79e9d713a0af5d347d85cae41bfbea7812177e913deb6a182d72a14f2"
+    },
+    {
+      "file": "pc-1440-17-user-switch-b.png",
+      "sha256": "3a278984d9482ab59802ce3f56741169b9e76562c73a4f1cd4742b1b984fd5b4"
     },
     {
       "file": "pc-1440-16-withdraw-refused.png",
