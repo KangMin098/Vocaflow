@@ -1,0 +1,355 @@
+{
+  "note": "Synthetic fixtures only; no person identifiers; not learner records.",
+  "cases": [
+    {
+      "name": "grass correct valid choice",
+      "attempt": {
+        "attempt_record": true,
+        "draft_id": "r0pr-draft-grass-main-01",
+        "person_bound": true,
+        "excerpt_sha256": "b84f3dfeee11887f02f2de370032e8c8e318d00ea56826eefedd626ca95a639c",
+        "rubric_revision": "r0-bound-mc-rubric-20261101-v1",
+        "rights": "VERIFIED_FOR_USE",
+        "prior_exposure": "NONE_VERIFIED",
+        "help_during": "NONE",
+        "procedure": "AS_SPECIFIED",
+        "response": 2
+      },
+      "expected": "TASK_SUCCESS"
+    },
+    {
+      "name": "spread correct valid choice",
+      "attempt": {
+        "attempt_record": true,
+        "draft_id": "r0pr-draft-spread-main-01",
+        "person_bound": true,
+        "excerpt_sha256": "2d2d59696875952bfcb40747e3d0d312e239f01dcb44bd649c039168ee4aada6",
+        "rubric_revision": "r0-bound-mc-rubric-20261101-v1",
+        "rights": "VERIFIED_FOR_USE",
+        "prior_exposure": "NONE_VERIFIED",
+        "help_during": "NONE",
+        "procedure": "AS_SPECIFIED",
+        "response": 4
+      },
+      "expected": "TASK_SUCCESS"
+    },
+    {
+      "name": "grass wrong valid choice (secondary detail 1)",
+      "attempt": {
+        "attempt_record": true,
+        "draft_id": "r0pr-draft-grass-main-01",
+        "person_bound": true,
+        "excerpt_sha256": "b84f3dfeee11887f02f2de370032e8c8e318d00ea56826eefedd626ca95a639c",
+        "rubric_revision": "r0-bound-mc-rubric-20261101-v1",
+        "rights": "VERIFIED_FOR_USE",
+        "prior_exposure": "NONE_VERIFIED",
+        "help_during": "NONE",
+        "procedure": "AS_SPECIFIED",
+        "response": 1
+      },
+      "expected": "TASK_FAILURE"
+    },
+    {
+      "name": "spread wrong valid choice 2",
+      "attempt": {
+        "attempt_record": true,
+        "draft_id": "r0pr-draft-spread-main-01",
+        "person_bound": true,
+        "excerpt_sha256": "2d2d59696875952bfcb40747e3d0d312e239f01dcb44bd649c039168ee4aada6",
+        "rubric_revision": "r0-bound-mc-rubric-20261101-v1",
+        "rights": "VERIFIED_FOR_USE",
+        "prior_exposure": "NONE_VERIFIED",
+        "help_during": "NONE",
+        "procedure": "AS_SPECIFIED",
+        "response": 2
+      },
+      "expected": "TASK_FAILURE"
+    },
+    {
+      "name": "blank choice",
+      "attempt": {
+        "attempt_record": true,
+        "draft_id": "r0pr-draft-grass-main-01",
+        "person_bound": true,
+        "excerpt_sha256": "b84f3dfeee11887f02f2de370032e8c8e318d00ea56826eefedd626ca95a639c",
+        "rubric_revision": "r0-bound-mc-rubric-20261101-v1",
+        "rights": "VERIFIED_FOR_USE",
+        "prior_exposure": "NONE_VERIFIED",
+        "help_during": "NONE",
+        "procedure": "AS_SPECIFIED",
+        "response": null
+      },
+      "expected": "HOLD"
+    },
+    {
+      "name": "out-of-range choice 6",
+      "attempt": {
+        "attempt_record": true,
+        "draft_id": "r0pr-draft-grass-main-01",
+        "person_bound": true,
+        "excerpt_sha256": "b84f3dfeee11887f02f2de370032e8c8e318d00ea56826eefedd626ca95a639c",
+        "rubric_revision": "r0-bound-mc-rubric-20261101-v1",
+        "rights": "VERIFIED_FOR_USE",
+        "prior_exposure": "NONE_VERIFIED",
+        "help_during": "NONE",
+        "procedure": "AS_SPECIFIED",
+        "response": 6
+      },
+      "expected": "HOLD"
+    },
+    {
+      "name": "non-integer partial choice",
+      "attempt": {
+        "attempt_record": true,
+        "draft_id": "r0pr-draft-spread-main-01",
+        "person_bound": true,
+        "excerpt_sha256": "2d2d59696875952bfcb40747e3d0d312e239f01dcb44bd649c039168ee4aada6",
+        "rubric_revision": "r0-bound-mc-rubric-20261101-v1",
+        "rights": "VERIFIED_FOR_USE",
+        "prior_exposure": "NONE_VERIFIED",
+        "help_during": "NONE",
+        "procedure": "AS_SPECIFIED",
+        "response": "4?"
+      },
+      "expected": "HOLD"
+    },
+    {
+      "name": "known attempt, response lost",
+      "attempt": {
+        "attempt_record": true,
+        "draft_id": "r0pr-draft-grass-main-01",
+        "person_bound": true,
+        "excerpt_sha256": "b84f3dfeee11887f02f2de370032e8c8e318d00ea56826eefedd626ca95a639c",
+        "rubric_revision": "r0-bound-mc-rubric-20261101-v1",
+        "rights": "VERIFIED_FOR_USE",
+        "prior_exposure": "NONE_VERIFIED",
+        "help_during": "NONE",
+        "procedure": "AS_SPECIFIED",
+        "response": 2,
+        "response_lost": true
+      },
+      "expected": "HOLD"
+    },
+    {
+      "name": "known attempt, rubric revision lost",
+      "attempt": {
+        "attempt_record": true,
+        "draft_id": "r0pr-draft-spread-main-01",
+        "person_bound": true,
+        "excerpt_sha256": "2d2d59696875952bfcb40747e3d0d312e239f01dcb44bd649c039168ee4aada6",
+        "rights": "VERIFIED_FOR_USE",
+        "prior_exposure": "NONE_VERIFIED",
+        "help_during": "NONE",
+        "procedure": "AS_SPECIFIED",
+        "response": 4
+      },
+      "expected": "HOLD"
+    },
+    {
+      "name": "known attempt, person binding lost",
+      "attempt": {
+        "attempt_record": true,
+        "draft_id": "r0pr-draft-grass-main-01",
+        "person_bound": false,
+        "excerpt_sha256": "b84f3dfeee11887f02f2de370032e8c8e318d00ea56826eefedd626ca95a639c",
+        "rubric_revision": "r0-bound-mc-rubric-20261101-v1",
+        "rights": "VERIFIED_FOR_USE",
+        "prior_exposure": "NONE_VERIFIED",
+        "help_during": "NONE",
+        "procedure": "AS_SPECIFIED",
+        "response": 2
+      },
+      "expected": "HOLD"
+    },
+    {
+      "name": "no attempt",
+      "attempt": null,
+      "expected": "UNCONFIRMED"
+    },
+    {
+      "name": "page visit only",
+      "attempt": {
+        "attempt_record": false,
+        "bound_result": false,
+        "visited": true
+      },
+      "expected": "UNCONFIRMED"
+    },
+    {
+      "name": "bound result without start log (C10)",
+      "attempt": {
+        "attempt_record": false,
+        "draft_id": "r0pr-draft-grass-main-01",
+        "person_bound": true,
+        "excerpt_sha256": "b84f3dfeee11887f02f2de370032e8c8e318d00ea56826eefedd626ca95a639c",
+        "rubric_revision": "r0-bound-mc-rubric-20261101-v1",
+        "rights": "VERIFIED_FOR_USE",
+        "prior_exposure": "NONE_VERIFIED",
+        "help_during": "NONE",
+        "procedure": "AS_SPECIFIED",
+        "response": 2,
+        "bound_result": true
+      },
+      "expected": "TASK_SUCCESS"
+    },
+    {
+      "name": "exposure verified none",
+      "attempt": {
+        "attempt_record": true,
+        "draft_id": "r0pr-draft-spread-main-01",
+        "person_bound": true,
+        "excerpt_sha256": "2d2d59696875952bfcb40747e3d0d312e239f01dcb44bd649c039168ee4aada6",
+        "rubric_revision": "r0-bound-mc-rubric-20261101-v1",
+        "rights": "VERIFIED_FOR_USE",
+        "prior_exposure": "NONE_VERIFIED",
+        "help_during": "NONE",
+        "procedure": "AS_SPECIFIED",
+        "response": 4
+      },
+      "expected": "TASK_SUCCESS"
+    },
+    {
+      "name": "exposure unknown",
+      "attempt": {
+        "attempt_record": true,
+        "draft_id": "r0pr-draft-spread-main-01",
+        "person_bound": true,
+        "excerpt_sha256": "2d2d59696875952bfcb40747e3d0d312e239f01dcb44bd649c039168ee4aada6",
+        "rubric_revision": "r0-bound-mc-rubric-20261101-v1",
+        "rights": "VERIFIED_FOR_USE",
+        "prior_exposure": "UNKNOWN",
+        "help_during": "NONE",
+        "procedure": "AS_SPECIFIED",
+        "response": 4
+      },
+      "expected": "HOLD"
+    },
+    {
+      "name": "exposure missing field",
+      "attempt": {
+        "attempt_record": true,
+        "draft_id": "r0pr-draft-spread-main-01",
+        "person_bound": true,
+        "excerpt_sha256": "2d2d59696875952bfcb40747e3d0d312e239f01dcb44bd649c039168ee4aada6",
+        "rubric_revision": "r0-bound-mc-rubric-20261101-v1",
+        "rights": "VERIFIED_FOR_USE",
+        "help_during": "NONE",
+        "procedure": "AS_SPECIFIED",
+        "response": 4
+      },
+      "expected": "HOLD"
+    },
+    {
+      "name": "exposure known: read published article",
+      "attempt": {
+        "attempt_record": true,
+        "draft_id": "r0pr-draft-grass-main-01",
+        "person_bound": true,
+        "excerpt_sha256": "b84f3dfeee11887f02f2de370032e8c8e318d00ea56826eefedd626ca95a639c",
+        "rubric_revision": "r0-bound-mc-rubric-20261101-v1",
+        "rights": "VERIFIED_FOR_USE",
+        "prior_exposure": "PUBLISHED_ARTICLE_READ",
+        "help_during": "NONE",
+        "procedure": "AS_SPECIFIED",
+        "response": 2
+      },
+      "expected": "HOLD"
+    },
+    {
+      "name": "exposure known: published item answered",
+      "attempt": {
+        "attempt_record": true,
+        "draft_id": "r0pr-draft-spread-main-01",
+        "person_bound": true,
+        "excerpt_sha256": "2d2d59696875952bfcb40747e3d0d312e239f01dcb44bd649c039168ee4aada6",
+        "rubric_revision": "r0-bound-mc-rubric-20261101-v1",
+        "rights": "VERIFIED_FOR_USE",
+        "prior_exposure": "PUBLISHED_ITEM_ANSWERED",
+        "help_during": "NONE",
+        "procedure": "AS_SPECIFIED",
+        "response": 4
+      },
+      "expected": "HOLD"
+    },
+    {
+      "name": "help during attempt (glossary)",
+      "attempt": {
+        "attempt_record": true,
+        "draft_id": "r0pr-draft-grass-main-01",
+        "person_bound": true,
+        "excerpt_sha256": "b84f3dfeee11887f02f2de370032e8c8e318d00ea56826eefedd626ca95a639c",
+        "rubric_revision": "r0-bound-mc-rubric-20261101-v1",
+        "rights": "VERIFIED_FOR_USE",
+        "prior_exposure": "NONE_VERIFIED",
+        "help_during": "GLOSSARY",
+        "procedure": "AS_SPECIFIED",
+        "response": 2
+      },
+      "expected": "HOLD"
+    },
+    {
+      "name": "answer exposed during attempt",
+      "attempt": {
+        "attempt_record": true,
+        "draft_id": "r0pr-draft-spread-main-01",
+        "person_bound": true,
+        "excerpt_sha256": "2d2d59696875952bfcb40747e3d0d312e239f01dcb44bd649c039168ee4aada6",
+        "rubric_revision": "r0-bound-mc-rubric-20261101-v1",
+        "rights": "VERIFIED_FOR_USE",
+        "prior_exposure": "NONE_VERIFIED",
+        "help_during": "ANSWER_REVEALED",
+        "procedure": "AS_SPECIFIED",
+        "response": 4
+      },
+      "expected": "HOLD"
+    },
+    {
+      "name": "rights not verified (current status)",
+      "attempt": {
+        "attempt_record": true,
+        "draft_id": "r0pr-draft-grass-main-01",
+        "person_bound": true,
+        "excerpt_sha256": "b84f3dfeee11887f02f2de370032e8c8e318d00ea56826eefedd626ca95a639c",
+        "rubric_revision": "r0-bound-mc-rubric-20261101-v1",
+        "rights": "NOT_PROVIDED",
+        "prior_exposure": "NONE_VERIFIED",
+        "help_during": "NONE",
+        "procedure": "AS_SPECIFIED",
+        "response": 2
+      },
+      "expected": "HOLD"
+    },
+    {
+      "name": "source revision mismatch",
+      "attempt": {
+        "attempt_record": true,
+        "draft_id": "r0pr-draft-grass-main-01",
+        "person_bound": true,
+        "excerpt_sha256": "2d2d59696875952bfcb40747e3d0d312e239f01dcb44bd649c039168ee4aada6",
+        "rubric_revision": "r0-bound-mc-rubric-20261101-v1",
+        "rights": "VERIFIED_FOR_USE",
+        "prior_exposure": "NONE_VERIFIED",
+        "help_during": "NONE",
+        "procedure": "AS_SPECIFIED",
+        "response": 2
+      },
+      "expected": "HOLD"
+    },
+    {
+      "name": "unit identity mismatch",
+      "attempt": {
+        "attempt_record": true,
+        "draft_id": "r0pr-draft-spread-main-01",
+        "person_bound": true,
+        "excerpt_sha256": "b84f3dfeee11887f02f2de370032e8c8e318d00ea56826eefedd626ca95a639c",
+        "rubric_revision": "r0-bound-mc-rubric-20261101-v1",
+        "rights": "VERIFIED_FOR_USE",
+        "prior_exposure": "NONE_VERIFIED",
+        "help_during": "NONE",
+        "procedure": "AS_SPECIFIED",
+        "response": 2
+      },
+      "expected": "HOLD"
+    }
+  ]
+}
