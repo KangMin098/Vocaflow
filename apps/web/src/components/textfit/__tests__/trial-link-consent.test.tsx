@@ -1,0 +1,278 @@
+// apps/web/src/components/textfit/__tests__/trial-link-consent.test.tsx
+// T-0359 subrole B — 체험 → 계정 연결 동의 UI 와 ReadingTrial 선택 어댑터를 실제 브라우저(chromium)에 마운트해 확인한다.
+//   TrialLinkClient 는 대역(실제 API · Auth · DB 없음). 실제 DcpPlayer(MeaningEvidence 포함)를 그대로 쓴다.
+//   기본 꺼짐 회귀: linkEnabled=false 면 대역 · fetch 호출 0, 저장 안내 없음, 예전 로컬 채점 그대로.
+//   켜짐: 서버 record 가 채점 · 저장 성공일 때만 로그인/가입(next=/fit/link) 권유 · 실패는 저장되지 않았다고 말하고 직접 재시도.
+//   동의 화면: 확인 버튼 전 호출 0 · 요약(수 · 기간 · 모듈 · guided) · 동의 기본 NO · 수락/거절 · 실패 · 재시도 · 계정 맥락 오류.
+import fs from 'node:fs'
+import http from 'node:http'
+import os from 'node:os'
+import path from 'node:path'
+import { createRequire } from 'node:module'
+import { fileURLToPath } from 'node:url'
+import type { Browser, Page } from '@playwright/test'
+import { afterAll, beforeAll, describe, expect, it } from 'vitest'
+
+const here = path.dirname(fileURLToPath(import.meta.url))
+const web = path.resolve(here, '../../../..')
+const req = createRequire(path.join(web, 'package.json'))
+const { chromium } = req('@playwright/test') as typeof import('@playwright/test')
+const esbuild = createRequire(req.resolve('vite'))('esbuild') as { build: (o: Record<string, unknown>) => Promise<{ metafile?: { inputs: Record<string, unknown> } }> }
+
+/** DcpPlayer → library-pipeline 묶음이 끌고 오는 node 내장 모듈 — 이 화면 경로에서는 실행되지 않으므로 빈 모듈로 막는다 */
+const NODE_BUILTIN_STUB = {
+  name: 'node-builtin-stub',
+  setup(b: { onResolve: (o: { filter: RegExp }, f: (a: { path: string }) => unknown) => void; onLoad: (o: { filter: RegExp; namespace: string }, f: () => unknown) => void }) {
+    b.onResolve({ filter: /^(node:)?(fs|path|url|crypto)$/ }, (a) => ({ path: a.path, namespace: 'stub' }))
+    b.onLoad({ filter: /.*/, namespace: 'stub' }, () => ({ contents: `export default {}; export const createHash = () => { throw new Error("stub") }; export const fileURLToPath = (u) => String(u); export const dirname = (p) => p; export const join = (...p) => p.join("/"); export const resolve = (...p) => p.join("/"); export const existsSync = () => false; export const readFileSync = () => { throw new Error("stub") }; export const randomUUID = () => "stub"`, loader: 'js' }))
+  },
+}
+
+const ANALYTICS_DOUBLE = `export function track(e) { (globalThis.__track ??= []).push(e.name) }`
+const ENTRY = `
+import { createRoot } from 'react-dom/client'
+import { ReadingTrial } from '@/components/textfit/ReadingTrial'
+import { TrialLinkConsent } from '@/components/textfit/TrialLinkConsent'
+const w = window
+w.__calls = []
+w.__plan = {}
+w.__fetches = 0
+const realFetch = w.fetch
+w.fetch = (...a) => { w.__fetches++; return realFetch(...a) }
+const SUMMARY = { module: 'fit-reading-trial', itemId: 'fit-trial-hero-topic', recordCount: 1, responseCount: 2, firstAt: '2026-11-01T01:00:00.000Z', lastAt: '2026-11-01T01:05:00.000Z', latestCorrect: true, assistance: 'guided', consentVersion: 'fit-trial-link-consent/v1', scope: 'fit-reading-trial:guided-record:v1', pendingExpiresAt: '2026-11-01T01:20:00.000Z' }
+const DEFAULTS = {
+  record: (i) => ({ ok: true, recordId: 'r1', recordedAt: '2026-11-01T01:05:00.000Z', version: 1, correct: i.choice === 1, answerKey: i.choice === 1 ? { explanation_ko: '서버 해설' } : { answer: 1, explanation_ko: '서버 해설' }, responseCount: 1, assistance: 'guided' }),
+  prepare: () => ({ ok: true, summary: SUMMARY }),
+  claim: () => ({ ok: true, status: 'linked', linkId: 'l1', linkedAt: '2026-11-01T01:06:00.000Z', recordId: 'r1', replayed: false }),
+  decline: () => ({ ok: true, status: 'declined' }),
+  abandon: () => ({ ok: true, status: 'abandoned' }),
+  result: () => ({ ok: true, records: [{ recordId: 'r1', linkId: 'l1', itemId: 'fit-trial-hero-topic', choice: 1, correct: true, responseCount: 2, firstAt: SUMMARY.firstAt, lastAt: SUMMARY.lastAt, linkedAt: '2026-11-01T01:06:00.000Z', assistance: 'guided', consentVersion: 'fit-trial-link-consent/v1' }] }),
+}
+const op = (name) => async (input) => { w.__calls.push(input ? { op: name, input } : { op: name }); const q = w.__plan[name]; const next = q && q.length ? q.shift() : null; return next ?? DEFAULTS[name](input) }
+const client = { record: op('record'), prepare: op('prepare'), claim: op('claim'), decline: op('decline'), abandon: op('abandon'), result: op('result') }
+const mode = new URL(location.href).searchParams.get('m')
+const root = createRoot(document.getElementById('root'))
+root.render(mode === 'off' ? <ReadingTrial /> : mode === 'on' ? <ReadingTrial linkEnabled linkClient={client} /> : <TrialLinkConsent client={client} />)
+`
+
+let browser: Browser
+let server: http.Server
+let base = ''
+
+beforeAll(async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 't0359b-'))
+  fs.writeFileSync(path.join(dir, 'analytics.ts'), ANALYTICS_DOUBLE)
+  fs.writeFileSync(path.join(dir, 'entry.tsx'), ENTRY)
+  await esbuild.build({
+    entryPoints: [path.join(dir, 'entry.tsx')],
+    bundle: true,
+    outfile: path.join(dir, 'app.js'),
+    format: 'esm',
+    jsx: 'automatic',
+    logLevel: 'error',
+    banner: { js: 'globalThis.process ??= { env: {} };' },
+    // 공개 관문은 빌드 인라인 — 기본 꺼짐 그대로(정의하지 않으면 undefined === '1' 이 false)
+    define: { 'process.env.NODE_ENV': '"development"', 'process.env.NEXT_PUBLIC_SUPABASE_URL': '"http://127.0.0.1:9"', 'process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY': '"double"' },
+    nodePaths: [path.join(web, 'node_modules')],
+    loader: { '.css': 'empty' },
+    plugins: [NODE_BUILTIN_STUB],
+    alias: {
+      '@/lib/analytics/client': path.join(dir, 'analytics.ts'),
+      'server-only': path.join(web, 'src/test/server-only-stub.ts'),
+      '@': path.join(web, 'src'),
+    },
+  })
+  fs.writeFileSync(path.join(dir, 'index.html'), `<!doctype html><html lang="ko"><head><meta charset="utf-8"></head><body><div id="root"></div><script type="module" src="app.js"></script></body></html>`)
+  server = http.createServer((q, s) => {
+    const f = path.join(dir, new URL(q.url ?? '/', 'http://x').pathname.slice(1) || 'index.html')
+    if (!f.startsWith(dir) || !fs.existsSync(f)) return void (s.writeHead(404), s.end())
+    s.writeHead(200, { 'content-type': f.endsWith('.js') ? 'text/javascript' : 'text/html; charset=utf-8' })
+    fs.createReadStream(f).pipe(s)
+  })
+  await new Promise<void>((r) => server.listen(0, '127.0.0.1', r))
+  base = `http://127.0.0.1:${(server.address() as { port: number }).port}/index.html`
+  browser = await chromium.launch()
+}, 120_000)
+
+afterAll(async () => {
+  await browser?.close()
+  server?.close()
+})
+
+type W = { __calls: { op: string; input?: Record<string, unknown> }[]; __plan: Record<string, unknown[]>; __fetches: number }
+
+async function fresh(mode: 'off' | 'on' | 'consent', plan: Record<string, unknown[]> = {}): Promise<Page> {
+  const page = await browser.newPage({ viewport: { width: 1280, height: 900 } })
+  const errors: string[] = []
+  page.on('pageerror', (e) => errors.push(String(e)))
+  await page.route('**/*', (r) => (r.request().url().startsWith('http://127.0.0.1') ? r.continue() : r.abort()))
+  await page.goto(`${base}?m=${mode}`)
+  await page.waitForSelector(mode === 'consent' ? '[data-testid="trial-link"]' : '[data-testid="fit-reading-trial"]', { timeout: 10_000 }).catch((e) => {
+    throw new Error(`mount failed: ${errors.join(' | ')} ${String(e)}`)
+  })
+  await page.evaluate((p) => { (window as unknown as W).__plan = p }, plan)
+  ;(page as Page & { __errors: string[] }).__errors = errors
+  return page
+}
+const calls = (page: Page) => page.evaluate(() => (window as unknown as W).__calls.map((c) => c.op))
+const fetches = (page: Page) => page.evaluate(() => (window as unknown as W).__fetches)
+const tid = (page: Page, id: string) => page.locator(`[data-testid="${id}"]`)
+const settle = (page: Page) => page.evaluate(() => new Promise((r) => setTimeout(r, 50)))
+
+/** 실제 DcpPlayer 로 보기 하나를 골라 제출 */
+async function answer(page: Page, n: number) {
+  await tid(page, 'fit-trial-open').click()
+  await page.getByRole('radio').nth(n - 1).click()
+  await page.getByRole('button', { name: '제출', exact: true }).click()
+}
+
+describe('ReadingTrial 연결 어댑터 (마운트 · chromium)', () => {
+  it('기본 꺼짐 — 대역 · fetch 호출 0, 저장 · 연결 안내 없음, 로컬 채점 그대로', async () => {
+    const page = await fresh('off')
+    await answer(page, 2)
+    // 로컬 gradeTrial 의 해설이 피드백에 보인다(서버 해설 아님)
+    await page.getByText('첫 문장은 같은 쪽도', { exact: false }).first().waitFor()
+    await settle(page)
+    expect(await calls(page)).toEqual([])
+    expect(await fetches(page)).toBe(0)
+    expect(await tid(page, 'fit-trial-record-saved').count()).toBe(0)
+    expect(await tid(page, 'fit-trial-link-login').count()).toBe(0)
+    expect((page as Page & { __errors: string[] }).__errors).toEqual([])
+    await page.close()
+  }, 60_000)
+
+  it('켜짐 — 고정 문항 · 원문 해시 · 고른 답만 record, 저장 성공 뒤에만 next=/fit/link 로그인 · 가입', async () => {
+    const page = await fresh('on')
+    await answer(page, 1)
+    await tid(page, 'fit-trial-record-saved').waitFor()
+    const c = await page.evaluate(() => (window as unknown as W).__calls)
+    expect(c).toEqual([{ op: 'record', input: { itemId: 'fit-trial-hero-topic', sourceHash: '0263921ebed4f09cadd442362fbfe8c2864bbf06e2aa0a9c33922128fbe62b71', choice: 1 } }])
+    expect(await tid(page, 'fit-trial-link-login').getAttribute('href')).toBe('/login?next=%2Ffit%2Flink')
+    expect(await tid(page, 'fit-trial-link-signup').getAttribute('href')).toBe('/signup?next=%2Ffit%2Flink')
+    expect(await page.textContent('body')).toContain('서버 해설')
+    await page.close()
+  }, 60_000)
+
+  it('켜짐 · 저장 실패 — 저장되지 않았다고 말하고 연결 권유 없음, 직접 재시도로만 다시 보낸다', async () => {
+    const page = await fresh('on', { record: [{ ok: false, code: 'store_unavailable' }] })
+    await answer(page, 3)
+    await tid(page, 'fit-trial-record-failed').waitFor()
+    expect(await page.textContent('body')).toContain('저장되지 않았어요')
+    expect(await tid(page, 'fit-trial-record-saved').count()).toBe(0)
+    expect(await tid(page, 'fit-trial-link-login').count()).toBe(0)
+    await settle(page)
+    expect(await calls(page)).toEqual(['record'])
+    await tid(page, 'fit-trial-record-retry').focus()
+    await page.keyboard.press('Enter')
+    await tid(page, 'fit-trial-record-saved').waitFor()
+    expect(await calls(page)).toEqual(['record', 'record'])
+    await page.close()
+  }, 60_000)
+})
+
+describe('TrialLinkConsent (마운트 · chromium)', () => {
+  it('마운트만으로는 호출 0 — 확인 버튼 뒤 정확한 요약, 동의 기본 NO(연결 버튼 잠김)', async () => {
+    const page = await fresh('consent')
+    await settle(page)
+    expect(await calls(page)).toEqual([])
+    await tid(page, 'trial-link-prepare').click()
+    await tid(page, 'trial-link-summary').waitFor()
+    expect(await tid(page, 'trial-link-count').textContent()).toContain('1건')
+    expect(await tid(page, 'trial-link-count').textContent()).toContain('응답 2회')
+    expect(await tid(page, 'trial-link-period').textContent()).toContain('~')
+    expect(await tid(page, 'trial-link-module').textContent()).toContain('fit-reading-trial')
+    expect(await tid(page, 'trial-link-assistance').textContent()).toContain('독립 평가가 아니에요')
+    expect(await tid(page, 'trial-link-agree').isChecked()).toBe(false)
+    expect(await tid(page, 'trial-link-accept').isDisabled()).toBe(true)
+    expect(await calls(page)).toEqual(['prepare'])
+    await page.close()
+  }, 60_000)
+
+  it('수락 — 키보드로 동의 · 연결, 서버 성공 뒤에만 guided 출처의 연결 결과', async () => {
+    const page = await fresh('consent')
+    await tid(page, 'trial-link-prepare').click()
+    await tid(page, 'trial-link-agree').focus()
+    await page.keyboard.press('Space')
+    await tid(page, 'trial-link-accept').focus()
+    await page.keyboard.press('Enter')
+    await tid(page, 'trial-link-records').waitFor()
+    expect(await calls(page)).toEqual(['prepare', 'claim', 'result'])
+    expect(await tid(page, 'trial-link-provenance').textContent()).toContain('안내(guided) 연습 기록')
+    expect(await tid(page, 'trial-link-linked').getAttribute('data-replayed')).toBe('0')
+    await page.close()
+  }, 60_000)
+
+  it('거절 — claim 없이 끝나고 가입 · 학습은 계속', async () => {
+    const page = await fresh('consent')
+    await tid(page, 'trial-link-prepare').click()
+    await tid(page, 'trial-link-decline').click()
+    await tid(page, 'trial-link-declined').waitFor()
+    expect(await calls(page)).toEqual(['prepare', 'decline'])
+    expect(await tid(page, 'trial-link-continue').getAttribute('href')).toBe('/dashboard')
+    expect(await tid(page, 'trial-link-linked').count()).toBe(0)
+    await page.close()
+  }, 60_000)
+
+  it('연결 실패 → 연결됨 없음 · 직접 재시도 성공', async () => {
+    const page = await fresh('consent', { claim: [{ ok: false, code: 'store_unavailable' }] })
+    await tid(page, 'trial-link-prepare').click()
+    await tid(page, 'trial-link-agree').check()
+    await tid(page, 'trial-link-accept').click()
+    await tid(page, 'trial-link-error').waitFor()
+    expect(await tid(page, 'trial-link-error').getAttribute('data-code')).toBe('store_unavailable')
+    expect(await page.textContent('body')).toContain('이 계정에 연결되지 않았어요')
+    expect(await tid(page, 'trial-link-linked').count()).toBe(0)
+    await tid(page, 'trial-link-retry').click()
+    await tid(page, 'trial-link-records').waitFor()
+    expect(await calls(page)).toEqual(['prepare', 'claim', 'claim', 'result'])
+    await page.close()
+  }, 60_000)
+
+  it('결과 읽기 실패 — 연결은 사실대로, 결과는 다시 불러오기', async () => {
+    const page = await fresh('consent', { claim: [{ ok: true, status: 'linked', linkId: 'l1', linkedAt: 'x', recordId: 'r1', replayed: true }], result: [{ ok: false, code: 'store_unavailable' }] })
+    await tid(page, 'trial-link-prepare').click()
+    await tid(page, 'trial-link-agree').check()
+    await tid(page, 'trial-link-accept').click()
+    await tid(page, 'trial-link-result-failed').waitFor()
+    expect(await tid(page, 'trial-link-linked').getAttribute('data-replayed')).toBe('1')
+    await tid(page, 'trial-link-result-retry').click()
+    await tid(page, 'trial-link-records').waitFor()
+    await page.close()
+  }, 60_000)
+
+  it('계정 맥락 — unauthenticated 는 로그인(next=/fit/link), pending_other_account 는 그만두기 · 재시도 없음', async () => {
+    const a = await fresh('consent', { prepare: [{ ok: false, code: 'unauthenticated' }] })
+    await tid(a, 'trial-link-prepare').click()
+    await tid(a, 'trial-link-error').waitFor()
+    expect(await tid(a, 'trial-link-login').getAttribute('href')).toBe('/login?next=%2Ffit%2Flink')
+    expect(await tid(a, 'trial-link-retry').count()).toBe(0)
+    await a.close()
+    const b = await fresh('consent', { claim: [{ ok: false, code: 'pending_other_account' }] })
+    await tid(b, 'trial-link-prepare').click()
+    await tid(b, 'trial-link-agree').check()
+    await tid(b, 'trial-link-accept').click()
+    await tid(b, 'trial-link-error').waitFor()
+    expect(await b.textContent('body')).toContain('다른 계정에서 시작')
+    expect(await tid(b, 'trial-link-retry').count()).toBe(0)
+    await tid(b, 'trial-link-abandon').click()
+    await tid(b, 'trial-link-abandoned').waitFor()
+    expect(await calls(b)).toEqual(['prepare', 'claim', 'abandon'])
+    await b.close()
+  }, 60_000)
+
+  it('만료 — 연결 없이 계속, 44px 대상 · 보이는 초점', async () => {
+    const page = await fresh('consent', { claim: [{ ok: false, code: 'expired' }] })
+    await tid(page, 'trial-link-prepare').click()
+    const sizes = await page.$$eval('[data-testid="trial-link-summary"] button, [data-testid="trial-link-summary"] label', (els) => els.map((e) => e.getBoundingClientRect().height))
+    // Tailwind CSS 를 싣지 않은 번들이라 높이는 클래스로 확인한다
+    const cls = await page.$$eval('[data-testid="trial-link-summary"] button, [data-testid="trial-link-summary"] label', (els) => els.map((e) => e.className))
+    expect(sizes.length).toBe(3)
+    for (const c of cls) expect(c).toMatch(/min-h-\[(4[4-9]|[5-9]\d)px\]/)
+    await tid(page, 'trial-link-agree').check()
+    await tid(page, 'trial-link-accept').click()
+    await tid(page, 'trial-link-error').waitFor()
+    expect(await page.textContent('body')).toContain('대기 시간이 지나')
+    expect(await tid(page, 'trial-link-continue').getAttribute('href')).toBe('/dashboard')
+    await page.close()
+  }, 60_000)
+})
