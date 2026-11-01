@@ -3,7 +3,7 @@
 
 'use client'
 
-import { useId, useState } from 'react'
+import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import type { SpellForgeWord } from '@/types/spellforge'
 
@@ -12,6 +12,7 @@ import type { ContentRef } from '@/lib/content/content-ref'
 import type { RecommendedAction } from '@/lib/recommend/types'
 import { useRecordGameScore } from '@/lib/scores/record-score'
 import { MissedWordRetype, missedRetypeScope, type MissedRetypeSession } from './MissedWordRetype'
+import { MissedMeaningRecall } from './MissedMeaningRecall'
 
 interface SpellForgeCompletionProps {
   totalWords: number
@@ -45,11 +46,56 @@ export interface MissedWord {
 
 const MISS_LABEL: Record<MissKind, string> = { skipped: '건너뜀', retried: '틀린 뒤 다시 씀' }
 const FOCUS = 'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--p)]'
+const useLifetimeEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect
+
+/** 지금 이 낱말에 복기 권한이 있는가 — 렌더 때 값이 아니라 호출 시점의 세션 권한을 다시 묻는다. */
+function canRecallMeaning(session: MissedRetypeSession | undefined, word: MissedWord['word']): boolean {
+  return Boolean(session && word.text.trim() && word.meaning.trim() && session.available && session.canRetype(session.key, word))
+}
 
 /** 놓친 낱말 한 줄 — 뜻을 보고 철자를 먼저 떠올린 뒤 「철자 확인」으로 대조한다. 확인은 기록하지 않는다. */
 export function MissedWordRow({ miss, retypeSession }: { miss: MissedWord; retypeSession?: MissedRetypeSession }) {
   const [shown, setShown] = useState(false)
   const id = useId()
+  // 뜻 떠올리기는 연 낱말 신원(scope)에만 묶인다 — 신원이 바뀌면 렌더 중에 닫힌 것으로 계산돼 첫 화면부터 초기화된다.
+  const scope = retypeSession ? missedRetypeScope(retypeSession.key, miss.word, miss.kind, retypeSession.available) : null
+  const [meaningScope, setMeaningScope] = useState<string | null>(null)
+  const openRef = useRef<string | null>(null)
+  const scopeRef = useRef(scope)
+  const live = useRef(true)
+  const pendingFocus = useRef(false)
+  const openerRef = useRef<HTMLButtonElement>(null)
+  useLifetimeEffect(() => { scopeRef.current = scope })
+  useLifetimeEffect(() => { live.current = true; return () => { live.current = false } }, [])
+  useEffect(() => {
+    if (!pendingFocus.current) return
+    pendingFocus.current = false
+    openerRef.current?.focus()
+  })
+  const capable = canRecallMeaning(retypeSession, miss.word)
+  const meaningOpen = capable && scope !== null && meaningScope === scope
+  const allowedFor = (s: string | null) => () => live.current && s !== null && scopeRef.current === s && canRecallMeaning(retypeSession, miss.word)
+  const openMeaning = () => {
+    if (!allowedFor(scope)()) return
+    openRef.current = scope
+    setShown(false)
+    setMeaningScope(scope)
+  }
+  const closeMeaning = (s: string | null) => () => {
+    // 낡은 닫기(이전 낱말·이전 세션)는 지금 열린 초안을 버리지 못한다.
+    if (!live.current || s === null || openRef.current !== s || scopeRef.current !== s) return
+    openRef.current = null
+    setMeaningScope(null)
+    pendingFocus.current = true
+  }
+  if (meaningOpen) {
+    return (
+      <li className="flex flex-col gap-1 rounded-[var(--r-md)] border border-[var(--bd)] bg-[var(--bg)] px-3 py-2 text-left" data-testid="sf-miss">
+        <span className="self-end break-keep font-display text-[11px] font-[700] text-[var(--t2)]">{MISS_LABEL[miss.kind]}</span>
+        <MissedMeaningRecall key={scope} word={miss.word} allowed={allowedFor(scope)} onClose={closeMeaning(scope)} />
+      </li>
+    )
+  }
   return (
     <li className="flex flex-col gap-1 rounded-[var(--r-md)] border border-[var(--bd)] bg-[var(--bg)] px-3 py-2 text-left" data-testid="sf-miss">
       <div className="flex items-center gap-3">
@@ -90,6 +136,12 @@ export function MissedWordRow({ miss, retypeSession }: { miss: MissedWord; retyp
       ) : null}
       {retypeSession && (
         <MissedWordRetype key={missedRetypeScope(retypeSession.key, miss.word, miss.kind, retypeSession.available)} word={miss.word} session={retypeSession} hideSpelling={() => setShown(false)} />
+      )}
+      {capable && (
+        <button ref={openerRef} type="button" data-testid="sf-miss-meaning-open" onClick={openMeaning}
+          className={`inline-flex min-h-[44px] items-center self-start rounded-[var(--r-md)] px-2 font-display text-[13px] font-[700] text-[var(--p)] hover:bg-[var(--bg2)] ${FOCUS}`}>
+          영어 보고 뜻 떠올리기
+        </button>
       )}
     </li>
   )
