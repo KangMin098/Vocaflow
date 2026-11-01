@@ -164,6 +164,8 @@ export function ArticlePracticeBridge({
       feedbackFocus
       // R0-PRE-EVIDENCE-01 — 제목 · 주제 문항만 제출 전 선택적 본문 짚기(서버에는 그대로 {choice} 만)
       preEvidence
+      // 같은 성공 영수증으로만 빈칸의 제출 표현과 등록된 정답 표현을 문맥에서 비교한다.
+      blankContextCompare
     />
   )
 }

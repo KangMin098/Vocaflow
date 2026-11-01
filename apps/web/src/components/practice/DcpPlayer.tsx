@@ -29,6 +29,7 @@ import { gradeDcpItem, recordDcpErrorCause } from '@/lib/learner/dcp-actions'
 
 import { DcpChoiceItem, DcpInsertItem, DcpOrderItem, DcpUnderlineChoiceItem } from './DcpItems'
 import { MeaningEvidence, reviewedEvidenceQuotes } from './MeaningEvidence'
+import { BlankContextCompare } from './BlankContextCompare'
 import { insertSeamCandidates } from '@vocaflow/library-pipeline/insert-coordinates'
 import { meaningEvidenceSentences, isMeaningEvidenceType, preEvidenceSentences } from '@/lib/learner/meaning-evidence'
 import { PreEvidenceNote, preEvidenceFor, type PreEvidenceSnapshot } from './PreEvidence'
@@ -55,6 +56,7 @@ export function DcpPlayer({
   preEvidence = false,
   revisitExtra,
   feedbackFocus = false,
+  blankContextCompare = false,
 }: {
   items: DcpItem[]
   /** 온 곳으로 돌아가는 경로 — 페이지가 `?from=` 을 검증해 넘긴다(하드코딩 `/hub` 였다). */
@@ -123,6 +125,8 @@ export function DcpPlayer({
    * 기다리는 동안 학습자가 다른 곳으로 옮긴 초점은 빼앗지 않는다(초점이 body · 사라진 요소일 때만).
    */
   feedbackFocus?: boolean
+  /** 기사 연습만 켜는 채점 뒤 빈칸 문맥 비교. 다른 호출자는 기본 출력 그대로. */
+  blankContextCompare?: boolean
 }) {
   const [idx, setIdx] = useState(0)
   const [phase, setPhase] = useState<Phase>('answering')
@@ -301,7 +305,7 @@ export function DcpPlayer({
     const open = reviewAt !== null ? revisit[reviewAt] : undefined
     if (open) {
       return (
-        <DcpRevisitView entry={open} items={items} headRef={reviewHeadRef} onBack={() => setReviewAt(null)} extra={revisitExtra ? <div key={`revisit-extra-${reviewAt}-${open.item.id}`}>{revisitExtra}</div> : null} />
+        <DcpRevisitView entry={open} items={items} headRef={reviewHeadRef} onBack={() => setReviewAt(null)} blankContextCompare={blankContextCompare} extra={revisitExtra ? <div key={`revisit-extra-${reviewAt}-${open.item.id}`}>{revisitExtra}</div> : null} />
       )
     }
     return (
@@ -431,7 +435,7 @@ export function DcpPlayer({
         className="rounded-[var(--r-lg)] border border-[var(--bd)] bg-[var(--bg2)] p-4 shadow-[var(--sh-sm)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--p)]"
       >
         {phase === 'graded' && result ? (
-          <Feedback item={item} result={result} submitted={submitted} cause={cause} titleRef={feedbackFocus ? feedbackTitleRef : undefined} onCause={handleCause} causeFailed={!!causeFailed && causeFailed.item === item && causeFailed.attemptId === result.attemptId && causeFailed.cause === cause} onNext={handleNext} isLast={isLast} review={!causeChips ? 'noCause' : false} causeHref={causeHref} causeLabel={causeLabel} pre={preShown ? <PreEvidenceNote key={`pre-${item.id}`} sentence={preShown.sentence} /> : null} extra={afterFeedback ? <div key={`extra-${item.id}`}>{afterFeedback}</div> : null} />
+          <Feedback item={item} result={result} submitted={submitted} cause={cause} titleRef={feedbackFocus ? feedbackTitleRef : undefined} onCause={handleCause} causeFailed={!!causeFailed && causeFailed.item === item && causeFailed.attemptId === result.attemptId && causeFailed.cause === cause} onNext={handleNext} isLast={isLast} review={!causeChips ? 'noCause' : false} causeHref={causeHref} causeLabel={causeLabel} blankContextCompare={blankContextCompare} pre={preShown ? <PreEvidenceNote key={`pre-${item.id}`} sentence={preShown.sentence} /> : null} extra={afterFeedback ? <div key={`extra-${item.id}`}>{afterFeedback}</div> : null} />
         ) : isUnderlineChoiceDcpType(item.type) ? (
           <DcpUnderlineChoiceItem
             payload={item.payload as DcpUnderlinePayload}
@@ -546,7 +550,7 @@ export function revisitable(seen: SeenFeedback[], items: DcpItem[]): SeenFeedbac
 }
 
 /** 완료 뒤 「이미 본 해설 다시 보기 · 안내 복습」 — 새 채점 · 기록 없음, 원인 칩 없음, 「요약으로」 로 돌아간다 */
-export function DcpRevisitView({ entry, items, headRef, onBack, extra = null }: { entry: SeenFeedback; items: DcpItem[]; headRef?: Ref<HTMLHeadingElement>; onBack: () => void; extra?: ReactNode }) {
+export function DcpRevisitView({ entry, items, headRef, onBack, extra = null, blankContextCompare = false }: { entry: SeenFeedback; items: DcpItem[]; headRef?: Ref<HTMLHeadingElement>; onBack: () => void; extra?: ReactNode; blankContextCompare?: boolean }) {
   const eligible = items.includes(entry.item) && isChoiceDcpType(entry.item.type) && preEvidenceSentences(entry.item.type, (entry.item.payload as DcpChoicePayload).passage)
   const pre = eligible ? preEvidenceFor(entry.pre ?? null, entry.item) : null
   return (
@@ -560,7 +564,7 @@ export function DcpRevisitView({ entry, items, headRef, onBack, extra = null }: 
         이미 본 해설 다시 보기 · 안내 복습 — {items.indexOf(entry.item) + 1}번 문항, 그때 고른 답과 받은 해설 그대로예요.
       </h2>
       <div className="rounded-[var(--r-lg)] border border-[var(--bd)] bg-[var(--bg2)] p-4 shadow-[var(--sh-sm)]">
-        <Feedback item={entry.item} result={entry.result} submitted={entry.submitted} cause={null} onCause={() => {}} onNext={onBack} isLast review extra={extra} pre={pre ? <PreEvidenceNote sentence={pre.sentence} /> : null} />
+        <Feedback item={entry.item} result={entry.result} submitted={entry.submitted} cause={null} onCause={() => {}} onNext={onBack} isLast review blankContextCompare={blankContextCompare && items.includes(entry.item)} extra={extra} pre={pre ? <PreEvidenceNote sentence={pre.sentence} /> : null} />
       </div>
     </section>
   )
@@ -584,6 +588,7 @@ function Feedback({
   extra = null,
   pre = null,
   titleRef,
+  blankContextCompare = false,
 }: {
   item: DcpItem
   result: DcpGradeOk
@@ -604,6 +609,7 @@ function Feedback({
   pre?: ReactNode
   /** T-0259 — 진행 중 피드백 제목(초점 인계 대상, opt-in) */
   titleRef?: Ref<HTMLParagraphElement>
+  blankContextCompare?: boolean
 }) {
   const correct = result.correct
   return (
@@ -678,6 +684,8 @@ function Feedback({
           />
         ) : null
       })()}
+
+      {blankContextCompare && <BlankContextCompare item={item} result={result} submitted={submitted} />}
 
       {extra}
 
