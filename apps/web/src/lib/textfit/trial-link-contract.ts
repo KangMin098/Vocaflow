@@ -25,6 +25,11 @@ export const TRIAL_LINK_API_PATH = '/api/fit/trial'
 /** 동의 화면(로그인 · 가입 뒤 next 로 돌아오는 곳) */
 export const TRIAL_LINK_PAGE_PATH = '/fit/link'
 
+// S01(봉인 보충): GET /api/fit/trial · GET /fit/link · RSC 렌더 · prefetch · refresh 는 **읽기 전용** —
+//   쿠키 설정 · 회전 · prepare · 동의 · 거부 · 청구는 인증 · 출처 · 중복 쿠키 검사를 거친 POST 로만 한다.
+//   서버 컴포넌트는 쿠키를 바꾸지 않는다(진입 링크는 prefetch={false} + 명시적 대기 UX).
+//   옛 익명 머리 재사용 = 체인 동결 / 이미 소비된 대기 핸들의 같은 소유자 재시도 = 저장된 원래 결과(replayed) — 서로 다른 경로.
+//   다른 소유자는 항상 거부. 연결 철회 · 보존 절차는 활성화 선행 조건(이 TASK 범위에서 관문 꺼짐 유지).
 /** POST /api/fit/trial 의 연산 — 본문 `{ op, ... }` */
 export type TrialLinkOp = 'record' | 'prepare' | 'claim' | 'decline' | 'abandon'
 /** GET /api/fit/trial → 로그인 소유자의 연결된 체험 결과(TrialLinkedResultResponse) */
