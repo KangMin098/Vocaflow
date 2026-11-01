@@ -152,6 +152,7 @@ export function EchoMatchPlayer({
   )
 
   const current = sentences[currentIdx]
+  const dictationHref = dictationRetryHref({ textId }, `/text/${encodeURIComponent(textId)}?mode=read`)
   const last = sentences.length - 1
   const materialKey = current ? sentenceMaterialKey(current) : null
   phaseRef.current = phase
@@ -576,6 +577,7 @@ export function EchoMatchPlayer({
       <MicPermissionGate
         onGrant={handleGrantMic}
         error={error && error.kind === 'mic' ? error : null}
+        dictationHref={dictationHref}
       />
     )
   }
@@ -646,7 +648,7 @@ export function EchoMatchPlayer({
               )}
               {error.kind === 'unsupported' && (
                 <Link
-                  href={dictationRetryHref({ textId }, `/text/${encodeURIComponent(textId)}?mode=read`)}
+                  href={dictationHref}
                   className="mt-2 inline-flex min-h-[44px] items-center gap-2 rounded-[var(--r-sm)] border border-[color-mix(in_srgb,var(--error)_30%,transparent)] bg-[var(--bg)] px-4 font-display text-[11px] font-[700] text-[var(--error-ink)] transition-colors hover:bg-[var(--error-light)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--p)] focus-visible:ring-offset-2"
                 >
                   이 글로 받아쓰기 준비

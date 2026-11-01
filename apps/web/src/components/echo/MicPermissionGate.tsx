@@ -5,6 +5,8 @@ import { Mic, AlertCircle, RotateCcw } from 'lucide-react'
 import Link from 'next/link'
 
 import type { EchoError } from '@/lib/echo/echo-error'
+import { dictationFrom } from '@/lib/dictation/return'
+import { sanitizeInternalPath } from '@/lib/layout/session-return'
 
 interface Props {
   onGrant: () => void
@@ -13,9 +15,23 @@ interface Props {
    * 이제 사유별 한국어 안내 + 되돌리는 법이 들어온다(M6).
    */
   error: EchoError | null
+  /** 부모 Player가 현재 글에서 만든 설정 링크. 없거나 불량이면 자료 선택으로 보낸다. */
+  dictationHref?: string
 }
 
-export function MicPermissionGate({ onGrant, error }: Props) {
+function currentTextHref(raw: string | undefined): string | null {
+  const safe = sanitizeInternalPath(raw)
+  if (!safe) return null
+  const url = new URL(safe, 'http://internal.invalid')
+  if (url.pathname !== '/dictate/setup' || url.hash || url.searchParams.getAll('text').length !== 1
+    || !url.searchParams.get('text')?.trim() || [...url.searchParams.keys()].some((key) => key !== 'text' && key !== 'from')) return null
+  const from = url.searchParams.get('from')
+  if (url.searchParams.getAll('from').length > 1 || (from !== null && dictationFrom(from) !== from)) return null
+  return safe
+}
+
+export function MicPermissionGate({ onGrant, error, dictationHref }: Props) {
+  const sourceHref = currentTextHref(dictationHref)
   return (
     <div className="mx-auto max-w-md px-6 py-16">
       <div className="rounded-[var(--r-2xl)] border border-[var(--bd)] bg-[var(--bg)] p-8 text-center shadow-[var(--sh-sm)]">
@@ -69,17 +85,16 @@ export function MicPermissionGate({ onGrant, error }: Props) {
             </button>
           )}
         </div>
-        {/* 막다른 화면을 만들지 않는다 — 마이크가 없어도 같은 문장을 연습할 길이 있다 */}
+        {/* 글 단위 준비만 잇는다 — 선택 문장 · 녹음 · 진행 위치를 이어 준다고 말하지 않는다. */}
         {error && (
           <p className="mt-4 break-keep font-body text-[12px] leading-relaxed text-[var(--t2)]">
-            마이크 없이 이어가려면{' '}
+            {sourceHref ? '마이크 없이 이 글로 받아쓰기를 준비할 수 있어요.' : '마이크 없이 연습하려면 받아쓰기에서 자료를 골라 보세요.'}{' '}
             <Link
-              href="/dictate"
-              className="font-[600] text-[var(--p)] underline underline-offset-2 hover:text-[var(--p-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--p)] focus-visible:ring-offset-2"
+              href={sourceHref ?? '/dictate'}
+              className="inline-flex min-h-[44px] items-center justify-center rounded-[var(--r-sm)] px-3 py-2 font-[600] text-[var(--p)] underline underline-offset-2 hover:text-[var(--p-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--p)] focus-visible:ring-offset-2"
             >
-              받아쓰기
+              {sourceHref ? '이 글로 받아쓰기 준비' : '받아쓰기 준비'}
             </Link>
-            로 같은 문장을 연습할 수 있어요.
           </p>
         )}
       </div>
