@@ -93,23 +93,32 @@ export function DifficultWordRecall({ stats, lookupHref }: DifficultWordRecallPr
     setState((prev) => (prev.source === source && prev.signature === signatureOf(source.difficultWords) ? update(prev) : prev))
   }
 
+  // 초점 의도는 갱신이 받아들여진 뒤에만 남긴다 — 거부된 낡은 콜백이 초점을 끌어가지 않게.
   const start = (id: string) => {
-    pendingFocus.current = 'draft'
-    owned((prev) => ({ ...prev, activeId: id, triggerId: id, draft: '', revealed: false }))
+    owned((prev) => {
+      if (prev.activeId !== null) return prev
+      pendingFocus.current = 'draft'
+      return { ...prev, activeId: id, triggerId: id, draft: '', revealed: false }
+    })
   }
   const close = () => {
-    const trigger = current.triggerId
-    if (trigger) pendingFocus.current = { trigger }
-    owned((prev) => ({ ...prev, activeId: null, draft: '', revealed: false }))
+    // 이 화면이 그린 단어를 닫을 때만 — 다음 단어로 넘어간 뒤 남은 이전 단어의 닫기는 무효다.
+    const expected = current.activeId
+    owned((prev) => {
+      if (expected === null || prev.activeId !== expected) return prev
+      if (prev.triggerId) pendingFocus.current = { trigger: prev.triggerId }
+      return { ...prev, activeId: null, draft: '', revealed: false }
+    })
   }
   const next = () => {
     const following = recallable[activeIndex + 1]
     if (!following) return
     const expected = current.activeId
-    pendingFocus.current = 'draft'
-    owned((prev) =>
-      prev.activeId === expected ? { ...prev, activeId: following.word.id, draft: '', revealed: false } : prev,
-    )
+    owned((prev) => {
+      if (prev.activeId !== expected) return prev
+      pendingFocus.current = 'draft'
+      return { ...prev, activeId: following.word.id, draft: '', revealed: false }
+    })
   }
   const toggleReveal = () => {
     const expected = current.activeId

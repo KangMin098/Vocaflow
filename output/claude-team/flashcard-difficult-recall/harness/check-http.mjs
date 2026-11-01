@@ -123,6 +123,24 @@ for (const width of [1280, 1440]) {
   await strictFocus('close returns focus to actual trigger (w1)', (f) => f.aria === 'resilient 뜻 다시 떠올리기 (채점 없음)')
   ok('list restored with meanings', (await section()).includes('회복력 있는'))
 
+  // 4b 반례(Root 리뷰) — A 에서 잡아 둔 닫기를 다음 단어 B 로 넘어간 뒤 부르면 B 를 닫지 못하고 초점도 끌어가지 않는다
+  await page.click('button[aria-label="resilient 뜻 다시 떠올리기 (채점 없음)"]')
+  await page.evaluate(() => {
+    const props = (el) => el[Object.keys(el).find((k) => k.startsWith('__reactProps$'))]
+    window.__closeA = props([...document.querySelectorAll('button')].find((b) => b.textContent === '연습 닫기')).onClick
+  })
+  await page.click('button:has-text("다음 단어")')
+  await page.waitForFunction(() => document.querySelector('[data-testid="difficult-recall-panel"]')?.textContent.includes('context'))
+  await page.focus('#difficult-recall-draft')
+  await page.evaluate(() => window.__closeA())
+  await page.waitForTimeout(50)
+  ok('stale close from word A cannot close word B', !!(await page.$('[data-testid="difficult-recall-panel"]')) && (await page.textContent('[data-testid="difficult-recall-panel"]')).includes('context'))
+  ok('stale close leaks no focus intent', (await focusInfo()).id === 'difficult-recall-draft')
+  await page.focus('button:has-text("목록으로 돌아가기")')
+  await page.keyboard.press('Enter')
+  await page.waitForSelector('[data-testid="difficult-recall-panel"]', { state: 'detached' })
+  await strictFocus('valid close after counterexample returns focus to trigger', (f) => f.aria === 'resilient 뜻 다시 떠올리기 (채점 없음)')
+
   // 5 결과 교체 · 낡은 콜백 · 변경 없는 재렌더
   await page.click('button[aria-label="context 뜻 다시 떠올리기 (채점 없음)"]')
   await page.fill('#difficult-recall-draft', 'keep me')

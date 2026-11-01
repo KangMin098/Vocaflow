@@ -1,6 +1,6 @@
 {
-  "url": "http://127.0.0.1:59733/index.html",
-  "observed_at": "2026-11-01T07:06:37.480Z",
+  "url": "http://127.0.0.1:53406/index.html",
+  "observed_at": "2026-11-01T07:17:11.990Z",
   "viewports": {
     "1280": {
       "checks": [
@@ -178,6 +178,30 @@
         {
           "name": "list restored with meanings",
           "pass": true
+        },
+        {
+          "name": "stale close from word A cannot close word B",
+          "pass": true
+        },
+        {
+          "name": "stale close leaks no focus intent",
+          "pass": true
+        },
+        {
+          "name": "valid close after counterexample returns focus to trigger",
+          "pass": true,
+          "detail": {
+            "tag": "BUTTON",
+            "text": "다시 떠올리기",
+            "id": "",
+            "aria": "resilient 뜻 다시 떠올리기 (채점 없음)",
+            "value": "",
+            "visible": true,
+            "outline": "solid 2px rgb(15, 37, 64)",
+            "shadow": "none",
+            "h": 68,
+            "w": 116.578125
+          }
         },
         {
           "name": "unchanged rerender preserves state",
@@ -434,6 +458,30 @@
         {
           "name": "list restored with meanings",
           "pass": true
+        },
+        {
+          "name": "stale close from word A cannot close word B",
+          "pass": true
+        },
+        {
+          "name": "stale close leaks no focus intent",
+          "pass": true
+        },
+        {
+          "name": "valid close after counterexample returns focus to trigger",
+          "pass": true,
+          "detail": {
+            "tag": "BUTTON",
+            "text": "다시 떠올리기",
+            "id": "",
+            "aria": "resilient 뜻 다시 떠올리기 (채점 없음)",
+            "value": "",
+            "visible": true,
+            "outline": "solid 2px rgb(15, 37, 64)",
+            "shadow": "none",
+            "h": 68,
+            "w": 116.578125
+          }
         },
         {
           "name": "unchanged rerender preserves state",
