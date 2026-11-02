@@ -1,0 +1,10 @@
+--- scripts/db/r0-practice-goal-binding/proposal.sql	2026-11-02 17:18:58.533011800 +0900
++++ <scratch>/m1-no-lifecycle.sql	2026-11-02 17:20:37.726141100 +0900
+@@ -117,7 +117,6 @@
+     raise exception 'Goal not available';
+   end if;
+   if v_latest.revision <> p_goal_revision then raise exception 'Goal revision stale'; end if;
+-  if v_latest.lifecycle <> 'active' then raise exception 'Goal not active'; end if;
+ 
+   -- unchanged 4-arg path: auth/profile, locks, current-copy hash, reviewed candidate, grade_dcp_item (one attempt insert)
+   v_res := public.submit_article_practice(p_article_id, p_text_id, p_item_id, p_choice);

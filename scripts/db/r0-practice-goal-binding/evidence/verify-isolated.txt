@@ -1,0 +1,21 @@
+▶ R0 practice goal binding (isolated PGlite, synthetic)
+  ✔ T01 shape and grants: nullable additive columns, wrapper EXECUTE for authenticated only, 4-arg RPC unchanged (32.9711ms)
+  ✔ T02 unbound legacy: 4-arg call inserts one attempt with NULL goal, result unchanged (18.5711ms)
+  ✔ T03 bound: own active latest revision -> one attempt carrying exactly that goal/revision (14.9886ms)
+  ✔ T04 repeated identical calls append one bound attempt each (append-per-call, no exactly-once) (11.3645ms)
+  ✔ T05 cross-owner: B cannot bind to A goal (no attempt), B own goal works; error does not reveal existence (29.8639ms)
+  ✔ T06 paused / revised: stale or paused selection is rejected before any attempt insert, never switched or unbound (22.3836ms)
+  ✔ T07 rollback atomicity: grade failure or invalid receipt leaves no attempt and no binding (23.6948ms)
+  ✔ T08 no retroactive / direct binding through API roles (cia_owner FOR ALL stays otherwise as is) (24.342ms)
+  ✔ T09 fail closed: signed out, missing selection, bad revision -> no attempt; anon cannot execute (12.4173ms)
+  ✔ T10 withdraw.sql: revokes the wrapper only; rows, bindings, guard and 4-arg path stay (12.2789ms)
+  ✔ T11 account deletion cascade: attempts and revisions of that user go together, FK NO ACTION does not block (3.882ms)
+✔ R0 practice goal binding (isolated PGlite, synthetic) (2305.4574ms)
+ℹ tests 11
+ℹ suites 1
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2572.0897

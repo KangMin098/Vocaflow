@@ -1,0 +1,10 @@
+--- scripts/db/r0-practice-goal-binding/proposal.sql	2026-11-02 17:18:58.533011800 +0900
++++ <scratch>/m4-no-lock.sql	2026-11-02 17:20:38.297524200 +0900
+@@ -109,7 +109,6 @@
+   if p_goal_id is null or p_goal_revision is null or p_goal_revision < 1 then raise exception 'Bad request'; end if;
+ 
+   -- same per-user lock as reading_goal_append: a pause/resume cannot interleave between this check and the attach
+-  perform pg_advisory_xact_lock(hashtext('reading_goal:' || v_uid::text));
+ 
+   select * into v_latest from public.reading_goal_revision
+    where user_id = v_uid and goal_id = p_goal_id order by revision desc limit 1;

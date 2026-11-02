@@ -1,0 +1,12 @@
+--- scripts/db/r0-practice-goal-binding/proposal.sql	2026-11-02 17:18:58.533011800 +0900
++++ <scratch>/m3-no-xmin.sql	2026-11-02 17:20:38.254002700 +0900
+@@ -133,8 +133,7 @@
+   update public.csat_item_attempts c
+      set goal_id = p_goal_id, goal_revision = p_goal_revision
+    where c.id = v_attempt and c.user_id = v_uid and c.dcp_item_id = p_item_id
+-     and c.goal_id is null and c.goal_revision is null
+-     and c.xmin::text = (pg_current_xact_id()::xid)::text;
++     and c.goal_id is null and c.goal_revision is null;
+   get diagnostics v_n = row_count;
+   if v_n <> 1 then raise exception 'Grade receipt invalid'; end if;
+ 
