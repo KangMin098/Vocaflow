@@ -1,0 +1,55 @@
+{
+  "request_id": "R0-TRIAL-LINK-LOOPBACK-PILOT-R3-EB74A88F",
+  "task_id": "T-0383",
+  "contract": "R0-TRIAL-LINK-R3-BOUNDARY-PROOF-PREP-20261102 v1 (LF sha 157ccf52)",
+  "source_head": "eb74a88f50891b17057e944077805d3d1bafd12d",
+  "status": "PREPARED_NOT_EXECUTED",
+  "executed": {
+    "real_pilot": false,
+    "auth": false,
+    "db": false,
+    "dev_network": false,
+    "private_config": false,
+    "app_trial_navigation": false
+  },
+  "tests": {
+    "command": "node --test output/claude-team/r0-trial-link-pilot-r3-prep/r3-prep.test.mjs",
+    "exit": 0,
+    "tests": 10,
+    "pass": 10,
+    "fail": 0,
+    "skipped": 0
+  },
+  "tsc_eslint": "not applicable — no apps/web source changed; packet files are outside the web tsconfig/eslint scope",
+  "r1_r2_records": "unchanged (central R1/R2 folders only read; E438 grant cancelled and not reused)",
+  "pins_changed_vs_r2": [
+    "apps/web/src/app/api/fit/trial/route.ts"
+  ],
+  "byte_reused_from_r2": [
+    "collector.pilot.mjs",
+    "db-snapshot.pilot.sql",
+    "preflight-stages.mjs",
+    "pilot-tsconfig-owned.mjs"
+  ],
+  "packet_sha256": {
+    "approval.pilot.TEMPLATE.json": "cd81db64ae02b81db83740c9da764a69e4e149ecae5b8c7d6584d0fdb30ef52e",
+    "collector.pilot.mjs": "c7ef970d2c7c9346226d0ce36c17944190a2fcce57937d3f9e311f23e74ffe8f",
+    "db-snapshot.pilot.sql": "5e8a97372a0fa99ad9e6b2af68ce0feae76e5c18b333dc4e56cf36710bd6f007",
+    "pilot-tsconfig-owned.mjs": "1d40f84a69537991d07500cd688d33c68a978f992f8c57baf44d9a79283c19b1",
+    "preflight-stages.mjs": "5b3a1b0377e63d3c8bb59a5f5e3ae183ed10b7a1dfb411dd073e8e59a9f0559f",
+    "run.pilot.mjs": "0a100ceb5c1b239b3da76d8a1838d904cc54df74bf91591d86522b2afcde18b8",
+    "scope.pilot.json": "dc3c876666c65d97d947ef0a4e2a174759093d4bc4b840651a10c948825bc41e",
+    "start-server.pilot.mjs": "363aecaa16745d1cabdbff38ba6507b66b71130d0fca6ef6a2de6656d6ea381b",
+    "terminal-evidence.mjs": "08d38f409bfbf7bd72c74019626d6034fa09f84fc65d31e5a6d53de40242b678",
+    "verify-core.mjs": "58546624231004d8f68234f51bb952eac992a3ec815ee2c3fbcd10b10baa3bfb",
+    "verify.pilot.mjs": "1401800e63fed3c77a5096e19b4b20b3c8ae7f4a466a9f74e330d57715c97acd"
+  },
+  "test_sha256": "332c2a4a370cc3188e7c07d9a24804cb5653e56a33fcf630dc761a0915a5f12e",
+  "execution_chain": [
+    "Root independent prep review",
+    "T-0378 formally integrated in main",
+    "fresh exact user grant for these R3 hashes",
+    "one real pilot, no automatic retry",
+    "Root after-snapshot and verification"
+  ]
+}
