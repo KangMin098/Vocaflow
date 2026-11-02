@@ -35,7 +35,9 @@ export function ReceivedAssignments({ assignments, failed = false, collectedIds 
   const { guard, status: authStatus } = useStoryAuthGuard(viewerId)
   const linkable = viewerId !== null && authStatus === 'same'
   const [collected, setCollected] = useState<Set<string>>(new Set(collectedIds))
-  const [busy, setBusy] = useState<string | null>(null)
+  /** 진행 중인 담기 하나 — 그 요청만의 순번(op)과 수명(scope)으로 소유한다. 다른 요청의 finally 는 이것을 지우지 못한다 */
+  const [busy, setBusy] = useState<{ id: string; op: number; scope: string } | null>(null)
+  const opSeq = useRef(0)
   const [error, setError] = useState<string | null>(null)
   /**
    * 결과를 모르는 담기(요청 자체가 거부 · 응답 유실) — 담겼는지 · 안 담겼는지 단정하지 않는다.
@@ -54,13 +56,14 @@ export function ReceivedAssignments({ assignments, failed = false, collectedIds 
   const [unplayable, setUnplayable] = useState(0)
 
   // 진행 중인 담기 — 같은 프레임 두 번째 클릭 · Enter 를 막는다(busy state 는 다음 렌더에야 보인다)
-  const inflight = useRef<Set<string>>(new Set())
+  const inflight = useRef<Set<string>>(new Set()) // 수명(scope) 단위 — 같은 과제 id 라도 보는 사람 · 인증 세대가 바뀌면 다른 수명
 
   async function handleCollect(a: ClassAssignment) {
-    if (inflight.current.has(a.id)) return
-    inflight.current.add(a.id)
     const scope = scopeOf(a.id)
-    setBusy(a.id)
+    if (inflight.current.has(scope)) return
+    inflight.current.add(scope)
+    const op = ++opSeq.current
+    setBusy({ id: a.id, op, scope })
     setError(null)
     setUncertain(null)
     try {
@@ -76,8 +79,9 @@ export function ReceivedAssignments({ assignments, failed = false, collectedIds 
       // 그 사이 보는 사람 · 인증 · 과제 목록이 바뀌었으면 옛 결과를 지금 화면에 올리지 않는다.
       if (liveScopes.current.has(scope)) setUncertain({ scope, assignmentId: a.id })
     } finally {
-      inflight.current.delete(a.id)
-      setBusy(null)
+      inflight.current.delete(scope)
+      // 지금 진행 중 표시가 **이 요청의 것**일 때만 푼다 — 그 사이 다른 요청(다른 과제 · 바뀐 수명)이 시작됐으면 그대로 둔다
+      setBusy((b) => (b && b.op === op ? null : b))
     }
   }
 
@@ -136,6 +140,7 @@ export function ReceivedAssignments({ assignments, failed = false, collectedIds 
       <ul className="flex flex-col gap-3">
         {assignments.map((a) => {
           const done = collected.has(a.id)
+          const busyHere = busy !== null && busy.id === a.id && busy.scope === scopeOf(a.id)
           return (
             <li
               key={a.id}
@@ -158,15 +163,15 @@ export function ReceivedAssignments({ assignments, failed = false, collectedIds 
                 <button
                   type="button"
                   onClick={() => {
-                    if (!done && busy !== a.id) void handleCollect(a)
+                    if (!done && !busyHere) void handleCollect(a)
                   }}
                   // 진행 중에는 disabled 대신 aria-disabled — 초점이 버튼에 남아 결과(오류 · 확인 못 함) 뒤 바로 다시 쓸 수 있다
                   disabled={done}
-                  aria-disabled={busy === a.id || undefined}
-                  aria-busy={busy === a.id || undefined}
+                  aria-disabled={busyHere || undefined}
+                  aria-busy={busyHere || undefined}
                   className="inline-flex min-h-[44px] items-center gap-2 rounded-[var(--r-md)] border border-[var(--p)] bg-[var(--ju)] px-4 font-display text-[13px] font-[600] text-[var(--bg)] transition-all duration-[var(--dur-normal)] hover:brightness-110 active:translate-y-px focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--p)] disabled:cursor-default disabled:border-[var(--bd)] disabled:bg-[var(--bg3)] disabled:text-[var(--t2)] aria-disabled:cursor-default aria-disabled:opacity-70 motion-reduce:transition-none"
                 >
-                  {busy === a.id ? (
+                  {busyHere ? (
                     <Loader2 size={14} aria-hidden className="animate-spin motion-reduce:animate-none" />
                   ) : done ? (
                     <Check size={14} aria-hidden style={{ color: 'var(--memory-stable)' }} />
