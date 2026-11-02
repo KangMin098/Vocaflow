@@ -184,7 +184,8 @@ const FRAME_CARD = 'rounded-[12px] border border-[var(--bd)] bg-[var(--bg)]'
 function KpiRow({ model }: { model: WayfinderModel }) {
   const { past, counts, reach } = model
   const kpis = [
-    { label: '연속 학습', value: `${past.streak}일` },
+    // T-0409 — 활동 기록을 읽지 못했으면 「0일」로 단정하지 않는다
+    { label: '연속 학습', value: past.unavailable ? '확인 못 함' : `${past.streak}일` },
     { label: `${MEMORY_ATTENTION_LABEL} 단어`, value: fmt(counts.attention) },
     { label: MEMORY_LABEL.new.label, value: fmt(counts.fresh) },
     { label: '읽을 수 있는 책', value: reach.vLevel === null ? '진단 후' : fmt(reach.open) },

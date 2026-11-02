@@ -54,6 +54,11 @@ export interface GrowthStats {
    * 유일한 근거이므로 셸이 쓴다(`wayfinder.ts` Q5).
    */
   forecast: MemoryForecast
+  /**
+   * T-0409 — `daily_activity` 를 읽지 못했다(오류 · 배열 아님). 이때 `days28` · `streak` · `weekDays` 의 0 은
+   * 「학습하지 않았다」가 아니라 「모른다」다 — 화면은 숫자로 단정하지 않는다.
+   */
+  activityUnavailable: boolean
 }
 
 function kstDateIso(offsetDays = 0): string {
@@ -71,7 +76,7 @@ export const fetchGrowthStats = cache(async (): Promise<GrowthStats | null> => {
   const since = kstDateIso(-27)
 
   // `user_stats` 는 더 이상 읽지 않는다 — streak 은 daily_activity 실적에서 센다(computeStreak).
-  const [vocabRows, { data: activityRows }] = await Promise.all([
+  const [vocabRows, { data: activityRows, error: activityErr }] = await Promise.all([
     // ⚠️ 여기 있던 `.limit(10000)` 은 **효과가 없었다** — PostgREST 는 1,000행에서 끊는다
     //    (실측 2026-08-30: 10,000 을 요청해도 1,000행이 온다. 오류가 아니다).
     //    이 분포는 **상태 띠의 "다시 볼"·"새 단어"** 가 되어 모든 화면 최상단에 뜨므로,
@@ -147,6 +152,7 @@ export const fetchGrowthStats = cache(async (): Promise<GrowthStats | null> => {
     weekDays,
     // 같은 `cards` 배열을 8번 더 접을 뿐 — 네트워크 왕복은 늘지 않는다.
     forecast: forecastMemory(cards, now, 7),
+    activityUnavailable: Boolean(activityErr) || !Array.isArray(activityRows),
   }
 })
 

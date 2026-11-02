@@ -104,6 +104,8 @@ export const fetchWayfinder = cache(async (): Promise<WayfinderData | null> => {
       activeDays: active(days.slice(-7)),
       prevActiveDays: active(days.slice(-14, -7)),
       streak: growth?.streak ?? 0,
+      // T-0409 — 활동 기록을 읽지 못했으면 위 수를 「0일」로 단정하지 않게 알린다
+      ...(growth?.activityUnavailable ? { unavailable: true } : {}),
     },
     counts: {
       // 이전 띠의 "다시 볼" 과 같은 정의 — risk + shaky. 뜻이 바뀌면 학습자가 세던 수가 바뀐다.
