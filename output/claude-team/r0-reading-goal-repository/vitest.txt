@@ -1,0 +1,15 @@
+The CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.
+◇ injected env (0) from ..\..\.env.local // tip: ◈ encrypted .env [www.dotenvx.com]
+◇ injected env (0) from .env.local // tip: ⌘ custom filepath { path: '/custom/path/.env' }
+
+ RUN  v1.6.1 D:/workspace/vocaflow-dictation-relisten-recovery/apps/web
+
+ ✓ src/lib/learner/__tests__/reading-goal-repository.server.test.ts  (17 tests) 17ms
+ ✓ src/lib/learner/reading-goals/__tests__/reading-goals.test.ts  (14 tests) 92ms
+
+ Test Files  2 passed (2)
+      Tests  31 passed (31)
+   Start at  09:29:21
+   Duration  1.24s (transform 92ms, setup 0ms, collect 251ms, tests 109ms, environment 0ms, prepare 247ms)
+
+EXIT=0
