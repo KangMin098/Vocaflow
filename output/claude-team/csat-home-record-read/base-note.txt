@@ -1,0 +1,2 @@
+Base counterexample: bba2733c versions of store.ts, useCsatRecord.ts, ContinueCard.tsx, RecordScreen.tsx (identical to e4c65896b; git diff --quiet exit 0).
+Pre-existing failure: components/csat/home/__tests__/home-browse-geometry.test.ts (2 tests: --hl-* and --bc-* CSS vars vs docs/design/refs/3b/home-browse/spec.json) fails identically on base (see base-counterexample.log); no CSS or spec file is touched by this task.

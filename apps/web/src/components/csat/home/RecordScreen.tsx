@@ -37,8 +37,10 @@ export function RecordScreen({ exams, itemTypes }: { exams: RailExam[]; itemType
             <BookMarked size={13} aria-hidden="true" />내 기록
           </span>
           {rec && !rec.synced ? (
-            <span className={styles.topLink} role="status">
-              <CloudOff size={14} aria-hidden="true" />이 기기에만 저장 중
+            <span className={styles.topLink} role="status" data-testid="record-sync-status" data-reason={rec.reason ?? 'unknown'}>
+              {/* T-0456 — 서버를 못 읽은 것과 이 기기 전용(로그인 안 함)은 다른 말이다 */}
+              <CloudOff size={14} aria-hidden="true" />
+              {rec.reason === 'server_unavailable' ? '저장된 기록을 지금 불러오지 못했어요 · 이 기기 기록만 보여요' : '이 기기에만 저장 중'}
             </span>
           ) : null}
         </header>

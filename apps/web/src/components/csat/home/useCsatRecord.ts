@@ -11,12 +11,14 @@ import { useEffect, useState } from 'react'
 
 import { compressDue, dueNow } from '@/lib/csat/continuity'
 import type { DissectionRecord } from '@/lib/csat/dissect'
-import { loadSyncedDissectionRecord, saveDissectionRecord } from '@/lib/csat/session/store'
+import { loadSyncedDissectionRecord, saveDissectionRecord, type DissectionSyncReason } from '@/lib/csat/session/store'
 
 export interface CsatRecordState {
   record: DissectionRecord
   /** 서버 사본과 합쳤나(false = 기기 기록만) */
   synced: boolean
+  /** T-0456 — synced:false 의 까닭(server_unavailable = 서버 사본을 못 읽음 · signed_out = 이 기기 전용). 없으면 모름 */
+  reason?: DissectionSyncReason
   /** 압축 전 오늘 할 복습 수 */
   dueBefore: number
   /** 읽은 시각 — 화면의 모든 날짜 계산이 이 값 하나를 쓴다 */
@@ -43,12 +45,12 @@ export function useCsatRecord({ readOnly = false }: { readOnly?: boolean } = {})
   const [state, setState] = useState<CsatRecordState | null>(null)
   useEffect(() => {
     let alive = true
-    void loadSyncedDissectionRecord().then(async ({ record, synced }) => {
+    void loadSyncedDissectionRecord().then(async ({ record, synced, reason }) => {
       const now = Date.now()
       // 정리된(언마운트 · 개발 StrictMode 의 첫) 실행은 압축본을 저장하지 않는다 — 저장하면 다음 실행이 압축본을 다시 읽어
       // 「밀린 9개 중 오늘은 3개」 가 「오늘 3개」 로 줄어든다(csat-continuity C4 · 2026-10-13 원인 확인). 저장은 살아 있는 실행 한 번만.
       const settled = await settleRecord(record, now, { readOnly: readOnly || !alive, save: saveDissectionRecord })
-      if (alive) setState({ record: settled.record, synced, dueBefore: settled.dueBefore, now })
+      if (alive) setState({ record: settled.record, synced, reason, dueBefore: settled.dueBefore, now })
     })
     return () => {
       alive = false

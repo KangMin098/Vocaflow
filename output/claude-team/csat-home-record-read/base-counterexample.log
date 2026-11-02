@@ -1,0 +1,239 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+◇ injected env (0) from ..\..\.env.local // tip: ⌘ override existing { override: true }
+◇ injected env (0) from .env.local // tip: ⌘ override existing { override: true }
+
+[7m[1m[36m RUN [39m[22m[27m [36mv1.6.1[39m [90mD:/workspace/vocaflow-csat-home-record-read/apps/web[39m
+
+ [33m❯[39m src/components/csat/home/__tests__/continue-card-server-unavailable.test.tsx [2m ([22m[2m6 tests[22m [2m|[22m [31m3 failed[39m[2m)[22m[90m 87[2mms[22m[39m
+[31m   [33m❯[31m src/components/csat/home/__tests__/continue-card-server-unavailable.test.tsx[2m > [22mContinueCard — 서버 기록을 못 읽음 (T-0456)[2m > [22mserver_unavailable + 빈 기기 기록 → 「처음」 아님, role=status 안내 + /csat 다시 불러오기 <a>[39m
+[31m     → expected '<div class="_card_d42aa4" data-testid…' not to contain 'data-state="first"'[39m
+[31m   [33m❯[31m src/components/csat/home/__tests__/continue-card-server-unavailable.test.tsx[2m > [22mContinueCard — 서버 기록을 못 읽음 (T-0456)[2m > [22mserver_unavailable + 기기 기록 있음 → 기존 카드 위에 같은 안내[39m
+[31m     → expected '<div class="_card_d42aa4" data-testid…' to contain 'data-testid="continue-record-unavaila…'[39m
+[31m   [33m❯[31m src/components/csat/home/__tests__/continue-card-server-unavailable.test.tsx[2m > [22mRecordScreen 상단 동기화 표시 (T-0456)[2m > [22mserver_unavailable → 「불러오지 못했어요」, 「이 기기에만 저장 중」 아님[39m
+[31m     → expected '<div class="_root_54b741" data-testid…' to contain '저장된 기록을 지금 불러오지 못했어요'[39m
+ [33m❯[39m src/lib/csat/session/__tests__/store-sync-reason.test.ts [2m ([22m[2m5 tests[22m [2m|[22m [31m5 failed[39m[2m)[22m[90m 151[2mms[22m[39m
+[31m   [33m❯[31m src/lib/csat/session/__tests__/store-sync-reason.test.ts[2m > [22mloadSyncedDissectionRecord — reason (T-0456)[2m > [22m로그인 + 서버 500 → synced:false, reason server_unavailable[39m
+[31m     → expected undefined to be 'server_unavailable' // Object.is equality[39m
+[31m   [33m❯[31m src/lib/csat/session/__tests__/store-sync-reason.test.ts[2m > [22mloadSyncedDissectionRecord — reason (T-0456)[2m > [22m로그인 + fetch 거부 → synced:false, reason server_unavailable[39m
+[31m     → expected undefined to be 'server_unavailable' // Object.is equality[39m
+[31m   [33m❯[31m src/lib/csat/session/__tests__/store-sync-reason.test.ts[2m > [22mloadSyncedDissectionRecord — reason (T-0456)[2m > [22m비로그인 → synced:false, reason signed_out (서버 실패와 구분)[39m
+[31m     → expected undefined to be 'signed_out' // Object.is equality[39m
+[31m   [33m❯[31m src/lib/csat/session/__tests__/store-sync-reason.test.ts[2m > [22mloadSyncedDissectionRecord — reason (T-0456)[2m > [22m정상 병합 → synced:true, reason null, 서버 기록 포함 (기존 의미)[39m
+[31m     → expected undefined to be null[39m
+[31m   [33m❯[31m src/lib/csat/session/__tests__/store-sync-reason.test.ts[2m > [22mloadSyncedDissectionRecord — reason (T-0456)[2m > [22m서버 사본 없음 → synced:true, reason null (기존 의미)[39m
+[31m     → expected undefined to be null[39m
+ [33m❯[39m src/components/csat/home/__tests__/home-browse-geometry.test.ts [2m ([22m[2m2 tests[22m [2m|[22m [31m2 failed[39m[2m)[22m[90m 18[2mms[22m[39m
+[31m   [33m❯[31m src/components/csat/home/__tests__/home-browse-geometry.test.ts[2m > [22m3B 명세 = CSS 변수[2m > [22m지도 홈(--hl-*)[39m
+[31m     → expected { …(10) } to match object { 'hl-card-bg': '#fbf9f7', …(9) }[39m
+[31m   [33m❯[31m src/components/csat/home/__tests__/home-browse-geometry.test.ts[2m > [22m3B 명세 = CSS 변수[2m > [22m기출 탐구 조건(--bc-*)[39m
+[31m     → expected { …(6) } to match object { 'bc-field-bg': '#ffffff', …(5) }[39m
+
+[31m⎯⎯⎯⎯⎯⎯[1m[7m Failed Tests 10 [27m[22m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/components/csat/home/__tests__/continue-card-server-unavailable.test.tsx[2m > [22mContinueCard — 서버 기록을 못 읽음 (T-0456)[2m > [22mserver_unavailable + 빈 기기 기록 → 「처음」 아님, role=status 안내 + /csat 다시 불러오기 <a>
+[31m[1mAssertionError[22m: expected '<div class="_card_d42aa4" data-testid…' not to contain 'data-state="first"'[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- data-state="first"[39m
+[31m+ <div class="_card_d42aa4" data-testid="continue-card" data-state="first"><p class="_cardBack_d42aa4"><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sparkles" aria-hidden="true"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"></path><path d="M20 2v4"></path><path d="M22 4h-4"></path><circle cx="4" cy="20" r="2"></circle></svg> 처음이라면</p><div class="_cardFront_d42aa4"><p class="_cardLead_d42aa4">기출분석은 <b>정답</b>이 아니라 <b>설계</b>를 읽는 일이에요.</p><ol class="_method_d42aa4"><li>근거가 어디 있을지 먼저 예측</li><li>해설과 대조</li><li>다른 문항에서 같은 설계 찾기</li></ol><div class="_cardActions_d42aa4"><a class="_primary_d42aa4" data-testid="continue-start" href="/csat/dissect"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-play" aria-hidden="true"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"></path></svg> 3문항으로 시작 · 약 12분</a><a class="_quietLink_d42aa4" href="/wordvault">기초 단어가 먼저라면 <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a></div></div></div>[39m
+
+[36m [2m❯[22m src/components/csat/home/__tests__/continue-card-server-unavailable.test.tsx:[2m28:19[22m[39m
+    [90m 26| [39m  [34mit[39m([32m'server_unavailable + 빈 기기 기록 → 「처음」 아님, role=status [39m…
+    [90m 27| [39m    [35mconst[39m h [33m=[39m [34mcard[39m([34mst[39m([33mEMPTY[39m[33m,[39m [35mfalse[39m[33m,[39m [32m'server_unavailable'[39m))
+    [90m 28| [39m    [34mexpect[39m(h)[33m.[39mnot[33m.[39m[34mtoContain[39m([32m'data-state="first"'[39m)
+    [90m   | [39m                  [31m^[39m
+    [90m 29| [39m    [34mexpect[39m(h)[33m.[39mnot[33m.[39m[34mtoContain[39m([32m'처음이라면'[39m)
+    [90m 30| [39m    [34mexpect[39m(h)[33m.[39mnot[33m.[39m[34mtoContain[39m([32m'3문항으로 시작'[39m)
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/10]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/components/csat/home/__tests__/continue-card-server-unavailable.test.tsx[2m > [22mContinueCard — 서버 기록을 못 읽음 (T-0456)[2m > [22mserver_unavailable + 기기 기록 있음 → 기존 카드 위에 같은 안내
+[31m[1mAssertionError[22m: expected '<div class="_card_d42aa4" data-testid…' to contain 'data-testid="continue-record-unavaila…'[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- data-testid="continue-record-unavailable"[39m
+[31m+ <div class="_card_d42aa4" data-testid="continue-card" data-state="comeback"><p class="_cardBack_d42aa4"><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-history" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path><path d="M12 7v5l4 2"></path></svg> 다시 오셨네요</p><div class="_cardFront_d42aa4"><p class="_cardLead_d42aa4">지난번 학습은 <b>10월 13일</b>.</p><p class="_cardSub_d42aa4" data-testid="comeback-due">오늘은 새 3문항으로 가볍게 다시 시작해요.</p><div class="_cardActions_d42aa4"><a class="_primary_d42aa4" data-testid="continue-comeback" href="/csat/dissect"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-play" aria-hidden="true"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"></path></svg> 3문항만 하기 · 약 12분</a></div></div></div>[39m
+
+[36m [2m❯[22m src/components/csat/home/__tests__/continue-card-server-unavailable.test.tsx:[2m40:15[22m[39m
+    [90m 38| [39m  [34mit[39m([32m'server_unavailable + 기기 기록 있음 → 기존 카드 위에 같은 안내'[39m[33m,[39m…
+    [90m 39| [39m    [35mconst[39m h [33m=[39m [34mcard[39m([34mst[39m([33mUSED[39m[33m,[39m [35mfalse[39m[33m,[39m [32m'server_unavailable'[39m))
+    [90m 40| [39m    [34mexpect[39m(h)[33m.[39m[34mtoContain[39m([32m'data-testid="continue-record-unavailable"'[39m)
+    [90m   | [39m              [31m^[39m
+    [90m 41| [39m    [34mexpect[39m(h)[33m.[39mnot[33m.[39m[34mtoContain[39m([32m'data-state="first"'[39m)
+    [90m 42| [39m  })
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/10]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/components/csat/home/__tests__/continue-card-server-unavailable.test.tsx[2m > [22mRecordScreen 상단 동기화 표시 (T-0456)[2m > [22mserver_unavailable → 「불러오지 못했어요」, 「이 기기에만 저장 중」 아님
+[31m[1mAssertionError[22m: expected '<div class="_root_54b741" data-testid…' to contain '저장된 기록을 지금 불러오지 못했어요'[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 저장된 기록을 지금 불러오지 못했어요[39m
+[31m+ <div class="_root_54b741" data-testid="csat-record"><nav class="_rail_54b741" aria-label="기출분석공간 메뉴" data-testid="csat-rail" data-collapsed="false"><a class="_mark_54b741" aria-expanded="true" aria-label="기출분석공간 메뉴 접기" title="메뉴 접기" data-testid="rail-toggle" href="/csat"><span class="_markGlyph_54b741" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-microscope" aria-hidden="true"><path d="M6 18h8"></path><path d="M3 22h18"></path><path d="M14 22a7 7 0 1 0 0-14h-1"></path><path d="M9 14h2"></path><path d="M9 12a2 2 0 0 1-2-2V6h6v4a2 2 0 0 1-2 2Z"></path><path d="M12 6V3a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v3"></path></svg></span>기출분석공간</a><div class="_group_54b741"><a class="_railItem_54b741" data-testid="rail-map" href="/csat"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-map" aria-hidden="true"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"></path><path d="M15 5.764v15"></path><path d="M9 3.236v15"></path></svg>내 학습 공간</a><a class="_railItem_54b741" data-testid="rail-browse" href="/csat/browse"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-library" aria-hidden="true"><path d="m16 6 4 14"></path><path d="M12 6v14"></path><path d="M8 8v12"></path><path d="M4 4v16"></path></svg>기출 탐구</a></div><div class="_railShortcuts_54b741"><div class="_railPersonal_54b741" role="group" aria-label="내 자료" data-testid="home-mine"><a class="_railItem_54b741" data-menu="continue" data-testid="home-continue" href="/csat?view=continue"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-history" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path><path d="M12 7v5l4 2"></path></svg>이어서 · 복습</a><a class="_railItem_54b741" aria-current="page" data-menu="record" href="/csat/record"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-book-marked" aria-hidden="true"><path d="M10 2v8l3-3 3 3V2"></path><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20"></path></svg>내 기록</a><a class="_railItem_54b741" data-menu="diagnosis" href="/csat/diagnosis"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-stethoscope" aria-hidden="true"><path d="M11 2v2"></path><path d="M5 2v2"></path><path d="M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1"></path><path d="M8 15a6 6 0 0 0 12 0v-3"></path><circle cx="20" cy="10" r="2"></circle></svg>내 진단</a><a class="_railItem_54b741" data-menu="formulas" href="/csat/formulas"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-notebook-pen" aria-hidden="true"><path d="M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4"></path><path d="M2 6h4"></path><path d="M2 10h4"></path><path d="M2 14h4"></path><path d="M2 18h4"></path><path d="M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z"></path></svg>내 공식</a><a class="_railItem_54b741" data-menu="practice" href="/csat/practice"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-flask-conical" aria-hidden="true"><path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2"></path><path d="M6.453 15h11.094"></path><path d="M8.5 2h7"></path></svg>연습 · 주장과 근거</a></div><div class="_railFooter_54b741"><a class="_railStart_54b741" data-testid="home-start" href="/csat/dissect"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sparkles" aria-hidden="true"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"></path><path d="M20 2v4"></path><path d="M22 4h-4"></path><circle cx="4" cy="20" r="2"></circle></svg>처음이라면 3문항으로 시작</a><button type="button" class="_railSearch_54b741" data-testid="home-finder-open" aria-haspopup="dialog"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-search" aria-hidden="true"><path d="m21 21-4.34-4.34"></path><circle cx="11" cy="11" r="8"></circle></svg>기출 찾기</button></div></div></nav><div class="min-w-0"><header class="_topbar_54b741"><span class="_topPill_54b741"><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-book-marked" aria-hidden="true"><path d="M10 2v8l3-3 3 3V2"></path><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20"></path></svg>내 기록</span><span class="_topLink_54b741" role="status"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-cloud-off" aria-hidden="true"><path d="M10.94 5.274A7 7 0 0 1 15.71 10h1.79a4.5 4.5 0 0 1 4.222 6.057"></path><path d="M18.796 18.81A4.5 4.5 0 0 1 17.5 19H9A7 7 0 0 1 5.79 5.78"></path><path d="m2 2 20 20"></path></svg>이 기기에만 저장 중</span></header><div class="_canvas_54b741"><div class="_band_54b741" style="height:clamp(180px, 15vw, 210px)"><div class="_card_d42aa4" data-testid="continue-card" data-state="first"><p class="_cardBack_d42aa4"><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sparkles" aria-hidden="true"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"></path><path d="M20 2v4"></path><path d="M22 4h-4"></path><circle cx="4" cy="20" r="2"></circle></svg> 처음이라면</p><div class="_cardFront_d42aa4"><p class="_cardLead_d42aa4">기출분석은 <b>정답</b>이 아니라 <b>설계</b>를 읽는 일이에요.</p><ol class="_method_d42aa4"><li>근거가 어디 있을지 먼저 예측</li><li>해설과 대조</li><li>다른 문항에서 같은 설계 찾기</li></ol><div class="_cardActions_d42aa4"><a class="_primary_d42aa4" data-testid="continue-start" href="/csat/dissect"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-play" aria-hidden="true"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"></path></svg> 3문항으로 시작 · 약 12분</a><a class="_quietLink_d42aa4" href="/wordvault">기초 단어가 먼저라면 <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a></div></div></div></div><div class="_panel_54b741"><section class="_section_d42aa4"><h2 class="_sectionHead_d42aa4">덮은 넓이</h2><dl class="_meters_d42aa4"><div class="_meter_d42aa4"><dt>본 유형</dt><dd data-testid="record-types">0 <small>/ 25</small></dd><span class="_bar_d42aa4" aria-hidden="true"><span style="width:0%"></span></span></div><div class="_meter_d42aa4"><dt>연 문항</dt><dd data-testid="record-items">0</dd></div><div class="_meter_d42aa4"><dt>예측에서 만난 오답 계열</dt><dd>0</dd></div><div class="_meter_d42aa4"><dt>내 공식</dt><dd>0</dd></div></dl></section><section class="_section_d42aa4"><h2 class="_sectionHead_d42aa4">학습한 날 <small>최근 14일</small></h2><div class="_days_d42aa4" role="img" aria-label="최근 14일 중 0일 학습"><span data-on="false"></span><span data-on="false"></span><span data-on="false"></span><span data-on="false"></span><span data-on="false"></span><span data-on="false"></span><span data-on="false"></span><span data-on="false"></span><span data-on="false"></span><span data-on="false"></span><span data-on="false"></span><span data-on="false"></span><span data-on="false"></span><span data-on="false"></span></div><p class="_daysLegend_d42aa4">오른쪽 끝이 오늘이에요.</p></section><section class="_section_d42aa4"><h2 class="_sectionHead_d42aa4">다음 복습</h2><p class="_empty_d42aa4">오늘 <b>0</b> · 내일 <b>0</b> · 이번 주 <b>0</b> — <a class="underline underline-offset-4" href="/csat?view=continue">이어서 · 복습에서 보기</a></p></section><section class="_section_d42aa4"><h2 class="_sectionHead_d42aa4">내 공식 <small>0</small></h2><p class="_empty_d42aa4">해부 끝에서 「내 공식으로 저장」을 고르면 여기에 쌓여요.</p><p class="_daysLegend_d42aa4"><a class="underline underline-offset-4" href="/csat/formulas">공식 전체 보기</a></p></section></div></div></div></div>[39m
+
+[36m [2m❯[22m src/components/csat/home/__tests__/continue-card-server-unavailable.test.tsx:[2m59:15[22m[39m
+    [90m 57| [39m    hook[33m.[39mstate [33m=[39m [34mst[39m([33mEMPTY[39m[33m,[39m [35mfalse[39m[33m,[39m [32m'server_unavailable'[39m)
+    [90m 58| [39m    [35mconst[39m h [33m=[39m [34mrenderToStaticMarkup[39m([33m<[39m[33mRecordScreen[39m [33mexams[39m[33m=[39m[33m{[39m[][33m}[39m [33mitemTypes[39m[33m=[39m…
+    [90m 59| [39m    [34mexpect[39m(h)[33m.[39m[34mtoContain[39m([32m'저장된 기록을 지금 불러오지 못했어요'[39m)
+    [90m   | [39m              [31m^[39m
+    [90m 60| [39m    [34mexpect[39m(h)[33m.[39mnot[33m.[39m[34mtoContain[39m([32m'이 기기에만 저장 중'[39m)
+    [90m 61| [39m  })
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/10]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/components/csat/home/__tests__/home-browse-geometry.test.ts[2m > [22m3B 명세 = CSS 변수[2m > [22m지도 홈(--hl-*)
+[31m[1mAssertionError[22m: expected { …(10) } to match object { 'hl-card-bg': '#fbf9f7', …(9) }[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  Object {[22m
+[32m-   "hl-card-bg": "#fbf9f7",[39m
+[32m-   "hl-card-border": "#e2e1e0",[39m
+[31m+   "hl-card-bg": "var(--csat-ref-surface-secondary, #fbf9f7)",[39m
+[31m+   "hl-card-border": "var(--csat-ref-border-alpha, #e2e1e0)",[39m
+[2m    "hl-card-inset-x": "24px",[22m
+[2m    "hl-card-pad-y": "26px",[22m
+[2m    "hl-card-radius": "12px",[22m
+[2m    "hl-min-target": "44px",[22m
+[32m-   "hl-pill-soft-bg": "#f4f1ed",[39m
+[32m-   "hl-primary-bg": "#0d0d17",[39m
+[32m-   "hl-primary-fg": "#fcf9f5",[39m
+[31m+   "hl-pill-soft-bg": "var(--csat-ref-gray-200, #f4f1ed)",[39m
+[31m+   "hl-primary-bg": "var(--csat-ref-text-primary, #0d0d17)",[39m
+[31m+   "hl-primary-fg": "var(--csat-ref-text-invert, #fcf9f5)",[39m
+[2m    "hl-radius-pill": "9999px",[22m
+[2m  }[22m
+
+[36m [2m❯[22m src/components/csat/home/__tests__/home-browse-geometry.test.ts:[2m17:76[22m[39m
+    [90m 15| [39m[34mdescribe[39m([32m'3B 명세 = CSS 변수'[39m[33m,[39m () [33m=>[39m {
+    [90m 16| [39m  [34mit[39m([32m'지도 홈(--hl-*)'[39m[33m,[39m () [33m=>[39m {
+    [90m 17| [39m    [34mexpect[39m([34mvars[39m(path[33m.[39m[34mjoin[39m(__dirname[33m,[39m [32m'../home-landing.module.css'[39m)[33m,[39m [32m'h[39m…
+    [90m   | [39m                                                                           [31m^[39m
+    [90m 18| [39m      [32m'hl-card-bg'[39m[33m:[39m spec[33m.[39mcard[33m.[39mbg[33m,[39m
+    [90m 19| [39m      [32m'hl-card-border'[39m[33m:[39m spec[33m.[39mcard[33m.[39mborder[33m,[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/10]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/components/csat/home/__tests__/home-browse-geometry.test.ts[2m > [22m3B 명세 = CSS 변수[2m > [22m기출 탐구 조건(--bc-*)
+[31m[1mAssertionError[22m: expected { …(6) } to match object { 'bc-field-bg': '#ffffff', …(5) }[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  Object {[22m
+[32m-   "bc-field-bg": "#ffffff",[39m
+[32m-   "bc-field-border": "#e2e1e0",[39m
+[31m+   "bc-field-bg": "var(--csat-ref-text-white, #ffffff)",[39m
+[31m+   "bc-field-border": "var(--csat-ref-border-alpha, #e2e1e0)",[39m
+[2m    "bc-min-target": "44px",[22m
+[32m-   "bc-primary-bg": "#0d0d17",[39m
+[32m-   "bc-primary-fg": "#fcf9f5",[39m
+[31m+   "bc-primary-bg": "var(--csat-ref-text-primary, #0d0d17)",[39m
+[31m+   "bc-primary-fg": "var(--csat-ref-text-invert, #fcf9f5)",[39m
+[2m    "bc-radius-pill": "9999px",[22m
+[2m  }[22m
+
+[36m [2m❯[22m src/components/csat/home/__tests__/home-browse-geometry.test.ts:[2m31:91[22m[39m
+    [90m 29| [39m  })
+    [90m 30| [39m  [34mit[39m([32m'기출 탐구 조건(--bc-*)'[39m[33m,[39m () [33m=>[39m {
+    [90m 31| [39m    [34mexpect[39m([34mvars[39m(path[33m.[39m[34mjoin[39m(__dirname[33m,[39m [32m'../../browse/browse-conditions.m[39m…
+    [90m   | [39m                                                                                          [31m^[39m
+    [90m 32| [39m      [32m'bc-field-bg'[39m[33m:[39m spec[33m.[39mfield[33m.[39mbg[33m,[39m
+    [90m 33| [39m      [32m'bc-field-border'[39m[33m:[39m spec[33m.[39mfield[33m.[39mborder[33m,[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/10]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/lib/csat/session/__tests__/store-sync-reason.test.ts[2m > [22mloadSyncedDissectionRecord — reason (T-0456)[2m > [22m로그인 + 서버 500 → synced:false, reason server_unavailable
+[31m[1mAssertionError[22m: expected undefined to be 'server_unavailable' // Object.is equality[39m
+
+[32m- Expected:[39m 
+"server_unavailable"
+
+[31m+ Received:[39m 
+undefined
+
+[36m [2m❯[22m src/lib/csat/session/__tests__/store-sync-reason.test.ts:[2m51:22[22m[39m
+    [90m 49| [39m    [35mconst[39m r [33m=[39m [35mawait[39m [34mload[39m()
+    [90m 50| [39m    [34mexpect[39m(r[33m.[39msynced)[33m.[39m[34mtoBe[39m([35mfalse[39m)
+    [90m 51| [39m    [34mexpect[39m(r[33m.[39mreason)[33m.[39m[34mtoBe[39m([32m'server_unavailable'[39m)
+    [90m   | [39m                     [31m^[39m
+    [90m 52| [39m  })
+    [90m 53| [39m  [34mit[39m([32m'로그인 + fetch 거부 → synced:false, reason server_unavailable'[39m[33m,[39m …
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/10]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/lib/csat/session/__tests__/store-sync-reason.test.ts[2m > [22mloadSyncedDissectionRecord — reason (T-0456)[2m > [22m로그인 + fetch 거부 → synced:false, reason server_unavailable
+[31m[1mAssertionError[22m: expected undefined to be 'server_unavailable' // Object.is equality[39m
+
+[32m- Expected:[39m 
+"server_unavailable"
+
+[31m+ Received:[39m 
+undefined
+
+[36m [2m❯[22m src/lib/csat/session/__tests__/store-sync-reason.test.ts:[2m57:22[22m[39m
+    [90m 55| [39m    [35mconst[39m r [33m=[39m [35mawait[39m [34mload[39m()
+    [90m 56| [39m    [34mexpect[39m(r[33m.[39msynced)[33m.[39m[34mtoBe[39m([35mfalse[39m)
+    [90m 57| [39m    [34mexpect[39m(r[33m.[39mreason)[33m.[39m[34mtoBe[39m([32m'server_unavailable'[39m)
+    [90m   | [39m                     [31m^[39m
+    [90m 58| [39m  })
+    [90m 59| [39m  [34mit[39m([32m'비로그인 → synced:false, reason signed_out (서버 실패와 구분)'[39m[33m,[39m …
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/10]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/lib/csat/session/__tests__/store-sync-reason.test.ts[2m > [22mloadSyncedDissectionRecord — reason (T-0456)[2m > [22m비로그인 → synced:false, reason signed_out (서버 실패와 구분)
+[31m[1mAssertionError[22m: expected undefined to be 'signed_out' // Object.is equality[39m
+
+[32m- Expected:[39m 
+"signed_out"
+
+[31m+ Received:[39m 
+undefined
+
+[36m [2m❯[22m src/lib/csat/session/__tests__/store-sync-reason.test.ts:[2m63:22[22m[39m
+    [90m 61| [39m    [35mconst[39m r [33m=[39m [35mawait[39m [34mload[39m()
+    [90m 62| [39m    [34mexpect[39m(r[33m.[39msynced)[33m.[39m[34mtoBe[39m([35mfalse[39m)
+    [90m 63| [39m    [34mexpect[39m(r[33m.[39mreason)[33m.[39m[34mtoBe[39m([32m'signed_out'[39m)
+    [90m   | [39m                     [31m^[39m
+    [90m 64| [39m  })
+    [90m 65| [39m  [34mit[39m([32m'정상 병합 → synced:true, reason null, 서버 기록 포함 (기존 의미)[39m…
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/10]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/lib/csat/session/__tests__/store-sync-reason.test.ts[2m > [22mloadSyncedDissectionRecord — reason (T-0456)[2m > [22m정상 병합 → synced:true, reason null, 서버 기록 포함 (기존 의미)
+[31m[1mAssertionError[22m: expected undefined to be null[39m
+[36m [2m❯[22m src/lib/csat/session/__tests__/store-sync-reason.test.ts:[2m68:22[22m[39m
+    [90m 66| [39m    [35mconst[39m r [33m=[39m [35mawait[39m [34mload[39m()
+    [90m 67| [39m    [34mexpect[39m(r[33m.[39msynced)[33m.[39m[34mtoBe[39m([35mtrue[39m)
+    [90m 68| [39m    [34mexpect[39m(r[33m.[39mreason)[33m.[39m[34mtoBeNull[39m()
+    [90m   | [39m                     [31m^[39m
+    [90m 69| [39m    [34mexpect[39m(r[33m.[39mrecord[33m.[39mcompleted[33m.[39m[34mmap[39m((c) [33m=>[39m c[33m.[39mid))[33m.[39m[34mtoContain[39m([32m'S-2026#1'[39m)
+    [90m 70| [39m  })
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/10]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/lib/csat/session/__tests__/store-sync-reason.test.ts[2m > [22mloadSyncedDissectionRecord — reason (T-0456)[2m > [22m서버 사본 없음 → synced:true, reason null (기존 의미)
+[31m[1mAssertionError[22m: expected undefined to be null[39m
+[36m [2m❯[22m src/lib/csat/session/__tests__/store-sync-reason.test.ts:[2m75:22[22m[39m
+    [90m 73| [39m    [35mconst[39m r [33m=[39m [35mawait[39m [34mload[39m()
+    [90m 74| [39m    [34mexpect[39m(r[33m.[39msynced)[33m.[39m[34mtoBe[39m([35mtrue[39m)
+    [90m 75| [39m    [34mexpect[39m(r[33m.[39mreason)[33m.[39m[34mtoBeNull[39m()
+    [90m   | [39m                     [31m^[39m
+    [90m 76| [39m  })
+    [90m 77| [39m})
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/10]⎯[22m[39m
+
+[2m Test Files [22m [1m[31m3 failed[39m[22m[90m (3)[39m
+[2m      Tests [22m [1m[31m10 failed[39m[22m[2m | [22m[1m[32m3 passed[39m[22m[90m (13)[39m
+[2m   Start at [22m 18:29:36
+[2m   Duration [22m 2.62s[2m (transform 735ms, setup 1ms, collect 1.08s, tests 256ms, environment 1ms, prepare 673ms)[22m
+
+BASE_EXIT=1

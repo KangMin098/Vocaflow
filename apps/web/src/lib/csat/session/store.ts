@@ -264,29 +264,35 @@ async function fetchServerState(owner: string | null): Promise<DissectionRecord 
  * 기기 기록을 읽고 서버 사본과 **항목 단위로** 합친다. 합친 결과가 기기와 다르면 기기에 쓰고,
  * 서버와 다르면 서버에 올린다. 서버가 막혀 있으면 기기 기록을 그대로 돌려준다.
  */
-export async function loadSyncedDissectionRecord(): Promise<{ record: DissectionRecord; synced: boolean }> {
+/**
+ * T-0456 — `synced:false` 의 까닭(추가 필드 · synced 의미는 그대로). 화면이 「서버를 못 읽음」과 「로그인 안 함(이 기기 전용)」을
+ * 가르도록 한다 — 서버를 못 읽었는데 빈 기기 기록을 「처음」으로 말하면 돌아온 학습자를 새 학습자로 안내한다.
+ */
+export type DissectionSyncReason = 'server_unavailable' | 'signed_out' | 'switched' | 'local_unsaved' | null
+
+export async function loadSyncedDissectionRecord(): Promise<{ record: DissectionRecord; synced: boolean; reason: DissectionSyncReason }> {
   // 읽기 · 병합 · 쓰기 전체를 시작 때의 주인과 인증 세대에 고정한다(T-0172 r1 P1-2)
   const owner = await ownedMemory()
   const generation = authGeneration
   const local = await loadFor(owner)
   const server = await fetchServerState(owner)
   const switched = async () => authGeneration !== generation || (await currentOwner()) !== owner
-  if (await switched()) return { record: await loadDissectionRecord(), synced: false }
-  if (server === 'unavailable') return { record: local, synced: false }
+  if (await switched()) return { record: await loadDissectionRecord(), synced: false, reason: 'switched' }
+  if (server === 'unavailable') return { record: local, synced: false, reason: owner ? 'server_unavailable' : 'signed_out' }
   if (!server) {
     if (local.predictions.length || local.completed.length || local.formulas.length || local.queue.length || (local.views ?? []).length || local.active || (local.sessions ?? []).length) void putServer(local, owner)
-    return { record: local, synced: true }
+    return { record: local, synced: true, reason: null }
   }
   // 기기 쪽 쓰기도 직렬화 큐로 — 서버 응답을 기다리는 사이 저장된 세션·예측을 덮지 않게, 쓰는 순간의
   // **최신 기기 기록**과 다시 합친다(Codex 리뷰 P1 · G0 계약 §4)
-  if (!owner) return { record: local, synced: false }
+  if (!owner) return { record: local, synced: false, reason: 'signed_out' }
   const { record: merged, saved } = await updateFor(owner, (current) => {
     const m = mergeDissection(current, server)
     return sameRecord(m, current) ? current : m
   })
-  if (!saved || (await switched())) return { record: await loadDissectionRecord(), synced: false }
+  if (!saved || (await switched())) return { record: await loadDissectionRecord(), synced: false, reason: saved ? 'switched' : 'local_unsaved' }
   if (!sameRecord(merged, server)) void putServer(merged, owner)
-  return { record: merged, synced: true }
+  return { record: merged, synced: true, reason: null }
 }
 
 const memory = { record: null as LearnerRecord | null, papers: new Map<string, CachedPaper>() }
