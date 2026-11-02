@@ -8,11 +8,13 @@
 
 import { ArrowUpRight, Loader2 } from 'lucide-react'
 import { useRouter } from 'next/navigation'
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 
 import { track } from '@/lib/analytics/client'
 import { startArticleLearning } from '@/lib/articles/start-learning'
 import type { PortalArticle } from '@/lib/learner/hub-portal-query'
+
+const OPEN_FAILED = '글을 열지 못했어요. 다시 눌러 주세요.'
 
 export function PortalArticles({ articles }: { articles: PortalArticle[] }) {
   if (articles.length === 0) return null
@@ -31,19 +33,30 @@ function ArticleRow({ article, index }: { article: PortalArticle; index: number 
   const router = useRouter()
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
+  // 요청 중 잠금 — state(busy)는 다음 렌더 전이라 빠른 두 번 누름을 못 막는다. ref 로 한 번만 보낸다(T-0493)
+  const inFlight = useRef(false)
 
   async function open() {
-    if (busy) return
+    if (inFlight.current) return
+    inFlight.current = true
     track({ name: 'hub_promo_clicked', props: { slot: 'reading', index } })
     setBusy(true)
     setError(null)
-    const res = await startArticleLearning(article.id)
-    if (res.ok) {
-      router.push(`/text/${res.textId}?mode=read`)
-      return
+    let failure = OPEN_FAILED
+    try {
+      const res = await startArticleLearning(article.id)
+      if (res.ok && typeof res.textId === 'string' && res.textId.length > 0) {
+        // 이동 중에는 잠근 채로 둔다 — 두 번째 열기를 보내지 않는다
+        router.push(`/text/${res.textId}?mode=read`)
+        return
+      }
+      if (!res.ok) failure = res.error
+    } catch {
+      // 서버 동작이 거절돼도(네트워크 · 서버 오류) 끝없는 로딩으로 두지 않는다 — 안내하고 다시 누를 수 있게 한다
     }
-    setError(res.error)
+    setError(failure)
     setBusy(false)
+    inFlight.current = false
   }
 
   const meta = [article.cefr, article.minutes ? `${article.minutes}분` : null].filter(Boolean).join(' · ')

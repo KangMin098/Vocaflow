@@ -1,0 +1,82 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+◇ injected env (0) from ..\..\.env.local // tip: ⌘ multiple files { path: ['.env.local', '.env'] }
+◇ injected env (0) from .env.local // tip: ⌘ custom filepath { path: '/custom/path/.env' }
+
+[7m[1m[36m RUN [39m[22m[27m [36mv1.6.1[39m [90mD:/workspace/vocaflow-hub-article-start/apps/web[39m
+
+ [33m❯[39m src/components/hub/portal/__tests__/portal-article-start-failure.test.tsx [2m ([22m[2m6 tests[22m [2m|[22m [31m3 failed[39m [2m|[22m [33m1 skipped[39m[2m)[22m[33m 4892[2mms[22m[39m
+[31m   [33m❯[31m src/components/hub/portal/__tests__/portal-article-start-failure.test.tsx[2m > [22m/hub 새로 발행된 글 — 학습 시작 실패 (T-0493)[2m > [22m(a) 반례: 동작 거절 → 안내 role=alert · 행 다시 활성 · 다시 누르면 두 번째 호출[39m
+[31m     → expected +0 to be 1 // Object.is equality[39m
+[31m   [33m❯[31m src/components/hub/portal/__tests__/portal-article-start-failure.test.tsx[2m > [22m/hub 새로 발행된 글 — 학습 시작 실패 (T-0493)[2m > [22m(a) 반례: 성공인데 textId 가 비면 이동하지 않고 같은 안내[39m
+[31m     → expected [ '/text/?mode=read' ] to deeply equal [][39m
+[31m   [33m❯[31m src/components/hub/portal/__tests__/portal-article-start-failure.test.tsx[2m > [22m/hub 새로 발행된 글 — 학습 시작 실패 (T-0493)[2m > [22m(c) 기다리는 동안 빠른 두 번 누름 → 동작 1회[39m
+[31m     → expected [ 'a1', 'a1' ] to deeply equal [ 'a1' ][39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[1m[7m Failed Tests 3 [27m[22m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/components/hub/portal/__tests__/portal-article-start-failure.test.tsx[2m > [22m/hub 새로 발행된 글 — 학습 시작 실패 (T-0493)[2m > [22m(a) 반례: 동작 거절 → 안내 role=alert · 행 다시 활성 · 다시 누르면 두 번째 호출
+[31m[1mAssertionError[22m: expected +0 to be 1 // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 1[39m
+[31m+ 0[39m
+
+[36m [2m❯[22m src/components/hub/portal/__tests__/portal-article-start-failure.test.tsx:[2m132:36[22m[39m
+    [90m130| [39m    [34mexpect[39m([35mawait[39m [34mrow[39m()[33m.[39m[34misDisabled[39m())[33m.[39m[34mtoBe[39m([35mtrue[39m)
+    [90m131| [39m    [35mawait[39m [34msettle[39m([34m0[39m[33m,[39m [32m'reject'[39m)
+    [90m132| [39m    [34mexpect[39m([35mawait[39m [34malerts[39m()[33m.[39m[34mcount[39m())[33m.[39m[34mtoBe[39m([34m1[39m)
+    [90m   | [39m                                   [31m^[39m
+    [90m133| [39m    [34mexpect[39m([35mawait[39m [34malerts[39m()[33m.[39m[34mfirst[39m()[33m.[39m[34minnerText[39m())[33m.[39m[34mtoContain[39m([32m'글을 열지 못[39m…
+    [90m134| [39m    [34mexpect[39m([35mawait[39m [34mrow[39m()[33m.[39m[34misDisabled[39m())[33m.[39m[34mtoBe[39m([35mfalse[39m)
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/components/hub/portal/__tests__/portal-article-start-failure.test.tsx[2m > [22m/hub 새로 발행된 글 — 학습 시작 실패 (T-0493)[2m > [22m(a) 반례: 성공인데 textId 가 비면 이동하지 않고 같은 안내
+[31m[1mAssertionError[22m: expected [ '/text/?mode=read' ] to deeply equal [][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- Array [][39m
+[31m+ Array [[39m
+[31m+   "/text/?mode=read",[39m
+[31m+ ][39m
+
+[36m [2m❯[22m src/components/hub/portal/__tests__/portal-article-start-failure.test.tsx:[2m147:25[22m[39m
+    [90m145| [39m    [35mawait[39m [34mtick[39m()
+    [90m146| [39m    [35mawait[39m [34msettle[39m([34m0[39m[33m,[39m [32m'resolve'[39m[33m,[39m { ok[33m:[39m [35mtrue[39m[33m,[39m textId[33m:[39m [32m''[39m })
+    [90m147| [39m    [34mexpect[39m([35mawait[39m [34mnav[39m())[33m.[39m[34mtoEqual[39m([])
+    [90m   | [39m                        [31m^[39m
+    [90m148| [39m    [34mexpect[39m([35mawait[39m [34malerts[39m()[33m.[39m[34mcount[39m())[33m.[39m[34mtoBe[39m([34m1[39m)
+    [90m149| [39m    [34mexpect[39m([35mawait[39m [34mrow[39m()[33m.[39m[34misDisabled[39m())[33m.[39m[34mtoBe[39m([35mfalse[39m)
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/components/hub/portal/__tests__/portal-article-start-failure.test.tsx[2m > [22m/hub 새로 발행된 글 — 학습 시작 실패 (T-0493)[2m > [22m(c) 기다리는 동안 빠른 두 번 누름 → 동작 1회
+[31m[1mAssertionError[22m: expected [ 'a1', 'a1' ] to deeply equal [ 'a1' ][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  Array [[22m
+[2m    "a1",[22m
+[31m+   "a1",[39m
+[2m  ][22m
+
+[36m [2m❯[22m src/components/hub/portal/__tests__/portal-article-start-failure.test.tsx:[2m171:27[22m[39m
+    [90m169| [39m    [35mawait[39m [34mrow[39m()[33m.[39m[34mevaluate[39m((el[33m:[39m [33mHTMLElement[39m) [33m=>[39m { el[33m.[39m[34mclick[39m()[33m;[39m el[33m.[39m[34mclick[39m()…
+    [90m170| [39m    [35mawait[39m [34mtick[39m()
+    [90m171| [39m    [34mexpect[39m([35mawait[39m [34mcalls[39m())[33m.[39m[34mtoEqual[39m([[32m'a1'[39m])
+    [90m   | [39m                          [31m^[39m
+    [90m172| [39m    [34mexpect[39m(pageErrors)[33m.[39m[34mtoEqual[39m([])
+    [90m173| [39m  })
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯[22m[39m
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m3 failed[39m[22m[2m | [22m[1m[32m2 passed[39m[22m[2m | [22m[33m1 skipped[39m[90m (6)[39m
+[2m   Start at [22m 19:49:29
+[2m   Duration [22m 7.90s[2m (transform 85ms, setup 0ms, collect 881ms, tests 4.89s, environment 0ms, prepare 317ms)[22m
+
