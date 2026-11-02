@@ -68,7 +68,7 @@ export async function middleware(request: NextRequest) {
   )
 
   // 신원을 **모르는 것**과 **로그인 안 한 것**을 가른다(T-0489). 세션이 없을 뿐(AuthSessionMissingError)이거나
-  // 오류가 없으면 비로그인이다. 그 밖의 인증 오류(일시적 네트워크 · 5xx)나 호출 자체의 throw 는 신원 미상 —
+  // 오류가 없거나 4xx 확정 거절이면 비로그인이다. 일시적 실패(네트워크 · 5xx)나 호출 자체의 throw 만 신원 미상 —
   // 로그인한 학습자를 /login 으로 내쫓지 않고 통과시켜 페이지의 「신원 확인 불가」 상태가 뜨게 한다.
   // 데이터는 여전히 RLS 가 막는다(여기서 여는 데이터 경로는 없다).
   let user: Awaited<ReturnType<typeof supabase.auth.getUser>>['data']['user'] = null
@@ -76,7 +76,13 @@ export async function middleware(request: NextRequest) {
   try {
     const { data, error } = await supabase.auth.getUser()
     user = data?.user ?? null
-    if (!user && error && (error as { name?: unknown }).name !== 'AuthSessionMissingError') identityUnknown = true
+    // 미상은 **일시적** 실패만: AuthRetryableFetchError · status 0(네트워크) · 5xx. 4xx(위조 토큰 bad_jwt ·
+    // 폐기된 세션 refresh_token_not_found 등)는 확정 거절이라 비로그인과 같이 /login 으로 보낸다.
+    if (!user && error) {
+      const e = error as { name?: unknown; status?: unknown }
+      const status = typeof e.status === 'number' ? e.status : null
+      identityUnknown = e.name === 'AuthRetryableFetchError' || status === 0 || (status !== null && status >= 500)
+    }
   } catch {
     user = null
     identityUnknown = true
@@ -93,6 +99,18 @@ export async function middleware(request: NextRequest) {
     const redirect = NextResponse.redirect(url)
     for (const cookie of response.cookies.getAll()) redirect.cookies.set(cookie)
     return redirect
+  }
+
+  /** 신원 확인 불가(일시 실패) — 갱신 쿠키를 실은 중립 503. 캐시하지 않는다. */
+  const identityUnavailable = (): NextResponse => {
+    const res = new NextResponse(
+      '<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><title>잠시 확인할 수 없어요</title></head>' +
+        '<body><main><h1>지금은 로그인 상태를 확인할 수 없어요</h1>' +
+        '<p>로그아웃된 것은 아니에요. 잠시 뒤 이 페이지를 다시 열어 주세요.</p></main></body></html>',
+      { status: 503, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' } },
+    )
+    for (const cookie of response.cookies.getAll()) res.cookies.set(cookie)
+    return res
   }
 
   /** 현재 요청 경로 + 쿼리 — 로그인 후 여기로 되돌린다. */
@@ -174,8 +192,10 @@ export async function middleware(request: NextRequest) {
   // 예전엔 페이지마다 손으로 붙인 getUser→redirect 뿐이라 48 중 32 라우트가 열려 있었다.
   // 도서·만화 카탈로그는 공개로 남긴다 (발견·SEO).
   if (!user && requiresAuth(pathname)) {
-    // 신원 미상이면 쿠키를 실은 통과 응답 — 페이지 가드가 신원 확인 불가 상태를 보인다.
-    if (identityUnknown) return response
+    // 신원 미상이면 **페이지로 보내지 않는다** — 하류 페이지의 getUser 가 성공하면 정지 · 해지 계정이
+    // 위의 상태 검사를 건너뛰고 들어간다. 로그인으로 내쫓지도 않는다(로그인한 학습자일 수 있다).
+    // 갱신 쿠키를 실은 중립 503 만 낸다 — signOut · 재시도 · 추가 Auth 조회 없음.
+    if (identityUnknown) return identityUnavailable()
     return toLogin()
   }
 

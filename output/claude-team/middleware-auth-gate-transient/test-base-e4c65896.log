@@ -1,0 +1,95 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+◇ injected env (0) from ..\..\.env.local // tip: ⌘ custom filepath { path: '/custom/path/.env' }
+◇ injected env (0) from .env.local // tip: ◈ secrets for agents [www.dotenvx.com]
+
+[7m[1m[36m RUN [39m[22m[27m [36mv1.6.1[39m [90mD:/workspace/vocaflow-mw-auth-gate/apps/web[39m
+
+ [33m❯[39m src/lib/auth/__tests__/middleware-auth-gate-transient.test.ts [2m ([22m[2m11 tests[22m [2m|[22m [31m5 failed[39m[2m)[22m[90m 174[2mms[22m[39m
+[31m   [33m❯[31m src/lib/auth/__tests__/middleware-auth-gate-transient.test.ts[2m > [22m미들웨어 인증 게이트 — 신원 미상과 비로그인 구별[2m > [22m(a) 일시적 인증 오류(AuthRetryableFetchError) · 보호 경로 → /login 아님 · 중립 503 · 회전 쿠키 실림[39m
+[31m     → expected 'http://localhost:3000/login?next=%2Fh…' to be null[39m
+[31m   [33m❯[31m src/lib/auth/__tests__/middleware-auth-gate-transient.test.ts[2m > [22m미들웨어 인증 게이트 — 신원 미상과 비로그인 구별[2m > [22m(b) getUser 가 throw → 같은 503[39m
+[31m     → fetch failed[39m
+[31m   [33m❯[31m src/lib/auth/__tests__/middleware-auth-gate-transient.test.ts[2m > [22m미들웨어 인증 게이트 — 신원 미상과 비로그인 구별[2m > [22m(k) 합성 반례 — 신원 미상이면 하류 페이지에 닿지 않는다(정지 · 삭제 계정을 되찾아도 개인 조회 0)[39m
+[31m     → fetch failed[39m
+[31m   [33m❯[31m src/lib/auth/__tests__/middleware-auth-gate-transient.test.ts[2m > [22m미들웨어 인증 게이트 — 신원 미상과 비로그인 구별[2m > [22m(h2) AuthApiError status 500 → 중립 503(일시 실패) · /login 아님[39m
+[31m     → expected 'http://localhost:3000/login?next=%2Fh…' to be null[39m
+[31m   [33m❯[31m src/lib/auth/__tests__/middleware-auth-gate-transient.test.ts[2m > [22m미들웨어 인증 게이트 — 신원 미상과 비로그인 구별[2m > [22m(i) /admin 은 신원 미상(일시 오류 · throw)이어도 막힌 채 /login[39m
+[31m     → fetch failed[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[1m[7m Failed Tests 5 [27m[22m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/lib/auth/__tests__/middleware-auth-gate-transient.test.ts[2m > [22m미들웨어 인증 게이트 — 신원 미상과 비로그인 구별[2m > [22m(a) 일시적 인증 오류(AuthRetryableFetchError) · 보호 경로 → /login 아님 · 중립 503 · 회전 쿠키 실림
+[31m[1mAssertionError[22m: expected 'http://localhost:3000/login?next=%2Fh…' to be null[39m
+[36m [2m❯[22m src/lib/auth/__tests__/middleware-auth-gate-transient.test.ts:[2m80:24[22m[39m
+    [90m 78| [39m  [34mit[39m([32m'(a) 일시적 인증 오류(AuthRetryableFetchError) · 보호 경로 → /log[39m…
+    [90m 79| [39m    [35mconst[39m r [33m=[39m [35mawait[39m [34mrun[39m([32m'retryable'[39m)
+    [90m 80| [39m    [34mexpect[39m(r[33m.[39mlocation)[33m.[39m[34mtoBeNull[39m()
+    [90m   | [39m                       [31m^[39m
+    [90m 81| [39m    [34mexpect[39m(r[33m.[39mstatus)[33m.[39m[34mtoBe[39m([34m503[39m)
+    [90m 82| [39m    [34mexpect[39m(r[33m.[39mnoStore)[33m.[39m[34mtoBe[39m([35mtrue[39m)
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/lib/auth/__tests__/middleware-auth-gate-transient.test.ts[2m > [22m미들웨어 인증 게이트 — 신원 미상과 비로그인 구별[2m > [22m(b) getUser 가 throw → 같은 503
+[31m[1mTypeError[22m: fetch failed[39m
+[36m [2m❯[22m Object.getUser src/lib/auth/__tests__/middleware-auth-gate-transient.test.ts:[2m18:19[22m[39m
+    [90m 16| [39m  createServerClient[33m:[39m (_url[33m:[39m string[33m,[39m _key[33m:[39m string[33m,[39m opts[33m:[39m { cookies[33m:[39m { …
+    [90m 17| [39m    auth[33m:[39m {
+    [90m 18| [39m      [35masync[39m [34mgetUser[39m() {
+    [90m   | [39m                  [31m^[39m
+    [90m 19| [39m        auth[33m.[39mcalls[33m++[39m
+    [90m 20| [39m        [90m// 토큰 회전 — 실제 SSR 클라이언트처럼 getUser 도중 새 세션 쿠[39m…
+[90m [2m❯[22m middleware src/base-mw-tmp.ts:[2m72:27[22m[39m
+[90m [2m❯[22m run src/lib/auth/__tests__/middleware-auth-gate-transient.test.ts:[2m51:21[22m[39m
+[90m [2m❯[22m src/lib/auth/__tests__/middleware-auth-gate-transient.test.ts:[2m87:15[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/lib/auth/__tests__/middleware-auth-gate-transient.test.ts[2m > [22m미들웨어 인증 게이트 — 신원 미상과 비로그인 구별[2m > [22m(k) 합성 반례 — 신원 미상이면 하류 페이지에 닿지 않는다(정지 · 삭제 계정을 되찾아도 개인 조회 0)
+[31m[1mTypeError[22m: fetch failed[39m
+[36m [2m❯[22m Object.getUser src/lib/auth/__tests__/middleware-auth-gate-transient.test.ts:[2m18:19[22m[39m
+    [90m 16| [39m  createServerClient[33m:[39m (_url[33m:[39m string[33m,[39m _key[33m:[39m string[33m,[39m opts[33m:[39m { cookies[33m:[39m { …
+    [90m 17| [39m    auth[33m:[39m {
+    [90m 18| [39m      [35masync[39m [34mgetUser[39m() {
+    [90m   | [39m                  [31m^[39m
+    [90m 19| [39m        auth[33m.[39mcalls[33m++[39m
+    [90m 20| [39m        [90m// 토큰 회전 — 실제 SSR 클라이언트처럼 getUser 도중 새 세션 쿠[39m…
+[90m [2m❯[22m middleware src/base-mw-tmp.ts:[2m72:27[22m[39m
+[90m [2m❯[22m run src/lib/auth/__tests__/middleware-auth-gate-transient.test.ts:[2m51:21[22m[39m
+[90m [2m❯[22m composed src/lib/auth/__tests__/middleware-auth-gate-transient.test.ts:[2m66:13[22m[39m
+[90m [2m❯[22m src/lib/auth/__tests__/middleware-auth-gate-transient.test.ts:[2m95:17[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/lib/auth/__tests__/middleware-auth-gate-transient.test.ts[2m > [22m미들웨어 인증 게이트 — 신원 미상과 비로그인 구별[2m > [22m(h2) AuthApiError status 500 → 중립 503(일시 실패) · /login 아님
+[31m[1mAssertionError[22m: expected 'http://localhost:3000/login?next=%2Fh…' to be null[39m
+[36m [2m❯[22m src/lib/auth/__tests__/middleware-auth-gate-transient.test.ts:[2m138:24[22m[39m
+    [90m136| [39m  [34mit[39m([32m'(h2) AuthApiError status 500 → 중립 503(일시 실패) · /login 아님[39m…
+    [90m137| [39m    [35mconst[39m r [33m=[39m [35mawait[39m [34mrun[39m([32m'api500'[39m)
+    [90m138| [39m    [34mexpect[39m(r[33m.[39mlocation)[33m.[39m[34mtoBeNull[39m()
+    [90m   | [39m                       [31m^[39m
+    [90m139| [39m    [34mexpect[39m(r[33m.[39mstatus)[33m.[39m[34mtoBe[39m([34m503[39m)
+    [90m140| [39m    [34mexpect[39m(r[33m.[39mrotated)[33m.[39m[34mtoBe[39m([32m'rotated-1'[39m)
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/lib/auth/__tests__/middleware-auth-gate-transient.test.ts[2m > [22m미들웨어 인증 게이트 — 신원 미상과 비로그인 구별[2m > [22m(i) /admin 은 신원 미상(일시 오류 · throw)이어도 막힌 채 /login
+[31m[1mTypeError[22m: fetch failed[39m
+[36m [2m❯[22m Object.getUser src/lib/auth/__tests__/middleware-auth-gate-transient.test.ts:[2m18:19[22m[39m
+    [90m 16| [39m  createServerClient[33m:[39m (_url[33m:[39m string[33m,[39m _key[33m:[39m string[33m,[39m opts[33m:[39m { cookies[33m:[39m { …
+    [90m 17| [39m    auth[33m:[39m {
+    [90m 18| [39m      [35masync[39m [34mgetUser[39m() {
+    [90m   | [39m                  [31m^[39m
+    [90m 19| [39m        auth[33m.[39mcalls[33m++[39m
+    [90m 20| [39m        [90m// 토큰 회전 — 실제 SSR 클라이언트처럼 getUser 도중 새 세션 쿠[39m…
+[90m [2m❯[22m middleware src/base-mw-tmp.ts:[2m72:27[22m[39m
+[90m [2m❯[22m run src/lib/auth/__tests__/middleware-auth-gate-transient.test.ts:[2m51:21[22m[39m
+[90m [2m❯[22m src/lib/auth/__tests__/middleware-auth-gate-transient.test.ts:[2m145:17[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯[22m[39m
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m5 failed[39m[22m[2m | [22m[1m[32m6 passed[39m[22m[90m (11)[39m
+[2m   Start at [22m 21:38:04
+[2m   Duration [22m 5.50s[2m (transform 547ms, setup 0ms, collect 721ms, tests 174ms, environment 0ms, prepare 1.59s)[22m
+

@@ -1,15 +1,17 @@
-T-0489 PC capture: NOT_RUN (not applicable).
+T-0489 (R2) PC capture: NOT_RUN.
 
-Why: the change is limited to apps/web/src/middleware.ts (Edge middleware routing decision).
-It adds no markup, style, copy or component. The learner-visible effect is that a protected
-route is no longer redirected to /login on a transient auth error; the page then renders its
-own existing identity-unavailable state, which this task does not change and which belongs to
-the page-level tasks that introduced it.
+The change is in apps/web/src/middleware.ts (Edge routing decision). On a protected route with
+unknown identity (AuthRetryableFetchError, status 0 or >=500, or a getUser throw) it now returns a
+neutral 503 (no-store, refreshed session cookies carried) instead of a /login redirect or a
+pass-through to the page. The 503 body is a minimal unstyled HTML notice
+("지금은 로그인 상태를 확인할 수 없어요 / 로그아웃된 것은 아니에요. 잠시 뒤 이 페이지를 다시 열어 주세요.");
+it is not an app screen, carries no interactive control, and the brief did not require a capture.
+Not captured at PC 1280/1440 — reported as NOT_RUN, not as PASS.
 
 Evidence instead: middleware-auth-gate-transient.test.ts calls the real middleware() with a
-NextRequest and checks status, Location header and the rotated session cookie for the
-retryable-error, throw, AuthSessionMissingError, no-error-null-user, signed-in and public-route cases.
-
-Scope note: the /admin guard is unchanged on purpose. With unknown identity it still goes to
-/login, because passing an unidentified request into the admin console is a different security
-decision from the learner protected-route gate this contract covers.
+NextRequest and checks status, Location, cache-control and the rotated session cookie for:
+retryable / throw / AuthApiError 500 (503), AuthSessionMissingError / no-error null user /
+401 bad_jwt / refresh_token_not_found (/login), /admin with unknown identity (/login, fail-closed),
+signed-in and public routes (pass), plus the composition counterexample (k): unknown identity
+never reaches a downstream page, so a page that would recover a suspended/deleted user makes
+0 personal reads.
