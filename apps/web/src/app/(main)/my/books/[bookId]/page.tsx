@@ -10,7 +10,7 @@
 import { redirect } from 'next/navigation';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { createClient } from '@/lib/supabase/server';
-import { getResumeTarget } from '@/lib/library/resume-queries';
+import { getResumeTarget, isResumeUnavailable } from '@/lib/library/resume-queries';
 
 interface PageProps {
   params: { bookId: string };
@@ -29,7 +29,8 @@ export default async function MyBookResumePage({ params }: PageProps) {
 
   const target = await getResumeTarget(client, user.id, params.bookId);
 
-  if (!target) {
+  // 미enroll · 조회 실패 모두 미리보기로 — 미리보기가 다시 읽어 실패면 「확인하지 못함」을 보인다(T-0408)
+  if (!target || isResumeUnavailable(target)) {
     redirect(`/library/books/${params.bookId}`);
   }
 

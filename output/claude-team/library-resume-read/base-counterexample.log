@@ -1,0 +1,88 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+◇ injected env (0) from ..\..\.env.local // tip: ⌘ enable debugging { debug: true }
+◇ injected env (0) from .env.local // tip: ⌘ suppress logs { quiet: true }
+
+[7m[1m[36m RUN [39m[22m[27m [36mv1.6.1[39m [90mD:/workspace/vocaflow-library-resume/apps/web[39m
+
+[90mstderr[2m | src/app/(main)/library/books/[bookId]/__tests__/resume-unavailable-page.test.tsx[2m > [22m[2m도서 상세 — 이어 읽기 조회 실패는 미등록이 아니다[2m > [22m[2mtexts 조회 오류 → redirect 0 · 등록 CTA 없음 · 확인 못함 안내 + 다시 확인(44px)[22m[39m
+[getResumeTarget] failed: network
+
+ [33m❯[39m src/app/(main)/library/books/[bookId]/__tests__/resume-unavailable-page.test.tsx [2m ([22m[2m3 tests[22m [2m|[22m [31m1 failed[39m[2m)[22m[90m 81[2mms[22m[39m
+[31m   [33m❯[31m src/app/(main)/library/books/[bookId]/__tests__/resume-unavailable-page.test.tsx[2m > [22m도서 상세 — 이어 읽기 조회 실패는 미등록이 아니다[2m > [22mtexts 조회 오류 → redirect 0 · 등록 CTA 없음 · 확인 못함 안내 + 다시 확인(44px)[39m
+[31m     → expected '<div class="book-preview-reference ca…' not to contain '내 학습에 추가'[39m
+[90mstderr[2m | src/lib/library/__tests__/resume-target-unavailable.test.ts[2m > [22m[2mgetResumeTarget — 조회 실패를 미등록으로 접지 않는다[2m > [22m[2m조회 오류 → unavailable (null 아님)[22m[39m
+[getResumeTarget] failed: network
+
+ [33m❯[39m src/lib/library/__tests__/resume-target-unavailable.test.ts [2m ([22m[2m4 tests[22m [2m|[22m [31m3 failed[39m[2m)[22m[90m 154[2mms[22m[39m
+[31m   [33m❯[31m src/lib/library/__tests__/resume-target-unavailable.test.ts[2m > [22mgetResumeTarget — 조회 실패를 미등록으로 접지 않는다[2m > [22m조회 오류 → unavailable (null 아님)[39m
+[31m     → expected null not to be null[39m
+[31m   [33m❯[31m src/lib/library/__tests__/resume-target-unavailable.test.ts[2m > [22mgetResumeTarget — 조회 실패를 미등록으로 접지 않는다[2m > [22m조회 예외(throw) → unavailable[39m
+[31m     → fetch failed[39m
+[31m   [33m❯[31m src/lib/library/__tests__/resume-target-unavailable.test.ts[2m > [22mgetResumeTarget — 조회 실패를 미등록으로 접지 않는다[2m > [22m성공 경로 그대로 — in_progress 가 가장 먼저[39m
+[31m     → isResumeUnavailable is not a function[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[1m[7m Failed Tests 4 [27m[22m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/lib/library/__tests__/resume-target-unavailable.test.ts[2m > [22mgetResumeTarget — 조회 실패를 미등록으로 접지 않는다[2m > [22m조회 오류 → unavailable (null 아님)
+[31m[1mAssertionError[22m: expected null not to be null[39m
+[36m [2m❯[22m src/lib/library/__tests__/resume-target-unavailable.test.ts:[2m21:19[22m[39m
+    [90m 19| [39m  [34mit[39m([32m'조회 오류 → unavailable (null 아님)'[39m[33m,[39m [35masync[39m () [33m=>[39m {
+    [90m 20| [39m    [35mconst[39m r [33m=[39m [35mawait[39m [34mgetResumeTarget[39m([34mclient[39m({ data[33m:[39m [35mnull[39m[33m,[39m error[33m:[39m { mess…
+    [90m 21| [39m    [34mexpect[39m(r)[33m.[39mnot[33m.[39m[34mtoBeNull[39m()
+    [90m   | [39m                  [31m^[39m
+    [90m 22| [39m    [34mexpect[39m([34misResumeUnavailable[39m(r))[33m.[39m[34mtoBe[39m([35mtrue[39m)
+    [90m 23| [39m  })
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/lib/library/__tests__/resume-target-unavailable.test.ts[2m > [22mgetResumeTarget — 조회 실패를 미등록으로 접지 않는다[2m > [22m조회 예외(throw) → unavailable
+[31m[1mError[22m: fetch failed[39m
+[36m [2m❯[22m src/lib/library/__tests__/resume-target-unavailable.test.ts:[2m28:15[22m[39m
+    [90m 26| [39m    [35mconst[39m r [33m=[39m [35mawait[39m [34mgetResumeTarget[39m(
+    [90m 27| [39m      [34mclient[39m(() [33m=>[39m {
+    [90m 28| [39m        [35mthrow[39m [35mnew[39m [33mError[39m([32m'fetch failed'[39m)
+    [90m   | [39m              [31m^[39m
+    [90m 29| [39m      })[33m,[39m
+    [90m 30| [39m      [32m'u1'[39m[33m,[39m
+[90m [2m❯[22m Object.order src/lib/library/__tests__/resume-target-unavailable.test.ts:[2m13:45[22m[39m
+[90m [2m❯[22m Module.getResumeTarget src/lib/library/resume-queries.ts:[2m40:6[22m[39m
+[90m [2m❯[22m src/lib/library/__tests__/resume-target-unavailable.test.ts:[2m26:21[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/lib/library/__tests__/resume-target-unavailable.test.ts[2m > [22mgetResumeTarget — 조회 실패를 미등록으로 접지 않는다[2m > [22m성공 경로 그대로 — in_progress 가 가장 먼저
+[31m[1mTypeError[22m: isResumeUnavailable is not a function[39m
+[36m [2m❯[22m src/lib/library/__tests__/resume-target-unavailable.test.ts:[2m47:12[22m[39m
+    [90m 45| [39m    ]
+    [90m 46| [39m    [35mconst[39m r [33m=[39m [35mawait[39m [34mgetResumeTarget[39m([34mclient[39m({ data[33m:[39m rows[33m,[39m error[33m:[39m [35mnull[39m }…
+    [90m 47| [39m    [34mexpect[39m([34misResumeUnavailable[39m(r))[33m.[39m[34mtoBe[39m([35mfalse[39m)
+    [90m   | [39m           [31m^[39m
+    [90m 48| [39m    [34mexpect[39m(r)[33m.[39m[34mtoEqual[39m({ textId[33m:[39m [32m't5'[39m[33m,[39m chapterIdx[33m:[39m [34m5[39m[33m,[39m chapterTitle[33m:[39m [32m'5[39m…
+    [90m 49| [39m  })
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/app/(main)/library/books/[bookId]/__tests__/resume-unavailable-page.test.tsx[2m > [22m도서 상세 — 이어 읽기 조회 실패는 미등록이 아니다[2m > [22mtexts 조회 오류 → redirect 0 · 등록 CTA 없음 · 확인 못함 안내 + 다시 확인(44px)
+[31m[1mAssertionError[22m: expected '<div class="book-preview-reference ca…' not to contain '내 학습에 추가'[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 내 학습에 추가[39m
+[31m+ <div class="book-preview-reference catalog-detail-reference flex flex-col gap-4"><script type="application/ld+json">{"@context":"https://schema.org","@type":"Book","name":"시험 도서","url":"https://vocaflow.app/library/books/b1","inLanguage":"en","bookFormat":"https://schema.org/EBook","isAccessibleForFree":true,"author":{"@type":"Person","name":"저자"},"isPartOf":{"@type":"Collection","name":"Vocaflow Library","url":"https://vocaflow.app/library/books"},"wordCount":1000,"numberOfChapters":6}</script><div class="flex items-center justify-between"><a class="inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-[var(--r-sm)] px-3 font-display text-[12px] font-[600] text-[var(--t2)] transition-colors duration-[var(--dur-normal)] ease-[var(--ease)] hover:bg-[var(--bg2)] hover:text-[var(--t1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--p)]" href="/library/books"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-left" aria-hidden="true"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg>도서로</a><span class="font-mono text-[11px] text-[var(--t2)]">예상 학습 시간 약 30분</span></div><section aria-label="난이도 지수" class="rounded-[var(--r-md)] border border-[var(--bd)] bg-[var(--bg2)] p-4"><header class="mb-3 flex items-baseline justify-between gap-2"><h2 class="font-display text-[12px] font-[700] uppercase tracking-wider text-[var(--t2)]">난이도 지수</h2><span class="font-mono text-[10px] text-[var(--t2)]" title="네 가지 지수가 책의 서로 다른 측면을 잡아냅니다.">4축</span></header><div class="grid grid-cols-2 gap-3 sm:grid-cols-4"><div class="flex flex-col gap-1"><span class="font-display text-[10px] font-[600] uppercase tracking-wide text-[var(--t2)]">CEFR (6-band)</span><span class="font-display text-[18px] font-[700] tabular-nums text-[var(--t1)]">B</span><span class="font-mono text-[10px] text-[var(--t2)]">analyze: B1</span></div><div class="flex flex-col gap-1"><span class="font-display text-[10px] font-[600] uppercase tracking-wide text-[var(--t2)]">V-Level</span><span class="font-display text-[18px] font-[700] tabular-nums text-[var(--t1)]">V5</span><span class="font-mono text-[10px] text-[var(--t2)]">Vocaflow 자체</span></div><div class="flex flex-col gap-1"><span class="font-display text-[10px] font-[600] uppercase tracking-wide text-[var(--t2)]">CEFR-J</span><span class="font-display text-[18px] font-[700] tabular-nums text-[var(--t1)]">—</span><span class="font-mono text-[10px] text-[var(--t2)]">12-band</span></div><div class="flex flex-col gap-1"><span class="font-display text-[10px] font-[600] uppercase tracking-wide text-[var(--t2)]">F-K Grade</span><span class="font-display text-[18px] font-[700] tabular-nums text-[var(--t1)]">—</span><span class="font-mono text-[10px] text-[var(--t2)]">통사 복잡도</span></div></div></section><div data-reader="stub"><div class="flex flex-wrap items-center justify-between gap-3"><span class="font-body text-[12px] text-[var(--t2)]">내 학습에 추가하면 모든 장을 chapter 단위로 학습할 수 있어요.</span><button type="button" class="inline-flex min-h-[40px] items-center gap-2 rounded-[var(--r-sm)] bg-[var(--p)] px-5 font-display text-[13px] font-[700] text-[var(--on-p)] transition-colors duration-[var(--dur-normal)] ease-[var(--ease)] hover:bg-[var(--p-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--p)] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-book-plus" aria-hidden="true"><path d="M12 7v6"></path><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20"></path><path d="M9 10h6"></path></svg>내 학습에 추가</button></div></div></div>[39m
+
+[36m [2m❯[22m src/app/(main)/library/books/[bookId]/__tests__/resume-unavailable-page.test.tsx:[2m78:22[22m[39m
+    [90m 76| [39m    [34mexpect[39m(h[33m.[39mredirects)[33m.[39m[34mtoEqual[39m([])
+    [90m 77| [39m    [34mexpect[39m(html)[33m.[39mnot[33m.[39m[34mtoBeNull[39m()
+    [90m 78| [39m    [34mexpect[39m(html)[33m.[39mnot[33m.[39m[34mtoContain[39m([32m'내 학습에 추가'[39m)
+    [90m   | [39m                     [31m^[39m
+    [90m 79| [39m    [34mexpect[39m(html)[33m.[39m[34mtoContain[39m([32m'학습 기록을 확인하지 못했어요'[39m)
+    [90m 80| [39m    [34mexpect[39m(html)[33m.[39m[34mtoContain[39m([32m'다시 확인'[39m)
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯[22m[39m
+
+[2m Test Files [22m [1m[31m2 failed[39m[22m[90m (2)[39m
+[2m      Tests [22m [1m[31m4 failed[39m[22m[2m | [22m[1m[32m3 passed[39m[22m[90m (7)[39m
+[2m   Start at [22m 13:34:31
+[2m   Duration [22m 12.49s[2m (transform 3.04s, setup 0ms, collect 5.36s, tests 235ms, environment 1ms, prepare 2.52s)[22m
+
