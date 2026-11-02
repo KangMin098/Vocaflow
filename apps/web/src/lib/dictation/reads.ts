@@ -165,3 +165,81 @@ export async function fetchRecentDictationSessions(
   }
 }
 
+
+// ── 엄격한 읽기 (T-0443) ─────────────────────────────────────────────
+//
+// 위 페처 셋은 오류를 빈 값(EMPTY_OVERVIEW · [])으로 바꾼다. 허브는 그 빈 값만 보고
+// 「아직 받아쓴 문장이 없어요」 · 0일 연속을 말했고 실패 안내 · 다시 시도는 뜨지 않았다
+// (`loadDictationHubData` 는 던질 때만 실패로 봤는데 이 페처들은 던지지 않는다).
+// 허브는 아래 엄격판을 쓴다 — 조회 오류 · 데이터 null · 예외 = `ok: false`. 확인된 빈 결과만 빈 값이다.
+// 관대한 판(설정 화면이 청취 폭 기본값으로 쓴다)은 그대로 둔다.
+
+export type StrictRead<T> = { ok: true; value: T } | { ok: false }
+
+export async function readDictationOverview(client: SupabaseClient): Promise<StrictRead<DictationOverview>> {
+  try {
+    const { data, error } = await client.rpc('dictation_overview')
+    if (error || data == null) return { ok: false }
+    const d = data as Record<string, unknown>
+    return {
+      ok: true,
+      value: {
+        streak: Number(d.streak ?? 0),
+        span: Number(d.span ?? 0),
+        weeklyAccuracy: d.weekly_accuracy == null ? null : Number(d.weekly_accuracy),
+        totalSentences: Number(d.total_sentences ?? 0),
+        totalSessions: Number(d.total_sessions ?? 0),
+        bestAccuracy: d.best_accuracy == null ? null : Number(d.best_accuracy),
+      },
+    }
+  } catch {
+    return { ok: false }
+  }
+}
+
+export async function readDictationWeakness(client: SupabaseClient, days = 14): Promise<StrictRead<WeaknessRow[]>> {
+  try {
+    const { data, error } = await client.rpc('dictation_weakness', { p_days: days })
+    if (error || !Array.isArray(data)) return { ok: false }
+    return {
+      ok: true,
+      value: (data as Array<Record<string, unknown>>).map((r) => ({
+        tag: String(r.tag),
+        hits: Number(r.hits ?? 0),
+        sampleExpected: (r.sample_expected as string | null) ?? null,
+        sampleActual: (r.sample_actual as string | null) ?? null,
+      })),
+    }
+  } catch {
+    return { ok: false }
+  }
+}
+
+export async function readRecentDictationSessions(client: SupabaseClient, limit = 6): Promise<StrictRead<RecentSessionRow[]>> {
+  try {
+    const { data, error } = await client
+      .from('dictation_sessions')
+      .select(
+        'id, title, source_kind, avg_accuracy, completed_items, total_items, completed_at, started_at, resume_item_index:items->0->index',
+      )
+      .order('started_at', { ascending: false })
+      .limit(limit)
+    if (error || !Array.isArray(data)) return { ok: false }
+    return {
+      ok: true,
+      value: (data as Array<Record<string, unknown>>).map((r) => ({
+        id: String(r.id),
+        title: String(r.title ?? ''),
+        sourceKind: String(r.source_kind ?? 'custom'),
+        avgAccuracy: r.avg_accuracy == null ? null : Number(r.avg_accuracy),
+        completedItems: Number(r.completed_items ?? 0),
+        totalItems: Number(r.total_items ?? 0),
+        completedAt: (r.completed_at as string | null) ?? null,
+        startedAt: String(r.started_at),
+        canResume: canResumeRecentRow(r),
+      })),
+    }
+  } catch {
+    return { ok: false }
+  }
+}
