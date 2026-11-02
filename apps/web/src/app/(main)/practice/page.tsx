@@ -32,9 +32,11 @@ import type { Database } from '@vocaflow/types'
 import { Screen } from '@/components/ui/ios'
 import { fetchDueGameWords } from '@/lib/game/due-words'
 import { fetchDcpPracticeItems } from '@/lib/learner/dcp-actions'
+import { readPracticeAttemptHistory } from '@/lib/learner/practice-attempt-history.server'
 import { fetchSessionQueue } from '@/lib/learner/session-queue-query'
 import { createClient } from '@/lib/supabase/server'
 
+import { PracticeAttemptHistory } from './PracticeAttemptHistory'
 import { PracticeChooser } from './PracticeChooser'
 
 export const metadata = {
@@ -70,16 +72,32 @@ export default async function PracticePage() {
         fetchDcpPracticeItems(),
       ])
     : [null, null, null]
+  // T-0508 — 지난 응답(읽기만). 신원을 스스로 다시 확인한다(세션 없음만 손님 · 그 밖 실패는 불러오지 못함)
+  const history = await readPracticeAttemptHistory(client as unknown as SupabaseClient)
 
   return (
     <Screen width="content" background="bg2" padX="md">
-      <PracticeChooser
+      <PracticeBody
         // 전체 개수를 못 센 날은 총수를 말하지 않는다 — 세션 개수(≤50)를 「내 단어」로 보이지 않게
         ownedTotal={queue && queue.vocabTotalKnown !== false ? queue.vocabTotal : null}
         sessionSize={queue ? queue.words.length : null}
         gamePoolSize={gamePool ? gamePool.words.length : null}
         syntaxCount={dcp?.active ? dcp.items.length : null}
+        history={history}
       />
     </Screen>
+  )
+}
+
+/**
+ * 고르기 화면(기존 그대로) + 지난 응답(T-0508). 고르기에 넘기는 값은 바꾸지 않고 그대로 전달한다 —
+ * 화면 틀(Screen)의 자식이 하나로 남아 기존 계약(T-0477 의 총수 검사)이 같은 자리에서 그 값을 읽는다.
+ */
+function PracticeBody({ history, ...chooser }: React.ComponentProps<typeof PracticeChooser> & { history: Awaited<ReturnType<typeof readPracticeAttemptHistory>> }) {
+  return (
+    <>
+      <PracticeChooser {...chooser} />
+      <PracticeAttemptHistory history={history} />
+    </>
   )
 }

@@ -1,0 +1,15 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+◇ injected env (0) from ..\..\.env.local // tip: ⌘ enable debugging { debug: true }
+◇ injected env (0) from .env.local // tip: ⌘ override existing { override: true }
+
+[7m[1m[36m RUN [39m[22m[27m [36mv1.6.1[39m [90mD:/workspace/vocaflow-practice-reentry/apps/web[39m
+
+ [32m✓[39m src/lib/learner/__tests__/article-feedback-receipt.test.ts [2m ([22m[2m77 tests[22m [2m|[22m [33m6 skipped[39m[2m)[22m[90m 75[2mms[22m[39m
+ [32m✓[39m src/app/(main)/practice/receipt/__tests__/receipt-viewer-gate.mounted.test.tsx [2m ([22m[2m5 tests[22m[2m)[22m[33m 2162[2mms[22m[39m
+ [32m✓[39m src/lib/learner/__tests__/session-queue-total-unknown.test.ts [2m ([22m[2m5 tests[22m[2m)[22m[90m 282[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m3 passed[39m[22m[90m (3)[39m
+[2m      Tests [22m [1m[32m81 passed[39m[22m[2m | [22m[33m6 skipped[39m[90m (87)[39m
+[2m   Start at [22m 22:50:00
+[2m   Duration [22m 4.93s[2m (transform 385ms, setup 1ms, collect 1.01s, tests 2.52s, environment 1ms, prepare 417ms)[22m
+
