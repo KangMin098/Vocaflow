@@ -1,0 +1,17 @@
+{
+  "schema": "legacy.dcp.past-feedback/1",
+  "capture": "captured",
+  "scope": "title",
+  "attemptId": "00000000-0000-4000-8000-00000000a001",
+  "respondedAt": "2026-10-30T09:15:00Z",
+  "itemId": "00000000-0000-4000-8000-00000000b001",
+  "articleId": "00000000-0000-4000-8000-00000000c001",
+  "revisions": { "material": "rev_SynthMaterialA1", "presentation": "rev_SynthPresentA1", "feedback": "rev_SynthFeedbackA1" },
+  "presented": {
+    "passage": "Mira kept a small notebook of the birds she saw each morning. After a year, the notes showed which birds stayed all winter.",
+    "stem": "Which title best fits the passage?",
+    "choices": ["A Notebook That Counted Seasons", "How to Build a Bird House", "The Loudest Bird in Town", "Why Winters Are Cold"]
+  },
+  "submittedChoice": 2,
+  "feedback": { "correct": false, "answer": { "kind": "returned_at_grade", "answerIndex": 0, "explanation": "The notes over a year reveal a seasonal pattern." } }
+}

@@ -1,0 +1,17 @@
+{
+  "schema": "legacy.dcp.past-feedback/1",
+  "capture": "captured",
+  "scope": "blank",
+  "attemptId": "00000000-0000-4000-8000-00000000a002",
+  "respondedAt": "2026-10-31T14:02:30Z",
+  "itemId": "00000000-0000-4000-8000-00000000b002",
+  "articleId": "00000000-0000-4000-8000-00000000c002",
+  "revisions": { "material": "rev_SynthMaterialB2", "presentation": "rev_SynthPresentB2", "feedback": "rev_SynthFeedbackB2" },
+  "presented": {
+    "passage": "The village garden grew because neighbors shared seeds instead of buying them. Each spring, the shelf by the gate was ____.",
+    "stem": "Which choice best completes the blank?",
+    "choices": ["full of borrowed seeds", "locked by the mayor", "painted bright red", "moved to the river"]
+  },
+  "submittedChoice": 0,
+  "feedback": { "correct": true, "answer": { "kind": "not_returned" } }
+}
