@@ -1,0 +1,453 @@
+{
+  "observed_at": "2026-11-02T04:45:31.903Z",
+  "head": "b9fa144441e9a9b1af747632ef305c416425f021",
+  "ui_sources_dirty": false,
+  "ui_sources_dirty_paths": [],
+  "scope": "isolated ProductFrame KPI with app tailwind config + design tokens; NOT real Auth/DB/server-rendered /hub",
+  "total": 18,
+  "failed": 0,
+  "results": [
+    {
+      "width": 1280,
+      "name": "성공 9일: 연속 학습 「9일」",
+      "pass": true,
+      "detail": [
+        {
+          "label": "연속 학습",
+          "value": "9일",
+          "w": 52.21875,
+          "h": 45.5,
+          "over": 0
+        },
+        {
+          "label": "다시 볼 단어",
+          "value": "11",
+          "w": 68.4375,
+          "h": 45.5,
+          "over": 0
+        },
+        {
+          "label": "새 단어",
+          "value": "8",
+          "w": 40.21875,
+          "h": 45.5,
+          "over": 0
+        },
+        {
+          "label": "읽을 수 있는 책",
+          "value": "274",
+          "w": 84.65625,
+          "h": 45.5,
+          "over": 0
+        }
+      ]
+    },
+    {
+      "width": 1280,
+      "name": "정말 기록 없음: 기존 「0일」 유지",
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "name": "활동 읽기 실패: 「확인 못 함」 · 「0일」 없음",
+      "pass": true,
+      "detail": [
+        {
+          "label": "연속 학습",
+          "value": "확인 못 함",
+          "w": 102.15625,
+          "h": 45.5,
+          "over": 0
+        },
+        {
+          "label": "다시 볼 단어",
+          "value": "11",
+          "w": 68.4375,
+          "h": 45.5,
+          "over": 0
+        },
+        {
+          "label": "새 단어",
+          "value": "8",
+          "w": 40.21875,
+          "h": 45.5,
+          "over": 0
+        },
+        {
+          "label": "읽을 수 있는 책",
+          "value": "274",
+          "w": 84.65625,
+          "h": 45.5,
+          "over": 0
+        }
+      ]
+    },
+    {
+      "width": 1280,
+      "name": "실패여도 KPI 라벨 · 개수 · 다른 값 동일",
+      "pass": true,
+      "detail": {
+        "ok": [
+          {
+            "label": "연속 학습",
+            "value": "9일",
+            "w": 52.21875,
+            "h": 45.5,
+            "over": 0
+          },
+          {
+            "label": "다시 볼 단어",
+            "value": "11",
+            "w": 68.4375,
+            "h": 45.5,
+            "over": 0
+          },
+          {
+            "label": "새 단어",
+            "value": "8",
+            "w": 40.21875,
+            "h": 45.5,
+            "over": 0
+          },
+          {
+            "label": "읽을 수 있는 책",
+            "value": "274",
+            "w": 84.65625,
+            "h": 45.5,
+            "over": 0
+          }
+        ],
+        "bad": [
+          {
+            "label": "연속 학습",
+            "value": "확인 못 함",
+            "w": 102.15625,
+            "h": 45.5,
+            "over": 0
+          },
+          {
+            "label": "다시 볼 단어",
+            "value": "11",
+            "w": 68.4375,
+            "h": 45.5,
+            "over": 0
+          },
+          {
+            "label": "새 단어",
+            "value": "8",
+            "w": 40.21875,
+            "h": 45.5,
+            "over": 0
+          },
+          {
+            "label": "읽을 수 있는 책",
+            "value": "274",
+            "w": 84.65625,
+            "h": 45.5,
+            "over": 0
+          }
+        ]
+      }
+    },
+    {
+      "width": 1280,
+      "name": "KPI 칸 넘침 없음 · 문서 가로 넘침 없음",
+      "pass": true,
+      "detail": {
+        "bad": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "doc": 0
+      }
+    },
+    {
+      "width": 1280,
+      "name": "KPI 블록 높이 변화 ≤ 1줄(레이아웃 유지)",
+      "pass": true,
+      "detail": {
+        "ok": 71.5,
+        "bad": 71.5
+      }
+    },
+    {
+      "width": 1280,
+      "name": "키보드 Tab 순서 동일(실패 표시가 조작 요소를 더하거나 빼지 않음)",
+      "pass": true,
+      "detail": {
+        "seqOk": [
+          "/flashcard/play",
+          "/library/books",
+          "/library/books",
+          "/library/scripts",
+          "/comics",
+          "/library/vocab",
+          "/csat",
+          "/arcade",
+          "/dashboard",
+          "BODY",
+          "/flashcard/play",
+          "/library/books"
+        ],
+        "seqBad": [
+          "/flashcard/play",
+          "/library/books",
+          "/library/books",
+          "/library/scripts",
+          "/comics",
+          "/library/vocab",
+          "/csat",
+          "/arcade",
+          "/dashboard",
+          "BODY",
+          "/flashcard/play",
+          "/library/books"
+        ]
+      }
+    },
+    {
+      "width": 1280,
+      "name": "외부 요청 없음",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "width": 1280,
+      "name": "페이지 오류 없음",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "width": 1440,
+      "name": "성공 9일: 연속 학습 「9일」",
+      "pass": true,
+      "detail": [
+        {
+          "label": "연속 학습",
+          "value": "9일",
+          "w": 52.21875,
+          "h": 45.5,
+          "over": 0
+        },
+        {
+          "label": "다시 볼 단어",
+          "value": "11",
+          "w": 68.4375,
+          "h": 45.5,
+          "over": 0
+        },
+        {
+          "label": "새 단어",
+          "value": "8",
+          "w": 40.21875,
+          "h": 45.5,
+          "over": 0
+        },
+        {
+          "label": "읽을 수 있는 책",
+          "value": "274",
+          "w": 84.65625,
+          "h": 45.5,
+          "over": 0
+        }
+      ]
+    },
+    {
+      "width": 1440,
+      "name": "정말 기록 없음: 기존 「0일」 유지",
+      "pass": true
+    },
+    {
+      "width": 1440,
+      "name": "활동 읽기 실패: 「확인 못 함」 · 「0일」 없음",
+      "pass": true,
+      "detail": [
+        {
+          "label": "연속 학습",
+          "value": "확인 못 함",
+          "w": 102.15625,
+          "h": 45.5,
+          "over": 0
+        },
+        {
+          "label": "다시 볼 단어",
+          "value": "11",
+          "w": 68.4375,
+          "h": 45.5,
+          "over": 0
+        },
+        {
+          "label": "새 단어",
+          "value": "8",
+          "w": 40.21875,
+          "h": 45.5,
+          "over": 0
+        },
+        {
+          "label": "읽을 수 있는 책",
+          "value": "274",
+          "w": 84.65625,
+          "h": 45.5,
+          "over": 0
+        }
+      ]
+    },
+    {
+      "width": 1440,
+      "name": "실패여도 KPI 라벨 · 개수 · 다른 값 동일",
+      "pass": true,
+      "detail": {
+        "ok": [
+          {
+            "label": "연속 학습",
+            "value": "9일",
+            "w": 52.21875,
+            "h": 45.5,
+            "over": 0
+          },
+          {
+            "label": "다시 볼 단어",
+            "value": "11",
+            "w": 68.4375,
+            "h": 45.5,
+            "over": 0
+          },
+          {
+            "label": "새 단어",
+            "value": "8",
+            "w": 40.21875,
+            "h": 45.5,
+            "over": 0
+          },
+          {
+            "label": "읽을 수 있는 책",
+            "value": "274",
+            "w": 84.65625,
+            "h": 45.5,
+            "over": 0
+          }
+        ],
+        "bad": [
+          {
+            "label": "연속 학습",
+            "value": "확인 못 함",
+            "w": 102.15625,
+            "h": 45.5,
+            "over": 0
+          },
+          {
+            "label": "다시 볼 단어",
+            "value": "11",
+            "w": 68.4375,
+            "h": 45.5,
+            "over": 0
+          },
+          {
+            "label": "새 단어",
+            "value": "8",
+            "w": 40.21875,
+            "h": 45.5,
+            "over": 0
+          },
+          {
+            "label": "읽을 수 있는 책",
+            "value": "274",
+            "w": 84.65625,
+            "h": 45.5,
+            "over": 0
+          }
+        ]
+      }
+    },
+    {
+      "width": 1440,
+      "name": "KPI 칸 넘침 없음 · 문서 가로 넘침 없음",
+      "pass": true,
+      "detail": {
+        "bad": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "doc": 0
+      }
+    },
+    {
+      "width": 1440,
+      "name": "KPI 블록 높이 변화 ≤ 1줄(레이아웃 유지)",
+      "pass": true,
+      "detail": {
+        "ok": 71.5,
+        "bad": 71.5
+      }
+    },
+    {
+      "width": 1440,
+      "name": "키보드 Tab 순서 동일(실패 표시가 조작 요소를 더하거나 빼지 않음)",
+      "pass": true,
+      "detail": {
+        "seqOk": [
+          "/flashcard/play",
+          "/library/books",
+          "/library/books",
+          "/library/scripts",
+          "/comics",
+          "/library/vocab",
+          "/csat",
+          "/arcade",
+          "/dashboard",
+          "BODY",
+          "/flashcard/play",
+          "/library/books"
+        ],
+        "seqBad": [
+          "/flashcard/play",
+          "/library/books",
+          "/library/books",
+          "/library/scripts",
+          "/comics",
+          "/library/vocab",
+          "/csat",
+          "/arcade",
+          "/dashboard",
+          "BODY",
+          "/flashcard/play",
+          "/library/books"
+        ]
+      }
+    },
+    {
+      "width": 1440,
+      "name": "외부 요청 없음",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "width": 1440,
+      "name": "페이지 오류 없음",
+      "pass": true,
+      "detail": []
+    }
+  ],
+  "screenshots": [
+    {
+      "file": "pc-1280-1-ok.png",
+      "sha256": "96285c78fe55b77d02a378119b64d40bd605b5f6204d2fa076ffc535ac13e2ec"
+    },
+    {
+      "file": "pc-1280-2-unavailable.png",
+      "sha256": "67cf15b264839fed1b045f1151d08a7ab9f7436b2ac5d473e14cac93797c43de"
+    },
+    {
+      "file": "pc-1440-1-ok.png",
+      "sha256": "0c5509329e8c798786e8ae59dffbef123ba29631702b00eca14fbc8a1f312209"
+    },
+    {
+      "file": "pc-1440-2-unavailable.png",
+      "sha256": "d1bd0aca78163636910aa74c60b03fcd38aff3b274e33a7276641857c85adfed"
+    }
+  ]
+}
