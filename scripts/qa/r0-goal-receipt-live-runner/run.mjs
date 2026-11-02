@@ -19,8 +19,7 @@ const pins = JSON.parse(readFileSync(resolve(HERE, 'source-pins.json'), 'utf8'))
 
 function actualPins() {
   const show = (p) => sha256(execFileSync('git', ['show', `HEAD:${p}`], { cwd: ROOT }))
-  const out = { app: {}, reused_offline: {}, functions: {}, candidate: {} }
-  for (const p of Object.keys(pins.candidate?.app ?? {})) out.candidate[p] = sha256(execFileSync('git', ['-C', 'D:/workspace/vocaflow-login-status-read', 'show', pins.candidate.commit + ':' + p]))
+  const out = { app: {}, reused_offline: {}, functions: {} }
   for (const g of ['app', 'reused_offline']) for (const p of Object.keys(pins[g])) out[g][p] = show(p)
   const fn = arg('--live-function-md5') // operator-supplied JSON file from a read-only pg_get_functiondef md5 query
   if (fn) out.functions = JSON.parse(readFileSync(fn, 'utf8'))

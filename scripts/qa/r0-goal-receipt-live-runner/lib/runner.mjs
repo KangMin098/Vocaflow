@@ -41,7 +41,7 @@ export function gate({ scopeBytes, approvedSha, pins, actualPins, execute }) {
   // T-0517: candidate (not-yet-main) login page must match its pin, and the final execution pin must be released
   const cand = Object.entries(pins?.candidate?.app ?? {}).filter(([p, h]) => actualPins?.candidate?.[p] !== h).map(([p]) => `candidate:${p}`)
   if (cand.length) return { stop: STOPS.SOURCE, problems: cand }
-  if (pins?.final_execution_pin?.status !== 'READY') return { stop: RUNNER_STOPS.BLOCKED_SOURCE, problems: [`final_execution_pin:${pins?.final_execution_pin?.status ?? 'missing'}`] }
+  if (pins?.final_execution_pin?.status !== 'PINNED_MAIN' || pins.final_execution_pin.commit !== pins.commit) return { stop: RUNNER_STOPS.BLOCKED_SOURCE, problems: [`final_execution_pin:${pins?.final_execution_pin?.status ?? 'missing'}`] }
   const sc = checkScope({ sha256 }, scopeBytes, approvedSha)
   if (sc.stop) return sc
   let scope
@@ -261,6 +261,7 @@ export function preExecute({ scopeBytes, approvedSha, pins, actualPins, baseURL,
   const scope = JSON.parse(Buffer.from(scopeBytes).toString('utf8'))
   const o = checkOrigin(scope, baseURL)
   if (o.stop) return o
+  if (!scope.material?.chosen_article || articleId !== scope.material.chosen_article) return { stop: STOPS.MATERIAL, problems: ['not_the_one_scoped_material'] }
   const pf = checkPreflight(scope, sha256(scopeBytes), preflight, { now, articleId, sourceCommit: pins.commit })
   if (pf.stop) return pf
   return claimOneUse(fs, markerPath, JSON.stringify({ scope_sha256: sha256(scopeBytes), claimed_at: new Date(now).toISOString() }) + '\n')

@@ -13,12 +13,11 @@ const scopeBytes = readFileSync(resolve(HERE, 'scope.proposed.json'))
 const scope = JSON.parse(scopeBytes.toString('utf8'))
 const pins = JSON.parse(readFileSync(resolve(HERE, 'source-pins.json'), 'utf8'))
 const CAND_WT = 'D:/workspace/vocaflow-login-status-read'
-const candActual = Object.fromEntries(Object.keys(pins.candidate.app).map((p) => [p, R.sha256(execFileSync('git', ['-C', CAND_WT, 'show', pins.candidate.commit + ':' + p]))]))
 // released copy of the pins for tests that exercise checks AFTER the final source block
-const pinsReady = { ...pins, final_execution_pin: { status: 'READY' } }
+const pinsReady = pins // baseline main pins are the execution pins (T-0517 Root clarification)
 const show = (p) => R.sha256(execFileSync('git', ['show', `${pins.commit}:${p}`], { cwd: ROOT }))
 const actual = () => {
-  const o = { app: {}, reused_offline: {}, functions: { ...pins.live_function_def_md5_2026_11_02 }, candidate: { ...candActual } }
+  const o = { app: {}, reused_offline: {}, functions: { ...pins.live_function_def_md5_2026_11_02 } }
   for (const g of ['app', 'reused_offline']) for (const p of Object.keys(pins[g])) o[g][p] = show(p)
   return o
 }
@@ -83,7 +82,7 @@ test('receipt href and error classification', () => {
   assert.equal(R.classifyError('network'), 'STOP_AMBIGUOUS_SUBMIT')
 })
 test('selectors exist verbatim in pinned app source', () => {
-  const src = Object.keys(pins.app).map((p) => execFileSync('git', ['show', `${pins.commit}:${p}`], { cwd: ROOT }).toString()).join('\n') + '\n' + Object.keys(pins.candidate.app).map((p) => execFileSync('git', ['-C', CAND_WT, 'show', pins.candidate.commit + ':' + p]).toString()).join('\n')
+  const src = Object.keys(pins.app).map((p) => execFileSync('git', ['show', `${pins.commit}:${p}`], { cwd: ROOT }).toString()).join('\n')
   for (const t of ['article-goal-picker', 'article-goal-start', 'article-goal-attribution', 'article-receipt-link', 'receipt-ready', 'receipt-not-found', 'data-reading-goals', '이 목표 저장하기', '목표 저장 확인', 'aria-label="목표"', 'aria-label="선택지"', 'type="email"', 'type="password"'])
     assert.ok(src.includes(t), t)
   assert.ok(src.includes("`${c.goalId}#${c.revision}`"))
@@ -240,27 +239,27 @@ test('R3: correct A then B identity proceeds to the goal step', async () => {
   assert.notEqual(r.stop, 'STOP_IDENTITY_MISMATCH'); assert.equal(f.rec.clicks.filter((c) => c.endsWith('button:저장')).length, 1)
 })
 
-// ── T-0517: candidate T-0513 login pin, BLOCKED_SOURCE, exact Auth HTTP budget, material HOLD ──
+// ── T-0517: baseline = accepted main 81a436ed; T-0513 documented as pending; exact Auth budget; one material ──
 const LOGIN = 'apps/web/src/app/(auth)/login/page.tsx'
-test('T-0517: pins at main 81a436ed, login page pinned to candidate T-0513, not to main', () => {
+test('T-0517: all pins (incl. login page) are main 81a436ed bytes; T-0513 is pending, not pinned', () => {
   assert.equal(pins.commit, '81a436edb8d2fd444a4c6478d24dbebfbb7b6a00')
-  assert.equal(pins.candidate.commit, 'f6896f393c1cd8212ceef7d039e02306bbf74bd4')
-  assert.equal(pins.candidate.app[LOGIN], '87b4f722d0842f37cd6cb1a0737d9c1291a61b57c3a82d16300d7ce3dae0abe1')
-  assert.equal(candActual[LOGIN], pins.candidate.app[LOGIN])
-  assert.ok(!(LOGIN in pins.app)); assert.notEqual(show(LOGIN), pins.candidate.app[LOGIN]) // main still has the old login page
-  assert.equal(scope.binds.candidate_login.sha256, pins.candidate.app[LOGIN]); assert.equal(scope.binds.app_source_commit, pins.commit)
+  assert.deepEqual(pins.final_execution_pin, { status: 'PINNED_MAIN', commit: pins.commit })
+  assert.equal(pins.app[LOGIN], show(LOGIN)); assert.equal(pins.app[LOGIN], '7e678416af16c3ab4e932b3d457df12c70f9aec674dbe66f2ac55a471afbfdca')
+  assert.equal(pins.candidate, undefined)
+  const pend = pins.pending_source_changes[0]
+  assert.equal(pend.task, 'T-0513'); assert.equal(pend.candidate_sha256, '87b4f722d0842f37cd6cb1a0737d9c1291a61b57c3a82d16300d7ce3dae0abe1'); assert.notEqual(pend.candidate_sha256, pins.app[LOGIN])
+  assert.equal(scope.source_baseline.commit, pins.commit); assert.equal(scope.binds.app_source_commit, pins.commit)
 })
-test('T-0517: shipped pins stop BLOCKED_SOURCE even with an APPROVED scope; candidate drift stops SOURCE', () => {
-  assert.equal(pins.final_execution_pin.status, 'BLOCKED_SOURCE'); assert.equal(scope.execution_source_status, 'BLOCKED_SOURCE')
-  assert.equal(R.gate({ execute: true, scopeBytes: approved, approvedSha: R.sha256(approved), pins, actualPins: actual() }).stop, 'BLOCKED_SOURCE')
-  assert.equal(R.preExecute({ scopeBytes: approved, approvedSha: R.sha256(approved), pins, actualPins: actual(), baseURL: 'http://localhost:3000', preflight: snap(), articleId: ART, now: NOW, fs: memFs(), markerPath: 'm' }).stop, 'BLOCKED_SOURCE')
-  const a = actual(); a.candidate[LOGIN] = show(LOGIN) // e.g. main's old login page instead of the candidate
-  assert.deepEqual(R.gate({ execute: true, scopeBytes: approved, approvedSha: R.sha256(approved), pins: pinsReady, actualPins: a }).problems, ['candidate:' + LOGIN])
+test('T-0517: if T-0513 lands, the login pin breaks → STOP_SOURCE_MISMATCH until refreshed; unreleased final pin stops', () => {
+  const a = actual(); a.app[LOGIN] = pins.pending_source_changes[0].candidate_sha256
+  assert.equal(R.gate({ execute: true, scopeBytes: approved, approvedSha: R.sha256(approved), pins, actualPins: a }).stop, 'STOP_SOURCE_MISMATCH')
+  assert.equal(R.gate({ execute: true, scopeBytes: approved, approvedSha: R.sha256(approved), pins: { ...pins, final_execution_pin: { status: 'PINNED_MAIN', commit: 'x' } }, actualPins: actual() }).stop, 'BLOCKED_SOURCE')
+  assert.equal(R.gate({ execute: true, scopeBytes: approved, approvedSha: R.sha256(approved), pins: { ...pins, final_execution_pin: undefined }, actualPins: actual() }).stop, 'BLOCKED_SOURCE')
 })
-test('T-0517: candidate login source has the setSession success and scope:local failure paths the budget assumes', () => {
-  const src = execFileSync('git', ['-C', CAND_WT, 'show', pins.candidate.commit + ':' + LOGIN]).toString()
-  assert.ok(src.includes('.auth.setSession(')); assert.ok(src.includes("signOut({ scope: 'local' })")); assert.ok(src.includes('signInWithPassword('))
-  assert.ok(src.includes('persistSession: false'))
+test('T-0517: baseline main login source matches the budget (shared signIn, global signOut on block, no setSession)', () => {
+  const src = execFileSync('git', ['show', pins.commit + ':' + LOGIN], { cwd: ROOT }).toString()
+  assert.ok(src.includes('supabase.auth.signInWithPassword(')); assert.ok(src.includes('await supabase.auth.signOut()'))
+  assert.ok(!src.includes('setSession(')); assert.ok(!src.includes("scope: 'local'"))
 })
 test('T-0517: authCallKey classifies by method + path/grant only', () => {
   assert.equal(R.authCallKey('POST', 'https://x.supabase.co/auth/v1/token?grant_type=password'), 'POST token?grant_type=password')
@@ -268,26 +267,32 @@ test('T-0517: authCallKey classifies by method + path/grant only', () => {
   assert.equal(R.authCallKey('POST', 'https://x.supabase.co/auth/v1/logout?scope=local'), 'POST logout?scope=local')
   assert.equal(R.authCallKey('GET', 'https://x.supabase.co/rest/v1/user_profiles'), null)
 })
-test('T-0517: exact Auth HTTP budget — success +1 GET user, failure keeps +1 logout?scope=local (no +0 alternative)', () => {
+test('T-0517: exact baseline Auth HTTP budget; refresh counted; T-0513 delta documented only', () => {
   const B = scope.auth_http_budget
-  assert.deepEqual(B.success, { 'POST token?grant_type=password': 1, 'GET user': 1 })
-  assert.deepEqual(B.failure, { 'POST token?grant_type=password': 1, 'POST logout?scope=local': 1 })
-  const ok = { 'POST token?grant_type=password': 1, 'GET user': 1 }
+  assert.deepEqual(B.success, { 'POST token?grant_type=password': 1 })
+  const ok = { 'POST token?grant_type=password': 1 }
   assert.equal(R.checkAuthHttp(B, B.expected_outcome, { A: ok, B: ok }).stop, null)
-  assert.equal(R.checkAuthHttp(B, B.expected_outcome, { A: { 'POST token?grant_type=password': 1 }, B: ok }).stop, 'STOP_BUDGET_EXCEEDED') // missing setSession GET
-  assert.equal(R.checkAuthHttp(B, B.expected_outcome, { A: { ...ok, 'GET user': 2 }, B: ok }).stop, 'STOP_BUDGET_EXCEEDED')
-  assert.equal(R.checkAuthHttp(B, B.expected_outcome, { A: { ...ok, 'POST logout?scope=global': 1 }, B: ok }).stop, 'STOP_BUDGET_EXCEEDED')
-  const fail = { 'POST token?grant_type=password': 1, 'POST logout?scope=local': 1 }
-  assert.equal(R.checkAuthHttp(B, { A: 'failure', B: 'success' }, { A: fail, B: ok }).stop, null)
-  assert.equal(R.checkAuthHttp(B, { A: 'failure', B: 'success' }, { A: { 'POST token?grant_type=password': 1 }, B: ok }).stop, 'STOP_BUDGET_EXCEEDED') // +0 cleanup rejected
+  assert.equal(R.checkAuthHttp(B, B.expected_outcome, { A: { ...ok, 'GET user': 1 }, B: ok }).stop, 'STOP_BUDGET_EXCEEDED') // candidate behaviour is not the baseline
+  assert.equal(R.checkAuthHttp(B, B.expected_outcome, { A: { 'POST token?grant_type=password': 2 }, B: ok }).stop, 'STOP_BUDGET_EXCEEDED')
+  assert.equal(R.checkAuthHttp(B, { A: 'failure', B: 'success' }, { A: { ...ok, 'POST logout?scope=global': 1 }, B: ok }).stop, null)
   const r = R.checkAuthHttp(B, B.expected_outcome, { A: { ...ok, 'POST token?grant_type=refresh_token': 2 }, B: ok })
-  assert.equal(r.stop, null); assert.equal(r.refresh.A, 2) // counted, reported
+  assert.equal(r.stop, null); assert.equal(r.refresh.A, 2)
   assert.equal(R.checkAuthHttp(B, { A: 'x' }, {}).stop, 'STOP_BUDGET_UNKNOWN')
+  const d = scope.pending_source_changes[0].auth_http_delta_if_landed
+  assert.deepEqual(d.success, { 'POST token?grant_type=password': 1, 'GET user': 1 })
+  assert.deepEqual(d.failure, { 'POST token?grant_type=password': 1, 'POST logout?scope=local': 1 })
+  // the pending budget is usable by the same checker once it becomes the baseline
+  assert.equal(R.checkAuthHttp(d, { A: 'failure', B: 'success' }, { A: { 'POST token?grant_type=password': 1 }, B: d.success }).stop, 'STOP_BUDGET_EXCEEDED') // +0 cleanup rejected
 })
-test('T-0517: material is an existing eligible article with recorded evidence and explicit HOLDs', () => {
-  assert.ok(R.ELIGIBLE_ARTICLES.includes(scope.material.chosen_article))
-  for (const k of ['rights', 'current_body', 'gradeability']) assert.ok(scope.material.existing_evidence[k].length > 10)
-  assert.ok(scope.material.hold.length >= 1 && scope.material.hold.every((h) => h.startsWith('HOLD:')))
-  const obs = JSON.parse(readFileSync(resolve(ROOT, 'scripts/qa/r0-goal-receipt-live/fixtures.observed.json'), 'utf8'))
-  assert.ok(obs.material.some((m) => m.article === scope.material.chosen_article && m.copyright_safe_in_kr && m.gradeable && m.body_hash_ok))
+test('T-0517: exactly one scoped material; other eligible article refused before credentials', () => {
+  const m = scope.material
+  assert.equal(m.chosen_article, '267ef969-2a3a-4dc9-b6b7-a85246df543f'); assert.deepEqual(Object.keys(m.items), ['title', 'topic'])
+  for (const k of ['source', 'license', 'current_body', 'payload_and_key', 'observation']) assert.ok(m.existing_evidence[k].length > 10)
+  assert.match(m.existing_evidence.observation, /NOT a rights approval/)
+  assert.ok(m.gaps.length >= 3 && m.gaps.every((g) => g.startsWith('GAP ')))
+  const fs = memFs()
+  assert.deepEqual(pre({ articleId: m.alternative_not_selected, fs, preflight: snap({ material: { ...snap().material, article_id: m.alternative_not_selected } }) }).problems, ['not_the_one_scoped_material']); assert.equal(fs.files.size, 0)
+  const mig = readFileSync(resolve(ROOT, 'supabase/migrations/20261027201035_r0_article_practice_items_lincoln.sql'), 'utf8')
+  for (const h of ['f6fce3159b15c2c0', 'f00480d38a3a5042', '78594a08b016ccb1', '13c5414752828db3', '2b58349b5f86fbdd', 'copyright_safe_in_kr IS TRUE', m.items.title, m.items.topic]) assert.ok(mig.includes(h), h)
+  assert.equal(R.sha256(readFileSync(resolve(ROOT, 'scripts/qa/r0-goal-receipt-live/fixtures.observed.json'))).slice(0, 8), 'ee442173')
 })

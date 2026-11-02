@@ -1,19 +1,12 @@
 {
-  "$comment": "T-0517 refreshed PROPOSED scope — NOT an approval and NOT executable: execution_source_status BLOCKED_SOURCE until the accepted T-0513 login page is on main and re-pinned. Additional to T-0509 scope eb891646; never reuses it, the T-0514 scope or any older consumed grant. Execution later needs Root review and a fresh exact user approval of the then-current raw-byte SHA-256.",
-  "contract": "CORE3-GOAL-FIXTURE-LIVE-RUNNER-PREP-20261102 v1 + T-0517 QA refresh against candidate T-0513",
+  "$comment": "T-0517 refreshed PROPOSED scope — NOT an approval. Baseline accepted main 81a436ed. Additional to T-0509 scope eb891646; never reuses it, the T-0514 scope or any older consumed grant. Execution needs Root review and a fresh exact user approval of this raw-byte SHA-256; any later source change requires a refresh first.",
+  "contract": "CORE3-GOAL-FIXTURE-LIVE-RUNNER-PREP-20261102 v1 + T-0517 QA refresh (baseline main 81a436ed)",
   "status": "EXTERNAL_DECISION",
   "binds": {
     "t0509_packet_commit": "a442f2008ed8fe889efab75fa44902ce30d67fd8",
     "t0509_scope_file_sha256": "eb89164689a7171c268b2eb7fc9560ab84067a3025ee2dfaba68e18a7e93d4ae",
     "t0506_collector": "scripts/qa/r0-article-goal-receipt-preflight/lib/collector.mjs (sha pinned in source-pins.json)",
     "app_source_commit": "81a436edb8d2fd444a4c6478d24dbebfbb7b6a00",
-    "candidate_login": {
-      "task": "T-0513",
-      "commit": "f6896f393c1cd8212ceef7d039e02306bbf74bd4",
-      "path": "apps/web/src/app/(auth)/login/page.tsx",
-      "sha256": "87b4f722d0842f37cd6cb1a0737d9c1291a61b57c3a82d16300d7ce3dae0abe1",
-      "on_main": false
-    },
     "superseded_scopes_not_reusable": [
       "T-0509 eb891646 (0 goal writes)",
       "T-0514 ae1e699a (pre-T-0513 login)"
@@ -102,8 +95,7 @@
   },
   "auth_effects_enumerated_not_zero": [
     "2 password sign-ins (A, B): auth.sessions +1 each, auth.refresh_tokens +>=1 each, auth.audit_log_entries +>=1 each, auth.users.last_sign_in_at updated each",
-    "success path: +1 GET /auth/v1/user each (setSession on the shared client); no global signOut",
-    "failure path (not expected): +1 POST /auth/v1/logout?scope=local for that attempt session only, then STOP",
+    "failure path (not expected): global signOut of that session (+1 logout?scope=global), then STOP",
     "token refresh during the run may add refresh_tokens rows: counted, not assumed 0"
   ],
   "analytics": {
@@ -114,34 +106,65 @@
   "before_after_checks": "read-only scripts/qa/r0-goal-receipt-live/checks.sql counts (+ goal_rows) taken by the operator before and after; runner `check` compares with budget_bounds_for_checkBudget",
   "stops": "source/scope/identity/material/goal mismatch or uncertain write: stop, no resend, no fallback, no new login, no alternate goal",
   "evidence": "output/claude-team/core3-goal-fixture-runner-prep/ (redacted: no uuid, email, jwt or cookie)",
-  "execution_source_status": "BLOCKED_SOURCE",
   "auth_http_budget": {
-    "$comment": "Exact per account, from candidate T-0513 login/page.tsx: an attempt-only client (persistSession false) calls signInWithPassword; on success the shared client setSession (+1 GET /auth/v1/user); on failure/blocked the attempt client signOut({scope:local}) (+1 POST /auth/v1/logout?scope=local). The +0-cleanup alternative is NOT used. Refresh-token calls are counted and reported separately, never assumed 0.",
+    "$comment": "Exact per account from main 81a436ed login/page.tsx: shared client signInWithPassword; then own user_profiles REST SELECT; blocked/unusable account => supabase.auth.signOut() (default scope global). Refresh-token calls counted and reported separately, never assumed 0.",
     "success": {
-      "POST token?grant_type=password": 1,
-      "GET user": 1
+      "POST token?grant_type=password": 1
     },
     "failure": {
       "POST token?grant_type=password": 1,
-      "POST logout?scope=local": 1
+      "POST logout?scope=global": 1
     },
     "expected_outcome": {
       "A": "success",
       "B": "success"
     },
-    "status_read": "after sign-in the login page reads own user_profiles (REST SELECT, 0 writes) before setSession"
+    "status_read": "own user_profiles REST SELECT after sign-in, 0 writes"
   },
   "material": {
     "chosen_article": "267ef969-2a3a-4dc9-b6b7-a85246df543f",
-    "why": "existing allowlisted reviewed R0 article (VOA Lincoln's Cottage, items title + topic); first of ELIGIBLE_ARTICLES",
-    "existing_evidence": {
-      "rights": "copyright_safe_in_kr true (T-0509 read-only observation 2026-11-02, fixtures.observed.json); migration 20261027201035_r0_article_practice_items_lincoln.sql gates on a.copyright_safe_in_kr IS TRUE",
-      "current_body": "reviewed body sha256(content) f6fce315… in 20261027201035 and re-listed in 20261101033834 (title/topic rows); T-0509 body_hash_ok true and A_copy_body_matches true; reviewed passage sha 780700b2… in apps/web/src/lib/learner/reviewed-article-evidence.ts",
-      "gradeability": "T-0509: gradeable true, payload_hash_ok true, key_hash_ok true, A_own_copies 1"
+    "items": {
+      "title": "b69f287f-7d20-4770-8b88-8dfe0050ad0f",
+      "topic": "b72011b0-91e1-46bc-bf35-d2ef20f1aaea"
     },
-    "hold": [
-      "HOLD: all live facts are from 2026-11-02 (T-0509); current rights/body/gradeability/A-copy state is not re-observed here (no new DB query allowed) — the fresh preflight snapshot must re-establish them before any execution",
-      "HOLD: no separate rights document beyond the DB flag and migration gate is in the repo for this article"
+    "alternative_not_selected": "62fd54db-ce5d-479a-b897-f0732c0da664",
+    "why": "one material only: the reviewed R0 article VOA Lincoln's Cottage (title + topic) gated by the applied migration; no new pipeline or curation",
+    "existing_evidence": {
+      "source": "VOA story id voa:7990415 (scripts/acp/data/backfill-source-ids-voa-2026-09-07T12-34-41-692Z.json); migration 20261027201035 header names VOA Lincoln's Cottage",
+      "license": "docs/reports/sources-discovery-v2.md:194 — VOA as PD (17 U.S.C. §105), with the explicit note that the site has no stated license and legal confirmation is needed; server gate requires library_articles.copyright_safe_in_kr IS TRUE (migration 20261027201035)",
+      "current_body": "reviewed body sha256(content) f6fce3159b15c2c0cb8c6795d5e6e51f02240eb3725d14f40601b119c195f1df (20261027201035; re-listed in 20261101033834); reviewed passage sha 780700b2… in apps/web/src/lib/learner/reviewed-article-evidence.ts",
+      "payload_and_key": "title payload f00480d3… / key 78594a08…, topic payload 13c54147… / key 2b58349b… (reviewed VALUES in 20261027201035; the getter drops an item automatically if body/payload/key changes)",
+      "observation": "scripts/qa/r0-goal-receipt-live/fixtures.observed.json (sha ee442173…) — boolean read-only observation of 2026-11-02 only; NOT a rights approval and NOT current proof"
+    },
+    "gaps": [
+      "GAP license: no legal sign-off for VOA in the repo (sources-discovery-v2 marks legal confirmation as needed); only the DB flag and migration gate exist",
+      "GAP review: migration 20261027201035 cites CODEX_REVIEW.md (meaning review); that file is not in the repo at 81a436ed",
+      "GAP current: rights flag, body/payload/key hash match, gradeability and A copy are not re-observed after 2026-11-02 (no new DB query allowed); the fresh preflight snapshot must establish them"
     ]
-  }
+  },
+  "source_baseline": {
+    "commit": "81a436edb8d2fd444a4c6478d24dbebfbb7b6a00",
+    "status": "PINNED_MAIN",
+    "rule": "source pins break on any later app change => refresh affected bytes before approval or run"
+  },
+  "pending_source_changes": [
+    {
+      "task": "T-0513",
+      "commit": "f6896f393c1cd8212ceef7d039e02306bbf74bd4",
+      "path": "apps/web/src/app/(auth)/login/page.tsx",
+      "candidate_sha256": "87b4f722d0842f37cd6cb1a0737d9c1291a61b57c3a82d16300d7ce3dae0abe1",
+      "status": "documented only, NOT the baseline",
+      "auth_http_delta_if_landed": {
+        "success": {
+          "POST token?grant_type=password": 1,
+          "GET user": 1
+        },
+        "failure": {
+          "POST token?grant_type=password": 1,
+          "POST logout?scope=local": 1
+        },
+        "note": "success +1 GET /auth/v1/user (setSession on shared client); failure keeps attempt-local cleanup (+1 logout?scope=local, no +0 alternative, no global signOut)"
+      }
+    }
+  ]
 }
