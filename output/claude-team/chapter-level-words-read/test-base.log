@@ -1,0 +1,99 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+◇ injected env (0) from ..\..\.env.local // tip: ⌘ override existing { override: true }
+◇ injected env (0) from .env.local // tip: ⌘ enable debugging { debug: true }
+
+[7m[1m[36m RUN [39m[22m[27m [36mv1.6.1[39m [90mD:/workspace/vocaflow-chapter-words-read/apps/web[39m
+
+ [33m❯[39m src/components/library/reader/__tests__/chapter-level-words-read.test.tsx [2m ([22m[2m7 tests[22m [2m|[22m [31m4 failed[39m [2m|[22m [33m1 skipped[39m[2m)[22m[33m 63350[2mms[22m[39m
+[31m   [33m❯[31m src/components/library/reader/__tests__/chapter-level-words-read.test.tsx[2m > [22mChapterLevelWords — 읽기 실패 복구 · 인증 오류 구분[2m > [22m(a) deliver 실패 → 다시 불러오기 버튼 · Enter 로 다시 읽어 단어를 보인다(자동 재시도 없음)[39m
+[31m     → expected +0 to be 1 // Object.is equality[39m
+[31m   [33m❯[31m src/components/library/reader/__tests__/chapter-level-words-read.test.tsx[2m > [22mChapterLevelWords — 읽기 실패 복구 · 인증 오류 구분[2m > [22m(b) AuthRetryableFetchError → 로그인 안내가 아니라 실패 상태[39m
+[31m     → expected '이 챕터에서 익힐 단어\n\n로그인하면 내 레벨에 맞춰 이 챕터의 …' not to contain '로그인하면'[39m
+[31m   [33m❯[31m src/components/library/reader/__tests__/chapter-level-words-read.test.tsx[2m > [22mChapterLevelWords — 읽기 실패 복구 · 인증 오류 구분[2m > [22m(e) 다시 불러오기 뒤 초점은 패널 안(body 아님)[39m
+[31m     → locator.focus: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for getByRole('button', { name: /다시 불러오/ })[22m
+[39m
+[31m   [33m❯[31m src/components/library/reader/__tests__/chapter-level-words-read.test.tsx[2m > [22mChapterLevelWords — 읽기 실패 복구 · 인증 오류 구분[2m > [22m(f) 늦게 온 이전 시도 응답이 현재 시도를 덮지 않는다[39m
+[31m     → locator.click: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for getByRole('button', { name: /다시 불러오/ })[22m
+[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[1m[7m Failed Tests 4 [27m[22m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/components/library/reader/__tests__/chapter-level-words-read.test.tsx[2m > [22mChapterLevelWords — 읽기 실패 복구 · 인증 오류 구분[2m > [22m(a) deliver 실패 → 다시 불러오기 버튼 · Enter 로 다시 읽어 단어를 보인다(자동 재시도 없음)
+[31m[1mAssertionError[22m: expected +0 to be 1 // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 1[39m
+[31m+ 0[39m
+
+[36m [2m❯[22m src/components/library/reader/__tests__/chapter-level-words-read.test.tsx:[2m143:38[22m[39m
+    [90m141| [39m    [35mawait[39m [34mtick[39m()
+    [90m142| [39m    [34mexpect[39m([35mawait[39m [34mtext[39m())[33m.[39m[34mtoContain[39m([32m'불러오지 못했어요'[39m)
+    [90m143| [39m    [34mexpect[39m([35mawait[39m [34mretryBtn[39m()[33m.[39m[34mcount[39m())[33m.[39m[34mtoBe[39m([34m1[39m)
+    [90m   | [39m                                     [31m^[39m
+    [90m144| [39m    [35mawait[39m [34mtick[39m([34m300[39m)
+    [90m145| [39m    [34mexpect[39m([35mawait[39m [34mcalls[39m())[33m.[39m[34mtoBe[39m([34m1[39m) [90m// 자동 재시도 없음[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/components/library/reader/__tests__/chapter-level-words-read.test.tsx[2m > [22mChapterLevelWords — 읽기 실패 복구 · 인증 오류 구분[2m > [22m(b) AuthRetryableFetchError → 로그인 안내가 아니라 실패 상태
+[31m[1mAssertionError[22m: expected '이 챕터에서 익힐 단어\n\n로그인하면 내 레벨에 맞춰 이 챕터의 …' not to contain '로그인하면'[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 로그인하면[39m
+[31m+ 이 챕터에서 익힐 단어[39m
+[31m+[39m
+[31m+ 로그인하면 내 레벨에 맞춰 이 챕터의 학습 단어를 골라 드려요.[39m
+
+[36m [2m❯[22m src/components/library/reader/__tests__/chapter-level-words-read.test.tsx:[2m166:19[22m[39m
+    [90m164| [39m    [35mawait[39m [34mmount[39m([32m'retryable'[39m)
+    [90m165| [39m    [35mconst[39m t [33m=[39m [35mawait[39m [34mtext[39m()
+    [90m166| [39m    [34mexpect[39m(t)[33m.[39mnot[33m.[39m[34mtoContain[39m([32m'로그인하면'[39m)
+    [90m   | [39m                  [31m^[39m
+    [90m167| [39m    [34mexpect[39m(t)[33m.[39m[34mtoContain[39m([32m'불러오지 못했어요'[39m)
+    [90m168| [39m    [34mexpect[39m([35mawait[39m [34mcalls[39m())[33m.[39m[34mtoBe[39m([34m0[39m)
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/components/library/reader/__tests__/chapter-level-words-read.test.tsx[2m > [22mChapterLevelWords — 읽기 실패 복구 · 인증 오류 구분[2m > [22m(e) 다시 불러오기 뒤 초점은 패널 안(body 아님)
+[31m[1mTimeoutError[22m: locator.focus: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for getByRole('button', { name: /다시 불러오/ })[22m
+[39m
+[36m [2m❯[22m src/components/library/reader/__tests__/chapter-level-words-read.test.tsx:[2m195:22[22m[39m
+    [90m193| [39m    [35mawait[39m [34msettle[39m([34m0[39m[33m,[39m [35mfalse[39m)
+    [90m194| [39m    [35mawait[39m [34mtick[39m()
+    [90m195| [39m    [35mawait[39m [34mretryBtn[39m()[33m.[39m[34mfocus[39m()
+    [90m   | [39m                     [31m^[39m
+    [90m196| [39m    [35mawait[39m page[33m.[39mkeyboard[33m.[39m[34mpress[39m([32m'Enter'[39m)
+    [90m197| [39m    [35mawait[39m [34mtick[39m()
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/components/library/reader/__tests__/chapter-level-words-read.test.tsx[2m > [22mChapterLevelWords — 읽기 실패 복구 · 인증 오류 구분[2m > [22m(f) 늦게 온 이전 시도 응답이 현재 시도를 덮지 않는다
+[31m[1mTimeoutError[22m: locator.click: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for getByRole('button', { name: /다시 불러오/ })[22m
+[39m
+[36m [2m❯[22m src/components/library/reader/__tests__/chapter-level-words-read.test.tsx:[2m212:22[22m[39m
+    [90m210| [39m    [35mawait[39m [34msettle[39m([34m0[39m[33m,[39m [35mfalse[39m)
+    [90m211| [39m    [35mawait[39m [34mtick[39m()
+    [90m212| [39m    [35mawait[39m [34mretryBtn[39m()[33m.[39m[34mclick[39m()
+    [90m   | [39m                     [31m^[39m
+    [90m213| [39m    [35mawait[39m [34mtick[39m()
+    [90m214| [39m    [34mexpect[39m([35mawait[39m [34mcalls[39m())[33m.[39m[34mtoBe[39m([34m2[39m)
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯[22m[39m
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m4 failed[39m[22m[2m | [22m[1m[32m2 passed[39m[22m[2m | [22m[33m1 skipped[39m[90m (7)[39m
+[2m   Start at [22m 18:57:37
+[2m   Duration [22m 66.71s[2m (transform 164ms, setup 0ms, collect 677ms, tests 63.35s, environment 0ms, prepare 489ms)[22m
+

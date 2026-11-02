@@ -20,7 +20,7 @@ import {
 } from '@/lib/library/chapter-words-queries'
 import { createClient } from '@/lib/supabase/client'
 import { Check, ChevronDown, Target } from 'lucide-react'
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 
 interface ChapterLevelWordsProps {
   libraryBookId: string
@@ -49,7 +49,9 @@ type PanelState =
   | { kind: 'empty' }
   // 조회 실패 — 빈 상태와 반드시 구별한다. 빈 상태 문구가 "이미 다 아는 단어들이네요" 라
   // 실패를 빈 상태로 접으면 학습자가 **깨진 화면에서 칭찬을 받는다.**
-  | { kind: 'error' }
+  // retrying — 학습자가 「다시 불러오기」를 누른 뒤 응답을 기다리는 중. 안내와 버튼은 그대로 두고
+  // 버튼만 잠근다(자리가 사라지면 초점을 둘 곳도 사라진다).
+  | { kind: 'error'; retrying?: boolean }
   | { kind: 'delivered'; result: DeliveryResult }
   | { kind: 'legacy'; result: LeveledChapterResult }
 
@@ -62,19 +64,30 @@ export function ChapterLevelWords({
   const [saving, setSaving] = useState(false)
   const [saved, setSaved] = useState(false)
   const [saveError, setSaveError] = useState<string | null>(null)
+  // 다시 불러오기 횟수 — effect deps 에 넣어 같은 도서·챕터를 다시 읽는다. 자동 재시도는 없다.
+  const [attempt, setAttempt] = useState(0)
+  const retryRequested = useRef(false)
+  const headingRef = useRef<HTMLHeadingElement>(null)
 
   useEffect(() => {
+    // 응답 가드 — 이 실행(도서·챕터·attempt)이 정리되면 늦게 온 응답은 버린다.
     let cancelled = false
-    setState({ kind: 'loading' })
+    const retrying = retryRequested.current
+    retryRequested.current = false
+    setState(retrying ? { kind: 'error', retrying: true } : { kind: 'loading' })
     setSaved(false)
     setSaveError(null)
     const client = createClient()
     ;(async () => {
-      const {
-        data: { user },
-      } = await client.auth.getUser()
+      const { data, error: authError } = await client.auth.getUser()
       if (cancelled) return
+      const user = data?.user ?? null
       if (!user) {
+        // 세션이 없을 뿐(AuthSessionMissingError)이면 비로그인. 그 밖의 인증 오류는 누구인지 모르는 것이라
+        // 로그인 안내 대신 실패로 보인다(로그인한 학습자에게 「로그인하면」을 내지 않는다).
+        if (authError && (authError as { name?: unknown }).name !== 'AuthSessionMissingError') {
+          throw new Error(`auth: ${String((authError as { message?: unknown }).message ?? 'unknown')}`)
+        }
         setState({ kind: 'anon' })
         return
       }
@@ -104,7 +117,14 @@ export function ChapterLevelWords({
     return () => {
       cancelled = true
     }
-  }, [libraryBookId, chapterIdx])
+  }, [libraryBookId, chapterIdx, attempt])
+
+  const handleRetry = useCallback(() => {
+    // 버튼이 잠기기 전에 초점을 패널 제목으로 옮긴다 — 잠긴 버튼에 남은 초점은 body 로 떨어진다.
+    headingRef.current?.focus()
+    retryRequested.current = true
+    setAttempt((n) => n + 1)
+  }, [])
 
   const handleSave = useCallback(async () => {
     setSaving(true)
@@ -135,9 +155,19 @@ export function ChapterLevelWords({
       )}
 
       {state.kind === 'error' && (
-        <p className="font-body text-[12px] leading-relaxed text-[var(--t2)]">
-          지금은 이 챕터의 단어를 불러오지 못했어요. 잠시 후 다시 열어 주세요.
-        </p>
+        <div className="flex flex-col items-start gap-3">
+          <p role="status" className="break-keep font-body text-[12px] leading-relaxed text-[var(--t2)]">
+            지금은 이 챕터의 단어를 불러오지 못했어요. 아래 「다시 불러오기」를 눌러 다시 시도해 주세요.
+          </p>
+          <button
+            type="button"
+            onClick={handleRetry}
+            disabled={state.retrying === true}
+            className="flex min-h-[44px] min-w-[44px] items-center rounded-[var(--r-sm)] border border-[var(--bd)] bg-[var(--bg)] px-4 font-body text-[13px] font-[600] text-[var(--t1)] transition-colors duration-[var(--dur-normal)] ease-[var(--ease)] hover:bg-[var(--bg3)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--p)] disabled:cursor-default disabled:opacity-60 disabled:hover:bg-[var(--bg)]"
+          >
+            {state.retrying ? '다시 불러오는 중…' : '다시 불러오기'}
+          </button>
+        </div>
       )}
 
       {state.kind === 'empty' && (
@@ -163,7 +193,11 @@ export function ChapterLevelWords({
   if (bare) {
     return (
       <section aria-label="이 챕터에서 익힐 단어">
-        <h3 className="mb-3 flex items-center gap-2 font-display text-[11px] font-[600] tracking-[0.04em] text-[var(--t2)]">
+        <h3
+          ref={headingRef}
+          tabIndex={-1}
+          className="mb-3 flex items-center gap-2 font-display text-[11px] font-[600] tracking-[0.04em] text-[var(--t2)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--p)]"
+        >
           <Target size={11} strokeWidth={2} aria-hidden />
           이 챕터에서 익힐 단어
         </h3>
@@ -179,7 +213,11 @@ export function ChapterLevelWords({
     >
       <header className="mb-3 flex items-center gap-2">
         <Target size={14} className="text-[var(--p)]" aria-hidden />
-        <h2 className="font-display text-[13px] font-[700] text-[var(--t1)]">
+        <h2
+          ref={headingRef}
+          tabIndex={-1}
+          className="font-display text-[13px] font-[700] text-[var(--t1)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--p)]"
+        >
           이 챕터에서 익힐 단어
         </h2>
       </header>
