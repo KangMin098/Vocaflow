@@ -1,0 +1,38 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+◇ injected env (0) from ..\..\.env.local // tip: ⌘ custom filepath { path: '/custom/path/.env' }
+◇ injected env (0) from .env.local // tip: ⌘ suppress logs { quiet: true }
+
+[7m[1m[36m RUN [39m[22m[27m [36mv1.6.1[39m [90mD:/workspace/vocaflow-practice-defs-pin/apps/web[39m
+
+ [33m❯[39m src/lib/learner/__tests__/.mut-gate.test.ts [2m ([22m[2m8 tests[22m [2m|[22m [31m1 failed[39m[2m)[22m[90m 114[2mms[22m[39m
+[31m   [33m❯[31m src/lib/learner/__tests__/.mut-gate.test.ts[2m > [22marticle_practice_items ↔ article_practice_availability — 같은 검수 허용 목록(migration 정본)[2m > [22m관문 조건 집합이 양쪽에 모두 있고 기사 결속 줄이 있다[39m
+[31m     → expected [ 'a.copyright_safe_in_kr IS TRUE' ] to deeply equal [][39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[1m[7m Failed Tests 1 [27m[22m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/lib/learner/__tests__/.mut-gate.test.ts[2m > [22marticle_practice_items ↔ article_practice_availability — 같은 검수 허용 목록(migration 정본)[2m > [22m관문 조건 집합이 양쪽에 모두 있고 기사 결속 줄이 있다
+[31m[1mAssertionError[22m: expected [ 'a.copyright_safe_in_kr IS TRUE' ] to deeply equal [][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- Array [][39m
+[31m+ Array [[39m
+[31m+   "a.copyright_safe_in_kr IS TRUE",[39m
+[31m+ ][39m
+
+[36m [2m❯[22m src/lib/learner/__tests__/.mut-gate.test.ts:[2m175:77[22m[39m
+    [90m173| [39m  [34mit[39m([32m'관문 조건 집합이 양쪽에 모두 있고 기사 결속 줄이 있다'[39m[33m,[39m () [33m=>[39m {
+    [90m174| [39m    [34mexpect[39m([33mGATES[39m[33m.[39m[34mfilter[39m((g) [33m=>[39m [33m![39m[34mnorm[39m(items[33m.[39mbody)[33m.[39m[34mincludes[39m([34mnorm[39m(g))))[33m.[39m[34mt[39m…
+    [90m175| [39m    [34mexpect[39m([33mGATES[39m[33m.[39m[34mfilter[39m((g) [33m=>[39m [33m![39m[34mnorm[39m(availability[33m.[39mbody)[33m.[39m[34mincludes[39m([34mnorm[39m(…
+    [90m   | [39m                                                                            [31m^[39m
+    [90m176| [39m    [90m// items: p_article_id = r.article_id AND d.ref_id = p_article_id [39m…
+    [90m177| [39m    [34mexpect[39m(items[33m.[39mbody)[33m.[39m[34mtoMatch[39m([36m/p_article_id = r\.article_id/[39m)
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯[22m[39m
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m7 passed[39m[22m[90m (8)[39m
+[2m   Start at [22m 20:22:18
+[2m   Duration [22m 726ms[2m (transform 39ms, setup 0ms, collect 163ms, tests 114ms, environment 0ms, prepare 198ms)[22m
+

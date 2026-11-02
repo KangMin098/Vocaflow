@@ -35,6 +35,26 @@ const GATES = [
 const norm = (s: string) => s.replace(/\s+/g, ' ')
 const sha256 = (s: string) => createHash('sha256').update(s, 'utf8').digest('hex')
 
+/**
+ * 정의 본문을 **그 함수 하나**로 자른다 — `AS $function$` 다음의 닫는 `$function$` 까지(T-0504).
+ * 예전처럼 파일 끝까지 자르면, 한 파일에 두 함수가 있을 때(20261101033834_dishup… 는 availability 뒤에 items 가 온다)
+ * 뒤 함수의 관문 줄이 앞 함수의 검사에 섞여 「관문 제거」 변형을 놓친다. 닫는 표식이 없으면 예전처럼 파일 끝까지.
+ */
+function functionBody(sql: string, start: number): string {
+  const open = sql.indexOf('AS $function$', start)
+  if (open < 0) return sql.slice(start)
+  const close = sql.indexOf('$function$', open + 'AS $function$'.length)
+  return close < 0 ? sql.slice(start) : sql.slice(start, close + '$function$'.length)
+}
+
+/** 파일명 순서상 그 함수를 CREATE OR REPLACE 하는 migration 파일 전부(최신 정의 고정값 대신 이 목록의 마지막에 결속한다). */
+function definingFiles(fn: string): string[] {
+  return readdirSync(MIGRATIONS)
+    .filter((f) => f.endsWith('.sql'))
+    .sort()
+    .filter((f) => readFileSync(path.join(MIGRATIONS, f), 'utf8').includes(`CREATE OR REPLACE FUNCTION public.${fn}(`))
+}
+
 /** 그 함수를 CREATE OR REPLACE 하는 마지막 migration 의 정의 본문(파일명 순서). */
 function latestDefinition(fn: string): { file: string; sql: string; body: string } {
   const files = readdirSync(MIGRATIONS).filter((f) => f.endsWith('.sql')).sort()
@@ -43,7 +63,7 @@ function latestDefinition(fn: string): { file: string; sql: string; body: string
     const sql = readFileSync(path.join(MIGRATIONS, file), 'utf8').replace(/\r\n/g, '\n')
     const re = new RegExp(`CREATE OR REPLACE FUNCTION public\\.${fn}\\(`, 'g')
     let m: RegExpExecArray | null
-    while ((m = re.exec(sql))) found = { file, sql, body: sql.slice(m.index) }
+    while ((m = re.exec(sql))) found = { file, sql, body: functionBody(sql, m.index) }
   }
   if (!found) throw new Error(`${fn} 정의를 migration 에서 찾지 못했다`)
   return found
@@ -124,8 +144,18 @@ const availRows = availR.rows
 
 describe('article_practice_items ↔ article_practice_availability — 같은 검수 허용 목록(migration 정본)', () => {
   it('최신 정의 파일(파일명 순서 마지막 CREATE OR REPLACE)', () => {
-    expect(items.file).toBe('20261029035740_voa_getter_add_title_item.sql')
-    expect(availability.file).toBe('20261029035740_voa_getter_add_title_item.sql')
+    // T-0504 — 특정 파일명 고정은 새 승인 migration 이 생길 때마다 낡는다(20261029035740 → 20261101033834_dishup…).
+    //   실제 migration 목록에서 그 함수를 정의하는 마지막 파일에 결속하고, 두 함수가 같은 파일에서 함께 갱신됐는지,
+    //   그 파일이 이미 검수된 정의(20261029035740)보다 앞서지 않는지만 고정한다.
+    const itemsFiles = definingFiles('article_practice_items')
+    const availFiles = definingFiles('article_practice_availability')
+    expect(items.file).toBe(itemsFiles.at(-1))
+    expect(availability.file).toBe(availFiles.at(-1))
+    expect(items.file).toBe(availability.file)
+    expect(items.file >= '20261029035740_voa_getter_add_title_item.sql').toBe(true)
+    // 정의 본문은 그 함수 하나다(다른 함수의 정의가 섞이지 않는다)
+    expect(items.body.match(/CREATE OR REPLACE FUNCTION/g)).toHaveLength(1)
+    expect(availability.body.match(/CREATE OR REPLACE FUNCTION/g)).toHaveLength(1)
   })
   it('reviewed 6열 · 같은 행 수', () => {
     expect(itemsR.cols).toEqual(COLS)
