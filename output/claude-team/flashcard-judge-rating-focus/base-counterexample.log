@@ -1,0 +1,86 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+◇ injected env (0) from ..\..\.env.local // tip: ⌁ auth for agents [www.vestauth.com]
+◇ injected env (0) from .env.local // tip: ◈ encrypted .env [www.dotenvx.com]
+
+[7m[1m[36m RUN [39m[22m[27m [36mv1.6.1[39m [90mD:/workspace/vocaflow-flashcard-judge-focus/apps/web[39m
+
+ [33m❯[39m src/components/flashcard/__tests__/judge-rating-focus.test.tsx [2m ([22m[2m7 tests[22m [2m|[22m [31m3 failed[39m [2m|[22m [33m2 skipped[39m[2m)[22m[33m 2903[2mms[22m[39m
+[31m   [33m❯[31m src/components/flashcard/__tests__/judge-rating-focus.test.tsx[2m > [22m판정 · 평가 뒤 초점이 body 로 떨어지지 않는다[2m > [22m(a) 「떠올랐어요」 Enter → 초점이 첫 평가 단추(몰라요)[39m
+[31m     → expected 'BODY' to be 'BUTTON' // Object.is equality[39m
+[31m   [33m❯[31m src/components/flashcard/__tests__/judge-rating-focus.test.tsx[2m > [22m판정 · 평가 뒤 초점이 body 로 떨어지지 않는다[2m > [22m(b) 평가 Enter → 다음 카드의 「아직이에요」[39m
+[31m     → expected 'BODY' to be 'BUTTON' // Object.is equality[39m
+[31m   [33m❯[31m src/components/flashcard/__tests__/judge-rating-focus.test.tsx[2m > [22m판정 · 평가 뒤 초점이 body 로 떨어지지 않는다[2m > [22m(e) 누를 때마다 onJudge 정확히 1회 — 초점 이동은 판정을 만들지 않는다[39m
+[31m     → expected { judged: [ 'yes' ], rated: [] } to deeply equal { judged: [ 'yes' ], …(1) }[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[1m[7m Failed Tests 3 [27m[22m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/components/flashcard/__tests__/judge-rating-focus.test.tsx[2m > [22m판정 · 평가 뒤 초점이 body 로 떨어지지 않는다[2m > [22m(a) 「떠올랐어요」 Enter → 초점이 첫 평가 단추(몰라요)
+[31m[1mAssertionError[22m: expected 'BODY' to be 'BUTTON' // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- BUTTON[39m
+[31m+ BODY[39m
+
+[36m [2m❯[22m src/components/flashcard/__tests__/judge-rating-focus.test.tsx:[2m115:19[22m[39m
+    [90m113| [39m    [35mawait[39m [34msettle[39m()
+    [90m114| [39m    [35mconst[39m a [33m=[39m [35mawait[39m [34mactive[39m()
+    [90m115| [39m    [34mexpect[39m(a[33m.[39mtag)[33m.[39m[34mtoBe[39m([32m'BUTTON'[39m)
+    [90m   | [39m                  [31m^[39m
+    [90m116| [39m    [34mexpect[39m(a[33m.[39mtext)[33m.[39m[34mtoContain[39m([32m'몰라요'[39m)
+    [90m117| [39m  })
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/components/flashcard/__tests__/judge-rating-focus.test.tsx[2m > [22m판정 · 평가 뒤 초점이 body 로 떨어지지 않는다[2m > [22m(b) 평가 Enter → 다음 카드의 「아직이에요」
+[31m[1mAssertionError[22m: expected 'BODY' to be 'BUTTON' // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- BUTTON[39m
+[31m+ BODY[39m
+
+[36m [2m❯[22m src/components/flashcard/__tests__/judge-rating-focus.test.tsx:[2m128:19[22m[39m
+    [90m126| [39m    [34mexpect[39m([35mawait[39m page[33m.[39m[34mlocator[39m([32m'#card'[39m)[33m.[39m[34minnerText[39m())[33m.[39m[34mtoBe[39m([32m'card 2'[39m)
+    [90m127| [39m    [35mconst[39m a [33m=[39m [35mawait[39m [34mactive[39m()
+    [90m128| [39m    [34mexpect[39m(a[33m.[39mtag)[33m.[39m[34mtoBe[39m([32m'BUTTON'[39m)
+    [90m   | [39m                  [31m^[39m
+    [90m129| [39m    [34mexpect[39m(a[33m.[39mtext)[33m.[39m[34mtoBe[39m([32m'아직이에요'[39m)
+    [90m130| [39m  })
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/components/flashcard/__tests__/judge-rating-focus.test.tsx[2m > [22m판정 · 평가 뒤 초점이 body 로 떨어지지 않는다[2m > [22m(e) 누를 때마다 onJudge 정확히 1회 — 초점 이동은 판정을 만들지 않는다
+[31m[1mAssertionError[22m: expected { judged: [ 'yes' ], rated: [] } to deeply equal { judged: [ 'yes' ], …(1) }[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  Object {[22m
+[2m    "judged": Array [[22m
+[2m      "yes",[22m
+[2m    ],[22m
+[32m-   "rated": Array [[39m
+[32m-     "again",[39m
+[32m-   ],[39m
+[31m+   "rated": Array [],[39m
+[2m  }[22m
+
+[36m [2m❯[22m src/components/flashcard/__tests__/judge-rating-focus.test.tsx:[2m163:28[22m[39m
+    [90m161| [39m    [35mawait[39m [34msettle[39m()
+    [90m162| [39m    [35mawait[39m page[33m.[39m[34mwaitForTimeout[39m([34m300[39m)
+    [90m163| [39m    [34mexpect[39m([35mawait[39m [34mcounts[39m())[33m.[39m[34mtoEqual[39m({ judged[33m:[39m [[32m'yes'[39m][33m,[39m rated[33m:[39m [[32m'again'[39m]…
+    [90m   | [39m                           [31m^[39m
+    [90m164| [39m    [34mexpect[39m(pageErrors)[33m.[39m[34mtoEqual[39m([])
+    [90m165| [39m  })
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯[22m[39m
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m3 failed[39m[22m[2m | [22m[1m[32m2 passed[39m[22m[2m | [22m[33m2 skipped[39m[90m (7)[39m
+[2m   Start at [22m 18:30:40
+[2m   Duration [22m 3.96s[2m (transform 33ms, setup 0ms, collect 366ms, tests 2.90s, environment 0ms, prepare 126ms)[22m
+
+exit=1

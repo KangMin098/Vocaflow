@@ -1,0 +1,20 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+◇ injected env (0) from ..\..\.env.local // tip: ⌘ multiple files { path: ['.env.local', '.env'] }
+◇ injected env (0) from .env.local // tip: ⌘ suppress logs { quiet: true }
+
+[7m[1m[36m RUN [39m[22m[27m [36mv1.6.1[39m [90mD:/workspace/vocaflow-flashcard-judge-focus/apps/web[39m
+
+[90mstdout[2m | src/components/flashcard/__tests__/judge-rating-focus.test.tsx[2m > [22m[2m(f) PC — 실제 앱 CSS 자동 초점 단추[2m > [22m[2m1280px — 초점 링 · 44px · 가로 넘침 0 · 페이지 오류 0[22m[39m
+[pc 1280] {"text":"1몰라요1분 후","w":129,"h":104.5,"ring":true,"overflow":false}
+
+[90mstdout[2m | src/components/flashcard/__tests__/judge-rating-focus.test.tsx[2m > [22m[2m(f) PC — 실제 앱 CSS 자동 초점 단추[2m > [22m[2m1440px — 초점 링 · 44px · 가로 넘침 0 · 페이지 오류 0[22m[39m
+[pc 1440] {"text":"1몰라요1분 후","w":129,"h":104.5,"ring":true,"overflow":false}
+
+ [32m✓[39m src/components/flashcard/__tests__/judge-rating-focus.test.tsx [2m ([22m[2m7 tests[22m[2m)[22m[33m 4791[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m7 passed[39m[22m[90m (7)[39m
+[2m   Start at [22m 18:33:10
+[2m   Duration [22m 6.18s[2m (transform 42ms, setup 0ms, collect 533ms, tests 4.79s, environment 0ms, prepare 172ms)[22m
+
+exit=0
