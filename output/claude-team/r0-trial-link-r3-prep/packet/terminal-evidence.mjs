@@ -1,4 +1,4 @@
-// output/claude-team/r0-trial-link-pilot-r3-prep/packet/terminal-evidence.mjs
+// output/claude-team/r0-trial-link-r3-prep/packet/terminal-evidence.mjs
 //
 // R3 (R0-TRIAL-LINK-R3-BOUNDARY-PROOF-PREP-20261102) — 실행 경로의 끝 증거. run.pilot.mjs 와 합성 시험이 같은 코드를 쓴다.
 //   R2 결함: RECORD 403 에서 멈췄을 때 결과에 종료 시각 · 최종 수집기 계수가 없어 경계 검증을 할 수 없었다.

@@ -13,7 +13,7 @@
     "app_trial_navigation": false
   },
   "tests": {
-    "command": "node --test output/claude-team/r0-trial-link-pilot-r3-prep/r3-prep.test.mjs",
+    "command": "node --test output/claude-team/r0-trial-link-r3-prep/r3-prep.test.mjs",
     "exit": 0,
     "tests": 10,
     "pass": 10,
@@ -40,16 +40,17 @@
     "run.pilot.mjs": "0a100ceb5c1b239b3da76d8a1838d904cc54df74bf91591d86522b2afcde18b8",
     "scope.pilot.json": "dc3c876666c65d97d947ef0a4e2a174759093d4bc4b840651a10c948825bc41e",
     "start-server.pilot.mjs": "363aecaa16745d1cabdbff38ba6507b66b71130d0fca6ef6a2de6656d6ea381b",
-    "terminal-evidence.mjs": "08d38f409bfbf7bd72c74019626d6034fa09f84fc65d31e5a6d53de40242b678",
-    "verify-core.mjs": "58546624231004d8f68234f51bb952eac992a3ec815ee2c3fbcd10b10baa3bfb",
-    "verify.pilot.mjs": "1401800e63fed3c77a5096e19b4b20b3c8ae7f4a466a9f74e330d57715c97acd"
+    "terminal-evidence.mjs": "f75e886c0feb1d716c0754b58e52fbd0d9d4593eb36c70779630f75021682405",
+    "verify-core.mjs": "0675167ae18bd91c3418bb406122cc1f30014d157138feddc57a03b1e35a78a0",
+    "verify.pilot.mjs": "00b18f1aeab5eda85a1d87e1d83eb5f6f8e786903feaf21efdcec356c5bc758a"
   },
-  "test_sha256": "332c2a4a370cc3188e7c07d9a24804cb5653e56a33fcf630dc761a0915a5f12e",
+  "test_sha256": "5bc0f0fe91880659577edf813b3b7b4dd6d404940ea31dcbabf5322b9bbeb75e",
   "execution_chain": [
     "Root independent prep review",
     "T-0378 formally integrated in main",
     "fresh exact user grant for these R3 hashes",
     "one real pilot, no automatic retry",
     "Root after-snapshot and verification"
-  ]
+  ],
+  "path_amendment": "C1 path-only: moved from output/claude-team/r0-trial-link-pilot-r3-prep/ (93c610d1) to the registered output/claude-team/r0-trial-link-r3-prep/; only first-line path comments and these hashes changed"
 }

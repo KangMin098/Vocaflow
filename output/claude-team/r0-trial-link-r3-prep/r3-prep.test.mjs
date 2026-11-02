@@ -1,7 +1,7 @@
-// output/claude-team/r0-trial-link-pilot-r3-prep/r3-prep.test.mjs
+// output/claude-team/r0-trial-link-r3-prep/r3-prep.test.mjs
 //
 // T-0383 합성 시험 — 순수 픽스처만. 실제 Auth · DB · dev 네트워크 · 비밀 설정 · 앱 체험 이동 없음.
-//   node --test output/claude-team/r0-trial-link-pilot-r3-prep/r3-prep.test.mjs
+//   node --test output/claude-team/r0-trial-link-r3-prep/r3-prep.test.mjs
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'

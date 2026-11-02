@@ -1,4 +1,4 @@
-// output/claude-team/r0-trial-link-pilot-r3-prep/packet/verify-core.mjs
+// output/claude-team/r0-trial-link-r3-prep/packet/verify-core.mjs
 //
 // R3 — R2 verify.pilot.mjs 의 판정을 순수 함수로 옮기고, 중간 멈춤을 전체 흐름 PASS 와 따로 보고한다.
 //   전체 흐름(브라우저 흐름 PASS)일 때: R2 와 같은 정확 경계(새 표 ins5 · upd8 · del0, funnel ≤ 7, 다른 표 0).
