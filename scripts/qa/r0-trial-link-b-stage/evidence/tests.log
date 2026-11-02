@@ -1,0 +1,35 @@
+▶ B-stage diagnostics — successful fake sequence
+  ✔ all seven substages complete in order, once each, no retry (5.2149ms)
+✔ B-stage diagnostics — successful fake sequence (6.0847ms)
+▶ B-stage diagnostics — each substage failure (rejection with closed kind)
+  ✔ context-create rejects → failedSubstage=context-create, lastCompleted=null, later substages not called (1.7772ms)
+  ✔ page-create rejects → failedSubstage=page-create, lastCompleted=context-create, later substages not called (0.5618ms)
+  ✔ login-navigation rejects → failedSubstage=login-navigation, lastCompleted=page-create, later substages not called (0.4494ms)
+  ✔ email-fill rejects → failedSubstage=email-fill, lastCompleted=login-navigation, later substages not called (0.6043ms)
+  ✔ password-fill rejects → failedSubstage=password-fill, lastCompleted=email-fill, later substages not called (0.419ms)
+  ✔ submit rejects → failedSubstage=submit, lastCompleted=password-fill, later substages not called (0.6295ms)
+  ✔ grant-wait rejects → failedSubstage=grant-wait, lastCompleted=submit, later substages not called (1.3066ms)
+  ✔ synchronous throw is captured the same way (0.6391ms)
+  ✔ unknown or missing kind → unclassified (raw kind never recorded) (0.5878ms)
+✔ B-stage diagnostics — each substage failure (rejection with closed kind) (7.6468ms)
+▶ B-stage diagnostics — timeout vs late response
+  ✔ hang → timeout at the budget, no late response observed (0.7828ms)
+  ✔ success arriving after the budget → terminal timeout; late success counted, not used (0.5081ms)
+  ✔ rejection arriving after the budget → timeout; counted as lateRejections (0.4327ms)
+  ✔ late response beyond the grace window is not observed (still timeout) (0.4023ms)
+  ✔ response exactly within budget (budget - 1) → completes (0.3366ms)
+✔ B-stage diagnostics — timeout vs late response (2.6908ms)
+▶ B-stage diagnostics — budgets and allowlist
+  ✔ collector budgets are not relaxed: a lower budget is refused, unknown substage refused (0.6447ms)
+  ✔ validator rejects extra keys, raw strings and unknown enums (0.2719ms)
+  ✔ closed enums are the documented ones (0.141ms)
+  ✔ network trap really counts (sanity): a fetch inside the trap is counted and blocked (0.2404ms)
+✔ B-stage diagnostics — budgets and allowlist (1.4981ms)
+ℹ tests 19
+ℹ suites 4
+ℹ pass 19
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 118.9137
