@@ -47,6 +47,11 @@ export interface Leaderboard {
   playerCount: number
   /** 내 행 (상위 밖이어도 RPC 가 함께 돌려준다) */
   me: LeaderboardRow | null
+  /**
+   * 조회 실패(RPC 오류 · 예외 · 배열 아님) — 이때의 빈 rows 는 「기록 없음」이 아니다(T-0515).
+   * 성공한 빈 순위표에는 붙지 않는다.
+   */
+  failed?: true
 }
 
 interface RawLeaderboardRow {
@@ -63,8 +68,9 @@ interface RawLeaderboardRow {
 /**
  * 게임 하나의 순위표.
  *
- * RPC 가 없거나(마이그레이션 미적용) 실패하면 **빈 순위표**를 준다 — 던지지 않는다.
+ * RPC 가 없거나(마이그레이션 미적용) 실패하면 `failed: true` 인 빈 순위표를 준다 — 던지지 않는다.
  * 랭킹은 부가 기능이라, 이것 때문에 게임 허브가 통째로 죽으면 안 된다.
+ * 화면은 `failed` 를 보고 「기록이 아직 없어요」 대신 「불러오지 못했어요」를 말한다(T-0515).
  */
 export async function fetchLeaderboard(
   client: SupabaseClient,
@@ -72,14 +78,14 @@ export async function fetchLeaderboard(
   period: RankPeriod = 'week',
   limit = 10,
 ): Promise<Leaderboard> {
-  const empty: Leaderboard = { module, period, rows: [], playerCount: 0, me: null }
+  const unavailable: Leaderboard = { module, period, rows: [], playerCount: 0, me: null, failed: true }
   try {
     const { data, error } = await client.rpc('game_leaderboard', {
       p_module: module,
       p_period: period,
       p_limit: limit,
     })
-    if (error || !Array.isArray(data)) return empty
+    if (error || !Array.isArray(data)) return unavailable
 
     const rows: LeaderboardRow[] = (data as RawLeaderboardRow[]).map((r) => ({
       rank: r.rank,
@@ -98,7 +104,7 @@ export async function fetchLeaderboard(
       me: rows.find((r) => r.isMe) ?? null,
     }
   } catch {
-    return empty
+    return unavailable
   }
 }
 

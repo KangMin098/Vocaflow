@@ -1,0 +1,206 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+◇ injected env (0) from ..\..\.env.local // tip: ⌁ auth for agents [www.vestauth.com]
+◇ injected env (0) from .env.local // tip: ◈ encrypted .env [www.dotenvx.com]
+
+[7m[1m[36m RUN [39m[22m[27m [36mv1.6.1[39m [90mD:/workspace/vocaflow-ranking-board-read/apps/web[39m
+
+ [33m❯[39m src/app/(main)/arcade/ranking/__tests__/ranking-board-unavailable.test.tsx [2m ([22m[2m8 tests[22m [2m|[22m [31m7 failed[39m[2m)[22m[90m 41[2mms[22m[39m
+[31m   [33m❯[31m src/app/(main)/arcade/ranking/__tests__/ranking-board-unavailable.test.tsx[2m > [22m섞인 결과 — 실패 순위표만 실패로, 나머지 · 요약은 그대로[2m > [22mcascade 행 · ghost-race 오류 · word-economy 예외 · 나머지 진짜 빈 순위표[39m
+[31m     → expected '<section class="rk" aria-label="Ghost…' to match /role="status"[^>]*data-testid="rankin…/[39m
+[31m   [33m❯[31m src/app/(main)/arcade/ranking/__tests__/ranking-board-unavailable.test.tsx[2m > [22m섞인 결과 — 실패 순위표만 실패로, 나머지 · 요약은 그대로[2m > [22m배열 아님 → 실패 표시[39m
+[31m     → expected '<section class="rk" aria-label="Casca…' to contain 'ranking-board-unavailable'[39m
+[31m   [33m❯[31m src/app/(main)/arcade/ranking/__tests__/ranking-board-unavailable.test.tsx[2m > [22m기간 정규화 · 진짜 빈 상태 그대로[2m > [22mperiod=all → 실패 순위표의 다시 불러오기는 ?period=all[39m
+[31m     → expected '' to contain 'href="/arcade/ranking?period=all"'[39m
+[31m   [33m❯[31m src/app/(main)/arcade/ranking/__tests__/ranking-board-unavailable.test.tsx[2m > [22m기간 정규화 · 진짜 빈 상태 그대로[2m > [22mperiod=week → 실패 순위표의 다시 불러오기는 ?period=week[39m
+[31m     → expected '' to contain 'href="/arcade/ranking?period=week"'[39m
+[31m   [33m❯[31m src/app/(main)/arcade/ranking/__tests__/ranking-board-unavailable.test.tsx[2m > [22m기간 정규화 · 진짜 빈 상태 그대로[2m > [22mperiod=month → 실패 순위표의 다시 불러오기는 ?period=month[39m
+[31m     → expected '' to contain 'href="/arcade/ranking?period=month"'[39m
+[31m   [33m❯[31m src/app/(main)/arcade/ranking/__tests__/ranking-board-unavailable.test.tsx[2m > [22m기간 정규화 · 진짜 빈 상태 그대로[2m > [22mperiod=bogus → 실패 순위표의 다시 불러오기는 ?period=week[39m
+[31m     → expected '' to contain 'href="/arcade/ranking?period=week"'[39m
+[31m   [33m❯[31m src/app/(main)/arcade/ranking/__tests__/ranking-board-unavailable.test.tsx[2m > [22m기간 정규화 · 진짜 빈 상태 그대로[2m > [22mperiod=undefined → 실패 순위표의 다시 불러오기는 ?period=week[39m
+[31m     → expected '' to contain 'href="/arcade/ranking?period=week"'[39m
+ [33m❯[39m src/lib/game/__tests__/leaderboard-read-failure.test.ts [2m ([22m[2m5 tests[22m [2m|[22m [31m3 failed[39m[2m)[22m[90m 14[2mms[22m[39m
+[31m   [33m❯[31m src/lib/game/__tests__/leaderboard-read-failure.test.ts[2m > [22mfetchLeaderboard — 조회 실패[2m > [22mRPC 오류 → failed:true[39m
+[31m     → expected { module: 'cascade', …(4) } to deeply equal { module: 'cascade', …(5) }[39m
+[31m   [33m❯[31m src/lib/game/__tests__/leaderboard-read-failure.test.ts[2m > [22mfetchLeaderboard — 조회 실패[2m > [22m예외(throw) → failed:true[39m
+[31m     → expected { module: 'cascade', …(4) } to deeply equal { module: 'cascade', …(5) }[39m
+[31m   [33m❯[31m src/lib/game/__tests__/leaderboard-read-failure.test.ts[2m > [22mfetchLeaderboard — 조회 실패[2m > [22m배열 아님 → failed:true[39m
+[31m     → expected { module: 'cascade', …(4) } to deeply equal { module: 'cascade', …(5) }[39m
+
+[31m⎯⎯⎯⎯⎯⎯[1m[7m Failed Tests 10 [27m[22m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/lib/game/__tests__/leaderboard-read-failure.test.ts[2m > [22mfetchLeaderboard — 조회 실패[2m > [22mRPC 오류 → failed:true
+[31m[1mAssertionError[22m: expected { module: 'cascade', …(4) } to deeply equal { module: 'cascade', …(5) }[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  Object {[22m
+[32m-   "failed": true,[39m
+[2m    "me": null,[22m
+[2m    "module": "cascade",[22m
+[2m    "period": "week",[22m
+[2m    "playerCount": 0,[22m
+[2m    "rows": Array [],[22m
+[2m  }[22m
+
+[36m [2m❯[22m src/lib/game/__tests__/leaderboard-read-failure.test.ts:[2m17:127[22m[39m
+    [90m 15| [39m  [34mit[39m([32m'RPC 오류 → failed:true'[39m[33m,[39m [35masync[39m () [33m=>[39m {
+    [90m 16| [39m    calls [33m=[39m []
+    [90m 17| [39m    [34mexpect[39m([35mawait[39m [34mfetchLeaderboard[39m([34mclient[39m([35masync[39m () [33m=>[39m ({ data[33m:[39m [35mnull[39m[33m,[39m er…
+    [90m   | [39m                                                                                                                              [31m^[39m
+    [90m 18| [39m    [34mexpect[39m(calls)[33m.[39m[34mtoEqual[39m([[[32m'game_leaderboard'[39m[33m,[39m { p_module[33m:[39m [32m'cascade'[39m[33m,[39m…
+    [90m 19| [39m  })
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/10]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/lib/game/__tests__/leaderboard-read-failure.test.ts[2m > [22mfetchLeaderboard — 조회 실패[2m > [22m예외(throw) → failed:true
+[31m[1mAssertionError[22m: expected { module: 'cascade', …(4) } to deeply equal { module: 'cascade', …(5) }[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  Object {[22m
+[32m-   "failed": true,[39m
+[2m    "me": null,[22m
+[2m    "module": "cascade",[22m
+[2m    "period": "week",[22m
+[2m    "playerCount": 0,[22m
+[2m    "rows": Array [],[22m
+[2m  }[22m
+
+[36m [2m❯[22m src/lib/game/__tests__/leaderboard-read-failure.test.ts:[2m21:114[22m[39m
+    [90m 19| [39m  })
+    [90m 20| [39m  [34mit[39m([32m'예외(throw) → failed:true'[39m[33m,[39m [35masync[39m () [33m=>[39m {
+    [90m 21| [39m    [34mexpect[39m([35mawait[39m [34mfetchLeaderboard[39m([34mclient[39m([35masync[39m () [33m=>[39m { [35mthrow[39m [33mError[39m([32m'Fa[39m…
+    [90m   | [39m                                                                                                                 [31m^[39m
+    [90m 22| [39m  })
+    [90m 23| [39m  [34mit[39m([32m'배열 아님 → failed:true'[39m[33m,[39m [35masync[39m () [33m=>[39m {
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/10]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/lib/game/__tests__/leaderboard-read-failure.test.ts[2m > [22mfetchLeaderboard — 조회 실패[2m > [22m배열 아님 → failed:true
+[31m[1mAssertionError[22m: expected { module: 'cascade', …(4) } to deeply equal { module: 'cascade', …(5) }[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  Object {[22m
+[32m-   "failed": true,[39m
+[2m    "me": null,[22m
+[2m    "module": "cascade",[22m
+[2m    "period": "week",[22m
+[2m    "playerCount": 0,[22m
+[2m    "rows": Array [],[22m
+[2m  }[22m
+
+[36m [2m❯[22m src/lib/game/__tests__/leaderboard-read-failure.test.ts:[2m24:113[22m[39m
+    [90m 22| [39m  })
+    [90m 23| [39m  [34mit[39m([32m'배열 아님 → failed:true'[39m[33m,[39m [35masync[39m () [33m=>[39m {
+    [90m 24| [39m    [34mexpect[39m([35mawait[39m [34mfetchLeaderboard[39m([34mclient[39m([35masync[39m () [33m=>[39m ({ data[33m:[39m { x[33m:[39m [34m1[39m }…
+    [90m   | [39m                                                                                                                [31m^[39m
+    [90m 25| [39m  })
+    [90m 26| [39m})
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/10]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/app/(main)/arcade/ranking/__tests__/ranking-board-unavailable.test.tsx[2m > [22m섞인 결과 — 실패 순위표만 실패로, 나머지 · 요약은 그대로[2m > [22mcascade 행 · ghost-race 오류 · word-economy 예외 · 나머지 진짜 빈 순위표
+[31m[1mAssertionError[22m: expected '<section class="rk" aria-label="Ghost…' to match /role="status"[^>]*data-testid="rankin…/[39m
+
+[32m- Expected:[39m 
+/role="status"[^>]*data-testid="ranking-board-unavailable"/
+
+[31m+ Received:[39m 
+"<section class=\"rk\" aria-label=\"Ghost Race 순위표\"><header class=\"rk-head\"><span class=\"rk-mark\" aria-hidden=\"true\"><svg viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M9 6v20\"></path><path d=\"M9 7h13l-3 4 3 4H9\"></path><path d=\"M4 14h3M3 19h4\" opacity=\".6\"></path></svg></span><h3 class=\"rk-title\">Ghost Race</h3></header><p class=\"rk-empty\">이번 달 기록이 아직 없어요 — 첫 기록을 남기면 여기 올라옵니다.</p></section>"
+
+[36m [2m❯[22m src/app/(main)/arcade/ranking/__tests__/ranking-board-unavailable.test.tsx:[2m70:17[22m[39m
+    [90m 68| [39m    [35mfor[39m ([35mconst[39m name [35mof[39m [[32m'Ghost Race'[39m[33m,[39m [32m'Word Economy'[39m]) {
+    [90m 69| [39m      [35mconst[39m b [33m=[39m [34mboard[39m(html[33m,[39m name)
+    [90m 70| [39m      [34mexpect[39m(b)[33m.[39m[34mtoMatch[39m([36m/role="status"[^>]*data-testid="ranking-board-[39m…
+    [90m   | [39m                [31m^[39m
+    [90m 71| [39m      [34mexpect[39m(b)[33m.[39mnot[33m.[39m[34mtoContain[39m([33mFIRST[39m)
+    [90m 72| [39m      [34mexpect[39m(b)[33m.[39mnot[33m.[39m[34mtoContain[39m([32m'참가자'[39m)
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/10]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/app/(main)/arcade/ranking/__tests__/ranking-board-unavailable.test.tsx[2m > [22m섞인 결과 — 실패 순위표만 실패로, 나머지 · 요약은 그대로[2m > [22m배열 아님 → 실패 표시
+[31m[1mAssertionError[22m: expected '<section class="rk" aria-label="Casca…' to contain 'ranking-board-unavailable'[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- ranking-board-unavailable[39m
+[31m+ <section class="rk" aria-label="Cascade 순위표"><header class="rk-head"><span class="rk-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12c2.5-2 4.5-2 7 0s4.5 2 7 0 4.5-2 7 0"></path><path d="M5 18c2.5-2 4.5-2 7 0s4.5 2 7 0 4.5-2 7 0" opacity=".7"></path><path d="M5 24c2.5-2 4.5-2 7 0s4.5 2 7 0 4.5-2 7 0" opacity=".45"></path></svg></span><h3 class="rk-title">Cascade</h3></header><p class="rk-empty">이번 주 기록이 아직 없어요 — 첫 기록을 남기면 여기 올라옵니다.</p></section>[39m
+
+[36m [2m❯[22m src/app/(main)/arcade/ranking/__tests__/ranking-board-unavailable.test.tsx:[2m89:15[22m[39m
+    [90m 87| [39m    [34mplan[39m({ cascade[33m:[39m [32m'nonarray'[39m })
+    [90m 88| [39m    [35mconst[39m b [33m=[39m [34mboard[39m([35mawait[39m [34mrender[39m([32m'week'[39m)[33m,[39m [32m'Cascade'[39m)
+    [90m 89| [39m    [34mexpect[39m(b)[33m.[39m[34mtoContain[39m([32m'ranking-board-unavailable'[39m)
+    [90m   | [39m              [31m^[39m
+    [90m 90| [39m    [34mexpect[39m(b)[33m.[39mnot[33m.[39m[34mtoContain[39m([33mFIRST[39m)
+    [90m 91| [39m  })
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/10]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/app/(main)/arcade/ranking/__tests__/ranking-board-unavailable.test.tsx[2m > [22m기간 정규화 · 진짜 빈 상태 그대로[2m > [22mperiod=all → 실패 순위표의 다시 불러오기는 ?period=all
+[31m[1mAssertionError[22m: expected '' to contain 'href="/arcade/ranking?period=all"'[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- href="/arcade/ranking?period=all"[39m
+
+[36m [2m❯[22m src/app/(main)/arcade/ranking/__tests__/ranking-board-unavailable.test.tsx:[2m99:26[22m[39m
+    [90m 97| [39m      [34mplan[39m({ cascade[33m:[39m [32m'error'[39m })
+    [90m 98| [39m      [35mconst[39m b [33m=[39m [34mboard[39m([35mawait[39m [34mrender[39m(given)[33m,[39m [32m'Cascade'[39m)
+    [90m 99| [39m      [34mexpect[39m([34mretryOf[39m(b))[33m.[39m[34mtoContain[39m([32m`href="/arcade/ranking?period=[39m[36m${[39mnor…
+    [90m   | [39m                         [31m^[39m
+    [90m100| [39m      [34mexpect[39m(h[33m.[39mperiods[33m.[39m[34mevery[39m((p) [33m=>[39m p [33m===[39m normalized))[33m.[39m[34mtoBe[39m([35mtrue[39m)
+    [90m101| [39m    })
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/10]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/app/(main)/arcade/ranking/__tests__/ranking-board-unavailable.test.tsx[2m > [22m기간 정규화 · 진짜 빈 상태 그대로[2m > [22mperiod=week → 실패 순위표의 다시 불러오기는 ?period=week
+[31m[1m[7m FAIL [27m[22m[39m src/app/(main)/arcade/ranking/__tests__/ranking-board-unavailable.test.tsx[2m > [22m기간 정규화 · 진짜 빈 상태 그대로[2m > [22mperiod=bogus → 실패 순위표의 다시 불러오기는 ?period=week
+[31m[1m[7m FAIL [27m[22m[39m src/app/(main)/arcade/ranking/__tests__/ranking-board-unavailable.test.tsx[2m > [22m기간 정규화 · 진짜 빈 상태 그대로[2m > [22mperiod=undefined → 실패 순위표의 다시 불러오기는 ?period=week
+[31m[1mAssertionError[22m: expected '' to contain 'href="/arcade/ranking?period=week"'[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- href="/arcade/ranking?period=week"[39m
+
+[36m [2m❯[22m src/app/(main)/arcade/ranking/__tests__/ranking-board-unavailable.test.tsx:[2m99:26[22m[39m
+    [90m 97| [39m      [34mplan[39m({ cascade[33m:[39m [32m'error'[39m })
+    [90m 98| [39m      [35mconst[39m b [33m=[39m [34mboard[39m([35mawait[39m [34mrender[39m(given)[33m,[39m [32m'Cascade'[39m)
+    [90m 99| [39m      [34mexpect[39m([34mretryOf[39m(b))[33m.[39m[34mtoContain[39m([32m`href="/arcade/ranking?period=[39m[36m${[39mnor…
+    [90m   | [39m                         [31m^[39m
+    [90m100| [39m      [34mexpect[39m(h[33m.[39mperiods[33m.[39m[34mevery[39m((p) [33m=>[39m p [33m===[39m normalized))[33m.[39m[34mtoBe[39m([35mtrue[39m)
+    [90m101| [39m    })
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/10]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/app/(main)/arcade/ranking/__tests__/ranking-board-unavailable.test.tsx[2m > [22m기간 정규화 · 진짜 빈 상태 그대로[2m > [22mperiod=month → 실패 순위표의 다시 불러오기는 ?period=month
+[31m[1mAssertionError[22m: expected '' to contain 'href="/arcade/ranking?period=month"'[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- href="/arcade/ranking?period=month"[39m
+
+[36m [2m❯[22m src/app/(main)/arcade/ranking/__tests__/ranking-board-unavailable.test.tsx:[2m99:26[22m[39m
+    [90m 97| [39m      [34mplan[39m({ cascade[33m:[39m [32m'error'[39m })
+    [90m 98| [39m      [35mconst[39m b [33m=[39m [34mboard[39m([35mawait[39m [34mrender[39m(given)[33m,[39m [32m'Cascade'[39m)
+    [90m 99| [39m      [34mexpect[39m([34mretryOf[39m(b))[33m.[39m[34mtoContain[39m([32m`href="/arcade/ranking?period=[39m[36m${[39mnor…
+    [90m   | [39m                         [31m^[39m
+    [90m100| [39m      [34mexpect[39m(h[33m.[39mperiods[33m.[39m[34mevery[39m((p) [33m=>[39m p [33m===[39m normalized))[33m.[39m[34mtoBe[39m([35mtrue[39m)
+    [90m101| [39m    })
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/10]⎯[22m[39m
+
+[2m Test Files [22m [1m[31m2 failed[39m[22m[90m (2)[39m
+[2m      Tests [22m [1m[31m10 failed[39m[22m[2m | [22m[1m[32m3 passed[39m[22m[90m (13)[39m
+[2m   Start at [22m 00:02:04
+[2m   Duration [22m 1.17s[2m (transform 112ms, setup 0ms, collect 209ms, tests 55ms, environment 0ms, prepare 268ms)[22m
+
+exit=1

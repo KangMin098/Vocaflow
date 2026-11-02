@@ -63,7 +63,18 @@ export default function RankingBoard({
         </nav>
       )}
 
-      {rows.length === 0 ? (
+      {board.failed ? (
+        // 조회 실패는 「기록 없음 · 첫 기록」이 아니다(T-0515). 같은 기간 문서를 새로 받는 기본 a — 같은 주소의 Next Link 는 다시 읽지 않는다(T-0418)
+        <div className="rk-failed">
+          <p role="status" className="rk-empty" data-testid="ranking-board-unavailable">
+            지금은 이 순위표를 불러오지 못했어요 — 기록이 없다는 뜻은 아니에요.
+          </p>
+          {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- 같은 주소 재요청이 목적이다: 클라이언트 전환은 서버 조회를 다시 하지 않는다 */}
+          <a href={`${basePath}?period=${period}`} className="rk-retry" data-testid="ranking-board-retry">
+            다시 불러오기
+          </a>
+        </div>
+      ) : rows.length === 0 ? (
         <p className="rk-empty">{sampleNote(0, period)}</p>
       ) : (
         <>
@@ -157,6 +168,13 @@ export const RANKING_CSS = `
   margin:11px 0 0; font-size:11.5px; line-height:1.6; color: rgba(255,255,255,.46);
 }
 .rk-empty{ margin:0; }
+.rk-failed{ display:grid; gap:10px; justify-items:start; }
+.rk-retry{
+  display:inline-flex; align-items:center; min-height:44px; padding:0 14px; border-radius:10px;
+  border:1px solid rgba(255,255,255,.18); color: rgba(255,255,255,.9); text-decoration:none; font-size:12.5px; font-weight:620;
+}
+.rk-retry:hover{ border-color: rgba(255,255,255,.34); background: rgba(255,255,255,.05); }
+.rk-retry:focus-visible{ outline:2px solid rgba(255,255,255,.65); outline-offset:2px; }
 
 @media (max-width: 520px){
   .rk-row{ grid-template-columns: 26px 1fr auto; }
