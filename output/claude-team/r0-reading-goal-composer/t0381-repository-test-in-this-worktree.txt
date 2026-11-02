@@ -1,0 +1,37 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+◇ injected env (0) from ..\..\.env.local // tip: ⌘ custom filepath { path: '/custom/path/.env' }
+◇ injected env (0) from .env.local // tip: ◈ encrypted .env [www.dotenvx.com]
+
+ RUN  v1.6.1 D:/workspace/Vocaflow-pilot-c/apps/web
+
+ ❯ src/lib/learner/__tests__/reading-goal-repository.server.test.ts  (17 tests | 1 failed) 20ms
+   ❯ src/lib/learner/__tests__/reading-goal-repository.server.test.ts > corpus 출처 > 승인 SQL sha 11ac5171… 의 PGlite 실행 기록이고 지금 SQL 파일 바이트와 같다
+     → expected '9e99579b852159fecce666eaa5a7e0ccc061a…' to be '11ac517186b7ab2b804c85987fc595f70bf8e…' // Object.is equality
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/lib/learner/__tests__/reading-goal-repository.server.test.ts > corpus 출처 > 승인 SQL sha 11ac5171… 의 PGlite 실행 기록이고 지금 SQL 파일 바이트와 같다
+AssertionError: expected '9e99579b852159fecce666eaa5a7e0ccc061a…' to be '11ac517186b7ab2b804c85987fc595f70bf8e…' // Object.is equality
+
+- Expected
++ Received
+
+- 11ac517186b7ab2b804c85987fc595f70bf8eef707980afb9cdb2f747088e9cb
++ 9e99579b852159fecce666eaa5a7e0ccc061ac0c095f78b5518c360fa5a23ea8
+
+ ❯ src/lib/learner/__tests__/reading-goal-repository.server.test.ts:99:60
+     97|     expect(corpus.sql.sha256).toBe('11ac517186b7ab2b804c85987fc595f70b…
+     98|     const sql = fs.readFileSync(path.resolve(__dirname, '../../../../.…
+     99|     expect(createHash('sha256').update(sql).digest('hex')).toBe(corpus…
+       |                                                            ^
+    100|     expect(corpus.entries).toHaveLength(18)
+    101|   })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 16 passed (17)
+   Start at  09:51:05
+   Duration  805ms (transform 69ms, setup 0ms, collect 178ms, tests 20ms, environment 0ms, prepare 136ms)
+
+EXIT=1

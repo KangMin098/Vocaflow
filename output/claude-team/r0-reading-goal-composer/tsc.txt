@@ -1,2 +1,1 @@
-src/app/(main)/library/scripts/actions.ts(10,39): error TS2307: Cannot find module '@/lib/learner/reading-goal-repository.server' or its corresponding type declarations.
-EXIT=2
+EXIT=0

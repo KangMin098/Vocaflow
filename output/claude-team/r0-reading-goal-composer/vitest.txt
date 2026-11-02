@@ -1,11 +1,11 @@
 [33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
-◇ injected env (0) from ..\..\.env.local // tip: ⌘ enable debugging { debug: true }
+◇ injected env (0) from ..\..\.env.local // tip: ◈ secrets for agents [www.dotenvx.com]
 ◇ injected env (0) from .env.local // tip: ⌘ override existing { override: true }
 
  RUN  v1.6.1 D:/workspace/Vocaflow-pilot-c/apps/web
 
- ✓ src/components/library/browse/__tests__/SavedReadingGoals.test.tsx  (31 tests) 9144ms
- ✓ src/components/library/browse/__tests__/SavedReadingGoalsEntry.test.tsx  (12 tests) 5848ms
+ ✓ src/components/library/browse/__tests__/SavedReadingGoals.test.tsx  (32 tests) 9746ms
+ ✓ src/components/library/browse/__tests__/SavedReadingGoalsEntry.test.tsx  (16 tests | 1 skipped) 5723ms
 stderr | src/app/(main)/library/scripts/__tests__/practice-availability-page.test.tsx > ArticleCard 「연습 있음」 > 문항 수가 있으면 「연습 있음 · N문항」
 Warning: useLayoutEffect does nothing on the server, because its effect cannot be encoded into the server renderer's output format. This will lead to a mismatch between the initial, non-hydrated UI and the intended UI. To avoid this, useLayoutEffect should only be used in components that render exclusively on the client. See https://reactjs.org/link/uselayouteffect-ssr for common fixes.
     at ArticleCard (D:\workspace\Vocaflow-pilot-c\apps\web\src\components\library\browse\ArticleCard.tsx:38:3)
@@ -18,12 +18,12 @@ Warning: useLayoutEffect does nothing on the server, because its effect cannot b
 Warning: useLayoutEffect does nothing on the server, because its effect cannot be encoded into the server renderer's output format. This will lead to a mismatch between the initial, non-hydrated UI and the intended UI. To avoid this, useLayoutEffect should only be used in components that render exclusively on the client. See https://reactjs.org/link/uselayouteffect-ssr for common fixes.
     at ArticleCard (D:\workspace\Vocaflow-pilot-c\apps\web\src\components\library\browse\ArticleCard.tsx:38:3)
 
- ✓ src/app/(main)/library/scripts/__tests__/practice-availability-page.test.tsx  (6 tests) 18ms
- ✓ src/app/(main)/library/scripts/__tests__/page-reading-goal.test.tsx  (5 tests) 9ms
+ ✓ src/app/(main)/library/scripts/__tests__/practice-availability-page.test.tsx  (6 tests) 19ms
+ ✓ src/app/(main)/library/scripts/__tests__/page-reading-goal.test.tsx  (5 tests) 10ms
 
  Test Files  4 passed (4)
-      Tests  54 passed (54)
-   Start at  09:30:37
-   Duration  18.05s (transform 196ms, setup 1ms, collect 1.36s, tests 15.02s, environment 1ms, prepare 586ms)
+      Tests  58 passed | 1 skipped (59)
+   Start at  09:50:46
+   Duration  18.22s (transform 209ms, setup 3ms, collect 1.29s, tests 15.50s, environment 1ms, prepare 538ms)
 
 EXIT=0

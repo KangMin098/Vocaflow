@@ -102,7 +102,12 @@ function Bound({
         if (r.status === 'appended' || r.status === 'replayed') ack(r.ownerId)
         return r
       },
-      statusByRequestKey: (expected, key) => port.statusByRequestKey(expected, key),
+      statusByRequestKey: async (expected, key) => {
+        const r = await port.statusByRequestKey(expected, key)
+        // 같은 키가 이 계정에 저장돼 있었다(응답 유실 뒤 확인) — absent · 다른 주인 · 무효가 된 계정은 확인이 아니다
+        if (r.status === 'found') ack(r.ownerId)
+        return r
+      },
     }
   }, [viewerId, port])
 
