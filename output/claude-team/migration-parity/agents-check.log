@@ -1,0 +1,15 @@
+PASS  D1  CLAUDE.md 첫 줄 = @AGENTS.md  — 첫 줄: @AGENTS.md
+PASS  D1  AGENTS.md ≤ 200줄  — 188줄
+PASS  D1  AGENTS.md ≤ 32 KiB (Codex project_doc_max_bytes)  — 25408 B
+PASS  D2  MCP 생성물 = mcp.source.json  — .mcp.json · .codex/config.toml
+PASS  D3  설정 파일 81개 비밀값 0  — 0
+PASS  D9  .gitignore 로컬 전용 4항목  — .claude/settings.local.json · .agent-handoff/ · .agent-lock · .agent-logs/
+PASS  D9  서브에이전트 7개 Codex 짝 존재  — csat-item-analyst · csat-source-judge · pending-words-judge · vcb-curation-comparator · vcb-enrich-chunk · vcb-seed-validator · video-request-designer
+PASS  D10  마이그레이션 새 버전 중복 0  — 0
+PASS  D11  정책 정본 2파일 존재  — agents/policies/PR_AUTOMATION_POLICY.md · pr-automation.json
+PASS  D11  정책 형식(AUTO_CONTINUE · DB/삭제/중대 보안 승인 · 범위 계약 · 필수 체크)  — v1.2
+PASS  D11  AGENTS.md 정책 줄 버전 = 정본 버전  — AGENTS.md v1.2 · JSON v1.2
+PASS  D11  옛 승인 규칙 없음(main 머지 · 파일 ≥30 사용자 확인)
+PASS  D11  정책 이력(DECISIONS) 있음  — DD-PR-AUTO-1.2
+
+13/13 PASS  (.)

@@ -1,0 +1,14 @@
+{
+  "task": "T-0507",
+  "method": "read-only execute_sql SELECT on supabase_migrations.schema_migrations (no apply_migration, no write)",
+  "ledger": [
+    { "version": "20261102131541", "name": "r0_practice_goal_binding_t0424", "statements": 1, "md5_of_statement": "17dd4e2360e84766f25d4a705d8ee2bf" },
+    { "version": "20261102131644", "name": "r0_article_feedback_receipt_t0502", "statements": 1, "md5_of_statement": "86c59d4d7b94b251efa56d158fa02cae" }
+  ],
+  "repo": [
+    { "file": "supabase/migrations/20261102131541_r0_practice_goal_binding_t0424.sql", "md5_without_trailing_newline": "17dd4e2360e84766f25d4a705d8ee2bf", "sha256": "69e24a300ea424d956fdeb0deafb402ccb0f61125353b4b7f770a73201b11727" },
+    { "file": "supabase/migrations/20261102131644_r0_article_feedback_receipt_t0502.sql", "md5_without_trailing_newline": "86c59d4d7b94b251efa56d158fa02cae", "sha256": "14d312e127731c15b6fbdde4e99e3285a09551dab6836e0841e16da5becf5735" }
+  ],
+  "result": "filenames match version_name; file bytes (minus final newline) == ledger statement text (md5 equal)",
+  "note": "Header line is the one actually applied (ledger statement begins with it), so the repo copy is byte-identical rather than adding a new header."
+}

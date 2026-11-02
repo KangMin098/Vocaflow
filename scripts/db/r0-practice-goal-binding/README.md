@@ -1,5 +1,7 @@
 # R0 practice → selected goal revision binding: PROPOSAL (T-0424 · G1 R0-GOAL-ATTEMPT-PREP-20261102)
 
+> **APPLIED 2026-11-02** to dev as migration **`20261102131541` `r0_practice_goal_binding_t0424`** (user-approved; proposal.sql sha256 `7774980b…` lines 42–150, begin/commit wrapper omitted). Repo copy: `supabase/migrations/20261102131541_r0_practice_goal_binding_t0424.sql`, byte-identical to the ledger statement (T-0507). Do not re-run. The status text below is the historical preparation record.
+
 Status: preparation only. **Not applied** anywhere. No migration file, app code or generated types change. Root review and explicit
 user approval of the exact `proposal.sql` SHA-256 come before any shared apply or app integration. This does not activate
 the "new attempt to selected goal revision" product feature.

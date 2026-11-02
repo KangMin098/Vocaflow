@@ -1,5 +1,7 @@
 # r0 article-practice feedback receipt — PROPOSAL (T-0502 · CORE-LEARNING-FIRST-20261102 v1 Core 2)
 
+> **APPLIED 2026-11-02** to dev as migration **`20261102131644` `r0_article_feedback_receipt_t0502`** (user-approved; proposal.sql sha256 `3a920eda…` lines 29–243, begin/commit wrapper omitted; after T-0424 `20261102131541`). Repo copy: `supabase/migrations/20261102131644_r0_article_feedback_receipt_t0502.sql`, byte-identical to the ledger statement (T-0507). Do not re-run. The status text below is the historical preparation record.
+
 Status: preparation only. **Not applied anywhere.** No migration file, grant, app code or generated type changes.
 Root review and the user's explicit approval of the exact `proposal.sql` SHA-256 come first; only then can a shared apply happen.
 After that, the app (T-0503) switches to the receipted RPCs.

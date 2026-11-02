@@ -1,0 +1,12 @@
+✔ CI canonical sources are read from the archive after migrations are moved (2.8974ms)
+✔ canonical prerequisite recovery only accepts disposable GitHub Actions Supabase (0.3693ms)
+✔ prerequisite SQL uses canonical non-permissive bodies and creates no tables/history (0.2526ms)
+✔ history recovery preserves the exact canonical trigger body without calling it (1.0438ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 100.0148
