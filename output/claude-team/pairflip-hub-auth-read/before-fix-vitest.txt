@@ -1,0 +1,229 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+◇ injected env (0) from ..\..\.env.local // tip: ⌁ auth for agents [www.vestauth.com]
+◇ injected env (0) from .env.local // tip: ◈ encrypted .env [www.dotenvx.com]
+
+[7m[1m[36m RUN [39m[22m[27m [36mv1.6.1[39m [90mD:/workspace/vocaflow-pairflip-hub/apps/web[39m
+
+[90mstderr[2m | src/app/(main)/pairflip/__tests__/hub-auth-read.test.tsx[2m > [22m[2mPairFlip 허브 — 신원 조회 실패는 비로그인 빈 허브가 아니다[2m > [22m[2mresolved 오류(AuthRetryableFetchError) → 불러오지 못함 · /pairflip 다시 열기 · 기록 · 풀 · 총수 조회 0 · 빈 허브 아님[22m[39m
+Warning: Received `true` for a non-boolean attribute `jsx`.
+
+If you want to write it to the DOM, pass a string instead: jsx="true" or jsx={value.toString()}.
+    at style
+    at div
+    at PairFlipMascot (D:\workspace\vocaflow-pairflip-hub\apps\web\src\components\pairflip\PairFlipMascot.tsx:5:3)
+    at div
+    at aside
+    at div
+    at details
+    at div
+    at PairFlipHub (D:\workspace\vocaflow-pairflip-hub\apps\web\src\components\pairflip\PairFlipHub.tsx:42:3)
+    at main
+    at div
+    at Screen (D:\workspace\vocaflow-pairflip-hub\apps\web\src\components\ui\ios\Screen.tsx:26:3)
+Warning: Received `true` for a non-boolean attribute `global`.
+
+If you want to write it to the DOM, pass a string instead: global="true" or global={value.toString()}.
+    at style
+    at div
+    at PairFlipMascot (D:\workspace\vocaflow-pairflip-hub\apps\web\src\components\pairflip\PairFlipMascot.tsx:5:3)
+    at div
+    at aside
+    at div
+    at details
+    at div
+    at PairFlipHub (D:\workspace\vocaflow-pairflip-hub\apps\web\src\components\pairflip\PairFlipHub.tsx:42:3)
+    at main
+    at div
+    at Screen (D:\workspace\vocaflow-pairflip-hub\apps\web\src\components\ui\ios\Screen.tsx:26:3)
+
+ [33m❯[39m src/app/(main)/pairflip/__tests__/hub-auth-read.test.tsx [2m ([22m[2m9 tests[22m [2m|[22m [31m4 failed[39m [2m|[22m [33m2 skipped[39m[2m)[22m[90m 62[2mms[22m[39m
+[31m   [33m❯[31m src/app/(main)/pairflip/__tests__/hub-auth-read.test.tsx[2m > [22mPairFlip 허브 — 신원 조회 실패는 비로그인 빈 허브가 아니다[2m > [22mresolved 오류(AuthRetryableFetchError) → 불러오지 못함 · /pairflip 다시 열기 · 기록 · 풀 · 총수 조회 0 · 빈 허브 아님[39m
+[31m     → expected '<div class="min-h-dvh bg-[var(--canva…' to match /불러오지 못했어요/[39m
+[31m   [33m❯[31m src/app/(main)/pairflip/__tests__/hub-auth-read.test.tsx[2m > [22mPairFlip 허브 — 신원 조회 실패는 비로그인 빈 허브가 아니다[2m > [22mgetUser 거부 → 불러오지 못함 · /pairflip 다시 열기 · 기록 · 풀 · 총수 조회 0 · 빈 허브 아님[39m
+[31m     → auth service down[39m
+[31m   [33m❯[31m src/app/(main)/pairflip/__tests__/hub-auth-read.test.tsx[2m > [22mPairFlip 허브 — 신원 조회 실패는 비로그인 빈 허브가 아니다[2m > [22m다시 열기 링크는 44px 이상 높이 클래스 · 보이는 포커스 클래스를 갖는다[39m
+[31m     → expected '' to match /min-h-11/[39m
+[31m   [33m❯[31m src/app/(main)/pairflip/__tests__/hub-auth-read.test.tsx[2m > [22mPairFlip 허브 — 신원 조회 실패는 비로그인 빈 허브가 아니다[2m > [22m로그인 · 총수 읽기 실패(null) → 0 이 아니라 「내 단어 중 N개」(T-0417 유지)[39m
+[31m     → expected '<div class="min-h-dvh bg-[var(--canva…' to match /내 단어 중 1개/[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[1m[7m Failed Tests 4 [27m[22m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/app/(main)/pairflip/__tests__/hub-auth-read.test.tsx[2m > [22mPairFlip 허브 — 신원 조회 실패는 비로그인 빈 허브가 아니다[2m > [22mresolved 오류(AuthRetryableFetchError) → 불러오지 못함 · /pairflip 다시 열기 · 기록 · 풀 · 총수 조회 0 · 빈 허브 아님
+[31m[1mAssertionError[22m: expected '<div class="min-h-dvh bg-[var(--canva…' to match /불러오지 못했어요/[39m
+
+[32m- Expected:[39m 
+/불러오지 못했어요/
+
+[31m+ Received:[39m 
+"<div class=\"min-h-dvh bg-[var(--canvas,var(--bg2))] pl-[env(safe-area-inset-left)] pr-[env(safe-area-inset-right)]\"><main class=\"mx-auto w-full max-w-[var(--ios-content-max)] px-4\"><div class=\"mx-auto flex max-w-5xl flex-col gap-5 px-4 py-8 md:px-6 md:py-10\"><section aria-label=\"PairFlip\" class=\"relative overflow-hidden rounded-[var(--r-md)] border border-[var(--bd)] bg-[var(--bg)] px-4 py-3 text-[var(--t1)] md:px-5 md:py-4\"><div class=\"flex flex-wrap items-center gap-x-3 gap-y-2\"><div class=\"flex min-w-0 flex-1 items-center gap-2\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.25\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-shuffle shrink-0 opacity-80\" aria-hidden=\"true\"><path d=\"m18 14 4 4-4 4\"></path><path d=\"m18 2 4 4-4 4\"></path><path d=\"M2 18h1.973a4 4 0 0 0 3.3-1.7l5.454-8.6a4 4 0 0 1 3.3-1.7H22\"></path><path d=\"M2 6h1.972a4 4 0 0 1 3.6 2.2\"></path><path d=\"M22 18h-6.041a4 4 0 0 1-3.3-1.8l-.359-.45\"></path></svg><span class=\"font-display text-[11px] font-[600] tracking-[0.04em] opacity-80\">익히기 · 짝맞추기</span><span class=\"opacity-30\" aria-hidden=\"true\">·</span><h1 class=\"font-editorial text-[15px] font-[700] leading-tight md:text-[16px]\">PairFlip</h1><span class=\"hidden opacity-30 sm:inline\" aria-hidden=\"true\">·</span><p class=\"hidden truncate font-body text-[12px] opacity-80 sm:block\">첫 게임을 시작해 보세요 — 카드 짝을 빨리 찾을수록 점수가 올라가요</p></div></div><p class=\"mt-1 truncate font-body text-[12px] opacity-80 sm:hidden\">첫 게임을 시작해 보세요 — 카드 짝을 빨리 찾을수록 점수가 올라가요</p><ul class=\"mt-2 flex flex-wrap gap-x-3 gap-y-1 border-t border-white/15 pt-2\" aria-label=\"hub stats\"><li data-hero-stat=\"Best\" class=\"inline-flex items-baseline gap-1 font-display tabular-nums leading-tight\"><span class=\"text-[11px] font-[700] text-[var(--t1)]\">Best</span><span class=\"text-[15px] font-[800]\">0<span class=\"ml-0.5 text-[10px] font-[600] opacity-70\">점</span></span></li><li data-hero-stat=\"최고 콤보\" class=\"inline-flex items-baseline gap-1 font-display tabular-nums leading-tight\"><span class=\"text-[11px] font-[700] text-[var(--t2)]\">최고 콤보</span><span class=\"text-[13px] font-[700]\">—</span></li><li data-hero-stat=\"게임\" class=\"inline-flex items-baseline gap-1 font-display tabular-nums leading-tight\"><span class=\"text-[11px] font-[700] text-[var(--t2)]\">게임</span><span class=\"text-[13px] font-[700]\">0<span class=\"ml-0.5 text-[10px] font-[600] opacity-70\">회</span></span></li></ul></section><section aria-label=\"이번 판 단어\" data-game-pool=\"\" class=\"rounded-ios-2xl bg-[var(--bg)] px-5 py-4 shadow-ios-1 md:px-6 md:py-5\"><header class=\"flex flex-wrap items-baseline gap-x-2 gap-y-1\"><h2 class=\"font-display text-[14px] font-[700] text-[var(--t1)]\">이번 판 단어</h2><span class=\"font-mono text-[11px] tabular-nums text-[var(--t2)]\">내 단어 0개 중 0개 · 복습 임박순</span></header><p class=\"mt-3 max-w-[46ch] font-body text-[13px] leading-[1.7] text-[var(--t2)] [word-break:keep-all]\">한 판을 만들려면 단어가 4개 이상 필요해요. 지금은 0개예요 — <a class=\"font-[700] text-[var(--p)] no-underline hover:text-[var(--p-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--p)]\" href=\"/library/books\">읽으면서 모으면</a> 바로 열려요.</p></section><details class=\"group\"><summary class=\"inline-flex cursor-pointer list-none items-center gap-2 rounded-[var(--r-sm)] py-2 font-body text-[12.5px] text-[var(--t2)] transition-colors hover:text-[var(--t1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--p)] [&amp;::-webkit-details-marker]:hidden\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"13\" height=\"13\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-chevron-right shrink-0 transition-transform duration-[var(--dur-normal)] group-open:rotate-90\" aria-hidden=\"true\"><path d=\"m9 18 6-6-6-6\"></path></svg>이 게임이 뭘 하는지</summary><div class=\"mt-3 grid grid-cols-1 gap-4 lg:grid-cols-3\"><aside aria-label=\"학습 효과\" class=\"rounded-[var(--r-lg)] border border-[var(--bd)] bg-[var(--bg)] p-5 shadow-[var(--sh-sm)]\"><header class=\"flex items-center gap-2\"><span class=\"inline-flex h-8 w-8 items-center justify-center rounded-[var(--r-sm)]\" style=\"background-color:#F59E0B15;color:#F59E0B\" aria-hidden=\"true\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-activity\" aria-hidden=\"true\"><path d=\"M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2\"></path></svg></span><h2 class=\"font-display text-[14px] font-[700] text-[var(--t1)]\">학습 효과</h2></header><ul class=\"mt-4 space-y-3\"><li><p class=\"font-display text-[13px] font-[700] text-[var(--t1)]\">재인</p><p class=\"mt-0.5 font-mono text-[10px] text-[var(--t2)]\">Recognition — 카드 한쪽으로 짝 식별</p></li><li><p class=\"font-display text-[13px] font-[700] text-[var(--t1)]\">공간 기억</p><p class=\"mt-0.5 font-mono text-[10px] text-[var(--t2)]\">Spatial Memory — 위치 추적 (Tversky)</p></li><li><p class=\"font-display text-[13px] font-[700] text-[var(--t1)]\">작업 기억</p><p class=\"mt-0.5 font-mono text-[10px] text-[var(--t2)]\">Working Memory — 동시 다중 매칭</p></li></ul></aside><aside aria-label=\"게임 규칙\" class=\"relative overflow-hidden rounded-[var(--r-lg)] border border-[var(--bd)] bg-[var(--bg)] p-5 shadow-[var(--sh-sm)] lg:col-span-2\"><header class=\"mb-4 flex items-center gap-2\"><span class=\"inline-flex h-8 w-8 items-center justify-center rounded-[var(--r-sm)]\" style=\"background-color:#1E3A8A12;color:#1E3A8A\" aria-hidden=\"true\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-gwonjeom\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"7.5\"></circle><circle cx=\"12\" cy=\"12\" r=\"2.25\" fill=\"currentColor\"></circle></svg></span><h2 class=\"font-display text-[14px] font-[700] text-[var(--t1)]\">게임 규칙</h2><span class=\"ml-auto font-mono text-[11px] text-[var(--t2)]\">3단계</span></header><ol class=\"grid grid-cols-1 gap-3 sm:grid-cols-3\"><li class=\"rounded-[var(--r-md)] border border-[var(--bd)] bg-[var(--bg2)] p-3\"><p class=\"font-mono text-[10px] font-[700] tabular-nums tracking-[0.10em] text-[var(--active-ink)]\">01</p><p class=\"mt-1 font-display text-[13px] font-[700] text-[var(--t1)]\">카드를 클릭</p><p class=\"mt-0.5 font-body text-[11px] leading-snug text-[var(--t2)]\">뒷면을 뒤집어 단어/뜻 확인</p></li><li class=\"rounded-[var(--r-md)] border border-[var(--bd)] bg-[var(--bg2)] p-3\"><p class=\"font-mono text-[10px] font-[700] tabular-nums tracking-[0.10em] text-[var(--active-ink)]\">02</p><p class=\"mt-1 font-display text-[13px] font-[700] text-[var(--t1)]\">짝을 찾아요</p><p class=\"mt-0.5 font-body text-[11px] leading-snug text-[var(--t2)]\">같은 단어쌍의 위치 기억</p></li><li class=\"rounded-[var(--r-md)] border border-[var(--bd)] bg-[var(--bg2)] p-3\"><p class=\"font-mono text-[10px] font-[700] tabular-nums tracking-[0.10em] text-[var(--active-ink)]\">03</p><p class=\"mt-1 font-display text-[13px] font-[700] text-[var(--t1)]\">콤보 보너스</p><p class=\"mt-0.5 font-body text-[11px] leading-snug text-[var(--t2)]\">연속 매칭 시 점수 가속</p></li></ol><div aria-hidden=\"true\" class=\"pointer-events-none absolute -bottom-3 -right-2 opacity-90 md:opacity-100\"><div class=\"pointer-events-none select-none \" aria-label=\"마스코트 — idle\" role=\"img\"><svg width=\"64\" height=\"64\" viewBox=\"0 0 100 100\" class=\"\"><ellipse cx=\"50\" cy=\"62\" rx=\"28\" ry=\"30\" fill=\"#3B5DAB\" stroke=\"#1E1B4B\" stroke-width=\"2\"></ellipse><ellipse cx=\"50\" cy=\"68\" rx=\"18\" ry=\"16\" fill=\"#FEF3C7\"></ellipse><path d=\"M36 48 Q40 50 44 48\" stroke=\"#1E1B4B\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\"></path><path d=\"M56 48 Q60 50 64 48\" stroke=\"#1E1B4B\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\"></path><path d=\"M48 56 L52 56 L50 62 Z\" fill=\"#F59E0B\" stroke=\"#B45309\" stroke-width=\"1\" stroke-linejoin=\"round\"></path><ellipse cx=\"26\" cy=\"64\" rx=\"6\" ry=\"14\" fill=\"#1E1B4B\"></ellipse><ellipse cx=\"74\" cy=\"64\" rx=\"6\" ry=\"14\" fill=\"#1E1B4B\"></ellipse><ellipse cx=\"42\" cy=\"92\" rx=\"5\" ry=\"2\" fill=\"#F59E0B\"></ellipse><ellipse cx=\"58\" cy=\"92\" rx=\"5\" ry=\"2\" fill=\"#F59E0B\"></ellipse><text x=\"76\" y=\"36\" fill=\"#3B5DAB\" font-size=\"14\" font-weight=\"700\" class=\"motion-safe:animate-pf-zzz\">z</text></svg><style>
+        @keyframes pf-mascot-bob {
+          0%,
+          100% {
+            transform: translateY(0);
+          }
+          50% {
+            transform: translateY(-6px);
+          }
+        }
+        @keyframes pf-clap-l {
+          0%,
+          100% {
+            transform: rotate(0deg);
+          }
+          50% {
+            transform: rotate(20deg);
+          }
+        }
+        @keyframes pf-clap-r {
+          0%,
+          100% {
+            transform: rotate(0deg);
+          }
+          50% {
+            transform: rotate(-20deg);
+          }
+        }
+        @keyframes pf-zzz {
+          0%,
+          100% {
+            opacity: 0.3;
+            transform: translateY(0);
+          }
+          50% {
+            opacity: 1;
+            transform: translateY(-4px);
+          }
+        }
+        .animate-pf-mascot-bob {
+          animation: pf-mascot-bob 2s ease-in-out infinite;
+        }
+        .animate-pf-clap-l {
+          animation: pf-clap-l 0.4s ease-in-out infinite;
+        }
+        .animate-pf-clap-r {
+          animation: pf-clap-r 0.4s ease-in-out infinite;
+        }
+        .animate-pf-zzz {
+          animation: pf-zzz 2.5s ease-in-out infinite;
+        }
+      </style></div></div></aside></div></details><section aria-label=\"시작 설정\" class=\"rounded-[var(--r-lg)] border border-[var(--bd)] bg-[var(--bg)] p-5 shadow-[var(--sh-sm)] md:p-6\"><header class=\"mb-4 flex items-center gap-2\"><span class=\"inline-flex h-8 w-8 items-center justify-center rounded-[var(--r-sm)]\" style=\"background-color:#F59E0B15;color:#F59E0B\" aria-hidden=\"true\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-layers\" aria-hidden=\"true\"><path d=\"M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z\"></path><path d=\"M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12\"></path><path d=\"M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17\"></path></svg></span><h2 class=\"font-display text-[14px] font-[700] text-[var(--t1)]\">시작 설정</h2><span class=\"ml-auto font-mono text-[11px] text-[var(--t2)]\">난이도와 모드를 선택하세요</span></header><div class=\"mb-5\"><p class=\"mb-2.5 font-display text-[11px] font-[600] tracking-[0.04em] text-[var(--t2)]\">난이도</p><div role=\"radiogroup\" aria-label=\"난이도 선택\" class=\"-mx-2 flex gap-3 overflow-x-auto px-2 pb-2 [scrollbar-width:none] md:grid md:grid-cols-5 md:gap-3 md:overflow-visible md:px-0 [&amp;::-webkit-scrollbar]:hidden\"><button data-design-card=\"true\" type=\"button\" role=\"radio\" aria-checked=\"false\" aria-label=\"Easy — 워밍업, 카드 8장\" class=\"group flex min-h-[100px] min-w-[100px] shrink-0 flex-col items-center justify-center gap-1 rounded-[var(--r-2xl)] border-[1.5px] px-3 py-3 transition-all duration-[var(--dur-normal)] ease-[var(--ease-spring)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F59E0B] focus-visible:ring-offset-2 active:scale-95 border-[var(--bd)] bg-[var(--bg)] text-[var(--t1)] hover:-translate-y-0.5 hover:border-[#F59E0B]/50 hover:shadow-md\"><span class=\"font-display text-[14px] font-[700] leading-none\">Easy</span><span class=\"font-mono text-[11px] font-[600] tabular-nums text-[var(--t2)]\">8장</span></button><button data-design-card=\"true\" type=\"button\" role=\"radio\" aria-checked=\"true\" aria-label=\"Normal — 기본 추천, 카드 10장\" class=\"group flex min-h-[100px] min-w-[100px] shrink-0 flex-col items-center justify-center gap-1 rounded-[var(--r-2xl)] border-[1.5px] px-3 py-3 transition-all duration-[var(--dur-normal)] ease-[var(--ease-spring)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F59E0B] focus-visible:ring-offset-2 active:scale-95 border-transparent text-[var(--ti)]\" style=\"background:linear-gradient(135deg, #1E3A8A 0%, #1E1B4B 100%);transform:translateY(-4px);box-shadow:0 0 0 1px #F59E0B, 0 12px 28px rgba(15, 23, 42, 0.25)\"><span class=\"font-display text-[14px] font-[700] leading-none\" style=\"color:#FCD34D\">Normal</span><span class=\"font-mono text-[11px] font-[600] tabular-nums opacity-90\">10장</span></button><button data-design-card=\"true\" type=\"button\" role=\"radio\" aria-checked=\"false\" aria-label=\"Hard — 도전, 카드 12장\" class=\"group flex min-h-[100px] min-w-[100px] shrink-0 flex-col items-center justify-center gap-1 rounded-[var(--r-2xl)] border-[1.5px] px-3 py-3 transition-all duration-[var(--dur-normal)] ease-[var(--ease-spring)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F59E0B] focus-visible:ring-offset-2 active:scale-95 border-[var(--bd)] bg-[var(--bg)] text-[var(--t1)] hover:-translate-y-0.5 hover:border-[#F59E0B]/50 hover:shadow-md\"><span class=\"font-display text-[14px] font-[700] leading-none\">Hard</span><span class=\"font-mono text-[11px] font-[600] tabular-nums text-[var(--t2)]\">12장</span></button><button data-design-card=\"true\" type=\"button\" role=\"radio\" aria-checked=\"false\" aria-label=\"Expert — 심화, 카드 16장\" class=\"group flex min-h-[100px] min-w-[100px] shrink-0 flex-col items-center justify-center gap-1 rounded-[var(--r-2xl)] border-[1.5px] px-3 py-3 transition-all duration-[var(--dur-normal)] ease-[var(--ease-spring)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F59E0B] focus-visible:ring-offset-2 active:scale-95 border-[var(--bd)] bg-[var(--bg)] text-[var(--t1)] hover:-translate-y-0.5 hover:border-[#F59E0B]/50 hover:shadow-md\"><span class=\"font-display text-[14px] font-[700] leading-none\">Expert</span><span class=\"font-mono text-[11px] font-[600] tabular-nums text-[var(--t2)]\">16장</span></button><button data-design-card=\"true\" type=\"button\" role=\"radio\" aria-checked=\"false\" aria-label=\"Master — 마스터, 카드 20장\" class=\"group flex min-h-[100px] min-w-[100px] shrink-0 flex-col items-center justify-center gap-1 rounded-[var(--r-2xl)] border-[1.5px] px-3 py-3 transition-all duration-[var(--dur-normal)] ease-[var(--ease-spring)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F59E0B] focus-visible:ring-offset-2 active:scale-95 border-[var(--bd)] bg-[var(--bg)] text-[var(--t1)] hover:-translate-y-0.5 hover:border-[#F59E0B]/50 hover:shadow-md\"><span class=\"font-display text-[14px] font-[700] leading-none\">Master</span><span class=\"font-mono text-[11px] font-[600] tabular-nums text-[var(--t2)]\">20장</span></button></div></div><div class=\"mb-5\"><p class=\"mb-2.5 font-display text-[11px] font-[600] tracking-[0.04em] text-[var(--t2)]\">매칭 모드</p><div role=\"radiogroup\" aria-label=\"매칭 모드 선택\" class=\"inline-flex items-center rounded-[var(--r-md)] border border-[var(--bd)] bg-[var(--bg)] p-1\"><button type=\"button\" role=\"radio\" aria-checked=\"true\" aria-label=\"영단어 ↔ 한글 뜻 — 기본 모드\" class=\"min-h-11 min-w-11 rounded-[var(--r-sm)] px-4 py-2 font-display text-[13px] font-[600] transition-colors duration-[var(--dur-normal)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F59E0B] focus-visible:ring-offset-1 text-[#FCD34D] shadow-sm [background:linear-gradient(135deg,#1E3A8A_0%,#1E1B4B_100%)]\">영단어 ↔ 한글 뜻</button><button type=\"button\" role=\"radio\" aria-checked=\"false\" aria-label=\"영단어 ↔ 영영 정의 — 준비 중 (Phase 2)\" disabled=\"\" class=\"min-h-11 min-w-11 rounded-[var(--r-sm)] px-4 py-2 font-display text-[13px] font-[600] transition-colors duration-[var(--dur-normal)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F59E0B] focus-visible:ring-offset-1 cursor-not-allowed text-[var(--t2)] opacity-60\">영단어 ↔ 영영 정의<span class=\"ml-1.5 font-mono text-[10px] font-[700] uppercase tracking-wider opacity-70\">soon</span></button></div></div><button type=\"button\" aria-label=\"게임 시작\" class=\"group inline-flex w-full items-center justify-center gap-2 rounded-[var(--r-md)] py-4 font-display text-[15px] font-[700] tracking-[0.01em] transition-all duration-[var(--dur-normal)] ease-[var(--ease-spring)] hover:-translate-y-0.5 active:translate-y-[1px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F59E0B] focus-visible:ring-offset-2 md:text-[16px]\" style=\"background:linear-gradient(135deg, #1E3A8A 0%, #1E1B4B 60%, #0F172A 100%);color:#FCD34D;box-shadow:0 0 0 1px #F59E0B66, 0 4px 0 #0F172A, 0 10px 24px rgba(15,23,42,0.22)\">시작하기<span aria-hidden=\"true\" class=\"transition-transform duration-[var(--dur-normal)] group-hover:translate-x-0.5\">→</span></button></section></div></main></div>"
+
+[36m [2m❯[22m src/app/(main)/pairflip/__tests__/hub-auth-read.test.tsx:[2m84:18[22m[39m
+    [90m 82| [39m    st[33m.[39mmode [33m=[39m mode
+    [90m 83| [39m    [35mconst[39m html [33m=[39m [35mawait[39m [34mrender[39m()
+    [90m 84| [39m    [34mexpect[39m(html)[33m.[39m[34mtoMatch[39m([36m/불러오지 못했어요/[39m)
+    [90m   | [39m                 [31m^[39m
+    [90m 85| [39m    [34mexpect[39m(html)[33m.[39m[34mtoMatch[39m([36m/href="\/pairflip"/[39m)
+    [90m 86| [39m    [34mexpect[39m(html)[33m.[39m[34mtoMatch[39m([36m/role="status"/[39m)
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/app/(main)/pairflip/__tests__/hub-auth-read.test.tsx[2m > [22mPairFlip 허브 — 신원 조회 실패는 비로그인 빈 허브가 아니다[2m > [22mgetUser 거부 → 불러오지 못함 · /pairflip 다시 열기 · 기록 · 풀 · 총수 조회 0 · 빈 허브 아님
+[31m[1mError[22m: auth service down[39m
+[36m [2m❯[22m Object.getUser src/app/(main)/pairflip/__tests__/hub-auth-read.test.tsx:[2m17:46[22m[39m
+    [90m 15| [39m  pairsCalls[33m:[39m [34m0[39m[33m,[39m
+    [90m 16| [39m  countCalls[33m:[39m [34m0[39m[33m,[39m
+    [90m 17| [39m  count[33m:[39m [34m7[39m [35mas[39m number [33m|[39m [35mnull[39m[33m,[39m
+    [90m   | [39m                                             [31m^[39m
+    [90m 18| [39m  pairs[33m:[39m [] [35mas[39m { word[33m:[39m string[33m;[39m meaning[33m:[39m string }[][33m,[39m
+    [90m 19| [39m}))
+[90m [2m❯[22m Module.PairFlipHubPage [as default] src/app/(main)/pairflip/page.tsx:[2m31:25[22m[39m
+[90m [2m❯[22m render src/app/(main)/pairflip/__tests__/hub-auth-read.test.tsx:[2m65:31[22m[39m
+[90m [2m❯[22m src/app/(main)/pairflip/__tests__/hub-auth-read.test.tsx:[2m83:18[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/app/(main)/pairflip/__tests__/hub-auth-read.test.tsx[2m > [22mPairFlip 허브 — 신원 조회 실패는 비로그인 빈 허브가 아니다[2m > [22m다시 열기 링크는 44px 이상 높이 클래스 · 보이는 포커스 클래스를 갖는다
+[31m[1mAssertionError[22m: expected '' to match /min-h-11/[39m
+
+[32m- Expected:[39m 
+/min-h-11/
+
+[31m+ Received:[39m 
+""
+
+[36m [2m❯[22m src/app/(main)/pairflip/__tests__/hub-auth-read.test.tsx:[2m95:15[22m[39m
+    [90m 93| [39m    st[33m.[39mmode [33m=[39m [32m'auth-error'[39m
+    [90m 94| [39m    [35mconst[39m a [33m=[39m [36m/<a[^>]*href="\/pairflip"[^>]*>/[39m[33m.[39m[34mexec[39m([35mawait[39m [34mrender[39m())[33m?.[39m[…
+    [90m 95| [39m    [34mexpect[39m(a)[33m.[39m[34mtoMatch[39m([36m/min-h-11/[39m)
+    [90m   | [39m              [31m^[39m
+    [90m 96| [39m    [34mexpect[39m(a)[33m.[39m[34mtoMatch[39m([36m/focus-visible:ring/[39m)
+    [90m 97| [39m  })
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/app/(main)/pairflip/__tests__/hub-auth-read.test.tsx[2m > [22mPairFlip 허브 — 신원 조회 실패는 비로그인 빈 허브가 아니다[2m > [22m로그인 · 총수 읽기 실패(null) → 0 이 아니라 「내 단어 중 N개」(T-0417 유지)
+[31m[1mAssertionError[22m: expected '<div class="min-h-dvh bg-[var(--canva…' to match /내 단어 중 1개/[39m
+
+[32m- Expected:[39m 
+/내 단어 중 1개/
+
+[31m+ Received:[39m 
+"<div class=\"min-h-dvh bg-[var(--canvas,var(--bg2))] pl-[env(safe-area-inset-left)] pr-[env(safe-area-inset-right)]\"><main class=\"mx-auto w-full max-w-[var(--ios-content-max)] px-4\"><div class=\"mx-auto flex max-w-5xl flex-col gap-5 px-4 py-8 md:px-6 md:py-10\"><section aria-label=\"PairFlip\" class=\"relative overflow-hidden rounded-[var(--r-md)] border border-[var(--bd)] bg-[var(--bg)] px-4 py-3 text-[var(--t1)] md:px-5 md:py-4\"><div class=\"flex flex-wrap items-center gap-x-3 gap-y-2\"><div class=\"flex min-w-0 flex-1 items-center gap-2\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.25\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-shuffle shrink-0 opacity-80\" aria-hidden=\"true\"><path d=\"m18 14 4 4-4 4\"></path><path d=\"m18 2 4 4-4 4\"></path><path d=\"M2 18h1.973a4 4 0 0 0 3.3-1.7l5.454-8.6a4 4 0 0 1 3.3-1.7H22\"></path><path d=\"M2 6h1.972a4 4 0 0 1 3.6 2.2\"></path><path d=\"M22 18h-6.041a4 4 0 0 1-3.3-1.8l-.359-.45\"></path></svg><span class=\"font-display text-[11px] font-[600] tracking-[0.04em] opacity-80\">익히기 · 짝맞추기</span><span class=\"opacity-30\" aria-hidden=\"true\">·</span><h1 class=\"font-editorial text-[15px] font-[700] leading-tight md:text-[16px]\">PairFlip</h1><span class=\"hidden opacity-30 sm:inline\" aria-hidden=\"true\">·</span><p class=\"hidden truncate font-body text-[12px] opacity-80 sm:block\">Best 1,200 · 최고 콤보 ×5 — 더 높은 점수에 도전</p></div></div><p class=\"mt-1 truncate font-body text-[12px] opacity-80 sm:hidden\">Best 1,200 · 최고 콤보 ×5 — 더 높은 점수에 도전</p><ul class=\"mt-2 flex flex-wrap gap-x-3 gap-y-1 border-t border-white/15 pt-2\" aria-label=\"hub stats\"><li data-hero-stat=\"Best\" class=\"inline-flex items-baseline gap-1 font-display tabular-nums leading-tight\"><span class=\"text-[11px] font-[700] text-[var(--t1)]\">Best</span><span class=\"text-[15px] font-[800]\">1,200<span class=\"ml-0.5 text-[10px] font-[600] opacity-70\">점</span></span></li><li data-hero-stat=\"최고 콤보\" class=\"inline-flex items-baseline gap-1 font-display tabular-nums leading-tight\"><span class=\"text-[11px] font-[700] text-[var(--t2)]\">최고 콤보</span><span class=\"text-[13px] font-[700]\">×5</span></li><li data-hero-stat=\"게임\" class=\"inline-flex items-baseline gap-1 font-display tabular-nums leading-tight\"><span class=\"text-[11px] font-[700] text-[var(--t2)]\">게임</span><span class=\"text-[13px] font-[700]\">3<span class=\"ml-0.5 text-[10px] font-[600] opacity-70\">회</span></span></li></ul></section><section aria-label=\"이번 판 단어\" data-game-pool=\"\" class=\"rounded-ios-2xl bg-[var(--bg)] px-5 py-4 shadow-ios-1 md:px-6 md:py-5\"><header class=\"flex flex-wrap items-baseline gap-x-2 gap-y-1\"><h2 class=\"font-display text-[14px] font-[700] text-[var(--t1)]\">이번 판 단어</h2><span class=\"font-mono text-[11px] tabular-nums text-[var(--t2)]\">내 단어 0개 중 1개 · 복습 임박순</span></header><p class=\"mt-3 max-w-[46ch] font-body text-[13px] leading-[1.7] text-[var(--t2)] [word-break:keep-all]\">한 판을 만들려면 단어가 4개 이상 필요해요. 지금은 1개예요 — <a class=\"font-[700] text-[var(--p)] no-underline hover:text-[var(--p-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--p)]\" href=\"/library/books\">읽으면서 모으면</a> 바로 열려요.</p></section><details class=\"group\"><summary class=\"inline-flex cursor-pointer list-none items-center gap-2 rounded-[var(--r-sm)] py-2 font-body text-[12.5px] text-[var(--t2)] transition-colors hover:text-[var(--t1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--p)] [&amp;::-webkit-details-marker]:hidden\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"13\" height=\"13\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-chevron-right shrink-0 transition-transform duration-[var(--dur-normal)] group-open:rotate-90\" aria-hidden=\"true\"><path d=\"m9 18 6-6-6-6\"></path></svg>이 게임이 뭘 하는지</summary><div class=\"mt-3 grid grid-cols-1 gap-4 lg:grid-cols-3\"><aside aria-label=\"학습 효과\" class=\"rounded-[var(--r-lg)] border border-[var(--bd)] bg-[var(--bg)] p-5 shadow-[var(--sh-sm)]\"><header class=\"flex items-center gap-2\"><span class=\"inline-flex h-8 w-8 items-center justify-center rounded-[var(--r-sm)]\" style=\"background-color:#F59E0B15;color:#F59E0B\" aria-hidden=\"true\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-activity\" aria-hidden=\"true\"><path d=\"M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2\"></path></svg></span><h2 class=\"font-display text-[14px] font-[700] text-[var(--t1)]\">학습 효과</h2></header><ul class=\"mt-4 space-y-3\"><li><p class=\"font-display text-[13px] font-[700] text-[var(--t1)]\">재인</p><p class=\"mt-0.5 font-mono text-[10px] text-[var(--t2)]\">Recognition — 카드 한쪽으로 짝 식별</p></li><li><p class=\"font-display text-[13px] font-[700] text-[var(--t1)]\">공간 기억</p><p class=\"mt-0.5 font-mono text-[10px] text-[var(--t2)]\">Spatial Memory — 위치 추적 (Tversky)</p></li><li><p class=\"font-display text-[13px] font-[700] text-[var(--t1)]\">작업 기억</p><p class=\"mt-0.5 font-mono text-[10px] text-[var(--t2)]\">Working Memory — 동시 다중 매칭</p></li></ul></aside><aside aria-label=\"게임 규칙\" class=\"relative overflow-hidden rounded-[var(--r-lg)] border border-[var(--bd)] bg-[var(--bg)] p-5 shadow-[var(--sh-sm)] lg:col-span-2\"><header class=\"mb-4 flex items-center gap-2\"><span class=\"inline-flex h-8 w-8 items-center justify-center rounded-[var(--r-sm)]\" style=\"background-color:#1E3A8A12;color:#1E3A8A\" aria-hidden=\"true\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-gwonjeom\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"7.5\"></circle><circle cx=\"12\" cy=\"12\" r=\"2.25\" fill=\"currentColor\"></circle></svg></span><h2 class=\"font-display text-[14px] font-[700] text-[var(--t1)]\">게임 규칙</h2><span class=\"ml-auto font-mono text-[11px] text-[var(--t2)]\">3단계</span></header><ol class=\"grid grid-cols-1 gap-3 sm:grid-cols-3\"><li class=\"rounded-[var(--r-md)] border border-[var(--bd)] bg-[var(--bg2)] p-3\"><p class=\"font-mono text-[10px] font-[700] tabular-nums tracking-[0.10em] text-[var(--active-ink)]\">01</p><p class=\"mt-1 font-display text-[13px] font-[700] text-[var(--t1)]\">카드를 클릭</p><p class=\"mt-0.5 font-body text-[11px] leading-snug text-[var(--t2)]\">뒷면을 뒤집어 단어/뜻 확인</p></li><li class=\"rounded-[var(--r-md)] border border-[var(--bd)] bg-[var(--bg2)] p-3\"><p class=\"font-mono text-[10px] font-[700] tabular-nums tracking-[0.10em] text-[var(--active-ink)]\">02</p><p class=\"mt-1 font-display text-[13px] font-[700] text-[var(--t1)]\">짝을 찾아요</p><p class=\"mt-0.5 font-body text-[11px] leading-snug text-[var(--t2)]\">같은 단어쌍의 위치 기억</p></li><li class=\"rounded-[var(--r-md)] border border-[var(--bd)] bg-[var(--bg2)] p-3\"><p class=\"font-mono text-[10px] font-[700] tabular-nums tracking-[0.10em] text-[var(--active-ink)]\">03</p><p class=\"mt-1 font-display text-[13px] font-[700] text-[var(--t1)]\">콤보 보너스</p><p class=\"mt-0.5 font-body text-[11px] leading-snug text-[var(--t2)]\">연속 매칭 시 점수 가속</p></li></ol><div aria-hidden=\"true\" class=\"pointer-events-none absolute -bottom-3 -right-2 opacity-90 md:opacity-100\"><div class=\"pointer-events-none select-none \" aria-label=\"마스코트 — idle\" role=\"img\"><svg width=\"64\" height=\"64\" viewBox=\"0 0 100 100\" class=\"\"><ellipse cx=\"50\" cy=\"62\" rx=\"28\" ry=\"30\" fill=\"#3B5DAB\" stroke=\"#1E1B4B\" stroke-width=\"2\"></ellipse><ellipse cx=\"50\" cy=\"68\" rx=\"18\" ry=\"16\" fill=\"#FEF3C7\"></ellipse><path d=\"M36 48 Q40 50 44 48\" stroke=\"#1E1B4B\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\"></path><path d=\"M56 48 Q60 50 64 48\" stroke=\"#1E1B4B\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\"></path><path d=\"M48 56 L52 56 L50 62 Z\" fill=\"#F59E0B\" stroke=\"#B45309\" stroke-width=\"1\" stroke-linejoin=\"round\"></path><ellipse cx=\"26\" cy=\"64\" rx=\"6\" ry=\"14\" fill=\"#1E1B4B\"></ellipse><ellipse cx=\"74\" cy=\"64\" rx=\"6\" ry=\"14\" fill=\"#1E1B4B\"></ellipse><ellipse cx=\"42\" cy=\"92\" rx=\"5\" ry=\"2\" fill=\"#F59E0B\"></ellipse><ellipse cx=\"58\" cy=\"92\" rx=\"5\" ry=\"2\" fill=\"#F59E0B\"></ellipse><text x=\"76\" y=\"36\" fill=\"#3B5DAB\" font-size=\"14\" font-weight=\"700\" class=\"motion-safe:animate-pf-zzz\">z</text></svg><style>
+        @keyframes pf-mascot-bob {
+          0%,
+          100% {
+            transform: translateY(0);
+          }
+          50% {
+            transform: translateY(-6px);
+          }
+        }
+        @keyframes pf-clap-l {
+          0%,
+          100% {
+            transform: rotate(0deg);
+          }
+          50% {
+            transform: rotate(20deg);
+          }
+        }
+        @keyframes pf-clap-r {
+          0%,
+          100% {
+            transform: rotate(0deg);
+          }
+          50% {
+            transform: rotate(-20deg);
+          }
+        }
+        @keyframes pf-zzz {
+          0%,
+          100% {
+            opacity: 0.3;
+            transform: translateY(0);
+          }
+          50% {
+            opacity: 1;
+            transform: translateY(-4px);
+          }
+        }
+        .animate-pf-mascot-bob {
+          animation: pf-mascot-bob 2s ease-in-out infinite;
+        }
+        .animate-pf-clap-l {
+          animation: pf-clap-l 0.4s ease-in-out infinite;
+        }
+        .animate-pf-clap-r {
+          animation: pf-clap-r 0.4s ease-in-out infinite;
+        }
+        .animate-pf-zzz {
+          animation: pf-zzz 2.5s ease-in-out infinite;
+        }
+      </style></div></div></aside></div></details><section aria-label=\"시작 설정\" class=\"rounded-[var(--r-lg)] border border-[var(--bd)] bg-[var(--bg)] p-5 shadow-[var(--sh-sm)] md:p-6\"><header class=\"mb-4 flex items-center gap-2\"><span class=\"inline-flex h-8 w-8 items-center justify-center rounded-[var(--r-sm)]\" style=\"background-color:#F59E0B15;color:#F59E0B\" aria-hidden=\"true\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-layers\" aria-hidden=\"true\"><path d=\"M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z\"></path><path d=\"M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12\"></path><path d=\"M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17\"></path></svg></span><h2 class=\"font-display text-[14px] font-[700] text-[var(--t1)]\">시작 설정</h2><span class=\"ml-auto font-mono text-[11px] text-[var(--t2)]\">난이도와 모드를 선택하세요</span></header><div class=\"mb-5\"><p class=\"mb-2.5 font-display text-[11px] font-[600] tracking-[0.04em] text-[var(--t2)]\">난이도</p><div role=\"radiogroup\" aria-label=\"난이도 선택\" class=\"-mx-2 flex gap-3 overflow-x-auto px-2 pb-2 [scrollbar-width:none] md:grid md:grid-cols-5 md:gap-3 md:overflow-visible md:px-0 [&amp;::-webkit-scrollbar]:hidden\"><button data-design-card=\"true\" type=\"button\" role=\"radio\" aria-checked=\"false\" aria-label=\"Easy — 워밍업, 카드 8장\" class=\"group flex min-h-[100px] min-w-[100px] shrink-0 flex-col items-center justify-center gap-1 rounded-[var(--r-2xl)] border-[1.5px] px-3 py-3 transition-all duration-[var(--dur-normal)] ease-[var(--ease-spring)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F59E0B] focus-visible:ring-offset-2 active:scale-95 border-[var(--bd)] bg-[var(--bg)] text-[var(--t1)] hover:-translate-y-0.5 hover:border-[#F59E0B]/50 hover:shadow-md\"><span class=\"font-display text-[14px] font-[700] leading-none\">Easy</span><span class=\"font-mono text-[11px] font-[600] tabular-nums text-[var(--t2)]\">8장</span></button><button data-design-card=\"true\" type=\"button\" role=\"radio\" aria-checked=\"true\" aria-label=\"Normal — 기본 추천, 카드 10장\" class=\"group flex min-h-[100px] min-w-[100px] shrink-0 flex-col items-center justify-center gap-1 rounded-[var(--r-2xl)] border-[1.5px] px-3 py-3 transition-all duration-[var(--dur-normal)] ease-[var(--ease-spring)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F59E0B] focus-visible:ring-offset-2 active:scale-95 border-transparent text-[var(--ti)]\" style=\"background:linear-gradient(135deg, #1E3A8A 0%, #1E1B4B 100%);transform:translateY(-4px);box-shadow:0 0 0 1px #F59E0B, 0 12px 28px rgba(15, 23, 42, 0.25)\"><span class=\"font-display text-[14px] font-[700] leading-none\" style=\"color:#FCD34D\">Normal</span><span class=\"font-mono text-[11px] font-[600] tabular-nums opacity-90\">10장</span></button><button data-design-card=\"true\" type=\"button\" role=\"radio\" aria-checked=\"false\" aria-label=\"Hard — 도전, 카드 12장\" class=\"group flex min-h-[100px] min-w-[100px] shrink-0 flex-col items-center justify-center gap-1 rounded-[var(--r-2xl)] border-[1.5px] px-3 py-3 transition-all duration-[var(--dur-normal)] ease-[var(--ease-spring)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F59E0B] focus-visible:ring-offset-2 active:scale-95 border-[var(--bd)] bg-[var(--bg)] text-[var(--t1)] hover:-translate-y-0.5 hover:border-[#F59E0B]/50 hover:shadow-md\"><span class=\"font-display text-[14px] font-[700] leading-none\">Hard</span><span class=\"font-mono text-[11px] font-[600] tabular-nums text-[var(--t2)]\">12장</span></button><button data-design-card=\"true\" type=\"button\" role=\"radio\" aria-checked=\"false\" aria-label=\"Expert — 심화, 카드 16장\" class=\"group flex min-h-[100px] min-w-[100px] shrink-0 flex-col items-center justify-center gap-1 rounded-[var(--r-2xl)] border-[1.5px] px-3 py-3 transition-all duration-[var(--dur-normal)] ease-[var(--ease-spring)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F59E0B] focus-visible:ring-offset-2 active:scale-95 border-[var(--bd)] bg-[var(--bg)] text-[var(--t1)] hover:-translate-y-0.5 hover:border-[#F59E0B]/50 hover:shadow-md\"><span class=\"font-display text-[14px] font-[700] leading-none\">Expert</span><span class=\"font-mono text-[11px] font-[600] tabular-nums text-[var(--t2)]\">16장</span></button><button data-design-card=\"true\" type=\"button\" role=\"radio\" aria-checked=\"false\" aria-label=\"Master — 마스터, 카드 20장\" class=\"group flex min-h-[100px] min-w-[100px] shrink-0 flex-col items-center justify-center gap-1 rounded-[var(--r-2xl)] border-[1.5px] px-3 py-3 transition-all duration-[var(--dur-normal)] ease-[var(--ease-spring)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F59E0B] focus-visible:ring-offset-2 active:scale-95 border-[var(--bd)] bg-[var(--bg)] text-[var(--t1)] hover:-translate-y-0.5 hover:border-[#F59E0B]/50 hover:shadow-md\"><span class=\"font-display text-[14px] font-[700] leading-none\">Master</span><span class=\"font-mono text-[11px] font-[600] tabular-nums text-[var(--t2)]\">20장</span></button></div></div><div class=\"mb-5\"><p class=\"mb-2.5 font-display text-[11px] font-[600] tracking-[0.04em] text-[var(--t2)]\">매칭 모드</p><div role=\"radiogroup\" aria-label=\"매칭 모드 선택\" class=\"inline-flex items-center rounded-[var(--r-md)] border border-[var(--bd)] bg-[var(--bg)] p-1\"><button type=\"button\" role=\"radio\" aria-checked=\"true\" aria-label=\"영단어 ↔ 한글 뜻 — 기본 모드\" class=\"min-h-11 min-w-11 rounded-[var(--r-sm)] px-4 py-2 font-display text-[13px] font-[600] transition-colors duration-[var(--dur-normal)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F59E0B] focus-visible:ring-offset-1 text-[#FCD34D] shadow-sm [background:linear-gradient(135deg,#1E3A8A_0%,#1E1B4B_100%)]\">영단어 ↔ 한글 뜻</button><button type=\"button\" role=\"radio\" aria-checked=\"false\" aria-label=\"영단어 ↔ 영영 정의 — 준비 중 (Phase 2)\" disabled=\"\" class=\"min-h-11 min-w-11 rounded-[var(--r-sm)] px-4 py-2 font-display text-[13px] font-[600] transition-colors duration-[var(--dur-normal)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F59E0B] focus-visible:ring-offset-1 cursor-not-allowed text-[var(--t2)] opacity-60\">영단어 ↔ 영영 정의<span class=\"ml-1.5 font-mono text-[10px] font-[700] uppercase tracking-wider opacity-70\">soon</span></button></div></div><button type=\"button\" aria-label=\"게임 시작\" class=\"group inline-flex w-full items-center justify-center gap-2 rounded-[var(--r-md)] py-4 font-display text-[15px] font-[700] tracking-[0.01em] transition-all duration-[var(--dur-normal)] ease-[var(--ease-spring)] hover:-translate-y-0.5 active:translate-y-[1px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F59E0B] focus-visible:ring-offset-2 md:text-[16px]\" style=\"background:linear-gradient(135deg, #1E3A8A 0%, #1E1B4B 60%, #0F172A 100%);color:#FCD34D;box-shadow:0 0 0 1px #F59E0B66, 0 4px 0 #0F172A, 0 10px 24px rgba(15,23,42,0.22)\">시작하기<span aria-hidden=\"true\" class=\"transition-transform duration-[var(--dur-normal)] group-hover:translate-x-0.5\">→</span></button></section></div></main></div>"
+
+[36m [2m❯[22m src/app/(main)/pairflip/__tests__/hub-auth-read.test.tsx:[2m124:18[22m[39m
+    [90m122| [39m    st[33m.[39mpairs [33m=[39m [{ word[33m:[39m [32m'alpha'[39m[33m,[39m meaning[33m:[39m [32m'알파'[39m }]
+    [90m123| [39m    [35mconst[39m html [33m=[39m [35mawait[39m [34mrender[39m()
+    [90m124| [39m    [34mexpect[39m(html)[33m.[39m[34mtoMatch[39m([36m/내 단어 중 1개/[39m)
+    [90m   | [39m                 [31m^[39m
+    [90m125| [39m  })
+    [90m126| [39m})
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯[22m[39m
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m4 failed[39m[22m[2m | [22m[1m[32m3 passed[39m[22m[2m | [22m[33m2 skipped[39m[90m (9)[39m
+[2m   Start at [22m 16:28:06
+[2m   Duration [22m 1.57s[2m (transform 271ms, setup 0ms, collect 591ms, tests 62ms, environment 0ms, prepare 222ms)[22m
+
