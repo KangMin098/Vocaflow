@@ -1,0 +1,13 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+◇ injected env (0) from ..\..\.env.local // tip: ◈ encrypted .env [www.dotenvx.com]
+◇ injected env (0) from .env.local // tip: ⌘ override existing { override: true }
+
+[7m[1m[36m RUN [39m[22m[27m [36mv1.6.1[39m [90mD:/workspace/vocaflow-signup-terms-a11y/apps/web[39m
+
+ [32m✓[39m src/app/(auth)/signup/__tests__/signup-terms-error-a11y.test.tsx [2m ([22m[2m4 tests[22m [2m|[22m [33m1 skipped[39m[2m)[22m[33m 2795[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m3 passed[39m[22m[2m | [22m[33m1 skipped[39m[90m (4)[39m
+[2m   Start at [22m 18:28:49
+[2m   Duration [22m 4.05s[2m (transform 50ms, setup 0ms, collect 407ms, tests 2.79s, environment 0ms, prepare 142ms)[22m
+

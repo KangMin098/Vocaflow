@@ -1,0 +1,58 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+◇ injected env (0) from ..\..\.env.local // tip: ⌘ suppress logs { quiet: true }
+◇ injected env (0) from .env.local // tip: ⌘ multiple files { path: ['.env.local', '.env'] }
+
+[7m[1m[36m RUN [39m[22m[27m [36mv1.6.1[39m [90mD:/workspace/vocaflow-signup-terms-a11y/apps/web[39m
+
+ [33m❯[39m src/app/(auth)/signup/__tests__/signup-terms-error-a11y.test.tsx [2m ([22m[2m4 tests[22m [2m|[22m [31m2 failed[39m [2m|[22m [33m1 skipped[39m[2m)[22m[33m 3965[2mms[22m[39m
+[31m   [33m❯[31m src/app/(auth)/signup/__tests__/signup-terms-error-a11y.test.tsx[2m > [22m가입 화면 필수 약관 오류(마운트 · chromium)[2m > [22m둘 다 미동의 → 오류가 role=alert · id 를 갖고 두 필수 상자가 그 id 로 이유를 잇는다 · signUp 0[39m
+[31m     → expected null to be 'alert' // Object.is equality[39m
+[31m   [33m❯[31m src/app/(auth)/signup/__tests__/signup-terms-error-a11y.test.tsx[2m > [22m가입 화면 필수 약관 오류(마운트 · chromium)[2m > [22m이용약관만 동의 → 개인정보 상자만 이유를 잇는다 · signUp 0[39m
+[31m     → expected null to be truthy[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[1m[7m Failed Tests 2 [27m[22m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/app/(auth)/signup/__tests__/signup-terms-error-a11y.test.tsx[2m > [22m가입 화면 필수 약관 오류(마운트 · chromium)[2m > [22m둘 다 미동의 → 오류가 role=alert · id 를 갖고 두 필수 상자가 그 id 로 이유를 잇는다 · signUp 0
+[31m[1mAssertionError[22m: expected null to be 'alert' // Object.is equality[39m
+
+[32m- Expected:[39m 
+"alert"
+
+[31m+ Received:[39m 
+null
+
+[36m [2m❯[22m src/app/(auth)/signup/__tests__/signup-terms-error-a11y.test.tsx:[2m150:44[22m[39m
+    [90m148| [39m    [35mawait[39m [34muntil[39m(() [33m=>[39m [34mtermsError[39m(p)[33m.[39m[34mcount[39m()[33m,[39m [34m1[39m)
+    [90m149| [39m    [35mconst[39m err [33m=[39m [34mtermsError[39m(p)
+    [90m150| [39m    [34mexpect[39m([35mawait[39m err[33m.[39m[34mgetAttribute[39m([32m'role'[39m))[33m.[39m[34mtoBe[39m([32m'alert'[39m)
+    [90m   | [39m                                           [31m^[39m
+    [90m151| [39m    [35mconst[39m id [33m=[39m [35mawait[39m err[33m.[39m[34mgetAttribute[39m([32m'id'[39m)
+    [90m152| [39m    [34mexpect[39m(id)[33m.[39m[34mtoBeTruthy[39m()
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/app/(auth)/signup/__tests__/signup-terms-error-a11y.test.tsx[2m > [22m가입 화면 필수 약관 오류(마운트 · chromium)[2m > [22m이용약관만 동의 → 개인정보 상자만 이유를 잇는다 · signUp 0
+[31m[1mAssertionError[22m: expected null to be truthy[39m
+
+[32m- Expected:[39m 
+null
+
+[31m+ Received:[39m 
+false
+
+[36m [2m❯[22m src/app/(auth)/signup/__tests__/signup-terms-error-a11y.test.tsx:[2m169:16[22m[39m
+    [90m167| [39m    [35mawait[39m [34muntil[39m(() [33m=>[39m [34mtermsError[39m(p)[33m.[39m[34mcount[39m()[33m,[39m [34m1[39m)
+    [90m168| [39m    [35mconst[39m id [33m=[39m [35mawait[39m [34mtermsError[39m(p)[33m.[39m[34mgetAttribute[39m([32m'id'[39m)
+    [90m169| [39m    [34mexpect[39m(id)[33m.[39m[34mtoBeTruthy[39m()
+    [90m   | [39m               [31m^[39m
+    [90m170| [39m    [34mexpect[39m([35mawait[39m [34mdescribedBy[39m(p[33m,[39m [34m0[39m))[33m.[39m[34mtoBeNull[39m()
+    [90m171| [39m    [34mexpect[39m(([35mawait[39m [34mdescribedBy[39m(p[33m,[39m [34m1[39m))[33m?.[39m[34msplit[39m([32m' '[39m))[33m.[39m[34mtoContain[39m(id)
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯[22m[39m
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m2 failed[39m[22m[2m | [22m[1m[32m1 passed[39m[22m[2m | [22m[33m1 skipped[39m[90m (4)[39m
+[2m   Start at [22m 18:29:02
+[2m   Duration [22m 6.19s[2m (transform 89ms, setup 1ms, collect 852ms, tests 3.96s, environment 0ms, prepare 430ms)[22m
+
+exit=1
