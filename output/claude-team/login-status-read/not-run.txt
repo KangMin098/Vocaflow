@@ -5,3 +5,5 @@ screen reader: NOT_RUN.
 F01 repair (on 7cf2f273): getSession() throwing at the failure branch makes the handler do nothing (no signOut, no copy) because the current owner cannot be confirmed; not separately tested.
 Middleware-wide / all-protected-routes blocking after a failed status read: UNVERIFIED (this LoginForm no-navigation is not proof that protected routes block). Middleware untouched.
 Real cross-tab Supabase auth broadcast: NOT_RUN (double emits SIGNED_IN and changes the shared current owner).
+F02: real Supabase Auth/DB/cookie (@supabase/ssr createBrowserClient) NOT_RUN — the shared client in tests is real supabase-js with in-memory storage + BroadcastChannel, not the ssr cookie adapter. Real cross-tab cookie behaviour UNVERIFIED.
+F02: a second GoTrueClient instance in the same page logs the SDK "Multiple GoTrueClient instances" dev warning; not asserted.

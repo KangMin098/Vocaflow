@@ -1,11 +1,12 @@
 // apps/web/src/app/(auth)/login/__tests__/login-status-read-failure.test.tsx
-// T-0513 — 로그인 직후 계정 상태(user_profiles.status) 조회가 실패하면(오류 · 예외) 들여보내지 않는다:
-//   signOut 1회 · 「계정 상태를 지금 확인하지 못했어요. 잠시 뒤 다시 로그인해 주세요.」 · 이동 없음 · 정지 · 해지 문구는 쓰지 않는다.
-//   대조: active 는 기존대로 이동 · suspended · deleted 는 기존 문구.
-//   실제 LoginPage 를 esbuild 로 묶어 127.0.0.1 + Playwright chromium 에 마운트하고 실제 앱 CSS(T0513_CSS)를 입힌다.
-//   대역: supabase(signIn 성공 · status 조회 계획 · signOut 횟수) · router(기록) · next/link. 실제 Auth · DB 없음.
+// T-0513 — 로그인 직후 계정 상태 확인이 끝나기 전에는 공유 브라우저 세션을 바꾸지 않는다(2026-11-03 계약 변경).
+//   로그인 · 상태 조회는 시도 전용 클라이언트(persistSession=false)에서 하고, 확인된 세션만 기존 공유 클라이언트(setSession)로 싣는다.
+//   실패 · 차단 · 낡은 시도는 공유 세션(다른 탭의 B 포함)을 건드리지 않고, 공유 signOut 을 부르지 않는다.
+//
+// **실제 설치된 SDK**(@supabase/supabase-js · auth-js 2.104.1)를 공유 · 시도 클라이언트 모두에 쓴다. 공유 클라이언트는 기억 저장소(탭 공유
+//   저장소 흉내 · 다른 탭이 B 를 쓸 수 있다)와 같은 storageKey 의 BroadcastChannel 을 갖는다. 네트워크는 페이지 안의 fetch 대역이 받는다
+//   (합성 토큰 · 실제 Auth · DB 없음 · 외부 요청 0). 실제 LoginPage 를 esbuild 로 묶어 chromium 에 마운트하고 실제 앱 CSS(T0513_CSS)를 입힌다.
 //   T0513_BASE=<commit> 이면 page.tsx 를 그 커밋 내용으로 바꿔 같은 반례가 실패하는 것을 본다.
-//   T0513_SHOTS=<dir> 이면 PC 1280 · 1440 상태 확인 실패 화면을 남긴다.
 import fs from 'node:fs'
 import http from 'node:http'
 import os from 'node:os'
@@ -26,45 +27,54 @@ const esbuild = createRequire(req.resolve('vite'))('esbuild') as { build: (o: Re
 const BASE = process.env.T0513_BASE
 const PAGE_FILE = path.join(web, 'src/app/(auth)/login/page.tsx')
 const CSS = process.env.T0513_CSS
-const SHOTS = process.env.T0513_SHOTS
 
 const UNVERIFIED = '계정 상태를 지금 확인하지 못했어요. 잠시 뒤 다시 로그인해 주세요.'
+const SB_URL = 'http://synthetic.invalid'
+const STORAGE_KEY = 'sb-synthetic-auth-token'
 
-const SUPABASE_DOUBLE = `
-const status = new URLSearchParams(location.search).get('status') || 'active'
-globalThis.__signIn = 0
-globalThis.__signOut = 0
-globalThis.__statusReads = 0
-// 브라우저 세션의 지금 주인(공유 저장소 흉내) · 인증 사건 구독자 — 다른 탭 로그인은 __current 를 바꾸고 SIGNED_IN 을 알린다
-globalThis.__current = null
-const listeners = new Set()
-globalThis.__emit = (event) => { for (const l of [...listeners]) l(event, globalThis.__current ? { user: { id: globalThis.__current } } : null) }
-globalThis.__otherTabSignIn = (id) => { globalThis.__current = id; globalThis.__emit('SIGNED_IN') }
-globalThis.__heldStatus = null
-globalThis.__releaseStatus = () => { const f = globalThis.__heldStatus; globalThis.__heldStatus = null; if (f) f() }
-const client = {
-  auth: {
-    signInWithPassword: async () => { globalThis.__signIn++; globalThis.__current = 'u1'; globalThis.__emit('SIGNED_IN'); return { data: { user: { id: 'u1' }, session: {} }, error: null } },
-    signOut: async () => { globalThis.__signOut++; globalThis.__signedOutWho = globalThis.__current; globalThis.__current = null; globalThis.__emit('SIGNED_OUT'); return { error: null } },
-    getUser: async () => ({ data: { user: null }, error: null }),
-    getSession: async () => ({ data: { session: globalThis.__current ? { user: { id: globalThis.__current } } : null }, error: null }),
-    onAuthStateChange: (cb) => { listeners.add(cb); return { data: { subscription: { unsubscribe() { listeners.delete(cb) } } } } },
-  },
-  from: () => ({
-    select() { return this }, eq() { return this },
-    maybeSingle: async () => {
-      globalThis.__statusReads++
-      if (status === 'hold-error') {
-        await new Promise((r) => { globalThis.__heldStatus = r })
-        return { data: null, error: { message: 'canceling statement due to statement timeout', code: '57014' } }
-      }
-      if (status === 'throw') throw new Error('Failed to fetch')
-      if (status === 'error') return { data: null, error: { message: 'canceling statement due to statement timeout', code: '57014' } }
-      return { data: { status }, error: null }
-    },
-  }),
+// 페이지보다 먼저 실행된다 — fetch 대역 · 합성 세션 · 공유 저장소 · 기록
+const SETUP = `
+const b64 = (o) => btoa(JSON.stringify(o)).replace(/=+$/, '').replace(/\\+/g, '-').replace(/\\//g, '_')
+const jwt = (sub) => b64({ alg: 'HS256', typ: 'JWT' }) + '.' + b64({ sub, exp: 4102444800, aud: 'authenticated', role: 'authenticated', session_id: 'sess-' + sub }) + '.SYNTHETICSIG'
+const user = (id) => ({ id, aud: 'authenticated', role: 'authenticated', app_metadata: {}, user_metadata: {}, created_at: '2026-01-01T00:00:00Z' })
+globalThis.__session = (id) => ({ access_token: jwt(id), refresh_token: 'SYNTHETIC_REFRESH_' + id, token_type: 'bearer', expires_in: 3600, expires_at: 4102444800, user: user(id) })
+globalThis.__sharedStore = new Map()
+globalThis.__reqs = []
+globalThis.__held = null
+globalThis.__release = () => { const f = globalThis.__held; globalThis.__held = null; if (f) f() }
+const plan = new URLSearchParams(location.search).get('status') || 'active'
+const seedB = new URLSearchParams(location.search).get('seedB') === '1'
+if (seedB) globalThis.__sharedStore.set('${STORAGE_KEY}', JSON.stringify(globalThis.__session('uB')))
+const ownerOf = (auth) => { try { return JSON.parse(atob(auth.split(' ')[1].split('.')[1].replace(/-/g, '+').replace(/_/g, '/'))).sub } catch { return null } }
+const json = (o, status = 200) => new Response(JSON.stringify(o), { status, headers: { 'content-type': 'application/json' } })
+const realFetch = globalThis.fetch
+globalThis.fetch = async (input, init) => {
+  const url = new URL(typeof input === 'string' ? input : input.url)
+  if (url.origin !== '${SB_URL}') return realFetch(input, init)
+  const auth = new Headers(init && init.headers).get('authorization') || ''
+  const rec = { path: url.pathname + (url.pathname.endsWith('/logout') ? url.search : ''), owner: ownerOf(auth) }
+  globalThis.__reqs.push(rec)
+  if (url.pathname === '/auth/v1/token') return json(globalThis.__session('u1'))
+  if (url.pathname === '/auth/v1/user') return json(user(rec.owner))
+  if (url.pathname === '/auth/v1/logout') return new Response(null, { status: 204 })
+  if (url.pathname === '/rest/v1/user_profiles') {
+    if (plan.startsWith('hold')) await new Promise((r) => { globalThis.__held = r })
+    if (plan === 'throw' || plan === 'hold-throw') throw new TypeError('Failed to fetch')
+    if (plan === 'error' || plan === 'hold-error') return json({ message: 'canceling statement due to statement timeout', code: '57014' }, 500)
+    return json([{ status: plan === 'hold-active' ? 'active' : plan }])
+  }
+  return json({ message: 'unexpected' }, 404)
 }
-export function createClient() { return client }
+`
+// 공유 브라우저 클라이언트 — 실제 supabase-js · 탭 공유 저장소 흉내(기억) · 같은 storageKey(BroadcastChannel 도 이 키)
+const SHARED_CLIENT = `
+import { createClient as create } from '@supabase/supabase-js'
+let shared = null
+const storage = { getItem: (k) => globalThis.__sharedStore.get(k) ?? null, setItem: (k, v) => { globalThis.__sharedStore.set(k, v) }, removeItem: (k) => { globalThis.__sharedStore.delete(k) } }
+export function createClient() {
+  if (!shared) shared = create('${SB_URL}', 'synthetic-anon', { auth: { storageKey: '${STORAGE_KEY}', storage, persistSession: true, autoRefreshToken: false, detectSessionInUrl: false } })
+  return shared
+}
 `
 const NAV_DOUBLE = `
 globalThis.__nav = []
@@ -80,6 +90,7 @@ import { createElement, forwardRef } from 'react'
 export default forwardRef(function Link({ href, prefetch, ...rest }, ref) { return createElement('a', { ...rest, href: typeof href === 'string' ? href : '#', ref }) })
 `
 const ENTRY = `
+import './setup'
 import { createRoot } from 'react-dom/client'
 import LoginPage from '@/app/(auth)/login/page'
 const root = createRoot(document.getElementById('root'))
@@ -101,7 +112,8 @@ let url = ''
 beforeAll(async () => {
   if (!CSS) throw new Error('T0513_CSS (실제 앱 CSS) 가 필요하다')
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 't0513-'))
-  fs.writeFileSync(path.join(dir, 'supabase.ts'), SUPABASE_DOUBLE)
+  fs.writeFileSync(path.join(dir, 'setup.ts'), SETUP)
+  fs.writeFileSync(path.join(dir, 'shared-client.ts'), SHARED_CLIENT)
   fs.writeFileSync(path.join(dir, 'nav.ts'), NAV_DOUBLE)
   fs.writeFileSync(path.join(dir, 'link.ts'), LINK_DOUBLE)
   fs.writeFileSync(path.join(dir, 'entry.tsx'), ENTRY)
@@ -113,12 +125,12 @@ beforeAll(async () => {
     jsx: 'automatic',
     logLevel: 'error',
     banner: { js: 'globalThis.process ??= { env: {} };' },
-    define: { 'process.env.NODE_ENV': '"development"', 'process.env.NEXT_PUBLIC_SUPABASE_URL': '"http://127.0.0.1:9"', 'process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY': '"double"' },
+    define: { 'process.env.NODE_ENV': '"development"', 'process.env.NEXT_PUBLIC_SUPABASE_URL': `"${SB_URL}"`, 'process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY': '"synthetic-anon"' },
     nodePaths: [path.join(web, 'node_modules')],
     loader: { '.css': 'empty', '.png': 'empty', '.svg': 'empty', '.webp': 'empty' },
     plugins: BASE ? [baseSwap(BASE)] : [],
     alias: {
-      '@/lib/supabase/client': path.join(dir, 'supabase.ts'),
+      '@/lib/supabase/client': path.join(dir, 'shared-client.ts'),
       'next/navigation': path.join(dir, 'nav.ts'),
       'next/link': path.join(dir, 'link.ts'),
       '@': path.join(web, 'src'),
@@ -142,139 +154,135 @@ afterAll(async () => {
   server?.close()
 })
 
-type Status = 'active' | 'suspended' | 'deleted' | 'error' | 'throw' | 'hold-error'
-async function signInWith(status: Status, width = 1280, waitForResult = true): Promise<{ page: Page; errors: string[] }> {
-  const page = await browser.newPage({ viewport: { width, height: 900 } })
+type Status = 'active' | 'suspended' | 'deleted' | 'error' | 'throw' | 'hold-error' | 'hold-active'
+async function submit(status: Status, opts: { seedB?: boolean; wait?: boolean } = {}): Promise<{ page: Page; errors: string[]; external: string[] }> {
+  const page = await browser.newPage({ viewport: { width: 1280, height: 900 } })
   const errors: string[] = []
+  const external: string[] = []
   page.on('pageerror', (e) => errors.push(String(e)))
-  await page.route('**/*', (r) => (r.request().url().startsWith('http://127.0.0.1') ? r.continue() : r.abort()))
-  await page.goto(`${url}?next=%2Fhub&status=${status}`)
+  await page.route('**/*', (r) => (r.request().url().startsWith('http://127.0.0.1') ? r.continue() : (external.push(r.request().url()), r.abort())))
+  await page.goto(`${url}?next=%2Fhub&status=${status}${opts.seedB ? '&seedB=1' : ''}`)
   await page.waitForSelector('form button[type="submit"]', { timeout: 15_000 }).catch((e) => {
     throw new Error(`mount failed: ${errors.join(' | ')} ${String(e)}`)
   })
   await page.fill('input[type="email"]', 'learner@example.com')
   await page.fill('input[autocomplete="current-password"]', 'abcd1234')
   await page.locator('input[autocomplete="current-password"]').press('Enter')
-  if (!waitForResult) {
-    for (let i = 0; i < 100; i++) {
-      if (await page.evaluate(() => (globalThis as unknown as { __statusReads: number }).__statusReads > 0)) break
-      await new Promise((r) => setTimeout(r, 50))
-    }
-    return { page, errors }
+  if (opts.wait === false) {
+    for (let i = 0; i < 100 && !(await page.evaluate(() => (globalThis as unknown as { __held: unknown }).__held)); i++) await page.waitForTimeout(30)
+    return { page, errors, external }
   }
-  for (let i = 0; i < 100; i++) {
-    const done = await page.evaluate(() => {
-      const g = globalThis as unknown as { __nav: unknown[]; __statusReads: number }
-      return g.__nav.length > 0 || document.querySelector('[data-testid="auth-error"]') !== null
-    })
+  // 네트워크 예외면 설치된 postgrest-js 가 GET 을 스스로 몇 번 다시 보낸다(기존 동작 · 이 화면이 더한 재시도 아님) — 넉넉히 기다린다
+  for (let i = 0; i < 400; i++) {
+    const done = await page.evaluate(() => (globalThis as unknown as { __nav: unknown[] }).__nav.length > 0 || !!document.querySelector('[data-testid="auth-error"]'))
     if (done) break
-    await new Promise((r) => setTimeout(r, 50))
+    await page.waitForTimeout(50)
   }
-  await page.waitForTimeout(100)
-  return { page, errors }
+  await page.waitForTimeout(150)
+  return { page, errors, external }
 }
-const counts = (p: Page) =>
-  p.evaluate(() => {
-    const g = globalThis as unknown as { __signIn: number; __signOut: number; __statusReads: number; __nav: unknown[][] }
-    return { signIn: g.__signIn, signOut: g.__signOut, statusReads: g.__statusReads, nav: g.__nav }
-  })
+type Req = { path: string; owner: string | null }
+const state = (p: Page) =>
+  p.evaluate((key) => {
+    const g = globalThis as unknown as { __sharedStore: Map<string, string>; __reqs: Req[]; __nav: unknown[][] }
+    const raw = g.__sharedStore.get(key)
+    return { sharedOwner: raw ? (JSON.parse(raw) as { user: { id: string } }).user.id : null, reqs: g.__reqs, nav: g.__nav }
+  }, STORAGE_KEY)
 const banner = async (p: Page) => ((await p.locator('[data-testid="auth-error"]').count()) ? (await p.locator('[data-testid="auth-error"]').textContent())!.trim() : null)
+const release = (p: Page) => p.evaluate(() => (globalThis as unknown as { __release: () => void }).__release())
+/** 공유 세션에 닿은 요청 — B 토큰 사용 · 공유 로그아웃 */
+const touchedB = (reqs: Req[]) => reqs.filter((r) => r.owner === 'uB')
 
-describe('로그인 — 계정 상태 조회 실패는 들여보내지 않는다(마운트 · chromium · 실제 CSS)', () => {
+describe('로그인 — 확인 전에는 공유 세션을 바꾸지 않는다(실제 SDK · chromium · 실제 CSS)', () => {
   for (const status of ['error', 'throw'] as const) {
-    it(`상태 조회 ${status} → 이동 없음 · signOut 1회 · 「확인하지 못했어요」 문구(정지 · 해지 문구 아님)`, async () => {
-      const { page: p, errors } = await signInWith(status)
-      const c = await counts(p)
-      expect(c.signIn).toBe(1)
-      expect(c.statusReads).toBe(1)
-      expect(c.nav).toEqual([])
-      expect(c.signOut).toBe(1)
-      const text = await banner(p)
-      expect(text).toBe(UNVERIFIED)
-      expect(text).not.toMatch(/정지|해지|탈퇴/)
+    it(`상태 조회 ${status} → 공유 세션 그대로(비어 있음) · 공유 signOut 없음 · 「확인하지 못했어요」 · 이동 없음`, async () => {
+      const { page: p, errors, external } = await submit(status)
+      const s = await state(p)
+        expect(s.sharedOwner).toBeNull()
+      expect(s.nav).toEqual([])
+      expect(await banner(p)).toBe(UNVERIFIED)
+      // 시도 전용 정리: 시도 토큰(u1)으로 /logout?scope=local 한 번 — 공유 세션 · 다른 계정 토큰 없음
+      expect(s.reqs.filter((r) => r.path.startsWith('/auth/v1/logout'))).toEqual([{ path: '/auth/v1/logout?scope=local', owner: 'u1' }])
+      expect(s.reqs.some((r) => r.path === '/auth/v1/user')).toBe(false)
       expect(errors).toEqual([])
-      if (SHOTS && status === 'error') {
-        for (const w of [1280, 1440]) {
-          await p.setViewportSize({ width: w, height: 900 })
-          await p.waitForTimeout(50)
-          // 키보드: 배너 뒤에도 제출 버튼에 Tab 으로 닿고 초점 표시가 보인다 · 넘침 없음
-          await p.locator('input[autocomplete="current-password"]').focus()
-          await p.keyboard.press('Tab')
-          let onSubmit = false
-          for (let i = 0; i < 4 && !onSubmit; i++) {
-            onSubmit = await p.evaluate(() => (document.activeElement as HTMLElement | null)?.getAttribute('type') === 'submit')
-            if (!onSubmit) await p.keyboard.press('Tab')
-          }
-          expect(onSubmit).toBe(true)
-          const f = await p.evaluate(() => { const el = document.activeElement as HTMLElement; const cs = getComputedStyle(el); return { h: el.getBoundingClientRect().height, outline: cs.outlineStyle, shadow: cs.boxShadow } })
-          expect(f.h).toBeGreaterThanOrEqual(44)
-          expect(`${f.outline}|${f.shadow}`).not.toBe('none|none')
-          const ov = await p.evaluate(() => ({ doc: document.documentElement.scrollWidth, vw: innerWidth }))
-          expect(ov.doc).toBeLessThanOrEqual(ov.vw)
-          await p.screenshot({ path: path.join(SHOTS, `pc-${w}-login-status-unverified.png`), fullPage: true })
-        }
-      }
+      expect(external).toEqual([])
       await p.close()
     }, 60_000)
   }
 
-  it('F01 — A 의 상태 조회가 걸린 사이 다른 탭에서 B 로그인 → A 의 늦은 실패는 B 를 내보내지 않는다 · 문구 · 이동 없음', async () => {
-    const { page: p, errors } = await signInWith('hold-error', 1280, false)
-    await p.evaluate(() => (globalThis as unknown as { __otherTabSignIn: (id: string) => void }).__otherTabSignIn('uB'))
-    await p.evaluate(() => (globalThis as unknown as { __releaseStatus: () => void }).__releaseStatus())
-    await p.waitForTimeout(300)
-    const c = await counts(p)
-    expect(c.statusReads).toBe(1)
-    expect(c.signOut).toBe(0)
-    expect(await p.evaluate(() => (globalThis as unknown as { __current: string | null }).__current)).toBe('uB')
-    expect(c.nav).toEqual([])
-    expect(await banner(p)).toBeNull()
-    expect(errors).toEqual([])
-    await p.close()
-  }, 60_000)
-
-  it('F01 — 상태 조회가 걸린 사이 화면이 내려가면(언마운트) 늦은 실패는 아무것도 하지 않는다(signOut 0 · 이동 0)', async () => {
-    const { page: p, errors } = await signInWith('hold-error', 1280, false)
-    await p.evaluate(() => (globalThis as unknown as { __unmount: () => void }).__unmount())
-    await p.evaluate(() => (globalThis as unknown as { __releaseStatus: () => void }).__releaseStatus())
-    await p.waitForTimeout(300)
-    const c = await counts(p)
-    expect(c.signOut).toBe(0)
-    expect(c.nav).toEqual([])
-    expect(errors).toEqual([])
-    await p.close()
-  }, 60_000)
-
-  it('F01 대조 — 걸린 조회가 지금 A 그대로 실패하면 기존처럼 닫힌다(signOut 1 · 문구 · 이동 없음)', async () => {
-    const { page: p } = await signInWith('hold-error', 1280, false)
-    await p.evaluate(() => (globalThis as unknown as { __releaseStatus: () => void }).__releaseStatus())
+  it('SDK 경계(Root 반례) — 다른 탭의 B 가 공유 저장소에 있는 채 A 의 상태 조회가 실패 → B 저장 · B 토큰 · B 로그아웃 모두 그대로', async () => {
+    const { page: p, errors } = await submit('hold-error', { seedB: true, wait: false })
+    // 상태 조회가 걸린 사이에도 공유 저장소는 B 그대로다(시도는 공유 세션에 아무것도 쓰지 않았다)
+    expect((await state(p)).sharedOwner).toBe('uB')
+    await release(p)
     for (let i = 0; i < 60 && (await banner(p)) === null; i++) await p.waitForTimeout(50)
-    const c = await counts(p)
-    expect(c.signOut).toBe(1)
-    expect(await p.evaluate(() => (globalThis as unknown as { __signedOutWho: string | null }).__signedOutWho)).toBe('u1')
-    expect(c.nav).toEqual([])
-    expect(await banner(p)).toBe(UNVERIFIED)
+    const s = await state(p)
+    expect(s.sharedOwner).toBe('uB')
+    expect(touchedB(s.reqs)).toEqual([])
+    expect(s.nav).toEqual([])
+    expect(errors).toEqual([])
     await p.close()
   }, 60_000)
 
-  it('대조: active → 기존대로 복귀 경로로 replace · signOut 0 · 배너 없음', async () => {
-    const { page: p } = await signInWith('active')
-    const c = await counts(p)
-    expect(c.nav.filter((x) => x[0] === 'replace')).toEqual([['replace', '/hub']])
-    expect(c.signOut).toBe(0)
+  it('A→B: 상태 조회가 걸린 사이 다른 탭에서 B 로그인(BroadcastChannel SIGNED_IN) → 늦은 실패는 문구 · 이동 · 공유 변경 없음', async () => {
+    const { page: p, errors } = await submit('hold-error', { wait: false })
+    await p.evaluate((key) => {
+      const g = globalThis as unknown as { __sharedStore: Map<string, string>; __session: (id: string) => unknown }
+      const s = g.__session('uB')
+      g.__sharedStore.set(key, JSON.stringify(s))
+      new BroadcastChannel(key).postMessage({ event: 'SIGNED_IN', session: s })
+    }, STORAGE_KEY)
+    await p.waitForTimeout(100)
+    await release(p)
+    await p.waitForTimeout(400)
+    const s = await state(p)
+    expect(s.sharedOwner).toBe('uB')
+    expect(touchedB(s.reqs)).toEqual([])
+    expect(s.nav).toEqual([])
     expect(await banner(p)).toBeNull()
+    expect(errors).toEqual([])
+    await p.close()
+  }, 60_000)
+
+  it('언마운트: 상태 조회가 걸린 사이 화면이 내려가면 늦은 결과는 공유 세션 · 이동을 바꾸지 않는다', async () => {
+    const { page: p, errors } = await submit('hold-active', { wait: false })
+    await p.evaluate(() => (globalThis as unknown as { __unmount: () => void }).__unmount())
+    await release(p)
+    await p.waitForTimeout(400)
+    const s = await state(p)
+    expect(s.sharedOwner).toBeNull()
+    expect(s.nav).toEqual([])
+    expect(s.reqs.some((r) => r.path === '/auth/v1/user')).toBe(false)
+    expect(errors).toEqual([])
+    await p.close()
+  }, 60_000)
+
+  it('성공(active): 상태 확인 뒤에만 공유 세션에 한 번 싣고(setSession → GET /auth/v1/user 1회) 복귀 경로로 이동', async () => {
+    const { page: p, errors, external } = await submit('hold-active', { wait: false })
+    // 상태 조회가 걸린 동안 공유 세션은 아직 비어 있다
+    expect((await state(p)).sharedOwner).toBeNull()
+    await release(p)
+    for (let i = 0; i < 60 && (await state(p)).nav.length === 0; i++) await p.waitForTimeout(50)
+    const s = await state(p)
+    expect(s.sharedOwner).toBe('u1')
+    expect(s.nav.filter((x) => x[0] === 'replace')).toEqual([['replace', '/hub']])
+    const paths = s.reqs.map((r) => r.path)
+    expect(paths).toEqual(['/auth/v1/token', '/rest/v1/user_profiles', '/auth/v1/user'])
+    expect(s.reqs.some((r) => r.path.startsWith('/auth/v1/logout'))).toBe(false)
+    expect(await banner(p)).toBeNull()
+    expect(errors).toEqual([])
+    expect(external).toEqual([])
     await p.close()
   }, 60_000)
 
   for (const status of ['suspended', 'deleted'] as const) {
-    it(`대조: ${status} → 기존 문구 · signOut 1회 · 이동 없음 · 「확인하지 못했어요」 아님`, async () => {
-      const { page: p } = await signInWith(status)
-      const c = await counts(p)
-      expect(c.nav).toEqual([])
-      expect(c.signOut).toBe(1)
-      const text = await banner(p)
-      expect(text).toBe(status === 'deleted' ? DELETED_MESSAGE : SUSPENDED_MESSAGE)
-      expect(text).not.toBe(UNVERIFIED)
+    it(`차단(${status}): 기존 문구 · 공유 세션에 싣지 않음 · 이동 없음 · 다른 탭 B 그대로`, async () => {
+      const { page: p } = await submit(status, { seedB: true })
+      const s = await state(p)
+      expect(await banner(p)).toBe(status === 'deleted' ? DELETED_MESSAGE : SUSPENDED_MESSAGE)
+      expect(s.sharedOwner).toBe('uB')
+      expect(touchedB(s.reqs)).toEqual([])
+      expect(s.nav).toEqual([])
       await p.close()
     }, 60_000)
   }

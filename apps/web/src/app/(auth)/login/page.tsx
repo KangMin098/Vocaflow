@@ -22,6 +22,8 @@ import {
 } from '@/lib/auth/errors'
 import { loginUrlWithReturn, resolveReturnTo } from '@/lib/auth/redirect'
 import { isValidEmail } from '@/lib/auth/validation'
+import { createClient as createAttemptClient } from '@supabase/supabase-js'
+
 import { createClient } from '@/lib/supabase/client'
 
 /** 계정 상태를 읽지 못함(T-0513) — 정지 · 해지와 다르다(확인하지 못했을 뿐) */
@@ -86,65 +88,97 @@ function LoginForm() {
     inflight.current = true
     setLoading(true)
 
+    // 이 시도의 인증 세대 — 제출 시점에 고정한다. 그 뒤 공유 브라우저의 인증 사건(다른 탭 로그인 · 로그아웃)이 있으면 이 시도는 낡았다.
+    const generation = authGenRef.current
+    const current = () => mountedRef.current && authGenRef.current === generation
+    // 시도 전용 클라이언트(T-0513 계약 변경 2026-11-03) — 기억 저장소 · 자동 갱신 없음 · 주소 세션 감지 없음 · 공유 쿠키 없음.
+    //   로그인과 상태 확인을 여기서 먼저 한다. 확인되기 전에는 공유 브라우저 세션(다른 탭의 B 포함)을 바꾸지도 지우지도 않는다.
+    const attempt = createAttemptClient(
+      process.env.NEXT_PUBLIC_SUPABASE_URL!,
+      process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
+      { auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false } },
+    )
+    /**
+     * 실패 · 차단 — 시도 전용 세션만 정리한다. 공유 signOut 은 부르지 않는다.
+     * 시도 클라이언트의 signOut({ scope: 'local' }) 은 그 시도의 토큰으로 /logout?scope=local 을 한 번 부르고(그 세션만 끊긴다)
+     * 시도 클라이언트의 기억 저장소만 비운다 — 공유 쿠키 · 다른 탭의 B 는 건드리지 않는다.
+     */
+    const discardAttempt = async () => {
+      try {
+        await attempt.auth.signOut({ scope: 'local' })
+      } catch {
+        /* 시도 전용 기억 저장소 — 지우기 실패여도 공유 브라우저에는 실린 적이 없다 */
+      }
+    }
+
     try {
-      const supabase = createClient()
-      const { data, error } = await supabase.auth.signInWithPassword({
+      const { data, error } = await attempt.auth.signInWithPassword({
         email: email.trim(),
         password,
       })
 
       if (error) {
-        setAuthError(mapAuthError(error.message))
+        if (current()) setAuthError(mapAuthError(error.message))
+        return
+      }
+
+      // 로그인 응답에 신원 · 세션이 없으면 확인할 수 없다 — 공유 세션에 싣지 않는다
+      const owner = data.user?.id
+      const session = data.session
+      if (!owner || !session) {
+        await discardAttempt()
+        if (current()) setAuthError(STATUS_UNVERIFIED_MESSAGE)
         return
       }
 
       // ── 계정 상태 확인 — 정지·해지 계정은 자격증명이 맞아도 들여보내지 않는다 ──
       // (미들웨어도 매 요청 검사하지만, 여기서 막아야 사용자가 사유를 즉시 본다)
-      if (data.user) {
-        // 이 조회의 주인 · 세대 — 로그인 응답(그 SIGNED_IN 알림 포함) 뒤에 고정한다
-        const owner = data.user.id
-        const generation = authGenRef.current
-        // 상태를 읽지 못했으면(오류 · 예외) 들여보내지 않는다(T-0513) — 예전엔 오류를 버려 status=undefined 가 「사용 가능」으로
-        //   통과했다(fail-open). 정지 · 해지 문구는 쓰지 않는다(그건 확인된 사실일 때만). 다시 묻기(자동 재시도)는 없다.
-        let profile: unknown = null
-        let statusReadFailed = false
-        try {
-          const res = await supabase
-            .from('user_profiles')
-            .select('status')
-            .eq('user_id', data.user.id)
-            .maybeSingle()
-          profile = res.data
-          statusReadFailed = !!res.error
-        } catch {
-          statusReadFailed = true
-        }
-        if (statusReadFailed) {
-          // 낡은 응답(화면이 내려감 · 그 사이 인증 사건 · 지금 세션 주인이 A 가 아님)은 아무것도 하지 않는다 — B 를 내보내거나 문구 · 이동을 바꾸지 않는다
-          if (!mountedRef.current || authGenRef.current !== generation) return
-          let currentOwner: string | null = null
-          try {
-            currentOwner = (await supabase.auth.getSession()).data.session?.user?.id ?? null
-          } catch {
-            currentOwner = null
-          }
-          if (!mountedRef.current || authGenRef.current !== generation || currentOwner !== owner) return
-          try {
-            await supabase.auth.signOut()
-          } catch {
-            /* 세션 정리 실패여도 이 화면은 들여보내지 않는다 — 미들웨어가 요청마다 다시 확인한다 */
-          }
-          setAuthError(STATUS_UNVERIFIED_MESSAGE)
-          return
-        }
-
-        const status = (profile as { status?: string | null } | null)?.status
-        if (!isUsableAccount(status)) {
-          await supabase.auth.signOut()
-          setAuthError(blockedReasonCode(status) === 'deleted' ? DELETED_MESSAGE : SUSPENDED_MESSAGE)
-          return
-        }
+      // 상태를 읽지 못했으면(오류 · 예외) 들여보내지 않는다(T-0513) — 예전엔 오류를 버려 status=undefined 가 「사용 가능」으로
+      //   통과했다(fail-open). 정지 · 해지 문구는 쓰지 않는다(그건 확인된 사실일 때만). 다시 묻기(자동 재시도)는 없다.
+      let profile: unknown = null
+      let statusReadFailed = false
+      try {
+        const res = await attempt
+          .from('user_profiles')
+          .select('status')
+          .eq('user_id', owner)
+          .maybeSingle()
+        profile = res.data
+        statusReadFailed = !!res.error
+      } catch {
+        statusReadFailed = true
       }
+      if (statusReadFailed) {
+        await discardAttempt()
+        // 낡은 시도(화면이 내려감 · 그 사이 다른 인증 사건)는 문구도 남기지 않는다
+        if (current()) setAuthError(STATUS_UNVERIFIED_MESSAGE)
+        return
+      }
+
+      const status = (profile as { status?: string | null } | null)?.status
+      if (!isUsableAccount(status)) {
+        await discardAttempt()
+        if (current()) setAuthError(blockedReasonCode(status) === 'deleted' ? DELETED_MESSAGE : SUSPENDED_MESSAGE)
+        return
+      }
+
+      // 확인된 세션만 공유 브라우저에 싣는다 — 기존 공유 클라이언트의 공개 API(setSession). 낡은 시도는 싣지도 이동하지도 않는다.
+      if (!current()) {
+        await discardAttempt()
+        return
+      }
+      // ⚠️ 여기서 시도 클라이언트를 signOut 하지 않는다 — 그 호출은 같은 세션을 서버에서 끊는다(auth-js _signOut 은 scope 와 무관하게
+      //   /logout 을 부른다). 시도 클라이언트는 기억 저장소 · 자동 갱신 없음이라 이 함수가 끝나면 버려진다.
+      const published = await createClient().auth.setSession({
+        access_token: session.access_token,
+        refresh_token: session.refresh_token,
+      })
+      if (published.error || published.data.session?.user?.id !== owner) {
+        if (current()) setAuthError(STATUS_UNVERIFIED_MESSAGE)
+        return
+      }
+      // setSession 자신의 SIGNED_IN 이 세대를 올린다 — 이 시도가 낸 사건이므로 화면 수명만 다시 본다
+      if (!mountedRef.current) return
 
       // 로그인 성공 → 복귀 경로 (next·returnTo·redirect 별칭 모두 수용, open redirect 차단)
       //
@@ -156,7 +190,8 @@ function LoginForm() {
       router.replace(resolveReturnTo(searchParams))
       router.refresh() // Server Component 재실행 (인증 컨텍스트 갱신)
     } catch (err) {
-      setAuthError(mapAuthError(err instanceof Error ? err.message : null))
+      await discardAttempt()
+      if (current()) setAuthError(mapAuthError(err instanceof Error ? err.message : null))
     } finally {
       inflight.current = false
       setLoading(false)

@@ -2,3 +2,13 @@ Evidence correction (T-0513 resubmission):
 - Earlier 7cf2f273 normal run was 10 PASS / 1 SKIP (login-submit-focus PC screenshot case gated on T0468_SHOTS), not 0 skips.
 - base-counterexample.log (56a44bd5) and f01-red-baseline-7cf2f273.log are RED baselines (exit 1), not passing proof.
 - Passing proof for this submission: f01-tests.log (exit 0, 13 PASS / 1 SKIP).
+
+F02 resubmission (Root contract delta 2026-11-03, sha256 03ab66ef...):
+- RED baseline: f02-red-baseline-99665dd2.log (exit 1, 7 FAIL / 1 PASS) — not passing proof. SDK-boundary case on 99665dd2: shared store owner became u1 over the other tab's uB.
+- PASSING proof: f02-tests.log (exit 0, 13 PASS / 1 SKIP; skip = login-submit-focus PC case gated on T0468_SHOTS). tsc f02-tsc.exit 0, eslint f02-eslint.exit 0.
+- Request delta (from installed SDK source + recorded synthetic requests):
+  * success: token + user_profiles + GET /auth/v1/user (shared setSession -> _getUser, GoTrueClient.js 2822-2836) = +1 Auth request vs before; no logout.
+  * status error/throw/blocked/obsolete-before-publish: attempt client signOut({scope:'local'}) = +1 POST /auth/v1/logout?scope=local with the attempt's own (A) token (auth-js _signOut calls /logout for any scope, 3166-3168); shared session/B never used. Before the fix these paths called the shared global signOut.
+  * signIn error: no extra request.
+  * network exception on the status GET: installed postgrest-js retries the GET by itself (observed 3+ requests); same query/behaviour as before, no handler retry added.
+- The previous 8-case file (shared-client doubles) was replaced by an 8-case real-SDK file covering the same three F01 cases (current-A error/throw fail closed, A->B mid-read, unmount) plus the SDK-boundary regression, success-publish ordering and blocked cases.

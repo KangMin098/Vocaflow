@@ -40,6 +40,8 @@ const client = {
       return { data: { user: { id: 'u1' }, session: {} }, error: null }
     },
     signOut: async () => ({ error: null }),
+    // T-0513 — 확인된 세션만 공유 클라이언트에 싣는다(setSession)
+    setSession: async () => ({ data: { session: { user: { id: 'u1' } }, user: { id: 'u1' } }, error: null }),
     getUser: async () => ({ data: { user: null }, error: null }),
     getSession: async () => ({ data: { session: null }, error: null }),
     onAuthStateChange: () => ({ data: { subscription: { unsubscribe() {} } } }),
@@ -100,6 +102,8 @@ beforeAll(async () => {
     plugins: BASE ? [BASE_SWAP] : [],
     alias: {
       '@/lib/supabase/client': path.join(dir, 'supabase.ts'),
+      // T-0513 — 로그인 · 상태 확인은 시도 전용 클라이언트(@supabase/supabase-js)에서 한다 — 같은 계획 대역으로 받는다
+      '@supabase/supabase-js': path.join(dir, 'supabase.ts'),
       'next/navigation': path.join(dir, 'nav.ts'),
       'next/link': path.join(dir, 'link.ts'),
       '@': path.join(web, 'src'),
