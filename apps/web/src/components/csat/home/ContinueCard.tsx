@@ -12,7 +12,7 @@
 // 죄책감 문구 · 연속 끊김 표시는 쓰지 않는다(Empathetic Feedback).
 
 import Link from 'next/link'
-import { ArrowRight, History, Play, Sparkles } from 'lucide-react'
+import { ArrowRight, CloudOff, History, Play, Sparkles } from 'lucide-react'
 
 import { track } from '@/lib/analytics/client'
 import { REVIEW_CAP, activeSet, dueNow, lastActivity, visitState } from '@/lib/csat/continuity'
@@ -21,6 +21,28 @@ import type { CsatRecordState } from './useCsatRecord'
 import styles from './home.module.css'
 
 const dateLabel = (t: number) => new Date(t).toLocaleDateString('ko-KR', { month: 'long', day: 'numeric' })
+
+/**
+ * T-0456 — 서버에 저장된 기록을 지금 읽지 못했다(이 기기 기록만 보인다). 「처음」 · 「기록 없음」으로 말하지 않는다.
+ * 다시 불러오기는 문서 이동(<a>) — 같은 주소 Link 는 새 읽기를 하지 않을 수 있다(T-0418). 자동 재시도 없음.
+ */
+function RecordUnavailableNote() {
+  return (
+    <div role="status" data-testid="continue-record-unavailable" className="mb-3 flex flex-col items-start gap-2">
+      <p className="m-0 break-keep text-[13px] leading-relaxed text-[var(--t2)]">
+        <CloudOff size={13} aria-hidden="true" className="mr-1 inline align-[-2px]" />
+        저장된 학습 기록을 지금 불러오지 못했어요 — 기록이 사라진 게 아니에요. 이 기기의 기록만 보여요.
+      </p>
+      <a
+        href="/csat"
+        data-testid="continue-record-reload"
+        className={`${styles.secondary} focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--p)]`}
+      >
+        다시 불러오기
+      </a>
+    </div>
+  )
+}
 
 export function ContinueCard({ state, from = 'home' }: { state: CsatRecordState | null; from?: 'home' | 'record' }) {
   if (!state) {
@@ -34,10 +56,25 @@ export function ContinueCard({ state, from = 'home' }: { state: CsatRecordState 
     )
   }
   const { record, now, dueBefore } = state
+  const unavailable = state.reason === 'server_unavailable'
   const kind = visitState(record, now)
   const set = activeSet(record)
   const due = dueNow(record, now).length
   const click = (k: 'set' | 'review' | 'comeback' | 'start') => () => track({ name: 'csat_resume_clicked', props: { kind: k, from } })
+
+  // 서버 기록을 못 읽은 채 기기 기록이 비었으면 「처음」이 아니라 「못 읽음」이다
+  if (kind === 'first' && unavailable) {
+    return (
+      <div className={styles.card} data-testid="continue-card" data-state="unavailable">
+        <p className={styles.cardBack}>
+          <History size={13} aria-hidden="true" /> 내 기록
+        </p>
+        <div className={styles.cardFront}>
+          <RecordUnavailableNote />
+        </div>
+      </div>
+    )
+  }
 
   if (kind === 'first') {
     return (
@@ -75,6 +112,7 @@ export function ContinueCard({ state, from = 'home' }: { state: CsatRecordState 
           <History size={13} aria-hidden="true" /> 다시 오셨네요
         </p>
         <div className={styles.cardFront}>
+          {unavailable && <RecordUnavailableNote />}
           <p className={styles.cardLead}>
             지난번 학습은 <b>{dateLabel(last)}</b>
             {set ? (
@@ -113,6 +151,7 @@ export function ContinueCard({ state, from = 'home' }: { state: CsatRecordState 
         <History size={13} aria-hidden="true" /> 이어서
       </p>
       <div className={styles.cardFront}>
+        {unavailable && <RecordUnavailableNote />}
         {set ? (
           <p className={styles.cardLead}>
             <b>

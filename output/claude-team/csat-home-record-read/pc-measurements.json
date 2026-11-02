@@ -1,0 +1,165 @@
+{
+  "state": "RecordScreen (contains ContinueCard) with reason=server_unavailable and an empty device record",
+  "surface_note": "HomeLanding renders ContinueCard only when its suggestion is \"resume\" (needs map data); the record screen is the always-on host of ContinueCard and the top sync status, so it is the captured surface.",
+  "css": "globals.css compiled with tailwind.config.ts + the components' CSS modules bundled by esbuild (local-css)",
+  "scope_note": "client mount in chromium (real React, no server); useCsatRecord doubled to a fixed state; live server/Auth NOT_RUN",
+  "n_a": {
+    "navigation_progress": "n/a — a single static status card; no multi-step flow or progress indicator in this state.",
+    "design_acceptance": "n/a — reuses the card shell and the existing .secondary button style from home.module.css; the contract defines no design sign-off item."
+  },
+  "results": {
+    "1280": {
+      "checks": {
+        "render": true,
+        "journey_interaction": true,
+        "states": true,
+        "accessibility": true,
+        "layout_pc": true,
+        "readability_hierarchy": true,
+        "design_system": true,
+        "visual_regression": true,
+        "page_errors": true
+      },
+      "measured": {
+        "cardState": "unavailable",
+        "render": {
+          "noteVisible": true,
+          "text": "저장된 학습 기록을 지금 불러오지 못했어요 — 기록이 사라진 게 아니에요. 이 기기의 기록만 보여요.",
+          "topStatus": "저장된 기록을 지금 불러오지 못했어요 · 이 기기 기록만 보여요"
+        },
+        "states": {
+          "roleStatus": true,
+          "topRoleStatus": true,
+          "firstClaim": false,
+          "deviceOnlyClaim": false
+        },
+        "accessibility": {
+          "linkHeight": 44,
+          "linkWidth": 116.09375,
+          "min44": true,
+          "focusVisible": true,
+          "outline": "solid 2px",
+          "ringVisible": true,
+          "isNativeAnchor": true,
+          "name": "다시 불러오기"
+        },
+        "layout_pc": {
+          "pageOverflowX": 0,
+          "noteInsideCard": true,
+          "linkInsideCard": true
+        },
+        "readability_hierarchy": {
+          "fontPx": 13,
+          "wordBreak": "keep-all",
+          "notClipped": true,
+          "color": "rgb(86, 86, 92)",
+          "tokenT2": "rgb(86, 86, 92)"
+        },
+        "design_system": {
+          "linkMinHeightFromModule": "44px",
+          "linkBorder": "rgb(232, 231, 228)",
+          "tokenBd": "rgb(232, 231, 228)",
+          "linkBg": "rgb(255, 255, 255)",
+          "tokenBg": "rgb(255, 255, 255)"
+        },
+        "cardBox": {
+          "x": 467,
+          "y": 75,
+          "w": 580
+        },
+        "journey_interaction": {
+          "tabReachedReload": true,
+          "tabPresses": 11,
+          "href": "/csat"
+        },
+        "pageErrors": []
+      },
+      "baseline_signed_out": {
+        "cardState": "first",
+        "cardBox": {
+          "x": 467,
+          "y": 75,
+          "w": 580
+        }
+      },
+      "pass": true
+    },
+    "1440": {
+      "checks": {
+        "render": true,
+        "journey_interaction": true,
+        "states": true,
+        "accessibility": true,
+        "layout_pc": true,
+        "readability_hierarchy": true,
+        "design_system": true,
+        "visual_regression": true,
+        "page_errors": true
+      },
+      "measured": {
+        "cardState": "unavailable",
+        "render": {
+          "noteVisible": true,
+          "text": "저장된 학습 기록을 지금 불러오지 못했어요 — 기록이 사라진 게 아니에요. 이 기기의 기록만 보여요.",
+          "topStatus": "저장된 기록을 지금 불러오지 못했어요 · 이 기기 기록만 보여요"
+        },
+        "states": {
+          "roleStatus": true,
+          "topRoleStatus": true,
+          "firstClaim": false,
+          "deviceOnlyClaim": false
+        },
+        "accessibility": {
+          "linkHeight": 44,
+          "linkWidth": 116.09375,
+          "min44": true,
+          "focusVisible": true,
+          "outline": "solid 2px",
+          "ringVisible": true,
+          "isNativeAnchor": true,
+          "name": "다시 불러오기"
+        },
+        "layout_pc": {
+          "pageOverflowX": 0,
+          "noteInsideCard": true,
+          "linkInsideCard": true
+        },
+        "readability_hierarchy": {
+          "fontPx": 13,
+          "wordBreak": "keep-all",
+          "notClipped": true,
+          "color": "rgb(86, 86, 92)",
+          "tokenT2": "rgb(86, 86, 92)"
+        },
+        "design_system": {
+          "linkMinHeightFromModule": "44px",
+          "linkBorder": "rgb(232, 231, 228)",
+          "tokenBd": "rgb(232, 231, 228)",
+          "linkBg": "rgb(255, 255, 255)",
+          "tokenBg": "rgb(255, 255, 255)"
+        },
+        "cardBox": {
+          "x": 547,
+          "y": 84,
+          "w": 580
+        },
+        "journey_interaction": {
+          "tabReachedReload": true,
+          "tabPresses": 11,
+          "href": "/csat"
+        },
+        "pageErrors": []
+      },
+      "baseline_signed_out": {
+        "cardState": "first",
+        "cardBox": {
+          "x": 547,
+          "y": 84,
+          "w": 580
+        }
+      },
+      "pass": true
+    }
+  },
+  "pass": true
+}
