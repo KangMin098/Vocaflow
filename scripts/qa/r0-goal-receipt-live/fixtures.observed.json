@@ -1,0 +1,27 @@
+{
+  "$comment": "Read-only fixture inspection (execute_sql SELECT on dev, 2026-11-02, T-0509). Account ids are not stored here; accounts are named by their config keys. No row was created or changed.",
+  "observed_at": "2026-11-02",
+  "accounts": {
+    "A": { "config": "VFC_STORY_DEV_LEARNER_A_*", "auth_user": 1, "profile_status": "active", "goal_rows": 0, "active_crd1_v1_goals": 0, "attempts": 4, "bound_attempts": 0, "receipts": 0, "own_article_texts": 2 },
+    "B": { "config": "VFC_STORY_DEV_LEARNER_B_*", "auth_user": 1, "profile_status": "active", "goal_rows": 0, "active_crd1_v1_goals": 0, "attempts": 0, "bound_attempts": 0, "receipts": 0, "own_article_texts": 0 },
+    "H": { "config": "H_* in .env.qa-learner.local (not part of the A/B scenario)", "profile_status": "active", "goal_rows": 0 }
+  },
+  "material": [
+    { "item_type": "title",         "article": "267ef969-2a3a-4dc9-b6b7-a85246df543f", "published": true, "copyright_safe_in_kr": true, "body_hash_ok": true, "payload_hash_ok": true, "key_hash_ok": true, "gradeable": true, "A_own_copies": 1, "A_copy_body_matches": true },
+    { "item_type": "topic",         "article": "267ef969-2a3a-4dc9-b6b7-a85246df543f", "published": true, "copyright_safe_in_kr": true, "body_hash_ok": true, "payload_hash_ok": true, "key_hash_ok": true, "gradeable": true, "A_own_copies": 1, "A_copy_body_matches": true },
+    { "item_type": "blank",         "article": "62fd54db-ce5d-479a-b897-f0732c0da664", "published": true, "copyright_safe_in_kr": true, "body_hash_ok": true, "payload_hash_ok": true, "key_hash_ok": true, "gradeable": true, "A_own_copies": 1, "A_copy_body_matches": true },
+    { "item_type": "content_match", "article": "62fd54db-ce5d-479a-b897-f0732c0da664", "published": true, "copyright_safe_in_kr": true, "body_hash_ok": true, "payload_hash_ok": true, "key_hash_ok": true, "gradeable": true, "A_own_copies": 1, "A_copy_body_matches": true }
+  ],
+  "triggers_on_touched_tables": [
+    "csat_item_attempts.csat_item_attempts_goal_guard BEFORE INSERT OR UPDATE",
+    "article_practice_receipt.article_practice_receipt_immutable BEFORE UPDATE",
+    "reading_goal_revision.reading_goal_revision_append_only BEFORE DELETE OR UPDATE"
+  ],
+  "function_write_targets": {
+    "grade_dcp_item": ["csat_item_attempts"],
+    "submit_article_practice_with_goal": ["csat_item_attempts"],
+    "article_practice_receipt_capture": ["article_practice_receipt"]
+  },
+  "missing_fixtures": [ { "type": "reading_goal_revision", "need": "existing own ACTIVE C-RD1 v1 goal for A", "found": 0 } ],
+  "verdict": "BLOCKED_MISSING_FIXTURE"
+}

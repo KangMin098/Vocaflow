@@ -1,0 +1,57 @@
+{
+  "$comment": "PROPOSED SCOPE — NOT AN APPROVAL. Preparation only (T-0509). No number or result here authorizes a run. A live run needs Root acceptance of this packet, then a fresh exact user approval bound to the final commit and the sha256 of this file, through the existing central approval / one-use safeguards. This file is not an authority file.",
+  "contract": "CORE3-LIVE-QA-PACKET-PREP-20261102 v1",
+  "status": "BLOCKED_MISSING_FIXTURE",
+  "blocked": [
+    { "type": "reading_goal_revision", "need": "an existing own ACTIVE C-RD1 v1 goal owned by account A", "observed": "A has 0 goal rows (read-only SELECT 2026-11-02, see fixtures.observed.json)", "policy": "do not create; a goal create is a separate write proposal needing its own approval" }
+  ],
+  "origin": { "repo_main": "6d0c748ad", "sql_ledger": ["20261102131541 r0_practice_goal_binding_t0424", "20261102131644 r0_article_feedback_receipt_t0502", "20261101235535 r0_reading_goal_revision"] },
+  "accounts": {
+    "config_file": "D:/workspace/Vocaflow-AI-Control/.env.lcp-story-dev-e2e.local (existing private config; never printed)",
+    "A": "VFC_STORY_DEV_LEARNER_A_* — existing synthetic QA learner, active profile",
+    "B": "VFC_STORY_DEV_LEARNER_B_* — existing synthetic QA learner, active profile",
+    "login": "normal password login in the normal app, once per account, separate fresh browser contexts; no service key, no fake JWT, no stored/reused session or token, no signOut/revoke"
+  },
+  "material": {
+    "eligible_reviewed_items": ["title/topic on article 267ef969-2a3a-4dc9-b6b7-a85246df543f", "blank/content_match on article 62fd54db-ce5d-479a-b897-f0732c0da664"],
+    "A_own_current_copy": "A has exactly 1 own copy (texts.source_url = article:<id>) of each of these two articles, inline body hash == current article body hash; reviewed payload/answer_key/body hashes all match; csat_source_is_gradeable true",
+    "choice": "pick ONE reviewed item on ONE of those two articles; the presented payload is the one the page loaded"
+  },
+  "flow": [
+    "preflight: source pins match, scope sha matches approval, fixtures present (else STOP BLOCKED_MISSING_FIXTURE), before-counts read",
+    "A login → open /practice/article/<articleId> → explicitly choose the EXISTING active goal (its current revision) → answer ONE item once",
+    "assert: grade JSON attempt_id == receipt.attemptId; goal echo == chosen goalId/revision; DB after-check: that same attempt row has goal_id/goal_revision set, and exactly one receipt with attempt_id = it",
+    "A opens /practice/receipt/<attemptId> → state ready, attemptId equal, submittedChoiceIndex = choice-1; reload the same URL → same projection; after-check: 0 new rows from the reads",
+    "B login (fresh context) → open /practice/receipt/<A attemptId> → not_found (same as a nonexistent id), no A content in the page",
+    "after-check counts vs before; stop"
+  ],
+  "write_budget_upper_bounds": {
+    "A": {
+      "csat_item_attempts INSERT": 1,
+      "csat_item_attempts UPDATE goal_id/goal_revision on that same attempt row": 1,
+      "article_practice_receipt INSERT": 1,
+      "reading_goal_revision": 0,
+      "texts / library / profile / FSRS / vocab / other app tables": 0
+    },
+    "B": { "all app tables": 0 },
+    "updates_or_deletes_other_than_above": 0,
+    "cleanup": "none (receipt immutable; attempt kept)",
+    "derivation": "live prosrc scan: grade_dcp_item writes only csat_item_attempts; submit_article_practice_with_goal updates only csat_item_attempts; article_practice_receipt_capture inserts only article_practice_receipt; read RPC/getter write nothing. Live non-internal triggers on the touched tables: csat_item_attempts_goal_guard (BEFORE INSERT/UPDATE, guard only), article_practice_receipt_immutable (BEFORE UPDATE), reading_goal_revision_append_only. No other trigger side effects."
+  },
+  "auth_effects_enumerated_not_zero": [
+    "2 password sign-ins (A, B): auth.sessions +1 each, auth.refresh_tokens +>=1 each, auth.audit_log_entries +>=1 each, auth.users.last_sign_in_at updated each",
+    "middleware / client token refresh inside the run window may add refresh_tokens rows — counted, not assumed 0"
+  ],
+  "analytics": {
+    "source": "(main)/layout ScreenViewTracker group=main → /api/analytics/event (funnel_events screen_viewed) per pathname per page load",
+    "policy": "block /api/analytics/event (fetch + sendBeacon) and posthog before the first navigation in each context; record blocked counts",
+    "target_funnel_events_rows": 0,
+    "if_not_blocked_upper_bound": "A: practice page + receipt page + reload = 3 screen_viewed; B: receipt page = 1 — any non-zero observed row is a STOP-after-run finding, never silently accepted"
+  },
+  "before_after_checks": "checks.sql (read-only SELECT; per-account counts of attempts, bound attempts, receipts, goal rows, own article texts, funnel_events by user; the exact new attempt/receipt rows by id)",
+  "stop_before_write": ["source pin mismatch", "scope sha mismatch / approval not bound to the final commit", "missing fixture (BLOCKED_MISSING_FIXTURE)", "A or B profile not active", "unknown trigger or function definition change (md5 differs from source pins)", "login failure", "budget counters unreadable (unknown budget)"],
+  "stop_without_resend": ["ambiguous submit (transport/unknown outcome)", "known SQL rejection (Presentation changed / Goal * / Receipt capture failed / ...)", "attempt_id != receipt.attemptId", "goal echo mismatch", "identity mismatch (wrong account in a context)", "material mismatch", "budget exceeded", "any unexpected error"],
+  "retry_policy": "none — no retry, no unbound fallback, no alternate goal/revision, no second answer, no re-arm",
+  "preconditions_before_any_live_run": ["real final-source app proof: the T-0503 controlled tests at the pinned blobs pass (source-pins.json test_files)", "Root independent acceptance of this packet", "a fresh exact user approval of the final commit + this file's sha256", "the missing fixture resolved by a separately approved, scoped action (not by this packet)"],
+  "evidence": { "path": "output/claude-team/core3-live-qa-packet-prep/ (secret-redacted; ids/emails/tokens/cookies masked by the pinned guards.scrubString)", "not_claimed": "fixture inspection and source parity are not real Auth/DB PASS; synthetic results are not live QA, UI, rights, independent performance or learning effect" }
+}

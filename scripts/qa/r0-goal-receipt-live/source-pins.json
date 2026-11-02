@@ -1,0 +1,47 @@
+{
+  "$comment": "Source pins for the proposed Core3 live QA (T-0509). Hashes are sha256 of `git show <commit>:<path>` bytes. A live run must re-verify these at its final commit; any mismatch = STOP.",
+  "commit": "6d0c748adaf07b5d87d45797799c976e2f454a28",
+  "app": {
+    "apps/web/src/app/(main)/practice/article/[articleId]/page.tsx": "e093389f4901fb0a31f3fe9a09735b23277ba7a32fae7d271863a29b465f418f",
+    "apps/web/src/app/(main)/practice/receipt/[attemptId]/ReceiptViewerGate.tsx": "6c53384bbc916f1b414e77341de87a6ea6d1562568508a562f099c456de35573",
+    "apps/web/src/app/(main)/practice/receipt/[attemptId]/page.tsx": "82a379c262c5fe7c12c430f1a232e66bba80e5e3f2da1a2638cc9973d63aa785",
+    "apps/web/src/components/practice/ArticlePracticeBridge.tsx": "f3af015059108d6ea1ba9526e1f8e1a6ba68923552ebf40c31a0e475403b78dd",
+    "apps/web/src/lib/learner/article-feedback-receipt/parse.ts": "a9c015f34e3dc5c731c38fb716697dc2a9d6d83546372c2bb9729dd9d1ec65e8",
+    "apps/web/src/lib/learner/article-feedback-receipt/repository.server.ts": "55121a3a72cefa8af277e61ef20d67f66de36ef1becab3d40b4d5685d17d8d0d",
+    "apps/web/src/lib/learner/article-feedback-receipt/types.ts": "8626caf235c6f3882b195f08b790787f703fb0b93a71656b6f3bf72bbd6fd718",
+    "apps/web/src/lib/learner/article-practice-actions.ts": "1b6095728000c44cdd4913fe8a58140f694637eca88b1a238ef27156cc3ad0c4",
+    "apps/web/src/lib/learner/article-practice-contract.ts": "6f3ec85a16d630981e6d61f7c09e8612656cad94e02b79161855fb183adf2e4f",
+    "apps/web/src/lib/learner/reading-goal-repository.server.ts": "a793a3cbafc8ca12da3f15d31c109a15e4eac037a444a8a2755fdfaaa28dc7cd",
+    "apps/web/src/app/(main)/layout.tsx": "ab27f6bfb7fc0e4fb6b12c7fcda100e745d16843b852c7de29892886c1270fd8",
+    "apps/web/src/components/layout/ScreenViewTracker.tsx": "942f679069cc17ce5f0d25cf1b526618367c2b1fd37ff863a47f8d79c3566013"
+  },
+  "sql": {
+    "supabase/migrations/20261102131541_r0_practice_goal_binding_t0424.sql": "69e24a300ea424d956fdeb0deafb402ccb0f61125353b4b7f770a73201b11727",
+    "supabase/migrations/20261102131644_r0_article_feedback_receipt_t0502.sql": "14d312e127731c15b6fbdde4e99e3285a09551dab6836e0841e16da5becf5735",
+    "supabase/migrations/20261101235535_r0_reading_goal_revision.sql": "11ac517186b7ab2b804c85987fc595f70bf8eef707980afb9cdb2f747088e9cb",
+    "supabase/migrations/20261027201103_r0_submit_article_practice.sql": "c6e20e103cf01d29754c8341127c146c735524942b92828bab16d911dcefbda1"
+  },
+  "controlled_tests": {
+    "apps/web/src/app/(main)/practice/receipt/__tests__/receipt-viewer-gate.mounted.test.tsx": "1aa8740e1720b058e992fef06b1020eb603c972bacbbd4135c0d1e62885ebf1d",
+    "apps/web/src/components/practice/__tests__/article-goal-picker.mounted.test.tsx": "fa52af827bf6ddc5c1403a4f6b62d620592b48f836971992f3687038a7b2ef12",
+    "apps/web/src/components/practice/__tests__/article-receipt-link.mounted.test.tsx": "63a68c577c0f4a23bc1b754b60c567ac23148f67e134ba4dc1b7909c2e81f460",
+    "apps/web/src/lib/learner/__tests__/article-feedback-receipt.test.ts": "d693259557483ceaa3f6c99ef9405012b0f70c5ac156c3af5571f121e3456816",
+    "apps/web/src/lib/learner/__tests__/article-practice-goal-binding.test.ts": "f55956d92c75917904a9ac30621a6ccde20e904f6d21471b12dbb0d02ee2bda5"
+  },
+  "reused_offline": {
+    "scripts/qa/r0-article-goal-receipt-preflight/lib/collector.mjs": "db2ab6348a30ddff71f15d773c941cfc356970ae2daa65cc5a6458f82e17de10",
+    "scripts/qa/r0-article-goal-receipt-preflight/lib/pins.mjs": "341b636ad144ea4247b06a05df94741d68b66b33ff71d1e4e6108cf141be1b89"
+  },
+  "live_function_def_md5_2026_11_02": {
+    "article_practice_receipt_capture": "d9570084546dfb5cb5975e24b91b8e3d",
+    "get_article_practice_receipt": "273bd9eefedf66db4223061ae34a20c7",
+    "grade_dcp_item": "ad87205aad5fbd59b1a4d12ba85b339f",
+    "submit_article_practice": "7c3da1d5c54d97bd5c41cc558130fb3a",
+    "submit_article_practice_with_goal": "5460d961c3314f6561bd29cb127552ff",
+    "submit_article_practice_with_goal_receipted": "4294bde2085131ae32f776d7ba0d005e"
+  },
+  "guards": {
+    "path": "D:/workspace/vocaflow-core-app/.vfc-runs/execution-control/reading-goal-live-qa/preparation/lib/guards.mjs",
+    "sha256": "56be04761bdfc0105954eed0f9bd77e251853d95280a7467f9afe76fe1bbc6b5"
+  }
+}
