@@ -1,0 +1,117 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+◇ injected env (0) from ..\..\.env.local // tip: ◈ encrypted .env [www.dotenvx.com]
+◇ injected env (0) from .env.local // tip: ⌘ multiple files { path: ['.env.local', '.env'] }
+
+[7m[1m[36m RUN [39m[22m[27m [36mv1.6.1[39m [90mD:/workspace/vocaflow-login-status-read/apps/web[39m
+
+ [33m❯[39m src/app/(auth)/login/__tests__/login-status-read-failure.test.tsx [2m ([22m[2m8 tests[22m [2m|[22m [31m7 failed[39m[2m)[22m[33m 33420[2mms[22m[39m
+[31m   [33m❯[31m src/app/(auth)/login/__tests__/login-status-read-failure.test.tsx[2m > [22m로그인 — 확인 전에는 공유 세션을 바꾸지 않는다(실제 SDK · chromium · 실제 CSS)[2m > [22m상태 조회 error → 공유 세션 그대로(비어 있음) · 공유 signOut 없음 · 「확인하지 못했어요」 · 이동 없음[39m
+[31m     → expected [ { …(2) } ] to deeply equal [ { …(2) } ][39m
+[31m   [33m❯[31m src/app/(auth)/login/__tests__/login-status-read-failure.test.tsx[2m > [22m로그인 — 확인 전에는 공유 세션을 바꾸지 않는다(실제 SDK · chromium · 실제 CSS)[2m > [22m상태 조회 throw → 공유 세션 그대로(비어 있음) · 공유 signOut 없음 · 「확인하지 못했어요」 · 이동 없음[39m
+[31m     → expected [ { …(2) } ] to deeply equal [ { …(2) } ][39m
+[31m   [33m❯[31m src/app/(auth)/login/__tests__/login-status-read-failure.test.tsx[2m > [22m로그인 — 확인 전에는 공유 세션을 바꾸지 않는다(실제 SDK · chromium · 실제 CSS)[2m > [22mSDK 경계(Root 반례) — 다른 탭의 B 가 공유 저장소에 있는 채 A 의 상태 조회가 실패 → B 저장 · B 토큰 · B 로그아웃 모두 그대로[39m
+[31m     → expected 'u1' to be 'uB' // Object.is equality[39m
+[31m   [33m❯[31m src/app/(auth)/login/__tests__/login-status-read-failure.test.tsx[2m > [22m로그인 — 확인 전에는 공유 세션을 바꾸지 않는다(실제 SDK · chromium · 실제 CSS)[2m > [22m언마운트: 상태 조회가 걸린 사이 화면이 내려가면 늦은 결과는 공유 세션 · 이동을 바꾸지 않는다[39m
+[31m     → expected 'u1' to be null[39m
+[31m   [33m❯[31m src/app/(auth)/login/__tests__/login-status-read-failure.test.tsx[2m > [22m로그인 — 확인 전에는 공유 세션을 바꾸지 않는다(실제 SDK · chromium · 실제 CSS)[2m > [22m성공(active): 상태 확인 뒤에만 공유 세션에 한 번 싣고(setSession → GET /auth/v1/user 1회) 복귀 경로로 이동[39m
+[31m     → expected 'u1' to be null[39m
+[31m   [33m❯[31m src/app/(auth)/login/__tests__/login-status-read-failure.test.tsx[2m > [22m로그인 — 확인 전에는 공유 세션을 바꾸지 않는다(실제 SDK · chromium · 실제 CSS)[2m > [22m차단(suspended): 기존 문구 · 공유 세션에 싣지 않음 · 이동 없음 · 다른 탭 B 그대로[39m
+[31m     → expected null to be 'uB' // Object.is equality[39m
+[31m   [33m❯[31m src/app/(auth)/login/__tests__/login-status-read-failure.test.tsx[2m > [22m로그인 — 확인 전에는 공유 세션을 바꾸지 않는다(실제 SDK · chromium · 실제 CSS)[2m > [22m차단(deleted): 기존 문구 · 공유 세션에 싣지 않음 · 이동 없음 · 다른 탭 B 그대로[39m
+[31m     → expected null to be 'uB' // Object.is equality[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[1m[7m Failed Tests 7 [27m[22m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/app/(auth)/login/__tests__/login-status-read-failure.test.tsx[2m > [22m로그인 — 확인 전에는 공유 세션을 바꾸지 않는다(실제 SDK · chromium · 실제 CSS)[2m > [22m상태 조회 error → 공유 세션 그대로(비어 있음) · 공유 signOut 없음 · 「확인하지 못했어요」 · 이동 없음
+[31m[1m[7m FAIL [27m[22m[39m src/app/(auth)/login/__tests__/login-status-read-failure.test.tsx[2m > [22m로그인 — 확인 전에는 공유 세션을 바꾸지 않는다(실제 SDK · chromium · 실제 CSS)[2m > [22m상태 조회 throw → 공유 세션 그대로(비어 있음) · 공유 signOut 없음 · 「확인하지 못했어요」 · 이동 없음
+[31m[1mAssertionError[22m: expected [ { …(2) } ] to deeply equal [ { …(2) } ][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  Array [[22m
+[2m    Object {[22m
+[2m      "owner": "u1",[22m
+[32m-     "path": "/auth/v1/logout?scope=local",[39m
+[31m+     "path": "/auth/v1/logout?scope=global",[39m
+[2m    },[22m
+[2m  ][22m
+
+[36m [2m❯[22m src/app/(auth)/login/__tests__/login-status-read-failure.test.tsx:[2m205:74[22m[39m
+    [90m203| [39m      [34mexpect[39m([35mawait[39m [34mbanner[39m(p))[33m.[39m[34mtoBe[39m([33mUNVERIFIED[39m)
+    [90m204| [39m      [90m// 시도 전용 정리: 시도 토큰(u1)으로 /logout?scope=local 한 번 —[39m…
+    [90m205| [39m      [34mexpect[39m(s[33m.[39mreqs[33m.[39m[34mfilter[39m((r) [33m=>[39m r[33m.[39mpath[33m.[39m[34mstartsWith[39m([32m'/auth/v1/logout'[39m)…
+    [90m   | [39m                                                                         [31m^[39m
+    [90m206| [39m      [34mexpect[39m(s[33m.[39mreqs[33m.[39m[34msome[39m((r) [33m=>[39m r[33m.[39mpath [33m===[39m [32m'/auth/v1/user'[39m))[33m.[39m[34mtoBe[39m([35mfals[39m…
+    [90m207| [39m      [34mexpect[39m(errors)[33m.[39m[34mtoEqual[39m([])
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/7]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/app/(auth)/login/__tests__/login-status-read-failure.test.tsx[2m > [22m로그인 — 확인 전에는 공유 세션을 바꾸지 않는다(실제 SDK · chromium · 실제 CSS)[2m > [22mSDK 경계(Root 반례) — 다른 탭의 B 가 공유 저장소에 있는 채 A 의 상태 조회가 실패 → B 저장 · B 토큰 · B 로그아웃 모두 그대로
+[31m[1mAssertionError[22m: expected 'u1' to be 'uB' // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- uB[39m
+[31m+ u1[39m
+
+[36m [2m❯[22m src/app/(auth)/login/__tests__/login-status-read-failure.test.tsx:[2m216:42[22m[39m
+    [90m214| [39m    [35mconst[39m { page[33m:[39m p[33m,[39m errors } [33m=[39m [35mawait[39m [34msubmit[39m([32m'hold-error'[39m[33m,[39m { seedB[33m:[39m [35mtr[39m…
+    [90m215| [39m    [90m// 상태 조회가 걸린 사이에도 공유 저장소는 B 그대로다(시도는 공유 [39m…
+    [90m216| [39m    [34mexpect[39m(([35mawait[39m [34mstate[39m(p))[33m.[39msharedOwner)[33m.[39m[34mtoBe[39m([32m'uB'[39m)
+    [90m   | [39m                                         [31m^[39m
+    [90m217| [39m    [35mawait[39m [34mrelease[39m(p)
+    [90m218| [39m    [35mfor[39m ([35mlet[39m i [33m=[39m [34m0[39m[33m;[39m i [33m<[39m [34m60[39m [33m&&[39m ([35mawait[39m [34mbanner[39m(p)) [33m===[39m [35mnull[39m[33m;[39m i[33m++[39m) [35mawait[39m p…
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/7]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/app/(auth)/login/__tests__/login-status-read-failure.test.tsx[2m > [22m로그인 — 확인 전에는 공유 세션을 바꾸지 않는다(실제 SDK · chromium · 실제 CSS)[2m > [22m언마운트: 상태 조회가 걸린 사이 화면이 내려가면 늦은 결과는 공유 세션 · 이동을 바꾸지 않는다
+[31m[1mAssertionError[22m: expected 'u1' to be null[39m
+[36m [2m❯[22m src/app/(auth)/login/__tests__/login-status-read-failure.test.tsx:[2m253:27[22m[39m
+    [90m251| [39m    [35mawait[39m p[33m.[39m[34mwaitForTimeout[39m([34m400[39m)
+    [90m252| [39m    [35mconst[39m s [33m=[39m [35mawait[39m [34mstate[39m(p)
+    [90m253| [39m    [34mexpect[39m(s[33m.[39msharedOwner)[33m.[39m[34mtoBeNull[39m()
+    [90m   | [39m                          [31m^[39m
+    [90m254| [39m    [34mexpect[39m(s[33m.[39mnav)[33m.[39m[34mtoEqual[39m([])
+    [90m255| [39m    [34mexpect[39m(s[33m.[39mreqs[33m.[39m[34msome[39m((r) [33m=>[39m r[33m.[39mpath [33m===[39m [32m'/auth/v1/user'[39m))[33m.[39m[34mtoBe[39m([35mfalse[39m)
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/7]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/app/(auth)/login/__tests__/login-status-read-failure.test.tsx[2m > [22m로그인 — 확인 전에는 공유 세션을 바꾸지 않는다(실제 SDK · chromium · 실제 CSS)[2m > [22m성공(active): 상태 확인 뒤에만 공유 세션에 한 번 싣고(setSession → GET /auth/v1/user 1회) 복귀 경로로 이동
+[31m[1mAssertionError[22m: expected 'u1' to be null[39m
+[36m [2m❯[22m src/app/(auth)/login/__tests__/login-status-read-failure.test.tsx:[2m263:42[22m[39m
+    [90m261| [39m    [35mconst[39m { page[33m:[39m p[33m,[39m errors[33m,[39m external } [33m=[39m [35mawait[39m [34msubmit[39m([32m'hold-active'[39m[33m,[39m …
+    [90m262| [39m    [90m// 상태 조회가 걸린 동안 공유 세션은 아직 비어 있다[39m
+    [90m263| [39m    [34mexpect[39m(([35mawait[39m [34mstate[39m(p))[33m.[39msharedOwner)[33m.[39m[34mtoBeNull[39m()
+    [90m   | [39m                                         [31m^[39m
+    [90m264| [39m    [35mawait[39m [34mrelease[39m(p)
+    [90m265| [39m    [35mfor[39m ([35mlet[39m i [33m=[39m [34m0[39m[33m;[39m i [33m<[39m [34m60[39m [33m&&[39m ([35mawait[39m [34mstate[39m(p))[33m.[39mnav[33m.[39mlength [33m===[39m [34m0[39m[33m;[39m i[33m++[39m) …
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/7]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/app/(auth)/login/__tests__/login-status-read-failure.test.tsx[2m > [22m로그인 — 확인 전에는 공유 세션을 바꾸지 않는다(실제 SDK · chromium · 실제 CSS)[2m > [22m차단(suspended): 기존 문구 · 공유 세션에 싣지 않음 · 이동 없음 · 다른 탭 B 그대로
+[31m[1m[7m FAIL [27m[22m[39m src/app/(auth)/login/__tests__/login-status-read-failure.test.tsx[2m > [22m로그인 — 확인 전에는 공유 세션을 바꾸지 않는다(실제 SDK · chromium · 실제 CSS)[2m > [22m차단(deleted): 기존 문구 · 공유 세션에 싣지 않음 · 이동 없음 · 다른 탭 B 그대로
+[31m[1mAssertionError[22m: expected null to be 'uB' // Object.is equality[39m
+
+[32m- Expected:[39m 
+"uB"
+
+[31m+ Received:[39m 
+null
+
+[36m [2m❯[22m src/app/(auth)/login/__tests__/login-status-read-failure.test.tsx:[2m283:29[22m[39m
+    [90m281| [39m      [35mconst[39m s [33m=[39m [35mawait[39m [34mstate[39m(p)
+    [90m282| [39m      [34mexpect[39m([35mawait[39m [34mbanner[39m(p))[33m.[39m[34mtoBe[39m(status [33m===[39m [32m'deleted'[39m [33m?[39m [33mDELETED_MESS[39m…
+    [90m283| [39m      [34mexpect[39m(s[33m.[39msharedOwner)[33m.[39m[34mtoBe[39m([32m'uB'[39m)
+    [90m   | [39m                            [31m^[39m
+    [90m284| [39m      [34mexpect[39m([34mtouchedB[39m(s[33m.[39mreqs))[33m.[39m[34mtoEqual[39m([])
+    [90m285| [39m      [34mexpect[39m(s[33m.[39mnav)[33m.[39m[34mtoEqual[39m([])
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/7]⎯[22m[39m
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m7 failed[39m[22m[2m | [22m[1m[32m1 passed[39m[22m[90m (8)[39m
+[2m   Start at [22m 00:12:38
+[2m   Duration [22m 34.73s[2m (transform 62ms, setup 0ms, collect 480ms, tests 33.42s, environment 0ms, prepare 178ms)[22m
+
