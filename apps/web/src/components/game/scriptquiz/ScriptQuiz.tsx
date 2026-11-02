@@ -23,7 +23,7 @@ import { NextActionCard } from '@/components/recommend/NextActionCard'
 import { sanitizeInternalPath } from '@/lib/layout/session-return'
 import type { RecommendedAction } from '@/lib/recommend/types'
 import { useNextAction } from '@/lib/recommend/use-next-action'
-import { recordGameScore } from '@/lib/scores/record-score'
+import { recordGameScoreWithStatus, type ScoreWriteStatus } from '@/lib/scores/record-score'
 import { gradeScriptQuizAnswer, type ScriptQuizGrade } from '@/lib/scriptquiz/grade-actions'
 import { buildEvidenceChoice, type EvidenceChoice } from '@/lib/scriptquiz/evidence'
 import { EvidencePicker, type EvidencePick } from './EvidencePicker'
@@ -122,6 +122,8 @@ function ScriptQuizSession({ showKorean = false, textId, session: sessionProp, p
   const [gradeError, setGradeError] = useState<string | null>(null)
   /** 채점 뒤 근거 문장 짚기 — 문항마다 새로. 기록·점수에 넣지 않는다. */
   const [evidencePick, setEvidencePick] = useState<EvidencePick>(null)
+  /** 이번 판 점수 적재의 닫힌 결과 — 확인된 같은 사람 · 같은 수명에서만 결과 화면과 함께 게시한다 */
+  const [scoreStatus, setScoreStatus] = useState<ScoreWriteStatus | null>(null)
   const mounted = useRef(true)
   const feedbackTimer = useRef<number | null>(null)
   const finishing = useRef(false)
@@ -277,6 +279,7 @@ function ScriptQuizSession({ showKorean = false, textId, session: sessionProp, p
     if (!permitted() || totalQ === 0 || (finishing.current && screen !== 'result')) return
     finishing.current = false
     clearFeedbackTimer()
+    setScoreStatus(null)
     setScreen('question')
     setCurrentIdx(0)
     setSelectedIdx(null)
@@ -381,7 +384,7 @@ function ScriptQuizSession({ showKorean = false, textId, session: sessionProp, p
     const accuracy = totalCount > 0 ? (correctCount / totalCount) * 100 : 0
     // scores 영속화 (fire-and-forget) — sessionStorage pending 은 소비자가 없어
     // 여기서 직접 적재해야 daily_activity/최근활동/주간리포트에 반영된다.
-    await recordGameScore({
+    const writeStatus = await recordGameScoreWithStatus({
       expectedUserId: viewerId ?? null,
       module: 'scriptquiz',
       score: correctCount * 20,
@@ -394,12 +397,13 @@ function ScriptQuizSession({ showKorean = false, textId, session: sessionProp, p
       content: session.content,
       metadata: { textTitle: session.textTitle, textChapter: session.textChapter },
     })
-    // void completion is not proof of an INSERT. Recheck the live viewer before
+    // The status is the closed result of that single INSERT (accepted = error-free response, not a re-read). Recheck the live viewer before
     // publishing any local pending/result state; a changed/failed baseline is not anonymous.
     if (!permitted(generation)) return
     const confirmedGeneration = await confirmViewer()
     if (confirmedGeneration === null || !permitted(confirmedGeneration)) return
     pushPendingTextResult({ textId: textId ?? session.textTitle, accuracy, correctCount, totalCount, completedAt: new Date().toISOString(), module: 'scriptquiz' })
+    setScoreStatus(writeStatus)
     setScreen('result')
   }
 
@@ -455,6 +459,7 @@ function ScriptQuizSession({ showKorean = false, textId, session: sessionProp, p
           recommendation={recommendation}
           returnTo={sessionProp ? returnTo : undefined}
           passage={passage}
+          scoreStatus={scoreStatus}
         />
       )}
 
@@ -980,6 +985,14 @@ export interface QuizReturnTarget {
   label: string
 }
 
+/** 점수 기록 상태 문구 — 일어난 것만 말한다(받았다는 응답 ≠ 다시 읽어 확인 · 모름 ≠ 실패 확정). 답 · 풀이는 이 화면에 그대로 있다 */
+const SCORE_STATUS_TEXT: Record<ScoreWriteStatus, string> = {
+  accepted: '이번 결과를 기록 서버가 받았어요.',
+  unconfirmed: '이번 결과가 기록됐는지 확인하지 못했어요. 아래 답과 풀이는 이 화면에서 그대로 볼 수 있어요.',
+  signed_out: '로그인하지 않아 이번 결과는 기록하지 않았어요. 아래 답과 풀이는 이 화면에서 볼 수 있어요.',
+  owner_changed: '이 퀴즈를 시작한 계정과 지금 계정이 달라 이번 결과는 기록하지 않았어요.',
+}
+
 export function ResultScreen({
   totalQ,
   stats,
@@ -989,6 +1002,7 @@ export function ResultScreen({
   recommendation,
   returnTo,
   passage,
+  scoreStatus = null,
 }: {
   totalQ: number
   stats: { correct: number; wrong: number; accuracy: number; avgTimeSec: number }
@@ -1000,6 +1014,8 @@ export function ResultScreen({
   returnTo?: QuizReturnTarget
   /** 이 퀴즈의 본문 — 오답 복기에서 근거 문장의 앞뒤 맥락을 보여 준다. 없으면 근거 문장만. */
   passage?: string
+  /** 이번 판 점수 적재 결과(없으면 안내 없음) — 받았다는 응답과 모름 · 기록 안 함을 구분해 말한다 */
+  scoreStatus?: ScoreWriteStatus | null
 }) {
   // ⚠️ **문항이 아니라 답에서 만든다.** 예전에는 틀린 문항의 `question` 과 `sourceSnippet`
   //   만 그리고 **정답도, 내가 고른 것도 안 보여 줬다** — 즉 틀린 문항의 정답을 알 경로가
@@ -1033,6 +1049,11 @@ export function ResultScreen({
           <p className="mt-2 font-body text-[14px] leading-relaxed text-[var(--t2)]">
             {encouragement}
           </p>
+          {scoreStatus && (
+            <p role="status" data-score-status={scoreStatus} className="mx-auto mt-3 max-w-md break-keep font-body text-[12px] leading-relaxed text-[var(--t3)]">
+              {SCORE_STATUS_TEXT[scoreStatus]}
+            </p>
+          )}
         </header>
 
         {/* 점수 링 */}

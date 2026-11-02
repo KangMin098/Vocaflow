@@ -5,6 +5,7 @@
 // learning_records(FSRS 단어별)와 별개 — scores 는 게임 세션 결과(점수/정확도/시간).
 //
 // fire-and-forget: 적재 실패는 학습 흐름을 막지 않는다(try/catch).
+// 결과가 필요한 화면(ScriptQuiz)은 recordGameScoreWithStatus 로 같은 1회 적재의 닫힌 결과를 받는다 — 다시 읽기 · 재시도 없음.
 // useRecordGameScore: 완료 컴포넌트 마운트 시 1회만(re-render/StrictMode 중복 INSERT 방지).
 
 'use client'
@@ -70,15 +71,26 @@ export interface GameScoreInput {
   expectedUserId?: string | null
 }
 
-/** scores 1행 INSERT. 미로그인/실패/판 시작자와 다른 계정은 조용히 무시(게임 흐름 비차단). */
-export async function recordGameScore(input: GameScoreInput): Promise<void> {
+/**
+ * 1회 적재의 닫힌 결과 — 백엔드 원문은 싣지 않는다.
+ * - accepted: INSERT 응답이 오류 없이 왔다(서버가 받았다는 응답일 뿐, 다시 읽어 확인한 것은 아니다)
+ * - unconfirmed: 인증 확인 오류 · 전송 예외 · INSERT 오류 — 저장됐는지 모른다
+ * - signed_out: 로그인이 없어 적재하지 않았다
+ * - owner_changed: 판 시작자와 지금 계정이 달라 적재하지 않았다
+ */
+export type ScoreWriteStatus = 'accepted' | 'unconfirmed' | 'signed_out' | 'owner_changed'
+
+/** scores 1행 INSERT(최대 1회) — 결과를 돌려준다. 던지지 않는다. */
+export async function recordGameScoreWithStatus(input: GameScoreInput): Promise<ScoreWriteStatus> {
   try {
     const client = createClient()
     const {
       data: { user },
+      error: authError,
     } = await client.auth.getUser()
-    if (!user) return
-    if (input.expectedUserId !== undefined && input.expectedUserId !== user.id) return
+    // 세션이 없을 뿐(AuthSessionMissingError)이면 비로그인. 그 밖의 인증 오류는 누구인지 모르는 것이다.
+    if (!user) return authError && (authError as { name?: unknown }).name !== 'AuthSessionMissingError' ? 'unconfirmed' : 'signed_out'
+    if (input.expectedUserId !== undefined && input.expectedUserId !== user.id) return 'owner_changed'
 
     const row = {
       user_id: user.id,
@@ -95,10 +107,17 @@ export async function recordGameScore(input: GameScoreInput): Promise<void> {
       metadata: input.metadata ?? {},
     }
     // module enum 은 DB module_id 와 정합(생성 타입 stale 가능성 대비 unknown 경유).
-    await client.from('scores').insert(row as never)
+    // ⚠️ supabase-js 는 INSERT 실패를 던지지 않고 { error } 로 돌려준다 — 오류가 있으면 받았다고 말하지 않는다.
+    const { error } = await client.from('scores').insert(row as never)
+    return error ? 'unconfirmed' : 'accepted'
   } catch {
-    /* 점수 저장 실패는 학습 흐름을 막지 않음 */
+    return 'unconfirmed'
   }
+}
+
+/** scores 1행 INSERT. 미로그인/실패/판 시작자와 다른 계정은 조용히 무시(게임 흐름 비차단). 결과가 필요하면 recordGameScoreWithStatus. */
+export async function recordGameScore(input: GameScoreInput): Promise<void> {
+  await recordGameScoreWithStatus(input)
 }
 
 /**
