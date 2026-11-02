@@ -11,7 +11,7 @@ vi.mock('next/link', async () => {
   return { default: ({ href, prefetch, children, ...r }: { href: string; prefetch?: boolean; children?: unknown }) => createElement('a', { href, 'data-prefetch': prefetch === undefined ? 'default' : String(prefetch), ...r }, children as never) }
 })
 vi.mock('@/lib/articles/start-learning', () => ({ startArticleLearning: async () => ({ ok: false }) }))
-vi.mock('@/hooks/useUserVLevel', () => ({ useUserVLevel: () => 5 }))
+vi.mock('@/hooks/useUserVLevel', () => ({ useUserVLevel: () => 5, useUserVLevelRead: () => ({ status: 'ok', level: 5 }) }))
 
 import { classifyPracticeAvailability, practiceReadyArticles } from '@/lib/learner/article-practice-availability'
 import { FIRST_ARTICLE_GOAL_LABEL, FirstArticleGoal } from '@/components/library/browse/FirstArticleGoal'
