@@ -1,0 +1,53 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+◇ injected env (0) from ..\..\.env.local // tip: ⌁ auth for agents [www.vestauth.com]
+◇ injected env (0) from .env.local // tip: ⌘ custom filepath { path: '/custom/path/.env' }
+
+[7m[1m[36m RUN [39m[22m[27m [36mv1.6.1[39m [90mD:/workspace/vocaflow-auth-footer/apps/web[39m
+
+ [33m❯[39m src/app/(auth)/__tests__/auth-footer-targets.test.tsx [2m ([22m[2m4 tests[22m [2m|[22m [31m3 failed[39m[2m)[22m[33m 2266[2mms[22m[39m
+[31m   [33m❯[31m src/app/(auth)/__tests__/auth-footer-targets.test.tsx[2m > [22m(a) 바닥글 법적 링크 — 44px · 초점 링[2m > [22m/terms[39m
+[31m     → expected '<a class="transition-colors duration-…' to contain 'min-h-[44px]'[39m
+[31m   [33m❯[31m src/app/(auth)/__tests__/auth-footer-targets.test.tsx[2m > [22m(a) 바닥글 법적 링크 — 44px · 초점 링[2m > [22m/privacy[39m
+[31m     → expected '<a class="transition-colors duration-…' to contain 'min-h-[44px]'[39m
+[31m   [33m❯[31m src/app/(auth)/__tests__/auth-footer-targets.test.tsx[2m > [22m(b) PC 1280 · 1440 — 실제 앱 CSS[2m > [22mTab 도달 · ≥ 44 · 초점 링 · 가로 넘침 0 · 페이지 오류 0[39m
+[31m     → expected 16 to be greater than or equal to 44[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[1m[7m Failed Tests 3 [27m[22m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/app/(auth)/__tests__/auth-footer-targets.test.tsx[2m > [22m(a) 바닥글 법적 링크 — 44px · 초점 링[2m > [22m/terms
+[31m[1m[7m FAIL [27m[22m[39m src/app/(auth)/__tests__/auth-footer-targets.test.tsx[2m > [22m(a) 바닥글 법적 링크 — 44px · 초점 링[2m > [22m/privacy
+[31m[1mAssertionError[22m: expected '<a class="transition-colors duration-…' to contain 'min-h-[44px]'[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- min-h-[44px][39m
+[31m+ <a class="transition-colors duration-normal hover:text-t1" href="/terms">이용약관</a>[39m
+
+[36m [2m❯[22m src/app/(auth)/__tests__/auth-footer-targets.test.tsx:[2m33:17[22m[39m
+    [90m 31| [39m    [35mconst[39m tag [33m=[39m [34mfooterLink[39m([34mhtml[39m()[33m,[39m href)
+    [90m 32| [39m    [34mexpect[39m(tag)[33m.[39mnot[33m.[39m[34mtoBeNull[39m()
+    [90m 33| [39m    [34mexpect[39m(tag)[33m.[39m[34mtoContain[39m([32m'min-h-[44px]'[39m)
+    [90m   | [39m                [31m^[39m
+    [90m 34| [39m    [34mexpect[39m(tag)[33m.[39m[34mtoContain[39m([32m'focus-visible:ring-2'[39m)
+    [90m 35| [39m    [34mexpect[39m(tag)[33m.[39m[34mtoContain[39m([32m`>[39m[36m${[39mtext[36m}[39m[32m</a>`[39m)
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/app/(auth)/__tests__/auth-footer-targets.test.tsx[2m > [22m(b) PC 1280 · 1440 — 실제 앱 CSS[2m > [22mTab 도달 · ≥ 44 · 초점 링 · 가로 넘침 0 · 페이지 오류 0
+[31m[1mAssertionError[22m: expected 16 to be greater than or equal to 44[39m
+[36m [2m❯[22m src/app/(auth)/__tests__/auth-footer-targets.test.tsx:[2m104:21[22m[39m
+    [90m102| [39m      [35mfor[39m ([35mconst[39m l [35mof[39m [33mObject[39m[33m.[39m[34mvalues[39m(m[33m.[39mlinks)) {
+    [90m103| [39m        [34mexpect[39m(l[33m.[39mreached)[33m.[39m[34mtoBe[39m([35mtrue[39m)
+    [90m104| [39m        [34mexpect[39m(l[33m.[39mh)[33m.[39m[34mtoBeGreaterThanOrEqual[39m([34m44[39m)
+    [90m   | [39m                    [31m^[39m
+    [90m105| [39m        [34mexpect[39m(l[33m.[39mfocused)[33m.[39m[34mtoBe[39m([35mtrue[39m)
+    [90m106| [39m        [34mexpect[39m([34mringVisible[39m(l[33m.[39mshadow))[33m.[39m[34mtoBe[39m([35mtrue[39m)
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯[22m[39m
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m3 failed[39m[22m[2m | [22m[1m[32m1 passed[39m[22m[90m (4)[39m
+[2m   Start at [22m 19:55:16
+[2m   Duration [22m 3.28s[2m (transform 81ms, setup 0ms, collect 556ms, tests 2.27s, environment 0ms, prepare 199ms)[22m
+

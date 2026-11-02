@@ -13,6 +13,10 @@ import '@/components/layout/auth-reference.css'
 import { LogoMark } from '@/components/marketing/site/LogoMark'
 import { useEffect, useState } from 'react'
 
+// 바닥글 법적 링크 — 12px 글자 줄 높이(≈18px)라 44px 미만 탭 대상이었다(T-0494). 머리말 로고 · 테마 단추와 같은 하한.
+const FOOTER_LINK =
+  'inline-flex min-h-[44px] items-center rounded-[var(--r-sm)] px-1 transition-colors duration-normal hover:text-t1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--p)]'
+
 export default function AuthLayout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname()
   const intro = pathname === '/signup'
@@ -99,11 +103,11 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
       {/* ── Footer — 작고 절제 ── */}
       <footer className="border-t border-bd py-s-4">
         <div className="mx-auto flex max-w-6xl items-center justify-center gap-s-4 px-s-6 text-xs text-t3">
-          <Link href="/terms" className="transition-colors duration-normal hover:text-t1">
+          <Link href="/terms" className={FOOTER_LINK}>
             이용약관
           </Link>
           <span className="text-t3">·</span>
-          <Link href="/privacy" className="transition-colors duration-normal hover:text-t1">
+          <Link href="/privacy" className={FOOTER_LINK}>
             개인정보 처리방침
           </Link>
           <span className="text-t3">·</span>
