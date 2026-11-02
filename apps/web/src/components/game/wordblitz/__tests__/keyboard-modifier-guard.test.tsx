@@ -2,8 +2,9 @@
 // T-0476 — WordBlitz 숫자 키 답하기는 맨 숫자만이다. Ctrl/⌘/Alt+숫자(브라우저 탭 전환 등) · 자동 반복 · 한글 조합 중은
 //   채점 기록(onCorrect/onWrong)을 만들지 않고, 브라우저 동작도 막지 않는다(defaultPrevented false).
 // 실제 WordBlitzGame 을 chromium 에 마운트하고 실제 KeyboardEvent 를 window 에 보낸다. 대역은 next/link 하나.
-// 실제 Auth · DB 0, 외부 요청 0. 화면 변경이 없어 PC 캡처는 하지 않는다.
+// 실제 Auth · DB 0, 외부 요청 0. WBZ_CSS · WBZ_SHOTS 를 주면 PC 1280 · 1440 증거(Ctrl+2 뒤 같은 문항)를 찍는다.
 import { createRequire } from 'node:module'
+import fs from 'node:fs'
 import http from 'node:http'
 import { resolve } from 'node:path'
 import type { AddressInfo } from 'node:net'
@@ -12,6 +13,8 @@ import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest'
 
 const WEB = resolve(__dirname, '../../../../..')
 const SRC = resolve(WEB, 'src/components/game/wordblitz/WordBlitzGame.tsx')
+const CSS = process.env.WBZ_CSS ? fs.readFileSync(resolve(process.env.WBZ_CSS), 'utf8') : ''
+const SHOTS = process.env.WBZ_SHOTS ? resolve(process.env.WBZ_SHOTS) : null
 
 const vitestRequire = createRequire(createRequire(resolve(WEB, 'package.json')).resolve('vitest/package.json'))
 interface Resolved { path: string; namespace?: string }
@@ -75,7 +78,7 @@ async function buildHarness(): Promise<string> {
       },
     }],
   })
-  return `<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"></head><body><div id="root"></div><script>${out.outputFiles[0]!.text.replace(/<\/script/g, '<\\/script')}</script></body></html>`
+  return `<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><style>${CSS}</style></head><body><div id="root"></div><script>${out.outputFiles[0]!.text.replace(/<\/script/g, '<\\/script')}</script></body></html>`
 }
 
 type KeyInit = { key: string; ctrlKey?: boolean; metaKey?: boolean; altKey?: boolean; repeat?: boolean; isComposing?: boolean }
@@ -165,5 +168,43 @@ describe('WordBlitz 숫자 키 — 수식 키 · 반복 · 조합은 답이 아�
     await tick()
     expect(await graded()).toHaveLength(1)
     expect(pageErrors).toEqual([])
+  })
+
+  it.skipIf(!SHOTS)('PC 1280 · 1440 — Ctrl+2 뒤 같은 문항 · 보기 44px · 초점 링 · 가로 넘침 0 · 페이지 오류 0', async () => {
+    fs.mkdirSync(SHOTS!, { recursive: true })
+    const m: Record<string, unknown>[] = []
+    for (const width of [1280, 1440]) {
+      pageErrors.length = 0
+      await page.setViewportSize({ width, height: 900 })
+      await page.goto(url)
+      await page.waitForFunction(() => (window as unknown as W).__ready, undefined, { timeout: 10_000 })
+      await page.evaluate(() => (window as unknown as W).__mount())
+      await page.waitForSelector('section.wbz-tiles button', { timeout: 5_000 })
+      await tick()
+      const before = await page.locator('section.wbz-tiles').innerText()
+      await page.keyboard.press('Tab')
+      while (!(await page.evaluate(() => !!document.activeElement?.closest('section.wbz-tiles')))) await page.keyboard.press('Tab')
+      const prevented = await key({ key: '2', ctrlKey: true })
+      await tick(200)
+      const after = await page.locator('section.wbz-tiles').innerText()
+      const over = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)
+      const heights = await tiles().evaluateAll((els) => els.map((e) => e.getBoundingClientRect().height))
+      const ring = await page.evaluate(() => {
+        const a = document.activeElement as HTMLElement
+        const cs = getComputedStyle(a)
+        return { focusVisible: a.matches(':focus-visible'), outline: `${cs.outlineStyle} ${cs.outlineWidth}`, boxShadow: cs.boxShadow }
+      })
+      const ringVisible = ring.focusVisible && ((ring.outline.split(' ')[0] !== 'none' && ring.outline.split(' ')[1] !== '0px') || ring.boxShadow !== 'none')
+      expect(prevented).toBe(false)
+      expect(after).toBe(before)
+      expect(await graded()).toEqual([])
+      expect(over).toBeLessThanOrEqual(0)
+      expect(Math.min(...heights)).toBeGreaterThanOrEqual(44)
+      expect(ringVisible).toBe(true)
+      expect(pageErrors).toEqual([])
+      m.push({ width, question_unchanged_after_ctrl2: after === before, graded_after_ctrl2: 0, ctrl2_default_prevented: prevented, overflow_x: over, option_heights: heights, focus_ring: ring, focus_ring_visible: ringVisible, page_errors: pageErrors.length, app_css_bytes: CSS.length })
+      await page.screenshot({ path: resolve(SHOTS!, `pc${width}-after-ctrl2-focus.png`) })
+    }
+    fs.writeFileSync(resolve(SHOTS!, 'pc-measurements.json'), JSON.stringify(m, null, 2))
   })
 })
