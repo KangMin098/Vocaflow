@@ -429,6 +429,9 @@ export function ReadingUniverse({
                         onKeyDown={(e) => {
                           if (e.key === 'Enter' || e.key === ' ') {
                             e.preventDefault()
+                            // 처리한 키는 문서 단축키(useKeyboardShortcuts · Space = 읽기 재생)로 올라가지 않게 한다(T-0451 F01).
+                            //   그 훅은 defaultPrevented 를 보지 않고, 이 SPAN 은 BUTTON 이 아니라 같은 Space 가 TTS 도 켰다.
+                            e.stopPropagation()
                             openWordNow(word, e.currentTarget, illus?.url)
                           }
                         }}

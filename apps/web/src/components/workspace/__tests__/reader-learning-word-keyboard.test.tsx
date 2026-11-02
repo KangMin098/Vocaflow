@@ -49,8 +49,13 @@ const esbuild = createRequire(vitestRequire.resolve('vite'))('esbuild') as {
 const ENTRY = `import { createElement as h } from 'react'
 import { createRoot } from 'react-dom/client'
 import { ReadingUniverse } from '@/components/workspace/ReadingUniverse'
-window.__hover = []; window.__support = []; window.__lookup = []
+import { useKeyboardShortcuts } from '@/hooks/useKeyboardShortcuts'
+window.__hover = []; window.__support = []; window.__lookup = []; window.__space = 0
+// 실제 리더 페이지(text/[id])처럼 문서 단축키 훅을 같은 화면에 함께 건다 — Space = 읽기 재생(TTS) 토글
+const SHORTCUTS = { onSpace: () => { window.__space += 1 } }
+function Shortcuts() { useKeyboardShortcuts(SHORTCUTS); return null }
 createRoot(document.getElementById('root')).render(h('main', { style: { padding: 24, maxWidth: 760, margin: '0 auto' } },
+  h(Shortcuts),
   h('a', { href: '#', id: 'before' }, '앞 링크'),
   h(ReadingUniverse, {
     paragraphs: ${JSON.stringify(PARAS)},
@@ -90,7 +95,7 @@ async function build(css: string): Promise<string> {
 const CSS = process.env.APP_CSS ? fs.readFileSync(resolve(process.env.APP_CSS), 'utf8') : ''
 const SHOTS = process.env.SHOTS ? resolve(process.env.SHOTS) : null
 const LABEL = process.env.SHOT_LABEL ?? 'fixed'
-type W = Window & { __ready?: boolean; __hover: Array<{ id: string; text: string; rect: { w: number; h: number } | null }>; __support: string[]; __lookup: string[] }
+type W = Window & { __ready?: boolean; __space: number; __hover: Array<{ id: string; text: string; rect: { w: number; h: number } | null }>; __support: string[]; __lookup: string[] }
 
 describe.skipIf(!CSS)('chromium — 실제 ReadingUniverse', () => {
   let browser: Browser
@@ -150,6 +155,22 @@ describe.skipIf(!CSS)('chromium — 실제 ReadingUniverse', () => {
     expect(h[1].id).toBe('w1')
     // Space 가 페이지를 스크롤하지 않았다(기본 동작 막음)
     expect(await page.evaluate(() => scrollY)).toBe(0)
+  })
+
+  it('(e) F01 — 학습 단어에서 Space 1회 = 단어 카드 1 · 문서 단축키(TTS 토글) 0 · 본문에서 Space 는 그대로 TTS 1', async () => {
+    const space = () => page.evaluate(() => (window as unknown as W).__space)
+    await word().focus()
+    await page.keyboard.press(' ')
+    expect(await hover()).toHaveLength(1)
+    expect(await space()).toBe(0)
+    await page.keyboard.press('Enter')
+    expect(await hover()).toHaveLength(2)
+    expect(await space()).toBe(0)
+    // 대조: 단어 밖(문서 본문)에서 Space 는 기존처럼 단축키로 간다 — 훅이 실제로 걸려 있다는 증거
+    await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur())
+    await page.keyboard.press(' ')
+    expect(await space()).toBe(1)
+    expect(await hover()).toHaveLength(2)
   })
 
   it('(c) 회귀: 마우스 머무름은 지연 뒤 열고 · 떠나면 취소 · 지원 토큰 키보드 · 평범한 낱말은 Tab 자리 아님', async () => {
