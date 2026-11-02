@@ -12,11 +12,18 @@ import { renderToString } from 'react-dom/server'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 const ART = '267ef969-2a3a-4dc9-b6b7-a85246df543f'
+const GATE_BODY = vi.hoisted(() => 'Lincoln spent summers at a quiet cottage.')
 
 const st = vi.hoisted(() => ({
   auth: null as unknown,
   reject: false,
   calls: [] as string[],
+  /** 관문 통과 장면 — 본인 글 · 같은 본문 · 후보 응답을 준다 */
+  gate: false,
+  items: { data: null as unknown, error: null as unknown },
+  /** getUser 가 차례로 돌려줄 값 — 'reject' 는 거절. 비면 auth/reject 를 쓴다 */
+  seq: [] as unknown[],
+  submits: 0,
 }))
 
 vi.mock('server-only', () => ({}))
@@ -25,6 +32,11 @@ vi.mock('@/lib/supabase/server', () => ({
     auth: {
       getUser: async () => {
         st.calls.push('getUser')
+        if (st.seq.length) {
+          const next = st.seq.shift()
+          if (next === 'reject') throw new Error('network down')
+          return next
+        }
         if (st.reject) throw new Error('network down')
         return st.auth
       },
@@ -33,18 +45,27 @@ vi.mock('@/lib/supabase/server', () => ({
       st.calls.push(`from:${t}`)
       const q: Record<string, unknown> = {}
       for (const m of ['select', 'eq', 'order', 'limit', 'in']) q[m] = () => q
-      q.maybeSingle = async () => ({ data: t === 'user_profiles' ? { status: 'active' } : null, error: null })
+      q.maybeSingle = async () => ({
+        data: t === 'user_profiles' ? { status: 'active' }
+          : st.gate && t === 'texts' ? { id: 'text-1' }
+            : st.gate && t === 'library_articles' ? { content: GATE_BODY }
+              : null,
+        error: null,
+      })
       return q
     },
     rpc: async (fn: string) => {
       st.calls.push(`rpc:${fn}`)
+      if (fn === 'get_chapter_content') return { data: GATE_BODY, error: null }
+      if (fn === 'article_practice_items') return st.items
+      if (fn === 'submit_article_practice') st.submits++
       return { data: null, error: null }
     },
   }),
 }))
 vi.mock('@/components/practice/ArticlePracticeBridge', () => ({ ArticlePracticeBridge: () => null }))
 
-import { loadArticlePractice } from '../article-practice-actions'
+import { loadArticlePractice, submitArticlePractice } from '../article-practice-actions'
 import ArticlePracticePage from '@/app/(main)/practice/article/[articleId]/page'
 
 const U1 = { id: 'u1' }
@@ -55,6 +76,10 @@ const withAuth = (user: typeof U1 | null, error: { name: string; message: string
 beforeEach(() => {
   st.calls = []
   st.reject = false
+  st.gate = false
+  st.items = { data: null, error: null }
+  st.seq = []
+  st.submits = 0
   withAuth(U1, null)
 })
 
@@ -97,6 +122,47 @@ describe('글 발췌문 연습 loader — 계정 확인 오류는 비로그인�
     expect(html).toContain('글 정보를 확인하지 못했어요')
     expect(html).toContain('data-reason="lookup_failed"')
     expect(html).not.toContain('로그인한 뒤 글을 열어 주세요')
+  })
+})
+
+// 관문을 통과한 뒤의 계정 재확인 세 곳 — 뒤의 getUser 가 거절 · 세션 없음 외 오류여도 기존 의미를 지키고 터지지 않는다
+const OK = { data: { user: U1 }, error: null }
+const NON_SESSION = { data: { user: U1 }, error: { name: 'AuthApiError', message: 'x' } }
+const ROW = { id: 'b69f287f-7d20-4770-8b88-8dfe0050ad0f', type: 'title', paragraph_idx: 0, payload: { passage: 'P', stem_ko: 'S', choices: ['a', 'b', 'c', 'd', 'e'] } }
+
+describe('관문 뒤 계정 재확인 — 던짐을 기존 의미로 흡수 (T-0497)', () => {
+  for (const [name, later] of [['거절', 'reject'], ['AuthApiError', NON_SESSION]] as const) {
+    it(`복귀 링크(:121) · 후보 조회 실패 뒤 재확인 ${name} → query_failed · 복귀 정보 없음 · 터지지 않음`, async () => {
+      st.gate = true
+      st.items = { data: null, error: { code: 'XX000', message: 'boom' } }
+      st.seq = [OK, later]
+      const r = await loadArticlePractice(ART)
+      expect(r).toEqual({ ok: false, reason: 'query_failed' })
+    })
+    it(`소유자 확인(:126) · 후보 성공 뒤 재확인 ${name} → lookup_failed · 문항 · 본문 없음`, async () => {
+      st.gate = true
+      st.items = { data: [ROW], error: null }
+      st.seq = [OK, later]
+      const r = await loadArticlePractice(ART)
+      expect(r).toEqual({ ok: false, reason: 'lookup_failed' })
+    })
+    it(`제출(:183) · 재확인 ${name} → 실패 결과(기존 문구) · 채점 RPC 0 · 터지지 않음`, async () => {
+      st.seq = [later]
+      const r = await submitArticlePractice({ articleId: ART, textId: 'text-1', ownerId: 'u1' }, ROW.id, { choice: 2 })
+      expect(r).toEqual({ ok: false, error: '로그인 상태가 바뀌었어요. 글을 다시 열어 주세요.' })
+      expect(st.submits).toBe(0)
+    })
+  }
+  it('대조: 관문 통과 · 후보 성공 · 같은 계정 → ok', async () => {
+    st.gate = true
+    st.items = { data: [ROW], error: null }
+    const r = await loadArticlePractice(ART)
+    expect(r.ok).toBe(true)
+  })
+  it('대조: 후보 조회 실패 · 같은 계정 → query_failed + 복귀 text-1', async () => {
+    st.gate = true
+    st.items = { data: null, error: { code: 'XX000', message: 'boom' } }
+    expect(await loadArticlePractice(ART)).toEqual({ ok: false, reason: 'query_failed', returnTextId: 'text-1' })
   })
 })
 
