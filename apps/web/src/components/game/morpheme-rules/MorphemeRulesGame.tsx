@@ -76,6 +76,7 @@ import {
   type Root,
   type Spell,
 } from './morpheme-bank';
+import { isGameKeyIgnorable } from '@/lib/game/keyboard-guard';
 
 /** 스캐폴드 계약 — 정답을 이미 보여준 뒤의 입력은 assisted 로 표시해 올린다. */
 interface ResultOpts {
@@ -653,6 +654,7 @@ export function MorphemeRulesGame({ wordPool, onExit, onCorrect, onWrong }: Prop
     if (phase !== 'play') return;
     const onKey = (e: KeyboardEvent) => {
       if (e.isComposing || e.keyCode === 229) return; // IME 조합 중 — 게임 입력으로 삼지 않는다
+      if (isGameKeyIgnorable(e)) return; // 수정키 조합 · 자동 반복도 답이 아니다(T-0480)
       const api = apiRef.current;
       const tag = (e.target as HTMLElement | null)?.tagName;
       if (tag === 'INPUT' || tag === 'TEXTAREA') return;

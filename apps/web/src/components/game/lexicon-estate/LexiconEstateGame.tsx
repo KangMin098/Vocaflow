@@ -54,6 +54,7 @@ import {
   shuffle,
   type Word,
 } from '@/components/game/_shared/gamekit';
+import { isGameKeyIgnorable } from '@/lib/game/keyboard-guard';
 
 interface ResultOpts {
   assisted?: boolean;
@@ -1117,6 +1118,7 @@ export function LexiconEstateGame({ wordPool, onExit, onCorrect, onWrong }: Prop
   useEffect(() => {
     if (phase !== 'play') return;
     const onKey = (e: KeyboardEvent) => {
+      if (isGameKeyIgnorable(e)) return; // 수정키 조합 · IME · 자동 반복은 답이 아니다(T-0480)
       if (planning) {
         const c = Number(e.key);
         if (Number.isInteger(c) && c >= 1 && c <= grid.length && eligible.has(c - 1)) {

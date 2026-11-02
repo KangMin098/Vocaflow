@@ -1,0 +1,6 @@
+
+D:\workspace\vocaflow-arcade-key-guard\apps\web\src\components\game\lexicon-estate\LexiconEstateGame.tsx
+  914:9  warning  The 'heldOptions' conditional could make the dependencies of useEffect Hook (at line 1141) change on every render. To fix this, wrap the initialization of 'heldOptions' in its own useMemo() Hook  react-hooks/exhaustive-deps
+
+✖ 1 problem (0 errors, 1 warning)
+

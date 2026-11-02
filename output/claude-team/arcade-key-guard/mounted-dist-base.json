@@ -1,0 +1,66 @@
+{
+  "build": "dist-base",
+  "viewport": "1280x900",
+  "results": [
+    {
+      "name": "silent: Ctrl+1 does not toggle a tile",
+      "pass": false
+    },
+    {
+      "name": "silent: plain 1 toggles a tile (control)",
+      "pass": true
+    },
+    {
+      "name": "silent: Ctrl+Enter does not submit the judgement",
+      "pass": false
+    },
+    {
+      "name": "silent: Alt+Enter does not submit the judgement",
+      "pass": false
+    },
+    {
+      "name": "silent: auto-repeat Enter does not submit the judgement",
+      "pass": false
+    },
+    {
+      "name": "silent: plain Enter submits the judgement (control)",
+      "pass": true
+    },
+    {
+      "name": "ghost: Alt+1 does not answer",
+      "pass": false
+    },
+    {
+      "name": "ghost: Ctrl+2 does not answer",
+      "pass": false
+    },
+    {
+      "name": "ghost: auto-repeat 1 does not answer",
+      "pass": false
+    },
+    {
+      "name": "ghost: plain 1 answers (control)",
+      "pass": true
+    },
+    {
+      "name": "lexicon: Alt+1 does not hold a card",
+      "pass": false
+    },
+    {
+      "name": "lexicon: plain 1 holds a card (control)",
+      "pass": true
+    },
+    {
+      "name": "lexicon: Meta+1 does not appraise a held card",
+      "pass": false
+    },
+    {
+      "name": "lexicon: auto-repeat 1 does not appraise a held card",
+      "pass": false
+    },
+    {
+      "name": "lexicon: plain 1 appraises a held card (control)",
+      "pass": true
+    }
+  ]
+}

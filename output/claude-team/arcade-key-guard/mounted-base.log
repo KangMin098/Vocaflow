@@ -1,0 +1,16 @@
+FAIL silent: Ctrl+1 does not toggle a tile
+PASS silent: plain 1 toggles a tile (control)
+FAIL silent: Ctrl+Enter does not submit the judgement
+FAIL silent: Alt+Enter does not submit the judgement
+FAIL silent: auto-repeat Enter does not submit the judgement
+PASS silent: plain Enter submits the judgement (control)
+FAIL ghost: Alt+1 does not answer
+FAIL ghost: Ctrl+2 does not answer
+FAIL ghost: auto-repeat 1 does not answer
+PASS ghost: plain 1 answers (control)
+FAIL lexicon: Alt+1 does not hold a card
+PASS lexicon: plain 1 holds a card (control)
+FAIL lexicon: Meta+1 does not appraise a held card
+FAIL lexicon: auto-repeat 1 does not appraise a held card
+PASS lexicon: plain 1 appraises a held card (control)
+FAILED 10/15
