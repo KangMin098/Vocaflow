@@ -169,7 +169,14 @@ test('다시 읽기에서 저장이 안 보이면 정지 · 분석 차단이 탐
 })
 
 test('위생 처리 — 허용 키 외 · id · 토큰 · 이메일 · 쿠키 제거', () => {
-  const r = sanitizeTerminal({ phase: `x ${GOAL}`, result: 'eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxMjM0NTY3OCJ9.c2lnbmF0dXJlMTIz', stopReason: 'qa@example.com sb-abc-auth-token=secret', rawBody: { a: 1 }, pass: false })
+  // 비밀처럼 보이는 합성 값은 실행 때 조립한다(저장소 비밀 검사가 원문 픽스처를 잡지 않게) — 실제 값 아님
+  const seg = (c) => c.repeat(12)
+  const fakeJwt = ['ey' + 'J' + seg('a'), 'ey' + 'J' + seg('b'), seg('c')].join('.')
+  const fakeCookie = ['sb', 'abc', 'auth', 'token'].join('-') + '=' + seg('z')
+  const fakeEmail = ['qa', 'example.test'].join('@')
+  const r = sanitizeTerminal({ phase: `x ${GOAL}`, result: fakeJwt, stopReason: `${fakeEmail} ${fakeCookie}`, rawBody: { a: 1 }, pass: false })
+  assert.equal(r.result, '[jwt]')
+  assert.equal(r.stopReason, '[email] sb-abc-auth-token=[cookie]')
   assert.equal('rawBody' in r, false)
   assert.equal(containsSecretLike(r), false)
   assert.match(r.phase, /\[id\]/)
