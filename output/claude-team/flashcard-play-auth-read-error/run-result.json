@@ -1,0 +1,332 @@
+{
+  "url_origin": "http://127.0.0.1 (real node http server)",
+  "render": "actual FlashcardPlayPage server component rendered in node (renderToStaticMarkup), actual app CSS",
+  "sources": {
+    "src/app/(main)/flashcard/play/page.tsx": "07fa315ddb18febf72da97f2f55d2c83a7ad07a0757a9bcbcd21cbc7316f9914"
+  },
+  "checks": [
+    {
+      "name": "1280 auth-error: not login-required",
+      "ok": true,
+      "detail": "복습 카드를 지금 불러오지 못했어요\n\n로그인 정보를 지금 확인하지 못했어요 — 단어가 사라진 건 아니에요. 같은 길이로 다시 열어 보거나 돌아가세요.\n\n다시 열기\n읽던 곳으로 돌아가기"
+    },
+    {
+      "name": "1280 auth-error: dueCalls 0",
+      "ok": true,
+      "detail": 0
+    },
+    {
+      "name": "1280 auth-error: retry keeps scope",
+      "ok": true,
+      "detail": "/flashcard/play?limit=20&from=%2Fwordvault"
+    },
+    {
+      "name": "1280 auth-error: Tab order retry -> return, 44px, visible focus",
+      "ok": true,
+      "detail": [
+        {
+          "text": "다시 열기",
+          "href": "/flashcard/play?limit=20&from=%2Fwordvault",
+          "w": 96.578125,
+          "h": 44,
+          "ring": "rgb(255, 255, 255) 0px 0px 0px 2px, rgb(113, 75, 208) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+          "outline": "solid 2px"
+        },
+        {
+          "text": "읽던 곳으로 돌아가기",
+          "href": "/wordvault",
+          "w": 168.140625,
+          "h": 45.5,
+          "ring": "rgb(255, 255, 255) 0px 0px 0px 2px, rgb(113, 75, 208) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+          "outline": "solid 2px"
+        }
+      ]
+    },
+    {
+      "name": "1280 auth-error: no horizontal overflow",
+      "ok": true,
+      "detail": {
+        "doc": 1280,
+        "vw": 1280
+      }
+    },
+    {
+      "name": "1280 auth-error-no-from: not login-required",
+      "ok": true,
+      "detail": "복습 카드를 지금 불러오지 못했어요\n\n로그인 정보를 지금 확인하지 못했어요 — 단어가 사라진 건 아니에요. 같은 길이로 다시 열어 보거나 돌아가세요.\n\n다시 열기\n복습 카드 허브로"
+    },
+    {
+      "name": "1280 auth-error-no-from: dueCalls 0",
+      "ok": true,
+      "detail": 0
+    },
+    {
+      "name": "1280 auth-error-no-from: retry keeps scope",
+      "ok": true,
+      "detail": "/flashcard/play?limit=20"
+    },
+    {
+      "name": "1280 auth-error-no-from: Tab order retry -> return, 44px, visible focus",
+      "ok": true,
+      "detail": [
+        {
+          "text": "다시 열기",
+          "href": "/flashcard/play?limit=20",
+          "w": 96.578125,
+          "h": 44,
+          "ring": "rgb(255, 255, 255) 0px 0px 0px 2px, rgb(113, 75, 208) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+          "outline": "solid 2px"
+        },
+        {
+          "text": "복습 카드 허브로",
+          "href": "/flashcard",
+          "w": 142.140625,
+          "h": 45.5,
+          "ring": "rgb(255, 255, 255) 0px 0px 0px 2px, rgb(113, 75, 208) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+          "outline": "solid 2px"
+        }
+      ]
+    },
+    {
+      "name": "1280 auth-error-no-from: no horizontal overflow",
+      "ok": true,
+      "detail": {
+        "doc": 1280,
+        "vw": 1280
+      }
+    },
+    {
+      "name": "1280 auth-throw: not login-required",
+      "ok": true,
+      "detail": "복습 카드를 지금 불러오지 못했어요\n\n로그인 정보를 지금 확인하지 못했어요 — 단어가 사라진 건 아니에요. 같은 길이로 다시 열어 보거나 돌아가세요.\n\n다시 열기\n읽던 곳으로 돌아가기"
+    },
+    {
+      "name": "1280 auth-throw: dueCalls 0",
+      "ok": true,
+      "detail": 0
+    },
+    {
+      "name": "1280 auth-throw: retry keeps scope",
+      "ok": true,
+      "detail": "/flashcard/play?limit=20&from=%2Fwordvault"
+    },
+    {
+      "name": "1280 auth-throw: Tab order retry -> return, 44px, visible focus",
+      "ok": true,
+      "detail": [
+        {
+          "text": "다시 열기",
+          "href": "/flashcard/play?limit=20&from=%2Fwordvault",
+          "w": 96.578125,
+          "h": 44,
+          "ring": "rgb(255, 255, 255) 0px 0px 0px 2px, rgb(113, 75, 208) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+          "outline": "solid 2px"
+        },
+        {
+          "text": "읽던 곳으로 돌아가기",
+          "href": "/wordvault",
+          "w": 168.140625,
+          "h": 45.5,
+          "ring": "rgb(255, 255, 255) 0px 0px 0px 2px, rgb(113, 75, 208) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+          "outline": "solid 2px"
+        }
+      ]
+    },
+    {
+      "name": "1280 auth-throw: no horizontal overflow",
+      "ok": true,
+      "detail": {
+        "doc": 1280,
+        "vw": 1280
+      }
+    },
+    {
+      "name": "1280 signed-out: login-required unchanged, dueCalls 0",
+      "ok": true,
+      "detail": "🃏\n로그인이 필요해요\n\n로그인하면 내 단어장의 복습 카드를 학습할 수 있어요.\n\n로그인"
+    },
+    {
+      "name": "1280 session-missing: login-required unchanged, dueCalls 0",
+      "ok": true,
+      "detail": "🃏\n로그인이 필요해요\n\n로그인하면 내 단어장의 복습 카드를 학습할 수 있어요.\n\n로그인"
+    },
+    {
+      "name": "1280 no page errors",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "1440 auth-error: not login-required",
+      "ok": true,
+      "detail": "복습 카드를 지금 불러오지 못했어요\n\n로그인 정보를 지금 확인하지 못했어요 — 단어가 사라진 건 아니에요. 같은 길이로 다시 열어 보거나 돌아가세요.\n\n다시 열기\n읽던 곳으로 돌아가기"
+    },
+    {
+      "name": "1440 auth-error: dueCalls 0",
+      "ok": true,
+      "detail": 0
+    },
+    {
+      "name": "1440 auth-error: retry keeps scope",
+      "ok": true,
+      "detail": "/flashcard/play?limit=20&from=%2Fwordvault"
+    },
+    {
+      "name": "1440 auth-error: Tab order retry -> return, 44px, visible focus",
+      "ok": true,
+      "detail": [
+        {
+          "text": "다시 열기",
+          "href": "/flashcard/play?limit=20&from=%2Fwordvault",
+          "w": 96.578125,
+          "h": 44,
+          "ring": "rgb(255, 255, 255) 0px 0px 0px 2px, rgb(113, 75, 208) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+          "outline": "solid 2px"
+        },
+        {
+          "text": "읽던 곳으로 돌아가기",
+          "href": "/wordvault",
+          "w": 168.140625,
+          "h": 45.5,
+          "ring": "rgb(255, 255, 255) 0px 0px 0px 2px, rgb(113, 75, 208) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+          "outline": "solid 2px"
+        }
+      ]
+    },
+    {
+      "name": "1440 auth-error: no horizontal overflow",
+      "ok": true,
+      "detail": {
+        "doc": 1440,
+        "vw": 1440
+      }
+    },
+    {
+      "name": "1440 auth-error-no-from: not login-required",
+      "ok": true,
+      "detail": "복습 카드를 지금 불러오지 못했어요\n\n로그인 정보를 지금 확인하지 못했어요 — 단어가 사라진 건 아니에요. 같은 길이로 다시 열어 보거나 돌아가세요.\n\n다시 열기\n복습 카드 허브로"
+    },
+    {
+      "name": "1440 auth-error-no-from: dueCalls 0",
+      "ok": true,
+      "detail": 0
+    },
+    {
+      "name": "1440 auth-error-no-from: retry keeps scope",
+      "ok": true,
+      "detail": "/flashcard/play?limit=20"
+    },
+    {
+      "name": "1440 auth-error-no-from: Tab order retry -> return, 44px, visible focus",
+      "ok": true,
+      "detail": [
+        {
+          "text": "다시 열기",
+          "href": "/flashcard/play?limit=20",
+          "w": 96.578125,
+          "h": 44,
+          "ring": "rgb(255, 255, 255) 0px 0px 0px 2px, rgb(113, 75, 208) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+          "outline": "solid 2px"
+        },
+        {
+          "text": "복습 카드 허브로",
+          "href": "/flashcard",
+          "w": 142.140625,
+          "h": 45.5,
+          "ring": "rgb(255, 255, 255) 0px 0px 0px 2px, rgb(113, 75, 208) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+          "outline": "solid 2px"
+        }
+      ]
+    },
+    {
+      "name": "1440 auth-error-no-from: no horizontal overflow",
+      "ok": true,
+      "detail": {
+        "doc": 1440,
+        "vw": 1440
+      }
+    },
+    {
+      "name": "1440 auth-throw: not login-required",
+      "ok": true,
+      "detail": "복습 카드를 지금 불러오지 못했어요\n\n로그인 정보를 지금 확인하지 못했어요 — 단어가 사라진 건 아니에요. 같은 길이로 다시 열어 보거나 돌아가세요.\n\n다시 열기\n읽던 곳으로 돌아가기"
+    },
+    {
+      "name": "1440 auth-throw: dueCalls 0",
+      "ok": true,
+      "detail": 0
+    },
+    {
+      "name": "1440 auth-throw: retry keeps scope",
+      "ok": true,
+      "detail": "/flashcard/play?limit=20&from=%2Fwordvault"
+    },
+    {
+      "name": "1440 auth-throw: Tab order retry -> return, 44px, visible focus",
+      "ok": true,
+      "detail": [
+        {
+          "text": "다시 열기",
+          "href": "/flashcard/play?limit=20&from=%2Fwordvault",
+          "w": 96.578125,
+          "h": 44,
+          "ring": "rgb(255, 255, 255) 0px 0px 0px 2px, rgb(113, 75, 208) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+          "outline": "solid 2px"
+        },
+        {
+          "text": "읽던 곳으로 돌아가기",
+          "href": "/wordvault",
+          "w": 168.140625,
+          "h": 45.5,
+          "ring": "rgb(255, 255, 255) 0px 0px 0px 2px, rgb(113, 75, 208) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+          "outline": "solid 2px"
+        }
+      ]
+    },
+    {
+      "name": "1440 auth-throw: no horizontal overflow",
+      "ok": true,
+      "detail": {
+        "doc": 1440,
+        "vw": 1440
+      }
+    },
+    {
+      "name": "1440 signed-out: login-required unchanged, dueCalls 0",
+      "ok": true,
+      "detail": "🃏\n로그인이 필요해요\n\n로그인하면 내 단어장의 복습 카드를 학습할 수 있어요.\n\n로그인"
+    },
+    {
+      "name": "1440 session-missing: login-required unchanged, dueCalls 0",
+      "ok": true,
+      "detail": "🃏\n로그인이 필요해요\n\n로그인하면 내 단어장의 복습 카드를 학습할 수 있어요.\n\n로그인"
+    },
+    {
+      "name": "1440 no page errors",
+      "ok": true,
+      "detail": []
+    }
+  ],
+  "pass": 36,
+  "fail": 0,
+  "pc": {
+    "1280": {
+      "pc-1280-auth-error.png": "d9f552c640bf036806dfc720c0379a0f5df3cbc7493b421640af9d0a98aae0b6",
+      "pc-1280-auth-error-no-from.png": "9bc3de4975d1e12b0bf44c66e3d649c1f66247f15f6ba40d7af07948e43a1648",
+      "pc-1280-auth-throw.png": "287d059a180c6f068a61f91ab50d21526889ba5542673cd9c08d52e4f09af573",
+      "pc-1280-signed-out.png": "a213e5db70c25e11d880db5ba40496f2ebe20d4205da47b8f0b1794dc28bf160",
+      "pc-1280-session-missing.png": "a213e5db70c25e11d880db5ba40496f2ebe20d4205da47b8f0b1794dc28bf160"
+    },
+    "1440": {
+      "pc-1440-auth-error.png": "c337ba7fd145f644e50b54e1b6d4a3cf2a461f21346f22084b92e081deb18f6e",
+      "pc-1440-auth-error-no-from.png": "a04e90d13c48764330ace2cd98c0e326b921d9a2bb8f07b11bb694a6a6e4ae35",
+      "pc-1440-auth-throw.png": "c337ba7fd145f644e50b54e1b6d4a3cf2a461f21346f22084b92e081deb18f6e",
+      "pc-1440-signed-out.png": "436ef16274f9e9b593c3670c26279ce41358d85327c2f54b77c7a40edbb04f51",
+      "pc-1440-session-missing.png": "436ef16274f9e9b593c3670c26279ce41358d85327c2f54b77c7a40edbb04f51"
+    }
+  },
+  "not_run": [
+    "real Supabase Auth (getUser) and DB — controlled doubles only",
+    "Next.js request pipeline / middleware",
+    "client hydration of the page (static server HTML only)"
+  ]
+}
