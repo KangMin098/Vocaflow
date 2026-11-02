@@ -94,13 +94,20 @@ const rev = (goalId: string, revision: number, lifecycle: 'active' | 'paused', a
   goalId, revision, previousRevision: revision > 1 ? revision - 1 : null, templateId: 'C-RD1', templateVersion: 1, action, lifecycle,
   recordedAt: '2026-11-02T00:00:00.000Z', requestKey: `dddddddd-dddd-4ddd-8ddd-ddddddddd${String(revision).padStart(3, '0')}`,
 })
-const GOALS = { state: 'own', ownerId: 'owner-a', goals: [rev(G1, 2, 'active', 'resume'), rev(G2, 1, 'active', 'create'), rev(G3, 2, 'paused', 'pause')], history: [] }
+// history 에 각 목표의 처음 저장(create · 판 1) — 고르기 화면이 「처음 저장한 날」 단서를 새 조회 없이 여기서 읽는다
+const created = (goalId: string, at: string) => ({ ...rev(goalId, 1, 'active', 'create'), recordedAt: at })
+const GOALS = {
+  state: 'own', ownerId: 'owner-a',
+  goals: [rev(G1, 2, 'active', 'resume'), rev(G2, 1, 'active', 'create'), rev(G3, 2, 'paused', 'pause')],
+  history: [created(G1, '2026-10-30T03:00:00.000Z'), rev(G1, 2, 'active', 'resume'), created(G2, '2026-11-01T03:00:00.000Z'), created(G3, '2026-10-28T03:00:00.000Z'), rev(G3, 2, 'paused', 'pause')],
+}
 const WORDING = '짧은 영어 글의 요지를 이해하고, 그 요지를 뒷받침하는 문장을 찾는다'
 const ITEM = (id: string, passage: string) => ({
   id, type: 'title', paragraphIdx: 0,
   payload: { passage, choices: ['one', 'two', 'three', 'four', 'five'], stemKo: '다음 글의 제목으로 가장 적절한 것은?', underline: null, summarySentence: null },
 })
 const ITEMS_A = [ITEM('11111111-1111-4111-8111-111111111111', 'PASSAGE-A sentence one.')]
+const ITEMS_TWO = [ITEM('11111111-1111-4111-8111-111111111111', 'PASSAGE-A sentence one.'), ITEM('33333333-3333-4333-8333-333333333333', 'PASSAGE-A2 sentence two.')]
 const ITEMS_B = [ITEM('22222222-2222-4222-8222-222222222222', 'PASSAGE-B sentence one.')]
 const OK = (extra: Record<string, unknown> = {}) => ({ ok: true, correct: true, attemptId: '99999999-9999-4999-8999-999999999999', answerKey: { explanation_ko: 'EXPLANATION' }, ...extra })
 
@@ -170,13 +177,16 @@ describe('Core 1 — 첫 답 전 목표 고르기', () => {
     const radios = picker().getByRole('radio')
     expect(await radios.count()).toBe(3) // G1 · G2 · 목표 없이 (멈춘 G3 제외)
     for (let i = 0; i < 3; i++) expect(await radios.nth(i).isChecked()).toBe(false)
-    expect(await picker().innerText()).toContain('2번째 기록')
+    // P3c — 같은 문구의 목표를 처음 저장한 날로 구별 · 판 번호는 목표 순번처럼 읽히지 않게
+    expect(await picker().innerText()).toContain('2026년 10월 30일에 처음 저장 · 이 목표의 상태 기록 2번째 판')
+    expect(await picker().innerText()).toContain('2026년 11월 1일에 처음 저장 · 이 목표의 상태 기록 1번째 판')
+    expect(await picker().innerText()).not.toMatch(/\d번째 기록/)
     expect(await picker().innerText()).toContain(WORDING)
     expect(await page.evaluate(() => (window as unknown as W).__serverCalls)).toBe(0)
   })
 
   it('목표 G1 을 고르면 그 판(goalId · revision)이 제출에 그대로 실리고, 같은 영수증으로 확인된 묶음만 말한다', async () => {
-    await goalRadio(/2번째 기록/).check()
+    await goalRadio(/10월 30일/).check()
     await start().click()
     await tick()
     expect(await page.getByTestId('article-goal-current').getAttribute('data-goal')).toBe('goal')
@@ -192,7 +202,7 @@ describe('Core 1 — 첫 답 전 목표 고르기', () => {
   })
 
   it('확인되지 않은 묶음(돌려준 목표가 다름) → 「묶였는지 확인하지 못했어요」 · 목표를 이뤘다고 말하지 않음', async () => {
-    await goalRadio(/2번째 기록/).check()
+    await goalRadio(/10월 30일/).check()
     await start().click()
     await tick()
     await answer()
@@ -213,8 +223,8 @@ describe('Core 1 — 첫 답 전 목표 고르기', () => {
   })
 
   it('A → B 로 바꾼 뒤 시작하면 B 만 실린다', async () => {
-    await goalRadio(/2번째 기록/).check()
-    await goalRadio(/1번째 기록/).check()
+    await goalRadio(/10월 30일/).check()
+    await goalRadio(/11월 1일/).check()
     await start().click()
     await tick()
     await answer()
@@ -228,7 +238,7 @@ describe('Core 1 — 첫 답 전 목표 고르기', () => {
     ['not_installed', '아직 준비되지 않았어요', 0],
   ] as const) {
     it(`서버 거부(${why}) → 다시 고르기로 돌아가고 안내(role=alert) · 묶지 않은 제출로 다시 보내지 않음`, async () => {
-      await goalRadio(/2번째 기록/).check()
+      await goalRadio(/10월 30일/).check()
       await start().click()
       await tick()
       await answer()
@@ -236,15 +246,64 @@ describe('Core 1 — 첫 답 전 목표 고르기', () => {
       expect(await picker().count()).toBe(1)
       expect(await page.getByTestId('article-goal-notice').innerText()).toContain(copy)
       expect(await page.getByTestId('article-goal-notice').getAttribute('role')).toBe('alert')
+      // P2 — 사라진 플레이어 대신 안내로 초점(body 로 빠지지 않는다)
+      expect(await page.evaluate(() => document.activeElement?.tagName)).not.toBe('BODY')
+      expect(await page.evaluate(() => (document.activeElement as HTMLElement | null)?.dataset.testid)).toBe('article-goal-notice')
       await tick(200)
       expect(await submits()).toHaveLength(1)
       expect(await reloads()).toBe(reloadsExpected)
       expect(await start().isDisabled()).toBe(true) // 다시 직접 골라야 한다
+      // P3b — 「설치 전」 뒤에는 이 화면이 살아 있는 동안 「목표 없이」 만
+      // 거부 뒤 고를 수 있는 것은 「목표 없이」 하나 — 설치 전이면 그대로, 그 밖에는 새 목록을 불러오는 동안
+      expect(await picker().getByRole('radio').count()).toBe(1)
+      if (why !== 'not_installed') expect(await picker().getAttribute('data-goals')).toBe('loading')
+      if (why === 'not_installed') {
+        expect(await picker().innerText()).toContain('이번에는 목표 없이 연습할 수 있어요')
+        expect(await page.getByTestId('article-goal-reload').count()).toBe(0)
+      }
     })
   }
 
+  it('P3b — 「설치 전」 뒤 목표 없이 시작하면 3인자 제출 · 같은 거부로 다시 가지 않는다', async () => {
+    await goalRadio(/10월 30일/).check()
+    await start().click()
+    await tick()
+    await answer()
+    await settle(0, { ok: false, error: '목표에 묶어 기록하는 기능이 아직 준비되지 않았어요. 이 답은 저장되지 않았어요.', goalRejected: 'not_installed' })
+    await goalRadio(/목표 없이 연습하기/).check()
+    await start().click()
+    await tick()
+    await answer()
+    expect((await submits())[1]!.argc).toBe(3)
+  })
+
+  it('P3d — 중간 거부: 앞서 낸 답이 이미 저장됐다고 말한다(새로 시작은 처음 문항부터)', async () => {
+    await mount({ items: ITEMS_TWO, goals: GOALS })
+    await goalRadio(/10월 30일/).check()
+    await start().click()
+    await tick()
+    await answer()
+    await settle(0, { ok: true, correct: true, attemptId: '99999999-9999-4999-8999-999999999999', answerKey: { explanation_ko: 'EXPLANATION' }, goalBinding: { state: 'confirmed', goal: { goalId: G1, revision: 2 } } })
+    await page.getByRole('button', { name: /다음/ }).first().click()
+    await tick()
+    await answer()
+    await settle(1, { ok: false, error: '고른 목표가 그 사이 바뀌었어요. 이 답은 저장되지 않았어요. 목표를 다시 골라 주세요.', goalRejected: 'stale' })
+    const n = await page.getByTestId('article-goal-notice').innerText()
+    expect(n).toContain('앞서 낸 답 1개는 이미 저장됐어요')
+    expect(n).toContain('처음 문항부터')
+  })
+
+  it('P3d — 첫 답에서 거부되면 「이미 저장」 을 말하지 않는다', async () => {
+    await goalRadio(/10월 30일/).check()
+    await start().click()
+    await tick()
+    await answer()
+    await settle(0, { ok: false, error: '고른 목표가 그 사이 바뀌었어요. 이 답은 저장되지 않았어요.', goalRejected: 'stale' })
+    expect(await page.getByTestId('article-goal-notice').innerText()).not.toContain('이미 저장')
+  })
+
   it('응답 전 글 · 문항이 바뀌면 늦은 결과를 새 화면에 보이지 않고, 새 화면은 다시 고르기부터', async () => {
-    await goalRadio(/2번째 기록/).check()
+    await goalRadio(/10월 30일/).check()
     await start().click()
     await tick()
     await answer()
@@ -338,7 +397,9 @@ describe('Core 1 — 첫 답 전 목표 고르기', () => {
       await tick()
       await answer()
       await settle(0, { ok: false, error: '고른 목표가 그 사이 바뀌었어요. 이 답은 저장되지 않았어요. 목표를 다시 골라 주세요.', goalRejected: 'stale' })
+      const afterReject = await page.evaluate(() => ({ tag: document.activeElement?.tagName ?? null, testid: (document.activeElement as HTMLElement | null)?.dataset.testid ?? null }))
       await page.screenshot({ path: resolve(SHOTS!, `pc${width}-3-rejected-notice.png`) })
+      expect(afterReject.testid).toBe('article-goal-notice')
       expect(radioFocus.tag).toBe('INPUT')
       expect(radioFocus.focusVisible).toBe(true)
       expect(radioFocus.rowBoxShadow).not.toBe('none')
@@ -348,7 +409,7 @@ describe('Core 1 — 첫 답 전 목표 고르기', () => {
       expect(startH).toBeGreaterThanOrEqual(44)
       expect(over).toBeLessThanOrEqual(0)
       expect(pageErrors).toEqual([])
-      m.push({ width, radioFocus, startFocus, rowHeights: rows, startH, overflowX: over, pageErrors: pageErrors.length, appCssBytes: CSS.length })
+      m.push({ width, radioFocus, startFocus, afterReject, rowHeights: rows, startH, overflowX: over, pageErrors: pageErrors.length, appCssBytes: CSS.length })
     }
     fs.writeFileSync(resolve(SHOTS!, 'pc-measurements.json'), JSON.stringify(m, null, 2))
   })

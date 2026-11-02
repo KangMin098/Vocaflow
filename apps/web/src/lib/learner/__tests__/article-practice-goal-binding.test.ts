@@ -119,10 +119,14 @@ describe('미설치 · 목표 거부 — 묶지 않은 제출로 바꾸지 않�
     if (!r.ok) expect(r.error).toContain('저장되지 않았어요')
     expect(writes().map((w) => w.fn)).toEqual(['submit_article_practice_with_goal'])
   })
-  it('목표와 무관한 오류는 기존처럼 그 오류 · 묶지 않은 재시도 없음', async () => {
-    st.withGoal = { data: null, error: { code: 'P0001', message: 'Item not current' } }
+  it.each(['Grade receipt invalid', 'Bad request', 'Item not current'])('wrapper 의 다른 오류(%s · 전체 롤백) → 영어 원문 대신 「저장되지 않았어요」 · 다시 고르기 · 재시도 없음', async (message) => {
+    st.withGoal = { data: null, error: { code: 'P0001', message } }
     const r = await submitArticlePractice(CTX, ITEM, { choice: 2 }, { goalId: G1, revision: 2 })
-    expect(r).toEqual({ ok: false, error: 'Item not current' })
+    expect(r).toMatchObject({ ok: false, goalRejected: 'unavailable' })
+    if (!r.ok) {
+      expect(r.error).toContain('저장되지 않았어요')
+      expect(r.error).not.toContain(message)
+    }
     expect(writes()).toHaveLength(1)
   })
 })

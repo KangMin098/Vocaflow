@@ -114,6 +114,31 @@ export function goalWording(g: Pick<ReadingGoalRevision, 'templateId' | 'templat
   return readingGoalTemplate(g.templateId, g.templateVersion)?.wording ?? ''
 }
 
+/**
+ * 목표를 처음 저장한 날 — 이미 받은 load.history 의 그 목표 create 개정에서(새 조회 없음). 없으면 null(지어내지 않는다).
+ * 같은 템플릿 문구의 목표가 여럿일 때 학습자가 구별할 단서다.
+ */
+export function goalCreatedAt(load: ReadingGoalLoad | { state: 'loading' } | null | undefined, goalId: string): string | null {
+  if (!load || load.state !== 'own') return null
+  const created = load.history.find((h) => h.goalId === goalId && h.action === 'create' && h.revision === 1)
+  return created ? created.recordedAt : null
+}
+
+/** 서울 날짜(예: 2026년 11월 1일) — 표시만 */
+export function goalDateLabel(iso: string): string {
+  const d = new Date(iso)
+  if (Number.isNaN(d.getTime())) return ''
+  return new Intl.DateTimeFormat('ko-KR', { timeZone: 'Asia/Seoul', year: 'numeric', month: 'long', day: 'numeric' }).format(d)
+}
+
+/** 목표 한 줄 아래 보조 — 처음 저장한 날 · 이 목표의 몇 번째 상태 기록(판)인지. 목표 순번처럼 읽히지 않게 쓴다 */
+export function goalCue(load: ReadingGoalLoad | { state: 'loading' } | null | undefined, g: Pick<ReadingGoalRevision, 'goalId' | 'revision'>): string {
+  const created = goalCreatedAt(load, g.goalId)
+  const date = created ? goalDateLabel(created) : ''
+  const rev = `이 목표의 상태 기록 ${g.revision}번째 판`
+  return date ? `${date}에 처음 저장 · ${rev}` : rev
+}
+
 /** 학습자의 선택 — 'none' = 목표 없이(기존 제출) · 목표 판 하나. 고르기 전에는 없음 */
 export type ArticleGoalChoice = 'none' | ArticleGoalSelection
 
@@ -144,18 +169,28 @@ function GoalPicker({
   load,
   ownerId,
   notice,
+  goalsOff,
   onStart,
   onReload,
 }: {
   load: GoalLoadView
   ownerId: string
   notice: string | null
+  /** 「설치 전」 을 한 번 받은 뒤 — 이 화면이 살아 있는 동안 목표 선택지를 내놓지 않는다(같은 거부로 다시 보내지 않게) */
+  goalsOff: boolean
   onStart: (c: ArticleGoalChoice) => void
   onReload?: () => void
 }) {
   const id = useId()
   const [picked, setPicked] = useState<string | null>(null)
-  const choices = activeGoalChoices(load, ownerId)
+  // 거부로 다시 열린 고르기 — 사라진 플레이어 대신 안내로 초점을 한 번 옮긴다(초점이 body 로 빠지지 않게)
+  const noticeRef = useRef<HTMLParagraphElement>(null)
+  useEffect(() => {
+    if (notice) noticeRef.current?.focus({ preventScroll: true })
+    // 처음 마운트(거부 직후)에만 — 안내 문구가 바뀌었다고 다시 끌어오지 않는다
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
+  const choices = goalsOff ? [] : activeGoalChoices(load, ownerId)
   const options: { value: string; choice: ArticleGoalChoice; label: ReactNode }[] = [
     ...choices.map((g) => ({
       value: choiceId({ goalId: g.goalId, revision: g.revision }),
@@ -163,7 +198,7 @@ function GoalPicker({
       label: (
         <span className="flex flex-col gap-0.5">
           <span className="break-keep font-body text-[13.5px] text-[var(--t1)]">{goalWording(g)}</span>
-          <span className="font-body text-[12px] text-[var(--t2)]">저장한 목표 · {g.revision}번째 기록</span>
+          <span className="font-body text-[12px] text-[var(--t2)]">{goalCue(load, g)}</span>
         </span>
       ),
     })),
@@ -172,7 +207,8 @@ function GoalPicker({
   const selected = options.find((o) => o.value === picked) ?? null
   const foreign = load.state === 'own' && load.ownerId !== ownerId
   let status: ReactNode = null
-  if (load.state === 'loading') status = <p className={STATUS}>저장한 목표를 불러오는 중이에요. 목표 없이 바로 시작할 수도 있어요.</p>
+  if (goalsOff) status = <p className={STATUS}>목표에 묶어 기록하는 기능이 아직 준비되지 않아, 이번에는 목표 없이 연습할 수 있어요.</p>
+  else if (load.state === 'loading') status = <p className={STATUS}>저장한 목표를 불러오는 중이에요. 목표 없이 바로 시작할 수도 있어요.</p>
   else if (load.state === 'unavailable' || foreign)
     status = <p className={STATUS}>저장한 목표를 불러오지 못했어요. 목표가 없다는 뜻은 아니에요. 목표 없이 연습할 수 있어요.</p>
   else if (load.state === 'signed_out') status = <p className={STATUS}>로그인 상태를 확인하지 못해 목표를 보이지 않아요. 목표 없이 연습할 수 있어요.</p>
@@ -186,12 +222,12 @@ function GoalPicker({
         고른 목표에 이번 답을 묶어 기록해요. {READING_GOAL_MEANING}. 시작한 뒤에는 이 연습 동안 바뀌지 않아요.
       </p>
       {notice && (
-        <p role="alert" className="break-keep font-body text-[13px] leading-relaxed text-[var(--error-ink)]" data-testid="article-goal-notice">
+        <p ref={noticeRef} tabIndex={-1} role="alert" className="break-keep font-body text-[13px] leading-relaxed text-[var(--error-ink)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--p)]" data-testid="article-goal-notice">
           {notice}
         </p>
       )}
       {status}
-      {onReload && load.state !== 'loading' && (load.state !== 'own' || foreign) && (
+      {onReload && !goalsOff && load.state !== 'loading' && (load.state !== 'own' || foreign) && (
         <button type="button" onClick={onReload} className={BTN} data-testid="article-goal-reload">
           목표 다시 불러오기
         </button>
@@ -288,6 +324,10 @@ export function ArticlePracticeBridge({
   // 고른 목표 · 거부 안내 · 확인된 묶음 — 모두 이 연습 화면(materialKey)에 묶인다. 화면이 바뀌면 저절로 버려진다
   const [choice, setChoice] = useState<{ key: string; value: ArticleGoalChoice } | null>(null)
   const [notice, setNotice] = useState<{ key: string; text: string } | null>(null)
+  // 「설치 전」 을 받으면 이 Bridge 가 살아 있는 동안 목표 선택지를 내지 않는다(P3b)
+  const [goalsOff, setGoalsOff] = useState(false)
+  // 이 연습(고른 선택 하나)에서 이미 채점 · 저장된 답 수 — 거부 안내에서 앞선 답이 저장됐음을 말한다(P3d)
+  const savedCount = useRef<{ token: string; n: number }>({ token: '', n: 0 })
   const [binding, setBinding] = useState<{ key: string; attemptId: string | null; state: 'confirmed' | 'unconfirmed' } | null>(null)
   const effective = choice && choice.key === materialKey ? choice.value : null
   const scopeToken = goalMode ? `${materialKey}@${effective ? choiceId(effective) : '-'}` : materialKey
@@ -337,6 +377,7 @@ export function ArticlePracticeBridge({
         load={goalLoad}
         ownerId={ownerId}
         notice={notice && notice.key === materialKey ? notice.text : null}
+        goalsOff={goalsOff}
         onReload={reload}
         onStart={(c) => {
           setNotice(null)
@@ -354,7 +395,11 @@ export function ArticlePracticeBridge({
     const res = await baseGrade(itemId, answer)
     // 목표 쪽 거부 · 설치 전 — 이 답은 저장되지 않았다. 묶지 않고 다시 보내지 않고, 학습자가 목표를 다시 고르게 한다
     if (!res.ok && 'goalRejected' in res && res.goalRejected && current.current === myToken) {
-      setNotice({ key: materialKey, text: res.error })
+      const earlier = savedCount.current.token === myToken ? savedCount.current.n : 0
+      // 답마다 따로 기록된다(append-per-call) — 앞서 낸 답은 이미 저장됐고, 다시 고르면 1번 문항부터 새로 시작한다
+      const tail = earlier > 0 ? ` 이 연습에서 앞서 낸 답 ${earlier}개는 이미 저장됐어요. 다시 시작하면 처음 문항부터예요.` : ''
+      setNotice({ key: materialKey, text: res.error + tail })
+      if (res.goalRejected === 'not_installed') setGoalsOff(true)
       setChoice(null)
       if (res.goalRejected !== 'not_installed' && res.goalRejected !== 'invalid' && reload) reload()
     }
@@ -373,6 +418,7 @@ export function ArticlePracticeBridge({
       items={items}
       grade={grade}
       onGraded={(_item, res) => {
+        if (current.current === myToken) savedCount.current = { token: myToken, n: (savedCount.current.token === myToken ? savedCount.current.n : 0) + 1 }
         const b = (res as { goalBinding?: { state: 'confirmed' | 'unconfirmed' } }).goalBinding
         if (goal && b && current.current === myToken) setBinding({ key: materialKey, attemptId: res.attemptId, state: b.state })
       }}

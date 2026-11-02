@@ -225,8 +225,10 @@ export async function submitArticlePractice(
     p_goal_revision: selected.revision,
   })
   if (error) {
-    const rejected = classifyGoalSubmitError(error)
-    return rejected ? { ok: false, error: GOAL_REJECTION_COPY[rejected], goalRejected: rejected } : { ok: false, error: error.message }
+    // wrapper 가 올린 오류는 한 트랜잭션 전체를 되돌린다(행 없음) — 목표와 무관한 사유('Grade receipt invalid' · 'Bad request' …)도
+    //   영어 원문을 보이지 않고 「저장되지 않았어요 · 다시 고르기」 로 돌려보낸다(P3a)
+    const rejected = classifyGoalSubmitError(error) ?? 'unavailable'
+    return { ok: false, error: GOAL_REJECTION_COPY[rejected], goalRejected: rejected }
   }
   const receipt = withEvidence(readGradeReceipt(data), access.articleId, matchedItem)
   if (!receipt.ok) return receipt
