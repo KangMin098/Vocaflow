@@ -52,9 +52,17 @@ export default async function ArcadeRankingPage({
 }) {
   const period = readPeriod(searchParams ?? {})
   const client = (await createClient()) as unknown as SupabaseClient
-  const {
-    data: { user },
-  } = await client.auth.getUser()
+  // 로그인 조회 실패는 「로그인 안 됨」이 아니다(T-0516) — 세션 없음(AuthSessionMissingError)만 비로그인이다.
+  //   그 밖의 오류(user 가 함께 와도) · 예외는 누구인지 모르는 것: 로그인 안내 대신 확인 불가를 알리고 내 기록은 읽지 않는다.
+  let user: { id: string } | null = null
+  let identityUnavailable = false
+  try {
+    const { data, error } = await client.auth.getUser()
+    if (error && error.name !== 'AuthSessionMissingError') identityUnavailable = true
+    else user = data.user
+  } catch {
+    identityUnavailable = true
+  }
 
   const summaryRead = user ? await fetchRankSummary(client, period) : { rows: [], failed: false }
   const summary = summaryRead.rows
@@ -104,7 +112,18 @@ export default async function ArcadeRankingPage({
         ))}
       </nav>
 
-      {!user ? (
+      {identityUnavailable ? (
+        <div className="rkp-gate rkp-me-failed">
+          <p role="status" className="rkp-me-empty" data-testid="ranking-identity-unavailable">
+            지금은 로그인 상태를 확인하지 못했어요 — 로그아웃된 것은 아니에요. 잠시 뒤 다시 열어 주세요.
+          </p>
+          {/* 같은 주소의 Next Link 는 서버를 다시 읽지 않는다(T-0418) — 문서를 새로 받는 기본 a */}
+          {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- 같은 주소 재요청이 목적이다: 클라이언트 전환은 서버 조회를 다시 하지 않는다 */}
+          <a href={`/arcade/ranking?period=${period}`} className="rkp-retry" data-testid="ranking-identity-retry">
+            다시 불러오기
+          </a>
+        </div>
+      ) : !user ? (
         <p className="rkp-gate">
           랭킹은 로그인하면 볼 수 있어요. 게임은 로그인 없이도 둘러볼 수 있습니다 —{' '}
           <Link href="/arcade">Game Lab 으로</Link>
@@ -242,7 +261,7 @@ const PAGE_CSS = `
 }
 .rkp-me-title{ margin:0 0 14px; font-size:16px; font-weight:640; }
 .rkp-me-empty{ margin:0; font-size:13px; line-height:1.7; color: rgba(255,255,255,.6); }
-.rkp-me-failed{ display:grid; gap:10px; justify-items:start; }
+.rkp-me-failed{ display:grid; gap:10px; justify-items:start; word-break:keep-all; }
 .rkp-retry{
   display:inline-flex; align-items:center; min-height:44px; padding:0 16px; border-radius:12px;
   border:1px solid rgba(255,255,255,.18); color: rgba(255,255,255,.9); text-decoration:none; font-size:13px; font-weight:620;

@@ -1,0 +1,398 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+◇ injected env (0) from ..\..\.env.local // tip: ⌘ override existing { override: true }
+◇ injected env (0) from .env.local // tip: ◈ secrets for agents [www.dotenvx.com]
+
+[7m[1m[36m RUN [39m[22m[27m [36mv1.6.1[39m [90mD:/workspace/vocaflow-ranking-auth-read/apps/web[39m
+
+ [33m❯[39m src/app/(main)/arcade/ranking/__tests__/ranking-auth-read.test.tsx [2m ([22m[2m11 tests[22m [2m|[22m [31m8 failed[39m[2m)[22m[90m 87[2mms[22m[39m
+[31m   [33m❯[31m src/app/(main)/arcade/ranking/__tests__/ranking-auth-read.test.tsx[2m > [22m로그인 조회 실패 → 확인 불가(로그인 안내 아님) · 내 기록 0회[2m > [22mAuthApiError · user 없음[39m
+[31m     → expected '<div class="rkp ranking-reference"><s…' not to contain '랭킹은 로그인하면 볼 수 있어요'[39m
+[31m   [33m❯[31m src/app/(main)/arcade/ranking/__tests__/ranking-auth-read.test.tsx[2m > [22m로그인 조회 실패 → 확인 불가(로그인 안내 아님) · 내 기록 0회[2m > [22mAuthApiError · user 함께[39m
+[31m     → expected '<div class="rkp ranking-reference"><s…' to match /role="status"[^>]*data-testid="rankin…/[39m
+[31m   [33m❯[31m src/app/(main)/arcade/ranking/__tests__/ranking-auth-read.test.tsx[2m > [22m로그인 조회 실패 → 확인 불가(로그인 안내 아님) · 내 기록 0회[2m > [22mAuthRetryableFetchError[39m
+[31m     → expected '<div class="rkp ranking-reference"><s…' not to contain '랭킹은 로그인하면 볼 수 있어요'[39m
+[31m   [33m❯[31m src/app/(main)/arcade/ranking/__tests__/ranking-auth-read.test.tsx[2m > [22m로그인 조회 실패 → 확인 불가(로그인 안내 아님) · 내 기록 0회[2m > [22m예외(throw)[39m
+[31m     → Failed to fetch[39m
+[31m   [33m❯[31m src/app/(main)/arcade/ranking/__tests__/ranking-auth-read.test.tsx[2m > [22m로그인 조회 실패 → 확인 불가(로그인 안내 아님) · 내 기록 0회[2m > [22m기간 정규화 period=all → 다시 불러오기 ?period=all[39m
+[31m     → Failed to fetch[39m
+[31m   [33m❯[31m src/app/(main)/arcade/ranking/__tests__/ranking-auth-read.test.tsx[2m > [22m로그인 조회 실패 → 확인 불가(로그인 안내 아님) · 내 기록 0회[2m > [22m기간 정규화 period=week → 다시 불러오기 ?period=week[39m
+[31m     → Failed to fetch[39m
+[31m   [33m❯[31m src/app/(main)/arcade/ranking/__tests__/ranking-auth-read.test.tsx[2m > [22m로그인 조회 실패 → 확인 불가(로그인 안내 아님) · 내 기록 0회[2m > [22m기간 정규화 period=bogus → 다시 불러오기 ?period=week[39m
+[31m     → Failed to fetch[39m
+[31m   [33m❯[31m src/app/(main)/arcade/ranking/__tests__/ranking-auth-read.test.tsx[2m > [22m로그인 조회 실패 → 확인 불가(로그인 안내 아님) · 내 기록 0회[2m > [22m기간 정규화 period=undefined → 다시 불러오기 ?period=week[39m
+[31m     → Failed to fetch[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[1m[7m Failed Tests 8 [27m[22m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/app/(main)/arcade/ranking/__tests__/ranking-auth-read.test.tsx[2m > [22m로그인 조회 실패 → 확인 불가(로그인 안내 아님) · 내 기록 0회[2m > [22mAuthApiError · user 없음
+[31m[1m[7m FAIL [27m[22m[39m src/app/(main)/arcade/ranking/__tests__/ranking-auth-read.test.tsx[2m > [22m로그인 조회 실패 → 확인 불가(로그인 안내 아님) · 내 기록 0회[2m > [22mAuthRetryableFetchError
+[31m[1mAssertionError[22m: expected '<div class="rkp ranking-reference"><s…' not to contain '랭킹은 로그인하면 볼 수 있어요'[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 랭킹은 로그인하면 볼 수 있어요[39m
+[31m+ <div class="rkp ranking-reference"><style>[39m
+[31m+ .rk{[39m
+[31m+   padding: 18px 18px 15px;[39m
+[31m+   border-radius: 16px;[39m
+[31m+   border: 1px solid rgba(255,255,255,.10);[39m
+[31m+   background: linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.015));[39m
+[31m+ }[39m
+[31m+ .rk-head{ display:flex; align-items:center; gap:10px; margin-bottom:12px; }[39m
+[31m+ .rk-mark{ width:22px; height:22px; color: rgba(255,255,255,.6); }[39m
+[31m+ .rk-mark svg{ width:100%; height:100%; }[39m
+[31m+ .rk-title{ margin:0; font-size:15px; font-weight:640; color: rgba(255,255,255,.92); }[39m
+[31m+[39m
+[31m+ .rk-periods{ display:flex; gap:6px; margin-bottom:12px; flex-wrap:wrap; }[39m
+[31m+ .rk-period{[39m
+[31m+   display:inline-flex; align-items:center; min-height:36px; padding:0 12px;[39m
+[31m+   border-radius:999px; text-decoration:none; font-size:12px; font-weight:600;[39m
+[31m+   color: rgba(255,255,255,.56); border:1px solid rgba(255,255,255,.10);[39m
+[31m+   background: rgba(255,255,255,.03);[39m
+[31m+   transition: color .18s cubic-bezier(.2,.7,.3,1), border-color .18s cubic-bezier(.2,.7,.3,1), background .18s cubic-bezier(.2,.7,.3,1);[39m
+[31m+ }[39m
+[31m+ .rk-period:hover{ color: rgba(255,255,255,.86); border-color: rgba(255,255,255,.24); }[39m
+[31m+ .rk-period:focus-visible{ outline:2px solid rgba(255,255,255,.6); outline-offset:2px; }[39m
+[31m+ .rk-period[data-active]{ color:#0F0D14; background: rgba(255,255,255,.86); border-color: transparent; }[39m
+[31m+[39m
+[31m+ .rk-rows{ list-style:none; margin:0; padding:0; display:grid; gap:2px; }[39m
+[31m+ .rk-row{[39m
+[31m+   display:grid; grid-template-columns: 30px 1fr auto auto; align-items:center; gap:10px;[39m
+[31m+   padding:9px 10px; border-radius:9px; font-size:13px; color: rgba(255,255,255,.76);[39m
+[31m+ }[39m
+[31m+ .rk-row:nth-child(odd){ background: rgba(255,255,255,.022); }[39m
+[31m+ .rk-row[data-me]{[39m
+[31m+   background: rgba(255,255,255,.075);[39m
+[31m+   box-shadow: inset 0 0 0 1px rgba(255,255,255,.16);[39m
+[31m+   color: rgba(255,255,255,.95);[39m
+[31m+ }[39m
+[31m+ /* 순위가 건너뛴 자리 — 연속처럼 보이면 순위표가 거짓을 말한다 */[39m
+[31m+ .rk-row[data-gap]{ margin-top:9px; position:relative; }[39m
+[31m+ .rk-row[data-gap]::before{[39m
+[31m+   content:'⋯'; position:absolute; top:-16px; left:12px;[39m
+[31m+   font-size:12px; color: rgba(255,255,255,.3); letter-spacing:.2em;[39m
+[31m+ }[39m
+[31m+ .rk-num{ font-variant-numeric: tabular-nums; text-align:right; color: rgba(255,255,255,.5); font-size:12.5px; }[39m
+[31m+ .rk-row:first-child .rk-num{ color: rgba(255,255,255,.9); font-weight:700; }[39m
+[31m+ .rk-who{ min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }[39m
+[31m+ .rk-mine{[39m
+[31m+   margin-left:7px; padding:1px 6px; border-radius:999px; font-size:10.5px;[39m
+[31m+   background: rgba(255,255,255,.16); color: rgba(255,255,255,.9);[39m
+[31m+ }[39m
+[31m+ .rk-meta{ font-size:11.5px; color: rgba(255,255,255,.44); white-space:nowrap; }[39m
+[31m+ .rk-score{ font-variant-numeric: tabular-nums; font-weight:650; color: rgba(255,255,255,.9); }[39m
+[31m+[39m
+[31m+ .rk-note, .rk-empty{[39m
+[31m+   margin:11px 0 0; font-size:11.5px; line-height:1.6; color: rgba(255,255,255,.46);[39m
+[31m+ }[39m
+[31m+ .rk-empty{ margin:0; }[39m
+[31m+ .rk-failed{ display:grid; gap:10px; justify-items:start; }[39m
+[31m+ .rk-retry{[39m
+[31m+   display:inline-flex; align-items:center; min-height:44px; padding:0 14px; border-radius:10px;[39m
+[31m+   border:1px solid rgba(255,255,255,.18); color: rgba(255,255,255,.9); text-decoration:none; font-size:12.5px; font-weight:620;[39m
+[31m+ }[39m
+[31m+ .rk-retry:hover{ border-color: rgba(255,255,255,.34); background: rgba(255,255,255,.05); }[39m
+[31m+ .rk-retry:focus-visible{ outline:2px solid rgba(255,255,255,.65); outline-offset:2px; }[39m
+[31m+[39m
+[31m+ @media (max-width: 520px){[39m
+[31m+   .rk-row{ grid-template-columns: 26px 1fr auto; }[39m
+[31m+   .rk-meta{ display:none; }[39m
+[31m+ }[39m
+[31m+[39m
+[31m+ .rkp{[39m
+[31m+   min-height: 100vh;[39m
+[31m+   padding: 36px 20px 64px;[39m
+[31m+   background: radial-gradient(1200px 600px at 50% -10%, #221B33 0%, #12101A 46%, #0C0A12 100%);[39m
+[31m+   color: rgba(255,255,255,.9);[39m
+[31m+ }[39m
+[31m+ .rkp > * { max-width: 940px; margin-left:auto; margin-right:auto; }[39m
+[31m+ .rkp-head{ margin-bottom: 20px; }[39m
+[31m+ .rkp-eyebrow{ margin:0 0 6px; font-size:11px; letter-spacing:.18em; text-transform:uppercase; color: rgba(255,255,255,.44); }[39m
+[31m+ .rkp-title{ margin:0; font-size:30px; font-weight:660; letter-spacing:-.02em; }[39m
+[31m+ .rkp-sub{ margin:10px 0 0; max-width:64ch; font-size:13.5px; line-height:1.72; color: rgba(255,255,255,.58); }[39m
+[31m+ .rkp-sub strong{ color: rgba(255,255,255,.85); font-weight:620; }[39m
+[31m+[39m
+[31m+ .rkp-periods{ display:flex; gap:8px; flex-wrap:wrap; margin-bottom:22px; }[39m
+[31m+ .rkp-period{[39m
+[31m+   display:flex; flex-direction:column; gap:4px; min-height:56px; justify-content:center;[39m
+[31m+   padding:8px 16px; border-radius:12px; text-decoration:none;[39m
+[31m+   border:1px solid rgba(255,255,255,.10); background: rgba(255,255,255,.03);[39m
+[31m+   transition: border-color .18s cubic-bezier(.2,.7,.3,1), background .18s cubic-bezier(.2,.7,.3,1);[39m
+[31m+ }[39m
+[31m+ .rkp-period:hover{ border-color: rgba(255,255,255,.26); background: rgba(255,255,255,.055); }[39m
+[31m+ .rkp-period:focus-visible{ outline:2px solid rgba(255,255,255,.65); outline-offset:2px; }[39m
+[31m+ .rkp-period[data-active]{ border-color: rgba(255,255,255,.5); background: rgba(255,255,255,.09); }[39m
+[31m+ .rkp-period-label{ font-size:13px; font-weight:650; color: rgba(255,255,255,.9); }[39m
+[31m+ .rkp-period-note{ font-size:11px; color: rgba(255,255,255,.42); }[39m
+[31m+[39m
+[31m+ .rkp-gate{[39m
+[31m+   margin:0 auto 26px; padding:16px 20px; border-radius:14px; max-width:64ch;[39m
+[31m+   border:1px solid rgba(255,255,255,.10); background: rgba(255,255,255,.03);[39m
+[31m+   font-size:13px; line-height:1.7; color: rgba(255,255,255,.62);[39m
+[31m+ }[39m
+[31m+ .rkp-gate a, .rkp-me-empty a, .rkp-more a{ color: rgba(255,255,255,.9); }[39m
+[31m+[39m
+[31m+ .rkp-me{[39m
+[31m+   margin-bottom:28px; padding:20px 20px 16px; border-radius:18px;[39m
+[31m+   border:1px solid rgba(255,255,255,.10);[39m
+[31m+   background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.018));[39m
+[31m+ }[39m
+[31m+ .rkp-me-title{ margin:0 0 14px; font-size:16px; font-weight:640; }[39m
+[31m+ .rkp-me-empty{ margin:0; font-size:13px; line-height:1.7; color: rgba(255,255,255,.6); }[39m
+[31m+ .rkp-me-failed{ display:grid; gap:10px; justify-items:start; }[39m
+[31m+ .rkp-retry{[39m
+[31m+   display:inline-flex; align-items:center; min-height:44px; padding:0 16px; border-radius:12px;[39m
+[31m+   border:1px solid rgba(255,255,255,.18); color: rgba(255,255,255,.9); text-decoration:none; font-size:13px; font-weight:620;[39m
+[31m+ }[39m
+[31m+ .rkp-retry:hover{ border-color: rgba(255,255,255,.34); background: rgba(255,255,255,.05); }[39m
+[31m+ .rkp-retry:focus-visible{ outline:2px solid rgba(255,255,255,.65); outline-offset:2px; }[39m
+[31m+[39m
+[31m+ .rkp-stats{ display:grid; grid-template-columns: repeat(3, 1fr); gap:12px; margin-bottom:16px; }[39m
+[31m+ .rkp-stat{[39m
+[31m+   display:grid; gap:4px; padding:12px 16px; border-radius:12px;[39m
+[31m+   background: rgba(255,255,255,.035); border:1px solid rgba(255,255,255,.07);[39m
+[31m+ }[39m
+[31m+ .rkp-stat-n{ font-size:21px; font-weight:660; font-variant-numeric: tabular-nums; }[39m
+[31m+ .rkp-stat-k{ font-size:11.5px; color: rgba(255,255,255,.48); }[39m
+[31m+[39m
+[31m+ .rkp-mine{ list-style:none; margin:0; padding:0; display:grid; gap:4px; }[39m
+[31m+ .rkp-mine-link{[39m
+[31m+   display:grid; grid-template-columns: minmax(0,1fr) auto; align-items:center;[39m
+[31m+   gap:4px 12px; padding:12px 12px; border-radius:11px; text-decoration:none;[39m
+[31m+   border:1px solid rgba(255,255,255,.07); background: rgba(255,255,255,.022);[39m
+[31m+   transition: border-color .18s cubic-bezier(.2,.7,.3,1), background .18s cubic-bezier(.2,.7,.3,1);[39m
+[31m+ }[39m
+[31m+ .rkp-mine-link:hover{ border-color: rgba(255,255,255,.24); background: rgba(255,255,255,.05); }[39m
+[31m+ .rkp-mine-link:focus-visible{ outline:2px solid rgba(255,255,255,.6); outline-offset:2px; }[39m
+[31m+ .rkp-mine-name{ font-size:14px; font-weight:620; color: rgba(255,255,255,.92); }[39m
+[31m+ .rkp-mine-plays{ grid-row:1 / span 2; font-size:12px; color: rgba(255,255,255,.44); font-variant-numeric: tabular-nums; }[39m
+[31m+ .rkp-mine-line{ grid-column:1; font-size:12px; color: rgba(255,255,255,.55); }[39m
+[31m+[39m
+[31m+ .rkp-boards-title{ margin:0 0 13px; font-size:16px; font-weight:640; }[39m
+[31m+ .rkp-grid{ display:grid; gap:12px; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); }[39m
+[31m+ .rkp-more{ margin:16px 0 0; font-size:12px; color: rgba(255,255,255,.45); }[39m
+[31m+[39m
+[31m+ @media (max-width: 560px){[39m
+[31m+   .rkp{ padding:28px 16px 52px; }[39m
+[31m+   .rkp-title{ font-size:25px; }[39m
+[31m+   .rkp-stats{ grid-template-columns: 1fr; }[39m
+[31m+   .rkp-grid{ grid-template-columns: 1fr; }[39m
+[31m+ }[39m
+[31m+ </style><header class="rkp-head"><div><p class="rkp-eyebrow">Game Lab · Standings</p><h1 class="rkp-title">랭킹</h1><p class="rkp-sub">점수는 <strong>게임 안에서만</strong> 비교해요. 게임마다 점수 단위가 다르고 단어 수에 따라 커지기 때문에, 전부 더해 줄 세우면 “누가 큰 단어장을 골랐나”를 재게 됩니다.</p></div><img src="/illustrations/tines/scene-growth-v5.png" alt=""/></header><nav class="rkp-periods" aria-label="기간 선택"><a class="rkp-period" href="/arcade/ranking?period=week" data-prefetch="undefined"><span class="rkp-period-label">이번 주</span><span class="rkp-period-note">월요일 0시(KST)에 새로 시작해요</span></a><a class="rkp-period" aria-current="true" data-active="" href="/arcade/ranking?period=month" data-prefetch="undefined"><span class="rkp-period-label">이번 달</span><span class="rkp-period-note">1일 0시(KST)에 새로 시작해요</span></a><a class="rkp-period" href="/arcade/ranking?period=all" data-prefetch="undefined"><span class="rkp-period-label">전체</span><span class="rkp-period-note">가입 이후 전 기록</span></a></nav><p class="rkp-gate">랭킹은 로그인하면 볼 수 있어요. 게임은 로그인 없이도 둘러볼 수 있습니다 — <a href="/arcade" data-prefetch="undefined">Game Lab 으로</a></p><section class="rkp-boards" aria-label="게임별 순위표"><h2 class="rkp-boards-title">게임별 순위</h2><div class="rkp-grid"><section class="rk" aria-label="Cascade 순위표"><header class="rk-head"><span class="rk-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12c2.5-2 4.5-2 7 0s4.5 2 7 0 4.5-2 7 0"></path><path d="M5 18c2.5-2 4.5-2 7 0s4.5 2 7 0 4.5-2 7 0" opacity=".7"></path><path d="M5 24c2.5-2 4.5-2 7 0s4.5 2 7 0 4.5-2 7 0" opacity=".45"></path></svg></span><h3 class="rk-title">Cascade</h3></header><p class="rk-empty">이번 달 기록이 아직 없어요 — 첫 기록을 남기면 여기 올라옵니다.</p></section><section class="rk" aria-label="Ghost Race 순위표"><header class="rk-head"><span class="rk-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6v20"></path><path d="M9 7h13l-3 4 3 4H9"></path><path d="M4 14h3M3 19h4" opacity=".6"></path></svg></span><h3 class="rk-title">Ghost Race</h3></header><p class="rk-empty">이번 달 기록이 아직 없어요 — 첫 기록을 남기면 여기 올라옵니다.</p></section><section class="rk" aria-label="Word Economy 순위표"><header class="rk-head"><span class="rk-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="16" cy="10" rx="8" ry="3.4"></ellipse><path d="M8 10v6c0 1.9 3.6 3.4 8 3.4s8-1.5 8-3.4v-6"></path><path d="M8 16c0 1.9 3.6 3.4 8 3.4s8-1.5 8-3.4" opacity=".6"></path><path d="M8 22c0 1.9 3.6 3.4 8 3.4s8-1.5 8-3.4" opacity=".4"></path></svg></span><h3 class="rk-title">Word Economy</h3></header><p class="rk-empty">이번 달 기록이 아직 없어요 — 첫 기록을 남기면 여기 올라옵니다.</p></section><section class="rk" aria-label="Wordfall Cadence 순위표"><header class="rk-head"><span class="rk-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16v6M12 11v11M18 7v15M24 13v9" opacity=".9"></path><path d="M4 9a5 5 0 0 1 8 0" opacity=".55"></path></svg></span><h3 class="rk-title">Wordfall Cadence</h3></header><p class="rk-empty">이번 달 기록이 아직 없어요 — 첫 기록을 남기면 여기 올라옵니다.</p></section><section class="rk" aria-label="Letter Forge 순위표"><header class="rk-head"><span class="rk-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7 20h13l4 4H11l-4-4Z"></path><path d="M20 20l3-6"></path><path d="M9 14l4-6 4 6"></path><path d="M10.5 11.5h5"></path></svg></span><h3 class="rk-title">Letter Forge</h3></header><p class="rk-empty">이번 달 기록이 아직 없어요 — 첫 기록을 남기면 여기 올라옵니다.</p></section><section class="rk" aria-label="Wordsmith&#x27;s Vigil 순위표"><header class="rk-head"><span class="rk-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M23 6l-11 11-3 6 6-3L26 9z"></path><path d="M9 23l2 2" opacity=".7"></path><path d="M6 26h6" opacity=".5"></path></svg></span><h3 class="rk-title">Wordsmith&#x27;s Vigil</h3></header><p class="rk-empty">이번 달 기록이 아직 없어요 — 첫 기록을 남기면 여기 올라옵니다.</p></section></div><p class="rkp-more">여기 없는 게임의 순위는 그 게임을 한 판 돌리면 이 목록 맨 앞으로 올라와요 · <a href="/arcade" data-prefetch="undefined">Game Lab 전체 보기</a></p></section></div>[39m
+
+[36m [2m❯[22m src/app/(main)/arcade/ranking/__tests__/ranking-auth-read.test.tsx:[2m67:24[22m[39m
+    [90m 65| [39m      [34msetAuth[39m(a)
+    [90m 66| [39m      [35mconst[39m html [33m=[39m [35mawait[39m [34mrender[39m([32m'month'[39m)
+    [90m 67| [39m      [34mexpect[39m(html)[33m.[39mnot[33m.[39m[34mtoContain[39m([33mGATE[39m)
+    [90m   | [39m                       [31m^[39m
+    [90m 68| [39m      [34mexpect[39m(html)[33m.[39m[34mtoMatch[39m([36m/role="status"[^>]*data-testid="ranking-ide[39m…
+    [90m 69| [39m      [34mexpect[39m(html)[33m.[39m[34mtoContain[39m([32m'로그아웃된 것은 아니에요'[39m)
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/8]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/app/(main)/arcade/ranking/__tests__/ranking-auth-read.test.tsx[2m > [22m로그인 조회 실패 → 확인 불가(로그인 안내 아님) · 내 기록 0회[2m > [22mAuthApiError · user 함께
+[31m[1mAssertionError[22m: expected '<div class="rkp ranking-reference"><s…' to match /role="status"[^>]*data-testid="rankin…/[39m
+
+[32m- Expected:[39m 
+/role="status"[^>]*data-testid="ranking-identity-unavailable"/
+
+[31m+ Received:[39m 
+"<div class=\"rkp ranking-reference\"><style>
+.rk{
+  padding: 18px 18px 15px;
+  border-radius: 16px;
+  border: 1px solid rgba(255,255,255,.10);
+  background: linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.015));
+}
+.rk-head{ display:flex; align-items:center; gap:10px; margin-bottom:12px; }
+.rk-mark{ width:22px; height:22px; color: rgba(255,255,255,.6); }
+.rk-mark svg{ width:100%; height:100%; }
+.rk-title{ margin:0; font-size:15px; font-weight:640; color: rgba(255,255,255,.92); }
+
+.rk-periods{ display:flex; gap:6px; margin-bottom:12px; flex-wrap:wrap; }
+.rk-period{
+  display:inline-flex; align-items:center; min-height:36px; padding:0 12px;
+  border-radius:999px; text-decoration:none; font-size:12px; font-weight:600;
+  color: rgba(255,255,255,.56); border:1px solid rgba(255,255,255,.10);
+  background: rgba(255,255,255,.03);
+  transition: color .18s cubic-bezier(.2,.7,.3,1), border-color .18s cubic-bezier(.2,.7,.3,1), background .18s cubic-bezier(.2,.7,.3,1);
+}
+.rk-period:hover{ color: rgba(255,255,255,.86); border-color: rgba(255,255,255,.24); }
+.rk-period:focus-visible{ outline:2px solid rgba(255,255,255,.6); outline-offset:2px; }
+.rk-period[data-active]{ color:#0F0D14; background: rgba(255,255,255,.86); border-color: transparent; }
+
+.rk-rows{ list-style:none; margin:0; padding:0; display:grid; gap:2px; }
+.rk-row{
+  display:grid; grid-template-columns: 30px 1fr auto auto; align-items:center; gap:10px;
+  padding:9px 10px; border-radius:9px; font-size:13px; color: rgba(255,255,255,.76);
+}
+.rk-row:nth-child(odd){ background: rgba(255,255,255,.022); }
+.rk-row[data-me]{
+  background: rgba(255,255,255,.075);
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.16);
+  color: rgba(255,255,255,.95);
+}
+/* 순위가 건너뛴 자리 — 연속처럼 보이면 순위표가 거짓을 말한다 */
+.rk-row[data-gap]{ margin-top:9px; position:relative; }
+.rk-row[data-gap]::before{
+  content:'⋯'; position:absolute; top:-16px; left:12px;
+  font-size:12px; color: rgba(255,255,255,.3); letter-spacing:.2em;
+}
+.rk-num{ font-variant-numeric: tabular-nums; text-align:right; color: rgba(255,255,255,.5); font-size:12.5px; }
+.rk-row:first-child .rk-num{ color: rgba(255,255,255,.9); font-weight:700; }
+.rk-who{ min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.rk-mine{
+  margin-left:7px; padding:1px 6px; border-radius:999px; font-size:10.5px;
+  background: rgba(255,255,255,.16); color: rgba(255,255,255,.9);
+}
+.rk-meta{ font-size:11.5px; color: rgba(255,255,255,.44); white-space:nowrap; }
+.rk-score{ font-variant-numeric: tabular-nums; font-weight:650; color: rgba(255,255,255,.9); }
+
+.rk-note, .rk-empty{
+  margin:11px 0 0; font-size:11.5px; line-height:1.6; color: rgba(255,255,255,.46);
+}
+.rk-empty{ margin:0; }
+.rk-failed{ display:grid; gap:10px; justify-items:start; }
+.rk-retry{
+  display:inline-flex; align-items:center; min-height:44px; padding:0 14px; border-radius:10px;
+  border:1px solid rgba(255,255,255,.18); color: rgba(255,255,255,.9); text-decoration:none; font-size:12.5px; font-weight:620;
+}
+.rk-retry:hover{ border-color: rgba(255,255,255,.34); background: rgba(255,255,255,.05); }
+.rk-retry:focus-visible{ outline:2px solid rgba(255,255,255,.65); outline-offset:2px; }
+
+@media (max-width: 520px){
+  .rk-row{ grid-template-columns: 26px 1fr auto; }
+  .rk-meta{ display:none; }
+}
+
+.rkp{
+  min-height: 100vh;
+  padding: 36px 20px 64px;
+  background: radial-gradient(1200px 600px at 50% -10%, #221B33 0%, #12101A 46%, #0C0A12 100%);
+  color: rgba(255,255,255,.9);
+}
+.rkp > * { max-width: 940px; margin-left:auto; margin-right:auto; }
+.rkp-head{ margin-bottom: 20px; }
+.rkp-eyebrow{ margin:0 0 6px; font-size:11px; letter-spacing:.18em; text-transform:uppercase; color: rgba(255,255,255,.44); }
+.rkp-title{ margin:0; font-size:30px; font-weight:660; letter-spacing:-.02em; }
+.rkp-sub{ margin:10px 0 0; max-width:64ch; font-size:13.5px; line-height:1.72; color: rgba(255,255,255,.58); }
+.rkp-sub strong{ color: rgba(255,255,255,.85); font-weight:620; }
+
+.rkp-periods{ display:flex; gap:8px; flex-wrap:wrap; margin-bottom:22px; }
+.rkp-period{
+  display:flex; flex-direction:column; gap:4px; min-height:56px; justify-content:center;
+  padding:8px 16px; border-radius:12px; text-decoration:none;
+  border:1px solid rgba(255,255,255,.10); background: rgba(255,255,255,.03);
+  transition: border-color .18s cubic-bezier(.2,.7,.3,1), background .18s cubic-bezier(.2,.7,.3,1);
+}
+.rkp-period:hover{ border-color: rgba(255,255,255,.26); background: rgba(255,255,255,.055); }
+.rkp-period:focus-visible{ outline:2px solid rgba(255,255,255,.65); outline-offset:2px; }
+.rkp-period[data-active]{ border-color: rgba(255,255,255,.5); background: rgba(255,255,255,.09); }
+.rkp-period-label{ font-size:13px; font-weight:650; color: rgba(255,255,255,.9); }
+.rkp-period-note{ font-size:11px; color: rgba(255,255,255,.42); }
+
+.rkp-gate{
+  margin:0 auto 26px; padding:16px 20px; border-radius:14px; max-width:64ch;
+  border:1px solid rgba(255,255,255,.10); background: rgba(255,255,255,.03);
+  font-size:13px; line-height:1.7; color: rgba(255,255,255,.62);
+}
+.rkp-gate a, .rkp-me-empty a, .rkp-more a{ color: rgba(255,255,255,.9); }
+
+.rkp-me{
+  margin-bottom:28px; padding:20px 20px 16px; border-radius:18px;
+  border:1px solid rgba(255,255,255,.10);
+  background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.018));
+}
+.rkp-me-title{ margin:0 0 14px; font-size:16px; font-weight:640; }
+.rkp-me-empty{ margin:0; font-size:13px; line-height:1.7; color: rgba(255,255,255,.6); }
+.rkp-me-failed{ display:grid; gap:10px; justify-items:start; }
+.rkp-retry{
+  display:inline-flex; align-items:center; min-height:44px; padding:0 16px; border-radius:12px;
+  border:1px solid rgba(255,255,255,.18); color: rgba(255,255,255,.9); text-decoration:none; font-size:13px; font-weight:620;
+}
+.rkp-retry:hover{ border-color: rgba(255,255,255,.34); background: rgba(255,255,255,.05); }
+.rkp-retry:focus-visible{ outline:2px solid rgba(255,255,255,.65); outline-offset:2px; }
+
+.rkp-stats{ display:grid; grid-template-columns: repeat(3, 1fr); gap:12px; margin-bottom:16px; }
+.rkp-stat{
+  display:grid; gap:4px; padding:12px 16px; border-radius:12px;
+  background: rgba(255,255,255,.035); border:1px solid rgba(255,255,255,.07);
+}
+.rkp-stat-n{ font-size:21px; font-weight:660; font-variant-numeric: tabular-nums; }
+.rkp-stat-k{ font-size:11.5px; color: rgba(255,255,255,.48); }
+
+.rkp-mine{ list-style:none; margin:0; padding:0; display:grid; gap:4px; }
+.rkp-mine-link{
+  display:grid; grid-template-columns: minmax(0,1fr) auto; align-items:center;
+  gap:4px 12px; padding:12px 12px; border-radius:11px; text-decoration:none;
+  border:1px solid rgba(255,255,255,.07); background: rgba(255,255,255,.022);
+  transition: border-color .18s cubic-bezier(.2,.7,.3,1), background .18s cubic-bezier(.2,.7,.3,1);
+}
+.rkp-mine-link:hover{ border-color: rgba(255,255,255,.24); background: rgba(255,255,255,.05); }
+.rkp-mine-link:focus-visible{ outline:2px solid rgba(255,255,255,.6); outline-offset:2px; }
+.rkp-mine-name{ font-size:14px; font-weight:620; color: rgba(255,255,255,.92); }
+.rkp-mine-plays{ grid-row:1 / span 2; font-size:12px; color: rgba(255,255,255,.44); font-variant-numeric: tabular-nums; }
+.rkp-mine-line{ grid-column:1; font-size:12px; color: rgba(255,255,255,.55); }
+
+.rkp-boards-title{ margin:0 0 13px; font-size:16px; font-weight:640; }
+.rkp-grid{ display:grid; gap:12px; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); }
+.rkp-more{ margin:16px 0 0; font-size:12px; color: rgba(255,255,255,.45); }
+
+@media (max-width: 560px){
+  .rkp{ padding:28px 16px 52px; }
+  .rkp-title{ font-size:25px; }
+  .rkp-stats{ grid-template-columns: 1fr; }
+  .rkp-grid{ grid-template-columns: 1fr; }
+}
+</style><header class=\"rkp-head\"><div><p class=\"rkp-eyebrow\">Game Lab · Standings</p><h1 class=\"rkp-title\">랭킹</h1><p class=\"rkp-sub\">점수는 <strong>게임 안에서만</strong> 비교해요. 게임마다 점수 단위가 다르고 단어 수에 따라 커지기 때문에, 전부 더해 줄 세우면 “누가 큰 단어장을 골랐나”를 재게 됩니다.</p></div><img src=\"/illustrations/tines/scene-growth-v5.png\" alt=\"\"/></header><nav class=\"rkp-periods\" aria-label=\"기간 선택\"><a class=\"rkp-period\" href=\"/arcade/ranking?period=week\" data-prefetch=\"undefined\"><span class=\"rkp-period-label\">이번 주</span><span class=\"rkp-period-note\">월요일 0시(KST)에 새로 시작해요</span></a><a class=\"rkp-period\" aria-current=\"true\" data-active=\"\" href=\"/arcade/ranking?period=month\" data-prefetch=\"undefined\"><span class=\"rkp-period-label\">이번 달</span><span class=\"rkp-period-note\">1일 0시(KST)에 새로 시작해요</span></a><a class=\"rkp-period\" href=\"/arcade/ranking?period=all\" data-prefetch=\"undefined\"><span class=\"rkp-period-label\">전체</span><span class=\"rkp-period-note\">가입 이후 전 기록</span></a></nav><section class=\"rkp-me\" aria-label=\"내 랭크\"><h2 class=\"rkp-me-title\">내 랭크</h2><div class=\"rkp-stats\"><div class=\"rkp-stat\"><span class=\"rkp-stat-n\">1</span><span class=\"rkp-stat-k\">플레이한 게임</span></div><div class=\"rkp-stat\"><span class=\"rkp-stat-n\">—</span><span class=\"rkp-stat-k\">아직 겨룰 상대가 없어요</span></div><div class=\"rkp-stat\"><span class=\"rkp-stat-n\">1</span><span class=\"rkp-stat-k\">나만 기록한 게임</span></div></div><ul class=\"rkp-mine\"><li class=\"rkp-mine-row\"><a class=\"rkp-mine-link\" href=\"/play/cascade\" data-prefetch=\"undefined\"><span class=\"rkp-mine-name\">Cascade</span><span class=\"rkp-mine-line\">2명 중 1위 · 최고 900점</span><span class=\"rkp-mine-plays\">3판</span></a></li></ul></section><section class=\"rkp-boards\" aria-label=\"게임별 순위표\"><h2 class=\"rkp-boards-title\">게임별 순위</h2><div class=\"rkp-grid\"><section class=\"rk\" aria-label=\"Cascade 순위표\"><header class=\"rk-head\"><span class=\"rk-mark\" aria-hidden=\"true\"><svg viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 12c2.5-2 4.5-2 7 0s4.5 2 7 0 4.5-2 7 0\"></path><path d=\"M5 18c2.5-2 4.5-2 7 0s4.5 2 7 0 4.5-2 7 0\" opacity=\".7\"></path><path d=\"M5 24c2.5-2 4.5-2 7 0s4.5 2 7 0 4.5-2 7 0\" opacity=\".45\"></path></svg></span><h3 class=\"rk-title\">Cascade</h3></header><p class=\"rk-empty\">이번 달 기록이 아직 없어요 — 첫 기록을 남기면 여기 올라옵니다.</p></section><section class=\"rk\" aria-label=\"Ghost Race 순위표\"><header class=\"rk-head\"><span class=\"rk-mark\" aria-hidden=\"true\"><svg viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M9 6v20\"></path><path d=\"M9 7h13l-3 4 3 4H9\"></path><path d=\"M4 14h3M3 19h4\" opacity=\".6\"></path></svg></span><h3 class=\"rk-title\">Ghost Race</h3></header><p class=\"rk-empty\">이번 달 기록이 아직 없어요 — 첫 기록을 남기면 여기 올라옵니다.</p></section><section class=\"rk\" aria-label=\"Word Economy 순위표\"><header class=\"rk-head\"><span class=\"rk-mark\" aria-hidden=\"true\"><svg viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><ellipse cx=\"16\" cy=\"10\" rx=\"8\" ry=\"3.4\"></ellipse><path d=\"M8 10v6c0 1.9 3.6 3.4 8 3.4s8-1.5 8-3.4v-6\"></path><path d=\"M8 16c0 1.9 3.6 3.4 8 3.4s8-1.5 8-3.4\" opacity=\".6\"></path><path d=\"M8 22c0 1.9 3.6 3.4 8 3.4s8-1.5 8-3.4\" opacity=\".4\"></path></svg></span><h3 class=\"rk-title\">Word Economy</h3></header><p class=\"rk-empty\">이번 달 기록이 아직 없어요 — 첫 기록을 남기면 여기 올라옵니다.</p></section><section class=\"rk\" aria-label=\"Wordfall Cadence 순위표\"><header class=\"rk-head\"><span class=\"rk-mark\" aria-hidden=\"true\"><svg viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6 16v6M12 11v11M18 7v15M24 13v9\" opacity=\".9\"></path><path d=\"M4 9a5 5 0 0 1 8 0\" opacity=\".55\"></path></svg></span><h3 class=\"rk-title\">Wordfall Cadence</h3></header><p class=\"rk-empty\">이번 달 기록이 아직 없어요 — 첫 기록을 남기면 여기 올라옵니다.</p></section><section class=\"rk\" aria-label=\"Letter Forge 순위표\"><header class=\"rk-head\"><span class=\"rk-mark\" aria-hidden=\"true\"><svg viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M7 20h13l4 4H11l-4-4Z\"></path><path d=\"M20 20l3-6\"></path><path d=\"M9 14l4-6 4 6\"></path><path d=\"M10.5 11.5h5\"></path></svg></span><h3 class=\"rk-title\">Letter Forge</h3></header><p class=\"rk-empty\">이번 달 기록이 아직 없어요 — 첫 기록을 남기면 여기 올라옵니다.</p></section><section class=\"rk\" aria-label=\"Wordsmith&#x27;s Vigil 순위표\"><header class=\"rk-head\"><span class=\"rk-mark\" aria-hidden=\"true\"><svg viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M23 6l-11 11-3 6 6-3L26 9z\"></path><path d=\"M9 23l2 2\" opacity=\".7\"></path><path d=\"M6 26h6\" opacity=\".5\"></path></svg></span><h3 class=\"rk-title\">Wordsmith&#x27;s Vigil</h3></header><p class=\"rk-empty\">이번 달 기록이 아직 없어요 — 첫 기록을 남기면 여기 올라옵니다.</p></section></div><p class=\"rkp-more\">여기 없는 게임의 순위는 그 게임을 한 판 돌리면 이 목록 맨 앞으로 올라와요 · <a href=\"/arcade\" data-prefetch=\"undefined\">Game Lab 전체 보기</a></p></section></div>"
+
+[36m [2m❯[22m src/app/(main)/arcade/ranking/__tests__/ranking-auth-read.test.tsx:[2m68:20[22m[39m
+    [90m 66| [39m      [35mconst[39m html [33m=[39m [35mawait[39m [34mrender[39m([32m'month'[39m)
+    [90m 67| [39m      [34mexpect[39m(html)[33m.[39mnot[33m.[39m[34mtoContain[39m([33mGATE[39m)
+    [90m 68| [39m      [34mexpect[39m(html)[33m.[39m[34mtoMatch[39m([36m/role="status"[^>]*data-testid="ranking-ide[39m…
+    [90m   | [39m                   [31m^[39m
+    [90m 69| [39m      [34mexpect[39m(html)[33m.[39m[34mtoContain[39m([32m'로그아웃된 것은 아니에요'[39m)
+    [90m 70| [39m      [35mconst[39m retry [33m=[39m [34mretryOf[39m(html)
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/8]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/app/(main)/arcade/ranking/__tests__/ranking-auth-read.test.tsx[2m > [22m로그인 조회 실패 → 확인 불가(로그인 안내 아님) · 내 기록 0회[2m > [22m예외(throw)
+[31m[1mError[22m: Failed to fetch[39m
+[36m [2m❯[22m Object.getUser src/app/(main)/arcade/ranking/__tests__/ranking-auth-read.test.tsx:[2m8:39[22m[39m
+    [90m  6| [39m[35mimport[39m type { [33mReactElement[39m[33m,[39m [33mReactNode[39m } [35mfrom[39m [32m'react'[39m
+    [90m  7| [39m[35mimport[39m { renderToStaticMarkup } [35mfrom[39m [32m'react-dom/server'[39m
+    [90m  8| [39m[35mimport[39m { beforeEach[33m,[39m describe[33m,[39m expect[33m,[39m it[33m,[39m vi } [35mfrom[39m [32m'vitest'[39m
+    [90m   | [39m                                      [31m^[39m
+    [90m  9| [39m
+    [90m 10| [39mtype [33mAuth[39m [33m=[39m { kind[33m:[39m [32m'ok'[39m[33m;[39m user[33m:[39m { id[33m:[39m string } [33m|[39m [35mnull[39m } [33m|[39m { kind[33m:[39m [32m'err[39m…
+[90m [2m❯[22m Module.ArcadeRankingPage [as default] src/app/(main)/arcade/ranking/page.tsx:[2m57:25[22m[39m
+[90m [2m❯[22m render src/app/(main)/arcade/ranking/__tests__/ranking-auth-read.test.tsx:[2m48:25[22m[39m
+[90m [2m❯[22m src/app/(main)/arcade/ranking/__tests__/ranking-auth-read.test.tsx:[2m66:20[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/8]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/app/(main)/arcade/ranking/__tests__/ranking-auth-read.test.tsx[2m > [22m로그인 조회 실패 → 확인 불가(로그인 안내 아님) · 내 기록 0회[2m > [22m기간 정규화 period=all → 다시 불러오기 ?period=all
+[31m[1m[7m FAIL [27m[22m[39m src/app/(main)/arcade/ranking/__tests__/ranking-auth-read.test.tsx[2m > [22m로그인 조회 실패 → 확인 불가(로그인 안내 아님) · 내 기록 0회[2m > [22m기간 정규화 period=week → 다시 불러오기 ?period=week
+[31m[1m[7m FAIL [27m[22m[39m src/app/(main)/arcade/ranking/__tests__/ranking-auth-read.test.tsx[2m > [22m로그인 조회 실패 → 확인 불가(로그인 안내 아님) · 내 기록 0회[2m > [22m기간 정규화 period=bogus → 다시 불러오기 ?period=week
+[31m[1m[7m FAIL [27m[22m[39m src/app/(main)/arcade/ranking/__tests__/ranking-auth-read.test.tsx[2m > [22m로그인 조회 실패 → 확인 불가(로그인 안내 아님) · 내 기록 0회[2m > [22m기간 정규화 period=undefined → 다시 불러오기 ?period=week
+[31m[1mError[22m: Failed to fetch[39m
+[36m [2m❯[22m Object.getUser src/app/(main)/arcade/ranking/__tests__/ranking-auth-read.test.tsx:[2m8:39[22m[39m
+    [90m  6| [39m[35mimport[39m type { [33mReactElement[39m[33m,[39m [33mReactNode[39m } [35mfrom[39m [32m'react'[39m
+    [90m  7| [39m[35mimport[39m { renderToStaticMarkup } [35mfrom[39m [32m'react-dom/server'[39m
+    [90m  8| [39m[35mimport[39m { beforeEach[33m,[39m describe[33m,[39m expect[33m,[39m it[33m,[39m vi } [35mfrom[39m [32m'vitest'[39m
+    [90m   | [39m                                      [31m^[39m
+    [90m  9| [39m
+    [90m 10| [39mtype [33mAuth[39m [33m=[39m { kind[33m:[39m [32m'ok'[39m[33m;[39m user[33m:[39m { id[33m:[39m string } [33m|[39m [35mnull[39m } [33m|[39m { kind[33m:[39m [32m'err[39m…
+[90m [2m❯[22m Module.ArcadeRankingPage [as default] src/app/(main)/arcade/ranking/page.tsx:[2m57:25[22m[39m
+[90m [2m❯[22m render src/app/(main)/arcade/ranking/__tests__/ranking-auth-read.test.tsx:[2m48:25[22m[39m
+[90m [2m❯[22m src/app/(main)/arcade/ranking/__tests__/ranking-auth-read.test.tsx:[2m83:22[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/8]⎯[22m[39m
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m8 failed[39m[22m[2m | [22m[1m[32m3 passed[39m[22m[90m (11)[39m
+[2m   Start at [22m 00:10:31
+[2m   Duration [22m 1.48s[2m (transform 261ms, setup 0ms, collect 369ms, tests 87ms, environment 0ms, prepare 217ms)[22m
+
+exit=1

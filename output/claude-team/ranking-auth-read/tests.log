@@ -1,0 +1,15 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+◇ injected env (0) from ..\..\.env.local // tip: ⌘ custom filepath { path: '/custom/path/.env' }
+◇ injected env (0) from .env.local // tip: ⌁ auth for agents [www.vestauth.com]
+
+[7m[1m[36m RUN [39m[22m[27m [36mv1.6.1[39m [90mD:/workspace/vocaflow-ranking-auth-read/apps/web[39m
+
+ [32m✓[39m src/app/(main)/arcade/ranking/__tests__/ranking-board-unavailable.test.tsx [2m ([22m[2m8 tests[22m[2m)[22m[90m 180[2mms[22m[39m
+ [32m✓[39m src/app/(main)/arcade/ranking/__tests__/ranking-auth-read.test.tsx [2m ([22m[2m11 tests[22m[2m)[22m[90m 110[2mms[22m[39m
+ [32m✓[39m src/app/(main)/arcade/ranking/__tests__/ranking-summary-unavailable.test.tsx [2m ([22m[2m6 tests[22m[2m)[22m[90m 156[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m3 passed[39m[22m[90m (3)[39m
+[2m      Tests [22m [1m[32m25 passed[39m[22m[90m (25)[39m
+[2m   Start at [22m 00:13:41
+[2m   Duration [22m 7.87s[2m (transform 603ms, setup 0ms, collect 1.60s, tests 446ms, environment 2ms, prepare 2.16s)[22m
+
