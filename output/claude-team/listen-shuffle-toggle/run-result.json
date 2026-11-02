@@ -1,0 +1,409 @@
+{
+  "origin": "file://",
+  "checks": {
+    "render": [
+      {
+        "ok": true,
+        "d": {
+          "width": 1280,
+          "off": {
+            "w": 44,
+            "h": 44,
+            "pressed": "false",
+            "shadow": "none",
+            "outline": "none",
+            "focused": false,
+            "changes": 0
+          },
+          "errors": []
+        }
+      },
+      {
+        "ok": true,
+        "d": {
+          "width": 1440,
+          "off": {
+            "w": 44,
+            "h": 44,
+            "pressed": "false",
+            "shadow": "none",
+            "outline": "none",
+            "focused": false,
+            "changes": 0
+          },
+          "errors": []
+        }
+      }
+    ],
+    "layout_pc": [
+      {
+        "ok": true,
+        "d": {
+          "width": 1280,
+          "sib": [
+            [
+              "이전",
+              44,
+              44
+            ],
+            [
+              "일시정지/재개",
+              44,
+              44
+            ],
+            [
+              "다음",
+              44,
+              44
+            ],
+            [
+              "정지",
+              44,
+              44
+            ]
+          ]
+        }
+      },
+      {
+        "ok": true,
+        "d": {
+          "width": 1280,
+          "lay": {
+            "scrollW": 1280,
+            "clientW": 1280
+          }
+        }
+      },
+      {
+        "ok": true,
+        "d": {
+          "width": 1440,
+          "sib": [
+            [
+              "이전",
+              44,
+              44
+            ],
+            [
+              "일시정지/재개",
+              44,
+              44
+            ],
+            [
+              "다음",
+              44,
+              44
+            ],
+            [
+              "정지",
+              44,
+              44
+            ]
+          ]
+        }
+      },
+      {
+        "ok": true,
+        "d": {
+          "width": 1440,
+          "lay": {
+            "scrollW": 1440,
+            "clientW": 1440
+          }
+        }
+      }
+    ],
+    "accessibility": [
+      {
+        "ok": true,
+        "d": {
+          "width": 1280,
+          "f": {
+            "w": 44,
+            "h": 44,
+            "pressed": "false",
+            "shadow": "none",
+            "outline": "solid",
+            "focused": true,
+            "changes": 0
+          }
+        }
+      },
+      {
+        "ok": true,
+        "d": {
+          "width": 1440,
+          "f": {
+            "w": 44,
+            "h": 44,
+            "pressed": "false",
+            "shadow": "none",
+            "outline": "solid",
+            "focused": true,
+            "changes": 0
+          }
+        }
+      }
+    ],
+    "journey_interaction": [
+      {
+        "ok": true,
+        "d": {
+          "width": 1280,
+          "on": {
+            "w": 44,
+            "h": 44,
+            "pressed": "true",
+            "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+            "outline": "solid",
+            "focused": true,
+            "changes": 1
+          },
+          "off2": {
+            "w": 44,
+            "h": 44,
+            "pressed": "false",
+            "shadow": "none",
+            "outline": "solid",
+            "focused": true,
+            "changes": 2
+          },
+          "onBlur": {
+            "w": 44,
+            "h": 44,
+            "pressed": "true",
+            "shadow": "rgb(251, 250, 246) 0px 0px 0px 2px, rgb(26, 23, 20) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+            "outline": "none",
+            "focused": false,
+            "changes": 3
+          },
+          "offBlur": {
+            "w": 44,
+            "h": 44,
+            "pressed": "false",
+            "shadow": "none",
+            "outline": "none",
+            "focused": false,
+            "changes": 4
+          }
+        }
+      },
+      {
+        "ok": true,
+        "d": {
+          "width": 1440,
+          "on": {
+            "w": 44,
+            "h": 44,
+            "pressed": "true",
+            "shadow": "rgba(251, 250, 246, 0.835) 0px 0px 0px 1.67361px, rgba(26, 23, 20, 0.835) 0px 0px 0px 3.34723px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+            "outline": "solid",
+            "focused": true,
+            "changes": 1
+          },
+          "off2": {
+            "w": 44,
+            "h": 44,
+            "pressed": "false",
+            "shadow": "rgba(251, 250, 246, 0.157) 0px 0px 0px 0.315033px, rgba(26, 23, 20, 0.157) 0px 0px 0px 0.630067px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+            "outline": "solid",
+            "focused": true,
+            "changes": 2
+          },
+          "onBlur": {
+            "w": 44,
+            "h": 44,
+            "pressed": "true",
+            "shadow": "rgb(251, 250, 246) 0px 0px 0px 2px, rgb(26, 23, 20) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+            "outline": "none",
+            "focused": false,
+            "changes": 3
+          },
+          "offBlur": {
+            "w": 44,
+            "h": 44,
+            "pressed": "false",
+            "shadow": "none",
+            "outline": "none",
+            "focused": false,
+            "changes": 4
+          }
+        }
+      }
+    ],
+    "states": [
+      {
+        "ok": true,
+        "d": {
+          "width": 1280,
+          "onBlur": {
+            "w": 44,
+            "h": 44,
+            "pressed": "true",
+            "shadow": "rgb(251, 250, 246) 0px 0px 0px 2px, rgb(26, 23, 20) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+            "outline": "none",
+            "focused": false,
+            "changes": 3
+          },
+          "offBlur": {
+            "w": 44,
+            "h": 44,
+            "pressed": "false",
+            "shadow": "none",
+            "outline": "none",
+            "focused": false,
+            "changes": 4
+          }
+        }
+      },
+      {
+        "ok": true,
+        "d": {
+          "width": 1440,
+          "onBlur": {
+            "w": 44,
+            "h": 44,
+            "pressed": "true",
+            "shadow": "rgb(251, 250, 246) 0px 0px 0px 2px, rgb(26, 23, 20) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+            "outline": "none",
+            "focused": false,
+            "changes": 3
+          },
+          "offBlur": {
+            "w": 44,
+            "h": 44,
+            "pressed": "false",
+            "shadow": "none",
+            "outline": "none",
+            "focused": false,
+            "changes": 4
+          }
+        }
+      }
+    ]
+  },
+  "widths": {
+    "1280": {
+      "off": {
+        "w": 44,
+        "h": 44,
+        "pressed": "false",
+        "shadow": "none",
+        "outline": "none",
+        "focused": false,
+        "changes": 0
+      },
+      "sib": [
+        [
+          "이전",
+          44,
+          44
+        ],
+        [
+          "일시정지/재개",
+          44,
+          44
+        ],
+        [
+          "다음",
+          44,
+          44
+        ],
+        [
+          "정지",
+          44,
+          44
+        ]
+      ],
+      "on": {
+        "w": 44,
+        "h": 44,
+        "pressed": "true",
+        "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+        "outline": "solid",
+        "focused": true,
+        "changes": 1
+      },
+      "onBlur": {
+        "w": 44,
+        "h": 44,
+        "pressed": "true",
+        "shadow": "rgb(251, 250, 246) 0px 0px 0px 2px, rgb(26, 23, 20) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+        "outline": "none",
+        "focused": false,
+        "changes": 3
+      },
+      "offBlur": {
+        "w": 44,
+        "h": 44,
+        "pressed": "false",
+        "shadow": "none",
+        "outline": "none",
+        "focused": false,
+        "changes": 4
+      }
+    },
+    "1440": {
+      "off": {
+        "w": 44,
+        "h": 44,
+        "pressed": "false",
+        "shadow": "none",
+        "outline": "none",
+        "focused": false,
+        "changes": 0
+      },
+      "sib": [
+        [
+          "이전",
+          44,
+          44
+        ],
+        [
+          "일시정지/재개",
+          44,
+          44
+        ],
+        [
+          "다음",
+          44,
+          44
+        ],
+        [
+          "정지",
+          44,
+          44
+        ]
+      ],
+      "on": {
+        "w": 44,
+        "h": 44,
+        "pressed": "true",
+        "shadow": "rgba(251, 250, 246, 0.835) 0px 0px 0px 1.67361px, rgba(26, 23, 20, 0.835) 0px 0px 0px 3.34723px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+        "outline": "solid",
+        "focused": true,
+        "changes": 1
+      },
+      "onBlur": {
+        "w": 44,
+        "h": 44,
+        "pressed": "true",
+        "shadow": "rgb(251, 250, 246) 0px 0px 0px 2px, rgb(26, 23, 20) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+        "outline": "none",
+        "focused": false,
+        "changes": 3
+      },
+      "offBlur": {
+        "w": 44,
+        "h": 44,
+        "pressed": "false",
+        "shadow": "none",
+        "outline": "none",
+        "focused": false,
+        "changes": 4
+      }
+    }
+  },
+  "fail": [],
+  "pass": true
+}

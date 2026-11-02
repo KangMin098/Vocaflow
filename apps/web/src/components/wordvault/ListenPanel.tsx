@@ -313,10 +313,12 @@ export function ListenPanel({
           <button
             type="button"
             onClick={toggleShuffle}
+            // T-0495 — 옆 조작과 같은 44px · 켜짐/꺼짐을 aria-pressed 로 말하고, 켜짐은 색만이 아니라 테두리 고리로도 보인다
+            aria-pressed={settings.shuffle}
             className={cn(
-              'flex h-[34px] w-[34px] items-center justify-center rounded-md transition-all duration-fast',
+              'flex h-11 w-11 items-center justify-center rounded-md transition-all duration-fast',
               settings.shuffle
-                ? 'bg-learn-mastered text-white'
+                ? 'bg-learn-mastered text-white ring-2 ring-t1 ring-offset-2 ring-offset-bg'
                 : 'text-t2 hover:bg-bg2 hover:text-t1'
             )}
             aria-label="셔플"
