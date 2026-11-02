@@ -1,1 +1,1 @@
-PC 1280/1440 screenshots: NOT_RUN (no compiled-CSS render harness run in this session). Static markup asserts min-h-11 + focus-visible:ring-2 only.
+PC 1280/1440: RUN in follow-up evidence commit (see pc-measurements.json). Real browser session against live server/Auth: NOT_RUN (static renderToStaticMarkup + compiled app CSS harness).

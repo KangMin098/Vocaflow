@@ -1,0 +1,33 @@
+{
+  "state": "identity_unavailable",
+  "css": "globals.css compiled via tailwind.config.ts (temp copy with absolute design-tokens paths)",
+  "viewports": {
+    "1280": {
+      "tabReachedRetry": true,
+      "ringVisible": true,
+      "buttonHeight": 44,
+      "buttonWidth": 138.578125,
+      "focusVisible": true,
+      "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 0px, rgb(15, 37, 64) 0px 0px 0px 2px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+      "roleStatus": true,
+      "loginCopy": false,
+      "overflowX": 0,
+      "text": "로그인 정보를 지금 확인하지 못해 성장 기록을 불러오지 못했어요.\n\n다시 불러오기",
+      "pass": true
+    },
+    "1440": {
+      "tabReachedRetry": true,
+      "ringVisible": true,
+      "buttonHeight": 44,
+      "buttonWidth": 138.578125,
+      "focusVisible": true,
+      "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 0px, rgb(15, 37, 64) 0px 0px 0px 2px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+      "roleStatus": true,
+      "loginCopy": false,
+      "overflowX": 0,
+      "text": "로그인 정보를 지금 확인하지 못해 성장 기록을 불러오지 못했어요.\n\n다시 불러오기",
+      "pass": true
+    }
+  },
+  "pass": true
+}
