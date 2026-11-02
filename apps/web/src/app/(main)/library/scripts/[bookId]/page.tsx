@@ -220,14 +220,15 @@ function ArticleUnavailable({ id }: { id: string }) {
         <p className="m-0 break-keep font-body text-[13px] leading-relaxed text-[var(--t2)]">
           없는 글이라는 뜻이 아니에요. 잠시 뒤 다시 열어 주세요.
         </p>
-        <Link
+        {/* T-0418 E01 — 같은 주소의 next/link 는 라우터 캐시를 재사용해 새 조회 없이 같은 실패 화면에 머문다
+            (실측: 실제 next dev + 클릭/Enter 모두 library_articles 조회 0회). 문서 이동(<a>)으로 서버 렌더를 새로 받는다. */}
+        <a
           href={`/library/scripts/${encodeURIComponent(id)}`}
-          prefetch={false}
           data-testid="article-unavailable-retry"
           className="inline-flex min-h-[44px] items-center rounded-[var(--r-sm)] bg-[var(--ju)] px-5 font-display text-[13px] font-[700] text-[var(--on-ju)] transition-colors duration-[var(--dur-normal)] hover:bg-[var(--ju-ink)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ju)] focus-visible:ring-offset-2"
         >
           이 글 다시 열기
-        </Link>
+        </a>
       </section>
     </div>
   )

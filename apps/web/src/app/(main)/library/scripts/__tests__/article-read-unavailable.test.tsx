@@ -1,7 +1,7 @@
 // apps/web/src/app/(main)/library/scripts/__tests__/article-read-unavailable.test.tsx
 // @vitest-environment node
 // T-0418 — 글 읽기 **실패**를 「글 아님」으로 접어 도서 라우트(→ 404)로 보내지 않는다.
-//   실패(오류 · 예외) → 이동 없이 「글을 불러오지 못했어요」 + 같은 주소 다시 열기(44px · 초점 · prefetch 끔), 신원 · 학습 시작 0회.
+//   실패(오류 · 예외) → 이동 없이 「글을 불러오지 못했어요」 + 같은 주소 다시 열기(44px · 초점 · 문서 이동 <a>), 신원 · 학습 시작 0회.
 //   없는 글(data null · 오류 없음) → 기존 도서 라우트 이동, 찾은 글 → 기존 미리보기 · 학습 시작 그대로.
 import type { ReactElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
@@ -56,7 +56,8 @@ describe('읽기 실패는 404 가 아니다', () => {
     expect(tag).toContain(`href="/library/scripts/${ID}"`)
     expect(tag).toContain('min-h-[44px]')
     expect(tag).toContain('focus-visible:ring-2')
-    expect(tag).toContain('data-prefetch="false"')
+    // E01 — 같은 주소 next/link 는 라우터 캐시를 재사용해 새 조회가 없었다(실측). 문서 이동 <a> 여야 한다(next/link 대역의 data-prefetch 없음)
+    expect(tag).not.toContain('data-prefetch')
     expect(out).toContain('href="/library/scripts"')
     expect([h.getUser, h.start]).toEqual([0, 0])
   })

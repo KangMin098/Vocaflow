@@ -1,0 +1,49 @@
+{
+  "environment": "next dev (Next 14.2, this worktree b8fdcb47 code, unchanged) on :3418; NEXT_PUBLIC_SUPABASE_URL → synthetic mock :54418; no .env in worktree, so no real Supabase/Auth reachable; chromium via @playwright/test",
+  "journey": "error → unavailable → mock restored → immediate real Link activation (click, Enter) → fresh library_articles read + normal preview heading at same URL",
+  "results": {
+    "click": {
+      "initial": {
+        "unavailable": true,
+        "alertText": "글을 불러오지 못했어요",
+        "retryHref": "/library/scripts/a0000000-0000-4000-8000-000000000418",
+        "hydratedNextAssets": true,
+        "articleReadsAtError": 1
+      },
+      "after": {
+        "arrivedPreview": false,
+        "unavailableGone": false,
+        "sameUrl": true,
+        "finalUrl": "http://localhost:3418/library/scripts/a0000000-0000-4000-8000-000000000418",
+        "articleReadsTotal": 1,
+        "freshReadsAfterActivation": [],
+        "rscRequestsDuringReopen": 0,
+        "documentNavigationsDuringReopen": 1,
+        "pageErrors": []
+      },
+      "pass": false
+    },
+    "enter": {
+      "initial": {
+        "unavailable": true,
+        "alertText": "글을 불러오지 못했어요",
+        "retryHref": "/library/scripts/a0000000-0000-4000-8000-000000000418",
+        "hydratedNextAssets": true,
+        "articleReadsAtError": 1
+      },
+      "after": {
+        "arrivedPreview": false,
+        "unavailableGone": false,
+        "sameUrl": true,
+        "finalUrl": "http://localhost:3418/library/scripts/a0000000-0000-4000-8000-000000000418",
+        "articleReadsTotal": 1,
+        "freshReadsAfterActivation": [],
+        "rscRequestsDuringReopen": 0,
+        "documentNavigationsDuringReopen": 1,
+        "pageErrors": []
+      },
+      "pass": false
+    }
+  },
+  "pass": false
+}

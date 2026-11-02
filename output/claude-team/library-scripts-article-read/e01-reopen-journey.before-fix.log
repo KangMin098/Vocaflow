@@ -1,0 +1,44 @@
+{
+ "click": {
+  "initial": {
+   "unavailable": true,
+   "alertText": "글을 불러오지 못했어요",
+   "retryHref": "/library/scripts/a0000000-0000-4000-8000-000000000418",
+   "hydratedNextAssets": true,
+   "articleReadsAtError": 1
+  },
+  "after": {
+   "arrivedPreview": false,
+   "unavailableGone": false,
+   "sameUrl": true,
+   "finalUrl": "http://localhost:3418/library/scripts/a0000000-0000-4000-8000-000000000418",
+   "articleReadsTotal": 1,
+   "freshReadsAfterActivation": [],
+   "rscRequestsDuringReopen": 0,
+   "documentNavigationsDuringReopen": 1,
+   "pageErrors": []
+  },
+  "pass": false
+ },
+ "enter": {
+  "initial": {
+   "unavailable": true,
+   "alertText": "글을 불러오지 못했어요",
+   "retryHref": "/library/scripts/a0000000-0000-4000-8000-000000000418",
+   "hydratedNextAssets": true,
+   "articleReadsAtError": 1
+  },
+  "after": {
+   "arrivedPreview": false,
+   "unavailableGone": false,
+   "sameUrl": true,
+   "finalUrl": "http://localhost:3418/library/scripts/a0000000-0000-4000-8000-000000000418",
+   "articleReadsTotal": 1,
+   "freshReadsAfterActivation": [],
+   "rscRequestsDuringReopen": 0,
+   "documentNavigationsDuringReopen": 1,
+   "pageErrors": []
+  },
+  "pass": false
+ }
+}
