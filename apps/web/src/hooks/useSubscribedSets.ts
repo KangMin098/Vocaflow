@@ -40,10 +40,13 @@ function useAuthUserId() {
   useEffect(() => {
     const supabase = createClient()
     let mounted = true
+    // 계정 세대 — 인증 이벤트가 오면 올린다. 그 전에 보낸 getUser 의 늦은 응답은 지금 계정을 덮지 않는다
+    let gen = 0
+    const asked = gen
 
     supabase.auth.getUser().then(
       ({ data, error }) => {
-        if (!mounted) return
+        if (!mounted || asked !== gen) return
         const user = data.user ?? null
         // 세션 없음은 「로그아웃」으로 확정된 상태다. 그 밖의 오류로 사용자를 못 얻었으면 확인 실패
         const failed = !user && !!error && error.name !== 'AuthSessionMissingError'
@@ -52,15 +55,28 @@ function useAuthUserId() {
         setAuthReady(true)
       },
       () => {
-        if (!mounted) return
+        if (!mounted || asked !== gen) return
         setUserId(null)
         setAuthFailed(true)
         setAuthReady(true)
       },
     )
 
+    // useTexts 와 같은 규칙 — 명시적 SIGNED_OUT 만 계정을 비우고, session 이 있는 이벤트는 그 계정으로 바꾼다
+    // (INITIAL_SESSION 직후 TOKEN_REFRESHED 등 session=null 이 잠깐 오는 이벤트로 키를 깜빡이지 않는다)
+    const { data: sub } = supabase.auth.onAuthStateChange((event, session) => {
+      if (!mounted) return
+      const next = event === 'SIGNED_OUT' ? null : session?.user?.id
+      if (next === undefined) return
+      gen += 1
+      setUserId(next)
+      setAuthFailed(false)
+      setAuthReady(true)
+    })
+
     return () => {
       mounted = false
+      sub.subscription.unsubscribe()
     }
   }, [attempt])
 
@@ -142,7 +158,8 @@ export function useSubscribedSets(): UseSubscribedSetsResult {
   const swr = useSWR(
     userId ? ['subscribed-sets', userId] : null,
     ([, id]: [string, string]) => fetchSubscribedSets(id),
-    { dedupingInterval: 5_000, revalidateOnFocus: true },
+    // 오류 뒤 자동 재시도 없음 — 다시 읽기는 학습자가 누르는 retry(같은 읽기)뿐. 포커스 재검증은 기존 정책 그대로
+    { dedupingInterval: 5_000, revalidateOnFocus: true, shouldRetryOnError: false },
   )
   const { mutate } = swr
   // 지금 키의 결과만 본다 — SWR 은 키별 상태라 이전 계정의 늦은 응답이 이 값을 덮지 않는다

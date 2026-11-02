@@ -51,14 +51,14 @@ function TextHubLoadingSkeleton() {
 
 /**
  * 구독 단어장 칸이 아직 확정되지 않았을 때 — 확인 중(status) 또는 확인 못 함(alert + 같은 읽기 다시).
- * compact 는 다른 면을 보고 있을 때 단어장 탭의 「0」 이 확정이 아님을 알리는 한 줄이다.
+ * compact 는 다른 면을 보고 있을 때 단어장 조회 실패와 다시 읽기를 알리는 한 줄이다(탭 뱃지는 「확인 못 함」).
  */
 function VocabLaneNotice({ state, retrying, onRetry, compact = false }: { state: 'pending' | 'error'; retrying: boolean; onRetry: () => void; compact?: boolean }) {
   if (compact) {
     return (
       <div role={state === 'error' ? 'alert' : 'status'} data-vocab-lane={state} className="flex flex-wrap items-center gap-3 rounded-[var(--r-lg)] border border-[var(--bd)] bg-[var(--bg2)] px-4 py-2">
         <p className="break-keep text-[13px] text-[var(--t2)]">
-          {state === 'error' ? '구독한 단어장 목록을 확인하지 못했어요. 단어장 탭의 0 은 확인된 수가 아니에요.' : '구독한 단어장을 확인하는 중이에요.'}
+          {state === 'error' ? '구독한 단어장 목록을 확인하지 못했어요. 단어장 수는 아직 모르는 값이에요.' : '구독한 단어장을 확인하는 중이에요.'}
         </p>
         {state === 'error' && (
           <button type="button" onClick={onRetry} aria-disabled={retrying} className="min-h-[44px] rounded-[var(--r-full)] border border-[var(--bd)] bg-[var(--bg)] px-4 text-[13px] font-[700] text-[var(--t1)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--bdf)]">
@@ -315,6 +315,8 @@ export function TextHubContent({
         view={effectiveView}
         textbookCount={textbookCount}
         textbooksSlot={textbooksSlot}
+        vocabReadState={vocabStatus}
+        onVocabRetry={retryVocab}
       />
         </>
       )}

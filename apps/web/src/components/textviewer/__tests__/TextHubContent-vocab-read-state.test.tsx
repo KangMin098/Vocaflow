@@ -30,9 +30,14 @@ const chain = (user) => {
   return c
 }
 const client = {
-  auth: { getUser: () => new Promise((res, rej) => { w.__auth.push({ res, rej }) }) },
+  auth: {
+    getUser: () => new Promise((res, rej) => { w.__auth.push({ res, rej }) }),
+    // 인증 이벤트 대역 — 테스트가 __emitAuth(event, userId) 로 같은 마운트에 계정 변경을 보낸다
+    onAuthStateChange: (cb) => { (w.__authSubs ??= []).push(cb); return { data: { subscription: { unsubscribe: () => { w.__authSubs = w.__authSubs.filter((f) => f !== cb) } } } } },
+  },
   from: (t) => { if (t !== 'user_word_set_subscriptions') throw new Error('unexpected table ' + t); return chain(null) },
 }
+w.__emitAuth = (event, id) => (w.__authSubs ?? []).forEach((cb) => cb(event, id ? { user: { id } } : null))
 export function createClient() { return client }
 `
 const TEXTS_DOUBLE = `
@@ -106,6 +111,7 @@ beforeAll(async () => {
         ? {
             '@/hooks/useSubscribedSets': path.join(process.env.LSR_BASE_DIR, 'useSubscribedSets.ts'),
             '@/components/textviewer/TextHubContent': path.join(process.env.LSR_BASE_DIR, 'TextHubContent.tsx'),
+            ...(fs.existsSync(path.join(process.env.LSR_BASE_DIR, 'MyLibraryCarousel.tsx')) ? { '@/components/textviewer/MyLibraryCarousel': path.join(process.env.LSR_BASE_DIR, 'MyLibraryCarousel.tsx') } : {}),
           }
         : {}),
       'server-only': path.join(web, 'src/test/server-only-stub.ts'),
@@ -271,7 +277,7 @@ describe('내 라이브러리 — 구독 단어장 읽기 상태 (마운트 · c
     await page.waitForSelector('[data-vocab-lane="error"]')
     let t = await text(page)
     expect(t).toContain('The Little Prince')
-    expect(t).toContain('단어장 탭의 0 은 확인된 수가 아니에요')
+    expect(t).toContain('단어장 수는 아직 모르는 값이에요')
     expect(t).not.toContain('자료를 확인하지 못했어요')
     await shot(page, 'books-with-vocab-failure')
     await page.evaluate(() => (window as unknown as W).__set({ view: 'vocab' }))
@@ -332,6 +338,78 @@ describe('내 라이브러리 — 구독 단어장 읽기 상태 (마운트 · c
     await shot(page, 'keyboard-retry-focus')
     await page.keyboard.press('Enter')
     await waitQuery(page, 2)
+    await page.close()
+  }, 60_000)
+
+  // ── run 2(Root C1) — 같은 마운트 계정 변경 · 늦은 getUser · 자동 오류 재시도 없음 · 모르는 수의 Decks 탭 ──
+  it('같은 마운트에서 A → B 인증 이벤트: B 를 읽고, A 의 늦은 응답은 B 칸을 덮지 않는다', async () => {
+    const page = await fresh({ books: true })
+    await signIn(page, 0, 'uA')
+    await waitQuery(page, 1)
+    await page.evaluate(() => (window as unknown as { __emitAuth: (e: string, id: string) => void }).__emitAuth('SIGNED_IN', 'uB'))
+    await waitQuery(page, 2)
+    expect(await page.evaluate(() => (window as unknown as W).__q.map((q) => q.user))).toEqual(['uA', 'uB'])
+    await settleQuery(page, 1, 'empty')
+    await settleQuery(page, 0, 'rows')
+    await tick(page)
+    expect(await text(page)).not.toContain('수능 핵심 어휘')
+    expect(await page.locator('button[role="tab"]:has-text("Decks")').textContent()).toMatch(/Decks\s*0$/)
+    await page.close()
+  }, 60_000)
+
+  it('처음 getUser 가 늦게(A) 오고 그 사이 인증 이벤트로 B 가 됐으면 → B 만 읽는다', async () => {
+    const page = await fresh({ books: true })
+    await page.evaluate(() => (window as unknown as { __emitAuth: (e: string, id: string) => void }).__emitAuth('SIGNED_IN', 'uB'))
+    await waitQuery(page, 1)
+    await signIn(page, 0, 'uA')
+    await tick(page)
+    expect(await page.evaluate(() => (window as unknown as W).__q.map((q) => q.user))).toEqual(['uB'])
+    await page.close()
+  }, 60_000)
+
+  it('조회 실패 뒤 시간이 지나도 자동 재시도 없음 — 다시 읽기는 버튼으로만', async () => {
+    const page = await browser.newPage({ viewport: { width: WIDTH, height: 900 } })
+    await page.clock.install()
+    await page.route('**/*', (r) => (r.request().url().startsWith('http://127.0.0.1') ? r.continue() : r.abort()))
+    await page.addInitScript(() => {
+      ;(window as unknown as W).__init = {}
+    })
+    await page.goto(url)
+    await page.waitForFunction(() => (window as unknown as W).__auth?.length > 0)
+    await signIn(page, 0, 'u1')
+    await waitQuery(page, 1)
+    await settleQuery(page, 0, 'error')
+    await page.waitForSelector('[role="alert"]')
+    await page.clock.runFor(60_000)
+    expect(await page.evaluate(() => (window as unknown as W).__q.length)).toBe(1)
+    await page.click('button:has-text("단어장 다시 불러오기")')
+    await waitQuery(page, 2)
+    await page.close()
+  }, 60_000)
+
+  it('Decks 탭: 확인 중 · 확인 못 함은 0 이 아니고 눌린다 → 그 면에서 다시 읽기 · 확정 0 은 기존처럼 0 · 막힘', async () => {
+    const page = await fresh({ books: true })
+    await signIn(page, 0, 'u1')
+    await waitQuery(page, 1)
+    // 확인 중 — 도서가 있어 본 화면이 그려진다
+    const decks = page.locator('button[role="tab"]:has-text("Decks")')
+    await decks.waitFor()
+    expect(await decks.textContent()).toContain('확인 중')
+    expect(await decks.isDisabled()).toBe(false)
+    await settleQuery(page, 0, 'error')
+    await page.waitForFunction(() => /확인 못 함/.test([...document.querySelectorAll('button[role="tab"]')].map((b) => b.textContent).join(' ')))
+    expect(await decks.isDisabled()).toBe(false)
+    // 키보드로 연다(CSS 없는 기본 실행에서는 코버플로 무대가 탭 위를 덮어 포인터 클릭이 막힌다 — 화면 실행은 run 1 PC 증거)
+    await decks.focus()
+    await page.keyboard.press('Enter')
+    await page.waitForSelector('[role="tabpanel"] [data-vocab-lane="error"], section[aria-label="내 라이브러리 목록"] [data-vocab-lane="error"]')
+    expect(await text(page)).not.toContain(NO_SETS)
+    await page.locator('section[aria-label="내 라이브러리 목록"] button:has-text("단어장 다시 불러오기")').focus()
+    await page.keyboard.press('Enter')
+    await waitQuery(page, 2)
+    await settleQuery(page, 1, 'empty')
+    await page.waitForFunction(() => /Decks\s*0$/.test(document.querySelector('button[role="tab"][aria-label^="Decks"]')?.textContent ?? ''))
+    expect(await decks.isDisabled()).toBe(true)
     await page.close()
   }, 60_000)
 })
