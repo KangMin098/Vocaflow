@@ -9,3 +9,7 @@ Live status: **EXTERNAL_DECISION**. Nothing here has logged in, created a goal o
 - Reuses T-0509 `packet.mjs` (checkScope/checkSourcePins/checkBudget/checkIsolation) and T-0506 `collector.mjs` (KNOWN_SQL_ERRORS) unchanged.
 
 Gap (explicit): T-0506 `verifyJourney` consumes server-side RPC events (args incl. p_presented, raw results); a normal-app browser cannot observe those without a new server tap (out of scope). The runner therefore verifies the server side via the read-only after-counts and UI states (attribution, receipt-ready x2, B receipt-not-found), not via verifyJourney.
+
+## T-0517 refresh (candidate T-0513 login)
+
+Pins re-taken at main 81a436ed (no app/reused file changed); the login page is pinned to candidate T-0513 f6896f39 (sha 87b4f722…, not on main). `final_execution_pin` = BLOCKED_SOURCE: execute stops until the accepted T-0513 is on main and re-pinned, with a new scope sha and fresh approval. Auth HTTP budget per account is exact: success = POST token?grant_type=password 1 + GET user 1 (setSession); failure = POST token 1 + POST logout?scope=local 1 (attempt-local cleanup kept; no +0 alternative). Refresh-token calls are counted and reported. Material 267ef969 evidence is from repo migrations and T-0509 observations; the remaining HOLDs are listed in scope.material.hold.

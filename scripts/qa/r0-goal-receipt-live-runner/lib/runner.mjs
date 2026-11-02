@@ -9,7 +9,7 @@ import { KNOWN_SQL_ERRORS } from '../../r0-article-goal-receipt-preflight/lib/co
 export const CONTRACT = 'CORE3-GOAL-FIXTURE-LIVE-RUNNER-PREP-20261102 v1'
 export const T0509 = Object.freeze({ commit: 'a442f2008ed8fe889efab75fa44902ce30d67fd8', scopeSha256: 'eb89164689a7171c268b2eb7fc9560ab84067a3025ee2dfaba68e18a7e93d4ae' })
 export const ELIGIBLE_ARTICLES = Object.freeze(['267ef969-2a3a-4dc9-b6b7-a85246df543f', '62fd54db-ce5d-479a-b897-f0732c0da664'])
-export const RUNNER_STOPS = Object.freeze({ ...STOPS, NOT_APPROVED: 'EXTERNAL_DECISION', NO_EXECUTE: 'NOT_EXECUTED_DEFAULT' })
+export const RUNNER_STOPS = Object.freeze({ ...STOPS, NOT_APPROVED: 'EXTERNAL_DECISION', NO_EXECUTE: 'NOT_EXECUTED_DEFAULT', BLOCKED_SOURCE: 'BLOCKED_SOURCE' })
 
 /** Real selectors read from the pinned app source (see source-pins.json) — not guessed */
 export const SEL = Object.freeze({
@@ -38,6 +38,10 @@ export function gate({ scopeBytes, approvedSha, pins, actualPins, execute }) {
   if (!execute) return { stop: RUNNER_STOPS.NO_EXECUTE, problems: [] }
   const src = checkSourcePins(pins, actualPins)
   if (src.stop) return src
+  // T-0517: candidate (not-yet-main) login page must match its pin, and the final execution pin must be released
+  const cand = Object.entries(pins?.candidate?.app ?? {}).filter(([p, h]) => actualPins?.candidate?.[p] !== h).map(([p]) => `candidate:${p}`)
+  if (cand.length) return { stop: STOPS.SOURCE, problems: cand }
+  if (pins?.final_execution_pin?.status !== 'READY') return { stop: RUNNER_STOPS.BLOCKED_SOURCE, problems: [`final_execution_pin:${pins?.final_execution_pin?.status ?? 'missing'}`] }
   const sc = checkScope({ sha256 }, scopeBytes, approvedSha)
   if (sc.stop) return sc
   let scope
@@ -169,10 +173,13 @@ export async function journey({ pw, baseURL, loadCreds, expectedIdentity, articl
   const offOrigin = []
   const browser = await pw.chromium.launch()
   const blocked = { A: 0, B: 0 }
+  const authHttp = { A: {}, B: {} }
   const ctxFor = async (who) => {
     const ctx = await browser.newContext({ baseURL, viewport: { width: 1280, height: 900 } })
     await ctx.route('**/*', (r) => {
       const req = r.request()
+      const ak = authCallKey(req.method(), req.url())
+      if (ak) authHttp[who][ak] = (authHttp[who][ak] ?? 0) + 1
       if (req.isNavigationRequest() && !sameOrigin(req.url(), baseURL)) { offOrigin.push(who); return r.abort() }
       return ANALYTICS.some((x) => x.test(req.url())) ? (blocked[who]++, r.abort()) : r.continue()
     })
@@ -237,7 +244,7 @@ export async function journey({ pw, baseURL, loadCreds, expectedIdentity, articl
     if (iso.stop) return { ...iso, blocked }
     log('B_denied')
     if (offOrigin.length) return { stop: STOPS.SCOPE, problems: ['navigation_off_origin'], blocked }
-    return { stop: null, problems: [], attemptId, goal: { goalId: g.goalId, revision: 1 }, blocked }
+    return { stop: null, problems: [], authHttp, attemptId, goal: { goalId: g.goalId, revision: 1 }, blocked }
   } finally {
     await browser.close()
   }
@@ -257,4 +264,31 @@ export function preExecute({ scopeBytes, approvedSha, pins, actualPins, baseURL,
   const pf = checkPreflight(scope, sha256(scopeBytes), preflight, { now, articleId, sourceCommit: pins.commit })
   if (pf.stop) return pf
   return claimOneUse(fs, markerPath, JSON.stringify({ scope_sha256: sha256(scopeBytes), claimed_at: new Date(now).toISOString() }) + '\n')
+}
+
+/** T-0517: classify an Auth HTTP call by method + path/grant only (no body, no token) */
+export function authCallKey(method, url) {
+  let u
+  try { u = new URL(url) } catch { return null }
+  if (!u.pathname.startsWith('/auth/v1/')) return null
+  const p = u.pathname.slice('/auth/v1/'.length)
+  if (p === 'token') return method + ' token?grant_type=' + (u.searchParams.get('grant_type') ?? '')
+  if (p === 'logout') return method + ' logout?scope=' + (u.searchParams.get('scope') ?? '')
+  return method + ' ' + p
+}
+/**
+ * Exact per-account Auth HTTP check against scope.auth_http_budget. outcome 'success' | 'failure' per account.
+ * Refresh-token calls are counted and reported, never assumed 0, and never part of PASS.
+ */
+export function checkAuthHttp(budget, outcome, observed) {
+  const problems = [], refresh = {}
+  for (const who of ['A', 'B']) {
+    const want = budget?.[outcome?.[who]]
+    if (!want) return { stop: STOPS.BUDGET_UNKNOWN, problems: ['auth_budget_or_outcome_missing:' + who] }
+    const got = { ...(observed?.[who] ?? {}) }
+    refresh[who] = got['POST token?grant_type=refresh_token'] ?? 0
+    delete got['POST token?grant_type=refresh_token']
+    for (const k of new Set([...Object.keys(want), ...Object.keys(got)])) if ((got[k] ?? 0) !== (want[k] ?? 0)) problems.push(who + '.' + k + ':' + (got[k] ?? 0) + '!=' + (want[k] ?? 0))
+  }
+  return problems.length ? { stop: STOPS.BUDGET_EXCEEDED, problems, refresh } : { stop: null, problems: [], refresh }
 }

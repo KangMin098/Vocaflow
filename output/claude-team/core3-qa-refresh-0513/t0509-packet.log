@@ -1,0 +1,26 @@
+▶ packet: source and scope binding
+  ✔ source pins equal the git-show bytes at the pinned commit; any mismatch stops (950.897ms)
+  ✔ F01 scope binding uses the scope FILE bytes: real file digest passes; byte mutation, missing file, other digest, no binding stop (4.247ms)
+  ✔ the packet itself is a proposal, blocked, with no retry and no fixture creation (0.2736ms)
+✔ packet: source and scope binding (956.586ms)
+▶ packet: fixtures
+  ✔ the actual read-only observation is BLOCKED_MISSING_FIXTURE with the exact missing type (0.219ms)
+  ✔ with an active goal present the fixtures pass; inactive profile or no eligible copy stop (0.3291ms)
+✔ packet: fixtures (0.7316ms)
+▶ packet: identity, material, goal, budget, ambiguity
+  ✔ identity mismatch in a context stops; B must see exactly not_found (0.2372ms)
+  ✔ the synthetic journey (T-0506 collector) passes; material or goal mismatch stops before judging (0.9228ms)
+  ✔ ambiguous submit stops without retry; a follow-up after it is flagged; known SQL rejection is a distinct stop (0.5496ms)
+  ✔ budget: within bounds ok; exceeded (incl. any funnel row or B write) stops; unreadable counter = unknown stop (0.3263ms)
+✔ packet: identity, material, goal, budget, ambiguity (2.336ms)
+▶ packet: offline guard
+  ✔ no login/browser/network/DB client or execute mode in the packet sources (1.6308ms)
+✔ packet: offline guard (1.7586ms)
+ℹ tests 10
+ℹ suites 4
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1085.8631

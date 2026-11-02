@@ -3,11 +3,12 @@
 // `check --before <json> --after <json>`: offline budget comparison of operator-taken read-only counts.
 // `execute --approved-scope-sha <sha> --article <id> --base-url <scope origin> --preflight <snapshot.json>`: the ONE live entrypoint. Refuses unless source pins match AND
 //   scope.proposed.json is status APPROVED with that exact raw-byte sha. This packet ships EXTERNAL_DECISION, so it refuses.
+import { STOPS } from '../r0-goal-receipt-live/lib/packet.mjs'
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs'
 import { execFileSync } from 'node:child_process'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { gate, preExecute, checkRun, finalize, UNVERIFIED, sha256, redact, journey, CONTRACT } from './lib/runner.mjs'
+import { gate, preExecute, checkRun, finalize, checkAuthHttp, UNVERIFIED, sha256, redact, journey, CONTRACT } from './lib/runner.mjs'
 
 const HERE = dirname(fileURLToPath(import.meta.url))
 const ROOT = resolve(HERE, '../../..')
@@ -18,7 +19,8 @@ const pins = JSON.parse(readFileSync(resolve(HERE, 'source-pins.json'), 'utf8'))
 
 function actualPins() {
   const show = (p) => sha256(execFileSync('git', ['show', `HEAD:${p}`], { cwd: ROOT }))
-  const out = { app: {}, reused_offline: {}, functions: {} }
+  const out = { app: {}, reused_offline: {}, functions: {}, candidate: {} }
+  for (const p of Object.keys(pins.candidate?.app ?? {})) out.candidate[p] = sha256(execFileSync('git', ['-C', 'D:/workspace/vocaflow-login-status-read', 'show', pins.candidate.commit + ':' + p]))
   for (const g of ['app', 'reused_offline']) for (const p of Object.keys(pins[g])) out[g][p] = show(p)
   const fn = arg('--live-function-md5') // operator-supplied JSON file from a read-only pg_get_functiondef md5 query
   if (fn) out.functions = JSON.parse(readFileSync(fn, 'utf8'))
@@ -48,7 +50,9 @@ if (cmd === 'plan') {
     const steps = []
     const pw = await import('@playwright/test')
     const j = await journey({ pw, baseURL: arg('--base-url'), loadCreds, expectedIdentity: JSON.parse(scopeBytes.toString('utf8')).expected_identity, articleId: arg('--article'), log: (s) => steps.push(s) })
-    const r = finalize(j, null) // after counts come later via `check`; never a full PASS here
+    const sc = JSON.parse(scopeBytes.toString('utf8'))
+    const ah = j.authHttp ? checkAuthHttp(sc.auth_http_budget, sc.auth_http_budget.expected_outcome, j.authHttp) : { stop: STOPS.BUDGET_UNKNOWN, problems: ['auth_http_unobserved'] }
+    const r = finalize(j.stop || !ah.stop ? { ...j, authRefresh: ah.refresh } : { ...j, stop: ah.stop, problems: ah.problems }, null) // after counts come later via `check`; never a full PASS here
     writeFileSync(resolve(dir, 'live-run.redacted.json'), JSON.stringify(redact({ contract: CONTRACT, steps, result: r }), null, 2) + '\n')
     console.log(JSON.stringify(redact(r))); process.exitCode = r.stop ? 1 : 3
   }

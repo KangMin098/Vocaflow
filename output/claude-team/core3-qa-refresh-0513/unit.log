@@ -1,0 +1,39 @@
+✔ default: no execute flag -> NOT_EXECUTED_DEFAULT before anything (1.9724ms)
+✔ default CLI plan performs no live work and exits 0 (143.0369ms)
+✔ execute CLI refuses the shipped EXTERNAL_DECISION scope (exit 2), even with its exact sha (1240.0541ms)
+✔ real source pins match the pinned commit bytes; any change stops (1673.9054ms)
+✔ scope binding hashes raw file bytes: re-serialized or wrong sha stops (1609.8466ms)
+✔ an APPROVED scope must still bind the exact T-0509 scope sha (2153.1725ms)
+✔ T-0509 packet unchanged: scope file and packet.mjs hashes (1.3825ms)
+✔ budget: exactly one goal + attempt + bound + receipt for A, nothing for B (0.8857ms)
+✔ goal pick: exactly one own revision-1 goal plus none, else STOP_GOAL_MISMATCH (0.6252ms)
+✔ receipt href and error classification (1.6148ms)
+✔ selectors exist verbatim in pinned app source (633.4546ms)
+✔ journey refuses ineligible material before launching a browser (0.4637ms)
+✔ redaction removes uuid, email, jwt (0.3974ms)
+✔ F01: missing / wrong / look-alike origin stops before credentials or marker (6292.4833ms)
+✔ F01: login page redirected off-origin or off-path stops before credential read/fill (1.7721ms)
+✔ F01: post-login landing off-origin stops before any goal click (0.8539ms)
+✔ F02: preflight missing/stale/foreign/mismatched stops before credentials and one-use claim (13190.2058ms)
+✔ F02: one-use — second execute with the same approval stops (1836.2152ms)
+✔ F02: a run result is never a full PASS; missing after rows are reported unverified (0.1984ms)
+✔ F03: list empty right after Confirm then 1 → proceeds; exactly one Confirm click (0.6019ms)
+✔ F03: never confirmed within the bound → STOP_AMBIGUOUS_SUBMIT, no resend; two goals → goal mismatch (0.5332ms)
+✔ R3: swapped A/B credentials stop before any goal Confirm or submit (0.6022ms)
+✔ R3: unknown third user C stops before any mutation (A slot and B slot) (0.345ms)
+✔ R3: missing response / missing user id / missing expected identity stop before any mutation (0.2235ms)
+✔ R3: correct A then B identity proceeds to the goal step (0.3039ms)
+✔ T-0517: pins at main 81a436ed, login page pinned to candidate T-0513, not to main (80.054ms)
+✔ T-0517: shipped pins stop BLOCKED_SOURCE even with an APPROVED scope; candidate drift stops SOURCE (3166.6134ms)
+✔ T-0517: candidate login source has the setSession success and scope:local failure paths the budget assumes (38.2843ms)
+✔ T-0517: authCallKey classifies by method + path/grant only (0.379ms)
+✔ T-0517: exact Auth HTTP budget — success +1 GET user, failure keeps +1 logout?scope=local (no +0 alternative) (0.9147ms)
+✔ T-0517: material is an existing eligible article with recorded evidence and explicit HOLDs (0.5433ms)
+ℹ tests 31
+ℹ suites 0
+ℹ pass 31
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 32276.7733
