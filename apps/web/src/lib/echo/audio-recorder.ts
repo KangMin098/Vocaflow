@@ -128,7 +128,13 @@ export function playAudioBuffer(buffer: AudioBuffer, opts?: { signal?: AbortSign
         signal?.removeEventListener('abort', onAbortWhileResuming)
         if (settled) return
         settled = true
-        startOwnedSource(ctx, buffer, signal, resolve)
+        // resume 뒤 소스 생성 · 연결 · 시작이 throw 하면 then 안에서 삼켜지지 않게 이 Promise 를 reject 한다
+        // (running 분기는 executor 안이라 이미 reject 된다).
+        try {
+          startOwnedSource(ctx, buffer, signal, resolve)
+        } catch (e) {
+          reject(e)
+        }
       },
       (e: unknown) => {
         signal?.removeEventListener('abort', onAbortWhileResuming)
@@ -140,7 +146,10 @@ export function playAudioBuffer(buffer: AudioBuffer, opts?: { signal?: AbortSign
   })
 }
 
-/** 소스 하나를 만들어 끝까지(또는 abort 까지) 재생한다. 공용 컨텍스트는 건드리지 않는다. */
+/**
+ * 소스 하나를 만들어 끝까지(또는 abort 까지) 재생한다. 공용 컨텍스트는 건드리지 않는다.
+ * 시작 전에 throw 하면 이 호출이 붙인 리스너 · 연결만 걷고 다시 throw 한다.
+ */
 function startOwnedSource(
   ctx: AudioContext,
   buffer: AudioBuffer,
@@ -148,8 +157,6 @@ function startOwnedSource(
   resolve: () => void,
 ): void {
   const src = ctx.createBufferSource()
-  src.buffer = buffer
-  src.connect(ctx.destination)
   const onAbort = () => {
     try {
       src.stop()
@@ -162,8 +169,21 @@ function startOwnedSource(
     src.disconnect()
     resolve()
   }
-  signal?.addEventListener('abort', onAbort, { once: true })
-  src.start()
+  try {
+    src.buffer = buffer
+    src.connect(ctx.destination)
+    signal?.addEventListener('abort', onAbort, { once: true })
+    src.start()
+  } catch (e) {
+    signal?.removeEventListener('abort', onAbort)
+    src.onended = null
+    try {
+      src.disconnect()
+    } catch {
+      /* 연결 전 실패 */
+    }
+    throw e
+  }
 }
 
 /** 두 AudioBuffer 동시 재생 (overlay 비교용) */

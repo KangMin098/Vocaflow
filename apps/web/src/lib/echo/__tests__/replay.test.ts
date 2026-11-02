@@ -404,6 +404,53 @@ describe('playAudioBuffer — 멈춘(suspended) 공용 컨텍스트', () => {
     }
   })
 
+  it('resume 뒤 소스 시작이 throw 하면 원래 Promise 가 reject 되고 EchoReplay 는 failed, 자기 리스너 · 연결만 걷는다', async () => {
+    const { ctx, sources, resumes } = stubSuspended('suspended')
+    const boom = new Error('start failed')
+    const base = ctx.createBufferSource.getMockImplementation()!
+    ctx.createBufferSource.mockImplementation(() => {
+      const src = base()
+      src.start.mockImplementation(() => {
+        throw boom
+      })
+      return src
+    })
+    const { playAudioBuffer } = await import('../audio-recorder')
+    const { EchoReplay: Replay } = await import('../replay-controller')
+    const unhandled: unknown[] = []
+    const onUnhandled = (e: unknown) => unhandled.push(e)
+    process.on('unhandledRejection', onUnhandled)
+    try {
+      // 직접 호출: 원래 Promise 가 같은 오류로 reject 되고, 이 호출이 붙인 abort 리스너를 뗀다
+      const ac = new AbortController()
+      const remove = vi.spyOn(ac.signal, 'removeEventListener')
+      const p = playAudioBuffer(BUF, { signal: ac.signal })
+      resumes[0]!.resolve()
+      await expect(p).rejects.toBe(boom)
+      expect(sources).toHaveLength(1)
+      expect(sources[0]!.disconnect).toHaveBeenCalled()
+      expect(remove).toHaveBeenCalledWith('abort', expect.any(Function))
+      ac.abort()
+      expect(sources[0]!.stop).not.toHaveBeenCalled()
+
+      // 실제 EchoReplay: 그 대상의 재생 오류로 끝난다
+      ctx.state = 'suspended'
+      const states: ReplayState[] = []
+      const r = new Replay(playAudioBuffer, (s) => states.push(s))
+      r.start('self', BUF)
+      expect(states.at(-1)).toEqual({ playing: 'self', failed: null })
+      resumes[1]!.resolve()
+      await flush()
+      await flush()
+      expect(states.at(-1)).toEqual({ playing: null, failed: 'self' })
+      expect(unhandled).toEqual([])
+      expect(ctx.close).not.toHaveBeenCalled()
+      expect(ctx.suspend).not.toHaveBeenCalled()
+    } finally {
+      process.off('unhandledRejection', onUnhandled)
+    }
+  })
+
   it('resume 뒤 재생 중 abort 는 자기 소스만 멈추고 리스너 · 연결을 정리한다', async () => {
     const { ctx, sources, resumes } = stubSuspended('suspended')
     const { playAudioBuffer } = await import('../audio-recorder')
