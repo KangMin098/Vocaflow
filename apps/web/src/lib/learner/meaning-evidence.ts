@@ -49,7 +49,8 @@ export function passageEvidenceSentences(passage: string | null | undefined): st
 /**
  * 채점 뒤 검토된 예시가 있는 선택지 유형(T-0327) — 빈칸 · 내용 일치는 중심 의미 유형이 아니라 근거 짚기를 열지 않았다.
  * 이 두 유형은 **검증된 현재 채점 영수증의 예시 두 곳**(reviewedEvidenceQuotes 결과)이 있을 때만 후보 문장을 연다.
- * 전역 허용 · 유형 바꿔치기 · snippet/해설 추론 없음. 제출 전 짚기(preEvidenceSentences)는 그대로 제목 · 주제만.
+ * 전역 허용 · 유형 바꿔치기 · snippet/해설 추론 없음. 제출 전 짚기(preEvidenceSentences)는 별개다 — T-0399 부터 빈칸 · 내용 일치에도
+ * 붙지만 학습자 자신의 선택 메모일 뿐 이 채점 뒤 관문을 열지 않는다.
  */
 export const REVIEWED_CHOICE_EVIDENCE_TYPES = ['blank', 'content_match'] as const
 
@@ -67,14 +68,22 @@ export function reviewedChoiceEvidenceSentences(
   return passageEvidenceSentences(passage)
 }
 
-/** 제출 전 선택적 짚기를 붙이는 유형 — 기사 연습의 제목 · 주제만(R0-PRE-EVIDENCE-01). 다른 유형 · 호출자는 그대로 */
-export const PRE_EVIDENCE_TYPES = ['title', 'topic'] as const
+/**
+ * 제출 전 선택적 짚기를 붙이는 유형 — 기사 연습의 제목 · 주제(R0-PRE-EVIDENCE-01) + 빈칸 · 내용 일치(T-0399).
+ * 짚기는 채점 · 저장 · 전송하지 않는다. 채점 뒤 관문(MEANING_EVIDENCE_TYPES · REVIEWED_CHOICE · 검증된 예시)은 따로 그대로다.
+ * 다른 유형 · opt-in 하지 않은 호출자는 그대로다.
+ */
+export const PRE_EVIDENCE_TYPES = ['title', 'topic', 'blank', 'content_match'] as const
 
 export function isPreEvidenceType(type: unknown): boolean {
   return typeof type === 'string' && (PRE_EVIDENCE_TYPES as readonly string[]).includes(type)
 }
 
-/** 제출 전 짚기 후보 — 제목 · 주제 유형이고 지문이 두 문장 이상일 때만. 아니면 null(화면이 생략, 제출은 그대로) */
+/**
+ * 제출 전 짚기 후보 — 위 유형이고 이미 보이는 지문이 두 문장 이상일 때만. 아니면 null(화면이 생략, 제출은 그대로).
+ * 허용 목록을 여기서 먼저 보고 순수 문장 나누기(passageEvidenceSentences)를 부른다 — meaningEvidenceSentences 를 거치면
+ * 중심 의미 유형이 아닌 빈칸 · 내용 일치를 (그 함수가 맞게) 거부한다. 입력은 지문뿐: 선택지 · 정답 · 해설 · 예시를 쓰지 않는다.
+ */
 export function preEvidenceSentences(type: unknown, passage: string | null | undefined): string[] | null {
-  return isPreEvidenceType(type) ? meaningEvidenceSentences(type, passage) : null
+  return isPreEvidenceType(type) ? passageEvidenceSentences(passage) : null
 }

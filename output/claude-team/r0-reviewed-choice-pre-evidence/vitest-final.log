@@ -1,0 +1,19 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+◇ injected env (0) from ..\..\.env.local // tip: ⌘ enable debugging { debug: true }
+◇ injected env (0) from .env.local // tip: ⌘ multiple files { path: ['.env.local', '.env'] }
+
+ RUN  v1.6.1 D:/workspace/vocaflow-reader-source/apps/web
+
+ ✓ src/components/practice/__tests__/reviewed-choice-pre-evidence.mounted.test.tsx  (10 tests) 7621ms
+ ✓ src/components/practice/__tests__/reviewed-choice-evidence-bridge.test.tsx  (13 tests) 41ms
+ ✓ src/components/practice/__tests__/article-practice-bridge.test.tsx  (10 tests) 22ms
+ ✓ src/components/practice/__tests__/pre-evidence.test.tsx  (6 tests) 14ms
+ ✓ src/lib/learner/__tests__/meaning-evidence-reviewed-choice.test.ts  (8 tests) 5ms
+ ✓ src/components/practice/__tests__/revisit-pre-evidence.test.tsx  (6 tests) 28ms
+
+ Test Files  6 passed (6)
+      Tests  53 passed (53)
+   Start at  11:25:06
+   Duration  11.68s (transform 344ms, setup 1ms, collect 1.71s, tests 7.73s, environment 1ms, prepare 953ms)
+
+VITEST_EXIT=0

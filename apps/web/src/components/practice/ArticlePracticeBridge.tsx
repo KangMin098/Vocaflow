@@ -162,7 +162,7 @@ export function ArticlePracticeBridge({
       revisitExtra={readingText ? <ArticleReadingReference text={readingText} /> : undefined}
       // T-0259 — 제출 성공 뒤 피드백 제목으로 초점 한 번(기사 연습만 opt-in)
       feedbackFocus
-      // R0-PRE-EVIDENCE-01 — 제목 · 주제 문항만 제출 전 선택적 본문 짚기(서버에는 그대로 {choice} 만)
+      // R0-PRE-EVIDENCE-01 — 제목 · 주제 + 빈칸 · 내용 일치(T-0399) 문항의 제출 전 선택적 본문 짚기(서버에는 그대로 {choice} 만)
       preEvidence
       // 같은 성공 영수증으로만 빈칸의 제출 표현과 등록된 정답 표현을 문맥에서 비교한다.
       blankContextCompare

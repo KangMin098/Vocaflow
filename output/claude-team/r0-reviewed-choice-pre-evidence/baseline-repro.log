@@ -1,0 +1,260 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+◇ injected env (0) from ..\..\.env.local // tip: ⌘ suppress logs { quiet: true }
+◇ injected env (0) from .env.local // tip: ⌘ override existing { override: true }
+
+ RUN  v1.6.1 D:/workspace/vocaflow-reader-source/apps/web
+
+ ❯ src/components/practice/__tests__/reviewed-choice-pre-evidence.mounted.test.tsx  (10 tests | 9 failed) 124412ms
+   ❯ src/components/practice/__tests__/reviewed-choice-pre-evidence.mounted.test.tsx > 실제 ArticlePracticeBridge — 빈칸 · 내용 일치 제출 전 짚기 > 빈칸: 지문 문장 후보가 답 공개 전에 붙고, 짚고 제출해도 서버에는 {choice} 만 · 성공 뒤 짚은 문장 + 검증된 비교
+     → expected +0 to be 1 // Object.is equality
+   ❯ src/components/practice/__tests__/reviewed-choice-pre-evidence.mounted.test.tsx > 실제 ArticlePracticeBridge — 빈칸 · 내용 일치 제출 전 짚기 > 내용 일치 · 영수증 없음: 짚은 문장 메모는 보이지만 검토 비교 · 맞았다는 말은 없다
+     → expected +0 to be 1 // Object.is equality
+   ❯ src/components/practice/__tests__/reviewed-choice-pre-evidence.mounted.test.tsx > 실제 ArticlePracticeBridge — 빈칸 · 내용 일치 제출 전 짚기 > 짚지 않고 제출해도 된다 — 성공 뒤 「짚지 않았어요」
+     → expected +0 to be 1 // Object.is equality
+   ❯ src/components/practice/__tests__/reviewed-choice-pre-evidence.mounted.test.tsx > 실제 ArticlePracticeBridge — 빈칸 · 내용 일치 제출 전 짚기 > 채점 실패({ok:false} · throw) 뒤 짚은 문장 · 고른 답은 남고, 자동 재전송 없이 다시 제출하면 그 짚음으로 성공
+     → locator.click: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for locator('[data-testid="pre-evidence-list"] button').nth(2)[22m
+
+   ❯ src/components/practice/__tests__/reviewed-choice-pre-evidence.mounted.test.tsx > 실제 ArticlePracticeBridge — 빈칸 · 내용 일치 제출 전 짚기 > 같은 id 의 새 판본 · 다른 문항 목록이 오면 이전 짚음을 물려받지 않는다
+     → locator.click: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for locator('[data-testid="pre-evidence-list"] button').nth(1)[22m
+
+   ❯ src/components/practice/__tests__/reviewed-choice-pre-evidence.mounted.test.tsx > 실제 ArticlePracticeBridge — 빈칸 · 내용 일치 제출 전 짚기 > 계정이 바뀌면 문항 · 짚음 · 제출이 사라진다
+     → locator.click: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for locator('[data-testid="pre-evidence-list"] button').first()[22m
+
+   ❯ src/components/practice/__tests__/reviewed-choice-pre-evidence.mounted.test.tsx > 실제 ArticlePracticeBridge — 빈칸 · 내용 일치 제출 전 짚기 > 완료 뒤 다시 보기는 그 제출 당시 스냅샷을 보인다
+     → locator.click: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for locator('[data-testid="pre-evidence-list"] button').nth(1)[22m
+
+   ❯ src/components/practice/__tests__/reviewed-choice-pre-evidence.mounted.test.tsx > PC 1280/1440 — 키보드 · 초점 · 44px · overflow (빈칸: 짚기 → 제출 → 피드백 비교) > 1280
+     → expected null to be 'false' // Object.is equality
+   ❯ src/components/practice/__tests__/reviewed-choice-pre-evidence.mounted.test.tsx > PC 1280/1440 — 키보드 · 초점 · 44px · overflow (빈칸: 짚기 → 제출 → 피드백 비교) > 1440
+     → expected null to be 'false' // Object.is equality
+ ❯ src/components/practice/__tests__/article-practice-bridge.test.tsx  (10 tests | 2 failed) 37ms
+   ❯ src/components/practice/__tests__/article-practice-bridge.test.tsx > ArticlePracticeBridge > getter 모양의 blank 행을 실제 어댑터 → Bridge → 정상 선택지 플레이어로 그린다
+     → expected '<section aria-label="구문 연습" class="fl…' to contain 'data-testid="pre-evidence"'
+   ❯ src/components/practice/__tests__/article-practice-bridge.test.tsx > ArticlePracticeBridge > getter 모양의 content_match 행을 실제 어댑터 → Bridge → 정상 선택지 플레이어로 그린다
+     → expected '<section aria-label="구문 연습" class="fl…' to contain 'data-testid="pre-evidence"'
+ ❯ src/components/practice/__tests__/pre-evidence.test.tsx  (6 tests | 1 failed) 20ms
+   ❯ src/components/practice/__tests__/pre-evidence.test.tsx > preEvidenceSentences — 제목 · 주제만 · 지문만 > title · topic 은 문장 후보, 그 밖 · 한 문장 · 빈 지문은 null
+     → expected [ 'title', 'topic' ] to deeply equal [ 'title', 'topic', 'blank', …(1) ]
+ ❯ src/lib/learner/__tests__/meaning-evidence-reviewed-choice.test.ts  (8 tests | 1 failed) 16ms
+   ❯ src/lib/learner/__tests__/meaning-evidence-reviewed-choice.test.ts > 기존 동작 보존 > 제출 전 짚기는 제목 · 주제 + 빈칸 · 내용 일치(T-0399) — 지문만 나누는 같은 함수, 다른 유형은 null
+     → expected [ 'title', 'topic' ] to deeply equal [ 'title', 'topic', 'blank', …(1) ]
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 13 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/components/practice/__tests__/article-practice-bridge.test.tsx > ArticlePracticeBridge > getter 모양의 blank 행을 실제 어댑터 → Bridge → 정상 선택지 플레이어로 그린다
+ FAIL  src/components/practice/__tests__/article-practice-bridge.test.tsx > ArticlePracticeBridge > getter 모양의 content_match 행을 실제 어댑터 → Bridge → 정상 선택지 플레이어로 그린다
+AssertionError: expected '<section aria-label="구문 연습" class="fl…' to contain 'data-testid="pre-evidence"'
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- data-testid="pre-evidence"[39m
+[31m+ <section aria-label="구문 연습" class="flex flex-col gap-4"><div class="flex items-center gap-3"><span class="font-mono text-[12px] font-[700] text-[var(--t2)]">1<!-- --> / <!-- -->1</span><div class="h-1.5 flex-1 overflow-hidden rounded-full bg-[var(--bg3)]" aria-hidden="true"><div class="h-full rounded-full bg-[var(--p)] transition-[width] duration-[var(--dur-normal)]" style="width:0%"></div></div></div><div tabindex="-1" role="group" aria-label="1번 문항" data-testid="dcp-item-start" class="rounded-[var(--r-lg)] border border-[var(--bd)] bg-[var(--bg2)] p-4 shadow-[var(--sh-sm)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--p)]"><div class="flex flex-col gap-3"><p class="font-display text-[13.5px] font-[700] leading-relaxed text-[var(--t1)]">물음 blank</p><div class="rounded-[var(--r-md)] border border-[var(--bd)] bg-[var(--bg)] p-3"><p class="font-body text-[13px] leading-[1.75] text-[var(--t1)]">Families can ____ food. They share a meal.</p></div><ol class="flex flex-col gap-2" role="radiogroup" aria-label="선택지"><li><button type="button" role="radio" aria-checked="false" class="flex w-full min-h-[44px] items-start gap-3 rounded-[var(--r-md)] border p-3 text-left transition-all duration-[var(--dur-normal)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--p)] disabled:opacity-50" style="border-color:var(--bd);background:var(--bg)"><span class="mt-[1px] inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full font-mono text-[12px] font-[700]" style="background:var(--bg3);color:var(--t2)" aria-hidden="true">1</span><span class="min-w-0 flex-1 font-body text-[13px] leading-relaxed text-[var(--t1)]">first</span></button></li><li><button type="button" role="radio" aria-checked="false" class="flex w-full min-h-[44px] items-start gap-3 rounded-[var(--r-md)] border p-3 text-left transition-all duration-[var(--dur-normal)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--p)] disabled:opacity-50" style="border-color:var(--bd);background:var(--bg)"><span class="mt-[1px] inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full font-mono text-[12px] font-[700]" style="background:var(--bg3);color:var(--t2)" aria-hidden="true">2</span><span class="min-w-0 flex-1 font-body text-[13px] leading-relaxed text-[var(--t1)]">second</span></button></li><li><button type="button" role="radio" aria-checked="false" class="flex w-full min-h-[44px] items-start gap-3 rounded-[var(--r-md)] border p-3 text-left transition-all duration-[var(--dur-normal)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--p)] disabled:opacity-50" style="border-color:var(--bd);background:var(--bg)"><span class="mt-[1px] inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full font-mono text-[12px] font-[700]" style="background:var(--bg3);color:var(--t2)" aria-hidden="true">3</span><span class="min-w-0 flex-1 font-body text-[13px] leading-relaxed text-[var(--t1)]">third</span></button></li><li><button type="button" role="radio" aria-checked="false" class="flex w-full min-h-[44px] items-start gap-3 rounded-[var(--r-md)] border p-3 text-left transition-all duration-[var(--dur-normal)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--p)] disabled:opacity-50" style="border-color:var(--bd);background:var(--bg)"><span class="mt-[1px] inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full font-mono text-[12px] font-[700]" style="background:var(--bg3);color:var(--t2)" aria-hidden="true">4</span><span class="min-w-0 flex-1 font-body text-[13px] leading-relaxed text-[var(--t1)]">fourth</span></button></li><li><button type="button" role="radio" aria-checked="false" class="flex w-full min-h-[44px] items-start gap-3 rounded-[var(--r-md)] border p-3 text-left transition-all duration-[var(--dur-normal)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--p)] disabled:opacity-50" style="border-color:var(--bd);background:var(--bg)"><span class="mt-[1px] inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full font-mono text-[12px] font-[700]" style="background:var(--bg3);color:var(--t2)" aria-hidden="true">5</span><span class="min-w-0 flex-1 font-body text-[13px] leading-relaxed text-[var(--t1)]">fifth</span></button></li></ol><button type="button" disabled="" class="inline-flex min-h-[44px] items-center justify-center rounded-[var(--r-md)] bg-[var(--ju)] px-5 font-display text-[14px] font-[700] text-[var(--on-ju)] shadow-[var(--sh-xs)] transition-all duration-[var(--dur-normal)] hover:bg-[var(--ju-ink)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ju)] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-45">제출</button></div></div></section>[39m
+
+ ❯ src/components/practice/__tests__/article-practice-bridge.test.tsx:90:18
+     88|     // T-0399 — 빈칸 · 내용 일치도 제출 전 선택적 짚기가 붙는다(예전 …
+     89|     // 후보는 이미 보이는 지문 문장 그대로(빈칸 ____ 유지 · 선택지 끼…
+     90|     expect(html).toContain('data-testid="pre-evidence"')
+       |                  ^
+     91|     const pre = html.match(/data-testid="pre-evidence-list"[\s\S]*?<\/…
+     92|     expect(pre).toContain('Families can ____ food.')
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/13]⎯
+
+ FAIL  src/components/practice/__tests__/pre-evidence.test.tsx > preEvidenceSentences — 제목 · 주제만 · 지문만 > title · topic 은 문장 후보, 그 밖 · 한 문장 · 빈 지문은 null
+AssertionError: expected [ 'title', 'topic' ] to deeply equal [ 'title', 'topic', 'blank', …(1) ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  Array [[22m
+[2m    "title",[22m
+[2m    "topic",[22m
+[32m-   "blank",[39m
+[32m-   "content_match",[39m
+[2m  ][22m
+
+ ❯ src/components/practice/__tests__/pre-evidence.test.tsx:25:32
+     23| describe('preEvidenceSentences — 제목 · 주제만 · 지문만', () => {
+     24|   it('title · topic 은 문장 후보, 그 밖 · 한 문장 · 빈 지문은 null', (…
+     25|     expect(PRE_EVIDENCE_TYPES).toEqual(['title', 'topic', 'blank', 'co…
+       |                                ^
+     26|     expect(preEvidenceSentences('title', PASSAGE)).toEqual(['The baker…
+     27|     expect(preEvidenceSentences('topic', PASSAGE)).toHaveLength(2)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/13]⎯
+
+ FAIL  src/components/practice/__tests__/reviewed-choice-pre-evidence.mounted.test.tsx > 실제 ArticlePracticeBridge — 빈칸 · 내용 일치 제출 전 짚기 > 빈칸: 지문 문장 후보가 답 공개 전에 붙고, 짚고 제출해도 서버에는 {choice} 만 · 성공 뒤 짚은 문장 + 검증된 비교
+AssertionError: expected +0 to be 1 // Object.is equality
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 1[39m
+[31m+ 0[39m
+
+ ❯ src/components/practice/__tests__/reviewed-choice-pre-evidence.mounted.test.tsx:199:39
+    197|   it('빈칸: 지문 문장 후보가 답 공개 전에 붙고, 짚고 제출해도 서버에는…
+    198|     await mount([BLANK, MATCH])
+    199|     expect(await has('pre-evidence')).toBe(1)
+       |                                       ^
+    200|     const n = await preButtons().count()
+    201|     expect(n).toBeGreaterThanOrEqual(2)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/13]⎯
+
+ FAIL  src/components/practice/__tests__/reviewed-choice-pre-evidence.mounted.test.tsx > 실제 ArticlePracticeBridge — 빈칸 · 내용 일치 제출 전 짚기 > 내용 일치 · 영수증 없음: 짚은 문장 메모는 보이지만 검토 비교 · 맞았다는 말은 없다
+AssertionError: expected +0 to be 1 // Object.is equality
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 1[39m
+[31m+ 0[39m
+
+ ❯ src/components/practice/__tests__/reviewed-choice-pre-evidence.mounted.test.tsx:227:39
+    225|   it('내용 일치 · 영수증 없음: 짚은 문장 메모는 보이지만 검토 비교 · …
+    226|     await mount([MATCH])
+    227|     expect(await has('pre-evidence')).toBe(1)
+       |                                       ^
+    228|     await preButtons().nth(0).click()
+    229|     await choose(1)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/13]⎯
+
+ FAIL  src/components/practice/__tests__/reviewed-choice-pre-evidence.mounted.test.tsx > 실제 ArticlePracticeBridge — 빈칸 · 내용 일치 제출 전 짚기 > 짚지 않고 제출해도 된다 — 성공 뒤 「짚지 않았어요」
+AssertionError: expected +0 to be 1 // Object.is equality
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 1[39m
+[31m+ 0[39m
+
+ ❯ src/components/practice/__tests__/reviewed-choice-pre-evidence.mounted.test.tsx:247:44
+    245|     expect((await submits())[0]!.answer).toEqual({ choice: 2 })
+    246|     await settle(0, 'ok', ok(0, true, true))
+    247|     expect(await has('pre-evidence-none')).toBe(1)
+       |                                            ^
+    248|   })
+    249| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/13]⎯
+
+ FAIL  src/components/practice/__tests__/reviewed-choice-pre-evidence.mounted.test.tsx > 실제 ArticlePracticeBridge — 빈칸 · 내용 일치 제출 전 짚기 > 채점 실패({ok:false} · throw) 뒤 짚은 문장 · 고른 답은 남고, 자동 재전송 없이 다시 제출하면 그 짚음으로 성공
+TimeoutError: locator.click: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for locator('[data-testid="pre-evidence-list"] button').nth(2)[22m
+
+ ❯ src/components/practice/__tests__/reviewed-choice-pre-evidence.mounted.test.tsx:252:31
+    250|   it('채점 실패({ok:false} · throw) 뒤 짚은 문장 · 고른 답은 남고, 자…
+    251|     await mount([BLANK])
+    252|     await preButtons().nth(2).click()
+       |                               ^
+    253|     const picked = (await preButtons().nth(2).textContent())!.trim()
+    254|     await choose(4)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/13]⎯
+
+ FAIL  src/components/practice/__tests__/reviewed-choice-pre-evidence.mounted.test.tsx > 실제 ArticlePracticeBridge — 빈칸 · 내용 일치 제출 전 짚기 > 같은 id 의 새 판본 · 다른 문항 목록이 오면 이전 짚음을 물려받지 않는다
+TimeoutError: locator.click: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for locator('[data-testid="pre-evidence-list"] button').nth(1)[22m
+
+ ❯ src/components/practice/__tests__/reviewed-choice-pre-evidence.mounted.test.tsx:276:31
+    274|   it('같은 id 의 새 판본 · 다른 문항 목록이 오면 이전 짚음을 물려받지 …
+    275|     await mount([BLANK])
+    276|     await preButtons().nth(1).click()
+       |                               ^
+    277|     expect(await pressedIndex()).toBe(1)
+    278|     await mount([{ ...BLANK, payload: { ...BLANK.payload } }])
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/13]⎯
+
+ FAIL  src/components/practice/__tests__/reviewed-choice-pre-evidence.mounted.test.tsx > 실제 ArticlePracticeBridge — 빈칸 · 내용 일치 제출 전 짚기 > 계정이 바뀌면 문항 · 짚음 · 제출이 사라진다
+TimeoutError: locator.click: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for locator('[data-testid="pre-evidence-list"] button').first()[22m
+
+ ❯ src/components/practice/__tests__/reviewed-choice-pre-evidence.mounted.test.tsx:286:31
+    284|   it('계정이 바뀌면 문항 · 짚음 · 제출이 사라진다', async () => {
+    285|     await mount([BLANK])
+    286|     await preButtons().nth(0).click()
+       |                               ^
+    287|     await page.evaluate(() => (window as unknown as W).__authChange('o…
+    288|     await tick()
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/13]⎯
+
+ FAIL  src/components/practice/__tests__/reviewed-choice-pre-evidence.mounted.test.tsx > 실제 ArticlePracticeBridge — 빈칸 · 내용 일치 제출 전 짚기 > 완료 뒤 다시 보기는 그 제출 당시 스냅샷을 보인다
+TimeoutError: locator.click: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for locator('[data-testid="pre-evidence-list"] button').nth(1)[22m
+
+ ❯ src/components/practice/__tests__/reviewed-choice-pre-evidence.mounted.test.tsx:306:31
+    304|   it('완료 뒤 다시 보기는 그 제출 당시 스냅샷을 보인다', async () => {
+    305|     await mount([BLANK])
+    306|     await preButtons().nth(1).click()
+       |                               ^
+    307|     const picked = (await preButtons().nth(1).textContent())!.trim()
+    308|     await choose(3)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/13]⎯
+
+ FAIL  src/components/practice/__tests__/reviewed-choice-pre-evidence.mounted.test.tsx > PC 1280/1440 — 키보드 · 초점 · 44px · overflow (빈칸: 짚기 → 제출 → 피드백 비교) > 1280
+ FAIL  src/components/practice/__tests__/reviewed-choice-pre-evidence.mounted.test.tsx > PC 1280/1440 — 키보드 · 초점 · 44px · overflow (빈칸: 짚기 → 제출 → 피드백 비교) > 1440
+AssertionError: expected null to be 'false' // Object.is equality
+
+[32m- Expected:[39m 
+"false"
+
+[31m+ Received:[39m 
+null
+
+ ❯ src/components/practice/__tests__/reviewed-choice-pre-evidence.mounted.test.tsx:340:25
+    338|       let f = await focusInfo()
+    339|       for (let i = 0; i < 40 && f.pressed === null; i++) { await page.…
+    340|       expect(f.pressed).toBe('false')
+       |                         ^
+    341|       await page.keyboard.press('Enter')
+    342|       const pick = await focusInfo()
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/13]⎯
+
+ FAIL  src/lib/learner/__tests__/meaning-evidence-reviewed-choice.test.ts > 기존 동작 보존 > 제출 전 짚기는 제목 · 주제 + 빈칸 · 내용 일치(T-0399) — 지문만 나누는 같은 함수, 다른 유형은 null
+AssertionError: expected [ 'title', 'topic' ] to deeply equal [ 'title', 'topic', 'blank', …(1) ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  Array [[22m
+[2m    "title",[22m
+[2m    "topic",[22m
+[32m-   "blank",[39m
+[32m-   "content_match",[39m
+[2m  ][22m
+
+ ❯ src/lib/learner/__tests__/meaning-evidence-reviewed-choice.test.ts:60:32
+     58|   })
+     59|   it('제출 전 짚기는 제목 · 주제 + 빈칸 · 내용 일치(T-0399) — 지문만 …
+     60|     expect(PRE_EVIDENCE_TYPES).toEqual(['title', 'topic', 'blank', 'co…
+       |                                ^
+     61|     expect(preEvidenceSentences('title', P)).toEqual(passageEvidenceSe…
+     62|     // T-0399 — 빈칸 · 내용 일치는 중심 의미 유형이 아니어도 지문만으…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/13]⎯
+
+ Test Files  4 failed (4)
+      Tests  13 failed | 21 passed (34)
+   Start at  11:22:49
+   Duration  127.04s (transform 296ms, setup 0ms, collect 1.07s, tests 124.48s, environment 1ms, prepare 604ms)
+
+BASE_EXIT=1 (meaning-evidence.ts = bba2733c blob; comment-only files do not affect behavior)
