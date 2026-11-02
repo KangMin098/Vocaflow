@@ -1,0 +1,99 @@
+▶ R0 practice goal binding (isolated PGlite, synthetic)
+  ✔ T01 shape and grants: nullable additive columns, wrapper EXECUTE for authenticated only, 4-arg RPC unchanged (21.873ms)
+  ✔ T02 unbound legacy: 4-arg call inserts one attempt with NULL goal, result unchanged (13.4719ms)
+  ✔ T03 bound: own active latest revision -> one attempt carrying exactly that goal/revision (11.6913ms)
+  ✔ T04 repeated identical calls append one bound attempt each (append-per-call, no exactly-once) (8.1319ms)
+  ✔ T05 cross-owner: B cannot bind to A goal (no attempt), B own goal works; error does not reveal existence (26.6922ms)
+  ✔ T06 paused / revised: stale or paused selection is rejected before any attempt insert, never switched or unbound (17.9811ms)
+  ✔ T07 rollback atomicity: grade failure or invalid receipt leaves no attempt and no binding (12.767ms)
+  ✖ T08 no retroactive / direct binding through API roles (cia_owner FOR ALL stays otherwise as is) (6.7598ms)
+  ✔ T09 fail closed: signed out, missing selection, bad revision -> no attempt; anon cannot execute (13.0936ms)
+  ✖ T10 withdraw.sql: revokes the wrapper only; rows, bindings, guard and 4-arg path stay (7.3889ms)
+  ✖ T12 bound row keeps its owner: same-pair user_id change is refused (service_role BYPASSRLS and definer level) (2.2657ms)
+  ✖ T11 account deletion cascade: attempts and revisions of that user go together, FK NO ACTION does not block (2.5831ms)
+✖ R0 practice goal binding (isolated PGlite, synthetic) (1951.9074ms)
+ℹ tests 12
+ℹ suites 1
+ℹ pass 8
+ℹ fail 4
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2100.7931
+
+✖ failing tests:
+
+test at scripts\db\r0-practice-goal-binding\verify-isolated.test.mjs:254:3
+✖ T08 no retroactive / direct binding through API roles (cia_owner FOR ALL stays otherwise as is) (6.7598ms)
+  AssertionError [ERR_ASSERTION]: Missing expected rejection.
+      at async TestContext.<anonymous> (file:///D:/workspace/vocaflow-g1-prep/scripts/db/r0-practice-goal-binding/verify-isolated.test.mjs:258:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    operator: 'rejects',
+    diff: 'simple'
+  }
+
+test at scripts\db\r0-practice-goal-binding\verify-isolated.test.mjs:284:3
+✖ T10 withdraw.sql: revokes the wrapper only; rows, bindings, guard and 4-arg path stay (7.3889ms)
+  AssertionError [ERR_ASSERTION]: Missing expected rejection.
+      at async TestContext.<anonymous> (file:///D:/workspace/vocaflow-g1-prep/scripts/db/r0-practice-goal-binding/verify-isolated.test.mjs:295:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: undefined,
+    operator: 'rejects',
+    diff: 'simple'
+  }
+
+test at scripts\db\r0-practice-goal-binding\verify-isolated.test.mjs:298:3
+✖ T12 bound row keeps its owner: same-pair user_id change is refused (service_role BYPASSRLS and definer level) (2.2657ms)
+  AssertionError [ERR_ASSERTION]: Missing expected rejection.
+      at async TestContext.<anonymous> (file:///D:/workspace/vocaflow-g1-prep/scripts/db/r0-practice-goal-binding/verify-isolated.test.mjs:301:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    operator: 'rejects',
+    diff: 'simple'
+  }
+
+test at scripts\db\r0-practice-goal-binding\verify-isolated.test.mjs:310:3
+✖ T11 account deletion cascade: attempts and revisions of that user go together, FK NO ACTION does not block (2.5831ms)
+  error: update or delete on table "reading_goal_revision" violates foreign key constraint "csat_item_attempts_goal_revision_fkey" on table "csat_item_attempts"
+      at Ie.la (D:\workspace\Vocaflow-main-serving\node_modules\.pnpm\@electric-sql+pglite@0.5.8\node_modules\@electric-sql\pglite\dist\index.cjs:4:22506)
+      at Ie.Qa (D:\workspace\Vocaflow-main-serving\node_modules\.pnpm\@electric-sql+pglite@0.5.8\node_modules\@electric-sql\pglite\dist\index.cjs:4:19876)
+      at Ie.parse (D:\workspace\Vocaflow-main-serving\node_modules\.pnpm\@electric-sql+pglite@0.5.8\node_modules\@electric-sql\pglite\dist\index.cjs:4:18520)
+      at _e.Ia (D:\workspace\Vocaflow-main-serving\node_modules\.pnpm\@electric-sql+pglite@0.5.8\node_modules\@electric-sql\pglite\dist\index.cjs:15:1788)
+      at D:\workspace\Vocaflow-main-serving\node_modules\.pnpm\@electric-sql+pglite@0.5.8\node_modules\@electric-sql\pglite\dist\index.cjs:15:1161
+      at wasm://wasm/0267bb86:wasm-function[10930]:0x5a5ccf
+      at wasm://wasm/0267bb86:wasm-function[3585]:0x27eaeb
+      at wasm://wasm/0267bb86:wasm-function[3627]:0x2869d1
+      at wasm://wasm/0267bb86:wasm-function[3637]:0x286c2d
+      at wasm://wasm/0267bb86:wasm-function[9914]:0x54fd4d {
+    length: 407,
+    severity: 'ERROR',
+    code: '23503',
+    detail: 'Key (goal_id, revision)=(19070fdc-c745-4326-872a-f8d1888136ef, 1) is still referenced from table "csat_item_attempts".',
+    hint: undefined,
+    position: undefined,
+    internalPosition: undefined,
+    internalQuery: undefined,
+    where: undefined,
+    schema: 'public',
+    table: 'csat_item_attempts',
+    column: undefined,
+    dataType: undefined,
+    constraint: 'csat_item_attempts_goal_revision_fkey',
+    file: 'ri_triggers.c',
+    line: '2811',
+    routine: 'ri_ReportViolation',
+    query: 'delete from auth.users where id = $1',
+    params: [ 'aaaaaaaa-0000-4000-8000-000000000001' ],
+    queryOptions: undefined
+  }

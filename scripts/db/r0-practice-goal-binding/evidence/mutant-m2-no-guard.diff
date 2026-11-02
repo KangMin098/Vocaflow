@@ -1,0 +1,11 @@
+--- scripts/db/r0-practice-goal-binding/proposal.sql	2026-11-02 17:18:58.533011800 +0900
++++ <scratch>/m2-no-guard.sql	2026-11-02 17:20:38.102241200 +0900
+@@ -80,8 +80,6 @@
+   return new;
+ end $$;
+ 
+-create trigger csat_item_attempts_goal_guard before insert or update on public.csat_item_attempts
+-  for each row execute function public.csat_item_attempts_goal_guard();
+ 
+ -- ── 3. opt-in wrapper (PROPOSAL) ──
+ -- Success: the unchanged grade result of submit_article_practice plus {"goal": {"goalId", "revision"}}.
