@@ -1,0 +1,70 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+◇ injected env (0) from ..\..\.env.local // tip: ⌁ auth for agents [www.vestauth.com]
+◇ injected env (0) from .env.local // tip: ⌘ suppress logs { quiet: true }
+
+[7m[1m[36m RUN [39m[22m[27m [36mv1.6.1[39m [90mD:/workspace/vocaflow-scripts-auth/apps/web[39m
+
+ [33m❯[39m src/app/(main)/library/scripts/__tests__/article-auth-read.test.tsx [2m ([22m[2m6 tests[22m [2m|[22m [31m3 failed[39m[2m)[22m[90m 39[2mms[22m[39m
+[31m   [33m❯[31m src/app/(main)/library/scripts/__tests__/article-auth-read.test.tsx[2m > [22m신원 조회 실패는 비로그인이 아니다[2m > [22mAuthApiError (user 없음): 미리보기 유지 · 로그인 안내 없음 · 확인 못함 안내 + <a> 다시 열기 · 학습 시작 0 · 이동 없음[39m
+[31m     → expected '<div class="article-reference catalog…' not to contain '이 글로 학습 시작'[39m
+[31m   [33m❯[31m src/app/(main)/library/scripts/__tests__/article-auth-read.test.tsx[2m > [22m신원 조회 실패는 비로그인이 아니다[2m > [22mAuthApiError + user 동반: 미리보기 유지 · 로그인 안내 없음 · 확인 못함 안내 + <a> 다시 열기 · 학습 시작 0 · 이동 없음[39m
+[31m     → REDIRECT /text/text-1?mode=read[39m
+[31m   [33m❯[31m src/app/(main)/library/scripts/__tests__/article-auth-read.test.tsx[2m > [22m신원 조회 실패는 비로그인이 아니다[2m > [22mgetUser 거부: 미리보기 유지 · 로그인 안내 없음 · 확인 못함 안내 + <a> 다시 열기 · 학습 시작 0 · 이동 없음[39m
+[31m     → controlled getUser rejection[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[1m[7m Failed Tests 3 [27m[22m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/app/(main)/library/scripts/__tests__/article-auth-read.test.tsx[2m > [22m신원 조회 실패는 비로그인이 아니다[2m > [22mAuthApiError (user 없음): 미리보기 유지 · 로그인 안내 없음 · 확인 못함 안내 + <a> 다시 열기 · 학습 시작 0 · 이동 없음
+[31m[1mAssertionError[22m: expected '<div class="article-reference catalog…' not to contain '이 글로 학습 시작'[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 이 글로 학습 시작[39m
+[31m+ <div class="article-reference catalog-detail-reference mx-auto flex w-full max-w-[720px] flex-col gap-5 px-4 py-6 md:px-6"><script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Harbor Lights","url":"https://vocaflow.app/library/scripts/267ef969-2a3a-4dc9-b6b7-a85246df543f","inLanguage":"en","isAccessibleForFree":true,"license":"https://creativecommons.org/publicdomain/mark/1.0/","author":{"@type":"Person","name":"A. Writer"},"datePublished":"2026-01-01","wordCount":300,"isBasedOn":{"@type":"CreativeWork","name":"Feed","url":"https://example.org/a"}}</script><div class="flex items-center justify-between gap-3"><a class="inline-flex min-h-11 items-center gap-2 rounded-[var(--r-sm)] px-3 font-display text-[12px] font-[600] text-[var(--t2)] transition-colors duration-[var(--dur-normal)] hover:bg-[var(--bg2)] hover:text-[var(--t1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--p)]" href="/library/scripts" data-next-link="true" data-prefetch="undefined"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-left" aria-hidden="true"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg>Dispatches</a><span class="font-mono text-[11px] text-[var(--t2)]">읽는 시간 약 2분</span></div><header class="flex flex-col gap-2"><h1 class="m-0 text-balance font-editorial text-[24px] font-[800] leading-[1.25] tracking-[-0.02em] text-[var(--t1)] md:text-[30px]">Harbor Lights</h1><p class="m-0 flex flex-wrap items-center gap-x-2 gap-y-1 font-body text-[12px] text-[var(--t2)]"><span>A. Writer</span><span class="font-mono text-[11px]">B1</span><span class="font-mono text-[11px]">V5</span><span class="font-mono text-[11px] tabular-nums">300 단어</span></p></header><article class="flex flex-col gap-4"><p class="m-0 break-words font-body text-[15px] leading-[1.85] text-[var(--t1)] md:text-[16px]">First paragraph.</p><p class="m-0 break-words font-body text-[15px] leading-[1.85] text-[var(--t1)] md:text-[16px]">Second.</p></article><footer class="flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-[var(--bd)] pt-4 font-body text-[11.5px] text-[var(--t3)]"><a href="https://example.org/a" target="_blank" rel="noopener noreferrer nofollow" class="inline-flex min-h-[44px] items-center gap-1 underline decoration-[var(--bd)] underline-offset-2 transition-colors hover:text-[var(--t1)]">출처 Feed<svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-external-link" aria-hidden="true"><path d="M15 3h6v6"></path><path d="M10 14 21 3"></path><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path></svg></a><span>퍼블릭 도메인</span></footer><section class="flex flex-col items-start gap-2 rounded-[var(--r-md)] border border-[var(--bd)] bg-[var(--bg2)] p-4"><p class="m-0 font-body text-[13px] leading-relaxed text-[var(--t2)]">로그인하면 위 이 글의 낱말 중 <strong>모르는 것만 골라</strong> 단어장으로 만들고, 읽은 곳부터 이어서 볼 수 있어요.</p><a class="inline-flex min-h-[44px] items-center rounded-[var(--r-sm)] bg-[var(--ju)] px-5 font-display text-[13px] font-[700] text-[var(--on-ju)] transition-colors duration-[var(--dur-normal)] hover:bg-[var(--ju-ink)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ju)] focus-visible:ring-offset-2" href="/login?next=%2Flibrary%2Fscripts%2F267ef969-2a3a-4dc9-b6b7-a85246df543f" data-next-link="true" data-prefetch="undefined">이 글로 학습 시작</a></section></div>[39m
+
+[36m [2m❯[22m src/app/(main)/library/scripts/__tests__/article-auth-read.test.tsx:[2m71:21[22m[39m
+    [90m 69| [39m    [34mexpect[39m(out)[33m.[39m[34mtoContain[39m([32m'Harbor Lights'[39m)
+    [90m 70| [39m    [34mexpect[39m(out)[33m.[39m[34mtoContain[39m([32m'First paragraph.'[39m)
+    [90m 71| [39m    [34mexpect[39m(out)[33m.[39mnot[33m.[39m[34mtoContain[39m([33mLOGIN_CTA[39m)
+    [90m   | [39m                    [31m^[39m
+    [90m 72| [39m    [34mexpect[39m(out)[33m.[39mnot[33m.[39m[34mtoContain[39m([32m'/login?'[39m)
+    [90m 73| [39m    [34mexpect[39m(out)[33m.[39m[34mtoContain[39m([32m'로그인 상태를 확인하지 못했어요'[39m)
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/app/(main)/library/scripts/__tests__/article-auth-read.test.tsx[2m > [22m신원 조회 실패는 비로그인이 아니다[2m > [22mAuthApiError + user 동반: 미리보기 유지 · 로그인 안내 없음 · 확인 못함 안내 + <a> 다시 열기 · 학습 시작 0 · 이동 없음
+[31m[1mError[22m: REDIRECT /text/text-1?mode=read[39m
+[36m [2m❯[22m Proxy.redirect src/app/(main)/library/scripts/__tests__/article-auth-read.test.tsx:[2m14:9[22m[39m
+    [90m 12| [39m
+    [90m 13| [39m[35mconst[39m h [33m=[39m vi[33m.[39m[34mhoisted[39m(() [33m=>[39m ({
+    [90m 14| [39m  read[33m:[39m [32m'ok'[39m [35mas[39m [32m'ok'[39m [33m|[39m [32m'error'[39m[33m,[39m
+    [90m   | [39m        [31m^[39m
+    [90m 15| [39m  user[33m:[39m [35mnull[39m [35mas[39m string [33m|[39m [35mnull[39m[33m,[39m
+    [90m 16| [39m  authError[33m:[39m [35mnull[39m [35mas[39m string [33m|[39m [35mnull[39m[33m,[39m
+[90m [2m❯[22m Module.LibraryScriptsResolve [as default] src/app/(main)/library/scripts/[bookId]/page.tsx:[2m193:18[22m[39m
+[90m [2m❯[22m html src/app/(main)/library/scripts/__tests__/article-auth-read.test.tsx:[2m52:48[22m[39m
+[90m [2m❯[22m src/app/(main)/library/scripts/__tests__/article-auth-read.test.tsx:[2m65:17[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/app/(main)/library/scripts/__tests__/article-auth-read.test.tsx[2m > [22m신원 조회 실패는 비로그인이 아니다[2m > [22mgetUser 거부: 미리보기 유지 · 로그인 안내 없음 · 확인 못함 안내 + <a> 다시 열기 · 학습 시작 0 · 이동 없음
+[31m[1mError[22m: controlled getUser rejection[39m
+[36m [2m❯[22m Object.getUser src/app/(main)/library/scripts/__tests__/article-auth-read.test.tsx:[2m31:35[22m[39m
+    [90m 29| [39mvi.mock('@/lib/supabase/server', () =[37m[41m[1m>[22m[49m[39m ([33m{[39m
+    [90m 30| [39m  createClient[33m:[39m [35masync[39m () [33m=>[39m {
+    [90m 31| [39m    [35mconst[39m chain[33m:[39m [33mRecord[39m[33m<[39mstring[33m,[39m unknown[33m>[39m [33m=[39m {}
+    [90m   | [39m                                  [31m^[39m
+    [90m 32| [39m    [35mfor[39m ([35mconst[39m k [35mof[39m [[32m'select'[39m[33m,[39m [32m'eq'[39m[33m,[39m [32m'neq'[39m[33m,[39m [32m'limit'[39m]) chain[k] [33m=[39m () [33m=>[39m…
+    [90m 33| [39m    chain[33m.[39mmaybeSingle [33m=[39m [35masync[39m () [33m=>[39m (h[33m.[39mread [33m===[39m [32m'error'[39m [33m?[39m { data[33m:[39m [35mnull[39m…
+[90m [2m❯[22m Module.LibraryScriptsResolve [as default] src/app/(main)/library/scripts/[bookId]/page.tsx:[2m183:27[22m[39m
+[90m [2m❯[22m html src/app/(main)/library/scripts/__tests__/article-auth-read.test.tsx:[2m52:48[22m[39m
+[90m [2m❯[22m src/app/(main)/library/scripts/__tests__/article-auth-read.test.tsx:[2m65:17[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯[22m[39m
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m3 failed[39m[22m[2m | [22m[1m[32m3 passed[39m[22m[90m (6)[39m
+[2m   Start at [22m 16:56:08
+[2m   Duration [22m 911ms[2m (transform 92ms, setup 0ms, collect 241ms, tests 39ms, environment 0ms, prepare 136ms)[22m
+

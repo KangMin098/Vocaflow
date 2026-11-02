@@ -1,0 +1,416 @@
+{
+  "url_origin": "http://127.0.0.1 (real node http server)",
+  "render": "actual LibraryScriptsResolve rendered in node (renderToStaticMarkup) with actual app CSS (globals.css + tailwind.config.ts); harness-only: React cache -> identity",
+  "sources": {
+    "src/app/(main)/library/scripts/[bookId]/page.tsx": "94a4b7b8933739fe539d2dd0b7813ad879649e07782127cc6e9af0fd3f837f5f"
+  },
+  "gate": {
+    "states": "pass",
+    "render": "pass",
+    "readability_hierarchy": "pass",
+    "journey_interaction": "pass",
+    "accessibility": "pass",
+    "layout_pc": "pass",
+    "design_system": "pass",
+    "visual_regression": "pass",
+    "navigation_progress": {
+      "status": "n/a",
+      "reason": "single preview screen with no progress or multi-step navigation; reopen is a native <a> to the same URL (document navigation not clicked in the harness)"
+    },
+    "design_acceptance": {
+      "status": "n/a",
+      "reason": "no new visual design: the notice reuses the guest CTA section style and --ju CTA tokens inside the existing preview; no design spec/reference to accept against"
+    }
+  },
+  "checks": [
+    {
+      "category": "states",
+      "name": "auth-error: preview kept, identity notice, no login CTA, no redirect, startArticleLearning 0",
+      "status": "pass",
+      "detail": {
+        "redirects": [],
+        "start": 0,
+        "getUser": 1
+      }
+    },
+    {
+      "category": "states",
+      "name": "auth-throw: preview kept, identity notice, no login CTA, no redirect, startArticleLearning 0",
+      "status": "pass",
+      "detail": {
+        "redirects": [],
+        "start": 0,
+        "getUser": 1
+      }
+    },
+    {
+      "category": "states",
+      "name": "auth-error-user: preview kept, identity notice, no login CTA, no redirect, startArticleLearning 0",
+      "status": "pass",
+      "detail": {
+        "redirects": [],
+        "start": 0,
+        "getUser": 1
+      }
+    },
+    {
+      "category": "states",
+      "name": "session-missing: confirmed guest keeps login CTA, no identity notice",
+      "status": "pass",
+      "detail": {
+        "start": 0
+      }
+    },
+    {
+      "category": "states",
+      "name": "guest: confirmed guest keeps login CTA, no identity notice",
+      "status": "pass",
+      "detail": {
+        "start": 0
+      }
+    },
+    {
+      "category": "render",
+      "name": "1280 auth-error: preview + identity notice rendered",
+      "status": "pass",
+      "detail": "Dispatches\n읽는 시간 약 2분\nHarbor Lights\n\nA. Writer\nB1\nV5\n300 단어\n\nThe harbor lights were the first thing the sailors saw.\n\nThey came home slowly, one boat at a time."
+    },
+    {
+      "category": "readability_hierarchy",
+      "name": "1280 auth-error: article title then body then notice then action; one h1",
+      "status": "pass",
+      "detail": "Dispatches\n읽는 시간 약 2분\nHarbor Lights\n\nA. Writer\nB1\nV5\n300 단어\n\nThe harbor lights were the first thing the sailors saw.\n\nThey came home slowly, one boat at a time.\n\n출처 Feed\n퍼블릭 도메인\n\n로그인 상태를 확인하지 못했어요. 로그아웃된 게 아니에요 — 잠시 뒤 다시 열면 이 글로 학습을 이어 갈 수 있어요.\n\n이 글 다시 열기"
+    },
+    {
+      "category": "states",
+      "name": "1280 auth-error: no guest login CTA visible",
+      "status": "pass",
+      "detail": null
+    },
+    {
+      "category": "journey_interaction",
+      "name": "1280 auth-error: Tab reaches reopen; native <a> to /library/scripts/<id>",
+      "status": "pass",
+      "detail": {
+        "order": [
+          "/library/scripts",
+          "https://example.org/a",
+          "/library/scripts/267ef969-2a3a-4dc9-b6b7-a85246df543f"
+        ],
+        "f": {
+          "tag": "A",
+          "testid": "article-identity-reopen",
+          "href": "/library/scripts/267ef969-2a3a-4dc9-b6b7-a85246df543f",
+          "text": "이 글 다시 열기",
+          "w": 131.71875,
+          "h": 44,
+          "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 2px, rgb(113, 75, 208) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+        }
+      }
+    },
+    {
+      "category": "accessibility",
+      "name": "1280 auth-error: reopen focus ring visible, target >= 44px",
+      "status": "pass",
+      "detail": {
+        "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 2px, rgb(113, 75, 208) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+        "w": 131.71875,
+        "h": 44
+      }
+    },
+    {
+      "category": "layout_pc",
+      "name": "1280 auth-error: no clipped text (notice, reopen, title)",
+      "status": "pass",
+      "detail": []
+    },
+    {
+      "category": "layout_pc",
+      "name": "1280 auth-error: horizontal overflow 0",
+      "status": "pass",
+      "detail": {
+        "doc": 1280,
+        "vw": 1280
+      }
+    },
+    {
+      "category": "design_system",
+      "name": "1280 auth-error: reopen uses existing --ju CTA tokens; notice uses the same section style as the guest CTA block",
+      "status": "pass",
+      "detail": {
+        "cls": "inline-flex min-h-[44px] items-center rounded-[var(--r-sm)] bg-[var(--ju)] px-5 font-display text-[13px] font-[700] text-[var(--on-ju)] transition-colors duration-[var(--dur-normal)] hover:bg-[var(--ju-ink)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ju)] focus-visible:ring-offset-2",
+        "bg": "rgb(113, 75, 208)",
+        "secCls": "flex flex-col items-start gap-2 rounded-[var(--r-md)] border border-[var(--bd)] bg-[var(--bg2)] p-4"
+      }
+    },
+    {
+      "category": "render",
+      "name": "1280 auth-throw: preview + identity notice rendered",
+      "status": "pass",
+      "detail": "Dispatches\n읽는 시간 약 2분\nHarbor Lights\n\nA. Writer\nB1\nV5\n300 단어\n\nThe harbor lights were the first thing the sailors saw.\n\nThey came home slowly, one boat at a time."
+    },
+    {
+      "category": "readability_hierarchy",
+      "name": "1280 auth-throw: article title then body then notice then action; one h1",
+      "status": "pass",
+      "detail": "Dispatches\n읽는 시간 약 2분\nHarbor Lights\n\nA. Writer\nB1\nV5\n300 단어\n\nThe harbor lights were the first thing the sailors saw.\n\nThey came home slowly, one boat at a time.\n\n출처 Feed\n퍼블릭 도메인\n\n로그인 상태를 확인하지 못했어요. 로그아웃된 게 아니에요 — 잠시 뒤 다시 열면 이 글로 학습을 이어 갈 수 있어요.\n\n이 글 다시 열기"
+    },
+    {
+      "category": "states",
+      "name": "1280 auth-throw: no guest login CTA visible",
+      "status": "pass",
+      "detail": null
+    },
+    {
+      "category": "journey_interaction",
+      "name": "1280 auth-throw: Tab reaches reopen; native <a> to /library/scripts/<id>",
+      "status": "pass",
+      "detail": {
+        "order": [
+          "/library/scripts",
+          "https://example.org/a",
+          "/library/scripts/267ef969-2a3a-4dc9-b6b7-a85246df543f"
+        ],
+        "f": {
+          "tag": "A",
+          "testid": "article-identity-reopen",
+          "href": "/library/scripts/267ef969-2a3a-4dc9-b6b7-a85246df543f",
+          "text": "이 글 다시 열기",
+          "w": 131.71875,
+          "h": 44,
+          "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 2px, rgb(113, 75, 208) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+        }
+      }
+    },
+    {
+      "category": "accessibility",
+      "name": "1280 auth-throw: reopen focus ring visible, target >= 44px",
+      "status": "pass",
+      "detail": {
+        "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 2px, rgb(113, 75, 208) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+        "w": 131.71875,
+        "h": 44
+      }
+    },
+    {
+      "category": "layout_pc",
+      "name": "1280 auth-throw: no clipped text (notice, reopen, title)",
+      "status": "pass",
+      "detail": []
+    },
+    {
+      "category": "layout_pc",
+      "name": "1280 auth-throw: horizontal overflow 0",
+      "status": "pass",
+      "detail": {
+        "doc": 1280,
+        "vw": 1280
+      }
+    },
+    {
+      "category": "design_system",
+      "name": "1280 auth-throw: reopen uses existing --ju CTA tokens; notice uses the same section style as the guest CTA block",
+      "status": "pass",
+      "detail": {
+        "cls": "inline-flex min-h-[44px] items-center rounded-[var(--r-sm)] bg-[var(--ju)] px-5 font-display text-[13px] font-[700] text-[var(--on-ju)] transition-colors duration-[var(--dur-normal)] hover:bg-[var(--ju-ink)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ju)] focus-visible:ring-offset-2",
+        "bg": "rgb(113, 75, 208)",
+        "secCls": "flex flex-col items-start gap-2 rounded-[var(--r-md)] border border-[var(--bd)] bg-[var(--bg2)] p-4"
+      }
+    },
+    {
+      "category": "render",
+      "name": "1280 page errors 0",
+      "status": "pass",
+      "detail": []
+    },
+    {
+      "category": "render",
+      "name": "1440 auth-error: preview + identity notice rendered",
+      "status": "pass",
+      "detail": "Dispatches\n읽는 시간 약 2분\nHarbor Lights\n\nA. Writer\nB1\nV5\n300 단어\n\nThe harbor lights were the first thing the sailors saw.\n\nThey came home slowly, one boat at a time."
+    },
+    {
+      "category": "readability_hierarchy",
+      "name": "1440 auth-error: article title then body then notice then action; one h1",
+      "status": "pass",
+      "detail": "Dispatches\n읽는 시간 약 2분\nHarbor Lights\n\nA. Writer\nB1\nV5\n300 단어\n\nThe harbor lights were the first thing the sailors saw.\n\nThey came home slowly, one boat at a time.\n\n출처 Feed\n퍼블릭 도메인\n\n로그인 상태를 확인하지 못했어요. 로그아웃된 게 아니에요 — 잠시 뒤 다시 열면 이 글로 학습을 이어 갈 수 있어요.\n\n이 글 다시 열기"
+    },
+    {
+      "category": "states",
+      "name": "1440 auth-error: no guest login CTA visible",
+      "status": "pass",
+      "detail": null
+    },
+    {
+      "category": "journey_interaction",
+      "name": "1440 auth-error: Tab reaches reopen; native <a> to /library/scripts/<id>",
+      "status": "pass",
+      "detail": {
+        "order": [
+          "/library/scripts",
+          "https://example.org/a",
+          "/library/scripts/267ef969-2a3a-4dc9-b6b7-a85246df543f"
+        ],
+        "f": {
+          "tag": "A",
+          "testid": "article-identity-reopen",
+          "href": "/library/scripts/267ef969-2a3a-4dc9-b6b7-a85246df543f",
+          "text": "이 글 다시 열기",
+          "w": 131.71875,
+          "h": 44,
+          "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 2px, rgb(113, 75, 208) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+        }
+      }
+    },
+    {
+      "category": "accessibility",
+      "name": "1440 auth-error: reopen focus ring visible, target >= 44px",
+      "status": "pass",
+      "detail": {
+        "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 2px, rgb(113, 75, 208) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+        "w": 131.71875,
+        "h": 44
+      }
+    },
+    {
+      "category": "layout_pc",
+      "name": "1440 auth-error: no clipped text (notice, reopen, title)",
+      "status": "pass",
+      "detail": []
+    },
+    {
+      "category": "layout_pc",
+      "name": "1440 auth-error: horizontal overflow 0",
+      "status": "pass",
+      "detail": {
+        "doc": 1440,
+        "vw": 1440
+      }
+    },
+    {
+      "category": "design_system",
+      "name": "1440 auth-error: reopen uses existing --ju CTA tokens; notice uses the same section style as the guest CTA block",
+      "status": "pass",
+      "detail": {
+        "cls": "inline-flex min-h-[44px] items-center rounded-[var(--r-sm)] bg-[var(--ju)] px-5 font-display text-[13px] font-[700] text-[var(--on-ju)] transition-colors duration-[var(--dur-normal)] hover:bg-[var(--ju-ink)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ju)] focus-visible:ring-offset-2",
+        "bg": "rgb(113, 75, 208)",
+        "secCls": "flex flex-col items-start gap-2 rounded-[var(--r-md)] border border-[var(--bd)] bg-[var(--bg2)] p-4"
+      }
+    },
+    {
+      "category": "render",
+      "name": "1440 auth-throw: preview + identity notice rendered",
+      "status": "pass",
+      "detail": "Dispatches\n읽는 시간 약 2분\nHarbor Lights\n\nA. Writer\nB1\nV5\n300 단어\n\nThe harbor lights were the first thing the sailors saw.\n\nThey came home slowly, one boat at a time."
+    },
+    {
+      "category": "readability_hierarchy",
+      "name": "1440 auth-throw: article title then body then notice then action; one h1",
+      "status": "pass",
+      "detail": "Dispatches\n읽는 시간 약 2분\nHarbor Lights\n\nA. Writer\nB1\nV5\n300 단어\n\nThe harbor lights were the first thing the sailors saw.\n\nThey came home slowly, one boat at a time.\n\n출처 Feed\n퍼블릭 도메인\n\n로그인 상태를 확인하지 못했어요. 로그아웃된 게 아니에요 — 잠시 뒤 다시 열면 이 글로 학습을 이어 갈 수 있어요.\n\n이 글 다시 열기"
+    },
+    {
+      "category": "states",
+      "name": "1440 auth-throw: no guest login CTA visible",
+      "status": "pass",
+      "detail": null
+    },
+    {
+      "category": "journey_interaction",
+      "name": "1440 auth-throw: Tab reaches reopen; native <a> to /library/scripts/<id>",
+      "status": "pass",
+      "detail": {
+        "order": [
+          "/library/scripts",
+          "https://example.org/a",
+          "/library/scripts/267ef969-2a3a-4dc9-b6b7-a85246df543f"
+        ],
+        "f": {
+          "tag": "A",
+          "testid": "article-identity-reopen",
+          "href": "/library/scripts/267ef969-2a3a-4dc9-b6b7-a85246df543f",
+          "text": "이 글 다시 열기",
+          "w": 131.71875,
+          "h": 44,
+          "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 2px, rgb(113, 75, 208) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+        }
+      }
+    },
+    {
+      "category": "accessibility",
+      "name": "1440 auth-throw: reopen focus ring visible, target >= 44px",
+      "status": "pass",
+      "detail": {
+        "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 2px, rgb(113, 75, 208) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+        "w": 131.71875,
+        "h": 44
+      }
+    },
+    {
+      "category": "layout_pc",
+      "name": "1440 auth-throw: no clipped text (notice, reopen, title)",
+      "status": "pass",
+      "detail": []
+    },
+    {
+      "category": "layout_pc",
+      "name": "1440 auth-throw: horizontal overflow 0",
+      "status": "pass",
+      "detail": {
+        "doc": 1440,
+        "vw": 1440
+      }
+    },
+    {
+      "category": "design_system",
+      "name": "1440 auth-throw: reopen uses existing --ju CTA tokens; notice uses the same section style as the guest CTA block",
+      "status": "pass",
+      "detail": {
+        "cls": "inline-flex min-h-[44px] items-center rounded-[var(--r-sm)] bg-[var(--ju)] px-5 font-display text-[13px] font-[700] text-[var(--on-ju)] transition-colors duration-[var(--dur-normal)] hover:bg-[var(--ju-ink)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ju)] focus-visible:ring-offset-2",
+        "bg": "rgb(113, 75, 208)",
+        "secCls": "flex flex-col items-start gap-2 rounded-[var(--r-md)] border border-[var(--bd)] bg-[var(--bg2)] p-4"
+      }
+    },
+    {
+      "category": "render",
+      "name": "1440 page errors 0",
+      "status": "pass",
+      "detail": []
+    },
+    {
+      "category": "visual_regression",
+      "name": "1280: auth-error and auth-throw render identically",
+      "status": "pass",
+      "detail": {
+        "pc-1280-auth-error.png": "3f052c0d96ced5dbb0f3ba538a67e503d19afad45710f29ed9bdc061289cfe6e",
+        "pc-1280-auth-throw.png": "3f052c0d96ced5dbb0f3ba538a67e503d19afad45710f29ed9bdc061289cfe6e"
+      }
+    },
+    {
+      "category": "visual_regression",
+      "name": "1440: auth-error and auth-throw render identically",
+      "status": "pass",
+      "detail": {
+        "pc-1440-auth-error.png": "35faacfa5943591072937f4e936cdd44e55f4a9a2e4bcce8b8d042336b04b25a",
+        "pc-1440-auth-throw.png": "35faacfa5943591072937f4e936cdd44e55f4a9a2e4bcce8b8d042336b04b25a"
+      }
+    }
+  ],
+  "pass": 41,
+  "fail": 0,
+  "pc": {
+    "1280": {
+      "pc-1280-auth-error.png": "3f052c0d96ced5dbb0f3ba538a67e503d19afad45710f29ed9bdc061289cfe6e",
+      "pc-1280-auth-throw.png": "3f052c0d96ced5dbb0f3ba538a67e503d19afad45710f29ed9bdc061289cfe6e"
+    },
+    "1440": {
+      "pc-1440-auth-error.png": "35faacfa5943591072937f4e936cdd44e55f4a9a2e4bcce8b8d042336b04b25a",
+      "pc-1440-auth-throw.png": "35faacfa5943591072937f4e936cdd44e55f4a9a2e4bcce8b8d042336b04b25a"
+    }
+  },
+  "not_run": [
+    "real Supabase read / Auth (controlled doubles)",
+    "Next.js request pipeline and actual document navigation on clicking reopen",
+    "client hydration (static server HTML)"
+  ]
+}

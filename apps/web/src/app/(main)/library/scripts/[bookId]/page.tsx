@@ -178,9 +178,18 @@ export default async function LibraryScriptsResolve({ params }: PageProps) {
   const article = read.row
 
   const supabase = await createClient()
-  const {
-    data: { user },
-  } = await supabase.auth.getUser()
+  // 신원 조회 **실패**는 「비로그인」이 아니다(T-0422 · T-0405/T-0414 와 같은 판정) — 세션 없음(AuthSessionMissingError)만 손님이다.
+  // 그 밖의 오류 · 거부는 누구인지 모르는 것: 함께 온 user 도 믿지 않고 학습을 시작하지 않으며, 공개 미리보기는 그대로 두되
+  // 로그인 안내 대신 사실대로 알린다. 자동으로 다시 시도하지 않는다.
+  let user: { id: string } | null = null
+  let identityUnavailable = false
+  try {
+    const { data, error } = await supabase.auth.getUser()
+    if (error && error.name !== 'AuthSessionMissingError') identityUnavailable = true
+    else user = data.user
+  } catch {
+    identityUnavailable = true
+  }
 
   // 로그인 사용자는 곧장 학습으로. (실패하면 아래 미리보기로 떨어진다 — 목록으로 튕기지 않는다.)
   if (user) {
@@ -198,7 +207,7 @@ export default async function LibraryScriptsResolve({ params }: PageProps) {
     vocabOnce(article.id),
   ])
 
-  return <ArticlePreview a={article} isLoggedIn={!!user} nextUp={nextUp} vocab={vocab} />
+  return <ArticlePreview a={article} isLoggedIn={!!user} identityUnavailable={identityUnavailable} nextUp={nextUp} vocab={vocab} />
 }
 
 function ArticleUnavailable({ id }: { id: string }) {
@@ -237,11 +246,14 @@ function ArticleUnavailable({ id }: { id: string }) {
 function ArticlePreview({
   a,
   isLoggedIn,
+  identityUnavailable = false,
   nextUp,
   vocab,
 }: {
   a: ArticleRow
   isLoggedIn: boolean
+  /** 신원 조회 실패 — 로그인 안내 대신 「확인하지 못했어요」 + 같은 주소 다시 열기 */
+  identityUnavailable?: boolean
   nextUp: NextUpRow[]
   vocab: ArticleVocabPreview | null
 }) {
@@ -434,7 +446,23 @@ function ArticlePreview({
         </nav>
       )}
 
-      {!isLoggedIn && (
+      {identityUnavailable && (
+        <section role="status" data-testid="article-identity-unavailable" className="flex flex-col items-start gap-2 rounded-[var(--r-md)] border border-[var(--bd)] bg-[var(--bg2)] p-4">
+          <p className="m-0 break-keep font-body text-[13px] leading-relaxed text-[var(--t2)]">
+            로그인 상태를 확인하지 못했어요. 로그아웃된 게 아니에요 — 잠시 뒤 다시 열면 이 글로 학습을 이어 갈 수 있어요.
+          </p>
+          {/* T-0418 E01 — 같은 주소는 문서 이동(<a>)이어야 서버 렌더를 새로 받는다(next/link 는 라우터 캐시를 재사용한다). */}
+          <a
+            href={`/library/scripts/${encodeURIComponent(a.id)}`}
+            data-testid="article-identity-reopen"
+            className="inline-flex min-h-[44px] items-center rounded-[var(--r-sm)] bg-[var(--ju)] px-5 font-display text-[13px] font-[700] text-[var(--on-ju)] transition-colors duration-[var(--dur-normal)] hover:bg-[var(--ju-ink)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ju)] focus-visible:ring-offset-2"
+          >
+            이 글 다시 열기
+          </a>
+        </section>
+      )}
+
+      {!isLoggedIn && !identityUnavailable && (
         <section className="flex flex-col items-start gap-2 rounded-[var(--r-md)] border border-[var(--bd)] bg-[var(--bg2)] p-4">
           <p className="m-0 font-body text-[13px] leading-relaxed text-[var(--t2)]">
             로그인하면 위 {vocab && vocab.wordCount > 0 ? `${vocab.wordCount}개` : '이 글의'} 낱말 중{' '}

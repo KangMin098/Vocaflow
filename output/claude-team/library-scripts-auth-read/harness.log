@@ -1,0 +1,23 @@
+{
+ "gate": {
+  "states": "pass",
+  "render": "pass",
+  "readability_hierarchy": "pass",
+  "journey_interaction": "pass",
+  "accessibility": "pass",
+  "layout_pc": "pass",
+  "design_system": "pass",
+  "visual_regression": "pass",
+  "navigation_progress": {
+   "status": "n/a",
+   "reason": "single preview screen with no progress or multi-step navigation; reopen is a native <a> to the same URL (document navigation not clicked in the harness)"
+  },
+  "design_acceptance": {
+   "status": "n/a",
+   "reason": "no new visual design: the notice reuses the guest CTA section style and --ju CTA tokens inside the existing preview; no design spec/reference to accept against"
+  }
+ },
+ "pass": 41,
+ "fail": 0,
+ "failed": []
+}
