@@ -1,0 +1,26 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+◇ injected env (0) from ..\..\.env.local // tip: ⌘ custom filepath { path: '/custom/path/.env' }
+◇ injected env (0) from .env.local // tip: ⌘ suppress logs { quiet: true }
+
+[7m[1m[36m RUN [39m[22m[27m [36mv1.6.1[39m [90mD:/workspace/vocaflow-dictation-source/apps/web[39m
+
+ [32m✓[39m src/components/dictation/__tests__/session-restore-retry.test.tsx [2m ([22m[2m18 tests[22m [2m|[22m [33m1 skipped[39m[2m)[22m[33m 34833[2mms[22m[39m
+ [32m✓[39m src/components/dictation/__tests__/source-picker-custom-storage.test.tsx [2m ([22m[2m11 tests[22m [2m|[22m [33m1 skipped[39m[2m)[22m[33m 13647[2mms[22m[39m
+ [32m✓[39m src/components/dictation/__tests__/results-boundary.test.tsx [2m ([22m[2m16 tests[22m[2m)[22m[90m 210[2mms[22m[39m
+ [32m✓[39m src/lib/dictation/__tests__/retry-missed.test.ts [2m ([22m[2m24 tests[22m[2m)[22m[90m 22[2mms[22m[39m
+ [32m✓[39m src/components/dictation/__tests__/hub-recent-resume.test.tsx [2m ([22m[2m5 tests[22m [2m|[22m [33m2 skipped[39m[2m)[22m[33m 15681[2mms[22m[39m
+ [32m✓[39m src/components/dictation/__tests__/results-missed-word-vault.test.tsx [2m ([22m[2m18 tests[22m[2m)[22m[33m 317[2mms[22m[39m
+ [32m✓[39m src/components/dictation/__tests__/results-relisten.test.tsx [2m ([22m[2m11 tests[22m[2m)[22m[90m 199[2mms[22m[39m
+ [32m✓[39m src/components/dictation/__tests__/results-relisten-recovery.test.tsx [2m ([22m[2m12 tests[22m[2m)[22m[33m 629[2mms[22m[39m
+ [32m✓[39m src/components/dictation/__tests__/results-retry-missed.test.tsx [2m ([22m[2m7 tests[22m[2m)[22m[90m 146[2mms[22m[39m
+ [32m✓[39m src/lib/dictation/__tests__/source-read-error.test.ts [2m ([22m[2m8 tests[22m[2m)[22m[90m 77[2mms[22m[39m
+ [32m✓[39m src/components/dictation/__tests__/results-retry-lifetime.test.tsx [2m ([22m[2m9 tests[22m[2m)[22m[90m 7[2mms[22m[39m
+ [32m✓[39m src/components/dictation/__tests__/results-retry-storage-feedback.test.tsx [2m ([22m[2m4 tests[22m[2m)[22m[90m 67[2mms[22m[39m
+ [32m✓[39m src/components/dictation/__tests__/result-auth-epoch.test.ts [2m ([22m[2m6 tests[22m[2m)[22m[90m 19[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m13 passed[39m[22m[90m (13)[39m
+[2m      Tests [22m [1m[32m145 passed[39m[22m[2m | [22m[33m4 skipped[39m[90m (149)[39m
+[2m   Start at [22m 11:48:28
+[2m   Duration [22m 125.02s[2m (transform 8.01s, setup 1ms, collect 31.31s, tests 65.85s, environment 5ms, prepare 12.55s)[22m
+
+EXIT=0

@@ -200,6 +200,14 @@ async function toTargetLemmas(
   return out
 }
 
+/** 자료 읽기 자체가 실패했다(네트워크 · 서버) — 확인된 부재(null)와 구분한다. 설정 화면이 catch 해 다시 시도를 보인다 */
+export class DictationSourceReadError extends Error {
+  constructor(readonly table: 'texts' | 'shared_word_sets' | 'shared_words') {
+    super(`dictation source read failed: ${table}`)
+    this.name = 'DictationSourceReadError'
+  }
+}
+
 function normalizeCefr(raw: string | null | undefined): CEFRCode | undefined {
   const code = (raw ?? '').toUpperCase()
   return CEFR_SET.has(code) ? (code as CEFRCode) : undefined
@@ -246,13 +254,15 @@ export async function resolveTextSource(
   textId: string,
   userId: string | null,
 ): Promise<DictationSource | null> {
-  const { data } = await client
+  const { data, error } = await client
     .from('texts')
     .select(
       'id, title, content, translation, cefr_level, library_book_id, chapter_idx, chapter_title',
     )
     .eq('id', textId)
     .maybeSingle()
+  // 조회 실패는 「없는 자료」가 아니다 — 던져서 설정 화면의 기존 실패(다시 시도)로 보낸다. 행 없음만 null(T-0410)
+  if (error) throw new DictationSourceReadError('texts')
   const row = data as TextRow | null
   if (!row) return null
 
@@ -333,11 +343,12 @@ export async function resolveSetSource(
   setId: string,
   chapter: number | null,
 ): Promise<DictationSource | null> {
-  const { data: setData } = await client
+  const { data: setData, error: setError } = await client
     .from('shared_word_sets')
     .select('id, title, cefr_level, curation_query')
     .eq('id', setId)
     .maybeSingle()
+  if (setError) throw new DictationSourceReadError('shared_word_sets')
   const set = setData as {
     id: string
     title: string
@@ -351,7 +362,9 @@ export async function resolveSetSource(
     .select('word, lemma, meaning_ko, source_sentence, example_en, chapter')
     .eq('set_id', setId)
   if (chapter != null) q = q.eq('chapter', chapter)
-  const { data } = await q.order('sort_order', { ascending: true }).limit(400)
+  const { data, error } = await q.order('sort_order', { ascending: true }).limit(400)
+  // 단어 읽기 실패를 빈 목록(→ 받아쓸 문장 없음)으로 삼키지 않는다
+  if (error) throw new DictationSourceReadError('shared_words')
   const rows = (data ?? []) as SharedWordRow[]
   if (rows.length === 0) return null
 
