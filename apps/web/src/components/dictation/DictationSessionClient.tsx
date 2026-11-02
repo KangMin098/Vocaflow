@@ -16,7 +16,7 @@
 //
 // 키보드 단축키 (입력창 밖에 포커스가 있을 때):
 //   Space  재생/정지 · 1-5 속도 · F Focus
-// 입력창 안에서도: Enter 제출(피드백 중이면 다음) · Esc 정지
+// 입력창 안에서도: Enter 제출(피드백 중이면 다음) · Esc 정지(재생 중일 때만 — 아니면 세션 틀이 세션을 닫는다, useSessionEscape)
 //
 // ⚠️ **Tab 을 가로채지 않는다.** 예전엔 Tab = 건너뛰기였는데, 그러면 키보드 사용자가
 //    포커스를 옮길 수가 없고(2.1.1 Keyboard · 2.1.2 No Keyboard Trap) 옮기려는 시도가
@@ -44,6 +44,7 @@ import {
 import { Gwonjeom } from '@/components/ui/press/Gwonjeom'
 
 import { useSessionProgress, type SessionResourceType } from '@/components/layout/SessionFrame'
+import { useSessionEscape } from '@/components/layout/session-escape'
 import { dictationFrom, withDictationFrom } from '@/lib/dictation/return'
 import { useAudioControl } from '@/hooks/dictation/useAudioControl'
 import { useDictationSession, type SubmitOutcome } from '@/hooks/dictation/useDictationSession'
@@ -202,6 +203,15 @@ export function DictationSessionClient() {
     audio.stop()
   }, [audio])
 
+  // Esc 소유권(T-0510) — 키 리스너는 SessionFrame 하나뿐이다(session-escape.ts 규약). 소리가 나는 동안의 Esc 는 「정지」 로
+  //   이 화면이 가져가고(셸은 닫지 않는다), 아무것도 재생 중이 아니면 돌려줘 셸이 세션을 닫는다.
+  //   예전에는 여기 window 리스너가 정지하는 동시에 셸도 세션을 닫아, 소리만 끄려던 학습자가 세션 밖으로 나갔다(v08.7 [B1] 과 같은 결함).
+  useSessionEscape(() => {
+    if (!audio.isPlaying) return false
+    stopAudio()
+    return true
+  })
+
   // ─── 제출 ───
   //
   // ⚠️ `outcome` 만으로는 이중 제출을 못 막는다. `setOutcome` 은 비동기라 같은 tick 에
@@ -289,9 +299,6 @@ export function DictationSessionClient() {
         e.preventDefault()
         if (audio.isPlaying) stopAudio()
         else playOnce()
-      } else if (e.key === 'Escape') {
-        e.preventDefault()
-        stopAudio()
       } else if (e.key.toLowerCase() === 'f') {
         e.preventDefault()
         setFocusMode((v) => !v)

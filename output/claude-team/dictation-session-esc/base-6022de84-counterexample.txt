@@ -1,0 +1,103 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+◇ injected env (0) from ..\..\.env.local // tip: ⌘ suppress logs { quiet: true }
+◇ injected env (0) from .env.local // tip: ⌘ multiple files { path: ['.env.local', '.env'] }
+
+[7m[1m[36m RUN [39m[22m[27m [36mv1.6.1[39m [90mD:/workspace/vocaflow-dictation-esc/apps/web[39m
+
+ [33m❯[39m src/components/dictation/__tests__/dictation-session-escape.test.tsx [2m ([22m[2m6 tests[22m [2m|[22m [31m4 failed[39m [2m|[22m [33m1 skipped[39m[2m)[22m[33m 2748[2mms[22m[39m
+[31m   [33m❯[31m src/components/dictation/__tests__/dictation-session-escape.test.tsx[2m > [22m받아쓰기 세션 Esc — 재생 중이면 정지만, 아니면 세션 닫기 (T-0510)[2m > [22m재생 중 Esc → 정지 1회 · 세션 그대로(router.push 0) · 화면 유지[39m
+[31m     → expected [ '/dictate' ] to deeply equal [][39m
+[31m   [33m❯[31m src/components/dictation/__tests__/dictation-session-escape.test.tsx[2m > [22m받아쓰기 세션 Esc — 재생 중이면 정지만, 아니면 세션 닫기 (T-0510)[2m > [22m입력창에 초점이 있어도 재생 중 Esc 는 정지만[39m
+[31m     → expected [ '/dictate' ] to deeply equal [][39m
+[31m   [33m❯[31m src/components/dictation/__tests__/dictation-session-escape.test.tsx[2m > [22m받아쓰기 세션 Esc — 재생 중이면 정지만, 아니면 세션 닫기 (T-0510)[2m > [22m정지 뒤 다시 Esc(재생 중 아님) → 셸이 세션을 닫는다(받아쓰기 홈)[39m
+[31m     → expected 2 to be 1 // Object.is equality[39m
+[31m   [33m❯[31m src/components/dictation/__tests__/dictation-session-escape.test.tsx[2m > [22m받아쓰기 세션 Esc — 재생 중이면 정지만, 아니면 세션 닫기 (T-0510)[2m > [22m재생 중이 아니면 Esc → 세션 닫기 · 정지 호출 0[39m
+[31m     → expected 1 to be +0 // Object.is equality[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[1m[7m Failed Tests 4 [27m[22m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/components/dictation/__tests__/dictation-session-escape.test.tsx[2m > [22m받아쓰기 세션 Esc — 재생 중이면 정지만, 아니면 세션 닫기 (T-0510)[2m > [22m재생 중 Esc → 정지 1회 · 세션 그대로(router.push 0) · 화면 유지
+[31m[1mAssertionError[22m: expected [ '/dictate' ] to deeply equal [][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- Array [][39m
+[31m+ Array [[39m
+[31m+   "/dictate",[39m
+[31m+ ][39m
+
+[36m [2m❯[22m src/components/dictation/__tests__/dictation-session-escape.test.tsx:[2m181:22[22m[39m
+    [90m179| [39m    [35mconst[39m s [33m=[39m [35mawait[39m [34mstate[39m()
+    [90m180| [39m    [34mexpect[39m(s[33m.[39mstops)[33m.[39m[34mtoBe[39m([34m1[39m)
+    [90m181| [39m    [34mexpect[39m(s[33m.[39mpushes)[33m.[39m[34mtoEqual[39m([])
+    [90m   | [39m                     [31m^[39m
+    [90m182| [39m    [34mexpect[39m(([35mawait[39m page[33m.[39m[34mlocator[39m([32m'body'[39m)[33m.[39m[34mtextContent[39m())[33m![39m[33m.[39m[34mreplace[39m([36m/\s+/g[39m[33m,[39m…
+    [90m183| [39m  })
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/components/dictation/__tests__/dictation-session-escape.test.tsx[2m > [22m받아쓰기 세션 Esc — 재생 중이면 정지만, 아니면 세션 닫기 (T-0510)[2m > [22m입력창에 초점이 있어도 재생 중 Esc 는 정지만
+[31m[1mAssertionError[22m: expected [ '/dictate' ] to deeply equal [][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- Array [][39m
+[31m+ Array [[39m
+[31m+   "/dictate",[39m
+[31m+ ][39m
+
+[36m [2m❯[22m src/components/dictation/__tests__/dictation-session-escape.test.tsx:[2m193:22[22m[39m
+    [90m191| [39m    [35mconst[39m s [33m=[39m [35mawait[39m [34mstate[39m()
+    [90m192| [39m    [34mexpect[39m(s[33m.[39mstops)[33m.[39m[34mtoBe[39m([34m1[39m)
+    [90m193| [39m    [34mexpect[39m(s[33m.[39mpushes)[33m.[39m[34mtoEqual[39m([])
+    [90m   | [39m                     [31m^[39m
+    [90m194| [39m  })
+    [90m195| [39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/components/dictation/__tests__/dictation-session-escape.test.tsx[2m > [22m받아쓰기 세션 Esc — 재생 중이면 정지만, 아니면 세션 닫기 (T-0510)[2m > [22m정지 뒤 다시 Esc(재생 중 아님) → 셸이 세션을 닫는다(받아쓰기 홈)
+[31m[1mAssertionError[22m: expected 2 to be 1 // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 1[39m
+[31m+ 2[39m
+
+[36m [2m❯[22m src/components/dictation/__tests__/dictation-session-escape.test.tsx:[2m204:21[22m[39m
+    [90m202| [39m    [35mawait[39m [34msettle[39m()
+    [90m203| [39m    [35mconst[39m s [33m=[39m [35mawait[39m [34mstate[39m()
+    [90m204| [39m    [34mexpect[39m(s[33m.[39mstops)[33m.[39m[34mtoBe[39m([34m1[39m)
+    [90m   | [39m                    [31m^[39m
+    [90m205| [39m    [34mexpect[39m(s[33m.[39mpushes)[33m.[39m[34mtoEqual[39m([[32m'/dictate'[39m])
+    [90m206| [39m  })
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/components/dictation/__tests__/dictation-session-escape.test.tsx[2m > [22m받아쓰기 세션 Esc — 재생 중이면 정지만, 아니면 세션 닫기 (T-0510)[2m > [22m재생 중이 아니면 Esc → 세션 닫기 · 정지 호출 0
+[31m[1mAssertionError[22m: expected 1 to be +0 // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 0[39m
+[31m+ 1[39m
+
+[36m [2m❯[22m src/components/dictation/__tests__/dictation-session-escape.test.tsx:[2m212:21[22m[39m
+    [90m210| [39m    [35mawait[39m [34msettle[39m()
+    [90m211| [39m    [35mconst[39m s [33m=[39m [35mawait[39m [34mstate[39m()
+    [90m212| [39m    [34mexpect[39m(s[33m.[39mstops)[33m.[39m[34mtoBe[39m([34m0[39m)
+    [90m   | [39m                    [31m^[39m
+    [90m213| [39m    [34mexpect[39m(s[33m.[39mpushes)[33m.[39m[34mtoEqual[39m([[32m'/dictate'[39m])
+    [90m214| [39m  })
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯[22m[39m
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m4 failed[39m[22m[2m | [22m[1m[32m1 passed[39m[22m[2m | [22m[33m1 skipped[39m[90m (6)[39m
+[2m   Start at [22m 23:12:04
+[2m   Duration [22m 3.96s[2m (transform 45ms, setup 0ms, collect 347ms, tests 2.75s, environment 0ms, prepare 151ms)[22m
+
