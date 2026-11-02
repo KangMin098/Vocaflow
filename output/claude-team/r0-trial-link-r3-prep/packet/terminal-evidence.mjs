@@ -61,9 +61,12 @@ export function sanitizeCounts(counts) {
   }
 }
 
+/** 러너의 B 로그인 단계 이름(LOGIN_B)은 흐름 단계 B 로 정규화한다 — 러너 · 종료 증거 · 검증기가 같은 함수를 쓴다 */
+export const canonicalPhase = (p) => (p === 'LOGIN_B' ? 'B' : p)
+
 /** 멈춘 단계 이후 단계 목록 — NOT_RUN */
 export function notRunAfter(stopPhase) {
-  const i = FLOW.indexOf(stopPhase)
+  const i = FLOW.indexOf(canonicalPhase(stopPhase))
   if (i < 0) return [...FLOW]
   return FLOW.slice(i + 1)
 }
@@ -92,7 +95,7 @@ export async function finalizeTerminal(proof, { cleanup, counts, now = () => new
   proof.finished_at = now().toISOString()
   proof.counts = sanitizeCounts(counts?.() ?? null)
   const stopped = proof.status !== 'BROWSER_FLOW_PASS_AWAIT_DB_VERIFY'
-  proof.flow = { stopped_at: stopped ? (proof.stop?.phase ?? 'UNKNOWN') : null, not_run: stopped ? notRunAfter(proof.stop?.phase) : [] }
+  proof.flow = { stopped_at: stopped ? (canonicalPhase(proof.stop?.phase) ?? 'UNKNOWN') : null, not_run: stopped ? notRunAfter(proof.stop?.phase) : [] }
   // R3 F01: a stop before the preflight span ran is recorded truthfully — NOT_RUN for PREARM, UNKNOWN when the phase itself is unknown
   if (stopped && (proof.preflight?.length ?? 0) === 0) proof.preflight_status = proof.stop?.phase === 'PREARM' ? 'NOT_RUN' : 'UNKNOWN'
   return proof

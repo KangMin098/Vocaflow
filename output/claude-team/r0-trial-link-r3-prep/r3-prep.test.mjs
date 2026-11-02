@@ -298,3 +298,24 @@ test('F02 넘침: 소유 +2 · 음수 · 상한 초과 · 삭제는 단계와 �
     assert.equal(verifyCore({ scope, before, after: partialAfter(before, 1, { fit_trial_records: { del: 1 } }), run: stopAt(phase) }).verdict, 'PARTIAL_STOP_BOUND_VIOLATION', phase + ' del')
   }
 })
+
+test('B 로그인 단계: 러너의 실제 단계 값(LOGIN_${actor} 정규화)이 흐름 B 로 인식되고 NOT_RUN 은 실제로 안 된 단계만', async () => {
+  const { canonicalPhase } = await import('./packet/terminal-evidence.mjs')
+  const r3 = fs.readFileSync(path.join(PKT, 'run.pilot.mjs'), 'utf8')
+  // 러너가 로그인 단계를 정규화해서 설정한다(정규화 전 원시 값도 같은 결과)
+  assert.ok(r3.includes('phase = canonicalPhase(`LOGIN_${actor}`)'))
+  const runnerB = canonicalPhase(`LOGIN_${'B'}`)
+  assert.equal(runnerB, 'B')
+  assert.equal(canonicalPhase('LOGIN_A'), 'LOGIN_A')
+  for (const raw of [runnerB, 'LOGIN_B']) {
+    const proof = { status: 'STOPPED_EVIDENCE_REQUIRED_NO_RETRY', stop: { phase: raw }, preflight: [{ name: 'x', pass: true }] }
+    await finalizeTerminal(proof, { cleanup: async () => {}, counts: () => null })
+    assert.deepEqual(proof.flow, { stopped_at: 'B', not_run: ['WITHDRAW_A', 'RESULT_A', 'BUDGET'] })
+    const before = baseBefore()
+    const run = r2Run({ stop: { phase: raw }, flow: proof.flow, counts: { ...r2Run().counts, auth_password_grants: { A: 1, B: 1 } } })
+    const v = verifyCore({ scope, before, after: partialAfter(before, 1), run })
+    assert.equal(v.verdict, 'PARTIAL_STOP_BOUNDS_HELD_FLOW_NOT_COMPLETED', raw)
+    assert.equal(v.stopped_at, 'B')
+    assert.equal(verifyCore({ scope, before, after: partialAfter(before, 2), run }).verdict, 'PARTIAL_STOP_BOUND_VIOLATION')
+  }
+})

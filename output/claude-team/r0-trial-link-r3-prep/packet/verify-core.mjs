@@ -6,6 +6,8 @@
 //     결코 PASS_BOUNDED_LOOPBACK_PILOT 이 되지 않는다. 실패한 · 관측 못 한 불변식을 느슨하게 만들지 않는다.
 //   시각 규칙: before.taken_at ≤ started_at, after.taken_at ≥ finished_at + 5 s — 둘 다 없으면 실패.
 
+import { canonicalPhase } from './terminal-evidence.mjs'
+
 const ZERO = { ins: 0, upd: 0, del: 0 }
 
 export function verifyCore({ scope, before, after, run }) {
@@ -48,7 +50,7 @@ export function verifyCore({ scope, before, after, run }) {
   } else {
     // R3 F02: owned-record bound is phase-specific. Before CLAIM: 0. From CLAIM until the withdraw is confirmed (CLAIM · B · WITHDRAW_A): <= 1
     //   (a stop after claim but before withdraw legitimately leaves A's one record owned). After the confirmed withdraw (RESULT_A · BUDGET) and unknown phases: 0.
-    const stopPhase = run.stop?.phase ?? 'UNKNOWN'
+    const stopPhase = canonicalPhase(run.stop?.phase) ?? 'UNKNOWN'
     const ownedMax = ['CLAIM', 'B', 'WITHDRAW_A'].includes(stopPhase) ? 1 : 0
     const ownedDelta = after.fit_trial_rows.records_owned - before.fit_trial_rows.records_owned
     ck(`fit_trial owned records delta in [0, ${ownedMax}] for stop phase ${stopPhase}; withdrawn claims <= 1 (partial bound)`,
@@ -81,7 +83,7 @@ export function verifyCore({ scope, before, after, run }) {
     request_id: scope.request_id,
     verdict,
     full_flow: full,
-    stopped_at: full ? null : (run.stop?.phase ?? 'UNKNOWN'),
+    stopped_at: full ? null : (canonicalPhase(run.stop?.phase) ?? 'UNKNOWN'),
     not_run: full ? [] : (run.flow?.not_run ?? ['UNKNOWN']),
     http: run.http ?? [],
     d2_applied: d2,

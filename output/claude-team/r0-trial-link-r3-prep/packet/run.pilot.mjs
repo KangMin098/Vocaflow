@@ -21,7 +21,7 @@ import { attestServed, budgetsExact, createPolicy, sha } from './collector.pilot
 import { runPreflightStages } from './preflight-stages.mjs'
 import { deviations, snapshot } from './pilot-tsconfig-owned.mjs'
 // R3: terminal evidence on every executed path (closed HTTP status/code, sanitized counters, finished_at after owned cleanup)
-import { PREARM_CODES, SERVER_ERROR_CODES, UNKNOWN, finalizeTerminal, observeHttp, prearmChecks } from './terminal-evidence.mjs'
+import { PREARM_CODES, SERVER_ERROR_CODES, UNKNOWN, canonicalPhase, finalizeTerminal, observeHttp, prearmChecks } from './terminal-evidence.mjs'
 
 const HERE = path.dirname(fileURLToPath(import.meta.url))
 // Isolated source: a detached checkout frozen at scope.source_head. Private config stays in main-serving and is read into memory only.
@@ -217,7 +217,7 @@ try {
 
   // 2. A login 1 (normal password grant) via the saved-notice link → /login?next=/fit/link
   async function login(page, actorLabel, actor) {
-    phase = `LOGIN_${actor}`
+    phase = canonicalPhase(`LOGIN_${actor}`) // LOGIN_A stays; B's login is the flow phase B
     await page.locator('input[type=email]').fill(accounts[`VFC_STORY_DEV_LEARNER_${actor}_EMAIL`])
     await page.locator('input[type=password]').fill(accounts[`VFC_STORY_DEV_LEARNER_${actor}_PASSWORD`])
     actorLabel.current = actor
