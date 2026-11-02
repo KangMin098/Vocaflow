@@ -1,0 +1,2 @@
+real Auth/DB/lookup_word_meaning RPC: NOT_RUN (lookupWord double only).
+screen reader announcement: NOT_RUN (aria-busy/aria-live present, not exercised with AT).

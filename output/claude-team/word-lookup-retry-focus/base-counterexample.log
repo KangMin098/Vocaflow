@@ -1,0 +1,57 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+◇ injected env (0) from ..\..\.env.local // tip: ◈ encrypted .env [www.dotenvx.com]
+◇ injected env (0) from .env.local // tip: ⌘ custom filepath { path: '/custom/path/.env' }
+
+[7m[1m[36m RUN [39m[22m[27m [36mv1.6.1[39m [90mD:/workspace/vocaflow-lookup-retry-focus/apps/web[39m
+
+ [33m❯[39m src/components/library/reader/__tests__/word-lookup-retry-focus.test.tsx [2m ([22m[2m5 tests[22m [2m|[22m [31m2 failed[39m[2m)[22m[33m 3943[2mms[22m[39m
+[31m   [33m❯[31m src/components/library/reader/__tests__/word-lookup-retry-focus.test.tsx[2m > [22mWordLookupPopover — 뜻 다시 불러오기 뒤 키보드 초점(비모달)[2m > [22m(a) 실패 → 「뜻 다시 불러오기」 Enter → 단추가 사라져도 초점은 창(body 아님) · 창은 열린 채[39m
+[31m     → expected 'body' to be 'dialog' // Object.is equality[39m
+[31m   [33m❯[31m src/components/library/reader/__tests__/word-lookup-retry-focus.test.tsx[2m > [22mWordLookupPopover — 뜻 다시 불러오기 뒤 키보드 초점(비모달)[2m > [22m(b) 다시 읽기가 풀리면 뜻이 보이고 초점은 창 안 · Tab 이 창 안 조작(발음 · 닫기)에 닿는다[39m
+[31m     → expected 'body' to be 'dialog' // Object.is equality[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[1m[7m Failed Tests 2 [27m[22m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/components/library/reader/__tests__/word-lookup-retry-focus.test.tsx[2m > [22mWordLookupPopover — 뜻 다시 불러오기 뒤 키보드 초점(비모달)[2m > [22m(a) 실패 → 「뜻 다시 불러오기」 Enter → 단추가 사라져도 초점은 창(body 아님) · 창은 열린 채
+[31m[1mAssertionError[22m: expected 'body' to be 'dialog' // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- dialog[39m
+[31m+ body[39m
+
+[36m [2m❯[22m src/components/library/reader/__tests__/word-lookup-retry-focus.test.tsx:[2m156:28[22m[39m
+    [90m154| [39m    [90m// 효과 안의 상태 갱신은 다음 렌더에 반영된다 — 「찾는 중…」이 그[39m…
+    [90m155| [39m    [35mawait[39m page[33m.[39m[34mlocator[39m([32m'[role="dialog"]'[39m)[33m.[39m[34mgetByText[39m([32m'찾는 중…'[39m)[33m.[39m[34mwaitFo[39m…
+    [90m156| [39m    [34mexpect[39m([35mawait[39m [34mactive[39m())[33m.[39m[34mtoBe[39m([32m'dialog'[39m)
+    [90m   | [39m                           [31m^[39m
+    [90m157| [39m    [34mexpect[39m([35mawait[39m page[33m.[39m[34mevaluate[39m(() [33m=>[39m (window [35mas[39m unknown [35mas[39m [33mW[39m)[33m.[39m__closes…
+    [90m158| [39m  })
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/components/library/reader/__tests__/word-lookup-retry-focus.test.tsx[2m > [22mWordLookupPopover — 뜻 다시 불러오기 뒤 키보드 초점(비모달)[2m > [22m(b) 다시 읽기가 풀리면 뜻이 보이고 초점은 창 안 · Tab 이 창 안 조작(발음 · 닫기)에 닿는다
+[31m[1mAssertionError[22m: expected 'body' to be 'dialog' // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- dialog[39m
+[31m+ body[39m
+
+[36m [2m❯[22m src/components/library/reader/__tests__/word-lookup-retry-focus.test.tsx:[2m167:28[22m[39m
+    [90m165| [39m    [35mawait[39m [34mresolve[39m([34m1[39m[33m,[39m [34mfound[39m([32m'resilient'[39m[33m,[39m [32m'회복력 있는'[39m))
+    [90m166| [39m    [34mexpect[39m([35mawait[39m page[33m.[39m[34mgetByText[39m([32m'회복력 있는'[39m)[33m.[39m[34mcount[39m())[33m.[39m[34mtoBeGreaterTha[39m…
+    [90m167| [39m    [34mexpect[39m([35mawait[39m [34mactive[39m())[33m.[39m[34mtoBe[39m([32m'dialog'[39m)
+    [90m   | [39m                           [31m^[39m
+    [90m168| [39m    [35mawait[39m page[33m.[39mkeyboard[33m.[39m[34mpress[39m([32m'Tab'[39m)
+    [90m169| [39m    [34mexpect[39m([35mawait[39m [34mactive[39m())[33m.[39m[34mtoBe[39m([32m'inside'[39m)
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯[22m[39m
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m2 failed[39m[22m[2m | [22m[1m[32m3 passed[39m[22m[90m (5)[39m
+[2m   Start at [22m 18:41:37
+[2m   Duration [22m 5.72s[2m (transform 63ms, setup 1ms, collect 549ms, tests 3.94s, environment 0ms, prepare 402ms)[22m
+
