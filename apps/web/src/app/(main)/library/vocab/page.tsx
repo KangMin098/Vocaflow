@@ -24,11 +24,47 @@ export const metadata = {
 
 export const dynamic = 'force-dynamic' // 로그인 상태/구독 상태가 사용자별로 다름
 
+/**
+ * 신원 조회 — 세션이 없을 뿐(AuthSessionMissingError)이면 비로그인, 그 밖의 오류 · 거부는 「누구인지 모름」(T-0447).
+ *   모름을 비로그인처럼 그리면 로그인한 학습자에게 「구독 0 · 미진단」을 말하고 구독 단추가 로그인으로 보낸다.
+ */
+async function readViewer(
+  supabase: Awaited<ReturnType<typeof createClient>>,
+): Promise<{ state: 'user'; user: { id: string } } | { state: 'guest' } | { state: 'unavailable' }> {
+  try {
+    const { data, error } = await supabase.auth.getUser()
+    if (error && error.name !== 'AuthSessionMissingError') return { state: 'unavailable' }
+    return data.user ? { state: 'user', user: { id: data.user.id } } : { state: 'guest' }
+  } catch {
+    return { state: 'unavailable' }
+  }
+}
+
+/** 신원을 확인하지 못한 단어장 — 구독 · 진단 · 추천을 읽지 않고, 같은 화면을 다시 여는 링크만 준다(자동 재시도 없음) */
+function LibraryVocabUnavailable() {
+  return (
+    <div className="mx-auto w-full max-w-3xl px-s-4 py-s-8 lg:px-s-6">
+      <section role="status" className="rounded-xl border border-bd bg-bg px-s-5 py-s-5">
+        <h1 className="font-display text-lg font-semibold text-t1">공용 단어장을 불러오지 못했어요</h1>
+        <p className="mt-s-2 break-keep font-body text-sm leading-relaxed text-t2">
+          로그인 상태를 확인하지 못해서 내 구독과 추천을 알 수 없어요. 구독이나 추천이 없다는 뜻은 아니에요 — 잠시 뒤 다시 열어 주세요.
+        </p>
+        <a
+          href="/library/vocab"
+          className="mt-s-4 inline-flex min-h-11 items-center rounded-md bg-p px-s-4 font-display text-sm font-semibold text-[var(--on-p)] transition-colors duration-normal hover:bg-p-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-p focus-visible:ring-offset-2"
+        >
+          다시 열기
+        </a>
+      </section>
+    </div>
+  )
+}
+
 export default async function LibraryVocabPage() {
   const supabase = await createClient()
-  const {
-    data: { user },
-  } = await supabase.auth.getUser()
+  const viewer = await readViewer(supabase)
+  if (viewer.state === 'unavailable') return <LibraryVocabUnavailable />
+  const user = viewer.state === 'user' ? viewer.user : null
 
   const [sets, subscribedSet] = await Promise.all([
     fetchPublishedSets(supabase),

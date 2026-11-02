@@ -1,0 +1,20 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+◇ injected env (0) from ..\..\.env.local // tip: ⌘ multiple files { path: ['.env.local', '.env'] }
+◇ injected env (0) from .env.local // tip: ⌘ override existing { override: true }
+
+[7m[1m[36m RUN [39m[22m[27m [36mv1.6.1[39m [90mD:/workspace/vocaflow-library-vocab-auth/apps/web[39m
+
+[90mstdout[2m | src/app/(main)/library/vocab/__tests__/page-auth-read.test.tsx[2m > [22m[2m공용 단어장 신원 조회 실패 패널 — 실제 앱 CSS · PC[2m > [22m[2m1280px — 다시 열기 44px 이상 · Tab 포커스 링 · 가로 넘침 없음[22m[39m
+[pc 1280] {"href":"/library/vocab","h":44,"w":92.921875,"ring":true,"overflow":false}
+
+[90mstdout[2m | src/app/(main)/library/vocab/__tests__/page-auth-read.test.tsx[2m > [22m[2m공용 단어장 신원 조회 실패 패널 — 실제 앱 CSS · PC[2m > [22m[2m1440px — 다시 열기 44px 이상 · Tab 포커스 링 · 가로 넘침 없음[22m[39m
+[pc 1440] {"href":"/library/vocab","h":44,"w":92.921875,"ring":true,"overflow":false}
+
+ [32m✓[39m src/app/(main)/library/vocab/__tests__/page-auth-read.test.tsx [2m ([22m[2m6 tests[22m[2m)[22m[33m 2553[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m6 passed[39m[22m[90m (6)[39m
+[2m   Start at [22m 18:09:05
+[2m   Duration [22m 3.58s[2m (transform 221ms, setup 0ms, collect 489ms, tests 2.55s, environment 0ms, prepare 181ms)[22m
+
+exit=0
