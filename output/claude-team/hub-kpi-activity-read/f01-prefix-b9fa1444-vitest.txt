@@ -1,0 +1,31 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+◇ injected env (0) from ..\..\.env.local // tip: ◈ secrets for agents [www.dotenvx.com]
+◇ injected env (0) from .env.local // tip: ⌘ enable debugging { debug: true }
+
+[7m[1m[36m RUN [39m[22m[27m [36mv1.6.1[39m [90mD:/workspace/vocaflow-hub-kpi/apps/web[39m
+
+ [33m❯[39m src/lib/learner/__tests__/growth-activity-unavailable.test.ts [2m ([22m[2m8 tests[22m [2m|[22m [31m1 failed[39m[2m)[22m[90m 25[2mms[22m[39m
+[31m   [33m❯[31m src/lib/learner/__tests__/growth-activity-unavailable.test.ts[2m > [22mgrowth-stats — 활동 기록 읽기 실패 표시 (T-0409)[2m > [22m오류 없이 data 가 {} (배열 아닌 객체) → 던지지 않고 activityUnavailable true[39m
+[31m     → (activityRows ?? []) is not iterable[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[1m[7m Failed Tests 1 [27m[22m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/lib/learner/__tests__/growth-activity-unavailable.test.ts[2m > [22mgrowth-stats — 활동 기록 읽기 실패 표시 (T-0409)[2m > [22m오류 없이 data 가 {} (배열 아닌 객체) → 던지지 않고 activityUnavailable true
+[31m[1mTypeError[22m: (activityRows ?? []) is not iterable[39m
+[36m [2m❯[22m Module.<anonymous> src/lib/learner/growth-stats.ts:[2m121:36[22m[39m
+    [90m119| [39m  [90m// ── 28일 활동 (빈 날 0 채움) ──[39m
+    [90m120| [39m  [35mconst[39m byDate [33m=[39m [35mnew[39m [33mMap[39m[33m<[39mstring[33m,[39m { minutes[33m:[39m number[33m;[39m words[33m:[39m number[33m;[39m rev…
+    [90m121| [39m  [35mfor[39m ([35mconst[39m r [35mof[39m (activityRows [33m??[39m []) [35mas[39m [33mArray[39m[33m<[39m{
+    [90m   | [39m                                   [31m^[39m
+    [90m122| [39m    date[33m:[39m string
+    [90m123| [39m    total_minutes[33m:[39m number [33m|[39m [35mnull[39m
+[90m [2m❯[22m src/lib/learner/__tests__/growth-activity-unavailable.test.ts:[2m68:15[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯[22m[39m
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m7 passed[39m[22m[90m (8)[39m
+[2m   Start at [22m 15:47:02
+[2m   Duration [22m 5.50s[2m (transform 379ms, setup 0ms, collect 823ms, tests 25ms, environment 0ms, prepare 452ms)[22m
+
+EXIT=1

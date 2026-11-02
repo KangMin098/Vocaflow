@@ -118,7 +118,9 @@ export const fetchGrowthStats = cache(async (): Promise<GrowthStats | null> => {
 
   // ── 28일 활동 (빈 날 0 채움) ──
   const byDate = new Map<string, { minutes: number; words: number; reviews: number }>()
-  for (const r of (activityRows ?? []) as Array<{
+  // 배열이 아닌 값({} 등)은 순회하지 않고 activityUnavailable 로 넘긴다
+  const activityList: unknown[] = Array.isArray(activityRows) ? activityRows : []
+  for (const r of activityList as Array<{
     date: string
     total_minutes: number | null
     total_words: number | null

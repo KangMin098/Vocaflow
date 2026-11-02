@@ -63,6 +63,12 @@ describe('growth-stats — 활동 기록 읽기 실패 표시 (T-0409)', () => {
     createClient.mockResolvedValue(client({ data: null, error: null }))
     expect((await fetchGrowthStats())?.activityUnavailable).toBe(true)
   })
+  it('오류 없이 data 가 {} (배열 아닌 객체) → 던지지 않고 activityUnavailable true', async () => {
+    createClient.mockResolvedValue(client({ data: {}, error: null }))
+    const g = await fetchGrowthStats()
+    expect(g?.activityUnavailable).toBe(true)
+    expect(g?.streak).toBe(0)
+  })
   it('조회 성공 0행(정말 기록 없음) → false, 연속 0 은 그대로', async () => {
     createClient.mockResolvedValue(client({ data: [], error: null }))
     const g = await fetchGrowthStats()
