@@ -6,6 +6,8 @@
 //
 // 책 제목은 SessionFrame 리소스 브레드크럼이 이미 표시 → 여기선 반복 X (중복 제거).
 // 기존 full-width <nav> 챕터 바 + 90+개 챕터 chip 폭발을 이 1행으로 대체.
+// T-0472 — 챕터 선택은 44px · 키보드 초점은 보이는 고리. 화살표 · 바로가기의 확장 터치 영역(after -6px)이 이웃과 겹치지 않게
+//   간격을 넓힌다(화살표↔선택 8px · 바로가기끼리 12px).
 
 'use client'
 
@@ -45,7 +47,7 @@ export function BrowseSourceBar({
   return (
     <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 rounded-[var(--r-lg)] border border-[var(--bd)] bg-gradient-to-r from-[var(--bg2)] to-[var(--bg)] px-2 py-2">
       {/* ── 챕터 네비게이터 ── */}
-      <div className="flex min-w-0 items-center gap-1">
+      <div className="flex min-w-0 items-center gap-2">
         <NavArrow
           dir="prev"
           disabled={!prev}
@@ -62,7 +64,7 @@ export function BrowseSourceBar({
               const ch = chapters.find((c) => c.id === e.target.value)
               if (ch) onGoToChapter(ch)
             }}
-            className="h-8 max-w-[200px] cursor-pointer appearance-none truncate rounded-[var(--r-md)] border border-[var(--bd)] bg-[var(--bg)] bg-[url('data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%2210%22%20height=%2210%22%20viewBox=%220%200%2024%2024%22%20fill=%22none%22%20stroke=%22%23A1A1AA%22%20stroke-width=%222.5%22%3E%3Cpolyline%20points=%226%209%2012%2015%2018%209%22/%3E%3C/svg%3E')] bg-[right_9px_center] bg-no-repeat pl-3 pr-7 font-display text-[12.5px] font-[700] tracking-[-0.01em] text-[var(--t1)] focus:border-[var(--bdf)] focus:outline-none"
+            className="h-11 min-h-[44px] max-w-[200px] cursor-pointer appearance-none truncate rounded-[var(--r-md)] border border-[var(--bd)] bg-[var(--bg)] bg-[url('data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%2210%22%20height=%2210%22%20viewBox=%220%200%2024%2024%22%20fill=%22none%22%20stroke=%22%23A1A1AA%22%20stroke-width=%222.5%22%3E%3Cpolyline%20points=%226%209%2012%2015%2018%209%22/%3E%3C/svg%3E')] bg-[right_9px_center] bg-no-repeat pl-3 pr-7 font-display text-[12.5px] font-[700] tracking-[-0.01em] text-[var(--t1)] focus:border-[var(--bdf)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--p)] focus-visible:ring-offset-1"
           >
             {chapters.map((c) => (
               <option key={c.id} value={c.id}>
@@ -88,7 +90,7 @@ export function BrowseSourceBar({
       </div>
 
       {/* ── 소스 바로가기 ── */}
-      <div className="flex shrink-0 items-center gap-2">
+      <div className="flex shrink-0 items-center gap-3">
         {currentTextId && (
           <SourceLink
             href={`/text/${currentTextId}?mode=read`}
@@ -127,7 +129,7 @@ function NavArrow({
       disabled={disabled}
       aria-label={label}
       title={label}
-      className="relative after:absolute after:-inset-[6px] after:content-[''] flex h-8 w-8 shrink-0 items-center justify-center rounded-[var(--r-md)] text-[var(--t2)] transition-colors hover:bg-[var(--bg2)] hover:text-[var(--t1)] disabled:cursor-not-allowed disabled:opacity-30 disabled:hover:bg-transparent"
+      className="relative after:absolute after:-inset-[6px] after:content-[''] flex h-8 w-8 shrink-0 items-center justify-center rounded-[var(--r-md)] text-[var(--t2)] transition-colors hover:bg-[var(--bg2)] hover:text-[var(--t1)] disabled:cursor-not-allowed disabled:opacity-30 disabled:hover:bg-transparent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--p)]"
     >
       {dir === 'prev' ? <ChevronLeft size={16} aria-hidden /> : <ChevronRight size={16} aria-hidden />}
     </button>
@@ -151,7 +153,7 @@ function SourceLink({
     <Link
       href={href}
       title={title}
-      className={`relative after:absolute after:-inset-[6px] after:content-[''] inline-flex h-8 items-center gap-2 rounded-[var(--r-md)] px-3 font-display text-[12px] font-[700] transition-all ${
+      className={`relative after:absolute after:-inset-[6px] after:content-[''] inline-flex h-8 items-center gap-2 rounded-[var(--r-md)] px-3 font-display text-[12px] font-[700] transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--p)] ${
         primary
           ? 'bg-[var(--ju)] text-[var(--on-ju)] hover:bg-[var(--ju-ink)]'
           : 'border border-[var(--bd)] bg-[var(--bg)] text-[var(--t2)] hover:bg-[var(--bg2)] hover:text-[var(--t1)]'
