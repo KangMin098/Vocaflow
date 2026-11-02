@@ -38,6 +38,8 @@ interface WordVaultStudyClientProps {
   mapBack?: string | null
   /** 지도에서 온 화면에서 단어 조회가 실패했다 — 「0개」 로 보이지 않게 따로 알린다 */
   loadFailed?: boolean
+  /** 단어 조회 실패 화면의 「다시 열기」 주소 — 페이지가 같은 범위로 다시 여는 주소를 넘긴다. 없으면 이 화면의 기본 경로(/wordvault/study · /wordvault/review — 이 구성 요소를 쓰는 두 라우트). 누를 때만 다시 연다(자동 재시도 없음). */
+  reopenHref?: string
   /** 서버가 단어를 읽은 사용자 — 평가 · 키보드 · 발음의 실행 시점 경계(StudyMode). 화면 경계는 페이지의 WordVaultViewerGate. */
   viewerId?: string | null
   /**
@@ -99,6 +101,7 @@ function StudyBody({
   backHref = '/wordvault',
   mapBack = null,
   loadFailed = false,
+  reopenHref,
   viewerId,
   source = null,
   articleContext = null,
@@ -149,7 +152,15 @@ function StudyBody({
         <h2 role="alert" className="mb-s-2 break-keep font-editorial text-[24px] font-[500] leading-snug tracking-[-0.015em] text-t1">
           단어를 불러오지 못했어요
         </h2>
-        <p className="mb-s-6 break-keep font-body text-sm text-t2">복습할 단어가 없다는 뜻이 아니에요. 잠시 뒤 다시 열어 주세요.</p>
+        <p className="mb-s-6 break-keep font-body text-sm text-t2">{screenName}할 단어가 없다는 뜻이 아니에요. 잠시 뒤 다시 열어 주세요.</p>
+        <Link
+          href={reopenHref ?? (mode === 'review' ? '/wordvault/review' : '/wordvault/study')}
+          prefetch={false}
+          data-testid="vocab-load-failed-reopen"
+          className="inline-flex min-h-[44px] items-center rounded-md bg-bg2 px-s-5 font-display text-[13px] font-semibold text-t1 no-underline transition-colors duration-normal hover:bg-bg3 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--p)]"
+        >
+          {screenName} 다시 열기
+        </Link>
       </div>
     )
   }

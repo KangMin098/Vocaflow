@@ -35,14 +35,14 @@ export default async function WordVaultReviewPage({ searchParams = {} }: { searc
   try {
     identity = await supabase.auth.getUser()
   } catch {
-    return <WordVaultStudyClient words={[]} mode="review" mapBack={mapBack} loadFailed />
+    return <WordVaultStudyClient words={[]} mode="review" mapBack={mapBack} reopenHref={reopenHref} loadFailed />
   }
   const {
     data: { user },
     error: authError,
   } = identity
   if (authError && authError.name !== 'AuthSessionMissingError') {
-    return <WordVaultStudyClient words={[]} mode="review" mapBack={mapBack} loadFailed />
+    return <WordVaultStudyClient words={[]} mode="review" mapBack={mapBack} reopenHref={reopenHref} loadFailed />
   }
 
   if (!user) {
@@ -55,7 +55,7 @@ export default async function WordVaultReviewPage({ searchParams = {} }: { searc
     rows = await fetchStudyVocabularies(supabase, user.id)
   } catch (e) {
     if (!mapBack) throw e
-    return <WordVaultStudyClient words={[]} mode="review" mapBack={mapBack} loadFailed />
+    return <WordVaultStudyClient words={[]} mode="review" mapBack={mapBack} reopenHref={reopenHref} loadFailed />
   }
   const words: BrowseWord[] = rows.map((r, i) => vocabRowToWord(r, i))
 
