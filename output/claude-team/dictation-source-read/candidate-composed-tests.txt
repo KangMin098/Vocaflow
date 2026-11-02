@@ -1,0 +1,40 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+◇ injected env (0) from ..\..\.env.local // tip: ⌘ multiple files { path: ['.env.local', '.env'] }
+◇ injected env (0) from .env.local // tip: ⌘ multiple files { path: ['.env.local', '.env'] }
+
+[7m[1m[36m RUN [39m[22m[27m [36mv1.6.1[39m [90mD:/workspace/vocaflow-dictation-source/apps/web[39m
+
+[90mstderr[2m | src/lib/dictation/__tests__/source-read-error.test.ts[2m > [22m[2m실제 설정 화면 + 실제 resolver — 읽기 실패는 다시 시도, 행 없음은 missing[2m > [22m[2mtexts 읽기 실패 → 실패 alert + [다시 시도], missing 문구 없음, 자동 재조회 없음[22m[39m
+[Dictation] 설정 로드 실패: DictationSourceReadError: dictation source read failed: texts
+    at resolveTextSource [90m(D:\workspace\vocaflow-dictation-source\apps\web\[39msrc\lib\dictation\source.ts:265:20[90m)[39m {
+  table: [32m'texts'[39m
+}
+
+[90mstderr[2m | src/lib/dictation/__tests__/source-read-error.test.ts[2m > [22m[2m실제 설정 화면 + 실제 resolver — 읽기 실패는 다시 시도, 행 없음은 missing[2m > [22m[2mshared_word_sets 읽기 실패 → 실패 alert + [다시 시도], missing 문구 없음, 자동 재조회 없음[22m[39m
+[Dictation] 설정 로드 실패: DictationSourceReadError: dictation source read failed: shared_word_sets
+    at resolveSetSource [90m(D:\workspace\vocaflow-dictation-source\apps\web\[39msrc\lib\dictation\source.ts:351:23[90m)[39m {
+  table: [32m'shared_word_sets'[39m
+}
+
+[90mstderr[2m | src/lib/dictation/__tests__/source-read-error.test.ts[2m > [22m[2m실제 설정 화면 + 실제 resolver — 읽기 실패는 다시 시도, 행 없음은 missing[2m > [22m[2mshared_words 읽기 실패 → 실패 alert + [다시 시도], missing 문구 없음, 자동 재조회 없음[22m[39m
+[Dictation] 설정 로드 실패: DictationSourceReadError: dictation source read failed: shared_words
+    at resolveSetSource [90m(D:\workspace\vocaflow-dictation-source\apps\web\[39msrc\lib\dictation\source.ts:367:20[90m)[39m
+    at async Promise.all (index 0)
+    at [90mD:\workspace\vocaflow-dictation-source\apps\web\[39msrc\components\dictation\DictationSetupClient.tsx:126:38 {
+  table: [32m'shared_words'[39m
+}
+
+[90mstderr[2m | src/lib/dictation/__tests__/source-read-error.test.ts[2m > [22m[2m실제 설정 화면 + 실제 resolver — 읽기 실패는 다시 시도, 행 없음은 missing[2m > [22m[2m명시적 [다시 시도] 한 번 → 같은 좌표로 다시 읽어 ready[22m[39m
+[Dictation] 설정 로드 실패: DictationSourceReadError: dictation source read failed: texts
+    at resolveTextSource [90m(D:\workspace\vocaflow-dictation-source\apps\web\[39msrc\lib\dictation\source.ts:265:20[90m)[39m {
+  table: [32m'texts'[39m
+}
+
+ [32m✓[39m src/lib/dictation/__tests__/source-read-error.test.ts [2m ([22m[2m13 tests[22m[2m)[22m[33m 3967[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m13 passed[39m[22m[90m (13)[39m
+[2m   Start at [22m 15:51:54
+[2m   Duration [22m 5.96s[2m (transform 388ms, setup 0ms, collect 791ms, tests 3.97s, environment 0ms, prepare 276ms)[22m
+
+EXIT=0

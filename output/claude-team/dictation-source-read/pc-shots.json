@@ -1,0 +1,110 @@
+[
+  {
+    "table": "texts",
+    "width": 1280,
+    "focused": "다시 시도",
+    "focusOutline": true,
+    "btns": [
+      {
+        "t": "다시 시도",
+        "h": 44
+      },
+      {
+        "t": "다른 자료 고르기",
+        "h": 44
+      }
+    ],
+    "overflowX": false,
+    "alert": true
+  },
+  {
+    "table": "texts",
+    "width": 1440,
+    "focused": "다시 시도",
+    "focusOutline": true,
+    "btns": [
+      {
+        "t": "다시 시도",
+        "h": 44
+      },
+      {
+        "t": "다른 자료 고르기",
+        "h": 44
+      }
+    ],
+    "overflowX": false,
+    "alert": true
+  },
+  {
+    "table": "shared_word_sets",
+    "width": 1280,
+    "focused": "다시 시도",
+    "focusOutline": true,
+    "btns": [
+      {
+        "t": "다시 시도",
+        "h": 44
+      },
+      {
+        "t": "다른 자료 고르기",
+        "h": 44
+      }
+    ],
+    "overflowX": false,
+    "alert": true
+  },
+  {
+    "table": "shared_word_sets",
+    "width": 1440,
+    "focused": "다시 시도",
+    "focusOutline": true,
+    "btns": [
+      {
+        "t": "다시 시도",
+        "h": 44
+      },
+      {
+        "t": "다른 자료 고르기",
+        "h": 44
+      }
+    ],
+    "overflowX": false,
+    "alert": true
+  },
+  {
+    "table": "shared_words",
+    "width": 1280,
+    "focused": "다시 시도",
+    "focusOutline": true,
+    "btns": [
+      {
+        "t": "다시 시도",
+        "h": 44
+      },
+      {
+        "t": "다른 자료 고르기",
+        "h": 44
+      }
+    ],
+    "overflowX": false,
+    "alert": true
+  },
+  {
+    "table": "shared_words",
+    "width": 1440,
+    "focused": "다시 시도",
+    "focusOutline": true,
+    "btns": [
+      {
+        "t": "다시 시도",
+        "h": 44
+      },
+      {
+        "t": "다른 자료 고르기",
+        "h": 44
+      }
+    ],
+    "overflowX": false,
+    "alert": true
+  }
+]
