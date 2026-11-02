@@ -43,12 +43,42 @@ function kstToday(): string {
   return new Date(Date.now() + 9 * 3_600_000).toISOString().slice(0, 10)
 }
 
-export async function fetchManageOverview(): Promise<ManageOverview | null> {
+/**
+ * T-0413 — 로그인 조회 결과를 셋으로 가른다. 조회 실패(세션 없음이 아닌 오류 · 예외)는
+ * 「로그인하지 않음」이 아니다 — 화면이 비로그인 문구를 띄우지 않도록 따로 돌려준다.
+ */
+export type ManageOverviewResult =
+  | { kind: 'ok'; overview: ManageOverview }
+  | { kind: 'signed_out' }
+  | { kind: 'identity_unavailable' }
+
+export async function fetchManageOverviewResult(): Promise<ManageOverviewResult> {
   const client = await createClient()
-  const {
-    data: { user },
-  } = await client.auth.getUser()
-  if (!user) return null
+  let user: { id: string } | null = null
+  try {
+    const { data, error } = await client.auth.getUser()
+    user = data?.user ?? null
+    // 세션 없음(AuthSessionMissingError)만 확정 비로그인이다. 다른 오류는 「읽지 못함」 — 다른 조회를 하지 않는다
+    if (!user && error && (error as { name?: string }).name !== 'AuthSessionMissingError') {
+      return { kind: 'identity_unavailable' }
+    }
+  } catch {
+    return { kind: 'identity_unavailable' }
+  }
+  if (!user) return { kind: 'signed_out' }
+  return { kind: 'ok', overview: await readOverview(client, user) }
+}
+
+/** 기존 계약 — 성공이면 overview, 그 밖(비로그인 · 로그인 조회 실패)은 null */
+export async function fetchManageOverview(): Promise<ManageOverview | null> {
+  const r = await fetchManageOverviewResult()
+  return r.kind === 'ok' ? r.overview : null
+}
+
+async function readOverview(
+  client: Awaited<ReturnType<typeof createClient>>,
+  user: { id: string },
+): Promise<ManageOverview> {
 
   const lc = client as unknown as SupabaseClient
   const [{ data: profile, error: profileErr }, { data: stats }, { data: today }, { data: report, error: reportErr }, planSnap] =
