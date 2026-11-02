@@ -32,7 +32,7 @@ export function weeksAgo(weekStartIso: string): number {
 function ReadFailed({ card, what }: { card: 'level' | 'plan' | 'report'; what: string }) {
   return (
     <p role="alert" data-read-failed={card} className="break-keep font-body text-[13px] text-[var(--t1)]">
-      {what}을(를) 불러오지 못했어요. 없는 것이 아니라 이번에 읽지 못한 거예요.
+      {what} 불러오지 못했어요. 없는 것이 아니라 이번에 읽지 못한 거예요.
     </p>
   )
 }
@@ -56,7 +56,7 @@ export function ManageSection({ overview }: { overview: ManageOverview }) {
           alert={undiagnosed}
         >
           {failed.level ? (
-            <ReadFailed card="level" what="현재 수준" />
+            <ReadFailed card="level" what="현재 수준을" />
           ) : overview.vLevel ? (
             <p className="font-body text-[13px] text-[var(--t2)]">
               현재 수준{' '}
@@ -79,7 +79,7 @@ export function ManageSection({ overview }: { overview: ManageOverview }) {
           cta={failed.plan ? '계획 보기' : overview.plan ? '계획 수정' : '계획 세우기'}
         >
           {failed.plan ? (
-            <ReadFailed card="plan" what="학습 계획" />
+            <ReadFailed card="plan" what="학습 계획을" />
           ) : overview.plan ? (
             <p className="font-body text-[13px] text-[var(--t2)]">
               자료{' '}
@@ -109,7 +109,7 @@ export function ManageSection({ overview }: { overview: ManageOverview }) {
               현재 리포트로 읽는다 — 화면은 멀쩡하고 에러도 없다. 몇 주 전인지 함께
               말하면 낡았다는 사실이 화면에서 드러난다. */}
           {failed.report ? (
-            <ReadFailed card="report" what="최근 리포트" />
+            <ReadFailed card="report" what="최근 리포트를" />
           ) : overview.latestReport ? (
             <p className="font-body text-[13px] text-[var(--t2)]">
               {fmtKDate(overview.latestReport.week_start)} 주 · 단어{' '}
