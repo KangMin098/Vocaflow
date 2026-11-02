@@ -3,11 +3,11 @@
 // 극성 반전 · 범위 과대 · 낱말 재사용을 대조한다. 공개 전 채점 없음, 해설은 학습자가 요청할 때만.
 'use client'
 
-import { useMemo, useState, type ReactNode } from 'react'
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import type { JudgmentToolProps, RevealData } from '@/lib/csat/judgment/types'
 import {
   candidatesOf, choiceOfCombo, compareWithReveal, flagsOf, initialState, keyOf, link, linksOf, parseChoices, pick, setPolarity,
-  summaryParts, summarySource, type Flag, type Polarity, type Relation, type Slot,
+  summaryCompare, summaryParts, summarySnapshotOnRequest, summarySource, type Flag, type SummaryState, type Polarity, type Relation, type Slot,
 } from '@/lib/csat/judgment/r-summary'
 import { EvidencePassage } from './EvidencePassage'
 import { JudgmentShell, judgmentStyles as js } from './JudgmentShell'
@@ -55,6 +55,19 @@ function SummaryToolBody({ item, reveal }: JudgmentToolProps) {
   const [rel, setRel] = useState<Relation>('support')
   const [focus, setFocus] = useState<string[]>([])
   const { state: rv, request } = useReveal(item, reveal)
+  // U02 — 해설 요청 순간 판단의 깊은 복사본. 결속이 바뀌면 key 리마운트로 함께 지워진다. 저장 · 전송하지 않는다
+  const [asked, setAsked] = useState<SummaryState | null>(null)
+  // 같은 프레임 중복 누름 — 상태가 다시 그려지기 전에도 스냅샷을 덮지 않는다(응답이 끝나면 풀린다)
+  const asking = useRef(false)
+  useEffect(() => {
+    if (rv.status !== 'loading') asking.current = false
+  }, [rv.status])
+  const ask = () => {
+    if (asking.current || rv.status === 'loading' || rv.status === 'shown') return
+    asking.current = true
+    setAsked((prev) => summarySnapshotOnRequest(prev, st, rv.status))
+    void request()
+  }
 
   const activeKey = active ? keyOf(active.slot, active.word) : null
   const sup = activeKey ? linksOf(st, activeKey, 'support') : []
@@ -183,7 +196,7 @@ function SummaryToolBody({ item, reveal }: JudgmentToolProps) {
       <section className={js.section} aria-label="해설">
         <h3>해설</h3>
         {rv.status !== 'shown' && (
-          <button type="button" className={`${js.button} ${js.primary}`} data-reveal onClick={() => void request()} aria-disabled={rv.status === 'loading'}>
+          <button type="button" className={`${js.button} ${js.primary}`} data-reveal onClick={ask} aria-disabled={rv.status === 'loading'}>
             {rv.status === 'error' ? '해설 다시 불러오기' : '해설 보기'}
           </button>
         )}
@@ -191,6 +204,7 @@ function SummaryToolBody({ item, reveal }: JudgmentToolProps) {
           {rv.status === 'loading' ? '해설을 불러오는 중' : rv.status === 'error' ? REVEAL_ERROR_TEXT[rv.reason] : rv.status === 'hidden' ? '풀지 않아도 바로 볼 수 있다.' : ''}
         </p>
         {rv.status === 'shown' && <RevealView data={rv.data} item={item} st={st} focus={focus} onPoint={point} />}
+        {rv.status === 'shown' && asked && <SummaryCompare asked={asked} now={st} registered={compareWithReveal(item, st, rv.data).answerWords} item={item} focus={focus} onPoint={point} />}
       </section>
     </div>
   )
@@ -227,7 +241,7 @@ function Flags({ flags, nOf, focus, onPoint }: { flags: Flag[]; nOf: (id: string
   )
 }
 
-function RevealView({ data, item, st, focus, onPoint }: { data: RevealData; item: JudgmentToolProps['item']; st: ReturnType<typeof initialState>; focus: string[]; onPoint: (ids: string[]) => void }) {
+function RevealView({ data, item, st, focus, onPoint }: { data: RevealData; item: JudgmentToolProps['item']; st: SummaryState; focus: string[]; onPoint: (ids: string[]) => void }) {
   const cmp = compareWithReveal(item, st, data)
   const nOf = (id: string) => item.units.find((u) => u.id === id)?.n
   const one = (id: string) => onPoint([id])
@@ -268,6 +282,70 @@ function RevealView({ data, item, st, focus, onPoint }: { data: RevealData; item
           </li>
         ))}
       </ul>
+    </div>
+  )
+}
+
+const REL_TEXT: Record<Relation, string> = { support: '＋지지', refute: '－반박' }
+const CHANGE_TEXT = { same: '그대로', changed: '바꿈', removed: '지움', added: '새로 이음' } as const
+
+/** U02 — 해설 요청 당시 · 지금 · 등록 해설. 당시 값은 요청한 순간의 판단일 뿐이며 채점하지 않는다 */
+function SummaryCompare({ asked, now, registered, item, focus, onPoint }: { asked: SummaryState; now: SummaryState; registered: { a: string; b: string } | null; item: JudgmentToolProps['item']; focus: string[]; onPoint: (ids: string[]) => void }) {
+  const c = summaryCompare(asked, now)
+  const nOf = (id: string) => item.units.find((u) => u.id === id)?.n
+  const target = (id: string, r: Relation | null, when: string) => {
+    if (r == null) return '잇지 않음'
+    const n = nOf(id)
+    if (typeof n !== 'number') return `${REL_TEXT[r]} · 원문에서 찾을 수 없는 문장`
+    return (
+      <button type="button" className={`${js.button} ${s.go}`} data-compare-point={id} aria-pressed={focus.includes(id)} aria-label={`${when} ${REL_TEXT[r]} ${n}번 문장 원문에서 보기`} onClick={() => onPoint([id])}>
+        {REL_TEXT[r]} {n}번
+      </button>
+    )
+  }
+  const word = (slot: Slot, w: string) => `(${slot}) ${w}${now.pick[slot] === w ? '' : ' · 지금 칸에 없음'}`
+  const polText = (p: Polarity | null) => (p ? `${POL.find((x) => x.v === p)?.sym} ${POL.find((x) => x.v === p)?.label}` : '표시 없음')
+  return (
+    <div className={s.compare} data-summary-compare>
+      <h4 className={s.h}>해설 요청 당시 · 지금 · 등록 해설</h4>
+      <p className={js.note}>당시 값은 「해설 보기」를 누른 순간의 판단이다. 바뀐 정도를 채점하지 않는다. 문장 단추를 누르면 지금 원문에서 그 근거를 가리킨다.</p>
+      <div className={s.scroll}>
+        <table className={s.cmp}>
+          <thead><tr><th scope="col">칸</th><th scope="col">해설 요청 당시</th><th scope="col">지금</th><th scope="col">등록 해설</th></tr></thead>
+          <tbody>
+            {SLOTS.map((slot) => (
+              <tr key={slot} data-compare-pick={slot} data-changed={c.picks[slot].changed}>
+                <th scope="row">({slot}){c.picks[slot].changed ? ' · 바뀜' : ''}</th>
+                <td>{c.picks[slot].asked ?? '고르지 않음'}</td>
+                <td>{c.picks[slot].now ?? '고르지 않음'}</td>
+                <td>{registered ? (slot === 'A' ? registered.a : registered.b) : '—'}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <table className={s.cmp}>
+          <thead><tr><th scope="col">후보어 · 근거</th><th scope="col">해설 요청 당시</th><th scope="col">지금</th></tr></thead>
+          <tbody>
+            {c.relations.length === 0 && c.polarity.length === 0 ? (
+              <tr data-compare-none><th scope="row">근거 · 극성</th><td>표시 없음</td><td>표시 없음</td></tr>
+            ) : null}
+            {c.relations.map((r) => (
+              <tr key={`${r.key}|${r.unitId}`} data-compare-rel={`${r.key}|${r.unitId}`} data-change={r.change}>
+                <th scope="row">{word(r.slot, r.word)} · {CHANGE_TEXT[r.change]}</th>
+                <td>{target(r.unitId, r.asked, '해설 요청 당시')}</td>
+                <td>{target(r.unitId, r.now, '지금')}</td>
+              </tr>
+            ))}
+            {c.polarity.map((p) => (
+              <tr key={`pol-${p.key}`} data-compare-pol={p.key} data-change={p.change}>
+                <th scope="row">{word(p.slot, p.word)} · 극성 {CHANGE_TEXT[p.change]}</th>
+                <td>{polText(p.asked)}</td>
+                <td>{polText(p.now)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
     </div>
   )
 }

@@ -23,3 +23,8 @@
 .para { font-size: 14px; line-height: 1.7; margin: 6px 0; word-break: keep-all; }
 .revealChoices { list-style: none; margin: 12px 0 0; padding: 0; }
 .revealChoices > li { padding: 10px 0; border-top: 1px solid var(--bd); font-size: 15px; }
+.compare { margin: 12px 0; padding: 12px 0; border-top: 1px solid var(--bd); }
+.scroll { max-width: 100%; overflow-x: auto; }
+.compare .cmp { width: 100%; table-layout: fixed; }
+.compare .cmp th, .compare .cmp td { overflow-wrap: anywhere; vertical-align: middle; }
+.go { min-height: 44px; min-width: 44px; }
