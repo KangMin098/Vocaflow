@@ -1,0 +1,2 @@
+illustration: the SpotState art image is served by Next static assets, which the esbuild harness does not host, so the captures show a broken image placeholder; button, copy, focus ring and layout are real app CSS.
+real Auth/DB/network: NOT_RUN (router.refresh double only).
