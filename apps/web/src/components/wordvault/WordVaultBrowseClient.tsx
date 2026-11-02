@@ -293,17 +293,21 @@ export function WordVaultBrowseClient({
     liveRef.current.mounted = true
     return () => { liveRef.current.mounted = false }
   }, [])
-  const [membershipRetry, setMembershipRetry] = useState<{ failed: SetMembershipPayload; phase: 'pending' | 'failed' } | null>(null)
+  // 다시 읽기 상태 · 잠금은 (실패 응답 객체, 필터 세대) 둘 다에 묶는다 — A→B→A 로 같은 실패 객체가 돌아와도 새 세대는 새 요청을 시작할 수 있다
+  const [membershipRetry, setMembershipRetry] = useState<{ failed: SetMembershipPayload; gen: number; phase: 'pending' | 'failed' } | null>(null)
+  const filterGen = liveRef.current.gen
   // 같은 프레임의 두 번째 클릭 · Enter · Space 는 state 가 바뀌기 전에 온다 — 진행 중인 실패 응답 객체로 막는다
-  const retryInflight = useRef<SetMembershipPayload | null>(null)
+  const retryInflight = useRef<{ failed: SetMembershipPayload; gen: number } | null>(null)
   const retryMembership = useCallback(() => {
     const failed = liveRef.current.payload
-    if (!failed || !('error' in failed) || liveRef.current.filter !== `set:${failed.setId}` || retryInflight.current === failed) return
-    retryInflight.current = failed
-    const setId = failed.setId
     const gen = liveRef.current.gen
+    if (!failed || !('error' in failed) || liveRef.current.filter !== `set:${failed.setId}`) return
+    if (retryInflight.current && retryInflight.current.failed === failed && retryInflight.current.gen === gen) return
+    const lock = { failed, gen }
+    retryInflight.current = lock
+    const setId = failed.setId
     const current = () => liveRef.current.mounted && liveRef.current.gen === gen && liveRef.current.payload === failed && liveRef.current.filter === `set:${setId}`
-    setMembershipRetry({ failed, phase: 'pending' })
+    setMembershipRetry({ failed, gen, phase: 'pending' })
     let call: Promise<SetMembershipPayload | null>
     try {
       call = fetchMembershipRef.current(`set:${setId}`)
@@ -312,15 +316,15 @@ export function WordVaultBrowseClient({
     }
     call.then(
       (r) => {
-        if (retryInflight.current === failed) retryInflight.current = null
+        if (retryInflight.current === lock) retryInflight.current = null
         if (!current()) return
         setMembershipRetry(null)
         setMembershipPayload(r ?? { setId, words: [] })
       },
       () => {
-        if (retryInflight.current === failed) retryInflight.current = null
+        if (retryInflight.current === lock) retryInflight.current = null
         if (!current()) return
-        setMembershipRetry({ failed, phase: 'failed' })
+        setMembershipRetry({ failed, gen, phase: 'failed' })
       },
     )
   }, [])
@@ -365,7 +369,7 @@ export function WordVaultBrowseClient({
       {!mapBack && storyReturn}
       {membership && 'error' in membership && scriptFilter === `set:${membership.setId}` && (() => {
         // 이 다시 읽기 상태는 지금 보이는 실패 응답 그 객체에만 속한다(세트 · 서버 prop 이 바뀌면 사라진다)
-        const retry = membershipRetry && membershipRetry.failed === membershipPayload ? membershipRetry : null
+        const retry = membershipRetry && membershipRetry.failed === membershipPayload && membershipRetry.gen === filterGen ? membershipRetry : null
         const pending = retry?.phase === 'pending'
         return (
           <div className="mx-auto flex max-w-[960px] flex-col gap-2 px-s-4 pt-s-3" data-testid="vocab-set-membership-partial">

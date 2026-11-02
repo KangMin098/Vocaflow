@@ -248,6 +248,17 @@ describe('늦은 옛 응답은 지금 화면을 바꾸지 않는다', () => {
     await settle(0, { setId: A, words: ['flooding', 'harvest', 'satellite', 'drought'] })
     await tick()
     expect(await ids()).not.toContain(4)
+    // Root ABA: B 응답 전에 A 로 돌아오면 A 는 여전히 같은 실패 객체 F — 지금 A 의 다시 읽기는 준비 상태이고 새 조회가 정확히 1회 간다
+    expect(await retryBtn().getAttribute('aria-busy')).toBeNull()
+    expect(await retryBtn().getAttribute('aria-disabled')).toBeNull()
+    const before = (await calls()).length
+    await retryBtn().evaluate((b) => { (b as HTMLButtonElement).click(); (b as HTMLButtonElement).click() })
+    await tick()
+    expect((await calls()).slice(before)).toEqual([`set:${A}`])
+    expect(await retryBtn().getAttribute('aria-busy')).toBe('true')
+    await settle(before, CANON_A)
+    await tick()
+    expect(await ids()).toEqual([1, 2, 3])
   })
 
   it('A 다시 읽기 대기 중 서버가 새 prop(A 정본)을 주면 늦은 다시 읽기 실패가 그것을 덮지 않는다', async () => {
