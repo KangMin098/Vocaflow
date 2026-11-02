@@ -21,7 +21,10 @@ import { reviewedArticleEvidence } from './reviewed-article-evidence'
 import {
   GOAL_REJECTION_COPY,
   checkArticlePracticeAccess,
+  OUTCOME_UNKNOWN_COPY,
   classifyGoalSubmitError,
+  isKnownSqlRollback,
+  isMissingRpcFunction,
   goalEchoMatches,
   isArticleGoalSelection,
   keepCentralMeaningRows,
@@ -52,6 +55,8 @@ export type ArticlePracticeGradeResult =
       goalRejected?: ArticleGoalRejection
       /** Core 2 — 보인 문항이 그 사이 바뀌어 서버가 채점 · 기록 없이 거부했다. 같은 답을 다시 보내지 말고 문항을 다시 연다 */
       presentationChanged?: true
+      /** F02 — 전송 실패 · 모르는 오류: 서버가 이미 기록했을 수도 있다. 성공도 「저장 안 됨」 도 아니다(목표 · 화면을 바꾸지 않는다) */
+      outcomeUnknown?: true
     })
 
 /**
@@ -146,15 +151,18 @@ async function fetchCandidates(client: SupabaseClient, articleId: string): Promi
 
 /** PostgREST 의 「없는 함수」 — 실행 전에 거부되므로 쓰기가 일어나지 않았다(이 경우에만 다른 경로를 고려한다) */
 function isMissingFunction(error: unknown): boolean {
-  const code = (error as { code?: unknown } | null)?.code
-  return code === 'PGRST202' || code === '42883'
+  return isMissingRpcFunction(error as Parameters<typeof isMissingRpcFunction>[0])
 }
 
 /** 영수증 제출의 「보인 문항이 바뀜」 — 전체 롤백(행 없음) */
 function isPresentationChanged(error: unknown): boolean {
-  const message = (error as { message?: unknown } | null)?.message
-  return typeof message === 'string' && message.includes('Presentation changed')
+  // SQL 이 이름 붙여 올린 전체 롤백일 때만(전송 실패 문구에 우연히 섞인 글자로 판단하지 않는다)
+  const e = error as Parameters<typeof isKnownSqlRollback>[0]
+  return isKnownSqlRollback(e) && (e as { message: string }).message.trim() === 'Presentation changed'
 }
+
+/** F02 — 결과 모름(전송 실패 · 빈 code · status 0 · 모르는 오류). 서버가 이미 기록했을 수도 있다 */
+const OUTCOME_UNKNOWN = { ok: false as const, error: OUTCOME_UNKNOWN_COPY, outcomeUnknown: true as const }
 
 const RECEIPTED_FAILED_COPY = '제출을 처리하지 못해 이 답은 저장되지 않았어요. 다시 제출해 주세요.'
 const PRESENTATION_CHANGED_COPY = '문항이 그 사이 바뀌었어요. 이 답은 저장되지 않았어요. 글을 다시 열어 바뀐 문항으로 풀어 주세요.'
@@ -268,7 +276,10 @@ export async function submitArticlePractice(
     if (!rec.error) return withReceipt(withEvidence(readGradeReceipt(rec.data), access.articleId, matchedItem), rec.data)
     if (isPresentationChanged(rec.error)) return { ok: false, error: PRESENTATION_CHANGED_COPY, presentationChanged: true }
     // 함수가 있는데 올린 오류 — 한 트랜잭션 전체가 되돌려져 행이 없다. 기존 경로로 다시 보내지 않고, 영어 원문 대신 저장 안 됨을 말한다
-    if (!isMissingFunction(rec.error)) return { ok: false, error: RECEIPTED_FAILED_COPY }
+    if (!isMissingFunction(rec.error)) {
+      // 이름 있는 SQL 거부만 「저장 안 됨」(전체 롤백). 그 밖(전송 실패 · 빈 code · 모르는 오류)은 결과 모름 — 어느 쪽도 다시 보내지 않는다(F02)
+      return isKnownSqlRollback(rec.error as Parameters<typeof isKnownSqlRollback>[0]) ? { ok: false, error: RECEIPTED_FAILED_COPY } : OUTCOME_UNKNOWN
+    }
     const { data, error } = await client.rpc('submit_article_practice', base)
     if (error) return { ok: false, error: error.message }
     // 기존 경로 — 영수증 없음(기록 링크 · 「기록됨」 을 말하지 않는다)
@@ -286,7 +297,11 @@ export async function submitArticlePractice(
   if (res.error) {
     if (receipted && isPresentationChanged(res.error)) return { ok: false, error: PRESENTATION_CHANGED_COPY, presentationChanged: true }
     // 전체 롤백 — 목표와 무관한 사유도 원문 대신 「저장되지 않았어요 · 다시 고르기」(P3a)
-    const rejected = classifyGoalSubmitError(res.error) ?? 'unavailable'
+    const goalReason = classifyGoalSubmitError(res.error as Parameters<typeof classifyGoalSubmitError>[0])
+    // 이름 있는 SQL 거부(전체 롤백)만 「저장되지 않았어요 · 다시 고르기」(P3a). 전송 실패 · 모르는 오류는 결과 모름 —
+    //   목표 거부로 바꾸거나 플레이어를 처음으로 돌리지 않는다(F02)
+    const rejected = goalReason ?? (isKnownSqlRollback(res.error as Parameters<typeof isKnownSqlRollback>[0]) ? 'unavailable' : null)
+    if (!rejected) return OUTCOME_UNKNOWN
     return { ok: false, error: GOAL_REJECTION_COPY[rejected], goalRejected: rejected }
   }
   const data = res.data

@@ -264,6 +264,21 @@ describe('Core 1 — 첫 답 전 목표 고르기', () => {
     })
   }
 
+  it('F02 — 결과 모름(outcomeUnknown)은 거부가 아니다: 플레이어 · 고른 목표 · 답이 그대로, 다시 고르기 · 다시 불러오기 · 재전송 0', async () => {
+    await goalRadio(/10월 30일/).check()
+    await start().click()
+    await tick()
+    await answer()
+    await settle(0, { ok: false, error: '제출한 답이 저장됐는지 확인하지 못했어요. 같은 답을 바로 다시 보내면 두 번 기록될 수 있어요.', outcomeUnknown: true })
+    expect(await picker().count()).toBe(0)
+    expect(await page.getByTestId('article-goal-current').getAttribute('data-goal')).toBe('goal')
+    expect(await page.getByTestId('article-outcome-unknown').innerText()).toContain('저장됐는지 확인하지 못했어요')
+    expect(await text()).toContain('PASSAGE-A')
+    await tick(200)
+    expect(await submits()).toHaveLength(1)
+    expect(await reloads()).toBe(0)
+  })
+
   it('P3b — 「설치 전」 뒤 목표 없이 시작하면 3인자 제출 · 같은 거부로 다시 가지 않는다', async () => {
     await goalRadio(/10월 30일/).check()
     await start().click()

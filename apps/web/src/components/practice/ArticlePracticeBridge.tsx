@@ -368,6 +368,8 @@ export function ArticlePracticeBridge({
   // Core 2 — 지금 피드백 중인 답의 기록 링크 · 보인 문항이 바뀌어 거부된 상태(같은 답을 다시 보내지 않고 다시 열게 한다)
   const [receiptLink, setReceiptLink] = useState<{ key: string; attemptId: string | null; href: string | null } | null>(null)
   const [presentationChanged, setPresentationChanged] = useState<string | null>(null)
+  // F02 — 결과 모름(전송 실패 등): 성공도 저장 안 됨도 아니다. 플레이어 · 고른 목표는 그대로 두고 이 안내만 얹는다(다음 성공이 지운다)
+  const [outcomeUnknown, setOutcomeUnknown] = useState<{ token: string; text: string } | null>(null)
   const effective = choice && choice.key === materialKey ? choice.value : null
   const scopeToken = goalMode ? `${materialKey}@${effective ? choiceId(effective) : '-'}` : materialKey
   const current = useRef(scopeToken)
@@ -436,6 +438,7 @@ export function ArticlePracticeBridge({
     const res = await baseGrade(itemId, answer)
     // Core 2 — 보인 문항이 바뀌어 거부됨: 같은 답을 다시 보내지 않게 플레이어를 내리고 다시 열기만 둔다
     if (!res.ok && 'presentationChanged' in res && res.presentationChanged && current.current === myToken) setPresentationChanged(materialKey)
+    if (!res.ok && 'outcomeUnknown' in res && res.outcomeUnknown && current.current === myToken) setOutcomeUnknown({ token: myToken, text: res.error })
     // 목표 쪽 거부 · 설치 전 — 이 답은 저장되지 않았다. 묶지 않고 다시 보내지 않고, 학습자가 목표를 다시 고르게 한다
     if (!res.ok && 'goalRejected' in res && res.goalRejected && current.current === myToken) {
       const earlier = savedCount.current.token === myToken ? savedCount.current.n : 0
@@ -464,6 +467,7 @@ export function ArticlePracticeBridge({
       onGraded={(_item, res) => {
         if (current.current === myToken) savedCount.current = { token: myToken, n: (savedCount.current.token === myToken ? savedCount.current.n : 0) + 1 }
         if (current.current !== myToken) return
+        setOutcomeUnknown(null)
         const b = (res as { goalBinding?: { state: 'confirmed' | 'unconfirmed' } }).goalBinding
         if (goal && b) setBinding({ key: materialKey, attemptId: res.attemptId, state: b.state })
         // 문항마다 새로 정한다 — 앞 문항의 링크가 다음 피드백에 남지 않는다
@@ -488,13 +492,27 @@ export function ArticlePracticeBridge({
       blankContextCompare
     />
   )
-  if (!goalMode) return player
+  const unknownNote =
+    outcomeUnknown && outcomeUnknown.token === myToken ? (
+      <p role="status" className="break-keep rounded-[var(--r-md)] border border-[var(--bd)] bg-[var(--bg)] p-3 font-body text-[13px] leading-relaxed text-[var(--t1)]" data-testid="article-outcome-unknown">
+        {outcomeUnknown.text}
+      </p>
+    ) : null
+  // 안내가 생겨도 플레이어의 자리(트리 위치)는 그대로 — 감싸는 틀을 바꾸면 플레이어가 새로 시작해 고른 답이 사라진다
+  if (!goalMode)
+    return (
+      <div className="flex flex-col gap-3">
+        {unknownNote}
+        {player}
+      </div>
+    )
   return (
     // 고른 목표가 바뀌면(다시 고르기) 플레이어를 새로 시작한다 — 옛 선택의 답 · 결과를 새 선택과 섞지 않는다
     <div key={scopeToken} className="flex flex-col gap-3">
       <p className="break-keep font-body text-[12.5px] text-[var(--t2)]" data-testid="article-goal-current" data-goal={goal ? 'goal' : 'none'}>
         {goal ? `고른 목표: ${goalText} · 이 연습 동안 바뀌지 않아요` : '목표 없이 연습하고 있어요'}
       </p>
+      {unknownNote}
       {player}
     </div>
   )

@@ -1,0 +1,179 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+◇ injected env (0) from ..\..\.env.local // tip: ⌘ multiple files { path: ['.env.local', '.env'] }
+◇ injected env (0) from .env.local // tip: ◈ encrypted .env [www.dotenvx.com]
+
+[7m[1m[36m RUN [39m[22m[27m [36mv1.6.1[39m [90mD:/workspace/vocaflow-core-app/apps/web[39m
+
+ [33m❯[39m src/lib/learner/__tests__/article-practice-actions.test.ts [2m ([22m[2m81 tests[22m [2m|[22m [31m2 failed[39m[2m)[22m[90m 42[2mms[22m[39m
+[31m   [33m❯[31m src/lib/learner/__tests__/article-practice-actions.test.ts[2m > [22mT-0503 Core 2 — 영수증 wrapper 확인은 「없는 함수」 일 때만 기존 경로로[2m > [22mF02 영수증 wrapper 응답을 모름(fetch 실패(빈 code · status 0)) → 기존 4인자로 다시 보내지 않고 결과 모름[39m
+[31m     → expected { ok: false, …(1) } to deeply equal { ok: false, …(2) }[39m
+[31m   [33m❯[31m src/lib/learner/__tests__/article-practice-actions.test.ts[2m > [22mT-0503 Core 2 — 영수증 wrapper 확인은 「없는 함수」 일 때만 기존 경로로[2m > [22mF02 영수증 wrapper 응답을 모름(timeout) → 기존 4인자로 다시 보내지 않고 결과 모름[39m
+[31m     → expected { ok: false, …(1) } to deeply equal { ok: false, …(2) }[39m
+ [33m❯[39m src/components/practice/__tests__/article-goal-picker.mounted.test.tsx [2m ([22m[2m20 tests[22m [2m|[22m [31m1 failed[39m [2m|[22m [33m1 skipped[39m[2m)[22m[33m 42263[2mms[22m[39m
+[31m   [33m❯[31m src/components/practice/__tests__/article-goal-picker.mounted.test.tsx[2m > [22mCore 1 — 첫 답 전 목표 고르기[2m > [22mF02 — 결과 모름(outcomeUnknown)은 거부가 아니다: 플레이어 · 고른 목표 · 답이 그대로, 다시 고르기 · 다시 불러오기 · 재전송 0[39m
+[31m     → locator.innerText: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for getByTestId('article-outcome-unknown')[22m
+[39m
+ [33m❯[39m src/lib/learner/__tests__/article-feedback-receipt.test.ts [2m ([22m[2m60 tests[22m [2m|[22m [31m3 failed[39m [2m|[22m [33m6 skipped[39m[2m)[22m[90m 69[2mms[22m[39m
+[31m   [33m❯[31m src/lib/learner/__tests__/article-feedback-receipt.test.ts[2m > [22m제출 — 영수증 wrapper (목표 없음)[2m > [22mF02 fetch 실패(빈 code · status 0) → 결과 모름 · 저장 안 됨/성공 어느 쪽도 아님 · 재전송 0[39m
+[31m     → expected { ok: false, …(1) } to deeply equal { ok: false, …(2) }[39m
+[31m   [33m❯[31m src/lib/learner/__tests__/article-feedback-receipt.test.ts[2m > [22m제출 — 영수증 wrapper (목표 없음)[2m > [22mF02 시간 초과(57014) → 결과 모름 · 저장 안 됨/성공 어느 쪽도 아님 · 재전송 0[39m
+[31m     → expected { ok: false, …(1) } to deeply equal { ok: false, …(2) }[39m
+[31m   [33m❯[31m src/lib/learner/__tests__/article-feedback-receipt.test.ts[2m > [22m제출 — 영수증 wrapper (목표 없음)[2m > [22mF02 「Presentation changed」 가 섞인 전송 문구 → 결과 모름 · 저장 안 됨/성공 어느 쪽도 아님 · 재전송 0[39m
+[31m     → expected { ok: false, …(2) } to deeply equal { ok: false, …(2) }[39m
+ [33m❯[39m src/components/practice/__tests__/article-receipt-link.mounted.test.tsx [2m ([22m[2m8 tests[22m [2m|[22m [31m1 failed[39m [2m|[22m [33m1 skipped[39m[2m)[22m[33m 35030[2mms[22m[39m
+[31m   [33m❯[31m src/components/practice/__tests__/article-receipt-link.mounted.test.tsx[2m > [22mCore 2 — 피드백의 「이 답의 기록 보기」[2m > [22mF02 — 결과 모름: 플레이어 · 답 그대로 + 안내(role=status) · 링크 · 재전송 없음 · 다음 성공이 안내를 지운다[39m
+[31m     → locator.getAttribute: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for getByTestId('article-outcome-unknown')[22m
+[39m
+ [33m❯[39m src/lib/learner/__tests__/article-practice-goal-binding.test.ts [2m ([22m[2m36 tests[22m [2m|[22m [31m5 failed[39m[2m)[22m[90m 53[2mms[22m[39m
+[31m   [33m❯[31m src/lib/learner/__tests__/article-practice-goal-binding.test.ts[2m > [22mF02 — 전송 실패 · 모르는 오류는 「저장 안 됨」 이 아니라 결과 모름[2m > [22mfetch 실패(빈 code · status 0) → outcomeUnknown · 목표 거부 아님 · 다른 경로 · 재시도 0[39m
+[31m     → expected { ok: false, …(2) } to deeply equal { ok: false, …(2) }[39m
+[31m   [33m❯[31m src/lib/learner/__tests__/article-practice-goal-binding.test.ts[2m > [22mF02 — 전송 실패 · 모르는 오류는 「저장 안 됨」 이 아니라 결과 모름[2m > [22m중단(AbortError) → outcomeUnknown · 목표 거부 아님 · 다른 경로 · 재시도 0[39m
+[31m     → expected { ok: false, …(2) } to deeply equal { ok: false, …(2) }[39m
+[31m   [33m❯[31m src/lib/learner/__tests__/article-practice-goal-binding.test.ts[2m > [22mF02 — 전송 실패 · 모르는 오류는 「저장 안 됨」 이 아니라 결과 모름[2m > [22m시간 초과(57014) → outcomeUnknown · 목표 거부 아님 · 다른 경로 · 재시도 0[39m
+[31m     → expected { ok: false, …(2) } to deeply equal { ok: false, …(2) }[39m
+[31m   [33m❯[31m src/lib/learner/__tests__/article-practice-goal-binding.test.ts[2m > [22mF02 — 전송 실패 · 모르는 오류는 「저장 안 됨」 이 아니라 결과 모름[2m > [22m모르는 이름 → outcomeUnknown · 목표 거부 아님 · 다른 경로 · 재시도 0[39m
+[31m     → expected { ok: false, …(2) } to deeply equal { ok: false, …(2) }[39m
+[31m   [33m❯[31m src/lib/learner/__tests__/article-practice-goal-binding.test.ts[2m > [22mF02 — 전송 실패 · 모르는 오류는 「저장 안 됨」 이 아니라 결과 모름[2m > [22m이름이 섞인 전송 문구 → outcomeUnknown · 목표 거부 아님 · 다른 경로 · 재시도 0[39m
+[31m     → expected { ok: false, …(2) } to deeply equal { ok: false, …(2) }[39m
+
+[31m⎯⎯⎯⎯⎯⎯[1m[7m Failed Tests 12 [27m[22m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/lib/learner/__tests__/article-feedback-receipt.test.ts[2m > [22m제출 — 영수증 wrapper (목표 없음)[2m > [22mF02 fetch 실패(빈 code · status 0) → 결과 모름 · 저장 안 됨/성공 어느 쪽도 아님 · 재전송 0
+[31m[1m[7m FAIL [27m[22m[39m src/lib/learner/__tests__/article-feedback-receipt.test.ts[2m > [22m제출 — 영수증 wrapper (목표 없음)[2m > [22mF02 시간 초과(57014) → 결과 모름 · 저장 안 됨/성공 어느 쪽도 아님 · 재전송 0
+[31m[1mAssertionError[22m: expected { ok: false, …(1) } to deeply equal { ok: false, …(2) }[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  Object {[22m
+[32m-   "error": "제출한 답이 저장됐는지 확인하지 못했어요. 같은 답을 바로 다시 보내면 두 번 기록될 수 있어요.",[39m
+[31m+   "error": "제출을 처리하지 못해 이 답은 저장되지 않았어요. 다시 제출해 주세요.",[39m
+[2m    "ok": false,[22m
+[32m-   "outcomeUnknown": true,[39m
+[2m  }[22m
+
+[36m [2m❯[22m src/lib/learner/__tests__/article-feedback-receipt.test.ts:[2m126:15[22m[39m
+    [90m124| [39m    st[33m.[39mresponses[33m.[39msubmit_article_practice_receipted [33m=[39m { data[33m:[39m [35mnull[39m[33m,[39m err…
+    [90m125| [39m    [35mconst[39m r [33m=[39m [35mawait[39m [34msubmitArticlePractice[39m([33mCTX[39m[33m,[39m [33mITEM[39m[33m,[39m { choice[33m:[39m [34m2[39m })
+    [90m126| [39m    [34mexpect[39m(r)[33m.[39m[34mtoEqual[39m({ ok[33m:[39m [35mfalse[39m[33m,[39m error[33m:[39m [32m'제출한 답이 저장됐는지 확인[39m…
+    [90m   | [39m              [31m^[39m
+    [90m127| [39m    [34mexpect[39m([34msubmitCalls[39m())[33m.[39m[34mtoHaveLength[39m([34m1[39m)
+    [90m128| [39m  })
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/12]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/lib/learner/__tests__/article-feedback-receipt.test.ts[2m > [22m제출 — 영수증 wrapper (목표 없음)[2m > [22mF02 「Presentation changed」 가 섞인 전송 문구 → 결과 모름 · 저장 안 됨/성공 어느 쪽도 아님 · 재전송 0
+[31m[1mAssertionError[22m: expected { ok: false, …(2) } to deeply equal { ok: false, …(2) }[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  Object {[22m
+[32m-   "error": "제출한 답이 저장됐는지 확인하지 못했어요. 같은 답을 바로 다시 보내면 두 번 기록될 수 있어요.",[39m
+[31m+   "error": "문항이 그 사이 바뀌었어요. 이 답은 저장되지 않았어요. 글을 다시 열어 바뀐 문항으로 풀어 주세요.",[39m
+[2m    "ok": false,[22m
+[32m-   "outcomeUnknown": true,[39m
+[31m+   "presentationChanged": true,[39m
+[2m  }[22m
+
+[36m [2m❯[22m src/lib/learner/__tests__/article-feedback-receipt.test.ts:[2m126:15[22m[39m
+    [90m124| [39m    st[33m.[39mresponses[33m.[39msubmit_article_practice_receipted [33m=[39m { data[33m:[39m [35mnull[39m[33m,[39m err…
+    [90m125| [39m    [35mconst[39m r [33m=[39m [35mawait[39m [34msubmitArticlePractice[39m([33mCTX[39m[33m,[39m [33mITEM[39m[33m,[39m { choice[33m:[39m [34m2[39m })
+    [90m126| [39m    [34mexpect[39m(r)[33m.[39m[34mtoEqual[39m({ ok[33m:[39m [35mfalse[39m[33m,[39m error[33m:[39m [32m'제출한 답이 저장됐는지 확인[39m…
+    [90m   | [39m              [31m^[39m
+    [90m127| [39m    [34mexpect[39m([34msubmitCalls[39m())[33m.[39m[34mtoHaveLength[39m([34m1[39m)
+    [90m128| [39m  })
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/12]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/lib/learner/__tests__/article-practice-actions.test.ts[2m > [22mT-0503 Core 2 — 영수증 wrapper 확인은 「없는 함수」 일 때만 기존 경로로[2m > [22mF02 영수증 wrapper 응답을 모름(fetch 실패(빈 code · status 0)) → 기존 4인자로 다시 보내지 않고 결과 모름
+[31m[1m[7m FAIL [27m[22m[39m src/lib/learner/__tests__/article-practice-actions.test.ts[2m > [22mT-0503 Core 2 — 영수증 wrapper 확인은 「없는 함수」 일 때만 기존 경로로[2m > [22mF02 영수증 wrapper 응답을 모름(timeout) → 기존 4인자로 다시 보내지 않고 결과 모름
+[31m[1mAssertionError[22m: expected { ok: false, …(1) } to deeply equal { ok: false, …(2) }[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  Object {[22m
+[32m-   "error": "제출한 답이 저장됐는지 확인하지 못했어요. 같은 답을 바로 다시 보내면 두 번 기록될 수 있어요.",[39m
+[31m+   "error": "제출을 처리하지 못해 이 답은 저장되지 않았어요. 다시 제출해 주세요.",[39m
+[2m    "ok": false,[22m
+[32m-   "outcomeUnknown": true,[39m
+[2m  }[22m
+
+[36m [2m❯[22m src/lib/learner/__tests__/article-practice-actions.test.ts:[2m674:15[22m[39m
+    [90m672| [39m    state[33m.[39mreceipted [33m=[39m { data[33m:[39m [35mnull[39m[33m,[39m error }
+    [90m673| [39m    [35mconst[39m r [33m=[39m [35mawait[39m [34msubmitArticlePractice[39m([33mCTX[39m[33m,[39m [33mITEM[39m[33m,[39m { choice[33m:[39m [34m2[39m })
+    [90m674| [39m    [34mexpect[39m(r)[33m.[39m[34mtoEqual[39m({ ok[33m:[39m [35mfalse[39m[33m,[39m error[33m:[39m [32m'제출한 답이 저장됐는지 확인[39m…
+    [90m   | [39m              [31m^[39m
+    [90m675| [39m    [34mexpect[39m(state[33m.[39msubmitCalls)[33m.[39m[34mtoHaveLength[39m([34m0[39m)
+    [90m676| [39m    [34mexpect[39m(state[33m.[39mrpcCalls)[33m.[39m[34mtoEqual[39m([[32m'get_chapter_content'[39m[33m,[39m [32m'article_pr[39m…
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/12]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/lib/learner/__tests__/article-practice-goal-binding.test.ts[2m > [22mF02 — 전송 실패 · 모르는 오류는 「저장 안 됨」 이 아니라 결과 모름[2m > [22mfetch 실패(빈 code · status 0) → outcomeUnknown · 목표 거부 아님 · 다른 경로 · 재시도 0
+[31m[1m[7m FAIL [27m[22m[39m src/lib/learner/__tests__/article-practice-goal-binding.test.ts[2m > [22mF02 — 전송 실패 · 모르는 오류는 「저장 안 됨」 이 아니라 결과 모름[2m > [22m중단(AbortError) → outcomeUnknown · 목표 거부 아님 · 다른 경로 · 재시도 0
+[31m[1m[7m FAIL [27m[22m[39m src/lib/learner/__tests__/article-practice-goal-binding.test.ts[2m > [22mF02 — 전송 실패 · 모르는 오류는 「저장 안 됨」 이 아니라 결과 모름[2m > [22m시간 초과(57014) → outcomeUnknown · 목표 거부 아님 · 다른 경로 · 재시도 0
+[31m[1m[7m FAIL [27m[22m[39m src/lib/learner/__tests__/article-practice-goal-binding.test.ts[2m > [22mF02 — 전송 실패 · 모르는 오류는 「저장 안 됨」 이 아니라 결과 모름[2m > [22m모르는 이름 → outcomeUnknown · 목표 거부 아님 · 다른 경로 · 재시도 0
+[31m[1m[7m FAIL [27m[22m[39m src/lib/learner/__tests__/article-practice-goal-binding.test.ts[2m > [22mF02 — 전송 실패 · 모르는 오류는 「저장 안 됨」 이 아니라 결과 모름[2m > [22m이름이 섞인 전송 문구 → outcomeUnknown · 목표 거부 아님 · 다른 경로 · 재시도 0
+[31m[1mAssertionError[22m: expected { ok: false, …(2) } to deeply equal { ok: false, …(2) }[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  Object {[22m
+[32m-   "error": "제출한 답이 저장됐는지 확인하지 못했어요. 같은 답을 바로 다시 보내면 두 번 기록될 수 있어요.",[39m
+[31m+   "error": "고른 목표를 지금 쓸 수 없어요. 이 답은 저장되지 않았어요. 목표를 다시 골라 주세요.",[39m
+[31m+   "goalRejected": "unavailable",[39m
+[2m    "ok": false,[22m
+[32m-   "outcomeUnknown": true,[39m
+[2m  }[22m
+
+[36m [2m❯[22m src/lib/learner/__tests__/article-practice-goal-binding.test.ts:[2m151:15[22m[39m
+    [90m149| [39m    st[33m.[39mwithGoal [33m=[39m { data[33m:[39m [35mnull[39m[33m,[39m error }
+    [90m150| [39m    [35mconst[39m r [33m=[39m [35mawait[39m [34msubmitArticlePractice[39m([33mCTX[39m[33m,[39m [33mITEM[39m[33m,[39m { choice[33m:[39m [34m2[39m }[33m,[39m { …
+    [90m151| [39m    [34mexpect[39m(r)[33m.[39m[34mtoEqual[39m({ ok[33m:[39m [35mfalse[39m[33m,[39m error[33m:[39m [32m'제출한 답이 저장됐는지 확인[39m…
+    [90m   | [39m              [31m^[39m
+    [90m152| [39m    [34mexpect[39m(r)[33m.[39mnot[33m.[39m[34mtoHaveProperty[39m([32m'goalRejected'[39m)
+    [90m153| [39m    [34mexpect[39m([34mwrites[39m())[33m.[39m[34mtoHaveLength[39m([34m1[39m)
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/12]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/components/practice/__tests__/article-goal-picker.mounted.test.tsx[2m > [22mCore 1 — 첫 답 전 목표 고르기[2m > [22mF02 — 결과 모름(outcomeUnknown)은 거부가 아니다: 플레이어 · 고른 목표 · 답이 그대로, 다시 고르기 · 다시 불러오기 · 재전송 0
+[31m[1mTimeoutError[22m: locator.innerText: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for getByTestId('article-outcome-unknown')[22m
+[39m
+[36m [2m❯[22m src/components/practice/__tests__/article-goal-picker.mounted.test.tsx:[2m275:62[22m[39m
+    [90m273| [39m    [34mexpect[39m([35mawait[39m [34mpicker[39m()[33m.[39m[34mcount[39m())[33m.[39m[34mtoBe[39m([34m0[39m)
+    [90m274| [39m    [34mexpect[39m([35mawait[39m page[33m.[39m[34mgetByTestId[39m([32m'article-goal-current'[39m)[33m.[39m[34mgetAttribute[39m…
+    [90m275| [39m    [34mexpect[39m([35mawait[39m page[33m.[39m[34mgetByTestId[39m([32m'article-outcome-unknown'[39m)[33m.[39m[34minnerText[39m…
+    [90m   | [39m                                                             [31m^[39m
+    [90m276| [39m    [34mexpect[39m([35mawait[39m [34mtext[39m())[33m.[39m[34mtoContain[39m([32m'PASSAGE-A'[39m)
+    [90m277| [39m    [35mawait[39m [34mtick[39m([34m200[39m)
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/12]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/components/practice/__tests__/article-receipt-link.mounted.test.tsx[2m > [22mCore 2 — 피드백의 「이 답의 기록 보기」[2m > [22mF02 — 결과 모름: 플레이어 · 답 그대로 + 안내(role=status) · 링크 · 재전송 없음 · 다음 성공이 안내를 지운다
+[31m[1mTimeoutError[22m: locator.getAttribute: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for getByTestId('article-outcome-unknown')[22m
+[39m
+[36m [2m❯[22m src/components/practice/__tests__/article-receipt-link.mounted.test.tsx:[2m192:62[22m[39m
+    [90m190| [39m    [35mawait[39m [34manswer[39m()
+    [90m191| [39m    [35mawait[39m [34msettle[39m([34m0[39m[33m,[39m { ok[33m:[39m [35mfalse[39m[33m,[39m error[33m:[39m [32m'제출한 답이 저장됐는지 확인하[39m…
+    [90m192| [39m    [34mexpect[39m([35mawait[39m page[33m.[39m[34mgetByTestId[39m([32m'article-outcome-unknown'[39m)[33m.[39m[34mgetAttrib[39m…
+    [90m   | [39m                                                             [31m^[39m
+    [90m193| [39m    [34mexpect[39m([35mawait[39m page[33m.[39m[34mgetByRole[39m([32m'button'[39m[33m,[39m { name[33m:[39m [32m'제출'[39m[33m,[39m exact[33m:[39m [35mtrue[39m …
+    [90m194| [39m    [34mexpect[39m([35mawait[39m [34mlink[39m()[33m.[39m[34mcount[39m())[33m.[39m[34mtoBe[39m([34m0[39m)
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/12]⎯[22m[39m
+
+[2m Test Files [22m [1m[31m5 failed[39m[22m[90m (5)[39m
+[2m      Tests [22m [1m[31m12 failed[39m[22m[2m | [22m[1m[32m185 passed[39m[22m[2m | [22m[33m8 skipped[39m[90m (205)[39m
+[2m   Start at [22m 21:48:51
+[2m   Duration [22m 81.08s[2m (transform 413ms, setup 0ms, collect 1.78s, tests 77.46s, environment 1ms, prepare 820ms)[22m
+

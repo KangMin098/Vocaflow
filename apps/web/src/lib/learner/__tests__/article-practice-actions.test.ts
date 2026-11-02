@@ -658,11 +658,20 @@ describe('DishUp reviewed annotations post-grade', () => {
 describe('T-0503 Core 2 — 영수증 wrapper 확인은 「없는 함수」 일 때만 기존 경로로', () => {
   it.each([
     ['raise', { code: 'P0001', message: 'Item not available' }],
-    ['timeout', { code: '57014', message: 'canceling statement due to statement timeout' }],
-  ])('영수증 wrapper 가 있는데 오류(%s) → 기존 4인자로 다시 보내지 않고 저장 안 됨', async (_why, error) => {
+  ])('영수증 wrapper 가 있는데 이름 있는 SQL 거부(%s) → 기존 4인자로 다시 보내지 않고 저장 안 됨', async (_why, error) => {
     state.receipted = { data: null, error }
     const r = await submitArticlePractice(CTX, ITEM, { choice: 2 })
     expect(r).toEqual({ ok: false, error: '제출을 처리하지 못해 이 답은 저장되지 않았어요. 다시 제출해 주세요.' })
+    expect(state.submitCalls).toHaveLength(0)
+    expect(state.rpcCalls).toEqual(['get_chapter_content', 'article_practice_items', 'submit_article_practice_receipted'])
+  })
+  it.each([
+    ['fetch 실패(빈 code · status 0)', { code: '', message: 'TypeError: fetch failed', status: 0 }],
+    ['timeout', { code: '57014', message: 'canceling statement due to statement timeout' }],
+  ])('F02 영수증 wrapper 응답을 모름(%s) → 기존 4인자로 다시 보내지 않고 결과 모름', async (_why, error) => {
+    state.receipted = { data: null, error }
+    const r = await submitArticlePractice(CTX, ITEM, { choice: 2 })
+    expect(r).toEqual({ ok: false, error: '제출한 답이 저장됐는지 확인하지 못했어요. 같은 답을 바로 다시 보내면 두 번 기록될 수 있어요.', outcomeUnknown: true })
     expect(state.submitCalls).toHaveLength(0)
     expect(state.rpcCalls).toEqual(['get_chapter_content', 'article_practice_items', 'submit_article_practice_receipted'])
   })

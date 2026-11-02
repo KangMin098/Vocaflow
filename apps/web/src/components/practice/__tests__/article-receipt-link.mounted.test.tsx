@@ -186,6 +186,20 @@ describe('Core 2 — 피드백의 「이 답의 기록 보기」', () => {
     expect(await submits()).toHaveLength(1)
     expect(pageErrors).toEqual([])
   })
+  it('F02 — 결과 모름: 플레이어 · 답 그대로 + 안내(role=status) · 링크 · 재전송 없음 · 다음 성공이 안내를 지운다', async () => {
+    await answer()
+    await settle(0, { ok: false, error: '제출한 답이 저장됐는지 확인하지 못했어요. 같은 답을 바로 다시 보내면 두 번 기록될 수 있어요.', outcomeUnknown: true })
+    expect(await page.getByTestId('article-outcome-unknown').getAttribute('role')).toBe('status')
+    expect(await page.getByRole('button', { name: '제출', exact: true }).count()).toBe(1)
+    expect(await link().count()).toBe(0)
+    await tick(150)
+    expect(await submits()).toHaveLength(1)
+    await page.getByRole('button', { name: '제출', exact: true }).click()
+    await tick()
+    await settle(1, OK(A1, { receipt: { attemptId: A1 } }))
+    expect(await page.getByTestId('article-outcome-unknown').count()).toBe(0)
+    expect(await link().count()).toBe(1)
+  })
   it('목표 모드에서도 같은 규칙(목표 묶음 확인 + 같은 시도의 영수증)', async () => {
     const GOALS = { state: 'own', ownerId: 'owner-a', goals: [{ goalId: 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaa1', revision: 1, previousRevision: null, templateId: 'C-RD1', templateVersion: 1, action: 'create', lifecycle: 'active', recordedAt: '2026-11-02T00:00:00.000Z', requestKey: 'dddddddd-dddd-4ddd-8ddd-dddddddddddd' }], history: [] }
     await fresh({ items: ITEMS, goals: GOALS })

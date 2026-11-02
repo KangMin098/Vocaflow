@@ -110,10 +110,20 @@ describe('제출 — 영수증 wrapper (목표 없음)', () => {
     expect(submitCalls()[1]!.args).toEqual({ p_article_id: ARTICLE.id, p_text_id: TEXT_ID, p_item_id: ITEM, p_choice: 4 })
     expect(r).toEqual({ ok: true, correct: false, attemptId: ATTEMPT_WRONG_ID, answerKey: GRADE_WRONG.answer_key })
   })
-  it('wrapper 의 다른 오류(쓰기가 있었을 수 있음)는 기존 경로로 다시 보내지 않는다', async () => {
-    st.responses.submit_article_practice_receipted = { data: null, error: { code: '57014', message: 'canceling statement due to statement timeout' } }
+  it('이름 있는 SQL 거부(전체 롤백) → 저장 안 됨 · 기존 경로로 다시 보내지 않는다', async () => {
+    st.responses.submit_article_practice_receipted = { data: null, error: { code: 'P0001', message: 'Stale copy' } }
     const r = await submitArticlePractice(CTX, ITEM, { choice: 2 })
     expect(r).toEqual({ ok: false, error: '제출을 처리하지 못해 이 답은 저장되지 않았어요. 다시 제출해 주세요.' })
+    expect(submitCalls()).toHaveLength(1)
+  })
+  it.each([
+    ['fetch 실패(빈 code · status 0)', { code: '', message: 'TypeError: fetch failed', status: 0 }],
+    ['시간 초과(57014)', { code: '57014', message: 'canceling statement due to statement timeout' }],
+    ['「Presentation changed」 가 섞인 전송 문구', { code: '', message: 'fetch failed after Presentation changed', status: 0 }],
+  ])('F02 %s → 결과 모름 · 저장 안 됨/성공 어느 쪽도 아님 · 재전송 0', async (_why, error) => {
+    st.responses.submit_article_practice_receipted = { data: null, error }
+    const r = await submitArticlePractice(CTX, ITEM, { choice: 2 })
+    expect(r).toEqual({ ok: false, error: '제출한 답이 저장됐는지 확인하지 못했어요. 같은 답을 바로 다시 보내면 두 번 기록될 수 있어요.', outcomeUnknown: true })
     expect(submitCalls()).toHaveLength(1)
   })
   it('전송 예외(응답 모름)도 다시 보내지 않는다 · 최신 시도를 짐작하지 않는다', async () => {

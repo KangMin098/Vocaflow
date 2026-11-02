@@ -126,7 +126,7 @@ describe('미설치 · 목표 거부 — 묶지 않은 제출로 바꾸지 않�
     if (!r.ok) expect(r.error).toContain('저장되지 않았어요')
     expect(writes().map((w) => w.fn)).toEqual(['submit_article_practice_with_goal'])
   })
-  it.each(['Grade receipt invalid', 'Bad request', 'Item not current'])('wrapper 의 다른 오류(%s · 전체 롤백) → 영어 원문 대신 「저장되지 않았어요」 · 다시 고르기 · 재시도 없음', async (message) => {
+  it.each(['Grade receipt invalid', 'Bad request', 'Item not available'])('wrapper 의 다른 오류(%s · 전체 롤백) → 영어 원문 대신 「저장되지 않았어요」 · 다시 고르기 · 재시도 없음', async (message) => {
     st.withGoal = { data: null, error: { code: 'P0001', message } }
     const r = await submitArticlePractice(CTX, ITEM, { choice: 2 }, { goalId: G1, revision: 2 })
     expect(r).toMatchObject({ ok: false, goalRejected: 'unavailable' })
@@ -134,6 +134,22 @@ describe('미설치 · 목표 거부 — 묶지 않은 제출로 바꾸지 않�
       expect(r.error).toContain('저장되지 않았어요')
       expect(r.error).not.toContain(message)
     }
+    expect(writes()).toHaveLength(1)
+  })
+})
+
+describe('F02 — 전송 실패 · 모르는 오류는 「저장 안 됨」 이 아니라 결과 모름', () => {
+  it.each([
+    ['fetch 실패(빈 code · status 0)', { code: '', message: 'TypeError: fetch failed', status: 0 }],
+    ['중단(AbortError)', { code: '', message: 'AbortError: The operation was aborted', status: 0 }],
+    ['시간 초과(57014)', { code: '57014', message: 'canceling statement due to statement timeout' }],
+    ['모르는 이름', { code: 'P0001', message: 'Item not current' }],
+    ['이름이 섞인 전송 문구', { code: '', message: 'fetch failed: Goal revision stale', status: 0 }],
+  ])('%s → outcomeUnknown · 목표 거부 아님 · 다른 경로 · 재시도 0', async (_why, error) => {
+    st.withGoal = { data: null, error }
+    const r = await submitArticlePractice(CTX, ITEM, { choice: 2 }, { goalId: G1, revision: 2 })
+    expect(r).toEqual({ ok: false, error: '제출한 답이 저장됐는지 확인하지 못했어요. 같은 답을 바로 다시 보내면 두 번 기록될 수 있어요.', outcomeUnknown: true })
+    expect(r).not.toHaveProperty('goalRejected')
     expect(writes()).toHaveLength(1)
   })
 })

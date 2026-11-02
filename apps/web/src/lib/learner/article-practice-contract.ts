@@ -136,18 +136,65 @@ export function isArticleGoalSelection(v: unknown): v is ArticleGoalSelection {
 /** 목표 쪽 거부 사유 — 각각 다시 고르게 한다(묶지 않고 보내거나 다른 목표로 바꿔 보내지 않는다) */
 export type ArticleGoalRejection = 'invalid' | 'not_installed' | 'stale' | 'paused' | 'unavailable'
 
-/** 제출 RPC 오류 → 목표 쪽 사유. 목표와 무관한 오류면 null(기존 오류 그대로) */
-export function classifyGoalSubmitError(error: { code?: unknown; message?: unknown } | null | undefined): ArticleGoalRejection | null {
-  if (!error) return null
+/**
+ * F02 — 서버가 SQL 로 **이름 붙여 올린** 거부만 「되돌려졌다(행 없음)」 로 안다. 동결 인터페이스(T-0424 · T-0502)의 오류 이름 그대로.
+ * 그 밖(빈 code · status 0 — postgrest-js 가 fetch/abort 실패를 이렇게 만든다 · 시간 초과 · 모르는 오류)은 서버가 이미 기록했을 수도 있으니
+ * 「저장 안 됨」 이라고 말하지 않는다(isKnownSqlRollback = false → 결과 모름).
+ */
+export const KNOWN_SQL_ROLLBACK_MESSAGES: readonly string[] = [
+  'Forbidden',
+  'Bad request',
+  'Bad choice',
+  'Item not available',
+  'Article not available',
+  'Text not available',
+  'Stale copy',
+  'Goal not available',
+  'Goal revision stale',
+  'Goal not active',
+  'Grade receipt invalid',
+  'Presentation changed',
+  'Receipt capture failed',
+]
+
+type RpcError = { code?: unknown; message?: unknown; status?: unknown } | null | undefined
+
+/** SQL 이 올린 응답인가 — SQLSTATE(빈 값 아님)가 있고, 전송 실패 표지(status 0)가 아니다 */
+function isSqlRaised(error: RpcError): boolean {
+  if (!error) return false
   const code = typeof error.code === 'string' ? error.code : ''
-  const message = typeof error.message === 'string' ? error.message : ''
+  if (!code) return false
+  return !(typeof error.status === 'number' && error.status === 0)
+}
+
+/** 이름 있는 SQL 거부(전체 롤백)인가 — 메시지가 목록의 이름과 정확히 같을 때만 */
+export function isKnownSqlRollback(error: RpcError): boolean {
+  if (!isSqlRaised(error)) return false
+  const message = typeof error!.message === 'string' ? error!.message.trim() : ''
+  return KNOWN_SQL_ROLLBACK_MESSAGES.includes(message)
+}
+
+/** PostgREST 의 「없는 함수」 — 실행 전에 거부되므로 쓰기가 일어나지 않았다 */
+export function isMissingRpcFunction(error: RpcError): boolean {
+  const code = typeof error?.code === 'string' ? error.code : ''
+  return code === 'PGRST202' || code === '42883'
+}
+
+/** 제출 RPC 오류 → 목표 쪽 사유. 없는 함수 · 이름 있는 목표 거부만 — 그 밖이면 null */
+export function classifyGoalSubmitError(error: RpcError): ArticleGoalRejection | null {
+  if (!error) return null
   // PostgREST: 없는 함수 → PGRST202 / 42883 — 설치 전이다(대신 묶지 않은 제출로 바꾸지 않는다)
-  if (code === 'PGRST202' || code === '42883') return 'not_installed'
-  if (message.includes('Goal revision stale')) return 'stale'
-  if (message.includes('Goal not active')) return 'paused'
-  if (message.includes('Goal not available')) return 'unavailable'
+  if (isMissingRpcFunction(error)) return 'not_installed'
+  if (!isKnownSqlRollback(error)) return null
+  const message = (error.message as string).trim()
+  if (message === 'Goal revision stale') return 'stale'
+  if (message === 'Goal not active') return 'paused'
+  if (message === 'Goal not available') return 'unavailable'
   return null
 }
+
+/** F02 — 결과를 모름(서버가 기록했을 수도 있음). 성공 · 저장 안 됨 어느 쪽도 말하지 않고, 같은 답을 바로 다시 보내지 않게 알린다 */
+export const OUTCOME_UNKNOWN_COPY = '제출한 답이 저장됐는지 확인하지 못했어요. 같은 답을 바로 다시 보내면 두 번 기록될 수 있어요.'
 
 /** 서버가 돌려준 goal 이 보낸 선택과 정확히 같은가 — 같을 때만 「이 목표로 기록됨」 을 말한다 */
 export function goalEchoMatches(data: unknown, selection: ArticleGoalSelection): boolean {
