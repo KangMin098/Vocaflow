@@ -27,6 +27,7 @@ import type { HubData } from '@/lib/wordvault/hub-query'
 
 import { FacetProgressSection } from './FacetProgressSection'
 import { FlowStripe } from './FlowStripe'
+import { HubReadRetry } from './HubReadRetry'
 import { NextStepList } from './NextStepList'
 import { RecommendedBooks } from './RecommendedBooks'
 import { ResourcePortfolio } from './ResourcePortfolio'
@@ -52,16 +53,21 @@ export function WordVaultHub({ data, facets, state }: WordVaultHubProps) {
   if (state !== 'ready' || !data) {
     // 실패를 침묵하지 않는다. Empathetic Feedback — 학습자 잘못이 아니라는 것과
     // 지금 무엇을 해도 되는지를 말한다.
+    // 다시 불러오기는 **실제 조회 실패**에만 붙인다. 로그인 필요는 다시 불러와도 달라지지 않는다.
+    const isError = state === 'error' || (state === 'ready' && !data)
     return (
       <div className="mx-auto max-w-[820px] px-4 py-10 md:px-6">
-        <p
-          role="status"
-          className="rounded-ios-2xl bg-[var(--bg)] px-5 py-6 text-center font-body text-[13.5px] leading-[1.7] text-[var(--t2)] shadow-ios-1 [word-break:keep-all]"
-        >
-          {state === 'unauthenticated'
-            ? '로그인하면 내 단어장이 여기 나타나요.'
-            : '지금 단어장을 세지 못했어요. 잠시 뒤 다시 열어 주세요 — 단어가 사라진 건 아니에요.'}
-        </p>
+        <div className="rounded-ios-2xl bg-[var(--bg)] px-5 py-6 text-center shadow-ios-1">
+          <p
+            role={isError ? undefined : 'status'}
+            className="font-body text-[13.5px] leading-[1.7] text-[var(--t2)] [word-break:keep-all]"
+          >
+            {!isError
+              ? '로그인하면 내 단어장이 여기 나타나요.'
+              : '지금 단어장을 세지 못했어요. 다시 불러오거나 잠시 뒤 다시 열어 주세요 — 단어가 사라진 건 아니에요.'}
+          </p>
+          {isError && <HubReadRetry />}
+        </div>
       </div>
     )
   }

@@ -1,0 +1,72 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+◇ injected env (0) from ..\..\.env.local // tip: ⌘ override existing { override: true }
+◇ injected env (0) from .env.local // tip: ⌘ enable debugging { debug: true }
+
+[7m[1m[36m RUN [39m[22m[27m [36mv1.6.1[39m [90mD:/workspace/Vocaflow-pilot-d/apps/web[39m
+
+ [33m❯[39m src/components/wordvault/hub/__tests__/hub-read-retry.test.tsx [2m ([22m[2m8 tests[22m [2m|[22m [31m3 failed[39m[2m)[22m[90m 22[2mms[22m[39m
+[31m   [33m❯[31m src/components/wordvault/hub/__tests__/hub-read-retry.test.tsx[2m > [22m다시 불러오기는 실제 오류에만[2m > [22m오류: 「다시 불러오기」 단추(type=button)와 사라지지 않았다는 안내[39m
+[31m     → expected '<div class="mx-auto max-w-[820px] px-…' to match /<button[^>]*type="button"[^>]*>[\s\S]…/[39m
+[31m   [33m❯[31m src/components/wordvault/hub/__tests__/hub-read-retry.test.tsx[2m > [22m재시도 구성 요소의 소스 계약[2m > [22m클라이언트 구성 요소이고 기존 router.refresh 를 쓴다(새 fetch API 없음)[39m
+[31m     → ENOENT: no such file or directory, open 'D:\workspace\Vocaflow-pilot-d\apps\web\src\components\wordvault\hub\HubReadRetry.tsx'[39m
+[31m   [33m❯[31m src/components/wordvault/hub/__tests__/hub-read-retry.test.tsx[2m > [22m재시도 구성 요소의 소스 계약[2m > [22meffect 로 재시도하지 않는다[39m
+[31m     → ENOENT: no such file or directory, open 'D:\workspace\Vocaflow-pilot-d\apps\web\src\components\wordvault\hub\HubReadRetry.tsx'[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[1m[7m Failed Tests 3 [27m[22m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/components/wordvault/hub/__tests__/hub-read-retry.test.tsx[2m > [22m다시 불러오기는 실제 오류에만[2m > [22m오류: 「다시 불러오기」 단추(type=button)와 사라지지 않았다는 안내
+[31m[1mAssertionError[22m: expected '<div class="mx-auto max-w-[820px] px-…' to match /<button[^>]*type="button"[^>]*>[\s\S]…/[39m
+
+[32m- Expected:[39m 
+/<button[^>]*type="button"[^>]*>[\s\S]*다시 불러오기/
+
+[31m+ Received:[39m 
+"<div class=\"mx-auto max-w-[820px] px-4 py-10 md:px-6\"><p role=\"status\" class=\"rounded-ios-2xl bg-[var(--bg)] px-5 py-6 text-center font-body text-[13.5px] leading-[1.7] text-[var(--t2)] shadow-ios-1 [word-break:keep-all]\">지금 단어장을 세지 못했어요. 잠시 뒤 다시 열어 주세요 — 단어가 사라진 건 아니에요.</p></div>"
+
+[36m [2m❯[22m src/components/wordvault/hub/__tests__/hub-read-retry.test.tsx:[2m30:18[22m[39m
+    [90m 28| [39m  [34mit[39m([32m'오류: 「다시 불러오기」 단추(type=button)와 사라지지 않았다는 안[39m…
+    [90m 29| [39m    [35mconst[39m html [33m=[39m [34mrender[39m([32m'error'[39m)
+    [90m 30| [39m    [34mexpect[39m(html)[33m.[39m[34mtoMatch[39m([36m/<button[^>]*type="button"[^>]*>[\s\S]*다시 [39m…
+    [90m   | [39m                 [31m^[39m
+    [90m 31| [39m    [34mexpect[39m(html)[33m.[39m[34mtoContain[39m([32m'단어가 사라진 건 아니에요'[39m)
+    [90m 32| [39m  })
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/components/wordvault/hub/__tests__/hub-read-retry.test.tsx[2m > [22m재시도 구성 요소의 소스 계약[2m > [22m클라이언트 구성 요소이고 기존 router.refresh 를 쓴다(새 fetch API 없음)
+[31m[1mError[22m: ENOENT: no such file or directory, open 'D:\workspace\Vocaflow-pilot-d\apps\web\src\components\wordvault\hub\HubReadRetry.tsx'[39m
+[90m [2m❯[22m Object.readFileSync node:fs:[2m483:20[22m[39m
+[36m [2m❯[22m read src/components/wordvault/hub/__tests__/hub-read-retry.test.tsx:[2m59:25[22m[39m
+    [90m 57| [39m  [35mconst[39m dir [33m=[39m path[33m.[39m[34mresolve[39m(__dirname[33m,[39m [32m'..'[39m)
+    [90m 58| [39m  [90m// 기준선(구성 요소 없음)에서도 다른 반례가 따로 보이도록 읽기를 테[39m…
+    [90m 59| [39m  [35mconst[39m read [33m=[39m () [33m=>[39m fs[33m.[39m[34mreadFileSync[39m(path[33m.[39m[34mjoin[39m(dir[33m,[39m [32m'HubReadRetry.tsx'[39m…
+    [90m   | [39m                        [31m^[39m
+    [90m 60| [39m
+    [90m 61| [39m  [34mit[39m([32m'클라이언트 구성 요소이고 기존 router.refresh 를 쓴다(새 fetch AP[39m…
+[90m [2m❯[22m src/components/wordvault/hub/__tests__/hub-read-retry.test.tsx:[2m62:17[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22m[39m
+[31m[1mSerialized Error:[22m[39m [90m{ errno: -4058, code: 'ENOENT', syscall: 'open', path: 'D:\workspace\Vocaflow-pilot-d\apps\web\src\components\wordvault\hub\HubReadRetry.tsx' }[39m
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/components/wordvault/hub/__tests__/hub-read-retry.test.tsx[2m > [22m재시도 구성 요소의 소스 계약[2m > [22meffect 로 재시도하지 않는다
+[31m[1mError[22m: ENOENT: no such file or directory, open 'D:\workspace\Vocaflow-pilot-d\apps\web\src\components\wordvault\hub\HubReadRetry.tsx'[39m
+[90m [2m❯[22m Object.readFileSync node:fs:[2m483:20[22m[39m
+[36m [2m❯[22m read src/components/wordvault/hub/__tests__/hub-read-retry.test.tsx:[2m59:25[22m[39m
+    [90m 57| [39m  [35mconst[39m dir [33m=[39m path[33m.[39m[34mresolve[39m(__dirname[33m,[39m [32m'..'[39m)
+    [90m 58| [39m  [90m// 기준선(구성 요소 없음)에서도 다른 반례가 따로 보이도록 읽기를 테[39m…
+    [90m 59| [39m  [35mconst[39m read [33m=[39m () [33m=>[39m fs[33m.[39m[34mreadFileSync[39m(path[33m.[39m[34mjoin[39m(dir[33m,[39m [32m'HubReadRetry.tsx'[39m…
+    [90m   | [39m                        [31m^[39m
+    [90m 60| [39m
+    [90m 61| [39m  [34mit[39m([32m'클라이언트 구성 요소이고 기존 router.refresh 를 쓴다(새 fetch AP[39m…
+[90m [2m❯[22m src/components/wordvault/hub/__tests__/hub-read-retry.test.tsx:[2m70:17[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22m[39m
+[31m[1mSerialized Error:[22m[39m [90m{ errno: -4058, code: 'ENOENT', syscall: 'open', path: 'D:\workspace\Vocaflow-pilot-d\apps\web\src\components\wordvault\hub\HubReadRetry.tsx' }[39m
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯[22m[39m
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m3 failed[39m[22m[2m | [22m[1m[32m5 passed[39m[22m[90m (8)[39m
+[2m   Start at [22m 10:44:24
+[2m   Duration [22m 2.83s[2m (transform 790ms, setup 0ms, collect 1.73s, tests 22ms, environment 0ms, prepare 254ms)[22m
+

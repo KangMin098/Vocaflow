@@ -1,0 +1,216 @@
+{
+  "url_origin": "http://127.0.0.1 (real node http server)",
+  "sources": {
+    "src/components/wordvault/hub/WordVaultHub.tsx": "63c16ea919ceaf0886e0bb87754fe3602ea6cd54f10d3c8726b02134a2b7f935",
+    "src/components/wordvault/hub/HubReadRetry.tsx": "8211344595bab3719ce141ddeb2088625de5b7079a1d95291cbaf0ea6e57f2fa"
+  },
+  "app_js_sha256": "a900583614134f43749de2602fbc30f4da5d4d844299c726ed25c16a7cfd83c4",
+  "checks": [
+    {
+      "name": "1280 no refresh on mount",
+      "ok": true,
+      "detail": 0
+    },
+    {
+      "name": "1280 Tab reaches retry, 44px, visible focus",
+      "ok": true,
+      "detail": {
+        "tag": "BUTTON",
+        "text": "다시 불러오기",
+        "w": 147.75,
+        "h": 44,
+        "ariaDisabled": "false",
+        "outline": "solid 2px rgb(113, 75, 208)",
+        "outlineOk": true
+      }
+    },
+    {
+      "name": "1280 one refresh for repeated pending activations",
+      "ok": true,
+      "detail": 1
+    },
+    {
+      "name": "1280 pending: label/aria-busy/focus kept on control",
+      "ok": true,
+      "detail": {
+        "tag": "BUTTON",
+        "text": "불러오는 중",
+        "w": 134.25,
+        "h": 44,
+        "ariaDisabled": "true",
+        "outline": "solid 2px rgb(113, 75, 208)",
+        "outlineOk": true
+      }
+    },
+    {
+      "name": "1280 pending status announced, no success claim",
+      "ok": true,
+      "detail": "다시 불러오는 중이에요…"
+    },
+    {
+      "name": "1280 error->error remains retryable and focused",
+      "ok": true,
+      "detail": {
+        "tag": "BUTTON",
+        "text": "다시 불러오기",
+        "w": 147.75,
+        "h": 44,
+        "ariaDisabled": "false",
+        "outline": "solid 2px rgb(113, 75, 208)",
+        "outlineOk": true
+      }
+    },
+    {
+      "name": "1280 error->error says still not counted",
+      "ok": true,
+      "detail": "다시 불러왔지만 아직 세지 못했어요. 잠시 뒤 한 번 더 눌러 주세요."
+    },
+    {
+      "name": "1280 second explicit retry dispatches",
+      "ok": true,
+      "detail": 2
+    },
+    {
+      "name": "1280 still error UI while pending (no premature ready)",
+      "ok": true,
+      "detail": "불러오는 중"
+    },
+    {
+      "name": "1280 error->ready(real empty): retry gone",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "1280 ready empty rendered",
+      "ok": true,
+      "detail": "앞 링크\n스크립트를 추가하면 단어장이 시작됩니다\n\n좋아하는 책, 강연, 기사를 추가하면 AI가 핵심 단어를 추출해 학습 단어장을 만들어 드립니다.\n\n스크립트 추가하기\n라이브러리 둘러보기"
+    },
+    {
+      "name": "1280 no horizontal overflow",
+      "ok": true,
+      "detail": {
+        "doc": 1280,
+        "vw": 1280
+      }
+    },
+    {
+      "name": "1280 no page errors",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "1440 no refresh on mount",
+      "ok": true,
+      "detail": 0
+    },
+    {
+      "name": "1440 Tab reaches retry, 44px, visible focus",
+      "ok": true,
+      "detail": {
+        "tag": "BUTTON",
+        "text": "다시 불러오기",
+        "w": 147.75,
+        "h": 44,
+        "ariaDisabled": "false",
+        "outline": "solid 2px rgb(113, 75, 208)",
+        "outlineOk": true
+      }
+    },
+    {
+      "name": "1440 one refresh for repeated pending activations",
+      "ok": true,
+      "detail": 1
+    },
+    {
+      "name": "1440 pending: label/aria-busy/focus kept on control",
+      "ok": true,
+      "detail": {
+        "tag": "BUTTON",
+        "text": "불러오는 중",
+        "w": 134.25,
+        "h": 44,
+        "ariaDisabled": "true",
+        "outline": "solid 2px rgb(113, 75, 208)",
+        "outlineOk": true
+      }
+    },
+    {
+      "name": "1440 pending status announced, no success claim",
+      "ok": true,
+      "detail": "다시 불러오는 중이에요…"
+    },
+    {
+      "name": "1440 error->error remains retryable and focused",
+      "ok": true,
+      "detail": {
+        "tag": "BUTTON",
+        "text": "다시 불러오기",
+        "w": 147.75,
+        "h": 44,
+        "ariaDisabled": "false",
+        "outline": "solid 2px rgb(113, 75, 208)",
+        "outlineOk": true
+      }
+    },
+    {
+      "name": "1440 error->error says still not counted",
+      "ok": true,
+      "detail": "다시 불러왔지만 아직 세지 못했어요. 잠시 뒤 한 번 더 눌러 주세요."
+    },
+    {
+      "name": "1440 second explicit retry dispatches",
+      "ok": true,
+      "detail": 2
+    },
+    {
+      "name": "1440 still error UI while pending (no premature ready)",
+      "ok": true,
+      "detail": "불러오는 중"
+    },
+    {
+      "name": "1440 error->ready(real empty): retry gone",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "1440 ready empty rendered",
+      "ok": true,
+      "detail": "앞 링크\n스크립트를 추가하면 단어장이 시작됩니다\n\n좋아하는 책, 강연, 기사를 추가하면 AI가 핵심 단어를 추출해 학습 단어장을 만들어 드립니다.\n\n스크립트 추가하기\n라이브러리 둘러보기"
+    },
+    {
+      "name": "1440 no horizontal overflow",
+      "ok": true,
+      "detail": {
+        "doc": 1440,
+        "vw": 1440
+      }
+    },
+    {
+      "name": "1440 no page errors",
+      "ok": true,
+      "detail": []
+    }
+  ],
+  "pass": 26,
+  "fail": 0,
+  "pc": {
+    "1280": {
+      "pc-1280-error.png": "b8d9f16369302d7e36fa398252950c09acc48715ad5d8868de04f83a2f9ac2f0",
+      "pc-1280-pending.png": "96b1903fafcee1a35861ebf3ead9f9a6f9c287cbe88195f1d98d77ec8d50e875",
+      "pc-1280-error-again.png": "b8285866b9efa74e6b5d6567d551026f07858c8f68b1327622a4ebc8a68e5ae5",
+      "pc-1280-ready-empty.png": "b1a1df252753614f80e2d92597c09c6607c8e462b7481fc50fe441cf06deedaa"
+    },
+    "1440": {
+      "pc-1440-error.png": "cf6a203b29e350690225f737473758a78c3f043d8c1115fe280f5253963f2ff1",
+      "pc-1440-pending.png": "382713fad85e2c529517634de073fcb9e346b888c482bb985cb7506d25c6be7c",
+      "pc-1440-error-again.png": "07b62c48ae883a8fb4b56308d824975d91f2ca7559cb9e6bca66705e2a278902",
+      "pc-1440-ready-empty.png": "9cd4573c86d1421561b27d1d01a026d01bd318e06d4e0f36dcbdefdcbc515a05"
+    }
+  },
+  "not_run": [
+    "real authenticated DB reload",
+    "real Next router.refresh / RSC fetch",
+    "ready hub with populated data (real-empty ready only)",
+    "human learner effect"
+  ]
+}
