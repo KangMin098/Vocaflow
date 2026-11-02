@@ -18,6 +18,7 @@ import type {
 } from '@/components/workspace/WorkspaceBookContext';
 import type { CEFRLevel, LibraryText } from '@/types/library';
 import { TextContentProvider, type TextContentData } from './text-content-context';
+import { TextLayoutReadFailure } from './layout-read-failure';
 import { ReaderViewerGate } from './reader-viewer-gate';
 import { buildParagraphsFromContent } from './text-content-helpers';
 import { buildEvidenceSentenceMap, contentHash } from '@/lib/scriptquiz/reader-anchor';
@@ -90,13 +91,22 @@ export default async function TextWorkspaceLayout({ children, params }: LayoutPr
   const client = (await createClient()) as unknown as SupabaseClient;
 
   // 1. v_text_content view — 메타 + 본문 + offsets 한 번에 fetch
-  const { data: textData } = await client
-    .from('v_text_content')
-    .select(
-      'id, user_id, title, cefr_level, status, library_book_id, user_book_group_id, chapter_idx, chapter_title, content, paragraph_offsets, sentence_offsets, chapter_word_count',
-    )
-    .eq('id', params.id)
-    .maybeSingle();
+  //   읽기 오류 · 거부는 「없는 글」이 아니다(T-0411) — 404 대신 읽기 실패 화면을 그리고,
+  //   children · provider · G2 상태 변경(markChapterStarted · 활성화)으로 넘어가지 않는다.
+  let textData: unknown = null;
+  try {
+    const { data, error } = await client
+      .from('v_text_content')
+      .select(
+        'id, user_id, title, cefr_level, status, library_book_id, user_book_group_id, chapter_idx, chapter_title, content, paragraph_offsets, sentence_offsets, chapter_word_count',
+      )
+      .eq('id', params.id)
+      .maybeSingle();
+    if (error) return <TextLayoutReadFailure />;
+    textData = data;
+  } catch {
+    return <TextLayoutReadFailure />;
+  }
 
   const text = textData as TextContentRow | null;
 

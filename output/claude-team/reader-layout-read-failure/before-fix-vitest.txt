@@ -1,0 +1,66 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+◇ injected env (0) from ..\..\.env.local // tip: ⌘ suppress logs { quiet: true }
+◇ injected env (0) from .env.local // tip: ⌘ suppress logs { quiet: true }
+
+[7m[1m[36m RUN [39m[22m[27m [36mv1.6.1[39m [90mD:/workspace/vocaflow-reader-layout/apps/web[39m
+
+ [33m❯[39m src/app/(main)/text/[id]/__tests__/layout-read-failure.test.tsx [2m ([22m[2m6 tests[22m [2m|[22m [31m3 failed[39m [2m|[22m [33m1 skipped[39m[2m)[22m[90m 88[2mms[22m[39m
+[31m   [33m❯[31m src/app/(main)/text/[id]/__tests__/layout-read-failure.test.tsx[2m > [22m지문 layout — 본문 읽기 실패는 404 가 아니다[2m > [22mresolved 오류(statement timeout) → 읽기 실패 화면 · notFound 아님 · children · G2 변경 없음[39m
+[31m     → NEXT_NOT_FOUND[39m
+[31m   [33m❯[31m src/app/(main)/text/[id]/__tests__/layout-read-failure.test.tsx[2m > [22m지문 layout — 본문 읽기 실패는 404 가 아니다[2m > [22m조회 거부(fetch failed) → 읽기 실패 화면 · notFound 아님 · children · G2 변경 없음[39m
+[31m     → fetch failed[39m
+[31m   [33m❯[31m src/app/(main)/text/[id]/__tests__/layout-read-failure.test.tsx[2m > [22m지문 layout — 본문 읽기 실패는 404 가 아니다[2m > [22m다시 불러오기 · 글 목록 — 44px 높이 클래스 · 보이는 포커스 클래스[39m
+[31m     → NEXT_NOT_FOUND[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[1m[7m Failed Tests 3 [27m[22m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/app/(main)/text/[id]/__tests__/layout-read-failure.test.tsx[2m > [22m지문 layout — 본문 읽기 실패는 404 가 아니다[2m > [22mresolved 오류(statement timeout) → 읽기 실패 화면 · notFound 아님 · children · G2 변경 없음
+[31m[1mError[22m: NEXT_NOT_FOUND[39m
+[36m [2m❯[22m Proxy.notFound src/app/(main)/text/[id]/__tests__/layout-read-failure.test.tsx:[2m10:11[22m[39m
+    [90m  8| [39m
+    [90m  9| [39m[35mconst[39m st [33m=[39m vi[33m.[39m[34mhoisted[39m(() [33m=>[39m ({
+    [90m 10| [39m  mode[33m:[39m [32m'ok'[39m [35mas[39m [32m'ok'[39m [33m|[39m [32m'missing'[39m [33m|[39m [32m'error'[39m [33m|[39m [32m'throws'[39m[33m,[39m
+    [90m   | [39m          [31m^[39m
+    [90m 11| [39m  started[33m:[39m [34m0[39m[33m,[39m
+    [90m 12| [39m  activated[33m:[39m [34m0[39m[33m,[39m
+[90m [2m❯[22m Module.TextWorkspaceLayout [as default] src/app/(main)/text/[id]/layout.tsx:[2m108:14[22m[39m
+[90m [2m❯[22m render src/app/(main)/text/[id]/__tests__/layout-read-failure.test.tsx:[2m58:14[22m[39m
+[90m [2m❯[22m src/app/(main)/text/[id]/__tests__/layout-read-failure.test.tsx:[2m74:18[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/app/(main)/text/[id]/__tests__/layout-read-failure.test.tsx[2m > [22m지문 layout — 본문 읽기 실패는 404 가 아니다[2m > [22m조회 거부(fetch failed) → 읽기 실패 화면 · notFound 아님 · children · G2 변경 없음
+[31m[1mError[22m: fetch failed[39m
+[36m [2m❯[22m Object.b.maybeSingle src/app/(main)/text/[id]/__tests__/layout-read-failure.test.tsx:[2m36:37[22m[39m
+    [90m 34| [39m  b[33m.[39mmaybeSingle [33m=[39m [35masync[39m () [33m=>[39m {
+    [90m 35| [39m    [35mif[39m (table [33m!==[39m [32m'v_text_content'[39m) [35mreturn[39m { data[33m:[39m [35mnull[39m[33m,[39m error[33m:[39m [35mnull[39m }
+    [90m 36| [39m    [35mif[39m (st[33m.[39mmode [33m===[39m [32m'throws'[39m) [35mthrow[39m [35mnew[39m [33mError[39m([32m'fetch failed'[39m)
+    [90m   | [39m                                    [31m^[39m
+    [90m 37| [39m    [35mif[39m (st[33m.[39mmode [33m===[39m [32m'error'[39m) [35mreturn[39m { data[33m:[39m [35mnull[39m[33m,[39m error[33m:[39m { message[33m:[39m [32m'c[39m…
+    [90m 38| [39m    [35mif[39m (st[33m.[39mmode [33m===[39m [32m'missing'[39m) [35mreturn[39m { data[33m:[39m [35mnull[39m[33m,[39m error[33m:[39m [35mnull[39m }
+[90m [2m❯[22m Module.TextWorkspaceLayout [as default] src/app/(main)/text/[id]/layout.tsx:[2m99:6[22m[39m
+[90m [2m❯[22m render src/app/(main)/text/[id]/__tests__/layout-read-failure.test.tsx:[2m58:14[22m[39m
+[90m [2m❯[22m src/app/(main)/text/[id]/__tests__/layout-read-failure.test.tsx:[2m74:18[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/app/(main)/text/[id]/__tests__/layout-read-failure.test.tsx[2m > [22m지문 layout — 본문 읽기 실패는 404 가 아니다[2m > [22m다시 불러오기 · 글 목록 — 44px 높이 클래스 · 보이는 포커스 클래스
+[31m[1mError[22m: NEXT_NOT_FOUND[39m
+[36m [2m❯[22m Proxy.notFound src/app/(main)/text/[id]/__tests__/layout-read-failure.test.tsx:[2m10:11[22m[39m
+    [90m  8| [39m
+    [90m  9| [39m[35mconst[39m st [33m=[39m vi[33m.[39m[34mhoisted[39m(() [33m=>[39m ({
+    [90m 10| [39m  mode[33m:[39m [32m'ok'[39m [35mas[39m [32m'ok'[39m [33m|[39m [32m'missing'[39m [33m|[39m [32m'error'[39m [33m|[39m [32m'throws'[39m[33m,[39m
+    [90m   | [39m          [31m^[39m
+    [90m 11| [39m  started[33m:[39m [34m0[39m[33m,[39m
+    [90m 12| [39m  activated[33m:[39m [34m0[39m[33m,[39m
+[90m [2m❯[22m Module.TextWorkspaceLayout [as default] src/app/(main)/text/[id]/layout.tsx:[2m108:14[22m[39m
+[90m [2m❯[22m render src/app/(main)/text/[id]/__tests__/layout-read-failure.test.tsx:[2m58:14[22m[39m
+[90m [2m❯[22m src/app/(main)/text/[id]/__tests__/layout-read-failure.test.tsx:[2m88:18[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯[22m[39m
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m3 failed[39m[22m[2m | [22m[1m[32m2 passed[39m[22m[2m | [22m[33m1 skipped[39m[90m (6)[39m
+[2m   Start at [22m 12:16:00
+[2m   Duration [22m 8.19s[2m (transform 2.95s, setup 0ms, collect 4.12s, tests 88ms, environment 0ms, prepare 400ms)[22m
+
