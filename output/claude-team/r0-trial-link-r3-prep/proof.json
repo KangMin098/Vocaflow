@@ -1,0 +1,68 @@
+{
+  "request_id": "R0-TRIAL-LINK-LOOPBACK-PILOT-R3-EB74A88F",
+  "task_id": "T-0383",
+  "contract": "R0-TRIAL-LINK-R3-BOUNDARY-PROOF-PREP-20261102 v1 (LF sha 157ccf52)",
+  "source_head": "eb74a88f50891b17057e944077805d3d1bafd12d",
+  "status": "PREPARED_NOT_EXECUTED",
+  "executed": {
+    "real_pilot": false,
+    "auth": false,
+    "db": false,
+    "dev_network": false,
+    "private_config": false,
+    "app_trial_navigation": false
+  },
+  "tests": {
+    "command": "node --test output/claude-team/r0-trial-link-r3-prep/r3-prep.test.mjs",
+    "exit": 0,
+    "tests": 15,
+    "pass": 15,
+    "fail": 0,
+    "skipped": 0
+  },
+  "tsc_eslint": "not applicable — no apps/web source changed; packet files are outside the web tsconfig/eslint scope",
+  "r1_r2_records": "unchanged (central R1/R2 folders only read; E438 grant cancelled and not reused)",
+  "pins_changed_vs_r2": [
+    "apps/web/src/app/api/fit/trial/route.ts"
+  ],
+  "byte_reused_from_r2": [
+    "collector.pilot.mjs",
+    "db-snapshot.pilot.sql",
+    "preflight-stages.mjs",
+    "pilot-tsconfig-owned.mjs"
+  ],
+  "packet_sha256": {
+    "approval.pilot.TEMPLATE.json": "cd81db64ae02b81db83740c9da764a69e4e149ecae5b8c7d6584d0fdb30ef52e",
+    "collector.pilot.mjs": "c7ef970d2c7c9346226d0ce36c17944190a2fcce57937d3f9e311f23e74ffe8f",
+    "db-snapshot.pilot.sql": "5e8a97372a0fa99ad9e6b2af68ce0feae76e5c18b333dc4e56cf36710bd6f007",
+    "pilot-tsconfig-owned.mjs": "1d40f84a69537991d07500cd688d33c68a978f992f8c57baf44d9a79283c19b1",
+    "preflight-stages.mjs": "5b3a1b0377e63d3c8bb59a5f5e3ae183ed10b7a1dfb411dd073e8e59a9f0559f",
+    "run.pilot.mjs": "eefa48d03f1ec124e7865708b56ebff41fde52eb14ab068c9174b066fb2429c3",
+    "scope.pilot.json": "dc3c876666c65d97d947ef0a4e2a174759093d4bc4b840651a10c948825bc41e",
+    "start-server.pilot.mjs": "363aecaa16745d1cabdbff38ba6507b66b71130d0fca6ef6a2de6656d6ea381b",
+    "terminal-evidence.mjs": "c5afaa2297d221e3c0db517b7b399d2b25a6ebdbab6fe4cda1747773ba8388a6",
+    "verify-core.mjs": "7c046d5f125c5a29255fa60ebed479559355f1a31589b1ae2e8fd22286266b91",
+    "verify.pilot.mjs": "00b18f1aeab5eda85a1d87e1d83eb5f6f8e786903feaf21efdcec356c5bc758a"
+  },
+  "test_sha256": "48286377bb0f762ab0c9e7f17f225dab1c461d8dcfdfa51fe6b9d4ce04897cb1",
+  "execution_chain": [
+    "Root independent prep review",
+    "T-0378 formally integrated in main",
+    "fresh exact user grant for these R3 hashes",
+    "one real pilot, no automatic retry",
+    "Root after-snapshot and verification"
+  ],
+  "path_amendment": "C1 path-only: moved from output/claude-team/r0-trial-link-pilot-r3-prep/ (93c610d1) to the registered output/claude-team/r0-trial-link-r3-prep/; only first-line path comments and these hashes changed",
+  "root_r1_review_fixes": {
+    "review": "D:/workspace/Vocaflow-AI-Control/verification/reviews/T-0383-preparation-r1-independent-20261102.md",
+    "F01": "all post-consumption init (before.json prearmChecks, Chromium require) now inside try/finally; PREARM stop records finished_at, sanitized counters, preflight_status NOT_RUN (UNKNOWN if phase unknown); no arm, no retry",
+    "F02": "partial owned-record bound is phase-specific: 0 before CLAIM, [0,1] for CLAIM/B/WITHDRAW_A, 0 after confirmed withdraw and for unknown phase; other bounds and full-flow PASS rules unchanged",
+    "new_fixtures": [
+      "bad before.json",
+      "partial stop before claim",
+      "partial stop after claim",
+      "overflow",
+      "runner structure"
+    ]
+  }
+}
