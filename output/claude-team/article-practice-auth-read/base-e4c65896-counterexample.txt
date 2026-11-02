@@ -1,0 +1,84 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+◇ injected env (0) from ..\..\.env.local // tip: ⌘ enable debugging { debug: true }
+◇ injected env (0) from .env.local // tip: ⌘ custom filepath { path: '/custom/path/.env' }
+
+[7m[1m[36m RUN [39m[22m[27m [36mv1.6.1[39m [90mD:/workspace/vocaflow-article-practice-auth/apps/web[39m
+
+ [33m❯[39m src/lib/learner/__tests__/article-practice-actions-auth.test.ts [2m ([22m[2m9 tests[22m [2m|[22m [31m3 failed[39m [2m|[22m [33m2 skipped[39m[2m)[22m[90m 42[2mms[22m[39m
+[31m   [33m❯[31m src/lib/learner/__tests__/article-practice-actions-auth.test.ts[2m > [22m글 발췌문 연습 loader — 계정 확인 오류는 비로그인이 아니다 (T-0497)[2m > [22m(a) user 없음 + AuthRetryableFetchError → lookup_failed · getUser 뒤 다른 조회 0[39m
+[31m     → expected { ok: false, reason: 'signed_out' } to deeply equal { ok: false, reason: 'lookup_failed' }[39m
+[31m   [33m❯[31m src/lib/learner/__tests__/article-practice-actions-auth.test.ts[2m > [22m글 발췌문 연습 loader — 계정 확인 오류는 비로그인이 아니다 (T-0497)[2m > [22m(b) user 와 AuthApiError 가 함께 → lookup_failed · getUser 뒤 다른 조회 0[39m
+[31m     → expected { ok: false, reason: 'not_opened' } to deeply equal { ok: false, reason: 'lookup_failed' }[39m
+[31m   [33m❯[31m src/lib/learner/__tests__/article-practice-actions-auth.test.ts[2m > [22m글 발췌문 연습 loader — 계정 확인 오류는 비로그인이 아니다 (T-0497)[2m > [22m실제 page: user+AuthApiError → 확인 불가 문구(role=status) · 로그인 문구 없음[39m
+[31m     → expected '<div class="min-h-dvh bg-[var(--canva…' to contain '글 정보를 확인하지 못했어요'[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[1m[7m Failed Tests 3 [27m[22m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/lib/learner/__tests__/article-practice-actions-auth.test.ts[2m > [22m글 발췌문 연습 loader — 계정 확인 오류는 비로그인이 아니다 (T-0497)[2m > [22m(a) user 없음 + AuthRetryableFetchError → lookup_failed · getUser 뒤 다른 조회 0
+[31m[1mAssertionError[22m: expected { ok: false, reason: 'signed_out' } to deeply equal { ok: false, reason: 'lookup_failed' }[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  Object {[22m
+[2m    "ok": false,[22m
+[32m-   "reason": "lookup_failed",[39m
+[31m+   "reason": "signed_out",[39m
+[2m  }[22m
+
+[36m [2m❯[22m src/lib/learner/__tests__/article-practice-actions-auth.test.ts:[2m65:15[22m[39m
+    [90m 63| [39m    [34mwithAuth[39m([35mnull[39m[33m,[39m { name[33m:[39m [32m'AuthRetryableFetchError'[39m[33m,[39m message[33m:[39m [32m'fetch [39m…
+    [90m 64| [39m    [35mconst[39m r [33m=[39m [35mawait[39m [34mloadArticlePractice[39m([33mART[39m)
+    [90m 65| [39m    [34mexpect[39m(r)[33m.[39m[34mtoEqual[39m({ ok[33m:[39m [35mfalse[39m[33m,[39m reason[33m:[39m [32m'lookup_failed'[39m })
+    [90m   | [39m              [31m^[39m
+    [90m 66| [39m    [34mexpect[39m(st[33m.[39mcalls)[33m.[39m[34mtoEqual[39m([[32m'getUser'[39m])
+    [90m 67| [39m  })
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/lib/learner/__tests__/article-practice-actions-auth.test.ts[2m > [22m글 발췌문 연습 loader — 계정 확인 오류는 비로그인이 아니다 (T-0497)[2m > [22m(b) user 와 AuthApiError 가 함께 → lookup_failed · getUser 뒤 다른 조회 0
+[31m[1mAssertionError[22m: expected { ok: false, reason: 'not_opened' } to deeply equal { ok: false, reason: 'lookup_failed' }[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  Object {[22m
+[2m    "ok": false,[22m
+[32m-   "reason": "lookup_failed",[39m
+[31m+   "reason": "not_opened",[39m
+[2m  }[22m
+
+[36m [2m❯[22m src/lib/learner/__tests__/article-practice-actions-auth.test.ts:[2m71:15[22m[39m
+    [90m 69| [39m    [34mwithAuth[39m([33mU1[39m[33m,[39m { name[33m:[39m [32m'AuthApiError'[39m[33m,[39m message[33m:[39m [32m'invalid claim'[39m })
+    [90m 70| [39m    [35mconst[39m r [33m=[39m [35mawait[39m [34mloadArticlePractice[39m([33mART[39m)
+    [90m 71| [39m    [34mexpect[39m(r)[33m.[39m[34mtoEqual[39m({ ok[33m:[39m [35mfalse[39m[33m,[39m reason[33m:[39m [32m'lookup_failed'[39m })
+    [90m   | [39m              [31m^[39m
+    [90m 72| [39m    [34mexpect[39m(st[33m.[39mcalls)[33m.[39m[34mtoEqual[39m([[32m'getUser'[39m])
+    [90m 73| [39m  })
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/lib/learner/__tests__/article-practice-actions-auth.test.ts[2m > [22m글 발췌문 연습 loader — 계정 확인 오류는 비로그인이 아니다 (T-0497)[2m > [22m실제 page: user+AuthApiError → 확인 불가 문구(role=status) · 로그인 문구 없음
+[31m[1mAssertionError[22m: expected '<div class="min-h-dvh bg-[var(--canva…' to contain '글 정보를 확인하지 못했어요'[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 글 정보를 확인하지 못했어요[39m
+[31m+ <div class="min-h-dvh bg-[var(--canvas,var(--bg2))] pl-[env(safe-area-inset-left)] pr-[env(safe-area-inset-right)]"><main class="mx-auto w-full max-w-[580px] px-4"><div class="flex flex-col gap-4 py-6 md:py-8"><header class="flex flex-col gap-1"><a class="inline-flex min-h-[44px] w-fit min-w-[44px] items-center gap-1 font-display text-[12px] font-[700] text-[var(--t2)] no-underline transition-colors duration-[var(--dur-normal)] hover:text-[var(--p)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--p)]" href="/library/scripts"><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-left" aria-hidden="true"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg>글 목록으로</a><h1 class="break-keep font-display text-[20px] font-[800] text-[var(--t1)]">글 발췌문 연습</h1><p class="break-keep font-body text-[12.5px] leading-relaxed text-[var(--t2)]">읽은 글의 <strong class="font-[700]">발췌문</strong>에서 물음에 맞는 선택지를 골라 봐요. 글 전체를 평가하는 시험이 아니라 읽은 뒤의 안내 연습이에요.</p></header><p role="status" data-testid="article-practice-reason" data-reason="not_opened" class="break-keep rounded-[var(--r-lg)] border border-[var(--bd)] bg-[var(--bg)] p-5 font-body text-[13.5px] leading-relaxed text-[var(--t1)]">이 글을 먼저 열어 읽은 뒤에 연습할 수 있어요.</p></div></main></div>[39m
+
+[36m [2m❯[22m src/lib/learner/__tests__/article-practice-actions-auth.test.ts:[2m97:18[22m[39m
+    [90m 95| [39m    [34mwithAuth[39m([33mU1[39m[33m,[39m { name[33m:[39m [32m'AuthApiError'[39m[33m,[39m message[33m:[39m [32m'x'[39m })
+    [90m 96| [39m    [35mconst[39m html [33m=[39m [34mrenderToString[39m([35mawait[39m [33mArticlePracticePage[39m({ params[33m:[39m { …
+    [90m 97| [39m    [34mexpect[39m(html)[33m.[39m[34mtoContain[39m([32m'글 정보를 확인하지 못했어요'[39m)
+    [90m   | [39m                 [31m^[39m
+    [90m 98| [39m    [34mexpect[39m(html)[33m.[39m[34mtoContain[39m([32m'data-reason="lookup_failed"'[39m)
+    [90m 99| [39m    [34mexpect[39m(html)[33m.[39mnot[33m.[39m[34mtoContain[39m([32m'로그인한 뒤 글을 열어 주세요'[39m)
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯[22m[39m
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m3 failed[39m[22m[2m | [22m[1m[32m4 passed[39m[22m[2m | [22m[33m2 skipped[39m[90m (9)[39m
+[2m   Start at [22m 20:04:58
+[2m   Duration [22m 1.35s[2m (transform 291ms, setup 0ms, collect 625ms, tests 42ms, environment 0ms, prepare 251ms)[22m
+

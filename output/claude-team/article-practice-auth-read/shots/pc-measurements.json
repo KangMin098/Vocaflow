@@ -1,0 +1,22 @@
+[
+  {
+    "width": 1280,
+    "focused": "글 목록으로",
+    "h": 44,
+    "ring": true,
+    "overflow": 0,
+    "status": "status",
+    "reason": "글 정보를 확인하지 못했어요. 잠시 뒤 다시 시도해 주세요.",
+    "page_errors": 0
+  },
+  {
+    "width": 1440,
+    "focused": "글 목록으로",
+    "h": 44,
+    "ring": true,
+    "overflow": 0,
+    "status": "status",
+    "reason": "글 정보를 확인하지 못했어요. 잠시 뒤 다시 시도해 주세요.",
+    "page_errors": 0
+  }
+]

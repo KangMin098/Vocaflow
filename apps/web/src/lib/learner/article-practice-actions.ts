@@ -58,7 +58,13 @@ export type ArticlePracticeLoad =
 
 function depsFor(client: SupabaseClient): ArticlePracticeDeps {
   return {
-    currentUserId: async () => (await client.auth.getUser()).data.user?.id ?? null,
+    // 세션 없음(AuthSessionMissingError)만 확정 비로그인이다. 다른 오류는 함께 온 user 가 있어도 던진다 —
+    //   관문(checkArticlePracticeAccess)의 catch 가 lookup_failed 로 바꾸고 다른 조회를 하지 않는다(T-0497)
+    currentUserId: async () => {
+      const { data, error } = await client.auth.getUser()
+      if (error && (error as { name?: string }).name !== 'AuthSessionMissingError') throw error
+      return data.user?.id ?? null
+    },
     accountStatus: async (userId) => {
       // 조회 실패는 「프로필 없음」 이 아니다 — 던져서 lookup_failed 로 간다
       const { data, error } = await client.from('user_profiles').select('status').eq('user_id', userId).maybeSingle()
@@ -112,12 +118,18 @@ export async function loadArticlePractice(articleId: string): Promise<ArticlePra
   const c = await candidates(client, access.articleId)
   if (!c.ok) {
     // 관문을 통과한 그 계정의 본인 글로만 돌려보낸다 — 지금 계정이 없거나 다르면 복귀 정보를 만들지 않는다(기존 글 목록)
-    const uid = await deps.currentUserId()
+    const uid = await deps.currentUserId().catch(() => null)
     return uid && uid === gateUserId ? { ...c, returnTextId: access.textId } : c
   }
   // 소유자는 화면의 신원 비교용으로만 싣는다(DOM · URL 에 넣지 않는다)
   // 관문 계정과 다르면 문항 · 본문을 내보내지 않는다 — 다시 로그인해 열게 한다(T-0207 · T0206-F01 과 같은 경계)
-  const ownerId = await deps.currentUserId()
+  let ownerId: string | null
+  try {
+    ownerId = await deps.currentUserId()
+  } catch {
+    // 관문 통과 뒤 계정 확인이 실패하면 「로그인하세요」가 아니라 확인 불가다 — 문항 · 본문은 내보내지 않는다
+    return { ok: false, reason: 'lookup_failed' }
+  }
   if (!ownerId || ownerId !== gateUserId) return { ok: false, reason: 'signed_out' }
   const verified = gateText as { id: string; content: string | null } | null
   const readingText = verified && verified.id === access.textId && verified.content && verified.content.trim() ? verified.content : null
@@ -163,7 +175,7 @@ export async function submitArticlePractice(
   const client = (await createClient()) as unknown as SupabaseClient
   const deps = depsFor(client)
   // 연 사람이 지금도 같은 사람인가 — 아니면 RPC 전에 거부(다른 계정의 같은 기사 글로 갈아타지 않는다)
-  if ((await deps.currentUserId()) !== context.ownerId) return { ok: false, error: '로그인 상태가 바뀌었어요. 글을 다시 열어 주세요.' }
+  if ((await deps.currentUserId().catch(() => null)) !== context.ownerId) return { ok: false, error: '로그인 상태가 바뀌었어요. 글을 다시 열어 주세요.' }
   const access = await checkArticlePracticeAccess(context.articleId, deps)
   if (!access.ok) return { ok: false, error: '이 글의 연습을 지금 열 수 없어요.' }
   if (access.textId !== context.textId) return { ok: false, error: '처음 연 글과 다른 글이에요. 글을 다시 열어 주세요.' }
