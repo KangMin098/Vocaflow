@@ -1,0 +1,35 @@
+{
+  "width": 1440,
+  "tabbedControl": "본문",
+  "status": {
+    "visible": true,
+    "role": "status",
+    "box": {
+      "x": 306,
+      "y": 64,
+      "w": 828,
+      "h": 38
+    },
+    "notClipped": true,
+    "wordBreak": "keep-all",
+    "fontPx": 12.5,
+    "color": "rgba(26, 23, 20, 0.74)",
+    "tokenT2": "rgba(26, 23, 20, 0.74)",
+    "border": "rgb(224, 219, 208)",
+    "tokenBd": "rgb(224, 219, 208)",
+    "bg": "rgb(244, 240, 233)",
+    "tokenBg2": "rgb(244, 240, 233)",
+    "belowHeader": true,
+    "notFocusable": true
+  },
+  "focus": {
+    "height": 44,
+    "width": 73,
+    "min44": true,
+    "focusVisible": true,
+    "outline": "solid 2px",
+    "boxShadow": "none"
+  },
+  "pageOverflowX": 0,
+  "pageErrors": []
+}

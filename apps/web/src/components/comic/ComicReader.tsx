@@ -53,6 +53,11 @@ interface ComicReaderProps {
   libraryBookId?: string | null
   initialIndex?: number
   format?: string | null // 구성 방식(포맷) — 읽는 방식 기본값(웹툰=세로 스크롤 / 그 외=페이지 넘김)
+  /**
+   * T-0435 — 서버 진도(comic_read_progress)를 읽었는가. false 면 서버에 저장된 위치를 모른다 —
+   * 이때 저장하면 save_comic_progress 가 다른 기기의 위치를 0 등으로 덮어쓴다. 이번 방문은 서버 저장을 하지 않는다.
+   */
+  serverProgressKnown?: boolean
 }
 
 const ON_GOLD = '#231a09' // gold(--active) 위 고대비 텍스트 (AA 통과, 양 테마)
@@ -80,7 +85,7 @@ const isTextEntry = (el: EventTarget | null): boolean =>
 const isOnControl = (el: EventTarget | null): boolean =>
   el instanceof HTMLElement && el !== document.body && !!el.closest('button,a')
 
-export function ComicReader({ textId, bookTitle, pages, libraryBookId = null, initialIndex = 0, format = null }: ComicReaderProps) {
+export function ComicReader({ textId, bookTitle, pages, libraryBookId = null, initialIndex = 0, format = null, serverProgressKnown = true }: ComicReaderProps) {
   const total = pages.length
   const [i, setI] = useState(0)
   const [revealed, setRevealed] = useState<Set<string>>(new Set())
@@ -128,13 +133,14 @@ export function ComicReader({ textId, bookTitle, pages, libraryBookId = null, in
   // 서버 진도 저장(기기 간 이어보기) — 디바운스 1.2s · 미적용/미로그인 시 조용히 무시
   useEffect(() => {
     if (!libraryBookId) return
+    if (!serverProgressKnown) return // 모르는 위치를 덮어쓰지 않는다(자동 재시도 없음)
     const id = setTimeout(() => {
       ;(createClient() as unknown as SupabaseClient)
         .rpc('save_comic_progress', { p_book_id: libraryBookId, p_last_index: i, p_total: total, p_completed: i >= total })
         .then(undefined, () => { /* 미적용/오류 무시 */ })
     }, 1200)
     return () => clearTimeout(id)
-  }, [i, libraryBookId, total])
+  }, [i, libraryBookId, total, serverProgressKnown])
 
   const dismissCoach = useCallback(() => {
     setCoach(false)
@@ -427,6 +433,16 @@ export function ComicReader({ textId, bookTitle, pages, libraryBookId = null, in
           }
         }}
       >
+        {!serverProgressKnown && libraryBookId && (
+          <p
+            role="status"
+            data-testid="comic-progress-unknown"
+            data-no-nav
+            className="mb-3 break-keep rounded-[var(--r-md)] border border-[var(--bd)] bg-[var(--bg2)] px-3 py-2 font-body text-[12.5px] leading-relaxed text-[var(--t2)]"
+          >
+            이어 보던 위치를 불러오지 못했어요. 이번에는 읽은 위치를 저장하지 않아요 — 전에 저장된 위치는 그대로 남아 있어요.
+          </p>
+        )}
         {view === 'page' ? (
           page ? (
             <article key={i} className={`select-none ${bump === 'l' ? 'animate-[bumpL_.2s_ease]' : bump === 'r' ? 'animate-[bumpR_.2s_ease]' : dir === 1 ? 'animate-[slideN_.26s_ease]' : 'animate-[slideP_.26s_ease]'} motion-reduce:animate-none`}>

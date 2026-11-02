@@ -133,16 +133,20 @@ export default async function ComicModePage({ params }: PageProps) {
 
   // 진도 로드(기기 간 이어보기) — RLS user-owns · 미적용/미로그인 시 0
   let initialIndex = 0
+  // T-0435 — 진도 조회 실패(오류 · 예외)는 「진도 없음」이 아니다. 모르는 채로 저장하면 서버 위치를 덮어쓴다.
+  let serverProgressKnown = true
   try {
-    const { data: prog } = await client
+    const { data: prog, error: progErr } = await client
       .from('comic_read_progress')
       .select('last_index')
       .eq('library_book_id', t.library_book_id)
       .maybeSingle()
+    if (progErr) serverProgressKnown = false
     const li = (prog as { last_index: number } | null)?.last_index
     if (typeof li === 'number') initialIndex = Math.max(0, Math.min(pages.length, li))
   } catch {
     initialIndex = 0
+    serverProgressKnown = false
   }
 
   return (
@@ -153,6 +157,7 @@ export default async function ComicModePage({ params }: PageProps) {
       libraryBookId={t.library_book_id}
       initialIndex={initialIndex}
       format={comicFormat}
+      serverProgressKnown={serverProgressKnown}
     />
   )
 }
