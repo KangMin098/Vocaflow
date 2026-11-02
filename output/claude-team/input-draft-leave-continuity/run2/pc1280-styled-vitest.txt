@@ -1,0 +1,14 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+◇ injected env (0) from ..\..\.env.local // tip: ◈ secrets for agents [www.dotenvx.com]
+◇ injected env (0) from .env.local // tip: ⌘ override existing { override: true }
+
+[7m[1m[36m RUN [39m[22m[27m [36mv1.6.1[39m [90mD:/workspace/vocaflow-reader-keyboard-wordpicker/apps/web[39m
+
+ [32m✓[39m src/app/(main)/text/new/__tests__/draft-leave.test.tsx [2m ([22m[2m16 tests[22m[2m)[22m[33m 27415[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m16 passed[39m[22m[90m (16)[39m
+[2m   Start at [22m 11:07:39
+[2m   Duration [22m 28.27s[2m (transform 42ms, setup 0ms, collect 349ms, tests 27.41s, environment 0ms, prepare 129ms)[22m
+
+EXIT=0
