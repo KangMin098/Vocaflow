@@ -44,9 +44,22 @@ interface PageProps {
 
 export default async function WordVaultStudyPage({ searchParams }: PageProps) {
   const supabase = await createClient()
+  // 로그인 조회 **실패**는 「로그인 안 됨」이 아니다 — 로그인 폼으로 보내면 로그인한 학습자가 쫓겨나고 고른 범위도 잃는다(T-0405 와 같은 판정).
+  // 세션이 없을 뿐(AuthSessionMissingError)이면 기존 비로그인 흐름. 그 밖의 오류 · 예외는 누구인지 모르는 것 —
+  // 함께 온 user 도 믿지 않고 단어를 읽지 않는다. 자동으로 다시 시도하지 않는다.
+  let identity: Awaited<ReturnType<typeof supabase.auth.getUser>>
+  try {
+    identity = await supabase.auth.getUser()
+  } catch {
+    return <WordVaultStudyClient words={[]} loadFailed />
+  }
   const {
     data: { user },
-  } = await supabase.auth.getUser()
+    error: authError,
+  } = identity
+  if (authError && authError.name !== 'AuthSessionMissingError') {
+    return <WordVaultStudyClient words={[]} loadFailed />
+  }
 
   const parsed = parseStudyFilter(searchParams.filter, searchParams.q, searchParams.level)
   const rawFrom = typeof searchParams.from === 'string' ? searchParams.from : undefined
