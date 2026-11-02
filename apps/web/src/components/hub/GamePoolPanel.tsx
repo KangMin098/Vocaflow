@@ -31,8 +31,9 @@ export function GamePoolPanel({
   /**
    * 학습자가 **가진** 단어 총수. `fetchDueGameWords().total` 이 아니다 — 그건 상한(40)으로
    * 잘린 풀 크기라서, 그대로 쓰면 252단어 학습자에게 "내 단어 40개" 라고 말하게 된다(실측).
+   * T-0417 — null 은 총수를 읽지 못함. 0 으로 바꾸지 않고 총수 없이 말한다.
    */
-  ownedTotal: number
+  ownedTotal: number | null
   minWords: number
 }) {
   const enough = words.length >= minWords
@@ -46,7 +47,7 @@ export function GamePoolPanel({
       <header className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
         <h2 className="font-display text-[14px] font-[700] text-[var(--t1)]">이번 판 단어</h2>
         <span className="font-mono text-[11px] tabular-nums text-[var(--t2)]">
-          내 단어 {ownedTotal.toLocaleString()}개 중 {words.length}개 · 복습 임박순
+          {ownedTotal == null ? `내 단어 중 ${words.length}개` : `내 단어 ${ownedTotal.toLocaleString()}개 중 ${words.length}개`} · 복습 임박순
         </span>
       </header>
 

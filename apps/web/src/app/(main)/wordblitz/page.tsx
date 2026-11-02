@@ -74,7 +74,7 @@ export default async function WordBlitzHubPage() {
           .from('vocabularies')
           .select('id', { count: 'exact', head: true })
           .eq('user_id', user.id)
-          .then((r) => (r.error ? 0 : (r.count ?? 0))),
+          .then((r): number | null => (r.error || r.count == null ? null : r.count)), // T-0417 — 읽지 못한 총수는 0 이 아니다
       ])
     : [[] as RecentScore[], null, { words: [], total: 0 }, 0]
 

@@ -66,7 +66,7 @@ export function PairFlipHub({
   /** 게임이 실제로 쓸 짝 후보(`fetchDuePairs`) — 허브가 따로 세지 않는다 */
   poolWords?: { en: string; ko: string }[]
   /** 학습자 보유 단어 총수. 위 풀은 `PAIRFLIP_MAX_PAIRS` 로 잘려 있어 총수가 아니다 */
-  ownedTotal?: number
+  ownedTotal?: number | null
 }) {
   const router = useRouter()
   const [level, setLevel] = useState<PairFlipLevel>('normal')
