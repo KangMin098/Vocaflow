@@ -77,6 +77,10 @@ export function GamePlayScaffold({
   // 내 단어가 되므로, 남는 not-mine 은 **정말로 자료 밖인 것**(게임 내장 뱅크)뿐이다.
   const promotedRef = useRef(new Set<string>());
   const [promotedCount, setPromotedCount] = useState(0);
+  // T-0430 — 저장 **실패**(기록 함수의 ok:false · 거부)도 같은 고지로 말한다. 예전에는 조용히 버려져서
+  //   학습자는 복습 일정에 남았다고 믿었다. 다시 시도하지 않는다(단어별 · 판당 한 번 센다).
+  const failedRef = useRef(new Set<string>());
+  const [failedCount, setFailedCount] = useState(0);
 
   // 브리핑 게이트 — 첫 판은 규칙을 보고 시작한다. 이 훅도 early return **앞**이어야 한다.
   const brief = useBriefGate(module);
@@ -106,11 +110,30 @@ export function GamePlayScaffold({
   };
 
   const track = async (word: string, p: Promise<Awaited<ReturnType<typeof recordGameResult>>>) => {
-    const res = await p;
-    if (!res.ok) return;
+    const key = word.toLowerCase();
+    // 저장 실패를 셀지 — 로그인한 주인(uid 문자열)의 판이 지금도 유효할 때만.
+    //   주인 없음(null · 손님 맛보기)은 기록 함수가 「로그인이 필요합니다」로 돌려주는 것이 정상이라 실패가 아니다.
+    //   identity-changed 는 계정 경계(GameIdentityNotice)가 따로 다룬다. 판이 무효 · 확인 중이 된 뒤의 늦은 결과도 세지 않는다.
+    const countFailure = () => {
+      const owner = session.owner();
+      if (typeof owner !== 'string' || owner.length === 0 || !session.active()) return;
+      if (failedRef.current.has(key)) return;
+      failedRef.current.add(key);
+      setFailedCount(failedRef.current.size);
+    };
+    let res: Awaited<typeof p>;
+    try {
+      res = await p;
+    } catch {
+      countFailure();
+      return;
+    }
+    if (!res.ok) {
+      if (res.error !== 'identity-changed') countFailure();
+      return;
+    }
     // 늦게 끝난 결과 — 그 사이 판이 무효 · 확인 중이면 지금 화면의 고지로 반영하지 않는다(서버에 이미 A 로 남은 기록은 그대로)
     if (!session.active()) return;
-    const key = word.toLowerCase();
     // 승격은 학습자 단어장에 **쓰는** 일이라 조용히 하지 않는다(설계안 "A + 승격 알림").
     if (res.promoted && !promotedRef.current.has(key)) {
       promotedRef.current.add(key);
@@ -154,8 +177,8 @@ export function GamePlayScaffold({
       {/* 둘 다 있으면 **둘 다** 말한다. 좋은 소식만 띄우고 남은 사실을 덮으면 그게 새로운
           침묵이다 — 실제로 승격 고지가 not-mine 고지를 가리게 만들었다가 아케이드 회귀가
           잡았다(세트 단어와 게임 내장 뱅크 단어가 섞이는 판이 있다). 배지는 하나로 합친다. */}
-      {(promotedCount > 0 || notMineCount > 0) && (
-        <CouplingNotice promoted={promotedCount} notMine={notMineCount} />
+      {(promotedCount > 0 || notMineCount > 0 || failedCount > 0) && (
+        <CouplingNotice promoted={promotedCount} notMine={notMineCount} failed={failedCount} />
       )}
       <InGameBrief slug={module} gate={brief} name={label} />
       {/* 첫 판에는 게임을 **마운트하지 않는다** — 이 아케이드의 게임은 대부분 마운트와 함께
@@ -183,10 +206,11 @@ export function GamePlayScaffold({
  * (Calm UI · 학습 중 모달 금지). 세션당 한 줄이고 개수만 조용히 갱신한다 —
  * 단어마다 알리면 화면이 고지로 덮인다.
  */
-function CouplingNotice({ promoted, notMine }: { promoted: number; notMine: number }) {
+export function CouplingNotice({ promoted, notMine, failed = 0 }: { promoted: number; notMine: number; failed?: number }) {
   const parts: string[] = [];
   if (promoted > 0) parts.push(`${promoted}개를 내 단어장에 담았어요 · 이제 복습에도 나옵니다`);
   if (notMine > 0) parts.push(`${notMine}개는 아직 내 단어가 아니어서 복습 일정에는 반영되지 않아요`);
+  if (failed > 0) parts.push(`${failed}개는 저장하지 못해 복습 일정에 반영되지 않았어요`);
 
   return (
     <p
@@ -203,11 +227,13 @@ function CouplingNotice({ promoted, notMine }: { promoted: number; notMine: numb
         borderRadius: 999,
         maxWidth: 'min(92vw, 460px)',
         textAlign: 'center',
+        // 한국어 낱말이 줄 끝에서 쪼개지지 않게(break-keep 과 같다)
+        wordBreak: 'keep-all',
         fontSize: 11.5,
         lineHeight: 1.45,
-        color: promoted > 0 ? '#E6F4EC' : '#F3E7D2',
+        color: promoted > 0 && failed === 0 ? '#E6F4EC' : '#F3E7D2',
         background: 'rgba(20,16,12,.82)',
-        border: `1px solid ${promoted > 0 ? 'rgba(46,125,90,.55)' : 'rgba(176,132,58,.45)'}`,
+        border: `1px solid ${promoted > 0 && failed === 0 ? 'rgba(46,125,90,.55)' : 'rgba(176,132,58,.45)'}`,
         backdropFilter: 'blur(4px)',
         pointerEvents: 'none',
       }}

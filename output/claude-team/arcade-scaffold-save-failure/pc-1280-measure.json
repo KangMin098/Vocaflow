@@ -1,0 +1,21 @@
+{
+  "box": {
+    "top": 33,
+    "left": 410,
+    "right": 870,
+    "w": 460,
+    "h": 47.34375,
+    "clippedX": false,
+    "clippedY": false,
+    "live": "polite",
+    "pe": "none",
+    "color": "rgb(243, 231, 210)",
+    "bg": "rgba(20, 16, 12, 0.82)",
+    "vw": 1280
+  },
+  "ov": {
+    "doc": 1280,
+    "vw": 1280
+  },
+  "errors": []
+}
