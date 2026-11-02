@@ -1,0 +1,37 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+◇ injected env (0) from ..\..\.env.local // tip: ◈ secrets for agents [www.dotenvx.com]
+◇ injected env (0) from .env.local // tip: ⌁ auth for agents [www.vestauth.com]
+
+ RUN  v1.6.1 D:/workspace/Vocaflow-pilot-c/apps/web
+
+ ❯ src/components/library/browse/__tests__/SavedReadingGoalsEntry.test.tsx  (17 tests | 1 failed | 16 skipped) 3171ms
+   ❯ src/components/library/browse/__tests__/SavedReadingGoalsEntry.test.tsx > 서가 목표 입구 — 실제 결합(입구 → 컴포넌트 · 컨트롤러 → 서버 액션 → 실제 저장소) > 응답 유실: A→B→A 뒤 옛 A 수명의 found 는 새 A 를 확인하지 않는다(Root F02)
+     → expected 1 to be +0 // Object.is equality
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/components/library/browse/__tests__/SavedReadingGoalsEntry.test.tsx > 서가 목표 입구 — 실제 결합(입구 → 컴포넌트 · 컨트롤러 → 서버 액션 → 실제 저장소) > 응답 유실: A→B→A 뒤 옛 A 수명의 found 는 새 A 를 확인하지 않는다(Root F02)
+AssertionError: expected 1 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ src/components/library/browse/__tests__/SavedReadingGoalsEntry.test.tsx:309:41
+    307|     await settle(2, { status: 'found', revision: R1 }) // 옛 A 수명의 …
+    308|     await tick()
+    309|     expect(await chooserLink().count()).toBe(0)
+       |                                         ^
+    310|     expect(await panel().innerText()).not.toContain('개정 1') // 새 A …
+    311|   })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 16 skipped (17)
+   Start at  09:53:13
+   Duration  4.85s (transform 54ms, setup 0ms, collect 595ms, tests 3.17s, environment 0ms, prepare 185ms)
+
+EXIT=1

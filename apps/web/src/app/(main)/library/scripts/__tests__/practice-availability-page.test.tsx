@@ -22,6 +22,8 @@ vi.mock('@/lib/supabase/paged-select', () => ({
   ],
 }))
 vi.mock('@/lib/library/publish-gate', () => ({ applyArticleCatalogGate: (q: unknown) => q }))
+// T-0382 — 목표 패널은 이 시험의 대상이 아니다(서버 액션 · 저장소를 끌어오지 않게 자리만 둔다)
+vi.mock('@/components/library/browse/SavedReadingGoalsEntry', () => ({ SavedReadingGoalsEntry: () => null, SCRIPTS_CHOOSER_ID: 'scripts-chooser' }))
 vi.mock('@/components/library/browse/ScriptsBrowser', () => ({ ScriptsBrowser: (p: unknown) => ((h.captured = p), null) }))
 vi.mock('@/components/library/LibraryBrowseFrame', () => ({ LibraryBrowseFrame: ({ children }: { children: unknown }) => children }))
 vi.mock('@/components/layout/AreaHero', () => ({ AreaHero: () => null }))
