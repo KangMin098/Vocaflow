@@ -10,7 +10,7 @@
 
 'use client'
 
-import { Fragment, useEffect, useRef, useState } from 'react'
+import { Fragment, useCallback, useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { subscribeSet } from '@/app/(main)/library/vocab/actions'
@@ -290,6 +290,14 @@ export function DiagnosticClient({
   const [resuming, setResuming] = useState(false)
   const [tests, setTests] = useState<TestInfo[]>([])
   const [loadingTests, setLoadingTests] = useState(true)
+  /** 진단 목록을 **읽지 못했다**(조회 오류 · 거부) — 「진단 없음」(오류 없는 빈 목록)과 다르고, 제출 오류(error)와도 섞지 않는다 */
+  const [catalogFailed, setCatalogFailed] = useState(false)
+  /** 읽지 못한 목록을 다시 읽는 중 — 안내와 단추는 그대로 두고 단추만 대기로 */
+  const [catalogRetrying, setCatalogRetrying] = useState(false)
+  /** 목록 조회 세대 — 시작 화면을 떠나거나 내려가면 올려 늦은 응답을 버린다 */
+  const catalogReq = useRef(0)
+  /** 목록 조회 진행 중(동기 잠금) — 다시 읽기 Enter · 클릭이 겹쳐도 조회는 하나 */
+  const catalogBusy = useRef(false)
   const [selectedTest, setSelectedTest] = useState<TestInfo | null>(null)
   const [questions, setQuestions] = useState<Question[]>([])
   const [currentIdx, setCurrentIdx] = useState(0)
@@ -337,12 +345,22 @@ export function DiagnosticClient({
     return () => window.removeEventListener('keydown', onKey)
   }, [infoTest, levelGuideOpen])
 
-  // start phase mount — fetch tests + last result
-  useEffect(() => {
-    if (phase !== 'start') return
-    void (async () => {
+  // 진단 목록 + 지난 결과 — 시작 화면에 들어올 때 한 번, 그리고 읽지 못했을 때 학습자가 누를 때만(같은 SELECT · 자동 재시도 없음).
+  //   ⚠️ 예전에는 조회 오류를 전역 error 로 보냈다 — 오류 화면의 「처음으로」는 이미 start 인 phase 를 다시 start 로 둘 뿐이라
+  //   조회가 다시 돌지 않았고, 돌아온 화면은 빈 목록을 「사용 가능한 진단이 없어요」로 말했다. 조회가 거부되면 로딩이 끝나지 않았다.
+  const loadCatalog = useCallback(async (manual: boolean) => {
+    if (catalogBusy.current) return
+    catalogBusy.current = true
+    const my = ++catalogReq.current
+    if (manual) setCatalogRetrying(true)
+    else {
       setLoadingTests(true)
-      const [{ data: testsData, error: tErr }, { data: userData }] = await Promise.all([
+      setCatalogFailed(false)
+    }
+    let testsData: unknown
+    let userData: { user: { id: string } | null } | null = null
+    try {
+      const [testsRes, userRes] = await Promise.all([
         supabase
           .from('vrl_diagnostic_tests')
           .select(
@@ -352,15 +370,26 @@ export function DiagnosticClient({
           .order('test_type', { ascending: true }),
         supabase.auth.getUser(),
       ])
+      if (testsRes.error) throw testsRes.error
+      testsData = testsRes.data
+      userData = userRes.data
+    } catch {
+      if (my !== catalogReq.current) return
+      catalogBusy.current = false
       setLoadingTests(false)
+      setCatalogRetrying(false)
+      setCatalogFailed(true)
+      return
+    }
+    if (my !== catalogReq.current) return
+    catalogBusy.current = false
+    setLoadingTests(false)
+    setCatalogRetrying(false)
+    setCatalogFailed(false)
+    setTests((testsData ?? []) as TestInfo[])
 
-      if (tErr) {
-        setError(tErr.message)
-        return
-      }
-      setTests((testsData ?? []) as TestInfo[])
-
-      if (userData.user?.id) {
+    if (userData?.user?.id) {
+      try {
         const { data: snap } = await supabase
           .from('user_level_snapshots')
           .select('v_level, taken_at')
@@ -368,10 +397,23 @@ export function DiagnosticClient({
           .order('taken_at', { ascending: false })
           .limit(1)
           .maybeSingle()
-        if (snap) setLastLevel({ level: snap.v_level as number, when: snap.taken_at as string })
+        if (snap && my === catalogReq.current) setLastLevel({ level: snap.v_level as number, when: snap.taken_at as string })
+      } catch {
+        /* 지난 결과는 보조 정보 — 못 읽으면 표시하지 않는다(기존과 같다) */
       }
-    })()
-  }, [phase, supabase])
+    }
+  }, [supabase])
+
+  // start phase mount — fetch tests + last result
+  useEffect(() => {
+    if (phase !== 'start') return
+    void loadCatalog(false)
+    return () => {
+      // 시작 화면을 떠나거나 내려가면 진행 중 조회는 무효 — 늦은 응답은 목록 · 상태를 바꾸지 않는다
+      catalogReq.current += 1
+      catalogBusy.current = false
+    }
+  }, [phase, loadCatalog])
 
   // 보관된 진행 — 본인 신원이 확인된(same) 뒤에만 읽는다. 자동으로 이어 붙이지 않고 "이어서 하기" 로 제시한다.
   //   신원이 바뀌거나 확인 전이면 보이지 않는다. 옛 형식은 알리기만 한다.
@@ -1004,7 +1046,24 @@ export function DiagnosticClient({
         )}
 
         {/* 진단 선택 — 추천 기본값 부각(default effect) + 목표 기반 분기(means-end) */}
-        {loadingTests ? (
+        {catalogFailed ? (
+          // 읽지 못함 — 「진단 없음」이 아니다. 같은 목록 조회를 학습자가 누를 때만 다시 한다(자동 재시도 없음).
+          <div role="alert" data-diag-catalog="unavailable" className="flex flex-col items-start gap-3 rounded-[var(--r-lg)] border border-[var(--bd)] bg-[var(--bg)] p-4">
+            <p className="break-keep font-body text-[13px] leading-relaxed text-[var(--t2)]">
+              진단 목록을 지금 불러오지 못했어요. 진단이 없다는 뜻은 아니에요. 잠시 뒤 다시 불러와 주세요.
+            </p>
+            <button
+              type="button"
+              onClick={() => void loadCatalog(true)}
+              disabled={catalogRetrying}
+              aria-busy={catalogRetrying || undefined}
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-[var(--r-md)] border border-[var(--bd)] bg-[var(--bg)] px-4 font-display text-[13px] font-[700] text-[var(--t1)] transition-colors duration-[var(--dur-normal)] hover:bg-[var(--bg2)] disabled:cursor-wait disabled:opacity-70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--p)]"
+            >
+              {catalogRetrying && <Loader2 size={14} className="animate-spin motion-reduce:animate-none" aria-hidden />}
+              {catalogRetrying ? '다시 불러오는 중…' : '진단 목록 다시 불러오기'}
+            </button>
+          </div>
+        ) : loadingTests ? (
           <div className="flex items-center gap-2 font-body text-[13px] text-[var(--t2)]">
             <Loader2 size={14} className="animate-spin" /> 진단 목록 불러오는 중…
           </div>
