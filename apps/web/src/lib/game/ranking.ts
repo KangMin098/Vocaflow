@@ -121,15 +121,18 @@ interface RawSummaryRow {
   percentile: number | string | null
 }
 
-/** 내가 플레이한 게임 전부의 최고점·순위. 비로그인이면 빈 배열. */
+/**
+ * 내가 플레이한 게임 전부의 최고점·순위.
+ * 조회 오류 · 형식 어긋남 · 요청 거부는 `failed: true` — 빈 rows 를 「이 기간 기록 없음」으로 읽으면 안 된다(T-0482).
+ */
 export async function fetchRankSummary(
   client: SupabaseClient,
   period: RankPeriod = 'all',
-): Promise<RankSummaryRow[]> {
+): Promise<{ rows: RankSummaryRow[]; failed: boolean }> {
   try {
     const { data, error } = await client.rpc('game_rank_summary', { p_period: period })
-    if (error || !Array.isArray(data)) return []
-    return (data as RawSummaryRow[])
+    if (error || !Array.isArray(data)) return { rows: [], failed: true }
+    const rows = (data as RawSummaryRow[])
       // scores.module 에는 아케이드 밖 모듈(flashcard·scriptquiz·dictation…)도 들어 있다.
       // Game Lab 랭킹은 카탈로그에 있는 게임만 센다 — 아니면 "게임 4종 플레이" 같은
       // 숫자가 카탈로그와 어긋난다.
@@ -142,8 +145,9 @@ export async function fetchRankSummary(
         playerCount: Number(r.player_count ?? 0),
         percentile: r.percentile == null ? null : Number(r.percentile),
       }))
+    return { rows, failed: false }
   } catch {
-    return []
+    return { rows: [], failed: true }
   }
 }
 

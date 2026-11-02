@@ -56,7 +56,10 @@ export default async function ArcadeRankingPage({
     data: { user },
   } = await client.auth.getUser()
 
-  const summary = user ? await fetchRankSummary(client, period) : []
+  const summaryRead = user ? await fetchRankSummary(client, period) : { rows: [], failed: false }
+  const summary = summaryRead.rows
+  // 내 기록 조회 실패는 「이 기간 기록 없음」이 아니다 — 실패로 알리고 같은 기간을 다시 열게 한다(T-0482).
+  const summaryFailed = summaryRead.failed
   const overall = overallRank(summary)
 
   // 어느 게임의 순위표를 그릴까 —
@@ -109,7 +112,21 @@ export default async function ArcadeRankingPage({
       ) : (
         <section className="rkp-me" aria-label="내 랭크">
           <h2 className="rkp-me-title">내 랭크</h2>
-          {summary.length === 0 ? (
+          {summaryFailed ? (
+            <div className="rkp-me-failed">
+              <p role="status" className="rkp-me-empty" data-testid="rank-summary-unavailable">
+                지금은 내 기록을 불러오지 못했어요 — 기록이 사라진 것은 아니에요. 잠시 뒤 다시 열어 주세요.
+              </p>
+              <Link
+                href={`/arcade/ranking?period=${period}`}
+                prefetch={false}
+                className="rkp-retry"
+                data-testid="rank-summary-retry"
+              >
+                다시 불러오기
+              </Link>
+            </div>
+          ) : summary.length === 0 ? (
             <p className="rkp-me-empty">
               이 기간에는 아직 기록이 없어요. <Link href="/arcade">아무 게임이나 한 판</Link> 돌리면
               여기에 순위가 생깁니다.
@@ -224,6 +241,13 @@ const PAGE_CSS = `
 }
 .rkp-me-title{ margin:0 0 14px; font-size:16px; font-weight:640; }
 .rkp-me-empty{ margin:0; font-size:13px; line-height:1.7; color: rgba(255,255,255,.6); }
+.rkp-me-failed{ display:grid; gap:10px; justify-items:start; }
+.rkp-retry{
+  display:inline-flex; align-items:center; min-height:44px; padding:0 16px; border-radius:12px;
+  border:1px solid rgba(255,255,255,.18); color: rgba(255,255,255,.9); text-decoration:none; font-size:13px; font-weight:620;
+}
+.rkp-retry:hover{ border-color: rgba(255,255,255,.34); background: rgba(255,255,255,.05); }
+.rkp-retry:focus-visible{ outline:2px solid rgba(255,255,255,.65); outline-offset:2px; }
 
 .rkp-stats{ display:grid; grid-template-columns: repeat(3, 1fr); gap:12px; margin-bottom:16px; }
 .rkp-stat{
