@@ -1,0 +1,18 @@
+{
+  "reached": false,
+  "ring": {
+    "style": "none",
+    "width": "3px"
+  },
+  "open": 0,
+  "close": null,
+  "ov1": {
+    "doc": 1440,
+    "vw": 1440
+  },
+  "ov2": {
+    "doc": 1440,
+    "vw": 1440
+  },
+  "errors": []
+}

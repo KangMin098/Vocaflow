@@ -1,0 +1,69 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+◇ injected env (0) from ..\..\.env.local // tip: ⌘ override existing { override: true }
+◇ injected env (0) from .env.local // tip: ⌁ auth for agents [www.vestauth.com]
+
+[7m[1m[36m RUN [39m[22m[27m [36mv1.6.1[39m [90mD:/workspace/vocaflow-zoomable-image/apps/web[39m
+
+ [32m✓[39m src/app/(main)/flashcard/__tests__/reader-card-return.test.tsx [2m ([22m[2m11 tests[22m[2m)[22m[90m 63[2mms[22m[39m
+ [32m✓[39m src/app/(main)/flashcard/play/__tests__/owned-set-page.test.tsx [2m ([22m[2m15 tests[22m[2m)[22m[90m 43[2mms[22m[39m
+ [32m✓[39m src/app/(main)/flashcard/play/__tests__/hub-auth-read-error.test.tsx [2m ([22m[2m12 tests[22m[2m)[22m[90m 31[2mms[22m[39m
+ [32m✓[39m src/components/workspace/__tests__/reader-word-picker.test.tsx [2m ([22m[2m11 tests[22m[2m)[22m[90m 57[2mms[22m[39m
+[90mstderr[2m | src/components/workspace/__tests__/reader-word-picker-integration.test.tsx[2m > [22m[2mReader 페이지 — 키보드 낱말 고르기 배선[2m > [22m[2m실제 부모가 onWordLookup 을 넘기므로 고르기 단추가 있고, 목록은 평범한 낱말(지원 · 학습 대상 제외)[22m[39m
+Warning: useLayoutEffect does nothing on the server, because its effect cannot be encoded into the server renderer's output format. This will lead to a mismatch between the initial, non-hydrated UI and the intended UI. To avoid this, useLayoutEffect should only be used in components that render exclusively on the client. See https://reactjs.org/link/uselayouteffect-ssr for common fixes.
+    at RecallCard (D:\workspace\vocaflow-zoomable-image\apps\web\src\components\workspace\RecallCard.tsx:30:23)
+    at div
+    at WorkspacePage (D:\workspace\vocaflow-zoomable-image\apps\web\src\app\(main)\text\[id]\page.tsx:82:26)
+    at TextContentProvider (D:\workspace\vocaflow-zoomable-image\apps\web\src\app\(main)\text\[id]\text-content-context.tsx:8:3)
+    at ToastProvider (D:\workspace\vocaflow-zoomable-image\apps\web\src\components\ui\Toast.tsx:19:26)
+Warning: useLayoutEffect does nothing on the server, because its effect cannot be encoded into the server renderer's output format. This will lead to a mismatch between the initial, non-hydrated UI and the intended UI. To avoid this, useLayoutEffect should only be used in components that render exclusively on the client. See https://reactjs.org/link/uselayouteffect-ssr for common fixes.
+    at SupportGloss (D:\workspace\vocaflow-zoomable-image\apps\web\src\components\workspace\SupportGloss.tsx:16:25)
+    at div
+    at WorkspacePage (D:\workspace\vocaflow-zoomable-image\apps\web\src\app\(main)\text\[id]\page.tsx:82:26)
+    at TextContentProvider (D:\workspace\vocaflow-zoomable-image\apps\web\src\app\(main)\text\[id]\text-content-context.tsx:8:3)
+    at ToastProvider (D:\workspace\vocaflow-zoomable-image\apps\web\src\components\ui\Toast.tsx:19:26)
+
+[90mstderr[2m | src/components/workspace/__tests__/reader-word-picker-integration.test.tsx[2m > [22m[2mReader 페이지 — 키보드 낱말 고르기 배선[2m > [22m[2m학습 대상만 있는 글이면 빈 고르기 단추를 그리지 않는다[22m[39m
+Warning: useLayoutEffect does nothing on the server, because its effect cannot be encoded into the server renderer's output format. This will lead to a mismatch between the initial, non-hydrated UI and the intended UI. To avoid this, useLayoutEffect should only be used in components that render exclusively on the client. See https://reactjs.org/link/uselayouteffect-ssr for common fixes.
+    at RecallCard (D:\workspace\vocaflow-zoomable-image\apps\web\src\components\workspace\RecallCard.tsx:30:23)
+    at div
+    at WorkspacePage (D:\workspace\vocaflow-zoomable-image\apps\web\src\app\(main)\text\[id]\page.tsx:82:26)
+    at TextContentProvider (D:\workspace\vocaflow-zoomable-image\apps\web\src\app\(main)\text\[id]\text-content-context.tsx:8:3)
+    at ToastProvider (D:\workspace\vocaflow-zoomable-image\apps\web\src\components\ui\Toast.tsx:19:26)
+Warning: useLayoutEffect does nothing on the server, because its effect cannot be encoded into the server renderer's output format. This will lead to a mismatch between the initial, non-hydrated UI and the intended UI. To avoid this, useLayoutEffect should only be used in components that render exclusively on the client. See https://reactjs.org/link/uselayouteffect-ssr for common fixes.
+    at SupportGloss (D:\workspace\vocaflow-zoomable-image\apps\web\src\components\workspace\SupportGloss.tsx:16:25)
+    at div
+    at WorkspacePage (D:\workspace\vocaflow-zoomable-image\apps\web\src\app\(main)\text\[id]\page.tsx:82:26)
+    at TextContentProvider (D:\workspace\vocaflow-zoomable-image\apps\web\src\app\(main)\text\[id]\text-content-context.tsx:8:3)
+    at ToastProvider (D:\workspace\vocaflow-zoomable-image\apps\web\src\components\ui\Toast.tsx:19:26)
+
+ [32m✓[39m src/components/workspace/__tests__/reader-word-picker-integration.test.tsx [2m ([22m[2m2 tests[22m[2m)[22m[90m 109[2mms[22m[39m
+ [32m✓[39m src/components/flashcard/__tests__/card-back-wordweb.test.tsx [2m ([22m[2m7 tests[22m[2m)[22m[90m 19[2mms[22m[39m
+ [32m✓[39m src/components/flashcard/__tests__/card-back-examples.test.tsx [2m ([22m[2m4 tests[22m[2m)[22m[90m 21[2mms[22m[39m
+ [32m✓[39m src/components/flashcard/__tests__/flashcard-a11y.test.tsx [2m ([22m[2m5 tests[22m[2m)[22m[90m 34[2mms[22m[39m
+ [32m✓[39m src/app/(main)/text/[id]/__tests__/spellforge-embedded-identity.test.tsx [2m ([22m[2m3 tests[22m[2m)[22m[90m 71[2mms[22m[39m
+[90mstderr[2m | src/app/(main)/text/[id]/__tests__/reader-viewer-gate.test.tsx[2m > [22m[2m읽기 화면 · 계정 경계(ReaderViewerGate)[2m > [22m[2m같은 주인이면 본문(개인 단어)을 그린다[22m[39m
+Warning: useLayoutEffect does nothing on the server, because its effect cannot be encoded into the server renderer's output format. This will lead to a mismatch between the initial, non-hydrated UI and the intended UI. To avoid this, useLayoutEffect should only be used in components that render exclusively on the client. See https://reactjs.org/link/uselayouteffect-ssr for common fixes.
+    at RecallCard (D:\workspace\vocaflow-zoomable-image\apps\web\src\components\workspace\RecallCard.tsx:30:23)
+    at div
+    at WorkspacePage (D:\workspace\vocaflow-zoomable-image\apps\web\src\app\(main)\text\[id]\page.tsx:82:26)
+    at ReaderViewerGate (D:\workspace\vocaflow-zoomable-image\apps\web\src\app\(main)\text\[id]\reader-viewer-gate.tsx:13:3)
+    at TextContentProvider (D:\workspace\vocaflow-zoomable-image\apps\web\src\app\(main)\text\[id]\text-content-context.tsx:8:3)
+    at ToastProvider (D:\workspace\vocaflow-zoomable-image\apps\web\src\components\ui\Toast.tsx:19:26)
+Warning: useLayoutEffect does nothing on the server, because its effect cannot be encoded into the server renderer's output format. This will lead to a mismatch between the initial, non-hydrated UI and the intended UI. To avoid this, useLayoutEffect should only be used in components that render exclusively on the client. See https://reactjs.org/link/uselayouteffect-ssr for common fixes.
+    at SupportGloss (D:\workspace\vocaflow-zoomable-image\apps\web\src\components\workspace\SupportGloss.tsx:16:25)
+    at div
+    at WorkspacePage (D:\workspace\vocaflow-zoomable-image\apps\web\src\app\(main)\text\[id]\page.tsx:82:26)
+    at ReaderViewerGate (D:\workspace\vocaflow-zoomable-image\apps\web\src\app\(main)\text\[id]\reader-viewer-gate.tsx:13:3)
+    at TextContentProvider (D:\workspace\vocaflow-zoomable-image\apps\web\src\app\(main)\text\[id]\text-content-context.tsx:8:3)
+    at ToastProvider (D:\workspace\vocaflow-zoomable-image\apps\web\src\components\ui\Toast.tsx:19:26)
+
+ [32m✓[39m src/app/(main)/text/[id]/__tests__/reader-viewer-gate.test.tsx [2m ([22m[2m2 tests[22m[2m)[22m[90m 75[2mms[22m[39m
+ [32m✓[39m src/components/flashcard/__tests__/card-back-example-listen.test.tsx [2m ([22m[2m5 tests[22m[2m)[22m[90m 17[2mms[22m[39m
+ [32m✓[39m src/components/workspace/__tests__/reading-universe-anchor.test.tsx [2m ([22m[2m5 tests[22m[2m)[22m[90m 30[2mms[22m[39m
+ [32m✓[39m src/components/workspace/__tests__/article-source-link.test.tsx [2m ([22m[2m3 tests[22m[2m)[22m[90m 19[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m13 passed[39m[22m[90m (13)[39m
+[2m      Tests [22m [1m[32m85 passed[39m[22m[90m (85)[39m
+[2m   Start at [22m 18:04:41
+[2m   Duration [22m 46.07s[2m (transform 18ms, setup 1ms, collect 8.08s, tests 589ms, environment 4ms, prepare 4.47s)[22m
+
