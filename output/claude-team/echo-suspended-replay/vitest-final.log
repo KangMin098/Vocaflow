@@ -1,0 +1,19 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+◇ injected env (0) from ..\..\.env.local // tip: ⌁ auth for agents [www.vestauth.com]
+◇ injected env (0) from .env.local // tip: ⌘ enable debugging { debug: true }
+
+ RUN  v1.6.1 D:/workspace/vocaflow-reader-source/apps/web
+
+ ✓ src/lib/echo/__tests__/replay.test.ts  (24 tests) 210ms
+ ✓ src/lib/echo/__tests__/assemble-echo-sentences.test.ts  (31 tests) 10ms
+ ✓ src/lib/echo/__tests__/word-signal.test.ts  (16 tests) 9ms
+ ↓ src/lib/echo/__tests__/sound-signal.integration.test.ts  (3 tests | 3 skipped)
+ ✓ src/lib/echo/__tests__/dtw-comparator.test.ts  (11 tests) 5ms
+ ✓ src/lib/echo/__tests__/record-owner.test.ts  (5 tests) 3ms
+ ✓ src/lib/echo/__tests__/comparison-availability.test.ts  (12 tests) 6ms
+
+ Test Files  6 passed | 1 skipped (7)
+      Tests  99 passed | 3 skipped (102)
+   Start at  10:46:10
+   Duration  3.52s (transform 330ms, setup 0ms, collect 840ms, tests 243ms, environment 1ms, prepare 1.04s)
+

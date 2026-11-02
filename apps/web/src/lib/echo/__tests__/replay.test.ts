@@ -255,3 +255,170 @@ describe('다시 듣기 호출 시점 경계(실제 StoryAuthGuard)', async () =
     expect(calls.every((c) => c.signal.aborted)).toBe(true)
   })
 })
+
+describe('playAudioBuffer — 멈춘(suspended) 공용 컨텍스트', () => {
+  afterEach(() => {
+    vi.unstubAllGlobals()
+    vi.resetModules()
+  })
+
+  function makeSource() {
+    return {
+      buffer: null as AudioBuffer | null,
+      onended: null as null | (() => void),
+      connect: vi.fn(),
+      disconnect: vi.fn(),
+      start: vi.fn(),
+      stop: vi.fn(function (this: { onended: null | (() => void) }) {
+        this.onended?.()
+      }),
+    }
+  }
+
+  /** 이중: state · resume 를 손으로 정한다. resume 는 deferred 로 붙잡아 늦은 성공/실패를 흉내 낸다. */
+  function stubSuspended(initial: 'running' | 'suspended') {
+    const sources: ReturnType<typeof makeSource>[] = []
+    const resumes: { resolve: () => void; reject: (e: unknown) => void }[] = []
+    const ctx = {
+      state: initial as string,
+      destination: {},
+      close: vi.fn(),
+      suspend: vi.fn(),
+      resume: vi.fn(
+        () =>
+          new Promise<void>((resolve, reject) =>
+            resumes.push({
+              resolve: () => {
+                ctx.state = 'running'
+                resolve()
+              },
+              reject,
+            }),
+          ),
+      ),
+      createBufferSource: vi.fn(() => {
+        const src = makeSource()
+        sources.push(src)
+        return src
+      }),
+    }
+    vi.stubGlobal('window', { AudioContext: vi.fn(() => ctx) })
+    return { ctx, sources, resumes }
+  }
+
+  it('running 이면 resume 없이 바로 한 번 재생한다', async () => {
+    const { ctx, sources } = stubSuspended('running')
+    const { playAudioBuffer } = await import('../audio-recorder')
+    const p = playAudioBuffer(BUF)
+    expect(ctx.resume).not.toHaveBeenCalled()
+    expect(sources).toHaveLength(1)
+    expect(sources[0]!.start).toHaveBeenCalledTimes(1)
+    sources[0]!.onended?.()
+    await expect(p).resolves.toBeUndefined()
+  })
+
+  it('suspended 이면 resume 를 기다린 뒤 소스 하나를 한 번 시작한다', async () => {
+    const { ctx, sources, resumes } = stubSuspended('suspended')
+    const { playAudioBuffer } = await import('../audio-recorder')
+    const p = playAudioBuffer(BUF)
+    expect(ctx.resume).toHaveBeenCalledTimes(1)
+    expect(sources.every((s) => s.start.mock.calls.length === 0)).toBe(true)
+    resumes[0]!.resolve()
+    await flush()
+    expect(sources).toHaveLength(1)
+    expect(sources[0]!.start).toHaveBeenCalledTimes(1)
+    sources[0]!.onended?.()
+    await expect(p).resolves.toBeUndefined()
+    expect(ctx.close).not.toHaveBeenCalled()
+    expect(ctx.suspend).not.toHaveBeenCalled()
+  })
+
+  it('resume 실패는 reject 로 — 기존 재생기의 오류 처리로 넘어가고 소스는 시작하지 않는다', async () => {
+    const { sources, resumes } = stubSuspended('suspended')
+    const { playAudioBuffer } = await import('../audio-recorder')
+    const p = playAudioBuffer(BUF)
+    const err = new Error('resume denied')
+    resumes[0]!.reject(err)
+    await expect(p).rejects.toBe(err)
+    expect(sources.every((s) => s.start.mock.calls.length === 0)).toBe(true)
+  })
+
+  it('resume 실패가 실제 EchoReplay 에서 그 대상의 재생 오류로 남는다', async () => {
+    const { resumes } = stubSuspended('suspended')
+    const { playAudioBuffer } = await import('../audio-recorder')
+    const { EchoReplay: Replay } = await import('../replay-controller')
+    const states: ReplayState[] = []
+    const r = new Replay(playAudioBuffer, (s) => states.push(s))
+    r.start('reference', BUF)
+    expect(states.at(-1)).toEqual({ playing: 'reference', failed: null })
+    resumes[0]!.reject(new Error('resume denied'))
+    await flush()
+    expect(states.at(-1)).toEqual({ playing: null, failed: 'reference' })
+  })
+
+  it('이미 abort 면 suspended 여도 resume · 소스 생성 · 재생 0', async () => {
+    const { ctx, sources } = stubSuspended('suspended')
+    const { playAudioBuffer } = await import('../audio-recorder')
+    const ac = new AbortController()
+    ac.abort()
+    await expect(playAudioBuffer(BUF, { signal: ac.signal })).resolves.toBeUndefined()
+    expect(ctx.resume).not.toHaveBeenCalled()
+    expect(sources).toHaveLength(0)
+  })
+
+  it('resume 대기 중 abort → 곧바로 resolve, 늦은 resume 성공에도 소스를 만들거나 시작하지 않는다', async () => {
+    const { ctx, sources, resumes } = stubSuspended('suspended')
+    const { playAudioBuffer } = await import('../audio-recorder')
+    const ac = new AbortController()
+    const remove = vi.spyOn(ac.signal, 'removeEventListener')
+    const p = playAudioBuffer(BUF, { signal: ac.signal })
+    ac.abort()
+    await expect(p).resolves.toBeUndefined()
+    expect(remove).toHaveBeenCalledWith('abort', expect.any(Function))
+    resumes[0]!.resolve()
+    await flush()
+    await flush()
+    expect(sources).toHaveLength(0)
+    expect(ctx.close).not.toHaveBeenCalled()
+    expect(ctx.suspend).not.toHaveBeenCalled()
+  })
+
+  it('resume 대기 중 abort 뒤 늦은 resume 실패도 처리된다(unhandled rejection 0 · 소스 0)', async () => {
+    const { sources, resumes } = stubSuspended('suspended')
+    const { playAudioBuffer } = await import('../audio-recorder')
+    const unhandled: unknown[] = []
+    const onUnhandled = (e: unknown) => unhandled.push(e)
+    process.on('unhandledRejection', onUnhandled)
+    try {
+      const ac = new AbortController()
+      const p = playAudioBuffer(BUF, { signal: ac.signal })
+      ac.abort()
+      await expect(p).resolves.toBeUndefined()
+      resumes[0]!.reject(new Error('late resume failure'))
+      await flush()
+      await flush()
+      expect(unhandled).toEqual([])
+      expect(sources).toHaveLength(0)
+    } finally {
+      process.off('unhandledRejection', onUnhandled)
+    }
+  })
+
+  it('resume 뒤 재생 중 abort 는 자기 소스만 멈추고 리스너 · 연결을 정리한다', async () => {
+    const { ctx, sources, resumes } = stubSuspended('suspended')
+    const { playAudioBuffer } = await import('../audio-recorder')
+    const ac = new AbortController()
+    const remove = vi.spyOn(ac.signal, 'removeEventListener')
+    const p = playAudioBuffer(BUF, { signal: ac.signal })
+    resumes[0]!.resolve()
+    await flush()
+    expect(sources[0]!.start).toHaveBeenCalledTimes(1)
+    ac.abort()
+    await expect(p).resolves.toBeUndefined()
+    expect(sources[0]!.stop).toHaveBeenCalledTimes(1)
+    expect(sources[0]!.disconnect).toHaveBeenCalled()
+    expect(remove).toHaveBeenCalledWith('abort', expect.any(Function))
+    expect(ctx.close).not.toHaveBeenCalled()
+    expect(ctx.suspend).not.toHaveBeenCalled()
+  })
+})
