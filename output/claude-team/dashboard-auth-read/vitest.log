@@ -1,0 +1,20 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+◇ injected env (0) from ..\..\.env.local // tip: ⌁ auth for agents [www.vestauth.com]
+◇ injected env (0) from .env.local // tip: ◈ encrypted .env [www.dotenvx.com]
+
+[7m[1m[36m RUN [39m[22m[27m [36mv1.6.1[39m [90mD:/workspace/vocaflow-dashboard-auth-read/apps/web[39m
+
+ [32m✓[39m src/components/dashboard/__tests__/recent-activity-article-practice.test.tsx [2m ([22m[2m6 tests[22m[2m)[22m[33m 30178[2mms[22m[39m
+ [32m✓[39m src/components/dashboard/__tests__/growth-empty-states.test.tsx [2m ([22m[2m11 tests[22m[2m)[22m[33m 842[2mms[22m[39m
+ [32m✓[39m src/lib/learner/__tests__/manage-overview-read-failure.test.ts [2m ([22m[2m8 tests[22m[2m)[22m[90m 134[2mms[22m[39m
+ [32m✓[39m src/components/dashboard/__tests__/manage-section-read-failure.test.tsx [2m ([22m[2m7 tests[22m[2m)[22m[33m 312[2mms[22m[39m
+ [32m✓[39m src/app/(main)/dashboard/__tests__/identity-unavailable.test.tsx [2m ([22m[2m5 tests[22m[2m)[22m[33m 342[2mms[22m[39m
+ [32m✓[39m src/lib/learner/__tests__/manage-overview-auth-read.test.ts [2m ([22m[2m5 tests[22m[2m)[22m[90m 59[2mms[22m[39m
+ [32m✓[39m src/components/dashboard/__tests__/manage-report-age.test.ts [2m ([22m[2m5 tests[22m[2m)[22m[90m 57[2mms[22m[39m
+ [32m✓[39m src/components/dashboard/__tests__/activity-trace-unique-words.test.tsx [2m ([22m[2m2 tests[22m[2m)[22m[90m 145[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m8 passed[39m[22m[90m (8)[39m
+[2m      Tests [22m [1m[32m49 passed[39m[22m[90m (49)[39m
+[2m   Start at [22m 14:05:28
+[2m   Duration [22m 109.57s[2m (transform 5.93s, setup 14ms, collect 30.53s, tests 32.07s, environment 16ms, prepare 21.65s)[22m
+

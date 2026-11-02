@@ -42,7 +42,8 @@ import { LexicalReach } from '@/components/dashboard/LexicalReach'
 import { ManageSection } from '@/components/dashboard/ManageSection'
 import { RecentActivity } from '@/components/dashboard/RecentActivity'
 import { RescuedWords } from '@/components/dashboard/RescuedWords'
-import { fetchManageOverview } from '@/lib/learner/manage-overview'
+import { ManageReadRetry } from '@/components/dashboard/ManageReadRetry'
+import { fetchManageOverviewResult } from '@/lib/learner/manage-overview'
 import { fetchMemoryHorizon } from '@/lib/learner/memory-horizon'
 import { fetchRecentActivity } from '@/lib/learner/recent-activity-query'
 
@@ -74,13 +75,29 @@ export default async function DashboardPage() {
   //    (실측 2026-09-06: 마지막 줄 `RecentActivity` 가 `useHubData()` 를 부르는 바람에
   //     이미 서버 컴포넌트인 이 페이지가 브라우저 데이터 요청 10건을 냈다.
   //     자세한 경위는 `lib/learner/recent-activity-query.ts` 머리주석.)
-  const [overview, horizon, recent] = await Promise.all([
-    fetchManageOverview(),
+  const [overviewResult, horizon, recent] = await Promise.all([
+    fetchManageOverviewResult(),
     fetchMemoryHorizon(),
     fetchRecentActivity(),
   ])
 
-  if (!overview) {
+  // T-0413 — 로그인 조회 실패는 비로그인이 아니다. 「로그인하면…」 대신 읽지 못했다고 말하고 직접 다시 열게 한다(자동 재시도 없음)
+  if (overviewResult.kind === 'identity_unavailable') {
+    return (
+      <Screen width="wide" background="bg2" padX="md">
+        <div
+          role="status"
+          data-testid="dashboard-identity-unavailable"
+          className="mx-auto flex max-w-md flex-col items-center gap-4 px-4 py-24 text-center font-body text-[14px] text-[var(--t2)]"
+        >
+          <p className="break-keep">로그인 정보를 지금 확인하지 못해 성장 기록을 불러오지 못했어요.</p>
+          <div><ManageReadRetry /></div>
+        </div>
+      </Screen>
+    )
+  }
+
+  if (overviewResult.kind === 'signed_out') {
     return (
       <Screen width="wide" background="bg2" padX="md">
         <div className="mx-auto max-w-md px-4 py-24 text-center font-body text-[14px] text-[var(--t2)]">
@@ -89,6 +106,8 @@ export default async function DashboardPage() {
       </Screen>
     )
   }
+
+  const overview = overviewResult.overview
 
   return (
     <Screen width="shelf" background="bg2" padX="md">

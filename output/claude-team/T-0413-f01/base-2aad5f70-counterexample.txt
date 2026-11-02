@@ -1,0 +1,58 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+◇ injected env (0) from ..\..\.env.local // tip: ⌘ multiple files { path: ['.env.local', '.env'] }
+◇ injected env (0) from .env.local // tip: ⌘ suppress logs { quiet: true }
+
+[7m[1m[36m RUN [39m[22m[27m [36mv1.6.1[39m [90mD:/workspace/vocaflow-dashboard-auth-read/apps/web[39m
+
+ [33m❯[39m src/app/(main)/dashboard/__tests__/identity-unavailable.test.tsx [2m ([22m[2m6 tests[22m [2m|[22m [31m1 failed[39m[2m)[22m[90m 86[2mms[22m[39m
+[31m   [33m❯[31m src/app/(main)/dashboard/__tests__/identity-unavailable.test.tsx[2m > [22m/dashboard — 로그인 조회 실패는 비로그인 문구가 아니다 (T-0413)[2m > [22muser_error → 읽지 못함 안내 + 다시 불러오기 1개, 비로그인 문구 없음, 다른 조회 0회[39m
+[31m     → expected '<div class="min-h-dvh bg-[var(--canva…' to contain 'data-testid="dashboard-identity-unava…'[39m
+ [33m❯[39m src/lib/learner/__tests__/manage-overview-auth-read.test.ts [2m ([22m[2m6 tests[22m [2m|[22m [31m1 failed[39m[2m)[22m[90m 14[2mms[22m[39m
+[31m   [33m❯[31m src/lib/learner/__tests__/manage-overview-auth-read.test.ts[2m > [22mfetchManageOverviewResult — 로그인 조회 실패를 비로그인으로 접지 않는다 (T-0413)[2m > [22muser 와 AuthApiError 가 함께 와도 → identity_unavailable · 다른 조회 0회 (F01)[39m
+[31m     → expected 'ok' to be 'identity_unavailable' // Object.is equality[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[1m[7m Failed Tests 2 [27m[22m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/lib/learner/__tests__/manage-overview-auth-read.test.ts[2m > [22mfetchManageOverviewResult — 로그인 조회 실패를 비로그인으로 접지 않는다 (T-0413)[2m > [22muser 와 AuthApiError 가 함께 와도 → identity_unavailable · 다른 조회 0회 (F01)
+[31m[1mAssertionError[22m: expected 'ok' to be 'identity_unavailable' // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- identity_unavailable[39m
+[31m+ ok[39m
+
+[36m [2m❯[22m src/lib/learner/__tests__/manage-overview-auth-read.test.ts:[2m45:35[22m[39m
+    [90m 43| [39m  [34mit[39m([32m'user 와 AuthApiError 가 함께 와도 → identity_unavailable · 다른 [39m…
+    [90m 44| [39m    createClient[33m.[39m[34mmockResolvedValue[39m([34mclient[39m([35masync[39m () [33m=>[39m ({ data[33m:[39m { user[33m:[39m…
+    [90m 45| [39m    [34mexpect[39m(([35mawait[39m [34mresult[39m())[33m.[39mkind)[33m.[39m[34mtoBe[39m([32m'identity_unavailable'[39m)
+    [90m   | [39m                                  [31m^[39m
+    [90m 46| [39m    [34mexpect[39m(fromCalls)[33m.[39m[34mtoBe[39m([34m0[39m)
+    [90m 47| [39m    [34mexpect[39m(fetchStudyPlanSnapshot)[33m.[39mnot[33m.[39m[34mtoHaveBeenCalled[39m()
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/app/(main)/dashboard/__tests__/identity-unavailable.test.tsx[2m > [22m/dashboard — 로그인 조회 실패는 비로그인 문구가 아니다 (T-0413)[2m > [22muser_error → 읽지 못함 안내 + 다시 불러오기 1개, 비로그인 문구 없음, 다른 조회 0회
+[31m[1mAssertionError[22m: expected '<div class="min-h-dvh bg-[var(--canva…' to contain 'data-testid="dashboard-identity-unava…'[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- data-testid="dashboard-identity-unavailable"[39m
+[31m+ <div class="min-h-dvh bg-[var(--canvas,var(--bg2))] pl-[env(safe-area-inset-left)] pr-[env(safe-area-inset-right)]"><main class="mx-auto w-full max-w-[var(--content-shelf-max)] lg:px-10 px-4"><div class="dashboard-reference flex flex-col gap-4 py-6 md:py-8"><header class="flex items-end justify-between gap-6"><div class="min-w-0"><span class="font-display text-[14px] font-[700] tracking-[0.04em] text-[var(--ju)]">11월 2일 월요일</span><h1 class="mt-3 break-keep font-display text-[36px] font-[400] leading-[1.06] tracking-[-0.03em] text-[var(--t1)] md:text-[52px]"><span class="text-[var(--ju-ink)]">민지</span><span>님이 지나온 길</span></h1></div></header><div class="dashboard-reference__manage"><h2 class="mt-12 break-keep font-display text-[28px] font-[500] leading-[1.15] tracking-[-0.02em] text-[var(--ju-ink)] md:text-[32px]"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-panels-top-left mr-3 hidden h-7 w-7 shrink-0 align-middle lg:inline-block" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"></rect><path d="M3 9h18"></path><path d="M9 21V9"></path></svg>학습 관리</h2><section aria-label="학습 관리" class="flex flex-col gap-3"><h2 class="font-display text-[13px] font-[800] uppercase tracking-[0.06em] text-[var(--t2)]">학습 관리</h2><div class="grid gap-3 sm:grid-cols-3"><section data-design-card="true" class="flex flex-col gap-2 rounded-[var(--r-lg)] border bg-[var(--bg)] p-4 shadow-[var(--sh-sm)] transition-colors duration-[var(--dur-normal)] border-[var(--bd)]"><header class="flex items-center gap-2"><span class="inline-flex h-7 w-7 items-center justify-center rounded-[var(--r-sm)] bg-[var(--p-light)] text-[var(--on-p-tint)]" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-compass" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z"></path></svg></span><h3 class="font-display text-[14px] font-[800] text-[var(--t1)]">Level</h3><a class="-my-3 ml-auto inline-flex min-h-11 min-w-11 shrink-0 items-center justify-end gap-1 font-display text-[12px] font-[700] text-[var(--p)] no-underline transition-colors hover:text-[var(--p-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--p)]" href="/diagnostic">다시 측정 <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a></header><p class="font-body text-[13px] text-[var(--t2)]">현재 수준 <span class="font-display text-[16px] font-[800] text-[var(--p)]">V4</span></p></section><section data-design-card="true" class="flex flex-col gap-2 rounded-[var(--r-lg)] border bg-[var(--bg)] p-4 shadow-[var(--sh-sm)] transition-colors duration-[var(--dur-normal)] border-[var(--bd)]"><header class="flex items-center gap-2"><span class="inline-flex h-7 w-7 items-center justify-center rounded-[var(--r-sm)] bg-[var(--p-light)] text-[var(--on-p-tint)]" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-target" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg></span><h3 class="font-display text-[14px] font-[800] text-[var(--t1)]">Plan</h3><a class="-my-3 ml-auto inline-flex min-h-11 min-w-11 shrink-0 items-center justify-end gap-1 font-display text-[12px] font-[700] text-[var(--p)] no-underline transition-colors hover:text-[var(--p-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--p)]" href="/plan">계획 세우기 <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a></header><p class="font-body text-[13px] text-[var(--t2)]">자료를 골라 요일별 계획을 세워요.</p></section><section data-design-card="true" class="flex flex-col gap-2 rounded-[var(--r-lg)] border bg-[var(--bg)] p-4 shadow-[var(--sh-sm)] transition-colors duration-[var(--dur-normal)] border-[var(--bd)]"><header class="flex items-center gap-2"><span class="inline-flex h-7 w-7 items-center justify-center rounded-[var(--r-sm)] bg-[var(--p-light)] text-[var(--on-p-tint)]" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-calendar-range" aria-hidden="true"><rect width="18" height="18" x="3" y="4" rx="2"></rect><path d="M16 2v4"></path><path d="M3 10h18"></path><path d="M8 2v4"></path><path d="M17 14h-6"></path><path d="M13 18H7"></path><path d="M7 14h.01"></path><path d="M17 18h.01"></path></svg></span><h3 class="font-display text-[14px] font-[800] text-[var(--t1)]">Report</h3><a class="-my-3 ml-auto inline-flex min-h-11 min-w-11 shrink-0 items-center justify-end gap-1 font-display text-[12px] font-[700] text-[var(--p)] no-underline transition-colors hover:text-[var(--p-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--p)]" href="/reports">전체 보기 <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a></header><p class="font-body text-[13px] text-[var(--t2)]">학습이 쌓이면 주마다 생겨요.</p></section></div></section></div><div class="pb-20 md:pb-8"></div></div></main></div>[39m
+
+[36m [2m❯[22m src/app/(main)/dashboard/__tests__/identity-unavailable.test.tsx:[2m50:17[22m[39m
+    [90m 48| [39m      ctl[33m.[39mmode [33m=[39m mode
+    [90m 49| [39m      [35mconst[39m h [33m=[39m [35mawait[39m [34mhtml[39m()
+    [90m 50| [39m      [34mexpect[39m(h)[33m.[39m[34mtoContain[39m([32m'data-testid="dashboard-identity-unavailable[39m…
+    [90m   | [39m                [31m^[39m
+    [90m 51| [39m      [34mexpect[39m(h)[33m.[39mnot[33m.[39m[34mtoContain[39m([33mSIGNED_OUT[39m)
+    [90m 52| [39m      [34mexpect[39m(h[33m.[39m[34mmatch[39m([36m/data-testid="manage-read-retry"/g[39m)[33m?.[39mlength)[33m.[39m[34mtoBe[39m…
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯[22m[39m
+
+[2m Test Files [22m [1m[31m2 failed[39m[22m[90m (2)[39m
+[2m      Tests [22m [1m[31m2 failed[39m[22m[2m | [22m[1m[32m10 passed[39m[22m[90m (12)[39m
+[2m   Start at [22m 16:17:24
+[2m   Duration [22m 2.29s[2m (transform 327ms, setup 0ms, collect 811ms, tests 100ms, environment 0ms, prepare 458ms)[22m
+
