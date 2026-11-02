@@ -29,7 +29,7 @@ const LENGTH_STEPS = [10, 20, 30] as const
 /** '전체' 선택값 — 쿼리스트링에 limit 을 붙이지 않는다는 뜻. */
 const ALL = 'all'
 
-export function FlashcardHubClient({ queue, streak }: { queue: SessionQueue; streak: number }) {
+export function FlashcardHubClient({ queue, streak }: { queue: SessionQueue; streak: number | null }) {
   const total = queue.words.length
   const steps = useMemo(() => LENGTH_STEPS.filter((n) => n < total), [total])
   // 기본은 20장 — 있으면 그것, 없으면 전체. (Cognitive Load: 한 번에 20장이 기존 권장값)
@@ -63,7 +63,8 @@ export function FlashcardHubClient({ queue, streak }: { queue: SessionQueue; str
           // 라벨을 영어로 바꾸면 단위도 같이 가야 한다 — 'This Session 12장' 은 어느 쪽도 아니다.
           { label: 'This Session', value: sessionSize, unit: 'cards', emphasis: true },
           { label: 'Overdue', value: overdue, unit: 'due' },
-          { label: 'Streak', value: streak, unit: 'days' },
+          // 모름(null)은 0 으로 그리지 않는다 — '—' 가 「확인하지 못함 · 기록 없음」을 정확히 말한다(T-0432)
+          { label: 'Streak', value: streak ?? '—', unit: streak == null ? '' : 'days' },
         ]}
       />
 
