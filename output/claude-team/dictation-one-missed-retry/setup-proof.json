@@ -1,0 +1,49 @@
+{
+  "origin": "file://",
+  "page": "output/claude-team/dictation-one-missed-retry/harness/dist/index.html",
+  "envelope": {
+    "v": 2,
+    "ownerId": "actor-a",
+    "title": "Controlled story · 틀린 문항 다시",
+    "items": [
+      "She opened the door. Then she waited, quietly."
+    ]
+  },
+  "nav": [
+    "/dictate/setup?retry=missed&from=%2Ftext%2Ft-9%3Fmode%3Dread%26unit%3D2%23s3"
+  ],
+  "resolved": {
+    "kind": "custom",
+    "title": "Controlled story · 틀린 문항 다시",
+    "subtitle": "문장 1개 · 저장되지 않음",
+    "sentences": [
+      {
+        "text": "She opened the door. Then she waited, quietly.",
+        "targetWords": [],
+        "targetForms": {},
+        "contextLabel": "Controlled story · 틀린 문항 다시"
+      }
+    ]
+  },
+  "controlledClientCalls": [
+    "from:vocabularies",
+    "vocabularies.select",
+    "vocabularies.eq",
+    "vocabularies.order",
+    "vocabularies.limit",
+    "from:vocabularies",
+    "vocabularies.select",
+    "vocabularies.eq",
+    "vocabularies.order",
+    "vocabularies.limit"
+  ],
+  "checks": {
+    "envelope_owner_bound": true,
+    "nav_once_nested_from": true,
+    "resolved_exactly_item1_intact": true,
+    "excludes_other_items": true,
+    "keepAll_equivalent": true,
+    "other_account_gets_null": true
+  },
+  "pass": true
+}

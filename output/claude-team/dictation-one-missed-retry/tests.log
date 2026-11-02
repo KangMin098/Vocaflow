@@ -1,0 +1,35 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+◇ injected env (0) from ..\..\.env.local // tip: ◈ secrets for agents [www.dotenvx.com]
+◇ injected env (0) from .env.local // tip: ⌘ override existing { override: true }
+
+[7m[1m[36m RUN [39m[22m[27m [36mv1.6.1[39m [90mD:/workspace/vocaflow-dictation-relisten-recovery/apps/web[39m
+
+ [32m✓[39m src/components/dictation/__tests__/results-boundary.test.tsx [2m ([22m[2m16 tests[22m[2m)[22m[90m 23[2mms[22m[39m
+ [32m✓[39m src/lib/dictation/__tests__/retry-missed.test.ts [2m ([22m[2m24 tests[22m[2m)[22m[90m 10[2mms[22m[39m
+ [32m✓[39m src/lib/dictation/__tests__/adaptation.test.ts [2m ([22m[2m28 tests[22m[2m)[22m[90m 18[2mms[22m[39m
+ [32m✓[39m src/components/dictation/__tests__/results-retry-one-missed.test.tsx [2m ([22m[2m16 tests[22m[2m)[22m[90m 21[2mms[22m[39m
+ [32m✓[39m src/components/dictation/__tests__/results-missed-lookup-return.test.tsx [2m ([22m[2m8 tests[22m[2m)[22m[90m 33[2mms[22m[39m
+ [32m✓[39m src/components/dictation/__tests__/results-missed-word-vault.test.tsx [2m ([22m[2m18 tests[22m[2m)[22m[90m 27[2mms[22m[39m
+ [32m✓[39m src/components/dictation/__tests__/results-relisten.test.tsx [2m ([22m[2m11 tests[22m[2m)[22m[90m 55[2mms[22m[39m
+ [32m✓[39m src/components/dictation/__tests__/results-relisten-recovery.test.tsx [2m ([22m[2m12 tests[22m[2m)[22m[33m 532[2mms[22m[39m
+ [32m✓[39m src/lib/dictation/__tests__/audio-control.test.ts [2m ([22m[2m7 tests[22m[2m)[22m[90m 153[2mms[22m[39m
+ [32m✓[39m src/lib/dictation/__tests__/neural-voice.test.ts [2m ([22m[2m7 tests[22m[2m)[22m[90m 40[2mms[22m[39m
+ [32m✓[39m src/components/dictation/__tests__/results-retry-missed.test.tsx [2m ([22m[2m7 tests[22m[2m)[22m[90m 17[2mms[22m[39m
+ [32m✓[39m src/lib/dictation/__tests__/recent-resume.test.ts [2m ([22m[2m7 tests[22m[2m)[22m[90m 8[2mms[22m[39m
+ [32m✓[39m src/lib/dictation/__tests__/restore-read-failure.test.ts [2m ([22m[2m11 tests[22m[2m)[22m[90m 4[2mms[22m[39m
+ [32m✓[39m src/lib/dictation/__tests__/session-owner.test.ts [2m ([22m[2m5 tests[22m[2m)[22m[90m 4[2mms[22m[39m
+ [2m[90m↓[39m[22m src/lib/dictation/__tests__/session-rls.integration.test.ts [2m ([22m[2m3 tests[22m [2m|[22m [33m3 skipped[39m[2m)[22m
+ [32m✓[39m src/lib/dictation/__tests__/targets-graded.test.ts [2m ([22m[2m8 tests[22m[2m)[22m[90m 5[2mms[22m[39m
+ [32m✓[39m src/components/dictation/__tests__/results-retry-lifetime.test.tsx [2m ([22m[2m9 tests[22m[2m)[22m[90m 4[2mms[22m[39m
+ [32m✓[39m src/lib/dictation/__tests__/read-session-detail.test.ts [2m ([22m[2m7 tests[22m[2m)[22m[90m 5[2mms[22m[39m
+ [32m✓[39m src/lib/dictation/__tests__/custom-stash.test.ts [2m ([22m[2m10 tests[22m[2m)[22m[90m 4[2mms[22m[39m
+ [32m✓[39m src/components/dictation/__tests__/results-retry-storage-feedback.test.tsx [2m ([22m[2m4 tests[22m[2m)[22m[90m 21[2mms[22m[39m
+ [32m✓[39m src/lib/dictation/__tests__/hint.test.ts [2m ([22m[2m5 tests[22m[2m)[22m[90m 5[2mms[22m[39m
+ [32m✓[39m src/lib/dictation/__tests__/persist-owner.test.ts [2m ([22m[2m2 tests[22m[2m)[22m[90m 4[2mms[22m[39m
+ [32m✓[39m src/lib/dictation/__tests__/return.test.ts [2m ([22m[2m4 tests[22m[2m)[22m[90m 3[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m22 passed[39m[22m[2m | [22m[33m1 skipped[39m[90m (23)[39m
+[2m      Tests [22m [1m[32m226 passed[39m[22m[2m | [22m[33m3 skipped[39m[90m (229)[39m
+[2m   Start at [22m 16:24:51
+[2m   Duration [22m 12.67s[2m (transform 647ms, setup 4ms, collect 3.80s, tests 996ms, environment 4ms, prepare 3.94s)[22m
+
