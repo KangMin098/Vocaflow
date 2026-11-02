@@ -44,10 +44,12 @@ export default async function LibraryComicsPage() {
   const enrollment = new Map<string, { firstTextId: string; resumeTextId: string | null }>()
   // 만화 진도 — 컷 위치 (기기 간 이어보기)
   const progress = new Map<string, { lastIndex: number; total: number; completed: boolean }>()
+  // T-0445 — 내 등록 · 진도 조회 실패(오류 · 예외). 실패를 「미등록 · 0%」로 접지 않고, 카탈로그는 그대로 그리며 따로 알린다.
+  let progressUnavailable = false
 
   if (user && catalog.length > 0) {
     const ids = catalog.map((c) => c.bookId)
-    const [textsRes, progRes] = await Promise.all([
+    const [textsSettled, progSettled] = await Promise.allSettled([
       client
         .from('texts')
         .select('id, library_book_id, chapter_idx, status')
@@ -59,8 +61,11 @@ export default async function LibraryComicsPage() {
         .select('library_book_id, last_index, panels_total, completed_at')
         .in('library_book_id', ids),
     ])
+    const textsRes = textsSettled.status === 'fulfilled' && !textsSettled.value.error ? textsSettled.value : null
+    const progRes = progSettled.status === 'fulfilled' && !progSettled.value.error ? progSettled.value : null
+    if (!textsRes || !progRes) progressUnavailable = true
 
-    for (const r of (textsRes.data ?? []) as Array<{
+    for (const r of (textsRes?.data ?? []) as Array<{
       id: string
       library_book_id: string
       status: string
@@ -73,7 +78,7 @@ export default async function LibraryComicsPage() {
       enrollment.set(r.library_book_id, cur)
     }
 
-    for (const r of (progRes.data ?? []) as Array<{
+    for (const r of (progRes?.data ?? []) as Array<{
       library_book_id: string
       last_index: number | null
       panels_total: number | null
@@ -149,11 +154,30 @@ export default async function LibraryComicsPage() {
               ? [
                   { label: '만화', value: `${items.length}편` },
                   ...(totalPanels > 0 ? [{ label: '컷', value: `${totalPanels}` }] : []),
-                  ...(readingCount > 0 ? [{ label: '보는 중', value: `${readingCount}편` }] : []),
+                  ...(readingCount > 0 && !progressUnavailable ? [{ label: '보는 중', value: `${readingCount}편` }] : []),
                 ]
               : undefined
           }
         />
+
+        {progressUnavailable && (
+          <div
+            role="status"
+            data-testid="comics-progress-unavailable"
+            className="flex flex-wrap items-center justify-between gap-3 rounded-[var(--r-md)] border border-[var(--bd)] bg-[var(--bg)] px-4 py-3"
+          >
+            <p className="m-0 break-keep font-body text-[13px] text-[var(--t2)]">
+              내 진행을 불러오지 못했어요 — 진행이 사라진 게 아니에요. 지금 보이는 진행 표시는 정확하지 않아요.
+            </p>
+            <a
+              href="/comics/adapted"
+              data-testid="comics-progress-reload"
+              className="inline-flex min-h-[44px] items-center rounded-[var(--r-sm)] border border-[var(--bd)] px-4 font-display text-[13px] font-[600] text-[var(--t1)] transition-colors duration-[var(--dur-quick)] hover:border-[var(--p)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--p)] focus-visible:ring-offset-2"
+            >
+              다시 불러오기
+            </a>
+          </div>
+        )}
 
         <ComicsBrowser items={items} loadError={catalogFailed} />
       </div>

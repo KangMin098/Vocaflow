@@ -1,0 +1,70 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+◇ injected env (0) from ..\..\.env.local // tip: ⌘ custom filepath { path: '/custom/path/.env' }
+◇ injected env (0) from .env.local // tip: ◈ secrets for agents [www.dotenvx.com]
+
+[7m[1m[36m RUN [39m[22m[27m [36mv1.6.1[39m [90mD:/workspace/vocaflow-comics-adapted-progress/apps/web[39m
+
+ [33m❯[39m src/app/(main)/comics/adapted/__tests__/progress-read-unavailable.test.tsx [2m ([22m[2m6 tests[22m [2m|[22m [31m4 failed[39m[2m)[22m[90m 31[2mms[22m[39m
+[31m   [33m❯[31m src/app/(main)/comics/adapted/__tests__/progress-read-unavailable.test.tsx[2m > [22m/comics/adapted — 내 진행 조회 실패 (T-0445)[2m > [22mtexts error → 페이지 유지 · role=status 안내 · /comics/adapted 다시 불러오기(<a>, 44px) · 카탈로그 유지 · 「보는 중」 없음[39m
+[31m     → expected '<div><div class="comics-reference fle…' to match /role="status"[^>]*data-testid="comics…/[39m
+[31m   [33m❯[31m src/app/(main)/comics/adapted/__tests__/progress-read-unavailable.test.tsx[2m > [22m/comics/adapted — 내 진행 조회 실패 (T-0445)[2m > [22mtexts throw → 페이지 유지 · role=status 안내 · /comics/adapted 다시 불러오기(<a>, 44px) · 카탈로그 유지 · 「보는 중」 없음[39m
+[31m     → PRIVATE_texts_REJECTION[39m
+[31m   [33m❯[31m src/app/(main)/comics/adapted/__tests__/progress-read-unavailable.test.tsx[2m > [22m/comics/adapted — 내 진행 조회 실패 (T-0445)[2m > [22mprog error → 페이지 유지 · role=status 안내 · /comics/adapted 다시 불러오기(<a>, 44px) · 카탈로그 유지 · 「보는 중」 없음[39m
+[31m     → expected '<div><div class="comics-reference fle…' to match /role="status"[^>]*data-testid="comics…/[39m
+[31m   [33m❯[31m src/app/(main)/comics/adapted/__tests__/progress-read-unavailable.test.tsx[2m > [22m/comics/adapted — 내 진행 조회 실패 (T-0445)[2m > [22mprog throw → 페이지 유지 · role=status 안내 · /comics/adapted 다시 불러오기(<a>, 44px) · 카탈로그 유지 · 「보는 중」 없음[39m
+[31m     → PRIVATE_comic_read_progress_REJECTION[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[1m[7m Failed Tests 4 [27m[22m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/app/(main)/comics/adapted/__tests__/progress-read-unavailable.test.tsx[2m > [22m/comics/adapted — 내 진행 조회 실패 (T-0445)[2m > [22mtexts error → 페이지 유지 · role=status 안내 · /comics/adapted 다시 불러오기(<a>, 44px) · 카탈로그 유지 · 「보는 중」 없음
+[31m[1m[7m FAIL [27m[22m[39m src/app/(main)/comics/adapted/__tests__/progress-read-unavailable.test.tsx[2m > [22m/comics/adapted — 내 진행 조회 실패 (T-0445)[2m > [22mprog error → 페이지 유지 · role=status 안내 · /comics/adapted 다시 불러오기(<a>, 44px) · 카탈로그 유지 · 「보는 중」 없음
+[31m[1mAssertionError[22m: expected '<div><div class="comics-reference fle…' to match /role="status"[^>]*data-testid="comics…/[39m
+
+[32m- Expected:[39m 
+/role="status"[^>]*data-testid="comics-progress-unavailable"/
+
+[31m+ Received:[39m 
+"<div><div class=\"comics-reference flex flex-col gap-5 py-6 md:py-8\"><header data-area-hero=\"true\" class=\"tone-deep-orange relative overflow-hidden rounded-[var(--r-2xl)] px-6 pt-8 text-[var(--t1)] md:px-12 md:pt-10 pb-8 md:pb-10\"><div class=\"grid items-center gap-6 md:grid-cols-[1fr_auto] md:gap-10\"><div class=\"flex flex-col justify-center py-2\"><p class=\"font-display text-[13px] font-[700] uppercase tracking-[0.05em]\">만화 · Book Comics</p><h1 class=\"mt-3 break-keep font-display text-[28px] font-[500] leading-[1.04] tracking-[-0.03em] sm:text-[38px] md:text-[52px]\">책 만화</h1><p class=\"mt-3 max-w-[40ch] break-keep font-display text-[15.5px] font-[500] leading-[1.45] md:text-[17px]\"><span class=\"lg:hidden\">같은 책, 그림으로 먼저 만나는 입구 — 줄거리를 잡고 나면 본문이 한결 수월해져요.</span><span class=\"hidden lg:inline\">그림으로 이야기를 잡고, 원문으로 이어가세요.</span></p><dl class=\"mt-5 flex flex-wrap items-baseline gap-x-5 gap-y-1 font-display text-[14px] font-[500] opacity-85\"><div class=\"flex items-baseline gap-1.5\"><dt>만화</dt><dd class=\"font-[700] tabular-nums\">2편</dd></div><div class=\"flex items-baseline gap-1.5\"><dt>컷</dt><dd class=\"font-[700] tabular-nums\">100</dd></div><div class=\"flex items-baseline gap-1.5\"><dt>보는 중</dt><dd class=\"font-[700] tabular-nums\">1편</dd></div></dl></div><img alt=\"\" fetchpriority=\"high\" width=\"1328\" height=\"1328\" decoding=\"async\" data-nimg=\"1\" class=\"hidden w-[50%] max-w-[240px] select-none justify-self-end rounded-[var(--r-xl)] sm:block md:w-[210px] lg:hidden\" style=\"color:transparent\" sizes=\"(min-width: 768px) 240px, 50vw\" srcSet=\"/_next/image?url=%2Fillustrations%2Ftines%2Ftile-comics.webp&amp;w=384&amp;q=75 384w, /_next/image?url=%2Fillustrations%2Ftines%2Ftile-comics.webp&amp;w=640&amp;q=75 640w, /_next/image?url=%2Fillustrations%2Ftines%2Ftile-comics.webp&amp;w=750&amp;q=75 750w, /_next/image?url=%2Fillustrations%2Ftines%2Ftile-comics.webp&amp;w=828&amp;q=75 828w, /_next/image?url=%2Fillustrations%2Ftines%2Ftile-comics.webp&amp;w=1080&amp;q=75 1080w, /_next/image?url=%2Fillustrations%2Ftines%2Ftile-comics.webp&amp;w=1200&amp;q=75 1200w, /_next/image?url=%2Fillustrations%2Ftines%2Ftile-comics.webp&amp;w=1920&amp;q=75 1920w, /_next/image?url=%2Fillustrations%2Ftines%2Ftile-comics.webp&amp;w=2048&amp;q=75 2048w, /_next/image?url=%2Fillustrations%2Ftines%2Ftile-comics.webp&amp;w=3840&amp;q=75 3840w\" src=\"/_next/image?url=%2Fillustrations%2Ftines%2Ftile-comics.webp&amp;w=3840&amp;q=75\"/><img alt=\"\" fetchpriority=\"high\" width=\"1536\" height=\"1024\" decoding=\"async\" data-nimg=\"1\" class=\"reference-scene hidden h-auto w-full select-none lg:block\" style=\"color:transparent\" sizes=\"(min-width: 1440px) 500px, 42vw\" srcSet=\"/_next/image?url=%2Fillustrations%2Ftines%2Fscene-comics-v1.webp&amp;w=384&amp;q=75 384w, /_next/image?url=%2Fillustrations%2Ftines%2Fscene-comics-v1.webp&amp;w=640&amp;q=75 640w, /_next/image?url=%2Fillustrations%2Ftines%2Fscene-comics-v1.webp&amp;w=750&amp;q=75 750w, /_next/image?url=%2Fillustrations%2Ftines%2Fscene-comics-v1.webp&amp;w=828&amp;q=75 828w, /_next/image?url=%2Fillustrations%2Ftines%2Fscene-comics-v1.webp&amp;w=1080&amp;q=75 1080w, /_next/image?url=%2Fillustrations%2Ftines%2Fscene-comics-v1.webp&amp;w=1200&amp;q=75 1200w, /_next/image?url=%2Fillustrations%2Ftines%2Fscene-comics-v1.webp&amp;w=1920&amp;q=75 1920w, /_next/image?url=%2Fillustrations%2Ftines%2Fscene-comics-v1.webp&amp;w=2048&amp;q=75 2048w, /_next/image?url=%2Fillustrations%2Ftines%2Fscene-comics-v1.webp&amp;w=3840&amp;q=75 3840w\" src=\"/_next/image?url=%2Fillustrations%2Ftines%2Fscene-comics-v1.webp&amp;w=3840&amp;q=75\"/></div></header><ul data-testid=\"browser\"><li data-href=\"/comics/adapted/B\" data-pct=\"50\">B:만화 미리보기</li><li data-href=\"/comics/adapted/C\" data-pct=\"0\">C:만화 미리보기</li></ul></div></div>"
+
+[36m [2m❯[22m src/app/(main)/comics/adapted/__tests__/progress-read-unavailable.test.tsx:[2m58:17[22m[39m
+    [90m 56| [39m      [35mif[39m (which [33m===[39m [32m'texts'[39m) ctl[33m.[39mtexts [33m=[39m mode[33m;[39m [35melse[39m ctl[33m.[39mprog [33m=[39m mode
+    [90m 57| [39m      [35mconst[39m h [33m=[39m [35mawait[39m [34mhtml[39m()
+    [90m 58| [39m      [34mexpect[39m(h)[33m.[39m[34mtoMatch[39m([36m/role="status"[^>]*data-testid="comics-progres[39m…
+    [90m   | [39m                [31m^[39m
+    [90m 59| [39m      [34mexpect[39m(h)[33m.[39m[34mtoContain[39m([32m'내 진행을 불러오지 못했어요'[39m)
+    [90m 60| [39m      [35mconst[39m a [33m=[39m h[33m.[39m[34mmatch[39m([36m/<a [^>]*data-testid="comics-progress-reload"[[39m…
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/app/(main)/comics/adapted/__tests__/progress-read-unavailable.test.tsx[2m > [22m/comics/adapted — 내 진행 조회 실패 (T-0445)[2m > [22mtexts throw → 페이지 유지 · role=status 안내 · /comics/adapted 다시 불러오기(<a>, 44px) · 카탈로그 유지 · 「보는 중」 없음
+[31m[1mError[22m: PRIVATE_texts_REJECTION[39m
+[36m [2m❯[22m res src/app/(main)/comics/adapted/__tests__/progress-read-unavailable.test.tsx:[2m10:37[22m[39m
+    [90m  8| [39m
+    [90m  9| [39mtype [33mMode[39m [33m=[39m [32m'ok'[39m [33m|[39m [32m'error'[39m [33m|[39m [32m'throw'[39m
+    [90m 10| [39m[35mconst[39m ctl [33m=[39m vi[33m.[39m[34mhoisted[39m(() [33m=>[39m ({ user[33m:[39m [32m'u1'[39m [35mas[39m string [33m|[39m [35mnull[39m[33m,[39m texts[33m:[39m [32m'o[39m…
+    [90m   | [39m                                    [31m^[39m
+    [90m 11| [39mvi[33m.[39m[34mmock[39m([32m'@/lib/supabase/server'[39m[33m,[39m () [33m=>[39m ({
+    [90m 12| [39m  createClient[33m:[39m [35masync[39m () [33m=>[39m ({
+[90m [2m❯[22m Object.chain.then src/app/(main)/comics/adapted/__tests__/progress-read-unavailable.test.tsx:[2m20:34[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/app/(main)/comics/adapted/__tests__/progress-read-unavailable.test.tsx[2m > [22m/comics/adapted — 내 진행 조회 실패 (T-0445)[2m > [22mprog throw → 페이지 유지 · role=status 안내 · /comics/adapted 다시 불러오기(<a>, 44px) · 카탈로그 유지 · 「보는 중」 없음
+[31m[1mError[22m: PRIVATE_comic_read_progress_REJECTION[39m
+[36m [2m❯[22m res src/app/(main)/comics/adapted/__tests__/progress-read-unavailable.test.tsx:[2m10:37[22m[39m
+    [90m  8| [39m
+    [90m  9| [39mtype [33mMode[39m [33m=[39m [32m'ok'[39m [33m|[39m [32m'error'[39m [33m|[39m [32m'throw'[39m
+    [90m 10| [39m[35mconst[39m ctl [33m=[39m vi[33m.[39m[34mhoisted[39m(() [33m=>[39m ({ user[33m:[39m [32m'u1'[39m [35mas[39m string [33m|[39m [35mnull[39m[33m,[39m texts[33m:[39m [32m'o[39m…
+    [90m   | [39m                                    [31m^[39m
+    [90m 11| [39mvi[33m.[39m[34mmock[39m([32m'@/lib/supabase/server'[39m[33m,[39m () [33m=>[39m ({
+    [90m 12| [39m  createClient[33m:[39m [35masync[39m () [33m=>[39m ({
+[90m [2m❯[22m Object.chain.then src/app/(main)/comics/adapted/__tests__/progress-read-unavailable.test.tsx:[2m20:34[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯[22m[39m
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m4 failed[39m[22m[2m | [22m[1m[32m2 passed[39m[22m[90m (6)[39m
+[2m   Start at [22m 18:03:27
+[2m   Duration [22m 1.26s[2m (transform 115ms, setup 0ms, collect 264ms, tests 31ms, environment 0ms, prepare 210ms)[22m
+
+BASE_EXIT=1
