@@ -1,0 +1,45 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+◇ injected env (0) from ..\..\.env.local // tip: ◈ secrets for agents [www.dotenvx.com]
+◇ injected env (0) from .env.local // tip: ⌘ override existing { override: true }
+
+[7m[1m[36m RUN [39m[22m[27m [36mv1.6.1[39m [90mD:/workspace/vocaflow-pairflip-hub/apps/web[39m
+
+[90mstderr[2m | src/app/(main)/pairflip/__tests__/hub-auth-read.test.tsx[2m > [22m[2mPairFlip 허브 — 신원 조회 실패는 비로그인 빈 허브가 아니다[2m > [22m[2m세션 없음(AuthSessionMissingError) — 비로그인 → 기존 비로그인 허브 그대로 · 조회 0[22m[39m
+Warning: Received `true` for a non-boolean attribute `jsx`.
+
+If you want to write it to the DOM, pass a string instead: jsx="true" or jsx={value.toString()}.
+    at style
+    at div
+    at PairFlipMascot (D:\workspace\vocaflow-pairflip-hub\apps\web\src\components\pairflip\PairFlipMascot.tsx:5:3)
+    at div
+    at aside
+    at div
+    at details
+    at div
+    at PairFlipHub (D:\workspace\vocaflow-pairflip-hub\apps\web\src\components\pairflip\PairFlipHub.tsx:42:3)
+    at main
+    at div
+    at Screen (D:\workspace\vocaflow-pairflip-hub\apps\web\src\components\ui\ios\Screen.tsx:26:3)
+Warning: Received `true` for a non-boolean attribute `global`.
+
+If you want to write it to the DOM, pass a string instead: global="true" or global={value.toString()}.
+    at style
+    at div
+    at PairFlipMascot (D:\workspace\vocaflow-pairflip-hub\apps\web\src\components\pairflip\PairFlipMascot.tsx:5:3)
+    at div
+    at aside
+    at div
+    at details
+    at div
+    at PairFlipHub (D:\workspace\vocaflow-pairflip-hub\apps\web\src\components\pairflip\PairFlipHub.tsx:42:3)
+    at main
+    at div
+    at Screen (D:\workspace\vocaflow-pairflip-hub\apps\web\src\components\ui\ios\Screen.tsx:26:3)
+
+ [32m✓[39m src/app/(main)/pairflip/__tests__/hub-auth-read.test.tsx [2m ([22m[2m9 tests[22m [2m|[22m [33m2 skipped[39m[2m)[22m[90m 50[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m7 passed[39m[22m[2m | [22m[33m2 skipped[39m[90m (9)[39m
+[2m   Start at [22m 16:27:53
+[2m   Duration [22m 1.34s[2m (transform 275ms, setup 0ms, collect 566ms, tests 50ms, environment 0ms, prepare 137ms)[22m
+
