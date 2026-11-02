@@ -1,0 +1,16 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+◇ injected env (0) from ..\..\.env.local // tip: ⌘ suppress logs { quiet: true }
+◇ injected env (0) from .env.local // tip: ⌁ auth for agents [www.vestauth.com]
+
+[7m[1m[36m RUN [39m[22m[27m [36mv1.6.1[39m [90mD:/workspace/vocaflow-portal-article-focus/apps/web[39m
+
+ [32m✓[39m src/components/hub/portal/__tests__/portal-article-focus-busy.test.tsx [2m ([22m[2m8 tests[22m[2m)[22m[33m 14637[2mms[22m[39m
+ [32m✓[39m src/components/hub/portal/__tests__/portal-article-start-failure.test.tsx [2m ([22m[2m6 tests[22m [2m|[22m [33m1 skipped[39m[2m)[22m[33m 2855[2mms[22m[39m
+ [32m✓[39m src/components/hub/portal/__tests__/product-frame.test.tsx [2m ([22m[2m9 tests[22m[2m)[22m[90m 47[2mms[22m[39m
+ [32m✓[39m src/components/hub/portal/__tests__/kpi-activity-unavailable.test.tsx [2m ([22m[2m4 tests[22m[2m)[22m[90m 36[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m4 passed[39m[22m[90m (4)[39m
+[2m      Tests [22m [1m[32m26 passed[39m[22m[2m | [22m[33m1 skipped[39m[90m (27)[39m
+[2m   Start at [22m 23:22:52
+[2m   Duration [22m 21.23s[2m (transform 322ms, setup 0ms, collect 2.07s, tests 17.57s, environment 1ms, prepare 813ms)[22m
+

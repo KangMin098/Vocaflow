@@ -66,8 +66,10 @@ function ArticleRow({ article, index }: { article: PortalArticle; index: number 
       <button
         type="button"
         onClick={open}
-        disabled={busy}
-        className="group flex min-h-[64px] w-full items-center gap-4 py-3 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--p)] disabled:cursor-progress"
+        // T-0512 — disabled 는 누른 순간 초점을 body 로 떨어뜨린다. 초점은 행에 두고 상태만 알린다(중복은 inFlight 가 막는다)
+        aria-disabled={busy || undefined}
+        aria-busy={busy || undefined}
+        className="group flex min-h-[64px] w-full items-center gap-4 py-3 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--p)] aria-disabled:cursor-progress"
       >
         <span className="w-8 shrink-0 font-display text-[26px] font-[500] tabular-nums leading-none tracking-[-0.02em] text-[var(--ju)]">
           {index + 1}
