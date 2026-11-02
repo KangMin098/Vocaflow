@@ -1,0 +1,293 @@
+The CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.
+◇ injected env (0) from ..\..\.env.local // tip: ⌘ enable debugging { debug: true }
+◇ injected env (0) from .env.local // tip: ⌘ suppress logs { quiet: true }
+
+ RUN  v1.6.1 D:/workspace/vocaflow-reader-keyboard-wordpicker/apps/web
+
+stdout | src/app/api/csat/item/[slug]/judgment/bound-item-summary-pilot.test.ts > 공식 정답 집합 고정 {2} — 첫 DTO 전에 닫힌다(서버 전용) > 보류 · 강의 · 분석 없음 관문은 그대로 먼저/함께 지킨다
+[reveal-gate] embargo — 보류 시험 { fn: 'csat_ec_embargoed_items', held: 1 }
+
+ ❯ src/app/api/csat/item/[slug]/judgment/bound-item-summary-pilot.test.ts  (14 tests | 3 failed) 45ms
+   ❯ src/app/api/csat/item/[slug]/judgment/bound-item-summary-pilot.test.ts > 공식 정답 집합 고정 {2} — 첫 DTO 전에 닫힌다(서버 전용) > answer 2→3 · answers [3] 로 일관되게 바뀌고 분석은 옛 v3 그대로 → pilot_version · 결속을 읽기 전 · 응답에 정답 값 없음
+     → expected { item: { id: 'H1906G1#40', …(7) } } to deeply equal { item: null, reason: 'pilot_version' }
+   ❯ src/app/api/csat/item/[slug]/judgment/bound-item-summary-pilot.test.ts > 공식 정답 집합 고정 {2} — 첫 DTO 전에 닫힌다(서버 전용) > 어긋난 옛 행(answer 2 · answers [3]) · (answer 3 · answers [2]) → pilot_version
+     → expected { item: { id: 'H1906G1#40', …(7) } } to deeply equal { item: null, reason: 'pilot_version' }
+   ❯ src/app/api/csat/item/[slug]/judgment/bound-item-summary-pilot.test.ts > 공식 정답 집합 고정 {2} — 첫 DTO 전에 닫힌다(서버 전용) > 복수 정답 행(answers [2,3]) · 정답 열 없음 · 집합 없음 → pilot_version
+     → expected { item: null, …(1) } to deeply equal { item: null, reason: 'pilot_version' }
+ ❯ src/app/api/csat/item/[slug]/judgment/route-summary-pilot.test.ts  (3 tests | 2 failed) 42ms
+   ❯ src/app/api/csat/item/[slug]/judgment/route-summary-pilot.test.ts > 판단 라우트 — R-SUMMARY 파일럿 명시 해설 > 정답만 2→3(answers [3]) · 분석 옛 v3 → 원장 기록 전 409 · 본문에 정답 · 해설 없음
+     → expected 200 to be 409 // Object.is equality
+   ❯ src/app/api/csat/item/[slug]/judgment/route-summary-pilot.test.ts > 판단 라우트 — R-SUMMARY 파일럿 명시 해설 > 어긋난 옛 행(answer 2 · answers [3]) → 원장 기록 전 409
+     → expected 200 to be 409 // Object.is equality
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/app/api/csat/item/[slug]/judgment/bound-item-summary-pilot.test.ts > 공식 정답 집합 고정 {2} — 첫 DTO 전에 닫힌다(서버 전용) > answer 2→3 · answers [3] 로 일관되게 바뀌고 분석은 옛 v3 그대로 → pilot_version · 결속을 읽기 전 · 응답에 정답 값 없음
+AssertionError: expected { item: { id: 'H1906G1#40', …(7) } } to deeply equal { item: null, reason: 'pilot_version' }
+
+- Expected
++ Received
+
+  Object {
+-   "item": null,
+-   "reason": "pilot_version",
++   "item": Object {
++     "choices": Array [
++       "effective …… frustration",
++       "effective …… success",
++       "discouraging …… cooperation",
++       "discouraging …… failure",
++       "common …… difficulty",
++     ],
++     "examId": "H1906G1",
++     "id": "H1906G1#40",
++     "no": 40,
++     "stem": "다음 글의 내용을 한 문장으로 요약하고자 한다. 빈칸 (A), (B)에 들어갈 말로 가장 적절한 것은?",
++     "typeId": "R-SUMMARY",
++     "units": Array [
++       Object {
++         "id": "u1",
++         "kind": "sentence",
++         "n": 1,
++         "text": "What really works to motivate people to achieve their goals?",
++       },
++       Object {
++         "id": "u2",
++         "kind": "sentence",
++         "n": 2,
++         "text": "In one study, researchers looked at how people respond to life challenges including getting a job, taking an exam, or undergoing surgery.",
++       },
++       Object {
++         "id": "u3",
++         "kind": "sentence",
++         "n": 3,
++         "text": "For each of these conditions, the researchers also measured how much these participants fantasized about positive outcomes and how much they actually expected a positive outcome.",
++       },
++       Object {
++         "id": "u4",
++         "kind": "sentence",
++         "n": 4,
++         "text": "What’s the difference really between fantasy and expectation?",
++       },
++       Object {
++         "id": "u5",
++         "kind": "sentence",
++         "n": 5,
++         "text": "While fantasy involves imagining an idealized future, expectation is actually based on a person’s past experiences.",
++       },
++       Object {
++         "id": "u6",
++         "kind": "sentence",
++         "n": 6,
++         "text": "So what did the researchers find?",
++       },
++       Object {
++         "id": "u7",
++         "kind": "sentence",
++         "n": 7,
++         "text": "The results revealed that those who had engaged in fantasizing about the desired future did worse in all three conditions.",
++       },
++       Object {
++         "id": "u8",
++         "kind": "sentence",
++         "n": 8,
++         "text": "Those who had more positive expectations for success did better in the following weeks, months, and years.",
++       },
++       Object {
++         "id": "u9",
++         "kind": "sentence",
++         "n": 9,
++         "text": "These individuals were more likely to have found jobs, passed their exams, or successfully recovered from their surgery.  Positive expectations are more (A) than fantasizing about a desired future, and they are likely to increase your chances of (B) in achieving goals.",
++       },
++       Object {
++         "id": "u10",
++         "kind": "sentence",
++         "n": 10,
++         "text": "(A) (B)",
++       },
++     ],
++     "version": Object {
++       "analysisVersion": 3,
++       "unitsHash": "b327bacbc55987542a4d54f4079b2450bc87f20f6667944a2b51a995d9ef8c72",
++       "unitsVersion": 3,
++     },
++   },
+  }
+
+ ❯ src/app/api/csat/item/[slug]/judgment/bound-item-summary-pilot.test.ts:116:17
+    114|   it('answer 2→3 · answers [3] 로 일관되게 바뀌고 분석은 옛 v3 그대로 …
+    115|     const out = await load({ item: { answer: 3, answers: [3] } })
+    116|     expect(out).toEqual({ item: null, reason: 'pilot_version' })
+       |                 ^
+    117|     expect(readBinding()).toBe(false)
+    118|     expect(JSON.stringify(out)).not.toMatch(/[23]/)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  src/app/api/csat/item/[slug]/judgment/bound-item-summary-pilot.test.ts > 공식 정답 집합 고정 {2} — 첫 DTO 전에 닫힌다(서버 전용) > 어긋난 옛 행(answer 2 · answers [3]) · (answer 3 · answers [2]) → pilot_version
+AssertionError: expected { item: { id: 'H1906G1#40', …(7) } } to deeply equal { item: null, reason: 'pilot_version' }
+
+- Expected
++ Received
+
+  Object {
+-   "item": null,
+-   "reason": "pilot_version",
++   "item": Object {
++     "choices": Array [
++       "effective …… frustration",
++       "effective …… success",
++       "discouraging …… cooperation",
++       "discouraging …… failure",
++       "common …… difficulty",
++     ],
++     "examId": "H1906G1",
++     "id": "H1906G1#40",
++     "no": 40,
++     "stem": "다음 글의 내용을 한 문장으로 요약하고자 한다. 빈칸 (A), (B)에 들어갈 말로 가장 적절한 것은?",
++     "typeId": "R-SUMMARY",
++     "units": Array [
++       Object {
++         "id": "u1",
++         "kind": "sentence",
++         "n": 1,
++         "text": "What really works to motivate people to achieve their goals?",
++       },
++       Object {
++         "id": "u2",
++         "kind": "sentence",
++         "n": 2,
++         "text": "In one study, researchers looked at how people respond to life challenges including getting a job, taking an exam, or undergoing surgery.",
++       },
++       Object {
++         "id": "u3",
++         "kind": "sentence",
++         "n": 3,
++         "text": "For each of these conditions, the researchers also measured how much these participants fantasized about positive outcomes and how much they actually expected a positive outcome.",
++       },
++       Object {
++         "id": "u4",
++         "kind": "sentence",
++         "n": 4,
++         "text": "What’s the difference really between fantasy and expectation?",
++       },
++       Object {
++         "id": "u5",
++         "kind": "sentence",
++         "n": 5,
++         "text": "While fantasy involves imagining an idealized future, expectation is actually based on a person’s past experiences.",
++       },
++       Object {
++         "id": "u6",
++         "kind": "sentence",
++         "n": 6,
++         "text": "So what did the researchers find?",
++       },
++       Object {
++         "id": "u7",
++         "kind": "sentence",
++         "n": 7,
++         "text": "The results revealed that those who had engaged in fantasizing about the desired future did worse in all three conditions.",
++       },
++       Object {
++         "id": "u8",
++         "kind": "sentence",
++         "n": 8,
++         "text": "Those who had more positive expectations for success did better in the following weeks, months, and years.",
++       },
++       Object {
++         "id": "u9",
++         "kind": "sentence",
++         "n": 9,
++         "text": "These individuals were more likely to have found jobs, passed their exams, or successfully recovered from their surgery.  Positive expectations are more (A) than fantasizing about a desired future, and they are likely to increase your chances of (B) in achieving goals.",
++       },
++       Object {
++         "id": "u10",
++         "kind": "sentence",
++         "n": 10,
++         "text": "(A) (B)",
++       },
++     ],
++     "version": Object {
++       "analysisVersion": 3,
++       "unitsHash": "b327bacbc55987542a4d54f4079b2450bc87f20f6667944a2b51a995d9ef8c72",
++       "unitsVersion": 3,
++     },
++   },
+  }
+
+ ❯ src/app/api/csat/item/[slug]/judgment/bound-item-summary-pilot.test.ts:121:63
+    119|   })
+    120|   it('어긋난 옛 행(answer 2 · answers [3]) · (answer 3 · answers [2]) …
+    121|     expect(await load({ item: { answer: 2, answers: [3] } })).toEqual(…
+       |                                                               ^
+    122|     expect(await load({ item: { answer: 3, answers: [2] } })).toEqual(…
+    123|     expect(readBinding()).toBe(false)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  src/app/api/csat/item/[slug]/judgment/bound-item-summary-pilot.test.ts > 공식 정답 집합 고정 {2} — 첫 DTO 전에 닫힌다(서버 전용) > 복수 정답 행(answers [2,3]) · 정답 열 없음 · 집합 없음 → pilot_version
+AssertionError: expected { item: null, …(1) } to deeply equal { item: null, reason: 'pilot_version' }
+
+- Expected
++ Received
+
+  Object {
+    "item": null,
+-   "reason": "pilot_version",
++   "reason": "multi_answer_partial_analysis,multi_answer_unsupported_by_tool",
+  }
+
+ ❯ src/app/api/csat/item/[slug]/judgment/bound-item-summary-pilot.test.ts:126:66
+    124|   })
+    125|   it('복수 정답 행(answers [2,3]) · 정답 열 없음 · 집합 없음 → pilot_v…
+    126|     expect(await load({ item: { answer: 2, answers: [2, 3] } })).toEqu…
+       |                                                                  ^
+    127|     expect(await load({ item: { answer: null, answers: [2] } })).toEqu…
+    128|     expect(await load({ item: { answer: 2, answers: null } })).toEqual…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  src/app/api/csat/item/[slug]/judgment/route-summary-pilot.test.ts > 판단 라우트 — R-SUMMARY 파일럿 명시 해설 > 정답만 2→3(answers [3]) · 분석 옛 v3 → 원장 기록 전 409 · 본문에 정답 · 해설 없음
+AssertionError: expected 200 to be 409 // Object.is equality
+
+- Expected
++ Received
+
+- 409
++ 200
+
+ ❯ src/app/api/csat/item/[slug]/judgment/route-summary-pilot.test.ts:93:24
+     91|     st.item = { ...real.item, answer: 3, answers: [3] }
+     92|     const res = await call()
+     93|     expect(res.status).toBe(409)
+       |                        ^
+     94|     expect(st.calls.some((c) => c.startsWith('ledger:'))).toBe(false)
+     95|     const text = await res.text()
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  src/app/api/csat/item/[slug]/judgment/route-summary-pilot.test.ts > 판단 라우트 — R-SUMMARY 파일럿 명시 해설 > 어긋난 옛 행(answer 2 · answers [3]) → 원장 기록 전 409
+AssertionError: expected 200 to be 409 // Object.is equality
+
+- Expected
++ Received
+
+- 409
++ 200
+
+ ❯ src/app/api/csat/item/[slug]/judgment/route-summary-pilot.test.ts:101:35
+     99|   it('어긋난 옛 행(answer 2 · answers [3]) → 원장 기록 전 409', async …
+    100|     st.item = { ...real.item, answer: 2, answers: [3] }
+    101|     expect((await call()).status).toBe(409)
+       |                                   ^
+    102|     expect(st.calls.some((c) => c.startsWith('ledger:'))).toBe(false)
+    103|   })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+ Test Files  2 failed (2)
+      Tests  5 failed | 12 passed (17)
+   Start at  01:19:30
+   Duration  2.76s (transform 326ms, setup 0ms, collect 789ms, tests 87ms, environment 1ms, prepare 527ms)
+

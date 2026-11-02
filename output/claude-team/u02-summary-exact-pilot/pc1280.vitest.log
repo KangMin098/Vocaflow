@@ -1,0 +1,13 @@
+The CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.
+◇ injected env (0) from ..\..\.env.local // tip: ⌘ suppress logs { quiet: true }
+◇ injected env (0) from .env.local // tip: ⌘ suppress logs { quiet: true }
+
+ RUN  v1.6.1 D:/workspace/vocaflow-reader-keyboard-wordpicker/apps/web
+
+ ✓ src/components/csat/judgment/__tests__/summary-pilot.pc.test.tsx  (2 tests) 5184ms
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  01:24:44
+   Duration  10.27s (transform 545ms, setup 0ms, collect 2.44s, tests 5.18s, environment 1ms, prepare 632ms)
+
