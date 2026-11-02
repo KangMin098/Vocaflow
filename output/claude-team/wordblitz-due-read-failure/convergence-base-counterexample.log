@@ -1,0 +1,36 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+◇ injected env (0) from ..\..\.env.local // tip: ◈ secrets for agents [www.dotenvx.com]
+◇ injected env (0) from .env.local // tip: ⌘ multiple files { path: ['.env.local', '.env'] }
+
+[7m[1m[36m RUN [39m[22m[27m [36mv1.6.1[39m [90mD:/workspace/vocaflow-wordblitz-read/apps/web[39m
+
+ [33m❯[39m src/lib/game/__tests__/word-scope-scaffold-breadcrumb.test.ts [2m ([22m[2m3 tests[22m [2m|[22m [31m1 failed[39m[2m)[22m[33m 1241[2mms[22m[39m
+[31m   [33m❯[31m src/lib/game/__tests__/word-scope-scaffold-breadcrumb.test.ts[2m > [22mGamePlayScaffold → SessionFrame 브레드크럼 — 실패 문구는 사실대로[2m > [22m단어 읽기 { error }: 브레드크럼이 「불러오지 못해」 · 「채워지면」 없음 · 라벨/주소 그대로[39m
+[31m     → expected '내 단어장이 채워지면 내 단어로 바뀌어요' to contain '불러오지 못해'[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[1m[7m Failed Tests 1 [27m[22m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/lib/game/__tests__/word-scope-scaffold-breadcrumb.test.ts[2m > [22mGamePlayScaffold → SessionFrame 브레드크럼 — 실패 문구는 사실대로[2m > [22m단어 읽기 { error }: 브레드크럼이 「불러오지 못해」 · 「채워지면」 없음 · 라벨/주소 그대로
+[31m[1mAssertionError[22m: expected '내 단어장이 채워지면 내 단어로 바뀌어요' to contain '불러오지 못해'[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 불러오지 못해[39m
+[31m+ 내 단어장이 채워지면 내 단어로 바뀌어요[39m
+
+[36m [2m❯[22m src/lib/game/__tests__/word-scope-scaffold-breadcrumb.test.ts:[2m31:17[22m[39m
+    [90m 29| [39m    [35mawait[39m d[33m.[39m[34msettle[39m([32m'from:vocabularies'[39m[33m,[39m readError)
+    [90m 30| [39m    [35mconst[39m pos [33m=[39m [35mawait[39m [34mposition[39m()
+    [90m 31| [39m    [34mexpect[39m(pos)[33m.[39m[34mtoContain[39m([32m'불러오지 못해'[39m)
+    [90m   | [39m                [31m^[39m
+    [90m 32| [39m    [34mexpect[39m(pos)[33m.[39mnot[33m.[39m[34mtoContain[39m([32m'채워지면'[39m)
+    [90m 33| [39m    [34mexpect[39m([35mawait[39m h[33m.[39mpage[33m.[39m[34mlocator[39m([32m'body'[39m)[33m.[39m[34minnerText[39m())[33m.[39mnot[33m.[39m[34mtoContain[39m([32m'내[39m…
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯[22m[39m
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m2 passed[39m[22m[90m (3)[39m
+[2m   Start at [22m 16:26:12
+[2m   Duration [22m 2.19s[2m (transform 41ms, setup 0ms, collect 335ms, tests 1.24s, environment 0ms, prepare 116ms)[22m
+

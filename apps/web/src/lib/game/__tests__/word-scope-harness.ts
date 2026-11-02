@@ -69,6 +69,18 @@ export function GameLoading(p) { return createElement('div', { 'data-testid': 'l
 export function NotEnoughWords(p) { return createElement('div', { 'data-testid': 'not-enough' }, 'need ' + p.need) }`,
 }
 
+/**
+ * realFrame — 공용 소비자의 **보이는** 결과까지 잰다(T-0397 최종 수렴): ResourceContext 이중을 빼고 실제 ResourceContext 를
+ * 실제 SessionFrame(풀스크린 스캐폴드 경로 /play/cascade) 안에 마운트한다. 기본값(false)은 기존 시험과 같은 번들이다.
+ */
+const FRAME_DOUBLES: Record<string, string> = {
+  'next/navigation': `export function useRouter() { return window.__router }
+export function useSearchParams() { return new URLSearchParams(window.__search || '') }
+export function usePathname() { return '/play/cascade' }`,
+  'next/link': `import { createElement, forwardRef } from 'react'
+export default forwardRef(function Link({ href, children, prefetch, ...rest }, ref) { return createElement('a', { ...rest, ref, href: typeof href === 'string' ? href : '#' }, children) })`,
+}
+
 const ENTRY = `import { createElement, StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { flushSync } from 'react-dom'
@@ -80,17 +92,25 @@ window.__defer = (name) => new Promise((resolve, reject) => { window.__log.push(
 let root = null
 window.__mount = (which, strict, minWords) => {
   root = createRoot(document.getElementById('root'))
-  const el = which === 'wordblitz'
+  const inner = which === 'wordblitz'
     ? createElement(WordBlitzPage)
     : createElement(GamePlayScaffold, { module: 'synonym-shuffle', label: 'Scaffold', minWords, render: (a) => { window.__rendered.push({ words: a.wordPool ? a.wordPool.map((w) => w.en) : null }); return createElement('div', { 'data-testid': 'scaffold-game' }, 'SCAFFOLD') } })
+  const el = __FRAME__ ? createElement(SessionFrame, null, inner) : inner
   flushSync(() => root.render(strict ? createElement(StrictMode, null, el) : el))
 }
 window.__unmount = () => { flushSync(() => root.unmount()); root = null }
 window.__ready = true`
 
-export async function buildHarness(css = ''): Promise<string> {
+export async function buildHarness(css = '', opts: { realFrame?: boolean } = {}): Promise<string> {
+  const doubles: Record<string, string> = { ...DOUBLES }
+  let entry = ENTRY.replace('__FRAME__', 'false')
+  if (opts.realFrame) {
+    delete doubles['@/components/layout/ResourceContext']
+    Object.assign(doubles, FRAME_DOUBLES)
+    entry = "import { SessionFrame } from '@/components/layout/SessionFrame'\n" + ENTRY.replace('__FRAME__', 'true')
+  }
   const out = await esbuild.build({
-    stdin: { contents: ENTRY, resolveDir: WEB, loader: 'jsx' },
+    stdin: { contents: entry, resolveDir: WEB, loader: 'jsx' },
     bundle: true,
     write: false,
     format: 'iife',
@@ -101,9 +121,9 @@ export async function buildHarness(css = ''): Promise<string> {
     plugins: [{
       name: 'doubles',
       setup(b) {
-        const names = Object.keys(DOUBLES).map((n) => n.replace(/[/.@]/g, (c) => '\\' + c)).join('|')
+        const names = Object.keys(doubles).map((n) => n.replace(/[/.@]/g, (c) => '\\' + c)).join('|')
         b.onResolve({ filter: new RegExp(`^(${names})$`) }, (a) => ({ path: a.path, namespace: 'double' }))
-        b.onLoad({ filter: /.*/, namespace: 'double' }, (a) => ({ contents: DOUBLES[a.path], loader: 'jsx', resolveDir: WEB }))
+        b.onLoad({ filter: /.*/, namespace: 'double' }, (a) => ({ contents: doubles[a.path], loader: 'jsx', resolveDir: WEB }))
         b.onResolve({ filter: /^@\// }, async (a) => {
           const rel = 'src/' + a.path.slice(2)
           for (const [orig, sub] of Object.entries(OVERRIDES)) {
@@ -125,8 +145,8 @@ export interface Harness {
   close: () => Promise<void>
 }
 
-export async function startHarness(css = ''): Promise<Harness> {
-  const html = await buildHarness(css)
+export async function startHarness(css = '', opts: { realFrame?: boolean } = {}): Promise<Harness> {
+  const html = await buildHarness(css, opts)
   const server = http.createServer((_q, s) => { s.writeHead(200, { 'content-type': 'text/html; charset=utf-8' }); s.end(html) })
   await new Promise<void>((r) => server.listen(0, '127.0.0.1', () => r()))
   const origin = `http://127.0.0.1:${(server.address() as AddressInfo).port}`
