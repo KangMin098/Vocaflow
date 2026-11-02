@@ -1,0 +1,45 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+◇ injected env (0) from ..\..\.env.local // tip: ⌘ multiple files { path: ['.env.local', '.env'] }
+◇ injected env (0) from .env.local // tip: ⌘ enable debugging { debug: true }
+
+[7m[1m[36m RUN [39m[22m[27m [36mv1.6.1[39m [90mD:/workspace/vocaflow-scripts-article/apps/web[39m
+
+ [33m❯[39m src/app/(main)/library/scripts/__tests__/article-read-unavailable.test.tsx [2m ([22m[2m6 tests[22m [2m|[22m [31m2 failed[39m[2m)[22m[90m 51[2mms[22m[39m
+[31m   [33m❯[31m src/app/(main)/library/scripts/__tests__/article-read-unavailable.test.tsx[2m > [22m읽기 실패는 404 가 아니다[2m > [22merror: 이동 없이 실패 안내 + 같은 주소 다시 열기, 신원 · 학습 시작 0회[39m
+[31m     → REDIRECT /library/books/267ef969-2a3a-4dc9-b6b7-a85246df543f[39m
+[31m   [33m❯[31m src/app/(main)/library/scripts/__tests__/article-read-unavailable.test.tsx[2m > [22m읽기 실패는 404 가 아니다[2m > [22mthrow: 이동 없이 실패 안내 + 같은 주소 다시 열기, 신원 · 학습 시작 0회[39m
+[31m     → controlled network failure[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[1m[7m Failed Tests 2 [27m[22m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/app/(main)/library/scripts/__tests__/article-read-unavailable.test.tsx[2m > [22m읽기 실패는 404 가 아니다[2m > [22merror: 이동 없이 실패 안내 + 같은 주소 다시 열기, 신원 · 학습 시작 0회
+[31m[1mError[22m: REDIRECT /library/books/267ef969-2a3a-4dc9-b6b7-a85246df543f[39m
+[36m [2m❯[22m Proxy.redirect src/app/(main)/library/scripts/__tests__/article-read-unavailable.test.tsx:[2m6:9[22m[39m
+    [90m  4| [39m[90m//   실패(오류 · 예외) → 이동 없이 「글을 불러오지 못했어요」 + 같은 [39m…
+    [90m  5| [39m[90m//   없는 글(data null · 오류 없음) → 기존 도서 라우트 이동, 찾은 글 →[39m…
+    [90m  6| [39m[35mimport[39m type { [33mReactElement[39m } [35mfrom[39m [32m'react'[39m
+    [90m   | [39m        [31m^[39m
+    [90m  7| [39m[35mimport[39m { renderToStaticMarkup } [35mfrom[39m [32m'react-dom/server'[39m
+    [90m  8| [39m[35mimport[39m { beforeEach[33m,[39m describe[33m,[39m expect[33m,[39m it[33m,[39m vi } [35mfrom[39m [32m'vitest'[39m
+[90m [2m❯[22m Module.LibraryScriptsResolve [as default] src/app/(main)/library/scripts/[bookId]/page.tsx:[2m166:17[22m[39m
+[90m [2m❯[22m html src/app/(main)/library/scripts/__tests__/article-read-unavailable.test.tsx:[2m42:48[22m[39m
+[90m [2m❯[22m src/app/(main)/library/scripts/__tests__/article-read-unavailable.test.tsx:[2m50:17[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/app/(main)/library/scripts/__tests__/article-read-unavailable.test.tsx[2m > [22m읽기 실패는 404 가 아니다[2m > [22mthrow: 이동 없이 실패 안내 + 같은 주소 다시 열기, 신원 · 학습 시작 0회
+[31m[1mError[22m: controlled network failure[39m
+[36m [2m❯[22m Object.chain.maybeSingle src/app/(main)/library/scripts/__tests__/article-read-unavailable.test.tsx:[2m17:37[22m[39m
+
+[90m [2m❯[22m src/app/(main)/library/scripts/[bookId]/page.tsx:[2m87:6[22m[39m
+[90m [2m❯[22m Module.LibraryScriptsResolve [as default] src/app/(main)/library/scripts/[bookId]/page.tsx:[2m163:19[22m[39m
+[90m [2m❯[22m html src/app/(main)/library/scripts/__tests__/article-read-unavailable.test.tsx:[2m42:48[22m[39m
+[90m [2m❯[22m src/app/(main)/library/scripts/__tests__/article-read-unavailable.test.tsx:[2m50:17[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯[22m[39m
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m2 failed[39m[22m[2m | [22m[1m[32m4 passed[39m[22m[90m (6)[39m
+[2m   Start at [22m 16:15:45
+[2m   Duration [22m 1.24s[2m (transform 125ms, setup 0ms, collect 324ms, tests 51ms, environment 0ms, prepare 170ms)[22m
+

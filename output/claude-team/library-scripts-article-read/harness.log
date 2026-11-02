@@ -1,0 +1,23 @@
+{
+ "gate": {
+  "states": "pass",
+  "render": "pass",
+  "readability_hierarchy": "pass",
+  "journey_interaction": "pass",
+  "accessibility": "pass",
+  "layout_pc": "pass",
+  "design_system": "pass",
+  "visual_regression": "pass",
+  "navigation_progress": {
+   "status": "n/a",
+   "reason": "single-screen failure state with no progress or multi-step navigation; the retry is a plain link to the same URL (no click-through performed in the harness)"
+  },
+  "design_acceptance": {
+   "status": "n/a",
+   "reason": "no new visual design: reuses the existing preview frame, Dispatches back link and --ju CTA tokens; no design spec/reference to accept against"
+  }
+ },
+ "pass": 39,
+ "fail": 0,
+ "failed": []
+}
