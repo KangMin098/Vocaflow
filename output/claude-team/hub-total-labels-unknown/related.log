@@ -1,0 +1,17 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+◇ injected env (0) from ..\..\.env.local // tip: ⌘ enable debugging { debug: true }
+◇ injected env (0) from .env.local // tip: ⌘ custom filepath { path: '/custom/path/.env' }
+
+[7m[1m[36m RUN [39m[22m[27m [36mv1.6.1[39m [90mD:/workspace/vocaflow-hub-total-labels/apps/web[39m
+
+ [32m✓[39m src/app/(main)/flashcard/__tests__/hub-activity-unavailable.test.tsx [2m ([22m[2m6 tests[22m [2m|[22m [33m2 skipped[39m[2m)[22m[90m 34[2mms[22m[39m
+ [32m✓[39m src/app/(main)/spellforge/__tests__/hub-auth-read.test.tsx [2m ([22m[2m7 tests[22m[2m)[22m[90m 55[2mms[22m[39m
+ [32m✓[39m src/app/(main)/flashcard/__tests__/hub-auth-read.test.tsx [2m ([22m[2m7 tests[22m[2m)[22m[90m 43[2mms[22m[39m
+ [32m✓[39m src/app/(main)/flashcard/__tests__/hub-total-unknown.test.tsx [2m ([22m[2m5 tests[22m[2m)[22m[90m 38[2mms[22m[39m
+ [32m✓[39m src/app/(main)/spellforge/__tests__/hub-total-unknown.test.tsx [2m ([22m[2m4 tests[22m[2m)[22m[90m 34[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m5 passed[39m[22m[90m (5)[39m
+[2m      Tests [22m [1m[32m27 passed[39m[22m[2m | [22m[33m2 skipped[39m[90m (29)[39m
+[2m   Start at [22m 23:33:28
+[2m   Duration [22m 9.03s[2m (transform 423ms, setup 0ms, collect 2.08s, tests 204ms, environment 2ms, prepare 1.76s)[22m
+

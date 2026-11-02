@@ -41,6 +41,8 @@ export function FlashcardHubClient({ queue, streak }: { queue: SessionQueue; str
   const overdue = useMemo(() => overdueOf(queue.words, limit), [queue.words, limit])
 
   const empty = total === 0
+  // 전체 단어 수를 세지 못했으면(vocabTotalKnown=false) 「내 단어 N개」를 말하지 않는다 — N 은 담은 수일 뿐이다(T-0511)
+  const totalKnown = queue.vocabTotalKnown !== false
   const href = limit === undefined ? '/flashcard/play' : `/flashcard/play?limit=${limit}`
 
   return (
@@ -51,9 +53,11 @@ export function FlashcardHubClient({ queue, streak }: { queue: SessionQueue; str
         note={
           empty
             ? '단어장에 단어를 추가하면 여기에 복습 카드가 채워져요'
-            : queue.capped
-              ? `내 단어 ${queue.vocabTotal}개 중 복습이 급한 것부터 담았어요`
-              : `내 단어 ${queue.vocabTotal}개를 급한 순서로 담았어요`
+            : !totalKnown
+              ? '복습이 급한 것부터 담았어요'
+              : queue.capped
+                ? `내 단어 ${queue.vocabTotal}개 중 복습이 급한 것부터 담았어요`
+                : `내 단어 ${queue.vocabTotal}개를 급한 순서로 담았어요`
         }
         gradient={{ from: '#FB7185', to: '#9F1239' }}
         // PRACTICE 그룹은 조용한 변형 — 형제 4화면이 서로 다른 고채도 면으로 소리치던 것을 멈춘다
@@ -70,7 +74,7 @@ export function FlashcardHubClient({ queue, streak }: { queue: SessionQueue; str
 
       <TodayQueue
         buckets={buckets}
-        totalLabel={empty ? '0개' : `내 단어 ${queue.vocabTotal}개 중 ${sessionSize}장`}
+        totalLabel={empty ? '0개' : totalKnown ? `내 단어 ${queue.vocabTotal}개 중 ${sessionSize}장` : `${sessionSize}장`}
       />
 
       <HubStartCard
