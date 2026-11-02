@@ -1,0 +1,63 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+◇ injected env (0) from ..\..\.env.local // tip: ⌘ suppress logs { quiet: true }
+◇ injected env (0) from .env.local // tip: ⌘ enable debugging { debug: true }
+
+[7m[1m[36m RUN [39m[22m[27m [36mv1.6.1[39m [90mD:/workspace/vocaflow-reader-word-keyboard/apps/web[39m
+
+ [32m✓[39m src/components/workspace/__tests__/reader-learning-word-keyboard.test.tsx [2m ([22m[2m5 tests[22m [2m|[22m [33m4 skipped[39m[2m)[22m[90m 11[2mms[22m[39m
+ [32m✓[39m src/components/workspace/__tests__/reader-word-picker.test.tsx [2m ([22m[2m11 tests[22m[2m)[22m[90m 17[2mms[22m[39m
+ [32m✓[39m src/components/workspace/__tests__/reader-word-picker-integration.test.tsx [2m ([22m[2m2 tests[22m[2m)[22m[90m 85[2mms[22m[39m
+[90mstderr[2m | src/components/workspace/__tests__/reader-word-picker-integration.test.tsx[2m > [22m[2mReader 페이지 — 키보드 낱말 고르기 배선[2m > [22m[2m실제 부모가 onWordLookup 을 넘기므로 고르기 단추가 있고, 목록은 평범한 낱말(지원 · 학습 대상 제외)[22m[39m
+Warning: useLayoutEffect does nothing on the server, because its effect cannot be encoded into the server renderer's output format. This will lead to a mismatch between the initial, non-hydrated UI and the intended UI. To avoid this, useLayoutEffect should only be used in components that render exclusively on the client. See https://reactjs.org/link/uselayouteffect-ssr for common fixes.
+    at RecallCard (D:\workspace\vocaflow-reader-word-keyboard\apps\web\src\components\workspace\RecallCard.tsx:30:23)
+    at div
+    at WorkspacePage (D:\workspace\vocaflow-reader-word-keyboard\apps\web\src\app\(main)\text\[id]\page.tsx:82:26)
+    at TextContentProvider (D:\workspace\vocaflow-reader-word-keyboard\apps\web\src\app\(main)\text\[id]\text-content-context.tsx:8:3)
+    at ToastProvider (D:\workspace\vocaflow-reader-word-keyboard\apps\web\src\components\ui\Toast.tsx:19:26)
+Warning: useLayoutEffect does nothing on the server, because its effect cannot be encoded into the server renderer's output format. This will lead to a mismatch between the initial, non-hydrated UI and the intended UI. To avoid this, useLayoutEffect should only be used in components that render exclusively on the client. See https://reactjs.org/link/uselayouteffect-ssr for common fixes.
+    at SupportGloss (D:\workspace\vocaflow-reader-word-keyboard\apps\web\src\components\workspace\SupportGloss.tsx:16:25)
+    at div
+    at WorkspacePage (D:\workspace\vocaflow-reader-word-keyboard\apps\web\src\app\(main)\text\[id]\page.tsx:82:26)
+    at TextContentProvider (D:\workspace\vocaflow-reader-word-keyboard\apps\web\src\app\(main)\text\[id]\text-content-context.tsx:8:3)
+    at ToastProvider (D:\workspace\vocaflow-reader-word-keyboard\apps\web\src\components\ui\Toast.tsx:19:26)
+
+[90mstderr[2m | src/components/workspace/__tests__/reader-word-picker-integration.test.tsx[2m > [22m[2mReader 페이지 — 키보드 낱말 고르기 배선[2m > [22m[2m학습 대상만 있는 글이면 빈 고르기 단추를 그리지 않는다[22m[39m
+Warning: useLayoutEffect does nothing on the server, because its effect cannot be encoded into the server renderer's output format. This will lead to a mismatch between the initial, non-hydrated UI and the intended UI. To avoid this, useLayoutEffect should only be used in components that render exclusively on the client. See https://reactjs.org/link/uselayouteffect-ssr for common fixes.
+    at RecallCard (D:\workspace\vocaflow-reader-word-keyboard\apps\web\src\components\workspace\RecallCard.tsx:30:23)
+    at div
+    at WorkspacePage (D:\workspace\vocaflow-reader-word-keyboard\apps\web\src\app\(main)\text\[id]\page.tsx:82:26)
+    at TextContentProvider (D:\workspace\vocaflow-reader-word-keyboard\apps\web\src\app\(main)\text\[id]\text-content-context.tsx:8:3)
+    at ToastProvider (D:\workspace\vocaflow-reader-word-keyboard\apps\web\src\components\ui\Toast.tsx:19:26)
+Warning: useLayoutEffect does nothing on the server, because its effect cannot be encoded into the server renderer's output format. This will lead to a mismatch between the initial, non-hydrated UI and the intended UI. To avoid this, useLayoutEffect should only be used in components that render exclusively on the client. See https://reactjs.org/link/uselayouteffect-ssr for common fixes.
+    at SupportGloss (D:\workspace\vocaflow-reader-word-keyboard\apps\web\src\components\workspace\SupportGloss.tsx:16:25)
+    at div
+    at WorkspacePage (D:\workspace\vocaflow-reader-word-keyboard\apps\web\src\app\(main)\text\[id]\page.tsx:82:26)
+    at TextContentProvider (D:\workspace\vocaflow-reader-word-keyboard\apps\web\src\app\(main)\text\[id]\text-content-context.tsx:8:3)
+    at ToastProvider (D:\workspace\vocaflow-reader-word-keyboard\apps\web\src\components\ui\Toast.tsx:19:26)
+
+ [32m✓[39m src/app/(main)/text/[id]/__tests__/spellforge-embedded-identity.test.tsx [2m ([22m[2m3 tests[22m[2m)[22m[90m 35[2mms[22m[39m
+ [32m✓[39m src/app/(main)/text/[id]/__tests__/reader-viewer-gate.test.tsx [2m ([22m[2m2 tests[22m[2m)[22m[90m 53[2mms[22m[39m
+[90mstderr[2m | src/app/(main)/text/[id]/__tests__/reader-viewer-gate.test.tsx[2m > [22m[2m읽기 화면 · 계정 경계(ReaderViewerGate)[2m > [22m[2m같은 주인이면 본문(개인 단어)을 그린다[22m[39m
+Warning: useLayoutEffect does nothing on the server, because its effect cannot be encoded into the server renderer's output format. This will lead to a mismatch between the initial, non-hydrated UI and the intended UI. To avoid this, useLayoutEffect should only be used in components that render exclusively on the client. See https://reactjs.org/link/uselayouteffect-ssr for common fixes.
+    at RecallCard (D:\workspace\vocaflow-reader-word-keyboard\apps\web\src\components\workspace\RecallCard.tsx:30:23)
+    at div
+    at WorkspacePage (D:\workspace\vocaflow-reader-word-keyboard\apps\web\src\app\(main)\text\[id]\page.tsx:82:26)
+    at ReaderViewerGate (D:\workspace\vocaflow-reader-word-keyboard\apps\web\src\app\(main)\text\[id]\reader-viewer-gate.tsx:13:3)
+    at TextContentProvider (D:\workspace\vocaflow-reader-word-keyboard\apps\web\src\app\(main)\text\[id]\text-content-context.tsx:8:3)
+    at ToastProvider (D:\workspace\vocaflow-reader-word-keyboard\apps\web\src\components\ui\Toast.tsx:19:26)
+Warning: useLayoutEffect does nothing on the server, because its effect cannot be encoded into the server renderer's output format. This will lead to a mismatch between the initial, non-hydrated UI and the intended UI. To avoid this, useLayoutEffect should only be used in components that render exclusively on the client. See https://reactjs.org/link/uselayouteffect-ssr for common fixes.
+    at SupportGloss (D:\workspace\vocaflow-reader-word-keyboard\apps\web\src\components\workspace\SupportGloss.tsx:16:25)
+    at div
+    at WorkspacePage (D:\workspace\vocaflow-reader-word-keyboard\apps\web\src\app\(main)\text\[id]\page.tsx:82:26)
+    at ReaderViewerGate (D:\workspace\vocaflow-reader-word-keyboard\apps\web\src\app\(main)\text\[id]\reader-viewer-gate.tsx:13:3)
+    at TextContentProvider (D:\workspace\vocaflow-reader-word-keyboard\apps\web\src\app\(main)\text\[id]\text-content-context.tsx:8:3)
+    at ToastProvider (D:\workspace\vocaflow-reader-word-keyboard\apps\web\src\components\ui\Toast.tsx:19:26)
+
+ [32m✓[39m src/components/workspace/__tests__/reading-universe-anchor.test.tsx [2m ([22m[2m5 tests[22m[2m)[22m[90m 15[2mms[22m[39m
+ [32m✓[39m src/components/workspace/__tests__/article-source-link.test.tsx [2m ([22m[2m3 tests[22m[2m)[22m[90m 14[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m7 passed[39m[22m[90m (7)[39m
+[2m      Tests [22m [1m[32m27 passed[39m[22m[2m | [22m[33m4 skipped[39m[90m (31)[39m
+[2m   Start at [22m 18:16:28
+[2m   Duration [22m 30.43s[2m (transform 9ms, setup 1ms, collect 3.83s, tests 230ms, environment 2ms, prepare 1.70s)[22m
+

@@ -1,0 +1,17 @@
+{
+  "order": [
+    "BUTTON",
+    "BUTTON",
+    "word:w1"
+  ],
+  "reached": true,
+  "focused": true,
+  "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 0px, rgb(84, 47, 156) 0px 0px 0px 2px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+  "w": 47.5,
+  "h": 22,
+  "ov": {
+    "doc": 1280,
+    "vw": 1280
+  },
+  "errors": []
+}

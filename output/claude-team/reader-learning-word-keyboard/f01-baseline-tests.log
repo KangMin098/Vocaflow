@@ -1,0 +1,36 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+◇ injected env (0) from ..\..\.env.local // tip: ◈ secrets for agents [www.dotenvx.com]
+◇ injected env (0) from .env.local // tip: ◈ encrypted .env [www.dotenvx.com]
+
+[7m[1m[36m RUN [39m[22m[27m [36mv1.6.1[39m [90mD:/workspace/vocaflow-reader-word-keyboard/apps/web[39m
+
+ [33m❯[39m src/components/workspace/__tests__/reader-learning-word-keyboard.test.tsx [2m ([22m[2m6 tests[22m [2m|[22m [31m1 failed[39m[2m)[22m[33m 5816[2mms[22m[39m
+[31m   [33m❯[31m src/components/workspace/__tests__/reader-learning-word-keyboard.test.tsx[2m > [22mchromium — 실제 ReadingUniverse[2m > [22m(e) F01 — 학습 단어에서 Space 1회 = 단어 카드 1 · 문서 단축키(TTS 토글) 0 · 본문에서 Space 는 그대로 TTS 1[39m
+[31m     → expected 1 to be +0 // Object.is equality[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[1m[7m Failed Tests 1 [27m[22m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/components/workspace/__tests__/reader-learning-word-keyboard.test.tsx[2m > [22mchromium — 실제 ReadingUniverse[2m > [22m(e) F01 — 학습 단어에서 Space 1회 = 단어 카드 1 · 문서 단축키(TTS 토글) 0 · 본문에서 Space 는 그대로 TTS 1
+[31m[1mAssertionError[22m: expected 1 to be +0 // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 0[39m
+[31m+ 1[39m
+
+[36m [2m❯[22m src/components/workspace/__tests__/reader-learning-word-keyboard.test.tsx:[2m165:27[22m[39m
+    [90m163| [39m    [35mawait[39m page[33m.[39mkeyboard[33m.[39m[34mpress[39m([32m' '[39m)
+    [90m164| [39m    [34mexpect[39m([35mawait[39m [34mhover[39m())[33m.[39m[34mtoHaveLength[39m([34m1[39m)
+    [90m165| [39m    [34mexpect[39m([35mawait[39m [34mspace[39m())[33m.[39m[34mtoBe[39m([34m0[39m)
+    [90m   | [39m                          [31m^[39m
+    [90m166| [39m    [35mawait[39m page[33m.[39mkeyboard[33m.[39m[34mpress[39m([32m'Enter'[39m)
+    [90m167| [39m    [34mexpect[39m([35mawait[39m [34mhover[39m())[33m.[39m[34mtoHaveLength[39m([34m2[39m)
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯[22m[39m
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m5 passed[39m[22m[90m (6)[39m
+[2m   Start at [22m 23:19:16
+[2m   Duration [22m 9.82s[2m (transform 316ms, setup 0ms, collect 1.53s, tests 5.82s, environment 0ms, prepare 549ms)[22m
+
