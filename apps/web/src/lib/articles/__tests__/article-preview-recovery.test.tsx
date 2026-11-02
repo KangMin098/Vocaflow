@@ -126,10 +126,16 @@ describe('article resolver learning-start recovery', () => {
   })
 
   it('does not convert an article lookup error into a preview', async () => {
+    // T-0418: a lookup failure renders the in-page unavailable view (not a preview,
+    // not the book redirect, not an error-boundary throw) and touches nothing else.
     mocks.lookupError = new Error('article query failed')
-    await expect(resolve()).rejects.toThrow('article query failed')
+    const view = await resolve() as ReactElement<{ id?: string; a?: unknown }>
+    expect(view.props.id).toBe('public-a')
+    expect(view.props.a).toBeUndefined()
+    expect(mocks.redirect).not.toHaveBeenCalled()
     expect(mocks.getUser).not.toHaveBeenCalled()
     expect(mocks.start).not.toHaveBeenCalled()
+    expect(mocks.vocab).not.toHaveBeenCalled()
   })
 
   it('keeps missing/private/ineligible articles on the existing book fallback', async () => {
