@@ -1,0 +1,54 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+◇ injected env (0) from ..\..\.env.local // tip: ◈ encrypted .env [www.dotenvx.com]
+◇ injected env (0) from .env.local // tip: ⌘ custom filepath { path: '/custom/path/.env' }
+
+ RUN  v1.6.1 D:/workspace/vocaflow-reader-source/apps/web
+
+ ❯ src/lib/echo/__tests__/replay.test.ts  (25 tests | 1 failed) 40251ms
+   ❯ src/lib/echo/__tests__/replay.test.ts > playAudioBuffer — 멈춘(suspended) 공용 컨텍스트 > resume 뒤 소스 시작이 throw 하면 원래 Promise 가 reject 되고 EchoReplay 는 failed, 자기 리스너 · 연결만 걷는다
+     → Test timed out in 40000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/lib/echo/__tests__/replay.test.ts > playAudioBuffer — 멈춘(suspended) 공용 컨텍스트 > resume 뒤 소스 시작이 throw 하면 원래 Promise 가 reject 되고 EchoReplay 는 failed, 자기 리스너 · 연결만 걷는다
+Error: Test timed out in 40000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+⎯⎯⎯⎯⎯⎯ Unhandled Errors ⎯⎯⎯⎯⎯⎯
+
+Vitest caught 1 unhandled error during the test run.
+This might cause false positive tests. Resolve unhandled errors to make sure your tests are not affected.
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+Error: start failed
+ ❯ src/lib/echo/__tests__/replay.test.ts:409:18
+    407|   it('resume 뒤 소스 시작이 throw 하면 원래 Promise 가 reject 되고 Ech…
+    408|     const { ctx, sources, resumes } = stubSuspended('suspended')
+    409|     const boom = new Error('start failed')
+       |                  ^
+    410|     const base = ctx.createBufferSource.getMockImplementation()!
+    411|     ctx.createBufferSource.mockImplementation(() => {
+ ❯ ../../node_modules/.pnpm/@vitest+runner@1.6.1/node_modules/@vitest/runner/dist/index.js:135:14
+ ❯ ../../node_modules/.pnpm/@vitest+runner@1.6.1/node_modules/@vitest/runner/dist/index.js:60:26
+ ❯ runTest ../../node_modules/.pnpm/@vitest+runner@1.6.1/node_modules/@vitest/runner/dist/index.js:781:17
+ ❯ runNextTicks node:internal/process/task_queues:65:5
+ ❯ processTimers node:internal/timers:615:9
+ ❯ runSuite ../../node_modules/.pnpm/@vitest+runner@1.6.1/node_modules/@vitest/runner/dist/index.js:909:15
+ ❯ runSuite ../../node_modules/.pnpm/@vitest+runner@1.6.1/node_modules/@vitest/runner/dist/index.js:909:15
+ ❯ runFiles ../../node_modules/.pnpm/@vitest+runner@1.6.1/node_modules/@vitest/runner/dist/index.js:958:5
+ ❯ startTests ../../node_modules/.pnpm/@vitest+runner@1.6.1/node_modules/@vitest/runner/dist/index.js:967:3
+
+This error originated in "src/lib/echo/__tests__/replay.test.ts" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The latest test that might've caused the error is "resume 뒤 소스 시작이 throw 하면 원래 Promise 가 reject 되고 EchoReplay 는 failed, 자기 리스너 · 연결만 걷는다". It might mean one of the following:
+- The error was thrown, while Vitest was running this test.
+- If the error occurred after the test had been completed, this was the last documented test before it was thrown.
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 24 passed (25)
+     Errors  1 error
+   Start at  10:56:22
+   Duration  41.10s (transform 91ms, setup 0ms, collect 265ms, tests 40.25s, environment 0ms, prepare 153ms)
+
