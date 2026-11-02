@@ -35,18 +35,29 @@ const status = new URLSearchParams(location.search).get('status') || 'active'
 globalThis.__signIn = 0
 globalThis.__signOut = 0
 globalThis.__statusReads = 0
+// 브라우저 세션의 지금 주인(공유 저장소 흉내) · 인증 사건 구독자 — 다른 탭 로그인은 __current 를 바꾸고 SIGNED_IN 을 알린다
+globalThis.__current = null
+const listeners = new Set()
+globalThis.__emit = (event) => { for (const l of [...listeners]) l(event, globalThis.__current ? { user: { id: globalThis.__current } } : null) }
+globalThis.__otherTabSignIn = (id) => { globalThis.__current = id; globalThis.__emit('SIGNED_IN') }
+globalThis.__heldStatus = null
+globalThis.__releaseStatus = () => { const f = globalThis.__heldStatus; globalThis.__heldStatus = null; if (f) f() }
 const client = {
   auth: {
-    signInWithPassword: async () => { globalThis.__signIn++; return { data: { user: { id: 'u1' }, session: {} }, error: null } },
-    signOut: async () => { globalThis.__signOut++; return { error: null } },
+    signInWithPassword: async () => { globalThis.__signIn++; globalThis.__current = 'u1'; globalThis.__emit('SIGNED_IN'); return { data: { user: { id: 'u1' }, session: {} }, error: null } },
+    signOut: async () => { globalThis.__signOut++; globalThis.__signedOutWho = globalThis.__current; globalThis.__current = null; globalThis.__emit('SIGNED_OUT'); return { error: null } },
     getUser: async () => ({ data: { user: null }, error: null }),
-    getSession: async () => ({ data: { session: null }, error: null }),
-    onAuthStateChange: () => ({ data: { subscription: { unsubscribe() {} } } }),
+    getSession: async () => ({ data: { session: globalThis.__current ? { user: { id: globalThis.__current } } : null }, error: null }),
+    onAuthStateChange: (cb) => { listeners.add(cb); return { data: { subscription: { unsubscribe() { listeners.delete(cb) } } } } },
   },
   from: () => ({
     select() { return this }, eq() { return this },
     maybeSingle: async () => {
       globalThis.__statusReads++
+      if (status === 'hold-error') {
+        await new Promise((r) => { globalThis.__heldStatus = r })
+        return { data: null, error: { message: 'canceling statement due to statement timeout', code: '57014' } }
+      }
       if (status === 'throw') throw new Error('Failed to fetch')
       if (status === 'error') return { data: null, error: { message: 'canceling statement due to statement timeout', code: '57014' } }
       return { data: { status }, error: null }
@@ -71,7 +82,9 @@ export default forwardRef(function Link({ href, prefetch, ...rest }, ref) { retu
 const ENTRY = `
 import { createRoot } from 'react-dom/client'
 import LoginPage from '@/app/(auth)/login/page'
-createRoot(document.getElementById('root')).render(<div style={{ maxWidth: 440, margin: '40px auto' }}><LoginPage /></div>)
+const root = createRoot(document.getElementById('root'))
+root.render(<div style={{ maxWidth: 440, margin: '40px auto' }}><LoginPage /></div>)
+globalThis.__unmount = () => root.unmount()
 `
 const baseSwap = (commit: string) => ({
   name: 'base-swap',
@@ -129,8 +142,8 @@ afterAll(async () => {
   server?.close()
 })
 
-type Status = 'active' | 'suspended' | 'deleted' | 'error' | 'throw'
-async function signInWith(status: Status, width = 1280): Promise<{ page: Page; errors: string[] }> {
+type Status = 'active' | 'suspended' | 'deleted' | 'error' | 'throw' | 'hold-error'
+async function signInWith(status: Status, width = 1280, waitForResult = true): Promise<{ page: Page; errors: string[] }> {
   const page = await browser.newPage({ viewport: { width, height: 900 } })
   const errors: string[] = []
   page.on('pageerror', (e) => errors.push(String(e)))
@@ -142,6 +155,13 @@ async function signInWith(status: Status, width = 1280): Promise<{ page: Page; e
   await page.fill('input[type="email"]', 'learner@example.com')
   await page.fill('input[autocomplete="current-password"]', 'abcd1234')
   await page.locator('input[autocomplete="current-password"]').press('Enter')
+  if (!waitForResult) {
+    for (let i = 0; i < 100; i++) {
+      if (await page.evaluate(() => (globalThis as unknown as { __statusReads: number }).__statusReads > 0)) break
+      await new Promise((r) => setTimeout(r, 50))
+    }
+    return { page, errors }
+  }
   for (let i = 0; i < 100; i++) {
     const done = await page.evaluate(() => {
       const g = globalThis as unknown as { __nav: unknown[]; __statusReads: number }
@@ -197,6 +217,45 @@ describe('로그인 — 계정 상태 조회 실패는 들여보내지 않는다
       await p.close()
     }, 60_000)
   }
+
+  it('F01 — A 의 상태 조회가 걸린 사이 다른 탭에서 B 로그인 → A 의 늦은 실패는 B 를 내보내지 않는다 · 문구 · 이동 없음', async () => {
+    const { page: p, errors } = await signInWith('hold-error', 1280, false)
+    await p.evaluate(() => (globalThis as unknown as { __otherTabSignIn: (id: string) => void }).__otherTabSignIn('uB'))
+    await p.evaluate(() => (globalThis as unknown as { __releaseStatus: () => void }).__releaseStatus())
+    await p.waitForTimeout(300)
+    const c = await counts(p)
+    expect(c.statusReads).toBe(1)
+    expect(c.signOut).toBe(0)
+    expect(await p.evaluate(() => (globalThis as unknown as { __current: string | null }).__current)).toBe('uB')
+    expect(c.nav).toEqual([])
+    expect(await banner(p)).toBeNull()
+    expect(errors).toEqual([])
+    await p.close()
+  }, 60_000)
+
+  it('F01 — 상태 조회가 걸린 사이 화면이 내려가면(언마운트) 늦은 실패는 아무것도 하지 않는다(signOut 0 · 이동 0)', async () => {
+    const { page: p, errors } = await signInWith('hold-error', 1280, false)
+    await p.evaluate(() => (globalThis as unknown as { __unmount: () => void }).__unmount())
+    await p.evaluate(() => (globalThis as unknown as { __releaseStatus: () => void }).__releaseStatus())
+    await p.waitForTimeout(300)
+    const c = await counts(p)
+    expect(c.signOut).toBe(0)
+    expect(c.nav).toEqual([])
+    expect(errors).toEqual([])
+    await p.close()
+  }, 60_000)
+
+  it('F01 대조 — 걸린 조회가 지금 A 그대로 실패하면 기존처럼 닫힌다(signOut 1 · 문구 · 이동 없음)', async () => {
+    const { page: p } = await signInWith('hold-error', 1280, false)
+    await p.evaluate(() => (globalThis as unknown as { __releaseStatus: () => void }).__releaseStatus())
+    for (let i = 0; i < 60 && (await banner(p)) === null; i++) await p.waitForTimeout(50)
+    const c = await counts(p)
+    expect(c.signOut).toBe(1)
+    expect(await p.evaluate(() => (globalThis as unknown as { __signedOutWho: string | null }).__signedOutWho)).toBe('u1')
+    expect(c.nav).toEqual([])
+    expect(await banner(p)).toBe(UNVERIFIED)
+    await p.close()
+  }, 60_000)
 
   it('대조: active → 기존대로 복귀 경로로 replace · signOut 0 · 배너 없음', async () => {
     const { page: p } = await signInWith('active')

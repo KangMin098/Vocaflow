@@ -1,0 +1,4 @@
+Evidence correction (T-0513 resubmission):
+- Earlier 7cf2f273 normal run was 10 PASS / 1 SKIP (login-submit-focus PC screenshot case gated on T0468_SHOTS), not 0 skips.
+- base-counterexample.log (56a44bd5) and f01-red-baseline-7cf2f273.log are RED baselines (exit 1), not passing proof.
+- Passing proof for this submission: f01-tests.log (exit 0, 13 PASS / 1 SKIP).

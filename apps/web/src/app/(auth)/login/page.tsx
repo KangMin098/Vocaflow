@@ -8,7 +8,7 @@
 import { AlertCircle, ArrowRight, Lock, Mail } from 'lucide-react'
 import Link from 'next/link'
 import { useRouter, useSearchParams } from 'next/navigation'
-import { Suspense, useRef, useState } from 'react'
+import { Suspense, useEffect, useRef, useState } from 'react'
 
 import { Card } from '@/components/ui/Card'
 import { FormField } from '@/components/ui/FormField'
@@ -60,6 +60,21 @@ function LoginForm() {
   // 진행 중인 로그인 — 같은 프레임의 두 번째 Enter 는 loading state 가 바뀌기 전에 들어온다(T-0468)
   const inflight = useRef(false)
 
+  // 상태 조회 실패 분기의 결속(T-0513 F01) — 이 화면의 수명 · 인증 세대. 조회가 걸린 사이 다른 탭에서 B 가 로그인하면
+  //   전역 signOut 이 B 를 내보냈다. 늦게 온 A 의 실패는 지금 신원 · 세대 · 수명이 그대로일 때만 처리한다.
+  const mountedRef = useRef(true)
+  const authGenRef = useRef(0)
+  useEffect(() => {
+    mountedRef.current = true
+    const { data } = createClient().auth.onAuthStateChange((event) => {
+      if (event !== 'INITIAL_SESSION' && event !== 'TOKEN_REFRESHED') authGenRef.current += 1
+    })
+    return () => {
+      mountedRef.current = false
+      data.subscription.unsubscribe()
+    }
+  }, [])
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     if (inflight.current) return
@@ -86,6 +101,9 @@ function LoginForm() {
       // ── 계정 상태 확인 — 정지·해지 계정은 자격증명이 맞아도 들여보내지 않는다 ──
       // (미들웨어도 매 요청 검사하지만, 여기서 막아야 사용자가 사유를 즉시 본다)
       if (data.user) {
+        // 이 조회의 주인 · 세대 — 로그인 응답(그 SIGNED_IN 알림 포함) 뒤에 고정한다
+        const owner = data.user.id
+        const generation = authGenRef.current
         // 상태를 읽지 못했으면(오류 · 예외) 들여보내지 않는다(T-0513) — 예전엔 오류를 버려 status=undefined 가 「사용 가능」으로
         //   통과했다(fail-open). 정지 · 해지 문구는 쓰지 않는다(그건 확인된 사실일 때만). 다시 묻기(자동 재시도)는 없다.
         let profile: unknown = null
@@ -102,6 +120,15 @@ function LoginForm() {
           statusReadFailed = true
         }
         if (statusReadFailed) {
+          // 낡은 응답(화면이 내려감 · 그 사이 인증 사건 · 지금 세션 주인이 A 가 아님)은 아무것도 하지 않는다 — B 를 내보내거나 문구 · 이동을 바꾸지 않는다
+          if (!mountedRef.current || authGenRef.current !== generation) return
+          let currentOwner: string | null = null
+          try {
+            currentOwner = (await supabase.auth.getSession()).data.session?.user?.id ?? null
+          } catch {
+            currentOwner = null
+          }
+          if (!mountedRef.current || authGenRef.current !== generation || currentOwner !== owner) return
           try {
             await supabase.auth.signOut()
           } catch {
