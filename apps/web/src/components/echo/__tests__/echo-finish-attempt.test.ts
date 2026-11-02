@@ -155,7 +155,7 @@ describe('Player 소스 결속 — 위 함수를 실제로 부른다', () => {
     expect(src).toMatch(/gateAfterStop\(\{/)
     expect(src).toMatch(/const outcome = scoredOutcome\(\{/)
     expect(src).toMatch(/setHeard\(outcome\.heard\)/)
-    expect(src).toMatch(/void saveEchoAttempt\(outcome\.save\)/)
+    expect(src).toMatch(/saverRef\.current\?\.start\(\s*outcome\.save,/)
     expect(src).toMatch(/isLiveRecog\(gen, recogGenRef\.current, runGenRef\.current, \{\s*startedKey,\s*currentKey: materialKeyRef\.current,\s*authCurrent: authGuard\.isCurrent\(startedAuth\),/)
     expect(src.match(/if \(!live\(\)\) return/g)?.length).toBe(2)
     expect(src).toMatch(/onError: \(\) =>/)
@@ -164,6 +164,6 @@ describe('Player 소스 결속 — 위 함수를 실제로 부른다', () => {
   it('Player 안에 옛 인라인 판정이 남지 않는다', () => {
     expect(src).not.toMatch(/computeShadowMatch/)
     expect(src).not.toMatch(/saveEchoAttempt\(\{/)
-    expect(src.match(/saveEchoAttempt\(/g)?.length).toBe(1)
+    expect(src).not.toMatch(/void saveEchoAttempt\(outcome\.save\)/)
   })
 })

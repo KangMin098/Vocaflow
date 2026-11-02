@@ -72,6 +72,7 @@ import {
 import { useStoryAuthGuard } from '@/components/library/story/use-story-auth-guard'
 import { useTextContentSafe } from '@/app/(main)/text/[id]/text-content-context'
 
+type SaveEchoPayload = Parameters<typeof saveEchoAttempt>[0]
 type Phase = 'idle' | 'listening' | 'recording' | 'comparing' | 'scored'
 
 export interface EchoSentence {
@@ -131,6 +132,10 @@ export function EchoMatchPlayer({
   //   같은 주인(서버가 읽은 ownerId)으로 기존 StoryAuthGuard 를 읽는다. 화면 게이트는 부모 몫이다.
   const ownerId = useTextContentSafe()?.ownerId ?? null
   const { guard: authGuard, status: authStatus } = useStoryAuthGuard(ownerId)
+  // T-0438 — 이번 시도 점수 저장 상태(실패 알림 · 다시 저장). 연습 흐름은 막지 않는다.
+  const [saveState, setSaveState] = useState<AttemptSaveState>({ kind: 'none' })
+  const saverRef = useRef<ReturnType<typeof createAttemptSaver<SaveEchoPayload>> | null>(null)
+  if (!saverRef.current) saverRef.current = createAttemptSaver<SaveEchoPayload>({ save: saveEchoAttempt, onState: setSaveState })
   // 이미 잡힌 콜백이 늦게 불려도 **지금** 값을 읽게 한다
   const phaseRef = useRef<Phase>('idle')
   const materialKeyRef = useRef<string | null>(null)
@@ -405,9 +410,14 @@ export function EchoMatchPlayer({
       setHeard(outcome.heard)
       setPhase('scored')
 
-      // 점수 DB 적재 (비로그인 silent skip)
-      attemptCountRef.current.set(sentenceId, outcome.attemptNumber)
-      void saveEchoAttempt(outcome.save)
+      // 점수 DB 적재 (비로그인 silent skip) — T-0438: 결과를 이 시도에 묶어 받는다. 실패는 알리고 같은 기록을 다시 보낼 수 있다.
+      //   시도 번호는 저장이 확인됐을 때만 올린다(실패한 번호를 건너뛰지 않게).
+      const saveAuth = authToken
+      void saverRef.current?.start(
+        outcome.save,
+        () => attemptCountRef.current.set(sentenceId, outcome.attemptNumber),
+        () => gen === runGenRef.current && authGuard.isCurrent(saveAuth),
+      )
 
       // 청각 면(F3) 신호 — 이 발화가 실어 나른 내 단어를 인출 기록으로 남긴다.
       // 판정 규칙(측정 실패 무기록 · 인식 신뢰 하한 · 근거 등급)은 word-signal.ts 가 갖는다.
@@ -436,6 +446,7 @@ export function EchoMatchPlayer({
     transcriptRef.current = ''
     recogGenRef.current = null
     setHeard(null)
+    saverRef.current?.reset()
   }
 
   function handleRetry() {
@@ -716,6 +727,7 @@ export function EchoMatchPlayer({
         <PitchVisualizer reference={refContour} user={userContour} />
       )}
       {score && fb && <ScoreCard score={score} feedback={fb.label} tone={fb.tone} />}
+      {phase === 'scored' && <AttemptSaveNotice state={saveState} onRetry={() => void saverRef.current?.retry()} />}
 
       {phase === 'scored' && current && (
         <ReplayPanel
@@ -790,6 +802,103 @@ export function EchoMatchPlayer({
           다음 <ChevronRight size={13} aria-hidden />
         </button>
       </footer>
+    </div>
+  )
+}
+
+// ─── T-0438 이번 시도 점수 저장 상태 ───────────────────
+// 저장은 연습을 막지 않는다(부수 효과). 다만 실패를 성공처럼 숨기지 않는다 — 점수는 그대로 두고 알린 뒤 같은 기록을 한 번 더 보낸다.
+export type AttemptSaveState = { kind: 'none' } | { kind: 'failed'; retrying: boolean }
+export type AttemptSaveResult = { ok: boolean; reason?: string }
+
+/**
+ * 시도 하나의 저장을 맡는다. start 는 새 시도(이전 응답은 버린다), retry 는 같은 기록 재전송, reset 은 시도 종료.
+ * 같은 프레임 중복 재전송은 동기 잠금(busy)으로 한 번만. 비로그인(unauthenticated)은 지금처럼 조용히 넘긴다.
+ * 이미 보낸 요청은 취소했다고 하지 않는다 — 늦게 온 응답만 버린다.
+ */
+export function createAttemptSaver<P>(deps: {
+  save: (payload: P) => Promise<AttemptSaveResult>
+  onState: (s: AttemptSaveState) => void
+}) {
+  let token = 0
+  let busy = false
+  let failed = false
+  let job: { payload: P; onOk: () => void; isCurrent: () => boolean } | null = null
+
+  async function run(): Promise<void> {
+    if (!job || busy) return
+    const current = job
+    const my = token
+    busy = true
+    if (failed) deps.onState({ kind: 'failed', retrying: true })
+    let res: AttemptSaveResult
+    try {
+      res = await deps.save(current.payload)
+    } catch {
+      res = { ok: false, reason: 'threw' }
+    }
+    if (my !== token) return
+    busy = false
+    if (!current.isCurrent()) {
+      job = null
+      failed = false
+      deps.onState({ kind: 'none' })
+      return
+    }
+    if (res.ok || res.reason === 'unauthenticated') {
+      if (res.ok) current.onOk()
+      job = null
+      failed = false
+      deps.onState({ kind: 'none' })
+      return
+    }
+    failed = true
+    deps.onState({ kind: 'failed', retrying: false })
+  }
+
+  return {
+    start(payload: P, onOk: () => void, isCurrent: () => boolean): Promise<void> {
+      token += 1
+      busy = false
+      failed = false
+      job = { payload, onOk, isCurrent }
+      deps.onState({ kind: 'none' })
+      return run()
+    },
+    retry(): Promise<void> {
+      return run()
+    },
+    reset(): void {
+      token += 1
+      busy = false
+      failed = false
+      job = null
+      deps.onState({ kind: 'none' })
+    },
+  }
+}
+
+export function AttemptSaveNotice({ state, onRetry }: { state: AttemptSaveState; onRetry: () => void }) {
+  if (state.kind !== 'failed') return null
+  return (
+    <div
+      role="status"
+      data-testid="echo-save-failed"
+      className="flex flex-wrap items-center justify-between gap-2 rounded-[var(--r-md)] border border-[var(--bd)] bg-[var(--bg)] px-3 py-2"
+    >
+      <p className="break-keep font-body text-[12px] leading-relaxed text-[var(--t2)]">
+        이번 점수는 학습 기록에 저장되지 않았어요. 연습은 그대로 이어 갈 수 있어요.
+      </p>
+      <button
+        type="button"
+        onClick={onRetry}
+        disabled={state.retrying}
+        aria-busy={state.retrying}
+        data-testid="echo-save-retry"
+        className="inline-flex min-h-[44px] items-center gap-2 rounded-[var(--r-sm)] border border-[var(--bd)] bg-[var(--bg)] px-4 font-display text-[12px] font-[700] text-[var(--t1)] transition-colors hover:bg-[var(--bg2)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--p)] focus-visible:ring-offset-2 disabled:cursor-wait disabled:opacity-60"
+      >
+        {state.retrying ? '저장하는 중…' : '다시 저장'}
+      </button>
     </div>
   )
 }
