@@ -2,7 +2,7 @@
   "url_origin": "http://127.0.0.1 (real node http server)",
   "render": "actual ArcadeRankingPage -> actual fetchRankSummary/fetchLeaderboard -> actual RankingBoard; Supabase server client stubbed (signed in, summary rpc errors); actual app CSS + page inline CSS",
   "sources": {
-    "src/app/(main)/arcade/ranking/page.tsx": "9ba0ce9f0ac11bbee36d4caebbe39a03d354c3ea7826a502e8286ab643f7dc20",
+    "src/app/(main)/arcade/ranking/page.tsx": "d313a5a466a266305fb4ca8c35cf6907176c000afddc521bd10b9170a06f4d04",
     "src/lib/game/ranking.ts": "8916be11de7a5824c908c979004ee958810158b9389443b5ac1117775a3db982"
   },
   "checks": [

@@ -117,14 +117,15 @@ export default async function ArcadeRankingPage({
               <p role="status" className="rkp-me-empty" data-testid="rank-summary-unavailable">
                 지금은 내 기록을 불러오지 못했어요 — 기록이 사라진 것은 아니에요. 잠시 뒤 다시 열어 주세요.
               </p>
-              <Link
+              {/* 같은 주소로 가는 Next Link 는 서버를 다시 읽지 않는다(T-0418 · read 1 · RSC 0) — 문서를 새로 받는 기본 a 로 다시 불러온다 */}
+              {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- 같은 주소 재요청이 목적이다: 클라이언트 전환은 서버 조회를 다시 하지 않는다 */}
+              <a
                 href={`/arcade/ranking?period=${period}`}
-                prefetch={false}
                 className="rkp-retry"
                 data-testid="rank-summary-retry"
               >
                 다시 불러오기
-              </Link>
+              </a>
             </div>
           ) : summary.length === 0 ? (
             <p className="rkp-me-empty">

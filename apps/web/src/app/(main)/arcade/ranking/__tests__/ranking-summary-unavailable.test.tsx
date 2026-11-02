@@ -45,7 +45,9 @@ describe('/arcade/ranking — 내 기록 조회 실패', () => {
       const retry = html.match(/<a[^>]*data-testid="rank-summary-retry"[^>]*>/)?.[0] ?? ''
       expect(retry).toContain('href="/arcade/ranking?period=month"')
       expect(retry).toContain('class="rkp-retry"')
-      expect(html).toContain('data-prefetch="false"')
+      // 다시 불러오기는 기본 <a> 다(T-0482 F01) — 같은 주소의 next/link 는 서버를 다시 읽지 않는다(T-0418).
+      //   대역 next/link 는 data-prefetch 를 붙이므로, 그 표식이 없으면 Link 가 아니다.
+      expect(retry).not.toContain('data-prefetch')
       expect(html).not.toContain('플레이한 게임')
       expect(html).toContain('게임별 순위')
     })
