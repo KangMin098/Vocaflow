@@ -16,7 +16,7 @@
 
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { useSearchParams } from 'next/navigation'
 
 import type { Word } from '@/components/game/_shared/gamekit'
@@ -53,6 +53,19 @@ export interface WordScope {
    * 권한 증명이 아니다(서버 기록은 언제나 서버 getUser · RLS).
    */
   viewerId?: string | null
+  /**
+   * 단어 읽기 실패(로그인 확인 장애 · 단어 읽기 오류 · 예외) — 「단어가 없다」와 다르다.
+   * 소비자는 기존 폴백(맛보기 · 단어 부족 안내)을 그대로 쓰되, 문구는 실패를 사실대로 말한다.
+   * WordBlitz 페이지는 이 값으로 읽기 오류 + 수동 재시도를 띄운다.
+   */
+  readFailed?: boolean
+  /** 실패 뒤 수동 재시도 — 새 클라이언트로 getUser → 같은 읽기 한 번. 진행 중이면 무시. 자동 재시도 없음. */
+  retry?: () => void
+}
+
+/** getUser 결과 중 「세션 없음 확정」(로그아웃) — 이것만 비로그인으로 본다. 그 밖의 오류는 장애. */
+function isSessionMissing(error: unknown): boolean {
+  return !!error && typeof error === 'object' && (error as { name?: unknown }).name === 'AuthSessionMissingError'
 }
 
 interface Loaded {
@@ -62,6 +75,7 @@ interface Loaded {
   subtitle: string
   /** 이 단어를 읽을 때의 사용자 */
   viewerId: string | null
+  readFailed: boolean
 }
 
 export function useGameWordScope({
@@ -87,6 +101,10 @@ export function useGameWordScope({
   const loadsPool = explicit || useMine
 
   const [loaded, setLoaded] = useState<Loaded | null>(null)
+  // 수동 재시도 — attempt 가 바뀌면 같은 읽기를 한 번 더. inflight 는 연타 잠금, generation 은 늦은 옛 응답 차단.
+  const [attempt, setAttempt] = useState(0)
+  const inflightRef = useRef(false)
+  const generationRef = useRef(0)
   // 내장 뱅크 게임도 기록(scores)은 남긴다 — 그 판의 주인은 시작 때의 사용자
   const [bankViewer, setBankViewer] = useState<string | null | undefined>(undefined)
   useEffect(() => {
@@ -108,60 +126,82 @@ export function useGameWordScope({
   useEffect(() => {
     if (!loadsPool) return
     let mounted = true
+    const generation = ++generationRef.current
+    const live = () => mounted && generation === generationRef.current
+    const finish = (next: Loaded) => {
+      if (!live()) return
+      inflightRef.current = false
+      setLoaded(next)
+    }
     void (async () => {
-      const client = createClient()
-      const {
-        data: { user },
-      } = await client.auth.getUser()
+      let viewerId: string | null = null
+      try {
+        const client = createClient()
+        const {
+          data: { user },
+          error: authError,
+        } = await client.auth.getUser()
+        viewerId = user?.id ?? null
 
-      if (explicit) {
-        // 표현을 ContentRef 하나로 — 유형이 늘어도 어댑터 한 곳만 는다(Phase 2).
-        const ref = contentRefFromScope({ set, text, book, chapter })
-        const res = await fetchWordsForContent(client, ref, user?.id ?? null)
-        if (!mounted) return
-        setLoaded({
-          kind: 'explicit',
-          words: (res?.words ?? []).map((w) => ({
-            en: w.word,
-            ko: w.meaning,
-            pron: w.pronunciation || undefined,
-            example: w.example || undefined,
-            pos: w.pos || undefined,
-            inflected: w.inflectedForms && w.inflectedForms.length > 0 ? w.inflectedForms : undefined,
-          })),
-          title: res?.title ?? label,
-          subtitle: res?.subtitle ?? '',
-          viewerId: user?.id ?? null,
+        if (explicit) {
+          // 표현을 ContentRef 하나로 — 유형이 늘어도 어댑터 한 곳만 는다(Phase 2).
+          const ref = contentRefFromScope({ set, text, book, chapter })
+          const res = await fetchWordsForContent(client, ref, user?.id ?? null)
+          finish({
+            kind: 'explicit',
+            words: (res?.words ?? []).map((w) => ({
+              en: w.word,
+              ko: w.meaning,
+              pron: w.pronunciation || undefined,
+              example: w.example || undefined,
+              pos: w.pos || undefined,
+              inflected: w.inflectedForms && w.inflectedForms.length > 0 ? w.inflectedForms : undefined,
+            })),
+            title: res?.title ?? label,
+            subtitle: res?.subtitle ?? '',
+            viewerId,
+            readFailed: false,
+          })
+          return
+        }
+
+        // mine — 로그인이 없으면 빈 맛보기로 degrade 한다.
+        //
+        // ⚠️ 이 분기는 **평소에는 닿지 않는다** (실측 2026-09-05). `/play/*` 는 보호 라우트라
+        //    미들웨어가 로그인 폼으로 먼저 보낸다(`lib/auth/protected-routes.ts`). 남겨 두는 이유는
+        //    세션이 게임 도중 만료되는 경우 하나뿐이다 — 그때 빈 화면 대신 맛보기가 뜬다.
+        //    단 「세션 없음 확정」만 비로그인이다 — 그 밖의 getUser 오류(네트워크 등)는 읽기 실패다.
+        if (!user) {
+          const failed = !!authError && !isSessionMissing(authError)
+          finish({ kind: 'mine', words: [], title: label, subtitle: '', viewerId: null, readFailed: failed })
+          return
+        }
+        const due = await fetchDueGameWords(client, user.id)
+        finish({
+          kind: 'mine',
+          words: due.words,
+          title: '내 복습 단어',
+          subtitle: `${due.words.length}개 · 복습 임박순`,
+          viewerId: user.id,
+          readFailed: due.failed === true,
         })
-        return
+      } catch {
+        // 예외(거부된 요청)로 끝없이 로딩하지 않는다 — 실패로 끝낸다.
+        finish({ kind: explicit ? 'explicit' : 'mine', words: [], title: label, subtitle: '', viewerId, readFailed: true })
       }
-
-      // mine — 로그인이 없으면 빈 맛보기로 degrade 한다.
-      //
-      // ⚠️ 이 분기는 **평소에는 닿지 않는다** (실측 2026-09-05). `/play/*` 는 보호 라우트라
-      //    미들웨어가 로그인 폼으로 먼저 보낸다(`lib/auth/protected-routes.ts` — 게임은
-      //    FSRS·scores 를 쓰므로 일부러 보호한다). 예전 주석은 "로그인 벽으로 놀이를 막지
-      //    않는다" 고 적었지만 그건 이 코드가 지킬 수 없는 약속이었다. 남겨 두는 이유는
-      //    세션이 게임 도중 만료되는 경우 하나뿐이다 — 그때 빈 화면 대신 맛보기가 뜬다.
-      //    비로그인 방문자에게 하는 안내는 `/arcade` 카탈로그가 한 곳에서 한다.
-      if (!user) {
-        if (mounted) setLoaded({ kind: 'mine', words: [], title: label, subtitle: '', viewerId: null })
-        return
-      }
-      const due = await fetchDueGameWords(client, user.id)
-      if (!mounted) return
-      setLoaded({
-        kind: 'mine',
-        words: due.words,
-        title: '내 복습 단어',
-        subtitle: `${due.words.length}개 · 복습 임박순`,
-        viewerId: user.id,
-      })
     })()
     return () => {
       mounted = false
     }
-  }, [loadsPool, explicit, set, text, book, chapter, label])
+  }, [loadsPool, explicit, set, text, book, chapter, label, attempt])
+
+  const failedNow = loaded?.readFailed === true
+  const retry = useCallback(() => {
+    if (!failedNow || inflightRef.current) return
+    inflightRef.current = true
+    setLoaded(null)
+    setAttempt((n) => n + 1)
+  }, [failedNow])
 
   if (!loadsPool) {
     return {
@@ -203,6 +243,7 @@ export function useGameWordScope({
   // mine 은 막지 않고 맛보기로 degrade — 단, demo=true 로 라벨에 명시.
   const insufficient = loaded.kind === 'explicit' && !enough
   const demo = loaded.kind === 'mine' && !enough
+  const readFailed = loaded.readFailed
 
   return {
     loading: false,
@@ -211,12 +252,18 @@ export function useGameWordScope({
     demo,
     words: enough ? loaded.words : undefined,
     title: demo ? '맛보기 단어' : loaded.title,
-    subtitle: demo ? '내 단어장이 채워지면 내 단어로 바뀌어요' : loaded.subtitle,
+    subtitle: demo
+      ? readFailed
+        ? '내 단어를 불러오지 못해 맛보기 단어로 진행해요'
+        : '내 단어장이 채워지면 내 단어로 바뀌어요'
+      : loaded.subtitle,
     set,
     text,
     book,
     from,
     chapter,
     viewerId: loaded.viewerId,
+    readFailed,
+    ...(readFailed ? { retry } : {}),
   }
 }

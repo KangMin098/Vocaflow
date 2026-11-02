@@ -1,0 +1,240 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+◇ injected env (0) from ..\..\.env.local // tip: ◈ encrypted .env [www.dotenvx.com]
+◇ injected env (0) from .env.local // tip: ⌘ enable debugging { debug: true }
+
+[7m[1m[36m RUN [39m[22m[27m [36mv1.6.1[39m [90mD:/workspace/vocaflow-wordblitz-read/apps/web[39m
+
+ [33m❯[39m src/app/(app)/play/wordblitz/__tests__/due-read-failure.test.ts [2m ([22m[2m16 tests[22m [2m|[22m [31m10 failed[39m [2m|[22m [33m1 skipped[39m[2m)[22m[33m 190808[2mms[22m[39m
+[31m   [33m❯[31m src/app/(app)/play/wordblitz/__tests__/due-read-failure.test.ts[2m > [22mWordBlitz 「내 복습 큐」 읽기 실패 → 읽기 오류(맛보기 판 아님)[2m > [22m단어 읽기가 { error } 로 끝나면 게임 0 · 경고 · 재시도[39m
+[31m     → expected [ { words: null } ] to deeply equal [][39m
+[31m   [33m❯[31m src/app/(app)/play/wordblitz/__tests__/due-read-failure.test.ts[2m > [22mWordBlitz 「내 복습 큐」 읽기 실패 → 읽기 오류(맛보기 판 아님)[2m > [22mgetUser 장애(세션 없음이 아닌 오류) → 읽기 오류 · 단어 읽기 0[39m
+[31m     → expected [ { words: null } ] to deeply equal [][39m
+[31m   [33m❯[31m src/app/(app)/play/wordblitz/__tests__/due-read-failure.test.ts[2m > [22mWordBlitz 「내 복습 큐」 읽기 실패 → 읽기 오류(맛보기 판 아님)[2m > [22mgetUser 거부 → 끝없는 로딩이 아니라 읽기 오류[39m
+[31m     → expected 1 to be +0 // Object.is equality[39m
+[31m   [33m❯[31m src/app/(app)/play/wordblitz/__tests__/due-read-failure.test.ts[2m > [22mWordBlitz 「내 복습 큐」 읽기 실패 → 읽기 오류(맛보기 판 아님)[2m > [22m단어 읽기 거부(throw) → 읽기 오류[39m
+[31m     → expected 1 to be +0 // Object.is equality[39m
+[31m   [33m❯[31m src/app/(app)/play/wordblitz/__tests__/due-read-failure.test.ts[2m > [22mWordBlitz 「내 복습 큐」 읽기 실패 → 읽기 오류(맛보기 판 아님)[2m > [22m수동 재시도: 새 클라이언트 → getUser → 같은 읽기 한 번 → 내 단어로 게임[39m
+[31m     → locator.focus: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for getByRole('button', { name: '다시 불러오기' })[22m
+[39m
+[31m   [33m❯[31m src/app/(app)/play/wordblitz/__tests__/due-read-failure.test.ts[2m > [22mWordBlitz 「내 복습 큐」 읽기 실패 → 읽기 오류(맛보기 판 아님)[2m > [22m재시도 → 진짜 빈 결과는 기존 맛보기 그대로[39m
+[31m     → locator.click: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for getByRole('button', { name: '다시 불러오기' })[22m
+[39m
+[31m   [33m❯[31m src/app/(app)/play/wordblitz/__tests__/due-read-failure.test.ts[2m > [22mWordBlitz 「내 복습 큐」 읽기 실패 → 읽기 오류(맛보기 판 아님)[2m > [22m재시도가 또 실패 → 다시 읽기 오류 · 자동 재시도 0[39m
+[31m     → locator.click: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for getByRole('button', { name: '다시 불러오기' })[22m
+[39m
+[31m   [33m❯[31m src/app/(app)/play/wordblitz/__tests__/due-read-failure.test.ts[2m > [22mWordBlitz 「내 복습 큐」 읽기 실패 → 읽기 오류(맛보기 판 아님)[2m > [22m재시도 연타 · Enter 반복 → 읽기 한 번[39m
+[31m     → page.evaluate: TypeError: Cannot read properties of undefined (reading 'click')
+    at eval (eval at evaluate (:302:30), <anonymous>:3:9)
+    at UtilityScript.evaluate (<anonymous>:304:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)[39m
+[31m   [33m❯[31m src/app/(app)/play/wordblitz/__tests__/due-read-failure.test.ts[2m > [22mWordBlitz 「내 복습 큐」 읽기 실패 → 읽기 오류(맛보기 판 아님)[2m > [22m재시도 때 사용자가 B → B 의 단어로(판 주인도 B)[39m
+[31m     → locator.click: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for getByRole('button', { name: '다시 불러오기' })[22m
+[39m
+[31m   [33m❯[31m src/app/(app)/play/wordblitz/__tests__/due-read-failure.test.ts[2m > [22m그대로 지키는 것[2m > [22m읽기 오류 화면: 44px · 초점 링 · 가로 넘침 0[39m
+[31m     → locator.getAttribute: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for getByRole('button', { name: '다시 불러오기' })[22m
+[39m
+ [33m❯[39m src/lib/game/__tests__/word-scope-scaffold-regression.test.ts [2m ([22m[2m6 tests[22m[2m)[22m[33m 659[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯[1m[7m Failed Suites 1 [27m[22m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/lib/game/__tests__/word-scope-scaffold-regression.test.ts [2m[ src/lib/game/__tests__/word-scope-scaffold-regression.test.ts ][22m
+[31m[1mError[22m: The service was stopped[39m
+[90m [2m❯[22m ../../../Vocaflow-main-serving/node_modules/.pnpm/esbuild@0.21.5/node_modules/esbuild/lib/main.js:[2m968:34[22m[39m
+[90m [2m❯[22m Object.responseCallbacks.<computed> ../../../Vocaflow-main-serving/node_modules/.pnpm/esbuild@0.21.5/node_modules/esbuild/lib/main.js:[2m622:9[22m[39m
+[90m [2m❯[22m Socket.afterClose ../../../Vocaflow-main-serving/node_modules/.pnpm/esbuild@0.21.5/node_modules/esbuild/lib/main.js:[2m613:28[22m[39m
+[90m [2m❯[22m Socket.emit node:events:[2m526:24[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/11]⎯[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯[1m[7m Failed Tests 10 [27m[22m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/app/(app)/play/wordblitz/__tests__/due-read-failure.test.ts[2m > [22mWordBlitz 「내 복습 큐」 읽기 실패 → 읽기 오류(맛보기 판 아님)[2m > [22m단어 읽기가 { error } 로 끝나면 게임 0 · 경고 · 재시도
+[31m[1mAssertionError[22m: expected [ { words: null } ] to deeply equal [][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- Array [][39m
+[31m+ Array [[39m
+[31m+   Object {[39m
+[31m+     "words": null,[39m
+[31m+   },[39m
+[31m+ ][39m
+
+[36m [2m❯[22m src/app/(app)/play/wordblitz/__tests__/due-read-failure.test.ts:[2m56:29[22m[39m
+    [90m 54| [39m    [35mawait[39m d[33m.[39m[34msettle[39m([32m'getUser'[39m[33m,[39m [34muserOk[39m([33mUSER_A[39m))
+    [90m 55| [39m    [35mawait[39m d[33m.[39m[34msettle[39m([33mVOCAB[39m[33m,[39m readError)
+    [90m 56| [39m    [34mexpect[39m([35mawait[39m d[33m.[39m[34mgames[39m())[33m.[39m[34mtoEqual[39m([])
+    [90m   | [39m                            [31m^[39m
+    [90m 57| [39m    [34mexpect[39m([35mawait[39m [34malert[39m()[33m.[39m[34minnerText[39m())[33m.[39m[34mtoContain[39m([32m'복습 단어를 불러오지 [39m…
+    [90m 58| [39m    [34mexpect[39m([35mawait[39m [34malert[39m()[33m.[39m[34minnerText[39m())[33m.[39mnot[33m.[39m[34mtoMatch[39m([36m/PGRST|timeout/[39m)
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/11]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/app/(app)/play/wordblitz/__tests__/due-read-failure.test.ts[2m > [22mWordBlitz 「내 복습 큐」 읽기 실패 → 읽기 오류(맛보기 판 아님)[2m > [22mgetUser 장애(세션 없음이 아닌 오류) → 읽기 오류 · 단어 읽기 0
+[31m[1mAssertionError[22m: expected [ { words: null } ] to deeply equal [][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- Array [][39m
+[31m+ Array [[39m
+[31m+   Object {[39m
+[31m+     "words": null,[39m
+[31m+   },[39m
+[31m+ ][39m
+
+[36m [2m❯[22m src/app/(app)/play/wordblitz/__tests__/due-read-failure.test.ts:[2m66:29[22m[39m
+    [90m 64| [39m    [35mawait[39m d[33m.[39m[34mopen[39m([32m'wordblitz'[39m)
+    [90m 65| [39m    [35mawait[39m d[33m.[39m[34msettle[39m([32m'getUser'[39m[33m,[39m authOutage)
+    [90m 66| [39m    [34mexpect[39m([35mawait[39m d[33m.[39m[34mgames[39m())[33m.[39m[34mtoEqual[39m([])
+    [90m   | [39m                            [31m^[39m
+    [90m 67| [39m    [34mexpect[39m([35mawait[39m [34mretryBtn[39m()[33m.[39m[34misVisible[39m())[33m.[39m[34mtoBe[39m([35mtrue[39m)
+    [90m 68| [39m    [34mexpect[39m([35mawait[39m d[33m.[39m[34mcount[39m([33mVOCAB[39m))[33m.[39m[34mtoBe[39m([34m0[39m)
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/11]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/app/(app)/play/wordblitz/__tests__/due-read-failure.test.ts[2m > [22mWordBlitz 「내 복습 큐」 읽기 실패 → 읽기 오류(맛보기 판 아님)[2m > [22mgetUser 거부 → 끝없는 로딩이 아니라 읽기 오류
+[31m[1mAssertionError[22m: expected 1 to be +0 // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 0[39m
+[31m+ 1[39m
+
+[36m [2m❯[22m src/app/(app)/play/wordblitz/__tests__/due-read-failure.test.ts:[2m74:57[22m[39m
+    [90m 72| [39m    [35mawait[39m d[33m.[39m[34mopen[39m([32m'wordblitz'[39m)
+    [90m 73| [39m    [35mawait[39m d[33m.[39m[34msettle[39m([32m'getUser'[39m[33m,[39m { reject[33m:[39m [32m'network'[39m })
+    [90m 74| [39m    [34mexpect[39m([35mawait[39m h[33m.[39mpage[33m.[39m[34mgetByTestId[39m([32m'loading'[39m)[33m.[39m[34mcount[39m())[33m.[39m[34mtoBe[39m([34m0[39m)
+    [90m   | [39m                                                        [31m^[39m
+    [90m 75| [39m    [34mexpect[39m([35mawait[39m [34mretryBtn[39m()[33m.[39m[34misVisible[39m())[33m.[39m[34mtoBe[39m([35mtrue[39m)
+    [90m 76| [39m  })
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/11]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/app/(app)/play/wordblitz/__tests__/due-read-failure.test.ts[2m > [22mWordBlitz 「내 복습 큐」 읽기 실패 → 읽기 오류(맛보기 판 아님)[2m > [22m단어 읽기 거부(throw) → 읽기 오류
+[31m[1mAssertionError[22m: expected 1 to be +0 // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 0[39m
+[31m+ 1[39m
+
+[36m [2m❯[22m src/app/(app)/play/wordblitz/__tests__/due-read-failure.test.ts:[2m82:57[22m[39m
+    [90m 80| [39m    [35mawait[39m d[33m.[39m[34msettle[39m([32m'getUser'[39m[33m,[39m [34muserOk[39m([33mUSER_A[39m))
+    [90m 81| [39m    [35mawait[39m d[33m.[39m[34msettle[39m([33mVOCAB[39m[33m,[39m { reject[33m:[39m [32m'socket hang up'[39m })
+    [90m 82| [39m    [34mexpect[39m([35mawait[39m h[33m.[39mpage[33m.[39m[34mgetByTestId[39m([32m'loading'[39m)[33m.[39m[34mcount[39m())[33m.[39m[34mtoBe[39m([34m0[39m)
+    [90m   | [39m                                                        [31m^[39m
+    [90m 83| [39m    [34mexpect[39m([35mawait[39m [34mretryBtn[39m()[33m.[39m[34misVisible[39m())[33m.[39m[34mtoBe[39m([35mtrue[39m)
+    [90m 84| [39m  })
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/11]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/app/(app)/play/wordblitz/__tests__/due-read-failure.test.ts[2m > [22mWordBlitz 「내 복습 큐」 읽기 실패 → 읽기 오류(맛보기 판 아님)[2m > [22m수동 재시도: 새 클라이언트 → getUser → 같은 읽기 한 번 → 내 단어로 게임
+[31m[1mTimeoutError[22m: locator.focus: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for getByRole('button', { name: '다시 불러오기' })[22m
+[39m
+[36m [2m❯[22m src/app/(app)/play/wordblitz/__tests__/due-read-failure.test.ts:[2m91:22[22m[39m
+    [90m 89| [39m    [35mawait[39m d[33m.[39m[34msettle[39m([33mVOCAB[39m[33m,[39m readError)
+    [90m 90| [39m    [35mconst[39m before [33m=[39m ([35mawait[39m d[33m.[39m[34mlog[39m())[33m.[39mlength
+    [90m 91| [39m    [35mawait[39m [34mretryBtn[39m()[33m.[39m[34mfocus[39m()
+    [90m   | [39m                     [31m^[39m
+    [90m 92| [39m    [35mawait[39m h[33m.[39mpage[33m.[39mkeyboard[33m.[39m[34mpress[39m([32m'Enter'[39m)
+    [90m 93| [39m    [35mawait[39m d[33m.[39m[34mtick[39m()
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/11]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/app/(app)/play/wordblitz/__tests__/due-read-failure.test.ts[2m > [22mWordBlitz 「내 복습 큐」 읽기 실패 → 읽기 오류(맛보기 판 아님)[2m > [22m재시도 → 진짜 빈 결과는 기존 맛보기 그대로
+[31m[1mTimeoutError[22m: locator.click: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for getByRole('button', { name: '다시 불러오기' })[22m
+[39m
+[36m [2m❯[22m src/app/(app)/play/wordblitz/__tests__/due-read-failure.test.ts:[2m106:22[22m[39m
+    [90m104| [39m    [35mawait[39m d[33m.[39m[34msettle[39m([32m'getUser'[39m[33m,[39m [34muserOk[39m([33mUSER_A[39m))
+    [90m105| [39m    [35mawait[39m d[33m.[39m[34msettle[39m([33mVOCAB[39m[33m,[39m readError)
+    [90m106| [39m    [35mawait[39m [34mretryBtn[39m()[33m.[39m[34mclick[39m()
+    [90m   | [39m                     [31m^[39m
+    [90m107| [39m    [35mawait[39m d[33m.[39m[34msettle[39m([32m'getUser'[39m[33m,[39m [34muserOk[39m([33mUSER_A[39m)[33m,[39m [34m1[39m)
+    [90m108| [39m    [35mawait[39m d[33m.[39m[34msettle[39m([33mVOCAB[39m[33m,[39m { value[33m:[39m { data[33m:[39m [][33m,[39m error[33m:[39m [35mnull[39m } }[33m,[39m [34m1[39m)
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/11]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/app/(app)/play/wordblitz/__tests__/due-read-failure.test.ts[2m > [22mWordBlitz 「내 복습 큐」 읽기 실패 → 읽기 오류(맛보기 판 아님)[2m > [22m재시도가 또 실패 → 다시 읽기 오류 · 자동 재시도 0
+[31m[1mTimeoutError[22m: locator.click: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for getByRole('button', { name: '다시 불러오기' })[22m
+[39m
+[36m [2m❯[22m src/app/(app)/play/wordblitz/__tests__/due-read-failure.test.ts:[2m117:22[22m[39m
+    [90m115| [39m    [35mawait[39m d[33m.[39m[34msettle[39m([32m'getUser'[39m[33m,[39m [34muserOk[39m([33mUSER_A[39m))
+    [90m116| [39m    [35mawait[39m d[33m.[39m[34msettle[39m([33mVOCAB[39m[33m,[39m readError)
+    [90m117| [39m    [35mawait[39m [34mretryBtn[39m()[33m.[39m[34mclick[39m()
+    [90m   | [39m                     [31m^[39m
+    [90m118| [39m    [35mawait[39m d[33m.[39m[34msettle[39m([32m'getUser'[39m[33m,[39m [34muserOk[39m([33mUSER_A[39m)[33m,[39m [34m1[39m)
+    [90m119| [39m    [35mawait[39m d[33m.[39m[34msettle[39m([33mVOCAB[39m[33m,[39m readError[33m,[39m [34m1[39m)
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/11]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/app/(app)/play/wordblitz/__tests__/due-read-failure.test.ts[2m > [22mWordBlitz 「내 복습 큐」 읽기 실패 → 읽기 오류(맛보기 판 아님)[2m > [22m재시도 연타 · Enter 반복 → 읽기 한 번
+[31m[1mError[22m: page.evaluate: TypeError: Cannot read properties of undefined (reading 'click')
+    at eval (eval at evaluate (:302:30), <anonymous>:3:9)
+    at UtilityScript.evaluate (<anonymous>:304:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)[39m
+[36m [2m❯[22m src/app/(app)/play/wordblitz/__tests__/due-read-failure.test.ts:[2m130:18[22m[39m
+    [90m128| [39m    [35mawait[39m d[33m.[39m[34msettle[39m([32m'getUser'[39m[33m,[39m [34muserOk[39m([33mUSER_A[39m))
+    [90m129| [39m    [35mawait[39m d[33m.[39m[34msettle[39m([33mVOCAB[39m[33m,[39m readError)
+    [90m130| [39m    [35mawait[39m h[33m.[39mpage[33m.[39m[34mevaluate[39m(() [33m=>[39m {
+    [90m   | [39m                 [31m^[39m
+    [90m131| [39m      [35mconst[39m b [33m=[39m [[33m...[39mdocument[33m.[39m[34mquerySelectorAll[39m([32m'button'[39m)][33m.[39m[34mfind[39m((x) [33m=>[39m x…
+    [90m132| [39m      b[33m.[39m[34mclick[39m()[33m;[39m b[33m.[39m[34mclick[39m()[33m;[39m b[33m.[39m[34mclick[39m()
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/11]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/app/(app)/play/wordblitz/__tests__/due-read-failure.test.ts[2m > [22mWordBlitz 「내 복습 큐」 읽기 실패 → 읽기 오류(맛보기 판 아님)[2m > [22m재시도 때 사용자가 B → B 의 단어로(판 주인도 B)
+[31m[1mTimeoutError[22m: locator.click: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for getByRole('button', { name: '다시 불러오기' })[22m
+[39m
+[36m [2m❯[22m src/app/(app)/play/wordblitz/__tests__/due-read-failure.test.ts:[2m143:22[22m[39m
+    [90m141| [39m    [35mawait[39m d[33m.[39m[34msettle[39m([32m'getUser'[39m[33m,[39m [34muserOk[39m([33mUSER_A[39m))
+    [90m142| [39m    [35mawait[39m d[33m.[39m[34msettle[39m([33mVOCAB[39m[33m,[39m readError)
+    [90m143| [39m    [35mawait[39m [34mretryBtn[39m()[33m.[39m[34mclick[39m()
+    [90m   | [39m                     [31m^[39m
+    [90m144| [39m    [35mawait[39m d[33m.[39m[34msettle[39m([32m'getUser'[39m[33m,[39m [34muserOk[39m([33mUSER_B[39m)[33m,[39m [34m1[39m)
+    [90m145| [39m    [35mawait[39m d[33m.[39m[34msettle[39m([33mVOCAB[39m[33m,[39m [34mrows[39m([32m'b'[39m[33m,[39m [34m6[39m)[33m,[39m [34m1[39m)
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/11]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/app/(app)/play/wordblitz/__tests__/due-read-failure.test.ts[2m > [22m그대로 지키는 것[2m > [22m읽기 오류 화면: 44px · 초점 링 · 가로 넘침 0
+[31m[1mTimeoutError[22m: locator.getAttribute: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for getByRole('button', { name: '다시 불러오기' })[22m
+[39m
+[36m [2m❯[22m src/app/(app)/play/wordblitz/__tests__/due-read-failure.test.ts:[2m208:22[22m[39m
+    [90m206| [39m    [35mfor[39m ([35mconst[39m name [35mof[39m [[32m'다시 불러오기'[39m[33m,[39m [32m'내 단어장으로'[39m]) {
+    [90m207| [39m      [35mconst[39m b [33m=[39m h[33m.[39mpage[33m.[39m[34mgetByRole[39m([32m'button'[39m[33m,[39m { name })
+    [90m208| [39m      [34mexpect[39m([35mawait[39m b[33m.[39m[34mgetAttribute[39m([32m'class'[39m))[33m.[39m[34mtoContain[39m([32m'focus-visible:r[39m…
+    [90m   | [39m                     [31m^[39m
+    [90m209| [39m      [35mif[39m ([33mCSS[39m) [34mexpect[39m(([35mawait[39m b[33m.[39m[34mboundingBox[39m())[33m![39m[33m.[39mheight)[33m.[39m[34mtoBeGreaterThan[39m…
+    [90m210| [39m    }
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/11]⎯[22m[39m
+
+[2m Test Files [22m [1m[31m2 failed[39m[22m[90m (2)[39m
+[2m      Tests [22m [1m[31m10 failed[39m[22m[2m | [22m[1m[32m5 passed[39m[22m[2m | [22m[33m1 skipped[39m[90m (22)[39m
+[2m   Start at [22m 12:56:44
+[2m   Duration [22m 259.70s[2m (transform 21.35s, setup 1ms, collect 36.92s, tests 191.47s, environment 1ms, prepare 9.23s)[22m
+
+base_exit=1
