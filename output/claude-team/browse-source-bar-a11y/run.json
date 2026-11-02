@@ -1,0 +1,327 @@
+{
+  "base": "e4c65896b920709acd787fb9d7a58b475251edcc",
+  "sources_sha256": {
+    "baseline": "e65df7d6466b86e78015159ded71c8f4ed39a3fb081105d1afa5cac0cd66d3ea",
+    "current": "fbc14d20613e8bbc2be0ac54321a936f1ed331e5476dfab441060b630933239f"
+  },
+  "origin": "http://127.0.0.1 (real node http server)",
+  "results": {
+    "baseline-1280": {
+      "tabReachedSelect": true,
+      "select": {
+        "w": 200,
+        "h": 32,
+        "boxShadow": "none",
+        "outline": "solid 2px rgba(0, 0, 0, 0)",
+        "focusVisible": false
+      },
+      "hits": [
+        {
+          "name": "Chapter 2",
+          "x0": 53,
+          "x1": 97,
+          "y0": 43,
+          "y1": 87,
+          "w": 44,
+          "h": 44
+        },
+        {
+          "name": "챕터 선택",
+          "x0": 95,
+          "x1": 295,
+          "y0": 49,
+          "y1": 81,
+          "w": 200,
+          "h": 32
+        },
+        {
+          "name": "Chapter 4",
+          "x0": 293,
+          "x1": 337,
+          "y0": 43,
+          "y1": 87,
+          "w": 44,
+          "h": 44
+        },
+        {
+          "name": "본문",
+          "x0": 1069,
+          "x1": 1149,
+          "y0": 43,
+          "y1": 87,
+          "w": 80,
+          "h": 44
+        },
+        {
+          "name": "도서",
+          "x0": 1145,
+          "x1": 1227,
+          "y0": 43,
+          "y1": 87,
+          "w": 82,
+          "h": 44
+        }
+      ],
+      "overlaps": [
+        "Chapter 2 ∩ 챕터 선택: 2.0px",
+        "챕터 선택 ∩ Chapter 4: 2.0px",
+        "본문 ∩ 도서: 4.0px"
+      ],
+      "edge": {
+        "left": "SELECT",
+        "right": "BUTTON",
+        "center": "SELECT",
+        "top": "SELECT",
+        "bottom": "SELECT"
+      },
+      "overflow": {
+        "scrollW": 1280,
+        "clientW": 1280
+      },
+      "keyboardChange": [
+        "ch-4"
+      ],
+      "shot": {
+        "file": "D:\\workspace\\vocaflow-browse-source-bar\\output\\claude-team\\browse-source-bar-a11y\\pc-baseline-1280-select-focus.png",
+        "sha256": "a0b3ea8930029c659d55712fc51f7bef085690e6674ffd20f2d1ba63d5f23b91"
+      },
+      "pageErrors": []
+    },
+    "baseline-1440": {
+      "tabReachedSelect": true,
+      "select": {
+        "w": 200,
+        "h": 32,
+        "boxShadow": "none",
+        "outline": "solid 2px rgba(0, 0, 0, 0)",
+        "focusVisible": false
+      },
+      "hits": [
+        {
+          "name": "Chapter 2",
+          "x0": 133,
+          "x1": 177,
+          "y0": 43,
+          "y1": 87,
+          "w": 44,
+          "h": 44
+        },
+        {
+          "name": "챕터 선택",
+          "x0": 175,
+          "x1": 375,
+          "y0": 49,
+          "y1": 81,
+          "w": 200,
+          "h": 32
+        },
+        {
+          "name": "Chapter 4",
+          "x0": 373,
+          "x1": 417,
+          "y0": 43,
+          "y1": 87,
+          "w": 44,
+          "h": 44
+        },
+        {
+          "name": "본문",
+          "x0": 1149,
+          "x1": 1229,
+          "y0": 43,
+          "y1": 87,
+          "w": 80,
+          "h": 44
+        },
+        {
+          "name": "도서",
+          "x0": 1225,
+          "x1": 1307,
+          "y0": 43,
+          "y1": 87,
+          "w": 82,
+          "h": 44
+        }
+      ],
+      "overlaps": [
+        "Chapter 2 ∩ 챕터 선택: 2.0px",
+        "챕터 선택 ∩ Chapter 4: 2.0px",
+        "본문 ∩ 도서: 4.0px"
+      ],
+      "edge": {
+        "left": "SELECT",
+        "right": "BUTTON",
+        "center": "SELECT",
+        "top": "SELECT",
+        "bottom": "SELECT"
+      },
+      "overflow": {
+        "scrollW": 1440,
+        "clientW": 1440
+      },
+      "keyboardChange": [
+        "ch-4"
+      ],
+      "shot": {
+        "file": "D:\\workspace\\vocaflow-browse-source-bar\\output\\claude-team\\browse-source-bar-a11y\\pc-baseline-1440-select-focus.png",
+        "sha256": "57ec37ecc21572c77ad3129215ad7e1fe388343dc70504dc2468212d78871887"
+      },
+      "pageErrors": []
+    },
+    "current-1280": {
+      "tabReachedSelect": true,
+      "select": {
+        "w": 200,
+        "h": 44,
+        "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 1px, rgb(84, 47, 156) 0px 0px 0px 3px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+        "outline": "solid 2px rgba(0, 0, 0, 0)",
+        "focusVisible": true
+      },
+      "hits": [
+        {
+          "name": "Chapter 2",
+          "x0": 53,
+          "x1": 97,
+          "y0": 49,
+          "y1": 93,
+          "w": 44,
+          "h": 44
+        },
+        {
+          "name": "챕터 선택",
+          "x0": 99,
+          "x1": 299,
+          "y0": 49,
+          "y1": 93,
+          "w": 200,
+          "h": 44
+        },
+        {
+          "name": "Chapter 4",
+          "x0": 301,
+          "x1": 345,
+          "y0": 49,
+          "y1": 93,
+          "w": 44,
+          "h": 44
+        },
+        {
+          "name": "본문",
+          "x0": 1065,
+          "x1": 1145,
+          "y0": 49,
+          "y1": 93,
+          "w": 80,
+          "h": 44
+        },
+        {
+          "name": "도서",
+          "x0": 1145,
+          "x1": 1227,
+          "y0": 49,
+          "y1": 93,
+          "w": 82,
+          "h": 44
+        }
+      ],
+      "overlaps": [],
+      "edge": {
+        "left": "SELECT",
+        "right": "SELECT",
+        "center": "SELECT",
+        "top": "SELECT",
+        "bottom": "SELECT"
+      },
+      "overflow": {
+        "scrollW": 1280,
+        "clientW": 1280
+      },
+      "keyboardChange": [
+        "ch-4"
+      ],
+      "shot": {
+        "file": "D:\\workspace\\vocaflow-browse-source-bar\\output\\claude-team\\browse-source-bar-a11y\\pc-current-1280-select-focus.png",
+        "sha256": "803ae1d16cadbff2fa25a3f78fb5deafe52129653101da53447310a633d0ca6d"
+      },
+      "pageErrors": []
+    },
+    "current-1440": {
+      "tabReachedSelect": true,
+      "select": {
+        "w": 200,
+        "h": 44,
+        "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 1px, rgb(84, 47, 156) 0px 0px 0px 3px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+        "outline": "solid 2px rgba(0, 0, 0, 0)",
+        "focusVisible": true
+      },
+      "hits": [
+        {
+          "name": "Chapter 2",
+          "x0": 133,
+          "x1": 177,
+          "y0": 49,
+          "y1": 93,
+          "w": 44,
+          "h": 44
+        },
+        {
+          "name": "챕터 선택",
+          "x0": 179,
+          "x1": 379,
+          "y0": 49,
+          "y1": 93,
+          "w": 200,
+          "h": 44
+        },
+        {
+          "name": "Chapter 4",
+          "x0": 381,
+          "x1": 425,
+          "y0": 49,
+          "y1": 93,
+          "w": 44,
+          "h": 44
+        },
+        {
+          "name": "본문",
+          "x0": 1145,
+          "x1": 1225,
+          "y0": 49,
+          "y1": 93,
+          "w": 80,
+          "h": 44
+        },
+        {
+          "name": "도서",
+          "x0": 1225,
+          "x1": 1307,
+          "y0": 49,
+          "y1": 93,
+          "w": 82,
+          "h": 44
+        }
+      ],
+      "overlaps": [],
+      "edge": {
+        "left": "SELECT",
+        "right": "SELECT",
+        "center": "SELECT",
+        "top": "SELECT",
+        "bottom": "SELECT"
+      },
+      "overflow": {
+        "scrollW": 1440,
+        "clientW": 1440
+      },
+      "keyboardChange": [
+        "ch-4"
+      ],
+      "shot": {
+        "file": "D:\\workspace\\vocaflow-browse-source-bar\\output\\claude-team\\browse-source-bar-a11y\\pc-current-1440-select-focus.png",
+        "sha256": "4cfaea6783dbd9077d3553d449a9c605957d6b69cef7e8786abee20fb63d44d4"
+      },
+      "pageErrors": []
+    }
+  },
+  "at": "2026-11-02T10:12:05.184Z"
+}
