@@ -1,0 +1,246 @@
+{
+  "state": "/scriptquiz/play?text=… with texts read error (fetchQuizSession rejects)",
+  "css": "globals.css compiled with tailwind.config.ts (temp copy, absolute design-tokens paths)",
+  "scope_note": "static server-rendered HTML in chromium (no hydration); live server/Auth NOT_RUN",
+  "n_a": {
+    "navigation_progress": "n/a — single static notice; no multi-step flow or progress indicator exists in this state.",
+    "design_acceptance": "n/a — reuses the existing role=alert notice pattern of the same page verbatim (see design_system class equality); no new design to accept."
+  },
+  "results": {
+    "1280": {
+      "checks": {
+        "render": true,
+        "journey_interaction": true,
+        "states": true,
+        "accessibility": true,
+        "layout_pc": true,
+        "readability_hierarchy": true,
+        "design_system": true,
+        "visual_regression": true,
+        "page_errors": true
+      },
+      "measured": {
+        "render": {
+          "alertVisible": true,
+          "h1": "퀴즈를 불러오지 못했어요",
+          "p": "이 글의 퀴즈 정보를 읽지 못했어요. 잠시 뒤 다시 열어 주세요. 결과를 기록하지 않았어요.",
+          "linkText": "다른 퀴즈 고르기"
+        },
+        "states": {
+          "roleAlert": true,
+          "quizMounted": false,
+          "sampleShown": false,
+          "recordedClaim": true
+        },
+        "accessibility": {
+          "linkName": "다른 퀴즈 고르기",
+          "linkHeight": 47,
+          "linkWidth": 149.84375,
+          "min44": true,
+          "focusVisible": true,
+          "focusedOutline": "solid 2px rgb(15, 37, 64)",
+          "ringVisible": true,
+          "headingLevel": "H1"
+        },
+        "layout_pc": {
+          "pageOverflowX": 0,
+          "mainBox": {
+            "x": 352,
+            "y": 0,
+            "w": 576,
+            "h": 540
+          },
+          "allInside": true
+        },
+        "readability_hierarchy": {
+          "h1FontPx": 20,
+          "pFontPx": 14,
+          "h1Weight": "600",
+          "h1Above": true,
+          "pAboveLink": true,
+          "noClipH1": true,
+          "noClipP": true,
+          "wordBreak": "keep-all"
+        },
+        "geometry": {
+          "main": {
+            "x": 352,
+            "y": 0,
+            "w": 576,
+            "h": 540
+          },
+          "h1": {
+            "x": 376,
+            "y": 196,
+            "w": 233,
+            "h": 28
+          },
+          "link": {
+            "x": 376,
+            "y": 298,
+            "w": 150,
+            "h": 47
+          }
+        },
+        "classes": {
+          "main": "mx-auto flex min-h-[60vh] max-w-xl flex-col items-start justify-center gap-4 px-6 py-16 break-keep",
+          "h1": "text-xl font-semibold",
+          "link": "inline-flex min-h-[44px] items-center rounded-lg border px-5 py-3 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
+        },
+        "journey_interaction": {
+          "tabReachedLink": true,
+          "tabPresses": 1,
+          "href": "/scriptquiz",
+          "unfocusedOutline": "none"
+        },
+        "pageErrors": []
+      },
+      "baseline_auth_notice": {
+        "geometry": {
+          "main": {
+            "x": 352,
+            "y": 0,
+            "w": 576,
+            "h": 540
+          },
+          "h1": {
+            "x": 376,
+            "y": 206,
+            "w": 299,
+            "h": 28
+          },
+          "link": {
+            "x": 376,
+            "y": 287,
+            "w": 150,
+            "h": 47
+          }
+        },
+        "classes": {
+          "main": "mx-auto flex min-h-[60vh] max-w-xl flex-col items-start justify-center gap-4 px-6 py-16 break-keep",
+          "h1": "text-xl font-semibold",
+          "link": "inline-flex min-h-[44px] items-center rounded-lg border px-5 py-3 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
+        }
+      },
+      "pass": true
+    },
+    "1440": {
+      "checks": {
+        "render": true,
+        "journey_interaction": true,
+        "states": true,
+        "accessibility": true,
+        "layout_pc": true,
+        "readability_hierarchy": true,
+        "design_system": true,
+        "visual_regression": true,
+        "page_errors": true
+      },
+      "measured": {
+        "render": {
+          "alertVisible": true,
+          "h1": "퀴즈를 불러오지 못했어요",
+          "p": "이 글의 퀴즈 정보를 읽지 못했어요. 잠시 뒤 다시 열어 주세요. 결과를 기록하지 않았어요.",
+          "linkText": "다른 퀴즈 고르기"
+        },
+        "states": {
+          "roleAlert": true,
+          "quizMounted": false,
+          "sampleShown": false,
+          "recordedClaim": true
+        },
+        "accessibility": {
+          "linkName": "다른 퀴즈 고르기",
+          "linkHeight": 47,
+          "linkWidth": 149.84375,
+          "min44": true,
+          "focusVisible": true,
+          "focusedOutline": "solid 2px rgb(15, 37, 64)",
+          "ringVisible": true,
+          "headingLevel": "H1"
+        },
+        "layout_pc": {
+          "pageOverflowX": 0,
+          "mainBox": {
+            "x": 432,
+            "y": 0,
+            "w": 576,
+            "h": 540
+          },
+          "allInside": true
+        },
+        "readability_hierarchy": {
+          "h1FontPx": 20,
+          "pFontPx": 14,
+          "h1Weight": "600",
+          "h1Above": true,
+          "pAboveLink": true,
+          "noClipH1": true,
+          "noClipP": true,
+          "wordBreak": "keep-all"
+        },
+        "geometry": {
+          "main": {
+            "x": 432,
+            "y": 0,
+            "w": 576,
+            "h": 540
+          },
+          "h1": {
+            "x": 456,
+            "y": 196,
+            "w": 233,
+            "h": 28
+          },
+          "link": {
+            "x": 456,
+            "y": 298,
+            "w": 150,
+            "h": 47
+          }
+        },
+        "classes": {
+          "main": "mx-auto flex min-h-[60vh] max-w-xl flex-col items-start justify-center gap-4 px-6 py-16 break-keep",
+          "h1": "text-xl font-semibold",
+          "link": "inline-flex min-h-[44px] items-center rounded-lg border px-5 py-3 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
+        },
+        "journey_interaction": {
+          "tabReachedLink": true,
+          "tabPresses": 1,
+          "href": "/scriptquiz",
+          "unfocusedOutline": "none"
+        },
+        "pageErrors": []
+      },
+      "baseline_auth_notice": {
+        "geometry": {
+          "main": {
+            "x": 432,
+            "y": 0,
+            "w": 576,
+            "h": 540
+          },
+          "h1": {
+            "x": 456,
+            "y": 206,
+            "w": 299,
+            "h": 28
+          },
+          "link": {
+            "x": 456,
+            "y": 287,
+            "w": 150,
+            "h": 47
+          }
+        },
+        "classes": {
+          "main": "mx-auto flex min-h-[60vh] max-w-xl flex-col items-start justify-center gap-4 px-6 py-16 break-keep",
+          "h1": "text-xl font-semibold",
+          "link": "inline-flex min-h-[44px] items-center rounded-lg border px-5 py-3 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
+        }
+      },
+      "pass": true
+    }
+  },
+  "pass": true
+}

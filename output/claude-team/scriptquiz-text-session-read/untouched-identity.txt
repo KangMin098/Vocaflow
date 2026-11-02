@@ -1,0 +1,3 @@
+base=fa3848e05 (task start head); diff --quiet exit 0
+apps/web/src/components/game/scriptquiz/ScriptQuiz.tsx base_blob=94d386fcda1566d3fe31e65c0b80f02c16647dd2 worktree_blob=94d386fcda1566d3fe31e65c0b80f02c16647dd2
+apps/web/src/lib/scores/record-score.ts base_blob=5ab530261a640e422517a21f24f63fccf7073206 worktree_blob=5ab530261a640e422517a21f24f63fccf7073206
