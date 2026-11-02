@@ -1,0 +1,370 @@
+{
+  "url_origin": "http://127.0.0.1 (real node http server)",
+  "render": "actual LibraryScriptsResolve rendered in node (renderToStaticMarkup) with actual app CSS (globals.css + tailwind.config.ts); harness-only: React cache -> identity",
+  "sources": {
+    "src/app/(main)/library/scripts/[bookId]/page.tsx": "faac7ef1d7c98632585c805600d56b9779f4a5a88f69da7da1b548e6f708054a"
+  },
+  "gate": {
+    "states": "pass",
+    "render": "pass",
+    "readability_hierarchy": "pass",
+    "journey_interaction": "pass",
+    "accessibility": "pass",
+    "layout_pc": "pass",
+    "design_system": "pass",
+    "visual_regression": "pass",
+    "navigation_progress": {
+      "status": "n/a",
+      "reason": "single-screen failure state with no progress or multi-step navigation; the retry is a plain link to the same URL (no click-through performed in the harness)"
+    },
+    "design_acceptance": {
+      "status": "n/a",
+      "reason": "no new visual design: reuses the existing preview frame, Dispatches back link and --ju CTA tokens; no design spec/reference to accept against"
+    }
+  },
+  "checks": [
+    {
+      "category": "states",
+      "name": "error: redirect not taken, no getUser/startArticleLearning",
+      "status": "pass",
+      "detail": {
+        "redirects": [],
+        "getUser": 0,
+        "start": 0
+      }
+    },
+    {
+      "category": "states",
+      "name": "throw: redirect not taken, no getUser/startArticleLearning",
+      "status": "pass",
+      "detail": {
+        "redirects": [],
+        "getUser": 0,
+        "start": 0
+      }
+    },
+    {
+      "category": "states",
+      "name": "missing (no error): legacy redirect to /library/books/<id> kept",
+      "status": "pass",
+      "detail": [
+        "/library/books/267ef969-2a3a-4dc9-b6b7-a85246df543f"
+      ]
+    },
+    {
+      "category": "render",
+      "name": "1280 error: unavailable view rendered",
+      "status": "pass",
+      "detail": "Dispatches\n글을 불러오지 못했어요\n\n없는 글이라는 뜻이 아니에요. 잠시 뒤 다시 열어 주세요.\n\n이 글 다시 열기"
+    },
+    {
+      "category": "readability_hierarchy",
+      "name": "1280 error: heading then explanation then action",
+      "status": "pass",
+      "detail": "Dispatches\n글을 불러오지 못했어요\n\n없는 글이라는 뜻이 아니에요. 잠시 뒤 다시 열어 주세요.\n\n이 글 다시 열기"
+    },
+    {
+      "category": "states",
+      "name": "1280 error: not shown as 404 / not-found / empty",
+      "status": "pass",
+      "detail": null
+    },
+    {
+      "category": "journey_interaction",
+      "name": "1280 error: Tab reaches retry -> /library/scripts/<id>, prefetch off, Dispatches before it",
+      "status": "pass",
+      "detail": {
+        "order": [
+          "/library/scripts",
+          "/library/scripts/267ef969-2a3a-4dc9-b6b7-a85246df543f"
+        ],
+        "href": "/library/scripts/267ef969-2a3a-4dc9-b6b7-a85246df543f",
+        "prefetch": "false"
+      }
+    },
+    {
+      "category": "accessibility",
+      "name": "1280 error: retry focus ring visible, target >= 44px",
+      "status": "pass",
+      "detail": {
+        "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 2px, rgb(113, 75, 208) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+        "w": 131.71875,
+        "h": 44
+      }
+    },
+    {
+      "category": "layout_pc",
+      "name": "1280 error: no clipped text",
+      "status": "pass",
+      "detail": []
+    },
+    {
+      "category": "layout_pc",
+      "name": "1280 error: horizontal overflow 0",
+      "status": "pass",
+      "detail": {
+        "doc": 1280,
+        "vw": 1280
+      }
+    },
+    {
+      "category": "design_system",
+      "name": "1280 error: retry uses existing token CTA (--ju / --on-ju / --r-sm), back link same as preview Dispatches",
+      "status": "pass",
+      "detail": {
+        "cls": "inline-flex min-h-[44px] items-center rounded-[var(--r-sm)] bg-[var(--ju)] px-5 font-display text-[13px] font-[700] text-[var(--on-ju)] transition-colors duration-[var(--dur-normal)] hover:bg-[var(--ju-ink)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ju)] focus-visible:ring-offset-2",
+        "bg": "rgb(113, 75, 208)",
+        "color": "rgb(252, 249, 245)",
+        "backCls": "inline-flex min-h-11 items-center gap-2 rounded-[var(--r-sm)] px-3 font-display text-[12px] font-[600] text-[var(--t2)] transition-colors duration-[var(--dur-normal)] hover:bg-[var(--bg2)] hover:text-[var(--t1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--p)]"
+      }
+    },
+    {
+      "category": "render",
+      "name": "1280 throw: unavailable view rendered",
+      "status": "pass",
+      "detail": "Dispatches\n글을 불러오지 못했어요\n\n없는 글이라는 뜻이 아니에요. 잠시 뒤 다시 열어 주세요.\n\n이 글 다시 열기"
+    },
+    {
+      "category": "readability_hierarchy",
+      "name": "1280 throw: heading then explanation then action",
+      "status": "pass",
+      "detail": "Dispatches\n글을 불러오지 못했어요\n\n없는 글이라는 뜻이 아니에요. 잠시 뒤 다시 열어 주세요.\n\n이 글 다시 열기"
+    },
+    {
+      "category": "states",
+      "name": "1280 throw: not shown as 404 / not-found / empty",
+      "status": "pass",
+      "detail": null
+    },
+    {
+      "category": "journey_interaction",
+      "name": "1280 throw: Tab reaches retry -> /library/scripts/<id>, prefetch off, Dispatches before it",
+      "status": "pass",
+      "detail": {
+        "order": [
+          "/library/scripts",
+          "/library/scripts/267ef969-2a3a-4dc9-b6b7-a85246df543f"
+        ],
+        "href": "/library/scripts/267ef969-2a3a-4dc9-b6b7-a85246df543f",
+        "prefetch": "false"
+      }
+    },
+    {
+      "category": "accessibility",
+      "name": "1280 throw: retry focus ring visible, target >= 44px",
+      "status": "pass",
+      "detail": {
+        "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 2px, rgb(113, 75, 208) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+        "w": 131.71875,
+        "h": 44
+      }
+    },
+    {
+      "category": "layout_pc",
+      "name": "1280 throw: no clipped text",
+      "status": "pass",
+      "detail": []
+    },
+    {
+      "category": "layout_pc",
+      "name": "1280 throw: horizontal overflow 0",
+      "status": "pass",
+      "detail": {
+        "doc": 1280,
+        "vw": 1280
+      }
+    },
+    {
+      "category": "design_system",
+      "name": "1280 throw: retry uses existing token CTA (--ju / --on-ju / --r-sm), back link same as preview Dispatches",
+      "status": "pass",
+      "detail": {
+        "cls": "inline-flex min-h-[44px] items-center rounded-[var(--r-sm)] bg-[var(--ju)] px-5 font-display text-[13px] font-[700] text-[var(--on-ju)] transition-colors duration-[var(--dur-normal)] hover:bg-[var(--ju-ink)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ju)] focus-visible:ring-offset-2",
+        "bg": "rgb(113, 75, 208)",
+        "color": "rgb(252, 249, 245)",
+        "backCls": "inline-flex min-h-11 items-center gap-2 rounded-[var(--r-sm)] px-3 font-display text-[12px] font-[600] text-[var(--t2)] transition-colors duration-[var(--dur-normal)] hover:bg-[var(--bg2)] hover:text-[var(--t1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--p)]"
+      }
+    },
+    {
+      "category": "render",
+      "name": "1280 page errors 0",
+      "status": "pass",
+      "detail": []
+    },
+    {
+      "category": "render",
+      "name": "1440 error: unavailable view rendered",
+      "status": "pass",
+      "detail": "Dispatches\n글을 불러오지 못했어요\n\n없는 글이라는 뜻이 아니에요. 잠시 뒤 다시 열어 주세요.\n\n이 글 다시 열기"
+    },
+    {
+      "category": "readability_hierarchy",
+      "name": "1440 error: heading then explanation then action",
+      "status": "pass",
+      "detail": "Dispatches\n글을 불러오지 못했어요\n\n없는 글이라는 뜻이 아니에요. 잠시 뒤 다시 열어 주세요.\n\n이 글 다시 열기"
+    },
+    {
+      "category": "states",
+      "name": "1440 error: not shown as 404 / not-found / empty",
+      "status": "pass",
+      "detail": null
+    },
+    {
+      "category": "journey_interaction",
+      "name": "1440 error: Tab reaches retry -> /library/scripts/<id>, prefetch off, Dispatches before it",
+      "status": "pass",
+      "detail": {
+        "order": [
+          "/library/scripts",
+          "/library/scripts/267ef969-2a3a-4dc9-b6b7-a85246df543f"
+        ],
+        "href": "/library/scripts/267ef969-2a3a-4dc9-b6b7-a85246df543f",
+        "prefetch": "false"
+      }
+    },
+    {
+      "category": "accessibility",
+      "name": "1440 error: retry focus ring visible, target >= 44px",
+      "status": "pass",
+      "detail": {
+        "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 2px, rgb(113, 75, 208) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+        "w": 131.71875,
+        "h": 44
+      }
+    },
+    {
+      "category": "layout_pc",
+      "name": "1440 error: no clipped text",
+      "status": "pass",
+      "detail": []
+    },
+    {
+      "category": "layout_pc",
+      "name": "1440 error: horizontal overflow 0",
+      "status": "pass",
+      "detail": {
+        "doc": 1440,
+        "vw": 1440
+      }
+    },
+    {
+      "category": "design_system",
+      "name": "1440 error: retry uses existing token CTA (--ju / --on-ju / --r-sm), back link same as preview Dispatches",
+      "status": "pass",
+      "detail": {
+        "cls": "inline-flex min-h-[44px] items-center rounded-[var(--r-sm)] bg-[var(--ju)] px-5 font-display text-[13px] font-[700] text-[var(--on-ju)] transition-colors duration-[var(--dur-normal)] hover:bg-[var(--ju-ink)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ju)] focus-visible:ring-offset-2",
+        "bg": "rgb(113, 75, 208)",
+        "color": "rgb(252, 249, 245)",
+        "backCls": "inline-flex min-h-11 items-center gap-2 rounded-[var(--r-sm)] px-3 font-display text-[12px] font-[600] text-[var(--t2)] transition-colors duration-[var(--dur-normal)] hover:bg-[var(--bg2)] hover:text-[var(--t1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--p)]"
+      }
+    },
+    {
+      "category": "render",
+      "name": "1440 throw: unavailable view rendered",
+      "status": "pass",
+      "detail": "Dispatches\n글을 불러오지 못했어요\n\n없는 글이라는 뜻이 아니에요. 잠시 뒤 다시 열어 주세요.\n\n이 글 다시 열기"
+    },
+    {
+      "category": "readability_hierarchy",
+      "name": "1440 throw: heading then explanation then action",
+      "status": "pass",
+      "detail": "Dispatches\n글을 불러오지 못했어요\n\n없는 글이라는 뜻이 아니에요. 잠시 뒤 다시 열어 주세요.\n\n이 글 다시 열기"
+    },
+    {
+      "category": "states",
+      "name": "1440 throw: not shown as 404 / not-found / empty",
+      "status": "pass",
+      "detail": null
+    },
+    {
+      "category": "journey_interaction",
+      "name": "1440 throw: Tab reaches retry -> /library/scripts/<id>, prefetch off, Dispatches before it",
+      "status": "pass",
+      "detail": {
+        "order": [
+          "/library/scripts",
+          "/library/scripts/267ef969-2a3a-4dc9-b6b7-a85246df543f"
+        ],
+        "href": "/library/scripts/267ef969-2a3a-4dc9-b6b7-a85246df543f",
+        "prefetch": "false"
+      }
+    },
+    {
+      "category": "accessibility",
+      "name": "1440 throw: retry focus ring visible, target >= 44px",
+      "status": "pass",
+      "detail": {
+        "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 2px, rgb(113, 75, 208) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+        "w": 131.71875,
+        "h": 44
+      }
+    },
+    {
+      "category": "layout_pc",
+      "name": "1440 throw: no clipped text",
+      "status": "pass",
+      "detail": []
+    },
+    {
+      "category": "layout_pc",
+      "name": "1440 throw: horizontal overflow 0",
+      "status": "pass",
+      "detail": {
+        "doc": 1440,
+        "vw": 1440
+      }
+    },
+    {
+      "category": "design_system",
+      "name": "1440 throw: retry uses existing token CTA (--ju / --on-ju / --r-sm), back link same as preview Dispatches",
+      "status": "pass",
+      "detail": {
+        "cls": "inline-flex min-h-[44px] items-center rounded-[var(--r-sm)] bg-[var(--ju)] px-5 font-display text-[13px] font-[700] text-[var(--on-ju)] transition-colors duration-[var(--dur-normal)] hover:bg-[var(--ju-ink)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ju)] focus-visible:ring-offset-2",
+        "bg": "rgb(113, 75, 208)",
+        "color": "rgb(252, 249, 245)",
+        "backCls": "inline-flex min-h-11 items-center gap-2 rounded-[var(--r-sm)] px-3 font-display text-[12px] font-[600] text-[var(--t2)] transition-colors duration-[var(--dur-normal)] hover:bg-[var(--bg2)] hover:text-[var(--t1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--p)]"
+      }
+    },
+    {
+      "category": "render",
+      "name": "1440 page errors 0",
+      "status": "pass",
+      "detail": []
+    },
+    {
+      "category": "visual_regression",
+      "name": "1280: error and throw render identically",
+      "status": "pass",
+      "detail": {
+        "pc-1280-error.png": "4dcbeb734d69507a3fcf54b5b6fc7ef85cc61989ccf7324864d3234d378afdc9",
+        "pc-1280-throw.png": "4dcbeb734d69507a3fcf54b5b6fc7ef85cc61989ccf7324864d3234d378afdc9"
+      }
+    },
+    {
+      "category": "visual_regression",
+      "name": "1440: error and throw render identically",
+      "status": "pass",
+      "detail": {
+        "pc-1440-error.png": "3ff50ae1bb853c71c41ac09ba83fc1d515ecc0ed1cd33ed427c389a3441661f8",
+        "pc-1440-throw.png": "3ff50ae1bb853c71c41ac09ba83fc1d515ecc0ed1cd33ed427c389a3441661f8"
+      }
+    }
+  ],
+  "pass": 39,
+  "fail": 0,
+  "pc": {
+    "1280": {
+      "pc-1280-error.png": "4dcbeb734d69507a3fcf54b5b6fc7ef85cc61989ccf7324864d3234d378afdc9",
+      "pc-1280-throw.png": "4dcbeb734d69507a3fcf54b5b6fc7ef85cc61989ccf7324864d3234d378afdc9"
+    },
+    "1440": {
+      "pc-1440-error.png": "3ff50ae1bb853c71c41ac09ba83fc1d515ecc0ed1cd33ed427c389a3441661f8",
+      "pc-1440-throw.png": "3ff50ae1bb853c71c41ac09ba83fc1d515ecc0ed1cd33ed427c389a3441661f8"
+    }
+  },
+  "not_run": [
+    "real Supabase read / Auth (controlled doubles)",
+    "Next.js request pipeline and actual navigation on clicking retry",
+    "client hydration (static server HTML)"
+  ]
+}

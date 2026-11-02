@@ -1,0 +1,1 @@
+Correction (Root T-0418 review, nonblocking): the PC 1280/1440 captures pc-*-error.png / pc-*-throw.png were taken at viewport height 720 (run-harness.mjs:117 `height: 720`), not 900 as previously stated in evidence metadata. Not recaptured.

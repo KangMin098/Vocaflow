@@ -73,9 +73,14 @@ const LICENSE_LABEL: Record<string, string> = {
  * 조건을 RLS 와 **같게** 맞춘다(`published` + `copyright_safe_in_kr`). 갈라지면
  * 익명에게는 404 인 주소를 sitemap 이 광고하게 된다.
  */
-const articleOnce = cache(async (id: string): Promise<ArticleRow | null> => {
-  const supabase = (await createClient()) as unknown as SupabaseClient
-  const { data } = await supabase
+// 읽기 **실패**는 「글 아님」이 아니다 — 실패를 null 로 접으면 아래 도서 라우트 이동이 존재하는 글을 404 로 바꾸고,
+// 주소까지 바뀌어 새로고침으로도 돌아오지 못한다(T-0418). 실패는 따로 알리고 같은 주소로 다시 열게 한다.
+type ArticleRead = { status: 'ok'; row: ArticleRow } | { status: 'missing' } | { status: 'error' }
+
+const articleOnce = cache(async (id: string): Promise<ArticleRead> => {
+  try {
+    const supabase = (await createClient()) as unknown as SupabaseClient
+    const { data, error } = await supabase
     .from('library_articles')
     .select(
       'id, title, author, content, source, source_url, feed_label, published_at, ' +
@@ -85,8 +90,11 @@ const articleOnce = cache(async (id: string): Promise<ArticleRow | null> => {
     .eq('status', 'published')
     .eq('copyright_safe_in_kr', true)
     .maybeSingle()
-
-  return (data as ArticleRow | null) ?? null
+    if (error) return { status: 'error' }
+    return data ? { status: 'ok', row: data as unknown as ArticleRow } : { status: 'missing' }
+  } catch {
+    return { status: 'error' }
+  }
 })
 
 interface NextUpRow {
@@ -145,8 +153,9 @@ const vocabOnce = cache(async (articleId: string) => {
 })
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
-  const a = await articleOnce(params.bookId)
-  if (!a) return {}
+  const read = await articleOnce(params.bookId)
+  if (read.status !== 'ok') return {}
+  const a = read.row
 
   const by = a.author ? ` — ${a.author}` : ''
   const lead = (a.content ?? '').replace(/\s+/g, ' ').trim().slice(0, 150)
@@ -160,10 +169,13 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
 export default async function LibraryScriptsResolve({ params }: PageProps) {
   const id = params.bookId
-  const article = await articleOnce(id)
+  const read = await articleOnce(id)
 
+  // 읽기 실패 — 이동하지 않고(학습 시작 · 신원 조회도 하지 않는다) 같은 주소로 다시 여는 길만 둔다. 자동 재시도 없음.
+  if (read.status === 'error') return <ArticleUnavailable id={id} />
   // 글이 아니면 도서 라우트로 — 레거시 북마크를 보존한다.
-  if (!article) redirect(`/library/books/${id}`)
+  if (read.status === 'missing') redirect(`/library/books/${id}`)
+  const article = read.row
 
   const supabase = await createClient()
   const {
@@ -187,6 +199,39 @@ export default async function LibraryScriptsResolve({ params }: PageProps) {
   ])
 
   return <ArticlePreview a={article} isLoggedIn={!!user} nextUp={nextUp} vocab={vocab} />
+}
+
+function ArticleUnavailable({ id }: { id: string }) {
+  return (
+    <div className="article-reference catalog-detail-reference mx-auto flex w-full max-w-[720px] flex-col gap-5 px-4 py-6 md:px-6" data-testid="article-unavailable">
+      <div className="flex items-center justify-between gap-3">
+        <Link
+          href="/library/scripts"
+          className="inline-flex min-h-11 items-center gap-2 rounded-[var(--r-sm)] px-3 font-display text-[12px] font-[600] text-[var(--t2)] transition-colors duration-[var(--dur-normal)] hover:bg-[var(--bg2)] hover:text-[var(--t1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--p)]"
+        >
+          <ArrowLeft size={14} aria-hidden />
+          Dispatches
+        </Link>
+      </div>
+      <section className="flex flex-col items-start gap-3 rounded-[var(--r-md)] border border-[var(--bd)] bg-[var(--bg2)] p-5">
+        <h1 role="alert" className="m-0 break-keep font-display text-[18px] font-[700] text-[var(--t1)]">
+          글을 불러오지 못했어요
+        </h1>
+        <p className="m-0 break-keep font-body text-[13px] leading-relaxed text-[var(--t2)]">
+          없는 글이라는 뜻이 아니에요. 잠시 뒤 다시 열어 주세요.
+        </p>
+        {/* T-0418 E01 — 같은 주소의 next/link 는 라우터 캐시를 재사용해 새 조회 없이 같은 실패 화면에 머문다
+            (실측: 실제 next dev + 클릭/Enter 모두 library_articles 조회 0회). 문서 이동(<a>)으로 서버 렌더를 새로 받는다. */}
+        <a
+          href={`/library/scripts/${encodeURIComponent(id)}`}
+          data-testid="article-unavailable-retry"
+          className="inline-flex min-h-[44px] items-center rounded-[var(--r-sm)] bg-[var(--ju)] px-5 font-display text-[13px] font-[700] text-[var(--on-ju)] transition-colors duration-[var(--dur-normal)] hover:bg-[var(--ju-ink)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ju)] focus-visible:ring-offset-2"
+        >
+          이 글 다시 열기
+        </a>
+      </section>
+    </div>
+  )
 }
 
 function ArticlePreview({
