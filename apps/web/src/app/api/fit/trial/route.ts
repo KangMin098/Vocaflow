@@ -29,10 +29,20 @@ function deps(): TrialLinkDeps {
   }
 }
 
+/**
+ * 경계에서 표준 Request 하나로 바꾼다(T-0378). Next 14.2 NextRequest 는 127.0.0.1 요청의 req.url 을 localhost 로
+ * 정규화하지만 브라우저 Origin 은 127.0.0.1 그대로라, 엄격한 originAllowed 가 같은 출처를 bad_origin 으로 막았다.
+ * new Request(req) 는 원래 전송 URL · 메서드 · 헤더 · signal 을 유지하고 본문을 **옮긴다** — 본문은 사본에서 한 번만 읽힌다.
+ * 출처 규칙은 그대로다(예외 · 루프백 별칭 · Host/X-Forwarded 신뢰 없음).
+ */
+function nativeRequest(req: Request): Request {
+  return new Request(req)
+}
+
 export async function POST(req: Request): Promise<Response> {
-  return handleTrialLink(req, deps())
+  return handleTrialLink(nativeRequest(req), deps())
 }
 
 export async function GET(req: Request): Promise<Response> {
-  return handleTrialLink(req, deps())
+  return handleTrialLink(nativeRequest(req), deps())
 }
