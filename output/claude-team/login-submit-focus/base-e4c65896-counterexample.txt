@@ -1,0 +1,78 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+◇ injected env (0) from ..\..\.env.local // tip: ⌘ enable debugging { debug: true }
+◇ injected env (0) from .env.local // tip: ⌁ auth for agents [www.vestauth.com]
+
+[7m[1m[36m RUN [39m[22m[27m [36mv1.6.1[39m [90mD:/workspace/vocaflow-login-submit-focus/apps/web[39m
+
+[90mstdout[2m | src/app/(auth)/login/__tests__/login-submit-focus.test.tsx[22m[39m
+MEASURED {"error:focus-after-error":{"tag":"BODY","type":null,"text":"다시 만나서 반가워요로그인처음 오셨나요? 회원가입이메일 또는 비밀번호가 일치하지 않습니다이메일*비밀번호*비밀번호 찾기로그인안전한 인증 · 산업 표준 암호화","h":553,"w":1280,"outline":"none 3px"},"reject:focus-after-error":{"tag":"BODY","type":null,"text":"다시 만나서 반가워요로그인처음 오셨나요? 회원가입네트워크 연결을 확인해주세요이메일*비밀번호*비밀번호 찾기로그인안전한 인증 · 산업 표준 암호화","h":553,"w":1280,"outline":"none 3px"},"signup-link":{"tag":"A","type":null,"text":"회원가입","h":18,"w":56,"outline":"solid 2px"}}
+
+ [33m❯[39m src/app/(auth)/login/__tests__/login-submit-focus.test.tsx [2m ([22m[2m6 tests[22m [2m|[22m [31m4 failed[39m [2m|[22m [33m1 skipped[39m[2m)[22m[33m 3514[2mms[22m[39m
+[31m   [33m❯[31m src/app/(auth)/login/__tests__/login-submit-focus.test.tsx[2m > [22m로그인 제출 초점 · 중복 제출 · 회원가입 링크(마운트 · chromium · 실제 CSS)[2m > [22merror → 버튼에서 Enter 후 오류 배너가 떠도 초점은 제출 버튼(body 아님) · 초점 표시 · signIn 1회[39m
+[31m     → expected 'BODY' to be 'BUTTON' // Object.is equality[39m
+[31m   [33m❯[31m src/app/(auth)/login/__tests__/login-submit-focus.test.tsx[2m > [22m로그인 제출 초점 · 중복 제출 · 회원가입 링크(마운트 · chromium · 실제 CSS)[2m > [22mreject → 버튼에서 Enter 후 오류 배너가 떠도 초점은 제출 버튼(body 아님) · 초점 표시 · signIn 1회[39m
+[31m     → expected 'BODY' to be 'BUTTON' // Object.is equality[39m
+[31m   [33m❯[31m src/app/(auth)/login/__tests__/login-submit-focus.test.tsx[2m > [22m로그인 제출 초점 · 중복 제출 · 회원가입 링크(마운트 · chromium · 실제 CSS)[2m > [22mhold → 버튼 Enter 두 번 + 비밀번호 칸 Enter 에도 signIn 정확히 1회 · 진행 중 aria-disabled=true, 끝나면 해제 · 이동 1회[39m
+[31m     → expected null to be 'true' // Object.is equality[39m
+[31m   [33m❯[31m src/app/(auth)/login/__tests__/login-submit-focus.test.tsx[2m > [22m로그인 제출 초점 · 중복 제출 · 회원가입 링크(마운트 · chromium · 실제 CSS)[2m > [22m헤더 「회원가입」 링크 — 44px · Tab 초점 표시 · href 는 복귀 경로를 싣는다[39m
+[31m     → expected 18 to be greater than or equal to 44[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[1m[7m Failed Tests 4 [27m[22m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/app/(auth)/login/__tests__/login-submit-focus.test.tsx[2m > [22m로그인 제출 초점 · 중복 제출 · 회원가입 링크(마운트 · chromium · 실제 CSS)[2m > [22merror → 버튼에서 Enter 후 오류 배너가 떠도 초점은 제출 버튼(body 아님) · 초점 표시 · signIn 1회
+[31m[1m[7m FAIL [27m[22m[39m src/app/(auth)/login/__tests__/login-submit-focus.test.tsx[2m > [22m로그인 제출 초점 · 중복 제출 · 회원가입 링크(마운트 · chromium · 실제 CSS)[2m > [22mreject → 버튼에서 Enter 후 오류 배너가 떠도 초점은 제출 버튼(body 아님) · 초점 표시 · signIn 1회
+[31m[1mAssertionError[22m: expected 'BODY' to be 'BUTTON' // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- BUTTON[39m
+[31m+ BODY[39m
+
+[36m [2m❯[22m src/app/(auth)/login/__tests__/login-submit-focus.test.tsx:[2m176:21[22m[39m
+    [90m174| [39m      measured[[32m`[39m[36m${[39mplan[36m}[39m[32m:focus-after-error`[39m] [33m=[39m f
+    [90m175| [39m      [34mexpect[39m([35mawait[39m p[33m.[39m[34mlocator[39m([32m'[role="alert"]'[39m)[33m.[39m[34mcount[39m())[33m.[39m[34mtoBeGreaterTha[39m…
+    [90m176| [39m      [34mexpect[39m(f[33m.[39mtag)[33m.[39m[34mtoBe[39m([32m'BUTTON'[39m)
+    [90m   | [39m                    [31m^[39m
+    [90m177| [39m      [34mexpect[39m(f[33m.[39mtype)[33m.[39m[34mtoBe[39m([32m'submit'[39m)
+    [90m178| [39m      [34mexpect[39m(f[33m.[39moutline[33m.[39m[34mstartsWith[39m([32m'none'[39m))[33m.[39m[34mtoBe[39m([35mfalse[39m)
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/app/(auth)/login/__tests__/login-submit-focus.test.tsx[2m > [22m로그인 제출 초점 · 중복 제출 · 회원가입 링크(마운트 · chromium · 실제 CSS)[2m > [22mhold → 버튼 Enter 두 번 + 비밀번호 칸 Enter 에도 signIn 정확히 1회 · 진행 중 aria-disabled=true, 끝나면 해제 · 이동 1회
+[31m[1mAssertionError[22m: expected null to be 'true' // Object.is equality[39m
+
+[32m- Expected:[39m 
+"true"
+
+[31m+ Received:[39m 
+null
+
+[36m [2m❯[22m src/app/(auth)/login/__tests__/login-submit-focus.test.tsx:[2m194:59[22m[39m
+    [90m192| [39m    [35mawait[39m p[33m.[39m[34mwaitForTimeout[39m([34m200[39m)
+    [90m193| [39m    [34mexpect[39m([35mawait[39m [34msignIns[39m(p))[33m.[39m[34mtoBe[39m([34m1[39m)
+    [90m194| [39m    [34mexpect[39m([35mawait[39m [34msubmit[39m(p)[33m.[39m[34mgetAttribute[39m([32m'aria-disabled'[39m))[33m.[39m[34mtoBe[39m([32m'true'[39m)
+    [90m   | [39m                                                          [31m^[39m
+    [90m195| [39m    [35mawait[39m p[33m.[39m[34mevaluate[39m(() [33m=>[39m (globalThis [35mas[39m unknown [35mas[39m { __release[33m:[39m () [33m=[39m…
+    [90m196| [39m    [35mawait[39m [34muntil[39m([35masync[39m () [33m=>[39m ([35mawait[39m [34mnav[39m(p))[33m.[39mlength [33m>[39m [34m0[39m)
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/app/(auth)/login/__tests__/login-submit-focus.test.tsx[2m > [22m로그인 제출 초점 · 중복 제출 · 회원가입 링크(마운트 · chromium · 실제 CSS)[2m > [22m헤더 「회원가입」 링크 — 44px · Tab 초점 표시 · href 는 복귀 경로를 싣는다
+[31m[1mAssertionError[22m: expected 18 to be greater than or equal to 44[39m
+[36m [2m❯[22m src/app/(auth)/login/__tests__/login-submit-focus.test.tsx:[2m214:17[22m[39m
+    [90m212| [39m    [34mexpect[39m(f[33m.[39mtag)[33m.[39m[34mtoBe[39m([32m'A'[39m)
+    [90m213| [39m    [34mexpect[39m(f[33m.[39mtext)[33m.[39m[34mtoBe[39m([32m'회원가입'[39m)
+    [90m214| [39m    [34mexpect[39m(f[33m.[39mh)[33m.[39m[34mtoBeGreaterThanOrEqual[39m([34m44[39m)
+    [90m   | [39m                [31m^[39m
+    [90m215| [39m    [34mexpect[39m(f[33m.[39moutline[33m.[39m[34mstartsWith[39m([32m'none'[39m))[33m.[39m[34mtoBe[39m([35mfalse[39m)
+    [90m216| [39m    [34mexpect[39m([35mawait[39m link[33m.[39m[34mgetAttribute[39m([32m'href'[39m))[33m.[39m[34mtoContain[39m([32m'/signup'[39m)
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯[22m[39m
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m4 failed[39m[22m[2m | [22m[1m[32m1 passed[39m[22m[2m | [22m[33m1 skipped[39m[90m (6)[39m
+[2m   Start at [22m 18:53:39
+[2m   Duration [22m 5.55s[2m (transform 76ms, setup 0ms, collect 821ms, tests 3.51s, environment 0ms, prepare 266ms)[22m
+
+exit=1

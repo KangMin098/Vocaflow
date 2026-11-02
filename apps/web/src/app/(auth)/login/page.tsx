@@ -8,7 +8,7 @@
 import { AlertCircle, ArrowRight, Lock, Mail } from 'lucide-react'
 import Link from 'next/link'
 import { useRouter, useSearchParams } from 'next/navigation'
-import { Suspense, useState } from 'react'
+import { Suspense, useRef, useState } from 'react'
 
 import { Card } from '@/components/ui/Card'
 import { FormField } from '@/components/ui/FormField'
@@ -54,13 +54,18 @@ function LoginForm() {
 
   const passwordError = submitted && !password ? '비밀번호를 입력해주세요' : undefined
 
+  // 진행 중인 로그인 — 같은 프레임의 두 번째 Enter 는 loading state 가 바뀌기 전에 들어온다(T-0468)
+  const inflight = useRef(false)
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
+    if (inflight.current) return
     setSubmitted(true)
     setAuthError(null)
 
     if (!email || !password || !isValidEmail(email)) return
 
+    inflight.current = true
     setLoading(true)
 
     try {
@@ -104,6 +109,7 @@ function LoginForm() {
     } catch (err) {
       setAuthError(mapAuthError(err instanceof Error ? err.message : null))
     } finally {
+      inflight.current = false
       setLoading(false)
     }
   }
@@ -121,7 +127,7 @@ function LoginForm() {
         </h1>
         <p className="font-body text-sm text-t2">
           처음 오셨나요?{' '}
-          <Link href={loginUrlWithReturn(resolveReturnTo(searchParams), '/signup')} className="font-semibold text-p underline-offset-4 hover:underline">
+          <Link href={loginUrlWithReturn(resolveReturnTo(searchParams), '/signup')} className="inline-flex min-h-[44px] items-center font-semibold text-p underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--p)]">
             회원가입
           </Link>
         </p>
@@ -192,8 +198,9 @@ function LoginForm() {
         {/* CTA */}
         <button
           type="submit"
-          disabled={loading}
-          className={`group relative mt-s-2 flex h-12 w-full items-center justify-center gap-s-2 rounded-md bg-p font-display text-sm font-semibold tracking-[-0.005em] text-[var(--on-p)] shadow-sm transition-all duration-normal hover:bg-p-hover hover:shadow-md active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60`}
+          // disabled 는 누른 버튼에서 키보드 초점을 빼앗아 body 로 떨어뜨린다(T-0468) — 중복 제출은 handleSubmit 의 inflight 가 막는다
+          aria-disabled={loading || undefined}
+          className={`group relative mt-s-2 flex h-12 w-full items-center justify-center gap-s-2 rounded-md bg-p font-display text-sm font-semibold tracking-[-0.005em] text-[var(--on-p)] shadow-sm transition-all duration-normal hover:bg-p-hover hover:shadow-md active:scale-[0.99] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--p)] aria-disabled:cursor-not-allowed aria-disabled:opacity-60`}
         >
           {loading ? (
             <>
