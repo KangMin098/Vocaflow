@@ -40,8 +40,19 @@ import {
  * - 실패 + goalRejected = 목표 쪽 거부 · 설치 전 — 서버는 행을 남기지 않는다. 다시 고르게 한다(묶지 않은 제출로 바꾸지 않는다)
  */
 export type ArticlePracticeGradeResult =
-  | (DcpGradeOk & { goalBinding?: { state: 'confirmed'; goal: ArticleGoalSelection } | { state: 'unconfirmed' } })
-  | (DcpGradeFailed & { goalRejected?: ArticleGoalRejection })
+  | (DcpGradeOk & {
+      goalBinding?: { state: 'confirmed'; goal: ArticleGoalSelection } | { state: 'unconfirmed' }
+      /**
+       * Core 2 — 이 답의 지난 기록(영수증). 응답의 receipt.attemptId 가 같은 응답의 attempt_id 와 정확히 같을 때만 있다.
+       * 없으면(구 제출 경로 · 영수증 없는 응답) 기록 링크 · 「기록됨」 을 말하지 않는다.
+       */
+      receipt?: { attemptId: string }
+    })
+  | (DcpGradeFailed & {
+      goalRejected?: ArticleGoalRejection
+      /** Core 2 — 보인 문항이 그 사이 바뀌어 서버가 채점 · 기록 없이 거부했다. 같은 답을 다시 보내지 말고 문항을 다시 연다 */
+      presentationChanged?: true
+    })
 
 /**
  * 「단어를 몰랐어요」 의 단어 출처 — 서버가 정한다(클라이언트가 기사 · 세트를 지정하지 않는다).
@@ -107,15 +118,56 @@ function depsFor(client: SupabaseClient): ArticlePracticeDeps {
 }
 
 async function candidates(client: SupabaseClient, articleId: string): Promise<ArticlePracticeLoad> {
+  return (await fetchCandidates(client, articleId)).load
+}
+
+/**
+ * 후보 조회 — 화면 행과 함께, Core 2 영수증 제출(p_presented)에 넣을 **받은 그대로의 payload 객체**를 문항 id 로 남긴다.
+ * 서버가 잠금 아래 현재 제시와 jsonb 로 그대로 비교하므로 고쳐 쓰거나 다시 조립하지 않는다.
+ */
+async function fetchCandidates(client: SupabaseClient, articleId: string): Promise<{ load: ArticlePracticeLoad; presented: Map<string, unknown> }> {
+  const presented = new Map<string, unknown>()
   const { data, error } = await client.rpc('article_practice_items', { p_article_id: articleId })
   if (error) {
     // PostgREST: 없는 함수 → PGRST202 / 42883. 설치 대기를 「문항 없음」 과 섞지 않는다.
     const code = (error as { code?: string }).code
-    return { ok: false, reason: code === 'PGRST202' || code === '42883' ? 'not_installed' : 'query_failed' }
+    return { load: { ok: false, reason: code === 'PGRST202' || code === '42883' ? 'not_installed' : 'query_failed' }, presented }
+  }
+  if (Array.isArray(data)) {
+    for (const r of data) {
+      const row = r as { id?: unknown; payload?: unknown } | null
+      if (row && typeof row.id === 'string' && row.payload && typeof row.payload === 'object' && !Array.isArray(row.payload)) presented.set(row.id, row.payload)
+    }
   }
   const items = keepCentralMeaningRows(data).map(toDcpChoiceItem)
-  if (items.length === 0) return { ok: false, reason: 'no_items' }
-  return { ok: true, textId: '', ownerId: '', items, vocab: { kind: 'unknown' }, readingText: null }
+  if (items.length === 0) return { load: { ok: false, reason: 'no_items' }, presented }
+  return { load: { ok: true, textId: '', ownerId: '', items, vocab: { kind: 'unknown' }, readingText: null }, presented }
+}
+
+/** PostgREST 의 「없는 함수」 — 실행 전에 거부되므로 쓰기가 일어나지 않았다(이 경우에만 다른 경로를 고려한다) */
+function isMissingFunction(error: unknown): boolean {
+  const code = (error as { code?: unknown } | null)?.code
+  return code === 'PGRST202' || code === '42883'
+}
+
+/** 영수증 제출의 「보인 문항이 바뀜」 — 전체 롤백(행 없음) */
+function isPresentationChanged(error: unknown): boolean {
+  const message = (error as { message?: unknown } | null)?.message
+  return typeof message === 'string' && message.includes('Presentation changed')
+}
+
+const RECEIPTED_FAILED_COPY = '제출을 처리하지 못해 이 답은 저장되지 않았어요. 다시 제출해 주세요.'
+const PRESENTATION_CHANGED_COPY = '문항이 그 사이 바뀌었어요. 이 답은 저장되지 않았어요. 글을 다시 열어 바뀐 문항으로 풀어 주세요.'
+
+/** 같은 응답의 receipt.attemptId 가 attempt_id 와 정확히 같을 때만 기록 링크를 단다 */
+function withReceipt(result: DcpGradeResult, data: unknown): ArticlePracticeGradeResult {
+  if (!result.ok || !result.attemptId) return result
+  const r = (data as { receipt?: unknown } | null)?.receipt
+  const ok =
+    r !== null && typeof r === 'object' && !Array.isArray(r) &&
+    Object.keys(r).length === 1 && typeof (r as { attemptId?: unknown }).attemptId === 'string' &&
+    (r as { attemptId: string }).attemptId === result.attemptId
+  return ok ? { ...result, receipt: { attemptId: result.attemptId } } : result
 }
 
 export async function loadArticlePractice(articleId: string): Promise<ArticlePracticeLoad> {
@@ -200,37 +252,46 @@ export async function submitArticlePractice(
   const access = await checkArticlePracticeAccess(context.articleId, deps)
   if (!access.ok) return { ok: false, error: '이 글의 연습을 지금 열 수 없어요.' }
   if (access.textId !== context.textId) return { ok: false, error: '처음 연 글과 다른 글이에요. 글을 다시 열어 주세요.' }
-  const c = await candidates(client, access.articleId)
+  const { load: c, presented: presentedById } = await fetchCandidates(client, access.articleId)
   const matchedItem = c.ok ? c.items.find((i) => i.id === itemId) : undefined
   if (!matchedItem) return { ok: false, error: '이 문항은 지금 이 글의 연습이 아니에요.' }
+  // Core 2 — 이 학습자에게 보인(지금 서버가 준) 그 문항 payload 그대로
+  const presented = presentedById.get(matchedItem.id)
+  if (presented === undefined) return { ok: false, error: '이 문항은 지금 이 글의 연습이 아니에요.' }
   // 제출은 서버 wrapper(submit_article_practice, 제안 SQL)가 같은 트랜잭션에서 행을 잠그고 현재성을 다시 본 뒤
   // 기존 grade_dcp_item 에 넘긴다 — 앱의 사전 조회만으로는 조회와 채점 사이 판본 변경을 막지 못한다.
+  const base = { p_article_id: access.articleId, p_text_id: access.textId, p_item_id: itemId, p_choice: choice }
   if (selected === null) {
-    const { data, error } = await client.rpc('submit_article_practice', {
-      p_article_id: access.articleId,
-      p_text_id: access.textId,
-      p_item_id: itemId,
-      p_choice: choice,
-    })
+    // Core 2 — 영수증을 함께 남기는 제출(제안 · 미설치일 수 있음). 함수가 **없을 때만**(실행 전 거부 · 쓰기 없음) 기존 4인자 제출로 간다.
+    //   그 밖의 오류는 쓰기가 있었을 수도 있으므로 다른 경로로 다시 보내지 않는다.
+    const rec = await client.rpc('submit_article_practice_receipted', { ...base, p_presented: presented })
+    if (!rec.error) return withReceipt(withEvidence(readGradeReceipt(rec.data), access.articleId, matchedItem), rec.data)
+    if (isPresentationChanged(rec.error)) return { ok: false, error: PRESENTATION_CHANGED_COPY, presentationChanged: true }
+    // 함수가 있는데 올린 오류 — 한 트랜잭션 전체가 되돌려져 행이 없다. 기존 경로로 다시 보내지 않고, 영어 원문 대신 저장 안 됨을 말한다
+    if (!isMissingFunction(rec.error)) return { ok: false, error: RECEIPTED_FAILED_COPY }
+    const { data, error } = await client.rpc('submit_article_practice', base)
     if (error) return { ok: false, error: error.message }
+    // 기존 경로 — 영수증 없음(기록 링크 · 「기록됨」 을 말하지 않는다)
     return withEvidence(readGradeReceipt(data), access.articleId, matchedItem)
   }
-  // 고른 목표가 있을 때만 — 검토된 wrapper 하나만 부른다. 실패 · 미설치여도 묶지 않은 제출 · 다른 목표로 다시 보내지 않는다(자동 재시도 없음)
-  const { data, error } = await client.rpc('submit_article_practice_with_goal', {
-    p_article_id: access.articleId,
-    p_text_id: access.textId,
-    p_item_id: itemId,
-    p_choice: choice,
-    p_goal_id: selected.goalId,
-    p_goal_revision: selected.revision,
-  })
-  if (error) {
-    // wrapper 가 올린 오류는 한 트랜잭션 전체를 되돌린다(행 없음) — 목표와 무관한 사유('Grade receipt invalid' · 'Bad request' …)도
-    //   영어 원문을 보이지 않고 「저장되지 않았어요 · 다시 고르기」 로 돌려보낸다(P3a)
-    const rejected = classifyGoalSubmitError(error) ?? 'unavailable'
+  // 고른 목표가 있을 때만 — 검토된 wrapper 만 부른다. 실패 · 미설치여도 묶지 않은 제출 · 다른 목표로 다시 보내지 않는다(자동 재시도 없음)
+  const goalArgs = { ...base, p_goal_id: selected.goalId, p_goal_revision: selected.revision }
+  let res = await client.rpc('submit_article_practice_with_goal_receipted', { ...goalArgs, p_presented: presented })
+  let receipted = true
+  if (res.error && isMissingFunction(res.error)) {
+    // 영수증 wrapper 만 없다(실행 전 거부 · 쓰기 없음) — 같은 목표 wrapper 로(영수증 없이). 그것도 없으면 아래에서 「설치 전」
+    res = await client.rpc('submit_article_practice_with_goal', goalArgs)
+    receipted = false
+  }
+  if (res.error) {
+    if (receipted && isPresentationChanged(res.error)) return { ok: false, error: PRESENTATION_CHANGED_COPY, presentationChanged: true }
+    // 전체 롤백 — 목표와 무관한 사유도 원문 대신 「저장되지 않았어요 · 다시 고르기」(P3a)
+    const rejected = classifyGoalSubmitError(res.error) ?? 'unavailable'
     return { ok: false, error: GOAL_REJECTION_COPY[rejected], goalRejected: rejected }
   }
-  const receipt = withEvidence(readGradeReceipt(data), access.articleId, matchedItem)
+  const data = res.data
+  const graded = withEvidence(readGradeReceipt(data), access.articleId, matchedItem)
+  const receipt = receipted ? withReceipt(graded, data) : graded
   if (!receipt.ok) return receipt
   // 같은 응답(같은 시도 영수증)이 보낸 그 목표 · 판을 돌려줄 때만 목표를 말한다
   return { ...receipt, goalBinding: goalEchoMatches(data, selected) ? { state: 'confirmed', goal: { goalId: selected.goalId, revision: selected.revision } } : { state: 'unconfirmed' } }

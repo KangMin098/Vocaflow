@@ -165,6 +165,42 @@ const BTN =
   'inline-flex min-h-[44px] items-center self-start rounded-[var(--r-md)] border border-[var(--bd)] bg-[var(--bg)] px-4 font-display text-[13px] font-[700] text-[var(--t1)] transition-colors hover:bg-[var(--bg2)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--p)] disabled:cursor-not-allowed disabled:opacity-60'
 const STATUS = 'break-keep font-body text-[13px] leading-relaxed text-[var(--t2)]'
 
+/**
+ * Core 2 — 이 답의 지난 기록 링크. 같은 성공 응답의 receipt.attemptId 가 그 응답의 attemptId 와 정확히 같을 때만 단다
+ * (서버 action 이 이미 확인한 값을 화면에서 한 번 더 대조한다). 영수증 없는 기존 제출에는 링크 · 「기록됨」 이 없다.
+ */
+export function receiptHrefFor(res: { ok: boolean; attemptId?: string | null; receipt?: { attemptId?: unknown } } | null | undefined): string | null {
+  if (!res || !res.ok || typeof res.attemptId !== 'string' || !res.attemptId) return null
+  const id = res.receipt?.attemptId
+  return typeof id === 'string' && id === res.attemptId ? `/practice/receipt/${encodeURIComponent(id)}` : null
+}
+
+/** Core 2 — 보인 문항이 바뀌어 거부됨: 플레이어 대신 이 안내로 초점을 한 번 옮기고(body 로 빠지지 않게) 다시 열기만 둔다 */
+function PresentationChangedNotice({ articleId }: { articleId: string }) {
+  const ref = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    ref.current?.focus({ preventScroll: true })
+  }, [])
+  return (
+    <div ref={ref} tabIndex={-1} className="flex flex-col gap-3 rounded-[var(--r-lg)] border border-[var(--bd)] bg-[var(--bg)] p-5 focus:outline-none" role="alert" data-testid="article-presentation-changed">
+      <p className="break-keep font-body text-[13.5px] leading-relaxed text-[var(--t1)]">
+        문항이 그 사이 바뀌었어요. 이 답은 저장되지 않았어요. 글을 다시 열어 바뀐 문항으로 풀어 주세요.
+      </p>
+      <a href={`/practice/article/${encodeURIComponent(articleId)}`} className={BTN} data-testid="article-presentation-reload">
+        연습 다시 열기
+      </a>
+    </div>
+  )
+}
+
+function ReceiptLink({ href }: { href: string }) {
+  return (
+    <Link href={href} prefetch={false} className={BTN} data-testid="article-receipt-link">
+      이 답의 기록 보기
+    </Link>
+  )
+}
+
 function GoalPicker({
   load,
   ownerId,
@@ -329,6 +365,9 @@ export function ArticlePracticeBridge({
   // 이 연습(고른 선택 하나)에서 이미 채점 · 저장된 답 수 — 거부 안내에서 앞선 답이 저장됐음을 말한다(P3d)
   const savedCount = useRef<{ token: string; n: number }>({ token: '', n: 0 })
   const [binding, setBinding] = useState<{ key: string; attemptId: string | null; state: 'confirmed' | 'unconfirmed' } | null>(null)
+  // Core 2 — 지금 피드백 중인 답의 기록 링크 · 보인 문항이 바뀌어 거부된 상태(같은 답을 다시 보내지 않고 다시 열게 한다)
+  const [receiptLink, setReceiptLink] = useState<{ key: string; attemptId: string | null; href: string | null } | null>(null)
+  const [presentationChanged, setPresentationChanged] = useState<string | null>(null)
   const effective = choice && choice.key === materialKey ? choice.value : null
   const scopeToken = goalMode ? `${materialKey}@${effective ? choiceId(effective) : '-'}` : materialKey
   const current = useRef(scopeToken)
@@ -370,6 +409,8 @@ export function ArticlePracticeBridge({
       </div>
     )
   }
+  if (presentationChanged === materialKey) return <PresentationChangedNotice articleId={articleId} />
+
   if (goalMode && effective === null) {
     return (
       <GoalPicker
@@ -393,6 +434,8 @@ export function ArticlePracticeBridge({
   const baseGrade = makeArticleGrade({ articleId, textId, ownerId }, guard, submit, goal, () => current.current === myToken)
   const grade = async (itemId: string, answer: Record<string, unknown>) => {
     const res = await baseGrade(itemId, answer)
+    // Core 2 — 보인 문항이 바뀌어 거부됨: 같은 답을 다시 보내지 않게 플레이어를 내리고 다시 열기만 둔다
+    if (!res.ok && 'presentationChanged' in res && res.presentationChanged && current.current === myToken) setPresentationChanged(materialKey)
     // 목표 쪽 거부 · 설치 전 — 이 답은 저장되지 않았다. 묶지 않고 다시 보내지 않고, 학습자가 목표를 다시 고르게 한다
     if (!res.ok && 'goalRejected' in res && res.goalRejected && current.current === myToken) {
       const earlier = savedCount.current.token === myToken ? savedCount.current.n : 0
@@ -409,7 +452,8 @@ export function ArticlePracticeBridge({
   const goalText = goalRevision ? goalWording(goalRevision) : '고른 목표'
   const attribution = goal && binding && binding.key === materialKey ? <GoalAttribution state={binding.state} wording={goalText} /> : null
   const reference = readingText ? <ArticleReadingReference text={readingText} /> : null
-  const after = attribution || reference ? <>{attribution}{reference}</> : undefined
+  const receiptNode = receiptLink && receiptLink.key === materialKey && receiptLink.href ? <ReceiptLink href={receiptLink.href} /> : null
+  const after = attribution || reference || receiptNode ? <>{attribution}{receiptNode}{reference}</> : undefined
 
   const player = (
     <DcpPlayer
@@ -419,8 +463,11 @@ export function ArticlePracticeBridge({
       grade={grade}
       onGraded={(_item, res) => {
         if (current.current === myToken) savedCount.current = { token: myToken, n: (savedCount.current.token === myToken ? savedCount.current.n : 0) + 1 }
+        if (current.current !== myToken) return
         const b = (res as { goalBinding?: { state: 'confirmed' | 'unconfirmed' } }).goalBinding
-        if (goal && b && current.current === myToken) setBinding({ key: materialKey, attemptId: res.attemptId, state: b.state })
+        if (goal && b) setBinding({ key: materialKey, attemptId: res.attemptId, state: b.state })
+        // 문항마다 새로 정한다 — 앞 문항의 링크가 다음 피드백에 남지 않는다
+        setReceiptLink({ key: materialKey, attemptId: res.attemptId, href: receiptHrefFor(res as { ok: true; attemptId: string | null; receipt?: { attemptId?: unknown } }) })
       }}
       backHref={`/text/${textId}`}
       backCta="읽던 글로"

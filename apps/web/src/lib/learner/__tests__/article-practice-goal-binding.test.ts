@@ -37,6 +37,8 @@ vi.mock('@/lib/supabase/server', () => ({
       st.rpcCalls.push({ fn, args })
       if (fn === 'get_chapter_content') return { data: BODY, error: null }
       if (fn === 'article_practice_items') return { data: [ROW], error: null }
+      // Core 1 세계: 영수증 wrapper(Core 2 제안)는 아직 없다 — 실행 전 거부(PGRST202), 쓰기 없음
+      if (fn === 'submit_article_practice_receipted' || fn === 'submit_article_practice_with_goal_receipted') return { data: null, error: { code: 'PGRST202', message: `Could not find the function public.${fn}` } }
       if (fn === 'submit_article_practice') return st.submit
       if (fn === 'submit_article_practice_with_goal') return st.withGoal
       return { data: null, error: { message: 'unexpected rpc' } }
@@ -71,6 +73,11 @@ describe('목표 없이 — 기존 4인자 제출 그대로', () => {
     const r = await submitArticlePractice(CTX, ITEM, { choice: 2 }, goal)
     expect(r).toEqual({ ok: true, correct: false, attemptId: GRADE.attempt_id, answerKey: GRADE.answer_key })
     expect(writes()).toEqual([{ fn: 'submit_article_practice', args: { p_article_id: ART, p_text_id: 'text-1', p_item_id: ITEM, p_choice: 2 } }])
+  })
+  it('영수증 wrapper 가 없으면(실행 전 거부) 그 확인 1회 뒤 기존 4인자로 — 영수증 없음', async () => {
+    const r = await submitArticlePractice(CTX, ITEM, { choice: 2 })
+    expect(st.rpcCalls.map((c) => c.fn).filter((f) => f.startsWith('submit_'))).toEqual(['submit_article_practice_receipted', 'submit_article_practice'])
+    expect(r).not.toHaveProperty('receipt')
   })
   it('3인자 호출(기존 화면)도 같다', async () => {
     await submitArticlePractice(CTX, ITEM, { choice: 4 })

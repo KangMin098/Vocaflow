@@ -19,6 +19,8 @@ const state = {
   submit: { data: { correct: true, attempt_id: '99999999-9999-4999-8999-999999999999', answer_key: null } as unknown, error: null as null | { message: string } },
   submitCalls: [] as unknown[],
   rpcCalls: [] as string[],
+  /** 영수증 wrapper 응답 — 없으면 설치 전(PGRST202) */
+  receipted: null as null | { data: unknown; error: unknown },
   textId: 'text-1',
   /** getUser 가 차례로 돌려줄 값(비면 user) — 관문 통과 뒤 계정 확인 실패를 만든다 */
   userSeq: [] as Array<string | null>,
@@ -55,6 +57,8 @@ vi.mock('@/lib/supabase/server', () => ({
           : query({ content: state.articleBody }),
     rpc: async (fn: string, args: unknown) => {
       state.rpcCalls.push(fn)
+      // T-0503 Core 2: 영수증 wrapper 는 아직 설치 전(제안) — 실행 전 거부(PGRST202 · 쓰기 없음) 뒤 기존 4인자로 간다
+      if (fn === 'submit_article_practice_receipted') return state.receipted ?? { data: null, error: { code: 'PGRST202', message: 'Could not find the function public.submit_article_practice_receipted' } }
       return fn === 'get_chapter_content' ? { data: state.textContent, error: null }
         : fn === 'submit_article_practice' ? (state.submitCalls.push(args), state.submit)
           : state.rpc
@@ -69,7 +73,7 @@ const CTX = { articleId: ART, textId: 'text-1', ownerId: 'user-me' }
 
 beforeEach(() => {
   state.rpcCalls = []
-  Object.assign(state, { user: 'user-me', status: 'active', textContent: BODY, articleBody: BODY, rpc: { data: [row], error: null }, profileError: null, submit: { data: { correct: true, attempt_id: '99999999-9999-4999-8999-999999999999', answer_key: null }, error: null }, submitCalls: [], textId: 'text-1', userSeq: [], set: null, setError: null, setQueries: [] })
+  Object.assign(state, { user: 'user-me', status: 'active', textContent: BODY, articleBody: BODY, rpc: { data: [row], error: null }, profileError: null, submit: { data: { correct: true, attempt_id: '99999999-9999-4999-8999-999999999999', answer_key: null }, error: null }, submitCalls: [], textId: 'text-1', userSeq: [], set: null, setError: null, setQueries: [], receipted: null })
 })
 
 describe('reviewed evidence is attached only after a valid Grass grade receipt', () => {
@@ -94,7 +98,7 @@ describe('reviewed evidence is attached only after a valid Grass grade receipt',
     expect(result.correct).toBe(correct)
     expect(result.reviewedEvidence).toEqual({ itemId: item, passageSha256: '91334324b439f35af83519e93a7d11231b9113cf3865b84937321d641735c3b1', passage: payload.passage, quotes: [payload.passage.slice(474, 615), payload.passage.slice(1127, 1248)] })
     expect(state.submitCalls).toHaveLength(1)
-    expect(state.rpcCalls).toEqual(['get_chapter_content', 'article_practice_items', 'submit_article_practice'])
+    expect(state.rpcCalls).toEqual(['get_chapter_content', 'article_practice_items', 'submit_article_practice_receipted', 'submit_article_practice'])
   })
   it('loader/pre-submit candidates never gain optional reference metadata', async () => {
     prepare()
@@ -305,7 +309,7 @@ describe('article reviewed choice adapter — getter와 같은 문항의 단일 
     const result = await submitArticlePractice(CTX, loaded.items[0].id, { choice: 3 })
     expect(result).toEqual({ ok: true, correct: true, attemptId: '99999999-9999-4999-8999-999999999999', answerKey: null })
     expect(state.submitCalls).toEqual([{ p_article_id: ART, p_text_id: 'text-1', p_item_id: ITEM, p_choice: 3 }])
-    expect(state.rpcCalls).toEqual(['get_chapter_content', 'article_practice_items', 'get_chapter_content', 'article_practice_items', 'submit_article_practice'])
+    expect(state.rpcCalls).toEqual(['get_chapter_content', 'article_practice_items', 'get_chapter_content', 'article_practice_items', 'submit_article_practice_receipted', 'submit_article_practice'])
   })
   it.each(['blank', 'content_match'] as const)('%s의 누락 · 문자열 · 범위 밖 선택은 서버 제출 전에 거부한다', async (type) => {
     state.rpc = { data: [{ ...row, type }], error: null }
@@ -505,7 +509,7 @@ describe('remaining reviewed annotations post-grade', () => {
     if (!result.ok) return
     expect(result.reviewedEvidence).toEqual({ itemId: item.itemId, passageSha256: item.passageSha256, passage: item.payload.passage, quotes: item.spans.map(([s, e]) => item.payload.passage.slice(s, e)) })
     expect(state.submitCalls).toHaveLength(1)
-    expect(state.rpcCalls).toEqual(['get_chapter_content', 'article_practice_items', 'submit_article_practice'])
+    expect(state.rpcCalls).toEqual(['get_chapter_content', 'article_practice_items', 'submit_article_practice_receipted', 'submit_article_practice'])
   })
   it.each(REMAINING_REVIEWED_ITEMS)('remaining reviewed $itemId loader has no early references', async item => {
     prepareRemaining(item)
@@ -610,7 +614,7 @@ describe('DishUp reviewed annotations post-grade', () => {
     if (!result.ok) return
     expect(result.reviewedEvidence).toEqual({ itemId: item.itemId, passageSha256: item.passageSha256, passage: item.payload.passage, quotes: item.spans.map(([s, e]) => item.payload.passage.slice(s, e)) })
     expect(state.submitCalls).toHaveLength(1)
-    expect(state.rpcCalls).toEqual(['get_chapter_content', 'article_practice_items', 'submit_article_practice'])
+    expect(state.rpcCalls).toEqual(['get_chapter_content', 'article_practice_items', 'submit_article_practice_receipted', 'submit_article_practice'])
   })
   it.each(DISHUP_REVIEWED_ITEMS)('DishUp $itemId loader exposes no support before submit', async item => {
     prepareDishUp(item)
@@ -648,5 +652,18 @@ describe('DishUp reviewed annotations post-grade', () => {
     expect(drifted).not.toHaveProperty('reviewedEvidence')
     prepareDishUp(item)
     expect(await submitArticlePractice(CTX, item.itemId, { choice: 2 })).not.toHaveProperty('reviewedEvidence')
+  })
+})
+
+describe('T-0503 Core 2 — 영수증 wrapper 확인은 「없는 함수」 일 때만 기존 경로로', () => {
+  it.each([
+    ['raise', { code: 'P0001', message: 'Item not available' }],
+    ['timeout', { code: '57014', message: 'canceling statement due to statement timeout' }],
+  ])('영수증 wrapper 가 있는데 오류(%s) → 기존 4인자로 다시 보내지 않고 저장 안 됨', async (_why, error) => {
+    state.receipted = { data: null, error }
+    const r = await submitArticlePractice(CTX, ITEM, { choice: 2 })
+    expect(r).toEqual({ ok: false, error: '제출을 처리하지 못해 이 답은 저장되지 않았어요. 다시 제출해 주세요.' })
+    expect(state.submitCalls).toHaveLength(0)
+    expect(state.rpcCalls).toEqual(['get_chapter_content', 'article_practice_items', 'submit_article_practice_receipted'])
   })
 })
