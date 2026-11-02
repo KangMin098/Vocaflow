@@ -1,0 +1,46 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+◇ injected env (0) from ..\..\.env.local // tip: ⌁ auth for agents [www.vestauth.com]
+◇ injected env (0) from .env.local // tip: ⌁ auth for agents [www.vestauth.com]
+
+[7m[1m[36m RUN [39m[22m[27m [36mv1.6.1[39m [90mD:/workspace/vocaflow-game-pool/apps/web[39m
+
+ [32m✓[39m src/components/pairflip/__tests__/hub-config-recovery.test.tsx [2m ([22m[2m14 tests[22m[2m)[22m[90m 90[2mms[22m[39m
+ [32m✓[39m src/components/hub/__tests__/game-pool-owned-unknown.test.tsx [2m ([22m[2m8 tests[22m[2m)[22m[90m 70[2mms[22m[39m
+[90mstderr[2m | src/components/hub/__tests__/game-pool-owned-unknown.test.tsx[2m > [22m[2mpairflip 허브 page — 총수 조회 실패를 0 으로 접지 않는다 (T-0417)[2m > [22m[2mcount 오류 → 「내 단어 0개 중」 없음, 「내 단어 중 10개」[22m[39m
+Warning: Received `true` for a non-boolean attribute `jsx`.
+
+If you want to write it to the DOM, pass a string instead: jsx="true" or jsx={value.toString()}.
+    at style
+    at div
+    at PairFlipMascot (D:\workspace\vocaflow-game-pool\apps\web\src\components\pairflip\PairFlipMascot.tsx:5:3)
+    at div
+    at aside
+    at div
+    at details
+    at div
+    at PairFlipHub (D:\workspace\vocaflow-game-pool\apps\web\src\components\pairflip\PairFlipHub.tsx:42:3)
+    at main
+    at div
+    at Screen (D:\workspace\vocaflow-game-pool\apps\web\src\components\ui\ios\Screen.tsx:26:3)
+Warning: Received `true` for a non-boolean attribute `global`.
+
+If you want to write it to the DOM, pass a string instead: global="true" or global={value.toString()}.
+    at style
+    at div
+    at PairFlipMascot (D:\workspace\vocaflow-game-pool\apps\web\src\components\pairflip\PairFlipMascot.tsx:5:3)
+    at div
+    at aside
+    at div
+    at details
+    at div
+    at PairFlipHub (D:\workspace\vocaflow-game-pool\apps\web\src\components\pairflip\PairFlipHub.tsx:42:3)
+    at main
+    at div
+    at Screen (D:\workspace\vocaflow-game-pool\apps\web\src\components\ui\ios\Screen.tsx:26:3)
+
+
+[2m Test Files [22m [1m[32m2 passed[39m[22m[90m (2)[39m
+[2m      Tests [22m [1m[32m22 passed[39m[22m[90m (22)[39m
+[2m   Start at [22m 16:10:49
+[2m   Duration [22m 7.58s[2m (transform 873ms, setup 0ms, collect 3.15s, tests 160ms, environment 1ms, prepare 1.07s)[22m
+

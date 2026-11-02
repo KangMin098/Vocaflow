@@ -1,0 +1,47 @@
+{
+  "state": "owned count read failed (error) — ownedTotal=null",
+  "css": "globals.css compiled with tailwind.config.ts (temp copy, absolute design-tokens paths)",
+  "results": {
+    "pairflip-1280": {
+      "panelVisible": true,
+      "headerText": "내 단어 중 10개 · 복습 임박순",
+      "falseZero": false,
+      "unknownCopy": true,
+      "panelOverflowX": 0,
+      "pageOverflowX": 0,
+      "pass": true
+    },
+    "pairflip-1440": {
+      "panelVisible": true,
+      "headerText": "내 단어 중 10개 · 복습 임박순",
+      "falseZero": false,
+      "unknownCopy": true,
+      "panelOverflowX": 0,
+      "pageOverflowX": 0,
+      "pass": true
+    },
+    "wordblitz-1280": {
+      "panelVisible": true,
+      "headerText": "내 단어 중 10개 · 복습 임박순",
+      "falseZero": false,
+      "unknownCopy": true,
+      "panelOverflowX": 0,
+      "pageOverflowX": 0,
+      "pass": true
+    },
+    "wordblitz-1440": {
+      "panelVisible": true,
+      "headerText": "내 단어 중 10개 · 복습 임박순",
+      "falseZero": false,
+      "unknownCopy": true,
+      "panelOverflowX": 0,
+      "pageOverflowX": 0,
+      "pass": true
+    }
+  },
+  "checks_na": {
+    "keyboard_focus": "n/a — this change adds no interactive element; the panel header is static text. Existing controls unchanged.",
+    "target_44px": "n/a — no new or altered touch target."
+  },
+  "pass": true
+}
