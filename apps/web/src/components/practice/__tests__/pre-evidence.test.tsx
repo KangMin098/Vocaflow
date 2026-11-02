@@ -22,10 +22,12 @@ const BANNED = ['최초 판단', '근거 정답', '정답 보기 전', '독립 �
 
 describe('preEvidenceSentences — 제목 · 주제만 · 지문만', () => {
   it('title · topic 은 문장 후보, 그 밖 · 한 문장 · 빈 지문은 null', () => {
-    expect(PRE_EVIDENCE_TYPES).toEqual(['title', 'topic'])
+    expect(PRE_EVIDENCE_TYPES).toEqual(['title', 'topic', 'blank', 'content_match'])
     expect(preEvidenceSentences('title', PASSAGE)).toEqual(['The bakery opens early.', 'People line up because the owner bakes by hand.'])
     expect(preEvidenceSentences('topic', PASSAGE)).toHaveLength(2)
-    for (const t of ['main_point', 'summary', 'blank', 'order', null]) expect(isPreEvidenceType(t)).toBe(false)
+    // T-0399 — 빈칸 · 내용 일치가 더해졌다. 그 밖의 유형은 그대로 없다
+    for (const t of ['main_point', 'summary', 'order', 'insert', 'implication', null]) expect(isPreEvidenceType(t)).toBe(false)
+    for (const t of ['blank', 'content_match']) expect(isPreEvidenceType(t)).toBe(true)
     expect(preEvidenceSentences('main_point', PASSAGE)).toBeNull()
     expect(preEvidenceSentences('title', 'One sentence only.')).toBeNull()
     expect(preEvidenceSentences('title', null)).toBeNull()

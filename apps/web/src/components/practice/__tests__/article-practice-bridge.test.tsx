@@ -85,10 +85,13 @@ describe('ArticlePracticeBridge', () => {
     expect(html).not.toContain('DO_NOT_EXPOSE')
     expect(html).not.toContain('answer_key')
     expect(html).not.toContain('data-testid="meaning-evidence"')
-    if (type === 'title' || type === 'topic') expect(html).toContain('data-testid="pre-evidence"')
-    else {
-      expect(html).not.toContain('data-testid="pre-evidence"')
-      expect(isMeaningEvidenceType(items[0].type)).toBe(false)
-    }
+    // T-0399 — 빈칸 · 내용 일치도 제출 전 선택적 짚기가 붙는다(예전 기대 not.toContain 을 의도적으로 바꿈).
+    // 후보는 이미 보이는 지문 문장 그대로(빈칸 ____ 유지 · 선택지 끼워 넣기 없음). 채점 뒤 중심 의미 관문은 그대로 거부한다.
+    expect(html).toContain('data-testid="pre-evidence"')
+    const pre = html.match(/data-testid="pre-evidence-list"[\s\S]*?<\/div>/)?.[0] ?? ''
+    expect(pre).toContain('Families can ____ food.')
+    expect(pre).toContain('They share a meal.')
+    for (const c of payload.choices) expect(pre).not.toContain(c)
+    if (type === 'blank' || type === 'content_match') expect(isMeaningEvidenceType(items[0].type)).toBe(false)
   })
 })
