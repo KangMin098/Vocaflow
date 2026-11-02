@@ -1,0 +1,183 @@
+{
+  "state": "/library/books signed-in, texts progress read error (progressUnavailable)",
+  "css": "globals.css compiled with tailwind.config.ts (temp copy, absolute design-tokens paths)",
+  "render_source": "real page.tsx + real AreaHero + real BooksExplorer via renderToStaticMarkup; Supabase/pagedSelect/word-set counts/comic catalog doubled; ComicHeroCard null",
+  "scope_note": "static SSR HTML in chromium (no hydration); live server/Auth NOT_RUN",
+  "n_a": {
+    "navigation_progress": "n/a — the note is a single static status line; no multi-step flow or progress indicator exists in this state.",
+    "design_acceptance": "n/a — no new design surface beyond a token-styled status line (design_system measures token use); the contract defines no design sign-off item."
+  },
+  "results": {
+    "1280": {
+      "checks": {
+        "render": true,
+        "journey_interaction": true,
+        "states": true,
+        "accessibility": true,
+        "layout_pc": true,
+        "readability_hierarchy": true,
+        "design_system": true,
+        "visual_regression": true,
+        "page_errors": true
+      },
+      "measured": {
+        "render": {
+          "noteVisible": true,
+          "text": "내 학습 진행을 불러오지 못했어요 — 진행이 사라진 게 아니에요. 아래 책들의 진행 표시는 지금 정확하지 않아요.",
+          "linkText": "다시 불러오기",
+          "catalogVisible": true
+        },
+        "states": {
+          "roleStatus": true,
+          "heroClaimsCount": false,
+          "privateErrorShown": false
+        },
+        "accessibility": {
+          "linkHeight": 44,
+          "linkWidth": 116.578125,
+          "min44": true,
+          "focusVisible": true,
+          "focusedBoxShadow": "rgb(255, 255, 255) 0px 0px 0px 2px, rgb(15, 37, 64) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+          "ringVisible": true,
+          "linkName": "다시 불러오기",
+          "isNativeAnchor": true
+        },
+        "layout_pc": {
+          "pageOverflowX": 0,
+          "noteOverflowX": 0,
+          "linkInsideNote": true,
+          "noteBelowHero": true
+        },
+        "readability_hierarchy": {
+          "paraFontPx": 13,
+          "paraNotClipped": true,
+          "wordBreak": "keep-all",
+          "paraColor": "rgba(26, 23, 20, 0.74)",
+          "tokenT2": "rgba(26, 23, 20, 0.74)"
+        },
+        "design_system": {
+          "noteBorderColor": "rgb(224, 219, 208)",
+          "tokenBd": "rgb(224, 219, 208)",
+          "noteBg": "rgb(251, 250, 246)",
+          "tokenBg": "rgb(251, 250, 246)",
+          "linkRadius": "2px",
+          "tokenRsm": "2px"
+        },
+        "noteBox": {
+          "x": 40,
+          "y": 843,
+          "w": 1200,
+          "h": 70
+        },
+        "heroClass": "tone-deep-green relative overflow-hidden rounded-[var(--r-2xl)] px-6 pt-8 text-[var(--t1)] md:px-12 md:pt-10 ",
+        "heroBox": {
+          "x": 40,
+          "y": 488,
+          "w": 1200,
+          "h": 355
+        },
+        "journey_interaction": {
+          "tabReachedReload": true,
+          "tabPresses": 13,
+          "href": "/library/books"
+        },
+        "pageErrors": []
+      },
+      "baseline_progress_ok_hero": {
+        "x": 40,
+        "y": 554,
+        "w": 1200,
+        "h": 355
+      },
+      "heroYDeltaVsBaseline": -66,
+      "heroYDeltaReason": "BooksExplorer rail omits its progress filter group (내 학습·내 서재·학습 중·완료) when no progress is known; BooksExplorer untouched",
+      "pass": true
+    },
+    "1440": {
+      "checks": {
+        "render": true,
+        "journey_interaction": true,
+        "states": true,
+        "accessibility": true,
+        "layout_pc": true,
+        "readability_hierarchy": true,
+        "design_system": true,
+        "visual_regression": true,
+        "page_errors": true
+      },
+      "measured": {
+        "render": {
+          "noteVisible": true,
+          "text": "내 학습 진행을 불러오지 못했어요 — 진행이 사라진 게 아니에요. 아래 책들의 진행 표시는 지금 정확하지 않아요.",
+          "linkText": "다시 불러오기",
+          "catalogVisible": true
+        },
+        "states": {
+          "roleStatus": true,
+          "heroClaimsCount": false,
+          "privateErrorShown": false
+        },
+        "accessibility": {
+          "linkHeight": 44,
+          "linkWidth": 116.578125,
+          "min44": true,
+          "focusVisible": true,
+          "focusedBoxShadow": "rgb(255, 255, 255) 0px 0px 0px 2px, rgb(15, 37, 64) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+          "ringVisible": true,
+          "linkName": "다시 불러오기",
+          "isNativeAnchor": true
+        },
+        "layout_pc": {
+          "pageOverflowX": 0,
+          "noteOverflowX": 0,
+          "linkInsideNote": true,
+          "noteBelowHero": true
+        },
+        "readability_hierarchy": {
+          "paraFontPx": 13,
+          "paraNotClipped": true,
+          "wordBreak": "keep-all",
+          "paraColor": "rgba(26, 23, 20, 0.74)",
+          "tokenT2": "rgba(26, 23, 20, 0.74)"
+        },
+        "design_system": {
+          "noteBorderColor": "rgb(224, 219, 208)",
+          "tokenBd": "rgb(224, 219, 208)",
+          "noteBg": "rgb(251, 250, 246)",
+          "tokenBg": "rgb(251, 250, 246)",
+          "linkRadius": "2px",
+          "tokenRsm": "2px"
+        },
+        "noteBox": {
+          "x": 40,
+          "y": 843,
+          "w": 1360,
+          "h": 70
+        },
+        "heroClass": "tone-deep-green relative overflow-hidden rounded-[var(--r-2xl)] px-6 pt-8 text-[var(--t1)] md:px-12 md:pt-10 ",
+        "heroBox": {
+          "x": 40,
+          "y": 488,
+          "w": 1360,
+          "h": 355
+        },
+        "journey_interaction": {
+          "tabReachedReload": true,
+          "tabPresses": 13,
+          "href": "/library/books"
+        },
+        "pageErrors": []
+      },
+      "baseline_progress_ok_hero": {
+        "x": 40,
+        "y": 554,
+        "w": 1360,
+        "h": 355
+      },
+      "heroYDeltaVsBaseline": -66,
+      "heroYDeltaReason": "BooksExplorer rail omits its progress filter group (내 학습·내 서재·학습 중·완료) when no progress is known; BooksExplorer untouched",
+      "pass": true
+    }
+  },
+  "pass": true
+}

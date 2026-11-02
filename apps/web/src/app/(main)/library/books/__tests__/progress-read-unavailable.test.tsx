@@ -1,0 +1,95 @@
+// apps/web/src/app/(main)/library/books/__tests__/progress-read-unavailable.test.tsx
+// T-0423 — 내 진행(texts · comic_read_progress) 조회 실패를 「모든 책 안 읽음」으로 접지 않는다.
+//   실제 /library/books page.tsx + 실제 AreaHero. 대역: Supabase 클라이언트(표마다 결과 통제) · pagedSelect ·
+//   단어장 수 · 만화 카탈로그 · 화면 밖 구성 요소. BooksExplorer 는 받은 header 와 books 상태만 그리는 대역.
+import { renderToStaticMarkup } from 'react-dom/server'
+import type { ReactNode } from 'react'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
+
+type Mode = 'ok' | 'error' | 'throw'
+const ctl = vi.hoisted(() => ({ user: 'u1' as string | null, texts: 'ok' as Mode, comic: 'ok' as Mode, reads: [] as string[] }))
+const BOOKS = [
+  { id: 'b1', title: 'Book One', chapter_count: 3, word_count: 1000 },
+  { id: 'b2', title: 'Book Two', chapter_count: 2, word_count: 800 },
+]
+const TEXTS = [
+  { id: 't1', library_book_id: 'b1', chapter_idx: 1, status: 'completed' },
+  { id: 't2', library_book_id: 'b1', chapter_idx: 2, status: 'in_progress' },
+]
+vi.mock('@/lib/supabase/server', () => ({
+  createClient: async () => ({
+    auth: { getUser: async () => ({ data: { user: ctl.user ? { id: ctl.user } : null }, error: null }) },
+    from(table: string) {
+      const res = (): unknown => {
+        ctl.reads.push(table)
+        const mode = table === 'texts' ? ctl.texts : table === 'comic_read_progress' ? ctl.comic : 'ok'
+        if (mode === 'throw') throw new Error(`controlled ${table} rejection`)
+        if (mode === 'error') return { data: null, error: { message: `PRIVATE_${table}_ERROR` } }
+        if (table === 'texts') return { data: TEXTS, error: null }
+        if (table === 'comic_read_progress') return { data: [{ library_book_id: 'b2', last_index: 5, panels_total: 10, completed_at: null }], error: null }
+        return { data: null, error: null }
+      }
+      const chain: Record<string, unknown> = {}
+      for (const m of ['select', 'eq', 'in', 'order', 'not', 'is', 'neq', 'limit']) chain[m] = () => chain
+      chain.maybeSingle = async () => res()
+      chain.then = (ok: (v: unknown) => unknown, bad?: (e: unknown) => unknown) => { try { return Promise.resolve(res()).then(ok, bad) } catch (e) { return Promise.reject(e).then(ok, bad) } }
+      return chain
+    },
+  }),
+}))
+vi.mock('@/lib/supabase/paged-select', () => ({ pagedSelect: async () => BOOKS.map((b) => ({ ...b })), pagedSelectIn: async () => [] }))
+vi.mock('@/lib/library/publish-gate', () => ({ applyBookCatalogGate: (q: unknown) => q }))
+vi.mock('@/lib/library/word-set-counts', () => ({ fetchPublishedBookWordSetCounts: async () => new Map() }))
+vi.mock('@/lib/comic/catalog', () => ({
+  fetchComicCatalog: async () => [{ bookId: 'b2', panelsTotal: 10, title: 'Book Two', coverUrl: null }],
+  comicBookIdsOf: () => new Set(['b2']),
+}))
+vi.mock('@/components/comic/ComicHeroCard', () => ({ ComicHeroCard: () => null }))
+vi.mock('@/components/library/browse/BooksExplorer', () => ({
+  BooksExplorer: ({ header, books }: { header: ReactNode; books: Array<{ id: string; enrollment_state?: string; progress_pct?: number }> }) => (
+    <div>
+      {header}
+      <ul data-testid="explorer-books">{books.map((b) => <li key={b.id} data-state={b.enrollment_state} data-pct={b.progress_pct}>{b.id}</li>)}</ul>
+    </div>
+  ),
+}))
+
+import Page from '../page'
+
+const html = async () => renderToStaticMarkup(await Page({ searchParams: {} } as never))
+beforeEach(() => { ctl.user = 'u1'; ctl.texts = 'ok'; ctl.comic = 'ok'; ctl.reads = [] })
+
+describe('/library/books — 진행 조회 실패 (T-0423)', () => {
+  for (const [which, mode] of [['texts', 'error'], ['texts', 'throw'], ['comic', 'error'], ['comic', 'throw']] as const) {
+    it(`${which} ${mode} → role=status 안내 + /library/books 다시 불러오기(<a>, 44px), 카탈로그 유지, 내 학습 수 없음`, async () => {
+      if (which === 'texts') ctl.texts = mode; else ctl.comic = mode
+      const h = await html()
+      expect(h).toContain('data-testid="books-progress-unavailable"')
+      expect(h).toMatch(/role="status"[^>]*data-testid="books-progress-unavailable"/)
+      expect(h).toContain('내 학습 진행을 불러오지 못했어요')
+      const a = h.match(/<a [^>]*data-testid="books-progress-reload"[^>]*>/)?.[0] ?? ''
+      expect(a).toContain('href="/library/books"')
+      expect(a).toContain('min-h-[44px]')
+      expect(a).toContain('focus-visible:ring-2')
+      expect(h).toContain('data-testid="explorer-books"')
+      expect(h).toContain('>b1<')
+      expect(h).toContain('>b2<')
+      // 히어로 「내 학습」 통계(「N권」)를 말하지 않는다
+      expect(h).not.toMatch(/\d+권/)
+      expect(h).not.toContain('PRIVATE_')
+    })
+  }
+  it('성공 → 안내 없음, 진행 상태 · 내 학습 수 그대로', async () => {
+    const h = await html()
+    expect(h).not.toContain('books-progress-unavailable')
+    expect(h).toContain('data-state="in_progress"')
+    expect(h).toContain('1권 · 진행 1')
+  })
+  it('비로그인 → 진행 조회 0회, 안내 없음', async () => {
+    ctl.user = null
+    const h = await html()
+    expect(ctl.reads).not.toContain('texts')
+    expect(ctl.reads).not.toContain('comic_read_progress')
+    expect(h).not.toContain('books-progress-unavailable')
+  })
+})
