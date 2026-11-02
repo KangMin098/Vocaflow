@@ -36,7 +36,8 @@ export function checkSources({ interfaceBytes = null, proposalBytes = null, app 
   else if (!appActual || appActual.commit !== app.commit) { problems.push('app_commit_mismatch'); parts.app = 'BLOCKED_SOURCE' }
   else {
     const bad = Object.entries(app.files).filter(([p, h]) => appActual.files?.[p] !== h).map(([p]) => `app_file:${p}`)
-    if (bad.length) { problems.push(...bad); parts.app = 'BLOCKED_SOURCE' } else parts.app = 'PINNED'
+    const lacks = typeof appActual.text === 'string' ? [RPC.submitUnbound, RPC.submitGoal, RPC.read, SCHEMA].filter((s) => !appActual.text.includes(s)) : []
+    if (bad.length || lacks.length) { problems.push(...bad, ...lacks.map((m) => `app_lacks:${m}`)); parts.app = 'BLOCKED_SOURCE' } else parts.app = 'PINNED'
   }
 
   return { status: problems.length ? 'BLOCKED_SOURCE' : 'SOURCES_PINNED', problems, parts }

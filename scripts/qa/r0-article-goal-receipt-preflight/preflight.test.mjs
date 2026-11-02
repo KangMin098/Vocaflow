@@ -8,7 +8,7 @@ import { describe, it } from 'node:test'
 import { fileURLToPath } from 'node:url'
 
 import { verifyJourney } from './lib/collector.mjs'
-import { GUARDS_PIN, INTERFACE_PIN, PROPOSAL_PIN, loadGuards } from './lib/pins.mjs'
+import { APP_PIN, GUARDS_PIN, INTERFACE_PIN, PROPOSAL_PIN, loadGuards, readAppActual } from './lib/pins.mjs'
 import { checkSources } from './lib/preflight.mjs'
 
 const HERE = path.dirname(fileURLToPath(import.meta.url))
@@ -18,14 +18,29 @@ const iface = fs.readFileSync(INTERFACE_PIN.path)
 const prop = fs.readFileSync(PROPOSAL_PIN.path)
 const submit = (ev) => ev.find((e) => e.rpc === 'submit_article_practice_with_goal_receipted')
 const reads = (ev) => ev.filter((e) => e.rpc === 'get_article_practice_receipt')
+const gitShow = (repo, commit, p) => execFileSync('git', ['-C', repo, 'show', `${commit}:${p}`], { maxBuffer: 32 << 20, stdio: ['ignore', 'pipe', 'ignore'] })
+const unfrozen = { frozen: false, commit: null, files: {} }
 const frozenApp = { frozen: true, commit: 'abc', files: { 'a.ts': 'h1' } }
 
 describe('source preflight (file-only)', () => {
   it('pinned interface + proposal, app unfrozen → BLOCKED_SOURCE (app part only)', () => {
-    const r = checkSources({ interfaceBytes: iface, proposalBytes: prop })
+    const r = checkSources({ interfaceBytes: iface, proposalBytes: prop, app: unfrozen })
     assert.equal(r.status, 'BLOCKED_SOURCE')
     assert.deepEqual(r.parts, { interface: 'PINNED', proposal: 'PINNED', app: 'BLOCKED_SOURCE' })
     assert.deepEqual(r.problems, ['app_not_frozen'])
+  })
+  it('T-0503 frozen pin 5082d627: git-show bytes match every pinned file and contain the 3 RPC names + schema → SOURCES_PINNED', () => {
+    assert.equal(APP_PIN.frozen, true)
+    assert.equal(APP_PIN.commit, '5082d627bfc75557ee31398d5c9cd61d5d34ff43')
+    const actual = readAppActual(APP_PIN, gitShow)
+    assert.equal(Object.values(actual.files).every((h) => typeof h === 'string'), true)
+    const r = checkSources({ interfaceBytes: iface, proposalBytes: prop, app: APP_PIN, appActual: actual })
+    assert.deepEqual(r, { status: 'SOURCES_PINNED', problems: [], parts: { interface: 'PINNED', proposal: 'PINNED', app: 'PINNED' } })
+    // a missing commit/file or app text that lacks an RPC name → BLOCKED_SOURCE
+    const gone = readAppActual({ ...APP_PIN, commit: '0'.repeat(40) }, gitShow)
+    assert.equal(checkSources({ interfaceBytes: iface, proposalBytes: prop, app: APP_PIN, appActual: gone }).status, 'BLOCKED_SOURCE')
+    const noRpc = { ...actual, text: actual.text.split('get_article_practice_receipt').join('x') }
+    assert.ok(checkSources({ interfaceBytes: iface, proposalBytes: prop, app: APP_PIN, appActual: noRpc }).problems.includes('app_lacks:get_article_practice_receipt'))
   })
   it('a frozen app pin with matching hashes is the only way to SOURCES_PINNED', () => {
     assert.equal(checkSources({ interfaceBytes: iface, proposalBytes: prop, app: frozenApp, appActual: { commit: 'abc', files: { 'a.ts': 'h1' } } }).status, 'SOURCES_PINNED')
@@ -106,13 +121,14 @@ describe('synthetic journey verifier', () => {
 })
 
 describe('CLI and offline guard', () => {
-  it('CLI with the synthetic file exits 2 (BLOCKED_SOURCE: app unfrozen) and masks ids', () => {
+  it('CLI with the synthetic file exits 0 (all sources PINNED, synthetic journey ok) and masks ids', () => {
     let code = 0, out = ''
     try { out = execFileSync(process.execPath, [path.join(HERE, 'preflight.mjs'), '--events', path.join(HERE, 'fixtures/synthetic-goal-receipt-ok.json')], { encoding: 'utf8' }) }
     catch (e) { code = e.status; out = e.stdout }
-    assert.equal(code, 2)
+    assert.equal(code, 0)
     const j = JSON.parse(out)
-    assert.equal(j.sources.status, 'BLOCKED_SOURCE')
+    assert.equal(j.sources.status, 'SOURCES_PINNED')
+    assert.deepEqual(j.sources.parts, { interface: 'PINNED', proposal: 'PINNED', app: 'PINNED' })
     assert.equal(j.journey.verdict, 'SYNTHETIC_JOURNEY_OK')
     assert.equal(j.notLiveQa, true)
   })

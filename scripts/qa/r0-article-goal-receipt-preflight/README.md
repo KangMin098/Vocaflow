@@ -6,7 +6,7 @@ This is not live QA. It makes no network, Auth or DB call, has no execute mode, 
 
 | File | Role |
 |---|---|
-| `lib/pins.mjs` | pins: `INTERFACE.md` sha256 247fdc0e… at SQL f62b8037; `proposal.sql` sha256 3a920eda…; **app pin empty (T-0503 not frozen)**; guards.mjs sha256 56be0476… |
+| `lib/pins.mjs` | pins: `INTERFACE.md` sha256 247fdc0e… at SQL f62b8037; `proposal.sql` sha256 3a920eda…; **app pin = T-0503 frozen commit 5082d627 (9 source files, hashes from `git show`)**; guards.mjs sha256 56be0476… |
 | `lib/preflight.mjs` | `checkSources`: any missing, unfrozen or mismatched pin gives `BLOCKED_SOURCE` |
 | `lib/collector.mjs` | `verifyJourney(events)`: judges synthetic or recorded events only |
 | `preflight.mjs` | CLI. Exit 0 = pinned and OK, 2 = BLOCKED_SOURCE, 1 = journey not OK. Output is scrubbed by the pinned guards helpers |
@@ -45,4 +45,4 @@ Before any live run, an eligible article copy and goal must be found by an actua
 - T-0424 SQL apply
 - Core2 SQL apply
 - a reviewed exact live QA/Auth scope
-- a T-0503 app freeze
+- (T-0503 app freeze: done at 5082d627 and pinned here)
