@@ -1,0 +1,111 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+◇ injected env (0) from ..\..\.env.local // tip: ⌘ suppress logs { quiet: true }
+◇ injected env (0) from .env.local // tip: ⌘ enable debugging { debug: true }
+
+[7m[1m[36m RUN [39m[22m[27m [36mv1.6.1[39m [90mD:/workspace/vocaflow-core-app/apps/web[39m
+
+ [32m✓[39m src/lib/learner/__tests__/article-practice-actions.test.ts [2m ([22m[2m78 tests[22m[2m)[22m[90m 70[2mms[22m[39m
+ [32m✓[39m src/components/practice/__tests__/article-goal-picker.mounted.test.tsx [2m ([22m[2m19 tests[22m [2m|[22m [33m1 skipped[39m[2m)[22m[33m 14426[2mms[22m[39m
+ [32m✓[39m src/components/practice/__tests__/reviewed-choice-pre-evidence.mounted.test.tsx [2m ([22m[2m10 tests[22m[2m)[22m[33m 14915[2mms[22m[39m
+ [32m✓[39m src/components/practice/__tests__/R0SingleMcTask.test.tsx [2m ([22m[2m42 tests[22m[2m)[22m[33m 21377[2mms[22m[39m
+ [32m✓[39m src/lib/learner/__tests__/reading-goal-repository.server.test.ts [2m ([22m[2m17 tests[22m[2m)[22m[90m 63[2mms[22m[39m
+ [32m✓[39m src/lib/learner/__tests__/article-practice-actions-auth.test.ts [2m ([22m[2m17 tests[22m [2m|[22m [33m2 skipped[39m[2m)[22m[90m 110[2mms[22m[39m
+ [33m❯[39m src/lib/learner/__tests__/article-practice-definitions.test.ts [2m ([22m[2m8 tests[22m [2m|[22m [31m2 failed[39m[2m)[22m[90m 154[2mms[22m[39m
+[31m   [33m❯[31m src/lib/learner/__tests__/article-practice-definitions.test.ts[2m > [22marticle_practice_items ↔ article_practice_availability — 같은 검수 허용 목록(migration 정본)[2m > [22m최신 정의 파일(파일명 순서 마지막 CREATE OR REPLACE)[39m
+[31m     → expected '20261101033834_dishup_reviewed_articl…' to be '20261029035740_voa_getter_add_title_i…' // Object.is equality[39m
+[31m   [33m❯[31m src/lib/learner/__tests__/article-practice-definitions.test.ts[2m > [22m자기 검사 — 변형을 반드시 잡는다[2m > [22m관문 하나 제거[39m
+[31m     → expected [] to deeply equal [ 'a.copyright_safe_in_kr IS TRUE' ][39m
+ [32m✓[39m src/lib/learner/__tests__/article-practice-goal-binding.test.ts [2m ([22m[2m30 tests[22m[2m)[22m[90m 163[2mms[22m[39m
+ [32m✓[39m src/components/practice/__tests__/dcp-insert-proposed-context.test.tsx [2m ([22m[2m13 tests[22m[2m)[22m[90m 203[2mms[22m[39m
+ [32m✓[39m src/components/practice/__tests__/reviewed-choice-evidence-bridge.test.tsx [2m ([22m[2m13 tests[22m[2m)[22m[90m 96[2mms[22m[39m
+ [32m✓[39m src/components/practice/__tests__/article-completion-vocab.test.tsx [2m ([22m[2m9 tests[22m[2m)[22m[90m 186[2mms[22m[39m
+ [32m✓[39m src/components/practice/__tests__/feedback-focus.test.tsx [2m ([22m[2m11 tests[22m[2m)[22m[90m 18[2mms[22m[39m
+ [32m✓[39m src/components/practice/__tests__/article-practice-vocab-link.test.tsx [2m ([22m[2m10 tests[22m[2m)[22m[33m 537[2mms[22m[39m
+ [32m✓[39m src/lib/learner/__tests__/article-practice-contract.test.ts [2m ([22m[2m23 tests[22m[2m)[22m[90m 49[2mms[22m[39m
+ [32m✓[39m src/components/practice/__tests__/textbook-practice-scope.test.tsx [2m ([22m[2m9 tests[22m[2m)[22m[90m 93[2mms[22m[39m
+ [32m✓[39m src/components/practice/__tests__/article-practice-bridge.test.tsx [2m ([22m[2m10 tests[22m[2m)[22m[90m 105[2mms[22m[39m
+ [32m✓[39m src/components/practice/__tests__/cause-record-failure.test.tsx [2m ([22m[2m10 tests[22m[2m)[22m[90m 80[2mms[22m[39m
+ [32m✓[39m src/components/practice/__tests__/blank-context-compare.test.tsx [2m ([22m[2m43 tests[22m[2m)[22m[90m 35[2mms[22m[39m
+ [32m✓[39m src/components/practice/__tests__/blank-context-player.test.tsx [2m ([22m[2m9 tests[22m[2m)[22m[90m 75[2mms[22m[39m
+ [32m✓[39m src/app/(main)/library/scripts/__tests__/article-auth-read.test.tsx [2m ([22m[2m6 tests[22m[2m)[22m[90m 142[2mms[22m[39m
+[90mstderr[2m | src/app/(main)/library/scripts/__tests__/practice-availability-page.test.tsx[2m > [22m[2mArticleCard 「연습 있음」[2m > [22m[2m문항 수가 있으면 「연습 있음 · N문항」[22m[39m
+Warning: useLayoutEffect does nothing on the server, because its effect cannot be encoded into the server renderer's output format. This will lead to a mismatch between the initial, non-hydrated UI and the intended UI. To avoid this, useLayoutEffect should only be used in components that render exclusively on the client. See https://reactjs.org/link/uselayouteffect-ssr for common fixes.
+    at ArticleCard (D:\workspace\vocaflow-core-app\apps\web\src\components\library\browse\ArticleCard.tsx:38:3)
+
+[90mstderr[2m | src/app/(main)/library/scripts/__tests__/practice-availability-page.test.tsx[2m > [22m[2mArticleCard 「연습 있음」[2m > [22m[2m없으면(null · 0) 표시 없음 — featured 도 같다[22m[39m
+Warning: useLayoutEffect does nothing on the server, because its effect cannot be encoded into the server renderer's output format. This will lead to a mismatch between the initial, non-hydrated UI and the intended UI. To avoid this, useLayoutEffect should only be used in components that render exclusively on the client. See https://reactjs.org/link/uselayouteffect-ssr for common fixes.
+    at ArticleCard (D:\workspace\vocaflow-core-app\apps\web\src\components\library\browse\ArticleCard.tsx:38:3)
+Warning: useLayoutEffect does nothing on the server, because its effect cannot be encoded into the server renderer's output format. This will lead to a mismatch between the initial, non-hydrated UI and the intended UI. To avoid this, useLayoutEffect should only be used in components that render exclusively on the client. See https://reactjs.org/link/uselayouteffect-ssr for common fixes.
+    at ArticleCard (D:\workspace\vocaflow-core-app\apps\web\src\components\library\browse\ArticleCard.tsx:38:3)
+Warning: useLayoutEffect does nothing on the server, because its effect cannot be encoded into the server renderer's output format. This will lead to a mismatch between the initial, non-hydrated UI and the intended UI. To avoid this, useLayoutEffect should only be used in components that render exclusively on the client. See https://reactjs.org/link/uselayouteffect-ssr for common fixes.
+    at ArticleCard (D:\workspace\vocaflow-core-app\apps\web\src\components\library\browse\ArticleCard.tsx:38:3)
+
+ [32m✓[39m src/app/(main)/library/scripts/__tests__/practice-availability-page.test.tsx [2m ([22m[2m6 tests[22m[2m)[22m[90m 65[2mms[22m[39m
+ [32m✓[39m src/components/practice/__tests__/meaning-reviewed-evidence.test.tsx [2m ([22m[2m24 tests[22m[2m)[22m[90m 47[2mms[22m[39m
+ [32m✓[39m src/app/(main)/library/scripts/__tests__/article-read-unavailable.test.tsx [2m ([22m[2m6 tests[22m[2m)[22m[90m 58[2mms[22m[39m
+ [32m✓[39m src/components/practice/__tests__/textbook-practice-bridge.test.tsx [2m ([22m[2m7 tests[22m[2m)[22m[90m 37[2mms[22m[39m
+ [32m✓[39m src/components/practice/__tests__/DcpRevisit.test.tsx [2m ([22m[2m6 tests[22m[2m)[22m[90m 33[2mms[22m[39m
+ [32m✓[39m src/components/practice/__tests__/dcp-next-choice.test.tsx [2m ([22m[2m6 tests[22m[2m)[22m[90m 219[2mms[22m[39m
+ [32m✓[39m src/app/(main)/library/scripts/__tests__/page-reading-goal.test.tsx [2m ([22m[2m5 tests[22m[2m)[22m[90m 72[2mms[22m[39m
+ [32m✓[39m src/components/practice/__tests__/pre-evidence.test.tsx [2m ([22m[2m6 tests[22m[2m)[22m[90m 106[2mms[22m[39m
+ [32m✓[39m src/lib/learner/__tests__/article-practice-availability.test.ts [2m ([22m[2m6 tests[22m[2m)[22m[90m 34[2mms[22m[39m
+ [32m✓[39m src/components/practice/__tests__/answering-reference.test.tsx [2m ([22m[2m9 tests[22m[2m)[22m[90m 67[2mms[22m[39m
+ [32m✓[39m src/components/practice/__tests__/revisit-pre-evidence.test.tsx [2m ([22m[2m6 tests[22m[2m)[22m[90m 80[2mms[22m[39m
+ [32m✓[39m src/components/practice/__tests__/dcp-reviewed-evidence.test.tsx [2m ([22m[2m7 tests[22m[2m)[22m[90m 48[2mms[22m[39m
+ [32m✓[39m src/components/practice/__tests__/meaning-evidence-relation.test.tsx [2m ([22m[2m5 tests[22m[2m)[22m[90m 48[2mms[22m[39m
+ [32m✓[39m src/components/practice/__tests__/revisit-reading.test.tsx [2m ([22m[2m4 tests[22m[2m)[22m[90m 50[2mms[22m[39m
+ [32m✓[39m src/components/practice/__tests__/items-swap-restart.test.tsx [2m ([22m[2m7 tests[22m[2m)[22m[90m 15[2mms[22m[39m
+ [32m✓[39m src/components/practice/__tests__/next-focus.test.tsx [2m ([22m[2m6 tests[22m[2m)[22m[90m 33[2mms[22m[39m
+ [32m✓[39m src/lib/learner/__tests__/article-practice-activity.test.ts [2m ([22m[2m5 tests[22m[2m)[22m[90m 14[2mms[22m[39m
+ [32m✓[39m src/components/practice/__tests__/article-reading-reference.test.tsx [2m ([22m[2m5 tests[22m[2m)[22m[90m 43[2mms[22m[39m
+ [32m✓[39m src/components/practice/__tests__/meaning-evidence-resume.test.tsx [2m ([22m[2m3 tests[22m[2m)[22m[90m 24[2mms[22m[39m
+ [32m✓[39m src/components/practice/__tests__/meaning-evidence-long-list.test.tsx [2m ([22m[2m2 tests[22m[2m)[22m[90m 36[2mms[22m[39m
+ [32m✓[39m src/components/practice/__tests__/DcpPlayer.test.tsx [2m ([22m[2m4 tests[22m[2m)[22m[90m 39[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[1m[7m Failed Tests 2 [27m[22m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/lib/learner/__tests__/article-practice-definitions.test.ts[2m > [22marticle_practice_items ↔ article_practice_availability — 같은 검수 허용 목록(migration 정본)[2m > [22m최신 정의 파일(파일명 순서 마지막 CREATE OR REPLACE)
+[31m[1mAssertionError[22m: expected '20261101033834_dishup_reviewed_articl…' to be '20261029035740_voa_getter_add_title_i…' // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 20261029035740_voa_getter_add_title_item.sql[39m
+[31m+ 20261101033834_dishup_reviewed_article_practice_two_items_20261101.sql[39m
+
+[36m [2m❯[22m src/lib/learner/__tests__/article-practice-definitions.test.ts:[2m127:24[22m[39m
+    [90m125| [39m[34mdescribe[39m([32m'article_practice_items ↔ article_practice_availability — 같[39m…
+    [90m126| [39m  [34mit[39m([32m'최신 정의 파일(파일명 순서 마지막 CREATE OR REPLACE)'[39m[33m,[39m () [33m=>[39m {
+    [90m127| [39m    [34mexpect[39m(items[33m.[39mfile)[33m.[39m[34mtoBe[39m([32m'20261029035740_voa_getter_add_title_item.[39m…
+    [90m   | [39m                       [31m^[39m
+    [90m128| [39m    [34mexpect[39m(availability[33m.[39mfile)[33m.[39m[34mtoBe[39m([32m'20261029035740_voa_getter_add_titl[39m…
+    [90m129| [39m  })
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/lib/learner/__tests__/article-practice-definitions.test.ts[2m > [22m자기 검사 — 변형을 반드시 잡는다[2m > [22m관문 하나 제거
+[31m[1mAssertionError[22m: expected [] to deeply equal [ 'a.copyright_safe_in_kr IS TRUE' ][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- Array [[39m
+[32m-   "a.copyright_safe_in_kr IS TRUE",[39m
+[32m- ][39m
+[31m+ Array [][39m
+
+[36m [2m❯[22m src/lib/learner/__tests__/article-practice-definitions.test.ts:[2m164:67[22m[39m
+    [90m162| [39m  [34mit[39m([32m'관문 하나 제거'[39m[33m,[39m () [33m=>[39m {
+    [90m163| [39m    [35mconst[39m removed [33m=[39m availability[33m.[39mbody[33m.[39m[34mreplace[39m([32m'a.copyright_safe_in_kr [39m…
+    [90m164| [39m    [34mexpect[39m([33mGATES[39m[33m.[39m[34mfilter[39m((g) [33m=>[39m [33m![39m[34mnorm[39m(removed)[33m.[39m[34mincludes[39m([34mnorm[39m(g))))[33m.[39m[34mtoEq[39m…
+    [90m   | [39m                                                                  [31m^[39m
+    [90m165| [39m  })
+    [90m166| [39m  [34mit[39m([32m'jsonb 직렬화 규칙이 틀리면 Grass 해시가 어긋난다(공백 없는 JSON.[39m…
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯[22m[39m
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m40 passed[39m[22m[90m (41)[39m
+[2m      Tests [22m [1m[31m2 failed[39m[22m[2m | [22m[1m[32m517 passed[39m[22m[2m | [22m[33m3 skipped[39m[90m (522)[39m
+[2m   Start at [22m 21:13:42
+[2m   Duration [22m 137.02s[2m (transform 3.79s, setup 24ms, collect 32.81s, tests 54.06s, environment 29ms, prepare 25.28s)[22m
+

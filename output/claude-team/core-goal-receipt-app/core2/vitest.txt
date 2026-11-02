@@ -1,0 +1,17 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+◇ injected env (0) from ..\..\.env.local // tip: ⌘ enable debugging { debug: true }
+◇ injected env (0) from .env.local // tip: ◈ secrets for agents [www.dotenvx.com]
+
+[7m[1m[36m RUN [39m[22m[27m [36mv1.6.1[39m [90mD:/workspace/vocaflow-core-app/apps/web[39m
+
+ [32m✓[39m src/lib/learner/__tests__/article-practice-actions.test.ts [2m ([22m[2m80 tests[22m[2m)[22m[90m 189[2mms[22m[39m
+ [32m✓[39m src/components/practice/__tests__/article-goal-picker.mounted.test.tsx [2m ([22m[2m19 tests[22m [2m|[22m [33m1 skipped[39m[2m)[22m[33m 22588[2mms[22m[39m
+ [32m✓[39m src/lib/learner/__tests__/article-feedback-receipt.test.ts [2m ([22m[2m57 tests[22m[2m)[22m[33m 16914[2mms[22m[39m
+ [32m✓[39m src/components/practice/__tests__/article-receipt-link.mounted.test.tsx [2m ([22m[2m7 tests[22m[2m)[22m[33m 15119[2mms[22m[39m
+ [32m✓[39m src/lib/learner/__tests__/article-practice-goal-binding.test.ts [2m ([22m[2m31 tests[22m[2m)[22m[90m 155[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m5 passed[39m[22m[90m (5)[39m
+[2m      Tests [22m [1m[32m193 passed[39m[22m[2m | [22m[33m1 skipped[39m[90m (194)[39m
+[2m   Start at [22m 21:26:13
+[2m   Duration [22m 79.69s[2m (transform 1.98s, setup 0ms, collect 9.08s, tests 54.97s, environment 3ms, prepare 5.76s)[22m
+

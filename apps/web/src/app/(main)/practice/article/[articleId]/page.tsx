@@ -12,6 +12,9 @@ import { ArticlePracticeBridge } from '@/components/practice/ArticlePracticeBrid
 import { Screen } from '@/components/ui/ios'
 import { loadArticlePractice } from '@/lib/learner/article-practice-actions'
 import { ARTICLE_PRACTICE_REASON } from '@/lib/learner/article-practice-copy'
+import { createReadingGoalRepository } from '@/lib/learner/reading-goal-repository.server'
+import type { ReadingGoalLoad } from '@/lib/learner/reading-goals/types'
+import { loadReadingGoalsAction } from '@/app/(main)/library/scripts/actions'
 
 export const metadata = {
   title: '글 발췌문 연습',
@@ -22,6 +25,12 @@ export const dynamic = 'force-dynamic'
 
 export default async function ArticlePracticePage({ params }: { params: { articleId: string } }) {
   const res = await loadArticlePractice(params.articleId)
+  // Core 1 — 연습을 열 수 있을 때만 이 계정의 저장 목표를 읽는다. 실패는 「목표 없음」 이 아니고, 목표 없이 하는 연습을 막지 않는다
+  const goals: ReadingGoalLoad | undefined = res.ok
+    ? await createReadingGoalRepository()
+        .load(res.ownerId)
+        .catch((): ReadingGoalLoad => ({ state: 'unavailable' }))
+    : undefined
   return (
     <Screen width="compact" background="bg2" padX="md">
       <div className="flex flex-col gap-4 py-6 md:py-8">
@@ -39,7 +48,7 @@ export default async function ArticlePracticePage({ params }: { params: { articl
           </p>
         </header>
         {res.ok ? (
-          <ArticlePracticeBridge articleId={params.articleId} textId={res.textId} ownerId={res.ownerId} items={res.items} vocab={res.vocab} readingText={res.readingText} />
+          <ArticlePracticeBridge articleId={params.articleId} textId={res.textId} ownerId={res.ownerId} items={res.items} vocab={res.vocab} readingText={res.readingText} goals={goals} reloadGoals={loadReadingGoalsAction} presentations={res.presentations} />
         ) : (
           <p
             role="status"

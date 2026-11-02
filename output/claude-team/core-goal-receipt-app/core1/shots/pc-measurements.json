@@ -1,0 +1,50 @@
+[
+  {
+    "width": 1280,
+    "radioFocus": {
+      "tag": "INPUT",
+      "focusVisible": true,
+      "rowBoxShadow": "rgb(255, 255, 255) 0px 0px 0px 0px, rgb(15, 37, 64) 0px 0px 0px 2px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+      "rowH": 66.25
+    },
+    "startFocus": {
+      "tag": "BUTTON",
+      "focusVisible": true,
+      "rowBoxShadow": "rgb(255, 255, 255) 0px 0px 0px 0px, rgb(15, 37, 64) 0px 0px 0px 2px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+      "rowH": 44
+    },
+    "rowHeights": [
+      66.25,
+      66.25,
+      46.25
+    ],
+    "startH": 44,
+    "overflowX": 0,
+    "pageErrors": 0,
+    "appCssBytes": 393736
+  },
+  {
+    "width": 1440,
+    "radioFocus": {
+      "tag": "INPUT",
+      "focusVisible": true,
+      "rowBoxShadow": "rgb(255, 255, 255) 0px 0px 0px 0px, rgb(15, 37, 64) 0px 0px 0px 2px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+      "rowH": 66.25
+    },
+    "startFocus": {
+      "tag": "BUTTON",
+      "focusVisible": true,
+      "rowBoxShadow": "rgb(255, 255, 255) 0px 0px 0px 0px, rgb(15, 37, 64) 0px 0px 0px 2px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+      "rowH": 44
+    },
+    "rowHeights": [
+      66.25,
+      66.25,
+      46.25
+    ],
+    "startH": 44,
+    "overflowX": 0,
+    "pageErrors": 0,
+    "appCssBytes": 393736
+  }
+]
