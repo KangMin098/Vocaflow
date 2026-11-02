@@ -1,0 +1,64 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+◇ injected env (0) from ..\..\.env.local // tip: ⌁ auth for agents [www.vestauth.com]
+◇ injected env (0) from .env.local // tip: ◈ encrypted .env [www.dotenvx.com]
+
+[7m[1m[36m RUN [39m[22m[27m [36mv1.6.1[39m [90mD:/workspace/vocaflow-wv-loadfailed/apps/web[39m
+
+ [33m❯[39m src/components/wordvault/__tests__/study-client-loadfailed.test.tsx [2m ([22m[2m10 tests[22m [2m|[22m [31m4 failed[39m[2m)[22m[90m 28[2mms[22m[39m
+[31m   [33m❯[31m src/components/wordvault/__tests__/study-client-loadfailed.test.tsx[2m > [22m실제 study page 의 로그인 조회 실패 — 범위를 지킨 다시 열기(F01)[2m > [22mgetUser error: 다시 열기 href 가 필터 · 검색 · 복귀를 지킨다, 이동 · 조회 없음[39m
+[31m     → expected null to be 'state:new' // Object.is equality[39m
+[31m   [33m❯[31m src/components/wordvault/__tests__/study-client-loadfailed.test.tsx[2m > [22m실제 study page 의 로그인 조회 실패 — 범위를 지킨 다시 열기(F01)[2m > [22mgetUser error: 외부 from 은 싣지 않고, 조건 없는 진입은 기본 경로[39m
+[31m     → expected null to be 'state:new' // Object.is equality[39m
+[31m   [33m❯[31m src/components/wordvault/__tests__/study-client-loadfailed.test.tsx[2m > [22m실제 study page 의 로그인 조회 실패 — 범위를 지킨 다시 열기(F01)[2m > [22mgetUser throw: 다시 열기 href 가 필터 · 검색 · 복귀를 지킨다, 이동 · 조회 없음[39m
+[31m     → expected null to be 'state:new' // Object.is equality[39m
+[31m   [33m❯[31m src/components/wordvault/__tests__/study-client-loadfailed.test.tsx[2m > [22m실제 study page 의 로그인 조회 실패 — 범위를 지킨 다시 열기(F01)[2m > [22mgetUser throw: 외부 from 은 싣지 않고, 조건 없는 진입은 기본 경로[39m
+[31m     → expected null to be 'state:new' // Object.is equality[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[1m[7m Failed Tests 4 [27m[22m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/components/wordvault/__tests__/study-client-loadfailed.test.tsx[2m > [22m실제 study page 의 로그인 조회 실패 — 범위를 지킨 다시 열기(F01)[2m > [22mgetUser error: 다시 열기 href 가 필터 · 검색 · 복귀를 지킨다, 이동 · 조회 없음
+[31m[1m[7m FAIL [27m[22m[39m src/components/wordvault/__tests__/study-client-loadfailed.test.tsx[2m > [22m실제 study page 의 로그인 조회 실패 — 범위를 지킨 다시 열기(F01)[2m > [22mgetUser throw: 다시 열기 href 가 필터 · 검색 · 복귀를 지킨다, 이동 · 조회 없음
+[31m[1mAssertionError[22m: expected null to be 'state:new' // Object.is equality[39m
+
+[32m- Expected:[39m 
+"state:new"
+
+[31m+ Received:[39m 
+null
+
+[36m [2m❯[22m src/components/wordvault/__tests__/study-client-loadfailed.test.tsx:[2m88:47[22m[39m
+    [90m 86| [39m      [35mconst[39m href [33m=[39m [35mnew[39m [33mURL[39m([34mhrefOf[39m(tag[33m![39m)[33m,[39m [32m'http://x'[39m)
+    [90m 87| [39m      [34mexpect[39m(href[33m.[39mpathname)[33m.[39m[34mtoBe[39m([32m'/wordvault/study'[39m)
+    [90m 88| [39m      [34mexpect[39m(href[33m.[39msearchParams[33m.[39m[35mget[39m([32m'filter'[39m))[33m.[39m[34mtoBe[39m([32m'state:new'[39m)
+    [90m   | [39m                                              [31m^[39m
+    [90m 89| [39m      [34mexpect[39m(href[33m.[39msearchParams[33m.[39m[35mget[39m([32m'q'[39m))[33m.[39m[34mtoBe[39m([32m'harb'[39m)
+    [90m 90| [39m      [34mexpect[39m(href[33m.[39msearchParams[33m.[39m[35mget[39m([32m'from'[39m))[33m.[39m[34mtoBe[39m([32m'/wordvault/browse'[39m)
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/components/wordvault/__tests__/study-client-loadfailed.test.tsx[2m > [22m실제 study page 의 로그인 조회 실패 — 범위를 지킨 다시 열기(F01)[2m > [22mgetUser error: 외부 from 은 싣지 않고, 조건 없는 진입은 기본 경로
+[31m[1m[7m FAIL [27m[22m[39m src/components/wordvault/__tests__/study-client-loadfailed.test.tsx[2m > [22m실제 study page 의 로그인 조회 실패 — 범위를 지킨 다시 열기(F01)[2m > [22mgetUser throw: 외부 from 은 싣지 않고, 조건 없는 진입은 기본 경로
+[31m[1mAssertionError[22m: expected null to be 'state:new' // Object.is equality[39m
+
+[32m- Expected:[39m 
+"state:new"
+
+[31m+ Received:[39m 
+null
+
+[36m [2m❯[22m src/components/wordvault/__tests__/study-client-loadfailed.test.tsx:[2m98:76[22m[39m
+    [90m 96| [39m      [35mconst[39m evil [33m=[39m [34mreopenTag[39m([34mrender[39m(([35mawait[39m [33mStudyPage[39m({ searchParams[33m:[39m {…
+    [90m 97| [39m      [34mexpect[39m([34mhrefOf[39m(evil))[33m.[39mnot[33m.[39m[34mtoContain[39m([32m'evil'[39m)
+    [90m 98| [39m      [34mexpect[39m([35mnew[39m [33mURL[39m([34mhrefOf[39m(evil)[33m,[39m [32m'http://x'[39m)[33m.[39msearchParams[33m.[39m[35mget[39m([32m'filte[39m…
+    [90m   | [39m                                                                           [31m^[39m
+    [90m 99| [39m      [34mexpect[39m([34mhrefOf[39m([34mreopenTag[39m([34mrender[39m(([35mawait[39m [33mStudyPage[39m({ searchParams[33m:[39m …
+    [90m100| [39m    })
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯[22m[39m
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m4 failed[39m[22m[2m | [22m[1m[32m6 passed[39m[22m[90m (10)[39m
+[2m   Start at [22m 16:18:35
+[2m   Duration [22m 2.05s[2m (transform 521ms, setup 0ms, collect 1.14s, tests 28ms, environment 0ms, prepare 216ms)[22m
+
+exit=1

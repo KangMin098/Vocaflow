@@ -1,0 +1,80 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+◇ injected env (0) from ..\..\.env.local // tip: ⌘ override existing { override: true }
+◇ injected env (0) from .env.local // tip: ⌁ auth for agents [www.vestauth.com]
+
+[7m[1m[36m RUN [39m[22m[27m [36mv1.6.1[39m [90mD:/workspace/vocaflow-wv-loadfailed/apps/web[39m
+
+ [33m❯[39m src/components/wordvault/__tests__/study-client-loadfailed.test.tsx [2m ([22m[2m6 tests[22m [2m|[22m [31m4 failed[39m[2m)[22m[90m 18[2mms[22m[39m
+[31m   [33m❯[31m src/components/wordvault/__tests__/study-client-loadfailed.test.tsx[2m > [22mloadFailed — 모드에 맞는 문구[2m > [22mstudy: 「학습할 단어가 없다는 뜻이 아니에요」 · 복습 문구 없음[39m
+[31m     → expected '<div class="mx-auto flex max-w-[480px…' to contain '학습할 단어가 없다는 뜻이 아니에요'[39m
+[31m   [33m❯[31m src/components/wordvault/__tests__/study-client-loadfailed.test.tsx[2m > [22mloadFailed — 다시 열기 링크[2m > [22m넘겨받은 reopenHref 로, 44px · focus-visible · prefetch 없음[39m
+[31m     → expected null not to be null[39m
+[31m   [33m❯[31m src/components/wordvault/__tests__/study-client-loadfailed.test.tsx[2m > [22mloadFailed — 다시 열기 링크[2m > [22mreopenHref 없으면 모드의 기본 경로[39m
+[31m     → Cannot read properties of null (reading 'match')[39m
+[31m   [33m❯[31m src/components/wordvault/__tests__/study-client-loadfailed.test.tsx[2m > [22mloadFailed — 다시 열기 링크[2m > [22m지도 진입: 지도 복귀 바와 다시 열기가 함께 있다[39m
+[31m     → Cannot read properties of null (reading 'match')[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[1m[7m Failed Tests 4 [27m[22m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/components/wordvault/__tests__/study-client-loadfailed.test.tsx[2m > [22mloadFailed — 모드에 맞는 문구[2m > [22mstudy: 「학습할 단어가 없다는 뜻이 아니에요」 · 복습 문구 없음
+[31m[1mAssertionError[22m: expected '<div class="mx-auto flex max-w-[480px…' to contain '학습할 단어가 없다는 뜻이 아니에요'[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 학습할 단어가 없다는 뜻이 아니에요[39m
+[31m+ <div class="mx-auto flex max-w-[480px] flex-col items-center px-s-4 py-s-16 text-center" data-testid="vocab-load-failed"><h1 class="sr-only">학습</h1><h2 role="alert" class="mb-s-2 break-keep font-editorial text-[24px] font-[500] leading-snug tracking-[-0.015em] text-t1">단어를 불러오지 못했어요</h2><p class="mb-s-6 break-keep font-body text-sm text-t2">복습할 단어가 없다는 뜻이 아니에요. 잠시 뒤 다시 열어 주세요.</p></div>[39m
+
+[36m [2m❯[22m src/components/wordvault/__tests__/study-client-loadfailed.test.tsx:[2m25:18[22m[39m
+    [90m 23| [39m  [34mit[39m([32m'study: 「학습할 단어가 없다는 뜻이 아니에요」 · 복습 문구 없음'[39m[33m,[39m…
+    [90m 24| [39m    [35mconst[39m html [33m=[39m [34mrender[39m([33m<[39m[33mWordVaultStudyClient[39m [33mwords[39m[33m=[39m[33m{[39m[][33m}[39m [33mloadFailed[39m [33m/[39m[33m>[39m)
+    [90m 25| [39m    [34mexpect[39m(html)[33m.[39m[34mtoContain[39m([32m'학습할 단어가 없다는 뜻이 아니에요'[39m)
+    [90m   | [39m                 [31m^[39m
+    [90m 26| [39m    [34mexpect[39m(html)[33m.[39mnot[33m.[39m[34mtoContain[39m([32m'복습'[39m)
+    [90m 27| [39m  })
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/components/wordvault/__tests__/study-client-loadfailed.test.tsx[2m > [22mloadFailed — 다시 열기 링크[2m > [22m넘겨받은 reopenHref 로, 44px · focus-visible · prefetch 없음
+[31m[1mAssertionError[22m: expected null not to be null[39m
+[36m [2m❯[22m src/components/wordvault/__tests__/study-client-loadfailed.test.tsx:[2m38:21[22m[39m
+    [90m 36| [39m    [35mconst[39m reopen [33m=[39m [32m'/wordvault/study?filter=state%3Anew&from=%2Fwordva[39m…
+    [90m 37| [39m    [35mconst[39m tag [33m=[39m [34mreopenTag[39m([34mrender[39m([33m<[39m[33mWordVaultStudyClient[39m [33mwords[39m[33m=[39m[33m{[39m[][33m}[39m [33mload[39m…
+    [90m 38| [39m    [34mexpect[39m(tag)[33m.[39mnot[33m.[39m[34mtoBeNull[39m()
+    [90m   | [39m                    [31m^[39m
+    [90m 39| [39m    [34mexpect[39m([34mhrefOf[39m(tag[33m![39m))[33m.[39m[34mtoBe[39m(reopen)
+    [90m 40| [39m    [34mexpect[39m(tag)[33m.[39m[34mtoContain[39m([32m'min-h-[44px]'[39m)
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/components/wordvault/__tests__/study-client-loadfailed.test.tsx[2m > [22mloadFailed — 다시 열기 링크[2m > [22mreopenHref 없으면 모드의 기본 경로
+[31m[1mTypeError[22m: Cannot read properties of null (reading 'match')[39m
+[36m [2m❯[22m hrefOf src/components/wordvault/__tests__/study-client-loadfailed.test.tsx:[2m20:37[22m[39m
+    [90m 18| [39m[35mconst[39m render [33m=[39m (el[33m:[39m [33mReact[39m[33m.[39m[33mReactElement[39m) [33m=>[39m [34mrenderToStaticMarkup[39m(el)
+    [90m 19| [39m[35mconst[39m reopenTag [33m=[39m (html[33m:[39m string) [33m=>[39m html[33m.[39m[34mmatch[39m([36m/<a[^>]*data-testid="vo[39m…
+    [90m 20| [39m[35mconst[39m hrefOf [33m=[39m (tag[33m:[39m string) [33m=>[39m tag[33m.[39m[34mmatch[39m([36m/href="([^"]*)"/[39m)[33m![39m[[34m1[39m][33m.[39m[34mreplac[39m…
+    [90m   | [39m                                    [31m^[39m
+    [90m 21| [39m
+    [90m 22| [39m[34mdescribe[39m([32m'loadFailed — 모드에 맞는 문구'[39m[33m,[39m () [33m=>[39m {
+[90m [2m❯[22m src/components/wordvault/__tests__/study-client-loadfailed.test.tsx:[2m46:12[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/components/wordvault/__tests__/study-client-loadfailed.test.tsx[2m > [22mloadFailed — 다시 열기 링크[2m > [22m지도 진입: 지도 복귀 바와 다시 열기가 함께 있다
+[31m[1mTypeError[22m: Cannot read properties of null (reading 'match')[39m
+[36m [2m❯[22m hrefOf src/components/wordvault/__tests__/study-client-loadfailed.test.tsx:[2m20:37[22m[39m
+    [90m 18| [39m[35mconst[39m render [33m=[39m (el[33m:[39m [33mReact[39m[33m.[39m[33mReactElement[39m) [33m=>[39m [34mrenderToStaticMarkup[39m(el)
+    [90m 19| [39m[35mconst[39m reopenTag [33m=[39m (html[33m:[39m string) [33m=>[39m html[33m.[39m[34mmatch[39m([36m/<a[^>]*data-testid="vo[39m…
+    [90m 20| [39m[35mconst[39m hrefOf [33m=[39m (tag[33m:[39m string) [33m=>[39m tag[33m.[39m[34mmatch[39m([36m/href="([^"]*)"/[39m)[33m![39m[[34m1[39m][33m.[39m[34mreplac[39m…
+    [90m   | [39m                                    [31m^[39m
+    [90m 21| [39m
+    [90m 22| [39m[34mdescribe[39m([32m'loadFailed — 모드에 맞는 문구'[39m[33m,[39m () [33m=>[39m {
+[90m [2m❯[22m src/components/wordvault/__tests__/study-client-loadfailed.test.tsx:[2m55:12[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯[22m[39m
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m4 failed[39m[22m[2m | [22m[1m[32m2 passed[39m[22m[90m (6)[39m
+[2m   Start at [22m 15:55:21
+[2m   Duration [22m 946ms[2m (transform 108ms, setup 0ms, collect 263ms, tests 18ms, environment 0ms, prepare 154ms)[22m
+

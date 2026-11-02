@@ -1,0 +1,239 @@
+{
+  "url_origin": "http://127.0.0.1 (real node http server)",
+  "render": "actual WordVaultStudyClient (loadFailed) rendered in node (renderToStaticMarkup), actual app CSS; focus measured after keyboard Tab",
+  "sources": {
+    "src/components/wordvault/WordVaultStudyClient.tsx": "193bf950474ca413a79d776ec5f1793b4e4cb5b57eef462e3b334e4ec9f25274"
+  },
+  "checks": [
+    {
+      "name": "1280 study-scoped: mode-correct copy",
+      "ok": true,
+      "detail": "학습\n단어를 불러오지 못했어요\n\n학습할 단어가 없다는 뜻이 아니에요. 잠시 뒤 다시 열어 주세요.\n\n학습 다시 열기"
+    },
+    {
+      "name": "1280 study-scoped: map return absent",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "1280 study-scoped: keyboard reaches reopen, 44px, visible focus, href, label",
+      "ok": true,
+      "detail": {
+        "testid": "vocab-load-failed-reopen",
+        "href": "/wordvault/study?filter=state%3Anew&from=%2Fwordvault%2Fbrowse",
+        "text": "학습 다시 열기",
+        "w": 127.140625,
+        "h": 44,
+        "outline": "solid 2px",
+        "order": [
+          "vocab-load-failed-reopen"
+        ]
+      }
+    },
+    {
+      "name": "1280 study-scoped: no horizontal overflow",
+      "ok": true,
+      "detail": {
+        "doc": 1280,
+        "vw": 1280
+      }
+    },
+    {
+      "name": "1280 review-plain: mode-correct copy",
+      "ok": true,
+      "detail": "복습\n단어를 불러오지 못했어요\n\n복습할 단어가 없다는 뜻이 아니에요. 잠시 뒤 다시 열어 주세요.\n\n복습 다시 열기"
+    },
+    {
+      "name": "1280 review-plain: map return absent",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "1280 review-plain: keyboard reaches reopen, 44px, visible focus, href, label",
+      "ok": true,
+      "detail": {
+        "testid": "vocab-load-failed-reopen",
+        "href": "/wordvault/review",
+        "text": "복습 다시 열기",
+        "w": 127.140625,
+        "h": 44,
+        "outline": "solid 2px",
+        "order": [
+          "vocab-load-failed-reopen"
+        ]
+      }
+    },
+    {
+      "name": "1280 review-plain: no horizontal overflow",
+      "ok": true,
+      "detail": {
+        "doc": 1280,
+        "vw": 1280
+      }
+    },
+    {
+      "name": "1280 review-map: mode-correct copy",
+      "ok": true,
+      "detail": "학습 지도 · 기본 의미(V1) 복습 — 스스로 매긴 기억 정도는 학습 기록이에요. 지도의 확인 · 해소 근거로 세지 않아요.\n\n학습 지도로\n복습\n단어를 불러오지 못했어요\n\n복습할 단어가 없다는 뜻이 아니에요. 잠시 뒤 다시 열어 주세요.\n\n복습 다시 열기"
+    },
+    {
+      "name": "1280 review-map: map return present",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "1280 review-map: keyboard reaches reopen, 44px, visible focus, href, label",
+      "ok": true,
+      "detail": {
+        "testid": "vocab-load-failed-reopen",
+        "href": "/wordvault/review?from=map&task=vocab",
+        "text": "복습 다시 열기",
+        "w": 127.140625,
+        "h": 44,
+        "outline": "solid 2px",
+        "order": [
+          "vocab-map-return",
+          "vocab-load-failed-reopen"
+        ]
+      }
+    },
+    {
+      "name": "1280 review-map: no horizontal overflow",
+      "ok": true,
+      "detail": {
+        "doc": 1280,
+        "vw": 1280
+      }
+    },
+    {
+      "name": "1280 no page errors",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "1440 study-scoped: mode-correct copy",
+      "ok": true,
+      "detail": "학습\n단어를 불러오지 못했어요\n\n학습할 단어가 없다는 뜻이 아니에요. 잠시 뒤 다시 열어 주세요.\n\n학습 다시 열기"
+    },
+    {
+      "name": "1440 study-scoped: map return absent",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "1440 study-scoped: keyboard reaches reopen, 44px, visible focus, href, label",
+      "ok": true,
+      "detail": {
+        "testid": "vocab-load-failed-reopen",
+        "href": "/wordvault/study?filter=state%3Anew&from=%2Fwordvault%2Fbrowse",
+        "text": "학습 다시 열기",
+        "w": 127.140625,
+        "h": 44,
+        "outline": "solid 2px",
+        "order": [
+          "vocab-load-failed-reopen"
+        ]
+      }
+    },
+    {
+      "name": "1440 study-scoped: no horizontal overflow",
+      "ok": true,
+      "detail": {
+        "doc": 1440,
+        "vw": 1440
+      }
+    },
+    {
+      "name": "1440 review-plain: mode-correct copy",
+      "ok": true,
+      "detail": "복습\n단어를 불러오지 못했어요\n\n복습할 단어가 없다는 뜻이 아니에요. 잠시 뒤 다시 열어 주세요.\n\n복습 다시 열기"
+    },
+    {
+      "name": "1440 review-plain: map return absent",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "1440 review-plain: keyboard reaches reopen, 44px, visible focus, href, label",
+      "ok": true,
+      "detail": {
+        "testid": "vocab-load-failed-reopen",
+        "href": "/wordvault/review",
+        "text": "복습 다시 열기",
+        "w": 127.140625,
+        "h": 44,
+        "outline": "solid 2px",
+        "order": [
+          "vocab-load-failed-reopen"
+        ]
+      }
+    },
+    {
+      "name": "1440 review-plain: no horizontal overflow",
+      "ok": true,
+      "detail": {
+        "doc": 1440,
+        "vw": 1440
+      }
+    },
+    {
+      "name": "1440 review-map: mode-correct copy",
+      "ok": true,
+      "detail": "학습 지도 · 기본 의미(V1) 복습 — 스스로 매긴 기억 정도는 학습 기록이에요. 지도의 확인 · 해소 근거로 세지 않아요.\n\n학습 지도로\n복습\n단어를 불러오지 못했어요\n\n복습할 단어가 없다는 뜻이 아니에요. 잠시 뒤 다시 열어 주세요.\n\n복습 다시 열기"
+    },
+    {
+      "name": "1440 review-map: map return present",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "1440 review-map: keyboard reaches reopen, 44px, visible focus, href, label",
+      "ok": true,
+      "detail": {
+        "testid": "vocab-load-failed-reopen",
+        "href": "/wordvault/review?from=map&task=vocab",
+        "text": "복습 다시 열기",
+        "w": 127.140625,
+        "h": 44,
+        "outline": "solid 2px",
+        "order": [
+          "vocab-map-return",
+          "vocab-load-failed-reopen"
+        ]
+      }
+    },
+    {
+      "name": "1440 review-map: no horizontal overflow",
+      "ok": true,
+      "detail": {
+        "doc": 1440,
+        "vw": 1440
+      }
+    },
+    {
+      "name": "1440 no page errors",
+      "ok": true,
+      "detail": []
+    }
+  ],
+  "pass": 26,
+  "fail": 0,
+  "pc": {
+    "1280": {
+      "pc-1280-study-scoped.png": "fcbe9d7908b42e0c203304dab53db7b7220fc2608f4db5f0e234caf9c1d9cc43",
+      "pc-1280-review-plain.png": "a9a44c9874b9fb2348b25e04aaed856c7c187aebdd1c97c1cb671671b2905a1e",
+      "pc-1280-review-map.png": "07c847e1e9c31e0d3162c723b5c6a9db18b15a791d436b599ff08b6b3321175f"
+    },
+    "1440": {
+      "pc-1440-study-scoped.png": "921e727f2a5bff466e2003a9d9e30d491ca32456e3eb89dc64f440fe2dd8a3ff",
+      "pc-1440-review-plain.png": "d2533719f9a009bc5d253e7b3fb64ffbbabfbdaedc842226bbc1124dad6ba0d6",
+      "pc-1440-review-map.png": "fb6d6776fa08b237a73250c9c3e2cf062fe01a04f3e09377f12a0cb53d9e406d"
+    }
+  },
+  "not_run": [
+    "real Supabase Auth/DB and page-level render (client rendered directly with props)",
+    "Next.js navigation on clicking reopen (no click performed)",
+    "client hydration (static server HTML only)",
+    "study/page.tsx call site: main lacks the T-0414 loadFailed branch, so study relies on the default /wordvault/study (scope lost until T-0414 passes reopenHref)"
+  ]
+}
