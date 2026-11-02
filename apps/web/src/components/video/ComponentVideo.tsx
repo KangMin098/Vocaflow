@@ -65,11 +65,16 @@ export function ComponentVideo({ video, maxWidth, className, posterFallback }: C
     setFailedPlayback(null)
     ref.current?.load()
     void ref.current?.play()?.catch(onVideoFailure)
+    // T-0496 — 눌린 「다시 재생」이 사라지므로 초점을 플레이어로 옮긴다(body 로 떨어지지 않게)
+    ref.current?.focus({ preventScroll: true })
   }, [onVideoFailure])
 
   // 붙자마자 재생한다. 이건 자동재생이 아니다 — **사람이 누른 결과**다.
   useEffect(() => {
-    if (activated) void ref.current?.play()?.catch(onVideoFailure)
+    if (!activated) return
+    void ref.current?.play()?.catch(onVideoFailure)
+    // T-0496 — 눌린 재생 단추가 플레이어로 바뀌며 사라진다. 초점을 플레이어에 둬 키보드(Space 등)가 이어지게
+    ref.current?.focus({ preventScroll: true })
   }, [activated, onVideoFailure])
 
   useEffect(() => {
@@ -133,7 +138,7 @@ export function ComponentVideo({ video, maxWidth, className, posterFallback }: C
             onPlaying={onPlay}
             onEnded={onEnded}
             onError={onVideoFailure}
-            className={`h-full w-full${playbackFailed ? ' lg:hidden' : ''}`}
+            className={`h-full w-full focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[var(--p)]${playbackFailed ? ' lg:hidden' : ''}`}
           >
             {/*
               ⚠️ **`default` 를 걸지 않는다.** 우리 영상에는 자막이 **화면에 구워져 있다**
