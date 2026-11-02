@@ -1,0 +1,52 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+◇ injected env (0) from ..\..\.env.local // tip: ◈ secrets for agents [www.dotenvx.com]
+◇ injected env (0) from .env.local // tip: ⌘ custom filepath { path: '/custom/path/.env' }
+
+[7m[1m[36m RUN [39m[22m[27m [36mv1.6.1[39m [90mD:/workspace/vocaflow-pd-series-nav/apps/web[39m
+
+ [33m❯[39m src/app/(main)/comics/restored/[slug]/__tests__/series-nav-read-failure.test.tsx [2m ([22m[2m5 tests[22m [2m|[22m [31m2 failed[39m[2m)[22m[90m 30[2mms[22m[39m
+[31m   [33m❯[31m src/app/(main)/comics/restored/[slug]/__tests__/series-nav-read-failure.test.tsx[2m > [22m/comics/restored/[slug] — 이웃 호 조회 실패 (T-0449)[2m > [22mlist_pd_comics error → 본문 그대로 + 실패 안내(role=status) + 같은 주소 다시 불러오기 <a>(44px), 렌더가 실패하지 않음[39m
+[31m     → PRIVATE_LIST_ERROR[39m
+[31m   [33m❯[31m src/app/(main)/comics/restored/[slug]/__tests__/series-nav-read-failure.test.tsx[2m > [22m/comics/restored/[slug] — 이웃 호 조회 실패 (T-0449)[2m > [22mlist_pd_comics throw → 본문 그대로 + 실패 안내(role=status) + 같은 주소 다시 불러오기 <a>(44px), 렌더가 실패하지 않음[39m
+[31m     → PRIVATE_LIST_REJECTION[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[1m[7m Failed Tests 2 [27m[22m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/app/(main)/comics/restored/[slug]/__tests__/series-nav-read-failure.test.tsx[2m > [22m/comics/restored/[slug] — 이웃 호 조회 실패 (T-0449)[2m > [22mlist_pd_comics error → 본문 그대로 + 실패 안내(role=status) + 같은 주소 다시 불러오기 <a>(44px), 렌더가 실패하지 않음
+[31m[1mError[22m: PRIVATE_LIST_ERROR[39m
+[36m [2m❯[22m Proxy.listPdComics src/app/(main)/comics/restored/[slug]/__tests__/series-nav-read-failure.test.tsx:[2m21:51[22m[39m
+    [90m 20| [39m    sourceArchive[33m:[39m [32m'Archive'[39m[33m,[39m sourceUrl[33m:[39m [32m'https://example.org/a'[39m[33m,[39m pdBa…
+    [90m 21| [39m  })[33m,[39m
+    [90m 22| [39m  listPdComics[33m:[39m [35masync[39m () [33m=>[39m {
+    [90m   | [39m                                  [31m^[39m
+    [90m 23| [39m    ctl[33m.[39mlistCalls[33m++[39m
+    [90m 24| [39m    [35mif[39m (ctl[33m.[39mlist [33m===[39m [32m'throw'[39m) [35mthrow[39m [35mnew[39m [33mError[39m([32m'PRIVATE_LIST_REJECTION'[39m)
+[90m [2m❯[22m src/app/(main)/comics/restored/[slug]/page.tsx:[2m67:26[22m[39m
+[90m [2m❯[22m Object.SeriesNav [as type] src/app/(main)/comics/restored/[slug]/page.tsx:[2m270:33[22m[39m
+[90m [2m❯[22m resolveAsync src/app/(main)/comics/restored/[slug]/__tests__/series-nav-read-failure.test.tsx:[2m44:25[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22m[39m
+[31m[1mSerialized Error:[22m[39m [90m{ code: '500' }[39m
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/app/(main)/comics/restored/[slug]/__tests__/series-nav-read-failure.test.tsx[2m > [22m/comics/restored/[slug] — 이웃 호 조회 실패 (T-0449)[2m > [22mlist_pd_comics throw → 본문 그대로 + 실패 안내(role=status) + 같은 주소 다시 불러오기 <a>(44px), 렌더가 실패하지 않음
+[31m[1mError[22m: PRIVATE_LIST_REJECTION[39m
+[36m [2m❯[22m Proxy.listPdComics src/app/(main)/comics/restored/[slug]/__tests__/series-nav-read-failure.test.tsx:[2m20:37[22m[39m
+    [90m 18| [39m  selectPdComicInfo[33m:[39m [35masync[39m (_c[33m:[39m unknown[33m,[39m slug[33m:[39m string) [33m=>[39m ({
+    [90m 19| [39m    slug[33m,[39m title[33m:[39m [32m'Issue Two'[39m[33m,[39m seriesKey[33m:[39m ctl[33m.[39mseriesKey[33m,[39m seriesTitle[33m:[39m [32m'[39m…
+    [90m 20| [39m    sourceArchive[33m:[39m [32m'Archive'[39m[33m,[39m sourceUrl[33m:[39m [32m'https://example.org/a'[39m[33m,[39m pdBa…
+    [90m   | [39m                                    [31m^[39m
+    [90m 21| [39m  })[33m,[39m
+    [90m 22| [39m  listPdComics[33m:[39m [35masync[39m () [33m=>[39m {
+[90m [2m❯[22m src/app/(main)/comics/restored/[slug]/page.tsx:[2m67:26[22m[39m
+[90m [2m❯[22m Object.SeriesNav [as type] src/app/(main)/comics/restored/[slug]/page.tsx:[2m270:33[22m[39m
+[90m [2m❯[22m resolveAsync src/app/(main)/comics/restored/[slug]/__tests__/series-nav-read-failure.test.tsx:[2m44:25[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯[22m[39m
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m2 failed[39m[22m[2m | [22m[1m[32m3 passed[39m[22m[90m (5)[39m
+[2m   Start at [22m 18:13:44
+[2m   Duration [22m 2.00s[2m (transform 149ms, setup 1ms, collect 395ms, tests 30ms, environment 0ms, prepare 269ms)[22m
+
+BASE_EXIT=1

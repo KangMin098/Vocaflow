@@ -61,10 +61,17 @@ const infoOnce = cache(async (slug: string) => {
  *    그래서 호수가 있으면 호수로, 없으면 slug 로 — 어느 쪽이든 **순서가 흔들리지 않게** 한다.
  */
 const siblingsOnce = cache(async (slug: string, seriesKey: string | null) => {
-  if (!seriesKey) return { prev: null, next: null, total: 0 }
+  if (!seriesKey) return { prev: null, next: null, total: 0, failed: false }
 
-  const client = (await createClient()) as unknown as SupabaseClient
-  const { data } = await listPdComics(client, seriesKey)
+  // T-0449 — 이웃 호 목록은 부가 탐색이다. 그 조회가 실패했다고 이미 읽힌 본문까지 오류 화면으로 바꾸지 않는다.
+  //   실패는 「이웃 없음」과도 다르다 — 아래 SeriesNav 가 못 불러왔다고 따로 말한다. 자동 재시도 없음.
+  let data: Awaited<ReturnType<typeof listPdComics>>['data']
+  try {
+    const client = (await createClient()) as unknown as SupabaseClient
+    ;({ data } = await listPdComics(client, seriesKey))
+  } catch {
+    return { prev: null, next: null, total: 0, failed: true }
+  }
 
   const ordered = [...data].sort((a, b) => {
     const an = a.issueNo,
@@ -80,12 +87,13 @@ const siblingsOnce = cache(async (slug: string, seriesKey: string | null) => {
   //    9행인데 — 같은 만화의 다른 스캔본이 각각 발행됐다 — 그중 대표가 아닌 5개가 그렇다.
   //    그런 호에서는 이웃을 만들지 않는다. 없는 순서를 지어내는 것보다 안 보여주는 편이 낫다.
   const i = ordered.findIndex((x) => x.slug === slug)
-  if (i < 0) return { prev: null, next: null, total: ordered.length }
+  if (i < 0) return { prev: null, next: null, total: ordered.length, failed: false }
 
   return {
     prev: ordered[i - 1] ?? null,
     next: ordered[i + 1] ?? null,
     total: ordered.length,
+    failed: false,
   }
 })
 
@@ -267,7 +275,27 @@ async function SeriesNav({
   seriesKey: string | null
   seriesTitle: string | null
 }) {
-  const { prev, next, total } = await siblingsOnce(slug, seriesKey)
+  const { prev, next, total, failed } = await siblingsOnce(slug, seriesKey)
+  if (failed) {
+    return (
+      <nav
+        aria-label="같은 시리즈"
+        data-testid="pd-series-nav-unavailable"
+        className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-[var(--r-lg)] border border-[var(--bd)] bg-[var(--bg)] px-4 py-4"
+      >
+        <p role="status" className="m-0 break-keep font-body text-[12.5px] text-[var(--t2)]">
+          같은 시리즈의 다른 호를 불러오지 못했어요.
+        </p>
+        <a
+          href={`/comics/restored/${encodeURIComponent(slug)}`}
+          data-testid="pd-series-nav-reload"
+          className="inline-flex min-h-[44px] items-center rounded-[var(--r-sm)] border border-[var(--bd)] px-4 font-display text-[12.5px] font-[600] text-[var(--t1)] transition-colors duration-[var(--dur-normal)] hover:border-[var(--p)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--p)] focus-visible:ring-offset-2"
+        >
+          다시 불러오기
+        </a>
+      </nav>
+    )
+  }
   if (!prev && !next) return null
 
   return (
