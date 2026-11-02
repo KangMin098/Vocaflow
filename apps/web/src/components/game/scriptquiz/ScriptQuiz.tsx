@@ -224,6 +224,7 @@ function ScriptQuizSession({ showKorean = false, textId, session: sessionProp, p
       if (!permitted()) return
       // 근거를 고르는 동안에는 Enter/Space 가 포커스된 문장 버튼을 누른다 — 다음으로 넘기지 않는다.
       if (pickingEvidence && evidenceChoice) {
+        if (e.ctrlKey || e.metaKey || e.altKey || e.isComposing || e.repeat) return
         const num = parseInt(e.key, 10)
         if (!isNaN(num) && num >= 1 && num <= evidenceChoice.sentences.length) {
           e.preventDefault()
@@ -246,6 +247,8 @@ function ScriptQuizSession({ showKorean = false, textId, session: sessionProp, p
     if (screen !== 'question' || answerState !== 'idle') return
     const handler = (e: KeyboardEvent) => {
       if (!permitted()) return
+      // T-0487 — 조합 키(Ctrl/Cmd/Alt: 탭 전환 · 뒤로 · 잘라내기) · IME 조합 중 · 누른 채 자동 반복은 답을 고른 것이 아니다 — 채점하지 않고 브라우저에 맡긴다.
+      if (e.ctrlKey || e.metaKey || e.altKey || e.isComposing || e.repeat) return
       const max = currentQ.options.length
       const num = parseInt(e.key, 10)
       if (!isNaN(num) && num >= 1 && num <= max) {
