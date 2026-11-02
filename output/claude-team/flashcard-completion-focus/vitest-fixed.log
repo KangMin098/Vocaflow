@@ -1,0 +1,21 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+◇ injected env (0) from ..\..\.env.local // tip: ◈ encrypted .env [www.dotenvx.com]
+◇ injected env (0) from .env.local // tip: ⌁ auth for agents [www.vestauth.com]
+
+[7m[1m[36m RUN [39m[22m[27m [36mv1.6.1[39m [90mD:/workspace/vocaflow-flashcard-completion-focus/apps/web[39m
+
+ [32m✓[39m src/components/flashcard/__tests__/completion-focus.test.tsx [2m ([22m[2m5 tests[22m [2m|[22m [33m2 skipped[39m[2m)[22m[33m 2167[2mms[22m[39m
+ [32m✓[39m src/app/(main)/flashcard/__tests__/reader-card-return.test.tsx [2m ([22m[2m11 tests[22m[2m)[22m[90m 62[2mms[22m[39m
+ [32m✓[39m src/app/(main)/flashcard/play/__tests__/owned-set-page.test.tsx [2m ([22m[2m15 tests[22m[2m)[22m[90m 22[2mms[22m[39m
+ [32m✓[39m src/app/(main)/flashcard/play/__tests__/hub-auth-read-error.test.tsx [2m ([22m[2m12 tests[22m[2m)[22m[90m 24[2mms[22m[39m
+ [32m✓[39m src/components/flashcard/__tests__/completion-hardword-return.test.tsx [2m ([22m[2m14 tests[22m[2m)[22m[90m 59[2mms[22m[39m
+ [32m✓[39m src/components/flashcard/__tests__/difficult-word-recall.test.tsx [2m ([22m[2m4 tests[22m[2m)[22m[90m 26[2mms[22m[39m
+ [32m✓[39m src/components/flashcard/__tests__/completion-self-rating-label.test.tsx [2m ([22m[2m5 tests[22m[2m)[22m[90m 31[2mms[22m[39m
+ [32m✓[39m src/components/flashcard/__tests__/completion-next-reading.test.tsx [2m ([22m[2m2 tests[22m[2m)[22m[90m 20[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m8 passed[39m[22m[90m (8)[39m
+[2m      Tests [22m [1m[32m66 passed[39m[22m[2m | [22m[33m2 skipped[39m[90m (68)[39m
+[2m   Start at [22m 18:23:08
+[2m   Duration [22m 29.88s[2m (transform 21ms, setup 1ms, collect 4.65s, tests 2.41s, environment 2ms, prepare 2.06s)[22m
+
+exit=0

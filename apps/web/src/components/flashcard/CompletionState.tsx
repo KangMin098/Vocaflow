@@ -4,6 +4,7 @@
 
 import { Clock, RefreshCw } from 'lucide-react'
 import Link from 'next/link'
+import { useEffect, useRef } from 'react'
 
 import { NEXT_READING_CHOICE } from '@/lib/learner/next-reading-choice'
 import { sanitizeInternalPath } from '@/lib/layout/session-return'
@@ -34,6 +35,13 @@ export function CompletionState({
   recommendation,
 }: CompletionStateProps) {
   const totalMinutes = Math.round(stats.durationSeconds / 60)
+
+  // T-0454 — 학습 섹션(방금 누른 평가 단추 포함)이 통째로 이 화면으로 바뀌면 초점이 body 로 떨어진다.
+  //   처음 그려질 때 한 번만 제목으로 옮긴다 — 이후 다시 그리기에서는 학습자가 옮긴 초점을 빼앗지 않는다.
+  const headingRef = useRef<HTMLHeadingElement>(null)
+  useEffect(() => {
+    headingRef.current?.focus()
+  }, [])
   const safeBackHref = sanitizeInternalPath(backHref)
 
   // 이번 세션에 「몰라요 · 어려워요」로 자기평가한 카드 수(again + hard). 확정된 복습 일정이 아니다 —
@@ -72,7 +80,11 @@ export function CompletionState({
           ✨
         </span>
 
-        <h1 className="mb-2 font-editorial text-[32px] font-[800] text-[var(--t1)]">
+        <h1
+          ref={headingRef}
+          tabIndex={-1}
+          className="mb-2 rounded-[var(--r-md)] font-editorial text-[32px] font-[800] text-[var(--t1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--p)] focus-visible:ring-offset-2"
+        >
           오늘의 학습이 완료됐어요
         </h1>
         <p className="mb-8 font-editorial text-[17px] text-[var(--t2)] [word-break:keep-all]">

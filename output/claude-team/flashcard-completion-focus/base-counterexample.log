@@ -1,0 +1,45 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+◇ injected env (0) from ..\..\.env.local // tip: ◈ encrypted .env [www.dotenvx.com]
+◇ injected env (0) from .env.local // tip: ⌁ auth for agents [www.vestauth.com]
+
+[7m[1m[36m RUN [39m[22m[27m [36mv1.6.1[39m [90mD:/workspace/vocaflow-flashcard-completion-focus/apps/web[39m
+
+ [33m❯[39m src/components/flashcard/__tests__/completion-focus.test.tsx [2m ([22m[2m5 tests[22m [2m|[22m [31m1 failed[39m [2m|[22m [33m2 skipped[39m[2m)[22m[33m 1247[2mms[22m[39m
+[31m   [33m❯[31m src/components/flashcard/__tests__/completion-focus.test.tsx[2m > [22m완료 화면으로 바뀌어도 키보드 초점을 잃지 않는다[2m > [22m(a) 마지막 평가 뒤 초점이 완료 제목(h1)[39m
+[31m     → expected { tag: 'BODY', …(3) } to match object { tag: 'H1', …(2) }
+(1 matching property omitted from actual)[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[1m[7m Failed Tests 1 [27m[22m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/components/flashcard/__tests__/completion-focus.test.tsx[2m > [22m완료 화면으로 바뀌어도 키보드 초점을 잃지 않는다[2m > [22m(a) 마지막 평가 뒤 초점이 완료 제목(h1)
+[31m[1mAssertionError[22m: expected { tag: 'BODY', …(3) } to match object { tag: 'H1', …(2) }
+(1 matching property omitted from actual)[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  Object {[22m
+[32m-   "inComplete": true,[39m
+[32m-   "tag": "H1",[39m
+[32m-   "text": "오늘의 학습이 완료됐어요",[39m
+[31m+   "inComplete": false,[39m
+[31m+   "tag": "BODY",[39m
+[31m+   "text": "셸 링크✨오늘의 학습이 완료됐어요2개의 단어",[39m
+[2m  }[22m
+
+[36m [2m❯[22m src/components/flashcard/__tests__/completion-focus.test.tsx:[2m148:28[22m[39m
+    [90m146| [39m  [34mit[39m([32m'(a) 마지막 평가 뒤 초점이 완료 제목(h1)'[39m[33m,[39m [35masync[39m () [33m=>[39m {
+    [90m147| [39m    [35mawait[39m [34mrateLastCard[39m()
+    [90m148| [39m    [34mexpect[39m([35mawait[39m [34mactive[39m())[33m.[39m[34mtoMatchObject[39m({ tag[33m:[39m [32m'H1'[39m[33m,[39m text[33m:[39m [32m'오늘의 학[39m…
+    [90m   | [39m                           [31m^[39m
+    [90m149| [39m    [34mexpect[39m(pageErrors)[33m.[39m[34mtoEqual[39m([])
+    [90m150| [39m  })
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯[22m[39m
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m2 passed[39m[22m[2m | [22m[33m2 skipped[39m[90m (5)[39m
+[2m   Start at [22m 18:22:44
+[2m   Duration [22m 2.48s[2m (transform 34ms, setup 0ms, collect 359ms, tests 1.25s, environment 0ms, prepare 173ms)[22m
+
+exit=1
