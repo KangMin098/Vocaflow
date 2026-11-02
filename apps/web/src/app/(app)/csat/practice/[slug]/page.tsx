@@ -49,8 +49,10 @@ export default async function PracticePage({ params, searchParams }: { params: {
     )
   }
   const attempts = await loadMyAttempts(db, user.id, { preview })
-  // 내 복습 — 지도에 걸리지 않는 Practice 예약도 여기서 다시 찾는다(E11). 못 읽으면 목록만 빠진다
-  const reviewSessions = await loadMyReviewSessions(db, user.id).catch((e) => { console.error('[csat-practice reviews]', e); return [] })
+  // 내 복습 — 지도에 걸리지 않는 Practice 예약도 여기서 다시 찾는다(E11). 못 읽으면 목록 대신 「못 불러왔다」 안내(T-0485)
+  // T-0485 — 못 읽은 복습 목록을 「다시 볼 것 없음」처럼 숨기지 않는다. 연습은 그대로 · 화면이 못 읽었다고 말한다(자동 재시도 없음)
+  let reviewsUnavailable = false
+  const reviewSessions = await loadMyReviewSessions(db, user.id).catch((e) => { console.error('[csat-practice reviews]', e); reviewsUnavailable = true; return [] })
   // 해소 근거는 같은 문항의 모든 판단(Practice + 문항 확인 과제 재평가)
   const resolvers = await loadReviewResolvers(db, user.id, [...new Set(reviewSessions.map((s) => s.item_ref).filter((x): x is string => !!x))])
     .catch((e) => { console.error('[csat-practice review resolvers]', e); return attempts })
@@ -67,10 +69,18 @@ export default async function PracticePage({ params, searchParams }: { params: {
     done,
     trainDone,
   )
+  const reloadQuery = new URLSearchParams(Object.entries({ preview: searchParams.preview, item: searchParams.item, focus: searchParams.focus }).filter((e): e is [string, string] => typeof e[1] === 'string')).toString()
+  const reloadHref = `/csat/practice/${params.slug}${reloadQuery ? `?${reloadQuery}` : ''}`
   const chosen = searchParams.item && pool.some((p) => p.itemId === searchParams.item) ? searchParams.item : (next?.itemId ?? pool[0].itemId)
 
   return (
     <CsatShell place="practice" exams={await railExams()} pill={<><FlaskConical size={13} aria-hidden="true" />연습 · 주장과 근거</>} bare>
+    {reviewsUnavailable && (
+      <section role="status" data-testid="practice-reviews-unavailable" className="mx-auto my-3 flex max-w-[960px] flex-wrap items-center justify-between gap-2 rounded-[var(--r-md)] border border-[var(--bd)] bg-[var(--bg)] px-4 py-2">
+        <p className="break-keep font-body text-[13px] leading-relaxed text-[var(--t2)]">내 복습 목록을 지금 불러오지 못했어요. 연습은 그대로 할 수 있어요.</p>
+        <a href={reloadHref} data-testid="practice-reviews-reload" className="inline-flex min-h-[44px] items-center rounded-[var(--r-sm)] border border-[var(--bd)] px-4 font-display text-[13px] font-[700] text-[var(--t1)] no-underline hover:bg-[var(--bg2)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--p)] focus-visible:ring-offset-2">다시 불러오기</a>
+      </section>
+    )}
     <ClaimPractice
       preview={preview}
       judgement={judgement}

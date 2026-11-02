@@ -1,0 +1,57 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+◇ injected env (0) from ..\..\.env.local // tip: ⌁ auth for agents [www.vestauth.com]
+◇ injected env (0) from .env.local // tip: ◈ secrets for agents [www.dotenvx.com]
+
+[7m[1m[36m RUN [39m[22m[27m [36mv1.6.1[39m [90mD:/workspace/vocaflow-csat-review-read/apps/web[39m
+
+ [33m❯[39m src/app/(app)/csat/practice/[slug]/__tests__/review-read-failure.test.tsx [2m ([22m[2m6 tests[22m [2m|[22m [31m2 failed[39m[2m)[22m[90m 41[2mms[22m[39m
+[31m   [33m❯[31m src/app/(app)/csat/practice/[slug]/__tests__/review-read-failure.test.tsx[2m > [22m내 복습 읽기 실패 안내[2m > [22m읽기 거부 → role=status 안내 · 44px 다시 불러오기(같은 주소 · 쿼리 보존) · 연습은 그대로[39m
+[31m     → expected '<main><div data-testid="claim-practic…' to contain 'role="status"'[39m
+[31m   [33m❯[31m src/app/(app)/csat/practice/[slug]/__tests__/review-read-failure.test.tsx[2m > [22m내 복습 읽기 실패 안내[2m > [22m쿼리 없음 → 다시 불러오기는 /csat/practice/<slug>[39m
+[31m     → expected '<main><div data-testid="claim-practic…' to contain 'href="/csat/practice/claim-support"'[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[1m[7m Failed Tests 2 [27m[22m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/app/(app)/csat/practice/[slug]/__tests__/review-read-failure.test.tsx[2m > [22m내 복습 읽기 실패 안내[2m > [22m읽기 거부 → role=status 안내 · 44px 다시 불러오기(같은 주소 · 쿼리 보존) · 연습은 그대로
+[31m[1mAssertionError[22m: expected '<main><div data-testid="claim-practic…' to contain 'role="status"'[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- role="status"[39m
+[31m+ <main><div data-testid="claim-practice" data-pool="2022#20,2020#24" data-reviews=""></div></main>[39m
+
+[36m [2m❯[22m src/app/(app)/csat/practice/[slug]/__tests__/review-read-failure.test.tsx:[2m55:18[22m[39m
+    [90m 53| [39m    state[33m.[39mreviews [33m=[39m [32m'reject'[39m
+    [90m 54| [39m    [35mconst[39m html [33m=[39m [35mawait[39m [34mpage[39m({ item[33m:[39m [32m'2020#24'[39m[33m,[39m focus[33m:[39m [32m'claim'[39m })
+    [90m 55| [39m    [34mexpect[39m(html)[33m.[39m[34mtoContain[39m([32m'role="status"'[39m)
+    [90m   | [39m                 [31m^[39m
+    [90m 56| [39m    [34mexpect[39m(html)[33m.[39m[34mtoContain[39m([32m'내 복습 목록을 지금 불러오지 못했어요. 연[39m…
+    [90m 57| [39m    [35mconst[39m link [33m=[39m html[33m.[39m[34mmatch[39m([36m/<a[^>]*data-testid="practice-reviews-relo[39m…
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/app/(app)/csat/practice/[slug]/__tests__/review-read-failure.test.tsx[2m > [22m내 복습 읽기 실패 안내[2m > [22m쿼리 없음 → 다시 불러오기는 /csat/practice/<slug>
+[31m[1mAssertionError[22m: expected '<main><div data-testid="claim-practic…' to contain 'href="/csat/practice/claim-support"'[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- href="/csat/practice/claim-support"[39m
+[31m+ <main><div data-testid="claim-practice" data-pool="2022#20,2020#24" data-reviews=""></div></main>[39m
+
+[36m [2m❯[22m src/app/(app)/csat/practice/[slug]/__tests__/review-read-failure.test.tsx:[2m67:26[22m[39m
+    [90m 65| [39m  [34mit[39m([32m'쿼리 없음 → 다시 불러오기는 /csat/practice/<slug>'[39m[33m,[39m [35masync[39m () [33m=>[39m {
+    [90m 66| [39m    state[33m.[39mreviews [33m=[39m [32m'reject'[39m
+    [90m 67| [39m    [34mexpect[39m([35mawait[39m [34mpage[39m())[33m.[39m[34mtoContain[39m([32m'href="/csat/practice/claim-support[39m…
+    [90m   | [39m                         [31m^[39m
+    [90m 68| [39m  })
+    [90m 69| [39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯[22m[39m
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m2 failed[39m[22m[2m | [22m[1m[32m4 passed[39m[22m[90m (6)[39m
+[2m   Start at [22m 19:27:46
+[2m   Duration [22m 2.35s[2m (transform 512ms, setup 0ms, collect 871ms, tests 41ms, environment 0ms, prepare 396ms)[22m
+
