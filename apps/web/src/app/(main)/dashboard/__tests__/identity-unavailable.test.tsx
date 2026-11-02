@@ -6,13 +6,14 @@ import { renderToStaticMarkup } from 'react-dom/server'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 vi.mock('server-only', () => ({}))
-const ctl = vi.hoisted(() => ({ mode: 'error' as 'error' | 'throw' | 'missing' | 'none' | 'ok', fromCalls: 0 }))
+const ctl = vi.hoisted(() => ({ mode: 'error' as 'error' | 'throw' | 'missing' | 'none' | 'ok' | 'user_error', fromCalls: 0 }))
 vi.mock('@/lib/supabase/server', () => ({
   createClient: async () => ({
     auth: {
       getUser: async () => {
         if (ctl.mode === 'throw') throw new Error('controlled rejection')
         if (ctl.mode === 'ok') return { data: { user: { id: 'u1' } }, error: null }
+        if (ctl.mode === 'user_error') return { data: { user: { id: 'u1' } }, error: { name: 'AuthApiError', message: 'x' } }
         if (ctl.mode === 'none') return { data: { user: null }, error: null }
         return { data: { user: null }, error: { name: ctl.mode === 'missing' ? 'AuthSessionMissingError' : 'AuthRetryableFetchError', message: 'x' } }
       },
@@ -42,7 +43,7 @@ const SIGNED_OUT = '로그인하면 성장 기록을 볼 수 있어요.'
 beforeEach(() => { ctl.fromCalls = 0 })
 
 describe('/dashboard — 로그인 조회 실패는 비로그인 문구가 아니다 (T-0413)', () => {
-  for (const mode of ['error', 'throw'] as const) {
+  for (const mode of ['error', 'throw', 'user_error'] as const) {
     it(`${mode} → 읽지 못함 안내 + 다시 불러오기 1개, 비로그인 문구 없음, 다른 조회 0회`, async () => {
       ctl.mode = mode
       const h = await html()

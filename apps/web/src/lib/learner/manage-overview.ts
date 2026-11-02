@@ -57,11 +57,12 @@ export async function fetchManageOverviewResult(): Promise<ManageOverviewResult>
   let user: { id: string } | null = null
   try {
     const { data, error } = await client.auth.getUser()
-    user = data?.user ?? null
-    // 세션 없음(AuthSessionMissingError)만 확정 비로그인이다. 다른 오류는 「읽지 못함」 — 다른 조회를 하지 않는다
-    if (!user && error && (error as { name?: string }).name !== 'AuthSessionMissingError') {
+    // 세션 없음(AuthSessionMissingError)만 확정 비로그인이다. 다른 오류는 함께 온 user 가 있어도
+    // 「읽지 못함」 — user 를 믿기 전에 판정하고 다른 조회를 하지 않는다
+    if (error && (error as { name?: string }).name !== 'AuthSessionMissingError') {
       return { kind: 'identity_unavailable' }
     }
+    user = data?.user ?? null
   } catch {
     return { kind: 'identity_unavailable' }
   }

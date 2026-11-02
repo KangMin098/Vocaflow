@@ -40,6 +40,12 @@ describe('fetchManageOverviewResult — 로그인 조회 실패를 비로그인�
     expect(fromCalls).toBe(0)
     expect(fetchStudyPlanSnapshot).not.toHaveBeenCalled()
   })
+  it('user 와 AuthApiError 가 함께 와도 → identity_unavailable · 다른 조회 0회 (F01)', async () => {
+    createClient.mockResolvedValue(client(async () => ({ data: { user: { id: 'u1' } }, error: { name: 'AuthApiError', message: 'invalid claim' } })))
+    expect((await result()).kind).toBe('identity_unavailable')
+    expect(fromCalls).toBe(0)
+    expect(fetchStudyPlanSnapshot).not.toHaveBeenCalled()
+  })
   it('getUser 예외 → identity_unavailable · 다른 조회 0회', async () => {
     createClient.mockResolvedValue(client(async () => { throw new Error('network down') }))
     expect((await result()).kind).toBe('identity_unavailable')
