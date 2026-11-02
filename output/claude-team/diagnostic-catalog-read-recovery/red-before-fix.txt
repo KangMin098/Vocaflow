@@ -1,0 +1,124 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+◇ injected env (0) from ..\..\.env.local // tip: ⌘ enable debugging { debug: true }
+◇ injected env (0) from .env.local // tip: ⌘ enable debugging { debug: true }
+
+ RUN  v1.6.1 D:/workspace/vocaflow-diagnostic-unknown-words/apps/web
+
+ ❯ src/components/diagnostic/__tests__/catalog-read-recovery.mounted.test.tsx  (8 tests | 5 failed | 1 skipped) 99009ms
+   ❯ src/components/diagnostic/__tests__/catalog-read-recovery.mounted.test.tsx > 진단 목록 읽기 — 실패 · 빈 목록 · 다시 읽기 > 조회가 { error } 로 응답 → 「없어요」가 아니라 읽지 못함 · 시작 화면에 머문다 · 자동 재시도 없음 · 다시 읽기 → 목록 → 시작
+     → expected 'permission denied for table vrl_diagn…' not to contain 'permission denied'
+   ❯ src/components/diagnostic/__tests__/catalog-read-recovery.mounted.test.tsx > 진단 목록 읽기 — 실패 · 빈 목록 · 다시 읽기 > 조회가 거부(reject) → 끝없는 로딩이 아니라 읽지 못함 · 처리 안 된 거부 없음
+     → expected '어휘 진단\n\n단어를 보고 안다/모른다만 고르면 돼요. 3~6분이…' not to contain '진단 목록 불러오는 중'
+   ❯ src/components/diagnostic/__tests__/catalog-read-recovery.mounted.test.tsx > 진단 목록 읽기 — 실패 · 빈 목록 · 다시 읽기 > 다시 읽기가 또 실패해도 다시 쓸 수 있다 · 읽는 중 Enter · 클릭 거듭해도 1회
+     → locator.focus: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for getByRole('button', { name: /진단 목록 다시 불러오기|다시 불러오는 중/ })[22m
+
+   ❯ src/components/diagnostic/__tests__/catalog-read-recovery.mounted.test.tsx > 진단 목록 읽기 — 실패 · 빈 목록 · 다시 읽기 > 다시 읽는 중 화면이 내려가면 늦은 응답은 아무것도 바꾸지 않는다(처리 안 된 오류 없음)
+     → locator.click: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for getByRole('button', { name: /진단 목록 다시 불러오기|다시 불러오는 중/ })[22m
+
+   ❯ src/components/diagnostic/__tests__/catalog-read-recovery.mounted.test.tsx > 진단 목록 읽기 — 실패 · 빈 목록 · 다시 읽기 > 다시 읽기 단추 44px 이상 · 초점 표시
+     → locator.getAttribute: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for getByRole('button', { name: /진단 목록 다시 불러오기|다시 불러오는 중/ })[22m
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/components/diagnostic/__tests__/catalog-read-recovery.mounted.test.tsx > 진단 목록 읽기 — 실패 · 빈 목록 · 다시 읽기 > 조회가 { error } 로 응답 → 「없어요」가 아니라 읽지 못함 · 시작 화면에 머문다 · 자동 재시도 없음 · 다시 읽기 → 목록 → 시작
+AssertionError: expected 'permission denied for table vrl_diagn…' not to contain 'permission denied'
+
+- Expected
++ Received
+
+- permission denied
++ permission denied for table vrl_diagnostic_tests
++
++ 처음으로
+
+ ❯ src/components/diagnostic/__tests__/catalog-read-recovery.mounted.test.tsx:190:19
+    188|     const t = await text()
+    189|     expect(t).not.toContain('사용 가능한 진단이 없어요')
+    190|     expect(t).not.toContain('permission denied') // 원문 비노출
+       |                   ^
+    191|     expect(t).not.toContain('답한 그대로 다시 제출') // 제출 오류와 섞…
+    192|     expect(await unavailable().count()).toBe(1)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  src/components/diagnostic/__tests__/catalog-read-recovery.mounted.test.tsx > 진단 목록 읽기 — 실패 · 빈 목록 · 다시 읽기 > 조회가 거부(reject) → 끝없는 로딩이 아니라 읽지 못함 · 처리 안 된 거부 없음
+AssertionError: expected '어휘 진단\n\n단어를 보고 안다/모른다만 고르면 돼요. 3~6분이…' not to contain '진단 목록 불러오는 중'
+
+- Expected
++ Received
+
+- 진단 목록 불러오는 중
++ 어휘 진단
++
++ 단어를 보고 안다/모른다만 고르면 돼요. 3~6분이면 끝나고, 언제든 다시 받을 수 있어요.
++
++  진단 목록 불러오는 중…
+
+ ❯ src/components/diagnostic/__tests__/catalog-read-recovery.mounted.test.tsx:209:30
+    207|   it('조회가 거부(reject) → 끝없는 로딩이 아니라 읽지 못함 · 처리 안 …
+    208|     await rejectCall('vrl_diagnostic_tests', 0)
+    209|     expect(await text()).not.toContain('진단 목록 불러오는 중')
+       |                              ^
+    210|     expect(await unavailable().count()).toBe(1)
+    211|     expect(pageErrors).toEqual([])
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  src/components/diagnostic/__tests__/catalog-read-recovery.mounted.test.tsx > 진단 목록 읽기 — 실패 · 빈 목록 · 다시 읽기 > 다시 읽기가 또 실패해도 다시 쓸 수 있다 · 읽는 중 Enter · 클릭 거듭해도 1회
+TimeoutError: locator.focus: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for getByRole('button', { name: /진단 목록 다시 불러오기|다시 불러오는 중/ })[22m
+
+ ❯ src/components/diagnostic/__tests__/catalog-read-recovery.mounted.test.tsx:216:19
+    214|   it('다시 읽기가 또 실패해도 다시 쓸 수 있다 · 읽는 중 Enter · 클릭 …
+    215|     await respond('vrl_diagnostic_tests', 0, { data: null, error: { me…
+    216|     await retry().focus()
+       |                   ^
+    217|     await page.keyboard.press('Enter')
+    218|     await page.keyboard.press('Enter')
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  src/components/diagnostic/__tests__/catalog-read-recovery.mounted.test.tsx > 진단 목록 읽기 — 실패 · 빈 목록 · 다시 읽기 > 다시 읽는 중 화면이 내려가면 늦은 응답은 아무것도 바꾸지 않는다(처리 안 된 오류 없음)
+TimeoutError: locator.click: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for getByRole('button', { name: /진단 목록 다시 불러오기|다시 불러오는 중/ })[22m
+
+ ❯ src/components/diagnostic/__tests__/catalog-read-recovery.mounted.test.tsx:233:19
+    231|   it('다시 읽는 중 화면이 내려가면 늦은 응답은 아무것도 바꾸지 않는다(…
+    232|     await respond('vrl_diagnostic_tests', 0, { data: null, error: { me…
+    233|     await retry().click()
+       |                   ^
+    234|     await tick()
+    235|     await page.evaluate(() => (window as unknown as W).__unmount())
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  src/components/diagnostic/__tests__/catalog-read-recovery.mounted.test.tsx > 진단 목록 읽기 — 실패 · 빈 목록 · 다시 읽기 > 다시 읽기 단추 44px 이상 · 초점 표시
+TimeoutError: locator.getAttribute: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for getByRole('button', { name: /진단 목록 다시 불러오기|다시 불러오는 중/ })[22m
+
+ ❯ src/components/diagnostic/__tests__/catalog-read-recovery.mounted.test.tsx:243:27
+    241|   it('다시 읽기 단추 44px 이상 · 초점 표시', async () => {
+    242|     await respond('vrl_diagnostic_tests', 0, { data: null, error: { me…
+    243|     expect((await retry().getAttribute('class')) ?? '').toMatch(/min-h…
+       |                           ^
+    244|     expect((await retry().getAttribute('class')) ?? '').toMatch(/focus…
+    245|     if (CSS) expect((await retry().boundingBox())!.height).toBeGreater…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+ Test Files  1 failed (1)
+      Tests  5 failed | 2 passed | 1 skipped (8)
+   Start at  11:13:01
+   Duration  102.21s (transform 252ms, setup 0ms, collect 1.02s, tests 99.01s, environment 0ms, prepare 436ms)
+
+EXIT=1
