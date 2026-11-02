@@ -12,7 +12,8 @@ export function gameResourceContext(scope: WordScope): SessionResource {
     return {
       type: 'custom',
       label: '맛보기 단어',
-      position: '내 단어장이 채워지면 내 단어로 바뀌어요',
+      // 문구는 훅(use-word-scope)이 정한다 — 단어장이 비었는지 · 조회가 실패했는지를 아는 곳이 그쪽이다(조회 실패를 「빈 단어장」으로 말하지 않게).
+      position: scope.subtitle,
       href: '/wordvault',
     }
   }

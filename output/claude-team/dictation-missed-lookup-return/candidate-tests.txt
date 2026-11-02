@@ -1,0 +1,34 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+◇ injected env (0) from ..\..\.env.local // tip: ◈ secrets for agents [www.dotenvx.com]
+◇ injected env (0) from .env.local // tip: ⌘ custom filepath { path: '/custom/path/.env' }
+
+[7m[1m[36m RUN [39m[22m[27m [36mv1.6.1[39m [90mD:/workspace/vocaflow-dictation-relisten-recovery/apps/web[39m
+
+ [32m✓[39m src/components/dictation/__tests__/session-restore-retry.test.tsx [2m ([22m[2m18 tests[22m [2m|[22m [33m1 skipped[39m[2m)[22m[33m 7917[2mms[22m[39m
+ [32m✓[39m src/components/teacher/__tests__/SendToClassButton.test.tsx [2m ([22m[2m14 tests[22m[2m)[22m[33m 17518[2mms[22m[39m
+ [32m✓[39m src/components/dictation/__tests__/source-picker-custom-storage.test.tsx [2m ([22m[2m11 tests[22m [2m|[22m [33m1 skipped[39m[2m)[22m[33m 8892[2mms[22m[39m
+ [32m✓[39m src/components/dictation/__tests__/results-boundary.test.tsx [2m ([22m[2m16 tests[22m[2m)[22m[90m 82[2mms[22m[39m
+ [32m✓[39m src/components/dictation/__tests__/hub-recent-resume.test.tsx [2m ([22m[2m5 tests[22m [2m|[22m [33m2 skipped[39m[2m)[22m[33m 5100[2mms[22m[39m
+ [32m✓[39m src/components/diagnostic/__tests__/diagnostic-unknown-words.test.tsx [2m ([22m[2m19 tests[22m[2m)[22m[90m 32[2mms[22m[39m
+ [32m✓[39m src/components/dictation/__tests__/results-missed-lookup-return.test.tsx [2m ([22m[2m8 tests[22m[2m)[22m[90m 56[2mms[22m[39m
+ [32m✓[39m src/components/dictation/__tests__/results-missed-word-vault.test.tsx [2m ([22m[2m18 tests[22m[2m)[22m[90m 56[2mms[22m[39m
+ [32m✓[39m src/components/dictation/__tests__/results-relisten.test.tsx [2m ([22m[2m11 tests[22m[2m)[22m[90m 64[2mms[22m[39m
+ [32m✓[39m src/components/dictation/__tests__/results-relisten-recovery.test.tsx [2m ([22m[2m12 tests[22m[2m)[22m[33m 614[2mms[22m[39m
+ [32m✓[39m src/components/dictation/__tests__/results-missed-lookup-return.frame.test.ts [2m ([22m[2m2 tests[22m[2m)[22m[33m 1735[2mms[22m[39m
+ [32m✓[39m src/components/teacher/__tests__/TeacherClient.test.tsx [2m ([22m[2m10 tests[22m[2m)[22m[90m 59[2mms[22m[39m
+ [32m✓[39m src/components/dictation/__tests__/results-retry-missed.test.tsx [2m ([22m[2m7 tests[22m[2m)[22m[90m 36[2mms[22m[39m
+ [32m✓[39m src/components/teacher/__tests__/SentWords.test.tsx [2m ([22m[2m10 tests[22m[2m)[22m[90m 30[2mms[22m[39m
+ [32m✓[39m src/components/dictation/__tests__/results-retry-lifetime.test.tsx [2m ([22m[2m9 tests[22m[2m)[22m[90m 8[2mms[22m[39m
+ [32m✓[39m src/components/teacher/__tests__/SentAssignments.test.tsx [2m ([22m[2m6 tests[22m[2m)[22m[90m 34[2mms[22m[39m
+ [32m✓[39m src/components/teacher/__tests__/ReceivedAssignments.vault-link.test.tsx [2m ([22m[2m9 tests[22m[2m)[22m[90m 26[2mms[22m[39m
+ [32m✓[39m src/components/dictation/__tests__/results-retry-storage-feedback.test.tsx [2m ([22m[2m4 tests[22m[2m)[22m[90m 28[2mms[22m[39m
+ [32m✓[39m src/components/dictation/__tests__/result-auth-epoch.test.ts [2m ([22m[2m6 tests[22m[2m)[22m[90m 10[2mms[22m[39m
+ [32m✓[39m src/lib/dictation/__tests__/return.test.ts [2m ([22m[2m4 tests[22m[2m)[22m[90m 9[2mms[22m[39m
+ [32m✓[39m src/components/teacher/__tests__/class-worksheet-pages.test.tsx [2m ([22m[2m6 tests[22m[2m)[22m[90m 23[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m21 passed[39m[22m[90m (21)[39m
+[2m      Tests [22m [1m[32m201 passed[39m[22m[2m | [22m[33m4 skipped[39m[90m (205)[39m
+[2m   Start at [22m 11:16:21
+[2m   Duration [22m 74.89s[2m (transform 1.91s, setup 1ms, collect 14.67s, tests 42.33s, environment 7ms, prepare 8.64s)[22m
+
+EXIT=0

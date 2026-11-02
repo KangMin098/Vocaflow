@@ -1,0 +1,88 @@
+{
+  "1280": {
+    "pick": {
+      "tag": "BUTTON",
+      "text": "And now, Words and Their Stories, from VOA Learning English.",
+      "pressed": "true",
+      "visible": true,
+      "h": 44,
+      "w": 684
+    },
+    "radio": {
+      "tag": "BUTTON",
+      "text": "2we eat only on holidays",
+      "pressed": null,
+      "visible": true,
+      "h": 51,
+      "w": 694
+    },
+    "submit": {
+      "tag": "BUTTON",
+      "text": "제출",
+      "pressed": null,
+      "visible": true,
+      "h": 44,
+      "w": 694
+    },
+    "post": {
+      "tag": "BUTTON",
+      "text": "And now, Words and Their Stories, from VOA Learning English.",
+      "pressed": "false",
+      "visible": true,
+      "h": 44,
+      "w": 684
+    },
+    "toggle": {
+      "tag": "BUTTON",
+      "text": "검토된 근거 예시와 견주기 (선택)",
+      "pressed": null,
+      "visible": true,
+      "h": 44,
+      "w": 213.03125
+    },
+    "overflow": 0
+  },
+  "1440": {
+    "pick": {
+      "tag": "BUTTON",
+      "text": "And now, Words and Their Stories, from VOA Learning English.",
+      "pressed": "true",
+      "visible": true,
+      "h": 44,
+      "w": 684
+    },
+    "radio": {
+      "tag": "BUTTON",
+      "text": "2we eat only on holidays",
+      "pressed": null,
+      "visible": true,
+      "h": 51,
+      "w": 694
+    },
+    "submit": {
+      "tag": "BUTTON",
+      "text": "제출",
+      "pressed": null,
+      "visible": true,
+      "h": 44,
+      "w": 694
+    },
+    "post": {
+      "tag": "BUTTON",
+      "text": "And now, Words and Their Stories, from VOA Learning English.",
+      "pressed": "false",
+      "visible": true,
+      "h": 44,
+      "w": 684
+    },
+    "toggle": {
+      "tag": "BUTTON",
+      "text": "검토된 근거 예시와 견주기 (선택)",
+      "pressed": null,
+      "visible": true,
+      "h": 44,
+      "w": 213.03125
+    },
+    "overflow": 0
+  }
+}

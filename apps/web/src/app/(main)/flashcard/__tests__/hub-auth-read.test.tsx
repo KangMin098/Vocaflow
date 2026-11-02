@@ -1,0 +1,106 @@
+// apps/web/src/app/(main)/flashcard/__tests__/hub-auth-read.test.tsx
+// Flashcard 허브(서버 page) — 신원 조회 실패를 「복습할 단어 0개」 빈 큐로 보여 주지 않는다(T-0400).
+//   세션이 없을 뿐(AuthSessionMissingError)이면 비로그인 → 기존 빈 큐 그대로. 그 밖의 오류 · 거부는 「불러오지 못함」 + /flashcard 다시 열기.
+//   Supabase 서버 클라이언트 · 큐 · 성장 통계는 대역(double)이다 — 실제 Auth · DB 요청 0.
+import { renderToStaticMarkup } from 'react-dom/server'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
+
+const st = vi.hoisted(() => ({
+  mode: 'user' as 'user' | 'guest' | 'auth-error' | 'auth-throws' | 'auth-missing',
+  queueCalls: 0,
+  growthCalls: 0,
+  words: [] as unknown[],
+}))
+
+vi.mock('next/navigation', () => ({ useRouter: () => ({ push: () => {} }), usePathname: () => '/flashcard', useSearchParams: () => new URLSearchParams() }))
+vi.mock('@/lib/supabase/server', () => ({
+  createClient: async () => ({
+    auth: {
+      getUser: async () => {
+        if (st.mode === 'auth-throws') throw new Error('auth service down')
+        if (st.mode === 'auth-error') return { data: { user: null }, error: { name: 'AuthRetryableFetchError', message: 'fetch failed', status: 0 } }
+        if (st.mode === 'auth-missing') return { data: { user: null }, error: { name: 'AuthSessionMissingError', message: 'Auth session missing!' } }
+        if (st.mode === 'guest') return { data: { user: null }, error: null }
+        return { data: { user: { id: 'u1' } }, error: null }
+      },
+    },
+  }),
+}))
+vi.mock('@/lib/learner/session-queue-query', () => ({
+  fetchSessionQueue: async () => {
+    st.queueCalls++
+    return { words: st.words, vocabTotal: st.words.length, capped: false }
+  },
+}))
+vi.mock('@/lib/learner/growth-stats', () => ({
+  fetchGrowthStats: async () => {
+    st.growthCalls++
+    return { streak: 4 }
+  },
+}))
+
+import FlashcardHubPage from '../page'
+
+async function render() {
+  const el = await FlashcardHubPage()
+  return renderToStaticMarkup(el)
+}
+
+beforeEach(() => {
+  st.queueCalls = 0
+  st.growthCalls = 0
+  st.words = []
+})
+
+describe('Flashcard 허브 — 신원 조회 실패는 빈 큐가 아니다', () => {
+  it.each([
+    ['resolved 오류(AuthRetryableFetchError)', 'auth-error'],
+    ['getUser 거부', 'auth-throws'],
+  ] as const)('%s → 불러오지 못함 · /flashcard 다시 열기 · 큐 조회 0 · 「복습할 단어 0」 아님', async (_n, mode) => {
+    st.mode = mode
+    const html = await render()
+    expect(html).toMatch(/불러오지 못했어요/)
+    expect(html).toMatch(/href="\/flashcard"/)
+    expect(html).not.toMatch(/복습할 단어가 아직 없어요/)
+    expect(html).not.toMatch(/0개/)
+    expect(st.queueCalls).toBe(0)
+  })
+
+  it('다시 열기 링크는 44px 이상 높이 클래스 · 보이는 포커스 클래스를 갖는다', async () => {
+    st.mode = 'auth-error'
+    const html = await render()
+    const a = /<a[^>]*href="\/flashcard"[^>]*>/.exec(html)?.[0] ?? ''
+    expect(a).toMatch(/min-h-11/)
+    expect(a).toMatch(/focus-visible:ring/)
+  })
+
+  it.each([
+    ['세션 없음(AuthSessionMissingError) — 비로그인', 'auth-missing'],
+    ['user null · 오류 없음 — 비로그인', 'guest'],
+  ] as const)('%s → 기존 빈 큐 그대로 · 큐 조회 0', async (_n, mode) => {
+    st.mode = mode
+    const html = await render()
+    expect(html).not.toMatch(/불러오지 못했어요/)
+    expect(html).toMatch(/복습할 단어가 아직 없어요|0개/)
+    expect(st.queueCalls).toBe(0)
+  })
+
+  it('로그인 · 빈 큐 → 기존 빈 화면 · 큐 조회 1 · 성장 통계 1', async () => {
+    st.mode = 'user'
+    const html = await render()
+    expect(html).not.toMatch(/불러오지 못했어요/)
+    expect(st.queueCalls).toBe(1)
+    expect(st.growthCalls).toBe(1)
+  })
+
+  it('로그인 · 단어 있음 → 큐 그대로(내 단어 N개)', async () => {
+    st.mode = 'user'
+    st.words = [
+      { id: 'w1', word: 'alpha', meaning: 'a', due: null, state: 'new', stability: null, lastReview: null },
+      { id: 'w2', word: 'beta', meaning: 'b', due: null, state: 'new', stability: null, lastReview: null },
+    ]
+    const html = await render()
+    expect(html).toMatch(/내 단어 2개/)
+    expect(html).not.toMatch(/불러오지 못했어요/)
+  })
+})

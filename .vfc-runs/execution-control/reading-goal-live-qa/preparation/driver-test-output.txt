@@ -1,0 +1,15 @@
+✔ 실제 브라우저 · 로컬 대역 — 전체 흐름 완료: A 3행 · B 0 · 분석 차단(탐색 전) · 외부 요청 0 통과 · 정리 대기 (3526.0761ms)
+✔ 커밋 뒤 응답 유실 — create_unconfirmed 정지 · attempted 1 · confirmed 0 · uncertain 1 · 다시 보내지 않음 (1321.7542ms)
+✔ 같은 클릭이 두 번 보냄 — create_duplicate_send 정지 · 전체 PASS 아님 (1375.8961ms)
+✔ A 에 기존 C-RD1 목표 — 만들기 전 정지 · 원장 그대로 (455.3368ms)
+✔ 로그인 실패 — 쓰기 전 정지(재시도 없음) (3758.5252ms)
+✔ 상태 액션 id — 같은 빌드 라벨의 이름으로만(남은 hex 추측 없음) · 응답 줄 해석 (0.6818ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 10969.8251
+EXIT=0

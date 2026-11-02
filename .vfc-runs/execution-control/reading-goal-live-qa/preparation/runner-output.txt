@@ -1,0 +1,49 @@
+{
+  "contract": "R0-READING-GOAL-LIVE-QA-PREP-20261102 v1",
+  "phase": "preflight",
+  "result": "stopped",
+  "stopReason": "approval_not_bound",
+  "startedAt": "2026-11-02T01:31:49.754Z",
+  "endedAt": "2026-11-02T01:31:49.754Z",
+  "counters": {
+    "attempted": {
+      "create": 0,
+      "pause": 0,
+      "resume": 0
+    },
+    "confirmed": {
+      "create": 0,
+      "pause": 0,
+      "resume": 0
+    },
+    "uncertain": 0,
+    "logins": {
+      "A": 0,
+      "B": 0
+    },
+    "ledgerBefore": null,
+    "ledgerAfter": null
+  },
+  "analytics": null,
+  "budget": null,
+  "authEffects": {
+    "freshLogins": {
+      "A": 0,
+      "B": 0
+    },
+    "sessionMarginMinutes": {},
+    "refreshObserved": "UNKNOWN",
+    "tokenRotationObserved": "UNKNOWN",
+    "refreshGrantRequests": null,
+    "serverSideAuditEffects": "UNKNOWN_NOT_OBSERVABLE"
+  },
+  "unknowns": [
+    "server_side_auth_audit",
+    "middleware_cookie_refresh_db_effect",
+    "applied_db_catalog_beyond_migration"
+  ],
+  "phasesCompleted": [],
+  "pass": false,
+  "cleanup": []
+}
+EXIT=0

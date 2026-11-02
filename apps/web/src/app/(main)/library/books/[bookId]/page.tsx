@@ -7,7 +7,7 @@ import type { SupabaseClient } from '@supabase/supabase-js';
 import { createClient } from '@/lib/supabase/server';
 import { bookJsonLd } from '@/lib/seo/structured-data';
 import { getChapterContent, listChapters } from '@/lib/library/reader-queries';
-import { getResumeTarget } from '@/lib/library/resume-queries';
+import { getResumeTarget, isResumeUnavailable } from '@/lib/library/resume-queries';
 import { fetchBookChapterSets, fetchBookComposerSets } from '@/lib/library/books/queries';
 import { fetchUserSubscriptions } from '@/lib/library/vocab/queries';
 import type { ChapterSet } from '@/components/library/books/BookDetailClient';
@@ -72,6 +72,7 @@ export default async function LibraryBookPreviewPage({
 
   // enroll한 사용자는 학습 재개 대상(/text)으로 직접 redirect (미리보기 우회).
   // getResumeTarget 이 null → 미enroll 과 동치이므로 별도 enrollment 쿼리 불필요.
+  // T-0408 — 조회 실패(unavailable)는 미enroll 이 아니다: redirect 하지 않고 미리보기에 「확인하지 못함」을 알린다(등록 CTA 숨김).
   // (이전: /my/books/[bookId] 재개 라우트를 한 번 더 거쳐 이중 redirect + texts 중복 조회)
   // v06.34 — ?preview=1 escape hatch: workspace "단어" pill → 도서 단어장 페이지
   //   직접 진입 의도 명시 (학습 재개 우회 차단)
@@ -79,9 +80,12 @@ export default async function LibraryBookPreviewPage({
     data: { user },
   } = await client.auth.getUser();
   const skipEnrollRedirect = searchParams?.preview === '1';
+  let resumeUnavailable = false;
   if (user && !skipEnrollRedirect) {
     const target = await getResumeTarget(client, user.id, params.bookId);
-    if (target) {
+    if (isResumeUnavailable(target)) {
+      resumeUnavailable = true;
+    } else if (target) {
       redirect(`/text/${target.textId}?mode=read`);
     }
   }
@@ -170,6 +174,7 @@ export default async function LibraryBookPreviewPage({
         composerSets={composerSets}
         subscribedIds={Array.from(subscribedSet)}
         isLoggedIn={!!user}
+        resumeUnavailable={resumeUnavailable}
       />
     </div>
   );

@@ -105,6 +105,8 @@ export interface WayfinderPast {
   /** 그 앞 7일 중 학습한 날 — 비교 대상이 없으면 0 */
   prevActiveDays: number
   streak: number
+  /** T-0409 — 활동 기록을 읽지 못함. 참이면 위 세 수는 「0」이 아니라 「모름」이다 */
+  unavailable?: boolean
 }
 
 export interface WayfinderModel {
@@ -296,6 +298,8 @@ export function reachSentence(r: LevelReach): string | null {
  * "지난주보다 2일 적어요" 는 학습자가 이미 아는 것을 굳이 소리 내어 말하는 것이다.
  */
 export function pastSentence(p: WayfinderPast): string | null {
+  // 읽지 못한 주는 말하지 않는다(T-0409)
+  if (p.unavailable) return null
   if (p.activeDays === 0 && p.prevActiveDays === 0) return null
   if (p.activeDays > p.prevActiveDays) {
     return p.prevActiveDays === 0

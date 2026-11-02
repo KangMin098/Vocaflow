@@ -174,3 +174,57 @@ export function compareWithReveal(item: JudgmentItem, s: SummaryState, r: Reveal
     missed: locus.filter((id) => !mine.includes(id)),
   }
 }
+
+/** U02 — 해설 요청 순간의 판단 깊은 복사본(지금 state 와 객체를 공유하지 않는다). 저장 · 전송하지 않는다 */
+export function snapshotSummary(s: SummaryState): SummaryState {
+  const notes: Record<string, CandidateNote> = {}
+  for (const [k, n] of Object.entries(s.notes)) notes[k] = n.polarity ? { links: { ...n.links }, polarity: n.polarity } : { links: { ...n.links } }
+  return { pick: { ...s.pick }, notes }
+}
+
+/** 요청 순간 스냅샷 — 진행 중(loading)·공개됨(shown)이면 그 요청 것을 지키고, hidden · error 에서 누르면 지금 값을 새로 복사한다(재시도 = 새 스냅샷) */
+export function summarySnapshotOnRequest(prev: SummaryState | null, cur: SummaryState, status: 'hidden' | 'loading' | 'shown' | 'error'): SummaryState | null {
+  if (status === 'loading' || status === 'shown') return prev
+  return snapshotSummary(cur)
+}
+
+export type CompareChange = 'same' | 'changed' | 'removed' | 'added'
+export type SummaryRelationRow = { key: string; slot: Slot; word: string; unitId: string; asked: Relation | null; now: Relation | null; change: CompareChange }
+export type SummaryPolarityRow = { key: string; slot: Slot; word: string; asked: Polarity | null; now: Polarity | null; change: CompareChange }
+
+const splitKey = (key: string) => ({ slot: key.slice(0, 1) as Slot, word: key.slice(2) })
+function changeOf<T>(a: T | null, n: T | null): CompareChange {
+  return a === n ? 'same' : a == null ? 'added' : n == null ? 'removed' : 'changed'
+}
+
+/** 당시 · 지금 판단 대조 — 칸 선택, 후보어 × 문장 관계(당시 순서 뒤에 새 관계), 극성. 채점하지 않는다 */
+export function summaryCompare(asked: SummaryState, now: SummaryState) {
+  const picks = {} as Record<Slot, { asked: string | null; now: string | null; changed: boolean }>
+  for (const slot of ['A', 'B'] as Slot[]) {
+    const a = asked.pick[slot] ?? null, n = now.pick[slot] ?? null
+    picks[slot] = { asked: a, now: n, changed: a !== n }
+  }
+  const keys = [...new Set([...Object.keys(asked.notes), ...Object.keys(now.notes)])]
+  const relations: SummaryRelationRow[] = []
+  const seen = new Set<string>()
+  for (const key of Object.keys(asked.notes)) {
+    for (const [unitId, a] of Object.entries(asked.notes[key].links)) {
+      const n = now.notes[key]?.links[unitId] ?? null
+      seen.add(`${key}|${unitId}`)
+      relations.push({ key, ...splitKey(key), unitId, asked: a, now: n, change: changeOf<Relation>(a, n) })
+    }
+  }
+  for (const key of keys) {
+    for (const [unitId, n] of Object.entries(now.notes[key]?.links ?? {})) {
+      if (seen.has(`${key}|${unitId}`)) continue
+      relations.push({ key, ...splitKey(key), unitId, asked: null, now: n, change: 'added' })
+    }
+  }
+  const polarity: SummaryPolarityRow[] = []
+  for (const key of keys) {
+    const a = asked.notes[key]?.polarity ?? null, n = now.notes[key]?.polarity ?? null
+    if (a == null && n == null) continue
+    polarity.push({ key, ...splitKey(key), asked: a, now: n, change: changeOf<Polarity>(a, n) })
+  }
+  return { picks, relations, polarity }
+}

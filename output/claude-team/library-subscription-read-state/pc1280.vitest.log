@@ -1,0 +1,13 @@
+The CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.
+◇ injected env (0) from ..\..\.env.local // tip: ◈ secrets for agents [www.dotenvx.com]
+◇ injected env (0) from .env.local // tip: ⌁ auth for agents [www.vestauth.com]
+
+ RUN  v1.6.1 D:/workspace/Vocaflow-pilot-c/apps/web
+
+ ✓ src/components/textviewer/__tests__/TextHubContent-vocab-read-state.test.tsx  (11 tests) 6057ms
+
+ Test Files  1 passed (1)
+      Tests  11 passed (11)
+   Start at  10:52:39
+   Duration  7.15s (transform 52ms, setup 0ms, collect 462ms, tests 6.06s, environment 0ms, prepare 177ms)
+

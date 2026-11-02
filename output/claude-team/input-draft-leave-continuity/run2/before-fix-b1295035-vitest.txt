@@ -1,0 +1,60 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+◇ injected env (0) from ..\..\.env.local // tip: ⌘ enable debugging { debug: true }
+◇ injected env (0) from .env.local // tip: ⌘ override existing { override: true }
+
+[7m[1m[36m RUN [39m[22m[27m [36mv1.6.1[39m [90mD:/workspace/vocaflow-reader-keyboard-wordpicker/apps/web[39m
+
+ [33m❯[39m src/app/(main)/text/new/__tests__/draft-leave.test.tsx [2m ([22m[2m16 tests[22m [2m|[22m [31m2 failed[39m [2m|[22m [33m2 skipped[39m[2m)[22m[33m 20602[2mms[22m[39m
+[31m   [33m❯[31m src/app/(main)/text/new/__tests__/draft-leave.test.tsx[2m > [22m/text/new 늦은 저장 응답 — 떠난 화면 · 바뀐 입력을 건드리지 않는다[2m > [22m늦은 성공(A) — 새 화면의 B 초안을 지우지 않고 이동 · 알림도 없다[39m
+[31m     → expected undefined to be 'New Draft B' // Object.is equality[39m
+[31m   [33m❯[31m src/app/(main)/text/new/__tests__/draft-leave.test.tsx[2m > [22m/text/new 늦은 저장 응답 — 떠난 화면 · 바뀐 입력을 건드리지 않는다[2m > [22m같은 화면에서 저장 중 입력이 바뀜 → A 성공이 바뀐 B 를 지우거나 이동하지 않는다 · 정직한 안내[39m
+[31m     → expected [ '/text' ] to deeply equal [][39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[1m[7m Failed Tests 2 [27m[22m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/app/(main)/text/new/__tests__/draft-leave.test.tsx[2m > [22m/text/new 늦은 저장 응답 — 떠난 화면 · 바뀐 입력을 건드리지 않는다[2m > [22m늦은 성공(A) — 새 화면의 B 초안을 지우지 않고 이동 · 알림도 없다
+[31m[1mAssertionError[22m: expected undefined to be 'New Draft B' // Object.is equality[39m
+
+[32m- Expected:[39m 
+"New Draft B"
+
+[31m+ Received:[39m 
+undefined
+
+[36m [2m❯[22m src/app/(main)/text/new/__tests__/draft-leave.test.tsx:[2m352:41[22m[39m
+    [90m350| [39m    [35mawait[39m [34mresolveSave[39m(page[33m,[39m [34m0[39m[33m,[39m { ok[33m:[39m [35mtrue[39m })
+    [90m351| [39m    [35mawait[39m [34mwait[39m(page[33m,[39m [34m100[39m)
+    [90m352| [39m    [34mexpect[39m(([35mawait[39m [34mstored[39m(page))[33m?.[39mtitle)[33m.[39m[34mtoBe[39m([32m'New Draft B'[39m)
+    [90m   | [39m                                        [31m^[39m
+    [90m353| [39m    [34mexpect[39m([35mawait[39m page[33m.[39m[34mevaluate[39m(() [33m=>[39m (window [35mas[39m unknown [35mas[39m [33mW[39m)[33m.[39m__nav[33m.[39mpu…
+    [90m354| [39m    [34mexpect[39m([35mawait[39m page[33m.[39m[34mevaluate[39m(() [33m=>[39m (globalThis [35mas[39m unknown [35mas[39m { __toa…
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/app/(main)/text/new/__tests__/draft-leave.test.tsx[2m > [22m/text/new 늦은 저장 응답 — 떠난 화면 · 바뀐 입력을 건드리지 않는다[2m > [22m같은 화면에서 저장 중 입력이 바뀜 → A 성공이 바뀐 B 를 지우거나 이동하지 않는다 · 정직한 안내
+[31m[1mAssertionError[22m: expected [ '/text' ] to deeply equal [][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- Array [][39m
+[31m+ Array [[39m
+[31m+   "/text",[39m
+[31m+ ][39m
+
+[36m [2m❯[22m src/app/(main)/text/new/__tests__/draft-leave.test.tsx:[2m382:76[22m[39m
+    [90m380| [39m    [35mawait[39m [34mresolveSave[39m(page[33m,[39m [34m0[39m[33m,[39m { ok[33m:[39m [35mtrue[39m })
+    [90m381| [39m    [35mawait[39m [34mwait[39m(page[33m,[39m [34m100[39m)
+    [90m382| [39m    [34mexpect[39m([35mawait[39m page[33m.[39m[34mevaluate[39m(() [33m=>[39m (window [35mas[39m unknown [35mas[39m [33mW[39m)[33m.[39m__nav[33m.[39mpu…
+    [90m   | [39m                                                                           [31m^[39m
+    [90m383| [39m    [34mexpect[39m([35mawait[39m page[33m.[39m[34minputValue[39m([32m'#text-title'[39m))[33m.[39m[34mtoBe[39m([32m'Changed B'[39m)
+    [90m384| [39m    [34mexpect[39m([35mawait[39m page[33m.[39m[34mlocator[39m([32m'[role="alert"]'[39m)[33m.[39m[34mtextContent[39m())[33m.[39m[34mtoMatch[39m…
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯[22m[39m
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m2 failed[39m[22m[2m | [22m[1m[32m12 passed[39m[22m[2m | [22m[33m2 skipped[39m[90m (16)[39m
+[2m   Start at [22m 11:06:44
+[2m   Duration [22m 21.96s[2m (transform 63ms, setup 0ms, collect 579ms, tests 20.60s, environment 0ms, prepare 259ms)[22m
+
+EXIT=1

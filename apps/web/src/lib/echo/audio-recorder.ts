@@ -100,33 +100,90 @@ export async function recordUntilStop(): Promise<{
  * AudioBuffer 재생 (Promise).
  * signal 을 주면 abort 때 **이 소스만** 멈추고 끝난 것으로 resolve 한다 — 공용 AudioContext 는 닫지 않는다
  * (다른 재생까지 끊지 않게). 이미 abort 된 signal 이면 시작하지 않는다.
+ * 공용 컨텍스트가 멈춰(suspended) 있으면 resume 을 기다린 뒤 시작한다 — 멈춘 시계에서 start 하면 소리도 끝도 없이
+ * 다시 듣기가 영영 「재생 중」으로 남는다. resume 실패는 reject(재생기의 오류 처리로). resume 대기 중 abort 는 바로
+ * 끝내고, 늦은 resume 성공에도 소스를 만들지 않으며 늦은 실패도 삼켜 둔다(이미 끝난 재생의 일이다).
  */
 export function playAudioBuffer(buffer: AudioBuffer, opts?: { signal?: AbortSignal }): Promise<void> {
-  return new Promise((resolve) => {
+  return new Promise((resolve, reject) => {
     const signal = opts?.signal
     if (signal?.aborted) {
       resolve()
       return
     }
     const ctx = getAudioContext()
-    const src = ctx.createBufferSource()
-    src.buffer = buffer
-    src.connect(ctx.destination)
-    const onAbort = () => {
-      try {
-        src.stop()
-      } catch {
-        /* 이미 끝남 */
-      }
+    if (ctx.state !== 'suspended') {
+      startOwnedSource(ctx, buffer, signal, resolve)
+      return
     }
-    src.onended = () => {
-      signal?.removeEventListener('abort', onAbort)
-      src.disconnect()
+    let settled = false
+    const onAbortWhileResuming = () => {
+      signal?.removeEventListener('abort', onAbortWhileResuming)
+      settled = true
       resolve()
     }
+    signal?.addEventListener('abort', onAbortWhileResuming, { once: true })
+    ctx.resume().then(
+      () => {
+        signal?.removeEventListener('abort', onAbortWhileResuming)
+        if (settled) return
+        settled = true
+        // resume 뒤 소스 생성 · 연결 · 시작이 throw 하면 then 안에서 삼켜지지 않게 이 Promise 를 reject 한다
+        // (running 분기는 executor 안이라 이미 reject 된다).
+        try {
+          startOwnedSource(ctx, buffer, signal, resolve)
+        } catch (e) {
+          reject(e)
+        }
+      },
+      (e: unknown) => {
+        signal?.removeEventListener('abort', onAbortWhileResuming)
+        if (settled) return
+        settled = true
+        reject(e)
+      },
+    )
+  })
+}
+
+/**
+ * 소스 하나를 만들어 끝까지(또는 abort 까지) 재생한다. 공용 컨텍스트는 건드리지 않는다.
+ * 시작 전에 throw 하면 이 호출이 붙인 리스너 · 연결만 걷고 다시 throw 한다.
+ */
+function startOwnedSource(
+  ctx: AudioContext,
+  buffer: AudioBuffer,
+  signal: AbortSignal | undefined,
+  resolve: () => void,
+): void {
+  const src = ctx.createBufferSource()
+  const onAbort = () => {
+    try {
+      src.stop()
+    } catch {
+      /* 이미 끝남 */
+    }
+  }
+  src.onended = () => {
+    signal?.removeEventListener('abort', onAbort)
+    src.disconnect()
+    resolve()
+  }
+  try {
+    src.buffer = buffer
+    src.connect(ctx.destination)
     signal?.addEventListener('abort', onAbort, { once: true })
     src.start()
-  })
+  } catch (e) {
+    signal?.removeEventListener('abort', onAbort)
+    src.onended = null
+    try {
+      src.disconnect()
+    } catch {
+      /* 연결 전 실패 */
+    }
+    throw e
+  }
 }
 
 /** 두 AudioBuffer 동시 재생 (overlay 비교용) */

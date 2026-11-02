@@ -1,0 +1,3 @@
+Round 1 (65222a03): PC screenshots NOT_RUN.
+Round 2: PC 1280/1440 failed+retry shots RUN — static markup from the composed test (real DictationSetupClient + real resolver, T0410_DUMP_DIR) rendered with app CSS compiled from apps/web/src/app/globals.css + tailwind.config.ts (data-skin=tines) in Playwright chromium; not the live Next server (no live Auth/DB). See pc-shots.json.
+Full suite not rerun (per instruction); prior 145 PASS / 4 SKIP is unchanged history.

@@ -5,6 +5,7 @@
 //   가장 강한 유입 자산을 유입 전에 못 쓰던 구조 → 여기서 3컷을 먼저 보여주고, 시작 시 멱등 등록으로 잇는다.
 //
 // 프리뷰는 아트만 보여준다 — 정본 대사/target_vocab 은 리더의 학습 자산이라 프리뷰에 싣지 않는다(§7.2).
+// 조회 실패는 「없음」이 아니다(T-0403): 카탈로그 실패는 404 대신 다시 열기, 내 챕터 · 만화 진행 조회 실패는 미등록 · 0% 대신 위치 미확인.
 
 import { cache } from 'react'
 import type { Metadata } from 'next'
@@ -18,7 +19,7 @@ import { LibraryBrowseFrame } from '@/components/library/LibraryBrowseFrame'
 import { ReferenceBookImage } from '@/components/library/ReferenceBookImage'
 import { ComicsTabs } from '@/components/comic/ComicsTabs'
 import { createClient } from '@/lib/supabase/server'
-import { fetchComicCatalog, fetchComicPreview } from '@/lib/comic/catalog'
+import { fetchComicCatalogResult, fetchComicPreview } from '@/lib/comic/catalog'
 import { prescribeFormat } from '@/lib/comic/prescribe'
 import { ComicFormatChoice } from '@/components/comic/ComicFormatChoice'
 import { judgeIPlusOne } from '@/lib/library/i-plus-one'
@@ -66,7 +67,9 @@ export default async function ComicDetailPage({ params }: PageProps) {
   const bookId = params.bookId
 
   // 발행 만화 여부는 카탈로그(이중 published 게이트)로 판정 — 없으면 404
-  const catalog = await fetchComicCatalog(client, { coverLimit: 0 })
+  const { items: catalog, failed: catalogFailed } = await fetchComicCatalogResult(client, { coverLimit: 0 })
+  // 카탈로그를 읽지 못했으면 이 만화가 있는지 모른다 — 404(없음)로 단정하지 않는다
+  if (catalogFailed) return <ComicUnavailable bookId={bookId} />
   const item = catalog.find((c) => c.bookId === bookId)
   if (!item) notFound()
 
@@ -112,6 +115,8 @@ export default async function ComicDetailPage({ params }: PageProps) {
   let readAnyChapter = false
   let comicProgressPct = 0
   let comicCompleted = false
+  // 내 챕터 · 만화 진행을 읽지 못함 — 미등록 · 0% 로 단정하지 않는다(시작 · 등록 흐름은 1챕터로 보내 이어 읽기를 잃는다)
+  let resumeUnknown = false
 
   if (user) {
     const [profileRes, textsRes, progRes] = await Promise.all([
@@ -130,9 +135,10 @@ export default async function ComicDetailPage({ params }: PageProps) {
     ])
 
     userVLevel = (profileRes.data as { current_v_level: number | null } | null)?.current_v_level ?? 0
+    resumeUnknown = !!textsRes.error || !!progRes.error
 
     const rows = (textsRes.data ?? []) as Array<{ id: string; status: string }>
-    if (rows.length > 0) {
+    if (!resumeUnknown && rows.length > 0) {
       enrolled = true
       firstTextId = rows[0].id
       resumeTextId = rows.find((r) => r.status !== 'completed')?.id ?? rows[0].id
@@ -144,7 +150,7 @@ export default async function ComicDetailPage({ params }: PageProps) {
       panels_total: number | null
       completed_at: string | null
     } | null
-    if (prog) {
+    if (!resumeUnknown && prog) {
       comicCompleted = prog.completed_at != null
       const total = item.panelsTotal > 0 ? item.panelsTotal : (prog.panels_total ?? 0)
       comicProgressPct = comicCompleted
@@ -235,7 +241,15 @@ export default async function ComicDetailPage({ params }: PageProps) {
           </div>
         )}
 
-        {/* 포맷 선택 */}
+        {/* 포맷 선택 — 읽던 위치를 모르면 시작 · 등록 흐름 대신 다시 열기 */}
+        {resumeUnknown ? (
+          <p role="status" data-testid="comic-resume-unknown" className="flex flex-wrap items-center gap-3 rounded-[var(--r-lg)] border border-[var(--bd)] bg-[var(--bg2)] px-4 py-3 break-keep font-body text-[13px] text-[var(--t2)]">
+            읽던 위치를 지금 확인하지 못했어요. 처음부터 다시 시작한다는 뜻은 아니에요.
+            <a href={`/comics/adapted/${encodeURIComponent(bookId)}`} className={PRIMARY_BTN}>
+              다시 열기
+            </a>
+          </p>
+        ) : (
         <ComicFormatChoice
           bookId={bookId}
           comicHref={readerTarget ? `/text/${readerTarget}/comic` : null}
@@ -249,6 +263,7 @@ export default async function ComicDetailPage({ params }: PageProps) {
           readingMinutes={readingMinutes}
           prescription={prescription}
         />
+        )}
 
         {/* 3종 체계 연결 — 만화에서 만난 단어는 이 책의 챕터 단어장으로 이어진다 */}
         <div className="flex flex-wrap items-center gap-x-4 gap-y-2 px-1">
@@ -272,5 +287,32 @@ function Meta({ children }: { children: React.ReactNode }) {
     <span className="rounded-[var(--r-full)] bg-[var(--bg)] px-2 py-1 font-mono text-[11px] tabular-nums text-[var(--t2)]">
       {children}
     </span>
+  )
+}
+
+const PRIMARY_BTN =
+  'inline-flex min-h-[44px] items-center rounded-[var(--r-md)] bg-[var(--ju)] px-5 py-3 font-display text-[13px] font-[700] text-[var(--on-ju)] transition-colors hover:bg-[var(--ju-ink)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ju)] focus-visible:ring-offset-2'
+const SECONDARY_BTN =
+  'inline-flex min-h-[44px] items-center rounded-[var(--r-md)] border border-[var(--bd)] px-5 py-3 font-display text-[13px] font-[700] text-[var(--t1)] transition-colors hover:bg-[var(--bg2)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ju)] focus-visible:ring-offset-2'
+
+/** 카탈로그를 읽지 못함 — 있는지 없는지 단정하지 않는 중립 안내 + 같은 주소 다시 열기 · 만화 목록 */
+function ComicUnavailable({ bookId }: { bookId: string }) {
+  return (
+    <LibraryBrowseFrame rail={<ComicsTabs variant="rail" />}>
+      <div className="mx-auto flex max-w-md flex-col items-center gap-4 px-6 py-24 text-center" data-testid="comic-detail-unavailable">
+        <h1 role="alert" className="break-keep font-editorial text-[18px] font-[700] text-[var(--t1)]">
+          이 만화를 지금 불러오지 못했어요
+        </h1>
+        <p className="break-keep font-body text-[13px] leading-relaxed text-[var(--t2)]">
+          없어진 게 아니에요. 잠시 뒤 다시 열어 보거나 만화 목록으로 돌아가세요.
+        </p>
+        <a href={`/comics/adapted/${encodeURIComponent(bookId)}`} className={PRIMARY_BTN}>
+          다시 열기
+        </a>
+        <a href="/comics/adapted" className={SECONDARY_BTN}>
+          만화 목록
+        </a>
+      </div>
+    </LibraryBrowseFrame>
   )
 }

@@ -43,7 +43,7 @@ import {
   useTextContent,
   type TextParagraph,
 } from './text-content-context'
-import { fetchBookmarked, setBookmarked } from '@/lib/text-viewer/bookmark'
+import { useTextBookmark, type BookmarkNotice } from '@/lib/text-viewer/bookmark'
 import { useToast } from '@/components/ui/Toast'
 import { annotateSupport } from './text-content-helpers'
 import { ArticlePracticeEntry } from './article-practice-entry'
@@ -204,9 +204,16 @@ export default function WorkspacePage({ params }: PageProps) {
   const toast = useToast()
 
   // State
-  const [isBookmarked, setIsBookmarked] = useState(text.isBookmarked)
-  /** 북마크 저장 왕복 중 — 연타로 값이 엇갈리는 것을 막는다 */
-  const [bookmarkSaving, setBookmarkSaving] = useState(false)
+  // T-0398 — 북마크는 loading · known · unavailable. 모르는 동안 false 로 보이게 두고 누르면 지우는 일이 없게, 쓰기는 known 일 때만.
+  const onBookmarkNotice = useCallback(
+    (n: BookmarkNotice) => {
+      if (n.kind === 'save_failed') toast.error(n.error, { title: '북마크를 저장하지 못했어요' })
+      else if (n.state === 'loading') toast.info('북마크 상태를 확인하는 중이에요. 잠시 뒤 다시 눌러 주세요.')
+      else toast.warning('북마크 상태를 불러오지 못해 바꾸지 않았어요. 새로고침한 뒤 다시 시도해 주세요.')
+    },
+    [toast],
+  )
+  const { bookmark, isBookmarked, toggle: handleBookmarkToggle } = useTextBookmark(text.id, onBookmarkNotice)
   const [isInsightOpen, setIsInsightOpen] = useState(false)
   const [recallWord, setRecallWord] = useState<Word | null>(null)
   const [recallAnchor, setRecallAnchor] = useState<DOMRect | null>(null)
@@ -223,16 +230,7 @@ export default function WorkspacePage({ params }: PageProps) {
   // v06.32 — 듣기 player 항상 가시화 (사용자 명시 요청)
   const [audioVisible, setAudioVisible] = useState(true)
 
-  // 저장된 북마크를 읽어 별을 맞춘다 — 이 값이 없으면 새로고침마다 별이 꺼진 채 시작한다.
-  useEffect(() => {
-    let cancelled = false
-    void fetchBookmarked(text.id).then((b) => {
-      if (!cancelled) setIsBookmarked(b)
-    })
-    return () => {
-      cancelled = true
-    }
-  }, [text.id])
+  // 저장된 북마크 읽기 · 토글 · 되돌림은 useTextBookmark(lib/text-viewer/bookmark) 가 한다 — 늦은 읽기는 사용자 토글을 덮지 않는다.
 
   // v06.x — 듣기 소스: 브라우저 TTS(문장/단락) vs LibriVox 원어민 보이스(챕터 전체)
   // 현재 챕터에 연결된 보이스가 있을 때만 LibriVox 선택 가능.
@@ -461,25 +459,10 @@ export default function WorkspacePage({ params }: PageProps) {
     tts.stop()
   }
 
-  // Bookmark — texts.is_bookmarked 에 저장한다.
+  // Bookmark — texts.is_bookmarked 에 저장한다(useTextBookmark.toggle).
   //   로컬 state 만 뒤집던 시절엔 새로고침 한 번에 사라졌는데, 인사이트 패널은
   //   "B 키로 추가할 수 있어요" 라고 가르치고 있었다(B2). 허브(useTexts)는 이미
   //   같은 컬럼을 읽어 카드에 별을 그린다 — 읽는 쪽만 있고 쓰는 쪽이 없었다.
-  const handleBookmarkToggle = useCallback(() => {
-    if (bookmarkSaving) return
-    const next = !isBookmarked
-    setIsBookmarked(next)
-    setBookmarkSaving(true)
-    void setBookmarked(text.id, next)
-      .then((res) => {
-        if (!res.ok) {
-          // 낙관적 표시를 되돌린다 — 저장 안 된 별을 저장된 것처럼 두지 않는다.
-          setIsBookmarked(!next)
-          toast.error(res.error, { title: '북마크를 저장하지 못했어요' })
-        }
-      })
-      .finally(() => setBookmarkSaving(false))
-  }, [bookmarkSaving, isBookmarked, text.id, toast])
 
   // Pagination via keyboard
   const goToPage = useCallback(
@@ -610,6 +593,11 @@ export default function WorkspacePage({ params }: PageProps) {
         wordblitzHref={wordblitzHref}
         arcadeHref={arcadeHref}
       />
+      {bookmark.state === 'unavailable' && (
+        <p role="status" className="mx-auto m-0 max-w-3xl break-keep px-4 pt-2 font-body text-[12.5px] text-[var(--t2)]" data-testid="bookmark-unavailable">
+          북마크 상태를 불러오지 못했어요. 표시된 별이 저장된 값과 다를 수 있어요.
+        </p>
+      )}
 
       {isShadow && (
         <ShadowReadAlong

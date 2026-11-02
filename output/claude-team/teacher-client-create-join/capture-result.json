@@ -1,0 +1,167 @@
+{
+  "task": "T-0404",
+  "source": {
+    "path": "apps/web/src/components/teacher/TeacherClient.tsx",
+    "sha256": "0c554c620fe55e048206034c0a3960f87b955d14ab1916973142711dc0036b44"
+  },
+  "doubles": [
+    "@/lib/teacher/class-actions",
+    "next/navigation",
+    "next/link",
+    "@/lib/supabase/client"
+  ],
+  "live_auth": false,
+  "db": 0,
+  "network_external": 0,
+  "results": [
+    {
+      "width": 1280,
+      "name": "개설 버튼: Tab 도달 · 보이는 초점 · ≥44px",
+      "pass": true,
+      "detail": "{\"tag\":\"BUTTON\",\"text\":\"개설\",\"h\":44,\"ring\":true}"
+    },
+    {
+      "width": 1280,
+      "name": "처음: 가로 넘침 0",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "width": 1280,
+      "name": "개설 진행 중: Enter 3회 → 호출 1 · 초점 유지 · 「개설하는 중」",
+      "pass": true,
+      "detail": "{\"tag\":\"BUTTON\",\"text\":\"개설하는 중\",\"h\":44,\"ring\":true}"
+    },
+    {
+      "width": 1280,
+      "name": "개설 거부: 읽을 수 있는 alert(만들어졌을 수도) · 초점 유지 · 입력 유지",
+      "pass": true,
+      "detail": "개설 결과를 확인하지 못했어요. 클래스가 만들어졌을 수도 있으니, 다시 누르기 전에 새로고침해서 클래스 목록을 확인해 주세요."
+    },
+    {
+      "width": 1280,
+      "name": "개설 거부: 가로 넘침 0",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "width": 1280,
+      "name": "참여 버튼: 보이는 초점 · ≥44px",
+      "pass": true,
+      "detail": "{\"tag\":\"BUTTON\",\"text\":\"참여하기\",\"h\":44,\"ring\":true}"
+    },
+    {
+      "width": 1280,
+      "name": "참여 진행 중: Enter 2회 → 호출 1(누적 2)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "width": 1280,
+      "name": "참여 거부: alert(참여됐을 수도) · 넘침 0",
+      "pass": true,
+      "detail": "참여 결과를 확인하지 못했어요. 이미 참여됐을 수도 있으니, 다시 누르기 전에 새로고침해서 참여 중인 클래스를 확인해 주세요."
+    },
+    {
+      "width": 1280,
+      "name": "페이지 오류 0",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "width": 1440,
+      "name": "개설 버튼: Tab 도달 · 보이는 초점 · ≥44px",
+      "pass": true,
+      "detail": "{\"tag\":\"BUTTON\",\"text\":\"개설\",\"h\":44,\"ring\":true}"
+    },
+    {
+      "width": 1440,
+      "name": "처음: 가로 넘침 0",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "width": 1440,
+      "name": "개설 진행 중: Enter 3회 → 호출 1 · 초점 유지 · 「개설하는 중」",
+      "pass": true,
+      "detail": "{\"tag\":\"BUTTON\",\"text\":\"개설하는 중\",\"h\":44,\"ring\":true}"
+    },
+    {
+      "width": 1440,
+      "name": "개설 거부: 읽을 수 있는 alert(만들어졌을 수도) · 초점 유지 · 입력 유지",
+      "pass": true,
+      "detail": "개설 결과를 확인하지 못했어요. 클래스가 만들어졌을 수도 있으니, 다시 누르기 전에 새로고침해서 클래스 목록을 확인해 주세요."
+    },
+    {
+      "width": 1440,
+      "name": "개설 거부: 가로 넘침 0",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "width": 1440,
+      "name": "참여 버튼: 보이는 초점 · ≥44px",
+      "pass": true,
+      "detail": "{\"tag\":\"BUTTON\",\"text\":\"참여하기\",\"h\":44,\"ring\":true}"
+    },
+    {
+      "width": 1440,
+      "name": "참여 진행 중: Enter 2회 → 호출 1(누적 2)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "width": 1440,
+      "name": "참여 거부: alert(참여됐을 수도) · 넘침 0",
+      "pass": true,
+      "detail": "참여 결과를 확인하지 못했어요. 이미 참여됐을 수도 있으니, 다시 누르기 전에 새로고침해서 참여 중인 클래스를 확인해 주세요."
+    },
+    {
+      "width": 1440,
+      "name": "페이지 오류 0",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "width": "all",
+      "name": "외부 요청 0",
+      "pass": true,
+      "detail": "external=0"
+    }
+  ],
+  "pass": true,
+  "screenshots": [
+    {
+      "file": "pc1280-1-ready-focus.png",
+      "sha256": "3f6a486683f47a6e49d5a12c1659a395052e7f9d5775d85a8039468cf8fb98fa"
+    },
+    {
+      "file": "pc1280-2-create-pending.png",
+      "sha256": "8bb4e2a3453e37294fb1245a0f017d0103700299ab01d83812425d890a23d4b7"
+    },
+    {
+      "file": "pc1280-3-create-unconfirmed.png",
+      "sha256": "0a2974efb3e6fca51e4058b3dfff21ca572c777cf10983dd6cc5044e9bfb92bc"
+    },
+    {
+      "file": "pc1280-4-join-unconfirmed.png",
+      "sha256": "13b8ba8ff104e8a8f0848c3722879982c3161023fcb8a06fd6fc266fd0e73926"
+    },
+    {
+      "file": "pc1440-1-ready-focus.png",
+      "sha256": "828a7f51b96787c9c2b162c95b7b810954c7a839313b90811fb1946231d993f7"
+    },
+    {
+      "file": "pc1440-2-create-pending.png",
+      "sha256": "4d9d32665ac71db44fe163310030cd6c0691ca577e62fa291039fab5191330dc"
+    },
+    {
+      "file": "pc1440-3-create-unconfirmed.png",
+      "sha256": "10f95f228122fab12fbffc3737e5b69d66b78c05b0f60c222e223a790a7da5a1"
+    },
+    {
+      "file": "pc1440-4-join-unconfirmed.png",
+      "sha256": "4e4723d4f6aa9d7d1642da2fd6a0bebd8c22ee7c4938a74eaaa4eb14fb4a91fe"
+    }
+  ]
+}

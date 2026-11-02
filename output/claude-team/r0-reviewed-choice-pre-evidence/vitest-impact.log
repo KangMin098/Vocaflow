@@ -1,0 +1,43 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+◇ injected env (0) from ..\..\.env.local // tip: ⌁ auth for agents [www.vestauth.com]
+◇ injected env (0) from .env.local // tip: ⌘ suppress logs { quiet: true }
+
+ RUN  v1.6.1 D:/workspace/vocaflow-reader-source/apps/web
+
+ ✓ src/components/practice/__tests__/reviewed-choice-pre-evidence.mounted.test.tsx  (10 tests) 6667ms
+ ✓ src/components/practice/__tests__/R0SingleMcTask.test.tsx  (42 tests) 10276ms
+ ✓ src/components/practice/__tests__/dcp-insert-proposed-context.test.tsx  (13 tests) 55ms
+ ✓ src/components/practice/__tests__/reviewed-choice-evidence-bridge.test.tsx  (13 tests) 42ms
+ ✓ src/components/practice/__tests__/article-completion-vocab.test.tsx  (9 tests) 34ms
+ ✓ src/components/practice/__tests__/feedback-focus.test.tsx  (11 tests) 6ms
+ ✓ src/components/practice/__tests__/article-practice-vocab-link.test.tsx  (10 tests) 28ms
+ ✓ src/components/practice/__tests__/textbook-practice-scope.test.tsx  (9 tests) 26ms
+ ✓ src/components/practice/__tests__/article-practice-bridge.test.tsx  (10 tests) 35ms
+ ✓ src/components/practice/__tests__/cause-record-failure.test.tsx  (10 tests) 19ms
+ ✓ src/components/practice/__tests__/blank-context-compare.test.tsx  (43 tests) 13ms
+ ✓ src/components/practice/__tests__/blank-context-player.test.tsx  (9 tests) 29ms
+ ✓ src/components/practice/__tests__/meaning-reviewed-evidence.test.tsx  (24 tests) 21ms
+ ✓ src/components/practice/__tests__/textbook-practice-bridge.test.tsx  (7 tests) 15ms
+ ✓ src/components/practice/__tests__/DcpRevisit.test.tsx  (6 tests) 12ms
+ ✓ src/components/practice/__tests__/dcp-next-choice.test.tsx  (6 tests) 30ms
+ ✓ src/components/practice/__tests__/pre-evidence.test.tsx  (6 tests) 16ms
+ ✓ src/lib/learner/__tests__/meaning-evidence-reviewed-choice.test.ts  (8 tests) 11ms
+ ✓ src/components/practice/__tests__/answering-reference.test.tsx  (9 tests) 27ms
+ ✓ src/components/practice/__tests__/revisit-pre-evidence.test.tsx  (6 tests) 29ms
+ ✓ src/components/practice/__tests__/dcp-reviewed-evidence.test.tsx  (7 tests) 21ms
+ ✓ src/components/practice/__tests__/meaning-evidence-relation.test.tsx  (5 tests) 14ms
+ ✓ src/components/practice/__tests__/revisit-reading.test.tsx  (4 tests) 18ms
+ ✓ src/components/practice/__tests__/items-swap-restart.test.tsx  (7 tests) 3ms
+ ✓ src/components/practice/__tests__/next-focus.test.tsx  (6 tests) 11ms
+ ✓ src/lib/learner/__tests__/meaning-evidence.test.ts  (8 tests) 5ms
+ ✓ src/components/practice/__tests__/article-reading-reference.test.tsx  (5 tests) 19ms
+ ✓ src/components/practice/__tests__/meaning-evidence-resume.test.tsx  (3 tests) 13ms
+ ✓ src/components/practice/__tests__/DcpPlayer.test.tsx  (4 tests) 12ms
+ ✓ src/components/practice/__tests__/meaning-evidence-long-list.test.tsx  (2 tests) 14ms
+
+ Test Files  30 passed (30)
+      Tests  312 passed (312)
+   Start at  11:25:19
+   Duration  35.45s (transform 666ms, setup 3ms, collect 7.30s, tests 17.52s, environment 7ms, prepare 5.32s)
+
+VITEST_EXIT=0

@@ -1,0 +1,32 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+◇ injected env (0) from ..\..\.env.local // tip: ⌘ custom filepath { path: '/custom/path/.env' }
+◇ injected env (0) from .env.local // tip: ⌁ auth for agents [www.vestauth.com]
+
+[7m[1m[36m RUN [39m[22m[27m [36mv1.6.1[39m [90mD:/workspace/vocaflow-reader-layout/apps/web[39m
+
+ [33m❯[39m src/app/(main)/text/[id]/__tests__/layout-read-failure.test.tsx [2m ([22m[2m6 tests[22m [2m|[22m [31m1 failed[39m[2m)[22m[33m 3282[2mms[22m[39m
+[31m   [33m❯[31m src/app/(main)/text/[id]/__tests__/layout-read-failure.test.tsx[2m > [22m읽기 실패 화면 — 실제 앱 CSS · PC 1280/1440[2m > [22m44px · Tab 포커스 링 · 넘침 없음 · 마운트만으로 refresh 0 · 클릭하면 refresh 1[39m
+[31m     → ENOENT: no such file or directory, copyfile 'C:\Users\kille\AppData\Local\Temp\claude\vf-resume\T-0411\tw.css' -> 'C:\Users\kille\AppData\Local\Temp\reader-layout-8okvSN\tw.css'[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[1m[7m Failed Tests 1 [27m[22m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/app/(main)/text/[id]/__tests__/layout-read-failure.test.tsx[2m > [22m읽기 실패 화면 — 실제 앱 CSS · PC 1280/1440[2m > [22m44px · Tab 포커스 링 · 넘침 없음 · 마운트만으로 refresh 0 · 클릭하면 refresh 1
+[31m[1mError[22m: ENOENT: no such file or directory, copyfile 'C:\Users\kille\AppData\Local\Temp\claude\vf-resume\T-0411\tw.css' -> 'C:\Users\kille\AppData\Local\Temp\reader-layout-8okvSN\tw.css'[39m
+[90m [2m❯[22m Proxy.copyFileSync node:fs:[2m3210:11[22m[39m
+[36m [2m❯[22m src/app/(main)/text/[id]/__tests__/layout-read-failure.test.tsx:[2m133:8[22m[39m
+    [90m131| [39m      nodePaths[33m:[39m [path[33m.[39m[34mjoin[39m(web[33m,[39m [32m'node_modules'[39m)][33m,[39m alias[33m:[39m { [32m'next/navi[39m…
+    [90m132| [39m    })
+    [90m133| [39m    fs[33m.[39m[34mcopyFileSync[39m(process[33m.[39menv[33m.[39m[33mREADER_LAYOUT_CSS[39m [35mas[39m string[33m,[39m path[33m.[39m[34mjoin[39m…
+    [90m   | [39m       [31m^[39m
+    [90m134| [39m    [35mconst[39m browser [33m=[39m [35mawait[39m chromium[33m.[39m[34mlaunch[39m()
+    [90m135| [39m    [35mtry[39m {
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22m[39m
+[31m[1mSerialized Error:[22m[39m [90m{ errno: -4058, code: 'ENOENT', syscall: 'copyfile', path: 'C:\Users\kille\AppData\Local\Temp\claude\vf-resume\T-0411\tw.css', dest: 'C:\Users\kille\AppData\Local\Temp\reader-layout-8okvSN\tw.css' }[39m
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯[22m[39m
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m5 passed[39m[22m[90m (6)[39m
+[2m   Start at [22m 12:23:27
+[2m   Duration [22m 16.50s[2m (transform 3.54s, setup 0ms, collect 5.23s, tests 3.28s, environment 0ms, prepare 457ms)[22m
+

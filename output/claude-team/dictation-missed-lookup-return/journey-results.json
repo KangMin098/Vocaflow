@@ -1,0 +1,149 @@
+{
+  "cssBytes": 425317,
+  "rows": [
+    {
+      "width": 1280,
+      "close": "click",
+      "vaultPath": "/wordvault/browse",
+      "vaultQ": "drought",
+      "vaultFrom": "/dictate/results?sessionId=sess-a&from=%2Ftext%2Ft1%3Fmode%3Dread",
+      "back": "/dictate/results?sessionId=sess-a&from=%2Ftext%2Ft1%3Fmode%3Dread",
+      "reads": [
+        "sess-a",
+        "sess-a"
+      ],
+      "errors": [],
+      "styled": {
+        "sheets": 1,
+        "font": "ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\""
+      },
+      "linkBox": {
+        "x": 237,
+        "y": 525.375,
+        "width": 88.328125,
+        "height": 44
+      },
+      "overflow": 0
+    },
+    {
+      "width": 1280,
+      "close": "enter",
+      "vaultPath": "/wordvault/browse",
+      "vaultQ": "drought",
+      "vaultFrom": "/dictate/results?sessionId=sess-a&from=%2Ftext%2Ft1%3Fmode%3Dread",
+      "back": "/dictate/results?sessionId=sess-a&from=%2Ftext%2Ft1%3Fmode%3Dread",
+      "reads": [
+        "sess-a",
+        "sess-a"
+      ],
+      "errors": [],
+      "styled": {
+        "sheets": 1,
+        "font": "ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\""
+      },
+      "linkBox": {
+        "x": 237,
+        "y": 525.375,
+        "width": 88.328125,
+        "height": 44
+      },
+      "overflow": 0
+    },
+    {
+      "width": 1280,
+      "close": "escape",
+      "vaultPath": "/wordvault/browse",
+      "vaultQ": "drought",
+      "vaultFrom": "/dictate/results?sessionId=sess-a&from=%2Ftext%2Ft1%3Fmode%3Dread",
+      "back": "/dictate/results?sessionId=sess-a&from=%2Ftext%2Ft1%3Fmode%3Dread",
+      "reads": [
+        "sess-a",
+        "sess-a"
+      ],
+      "errors": [],
+      "styled": {
+        "sheets": 1,
+        "font": "ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\""
+      },
+      "linkBox": {
+        "x": 237,
+        "y": 525.375,
+        "width": 88.328125,
+        "height": 44
+      },
+      "overflow": 0
+    },
+    {
+      "width": 1440,
+      "close": "click",
+      "vaultPath": "/wordvault/browse",
+      "vaultQ": "drought",
+      "vaultFrom": "/dictate/results?sessionId=sess-a&from=%2Ftext%2Ft1%3Fmode%3Dread",
+      "back": "/dictate/results?sessionId=sess-a&from=%2Ftext%2Ft1%3Fmode%3Dread",
+      "reads": [
+        "sess-a",
+        "sess-a"
+      ],
+      "errors": [],
+      "styled": {
+        "sheets": 1,
+        "font": "ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\""
+      },
+      "linkBox": {
+        "x": 317,
+        "y": 525.375,
+        "width": 88.328125,
+        "height": 44
+      },
+      "overflow": 0
+    },
+    {
+      "width": 1440,
+      "close": "enter",
+      "vaultPath": "/wordvault/browse",
+      "vaultQ": "drought",
+      "vaultFrom": "/dictate/results?sessionId=sess-a&from=%2Ftext%2Ft1%3Fmode%3Dread",
+      "back": "/dictate/results?sessionId=sess-a&from=%2Ftext%2Ft1%3Fmode%3Dread",
+      "reads": [
+        "sess-a",
+        "sess-a"
+      ],
+      "errors": [],
+      "styled": {
+        "sheets": 1,
+        "font": "ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\""
+      },
+      "linkBox": {
+        "x": 317,
+        "y": 525.375,
+        "width": 88.328125,
+        "height": 44
+      },
+      "overflow": 0
+    },
+    {
+      "width": 1440,
+      "close": "escape",
+      "vaultPath": "/wordvault/browse",
+      "vaultQ": "drought",
+      "vaultFrom": "/dictate/results?sessionId=sess-a&from=%2Ftext%2Ft1%3Fmode%3Dread",
+      "back": "/dictate/results?sessionId=sess-a&from=%2Ftext%2Ft1%3Fmode%3Dread",
+      "reads": [
+        "sess-a",
+        "sess-a"
+      ],
+      "errors": [],
+      "styled": {
+        "sheets": 1,
+        "font": "ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\""
+      },
+      "linkBox": {
+        "x": 317,
+        "y": 525.375,
+        "width": 88.328125,
+        "height": 44
+      },
+      "overflow": 0
+    }
+  ]
+}

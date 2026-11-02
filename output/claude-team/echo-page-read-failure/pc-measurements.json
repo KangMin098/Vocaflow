@@ -1,0 +1,42 @@
+{
+  "1280": {
+    "back": {
+      "tag": "A",
+      "testid": null,
+      "text": "본문으로",
+      "visible": true,
+      "h": 44,
+      "w": 78
+    },
+    "retry": {
+      "tag": "BUTTON",
+      "testid": "echo-read-retry",
+      "text": "다시 불러오기",
+      "visible": true,
+      "h": 44,
+      "w": 136.578125
+    },
+    "overflow": 0,
+    "refreshes": 1
+  },
+  "1440": {
+    "back": {
+      "tag": "A",
+      "testid": null,
+      "text": "본문으로",
+      "visible": true,
+      "h": 44,
+      "w": 78
+    },
+    "retry": {
+      "tag": "BUTTON",
+      "testid": "echo-read-retry",
+      "text": "다시 불러오기",
+      "visible": true,
+      "h": 44,
+      "w": 136.578125
+    },
+    "overflow": 0,
+    "refreshes": 1
+  }
+}

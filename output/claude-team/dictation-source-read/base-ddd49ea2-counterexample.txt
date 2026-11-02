@@ -1,0 +1,79 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+◇ injected env (0) from ..\..\.env.local // tip: ⌘ suppress logs { quiet: true }
+◇ injected env (0) from .env.local // tip: ⌘ override existing { override: true }
+
+[7m[1m[36m RUN [39m[22m[27m [36mv1.6.1[39m [90mD:/workspace/vocaflow-dictation-source/apps/web[39m
+
+ [33m❯[39m src/lib/dictation/__tests__/source-read-error.test.ts [2m ([22m[2m8 tests[22m [2m|[22m [31m3 failed[39m[2m)[22m[90m 62[2mms[22m[39m
+[31m   [33m❯[31m src/lib/dictation/__tests__/source-read-error.test.ts[2m > [22m읽기 실패는 던진다(→ 기존 failed · 다시 시도)[2m > [22mtexts 조회 error → reject(「받아쓸 수 없어요」 null 이 아니다)[39m
+[31m     → promise resolved "null" instead of rejecting[39m
+[31m   [33m❯[31m src/lib/dictation/__tests__/source-read-error.test.ts[2m > [22m읽기 실패는 던진다(→ 기존 failed · 다시 시도)[2m > [22mshared_word_sets 조회 error → reject[39m
+[31m     → promise resolved "null" instead of rejecting[39m
+[31m   [33m❯[31m src/lib/dictation/__tests__/source-read-error.test.ts[2m > [22m읽기 실패는 던진다(→ 기존 failed · 다시 시도)[2m > [22mshared_words 조회 error → reject(빈 목록으로 삼키지 않는다)[39m
+[31m     → promise resolved "null" instead of rejecting[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[1m[7m Failed Tests 3 [27m[22m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/lib/dictation/__tests__/source-read-error.test.ts[2m > [22m읽기 실패는 던진다(→ 기존 failed · 다시 시도)[2m > [22mtexts 조회 error → reject(「받아쓸 수 없어요」 null 이 아니다)
+[31m[1mAssertionError[22m: promise resolved "null" instead of rejecting[39m
+
+[32m- Expected:[39m 
+[Error: rejected promise]
+
+[31m+ Received:[39m 
+null
+
+[36m [2m❯[22m src/lib/dictation/__tests__/source-read-error.test.ts:[2m50:73[22m[39m
+    [90m 48| [39m  [34mit[39m([32m'texts 조회 error → reject(「받아쓸 수 없어요」 null 이 아니다)'[39m[33m,[39m…
+    [90m 49| [39m    [35mconst[39m { c } [33m=[39m [34mclient[39m({ texts[33m:[39m [33mERR[39m })
+    [90m 50| [39m    [35mawait[39m [34mexpect[39m([34mresolveDictationSource[39m(c[33m,[39m { text[33m:[39m [32m't1'[39m[33m,[39m userId[33m:[39m [32m'u1'[39m …
+    [90m   | [39m                                                                        [31m^[39m
+    [90m 51| [39m  })
+    [90m 52| [39m  [34mit[39m([32m'shared_word_sets 조회 error → reject'[39m[33m,[39m [35masync[39m () [33m=>[39m {
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/lib/dictation/__tests__/source-read-error.test.ts[2m > [22m읽기 실패는 던진다(→ 기존 failed · 다시 시도)[2m > [22mshared_word_sets 조회 error → reject
+[31m[1mAssertionError[22m: promise resolved "null" instead of rejecting[39m
+
+[32m- Expected:[39m 
+[Error: rejected promise]
+
+[31m+ Received:[39m 
+null
+
+[36m [2m❯[22m src/lib/dictation/__tests__/source-read-error.test.ts:[2m54:72[22m[39m
+    [90m 52| [39m  [34mit[39m([32m'shared_word_sets 조회 error → reject'[39m[33m,[39m [35masync[39m () [33m=>[39m {
+    [90m 53| [39m    [35mconst[39m { c } [33m=[39m [34mclient[39m({ shared_word_sets[33m:[39m [33mERR[39m })
+    [90m 54| [39m    [35mawait[39m [34mexpect[39m([34mresolveDictationSource[39m(c[33m,[39m { [35mset[39m[33m:[39m [32m's1'[39m[33m,[39m userId[33m:[39m [32m'u1'[39m }…
+    [90m   | [39m                                                                       [31m^[39m
+    [90m 55| [39m  })
+    [90m 56| [39m  [34mit[39m([32m'shared_words 조회 error → reject(빈 목록으로 삼키지 않는다)'[39m[33m,[39m [35mas[39m…
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/lib/dictation/__tests__/source-read-error.test.ts[2m > [22m읽기 실패는 던진다(→ 기존 failed · 다시 시도)[2m > [22mshared_words 조회 error → reject(빈 목록으로 삼키지 않는다)
+[31m[1mAssertionError[22m: promise resolved "null" instead of rejecting[39m
+
+[32m- Expected:[39m 
+[Error: rejected promise]
+
+[31m+ Received:[39m 
+null
+
+[36m [2m❯[22m src/lib/dictation/__tests__/source-read-error.test.ts:[2m58:84[22m[39m
+    [90m 56| [39m  [34mit[39m([32m'shared_words 조회 error → reject(빈 목록으로 삼키지 않는다)'[39m[33m,[39m [35mas[39m…
+    [90m 57| [39m    [35mconst[39m { c } [33m=[39m [34mclient[39m({ shared_word_sets[33m:[39m { data[33m:[39m [33mSET_ROW[39m[33m,[39m error[33m:[39m [35mn[39m…
+    [90m 58| [39m    [35mawait[39m [34mexpect[39m([34mresolveDictationSource[39m(c[33m,[39m { [35mset[39m[33m:[39m [32m's1'[39m[33m,[39m chapter[33m:[39m [34m1[39m[33m,[39m us…
+    [90m   | [39m                                                                                   [31m^[39m
+    [90m 59| [39m  })
+    [90m 60| [39m})
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯[22m[39m
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m3 failed[39m[22m[2m | [22m[1m[32m5 passed[39m[22m[90m (8)[39m
+[2m   Start at [22m 11:48:04
+[2m   Duration [22m 1.53s[2m (transform 157ms, setup 0ms, collect 198ms, tests 62ms, environment 0ms, prepare 368ms)[22m
+
+EXIT=1

@@ -1,0 +1,157 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+◇ injected env (0) from ..\..\.env.local // tip: ⌘ custom filepath { path: '/custom/path/.env' }
+◇ injected env (0) from .env.local // tip: ◈ secrets for agents [www.dotenvx.com]
+
+[7m[1m[36m RUN [39m[22m[27m [36mv1.6.1[39m [90mD:/workspace/vocaflow-hub-kpi/apps/web[39m
+
+ [33m❯[39m src/lib/learner/__tests__/growth-activity-unavailable.test.ts [2m ([22m[2m7 tests[22m [2m|[22m [31m6 failed[39m[2m)[22m[90m 42[2mms[22m[39m
+[31m   [33m❯[31m src/lib/learner/__tests__/growth-activity-unavailable.test.ts[2m > [22mgrowth-stats — 활동 기록 읽기 실패 표시 (T-0409)[2m > [22mdaily_activity 오류 → activityUnavailable true (0일로 단정하지 않는 근거)[39m
+[31m     → expected undefined to be true // Object.is equality[39m
+[31m   [33m❯[31m src/lib/learner/__tests__/growth-activity-unavailable.test.ts[2m > [22mgrowth-stats — 활동 기록 읽기 실패 표시 (T-0409)[2m > [22m오류 없이 data 가 배열이 아님 → activityUnavailable true[39m
+[31m     → expected undefined to be true // Object.is equality[39m
+[31m   [33m❯[31m src/lib/learner/__tests__/growth-activity-unavailable.test.ts[2m > [22mgrowth-stats — 활동 기록 읽기 실패 표시 (T-0409)[2m > [22m조회 성공 0행(정말 기록 없음) → false, 연속 0 은 그대로[39m
+[31m     → expected undefined to be false // Object.is equality[39m
+[31m   [33m❯[31m src/lib/learner/__tests__/growth-activity-unavailable.test.ts[2m > [22mgrowth-stats — 활동 기록 읽기 실패 표시 (T-0409)[2m > [22m조회 성공 9일 연속 → false, 연속 9 (기존 계산 그대로)[39m
+[31m     → expected undefined to be false // Object.is equality[39m
+[31m   [33m❯[31m src/lib/learner/__tests__/growth-activity-unavailable.test.ts[2m > [22mwayfinder — 실패가 셸 · 허브까지 전달된다[2m > [22mfetchWayfinder: 활동 읽기 실패 → past.unavailable true[39m
+[31m     → expected undefined to be true // Object.is equality[39m
+[31m   [33m❯[31m src/lib/learner/__tests__/growth-activity-unavailable.test.ts[2m > [22mwayfinder — 실패가 셸 · 허브까지 전달된다[2m > [22mpastSentence: unavailable 이면 「이번 주에 N일」 문장을 만들지 않는다[39m
+[31m     → expected '지난주보다 2일 더 만났어요' to be null[39m
+ [33m❯[39m src/components/hub/portal/__tests__/kpi-activity-unavailable.test.tsx [2m ([22m[2m4 tests[22m [2m|[22m [31m1 failed[39m[2m)[22m[90m 219[2mms[22m[39m
+[31m   [33m❯[31m src/components/hub/portal/__tests__/kpi-activity-unavailable.test.tsx[2m > [22m/hub KPI — 연속 학습 (T-0409)[2m > [22m활동 읽기 실패: 「0일」이 아니라 확인 못 함[39m
+[31m     → expected '0일' to be '확인 못 함' // Object.is equality[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[1m[7m Failed Tests 7 [27m[22m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/lib/learner/__tests__/growth-activity-unavailable.test.ts[2m > [22mgrowth-stats — 활동 기록 읽기 실패 표시 (T-0409)[2m > [22mdaily_activity 오류 → activityUnavailable true (0일로 단정하지 않는 근거)
+[31m[1mAssertionError[22m: expected undefined to be true // Object.is equality[39m
+
+[32m- Expected:[39m 
+true
+
+[31m+ Received:[39m 
+undefined
+
+[36m [2m❯[22m src/lib/learner/__tests__/growth-activity-unavailable.test.ts:[2m60:36[22m[39m
+    [90m 58| [39m    createClient[33m.[39m[34mmockResolvedValue[39m([34mclient[39m({ data[33m:[39m [35mnull[39m[33m,[39m error[33m:[39m { messa…
+    [90m 59| [39m    [35mconst[39m g [33m=[39m [35mawait[39m [34mfetchGrowthStats[39m()
+    [90m 60| [39m    [34mexpect[39m(g[33m?.[39mactivityUnavailable)[33m.[39m[34mtoBe[39m([35mtrue[39m)
+    [90m   | [39m                                   [31m^[39m
+    [90m 61| [39m  })
+    [90m 62| [39m  [34mit[39m([32m'오류 없이 data 가 배열이 아님 → activityUnavailable true'[39m[33m,[39m [35masync[39m…
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/7]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/lib/learner/__tests__/growth-activity-unavailable.test.ts[2m > [22mgrowth-stats — 활동 기록 읽기 실패 표시 (T-0409)[2m > [22m오류 없이 data 가 배열이 아님 → activityUnavailable true
+[31m[1mAssertionError[22m: expected undefined to be true // Object.is equality[39m
+
+[32m- Expected:[39m 
+true
+
+[31m+ Received:[39m 
+undefined
+
+[36m [2m❯[22m src/lib/learner/__tests__/growth-activity-unavailable.test.ts:[2m64:61[22m[39m
+    [90m 62| [39m  [34mit[39m([32m'오류 없이 data 가 배열이 아님 → activityUnavailable true'[39m[33m,[39m [35masync[39m…
+    [90m 63| [39m    createClient[33m.[39m[34mmockResolvedValue[39m([34mclient[39m({ data[33m:[39m [35mnull[39m[33m,[39m error[33m:[39m [35mnull[39m }))
+    [90m 64| [39m    [34mexpect[39m(([35mawait[39m [34mfetchGrowthStats[39m())[33m?.[39mactivityUnavailable)[33m.[39m[34mtoBe[39m([35mtrue[39m)
+    [90m   | [39m                                                            [31m^[39m
+    [90m 65| [39m  })
+    [90m 66| [39m  [34mit[39m([32m'조회 성공 0행(정말 기록 없음) → false, 연속 0 은 그대로'[39m[33m,[39m [35masync[39m …
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/7]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/lib/learner/__tests__/growth-activity-unavailable.test.ts[2m > [22mgrowth-stats — 활동 기록 읽기 실패 표시 (T-0409)[2m > [22m조회 성공 0행(정말 기록 없음) → false, 연속 0 은 그대로
+[31m[1mAssertionError[22m: expected undefined to be false // Object.is equality[39m
+
+[32m- Expected:[39m 
+false
+
+[31m+ Received:[39m 
+undefined
+
+[36m [2m❯[22m src/lib/learner/__tests__/growth-activity-unavailable.test.ts:[2m69:36[22m[39m
+    [90m 67| [39m    createClient[33m.[39m[34mmockResolvedValue[39m([34mclient[39m({ data[33m:[39m [][33m,[39m error[33m:[39m [35mnull[39m }))
+    [90m 68| [39m    [35mconst[39m g [33m=[39m [35mawait[39m [34mfetchGrowthStats[39m()
+    [90m 69| [39m    [34mexpect[39m(g[33m?.[39mactivityUnavailable)[33m.[39m[34mtoBe[39m([35mfalse[39m)
+    [90m   | [39m                                   [31m^[39m
+    [90m 70| [39m    [34mexpect[39m(g[33m?.[39mstreak)[33m.[39m[34mtoBe[39m([34m0[39m)
+    [90m 71| [39m  })
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/7]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/lib/learner/__tests__/growth-activity-unavailable.test.ts[2m > [22mgrowth-stats — 활동 기록 읽기 실패 표시 (T-0409)[2m > [22m조회 성공 9일 연속 → false, 연속 9 (기존 계산 그대로)
+[31m[1mAssertionError[22m: expected undefined to be false // Object.is equality[39m
+
+[32m- Expected:[39m 
+false
+
+[31m+ Received:[39m 
+undefined
+
+[36m [2m❯[22m src/lib/learner/__tests__/growth-activity-unavailable.test.ts:[2m75:36[22m[39m
+    [90m 73| [39m    createClient[33m.[39m[34mmockResolvedValue[39m([34mclient[39m({ data[33m:[39m [34mstreakRows[39m([34m9[39m)[33m,[39m error…
+    [90m 74| [39m    [35mconst[39m g [33m=[39m [35mawait[39m [34mfetchGrowthStats[39m()
+    [90m 75| [39m    [34mexpect[39m(g[33m?.[39mactivityUnavailable)[33m.[39m[34mtoBe[39m([35mfalse[39m)
+    [90m   | [39m                                   [31m^[39m
+    [90m 76| [39m    [34mexpect[39m(g[33m?.[39mstreak)[33m.[39m[34mtoBe[39m([34m9[39m)
+    [90m 77| [39m  })
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/7]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/lib/learner/__tests__/growth-activity-unavailable.test.ts[2m > [22mwayfinder — 실패가 셸 · 허브까지 전달된다[2m > [22mfetchWayfinder: 활동 읽기 실패 → past.unavailable true
+[31m[1mAssertionError[22m: expected undefined to be true // Object.is equality[39m
+
+[32m- Expected:[39m 
+true
+
+[31m+ Received:[39m 
+undefined
+
+[36m [2m❯[22m src/lib/learner/__tests__/growth-activity-unavailable.test.ts:[2m84:33[22m[39m
+    [90m 82| [39m    createClient[33m.[39m[34mmockResolvedValue[39m([34mclient[39m({ data[33m:[39m [35mnull[39m[33m,[39m error[33m:[39m { messa…
+    [90m 83| [39m    [35mconst[39m w [33m=[39m [35mawait[39m [34mfetchWayfinder[39m()
+    [90m 84| [39m    [34mexpect[39m(w[33m?.[39mpast[33m.[39munavailable)[33m.[39m[34mtoBe[39m([35mtrue[39m)
+    [90m   | [39m                                [31m^[39m
+    [90m 85| [39m  })
+    [90m 86| [39m  [34mit[39m([32m'fetchWayfinder: 성공이면 past.unavailable 는 참이 아니다'[39m[33m,[39m [35masync[39m…
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/7]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/lib/learner/__tests__/growth-activity-unavailable.test.ts[2m > [22mwayfinder — 실패가 셸 · 허브까지 전달된다[2m > [22mpastSentence: unavailable 이면 「이번 주에 N일」 문장을 만들지 않는다
+[31m[1mAssertionError[22m: expected '지난주보다 2일 더 만났어요' to be null[39m
+[36m [2m❯[22m src/lib/learner/__tests__/growth-activity-unavailable.test.ts:[2m93:94[22m[39m
+    [90m 91| [39m  })
+    [90m 92| [39m  [34mit[39m([32m'pastSentence: unavailable 이면 「이번 주에 N일」 문장을 만들지 [39m…
+    [90m 93| [39m    [34mexpect[39m([34mpastSentence[39m({ activeDays[33m:[39m [34m3[39m[33m,[39m prevActiveDays[33m:[39m [34m1[39m[33m,[39m streak[33m:[39m [34m3[39m[33m,[39m…
+    [90m   | [39m                                                                                             [31m^[39m
+    [90m 94| [39m    [34mexpect[39m([34mpastSentence[39m({ activeDays[33m:[39m [34m3[39m[33m,[39m prevActiveDays[33m:[39m [34m1[39m[33m,[39m streak[33m:[39m [34m3[39m …
+    [90m 95| [39m  })
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/7]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/components/hub/portal/__tests__/kpi-activity-unavailable.test.tsx[2m > [22m/hub KPI — 연속 학습 (T-0409)[2m > [22m활동 읽기 실패: 「0일」이 아니라 확인 못 함
+[31m[1mAssertionError[22m: expected '0일' to be '확인 못 함' // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 확인 못 함[39m
+[31m+ 0일[39m
+
+[36m [2m❯[22m src/components/hub/portal/__tests__/kpi-activity-unavailable.test.tsx:[2m53:30[22m[39m
+    [90m 51| [39m  [34mit[39m([32m'활동 읽기 실패: 「0일」이 아니라 확인 못 함'[39m[33m,[39m () [33m=>[39m {
+    [90m 52| [39m    [35mconst[39m out [33m=[39m [34mhtml[39m({ activeDays[33m:[39m [34m0[39m[33m,[39m prevActiveDays[33m:[39m [34m0[39m[33m,[39m streak[33m:[39m [34m0[39m[33m,[39m un…
+    [90m 53| [39m    [34mexpect[39m([34mstreakValue[39m(out))[33m.[39m[34mtoBe[39m([32m'확인 못 함'[39m)
+    [90m   | [39m                             [31m^[39m
+    [90m 54| [39m    [34mexpect[39m(out)[33m.[39mnot[33m.[39m[34mtoMatch[39m([36m/연속 학습<\/dt><dd[^>]*><span[^>]*>0일/[39m)
+    [90m 55| [39m  })
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/7]⎯[22m[39m
+
+[2m Test Files [22m [1m[31m2 failed[39m[22m[90m (2)[39m
+[2m      Tests [22m [1m[31m7 failed[39m[22m[2m | [22m[1m[32m4 passed[39m[22m[90m (11)[39m
+[2m   Start at [22m 11:48:59
+[2m   Duration [22m 11.77s[2m (transform 1.98s, setup 0ms, collect 3.81s, tests 261ms, environment 1ms, prepare 1.88s)[22m
+
+EXIT=1

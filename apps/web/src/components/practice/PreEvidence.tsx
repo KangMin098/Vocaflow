@@ -1,9 +1,10 @@
 // apps/web/src/components/practice/PreEvidence.tsx
 //
-// R0-PRE-EVIDENCE-01 — 기사 제목 · 주제 문항에서 **답을 제출하기 전에** 본문 문장 하나를 (원하면) 짚어 두고,
+// R0-PRE-EVIDENCE-01 — 기사 제목 · 주제(T-0399 부터 빈칸 · 내용 일치도) 문항에서 **답을 제출하기 전에** 본문 문장 하나를 (원하면) 짚어 두고,
 // 성공한 채점 피드백에서 「이번 제출 당시 짚은 문장」 으로 다시 보여 준다.
 // - 짚은 문장은 채점 · 저장 · 전송하지 않는다(서버에는 기존대로 {choice} 만 간다). React 메모리에만 있다.
-// - 후보는 지문만으로 나눈 문장(meaningEvidenceSentences) — 정답 · source_snippet · 해설을 쓰지 않는다.
+// - 후보는 지문만으로 나눈 문장(preEvidenceSentences → passageEvidenceSentences) — 정답 · source_snippet · 해설 · 검토 예시를 쓰지 않는다.
+//   빈칸 지문의 ____ 는 그대로 둔다(선택지를 끼워 넣지 않는다). 짚은 문장이 맞았다고 말하지 않는다 — 비교는 채점 뒤 검증된 예시가 있을 때만.
 // - 「최초 판단」 · 「근거 정답」 이라 부르지 않는다. 다른 경로의 사전 노출은 모르므로 「이번 제출 당시」 로만 말한다.
 
 'use client'

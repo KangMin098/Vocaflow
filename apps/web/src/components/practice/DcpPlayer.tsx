@@ -111,7 +111,8 @@ export function DcpPlayer({
    */
   answeringReference?: ReactNode
   /**
-   * R0-PRE-EVIDENCE-01 — 제목 · 주제 문항의 제출 전 선택적 본문 짚기(opt-in). 기사 연습 다리만 켠다.
+   * R0-PRE-EVIDENCE-01 — 제목 · 주제(+ T-0399 빈칸 · 내용 일치) 문항의 제출 전 선택적 본문 짚기(opt-in). 기사 연습 다리만 켠다.
+   * 유형 판정은 preEvidenceSentences(PRE_EVIDENCE_TYPES) 한 곳 — 채점 뒤 근거 · 검토 예시 · 빈칸 대조 관문과는 따로다.
    * 짚은 문장은 grade · onGraded 에 넣지 않는다 — 성공한 피드백과 메모리 안의 같은 재방문 기록에만 둔다.
    */
   preEvidence?: boolean

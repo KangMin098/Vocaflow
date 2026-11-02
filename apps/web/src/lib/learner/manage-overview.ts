@@ -10,7 +10,7 @@ import type { SupabaseClient } from '@supabase/supabase-js'
 
 import { createClient } from '@/lib/supabase/server'
 
-import { fetchStudyPlanItems } from './plan-actions'
+import { fetchStudyPlanSnapshot } from './plan-actions'
 
 /** 학습 계획 요약 (P1 재설계 — 자료×활동). 항목 없으면 null. */
 export interface PlanSummary {
@@ -32,6 +32,11 @@ export interface ManageOverview {
   plan: PlanSummary | null
   /** 최근 주간 리포트 요약 (없으면 null) */
   latestReport: { week_start: string; total_words: number; empathetic_note: string | null } | null
+  /**
+   * T-0396 — 카드별 조회 실패. true 면 그 카드의 null 은 「없음」이 아니라 「읽지 못함」이다
+   * (미진단 · 계획 없음 · 리포트 없음으로 말하지 않는다).
+   */
+  readFailed: { level: boolean; plan: boolean; report: boolean }
 }
 
 function kstToday(): string {
@@ -46,7 +51,7 @@ export async function fetchManageOverview(): Promise<ManageOverview | null> {
   if (!user) return null
 
   const lc = client as unknown as SupabaseClient
-  const [{ data: profile }, { data: stats }, { data: today }, { data: report }, planItems] =
+  const [{ data: profile, error: profileErr }, { data: stats }, { data: today }, { data: report, error: reportErr }, planSnap] =
     await Promise.all([
       lc.from('user_profiles').select('current_v_level, display_name').eq('user_id', user.id).maybeSingle(),
       lc.from('user_stats').select('known_word_count, current_streak').eq('user_id', user.id).maybeSingle(),
@@ -58,8 +63,10 @@ export async function fetchManageOverview(): Promise<ManageOverview | null> {
         .order('week_start', { ascending: false })
         .limit(1)
         .maybeSingle(),
-      fetchStudyPlanItems(),
+      // 실패 표시를 잃지 않는 facade(T-0240) — 오류 · 형식 어긋남은 「계획 없음」이 아니다
+      fetchStudyPlanSnapshot(),
     ])
+  const planItems = planSnap.failed ? [] : planSnap.items
 
   const plan: PlanSummary | null =
     planItems.length > 0
@@ -85,5 +92,6 @@ export async function fetchManageOverview(): Promise<ManageOverview | null> {
           empathetic_note: (report.empathetic_note as string | undefined) ?? null,
         }
       : null,
+    readFailed: { level: Boolean(profileErr), plan: planSnap.failed, report: Boolean(reportErr) },
   }
 }

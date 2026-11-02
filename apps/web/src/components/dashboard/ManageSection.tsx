@@ -8,6 +8,8 @@ import Link from 'next/link'
 
 import type { ManageOverview } from '@/lib/learner/manage-overview'
 
+import { ManageReadRetry } from './ManageReadRetry'
+
 function fmtKDate(iso: string): string {
   const [, m, d] = iso.split('-')
   return `${parseInt(m, 10)}월 ${parseInt(d, 10)}일`
@@ -26,8 +28,19 @@ export function weeksAgo(weekStartIso: string): number {
   return Math.max(0, Math.floor((Date.now() - start) / WEEK))
 }
 
+/** T-0396 — 읽지 못한 카드의 문구. 「없음」을 말하지 않는다 */
+function ReadFailed({ card, what }: { card: 'level' | 'plan' | 'report'; what: string }) {
+  return (
+    <p role="alert" data-read-failed={card} className="break-keep font-body text-[13px] text-[var(--t1)]">
+      {what} 불러오지 못했어요. 없는 것이 아니라 이번에 읽지 못한 거예요.
+    </p>
+  )
+}
+
 export function ManageSection({ overview }: { overview: ManageOverview }) {
-  const undiagnosed = overview.vLevel == null
+  const failed = overview.readFailed ?? { level: false, plan: false, report: false }
+  // 읽지 못한 경우는 미진단이 아니다 — 강조 · 「수준 측정」 유도를 하지 않는다
+  const undiagnosed = !failed.level && overview.vLevel == null
   return (
     <section aria-label="학습 관리" className="flex flex-col gap-3">
       <h2 className="font-display text-[13px] font-[800] uppercase tracking-[0.06em] text-[var(--t2)]">
@@ -39,10 +52,12 @@ export function ManageSection({ overview }: { overview: ManageOverview }) {
           icon={<Compass size={16} strokeWidth={1.75} />}
           title="Level"
           href="/diagnostic"
-          cta={overview.vLevel ? '다시 측정' : '수준 측정'}
+          cta={failed.level ? 'Level 보기' : overview.vLevel ? '다시 측정' : '수준 측정'}
           alert={undiagnosed}
         >
-          {overview.vLevel ? (
+          {failed.level ? (
+            <ReadFailed card="level" what="현재 수준을" />
+          ) : overview.vLevel ? (
             <p className="font-body text-[13px] text-[var(--t2)]">
               현재 수준{' '}
               <span className="font-display text-[16px] font-[800] text-[var(--p)]">
@@ -61,9 +76,11 @@ export function ManageSection({ overview }: { overview: ManageOverview }) {
           icon={<Target size={16} strokeWidth={1.75} />}
           title="Plan"
           href="/plan"
-          cta={overview.plan ? '계획 수정' : '계획 세우기'}
+          cta={failed.plan ? '계획 보기' : overview.plan ? '계획 수정' : '계획 세우기'}
         >
-          {overview.plan ? (
+          {failed.plan ? (
+            <ReadFailed card="plan" what="학습 계획을" />
+          ) : overview.plan ? (
             <p className="font-body text-[13px] text-[var(--t2)]">
               자료{' '}
               <strong className="font-display text-[var(--t1)]">{overview.plan.itemCount}</strong> ·
@@ -91,7 +108,9 @@ export function ManageSection({ overview }: { overview: ManageOverview }) {
               이 카드가 그걸 날짜만 적어 내걸고 있었다. 학습자는 6주 전 산출물을 자기
               현재 리포트로 읽는다 — 화면은 멀쩡하고 에러도 없다. 몇 주 전인지 함께
               말하면 낡았다는 사실이 화면에서 드러난다. */}
-          {overview.latestReport ? (
+          {failed.report ? (
+            <ReadFailed card="report" what="최근 리포트를" />
+          ) : overview.latestReport ? (
             <p className="font-body text-[13px] text-[var(--t2)]">
               {fmtKDate(overview.latestReport.week_start)} 주 · 단어{' '}
               {overview.latestReport.total_words}
@@ -105,6 +124,8 @@ export function ManageSection({ overview }: { overview: ManageOverview }) {
           )}
         </ManageCard>
       </div>
+      {/* 읽지 못한 카드가 있을 때만 — 학습자가 직접 누르는 한 번(자동 재시도 없음) */}
+      {(failed.level || failed.plan || failed.report) && <ManageReadRetry />}
     </section>
   )
 }
@@ -127,6 +148,7 @@ function ManageCard({
   return (
     <section
       data-design-card
+      data-alert={alert ? 'true' : undefined}
       className={`flex flex-col gap-2 rounded-[var(--r-lg)] border bg-[var(--bg)] p-4 shadow-[var(--sh-sm)] transition-colors duration-[var(--dur-normal)] ${
         alert ? 'border-[var(--p)] ring-1 ring-[var(--p)]' : 'border-[var(--bd)]'
       }`}

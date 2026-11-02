@@ -1,0 +1,41 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+◇ injected env (0) from ..\..\.env.local // tip: ⌘ enable debugging { debug: true }
+◇ injected env (0) from .env.local // tip: ⌁ auth for agents [www.vestauth.com]
+
+ RUN  v1.6.1 D:/workspace/vocaflow-echo-read/apps/web
+
+ ✓ src/app/(main)/text/[id]/__tests__/echo-read-failure.test.tsx  (13 tests) 19169ms
+ ✓ src/components/echo/__tests__/echo-finish-attempt.test.ts  (15 tests) 16ms
+ ✓ src/lib/echo/__tests__/assemble-echo-sentences.test.ts  (31 tests) 45ms
+ ✓ src/components/echo/__tests__/mic-parent-fallback.test.tsx  (5 tests) 102ms
+ ✓ src/app/(main)/text/[id]/__tests__/chapter-marker-paragraphs.test.ts  (7 tests) 13ms
+ ✓ src/app/(main)/text/[id]/__tests__/spellforge-embedded-identity.test.tsx  (3 tests) 87ms
+ ✓ src/app/(main)/text/[id]/__tests__/reader-viewer-gate.test.tsx  (2 tests) 166ms
+stderr | src/app/(main)/text/[id]/__tests__/reader-viewer-gate.test.tsx > 읽기 화면 · 계정 경계(ReaderViewerGate) > 같은 주인이면 본문(개인 단어)을 그린다
+Warning: useLayoutEffect does nothing on the server, because its effect cannot be encoded into the server renderer's output format. This will lead to a mismatch between the initial, non-hydrated UI and the intended UI. To avoid this, useLayoutEffect should only be used in components that render exclusively on the client. See https://reactjs.org/link/uselayouteffect-ssr for common fixes.
+    at RecallCard (D:\workspace\vocaflow-echo-read\apps\web\src\components\workspace\RecallCard.tsx:30:23)
+    at div
+    at WorkspacePage (D:\workspace\vocaflow-echo-read\apps\web\src\app\(main)\text\[id]\page.tsx:82:26)
+    at ReaderViewerGate (D:\workspace\vocaflow-echo-read\apps\web\src\app\(main)\text\[id]\reader-viewer-gate.tsx:13:3)
+    at TextContentProvider (D:\workspace\vocaflow-echo-read\apps\web\src\app\(main)\text\[id]\text-content-context.tsx:8:3)
+    at ToastProvider (D:\workspace\vocaflow-echo-read\apps\web\src\components\ui\Toast.tsx:19:26)
+Warning: useLayoutEffect does nothing on the server, because its effect cannot be encoded into the server renderer's output format. This will lead to a mismatch between the initial, non-hydrated UI and the intended UI. To avoid this, useLayoutEffect should only be used in components that render exclusively on the client. See https://reactjs.org/link/uselayouteffect-ssr for common fixes.
+    at SupportGloss (D:\workspace\vocaflow-echo-read\apps\web\src\components\workspace\SupportGloss.tsx:16:25)
+    at div
+    at WorkspacePage (D:\workspace\vocaflow-echo-read\apps\web\src\app\(main)\text\[id]\page.tsx:82:26)
+    at ReaderViewerGate (D:\workspace\vocaflow-echo-read\apps\web\src\app\(main)\text\[id]\reader-viewer-gate.tsx:13:3)
+    at TextContentProvider (D:\workspace\vocaflow-echo-read\apps\web\src\app\(main)\text\[id]\text-content-context.tsx:8:3)
+    at ToastProvider (D:\workspace\vocaflow-echo-read\apps\web\src\components\ui\Toast.tsx:19:26)
+
+ ✓ src/components/echo/__tests__/mic-permission-fallback.test.tsx  (19 tests) 70ms
+ ✓ src/components/echo/__tests__/retry-focus.test.ts  (5 tests) 8ms
+ ✓ src/components/echo/__tests__/heard-reference.test.ts  (4 tests) 9ms
+ ✓ src/components/echo/__tests__/model-retry.test.ts  (5 tests) 17ms
+ ✓ src/app/(main)/text/[id]/__tests__/article-practice-entry.test.tsx  (4 tests) 39ms
+
+ Test Files  12 passed (12)
+      Tests  113 passed (113)
+   Start at  11:48:11
+   Duration  64.60s (transform 7.13s, setup 0ms, collect 25.10s, tests 19.74s, environment 4ms, prepare 10.20s)
+
+VITEST_EXIT=0

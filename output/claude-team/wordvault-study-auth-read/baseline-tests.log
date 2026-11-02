@@ -1,0 +1,87 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+◇ injected env (0) from ..\..\.env.local // tip: ⌘ multiple files { path: ['.env.local', '.env'] }
+◇ injected env (0) from .env.local // tip: ◈ encrypted .env [www.dotenvx.com]
+
+[7m[1m[36m RUN [39m[22m[27m [36mv1.6.1[39m [90mD:/workspace/vocaflow-wordvault-study-auth/apps/web[39m
+
+ [33m❯[39m src/app/(main)/wordvault/study/__tests__/study-auth-read.test.tsx [2m ([22m[2m7 tests[22m [2m|[22m [31m4 failed[39m[2m)[22m[90m 240[2mms[22m[39m
+[31m   [33m❯[31m src/app/(main)/wordvault/study/__tests__/study-auth-read.test.tsx[2m > [22m조회 실패는 로그인 안 됨이 아니다[2m > [22mAuthApiError(user=null) · 범위 세션: 이동 없이 loadFailed, 단어 조회 0회[39m
+[31m     → REDIRECT /login?next=%2Fwordvault%2Fstudy%3Ffilter%3Dstate%253Anew%26q%3Dharb%26from%3D%252Fwordvault%252Fbrowse[39m
+[31m   [33m❯[31m src/app/(main)/wordvault/study/__tests__/study-auth-read.test.tsx[2m > [22m조회 실패는 로그인 안 됨이 아니다[2m > [22mAuthApiError · 일반 진입: 이동 없이 loadFailed[39m
+[31m     → REDIRECT /login?next=%2Fwordvault%2Fstudy[39m
+[31m   [33m❯[31m src/app/(main)/wordvault/study/__tests__/study-auth-read.test.tsx[2m > [22m조회 실패는 로그인 안 됨이 아니다[2m > [22mgetUser rejected: 이동 없이 loadFailed, 단어 조회 0회[39m
+[31m     → controlled getUser rejection[39m
+[31m   [33m❯[31m src/app/(main)/wordvault/study/__tests__/study-auth-read.test.tsx[2m > [22m조회 실패는 로그인 안 됨이 아니다[2m > [22m오류와 함께 user 가 와도 믿지 않는다[39m
+[31m     → expected undefined to be true // Object.is equality[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[1m[7m Failed Tests 4 [27m[22m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/app/(main)/wordvault/study/__tests__/study-auth-read.test.tsx[2m > [22m조회 실패는 로그인 안 됨이 아니다[2m > [22mAuthApiError(user=null) · 범위 세션: 이동 없이 loadFailed, 단어 조회 0회
+[31m[1mError[22m: REDIRECT /login?next=%2Fwordvault%2Fstudy%3Ffilter%3Dstate%253Anew%26q%3Dharb%26from%3D%252Fwordvault%252Fbrowse[39m
+[36m [2m❯[22m Proxy.redirect src/app/(main)/wordvault/study/__tests__/study-auth-read.test.tsx:[2m5:9[22m[39m
+    [90m  3| [39m[90m//   조회 오류(AuthSessionMissingError 가 아닌 것) · 조회 예외 → 기존 [39m…
+    [90m  4| [39m[90m//   확정 비로그인(오류 없음 · AuthSessionMissingError) → 로그인 이동,[39m…
+    [90m  5| [39m[90m// 대역: getUser · redirect(던져서 기록) · 단어 조회 · 화면 구성 요소.[39m…
+    [90m   | [39m        [31m^[39m
+    [90m  6| [39m[35mimport[39m type { [33mReactElement[39m } [35mfrom[39m [32m'react'[39m
+    [90m  7| [39m[35mimport[39m { beforeEach[33m,[39m describe[33m,[39m expect[33m,[39m it[33m,[39m vi } [35mfrom[39m [32m'vitest'[39m
+[90m [2m❯[22m Module.WordVaultStudyPage [as default] src/app/(main)/wordvault/study/page.tsx:[2m60:5[22m[39m
+[90m [2m❯[22m run src/app/(main)/wordvault/study/__tests__/study-auth-read.test.tsx:[2m36:17[22m[39m
+[90m [2m❯[22m src/app/(main)/wordvault/study/__tests__/study-auth-read.test.tsx:[2m48:15[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/app/(main)/wordvault/study/__tests__/study-auth-read.test.tsx[2m > [22m조회 실패는 로그인 안 됨이 아니다[2m > [22mAuthApiError · 일반 진입: 이동 없이 loadFailed
+[31m[1mError[22m: REDIRECT /login?next=%2Fwordvault%2Fstudy[39m
+[36m [2m❯[22m Proxy.redirect src/app/(main)/wordvault/study/__tests__/study-auth-read.test.tsx:[2m5:9[22m[39m
+    [90m  3| [39m[90m//   조회 오류(AuthSessionMissingError 가 아닌 것) · 조회 예외 → 기존 [39m…
+    [90m  4| [39m[90m//   확정 비로그인(오류 없음 · AuthSessionMissingError) → 로그인 이동,[39m…
+    [90m  5| [39m[90m// 대역: getUser · redirect(던져서 기록) · 단어 조회 · 화면 구성 요소.[39m…
+    [90m   | [39m        [31m^[39m
+    [90m  6| [39m[35mimport[39m type { [33mReactElement[39m } [35mfrom[39m [32m'react'[39m
+    [90m  7| [39m[35mimport[39m { beforeEach[33m,[39m describe[33m,[39m expect[33m,[39m it[33m,[39m vi } [35mfrom[39m [32m'vitest'[39m
+[90m [2m❯[22m Module.WordVaultStudyPage [as default] src/app/(main)/wordvault/study/page.tsx:[2m60:5[22m[39m
+[90m [2m❯[22m run src/app/(main)/wordvault/study/__tests__/study-auth-read.test.tsx:[2m36:17[22m[39m
+[90m [2m❯[22m src/app/(main)/wordvault/study/__tests__/study-auth-read.test.tsx:[2m58:15[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/app/(main)/wordvault/study/__tests__/study-auth-read.test.tsx[2m > [22m조회 실패는 로그인 안 됨이 아니다[2m > [22mgetUser rejected: 이동 없이 loadFailed, 단어 조회 0회
+[31m[1mError[22m: controlled getUser rejection[39m
+[36m [2m❯[22m Object.getUser src/app/(main)/wordvault/study/__tests__/study-auth-read.test.tsx:[2m11:29[22m[39m
+    [90m  9| [39m[35mconst[39m h [33m=[39m vi[33m.[39m[34mhoisted[39m(() [33m=>[39m ({ user[33m:[39m [32m'owner-a'[39m [35mas[39m string [33m|[39m [35mnull[39m[33m,[39m authEr…
+    [90m 10| [39mvi[33m.[39m[34mmock[39m([32m'next/navigation'[39m[33m,[39m () [33m=>[39m ({ redirect[33m:[39m (href[33m:[39m string) [33m=>[39m { h[33m.[39mre…
+    [90m 11| [39mvi[33m.[39m[34mmock[39m([32m'@/lib/supabase/server'[39m[33m,[39m () [33m=>[39m ({
+    [90m   | [39m                            [31m^[39m
+    [90m 12| [39m  createClient[33m:[39m [35masync[39m () [33m=>[39m ({
+    [90m 13| [39m    auth[33m:[39m {
+[90m [2m❯[22m Module.WordVaultStudyPage [as default] src/app/(main)/wordvault/study/page.tsx:[2m49:27[22m[39m
+[90m [2m❯[22m run src/app/(main)/wordvault/study/__tests__/study-auth-read.test.tsx:[2m36:17[22m[39m
+[90m [2m❯[22m src/app/(main)/wordvault/study/__tests__/study-auth-read.test.tsx:[2m66:15[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/app/(main)/wordvault/study/__tests__/study-auth-read.test.tsx[2m > [22m조회 실패는 로그인 안 됨이 아니다[2m > [22m오류와 함께 user 가 와도 믿지 않는다
+[31m[1mAssertionError[22m: expected undefined to be true // Object.is equality[39m
+
+[32m- Expected:[39m 
+true
+
+[31m+ Received:[39m 
+undefined
+
+[36m [2m❯[22m src/app/(main)/wordvault/study/__tests__/study-auth-read.test.tsx:[2m75:32[22m[39m
+    [90m 73| [39m    h[33m.[39mauthError [33m=[39m [32m'AuthApiError'[39m
+    [90m 74| [39m    [35mconst[39m r [33m=[39m [35mawait[39m [34mrun[39m()
+    [90m 75| [39m    [34mexpect[39m(r[33m.[39mprops[33m.[39mloadFailed)[33m.[39m[34mtoBe[39m([35mtrue[39m)
+    [90m   | [39m                               [31m^[39m
+    [90m 76| [39m    [34mexpect[39m(r[33m.[39mprops[33m.[39mviewerId)[33m.[39m[34mtoBeUndefined[39m()
+    [90m 77| [39m    [34mexpect[39m(h[33m.[39mreads)[33m.[39m[34mtoBe[39m([34m0[39m)
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯[22m[39m
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m4 failed[39m[22m[2m | [22m[1m[32m3 passed[39m[22m[90m (7)[39m
+[2m   Start at [22m 13:56:40
+[2m   Duration [22m 63.57s[2m (transform 47.64s, setup 1ms, collect 52.94s, tests 240ms, environment 2ms, prepare 3.24s)[22m
+

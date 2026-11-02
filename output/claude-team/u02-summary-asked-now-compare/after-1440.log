@@ -1,0 +1,15 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+◇ injected env (0) from ..\..\.env.local // tip: ⌘ multiple files { path: ['.env.local', '.env'] }
+◇ injected env (0) from .env.local // tip: ⌘ override existing { override: true }
+
+[7m[1m[36m RUN [39m[22m[27m [36mv1.6.1[39m [90mD:/workspace/vocaflow-u02-summary/apps/web[39m
+
+ [32m✓[39m src/components/csat/judgment/__tests__/summary-request-compare.test.tsx [2m ([22m[2m7 tests[22m[2m)[22m[33m 5726[2mms[22m[39m
+ [32m✓[39m src/components/csat/judgment/__tests__/summary-pilot.pc.test.tsx [2m ([22m[2m2 tests[22m[2m)[22m[33m 4020[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m2 passed[39m[22m[90m (2)[39m
+[2m      Tests [22m [1m[32m9 passed[39m[22m[90m (9)[39m
+[2m   Start at [22m 15:49:04
+[2m   Duration [22m 14.37s[2m (transform 402ms, setup 1ms, collect 2.55s, tests 9.75s, environment 1ms, prepare 701ms)[22m
+
+exit1440=0

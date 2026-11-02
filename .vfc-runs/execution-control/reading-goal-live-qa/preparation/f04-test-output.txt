@@ -1,0 +1,11 @@
+✔ (a) 응답 보류 POST = uncertain(attempted 1 · confirmed 0) → 종료 기록 보존 · 같은 승인 재실행은 Auth 전 STOP (5190.6744ms)
+✔ (b) 서버 원본 · 액션 결속 — 모두 맞을 때만 통과, 하나라도 어긋나면 닫힘 · 관측 id 불일치는 쓰기 전 멈춤 (1505.9927ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 7294.1967
+EXIT=0

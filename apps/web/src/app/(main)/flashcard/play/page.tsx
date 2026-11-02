@@ -121,10 +121,20 @@ export default async function FlashcardPlayPage({ searchParams }: PageProps) {
 
   // 일반 진입 (hub) — 사용자 SRS 큐의 due 단어 (실데이터)
   const client = (await createClient()) as unknown as SupabaseClient<Database>
+  // 로그인 조회 **실패**는 「로그인 안 됨」이 아니다 — 로그인 안내로 내보내면 로그인한 학습자가 이유 없이 쫓겨난다.
+  // 같은 범위(limit · from)로 다시 여는 길만 준다. 조회가 실패했으면 함께 온 user 도 믿지 않고 단어를 읽지 않는다.
+  // 세션이 없을 뿐(AuthSessionMissingError)이면 기존 비로그인 흐름이다(저장소 공통 판정 — scriptquiz/hub-state · record-score 와 같다).
+  let identity: Awaited<ReturnType<typeof client.auth.getUser>>
+  try {
+    identity = await client.auth.getUser()
+  } catch {
+    return <HubUnavailable retryHref={reopenHref} backHref={backHref} />
+  }
   const {
     data: { user },
-  } = await client.auth.getUser()
-
+    error: authError,
+  } = identity
+  if (authError && authError.name !== 'AuthSessionMissingError') return <HubUnavailable retryHref={reopenHref} backHref={backHref} />
   if (!user) return <HubEmpty reason="auth" />
 
   const all = await fetchDueFlashcardWords(client, user.id)
@@ -180,6 +190,26 @@ const SECONDARY_BTN =
 
 /** hub 거나 카드 자신(/flashcard…)이면 같은 화면으로 되돌아오는 단추가 되므로 복귀 단추를 보이지 않는다 */
 const returnable = (backHref: string) => !/^\/flashcard(?:[/?#]|$)/.test(backHref)
+
+/** 일반 진입에서 로그인 조회 실패 — 로그인 필요와 구별한다. 자동으로 다시 시도하지 않고 학습자가 다시 연다 */
+function HubUnavailable({ retryHref, backHref }: { retryHref: string; backHref: string }) {
+  return (
+    <div className="mx-auto flex max-w-md flex-col items-center gap-4 px-6 py-24 text-center" data-testid="flashcard-hub-unavailable">
+      <h1 role="alert" className="break-keep font-editorial text-[16px] font-[700] text-[var(--t1)]">
+        복습 카드를 지금 불러오지 못했어요
+      </h1>
+      <p className="break-keep font-body text-[13px] leading-relaxed text-[var(--t2)]">
+        로그인 정보를 지금 확인하지 못했어요 — 단어가 사라진 건 아니에요. 같은 길이로 다시 열어 보거나 돌아가세요.
+      </p>
+      <a href={retryHref} data-testid="flashcard-hub-retry" className={PRIMARY_BTN}>
+        다시 열기
+      </a>
+      <a href={backHref} data-testid="flashcard-hub-return" className={SECONDARY_BTN}>
+        {returnable(backHref) ? '읽던 곳으로 돌아가기' : '복습 카드 허브로'}
+      </a>
+    </div>
+  )
+}
 
 /** 자료를 불러오지 못함 — 비공개·없는 자료의 존재를 드러내지 않는 중립 안내 + 같은 범위 다시 열기 · 읽던 곳 */
 function ScopedUnavailable({ retryHref, backHref }: { retryHref: string; backHref: string }) {

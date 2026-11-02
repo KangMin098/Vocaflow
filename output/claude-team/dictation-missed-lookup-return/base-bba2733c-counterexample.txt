@@ -1,0 +1,129 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+◇ injected env (0) from ..\..\.env.local // tip: ⌘ custom filepath { path: '/custom/path/.env' }
+◇ injected env (0) from .env.local // tip: ⌘ multiple files { path: ['.env.local', '.env'] }
+
+[7m[1m[36m RUN [39m[22m[27m [36mv1.6.1[39m [90mD:/workspace/vocaflow-dictation-relisten-recovery/apps/web[39m
+
+ [33m❯[39m src/components/dictation/__tests__/results-missed-lookup-return.test.tsx [2m ([22m[2m8 tests[22m [2m|[22m [31m5 failed[39m[2m)[22m[90m 50[2mms[22m[39m
+[31m   [33m❯[31m src/components/dictation/__tests__/results-missed-lookup-return.test.tsx[2m > [22mmissedWordLookupHref — 확인된 결과로만 복귀를 잇는다[2m > [22m결과 경로는 sessionId 를 인코딩하고 안전한 원래 from 만 잇는다(기존 withDictationFrom)[39m
+[31m     → dictationResultHref is not a function[39m
+[31m   [33m❯[31m src/components/dictation/__tests__/results-missed-lookup-return.test.tsx[2m > [22mmissedWordLookupHref — 확인된 결과로만 복귀를 잇는다[2m > [22m확인된 세션이 없거나 로컬 · 비어 있으면 새 복귀를 만들지 않는다 — 기존 검색 링크 그대로[39m
+[31m     → missedWordLookupHref is not a function[39m
+[31m   [33m❯[31m src/components/dictation/__tests__/results-missed-lookup-return.test.tsx[2m > [22mmissedWordLookupHref — 확인된 결과로만 복귀를 잇는다[2m > [22m특수문자 q · 중첩 from 이 두 단계 디코드 뒤 그대로 돌아온다[39m
+[31m     → missedWordLookupHref is not a function[39m
+[31m   [33m❯[31m src/components/dictation/__tests__/results-missed-lookup-return.test.tsx[2m > [22m결과 화면 — 놓친 낱말 링크의 복귀[2m > [22m지금 확인된 결과(sessionId 일치 · 주인 same) → 같은 결과 + 원래 from 으로 돌아오는 링크, prefetch=false, 조회 0[39m
+[31m     → expected null to be '/dictate/results?sessionId=sess-a&fro…' // Object.is equality[39m
+[31m   [33m❯[31m src/components/dictation/__tests__/results-missed-lookup-return.test.tsx[2m > [22m결과 화면 — 놓친 낱말 링크의 복귀[2m > [22m원래 from 이 불량 · 외부 · 받아쓰기 자신이면 결과 복귀만 남는다[39m
+[31m     → expected null to be '/dictate/results?sessionId=sess-a' // Object.is equality[39m
+ [33m❯[39m src/components/dictation/__tests__/results-missed-lookup-return.frame.test.ts [2m ([22m[2m2 tests[22m [2m|[22m [31m2 failed[39m[2m)[22m[33m 7117[2mms[22m[39m
+[31m   [33m❯[31m src/components/dictation/__tests__/results-missed-lookup-return.frame.test.ts[2m > [22mWordVault SessionFrame 닫기/Esc — 놓친 낱말 복귀 합성(chromium)[2m > [22m확인된 결과에서 연 검색: 닫기 href · Esc 가 같은 결과(+원래 from)로, 그 결과의 from 은 읽던 글[39m
+[31m     → missedWordLookupHref is not a function[39m
+[31m   [33m❯[31m src/components/dictation/__tests__/results-missed-lookup-return.frame.test.ts[2m > [22mWordVault SessionFrame 닫기/Esc — 놓친 낱말 복귀 합성(chromium)[2m > [22m확인된 결과가 없던 링크(복귀 없음): 예전처럼 /wordvault 로 닫힌다 — 새 주장 없음[39m
+[31m     → missedWordLookupHref is not a function[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[1m[7m Failed Tests 7 [27m[22m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/components/dictation/__tests__/results-missed-lookup-return.frame.test.ts[2m > [22mWordVault SessionFrame 닫기/Esc — 놓친 낱말 복귀 합성(chromium)[2m > [22m확인된 결과에서 연 검색: 닫기 href · Esc 가 같은 결과(+원래 from)로, 그 결과의 from 은 읽던 글
+[31m[1mTypeError[22m: missedWordLookupHref is not a function[39m
+[36m [2m❯[22m src/components/dictation/__tests__/results-missed-lookup-return.frame.test.ts:[2m103:29[22m[39m
+    [90m101| [39m  [34mit[39m([32m'확인된 결과에서 연 검색: 닫기 href · Esc 가 같은 결과(+원래 from[39m…
+    [90m102| [39m    [35mconst[39m expected [33m=[39m [32m'/dictate/results?sessionId=sess-a&from=%2Ftext%2[39m…
+    [90m103| [39m    [35mconst[39m page [33m=[39m [35mawait[39m [34mopen[39m([34mmissedWordLookupHref[39m([32m'rock & roll'[39m[33m,[39m [32m'sess-[39m…
+    [90m   | [39m                            [31m^[39m
+    [90m104| [39m    [35mawait[39m expect[33m.[39m[34mpoll[39m(() [33m=>[39m [34mcloseHref[39m(page))[33m.[39m[34mtoBe[39m(expected)
+    [90m105| [39m    [35mawait[39m page[33m.[39mkeyboard[33m.[39m[34mpress[39m([32m'Escape'[39m)
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/7]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/components/dictation/__tests__/results-missed-lookup-return.frame.test.ts[2m > [22mWordVault SessionFrame 닫기/Esc — 놓친 낱말 복귀 합성(chromium)[2m > [22m확인된 결과가 없던 링크(복귀 없음): 예전처럼 /wordvault 로 닫힌다 — 새 주장 없음
+[31m[1mTypeError[22m: missedWordLookupHref is not a function[39m
+[36m [2m❯[22m src/components/dictation/__tests__/results-missed-lookup-return.frame.test.ts:[2m113:29[22m[39m
+    [90m111| [39m
+    [90m112| [39m  [34mit[39m([32m'확인된 결과가 없던 링크(복귀 없음): 예전처럼 /wordvault 로 닫힌[39m…
+    [90m113| [39m    [35mconst[39m page [33m=[39m [35mawait[39m [34mopen[39m([34mmissedWordLookupHref[39m([32m'drought'[39m[33m,[39m [35mnull[39m[33m,[39m [33mUPST[39m…
+    [90m   | [39m                            [31m^[39m
+    [90m114| [39m    [35mawait[39m page[33m.[39m[34mwaitForTimeout[39m([34m50[39m)
+    [90m115| [39m    [34mexpect[39m([35mawait[39m [34mcloseHref[39m(page))[33m.[39m[34mtoBe[39m([32m'/wordvault'[39m)
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/7]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/components/dictation/__tests__/results-missed-lookup-return.test.tsx[2m > [22mmissedWordLookupHref — 확인된 결과로만 복귀를 잇는다[2m > [22m결과 경로는 sessionId 를 인코딩하고 안전한 원래 from 만 잇는다(기존 withDictationFrom)
+[31m[1mTypeError[22m: dictationResultHref is not a function[39m
+[36m [2m❯[22m src/components/dictation/__tests__/results-missed-lookup-return.test.tsx:[2m93:12[22m[39m
+    [90m 91| [39m[34mdescribe[39m([32m'missedWordLookupHref — 확인된 결과로만 복귀를 잇는다'[39m[33m,[39m () [33m=>[39m…
+    [90m 92| [39m  [34mit[39m([32m'결과 경로는 sessionId 를 인코딩하고 안전한 원래 from 만 잇는다([39m…
+    [90m 93| [39m    [34mexpect[39m([34mdictationResultHref[39m([32m'sess-a'[39m[33m,[39m [33mUPSTREAM[39m))[33m.[39m[34mtoBe[39m([32m'/dictate/res[39m…
+    [90m   | [39m           [31m^[39m
+    [90m 94| [39m    [34mexpect[39m([34mdictationResultHref[39m([32m'a&b=c'[39m[33m,[39m [35mnull[39m))[33m.[39m[34mtoBe[39m([32m'/dictate/results?[39m…
+    [90m 95| [39m    [35mfor[39m ([35mconst[39m bad [35mof[39m [[32m'https://evil.example'[39m[33m,[39m [32m'//evil.example'[39m[33m,[39m [32m'/\\e[39m…
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/7]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/components/dictation/__tests__/results-missed-lookup-return.test.tsx[2m > [22mmissedWordLookupHref — 확인된 결과로만 복귀를 잇는다[2m > [22m확인된 세션이 없거나 로컬 · 비어 있으면 새 복귀를 만들지 않는다 — 기존 검색 링크 그대로
+[31m[1mTypeError[22m: missedWordLookupHref is not a function[39m
+[36m [2m❯[22m src/components/dictation/__tests__/results-missed-lookup-return.test.tsx:[2m101:14[22m[39m
+    [90m 99| [39m  [34mit[39m([32m'확인된 세션이 없거나 로컬 · 비어 있으면 새 복귀를 만들지 않는다 [39m…
+    [90m100| [39m    [35mfor[39m ([35mconst[39m id [35mof[39m [[35mnull[39m[33m,[39m undefined[33m,[39m [32m''[39m[33m,[39m [32m'local-123'[39m]) {
+    [90m101| [39m      [34mexpect[39m([34mmissedWordLookupHref[39m([32m'drought'[39m[33m,[39m id[33m,[39m [33mUPSTREAM[39m))[33m.[39m[34mtoBe[39m([34mwordV[39m…
+    [90m   | [39m             [31m^[39m
+    [90m102| [39m    }
+    [90m103| [39m    [34mexpect[39m([34mmissedWordLookupHref[39m([32m'  '[39m[33m,[39m [32m'sess-a'[39m[33m,[39m [33mUPSTREAM[39m))[33m.[39m[34mtoBeNull[39m()
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/7]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/components/dictation/__tests__/results-missed-lookup-return.test.tsx[2m > [22mmissedWordLookupHref — 확인된 결과로만 복귀를 잇는다[2m > [22m특수문자 q · 중첩 from 이 두 단계 디코드 뒤 그대로 돌아온다
+[31m[1mTypeError[22m: missedWordLookupHref is not a function[39m
+[36m [2m❯[22m src/components/dictation/__tests__/results-missed-lookup-return.test.tsx:[2m107:25[22m[39m
+    [90m105| [39m  [34mit[39m([32m'특수문자 q · 중첩 from 이 두 단계 디코드 뒤 그대로 돌아온다'[39m[33m,[39m ()…
+    [90m106| [39m    [35mfor[39m ([35mconst[39m w [35mof[39m [[32m"don't"[39m[33m,[39m [32m'rock & roll'[39m[33m,[39m [32m'a+b=c'[39m[33m,[39m [32m'100%'[39m[33m,[39m [32m'#tag?x=[39m…
+    [90m107| [39m      [35mconst[39m u [33m=[39m [35mnew[39m [33mURL[39m([34mmissedWordLookupHref[39m(w[33m,[39m [32m'sess-a'[39m[33m,[39m [33mUPSTREAM[39m)[33m![39m[33m,[39m …
+    [90m   | [39m                        [31m^[39m
+    [90m108| [39m      [34mexpect[39m(u[33m.[39mpathname)[33m.[39m[34mtoBe[39m([32m'/wordvault/browse'[39m)
+    [90m109| [39m      [34mexpect[39m([34mnormalizeQuery[39m(u[33m.[39msearchParams[33m.[39m[35mget[39m([32m'q'[39m)))[33m.[39m[34mtoBe[39m(w)
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/7]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/components/dictation/__tests__/results-missed-lookup-return.test.tsx[2m > [22m결과 화면 — 놓친 낱말 링크의 복귀[2m > [22m지금 확인된 결과(sessionId 일치 · 주인 same) → 같은 결과 + 원래 from 으로 돌아오는 링크, prefetch=false, 조회 0
+[31m[1mAssertionError[22m: expected null to be '/dictate/results?sessionId=sess-a&fro…' // Object.is equality[39m
+
+[32m- Expected:[39m 
+"/dictate/results?sessionId=sess-a&from=%2Ftext%2Ft1%3Fmode%3Dread"
+
+[31m+ Received:[39m 
+null
+
+[36m [2m❯[22m src/components/dictation/__tests__/results-missed-lookup-return.test.tsx:[2m129:40[22m[39m
+    [90m127| [39m    [35mconst[39m u [33m=[39m [35mnew[39m [33mURL[39m(l[[34m0[39m][33m.[39mhref[33m,[39m [32m'https://x.test'[39m)
+    [90m128| [39m    [34mexpect[39m(u[33m.[39msearchParams[33m.[39m[35mget[39m([32m'q'[39m))[33m.[39m[34mtoBe[39m([32m'drought'[39m)
+    [90m129| [39m    [34mexpect[39m(u[33m.[39msearchParams[33m.[39m[35mget[39m([32m'from'[39m))[33m.[39m[34mtoBe[39m([32m'/dictate/results?sessionI[39m…
+    [90m   | [39m                                       [31m^[39m
+    [90m130| [39m    [34mexpect[39m(l[[34m0[39m][33m.[39mtag)[33m.[39m[34mtoContain[39m([32m'data-prefetch="false"'[39m)
+    [90m131| [39m    [34mexpect[39m(l[[34m0[39m][33m.[39mhref)[33m.[39mnot[33m.[39m[34mtoMatch[39m([36m/user-a|typed|uid/i[39m)
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/7]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/components/dictation/__tests__/results-missed-lookup-return.test.tsx[2m > [22m결과 화면 — 놓친 낱말 링크의 복귀[2m > [22m원래 from 이 불량 · 외부 · 받아쓰기 자신이면 결과 복귀만 남는다
+[31m[1mAssertionError[22m: expected null to be '/dictate/results?sessionId=sess-a' // Object.is equality[39m
+
+[32m- Expected:[39m 
+"/dictate/results?sessionId=sess-a"
+
+[31m+ Received:[39m 
+null
+
+[36m [2m❯[22m src/components/dictation/__tests__/results-missed-lookup-return.test.tsx:[2m137:77[22m[39m
+    [90m135| [39m    [35mfor[39m ([35mconst[39m bad [35mof[39m [[32m'https://evil.example'[39m[33m,[39m [32m'//evil.example'[39m[33m,[39m [32m'/dic[39m…
+    [90m136| [39m      [35mconst[39m l [33m=[39m [34mlinks[39m([34mrender[39m([34msnap[39m([32m'sess-a'[39m[33m,[39m [[32m'drought'[39m])[33m,[39m { sessionId[33m:[39m…
+    [90m137| [39m      [34mexpect[39m([35mnew[39m [33mURL[39m(l[[34m0[39m][33m.[39mhref[33m,[39m [32m'https://x.test'[39m)[33m.[39msearchParams[33m.[39m[35mget[39m([32m'fr[39m…
+    [90m   | [39m                                                                            [31m^[39m
+    [90m138| [39m    }
+    [90m139| [39m  })
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/7]⎯[22m[39m
+
+[2m Test Files [22m [1m[31m2 failed[39m[22m[90m (2)[39m
+[2m      Tests [22m [1m[31m7 failed[39m[22m[2m | [22m[1m[32m3 passed[39m[22m[90m (10)[39m
+[2m   Start at [22m 11:11:16
+[2m   Duration [22m 11.60s[2m (transform 431ms, setup 1ms, collect 2.17s, tests 7.17s, environment 1ms, prepare 794ms)[22m
+
+EXIT=1

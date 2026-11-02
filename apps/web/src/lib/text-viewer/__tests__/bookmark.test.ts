@@ -59,9 +59,14 @@ describe('setBookmarked', () => {
 })
 
 describe('fetchBookmarked', () => {
-  it('[3] 오류·행 없음·null 이면 false', async () => {
+  it('[3] T-0398 조회 오류는 null(모름) — false 로 접지 않는다', async () => {
     result = { data: { is_bookmarked: true }, error: { message: 'x' } }
-    expect(await fetchBookmarked('t1')).toBe(false)
+    expect(await fetchBookmarked('t1')).toBe(null)
+    result = { data: null, error: { message: 'network' } }
+    expect(await fetchBookmarked('t1')).toBe(null)
+  })
+
+  it('[3] 행 없음 · is_bookmarked null/false 이면 false', async () => {
     result = { data: null, error: null }
     expect(await fetchBookmarked('t1')).toBe(false)
     result = { data: { is_bookmarked: null }, error: null }

@@ -1,0 +1,36 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+◇ injected env (0) from ..\..\.env.local // tip: ⌘ multiple files { path: ['.env.local', '.env'] }
+◇ injected env (0) from .env.local // tip: ⌘ override existing { override: true }
+
+[7m[1m[36m RUN [39m[22m[27m [36mv1.6.1[39m [90mD:/workspace/vocaflow-scope-resource/apps/web[39m
+
+ [33m❯[39m src/lib/game/__tests__/scope-resource-demo-label.test.ts [2m ([22m[2m3 tests[22m [2m|[22m [31m1 failed[39m[2m)[22m[90m 7[2mms[22m[39m
+[31m   [33m❯[31m src/lib/game/__tests__/scope-resource-demo-label.test.ts[2m > [22mdemo 분기 — position = scope.subtitle[2m > [22m조회 실패 subtitle: 그 문구를 그대로, 빈 단어장 문구가 아니다[39m
+[31m     → expected '내 단어장이 채워지면 내 단어로 바뀌어요' to be '내 단어를 불러오지 못해 맛보기 단어로 놀아요 — 기록되지 않아요' // Object.is equality[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[1m[7m Failed Tests 1 [27m[22m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/lib/game/__tests__/scope-resource-demo-label.test.ts[2m > [22mdemo 분기 — position = scope.subtitle[2m > [22m조회 실패 subtitle: 그 문구를 그대로, 빈 단어장 문구가 아니다
+[31m[1mAssertionError[22m: expected '내 단어장이 채워지면 내 단어로 바뀌어요' to be '내 단어를 불러오지 못해 맛보기 단어로 놀아요 — 기록되지 않아요' // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 내 단어를 불러오지 못해 맛보기 단어로 놀아요 — 기록되지 않아요[39m
+[31m+ 내 단어장이 채워지면 내 단어로 바뀌어요[39m
+
+[36m [2m❯[22m src/lib/game/__tests__/scope-resource-demo-label.test.ts:[2m22:24[22m[39m
+    [90m 20| [39m  [34mit[39m([32m'조회 실패 subtitle: 그 문구를 그대로, 빈 단어장 문구가 아니다'[39m[33m,[39m …
+    [90m 21| [39m    [35mconst[39m r [33m=[39m [34mgameResourceContext[39m([34mscope[39m({ demo[33m:[39m [35mtrue[39m[33m,[39m subtitle[33m:[39m [33mFAILUR[39m…
+    [90m 22| [39m    [34mexpect[39m(r[33m.[39mposition)[33m.[39m[34mtoBe[39m([33mFAILURE[39m)
+    [90m   | [39m                       [31m^[39m
+    [90m 23| [39m    [34mexpect[39m(r[33m.[39mposition)[33m.[39mnot[33m.[39m[34mtoBe[39m([33mORDINARY[39m)
+    [90m 24| [39m    [34mexpect[39m([r[33m.[39mtype[33m,[39m r[33m.[39mlabel[33m,[39m r[33m.[39mhref])[33m.[39m[34mtoEqual[39m([[32m'custom'[39m[33m,[39m [32m'맛보기 단어'[39m…
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯[22m[39m
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m2 passed[39m[22m[90m (3)[39m
+[2m   Start at [22m 16:08:52
+[2m   Duration [22m 692ms[2m (transform 29ms, setup 0ms, collect 29ms, tests 7ms, environment 0ms, prepare 115ms)[22m
+

@@ -22,10 +22,10 @@ import { useMemo, useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
-import { ArrowRight, ChevronRight, Info, Volume2, Radio, Feather, FlaskConical, Newspaper, MessagesSquare, ChartColumn, Compass, type LucideIcon } from 'lucide-react'
+import { ArrowRight, ChevronRight, Info, Loader2, Volume2, Radio, Feather, FlaskConical, Newspaper, MessagesSquare, ChartColumn, Compass, type LucideIcon } from 'lucide-react'
 import { Gwonjeom } from '@/components/ui/press/Gwonjeom'
 
-import { useUserVLevel } from '@/hooks/useUserVLevel'
+import { useUserVLevelRead } from '@/hooks/useUserVLevel'
 import { TINT_CLASS, TINT_ROTATION } from '@/lib/design/tone'
 import { dominantMediaForm } from '@/lib/library/media-form'
 import { MediaCover, MediaCoverSrLabel } from '@/components/library/MediaCover'
@@ -93,7 +93,9 @@ export function ScriptsBrowser({
   /** 검증된 이 방문의 선택 문맥. 공개 카탈로그 자체의 범위·건수는 바꾸지 않는다. */
   practiceMode?: ArticlePracticeChoiceMode
 }) {
-  const userV = useUserVLevel()
+  // 레벨 읽기 상태 — 읽는 중 · 읽지 못함은 「미진단」이 아니다. 그동안 목록은 기존 기준(V5 · 중급)으로 보여 준다.
+  const levelRead = useUserVLevelRead()
+  const userV = levelRead.status === 'ok' ? levelRead.level : 0
   const router = useRouter()
   // 왼쪽(본문) 클릭 시 뜨는 학습정보 팝업 — 글 목록 진입 전 결정 surface.
   // 이것만 상태로 남는다: 팝업은 되돌아올 자리가 아니라 결정을 돕는 겹침이다.
@@ -161,7 +163,26 @@ export function ScriptsBrowser({
 
   return (
     <div className="flex flex-col gap-7">
-      {/* ① 밴드별 한 줄 안내 (calm) */}
+      {/* ① 밴드별 한 줄 안내 (calm) — 레벨을 확인한 뒤에만. 읽는 중에는 비우고, 읽지 못하면 그 사실과 다시 확인만 */}
+      {levelRead.status === 'unavailable' && (
+        <section aria-label="학습 안내" role="status" data-level-read="unavailable" className="flex flex-col items-start gap-2 px-1">
+          <p className="break-keep font-body text-[15px] leading-[1.45] text-[var(--t1)]">내 레벨을 지금 확인하지 못했어요</p>
+          <p className="break-keep font-body text-[13px] leading-relaxed text-[var(--t2)]">
+            진단 결과가 없다는 뜻은 아니에요. 아래 목록은 측정한 내 레벨이 아니라 임시 중급(B1) 기준이에요.
+          </p>
+          <button
+            type="button"
+            onClick={levelRead.retry}
+            disabled={levelRead.retrying}
+            aria-busy={levelRead.retrying || undefined}
+            className="inline-flex min-h-11 w-fit items-center gap-1.5 rounded-[var(--r-md)] border border-[var(--bd)] bg-[var(--bg)] px-4 font-display text-[12.5px] font-[700] text-[var(--t1)] transition-colors hover:bg-[var(--bg2)] disabled:cursor-wait disabled:opacity-70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--p)]"
+          >
+            {levelRead.retrying && <Loader2 size={13} className="animate-spin motion-reduce:animate-none" aria-hidden />}
+            {levelRead.retrying ? '다시 확인하는 중…' : '레벨 다시 확인'}
+          </button>
+        </section>
+      )}
+      {levelRead.status === 'ok' && (
       <section aria-label="학습 안내" className="flex flex-col gap-2 px-1">
         <span className="inline-flex w-fit items-center gap-2 font-display text-[11px] font-[800] uppercase tracking-[0.09em] text-[var(--p)]">
           <Gwonjeom size={12} aria-hidden /> {g.eyebrow}
@@ -178,6 +199,7 @@ export function ScriptsBrowser({
           </Link>
         )}
       </section>
+      )}
 
       {/* R0-C2-01 — 선택적 임시 목표. 열어도 아래 전체 탐색은 그대로 남는다(방문 상태만 · 추가 요청 0). */}
       {goal}
