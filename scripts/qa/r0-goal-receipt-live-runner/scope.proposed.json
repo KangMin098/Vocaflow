@@ -1,15 +1,16 @@
 {
-  "$comment": "T-0517 refreshed PROPOSED scope — NOT an approval. Baseline accepted main 81a436ed. Additional to T-0509 scope eb891646; never reuses it, the T-0514 scope or any older consumed grant. Execution needs Root review and a fresh exact user approval of this raw-byte SHA-256; any later source change requires a refresh first.",
-  "contract": "CORE3-GOAL-FIXTURE-LIVE-RUNNER-PREP-20261102 v1 + T-0517 QA refresh (baseline main 81a436ed)",
+  "$comment": "T-0517 PROPOSED scope — NOT an approval. Baseline main c6f080d4 (T-0513 merged). Additional to T-0509 scope eb891646; never reuses it, the T-0514 scope, earlier T-0517 drafts or any older consumed grant. Execution needs Root review and a fresh exact user approval of this raw-byte SHA-256; any later source change requires a refresh first.",
+  "contract": "CORE3-GOAL-FIXTURE-LIVE-RUNNER-PREP-20261102 v1 + T-0517 QA refresh (baseline main c6f080d4)",
   "status": "EXTERNAL_DECISION",
   "binds": {
     "t0509_packet_commit": "a442f2008ed8fe889efab75fa44902ce30d67fd8",
     "t0509_scope_file_sha256": "eb89164689a7171c268b2eb7fc9560ab84067a3025ee2dfaba68e18a7e93d4ae",
     "t0506_collector": "scripts/qa/r0-article-goal-receipt-preflight/lib/collector.mjs (sha pinned in source-pins.json)",
-    "app_source_commit": "81a436edb8d2fd444a4c6478d24dbebfbb7b6a00",
+    "app_source_commit": "c6f080d4fd7b88f4932eccc4cb97607194356668",
     "superseded_scopes_not_reusable": [
       "T-0509 eb891646 (0 goal writes)",
-      "T-0514 ae1e699a (pre-T-0513 login)"
+      "T-0514 ae1e699a (pre-T-0513 login)",
+      "T-0517 drafts 4c7ec641 / 644a6dea"
     ]
   },
   "origin": {
@@ -95,7 +96,7 @@
   },
   "auth_effects_enumerated_not_zero": [
     "2 password sign-ins (A, B): auth.sessions +1 each, auth.refresh_tokens +>=1 each, auth.audit_log_entries +>=1 each, auth.users.last_sign_in_at updated each",
-    "failure path (not expected): global signOut of that session (+1 logout?scope=global), then STOP",
+    "success: +1 GET /auth/v1/user each (setSession); failure (not expected): +1 POST /auth/v1/logout?scope=local for that attempt session only, then STOP",
     "token refresh during the run may add refresh_tokens rows: counted, not assumed 0"
   ],
   "analytics": {
@@ -107,13 +108,14 @@
   "stops": "source/scope/identity/material/goal mismatch or uncertain write: stop, no resend, no fallback, no new login, no alternate goal",
   "evidence": "output/claude-team/core3-goal-fixture-runner-prep/ (redacted: no uuid, email, jwt or cookie)",
   "auth_http_budget": {
-    "$comment": "Exact per account from main 81a436ed login/page.tsx: shared client signInWithPassword; then own user_profiles REST SELECT; blocked/unusable account => supabase.auth.signOut() (default scope global). Refresh-token calls counted and reported separately, never assumed 0.",
+    "$comment": "Accepted T-0513 budget, exact per account, from main c6f080d4 login/page.tsx: attempt-only client (persistSession false) signInWithPassword; own user_profiles REST SELECT; success => shared client setSession (+1 GET /auth/v1/user); failure/blocked => attempt client signOut({scope:local}) (+1 POST /auth/v1/logout?scope=local, attempt-local only; no global signOut; no +0 alternative). Refresh-token calls counted and reported separately, never assumed 0.",
     "success": {
-      "POST token?grant_type=password": 1
+      "POST token?grant_type=password": 1,
+      "GET user": 1
     },
     "failure": {
       "POST token?grant_type=password": 1,
-      "POST logout?scope=global": 1
+      "POST logout?scope=local": 1
     },
     "expected_outcome": {
       "A": "success",
@@ -129,42 +131,54 @@
     },
     "alternative_not_selected": "62fd54db-ce5d-479a-b897-f0732c0da664",
     "why": "one material only: the reviewed R0 article VOA Lincoln's Cottage (title + topic) gated by the applied migration; no new pipeline or curation",
-    "existing_evidence": {
-      "source": "VOA story id voa:7990415 (scripts/acp/data/backfill-source-ids-voa-2026-09-07T12-34-41-692Z.json); migration 20261027201035 header names VOA Lincoln's Cottage",
-      "license": "docs/reports/sources-discovery-v2.md:194 — VOA as PD (17 U.S.C. §105), with the explicit note that the site has no stated license and legal confirmation is needed; server gate requires library_articles.copyright_safe_in_kr IS TRUE (migration 20261027201035)",
-      "current_body": "reviewed body sha256(content) f6fce3159b15c2c0cb8c6795d5e6e51f02240eb3725d14f40601b119c195f1df (20261027201035; re-listed in 20261101033834); reviewed passage sha 780700b2… in apps/web/src/lib/learner/reviewed-article-evidence.ts",
-      "payload_and_key": "title payload f00480d3… / key 78594a08…, topic payload 13c54147… / key 2b58349b… (reviewed VALUES in 20261027201035; the getter drops an item automatically if body/payload/key changes)",
-      "observation": "scripts/qa/r0-goal-receipt-live/fixtures.observed.json (sha ee442173…) — boolean read-only observation of 2026-11-02 only; NOT a rights approval and NOT current proof"
+    "current_metadata": {
+      "provenance": "Root read-only check 2026-11-03 (bounded facts; nothing changed, no publication authorized); not re-queried here",
+      "status": "published",
+      "source": "voa",
+      "license": "PD-Government / public_domain",
+      "copyright_safe_in_kr": true,
+      "adapted_from_id": null,
+      "raw_full_article_sha256": "f6fce3159b15c2c0cb8c6795d5e6e51f02240eb3725d14f40601b119c195f1df",
+      "content_hash_column": "20d24745… (a different field; not compared to the raw sha)"
+    },
+    "rights_proof": {
+      "primary_source": "https://learningenglish.voanews.com/a/lincoln-s-cottage-a-country-house-for-the-president-/7990415.html (VOA story voa:7990415; author Nancy Steinbach, adaptation John Russell)",
+      "reuse_terms": "https://learningenglish.voanews.com/p/6861.html — attributed reuse of Learning English text allowed for educational and commercial use; third-party agency media excluded",
+      "scope": "TEXT and the two reviewed items only. Photos (credits Brian Rimm, Carol Highsmith), audio and cover are NOT cleared and are not used by this run",
+      "attribution_required": "VOA Learning English, Nancy Steinbach / John Russell",
+      "server_gate": "migration 20261027201035 requires library_articles.copyright_safe_in_kr IS TRUE"
+    },
+    "passage_key_proof": {
+      "rule": "each item payload passage/key is checked against ITS OWN existing digest; the full article body is never compared to an item passage digest",
+      "body": "raw full-article sha256(content) f6fce3159b15c2c0cb8c6795d5e6e51f02240eb3725d14f40601b119c195f1df is the reviewed body bound in 20261027201035 (re-listed in 20261101033834) — equals current_metadata.raw_full_article_sha256",
+      "title": {
+        "item": "b69f287f-7d20-4770-8b88-8dfe0050ad0f",
+        "payload_sha256": "f00480d38a3a5042d7a70823886f193817d9d58114973b78b4cb3b89ccf9044d",
+        "answer_key_sha256": "78594a08b016ccb1c269b79f6d01f8b2be856474379b0a3befa38fc85805cdb1",
+        "digest_of": "PostgreSQL payload::text / answer_key::text"
+      },
+      "topic": {
+        "item": "b72011b0-91e1-46bc-bf35-d2ef20f1aaea",
+        "payload_sha256": "13c5414752828db377842a92afbd76674b5135e6df2fe18c91b56499b6aff4e2",
+        "answer_key_sha256": "2b58349b5f86fbdd8466e71a6970ca4d7e63241aaeba0978bdd0cf1750e13817",
+        "digest_of": "PostgreSQL payload::text / answer_key::text"
+      },
+      "reviewed_passage_digest": "780700b2… (apps/web/src/lib/learner/reviewed-article-evidence.ts) — item-specific reviewed passage digest, compared only to the item passage, never to the full body",
+      "observation": "scripts/qa/r0-goal-receipt-live/fixtures.observed.json (sha ee442173…) — 2026-11-02 boolean observation only; NOT a rights approval and NOT current proof"
     },
     "gaps": [
-      "GAP license: no legal sign-off for VOA in the repo (sources-discovery-v2 marks legal confirmation as needed); only the DB flag and migration gate exist",
-      "GAP review: migration 20261027201035 cites CODEX_REVIEW.md (meaning review); that file is not in the repo at 81a436ed",
-      "GAP current: rights flag, body/payload/key hash match, gradeability and A copy are not re-observed after 2026-11-02 (no new DB query allowed); the fresh preflight snapshot must establish them"
+      "GAP review: migration 20261027201035 cites CODEX_REVIEW.md (meaning review); that file is not in the repo at c6f080d4",
+      "GAP current item match: whether each current item payload/key still equals its digest, gradeability and A's own current copy are not re-observed after 2026-11-02 (no new DB query allowed); the fresh preflight snapshot must establish them"
     ]
   },
   "source_baseline": {
-    "commit": "81a436edb8d2fd444a4c6478d24dbebfbb7b6a00",
+    "commit": "c6f080d4fd7b88f4932eccc4cb97607194356668",
     "status": "PINNED_MAIN",
+    "includes": [
+      "T-0513 login status read (f6896f39)",
+      "T-0468 6249b41d",
+      "T-0516 91b2d31a"
+    ],
     "rule": "source pins break on any later app change => refresh affected bytes before approval or run"
-  },
-  "pending_source_changes": [
-    {
-      "task": "T-0513",
-      "commit": "f6896f393c1cd8212ceef7d039e02306bbf74bd4",
-      "path": "apps/web/src/app/(auth)/login/page.tsx",
-      "candidate_sha256": "87b4f722d0842f37cd6cb1a0737d9c1291a61b57c3a82d16300d7ce3dae0abe1",
-      "status": "documented only, NOT the baseline",
-      "auth_http_delta_if_landed": {
-        "success": {
-          "POST token?grant_type=password": 1,
-          "GET user": 1
-        },
-        "failure": {
-          "POST token?grant_type=password": 1,
-          "POST logout?scope=local": 1
-        },
-        "note": "success +1 GET /auth/v1/user (setSession on shared client); failure keeps attempt-local cleanup (+1 logout?scope=local, no +0 alternative, no global signOut)"
-      }
-    }
-  ]
+  }
 }

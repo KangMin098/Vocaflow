@@ -1,8 +1,8 @@
 {
-  "$comment": "T-0517 (Root clarification 2026-11-03): baseline = accepted main 81a436ed; sha256 of git show <commit>:<path>. Any later app change (e.g. T-0513 landing) breaks these pins => refresh the affected bytes, new scope sha and fresh approval before any run.",
-  "commit": "81a436edb8d2fd444a4c6478d24dbebfbb7b6a00",
+  "$comment": "T-0517: baseline = main c6f080d4 (T-0513 approved and merged; also contains T-0468 6249b41d and T-0516 91b2d31a). sha256 of git show <commit>:<path>. Any later app change breaks these pins => refresh affected bytes, new scope sha and fresh approval before any run.",
+  "commit": "c6f080d4fd7b88f4932eccc4cb97607194356668",
   "app": {
-    "apps/web/src/app/(auth)/login/page.tsx": "7e678416af16c3ab4e932b3d457df12c70f9aec674dbe66f2ac55a471afbfdca",
+    "apps/web/src/app/(auth)/login/page.tsx": "87b4f722d0842f37cd6cb1a0737d9c1291a61b57c3a82d16300d7ce3dae0abe1",
     "apps/web/src/app/(main)/layout.tsx": "ab27f6bfb7fc0e4fb6b12c7fcda100e745d16843b852c7de29892886c1270fd8",
     "apps/web/src/app/(main)/library/scripts/actions.ts": "7cf188f0f3b69396d3d92104ed9e9c48db0fdbe6245d0d7261de139c12566f43",
     "apps/web/src/app/(main)/library/scripts/page.tsx": "36a1470d8f9d494544e18a40f60e78fe4e6e32b31e57102f25473c3d6139eb6c",
@@ -30,18 +30,8 @@
   },
   "final_execution_pin": {
     "status": "PINNED_MAIN",
-    "commit": "81a436edb8d2fd444a4c6478d24dbebfbb7b6a00"
+    "commit": "c6f080d4fd7b88f4932eccc4cb97607194356668"
   },
-  "pending_source_changes": [
-    {
-      "task": "T-0513",
-      "status": "candidate, not on main, NOT pinned",
-      "commit": "f6896f393c1cd8212ceef7d039e02306bbf74bd4",
-      "path": "apps/web/src/app/(auth)/login/page.tsx",
-      "candidate_sha256": "87b4f722d0842f37cd6cb1a0737d9c1291a61b57c3a82d16300d7ce3dae0abe1",
-      "effect": "when it lands: login page pin breaks (STOP_SOURCE_MISMATCH) until refreshed; Auth budget delta in scope.pending_source_changes"
-    }
-  ],
   "t0509": {
     "commit": "a442f2008ed8fe889efab75fa44902ce30d67fd8",
     "scope_file_sha256": "eb89164689a7171c268b2eb7fc9560ab84067a3025ee2dfaba68e18a7e93d4ae"
