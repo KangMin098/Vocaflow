@@ -1,0 +1,27 @@
+▶ source preflight (file-only)
+  ✔ pinned interface + proposal, app unfrozen → BLOCKED_SOURCE (app part only) (3.6849ms)
+  ✔ a frozen app pin with matching hashes is the only way to SOURCES_PINNED (0.6274ms)
+  ✔ missing / modified / malformed interface or proposal → BLOCKED_SOURCE (0.4187ms)
+  ✔ guards helpers load only on exact bytes (2.7437ms)
+✔ source preflight (file-only) (9.0227ms)
+▶ synthetic journey verifier
+  ✔ valid goal/revision → attempt_id == receipt.attemptId → same read identity → repeated read 0 writes (0.7876ms)
+  ✔ mismatched receipt id / foreign read id / read identity mismatch → FAIL (0.6721ms)
+  ✔ unknown submission outcome is UNKNOWN_OUTCOME (never ok); follow-up after it is flagged; known SQL rejection stays distinct (0.5795ms)
+  ✔ missing RPC (not installed or unknown name) → MISSING_RPC (0.3336ms)
+  ✔ invented answer index on a correct response → FAIL (0.3852ms)
+  ✔ automatic retry, unbound fallback and alternate goal → FAIL (0.5348ms)
+  ✔ repeated read that writes, missing repeated read, wrong choice conversion, malformed input → FAIL (0.4099ms)
+✔ synthetic journey verifier (4.2895ms)
+▶ CLI and offline guard
+  ✔ CLI with the synthetic file exits 2 (BLOCKED_SOURCE: app unfrozen) and masks ids (99.0747ms)
+  ✔ no network/Auth/DB client or execute mode in the preflight sources (1.1099ms)
+✔ CLI and offline guard (100.4351ms)
+ℹ tests 13
+ℹ suites 3
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 270.8814
