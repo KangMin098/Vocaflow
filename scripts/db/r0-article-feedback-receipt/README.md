@@ -68,7 +68,7 @@ Stubs: auth, roles and default privileges, tables, getter (production projection
 | T05 | old capture absent → legacy_summary; legacy caller unchanged |
 | T06 | old question/feedback remains after the current revision changes (`currentFeedbackChanged`) |
 | T07 | material change between load and submit → Presentation changed, 0 rows |
-| T08 | failed capture (bad answer, no key, foreign attempt, returned `correct` ≠ inserted `is_correct`) → no orphan attempt |
+| T08 | failed capture (bad answer, no key, foreign attempt, returned `correct` ≠ inserted `is_correct`, inserted `text_id` ≠ this article) → no orphan attempt |
 | T09 | selected goal: binding and receipt are the SAME attempt; goal error leaves nothing |
 | T10 | repeated read writes 0 rows |
 | T11 | A→B foreign == nonexistent; signed_out; invalid; B cannot capture on A's text |
@@ -78,7 +78,7 @@ Stubs: auth, roles and default privileges, tables, getter (production projection
 | T15 | cascade on attempt delete and account delete |
 | T16 | withdraw.sql REVOKE-only; legacy path still works |
 
-The mutations m0 (proposal absent, i.e. base), m1 (table revoke removed), m2 (answer inferred from correctness), m3 (rights check removed), m4 (presentation recheck removed), m5 (same-transaction check removed), r3 (full stored answer_key projected) and r4 (is_correct binding dropped) each make the suite fail; the exit files are in `evidence/`.
+The mutations m0 (proposal absent, i.e. base), m1 (table revoke removed), m2 (answer inferred from correctness), m3 (rights check removed), m4 (presentation recheck removed), m5 (same-transaction check removed), r3 (full stored answer_key projected), r4 (is_correct binding dropped) and r7 (text_id/article binding dropped) each make the suite fail; the exit files are in `evidence/`.
 
 **Limits.**
 - The production `grade_dcp_item`, the getter's reviewed-hash list, Supabase RLS internals and PostgREST are not exercised.

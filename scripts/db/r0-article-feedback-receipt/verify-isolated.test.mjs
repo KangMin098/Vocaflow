@@ -101,7 +101,8 @@ begin
   if (p_answer->>'choice') !~ '^[1-5]$' then raise exception 'Bad choice'; end if;
   v_ok := (p_answer->>'choice')::int = (it.answer_key->>'answer')::int;
   insert into public.csat_item_attempts (user_id, dcp_item_id, text_id, is_correct, item_role)
-    values (auth.uid(), p_item_id, it.ref_id, v_ok, 'practice') returning id into v_id;
+    values (auth.uid(), p_item_id, case when exists (select 1 from public.test_fault where mode = 'other_text') then gen_random_uuid() else it.ref_id end, v_ok, 'practice')
+    returning id into v_id;   -- fault other_text: the inserted attempt carries a different text_id (not this article)
   v_key := case when v_ok then jsonb_strip_nulls(jsonb_build_object('explanation_ko', it.answer_key->>'explanation_ko',
              'explanation_writer', it.answer_key->>'explanation_writer', 'rationale_ko', it.answer_key->>'rationale_ko'))
            else it.answer_key end;
@@ -256,7 +257,7 @@ describe('Core2 article-practice feedback receipt (isolated PGlite, synthetic)',
 
   it('T08 failed capture leaves no orphan new attempt (whole call rolls back); known old attempts intact', async () => {
     const [na, nr] = [await nAttempts(), await nReceipts()]
-    for (const [mode, ref] of [['bad_answer', null], ['no_key', null], ['foreign_attempt', wrongId], ['flip_correct', null]]) {
+    for (const [mode, ref] of [['bad_answer', null], ['no_key', null], ['foreign_attempt', wrongId], ['flip_correct', null], ['other_text', null]]) {
       await fault(mode, ref)
       await rejects(receipted(A, TXT_A, 5), /Receipt capture failed/)
       assert.equal(await nAttempts(), na, mode)
