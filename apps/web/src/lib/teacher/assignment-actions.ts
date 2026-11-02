@@ -292,20 +292,25 @@ export async function markAssignmentCollected(
  *
  * 없으면 새로고침할 때마다 다 안 한 것처럼 보인다.
  */
-export async function fetchMyCollectedIds(): Promise<string[]> {
+/**
+ * 내가 담은 과제 id. 조회 오류는 `failed: true` — 빈 목록(「아무것도 안 담음」)으로 위장하지 않는다(T-0436).
+ * 비로그인은 실패가 아니라 빈 목록이다.
+ */
+export async function fetchMyCollectedIds(): Promise<{ ids: string[]; failed: boolean }> {
   const client = await createClient()
   const {
     data: { user },
   } = await client.auth.getUser()
-  if (!user) return []
+  if (!user) return { ids: [], failed: false }
 
-  const { data } = await loose(client)
+  const { data, error } = await loose(client)
     .from('class_assignment_progress')
     .select('assignment_id')
     .eq('user_id', user.id)
     .not('collected_at', 'is', null)
 
-  return ((data ?? []) as { assignment_id: string }[]).map((r) => r.assignment_id)
+  if (error || !Array.isArray(data)) return { ids: [], failed: true }
+  return { ids: (data as { assignment_id: string }[]).map((r) => r.assignment_id), failed: false }
 }
 
 /**

@@ -1,0 +1,15 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+◇ injected env (0) from ..\..\.env.local // tip: ⌘ custom filepath { path: '/custom/path/.env' }
+◇ injected env (0) from .env.local // tip: ⌘ multiple files { path: ['.env.local', '.env'] }
+
+[7m[1m[36m RUN [39m[22m[27m [36mv1.6.1[39m [90mD:/workspace/vocaflow-teacher-collected/apps/web[39m
+
+ [32m✓[39m src/app/(main)/teacher/__tests__/received-failed-not-empty.test.tsx [2m ([22m[2m12 tests[22m[2m)[22m[90m 57[2mms[22m[39m
+ [32m✓[39m src/app/(main)/teacher/__tests__/page.test.tsx [2m ([22m[2m2 tests[22m[2m)[22m[90m 14[2mms[22m[39m
+ [32m✓[39m src/lib/teacher/__tests__/collected-ids-read-failure.test.ts [2m ([22m[2m5 tests[22m[2m)[22m[90m 8[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m3 passed[39m[22m[90m (3)[39m
+[2m      Tests [22m [1m[32m19 passed[39m[22m[90m (19)[39m
+[2m   Start at [22m 17:48:07
+[2m   Duration [22m 6.80s[2m (transform 693ms, setup 0ms, collect 1.98s, tests 79ms, environment 1ms, prepare 1.83s)[22m
+

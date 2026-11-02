@@ -1,0 +1,199 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+◇ injected env (0) from ..\..\.env.local // tip: ◈ secrets for agents [www.dotenvx.com]
+◇ injected env (0) from .env.local // tip: ⌁ auth for agents [www.vestauth.com]
+
+[7m[1m[36m RUN [39m[22m[27m [36mv1.6.1[39m [90mD:/workspace/vocaflow-teacher-collected/apps/web[39m
+
+ [33m❯[39m src/app/(main)/teacher/__tests__/received-failed-not-empty.test.tsx [2m ([22m[2m12 tests[22m [2m|[22m [31m2 failed[39m[2m)[22m[90m 73[2mms[22m[39m
+[31m   [33m❯[31m src/app/(main)/teacher/__tests__/received-failed-not-empty.test.tsx[2m > [22m담음 조회 실패(T-0436) — 「아직 안 담음」으로 그리지 않는다[2m > [22m받은 과제 있음 + 담음 조회 실패 → 기존 받은 과제 실패 상태로 닫는다[39m
+[31m     → expected { assignments: [ { …(6) } ], …(3) } to match object { failed: true }
+(5 matching properties omitted from actual)[39m
+[31m   [33m❯[31m src/app/(main)/teacher/__tests__/received-failed-not-empty.test.tsx[2m > [22m담음 조회 실패(T-0436) — 「아직 안 담음」으로 그리지 않는다[2m > [22m담음 조회 성공 → ids 를 그대로 넘기고 실패 아님[39m
+[31m     → expected { assignments: [ { …(6) } ], …(3) } to match object { failed: false, …(1) }
+(2 matching properties omitted from actual)[39m
+ [33m❯[39m src/lib/teacher/__tests__/collected-ids-read-failure.test.ts [2m ([22m[2m5 tests[22m [2m|[22m [31m5 failed[39m[2m)[22m[90m 17[2mms[22m[39m
+[31m   [33m❯[31m src/lib/teacher/__tests__/collected-ids-read-failure.test.ts[2m > [22mfetchMyCollectedIds[2m > [22m조회 오류 → failed:true, ids 빈 배열[39m
+[31m     → expected [] to deeply equal { ids: [], failed: true }[39m
+[31m   [33m❯[31m src/lib/teacher/__tests__/collected-ids-read-failure.test.ts[2m > [22mfetchMyCollectedIds[2m > [22mdata 가 배열이 아니면 실패[39m
+[31m     → expected [] to deeply equal { ids: [], failed: true }[39m
+[31m   [33m❯[31m src/lib/teacher/__tests__/collected-ids-read-failure.test.ts[2m > [22mfetchMyCollectedIds[2m > [22m성공 → ids 그대로 · 본인 · 담은 것만 조회[39m
+[31m     → expected [ 'a-1', 'a-2' ] to deeply equal { Object (ids, failed) }[39m
+[31m   [33m❯[31m src/lib/teacher/__tests__/collected-ids-read-failure.test.ts[2m > [22mfetchMyCollectedIds[2m > [22m성공 빈 결과 → 실패 아님[39m
+[31m     → expected [] to deeply equal { ids: [], failed: false }[39m
+[31m   [33m❯[31m src/lib/teacher/__tests__/collected-ids-read-failure.test.ts[2m > [22mfetchMyCollectedIds[2m > [22m비로그인 → 실패 아닌 빈 목록, 조회 0회[39m
+[31m     → expected [] to deeply equal { ids: [], failed: false }[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[1m[7m Failed Tests 7 [27m[22m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/lib/teacher/__tests__/collected-ids-read-failure.test.ts[2m > [22mfetchMyCollectedIds[2m > [22m조회 오류 → failed:true, ids 빈 배열
+[31m[1mAssertionError[22m: expected [] to deeply equal { ids: [], failed: true }[39m
+
+[32m- Expected:[39m 
+Object {
+  "failed": true,
+  "ids": Array [],
+}
+
+[31m+ Received:[39m 
+Array []
+
+[36m [2m❯[22m src/lib/teacher/__tests__/collected-ids-read-failure.test.ts:[2m29:41[22m[39m
+    [90m 27| [39m  [34mit[39m([32m'조회 오류 → failed:true, ids 빈 배열'[39m[33m,[39m [35masync[39m () [33m=>[39m {
+    [90m 28| [39m    h[33m.[39mresult [33m=[39m { data[33m:[39m [35mnull[39m[33m,[39m error[33m:[39m { message[33m:[39m [32m'controlled'[39m[33m,[39m code[33m:[39m [32m'57[39m…
+    [90m 29| [39m    [34mexpect[39m([35mawait[39m [34mfetchMyCollectedIds[39m())[33m.[39m[34mtoEqual[39m({ ids[33m:[39m [][33m,[39m failed[33m:[39m [35mtru[39m…
+    [90m   | [39m                                        [31m^[39m
+    [90m 30| [39m  })
+    [90m 31| [39m  [34mit[39m([32m'data 가 배열이 아니면 실패'[39m[33m,[39m [35masync[39m () [33m=>[39m {
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/7]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/lib/teacher/__tests__/collected-ids-read-failure.test.ts[2m > [22mfetchMyCollectedIds[2m > [22mdata 가 배열이 아니면 실패
+[31m[1mAssertionError[22m: expected [] to deeply equal { ids: [], failed: true }[39m
+
+[32m- Expected:[39m 
+Object {
+  "failed": true,
+  "ids": Array [],
+}
+
+[31m+ Received:[39m 
+Array []
+
+[36m [2m❯[22m src/lib/teacher/__tests__/collected-ids-read-failure.test.ts:[2m33:41[22m[39m
+    [90m 31| [39m  [34mit[39m([32m'data 가 배열이 아니면 실패'[39m[33m,[39m [35masync[39m () [33m=>[39m {
+    [90m 32| [39m    h[33m.[39mresult [33m=[39m { data[33m:[39m [35mnull[39m[33m,[39m error[33m:[39m [35mnull[39m }
+    [90m 33| [39m    [34mexpect[39m([35mawait[39m [34mfetchMyCollectedIds[39m())[33m.[39m[34mtoEqual[39m({ ids[33m:[39m [][33m,[39m failed[33m:[39m [35mtru[39m…
+    [90m   | [39m                                        [31m^[39m
+    [90m 34| [39m  })
+    [90m 35| [39m  [34mit[39m([32m'성공 → ids 그대로 · 본인 · 담은 것만 조회'[39m[33m,[39m [35masync[39m () [33m=>[39m {
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/7]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/lib/teacher/__tests__/collected-ids-read-failure.test.ts[2m > [22mfetchMyCollectedIds[2m > [22m성공 → ids 그대로 · 본인 · 담은 것만 조회
+[31m[1mAssertionError[22m: expected [ 'a-1', 'a-2' ] to deeply equal { Object (ids, failed) }[39m
+
+[32m- Expected:[39m 
+Object {
+  "failed": false,
+  "ids": Array [
+    "a-1",
+    "a-2",
+  ],
+}
+
+[31m+ Received:[39m 
+Array [
+  "a-1",
+  "a-2",
+]
+
+[36m [2m❯[22m src/lib/teacher/__tests__/collected-ids-read-failure.test.ts:[2m37:41[22m[39m
+    [90m 35| [39m  [34mit[39m([32m'성공 → ids 그대로 · 본인 · 담은 것만 조회'[39m[33m,[39m [35masync[39m () [33m=>[39m {
+    [90m 36| [39m    h[33m.[39mresult [33m=[39m { data[33m:[39m [{ assignment_id[33m:[39m [32m'a-1'[39m }[33m,[39m { assignment_id[33m:[39m [32m'a-[39m…
+    [90m 37| [39m    [34mexpect[39m([35mawait[39m [34mfetchMyCollectedIds[39m())[33m.[39m[34mtoEqual[39m({ ids[33m:[39m [[32m'a-1'[39m[33m,[39m [32m'a-2'[39m][33m,[39m…
+    [90m   | [39m                                        [31m^[39m
+    [90m 38| [39m    [34mexpect[39m(h[33m.[39mfilters)[33m.[39m[34mtoEqual[39m([[[32m'from'[39m[33m,[39m [32m'class_assignment_progress'[39m][33m,[39m …
+    [90m 39| [39m  })
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/7]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/lib/teacher/__tests__/collected-ids-read-failure.test.ts[2m > [22mfetchMyCollectedIds[2m > [22m성공 빈 결과 → 실패 아님
+[31m[1mAssertionError[22m: expected [] to deeply equal { ids: [], failed: false }[39m
+
+[32m- Expected:[39m 
+Object {
+  "failed": false,
+  "ids": Array [],
+}
+
+[31m+ Received:[39m 
+Array []
+
+[36m [2m❯[22m src/lib/teacher/__tests__/collected-ids-read-failure.test.ts:[2m41:41[22m[39m
+    [90m 39| [39m  })
+    [90m 40| [39m  [34mit[39m([32m'성공 빈 결과 → 실패 아님'[39m[33m,[39m [35masync[39m () [33m=>[39m {
+    [90m 41| [39m    [34mexpect[39m([35mawait[39m [34mfetchMyCollectedIds[39m())[33m.[39m[34mtoEqual[39m({ ids[33m:[39m [][33m,[39m failed[33m:[39m [35mfal[39m…
+    [90m   | [39m                                        [31m^[39m
+    [90m 42| [39m  })
+    [90m 43| [39m  [34mit[39m([32m'비로그인 → 실패 아닌 빈 목록, 조회 0회'[39m[33m,[39m [35masync[39m () [33m=>[39m {
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/7]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/lib/teacher/__tests__/collected-ids-read-failure.test.ts[2m > [22mfetchMyCollectedIds[2m > [22m비로그인 → 실패 아닌 빈 목록, 조회 0회
+[31m[1mAssertionError[22m: expected [] to deeply equal { ids: [], failed: false }[39m
+
+[32m- Expected:[39m 
+Object {
+  "failed": false,
+  "ids": Array [],
+}
+
+[31m+ Received:[39m 
+Array []
+
+[36m [2m❯[22m src/lib/teacher/__tests__/collected-ids-read-failure.test.ts:[2m45:41[22m[39m
+    [90m 43| [39m  [34mit[39m([32m'비로그인 → 실패 아닌 빈 목록, 조회 0회'[39m[33m,[39m [35masync[39m () [33m=>[39m {
+    [90m 44| [39m    h[33m.[39muser [33m=[39m [35mnull[39m
+    [90m 45| [39m    [34mexpect[39m([35mawait[39m [34mfetchMyCollectedIds[39m())[33m.[39m[34mtoEqual[39m({ ids[33m:[39m [][33m,[39m failed[33m:[39m [35mfal[39m…
+    [90m   | [39m                                        [31m^[39m
+    [90m 46| [39m    [34mexpect[39m(h[33m.[39mfilters)[33m.[39m[34mtoEqual[39m([])
+    [90m 47| [39m  })
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/7]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/app/(main)/teacher/__tests__/received-failed-not-empty.test.tsx[2m > [22m담음 조회 실패(T-0436) — 「아직 안 담음」으로 그리지 않는다[2m > [22m받은 과제 있음 + 담음 조회 실패 → 기존 받은 과제 실패 상태로 닫는다
+[31m[1mAssertionError[22m: expected { assignments: [ { …(6) } ], …(3) } to match object { failed: true }
+(5 matching properties omitted from actual)[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  Object {[22m
+[32m-   "failed": true,[39m
+[31m+   "failed": false,[39m
+[2m  }[22m
+
+[36m [2m❯[22m src/app/(main)/teacher/__tests__/received-failed-not-empty.test.tsx:[2m135:52[22m[39m
+    [90m133| [39m    collectedMock[33m.[39mvalue [33m=[39m { ids[33m:[39m [][33m,[39m failed[33m:[39m [35mtrue[39m }
+    [90m134| [39m    [35mconst[39m tree [33m=[39m [35mawait[39m [33mTeacherPage[39m()
+    [90m135| [39m    [34mexpect[39m([34mfind[39m(tree[33m,[39m [33mReceivedAssignments[39m)[33m?.[39mprops)[33m.[39m[34mtoMatchObject[39m({ fai…
+    [90m   | [39m                                                   [31m^[39m
+    [90m136| [39m    [34mexpect[39m([34mfind[39m(tree[33m,[39m [33mTeacherClient[39m)[33m?.[39mprops)[33m.[39m[34mtoMatchObject[39m({ receivedF…
+    [90m137| [39m    [35mconst[39m r [33m=[39m [34mfind[39m(tree[33m,[39m [33mReceivedAssignments[39m)[33m![39m[33m.[39mprops [35mas[39m [33mParameters[39m[33m<[39m[35mtyp[39m…
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/7]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/app/(main)/teacher/__tests__/received-failed-not-empty.test.tsx[2m > [22m담음 조회 실패(T-0436) — 「아직 안 담음」으로 그리지 않는다[2m > [22m담음 조회 성공 → ids 를 그대로 넘기고 실패 아님
+[31m[1mAssertionError[22m: expected { assignments: [ { …(6) } ], …(3) } to match object { failed: false, …(1) }
+(2 matching properties omitted from actual)[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  Object {[22m
+[32m-   "collectedIds": Array [[39m
+[31m+   "collectedIds": Object {[39m
+[31m+     "failed": false,[39m
+[31m+     "ids": Array [[39m
+[2m        "a-1",[22m
+[2m      ],[22m
+[31m+   },[39m
+[2m    "failed": false,[22m
+[2m  }[22m
+
+[36m [2m❯[22m src/app/(main)/teacher/__tests__/received-failed-not-empty.test.tsx:[2m153:52[22m[39m
+    [90m151| [39m    collectedMock[33m.[39mvalue [33m=[39m { ids[33m:[39m [[32m'a-1'[39m][33m,[39m failed[33m:[39m [35mfalse[39m }
+    [90m152| [39m    [35mconst[39m tree [33m=[39m [35mawait[39m [33mTeacherPage[39m()
+    [90m153| [39m    [34mexpect[39m([34mfind[39m(tree[33m,[39m [33mReceivedAssignments[39m)[33m?.[39mprops)[33m.[39m[34mtoMatchObject[39m({ fai…
+    [90m   | [39m                                                   [31m^[39m
+    [90m154| [39m  })
+    [90m155| [39m})
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/7]⎯[22m[39m
+
+[2m Test Files [22m [1m[31m2 failed[39m[22m[90m (2)[39m
+[2m      Tests [22m [1m[31m7 failed[39m[22m[2m | [22m[1m[32m10 passed[39m[22m[90m (17)[39m
+[2m   Start at [22m 17:42:23
+[2m   Duration [22m 2.76s[2m (transform 272ms, setup 2ms, collect 825ms, tests 90ms, environment 0ms, prepare 482ms)[22m
+
+exit=1
