@@ -122,7 +122,12 @@ export function DictationSetupClient() {
         const client = createClient()
         const {
           data: { user },
+          error: authError,
         } = await client.auth.getUser()
+        // 누구인지 확인하지 못했다(세션 없음이 아닌 인증 오류 · T-0474) — 비로그인으로 진행하지 않는다.
+        //   그대로 두면 틀린 문항 다시가 「다시 받아쓸 문항이 없어요」가 되고, 글 자료가 손님 세션으로 시작됐다.
+        //   아래 catch 의 실패 화면(「다시 시도」)으로 보낸다. 세션이 없을 뿐이면(AuthSessionMissingError) 기존 손님 흐름 그대로.
+        if (!user && authError && (authError as { name?: unknown }).name !== 'AuthSessionMissingError') throw authError
         const [resolved, overview] = await Promise.all([
           retryMissed && !textId && !setId
             ? resolveMissedRetrySource(client, user?.id ?? null)

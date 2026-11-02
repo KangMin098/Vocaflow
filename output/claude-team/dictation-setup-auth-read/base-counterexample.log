@@ -1,0 +1,77 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+◇ injected env (0) from ..\..\.env.local // tip: ◈ encrypted .env [www.dotenvx.com]
+◇ injected env (0) from .env.local // tip: ⌘ enable debugging { debug: true }
+
+[7m[1m[36m RUN [39m[22m[27m [36mv1.6.1[39m [90mD:/workspace/vocaflow-dictation-setup-auth/apps/web[39m
+
+ [33m❯[39m src/components/dictation/__tests__/setup-auth-read.test.tsx [2m ([22m[2m5 tests[22m [2m|[22m [31m3 failed[39m[2m)[22m[33m 35022[2mms[22m[39m
+[31m   [33m❯[31m src/components/dictation/__tests__/setup-auth-read.test.tsx[2m > [22mDictationSetupClient — 인증 확인 오류는 비로그인이 아니다[2m > [22m(a) 틀린 문항 다시(?retry=missed) · 인증 오류 → 실패 화면 「다시 시도」(「다시 받아쓸 문항이 없어요」 아님) · 자료 해석 0[39m
+[31m     → expected +0 to be 1 // Object.is equality[39m
+[31m   [33m❯[31m src/components/dictation/__tests__/setup-auth-read.test.tsx[2m > [22mDictationSetupClient — 인증 확인 오류는 비로그인이 아니다[2m > [22m(b) 글 자료(?text=) · 인증 오류 → 실패 화면 · 손님(userId null)으로 자료를 만들거나 시작하지 않는다[39m
+[31m     → expected +0 to be 1 // Object.is equality[39m
+[31m   [33m❯[31m src/components/dictation/__tests__/setup-auth-read.test.tsx[2m > [22mDictationSetupClient — 인증 확인 오류는 비로그인이 아니다[2m > [22m(c) 「다시 시도」 키보드 Enter → 다시 확인(로그인 확인됨) → 본인 자료로 준비 · 44px · 초점 표시 · 넘침 없음[39m
+[31m     → locator.focus: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for getByRole('button', { name: '다시 시도' })[22m
+[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[1m[7m Failed Tests 3 [27m[22m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/components/dictation/__tests__/setup-auth-read.test.tsx[2m > [22mDictationSetupClient — 인증 확인 오류는 비로그인이 아니다[2m > [22m(a) 틀린 문항 다시(?retry=missed) · 인증 오류 → 실패 화면 「다시 시도」(「다시 받아쓸 문항이 없어요」 아님) · 자료 해석 0
+[31m[1mAssertionError[22m: expected +0 to be 1 // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 1[39m
+[31m+ 0[39m
+
+[36m [2m❯[22m src/components/dictation/__tests__/setup-auth-read.test.tsx:[2m149:41[22m[39m
+    [90m147| [39m  [34mit[39m([32m'(a) 틀린 문항 다시(?retry=missed) · 인증 오류 → 실패 화면 「다시[39m…
+    [90m148| [39m    [35mawait[39m [34mmount[39m([32m'retry=missed'[39m[33m,[39m [[33mRETRYABLE[39m])
+    [90m149| [39m    [34mexpect[39m([35mawait[39m [34mfailedAlert[39m()[33m.[39m[34mcount[39m())[33m.[39m[34mtoBe[39m([34m1[39m)
+    [90m   | [39m                                        [31m^[39m
+    [90m150| [39m    [34mexpect[39m([35mawait[39m page[33m.[39m[34mgetByText[39m([32m'다시 받아쓸 문항이 없어요'[39m)[33m.[39m[34mcount[39m())[33m.[39m…
+    [90m151| [39m    [34mexpect[39m([35mawait[39m [34mretryBtn[39m()[33m.[39m[34mcount[39m())[33m.[39m[34mtoBe[39m([34m1[39m)
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/components/dictation/__tests__/setup-auth-read.test.tsx[2m > [22mDictationSetupClient — 인증 확인 오류는 비로그인이 아니다[2m > [22m(b) 글 자료(?text=) · 인증 오류 → 실패 화면 · 손님(userId null)으로 자료를 만들거나 시작하지 않는다
+[31m[1mAssertionError[22m: expected +0 to be 1 // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 1[39m
+[31m+ 0[39m
+
+[36m [2m❯[22m src/components/dictation/__tests__/setup-auth-read.test.tsx:[2m157:41[22m[39m
+    [90m155| [39m  [34mit[39m([32m'(b) 글 자료(?text=) · 인증 오류 → 실패 화면 · 손님(userId null)[39m…
+    [90m156| [39m    [35mawait[39m [34mmount[39m([32m'text=t-1'[39m[33m,[39m [[33mRETRYABLE[39m])
+    [90m157| [39m    [34mexpect[39m([35mawait[39m [34mfailedAlert[39m()[33m.[39m[34mcount[39m())[33m.[39m[34mtoBe[39m([34m1[39m)
+    [90m   | [39m                                        [31m^[39m
+    [90m158| [39m    [34mexpect[39m([35mawait[39m [34mresolves[39m())[33m.[39m[34mtoEqual[39m([])
+    [90m159| [39m    [34mexpect[39m([35mawait[39m page[33m.[39m[34mevaluate[39m(() [33m=>[39m (window [35mas[39m unknown [35mas[39m [33mW[39m)[33m.[39m__create…
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/components/dictation/__tests__/setup-auth-read.test.tsx[2m > [22mDictationSetupClient — 인증 확인 오류는 비로그인이 아니다[2m > [22m(c) 「다시 시도」 키보드 Enter → 다시 확인(로그인 확인됨) → 본인 자료로 준비 · 44px · 초점 표시 · 넘침 없음
+[31m[1mTimeoutError[22m: locator.focus: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for getByRole('button', { name: '다시 시도' })[22m
+[39m
+[36m [2m❯[22m src/components/dictation/__tests__/setup-auth-read.test.tsx:[2m167:24[22m[39m
+    [90m165| [39m      [35mawait[39m page[33m.[39m[34msetViewportSize[39m({ width[33m:[39m w[33m,[39m height[33m:[39m [34m900[39m })
+    [90m166| [39m      [35mawait[39m page[33m.[39m[34mwaitForTimeout[39m([34m20[39m)
+    [90m167| [39m      [35mawait[39m [34mretryBtn[39m()[33m.[39m[34mfocus[39m()
+    [90m   | [39m                       [31m^[39m
+    [90m168| [39m      [34mexpect[39m([35mawait[39m [34mretryBtn[39m()[33m.[39m[34mevaluate[39m((el) [33m=>[39m el [33m===[39m document[33m.[39mactiveE…
+    [90m169| [39m      [35mif[39m ([33mCSS[39m) {
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯[22m[39m
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m3 failed[39m[22m[2m | [22m[1m[32m2 passed[39m[22m[90m (5)[39m
+[2m   Start at [22m 19:04:02
+[2m   Duration [22m 38.00s[2m (transform 80ms, setup 0ms, collect 863ms, tests 35.02s, environment 0ms, prepare 305ms)[22m
+
