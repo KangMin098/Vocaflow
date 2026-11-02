@@ -1,0 +1,133 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+◇ injected env (0) from ..\..\.env.local // tip: ⌘ custom filepath { path: '/custom/path/.env' }
+◇ injected env (0) from .env.local // tip: ⌘ override existing { override: true }
+
+[7m[1m[36m RUN [39m[22m[27m [36mv1.6.1[39m [90mD:/workspace/vocaflow-plan-materials-read/apps/web[39m
+
+ [33m❯[39m src/lib/learner/__tests__/plan-materials-read-failure.test.ts [2m ([22m[2m6 tests[22m [2m|[22m [31m2 failed[39m[2m)[22m[90m 70[2mms[22m[39m
+[31m   [33m❯[31m src/lib/learner/__tests__/plan-materials-read-failure.test.ts[2m > [22m읽기 오류는 「자료 없음」이 아니다[2m > [22m(a) library_articles 오류 → 거부(빈 글 목록으로 성공하지 않는다)[39m
+[31m     → promise resolved "{ viewerId: 'user-a', …(4) }" instead of rejecting[39m
+[31m   [33m❯[31m src/lib/learner/__tests__/plan-materials-read-failure.test.ts[2m > [22m읽기 오류는 「자료 없음」이 아니다[2m > [22m(b) texts 오류 → 거부 · 챕터 단어장 조회 0[39m
+[31m     → promise resolved "{ viewerId: 'user-a', …(4) }" instead of rejecting[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[1m[7m Failed Tests 2 [27m[22m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/lib/learner/__tests__/plan-materials-read-failure.test.ts[2m > [22m읽기 오류는 「자료 없음」이 아니다[2m > [22m(a) library_articles 오류 → 거부(빈 글 목록으로 성공하지 않는다)
+[31m[1mAssertionError[22m: promise resolved "{ viewerId: 'user-a', …(4) }" instead of rejecting[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [Error: rejected promise][39m
+[31m+ Object {[39m
+[31m+   "articles": Array [],[39m
+[31m+   "books": Array [[39m
+[31m+     Object {[39m
+[31m+       "bookId": null,[39m
+[31m+       "category": null,[39m
+[31m+       "chapterCount": 4,[39m
+[31m+       "chapterIdx": null,[39m
+[31m+       "coverEmoji": null,[39m
+[31m+       "coverUrl": null,[39m
+[31m+       "feedLabel": null,[39m
+[31m+       "id": "b1",[39m
+[31m+       "slug": null,[39m
+[31m+       "source": null,[39m
+[31m+       "subtitle": null,[39m
+[31m+       "title": "Book One",[39m
+[31m+       "vLevel": 3,[39m
+[31m+     },[39m
+[31m+   ],[39m
+[31m+   "scripts": Array [[39m
+[31m+     Object {[39m
+[31m+       "bookId": "b1",[39m
+[31m+       "category": null,[39m
+[31m+       "chapterCount": 0,[39m
+[31m+       "chapterIdx": 1,[39m
+[31m+       "coverEmoji": null,[39m
+[31m+       "coverUrl": null,[39m
+[31m+       "feedLabel": null,[39m
+[31m+       "id": "t1",[39m
+[31m+       "slug": null,[39m
+[31m+       "source": "paste",[39m
+[31m+       "subtitle": null,[39m
+[31m+       "title": "My Script",[39m
+[31m+       "vLevel": 3,[39m
+[31m+     },[39m
+[31m+   ],[39m
+[31m+   "viewerId": "user-a",[39m
+[31m+   "wordSets": Array [],[39m
+[31m+ }[39m
+
+[36m [2m❯[22m src/lib/learner/__tests__/plan-materials-read-failure.test.ts:[2m53:43[22m[39m
+    [90m 51| [39m  [34mit[39m([32m'(a) library_articles 오류 → 거부(빈 글 목록으로 성공하지 않는다)[39m…
+    [90m 52| [39m    st[33m.[39mres[33m.[39mlibrary_articles [33m=[39m { data[33m:[39m [35mnull[39m[33m,[39m error[33m:[39m { message[33m:[39m [32m'timeout[39m…
+    [90m 53| [39m    [35mawait[39m [34mexpect[39m([34mfetchAvailableMaterials[39m())[33m.[39mrejects[33m.[39m[34mtoThrow[39m()
+    [90m   | [39m                                          [31m^[39m
+    [90m 54| [39m  })
+    [90m 55| [39m  [34mit[39m([32m'(b) texts 오류 → 거부 · 챕터 단어장 조회 0'[39m[33m,[39m [35masync[39m () [33m=>[39m {
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/lib/learner/__tests__/plan-materials-read-failure.test.ts[2m > [22m읽기 오류는 「자료 없음」이 아니다[2m > [22m(b) texts 오류 → 거부 · 챕터 단어장 조회 0
+[31m[1mAssertionError[22m: promise resolved "{ viewerId: 'user-a', …(4) }" instead of rejecting[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [Error: rejected promise][39m
+[31m+ Object {[39m
+[31m+   "articles": Array [[39m
+[31m+     Object {[39m
+[31m+       "bookId": null,[39m
+[31m+       "category": null,[39m
+[31m+       "chapterCount": 0,[39m
+[31m+       "chapterIdx": null,[39m
+[31m+       "coverEmoji": null,[39m
+[31m+       "coverUrl": null,[39m
+[31m+       "feedLabel": null,[39m
+[31m+       "id": "a1",[39m
+[31m+       "slug": null,[39m
+[31m+       "source": "feed",[39m
+[31m+       "subtitle": "feed",[39m
+[31m+       "title": "Harbor News",[39m
+[31m+       "vLevel": 4,[39m
+[31m+     },[39m
+[31m+   ],[39m
+[31m+   "books": Array [[39m
+[31m+     Object {[39m
+[31m+       "bookId": null,[39m
+[31m+       "category": null,[39m
+[31m+       "chapterCount": 4,[39m
+[31m+       "chapterIdx": null,[39m
+[31m+       "coverEmoji": null,[39m
+[31m+       "coverUrl": null,[39m
+[31m+       "feedLabel": null,[39m
+[31m+       "id": "b1",[39m
+[31m+       "slug": null,[39m
+[31m+       "source": null,[39m
+[31m+       "subtitle": null,[39m
+[31m+       "title": "Book One",[39m
+[31m+       "vLevel": 3,[39m
+[31m+     },[39m
+[31m+   ],[39m
+[31m+   "scripts": Array [],[39m
+[31m+   "viewerId": "user-a",[39m
+[31m+   "wordSets": Array [],[39m
+[31m+ }[39m
+
+[36m [2m❯[22m src/lib/learner/__tests__/plan-materials-read-failure.test.ts:[2m57:43[22m[39m
+    [90m 55| [39m  [34mit[39m([32m'(b) texts 오류 → 거부 · 챕터 단어장 조회 0'[39m[33m,[39m [35masync[39m () [33m=>[39m {
+    [90m 56| [39m    st[33m.[39mres[33m.[39mtexts [33m=[39m { data[33m:[39m [35mnull[39m[33m,[39m error[33m:[39m { message[33m:[39m [32m'rls'[39m } }
+    [90m 57| [39m    [35mawait[39m [34mexpect[39m([34mfetchAvailableMaterials[39m())[33m.[39mrejects[33m.[39m[34mtoThrow[39m()
+    [90m   | [39m                                          [31m^[39m
+    [90m 58| [39m    [34mexpect[39m(q[33m.[39mchapter)[33m.[39mnot[33m.[39m[34mtoHaveBeenCalled[39m()
+    [90m 59| [39m  })
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯[22m[39m
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m2 failed[39m[22m[2m | [22m[1m[32m4 passed[39m[22m[90m (6)[39m
+[2m   Start at [22m 19:09:12
+[2m   Duration [22m 6.77s[2m (transform 1.07s, setup 0ms, collect 1.28s, tests 70ms, environment 0ms, prepare 766ms)[22m
+

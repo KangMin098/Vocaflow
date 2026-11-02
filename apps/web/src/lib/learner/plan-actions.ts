@@ -380,12 +380,16 @@ export async function fetchAvailableMaterials(): Promise<AvailableMaterials> {
   const lc = loose(client)
 
   // 내가 등록한 도서 — 챕터 단어장을 여기에 한정하기 위해 먼저 받는다(아래 주석 참조).
-  const { data: myTexts } = await lc
+  // T-0478 — 읽기 오류를 빈 목록(「표시할 자료가 없어요」)으로 접지 않는다. 던지면 호출부가 정직하게 처리한다:
+  //   서버 페이지(allSettled) → materialsFailed → 「자료 목록을 불러오지 못했어요 · 자료 다시 불러오기」,
+  //   클라이언트 재조회 .catch → 같은 고지. 도서 · 단어장(pagedSelect)이 이미 그렇게 던진다.
+  const { data: myTexts, error: textsError } = await lc
     .from('texts')
     .select('id, title, author, text_v_level, source, library_book_id, chapter_idx')
     .eq('user_id', user.id)
     .order('created_at', { ascending: false })
     .limit(300)
+  if (textsError) throw new Error('내 스크립트 목록을 읽지 못했어요')
   const scriptRowsRaw = (myTexts ?? []) as ScriptRow[]
   const enrolledBookIds = [
     ...new Set(scriptRowsRaw.map((t) => t.library_book_id).filter((v): v is string => !!v)),
@@ -402,7 +406,10 @@ export async function fetchAvailableMaterials(): Promise<AvailableMaterials> {
       .eq('copyright_safe_in_kr', true)
       .order('published_at', { ascending: false, nullsFirst: false })
       .limit(300)
-      .then((r: { data: unknown }) => r.data ?? []),
+      .then((r: { data: unknown; error: unknown }) => {
+        if (r.error) throw new Error('글 목록을 읽지 못했어요')
+        return r.data ?? []
+      }),
     fetchPlanCuratedSets<SetRow>(lc),
     fetchPlanChapterSets<SetRow>(lc, enrolledBookIds),
   ])
