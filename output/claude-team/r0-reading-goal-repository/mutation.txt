@@ -1,0 +1,5 @@
+repository mutants (vitest reading-goal-repository.server.test.ts, 17 tests each):
+M1 remove expectedOwner compare -> 1 failed
+M2 drop revisionAnswers correlation -> 1 failed
+M3 drop load ownerId==verified check -> 1 failed
+M4 drop status requestKey check -> 1 failed
