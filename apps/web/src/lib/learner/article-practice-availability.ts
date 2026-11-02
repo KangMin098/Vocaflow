@@ -31,7 +31,10 @@ export function classifyPracticeAvailability(res: { data: unknown; error: unknow
 /** 서가 목록 loader — 로그인 확인 1회 · RPC 1회. 예외도 실패로 접는다(목록 자체는 막지 않는다). */
 export async function loadArticlePracticeAvailability(client: SupabaseClient): Promise<ArticlePracticeAvailability> {
   try {
-    const { data } = await client.auth.getUser()
+    const { data, error } = await client.auth.getUser()
+    // T-0442 — 세션이 없을 뿐(AuthSessionMissingError)이 아닌 오류는 「누구인지 모름」 = 실패. 로그아웃으로 보면
+    //   로그인한 학습자에게 「로그인한 뒤에 볼 수 있어요」를 말한다. RPC 는 부르지 않는다(자동 재시도 없음).
+    if (error && error.name !== 'AuthSessionMissingError') return { state: 'failed' }
     if (!data.user) return { state: 'signed_out' }
     const res = await client.rpc('article_practice_availability')
     return classifyPracticeAvailability({ data: res.data, error: res.error })

@@ -1,0 +1,111 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+◇ injected env (0) from ..\..\.env.local // tip: ⌘ enable debugging { debug: true }
+◇ injected env (0) from .env.local // tip: ⌁ auth for agents [www.vestauth.com]
+
+[7m[1m[36m RUN [39m[22m[27m [36mv1.6.1[39m [90mD:/workspace/vocaflow-practice-avail-auth/apps/web[39m
+
+[90mstderr[2m | src/lib/learner/__tests__/first-article-goal.test.tsx[2m > [22m[2mFirstArticleGoal — 화면[2m > [22m[2m열면 교집합 글만 기존 카드(글 주소 그대로)로 · 닫기 단추[22m[39m
+Warning: useLayoutEffect does nothing on the server, because its effect cannot be encoded into the server renderer's output format. This will lead to a mismatch between the initial, non-hydrated UI and the intended UI. To avoid this, useLayoutEffect should only be used in components that render exclusively on the client. See https://reactjs.org/link/uselayouteffect-ssr for common fixes.
+    at ArticleCard (D:\workspace\vocaflow-practice-avail-auth\apps\web\src\components\library\browse\ArticleCard.tsx:38:3)
+    at li
+    at ul
+    at section
+    at FirstArticleGoal (D:\workspace\vocaflow-practice-avail-auth\apps\web\src\components\library\browse\FirstArticleGoal.tsx:22:3)
+
+[90mstderr[2m | src/lib/learner/__tests__/first-article-goal.test.tsx[2m > [22m[2mFirstArticleGoal — 화면[2m > [22m[2m여러 편[22m[39m
+Warning: useLayoutEffect does nothing on the server, because its effect cannot be encoded into the server renderer's output format. This will lead to a mismatch between the initial, non-hydrated UI and the intended UI. To avoid this, useLayoutEffect should only be used in components that render exclusively on the client. See https://reactjs.org/link/uselayouteffect-ssr for common fixes.
+    at ArticleCard (D:\workspace\vocaflow-practice-avail-auth\apps\web\src\components\library\browse\ArticleCard.tsx:38:3)
+    at li
+    at ul
+    at section
+    at FirstArticleGoal (D:\workspace\vocaflow-practice-avail-auth\apps\web\src\components\library\browse\FirstArticleGoal.tsx:22:3)
+Warning: useLayoutEffect does nothing on the server, because its effect cannot be encoded into the server renderer's output format. This will lead to a mismatch between the initial, non-hydrated UI and the intended UI. To avoid this, useLayoutEffect should only be used in components that render exclusively on the client. See https://reactjs.org/link/uselayouteffect-ssr for common fixes.
+    at ArticleCard (D:\workspace\vocaflow-practice-avail-auth\apps\web\src\components\library\browse\ArticleCard.tsx:38:3)
+    at li
+    at ul
+    at section
+    at FirstArticleGoal (D:\workspace\vocaflow-practice-avail-auth\apps\web\src\components\library\browse\FirstArticleGoal.tsx:22:3)
+
+[90mstderr[2m | src/lib/learner/__tests__/first-article-goal.test.tsx[2m > [22m[2mFirstArticleGoal — 화면[2m > [22m[2m패널 카드에는 적합 표지 0 · 일반 카드는 그대로[22m[39m
+Warning: useLayoutEffect does nothing on the server, because its effect cannot be encoded into the server renderer's output format. This will lead to a mismatch between the initial, non-hydrated UI and the intended UI. To avoid this, useLayoutEffect should only be used in components that render exclusively on the client. See https://reactjs.org/link/uselayouteffect-ssr for common fixes.
+    at ArticleCard (D:\workspace\vocaflow-practice-avail-auth\apps\web\src\components\library\browse\ArticleCard.tsx:38:3)
+    at li
+    at ul
+    at section
+    at FirstArticleGoal (D:\workspace\vocaflow-practice-avail-auth\apps\web\src\components\library\browse\FirstArticleGoal.tsx:22:3)
+Warning: useLayoutEffect does nothing on the server, because its effect cannot be encoded into the server renderer's output format. This will lead to a mismatch between the initial, non-hydrated UI and the intended UI. To avoid this, useLayoutEffect should only be used in components that render exclusively on the client. See https://reactjs.org/link/uselayouteffect-ssr for common fixes.
+    at ArticleCard (D:\workspace\vocaflow-practice-avail-auth\apps\web\src\components\library\browse\ArticleCard.tsx:38:3)
+    at li
+    at ul
+    at section
+    at FirstArticleGoal (D:\workspace\vocaflow-practice-avail-auth\apps\web\src\components\library\browse\FirstArticleGoal.tsx:22:3)
+Warning: useLayoutEffect does nothing on the server, because its effect cannot be encoded into the server renderer's output format. This will lead to a mismatch between the initial, non-hydrated UI and the intended UI. To avoid this, useLayoutEffect should only be used in components that render exclusively on the client. See https://reactjs.org/link/uselayouteffect-ssr for common fixes.
+    at ArticleCard (D:\workspace\vocaflow-practice-avail-auth\apps\web\src\components\library\browse\ArticleCard.tsx:38:3)
+
+[90mstderr[2m | src/lib/learner/__tests__/first-article-goal.test.tsx[2m > [22m[2mFirstArticleGoal — 화면[2m > [22m[2m패널 카드 · 로그인 링크는 prefetch false · 일반 카드는 기본 그대로[22m[39m
+Warning: useLayoutEffect does nothing on the server, because its effect cannot be encoded into the server renderer's output format. This will lead to a mismatch between the initial, non-hydrated UI and the intended UI. To avoid this, useLayoutEffect should only be used in components that render exclusively on the client. See https://reactjs.org/link/uselayouteffect-ssr for common fixes.
+    at ArticleCard (D:\workspace\vocaflow-practice-avail-auth\apps\web\src\components\library\browse\ArticleCard.tsx:38:3)
+    at li
+    at ul
+    at section
+    at FirstArticleGoal (D:\workspace\vocaflow-practice-avail-auth\apps\web\src\components\library\browse\FirstArticleGoal.tsx:22:3)
+Warning: useLayoutEffect does nothing on the server, because its effect cannot be encoded into the server renderer's output format. This will lead to a mismatch between the initial, non-hydrated UI and the intended UI. To avoid this, useLayoutEffect should only be used in components that render exclusively on the client. See https://reactjs.org/link/uselayouteffect-ssr for common fixes.
+    at ArticleCard (D:\workspace\vocaflow-practice-avail-auth\apps\web\src\components\library\browse\ArticleCard.tsx:38:3)
+    at li
+    at ul
+    at section
+    at FirstArticleGoal (D:\workspace\vocaflow-practice-avail-auth\apps\web\src\components\library\browse\FirstArticleGoal.tsx:22:3)
+Warning: useLayoutEffect does nothing on the server, because its effect cannot be encoded into the server renderer's output format. This will lead to a mismatch between the initial, non-hydrated UI and the intended UI. To avoid this, useLayoutEffect should only be used in components that render exclusively on the client. See https://reactjs.org/link/uselayouteffect-ssr for common fixes.
+    at ArticleCard (D:\workspace\vocaflow-practice-avail-auth\apps\web\src\components\library\browse\ArticleCard.tsx:38:3)
+Warning: useLayoutEffect does nothing on the server, because its effect cannot be encoded into the server renderer's output format. This will lead to a mismatch between the initial, non-hydrated UI and the intended UI. To avoid this, useLayoutEffect should only be used in components that render exclusively on the client. See https://reactjs.org/link/uselayouteffect-ssr for common fixes.
+    at ArticleCard (D:\workspace\vocaflow-practice-avail-auth\apps\web\src\components\library\browse\ArticleCard.tsx:38:3)
+
+[90mstderr[2m | src/lib/learner/__tests__/first-article-goal.test.tsx[2m > [22m[2mFirstArticleGoal — 화면[2m > [22m[2m진단 · 수준 적합 · 성취 보장 문구 없음[22m[39m
+Warning: useLayoutEffect does nothing on the server, because its effect cannot be encoded into the server renderer's output format. This will lead to a mismatch between the initial, non-hydrated UI and the intended UI. To avoid this, useLayoutEffect should only be used in components that render exclusively on the client. See https://reactjs.org/link/uselayouteffect-ssr for common fixes.
+    at ArticleCard (D:\workspace\vocaflow-practice-avail-auth\apps\web\src\components\library\browse\ArticleCard.tsx:38:3)
+    at li
+    at ul
+    at section
+    at FirstArticleGoal (D:\workspace\vocaflow-practice-avail-auth\apps\web\src\components\library\browse\FirstArticleGoal.tsx:22:3)
+
+[90mstderr[2m | src/lib/learner/__tests__/first-article-goal.test.tsx[2m > [22m[2mFirstArticleGoal — 화면[2m > [22m[2m다른 연습 진입은 바로 열고 현재 글·중복·연습 없는 글·서가 밖 id를 제외한다[22m[39m
+Warning: useLayoutEffect does nothing on the server, because its effect cannot be encoded into the server renderer's output format. This will lead to a mismatch between the initial, non-hydrated UI and the intended UI. To avoid this, useLayoutEffect should only be used in components that render exclusively on the client. See https://reactjs.org/link/uselayouteffect-ssr for common fixes.
+    at ArticleCard (D:\workspace\vocaflow-practice-avail-auth\apps\web\src\components\library\browse\ArticleCard.tsx:38:3)
+    at li
+    at ul
+    at section
+    at FirstArticleGoal (D:\workspace\vocaflow-practice-avail-auth\apps\web\src\components\library\browse\FirstArticleGoal.tsx:22:3)
+
+[90mstderr[2m | src/lib/learner/__tests__/first-article-goal.test.tsx[2m > [22m[2mFirstArticleGoal — 화면[2m > [22m[2m다른 연습은 시리즈보다 우선하지만 전체 시리즈 링크·재고는 그대로 둔다[22m[39m
+Warning: useLayoutEffect does nothing on the server, because its effect cannot be encoded into the server renderer's output format. This will lead to a mismatch between the initial, non-hydrated UI and the intended UI. To avoid this, useLayoutEffect should only be used in components that render exclusively on the client. See https://reactjs.org/link/uselayouteffect-ssr for common fixes.
+    at ArticleCard (D:\workspace\vocaflow-practice-avail-auth\apps\web\src\components\library\browse\ArticleCard.tsx:38:3)
+    at li
+    at ul
+    at section
+    at FirstArticleGoal (D:\workspace\vocaflow-practice-avail-auth\apps\web\src\components\library\browse\FirstArticleGoal.tsx:22:3)
+    at div
+    at ScriptsBrowser (D:\workspace\vocaflow-practice-avail-auth\apps\web\src\components\library\browse\ScriptsBrowser.tsx:64:3)
+
+ [32m✓[39m src/lib/learner/__tests__/first-article-goal.test.tsx [2m ([22m[2m15 tests[22m[2m)[22m[90m 117[2mms[22m[39m
+ [32m✓[39m src/lib/learner/__tests__/article-practice-availability.test.ts [2m ([22m[2m11 tests[22m[2m)[22m[33m 871[2mms[22m[39m
+[90mstderr[2m | src/app/(main)/library/scripts/__tests__/practice-availability-page.test.tsx[2m > [22m[2mArticleCard 「연습 있음」[2m > [22m[2m문항 수가 있으면 「연습 있음 · N문항」[22m[39m
+Warning: useLayoutEffect does nothing on the server, because its effect cannot be encoded into the server renderer's output format. This will lead to a mismatch between the initial, non-hydrated UI and the intended UI. To avoid this, useLayoutEffect should only be used in components that render exclusively on the client. See https://reactjs.org/link/uselayouteffect-ssr for common fixes.
+    at ArticleCard (D:\workspace\vocaflow-practice-avail-auth\apps\web\src\components\library\browse\ArticleCard.tsx:38:3)
+
+[90mstderr[2m | src/app/(main)/library/scripts/__tests__/practice-availability-page.test.tsx[2m > [22m[2mArticleCard 「연습 있음」[2m > [22m[2m없으면(null · 0) 표시 없음 — featured 도 같다[22m[39m
+Warning: useLayoutEffect does nothing on the server, because its effect cannot be encoded into the server renderer's output format. This will lead to a mismatch between the initial, non-hydrated UI and the intended UI. To avoid this, useLayoutEffect should only be used in components that render exclusively on the client. See https://reactjs.org/link/uselayouteffect-ssr for common fixes.
+    at ArticleCard (D:\workspace\vocaflow-practice-avail-auth\apps\web\src\components\library\browse\ArticleCard.tsx:38:3)
+Warning: useLayoutEffect does nothing on the server, because its effect cannot be encoded into the server renderer's output format. This will lead to a mismatch between the initial, non-hydrated UI and the intended UI. To avoid this, useLayoutEffect should only be used in components that render exclusively on the client. See https://reactjs.org/link/uselayouteffect-ssr for common fixes.
+    at ArticleCard (D:\workspace\vocaflow-practice-avail-auth\apps\web\src\components\library\browse\ArticleCard.tsx:38:3)
+Warning: useLayoutEffect does nothing on the server, because its effect cannot be encoded into the server renderer's output format. This will lead to a mismatch between the initial, non-hydrated UI and the intended UI. To avoid this, useLayoutEffect should only be used in components that render exclusively on the client. See https://reactjs.org/link/uselayouteffect-ssr for common fixes.
+    at ArticleCard (D:\workspace\vocaflow-practice-avail-auth\apps\web\src\components\library\browse\ArticleCard.tsx:38:3)
+
+ [32m✓[39m src/app/(main)/library/scripts/__tests__/practice-availability-page.test.tsx [2m ([22m[2m6 tests[22m[2m)[22m[90m 70[2mms[22m[39m
+ [32m✓[39m src/app/(main)/library/scripts/__tests__/page-reading-goal.test.tsx [2m ([22m[2m5 tests[22m[2m)[22m[90m 19[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m4 passed[39m[22m[90m (4)[39m
+[2m      Tests [22m [1m[32m37 passed[39m[22m[90m (37)[39m
+[2m   Start at [22m 17:50:38
+[2m   Duration [22m 91.50s[2m (transform 17ms, setup 2ms, collect 1.73s, tests 1.08s, environment 1ms, prepare 1.55s)[22m
+
+exit=0

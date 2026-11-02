@@ -68,3 +68,54 @@ describe('practiceCountFor — 카드 한 장', () => {
     expect(practiceCountFor(null, A)).toBeNull()
   })
 })
+
+// T-0442 — 신원 조회가 오류로 **해결**되면(세션 없음 제외) 「로그아웃」이 아니라 「실패」다.
+//   로그인한 학습자에게 「로그인한 뒤에 볼 수 있어요」를 말하지 않는다. RPC 는 부르지 않는다(자동 재시도 없음).
+function authClient(getUser: () => Promise<unknown>) {
+  const calls: string[] = []
+  const client = {
+    auth: { getUser },
+    rpc: async (fn: string) => {
+      calls.push(fn)
+      return { data: [{ article_id: A, item_count: 2 }], error: null }
+    },
+  }
+  return { client: client as never, calls }
+}
+
+describe('loadArticlePracticeAvailability — 신원 조회 오류는 로그아웃이 아니다(T-0442)', () => {
+  it('(a) getUser 가 AuthRetryableFetchError 로 해결 → failed · RPC 0', async () => {
+    const { client, calls } = authClient(async () => ({ data: { user: null }, error: { name: 'AuthRetryableFetchError', message: 'fetch failed', status: 0 } }))
+    expect(await loadArticlePracticeAvailability(client)).toEqual({ state: 'failed' })
+    expect(calls).toHaveLength(0)
+  })
+  it('(b) AuthSessionMissingError(세션 없음) → signed_out · RPC 0', async () => {
+    const { client, calls } = authClient(async () => ({ data: { user: null }, error: { name: 'AuthSessionMissingError', message: 'Auth session missing!' } }))
+    expect(await loadArticlePracticeAvailability(client)).toEqual({ state: 'signed_out' })
+    expect(calls).toHaveLength(0)
+  })
+  it('(c) 오류 없이 사용자 → ok · RPC 1회', async () => {
+    const { client, calls } = authClient(async () => ({ data: { user: { id: 'u1' } }, error: null }))
+    expect(await loadArticlePracticeAvailability(client)).toEqual({ state: 'ok', counts: { [A]: 2 } })
+    expect(calls).toEqual(['article_practice_availability'])
+  })
+  it('(d) getUser 가 던짐 → failed · RPC 0', async () => {
+    const { client, calls } = authClient(async () => {
+      throw new Error('auth down')
+    })
+    expect(await loadArticlePracticeAvailability(client)).toEqual({ state: 'failed' })
+    expect(calls).toHaveLength(0)
+  })
+  it('(e) 합성: (a) 결과를 실제 FirstArticleGoal 에 넘기면 「불러오지 못했어요」 상태이고 로그인 안내 · 링크가 없다', async () => {
+    const { client } = authClient(async () => ({ data: { user: null }, error: { name: 'AuthRetryableFetchError', message: 'fetch failed' } }))
+    const practice = await loadArticlePracticeAvailability(client)
+    const { createElement } = await import('react')
+    const { renderToStaticMarkup } = await import('react-dom/server')
+    const { FirstArticleGoal } = await import('@/components/library/browse/FirstArticleGoal')
+    const html = renderToStaticMarkup(createElement(FirstArticleGoal, { articles: [], practice, userVLevel: 0, initialOpen: true }))
+    expect(html).toContain('data-testid="first-article-goal-failed"')
+    expect(html).toContain('불러오지 못했어요')
+    expect(html).not.toContain('로그인한 뒤에 볼 수 있어요')
+    expect(html).not.toMatch(/href="\/login/)
+  })
+})
