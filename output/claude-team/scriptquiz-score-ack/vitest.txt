@@ -1,0 +1,44 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+◇ injected env (0) from ..\..\.env.local // tip: ◈ encrypted .env [www.dotenvx.com]
+◇ injected env (0) from .env.local // tip: ◈ secrets for agents [www.dotenvx.com]
+
+ RUN  v1.6.1 D:/workspace/vocaflow-diagnostic-unknown-words/apps/web
+
+ ✓ src/components/game/scriptquiz/__tests__/score-ack.mounted.test.tsx  (10 tests) 14464ms
+ ✓ src/components/game/scriptquiz/__tests__/queue-read-failure.mounted.test.tsx  (8 tests) 6995ms
+ ✓ src/components/game/scriptquiz/__tests__/ScriptQuizQueue.render.test.tsx  (6 tests) 38ms
+ ✓ src/components/game/scriptquiz/__tests__/miss-review.test.tsx  (8 tests) 25ms
+ ✓ src/lib/scores/__tests__/record-score-status.test.ts  (7 tests) 7ms
+ ✓ src/components/game/scriptquiz/__tests__/miss-review-reader-anchor.test.tsx  (5 tests) 74ms
+ ✓ src/lib/game/__tests__/record-expected-user.test.ts  (5 tests) 6ms
+ ✓ src/components/game/scriptquiz/__tests__/session-scope.test.ts  (15 tests) 9ms
+stderr | src/components/game/scriptquiz/__tests__/source-boundary.test.tsx > ScriptQuiz initial source boundary (SSR; mounted races verified separately) > renders an explicit supplied empty scope with a disabled start and no demo or writes
+Warning: Received `true` for a non-boolean attribute `jsx`.
+
+If you want to write it to the DOM, pass a string instead: jsx="true" or jsx={value.toString()}.
+    at style
+    at div
+    at ScriptQuizSession (D:\workspace\vocaflow-diagnostic-unknown-words\apps\web\src\components\game\scriptquiz\ScriptQuiz.tsx:69:30)
+    at ScriptQuiz (D:\workspace\vocaflow-diagnostic-unknown-words\apps\web\src\components\game\scriptquiz\ScriptQuiz.tsx:52:48)
+
+ ✓ src/components/game/scriptquiz/__tests__/source-boundary.test.tsx  (2 tests) 20ms
+ ✓ src/components/game/scriptquiz/__tests__/result-screen.test.tsx  (4 tests) 15ms
+ ✓ src/components/game/scriptquiz/__tests__/next-key-scope.test.ts  (4 tests) 2ms
+stderr | src/components/game/scriptquiz/__tests__/viewer-bound.test.tsx > explicit ScriptQuiz viewer initial visibility > confirmed explicit null retains the sample start behavior
+Warning: Received `true` for a non-boolean attribute `jsx`.
+
+If you want to write it to the DOM, pass a string instead: jsx="true" or jsx={value.toString()}.
+    at style
+    at div
+    at ScriptQuizSession (D:\workspace\vocaflow-diagnostic-unknown-words\apps\web\src\components\game\scriptquiz\ScriptQuiz.tsx:69:30)
+    at ScriptQuiz (D:\workspace\vocaflow-diagnostic-unknown-words\apps\web\src\components\game\scriptquiz\ScriptQuiz.tsx:52:48)
+
+ ✓ src/components/game/scriptquiz/__tests__/viewer-bound.test.tsx  (4 tests) 15ms
+ ✓ src/components/game/scriptquiz/__tests__/ox-symbol.test.tsx  (6 tests) 3ms
+
+ Test Files  13 passed (13)
+      Tests  84 passed (84)
+   Start at  10:40:41
+   Duration  31.22s (transform 542ms, setup 1ms, collect 4.28s, tests 21.67s, environment 3ms, prepare 2.57s)
+
+EXIT=0

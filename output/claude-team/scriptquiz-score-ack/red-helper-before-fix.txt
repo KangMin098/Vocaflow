@@ -1,0 +1,100 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+◇ injected env (0) from ..\..\.env.local // tip: ⌘ enable debugging { debug: true }
+◇ injected env (0) from .env.local // tip: ⌘ enable debugging { debug: true }
+
+ RUN  v1.6.1 D:/workspace/vocaflow-diagnostic-unknown-words/apps/web
+
+ ❯ src/lib/scores/__tests__/record-score-status.test.ts  (7 tests | 6 failed) 13ms
+   ❯ src/lib/scores/__tests__/record-score-status.test.ts > recordGameScoreWithStatus — 받았다는 응답과 모름을 가른다 > INSERT 가 오류 없이 응답 → accepted · INSERT 1회
+     → recordGameScoreWithStatus is not a function
+   ❯ src/lib/scores/__tests__/record-score-status.test.ts > recordGameScoreWithStatus — 받았다는 응답과 모름을 가른다 > INSERT 가 { error } 로 응답 → unconfirmed(받았다고 말하지 않는다) · 재시도 없음
+     → recordGameScoreWithStatus is not a function
+   ❯ src/lib/scores/__tests__/record-score-status.test.ts > recordGameScoreWithStatus — 받았다는 응답과 모름을 가른다 > INSERT 예외 → unconfirmed · 던지지 않는다
+     → recordGameScoreWithStatus is not a function
+   ❯ src/lib/scores/__tests__/record-score-status.test.ts > recordGameScoreWithStatus — 받았다는 응답과 모름을 가른다 > 인증 확인 예외 · 세션 없음 아닌 인증 오류 → unconfirmed · INSERT 0
+     → recordGameScoreWithStatus is not a function
+   ❯ src/lib/scores/__tests__/record-score-status.test.ts > recordGameScoreWithStatus — 받았다는 응답과 모름을 가른다 > 세션 없음 → signed_out · INSERT 0
+     → recordGameScoreWithStatus is not a function
+   ❯ src/lib/scores/__tests__/record-score-status.test.ts > recordGameScoreWithStatus — 받았다는 응답과 모름을 가른다 > 판 시작자와 다른 계정 → owner_changed · INSERT 0
+     → recordGameScoreWithStatus is not a function
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/lib/scores/__tests__/record-score-status.test.ts > recordGameScoreWithStatus — 받았다는 응답과 모름을 가른다 > INSERT 가 오류 없이 응답 → accepted · INSERT 1회
+TypeError: recordGameScoreWithStatus is not a function
+ ❯ src/lib/scores/__tests__/record-score-status.test.ts:42:18
+     40| describe('recordGameScoreWithStatus — 받았다는 응답과 모름을 가른다', …
+     41|   it('INSERT 가 오류 없이 응답 → accepted · INSERT 1회', async () => {
+     42|     expect(await recordGameScoreWithStatus(INPUT)).toBe('accepted')
+       |                  ^
+     43|     expect(h.inserts).toHaveLength(1)
+     44|   })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+
+ FAIL  src/lib/scores/__tests__/record-score-status.test.ts > recordGameScoreWithStatus — 받았다는 응답과 모름을 가른다 > INSERT 가 { error } 로 응답 → unconfirmed(받았다고 말하지 않는다) · 재시도 없음
+TypeError: recordGameScoreWithStatus is not a function
+ ❯ src/lib/scores/__tests__/record-score-status.test.ts:47:18
+     45|   it('INSERT 가 { error } 로 응답 → unconfirmed(받았다고 말하지 않는다…
+     46|     h.insert = { error: { message: 'permission denied for table scores…
+     47|     expect(await recordGameScoreWithStatus(INPUT)).toBe('unconfirmed')
+       |                  ^
+     48|     expect(h.inserts).toHaveLength(1)
+     49|   })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯
+
+ FAIL  src/lib/scores/__tests__/record-score-status.test.ts > recordGameScoreWithStatus — 받았다는 응답과 모름을 가른다 > INSERT 예외 → unconfirmed · 던지지 않는다
+TypeError: recordGameScoreWithStatus is not a function
+ ❯ src/lib/scores/__tests__/record-score-status.test.ts:52:18
+     50|   it('INSERT 예외 → unconfirmed · 던지지 않는다', async () => {
+     51|     h.insert = 'throw'
+     52|     await expect(recordGameScoreWithStatus(INPUT)).resolves.toBe('unco…
+       |                  ^
+     53|     expect(h.inserts).toHaveLength(1)
+     54|   })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/6]⎯
+
+ FAIL  src/lib/scores/__tests__/record-score-status.test.ts > recordGameScoreWithStatus — 받았다는 응답과 모름을 가른다 > 인증 확인 예외 · 세션 없음 아닌 인증 오류 → unconfirmed · INSERT 0
+TypeError: recordGameScoreWithStatus is not a function
+ ❯ src/lib/scores/__tests__/record-score-status.test.ts:57:18
+     55|   it('인증 확인 예외 · 세션 없음 아닌 인증 오류 → unconfirmed · INSERT…
+     56|     h.authThrows = true
+     57|     expect(await recordGameScoreWithStatus(INPUT)).toBe('unconfirmed')
+       |                  ^
+     58|     h.authThrows = false
+     59|     h.user = null
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/6]⎯
+
+ FAIL  src/lib/scores/__tests__/record-score-status.test.ts > recordGameScoreWithStatus — 받았다는 응답과 모름을 가른다 > 세션 없음 → signed_out · INSERT 0
+TypeError: recordGameScoreWithStatus is not a function
+ ❯ src/lib/scores/__tests__/record-score-status.test.ts:67:18
+     65|     h.user = null
+     66|     h.authError = { name: 'AuthSessionMissingError', message: 'x' }
+     67|     expect(await recordGameScoreWithStatus(INPUT)).toBe('signed_out')
+       |                  ^
+     68|     h.authError = null
+     69|     expect(await recordGameScoreWithStatus(INPUT)).toBe('signed_out')
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/6]⎯
+
+ FAIL  src/lib/scores/__tests__/record-score-status.test.ts > recordGameScoreWithStatus — 받았다는 응답과 모름을 가른다 > 판 시작자와 다른 계정 → owner_changed · INSERT 0
+TypeError: recordGameScoreWithStatus is not a function
+ ❯ src/lib/scores/__tests__/record-score-status.test.ts:74:18
+     72|   it('판 시작자와 다른 계정 → owner_changed · INSERT 0', async () => {
+     73|     h.user = { id: 'u-b' }
+     74|     expect(await recordGameScoreWithStatus(INPUT)).toBe('owner_changed…
+       |                  ^
+     75|     expect(h.inserts).toHaveLength(0)
+     76|   })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/6]⎯
+
+ Test Files  1 failed (1)
+      Tests  6 failed | 1 passed (7)
+   Start at  10:32:48
+   Duration  695ms (transform 64ms, setup 0ms, collect 90ms, tests 13ms, environment 0ms, prepare 155ms)
+
+EXIT=1

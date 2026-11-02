@@ -6,7 +6,7 @@ import path from 'node:path'
 import { describe, expect, it, vi } from 'vitest'
 
 vi.mock('@/lib/scriptquiz/grade-actions', () => ({ gradeScriptQuizAnswer: vi.fn() }))
-vi.mock('@/lib/scores/record-score', () => ({ recordGameScore: vi.fn() }))
+vi.mock('@/lib/scores/record-score', () => ({ recordGameScore: vi.fn(), recordGameScoreWithStatus: vi.fn() }))
 vi.mock('@/lib/recommend/use-next-action', () => ({ useNextAction: () => null }))
 
 import { nextKeyAdvances } from '../ScriptQuiz'
