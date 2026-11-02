@@ -29,7 +29,7 @@ export interface ToastItem {
   type: ToastType;
   title?: string;
   message: string;
-  duration?: number; // ms
+  duration?: number; // ms · 0 = 자동으로 닫지 않음(오류 · 경고 기본값)
 }
 
 interface ToastContextValue {
@@ -69,7 +69,9 @@ export function ToastProvider({ children }: { children: ReactNode }) {
       const id = `toast-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
       setToasts((prev) => [...prev, { ...toast, id }]);
 
-      const duration = toast.duration ?? 3000;
+      // 오류 · 경고는 학습자가 닫을 때까지 남긴다(T-0463) — 3초 뒤 사라지면 다 읽기 전에 이유를 잃는다
+      //   (재설정 · 인증 메일 화면은 이 알림이 유일한 오류 안내다). 호출부가 duration 을 주면 그 값을 따른다.
+      const duration = toast.duration ?? (toast.type === "error" || toast.type === "warning" ? 0 : 3000);
       if (duration > 0) {
         setTimeout(() => dismiss(id), duration);
       }
