@@ -1,0 +1,83 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+◇ injected env (0) from ..\..\.env.local // tip: ◈ secrets for agents [www.dotenvx.com]
+◇ injected env (0) from .env.local // tip: ⌘ multiple files { path: ['.env.local', '.env'] }
+
+[7m[1m[36m RUN [39m[22m[27m [36mv1.6.1[39m [90mD:/workspace/vocaflow-input-mode-tabs/apps/web[39m
+
+ [33m❯[39m src/components/text-viewer/__tests__/input-mode-tabs-state.test.tsx [2m ([22m[2m5 tests[22m [2m|[22m [31m4 failed[39m[2m)[22m[90m 70[2mms[22m[39m
+[31m   [33m❯[31m src/components/text-viewer/__tests__/input-mode-tabs-state.test.tsx[2m > [22mInputModeTabs 선택 상태[2m > [22m묶음 이름 role=group aria-label=입력 방식[39m
+[31m     → expected '<div class="mb-s-4 grid grid-cols-3 g…' to match /^<div role="group" aria-label="입력 방식"/[39m
+[31m   [33m❯[31m src/components/text-viewer/__tests__/input-mode-tabs-state.test.tsx[2m > [22mInputModeTabs 선택 상태[2m > [22mtext 선택 → 그 버튼만 aria-pressed=true[39m
+[31m     → expected '<button type="button" class="group re…' to contain 'aria-pressed="true"'[39m
+[31m   [33m❯[31m src/components/text-viewer/__tests__/input-mode-tabs-state.test.tsx[2m > [22mInputModeTabs 선택 상태[2m > [22mfile 선택 → 그 버튼만 aria-pressed=true[39m
+[31m     → expected '<button type="button" class="group re…' to contain 'aria-pressed="false"'[39m
+[31m   [33m❯[31m src/components/text-viewer/__tests__/input-mode-tabs-state.test.tsx[2m > [22mInputModeTabs 선택 상태[2m > [22murl 선택 → 그 버튼만 aria-pressed=true[39m
+[31m     → expected '<button type="button" class="group re…' to contain 'aria-pressed="false"'[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[1m[7m Failed Tests 4 [27m[22m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/components/text-viewer/__tests__/input-mode-tabs-state.test.tsx[2m > [22mInputModeTabs 선택 상태[2m > [22m묶음 이름 role=group aria-label=입력 방식
+[31m[1mAssertionError[22m: expected '<div class="mb-s-4 grid grid-cols-3 g…' to match /^<div role="group" aria-label="입력 방식"/[39m
+
+[32m- Expected:[39m 
+/^<div role="group" aria-label="입력 방식"/
+
+[31m+ Received:[39m 
+"<div class=\"mb-s-4 grid grid-cols-3 gap-s-2\"><button type=\"button\" class=\"group relative flex flex-col items-center gap-s-2 rounded-lg border p-s-3 transition-all duration-normal hover:scale-[1.02] border-bdf bg-p-light\"><span aria-hidden=\"true\" class=\"absolute right-s-2 top-s-2 h-1.5 w-1.5 rounded-full bg-p\"></span><div class=\"flex h-9 w-9 shrink-0 items-center justify-center rounded-lg transition-colors duration-normal bg-p text-ti shadow-sm\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-type\" aria-hidden=\"true\"><path d=\"M12 4v16\"></path><path d=\"M4 7V5a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v2\"></path><path d=\"M9 20h6\"></path></svg></div><div class=\"text-center\"><div class=\"font-display text-sm font-semibold text-t1\">텍스트</div><div class=\"mt-[1px] font-mono text-[9px] uppercase tracking-wider text-t3\">직접 입력 또는 붙여넣기</div></div></button><button type=\"button\" class=\"group relative flex flex-col items-center gap-s-2 rounded-lg border p-s-3 transition-all duration-normal hover:scale-[1.02] border-bd bg-bg hover:border-t2 hover:bg-bg2\"><div class=\"flex h-9 w-9 shrink-0 items-center justify-center rounded-lg transition-colors duration-normal bg-bg3 text-t2 group-hover:bg-bg group-hover:text-t1\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-upload\" aria-hidden=\"true\"><path d=\"M12 3v12\"></path><path d=\"m17 8-5-5-5 5\"></path><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"></path></svg></div><div class=\"text-center\"><div class=\"font-display text-sm font-semibold text-t2\">파일</div><div class=\"mt-[1px] font-mono text-[9px] uppercase tracking-wider text-t3\">PDF · DOCX · TXT</div></div></button><button type=\"button\" class=\"group relative flex flex-col items-center gap-s-2 rounded-lg border p-s-3 transition-all duration-normal hover:scale-[1.02] border-bd bg-bg hover:border-t2 hover:bg-bg2\"><div class=\"flex h-9 w-9 shrink-0 items-center justify-center rounded-lg transition-colors duration-normal bg-bg3 text-t2 group-hover:bg-bg group-hover:text-t1\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-link\" aria-hidden=\"true\"><path d=\"M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71\"></path><path d=\"M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71\"></path></svg></div><div class=\"text-center\"><div class=\"font-display text-sm font-semibold text-t2\">URL</div><div class=\"mt-[1px] font-mono text-[9px] uppercase tracking-wider text-t3\">웹 페이지 가져오기</div></div></button></div>"
+
+[36m [2m❯[22m src/components/text-viewer/__tests__/input-mode-tabs-state.test.tsx:[2m13:28[22m[39m
+    [90m 11| [39m[34mdescribe[39m([32m'InputModeTabs 선택 상태'[39m[33m,[39m () [33m=>[39m {
+    [90m 12| [39m  [34mit[39m([32m'묶음 이름 role=group aria-label=입력 방식'[39m[33m,[39m () [33m=>[39m {
+    [90m 13| [39m    [34mexpect[39m([34mrender[39m([32m'text'[39m))[33m.[39m[34mtoMatch[39m([36m/^<div role="group" aria-label="입[39m…
+    [90m   | [39m                           [31m^[39m
+    [90m 14| [39m  })
+    [90m 15| [39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/components/text-viewer/__tests__/input-mode-tabs-state.test.tsx[2m > [22mInputModeTabs 선택 상태[2m > [22mtext 선택 → 그 버튼만 aria-pressed=true
+[31m[1mAssertionError[22m: expected '<button type="button" class="group re…' to contain 'aria-pressed="true"'[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- aria-pressed="true"[39m
+[31m+ <button type="button" class="group relative flex flex-col items-center gap-s-2 rounded-lg border p-s-3 transition-all duration-normal hover:scale-[1.02] border-bdf bg-p-light">[39m
+
+[36m [2m❯[22m src/components/text-viewer/__tests__/input-mode-tabs-state.test.tsx:[2m23:39[22m[39m
+    [90m 21| [39m    [35mconst[39m b [33m=[39m [34mbuttons[39m([34mrender[39m(value))
+    [90m 22| [39m    [34mexpect[39m(b)[33m.[39m[34mtoHaveLength[39m([34m3[39m)
+    [90m 23| [39m    b[33m.[39m[34mforEach[39m((tag[33m,[39m i) [33m=>[39m [34mexpect[39m(tag)[33m.[39m[34mtoContain[39m([32m`aria-pressed="[39m[36m${[39mi [33m===[39m…
+    [90m   | [39m                                      [31m^[39m
+    [90m 24| [39m  })
+    [90m 25| [39m
+[90m [2m❯[22m src/components/text-viewer/__tests__/input-mode-tabs-state.test.tsx:[2m23:7[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/components/text-viewer/__tests__/input-mode-tabs-state.test.tsx[2m > [22mInputModeTabs 선택 상태[2m > [22mfile 선택 → 그 버튼만 aria-pressed=true
+[31m[1m[7m FAIL [27m[22m[39m src/components/text-viewer/__tests__/input-mode-tabs-state.test.tsx[2m > [22mInputModeTabs 선택 상태[2m > [22murl 선택 → 그 버튼만 aria-pressed=true
+[31m[1mAssertionError[22m: expected '<button type="button" class="group re…' to contain 'aria-pressed="false"'[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- aria-pressed="false"[39m
+[31m+ <button type="button" class="group relative flex flex-col items-center gap-s-2 rounded-lg border p-s-3 transition-all duration-normal hover:scale-[1.02] border-bd bg-bg hover:border-t2 hover:bg-bg2">[39m
+
+[36m [2m❯[22m src/components/text-viewer/__tests__/input-mode-tabs-state.test.tsx:[2m23:39[22m[39m
+    [90m 21| [39m    [35mconst[39m b [33m=[39m [34mbuttons[39m([34mrender[39m(value))
+    [90m 22| [39m    [34mexpect[39m(b)[33m.[39m[34mtoHaveLength[39m([34m3[39m)
+    [90m 23| [39m    b[33m.[39m[34mforEach[39m((tag[33m,[39m i) [33m=>[39m [34mexpect[39m(tag)[33m.[39m[34mtoContain[39m([32m`aria-pressed="[39m[36m${[39mi [33m===[39m…
+    [90m   | [39m                                      [31m^[39m
+    [90m 24| [39m  })
+    [90m 25| [39m
+[90m [2m❯[22m src/components/text-viewer/__tests__/input-mode-tabs-state.test.tsx:[2m23:7[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯[22m[39m
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m4 failed[39m[22m[2m | [22m[1m[32m1 passed[39m[22m[90m (5)[39m
+[2m   Start at [22m 19:43:17
+[2m   Duration [22m 6.89s[2m (transform 507ms, setup 0ms, collect 1.07s, tests 70ms, environment 0ms, prepare 549ms)[22m
+
