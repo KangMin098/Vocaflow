@@ -1,0 +1,152 @@
+{
+  "url_origin": "http://127.0.0.1 (real node http server)",
+  "render": "actual SessionFrame + ResourceContext + gameResourceContext bundled for the browser, mounted in Chromium, actual app CSS",
+  "sources": {
+    "src/lib/game/scope-resource.ts": "6d888967becec57dac79a74ffb58f908e36b2b4edd70e02e3d81c4ca61e9a527"
+  },
+  "checks": [
+    {
+      "name": "1280 failure-subtitle: breadcrumb position shows scope subtitle",
+      "status": "pass",
+      "detail": "내 단어를 불러오지 못해 맛보기 단어로 놀아요 — 기록되지 않아요"
+    },
+    {
+      "name": "1280 failure-subtitle: no empty-vocabulary claim",
+      "status": "pass",
+      "detail": null
+    },
+    {
+      "name": "1280 failure-subtitle: label/href unchanged (맛보기 단어 -> /wordvault), aria includes subtitle, 44px",
+      "status": "pass",
+      "detail": {
+        "href": "/wordvault",
+        "aria": "현재 학습: 맛보기 단어, 내 단어를 불러오지 못해 맛보기 단어로 놀아요 — 기록되지 않아요",
+        "h": 44,
+        "w": 444.546875
+      }
+    },
+    {
+      "name": "1280 failure-subtitle: no horizontal overflow, position within viewport",
+      "status": "pass",
+      "detail": {
+        "doc": 1280,
+        "vw": 1280,
+        "posRight": 456.546875
+      }
+    },
+    {
+      "name": "1280 ordinary-subtitle: breadcrumb position shows scope subtitle",
+      "status": "pass",
+      "detail": "내 단어장이 채워지면 내 단어로 바뀌어요"
+    },
+    {
+      "name": "1280 ordinary-subtitle: label/href unchanged (맛보기 단어 -> /wordvault), aria includes subtitle, 44px",
+      "status": "pass",
+      "detail": {
+        "href": "/wordvault",
+        "aria": "현재 학습: 맛보기 단어, 내 단어장이 채워지면 내 단어로 바뀌어요",
+        "h": 44,
+        "w": 318.796875
+      }
+    },
+    {
+      "name": "1280 ordinary-subtitle: no horizontal overflow, position within viewport",
+      "status": "pass",
+      "detail": {
+        "doc": 1280,
+        "vw": 1280,
+        "posRight": 330.796875
+      }
+    },
+    {
+      "name": "1280 no page errors",
+      "status": "pass",
+      "detail": []
+    },
+    {
+      "name": "1440 failure-subtitle: breadcrumb position shows scope subtitle",
+      "status": "pass",
+      "detail": "내 단어를 불러오지 못해 맛보기 단어로 놀아요 — 기록되지 않아요"
+    },
+    {
+      "name": "1440 failure-subtitle: no empty-vocabulary claim",
+      "status": "pass",
+      "detail": null
+    },
+    {
+      "name": "1440 failure-subtitle: label/href unchanged (맛보기 단어 -> /wordvault), aria includes subtitle, 44px",
+      "status": "pass",
+      "detail": {
+        "href": "/wordvault",
+        "aria": "현재 학습: 맛보기 단어, 내 단어를 불러오지 못해 맛보기 단어로 놀아요 — 기록되지 않아요",
+        "h": 44,
+        "w": 444.546875
+      }
+    },
+    {
+      "name": "1440 failure-subtitle: no horizontal overflow, position within viewport",
+      "status": "pass",
+      "detail": {
+        "doc": 1440,
+        "vw": 1440,
+        "posRight": 456.546875
+      }
+    },
+    {
+      "name": "1440 ordinary-subtitle: breadcrumb position shows scope subtitle",
+      "status": "pass",
+      "detail": "내 단어장이 채워지면 내 단어로 바뀌어요"
+    },
+    {
+      "name": "1440 ordinary-subtitle: label/href unchanged (맛보기 단어 -> /wordvault), aria includes subtitle, 44px",
+      "status": "pass",
+      "detail": {
+        "href": "/wordvault",
+        "aria": "현재 학습: 맛보기 단어, 내 단어장이 채워지면 내 단어로 바뀌어요",
+        "h": 44,
+        "w": 318.796875
+      }
+    },
+    {
+      "name": "1440 ordinary-subtitle: no horizontal overflow, position within viewport",
+      "status": "pass",
+      "detail": {
+        "doc": 1440,
+        "vw": 1440,
+        "posRight": 330.796875
+      }
+    },
+    {
+      "name": "1440 no page errors",
+      "status": "pass",
+      "detail": []
+    },
+    {
+      "name": "keyboard focus ring on breadcrumb link",
+      "status": "n/a",
+      "reason": "outside the T-0416 required set: link markup/classes unchanged (SessionFrame not touched); only the position text source changed"
+    },
+    {
+      "name": "wording of the failure subtitle itself",
+      "status": "n/a",
+      "reason": "owned by use-word-scope (T-0397); harness uses a fixed failure string to prove pass-through only"
+    }
+  ],
+  "pass": 16,
+  "fail": 0,
+  "na": 2,
+  "pc": {
+    "1280": {
+      "pc-1280-failure-subtitle.png": "b04fb2374e7c45041b7602e553638f501a10b0094037bf1ff631f554ee8f10db",
+      "pc-1280-ordinary-subtitle.png": "b3ded1bd6bda1d5bf26aacb21adc9db44ceeded453285528733aa6fd4c75a2eb"
+    },
+    "1440": {
+      "pc-1440-failure-subtitle.png": "29a97d5c7e2cb456a0d956ce7a5c009a03eabffe2e8897be1ad5d47a81a394a5",
+      "pc-1440-ordinary-subtitle.png": "f714382134dfd591beff9b0183082ffdd75d2e10ee28c0e3463694484d815dbc"
+    }
+  },
+  "not_run": [
+    "real use-word-scope hook / Auth / DB (scope fixed)",
+    "actual /play/* page route (frame + ResourceContext composed directly)"
+  ]
+}
