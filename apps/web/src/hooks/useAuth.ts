@@ -152,11 +152,27 @@ export function useUser(): UseUserResult {
  *   <button onClick={() => signOut()}>로그아웃</button>
  */
 export async function signOut(): Promise<void> {
+  // T-0491 — 서버 revoke 가 실패하면({ error } 반환 · 예외) 이 브라우저의 세션이라도 지운다(scope: 'local').
+  //   예전에는 반환된 error 를 보지 않아, 실패해도 세션을 쥔 채 /login 으로 갔다. 공용 기기에서 로그아웃이 안 된 셈이다.
+  //   로컬 정리도 실패할 수 있다 — 그래도 저장소를 비우고 이동한다(아래 finally). 성공 경로는 그대로다.
   try {
     const supabase = createClient()
-    await supabase.auth.signOut()
+    let revoked = false
+    try {
+      const { error } = await supabase.auth.signOut()
+      revoked = !error
+    } catch {
+      revoked = false
+    }
+    if (!revoked) {
+      try {
+        await supabase.auth.signOut({ scope: 'local' })
+      } catch {
+        // 로컬 정리 실패 — 아래에서 로컬 상태를 비우고 이동하는 것이 더 중요하다
+      }
+    }
   } catch {
-    // 서버 revoke 실패 — 아래에서 로컬 상태를 비우고 이동하는 것이 더 중요하다
+    // 클라이언트 생성 실패 — 아래에서 로컬 상태를 비우고 이동한다
   } finally {
     useAuthStore.getState().clear()
     if (typeof window !== 'undefined') {
