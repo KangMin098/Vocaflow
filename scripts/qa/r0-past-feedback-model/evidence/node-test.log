@@ -1,0 +1,22 @@
+✔ declares PROPOSED schema, the four scopes and seven closed outcomes (2.2849ms)
+✔ both synthetic examples parse; disclosure kinds are returned_at_grade and not_returned (1.4086ms)
+✔ ready returns exact presented passage/stem/choices and actual submitted choice (0.7844ms)
+✔ old correctness-only row remains legacy_summary (snapshot_not_captured), no content, no backfill (0.3216ms)
+✔ later material/item/feedback changes do not alter the captured facts (model never reads current values) (0.4818ms)
+✔ absent answer/explanation stays absent; unknown disclosure or extra stored inference keys are invalid (0.5605ms)
+✔ revision ids reject public hex digests (small answer-domain hashes) and malformed refs (0.2689ms)
+✔ foreign owner and absent attempt are both not_found with no content (0.2865ms)
+✔ rights withdrawn/unknown → withheld(access_unavailable) before any content projection (0.3312ms)
+✔ malformed receipt → invalid with no content (incl. inconsistent grade and attempt mismatch) (1.3565ms)
+✔ account generation change during lookup or rights prevents a late prior receipt (0.3111ms)
+✔ signed_out and unavailable short-circuit with zero reads and writes (0.2664ms)
+✔ never guesses a latest attempt; client-supplied owner/grade/content is not authoritative (0.1866ms)
+✔ reading has no write path: aggregate counters across every case stay 0 (0.3153ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 14
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 99.5272
