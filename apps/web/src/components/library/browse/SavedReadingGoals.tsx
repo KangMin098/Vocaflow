@@ -62,7 +62,10 @@ export function SavedReadingGoals({ viewerId, port, newRequestKey = defaultKey, 
   if (!ref.current || ref.current.viewerId !== viewerId || ref.current.port !== port || ref.current.guard !== guard || ref.current.gen !== gen) {
     const token = guard.token()
     const owner = viewerId
-    ref.current = { viewerId, port, guard, gen, c: owner ? new ReadingGoalController(port, newRequestKey, owner, () => guard.accepts(token, owner)) : null }
+    // 이 렌더의 고유 수명 항목 — 다음 렌더가 ref 를 바꾸는 순간(커밋 직후 · passive dispose 전이라도) 옛 컨트롤러의 관문이 닫힌다
+    const entry: NonNullable<typeof ref.current> = { viewerId, port, guard, gen, c: null }
+    entry.c = owner ? new ReadingGoalController(port, newRequestKey, owner, () => ref.current === entry && guard.accepts(token, owner)) : null
+    ref.current = entry
   }
   const c = ref.current.c
 

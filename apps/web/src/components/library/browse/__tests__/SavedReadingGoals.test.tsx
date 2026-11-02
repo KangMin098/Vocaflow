@@ -27,7 +27,7 @@ const DOUBLES: Record<string, string> = {
   '@/lib/supabase/client': `export function createClient() { window.__supabase = (window.__supabase || 0) + 1; throw new Error('no supabase in harness') }`,
 }
 
-export const ENTRY = `import { createElement } from 'react'
+export const ENTRY = `import { createElement, useLayoutEffect } from 'react'
 import { createRoot } from 'react-dom/client'
 import { flushSync } from 'react-dom'
 import { SavedReadingGoals } from '__src__'
@@ -44,11 +44,13 @@ window.__uid = null
 const listeners = new Set()
 const authSource = { subscribe(l) { listeners.add(l); return () => listeners.delete(l) }, currentUserId: () => new Promise(() => {}), testOnlyKnownUserId: () => window.__uid }
 window.__auth = (uid) => { window.__uid = uid; for (const l of [...listeners]) l({ event: uid ? 'SIGNED_IN' : 'SIGNED_OUT', userId: uid }) }
+// 부모 layout effect — 자식 커밋 직후 · 자식 passive effect(dispose) 전에 한 번 __onLayout 을 부른다
+function Parent({ children }) { useLayoutEffect(() => { const f = window.__onLayout; window.__onLayout = null; if (f) f() }); return children }
 let root = null
 window.__mount = ({ viewerId, port, browserUid }) => {
   if (browserUid !== undefined) window.__uid = browserUid
   if (!root) root = createRoot(document.getElementById('root'))
-  flushSync(() => root.render(createElement('div', { style: { maxWidth: '720px', margin: '0 auto', padding: '24px' } }, createElement(SavedReadingGoals, { viewerId, port: window.__port(port), newRequestKey, authSource }))))
+  flushSync(() => root.render(createElement(Parent, null, createElement('div', { style: { maxWidth: '720px', margin: '0 auto', padding: '24px' } }, createElement(SavedReadingGoals, { viewerId, port: window.__port(port), newRequestKey, authSource })))))
 }
 window.__unmount = () => { flushSync(() => root.unmount()); root = null }
 window.__ready = true`
@@ -533,5 +535,21 @@ describe('SQL 동작(T-0380 ffe31169)', () => {
     expect(await btn(/새 개정에/).count()).toBe(0)
     await btn('그대로 두기').click()
     expect((await kinds()).filter((k) => k.startsWith('append'))).toEqual(['append:a'])
+  })
+})
+
+describe('Root F01 — 부모 layout effect(커밋 뒤 · passive dispose 전)', () => {
+  it('B 가 커밋되고 A 의 passive dispose 전에 붙잡힌 A 멈추기 핸들러를 부르면 append 0', async () => {
+    await loaded(own(A, [R1], [R1]))
+    await page.evaluate(() => (window as unknown as { __keep: (s: string) => void }).__keep('잠시 멈추기'))
+    await page.evaluate(() => {
+      const w = window as unknown as { __onLayout: (() => void) | null; __callKept: () => void; __layoutRan: boolean }
+      w.__layoutRan = false
+      w.__onLayout = () => { w.__layoutRan = true; w.__callKept() }
+    })
+    await mount(B, 'b')
+    await tick()
+    expect(await page.evaluate(() => (window as unknown as { __layoutRan: boolean }).__layoutRan)).toBe(true)
+    expect((await kinds()).filter((k) => k.startsWith('append') || k.startsWith('status'))).toEqual([])
   })
 })
