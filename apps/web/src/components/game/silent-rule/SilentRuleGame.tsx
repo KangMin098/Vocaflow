@@ -22,6 +22,7 @@ import {
 } from '@/components/game/_shared/gamekit';
 
 import { buildDeck, buildGate, gatesFor, type Deck, type Gate, type Tile } from './rules';
+import { isGameKeyIgnorable } from '@/lib/game/keyboard-guard';
 
 /**
  * `assisted` — 정답을 이미 보여준 뒤의 입력. 게임 점수·콤보에는 반영하되 FSRS 에는 올리지 않는다.
@@ -483,6 +484,7 @@ export function SilentRuleGame({ wordPool, onExit, onCorrect, onWrong }: Props) 
   keyOps.current = { phase, toggle, submitJudge, nextGate };
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
+      if (isGameKeyIgnorable(e)) return; // 수정키 조합 · IME · 자동 반복은 답이 아니다(T-0480)
       const op = keyOps.current;
       const tag = (e.target as HTMLElement | null)?.tagName;
       if (tag === 'INPUT' || tag === 'TEXTAREA') return;

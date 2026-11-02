@@ -74,6 +74,7 @@ import {
   type Word,
   type ComboTier,
 } from '@/components/game/_shared/gamekit'
+import { isGameKeyIgnorable } from '@/lib/game/keyboard-guard'
 
 /** 스캐폴드 계약(v07.8) — 정답을 이미 보여준 뒤의 입력은 assisted 로 올린다. */
 interface ResultOpts {
@@ -1369,7 +1370,8 @@ export function WordfallCadenceGame({ wordPool, onExit, onCorrect, onWrong }: Pr
   // 키보드 — 1~5 선택 · R 앙코르 · Enter 진행 · Backspace 되돌리기 · Esc 나가기.
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.metaKey || e.ctrlKey || e.altKey) return
+      // 수정키 조합(기존) + IME 조합 · 자동 반복도 답이 아니다(T-0480)
+      if (isGameKeyIgnorable(e)) return
       const p = phaseRef.current
       if (p === 'gate') {
         if (e.key === 'Enter' || e.key === ' ') {

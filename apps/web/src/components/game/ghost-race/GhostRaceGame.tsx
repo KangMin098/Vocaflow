@@ -50,6 +50,7 @@ import {
   GameKitStyles, AmbientBackground, Hud, GameDone, ParticleBurst, useSfx, shuffle, clamp, type Word,
   GameMusic, FeedbackIcon, Kbd, NotEnoughWords, useCombo, usePersonalBest, useSessionPauseClock, type ComboTier,
 } from '@/components/game/_shared/gamekit';
+import { isGameKeyIgnorable } from '@/lib/game/keyboard-guard';
 
 /**
  * 정답을 이미 보여준 뒤의 입력인가(리빌 직후 재출제 · 레이스 내 2회차 채점 · IME 자동완성).
@@ -928,6 +929,7 @@ export function GhostRaceGame({ wordPool, onExit, onCorrect, onWrong }: Props) {
   // ─── 키보드 ───
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
+      if (isGameKeyIgnorable(e)) return; // 수정키 조합 · IME · 자동 반복은 답이 아니다(T-0480)
       const el = e.target as HTMLElement | null;
       const typing = !!el && (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA');
       if (phase === 'grid') {

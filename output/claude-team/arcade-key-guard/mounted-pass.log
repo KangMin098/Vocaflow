@@ -1,0 +1,16 @@
+PASS silent: Ctrl+1 does not toggle a tile
+PASS silent: plain 1 toggles a tile (control)
+PASS silent: Ctrl+Enter does not submit the judgement
+PASS silent: Alt+Enter does not submit the judgement
+PASS silent: auto-repeat Enter does not submit the judgement
+PASS silent: plain Enter submits the judgement (control)
+PASS ghost: Alt+1 does not answer
+PASS ghost: Ctrl+2 does not answer
+PASS ghost: auto-repeat 1 does not answer
+PASS ghost: plain 1 answers (control)
+PASS lexicon: Alt+1 does not hold a card
+PASS lexicon: plain 1 holds a card (control)
+PASS lexicon: Meta+1 does not appraise a held card
+PASS lexicon: auto-repeat 1 does not appraise a held card
+PASS lexicon: plain 1 appraises a held card (control)
+PASSED 15/15
