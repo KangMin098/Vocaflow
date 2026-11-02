@@ -46,6 +46,7 @@ the "new attempt to selected goal revision" product feature.
 - Owner equality is enforced by trigger `csat_item_attempts_goal_guard`, not by the FK, because `reading_goal_revision` is not changed.
   - API roles can never set or change the pair, by INSERT or UPDATE. This is needed because the existing `cia_owner` policy is FOR ALL and `authenticated` holds UPDATE (dev read 2026-11-02).
   - Definer code may set it once, from NULL, and only to a same-user revision.
+  - A bound row can never change `user_id`. This check runs before the unchanged-pair return, so it also covers BYPASSRLS service_role and definer code (F01).
 - Deletes:
   - Account deletion cascades attempts and revisions in the same statement, so NO ACTION passes.
   - Revision rows have no other delete path (append-only trigger).
@@ -87,6 +88,7 @@ Tests:
 | T09 | fail closed |
 | T10 | withdrawal |
 | T11 | account cascade |
+| T12 | a bound row cannot change owner, even through BYPASSRLS service_role or definer code (F01) |
 
 Mutations (each must fail): no lifecycle check, no guard trigger, no `xmin` attach check, no advisory lock.
 

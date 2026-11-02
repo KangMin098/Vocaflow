@@ -66,6 +66,10 @@ begin
     end if;
     return new;
   end if;
+  -- a bound row can never move to another owner (checked before the unchanged-pair return; BYPASSRLS included)
+  if (old.goal_id is not null or old.goal_revision is not null) and new.user_id is distinct from old.user_id then
+    raise exception 'goal binding is immutable and owner-bound' using errcode = '42501';
+  end if;
   if new.goal_id is not distinct from old.goal_id and new.goal_revision is not distinct from old.goal_revision then
     return new;
   end if;

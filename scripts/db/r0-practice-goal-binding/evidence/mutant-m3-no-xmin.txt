@@ -1,29 +1,30 @@
 ▶ R0 practice goal binding (isolated PGlite, synthetic)
-  ✔ T01 shape and grants: nullable additive columns, wrapper EXECUTE for authenticated only, 4-arg RPC unchanged (29.3179ms)
-  ✔ T02 unbound legacy: 4-arg call inserts one attempt with NULL goal, result unchanged (16.9136ms)
-  ✔ T03 bound: own active latest revision -> one attempt carrying exactly that goal/revision (14.4448ms)
-  ✔ T04 repeated identical calls append one bound attempt each (append-per-call, no exactly-once) (9.1284ms)
-  ✔ T05 cross-owner: B cannot bind to A goal (no attempt), B own goal works; error does not reveal existence (31.2758ms)
-  ✔ T06 paused / revised: stale or paused selection is rejected before any attempt insert, never switched or unbound (24.8008ms)
-  ✖ T07 rollback atomicity: grade failure or invalid receipt leaves no attempt and no binding (14.0414ms)
-  ✔ T08 no retroactive / direct binding through API roles (cia_owner FOR ALL stays otherwise as is) (27.5738ms)
-  ✔ T09 fail closed: signed out, missing selection, bad revision -> no attempt; anon cannot execute (12.9547ms)
-  ✔ T10 withdraw.sql: revokes the wrapper only; rows, bindings, guard and 4-arg path stay (11.5997ms)
-  ✔ T11 account deletion cascade: attempts and revisions of that user go together, FK NO ACTION does not block (4.511ms)
-✖ R0 practice goal binding (isolated PGlite, synthetic) (2383.5707ms)
-ℹ tests 11
+  ✔ T01 shape and grants: nullable additive columns, wrapper EXECUTE for authenticated only, 4-arg RPC unchanged (21.4587ms)
+  ✔ T02 unbound legacy: 4-arg call inserts one attempt with NULL goal, result unchanged (13.1558ms)
+  ✔ T03 bound: own active latest revision -> one attempt carrying exactly that goal/revision (14.448ms)
+  ✔ T04 repeated identical calls append one bound attempt each (append-per-call, no exactly-once) (8.1521ms)
+  ✔ T05 cross-owner: B cannot bind to A goal (no attempt), B own goal works; error does not reveal existence (22.4428ms)
+  ✔ T06 paused / revised: stale or paused selection is rejected before any attempt insert, never switched or unbound (19.4233ms)
+  ✖ T07 rollback atomicity: grade failure or invalid receipt leaves no attempt and no binding (9.8668ms)
+  ✔ T08 no retroactive / direct binding through API roles (cia_owner FOR ALL stays otherwise as is) (20.5741ms)
+  ✔ T09 fail closed: signed out, missing selection, bad revision -> no attempt; anon cannot execute (9.6824ms)
+  ✔ T10 withdraw.sql: revokes the wrapper only; rows, bindings, guard and 4-arg path stay (9.8497ms)
+  ✖ T12 bound row keeps its owner: same-pair user_id change is refused (service_role BYPASSRLS and definer level) (2.2023ms)
+  ✖ T11 account deletion cascade: attempts and revisions of that user go together, FK NO ACTION does not block (1.8037ms)
+✖ R0 practice goal binding (isolated PGlite, synthetic) (1712.8905ms)
+ℹ tests 12
 ℹ suites 1
-ℹ pass 10
-ℹ fail 1
+ℹ pass 9
+ℹ fail 3
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 2564.3144
+ℹ duration_ms 1855.2899
 
 ✖ failing tests:
 
 test at scripts\db\r0-practice-goal-binding\verify-isolated.test.mjs:233:3
-✖ T07 rollback atomicity: grade failure or invalid receipt leaves no attempt and no binding (14.0414ms)
+✖ T07 rollback atomicity: grade failure or invalid receipt leaves no attempt and no binding (9.8668ms)
   AssertionError [ERR_ASSERTION]: Missing expected rejection.
       at async TestContext.<anonymous> (file:///D:/workspace/vocaflow-g1-prep/scripts/db/r0-practice-goal-binding/verify-isolated.test.mjs:242:7)
       at async Test.run (node:internal/test_runner/test:1409:7)
@@ -34,4 +35,52 @@ test at scripts\db\r0-practice-goal-binding\verify-isolated.test.mjs:233:3
     expected: /Grade receipt invalid/,
     operator: 'rejects',
     diff: 'simple'
+  }
+
+test at scripts\db\r0-practice-goal-binding\verify-isolated.test.mjs:298:3
+✖ T12 bound row keeps its owner: same-pair user_id change is refused (service_role BYPASSRLS and definer level) (2.2023ms)
+  AssertionError [ERR_ASSERTION]: Missing expected rejection.
+      at async TestContext.<anonymous> (file:///D:/workspace/vocaflow-g1-prep/scripts/db/r0-practice-goal-binding/verify-isolated.test.mjs:301:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    operator: 'rejects',
+    diff: 'simple'
+  }
+
+test at scripts\db\r0-practice-goal-binding\verify-isolated.test.mjs:310:3
+✖ T11 account deletion cascade: attempts and revisions of that user go together, FK NO ACTION does not block (1.8037ms)
+  error: update or delete on table "reading_goal_revision" violates foreign key constraint "csat_item_attempts_goal_revision_fkey" on table "csat_item_attempts"
+      at Ie.la (D:\workspace\Vocaflow-main-serving\node_modules\.pnpm\@electric-sql+pglite@0.5.8\node_modules\@electric-sql\pglite\dist\index.cjs:4:22506)
+      at Ie.Qa (D:\workspace\Vocaflow-main-serving\node_modules\.pnpm\@electric-sql+pglite@0.5.8\node_modules\@electric-sql\pglite\dist\index.cjs:4:19876)
+      at Ie.parse (D:\workspace\Vocaflow-main-serving\node_modules\.pnpm\@electric-sql+pglite@0.5.8\node_modules\@electric-sql\pglite\dist\index.cjs:4:18520)
+      at _e.Ia (D:\workspace\Vocaflow-main-serving\node_modules\.pnpm\@electric-sql+pglite@0.5.8\node_modules\@electric-sql\pglite\dist\index.cjs:15:1788)
+      at D:\workspace\Vocaflow-main-serving\node_modules\.pnpm\@electric-sql+pglite@0.5.8\node_modules\@electric-sql\pglite\dist\index.cjs:15:1161
+      at wasm://wasm/0267bb86:wasm-function[10930]:0x5a5ccf
+      at wasm://wasm/0267bb86:wasm-function[3585]:0x27eaeb
+      at wasm://wasm/0267bb86:wasm-function[3627]:0x2869d1
+      at wasm://wasm/0267bb86:wasm-function[3637]:0x286c2d
+      at wasm://wasm/0267bb86:wasm-function[9914]:0x54fd4d {
+    length: 407,
+    severity: 'ERROR',
+    code: '23503',
+    detail: 'Key (goal_id, revision)=(87dd4706-f9c3-45e3-a5cd-2735b4f1e6eb, 1) is still referenced from table "csat_item_attempts".',
+    hint: undefined,
+    position: undefined,
+    internalPosition: undefined,
+    internalQuery: undefined,
+    where: undefined,
+    schema: 'public',
+    table: 'csat_item_attempts',
+    column: undefined,
+    dataType: undefined,
+    constraint: 'csat_item_attempts_goal_revision_fkey',
+    file: 'ri_triggers.c',
+    line: '2811',
+    routine: 'ri_ReportViolation',
+    query: 'delete from auth.users where id = $1',
+    params: [ 'aaaaaaaa-0000-4000-8000-000000000001' ],
+    queryOptions: undefined
   }

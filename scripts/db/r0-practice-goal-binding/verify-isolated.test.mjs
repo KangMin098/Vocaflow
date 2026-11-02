@@ -295,6 +295,18 @@ describe('R0 practice goal binding (isolated PGlite, synthetic)', { concurrency:
     await assert.rejects(as('authenticated', A, () => db.query('update public.csat_item_attempts set goal_id = $1, goal_revision = 3 where id = $2', [goalA, legacyRow])))
   })
 
+  it('T12 bound row keeps its owner: same-pair user_id change is refused (service_role BYPASSRLS and definer level)', async () => {
+    const row = (await one(`select id from public.csat_item_attempts where user_id = $1 and goal_id is not null limit 1`, [A])).id
+    const deny = (p) => assert.rejects(p, (e) => /immutable|42501/.test(String(e.message)) || e.code === '42501')
+    await deny(as('service_role', null, () => db.query('update public.csat_item_attempts set user_id = $1 where id = $2', [B, row])))
+    await deny(db.query('update public.csat_item_attempts set user_id = $1 where id = $2', [B, row]))
+    assert.equal((await one('select user_id u from public.csat_item_attempts where id = $1', [row])).u, A)
+    // unbound rows: existing metadata update path unchanged
+    const free = (await one(`select id from public.csat_item_attempts where user_id = $1 and goal_id is null limit 1`, [A])).id
+    await as('authenticated', A, () => db.query(`update public.csat_item_attempts set error_cause = 'parsing' where id = $1`, [free]))
+    await as('authenticated', A, () => db.query(`update public.csat_item_attempts set error_cause = 'timing' where id = $1`, [row]))
+  })
+
   it('T11 account deletion cascade: attempts and revisions of that user go together, FK NO ACTION does not block', async () => {
     await db.query('delete from auth.users where id = $1', [A])
     assert.equal(await nAttempts(A), 0)
