@@ -96,6 +96,7 @@ import { signOut } from '@/hooks/useAuth'
 import { useMotionPreference } from '@/components/layout/DevicePreferences'
 import { useDevicePrefs, useThemePreference } from '@/lib/settings/device-prefs'
 import { TINT_CLASS, type Tint } from '@/lib/design/tone'
+import { Segment } from './Segment'
 
 /** 아직 못 하는 것을 못 한다고 말하는 자리. 토글처럼 보이면 안 된다. */
 function PendingBadge() {
@@ -177,47 +178,6 @@ function Row({ label, description, control }: RowProps) {
       <div className="-mx-1 overflow-x-auto px-1 [scrollbar-width:none] sm:mx-0 sm:shrink-0 sm:overflow-visible sm:px-0">
         {control}
       </div>
-    </div>
-  )
-}
-
-// ── Segment switch ──
-interface SegmentProps<T extends string> {
-  value: T
-  options: { value: T; label: string; icon?: LucideIcon }[]
-  onChange: (v: T) => void
-  ariaLabel: string
-}
-
-function Segment<T extends string>({ value, options, onChange, ariaLabel }: SegmentProps<T>) {
-  return (
-    <div
-      role="radiogroup"
-      aria-label={ariaLabel}
-      className="inline-flex items-center gap-1 rounded-[var(--r-md)] border border-[var(--bd)] bg-[var(--bg2)] p-1"
-    >
-      {options.map((opt) => {
-        const Icon = opt.icon
-        const active = value === opt.value
-        return (
-          <button
-            key={opt.value}
-            role="radio"
-            aria-checked={active}
-            onClick={() => onChange(opt.value)}
-            // 44px 하한 — 실측 87x30 이었다(a11y 스윕 17회차). 세그먼트는 좁은 화면에서
-            // 나란히 서므로 높이만 올린다(너비는 라벨이 정한다).
-            className={`inline-flex min-h-[44px] items-center gap-2 rounded-[var(--r-sm)] px-3 py-2 font-display text-[12px] font-[600] transition-all duration-[var(--dur-normal)] ${
-              active
-                ? 'bg-[var(--bg)] text-[var(--t1)] shadow-[var(--sh-xs)]'
-                : 'text-[var(--t2)] hover:text-[var(--t1)]'
-            }`}
-          >
-            {Icon && <Icon size={13} strokeWidth={2} aria-hidden />}
-            {opt.label}
-          </button>
-        )
-      })}
     </div>
   )
 }

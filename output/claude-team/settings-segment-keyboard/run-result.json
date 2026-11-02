@@ -1,0 +1,795 @@
+{
+  "origin": "file://",
+  "checks": {
+    "render": [
+      {
+        "ok": true,
+        "d": {
+          "width": 1280,
+          "name": "능동적 회상 대기 시간",
+          "s": [
+            {
+              "label": "Short (1.5s)",
+              "checked": "false",
+              "tab": -1,
+              "h": 44,
+              "type": "button"
+            },
+            {
+              "label": "Normal (3s)",
+              "checked": "true",
+              "tab": 0,
+              "h": 44,
+              "type": "button"
+            },
+            {
+              "label": "Long (5s)",
+              "checked": "false",
+              "tab": -1,
+              "h": 44,
+              "type": "button"
+            }
+          ],
+          "errors": []
+        }
+      },
+      {
+        "ok": true,
+        "d": {
+          "width": 1280,
+          "name": "테마",
+          "s": [
+            {
+              "label": "Light",
+              "checked": "false",
+              "tab": -1,
+              "h": 44,
+              "type": "button"
+            },
+            {
+              "label": "Dark",
+              "checked": "false",
+              "tab": -1,
+              "h": 44,
+              "type": "button"
+            },
+            {
+              "label": "System",
+              "checked": "true",
+              "tab": 0,
+              "h": 44,
+              "type": "button"
+            }
+          ],
+          "errors": []
+        }
+      },
+      {
+        "ok": true,
+        "d": {
+          "width": 1440,
+          "name": "능동적 회상 대기 시간",
+          "s": [
+            {
+              "label": "Short (1.5s)",
+              "checked": "false",
+              "tab": -1,
+              "h": 44,
+              "type": "button"
+            },
+            {
+              "label": "Normal (3s)",
+              "checked": "true",
+              "tab": 0,
+              "h": 44,
+              "type": "button"
+            },
+            {
+              "label": "Long (5s)",
+              "checked": "false",
+              "tab": -1,
+              "h": 44,
+              "type": "button"
+            }
+          ],
+          "errors": []
+        }
+      },
+      {
+        "ok": true,
+        "d": {
+          "width": 1440,
+          "name": "테마",
+          "s": [
+            {
+              "label": "Light",
+              "checked": "false",
+              "tab": -1,
+              "h": 44,
+              "type": "button"
+            },
+            {
+              "label": "Dark",
+              "checked": "false",
+              "tab": -1,
+              "h": 44,
+              "type": "button"
+            },
+            {
+              "label": "System",
+              "checked": "true",
+              "tab": 0,
+              "h": 44,
+              "type": "button"
+            }
+          ],
+          "errors": []
+        }
+      }
+    ],
+    "layout_pc": [
+      {
+        "ok": true,
+        "d": {
+          "width": 1280,
+          "name": "능동적 회상 대기 시간",
+          "s": [
+            {
+              "label": "Short (1.5s)",
+              "checked": "false",
+              "tab": -1,
+              "h": 44,
+              "type": "button"
+            },
+            {
+              "label": "Normal (3s)",
+              "checked": "true",
+              "tab": 0,
+              "h": 44,
+              "type": "button"
+            },
+            {
+              "label": "Long (5s)",
+              "checked": "false",
+              "tab": -1,
+              "h": 44,
+              "type": "button"
+            }
+          ]
+        }
+      },
+      {
+        "ok": true,
+        "d": {
+          "width": 1280,
+          "name": "테마",
+          "s": [
+            {
+              "label": "Light",
+              "checked": "false",
+              "tab": -1,
+              "h": 44,
+              "type": "button"
+            },
+            {
+              "label": "Dark",
+              "checked": "false",
+              "tab": -1,
+              "h": 44,
+              "type": "button"
+            },
+            {
+              "label": "System",
+              "checked": "true",
+              "tab": 0,
+              "h": 44,
+              "type": "button"
+            }
+          ]
+        }
+      },
+      {
+        "ok": true,
+        "d": {
+          "width": 1280,
+          "overflow": true
+        }
+      },
+      {
+        "ok": true,
+        "d": {
+          "width": 1440,
+          "name": "능동적 회상 대기 시간",
+          "s": [
+            {
+              "label": "Short (1.5s)",
+              "checked": "false",
+              "tab": -1,
+              "h": 44,
+              "type": "button"
+            },
+            {
+              "label": "Normal (3s)",
+              "checked": "true",
+              "tab": 0,
+              "h": 44,
+              "type": "button"
+            },
+            {
+              "label": "Long (5s)",
+              "checked": "false",
+              "tab": -1,
+              "h": 44,
+              "type": "button"
+            }
+          ]
+        }
+      },
+      {
+        "ok": true,
+        "d": {
+          "width": 1440,
+          "name": "테마",
+          "s": [
+            {
+              "label": "Light",
+              "checked": "false",
+              "tab": -1,
+              "h": 44,
+              "type": "button"
+            },
+            {
+              "label": "Dark",
+              "checked": "false",
+              "tab": -1,
+              "h": 44,
+              "type": "button"
+            },
+            {
+              "label": "System",
+              "checked": "true",
+              "tab": 0,
+              "h": 44,
+              "type": "button"
+            }
+          ]
+        }
+      },
+      {
+        "ok": true,
+        "d": {
+          "width": 1440,
+          "overflow": true
+        }
+      }
+    ],
+    "accessibility": [
+      {
+        "ok": true,
+        "d": {
+          "width": 1280,
+          "stops": [
+            "능동적 회상 대기 시간",
+            "테마"
+          ]
+        }
+      },
+      {
+        "ok": true,
+        "d": {
+          "width": 1280,
+          "t0": {
+            "group": "테마",
+            "label": "System",
+            "role": "radio",
+            "checked": "true",
+            "shadow": "none",
+            "outline": "solid",
+            "h": 44
+          }
+        }
+      },
+      {
+        "ok": true,
+        "d": {
+          "width": 1280,
+          "back": {
+            "group": "능동적 회상 대기 시간",
+            "label": "Normal (3s)",
+            "role": "radio",
+            "checked": "true",
+            "shadow": "none",
+            "outline": "solid",
+            "h": 44
+          }
+        }
+      },
+      {
+        "ok": true,
+        "d": {
+          "width": 1440,
+          "stops": [
+            "능동적 회상 대기 시간",
+            "테마"
+          ]
+        }
+      },
+      {
+        "ok": true,
+        "d": {
+          "width": 1440,
+          "t0": {
+            "group": "테마",
+            "label": "System",
+            "role": "radio",
+            "checked": "true",
+            "shadow": "none",
+            "outline": "solid",
+            "h": 44
+          }
+        }
+      },
+      {
+        "ok": true,
+        "d": {
+          "width": 1440,
+          "back": {
+            "group": "능동적 회상 대기 시간",
+            "label": "Normal (3s)",
+            "role": "radio",
+            "checked": "true",
+            "shadow": "none",
+            "outline": "solid",
+            "h": 44
+          }
+        }
+      }
+    ],
+    "journey_interaction": [
+      {
+        "ok": true,
+        "d": {
+          "width": 1280,
+          "t1": {
+            "group": "테마",
+            "label": "Light",
+            "role": "radio",
+            "checked": "true",
+            "shadow": "none",
+            "outline": "solid",
+            "h": 44
+          },
+          "tEnd": {
+            "group": "테마",
+            "label": "System",
+            "role": "radio",
+            "checked": "true",
+            "shadow": "none",
+            "outline": "solid",
+            "h": 44
+          },
+          "tHome": {
+            "group": "테마",
+            "label": "Light",
+            "role": "radio",
+            "checked": "true",
+            "shadow": "none",
+            "outline": "solid",
+            "h": 44
+          },
+          "tWrap": {
+            "group": "테마",
+            "label": "System",
+            "role": "radio",
+            "checked": "true",
+            "shadow": "none",
+            "outline": "solid",
+            "h": 44
+          },
+          "sAfter": [
+            {
+              "label": "Light",
+              "checked": "false",
+              "tab": -1,
+              "h": 44,
+              "type": "button"
+            },
+            {
+              "label": "Dark",
+              "checked": "false",
+              "tab": -1,
+              "h": 44,
+              "type": "button"
+            },
+            {
+              "label": "System",
+              "checked": "true",
+              "tab": 0,
+              "h": 44,
+              "type": "button"
+            }
+          ]
+        }
+      },
+      {
+        "ok": true,
+        "d": {
+          "width": 1280,
+          "r0": {
+            "group": "능동적 회상 대기 시간",
+            "label": "Normal (3s)",
+            "role": "radio",
+            "checked": "true",
+            "shadow": "none",
+            "outline": "solid",
+            "h": 44
+          },
+          "r1": {
+            "group": "능동적 회상 대기 시간",
+            "label": "Short (1.5s)",
+            "role": "radio",
+            "checked": "true",
+            "shadow": "none",
+            "outline": "solid",
+            "h": 44
+          }
+        }
+      },
+      {
+        "ok": true,
+        "d": {
+          "width": 1440,
+          "t1": {
+            "group": "테마",
+            "label": "Light",
+            "role": "radio",
+            "checked": "true",
+            "shadow": "none",
+            "outline": "solid",
+            "h": 44
+          },
+          "tEnd": {
+            "group": "테마",
+            "label": "System",
+            "role": "radio",
+            "checked": "true",
+            "shadow": "none",
+            "outline": "solid",
+            "h": 44
+          },
+          "tHome": {
+            "group": "테마",
+            "label": "Light",
+            "role": "radio",
+            "checked": "true",
+            "shadow": "none",
+            "outline": "solid",
+            "h": 44
+          },
+          "tWrap": {
+            "group": "테마",
+            "label": "System",
+            "role": "radio",
+            "checked": "true",
+            "shadow": "none",
+            "outline": "solid",
+            "h": 44
+          },
+          "sAfter": [
+            {
+              "label": "Light",
+              "checked": "false",
+              "tab": -1,
+              "h": 44,
+              "type": "button"
+            },
+            {
+              "label": "Dark",
+              "checked": "false",
+              "tab": -1,
+              "h": 44,
+              "type": "button"
+            },
+            {
+              "label": "System",
+              "checked": "true",
+              "tab": 0,
+              "h": 44,
+              "type": "button"
+            }
+          ]
+        }
+      },
+      {
+        "ok": true,
+        "d": {
+          "width": 1440,
+          "r0": {
+            "group": "능동적 회상 대기 시간",
+            "label": "Normal (3s)",
+            "role": "radio",
+            "checked": "true",
+            "shadow": "none",
+            "outline": "solid",
+            "h": 44
+          },
+          "r1": {
+            "group": "능동적 회상 대기 시간",
+            "label": "Short (1.5s)",
+            "role": "radio",
+            "checked": "true",
+            "shadow": "none",
+            "outline": "solid",
+            "h": 44
+          }
+        }
+      }
+    ],
+    "states": [
+      {
+        "ok": true,
+        "d": {
+          "width": 1280,
+          "b1": "저장됨",
+          "stored1": "{\"vocaflow-theme\":\"light\"}"
+        }
+      },
+      {
+        "ok": true,
+        "d": {
+          "width": 1440,
+          "b1": "저장됨",
+          "stored1": "{\"vocaflow-theme\":\"light\"}"
+        }
+      }
+    ],
+    "visual_regression": [
+      {
+        "ok": true,
+        "d": {
+          "width": 1280,
+          "sClick": [
+            {
+              "label": "Light",
+              "checked": "true",
+              "tab": 0,
+              "h": 44,
+              "type": "button"
+            },
+            {
+              "label": "Dark",
+              "checked": "false",
+              "tab": -1,
+              "h": 44,
+              "type": "button"
+            },
+            {
+              "label": "System",
+              "checked": "false",
+              "tab": -1,
+              "h": 44,
+              "type": "button"
+            }
+          ]
+        }
+      },
+      {
+        "ok": true,
+        "d": {
+          "width": 1280,
+          "pixelIdentical": true
+        }
+      },
+      {
+        "ok": true,
+        "d": {
+          "width": 1440,
+          "sClick": [
+            {
+              "label": "Light",
+              "checked": "true",
+              "tab": 0,
+              "h": 44,
+              "type": "button"
+            },
+            {
+              "label": "Dark",
+              "checked": "false",
+              "tab": -1,
+              "h": 44,
+              "type": "button"
+            },
+            {
+              "label": "System",
+              "checked": "false",
+              "tab": -1,
+              "h": 44,
+              "type": "button"
+            }
+          ]
+        }
+      },
+      {
+        "ok": true,
+        "d": {
+          "width": 1440,
+          "pixelIdentical": true
+        }
+      }
+    ],
+    "design_system": [
+      {
+        "ok": true,
+        "d": {
+          "width": 1280,
+          "cur": [
+            "Short (1.5s)|true|rgb(31, 107, 73)|rgb(251, 250, 246)|12px|600|2px|91|44",
+            "Normal (3s)|false|rgb(31, 107, 73)|rgba(0, 0, 0, 0)|12px|600|2px|92|44",
+            "Long (5s)|false|rgb(31, 107, 73)|rgba(0, 0, 0, 0)|12px|600|2px|78|44",
+            "Light|true|rgb(15, 37, 64)|rgb(251, 250, 246)|12px|600|2px|74|44",
+            "Dark|false|rgb(15, 37, 64)|rgba(0, 0, 0, 0)|12px|600|2px|72|44",
+            "System|false|rgb(15, 37, 64)|rgba(0, 0, 0, 0)|12px|600|2px|86|44"
+          ],
+          "base": [
+            "Short (1.5s)|true|rgb(31, 107, 73)|rgb(251, 250, 246)|12px|600|2px|91|44",
+            "Normal (3s)|false|rgb(31, 107, 73)|rgba(0, 0, 0, 0)|12px|600|2px|92|44",
+            "Long (5s)|false|rgb(31, 107, 73)|rgba(0, 0, 0, 0)|12px|600|2px|78|44",
+            "Light|true|rgb(15, 37, 64)|rgb(251, 250, 246)|12px|600|2px|74|44",
+            "Dark|false|rgb(15, 37, 64)|rgba(0, 0, 0, 0)|12px|600|2px|72|44",
+            "System|false|rgb(15, 37, 64)|rgba(0, 0, 0, 0)|12px|600|2px|86|44"
+          ]
+        }
+      },
+      {
+        "ok": true,
+        "d": {
+          "width": 1440,
+          "cur": [
+            "Short (1.5s)|true|rgb(31, 107, 73)|rgb(251, 250, 246)|12px|600|2px|91|44",
+            "Normal (3s)|false|rgb(31, 107, 73)|rgba(0, 0, 0, 0)|12px|600|2px|92|44",
+            "Long (5s)|false|rgb(31, 107, 73)|rgba(0, 0, 0, 0)|12px|600|2px|78|44",
+            "Light|true|rgb(15, 37, 64)|rgb(251, 250, 246)|12px|600|2px|74|44",
+            "Dark|false|rgb(15, 37, 64)|rgba(0, 0, 0, 0)|12px|600|2px|72|44",
+            "System|false|rgb(15, 37, 64)|rgba(0, 0, 0, 0)|12px|600|2px|86|44"
+          ],
+          "base": [
+            "Short (1.5s)|true|rgb(31, 107, 73)|rgb(251, 250, 246)|12px|600|2px|91|44",
+            "Normal (3s)|false|rgb(31, 107, 73)|rgba(0, 0, 0, 0)|12px|600|2px|92|44",
+            "Long (5s)|false|rgb(31, 107, 73)|rgba(0, 0, 0, 0)|12px|600|2px|78|44",
+            "Light|true|rgb(15, 37, 64)|rgb(251, 250, 246)|12px|600|2px|74|44",
+            "Dark|false|rgb(15, 37, 64)|rgba(0, 0, 0, 0)|12px|600|2px|72|44",
+            "System|false|rgb(15, 37, 64)|rgba(0, 0, 0, 0)|12px|600|2px|86|44"
+          ]
+        }
+      }
+    ],
+    "readability_hierarchy": [
+      {
+        "ok": true,
+        "d": {
+          "width": 1280,
+          "ds": {
+            "onColor": "rgb(15, 37, 64)",
+            "offColor": "rgb(15, 37, 64)",
+            "t1": "rgb(26, 23, 20)",
+            "t2": "rgba(26, 23, 20, 0.74)",
+            "font": "12px"
+          }
+        }
+      },
+      {
+        "ok": true,
+        "d": {
+          "width": 1440,
+          "ds": {
+            "onColor": "rgb(15, 37, 64)",
+            "offColor": "rgb(15, 37, 64)",
+            "t1": "rgb(26, 23, 20)",
+            "t2": "rgba(26, 23, 20, 0.74)",
+            "font": "12px"
+          }
+        }
+      }
+    ]
+  },
+  "widths": {
+    "1280": {
+      "능동적 회상 대기 시간": [
+        {
+          "label": "Short (1.5s)",
+          "checked": "false",
+          "tab": -1,
+          "h": 44,
+          "type": "button"
+        },
+        {
+          "label": "Normal (3s)",
+          "checked": "true",
+          "tab": 0,
+          "h": 44,
+          "type": "button"
+        },
+        {
+          "label": "Long (5s)",
+          "checked": "false",
+          "tab": -1,
+          "h": 44,
+          "type": "button"
+        }
+      ],
+      "테마": [
+        {
+          "label": "Light",
+          "checked": "false",
+          "tab": -1,
+          "h": 44,
+          "type": "button"
+        },
+        {
+          "label": "Dark",
+          "checked": "false",
+          "tab": -1,
+          "h": 44,
+          "type": "button"
+        },
+        {
+          "label": "System",
+          "checked": "true",
+          "tab": 0,
+          "h": 44,
+          "type": "button"
+        }
+      ]
+    },
+    "1440": {
+      "능동적 회상 대기 시간": [
+        {
+          "label": "Short (1.5s)",
+          "checked": "false",
+          "tab": -1,
+          "h": 44,
+          "type": "button"
+        },
+        {
+          "label": "Normal (3s)",
+          "checked": "true",
+          "tab": 0,
+          "h": 44,
+          "type": "button"
+        },
+        {
+          "label": "Long (5s)",
+          "checked": "false",
+          "tab": -1,
+          "h": 44,
+          "type": "button"
+        }
+      ],
+      "테마": [
+        {
+          "label": "Light",
+          "checked": "false",
+          "tab": -1,
+          "h": 44,
+          "type": "button"
+        },
+        {
+          "label": "Dark",
+          "checked": "false",
+          "tab": -1,
+          "h": 44,
+          "type": "button"
+        },
+        {
+          "label": "System",
+          "checked": "true",
+          "tab": 0,
+          "h": 44,
+          "type": "button"
+        }
+      ]
+    }
+  },
+  "fail": [],
+  "pass": true
+}
