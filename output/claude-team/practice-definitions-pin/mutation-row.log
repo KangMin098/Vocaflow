@@ -1,0 +1,109 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+◇ injected env (0) from ..\..\.env.local // tip: ⌘ multiple files { path: ['.env.local', '.env'] }
+◇ injected env (0) from .env.local // tip: ⌘ multiple files { path: ['.env.local', '.env'] }
+
+[7m[1m[36m RUN [39m[22m[27m [36mv1.6.1[39m [90mD:/workspace/vocaflow-practice-defs-pin/apps/web[39m
+
+ [33m❯[39m src/lib/learner/__tests__/.mut-row.test.ts [2m ([22m[2m8 tests[22m [2m|[22m [31m4 failed[39m[2m)[22m[90m 151[2mms[22m[39m
+[31m   [33m❯[31m src/lib/learner/__tests__/.mut-row.test.ts[2m > [22marticle_practice_items ↔ article_practice_availability — 같은 검수 허용 목록(migration 정본)[2m > [22mreviewed 6열 · 같은 행 수[39m
+[31m     → expected [ [ …(6) ], [ …(6) ], [ …(6) ], …(3) ] to have a length of 7 but got 6[39m
+[31m   [33m❯[31m src/lib/learner/__tests__/.mut-row.test.ts[2m > [22marticle_practice_items ↔ article_practice_availability — 같은 검수 허용 목록(migration 정본)[2m > [22m행 집합이 같다(Grass 해시는 같은 파일의 검수 상수에서 jsonb::text 규칙으로 다시 계산)[39m
+[31m     → expected { onlyInItems: [], …(1) } to deeply equal { onlyInItems: [], …(1) }[39m
+[31m   [33m❯[31m src/lib/learner/__tests__/.mut-row.test.ts[2m > [22marticle_practice_items ↔ article_practice_availability — 같은 검수 허용 목록(migration 정본)[2m > [22m글별 문항 수가 같다[39m
+[31m     → expected { …(4) } to deeply equal { …(4) }[39m
+[31m   [33m❯[31m src/lib/learner/__tests__/.mut-row.test.ts[2m > [22m자기 검사 — 변형을 반드시 잡는다[2m > [22m한 행 key_sha 한 글자 · 한 행 빠짐 · article_id 바뀜[39m
+[31m     → expected true to be false // Object.is equality[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[1m[7m Failed Tests 4 [27m[22m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/lib/learner/__tests__/.mut-row.test.ts[2m > [22marticle_practice_items ↔ article_practice_availability — 같은 검수 허용 목록(migration 정본)[2m > [22mreviewed 6열 · 같은 행 수
+[31m[1mAssertionError[22m: expected [ [ …(6) ], [ …(6) ], [ …(6) ], …(3) ] to have a length of 7 but got 6[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 7[39m
+[31m+ 6[39m
+
+[36m [2m❯[22m src/lib/learner/__tests__/.mut-row.test.ts:[2m163:23[22m[39m
+    [90m161| [39m    [34mexpect[39m(itemsR[33m.[39mcols)[33m.[39m[34mtoEqual[39m([33mCOLS[39m)
+    [90m162| [39m    [34mexpect[39m(availR[33m.[39mcols)[33m.[39m[34mtoEqual[39m([33mCOLS[39m)
+    [90m163| [39m    [34mexpect[39m(itemsRows)[33m.[39m[34mtoHaveLength[39m(availRows[33m.[39mlength)
+    [90m   | [39m                      [31m^[39m
+    [90m164| [39m    [34mexpect[39m(itemsRows[33m.[39m[34mevery[39m((r) [33m=>[39m r[33m.[39mlength [33m===[39m [34m6[39m [33m&&[39m r[33m.[39m[34mevery[39m((v) [33m=>[39m v [33m&[39m…
+    [90m165| [39m  })
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/lib/learner/__tests__/.mut-row.test.ts[2m > [22marticle_practice_items ↔ article_practice_availability — 같은 검수 허용 목록(migration 정본)[2m > [22m행 집합이 같다(Grass 해시는 같은 파일의 검수 상수에서 jsonb::text 규칙으로 다시 계산)
+[31m[1mAssertionError[22m: expected { onlyInItems: [], …(1) } to deeply equal { onlyInItems: [], …(1) }[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  Object {[22m
+[32m-   "onlyInAvailability": Array [],[39m
+[31m+   "onlyInAvailability": Array [[39m
+[31m+     "b69f287f-7d20-4770-8b88-8dfe0050ad0f|title|267ef969-2a3a-4dc9-b6b7-a85246df543f|f6fce3159b15c2c0cb8c6795d5e6e51f02240eb3725d14f40601b119c195f1df|f00480d38a3a5042d7a70823886f193817d9d58114973b78b4cb3b89ccf9044d|78594a08b016ccb1c269b79f6d01f8b2be856474379b0a3befa38fc85805cdb1",[39m
+[31m+   ],[39m
+[2m    "onlyInItems": Array [],[22m
+[2m  }[22m
+
+[36m [2m❯[22m src/lib/learner/__tests__/.mut-row.test.ts:[2m168:67[22m[39m
+    [90m166| [39m  [34mit[39m([32m'행 집합이 같다(Grass 해시는 같은 파일의 검수 상수에서 jsonb::tex[39m…
+    [90m167| [39m    [35mconst[39m c [33m=[39m [34mcompare[39m(itemsRows[33m,[39m availRows)
+    [90m168| [39m    [34mexpect[39m({ onlyInItems[33m:[39m c[33m.[39monlyA[33m,[39m onlyInAvailability[33m:[39m c[33m.[39monlyB })[33m.[39m[34mtoEq[39m…
+    [90m   | [39m                                                                  [31m^[39m
+    [90m169| [39m  })
+    [90m170| [39m  [34mit[39m([32m'글별 문항 수가 같다'[39m[33m,[39m () [33m=>[39m {
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/lib/learner/__tests__/.mut-row.test.ts[2m > [22marticle_practice_items ↔ article_practice_availability — 같은 검수 허용 목록(migration 정본)[2m > [22m글별 문항 수가 같다
+[31m[1mAssertionError[22m: expected { …(4) } to deeply equal { …(4) }[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  Object {[22m
+[32m-   "267ef969-2a3a-4dc9-b6b7-a85246df543f": 2,[39m
+[31m+   "267ef969-2a3a-4dc9-b6b7-a85246df543f": 1,[39m
+[2m    "62fd54db-ce5d-479a-b897-f0732c0da664": 2,[22m
+[2m    "9c168596-028f-4517-a2f1-e97c942590a9": 2,[22m
+[2m    "9eb7e569-b9de-40ab-b45d-5e4eb1a77626": 1,[22m
+[2m  }[22m
+
+[36m [2m❯[22m src/lib/learner/__tests__/.mut-row.test.ts:[2m171:33[22m[39m
+    [90m169| [39m  })
+    [90m170| [39m  [34mit[39m([32m'글별 문항 수가 같다'[39m[33m,[39m () [33m=>[39m {
+    [90m171| [39m    [34mexpect[39m([34mcountsOf[39m(itemsRows))[33m.[39m[34mtoEqual[39m([34mcountsOf[39m(availRows))
+    [90m   | [39m                                [31m^[39m
+    [90m172| [39m  })
+    [90m173| [39m  [34mit[39m([32m'관문 조건 집합이 양쪽에 모두 있고 기사 결속 줄이 있다'[39m[33m,[39m () [33m=>[39m {
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/lib/learner/__tests__/.mut-row.test.ts[2m > [22m자기 검사 — 변형을 반드시 잡는다[2m > [22m한 행 key_sha 한 글자 · 한 행 빠짐 · article_id 바뀜
+[31m[1mAssertionError[22m: expected true to be false // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- false[39m
+[31m+ true[39m
+
+[36m [2m❯[22m src/lib/learner/__tests__/.mut-row.test.ts:[2m189:57[22m[39m
+    [90m187| [39m  [34mit[39m([32m'한 행 key_sha 한 글자 · 한 행 빠짐 · article_id 바뀜'[39m[33m,[39m () [33m=>[39m {
+    [90m188| [39m    [34mexpect[39m([34mcompare[39m(itemsRows[33m,[39m availRows[33m.[39m[34mmap[39m((r[33m,[39m i) [33m=>[39m (i [33m===[39m [34m0[39m [33m?[39m [[33m...[39mr…
+    [90m189| [39m    [34mexpect[39m([34mcompare[39m(itemsRows[33m,[39m availRows[33m.[39m[34mslice[39m([34m1[39m))[33m.[39msame)[33m.[39m[34mtoBe[39m([35mfalse[39m)
+    [90m   | [39m                                                        [31m^[39m
+    [90m190| [39m    [34mexpect[39m([34mcompare[39m(itemsRows[33m,[39m availRows[33m.[39m[34mmap[39m((r[33m,[39m i) [33m=>[39m (i [33m===[39m [34m2[39m [33m?[39m [r[[34m0[39m]…
+    [90m191| [39m  })
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯[22m[39m
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m4 failed[39m[22m[2m | [22m[1m[32m4 passed[39m[22m[90m (8)[39m
+[2m   Start at [22m 20:22:20
+[2m   Duration [22m 1.05s[2m (transform 42ms, setup 0ms, collect 168ms, tests 151ms, environment 0ms, prepare 164ms)[22m
+
