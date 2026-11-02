@@ -1,0 +1,26 @@
+{
+  "1280": {
+    "w": 121.046875,
+    "h": 44,
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 0px, rgb(84, 47, 156) 0px 0px 0px 2px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+    "minHeight": "44px",
+    "reachedByTab": true,
+    "ov": {
+      "doc": 1280,
+      "vw": 1280
+    },
+    "errors": []
+  },
+  "1440": {
+    "w": 121.046875,
+    "h": 44,
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 0px, rgb(84, 47, 156) 0px 0px 0px 2px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+    "minHeight": "44px",
+    "reachedByTab": true,
+    "ov": {
+      "doc": 1440,
+      "vw": 1440
+    },
+    "errors": []
+  }
+}
