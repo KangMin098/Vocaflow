@@ -100,6 +100,94 @@ function computeStudyPlan(wordCount: number, chapterCount: number) {
   }
 }
 
+/** 미리보기 단어 읽기(기존 질의 그대로) — 실패는 failed, 취소(다른 세트 · 닫힘)는 cancelled. 시험 · 하네스가 직접 부른다. */
+export async function loadPreviewWords(
+  supabase: SupabaseClient,
+  setId: string,
+  isCancelled: () => boolean,
+): Promise<{ status: 'ok'; words: PWord[]; chaptered: boolean } | { status: 'failed' } | { status: 'cancelled' }> {
+  try {
+    // 1) 챕터 유무 감지 — 최대 chapter 1행
+    const { data: chRow, error: chErr } = await supabase
+      .from('shared_words')
+      .select('chapter')
+      .eq('set_id', setId)
+      .not('chapter', 'is', null)
+      .order('chapter', { ascending: false })
+      .limit(1)
+    if (isCancelled()) return { status: 'cancelled' }
+    if (chErr) return { status: 'failed' }
+    const hasChapters = (chRow?.[0]?.chapter ?? null) != null
+
+    const map = (rows: { word: string; meaning_ko: string; part_of_speech: string | null; cefr_level: string | null; chapter?: number | null; korean_learner_note?: string | null }[]): PWord[] =>
+      rows.map((r) => ({
+        word: r.word,
+        meaningKo: r.meaning_ko,
+        partOfSpeech: r.part_of_speech,
+        cefrLevel: r.cefr_level,
+        chapter: r.chapter ?? null,
+        note: r.korean_learner_note ?? null,
+      }))
+
+    if (hasChapters) {
+      // 2a) 전체 단어 (페이지네이션, chapter 포함)
+      const all: PWord[] = []
+      const PAGE = 1000
+      for (let from = 0; ; from += PAGE) {
+        const { data, error: e } = await supabase
+          .from('shared_words')
+          .select('word, meaning_ko, part_of_speech, cefr_level, chapter, korean_learner_note')
+          .eq('set_id', setId)
+          .order('sort_order', { ascending: true })
+          .range(from, from + PAGE - 1)
+        if (isCancelled()) return { status: 'cancelled' }
+        if (e) return { status: 'failed' }
+        const page = data ?? []
+        all.push(...map(page))
+        if (page.length < PAGE) break
+      }
+      return { status: 'ok', words: all, chaptered: true }
+    }
+    // 2b) 10개 미리보기
+    const { data, error: e } = await supabase
+      .from('shared_words')
+      .select('word, meaning_ko, part_of_speech, cefr_level, korean_learner_note')
+      .eq('set_id', setId)
+      .order('sort_order', { ascending: true })
+      .limit(10)
+    if (isCancelled()) return { status: 'cancelled' }
+    if (e) return { status: 'failed' }
+    return { status: 'ok', words: map(data ?? []), chaptered: false }
+  } catch {
+    // 연결 거부도 실패다(예전에는 거부되면 「불러오는 중」에 영영 머물렀다)
+    return isCancelled() ? { status: 'cancelled' } : { status: 'failed' }
+  }
+}
+
+/** 읽기 실패 안내 + 명시적 다시 불러오기(44px · 보이는 초점). 다시 불러오는 동안에도 그대로 남아 초점을 잃지 않는다. */
+export function PreviewReadError({ message, retrying, onRetry }: { message: string; retrying: boolean; onRetry: () => void }) {
+  return (
+    <div className="flex flex-col items-center gap-3 py-6" data-testid="vocab-preview-read-error">
+      <p role="alert" className="text-center font-body text-[13px] text-[var(--error-ink)]">
+        {message}
+      </p>
+      <button
+        type="button"
+        data-testid="vocab-preview-retry"
+        aria-busy={retrying ? 'true' : undefined}
+        aria-disabled={retrying ? 'true' : undefined}
+        onClick={() => {
+          if (!retrying) onRetry()
+        }}
+        className={`${BTN.secondary} aria-disabled:opacity-60`}
+      >
+        {retrying ? <Loader2 size={14} className="animate-spin" aria-hidden /> : <RefreshCw size={14} aria-hidden />}
+        다시 불러오기
+      </button>
+    </div>
+  )
+}
+
 export function VocabSetPreviewModal({
   set,
   isSubscribed,
@@ -124,89 +212,45 @@ export function VocabSetPreviewModal({
   /** 진도-aware 완성 추정(F2) — 구독+로그인+챕터형(전체 단어 로드) 시 사용자 vocab∩세트 교집합 */
   const [learned, setLearned] = useState<number | null>(null)
 
-  // 모달 열릴 때 단어 fetch — 챕터형이면 전체(아코디언), 아니면 10개 미리보기
+  // 모달 열릴 때 단어 fetch — 챕터형이면 전체(아코디언), 아니면 10개 미리보기.
+  // T-0490: 읽기 실패에는 「다시 불러오기」(명시 · 자동 재시도 없음). 다시 불러오는 동안 실패 안내와 단추를 그대로 두어 초점을 지킨다.
+  //   재시도 번호는 그 세트에 묶인다 — 다른 세트를 열면 처음부터(기존과 같은 초기화).
+  const [retry, setRetry] = useState<{ set: PublishedVocabSet | null; seq: number }>({ set: null, seq: 0 })
+  const retrySeq = retry.set === set ? retry.seq : 0
+  const [retrying, setRetrying] = useState(false)
   useEffect(() => {
     if (!set) return
     let cancelled = false
-    setLoading(true)
-    setError(null)
-    setWords(null)
-    setChaptered(false)
-    setOpenChapters(new Set([1]))
-    setShownByChapter({}) // 다른 세트를 열면 "더 보기" 진행도도 초기화
+    const isRetry = retrySeq > 0
+    if (isRetry) {
+      setRetrying(true)
+    } else {
+      setLoading(true)
+      setError(null)
+      setRetrying(false)
+      setWords(null)
+      setChaptered(false)
+      setOpenChapters(new Set([1]))
+      setShownByChapter({}) // 다른 세트를 열면 "더 보기" 진행도도 초기화
+    }
     // shared_words.chapter 는 방금 추가된 컬럼 — database.ts 재생성 전이라 loose client 로 접근
     const supabase = createClient() as unknown as SupabaseClient
-
-    const run = async () => {
-      // 1) 챕터 유무 감지 — 최대 chapter 1행
-      const { data: chRow, error: chErr } = await supabase
-        .from('shared_words')
-        .select('chapter')
-        .eq('set_id', set.id)
-        .not('chapter', 'is', null)
-        .order('chapter', { ascending: false })
-        .limit(1)
-      if (cancelled) return
-      if (chErr) {
+    void loadPreviewWords(supabase, set.id, () => cancelled).then((out) => {
+      if (cancelled || out.status === 'cancelled') return
+      if (out.status === 'failed') {
         setError('단어를 불러오지 못했어요')
-        setLoading(false)
-        return
-      }
-      const hasChapters = (chRow?.[0]?.chapter ?? null) != null
-
-      const map = (rows: { word: string; meaning_ko: string; part_of_speech: string | null; cefr_level: string | null; chapter?: number | null; korean_learner_note?: string | null }[]): PWord[] =>
-        rows.map((r) => ({
-          word: r.word,
-          meaningKo: r.meaning_ko,
-          partOfSpeech: r.part_of_speech,
-          cefrLevel: r.cefr_level,
-          chapter: r.chapter ?? null,
-          note: r.korean_learner_note ?? null,
-        }))
-
-      if (hasChapters) {
-        // 2a) 전체 단어 (페이지네이션, chapter 포함)
-        const all: PWord[] = []
-        const PAGE = 1000
-        for (let from = 0; ; from += PAGE) {
-          const { data, error: e } = await supabase
-            .from('shared_words')
-            .select('word, meaning_ko, part_of_speech, cefr_level, chapter, korean_learner_note')
-            .eq('set_id', set.id)
-            .order('sort_order', { ascending: true })
-            .range(from, from + PAGE - 1)
-          if (cancelled) return
-          if (e) {
-            setError('단어를 불러오지 못했어요')
-            setLoading(false)
-            return
-          }
-          const page = data ?? []
-          all.push(...map(page))
-          if (page.length < PAGE) break
-        }
-        setWords(all)
-        setChaptered(true)
       } else {
-        // 2b) 10개 미리보기
-        const { data, error: e } = await supabase
-          .from('shared_words')
-          .select('word, meaning_ko, part_of_speech, cefr_level, korean_learner_note')
-          .eq('set_id', set.id)
-          .order('sort_order', { ascending: true })
-          .limit(10)
-        if (cancelled) return
-        if (e) setError('단어를 불러오지 못했어요')
-        else setWords(map(data ?? []))
-        setChaptered(false)
+        setError(null)
+        setWords(out.words)
+        setChaptered(out.chaptered)
       }
+      setRetrying(false)
       setLoading(false)
-    }
-    void run()
+    })
     return () => {
       cancelled = true
     }
-  }, [set])
+  }, [set, retrySeq])
 
   // 진도-aware 완성 추정(F2) — 구독+챕터형(전체 단어 로드)일 때만. 사용자 vocab 단어집합 ∩ 세트.
   useEffect(() => {
@@ -375,9 +419,11 @@ export function VocabSetPreviewModal({
             </div>
           )}
           {error && !loading && (
-            <p role="alert" className="py-6 text-center font-body text-[13px] text-[var(--error-ink)]">
-              {error}
-            </p>
+            <PreviewReadError
+              message={error}
+              retrying={retrying}
+              onRetry={() => setRetry({ set, seq: retrySeq + 1 })}
+            />
           )}
 
           {/* 적응형 완성 플랜(F2) — 시중 고정 30일 대비 개인화 프레이밍 */}
