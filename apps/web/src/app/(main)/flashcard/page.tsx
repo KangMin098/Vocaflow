@@ -34,11 +34,45 @@ export const metadata = {
   title: 'Flashcard',
 }
 
+/**
+ * 신원 조회 — 세션이 없을 뿐(AuthSessionMissingError)이면 비로그인, 그 밖의 오류 · 거부는 「누구인지 모름」.
+ *   모름을 비로그인처럼 빈 큐로 그리면 학습자에게 「복습할 단어가 없다」고 잘못 말한다(plan-actions 와 같은 기준).
+ */
+async function readViewer(client: SupabaseClient<Database>): Promise<{ state: 'user'; id: string } | { state: 'guest' } | { state: 'unavailable' }> {
+  try {
+    const { data, error } = await client.auth.getUser()
+    if (error && error.name !== 'AuthSessionMissingError') return { state: 'unavailable' }
+    return data.user ? { state: 'user', id: data.user.id } : { state: 'guest' }
+  } catch {
+    return { state: 'unavailable' }
+  }
+}
+
+/** 신원을 확인하지 못한 허브 — 큐를 읽지 않고, 같은 화면을 다시 여는 링크만 준다(자동 재시도 없음) */
+function FlashcardHubUnavailable() {
+  return (
+    <div className="mx-auto w-full max-w-3xl px-s-4 py-s-8 lg:px-s-6">
+      <section role="status" className="rounded-xl border border-bd bg-bg px-s-5 py-s-5">
+        <h1 className="font-display text-lg font-semibold text-t1">복습 카드를 불러오지 못했어요</h1>
+        <p className="mt-s-2 break-keep font-body text-sm leading-relaxed text-t2">
+          로그인 상태를 확인하지 못해서 복습할 단어가 있는지 알 수 없어요. 단어가 없다는 뜻은 아니에요 — 잠시 뒤 다시 열어 주세요.
+        </p>
+        <a
+          href="/flashcard"
+          className="mt-s-4 inline-flex min-h-11 items-center rounded-md bg-p px-s-4 font-display text-sm font-semibold text-[var(--on-p)] transition-colors duration-normal hover:bg-p-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-p focus-visible:ring-offset-2"
+        >
+          다시 열기
+        </a>
+      </section>
+    </div>
+  )
+}
+
 export default async function FlashcardHubPage() {
   const client = (await createClient()) as unknown as SupabaseClient<Database>
-  const {
-    data: { user },
-  } = await client.auth.getUser()
+  const viewer = await readViewer(client)
+  if (viewer.state === 'unavailable') return <FlashcardHubUnavailable />
+  const user = viewer.state === 'user' ? { id: viewer.id } : null
 
   const [queue, growth] = await Promise.all([
     user ? fetchSessionQueue(client, user.id) : Promise.resolve(emptySessionQueue()),
