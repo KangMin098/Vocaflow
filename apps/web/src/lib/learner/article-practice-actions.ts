@@ -14,18 +14,34 @@ import { createHash } from 'node:crypto'
 
 import type { SupabaseClient } from '@supabase/supabase-js'
 
-import type { DcpGradeResult } from '@/lib/learner/dcp'
+import type { DcpGradeFailed, DcpGradeOk, DcpGradeResult } from '@/lib/learner/dcp'
 import { createClient } from '@/lib/supabase/server'
 import { reviewedArticleEvidence } from './reviewed-article-evidence'
 
 import {
+  GOAL_REJECTION_COPY,
   checkArticlePracticeAccess,
+  classifyGoalSubmitError,
+  goalEchoMatches,
+  isArticleGoalSelection,
   keepCentralMeaningRows,
   readCentralMeaningChoice,
   toDcpChoiceItem,
+  type ArticleGoalRejection,
+  type ArticleGoalSelection,
   type ArticlePracticeAccess,
   type ArticlePracticeDeps,
 } from './article-practice-contract'
+
+/**
+ * 기사 연습 제출 결과 — 기존 채점 결과에 목표 묶음 상태만 덧붙인다(Core 1).
+ * - 성공 + goalBinding 'confirmed' = 서버가 같은 시도 영수증과 함께 **보낸 그 목표 · 판**을 돌려줬다(그때만 목표를 말한다)
+ * - 성공 + 'unconfirmed' = 채점 · 기록은 됐지만 돌려준 목표가 보낸 것과 다르거나 없다 — 목표를 말하지 않는다
+ * - 실패 + goalRejected = 목표 쪽 거부 · 설치 전 — 서버는 행을 남기지 않는다. 다시 고르게 한다(묶지 않은 제출로 바꾸지 않는다)
+ */
+export type ArticlePracticeGradeResult =
+  | (DcpGradeOk & { goalBinding?: { state: 'confirmed'; goal: ArticleGoalSelection } | { state: 'unconfirmed' } })
+  | (DcpGradeFailed & { goalRejected?: ArticleGoalRejection })
 
 /**
  * 「단어를 몰랐어요」 의 단어 출처 — 서버가 정한다(클라이언트가 기사 · 세트를 지정하지 않는다).
@@ -166,9 +182,14 @@ export async function submitArticlePractice(
   context: ArticlePracticeContext,
   itemId: string,
   answer: { choice?: unknown },
-): Promise<DcpGradeResult> {
+  /** Core 1 — 학습자가 고른 목표 판. 없거나 undefined 면 기존 4인자 제출 그대로(묶지 않음) */
+  goal?: unknown,
+): Promise<ArticlePracticeGradeResult> {
   const choice = readCentralMeaningChoice(answer?.choice)
   if (choice === null) return { ok: false, error: '답을 하나 골라 주세요.' }
+  // 목표를 보냈다면 모양이 정확해야 한다 — 틀린 모양을 「목표 없음」 으로 바꿔 보내지 않는다(RPC 0)
+  const selected = goal === undefined || goal === null ? null : goal
+  if (selected !== null && !isArticleGoalSelection(selected)) return { ok: false, error: GOAL_REJECTION_COPY.invalid, goalRejected: 'invalid' }
   if (!context || typeof context.textId !== 'string' || typeof context.ownerId !== 'string' || !context.ownerId) {
     return { ok: false, error: '이 글의 연습을 지금 열 수 없어요.' }
   }
@@ -184,16 +205,38 @@ export async function submitArticlePractice(
   if (!matchedItem) return { ok: false, error: '이 문항은 지금 이 글의 연습이 아니에요.' }
   // 제출은 서버 wrapper(submit_article_practice, 제안 SQL)가 같은 트랜잭션에서 행을 잠그고 현재성을 다시 본 뒤
   // 기존 grade_dcp_item 에 넘긴다 — 앱의 사전 조회만으로는 조회와 채점 사이 판본 변경을 막지 못한다.
-  const { data, error } = await client.rpc('submit_article_practice', {
+  if (selected === null) {
+    const { data, error } = await client.rpc('submit_article_practice', {
+      p_article_id: access.articleId,
+      p_text_id: access.textId,
+      p_item_id: itemId,
+      p_choice: choice,
+    })
+    if (error) return { ok: false, error: error.message }
+    return withEvidence(readGradeReceipt(data), access.articleId, matchedItem)
+  }
+  // 고른 목표가 있을 때만 — 검토된 wrapper 하나만 부른다. 실패 · 미설치여도 묶지 않은 제출 · 다른 목표로 다시 보내지 않는다(자동 재시도 없음)
+  const { data, error } = await client.rpc('submit_article_practice_with_goal', {
     p_article_id: access.articleId,
     p_text_id: access.textId,
     p_item_id: itemId,
     p_choice: choice,
+    p_goal_id: selected.goalId,
+    p_goal_revision: selected.revision,
   })
-  if (error) return { ok: false, error: error.message }
-  const receipt = readGradeReceipt(data)
+  if (error) {
+    const rejected = classifyGoalSubmitError(error)
+    return rejected ? { ok: false, error: GOAL_REJECTION_COPY[rejected], goalRejected: rejected } : { ok: false, error: error.message }
+  }
+  const receipt = withEvidence(readGradeReceipt(data), access.articleId, matchedItem)
   if (!receipt.ok) return receipt
-  const reviewedEvidence = reviewedArticleEvidence(access.articleId, matchedItem.id, matchedItem.payload.passage)
+  // 같은 응답(같은 시도 영수증)이 보낸 그 목표 · 판을 돌려줄 때만 목표를 말한다
+  return { ...receipt, goalBinding: goalEchoMatches(data, selected) ? { state: 'confirmed', goal: { goalId: selected.goalId, revision: selected.revision } } : { state: 'unconfirmed' } }
+}
+
+function withEvidence(receipt: DcpGradeResult, articleId: string, item: { id: string; payload: { passage: string } }): DcpGradeResult {
+  if (!receipt.ok) return receipt
+  const reviewedEvidence = reviewedArticleEvidence(articleId, item.id, item.payload.passage)
   return reviewedEvidence ? { ...receipt, reviewedEvidence } : receipt
 }
 

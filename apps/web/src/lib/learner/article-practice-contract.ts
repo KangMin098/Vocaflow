@@ -110,3 +110,56 @@ export function toDcpChoiceItem(row: CentralMeaningRow): {
     payload: { passage: row.payload.passage, choices: row.payload.choices, stemKo: row.payload.stem_ko, underline: null, summarySentence: null },
   }
 }
+
+// ── Core 1 (CORE-LEARNING-FIRST-20261102 v1) — 학습자가 고른 읽기 목표 하나에 이 연습의 답을 묶는다 ──
+// 학습자가 **직접 고른** 목표만 보낸다. 최신 목표를 대신 고르지 않고, 목표 달성 · 실력을 말하지 않는다.
+// 서버 wrapper `submit_article_practice_with_goal`(scripts/db/r0-practice-goal-binding · 제안, 미설치일 수 있음)은
+// 고른 목표의 최신 판이 이 판이고 진행 중일 때만 채점 · 기록하며, 아니면 아무 행도 남기지 않고 거부한다.
+
+/** 고른 목표 판 — 서버가 돌려준 goalId(소문자 uuid) · revision(1 이상 정수) 그대로 */
+export interface ArticleGoalSelection {
+  goalId: string
+  revision: number
+}
+
+const GOAL_UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/
+
+/** 선택값 모양 — 정확히 두 키 · 소문자 uuid · 1 이상 정수. 그 밖(문자열 판 · 추가 키 · 대문자)은 거부 */
+export function isArticleGoalSelection(v: unknown): v is ArticleGoalSelection {
+  if (typeof v !== 'object' || v === null || Array.isArray(v)) return false
+  const keys = Object.keys(v).sort()
+  if (keys.length !== 2 || keys[0] !== 'goalId' || keys[1] !== 'revision') return false
+  const g = v as Record<string, unknown>
+  return typeof g.goalId === 'string' && GOAL_UUID.test(g.goalId) && Number.isInteger(g.revision) && (g.revision as number) >= 1
+}
+
+/** 목표 쪽 거부 사유 — 각각 다시 고르게 한다(묶지 않고 보내거나 다른 목표로 바꿔 보내지 않는다) */
+export type ArticleGoalRejection = 'invalid' | 'not_installed' | 'stale' | 'paused' | 'unavailable'
+
+/** 제출 RPC 오류 → 목표 쪽 사유. 목표와 무관한 오류면 null(기존 오류 그대로) */
+export function classifyGoalSubmitError(error: { code?: unknown; message?: unknown } | null | undefined): ArticleGoalRejection | null {
+  if (!error) return null
+  const code = typeof error.code === 'string' ? error.code : ''
+  const message = typeof error.message === 'string' ? error.message : ''
+  // PostgREST: 없는 함수 → PGRST202 / 42883 — 설치 전이다(대신 묶지 않은 제출로 바꾸지 않는다)
+  if (code === 'PGRST202' || code === '42883') return 'not_installed'
+  if (message.includes('Goal revision stale')) return 'stale'
+  if (message.includes('Goal not active')) return 'paused'
+  if (message.includes('Goal not available')) return 'unavailable'
+  return null
+}
+
+/** 서버가 돌려준 goal 이 보낸 선택과 정확히 같은가 — 같을 때만 「이 목표로 기록됨」 을 말한다 */
+export function goalEchoMatches(data: unknown, selection: ArticleGoalSelection): boolean {
+  const goal = (data as { goal?: unknown } | null)?.goal
+  return isArticleGoalSelection(goal) && goal.goalId === selection.goalId && goal.revision === selection.revision
+}
+
+/** 목표 쪽 거부 문구 — 저장되지 않았음을 분명히 하고 다시 고르게 한다 */
+export const GOAL_REJECTION_COPY: Record<ArticleGoalRejection, string> = {
+  invalid: '고른 목표를 확인하지 못했어요. 이 답은 저장되지 않았어요. 목표를 다시 골라 주세요.',
+  not_installed: '목표에 묶어 기록하는 기능이 아직 준비되지 않았어요. 이 답은 저장되지 않았어요. 목표 없이 연습할 수 있어요.',
+  stale: '고른 목표가 그 사이 바뀌었어요. 이 답은 저장되지 않았어요. 목표를 다시 골라 주세요.',
+  paused: '고른 목표가 멈춤 상태예요. 이 답은 저장되지 않았어요. 목표를 다시 골라 주세요.',
+  unavailable: '고른 목표를 지금 쓸 수 없어요. 이 답은 저장되지 않았어요. 목표를 다시 골라 주세요.',
+}
