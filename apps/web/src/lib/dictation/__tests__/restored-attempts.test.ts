@@ -10,7 +10,7 @@ const items: DictationItem[] = ['One two three.', 'Four five.'].map((t, i) => ({
 }))
 const row = (i: number, o: Record<string, unknown> = {}) => ({
   session_id: 's', user_id: 'u', item_idx: i, expected: items[i]!.expectedText, user_input: 'x', accuracy: 50, hints_used: 0, replay_count: 1,
-  skipped: false, word_results: [{ expected: 'One', actual: 'One', status: 'correct', similarity: 1 }], error_tags: [], target_words: items[i]!.targetWords, target_hits: [], ...o,
+  skipped: false, word_results: items[i]!.expectedText.split(' ').map((w) => ({ expected: w, actual: w, status: 'correct', similarity: 1 })), error_tags: [], target_words: items[i]!.targetWords, target_hits: [], ...o,
 })
 const project = (rows: unknown[]) => projectRestoredAttempts(rows, items, 's', 'u')
 
@@ -46,12 +46,29 @@ describe('projectRestoredAttempts', () => {
     ['다른 세션 행', [row(0, { session_id: 'z' })], 'mismatch'],
     ['다른 주인 행', [row(0, { user_id: 'v' })], 'mismatch'],
     ['앞 문항 빈칸', [row(1)], 'gap'],
+    // T-0429 F01 — 채점한 시도의 정렬이 타깃을 덮지 못하면(비었음 · 타깃 토큰 없음) 그 타깃의 등급을 모른다
+    ['채점 시도 · 정렬 비었음', [row(0, { word_results: [] })], 'mismatch'],
+    ['채점 시도 · 정렬에 타깃 토큰 없음', [row(0, { word_results: [{ expected: 'One', actual: 'One', status: 'correct', similarity: 1 }] })], 'mismatch'],
   ]
   for (const [name, rows, reason] of cases) {
     it(`${name} → 거부(${reason})`, () => {
       expect(project(rows)).toEqual({ ok: false, reason })
     })
   }
+})
+
+describe('projectRestoredAttempts — 정렬 요구의 경계(T-0429 F01)', () => {
+  it('건너뛴 시도는 정렬이 비어도 받는다(기존 Again 의미)', () => {
+    expect(project([row(0, { skipped: true, accuracy: 0, word_results: [] })]).ok).toBe(true)
+  })
+  it('틀리게 쓴 정렬도 타깃 토큰이 있으면 받는다(채점 사실이 있다)', () => {
+    const wr = items[0]!.expectedText.split(' ').map((w) => ({ expected: w, actual: 'x', status: 'wrong', similarity: 0 }))
+    expect(project([row(0, { word_results: wr, accuracy: 0 })]).ok).toBe(true)
+  })
+  it('문장에 없는 타깃(원래도 채점 안 함)은 정렬을 요구하지 않는다', () => {
+    const odd: DictationItem[] = [{ ...items[0]!, targetWords: ['zebra'] }, items[1]!]
+    expect(projectRestoredAttempts([row(0, { target_words: ['zebra'], word_results: [] })], odd, 's', 'u').ok).toBe(true)
+  })
 })
 
 describe('unknownHintTargets', () => {

@@ -10,6 +10,8 @@
 //   - 한 행이라도 못 믿으면(형태 불량 · 범위 밖 · 중복 · 자료 불일치 · 앞 문항이 빈 채 뒤 문항만 있음) 전체를 쓰지 않는다.
 //     조용히 빼거나 0 으로 세면 결과가 다시 틀어진다 — 호출부는 unavailable 로 닫는다.
 
+import { scoreSentence } from './scoring'
+import { evaluateTargets } from './targets'
 import type { DictationItem, WordResult } from './types'
 
 /** 저장된 시도 한 행 — DB 에 실제로 남은 값만 */
@@ -54,6 +56,17 @@ function isWordResult(v: unknown): v is WordResult {
   )
 }
 
+/**
+ * 저장된 정렬이 이 문항의 타깃을 채점할 수 있는가 — 정답 문장 자체의 정렬로 채점되는 타깃(문장에 실제로 있는 타깃)은
+ * 저장된 정렬로도 채점돼야 한다. 문장에 없는 타깃(데이터 불일치 · graded:false)은 원래도 채점하지 않으므로 요구하지 않는다.
+ */
+function alignmentCoversTargets(item: DictationItem, stored: WordResult[]): boolean {
+  const base = { expected: item.expectedText, targetWords: item.targetWords, targetForms: item.targetForms ?? {}, hintsUsed: 0, maxHintLevel: 0, replayCount: 0, skipped: false }
+  const reference = evaluateTargets({ ...base, wordResults: scoreSentence(item.expectedText, item.expectedText, 'strict').wordResults })
+  const fromStored = evaluateTargets({ ...base, wordResults: stored })
+  return reference.every((ref, i) => !ref.graded || fromStored[i]?.graded === true)
+}
+
 function sameList(a: string[], b: string[]): boolean {
   return a.length === b.length && a.every((x, i) => x === b[i])
 }
@@ -91,6 +104,11 @@ export function projectRestoredAttempts(
     if (!Array.isArray(r.word_results) || !r.word_results.every(isWordResult)) return { ok: false, reason: 'malformed' }
     if (!isStrArr(r.error_tags) || !isStrArr(r.target_words) || !isStrArr(r.target_hits)) return { ok: false, reason: 'malformed' }
     if (!sameList(r.target_words, item.targetWords)) return { ok: false, reason: 'mismatch' }
+    // 채점한 시도는 타깃 정렬 사실이 있어야 한다(T-0429 F01) — 정렬이 비었거나 타깃 토큰이 빠지면 그 타깃의 이번 등급을 모른다.
+    //   그대로 받으면 그 타깃이 「채점 안 됨」으로 빠지고, 뒤에서 같은 낱말을 맞힌 높은 등급이 세션 최저로 남는다. 등급을 지어내지 않고 거부한다.
+    if (!r.skipped && item.targetWords.length > 0 && !alignmentCoversTargets(item, r.word_results as WordResult[])) {
+      return { ok: false, reason: 'mismatch' }
+    }
     out.push({
       itemIdx: idx,
       userInput: r.user_input,

@@ -1,0 +1,17 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+◇ injected env (0) from ..\..\.env.local // tip: ◈ encrypted .env [www.dotenvx.com]
+◇ injected env (0) from .env.local // tip: ⌘ override existing { override: true }
+
+[7m[1m[36m RUN [39m[22m[27m [36mv1.6.1[39m [90mD:/workspace/vocaflow-dictation-restored-summary/apps/web[39m
+
+ [32m✓[39m src/components/dictation/__tests__/session-restore-retry.test.tsx [2m ([22m[2m18 tests[22m [2m|[22m [33m1 skipped[39m[2m)[22m[33m 4277[2mms[22m[39m
+ [32m✓[39m src/hooks/dictation/__tests__/restored-summary.test.tsx [2m ([22m[2m26 tests[22m[2m)[22m[33m 6929[2mms[22m[39m
+ [32m✓[39m src/lib/dictation/__tests__/restore-read-failure.test.ts [2m ([22m[2m11 tests[22m[2m)[22m[90m 11[2mms[22m[39m
+ [32m✓[39m src/lib/dictation/__tests__/restored-attempts.test.ts [2m ([22m[2m24 tests[22m[2m)[22m[90m 28[2mms[22m[39m
+ [32m✓[39m src/lib/dictation/__tests__/session-summary.test.ts [2m ([22m[2m5 tests[22m[2m)[22m[90m 9[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m5 passed[39m[22m[90m (5)[39m
+[2m      Tests [22m [1m[32m83 passed[39m[22m[2m | [22m[33m1 skipped[39m[90m (84)[39m
+[2m   Start at [22m 22:46:53
+[2m   Duration [22m 16.90s[2m (transform 415ms, setup 1ms, collect 1.79s, tests 11.25s, environment 1ms, prepare 1.25s)[22m
+

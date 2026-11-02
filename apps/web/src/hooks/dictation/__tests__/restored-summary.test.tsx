@@ -292,6 +292,35 @@ describe('합친 집계의 나머지 사실', () => {
   })
 })
 
+describe('T-0429 F01 — 채점 시도의 정렬이 빠지면 반복 타깃의 높은 등급이 세션 최저를 가리지 못한다', () => {
+  for (const [name, wr] of [
+    ['정렬 비었음', []],
+    ['정렬에 타깃(Alpha) 토큰 없음', [{ expected: 'came', actual: 'came', status: 'correct', similarity: 1 }]],
+  ] as const) {
+    it(`저장 0번(alpha · 힌트 0 · ${name}) → unavailable · 뒤 문항의 alpha 를 맞혀 FSRS 4 로 보낼 길이 없다 · 쓰기 0`, async () => {
+      // 2번 문항이 alpha 를 다시 담는다(반복 타깃). 고치기 전에는 복원이 통과해 2번을 맞히면 alpha=4 가 남았다.
+      await fixture(OK(sessionRow(3)), OK([{ ...att(0), word_results: wr }, att(1)]))
+      await mount()
+      expect(await h()).toMatchObject({ status: 'unavailable', index: null })
+      await act('submitAnswer', TEXTS[2]!, 1000)
+      await act('next')
+      const w = await writes()
+      expect(w).toEqual([])
+      expect(w.some((x) => x.op === 'fsrs')).toBe(false)
+    })
+  }
+
+  it('대조: 같은 반복 타깃이라도 저장 정렬이 온전하면 복원 · 완주 · alpha 는 저장 등급(4)과 새 등급의 최저', async () => {
+    await fixture(OK(sessionRow(3)), OK([att(0, { acc: 0 }), att(1)]))
+    await mount()
+    expect(await h()).toMatchObject({ status: 'ready', index: 2 })
+    await answer(TEXTS[2]!)
+    const c = await completion()
+    // 저장 0번은 alpha 를 틀렸다(wrong → Again 1) — 뒤의 정답 4 가 그것을 가리지 않는다
+    expect(c.fsrs.alpha).toBe(1)
+  })
+})
+
 describe('못 믿을 저장 시도 → unavailable · 세션 · 캐시 · 쓰기 0', () => {
   const bad: Array<[string, unknown]> = [
     ['형태 불량(정확도 없음)', OK([{ ...att(0), accuracy: null }])],
