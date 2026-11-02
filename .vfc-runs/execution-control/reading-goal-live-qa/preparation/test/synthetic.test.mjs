@@ -46,6 +46,7 @@ function world(o = {}) {
       unblockedAnalytics: () => leaked,
       close: () => closed.push(acct),
       freshLogin: async () => o.loginFail !== acct,
+      sessionMarginMinutes: async () => o.margin?.[acct] ?? 55,
       navigate: async () => {
         if (o.navigateBeforeArm === acct) {
           /* 이미 nav 됨 */
@@ -92,6 +93,8 @@ test('정상 흐름 — A 3행 · B 0행 · 분석 탐색 전 차단 · 완료',
   assert.equal(r.analytics.A.blocked, 2)
   assert.equal(r.analytics.unblockedAnalytics, 0)
   assert.equal(r.authEffects.serverSideAuditEffects, 'UNKNOWN_NOT_OBSERVABLE')
+  assert.deepEqual(r.counters.confirmed, { create: 1, pause: 1, resume: 1 })
+  assert.equal(r.counters.uncertain, 0)
   assert.deepEqual(closed.sort(), ['A', 'B'])
   terminalOk(r)
 })
@@ -118,7 +121,7 @@ test('A 에 기존 C-RD1 목표 → 만들기 전 정지(기존 목표를 바꾸
   const r = await runFlow(d, cfg())
   assert.equal(r.stopReason, 'a_existing_goal')
   assert.equal(ledger.A.length, 1)
-  assert.equal(r.counters.sends.create, 0)
+  assert.equal(r.counters.attempted.create, 0)
   terminalOk(r)
 })
 
@@ -137,7 +140,7 @@ test('중복 전송 · 결과 불명 · 충돌 → 그 자리 정지, 다시 보
     assert.equal(r.pass, false)
     assert.equal(r.phasesCompleted.length, phasesBefore)
     assert.ok(!r.phasesCompleted.includes('verify'))
-    const sent = r.counters.sends
+    const sent = r.counters.attempted
     assert.ok(sent.create <= 2 && sent.pause <= 1 && sent.resume <= 1)
     terminalOk(r)
   }
@@ -187,4 +190,17 @@ test('원본 고정 — 실제 SQL sha 와 다르면 정지 · 예산 검사 단
   const bad = { ...finalPin, files: { ...finalPin.files, 'supabase/migrations/20261101235535_r0_reading_goal_revision.sql': '1'.repeat(64) } }
   assert.ok(checkSourcePin(bad, { commit: bad.commit, files: bad.files }).problems.includes('sql_pin_not_approved_sha'))
   assert.deepEqual(checkBudget({ A: 0, B: 0 }, { A: 4, B: 0 }, 3).problems, ['a_over_budget', 'a_count_unexpected'])
+})
+
+test('결과 불명 전송은 confirmed 가 아니라 uncertain 으로 센다 · 세션 여유 부족은 쓰기 전 정지', async () => {
+  const u = await runFlow(world({ pause: 'unconfirmed' }).d, cfg())
+  assert.deepEqual(u.counters.confirmed, { create: 1, pause: 0, resume: 0 })
+  assert.equal(u.counters.attempted.pause, 1)
+  assert.equal(u.counters.uncertain, 1)
+  const w = world({ margin: { A: 5 } })
+  const m = await runFlow(w.d, cfg())
+  assert.equal(m.stopReason, 'session_margin_insufficient_a')
+  assert.equal(w.ledger.A.length, 0)
+  terminalOk(u)
+  terminalOk(m)
 })

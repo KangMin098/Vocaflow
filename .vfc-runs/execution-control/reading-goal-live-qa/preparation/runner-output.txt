@@ -3,14 +3,20 @@
   "phase": "preflight",
   "result": "stopped",
   "stopReason": "approval_not_bound",
-  "startedAt": "2026-11-02T00:53:42.979Z",
-  "endedAt": "2026-11-02T00:53:42.979Z",
+  "startedAt": "2026-11-02T01:17:39.794Z",
+  "endedAt": "2026-11-02T01:17:39.795Z",
   "counters": {
-    "sends": {
+    "attempted": {
       "create": 0,
       "pause": 0,
       "resume": 0
     },
+    "confirmed": {
+      "create": 0,
+      "pause": 0,
+      "resume": 0
+    },
+    "uncertain": 0,
     "logins": {
       "A": 0,
       "B": 0
@@ -25,14 +31,16 @@
       "A": 0,
       "B": 0
     },
-    "refreshObserved": null,
-    "tokenRotationObserved": null,
+    "sessionMarginMinutes": {},
+    "refreshObserved": "UNKNOWN",
+    "tokenRotationObserved": "UNKNOWN",
+    "refreshGrantRequests": null,
     "serverSideAuditEffects": "UNKNOWN_NOT_OBSERVABLE"
   },
   "unknowns": [
     "server_side_auth_audit",
     "middleware_cookie_refresh_db_effect",
-    "trigger_side_effects_beyond_ledger"
+    "applied_db_catalog_beyond_migration"
   ],
   "phasesCompleted": [],
   "pass": false,

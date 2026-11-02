@@ -1,0 +1,25 @@
+{
+  "$comment": "승인 마이그레이션 원문에서 읽기 전용으로 도출한 스키마 — 실제 적용 DB 카탈로그가 아니다(DB 접근 없음 → applied_catalog=UNKNOWN).",
+  "source": "supabase/migrations/20261101235535_r0_reading_goal_revision.sql",
+  "source_sha256": "11ac517186b7ab2b804c85987fc595f70bf8eef707980afb9cdb2f747088e9cb",
+  "applied_catalog": "UNKNOWN",
+  "table": {
+    "name": "public.reading_goal_revision",
+    "columns": ["id bigint identity pk", "user_id uuid not null → auth.users on delete cascade", "goal_id uuid not null", "revision int not null ≥1", "previous_revision int", "template_id text = 'C-RD1'", "template_version int = 1", "action text in (create,pause,resume)", "lifecycle text in (active,paused)", "recorded_at timestamptz default now()", "request_key uuid not null"],
+    "unique": ["(user_id, request_key)", "(goal_id, revision)"],
+    "checks": ["reading_goal_revision_chain", "reading_goal_revision_lifecycle"],
+    "index": "reading_goal_revision_user (user_id, goal_id, revision)",
+    "rls": "enabled; policy reading_goal_revision_own_select: select to authenticated using user_id = auth.uid()",
+    "grants": "revoke all from public/anon/authenticated/service_role; grant select to authenticated"
+  },
+  "triggers_in_migration": ["reading_goal_revision_append_only BEFORE UPDATE OR DELETE → raise 42501 (allows only auth.users cascade delete)"],
+  "insert_side_effects_in_migration": "none (no AFTER/INSERT trigger defined in this file)",
+  "triggers_outside_migration": "UNKNOWN (applied catalog not read)",
+  "functions": [
+    "reading_goal_append(uuid,text,uuid,integer,text,integer) → jsonb · plpgsql security definer · grant execute authenticated",
+    "reading_goal_load() → jsonb · stable security invoker · grant execute authenticated",
+    "reading_goal_status_by_request_key(uuid) → jsonb · stable security invoker · grant execute authenticated",
+    "reading_goal_revision_json(reading_goal_revision) → jsonb · grant execute authenticated",
+    "reading_goal_append_only() → trigger · no execute grant"
+  ]
+}
