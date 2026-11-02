@@ -185,6 +185,14 @@ export function ReadingUniverse({
     }, 250)
   }
 
+  // T-0451 — 키보드로 학습 단어 카드를 연다(Enter · Space). 명시적인 누름이라 마우스 머무름의 250ms 지연 없이 바로 연다.
+  //   마우스 경로(hover · click · 지연)는 그대로다. 지원 토큰과 같은 방식(role=button · tabIndex 0)으로 학습 단어마다 Tab 자리 하나.
+  const openWordNow = (word: Word, el: HTMLElement, illustrationUrl?: string) => {
+    if (hoverTimerRef.current) clearTimeout(hoverTimerRef.current)
+    setActiveWordId(word.id)
+    onWordHover(word, el.getBoundingClientRect(), illustrationUrl)
+  }
+
   const handleWordLeave = () => {
     if (hoverTimerRef.current) clearTimeout(hoverTimerRef.current)
   }
@@ -411,10 +419,19 @@ export function ReadingUniverse({
                       <span
                         key={partIdx}
                         data-word={word.id}
-                        className={`relative cursor-help transition-colors duration-[var(--dur-fast)] hover:bg-[rgba(59,130,246,0.10)] ${statusClass} `}
+                        role="button"
+                        tabIndex={0}
+                        aria-label={`${word.text} — 기억 카드 열기`}
+                        className={`relative cursor-help transition-colors duration-[var(--dur-fast)] hover:bg-[rgba(59,130,246,0.10)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--p)] ${statusClass} `}
                         onMouseEnter={(e) => handleWordEnter(word, e, illus?.url)}
                         onMouseLeave={handleWordLeave}
                         onClick={(e) => handleWordEnter(word, e, illus?.url)}
+                        onKeyDown={(e) => {
+                          if (e.key === 'Enter' || e.key === ' ') {
+                            e.preventDefault()
+                            openWordNow(word, e.currentTarget, illus?.url)
+                          }
+                        }}
                       >
                         {word.text}
                       </span>
