@@ -1,0 +1,41 @@
+{
+  "$comment": "제안 범위 — 승인 아님. 이 계약(T-0384)은 실행을 허가하지 않는다. 실제 실행은 Root 준비 수락 → 사용자의 새 승인(이 파일 sha256 + 실행 SHA 결속) 뒤 한 번만.",
+  "contract": "R0-READING-GOAL-LIVE-QA-PREP-20261102 v1",
+  "status": "PROPOSED_NOT_APPROVED",
+  "source_pin": "source-pin.json (provisional until T-0381/T-0382 accepted)",
+  "approved_sql_sha256": "11ac517186b7ab2b804c85987fc595f70bf8eef707980afb9cdb2f747088e9cb",
+  "approved_sql_scope_note": "grant 11ac5171 is DDL-only and does not authorize QA rows",
+  "accounts": {
+    "config_file": "D:/workspace/Vocaflow-AI-Control/.env.lcp-story-dev-e2e.local",
+    "A": "VFC_STORY_DEV_LEARNER_A_* (existing synthetic QA learner)",
+    "B": "VFC_STORY_DEV_LEARNER_B_* (existing synthetic QA learner)",
+    "login": "normal password login, fresh, once per account, separate sealed browser contexts; no stored/old tokens; no signOut/revoke"
+  },
+  "budget": {
+    "A_new_reading_goal_revision_rows": 3,
+    "B_new_reading_goal_revision_rows": 0,
+    "other_app_table_writes": 0,
+    "updates_or_deletes": 0,
+    "cleanup": "none (append-only ledger; rows remain)"
+  },
+  "flow": ["A create", "A reload/read", "A pause", "A resume", "A reload/history (create,pause,resume; revision 3, active)", "B own load: A goal absent", "B status_by_request_key(A key) = absent (not unavailable)", "B fresh context display contains no A content"],
+  "stop_before_write": ["source pin mismatch or provisional", "scope mismatch", "approval not bound to execution SHA", "A already has a C-RD1 goal (do not modify it)", "unknown trigger effects", "login failure"],
+  "stop_without_resend": ["duplicate send", "unconfirmed/uncertain save", "conflict", "replayed", "invalid", "signed_out", "any unexpected error"],
+  "retry_policy": "none — no retry, no rearm, no new request key after an attempted write",
+  "analytics": {
+    "policy": "block before first navigation in each context: /api/analytics/event (fetch + sendBeacon) and posthog hosts; record blocked counts; production telemetry code unchanged",
+    "target_funnel_rows_from_observed_lane": 0,
+    "not_claimed": "server effects not visible to the browser"
+  },
+  "auth_effects_explicit": {
+    "expected": ["2 password sign-ins (A,B) → Auth session + refresh token rows, last_sign_in_at update, Auth audit log entries"],
+    "possible": ["middleware getUser() refresh/rotation of session cookies within the run window", "browser supabase client autoRefreshToken refresh"],
+    "not_assumed_zero": true,
+    "note": "autoRefreshToken:false on a Node client proves nothing about browser/middleware refresh",
+    "run_window_max_minutes": 10,
+    "session_expiry_margin_min_minutes": 30,
+    "recorded": "observable Auth metadata only (refresh/rotation observed booleans); server audit = UNKNOWN"
+  },
+  "public_evidence": "sanitized terminal only — no ids, emails, cookies, tokens or raw response bodies",
+  "not_claimed": ["Auth/RLS/PostgREST/Next PASS from synthetic doubles", "in-flight SIGNED_IN switching (only separate contexts)", "learning effect"]
+}

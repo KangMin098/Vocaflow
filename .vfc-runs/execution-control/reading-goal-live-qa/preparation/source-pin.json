@@ -1,0 +1,33 @@
+{
+  "$comment": "T-0384 준비 원본 고정 — PROVISIONAL. 최종 고정은 T-0381 · T-0382 수락 뒤 그 커밋으로 다시 계산한다. provisional=true 인 동안 checkSourcePin 은 항상 STOP 이다.",
+  "contract": "R0-READING-GOAL-LIVE-QA-PREP-20261102 v1",
+  "commit": "8ab2ad3b5bf04a79fd7ae428b70f70ce65a338e9",
+  "provisional": true,
+  "hash_basis": "git blob content at commit (git show <commit>:<path> | sha256)",
+  "files": {
+    "apps/web/src/lib/learner/reading-goals/types.ts": "cf81f01b58296d0cd030e926d53c1cf666bbe3683fdf34000ad262f8fd1b0638",
+    "apps/web/src/lib/learner/reading-goals/controller.ts": "79a65abd4a4930bad290f2cf70e9c3c11c8320af559244f2fa545e8941bb1a3f",
+    "apps/web/src/lib/learner/reading-goals/validation.ts": "6894f5e831f12c30e9a83e640079199834aacce8ba21b6d10dcb1a15c226b9de",
+    "apps/web/src/lib/learner/reading-goals/template.ts": "00dba93df979b8c676bf7f149b803c9f3f3562992babd481317256c6789d2a31",
+    "apps/web/src/components/library/browse/SavedReadingGoals.tsx": "d6d8e7c6776ac832d36904e87902581dc2c01f675df0a2fd5fea044a47b193fd",
+    "supabase/migrations/20261101235535_r0_reading_goal_revision.sql": "11ac517186b7ab2b804c85987fc595f70bf8eef707980afb9cdb2f747088e9cb",
+    "apps/web/src/components/layout/ScreenViewTracker.tsx": "942f679069cc17ce5f0d25cf1b526618367c2b1fd37ff863a47f8d79c3566013",
+    "apps/web/src/lib/analytics/client.ts": "29f4aa0611a7ec7cdc769a5d69a3e16d25ce4eb39add307416d19ed10f88a681",
+    "apps/web/src/middleware.ts": "c5cd06c6e60a146438e16679d7db22ca0cb9a6c4a7df84f4467ad8490aa813e9",
+    "apps/web/src/app/(main)/layout.tsx": "ab27f6bfb7fc0e4fb6b12c7fcda100e745d16843b852c7de29892886c1270fd8",
+    "apps/web/src/app/(main)/library/page.tsx": "8613f06bde0dd3f11c1ca3d4f53b2396899c098a2183f134bc177d39f906fdfb"
+  },
+  "required": [],
+  "unresolved_bindings": [
+    "served page that mounts SavedReadingGoals (at 8ab2ad3b no route imports it)",
+    "server ReadingGoalPort adapter / actions that call reading_goal_append · reading_goal_load · reading_goal_status_by_request_key after getUser",
+    "UI selectors for create-confirm · pause · resume (only data-reading-goals={view} observed at 8ab2ad3b)",
+    "schema metadata snapshot of the applied DB (read-only, at final pin)"
+  ],
+  "observed_at_pin": {
+    "rpc_names_in_sql": ["reading_goal_append(uuid,text,uuid,integer,text,integer)", "reading_goal_load()", "reading_goal_status_by_request_key(uuid)"],
+    "table": "public.reading_goal_revision (append-only trigger; unique(user_id,request_key); select to authenticated)",
+    "analytics_paths": ["/api/analytics/event (fetch + navigator.sendBeacon via lib/analytics/client.ts)", "posthog-js (dynamic import, api_host from env)"],
+    "middleware_auth": "supabase.auth.getUser() on every matched request — may refresh/rotate session cookies"
+  }
+}
