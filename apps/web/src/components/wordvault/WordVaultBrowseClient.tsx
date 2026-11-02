@@ -279,6 +279,52 @@ export function WordVaultBrowseClient({
     return () => { alive = false }
   }, [scriptFilter, membershipPayload])
 
+  // 조회에 실패한 **지금 세트**를 같은 조건 그대로 다시 읽는다(학습자가 누를 때만 — 자동 재시도 없음).
+  //   응답은 시작 때의 필터 · 실패 응답 객체가 지금도 그대로일 때만 적용한다 — 세트 A→B, 서버 새 prop, 언마운트 뒤 늦은 응답은 버린다.
+  //   필터 세대는 필터가 바뀔 때마다 렌더 중에 올린다 — A→B→A 로 같은 실패 응답이 남아 있어도 옛 다시 읽기는 새 A 세대에 들어오지 않는다.
+  const liveRef = useRef({ filter: scriptFilter, payload: membershipPayload, mounted: true, gen: 0 })
+  liveRef.current = {
+    filter: scriptFilter,
+    payload: membershipPayload,
+    mounted: liveRef.current.mounted,
+    gen: liveRef.current.filter === scriptFilter ? liveRef.current.gen : liveRef.current.gen + 1,
+  }
+  useEffect(() => {
+    liveRef.current.mounted = true
+    return () => { liveRef.current.mounted = false }
+  }, [])
+  const [membershipRetry, setMembershipRetry] = useState<{ failed: SetMembershipPayload; phase: 'pending' | 'failed' } | null>(null)
+  // 같은 프레임의 두 번째 클릭 · Enter · Space 는 state 가 바뀌기 전에 온다 — 진행 중인 실패 응답 객체로 막는다
+  const retryInflight = useRef<SetMembershipPayload | null>(null)
+  const retryMembership = useCallback(() => {
+    const failed = liveRef.current.payload
+    if (!failed || !('error' in failed) || liveRef.current.filter !== `set:${failed.setId}` || retryInflight.current === failed) return
+    retryInflight.current = failed
+    const setId = failed.setId
+    const gen = liveRef.current.gen
+    const current = () => liveRef.current.mounted && liveRef.current.gen === gen && liveRef.current.payload === failed && liveRef.current.filter === `set:${setId}`
+    setMembershipRetry({ failed, phase: 'pending' })
+    let call: Promise<SetMembershipPayload | null>
+    try {
+      call = fetchMembershipRef.current(`set:${setId}`)
+    } catch (e) {
+      call = Promise.reject(e)
+    }
+    call.then(
+      (r) => {
+        if (retryInflight.current === failed) retryInflight.current = null
+        if (!current()) return
+        setMembershipRetry(null)
+        setMembershipPayload(r ?? { setId, words: [] })
+      },
+      () => {
+        if (retryInflight.current === failed) retryInflight.current = null
+        if (!current()) return
+        setMembershipRetry({ failed, phase: 'failed' })
+      },
+    )
+  }, [])
+
   // 필터 변경 시 선택 초기화
   useEffect(() => {
     setSelectedIds(new Set())
@@ -317,11 +363,36 @@ export function WordVaultBrowseClient({
         />
       )}
       {!mapBack && storyReturn}
-      {membership && 'error' in membership && scriptFilter === `set:${membership.setId}` && (
-        <p role="status" data-testid="vocab-set-membership-failed" className="mx-auto max-w-[960px] break-keep px-s-4 pt-s-3 font-body text-[13px] text-t2">
-          이 단어장의 낱말 목록을 확인하지 못해, 이 단어장에서 저장한 단어만 보여요. 다른 곳에서 먼저 모은 같은 낱말은 빠졌을 수 있어요.
-        </p>
-      )}
+      {membership && 'error' in membership && scriptFilter === `set:${membership.setId}` && (() => {
+        // 이 다시 읽기 상태는 지금 보이는 실패 응답 그 객체에만 속한다(세트 · 서버 prop 이 바뀌면 사라진다)
+        const retry = membershipRetry && membershipRetry.failed === membershipPayload ? membershipRetry : null
+        const pending = retry?.phase === 'pending'
+        return (
+          <div className="mx-auto flex max-w-[960px] flex-col gap-2 px-s-4 pt-s-3" data-testid="vocab-set-membership-partial">
+            <p role="status" data-testid="vocab-set-membership-failed" className="m-0 break-keep font-body text-[13px] text-t2">
+              이 단어장의 낱말 목록을 확인하지 못해, 이 단어장에서 저장한 단어만 보여요. 다른 곳에서 먼저 모은 같은 낱말은 빠졌을 수 있어요.
+            </p>
+            <div className="flex flex-wrap items-center gap-3">
+              <button
+                type="button"
+                data-testid="vocab-set-membership-retry"
+                onClick={() => {
+                  if (!pending) retryMembership()
+                }}
+                // 진행 중에는 disabled 대신 aria-disabled — 초점이 남아 결과 뒤 바로 다시 쓸 수 있다
+                aria-disabled={pending || undefined}
+                aria-busy={pending || undefined}
+                className="inline-flex min-h-[44px] items-center rounded-[var(--r-md)] border border-[var(--bd)] bg-[var(--bg)] px-4 font-display text-[13px] font-[700] text-[var(--t1)] transition-colors hover:bg-[var(--bg2)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--p)] focus-visible:ring-offset-2 aria-disabled:cursor-default aria-disabled:opacity-70 motion-reduce:transition-none"
+              >
+                {pending ? '낱말 목록 다시 읽는 중' : '이 단어장 낱말 목록 다시 읽기'}
+              </button>
+              <span role="status" aria-live="polite" data-testid="vocab-set-membership-retry-status" className="break-keep font-body text-[12.5px] text-t2">
+                {pending ? '같은 단어장을 다시 읽고 있어요. 검색 · 난이도 · 가리기는 그대로예요.' : retry?.phase === 'failed' ? '이번에도 읽지 못했어요. 지금 목록은 일부일 수 있어요. 다시 시도할 수 있어요.' : ''}
+              </span>
+            </div>
+          </div>
+        )
+      })()}
     <>
       <ResourceContext
         resource={

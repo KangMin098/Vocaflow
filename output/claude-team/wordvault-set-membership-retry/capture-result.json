@@ -1,0 +1,169 @@
+{
+  "task": "T-0392",
+  "source": {
+    "path": "apps/web/src/components/wordvault/WordVaultBrowseClient.tsx",
+    "sha256": "28d0bcc9ae7b4e556c995a9db47f500f7419cbbdc8467102ff7fee2dadebfbb4"
+  },
+  "doubles": [
+    "next/navigation",
+    "next/link",
+    "@/lib/wordvault/set-membership-actions",
+    "@/lib/supabase/client",
+    "@/lib/srs/flush-actions",
+    "fetchMembership (deferred)"
+  ],
+  "live_auth": false,
+  "db": 0,
+  "network_external": 0,
+  "results": [
+    {
+      "width": 1280,
+      "name": "실패(부분): 일부만 · 다시 읽기 버튼",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "width": 1280,
+      "name": "실패: 버튼 초점 보임 · ≥44px",
+      "pass": true,
+      "detail": "{\"h\":44,\"focused\":true,\"ring\":true}"
+    },
+    {
+      "width": 1280,
+      "name": "실패: 가로 넘침 0",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "width": 1280,
+      "name": "진행 중: Enter·Space → 조회 1 · 초점 유지 · aria-busy",
+      "pass": true,
+      "detail": "{\"h\":44,\"focused\":true,\"ring\":true}"
+    },
+    {
+      "width": 1280,
+      "name": "다시 실패: 부분 유지 · 「이번에도 읽지 못했어요」 · 초점 유지",
+      "pass": true,
+      "detail": "이번에도 읽지 못했어요. 지금 목록은 일부일 수 있어요. 다시 시도할 수 있어요."
+    },
+    {
+      "width": 1280,
+      "name": "다시 실패: 가로 넘침 0",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "width": 1280,
+      "name": "회복: 정본 전체(1·2·3) · 실패 안내 사라짐 · 이동 0",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "width": 1280,
+      "name": "회복: 가로 넘침 0",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "width": 1280,
+      "name": "페이지 오류 0",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "width": 1440,
+      "name": "실패(부분): 일부만 · 다시 읽기 버튼",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "width": 1440,
+      "name": "실패: 버튼 초점 보임 · ≥44px",
+      "pass": true,
+      "detail": "{\"h\":44,\"focused\":true,\"ring\":true}"
+    },
+    {
+      "width": 1440,
+      "name": "실패: 가로 넘침 0",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "width": 1440,
+      "name": "진행 중: Enter·Space → 조회 1 · 초점 유지 · aria-busy",
+      "pass": true,
+      "detail": "{\"h\":44,\"focused\":true,\"ring\":true}"
+    },
+    {
+      "width": 1440,
+      "name": "다시 실패: 부분 유지 · 「이번에도 읽지 못했어요」 · 초점 유지",
+      "pass": true,
+      "detail": "이번에도 읽지 못했어요. 지금 목록은 일부일 수 있어요. 다시 시도할 수 있어요."
+    },
+    {
+      "width": 1440,
+      "name": "다시 실패: 가로 넘침 0",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "width": 1440,
+      "name": "회복: 정본 전체(1·2·3) · 실패 안내 사라짐 · 이동 0",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "width": 1440,
+      "name": "회복: 가로 넘침 0",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "width": 1440,
+      "name": "페이지 오류 0",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "width": "all",
+      "name": "외부 요청 0",
+      "pass": true,
+      "detail": "external=0"
+    }
+  ],
+  "pass": true,
+  "screenshots": [
+    {
+      "file": "pc1280-1-partial-focus.png",
+      "sha256": "f3686fdb24c03a1eca35a1571a5d9f97560a72f35181281c314c82c894609580"
+    },
+    {
+      "file": "pc1280-2-pending.png",
+      "sha256": "d3d4f611cf46e1203dd8349f094bc98e42e6d8f2670d2c5c69b6157ac9b1e11a"
+    },
+    {
+      "file": "pc1280-3-failed-again.png",
+      "sha256": "0a5f95ae9f889c376b6bbb3b9e2cb919aabf119b26589f4f4a54e4c3b338e871"
+    },
+    {
+      "file": "pc1280-4-recovered.png",
+      "sha256": "f2bd31e7fcd3ce8a5f45cb90c95f83fd41d0056aca8ec14f2cc2bd45b4d889b2"
+    },
+    {
+      "file": "pc1440-1-partial-focus.png",
+      "sha256": "fc58e0f17ba2ecc75049ea858c70e110abeb3e50413ef81416bd38b23cf0c3e4"
+    },
+    {
+      "file": "pc1440-2-pending.png",
+      "sha256": "f6f496f437ab4d0f6aff093610b3ec294545313c5ebe2d47c6d9c4b3623afb8c"
+    },
+    {
+      "file": "pc1440-3-failed-again.png",
+      "sha256": "bb82b5cb607ac0ba00dba5df9fefb8d58eb5918bb21380d6ef3f2877658f131b"
+    },
+    {
+      "file": "pc1440-4-recovered.png",
+      "sha256": "6e02854b89fcc4ef0a47aed38d01842202f3cf581be5fc0b24c9e02d589cee0e"
+    }
+  ]
+}
