@@ -90,7 +90,7 @@ export function LegalPage({ title, intro, effectiveDate, version, sections }: Le
                   key={s.id}
                   href={`#${s.id}`}
                   aria-current={activeId === s.id ? 'location' : undefined}
-                  className={`block py-1 font-body text-[12px] leading-snug transition-colors duration-[var(--dur-normal)] ${
+                  className={`flex min-h-[44px] items-center rounded-[var(--r-sm)] py-1 font-body text-[12px] leading-snug transition-colors duration-[var(--dur-normal)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--p)] ${
                     activeId === s.id
                       ? 'font-[600] text-[var(--p)]'
                       : 'text-[var(--t2)] hover:text-[var(--t1)]'
@@ -149,7 +149,7 @@ export function LegalPage({ title, intro, effectiveDate, version, sections }: Le
               본 문서에 대한 문의는{' '}
               <a
                 href="mailto:legal@vocaflow.app"
-                className="font-[600] text-[var(--p)] hover:underline"
+                className="inline-flex min-h-[44px] items-center rounded-[var(--r-sm)] font-[600] text-[var(--p)] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--p)]"
               >
                 legal@vocaflow.app
               </a>{' '}

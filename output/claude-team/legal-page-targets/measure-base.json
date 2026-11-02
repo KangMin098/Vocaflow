@@ -1,0 +1,86 @@
+{
+  "1280": {
+    "links": [
+      {
+        "href": "#purpose",
+        "reached": true,
+        "w": 183,
+        "h": 24.5,
+        "focused": true,
+        "shadow": "none"
+      },
+      {
+        "href": "#privacy",
+        "reached": true,
+        "w": 183,
+        "h": 24.5,
+        "focused": true,
+        "shadow": "none"
+      },
+      {
+        "href": "#withdraw",
+        "reached": true,
+        "w": 183,
+        "h": 24.5,
+        "focused": true,
+        "shadow": "none"
+      },
+      {
+        "href": "mailto:legal@vocaflow.app",
+        "reached": true,
+        "w": 114.03125,
+        "h": 16,
+        "focused": true,
+        "shadow": "none"
+      }
+    ],
+    "hashAfterClick": "#withdraw",
+    "ov": {
+      "doc": 1280,
+      "vw": 1280
+    },
+    "errors": []
+  },
+  "1440": {
+    "links": [
+      {
+        "href": "#purpose",
+        "reached": true,
+        "w": 183,
+        "h": 24.5,
+        "focused": true,
+        "shadow": "none"
+      },
+      {
+        "href": "#privacy",
+        "reached": true,
+        "w": 183,
+        "h": 24.5,
+        "focused": true,
+        "shadow": "none"
+      },
+      {
+        "href": "#withdraw",
+        "reached": true,
+        "w": 183,
+        "h": 24.5,
+        "focused": true,
+        "shadow": "none"
+      },
+      {
+        "href": "mailto:legal@vocaflow.app",
+        "reached": true,
+        "w": 114.03125,
+        "h": 16,
+        "focused": true,
+        "shadow": "none"
+      }
+    ],
+    "hashAfterClick": "#withdraw",
+    "ov": {
+      "doc": 1440,
+      "vw": 1440
+    },
+    "errors": []
+  }
+}
