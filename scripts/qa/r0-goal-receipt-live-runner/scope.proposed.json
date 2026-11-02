@@ -8,6 +8,10 @@
     "t0506_collector": "scripts/qa/r0-article-goal-receipt-preflight/lib/collector.mjs (sha pinned in source-pins.json)",
     "app_source_commit": "9384c0d92e3ba07b119c22e36dae4a6d17131375"
   },
+  "origin": { "base_url": "http://localhost:3000", "rule": "every document navigation and redirect (login page before fill, post-login landing, all later pages) must stay on exactly this origin; checked before credentials are read or filled" },
+  "expected_identity": { "A_user_id": "4820844c-7887-4209-9d0f-e66be804a8c5", "B_user_id": "8ab0fef0-e746-4226-afb0-087a1b7169cf" },
+  "preflight_snapshot": { "max_age_minutes": 30, "shape": "{ scope_sha256, source_commit, taken_at, accounts:{A:{user_id,profile_status,goal_rows},B:{...}}, material:{article_id,published,copyright_safe_in_kr,body_hash_ok,payload_hash_ok,key_hash_ok,gradeable,A_own_copies,A_copy_body_matches}, before:{A:{counts},B:{counts}} } taken read-only with ../r0-goal-receipt-live/checks.sql", "one_use": "execute exclusively creates output/claude-team/core3-goal-fixture-runner-prep/consumed-<scope_sha256>.json before reading credentials; an existing file stops (the approval is spent)" },
+  "unverified_by_this_runner": ["submitted RPC args / presented payload", "server goal echo on the same attempt row", "total UPDATE budget beyond row counts"],
   "accounts": {
     "config_file": "D:/workspace/Vocaflow-AI-Control/.env.lcp-story-dev-e2e.local (existing private config; never printed)",
     "A": "VFC_STORY_DEV_LEARNER_A_* (expected role user)",

@@ -1,13 +1,13 @@
 // scripts/qa/r0-goal-receipt-live-runner/run.mjs
 // Default (no args / `plan`): prints the plan and gate result, performs 0 Auth, 0 DB, 0 network, no browser. Exit 0.
 // `check --before <json> --after <json>`: offline budget comparison of operator-taken read-only counts.
-// `execute --approved-scope-sha <sha> --article <id>`: the ONE live entrypoint. Refuses unless source pins match AND
+// `execute --approved-scope-sha <sha> --article <id> --base-url <scope origin> --preflight <snapshot.json>`: the ONE live entrypoint. Refuses unless source pins match AND
 //   scope.proposed.json is status APPROVED with that exact raw-byte sha. This packet ships EXTERNAL_DECISION, so it refuses.
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs'
 import { execFileSync } from 'node:child_process'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { gate, checkRun, sha256, redact, journey, CONTRACT } from './lib/runner.mjs'
+import { gate, preExecute, checkRun, finalize, UNVERIFIED, sha256, redact, journey, CONTRACT } from './lib/runner.mjs'
 
 const HERE = dirname(fileURLToPath(import.meta.url))
 const ROOT = resolve(HERE, '../../..')
@@ -31,18 +31,25 @@ if (cmd === 'plan') {
 } else if (cmd === 'check') {
   const scope = JSON.parse(scopeBytes.toString('utf8'))
   const r = checkRun(scope, JSON.parse(readFileSync(arg('--before'), 'utf8')), JSON.parse(readFileSync(arg('--after'), 'utf8')))
-  console.log(JSON.stringify(r)); process.exitCode = r.stop ? 1 : 0
+  console.log(JSON.stringify({ ...r, pass: false, unverified: UNVERIFIED })); process.exitCode = r.stop ? 1 : 0
 } else if (cmd === 'execute') {
-  const g = gate({ execute: true, scopeBytes, approvedSha: arg('--approved-scope-sha'), pins, actualPins: actualPins() })
-  if (g) { console.log(JSON.stringify(g)); process.exitCode = 2 } else {
-    // reached only after a fresh exact approval; creds come from the existing private file, never printed
-    const env = Object.fromEntries(readFileSync('D:/workspace/Vocaflow-AI-Control/.env.lcp-story-dev-e2e.local', 'utf8').split(/\r?\n/).filter((l) => /^[A-Z_]+=/.test(l)).map((l) => [l.slice(0, l.indexOf('=')), l.slice(l.indexOf('=') + 1).replace(/^"|"$/g, '')]))
-    const c = (p) => ({ email: env[`${p}_EMAIL`], password: env[`${p}_PASSWORD`] })
+  const dir = resolve(ROOT, 'output/claude-team/core3-goal-fixture-runner-prep')
+  let preflight = null
+  try { preflight = JSON.parse(readFileSync(arg('--preflight'), 'utf8')) } catch { preflight = null }
+  mkdirSync(dir, { recursive: true })
+  const g = preExecute({ scopeBytes, approvedSha: arg('--approved-scope-sha'), pins, actualPins: actualPins(), baseURL: arg('--base-url'), preflight, articleId: arg('--article'), now: Date.now(), fs: { writeFileSync }, markerPath: resolve(dir, 'consumed-' + sha256(scopeBytes) + '.json') })
+  if (g.stop) { console.log(JSON.stringify(g)); process.exitCode = 2 } else {
+    // reached only after all pre-checks; credentials are read lazily inside journey after the login-page origin check
+    const loadCreds = (who) => {
+      const env = Object.fromEntries(readFileSync('D:/workspace/Vocaflow-AI-Control/.env.lcp-story-dev-e2e.local', 'utf8').split(/\r?\n/).filter((l) => /^[A-Z_]+=/.test(l)).map((l) => [l.slice(0, l.indexOf('=')), l.slice(l.indexOf('=') + 1).replace(/^"|"$/g, '')]))
+      const p = 'VFC_STORY_DEV_LEARNER_' + who
+      return { email: env[p + '_EMAIL'], password: env[p + '_PASSWORD'] }
+    }
     const steps = []
     const pw = await import('@playwright/test')
-    const r = await journey({ pw, baseURL: arg('--base-url') ?? 'http://localhost:3000', creds: { A: c('VFC_STORY_DEV_LEARNER_A'), B: c('VFC_STORY_DEV_LEARNER_B') }, articleId: arg('--article'), log: (s) => steps.push(s) })
-    const dir = resolve(ROOT, 'output/claude-team/core3-goal-fixture-runner-prep'); mkdirSync(dir, { recursive: true })
+    const j = await journey({ pw, baseURL: arg('--base-url'), loadCreds, articleId: arg('--article'), log: (s) => steps.push(s) })
+    const r = finalize(j, null) // after counts come later via `check`; never a full PASS here
     writeFileSync(resolve(dir, 'live-run.redacted.json'), JSON.stringify(redact({ contract: CONTRACT, steps, result: r }), null, 2) + '\n')
-    console.log(JSON.stringify(redact(r))); process.exitCode = r.stop ? 1 : 0
+    console.log(JSON.stringify(redact(r))); process.exitCode = r.stop ? 1 : 3
   }
 } else { console.error('usage: plan | check --before f --after f | execute --approved-scope-sha s --article id'); process.exitCode = 64 }

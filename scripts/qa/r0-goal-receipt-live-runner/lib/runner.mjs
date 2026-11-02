@@ -47,6 +47,64 @@ export function gate({ scopeBytes, approvedSha, pins, actualPins, execute }) {
   return null
 }
 
+/** F01: the base URL must be exactly the scope-bound origin (checked before any credential is read) */
+export function checkOrigin(scope, baseURL) {
+  const want = scope?.origin?.base_url
+  if (!want || !baseURL) return { stop: STOPS.SCOPE, problems: ['origin_missing'] }
+  let u
+  try { u = new URL(baseURL) } catch { return { stop: STOPS.SCOPE, problems: ['origin_unparseable'] } }
+  return u.origin === new URL(want).origin && baseURL.replace(/\/$/, '') === want ? { stop: null, problems: [] } : { stop: STOPS.SCOPE, problems: ['origin_mismatch'] }
+}
+export const sameOrigin = (url, base) => { try { return new URL(url).origin === new URL(base).origin } catch { return false } }
+
+const COUNT_KEYS = ['attempts', 'bound_attempts', 'receipts', 'goal_rows', 'article_texts', 'funnel_events']
+/** F02: fresh read-only operator snapshot bound to this scope/source, checked before credentials and writes */
+export function checkPreflight(scope, scopeSha, snap, { now, articleId, sourceCommit }) {
+  const p = []
+  if (!snap || typeof snap !== 'object') return { stop: STOPS.FIXTURE, problems: ['preflight_missing'] }
+  if (snap.scope_sha256 !== scopeSha) p.push('preflight_scope_sha')
+  if (snap.source_commit !== sourceCommit) p.push('preflight_source_commit')
+  const t = Date.parse(snap.taken_at)
+  const maxMs = (scope.preflight_snapshot?.max_age_minutes ?? 0) * 60_000
+  if (!Number.isFinite(t) || t > now || now - t > maxMs) p.push('preflight_stale_or_future')
+  if (p.length) return { stop: STOPS.SCOPE, problems: p }
+  const A = snap.accounts?.A, B = snap.accounts?.B
+  if (!A || !B || A.user_id !== scope.expected_identity?.A_user_id || B.user_id !== scope.expected_identity?.B_user_id || A.user_id === B.user_id) return { stop: STOPS.IDENTITY, problems: ['preflight_identity'] }
+  if (A.profile_status !== 'active' || B.profile_status !== 'active') return { stop: STOPS.FIXTURE, problems: ['profile_not_active'] }
+  if (A.goal_rows !== 0) return { stop: STOPS.GOAL, problems: ['A_goal_rows_not_zero'] }
+  const m = snap.material
+  if (!ELIGIBLE_ARTICLES.includes(articleId) || m?.article_id !== articleId) return { stop: STOPS.MATERIAL, problems: ['material_article'] }
+  if (!(m.published && m.copyright_safe_in_kr && m.body_hash_ok && m.payload_hash_ok && m.key_hash_ok && m.gradeable && m.A_own_copies === 1 && m.A_copy_body_matches)) return { stop: STOPS.MATERIAL, problems: ['material_not_eligible'] }
+  for (const k of ['A', 'B']) for (const c of COUNT_KEYS) if (!Number.isInteger(snap.before?.[k]?.[c])) return { stop: STOPS.BUDGET_UNKNOWN, problems: ['before:' + k + '.' + c] }
+  if (snap.before.A.goal_rows !== 0) return { stop: STOPS.GOAL, problems: ['before_goal_rows_not_zero'] }
+  return { stop: null, problems: [] }
+}
+
+/** one-use: exclusive create; an existing marker means this approval was already spent */
+export function claimOneUse(fs, path, body) {
+  try { fs.writeFileSync(path, body, { flag: 'wx' }); return { stop: null, problems: [] } } catch (e) { return { stop: STOPS.SCOPE, problems: [e?.code === 'EEXIST' ? 'approval_already_used' : 'one_use_unwritable'] } }
+}
+
+/** what this browser-only runner can never prove; a run result is never a full QA PASS */
+export const UNVERIFIED = Object.freeze(['submitted_rpc_args_and_presented_payload', 'server_goal_echo_same_attempt_row', 'total_update_budget'])
+export function finalize(journeyResult, afterCheck) {
+  if (journeyResult.stop) return { ...journeyResult, pass: false, unverified: UNVERIFIED }
+  if (!afterCheck) return { ...journeyResult, pass: false, level: 'UI_OBSERVED_AFTER_COUNTS_MISSING', unverified: [...UNVERIFIED, 'after_row_counts'] }
+  if (afterCheck.stop) return { ...journeyResult, stop: afterCheck.stop, problems: afterCheck.problems, pass: false, unverified: UNVERIFIED }
+  return { ...journeyResult, pass: false, level: 'UI_AND_COUNTS_OBSERVED_PARTIAL', unverified: UNVERIFIED }
+}
+
+/** F03: bounded read-only wait for a condition; never clicks or resends */
+export async function waitFor(read, ok, { timeoutMs = 15_000, stepMs = 250, sleep = (ms) => new Promise((r) => setTimeout(r, ms)) } = {}) {
+  let last
+  for (let t = 0; t <= timeoutMs; t += stepMs) {
+    last = await read()
+    if (ok(last)) return { ok: true, value: last }
+    await sleep(stepMs)
+  }
+  return { ok: false, value: last }
+}
+
 /** budget of this packet (A may add exactly one goal row) — reuses T-0509 checkBudget with explicit bounds */
 export function bounds(scope) {
   return scope.write_budget_upper_bounds.budget_bounds_for_checkBudget
@@ -89,32 +147,43 @@ export function redact(v) {
  * The one-shot journey. `pw` = injected playwright module, `creds` = { A:{email,password}, B:{...} }, `log(step)` records.
  * No retries anywhere: every unexpected state returns a stop immediately.
  */
-export async function journey({ pw, baseURL, creds, articleId, log }) {
+export async function journey({ pw, baseURL, loadCreds, articleId, log, wait = waitFor }) {
   if (!ELIGIBLE_ARTICLES.includes(articleId)) return { stop: STOPS.MATERIAL, problems: ['article_not_eligible'] }
+  const offOrigin = []
   const browser = await pw.chromium.launch()
   const blocked = { A: 0, B: 0 }
   const ctxFor = async (who) => {
     const ctx = await browser.newContext({ baseURL, viewport: { width: 1280, height: 900 } })
-    await ctx.route('**/*', (r) => (ANALYTICS.some((x) => x.test(r.request().url())) ? (blocked[who]++, r.abort()) : r.continue()))
+    await ctx.route('**/*', (r) => {
+      const req = r.request()
+      if (req.isNavigationRequest() && !sameOrigin(req.url(), baseURL)) { offOrigin.push(who); return r.abort() }
+      return ANALYTICS.some((x) => x.test(req.url())) ? (blocked[who]++, r.abort()) : r.continue()
+    })
     return ctx
   }
-  const login = async (page, c) => {
+  const login = async (page, who) => {
     await page.goto('/login')
+    const at = new URL(page.url())
+    if (offOrigin.length || !sameOrigin(at.href, baseURL) || at.pathname !== '/login') return { stop: STOPS.SCOPE, problems: ['login_redirected_before_fill'] }
+    const c = loadCreds(who) // credentials read only here, after the origin/redirect check
     await page.fill(SEL.loginEmail, c.email)
     await page.fill(SEL.loginPassword, c.password)
     await page.click(SEL.loginSubmit)
     await page.waitForURL((u) => !u.pathname.startsWith('/login'), { timeout: 20_000 })
+    if (offOrigin.length || !sameOrigin(page.url(), baseURL)) return { stop: STOPS.SCOPE, problems: ['post_login_off_origin'] }
+    return null
   }
   try {
     const a = await (await ctxFor('A')).newPage()
-    await login(a, creds.A); log('A_login')
+    const la = await login(a, 'A'); if (la) return { ...la, blocked }
+    log('A_login')
     await a.goto('/library/scripts')
     await a.locator(SEL.goalsSection).first().waitFor()
     await a.getByRole(SEL.goalDraft.role, { name: SEL.goalDraft.name }).click()
     await a.getByRole(SEL.goalConfirmGroup.role, { name: SEL.goalConfirmGroup.name }).getByRole(SEL.goalConfirm.role, { name: SEL.goalConfirm.name }).click()
     log('A_goal_create_clicked_once')
-    const listed = await a.getByRole(SEL.goalList.role, { name: SEL.goalList.name }).getByRole('listitem').count().catch(() => -1)
-    if (listed !== 1) return { stop: STOPS.AMBIGUOUS, problems: [`goal_list_items:${listed}`], blocked }
+    const listed = await wait(() => a.getByRole(SEL.goalList.role, { name: SEL.goalList.name }).getByRole('listitem').count().catch(() => 0), (n) => n >= 1)
+    if (!listed.ok || listed.value !== 1) return { stop: listed.value > 1 ? STOPS.GOAL : STOPS.AMBIGUOUS, problems: [`goal_list_items:${listed.value}`], blocked }
 
     await a.goto(`/practice/article/${articleId}`)
     await a.locator(SEL.picker).waitFor()
@@ -137,14 +206,32 @@ export async function journey({ pw, baseURL, creds, articleId, log }) {
     await a.locator(SEL.receiptReady).waitFor(); log('A_receipt_ready_after_reload')
 
     const b = await (await ctxFor('B')).newPage()
-    await login(b, creds.B); log('B_login')
+    const lb = await login(b, 'B'); if (lb) return { ...lb, blocked }
+    log('B_login')
     await b.goto(`/practice/receipt/${attemptId}`)
     const bState = (await b.locator(SEL.receiptNotFound).count()) === 1 && (await b.locator(SEL.receiptReady).count()) === 0 ? 'not_found' : 'visible_or_other'
     const iso = checkIsolation({ state: bState })
     if (iso.stop) return { ...iso, blocked }
     log('B_denied')
+    if (offOrigin.length) return { stop: STOPS.SCOPE, problems: ['navigation_off_origin'], blocked }
     return { stop: null, problems: [], attemptId, goal: { goalId: g.goalId, revision: 1 }, blocked }
   } finally {
     await browser.close()
   }
+}
+
+/**
+ * Every check that must pass BEFORE credentials are read or any write can happen, in order:
+ * gate (execute flag, source pins, raw-byte scope sha, APPROVED, T-0509 binding) -> exact origin -> fresh preflight
+ * snapshot (identity, material, before counts, goal zero) -> one-use claim. First failure stops; nothing is retried.
+ */
+export function preExecute({ scopeBytes, approvedSha, pins, actualPins, baseURL, preflight, articleId, now, fs, markerPath }) {
+  const g = gate({ execute: true, scopeBytes, approvedSha, pins, actualPins })
+  if (g) return g
+  const scope = JSON.parse(Buffer.from(scopeBytes).toString('utf8'))
+  const o = checkOrigin(scope, baseURL)
+  if (o.stop) return o
+  const pf = checkPreflight(scope, sha256(scopeBytes), preflight, { now, articleId, sourceCommit: pins.commit })
+  if (pf.stop) return pf
+  return claimOneUse(fs, markerPath, JSON.stringify({ scope_sha256: sha256(scopeBytes), claimed_at: new Date(now).toISOString() }) + '\n')
 }

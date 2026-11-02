@@ -93,3 +93,112 @@ test('redaction removes uuid, email, jwt', () => {
   const s = JSON.stringify(R.redact({ a: '11111111-2222-3333-4444-555555555555 x@y.com eyJabcdefghij.abcdefghij.abcdefghij' }))
   assert.ok(!/@|eyJ|1111/.test(s))
 })
+
+// ── T-0514 R2: F01 origin · F02 preflight/one-use · F03 bounded wait ──
+const approved = Buffer.from(scopeBytes.toString('utf8').replace('"EXTERNAL_DECISION"', '"APPROVED"'))
+const aScope = JSON.parse(approved.toString('utf8'))
+const NOW = Date.parse('2026-11-02T12:00:00Z')
+const ART = R.ELIGIBLE_ARTICLES[0]
+const snap = (over = {}) => ({
+  scope_sha256: R.sha256(approved), source_commit: pins.commit, taken_at: '2026-11-02T11:50:00Z',
+  accounts: { A: { user_id: aScope.expected_identity.A_user_id, profile_status: 'active', goal_rows: 0 }, B: { user_id: aScope.expected_identity.B_user_id, profile_status: 'active', goal_rows: 0 } },
+  material: { article_id: ART, published: true, copyright_safe_in_kr: true, body_hash_ok: true, payload_hash_ok: true, key_hash_ok: true, gradeable: true, A_own_copies: 1, A_copy_body_matches: true },
+  before: counts({}), ...over,
+})
+const memFs = () => { const files = new Map(); return { files, writeFileSync: (p, b, o) => { if (o?.flag === 'wx' && files.has(p)) { const e = new Error('exists'); e.code = 'EEXIST'; throw e } files.set(p, b) } } }
+const pre = (o = {}) => R.preExecute({ scopeBytes: approved, approvedSha: R.sha256(approved), pins, actualPins: actual(), baseURL: 'http://localhost:3000', preflight: snap(), articleId: ART, now: NOW, fs: memFs(), markerPath: 'm', ...o })
+
+test('F01: missing / wrong / look-alike origin stops before credentials or marker', () => {
+  for (const baseURL of [null, 'http://evil.example', 'http://localhost:3001', 'https://localhost:3000', 'http://localhost:3000.evil.example', 'http://localhost:3000/x']) {
+    const fs = memFs()
+    assert.equal(pre({ baseURL, fs }).stop, 'STOP_SCOPE_MISMATCH', String(baseURL)); assert.equal(fs.files.size, 0)
+  }
+  assert.equal(pre().stop, null)
+})
+
+// fake browser: records fills and whether credentials were requested
+function fakePw({ loginLandsAt = 'http://localhost:3000/login', afterLogin = 'http://localhost:3000/hub', navOff = false, listCounts = [1] } = {}) {
+  const rec = { fills: 0, creds: 0, clicks: [], listReads: 0 }
+  let url = 'about:blank', routeFn = null
+  const loc = (name) => ({
+    first: () => loc(name), waitFor: async () => {}, getByRole: (r, o) => loc(name + '>' + r + ':' + (o?.name ?? '')), click: async () => { rec.clicks.push(name) },
+    count: async () => (name.includes('listitem') ? listCounts[Math.min(rec.listReads++, listCounts.length - 1)] : 0),
+    evaluateAll: async () => [], allInnerTexts: async () => [],
+  })
+  const page = {
+    goto: async (p) => {
+      const target = new URL(p, 'http://localhost:3000').href
+      if (navOff && routeFn) await routeFn({ request: () => ({ url: () => 'http://evil.example/', isNavigationRequest: () => true }), abort: () => {}, continue: () => {} })
+      url = p === '/login' ? loginLandsAt : target
+    },
+    url: () => url, fill: async () => { rec.fills++ }, click: async () => {}, waitForURL: async () => { url = afterLogin },
+    locator: loc, getByRole: (r, o) => loc(r + ':' + (o?.name ?? '')), reload: async () => {},
+  }
+  const pw = { chromium: { launch: async () => ({ newContext: async () => ({ route: async (_p, fn) => { routeFn = fn }, newPage: async () => page }), close: async () => {} }) } }
+  return { pw, rec, loadCreds: () => { rec.creds++; return { email: 'e', password: 'p' } } }
+}
+const noWait = (read, ok) => R.waitFor(read, ok, { timeoutMs: 1000, stepMs: 250, sleep: async () => {} })
+const run = (f) => R.journey({ pw: f.pw, baseURL: 'http://localhost:3000', loadCreds: f.loadCreds, articleId: ART, log: () => {}, wait: noWait })
+const confirms = (f) => f.rec.clicks.filter((c) => c.endsWith('button:저장')).length
+
+test('F01: login page redirected off-origin or off-path stops before credential read/fill', async () => {
+  for (const loginLandsAt of ['http://evil.example/login', 'http://localhost:3000/elsewhere']) {
+    const f = fakePw({ loginLandsAt })
+    const r = await run(f)
+    assert.equal(r.stop, 'STOP_SCOPE_MISMATCH'); assert.deepEqual(r.problems, ['login_redirected_before_fill']); assert.equal(f.rec.creds, 0); assert.equal(f.rec.fills, 0)
+  }
+  const f = fakePw({ navOff: true })
+  assert.equal((await run(f)).stop, 'STOP_SCOPE_MISMATCH'); assert.equal(f.rec.creds, 0)
+})
+test('F01: post-login landing off-origin stops before any goal click', async () => {
+  const f = fakePw({ afterLogin: 'http://evil.example/hub' })
+  const r = await run(f)
+  assert.deepEqual(r.problems, ['post_login_off_origin']); assert.equal(f.rec.clicks.length, 0)
+})
+
+test('F02: preflight missing/stale/foreign/mismatched stops before credentials and one-use claim', () => {
+  const s0 = snap()
+  const cases = [
+    [null, 'BLOCKED_MISSING_FIXTURE'],
+    [snap({ scope_sha256: 'x' }), 'STOP_SCOPE_MISMATCH'],
+    [snap({ source_commit: 'x' }), 'STOP_SCOPE_MISMATCH'],
+    [snap({ taken_at: '2026-11-02T10:00:00Z' }), 'STOP_SCOPE_MISMATCH'],
+    [snap({ taken_at: '2026-11-02T13:00:00Z' }), 'STOP_SCOPE_MISMATCH'],
+    [snap({ taken_at: 'garbage' }), 'STOP_SCOPE_MISMATCH'],
+    [{ ...s0, accounts: { ...s0.accounts, A: { ...s0.accounts.A, user_id: aScope.expected_identity.B_user_id } } }, 'STOP_IDENTITY_MISMATCH'],
+    [{ ...s0, accounts: { ...s0.accounts, B: { ...s0.accounts.B, profile_status: 'deleted' } } }, 'BLOCKED_MISSING_FIXTURE'],
+    [{ ...s0, accounts: { ...s0.accounts, A: { ...s0.accounts.A, goal_rows: 1 } } }, 'STOP_GOAL_MISMATCH'],
+    [snap({ material: { ...s0.material, article_id: R.ELIGIBLE_ARTICLES[1] } }), 'STOP_MATERIAL_MISMATCH'],
+    [snap({ material: { ...s0.material, A_own_copies: 2 } }), 'STOP_MATERIAL_MISMATCH'],
+    [snap({ before: { A: { attempts: 0 }, B: counts({}).B } }), 'STOP_BUDGET_UNKNOWN'],
+    [snap({ before: counts({ goal_rows: 1 }) }), 'STOP_GOAL_MISMATCH'],
+  ]
+  for (const [preflight, stop] of cases) { const fs = memFs(); assert.equal(pre({ preflight, fs }).stop, stop); assert.equal(fs.files.size, 0) }
+  assert.equal(pre({ articleId: 'x' }).stop, 'STOP_MATERIAL_MISMATCH')
+})
+test('F02: one-use — second execute with the same approval stops', () => {
+  const fs = memFs()
+  assert.equal(pre({ fs }).stop, null); assert.equal(fs.files.size, 1)
+  assert.deepEqual(pre({ fs }).problems, ['approval_already_used'])
+})
+test('F02: a run result is never a full PASS; missing after rows are reported unverified', () => {
+  const ok = { stop: null, problems: [] }
+  const r0 = R.finalize(ok, null)
+  assert.equal(r0.pass, false); assert.ok(r0.unverified.includes('after_row_counts')); assert.equal(r0.level, 'UI_OBSERVED_AFTER_COUNTS_MISSING')
+  const r1 = R.finalize(ok, { stop: null, problems: [] })
+  assert.equal(r1.pass, false); assert.ok(r1.unverified.includes('server_goal_echo_same_attempt_row'))
+  assert.equal(R.finalize(ok, { stop: 'STOP_BUDGET_EXCEEDED', problems: ['x'] }).stop, 'STOP_BUDGET_EXCEEDED')
+})
+
+test('F03: list empty right after Confirm then 1 → proceeds; exactly one Confirm click', async () => {
+  const f = fakePw({ listCounts: [0, 0, 1] })
+  const r = await run(f)
+  assert.equal(confirms(f), 1)
+  assert.deepEqual(r.problems, ['goal_options:0']) // passed the list wait; the fake picker is empty
+})
+test('F03: never confirmed within the bound → STOP_AMBIGUOUS_SUBMIT, no resend; two goals → goal mismatch', async () => {
+  const f = fakePw({ listCounts: [0] })
+  const r = await run(f)
+  assert.equal(r.stop, 'STOP_AMBIGUOUS_SUBMIT'); assert.equal(confirms(f), 1)
+  assert.equal((await run(fakePw({ listCounts: [2] }))).stop, 'STOP_GOAL_MISMATCH')
+})

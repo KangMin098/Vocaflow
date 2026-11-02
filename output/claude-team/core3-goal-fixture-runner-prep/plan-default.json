@@ -1,7 +1,7 @@
 {
   "contract": "CORE3-GOAL-FIXTURE-LIVE-RUNNER-PREP-20261102 v1",
   "status": "EXTERNAL_DECISION",
-  "scope_sha256": "8595d8860d57bd867e342c97c46fff2b98e37ae6fe5f187686369e2d1bc71e52",
+  "scope_sha256": "b15f177d75fd459bc23db516af877549f85a681b778d8846a074e47a571d110c",
   "flow": [
     "A: login -> /library/scripts -> create goal (extra row) -> confirm the saved goal is listed",
     "A: /practice/article/<one eligible article> -> picker shows exactly one goal option with revision 1 -> select it -> 「이대로 연습 시작」",
