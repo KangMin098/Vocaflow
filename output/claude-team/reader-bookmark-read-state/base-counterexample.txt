@@ -1,0 +1,62 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+◇ injected env (0) from ..\..\.env.local // tip: ⌘ custom filepath { path: '/custom/path/.env' }
+◇ injected env (0) from .env.local // tip: ⌘ override existing { override: true }
+
+[7m[1m[36m RUN [39m[22m[27m [36mv1.6.1[39m [90mD:/workspace/vocaflow-trees-context-correction/apps/web[39m
+
+ [33m❯[39m src/app/(main)/text/[id]/__tests__/bookmark-read-state.test.tsx [2m ([22m[2m5 tests[22m [2m|[22m [31m2 failed[39m[2m)[22m[33m 4537[2mms[22m[39m
+[31m   [33m❯[31m src/app/(main)/text/[id]/__tests__/bookmark-read-state.test.tsx[2m > [22m지문 화면 북마크 읽기 상태(마운트 · chromium)[2m > [22m읽기 실패 → 누르면 쓰기 0 · 저장된 북마크를 지우지 않음 · 안내와 「불러오지 못했어요」 상태 표시[39m
+[31m     → expected [ true ] to deeply equal [][39m
+[31m   [33m❯[31m src/app/(main)/text/[id]/__tests__/bookmark-read-state.test.tsx[2m > [22m지문 화면 북마크 읽기 상태(마운트 · chromium)[2m > [22m읽는 중 누름 → 쓰기 0 · 늦게 온 읽기(true)가 그대로 보인다(사용자 토글이 덮이거나 북마크가 지워지지 않음)[39m
+[31m     → expected [ true ] to deeply equal [][39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[1m[7m Failed Tests 2 [27m[22m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/app/(main)/text/[id]/__tests__/bookmark-read-state.test.tsx[2m > [22m지문 화면 북마크 읽기 상태(마운트 · chromium)[2m > [22m읽기 실패 → 누르면 쓰기 0 · 저장된 북마크를 지우지 않음 · 안내와 「불러오지 못했어요」 상태 표시
+[31m[1mAssertionError[22m: expected [ true ] to deeply equal [][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- Array [][39m
+[31m+ Array [[39m
+[31m+   true,[39m
+[31m+ ][39m
+
+[36m [2m❯[22m src/app/(main)/text/[id]/__tests__/bookmark-read-state.test.tsx:[2m175:34[22m[39m
+    [90m173| [39m    [35mawait[39m p[33m.[39mkeyboard[33m.[39m[34mpress[39m([32m'Enter'[39m)
+    [90m174| [39m    [35mawait[39m [34msettle[39m(p)
+    [90m175| [39m    [34mexpect[39m(([35mawait[39m [34mdb[39m(p))[33m.[39mwrites)[33m.[39m[34mtoEqual[39m([])
+    [90m   | [39m                                 [31m^[39m
+    [90m176| [39m    [34mexpect[39m([35mawait[39m p[33m.[39m[34mlocator[39m([32m'[data-testid="bookmark-unavailable"]'[39m)[33m.[39m[34mcou[39m…
+    [90m177| [39m    [34mexpect[39m([35mawait[39m p[33m.[39m[34mtextContent[39m([32m'body'[39m))[33m.[39m[34mtoContain[39m([32m'바꾸지 않았어요'[39m)
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/app/(main)/text/[id]/__tests__/bookmark-read-state.test.tsx[2m > [22m지문 화면 북마크 읽기 상태(마운트 · chromium)[2m > [22m읽는 중 누름 → 쓰기 0 · 늦게 온 읽기(true)가 그대로 보인다(사용자 토글이 덮이거나 북마크가 지워지지 않음)
+[31m[1mAssertionError[22m: expected [ true ] to deeply equal [][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- Array [][39m
+[31m+ Array [[39m
+[31m+   true,[39m
+[31m+ ][39m
+
+[36m [2m❯[22m src/app/(main)/text/[id]/__tests__/bookmark-read-state.test.tsx:[2m185:34[22m[39m
+    [90m183| [39m    [35mawait[39m [34mstar[39m(p)[33m.[39m[34mclick[39m()
+    [90m184| [39m    [35mawait[39m [34msettle[39m(p)
+    [90m185| [39m    [34mexpect[39m(([35mawait[39m [34mdb[39m(p))[33m.[39mwrites)[33m.[39m[34mtoEqual[39m([])
+    [90m   | [39m                                 [31m^[39m
+    [90m186| [39m    [34mexpect[39m([35mawait[39m p[33m.[39m[34mtextContent[39m([32m'body'[39m))[33m.[39m[34mtoContain[39m([32m'확인하는 중'[39m)
+    [90m187| [39m    [35mawait[39m [34mrelease[39m(p)
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯[22m[39m
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m2 failed[39m[22m[2m | [22m[1m[32m3 passed[39m[22m[90m (5)[39m
+[2m   Start at [22m 11:19:51
+[2m   Duration [22m 5.22s[2m (transform 38ms, setup 0ms, collect 349ms, tests 4.54s, environment 0ms, prepare 132ms)[22m
+
+EXIT=1
