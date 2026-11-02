@@ -1,0 +1,124 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+◇ injected env (0) from ..\..\.env.local // tip: ⌘ override existing { override: true }
+◇ injected env (0) from .env.local // tip: ◈ encrypted .env [www.dotenvx.com]
+
+[7m[1m[36m RUN [39m[22m[27m [36mv1.6.1[39m [90mD:/workspace/vocaflow-u02-summary/apps/web[39m
+
+ [33m❯[39m src/components/csat/judgment/__tests__/summary-request-compare.test.tsx [2m ([22m[2m7 tests[22m [2m|[22m [31m6 failed[39m[2m)[22m[33m 151072[2mms[22m[39m
+[31m   [33m❯[31m src/components/csat/judgment/__tests__/summary-request-compare.test.tsx[2m > [22m요청 순간 스냅샷 규칙[2m > [22m깊은 복사 — 지금 state 의 pick · notes · links 를 공유하지 않는다[39m
+[31m     → snapshotSummary is not a function[39m
+[31m   [33m❯[31m src/components/csat/judgment/__tests__/summary-request-compare.test.tsx[2m > [22m요청 순간 스냅샷 규칙[2m > [22mhidden · error 는 새로 복사, loading · shown 은 그 요청 것을 지킨다[39m
+[31m     → summarySnapshotOnRequest is not a function[39m
+[31m   [33m❯[31m src/components/csat/judgment/__tests__/summary-request-compare.test.tsx[2m > [22m요청 순간 스냅샷 규칙[2m > [22m비교 — 칸 선택 · 관계 그대로/바꿈/지움/새로 이음 · 극성 변화, 지금 칸에 없는 후보의 기록도 남긴다[39m
+[31m     → summaryCompare is not a function[39m
+[31m   [33m❯[31m src/components/csat/judgment/__tests__/summary-request-compare.test.tsx[2m > [22mSummaryTool 요청 당시 · 지금 · 등록 해설 — PC 1280[2m > [22m공개 전에는 비교 · 정답이 없고, 요청 → 대기 중 조작 → 응답 뒤 당시 값은 요청 순간 그대로[39m
+[31m     → page.waitForSelector: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for locator('[data-summary-compare]') to be visible[22m
+[39m
+[31m   [33m❯[31m src/components/csat/judgment/__tests__/summary-request-compare.test.tsx[2m > [22mSummaryTool 요청 당시 · 지금 · 등록 해설 — PC 1280[2m > [22m같은 프레임 중복 누름(click · Enter · Space)은 호출 1회 · 스냅샷을 덮지 않는다, 아무것도 안 고른 당시도 그대로[39m
+[31m     → page.waitForSelector: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for locator('[data-summary-compare]') to be visible[22m
+[39m
+[31m   [33m❯[31m src/components/csat/judgment/__tests__/summary-request-compare.test.tsx[2m > [22mSummaryTool 요청 당시 · 지금 · 등록 해설 — PC 1280[2m > [22m실패 → 조작 → 재시도는 그때 값을 새로 복사한다[39m
+[31m     → page.waitForSelector: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for locator('[data-summary-compare]') to be visible[22m
+[39m
+
+[31m⎯⎯⎯⎯⎯⎯[1m[7m Failed Suites 1 [27m[22m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/components/csat/judgment/__tests__/summary-request-compare.test.tsx [2m[ src/components/csat/judgment/__tests__/summary-request-compare.test.tsx ][22m
+[31m[1mError[22m: Hook timed out in 40000ms.
+If this is a long-running hook, pass a timeout value as the last argument or configure it globally with "hookTimeout".[39m
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/7]⎯[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[1m[7m Failed Tests 6 [27m[22m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/components/csat/judgment/__tests__/summary-request-compare.test.tsx[2m > [22m요청 순간 스냅샷 규칙[2m > [22m깊은 복사 — 지금 state 의 pick · notes · links 를 공유하지 않는다
+[31m[1mTypeError[22m: snapshotSummary is not a function[39m
+[36m [2m❯[22m src/components/csat/judgment/__tests__/summary-request-compare.test.tsx:[2m27:18[22m[39m
+    [90m 25| [39m  [34mit[39m([32m'깊은 복사 — 지금 state 의 pick · notes · links 를 공유하지 않는[39m…
+    [90m 26| [39m    [35mconst[39m cur [33m=[39m [34msetPolarity[39m([34mlink[39m([34mpick[39m([34minitialState[39m()[33m,[39m [32m'A'[39m[33m,[39m [32m'effective'[39m…
+    [90m 27| [39m    [35mconst[39m snap [33m=[39m [34msnapshotSummary[39m(cur)
+    [90m   | [39m                 [31m^[39m
+    [90m 28| [39m    [34mexpect[39m(snap)[33m.[39m[34mtoEqual[39m(cur)
+    [90m 29| [39m    [34mexpect[39m(snap[33m.[39mpick)[33m.[39mnot[33m.[39m[34mtoBe[39m(cur[33m.[39mpick)
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/7]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/components/csat/judgment/__tests__/summary-request-compare.test.tsx[2m > [22m요청 순간 스냅샷 규칙[2m > [22mhidden · error 는 새로 복사, loading · shown 은 그 요청 것을 지킨다
+[31m[1mTypeError[22m: summarySnapshotOnRequest is not a function[39m
+[36m [2m❯[22m src/components/csat/judgment/__tests__/summary-request-compare.test.tsx:[2m41:19[22m[39m
+    [90m 39| [39m    [35mconst[39m a [33m=[39m [34mpick[39m([34minitialState[39m()[33m,[39m [32m'A'[39m[33m,[39m [32m'effective'[39m)
+    [90m 40| [39m    [35mconst[39m b [33m=[39m [34mpick[39m([34minitialState[39m()[33m,[39m [32m'B'[39m[33m,[39m [32m'success'[39m)
+    [90m 41| [39m    [35mconst[39m first [33m=[39m [34msummarySnapshotOnRequest[39m([35mnull[39m[33m,[39m a[33m,[39m [32m'hidden'[39m)[33m![39m
+    [90m   | [39m                  [31m^[39m
+    [90m 42| [39m    [34mexpect[39m(first)[33m.[39m[34mtoEqual[39m(a)
+    [90m 43| [39m    [34mexpect[39m([34msummarySnapshotOnRequest[39m(first[33m,[39m b[33m,[39m [32m'loading'[39m))[33m.[39m[34mtoBe[39m(first)
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/7]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/components/csat/judgment/__tests__/summary-request-compare.test.tsx[2m > [22m요청 순간 스냅샷 규칙[2m > [22m비교 — 칸 선택 · 관계 그대로/바꿈/지움/새로 이음 · 극성 변화, 지금 칸에 없는 후보의 기록도 남긴다
+[31m[1mTypeError[22m: summaryCompare is not a function[39m
+[36m [2m❯[22m src/components/csat/judgment/__tests__/summary-request-compare.test.tsx:[2m59:15[22m[39m
+    [90m 57| [39m    now [33m=[39m [34mlink[39m(now[33m,[39m [32m'B:success'[39m[33m,[39m [32m'u9'[39m[33m,[39m [32m'support'[39m) [90m// 새로[39m
+    [90m 58| [39m    now [33m=[39m [34msetPolarity[39m(now[33m,[39m [32m'A:effective'[39m[33m,[39m [32m'neg'[39m)
+    [90m 59| [39m    [35mconst[39m c [33m=[39m [34msummaryCompare[39m(asked[33m,[39m now)
+    [90m   | [39m              [31m^[39m
+    [90m 60| [39m    [34mexpect[39m(c[33m.[39mpicks)[33m.[39m[34mtoEqual[39m({ [33mA[39m[33m:[39m { asked[33m:[39m [32m'effective'[39m[33m,[39m now[33m:[39m [35mnull[39m[33m,[39m chan…
+    [90m 61| [39m    [34mexpect[39m(c[33m.[39mrelations[33m.[39m[34mmap[39m((r) [33m=>[39m [r[33m.[39mkey[33m,[39m r[33m.[39munitId[33m,[39m r[33m.[39masked[33m,[39m r[33m.[39mnow[33m,[39m r[33m.[39m…
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/7]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/components/csat/judgment/__tests__/summary-request-compare.test.tsx[2m > [22mSummaryTool 요청 당시 · 지금 · 등록 해설 — PC 1280[2m > [22m공개 전에는 비교 · 정답이 없고, 요청 → 대기 중 조작 → 응답 뒤 당시 값은 요청 순간 그대로
+[31m[1mTimeoutError[22m: page.waitForSelector: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for locator('[data-summary-compare]') to be visible[22m
+[39m
+[36m [2m❯[22m src/components/csat/judgment/__tests__/summary-request-compare.test.tsx:[2m211:16[22m[39m
+    [90m209| [39m    [34mexpect[39m([35mawait[39m page[33m.[39m[34mlocator[39m([32m'[data-summary-compare]'[39m)[33m.[39m[34mcount[39m())[33m.[39m[34mtoBe[39m(…
+    [90m210| [39m    [35mawait[39m [34mok[39m(page[33m,[39m [34m0[39m)
+    [90m211| [39m    [35mawait[39m page[33m.[39m[34mwaitForSelector[39m([32m'[data-summary-compare]'[39m)
+    [90m   | [39m               [31m^[39m
+    [90m212| [39m    [34mexpect[39m([35mawait[39m [34mcalls[39m(page))[33m.[39m[34mtoBe[39m([34m1[39m)
+    [90m213| [39m    [34mexpect[39m([35mawait[39m [34mcell[39m(page[33m,[39m [32m'[data-compare-pick="A"]'[39m))[33m.[39m[34mtoEqual[39m([[32m'(A)'[39m…
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/7]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/components/csat/judgment/__tests__/summary-request-compare.test.tsx[2m > [22mSummaryTool 요청 당시 · 지금 · 등록 해설 — PC 1280[2m > [22m같은 프레임 중복 누름(click · Enter · Space)은 호출 1회 · 스냅샷을 덮지 않는다, 아무것도 안 고른 당시도 그대로
+[31m[1mTimeoutError[22m: page.waitForSelector: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for locator('[data-summary-compare]') to be visible[22m
+[39m
+[36m [2m❯[22m src/components/csat/judgment/__tests__/summary-request-compare.test.tsx:[2m267:16[22m[39m
+    [90m265| [39m    [35mawait[39m [34munit[39m(page[33m,[39m [32m'u8'[39m)
+    [90m266| [39m    [35mawait[39m [34mok[39m(page[33m,[39m [34m0[39m)
+    [90m267| [39m    [35mawait[39m page[33m.[39m[34mwaitForSelector[39m([32m'[data-summary-compare]'[39m)
+    [90m   | [39m               [31m^[39m
+    [90m268| [39m    [34mexpect[39m([35mawait[39m [34mcalls[39m(page))[33m.[39m[34mtoBe[39m([34m1[39m)
+    [90m269| [39m    [34mexpect[39m([35mawait[39m [34mcell[39m(page[33m,[39m [32m'[data-compare-pick="A"]'[39m))[33m.[39m[34mtoEqual[39m([[32m'(A) [39m…
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/7]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/components/csat/judgment/__tests__/summary-request-compare.test.tsx[2m > [22mSummaryTool 요청 당시 · 지금 · 등록 해설 — PC 1280[2m > [22m실패 → 조작 → 재시도는 그때 값을 새로 복사한다
+[31m[1mTimeoutError[22m: page.waitForSelector: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for locator('[data-summary-compare]') to be visible[22m
+[39m
+[36m [2m❯[22m src/components/csat/judgment/__tests__/summary-request-compare.test.tsx:[2m288:16[22m[39m
+    [90m286| [39m    [35mawait[39m [34mchoose[39m(page[33m,[39m [32m'B:failure'[39m)
+    [90m287| [39m    [35mawait[39m [34mok[39m(page[33m,[39m [34m1[39m)
+    [90m288| [39m    [35mawait[39m page[33m.[39m[34mwaitForSelector[39m([32m'[data-summary-compare]'[39m)
+    [90m   | [39m               [31m^[39m
+    [90m289| [39m    [34mexpect[39m([35mawait[39m [34mcell[39m(page[33m,[39m [32m'[data-compare-pick="A"]'[39m))[33m.[39m[34mtoEqual[39m([[32m'(A)'[39m…
+    [90m290| [39m    [34mexpect[39m([35mawait[39m [34mcell[39m(page[33m,[39m [32m'[data-compare-pick="B"]'[39m))[33m.[39m[34mtoEqual[39m([[32m'(B) [39m…
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/7]⎯[22m[39m
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m6 failed[39m[22m[2m | [22m[1m[32m1 passed[39m[22m[90m (7)[39m
+[2m   Start at [22m 12:57:46
+[2m   Duration [22m 190.36s[2m (transform 17.43s, setup 0ms, collect 26.73s, tests 151.07s, environment 1ms, prepare 1.14s)[22m
+
