@@ -1,0 +1,20 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+◇ injected env (0) from ..\..\.env.local // tip: ⌘ override existing { override: true }
+◇ injected env (0) from .env.local // tip: ◈ secrets for agents [www.dotenvx.com]
+
+[7m[1m[36m RUN [39m[22m[27m [36mv1.6.1[39m [90mD:/workspace/vocaflow-flashcard-streak/apps/web[39m
+
+[90mstdout[2m | src/app/(main)/flashcard/__tests__/hub-activity-unavailable.test.tsx[2m > [22m[2mFlashcard 허브 「—」 연속 학습 — 실제 앱 CSS · PC[2m > [22m[2m1280px — Streak 「—」 · 가로 넘침 없음 · 시작 단추 키보드 포커스 · 44px[22m[39m
+[pc 1280] tab stops [{"h":16,"tag":"A","text":"내 자료","inline":true,"ring":true}]
+
+[90mstdout[2m | src/app/(main)/flashcard/__tests__/hub-activity-unavailable.test.tsx[2m > [22m[2mFlashcard 허브 「—」 연속 학습 — 실제 앱 CSS · PC[2m > [22m[2m1440px — Streak 「—」 · 가로 넘침 없음 · 시작 단추 키보드 포커스 · 44px[22m[39m
+[pc 1440] tab stops [{"h":16,"tag":"A","text":"내 자료","inline":true,"ring":true}]
+
+ [32m✓[39m src/app/(main)/flashcard/__tests__/hub-activity-unavailable.test.tsx [2m ([22m[2m6 tests[22m[2m)[22m[33m 3799[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m6 passed[39m[22m[90m (6)[39m
+[2m   Start at [22m 17:41:12
+[2m   Duration [22m 5.41s[2m (transform 159ms, setup 0ms, collect 470ms, tests 3.80s, environment 0ms, prepare 227ms)[22m
+
+exit=0

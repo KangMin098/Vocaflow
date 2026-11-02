@@ -1,0 +1,58 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+◇ injected env (0) from ..\..\.env.local // tip: ◈ encrypted .env [www.dotenvx.com]
+◇ injected env (0) from .env.local // tip: ◈ secrets for agents [www.dotenvx.com]
+
+[7m[1m[36m RUN [39m[22m[27m [36mv1.6.1[39m [90mD:/workspace/vocaflow-flashcard-streak/apps/web[39m
+
+ [33m❯[39m src/app/(main)/flashcard/__tests__/hub-activity-unavailable.test.tsx [2m ([22m[2m6 tests[22m [2m|[22m [31m2 failed[39m [2m|[22m [33m2 skipped[39m[2m)[22m[90m 62[2mms[22m[39m
+[31m   [33m❯[31m src/app/(main)/flashcard/__tests__/hub-activity-unavailable.test.tsx[2m > [22mFlashcard 허브 — 활동을 읽지 못한 연속 학습은 0일이 아니다[2m > [22m(a) activityUnavailable · streak 0 → 「—」, 「0days」 아님[39m
+[31m     → expected '0days' to be '—' // Object.is equality[39m
+[31m   [33m❯[31m src/app/(main)/flashcard/__tests__/hub-activity-unavailable.test.tsx[2m > [22mFlashcard 허브 — 활동을 읽지 못한 연속 학습은 0일이 아니다[2m > [22m(d) 비로그인(성장 통계 null) → 「—」[39m
+[31m     → expected '0days' to be '—' // Object.is equality[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[1m[7m Failed Tests 2 [27m[22m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/app/(main)/flashcard/__tests__/hub-activity-unavailable.test.tsx[2m > [22mFlashcard 허브 — 활동을 읽지 못한 연속 학습은 0일이 아니다[2m > [22m(a) activityUnavailable · streak 0 → 「—」, 「0days」 아님
+[31m[1mAssertionError[22m: expected '0days' to be '—' // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- —[39m
+[31m+ 0days[39m
+
+[36m [2m❯[22m src/app/(main)/flashcard/__tests__/hub-activity-unavailable.test.tsx:[2m60:18[22m[39m
+    [90m 58| [39m    st[33m.[39mgrowth [33m=[39m { streak[33m:[39m [34m0[39m[33m,[39m activityUnavailable[33m:[39m [35mtrue[39m }
+    [90m 59| [39m    [35mconst[39m cell [33m=[39m [34mstreakCell[39m([35mawait[39m [34mrender[39m())
+    [90m 60| [39m    [34mexpect[39m(cell)[33m.[39m[34mtoBe[39m([32m'—'[39m)
+    [90m   | [39m                 [31m^[39m
+    [90m 61| [39m    [34mexpect[39m(cell)[33m.[39mnot[33m.[39m[34mtoMatch[39m([36m/0\s*days/[39m)
+    [90m 62| [39m  })
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/app/(main)/flashcard/__tests__/hub-activity-unavailable.test.tsx[2m > [22mFlashcard 허브 — 활동을 읽지 못한 연속 학습은 0일이 아니다[2m > [22m(d) 비로그인(성장 통계 null) → 「—」
+[31m[1mAssertionError[22m: expected '0days' to be '—' // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- —[39m
+[31m+ 0days[39m
+
+[36m [2m❯[22m src/app/(main)/flashcard/__tests__/hub-activity-unavailable.test.tsx:[2m77:40[22m[39m
+    [90m 75| [39m    st[33m.[39mmode [33m=[39m [32m'guest'[39m
+    [90m 76| [39m    st[33m.[39mgrowth [33m=[39m [35mnull[39m
+    [90m 77| [39m    [34mexpect[39m([34mstreakCell[39m([35mawait[39m [34mrender[39m()))[33m.[39m[34mtoBe[39m([32m'—'[39m)
+    [90m   | [39m                                       [31m^[39m
+    [90m 78| [39m  })
+    [90m 79| [39m})
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯[22m[39m
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m2 failed[39m[22m[2m | [22m[1m[32m2 passed[39m[22m[2m | [22m[33m2 skipped[39m[90m (6)[39m
+[2m   Start at [22m 17:43:07
+[2m   Duration [22m 4.88s[2m (transform 415ms, setup 0ms, collect 964ms, tests 62ms, environment 0ms, prepare 348ms)[22m
+
+exit=1

@@ -79,5 +79,6 @@ export default async function FlashcardHubPage() {
     fetchGrowthStats(),
   ])
 
-  return <FlashcardHubClient queue={queue} streak={growth?.streak ?? 0} />
+  // 활동(daily_activity)을 읽지 못했으면 streak 0 은 측정값이 아니다 — null 로 넘겨 「—」(T-0432). 비로그인(growth null)도 같다.
+  return <FlashcardHubClient queue={queue} streak={growth && !growth.activityUnavailable ? growth.streak : null} />
 }
