@@ -1,0 +1,1446 @@
+/* apps/web/src/app/globals.css */
+/* Vocaflow Design System — base styles + Tailwind layers.
+   ─────────────────────────────────────────────────────────────── */
+/* 토큰 위치 정책:
+   1) 베이스 토큰(브랜드/색/스페이싱/모션/그림자 등) → SSoT: D:/workspace/vocaflow-pd-word-lookup/packages/design-tokens/src/tokens.css
+   2) 앱 전용 도메인 토큰(학습 단계, CEFR 등) → 이 파일의 @layer base 블록
+   값 변경 시 위 정책에 따라 해당 파일에서만 수정한다.
+   ─────────────────────────────────────────────────────────────── */
+
+@import 'D:/workspace/vocaflow-pd-word-lookup/packages/design-tokens/src/tokens.css';
+/* 화면 스킨 — <html data-skin="tines"> 일 때만 켜진다(DD-68). */
+@import 'D:/workspace/vocaflow-pd-word-lookup/packages/design-tokens/src/skins/tines.css';
+/* Admin 앱 스킨 — /admin 이하([data-area="admin"])에서만 켜진다(DD-82). tines.css 뒤에 와야 이긴다. */
+@import 'D:/workspace/vocaflow-pd-word-lookup/packages/design-tokens/src/skins/admin-app.css';
+/* PC learner color roles only; route marker excludes 3B surfaces and all small-screen rules. */
+@import 'D:/workspace/vocaflow-pd-word-lookup/packages/design-tokens/src/skins/learner-pc.css';
+/* CSAT app and body portals share the 3B palette. */
+@import 'D:/workspace/vocaflow-pd-word-lookup/packages/design-tokens/src/skins/csat-app.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ══════════════════════════════════════════════════════════════
+   App-specific tokens (v6) — 학습 도메인 전용
+   SSoT 패키지에는 두지 않는 앱 레벨 확장 토큰.
+   ══════════════════════════════════════════════════════════════ */
+@layer base {
+  :root {
+    /* /csat 글자 크기 비율 — 참조 3B 캡처 실측(docs/design/refs/3b/access-map/spec.json type). 고치려면 spec.json 부터(geometry.test 가 지킨다) */
+    --csat-fs-scale: 0.92;
+    --csat-fs-min: 10px;
+    /* v07 — `--font-body` 는 `--font-display` 의 **별칭**이다.
+       둘은 같은 글꼴(IBM Plex Sans KR)을 가리키므로 next/font 로 두 번 선언하면
+       같은 파일을 두 벌 내려받는다(실측 2026-09-16: 폰트 요청 37건 · 373KB).
+       이름은 두 개가 필요하지만(`font-display`/`font-body` 클래스가 소스에 2,041회 있다)
+       **페이스는 하나면 된다.** */
+    --font-body: var(--font-display);
+
+    /* 모바일 하단 탭(components/layout/MobileTabBar) 높이.
+       한 값이 셋을 정한다 — ① 탭 아래 여백(탭 컴포넌트의 스페이서)
+       ② 페이지가 소유한 하단 고정 UI 의 bottom 오프셋(만화 리더 컷 바 · 워크스페이스 오디오)
+       ③ md 이상에서 0(사이드바가 대신하므로 탭이 없다).
+       ⚠️ 풀스크린 세션(`lib/layout/full-screen-routes`)에는 탭이 없다. 그 화면의
+       하단 고정 UI 는 이 값을 쓰면 안 된다(빈 자리만큼 떠 보인다). */
+    /* 떠 있는 막대(DD-68): 항목 56 + 안여백 8 + 테두리 2 + 바닥 띄움 12 + 위 여유 8 */
+    --tabbar-h: calc(86px + env(safe-area-inset-bottom, 0px));
+
+    /* 학습 단계 (뇌과학 기반) — v07 「주묵 판면」에서 지면 톤으로 재조율
+       ⚠️ **여기가 의뢰서가 말한 「연보라 포인트」였다.** 00-inventory §0-1 은 학습자 표면에
+          `violet-*`·`purple-*` 클래스가 0회라는 이유로 그 진단을 "틀렸다" 고 적었는데,
+          **클래스 이름만 세고 토큰은 안 봤다.** 보라는 `--learn-mastered #8B5CF6`(violet-500)로
+          살아 있었고 학습자 표면 30곳에서 쓰였다 — 그중 둘은 파랑→보라 **그라데이션**이다
+          (`wordvault/ListenPanel` · `StudyMode`). AI-보라 그라데이션은 vocaflow-design §2 가
+          이름 대어 금지한 것이기도 하다. 의뢰인의 눈이 맞았고 내 계수 방법이 틀렸다.
+       단계 구분은 유지하되(면·점·막대로 계속 쓰인다) 전부 지면 팔레트로 옮긴다.
+       "정복(mastered)" 은 **가장 깊은 잉크** 로 — 다 익힌 낱말은 완전히 스며든 글자다. */
+    --learn-fresh:          #50697F;  /* dusty blue — 처음 만남 */
+    --learn-fresh-light:    #E1E8EF;
+    --learn-progress:       #2F6E6B;  /* muted teal — 익히는 중 */
+    --learn-progress-light: #E0EBEA;
+    --learn-known:          #2E7D5A;  /* muted forest — 안다 (= --memory-stable) */
+    --learn-known-light:    #E1EFE6;
+    --learn-mastered:       #0F2540;  /* deep ink — 정복 (= --p) */
+    --learn-mastered-ink:   #0F2540;  /* 종이 위 12.54:1 */
+    --learn-mastered-light: #E3E8EE;
+    --learn-review:         #B5803A;  /* deeper warm amber — 복습 때 (= --memory-shaky) */
+    --learn-review-light:   #F2E8D2;
+    /* v07 「주묵 판면」 — **오답을 빨강에서 뺀다.**
+       빨강은 이제 주묵(`--ju`)이 브랜드 표식으로 독점한다. 같은 화면에 붉은색이 둘이면
+       "앱이 남긴 표식" 과 "내가 틀렸다는 낙인" 이 구별되지 않는다.
+       그리고 학습자의 오답에 붉은 글씨를 쓰는 것은 CLAUDE.md 「정답률 빨간 글씨 압박 금지」
+       와 철학 3(Empathetic Feedback)이 원래부터 막고 있던 것이다 — 토큰이 그걸 허용하고
+       있었을 뿐이다. 오답은 이제 **중립 흑연색 + 표식 + 문장**으로 말한다("아직", "다시 만나요").
+       대비 실측: #6B6258 on --bg 5.75:1 · --learn-error-ink #57504A on --bg2 6.97:1 (AA). */
+    --learn-error:          #6B6258;
+    --learn-error-light:    #EDEAE4;
+
+    /* v07 — 학습 상태색을 "작은 글자"로 쓸 때의 잉크.
+       원색은 종이 위에서 2.0~3.6:1 이라 WCAG AA(4.5) 미달이다(2026-08-09 axe 실측:
+       known 2.23 · review 1.89 · error 3.31 on --bg2). 면/점/막대는 원색, 글자는 잉크. */
+    --learn-known-ink:      #0F6B4A;  /* on --bg2 5.74:1 */
+    --learn-review-ink:     #7A5200;  /* on --bg2 6.09:1 */
+    --learn-error-ink:      #57504A;  /* v07 — 오답 중립 흑연. on --bg2 6.97:1 */
+
+    /* CEFR 난이도 (긍정 기반) — v07 지면 톤. 보라(#8B5CF6)는 위 §학습 단계 주석 참조. */
+    --level-a:       #2E7D5A;
+    --level-a-light: #E1EFE6;
+    --level-b:       #50697F;
+    --level-b-light: #E1E8EF;
+    --level-c:       #0F2540;
+    --level-c-light: #E3E8EE;
+
+    /* 보강 토큰 */
+    --bg-strong: #E4E4E7;
+    --bd-strong: #D4D4D8;
+    --t5:        #D4D4D8;
+
+    /* CEFR Badge Colors — **정의는 tokens.css 에 있다.**
+       ⚠️ 여기에 같은 이름 12개가 따로 있었고, 나중에 로드되는 이쪽이 이겼다(실측 2026-08-22).
+          이긴 값은 B2/C1/C2 가 원색 채움 + 흰 글자라 3.68~ 로 AA 미달이었고,
+          다크 정의는 이쪽에 없어서 **라이트와 다크가 서로 다른 파일에서 왔다.**
+          한쪽만 고치면 다른 쪽이 안 따라오는, 가장 찾기 어려운 종류의 어긋남이다.
+       → 이 블록을 지우고 tokens.css(라이트+다크 한 쌍)로 일원화했다.
+          다시 벌어지지 않게 token-parity.test.ts 가 두 파일의 이름 충돌을 막는다. */
+
+    /* Reading Universe Colors */
+    --reading-bg:   #FAFAF7;
+    --reading-text: #1A1A1A;
+
+    /* Memory Decay Colors — v06.40 Contemporary Editorial 정제
+       Bear/Reflect 정합: 더 sophisticated, 덜 mustard, 더 한국 학습 정서 */
+    --memory-stable: #2E7D5A;  /* muted forest green — "이건 알아요" 달성 */
+    --memory-shaky:  #B5803A;  /* deeper warm amber — "익숙해요" 주의 (덜 mustard) */
+    --memory-risk:   #9C3A30;  /* deeper warm red — "흐릿해요" 회복 필요 */
+    --memory-new:    #8A8278;  /* warm gray (살짝 lighter) — "처음 만나는 단어" 중립 */
+    /* v07 — Memory Decay 색을 "작은 글자"로 쓸 때의 잉크(면·점·막대는 위 원색 유지).
+       실측: shaky 3.29 · new 3.63 (on --bg) → AA 미달. stable/risk 는 통과하지만 짝을 맞춰 정의한다. */
+    --memory-stable-ink: #1F6B49;  /* 종이 6.17 · bg2 5.68 · bg3 5.19 — 원색(#2E7D5A)은 bg3 에서 4.03 이라 미달 */
+    --memory-shaky-ink:  #7A5200;  /* 6.63:1 */
+    --memory-risk-ink:   #9C3A30;  /* 종이 6.57 · bg3 5.53 */
+    --memory-new-ink:    #5F5A52;  /* 6.55:1 */
+
+    /* v07 — ACP 트랙 액센트. 카드 배경이 같은 색 5% wash 라 **글자로도** 쓰인다.
+       라이트는 진한 원색이 통하지만 다크에서는 2.8~3.2:1 로 미달이라 테마별로 뒤집는다. */
+    --track-listen:    #2563EB;
+    --track-easy:      #0F766E;
+    --track-topic:     #7A4A6B;   /* v07 — 보라 → 자두 (= --accent-plum). 이 카드가 /library/scripts 의 첫 면적이었다 */
+    --track-news:      #B45309;
+    --track-argue:     #15803D;
+    --track-data:      #0891B2;
+    --track-reference: #7C2D12;
+    /* CEFR Distribution Fills — v06.19 (분포 시각화 전용 · badge 토큰과 분리) */
+    --cefr-a1: #86EFAC;
+    --cefr-a2: #22C55E;
+    --cefr-b1: #3B82F6;
+    --cefr-b2: #1D4ED8;
+    --cefr-c1: #7C3AED;
+    --cefr-c2: #581C87;
+
+    /* Animation Duration */
+    --dur-breath: 4s;
+
+    /* Reading Settings (User-adjustable · v06.62 컴팩트화 — 사용자 피드백 "너무 큼") */
+    --reader-font-size:   15px;
+    --reader-line-height: 1.55;
+
+    /* Flashcard v2 — SRS 4단계 (한국 친화 그라디언트) */
+    --srs-1: #6B6258;   /* 몰라요 — v07: 빨강 제거(중립 흑연). 평가가 아니라 상태다 */
+    --srs-2: #B5803A;   /* 어려워요 — v07: 지면 톤 앰버(= --memory-shaky) */
+    --srs-3: #2E7D5A;   /* 기억나요 — v07: 지면 톤 포레스트(= --memory-stable) */
+    --srs-4: #3E6FA8;   /* 너무 쉬워요 — v07: 원색 파랑 → 지면 톤 더스티 블루 */
+
+    /* SRS 4단계 — **글자로 쓸 때의 색.** 위 네 색은 면을 칠하는 색이다.
+       그대로 글자로 얹으면 종이 위에서 2.06~3.6:1 로 읽힌다(실측 2026-08-22,
+       /flashcard/play 채점 4버튼 — 학습자가 가장 많이 누르는 버튼이다).
+       한 색으로 두 테마를 못 맞추므로 테마마다 뒤집는다. 라이트 최악 6.03~8.93 */
+    --srs-1-ink: #57504A;
+    --srs-2-ink: #7E5A1B;   /* = --active-ink */
+    --srs-3-ink: #1F6B49;   /* = --success-ink */
+    --srs-4-ink: #2F5B8C;
+
+    /* Card 전용 shadow */
+    --sh-card: 0 0 0 1px var(--bd);  /* v07 — 카드도 뜨지 않고 그어진다(tokens.css §그림자) */
+
+    /* Flip 전용 motion */
+    --dur-flip:  600ms;
+    --ease-flip: cubic-bezier(.6, .04, .98, .335);
+
+    /* SpellForge — 셀(slot) 5상태 */
+    --slot-empty-bg:     #F8FAFC;
+    --slot-empty-bd:     #E2E8F0;
+    --slot-empty-text:   #94A3B8;
+    --slot-current-bg:   #E9EDF2;
+    --slot-current-bd:   #0F2540;
+    --slot-current-text: #0F2540;
+    --slot-correct-bg:   #E1EFE6;
+    --slot-correct-bd:   #2E7D5A;
+    --slot-correct-text: #1F6B49;
+    --slot-error-bg:     #F6EEDD;
+    --slot-error-bd:     #B5803A;
+    --slot-error-text:   #7A5200;
+    --slot-typed-bg:     #FFFFFF;
+    --slot-typed-bd:     #94A3B8;
+    --slot-typed-text:   #475569;
+
+    /* SpellForge ring shadows — 입력/정답/오답 강조 */
+    --sh-input:   0 0 0 4px rgba(15,37,64,0.12);
+    --sh-correct: 0 0 0 4px rgba(46,125,90,0.20);
+    --sh-error:   0 0 0 4px rgba(181,128,58,0.20);  /* v07 — 오답 링도 빨강에서 앰버로 */
+  }
+
+  [data-theme="dark"] {
+    /* v07 — 라이트와 같은 계열을 다크에서 밝은 쪽으로 뒤집는다(어두운 지면 위 대비 확보). */
+    --learn-fresh:          #8AA8C0;
+    --learn-fresh-light:    #1B242C;
+    --learn-progress:       #6FB0AC;
+    --learn-progress-light: #14211F;
+    --learn-known:          #5BA47D;
+    --learn-known-light:    #14241C;
+    --learn-mastered:       #6B9BD1;  /* deep ink 의 다크 짝 (= 다크 --p) */
+    --learn-mastered-ink:   #A9C8E8;
+    --learn-mastered-light: #18232F;
+    --learn-review:         #CEA254;
+    --learn-review-light:   #241E12;
+    --learn-error:          #A9A096;
+    --learn-error-light:    #2A241E;
+
+    /* 다크에서는 밝은 원색이 어두운 배경 위에서 이미 대비를 확보한다 → 그대로 사용 */
+    --learn-known-ink:      #34D399;
+    --learn-review-ink:     #FBBF24;
+    --learn-error-ink:      #C3BAAE;
+    /* Memory Decay 다크 — 어두운 배경 위에서는 밝은 쪽이 대비를 얻는다 */
+    --memory-stable-ink: #5BA47D;
+    --memory-shaky-ink:  #D9A441;
+    --memory-risk-ink:   #E0796C;
+    --memory-new-ink:    #ADA69B;
+
+    --level-a:       #5BA47D;
+    --level-a-light: #14241C;
+    --level-b:       #8AA8C0;
+    --level-b-light: #1B242C;
+    --level-c:       #6B9BD1;
+    --level-c-light: #18232F;
+
+    --bg-strong: #3F3F46;
+    --bd-strong: #3F3F46;
+    --t5:        #52525B;
+
+    --reading-bg:   #0F1626;
+    --reading-text: #E2E8F0;
+
+    /* SpellForge 다크 변형 */
+    --slot-empty-bg:   #141E30;
+    --slot-empty-bd:   #1E2D42;
+    --slot-current-bg: rgba(96,165,250,0.10);
+    --slot-typed-bg:   #141E30;
+
+    /* 트랙 액센트 다크 — 어두운 카드 위에서 읽히도록 밝은 쪽으로 */
+    --track-listen:    #93B4FF;
+    --track-easy:      #5EC8BC;
+    --track-topic:     #C79AB6;
+    --track-news:      #E0A960;
+    --track-argue:     #6EDB9B;
+    --track-data:      #5FCDE8;
+    --track-reference: #E8A184;
+    /* CEFR Distribution Fills — 다크모드 (대비 4.5:1 WCAG AA) */
+    --cefr-a1: #4ADE80;
+    --cefr-a2: #16A34A;
+    --cefr-b1: #60A5FA;
+    --cefr-b2: #2563EB;
+    --cefr-c1: #A78BFA;
+    --cefr-c2: #6D28D9;
+
+    /* SRS 글자색 — 어두운 지면에서는 밝은 쪽이 읽힌다. 다크 최악 6.03 */
+    --srs-1-ink: #C3BAAE;   /* v07 — 오답 중립 흑연(다크) */
+    --srs-2-ink: #D4A856;   /* = --active-ink (dark) */
+    --srs-3-ink: #7FC49E;   /* = --success-ink (dark) */
+    --srs-4-ink: #9BBBDC;
+  }
+}
+
+/* md 이상 = 사이드바가 내비를 맡는다 → 하단 탭이 없고, 그 자리를 비켜 줄 이유도 없다.
+   `@layer base` 밖에 둔다 — layer 안의 미디어 쿼리는 같은 layer 의 :root 와
+   우선순위가 같아 선언 순서에 의존하게 되고, 그건 조용히 깨지는 종류의 의존이다. */
+@media (min-width: 768px) {
+  :root {
+    --tabbar-h: 0px;
+  }
+}
+
+/* ── Font Families (app/fonts.css 의 html 클래스가 정의하는 변수 · 자체 호스팅) ── */
+/* --font-display (= IBM Plex Sans KR · UI/본문), --font-body (= 같은 글꼴),
+   --font-ko-display (= Hahmlet · 한글 제목/뜻/감성), --font-serif (= Lora · 영어 원문), --font-mono
+   → app/fonts.css 에서 정의(글꼴 파일은 app/layout.tsx 가 @fontsource 에서 싣는다).
+   Tailwind 에서는 font-display / font-body / font-english (= font-serif) / font-mono 로 사용. */
+
+/* ══════════════════════════════════════════════════════════════
+   3. Base Styles
+   ══════════════════════════════════════════════════════════════ */
+html {
+  -webkit-text-size-adjust: 100%;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--t1);
+  font-family: var(--font-body), 'IBM Plex Sans KR', system-ui, -apple-system, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  transition:
+    background-color var(--dur-normal) var(--ease),
+    color var(--dur-normal) var(--ease);
+}
+
+/* ── Heading 기본 폰트 ── v07 「주묵 판면」
+   ⚠️ 이전에는 h1~h6 이 전부 `--font-display`(당시 Plus Jakarta, latin-only)였다.
+      한국어 제목은 전량 OS 기본 고딕으로 나왔다는 뜻이고, **화면에서 가장 큰 글자가
+      가장 개성 없는 글자**였다(00-inventory §0-2).
+   지금은 영문 Lora + 한글 Hahmlet 세리프가 제목을 맡는다. 글리프 단위 폴백이라
+   "Vocaflow 는 Lora, 되찾을 단어는 Hahmlet" 이 한 줄 안에서 자연스럽게 섞인다.
+   웨이트를 800→600 으로 내린 이유: 세리프는 같은 굵기에서 산세리프보다 무겁게 읽힌다. */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-serif), var(--font-ko-display), 'Lora', 'Hahmlet', Georgia, serif;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  word-break: keep-all;  /* 한글 낱말이 390px 에서 쪼개지지 않게 (CLAUDE.md I7) */
+}
+
+/* ── Code 폰트 ── */
+code, pre, kbd, samp {
+  font-family: var(--font-mono), 'JetBrains Mono', ui-monospace, var(--font-body), monospace;
+}
+
+/* ── Selection ── */
+::selection {
+  background-color: var(--p);
+  color: var(--ti);
+}
+
+/* ══════════════════════════════════════════════════════════════
+   4. Focus & Accessibility
+   ══════════════════════════════════════════════════════════════ */
+:focus-visible {
+  outline: 2px solid var(--bdf);
+  outline-offset: 2px;
+}
+
+/* ── 모션 감소 선호 — **끄기가 아니라 낮추기** (v06.34 · vocaflow-design §5.1) ──────
+   이전에는 애니메이션·전환을 전부 `0.01ms` 로 죽였다. 널리 쓰이는 스니펫이지만
+   이 저장소의 디자인 정본과 정면으로 어긋난다:
+
+     "전부 0.01ms 로 죽이면 **무엇이 바뀌었는지 알 수 없게 되어** 오히려 접근성이
+      나빠진다. 이동·회전·스케일은 제거하되 **페이드는 남긴다.**"
+
+   학습 제품에서 이건 사소하지 않다 — 정답/오답 피드백·카드 뒤집기·패널 펼침이
+   전부 "순간이동" 이 되면, 모션에 민감한 학습자만 **상태 변화를 못 보고 지나친다.**
+
+   그래서 셋을 나눈다:
+     ① 키프레임 애니메이션(루프·앰비언트·연출) → 사실상 끈다.
+        여기서 시간을 늘리면 `breathing`(4s) 같은 것이 **빠른 팝**이 되어 더 나쁘다.
+        진입 연출이 꼭 필요한 표면은 개별적으로 페이드만 남긴다(`.wayfinder-reveal`).
+     ② 상태 전환 시간 → 죽이지 않고 `--dur-fast`(100ms)로 **낮춘다.**
+     ③ 전환 대상 → **움직이지 않는 속성만.** transform·이동·크기 변화는 즉시 최종값으로 간다.
+
+   ⚠️ `transform: none` 으로 지우지 않는다 — 이 저장소는 `-translate-x-1/2` 로 중앙
+      정렬하는 요소가 많아 그렇게 하면 레이아웃이 무너진다. 값은 그대로 두고
+      **중간 프레임만** 없앤다(전환 대상에서 뺀다).
+
+   ⚠️ ③ 이 ② 와 한 쌍이다. 대상을 제한하지 않으면 100ms 전환이 `all` 에 걸려
+      **모든 요소의 모든 속성**(width·height 포함)이 애니메이트된다. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: var(--dur-fast) !important;
+    transition-delay: 0ms !important;
+    transition-property:
+      opacity, color, background-color, border-color, outline-color, box-shadow, fill,
+      stroke !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ══════════════════════════════════════════════════════════════
+   4.5 iOS Layer — 전역 keyframes (v06.36)
+   styled-jsx 스코프 해시 회피 → Tailwind animate-[...] 매칭 보장.
+   사용처: SheetContainer (sheetUp).
+   ══════════════════════════════════════════════════════════════ */
+@keyframes sheetUp {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+
+@keyframes sheetDown {
+  from { transform: translateY(0); }
+  to { transform: translateY(100%); }
+}
+
+@keyframes scrimFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* ══════════════════════════════════════════════════════════════
+   5. Scrollbar (선택적 커스터마이징)
+   ══════════════════════════════════════════════════════════════ */
+@media (min-width: 768px) {
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--bg2);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--t4);
+    border-radius: var(--r-full);
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--t3);
+  }
+}
+
+/* ══════════════════════════════════════════════════════════════
+   6. Utilities
+   ══════════════════════════════════════════════════════════════ */
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  /* 영어 원문 전용 — Lora serif */
+  .font-script {
+    font-family: var(--font-serif), 'Lora', Georgia, serif;
+  }
+
+  /* 터치 타겟 최소 보장 (WCAG AA) */
+  .tap-target {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  /* ─────────────────────────────────────────────────────────────
+     Hub 디자인 시스템 (v06.34) — 9 hub 페이지 공통 카드 위계
+     설계 원칙: Cognitive Chunking + Calm UI + Progressive Disclosure
+     ───────────────────────────────────────────────────────────── */
+
+  /* Primary card — 이어하기 / Today CTA (시선 1순위)
+     특징: 좌측 3px accent strip + 6% accent tint + 일관 padding */
+  .hub-card-primary {
+    position: relative;
+    background: var(--bg);
+    border: 1px solid var(--bd);
+    border-radius: var(--r-lg);
+    padding: 16px;
+    box-shadow: var(--sh-xs);
+    transition:
+      box-shadow var(--dur-normal) var(--ease),
+      border-color var(--dur-normal) var(--ease);
+  }
+  .hub-card-primary:hover {
+    box-shadow: var(--sh-sm);
+  }
+
+  /* Secondary card — Stats / List (시선 2순위)
+     특징: 표준 카드 톤 + 약한 호버 */
+  .hub-card-secondary {
+    background: var(--bg);
+    border: 1px solid var(--bd);
+    border-radius: var(--r-md);
+    padding: 14px 16px;
+    transition: background var(--dur-normal) var(--ease);
+  }
+  .hub-card-secondary:hover {
+    background: var(--bg2);
+  }
+
+  /* Tertiary card — Settings / Start (시선 3순위)
+     특징: 배경 톤 변경으로 약화 */
+  .hub-card-tertiary {
+    background: var(--bg2);
+    border: 1px solid var(--bd);
+    border-radius: var(--r-md);
+    padding: 14px 16px;
+  }
+
+  /* Section separator — "위는 회고 · 아래는 시작" Progressive Disclosure */
+  .hub-section-break {
+    position: relative;
+    margin: 8px 0;
+    height: 1px;
+    background: linear-gradient(
+      to right,
+      transparent 0%,
+      var(--bd) 20%,
+      var(--bd) 80%,
+      transparent 100%
+    );
+  }
+
+  /* 카드 eyebrow / section label — v07: 대문자·넓은 트래킹을 내렸다.
+     ⚠️ `text-transform: uppercase` + `letter-spacing .10em` 은 템플릿 관용구이고,
+        **한국어에는 대문자가 없어서** 한글 라벨에서는 넓은 자간만 남아 읽기가 나빠진다.
+        판면 언어에서 작은 라벨은 조용히 앉아 있으면 된다. */
+  .hub-eyebrow {
+    font-family: var(--font-display), 'IBM Plex Sans KR', system-ui, sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: var(--t3);
+  }
+
+  /* Hub metric — KPI 수치 (s2 보다 한 단계 슬림: 28px → 24px) */
+  .hub-metric-lg {
+    font-family: var(--font-display);
+    font-size: 24px;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.01em;
+    font-variant-numeric: tabular-nums;
+  }
+  .hub-metric-md {
+    font-family: var(--font-display);
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* ══════════════════════════════════════════════════════════════
+   7. Focus Mode & Animations
+   ══════════════════════════════════════════════════════════════ */
+
+/* Body Focus Mode — 사이드바 dim 처리 */
+body.focus-mode .sidebar {
+  opacity: 0.3;
+  transition: opacity 500ms ease;
+}
+body.focus-mode .sidebar:hover {
+  opacity: 1;
+}
+
+/* v06.33 — Apple 스러운 고급 책 cover (다층 그림자 + sheen + grain) */
+.book-cover-premium {
+  position: relative;
+  /* 책 모서리 — 책등(좌) sharp · fore-edge(우) 둥근 페이지. 앱 카드가 아닌 실제 책 */
+  border-radius: 2px 7px 7px 2px;
+  /* 다층 그림자 — ambient(넓게) + key(방향) + contact(가까이). 종이/가죽 책의
+     따뜻한 캐스트 섀도 (중성 검정이 아닌 살짝 갈색 톤) */
+  box-shadow:
+    0 1px 1px rgba(28, 20, 12, 0.12),
+    0 3px 6px rgba(28, 20, 12, 0.12),
+    0 14px 26px -6px rgba(28, 20, 12, 0.24),
+    0 34px 58px -18px rgba(35, 24, 14, 0.34);
+  transition:
+    box-shadow var(--dur-slow) var(--ease),
+    transform var(--dur-slow) var(--ease);
+  /* 유광 바닥 반사 — Apple Coverflow 시그니처. 책 아래 짧고 옅게 (webkit 한정,
+     미지원 브라우저는 자연 degrade). hover 로 책이 들리면 반사도 함께 따라옴. */
+  -webkit-box-reflect: below 3px
+    linear-gradient(
+      to bottom,
+      rgba(0, 0, 0, 0.16) 0%,
+      rgba(0, 0, 0, 0.05) 16%,
+      transparent 30%
+    );
+}
+.book-cover-premium--center {
+  box-shadow:
+    0 1px 2px rgba(28, 20, 12, 0.14),
+    0 7px 14px rgba(28, 20, 12, 0.16),
+    0 24px 46px -10px rgba(30, 21, 12, 0.32),
+    0 52px 84px -26px rgba(35, 24, 14, 0.40);
+  /* 중앙(focus) 책은 반사 살짝 더 또렷 — 스포트라이트 받는 진열 */
+  -webkit-box-reflect: below 3px
+    linear-gradient(
+      to bottom,
+      rgba(0, 0, 0, 0.24) 0%,
+      rgba(0, 0, 0, 0.08) 18%,
+      transparent 34%
+    );
+}
+/* 중앙 책 hover — 유광 라이트 스윕 (조명이 표지를 가로지름). 상호작용 한정 (Calm UI) */
+.book-cover-premium--center::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(
+    100deg,
+    transparent 38%,
+    rgba(255, 255, 255, 0.1) 46%,
+    rgba(255, 255, 255, 0.42) 50%,
+    rgba(255, 255, 255, 0.1) 54%,
+    transparent 62%
+  );
+  transform: translateX(-130%) skewX(-8deg);
+  opacity: 0;
+  transition:
+    transform 0.85s var(--ease),
+    opacity 0.25s var(--ease);
+}
+.book-cover-premium--center:hover::before {
+  transform: translateX(130%) skewX(-8deg);
+  opacity: 1;
+}
+/* 모션 민감 사용자 — 라이트 스윕 비활성 (반사는 정적이라 유지) */
+@media (prefers-reduced-motion: reduce) {
+  .book-cover-premium--center::before {
+    display: none;
+  }
+}
+/* 표지 emboss — 양장본 hardboard 의 방향성 베벨 (좌상단 빛 · 우하단 그늘) */
+.book-cover-premium::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow:
+    inset 0 0 0 0.5px rgba(255, 255, 255, 0.14),
+    inset 1px 1px 1px rgba(255, 255, 255, 0.30), /* top-left 하이라이트 */
+    inset -1px -1px 2px rgba(0, 0, 0, 0.26),      /* bottom-right 그늘 */
+    inset 0 -22px 42px rgba(0, 0, 0, 0.14);       /* 하단 gutter */
+  pointer-events: none;
+}
+/* 종이 grain — 프리미엄 질감 (subtle) */
+.book-cover-grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+  mix-blend-mode: overlay;
+  opacity: 0.05;
+}
+/* 상단 sheen — Apple glass 광택 */
+.book-cover-sheen {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.28) 0%,
+    rgba(255, 255, 255, 0.08) 22%,
+    transparent 45%
+  );
+}
+/* 실 표지 라미네이트 광택 — 양장본 코팅이 스튜디오 조명을 받는 비스듬한 specular.
+   표지 사진을 덮되 매우 옅게(아트 보존), 좌상단→우측으로 흐르는 광 띠. */
+.book-cover-laminate {
+  background:
+    linear-gradient(
+      118deg,
+      transparent 0%,
+      rgba(255, 255, 255, 0.10) 30%,
+      rgba(255, 255, 255, 0.16) 38%,
+      rgba(255, 255, 255, 0.0) 52%,
+      transparent 100%
+    ),
+    radial-gradient(
+      150% 90% at 18% 6%,
+      rgba(255, 255, 255, 0.16) 0%,
+      transparent 42%
+    );
+  mix-blend-mode: soft-light;
+  pointer-events: none;
+}
+
+/* v06.x — 실제 책 입체화 -----------------------------------------------
+   fore-edge(오른쪽 페이지 단면) + 입체 책등 + hover 들어올림.
+   두께감의 핵심은 페이지 단면(striation). gradient/실표지 모두 적용. */
+
+/* 오른쪽 페이지 단면 — 미세 cream striation + 커버 overhang 그림자 */
+.book-foreedge {
+  position: absolute;
+  /* 커버가 페이지 상·하단을 살짝 덮는 hardcover overhang */
+  top: 5px;
+  bottom: 5px;
+  right: 1px;
+  width: 11px;
+  border-radius: 0 6px 6px 0;
+  /* 3-톤 종이 단면 — 더 촘촘하고 풍부한 페이지 결 */
+  background: repeating-linear-gradient(
+    90deg,
+    #f7f1e3 0px,
+    #f7f1e3 0.5px,
+    #e9e0cc 0.5px,
+    #e9e0cc 1.4px,
+    #d6cab0 1.4px,
+    #d6cab0 1.8px
+  );
+  box-shadow:
+    inset 3px 0 5px rgba(0, 0, 0, 0.5),       /* 커버 lip 이 페이지에 드리운 깊은 그림자 */
+    inset -1px 0 0 rgba(255, 255, 255, 0.7),  /* 바깥 페이지 하이라이트 */
+    1px 0 4px rgba(35, 24, 14, 0.28);         /* 책 외곽 따뜻한 미세 그림자 */
+  pointer-events: none;
+}
+/* 상하 살짝 어둡게 — 페이지 블록 둥근 단면감 */
+.book-foreedge::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0.22) 0%,
+    transparent 12%,
+    transparent 88%,
+    rgba(0, 0, 0, 0.22) 100%
+  );
+}
+
+/* 입체 책등 — 왼쪽 binding joint (커버↔책등 경첩 그림자 + 하이라이트) */
+.book-spine3d {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 14px;
+  pointer-events: none;
+  /* 책등 joint — 커버가 binding 으로 접히는 오목한 groove 그림자 */
+  background: linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 0.56) 0%,
+    rgba(0, 0, 0, 0.34) 24%,
+    rgba(0, 0, 0, 0.1) 58%,
+    transparent 100%
+  );
+}
+.book-spine3d::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 9px;
+  width: 1.5px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.32),
+    rgba(255, 255, 255, 0.12)
+  );
+}
+
+/* 중앙(focus) 책 hover — 들어 올리며 그림자 깊어짐 (책을 집어드는 느낌) */
+.book-cover-premium--center:hover {
+  transform: translateY(-8px) scale(1.014);
+  box-shadow:
+    0 2px 4px rgba(28, 20, 12, 0.14),
+    0 12px 24px rgba(28, 20, 12, 0.16),
+    0 32px 56px -12px rgba(30, 21, 12, 0.34),
+    0 64px 100px -30px rgba(35, 24, 14, 0.42);
+}
+
+/* v06.32 도서관 v3 — 진짜 도서관 책장 (vertical wood frame + white shelves + dense books) */
+.bookshelf-frame {
+  background:
+    linear-gradient(135deg, #E8D5B5 0%, #D4BA8E 50%, #B89668 100%);
+  box-shadow:
+    0 1px 0 rgba(255,255,255,0.4) inset,
+    0 -2px 4px rgba(80,55,25,0.15) inset;
+}
+.bookshelf-wood-column {
+  background:
+    linear-gradient(90deg,
+      #D4BA8E 0%,
+      #E8D5B5 30%,
+      #C9A876 70%,
+      #A88555 100%);
+  box-shadow:
+    1px 0 0 rgba(255,255,255,0.25) inset,
+    -1px 0 2px rgba(80,55,25,0.2);
+}
+.bookshelf-shelf-plank {
+  /* 흰 선반 — 책이 놓이는 면 */
+  background: linear-gradient(180deg, #FAFAF7 0%, #ECECE7 60%, #C8C8C2 100%);
+  box-shadow:
+    0 -1px 2px rgba(0,0,0,0.08),
+    0 1px 1px rgba(255,255,255,0.6) inset;
+}
+.bookshelf-ambient-top {
+  /* 위에서 내려오는 부드러운 자연광 */
+  background: radial-gradient(ellipse at 50% 0%,
+    rgba(255,250,235,0.5) 0%,
+    rgba(255,250,235,0.18) 30%,
+    transparent 70%);
+}
+.book-spine-base {
+  /* 책등 — vertical with subtle 3D */
+  background-image:
+    linear-gradient(90deg,
+      rgba(0,0,0,0.18) 0%,
+      rgba(255,255,255,0.08) 25%,
+      rgba(255,255,255,0.04) 75%,
+      rgba(0,0,0,0.25) 100%);
+}
+.book-spine-text {
+  /* 책등 텍스트 — 90deg 회전 */
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  font-family: var(--font-display), 'IBM Plex Sans KR', sans-serif;
+  font-size: 8px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.85);
+  text-shadow: 0 1px 1px rgba(0,0,0,0.4);
+}
+.library-book {
+  transform-origin: bottom center;
+  transition: transform var(--dur-normal) var(--ease), filter var(--dur-normal) var(--ease);
+  will-change: transform;
+}
+.library-book:hover,
+.library-book:focus-visible {
+  transform: translateY(-10px) rotateZ(0deg) !important;
+  filter: drop-shadow(0 8px 14px rgba(0,0,0,0.22));
+  z-index: 10;
+}
+.library-book {
+  transform-origin: bottom center;
+  transition: transform var(--dur-normal) var(--ease), filter var(--dur-normal) var(--ease);
+  will-change: transform;
+}
+.library-book:hover,
+.library-book:focus-visible {
+  transform: translateY(-12px) rotateZ(0deg) !important;
+  filter: drop-shadow(0 8px 16px rgba(0,0,0,0.18));
+}
+.library-book-spine {
+  /* 책 우측 두께 — 종이 묶음 + 표지 옆면 */
+  background:
+    linear-gradient(90deg,
+      rgba(0,0,0,0.35) 0%,
+      rgba(0,0,0,0.18) 30%,
+      rgba(255,255,255,0.06) 60%,
+      rgba(0,0,0,0.22) 100%),
+    repeating-linear-gradient(
+      0deg,
+      rgba(255,248,230,0.4) 0px,
+      rgba(255,248,230,0.4) 1px,
+      rgba(160,140,110,0.3) 1px,
+      rgba(160,140,110,0.3) 2px
+    );
+  background-blend-mode: overlay;
+}
+.library-shelf-ambient {
+  /* 책장 위 부드러운 ambient light (상단 → 하단 밝기 감소) */
+  background: linear-gradient(180deg,
+    rgba(255,250,235,0.18) 0%,
+    rgba(255,250,235,0.06) 40%,
+    transparent 100%);
+}
+
+/* Reading Prose — 깊은 가독성을 위한 미세 조정 (v06.26 워크스페이스 개선) */
+.reading-prose {
+  hyphens: auto;
+  -webkit-hyphens: auto;
+  hanging-punctuation: first allow-end last;
+}
+.reading-prose p {
+  orphans: 2;
+  widows: 2;
+}
+
+/* Pulse Animations */
+@keyframes pulse-soft {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0.5; }
+}
+
+@keyframes breathing {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.4); }
+  50%      { box-shadow: 0 0 0 4px rgba(59, 130, 246, 0); }
+}
+
+@keyframes word-pulse {
+  0%, 100% { border-bottom-color: rgba(239, 68, 68, 0.5); }
+  50%      { border-bottom-color: rgba(239, 68, 68, 0.9); }
+}
+
+@keyframes sparkle-breathe {
+  0%, 100% {
+    box-shadow:
+      0 4px 16px rgba(59, 130, 246, 0.35),
+      0 0 0 0 rgba(59, 130, 246, 0.4);
+  }
+  50% {
+    box-shadow:
+      0 4px 16px rgba(59, 130, 246, 0.45),
+      0 0 0 8px rgba(59, 130, 246, 0);
+  }
+}
+
+@keyframes playing-ring {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.5); }
+  50%      { box-shadow: 0 0 0 5px rgba(59, 130, 246, 0); }
+}
+
+@keyframes fadeInScale {
+  from {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* ══════════════════════════════════════════════════════════════
+   8. Flashcard v2 — Studying Mode + Card Animations
+   ══════════════════════════════════════════════════════════════ */
+
+/* 학습 중 사이드바 dim (집중 모드 변형 — Card-Only Focus) */
+body.studying .sidebar { opacity: 0.25; }
+body.studying .sidebar:hover { opacity: 1; }
+
+@keyframes audio-pulse {
+  0%, 100% { transform: scale(1); }
+  50%      { transform: scale(1.15); }
+}
+
+@keyframes gentle-float {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-8px); }
+}
+
+@keyframes celebrate {
+  0%   { transform: scale(0) rotate(-180deg); opacity: 0; }
+  100% { transform: scale(1) rotate(0);       opacity: 1; }
+}
+
+@keyframes card-out-left {
+  to { transform: translateX(-100vw) rotate(-15deg); opacity: 0; }
+}
+
+@keyframes card-out-right {
+  to { transform: translateX(100vw) rotate(15deg); opacity: 0; }
+}
+
+@keyframes card-in {
+  from { transform: scale(0.94) translateY(20px); opacity: 0; }
+  to   { transform: scale(1) translateY(0);       opacity: 1; }
+}
+
+/* ══════════════════════════════════════════════════════════════
+   9. SpellForge — Slot Animations
+   ══════════════════════════════════════════════════════════════ */
+
+/* 현재 입력 슬롯 — 부드러운 ring breath */
+@keyframes cursor-blink {
+  0%, 100% { box-shadow: 0 0 0 4px rgba(59,130,246,0.12); }
+  50%      { box-shadow: 0 0 0 4px rgba(59,130,246,0.04); }
+}
+
+/* 정답 입력 — 슬롯 살짝 팝 + 초록 ring */
+@keyframes correct-pop {
+  0%   { transform: scale(1); }
+  40%  { transform: scale(1.15); box-shadow: var(--sh-correct); }
+  100% { transform: scale(1); }
+}
+
+/* 오답 — 좌우 흔들림 + 빨강 ring */
+@keyframes error-shake {
+  0%, 100% { transform: translateX(0); }
+  20%      { transform: translateX(-4px); box-shadow: var(--sh-error); }
+  40%      { transform: translateX(4px); }
+  60%      { transform: translateX(-4px); }
+  80%      { transform: translateX(4px); }
+}
+
+/* 힌트 자동 채움 — primary로 잠깐 빛난 후 빈 슬롯 색으로 복귀 */
+@keyframes hint-flash {
+  0%   { background: var(--p-light);       border-color: var(--p);             color: var(--p); }
+  60%  { background: var(--p-light);       border-color: var(--p);             color: var(--p); }
+  100% { background: var(--slot-empty-bg); border-color: var(--slot-empty-bd); color: var(--slot-empty-text); }
+}
+
+/* IME(한글 입력) 감지 시 slot 진동 — "영어로 입력해 주세요" 신호 */
+@keyframes ime-shake {
+  0%, 100% { transform: translateX(0); }
+  25%      { transform: translateX(-3px); }
+  75%      { transform: translateX(3px); }
+}
+
+/* 입력 캐럿 깜빡임 */
+@keyframes caret-blink {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0; }
+}
+
+/* 단어 완성 직후 — 차분한 확대 */
+@keyframes success-glow {
+  0%   { transform: scale(1); }
+  30%  { transform: scale(1.02); }
+  100% { transform: scale(1); }
+}
+
+/* 메시지/팁 등장 — 살짝 위에서 내려옴 */
+@keyframes gentle-bounce {
+  0%   { transform: translateY(-4px); opacity: 0; }
+  100% { transform: translateY(0);    opacity: 1; }
+}
+
+/* gentle-float은 §8에서 이미 정의됨 (Flashcard MicroPause와 공용) */
+
+/* ══════════════════════════════════════════════════════════════════
+   인쇄 — 교사 학습지 (2026-08-26)
+
+   이 저장소에 인쇄 규칙이 하나도 없었다(`@media print` 0개). 그런데 교사의 수업 준비는
+   **종이로 끝난다** — 유인물·쪽지시험이 교무실에 남고, 그것이 CAC 0 채널에서 브랜드가
+   실제로 옮겨 다니는 경로다.
+
+   ⚠️ 학습지는 **`document.body` 직속 형제**로 그린다(React portal). 이유는 실측이다:
+      처음에는 `visibility: hidden` 으로 나머지를 지우고 학습지만 `position:absolute` 로
+      얹었다. 잉크는 맞았는데 **문서 높이가 그대로라 빈 장이 딸려 나왔다** —
+      1장짜리 목록이 **4쪽**으로 인쇄됐다.
+      `display:none` 은 조상 어딘가를 접으면 자식인 학습지까지 사라져 쓸 수 없다.
+      그래서 학습지를 트리 밖으로 빼고, body 의 **다른 자식만** 접는다. 높이가 함께 접힌다.
+   ══════════════════════════════════════════════════════════════════ */
+@media print {
+  @page {
+    size: A4;
+    margin: 14mm;
+  }
+
+  html,
+  body {
+    background: #fff !important;
+    height: auto !important;
+  }
+
+  /* 학습지를 뺀 나머지 — 높이까지 접어야 빈 장이 안 생긴다. */
+  body > *:not(.vf-sheet) {
+    display: none !important;
+  }
+
+  .vf-sheet {
+    display: block !important;
+    margin: 0;
+    padding: 0;
+    color: #000;
+    background: #fff;
+  }
+
+  /* 색을 쓰지 않는다 — 학교 인쇄기는 대부분 흑백이고, 회색조로 떨어진 옅은 토큰 색은
+     글자를 읽기 어렵게 만든다. 검정 잉크와 선만 쓴다. */
+
+  /* 낱말 한 줄이 두 장에 걸치면 못 쓴다. */
+  .vf-sheet tr,
+  .vf-sheet li {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .vf-sheet .vf-page-break {
+    break-before: page;
+    page-break-before: always;
+  }
+}
+
+/* ══════════════════════════════════════════════════════════════
+   나침반 띠 「나의 자리」 펼침 (v06.34)
+
+   왜 전역 CSS 인가: `prefers-reduced-motion` 전역 규칙(위 §4.4)이 모든 애니메이션을
+   0.01ms 로 죽인다. 인라인 style 로는 그 `!important` 를 이길 수 없고, 이길 수 있어도
+   컴포넌트마다 되살리는 코드가 흩어진다. 여기 한 곳에서 "낮추기"를 정의한다.
+
+   ⚠️ 위 전역 규칙 자체는 이 저장소의 디자인 정본(vocaflow-design §5.1)과 어긋난다 —
+      "끄기가 아니라 낮추기. 페이드는 남긴다". 전역을 고치면 앱 전체 모션이 바뀌므로
+      별도 판단이 필요하고, 여기서는 이 표면만 규정대로 되돌린다.
+   ══════════════════════════════════════════════════════════════ */
+@keyframes wayfinder-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes wayfinder-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.wayfinder-reveal {
+  animation: wayfinder-reveal var(--dur-slow) var(--ease) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* 이동은 걷어내되 **상태가 바뀌었다는 사실은 남긴다**.
+     전역 규칙 ①이 키프레임을 0.01ms 로 끄므로, 페이드가 필요한 이 표면만 되살린다.
+     (전역을 통째로 늘리면 앰비언트 루프가 팝이 된다 — 위 §4 주석 참조.) */
+  .wayfinder-reveal {
+    animation-name: wayfinder-fade !important;
+    animation-duration: var(--dur-fast) !important;
+  }
+}
+
+/* ── 강의 하이라이트 ────────────────────────────────────────────────────────
+   `components/csat/lecture/LectureStage.tsx` 가 재생 중에만 `data-lecture-state` 를 단다.
+   지금 설명하는 블록 하나만 테두리+배경으로 진하고, 나머지는 옅어진다(지시문 [D]).
+   모션 예산: 불투명도만 전환한다 — 테두리·배경은 한 번에 바뀐다(transform·opacity 만 애니메이트).
+   reduced-motion 에서도 **페이드는 남긴다**(무엇이 바뀌었는지는 보여야 한다). */
+[data-lecture-state] {
+  transition: opacity var(--dur-normal) var(--ease);
+}
+[data-lecture-state='dim'] {
+  opacity: 0.4;
+}
+[data-lecture-state='active'] {
+  box-shadow: 0 0 0 2px var(--p);
+  background-color: var(--bg3);
+  border-radius: var(--r-md);
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-lecture-state] {
+    transition: opacity var(--dur-fast) var(--ease);
+  }
+}
+
+/* 공개 화면 메가메뉴 열림(DD-68) — 참조 `areaDropdownIn`: opacity + translateY. reduced-motion 에서는 motion-safe 가 끈다. */
+/* ── 스킨 모양 층(DD-68 · tines-mapping §14 — 참조 80페이지 UI 실측) ─────────────────────────────
+   우리 버튼은 공용 부품이 아니라 화면마다 적은 Tailwind 조합이다(모서리 토큰 --r-md 1,043곳을 카드·입력과 같이 쓴다).
+   토큰 값을 바꾸면 카드까지 알약이 되므로, **버튼 조합**(inline-flex + 44px 하한)만 골라 참조 알약(990px)으로 만든다.
+   스킨을 끄면(?skin=off) 전부 원래대로다. 모양을 지키고 싶은 요소는 data-shape="keep". */
+:root[data-skin="tines"] :is(a, button, [role="button"])[class*="inline-flex"]:is([class*="min-h-[40px]"], [class*="min-h-[44px]"], [class*="min-h-[48px]"], [class*="min-h-11"], [class*="min-h-12"]):not([role="tab"]):not([data-shape="keep"]) {
+  border-radius: 999px;
+}
+/* 대화상자 뒤 막 — 참조는 화면을 검게 덮지 않는다(검색은 막 없이 뜨는 유리 막대). 옅은 라벤더 + blur 12px
+   ⚠️ 클래스 이름의 `/` 는 선택자에서 반드시 `\/` 로 쓴다. 그냥 쓰면 브라우저는 이 규칙을 버리고
+   배포 빌드의 CSS 압축기가 「Unexpected '/'」로 **빌드 전체를 멈춘다**(실측 2026-09-24 ·
+   회귀 `app/__tests__/css-selector-escape.test.ts`). */
+:root[data-skin="tines"] [class*="fixed"]:is(.bg-black\/40, .bg-black\/50, .bg-black\/60) {
+  background-color: rgba(236, 232, 253, 0.55);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+:root[data-skin="tines"][data-theme="dark"] [class*="fixed"]:is(.bg-black\/40, .bg-black\/50, .bg-black\/60) {
+  background-color: rgba(25, 18, 38, 0.6);
+}
+/* 입력 — 참조 1px #d7c4fa, 포커스 때 보라 */
+:root[data-skin="tines"] :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), textarea, select)[class*="border"] {
+  border-color: var(--bd-input);
+}
+:root[data-skin="tines"] :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), textarea, select)[class*="border"]:focus {
+  border-color: var(--ju);
+}
+
+/* 점 격자 질감(DD-68 · tines-mapping §25) — 참조 도서관의 featured 카드는 옅은 면 위에 점 격자를 깐다.
+   면 글자색의 12% 라 `.tone-*` 어느 면에 얹어도 같은 세기로 보인다. 배경 이미지라 글자·초점 표시와 겹치지 않는다. */
+.dots {
+  background-image: radial-gradient(color-mix(in srgb, var(--t1) 12%, transparent) 1px, transparent 1px);
+  background-size: 12px 12px;
+}
+
+/* ── 면 톤(DD-68 · tines-mapping §13-1) ─────────────────────────────────────────
+   참조는 면마다 글자 색상을 바꾼다 — 옅은 면 위에는 그 색상의 짙은 글자, 진한 면 위에는 크림.
+   면 안의 --t1/--t2/--t3/--ju/--bd 를 다시 정의하므로, var(--t1) 을 쓰는 기존 부품이 고치지 않고도
+   그 면의 글자색을 따른다. 짝은 전부 AA(4.9~13.1 — 스킨 주석 참조). */
+.tone-lavender {
+  background-color: var(--tint-lavender);
+  --t1: var(--tint-lavender-ink);
+  --t2: var(--tint-lavender-ink);
+  --t3: var(--tint-lavender-ink);
+  --ju: var(--tint-lavender-ink);
+  --on-ju: var(--tint-lavender);
+  --bd: color-mix(in srgb, var(--tint-lavender-ink) 22%, transparent);
+  --p-light: color-mix(in srgb, var(--tint-lavender-ink) 12%, transparent);
+  --on-p-tint: var(--tint-lavender-ink);
+}
+.tone-green {
+  background-color: var(--tint-green);
+  --t1: var(--tint-green-ink);
+  --t2: var(--tint-green-ink);
+  --t3: var(--tint-green-ink);
+  --ju: var(--tint-green-ink);
+  --on-ju: var(--tint-green);
+  --bd: color-mix(in srgb, var(--tint-green-ink) 22%, transparent);
+  --p-light: color-mix(in srgb, var(--tint-green-ink) 12%, transparent);
+  --on-p-tint: var(--tint-green-ink);
+}
+.tone-peach {
+  background-color: var(--tint-peach);
+  --t1: var(--tint-peach-ink);
+  --t2: var(--tint-peach-ink);
+  --t3: var(--tint-peach-ink);
+  --ju: var(--tint-peach-ink);
+  --on-ju: var(--tint-peach);
+  --bd: color-mix(in srgb, var(--tint-peach-ink) 22%, transparent);
+  --p-light: color-mix(in srgb, var(--tint-peach-ink) 12%, transparent);
+  --on-p-tint: var(--tint-peach-ink);
+}
+.tone-yellow {
+  background-color: var(--tint-yellow);
+  --t1: var(--tint-yellow-ink);
+  --t2: var(--tint-yellow-ink);
+  --t3: var(--tint-yellow-ink);
+  --ju: var(--tint-yellow-ink);
+  --on-ju: var(--tint-yellow);
+  --bd: color-mix(in srgb, var(--tint-yellow-ink) 22%, transparent);
+  --p-light: color-mix(in srgb, var(--tint-yellow-ink) 12%, transparent);
+  --on-p-tint: var(--tint-yellow-ink);
+}
+.tone-pink {
+  background-color: var(--tint-pink);
+  --t1: var(--tint-pink-ink);
+  --t2: var(--tint-pink-ink);
+  --t3: var(--tint-pink-ink);
+  --ju: var(--tint-pink-ink);
+  --on-ju: var(--tint-pink);
+  --bd: color-mix(in srgb, var(--tint-pink-ink) 22%, transparent);
+  --p-light: color-mix(in srgb, var(--tint-pink-ink) 12%, transparent);
+  --on-p-tint: var(--tint-pink-ink);
+}
+.tone-teal {
+  background-color: var(--tint-teal);
+  --t1: var(--tint-teal-ink);
+  --t2: var(--tint-teal-ink);
+  --t3: var(--tint-teal-ink);
+  --ju: var(--tint-teal-ink);
+  --on-ju: var(--tint-teal);
+  --bd: color-mix(in srgb, var(--tint-teal-ink) 22%, transparent);
+  --p-light: color-mix(in srgb, var(--tint-teal-ink) 12%, transparent);
+  --on-p-tint: var(--tint-teal-ink);
+}
+.tone-deep-purple {
+  background-color: var(--deep-purple);
+  --t1: var(--on-deep);
+  --t2: var(--on-deep);
+  --t3: var(--on-deep);
+  --ju: var(--on-deep);
+  --on-ju: var(--deep-purple);
+  --bd: color-mix(in srgb, var(--on-deep) 28%, transparent);
+  --p-light: color-mix(in srgb, var(--on-deep) 16%, transparent);
+  --on-p-tint: var(--on-deep);
+}
+.tone-deep-green {
+  background-color: var(--deep-green);
+  --t1: var(--on-deep);
+  --t2: var(--on-deep);
+  --t3: var(--on-deep);
+  --ju: var(--on-deep);
+  --on-ju: var(--deep-green);
+  --bd: color-mix(in srgb, var(--on-deep) 28%, transparent);
+  --p-light: color-mix(in srgb, var(--on-deep) 16%, transparent);
+  --on-p-tint: var(--on-deep);
+}
+.tone-deep-orange {
+  background-color: var(--deep-orange);
+  --t1: var(--on-deep);
+  --t2: var(--on-deep);
+  --t3: var(--on-deep);
+  --ju: var(--on-deep);
+  --on-ju: var(--deep-orange);
+  --bd: color-mix(in srgb, var(--on-deep) 28%, transparent);
+  --p-light: color-mix(in srgb, var(--on-deep) 16%, transparent);
+  --on-p-tint: var(--on-deep);
+}
+.tone-deep-magenta {
+  background-color: var(--deep-magenta);
+  --t1: var(--on-deep);
+  --t2: var(--on-deep);
+  --t3: var(--on-deep);
+  --ju: var(--on-deep);
+  --on-ju: var(--deep-magenta);
+  --bd: color-mix(in srgb, var(--on-deep) 28%, transparent);
+  --p-light: color-mix(in srgb, var(--on-deep) 16%, transparent);
+  --on-p-tint: var(--on-deep);
+}
+.tone-deep-ink {
+  background-color: var(--deep-ink);
+  --t1: var(--on-deep);
+  --t2: var(--on-deep);
+  --t3: var(--on-deep);
+  --ju: var(--on-deep);
+  --on-ju: var(--deep-ink);
+  --bd: color-mix(in srgb, var(--on-deep) 28%, transparent);
+  --p-light: color-mix(in srgb, var(--on-deep) 16%, transparent);
+  --on-p-tint: var(--on-deep);
+}
+.tone-deep-charcoal {
+  background-color: var(--deep-charcoal);
+  --t1: var(--on-deep);
+  --t2: var(--on-deep);
+  --t3: var(--on-deep);
+  --ju: var(--on-deep);
+  --on-ju: var(--deep-charcoal);
+  --bd: color-mix(in srgb, var(--on-deep) 28%, transparent);
+  --p-light: color-mix(in srgb, var(--on-deep) 16%, transparent);
+  --on-p-tint: var(--on-deep);
+}
+
+/* ── 무늬 채움 글자(DD-68 · tines-mapping §21 — 참조 「100×」 · 「Start today」) ─────────────────
+   그림을 글자 모양으로 오려 낸다. 지원하지 않는 브라우저 · 고대비 모드는 보라 글자로 남는다(읽힘 먼저). */
+.pattern-text { color: var(--ju); }
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  .pattern-text {
+    background-image: var(--pt-img, none);
+    background-size: cover;
+    background-position: center;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-stroke: 1.5px color-mix(in srgb, var(--ju) 55%, transparent);
+  }
+}
+@media (forced-colors: active) {
+  .pattern-text { background: none; color: CanvasText; -webkit-text-stroke: 0; }
+}
+/* 이름 흐름 띠 — 두 벌을 이어 붙여 절반만큼 흘린다 */
+@keyframes vf-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+@keyframes vf-dropdown-in {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* ══════════════════════════════════════════════════════════════
+   §4.5 살아 있는 표면 — 앰비언트 모션 다섯 (tines-mapping §29 · 2026-09-23)
+
+   참조(tines.com/3b)의 작성 CSS 를 읽어 값으로 옮긴 것이다: 키프레임 47 · `infinite` 25 ·
+   `prefers-reduced-motion` 32블록. 갈래는 다섯뿐이고(상시 루프 · 흐름 · 시차 · 진입 · 질감),
+   이징은 사실상 하나다(`--ease-out-quint`). 질감(grain·scanline)은 가져오지 않는다 —
+   크림 단색 지면에 노이즈를 얹으면 읽는 글의 대비가 흔들린다.
+
+   ── 왜 「켜는 쪽」으로 쓰나 ──────────────────────────────────────────
+   위 §4.4 전역 규칙은 `animation-duration: .01ms !important` 로 모든 애니메이션을 죽인다
+   (그 주석이 스스로 정본과 어긋난다고 적어 두었다). 루프를 정의한 뒤 거기서 끄려 하면
+   `!important` 와 싸워야 하고, 새 표면마다 되살리는 코드가 흩어진다.
+   그래서 **`no-preference` 안에서만 정의한다** — `reduce` 사용자에게는 규칙이 존재하지 않는다.
+   전역 규칙은 건드리지 않는다.
+
+   ── 끄는 손잡이는 둘, 후크는 하나 ───────────────────────────────────
+   · OS 설정 → `prefers-reduced-motion: reduce`
+   · 앱 안 토글 → `/settings` 「모션 감소」 → `<html data-reduced-motion="on">`
+     (`components/layout/DevicePreferences.tsx` 가 저장·적용한다. **새 속성을 만들지 않는다** —
+      후크가 둘로 갈라지면 한쪽만 꺼진다.)
+   앱 토글이 필요한 이유는 취향이 아니라 요건이다: 5초 넘게 자동으로 움직이는 것에는 멈출
+   수단이 있어야 한다(WCAG 2.2.2). OS 설정을 바꿀 수 없는 사람에게 `prefers-reduced-motion`
+   하나만으로는 수단이 없다.
+
+   ── 캡처 결정론 (`data-motion-freeze`) ──────────────────────────────
+   루프가 도는 채로 찍으면 `docs/design/golden/` 픽셀 diff 가 매번 달라져 무의미해진다.
+   참조가 쓰는 방법을 그대로 쓴다 — **끄지 않고 정해진 시각에 세운다**:
+   `animation-play-state: paused` + `animation-delay: calc(var(--scene-time) * -1s)`(음수 지연
+   = 그 시각으로 감기). `scripts/design/capture-learner.mjs` 가 심는다. 끄면(=`animation:none`)
+   진입 애니메이션이 시작 프레임에 굳어 **투명한 화면**이 찍힌다 — 세우는 것과 끄는 것은 다르다.
+
+   ── 스크롤 타임라인은 점진 향상 ─────────────────────────────────────
+   `@supports (animation-timeline: view())` 로 감싼다. Chrome·Edge 115+ · Safari 26+ 지원,
+   Firefox 안정판은 아직 플래그 뒤다. 미지원 브라우저는 그냥 정지 상태로 본다(폴백 없음).
+   ══════════════════════════════════════════════════════════════ */
+
+@keyframes vf-rise {
+  /* 투명도는 0.1% 에 끝난다 — 이동하는 동안 흐릿한 글자가 보이지 않는다(참조 `snappyIn`). */
+  0% { opacity: 0; transform: translateY(var(--rise-y, 12px)); }
+  0.1% { opacity: 1; transform: translateY(var(--rise-y, 12px)); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes vf-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes vf-float {
+  0%, to { transform: translateY(0); }
+  50% { transform: translateY(calc(-1 * var(--float-y, 6%))); }
+}
+@keyframes vf-parallax {
+  from { transform: translateY(var(--par-from, -2rem)); }
+  to { transform: translateY(var(--par-to, 2rem)); }
+}
+/* 호가 그려진다 — 기하는 그대로 두고 **시작 지점만** 호 길이만큼 밀어 숨긴다.
+   도넛 조각은 이미 `stroke-dashoffset` 로 자리를 잡으므로 그 값을 덮으면 안 된다. */
+@keyframes vf-arc {
+  from { stroke-dashoffset: calc(var(--arc-offset, 0px) + var(--arc-len, 0px)); }
+  to { stroke-dashoffset: var(--arc-offset, 0px); }
+}
+/* 점선이 흐른다 = 「지금 돌고 있다」. 참조에서 가장 싼 생동감(`depGraphFlow`). */
+@keyframes vf-flow-y { from { background-position-y: 0; } to { background-position-y: var(--flow-step, 9px); } }
+@keyframes vf-breathe {
+  0%, to { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(0.6); }
+}
+@keyframes vf-grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+/* 진입 넷 — 한 번만 돈다. `both` 라 끝난 자리에 머문다. */
+.vf-rise {
+  animation: vf-rise var(--rise-dur, var(--dur-slower)) var(--ease-out-quint) var(--rise-delay, 0s) both;
+}
+.vf-arc {
+  animation: vf-arc var(--arc-dur, 900ms) var(--ease-out-quint) var(--arc-delay, 0s) both;
+}
+.vf-grow {
+  transform-origin: left center;
+  animation: vf-grow 700ms var(--ease-out-quint) var(--grow-delay, 0s) both;
+}
+
+/* 상시 루프 둘 + 시차 하나 — `no-preference` 안에서만 존재한다(위 「켜는 쪽」). */
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-reduced-motion='on']) .vf-float {
+    animation: vf-float var(--float-dur, var(--dur-loop)) ease-in-out var(--float-delay, 0s) infinite;
+  }
+  :root:not([data-reduced-motion='on']) .vf-flow {
+    background-image: repeating-linear-gradient(
+      to bottom,
+      currentColor 0 4px,
+      transparent 4px var(--flow-step, 9px)
+    );
+    animation: vf-flow-y 700ms linear infinite;
+  }
+  :root:not([data-reduced-motion='on']) .vf-breathe {
+    animation: vf-breathe var(--dur-loop-fast) ease-in-out infinite;
+  }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    :root:not([data-reduced-motion='on']) .vf-parallax {
+      animation: vf-parallax linear both;
+      animation-timeline: view();
+      will-change: transform;
+    }
+  }
+}
+
+/* 낮추기 — 이동은 걷어내되 **바뀌었다는 사실은 남긴다**(§4.4 주석과 같은 규칙).
+   전역 규칙 ①이 키프레임을 0.01ms 로 끄므로, 페이드가 필요한 이 표면만 되살린다. */
+@media (prefers-reduced-motion: reduce) {
+  .vf-rise {
+    animation-name: vf-fade !important;
+    animation-duration: var(--dur-fast) !important;
+    animation-delay: 0s !important;
+  }
+  .vf-arc, .vf-grow { animation: none !important; }
+}
+[data-reduced-motion='on'] .vf-rise {
+  animation-name: vf-fade;
+  animation-duration: var(--dur-fast);
+  animation-delay: 0s;
+}
+[data-reduced-motion='on'] .vf-arc,
+[data-reduced-motion='on'] .vf-grow { animation: none; }
+/* 흐름선은 움직임이 사라지면 **점선 자체도 없앤다** — 멈춘 점선은 고장으로 읽힌다. */
+[data-reduced-motion='on'] .vf-flow { background-image: none; }
+
+/* 캡처 결정론 — 끄지 않고 세운다. `--scene-time` 초 지점의 한 프레임이 찍힌다.
+
+   ⚠️ **선택자가 `*` 인 이유**(2026-09-23 실측): 처음에는 `.vf-*` 일곱만 적었는데, 두 번 찍은
+   `/hub` 가 0.89% 달랐다 — 범인은 §4.5 밖에 있던 **제목 마키**(`.hub-mq`, 40초 무한)였다.
+   목록을 손으로 유지하면 새 루프가 생길 때마다 조용히 빠진다(그리고 아무도 안 알린다 —
+   기준선 diff 가 그냥 조금씩 시끄러워질 뿐이다). 그래서 **전부 세운다**: 스피너·마키·
+   스켈레톤까지. 이 속성은 캡처 하네스만 단다(`scripts/design/lib/freeze-motion.mjs`). */
+[data-motion-freeze] *,
+[data-motion-freeze] *::before,
+[data-motion-freeze] *::after {
+  animation-play-state: paused !important;
+  animation-delay: calc(var(--scene-time, 3) * -1s) !important;
+}
+/* 시차만은 **끈다** — 스크롤 위치에 묶인 값이라 「어느 시각」이 없다.
+   `animation: none` 이면 fill 도 사라져 요소가 offset 0 으로 돌아간다(transform 을 직접 손대지 않는다). */
+[data-motion-freeze] .vf-parallax { animation: none !important; }

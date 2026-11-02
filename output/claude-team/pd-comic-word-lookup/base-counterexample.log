@@ -1,0 +1,557 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+◇ injected env (0) from ..\..\.env.local // tip: ◈ secrets for agents [www.dotenvx.com]
+◇ injected env (0) from .env.local // tip: ⌘ enable debugging { debug: true }
+
+[7m[1m[36m RUN [39m[22m[27m [36mv1.6.1[39m [90mD:/workspace/vocaflow-pd-word-lookup/apps/web[39m
+
+ [33m❯[39m src/components/comic/__tests__/pd-word-lookup-failure.test.tsx [2m ([22m[2m8 tests[22m [2m|[22m [31m8 failed[39m[2m)[22m[90m 34[2mms[22m[39m
+[31m   [33m❯[31m src/components/comic/__tests__/pd-word-lookup-failure.test.tsx[2m > [22mreadWordLookup[2m > [22mrpc { error } → failed (사전에 없음 아님)[39m
+[31m     → readWordLookup is not a function[39m
+[31m   [33m❯[31m src/components/comic/__tests__/pd-word-lookup-failure.test.tsx[2m > [22mreadWordLookup[2m > [22merror 가 있으면 data 가 있어도 failed[39m
+[31m     → readWordLookup is not a function[39m
+[31m   [33m❯[31m src/components/comic/__tests__/pd-word-lookup-failure.test.tsx[2m > [22mreadWordLookup[2m > [22m응답 자체가 없음 → failed[39m
+[31m     → readWordLookup is not a function[39m
+[31m   [33m❯[31m src/components/comic/__tests__/pd-word-lookup-failure.test.tsx[2m > [22mreadWordLookup[2m > [22m정상 null · 빈 배열 → none(진짜 사전에 없음)[39m
+[31m     → readWordLookup is not a function[39m
+[31m   [33m❯[31m src/components/comic/__tests__/pd-word-lookup-failure.test.tsx[2m > [22mreadWordLookup[2m > [22m정상 뜻 → found(배열 첫 행 · 단일 객체 모두)[39m
+[31m     → readWordLookup is not a function[39m
+[31m   [33m❯[31m src/components/comic/__tests__/pd-word-lookup-failure.test.tsx[2m > [22m시트 배선[2m > [22m응답은 readWordLookup 으로 판정 · 거부도 failed · 늦은 응답(alive=false)은 버린다[39m
+[31m     → expected 'rpc(\'lookup_word_meaning\', { p_surf…' to match /if \(!alive\) return\s+const got = re…/[39m
+[31m   [33m❯[31m src/components/comic/__tests__/pd-word-lookup-failure.test.tsx[2m > [22m시트 배선[2m > [22m다시 찾기는 같은 낱말을 다시 묻는다(lookupNonce 가 효과 의존성) · 자동 재시도 없음[39m
+[31m     → expected '// apps/web/src/components/comic/PdMo…' to contain '}, [vocab, lookupNonce])'[39m
+[31m   [33m❯[31m src/components/comic/__tests__/pd-word-lookup-failure.test.tsx[2m > [22m시트 배선[2m > [22m실패 문구는 「사전에 없는」 문구보다 먼저 갈리고, 진짜 없음 문구는 그대로[39m
+[31m     → expected -1 to be greater than 0[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[1m[7m Failed Tests 8 [27m[22m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/components/comic/__tests__/pd-word-lookup-failure.test.tsx[2m > [22mreadWordLookup[2m > [22mrpc { error } → failed (사전에 없음 아님)
+[31m[1mTypeError[22m: readWordLookup is not a function[39m
+[36m [2m❯[22m src/components/comic/__tests__/pd-word-lookup-failure.test.tsx:[2m18:12[22m[39m
+    [90m 16| [39m[34mdescribe[39m([32m'readWordLookup'[39m[33m,[39m () [33m=>[39m {
+    [90m 17| [39m  [34mit[39m([32m'rpc { error } → failed (사전에 없음 아님)'[39m[33m,[39m () [33m=>[39m {
+    [90m 18| [39m    [34mexpect[39m([34mreadWordLookup[39m({ data[33m:[39m [35mnull[39m[33m,[39m error[33m:[39m { message[33m:[39m [32m'timeout'[39m } …
+    [90m   | [39m           [31m^[39m
+    [90m 19| [39m  })
+    [90m 20| [39m  [34mit[39m([32m'error 가 있으면 data 가 있어도 failed'[39m[33m,[39m () [33m=>[39m {
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/8]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/components/comic/__tests__/pd-word-lookup-failure.test.tsx[2m > [22mreadWordLookup[2m > [22merror 가 있으면 data 가 있어도 failed
+[31m[1mTypeError[22m: readWordLookup is not a function[39m
+[36m [2m❯[22m src/components/comic/__tests__/pd-word-lookup-failure.test.tsx:[2m21:12[22m[39m
+    [90m 19| [39m  })
+    [90m 20| [39m  [34mit[39m([32m'error 가 있으면 data 가 있어도 failed'[39m[33m,[39m () [33m=>[39m {
+    [90m 21| [39m    [34mexpect[39m([34mreadWordLookup[39m({ data[33m:[39m [{ meaning_ko[33m:[39m [32m'항구'[39m }][33m,[39m error[33m:[39m { m…
+    [90m   | [39m           [31m^[39m
+    [90m 22| [39m  })
+    [90m 23| [39m  [34mit[39m([32m'응답 자체가 없음 → failed'[39m[33m,[39m () [33m=>[39m {
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/8]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/components/comic/__tests__/pd-word-lookup-failure.test.tsx[2m > [22mreadWordLookup[2m > [22m응답 자체가 없음 → failed
+[31m[1mTypeError[22m: readWordLookup is not a function[39m
+[36m [2m❯[22m src/components/comic/__tests__/pd-word-lookup-failure.test.tsx:[2m24:12[22m[39m
+    [90m 22| [39m  })
+    [90m 23| [39m  [34mit[39m([32m'응답 자체가 없음 → failed'[39m[33m,[39m () [33m=>[39m {
+    [90m 24| [39m    [34mexpect[39m([34mreadWordLookup[39m(undefined)[33m.[39mkind)[33m.[39m[34mtoBe[39m([32m'failed'[39m)
+    [90m   | [39m           [31m^[39m
+    [90m 25| [39m  })
+    [90m 26| [39m  [34mit[39m([32m'정상 null · 빈 배열 → none(진짜 사전에 없음)'[39m[33m,[39m () [33m=>[39m {
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/8]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/components/comic/__tests__/pd-word-lookup-failure.test.tsx[2m > [22mreadWordLookup[2m > [22m정상 null · 빈 배열 → none(진짜 사전에 없음)
+[31m[1mTypeError[22m: readWordLookup is not a function[39m
+[36m [2m❯[22m src/components/comic/__tests__/pd-word-lookup-failure.test.tsx:[2m27:12[22m[39m
+    [90m 25| [39m  })
+    [90m 26| [39m  [34mit[39m([32m'정상 null · 빈 배열 → none(진짜 사전에 없음)'[39m[33m,[39m () [33m=>[39m {
+    [90m 27| [39m    [34mexpect[39m([34mreadWordLookup[39m({ data[33m:[39m [35mnull[39m[33m,[39m error[33m:[39m [35mnull[39m }))[33m.[39m[34mtoEqual[39m({ kind…
+    [90m   | [39m           [31m^[39m
+    [90m 28| [39m    [34mexpect[39m([34mreadWordLookup[39m({ data[33m:[39m [][33m,[39m error[33m:[39m [35mnull[39m }))[33m.[39m[34mtoEqual[39m({ kind[33m:[39m …
+    [90m 29| [39m  })
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/8]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/components/comic/__tests__/pd-word-lookup-failure.test.tsx[2m > [22mreadWordLookup[2m > [22m정상 뜻 → found(배열 첫 행 · 단일 객체 모두)
+[31m[1mTypeError[22m: readWordLookup is not a function[39m
+[36m [2m❯[22m src/components/comic/__tests__/pd-word-lookup-failure.test.tsx:[2m31:12[22m[39m
+    [90m 29| [39m  })
+    [90m 30| [39m  [34mit[39m([32m'정상 뜻 → found(배열 첫 행 · 단일 객체 모두)'[39m[33m,[39m () [33m=>[39m {
+    [90m 31| [39m    [34mexpect[39m([34mreadWordLookup[39m({ data[33m:[39m [{ meaning_ko[33m:[39m [32m'항구'[39m }][33m,[39m error[33m:[39m [35mnul[39m…
+    [90m   | [39m           [31m^[39m
+    [90m 32| [39m    [34mexpect[39m([34mreadWordLookup[39m({ data[33m:[39m { meaning_ko[33m:[39m [32m'항구'[39m }[33m,[39m error[33m:[39m [35mnull[39m …
+    [90m 33| [39m  })
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/8]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/components/comic/__tests__/pd-word-lookup-failure.test.tsx[2m > [22m시트 배선[2m > [22m응답은 readWordLookup 으로 판정 · 거부도 failed · 늦은 응답(alive=false)은 버린다
+[31m[1mAssertionError[22m: expected 'rpc(\'lookup_word_meaning\', { p_surf…' to match /if \(!alive\) return\s+const got = re…/[39m
+
+[32m- Expected:[39m 
+/if \(!alive\) return\s+const got = readWordLookup\(res\)/
+
+[31m+ Received:[39m 
+"rpc('lookup_word_meaning', { p_surface: vocab })
+      .then(({ data }: { data: unknown }) => { if (alive) setVocabInfo((Array.isArray(data) ? data[0] : data) ?? null) })
+      .then(undefined, () => { if (alive) setVocabInfo(null) })
+      .then(() => { if (alive) setVocabBusy(false) })
+    return () => { alive = false }
+  }, [vocab])
+
+  // 모달 Esc + 포커스 복귀(접근성)
+  useEffect(() => {
+    if (!vocab) return
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') { e.preventDefault(); setVocab(null) } }
+    document.addEventListener('keydown', onKey, true)
+    return () => { document.removeEventListener('keydown', onKey, true); triggerRef.current?.focus?.() }
+  }, [vocab])
+
+  useEffect(() => {
+    if (openSeq === 0 || !publicPresentation) return
+    sheetHeadRef.current?.focus()
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- 여는 행동(openSeq)에만 — preview 전환으로는 옮기지 않는다
+  }, [openSeq])
+
+  const speak = useCallback((text: string) => {
+    if (typeof window === 'undefined' || !window.speechSynthesis) return
+    window.speechSynthesis.cancel()
+    const u = new SpeechSynthesisUtterance(text)
+    u.lang = 'en-US'; u.rate = 0.95
+    window.speechSynthesis.speak(u)
+  }, [])
+
+  const onWord = useCallback((e: React.MouseEvent, word: string) => {
+    triggerRef.current = e.currentTarget as HTMLElement
+    setVocab(word.toLowerCase())
+    setOpenSeq((n) => n + 1)
+  }, [])
+
+  const vocabSearchHref = comicWordSearchHref(vocab)
+
+  if (err) return <div className=\"mx-auto max-w-[560px] px-4 py-16 text-center font-body text-[13px] text-[var(--t2)]\">{err}</div>
+  if (!pages) return <div className=\"flex items-center justify-center py-20 text-[var(--t3)]\"><Loader2 className=\"animate-spin\" size={20} aria-hidden /></div>
+  if (!pages.length) return <div className=\"mx-auto max-w-[560px] px-4 py-16 text-center font-body text-[13px] text-[var(--t2)]\">아직 페이지가 없습니다.</div>
+
+  return (
+    <div data-public-reader={publicPresentation ? '' : undefined} className=\"mx-auto w-full max-w-[820px] px-3 pb-24 md:px-4\">
+      <header className=\"flex items-center gap-2 py-3\">
+        <BookOpen size={15} className=\"text-[var(--p)]\" aria-hidden />
+        <h1 className=\"truncate font-editorial text-[15px] font-[800] text-[var(--t1)]\">{title}</h1>
+        <span className=\"ml-auto font-mono text-[10px] text-[var(--t3)]\">구성 보존 현대화 · 말풍선 탭·듣기</span>
+      </header>
+
+      <ol className=\"flex flex-col gap-3\">
+        {pages.map((pg, pageIndex) => (
+          <li key={pg.page}>
+            <figure tabIndex={publicPresentation ? -1 : undefined} data-public-pd={publicPresentation ? '' : undefined} data-image-failed={publicPresentation && failedPages.includes(pg.page) ? '' : undefined} className=\"pd-page relative m-0 overflow-hidden rounded-[var(--r-md)] bg-[var(--bg3)] leading-[0] shadow-[0_2px_14px_rgba(0,0,0,0.14)]\">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                key={imageAttempts[pg.page] ?? 0}
+                src={pg.imageUrl ?? `/api/pdcp/artifact?issueId=${encodeURIComponent(issueId ?? '')}&rel=${encodeURIComponent(pg.imageRel ?? '')}`}
+                alt={pg.balloons.length ? pg.balloons.map((b) => b.text).join(' ') : `${pg.page} 페이지`}
+                loading={publicPresentation && (imageAttempts[pg.page] ?? 0) > 0 ? 'eager' : 'lazy'}
+                className=\"block w-full\"
+                ref={publicPresentation ? (img) => {
+                  if (img?.complete && img.naturalWidth === 0) setFailedPages(previous => previous.includes(pg.page) ? previous : [...previous, pg.page])
+                } : undefined}
+                onError={publicPresentation ? () => setFailedPages(previous => previous.includes(pg.page) ? previous : [...previous, pg.page]) : undefined}
+                onLoad={publicPresentation ? (event) => {
+                  const figure = event.currentTarget.closest('figure')
+                  const restoreFocus = figure?.querySelector('.pd-image-failure')?.contains(document.activeElement)
+                  setFailedPages(previous => previous.filter(page => page !== pg.page))
+                  if (restoreFocus) requestAnimationFrame(() => figure?.focus({ preventScroll: true }))
+                } : undefined}
+              />
+              {publicPresentation && failedPages.includes(pg.page) && (
+                <div className=\"pd-image-failure\">
+                  <ImageOff size={28} strokeWidth={1.4} aria-hidden />
+                  <span>{pageIndex + 1}페이지 그림을 불러오지 못했어요.</span>
+                  <button type=\"button\" onClick={() => setImageAttempts(previous => ({ ...previous, [pg.page]: (previous[pg.page] ?? 0) + 1 }))} aria-label={`${pageIndex + 1}페이지 그림 다시 불러오기`}><RotateCcw size={16} aria-hidden /> 다시 시도</button>
+                </div>
+              )}
+              {pg.balloons.map((b, bi) => (
+                <div
+                  key={bi}
+                  className={`pd-lt ${b.type === 'caption' ? 'pd-cap' : 'pd-bal'}`}
+                  style={{ left: `${b.x * 100}%`, top: `${b.y * 100}%`, width: `${b.w * 100}%`, height: `${b.h * 100}%` }}
+                >
+                  <button
+                    type=\"button\"
+                    onClick={() => speak(b.text)}
+                    aria-label=\"이 대사 듣기\"
+                    className=\"pd-tts\"
+                  >
+                    <Volume2 size={13} aria-hidden />
+                  </button>
+                  <span className=\"pd-text\">
+                    {tokenize(b.text).map((t, ti) =>
+                      t.word ? (
+                        <button key={ti} type=\"button\" onClick={(e) => onWord(e, t.word as string)} className=\"pd-word\">{t.raw}</button>
+                      ) : (
+                        <span key={ti}>{t.raw}</span>
+                      ),
+                    )}
+                  </span>
+                </div>
+              ))}
+            </figure>
+          </li>
+        ))}
+      </ol>
+
+      {/* 단어 뜻 — 차분한 하단 시트(Calm UI·모달 오버레이 학습중단 최소화: 하단 고정, 본문 계속 보임) */}
+      {vocab && (
+        <div className=\"fixed inset-x-0 bottom-0 z-50 flex justify-center px-3 pb-4\" role=\"dialog\" aria-modal=\"true\" aria-label={`${vocab} 뜻`}>
+          <div data-learner-popup-surface=\"comic\" className=\"w-full max-w-[560px] rounded-[var(--r-lg)] border border-[var(--bd)] bg-[var(--bg)] p-4 shadow-[0_-4px_24px_rgba(0,0,0,0.18)]\">
+            <div className=\"flex items-start gap-2\">
+              <div className=\"min-w-0 flex-1\">
+                <div className=\"flex items-center gap-2\">
+                  <span ref={sheetHeadRef} tabIndex={-1} data-pd-sheet-head className=\"rounded-[4px] font-display text-[17px] font-[800] text-[var(--t1)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--p)]\">{vocabInfo?.resolved_word ?? vocab}</span>
+                  {vocabInfo?.pos && <span className=\"rounded-[var(--r-full)] bg-[var(--bg2)] px-2 py-1 font-mono text-[10px] text-[var(--t2)]\">{vocabInfo.pos}</span>}
+                  {vocabInfo?.cefr_level && <span className=\"rounded-[var(--r-full)] bg-[var(--p-light)] px-2 py-1 font-mono text-[10px] font-[700] text-[var(--p)]\">{vocabInfo.cefr_level}</span>}
+                  <button type=\"button\" onClick={() => speak(vocabInfo?.resolved_word ?? vocab)} aria-label=\"단어 듣기\" className=\"text-[var(--t3)] transition-colors hover:text-[var(--p)]\"><Volume2 size={15} aria-hidden /></button>
+                </div>
+                {vocabBusy ? (
+                  <p className=\"mt-1.5 flex items-center gap-2 font-body text-[12px] text-[var(--t3)]\"><Loader2 size={12} className=\"animate-spin\" aria-hidden /> 찾는 중…</p>
+                ) : vocabInfo?.meaning_ko ? (
+                  <>
+                    <p className=\"mt-1.5 font-body text-[14px] text-[var(--t1)]\">{vocabInfo.meaning_ko}</p>
+                    {vocabInfo.example_en && <p className=\"mt-1 font-body text-[12px] italic leading-snug text-[var(--t2)]\">{vocabInfo.example_en}</p>}
+                  </>
+                ) : (
+                  <p className=\"mt-1.5 font-body text-[12.5px] text-[var(--t2)]\">사전에 없는 단어예요. 문맥으로 뜻을 추측해 보세요.</p>
+                )}
+                {/* T-0242 — 공개 리더에서만 · 탭한 낱말 그대로(사전 resolved_word 아님) 내 단어장 검색으로. 저장 · 등록이 아니다 · prefetch 없음 */}
+                {publicPresentation && vocabSearchHref ? (
+                  <Link
+                    href={vocabSearchHref}
+                    prefetch={false}
+                    data-testid=\"pd-word-search\"
+                    className=\"mt-3 inline-flex min-h-[44px] items-center gap-2 rounded-[var(--r-full)] border border-[var(--bd)] px-4 font-display text-[13px] font-[600] text-[var(--t2)] no-underline transition-colors hover:border-[var(--p)] hover:text-[var(--t1)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--p)]\"
+                  >
+                    <BookOpen size={14} aria-hidden /> 내 단어장에서 찾기
+                  </Link>
+                ) : null}
+              </div>
+              <button type=\"button\" onClick={() => setVocab(null)} aria-label=\"닫기\" className=\"grid h-11 w-11 shrink-0 place-items-center rounded-[var(--r-full)] text-[var(--t3)] transition-colors hover:bg-[var(--bg2)] hover:text-[var(--t1)]\"><X size={18} aria-hidden /></button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* 오버레이 스타일 — 컨테이너 쿼리로 페이지 폭에 비례한 폰트(반응형). 원작 위 덮어쓰기 아님(HTML 레이어). */}
+      <style jsx>{`
+        .pd-page { container-type: inline-size; }
+        .pd-image-failure { display: none; }
+        @media (min-width: 1024px) {
+          [data-public-reader] > header { align-items: flex-start; padding-block: 24px; gap: 16px; }
+          [data-public-reader] > header h1 { font-family: var(--font-display); font-size: 28px; font-weight: 500; }
+          [data-public-reader] > header > span { font-size: 12px; line-height: 1.8; }
+          [data-public-pd][data-image-failed] { background: transparent; border-radius: 0; box-shadow: none; border-bottom: 1px solid var(--bd); }
+          [data-public-pd][data-image-failed] > img, [data-public-pd][data-image-failed] > .pd-lt { display: none; }
+          .pd-image-failure { display: flex; align-items: center; gap: 16px; min-height: 88px; padding: 16px; color: var(--ju-ink); font: 14px/1.6 var(--font-body); }
+          .pd-image-failure button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; margin-left: auto; min-width: 112px; min-height: 44px; border: 1px solid var(--bd); border-radius: 999px; }
+          .pd-image-failure button:focus-visible { outline: 2px solid var(--p); outline-offset: 4px; }
+          [data-public-pd]:focus-visible { outline: 2px solid var(--p); outline-offset: 4px; }
+        }
+        .pd-lt { position: absolute; display: flex; align-items: center; justify-content: center; padding: 1% 1.3%; text-align: center; }
+        .pd-text { display: block; width: 100%; line-height: 1.16; font-weight: 600; letter-spacing: 0.1px; color: #1a1a1a; font-size: 2.3cqw; }
+        .pd-bal { background: rgba(255,255,255,0.97); border: 0.28cqw solid #2a2a2a; border-radius: 46% / 52%; box-shadow: 0 0.2cqw 0.5cqw rgba(0,0,0,0.18); }
+        .pd-cap { background: #fbfaf7; border: 0.14cqw solid #cfc8bd; border-left: 0.55cqw solid #2e7d5a; border-radius: 0.7cqw; box-shadow: 0 0.14cqw 0.4cqw rgba(0,0,0,0.12); }
+        .pd-cap .pd-text { text-align: left; font-weight: 500; }
+        .pd-word { color: inherit; font: inherit; cursor: pointer; border-radius: 3px; padding: 0 0.5px; transition: background var(--dur-fast,120ms) var(--ease,ease); }
+        .pd-word:hover, .pd-word:focus-visible { background: rgba(46,125,90,0.18); outline: none; }
+        .pd-tts { position: absolute; top: -0.9cqw; right: -0.9cqw; display: grid; place-items: center; width: 3.2cqw; height: 3.2cqw; min-width: 22px; min-height: 22px; border-radius: 999px; background: #2e7d5a; color: #fff; box-shadow: 0 1px 3px rgba(0,0,0,0.25); opacity: 0.55; transition: opacity var(--dur-fast,120ms); }
+        .pd-tts:hover, .pd-tts:focus-visible { opacity: 1; outline: none; }
+      `}</style>
+    </div>
+  )
+}"
+
+[36m [2m❯[22m src/components/comic/__tests__/pd-word-lookup-failure.test.tsx:[2m39:20[22m[39m
+    [90m 37| [39m  [35mconst[39m effect [33m=[39m src[33m.[39m[34mslice[39m(src[33m.[39m[34mindexOf[39m([32m"rpc('lookup_word_meaning'"[39m)[33m,[39m s…
+    [90m 38| [39m  [34mit[39m([32m'응답은 readWordLookup 으로 판정 · 거부도 failed · 늦은 응답(aliv[39m…
+    [90m 39| [39m    [34mexpect[39m(effect)[33m.[39m[34mtoMatch[39m([36m/if \(!alive\) return\s+const got = readWor[39m…
+    [90m   | [39m                   [31m^[39m
+    [90m 40| [39m    [34mexpect[39m(effect)[33m.[39m[34mtoMatch[39m([36m/setVocabFailed\(got\.kind === 'failed'\)/[39m)
+    [90m 41| [39m    [34mexpect[39m(effect)[33m.[39m[34mtoMatch[39m([36m/\.then\(undefined, \(\) => \{ if \(alive\)[39m…
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/8]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/components/comic/__tests__/pd-word-lookup-failure.test.tsx[2m > [22m시트 배선[2m > [22m다시 찾기는 같은 낱말을 다시 묻는다(lookupNonce 가 효과 의존성) · 자동 재시도 없음
+[31m[1mAssertionError[22m: expected '// apps/web/src/components/comic/PdMo…' to contain '}, [vocab, lookupNonce])'[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- }, [vocab, lookupNonce])[39m
+[31m+ // apps/web/src/components/comic/PdModernReader.tsx[39m
+[31m+ //[39m
+[31m+ // PDCP 모던 리더 — 구성 보존 현대화 결과를 학습자에게 제시. 원작 페이지(page-modern=색채·디자인 현대화)[39m
+[31m+ // 를 배경으로, 모던 말풍선(letter.spec 좌표)을 HTML 오버레이로 얹는다. 원작 작화·구성 100% 보존.[39m
+[31m+ //   학습 레이어: ①말풍선 TTS(실음 speechSynthesis) ②단어 탭 → 뜻(lookup_word_meaning, i+1).[39m
+[31m+ // Calm UI: 자극 최소·모달은 차분한 하단 시트·색+아이콘 이중 신호·44px 타겟·다크 대응.[39m
+[31m+ //[39m
+[31m+ // dev/admin preview 로 먼저 검증(발행 게이트 통과 전). 이미지는 /api/pdcp/artifact 로 서빙.[39m
+[31m+[39m
+[31m+ 'use client'[39m
+[31m+[39m
+[31m+ import { useCallback, useEffect, useRef, useState } from 'react'[39m
+[31m+ import { Volume2, X, Loader2, BookOpen, ImageOff, RotateCcw } from 'lucide-react'[39m
+[31m+ import type { SupabaseClient } from '@supabase/supabase-js'[39m
+[31m+ import { createClient } from '@/lib/supabase/client'[39m
+[31m+ import Link from 'next/link'[39m
+[31m+[39m
+[31m+ import { comicWordSearchHref } from './word-search'[39m
+[31m+[39m
+[31m+ type Balloon = { type: 'balloon' | 'caption'; x: number; y: number; w: number; h: number; text: string }[39m
+[31m+ // imageRel = admin preview(dev artifact 라우트) · imageUrl = 발행(공개 버킷 URL)[39m
+[31m+ type Page = { index: number; page: string; imageRel?: string; imageUrl?: string; balloons: Balloon[] }[39m
+[31m+ type VocabInfo = { resolved_word?: string; meaning_ko?: string; pos?: string; cefr_level?: string; example_en?: string }[39m
+[31m+[39m
+[31m+ // 단어 토큰화 — 알파벳 단어만 탭 가능(구두점 보존해 표시).[39m
+[31m+ const WORD_RE = /^[A-Za-z][A-Za-z'-]*$/[39m
+[31m+ function tokenize(text: string): { raw: string; word: string | null }[] {[39m
+[31m+   return text.split(/(\s+)/).map((chunk) => {[39m
+[31m+     if (/^\s+$/.test(chunk)) return { raw: chunk, word: null }[39m
+[31m+     const core = chunk.replace(/^[^A-Za-z]+|[^A-Za-z']+$/g, '')[39m
+[31m+     return { raw: chunk, word: WORD_RE.test(core) && core.length >= 2 ? core : null }[39m
+[31m+   })[39m
+[31m+ }[39m
+[31m+[39m
+[31m+ // issueId → admin preview(dev artifact). pages → 발행 학습자 경로(공개 URL, 서버가 주입).[39m
+[31m+ export default function PdModernReader({ issueId, pages: pagesProp, title: titleProp, publicPresentation = false }: { issueId?: string; pages?: Page[]; title?: string; publicPresentation?: boolean }) {[39m
+[31m+   const [pages, setPages] = useState<Page[] | null>(pagesProp ?? null)[39m
+[31m+   const [title, setTitle] = useState(titleProp ?? '복원 만화')[39m
+[31m+   const [err, setErr] = useState<string | null>(null)[39m
+[31m+   const [vocab, setVocab] = useState<string | null>(null)[39m
+[31m+   const [vocabInfo, setVocabInfo] = useState<VocabInfo | null>(null)[39m
+[31m+   const [vocabBusy, setVocabBusy] = useState(false)[39m
+[31m+   const triggerRef = useRef<HTMLElement | null>(null)[39m
+[31m+   // T-0250 — 공개 리더에서 학습자가 낱말을 눌러 시트를 연 그 행동에만 시트 제목으로 초점을 1회 옮긴다(부모 재렌더 · 늦은 사전 응답에는 0)[39m
+[31m+   const sheetHeadRef = useRef<HTMLSpanElement>(null)[39m
+[31m+   const [openSeq, setOpenSeq] = useState(0)[39m
+[31m+   const [failedPages, setFailedPages] = useState<string[]>([])[39m
+[31m+   const [imageAttempts, setImageAttempts] = useState<Record<string, number>>({})[39m
+[31m+[39m
+[31m+   useEffect(() => {[39m
+[31m+     if (pagesProp || !issueId) return // 발행 경로는 서버가 pages 주입 — fetch 안 함[39m
+[31m+     let alive = true[39m
+[31m+     fetch(`/api/pdcp/reader?issueId=${encodeURIComponent(issueId)}`, { cache: 'no-store' })[39m
+[31m+       .then((r) => r.json())[39m
+[31m+       .then((j) => { if (!alive) return; if (j.error && !j.pages?.length) setErr(j.error); else { setPages(j.pages ?? []); if (j.title) setTitle(j.title) } })[39m
+[31m+       .catch(() => { if (alive) setErr('불러오기 실패') })[39m
+[31m+     return () => { alive = false }[39m
+[31m+   }, [issueId, pagesProp])[39m
+[31m+[39m
+[31m+   // 단어 뜻 조회(lookup_word_meaning) — ComicReader 와 동일 RPC 재사용.[39m
+[31m+   useEffect(() => {[39m
+[31m+     if (!vocab) { setVocabInfo(null); return }[39m
+[31m+     setVocabBusy(true); setVocabInfo(null)[39m
+[31m+     let alive = true[39m
+[31m+     ;(createClient() as unknown as SupabaseClient)[39m
+[31m+       .rpc('lookup_word_meaning', { p_surface: vocab })[39m
+[31m+       .then(({ data }: { data: unknown }) => { if (alive) setVocabInfo((Array.isArray(data) ? data[0] : data) ?? null) })[39m
+[31m+       .then(undefined, () => { if (alive) setVocabInfo(null) })[39m
+[31m+       .then(() => { if (alive) setVocabBusy(false) })[39m
+[31m+     return () => { alive = false }[39m
+[31m+   }, [vocab])[39m
+[31m+[39m
+[31m+   // 모달 Esc + 포커스 복귀(접근성)[39m
+[31m+   useEffect(() => {[39m
+[31m+     if (!vocab) return[39m
+[31m+     const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') { e.preventDefault(); setVocab(null) } }[39m
+[31m+     document.addEventListener('keydown', onKey, true)[39m
+[31m+     return () => { document.removeEventListener('keydown', onKey, true); triggerRef.current?.focus?.() }[39m
+[31m+   }, [vocab])[39m
+[31m+[39m
+[31m+   useEffect(() => {[39m
+[31m+     if (openSeq === 0 || !publicPresentation) return[39m
+[31m+     sheetHeadRef.current?.focus()[39m
+[31m+     // eslint-disable-next-line react-hooks/exhaustive-deps -- 여는 행동(openSeq)에만 — preview 전환으로는 옮기지 않는다[39m
+[31m+   }, [openSeq])[39m
+[31m+[39m
+[31m+   const speak = useCallback((text: string) => {[39m
+[31m+     if (typeof window === 'undefined' || !window.speechSynthesis) return[39m
+[31m+     window.speechSynthesis.cancel()[39m
+[31m+     const u = new SpeechSynthesisUtterance(text)[39m
+[31m+     u.lang = 'en-US'; u.rate = 0.95[39m
+[31m+     window.speechSynthesis.speak(u)[39m
+[31m+   }, [])[39m
+[31m+[39m
+[31m+   const onWord = useCallback((e: React.MouseEvent, word: string) => {[39m
+[31m+     triggerRef.current = e.currentTarget as HTMLElement[39m
+[31m+     setVocab(word.toLowerCase())[39m
+[31m+     setOpenSeq((n) => n + 1)[39m
+[31m+   }, [])[39m
+[31m+[39m
+[31m+   const vocabSearchHref = comicWordSearchHref(vocab)[39m
+[31m+[39m
+[31m+   if (err) return <div className="mx-auto max-w-[560px] px-4 py-16 text-center font-body text-[13px] text-[var(--t2)]">{err}</div>[39m
+[31m+   if (!pages) return <div className="flex items-center justify-center py-20 text-[var(--t3)]"><Loader2 className="animate-spin" size={20} aria-hidden /></div>[39m
+[31m+   if (!pages.length) return <div className="mx-auto max-w-[560px] px-4 py-16 text-center font-body text-[13px] text-[var(--t2)]">아직 페이지가 없습니다.</div>[39m
+[31m+[39m
+[31m+   return ([39m
+[31m+     <div data-public-reader={publicPresentation ? '' : undefined} className="mx-auto w-full max-w-[820px] px-3 pb-24 md:px-4">[39m
+[31m+       <header className="flex items-center gap-2 py-3">[39m
+[31m+         <BookOpen size={15} className="text-[var(--p)]" aria-hidden />[39m
+[31m+         <h1 className="truncate font-editorial text-[15px] font-[800] text-[var(--t1)]">{title}</h1>[39m
+[31m+         <span className="ml-auto font-mono text-[10px] text-[var(--t3)]">구성 보존 현대화 · 말풍선 탭·듣기</span>[39m
+[31m+       </header>[39m
+[31m+[39m
+[31m+       <ol className="flex flex-col gap-3">[39m
+[31m+         {pages.map((pg, pageIndex) => ([39m
+[31m+           <li key={pg.page}>[39m
+[31m+             <figure tabIndex={publicPresentation ? -1 : undefined} data-public-pd={publicPresentation ? '' : undefined} data-image-failed={publicPresentation && failedPages.includes(pg.page) ? '' : undefined} className="pd-page relative m-0 overflow-hidden rounded-[var(--r-md)] bg-[var(--bg3)] leading-[0] shadow-[0_2px_14px_rgba(0,0,0,0.14)]">[39m
+[31m+               {/* eslint-disable-next-line @next/next/no-img-element */}[39m
+[31m+               <img[39m
+[31m+                 key={imageAttempts[pg.page] ?? 0}[39m
+[31m+                 src={pg.imageUrl ?? `/api/pdcp/artifact?issueId=${encodeURIComponent(issueId ?? '')}&rel=${encodeURIComponent(pg.imageRel ?? '')}`}[39m
+[31m+                 alt={pg.balloons.length ? pg.balloons.map((b) => b.text).join(' ') : `${pg.page} 페이지`}[39m
+[31m+                 loading={publicPresentation && (imageAttempts[pg.page] ?? 0) > 0 ? 'eager' : 'lazy'}[39m
+[31m+                 className="block w-full"[39m
+[31m+                 ref={publicPresentation ? (img) => {[39m
+[31m+                   if (img?.complete && img.naturalWidth === 0) setFailedPages(previous => previous.includes(pg.page) ? previous : [...previous, pg.page])[39m
+[31m+                 } : undefined}[39m
+[31m+                 onError={publicPresentation ? () => setFailedPages(previous => previous.includes(pg.page) ? previous : [...previous, pg.page]) : undefined}[39m
+[31m+                 onLoad={publicPresentation ? (event) => {[39m
+[31m+                   const figure = event.currentTarget.closest('figure')[39m
+[31m+                   const restoreFocus = figure?.querySelector('.pd-image-failure')?.contains(document.activeElement)[39m
+[31m+                   setFailedPages(previous => previous.filter(page => page !== pg.page))[39m
+[31m+                   if (restoreFocus) requestAnimationFrame(() => figure?.focus({ preventScroll: true }))[39m
+[31m+                 } : undefined}[39m
+[31m+               />[39m
+[31m+               {publicPresentation && failedPages.includes(pg.page) && ([39m
+[31m+                 <div className="pd-image-failure">[39m
+[31m+                   <ImageOff size={28} strokeWidth={1.4} aria-hidden />[39m
+[31m+                   <span>{pageIndex + 1}페이지 그림을 불러오지 못했어요.</span>[39m
+[31m+                   <button type="button" onClick={() => setImageAttempts(previous => ({ ...previous, [pg.page]: (previous[pg.page] ?? 0) + 1 }))} aria-label={`${pageIndex + 1}페이지 그림 다시 불러오기`}><RotateCcw size={16} aria-hidden /> 다시 시도</button>[39m
+[31m+                 </div>[39m
+[31m+               )}[39m
+[31m+               {pg.balloons.map((b, bi) => ([39m
+[31m+                 <div[39m
+[31m+                   key={bi}[39m
+[31m+                   className={`pd-lt ${b.type === 'caption' ? 'pd-cap' : 'pd-bal'}`}[39m
+[31m+                   style={{ left: `${b.x * 100}%`, top: `${b.y * 100}%`, width: `${b.w * 100}%`, height: `${b.h * 100}%` }}[39m
+[31m+                 >[39m
+[31m+                   <button[39m
+[31m+                     type="button"[39m
+[31m+                     onClick={() => speak(b.text)}[39m
+[31m+                     aria-label="이 대사 듣기"[39m
+[31m+                     className="pd-tts"[39m
+[31m+                   >[39m
+[31m+                     <Volume2 size={13} aria-hidden />[39m
+[31m+                   </button>[39m
+[31m+                   <span className="pd-text">[39m
+[31m+                     {tokenize(b.text).map((t, ti) =>[39m
+[31m+                       t.word ? ([39m
+[31m+                         <button key={ti} type="button" onClick={(e) => onWord(e, t.word as string)} className="pd-word">{t.raw}</button>[39m
+[31m+                       ) : ([39m
+[31m+                         <span key={ti}>{t.raw}</span>[39m
+[31m+                       ),[39m
+[31m+                     )}[39m
+[31m+                   </span>[39m
+[31m+                 </div>[39m
+[31m+               ))}[39m
+[31m+             </figure>[39m
+[31m+           </li>[39m
+[31m+         ))}[39m
+[31m+       </ol>[39m
+[31m+[39m
+[31m+       {/* 단어 뜻 — 차분한 하단 시트(Calm UI·모달 오버레이 학습중단 최소화: 하단 고정, 본문 계속 보임) */}[39m
+[31m+       {vocab && ([39m
+[31m+         <div className="fixed inset-x-0 bottom-0 z-50 flex justify-center px-3 pb-4" role="dialog" aria-modal="true" aria-label={`${vocab} 뜻`}>[39m
+[31m+           <div data-learner-popup-surface="comic" className="w-full max-w-[560px] rounded-[var(--r-lg)] border border-[var(--bd)] bg-[var(--bg)] p-4 shadow-[0_-4px_24px_rgba(0,0,0,0.18)]">[39m
+[31m+             <div className="flex items-start gap-2">[39m
+[31m+               <div className="min-w-0 flex-1">[39m
+[31m+                 <div className="flex items-center gap-2">[39m
+[31m+                   <span ref={sheetHeadRef} tabIndex={-1} data-pd-sheet-head className="rounded-[4px] font-display text-[17px] font-[800] text-[var(--t1)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--p)]">{vocabInfo?.resolved_word ?? vocab}</span>[39m
+[31m+                   {vocabInfo?.pos && <span className="rounded-[var(--r-full)] bg-[var(--bg2)] px-2 py-1 font-mono text-[10px] text-[var(--t2)]">{vocabInfo.pos}</span>}[39m
+[31m+                   {vocabInfo?.cefr_level && <span className="rounded-[var(--r-full)] bg-[var(--p-light)] px-2 py-1 font-mono text-[10px] font-[700] text-[var(--p)]">{vocabInfo.cefr_level}</span>}[39m
+[31m+                   <button type="button" onClick={() => speak(vocabInfo?.resolved_word ?? vocab)} aria-label="단어 듣기" className="text-[var(--t3)] transition-colors hover:text-[var(--p)]"><Volume2 size={15} aria-hidden /></button>[39m
+[31m+                 </div>[39m
+[31m+                 {vocabBusy ? ([39m
+[31m+                   <p className="mt-1.5 flex items-center gap-2 font-body text-[12px] text-[var(--t3)]"><Loader2 size={12} className="animate-spin" aria-hidden /> 찾는 중…</p>[39m
+[31m+                 ) : vocabInfo?.meaning_ko ? ([39m
+[31m+                   <>[39m
+[31m+                     <p className="mt-1.5 font-body text-[14px] text-[var(--t1)]">{vocabInfo.meaning_ko}</p>[39m
+[31m+                     {vocabInfo.example_en && <p className="mt-1 font-body text-[12px] italic leading-snug text-[var(--t2)]">{vocabInfo.example_en}</p>}[39m
+[31m+                   </>[39m
+[31m+                 ) : ([39m
+[31m+                   <p className="mt-1.5 font-body text-[12.5px] text-[var(--t2)]">사전에 없는 단어예요. 문맥으로 뜻을 추측해 보세요.</p>[39m
+[31m+                 )}[39m
+[31m+                 {/* T-0242 — 공개 리더에서만 · 탭한 낱말 그대로(사전 resolved_word 아님) 내 단어장 검색으로. 저장 · 등록이 아니다 · prefetch 없음 */}[39m
+[31m+                 {publicPresentation && vocabSearchHref ? ([39m
+[31m+                   <Link[39m
+[31m+                     href={vocabSearchHref}[39m
+[31m+                     prefetch={false}[39m
+[31m+                     data-testid="pd-word-search"[39m
+[31m+                     className="mt-3 inline-flex min-h-[44px] items-center gap-2 rounded-[var(--r-full)] border border-[var(--bd)] px-4 font-display text-[13px] font-[600] text-[var(--t2)] no-underline transition-colors hover:border-[var(--p)] hover:text-[var(--t1)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--p)]"[39m
+[31m+                   >[39m
+[31m+                     <BookOpen size={14} aria-hidden /> 내 단어장에서 찾기[39m
+[31m+                   </Link>[39m
+[31m+                 ) : null}[39m
+[31m+               </div>[39m
+[31m+               <button type="button" onClick={() => setVocab(null)} aria-label="닫기" className="grid h-11 w-11 shrink-0 place-items-center rounded-[var(--r-full)] text-[var(--t3)] transition-colors hover:bg-[var(--bg2)] hover:text-[var(--t1)]"><X size={18} aria-hidden /></button>[39m
+[31m+             </div>[39m
+[31m+           </div>[39m
+[31m+         </div>[39m
+[31m+       )}[39m
+[31m+[39m
+[31m+       {/* 오버레이 스타일 — 컨테이너 쿼리로 페이지 폭에 비례한 폰트(반응형). 원작 위 덮어쓰기 아님(HTML 레이어). */}[39m
+[31m+       <style jsx>{`[39m
+[31m+         .pd-page { container-type: inline-size; }[39m
+[31m+         .pd-image-failure { display: none; }[39m
+[31m+         @media (min-width: 1024px) {[39m
+[31m+           [data-public-reader] > header { align-items: flex-start; padding-block: 24px; gap: 16px; }[39m
+[31m+           [data-public-reader] > header h1 { font-family: var(--font-display); font-size: 28px; font-weight: 500; }[39m
+[31m+           [data-public-reader] > header > span { font-size: 12px; line-height: 1.8; }[39m
+[31m+           [data-public-pd][data-image-failed] { background: transparent; border-radius: 0; box-shadow: none; border-bottom: 1px solid var(--bd); }[39m
+[31m+           [data-public-pd][data-image-failed] > img, [data-public-pd][data-image-failed] > .pd-lt { display: none; }[39m
+[31m+           .pd-image-failure { display: flex; align-items: center; gap: 16px; min-height: 88px; padding: 16px; color: var(--ju-ink); font: 14px/1.6 var(--font-body); }[39m
+[31m+           .pd-image-failure button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; margin-left: auto; min-width: 112px; min-height: 44px; border: 1px solid var(--bd); border-radius: 999px; }[39m
+[31m+           .pd-image-failure button:focus-visible { outline: 2px solid var(--p); outline-offset: 4px; }[39m
+[31m+           [data-public-pd]:focus-visible { outline: 2px solid var(--p); outline-offset: 4px; }[39m
+[31m+         }[39m
+[31m+         .pd-lt { position: absolute; display: flex; align-items: center; justify-content: center; padding: 1% 1.3%; text-align: center; }[39m
+[31m+         .pd-text { display: block; width: 100%; line-height: 1.16; font-weight: 600; letter-spacing: 0.1px; color: #1a1a1a; font-size: 2.3cqw; }[39m
+[31m+         .pd-bal { background: rgba(255,255,255,0.97); border: 0.28cqw solid #2a2a2a; border-radius: 46% / 52%; box-shadow: 0 0.2cqw 0.5cqw rgba(0,0,0,0.18); }[39m
+[31m+         .pd-cap { background: #fbfaf7; border: 0.14cqw solid #cfc8bd; border-left: 0.55cqw solid #2e7d5a; border-radius: 0.7cqw; box-shadow: 0 0.14cqw 0.4cqw rgba(0,0,0,0.12); }[39m
+[31m+         .pd-cap .pd-text { text-align: left; font-weight: 500; }[39m
+[31m+         .pd-word { color: inherit; font: inherit; cursor: pointer; border-radius: 3px; padding: 0 0.5px; transition: background var(--dur-fast,120ms) var(--ease,ease); }[39m
+[31m+         .pd-word:hover, .pd-word:focus-visible { background: rgba(46,125,90,0.18); outline: none; }[39m
+[31m+         .pd-tts { position: absolute; top: -0.9cqw; right: -0.9cqw; display: grid; place-items: center; width: 3.2cqw; height: 3.2cqw; min-width: 22px; min-height: 22px; border-radius: 999px; background: #2e7d5a; color: #fff; box-shadow: 0 1px 3px rgba(0,0,0,0.25); opacity: 0.55; transition: opacity var(--dur-fast,120ms); }[39m
+[31m+         .pd-tts:hover, .pd-tts:focus-visible { opacity: 1; outline: none; }[39m
+[31m+       `}</style>[39m
+[31m+     </div>[39m
+[31m+   )[39m
+[31m+ }[39m
+[31m+[39m
+
+[36m [2m❯[22m src/components/comic/__tests__/pd-word-lookup-failure.test.tsx:[2m45:17[22m[39m
+    [90m 43| [39m  })
+    [90m 44| [39m  [34mit[39m([32m'다시 찾기는 같은 낱말을 다시 묻는다(lookupNonce 가 효과 의존성) [39m…
+    [90m 45| [39m    [34mexpect[39m(src)[33m.[39m[34mtoContain[39m([32m'}, [vocab, lookupNonce])'[39m)
+    [90m   | [39m                [31m^[39m
+    [90m 46| [39m    [34mexpect[39m((src[33m.[39m[34mmatch[39m([36m/setLookupNonce\(/g[39m) [33m??[39m [])[33m.[39mlength)[33m.[39m[34mtoBe[39m([34m1[39m)
+    [90m 47| [39m    [34mexpect[39m(src)[33m.[39m[34mtoMatch[39m([36m/onClick=\{\(\) => setLookupNonce\(\(n\) => n [39m…
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/8]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/components/comic/__tests__/pd-word-lookup-failure.test.tsx[2m > [22m시트 배선[2m > [22m실패 문구는 「사전에 없는」 문구보다 먼저 갈리고, 진짜 없음 문구는 그대로
+[31m[1mAssertionError[22m: expected -1 to be greater than 0[39m
+[36m [2m❯[22m src/components/comic/__tests__/pd-word-lookup-failure.test.tsx:[2m52:20[22m[39m
+    [90m 50| [39m    [35mconst[39m failed [33m=[39m src[33m.[39m[34mindexOf[39m([32m'vocabFailed ? ('[39m)
+    [90m 51| [39m    [35mconst[39m none [33m=[39m src[33m.[39m[34mindexOf[39m([32m'사전에 없는 단어예요. 문맥으로 뜻을 추측[39m…
+    [90m 52| [39m    [34mexpect[39m(failed)[33m.[39m[34mtoBeGreaterThan[39m([34m0[39m)
+    [90m   | [39m                   [31m^[39m
+    [90m 53| [39m    [34mexpect[39m(failed)[33m.[39m[34mtoBeLessThan[39m(none)
+    [90m 54| [39m    [34mexpect[39m(src)[33m.[39m[34mtoContain[39m([32m'뜻을 지금 불러오지 못했어요. 사전에 없는 게[39m…
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/8]⎯[22m[39m
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m8 failed[39m[22m[90m (8)[39m
+[2m   Start at [22m 20:07:05
+[2m   Duration [22m 1.20s[2m (transform 155ms, setup 0ms, collect 502ms, tests 34ms, environment 0ms, prepare 282ms)[22m
+

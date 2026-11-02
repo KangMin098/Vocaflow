@@ -32,6 +32,17 @@ function tokenize(text: string): { raw: string; word: string | null }[] {
   })
 }
 
+/**
+ * T-0500 — 뜻 조회 응답을 셋으로 가른다. 조회 오류 · 거부를 「사전에 없음」(none)으로 뭉개지 않는다.
+ *   found = 뜻이 있다 · none = 정상 응답인데 항목이 없다 · failed = 읽지 못했다(다시 찾기 대상)
+ */
+export type WordLookup = { kind: 'found' | 'none'; info: VocabInfo | null } | { kind: 'failed'; info: null }
+export function readWordLookup(res: { data: unknown; error?: unknown } | null | undefined): WordLookup {
+  if (!res || res.error) return { kind: 'failed', info: null }
+  const info = ((Array.isArray(res.data) ? res.data[0] : res.data) ?? null) as VocabInfo | null
+  return info ? { kind: 'found', info } : { kind: 'none', info: null }
+}
+
 // issueId → admin preview(dev artifact). pages → 발행 학습자 경로(공개 URL, 서버가 주입).
 export default function PdModernReader({ issueId, pages: pagesProp, title: titleProp, publicPresentation = false }: { issueId?: string; pages?: Page[]; title?: string; publicPresentation?: boolean }) {
   const [pages, setPages] = useState<Page[] | null>(pagesProp ?? null)
@@ -40,6 +51,9 @@ export default function PdModernReader({ issueId, pages: pagesProp, title: title
   const [vocab, setVocab] = useState<string | null>(null)
   const [vocabInfo, setVocabInfo] = useState<VocabInfo | null>(null)
   const [vocabBusy, setVocabBusy] = useState(false)
+  // T-0500 — 뜻을 읽지 못했다(사전에 없는 것과 다르다) · 학습자가 누르는 「다시 찾기」만 같은 낱말을 다시 묻는다
+  const [vocabFailed, setVocabFailed] = useState(false)
+  const [lookupNonce, setLookupNonce] = useState(0)
   const triggerRef = useRef<HTMLElement | null>(null)
   // T-0250 — 공개 리더에서 학습자가 낱말을 눌러 시트를 연 그 행동에만 시트 제목으로 초점을 1회 옮긴다(부모 재렌더 · 늦은 사전 응답에는 0)
   const sheetHeadRef = useRef<HTMLSpanElement>(null)
@@ -59,16 +73,21 @@ export default function PdModernReader({ issueId, pages: pagesProp, title: title
 
   // 단어 뜻 조회(lookup_word_meaning) — ComicReader 와 동일 RPC 재사용.
   useEffect(() => {
-    if (!vocab) { setVocabInfo(null); return }
-    setVocabBusy(true); setVocabInfo(null)
+    if (!vocab) { setVocabInfo(null); setVocabFailed(false); return }
+    setVocabBusy(true); setVocabInfo(null); setVocabFailed(false)
     let alive = true
     ;(createClient() as unknown as SupabaseClient)
       .rpc('lookup_word_meaning', { p_surface: vocab })
-      .then(({ data }: { data: unknown }) => { if (alive) setVocabInfo((Array.isArray(data) ? data[0] : data) ?? null) })
-      .then(undefined, () => { if (alive) setVocabInfo(null) })
+      .then((res: { data: unknown; error?: unknown }) => {
+        if (!alive) return
+        const got = readWordLookup(res)
+        setVocabInfo(got.info)
+        setVocabFailed(got.kind === 'failed')
+      })
+      .then(undefined, () => { if (alive) { setVocabInfo(null); setVocabFailed(true) } })
       .then(() => { if (alive) setVocabBusy(false) })
     return () => { alive = false }
-  }, [vocab])
+  }, [vocab, lookupNonce])
 
   // 모달 Esc + 포커스 복귀(접근성)
   useEffect(() => {
@@ -185,6 +204,13 @@ export default function PdModernReader({ issueId, pages: pagesProp, title: title
                 </div>
                 {vocabBusy ? (
                   <p className="mt-1.5 flex items-center gap-2 font-body text-[12px] text-[var(--t3)]"><Loader2 size={12} className="animate-spin" aria-hidden /> 찾는 중…</p>
+                ) : vocabFailed ? (
+                  <div role="status" data-testid="pd-word-lookup-failed" className="mt-1.5 flex flex-wrap items-center gap-2">
+                    <p className="break-keep font-body text-[12.5px] text-[var(--t2)]">뜻을 지금 불러오지 못했어요. 사전에 없는 게 아니에요.</p>
+                    <button type="button" data-testid="pd-word-lookup-retry" onClick={() => setLookupNonce((n) => n + 1)} className="inline-flex min-h-[44px] items-center gap-2 rounded-[var(--r-full)] border border-[var(--bd)] px-4 font-display text-[13px] font-[600] text-[var(--t1)] transition-colors hover:border-[var(--p)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--p)]">
+                      <RotateCcw size={14} aria-hidden /> 다시 찾기
+                    </button>
+                  </div>
                 ) : vocabInfo?.meaning_ko ? (
                   <>
                     <p className="mt-1.5 font-body text-[14px] text-[var(--t1)]">{vocabInfo.meaning_ko}</p>
