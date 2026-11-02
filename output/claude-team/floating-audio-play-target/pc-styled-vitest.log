@@ -1,0 +1,35 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+◇ injected env (0) from ..\..\.env.local // tip: ⌘ custom filepath { path: '/custom/path/.env' }
+◇ injected env (0) from .env.local // tip: ⌘ override existing { override: true }
+
+[7m[1m[36m RUN [39m[22m[27m [36mv1.6.1[39m [90mD:/workspace/vocaflow-audio-play-target/apps/web[39m
+
+[90mstdout[2m | src/components/workspace/__tests__/floating-audio-play-target.test.tsx[2m > [22m[2m재생 단추 누름 영역 44 — 실제 앱 CSS[2m > [22m[2m(a) 브라우저 음성 본문 — 재생 누름 영역 ≥ 44×44[22m[39m
+[a] {"w":44,"h":44,"visW":40,"visH":40}
+
+[90mstdout[2m | src/components/workspace/__tests__/floating-audio-play-target.test.tsx[2m > [22m[2m재생 단추 누름 영역 44 — 실제 앱 CSS[2m > [22m[2m(f) 브라우저 음성 이송 줄 — 이전 · 재생 · 다음 세 누름 영역이 모두 ≥ 44 · 재생 원은 40×40 그대로[22m[39m
+[f] {"prev":{"w":44,"h":44,"visW":36,"visH":36},"play":{"w":44,"h":44,"visW":40,"visH":40},"next":{"w":44,"h":44,"visW":36,"visH":36}}
+
+[90mstdout[2m | src/components/workspace/__tests__/floating-audio-play-target.test.tsx[2m > [22m[2m재생 단추 누름 영역 44 — 실제 앱 CSS[2m > [22m[2m(g) 따라하기 줄 — 재생 누름 영역 ≥ 44 · 원 40[22m[39m
+[g] {"w":44,"h":44,"visW":40,"visH":40}
+
+[90mstdout[2m | src/components/workspace/__tests__/floating-audio-play-target.test.tsx[2m > [22m[2m재생 단추 누름 영역 44 — 실제 앱 CSS[2m > [22m[2m(b) 원어민 보이스 본문 — 재생 누름 영역 ≥ 44×44[22m[39m
+[b] {"w":44,"h":44,"visW":40,"visH":40}
+
+[90mstdout[2m | src/components/workspace/__tests__/floating-audio-play-target.test.tsx[2m > [22m[2m재생 단추 누름 영역 44 — 실제 앱 CSS[2m > [22m[2m(c) 닫기 · 출처는 지금처럼 44(회귀) · 속도는 기록만[22m[39m
+[c] close {"w":44,"h":44,"visW":32,"visH":32}
+
+[90mstdout[2m | src/components/workspace/__tests__/floating-audio-play-target.test.tsx[2m > [22m[2m재생 단추 누름 영역 44 — 실제 앱 CSS[2m > [22m[2m(c) 닫기 · 출처는 지금처럼 44(회귀) · 속도는 기록만[22m[39m
+[c] speed (observed, not asserted) {"w":50,"h":42,"visW":40,"visH":32}
+
+[90mstdout[2m | src/components/workspace/__tests__/floating-audio-play-target.test.tsx[2m > [22m[2m재생 단추 누름 영역 44 — 실제 앱 CSS[2m > [22m[2m(c) 닫기 · 출처는 지금처럼 44(회귀) · 속도는 기록만[22m[39m
+[c] source {"w":44,"h":44,"visW":32,"visH":32}
+
+ [32m✓[39m src/components/workspace/__tests__/floating-audio-play-target.test.tsx [2m ([22m[2m9 tests[22m[2m)[22m[33m 12255[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m9 passed[39m[22m[90m (9)[39m
+[2m   Start at [22m 19:48:50
+[2m   Duration [22m 13.76s[2m (transform 77ms, setup 0ms, collect 732ms, tests 12.26s, environment 0ms, prepare 295ms)[22m
+
+exit=0

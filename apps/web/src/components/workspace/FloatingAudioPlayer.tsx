@@ -10,7 +10,7 @@
 //   · 하단 고정 바 — fixed bottom-0 가장자리 flush(여백·radius 없음) + 상단 hairline + 위로 향한 soft shadow
 //     + 콘텐츠 중앙 정렬(max-w 920) + 모바일 safe-area-inset 하단 패딩 · translate-y-full 로 숨김
 //   · iOS 세그먼트 컨트롤(소스·모드) · Lora 영문 Step Hero · tabular-nums 시간
-//   · 모든 인터랙티브: hover/active/focus-visible/disabled 4상태 · 터치타겟 ≥40px
+//   · 모든 인터랙티브: hover/active/focus-visible/disabled 4상태 · 터치타겟 ≥44px(보이는 원이 작으면 ::before 로 누름 영역만 넓힌다)
 //
 // 듀얼 소스 구조 보존:
 //   ● 브라우저 음성 (TTS): 문장/단락/전체/따라하기
@@ -311,7 +311,8 @@ function BrowserBody({
       type="button"
       onClick={handlePlayPause}
       aria-label={isPlaying ? '일시정지' : '재생'}
-      className={`relative flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[var(--t1)] text-[var(--bg)] shadow-[var(--sh-ios-2)] transition-transform duration-[var(--dur-ios-fast)] hover:scale-105 active:scale-95 ${RING}`}
+      // T-0483 — 보이는 원은 40 그대로, 누름 영역만 ::before 로 44(닫기 · 속도 버튼과 같은 방식)
+      className={`relative before:absolute before:content-[''] before:-inset-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[var(--t1)] text-[var(--bg)] shadow-[var(--sh-ios-2)] transition-transform duration-[var(--dur-ios-fast)] hover:scale-105 active:scale-95 ${RING}`}
     >
       {isPlaying ? <Pause size={17} aria-hidden /> : <Play size={17} className="ml-0.5" aria-hidden />}
     </button>
@@ -376,7 +377,8 @@ function BrowserBody({
             </button>
           </div>
         ) : (
-          <div className="flex items-center gap-1">
+          // T-0483 — gap-2: 이전 · 재생 · 다음 세 누름 영역(각 44)이 서로 겹치지 않게 한다(gap-1 이면 줄 폭 128 에 44×3 이 안 들어간다)
+          <div className="flex items-center gap-2">
             <TransportButton
               onClick={() => !isIdle && tts.prevSentence()}
               disabled={isIdle}
@@ -747,7 +749,8 @@ function LibriVoxBody({
         type="button"
         onClick={toggle}
         aria-label={playing ? '일시정지' : '재생'}
-        className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[var(--t1)] text-[var(--bg)] shadow-[var(--sh-ios-2)] transition-transform duration-[var(--dur-ios-fast)] hover:scale-105 active:scale-95 ${RING}`}
+        // T-0483 — 보이는 원은 40 그대로, 누름 영역만 ::before 로 44
+        className={`relative before:absolute before:content-[''] before:-inset-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[var(--t1)] text-[var(--bg)] shadow-[var(--sh-ios-2)] transition-transform duration-[var(--dur-ios-fast)] hover:scale-105 active:scale-95 ${RING}`}
       >
         {playing ? <Pause size={17} aria-hidden /> : <Play size={17} className="ml-0.5" aria-hidden />}
       </button>

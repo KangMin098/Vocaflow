@@ -1,0 +1,114 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+◇ injected env (0) from ..\..\.env.local // tip: ⌘ enable debugging { debug: true }
+◇ injected env (0) from .env.local // tip: ⌘ override existing { override: true }
+
+[7m[1m[36m RUN [39m[22m[27m [36mv1.6.1[39m [90mD:/workspace/vocaflow-audio-play-target/apps/web[39m
+
+[90mstdout[2m | src/components/workspace/__tests__/floating-audio-play-target.test.tsx[2m > [22m[2m재생 단추 누름 영역 44 — 실제 앱 CSS[2m > [22m[2m(a) 브라우저 음성 본문 — 재생 누름 영역 ≥ 44×44[22m[39m
+[a] {"w":39.5,"h":40,"visW":40,"visH":40}
+
+[90mstdout[2m | src/components/workspace/__tests__/floating-audio-play-target.test.tsx[2m > [22m[2m재생 단추 누름 영역 44 — 실제 앱 CSS[2m > [22m[2m(f) 브라우저 음성 이송 줄 — 이전 · 재생 · 다음 세 누름 영역이 모두 ≥ 44 · 재생 원은 40×40 그대로[22m[39m
+[f] {"prev":{"w":43.5,"h":44,"visW":36,"visH":36},"play":{"w":39.5,"h":40,"visW":40,"visH":40},"next":{"w":44,"h":44,"visW":36,"visH":36}}
+
+[90mstdout[2m | src/components/workspace/__tests__/floating-audio-play-target.test.tsx[2m > [22m[2m재생 단추 누름 영역 44 — 실제 앱 CSS[2m > [22m[2m(g) 따라하기 줄 — 재생 누름 영역 ≥ 44 · 원 40[22m[39m
+[g] {"w":40,"h":40,"visW":40,"visH":40}
+
+[90mstdout[2m | src/components/workspace/__tests__/floating-audio-play-target.test.tsx[2m > [22m[2m재생 단추 누름 영역 44 — 실제 앱 CSS[2m > [22m[2m(b) 원어민 보이스 본문 — 재생 누름 영역 ≥ 44×44[22m[39m
+[b] {"w":40,"h":40,"visW":40,"visH":40}
+
+[90mstdout[2m | src/components/workspace/__tests__/floating-audio-play-target.test.tsx[2m > [22m[2m재생 단추 누름 영역 44 — 실제 앱 CSS[2m > [22m[2m(c) 닫기 · 출처는 지금처럼 44(회귀) · 속도는 기록만[22m[39m
+[c] close {"w":44,"h":44,"visW":32,"visH":32}
+
+[90mstdout[2m | src/components/workspace/__tests__/floating-audio-play-target.test.tsx[2m > [22m[2m재생 단추 누름 영역 44 — 실제 앱 CSS[2m > [22m[2m(c) 닫기 · 출처는 지금처럼 44(회귀) · 속도는 기록만[22m[39m
+[c] speed (observed, not asserted) {"w":50,"h":42,"visW":40,"visH":32}
+
+[90mstdout[2m | src/components/workspace/__tests__/floating-audio-play-target.test.tsx[2m > [22m[2m재생 단추 누름 영역 44 — 실제 앱 CSS[2m > [22m[2m(c) 닫기 · 출처는 지금처럼 44(회귀) · 속도는 기록만[22m[39m
+[c] source {"w":44,"h":44,"visW":32,"visH":32}
+
+ [33m❯[39m src/components/workspace/__tests__/floating-audio-play-target.test.tsx [2m ([22m[2m9 tests[22m [2m|[22m [31m5 failed[39m[2m)[22m[33m 34142[2mms[22m[39m
+[31m   [33m❯[31m src/components/workspace/__tests__/floating-audio-play-target.test.tsx[2m > [22m재생 단추 누름 영역 44 — 실제 앱 CSS[2m > [22m(a) 브라우저 음성 본문 — 재생 누름 영역 ≥ 44×44[39m
+[31m     → expected 39.5 to be greater than or equal to 44[39m
+[31m   [33m❯[31m src/components/workspace/__tests__/floating-audio-play-target.test.tsx[2m > [22m재생 단추 누름 영역 44 — 실제 앱 CSS[2m > [22m(f) 브라우저 음성 이송 줄 — 이전 · 재생 · 다음 세 누름 영역이 모두 ≥ 44 · 재생 원은 40×40 그대로[39m
+[31m     → expected 43.5 to be greater than or equal to 44[39m
+[31m   [33m❯[31m src/components/workspace/__tests__/floating-audio-play-target.test.tsx[2m > [22m재생 단추 누름 영역 44 — 실제 앱 CSS[2m > [22m(g) 따라하기 줄 — 재생 누름 영역 ≥ 44 · 원 40[39m
+[31m     → expected 40 to be greater than or equal to 44[39m
+[31m   [33m❯[31m src/components/workspace/__tests__/floating-audio-play-target.test.tsx[2m > [22m재생 단추 누름 영역 44 — 실제 앱 CSS[2m > [22m(b) 원어민 보이스 본문 — 재생 누름 영역 ≥ 44×44[39m
+[31m     → expected 40 to be greater than or equal to 44[39m
+[31m   [33m❯[31m src/components/workspace/__tests__/floating-audio-play-target.test.tsx[2m > [22m재생 단추 누름 영역 44 — 실제 앱 CSS[2m > [22m(e) 원 가장자리 바깥 1.5px 를 누르면 재생이 정확히 한 번 켜진다[39m
+[31m     → expected +0 to be 1 // Object.is equality[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[1m[7m Failed Tests 5 [27m[22m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/components/workspace/__tests__/floating-audio-play-target.test.tsx[2m > [22m재생 단추 누름 영역 44 — 실제 앱 CSS[2m > [22m(a) 브라우저 음성 본문 — 재생 누름 영역 ≥ 44×44
+[31m[1mAssertionError[22m: expected 39.5 to be greater than or equal to 44[39m
+[36m [2m❯[22m src/components/workspace/__tests__/floating-audio-play-target.test.tsx:[2m143:17[22m[39m
+    [90m141| [39m    [35mconst[39m b [33m=[39m [35mawait[39m [34mhitBox[39m([34mplayBtn[39m())
+    [90m142| [39m    console[33m.[39m[34mlog[39m([32m'[a]'[39m[33m,[39m [33mJSON[39m[33m.[39m[34mstringify[39m(b))
+    [90m143| [39m    [34mexpect[39m(b[33m.[39mw)[33m.[39m[34mtoBeGreaterThanOrEqual[39m([34m44[39m)
+    [90m   | [39m                [31m^[39m
+    [90m144| [39m    [34mexpect[39m(b[33m.[39mh)[33m.[39m[34mtoBeGreaterThanOrEqual[39m([34m44[39m)
+    [90m145| [39m  })
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/components/workspace/__tests__/floating-audio-play-target.test.tsx[2m > [22m재생 단추 누름 영역 44 — 실제 앱 CSS[2m > [22m(f) 브라우저 음성 이송 줄 — 이전 · 재생 · 다음 세 누름 영역이 모두 ≥ 44 · 재생 원은 40×40 그대로
+[31m[1mAssertionError[22m: expected 43.5 to be greater than or equal to 44[39m
+[36m [2m❯[22m src/components/workspace/__tests__/floating-audio-play-target.test.tsx:[2m156:19[22m[39m
+    [90m154| [39m    console[33m.[39m[34mlog[39m([32m'[f]'[39m[33m,[39m [33mJSON[39m[33m.[39m[34mstringify[39m(boxes))
+    [90m155| [39m    [35mfor[39m ([35mconst[39m b [35mof[39m [33mObject[39m[33m.[39m[34mvalues[39m(boxes)) {
+    [90m156| [39m      [34mexpect[39m(b[33m.[39mw)[33m.[39m[34mtoBeGreaterThanOrEqual[39m([34m44[39m)
+    [90m   | [39m                  [31m^[39m
+    [90m157| [39m      [34mexpect[39m(b[33m.[39mh)[33m.[39m[34mtoBeGreaterThanOrEqual[39m([34m44[39m)
+    [90m158| [39m    }
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/components/workspace/__tests__/floating-audio-play-target.test.tsx[2m > [22m재생 단추 누름 영역 44 — 실제 앱 CSS[2m > [22m(g) 따라하기 줄 — 재생 누름 영역 ≥ 44 · 원 40
+[31m[1mAssertionError[22m: expected 40 to be greater than or equal to 44[39m
+[36m [2m❯[22m src/components/workspace/__tests__/floating-audio-play-target.test.tsx:[2m168:17[22m[39m
+    [90m166| [39m    [35mconst[39m b [33m=[39m [35mawait[39m [34mhitBox[39m([34mplayBtn[39m())
+    [90m167| [39m    console[33m.[39m[34mlog[39m([32m'[g]'[39m[33m,[39m [33mJSON[39m[33m.[39m[34mstringify[39m(b))
+    [90m168| [39m    [34mexpect[39m(b[33m.[39mw)[33m.[39m[34mtoBeGreaterThanOrEqual[39m([34m44[39m)
+    [90m   | [39m                [31m^[39m
+    [90m169| [39m    [34mexpect[39m(b[33m.[39mh)[33m.[39m[34mtoBeGreaterThanOrEqual[39m([34m44[39m)
+    [90m170| [39m    [34mexpect[39m([b[33m.[39mvisW[33m,[39m b[33m.[39mvisH])[33m.[39m[34mtoEqual[39m([[34m40[39m[33m,[39m [34m40[39m])
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/components/workspace/__tests__/floating-audio-play-target.test.tsx[2m > [22m재생 단추 누름 영역 44 — 실제 앱 CSS[2m > [22m(b) 원어민 보이스 본문 — 재생 누름 영역 ≥ 44×44
+[31m[1mAssertionError[22m: expected 40 to be greater than or equal to 44[39m
+[36m [2m❯[22m src/components/workspace/__tests__/floating-audio-play-target.test.tsx:[2m177:17[22m[39m
+    [90m175| [39m    [35mconst[39m b [33m=[39m [35mawait[39m [34mhitBox[39m([34mplayBtn[39m())
+    [90m176| [39m    console[33m.[39m[34mlog[39m([32m'[b]'[39m[33m,[39m [33mJSON[39m[33m.[39m[34mstringify[39m(b))
+    [90m177| [39m    [34mexpect[39m(b[33m.[39mw)[33m.[39m[34mtoBeGreaterThanOrEqual[39m([34m44[39m)
+    [90m   | [39m                [31m^[39m
+    [90m178| [39m    [34mexpect[39m(b[33m.[39mh)[33m.[39m[34mtoBeGreaterThanOrEqual[39m([34m44[39m)
+    [90m179| [39m  })
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/components/workspace/__tests__/floating-audio-play-target.test.tsx[2m > [22m재생 단추 누름 영역 44 — 실제 앱 CSS[2m > [22m(e) 원 가장자리 바깥 1.5px 를 누르면 재생이 정확히 한 번 켜진다
+[31m[1mAssertionError[22m: expected +0 to be 1 // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 1[39m
+[31m+ 0[39m
+
+[36m [2m❯[22m src/components/workspace/__tests__/floating-audio-play-target.test.tsx:[2m218:77[22m[39m
+    [90m216| [39m    [35mawait[39m page[33m.[39mmouse[33m.[39m[34mclick[39m(r[33m.[39mx [33m-[39m [34m1.5[39m[33m,[39m r[33m.[39my)
+    [90m217| [39m    [35mawait[39m page[33m.[39m[34mwaitForTimeout[39m([34m150[39m)
+    [90m218| [39m    [34mexpect[39m([35mawait[39m page[33m.[39m[34mlocator[39m([32m'button[aria-label="일시정지"]:visible'[39m)…
+    [90m   | [39m                                                                            [31m^[39m
+    [90m219| [39m    [34mexpect[39m([35mawait[39m page[33m.[39m[34mevaluate[39m(() [33m=>[39m (window [35mas[39m unknown [35mas[39m { __ttsLog[33m:[39m…
+    [90m220| [39m    [34mexpect[39m(pageErrors)[33m.[39m[34mtoEqual[39m([])
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯[22m[39m
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m5 failed[39m[22m[2m | [22m[1m[32m4 passed[39m[22m[90m (9)[39m
+[2m   Start at [22m 19:46:46
+[2m   Duration [22m 37.18s[2m (transform 381ms, setup 0ms, collect 1.25s, tests 34.14s, environment 1ms, prepare 620ms)[22m
+
+exit=1

@@ -1,0 +1,83 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+◇ injected env (0) from ..\..\.env.local // tip: ⌘ enable debugging { debug: true }
+◇ injected env (0) from .env.local // tip: ⌘ enable debugging { debug: true }
+
+[7m[1m[36m RUN [39m[22m[27m [36mv1.6.1[39m [90mD:/workspace/vocaflow-audio-play-target/apps/web[39m
+
+[90mstdout[2m | src/components/workspace/__tests__/floating-audio-play-target.test.tsx[2m > [22m[2m재생 단추 누름 영역 44 — 실제 앱 CSS[2m > [22m[2m(a) 브라우저 음성 본문 — 재생 누름 영역 ≥ 44×44[22m[39m
+[a] {"w":44,"h":44,"visW":40,"visH":40}
+
+[90mstdout[2m | src/components/workspace/__tests__/floating-audio-play-target.test.tsx[2m > [22m[2m재생 단추 누름 영역 44 — 실제 앱 CSS[2m > [22m[2m(f) 브라우저 음성 이송 줄 — 이전 · 재생 · 다음 세 누름 영역이 모두 ≥ 44 · 재생 원은 40×40 그대로[22m[39m
+[f] {"prev":{"w":44,"h":44,"visW":36,"visH":36},"play":{"w":44,"h":44,"visW":40,"visH":40},"next":{"w":44,"h":44,"visW":36,"visH":36}}
+
+[90mstdout[2m | src/components/workspace/__tests__/floating-audio-play-target.test.tsx[2m > [22m[2m재생 단추 누름 영역 44 — 실제 앱 CSS[2m > [22m[2m(g) 따라하기 줄 — 재생 누름 영역 ≥ 44 · 원 40[22m[39m
+[g] {"w":44,"h":44,"visW":40,"visH":40}
+
+[90mstdout[2m | src/components/workspace/__tests__/floating-audio-play-target.test.tsx[2m > [22m[2m재생 단추 누름 영역 44 — 실제 앱 CSS[2m > [22m[2m(b) 원어민 보이스 본문 — 재생 누름 영역 ≥ 44×44[22m[39m
+[b] {"w":44,"h":44,"visW":40,"visH":40}
+
+[90mstdout[2m | src/components/workspace/__tests__/floating-audio-play-target.test.tsx[2m > [22m[2m재생 단추 누름 영역 44 — 실제 앱 CSS[2m > [22m[2m(c) 닫기 · 출처는 지금처럼 44(회귀) · 속도는 기록만[22m[39m
+[c] close {"w":44,"h":44,"visW":32,"visH":32}
+
+[90mstdout[2m | src/components/workspace/__tests__/floating-audio-play-target.test.tsx[2m > [22m[2m재생 단추 누름 영역 44 — 실제 앱 CSS[2m > [22m[2m(c) 닫기 · 출처는 지금처럼 44(회귀) · 속도는 기록만[22m[39m
+[c] speed (observed, not asserted) {"w":50,"h":42,"visW":40,"visH":32}
+
+[90mstdout[2m | src/components/workspace/__tests__/floating-audio-play-target.test.tsx[2m > [22m[2m재생 단추 누름 영역 44 — 실제 앱 CSS[2m > [22m[2m(c) 닫기 · 출처는 지금처럼 44(회귀) · 속도는 기록만[22m[39m
+[c] source {"w":44,"h":44,"visW":32,"visH":32}
+
+ [32m✓[39m src/components/workspace/__tests__/floating-audio-play-target.test.tsx [2m ([22m[2m9 tests[22m[2m)[22m[33m 11449[2mms[22m[39m
+ [32m✓[39m src/components/workspace/__tests__/floating-audio-player-recovery.test.tsx [2m ([22m[2m8 tests[22m[2m)[22m[90m 38[2mms[22m[39m
+ [32m✓[39m src/components/workspace/__tests__/reader-word-picker-integration.test.tsx [2m ([22m[2m2 tests[22m[2m)[22m[90m 95[2mms[22m[39m
+[90mstderr[2m | src/components/workspace/__tests__/reader-word-picker-integration.test.tsx[2m > [22m[2mReader 페이지 — 키보드 낱말 고르기 배선[2m > [22m[2m실제 부모가 onWordLookup 을 넘기므로 고르기 단추가 있고, 목록은 평범한 낱말(지원 · 학습 대상 제외)[22m[39m
+Warning: useLayoutEffect does nothing on the server, because its effect cannot be encoded into the server renderer's output format. This will lead to a mismatch between the initial, non-hydrated UI and the intended UI. To avoid this, useLayoutEffect should only be used in components that render exclusively on the client. See https://reactjs.org/link/uselayouteffect-ssr for common fixes.
+    at RecallCard (D:\workspace\vocaflow-audio-play-target\apps\web\src\components\workspace\RecallCard.tsx:30:23)
+    at div
+    at WorkspacePage (D:\workspace\vocaflow-audio-play-target\apps\web\src\app\(main)\text\[id]\page.tsx:82:26)
+    at TextContentProvider (D:\workspace\vocaflow-audio-play-target\apps\web\src\app\(main)\text\[id]\text-content-context.tsx:8:3)
+    at ToastProvider (D:\workspace\vocaflow-audio-play-target\apps\web\src\components\ui\Toast.tsx:19:26)
+Warning: useLayoutEffect does nothing on the server, because its effect cannot be encoded into the server renderer's output format. This will lead to a mismatch between the initial, non-hydrated UI and the intended UI. To avoid this, useLayoutEffect should only be used in components that render exclusively on the client. See https://reactjs.org/link/uselayouteffect-ssr for common fixes.
+    at SupportGloss (D:\workspace\vocaflow-audio-play-target\apps\web\src\components\workspace\SupportGloss.tsx:16:25)
+    at div
+    at WorkspacePage (D:\workspace\vocaflow-audio-play-target\apps\web\src\app\(main)\text\[id]\page.tsx:82:26)
+    at TextContentProvider (D:\workspace\vocaflow-audio-play-target\apps\web\src\app\(main)\text\[id]\text-content-context.tsx:8:3)
+    at ToastProvider (D:\workspace\vocaflow-audio-play-target\apps\web\src\components\ui\Toast.tsx:19:26)
+
+[90mstderr[2m | src/components/workspace/__tests__/reader-word-picker-integration.test.tsx[2m > [22m[2mReader 페이지 — 키보드 낱말 고르기 배선[2m > [22m[2m학습 대상만 있는 글이면 빈 고르기 단추를 그리지 않는다[22m[39m
+Warning: useLayoutEffect does nothing on the server, because its effect cannot be encoded into the server renderer's output format. This will lead to a mismatch between the initial, non-hydrated UI and the intended UI. To avoid this, useLayoutEffect should only be used in components that render exclusively on the client. See https://reactjs.org/link/uselayouteffect-ssr for common fixes.
+    at RecallCard (D:\workspace\vocaflow-audio-play-target\apps\web\src\components\workspace\RecallCard.tsx:30:23)
+    at div
+    at WorkspacePage (D:\workspace\vocaflow-audio-play-target\apps\web\src\app\(main)\text\[id]\page.tsx:82:26)
+    at TextContentProvider (D:\workspace\vocaflow-audio-play-target\apps\web\src\app\(main)\text\[id]\text-content-context.tsx:8:3)
+    at ToastProvider (D:\workspace\vocaflow-audio-play-target\apps\web\src\components\ui\Toast.tsx:19:26)
+Warning: useLayoutEffect does nothing on the server, because its effect cannot be encoded into the server renderer's output format. This will lead to a mismatch between the initial, non-hydrated UI and the intended UI. To avoid this, useLayoutEffect should only be used in components that render exclusively on the client. See https://reactjs.org/link/uselayouteffect-ssr for common fixes.
+    at SupportGloss (D:\workspace\vocaflow-audio-play-target\apps\web\src\components\workspace\SupportGloss.tsx:16:25)
+    at div
+    at WorkspacePage (D:\workspace\vocaflow-audio-play-target\apps\web\src\app\(main)\text\[id]\page.tsx:82:26)
+    at TextContentProvider (D:\workspace\vocaflow-audio-play-target\apps\web\src\app\(main)\text\[id]\text-content-context.tsx:8:3)
+    at ToastProvider (D:\workspace\vocaflow-audio-play-target\apps\web\src\components\ui\Toast.tsx:19:26)
+
+ [32m✓[39m src/app/(main)/text/[id]/__tests__/spellforge-embedded-identity.test.tsx [2m ([22m[2m3 tests[22m[2m)[22m[90m 45[2mms[22m[39m
+[90mstderr[2m | src/app/(main)/text/[id]/__tests__/reader-viewer-gate.test.tsx[2m > [22m[2m읽기 화면 · 계정 경계(ReaderViewerGate)[2m > [22m[2m같은 주인이면 본문(개인 단어)을 그린다[22m[39m
+Warning: useLayoutEffect does nothing on the server, because its effect cannot be encoded into the server renderer's output format. This will lead to a mismatch between the initial, non-hydrated UI and the intended UI. To avoid this, useLayoutEffect should only be used in components that render exclusively on the client. See https://reactjs.org/link/uselayouteffect-ssr for common fixes.
+    at RecallCard (D:\workspace\vocaflow-audio-play-target\apps\web\src\components\workspace\RecallCard.tsx:30:23)
+    at div
+    at WorkspacePage (D:\workspace\vocaflow-audio-play-target\apps\web\src\app\(main)\text\[id]\page.tsx:82:26)
+    at ReaderViewerGate (D:\workspace\vocaflow-audio-play-target\apps\web\src\app\(main)\text\[id]\reader-viewer-gate.tsx:13:3)
+    at TextContentProvider (D:\workspace\vocaflow-audio-play-target\apps\web\src\app\(main)\text\[id]\text-content-context.tsx:8:3)
+    at ToastProvider (D:\workspace\vocaflow-audio-play-target\apps\web\src\components\ui\Toast.tsx:19:26)
+Warning: useLayoutEffect does nothing on the server, because its effect cannot be encoded into the server renderer's output format. This will lead to a mismatch between the initial, non-hydrated UI and the intended UI. To avoid this, useLayoutEffect should only be used in components that render exclusively on the client. See https://reactjs.org/link/uselayouteffect-ssr for common fixes.
+    at SupportGloss (D:\workspace\vocaflow-audio-play-target\apps\web\src\components\workspace\SupportGloss.tsx:16:25)
+    at div
+    at WorkspacePage (D:\workspace\vocaflow-audio-play-target\apps\web\src\app\(main)\text\[id]\page.tsx:82:26)
+    at ReaderViewerGate (D:\workspace\vocaflow-audio-play-target\apps\web\src\app\(main)\text\[id]\reader-viewer-gate.tsx:13:3)
+    at TextContentProvider (D:\workspace\vocaflow-audio-play-target\apps\web\src\app\(main)\text\[id]\text-content-context.tsx:8:3)
+    at ToastProvider (D:\workspace\vocaflow-audio-play-target\apps\web\src\components\ui\Toast.tsx:19:26)
+
+ [32m✓[39m src/app/(main)/text/[id]/__tests__/reader-viewer-gate.test.tsx [2m ([22m[2m2 tests[22m[2m)[22m[90m 91[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m5 passed[39m[22m[90m (5)[39m
+[2m      Tests [22m [1m[32m24 passed[39m[22m[90m (24)[39m
+[2m   Start at [22m 19:49:17
+[2m   Duration [22m 57.23s[2m (transform 22ms, setup 0ms, collect 4.99s, tests 11.72s, environment 2ms, prepare 1.69s)[22m
+
+exit=0
