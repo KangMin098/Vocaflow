@@ -1,0 +1,119 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+◇ injected env (0) from ..\..\.env.local // tip: ⌘ suppress logs { quiet: true }
+◇ injected env (0) from .env.local // tip: ⌘ enable debugging { debug: true }
+
+ RUN  v1.6.1 D:/workspace/vocaflow-scripts-level/apps/web
+
+ ❯ src/components/library/browse/__tests__/scripts-level-read.test.tsx  (9 tests | 5 failed | 1 skipped) 112349ms
+   ❯ src/components/library/browse/__tests__/scripts-level-read.test.tsx > 스크립트 서가 — 레벨 읽기 실패 · 로딩은 「미진단」이 아니다 > 읽는 중에는 미진단 안내 · 진단 CTA 를 보이지 않는다 · 목록은 그대로
+     → expected 1 to be +0 // Object.is equality
+   ❯ src/components/library/browse/__tests__/scripts-level-read.test.tsx > 스크립트 서가 — 레벨 읽기 실패 · 로딩은 「미진단」이 아니다 > 조회가 { error } → 미진단 아님 · 「확인하지 못했어요」 + 다시 확인 · 자동 재조회 없음 · 다시 확인 → V7 밴드
+     → expected 1 to be +0 // Object.is equality
+   ❯ src/components/library/browse/__tests__/scripts-level-read.test.tsx > 스크립트 서가 — 레벨 읽기 실패 · 로딩은 「미진단」이 아니다 > 인증 조회 · 프로필 조회 거부(throw) → 미진단 아님 · 처리 안 된 오류 없음
+     → expected 1 to be +0 // Object.is equality
+   ❯ src/components/library/browse/__tests__/scripts-level-read.test.tsx > 스크립트 서가 — 레벨 읽기 실패 · 로딩은 「미진단」이 아니다 > 다시 확인을 Enter · 클릭 거듭해도 조회 1회 · 또 실패하면 다시 누를 수 있다
+     → locator.focus: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for getByRole('button', { name: /레벨 다시 확인|다시 확인하는 중/ })[22m
+
+   ❯ src/components/library/browse/__tests__/scripts-level-read.test.tsx > 스크립트 서가 — 레벨 읽기 실패 · 로딩은 「미진단」이 아니다 > 다시 확인 단추 44px 이상 · 초점 표시
+     → locator.getAttribute: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for getByRole('button', { name: /레벨 다시 확인|다시 확인하는 중/ })[22m
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/components/library/browse/__tests__/scripts-level-read.test.tsx > 스크립트 서가 — 레벨 읽기 실패 · 로딩은 「미진단」이 아니다 > 읽는 중에는 미진단 안내 · 진단 CTA 를 보이지 않는다 · 목록은 그대로
+AssertionError: expected 1 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ src/components/library/browse/__tests__/scripts-level-read.test.tsx:168:37
+    166|   it('읽는 중에는 미진단 안내 · 진단 CTA 를 보이지 않는다 · 목록은 그…
+    167|     expect(await kinds()).toEqual(['getUser'])
+    168|     expect(await diagCta().count()).toBe(0)
+       |                                     ^
+    169|     expect(await undiagnosedCopy().count()).toBe(0)
+    170|     expect(await listVisible()).toBe(true)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  src/components/library/browse/__tests__/scripts-level-read.test.tsx > 스크립트 서가 — 레벨 읽기 실패 · 로딩은 「미진단」이 아니다 > 조회가 { error } → 미진단 아님 · 「확인하지 못했어요」 + 다시 확인 · 자동 재조회 없음 · 다시 확인 → V7 밴드
+AssertionError: expected 1 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ src/components/library/browse/__tests__/scripts-level-read.test.tsx:176:37
+    174|     await answer(0, USER)
+    175|     await answer(1, { data: null, error: { message: 'permission denied…
+    176|     expect(await diagCta().count()).toBe(0)
+       |                                     ^
+    177|     expect(await undiagnosedCopy().count()).toBe(0)
+    178|     expect(await unconfirmed().count()).toBe(1)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  src/components/library/browse/__tests__/scripts-level-read.test.tsx > 스크립트 서가 — 레벨 읽기 실패 · 로딩은 「미진단」이 아니다 > 인증 조회 · 프로필 조회 거부(throw) → 미진단 아님 · 처리 안 된 오류 없음
+AssertionError: expected 1 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ src/components/library/browse/__tests__/scripts-level-read.test.tsx:195:37
+    193|   it('인증 조회 · 프로필 조회 거부(throw) → 미진단 아님 · 처리 안 된 …
+    194|     await fail(0)
+    195|     expect(await diagCta().count()).toBe(0)
+       |                                     ^
+    196|     expect(await unconfirmed().count()).toBe(1)
+    197|     expect(pageErrors).toEqual([])
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  src/components/library/browse/__tests__/scripts-level-read.test.tsx > 스크립트 서가 — 레벨 읽기 실패 · 로딩은 「미진단」이 아니다 > 다시 확인을 Enter · 클릭 거듭해도 조회 1회 · 또 실패하면 다시 누를 수 있다
+TimeoutError: locator.focus: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for getByRole('button', { name: /레벨 다시 확인|다시 확인하는 중/ })[22m
+
+ ❯ src/components/library/browse/__tests__/scripts-level-read.test.tsx:202:19
+    200|   it('다시 확인을 Enter · 클릭 거듭해도 조회 1회 · 또 실패하면 다시 누…
+    201|     await fail(0)
+    202|     await retry().focus()
+       |                   ^
+    203|     await page.keyboard.press('Enter')
+    204|     await page.keyboard.press('Enter')
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  src/components/library/browse/__tests__/scripts-level-read.test.tsx > 스크립트 서가 — 레벨 읽기 실패 · 로딩은 「미진단」이 아니다 > 다시 확인 단추 44px 이상 · 초점 표시
+TimeoutError: locator.getAttribute: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for getByRole('button', { name: /레벨 다시 확인|다시 확인하는 중/ })[22m
+
+ ❯ src/components/library/browse/__tests__/scripts-level-read.test.tsx:241:27
+    239|   it('다시 확인 단추 44px 이상 · 초점 표시', async () => {
+    240|     await fail(0)
+    241|     expect((await retry().getAttribute('class')) ?? '').toMatch(/min-h…
+       |                           ^
+    242|     expect((await retry().getAttribute('class')) ?? '').toMatch(/focus…
+    243|     if (CSS) expect((await retry().boundingBox())!.height).toBeGreater…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+ Test Files  1 failed (1)
+      Tests  5 failed | 3 passed | 1 skipped (9)
+   Start at  11:49:47
+   Duration  120.74s (transform 880ms, setup 0ms, collect 2.04s, tests 112.35s, environment 0ms, prepare 577ms)
+
+EXIT=1
