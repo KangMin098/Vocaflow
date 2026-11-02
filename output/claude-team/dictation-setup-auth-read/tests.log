@@ -1,0 +1,28 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+◇ injected env (0) from ..\..\.env.local // tip: ⌘ override existing { override: true }
+◇ injected env (0) from .env.local // tip: ⌘ multiple files { path: ['.env.local', '.env'] }
+
+[7m[1m[36m RUN [39m[22m[27m [36mv1.6.1[39m [90mD:/workspace/vocaflow-dictation-setup-auth/apps/web[39m
+
+ [32m✓[39m src/components/dictation/__tests__/session-restore-retry.test.tsx [2m ([22m[2m18 tests[22m [2m|[22m [33m1 skipped[39m[2m)[22m[33m 9888[2mms[22m[39m
+ [32m✓[39m src/components/dictation/__tests__/source-picker-custom-storage.test.tsx [2m ([22m[2m11 tests[22m [2m|[22m [33m1 skipped[39m[2m)[22m[33m 7294[2mms[22m[39m
+ [32m✓[39m src/components/dictation/__tests__/results-boundary.test.tsx [2m ([22m[2m16 tests[22m[2m)[22m[90m 162[2mms[22m[39m
+ [32m✓[39m src/components/dictation/__tests__/setup-auth-read.test.tsx [2m ([22m[2m5 tests[22m[2m)[22m[33m 4388[2mms[22m[39m
+ [32m✓[39m src/components/dictation/__tests__/hub-recent-resume.test.tsx [2m ([22m[2m5 tests[22m [2m|[22m [33m2 skipped[39m[2m)[22m[33m 3873[2mms[22m[39m
+ [32m✓[39m src/components/dictation/__tests__/results-missed-lookup-return.journey.test.ts [2m ([22m[2m6 tests[22m[2m)[22m[33m 46781[2mms[22m[39m
+ [32m✓[39m src/components/dictation/__tests__/results-retry-one-missed.test.tsx [2m ([22m[2m16 tests[22m[2m)[22m[90m 79[2mms[22m[39m
+ [32m✓[39m src/components/dictation/__tests__/results-missed-lookup-return.test.tsx [2m ([22m[2m8 tests[22m[2m)[22m[90m 45[2mms[22m[39m
+ [32m✓[39m src/components/dictation/__tests__/results-missed-word-vault.test.tsx [2m ([22m[2m18 tests[22m[2m)[22m[90m 56[2mms[22m[39m
+ [32m✓[39m src/components/dictation/__tests__/results-relisten.test.tsx [2m ([22m[2m11 tests[22m[2m)[22m[90m 70[2mms[22m[39m
+ [32m✓[39m src/components/dictation/__tests__/results-relisten-recovery.test.tsx [2m ([22m[2m12 tests[22m[2m)[22m[33m 734[2mms[22m[39m
+ [32m✓[39m src/components/dictation/__tests__/results-missed-lookup-return.frame.test.ts [2m ([22m[2m2 tests[22m[2m)[22m[33m 3549[2mms[22m[39m
+ [32m✓[39m src/components/dictation/__tests__/results-retry-missed.test.tsx [2m ([22m[2m7 tests[22m[2m)[22m[90m 30[2mms[22m[39m
+ [32m✓[39m src/components/dictation/__tests__/results-retry-lifetime.test.tsx [2m ([22m[2m9 tests[22m[2m)[22m[90m 8[2mms[22m[39m
+ [32m✓[39m src/components/dictation/__tests__/results-retry-storage-feedback.test.tsx [2m ([22m[2m4 tests[22m[2m)[22m[90m 30[2mms[22m[39m
+ [32m✓[39m src/components/dictation/__tests__/result-auth-epoch.test.ts [2m ([22m[2m6 tests[22m[2m)[22m[90m 6[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m16 passed[39m[22m[90m (16)[39m
+[2m      Tests [22m [1m[32m150 passed[39m[22m[2m | [22m[33m4 skipped[39m[90m (154)[39m
+[2m   Start at [22m 19:04:45
+[2m   Duration [22m 114.48s[2m (transform 2.72s, setup 1ms, collect 18.95s, tests 76.99s, environment 6ms, prepare 8.90s)[22m
+
