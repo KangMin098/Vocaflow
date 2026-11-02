@@ -124,6 +124,13 @@ const row = (id: string, owner = 'u-owner') => ({
   items: ITEMS, started_at: '2026-11-01T00:00:00Z', completed_at: null, total_hints: 0,
 })
 
+// T-0429 — 복원은 저장된 시도를 전부 검증한다: 0 번부터 빈칸 없이 이어진 유효한 행
+const attemptsUpTo = (id: string, last: number) =>
+  Array.from({ length: last + 1 }, (_, i) => ({
+    session_id: id, user_id: 'u-owner', item_idx: i, expected: ITEMS[i]!.expectedText, user_input: ITEMS[i]!.expectedText, accuracy: 100,
+    hints_used: 0, replay_count: 1, skipped: false, word_results: [], error_tags: [], target_words: [], target_hits: [],
+  }))
+
 let server: http.Server
 let browser: Browser
 let page: Page
@@ -210,7 +217,7 @@ describe('useDictationSession — 복원 읽기 실패와 같은 세션 다시 �
     expect((await hook())!).toMatchObject({ status: 'unavailable', restoring: true })
     await answer(1, OK(row('s-a', 'u-owner')))
     await settle()
-    await answer(2, OK([{ item_idx: 2 }]))
+    await answer(2, OK(attemptsUpTo('s-a', 2)))
     await settle()
     expect(await hook()).toEqual({ status: 'ready', sessionId: 's-a', owner: 'u-owner', index: 3, restoring: false })
     expect(await cached('s-a')).toMatchObject({ id: 's-a', currentIndex: 3, owner: 'u-owner' })
@@ -277,15 +284,15 @@ describe('useDictationSession — 복원 읽기 실패와 같은 세션 다시 �
     await settle()
     expect(await calls()).toEqual(['dictation_sessions:maybeSingle', 'dictation_attempts:limit'])
     // B 를 커밋하는 layout 단계에서 A 의 시도 조회를 푼다 — 마이크로태스크라 B 의 수동 effect 보다 먼저 돈다
-    await page.evaluate(() => {
+    await page.evaluate((attemptsA1) => {
       const w = window as unknown as { __onLayout: ((id: string) => void) | null; __calls: Array<{ res: (v: unknown) => void }>; __renderGateAsync: (id: string) => void; __order: string[] }
       w.__order = []
-      w.__onLayout = (id) => { w.__order.push('layout:' + id); w.__calls[1]!.res({ data: [{ item_idx: 1 }], error: null })
+      w.__onLayout = (id) => { w.__order.push('layout:' + id); w.__calls[1]!.res({ data: attemptsA1, error: null })
         // 무거운 커밋 흉내 — 스케줄러 시간 조각(5ms)을 넘겨, 수동 effect 전에 마이크로태스크(A 의 완료)가 돌게 한다
         const t0 = performance.now(); while (performance.now() - t0 < 30) { /* busy */ }
         Promise.resolve().then(() => Promise.resolve()).then(() => Promise.resolve()).then(() => w.__order.push('A-settled-window')) }
       w.__renderGateAsync('s-b')
-    })
+    }, attemptsUpTo('s-a', 1))
     await settle()
     // 순서 실측: A 의 완료 창(마이크로태스크)이 B 의 수동 effect 보다 먼저
     expect(await page.evaluate(() => (window as unknown as { __order: string[] }).__order)).toEqual(['layout:s-b', 'A-settled-window', 'passive:s-b'])
@@ -303,7 +310,7 @@ describe('useDictationSession — 복원 읽기 실패와 같은 세션 다시 �
     const lastSession = c.lastIndexOf('dictation_sessions:maybeSingle')
     await answer(lastSession, OK(row('s-a')))
     await settle()
-    await answer((await calls()).length - 1, OK([{ item_idx: 3 }]))
+    await answer((await calls()).length - 1, OK(attemptsUpTo('s-a', 3)))
     await settle()
     expect(await hook()).toMatchObject({ status: 'ready', sessionId: 's-a', index: 4 })
     expect(await cached('s-a')).toMatchObject({ currentIndex: 4 })
@@ -370,7 +377,7 @@ describe('DictationSessionClient — 읽지 못함 화면', () => {
     expect((await calls()).length).toBe(2)
     await answer(1, OK(row('s-a')))
     await settle()
-    await answer(2, OK([{ item_idx: 2 }]))
+    await answer(2, OK(attemptsUpTo('s-a', 2)))
     await settle()
     expect(await alert.count()).toBe(0)
     expect(await page.getByText('Sentence number').count()).toBe(0) // 문장은 들려 주는 것 — 화면에 원문이 없다

@@ -10,8 +10,14 @@ type Res = { data: unknown; error: unknown }
 const ROW = {
   id: 's-1', user_id: 'u-owner', title: 'T', source_kind: 'text', text_id: null, library_book_id: null, chapter_idx: null,
   shared_set_id: null, config: { scoring: 'smart' }, completed_at: null, started_at: '2026-11-01T00:00:00Z', total_hints: 0,
-  items: [{ index: 0 }, { index: 1 }, { index: 2 }, { index: 3 }, { index: 4 }],
+  items: [0, 1, 2, 3, 4].map((i) => ({ index: i, expectedText: `S${i}.`, targetWords: [], targetForms: {} })),
 }
+// T-0429 — 복원은 저장된 시도를 전부 검증한다: 0 번부터 빈칸 없이 이어진 유효한 행(정답 문장 · 정확도 · 낱말 결과 …)
+const attemptsUpTo = (last: number) =>
+  Array.from({ length: last + 1 }, (_, i) => ({
+    session_id: 's-1', user_id: 'u-owner', item_idx: i, expected: `S${i}.`, user_input: `S${i}.`, accuracy: 100, hints_used: 0, replay_count: 1,
+    skipped: false, word_results: [], error_tags: [], target_words: [], target_hits: [],
+  }))
 
 function fake(session: Res | 'throw', attempts: Res | 'throw' = { data: [], error: null }) {
   const calls: string[] = []
@@ -84,12 +90,13 @@ describe('restoreDictationSession — 확정된 결과는 그대로', () => {
     expect(r.session?.owner).toBe('u-owner')
   })
   it('유효한 마지막 item_idx 2 → ok · 3번째 다음(3)', async () => {
-    const r = await restoreDictationSession(fake({ data: ROW, error: null }, { data: [{ item_idx: 2 }], error: null }).client, 's-1')
+    const r = await restoreDictationSession(fake({ data: ROW, error: null }, { data: attemptsUpTo(2), error: null }).client, 's-1')
     expect(r.reason).toBe('ok')
     expect(r.session?.currentIndex).toBe(3)
   })
   it('마지막 문항까지 푼 기록은 기존 경계 그대로(마지막 문항)', async () => {
-    const r = await restoreDictationSession(fake({ data: ROW, error: null }, { data: [{ item_idx: 9 }], error: null }).client, 's-1')
+    const r = await restoreDictationSession(fake({ data: ROW, error: null }, { data: attemptsUpTo(4), error: null }).client, 's-1')
     expect(r.session?.currentIndex).toBe(4)
+    expect(r.session?.allAttempted).toBe(true)
   })
 })

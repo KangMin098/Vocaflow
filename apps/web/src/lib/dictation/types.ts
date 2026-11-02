@@ -10,6 +10,7 @@
 //   단락·전체는 연속 본문에서만 성립하는 개념이라 단어장·오늘의 받아쓰기에서는
 //   말이 안 됐고, 실제로 학습자가 조절하고 싶은 것은 "한 번에 몇 문장이냐"다.
 
+import type { RestoredAttempt } from './restored-attempts'
 import type { DailyReason } from './source'
 
 export type DictationOrder = 'sequential' | 'random'
@@ -121,4 +122,11 @@ export interface DictationSession {
    * 화면 · 시도 · 완주 기록의 경계가 이 값에 결속한다. 권한 증명이 아니다(쓰는 주인은 getUser · RLS).
    */
   owner?: string | null
+  /**
+   * 이 기기 캐시 없이 DB 에서 이어 받은 **이미 저장된 시도**(T-0429 · 검증된 투영). 완주 집계가 메모리 문항과 번호로 합친다.
+   * 없음 = 새 세션 · 이 기기에서 시작한 세션(기존 집계 그대로).
+   */
+  restored?: RestoredAttempt[]
+  /** 모든 문항이 이미 저장됐는데 완주 기록이 없다 — 저장된 결과로 마치기만 연다(마지막 문항 재제출 없음) */
+  allAttempted?: boolean
 }

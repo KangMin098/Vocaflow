@@ -24,9 +24,10 @@ import {
 } from '@/lib/dictation/persist'
 import { scoreSentence } from '@/lib/dictation/scoring'
 import { getSession, saveSession } from '@/lib/dictation/storage'
-import { evaluateTargets, reduceTargetRatings } from '@/lib/dictation/targets'
+import { evaluateTargets } from '@/lib/dictation/targets'
+import { unknownHintTargets } from '@/lib/dictation/restored-attempts'
+import { summarizeDictationSession } from '@/lib/dictation/session-summary'
 import {
-  countWords,
   pickBySpan,
   spanBand,
   type DictationSentence,
@@ -170,6 +171,11 @@ export async function createDictationSession(
 /** 서버 렌더에서는 layout effect 가 경고만 내므로 effect 로 대신한다(브라우저에서는 layout) */
 const useCommitEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect
 
+/** 지금 문항이 이미 저장된 시도인가 — 저장된 사실이 정본이라 다시 채점 · 적재하지 않는다(T-0429) */
+function savedAt(s: DictationSession, idx: number): boolean {
+  return !!s.restored?.some((a) => a.itemIdx === idx)
+}
+
 export type DictationSessionStatus = 'loading' | 'ready' | 'not-found' | 'completed' | 'unavailable'
 
 export interface SubmitOutcome {
@@ -311,7 +317,7 @@ export function useDictationSession(sessionId: string | null) {
     (userInput: string, timeMs: number): SubmitOutcome | null => {
       if (!session) return null
       const item = session.items[session.currentIndex]
-      if (!item) return null
+      if (!item || savedAt(session, item.index)) return null
 
       const result = scoreSentence(item.expectedText, userInput, session.config.scoring)
 
@@ -376,7 +382,7 @@ export function useDictationSession(sessionId: string | null) {
   /** 힌트 1회 — 단계(level)를 함께 받는다. 강도가 등급을 가른다(targets.ts 참조). */
   const consumeHint = useCallback(
     (level: number) => {
-      if (!session) return
+      if (!session || savedAt(session, session.currentIndex)) return
       const items = session.items.map((it, idx) =>
         idx === session.currentIndex
           ? {
@@ -397,19 +403,10 @@ export function useDictationSession(sessionId: string | null) {
       if (finishedRef.current) return
       finishedRef.current = true
 
-      const answered = final.items.filter((it) => it.result != null || it.skipped)
-      const totalAccuracy =
-        answered.length > 0
-          ? answered.reduce((sum, it) => sum + (it.result?.accuracy ?? 0), 0) / answered.length
-          : 0
+      // 이 기기에서 푼 문항 + 이미 저장된 시도(있으면)를 문항 번호로 한 번씩 합친다 — session-summary.ts
+      const summary = summarizeDictationSession(final.items, final.totalHintsUsed, final.restored)
+      const totalAccuracy = summary.avgAccuracy
       const totalTimeMs = Date.now() - final.startedAt
-
-      // 청취 폭 — 힌트 없이 100% 로 받아쓴 문항 중 가장 긴 것의 단어 수
-      const span = final.items.reduce((max, it) => {
-        if (!it.result || it.hintsUsed > 0 || it.skipped) return max
-        if (it.result.accuracy < 100) return max
-        return Math.max(max, countWords(it.expectedText))
-      }, 0)
 
       const completed: DictationSession = {
         ...final,
@@ -418,31 +415,6 @@ export function useDictationSession(sessionId: string | null) {
         totalTimeMs,
       }
       persist(completed)
-
-      const allOutcomes = final.items.flatMap((it) =>
-        it.result
-          ? evaluateTargets({
-              expected: it.expectedText,
-              targetWords: it.targetWords,
-              targetForms: it.targetForms,
-              wordResults: it.result.wordResults,
-              hintsUsed: it.hintsUsed,
-              maxHintLevel: it.maxHintLevel,
-              replayCount: it.replayCount,
-              skipped: !!it.skipped,
-            })
-          : it.skipped
-            // 건너뛴 문항은 **채점된 것이 맞다** — 학습자가 못 쓴 것이므로 Again 이 정당하다.
-            // (`graded: false` 는 "문장에 그 낱말이 없다" 는 데이터 불일치에만 쓴다.)
-            ? it.targetWords.map((w) => ({
-                word: w,
-                hit: false,
-                partial: false,
-                rating: 1 as const,
-                graded: true,
-              }))
-            : [],
-      )
 
       const res = await completeDictationSession(createClient(), {
         expectedOwner: final.owner,
@@ -457,13 +429,13 @@ export function useDictationSession(sessionId: string | null) {
           chapterIdx: final.chapterIdx,
           sharedSetId: final.sharedSetId,
         },
-        completedItems: answered.length,
+        completedItems: summary.completedItems,
         totalItems: final.items.length,
         avgAccuracy: totalAccuracy,
-        totalHints: final.totalHintsUsed,
+        totalHints: summary.totalHints,
         durationMs: totalTimeMs,
-        longestPerfectWords: span,
-        targetRatings: reduceTargetRatings(allOutcomes),
+        longestPerfectWords: summary.longestPerfectWords,
+        targetRatings: summary.targetRatings,
       })
       setFinishResult(res)
     },
@@ -471,7 +443,7 @@ export function useDictationSession(sessionId: string | null) {
   )
 
   const next = useCallback(() => {
-    if (!session) return
+    if (!session || session.allAttempted) return
     if (session.currentIndex >= session.items.length - 1) {
       void finish(session)
       return
@@ -482,7 +454,7 @@ export function useDictationSession(sessionId: string | null) {
   const skip = useCallback(() => {
     if (!session) return
     const item = session.items[session.currentIndex]
-    if (!item) return
+    if (!item || savedAt(session, item.index)) return
     const updated: DictationItem = {
       ...item,
       userInput: item.userInput ?? '',
@@ -521,6 +493,20 @@ export function useDictationSession(sessionId: string | null) {
     persist({ ...nextSession, currentIndex: nextSession.currentIndex + 1 })
   }, [session, persist, finish])
 
+  /**
+   * 모든 문항이 이미 저장됐지만 완주 기록이 없는 세션 — 학습자가 누를 때만 저장된 결과로 마친다.
+   * 복원 중 자동 완주 · 마지막 문항 재제출은 없다. 쓰기는 기존 완주 경로(completeDictationSession) 하나뿐이다.
+   */
+  const awaitingFinish = !!session?.allAttempted && !session.completedAt
+  const finishSaved = useCallback(() => {
+    if (!session || !session.allAttempted || session.completedAt) return
+    void finish(session)
+  }, [session, finish])
+
+  const restoredCount = session?.restored?.length ?? 0
+  /** 힌트 단계가 저장되지 않아 이번 복습 일정에 넣지 않을 타깃 낱말 수 */
+  const unknownHintCount = unknownHintTargets(session?.restored).size
+
   const isComplete = !!session?.completedAt
   const currentItem = session?.items[session.currentIndex]
   const progress = session ? (session.currentIndex + 1) / session.items.length : 0
@@ -534,6 +520,10 @@ export function useDictationSession(sessionId: string | null) {
     finishResult,
     restoring,
     retryRestore,
+    restoredCount,
+    unknownHintCount,
+    awaitingFinish,
+    finishSaved,
     submitAnswer,
     consumeHint,
     noteReplay,

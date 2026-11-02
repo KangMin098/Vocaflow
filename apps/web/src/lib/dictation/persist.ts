@@ -27,6 +27,7 @@ import { recordGameScore } from '@/lib/scores/record-score'
 import { flushPendingSrsResults } from '@/lib/srs/flush-actions'
 import type { FlushItem } from '@/lib/srs/flush-types'
 
+import { projectRestoredAttempts, RESTORED_ATTEMPT_COLUMNS, type RestoredAttempt } from './restored-attempts'
 import type { DictationSource } from './source'
 import type { RecentSessionRow } from './reads'
 import type { DictationConfig, DictationItem, WordResult } from './types'
@@ -118,7 +119,7 @@ export async function startDictationSession(
 /**
  * 진행 중 세션을 **DB 에서** 복원한다 — 이 기기 캐시에 없을 때의 정본 경로.
  *
- * 어디까지 풀었는지는 `dictation_attempts` 가 말한다(가장 큰 item_idx + 1).
+ * 어디까지 풀었는지는 `dictation_attempts` 가 말한다(검증된 저장 시도 수 — 빈칸 없이 0 번부터).
  * 캐시가 아니라 실제 적재를 기준으로 삼으므로, 기기를 바꿔도 **푼 문항을 다시 풀지 않는다**.
  *
  * `items` 가 NULL 이면 이 컬럼(20260815060000) 이전에 만들어진 세션이다 — 복원할 수 없고,
@@ -151,20 +152,28 @@ export async function restoreDictationSession(
     const items = Array.isArray(row.items) ? (row.items as DictationItem[]) : null
     if (!items || items.length === 0) return { session: null, reason: 'no-items' }
 
+    // 세션 주인 = 실제로 읽힌 행의 user_id. 주인 없는 행에서는 「본인 시도」를 가릴 수 없다
+    const owner = typeof row.user_id === 'string' ? row.user_id : null
+    if (!owner) return { session: null, reason: 'unavailable' }
+
+    // 저장된 시도 **전부**(T-0429) — 마지막 번호만 읽으면 완주 집계가 이 기기에서 푼 문항만 센다(0+100 → 1/100).
+    //   본인 · 이 세션으로 명시해 거른다(RLS 와 별개). 문항 수보다 한 행 더 읽어, 넘치는 행(범위 밖 · 중복)도 드러나게 한다.
     const { data: aData, error: aErr } = await client
       .from('dictation_attempts')
-      .select('item_idx')
+      .select(RESTORED_ATTEMPT_COLUMNS)
       .eq('session_id', sessionId)
-      .order('item_idx', { ascending: false })
-      .limit(1)
+      .eq('user_id', owner)
+      .order('item_idx', { ascending: true })
+      .limit(items.length + 1)
     // 시도 결과는 오류 없는 **배열**이어야 한다 — 오류 · null 을 빈 배열로 읽으면 진행이 0 으로 둔갑한다
     if (aErr || !Array.isArray(aData)) return { session: null, reason: 'unavailable' }
-    const top = aData[0] as { item_idx?: unknown } | null | undefined
-    if (aData.length > 0 && !(top && typeof top.item_idx === 'number' && Number.isInteger(top.item_idx) && top.item_idx >= 0)) {
-      return { session: null, reason: 'unavailable' }
-    }
-    const lastIdx = top ? (top.item_idx as number) : undefined
-    const currentIndex = lastIdx == null ? 0 : Math.min(lastIdx + 1, items.length - 1)
+    // 한 행이라도 못 믿으면(형태 · 범위 · 중복 · 자료 불일치 · 앞 문항 빈칸) 이어 풀지 않는다 — 빼거나 0 으로 세지 않는다
+    const projection = projectRestoredAttempts(aData as unknown[], items, String(row.id), owner)
+    if (!projection.ok) return { session: null, reason: 'unavailable' }
+    const restored = projection.attempts
+    // 다음 문항 = 저장된 시도 수(앞에서부터 빈칸 없이 이어진다). 전부 저장됐으면 마지막 문항 자리에서 「저장된 결과로 마치기」만 연다
+    const allAttempted = restored.length >= items.length
+    const currentIndex = Math.min(restored.length, items.length - 1)
 
     return {
       session: {
@@ -181,7 +190,9 @@ export async function restoreDictationSession(
         startedAt: row.started_at ? new Date(String(row.started_at)).getTime() : Date.now(),
         totalHintsUsed: Number(row.total_hints ?? 0),
         // 세션 주인 = 실제로 읽힌 행의 user_id — 응답이 온 뒤 따로 조회한 신원(그 사이 바뀌었을 수 있다)을 붙이지 않는다
-        owner: (row.user_id as string | null) ?? null,
+        owner,
+        restored,
+        allAttempted,
       },
       reason: 'ok',
     }
@@ -205,6 +216,10 @@ export interface RestoredSession {
   currentIndex: number
   startedAt: number
   totalHintsUsed: number
+  /** 이미 저장된 시도(검증됨 · 문항 번호순) — 완주 집계에 함께 들어간다 */
+  restored: RestoredAttempt[]
+  /** 모든 문항이 저장됐지만 완주 기록이 없다 — 마지막 문항을 다시 제출하지 않고 저장된 결과로 마친다 */
+  allAttempted: boolean
 }
 
 // ── ② 문항 적재 ───────────────────────────────────────────────────
