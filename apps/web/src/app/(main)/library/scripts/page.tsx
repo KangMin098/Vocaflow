@@ -10,6 +10,7 @@ import { MATERIAL_TONE } from '@/lib/design/tone'
 import { LibraryBrowseFrame } from '@/components/library/LibraryBrowseFrame'
 import { createClient } from '@/lib/supabase/server'
 import { ScriptsBrowser } from '@/components/library/browse/ScriptsBrowser'
+import { SavedReadingGoalsEntry, SCRIPTS_CHOOSER_ID, type ReadingGoalViewer } from '@/components/library/browse/SavedReadingGoalsEntry'
 import { applyArticleCatalogGate } from '@/lib/library/publish-gate'
 import { pagedSelect } from '@/lib/supabase/paged-select'
 import type { PublishedArticle } from '@/lib/articles/types'
@@ -19,6 +20,22 @@ import { parseArticlePracticeChoiceMode } from '@/lib/learner/next-reading-choic
 
 /** 수치 알약 — 1.1만처럼 한국어 단위로 접는다(도서 화면과 같은 규칙). */
 const COUNT = new Intl.NumberFormat('ko-KR', { notation: 'compact', maximumFractionDigits: 1 })
+
+/**
+ * 저장한 읽기 목표 패널의 본인 결속 — 쿠키 세션을 한 번 읽는다. 세션이 없을 뿐(AuthSessionMissingError)이면 비로그인,
+ * 그 밖의 인증 오류 · 예외는 「누구인지 모름」(unavailable)이다 — 비로그인이나 빈 목표로 접지 않는다.
+ * 여기서 정한 id 는 화면의 비교 기준일 뿐이다. 서버 액션은 매 호출 다시 확인한다.
+ */
+async function readGoalViewer(client: SupabaseClient): Promise<ReadingGoalViewer> {
+  try {
+    const { data, error } = await client.auth.getUser()
+    if (error && error.name !== 'AuthSessionMissingError') return { state: 'unavailable' }
+    const id = data?.user?.id
+    return typeof id === 'string' && id ? { state: 'own', id } : { state: 'signed_out' }
+  } catch {
+    return { state: 'unavailable' }
+  }
+}
 
 export const metadata = {
   title: 'Dispatches',
@@ -73,6 +90,7 @@ export default async function LibraryScriptsPage({
 
   // T-0215 — 「연습 있음」: 목록 요청당 한 번(로그인 확인 · RPC 1회). 실패 · 로그아웃이면 카드에 표시하지 않는다.
   const practice = await loadArticlePracticeAvailability(client)
+  const goalViewer = await readGoalViewer(client)
 
   const totalWords = articles.reduce((s, a) => s + (a.word_count ?? 0), 0)
 
@@ -98,7 +116,12 @@ export default async function LibraryScriptsPage({
           }
         />
 
-        <ScriptsBrowser articles={articles} series={typeof searchParams.series === 'string' ? searchParams.series : null} loadError={loadError} practice={practice} practiceMode={practiceMode} />
+        {/* 저장한 읽기 목표(R0 C-RD1) — 글 목록 바로 위. 아무것도 막지 않는다(저장 전 · 멈춤 · 비로그인이어도 아래 목록 그대로) */}
+        <SavedReadingGoalsEntry viewer={goalViewer} />
+
+        <div id={SCRIPTS_CHOOSER_ID} className="scroll-mt-6">
+          <ScriptsBrowser articles={articles} series={typeof searchParams.series === 'string' ? searchParams.series : null} loadError={loadError} practice={practice} practiceMode={practiceMode} />
+        </div>
       </div>
     </LibraryBrowseFrame>
   )
