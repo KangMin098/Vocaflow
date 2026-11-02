@@ -118,11 +118,20 @@ describe('article resolver learning-start recovery', () => {
     expect(mocks.start).toHaveBeenCalledTimes(2)
   })
 
-  it('does not catch an Auth lookup rejection or call the action', async () => {
+  it('keeps the public preview with identity unavailable on an Auth lookup rejection, without the action', async () => {
+    // T-0422: a rejected identity read is not "signed out" and not an error boundary — the eligible public
+    // preview stays, the guest login CTA is replaced by the identity-unavailable notice, and learning never starts.
     mocks.getUser.mockRejectedValue(new Error('Auth unavailable'))
-    await expect(resolve()).rejects.toThrow('Auth unavailable')
+    const view = await resolve() as ReactElement<PreviewProps & { identityUnavailable?: boolean }>
+    expect(view.props.a).toEqual(mocks.article)
+    expect(view.props.isLoggedIn).toBe(false)
+    expect(view.props.identityUnavailable).toBe(true)
+    expect(mocks.getUser).toHaveBeenCalledTimes(1)
     expect(mocks.start).not.toHaveBeenCalled()
-    expect(mocks.vocab).not.toHaveBeenCalled()
+    expect(mocks.redirect).not.toHaveBeenCalled()
+    // the public vocab preview is part of the public page and is allowed
+    expect(mocks.vocab).toHaveBeenCalledTimes(1)
+    expect(mocks.vocab).toHaveBeenCalledWith(expect.anything(), 'public-a')
   })
 
   it('does not convert an article lookup error into a preview', async () => {
