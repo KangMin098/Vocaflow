@@ -13,10 +13,11 @@ import {
   setSrsQueueOwner,
   getSrsQueueOwner,
   getSrsOwnerVersion,
+  pendingKey,
   type PendingSrsResult,
 } from './session-storage';
 import { flushPendingSrsResults } from './flush-actions';
-import type { FlushItem } from './flush-types';
+import type { FlushItem, ScopedFlushOutcome } from './flush-types';
 
 let subscribed = false;
 
@@ -73,6 +74,43 @@ export async function flushPendingSession(): Promise<void> {
     if (res.ok) removeAckedResults(owner, res.acked ?? []);
   } catch {
     // 네트워크/서버 오류 — 큐 보존(다음 완료 또는 재진입 시 재시도). 학습 흐름은 끊지 않는다.
+  }
+}
+
+/**
+ * **범위를 정한** 확인 전송(T-0433) — 한 학습 화면이 만든 평가 키(`pendingKey`)만 두고 결과를 말한다.
+ * `flushPendingSession` 은 그대로다(다른 모듈 · 진입 전송은 결과 없이 쓴다).
+ *
+ * - 보내기 직전에 지금 계정을 다시 읽는다. 없거나 `owner` 와 다르면 보내지 않는다(`identity-unavailable`).
+ * - 보낼 것은 **큐에 남아 있는 원래 항목**뿐이다 — 새 평가 · 새 시각을 만들지 않는다. 큐에 없는 범위 키는 `missing` 으로
+ *   돌려준다(확인된 것으로 치지 않고, 다시 만들지도 않는다).
+ * - `includeUnscoped` 면 지금 계정의 나머지 대기 항목도 함께 보낸다(완주 시 기존 동작 유지). 결과는 범위 키만 센다.
+ * - ACK 로 비우는 것은 기존과 같다: `owner` 의 항목 중 서버가 ACK 한 키만(`removeAckedResults`) — 다른 계정 항목은 건드리지 않는다.
+ */
+export async function flushScopedPending(
+  owner: string,
+  keys: readonly string[],
+  opts: { includeUnscoped?: boolean } = {},
+): Promise<ScopedFlushOutcome> {
+  const resolved = await resolveSrsQueueOwner();
+  if (!resolved || resolved !== owner) return { status: 'identity-unavailable', acked: [], missing: [] };
+  const scope = new Set(keys);
+  const queued = getPendingResults().filter((p) => p.owner === owner);
+  const inScope = queued.filter((p) => scope.has(pendingKey(p)));
+  const present = new Set(inScope.map((p) => pendingKey(p)));
+  const missing = keys.filter((k) => !present.has(k));
+  if (inScope.length === 0) return { status: 'nothing-queued', acked: [], missing };
+  const items = toItems(opts.includeUnscoped ? queued : inScope);
+  try {
+    const res = await flushPendingSrsResults(items);
+    if (!res.ok) return { status: 'failed', acked: [], missing };
+    const acked = res.acked ?? [];
+    // 원 주인의 큐에서 원 주인의 ACK 키만 지운다(기존 동작). 다른 계정 항목은 남는다.
+    removeAckedResults(owner, acked);
+    const ackedSet = new Set(acked);
+    return { status: 'sent', acked: [...present].filter((k) => ackedSet.has(k)), missing };
+  } catch {
+    return { status: 'failed', acked: [], missing };
   }
 }
 

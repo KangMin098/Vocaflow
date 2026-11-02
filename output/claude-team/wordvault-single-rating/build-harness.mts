@@ -45,9 +45,12 @@ export function applyReview(input) { const r = real.applyReview(input); window._
   '@/lib/srs/session-storage': `const cache = new Map()
 export function getCachedCard(k) { return cache.get(k) ?? null }
 export function cacheCard(c) { cache.set(c.id, c); window.__rec.push({ op: 'cacheCard', word: c.id }) }
-export function getSrsQueueOwner() { return window.__queueOwner ?? null }`,
+export function getSrsQueueOwner() { return window.__queueOwner ?? null }
+export function getPendingResults() { return [] }
+export function pendingKey(p) { return p.word + '@' + p.reviewedAt + '@' + p.module }`,
   '@/lib/srs/push-owned': `export function pushOwnedResult(item, owner, stillSame) { window.__rec.push({ op: 'enqueue', word: item.word, owner, same: stillSame(), at: item.reviewedAt }); return true }`,
   '@/lib/srs/flush-session': `export function flushPendingSession() { window.__rec.push({ op: 'flush' }); return Promise.resolve() }
+export function flushScopedPending() { window.__rec.push({ op: 'flush' }); return Promise.resolve({ status: 'nothing-queued', acked: [], missing: [] }) }
 export function flushOnLeave() {}`,
   '@/hooks/useSrsFlushOnLeave': `export function useSrsFlushOnLeave() {}`,
   './hooks/useSpeech': `export function useSpeech() { return { speak: (t, o) => { window.__rec.push({ op: 'speak', text: t }); o?.onEnd?.() }, cancel: () => window.__rec.push({ op: 'cancelSpeech' }), supported: true, speaking: false } }`,

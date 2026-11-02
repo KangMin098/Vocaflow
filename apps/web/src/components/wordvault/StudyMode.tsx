@@ -9,11 +9,12 @@ import { Eye, FileText, Settings as SettingsIcon, Volume2 } from 'lucide-react'
 import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from 'react'
 import { applyReview, createNewCard } from '@/lib/srs'
 import { studyRatingToFsrs } from '@/lib/srs/rating-mapper'
-import { cacheCard, getCachedCard, getSrsQueueOwner } from '@/lib/srs/session-storage'
+import { cacheCard, getCachedCard, getPendingResults, getSrsQueueOwner, pendingKey } from '@/lib/srs/session-storage'
 import { pushOwnedResult } from '@/lib/srs/push-owned'
 import { useStoryAuthGuard, type StoryAuthSource } from '@/components/library/story/use-story-auth-guard'
 import { cardToUpdatePayload } from '@/lib/srs/supabase-adapter'
-import { flushPendingSession } from '@/lib/srs/flush-session'
+import { flushPendingSession, flushScopedPending } from '@/lib/srs/flush-session'
+import type { ScopedFlushOutcome } from '@/lib/srs/flush-types'
 import { useSrsFlushOnLeave } from '@/hooks/useSrsFlushOnLeave'
 import { useSessionEscape } from '@/components/layout/session-escape'
 import { nativeControlOwnsKey } from '@/lib/ui/learner-keyboard-scope'
@@ -22,6 +23,18 @@ import type { StudyState, WordItem } from './types'
 import { articleRecallMaterialScope, resolveArticleRecallContext, studyMaterialScope, type ArticleRecallContext } from './study-material-scope'
 
 const useLifetimeEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect
+
+/**
+ * 완주한 학습의 저장 확인 범위(T-0433) — 이 학습(StudyLifetime)이 실제로 만든 평가 키(`word@reviewedAt@module`)와 그 주인.
+ * 완료 화면은 이 키 **모두**에 대한 명시적 ACK 가 있을 때만 「일정에 반영됐다」고 말한다.
+ * `initial` = 완주 순간 시작한 확인 전송(기존 완주 flush 와 같이 이 계정의 대기 항목 전체를 보낸다 — 결과는 범위 키만 센다).
+ * owner 가 null 이면 주인을 확인하지 못한 학습이다(보내지 않았다).
+ */
+export interface StudyCompletion {
+  owner: string | null
+  keys: readonly string[]
+  initial: Promise<ScopedFlushOutcome>
+}
 
 export interface StudyModeProps {
   /** 학습할 단어 목록 */
@@ -33,7 +46,7 @@ export interface StudyModeProps {
    * 둘을 가르지 않으면 **다 끝낸 사람도 곧바로 허브로 튕긴다** — 무엇을 했는지
    * 확인할 자리도, 다음 한 걸음도 없이(실측 2026-09-05).
    */
-  onExit: (reason: 'completed' | 'aborted') => void
+  onExit: (reason: 'completed' | 'aborted', completion?: StudyCompletion) => void
   /**
    * 이 학습의 주인 — 서버가 단어를 읽은 사용자(쿠키 getUser). 주면 평가 · 키보드 · 발음을 **실행 시점**에 그 사람으로
    * 긍정 확인될 때만 한다(화면 경계 WordVaultViewerGate 가 내린 뒤 남은 옛 콜백도 막는다). 없으면 기존 동작(개발 화면 등).
@@ -134,17 +147,32 @@ function StudyLifetime({ words, onExit, viewerId, authSource, articleRecallConte
   useSrsFlushOnLeave()
 
   // 세션 종료(또는 마지막 단어 완료) 시 SRS 큐 → DB flush (멱등 가드, 1회)
+  //   완주는 이 학습이 만든 평가 키로 범위를 정한 확인 전송을 시작해 그 결과를 완료 화면에 넘긴다(T-0433) — 기다리지 않는다:
+  //   학습 활동의 완료는 저장과 따로 곧바로 보인다. 중단(Esc)은 기존 그대로.
   const flushedRef = useRef(false)
+  // 이 학습이 대기열에 넣은 평가 키 — 단어만으로 · 브라우저 큐 전체로 묶지 않는다. 넣는 순간 이 주인의 큐에 실제로 들어간 것만.
+  const createdKeysRef = useRef<string[]>([])
   const finish = useCallback(
     (reason: 'completed' | 'aborted') => {
       if (!activeRef.current) return
-      if (!flushedRef.current) {
-        flushedRef.current = true
-        void flushPendingSession()
+      if (flushedRef.current) {
+        onExit(reason)
+        return
       }
-      onExit(reason)
+      flushedRef.current = true
+      if (reason !== 'completed') {
+        void flushPendingSession()
+        onExit(reason)
+        return
+      }
+      const owner = viewerId === undefined ? getSrsQueueOwner() : viewerId
+      const keys = [...createdKeysRef.current]
+      const initial: Promise<ScopedFlushOutcome> = owner
+        ? flushScopedPending(owner, keys, { includeUnscoped: true })
+        : Promise.resolve({ status: 'identity-unavailable', acked: [], missing: [] })
+      onExit(reason, { owner, keys, initial })
     },
-    [onExit],
+    [onExit, viewerId],
   )
 
   const reset = useCallback(() => {
@@ -190,14 +218,21 @@ function StudyLifetime({ words, onExit, viewerId, authSource, articleRecallConte
           module: 'wordvault',
         })
         cacheCard(reviewResult.card)
-        pushOwnedResult({
+        const queued = {
           cardId: reviewResult.card.id,
           word: w.word,
           cardUpdate: cardToUpdatePayload(reviewResult.card),
           rating: reviewResult.log.rating,
           reviewedAt: reviewResult.log.reviewedAt.toISOString(),
           module: 'wordvault',
-        }, viewerId, () => guardRef.current.status === 'same')
+        }
+        pushOwnedResult(queued, viewerId, () => guardRef.current.status === 'same')
+        // 이 학습이 만든 평가 키를 범위에 남긴다. 큐 주인이 이 사람으로 정해져 있으면 실제로 들어갔는지 지금 확인하고,
+        //   들어가지 않은(거절 · 저장 실패) 평가는 넣지 않는다. 주인 미정(null)이면 판 주인 몫으로 명시돼 들어갔을 수 있으므로
+        //   키만 남기고 확인은 완주 전송이 주인을 다시 읽은 뒤 큐 대조로 한다 — 큐에 없으면 「미확인」으로 남는다(다시 만들지 않는다).
+        const queuedKey = pendingKey(queued)
+        const q = getSrsQueueOwner()
+        if (q === null || getPendingResults().some((p) => pendingKey(p) === queuedKey)) createdKeysRef.current.push(queuedKey)
       }
 
       const next = studyIndex + 1

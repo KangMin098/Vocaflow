@@ -1,0 +1,1581 @@
+{
+  "mode": "baseline",
+  "url_origin": "http://127.0.0.1 (real node http server)",
+  "manifest": {
+    "mode": "baseline",
+    "source_ref": "4dd75a64f5bd6aae967138b90e45cbacfe0c3dc9",
+    "head": "4dd75a64f5bd6aae967138b90e45cbacfe0c3dc9",
+    "sources_sha256": {
+      "study": "deb157da02f4a26359b66789284aeb5e69d556ff1a9c41613098caa1432f3999",
+      "client": "193bf950474ca413a79d776ec5f1793b4e4cb5b57eef462e3b334e4ec9f25274",
+      "flush": "95b159442d9c0b7c0e9c99d125894782cae8e0200e2fbcb39ac7d3a99cadfa2b"
+    },
+    "app_js_sha256": "a2000a0c6cb6917030ff94e31470548c7f70ccbff38b4fe2d22af25c1d60af31",
+    "css_bytes": 390819
+  },
+  "results": {
+    "partial_then_retry": {
+      "pending": {
+        "done": true,
+        "phase": null,
+        "statusRole": null,
+        "status": null,
+        "promisesInterval": true,
+        "showsServerError": false,
+        "retry": null,
+        "links": [
+          "/wordvault",
+          "/wordvault/browse",
+          "/library/scripts"
+        ],
+        "calls": [
+          [
+            {
+              "word": "harbor",
+              "rating": 2,
+              "at": "2026-11-02T09:03:38.049Z",
+              "owner": "viewer-a"
+            },
+            {
+              "word": "lantern",
+              "rating": 3,
+              "at": "2026-11-02T09:03:38.114Z",
+              "owner": "viewer-a"
+            },
+            {
+              "word": "meadow",
+              "rating": 4,
+              "at": "2026-11-02T09:03:38.173Z",
+              "owner": "viewer-a"
+            }
+          ]
+        ],
+        "applyReview": 3,
+        "cacheCard": 3,
+        "enqueue": [
+          {
+            "word": "harbor",
+            "rating": 2,
+            "at": "2026-11-02T09:03:38.049Z"
+          },
+          {
+            "word": "lantern",
+            "rating": 3,
+            "at": "2026-11-02T09:03:38.114Z"
+          },
+          {
+            "word": "meadow",
+            "rating": 4,
+            "at": "2026-11-02T09:03:38.173Z"
+          }
+        ],
+        "queue": [
+          {
+            "word": "harbor",
+            "owner": "viewer-a",
+            "rating": 2,
+            "at": "2026-11-02T09:03:38.049Z"
+          },
+          {
+            "word": "lantern",
+            "owner": "viewer-a",
+            "rating": 3,
+            "at": "2026-11-02T09:03:38.114Z"
+          },
+          {
+            "word": "meadow",
+            "owner": "viewer-a",
+            "rating": 4,
+            "at": "2026-11-02T09:03:38.173Z"
+          }
+        ],
+        "text": "학습 완료\n오늘 잘 마쳤어요\n\n3개를 학습했어요. 방금 평가한 간격에 맞춰 다시 만나게 돼요.\n\n돌아가기\n내 단어 보기 →\n다른 글 살펴보기"
+      },
+      "partial": {
+        "done": true,
+        "phase": null,
+        "statusRole": null,
+        "status": null,
+        "promisesInterval": true,
+        "showsServerError": false,
+        "retry": null,
+        "links": [
+          "/wordvault",
+          "/wordvault/browse",
+          "/library/scripts"
+        ],
+        "calls": [
+          [
+            {
+              "word": "harbor",
+              "rating": 2,
+              "at": "2026-11-02T09:03:38.049Z",
+              "owner": "viewer-a"
+            },
+            {
+              "word": "lantern",
+              "rating": 3,
+              "at": "2026-11-02T09:03:38.114Z",
+              "owner": "viewer-a"
+            },
+            {
+              "word": "meadow",
+              "rating": 4,
+              "at": "2026-11-02T09:03:38.173Z",
+              "owner": "viewer-a"
+            }
+          ]
+        ],
+        "applyReview": 3,
+        "cacheCard": 3,
+        "enqueue": [
+          {
+            "word": "harbor",
+            "rating": 2,
+            "at": "2026-11-02T09:03:38.049Z"
+          },
+          {
+            "word": "lantern",
+            "rating": 3,
+            "at": "2026-11-02T09:03:38.114Z"
+          },
+          {
+            "word": "meadow",
+            "rating": 4,
+            "at": "2026-11-02T09:03:38.173Z"
+          }
+        ],
+        "queue": [
+          {
+            "word": "lantern",
+            "owner": "viewer-a",
+            "rating": 3,
+            "at": "2026-11-02T09:03:38.114Z"
+          },
+          {
+            "word": "meadow",
+            "owner": "viewer-a",
+            "rating": 4,
+            "at": "2026-11-02T09:03:38.173Z"
+          }
+        ],
+        "text": "학습 완료\n오늘 잘 마쳤어요\n\n3개를 학습했어요. 방금 평가한 간격에 맞춰 다시 만나게 돼요.\n\n돌아가기\n내 단어 보기 →\n다른 글 살펴보기"
+      },
+      "final": {
+        "done": true,
+        "phase": null,
+        "statusRole": null,
+        "status": null,
+        "promisesInterval": true,
+        "showsServerError": false,
+        "retry": null,
+        "links": [
+          "/wordvault",
+          "/wordvault/browse",
+          "/library/scripts"
+        ],
+        "calls": [
+          [
+            {
+              "word": "harbor",
+              "rating": 2,
+              "at": "2026-11-02T09:03:38.049Z",
+              "owner": "viewer-a"
+            },
+            {
+              "word": "lantern",
+              "rating": 3,
+              "at": "2026-11-02T09:03:38.114Z",
+              "owner": "viewer-a"
+            },
+            {
+              "word": "meadow",
+              "rating": 4,
+              "at": "2026-11-02T09:03:38.173Z",
+              "owner": "viewer-a"
+            }
+          ]
+        ],
+        "applyReview": 3,
+        "cacheCard": 3,
+        "enqueue": [
+          {
+            "word": "harbor",
+            "rating": 2,
+            "at": "2026-11-02T09:03:38.049Z"
+          },
+          {
+            "word": "lantern",
+            "rating": 3,
+            "at": "2026-11-02T09:03:38.114Z"
+          },
+          {
+            "word": "meadow",
+            "rating": 4,
+            "at": "2026-11-02T09:03:38.173Z"
+          }
+        ],
+        "queue": [
+          {
+            "word": "lantern",
+            "owner": "viewer-a",
+            "rating": 3,
+            "at": "2026-11-02T09:03:38.114Z"
+          },
+          {
+            "word": "meadow",
+            "owner": "viewer-a",
+            "rating": 4,
+            "at": "2026-11-02T09:03:38.173Z"
+          }
+        ],
+        "text": "학습 완료\n오늘 잘 마쳤어요\n\n3개를 학습했어요. 방금 평가한 간격에 맞춰 다시 만나게 돼요.\n\n돌아가기\n내 단어 보기 →\n다른 글 살펴보기"
+      },
+      "focusAfter": "BODY",
+      "pageErrors": []
+    },
+    "failure": {
+      "fail": {
+        "done": true,
+        "phase": null,
+        "statusRole": null,
+        "status": null,
+        "promisesInterval": true,
+        "showsServerError": false,
+        "retry": null,
+        "links": [
+          "/wordvault",
+          "/wordvault/browse",
+          "/library/scripts"
+        ],
+        "calls": [
+          [
+            {
+              "word": "harbor",
+              "rating": 2,
+              "at": "2026-11-02T09:03:38.684Z",
+              "owner": "viewer-a"
+            },
+            {
+              "word": "lantern",
+              "rating": 3,
+              "at": "2026-11-02T09:03:38.753Z",
+              "owner": "viewer-a"
+            },
+            {
+              "word": "meadow",
+              "rating": 4,
+              "at": "2026-11-02T09:03:38.850Z",
+              "owner": "viewer-a"
+            }
+          ]
+        ],
+        "applyReview": 3,
+        "cacheCard": 3,
+        "enqueue": [
+          {
+            "word": "harbor",
+            "rating": 2,
+            "at": "2026-11-02T09:03:38.684Z"
+          },
+          {
+            "word": "lantern",
+            "rating": 3,
+            "at": "2026-11-02T09:03:38.753Z"
+          },
+          {
+            "word": "meadow",
+            "rating": 4,
+            "at": "2026-11-02T09:03:38.850Z"
+          }
+        ],
+        "queue": [
+          {
+            "word": "harbor",
+            "owner": "viewer-a",
+            "rating": 2,
+            "at": "2026-11-02T09:03:38.684Z"
+          },
+          {
+            "word": "lantern",
+            "owner": "viewer-a",
+            "rating": 3,
+            "at": "2026-11-02T09:03:38.753Z"
+          },
+          {
+            "word": "meadow",
+            "owner": "viewer-a",
+            "rating": 4,
+            "at": "2026-11-02T09:03:38.850Z"
+          }
+        ],
+        "text": "학습 완료\n오늘 잘 마쳤어요\n\n3개를 학습했어요. 방금 평가한 간격에 맞춰 다시 만나게 돼요.\n\n돌아가기\n내 단어 보기 →\n다른 글 살펴보기"
+      },
+      "pageErrors": []
+    },
+    "throw_then_retry_fail": {
+      "first": {
+        "done": true,
+        "phase": null,
+        "statusRole": null,
+        "status": null,
+        "promisesInterval": true,
+        "showsServerError": false,
+        "retry": null,
+        "links": [
+          "/wordvault",
+          "/wordvault/browse",
+          "/library/scripts"
+        ],
+        "calls": [
+          [
+            {
+              "word": "harbor",
+              "rating": 2,
+              "at": "2026-11-02T09:03:39.451Z",
+              "owner": "viewer-a"
+            },
+            {
+              "word": "lantern",
+              "rating": 3,
+              "at": "2026-11-02T09:03:39.548Z",
+              "owner": "viewer-a"
+            },
+            {
+              "word": "meadow",
+              "rating": 4,
+              "at": "2026-11-02T09:03:39.622Z",
+              "owner": "viewer-a"
+            }
+          ]
+        ],
+        "applyReview": 3,
+        "cacheCard": 3,
+        "enqueue": [
+          {
+            "word": "harbor",
+            "rating": 2,
+            "at": "2026-11-02T09:03:39.451Z"
+          },
+          {
+            "word": "lantern",
+            "rating": 3,
+            "at": "2026-11-02T09:03:39.548Z"
+          },
+          {
+            "word": "meadow",
+            "rating": 4,
+            "at": "2026-11-02T09:03:39.622Z"
+          }
+        ],
+        "queue": [
+          {
+            "word": "harbor",
+            "owner": "viewer-a",
+            "rating": 2,
+            "at": "2026-11-02T09:03:39.451Z"
+          },
+          {
+            "word": "lantern",
+            "owner": "viewer-a",
+            "rating": 3,
+            "at": "2026-11-02T09:03:39.548Z"
+          },
+          {
+            "word": "meadow",
+            "owner": "viewer-a",
+            "rating": 4,
+            "at": "2026-11-02T09:03:39.622Z"
+          }
+        ],
+        "text": "학습 완료\n오늘 잘 마쳤어요\n\n3개를 학습했어요. 방금 평가한 간격에 맞춰 다시 만나게 돼요.\n\n돌아가기\n내 단어 보기 →\n다른 글 살펴보기"
+      },
+      "second": {
+        "done": true,
+        "phase": null,
+        "statusRole": null,
+        "status": null,
+        "promisesInterval": true,
+        "showsServerError": false,
+        "retry": null,
+        "links": [
+          "/wordvault",
+          "/wordvault/browse",
+          "/library/scripts"
+        ],
+        "calls": [
+          [
+            {
+              "word": "harbor",
+              "rating": 2,
+              "at": "2026-11-02T09:03:39.451Z",
+              "owner": "viewer-a"
+            },
+            {
+              "word": "lantern",
+              "rating": 3,
+              "at": "2026-11-02T09:03:39.548Z",
+              "owner": "viewer-a"
+            },
+            {
+              "word": "meadow",
+              "rating": 4,
+              "at": "2026-11-02T09:03:39.622Z",
+              "owner": "viewer-a"
+            }
+          ]
+        ],
+        "applyReview": 3,
+        "cacheCard": 3,
+        "enqueue": [
+          {
+            "word": "harbor",
+            "rating": 2,
+            "at": "2026-11-02T09:03:39.451Z"
+          },
+          {
+            "word": "lantern",
+            "rating": 3,
+            "at": "2026-11-02T09:03:39.548Z"
+          },
+          {
+            "word": "meadow",
+            "rating": 4,
+            "at": "2026-11-02T09:03:39.622Z"
+          }
+        ],
+        "queue": [
+          {
+            "word": "harbor",
+            "owner": "viewer-a",
+            "rating": 2,
+            "at": "2026-11-02T09:03:39.451Z"
+          },
+          {
+            "word": "lantern",
+            "owner": "viewer-a",
+            "rating": 3,
+            "at": "2026-11-02T09:03:39.548Z"
+          },
+          {
+            "word": "meadow",
+            "owner": "viewer-a",
+            "rating": 4,
+            "at": "2026-11-02T09:03:39.622Z"
+          }
+        ],
+        "text": "학습 완료\n오늘 잘 마쳤어요\n\n3개를 학습했어요. 방금 평가한 간격에 맞춰 다시 만나게 돼요.\n\n돌아가기\n내 단어 보기 →\n다른 글 살펴보기"
+      },
+      "pageErrors": []
+    },
+    "mismatched_ack": {
+      "mismatched": {
+        "done": true,
+        "phase": null,
+        "statusRole": null,
+        "status": null,
+        "promisesInterval": true,
+        "showsServerError": false,
+        "retry": null,
+        "links": [
+          "/wordvault",
+          "/wordvault/browse",
+          "/library/scripts"
+        ],
+        "calls": [
+          [
+            {
+              "word": "harbor",
+              "rating": 2,
+              "at": "2026-11-02T09:04:10.827Z",
+              "owner": "viewer-a"
+            },
+            {
+              "word": "lantern",
+              "rating": 3,
+              "at": "2026-11-02T09:04:10.887Z",
+              "owner": "viewer-a"
+            },
+            {
+              "word": "meadow",
+              "rating": 4,
+              "at": "2026-11-02T09:04:10.953Z",
+              "owner": "viewer-a"
+            }
+          ]
+        ],
+        "applyReview": 3,
+        "cacheCard": 3,
+        "enqueue": [
+          {
+            "word": "harbor",
+            "rating": 2,
+            "at": "2026-11-02T09:04:10.827Z"
+          },
+          {
+            "word": "lantern",
+            "rating": 3,
+            "at": "2026-11-02T09:04:10.887Z"
+          },
+          {
+            "word": "meadow",
+            "rating": 4,
+            "at": "2026-11-02T09:04:10.953Z"
+          }
+        ],
+        "queue": [
+          {
+            "word": "harbor",
+            "owner": "viewer-a",
+            "rating": 2,
+            "at": "2026-11-02T09:04:10.827Z"
+          },
+          {
+            "word": "lantern",
+            "owner": "viewer-a",
+            "rating": 3,
+            "at": "2026-11-02T09:04:10.887Z"
+          },
+          {
+            "word": "meadow",
+            "owner": "viewer-a",
+            "rating": 4,
+            "at": "2026-11-02T09:04:10.953Z"
+          }
+        ],
+        "text": "학습 완료\n오늘 잘 마쳤어요\n\n3개를 학습했어요. 방금 평가한 간격에 맞춰 다시 만나게 돼요.\n\n돌아가기\n내 단어 보기 →\n다른 글 살펴보기"
+      },
+      "pageErrors": []
+    },
+    "counts_without_ack": {
+      "counts": {
+        "done": true,
+        "phase": null,
+        "statusRole": null,
+        "status": null,
+        "promisesInterval": true,
+        "showsServerError": false,
+        "retry": null,
+        "links": [
+          "/wordvault",
+          "/wordvault/browse",
+          "/library/scripts"
+        ],
+        "calls": [
+          [
+            {
+              "word": "harbor",
+              "rating": 2,
+              "at": "2026-11-02T09:04:11.602Z",
+              "owner": "viewer-a"
+            },
+            {
+              "word": "lantern",
+              "rating": 3,
+              "at": "2026-11-02T09:04:11.684Z",
+              "owner": "viewer-a"
+            },
+            {
+              "word": "meadow",
+              "rating": 4,
+              "at": "2026-11-02T09:04:11.750Z",
+              "owner": "viewer-a"
+            }
+          ]
+        ],
+        "applyReview": 3,
+        "cacheCard": 3,
+        "enqueue": [
+          {
+            "word": "harbor",
+            "rating": 2,
+            "at": "2026-11-02T09:04:11.602Z"
+          },
+          {
+            "word": "lantern",
+            "rating": 3,
+            "at": "2026-11-02T09:04:11.684Z"
+          },
+          {
+            "word": "meadow",
+            "rating": 4,
+            "at": "2026-11-02T09:04:11.750Z"
+          }
+        ],
+        "queue": [
+          {
+            "word": "harbor",
+            "owner": "viewer-a",
+            "rating": 2,
+            "at": "2026-11-02T09:04:11.602Z"
+          },
+          {
+            "word": "lantern",
+            "owner": "viewer-a",
+            "rating": 3,
+            "at": "2026-11-02T09:04:11.684Z"
+          },
+          {
+            "word": "meadow",
+            "owner": "viewer-a",
+            "rating": 4,
+            "at": "2026-11-02T09:04:11.750Z"
+          }
+        ],
+        "text": "학습 완료\n오늘 잘 마쳤어요\n\n3개를 학습했어요. 방금 평가한 간격에 맞춰 다시 만나게 돼요.\n\n돌아가기\n내 단어 보기 →\n다른 글 살펴보기"
+      },
+      "pageErrors": []
+    },
+    "missing_queued_key": {
+      "afterRetry": {
+        "done": true,
+        "phase": null,
+        "statusRole": null,
+        "status": null,
+        "promisesInterval": true,
+        "showsServerError": false,
+        "retry": null,
+        "links": [
+          "/wordvault",
+          "/wordvault/browse",
+          "/library/scripts"
+        ],
+        "calls": [
+          [
+            {
+              "word": "harbor",
+              "rating": 2,
+              "at": "2026-11-02T09:04:12.428Z",
+              "owner": "viewer-a"
+            },
+            {
+              "word": "lantern",
+              "rating": 3,
+              "at": "2026-11-02T09:04:12.508Z",
+              "owner": "viewer-a"
+            },
+            {
+              "word": "meadow",
+              "rating": 4,
+              "at": "2026-11-02T09:04:12.561Z",
+              "owner": "viewer-a"
+            }
+          ]
+        ],
+        "applyReview": 3,
+        "cacheCard": 3,
+        "enqueue": [
+          {
+            "word": "harbor",
+            "rating": 2,
+            "at": "2026-11-02T09:04:12.428Z"
+          },
+          {
+            "word": "lantern",
+            "rating": 3,
+            "at": "2026-11-02T09:04:12.508Z"
+          },
+          {
+            "word": "meadow",
+            "rating": 4,
+            "at": "2026-11-02T09:04:12.561Z"
+          }
+        ],
+        "queue": [
+          {
+            "word": "lantern",
+            "owner": "viewer-a",
+            "rating": 3,
+            "at": "2026-11-02T09:04:12.508Z"
+          }
+        ],
+        "text": "학습 완료\n오늘 잘 마쳤어요\n\n3개를 학습했어요. 방금 평가한 간격에 맞춰 다시 만나게 돼요.\n\n돌아가기\n내 단어 보기 →\n다른 글 살펴보기"
+      },
+      "afterSecondRetry": {
+        "done": true,
+        "phase": null,
+        "statusRole": null,
+        "status": null,
+        "promisesInterval": true,
+        "showsServerError": false,
+        "retry": null,
+        "links": [
+          "/wordvault",
+          "/wordvault/browse",
+          "/library/scripts"
+        ],
+        "calls": [
+          [
+            {
+              "word": "harbor",
+              "rating": 2,
+              "at": "2026-11-02T09:04:12.428Z",
+              "owner": "viewer-a"
+            },
+            {
+              "word": "lantern",
+              "rating": 3,
+              "at": "2026-11-02T09:04:12.508Z",
+              "owner": "viewer-a"
+            },
+            {
+              "word": "meadow",
+              "rating": 4,
+              "at": "2026-11-02T09:04:12.561Z",
+              "owner": "viewer-a"
+            }
+          ]
+        ],
+        "applyReview": 3,
+        "cacheCard": 3,
+        "enqueue": [
+          {
+            "word": "harbor",
+            "rating": 2,
+            "at": "2026-11-02T09:04:12.428Z"
+          },
+          {
+            "word": "lantern",
+            "rating": 3,
+            "at": "2026-11-02T09:04:12.508Z"
+          },
+          {
+            "word": "meadow",
+            "rating": 4,
+            "at": "2026-11-02T09:04:12.561Z"
+          }
+        ],
+        "queue": [
+          {
+            "word": "lantern",
+            "owner": "viewer-a",
+            "rating": 3,
+            "at": "2026-11-02T09:04:12.508Z"
+          }
+        ],
+        "text": "학습 완료\n오늘 잘 마쳤어요\n\n3개를 학습했어요. 방금 평가한 간격에 맞춰 다시 만나게 돼요.\n\n돌아가기\n내 단어 보기 →\n다른 글 살펴보기"
+      },
+      "pageErrors": []
+    },
+    "a_to_b_late": {
+      "switched": {
+        "done": true,
+        "phase": null,
+        "statusRole": null,
+        "status": null,
+        "promisesInterval": true,
+        "showsServerError": false,
+        "retry": null,
+        "links": [
+          "/wordvault",
+          "/wordvault/browse",
+          "/library/scripts"
+        ],
+        "calls": [
+          [
+            {
+              "word": "harbor",
+              "rating": 2,
+              "at": "2026-11-02T09:05:13.412Z",
+              "owner": "viewer-a"
+            },
+            {
+              "word": "lantern",
+              "rating": 3,
+              "at": "2026-11-02T09:05:13.470Z",
+              "owner": "viewer-a"
+            },
+            {
+              "word": "meadow",
+              "rating": 4,
+              "at": "2026-11-02T09:05:13.541Z",
+              "owner": "viewer-a"
+            }
+          ]
+        ],
+        "applyReview": 3,
+        "cacheCard": 3,
+        "enqueue": [
+          {
+            "word": "harbor",
+            "rating": 2,
+            "at": "2026-11-02T09:05:13.412Z"
+          },
+          {
+            "word": "lantern",
+            "rating": 3,
+            "at": "2026-11-02T09:05:13.470Z"
+          },
+          {
+            "word": "meadow",
+            "rating": 4,
+            "at": "2026-11-02T09:05:13.541Z"
+          }
+        ],
+        "queue": [
+          {
+            "word": "apple",
+            "owner": "viewer-b",
+            "rating": 3,
+            "at": "2026-11-01T00:00:00.000Z"
+          },
+          {
+            "word": "harbor",
+            "owner": "viewer-a",
+            "rating": 2,
+            "at": "2026-11-02T09:05:13.412Z"
+          },
+          {
+            "word": "lantern",
+            "owner": "viewer-a",
+            "rating": 3,
+            "at": "2026-11-02T09:05:13.470Z"
+          },
+          {
+            "word": "meadow",
+            "owner": "viewer-a",
+            "rating": 4,
+            "at": "2026-11-02T09:05:13.541Z"
+          }
+        ],
+        "text": "학습 완료\n오늘 잘 마쳤어요\n\n3개를 학습했어요. 방금 평가한 간격에 맞춰 다시 만나게 돼요.\n\n돌아가기\n내 단어 보기 →\n다른 글 살펴보기"
+      },
+      "late": {
+        "done": true,
+        "phase": null,
+        "statusRole": null,
+        "status": null,
+        "promisesInterval": true,
+        "showsServerError": false,
+        "retry": null,
+        "links": [
+          "/wordvault",
+          "/wordvault/browse",
+          "/library/scripts"
+        ],
+        "calls": [
+          [
+            {
+              "word": "harbor",
+              "rating": 2,
+              "at": "2026-11-02T09:05:13.412Z",
+              "owner": "viewer-a"
+            },
+            {
+              "word": "lantern",
+              "rating": 3,
+              "at": "2026-11-02T09:05:13.470Z",
+              "owner": "viewer-a"
+            },
+            {
+              "word": "meadow",
+              "rating": 4,
+              "at": "2026-11-02T09:05:13.541Z",
+              "owner": "viewer-a"
+            }
+          ]
+        ],
+        "applyReview": 3,
+        "cacheCard": 3,
+        "enqueue": [
+          {
+            "word": "harbor",
+            "rating": 2,
+            "at": "2026-11-02T09:05:13.412Z"
+          },
+          {
+            "word": "lantern",
+            "rating": 3,
+            "at": "2026-11-02T09:05:13.470Z"
+          },
+          {
+            "word": "meadow",
+            "rating": 4,
+            "at": "2026-11-02T09:05:13.541Z"
+          }
+        ],
+        "queue": [
+          {
+            "word": "apple",
+            "owner": "viewer-b",
+            "rating": 3,
+            "at": "2026-11-01T00:00:00.000Z"
+          }
+        ],
+        "text": "학습 완료\n오늘 잘 마쳤어요\n\n3개를 학습했어요. 방금 평가한 간격에 맞춰 다시 만나게 돼요.\n\n돌아가기\n내 단어 보기 →\n다른 글 살펴보기"
+      },
+      "afterClick": {
+        "done": true,
+        "phase": null,
+        "statusRole": null,
+        "status": null,
+        "promisesInterval": true,
+        "showsServerError": false,
+        "retry": null,
+        "links": [
+          "/wordvault",
+          "/wordvault/browse",
+          "/library/scripts"
+        ],
+        "calls": [
+          [
+            {
+              "word": "harbor",
+              "rating": 2,
+              "at": "2026-11-02T09:05:13.412Z",
+              "owner": "viewer-a"
+            },
+            {
+              "word": "lantern",
+              "rating": 3,
+              "at": "2026-11-02T09:05:13.470Z",
+              "owner": "viewer-a"
+            },
+            {
+              "word": "meadow",
+              "rating": 4,
+              "at": "2026-11-02T09:05:13.541Z",
+              "owner": "viewer-a"
+            }
+          ]
+        ],
+        "applyReview": 3,
+        "cacheCard": 3,
+        "enqueue": [
+          {
+            "word": "harbor",
+            "rating": 2,
+            "at": "2026-11-02T09:05:13.412Z"
+          },
+          {
+            "word": "lantern",
+            "rating": 3,
+            "at": "2026-11-02T09:05:13.470Z"
+          },
+          {
+            "word": "meadow",
+            "rating": 4,
+            "at": "2026-11-02T09:05:13.541Z"
+          }
+        ],
+        "queue": [
+          {
+            "word": "apple",
+            "owner": "viewer-b",
+            "rating": 3,
+            "at": "2026-11-01T00:00:00.000Z"
+          }
+        ],
+        "text": "학습 완료\n오늘 잘 마쳤어요\n\n3개를 학습했어요. 방금 평가한 간격에 맞춰 다시 만나게 돼요.\n\n돌아가기\n내 단어 보기 →\n다른 글 살펴보기"
+      },
+      "pageErrors": []
+    },
+    "signout_unconfirmed": {
+      "partial": {
+        "done": true,
+        "phase": null,
+        "statusRole": null,
+        "status": null,
+        "promisesInterval": true,
+        "showsServerError": false,
+        "retry": null,
+        "links": [
+          "/wordvault",
+          "/wordvault/browse",
+          "/library/scripts"
+        ],
+        "calls": [
+          [
+            {
+              "word": "harbor",
+              "rating": 2,
+              "at": "2026-11-02T09:05:14.430Z",
+              "owner": "viewer-a"
+            },
+            {
+              "word": "lantern",
+              "rating": 3,
+              "at": "2026-11-02T09:05:14.490Z",
+              "owner": "viewer-a"
+            },
+            {
+              "word": "meadow",
+              "rating": 4,
+              "at": "2026-11-02T09:05:14.550Z",
+              "owner": "viewer-a"
+            }
+          ]
+        ],
+        "applyReview": 3,
+        "cacheCard": 3,
+        "enqueue": [
+          {
+            "word": "harbor",
+            "rating": 2,
+            "at": "2026-11-02T09:05:14.430Z"
+          },
+          {
+            "word": "lantern",
+            "rating": 3,
+            "at": "2026-11-02T09:05:14.490Z"
+          },
+          {
+            "word": "meadow",
+            "rating": 4,
+            "at": "2026-11-02T09:05:14.550Z"
+          }
+        ],
+        "queue": [
+          {
+            "word": "lantern",
+            "owner": "viewer-a",
+            "rating": 3,
+            "at": "2026-11-02T09:05:14.490Z"
+          },
+          {
+            "word": "meadow",
+            "owner": "viewer-a",
+            "rating": 4,
+            "at": "2026-11-02T09:05:14.550Z"
+          }
+        ],
+        "text": "학습 완료\n오늘 잘 마쳤어요\n\n3개를 학습했어요. 방금 평가한 간격에 맞춰 다시 만나게 돼요.\n\n돌아가기\n내 단어 보기 →\n다른 글 살펴보기"
+      },
+      "out": {
+        "done": true,
+        "phase": null,
+        "statusRole": null,
+        "status": null,
+        "promisesInterval": true,
+        "showsServerError": false,
+        "retry": null,
+        "links": [
+          "/wordvault",
+          "/wordvault/browse",
+          "/library/scripts"
+        ],
+        "calls": [
+          [
+            {
+              "word": "harbor",
+              "rating": 2,
+              "at": "2026-11-02T09:05:14.430Z",
+              "owner": "viewer-a"
+            },
+            {
+              "word": "lantern",
+              "rating": 3,
+              "at": "2026-11-02T09:05:14.490Z",
+              "owner": "viewer-a"
+            },
+            {
+              "word": "meadow",
+              "rating": 4,
+              "at": "2026-11-02T09:05:14.550Z",
+              "owner": "viewer-a"
+            }
+          ]
+        ],
+        "applyReview": 3,
+        "cacheCard": 3,
+        "enqueue": [
+          {
+            "word": "harbor",
+            "rating": 2,
+            "at": "2026-11-02T09:05:14.430Z"
+          },
+          {
+            "word": "lantern",
+            "rating": 3,
+            "at": "2026-11-02T09:05:14.490Z"
+          },
+          {
+            "word": "meadow",
+            "rating": 4,
+            "at": "2026-11-02T09:05:14.550Z"
+          }
+        ],
+        "queue": [
+          {
+            "word": "lantern",
+            "owner": "viewer-a",
+            "rating": 3,
+            "at": "2026-11-02T09:05:14.490Z"
+          },
+          {
+            "word": "meadow",
+            "owner": "viewer-a",
+            "rating": 4,
+            "at": "2026-11-02T09:05:14.550Z"
+          }
+        ],
+        "text": "학습 완료\n오늘 잘 마쳤어요\n\n3개를 학습했어요. 방금 평가한 간격에 맞춰 다시 만나게 돼요.\n\n돌아가기\n내 단어 보기 →\n다른 글 살펴보기"
+      },
+      "afterClick": {
+        "done": true,
+        "phase": null,
+        "statusRole": null,
+        "status": null,
+        "promisesInterval": true,
+        "showsServerError": false,
+        "retry": null,
+        "links": [
+          "/wordvault",
+          "/wordvault/browse",
+          "/library/scripts"
+        ],
+        "calls": [
+          [
+            {
+              "word": "harbor",
+              "rating": 2,
+              "at": "2026-11-02T09:05:14.430Z",
+              "owner": "viewer-a"
+            },
+            {
+              "word": "lantern",
+              "rating": 3,
+              "at": "2026-11-02T09:05:14.490Z",
+              "owner": "viewer-a"
+            },
+            {
+              "word": "meadow",
+              "rating": 4,
+              "at": "2026-11-02T09:05:14.550Z",
+              "owner": "viewer-a"
+            }
+          ]
+        ],
+        "applyReview": 3,
+        "cacheCard": 3,
+        "enqueue": [
+          {
+            "word": "harbor",
+            "rating": 2,
+            "at": "2026-11-02T09:05:14.430Z"
+          },
+          {
+            "word": "lantern",
+            "rating": 3,
+            "at": "2026-11-02T09:05:14.490Z"
+          },
+          {
+            "word": "meadow",
+            "rating": 4,
+            "at": "2026-11-02T09:05:14.550Z"
+          }
+        ],
+        "queue": [
+          {
+            "word": "lantern",
+            "owner": "viewer-a",
+            "rating": 3,
+            "at": "2026-11-02T09:05:14.490Z"
+          },
+          {
+            "word": "meadow",
+            "owner": "viewer-a",
+            "rating": 4,
+            "at": "2026-11-02T09:05:14.550Z"
+          }
+        ],
+        "text": "학습 완료\n오늘 잘 마쳤어요\n\n3개를 학습했어요. 방금 평가한 간격에 맞춰 다시 만나게 돼요.\n\n돌아가기\n내 단어 보기 →\n다른 글 살펴보기"
+      },
+      "pageErrors": []
+    },
+    "props_change_late": {
+      "replaced": {
+        "done": false,
+        "phase": null,
+        "statusRole": null,
+        "status": null,
+        "promisesInterval": false,
+        "showsServerError": false,
+        "retry": null,
+        "links": [
+          "/settings#audio"
+        ],
+        "calls": [
+          [
+            {
+              "word": "harbor",
+              "rating": 2,
+              "at": "2026-11-02T09:05:15.648Z",
+              "owner": "viewer-a"
+            },
+            {
+              "word": "lantern",
+              "rating": 3,
+              "at": "2026-11-02T09:05:15.713Z",
+              "owner": "viewer-a"
+            },
+            {
+              "word": "meadow",
+              "rating": 4,
+              "at": "2026-11-02T09:05:15.784Z",
+              "owner": "viewer-a"
+            }
+          ],
+          [
+            {
+              "word": "harbor",
+              "rating": 2,
+              "at": "2026-11-02T09:05:15.648Z",
+              "owner": "viewer-a"
+            },
+            {
+              "word": "lantern",
+              "rating": 3,
+              "at": "2026-11-02T09:05:15.713Z",
+              "owner": "viewer-a"
+            },
+            {
+              "word": "meadow",
+              "rating": 4,
+              "at": "2026-11-02T09:05:15.784Z",
+              "owner": "viewer-a"
+            }
+          ]
+        ],
+        "applyReview": 3,
+        "cacheCard": 3,
+        "enqueue": [
+          {
+            "word": "harbor",
+            "rating": 2,
+            "at": "2026-11-02T09:05:15.648Z"
+          },
+          {
+            "word": "lantern",
+            "rating": 3,
+            "at": "2026-11-02T09:05:15.713Z"
+          },
+          {
+            "word": "meadow",
+            "rating": 4,
+            "at": "2026-11-02T09:05:15.784Z"
+          }
+        ],
+        "queue": [
+          {
+            "word": "harbor",
+            "owner": "viewer-a",
+            "rating": 2,
+            "at": "2026-11-02T09:05:15.648Z"
+          },
+          {
+            "word": "lantern",
+            "owner": "viewer-a",
+            "rating": 3,
+            "at": "2026-11-02T09:05:15.713Z"
+          },
+          {
+            "word": "meadow",
+            "owner": "viewer-a",
+            "rating": 4,
+            "at": "2026-11-02T09:05:15.784Z"
+          }
+        ],
+        "text": "학습\n1 / 1\norchard\nn.\nB1\n🐢\n뜻 보기\nSpace\nSpace\n공개/재생\nM\n마이크\n1\n~\n2\n~\n3\n~\n4\n~\n5\n평가\nEsc\n종료"
+      },
+      "late": {
+        "done": false,
+        "phase": null,
+        "statusRole": null,
+        "status": null,
+        "promisesInterval": false,
+        "showsServerError": false,
+        "retry": null,
+        "links": [
+          "/settings#audio"
+        ],
+        "calls": [
+          [
+            {
+              "word": "harbor",
+              "rating": 2,
+              "at": "2026-11-02T09:05:15.648Z",
+              "owner": "viewer-a"
+            },
+            {
+              "word": "lantern",
+              "rating": 3,
+              "at": "2026-11-02T09:05:15.713Z",
+              "owner": "viewer-a"
+            },
+            {
+              "word": "meadow",
+              "rating": 4,
+              "at": "2026-11-02T09:05:15.784Z",
+              "owner": "viewer-a"
+            }
+          ],
+          [
+            {
+              "word": "harbor",
+              "rating": 2,
+              "at": "2026-11-02T09:05:15.648Z",
+              "owner": "viewer-a"
+            },
+            {
+              "word": "lantern",
+              "rating": 3,
+              "at": "2026-11-02T09:05:15.713Z",
+              "owner": "viewer-a"
+            },
+            {
+              "word": "meadow",
+              "rating": 4,
+              "at": "2026-11-02T09:05:15.784Z",
+              "owner": "viewer-a"
+            }
+          ]
+        ],
+        "applyReview": 3,
+        "cacheCard": 3,
+        "enqueue": [
+          {
+            "word": "harbor",
+            "rating": 2,
+            "at": "2026-11-02T09:05:15.648Z"
+          },
+          {
+            "word": "lantern",
+            "rating": 3,
+            "at": "2026-11-02T09:05:15.713Z"
+          },
+          {
+            "word": "meadow",
+            "rating": 4,
+            "at": "2026-11-02T09:05:15.784Z"
+          }
+        ],
+        "queue": [],
+        "text": "학습\n1 / 1\norchard\nn.\nB1\n🐢\n뜻 보기\nSpace\nSpace\n공개/재생\nM\n마이크\n1\n~\n2\n~\n3\n~\n4\n~\n5\n평가\nEsc\n종료"
+      },
+      "studyCardStill": true,
+      "pageErrors": []
+    },
+    "unmount_late": {
+      "after": {
+        "done": false,
+        "phase": null,
+        "statusRole": null,
+        "status": null,
+        "promisesInterval": false,
+        "showsServerError": false,
+        "retry": null,
+        "links": [],
+        "calls": [
+          [
+            {
+              "word": "harbor",
+              "rating": 2,
+              "at": "2026-11-02T09:05:16.637Z",
+              "owner": "viewer-a"
+            },
+            {
+              "word": "lantern",
+              "rating": 3,
+              "at": "2026-11-02T09:05:16.693Z",
+              "owner": "viewer-a"
+            },
+            {
+              "word": "meadow",
+              "rating": 4,
+              "at": "2026-11-02T09:05:16.738Z",
+              "owner": "viewer-a"
+            }
+          ]
+        ],
+        "applyReview": 3,
+        "cacheCard": 3,
+        "enqueue": [
+          {
+            "word": "harbor",
+            "rating": 2,
+            "at": "2026-11-02T09:05:16.637Z"
+          },
+          {
+            "word": "lantern",
+            "rating": 3,
+            "at": "2026-11-02T09:05:16.693Z"
+          },
+          {
+            "word": "meadow",
+            "rating": 4,
+            "at": "2026-11-02T09:05:16.738Z"
+          }
+        ],
+        "queue": [],
+        "text": "unmounted"
+      },
+      "pageErrors": []
+    }
+  },
+  "pc": {
+    "1280": {
+      "overflow": {
+        "scrollW": 1280,
+        "clientW": 1280
+      },
+      "unconfirmed": {
+        "done": true,
+        "phase": null,
+        "statusRole": null,
+        "status": null,
+        "promisesInterval": true,
+        "showsServerError": false,
+        "retry": null,
+        "links": [
+          "/wordvault",
+          "/wordvault/browse",
+          "/library/scripts"
+        ],
+        "calls": [
+          [
+            {
+              "word": "harbor",
+              "rating": 2,
+              "at": "2026-11-02T09:05:17.324Z",
+              "owner": "viewer-a"
+            },
+            {
+              "word": "lantern",
+              "rating": 3,
+              "at": "2026-11-02T09:05:17.388Z",
+              "owner": "viewer-a"
+            },
+            {
+              "word": "meadow",
+              "rating": 4,
+              "at": "2026-11-02T09:05:17.440Z",
+              "owner": "viewer-a"
+            }
+          ]
+        ],
+        "applyReview": 3,
+        "cacheCard": 3,
+        "enqueue": [
+          {
+            "word": "harbor",
+            "rating": 2,
+            "at": "2026-11-02T09:05:17.324Z"
+          },
+          {
+            "word": "lantern",
+            "rating": 3,
+            "at": "2026-11-02T09:05:17.388Z"
+          },
+          {
+            "word": "meadow",
+            "rating": 4,
+            "at": "2026-11-02T09:05:17.440Z"
+          }
+        ],
+        "queue": [
+          {
+            "word": "lantern",
+            "owner": "viewer-a",
+            "rating": 3,
+            "at": "2026-11-02T09:05:17.388Z"
+          },
+          {
+            "word": "meadow",
+            "owner": "viewer-a",
+            "rating": 4,
+            "at": "2026-11-02T09:05:17.440Z"
+          }
+        ],
+        "text": "학습 완료\n오늘 잘 마쳤어요\n\n3개를 학습했어요. 방금 평가한 간격에 맞춰 다시 만나게 돼요.\n\n돌아가기\n내 단어 보기 →\n다른 글 살펴보기"
+      },
+      "shot_unconfirmed": {
+        "file": "pc-baseline-1280-unconfirmed.png",
+        "sha256": "8e2ce0043d9603b1b7415d80bfc273bfe275c070c8fb51479e8bba1d594562b1"
+      },
+      "pageErrors": []
+    },
+    "1440": {
+      "overflow": {
+        "scrollW": 1440,
+        "clientW": 1440
+      },
+      "unconfirmed": {
+        "done": true,
+        "phase": null,
+        "statusRole": null,
+        "status": null,
+        "promisesInterval": true,
+        "showsServerError": false,
+        "retry": null,
+        "links": [
+          "/wordvault",
+          "/wordvault/browse",
+          "/library/scripts"
+        ],
+        "calls": [
+          [
+            {
+              "word": "harbor",
+              "rating": 2,
+              "at": "2026-11-02T09:05:18.048Z",
+              "owner": "viewer-a"
+            },
+            {
+              "word": "lantern",
+              "rating": 3,
+              "at": "2026-11-02T09:05:18.142Z",
+              "owner": "viewer-a"
+            },
+            {
+              "word": "meadow",
+              "rating": 4,
+              "at": "2026-11-02T09:05:18.216Z",
+              "owner": "viewer-a"
+            }
+          ]
+        ],
+        "applyReview": 3,
+        "cacheCard": 3,
+        "enqueue": [
+          {
+            "word": "harbor",
+            "rating": 2,
+            "at": "2026-11-02T09:05:18.048Z"
+          },
+          {
+            "word": "lantern",
+            "rating": 3,
+            "at": "2026-11-02T09:05:18.142Z"
+          },
+          {
+            "word": "meadow",
+            "rating": 4,
+            "at": "2026-11-02T09:05:18.216Z"
+          }
+        ],
+        "queue": [
+          {
+            "word": "lantern",
+            "owner": "viewer-a",
+            "rating": 3,
+            "at": "2026-11-02T09:05:18.142Z"
+          },
+          {
+            "word": "meadow",
+            "owner": "viewer-a",
+            "rating": 4,
+            "at": "2026-11-02T09:05:18.216Z"
+          }
+        ],
+        "text": "학습 완료\n오늘 잘 마쳤어요\n\n3개를 학습했어요. 방금 평가한 간격에 맞춰 다시 만나게 돼요.\n\n돌아가기\n내 단어 보기 →\n다른 글 살펴보기"
+      },
+      "shot_unconfirmed": {
+        "file": "pc-baseline-1440-unconfirmed.png",
+        "sha256": "536f6f094ed351b631f013a44ec50b6bae48b0003a2167166834331349235da0"
+      },
+      "pageErrors": []
+    }
+  },
+  "at": "2026-11-02T09:05:19.474Z"
+}
