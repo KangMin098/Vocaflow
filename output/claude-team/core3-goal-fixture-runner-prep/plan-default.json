@@ -1,0 +1,35 @@
+{
+  "contract": "CORE3-GOAL-FIXTURE-LIVE-RUNNER-PREP-20261102 v1",
+  "status": "EXTERNAL_DECISION",
+  "scope_sha256": "ae1e699ac42597e50bf99fa2eb173131d21971b3e9cc7dbaf1cb70946efbd09b",
+  "flow": [
+    "A: login, then B: login in a separate context; each signed-in user.id is read in memory from the app normal sign-in response (/auth/v1/token?grant_type=password) and must equal expected_identity A/B exactly before the first mutation, else STOP_IDENTITY_MISMATCH (no retry, no extra login, token/body never logged)",
+    "A: /library/scripts -> create goal (extra row) -> confirm the saved goal is listed",
+    "A: /practice/article/<one eligible article> -> picker shows exactly one goal option with revision 1 -> select it -> 「이대로 연습 시작」",
+    "A: pick one choice on the first item -> 「제출」 once -> feedback with article-goal-attribution and article-receipt-link (/practice/receipt/<attemptId>)",
+    "A: open receipt -> receipt-ready -> reload -> receipt-ready, same attemptId",
+    "B: (already signed in) open the same /practice/receipt/<attemptId> -> receipt-not-found"
+  ],
+  "budget": {
+    "A": {
+      "attempts": 1,
+      "bound_attempts": 1,
+      "receipts": 1,
+      "goal_rows": 1,
+      "article_texts": 0,
+      "funnel_events": 0
+    },
+    "B": {
+      "attempts": 0,
+      "bound_attempts": 0,
+      "receipts": 0,
+      "goal_rows": 0,
+      "article_texts": 0,
+      "funnel_events": 0
+    }
+  },
+  "gate": {
+    "stop": "NOT_EXECUTED_DEFAULT",
+    "problems": []
+  }
+}
