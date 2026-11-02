@@ -138,7 +138,7 @@ export function ComponentVideo({ video, maxWidth, className, posterFallback }: C
             onPlaying={onPlay}
             onEnded={onEnded}
             onError={onVideoFailure}
-            className={`h-full w-full${playbackFailed ? ' lg:hidden' : ''}`}
+            className={`h-full w-full focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[var(--p)]${playbackFailed ? ' lg:hidden' : ''}`}
           >
             {/*
               ⚠️ **`default` 를 걸지 않는다.** 우리 영상에는 자막이 **화면에 구워져 있다**

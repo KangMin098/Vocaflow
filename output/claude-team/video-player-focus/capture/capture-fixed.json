@@ -11,12 +11,12 @@
       "outline": {
         "style": "solid",
         "width": "2px",
-        "offset": "2px",
-        "color": "rgb(113, 75, 208)",
+        "offset": "-2px",
+        "color": "rgb(84, 47, 156)",
         "matchesFocusVisible": true,
         "parentOverflow": "hidden",
-        "clippedByParent": true,
-        "visibleOutline": false
+        "clippedByParent": false,
+        "visibleOutline": true
       },
       "pausedAfterSpace": true,
       "overflow": false,
@@ -37,12 +37,12 @@
       "outline": {
         "style": "solid",
         "width": "2px",
-        "offset": "2px",
-        "color": "rgb(113, 75, 208)",
+        "offset": "-2px",
+        "color": "rgb(84, 47, 156)",
         "matchesFocusVisible": true,
         "parentOverflow": "hidden",
-        "clippedByParent": true,
-        "visibleOutline": false
+        "clippedByParent": false,
+        "visibleOutline": true
       },
       "pausedAfterSpace": true,
       "overflow": false,
