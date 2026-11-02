@@ -6,11 +6,12 @@
 import assert from 'node:assert/strict'
 import { after, before, test } from 'node:test'
 import fs from 'node:fs'
+import os from 'node:os'
 import path from 'node:path'
 import { createRequire } from 'node:module'
 import { fileURLToPath } from 'node:url'
 
-import { createBrowserDriver, deriveStatusActionId, parseFlight } from '../lib/driver.mjs'
+import { createBrowserDriver, findNamedActionId, parseFlight } from '../lib/driver.mjs'
 import { runFlow } from '../lib/flow.mjs'
 import { containsSecretLike } from '../lib/guards.mjs'
 import { IDS, startFixture } from './fixture-app.mjs'
@@ -33,8 +34,25 @@ async function run(o = {}) {
   const f = await startFixture(o)
   fx.push(f)
   const d = createBrowserDriver({ chromium, appOrigin: f.appOrigin, supabaseOrigin: f.sbOrigin, accounts: f.accounts, timeoutMs: 8000, sourceActual: async () => ({ commit: manifest.commit, files: manifest.files }) })
+  Object.assign(d, hooks())
   const r = await runFlow(d, cfg)
   return { r, f }
+}
+/** run 2 이후 flow 가 요구하는 훅 — 서버 증명(대역: 이름 id 그대로) · wx 소비 표식 · 종료 기록. 실행마다 새 임시 폴더 */
+function hooks() {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 't0384-d-'))
+  return {
+    serverProof: async () => ({ ok: true, problems: [], actionIds: { ...IDS }, probe: { requests: 1, status: 200, setCookies: 0 } }),
+    consumeAttempt: async () => {
+      try {
+        fs.writeFileSync(path.join(dir, 'attempt-consumed.json'), '{}', { flag: 'wx' })
+        return true
+      } catch {
+        return false
+      }
+    },
+    recordTerminal: async (rec) => fs.writeFileSync(path.join(dir, 'attempt-terminal.json'), JSON.stringify(rec), { flag: 'wx' }),
+  }
 }
 const rows = (f, who) => f.ledgerRows().find((x) => x.who === who)?.n ?? 0
 
@@ -85,14 +103,17 @@ test('로그인 실패 — 쓰기 전 정지(재시도 없음)', async () => {
   const f = await startFixture()
   fx.push(f)
   const d = createBrowserDriver({ chromium, appOrigin: f.appOrigin, supabaseOrigin: f.sbOrigin, accounts: { A: { email: 'a@qa.test', password: 'wrong' } }, timeoutMs: 3000, sourceActual: async () => ({ commit: manifest.commit, files: manifest.files }) })
+  Object.assign(d, hooks())
   const r = await runFlow(d, cfg)
   assert.equal(r.stopReason, 'login_a_failed')
   assert.equal(r.counters.logins.A, 1)
 }, { timeout: 60_000 })
 
-test('상태 액션 id — 관측 id 와 같은 청크의 남은 하나일 때만 · 모호하면 null · 응답 줄 해석', () => {
-  assert.equal(deriveStatusActionId([`x("${IDS.load}") y("${IDS.append}") z("${IDS.status}")`, `w("${'d'.repeat(40)}")`], IDS.load, IDS.append), IDS.status)
-  assert.equal(deriveStatusActionId([`x("${IDS.load}") y("${IDS.append}") z("${IDS.status}") q("${'e'.repeat(40)}")`], IDS.load, IDS.append), null)
+test('상태 액션 id — 같은 빌드 라벨의 이름으로만(남은 hex 추측 없음) · 응답 줄 해석', () => {
+  const label = (m) => `/* __next_internal_action_entry_do_not_use__ ${JSON.stringify(m)} */`
+  assert.equal(findNamedActionId(label({ [IDS.load]: 'loadReadingGoalsAction', [IDS.status]: 'readingGoalStatusAction' }), 'readingGoalStatusAction'), IDS.status)
+  assert.equal(findNamedActionId(label({ [IDS.status]: 'readingGoalStatusAction', ['e'.repeat(40)]: 'readingGoalStatusAction' }), 'readingGoalStatusAction'), null)
+  assert.equal(findNamedActionId(`x("${IDS.load}") y("${IDS.append}") z("${IDS.status}")`, 'readingGoalStatusAction'), null)
   assert.deepEqual(parseFlight('0:{"a":"$@1"}\n1:{"status":"absent","ownerId":"x"}\n'), { status: 'absent', ownerId: 'x' })
   assert.equal(parseFlight('garbage'), null)
 })
