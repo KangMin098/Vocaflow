@@ -306,6 +306,9 @@ export function DiagnosticClient({
   const [confidence, setConfidence] = useState<number | null>(null)
   const [interests, setInterests] = useState<string[]>([])
   const [recommendations, setRecommendations] = useState<Recommendation[]>([])
+  /** 관심 분야 추천 다시 읽기(T-0437) — 마지막 누름의 응답만 받는다. 실패하면 이전 목록을 두고 안내만 */
+  const interestReq = useRef(0)
+  const [interestFailed, setInterestFailed] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [lastLevel, setLastLevel] = useState<{ level: number; when: string } | null>(null)
   const [infoTest, setInfoTest] = useState<TestInfo | null>(null)
@@ -314,6 +317,9 @@ export function DiagnosticClient({
   /** 지금 결과를 만든 문항 · 응답 묶음(T-0332) — 결과로 넘어갈 때만 채우고, 새 시작 · 재개가 받아들여지면 비운다 */
   const [resultSource, setResultSource] = useState<{ key: number; questions: Question[]; responses: Response[] } | null>(null)
   const resultSeq = useRef(0)
+  /** 늦게 온 관심 분야 응답이 결과 화면을 떠난 뒤 화면을 바꾸지 않게 지금 phase 를 본다 */
+  const phaseRef = useRef<Phase>(phase)
+  phaseRef.current = phase
 
   // V-Level 정의(SSoT) — 결과 평가 + 레벨 안내에 사용
   useEffect(() => {
@@ -724,8 +730,34 @@ export function DiagnosticClient({
     return (data ?? []) as Recommendation[]
   }
 
-  async function fetchRecommendations(userId: string, selectedInterests: string[]) {
-    setRecommendations(await loadRecommendations(userId, selectedInterests))
+  /**
+   * 관심 분야를 바꿀 때의 추천 다시 읽기(T-0437).
+   * - 누를 때마다 세대를 하나 올리고, 응답은 마지막 세대이고 아직 결과 화면일 때만 받는다(늦은 [A] 가 [A,B] 를 덮지 않는다).
+   * - rpc 오류 · 거부는 「추천 없음」이 아니다 — 이전 목록을 그대로 두고 안내만 한다. 자동 재시도 없음.
+   */
+  async function refreshInterestRecommendations(selectedInterests: string[]) {
+    const my = ++interestReq.current
+    const current = () => my === interestReq.current && phaseRef.current === 'results'
+    let recs: Recommendation[] | null = null
+    try {
+      const { data: userData } = await supabase.auth.getUser()
+      const userId = userData.user?.id
+      if (!userId) return
+      const { data, error: recErr } = await supabase.rpc('recommend_word_sets_for_user', {
+        p_user_id: userId,
+        p_interests: selectedInterests.length > 0 ? selectedInterests : undefined,
+      })
+      if (!recErr) recs = (data ?? []) as Recommendation[]
+    } catch {
+      recs = null
+    }
+    if (!current()) return
+    if (recs === null) {
+      setInterestFailed(true)
+      return
+    }
+    setInterestFailed(false)
+    setRecommendations(recs)
   }
 
   /**
@@ -775,10 +807,7 @@ export function DiagnosticClient({
       ? interests.filter((i) => i !== key)
       : [...interests, key]
     setInterests(next)
-    void (async () => {
-      const { data: userData } = await supabase.auth.getUser()
-      if (userData.user?.id) await fetchRecommendations(userData.user.id, next)
-    })()
+    void refreshInterestRecommendations(next)
   }
 
   // ── Render ──
@@ -1409,6 +1438,11 @@ export function DiagnosticClient({
               )
             })}
           </div>
+          {interestFailed && (
+            <p role="status" className="mt-3 break-keep font-body text-[13px] text-[var(--t2)]" data-testid="diag-interest-failed">
+              관심 분야 추천을 불러오지 못했어요. 지금 보이는 단어장은 이전 선택 기준이에요.
+            </p>
+          )}
         </section>
       )}
 
