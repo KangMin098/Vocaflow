@@ -117,7 +117,9 @@ test('F01: missing / wrong / look-alike origin stops before credentials or marke
 })
 
 // fake browser: records fills and whether credentials were requested
-function fakePw({ loginLandsAt = 'http://localhost:3000/login', afterLogin = 'http://localhost:3000/hub', navOff = false, listCounts = [1] } = {}) {
+function fakePw({ loginLandsAt = 'http://localhost:3000/login', afterLogin = 'http://localhost:3000/hub', navOff = false, listCounts = [1], uids = null } = {}) {
+  const ids = uids ?? [aScope.expected_identity.A_user_id, aScope.expected_identity.B_user_id]
+  let logins = 0
   const rec = { fills: 0, creds: 0, clicks: [], listReads: 0 }
   let url = 'about:blank', routeFn = null
   const loc = (name) => ({
@@ -131,6 +133,7 @@ function fakePw({ loginLandsAt = 'http://localhost:3000/login', afterLogin = 'ht
       if (navOff && routeFn) await routeFn({ request: () => ({ url: () => 'http://evil.example/', isNavigationRequest: () => true }), abort: () => {}, continue: () => {} })
       url = p === '/login' ? loginLandsAt : target
     },
+    waitForResponse: async () => { const id = ids[logins++]; return id === undefined ? null : { ok: () => true, json: async () => ({ access_token: 'secret', user: id ? { id } : {} }) } },
     url: () => url, fill: async () => { rec.fills++ }, click: async () => {}, waitForURL: async () => { url = afterLogin },
     locator: loc, getByRole: (r, o) => loc(r + ':' + (o?.name ?? '')), reload: async () => {},
   }
@@ -138,7 +141,7 @@ function fakePw({ loginLandsAt = 'http://localhost:3000/login', afterLogin = 'ht
   return { pw, rec, loadCreds: () => { rec.creds++; return { email: 'e', password: 'p' } } }
 }
 const noWait = (read, ok) => R.waitFor(read, ok, { timeoutMs: 1000, stepMs: 250, sleep: async () => {} })
-const run = (f) => R.journey({ pw: f.pw, baseURL: 'http://localhost:3000', loadCreds: f.loadCreds, articleId: ART, log: () => {}, wait: noWait })
+const run = (f, expectedIdentity = aScope.expected_identity) => R.journey({ pw: f.pw, baseURL: 'http://localhost:3000', loadCreds: f.loadCreds, expectedIdentity, articleId: ART, log: () => {}, wait: noWait })
 const confirms = (f) => f.rec.clicks.filter((c) => c.endsWith('button:저장')).length
 
 test('F01: login page redirected off-origin or off-path stops before credential read/fill', async () => {
@@ -201,4 +204,34 @@ test('F03: never confirmed within the bound → STOP_AMBIGUOUS_SUBMIT, no resend
   const r = await run(f)
   assert.equal(r.stop, 'STOP_AMBIGUOUS_SUBMIT'); assert.equal(confirms(f), 1)
   assert.equal((await run(fakePw({ listCounts: [2] }))).stop, 'STOP_GOAL_MISMATCH')
+})
+
+// ── T-0514 R3: F02 signed-in identity from the normal login response, checked before the first mutation ──
+const C_UID = '99999999-8888-7777-6666-555555555555'
+const mutations = (f) => f.rec.clicks.filter((c) => c.endsWith('button:저장') || c.endsWith('button:이 목표 저장하기') || c.endsWith('button:제출')).length
+const idCase = async (uids, problem) => {
+  const f = fakePw({ uids })
+  const r = await run(f)
+  assert.equal(r.stop, 'STOP_IDENTITY_MISMATCH'); assert.deepEqual(r.problems, [problem]); assert.equal(mutations(f), 0)
+  assert.ok(!JSON.stringify(r).includes('secret'))
+}
+test('R3: swapped A/B credentials stop before any goal Confirm or submit', async () => {
+  await idCase([aScope.expected_identity.B_user_id, aScope.expected_identity.A_user_id], 'A_login_user_swapped')
+  await idCase([aScope.expected_identity.A_user_id, aScope.expected_identity.A_user_id], 'B_login_user_swapped')
+})
+test('R3: unknown third user C stops before any mutation (A slot and B slot)', async () => {
+  await idCase([C_UID, aScope.expected_identity.B_user_id], 'A_login_user_unexpected')
+  await idCase([aScope.expected_identity.A_user_id, C_UID], 'B_login_user_unexpected')
+})
+test('R3: missing response / missing user id / missing expected identity stop before any mutation', async () => {
+  await idCase([], 'A_login_user_unknown')
+  await idCase([''], 'A_login_user_unknown')
+  const f = fakePw()
+  const r = await run(f, null)
+  assert.equal(r.stop, 'STOP_IDENTITY_MISMATCH'); assert.equal(f.rec.creds, 0); assert.equal(mutations(f), 0)
+})
+test('R3: correct A then B identity proceeds to the goal step', async () => {
+  const f = fakePw()
+  const r = await run(f)
+  assert.notEqual(r.stop, 'STOP_IDENTITY_MISMATCH'); assert.equal(f.rec.clicks.filter((c) => c.endsWith('button:저장')).length, 1)
 })

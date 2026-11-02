@@ -27,11 +27,12 @@
     "uncertain_outcome": "if the save shows no appended/replayed result, do NOT click again; use only the screen's own 「저장됐는지 확인」 status-by-key check (read-only); still unknown = STOP_AMBIGUOUS_SUBMIT"
   },
   "flow": [
-    "A: login -> /library/scripts -> create goal (extra row) -> confirm the saved goal is listed",
+    "A: login, then B: login in a separate context; each signed-in user.id is read in memory from the app normal sign-in response (/auth/v1/token?grant_type=password) and must equal expected_identity A/B exactly before the first mutation, else STOP_IDENTITY_MISMATCH (no retry, no extra login, token/body never logged)",
+    "A: /library/scripts -> create goal (extra row) -> confirm the saved goal is listed",
     "A: /practice/article/<one eligible article> -> picker shows exactly one goal option with revision 1 -> select it -> 「이대로 연습 시작」",
     "A: pick one choice on the first item -> 「제출」 once -> feedback with article-goal-attribution and article-receipt-link (/practice/receipt/<attemptId>)",
     "A: open receipt -> receipt-ready -> reload -> receipt-ready, same attemptId",
-    "B: separate context, login -> open the same /practice/receipt/<attemptId> -> receipt-not-found"
+    "B: (already signed in) open the same /practice/receipt/<attemptId> -> receipt-not-found"
   ],
   "write_budget_upper_bounds": {
     "A": { "reading_goal_revision INSERT": 1, "csat_item_attempts INSERT": 1, "csat_item_attempts UPDATE goal_id/goal_revision on that same row": 1, "article_practice_receipt INSERT": 1, "texts / library / profile / FSRS / vocab / other app tables": 0 },

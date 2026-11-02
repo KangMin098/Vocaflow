@@ -47,7 +47,7 @@ if (cmd === 'plan') {
     }
     const steps = []
     const pw = await import('@playwright/test')
-    const j = await journey({ pw, baseURL: arg('--base-url'), loadCreds, articleId: arg('--article'), log: (s) => steps.push(s) })
+    const j = await journey({ pw, baseURL: arg('--base-url'), loadCreds, expectedIdentity: JSON.parse(scopeBytes.toString('utf8')).expected_identity, articleId: arg('--article'), log: (s) => steps.push(s) })
     const r = finalize(j, null) // after counts come later via `check`; never a full PASS here
     writeFileSync(resolve(dir, 'live-run.redacted.json'), JSON.stringify(redact({ contract: CONTRACT, steps, result: r }), null, 2) + '\n')
     console.log(JSON.stringify(redact(r))); process.exitCode = r.stop ? 1 : 3

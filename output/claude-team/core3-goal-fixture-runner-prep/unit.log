@@ -1,29 +1,33 @@
-✔ default: no execute flag -> NOT_EXECUTED_DEFAULT before anything (2.086ms)
-✔ default CLI plan performs no live work and exits 0 (194.8654ms)
-✔ execute CLI refuses the shipped EXTERNAL_DECISION scope (exit 2), even with its exact sha (1436.256ms)
-✔ real source pins match the pinned commit bytes; any change stops (2324.2799ms)
-✔ scope binding hashes raw file bytes: re-serialized or wrong sha stops (2828.4003ms)
-✔ an APPROVED scope must still bind the exact T-0509 scope sha (2450.1309ms)
-✔ T-0509 packet unchanged: scope file and packet.mjs hashes (0.5086ms)
-✔ budget: exactly one goal + attempt + bound + receipt for A, nothing for B (0.567ms)
-✔ goal pick: exactly one own revision-1 goal plus none, else STOP_GOAL_MISMATCH (0.3533ms)
-✔ receipt href and error classification (0.4197ms)
-✔ selectors exist verbatim in pinned app source (927.6524ms)
-✔ journey refuses ineligible material before launching a browser (0.8591ms)
-✔ redaction removes uuid, email, jwt (0.6463ms)
-✔ F01: missing / wrong / look-alike origin stops before credentials or marker (8231.9175ms)
-✔ F01: login page redirected off-origin or off-path stops before credential read/fill (2.7344ms)
-✔ F01: post-login landing off-origin stops before any goal click (0.6804ms)
-✔ F02: preflight missing/stale/foreign/mismatched stops before credentials and one-use claim (14980.192ms)
-✔ F02: one-use — second execute with the same approval stops (2677.7539ms)
-✔ F02: a run result is never a full PASS; missing after rows are reported unverified (0.8028ms)
-✔ F03: list empty right after Confirm then 1 → proceeds; exactly one Confirm click (1.0698ms)
-✔ F03: never confirmed within the bound → STOP_AMBIGUOUS_SUBMIT, no resend; two goals → goal mismatch (0.81ms)
-ℹ tests 21
+✔ default: no execute flag -> NOT_EXECUTED_DEFAULT before anything (2.1336ms)
+✔ default CLI plan performs no live work and exits 0 (89.2144ms)
+✔ execute CLI refuses the shipped EXTERNAL_DECISION scope (exit 2), even with its exact sha (1237.9861ms)
+✔ real source pins match the pinned commit bytes; any change stops (1855.7472ms)
+✔ scope binding hashes raw file bytes: re-serialized or wrong sha stops (1622.8705ms)
+✔ an APPROVED scope must still bind the exact T-0509 scope sha (1566.2478ms)
+✔ T-0509 packet unchanged: scope file and packet.mjs hashes (0.7149ms)
+✔ budget: exactly one goal + attempt + bound + receipt for A, nothing for B (0.8044ms)
+✔ goal pick: exactly one own revision-1 goal plus none, else STOP_GOAL_MISMATCH (0.5284ms)
+✔ receipt href and error classification (0.4956ms)
+✔ selectors exist verbatim in pinned app source (612.5112ms)
+✔ journey refuses ineligible material before launching a browser (0.4092ms)
+✔ redaction removes uuid, email, jwt (0.513ms)
+✔ F01: missing / wrong / look-alike origin stops before credentials or marker (7054.8263ms)
+✔ F01: login page redirected off-origin or off-path stops before credential read/fill (3.3399ms)
+✔ F01: post-login landing off-origin stops before any goal click (0.8677ms)
+✔ F02: preflight missing/stale/foreign/mismatched stops before credentials and one-use claim (12617.4719ms)
+✔ F02: one-use — second execute with the same approval stops (1766.7751ms)
+✔ F02: a run result is never a full PASS; missing after rows are reported unverified (0.3554ms)
+✔ F03: list empty right after Confirm then 1 → proceeds; exactly one Confirm click (0.7586ms)
+✔ F03: never confirmed within the bound → STOP_AMBIGUOUS_SUBMIT, no resend; two goals → goal mismatch (0.5214ms)
+✔ R3: swapped A/B credentials stop before any goal Confirm or submit (0.4561ms)
+✔ R3: unknown third user C stops before any mutation (A slot and B slot) (0.3061ms)
+✔ R3: missing response / missing user id / missing expected identity stop before any mutation (0.2147ms)
+✔ R3: correct A then B identity proceeds to the goal step (0.2665ms)
+ℹ tests 25
 ℹ suites 0
-ℹ pass 21
+ℹ pass 25
 ℹ fail 0
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 36232.5743
+ℹ duration_ms 28546.7141

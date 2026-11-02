@@ -147,8 +147,25 @@ export function redact(v) {
  * The one-shot journey. `pw` = injected playwright module, `creds` = { A:{email,password}, B:{...} }, `log(step)` records.
  * No retries anywhere: every unexpected state returns a stop immediately.
  */
-export async function journey({ pw, baseURL, loadCreds, articleId, log, wait = waitFor }) {
+export const TOKEN_URL = /\/auth\/v1\/token\?grant_type=password(&|$)/
+/** user.id from the sign-in response JSON; null when missing/unreadable. Token and body are never returned or logged. */
+export async function loginUserId(resp) {
+  if (!resp || !resp.ok?.()) return null
+  try { const id = (await resp.json())?.user?.id; return typeof id === 'string' && id ? id : null } catch { return null }
+}
+/** the signed-in account must be exactly the approved one for this context; the other approved id is a swap */
+export function checkLoginIdentity(expected, who, uid) {
+  const want = expected?.[`${who}_user_id`]
+  if (!want || !expected?.A_user_id || !expected?.B_user_id || expected.A_user_id === expected.B_user_id) return { stop: STOPS.IDENTITY, problems: ['expected_identity_missing'] }
+  if (!uid) return { stop: STOPS.IDENTITY, problems: [`${who}_login_user_unknown`] }
+  if (uid !== want) return { stop: STOPS.IDENTITY, problems: [Object.values(expected).includes(uid) ? `${who}_login_user_swapped` : `${who}_login_user_unexpected`] }
+  return { stop: null, problems: [] }
+}
+
+export async function journey({ pw, baseURL, loadCreds, expectedIdentity, articleId, log, wait = waitFor }) {
   if (!ELIGIBLE_ARTICLES.includes(articleId)) return { stop: STOPS.MATERIAL, problems: ['article_not_eligible'] }
+  const pre = checkLoginIdentity(expectedIdentity, 'A', expectedIdentity?.A_user_id)
+  if (pre.stop) return pre
   const offOrigin = []
   const browser = await pw.chromium.launch()
   const blocked = { A: 0, B: 0 }
@@ -168,7 +185,12 @@ export async function journey({ pw, baseURL, loadCreds, articleId, log, wait = w
     const c = loadCreds(who) // credentials read only here, after the origin/redirect check
     await page.fill(SEL.loginEmail, c.email)
     await page.fill(SEL.loginPassword, c.password)
+    // the app's own password sign-in response (supabase-js -> /auth/v1/token?grant_type=password); user.id kept in memory only
+    const tokenResp = page.waitForResponse((r) => TOKEN_URL.test(r.url()) && r.request().method() === 'POST', { timeout: 20_000 }).catch(() => null)
     await page.click(SEL.loginSubmit)
+    const uid = await loginUserId(await tokenResp)
+    const id = checkLoginIdentity(expectedIdentity, who, uid)
+    if (id.stop) return id
     await page.waitForURL((u) => !u.pathname.startsWith('/login'), { timeout: 20_000 })
     if (offOrigin.length || !sameOrigin(page.url(), baseURL)) return { stop: STOPS.SCOPE, problems: ['post_login_off_origin'] }
     return null
@@ -177,6 +199,10 @@ export async function journey({ pw, baseURL, loadCreds, articleId, log, wait = w
     const a = await (await ctxFor('A')).newPage()
     const la = await login(a, 'A'); if (la) return { ...la, blocked }
     log('A_login')
+    // B signs in (separate context) and is identity-checked BEFORE the first mutation (goal create)
+    const b = await (await ctxFor('B')).newPage()
+    const lb = await login(b, 'B'); if (lb) return { ...lb, blocked }
+    log('B_login')
     await a.goto('/library/scripts')
     await a.locator(SEL.goalsSection).first().waitFor()
     await a.getByRole(SEL.goalDraft.role, { name: SEL.goalDraft.name }).click()
@@ -205,9 +231,6 @@ export async function journey({ pw, baseURL, loadCreds, articleId, log, wait = w
     await a.reload()
     await a.locator(SEL.receiptReady).waitFor(); log('A_receipt_ready_after_reload')
 
-    const b = await (await ctxFor('B')).newPage()
-    const lb = await login(b, 'B'); if (lb) return { ...lb, blocked }
-    log('B_login')
     await b.goto(`/practice/receipt/${attemptId}`)
     const bState = (await b.locator(SEL.receiptNotFound).count()) === 1 && (await b.locator(SEL.receiptReady).count()) === 0 ? 'not_found' : 'visible_or_other'
     const iso = checkIsolation({ state: bState })
