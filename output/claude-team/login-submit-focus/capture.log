@@ -1,0 +1,16 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+◇ injected env (0) from ..\..\.env.local // tip: ⌘ multiple files { path: ['.env.local', '.env'] }
+◇ injected env (0) from .env.local // tip: ⌘ custom filepath { path: '/custom/path/.env' }
+
+[7m[1m[36m RUN [39m[22m[27m [36mv1.6.1[39m [90mD:/workspace/vocaflow-login-submit-focus/apps/web[39m
+
+[90mstdout[2m | src/app/(auth)/login/__tests__/login-submit-focus.test.tsx[22m[39m
+MEASURED {"error:focus-after-error":{"tag":"BUTTON","type":"submit","text":"로그인","h":48,"w":374,"outline":"solid 3px"},"reject:focus-after-error":{"tag":"BUTTON","type":"submit","text":"로그인","h":48,"w":374,"outline":"solid 2px"},"signup-link":{"tag":"A","type":null,"text":"회원가입","h":44,"w":56,"outline":"solid 2px"}}
+
+ [32m✓[39m src/app/(auth)/login/__tests__/login-submit-focus.test.tsx [2m ([22m[2m6 tests[22m[2m)[22m[33m 4815[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m6 passed[39m[22m[90m (6)[39m
+[2m   Start at [22m 18:53:31
+[2m   Duration [22m 6.46s[2m (transform 57ms, setup 0ms, collect 535ms, tests 4.82s, environment 0ms, prepare 194ms)[22m
+

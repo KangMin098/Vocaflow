@@ -8,7 +8,7 @@
 import { AlertCircle, ArrowRight, Lock, Mail } from 'lucide-react'
 import Link from 'next/link'
 import { useRouter, useSearchParams } from 'next/navigation'
-import { Suspense, useState } from 'react'
+import { Suspense, useEffect, useRef, useState } from 'react'
 
 import { Card } from '@/components/ui/Card'
 import { FormField } from '@/components/ui/FormField'
@@ -22,7 +22,12 @@ import {
 } from '@/lib/auth/errors'
 import { loginUrlWithReturn, resolveReturnTo } from '@/lib/auth/redirect'
 import { isValidEmail } from '@/lib/auth/validation'
+import { createClient as createAttemptClient } from '@supabase/supabase-js'
+
 import { createClient } from '@/lib/supabase/client'
+
+/** 계정 상태를 읽지 못함(T-0513) — 정지 · 해지와 다르다(확인하지 못했을 뿐) */
+const STATUS_UNVERIFIED_MESSAGE = '계정 상태를 지금 확인하지 못했어요. 잠시 뒤 다시 로그인해 주세요.'
 
 // ══════════════════════════════════════════════════════════════
 // Form — useSearchParams 를 쓰므로 Suspense 안쪽에 둔다
@@ -54,43 +59,126 @@ function LoginForm() {
 
   const passwordError = submitted && !password ? '비밀번호를 입력해주세요' : undefined
 
+  // 진행 중인 로그인 — 같은 프레임의 두 번째 Enter 는 loading state 가 바뀌기 전에 들어온다(T-0468)
+  const inflight = useRef(false)
+
+  // 상태 조회 실패 분기의 결속(T-0513 F01) — 이 화면의 수명 · 인증 세대. 조회가 걸린 사이 다른 탭에서 B 가 로그인하면
+  //   전역 signOut 이 B 를 내보냈다. 늦게 온 A 의 실패는 지금 신원 · 세대 · 수명이 그대로일 때만 처리한다.
+  const mountedRef = useRef(true)
+  const authGenRef = useRef(0)
+  useEffect(() => {
+    mountedRef.current = true
+    const { data } = createClient().auth.onAuthStateChange((event) => {
+      if (event !== 'INITIAL_SESSION' && event !== 'TOKEN_REFRESHED') authGenRef.current += 1
+    })
+    return () => {
+      mountedRef.current = false
+      data.subscription.unsubscribe()
+    }
+  }, [])
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
+    if (inflight.current) return
     setSubmitted(true)
     setAuthError(null)
 
     if (!email || !password || !isValidEmail(email)) return
 
+    inflight.current = true
     setLoading(true)
 
+    // 이 시도의 인증 세대 — 제출 시점에 고정한다. 그 뒤 공유 브라우저의 인증 사건(다른 탭 로그인 · 로그아웃)이 있으면 이 시도는 낡았다.
+    const generation = authGenRef.current
+    const current = () => mountedRef.current && authGenRef.current === generation
+    // 시도 전용 클라이언트(T-0513 계약 변경 2026-11-03) — 기억 저장소 · 자동 갱신 없음 · 주소 세션 감지 없음 · 공유 쿠키 없음.
+    //   로그인과 상태 확인을 여기서 먼저 한다. 확인되기 전에는 공유 브라우저 세션(다른 탭의 B 포함)을 바꾸지도 지우지도 않는다.
+    const attempt = createAttemptClient(
+      process.env.NEXT_PUBLIC_SUPABASE_URL!,
+      process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
+      { auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false } },
+    )
+    /**
+     * 실패 · 차단 — 시도 전용 세션만 정리한다. 공유 signOut 은 부르지 않는다.
+     * 시도 클라이언트의 signOut({ scope: 'local' }) 은 그 시도의 토큰으로 /logout?scope=local 을 한 번 부르고(그 세션만 끊긴다)
+     * 시도 클라이언트의 기억 저장소만 비운다 — 공유 쿠키 · 다른 탭의 B 는 건드리지 않는다.
+     */
+    const discardAttempt = async () => {
+      try {
+        await attempt.auth.signOut({ scope: 'local' })
+      } catch {
+        /* 시도 전용 기억 저장소 — 지우기 실패여도 공유 브라우저에는 실린 적이 없다 */
+      }
+    }
+
     try {
-      const supabase = createClient()
-      const { data, error } = await supabase.auth.signInWithPassword({
+      const { data, error } = await attempt.auth.signInWithPassword({
         email: email.trim(),
         password,
       })
 
       if (error) {
-        setAuthError(mapAuthError(error.message))
+        if (current()) setAuthError(mapAuthError(error.message))
+        return
+      }
+
+      // 로그인 응답에 신원 · 세션이 없으면 확인할 수 없다 — 공유 세션에 싣지 않는다
+      const owner = data.user?.id
+      const session = data.session
+      if (!owner || !session) {
+        await discardAttempt()
+        if (current()) setAuthError(STATUS_UNVERIFIED_MESSAGE)
         return
       }
 
       // ── 계정 상태 확인 — 정지·해지 계정은 자격증명이 맞아도 들여보내지 않는다 ──
       // (미들웨어도 매 요청 검사하지만, 여기서 막아야 사용자가 사유를 즉시 본다)
-      if (data.user) {
-        const { data: profile } = await supabase
+      // 상태를 읽지 못했으면(오류 · 예외) 들여보내지 않는다(T-0513) — 예전엔 오류를 버려 status=undefined 가 「사용 가능」으로
+      //   통과했다(fail-open). 정지 · 해지 문구는 쓰지 않는다(그건 확인된 사실일 때만). 다시 묻기(자동 재시도)는 없다.
+      let profile: unknown = null
+      let statusReadFailed = false
+      try {
+        const res = await attempt
           .from('user_profiles')
           .select('status')
-          .eq('user_id', data.user.id)
+          .eq('user_id', owner)
           .maybeSingle()
-
-        const status = (profile as { status?: string | null } | null)?.status
-        if (!isUsableAccount(status)) {
-          await supabase.auth.signOut()
-          setAuthError(blockedReasonCode(status) === 'deleted' ? DELETED_MESSAGE : SUSPENDED_MESSAGE)
-          return
-        }
+        profile = res.data
+        statusReadFailed = !!res.error
+      } catch {
+        statusReadFailed = true
       }
+      if (statusReadFailed) {
+        await discardAttempt()
+        // 낡은 시도(화면이 내려감 · 그 사이 다른 인증 사건)는 문구도 남기지 않는다
+        if (current()) setAuthError(STATUS_UNVERIFIED_MESSAGE)
+        return
+      }
+
+      const status = (profile as { status?: string | null } | null)?.status
+      if (!isUsableAccount(status)) {
+        await discardAttempt()
+        if (current()) setAuthError(blockedReasonCode(status) === 'deleted' ? DELETED_MESSAGE : SUSPENDED_MESSAGE)
+        return
+      }
+
+      // 확인된 세션만 공유 브라우저에 싣는다 — 기존 공유 클라이언트의 공개 API(setSession). 낡은 시도는 싣지도 이동하지도 않는다.
+      if (!current()) {
+        await discardAttempt()
+        return
+      }
+      // ⚠️ 여기서 시도 클라이언트를 signOut 하지 않는다 — 그 호출은 같은 세션을 서버에서 끊는다(auth-js _signOut 은 scope 와 무관하게
+      //   /logout 을 부른다). 시도 클라이언트는 기억 저장소 · 자동 갱신 없음이라 이 함수가 끝나면 버려진다.
+      const published = await createClient().auth.setSession({
+        access_token: session.access_token,
+        refresh_token: session.refresh_token,
+      })
+      if (published.error || published.data.session?.user?.id !== owner) {
+        if (current()) setAuthError(STATUS_UNVERIFIED_MESSAGE)
+        return
+      }
+      // setSession 자신의 SIGNED_IN 이 세대를 올린다 — 이 시도가 낸 사건이므로 화면 수명만 다시 본다
+      if (!mountedRef.current) return
 
       // 로그인 성공 → 복귀 경로 (next·returnTo·redirect 별칭 모두 수용, open redirect 차단)
       //
@@ -102,8 +190,10 @@ function LoginForm() {
       router.replace(resolveReturnTo(searchParams))
       router.refresh() // Server Component 재실행 (인증 컨텍스트 갱신)
     } catch (err) {
-      setAuthError(mapAuthError(err instanceof Error ? err.message : null))
+      await discardAttempt()
+      if (current()) setAuthError(mapAuthError(err instanceof Error ? err.message : null))
     } finally {
+      inflight.current = false
       setLoading(false)
     }
   }
@@ -121,7 +211,7 @@ function LoginForm() {
         </h1>
         <p className="font-body text-sm text-t2">
           처음 오셨나요?{' '}
-          <Link href={loginUrlWithReturn(resolveReturnTo(searchParams), '/signup')} className="font-semibold text-p underline-offset-4 hover:underline">
+          <Link href={loginUrlWithReturn(resolveReturnTo(searchParams), '/signup')} className="inline-flex min-h-[44px] items-center font-semibold text-p underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--p)]">
             회원가입
           </Link>
         </p>
@@ -192,8 +282,9 @@ function LoginForm() {
         {/* CTA */}
         <button
           type="submit"
-          disabled={loading}
-          className={`group relative mt-s-2 flex h-12 w-full items-center justify-center gap-s-2 rounded-md bg-p font-display text-sm font-semibold tracking-[-0.005em] text-[var(--on-p)] shadow-sm transition-all duration-normal hover:bg-p-hover hover:shadow-md active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60`}
+          // disabled 는 누른 버튼에서 키보드 초점을 빼앗아 body 로 떨어뜨린다(T-0468) — 중복 제출은 handleSubmit 의 inflight 가 막는다
+          aria-disabled={loading || undefined}
+          className={`group relative mt-s-2 flex h-12 w-full items-center justify-center gap-s-2 rounded-md bg-p font-display text-sm font-semibold tracking-[-0.005em] text-[var(--on-p)] shadow-sm transition-all duration-normal hover:bg-p-hover hover:shadow-md active:scale-[0.99] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--p)] aria-disabled:cursor-not-allowed aria-disabled:opacity-60`}
         >
           {loading ? (
             <>

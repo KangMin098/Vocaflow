@@ -1,0 +1,17 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+◇ injected env (0) from ..\..\.env.local // tip: ⌘ suppress logs { quiet: true }
+◇ injected env (0) from .env.local // tip: ◈ encrypted .env [www.dotenvx.com]
+
+[7m[1m[36m RUN [39m[22m[27m [36mv1.6.1[39m [90mD:/workspace/vocaflow-login-status-read/apps/web[39m
+
+[90mstdout[2m | src/app/(auth)/login/__tests__/login-submit-focus.test.tsx[22m[39m
+MEASURED {"error:focus-after-error":{"tag":"BUTTON","type":"submit","text":"로그인","h":48,"w":374,"outline":"solid 3px"},"reject:focus-after-error":{"tag":"BUTTON","type":"submit","text":"로그인","h":48,"w":374,"outline":"solid 2px"},"signup-link":{"tag":"A","type":null,"text":"회원가입","h":44,"w":56,"outline":"solid 2px"}}
+
+ [32m✓[39m src/app/(auth)/login/__tests__/login-submit-focus.test.tsx [2m ([22m[2m6 tests[22m [2m|[22m [33m1 skipped[39m[2m)[22m[33m 3607[2mms[22m[39m
+ [32m✓[39m src/app/(auth)/login/__tests__/login-status-read-failure.test.tsx [2m ([22m[2m5 tests[22m[2m)[22m[33m 4122[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m2 passed[39m[22m[90m (2)[39m
+[2m      Tests [22m [1m[32m10 passed[39m[22m[2m | [22m[33m1 skipped[39m[90m (11)[39m
+[2m   Start at [22m 23:33:46
+[2m   Duration [22m 10.84s[2m (transform 79ms, setup 1ms, collect 881ms, tests 7.73s, environment 0ms, prepare 379ms)[22m
+

@@ -1,0 +1,57 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+◇ injected env (0) from ..\..\.env.local // tip: ⌘ suppress logs { quiet: true }
+◇ injected env (0) from .env.local // tip: ◈ secrets for agents [www.dotenvx.com]
+
+[7m[1m[36m RUN [39m[22m[27m [36mv1.6.1[39m [90mD:/workspace/vocaflow-login-status-read/apps/web[39m
+
+ [33m❯[39m src/app/(auth)/login/__tests__/login-status-read-failure.test.tsx [2m ([22m[2m8 tests[22m [2m|[22m [31m2 failed[39m[2m)[22m[33m 5625[2mms[22m[39m
+[31m   [33m❯[31m src/app/(auth)/login/__tests__/login-status-read-failure.test.tsx[2m > [22m로그인 — 계정 상태 조회 실패는 들여보내지 않는다(마운트 · chromium · 실제 CSS)[2m > [22mF01 — A 의 상태 조회가 걸린 사이 다른 탭에서 B 로그인 → A 의 늦은 실패는 B 를 내보내지 않는다 · 문구 · 이동 없음[39m
+[31m     → expected 1 to be +0 // Object.is equality[39m
+[31m   [33m❯[31m src/app/(auth)/login/__tests__/login-status-read-failure.test.tsx[2m > [22m로그인 — 계정 상태 조회 실패는 들여보내지 않는다(마운트 · chromium · 실제 CSS)[2m > [22mF01 — 상태 조회가 걸린 사이 화면이 내려가면(언마운트) 늦은 실패는 아무것도 하지 않는다(signOut 0 · 이동 0)[39m
+[31m     → expected 1 to be +0 // Object.is equality[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[1m[7m Failed Tests 2 [27m[22m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/app/(auth)/login/__tests__/login-status-read-failure.test.tsx[2m > [22m로그인 — 계정 상태 조회 실패는 들여보내지 않는다(마운트 · chromium · 실제 CSS)[2m > [22mF01 — A 의 상태 조회가 걸린 사이 다른 탭에서 B 로그인 → A 의 늦은 실패는 B 를 내보내지 않는다 · 문구 · 이동 없음
+[31m[1mAssertionError[22m: expected 1 to be +0 // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 0[39m
+[31m+ 1[39m
+
+[36m [2m❯[22m src/app/(auth)/login/__tests__/login-status-read-failure.test.tsx:[2m228:23[22m[39m
+    [90m226| [39m    [35mconst[39m c [33m=[39m [35mawait[39m [34mcounts[39m(p)
+    [90m227| [39m    [34mexpect[39m(c[33m.[39mstatusReads)[33m.[39m[34mtoBe[39m([34m1[39m)
+    [90m228| [39m    [34mexpect[39m(c[33m.[39msignOut)[33m.[39m[34mtoBe[39m([34m0[39m)
+    [90m   | [39m                      [31m^[39m
+    [90m229| [39m    [34mexpect[39m([35mawait[39m p[33m.[39m[34mevaluate[39m(() [33m=>[39m (globalThis [35mas[39m unknown [35mas[39m { __curren…
+    [90m230| [39m    [34mexpect[39m(c[33m.[39mnav)[33m.[39m[34mtoEqual[39m([])
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/app/(auth)/login/__tests__/login-status-read-failure.test.tsx[2m > [22m로그인 — 계정 상태 조회 실패는 들여보내지 않는다(마운트 · chromium · 실제 CSS)[2m > [22mF01 — 상태 조회가 걸린 사이 화면이 내려가면(언마운트) 늦은 실패는 아무것도 하지 않는다(signOut 0 · 이동 0)
+[31m[1mAssertionError[22m: expected 1 to be +0 // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 0[39m
+[31m+ 1[39m
+
+[36m [2m❯[22m src/app/(auth)/login/__tests__/login-status-read-failure.test.tsx:[2m242:23[22m[39m
+    [90m240| [39m    [35mawait[39m p[33m.[39m[34mwaitForTimeout[39m([34m300[39m)
+    [90m241| [39m    [35mconst[39m c [33m=[39m [35mawait[39m [34mcounts[39m(p)
+    [90m242| [39m    [34mexpect[39m(c[33m.[39msignOut)[33m.[39m[34mtoBe[39m([34m0[39m)
+    [90m   | [39m                      [31m^[39m
+    [90m243| [39m    [34mexpect[39m(c[33m.[39mnav)[33m.[39m[34mtoEqual[39m([])
+    [90m244| [39m    [34mexpect[39m(errors)[33m.[39m[34mtoEqual[39m([])
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯[22m[39m
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m2 failed[39m[22m[2m | [22m[1m[32m6 passed[39m[22m[90m (8)[39m
+[2m   Start at [22m 23:53:59
+[2m   Duration [22m 7.45s[2m (transform 83ms, setup 0ms, collect 688ms, tests 5.63s, environment 0ms, prepare 238ms)[22m
+

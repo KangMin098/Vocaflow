@@ -1,0 +1,65 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+◇ injected env (0) from ..\..\.env.local // tip: ⌘ custom filepath { path: '/custom/path/.env' }
+◇ injected env (0) from .env.local // tip: ⌘ enable debugging { debug: true }
+
+[7m[1m[36m RUN [39m[22m[27m [36mv1.6.1[39m [90mD:/workspace/vocaflow-login-status-read/apps/web[39m
+
+ [33m❯[39m src/app/(auth)/login/__tests__/login-status-read-failure.test.tsx [2m ([22m[2m5 tests[22m [2m|[22m [31m2 failed[39m[2m)[22m[33m 4836[2mms[22m[39m
+[31m   [33m❯[31m src/app/(auth)/login/__tests__/login-status-read-failure.test.tsx[2m > [22m로그인 — 계정 상태 조회 실패는 들여보내지 않는다(마운트 · chromium · 실제 CSS)[2m > [22m상태 조회 error → 이동 없음 · signOut 1회 · 「확인하지 못했어요」 문구(정지 · 해지 문구 아님)[39m
+[31m     → expected [ Array(2) ] to deeply equal [][39m
+[31m   [33m❯[31m src/app/(auth)/login/__tests__/login-status-read-failure.test.tsx[2m > [22m로그인 — 계정 상태 조회 실패는 들여보내지 않는다(마운트 · chromium · 실제 CSS)[2m > [22m상태 조회 throw → 이동 없음 · signOut 1회 · 「확인하지 못했어요」 문구(정지 · 해지 문구 아님)[39m
+[31m     → expected +0 to be 1 // Object.is equality[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[1m[7m Failed Tests 2 [27m[22m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/app/(auth)/login/__tests__/login-status-read-failure.test.tsx[2m > [22m로그인 — 계정 상태 조회 실패는 들여보내지 않는다(마운트 · chromium · 실제 CSS)[2m > [22m상태 조회 error → 이동 없음 · signOut 1회 · 「확인하지 못했어요」 문구(정지 · 해지 문구 아님)
+[31m[1mAssertionError[22m: expected [ Array(2) ] to deeply equal [][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- Array [][39m
+[31m+ Array [[39m
+[31m+   Array [[39m
+[31m+     "replace",[39m
+[31m+     "/hub",[39m
+[31m+   ],[39m
+[31m+   Array [[39m
+[31m+     "refresh",[39m
+[31m+   ],[39m
+[31m+ ][39m
+
+[36m [2m❯[22m src/app/(auth)/login/__tests__/login-status-read-failure.test.tsx:[2m170:21[22m[39m
+    [90m168| [39m      [34mexpect[39m(c[33m.[39msignIn)[33m.[39m[34mtoBe[39m([34m1[39m)
+    [90m169| [39m      [34mexpect[39m(c[33m.[39mstatusReads)[33m.[39m[34mtoBe[39m([34m1[39m)
+    [90m170| [39m      [34mexpect[39m(c[33m.[39mnav)[33m.[39m[34mtoEqual[39m([])
+    [90m   | [39m                    [31m^[39m
+    [90m171| [39m      [34mexpect[39m(c[33m.[39msignOut)[33m.[39m[34mtoBe[39m([34m1[39m)
+    [90m172| [39m      [35mconst[39m text [33m=[39m [35mawait[39m [34mbanner[39m(p)
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/app/(auth)/login/__tests__/login-status-read-failure.test.tsx[2m > [22m로그인 — 계정 상태 조회 실패는 들여보내지 않는다(마운트 · chromium · 실제 CSS)[2m > [22m상태 조회 throw → 이동 없음 · signOut 1회 · 「확인하지 못했어요」 문구(정지 · 해지 문구 아님)
+[31m[1mAssertionError[22m: expected +0 to be 1 // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 1[39m
+[31m+ 0[39m
+
+[36m [2m❯[22m src/app/(auth)/login/__tests__/login-status-read-failure.test.tsx:[2m171:25[22m[39m
+    [90m169| [39m      [34mexpect[39m(c[33m.[39mstatusReads)[33m.[39m[34mtoBe[39m([34m1[39m)
+    [90m170| [39m      [34mexpect[39m(c[33m.[39mnav)[33m.[39m[34mtoEqual[39m([])
+    [90m171| [39m      [34mexpect[39m(c[33m.[39msignOut)[33m.[39m[34mtoBe[39m([34m1[39m)
+    [90m   | [39m                        [31m^[39m
+    [90m172| [39m      [35mconst[39m text [33m=[39m [35mawait[39m [34mbanner[39m(p)
+    [90m173| [39m      [34mexpect[39m(text)[33m.[39m[34mtoBe[39m([33mUNVERIFIED[39m)
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯[22m[39m
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m2 failed[39m[22m[2m | [22m[1m[32m3 passed[39m[22m[90m (5)[39m
+[2m   Start at [22m 23:33:34
+[2m   Duration [22m 7.30s[2m (transform 125ms, setup 0ms, collect 900ms, tests 4.84s, environment 0ms, prepare 370ms)[22m
+
