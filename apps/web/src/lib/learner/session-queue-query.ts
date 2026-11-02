@@ -56,14 +56,23 @@ export async function fetchSessionQueue(
     overdue: !!r.next_review_at && new Date(r.next_review_at).getTime() <= now.getTime(),
   }))
 
-  // count 가 실패하면 세션 개수로 대체한다 — "225개 중 50개" 를 못 말할 뿐,
-  // 없는 숫자를 지어내지는 않는다. (rows 조회 실패는 fetchStudyVocabularies 가 throw 한다 —
-  // 빈 큐로 삼키면 "단어 0개" 로 위장되어 이 화면이 다시 조용히 거짓말한다.)
-  const vocabTotal = total ?? words.length
+  // count 가 실패하면 전체 개수를 **모른다**. 호환을 위해 vocabTotal 은 세션 개수로 채우되
+  // vocabTotalKnown=false 로 표시한다 — 그대로 「내 단어 50개」라고 말하면 225개를 가진 학습자에게
+  // 거짓이 된다. 상한 여부는 세션이 상한만큼 찼는지로만 판단한다(전체를 모르면 넘쳤을 수 있다).
+  // (rows 조회 실패는 fetchStudyVocabularies 가 throw 한다 — 빈 큐로 삼키면 "단어 0개" 로 위장된다.)
+  if (total == null) {
+    return {
+      words,
+      vocabTotal: words.length,
+      vocabTotalKnown: false,
+      capped: words.length >= STUDY_SESSION_CAP,
+    }
+  }
 
   return {
     words,
-    vocabTotal,
-    capped: words.length >= STUDY_SESSION_CAP && vocabTotal > words.length,
+    vocabTotal: total,
+    vocabTotalKnown: true,
+    capped: words.length >= STUDY_SESSION_CAP && total > words.length,
   }
 }

@@ -1,0 +1,50 @@
+{
+  "externalRequestsAborted": 0,
+  "allPass": true,
+  "results": [
+    {
+      "width": 1280,
+      "state": "unknown",
+      "ownedTotal": null,
+      "header": "연습",
+      "hasTotal": false,
+      "overflowPx": 0,
+      "pageErrors": [],
+      "screenshot": "practice-header-unknown-1280.png",
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "state": "known",
+      "ownedTotal": 225,
+      "header": "연습\n내 단어 225개",
+      "hasTotal": true,
+      "overflowPx": 0,
+      "pageErrors": [],
+      "screenshot": "practice-header-known-1280.png",
+      "pass": true
+    },
+    {
+      "width": 1440,
+      "state": "unknown",
+      "ownedTotal": null,
+      "header": "연습",
+      "hasTotal": false,
+      "overflowPx": 0,
+      "pageErrors": [],
+      "screenshot": "practice-header-unknown-1440.png",
+      "pass": true
+    },
+    {
+      "width": 1440,
+      "state": "known",
+      "ownedTotal": 225,
+      "header": "연습\n내 단어 225개",
+      "hasTotal": true,
+      "overflowPx": 0,
+      "pageErrors": [],
+      "screenshot": "practice-header-known-1440.png",
+      "pass": true
+    }
+  ]
+}
