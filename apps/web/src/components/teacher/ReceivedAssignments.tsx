@@ -13,7 +13,7 @@
 import Link from 'next/link'
 import { BookOpen, Check, ChevronDown, Loader2, Search } from 'lucide-react'
 import { Gwonjeom } from '@/components/ui/press/Gwonjeom'
-import { useId, useState } from 'react'
+import { useId, useRef, useState } from 'react'
 
 import { useStoryAuthGuard } from '@/components/library/story/use-story-auth-guard'
 import { wordVaultSearchHref } from '@/lib/dictation/word-vault-link'
@@ -32,11 +32,21 @@ interface Props {
 
 export function ReceivedAssignments({ assignments, failed = false, collectedIds = [], viewerId = null }: Props) {
   // 확인 중(checking) · 계정 바뀜 · 로그아웃(changed) · 서버 viewer 없음이면 링크 0 — 이전 계정의 과제에서 지금 계정의 단어장으로 잇지 않는다
-  const { status: authStatus } = useStoryAuthGuard(viewerId)
+  const { guard, status: authStatus } = useStoryAuthGuard(viewerId)
   const linkable = viewerId !== null && authStatus === 'same'
   const [collected, setCollected] = useState<Set<string>>(new Set(collectedIds))
-  const [busy, setBusy] = useState<string | null>(null)
+  /** 진행 중인 담기 하나 — 그 요청만의 순번(op)과 수명(scope)으로 소유한다. 다른 요청의 finally 는 이것을 지우지 못한다 */
+  const [busy, setBusy] = useState<{ id: string; op: number; scope: string } | null>(null)
+  const opSeq = useRef(0)
   const [error, setError] = useState<string | null>(null)
+  /**
+   * 결과를 모르는 담기(요청 자체가 거부 · 응답 유실) — 담겼는지 · 안 담겼는지 단정하지 않는다.
+   * 그 요청을 보낸 수명(보는 사람 · 인증 세대 · 그 과제)에 묶어, 맥락이 바뀐 뒤 도착한 옛 거부가 지금 화면을 덮지 않게 한다.
+   */
+  const [uncertain, setUncertain] = useState<{ scope: string; assignmentId: string } | null>(null)
+  const scopeOf = (assignmentId: string) => JSON.stringify([viewerId, guard.generation, assignmentId])
+  const liveScopes = useRef<Set<string>>(new Set())
+  liveScopes.current = new Set(assignments.map((x) => scopeOf(x.id)))
   /**
    * 뜻이 비어 **게임에 안 나오는** 낱말 수.
    *
@@ -45,9 +55,17 @@ export function ReceivedAssignments({ assignments, failed = false, collectedIds 
    */
   const [unplayable, setUnplayable] = useState(0)
 
+  // 진행 중인 담기 — 같은 프레임 두 번째 클릭 · Enter 를 막는다(busy state 는 다음 렌더에야 보인다)
+  const inflight = useRef<Set<string>>(new Set()) // 수명(scope) 단위 — 같은 과제 id 라도 보는 사람 · 인증 세대가 바뀌면 다른 수명
+
   async function handleCollect(a: ClassAssignment) {
-    setBusy(a.id)
+    const scope = scopeOf(a.id)
+    if (inflight.current.has(scope)) return
+    inflight.current.add(scope)
+    const op = ++opSeq.current
+    setBusy({ id: a.id, op, scope })
     setError(null)
+    setUncertain(null)
     try {
       const res = await markAssignmentCollected(a.id)
       if (!res.ok) {
@@ -56,10 +74,18 @@ export function ReceivedAssignments({ assignments, failed = false, collectedIds 
       }
       setCollected((prev) => new Set(prev).add(a.id))
       setUnplayable(res.unplayable ?? 0)
+    } catch {
+      // 요청이 거부됐다 — 서버에서 담겼을 수도 있다. 성공 · 실패로 말하지 않고, 담음 표시 · 게임 제외 수도 바꾸지 않는다.
+      // 그 사이 보는 사람 · 인증 · 과제 목록이 바뀌었으면 옛 결과를 지금 화면에 올리지 않는다.
+      if (liveScopes.current.has(scope)) setUncertain({ scope, assignmentId: a.id })
     } finally {
-      setBusy(null)
+      inflight.current.delete(scope)
+      // 지금 진행 중 표시가 **이 요청의 것**일 때만 푼다 — 그 사이 다른 요청(다른 과제 · 바뀐 수명)이 시작됐으면 그대로 둔다
+      setBusy((b) => (b && b.op === op ? null : b))
     }
   }
+
+  const showUncertain = uncertain !== null && liveScopes.current.has(uncertain.scope) && !collected.has(uncertain.assignmentId)
 
   if (failed) {
     return (
@@ -87,6 +113,15 @@ export function ReceivedAssignments({ assignments, failed = false, collectedIds 
         </p>
       )}
 
+      {showUncertain && (
+        <p
+          role="alert"
+          className="m-0 rounded-[var(--r-md)] border border-[var(--memory-shaky)] bg-[var(--bg2)] px-4 py-3 font-body text-[13px] leading-[1.6] text-[var(--t1)] break-keep"
+        >
+          담기 결과를 확인하지 못했어요. 담겼을 수도, 아직 안 담겼을 수도 있어요. 잠시 뒤 새로고침해서 확인해 주세요.
+        </p>
+      )}
+
       {/*
         담기는 됐는데 그중 몇 개가 **게임에 안 나오는** 경우 — 뜻이 비어 있으면 문제를
         만들 수 없어 `fetchDueGameWords` 가 거른다. 말해 주지 않으면 학습자는
@@ -105,6 +140,7 @@ export function ReceivedAssignments({ assignments, failed = false, collectedIds 
       <ul className="flex flex-col gap-3">
         {assignments.map((a) => {
           const done = collected.has(a.id)
+          const busyHere = busy !== null && busy.id === a.id && busy.scope === scopeOf(a.id)
           return (
             <li
               key={a.id}
@@ -126,11 +162,16 @@ export function ReceivedAssignments({ assignments, failed = false, collectedIds 
 
                 <button
                   type="button"
-                  onClick={() => handleCollect(a)}
-                  disabled={done || busy === a.id}
-                  className="inline-flex min-h-[44px] items-center gap-2 rounded-[var(--r-md)] border border-[var(--p)] bg-[var(--ju)] px-4 font-display text-[13px] font-[600] text-[var(--bg)] transition-all duration-[var(--dur-normal)] hover:brightness-110 active:translate-y-px focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--p)] disabled:cursor-default disabled:border-[var(--bd)] disabled:bg-[var(--bg3)] disabled:text-[var(--t2)] motion-reduce:transition-none"
+                  onClick={() => {
+                    if (!done && !busyHere) void handleCollect(a)
+                  }}
+                  // 진행 중에는 disabled 대신 aria-disabled — 초점이 버튼에 남아 결과(오류 · 확인 못 함) 뒤 바로 다시 쓸 수 있다
+                  disabled={done}
+                  aria-disabled={busyHere || undefined}
+                  aria-busy={busyHere || undefined}
+                  className="inline-flex min-h-[44px] items-center gap-2 rounded-[var(--r-md)] border border-[var(--p)] bg-[var(--ju)] px-4 font-display text-[13px] font-[600] text-[var(--bg)] transition-all duration-[var(--dur-normal)] hover:brightness-110 active:translate-y-px focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--p)] disabled:cursor-default disabled:border-[var(--bd)] disabled:bg-[var(--bg3)] disabled:text-[var(--t2)] aria-disabled:cursor-default aria-disabled:opacity-70 motion-reduce:transition-none"
                 >
-                  {busy === a.id ? (
+                  {busyHere ? (
                     <Loader2 size={14} aria-hidden className="animate-spin motion-reduce:animate-none" />
                   ) : done ? (
                     <Check size={14} aria-hidden style={{ color: 'var(--memory-stable)' }} />

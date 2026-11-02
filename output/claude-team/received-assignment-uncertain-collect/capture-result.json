@@ -1,0 +1,167 @@
+{
+  "task": "T-0386",
+  "source": {
+    "path": "apps/web/src/components/teacher/ReceivedAssignments.tsx",
+    "sha256": "3326cc764dc5e4031f4ea2404ce2ab56ead3c05ceafadb947125b1ffce9d04f1"
+  },
+  "doubles": [
+    "markAssignmentCollected (deferred)",
+    "auth source (sync known uid)",
+    "next/link",
+    "@/lib/supabase/client (throws)"
+  ],
+  "live_auth": false,
+  "db": 0,
+  "network_external": 0,
+  "results": [
+    {
+      "width": 1280,
+      "name": "처음: Tab = 담기 버튼 · 보이는 초점 · ≥44px",
+      "pass": true,
+      "detail": "{\"h\":44,\"focused\":true,\"ring\":true}"
+    },
+    {
+      "width": 1280,
+      "name": "처음: 가로 넘침 0",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "width": 1280,
+      "name": "진행 중: Enter 2회 → 호출 1 · 초점 유지",
+      "pass": true,
+      "detail": "{\"h\":44,\"focused\":true,\"ring\":true}"
+    },
+    {
+      "width": 1280,
+      "name": "거부: 읽을 수 있는 alert(확인 못 함) · 담았어요 아님",
+      "pass": true,
+      "detail": "담기 결과를 확인하지 못했어요. 담겼을 수도, 아직 안 담겼을 수도 있어요. 잠시 뒤 새로고침해서 확인해 주세요."
+    },
+    {
+      "width": 1280,
+      "name": "거부: 초점이 다시 쓸 수 있는 버튼에 남음 · 보이는 초점 · ≥44px",
+      "pass": true,
+      "detail": "{\"h\":44,\"focused\":true,\"ring\":true}"
+    },
+    {
+      "width": 1280,
+      "name": "거부: 가로 넘침 0",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "width": 1280,
+      "name": "회복: 다시 담기 성공 → 담았어요 · alert 사라짐",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "width": 1280,
+      "name": "회복: 가로 넘침 0",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "width": 1280,
+      "name": "페이지 오류 0",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "width": 1440,
+      "name": "처음: Tab = 담기 버튼 · 보이는 초점 · ≥44px",
+      "pass": true,
+      "detail": "{\"h\":44,\"focused\":true,\"ring\":true}"
+    },
+    {
+      "width": 1440,
+      "name": "처음: 가로 넘침 0",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "width": 1440,
+      "name": "진행 중: Enter 2회 → 호출 1 · 초점 유지",
+      "pass": true,
+      "detail": "{\"h\":44,\"focused\":true,\"ring\":true}"
+    },
+    {
+      "width": 1440,
+      "name": "거부: 읽을 수 있는 alert(확인 못 함) · 담았어요 아님",
+      "pass": true,
+      "detail": "담기 결과를 확인하지 못했어요. 담겼을 수도, 아직 안 담겼을 수도 있어요. 잠시 뒤 새로고침해서 확인해 주세요."
+    },
+    {
+      "width": 1440,
+      "name": "거부: 초점이 다시 쓸 수 있는 버튼에 남음 · 보이는 초점 · ≥44px",
+      "pass": true,
+      "detail": "{\"h\":44,\"focused\":true,\"ring\":true}"
+    },
+    {
+      "width": 1440,
+      "name": "거부: 가로 넘침 0",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "width": 1440,
+      "name": "회복: 다시 담기 성공 → 담았어요 · alert 사라짐",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "width": 1440,
+      "name": "회복: 가로 넘침 0",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "width": 1440,
+      "name": "페이지 오류 0",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "width": "all",
+      "name": "외부 요청 0",
+      "pass": true,
+      "detail": "external=0"
+    }
+  ],
+  "pass": true,
+  "screenshots": [
+    {
+      "file": "pc1280-1-ready-focus.png",
+      "sha256": "8820ce12c7a2f03133737138f3b7aeace06bf8b1661c16a7c0e9baa27adc0887"
+    },
+    {
+      "file": "pc1280-2-pending.png",
+      "sha256": "8f0120449ef7411bf4ba0e2b639355260b0032ede52f1dd6b2f4748c4bc2e50c"
+    },
+    {
+      "file": "pc1280-3-uncertain.png",
+      "sha256": "1df73f97e3d2b56cbd7a439f627e940ac7e709b4e221dd25ba0d7ca66f7a4355"
+    },
+    {
+      "file": "pc1280-4-recovered.png",
+      "sha256": "0296e0e8488f724de734853d37e8b9e57825b53da2b9454182533bbc7e4cbf31"
+    },
+    {
+      "file": "pc1440-1-ready-focus.png",
+      "sha256": "e263bd1558b680e1f93552c0146f9b2d638939f2be54b50d8b87a426545527d1"
+    },
+    {
+      "file": "pc1440-2-pending.png",
+      "sha256": "85cdfe7441f3b79b5e4ed3944fcc4ad56a4bc5ca59095a19e489ccf62f1b55e8"
+    },
+    {
+      "file": "pc1440-3-uncertain.png",
+      "sha256": "e54a6628826b1c53f904ea40e8ed5d8f6732fd9709fce4a400edbac4c8a1eb82"
+    },
+    {
+      "file": "pc1440-4-recovered.png",
+      "sha256": "c238e40f41f29bef823aada5212a12d17a0a82b80b73e938211baf4b8fcdcc9a"
+    }
+  ]
+}
