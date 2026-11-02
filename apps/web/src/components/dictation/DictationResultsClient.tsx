@@ -44,8 +44,7 @@ import { readDictationSessionDetail, type SessionDetail } from '@/lib/dictation/
 import { createClient } from '@/lib/supabase/client'
 import { useNextAction } from '@/lib/recommend/use-next-action'
 import type { WordResult } from '@/lib/dictation/types'
-import { dictationFrom, dictationRetryHref, withDictationFrom, type DictationRetrySource } from '@/lib/dictation/return'
-import { wordVaultSearchHref } from '@/lib/dictation/word-vault-link'
+import { dictationFrom, dictationRetryHref, missedWordLookupHref, withDictationFrom, type DictationRetrySource } from '@/lib/dictation/return'
 import { MISSED_RETRY_HREF, missedRetryPayload, stashMissedRetry } from '@/lib/dictation/retry-missed'
 
 const DICTATION_ACCENT = '#0EA5E9'
@@ -394,7 +393,8 @@ export function DictationResultsClient() {
                   <p className="font-display text-[11px] font-[600] text-[var(--t2)]">내 단어장에서 이 낱말 찾기</p>
                   <ul className="mt-1.5 flex flex-wrap gap-2">
                     {agg.misses.map((w) => {
-                      const href = wordVaultSearchHref(w)
+                      // 복귀는 지금 확인된 결과(요청 sessionId 와 같은 snapshot · 주인 same — 이 블록의 전제)에서만 — WordVault 닫기/Esc 가 이 결과로 돌아온다
+                      const href = missedWordLookupHref(w, detail?.session.id, from)
                       if (!href) return null
                       return (
                         <li key={`v-${w}`}>
