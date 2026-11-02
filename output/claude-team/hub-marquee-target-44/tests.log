@@ -1,0 +1,13 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+◇ injected env (0) from ..\..\.env.local // tip: ⌘ override existing { override: true }
+◇ injected env (0) from .env.local // tip: ⌁ auth for agents [www.vestauth.com]
+
+[7m[1m[36m RUN [39m[22m[27m [36mv1.6.1[39m [90mD:/workspace/vocaflow-hub-marquee-44/apps/web[39m
+
+ [32m✓[39m src/components/hub/portal/__tests__/title-marquee-target-44.test.tsx [2m ([22m[2m2 tests[22m[2m)[22m[90m 22[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m2 passed[39m[22m[90m (2)[39m
+[2m   Start at [22m 18:48:20
+[2m   Duration [22m 3.40s[2m (transform 77ms, setup 0ms, collect 290ms, tests 22ms, environment 0ms, prepare 277ms)[22m
+
