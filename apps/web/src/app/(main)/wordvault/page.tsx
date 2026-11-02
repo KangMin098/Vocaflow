@@ -86,13 +86,23 @@ export default async function WordVaultPage({ searchParams }: PageProps) {
  */
 async function HubSection() {
   const supabase = await createClient()
-  const {
-    data: { user },
-  } = await supabase.auth.getUser()
+  // 신원 조회 **실패**는 「로그인 안 됨」이 아니다(T-0469 · T-0405/T-0414 와 같은 판정) — 로그인한 학습자에게
+  // 「로그인하면 …」을 보여 주면 단어가 사라진 것처럼 읽힌다. 세션 없음(AuthSessionMissingError)만 비로그인이다.
+  // 그 밖의 오류 · 거부는 누구인지 모르는 것: 함께 온 user 도 믿지 않고 단어를 읽지 않으며, 허브의 기존 '조회 실패' 상태
+  // (다시 불러오기)로 알린다. 자동으로 다시 시도하지 않는다.
+  let user: { id: string } | null = null
+  let authFailed = false
+  try {
+    const { data: auth, error: authError } = await supabase.auth.getUser()
+    if (authError && authError.name !== 'AuthSessionMissingError') authFailed = true
+    else user = auth.user
+  } catch {
+    authFailed = true
+  }
 
   let data: HubData | null = null
   let facets: FacetSummary | null = null
-  let failed = false
+  let failed = authFailed
   if (user) {
     try {
       // 면 요약은 `learning_records` 전량을 훑는다 — 예전에는 클라이언트가 `/api/wordvault/facets`
@@ -114,7 +124,7 @@ async function HubSection() {
     <WordVaultHub
       data={data}
       facets={facets}
-      state={!user ? 'unauthenticated' : failed || !data ? 'error' : 'ready'}
+      state={failed ? 'error' : !user ? 'unauthenticated' : !data ? 'error' : 'ready'}
     />
   )
 }

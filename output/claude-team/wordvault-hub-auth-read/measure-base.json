@@ -1,0 +1,17 @@
+{
+  "1280": {
+    "state": "unauthenticated",
+    "text": "로그인하면 내 단어장이 여기 나타나요.",
+    "reached": false,
+    "label": "앞 링크",
+    "w": 46.921875,
+    "h": 18,
+    "outline": "solid 2px",
+    "shadow": "none",
+    "ov": {
+      "doc": 1280,
+      "vw": 1280
+    },
+    "errors": []
+  }
+}
