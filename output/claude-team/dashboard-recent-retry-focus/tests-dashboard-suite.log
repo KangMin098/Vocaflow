@@ -1,0 +1,18 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+◇ injected env (0) from ..\..\.env.local // tip: ⌘ multiple files { path: ['.env.local', '.env'] }
+◇ injected env (0) from .env.local // tip: ⌁ auth for agents [www.vestauth.com]
+
+[7m[1m[36m RUN [39m[22m[27m [36mv1.6.1[39m [90mD:/workspace/vocaflow-dash-retry-focus/apps/web[39m
+
+ [32m✓[39m src/components/dashboard/__tests__/recent-activity-article-practice.test.tsx [2m ([22m[2m6 tests[22m[2m)[22m[33m 3145[2mms[22m[39m
+ [32m✓[39m src/components/dashboard/__tests__/recent-activity-retry-focus.test.tsx [2m ([22m[2m2 tests[22m[2m)[22m[33m 2396[2mms[22m[39m
+ [32m✓[39m src/components/dashboard/__tests__/growth-empty-states.test.tsx [2m ([22m[2m11 tests[22m[2m)[22m[90m 68[2mms[22m[39m
+ [32m✓[39m src/components/dashboard/__tests__/manage-section-read-failure.test.tsx [2m ([22m[2m7 tests[22m[2m)[22m[90m 34[2mms[22m[39m
+ [32m✓[39m src/components/dashboard/__tests__/manage-report-age.test.ts [2m ([22m[2m5 tests[22m[2m)[22m[90m 8[2mms[22m[39m
+ [32m✓[39m src/components/dashboard/__tests__/activity-trace-unique-words.test.tsx [2m ([22m[2m2 tests[22m[2m)[22m[90m 43[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m6 passed[39m[22m[90m (6)[39m
+[2m      Tests [22m [1m[32m33 passed[39m[22m[90m (33)[39m
+[2m   Start at [22m 19:51:01
+[2m   Duration [22m 12.61s[2m (transform 309ms, setup 2ms, collect 2.78s, tests 5.69s, environment 2ms, prepare 1.59s)[22m
+

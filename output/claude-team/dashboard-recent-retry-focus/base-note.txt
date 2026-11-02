@@ -1,0 +1,4 @@
+Base: bba2733c RecentActivity.tsx (identical to e4c65896b; git diff --quiet exit 0), bundled via RA_SOURCE.
+Base failure: after Enter on the retry button, document.activeElement is not the button (focus dropped when it became disabled) -> expected false to be true, both failed and partial states.
+Flake note: one intermediate run of the new test ended with "Hook timed out in 40000ms" after both tests passed (browser teardown under load). Two immediate reruns passed; beforeEach/afterAll now have 60s timeouts. The final tests.log is a clean pass.
+PC captures: the harness mounts RecentActivity alone (with a "before" button for keyboard entry) inside the app CSS; not the full dashboard page.
