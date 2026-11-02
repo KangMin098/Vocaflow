@@ -1,0 +1,399 @@
+{
+  "origin": "file://",
+  "checks": {
+    "states": [
+      {
+        "ok": true,
+        "d": {
+          "width": 1280,
+          "first": {
+            "tag": "BODY",
+            "text": "학습 허브지칭 · H2603G1 41번다른 문항 보기H2603G1 · 41번 · 두 인물의 관계H2603G1 · 42번 · 이웃의 하루H2603G1 · 43번 · 도서관 규칙다음 문항분석 바로 읽고 듣기1 / 3 · 지칭다음 지문에 남길 한 줄H2603G1 · 41번두 인물의 관계 / 명사구 범위내가 가져갈 출제 공식역할과 범위를 확인한다내 공식에 넣기아직 모르겠음",
+            "screen": null,
+            "outline": "none",
+            "h": 775.78125
+          }
+        }
+      },
+      {
+        "ok": true,
+        "d": {
+          "width": 1280,
+          "rec": {
+            "completed": 3,
+            "formulas": 1,
+            "saves": 15
+          }
+        }
+      },
+      {
+        "ok": true,
+        "d": {
+          "width": 1440,
+          "first": {
+            "tag": "BODY",
+            "text": "학습 허브지칭 · H2603G1 41번다른 문항 보기H2603G1 · 41번 · 두 인물의 관계H2603G1 · 42번 · 이웃의 하루H2603G1 · 43번 · 도서관 규칙다음 문항분석 바로 읽고 듣기1 / 3 · 지칭다음 지문에 남길 한 줄H2603G1 · 41번두 인물의 관계 / 명사구 범위내가 가져갈 출제 공식역할과 범위를 확인한다내 공식에 넣기아직 모르겠음",
+            "screen": null,
+            "outline": "none",
+            "h": 775.78125
+          }
+        }
+      },
+      {
+        "ok": true,
+        "d": {
+          "width": 1440,
+          "rec": {
+            "completed": 3,
+            "formulas": 1,
+            "saves": 15
+          }
+        }
+      }
+    ],
+    "accessibility": [
+      {
+        "ok": true,
+        "d": {
+          "width": 1280,
+          "b1": {
+            "tag": "BUTTON",
+            "text": "내 공식에 넣기",
+            "screen": "item-screen",
+            "outline": "solid",
+            "h": 52
+          }
+        }
+      },
+      {
+        "ok": true,
+        "d": {
+          "width": 1280,
+          "bp": {
+            "tag": "BUTTON",
+            "text": "다른 지문에서 확인하기",
+            "screen": "pair-comparison",
+            "outline": "solid",
+            "h": 52
+          }
+        }
+      },
+      {
+        "ok": true,
+        "d": {
+          "width": 1280,
+          "after": {
+            "tag": "A",
+            "text": "홈으로",
+            "screen": "finish",
+            "outline": "solid",
+            "h": 52
+          }
+        }
+      },
+      {
+        "ok": true,
+        "d": {
+          "width": 1440,
+          "b1": {
+            "tag": "BUTTON",
+            "text": "내 공식에 넣기",
+            "screen": "item-screen",
+            "outline": "solid",
+            "h": 52
+          }
+        }
+      },
+      {
+        "ok": true,
+        "d": {
+          "width": 1440,
+          "bp": {
+            "tag": "BUTTON",
+            "text": "다른 지문에서 확인하기",
+            "screen": "pair-comparison",
+            "outline": "solid",
+            "h": 52
+          }
+        }
+      },
+      {
+        "ok": true,
+        "d": {
+          "width": 1440,
+          "after": {
+            "tag": "A",
+            "text": "홈으로",
+            "screen": "finish",
+            "outline": "solid",
+            "h": 52
+          }
+        }
+      }
+    ],
+    "journey_interaction": [
+      {
+        "ok": true,
+        "d": {
+          "width": 1280,
+          "a2": {
+            "tag": "H1",
+            "text": "다음 지문에 남길 한 줄",
+            "screen": "item-screen",
+            "outline": "none",
+            "h": 33
+          },
+          "seq2": true
+        }
+      },
+      {
+        "ok": true,
+        "d": {
+          "width": 1280,
+          "a3": {
+            "tag": "H1",
+            "text": "같은 유형,어디가 달랐나요?",
+            "screen": "pair-comparison",
+            "outline": "solid",
+            "h": 87
+          }
+        }
+      },
+      {
+        "ok": true,
+        "d": {
+          "width": 1280,
+          "a4": {
+            "tag": "H1",
+            "text": "이 공식이 여기서도?",
+            "screen": "item-screen",
+            "outline": "none",
+            "h": 33
+          }
+        }
+      },
+      {
+        "ok": true,
+        "d": {
+          "width": 1280,
+          "a5": {
+            "tag": "H1",
+            "text": "출제자의 수를한 번 더 읽었어요.",
+            "screen": "finish",
+            "outline": "solid",
+            "h": 87
+          }
+        }
+      },
+      {
+        "ok": true,
+        "d": {
+          "width": 1440,
+          "a2": {
+            "tag": "H1",
+            "text": "다음 지문에 남길 한 줄",
+            "screen": "item-screen",
+            "outline": "none",
+            "h": 33
+          },
+          "seq2": true
+        }
+      },
+      {
+        "ok": true,
+        "d": {
+          "width": 1440,
+          "a3": {
+            "tag": "H1",
+            "text": "같은 유형,어디가 달랐나요?",
+            "screen": "pair-comparison",
+            "outline": "solid",
+            "h": 87
+          }
+        }
+      },
+      {
+        "ok": true,
+        "d": {
+          "width": 1440,
+          "a4": {
+            "tag": "H1",
+            "text": "이 공식이 여기서도?",
+            "screen": "item-screen",
+            "outline": "none",
+            "h": 33
+          }
+        }
+      },
+      {
+        "ok": true,
+        "d": {
+          "width": 1440,
+          "a5": {
+            "tag": "H1",
+            "text": "출제자의 수를한 번 더 읽었어요.",
+            "screen": "finish",
+            "outline": "solid",
+            "h": 87
+          }
+        }
+      }
+    ],
+    "layout_pc": [
+      {
+        "ok": true,
+        "d": {
+          "width": 1280,
+          "layout": {
+            "scrollW": 1280,
+            "clientW": 1280,
+            "h1Size": "30px"
+          }
+        }
+      },
+      {
+        "ok": true,
+        "d": {
+          "width": 1440,
+          "layout": {
+            "scrollW": 1440,
+            "clientW": 1440,
+            "h1Size": "30px"
+          }
+        }
+      }
+    ],
+    "readability_hierarchy": [
+      {
+        "ok": true,
+        "d": {
+          "width": 1280,
+          "layout": {
+            "scrollW": 1280,
+            "clientW": 1280,
+            "h1Size": "30px"
+          }
+        }
+      },
+      {
+        "ok": true,
+        "d": {
+          "width": 1440,
+          "layout": {
+            "scrollW": 1440,
+            "clientW": 1440,
+            "h1Size": "30px"
+          }
+        }
+      }
+    ],
+    "render": [
+      {
+        "ok": true,
+        "d": {
+          "width": 1280,
+          "errors": []
+        }
+      },
+      {
+        "ok": true,
+        "d": {
+          "width": 1440,
+          "errors": []
+        }
+      }
+    ]
+  },
+  "widths": {
+    "1280": {
+      "steps": [
+        [
+          "item2",
+          {
+            "tag": "H1",
+            "text": "다음 지문에 남길 한 줄",
+            "screen": "item-screen",
+            "outline": "none",
+            "h": 33
+          }
+        ],
+        [
+          "pair",
+          {
+            "tag": "H1",
+            "text": "같은 유형,어디가 달랐나요?",
+            "screen": "pair-comparison",
+            "outline": "solid",
+            "h": 87
+          }
+        ],
+        [
+          "item3",
+          {
+            "tag": "H1",
+            "text": "이 공식이 여기서도?",
+            "screen": "item-screen",
+            "outline": "none",
+            "h": 33
+          }
+        ],
+        [
+          "finish",
+          {
+            "tag": "H1",
+            "text": "출제자의 수를한 번 더 읽었어요.",
+            "screen": "finish",
+            "outline": "solid",
+            "h": 87
+          }
+        ]
+      ]
+    },
+    "1440": {
+      "steps": [
+        [
+          "item2",
+          {
+            "tag": "H1",
+            "text": "다음 지문에 남길 한 줄",
+            "screen": "item-screen",
+            "outline": "none",
+            "h": 33
+          }
+        ],
+        [
+          "pair",
+          {
+            "tag": "H1",
+            "text": "같은 유형,어디가 달랐나요?",
+            "screen": "pair-comparison",
+            "outline": "solid",
+            "h": 87
+          }
+        ],
+        [
+          "item3",
+          {
+            "tag": "H1",
+            "text": "이 공식이 여기서도?",
+            "screen": "item-screen",
+            "outline": "none",
+            "h": 33
+          }
+        ],
+        [
+          "finish",
+          {
+            "tag": "H1",
+            "text": "출제자의 수를한 번 더 읽었어요.",
+            "screen": "finish",
+            "outline": "solid",
+            "h": 87
+          }
+        ]
+      ]
+    }
+  },
+  "fail": [],
+  "pass": true
+}

@@ -15,6 +15,15 @@ import { AnalysisReading } from './AnalysisReading'
 import { toItemSlug } from '@/lib/csat/item-slug'
 import styles from './session.module.css'
 
+/**
+ * 진행 뒤 초점 자리(T-0481) — 새로 보인 화면(다음 문항 · 두 문항 비교 · 끝)의 제목. 누른 단추가 사라지면 초점이 문서 처음으로
+ * 떨어져 키보드 · 화면 판독기 사용자가 위치를 잃었다. 문항 제목(ItemScreen)은 이미 tabIndex -1 이다.
+ */
+export const ADVANCE_HEADING_SELECTOR = '[data-testid="item-screen"] h1, [data-testid="pair-comparison"] h1, [data-testid="finish"] h1'
+export function advanceFocusTarget(root: ParentNode | null): HTMLElement | null {
+  return root?.querySelector<HTMLElement>(ADVANCE_HEADING_SELECTOR) ?? null
+}
+
 export function SessionRunner({ catalog, initial, formulaTag, explore, resume }: { catalog: DissectionCatalog; initial: string[]; formulaTag?: string; explore?: string; resume?: boolean }) {
   const [reading, setReading] = useState(Boolean(explore))
   const [record, setRecord] = useState<DissectionRecord | null>(null)
@@ -31,6 +40,10 @@ export function SessionRunner({ catalog, initial, formulaTag, explore, resume }:
   const review = useRef<{ started: boolean; done: boolean } | null>(null)
   // 세트 시작은 한 번 — deps 변화 · StrictMode 재실행으로 다시 나가지 않게(G0 계약 §8)
   const startSent = useRef(false)
+  // 학습자가 진행했을 때만(문항 마침 · 비교에서 넘어가기) 켠다 — 처음 열기 · 이어서 · 탐색 · 문제지 로드는 초점을 가져가지 않는다
+  const focusOnAdvance = useRef(false)
+  // 지금 문항의 문제지를 다시 여는 중인가 — 진행 직후 렌더는 아직 앞 문항의 문제지 상태로 그려졌다가 곧 내려가므로 그 제목에 초점을 두지 않는다
+  const paperLoading = useRef(false)
   useEffect(() => {
     let alive = true
     void Promise.all([loadSyncedDissectionRecord().then(r => r.record), cachedExamIds(REFLOW_VERSION)]).then(([rec, cached]) => {
@@ -63,8 +76,8 @@ export function SessionRunner({ catalog, initial, formulaTag, explore, resume }:
   const current = slots[index]
   useEffect(() => {
     if (!current) return
-    let alive = true; setPaper(null)
-    void loadPaper(current.exam_id, REFLOW_VERSION).then(p => { if (alive) setPaper(p ?? 'missing') })
+    let alive = true; setPaper(null); paperLoading.current = true
+    void loadPaper(current.exam_id, REFLOW_VERSION).then(p => { if (alive) { paperLoading.current = false; setPaper(p ?? 'missing') } })
     return () => { alive = false }
   }, [current])
   const persist = (next: DissectionRecord) => {
@@ -82,15 +95,23 @@ export function SessionRunner({ catalog, initial, formulaTag, explore, resume }:
     recordRef.current = next
     saves.current = saves.current.then(async () => { if (!await saveDissectionRecord(next)) setMemoryOnly(true) })
   }, [index, slots, pairSeen, loci, explore])
+  // 새 화면의 제목이 그려진 뒤 한 번만(문제지를 여는 동안은 제목이 없으니 기다렸다가 그때) — 스크롤 없이
+  useEffect(() => {
+    if (!focusOnAdvance.current || paperLoading.current) return
+    const target = advanceFocusTarget(typeof document === 'undefined' ? null : document)
+    if (!target) return
+    focusOnAdvance.current = false
+    target.focus({ preventScroll: true })
+  }, [index, pairSeen, paper, record])
   if (!record) return <p aria-busy="true" className={styles.quiet}>해부할 문항을 여는 중…</p>
   if (!slots.length) return <section className={styles.empty}><p>이 공식으로 대조할 문항을 준비하고 있어요.</p><Link className={styles.primary} href="/csat">홈으로</Link></section>
-  if (!explore && !reading && index === 2 && !pairSeen) return <section className={styles.pair} data-testid="pair-comparison"><p className={styles.eyebrow}>두 문항을 나란히 기억해 봅니다</p><h1>같은 유형,<br />어디가 달랐나요?</h1><dl><dt>같았던 것</dt><dd>{slots[0].formula === slots[1].formula ? slots[0].formula : '같은 유형에서도 근거를 연결하는 방식은 달랐어요.'}</dd><dt>달랐던 것</dt><dd>{slots[0].topic} / {slots[1].topic}<br />{slots[0].format} / {slots[1].format}<br />근거 자리 · {loci[slots[0].id]} / {loci[slots[1].id]}</dd></dl><p className={styles.quiet}>마지막 한 문항에서 직접 확인해 보세요.</p><button className={styles.primary} onClick={() => { setPairSeen(true); window.scrollTo(0, 0) }}>다른 지문에서 확인하기</button></section>
+  if (!explore && !reading && index === 2 && !pairSeen) return <section className={styles.pair} data-testid="pair-comparison"><p className={styles.eyebrow}>두 문항을 나란히 기억해 봅니다</p><h1 tabIndex={-1}>같은 유형,<br />어디가 달랐나요?</h1><dl><dt>같았던 것</dt><dd>{slots[0].formula === slots[1].formula ? slots[0].formula : '같은 유형에서도 근거를 연결하는 방식은 달랐어요.'}</dd><dt>달랐던 것</dt><dd>{slots[0].topic} / {slots[1].topic}<br />{slots[0].format} / {slots[1].format}<br />근거 자리 · {loci[slots[0].id]} / {loci[slots[1].id]}</dd></dl><p className={styles.quiet}>마지막 한 문항에서 직접 확인해 보세요.</p><button className={styles.primary} onClick={() => { focusOnAdvance.current = true; setPairSeen(true); window.scrollTo(0, 0) }}>다른 지문에서 확인하기</button></section>
   if (!current) {
     const predictions = record.predictions.slice(startCounts.current.predictions)
     const families = [...new Set(predictions.flatMap(p => p.family ? [p.family] : []))].filter(f => !startCounts.current.families.has(f))
     if (review.current && !review.current.done) { review.current.done = true; track({ name: 'csat_review_done', props: { size: 1, substituted: true } }) }
     const nextDue = record.queue.map(q => q.due).filter(d => d > Date.now()).sort((a, b) => a - b)[0]
-    return <section className={styles.finish} data-testid="finish"><p className={styles.eyebrow}>오늘의 해부</p><h1>출제자의 수를<br />한 번 더 읽었어요.</h1><p>예측 {predictions.filter(p => p.hit).length}/{predictions.length} 적중 · 공식 +{record.formulas.length - startCounts.current.formulas} · 새 계열 {families.length}</p>
+    return <section className={styles.finish} data-testid="finish"><p className={styles.eyebrow}>오늘의 해부</p><h1 tabIndex={-1}>출제자의 수를<br />한 번 더 읽었어요.</h1><p>예측 {predictions.filter(p => p.hit).length}/{predictions.length} 적중 · 공식 +{record.formulas.length - startCounts.current.formulas} · 새 계열 {families.length}</p>
       {/* 다음 할 일 — 끝 화면이 막다른 곳이 되지 않게(ia-design §2-4 · 중단 이유 S5 · S11) */}
       <div data-testid="finish-next">
         {families.length ? <p>새로 만난 함정 계열: {families.slice(0, 4).join(' · ')}</p> : null}
@@ -117,6 +138,7 @@ export function SessionRunner({ catalog, initial, formulaTag, explore, resume }:
       const next = recordDecision(recordRef.current, current, decision, Date.now(), catalog.items)
       if (next.drafts) { next.drafts = { ...next.drafts }; delete next.drafts[current.id] }
       setLoci(previous => ({ ...previous, [current.id]: evidenceLocus })); persist(next); await saves.current
+      focusOnAdvance.current = true
       setIndex(i => i + 1); window.scrollTo(0, 0)
     }} />}
   </>
