@@ -1,0 +1,20 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+◇ injected env (0) from ..\..\.env.local // tip: ⌘ suppress logs { quiet: true }
+◇ injected env (0) from .env.local // tip: ⌘ custom filepath { path: '/custom/path/.env' }
+
+[7m[1m[36m RUN [39m[22m[27m [36mv1.6.1[39m [90mD:/workspace/vocaflow-join-peek/apps/web[39m
+
+[90mstderr[2m | src/app/(marketing)/join/[code]/__tests__/join-peek-unavailable.test.tsx[2m > [22m[2m/join/[code] — 기존 상태 그대로[2m > [22m[2m정상 · 로그인 → 참여 폼[22m[39m
+Warning: Invalid value for prop `action` on <form> tag. Either remove it from the element, or pass a string or number value to keep it in the DOM. For details, see https://reactjs.org/link/attribute-behavior 
+    at form
+    at section
+    at section
+
+ [32m✓[39m src/app/(marketing)/join/[code]/__tests__/join-peek-unavailable.test.tsx [2m ([22m[2m5 tests[22m[2m)[22m[90m 27[2mms[22m[39m
+ [32m✓[39m src/lib/teacher/__tests__/peek-class-read-failure.test.ts [2m ([22m[2m4 tests[22m[2m)[22m[90m 4[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m2 passed[39m[22m[90m (2)[39m
+[2m      Tests [22m [1m[32m9 passed[39m[22m[90m (9)[39m
+[2m   Start at [22m 23:38:45
+[2m   Duration [22m 2.08s[2m (transform 142ms, setup 0ms, collect 378ms, tests 31ms, environment 1ms, prepare 409ms)[22m
+

@@ -1,0 +1,46 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+◇ injected env (0) from ..\..\.env.local // tip: ⌁ auth for agents [www.vestauth.com]
+◇ injected env (0) from .env.local // tip: ⌘ custom filepath { path: '/custom/path/.env' }
+
+[7m[1m[36m RUN [39m[22m[27m [36mv1.6.1[39m [90mD:/workspace/vocaflow-join-peek/apps/web[39m
+
+[90mstderr[2m | src/app/(marketing)/join/[code]/__tests__/join-peek-unavailable.test.tsx[2m > [22m[2m/join/[code] — 기존 상태 그대로[2m > [22m[2m정상 · 로그인 → 참여 폼[22m[39m
+Warning: Invalid value for prop `action` on <form> tag. Either remove it from the element, or pass a string or number value to keep it in the DOM. For details, see https://reactjs.org/link/attribute-behavior 
+    at form
+    at section
+    at section
+
+ [33m❯[39m src/app/(marketing)/join/[code]/__tests__/join-peek-unavailable.test.tsx [2m ([22m[2m5 tests[22m [2m|[22m [31m2 failed[39m[2m)[22m[90m 31[2mms[22m[39m
+[31m   [33m❯[31m src/app/(marketing)/join/[code]/__tests__/join-peek-unavailable.test.tsx[2m > [22m/join/[code] — 조회 실패(unavailable)[2m > [22m비로그인: 코드를 탓하지 않고 다시 확인하기만, 가입 · 로그인 · 참여 없음[39m
+[31m     → expected '<a data-testid="join-peek-retry" clas…' not to contain 'data-prefetch'[39m
+[31m   [33m❯[31m src/app/(marketing)/join/[code]/__tests__/join-peek-unavailable.test.tsx[2m > [22m/join/[code] — 조회 실패(unavailable)[2m > [22m로그인: 코드를 탓하지 않고 다시 확인하기만, 가입 · 로그인 · 참여 없음[39m
+[31m     → expected '<a data-testid="join-peek-retry" clas…' not to contain 'data-prefetch'[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[1m[7m Failed Tests 2 [27m[22m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/app/(marketing)/join/[code]/__tests__/join-peek-unavailable.test.tsx[2m > [22m/join/[code] — 조회 실패(unavailable)[2m > [22m비로그인: 코드를 탓하지 않고 다시 확인하기만, 가입 · 로그인 · 참여 없음
+[31m[1m[7m FAIL [27m[22m[39m src/app/(marketing)/join/[code]/__tests__/join-peek-unavailable.test.tsx[2m > [22m/join/[code] — 조회 실패(unavailable)[2m > [22m로그인: 코드를 탓하지 않고 다시 확인하기만, 가입 · 로그인 · 참여 없음
+[31m[1mAssertionError[22m: expected '<a data-testid="join-peek-retry" clas…' not to contain 'data-prefetch'[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- data-prefetch[39m
+[31m+ <a data-testid="join-peek-retry" class="inline-flex min-h-[44px] w-fit items-center rounded-[var(--r-md)] border border-[var(--bd)] px-5 font-display text-[13px] font-[600] text-[var(--t1)] transition-colors duration-[var(--dur-normal)] hover:bg-[var(--bg2)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--p)]" href="/join/ABC234" data-prefetch="false">[39m
+
+[36m [2m❯[22m src/app/(marketing)/join/[code]/__tests__/join-peek-unavailable.test.tsx:[2m42:25[22m[39m
+    [90m 40| [39m      [35mconst[39m retry [33m=[39m html[33m.[39m[34mmatch[39m([36m/<a[^>]*data-testid="join-peek-retry"[^[39m…
+    [90m 41| [39m      [34mexpect[39m(retry)[33m.[39m[34mtoContain[39m([32m'href="/join/ABC234"'[39m)
+    [90m 42| [39m      [34mexpect[39m(retry)[33m.[39mnot[33m.[39m[34mtoContain[39m([32m'data-prefetch'[39m)
+    [90m   | [39m                        [31m^[39m
+    [90m 43| [39m      [34mexpect[39m(html)[33m.[39m[34mtoContain[39m([32m'min-h-[44px]'[39m)
+    [90m 44| [39m      [34mexpect[39m(html)[33m.[39m[34mtoContain[39m([32m'focus-visible:outline'[39m)
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯[22m[39m
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m2 failed[39m[22m[2m | [22m[1m[32m3 passed[39m[22m[90m (5)[39m
+[2m   Start at [22m 23:38:50
+[2m   Duration [22m 1.19s[2m (transform 86ms, setup 0ms, collect 259ms, tests 31ms, environment 0ms, prepare 158ms)[22m
+
+exit=1
