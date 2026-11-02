@@ -108,6 +108,7 @@ begin
   select * into f from public.test_fault limit 1;
   if f.mode = 'foreign_attempt' then v_id := f.ref; end if;
   if f.mode = 'bad_answer' then v_key := v_key || '{"answer": 9}'; end if;
+  if f.mode = 'flip_correct' then v_ok := not v_ok; end if;   -- returned correct differs from the inserted attempt
   if f.mode = 'no_key' then return jsonb_build_object('correct', v_ok, 'attempt_id', v_id); end if;
   return jsonb_build_object('correct', v_ok, 'attempt_id', v_id, 'answer_key', v_key);
 end $$;
@@ -135,6 +136,7 @@ const fault = async (mode, ref = null) => {
   await db.exec('delete from public.test_fault')
   if (mode) await db.query('insert into public.test_fault values ($1, $2)', [mode, ref])
 }
+const READY_KEYS = ['articleId', 'attemptId', 'capturedAt', 'correct', 'currentFeedbackChanged', 'feedbackRevisionId', 'itemType', 'presentation', 'returned', 'schema', 'state', 'submittedChoiceIndex']
 const rejects = async (p, re) => { await assert.rejects(p, (e) => { assert.match(String(e.message), re); return true }) }
 
 before(async () => {
@@ -153,7 +155,7 @@ before(async () => {
 after(async () => { await db?.close() })
 
 describe('Core2 article-practice feedback receipt (isolated PGlite, synthetic)', { concurrency: false }, () => {
-  let wrongId, rightId
+  let wrongId, rightId, legacyId
 
   it('T01 shape: private table (RLS on, no policy, no API privileges), cascade FKs, immutable trigger, EXECUTE only for authenticated', async () => {
     const t = await one(`select relrowsecurity rls from pg_class where oid = 'public.article_practice_receipt'::regclass`)
@@ -196,9 +198,11 @@ describe('Core2 article-practice feedback receipt (isolated PGlite, synthetic)',
     assert.equal(r.receipt.attemptId, r.attempt_id)
     wrongId = r.attempt_id
     const v = await read(A, wrongId)
+    assert.deepEqual(Object.keys(v).sort(), READY_KEYS) // exactly 12 keys, no stored answer_key / private hash
     assert.equal(v.state, 'ready')
     assert.equal(v.schema, 'vocaflow.article-practice-receipt/1')
     assert.equal(v.submittedChoiceIndex, 4)
+    assert.deepEqual(Object.keys(v.returned).sort(), ['answerIndex', 'explanation_ko', 'explanation_writer'])
     assert.deepEqual(v.returned, { answerIndex: 1, explanation_ko: '정답 해설', explanation_writer: '출제 의도' })
     assert.deepEqual(v.presentation, PRESENTED)
     assert.equal(v.correct, false)
@@ -213,7 +217,9 @@ describe('Core2 article-practice feedback receipt (isolated PGlite, synthetic)',
     assert.equal('answer' in r.answer_key, false)
     rightId = r.attempt_id
     const v = await read(A, rightId)
+    assert.deepEqual(Object.keys(v).sort(), READY_KEYS)
     assert.equal(v.submittedChoiceIndex, 0)
+    assert.deepEqual(Object.keys(v.returned).sort(), ['explanation_ko', 'explanation_writer'])
     assert.deepEqual(v.returned, { explanation_ko: '정답 해설', explanation_writer: '출제 의도' })
     assert.equal('answerIndex' in v.returned, false)
     await db.query(`update public.csat_dcp_items set answer_key = $2 where id = $1`, [ITEM, KEY])
@@ -222,6 +228,7 @@ describe('Core2 article-practice feedback receipt (isolated PGlite, synthetic)',
   it('T05 old capture absent: legacy 4-arg submit still works, writes no receipt, reads as legacy_summary without content', async () => {
     const before = await nReceipts()
     const r = await legacy(A, TXT_A, 3)
+    legacyId = r.attempt_id
     assert.equal(r.receipt, undefined)
     assert.equal(await nReceipts(), before)
     const v = await read(A, r.attempt_id)
@@ -249,7 +256,7 @@ describe('Core2 article-practice feedback receipt (isolated PGlite, synthetic)',
 
   it('T08 failed capture leaves no orphan new attempt (whole call rolls back); known old attempts intact', async () => {
     const [na, nr] = [await nAttempts(), await nReceipts()]
-    for (const [mode, ref] of [['bad_answer', null], ['no_key', null], ['foreign_attempt', wrongId]]) {
+    for (const [mode, ref] of [['bad_answer', null], ['no_key', null], ['foreign_attempt', wrongId], ['flip_correct', null]]) {
       await fault(mode, ref)
       await rejects(receipted(A, TXT_A, 5), /Receipt capture failed/)
       assert.equal(await nAttempts(), na, mode)
@@ -314,6 +321,7 @@ describe('Core2 article-practice feedback receipt (isolated PGlite, synthetic)',
     await db.query(`update public.library_articles set status = 'published' where id = $1`, [ART])
     await db.query(`update public.user_profiles set status = 'suspended' where user_id = $1`, [A])
     assert.deepEqual(await read(A, wrongId), { state: 'withheld', attemptId: wrongId })
+    assert.deepEqual(await read(A, legacyId), { state: 'withheld', attemptId: legacyId }) // F4: account check precedes legacy_summary
     await rejects(receipted(A, TXT_A, 2), /Forbidden/)
     await db.query(`update public.user_profiles set status = 'active' where user_id = $1`, [A])
     assert.equal((await read(A, wrongId)).state, 'ready')

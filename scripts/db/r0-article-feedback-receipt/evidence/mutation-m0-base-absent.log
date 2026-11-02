@@ -1,21 +1,21 @@
 ▶ Core2 article-practice feedback receipt (isolated PGlite, synthetic)
-  ✖ T01 shape: private table (RLS on, no policy, no API privileges), cascade FKs, immutable trigger, EXECUTE only for authenticated (6.1499ms)
-  ✖ T02 no answer/explanation before legitimate grading: the public getter is answer-free; a rejected submit leaves no rows (23.9738ms)
-  ✖ T03 wrong answer: full key returned → answerIndex 0-based + explanations; submitted choice 0-based (choice conversion, end 5) (5.942ms)
-  ✖ T04 correct answer: explanations returned WITHOUT answer index (not inferred from correctness); choice end 1 → 0 (10.4407ms)
-  ✖ T05 old capture absent: legacy 4-arg submit still works, writes no receipt, reads as legacy_summary without content (1.5956ms)
-  ✖ T06 old question/feedback remains after the current revision changes; history is never rewritten (5.5992ms)
-  ✖ T07 material change between load and submit: Presentation changed before grading, no attempt, no receipt (2.9781ms)
-  ✖ T08 failed capture leaves no orphan new attempt (whole call rolls back); known old attempts intact (2.7016ms)
-  ✖ T09 selected goal: binding and receipt refer to the SAME attempt; goal errors leave nothing (37.6043ms)
-  ✖ T10 repeated read writes 0 rows and changes nothing (1.0574ms)
-  ✖ T11 foreign actor (A→B) and nonexistent are indistinguishable; signed_out / invalid (3.162ms)
-  ✖ T12 raw-table bypass denied for authenticated, anon and service_role (SELECT/INSERT/UPDATE/DELETE) (4.5937ms)
-  ✖ T13 rights withdrawal / unknown rights / suspended account → withheld, no content (8.5816ms)
-  ✖ T14 immutable: even the table owner cannot UPDATE a receipt (1.3142ms)
-  ✖ T15 cascade: deleting the attempt (owner) or the account removes its receipt in the same statement (7.1747ms)
-  ✖ T16 withdraw.sql: REVOKE only — capture/read no longer executable, rows kept, legacy 4-arg path still works (1.0059ms)
-✖ Core2 article-practice feedback receipt (isolated PGlite, synthetic) (3204.8119ms)
+  ✖ T01 shape: private table (RLS on, no policy, no API privileges), cascade FKs, immutable trigger, EXECUTE only for authenticated (2.7244ms)
+  ✖ T02 no answer/explanation before legitimate grading: the public getter is answer-free; a rejected submit leaves no rows (12.78ms)
+  ✖ T03 wrong answer: full key returned → answerIndex 0-based + explanations; submitted choice 0-based (choice conversion, end 5) (1.8251ms)
+  ✖ T04 correct answer: explanations returned WITHOUT answer index (not inferred from correctness); choice end 1 → 0 (3.3333ms)
+  ✖ T05 old capture absent: legacy 4-arg submit still works, writes no receipt, reads as legacy_summary without content (0.5296ms)
+  ✖ T06 old question/feedback remains after the current revision changes; history is never rewritten (2.4196ms)
+  ✖ T07 material change between load and submit: Presentation changed before grading, no attempt, no receipt (2.9999ms)
+  ✖ T08 failed capture leaves no orphan new attempt (whole call rolls back); known old attempts intact (2.7789ms)
+  ✖ T09 selected goal: binding and receipt refer to the SAME attempt; goal errors leave nothing (13.5965ms)
+  ✖ T10 repeated read writes 0 rows and changes nothing (0.8404ms)
+  ✖ T11 foreign actor (A→B) and nonexistent are indistinguishable; signed_out / invalid (1.8116ms)
+  ✖ T12 raw-table bypass denied for authenticated, anon and service_role (SELECT/INSERT/UPDATE/DELETE) (1.7971ms)
+  ✖ T13 rights withdrawal / unknown rights / suspended account → withheld, no content (2.1344ms)
+  ✖ T14 immutable: even the table owner cannot UPDATE a receipt (0.4303ms)
+  ✖ T15 cascade: deleting the attempt (owner) or the account removes its receipt in the same statement (2.1738ms)
+  ✖ T16 withdraw.sql: REVOKE only — capture/read no longer executable, rows kept, legacy 4-arg path still works (0.3403ms)
+✖ Core2 article-practice feedback receipt (isolated PGlite, synthetic) (1990.4306ms)
 ℹ tests 16
 ℹ suites 1
 ℹ pass 0
@@ -23,12 +23,12 @@
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 3542.1006
+ℹ duration_ms 2162.8305
 
 ✖ failing tests:
 
-test at scripts\db\r0-article-feedback-receipt\verify-isolated.test.mjs:158:3
-✖ T01 shape: private table (RLS on, no policy, no API privileges), cascade FKs, immutable trigger, EXECUTE only for authenticated (6.1499ms)
+test at scripts\db\r0-article-feedback-receipt\verify-isolated.test.mjs:160:3
+✖ T01 shape: private table (RLS on, no policy, no API privileges), cascade FKs, immutable trigger, EXECUTE only for authenticated (2.7244ms)
   error: relation "public.article_practice_receipt" does not exist
       at Ie.la (D:\workspace\Vocaflow-main-serving\node_modules\.pnpm\@electric-sql+pglite@0.5.8\node_modules\@electric-sql\pglite\dist\index.cjs:4:22506)
       at Ie.Qa (D:\workspace\Vocaflow-main-serving\node_modules\.pnpm\@electric-sql+pglite@0.5.8\node_modules\@electric-sql\pglite\dist\index.cjs:4:19876)
@@ -62,18 +62,18 @@ test at scripts\db\r0-article-feedback-receipt\verify-isolated.test.mjs:158:3
     queryOptions: undefined
   }
 
-test at scripts\db\r0-article-feedback-receipt\verify-isolated.test.mjs:180:3
-✖ T02 no answer/explanation before legitimate grading: the public getter is answer-free; a rejected submit leaves no rows (23.9738ms)
+test at scripts\db\r0-article-feedback-receipt\verify-isolated.test.mjs:182:3
+✖ T02 no answer/explanation before legitimate grading: the public getter is answer-free; a rejected submit leaves no rows (12.78ms)
   AssertionError [ERR_ASSERTION]: The input did not match the regular expression /Bad choice/. Input:
   
   'function public.submit_article_practice_receipted(unknown, unknown, unknown, unknown, unknown) does not exist'
   
-      at Object.<anonymous> (file:///D:/workspace/vocaflow-core2-receipt-sql/scripts/db/r0-article-feedback-receipt/verify-isolated.test.mjs:138:76)
+      at Object.<anonymous> (file:///D:/workspace/vocaflow-core2-receipt-sql/scripts/db/r0-article-feedback-receipt/verify-isolated.test.mjs:140:76)
       at expectedException (node:assert:578:17)
       at expectsError (node:assert:703:21)
       at strict.rejects (node:assert:769:3)
-      at async rejects (file:///D:/workspace/vocaflow-core2-receipt-sql/scripts/db/r0-article-feedback-receipt/verify-isolated.test.mjs:138:36)
-      at async TestContext.<anonymous> (file:///D:/workspace/vocaflow-core2-receipt-sql/scripts/db/r0-article-feedback-receipt/verify-isolated.test.mjs:185:5)
+      at async rejects (file:///D:/workspace/vocaflow-core2-receipt-sql/scripts/db/r0-article-feedback-receipt/verify-isolated.test.mjs:140:36)
+      at async TestContext.<anonymous> (file:///D:/workspace/vocaflow-core2-receipt-sql/scripts/db/r0-article-feedback-receipt/verify-isolated.test.mjs:187:5)
       at async Test.run (node:internal/test_runner/test:1409:7)
       at async Suite.processPendingSubtests (node:internal/test_runner/test:974:7) {
     generatedMessage: true,
@@ -84,8 +84,8 @@ test at scripts\db\r0-article-feedback-receipt\verify-isolated.test.mjs:180:3
     diff: 'simple'
   }
 
-test at scripts\db\r0-article-feedback-receipt\verify-isolated.test.mjs:192:3
-✖ T03 wrong answer: full key returned → answerIndex 0-based + explanations; submitted choice 0-based (choice conversion, end 5) (5.942ms)
+test at scripts\db\r0-article-feedback-receipt\verify-isolated.test.mjs:194:3
+✖ T03 wrong answer: full key returned → answerIndex 0-based + explanations; submitted choice 0-based (choice conversion, end 5) (1.8251ms)
   error: function public.submit_article_practice_receipted(unknown, unknown, unknown, unknown, unknown) does not exist
       at Ie.la (D:\workspace\Vocaflow-main-serving\node_modules\.pnpm\@electric-sql+pglite@0.5.8\node_modules\@electric-sql\pglite\dist\index.cjs:4:22506)
       at Ie.Qa (D:\workspace\Vocaflow-main-serving\node_modules\.pnpm\@electric-sql+pglite@0.5.8\node_modules\@electric-sql\pglite\dist\index.cjs:4:19876)
@@ -119,8 +119,8 @@ test at scripts\db\r0-article-feedback-receipt\verify-isolated.test.mjs:192:3
     queryOptions: undefined
   }
 
-test at scripts\db\r0-article-feedback-receipt\verify-isolated.test.mjs:209:3
-✖ T04 correct answer: explanations returned WITHOUT answer index (not inferred from correctness); choice end 1 → 0 (10.4407ms)
+test at scripts\db\r0-article-feedback-receipt\verify-isolated.test.mjs:213:3
+✖ T04 correct answer: explanations returned WITHOUT answer index (not inferred from correctness); choice end 1 → 0 (3.3333ms)
   error: function public.submit_article_practice_receipted(unknown, unknown, unknown, unknown, unknown) does not exist
       at Ie.la (D:\workspace\Vocaflow-main-serving\node_modules\.pnpm\@electric-sql+pglite@0.5.8\node_modules\@electric-sql\pglite\dist\index.cjs:4:22506)
       at Ie.Qa (D:\workspace\Vocaflow-main-serving\node_modules\.pnpm\@electric-sql+pglite@0.5.8\node_modules\@electric-sql\pglite\dist\index.cjs:4:19876)
@@ -154,8 +154,8 @@ test at scripts\db\r0-article-feedback-receipt\verify-isolated.test.mjs:209:3
     queryOptions: undefined
   }
 
-test at scripts\db\r0-article-feedback-receipt\verify-isolated.test.mjs:222:3
-✖ T05 old capture absent: legacy 4-arg submit still works, writes no receipt, reads as legacy_summary without content (1.5956ms)
+test at scripts\db\r0-article-feedback-receipt\verify-isolated.test.mjs:228:3
+✖ T05 old capture absent: legacy 4-arg submit still works, writes no receipt, reads as legacy_summary without content (0.5296ms)
   error: relation "public.article_practice_receipt" does not exist
       at Ie.la (D:\workspace\Vocaflow-main-serving\node_modules\.pnpm\@electric-sql+pglite@0.5.8\node_modules\@electric-sql\pglite\dist\index.cjs:4:22506)
       at Ie.Qa (D:\workspace\Vocaflow-main-serving\node_modules\.pnpm\@electric-sql+pglite@0.5.8\node_modules\@electric-sql\pglite\dist\index.cjs:4:19876)
@@ -189,8 +189,8 @@ test at scripts\db\r0-article-feedback-receipt\verify-isolated.test.mjs:222:3
     queryOptions: undefined
   }
 
-test at scripts\db\r0-article-feedback-receipt\verify-isolated.test.mjs:232:3
-✖ T06 old question/feedback remains after the current revision changes; history is never rewritten (5.5992ms)
+test at scripts\db\r0-article-feedback-receipt\verify-isolated.test.mjs:239:3
+✖ T06 old question/feedback remains after the current revision changes; history is never rewritten (2.4196ms)
   error: function public.get_article_practice_receipt(unknown) does not exist
       at Ie.la (D:\workspace\Vocaflow-main-serving\node_modules\.pnpm\@electric-sql+pglite@0.5.8\node_modules\@electric-sql\pglite\dist\index.cjs:4:22506)
       at Ie.Qa (D:\workspace\Vocaflow-main-serving\node_modules\.pnpm\@electric-sql+pglite@0.5.8\node_modules\@electric-sql\pglite\dist\index.cjs:4:19876)
@@ -224,8 +224,8 @@ test at scripts\db\r0-article-feedback-receipt\verify-isolated.test.mjs:232:3
     queryOptions: undefined
   }
 
-test at scripts\db\r0-article-feedback-receipt\verify-isolated.test.mjs:242:3
-✖ T07 material change between load and submit: Presentation changed before grading, no attempt, no receipt (2.9781ms)
+test at scripts\db\r0-article-feedback-receipt\verify-isolated.test.mjs:249:3
+✖ T07 material change between load and submit: Presentation changed before grading, no attempt, no receipt (2.9999ms)
   error: relation "public.article_practice_receipt" does not exist
       at Ie.la (D:\workspace\Vocaflow-main-serving\node_modules\.pnpm\@electric-sql+pglite@0.5.8\node_modules\@electric-sql\pglite\dist\index.cjs:4:22506)
       at Ie.Qa (D:\workspace\Vocaflow-main-serving\node_modules\.pnpm\@electric-sql+pglite@0.5.8\node_modules\@electric-sql\pglite\dist\index.cjs:4:19876)
@@ -259,8 +259,8 @@ test at scripts\db\r0-article-feedback-receipt\verify-isolated.test.mjs:242:3
     queryOptions: undefined
   }
 
-test at scripts\db\r0-article-feedback-receipt\verify-isolated.test.mjs:250:3
-✖ T08 failed capture leaves no orphan new attempt (whole call rolls back); known old attempts intact (2.7016ms)
+test at scripts\db\r0-article-feedback-receipt\verify-isolated.test.mjs:257:3
+✖ T08 failed capture leaves no orphan new attempt (whole call rolls back); known old attempts intact (2.7789ms)
   error: relation "public.article_practice_receipt" does not exist
       at Ie.la (D:\workspace\Vocaflow-main-serving\node_modules\.pnpm\@electric-sql+pglite@0.5.8\node_modules\@electric-sql\pglite\dist\index.cjs:4:22506)
       at Ie.Qa (D:\workspace\Vocaflow-main-serving\node_modules\.pnpm\@electric-sql+pglite@0.5.8\node_modules\@electric-sql\pglite\dist\index.cjs:4:19876)
@@ -294,8 +294,8 @@ test at scripts\db\r0-article-feedback-receipt\verify-isolated.test.mjs:250:3
     queryOptions: undefined
   }
 
-test at scripts\db\r0-article-feedback-receipt\verify-isolated.test.mjs:262:3
-✖ T09 selected goal: binding and receipt refer to the SAME attempt; goal errors leave nothing (37.6043ms)
+test at scripts\db\r0-article-feedback-receipt\verify-isolated.test.mjs:269:3
+✖ T09 selected goal: binding and receipt refer to the SAME attempt; goal errors leave nothing (13.5965ms)
   error: function public.submit_article_practice_with_goal_receipted(unknown, unknown, unknown, unknown, unknown, unknown, unknown) does not exist
       at Ie.la (D:\workspace\Vocaflow-main-serving\node_modules\.pnpm\@electric-sql+pglite@0.5.8\node_modules\@electric-sql\pglite\dist\index.cjs:4:22506)
       at Ie.Qa (D:\workspace\Vocaflow-main-serving\node_modules\.pnpm\@electric-sql+pglite@0.5.8\node_modules\@electric-sql\pglite\dist\index.cjs:4:19876)
@@ -325,12 +325,12 @@ test at scripts\db\r0-article-feedback-receipt\verify-isolated.test.mjs:262:3
     line: '636',
     routine: 'ParseFuncOrColumn',
     query: 'select public.submit_article_practice_with_goal_receipted($1, $2, $3, $4, $5, $6, $7) r',
-    params: [ 'a0000000-0000-4000-8000-000000000001', 'c0000000-0000-4000-8000-00000000000a', 'd0000000-0000-4000-8000-000000000001', 5, { passage: 'Synthetic passage.', stem_ko: '글의 제목으로 가장 적절한 것은?', choices: [Array], choice_language: 'en' }, '404d9123-a609-4443-aeed-0e436e31ad7b', 1 ],
+    params: [ 'a0000000-0000-4000-8000-000000000001', 'c0000000-0000-4000-8000-00000000000a', 'd0000000-0000-4000-8000-000000000001', 5, { passage: 'Synthetic passage.', stem_ko: '글의 제목으로 가장 적절한 것은?', choices: [Array], choice_language: 'en' }, '2b755ac3-a808-4042-a159-dc257e09dfde', 1 ],
     queryOptions: undefined
   }
 
-test at scripts\db\r0-article-feedback-receipt\verify-isolated.test.mjs:278:3
-✖ T10 repeated read writes 0 rows and changes nothing (1.0574ms)
+test at scripts\db\r0-article-feedback-receipt\verify-isolated.test.mjs:285:3
+✖ T10 repeated read writes 0 rows and changes nothing (0.8404ms)
   error: relation "public.article_practice_receipt" does not exist
       at Ie.la (D:\workspace\Vocaflow-main-serving\node_modules\.pnpm\@electric-sql+pglite@0.5.8\node_modules\@electric-sql\pglite\dist\index.cjs:4:22506)
       at Ie.Qa (D:\workspace\Vocaflow-main-serving\node_modules\.pnpm\@electric-sql+pglite@0.5.8\node_modules\@electric-sql\pglite\dist\index.cjs:4:19876)
@@ -364,8 +364,8 @@ test at scripts\db\r0-article-feedback-receipt\verify-isolated.test.mjs:278:3
     queryOptions: undefined
   }
 
-test at scripts\db\r0-article-feedback-receipt\verify-isolated.test.mjs:288:3
-✖ T11 foreign actor (A→B) and nonexistent are indistinguishable; signed_out / invalid (3.162ms)
+test at scripts\db\r0-article-feedback-receipt\verify-isolated.test.mjs:295:3
+✖ T11 foreign actor (A→B) and nonexistent are indistinguishable; signed_out / invalid (1.8116ms)
   error: function public.get_article_practice_receipt(unknown) does not exist
       at Ie.la (D:\workspace\Vocaflow-main-serving\node_modules\.pnpm\@electric-sql+pglite@0.5.8\node_modules\@electric-sql\pglite\dist\index.cjs:4:22506)
       at Ie.Qa (D:\workspace\Vocaflow-main-serving\node_modules\.pnpm\@electric-sql+pglite@0.5.8\node_modules\@electric-sql\pglite\dist\index.cjs:4:19876)
@@ -399,18 +399,18 @@ test at scripts\db\r0-article-feedback-receipt\verify-isolated.test.mjs:288:3
     queryOptions: undefined
   }
 
-test at scripts\db\r0-article-feedback-receipt\verify-isolated.test.mjs:297:3
-✖ T12 raw-table bypass denied for authenticated, anon and service_role (SELECT/INSERT/UPDATE/DELETE) (4.5937ms)
+test at scripts\db\r0-article-feedback-receipt\verify-isolated.test.mjs:304:3
+✖ T12 raw-table bypass denied for authenticated, anon and service_role (SELECT/INSERT/UPDATE/DELETE) (1.7971ms)
   AssertionError [ERR_ASSERTION]: The input did not match the regular expression /permission denied/. Input:
   
   'relation "public.article_practice_receipt" does not exist'
   
-      at Object.<anonymous> (file:///D:/workspace/vocaflow-core2-receipt-sql/scripts/db/r0-article-feedback-receipt/verify-isolated.test.mjs:138:76)
+      at Object.<anonymous> (file:///D:/workspace/vocaflow-core2-receipt-sql/scripts/db/r0-article-feedback-receipt/verify-isolated.test.mjs:140:76)
       at expectedException (node:assert:578:17)
       at expectsError (node:assert:703:21)
       at strict.rejects (node:assert:769:3)
-      at async rejects (file:///D:/workspace/vocaflow-core2-receipt-sql/scripts/db/r0-article-feedback-receipt/verify-isolated.test.mjs:138:36)
-      at async TestContext.<anonymous> (file:///D:/workspace/vocaflow-core2-receipt-sql/scripts/db/r0-article-feedback-receipt/verify-isolated.test.mjs:299:7)
+      at async rejects (file:///D:/workspace/vocaflow-core2-receipt-sql/scripts/db/r0-article-feedback-receipt/verify-isolated.test.mjs:140:36)
+      at async TestContext.<anonymous> (file:///D:/workspace/vocaflow-core2-receipt-sql/scripts/db/r0-article-feedback-receipt/verify-isolated.test.mjs:306:7)
       at async Test.run (node:internal/test_runner/test:1409:7)
       at async Suite.processPendingSubtests (node:internal/test_runner/test:974:7) {
     generatedMessage: true,
@@ -421,8 +421,8 @@ test at scripts\db\r0-article-feedback-receipt\verify-isolated.test.mjs:297:3
     diff: 'simple'
   }
 
-test at scripts\db\r0-article-feedback-receipt\verify-isolated.test.mjs:309:3
-✖ T13 rights withdrawal / unknown rights / suspended account → withheld, no content (8.5816ms)
+test at scripts\db\r0-article-feedback-receipt\verify-isolated.test.mjs:316:3
+✖ T13 rights withdrawal / unknown rights / suspended account → withheld, no content (2.1344ms)
   error: function public.get_article_practice_receipt(unknown) does not exist
       at Ie.la (D:\workspace\Vocaflow-main-serving\node_modules\.pnpm\@electric-sql+pglite@0.5.8\node_modules\@electric-sql\pglite\dist\index.cjs:4:22506)
       at Ie.Qa (D:\workspace\Vocaflow-main-serving\node_modules\.pnpm\@electric-sql+pglite@0.5.8\node_modules\@electric-sql\pglite\dist\index.cjs:4:19876)
@@ -456,18 +456,18 @@ test at scripts\db\r0-article-feedback-receipt\verify-isolated.test.mjs:309:3
     queryOptions: undefined
   }
 
-test at scripts\db\r0-article-feedback-receipt\verify-isolated.test.mjs:322:3
-✖ T14 immutable: even the table owner cannot UPDATE a receipt (1.3142ms)
+test at scripts\db\r0-article-feedback-receipt\verify-isolated.test.mjs:330:3
+✖ T14 immutable: even the table owner cannot UPDATE a receipt (0.4303ms)
   AssertionError [ERR_ASSERTION]: The input did not match the regular expression /Receipt is immutable/. Input:
   
   'relation "public.article_practice_receipt" does not exist'
   
-      at Object.<anonymous> (file:///D:/workspace/vocaflow-core2-receipt-sql/scripts/db/r0-article-feedback-receipt/verify-isolated.test.mjs:138:76)
+      at Object.<anonymous> (file:///D:/workspace/vocaflow-core2-receipt-sql/scripts/db/r0-article-feedback-receipt/verify-isolated.test.mjs:140:76)
       at expectedException (node:assert:578:17)
       at expectsError (node:assert:703:21)
       at strict.rejects (node:assert:769:3)
-      at async rejects (file:///D:/workspace/vocaflow-core2-receipt-sql/scripts/db/r0-article-feedback-receipt/verify-isolated.test.mjs:138:36)
-      at async TestContext.<anonymous> (file:///D:/workspace/vocaflow-core2-receipt-sql/scripts/db/r0-article-feedback-receipt/verify-isolated.test.mjs:323:5)
+      at async rejects (file:///D:/workspace/vocaflow-core2-receipt-sql/scripts/db/r0-article-feedback-receipt/verify-isolated.test.mjs:140:36)
+      at async TestContext.<anonymous> (file:///D:/workspace/vocaflow-core2-receipt-sql/scripts/db/r0-article-feedback-receipt/verify-isolated.test.mjs:331:5)
       at async Test.run (node:internal/test_runner/test:1409:7)
       at async Suite.processPendingSubtests (node:internal/test_runner/test:974:7) {
     generatedMessage: true,
@@ -478,8 +478,8 @@ test at scripts\db\r0-article-feedback-receipt\verify-isolated.test.mjs:322:3
     diff: 'simple'
   }
 
-test at scripts\db\r0-article-feedback-receipt\verify-isolated.test.mjs:326:3
-✖ T15 cascade: deleting the attempt (owner) or the account removes its receipt in the same statement (7.1747ms)
+test at scripts\db\r0-article-feedback-receipt\verify-isolated.test.mjs:334:3
+✖ T15 cascade: deleting the attempt (owner) or the account removes its receipt in the same statement (2.1738ms)
   error: relation "public.article_practice_receipt" does not exist
       at Ie.la (D:\workspace\Vocaflow-main-serving\node_modules\.pnpm\@electric-sql+pglite@0.5.8\node_modules\@electric-sql\pglite\dist\index.cjs:4:22506)
       at Ie.Qa (D:\workspace\Vocaflow-main-serving\node_modules\.pnpm\@electric-sql+pglite@0.5.8\node_modules\@electric-sql\pglite\dist\index.cjs:4:19876)
@@ -513,8 +513,8 @@ test at scripts\db\r0-article-feedback-receipt\verify-isolated.test.mjs:326:3
     queryOptions: undefined
   }
 
-test at scripts\db\r0-article-feedback-receipt\verify-isolated.test.mjs:335:3
-✖ T16 withdraw.sql: REVOKE only — capture/read no longer executable, rows kept, legacy 4-arg path still works (1.0059ms)
+test at scripts\db\r0-article-feedback-receipt\verify-isolated.test.mjs:343:3
+✖ T16 withdraw.sql: REVOKE only — capture/read no longer executable, rows kept, legacy 4-arg path still works (0.3403ms)
   error: relation "public.article_practice_receipt" does not exist
       at Ie.la (D:\workspace\Vocaflow-main-serving\node_modules\.pnpm\@electric-sql+pglite@0.5.8\node_modules\@electric-sql\pglite\dist\index.cjs:4:22506)
       at Ie.Qa (D:\workspace\Vocaflow-main-serving\node_modules\.pnpm\@electric-sql+pglite@0.5.8\node_modules\@electric-sql\pglite\dist\index.cjs:4:19876)

@@ -54,6 +54,12 @@ Requires T-0424 `submit_article_practice_with_goal` to be applied first (depende
   re-read **under the submit locks** before grading. Client must reload the question; it must NOT resubmit the old choice.
 - `Receipt capture failed` — the graded attempt could not be bound 1:1 (defensive; should not occur).
 
+**Error precedence (F6, documented, order unchanged):** the capture RPCs first run the auth/choice checks and the
+locked presentation recheck (`Forbidden` → `Bad request` → `Bad choice` → `Item not available` / `Article not available` →
+`Presentation changed`), and only then delegate to the composed submit. So on the goal variant, goal errors
+(`Goal not available` / `Goal revision stale` / `Goal not active`) surface only after the presentation matched. Either way the
+whole call rolls back; the client handles each error independently and never retries unbound or with another goal.
+
 Retry semantics are the existing append-per-call semantics: no idempotency key, no exactly-once. After a transport-uncertain
 result the client must not guess or reuse "the latest attempt"; it may only read a receipt by an `attempt_id` it actually received.
 
@@ -69,8 +75,8 @@ Takes ONLY the attempt id; identity is `auth.uid()`. Foreign and nonexistent att
 | state | returned by | meaning / fields |
 |---|---|---|
 | `ready` | read RPC | owner + receipt present + current access/rights granted → full projection below |
-| `legacy_summary` | read RPC | owner's attempt exists but has NO receipt (old row / unbound legacy caller). `{state, attemptId, correct, respondedAt}` only — no content, no reconstruction |
-| `withheld` | read RPC | owner + receipt present, but access/rights are denied or unknown now (article not published / not copyright_safe_in_kr / missing, or account suspended/deleted). `{state, attemptId}` only |
+| `legacy_summary` | read RPC | owner's attempt exists but has NO receipt (old row / unbound legacy caller), account active. `{state, attemptId, correct, respondedAt}` only — no content, no reconstruction |
+| `withheld` | read RPC | owner's attempt, but access is denied now: account suspended/deleted (checked first, for every own attempt incl. ones without a receipt — F4), or the receipt's article rights are denied/unknown (not published / not copyright_safe_in_kr / missing). `{state, attemptId}` only |
 | `not_found` | read RPC | no such attempt OR not this user's (indistinguishable). `{state}` |
 | `signed_out` | read RPC | `auth.uid()` is null. `{state}` |
 | `invalid` | read RPC | `p_attempt_id` null, or the stored receipt fails its own integrity check. `{state}` |
@@ -113,4 +119,6 @@ Explanation fields are independent of `answerIndex`: a correct answer normally h
 Private table `article_practice_receipt`, PK = FK `attempt_id → csat_item_attempts(id) ON DELETE CASCADE`
 (owner account deletion and owner attempt deletion remove the receipt). RLS on with no policies, and no table privileges for
 anon/authenticated/service_role, so the receipt is reachable only through the read RPC (no raw-table bypass).
-Immutable: a trigger rejects UPDATE. Exactly one receipt per attempt. Capture is one transaction with the graded attempt.
+**Update-immutable, not undeletable (F3):** a trigger rejects every UPDATE (any role); deletion still happens through the
+declared cascade only — the owner deleting their own attempt (`cia_owner`) or account deletion removes the receipt with it.
+Exactly one receipt per attempt. Capture is one transaction with the graded attempt.

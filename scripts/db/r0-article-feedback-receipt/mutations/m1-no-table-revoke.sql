@@ -48,7 +48,7 @@ comment on table public.article_practice_receipt is
   'T-0502 private immutable feedback receipt, 1:1 with csat_item_attempts. Read only via get_article_practice_receipt.';
 
 alter table public.article_practice_receipt enable row level security;
--- MUTATION: revoke removed
+-- MUTATION: table revoke removed
 
 create function public.article_practice_receipt_immutable() returns trigger
 language plpgsql set search_path = public, pg_temp as $$
@@ -87,6 +87,8 @@ begin
   -- the attempt must be this caller's, for this item, with the same correctness, and inserted by the current transaction
   select count(*) into v_n from public.csat_item_attempts c
    where c.id = v_attempt and c.user_id = v_uid and c.dcp_item_id = p_item_id and c.is_correct = v_correct
+     -- grade_dcp_item stores csat_item_attempts.text_id = csat_dcp_items.ref_id, i.e. the ARTICLE id (not texts.id)
+     and c.text_id is not distinct from p_article_id
      and c.xmin::text = (pg_current_xact_id()::xid)::text;
   if v_n <> 1 then raise exception 'Receipt capture failed'; end if;
 
@@ -184,6 +186,10 @@ begin
   select * into a from public.csat_item_attempts c where c.id = p_attempt_id and c.user_id = v_uid;
   if not found then return jsonb_build_object('state', 'not_found'); end if;   -- foreign == nonexistent
 
+  -- account access first: a suspended/deleted account gets withheld for every own attempt, receipt or not
+  select up.status into v_status from public.user_profiles up where up.user_id = v_uid;
+  if v_status in ('suspended', 'deleted') then return jsonb_build_object('state', 'withheld', 'attemptId', a.id); end if;
+
   select * into r from public.article_practice_receipt x where x.attempt_id = a.id;
   if not found then
     return jsonb_build_object('state', 'legacy_summary', 'attemptId', a.id, 'correct', a.is_correct, 'respondedAt', a.responded_at);
@@ -194,11 +200,10 @@ begin
     return jsonb_build_object('state', 'invalid');
   end if;
 
-  -- current access and rights BEFORE projecting any content; unknown = withheld
-  select up.status into v_status from public.user_profiles up where up.user_id = v_uid;
+  -- current article rights BEFORE projecting any content; unknown = withheld
   select (la.status = 'published' and la.copyright_safe_in_kr is true) into v_rights
     from public.library_articles la where la.id = r.article_id;
-  if v_status in ('suspended', 'deleted') or v_rights is not true then
+  if v_rights is not true then
     return jsonb_build_object('state', 'withheld', 'attemptId', a.id);
   end if;
 

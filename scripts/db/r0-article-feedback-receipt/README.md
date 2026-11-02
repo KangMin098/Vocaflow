@@ -46,7 +46,8 @@ After that, the app (T-0503) switches to the receipted RPCs.
 1. Signed in and not suspended or deleted. Args present. Choice 1..5. Errors and order match `submit_article_practice`.
 2. Take the `FOR SHARE` locks on the item and article rows (the same locks the submit path takes, held to commit). Re-read the presentation from `article_practice_items`. If it is not equal to `p_presented`, raise **`Presentation changed`** before grading.
 3. Delegate to the unchanged `submit_article_practice`, or `submit_article_practice_with_goal`. Exactly one `grade_dcp_item` runs and exactly one attempt is inserted; nothing is graded twice.
-4. Bind exactly that attempt: this caller, this item, same correctness, **inserted by the current transaction** (`xmin`). Otherwise raise `Receipt capture failed`.
+4. Bind exactly that attempt: this caller, this item, same correctness, attempt `text_id` = the article id, and **inserted by the current transaction** (`xmin`). Otherwise raise `Receipt capture failed`.
+   - On F5: `grade_dcp_item` writes `csat_item_attempts.text_id = csat_dcp_items.ref_id`, which is the ARTICLE id, not `texts.id`. So the binding is `c.text_id is not distinct from p_article_id`. A literal `c.text_id = p_text_id` would reject every legitimate capture.
 5. Insert the one receipt. The PK prevents a second receipt or an overwrite. Return the unchanged grade JSON plus `receipt.attemptId`.
 
 ## Withdrawal (`withdraw.sql`)
@@ -62,22 +63,22 @@ Stubs: auth, roles and default privileges, tables, getter (production projection
 |---|---|
 | T01 | private table, cascade FKs, EXECUTE matrix, read RPC STABLE, no zero-arg "latest" accessor |
 | T02 | no answer or explanation before legitimate grading; rejected submit leaves 0 rows |
-| T03 | wrong answer: full return → answerIndex (0-based) + explanations; choice 5 → 4 |
-| T04 | correct answer: explanations WITHOUT answer index (not inferred); choice 1 → 0 |
+| T03 | wrong answer: exactly 12 `ready` keys; `returned` is exactly answerIndex (0-based) + explanations; choice 5 → 4 |
+| T04 | correct answer: exactly 12 `ready` keys; `returned` is exactly the explanations, with no answer index (not inferred); choice 1 → 0 |
 | T05 | old capture absent → legacy_summary; legacy caller unchanged |
 | T06 | old question/feedback remains after the current revision changes (`currentFeedbackChanged`) |
 | T07 | material change between load and submit → Presentation changed, 0 rows |
-| T08 | failed capture (bad answer, no key, foreign attempt) → no orphan attempt |
+| T08 | failed capture (bad answer, no key, foreign attempt, returned `correct` ≠ inserted `is_correct`) → no orphan attempt |
 | T09 | selected goal: binding and receipt are the SAME attempt; goal error leaves nothing |
 | T10 | repeated read writes 0 rows |
 | T11 | A→B foreign == nonexistent; signed_out; invalid; B cannot capture on A's text |
 | T12 | raw-table bypass denied for authenticated, anon and service_role |
-| T13 | rights withdrawn, unknown or suspended → withheld with no content |
+| T13 | rights withdrawn, unknown or suspended → withheld with no content. A suspended account is withheld before legacy_summary (F4) |
 | T14 | immutability |
 | T15 | cascade on attempt delete and account delete |
 | T16 | withdraw.sql REVOKE-only; legacy path still works |
 
-The mutations m0 (proposal absent, i.e. base), m1 (table revoke removed), m2 (answer inferred from correctness), m3 (rights check removed), m4 (presentation recheck removed) and m5 (same-transaction check removed) each make the suite fail; the exit files are in `evidence/`.
+The mutations m0 (proposal absent, i.e. base), m1 (table revoke removed), m2 (answer inferred from correctness), m3 (rights check removed), m4 (presentation recheck removed), m5 (same-transaction check removed), r3 (full stored answer_key projected) and r4 (is_correct binding dropped) each make the suite fail; the exit files are in `evidence/`.
 
 **Limits.**
 - The production `grade_dcp_item`, the getter's reviewed-hash list, Supabase RLS internals and PostgREST are not exercised.
