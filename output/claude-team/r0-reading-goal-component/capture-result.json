@@ -1,0 +1,386 @@
+{
+  "task": "T-0379",
+  "sources": [
+    {
+      "path": "apps/web/src/components/library/browse/SavedReadingGoals.tsx",
+      "sha256": "cee0d3ba0eea7e52378a326e482ab6db0329f588088fe01bbe7724fd4dcd4d49"
+    },
+    {
+      "path": "apps/web/src/lib/learner/reading-goals/controller.ts",
+      "sha256": "79a65abd4a4930bad290f2cf70e9c3c11c8320af559244f2fa545e8941bb1a3f"
+    },
+    {
+      "path": "apps/web/src/lib/learner/reading-goals/template.ts",
+      "sha256": "00dba93df979b8c676bf7f149b803c9f3f3562992babd481317256c6789d2a31"
+    },
+    {
+      "path": "apps/web/src/lib/learner/reading-goals/validation.ts",
+      "sha256": "6894f5e831f12c30e9a83e640079199834aacce8ba21b6d10dcb1a15c226b9de"
+    },
+    {
+      "path": "apps/web/src/lib/learner/reading-goals/types.ts",
+      "sha256": "cf81f01b58296d0cd030e926d53c1cf666bbe3683fdf34000ad262f8fd1b0638"
+    }
+  ],
+  "doubles": [
+    "ReadingGoalPort (deferred)",
+    "request key generator",
+    "auth source (sync known uid)",
+    "@/lib/supabase/client (throws)"
+  ],
+  "live_auth": false,
+  "db": 0,
+  "next": false,
+  "network_external": 0,
+  "results": [
+    {
+      "width": 1280,
+      "name": "로그인 전: 가로 넘침 0",
+      "pass": true,
+      "detail": "overflow=0"
+    },
+    {
+      "width": 1280,
+      "name": "로그인 전: 버튼 ≥44px",
+      "pass": true,
+      "detail": "min=44"
+    },
+    {
+      "width": 1280,
+      "name": "불러오기 실패: Tab = 다시 불러오기 · 보이는 초점",
+      "pass": true,
+      "detail": "{\"tag\":\"BUTTON\",\"text\":\"다시 불러오기\",\"visible\":true}"
+    },
+    {
+      "width": 1280,
+      "name": "불러오기 실패: 빈 목록으로 보이지 않음",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "width": 1280,
+      "name": "불러오기 실패: 가로 넘침 0",
+      "pass": true,
+      "detail": "overflow=0"
+    },
+    {
+      "width": 1280,
+      "name": "불러오기 실패: 버튼 ≥44px",
+      "pass": true,
+      "detail": "min=44"
+    },
+    {
+      "width": 1280,
+      "name": "고르기: 가로 넘침 0",
+      "pass": true,
+      "detail": "overflow=0"
+    },
+    {
+      "width": 1280,
+      "name": "고르기: 버튼 ≥44px",
+      "pass": true,
+      "detail": "min=44"
+    },
+    {
+      "width": 1280,
+      "name": "저장 확인: 읽기 · Tab 순서 저장 → 취소",
+      "pass": true,
+      "detail": "[\"저장\",\"취소\"]"
+    },
+    {
+      "width": 1280,
+      "name": "저장 확인: 보이는 초점",
+      "pass": true,
+      "detail": "{\"tag\":\"BUTTON\",\"text\":\"취소\",\"visible\":true}"
+    },
+    {
+      "width": 1280,
+      "name": "저장 확인: 가로 넘침 0",
+      "pass": true,
+      "detail": "overflow=0"
+    },
+    {
+      "width": 1280,
+      "name": "저장 확인: 버튼 ≥44px",
+      "pass": true,
+      "detail": "min=44"
+    },
+    {
+      "width": 1280,
+      "name": "보내는 중: Enter 2회 → append 1",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "width": 1280,
+      "name": "확인 안 됨: 상태 확인만",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "width": 1280,
+      "name": "확인 안 됨: 가로 넘침 0",
+      "pass": true,
+      "detail": "overflow=0"
+    },
+    {
+      "width": 1280,
+      "name": "확인 안 됨: 버튼 ≥44px",
+      "pass": true,
+      "detail": "min=44"
+    },
+    {
+      "width": 1280,
+      "name": "충돌: 가로 넘침 0",
+      "pass": true,
+      "detail": "overflow=0"
+    },
+    {
+      "width": 1280,
+      "name": "충돌: 버튼 ≥44px",
+      "pass": true,
+      "detail": "min=44"
+    },
+    {
+      "width": 1280,
+      "name": "목표+기록: 읽기 순서 제목 → 목표 → 기록",
+      "pass": true,
+      "detail": "[\"H2\",\"LI\",\"H3\",\"LI\",\"LI\",\"LI\"]"
+    },
+    {
+      "width": 1280,
+      "name": "목표+기록: Tab = 잠시 멈추기 · 보이는 초점",
+      "pass": true,
+      "detail": "{\"tag\":\"BUTTON\",\"text\":\"잠시 멈추기\",\"visible\":true}"
+    },
+    {
+      "width": 1280,
+      "name": "목표+기록: 가로 넘침 0",
+      "pass": true,
+      "detail": "overflow=0"
+    },
+    {
+      "width": 1280,
+      "name": "목표+기록: 버튼 ≥44px",
+      "pass": true,
+      "detail": "min=44"
+    },
+    {
+      "width": 1280,
+      "name": "페이지 오류 0",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "width": 1440,
+      "name": "로그인 전: 가로 넘침 0",
+      "pass": true,
+      "detail": "overflow=0"
+    },
+    {
+      "width": 1440,
+      "name": "로그인 전: 버튼 ≥44px",
+      "pass": true,
+      "detail": "min=44"
+    },
+    {
+      "width": 1440,
+      "name": "불러오기 실패: Tab = 다시 불러오기 · 보이는 초점",
+      "pass": true,
+      "detail": "{\"tag\":\"BUTTON\",\"text\":\"다시 불러오기\",\"visible\":true}"
+    },
+    {
+      "width": 1440,
+      "name": "불러오기 실패: 빈 목록으로 보이지 않음",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "width": 1440,
+      "name": "불러오기 실패: 가로 넘침 0",
+      "pass": true,
+      "detail": "overflow=0"
+    },
+    {
+      "width": 1440,
+      "name": "불러오기 실패: 버튼 ≥44px",
+      "pass": true,
+      "detail": "min=44"
+    },
+    {
+      "width": 1440,
+      "name": "고르기: 가로 넘침 0",
+      "pass": true,
+      "detail": "overflow=0"
+    },
+    {
+      "width": 1440,
+      "name": "고르기: 버튼 ≥44px",
+      "pass": true,
+      "detail": "min=44"
+    },
+    {
+      "width": 1440,
+      "name": "저장 확인: 읽기 · Tab 순서 저장 → 취소",
+      "pass": true,
+      "detail": "[\"저장\",\"취소\"]"
+    },
+    {
+      "width": 1440,
+      "name": "저장 확인: 보이는 초점",
+      "pass": true,
+      "detail": "{\"tag\":\"BUTTON\",\"text\":\"취소\",\"visible\":true}"
+    },
+    {
+      "width": 1440,
+      "name": "저장 확인: 가로 넘침 0",
+      "pass": true,
+      "detail": "overflow=0"
+    },
+    {
+      "width": 1440,
+      "name": "저장 확인: 버튼 ≥44px",
+      "pass": true,
+      "detail": "min=44"
+    },
+    {
+      "width": 1440,
+      "name": "보내는 중: Enter 2회 → append 1",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "width": 1440,
+      "name": "확인 안 됨: 상태 확인만",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "width": 1440,
+      "name": "확인 안 됨: 가로 넘침 0",
+      "pass": true,
+      "detail": "overflow=0"
+    },
+    {
+      "width": 1440,
+      "name": "확인 안 됨: 버튼 ≥44px",
+      "pass": true,
+      "detail": "min=44"
+    },
+    {
+      "width": 1440,
+      "name": "충돌: 가로 넘침 0",
+      "pass": true,
+      "detail": "overflow=0"
+    },
+    {
+      "width": 1440,
+      "name": "충돌: 버튼 ≥44px",
+      "pass": true,
+      "detail": "min=44"
+    },
+    {
+      "width": 1440,
+      "name": "목표+기록: 읽기 순서 제목 → 목표 → 기록",
+      "pass": true,
+      "detail": "[\"H2\",\"LI\",\"H3\",\"LI\",\"LI\",\"LI\"]"
+    },
+    {
+      "width": 1440,
+      "name": "목표+기록: Tab = 잠시 멈추기 · 보이는 초점",
+      "pass": true,
+      "detail": "{\"tag\":\"BUTTON\",\"text\":\"잠시 멈추기\",\"visible\":true}"
+    },
+    {
+      "width": 1440,
+      "name": "목표+기록: 가로 넘침 0",
+      "pass": true,
+      "detail": "overflow=0"
+    },
+    {
+      "width": 1440,
+      "name": "목표+기록: 버튼 ≥44px",
+      "pass": true,
+      "detail": "min=44"
+    },
+    {
+      "width": 1440,
+      "name": "페이지 오류 0",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "width": "all",
+      "name": "외부 요청 0",
+      "pass": true,
+      "detail": "external=0"
+    }
+  ],
+  "pass": true,
+  "screenshots": [
+    {
+      "file": "pc1280-1-signed-out.png",
+      "sha256": "201bb221c5c9ac50dc813e56fdd9431a8ca3c09b1acca7264cd21964bd124cae"
+    },
+    {
+      "file": "pc1280-2-unavailable.png",
+      "sha256": "b27eb4ad901bc9f88b062ea4f5bd21086015be56c89eaedbc6c83d9a861fdb22"
+    },
+    {
+      "file": "pc1280-3-choose.png",
+      "sha256": "09363a08851f0f21f37bde82b3eae851439df0d4b90d7ab34cb32440ab1d28cd"
+    },
+    {
+      "file": "pc1280-4-confirm.png",
+      "sha256": "b5ff0efa96268361c34d8b41378ac7794610c3b72b18169a09bbf62be4561f7b"
+    },
+    {
+      "file": "pc1280-5-sending.png",
+      "sha256": "6ea2d800704b04c5d43959d4c303dce68c3b32937888465c9d03eb4cb6755681"
+    },
+    {
+      "file": "pc1280-6-unconfirmed.png",
+      "sha256": "fc6f76d05143a9e79b0153de8002e93151e918e946092e92f38f0af949587631"
+    },
+    {
+      "file": "pc1280-7-conflict.png",
+      "sha256": "57ff1f1e7227a6faf4d6c437f89fef812083016bd15bf9c0c67bac4e8b8becd1"
+    },
+    {
+      "file": "pc1280-8-goal-history.png",
+      "sha256": "2676f7bbc96b10dc339d641ec7ed7150f7ea64d193add64e4c7a7fc276ea3dce"
+    },
+    {
+      "file": "pc1440-1-signed-out.png",
+      "sha256": "4b4283c04cfe8b23d3c29c94cfb60f9a2c62e56a8932917ce387d4c7f8b21ab5"
+    },
+    {
+      "file": "pc1440-2-unavailable.png",
+      "sha256": "fbe58c308dc458a8122e7f5fa774e1d210d49aff51554d3fb5df5ba4bbe61aca"
+    },
+    {
+      "file": "pc1440-3-choose.png",
+      "sha256": "d9200d520d37992981d8d7403c77d6c6179be52b32881ca50ebd37035eff7660"
+    },
+    {
+      "file": "pc1440-4-confirm.png",
+      "sha256": "ad13d47a41300d949314b2df6cb50002cd9ed04a46ca680e1900edc778793cb5"
+    },
+    {
+      "file": "pc1440-5-sending.png",
+      "sha256": "7ebae95d714bf35fb6080fa29eac54266cce3d6f69c340e0c789198fba414bc1"
+    },
+    {
+      "file": "pc1440-6-unconfirmed.png",
+      "sha256": "53282aabf11a8e70ff8aa0791744f8792d55fe29f610be6fddc01611bf9ac346"
+    },
+    {
+      "file": "pc1440-7-conflict.png",
+      "sha256": "6515eed673846e8aa805595253a08758f8e93046f581288685bf34d39db696de"
+    },
+    {
+      "file": "pc1440-8-goal-history.png",
+      "sha256": "22c31d5f5b6c533d2943daf841aa9ec90cfc5d75b7a24eb08cbae6cc01936566"
+    }
+  ]
+}
