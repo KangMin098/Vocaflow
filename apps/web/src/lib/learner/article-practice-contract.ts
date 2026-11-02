@@ -210,3 +210,46 @@ export const GOAL_REJECTION_COPY: Record<ArticleGoalRejection, string> = {
   paused: '고른 목표가 멈춤 상태예요. 이 답은 저장되지 않았어요. 목표를 다시 골라 주세요.',
   unavailable: '고른 목표를 지금 쓸 수 없어요. 이 답은 저장되지 않았어요. 목표를 다시 골라 주세요.',
 }
+
+// ── F03 — 학습자에게 **처음 보인** 공개 제시를 그대로 묶어 보낸다 ──
+// 제출 때 새로 읽은 제시로 바꿔 넣지 않는다(A 를 보고 고른 답이 B 로 채점 · 기록되지 않게). 공개 필드만 — 정답 · 해설 · 점수 없음.
+
+/** 화면에 보인 공개 제시(article_practice_items payload 의 공개 필드 그대로) */
+export interface ArticlePresentation {
+  passage?: string
+  stem_ko?: string
+  choices?: string[]
+  choice_language?: string
+}
+
+const PRESENTATION_KEYS = ['passage', 'stem_ko', 'choices', 'choice_language'] as const
+
+/** 정확한 공개 모양인가 — 아는 키만 · 문자열 · 선택지 1~5개 문자열. 그 밖(정답 · 해설 같은 키 포함)은 거부 */
+export function isArticlePresentation(v: unknown): v is ArticlePresentation {
+  if (typeof v !== 'object' || v === null || Array.isArray(v)) return false
+  const o = v as Record<string, unknown>
+  const keys = Object.keys(o)
+  if (keys.length === 0 || !keys.every((k) => (PRESENTATION_KEYS as readonly string[]).includes(k))) return false
+  for (const k of ['passage', 'stem_ko', 'choice_language'] as const) if (k in o && typeof o[k] !== 'string') return false
+  if ('choices' in o && !(Array.isArray(o.choices) && o.choices.length >= 1 && o.choices.length <= 5 && o.choices.every((c) => typeof c === 'string'))) return false
+  return true
+}
+
+/** 조회 행 payload → 공개 제시. 공개 아닌 키가 섞여 있으면 null(그대로 내보내지도 줄여 쓰지도 않는다) */
+export function publicPresentation(raw: unknown): ArticlePresentation | null {
+  return isArticlePresentation(raw) ? (JSON.parse(JSON.stringify(raw)) as ArticlePresentation) : null
+}
+
+function canonical(v: unknown): string {
+  if (Array.isArray(v)) return `[${v.map(canonical).join(',')}]`
+  if (v && typeof v === 'object') {
+    const o = v as Record<string, unknown>
+    return `{${Object.keys(o).sort().map((k) => `${JSON.stringify(k)}:${canonical(o[k])}`).join(',')}}`
+  }
+  return JSON.stringify(v)
+}
+
+/** 같은 제시인가 — jsonb 동치(키 순서 무시 · 선택지 순서 · 글자는 그대로 비교) */
+export function samePresentation(a: ArticlePresentation, b: ArticlePresentation): boolean {
+  return canonical(a) === canonical(b)
+}

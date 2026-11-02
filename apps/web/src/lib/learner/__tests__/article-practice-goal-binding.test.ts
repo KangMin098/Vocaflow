@@ -74,8 +74,8 @@ describe('목표 없이 — 기존 4인자 제출 그대로', () => {
     expect(r).toEqual({ ok: true, correct: false, attemptId: GRADE.attempt_id, answerKey: GRADE.answer_key })
     expect(writes()).toEqual([{ fn: 'submit_article_practice', args: { p_article_id: ART, p_text_id: 'text-1', p_item_id: ITEM, p_choice: 2 } }])
   })
-  it('영수증 wrapper 가 없으면(실행 전 거부) 그 확인 1회 뒤 기존 4인자로 — 영수증 없음', async () => {
-    const r = await submitArticlePractice(CTX, ITEM, { choice: 2 })
+  it('보였던 제시를 넘기면 영수증 wrapper 확인 1회(없음) 뒤 기존 4인자 — 영수증 없음', async () => {
+    const r = await submitArticlePractice(CTX, ITEM, { choice: 2 }, undefined, ROW.payload)
     expect(st.rpcCalls.map((c) => c.fn).filter((f) => f.startsWith('submit_'))).toEqual(['submit_article_practice_receipted', 'submit_article_practice'])
     expect(r).not.toHaveProperty('receipt')
   })

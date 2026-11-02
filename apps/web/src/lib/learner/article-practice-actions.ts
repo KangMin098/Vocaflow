@@ -25,6 +25,10 @@ import {
   classifyGoalSubmitError,
   isKnownSqlRollback,
   isMissingRpcFunction,
+  isArticlePresentation,
+  publicPresentation,
+  samePresentation,
+  type ArticlePresentation,
   goalEchoMatches,
   isArticleGoalSelection,
   keepCentralMeaningRows,
@@ -77,6 +81,11 @@ export type ArticlePracticeLoad =
        * 관문 계정과 마지막 확인 계정이 같을 때만 성공하므로 다른 계정에게 실리지 않는다.
        */
       readingText: string | null
+      /**
+       * F03 — 문항마다 이 로드가 받은 **공개 제시**(article_practice_items payload 의 공개 필드). 화면은 이것을 보이고,
+       * 제출 때 그대로 돌려보낸다(서버가 지금 제시와 잠금 아래 비교한다). 공개 아닌 키가 섞인 문항은 빠진다(영수증 없이 제출).
+       */
+      presentations: Record<string, ArticlePresentation>
     }
   | {
       ok: false
@@ -146,7 +155,12 @@ async function fetchCandidates(client: SupabaseClient, articleId: string): Promi
   }
   const items = keepCentralMeaningRows(data).map(toDcpChoiceItem)
   if (items.length === 0) return { load: { ok: false, reason: 'no_items' }, presented }
-  return { load: { ok: true, textId: '', ownerId: '', items, vocab: { kind: 'unknown' }, readingText: null }, presented }
+  const presentations: Record<string, ArticlePresentation> = {}
+  for (const it of items) {
+    const p = publicPresentation(presented.get(it.id))
+    if (p) presentations[it.id] = p
+  }
+  return { load: { ok: true, textId: '', ownerId: '', items, vocab: { kind: 'unknown' }, readingText: null, presentations }, presented }
 }
 
 /** PostgREST 의 「없는 함수」 — 실행 전에 거부되므로 쓰기가 일어나지 않았다(이 경우에만 다른 경로를 고려한다) */
@@ -244,6 +258,11 @@ export async function submitArticlePractice(
   answer: { choice?: unknown },
   /** Core 1 — 학습자가 고른 목표 판. 없거나 undefined 면 기존 4인자 제출 그대로(묶지 않음) */
   goal?: unknown,
+  /**
+   * F03 — 이 답을 고를 때 화면에 보였던 공개 제시(로드가 준 그대로). 있으면 지금 서버 제시와 같을 때만 그 객체를 영수증 제출에 싣는다.
+   * 없으면(이 제시를 모르는 호출) 영수증 없이 기존 제출만 한다 — 새로 읽은 제시로 대신하지 않는다.
+   */
+  expected?: unknown,
 ): Promise<ArticlePracticeGradeResult> {
   const choice = readCentralMeaningChoice(answer?.choice)
   if (choice === null) return { ok: false, error: '답을 하나 골라 주세요.' }
@@ -263,12 +282,24 @@ export async function submitArticlePractice(
   const { load: c, presented: presentedById } = await fetchCandidates(client, access.articleId)
   const matchedItem = c.ok ? c.items.find((i) => i.id === itemId) : undefined
   if (!matchedItem) return { ok: false, error: '이 문항은 지금 이 글의 연습이 아니에요.' }
-  // Core 2 — 이 학습자에게 보인(지금 서버가 준) 그 문항 payload 그대로
-  const presented = presentedById.get(matchedItem.id)
-  if (presented === undefined) return { ok: false, error: '이 문항은 지금 이 글의 연습이 아니에요.' }
+  // F03 — 보였던 제시(expected)가 있으면: 공개 모양이고 지금 서버 제시와 같을 때만 그 객체를 보낸다. 다르면 채점 · 기록 없이 다시 열게 한다.
+  let presented: ArticlePresentation | null = null
+  if (expected !== undefined) {
+    const current = publicPresentation(presentedById.get(matchedItem.id))
+    if (!isArticlePresentation(expected) || !current || !samePresentation(expected, current)) {
+      return { ok: false, error: PRESENTATION_CHANGED_COPY, presentationChanged: true }
+    }
+    presented = expected
+  }
   // 제출은 서버 wrapper(submit_article_practice, 제안 SQL)가 같은 트랜잭션에서 행을 잠그고 현재성을 다시 본 뒤
   // 기존 grade_dcp_item 에 넘긴다 — 앱의 사전 조회만으로는 조회와 채점 사이 판본 변경을 막지 못한다.
   const base = { p_article_id: access.articleId, p_text_id: access.textId, p_item_id: itemId, p_choice: choice }
+  if (selected === null && presented === null) {
+    // 보였던 제시를 모르는 호출 — 영수증 없이 기존 4인자 그대로(새로 읽은 제시로 영수증을 만들지 않는다)
+    const { data, error } = await client.rpc('submit_article_practice', base)
+    if (error) return { ok: false, error: error.message }
+    return withEvidence(readGradeReceipt(data), access.articleId, matchedItem)
+  }
   if (selected === null) {
     // Core 2 — 영수증을 함께 남기는 제출(제안 · 미설치일 수 있음). 함수가 **없을 때만**(실행 전 거부 · 쓰기 없음) 기존 4인자 제출로 간다.
     //   그 밖의 오류는 쓰기가 있었을 수도 있으므로 다른 경로로 다시 보내지 않는다.
@@ -287,9 +318,11 @@ export async function submitArticlePractice(
   }
   // 고른 목표가 있을 때만 — 검토된 wrapper 만 부른다. 실패 · 미설치여도 묶지 않은 제출 · 다른 목표로 다시 보내지 않는다(자동 재시도 없음)
   const goalArgs = { ...base, p_goal_id: selected.goalId, p_goal_revision: selected.revision }
-  let res = await client.rpc('submit_article_practice_with_goal_receipted', { ...goalArgs, p_presented: presented })
-  let receipted = true
-  if (res.error && isMissingFunction(res.error)) {
+  let receipted = presented !== null
+  let res = receipted
+    ? await client.rpc('submit_article_practice_with_goal_receipted', { ...goalArgs, p_presented: presented })
+    : await client.rpc('submit_article_practice_with_goal', goalArgs)
+  if (receipted && res.error && isMissingFunction(res.error)) {
     // 영수증 wrapper 만 없다(실행 전 거부 · 쓰기 없음) — 같은 목표 wrapper 로(영수증 없이). 그것도 없으면 아래에서 「설치 전」
     res = await client.rpc('submit_article_practice_with_goal', goalArgs)
     receipted = false

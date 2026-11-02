@@ -1,0 +1,431 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+◇ injected env (0) from ..\..\.env.local // tip: ⌘ multiple files { path: ['.env.local', '.env'] }
+◇ injected env (0) from .env.local // tip: ⌘ override existing { override: true }
+
+[7m[1m[36m RUN [39m[22m[27m [36mv1.6.1[39m [90mD:/workspace/vocaflow-core-app/apps/web[39m
+
+ [33m❯[39m src/lib/learner/__tests__/article-practice-actions.test.ts [2m ([22m[2m81 tests[22m [2m|[22m [31m19 failed[39m[2m)[22m[90m 45[2mms[22m[39m
+[31m   [33m❯[31m src/lib/learner/__tests__/article-practice-actions.test.ts[2m > [22mreviewed evidence is attached only after a valid Grass grade receipt[2m > [22msuccess correct/incorrect ee5a3e66-ee79-489f-b639-5a74c9b97a71/true has reviewed examples with exactly the original grade RPC count[39m
+[31m     → expected [ 'get_chapter_content', …(3) ] to deeply equal [ 'get_chapter_content', …(2) ][39m
+[31m   [33m❯[31m src/lib/learner/__tests__/article-practice-actions.test.ts[2m > [22mreviewed evidence is attached only after a valid Grass grade receipt[2m > [22msuccess correct/incorrect ee5a3e66-ee79-489f-b639-5a74c9b97a71/false has reviewed examples with exactly the original grade RPC count[39m
+[31m     → expected [ 'get_chapter_content', …(3) ] to deeply equal [ 'get_chapter_content', …(2) ][39m
+[31m   [33m❯[31m src/lib/learner/__tests__/article-practice-actions.test.ts[2m > [22mreviewed evidence is attached only after a valid Grass grade receipt[2m > [22msuccess correct/incorrect 417b9e52-a732-40ab-ab07-973c14455533/true has reviewed examples with exactly the original grade RPC count[39m
+[31m     → expected [ 'get_chapter_content', …(3) ] to deeply equal [ 'get_chapter_content', …(2) ][39m
+[31m   [33m❯[31m src/lib/learner/__tests__/article-practice-actions.test.ts[2m > [22mreviewed evidence is attached only after a valid Grass grade receipt[2m > [22msuccess correct/incorrect 417b9e52-a732-40ab-ab07-973c14455533/false has reviewed examples with exactly the original grade RPC count[39m
+[31m     → expected [ 'get_chapter_content', …(3) ] to deeply equal [ 'get_chapter_content', …(2) ][39m
+[31m   [33m❯[31m src/lib/learner/__tests__/article-practice-actions.test.ts[2m > [22mloadArticlePractice[2m > [22m정상 → 그 기사의 현재 후보만 DcpPlayer 문항으로(정답 없음)[39m
+[31m     → expected { ok: true, textId: 'text-1', …(4) } to deeply equal { ok: true, textId: 'text-1', …(5) }[39m
+[31m   [33m❯[31m src/lib/learner/__tests__/article-practice-actions.test.ts[2m > [22marticle reviewed choice adapter — getter와 같은 문항의 단일 서버 제출[2m > [22mtitle 후보를 원래 유형으로 읽고 같은 article/item/choice만 채점 wrapper에 보낸다[39m
+[31m     → expected [ 'get_chapter_content', …(5) ] to deeply equal [ 'get_chapter_content', …(4) ][39m
+[31m   [33m❯[31m src/lib/learner/__tests__/article-practice-actions.test.ts[2m > [22marticle reviewed choice adapter — getter와 같은 문항의 단일 서버 제출[2m > [22mtopic 후보를 원래 유형으로 읽고 같은 article/item/choice만 채점 wrapper에 보낸다[39m
+[31m     → expected [ 'get_chapter_content', …(5) ] to deeply equal [ 'get_chapter_content', …(4) ][39m
+[31m   [33m❯[31m src/lib/learner/__tests__/article-practice-actions.test.ts[2m > [22marticle reviewed choice adapter — getter와 같은 문항의 단일 서버 제출[2m > [22mblank 후보를 원래 유형으로 읽고 같은 article/item/choice만 채점 wrapper에 보낸다[39m
+[31m     → expected [ 'get_chapter_content', …(5) ] to deeply equal [ 'get_chapter_content', …(4) ][39m
+[31m   [33m❯[31m src/lib/learner/__tests__/article-practice-actions.test.ts[2m > [22marticle reviewed choice adapter — getter와 같은 문항의 단일 서버 제출[2m > [22mcontent_match 후보를 원래 유형으로 읽고 같은 article/item/choice만 채점 wrapper에 보낸다[39m
+[31m     → expected [ 'get_chapter_content', …(5) ] to deeply equal [ 'get_chapter_content', …(4) ][39m
+[31m   [33m❯[31m src/lib/learner/__tests__/article-practice-actions.test.ts[2m > [22mremaining reviewed annotations post-grade[2m > [22mremaining reviewed 'b69f287f-7d20-4770-8b88-8dfe0050ad0f' correct=true keeps one grade RPC[39m
+[31m     → expected [ 'get_chapter_content', …(3) ] to deeply equal [ 'get_chapter_content', …(2) ][39m
+[31m   [33m❯[31m src/lib/learner/__tests__/article-practice-actions.test.ts[2m > [22mremaining reviewed annotations post-grade[2m > [22mremaining reviewed 'b69f287f-7d20-4770-8b88-8dfe0050ad0f' correct=false keeps one grade RPC[39m
+[31m     → expected [ 'get_chapter_content', …(3) ] to deeply equal [ 'get_chapter_content', …(2) ][39m
+[31m   [33m❯[31m src/lib/learner/__tests__/article-practice-actions.test.ts[2m > [22mremaining reviewed annotations post-grade[2m > [22mremaining reviewed 'b72011b0-91e1-46bc-bf35-d2ef20f1aaea' correct=true keeps one grade RPC[39m
+[31m     → expected [ 'get_chapter_content', …(3) ] to deeply equal [ 'get_chapter_content', …(2) ][39m
+[31m   [33m❯[31m src/lib/learner/__tests__/article-practice-actions.test.ts[2m > [22mremaining reviewed annotations post-grade[2m > [22mremaining reviewed 'b72011b0-91e1-46bc-bf35-d2ef20f1aaea' correct=false keeps one grade RPC[39m
+[31m     → expected [ 'get_chapter_content', …(3) ] to deeply equal [ 'get_chapter_content', …(2) ][39m
+[31m   [33m❯[31m src/lib/learner/__tests__/article-practice-actions.test.ts[2m > [22mremaining reviewed annotations post-grade[2m > [22mremaining reviewed 'f236272e-e139-4a08-af64-dad4e59b76f5' correct=true keeps one grade RPC[39m
+[31m     → expected [ 'get_chapter_content', …(3) ] to deeply equal [ 'get_chapter_content', …(2) ][39m
+[31m   [33m❯[31m src/lib/learner/__tests__/article-practice-actions.test.ts[2m > [22mremaining reviewed annotations post-grade[2m > [22mremaining reviewed 'f236272e-e139-4a08-af64-dad4e59b76f5' correct=false keeps one grade RPC[39m
+[31m     → expected [ 'get_chapter_content', …(3) ] to deeply equal [ 'get_chapter_content', …(2) ][39m
+[31m   [33m❯[31m src/lib/learner/__tests__/article-practice-actions.test.ts[2m > [22mDishUp reviewed annotations post-grade[2m > [22mDishUp '6c9cc335-bbdc-4bd4-b1d4-465ce41ae6b7' correct=true attaches support after one grade RPC[39m
+[31m     → expected [ 'get_chapter_content', …(3) ] to deeply equal [ 'get_chapter_content', …(2) ][39m
+[31m   [33m❯[31m src/lib/learner/__tests__/article-practice-actions.test.ts[2m > [22mDishUp reviewed annotations post-grade[2m > [22mDishUp '6c9cc335-bbdc-4bd4-b1d4-465ce41ae6b7' correct=false attaches support after one grade RPC[39m
+[31m     → expected [ 'get_chapter_content', …(3) ] to deeply equal [ 'get_chapter_content', …(2) ][39m
+[31m   [33m❯[31m src/lib/learner/__tests__/article-practice-actions.test.ts[2m > [22mDishUp reviewed annotations post-grade[2m > [22mDishUp 'f48c06f0-fa00-4a1c-bd95-256836c0f2d7' correct=true attaches support after one grade RPC[39m
+[31m     → expected [ 'get_chapter_content', …(3) ] to deeply equal [ 'get_chapter_content', …(2) ][39m
+[31m   [33m❯[31m src/lib/learner/__tests__/article-practice-actions.test.ts[2m > [22mDishUp reviewed annotations post-grade[2m > [22mDishUp 'f48c06f0-fa00-4a1c-bd95-256836c0f2d7' correct=false attaches support after one grade RPC[39m
+[31m     → expected [ 'get_chapter_content', …(3) ] to deeply equal [ 'get_chapter_content', …(2) ][39m
+ [33m❯[39m src/lib/learner/__tests__/article-feedback-receipt.test.ts [2m ([22m[2m77 tests[22m [2m|[22m [31m16 failed[39m [2m|[22m [33m6 skipped[39m[2m)[22m[90m 93[2mms[22m[39m
+[31m   [33m❯[31m src/lib/learner/__tests__/article-feedback-receipt.test.ts[2m > [22mF03 — 처음 보인 제시를 그대로 보낸다(새로 읽은 제시로 바꾸지 않는다)[2m > [22mA 를 보였는데 지금 제시가 B(지문) → 채점 · 기록 RPC 0 · 다시 열기 · 영수증 · 성공 없음[39m
+[31m     → expected { ok: false, …(1) } to deeply equal { ok: false, …(2) }[39m
+[31m   [33m❯[31m src/lib/learner/__tests__/article-feedback-receipt.test.ts[2m > [22mF03 — 처음 보인 제시를 그대로 보낸다(새로 읽은 제시로 바꾸지 않는다)[2m > [22mA 를 보였는데 지금 제시가 B(물음) → 채점 · 기록 RPC 0 · 다시 열기 · 영수증 · 성공 없음[39m
+[31m     → expected { ok: false, …(1) } to deeply equal { ok: false, …(2) }[39m
+[31m   [33m❯[31m src/lib/learner/__tests__/article-feedback-receipt.test.ts[2m > [22mF03 — 처음 보인 제시를 그대로 보낸다(새로 읽은 제시로 바꾸지 않는다)[2m > [22mA 를 보였는데 지금 제시가 B(선택지 순서) → 채점 · 기록 RPC 0 · 다시 열기 · 영수증 · 성공 없음[39m
+[31m     → expected { ok: false, …(1) } to deeply equal { ok: false, …(2) }[39m
+[31m   [33m❯[31m src/lib/learner/__tests__/article-feedback-receipt.test.ts[2m > [22mF03 — 처음 보인 제시를 그대로 보낸다(새로 읽은 제시로 바꾸지 않는다)[2m > [22m보낸 제시가 공개 모양이 아님(정답 키가 섞인 제시) → RPC 0 · 다시 열기[39m
+[31m     → expected { ok: false, …(1) } to match object { Object (ok, presentationChanged) }
+(1 matching property omitted from actual)[39m
+[31m   [33m❯[31m src/lib/learner/__tests__/article-feedback-receipt.test.ts[2m > [22mF03 — 처음 보인 제시를 그대로 보낸다(새로 읽은 제시로 바꾸지 않는다)[2m > [22m보낸 제시가 공개 모양이 아님(해설 키) → RPC 0 · 다시 열기[39m
+[31m     → expected { ok: false, …(1) } to match object { Object (ok, presentationChanged) }
+(1 matching property omitted from actual)[39m
+[31m   [33m❯[31m src/lib/learner/__tests__/article-feedback-receipt.test.ts[2m > [22mF03 — 처음 보인 제시를 그대로 보낸다(새로 읽은 제시로 바꾸지 않는다)[2m > [22m보낸 제시가 공개 모양이 아님(선택지 6개) → RPC 0 · 다시 열기[39m
+[31m     → expected { ok: false, …(1) } to match object { Object (ok, presentationChanged) }
+(1 matching property omitted from actual)[39m
+[31m   [33m❯[31m src/lib/learner/__tests__/article-feedback-receipt.test.ts[2m > [22mF03 — 처음 보인 제시를 그대로 보낸다(새로 읽은 제시로 바꾸지 않는다)[2m > [22m보낸 제시가 공개 모양이 아님(문자열) → RPC 0 · 다시 열기[39m
+[31m     → expected { ok: false, …(1) } to match object { Object (ok, presentationChanged) }
+(1 matching property omitted from actual)[39m
+[31m   [33m❯[31m src/lib/learner/__tests__/article-feedback-receipt.test.ts[2m > [22mF03 — 처음 보인 제시를 그대로 보낸다(새로 읽은 제시로 바꾸지 않는다)[2m > [22m보였던 제시 없이 부르면(모르는 호출) 영수증 없이 기존 4인자 — 새로 읽은 제시로 영수증을 만들지 않는다[39m
+[31m     → expected [ …(2) ] to deeply equal [ 'submit_article_practice' ][39m
+[31m   [33m❯[31m src/lib/learner/__tests__/article-feedback-receipt.test.ts[2m > [22mF03 — 처음 보인 제시를 그대로 보낸다(새로 읽은 제시로 바꾸지 않는다)[2m > [22mloader 는 문항마다 공개 제시만 넘긴다(정답 · 해설 없음)[39m
+[31m     → Cannot read properties of undefined (reading '00000000-0000-4000-8000-00000000f002')[39m
+[31m   [33m❯[31m src/lib/learner/__tests__/article-feedback-receipt.test.ts[2m > [22mF04 — 기록은 읽은 서버 신원과 브라우저 신원이 같다고 확인된 동안만[2m > [22mready · 확인 전(checking) → 문항 · 답 · 해설 · 링크 없음, 중립 안내[39m
+[31m     → expected '<div class="min-h-dvh bg-[var(--canva…' to contain 'data-testid="receipt-viewer-hidden"'[39m
+[31m   [33m❯[31m src/lib/learner/__tests__/article-feedback-receipt.test.ts[2m > [22mF04 — 기록은 읽은 서버 신원과 브라우저 신원이 같다고 확인된 동안만[2m > [22mlegacy · 확인 전(checking) → 정오 · 시각 없음[39m
+[31m     → expected '<div class="min-h-dvh bg-[var(--canva…' not to contain 'data-testid="receipt-legacy"'[39m
+[31m   [33m❯[31m src/lib/learner/__tests__/article-feedback-receipt.test.ts[2m > [22mF04 — 기록은 읽은 서버 신원과 브라우저 신원이 같다고 확인된 동안만[2m > [22mready · 다른 계정(B) → 문항 · 답 · 해설 · 링크 없음, 중립 안내[39m
+[31m     → expected '<div class="min-h-dvh bg-[var(--canva…' to contain 'data-testid="receipt-viewer-hidden"'[39m
+[31m   [33m❯[31m src/lib/learner/__tests__/article-feedback-receipt.test.ts[2m > [22mF04 — 기록은 읽은 서버 신원과 브라우저 신원이 같다고 확인된 동안만[2m > [22mlegacy · 다른 계정(B) → 정오 · 시각 없음[39m
+[31m     → expected '<div class="min-h-dvh bg-[var(--canva…' not to contain 'data-testid="receipt-legacy"'[39m
+[31m   [33m❯[31m src/lib/learner/__tests__/article-feedback-receipt.test.ts[2m > [22mF04 — 기록은 읽은 서버 신원과 브라우저 신원이 같다고 확인된 동안만[2m > [22mready · 로그아웃 → 문항 · 답 · 해설 · 링크 없음, 중립 안내[39m
+[31m     → expected '<div class="min-h-dvh bg-[var(--canva…' to contain 'data-testid="receipt-viewer-hidden"'[39m
+[31m   [33m❯[31m src/lib/learner/__tests__/article-feedback-receipt.test.ts[2m > [22mF04 — 기록은 읽은 서버 신원과 브라우저 신원이 같다고 확인된 동안만[2m > [22mlegacy · 로그아웃 → 정오 · 시각 없음[39m
+[31m     → expected '<div class="min-h-dvh bg-[var(--canva…' not to contain 'data-testid="receipt-legacy"'[39m
+[31m   [33m❯[31m src/lib/learner/__tests__/article-feedback-receipt.test.ts[2m > [22mF04 — 기록은 읽은 서버 신원과 브라우저 신원이 같다고 확인된 동안만[2m > [22m서버가 확인한 사용자가 없으면(세션 없음) RPC 없이 signed_out[39m
+[31m     → expected '<div class="min-h-dvh bg-[var(--canva…' to contain 'data-testid="receipt-signed-out"'[39m
+ [32m✓[39m src/components/practice/__tests__/article-goal-picker.mounted.test.tsx [2m ([22m[2m20 tests[22m [2m|[22m [33m1 skipped[39m[2m)[22m[33m 12587[2mms[22m[39m
+ [33m❯[39m src/components/practice/__tests__/article-receipt-link.mounted.test.tsx [2m ([22m[2m10 tests[22m [2m|[22m [31m1 failed[39m [2m|[22m [33m1 skipped[39m[2m)[22m[33m 6046[2mms[22m[39m
+[31m   [33m❯[31m src/components/practice/__tests__/article-receipt-link.mounted.test.tsx[2m > [22mCore 2 — 피드백의 「이 답의 기록 보기」[2m > [22mF03 — 그 문항이 보였던 제시(로드 그대로)를 제출에 함께 싣는다 · 목표 없음이면 goal 자리는 비움[39m
+[31m     → expected 3 to be 5 // Object.is equality[39m
+ [32m✓[39m src/lib/learner/__tests__/article-practice-goal-binding.test.ts [2m ([22m[2m36 tests[22m[2m)[22m[90m 36[2mms[22m[39m
+X [ERROR] Could not read from file: D:\workspace\vocaflow-core-app\apps\web\src\app\(main)\practice\receipt\[attemptId]\ReceiptViewerGate.tsx
+
+    <stdin>:4:34:
+      4 │ import { ReceiptViewerGate } from '__gate__'
+        ╵                                   ~~~~~~~~~~
+
+ [33m❯[39m src/app/(main)/practice/receipt/__tests__/receipt-viewer-gate.mounted.test.tsx [2m ([22m[2m5 tests[22m[2m)[22m[90m 71[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯[1m[7m Failed Suites 1 [27m[22m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/app/(main)/practice/receipt/__tests__/receipt-viewer-gate.mounted.test.tsx [2m[ src/app/(main)/practice/receipt/__tests__/receipt-viewer-gate.mounted.test.tsx ][22m
+[31m[1mError[22m: Build failed with 1 error:
+<stdin>:4:34: ERROR: Could not read from file: D:\workspace\vocaflow-core-app\apps\web\src\app\(main)\practice\receipt\[attemptId]\ReceiptViewerGate.tsx[39m
+[90m [2m❯[22m failureErrorWithLog ../../../Vocaflow-main-serving/node_modules/.pnpm/esbuild@0.21.5/node_modules/esbuild/lib/main.js:[2m1472:15[22m[39m
+[90m [2m❯[22m ../../../Vocaflow-main-serving/node_modules/.pnpm/esbuild@0.21.5/node_modules/esbuild/lib/main.js:[2m945:25[22m[39m
+[90m [2m❯[22m runOnEndCallbacks ../../../Vocaflow-main-serving/node_modules/.pnpm/esbuild@0.21.5/node_modules/esbuild/lib/main.js:[2m1315:45[22m[39m
+[90m [2m❯[22m buildResponseToResult ../../../Vocaflow-main-serving/node_modules/.pnpm/esbuild@0.21.5/node_modules/esbuild/lib/main.js:[2m943:7[22m[39m
+[90m [2m❯[22m ../../../Vocaflow-main-serving/node_modules/.pnpm/esbuild@0.21.5/node_modules/esbuild/lib/main.js:[2m970:16[22m[39m
+[90m [2m❯[22m responseCallbacks.<computed> ../../../Vocaflow-main-serving/node_modules/.pnpm/esbuild@0.21.5/node_modules/esbuild/lib/main.js:[2m622:9[22m[39m
+[90m [2m❯[22m handleIncomingPacket ../../../Vocaflow-main-serving/node_modules/.pnpm/esbuild@0.21.5/node_modules/esbuild/lib/main.js:[2m677:12[22m[39m
+[90m [2m❯[22m Socket.readFromStdout ../../../Vocaflow-main-serving/node_modules/.pnpm/esbuild@0.21.5/node_modules/esbuild/lib/main.js:[2m600:7[22m[39m
+[90m [2m❯[22m Socket.emit node:events:[2m514:28[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22m[39m
+[31m[1mSerialized Error:[22m[39m [90m{ errors: [ { detail: undefined, id: '', location: { column: 34, file: '<stdin>', length: 10, line: 4, lineText: 'import { ReceiptViewerGate } from \'__gate__\'', namespace: '', suggestion: '' }, notes: [], pluginName: '', text: 'Could not read from file: D:\workspace\vocaflow-core-app\apps\web\src\app\(main)\practice\receipt\[attemptId]\ReceiptViewerGate.tsx' } ], warnings: [] }[39m
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/37]⎯[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯[1m[7m Failed Tests 36 [27m[22m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/components/practice/__tests__/article-receipt-link.mounted.test.tsx[2m > [22mCore 2 — 피드백의 「이 답의 기록 보기」[2m > [22mF03 — 그 문항이 보였던 제시(로드 그대로)를 제출에 함께 싣는다 · 목표 없음이면 goal 자리는 비움
+[31m[1mAssertionError[22m: expected 3 to be 5 // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 5[39m
+[31m+ 3[39m
+
+[36m [2m❯[22m src/components/practice/__tests__/article-receipt-link.mounted.test.tsx:[2m208:24[22m[39m
+    [90m206| [39m    [35mawait[39m [34manswer[39m()
+    [90m207| [39m    [35mconst[39m s [33m=[39m [35mawait[39m [34msubmits[39m()
+    [90m208| [39m    [34mexpect[39m(s[[34m0[39m][33m![39m[33m.[39margc)[33m.[39m[34mtoBe[39m([34m5[39m)
+    [90m   | [39m                       [31m^[39m
+    [90m209| [39m    [34mexpect[39m(s[[34m0[39m][33m![39m[33m.[39margs[[34m3[39m])[33m.[39m[34mtoBeNull[39m() [90m// JSON 기록에서 undefined 는 null[39m
+    [90m210| [39m    [34mexpect[39m(s[[34m0[39m][33m![39m[33m.[39margs[[34m4[39m])[33m.[39m[34mtoEqual[39m([33mSHOWN[39m)
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/37]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/lib/learner/__tests__/article-feedback-receipt.test.ts[2m > [22mF03 — 처음 보인 제시를 그대로 보낸다(새로 읽은 제시로 바꾸지 않는다)[2m > [22mA 를 보였는데 지금 제시가 B(지문) → 채점 · 기록 RPC 0 · 다시 열기 · 영수증 · 성공 없음
+[31m[1m[7m FAIL [27m[22m[39m src/lib/learner/__tests__/article-feedback-receipt.test.ts[2m > [22mF03 — 처음 보인 제시를 그대로 보낸다(새로 읽은 제시로 바꾸지 않는다)[2m > [22mA 를 보였는데 지금 제시가 B(물음) → 채점 · 기록 RPC 0 · 다시 열기 · 영수증 · 성공 없음
+[31m[1m[7m FAIL [27m[22m[39m src/lib/learner/__tests__/article-feedback-receipt.test.ts[2m > [22mF03 — 처음 보인 제시를 그대로 보낸다(새로 읽은 제시로 바꾸지 않는다)[2m > [22mA 를 보였는데 지금 제시가 B(선택지 순서) → 채점 · 기록 RPC 0 · 다시 열기 · 영수증 · 성공 없음
+[31m[1mAssertionError[22m: expected { ok: false, …(1) } to deeply equal { ok: false, …(2) }[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  Object {[22m
+[32m-   "error": "문항이 그 사이 바뀌었어요. 이 답은 저장되지 않았어요. 글을 다시 열어 바뀐 문항으로 풀어 주세요.",[39m
+[31m+   "error": "Could not find the function public.submit_article_practice",[39m
+[2m    "ok": false,[22m
+[32m-   "presentationChanged": true,[39m
+[2m  }[22m
+
+[36m [2m❯[22m src/lib/learner/__tests__/article-feedback-receipt.test.ts:[2m167:17[22m[39m
+    [90m165| [39m      st[33m.[39mcalls [33m=[39m []
+    [90m166| [39m      [35mconst[39m r [33m=[39m [35mawait[39m [34msubmitArticlePractice[39m([33mCTX[39m[33m,[39m [33mITEM[39m[33m,[39m { choice[33m:[39m [34m2[39m }[33m,[39m …
+    [90m167| [39m      [34mexpect[39m(r)[33m.[39m[34mtoEqual[39m({ ok[33m:[39m [35mfalse[39m[33m,[39m error[33m:[39m [32m'문항이 그 사이 바뀌었어요[39m…
+    [90m   | [39m                [31m^[39m
+    [90m168| [39m      [34mexpect[39m([34msubmitCalls[39m())[33m.[39m[34mtoHaveLength[39m([34m0[39m)
+    [90m169| [39m    }
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/37]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/lib/learner/__tests__/article-feedback-receipt.test.ts[2m > [22mF03 — 처음 보인 제시를 그대로 보낸다(새로 읽은 제시로 바꾸지 않는다)[2m > [22m보낸 제시가 공개 모양이 아님(정답 키가 섞인 제시) → RPC 0 · 다시 열기
+[31m[1m[7m FAIL [27m[22m[39m src/lib/learner/__tests__/article-feedback-receipt.test.ts[2m > [22mF03 — 처음 보인 제시를 그대로 보낸다(새로 읽은 제시로 바꾸지 않는다)[2m > [22m보낸 제시가 공개 모양이 아님(해설 키) → RPC 0 · 다시 열기
+[31m[1m[7m FAIL [27m[22m[39m src/lib/learner/__tests__/article-feedback-receipt.test.ts[2m > [22mF03 — 처음 보인 제시를 그대로 보낸다(새로 읽은 제시로 바꾸지 않는다)[2m > [22m보낸 제시가 공개 모양이 아님(선택지 6개) → RPC 0 · 다시 열기
+[31m[1m[7m FAIL [27m[22m[39m src/lib/learner/__tests__/article-feedback-receipt.test.ts[2m > [22mF03 — 처음 보인 제시를 그대로 보낸다(새로 읽은 제시로 바꾸지 않는다)[2m > [22m보낸 제시가 공개 모양이 아님(문자열) → RPC 0 · 다시 열기
+[31m[1mAssertionError[22m: expected { ok: false, …(1) } to match object { Object (ok, presentationChanged) }
+(1 matching property omitted from actual)[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  Object {[22m
+[2m    "ok": false,[22m
+[32m-   "presentationChanged": true,[39m
+[2m  }[22m
+
+[36m [2m❯[22m src/lib/learner/__tests__/article-feedback-receipt.test.ts:[2m187:15[22m[39m
+    [90m185| [39m  ])([32m'보낸 제시가 공개 모양이 아님(%s) → RPC 0 · 다시 열기'[39m[33m,[39m [35masync[39m (_w…
+    [90m186| [39m    [35mconst[39m r [33m=[39m [35mawait[39m [34msubmitArticlePractice[39m([33mCTX[39m[33m,[39m [33mITEM[39m[33m,[39m { choice[33m:[39m [34m2[39m }[33m,[39m un…
+    [90m187| [39m    [34mexpect[39m(r)[33m.[39m[34mtoMatchObject[39m({ ok[33m:[39m [35mfalse[39m[33m,[39m presentationChanged[33m:[39m [35mtrue[39m })
+    [90m   | [39m              [31m^[39m
+    [90m188| [39m    [34mexpect[39m([34msubmitCalls[39m())[33m.[39m[34mtoHaveLength[39m([34m0[39m)
+    [90m189| [39m  })
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/37]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/lib/learner/__tests__/article-feedback-receipt.test.ts[2m > [22mF03 — 처음 보인 제시를 그대로 보낸다(새로 읽은 제시로 바꾸지 않는다)[2m > [22m보였던 제시 없이 부르면(모르는 호출) 영수증 없이 기존 4인자 — 새로 읽은 제시로 영수증을 만들지 않는다
+[31m[1mAssertionError[22m: expected [ …(2) ] to deeply equal [ 'submit_article_practice' ][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  Array [[22m
+[31m+   "submit_article_practice_receipted",[39m
+[2m    "submit_article_practice",[22m
+[2m  ][22m
+
+[36m [2m❯[22m src/lib/learner/__tests__/article-feedback-receipt.test.ts:[2m193:44[22m[39m
+    [90m191| [39m    st[33m.[39mresponses[33m.[39msubmit_article_practice [33m=[39m { data[33m:[39m [33mGRADE_WRONG[39m[33m,[39m error[33m:[39m…
+    [90m192| [39m    [35mconst[39m r [33m=[39m [35mawait[39m [34msubmitArticlePractice[39m([33mCTX[39m[33m,[39m [33mITEM[39m[33m,[39m { choice[33m:[39m [34m4[39m })
+    [90m193| [39m    [34mexpect[39m([34msubmitCalls[39m()[33m.[39m[34mmap[39m((c) [33m=>[39m c[33m.[39mfn))[33m.[39m[34mtoEqual[39m([[32m'submit_article_pr[39m…
+    [90m   | [39m                                           [31m^[39m
+    [90m194| [39m    [34mexpect[39m(r)[33m.[39mnot[33m.[39m[34mtoHaveProperty[39m([32m'receipt'[39m)
+    [90m195| [39m  })
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/37]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/lib/learner/__tests__/article-feedback-receipt.test.ts[2m > [22mF03 — 처음 보인 제시를 그대로 보낸다(새로 읽은 제시로 바꾸지 않는다)[2m > [22mloader 는 문항마다 공개 제시만 넘긴다(정답 · 해설 없음)
+[31m[1mTypeError[22m: Cannot read properties of undefined (reading '00000000-0000-4000-8000-00000000f002')[39m
+[36m [2m❯[22m src/lib/learner/__tests__/article-feedback-receipt.test.ts:[2m201:14[22m[39m
+    [90m199| [39m    [34mexpect[39m(r[33m.[39mok)[33m.[39m[34mtoBe[39m([35mtrue[39m)
+    [90m200| [39m    [35mif[39m ([33m![39mr[33m.[39mok) [35mreturn[39m
+    [90m201| [39m    [34mexpect[39m(r[33m.[39mpresentations[[33mITEM[39m])[33m.[39m[34mtoEqual[39m([33mPRESENTED[39m)
+    [90m   | [39m             [31m^[39m
+    [90m202| [39m    [34mexpect[39m([33mJSON[39m[33m.[39m[34mstringify[39m(r[33m.[39mpresentations))[33m.[39mnot[33m.[39m[34mtoMatch[39m([36m/answer|explan[39m…
+    [90m203| [39m  })
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/37]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/lib/learner/__tests__/article-feedback-receipt.test.ts[2m > [22mF04 — 기록은 읽은 서버 신원과 브라우저 신원이 같다고 확인된 동안만[2m > [22mready · 확인 전(checking) → 문항 · 답 · 해설 · 링크 없음, 중립 안내
+[31m[1m[7m FAIL [27m[22m[39m src/lib/learner/__tests__/article-feedback-receipt.test.ts[2m > [22mF04 — 기록은 읽은 서버 신원과 브라우저 신원이 같다고 확인된 동안만[2m > [22mready · 다른 계정(B) → 문항 · 답 · 해설 · 링크 없음, 중립 안내
+[31m[1m[7m FAIL [27m[22m[39m src/lib/learner/__tests__/article-feedback-receipt.test.ts[2m > [22mF04 — 기록은 읽은 서버 신원과 브라우저 신원이 같다고 확인된 동안만[2m > [22mready · 로그아웃 → 문항 · 답 · 해설 · 링크 없음, 중립 안내
+[31m[1mAssertionError[22m: expected '<div class="min-h-dvh bg-[var(--canva…' to contain 'data-testid="receipt-viewer-hidden"'[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- data-testid="receipt-viewer-hidden"[39m
+[31m+ <div class="min-h-dvh bg-[var(--canvas,var(--bg2))] pl-[env(safe-area-inset-left)] pr-[env(safe-area-inset-right)]"><main class="mx-auto w-full max-w-[580px] px-4"><div class="flex flex-col gap-4 py-6 md:py-8" data-receipt-state="ready"><header class="flex flex-col gap-1"><a class="inline-flex min-h-[44px] w-fit min-w-[44px] items-center gap-1 font-display text-[12px] font-[700] text-[var(--t2)] no-underline transition-colors duration-[var(--dur-normal)] hover:text-[var(--p)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--p)]" href="/library/scripts"><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-left" aria-hidden="true"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg>글 목록으로</a><h1 id="receipt-h" class="break-keep font-display text-[20px] font-[800] text-[var(--t1)]">지난 안내 연습 기록</h1><p class="break-keep font-body text-[12.5px] leading-relaxed text-[var(--t2)]">읽은 글의 발췌문으로 한 안내 연습에서 남긴 답과 그때 받은 피드백이에요. 실력이나 이해 정도를 잰 결과는 아니에요.</p></header><article class="flex flex-col gap-4" data-testid="receipt-ready" aria-labelledby="receipt-h"><div class="flex flex-col gap-3 rounded-[var(--r-lg)] border border-[var(--bd)] bg-[var(--bg)] p-5"><p class="break-keep font-body text-[12.5px] leading-relaxed text-[var(--t2)]">2026년 11월 2일 오후 02:00<!-- --> · <!-- -->주제 고르기</p><p class="break-keep font-display text-[15px] font-[800] text-[var(--t1)]" data-testid="receipt-outcome">이때 고른 답은 정답이 아니었어요</p><p class="break-keep font-body text-[12.5px] leading-relaxed text-[var(--t2)]" data-testid="receipt-current-changed">이 문항은 그 뒤에 고쳐졌어요. 아래는 고치기 전, 그때 보고 답한 그대로예요.</p></div><section class="flex flex-col gap-3 rounded-[var(--r-lg)] border border-[var(--bd)] bg-[var(--bg)] p-5" aria-label="그때 보인 문항"><p class="break-keep font-display text-[14px] font-[700] text-[var(--t1)]">글의 주제로 가장 적절한 것은?</p><p lang="en" class="whitespace-pre-line break-words font-editorial text-[15px] leading-relaxed text-[var(--t1)]">Town gardens once grew only flowers. Today many of them also grow vegetables that neighbors share, and volunteers teach children how food is grown.</p></section><section class="flex flex-col gap-3 rounded-[var(--r-lg)] border border-[var(--bd)] bg-[var(--bg)] p-5" aria-label="선택지"><ol class="flex flex-col gap-2" data-testid="receipt-choices"><li data-index="0" class="flex items-start gap-3 rounded-[var(--r-md)] border px-3 py-2 border-[var(--bd)]"><span class="font-display text-[14px] font-[700] text-[var(--t2)]" aria-hidden="true">①</span><span class="min-w-0 flex-1 break-words font-body text-[13.5px] text-[var(--t1)]"><span class="sr-only">1<!-- -->번 </span>꽃 재배의 역사</span><span class="shrink-0 break-keep font-display text-[12px] font-[700] text-[var(--t2)]"></span></li><li data-index="1" data-answer="true" class="flex items-start gap-3 rounded-[var(--r-md)] border px-3 py-2 border-[var(--bd)]"><span class="font-display text-[14px] font-[700] text-[var(--t2)]" aria-hidden="true">②</span><span class="min-w-0 flex-1 break-words font-body text-[13.5px] text-[var(--t1)]"><span class="sr-only">2<!-- -->번 </span>이웃과 나누는 텃밭의 역할</span><span class="shrink-0 break-keep font-display text-[12px] font-[700] text-[var(--t2)]">그때 알려 준 정답</span></li><li data-index="2" class="flex items-start gap-3 rounded-[var(--r-md)] border px-3 py-2 border-[var(--bd)]"><span class="font-display text-[14px] font-[700] text-[var(--t2)]" aria-hidden="true">③</span><span class="min-w-0 flex-1 break-words font-body text-[13.5px] text-[var(--t1)]"><span class="sr-only">3<!-- -->번 </span>채소 가격의 변화</span><span class="shrink-0 break-keep font-display text-[12px] font-[700] text-[var(--t2)]"></span></li><li data-index="3" data-mine="true" class="flex items-start gap-3 rounded-[var(--r-md)] border px-3 py-2 border-[var(--p)]"><span class="font-display text-[14px] font-[700] text-[var(--t2)]" aria-hidden="true">④</span><span class="min-w-0 flex-1 break-words font-body text-[13.5px] text-[var(--t1)]"><span class="sr-only">4<!-- -->번 </span>자원봉사의 어려움</span><span class="shrink-0 break-keep font-display text-[12px] font-[700] text-[var(--t2)]">내가 고른 답</span></li><li data-index="4" class="flex items-start gap-3 rounded-[var(--r-md)] border px-3 py-2 border-[var(--bd)]"><span class="font-display text-[14px] font-[700] text-[var(--t2)]" aria-hidden="true">⑤</span><span class="min-w-0 flex-1 break-words font-body text-[13.5px] text-[var(--t1)]"><span class="sr-only">5<!-- -->번 </span>아이들의 식습관 문제</span><span class="shrink-0 break-keep font-display text-[12px] font-[700] text-[var(--t2)]"></span></li></ol></section><section class="flex flex-col gap-3 rounded-[var(--r-lg)] border border-[var(--bd)] bg-[var(--bg)] p-5" aria-label="그때 받은 피드백" data-testid="receipt-feedback"><div class="flex flex-col gap-1"><p class="font-display text-[12.5px] font-[700] text-[var(--t2)]">해설</p><p class="break-keep font-body text-[13.5px] leading-relaxed text-[var(--t1)]">텃밭이 이웃과 채소를 나누는 공간이 되었다는 것이 글의 중심이다.</p></div><div class="flex flex-col gap-1"><p class="font-display text-[12.5px] font-[700] text-[var(--t2)]">근거</p><p class="break-keep font-body text-[13.5px] leading-relaxed text-[var(--t1)]">둘째 문장 “also grow vegetables that neighbors share”가 근거다.</p></div><div class="flex flex-col gap-1"><p class="font-display text-[12.5px] font-[700] text-[var(--t2)]">출제 의도</p><p class="break-keep font-body text-[13.5px] leading-relaxed text-[var(--t1)]">출제자는 꽃(과거)과 채소 나눔(현재)의 대비로 주제를 드러냈다.</p></div></section><div class="flex flex-wrap gap-2"><a class="inline-flex min-h-[44px] w-fit items-center gap-1 rounded-[var(--r-md)] border border-[var(--bd)] bg-[var(--bg)] px-4 font-display text-[13px] font-[700] text-[var(--t1)] no-underline transition-colors duration-[var(--dur-normal)] hover:border-[var(--p)] hover:text-[var(--p)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--p)]" data-testid="receipt-practice-again" href="/practice/article/00000000-0000-4000-8000-00000000c001">이 글의 연습 다시 열기</a></div></article></div></main></div>[39m
+
+[36m [2m❯[22m src/lib/learner/__tests__/article-feedback-receipt.test.ts:[2m335:20[22m[39m
+    [90m333| [39m      st[33m.[39mresponses[33m.[39mget_article_practice_receipt [33m=[39m { data[33m:[39m [33mREADY_WRONG[39m[33m,[39m…
+    [90m334| [39m      [35mconst[39m html [33m=[39m [35mawait[39m [34mrenderPage[39m([33mATTEMPT_WRONG_ID[39m[33m,[39m known)
+    [90m335| [39m      [34mexpect[39m(html)[33m.[39m[34mtoContain[39m([32m'data-testid="receipt-viewer-hidden"'[39m)
+    [90m   | [39m                   [31m^[39m
+    [90m336| [39m      [34mexpect[39m(html)[33m.[39mnot[33m.[39m[34mtoContain[39m([32m'이웃과 나누는 텃밭의 역할'[39m)
+    [90m337| [39m      [34mexpect[39m(html)[33m.[39mnot[33m.[39m[34mtoContain[39m([33mGRADE_WRONG[39m[33m.[39manswer_key[33m.[39mexplanation_ko)
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/37]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/lib/learner/__tests__/article-feedback-receipt.test.ts[2m > [22mF04 — 기록은 읽은 서버 신원과 브라우저 신원이 같다고 확인된 동안만[2m > [22mlegacy · 확인 전(checking) → 정오 · 시각 없음
+[31m[1m[7m FAIL [27m[22m[39m src/lib/learner/__tests__/article-feedback-receipt.test.ts[2m > [22mF04 — 기록은 읽은 서버 신원과 브라우저 신원이 같다고 확인된 동안만[2m > [22mlegacy · 다른 계정(B) → 정오 · 시각 없음
+[31m[1m[7m FAIL [27m[22m[39m src/lib/learner/__tests__/article-feedback-receipt.test.ts[2m > [22mF04 — 기록은 읽은 서버 신원과 브라우저 신원이 같다고 확인된 동안만[2m > [22mlegacy · 로그아웃 → 정오 · 시각 없음
+[31m[1mAssertionError[22m: expected '<div class="min-h-dvh bg-[var(--canva…' not to contain 'data-testid="receipt-legacy"'[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- data-testid="receipt-legacy"[39m
+[31m+ <div class="min-h-dvh bg-[var(--canvas,var(--bg2))] pl-[env(safe-area-inset-left)] pr-[env(safe-area-inset-right)]"><main class="mx-auto w-full max-w-[580px] px-4"><div class="flex flex-col gap-4 py-6 md:py-8" data-receipt-state="legacy_summary"><header class="flex flex-col gap-1"><a class="inline-flex min-h-[44px] w-fit min-w-[44px] items-center gap-1 font-display text-[12px] font-[700] text-[var(--t2)] no-underline transition-colors duration-[var(--dur-normal)] hover:text-[var(--p)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--p)]" href="/library/scripts"><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-left" aria-hidden="true"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg>글 목록으로</a><h1 id="receipt-h" class="break-keep font-display text-[20px] font-[800] text-[var(--t1)]">지난 안내 연습 기록</h1><p class="break-keep font-body text-[12.5px] leading-relaxed text-[var(--t2)]">읽은 글의 발췌문으로 한 안내 연습에서 남긴 답과 그때 받은 피드백이에요. 실력이나 이해 정도를 잰 결과는 아니에요.</p></header><div class="flex flex-col gap-3 rounded-[var(--r-lg)] border border-[var(--bd)] bg-[var(--bg)] p-5" data-testid="receipt-legacy" role="status"><p class="break-keep font-body text-[13.5px] leading-relaxed text-[var(--t1)]">이때 고른 답이 맞았어요.</p><p class="break-keep font-body text-[12.5px] leading-relaxed text-[var(--t2)]">2026년 10월 30일 오전 09:00<!-- -->에 남긴 답이에요. 이 기록 방식이 생기기 전의 답이라 그때 본 문항과 해설은 저장돼 있지 않아요. 지금 문항으로 다시 만들어 보여 주지 않아요.</p></div></div></main></div>[39m
+
+[36m [2m❯[22m src/lib/learner/__tests__/article-feedback-receipt.test.ts:[2m344:24[22m[39m
+    [90m342| [39m      st[33m.[39mresponses[33m.[39mget_article_practice_receipt [33m=[39m { data[33m:[39m { state[33m:[39m [32m'le[39m…
+    [90m343| [39m      [35mconst[39m html [33m=[39m [35mawait[39m [34mrenderPage[39m([33mATTEMPT_CORRECT_ID[39m[33m,[39m known)
+    [90m344| [39m      [34mexpect[39m(html)[33m.[39mnot[33m.[39m[34mtoContain[39m([32m'data-testid="receipt-legacy"'[39m)
+    [90m   | [39m                       [31m^[39m
+    [90m345| [39m      [34mexpect[39m(html)[33m.[39m[34mtoContain[39m([32m'data-testid="receipt-viewer-hidden"'[39m)
+    [90m346| [39m    })
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/37]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/lib/learner/__tests__/article-feedback-receipt.test.ts[2m > [22mF04 — 기록은 읽은 서버 신원과 브라우저 신원이 같다고 확인된 동안만[2m > [22m서버가 확인한 사용자가 없으면(세션 없음) RPC 없이 signed_out
+[31m[1mAssertionError[22m: expected '<div class="min-h-dvh bg-[var(--canva…' to contain 'data-testid="receipt-signed-out"'[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- data-testid="receipt-signed-out"[39m
+[31m+ <div class="min-h-dvh bg-[var(--canvas,var(--bg2))] pl-[env(safe-area-inset-left)] pr-[env(safe-area-inset-right)]"><main class="mx-auto w-full max-w-[580px] px-4"><div class="flex flex-col gap-4 py-6 md:py-8" data-receipt-state="unavailable"><header class="flex flex-col gap-1"><a class="inline-flex min-h-[44px] w-fit min-w-[44px] items-center gap-1 font-display text-[12px] font-[700] text-[var(--t2)] no-underline transition-colors duration-[var(--dur-normal)] hover:text-[var(--p)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--p)]" href="/library/scripts"><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-left" aria-hidden="true"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg>글 목록으로</a><h1 id="receipt-h" class="break-keep font-display text-[20px] font-[800] text-[var(--t1)]">지난 안내 연습 기록</h1><p class="break-keep font-body text-[12.5px] leading-relaxed text-[var(--t2)]">읽은 글의 발췌문으로 한 안내 연습에서 남긴 답과 그때 받은 피드백이에요. 실력이나 이해 정도를 잰 결과는 아니에요.</p></header><div class="flex flex-col gap-3 rounded-[var(--r-lg)] border border-[var(--bd)] bg-[var(--bg)] p-5" data-testid="receipt-unavailable" role="alert"><p class="break-keep font-body text-[13.5px] leading-relaxed text-[var(--t1)]">지난 기록 보기는 아직 준비 중이에요.</p></div></div></main></div>[39m
+
+[36m [2m❯[22m src/lib/learner/__tests__/article-feedback-receipt.test.ts:[2m351:18[22m[39m
+    [90m349| [39m    st[33m.[39muser [33m=[39m [35mnull[39m
+    [90m350| [39m    [35mconst[39m html [33m=[39m [35mawait[39m [34mrenderPage[39m([33mATTEMPT_CORRECT_ID[39m[33m,[39m [35mnull[39m)
+    [90m351| [39m    [34mexpect[39m(html)[33m.[39m[34mtoContain[39m([32m'data-testid="receipt-signed-out"'[39m)
+    [90m   | [39m                 [31m^[39m
+    [90m352| [39m    [34mexpect[39m(st[33m.[39mcalls[33m.[39m[34msome[39m((c) [33m=>[39m c[33m.[39mfn [33m===[39m [32m'get_article_practice_receipt[39m…
+    [90m353| [39m  })
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/37]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/lib/learner/__tests__/article-practice-actions.test.ts[2m > [22mreviewed evidence is attached only after a valid Grass grade receipt[2m > [22msuccess correct/incorrect ee5a3e66-ee79-489f-b639-5a74c9b97a71/true has reviewed examples with exactly the original grade RPC count
+[31m[1m[7m FAIL [27m[22m[39m src/lib/learner/__tests__/article-practice-actions.test.ts[2m > [22mreviewed evidence is attached only after a valid Grass grade receipt[2m > [22msuccess correct/incorrect ee5a3e66-ee79-489f-b639-5a74c9b97a71/false has reviewed examples with exactly the original grade RPC count
+[31m[1m[7m FAIL [27m[22m[39m src/lib/learner/__tests__/article-practice-actions.test.ts[2m > [22mreviewed evidence is attached only after a valid Grass grade receipt[2m > [22msuccess correct/incorrect 417b9e52-a732-40ab-ab07-973c14455533/true has reviewed examples with exactly the original grade RPC count
+[31m[1m[7m FAIL [27m[22m[39m src/lib/learner/__tests__/article-practice-actions.test.ts[2m > [22mreviewed evidence is attached only after a valid Grass grade receipt[2m > [22msuccess correct/incorrect 417b9e52-a732-40ab-ab07-973c14455533/false has reviewed examples with exactly the original grade RPC count
+[31m[1mAssertionError[22m: expected [ 'get_chapter_content', …(3) ] to deeply equal [ 'get_chapter_content', …(2) ][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  Array [[22m
+[2m    "get_chapter_content",[22m
+[2m    "article_practice_items",[22m
+[31m+   "submit_article_practice_receipted",[39m
+[2m    "submit_article_practice",[22m
+[2m  ][22m
+
+[36m [2m❯[22m src/lib/learner/__tests__/article-practice-actions.test.ts:[2m101:28[22m[39m
+
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/37]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/lib/learner/__tests__/article-practice-actions.test.ts[2m > [22mloadArticlePractice[2m > [22m정상 → 그 기사의 현재 후보만 DcpPlayer 문항으로(정답 없음)
+[31m[1mAssertionError[22m: expected { ok: true, textId: 'text-1', …(4) } to deeply equal { ok: true, textId: 'text-1', …(5) }[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  Object {[22m
+[2m    "items": Array [[22m
+[2m      Object {[22m
+[2m        "id": "b69f287f-7d20-4770-8b88-8dfe0050ad0f",[22m
+[2m        "paragraphIdx": 0,[22m
+[2m        "payload": Object {[22m
+[2m          "choices": Array [[22m
+[2m            "a",[22m
+[2m            "b",[22m
+[2m            "c",[22m
+[2m            "d",[22m
+[2m            "e",[22m
+[2m          ],[22m
+[2m          "passage": "P",[22m
+[2m          "stemKo": "S",[22m
+[2m          "summarySentence": null,[22m
+[2m          "underline": null,[22m
+[2m        },[22m
+[2m        "type": "title",[22m
+[2m      },[22m
+[2m    ],[22m
+[2m    "ok": true,[22m
+[2m    "ownerId": "user-me",[22m
+[32m-   "presentations": Object {[39m
+[32m-     "b69f287f-7d20-4770-8b88-8dfe0050ad0f": Object {[39m
+[32m-       "choices": Array [[39m
+[32m-         "a",[39m
+[32m-         "b",[39m
+[32m-         "c",[39m
+[32m-         "d",[39m
+[32m-         "e",[39m
+[32m-       ],[39m
+[32m-       "passage": "P",[39m
+[32m-       "stem_ko": "S",[39m
+[32m-     },[39m
+[32m-   },[39m
+[2m    "readingText": "Lincoln spent summers at a quiet cottage.",[22m
+[2m    "textId": "text-1",[22m
+[2m    "vocab": Object {[22m
+[2m      "kind": "text",[22m
+[2m    },[22m
+[2m  }[22m
+
+[36m [2m❯[22m src/lib/learner/__tests__/article-practice-actions.test.ts:[2m156:15[22m[39m
+
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/37]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/lib/learner/__tests__/article-practice-actions.test.ts[2m > [22marticle reviewed choice adapter — getter와 같은 문항의 단일 서버 제출[2m > [22mtitle 후보를 원래 유형으로 읽고 같은 article/item/choice만 채점 wrapper에 보낸다
+[31m[1m[7m FAIL [27m[22m[39m src/lib/learner/__tests__/article-practice-actions.test.ts[2m > [22marticle reviewed choice adapter — getter와 같은 문항의 단일 서버 제출[2m > [22mtopic 후보를 원래 유형으로 읽고 같은 article/item/choice만 채점 wrapper에 보낸다
+[31m[1m[7m FAIL [27m[22m[39m src/lib/learner/__tests__/article-practice-actions.test.ts[2m > [22marticle reviewed choice adapter — getter와 같은 문항의 단일 서버 제출[2m > [22mblank 후보를 원래 유형으로 읽고 같은 article/item/choice만 채점 wrapper에 보낸다
+[31m[1m[7m FAIL [27m[22m[39m src/lib/learner/__tests__/article-practice-actions.test.ts[2m > [22marticle reviewed choice adapter — getter와 같은 문항의 단일 서버 제출[2m > [22mcontent_match 후보를 원래 유형으로 읽고 같은 article/item/choice만 채점 wrapper에 보낸다
+[31m[1mAssertionError[22m: expected [ 'get_chapter_content', …(5) ] to deeply equal [ 'get_chapter_content', …(4) ][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  Array [[22m
+[2m    "get_chapter_content",[22m
+[2m    "article_practice_items",[22m
+[2m    "get_chapter_content",[22m
+[2m    "article_practice_items",[22m
+[31m+   "submit_article_practice_receipted",[39m
+[2m    "submit_article_practice",[22m
+[2m  ][22m
+
+[36m [2m❯[22m src/lib/learner/__tests__/article-practice-actions.test.ts:[2m312:28[22m[39m
+    [90m310| [39m    [34mexpect[39m(result)[33m.[39m[34mtoEqual[39m({ ok[33m:[39m [35mtrue[39m[33m,[39m correct[33m:[39m [35mtrue[39m[33m,[39m attemptId[33m:[39m [32m'9999[39m…
+    [90m311| [39m    [34mexpect[39m(state[33m.[39msubmitCalls)[33m.[39m[34mtoEqual[39m([{ p_article_id[33m:[39m [33mART[39m[33m,[39m p_text_id[33m:[39m…
+    [90m312| [39m    [34mexpect[39m(state[33m.[39mrpcCalls)[33m.[39m[34mtoEqual[39m([[32m'get_chapter_content'[39m[33m,[39m [32m'article_pr[39m…
+    [90m   | [39m                           [31m^[39m
+    [90m313| [39m  })
+    [90m314| [39m  it[33m.[39m[34meach[39m([[32m'blank'[39m[33m,[39m [32m'content_match'[39m] [35mas[39m [35mconst[39m)([32m'%s의 누락 · 문자열 · [39m…
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/37]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/lib/learner/__tests__/article-practice-actions.test.ts[2m > [22mremaining reviewed annotations post-grade[2m > [22mremaining reviewed 'b69f287f-7d20-4770-8b88-8dfe0050ad0f' correct=true keeps one grade RPC
+[31m[1m[7m FAIL [27m[22m[39m src/lib/learner/__tests__/article-practice-actions.test.ts[2m > [22mremaining reviewed annotations post-grade[2m > [22mremaining reviewed 'b69f287f-7d20-4770-8b88-8dfe0050ad0f' correct=false keeps one grade RPC
+[31m[1m[7m FAIL [27m[22m[39m src/lib/learner/__tests__/article-practice-actions.test.ts[2m > [22mremaining reviewed annotations post-grade[2m > [22mremaining reviewed 'b72011b0-91e1-46bc-bf35-d2ef20f1aaea' correct=true keeps one grade RPC
+[31m[1m[7m FAIL [27m[22m[39m src/lib/learner/__tests__/article-practice-actions.test.ts[2m > [22mremaining reviewed annotations post-grade[2m > [22mremaining reviewed 'b72011b0-91e1-46bc-bf35-d2ef20f1aaea' correct=false keeps one grade RPC
+[31m[1m[7m FAIL [27m[22m[39m src/lib/learner/__tests__/article-practice-actions.test.ts[2m > [22mremaining reviewed annotations post-grade[2m > [22mremaining reviewed 'f236272e-e139-4a08-af64-dad4e59b76f5' correct=true keeps one grade RPC
+[31m[1m[7m FAIL [27m[22m[39m src/lib/learner/__tests__/article-practice-actions.test.ts[2m > [22mremaining reviewed annotations post-grade[2m > [22mremaining reviewed 'f236272e-e139-4a08-af64-dad4e59b76f5' correct=false keeps one grade RPC
+[31m[1mAssertionError[22m: expected [ 'get_chapter_content', …(3) ] to deeply equal [ 'get_chapter_content', …(2) ][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  Array [[22m
+[2m    "get_chapter_content",[22m
+[2m    "article_practice_items",[22m
+[31m+   "submit_article_practice_receipted",[39m
+[2m    "submit_article_practice",[22m
+[2m  ][22m
+
+[36m [2m❯[22m src/lib/learner/__tests__/article-practice-actions.test.ts:[2m512:28[22m[39m
+
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/37]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/lib/learner/__tests__/article-practice-actions.test.ts[2m > [22mDishUp reviewed annotations post-grade[2m > [22mDishUp '6c9cc335-bbdc-4bd4-b1d4-465ce41ae6b7' correct=true attaches support after one grade RPC
+[31m[1m[7m FAIL [27m[22m[39m src/lib/learner/__tests__/article-practice-actions.test.ts[2m > [22mDishUp reviewed annotations post-grade[2m > [22mDishUp '6c9cc335-bbdc-4bd4-b1d4-465ce41ae6b7' correct=false attaches support after one grade RPC
+[31m[1m[7m FAIL [27m[22m[39m src/lib/learner/__tests__/article-practice-actions.test.ts[2m > [22mDishUp reviewed annotations post-grade[2m > [22mDishUp 'f48c06f0-fa00-4a1c-bd95-256836c0f2d7' correct=true attaches support after one grade RPC
+[31m[1m[7m FAIL [27m[22m[39m src/lib/learner/__tests__/article-practice-actions.test.ts[2m > [22mDishUp reviewed annotations post-grade[2m > [22mDishUp 'f48c06f0-fa00-4a1c-bd95-256836c0f2d7' correct=false attaches support after one grade RPC
+[31m[1mAssertionError[22m: expected [ 'get_chapter_content', …(3) ] to deeply equal [ 'get_chapter_content', …(2) ][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  Array [[22m
+[2m    "get_chapter_content",[22m
+[2m    "article_practice_items",[22m
+[31m+   "submit_article_practice_receipted",[39m
+[2m    "submit_article_practice",[22m
+[2m  ][22m
+
+[36m [2m❯[22m src/lib/learner/__tests__/article-practice-actions.test.ts:[2m617:28[22m[39m
+
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/37]⎯[22m[39m
+
+[2m Test Files [22m [1m[31m4 failed[39m[22m[2m | [22m[1m[32m2 passed[39m[22m[90m (6)[39m
+[2m      Tests [22m [1m[31m36 failed[39m[22m[2m | [22m[1m[32m180 passed[39m[22m[2m | [22m[33m8 skipped[39m[90m (229)[39m
+[2m   Start at [22m 21:57:37
+[2m   Duration [22m 23.38s[2m (transform 372ms, setup 0ms, collect 2.18s, tests 18.88s, environment 1ms, prepare 943ms)[22m
+

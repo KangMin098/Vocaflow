@@ -12,8 +12,9 @@ import type { ReactNode } from 'react'
 
 import { Screen } from '@/components/ui/ios'
 import { choiceLabel } from '@/lib/learner/article-feedback-receipt/parse'
-import { readArticlePracticeReceipt } from '@/lib/learner/article-feedback-receipt/repository.server'
+import { readArticlePracticeReceiptForViewer } from '@/lib/learner/article-feedback-receipt/repository.server'
 import type { ArticlePracticeReceiptView, ReadyReceipt } from '@/lib/learner/article-feedback-receipt/types'
+import { ReceiptViewerGate } from './ReceiptViewerGate'
 
 export const metadata = {
   title: '지난 안내 연습 기록',
@@ -133,19 +134,26 @@ function ReadyView({ r }: { r: ReadyReceipt }) {
   )
 }
 
-function Body({ view, attemptId }: { view: ArticlePracticeReceiptView; attemptId: string }) {
+function Body({ view, attemptId, viewerId }: { view: ArticlePracticeReceiptView; attemptId: string; viewerId: string | null }) {
   switch (view.state) {
     case 'ready':
-      return <ReadyView r={view} />
+      // F04 — 개인 기록은 읽은 서버 신원과 브라우저 신원이 같다고 확인된 동안만
+      return viewerId ? (
+        <ReceiptViewerGate viewerId={viewerId}>
+          <ReadyView r={view} />
+        </ReceiptViewerGate>
+      ) : null
     case 'legacy_summary':
-      return (
+      return viewerId ? (
+        <ReceiptViewerGate viewerId={viewerId}>
         <StateNotice testId="receipt-legacy">
           <p className={P}>{view.correct ? '이때 고른 답이 맞았어요.' : '이때 고른 답은 정답이 아니었어요.'}</p>
           <p className={SMALL}>
             {formatTime(view.respondedAt)}에 남긴 답이에요. 이 기록 방식이 생기기 전의 답이라 그때 본 문항과 해설은 저장돼 있지 않아요. 지금 문항으로 다시 만들어 보여 주지 않아요.
           </p>
         </StateNotice>
-      )
+        </ReceiptViewerGate>
+      ) : null
     case 'withheld':
       return (
         <StateNotice testId="receipt-withheld">
@@ -189,7 +197,7 @@ function Body({ view, attemptId }: { view: ArticlePracticeReceiptView; attemptId
 }
 
 export default async function ArticlePracticeReceiptPage({ params }: { params: { attemptId: string } }) {
-  const view = await readArticlePracticeReceipt(params.attemptId)
+  const { view, viewerId } = await readArticlePracticeReceiptForViewer(params.attemptId)
   return (
     <Screen width="compact" background="bg2" padX="md">
       <div className="flex flex-col gap-4 py-6 md:py-8" data-receipt-state={view.state}>
@@ -206,7 +214,7 @@ export default async function ArticlePracticeReceiptPage({ params }: { params: {
           </h1>
           <p className={SMALL}>읽은 글의 발췌문으로 한 안내 연습에서 남긴 답과 그때 받은 피드백이에요. 실력이나 이해 정도를 잰 결과는 아니에요.</p>
         </header>
-        <Body view={view} attemptId={params.attemptId} />
+        <Body view={view} attemptId={params.attemptId} viewerId={viewerId} />
       </div>
     </Screen>
   )

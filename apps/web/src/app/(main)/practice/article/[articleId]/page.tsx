@@ -48,7 +48,7 @@ export default async function ArticlePracticePage({ params }: { params: { articl
           </p>
         </header>
         {res.ok ? (
-          <ArticlePracticeBridge articleId={params.articleId} textId={res.textId} ownerId={res.ownerId} items={res.items} vocab={res.vocab} readingText={res.readingText} goals={goals} reloadGoals={loadReadingGoalsAction} />
+          <ArticlePracticeBridge articleId={params.articleId} textId={res.textId} ownerId={res.ownerId} items={res.items} vocab={res.vocab} readingText={res.readingText} goals={goals} reloadGoals={loadReadingGoalsAction} presentations={res.presentations} />
         ) : (
           <p
             role="status"

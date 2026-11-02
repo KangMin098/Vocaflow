@@ -200,6 +200,20 @@ describe('Core 2 — 피드백의 「이 답의 기록 보기」', () => {
     expect(await page.getByTestId('article-outcome-unknown').count()).toBe(0)
     expect(await link().count()).toBe(1)
   })
+  it('F03 — 그 문항이 보였던 제시(로드 그대로)를 제출에 함께 싣는다 · 목표 없음이면 goal 자리는 비움', async () => {
+    const SHOWN = { passage: 'PASSAGE-ONE sentence.', stem_ko: '다음 글의 제목으로 가장 적절한 것은?', choices: ['one', 'two', 'three', 'four', 'five'] }
+    await fresh({ items: ITEMS, presentations: { [ITEMS[0]!.id]: SHOWN } })
+    await answer()
+    const s = await submits()
+    expect(s[0]!.argc).toBe(5)
+    expect(s[0]!.args[3]).toBeNull() // JSON 기록에서 undefined 는 null
+    expect(s[0]!.args[4]).toEqual(SHOWN)
+  })
+  it('F03 — 제시를 모르는 문항은 기존 3인자 그대로(새로 읽어 채우지 않는다)', async () => {
+    await fresh({ items: ITEMS, presentations: {} })
+    await answer()
+    expect((await submits())[0]!.argc).toBe(3)
+  })
   it('목표 모드에서도 같은 규칙(목표 묶음 확인 + 같은 시도의 영수증)', async () => {
     const GOALS = { state: 'own', ownerId: 'owner-a', goals: [{ goalId: 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaa1', revision: 1, previousRevision: null, templateId: 'C-RD1', templateVersion: 1, action: 'create', lifecycle: 'active', recordedAt: '2026-11-02T00:00:00.000Z', requestKey: 'dddddddd-dddd-4ddd-8ddd-dddddddddddd' }], history: [] }
     await fresh({ items: ITEMS, goals: GOALS })

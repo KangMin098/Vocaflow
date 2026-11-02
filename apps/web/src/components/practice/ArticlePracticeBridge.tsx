@@ -16,7 +16,7 @@ import { DcpPlayer } from '@/components/practice/DcpPlayer'
 import { useStoryAuthGuard, type StoryAuthGuard } from '@/components/library/story/use-story-auth-guard'
 import type { DcpGradeResult, DcpItem } from '@/lib/learner/dcp'
 import { submitArticlePractice, type ArticlePracticeContext, type ArticlePracticeGradeResult, type ArticleVocabSource } from '@/lib/learner/article-practice-actions'
-import type { ArticleGoalSelection } from '@/lib/learner/article-practice-contract'
+import type { ArticleGoalSelection, ArticlePresentation } from '@/lib/learner/article-practice-contract'
 import { READING_GOAL_MEANING, readingGoalTemplate } from '@/lib/learner/reading-goals/template'
 import type { ReadingGoalLoad, ReadingGoalRevision } from '@/lib/learner/reading-goals/types'
 import { articleNextPracticeChoice, NEXT_READING_CHOICE } from '@/lib/learner/next-reading-choice'
@@ -74,6 +74,7 @@ type Submit = (
   itemId: string,
   answer: { choice?: unknown },
   goal?: ArticleGoalSelection,
+  expected?: ArticlePresentation,
 ) => Promise<ArticlePracticeGradeResult | DcpGradeResult>
 
 const CHANGED: DcpGradeResult = { ok: false, error: '로그인 상태가 바뀌었어요. 글을 다시 열어 주세요.' }
@@ -91,11 +92,18 @@ export function makeArticleGrade(
   submit: Submit = submitArticlePractice,
   goal?: ArticleGoalSelection,
   isCurrent: () => boolean = () => true,
+  /** F03 — 그 문항이 화면에 보였던 공개 제시(이 플레이어가 받은 로드 그대로). 있으면 제출에 함께 싣는다 */
+  expectedFor: (itemId: string) => ArticlePresentation | undefined = () => undefined,
 ) {
   return async (itemId: string, answer: Record<string, unknown>): Promise<ArticlePracticeGradeResult | DcpGradeResult> => {
     if (guard.getStatus() !== 'same') return CHANGED
     if (!isCurrent()) return SCOPE_CHANGED
-    const res = goal ? await submit(context, itemId, { choice: answer.choice }, goal) : await submit(context, itemId, { choice: answer.choice })
+    const expected = expectedFor(itemId)
+    const res = expected
+      ? await submit(context, itemId, { choice: answer.choice }, goal, expected)
+      : goal
+        ? await submit(context, itemId, { choice: answer.choice }, goal)
+        : await submit(context, itemId, { choice: answer.choice })
     if (guard.getStatus() !== 'same') return CHANGED
     return isCurrent() ? res : SCOPE_CHANGED
   }
@@ -319,6 +327,7 @@ export function ArticlePracticeBridge({
   readingText = null,
   goals,
   reloadGoals,
+  presentations,
 }: {
   articleId: string
   textId: string
@@ -337,6 +346,8 @@ export function ArticlePracticeBridge({
   goals?: ReadingGoalLoad
   /** 목표 다시 불러오기(서버 액션) — 실패 · 거부 뒤에만 */
   reloadGoals?: (expectedOwnerId: string) => Promise<ReadingGoalLoad>
+  /** F03 — 문항별로 이 로드가 보인 공개 제시. 제출 때 그대로 돌려보낸다(없으면 영수증 없이 기존 제출) */
+  presentations?: Record<string, ArticlePresentation>
 }) {
   const { guard, status } = useStoryAuthGuard(ownerId)
   // 렌더 중 prop 변화 반영(React 권장 패턴) — 본문이 정확히 다르면 세대를 올려 플레이어를 새로 시작한다
@@ -433,7 +444,11 @@ export function ArticlePracticeBridge({
 
   const goal = goalMode && effective && effective !== 'none' ? effective : undefined
   const myToken = scopeToken
-  const baseGrade = makeArticleGrade({ articleId, textId, ownerId }, guard, submit, goal, () => current.current === myToken)
+  // F03 — 이 플레이어를 만든 렌더의 제시만(문항 · 본문 · 계정이 바뀌면 플레이어가 새로 시작하고 이 값도 그 렌더 것으로 바뀐다)
+  const shown = presentations
+  const baseGrade = makeArticleGrade({ articleId, textId, ownerId }, guard, submit, goal, () => current.current === myToken, (id) =>
+    shown && Object.prototype.hasOwnProperty.call(shown, id) ? shown[id] : undefined,
+  )
   const grade = async (itemId: string, answer: Record<string, unknown>) => {
     const res = await baseGrade(itemId, answer)
     // Core 2 — 보인 문항이 바뀌어 거부됨: 같은 답을 다시 보내지 않게 플레이어를 내리고 다시 열기만 둔다
