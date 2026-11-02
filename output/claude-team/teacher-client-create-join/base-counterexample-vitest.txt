@@ -1,0 +1,168 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+◇ injected env (0) from ..\..\.env.local // tip: ⌁ auth for agents [www.vestauth.com]
+◇ injected env (0) from .env.local // tip: ⌁ auth for agents [www.vestauth.com]
+
+ RUN  v1.6.1 D:/workspace/vocaflow-teacher-client/apps/web
+
+ ❯ src/components/teacher/__tests__/TeacherClient.inflight.test.tsx  (9 tests | 7 failed) 119350ms
+   ❯ src/components/teacher/__tests__/TeacherClient.inflight.test.tsx > 진행 중 잠금 — 응답이 올 때까지 한 번만 > 개설: 응답 대기 중 다시 누르기 → createClass 1회(기준 bba2733c/ddd49ea2 에서는 2회)
+     → expected [ 'create:3-2반 영어', 'create:3-2반 영어' ] to deeply equal [ 'create:3-2반 영어' ]
+   ❯ src/components/teacher/__tests__/TeacherClient.inflight.test.tsx > 진행 중 잠금 — 응답이 올 때까지 한 번만 > 개설: 같은 프레임 두 번 클릭 · Enter 반복 → 1회, 진행 중 aria-busy · 초점 유지
+     → expected [ 'create:3-2반 영어', …(2) ] to deeply equal [ 'create:3-2반 영어' ]
+   ❯ src/components/teacher/__tests__/TeacherClient.inflight.test.tsx > 진행 중 잠금 — 응답이 올 때까지 한 번만 > 참여: 응답 대기 중 다시 누르기 · Enter → joinClassByCode 1회
+     → expected [ 'join:ABC123', 'join:ABC123', …(1) ] to deeply equal [ 'join:ABC123' ]
+   ❯ src/components/teacher/__tests__/TeacherClient.inflight.test.tsx > 결과 처리 > 개설 거부 → 「만들어졌을 수도」 alert · 처리 안 된 거부 0 · 버튼 다시 사용 · 입력 유지 · refresh 0 · 백엔드 문구 노출 0
+     → locator.innerText: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for getByRole('alert')[22m
+
+   ❯ src/components/teacher/__tests__/TeacherClient.inflight.test.tsx > 결과 처리 > 참여 거부 → 「참여됐을 수도」 alert · 처리 안 된 거부 0 · 버튼 다시 사용 · 자동 재시도 0
+     → locator.innerText: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for getByRole('alert')[22m
+
+   ❯ src/components/teacher/__tests__/TeacherClient.inflight.test.tsx > 결과 처리 > 개설과 참여는 서로의 잠금을 풀지 않는다 — 개설 대기 중 참여 거부 → 개설은 계속 진행 중
+     → expected null to be 'true' // Object.is equality
+   ❯ src/components/teacher/__tests__/TeacherClient.inflight.test.tsx > 결과 처리 > 언마운트 뒤 늦은 거부 · 성공 → 페이지 오류 · 처리 안 된 거부 0 · refresh 0
+     → expected 1 to be +0 // Object.is equality
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 7 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/components/teacher/__tests__/TeacherClient.inflight.test.tsx > 진행 중 잠금 — 응답이 올 때까지 한 번만 > 개설: 응답 대기 중 다시 누르기 → createClass 1회(기준 bba2733c/ddd49ea2 에서는 2회)
+AssertionError: expected [ 'create:3-2반 영어', 'create:3-2반 영어' ] to deeply equal [ 'create:3-2반 영어' ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  Array [[22m
+[2m    "create:3-2반 영어",[22m
+[31m+   "create:3-2반 영어",[39m
+[2m  ][22m
+
+ ❯ src/components/teacher/__tests__/TeacherClient.inflight.test.tsx:126:27
+    124|     await createBtn().click({ force: true })
+    125|     await tick()
+    126|     expect(await calls()).toEqual(['create:3-2반 영어'])
+       |                           ^
+    127|   })
+    128| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/7]⎯
+
+ FAIL  src/components/teacher/__tests__/TeacherClient.inflight.test.tsx > 진행 중 잠금 — 응답이 올 때까지 한 번만 > 개설: 같은 프레임 두 번 클릭 · Enter 반복 → 1회, 진행 중 aria-busy · 초점 유지
+AssertionError: expected [ 'create:3-2반 영어', …(2) ] to deeply equal [ 'create:3-2반 영어' ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  Array [[22m
+[2m    "create:3-2반 영어",[22m
+[31m+   "create:3-2반 영어",[39m
+[31m+   "create:3-2반 영어",[39m
+[2m  ][22m
+
+ ❯ src/components/teacher/__tests__/TeacherClient.inflight.test.tsx:136:27
+    134|     await page.keyboard.press('Enter')
+    135|     await tick()
+    136|     expect(await calls()).toEqual(['create:3-2반 영어'])
+       |                           ^
+    137|     expect(await createBtn().getAttribute('aria-busy')).toBe('true')
+    138|     expect(await page.evaluate(() => document.activeElement?.textConte…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/7]⎯
+
+ FAIL  src/components/teacher/__tests__/TeacherClient.inflight.test.tsx > 진행 중 잠금 — 응답이 올 때까지 한 번만 > 참여: 응답 대기 중 다시 누르기 · Enter → joinClassByCode 1회
+AssertionError: expected [ 'join:ABC123', 'join:ABC123', …(1) ] to deeply equal [ 'join:ABC123' ]
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  Array [[22m
+[2m    "join:ABC123",[22m
+[31m+   "join:ABC123",[39m
+[31m+   "join:ABC123",[39m
+[2m  ][22m
+
+ ❯ src/components/teacher/__tests__/TeacherClient.inflight.test.tsx:149:27
+    147|     await page.keyboard.press('Enter')
+    148|     await tick()
+    149|     expect(await calls()).toEqual(['join:ABC123'])
+       |                           ^
+    150|     expect(await joinBtn().getAttribute('aria-busy')).toBe('true')
+    151|   })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/7]⎯
+
+ FAIL  src/components/teacher/__tests__/TeacherClient.inflight.test.tsx > 결과 처리 > 개설 거부 → 「만들어졌을 수도」 alert · 처리 안 된 거부 0 · 버튼 다시 사용 · 입력 유지 · refresh 0 · 백엔드 문구 노출 0
+TimeoutError: locator.innerText: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for getByRole('alert')[22m
+
+ ❯ src/components/teacher/__tests__/TeacherClient.inflight.test.tsx:161:49
+    159|     await reject(0)
+    160|     await tick()
+    161|     const alert = await page.getByRole('alert').innerText()
+       |                                                 ^
+    162|     expect(alert).toContain('결과를 확인하지 못했어요')
+    163|     expect(alert).toContain('만들어졌을 수도')
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/7]⎯
+
+ FAIL  src/components/teacher/__tests__/TeacherClient.inflight.test.tsx > 결과 처리 > 참여 거부 → 「참여됐을 수도」 alert · 처리 안 된 거부 0 · 버튼 다시 사용 · 자동 재시도 0
+TimeoutError: locator.innerText: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for getByRole('alert')[22m
+
+ ❯ src/components/teacher/__tests__/TeacherClient.inflight.test.tsx:179:49
+    177|     await reject(0)
+    178|     await tick()
+    179|     const alert = await page.getByRole('alert').innerText()
+       |                                                 ^
+    180|     expect(alert).toContain('결과를 확인하지 못했어요')
+    181|     expect(alert).toContain('참여됐을 수도')
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/7]⎯
+
+ FAIL  src/components/teacher/__tests__/TeacherClient.inflight.test.tsx > 결과 처리 > 개설과 참여는 서로의 잠금을 풀지 않는다 — 개설 대기 중 참여 거부 → 개설은 계속 진행 중
+AssertionError: expected null to be 'true' // Object.is equality
+
+[32m- Expected:[39m 
+"true"
+
+[31m+ Received:[39m 
+null
+
+ ❯ src/components/teacher/__tests__/TeacherClient.inflight.test.tsx:224:57
+    222|     await reject(1)
+    223|     await tick()
+    224|     expect(await createBtn().getAttribute('aria-busy')).toBe('true')
+       |                                                         ^
+    225|     await settle(0, { ok: true })
+    226|     await tick()
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/7]⎯
+
+ FAIL  src/components/teacher/__tests__/TeacherClient.inflight.test.tsx > 결과 처리 > 언마운트 뒤 늦은 거부 · 성공 → 페이지 오류 · 처리 안 된 거부 0 · refresh 0
+AssertionError: expected 1 to be +0 // Object.is equality
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 0[39m
+[31m+ 1[39m
+
+ ❯ src/components/teacher/__tests__/TeacherClient.inflight.test.tsx:239:31
+    237|     await settle(1, { ok: true })
+    238|     await tick()
+    239|     expect(await unhandled()).toBe(0)
+       |                               ^
+    240|     expect(await refreshes()).toBe(0)
+    241|     expect(await page.evaluate(() => (window as unknown as W).__supaba…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/7]⎯
+
+ Test Files  1 failed (1)
+      Tests  7 failed | 2 passed (9)
+   Start at  12:16:04
+   Duration  124.47s (transform 700ms, setup 0ms, collect 1.87s, tests 119.35s, environment 0ms, prepare 563ms)
+

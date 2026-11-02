@@ -1,0 +1,14 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+◇ injected env (0) from ..\..\.env.local // tip: ⌘ enable debugging { debug: true }
+◇ injected env (0) from .env.local // tip: ⌁ auth for agents [www.vestauth.com]
+
+ RUN  v1.6.1 D:/workspace/vocaflow-teacher-client/apps/web
+
+ ✓ src/components/teacher/__tests__/TeacherClient.inflight.test.tsx  (9 tests) 74412ms
+
+ Test Files  1 passed (1)
+      Tests  9 passed (9)
+   Start at  12:23:38
+   Duration  87.73s (transform 875ms, setup 1ms, collect 2.61s, tests 74.41s, environment 0ms, prepare 1.28s)
+
+test=0
