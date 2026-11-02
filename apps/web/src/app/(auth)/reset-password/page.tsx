@@ -18,7 +18,7 @@
 import { ArrowRight, CheckCircle2, KeyRound, Mail } from 'lucide-react'
 import Link from 'next/link'
 import { useRouter, useSearchParams } from 'next/navigation'
-import { Suspense, useEffect, useState } from 'react'
+import { Suspense, useEffect, useRef, useState } from 'react'
 
 import { Card } from '@/components/ui/Card'
 import { FormField } from '@/components/ui/FormField'
@@ -47,6 +47,16 @@ function ResetPasswordInner() {
   const [password, setPassword] = useState('')
   const [passwordConfirm, setPasswordConfirm] = useState('')
   const [pwSubmitted, setPwSubmitted] = useState(false)
+
+  // 「대신 재설정 메일 받기」로 화면 안에서 바꾼 때만 — 누른 버튼이 사라져 초점이 문서 처음(body)으로 떨어지지 않게
+  // 새로 그려진 이메일 입력으로 한 번 옮긴다(T-0458). 첫 진입은 기존 autoFocus 그대로다.
+  const emailRef = useRef<HTMLInputElement>(null)
+  const focusEmailAfterSwitch = useRef(false)
+  useEffect(() => {
+    if (mode !== 'request' || !focusEmailAfterSwitch.current) return
+    focusEmailAfterSwitch.current = false
+    emailRef.current?.focus()
+  }, [mode])
 
   // 모드 결정: 콜백이 붙여 준 ?mode=update 가 1순위, 세션 존재는 보조 신호.
   useEffect(() => {
@@ -238,10 +248,11 @@ function ResetPasswordInner() {
           <button
             type="button"
             onClick={() => {
+              focusEmailAfterSwitch.current = true
               setMode('request')
               setPwSubmitted(false)
             }}
-            className="font-display text-[11px] font-[600] tracking-[0.04em] text-t3 transition-colors duration-normal hover:text-p"
+            className="inline-flex min-h-[44px] items-center px-2 font-display text-[11px] font-[600] tracking-[0.04em] text-t3 transition-colors duration-normal hover:text-p focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--p)]"
           >
             대신 재설정 메일 받기 →
           </button>
@@ -360,6 +371,7 @@ function ResetPasswordInner() {
               onChange={(e) => setEmail(e.target.value)}
               autoComplete="email"
               autoFocus
+              ref={emailRef}
               {...props}
             />
           )}
@@ -392,13 +404,13 @@ function ResetPasswordInner() {
       <div className="mt-s-8 flex items-center justify-between border-t border-bd pt-s-6">
         <Link
           href="/login"
-          className="font-display text-[11px] font-[600] tracking-[0.04em] text-t3 transition-colors duration-normal hover:text-p"
+          className="inline-flex min-h-[44px] items-center font-display text-[11px] font-[600] tracking-[0.04em] text-t3 transition-colors duration-normal hover:text-p focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--p)]"
         >
           ← 로그인으로
         </Link>
         <Link
           href="/signup"
-          className="font-display text-[11px] font-[600] tracking-[0.04em] text-t3 transition-colors duration-normal hover:text-p"
+          className="inline-flex min-h-[44px] items-center font-display text-[11px] font-[600] tracking-[0.04em] text-t3 transition-colors duration-normal hover:text-p focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--p)]"
         >
           회원가입 →
         </Link>
