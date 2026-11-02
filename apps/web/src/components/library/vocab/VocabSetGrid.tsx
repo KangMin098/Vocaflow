@@ -207,6 +207,13 @@ export function VocabSetGrid({ sets, subscribedIds, isLoggedIn, userVLevel, reco
             totalWords: res.totalWords,
           })
         }
+      } catch {
+        // T-0450 — 요청 자체가 던지면(네트워크 끊김 · 서버 액션 실패) 조용히 되돌아가지 않는다.
+        //   구독 상태 · 토스트는 바꾸지 않고, 같은 단추가 수동 재시도다(자동 재시도 없음).
+        setErrors((m) => ({
+          ...m,
+          [set.id]: wasSubscribed ? '제외하지 못했어요 — 다시 눌러 주세요' : '추가하지 못했어요 — 다시 눌러 주세요',
+        }))
       } finally {
         setPendingId(null)
       }
