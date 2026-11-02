@@ -1,0 +1,548 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+◇ injected env (0) from ..\..\.env.local // tip: ⌘ multiple files { path: ['.env.local', '.env'] }
+◇ injected env (0) from .env.local // tip: ⌘ multiple files { path: ['.env.local', '.env'] }
+
+[7m[1m[36m RUN [39m[22m[27m [36mv1.6.1[39m [90mD:/workspace/vocaflow-core-app/apps/web[39m
+
+ [33m❯[39m src/components/practice/__tests__/article-goal-picker.mounted.test.tsx [2m ([22m[2m16 tests[22m [2m|[22m [31m14 failed[39m [2m|[22m [33m1 skipped[39m[2m)[22m[33m 334262[2mms[22m[39m
+[31m   [33m❯[31m src/components/practice/__tests__/article-goal-picker.mounted.test.tsx[2m > [22mCore 1 — 첫 답 전 목표 고르기[2m > [22m고르기 전에는 문항이 없고 자동 선택도 없다 · 진행 중인 목표만 + 「목표 없이」[39m
+[31m     → expected +0 to be 1 // Object.is equality[39m
+[31m   [33m❯[31m src/components/practice/__tests__/article-goal-picker.mounted.test.tsx[2m > [22mCore 1 — 첫 답 전 목표 고르기[2m > [22m목표 G1 을 고르면 그 판(goalId · revision)이 제출에 그대로 실리고, 같은 영수증으로 확인된 묶음만 말한다[39m
+[31m     → locator.check: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for locator('[data-testid="article-goal-picker"]').getByRole('radio', { name: /2번째 기록/ })[22m
+[39m
+[31m   [33m❯[31m src/components/practice/__tests__/article-goal-picker.mounted.test.tsx[2m > [22mCore 1 — 첫 답 전 목표 고르기[2m > [22m확인되지 않은 묶음(돌려준 목표가 다름) → 「묶였는지 확인하지 못했어요」 · 목표를 이뤘다고 말하지 않음[39m
+[31m     → locator.check: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for locator('[data-testid="article-goal-picker"]').getByRole('radio', { name: /2번째 기록/ })[22m
+[39m
+[31m   [33m❯[31m src/components/practice/__tests__/article-goal-picker.mounted.test.tsx[2m > [22mCore 1 — 첫 답 전 목표 고르기[2m > [22m「목표 없이」 → 기존 3인자 제출 그대로(목표 인자 없음) · 묶음 표시 없음[39m
+[31m     → locator.check: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for locator('[data-testid="article-goal-picker"]').getByRole('radio', { name: /목표 없이 연습하기/ })[22m
+[39m
+[31m   [33m❯[31m src/components/practice/__tests__/article-goal-picker.mounted.test.tsx[2m > [22mCore 1 — 첫 답 전 목표 고르기[2m > [22mA → B 로 바꾼 뒤 시작하면 B 만 실린다[39m
+[31m     → locator.check: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for locator('[data-testid="article-goal-picker"]').getByRole('radio', { name: /2번째 기록/ })[22m
+[39m
+[31m   [33m❯[31m src/components/practice/__tests__/article-goal-picker.mounted.test.tsx[2m > [22mCore 1 — 첫 답 전 목표 고르기[2m > [22m서버 거부(stale) → 다시 고르기로 돌아가고 안내(role=alert) · 묶지 않은 제출로 다시 보내지 않음[39m
+[31m     → locator.check: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for locator('[data-testid="article-goal-picker"]').getByRole('radio', { name: /2번째 기록/ })[22m
+[39m
+[31m   [33m❯[31m src/components/practice/__tests__/article-goal-picker.mounted.test.tsx[2m > [22mCore 1 — 첫 답 전 목표 고르기[2m > [22m서버 거부(paused) → 다시 고르기로 돌아가고 안내(role=alert) · 묶지 않은 제출로 다시 보내지 않음[39m
+[31m     → locator.check: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for locator('[data-testid="article-goal-picker"]').getByRole('radio', { name: /2번째 기록/ })[22m
+[39m
+[31m   [33m❯[31m src/components/practice/__tests__/article-goal-picker.mounted.test.tsx[2m > [22mCore 1 — 첫 답 전 목표 고르기[2m > [22m서버 거부(unavailable) → 다시 고르기로 돌아가고 안내(role=alert) · 묶지 않은 제출로 다시 보내지 않음[39m
+[31m     → locator.check: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for locator('[data-testid="article-goal-picker"]').getByRole('radio', { name: /2번째 기록/ })[22m
+[39m
+[31m   [33m❯[31m src/components/practice/__tests__/article-goal-picker.mounted.test.tsx[2m > [22mCore 1 — 첫 답 전 목표 고르기[2m > [22m서버 거부(not_installed) → 다시 고르기로 돌아가고 안내(role=alert) · 묶지 않은 제출로 다시 보내지 않음[39m
+[31m     → locator.check: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for locator('[data-testid="article-goal-picker"]').getByRole('radio', { name: /2번째 기록/ })[22m
+[39m
+[31m   [33m❯[31m src/components/practice/__tests__/article-goal-picker.mounted.test.tsx[2m > [22mCore 1 — 첫 답 전 목표 고르기[2m > [22m응답 전 글 · 문항이 바뀌면 늦은 결과를 새 화면에 보이지 않고, 새 화면은 다시 고르기부터[39m
+[31m     → locator.check: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for locator('[data-testid="article-goal-picker"]').getByRole('radio', { name: /2번째 기록/ })[22m
+[39m
+[31m   [33m❯[31m src/components/practice/__tests__/article-goal-picker.mounted.test.tsx[2m > [22mCore 1 — 첫 답 전 목표 고르기[2m > [22m목표를 못 불러와도(unavailable) 「목표 없이」 연습은 된다 · 「없다」 고 말하지 않음 · 다시 불러오기[39m
+[31m     → locator.innerText: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for locator('[data-testid="article-goal-picker"]')[22m
+[39m
+[31m   [33m❯[31m src/components/practice/__tests__/article-goal-picker.mounted.test.tsx[2m > [22mCore 1 — 첫 답 전 목표 고르기[2m > [22m다시 불러오기 응답이 오기 전에 글이 바뀌면 그 응답을 버린다[39m
+[31m     → locator.click: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for getByTestId('article-goal-reload')[22m
+[39m
+[31m   [33m❯[31m src/components/practice/__tests__/article-goal-picker.mounted.test.tsx[2m > [22mCore 1 — 첫 답 전 목표 고르기[2m > [22m다른 계정의 목록(ownerId 다름)은 고를 수 없다[39m
+[31m     → expected +0 to be 1 // Object.is equality[39m
+[31m   [33m❯[31m src/components/practice/__tests__/article-goal-picker.mounted.test.tsx[2m > [22mCore 1 — 첫 답 전 목표 고르기[2m > [22m키보드만으로: Tab → 화살표로 고르기 → Tab → Enter 로 시작[39m
+[31m     → expected undefined to be 'article-goal-start' // Object.is equality[39m
+ [33m❯[39m src/lib/learner/__tests__/article-practice-goal-binding.test.ts [2m ([22m[2m28 tests[22m [2m|[22m [31m21 failed[39m[2m)[22m[90m 58[2mms[22m[39m
+[31m   [33m❯[31m src/lib/learner/__tests__/article-practice-goal-binding.test.ts[2m > [22m고른 목표 — 검토된 wrapper 하나만[2m > [22m정확한 6인자 · 같은 영수증의 goal 이 같으면 묶임 확인[39m
+[31m     → expected [ { …(2) } ] to deeply equal [ { …(2) } ][39m
+[31m   [33m❯[31m src/lib/learner/__tests__/article-practice-goal-binding.test.ts[2m > [22m고른 목표 — 검토된 wrapper 하나만[2m > [22m돌려준 goal 이 다른 판 → 채점 결과는 그대로, 묶임은 unconfirmed[39m
+[31m     → expected { ok: true, correct: false, …(2) } to match object { Object (goalBinding) }
+(6 matching properties omitted from actual)[39m
+[31m   [33m❯[31m src/lib/learner/__tests__/article-practice-goal-binding.test.ts[2m > [22m고른 목표 — 검토된 wrapper 하나만[2m > [22m돌려준 goal 이 다른 목표 → 채점 결과는 그대로, 묶임은 unconfirmed[39m
+[31m     → expected { ok: true, correct: false, …(2) } to match object { Object (goalBinding) }
+(6 matching properties omitted from actual)[39m
+[31m   [33m❯[31m src/lib/learner/__tests__/article-practice-goal-binding.test.ts[2m > [22m고른 목표 — 검토된 wrapper 하나만[2m > [22m돌려준 goal 이 문자열 판 → 채점 결과는 그대로, 묶임은 unconfirmed[39m
+[31m     → expected { ok: true, correct: false, …(2) } to match object { Object (goalBinding) }
+(6 matching properties omitted from actual)[39m
+[31m   [33m❯[31m src/lib/learner/__tests__/article-practice-goal-binding.test.ts[2m > [22m고른 목표 — 검토된 wrapper 하나만[2m > [22m돌려준 goal 이 추가 키 → 채점 결과는 그대로, 묶임은 unconfirmed[39m
+[31m     → expected { ok: true, correct: false, …(2) } to match object { Object (goalBinding) }
+(6 matching properties omitted from actual)[39m
+[31m   [33m❯[31m src/lib/learner/__tests__/article-practice-goal-binding.test.ts[2m > [22m고른 목표 — 검토된 wrapper 하나만[2m > [22m돌려준 goal 이 없음 → 채점 결과는 그대로, 묶임은 unconfirmed[39m
+[31m     → expected { ok: true, correct: false, …(2) } to match object { Object (goalBinding) }
+(6 matching properties omitted from actual)[39m
+[31m   [33m❯[31m src/lib/learner/__tests__/article-practice-goal-binding.test.ts[2m > [22m고른 목표 — 검토된 wrapper 하나만[2m > [22m영수증(attempt_id)이 없으면 성공이 아니고 묶임도 말하지 않는다[39m
+[31m     → expected true to be false // Object.is equality[39m
+[31m   [33m❯[31m src/lib/learner/__tests__/article-practice-goal-binding.test.ts[2m > [22m미설치 · 목표 거부 — 묶지 않은 제출로 바꾸지 않는다(쓰기 1회 · 재시도 0)[2m > [22mPGRST202 → goalRejected · 「저장되지 않았어요」[39m
+[31m     → expected { ok: true, correct: false, …(2) } to match object { ok: false, …(1) }
+(5 matching properties omitted from actual)[39m
+[31m   [33m❯[31m src/lib/learner/__tests__/article-practice-goal-binding.test.ts[2m > [22m미설치 · 목표 거부 — 묶지 않은 제출로 바꾸지 않는다(쓰기 1회 · 재시도 0)[2m > [22m42883 → goalRejected · 「저장되지 않았어요」[39m
+[31m     → expected { ok: true, correct: false, …(2) } to match object { ok: false, …(1) }
+(5 matching properties omitted from actual)[39m
+[31m   [33m❯[31m src/lib/learner/__tests__/article-practice-goal-binding.test.ts[2m > [22m미설치 · 목표 거부 — 묶지 않은 제출로 바꾸지 않는다(쓰기 1회 · 재시도 0)[2m > [22mstale → goalRejected · 「저장되지 않았어요」[39m
+[31m     → expected { ok: true, correct: false, …(2) } to match object { ok: false, goalRejected: 'stale' }
+(5 matching properties omitted from actual)[39m
+[31m   [33m❯[31m src/lib/learner/__tests__/article-practice-goal-binding.test.ts[2m > [22m미설치 · 목표 거부 — 묶지 않은 제출로 바꾸지 않는다(쓰기 1회 · 재시도 0)[2m > [22mpaused → goalRejected · 「저장되지 않았어요」[39m
+[31m     → expected { ok: true, correct: false, …(2) } to match object { ok: false, goalRejected: 'paused' }
+(5 matching properties omitted from actual)[39m
+[31m   [33m❯[31m src/lib/learner/__tests__/article-practice-goal-binding.test.ts[2m > [22m미설치 · 목표 거부 — 묶지 않은 제출로 바꾸지 않는다(쓰기 1회 · 재시도 0)[2m > [22mforeign/absent → goalRejected · 「저장되지 않았어요」[39m
+[31m     → expected { ok: true, correct: false, …(2) } to match object { ok: false, …(1) }
+(5 matching properties omitted from actual)[39m
+[31m   [33m❯[31m src/lib/learner/__tests__/article-practice-goal-binding.test.ts[2m > [22m미설치 · 목표 거부 — 묶지 않은 제출로 바꾸지 않는다(쓰기 1회 · 재시도 0)[2m > [22m목표와 무관한 오류는 기존처럼 그 오류 · 묶지 않은 재시도 없음[39m
+[31m     → expected { ok: true, correct: false, …(2) } to deeply equal { Object (ok, error) }[39m
+[31m   [33m❯[31m src/lib/learner/__tests__/article-practice-goal-binding.test.ts[2m > [22m모양 · 계정 경계 — RPC 전에 거부[2m > [22m대문자 uuid → invalid · 쓰기 0[39m
+[31m     → expected { ok: true, correct: false, …(2) } to match object { ok: false, goalRejected: 'invalid' }
+(5 matching properties omitted from actual)[39m
+[31m   [33m❯[31m src/lib/learner/__tests__/article-practice-goal-binding.test.ts[2m > [22m모양 · 계정 경계 — RPC 전에 거부[2m > [22m문자열 판 → invalid · 쓰기 0[39m
+[31m     → expected { ok: true, correct: false, …(2) } to match object { ok: false, goalRejected: 'invalid' }
+(5 matching properties omitted from actual)[39m
+[31m   [33m❯[31m src/lib/learner/__tests__/article-practice-goal-binding.test.ts[2m > [22m모양 · 계정 경계 — RPC 전에 거부[2m > [22m0 판 → invalid · 쓰기 0[39m
+[31m     → expected { ok: true, correct: false, …(2) } to match object { ok: false, goalRejected: 'invalid' }
+(5 matching properties omitted from actual)[39m
+[31m   [33m❯[31m src/lib/learner/__tests__/article-practice-goal-binding.test.ts[2m > [22m모양 · 계정 경계 — RPC 전에 거부[2m > [22m소수 판 → invalid · 쓰기 0[39m
+[31m     → expected { ok: true, correct: false, …(2) } to match object { ok: false, goalRejected: 'invalid' }
+(5 matching properties omitted from actual)[39m
+[31m   [33m❯[31m src/lib/learner/__tests__/article-practice-goal-binding.test.ts[2m > [22m모양 · 계정 경계 — RPC 전에 거부[2m > [22m추가 키 → invalid · 쓰기 0[39m
+[31m     → expected { ok: true, correct: false, …(2) } to match object { ok: false, goalRejected: 'invalid' }
+(5 matching properties omitted from actual)[39m
+[31m   [33m❯[31m src/lib/learner/__tests__/article-practice-goal-binding.test.ts[2m > [22m모양 · 계정 경계 — RPC 전에 거부[2m > [22m빈 객체 → invalid · 쓰기 0[39m
+[31m     → expected { ok: true, correct: false, …(2) } to match object { ok: false, goalRejected: 'invalid' }
+(5 matching properties omitted from actual)[39m
+[31m   [33m❯[31m src/lib/learner/__tests__/article-practice-goal-binding.test.ts[2m > [22m모양 · 계정 경계 — RPC 전에 거부[2m > [22m문자열 → invalid · 쓰기 0[39m
+[31m     → expected { ok: true, correct: false, …(2) } to match object { ok: false, goalRejected: 'invalid' }
+(5 matching properties omitted from actual)[39m
+[31m   [33m❯[31m src/lib/learner/__tests__/article-practice-goal-binding.test.ts[2m > [22m실제 page — 서버가 읽은 이 계정의 목표를 Bridge 에 넘긴다[2m > [22m목표 조회가 실패하면 unavailable 로(「없음」 이 아님) · 다시 불러오기 액션 · 연습은 그대로[39m
+[31m     → expected undefined to deeply equal { state: 'unavailable' }[39m
+
+[31m⎯⎯⎯⎯⎯⎯[1m[7m Failed Tests 35 [27m[22m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/components/practice/__tests__/article-goal-picker.mounted.test.tsx[2m > [22mCore 1 — 첫 답 전 목표 고르기[2m > [22m고르기 전에는 문항이 없고 자동 선택도 없다 · 진행 중인 목표만 + 「목표 없이」
+[31m[1mAssertionError[22m: expected +0 to be 1 // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 1[39m
+[31m+ 0[39m
+
+[36m [2m❯[22m src/components/practice/__tests__/article-goal-picker.mounted.test.tsx:[2m167:36[22m[39m
+    [90m165| [39m[34mdescribe[39m([32m'Core 1 — 첫 답 전 목표 고르기'[39m[33m,[39m () [33m=>[39m {
+    [90m166| [39m  [34mit[39m([32m'고르기 전에는 문항이 없고 자동 선택도 없다 · 진행 중인 목표만 + [39m…
+    [90m167| [39m    [34mexpect[39m([35mawait[39m [34mpicker[39m()[33m.[39m[34mcount[39m())[33m.[39m[34mtoBe[39m([34m1[39m)
+    [90m   | [39m                                   [31m^[39m
+    [90m168| [39m    [34mexpect[39m([35mawait[39m [34mtext[39m())[33m.[39mnot[33m.[39m[34mtoContain[39m([32m'PASSAGE-A'[39m)
+    [90m169| [39m    [34mexpect[39m([35mawait[39m [34mstart[39m()[33m.[39m[34misDisabled[39m())[33m.[39m[34mtoBe[39m([35mtrue[39m)
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/35]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/components/practice/__tests__/article-goal-picker.mounted.test.tsx[2m > [22mCore 1 — 첫 답 전 목표 고르기[2m > [22m목표 G1 을 고르면 그 판(goalId · revision)이 제출에 그대로 실리고, 같은 영수증으로 확인된 묶음만 말한다
+[31m[1mTimeoutError[22m: locator.check: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for locator('[data-testid="article-goal-picker"]').getByRole('radio', { name: /2번째 기록/ })[22m
+[39m
+[36m [2m❯[22m src/components/practice/__tests__/article-goal-picker.mounted.test.tsx:[2m179:31[22m[39m
+    [90m177| [39m
+    [90m178| [39m  [34mit[39m([32m'목표 G1 을 고르면 그 판(goalId · revision)이 제출에 그대로 실리[39m…
+    [90m179| [39m    [35mawait[39m [34mgoalRadio[39m([36m/2번째 기록/[39m)[33m.[39m[34mcheck[39m()
+    [90m   | [39m                              [31m^[39m
+    [90m180| [39m    [35mawait[39m [34mstart[39m()[33m.[39m[34mclick[39m()
+    [90m181| [39m    [35mawait[39m [34mtick[39m()
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/35]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/components/practice/__tests__/article-goal-picker.mounted.test.tsx[2m > [22mCore 1 — 첫 답 전 목표 고르기[2m > [22m확인되지 않은 묶음(돌려준 목표가 다름) → 「묶였는지 확인하지 못했어요」 · 목표를 이뤘다고 말하지 않음
+[31m[1mTimeoutError[22m: locator.check: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for locator('[data-testid="article-goal-picker"]').getByRole('radio', { name: /2번째 기록/ })[22m
+[39m
+[36m [2m❯[22m src/components/practice/__tests__/article-goal-picker.mounted.test.tsx:[2m195:31[22m[39m
+    [90m193| [39m
+    [90m194| [39m  [34mit[39m([32m'확인되지 않은 묶음(돌려준 목표가 다름) → 「묶였는지 확인하지 못[39m…
+    [90m195| [39m    [35mawait[39m [34mgoalRadio[39m([36m/2번째 기록/[39m)[33m.[39m[34mcheck[39m()
+    [90m   | [39m                              [31m^[39m
+    [90m196| [39m    [35mawait[39m [34mstart[39m()[33m.[39m[34mclick[39m()
+    [90m197| [39m    [35mawait[39m [34mtick[39m()
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/35]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/components/practice/__tests__/article-goal-picker.mounted.test.tsx[2m > [22mCore 1 — 첫 답 전 목표 고르기[2m > [22m「목표 없이」 → 기존 3인자 제출 그대로(목표 인자 없음) · 묶음 표시 없음
+[31m[1mTimeoutError[22m: locator.check: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for locator('[data-testid="article-goal-picker"]').getByRole('radio', { name: /목표 없이 연습하기/ })[22m
+[39m
+[36m [2m❯[22m src/components/practice/__tests__/article-goal-picker.mounted.test.tsx:[2m204:35[22m[39m
+    [90m202| [39m
+    [90m203| [39m  [34mit[39m([32m'「목표 없이」 → 기존 3인자 제출 그대로(목표 인자 없음) · 묶음 표[39m…
+    [90m204| [39m    [35mawait[39m [34mgoalRadio[39m([36m/목표 없이 연습하기/[39m)[33m.[39m[34mcheck[39m()
+    [90m   | [39m                                  [31m^[39m
+    [90m205| [39m    [35mawait[39m [34mstart[39m()[33m.[39m[34mclick[39m()
+    [90m206| [39m    [35mawait[39m [34mtick[39m()
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/35]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/components/practice/__tests__/article-goal-picker.mounted.test.tsx[2m > [22mCore 1 — 첫 답 전 목표 고르기[2m > [22mA → B 로 바꾼 뒤 시작하면 B 만 실린다
+[31m[1mTimeoutError[22m: locator.check: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for locator('[data-testid="article-goal-picker"]').getByRole('radio', { name: /2번째 기록/ })[22m
+[39m
+[36m [2m❯[22m src/components/practice/__tests__/article-goal-picker.mounted.test.tsx:[2m216:31[22m[39m
+    [90m214| [39m
+    [90m215| [39m  [34mit[39m([32m'A → B 로 바꾼 뒤 시작하면 B 만 실린다'[39m[33m,[39m [35masync[39m () [33m=>[39m {
+    [90m216| [39m    [35mawait[39m [34mgoalRadio[39m([36m/2번째 기록/[39m)[33m.[39m[34mcheck[39m()
+    [90m   | [39m                              [31m^[39m
+    [90m217| [39m    [35mawait[39m [34mgoalRadio[39m([36m/1번째 기록/[39m)[33m.[39m[34mcheck[39m()
+    [90m218| [39m    [35mawait[39m [34mstart[39m()[33m.[39m[34mclick[39m()
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/35]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/components/practice/__tests__/article-goal-picker.mounted.test.tsx[2m > [22mCore 1 — 첫 답 전 목표 고르기[2m > [22m서버 거부(stale) → 다시 고르기로 돌아가고 안내(role=alert) · 묶지 않은 제출로 다시 보내지 않음
+[31m[1m[7m FAIL [27m[22m[39m src/components/practice/__tests__/article-goal-picker.mounted.test.tsx[2m > [22mCore 1 — 첫 답 전 목표 고르기[2m > [22m서버 거부(paused) → 다시 고르기로 돌아가고 안내(role=alert) · 묶지 않은 제출로 다시 보내지 않음
+[31m[1m[7m FAIL [27m[22m[39m src/components/practice/__tests__/article-goal-picker.mounted.test.tsx[2m > [22mCore 1 — 첫 답 전 목표 고르기[2m > [22m서버 거부(unavailable) → 다시 고르기로 돌아가고 안내(role=alert) · 묶지 않은 제출로 다시 보내지 않음
+[31m[1m[7m FAIL [27m[22m[39m src/components/practice/__tests__/article-goal-picker.mounted.test.tsx[2m > [22mCore 1 — 첫 답 전 목표 고르기[2m > [22m서버 거부(not_installed) → 다시 고르기로 돌아가고 안내(role=alert) · 묶지 않은 제출로 다시 보내지 않음
+[31m[1mTimeoutError[22m: locator.check: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for locator('[data-testid="article-goal-picker"]').getByRole('radio', { name: /2번째 기록/ })[22m
+[39m
+[36m [2m❯[22m src/components/practice/__tests__/article-goal-picker.mounted.test.tsx:[2m231:33[22m[39m
+    [90m229| [39m  ] [35mas[39m [35mconst[39m) {
+    [90m230| [39m    [34mit[39m([32m`서버 거부([39m[36m${[39mwhy[36m}[39m[32m) → 다시 고르기로 돌아가고 안내(role=alert) · [39m…
+    [90m231| [39m      [35mawait[39m [34mgoalRadio[39m([36m/2번째 기록/[39m)[33m.[39m[34mcheck[39m()
+    [90m   | [39m                                [31m^[39m
+    [90m232| [39m      [35mawait[39m [34mstart[39m()[33m.[39m[34mclick[39m()
+    [90m233| [39m      [35mawait[39m [34mtick[39m()
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/35]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/components/practice/__tests__/article-goal-picker.mounted.test.tsx[2m > [22mCore 1 — 첫 답 전 목표 고르기[2m > [22m응답 전 글 · 문항이 바뀌면 늦은 결과를 새 화면에 보이지 않고, 새 화면은 다시 고르기부터
+[31m[1mTimeoutError[22m: locator.check: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for locator('[data-testid="article-goal-picker"]').getByRole('radio', { name: /2번째 기록/ })[22m
+[39m
+[36m [2m❯[22m src/components/practice/__tests__/article-goal-picker.mounted.test.tsx:[2m247:31[22m[39m
+    [90m245| [39m
+    [90m246| [39m  [34mit[39m([32m'응답 전 글 · 문항이 바뀌면 늦은 결과를 새 화면에 보이지 않고, 새[39m…
+    [90m247| [39m    [35mawait[39m [34mgoalRadio[39m([36m/2번째 기록/[39m)[33m.[39m[34mcheck[39m()
+    [90m   | [39m                              [31m^[39m
+    [90m248| [39m    [35mawait[39m [34mstart[39m()[33m.[39m[34mclick[39m()
+    [90m249| [39m    [35mawait[39m [34mtick[39m()
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/35]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/components/practice/__tests__/article-goal-picker.mounted.test.tsx[2m > [22mCore 1 — 첫 답 전 목표 고르기[2m > [22m목표를 못 불러와도(unavailable) 「목표 없이」 연습은 된다 · 「없다」 고 말하지 않음 · 다시 불러오기
+[31m[1mTimeoutError[22m: locator.innerText: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for locator('[data-testid="article-goal-picker"]')[22m
+[39m
+[36m [2m❯[22m src/components/practice/__tests__/article-goal-picker.mounted.test.tsx:[2m262:27[22m[39m
+    [90m260| [39m  [34mit[39m([32m'목표를 못 불러와도(unavailable) 「목표 없이」 연습은 된다 · 「없[39m…
+    [90m261| [39m    [35mawait[39m [34mmount[39m({ items[33m:[39m [33mITEMS_A[39m[33m,[39m goals[33m:[39m { state[33m:[39m [32m'unavailable'[39m } })
+    [90m262| [39m    [34mexpect[39m([35mawait[39m [34mpicker[39m()[33m.[39m[34minnerText[39m())[33m.[39m[34mtoContain[39m([32m'목표가 없다는 뜻은 [39m…
+    [90m   | [39m                          [31m^[39m
+    [90m263| [39m    [34mexpect[39m([35mawait[39m [34mpicker[39m()[33m.[39m[34mgetByRole[39m([32m'radio'[39m)[33m.[39m[34mcount[39m())[33m.[39m[34mtoBe[39m([34m1[39m)
+    [90m264| [39m    [35mawait[39m page[33m.[39m[34mgetByTestId[39m([32m'article-goal-reload'[39m)[33m.[39m[34mclick[39m()
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/35]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/components/practice/__tests__/article-goal-picker.mounted.test.tsx[2m > [22mCore 1 — 첫 답 전 목표 고르기[2m > [22m다시 불러오기 응답이 오기 전에 글이 바뀌면 그 응답을 버린다
+[31m[1mTimeoutError[22m: locator.click: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for getByTestId('article-goal-reload')[22m
+[39m
+[36m [2m❯[22m src/components/practice/__tests__/article-goal-picker.mounted.test.tsx:[2m278:51[22m[39m
+    [90m276| [39m  [34mit[39m([32m'다시 불러오기 응답이 오기 전에 글이 바뀌면 그 응답을 버린다'[39m[33m,[39m [35mas[39m…
+    [90m277| [39m    [35mawait[39m [34mmount[39m({ items[33m:[39m [33mITEMS_A[39m[33m,[39m goals[33m:[39m { state[33m:[39m [32m'unavailable'[39m } })
+    [90m278| [39m    [35mawait[39m page[33m.[39m[34mgetByTestId[39m([32m'article-goal-reload'[39m)[33m.[39m[34mclick[39m()
+    [90m   | [39m                                                  [31m^[39m
+    [90m279| [39m    [35mawait[39m [34mtick[39m()
+    [90m280| [39m    [35mawait[39m [34mmount[39m({ items[33m:[39m [33mITEMS_B[39m[33m,[39m goals[33m:[39m { state[33m:[39m [32m'unavailable'[39m } })
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/35]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/components/practice/__tests__/article-goal-picker.mounted.test.tsx[2m > [22mCore 1 — 첫 답 전 목표 고르기[2m > [22m다른 계정의 목록(ownerId 다름)은 고를 수 없다
+[31m[1mAssertionError[22m: expected +0 to be 1 // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 1[39m
+[31m+ 0[39m
+
+[36m [2m❯[22m src/components/practice/__tests__/article-goal-picker.mounted.test.tsx:[2m289:55[22m[39m
+    [90m287| [39m  [34mit[39m([32m'다른 계정의 목록(ownerId 다름)은 고를 수 없다'[39m[33m,[39m [35masync[39m () [33m=>[39m {
+    [90m288| [39m    [35mawait[39m [34mmount[39m({ items[33m:[39m [33mITEMS_A[39m[33m,[39m goals[33m:[39m { [33m...[39m[33mGOALS[39m[33m,[39m ownerId[33m:[39m [32m'owner-b[39m…
+    [90m289| [39m    [34mexpect[39m([35mawait[39m [34mpicker[39m()[33m.[39m[34mgetByRole[39m([32m'radio'[39m)[33m.[39m[34mcount[39m())[33m.[39m[34mtoBe[39m([34m1[39m)
+    [90m   | [39m                                                      [31m^[39m
+    [90m290| [39m    [34mexpect[39m([35mawait[39m [34mpicker[39m()[33m.[39m[34minnerText[39m())[33m.[39m[34mtoContain[39m([32m'불러오지 못했어요'[39m)
+    [90m291| [39m  })
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/35]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/components/practice/__tests__/article-goal-picker.mounted.test.tsx[2m > [22mCore 1 — 첫 답 전 목표 고르기[2m > [22m키보드만으로: Tab → 화살표로 고르기 → Tab → Enter 로 시작
+[31m[1mAssertionError[22m: expected undefined to be 'article-goal-start' // Object.is equality[39m
+
+[32m- Expected:[39m 
+"article-goal-start"
+
+[31m+ Received:[39m 
+undefined
+
+[36m [2m❯[22m src/components/practice/__tests__/article-goal-picker.mounted.test.tsx:[2m308:95[22m[39m
+    [90m306| [39m    [35mconst[39m checked [33m=[39m [35mawait[39m page[33m.[39m[34mevaluate[39m(() [33m=>[39m (document[33m.[39mactiveElement …
+    [90m307| [39m    [35mawait[39m page[33m.[39mkeyboard[33m.[39m[34mpress[39m([32m'Tab'[39m)
+    [90m308| [39m    [34mexpect[39m([35mawait[39m page[33m.[39m[34mevaluate[39m(() [33m=>[39m (document[33m.[39mactiveElement [35mas[39m [33mHTMLEl[39m…
+    [90m   | [39m                                                                                              [31m^[39m
+    [90m309| [39m    [35mawait[39m page[33m.[39mkeyboard[33m.[39m[34mpress[39m([32m'Enter'[39m)
+    [90m310| [39m    [35mawait[39m [34mtick[39m()
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/35]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/lib/learner/__tests__/article-practice-goal-binding.test.ts[2m > [22m고른 목표 — 검토된 wrapper 하나만[2m > [22m정확한 6인자 · 같은 영수증의 goal 이 같으면 묶임 확인
+[31m[1mAssertionError[22m: expected [ { …(2) } ] to deeply equal [ { …(2) } ][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  Array [[22m
+[2m    Object {[22m
+[2m      "args": Object {[22m
+[2m        "p_article_id": "267ef969-2a3a-4dc9-b6b7-a85246df543f",[22m
+[2m        "p_choice": 2,[22m
+[32m-       "p_goal_id": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaa1",[39m
+[32m-       "p_goal_revision": 2,[39m
+[2m        "p_item_id": "b69f287f-7d20-4770-8b88-8dfe0050ad0f",[22m
+[2m        "p_text_id": "text-1",[22m
+[2m      },[22m
+[32m-     "fn": "submit_article_practice_with_goal",[39m
+[31m+     "fn": "submit_article_practice",[39m
+[2m    },[22m
+[2m  ][22m
+
+[36m [2m❯[22m src/lib/learner/__tests__/article-practice-goal-binding.test.ts:[2m84:22[22m[39m
+    [90m 82| [39m  [34mit[39m([32m'정확한 6인자 · 같은 영수증의 goal 이 같으면 묶임 확인'[39m[33m,[39m [35masync[39m ()…
+    [90m 83| [39m    [35mconst[39m r [33m=[39m [35mawait[39m [34msubmitArticlePractice[39m([33mCTX[39m[33m,[39m [33mITEM[39m[33m,[39m { choice[33m:[39m [34m2[39m }[33m,[39m { …
+    [90m 84| [39m    [34mexpect[39m([34mwrites[39m())[33m.[39m[34mtoEqual[39m([{ fn[33m:[39m [32m'submit_article_practice_with_goal[39m…
+    [90m   | [39m                     [31m^[39m
+    [90m 85| [39m    [34mexpect[39m(r)[33m.[39m[34mtoEqual[39m({ ok[33m:[39m [35mtrue[39m[33m,[39m correct[33m:[39m [35mfalse[39m[33m,[39m attemptId[33m:[39m [33mGRADE[39m[33m.[39matt…
+    [90m 86| [39m  })
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/35]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/lib/learner/__tests__/article-practice-goal-binding.test.ts[2m > [22m고른 목표 — 검토된 wrapper 하나만[2m > [22m돌려준 goal 이 다른 판 → 채점 결과는 그대로, 묶임은 unconfirmed
+[31m[1m[7m FAIL [27m[22m[39m src/lib/learner/__tests__/article-practice-goal-binding.test.ts[2m > [22m고른 목표 — 검토된 wrapper 하나만[2m > [22m돌려준 goal 이 다른 목표 → 채점 결과는 그대로, 묶임은 unconfirmed
+[31m[1m[7m FAIL [27m[22m[39m src/lib/learner/__tests__/article-practice-goal-binding.test.ts[2m > [22m고른 목표 — 검토된 wrapper 하나만[2m > [22m돌려준 goal 이 문자열 판 → 채점 결과는 그대로, 묶임은 unconfirmed
+[31m[1m[7m FAIL [27m[22m[39m src/lib/learner/__tests__/article-practice-goal-binding.test.ts[2m > [22m고른 목표 — 검토된 wrapper 하나만[2m > [22m돌려준 goal 이 추가 키 → 채점 결과는 그대로, 묶임은 unconfirmed
+[31m[1m[7m FAIL [27m[22m[39m src/lib/learner/__tests__/article-practice-goal-binding.test.ts[2m > [22m고른 목표 — 검토된 wrapper 하나만[2m > [22m돌려준 goal 이 없음 → 채점 결과는 그대로, 묶임은 unconfirmed
+[31m[1mAssertionError[22m: expected { ok: true, correct: false, …(2) } to match object { Object (goalBinding) }
+(6 matching properties omitted from actual)[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  Object {[22m
+[32m-   "goalBinding": Object {[39m
+[32m-     "state": "unconfirmed",[39m
+[31m+   "answerKey": Object {[39m
+[31m+     "answer": 3,[39m
+[31m+     "explanation_ko": "E",[39m
+[2m    },[22m
+[31m+   "attemptId": "99999999-9999-4999-8999-999999999999",[39m
+[31m+   "correct": false,[39m
+[31m+   "ok": true,[39m
+[2m  }[22m
+
+[36m [2m❯[22m src/lib/learner/__tests__/article-practice-goal-binding.test.ts:[2m97:15[22m[39m
+    [90m 95| [39m    [35mconst[39m r [33m=[39m [35mawait[39m [34msubmitArticlePractice[39m([33mCTX[39m[33m,[39m [33mITEM[39m[33m,[39m { choice[33m:[39m [34m2[39m }[33m,[39m { …
+    [90m 96| [39m    [34mexpect[39m(r[33m.[39mok)[33m.[39m[34mtoBe[39m([35mtrue[39m)
+    [90m 97| [39m    [34mexpect[39m(r)[33m.[39m[34mtoMatchObject[39m({ goalBinding[33m:[39m { state[33m:[39m [32m'unconfirmed'[39m } })
+    [90m   | [39m              [31m^[39m
+    [90m 98| [39m    [34mexpect[39m([34mwrites[39m())[33m.[39m[34mtoHaveLength[39m([34m1[39m)
+    [90m 99| [39m  })
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/35]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/lib/learner/__tests__/article-practice-goal-binding.test.ts[2m > [22m고른 목표 — 검토된 wrapper 하나만[2m > [22m영수증(attempt_id)이 없으면 성공이 아니고 묶임도 말하지 않는다
+[31m[1mAssertionError[22m: expected true to be false // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- false[39m
+[31m+ true[39m
+
+[36m [2m❯[22m src/lib/learner/__tests__/article-practice-goal-binding.test.ts:[2m103:18[22m[39m
+    [90m101| [39m    st[33m.[39mwithGoal [33m=[39m { data[33m:[39m { correct[33m:[39m [35mtrue[39m[33m,[39m goal[33m:[39m { goalId[33m:[39m [33mG1[39m[33m,[39m revisio…
+    [90m102| [39m    [35mconst[39m r [33m=[39m [35mawait[39m [34msubmitArticlePractice[39m([33mCTX[39m[33m,[39m [33mITEM[39m[33m,[39m { choice[33m:[39m [34m2[39m }[33m,[39m { …
+    [90m103| [39m    [34mexpect[39m(r[33m.[39mok)[33m.[39m[34mtoBe[39m([35mfalse[39m)
+    [90m   | [39m                 [31m^[39m
+    [90m104| [39m    [34mexpect[39m(r)[33m.[39mnot[33m.[39m[34mtoHaveProperty[39m([32m'goalBinding'[39m)
+    [90m105| [39m  })
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/35]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/lib/learner/__tests__/article-practice-goal-binding.test.ts[2m > [22m미설치 · 목표 거부 — 묶지 않은 제출로 바꾸지 않는다(쓰기 1회 · 재시도 0)[2m > [22mPGRST202 → goalRejected · 「저장되지 않았어요」
+[31m[1m[7m FAIL [27m[22m[39m src/lib/learner/__tests__/article-practice-goal-binding.test.ts[2m > [22m미설치 · 목표 거부 — 묶지 않은 제출로 바꾸지 않는다(쓰기 1회 · 재시도 0)[2m > [22m42883 → goalRejected · 「저장되지 않았어요」
+[31m[1m[7m FAIL [27m[22m[39m src/lib/learner/__tests__/article-practice-goal-binding.test.ts[2m > [22m미설치 · 목표 거부 — 묶지 않은 제출로 바꾸지 않는다(쓰기 1회 · 재시도 0)[2m > [22mforeign/absent → goalRejected · 「저장되지 않았어요」
+[31m[1mAssertionError[22m: expected { ok: true, correct: false, …(2) } to match object { ok: false, …(1) }
+(5 matching properties omitted from actual)[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  Object {[22m
+[32m-   "goalRejected": "not_installed",[39m
+[32m-   "ok": false,[39m
+[31m+   "ok": true,[39m
+[2m  }[22m
+
+[36m [2m❯[22m src/lib/learner/__tests__/article-practice-goal-binding.test.ts:[2m118:15[22m[39m
+    [90m116| [39m    st[33m.[39mwithGoal [33m=[39m { data[33m:[39m [35mnull[39m[33m,[39m error }
+    [90m117| [39m    [35mconst[39m r [33m=[39m [35mawait[39m [34msubmitArticlePractice[39m([33mCTX[39m[33m,[39m [33mITEM[39m[33m,[39m { choice[33m:[39m [34m2[39m }[33m,[39m { …
+    [90m118| [39m    [34mexpect[39m(r)[33m.[39m[34mtoMatchObject[39m({ ok[33m:[39m [35mfalse[39m[33m,[39m goalRejected[33m:[39m rejected })
+    [90m   | [39m              [31m^[39m
+    [90m119| [39m    [35mif[39m ([33m![39mr[33m.[39mok) [34mexpect[39m(r[33m.[39merror)[33m.[39m[34mtoContain[39m([32m'저장되지 않았어요'[39m)
+    [90m120| [39m    [34mexpect[39m([34mwrites[39m()[33m.[39m[34mmap[39m((w) [33m=>[39m w[33m.[39mfn))[33m.[39m[34mtoEqual[39m([[32m'submit_article_practic[39m…
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/35]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/lib/learner/__tests__/article-practice-goal-binding.test.ts[2m > [22m미설치 · 목표 거부 — 묶지 않은 제출로 바꾸지 않는다(쓰기 1회 · 재시도 0)[2m > [22mstale → goalRejected · 「저장되지 않았어요」
+[31m[1mAssertionError[22m: expected { ok: true, correct: false, …(2) } to match object { ok: false, goalRejected: 'stale' }
+(5 matching properties omitted from actual)[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  Object {[22m
+[32m-   "goalRejected": "stale",[39m
+[32m-   "ok": false,[39m
+[31m+   "ok": true,[39m
+[2m  }[22m
+
+[36m [2m❯[22m src/lib/learner/__tests__/article-practice-goal-binding.test.ts:[2m118:15[22m[39m
+    [90m116| [39m    st[33m.[39mwithGoal [33m=[39m { data[33m:[39m [35mnull[39m[33m,[39m error }
+    [90m117| [39m    [35mconst[39m r [33m=[39m [35mawait[39m [34msubmitArticlePractice[39m([33mCTX[39m[33m,[39m [33mITEM[39m[33m,[39m { choice[33m:[39m [34m2[39m }[33m,[39m { …
+    [90m118| [39m    [34mexpect[39m(r)[33m.[39m[34mtoMatchObject[39m({ ok[33m:[39m [35mfalse[39m[33m,[39m goalRejected[33m:[39m rejected })
+    [90m   | [39m              [31m^[39m
+    [90m119| [39m    [35mif[39m ([33m![39mr[33m.[39mok) [34mexpect[39m(r[33m.[39merror)[33m.[39m[34mtoContain[39m([32m'저장되지 않았어요'[39m)
+    [90m120| [39m    [34mexpect[39m([34mwrites[39m()[33m.[39m[34mmap[39m((w) [33m=>[39m w[33m.[39mfn))[33m.[39m[34mtoEqual[39m([[32m'submit_article_practic[39m…
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/35]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/lib/learner/__tests__/article-practice-goal-binding.test.ts[2m > [22m미설치 · 목표 거부 — 묶지 않은 제출로 바꾸지 않는다(쓰기 1회 · 재시도 0)[2m > [22mpaused → goalRejected · 「저장되지 않았어요」
+[31m[1mAssertionError[22m: expected { ok: true, correct: false, …(2) } to match object { ok: false, goalRejected: 'paused' }
+(5 matching properties omitted from actual)[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  Object {[22m
+[32m-   "goalRejected": "paused",[39m
+[32m-   "ok": false,[39m
+[31m+   "ok": true,[39m
+[2m  }[22m
+
+[36m [2m❯[22m src/lib/learner/__tests__/article-practice-goal-binding.test.ts:[2m118:15[22m[39m
+    [90m116| [39m    st[33m.[39mwithGoal [33m=[39m { data[33m:[39m [35mnull[39m[33m,[39m error }
+    [90m117| [39m    [35mconst[39m r [33m=[39m [35mawait[39m [34msubmitArticlePractice[39m([33mCTX[39m[33m,[39m [33mITEM[39m[33m,[39m { choice[33m:[39m [34m2[39m }[33m,[39m { …
+    [90m118| [39m    [34mexpect[39m(r)[33m.[39m[34mtoMatchObject[39m({ ok[33m:[39m [35mfalse[39m[33m,[39m goalRejected[33m:[39m rejected })
+    [90m   | [39m              [31m^[39m
+    [90m119| [39m    [35mif[39m ([33m![39mr[33m.[39mok) [34mexpect[39m(r[33m.[39merror)[33m.[39m[34mtoContain[39m([32m'저장되지 않았어요'[39m)
+    [90m120| [39m    [34mexpect[39m([34mwrites[39m()[33m.[39m[34mmap[39m((w) [33m=>[39m w[33m.[39mfn))[33m.[39m[34mtoEqual[39m([[32m'submit_article_practic[39m…
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/35]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/lib/learner/__tests__/article-practice-goal-binding.test.ts[2m > [22m미설치 · 목표 거부 — 묶지 않은 제출로 바꾸지 않는다(쓰기 1회 · 재시도 0)[2m > [22m목표와 무관한 오류는 기존처럼 그 오류 · 묶지 않은 재시도 없음
+[31m[1mAssertionError[22m: expected { ok: true, correct: false, …(2) } to deeply equal { Object (ok, error) }[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  Object {[22m
+[32m-   "error": "Item not current",[39m
+[32m-   "ok": false,[39m
+[31m+   "answerKey": Object {[39m
+[31m+     "answer": 3,[39m
+[31m+     "explanation_ko": "E",[39m
+[31m+   },[39m
+[31m+   "attemptId": "99999999-9999-4999-8999-999999999999",[39m
+[31m+   "correct": false,[39m
+[31m+   "ok": true,[39m
+[2m  }[22m
+
+[36m [2m❯[22m src/lib/learner/__tests__/article-practice-goal-binding.test.ts:[2m125:15[22m[39m
+    [90m123| [39m    st[33m.[39mwithGoal [33m=[39m { data[33m:[39m [35mnull[39m[33m,[39m error[33m:[39m { code[33m:[39m [32m'P0001'[39m[33m,[39m message[33m:[39m [32m'Item[39m…
+    [90m124| [39m    [35mconst[39m r [33m=[39m [35mawait[39m [34msubmitArticlePractice[39m([33mCTX[39m[33m,[39m [33mITEM[39m[33m,[39m { choice[33m:[39m [34m2[39m }[33m,[39m { …
+    [90m125| [39m    [34mexpect[39m(r)[33m.[39m[34mtoEqual[39m({ ok[33m:[39m [35mfalse[39m[33m,[39m error[33m:[39m [32m'Item not current'[39m })
+    [90m   | [39m              [31m^[39m
+    [90m126| [39m    [34mexpect[39m([34mwrites[39m())[33m.[39m[34mtoHaveLength[39m([34m1[39m)
+    [90m127| [39m  })
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/35]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/lib/learner/__tests__/article-practice-goal-binding.test.ts[2m > [22m모양 · 계정 경계 — RPC 전에 거부[2m > [22m대문자 uuid → invalid · 쓰기 0
+[31m[1m[7m FAIL [27m[22m[39m src/lib/learner/__tests__/article-practice-goal-binding.test.ts[2m > [22m모양 · 계정 경계 — RPC 전에 거부[2m > [22m문자열 판 → invalid · 쓰기 0
+[31m[1m[7m FAIL [27m[22m[39m src/lib/learner/__tests__/article-practice-goal-binding.test.ts[2m > [22m모양 · 계정 경계 — RPC 전에 거부[2m > [22m0 판 → invalid · 쓰기 0
+[31m[1m[7m FAIL [27m[22m[39m src/lib/learner/__tests__/article-practice-goal-binding.test.ts[2m > [22m모양 · 계정 경계 — RPC 전에 거부[2m > [22m소수 판 → invalid · 쓰기 0
+[31m[1m[7m FAIL [27m[22m[39m src/lib/learner/__tests__/article-practice-goal-binding.test.ts[2m > [22m모양 · 계정 경계 — RPC 전에 거부[2m > [22m추가 키 → invalid · 쓰기 0
+[31m[1m[7m FAIL [27m[22m[39m src/lib/learner/__tests__/article-practice-goal-binding.test.ts[2m > [22m모양 · 계정 경계 — RPC 전에 거부[2m > [22m빈 객체 → invalid · 쓰기 0
+[31m[1m[7m FAIL [27m[22m[39m src/lib/learner/__tests__/article-practice-goal-binding.test.ts[2m > [22m모양 · 계정 경계 — RPC 전에 거부[2m > [22m문자열 → invalid · 쓰기 0
+[31m[1mAssertionError[22m: expected { ok: true, correct: false, …(2) } to match object { ok: false, goalRejected: 'invalid' }
+(5 matching properties omitted from actual)[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  Object {[22m
+[32m-   "goalRejected": "invalid",[39m
+[32m-   "ok": false,[39m
+[31m+   "ok": true,[39m
+[2m  }[22m
+
+[36m [2m❯[22m src/lib/learner/__tests__/article-practice-goal-binding.test.ts:[2m141:15[22m[39m
+    [90m139| [39m  ])([32m'%s → invalid · 쓰기 0'[39m[33m,[39m [35masync[39m (_why[33m,[39m goal) [33m=>[39m {
+    [90m140| [39m    [35mconst[39m r [33m=[39m [35mawait[39m [34msubmitArticlePractice[39m([33mCTX[39m[33m,[39m [33mITEM[39m[33m,[39m { choice[33m:[39m [34m2[39m }[33m,[39m go…
+    [90m141| [39m    [34mexpect[39m(r)[33m.[39m[34mtoMatchObject[39m({ ok[33m:[39m [35mfalse[39m[33m,[39m goalRejected[33m:[39m [32m'invalid'[39m })
+    [90m   | [39m              [31m^[39m
+    [90m142| [39m    [34mexpect[39m([34mwrites[39m())[33m.[39m[34mtoHaveLength[39m([34m0[39m)
+    [90m143| [39m  })
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/35]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/lib/learner/__tests__/article-practice-goal-binding.test.ts[2m > [22m실제 page — 서버가 읽은 이 계정의 목표를 Bridge 에 넘긴다[2m > [22m목표 조회가 실패하면 unavailable 로(「없음」 이 아님) · 다시 불러오기 액션 · 연습은 그대로
+[31m[1mAssertionError[22m: expected undefined to deeply equal { state: 'unavailable' }[39m
+
+[32m- Expected:[39m 
+Object {
+  "state": "unavailable",
+}
+
+[31m+ Received:[39m 
+undefined
+
+[36m [2m❯[22m src/lib/learner/__tests__/article-practice-goal-binding.test.ts:[2m167:37[22m[39m
+    [90m165| [39m    [34mrenderToString[39m([35mawait[39m [33mArticlePracticePage[39m({ params[33m:[39m { articleId[33m:[39m [33mAR[39m…
+    [90m166| [39m    [34mexpect[39m(bridgeProps[33m.[39mlast)[33m.[39mnot[33m.[39m[34mtoBeNull[39m()
+    [90m167| [39m    [34mexpect[39m(bridgeProps[33m.[39mlast[33m![39m[33m.[39mgoals)[33m.[39m[34mtoEqual[39m({ state[33m:[39m [32m'unavailable'[39m })
+    [90m   | [39m                                    [31m^[39m
+    [90m168| [39m    [34mexpect[39m([35mtypeof[39m bridgeProps[33m.[39mlast[33m![39m[33m.[39mreloadGoals)[33m.[39m[34mtoBe[39m([32m'function'[39m)
+    [90m169| [39m    [34mexpect[39m(bridgeProps[33m.[39mlast[33m![39m[33m.[39mownerId)[33m.[39m[34mtoBe[39m([32m'user-me'[39m)
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/35]⎯[22m[39m
+
+[2m Test Files [22m [1m[31m2 failed[39m[22m[90m (2)[39m
+[2m      Tests [22m [1m[31m35 failed[39m[22m[2m | [22m[1m[32m8 passed[39m[22m[2m | [22m[33m1 skipped[39m[90m (44)[39m
+[2m   Start at [22m 20:34:52
+[2m   Duration [22m 336.10s[2m (transform 228ms, setup 0ms, collect 857ms, tests 334.32s, environment 0ms, prepare 292ms)[22m
+
