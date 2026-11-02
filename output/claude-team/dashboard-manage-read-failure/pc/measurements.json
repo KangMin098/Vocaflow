@@ -1,0 +1,297 @@
+{
+  "observed_at": "2026-11-02T02:18:33.764Z",
+  "head": "6c0e36abb39af17106ef680ab05b5e2b68f92be3",
+  "ui_sources_dirty": false,
+  "ui_sources_dirty_paths": [],
+  "scope": "isolated component harness with app tailwind config + design tokens; router.refresh doubled; NOT real Auth/DB/server-rendered /dashboard",
+  "total": 36,
+  "failed": 0,
+  "results": [
+    {
+      "width": 1280,
+      "name": "모두 성공: 실패 문구 · 다시 불러오기 없음, V5 표시",
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "name": "진짜 빈 상태: 기존 「수준 측정」 강조 · 「계획 세우기」 · 빈 리포트 문구 유지",
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "name": "level: 실패 카드 1개 role=alert · 「없음」 문구 · 미진단 강조 없음",
+      "pass": true,
+      "detail": "학습 관리\nLevel\nLevel 보기\n\n현재 수준을 불러오지 못했어요. 없는 것이 아니라 이번에 읽지 못한 거예요.\n\nPlan\n계획 수정\n\n자료 2 · 활동 3\n\nReport\n전체 보기\n\n10월 26일 주 · 단어 40\n\n다시 불러오기"
+    },
+    {
+      "width": 1280,
+      "name": "level: 다시 불러오기 단추 1개",
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "name": "level: Tab 으로 다시 불러오기 도달 · 보이는 초점",
+      "pass": true,
+      "detail": {
+        "testid": "manage-read-retry",
+        "fv": true,
+        "shadow": "rgb(255, 255, 255) 0px 0px 0px 0px, rgb(15, 37, 64) 0px 0px 0px 2px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+        "outline": "solid 2px"
+      }
+    },
+    {
+      "width": 1280,
+      "name": "level: 단추 · 카드 링크 44px 이상",
+      "pass": true,
+      "detail": {
+        "button": 44,
+        "links": [
+          44,
+          44,
+          44
+        ]
+      }
+    },
+    {
+      "width": 1280,
+      "name": "level: 키보드 입력으로만 refresh (1 이상, 입력 수 3 이하)",
+      "pass": true,
+      "detail": 1
+    },
+    {
+      "width": 1280,
+      "name": "level: 그 뒤 자동 재시도 없음",
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "name": "level: 가로 넘침 없음",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "width": 1280,
+      "name": "all: 실패 카드 3개 role=alert · 「없음」 문구 · 미진단 강조 없음",
+      "pass": true,
+      "detail": "학습 관리\nLevel\nLevel 보기\n\n현재 수준을 불러오지 못했어요. 없는 것이 아니라 이번에 읽지 못한 거예요.\n\nPlan\n계획 보기\n\n학습 계획을 불러오지 못했어요. 없는 것이 아니라 이번에 읽지 못한 거예요.\n\nReport\n전체 보기\n\n최근 리포트를 불러오지 못했어요. 없는 것이 아니라 이번에 읽지 못한 거예요.\n\n다시 불러오기"
+    },
+    {
+      "width": 1280,
+      "name": "all: 다시 불러오기 단추 1개",
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "name": "all: Tab 으로 다시 불러오기 도달 · 보이는 초점",
+      "pass": true,
+      "detail": {
+        "testid": "manage-read-retry",
+        "fv": true,
+        "shadow": "rgb(255, 255, 255) 0px 0px 0px 0px, rgb(15, 37, 64) 0px 0px 0px 2px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+        "outline": "solid 2px"
+      }
+    },
+    {
+      "width": 1280,
+      "name": "all: 단추 · 카드 링크 44px 이상",
+      "pass": true,
+      "detail": {
+        "button": 44,
+        "links": [
+          44,
+          44,
+          44
+        ]
+      }
+    },
+    {
+      "width": 1280,
+      "name": "all: 키보드 입력으로만 refresh (1 이상, 입력 수 3 이하)",
+      "pass": true,
+      "detail": 1
+    },
+    {
+      "width": 1280,
+      "name": "all: 그 뒤 자동 재시도 없음",
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "name": "all: 가로 넘침 없음",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "width": 1280,
+      "name": "외부 요청 없음",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "width": 1280,
+      "name": "페이지 오류 없음",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "width": 1440,
+      "name": "모두 성공: 실패 문구 · 다시 불러오기 없음, V5 표시",
+      "pass": true
+    },
+    {
+      "width": 1440,
+      "name": "진짜 빈 상태: 기존 「수준 측정」 강조 · 「계획 세우기」 · 빈 리포트 문구 유지",
+      "pass": true
+    },
+    {
+      "width": 1440,
+      "name": "level: 실패 카드 1개 role=alert · 「없음」 문구 · 미진단 강조 없음",
+      "pass": true,
+      "detail": "학습 관리\nLevel\nLevel 보기\n\n현재 수준을 불러오지 못했어요. 없는 것이 아니라 이번에 읽지 못한 거예요.\n\nPlan\n계획 수정\n\n자료 2 · 활동 3\n\nReport\n전체 보기\n\n10월 26일 주 · 단어 40\n\n다시 불러오기"
+    },
+    {
+      "width": 1440,
+      "name": "level: 다시 불러오기 단추 1개",
+      "pass": true
+    },
+    {
+      "width": 1440,
+      "name": "level: Tab 으로 다시 불러오기 도달 · 보이는 초점",
+      "pass": true,
+      "detail": {
+        "testid": "manage-read-retry",
+        "fv": true,
+        "shadow": "rgb(255, 255, 255) 0px 0px 0px 0px, rgb(15, 37, 64) 0px 0px 0px 2px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+        "outline": "solid 2px"
+      }
+    },
+    {
+      "width": 1440,
+      "name": "level: 단추 · 카드 링크 44px 이상",
+      "pass": true,
+      "detail": {
+        "button": 44,
+        "links": [
+          44,
+          44,
+          44
+        ]
+      }
+    },
+    {
+      "width": 1440,
+      "name": "level: 키보드 입력으로만 refresh (1 이상, 입력 수 3 이하)",
+      "pass": true,
+      "detail": 1
+    },
+    {
+      "width": 1440,
+      "name": "level: 그 뒤 자동 재시도 없음",
+      "pass": true
+    },
+    {
+      "width": 1440,
+      "name": "level: 가로 넘침 없음",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "width": 1440,
+      "name": "all: 실패 카드 3개 role=alert · 「없음」 문구 · 미진단 강조 없음",
+      "pass": true,
+      "detail": "학습 관리\nLevel\nLevel 보기\n\n현재 수준을 불러오지 못했어요. 없는 것이 아니라 이번에 읽지 못한 거예요.\n\nPlan\n계획 보기\n\n학습 계획을 불러오지 못했어요. 없는 것이 아니라 이번에 읽지 못한 거예요.\n\nReport\n전체 보기\n\n최근 리포트를 불러오지 못했어요. 없는 것이 아니라 이번에 읽지 못한 거예요.\n\n다시 불러오기"
+    },
+    {
+      "width": 1440,
+      "name": "all: 다시 불러오기 단추 1개",
+      "pass": true
+    },
+    {
+      "width": 1440,
+      "name": "all: Tab 으로 다시 불러오기 도달 · 보이는 초점",
+      "pass": true,
+      "detail": {
+        "testid": "manage-read-retry",
+        "fv": true,
+        "shadow": "rgb(255, 255, 255) 0px 0px 0px 0px, rgb(15, 37, 64) 0px 0px 0px 2px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+        "outline": "solid 2px"
+      }
+    },
+    {
+      "width": 1440,
+      "name": "all: 단추 · 카드 링크 44px 이상",
+      "pass": true,
+      "detail": {
+        "button": 44,
+        "links": [
+          44,
+          44,
+          44
+        ]
+      }
+    },
+    {
+      "width": 1440,
+      "name": "all: 키보드 입력으로만 refresh (1 이상, 입력 수 3 이하)",
+      "pass": true,
+      "detail": 1
+    },
+    {
+      "width": 1440,
+      "name": "all: 그 뒤 자동 재시도 없음",
+      "pass": true
+    },
+    {
+      "width": 1440,
+      "name": "all: 가로 넘침 없음",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "width": 1440,
+      "name": "외부 요청 없음",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "width": 1440,
+      "name": "페이지 오류 없음",
+      "pass": true,
+      "detail": []
+    }
+  ],
+  "screenshots": [
+    {
+      "file": "pc-1280-1-ok.png",
+      "sha256": "f1fd5c92a99f169e7099bee311ac5e23a19b364b13ec77c8ab7cc278ca009bd2"
+    },
+    {
+      "file": "pc-1280-2-true-empty.png",
+      "sha256": "134290b153f370e3d43cab4dddcb8b79a7add16735c7aff897c806b13ede14e1"
+    },
+    {
+      "file": "pc-1280-4-level-failed-retry-focus.png",
+      "sha256": "0c56e740eebb5dae8028ab9f88875cd4250f84007a7ed07575b6749a1a9981cb"
+    },
+    {
+      "file": "pc-1280-3-all-failed-retry-focus.png",
+      "sha256": "2fe6e291f49370c41fda0cea1c127437fe9d9499396d0761d20e3741c820e273"
+    },
+    {
+      "file": "pc-1440-1-ok.png",
+      "sha256": "a0ccbdaef54019d82680eae1a5eb70ee812e42d1d969040ea900f80b4ecba622"
+    },
+    {
+      "file": "pc-1440-2-true-empty.png",
+      "sha256": "4ac8f6788fb039c0fc1bfeeb7c2805487a3070de014c52220aa26e92fde11450"
+    },
+    {
+      "file": "pc-1440-4-level-failed-retry-focus.png",
+      "sha256": "9cf63e89b9742c1487418fda20db7db5f48fa4e354841546ec3fd3c4a28081ed"
+    },
+    {
+      "file": "pc-1440-3-all-failed-retry-focus.png",
+      "sha256": "c2bb9a7fbf8b9c70dfdf4ed199f02ad813a7f21f221387928a314676505e824d"
+    }
+  ]
+}

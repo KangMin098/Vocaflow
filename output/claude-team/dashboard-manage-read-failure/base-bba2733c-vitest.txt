@@ -1,0 +1,191 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+◇ injected env (0) from ..\..\.env.local // tip: ⌘ custom filepath { path: '/custom/path/.env' }
+◇ injected env (0) from .env.local // tip: ⌁ auth for agents [www.vestauth.com]
+
+[7m[1m[36m RUN [39m[22m[27m [36mv1.6.1[39m [90mD:/workspace/vocaflow-accepted-bundle-20261101/apps/web[39m
+
+ [33m❯[39m src/lib/learner/__tests__/manage-overview-read-failure.test.ts [2m ([22m[2m8 tests[22m [2m|[22m [31m7 failed[39m[2m)[22m[90m 52[2mms[22m[39m
+[31m   [33m❯[31m src/lib/learner/__tests__/manage-overview-read-failure.test.ts[2m > [22mfetchManageOverview — 조회 실패를 빈 값으로 바꾸지 않는다 (T-0396)[2m > [22m모두 성공: 기존 값 그대로, 실패 표시는 모두 false[39m
+[31m     → expected { userName: '민지', vLevel: 5, …(5) } to match object { userName: '민지', vLevel: 5, …(3) }
+(3 matching properties omitted from actual)[39m
+[31m   [33m❯[31m src/lib/learner/__tests__/manage-overview-read-failure.test.ts[2m > [22mfetchManageOverview — 조회 실패를 빈 값으로 바꾸지 않는다 (T-0396)[2m > [22m진단 수준 조회 오류 → readFailed.level (미진단으로 접지 않는다)[39m
+[31m     → expected undefined to deeply equal { level: true, plan: false, …(1) }[39m
+[31m   [33m❯[31m src/lib/learner/__tests__/manage-overview-read-failure.test.ts[2m > [22mfetchManageOverview — 조회 실패를 빈 값으로 바꾸지 않는다 (T-0396)[2m > [22m진짜 미진단(조회 성공 · 행 없음 · V0) → readFailed.level false[39m
+[31m     → Cannot read properties of undefined (reading 'level')[39m
+[31m   [33m❯[31m src/lib/learner/__tests__/manage-overview-read-failure.test.ts[2m > [22mfetchManageOverview — 조회 실패를 빈 값으로 바꾸지 않는다 (T-0396)[2m > [22m계획 조회 실패(facade failed) → readFailed.plan, 계획 없음으로 접지 않는다[39m
+[31m     → expected undefined to deeply equal { level: false, plan: true, …(1) }[39m
+[31m   [33m❯[31m src/lib/learner/__tests__/manage-overview-read-failure.test.ts[2m > [22mfetchManageOverview — 조회 실패를 빈 값으로 바꾸지 않는다 (T-0396)[2m > [22m계획 조회 성공 0건 → readFailed.plan false · plan null(기존 「계획 세우기」 유지)[39m
+[31m     → Cannot read properties of undefined (reading 'plan')[39m
+[31m   [33m❯[31m src/lib/learner/__tests__/manage-overview-read-failure.test.ts[2m > [22mfetchManageOverview — 조회 실패를 빈 값으로 바꾸지 않는다 (T-0396)[2m > [22m리포트 조회 오류 → readFailed.report, 성공 0건은 false[39m
+[31m     → expected undefined to deeply equal { level: false, plan: false, …(1) }[39m
+[31m   [33m❯[31m src/lib/learner/__tests__/manage-overview-read-failure.test.ts[2m > [22mfetchManageOverview — 조회 실패를 빈 값으로 바꾸지 않는다 (T-0396)[2m > [22m세 조회 모두 오류 → 세 카드 모두 실패 표시[39m
+[31m     → expected undefined to deeply equal { level: true, plan: true, …(1) }[39m
+ [33m❯[39m src/components/dashboard/__tests__/manage-section-read-failure.test.tsx [2m ([22m[2m0 test[22m[2m)[22m
+
+[31m⎯⎯⎯⎯⎯⎯[1m[7m Failed Suites 1 [27m[22m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/components/dashboard/__tests__/manage-section-read-failure.test.tsx [2m[ src/components/dashboard/__tests__/manage-section-read-failure.test.tsx ][22m
+[31m[1mError[22m: Failed to load url ../ManageReadRetry (resolved id: ../ManageReadRetry) in D:/workspace/vocaflow-accepted-bundle-20261101/apps/web/src/components/dashboard/__tests__/manage-section-read-failure.test.tsx. Does the file exist?[39m
+[90m [2m❯[22m loadAndTransform ../../node_modules/.pnpm/vite@5.4.21_@types+node@20.19.39_terser@5.51.2/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:[2m51969:17[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/8]⎯[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[1m[7m Failed Tests 7 [27m[22m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/lib/learner/__tests__/manage-overview-read-failure.test.ts[2m > [22mfetchManageOverview — 조회 실패를 빈 값으로 바꾸지 않는다 (T-0396)[2m > [22m모두 성공: 기존 값 그대로, 실패 표시는 모두 false
+[31m[1mAssertionError[22m: expected { userName: '민지', vLevel: 5, …(5) } to match object { userName: '민지', vLevel: 5, …(3) }
+(3 matching properties omitted from actual)[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  Object {[22m
+[2m    "latestReport": Object {[22m
+[2m      "total_words": 40,[22m
+[2m      "week_start": "2026-10-26",[22m
+[2m    },[22m
+[2m    "plan": Object {[22m
+[2m      "activityCount": 3,[22m
+[2m      "itemCount": 2,[22m
+[2m    },[22m
+[32m-   "readFailed": Object {[39m
+[32m-     "level": false,[39m
+[32m-     "plan": false,[39m
+[32m-     "report": false,[39m
+[32m-   },[39m
+[2m    "userName": "민지",[22m
+[2m    "vLevel": 5,[22m
+[2m  }[22m
+
+[36m [2m❯[22m src/lib/learner/__tests__/manage-overview-read-failure.test.ts:[2m56:15[22m[39m
+    [90m 54| [39m    createClient[33m.[39m[34mmockResolvedValue[39m([34mclient[39m([33mALL_OK[39m))
+    [90m 55| [39m    [35mconst[39m o [33m=[39m [35mawait[39m [34mfetchManageOverview[39m()
+    [90m 56| [39m    [34mexpect[39m(o)[33m.[39m[34mtoMatchObject[39m({
+    [90m   | [39m              [31m^[39m
+    [90m 57| [39m      userName[33m:[39m [32m'민지'[39m[33m,[39m
+    [90m 58| [39m      vLevel[33m:[39m [34m5[39m[33m,[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/8]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/lib/learner/__tests__/manage-overview-read-failure.test.ts[2m > [22mfetchManageOverview — 조회 실패를 빈 값으로 바꾸지 않는다 (T-0396)[2m > [22m진단 수준 조회 오류 → readFailed.level (미진단으로 접지 않는다)
+[31m[1mAssertionError[22m: expected undefined to deeply equal { level: true, plan: false, …(1) }[39m
+
+[32m- Expected:[39m 
+Object {
+  "level": true,
+  "plan": false,
+  "report": false,
+}
+
+[31m+ Received:[39m 
+undefined
+
+[36m [2m❯[22m src/lib/learner/__tests__/manage-overview-read-failure.test.ts:[2m68:27[22m[39m
+    [90m 66| [39m    createClient[33m.[39m[34mmockResolvedValue[39m([34mclient[39m({ [33m...[39m[33mALL_OK[39m[33m,[39m user_profiles[33m:[39m …
+    [90m 67| [39m    [35mconst[39m o [33m=[39m [35mawait[39m [34mfetchManageOverview[39m()
+    [90m 68| [39m    [34mexpect[39m(o[33m?.[39mreadFailed)[33m.[39m[34mtoEqual[39m({ level[33m:[39m [35mtrue[39m[33m,[39m plan[33m:[39m [35mfalse[39m[33m,[39m report[33m:[39m …
+    [90m   | [39m                          [31m^[39m
+    [90m 69| [39m    [34mexpect[39m(o[33m?.[39mvLevel)[33m.[39m[34mtoBeNull[39m()
+    [90m 70| [39m  })
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/8]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/lib/learner/__tests__/manage-overview-read-failure.test.ts[2m > [22mfetchManageOverview — 조회 실패를 빈 값으로 바꾸지 않는다 (T-0396)[2m > [22m진짜 미진단(조회 성공 · 행 없음 · V0) → readFailed.level false
+[31m[1mTypeError[22m: Cannot read properties of undefined (reading 'level')[39m
+[36m [2m❯[22m src/lib/learner/__tests__/manage-overview-read-failure.test.ts:[2m76:17[22m[39m
+    [90m 74| [39m      createClient[33m.[39m[34mmockResolvedValue[39m([34mclient[39m({ [33m...[39m[33mALL_OK[39m[33m,[39m user_profiles…
+    [90m 75| [39m      [35mconst[39m o [33m=[39m [35mawait[39m [34mfetchManageOverview[39m()
+    [90m 76| [39m      [34mexpect[39m(o[33m?.[39mreadFailed[33m.[39mlevel)[33m.[39m[34mtoBe[39m([35mfalse[39m)
+    [90m   | [39m                [31m^[39m
+    [90m 77| [39m      [34mexpect[39m(o[33m?.[39mvLevel)[33m.[39m[34mtoBeNull[39m()
+    [90m 78| [39m    }
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/8]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/lib/learner/__tests__/manage-overview-read-failure.test.ts[2m > [22mfetchManageOverview — 조회 실패를 빈 값으로 바꾸지 않는다 (T-0396)[2m > [22m계획 조회 실패(facade failed) → readFailed.plan, 계획 없음으로 접지 않는다
+[31m[1mAssertionError[22m: expected undefined to deeply equal { level: false, plan: true, …(1) }[39m
+
+[32m- Expected:[39m 
+Object {
+  "level": false,
+  "plan": true,
+  "report": false,
+}
+
+[31m+ Received:[39m 
+undefined
+
+[36m [2m❯[22m src/lib/learner/__tests__/manage-overview-read-failure.test.ts:[2m86:27[22m[39m
+    [90m 84| [39m    fetchStudyPlanItems[33m.[39m[34mmockResolvedValue[39m([])
+    [90m 85| [39m    [35mconst[39m o [33m=[39m [35mawait[39m [34mfetchManageOverview[39m()
+    [90m 86| [39m    [34mexpect[39m(o[33m?.[39mreadFailed)[33m.[39m[34mtoEqual[39m({ level[33m:[39m [35mfalse[39m[33m,[39m plan[33m:[39m [35mtrue[39m[33m,[39m report[33m:[39m …
+    [90m   | [39m                          [31m^[39m
+    [90m 87| [39m    [34mexpect[39m(o[33m?.[39mplan)[33m.[39m[34mtoBeNull[39m()
+    [90m 88| [39m  })
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/8]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/lib/learner/__tests__/manage-overview-read-failure.test.ts[2m > [22mfetchManageOverview — 조회 실패를 빈 값으로 바꾸지 않는다 (T-0396)[2m > [22m계획 조회 성공 0건 → readFailed.plan false · plan null(기존 「계획 세우기」 유지)
+[31m[1mTypeError[22m: Cannot read properties of undefined (reading 'plan')[39m
+[36m [2m❯[22m src/lib/learner/__tests__/manage-overview-read-failure.test.ts:[2m95:15[22m[39m
+    [90m 93| [39m    fetchStudyPlanItems[33m.[39m[34mmockResolvedValue[39m([])
+    [90m 94| [39m    [35mconst[39m o [33m=[39m [35mawait[39m [34mfetchManageOverview[39m()
+    [90m 95| [39m    [34mexpect[39m(o[33m?.[39mreadFailed[33m.[39mplan)[33m.[39m[34mtoBe[39m([35mfalse[39m)
+    [90m   | [39m              [31m^[39m
+    [90m 96| [39m    [34mexpect[39m(o[33m?.[39mplan)[33m.[39m[34mtoBeNull[39m()
+    [90m 97| [39m  })
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/8]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/lib/learner/__tests__/manage-overview-read-failure.test.ts[2m > [22mfetchManageOverview — 조회 실패를 빈 값으로 바꾸지 않는다 (T-0396)[2m > [22m리포트 조회 오류 → readFailed.report, 성공 0건은 false
+[31m[1mAssertionError[22m: expected undefined to deeply equal { level: false, plan: false, …(1) }[39m
+
+[32m- Expected:[39m 
+Object {
+  "level": false,
+  "plan": false,
+  "report": true,
+}
+
+[31m+ Received:[39m 
+undefined
+
+[36m [2m❯[22m src/lib/learner/__tests__/manage-overview-read-failure.test.ts:[2m101:55[22m[39m
+    [90m 99| [39m  [34mit[39m([32m'리포트 조회 오류 → readFailed.report, 성공 0건은 false'[39m[33m,[39m [35masync[39m (…
+    [90m100| [39m    createClient[33m.[39m[34mmockResolvedValue[39m([34mclient[39m({ [33m...[39m[33mALL_OK[39m[33m,[39m weekly_reports[33m:[39m…
+    [90m101| [39m    [34mexpect[39m(([35mawait[39m [34mfetchManageOverview[39m())[33m?.[39mreadFailed)[33m.[39m[34mtoEqual[39m({ level[33m:[39m…
+    [90m   | [39m                                                      [31m^[39m
+    [90m102| [39m    createClient[33m.[39m[34mmockResolvedValue[39m([34mclient[39m({ [33m...[39m[33mALL_OK[39m[33m,[39m weekly_reports[33m:[39m…
+    [90m103| [39m    [35mconst[39m o [33m=[39m [35mawait[39m [34mfetchManageOverview[39m()
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/8]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/lib/learner/__tests__/manage-overview-read-failure.test.ts[2m > [22mfetchManageOverview — 조회 실패를 빈 값으로 바꾸지 않는다 (T-0396)[2m > [22m세 조회 모두 오류 → 세 카드 모두 실패 표시
+[31m[1mAssertionError[22m: expected undefined to deeply equal { level: true, plan: true, …(1) }[39m
+
+[32m- Expected:[39m 
+Object {
+  "level": true,
+  "plan": true,
+  "report": true,
+}
+
+[31m+ Received:[39m 
+undefined
+
+[36m [2m❯[22m src/lib/learner/__tests__/manage-overview-read-failure.test.ts:[2m112:55[22m[39m
+    [90m110| [39m    fetchStudyPlanSnapshot[33m.[39m[34mmockResolvedValue[39m({ items[33m:[39m [][33m,[39m failed[33m:[39m [35mtrue[39m…
+    [90m111| [39m    fetchStudyPlanItems[33m.[39m[34mmockResolvedValue[39m([])
+    [90m112| [39m    [34mexpect[39m(([35mawait[39m [34mfetchManageOverview[39m())[33m?.[39mreadFailed)[33m.[39m[34mtoEqual[39m({ level[33m:[39m…
+    [90m   | [39m                                                      [31m^[39m
+    [90m113| [39m  })
+    [90m114| [39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/8]⎯[22m[39m
+
+[2m Test Files [22m [1m[31m2 failed[39m[22m[90m (2)[39m
+[2m      Tests [22m [1m[31m7 failed[39m[22m[2m | [22m[1m[32m1 passed[39m[22m[90m (8)[39m
+[2m   Start at [22m 11:13:01
+[2m   Duration [22m 4.31s[2m (transform 204ms, setup 1ms, collect 177ms, tests 52ms, environment 1ms, prepare 1.08s)[22m
+
+EXIT=1
