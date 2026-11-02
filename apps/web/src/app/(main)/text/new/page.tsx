@@ -31,6 +31,11 @@ import {
   type TextNewDraft,
 } from '@/lib/text-viewer/draft'
 
+/** 초안 · 폼 내용 비교 키 — savedAt 은 빼고 구조와 입력 칸만 */
+function draftKey(d: Omit<TextNewDraft, 'savedAt'>): string {
+  return JSON.stringify([d.structure, d.title, d.author, d.text, d.bookTitle, d.bookAuthor, d.chapters.map((c) => [c.title, c.content])])
+}
+
 const CONTENT_MIN = 50
 const TITLE_MAX = 200
 
@@ -76,6 +81,10 @@ export default function TextViewerNewPage() {
   const unsavedDraftRef = useRef<Omit<TextNewDraft, 'savedAt'> | null>(null)
   /** 저장이 성공한 뒤에는 이 화면의 어떤 늦은 타이머 · 떠나기도 초안을 쓰지 않는다 */
   const draftConsumedRef = useRef(false)
+  /** 이 화면 인스턴스가 아직 마운트돼 있는가 — 늦은 저장 응답이 떠난 화면 · 새 화면을 건드리지 않게 */
+  const mountedRef = useRef(false)
+  /** 지금 폼 내용의 키 — 저장 응답이 돌아왔을 때 보낸 내용과 같은지 비교한다 */
+  const currentKeyRef = useRef('')
 
   useEffect(() => {
     const d = readDraft()
@@ -110,6 +119,14 @@ export default function TextViewerNewPage() {
     }, 1_000)
     return () => window.clearTimeout(t)
   }, [structure, title, author, text, bookTitle, bookAuthor, chapters])
+
+  currentKeyRef.current = draftKey({ structure, title, author, text, bookTitle, bookAuthor, chapters })
+  useEffect(() => {
+    mountedRef.current = true
+    return () => {
+      mountedRef.current = false
+    }
+  }, [])
 
   // 떠날 때(라우트 언마운트 · pagehide) — 아직 쓰지 않은 최신 스냅샷만 즉시 쓴다. 허용된 상태(결정됨 · 미저장)일 때만.
   //   저장소가 막혀 있어도(quota 등) saveDraft 가 조용히 넘어간다 — 보존은 최선 노력이지 저장 보장이 아니다.
@@ -185,10 +202,38 @@ export default function TextViewerNewPage() {
   /**
    * 저장 Promise 가 거부됨 — 응답을 받지 못해 저장됐는지 알 수 없다(연결 끊김 · 서버 액션 실패 등).
    *   자동으로 다시 보내지 않는다. 입력 · 초안은 그대로 두고, 이미 저장됐을 수 있으니 목록부터 확인하도록 안내한다.
+   *   이 화면이 이미 떠났으면 아무것도 하지 않는다(새 화면에 옛 결과를 싣지 않는다).
    */
   const saveUnconfirmed = () => {
+    if (!mountedRef.current) return
     setError('저장 결과를 확인하지 못했어요. 이미 저장됐을 수 있으니 내 스크립트 목록을 먼저 확인하고, 없으면 다시 저장해 주세요.')
     setIsSaving(false)
+  }
+
+  /** ok:false — 떠난 화면이면 무시, 아니면 기존 오류 문구 그대로 */
+  const saveFailed = (message: string) => {
+    if (!mountedRef.current) return
+    setError(message)
+    setIsSaving(false)
+  }
+
+  /**
+   * 저장 성공 응답 — 보낸 내용(submittedKey)을 이 화면이 아직 그대로 들고 있을 때만 초안을 소비하고 알림 · 이동한다.
+   *   떠났거나(새 화면 · 새 초안 B) 그 사이 입력이 바뀌었으면: 저장소의 초안이 **보낸 내용 그대로일 때만** 지운다(B 는 지키지 않는다고 단정하지 않는다).
+   *   서버 쓰기를 취소하거나 중복을 막았다고 말하지 않는다 — 보낸 글은 저장됐을 수 있다.
+   */
+  const saveSucceeded = (submittedKey: string, onOwned: () => void) => {
+    const stillOwning = mountedRef.current && currentKeyRef.current === submittedKey
+    if (stillOwning) {
+      onOwned()
+      return
+    }
+    const stored = readDraft()
+    if (stored && draftKey(stored) === submittedKey) clearDraft()
+    if (mountedRef.current) {
+      setIsSaving(false)
+      setError('보낸 글은 저장됐어요. 그 뒤에 바꾼 내용은 아직 저장하지 않았어요 — 이어서 고친 뒤 다시 저장해 주세요.')
+    }
   }
 
   const handleSave = async () => {
@@ -196,6 +241,7 @@ export default function TextViewerNewPage() {
     setError(null)
     setIsSaving(true)
 
+    const submittedKey = currentKeyRef.current
     if (structure === 'single') {
       let result: Awaited<ReturnType<typeof saveText>>
       try {
@@ -210,12 +256,13 @@ export default function TextViewerNewPage() {
       }
       if (result.ok) {
         // 저장됐으면 초안은 더 이상 초안이 아니다 — 남기면 다음 진입에 유령 배너가 뜬다.
-        consumeDraft()
-        toast.success('스크립트가 저장됐어요', { title: '저장 완료' })
-        router.push('/text')
+        saveSucceeded(submittedKey, () => {
+          consumeDraft()
+          toast.success('스크립트가 저장됐어요', { title: '저장 완료' })
+          router.push('/text')
+        })
       } else {
-        setError(result.error)
-        setIsSaving(false)
+        saveFailed(result.error)
       }
     } else {
       let result: Awaited<ReturnType<typeof saveUserBook>>
@@ -230,15 +277,17 @@ export default function TextViewerNewPage() {
         return
       }
       if (result.ok) {
-        consumeDraft()
-        toast.success(
-          `${result.count}개 챕터로 "${trimmedBookTitle}" 저장됐어요`,
-          { title: '책 저장 완료' },
-        )
-        router.push('/text')
+        const savedTitle = trimmedBookTitle
+        saveSucceeded(submittedKey, () => {
+          consumeDraft()
+          toast.success(
+            `${result.count}개 챕터로 "${savedTitle}" 저장됐어요`,
+            { title: '책 저장 완료' },
+          )
+          router.push('/text')
+        })
       } else {
-        setError(result.error)
-        setIsSaving(false)
+        saveFailed(result.error)
       }
     }
   }

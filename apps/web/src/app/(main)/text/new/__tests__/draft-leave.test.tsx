@@ -74,6 +74,8 @@ createRoot(document.getElementById('root')).render(<StrictMode><App /></StrictMo
 `
 
 const WIDTH = Number(process.env.TEXT_NEW_WIDTH ?? 1280)
+/** 실제 앱 CSS(tailwind 로 globals.css 를 컴파일한 파일) — 주면 그 스타일로 화면을 그리고 44px · 포커스를 잰다 */
+const APP_CSS = process.env.TEXT_NEW_CSS
 const SHOTS = process.env.TEXT_NEW_SHOTS
 const shot = (page: Page, name: string) => (SHOTS ? page.screenshot({ path: path.join(SHOTS, `pc-${WIDTH}-${name}.png`), fullPage: false }) : Promise.resolve())
 
@@ -111,7 +113,8 @@ beforeAll(async () => {
   })
   const src = path.join(web, '../../packages/design-tokens/src')
   fs.writeFileSync(path.join(dir, 's0.css'), fs.readFileSync(path.join(src, 'tokens.css'), 'utf8').replace(/@import [^;]+;/g, ''))
-  fs.writeFileSync(path.join(dir, 'index.html'), `<!doctype html><html lang="ko"><head><meta charset="utf-8"><link rel="stylesheet" href="s0.css"><link rel="stylesheet" href="app.css"></head><body><div id="root"></div><script type="module" src="app.js"></script></body></html>`)
+  if (APP_CSS) fs.copyFileSync(APP_CSS, path.join(dir, 'tw.css'))
+  fs.writeFileSync(path.join(dir, 'index.html'), `<!doctype html><html lang="ko"><head><meta charset="utf-8"><link rel="stylesheet" href="s0.css">${APP_CSS ? '<link rel="stylesheet" href="tw.css">' : ''}<link rel="stylesheet" href="app.css"></head><body><div id="root"></div><script type="module" src="app.js"></script></body></html>`)
   server = http.createServer((q, s) => {
     const f = path.join(dir, new URL(q.url ?? '/', 'http://x').pathname.slice(1) || 'index.html')
     if (!f.startsWith(dir) || !fs.existsSync(f)) return void (s.writeHead(404), s.end())
@@ -323,6 +326,107 @@ describe('/text/new 저장 Promise 거부 — 바쁜 화면으로 남지 않고 
     await wait(page, 50)
     expect(await page.evaluate(() => (window as unknown as W).__nav.push)).toEqual(['/text'])
     expect(await stored(page)).toBeNull()
+    await page.close()
+  })
+})
+
+describe('/text/new 늦은 저장 응답 — 떠난 화면 · 바뀐 입력을 건드리지 않는다', () => {
+  async function leaveAndStartB(page: Page) {
+    // A 저장을 보낸 채 떠난다 → 새 화면에서 A 초안을 버리고 B 를 쓴 뒤 자동 저장(1s)까지 기다린다
+    await unmount(page)
+    await remount(page)
+    await page.waitForSelector('text=쓰던 글이 남아 있어요')
+    await page.click('button:has-text("버리기")')
+    await typeSingle(page, 'New Draft B', `${BODY} B`)
+    await wait(page, 1_150)
+    expect((await stored(page))?.title).toBe('New Draft B')
+  }
+
+  it('늦은 성공(A) — 새 화면의 B 초안을 지우지 않고 이동 · 알림도 없다', async () => {
+    const page = await fresh()
+    await typeSingle(page, 'Draft A')
+    await saveBtn(page).click()
+    await leaveAndStartB(page)
+    await resolveSave(page, 0, { ok: true })
+    await wait(page, 100)
+    expect((await stored(page))?.title).toBe('New Draft B')
+    expect(await page.evaluate(() => (window as unknown as W).__nav.push)).toEqual([])
+    expect(await page.evaluate(() => (globalThis as unknown as { __toasts: unknown[] }).__toasts)).toEqual([])
+    expect(await page.inputValue('#text-title')).toBe('New Draft B')
+    expect(await page.locator('[role="alert"]').count()).toBe(0)
+    expect(errorsOf(page)).toEqual([])
+    await page.close()
+  })
+
+  it('늦은 거부(A) — 새 화면에 옛 결과를 싣지 않고 B 그대로 · 처리되지 않은 거부 없음', async () => {
+    const page = await fresh()
+    await typeSingle(page, 'Draft A')
+    await saveBtn(page).click()
+    await leaveAndStartB(page)
+    await rejectSave(page, 0)
+    await wait(page, 100)
+    expect(await page.evaluate(() => (window as unknown as W).__unhandled)).toEqual([])
+    expect(await page.locator('[role="alert"]').count()).toBe(0)
+    expect((await stored(page))?.title).toBe('New Draft B')
+    expect(await page.inputValue('#text-title')).toBe('New Draft B')
+    await page.close()
+  })
+
+  it('같은 화면에서 저장 중 입력이 바뀜 → A 성공이 바뀐 B 를 지우거나 이동하지 않는다 · 정직한 안내', async () => {
+    const page = await fresh()
+    await typeSingle(page, 'Draft A')
+    await saveBtn(page).click()
+    await page.fill('#text-title', 'Changed B')
+    await resolveSave(page, 0, { ok: true })
+    await wait(page, 100)
+    expect(await page.evaluate(() => (window as unknown as W).__nav.push)).toEqual([])
+    expect(await page.inputValue('#text-title')).toBe('Changed B')
+    expect(await page.locator('[role="alert"]').textContent()).toMatch(/보낸 글은 저장됐어요/)
+    expect(await page.locator('button:has-text("저장 중...")').count()).toBe(0)
+    await wait(page, 1_150)
+    expect((await stored(page))?.title).toBe('Changed B')
+    await page.close()
+  })
+})
+
+describe.runIf(!!APP_CSS)('/text/new 실제 앱 CSS — 복구 배너 · 미확인 안내 화면 측정(PC)', () => {
+  const box = (page: Page, sel: string) => page.locator(sel).evaluate((el) => { const r = el.getBoundingClientRect(); return { w: r.width, h: r.height, right: r.right } })
+  const ring = (page: Page) => page.evaluate(() => { const el = document.activeElement as HTMLElement; const cs = getComputedStyle(el); return { tag: el.tagName, text: el.textContent?.trim() ?? '', shadow: cs.boxShadow, outline: cs.outlineStyle } })
+
+  it('복구 배너 버튼 44px 이상 · Tab 포커스 링 보임 · 가로 넘침 없음', async () => {
+    const page = await fresh(SEED)
+    await page.waitForSelector('text=쓰던 글이 남아 있어요')
+    for (const name of ['이어 쓰기', '버리기']) {
+      const b = await box(page, `button:has-text("${name}")`)
+      expect(b.h).toBeGreaterThanOrEqual(44)
+      expect(b.right).toBeLessThanOrEqual(WIDTH)
+    }
+    await page.focus('button:has-text("이어 쓰기")')
+    await page.keyboard.press('Shift+Tab')
+    await page.keyboard.press('Tab')
+    const f = await ring(page)
+    expect(f.text).toMatch(/이어 쓰기/)
+    expect(f.shadow !== 'none' || f.outline !== 'none').toBe(true)
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true)
+    await shot(page, 'styled-restore-banner')
+    await page.close()
+  })
+
+  it('미확인 안내 — role=alert 보임 · 저장 버튼 다시 쓸 수 있고 높이 44px 이상 · 키보드 포커스', async () => {
+    const page = await fresh()
+    await typeSingle(page)
+    await saveBtn(page).click()
+    await rejectSave(page, 0)
+    await wait(page, 100)
+    const a = await box(page, '[role="alert"]')
+    expect(a.h).toBeGreaterThan(0)
+    expect(a.right).toBeLessThanOrEqual(WIDTH)
+    const sb = await box(page, 'button:has-text("저장하기")')
+    expect(sb.h).toBeGreaterThanOrEqual(44)
+    await saveBtn(page).focus()
+    expect((await ring(page)).tag).toBe('BUTTON')
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true)
+    await shot(page, 'styled-rejected-uncertain')
     await page.close()
   })
 })
