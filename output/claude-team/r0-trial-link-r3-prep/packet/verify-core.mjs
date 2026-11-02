@@ -46,9 +46,14 @@ export function verifyCore({ scope, before, after, run }) {
       after.fit_trial_rows.claims - before.fit_trial_rows.claims === 1 &&
       after.fit_trial_rows.claims_withdrawn - before.fit_trial_rows.claims_withdrawn === 1)
   } else {
-    ck('fit_trial rows never owned or withdrawn beyond the flow (partial bound)',
-      after.fit_trial_rows.records_owned - before.fit_trial_rows.records_owned <= 0 &&
-      after.fit_trial_rows.claims_withdrawn - before.fit_trial_rows.claims_withdrawn <= 1, null, 'partial_bound')
+    // R3 F02: owned-record bound is phase-specific. Before CLAIM: 0. From CLAIM until the withdraw is confirmed (CLAIM · B · WITHDRAW_A): <= 1
+    //   (a stop after claim but before withdraw legitimately leaves A's one record owned). After the confirmed withdraw (RESULT_A · BUDGET) and unknown phases: 0.
+    const stopPhase = run.stop?.phase ?? 'UNKNOWN'
+    const ownedMax = ['CLAIM', 'B', 'WITHDRAW_A'].includes(stopPhase) ? 1 : 0
+    const ownedDelta = after.fit_trial_rows.records_owned - before.fit_trial_rows.records_owned
+    ck(`fit_trial owned records delta in [0, ${ownedMax}] for stop phase ${stopPhase}; withdrawn claims <= 1 (partial bound)`,
+      ownedDelta >= 0 && ownedDelta <= ownedMax &&
+      after.fit_trial_rows.claims_withdrawn - before.fit_trial_rows.claims_withdrawn <= 1, { owned_delta: ownedDelta, owned_max: ownedMax }, 'partial_bound')
   }
 
   const fe = delta('funnel_events')

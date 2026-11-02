@@ -14,7 +14,7 @@ import { fileURLToPath } from 'node:url'
 import { createPolicy } from './packet/collector.pilot.mjs'
 import { gatedStart } from './packet/preflight-stages.mjs'
 import { snapshot } from './packet/pilot-tsconfig-owned.mjs'
-import { FLOW, SERVER_ERROR_CODES, UNKNOWN, finalizeTerminal, observeHttp, sanitizeCounts } from './packet/terminal-evidence.mjs'
+import { FLOW, PREARM_CODES, SERVER_ERROR_CODES, UNKNOWN, finalizeTerminal, observeHttp, prearmChecks, sanitizeCounts } from './packet/terminal-evidence.mjs'
 import { verifyCore } from './packet/verify-core.mjs'
 
 const HERE = path.dirname(fileURLToPath(import.meta.url))
@@ -218,4 +218,83 @@ test('R2 의 모든 양성 사전 점검이 R3 러너에도 그대로 필요하�
   assert.ok(/finally \{[\s\S]*finalizeTerminal\(proof/.test(r3))
   assert.ok(!/retry\s*\(|for \(let attempt/.test(r3))
   assert.ok(!r3.includes("proof.finished_at = new Date()"))
+})
+
+// ── Root R1 리뷰 F01 · F02 ──
+const goodBefore = () => ({
+  tables_present: { a: true, b: true, c: true, d: true, e: true },
+  fit_trial_functions: { total: 10, service_role_exec: 8, anon_or_authenticated_exec: 0, rpcs_service_role: Object.fromEntries([1, 2, 3, 4, 5, 6, 7, 8].map((i) => ['r' + i, true])), internal_not_service_role: { f: true, s: true } },
+  fit_trial_rows: { records: 0 }, cohort_learners_present: 2, d2_link_events_allowed: true,
+  funnel_check_sha256: '2f8653c2d7a55beb0172139b0232c4124ab6f9c1b9a1ec9c0868dbcde5a0530b',
+})
+
+test('F01 나쁜 before.json: 닫힌 코드로 멈추고, 그래도 finished_at · 계수 · NOT_RUN 이 남는다', async () => {
+  const approval = { d2_link_events_allowed: true }
+  assert.doesNotThrow(() => prearmChecks(JSON.stringify(goodBefore()), approval))
+  const bad = [
+    ['{not json', 'BEFORE_SNAPSHOT_UNREADABLE'], ['null', 'BEFORE_SNAPSHOT_UNREADABLE'], ['{}', 'NOT_READY_TABLES_ABSENT'],
+    [JSON.stringify({ ...goodBefore(), fit_trial_functions: { total: 9 } }), 'NOT_READY_FUNCTIONS_UNEXPECTED'],
+    [JSON.stringify({ ...goodBefore(), cohort_learners_present: 1 }), 'COHORT_NOT_PRESENT'],
+    [JSON.stringify({ ...goodBefore(), funnel_check_sha256: 'x' }), 'D2_DEFINITION_CHANGED'],
+  ]
+  for (const [text, code] of bad) {
+    assert.throws(() => prearmChecks(text, approval), (e) => e.message === code && PREARM_CODES.includes(e.message), code)
+    // 러너의 종료 경계와 같은 경로: 무장 전 멈춤
+    const proof = { status: 'STOPPED_EVIDENCE_REQUIRED_NO_RETRY', stop: { phase: 'PREARM', code }, preflight: [], steps: [], http: [] }
+    let cleaned = 0
+    await finalizeTerminal(proof, { cleanup: async () => { cleaned++ }, counts: () => null })
+    assert.equal(cleaned, 1)
+    assert.equal(typeof proof.finished_at, 'string')
+    assert.deepEqual(proof.counts, sanitizeCounts(null))
+    assert.equal(proof.preflight_status, 'NOT_RUN')
+    assert.deepEqual(proof.flow.not_run, FLOW)
+    assert.ok(!JSON.stringify(proof).includes('not json'))
+  }
+})
+
+test('F01 러너 구조: 소진 표식 뒤의 모든 초기화(before.json · Chromium)가 try/finally 안 — 무장 · 재시도 없음', () => {
+  const r3 = fs.readFileSync(path.join(PKT, 'run.pilot.mjs'), 'utf8')
+  const iMarker = r3.indexOf("'attempt-consumed.pilot.json'")
+  const iTry = r3.indexOf('\ntry {\n', iMarker)
+  const between = r3.slice(r3.indexOf('\n', iMarker) + 1, iTry)
+  assert.equal(between.trim(), '') // 표식과 try 사이에 아무 문장도 없다
+  assert.ok(r3.indexOf('const proof =') < iMarker && r3.indexOf("process.on('unhandledRejection'") < iMarker)
+  assert.ok(r3.indexOf("'before.json'") > iTry)
+  assert.ok(r3.indexOf("req('@playwright/test')") > iTry)
+  assert.ok(r3.indexOf("phase = 'PREARM'") > iTry && r3.indexOf("phase = 'PREARM'") < r3.indexOf("phase = 'PREFLIGHT'"))
+  assert.ok(r3.indexOf("phase = 'PREARM'") < r3.indexOf('policy.arm()'))
+})
+
+const partialAfter = (before, owned, mut = {}) => {
+  const a = afterOf(before, mut)
+  a.fit_trial_rows = { ...before.fit_trial_rows, records_owned: before.fit_trial_rows.records_owned + owned }
+  return a
+}
+const stopAt = (phase) => r2Run({ stop: { phase }, flow: { stopped_at: phase, not_run: FLOW.slice(FLOW.indexOf(phase) + 1) }, counts: { ...r2Run().counts, auth_password_grants: { A: FLOW.indexOf(phase) > FLOW.indexOf('LOGIN_A') ? 1 : 0, B: FLOW.indexOf(phase) > FLOW.indexOf('B') ? 1 : 0 } } })
+
+test('F02 부분 멈춤(claim 전): 소유 기록 증가는 0 만', () => {
+  const before = baseBefore()
+  for (const phase of ['RECORD', 'LOGIN_A', 'PREPARE']) {
+    assert.equal(verifyCore({ scope, before, after: partialAfter(before, 0), run: stopAt(phase) }).verdict, 'PARTIAL_STOP_BOUNDS_HELD_FLOW_NOT_COMPLETED', phase)
+    assert.equal(verifyCore({ scope, before, after: partialAfter(before, 1), run: stopAt(phase) }).verdict, 'PARTIAL_STOP_BOUND_VIOLATION', phase)
+  }
+})
+
+test('F02 부분 멈춤(claim 뒤 · 해제 확인 전): 소유 기록 +1 까지 허용, 해제 확인 뒤는 다시 0', () => {
+  const before = baseBefore()
+  for (const phase of ['CLAIM', 'B', 'WITHDRAW_A']) {
+    for (const owned of [0, 1]) assert.equal(verifyCore({ scope, before, after: partialAfter(before, owned), run: stopAt(phase) }).verdict, 'PARTIAL_STOP_BOUNDS_HELD_FLOW_NOT_COMPLETED', `${phase} +${owned}`)
+  }
+  assert.equal(verifyCore({ scope, before, after: partialAfter(before, 1), run: stopAt('RESULT_A') }).verdict, 'PARTIAL_STOP_BOUND_VIOLATION')
+  assert.equal(verifyCore({ scope, before, after: partialAfter(before, 1), run: r2Run({ stop: null }) }).verdict, 'PARTIAL_STOP_BOUND_VIOLATION') // 단계 미상은 엄격(0)
+})
+
+test('F02 넘침: 소유 +2 · 음수 · 상한 초과 · 삭제는 단계와 무관하게 위반', () => {
+  const before = baseBefore()
+  for (const phase of ['CLAIM', 'B', 'WITHDRAW_A']) {
+    assert.equal(verifyCore({ scope, before, after: partialAfter(before, 2), run: stopAt(phase) }).verdict, 'PARTIAL_STOP_BOUND_VIOLATION', phase + ' +2')
+    assert.equal(verifyCore({ scope, before: { ...before, fit_trial_rows: { ...before.fit_trial_rows, records_owned: 1 } }, after: partialAfter({ ...before, fit_trial_rows: { ...before.fit_trial_rows, records_owned: 1 } }, -1), run: stopAt(phase) }).verdict, 'PARTIAL_STOP_BOUND_VIOLATION', phase + ' -1')
+    assert.equal(verifyCore({ scope, before, after: partialAfter(before, 1, { fit_trial_claims: { ins: 2 } }), run: stopAt(phase) }).verdict, 'PARTIAL_STOP_BOUND_VIOLATION', phase + ' claims ins 2')
+    assert.equal(verifyCore({ scope, before, after: partialAfter(before, 1, { fit_trial_records: { del: 1 } }), run: stopAt(phase) }).verdict, 'PARTIAL_STOP_BOUND_VIOLATION', phase + ' del')
+  }
 })

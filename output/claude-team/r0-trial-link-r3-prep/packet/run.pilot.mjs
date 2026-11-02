@@ -21,7 +21,7 @@ import { attestServed, budgetsExact, createPolicy, sha } from './collector.pilot
 import { runPreflightStages } from './preflight-stages.mjs'
 import { deviations, snapshot } from './pilot-tsconfig-owned.mjs'
 // R3: terminal evidence on every executed path (closed HTTP status/code, sanitized counters, finished_at after owned cleanup)
-import { SERVER_ERROR_CODES, UNKNOWN, finalizeTerminal, observeHttp } from './terminal-evidence.mjs'
+import { PREARM_CODES, SERVER_ERROR_CODES, UNKNOWN, finalizeTerminal, observeHttp, prearmChecks } from './terminal-evidence.mjs'
 
 const HERE = path.dirname(fileURLToPath(import.meta.url))
 // Isolated source: a detached checkout frozen at scope.source_head. Private config stays in main-serving and is read into memory only.
@@ -74,29 +74,14 @@ assert.deepEqual(approval.auth_logins_max, { A: 1, B: 1 }, 'WRONG_AUTH_BUDGET')
 assert.deepEqual(approval.db_bounds, scope.db_bounds_new_tables_only, 'WRONG_DB_BOUNDS')
 assert.equal(approval.fit_trial_sql_applied_confirmed, true, 'FIT_TRIAL_SQL_NOT_CONFIRMED')
 assert.ok(Date.parse(approval.expires_at) > Date.now(), 'APPROVAL_EXPIRED')
-// R3: any attempted --execute consumes this approval, even if it stops before the armed marker (wx; a second attempt refuses here)
-fs.writeFileSync(path.join(HERE, 'attempt-consumed.pilot.json'), JSON.stringify({ request_id: scope.request_id, attempted_at: new Date().toISOString(), packet_sha256: approval.packet_sha256, status: 'APPROVAL_CONSUMED_BY_ATTEMPT' }), { flag: 'wx' })
-const before = JSON.parse(fs.readFileSync(path.join(HERE, 'before.json'), 'utf8'))
-assert.ok(Object.values(before.tables_present ?? {}).every(Boolean) && Object.keys(before.tables_present ?? {}).length === 5, 'NOT_READY_TABLES_ABSENT')
-const fns = before.fit_trial_functions ?? {}
-assert.ok(fns.total === 10 && fns.service_role_exec === 8 && fns.anon_or_authenticated_exec === 0, 'NOT_READY_FUNCTIONS_UNEXPECTED')
-assert.ok(Object.keys(fns.rpcs_service_role ?? {}).length === 8 && Object.values(fns.rpcs_service_role).every(Boolean), 'NOT_READY_RPCS_ABSENT')
-assert.ok(Object.keys(fns.internal_not_service_role ?? {}).length === 2 && Object.values(fns.internal_not_service_role).every(Boolean), 'NOT_READY_INTERNAL_FUNCTIONS_EXPOSED')
-assert.equal(before.fit_trial_rows?.records >= 0, true, 'NOT_READY_TABLES_ABSENT')
-assert.equal(before.cohort_learners_present >= 2, true, 'COHORT_NOT_PRESENT')
-assert.equal(typeof before.d2_link_events_allowed, 'boolean', 'D2_STATE_UNKNOWN')
-assert.equal(before.d2_link_events_allowed, approval.d2_link_events_allowed, 'D2_STATE_DIFFERS_FROM_APPROVAL')
-// D2 was applied (T-0360, definition sha 2f8653c2…) → the ≤7 event path. The run-time snapshot must still show that exact definition.
-assert.equal(before.d2_link_events_allowed, true, 'D2_EXPECTED_APPLIED')
-assert.equal(before.funnel_check_sha256, '2f8653c2d7a55beb0172139b0232c4124ab6f9c1b9a1ec9c0868dbcde5a0530b', 'D2_DEFINITION_CHANGED')
-
-const { chromium } = req('@playwright/test')
+// R3 F01: result/terminal state exists before consumption, so every post-consumption path is inside try/finally
+let chromium // R3 F01: required inside the terminal boundary
 const out = path.join(HERE, 'result.pilot.json')
 const proof = { request_id: scope.request_id, source_head: scope.source_head, status: 'PREFLIGHT', preflight: [], steps: [], counts: null, stop: null, http: [] }
 const save = () => fs.writeFileSync(out, JSON.stringify(proof, null, 2))
 const pre = (name, pass) => { proof.preflight.push({ name, pass: Boolean(pass) }); save(); assert.ok(pass, name) }
 const step = (name, pass) => { proof.steps.push({ name, pass: Boolean(pass) }); save(); assert.ok(pass, name) }
-const STOP = new Set(['PREFLIGHT_STAGE_FAILED', 'TRACKED_BYTES_CHANGED', 'SOURCE_HEAD_CHANGED', 'SOURCE_TREE_DIRTY', 'SOURCE_CHANGED_REQUIRES_REVIEW', 'SERVER_IS_PILOT', 'LINK_PAGE_GATE_ON', 'SERVER_RECEIPT_MATCH', 'RECEIPT_PROCESS_OWNS_PORT', 'SERVED_FROM_FROZEN_SOURCE', 'GATES_EXPECTED', 'HEADERS_MATCH', 'HOST_COOKIE_ON_LOOPBACK', 'COLLECTOR_READY',
+const STOP = new Set([...PREARM_CODES, 'PREFLIGHT_STAGE_FAILED', 'TRACKED_BYTES_CHANGED', 'SOURCE_HEAD_CHANGED', 'SOURCE_TREE_DIRTY', 'SOURCE_CHANGED_REQUIRES_REVIEW', 'SERVER_IS_PILOT', 'LINK_PAGE_GATE_ON', 'SERVER_RECEIPT_MATCH', 'RECEIPT_PROCESS_OWNS_PORT', 'SERVED_FROM_FROZEN_SOURCE', 'GATES_EXPECTED', 'HEADERS_MATCH', 'HOST_COOKIE_ON_LOOPBACK', 'COLLECTOR_READY',
   'RECORD_FAILED_NO_RETRY', 'LOGIN_FAILED_NO_RETRY', 'WRONG_QA_IDENTITY', 'WRONG_QA_COHORT', 'NOT_SYNTHETIC_QA', 'LANDED_ON_LINK_PAGE', 'PREPARE_SUMMARY_EXACT', 'CLAIM_LINKED',
   'A_RESULT_HAS_RECORD', 'B_RESULT_EMPTY', 'B_WITHDRAW_DENIED', 'A_WITHDRAWN', 'A_RESULT_ABSENT', 'NO_BLOCKED_REQUESTS_IN_FLOW', 'BUDGETS_EXACT'])
 const code = (e) => (e && STOP.has(e.message) ? e.message : 'UNCLASSIFIED')
@@ -105,7 +90,24 @@ let browser
 let policyRef = null // R3: the collector is read in finally on every path
 process.on('unhandledRejection', () => { proof.status = 'STOPPED_EVIDENCE_REQUIRED_NO_RETRY'; proof.stop = { phase, code: 'UNHANDLED_REJECTION' }; process.exitCode = 1; save() })
 
+
+// R3: any attempted --execute consumes this approval, even if it stops before the armed marker (wx; a second attempt refuses here)
+fs.writeFileSync(path.join(HERE, 'attempt-consumed.pilot.json'), JSON.stringify({ request_id: scope.request_id, attempted_at: new Date().toISOString(), packet_sha256: approval.packet_sha256, status: 'APPROVAL_CONSUMED_BY_ATTEMPT' }), { flag: 'wx' })
+
 try {
+  // ── R3 F01: post-consumption, pre-arm initialization inside the terminal boundary ──
+  phase = 'PREARM'
+  try {
+    prearmChecks(fs.readFileSync(path.join(HERE, 'before.json'), 'utf8'), approval)
+  } catch (e) {
+    throw new Error(PREARM_CODES.includes(e?.message) ? e.message : 'BEFORE_SNAPSHOT_UNREADABLE')
+  }
+  try {
+    chromium = req('@playwright/test').chromium
+  } catch {
+    throw new Error('BROWSER_DEPENDENCY_UNAVAILABLE')
+  }
+  if (!chromium) throw new Error('BROWSER_DEPENDENCY_UNAVAILABLE')
   // ── pre-write checks (no write, no Auth) ──
   phase = 'PREFLIGHT'
   pins()

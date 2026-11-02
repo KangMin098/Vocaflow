@@ -93,5 +93,36 @@ export async function finalizeTerminal(proof, { cleanup, counts, now = () => new
   proof.counts = sanitizeCounts(counts?.() ?? null)
   const stopped = proof.status !== 'BROWSER_FLOW_PASS_AWAIT_DB_VERIFY'
   proof.flow = { stopped_at: stopped ? (proof.stop?.phase ?? 'UNKNOWN') : null, not_run: stopped ? notRunAfter(proof.stop?.phase) : [] }
+  // R3 F01: a stop before the preflight span ran is recorded truthfully — NOT_RUN for PREARM, UNKNOWN when the phase itself is unknown
+  if (stopped && (proof.preflight?.length ?? 0) === 0) proof.preflight_status = proof.stop?.phase === 'PREARM' ? 'NOT_RUN' : 'UNKNOWN'
   return proof
+}
+
+/**
+ * R3 F01 — 승인 소진 뒤의 무장 전(PREARM) 확인. before.json 원문과 승인을 받아 검사한다.
+ * 실패는 닫힌 코드 하나로 던진다(원문 · 경로를 담지 않는다). run.pilot.mjs 는 이것을 종료 경계(try/finally) 안에서 부른다.
+ */
+export const PREARM_CODES = Object.freeze(['BEFORE_SNAPSHOT_UNREADABLE', 'NOT_READY_TABLES_ABSENT', 'NOT_READY_FUNCTIONS_UNEXPECTED', 'NOT_READY_RPCS_ABSENT', 'NOT_READY_INTERNAL_FUNCTIONS_EXPOSED', 'COHORT_NOT_PRESENT', 'D2_STATE_UNKNOWN', 'D2_STATE_DIFFERS_FROM_APPROVAL', 'D2_EXPECTED_APPLIED', 'D2_DEFINITION_CHANGED', 'BROWSER_DEPENDENCY_UNAVAILABLE'])
+const D2_DEF_SHA = '2f8653c2d7a55beb0172139b0232c4124ab6f9c1b9a1ec9c0868dbcde5a0530b'
+export function prearmChecks(beforeText, approval) {
+  const fail = (code) => { throw new Error(code) }
+  let before
+  try {
+    before = JSON.parse(beforeText)
+  } catch {
+    fail('BEFORE_SNAPSHOT_UNREADABLE')
+  }
+  if (!before || typeof before !== 'object') fail('BEFORE_SNAPSHOT_UNREADABLE')
+  if (!(Object.values(before.tables_present ?? {}).every(Boolean) && Object.keys(before.tables_present ?? {}).length === 5)) fail('NOT_READY_TABLES_ABSENT')
+  const fns = before.fit_trial_functions ?? {}
+  if (!(fns.total === 10 && fns.service_role_exec === 8 && fns.anon_or_authenticated_exec === 0)) fail('NOT_READY_FUNCTIONS_UNEXPECTED')
+  if (!(Object.keys(fns.rpcs_service_role ?? {}).length === 8 && Object.values(fns.rpcs_service_role).every(Boolean))) fail('NOT_READY_RPCS_ABSENT')
+  if (!(Object.keys(fns.internal_not_service_role ?? {}).length === 2 && Object.values(fns.internal_not_service_role).every(Boolean))) fail('NOT_READY_INTERNAL_FUNCTIONS_EXPOSED')
+  if (!(before.fit_trial_rows?.records >= 0)) fail('NOT_READY_TABLES_ABSENT')
+  if (!(before.cohort_learners_present >= 2)) fail('COHORT_NOT_PRESENT')
+  if (typeof before.d2_link_events_allowed !== 'boolean') fail('D2_STATE_UNKNOWN')
+  if (before.d2_link_events_allowed !== approval.d2_link_events_allowed) fail('D2_STATE_DIFFERS_FROM_APPROVAL')
+  if (before.d2_link_events_allowed !== true) fail('D2_EXPECTED_APPLIED')
+  if (before.funnel_check_sha256 !== D2_DEF_SHA) fail('D2_DEFINITION_CHANGED')
+  return before
 }
