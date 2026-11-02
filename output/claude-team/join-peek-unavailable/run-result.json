@@ -2,7 +2,7 @@
   "url_origin": "http://127.0.0.1 (real node http server)",
   "render": "actual JoinPage -> actual peekClassByCode; Supabase server client stubbed (peek rpc errors, signed out); actual app CSS; focus after keyboard Tab",
   "sources": {
-    "src/app/(marketing)/join/[code]/page.tsx": "f384285f85fe285676fa3812b39dcf01653c0b53877b40bd8d3952f89e4a3885",
+    "src/app/(marketing)/join/[code]/page.tsx": "05eff5d6da0efa7c2df9070f3ec7d3cfb383f10ae6f852698c94d16620973fca",
     "src/lib/teacher/class-actions.ts": "8d1a49a3ce6391a8b1f07dc65c0aa634d4fed225a35a0315128d96ecb5e85e42"
   },
   "checks": [

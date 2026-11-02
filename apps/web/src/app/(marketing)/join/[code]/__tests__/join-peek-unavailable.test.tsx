@@ -35,7 +35,11 @@ describe('/join/[code] — 조회 실패(unavailable)', () => {
       expect(html).toContain('지금은 초대를 확인하지 못했어요')
       expect(hrefs(html)).toEqual(['/join/ABC234'])
       expect(html).toMatch(/data-testid="join-peek-retry"[^>]*/)
-      expect(html).toContain('data-prefetch="false"')
+      // 다시 확인은 기본 <a> 다(T-0444 F01) — next/link 는 같은 주소로 가면 서버를 다시 읽지 않는다(T-0418).
+      //   대역 next/link 는 data-prefetch 를 붙이므로, 다시 확인 링크에 그 표식이 없으면 Link 가 아니다.
+      const retry = html.match(/<a[^>]*data-testid="join-peek-retry"[^>]*>/)?.[0] ?? ''
+      expect(retry).toContain('href="/join/ABC234"')
+      expect(retry).not.toContain('data-prefetch')
       expect(html).toContain('min-h-[44px]')
       expect(html).toContain('focus-visible:outline')
       expect(html).not.toContain('<form')

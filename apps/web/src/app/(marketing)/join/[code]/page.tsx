@@ -169,14 +169,15 @@ function PeekUnavailable({ code }: { code: string }) {
       <p role="status" className="m-0 break-keep font-body text-[13.5px] leading-relaxed text-[var(--t2)]">
         지금은 초대를 확인하지 못했어요. 링크나 코드가 틀렸다는 뜻은 아니에요 — 잠시 뒤 다시 열어 주세요.
       </p>
-      <Link
+      {/* 같은 주소로 가는 Next Link 는 다시 읽지 않는다(T-0418 · read 1 · RSC 0) — 문서를 새로 받는 기본 a 로 다시 확인한다 */}
+      {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- 같은 주소 재요청이 목적이다: 클라이언트 전환은 서버 조회를 다시 하지 않는다 */}
+      <a
         href={invitePath(code)}
-        prefetch={false}
         data-testid="join-peek-retry"
         className="inline-flex min-h-[44px] w-fit items-center rounded-[var(--r-md)] border border-[var(--bd)] px-5 font-display text-[13px] font-[600] text-[var(--t1)] transition-colors duration-[var(--dur-normal)] hover:bg-[var(--bg2)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--p)]"
       >
         다시 확인하기
-      </Link>
+      </a>
     </section>
   )
 }
