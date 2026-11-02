@@ -45,7 +45,7 @@ import { createClient } from '@/lib/supabase/client'
 import { useNextAction } from '@/lib/recommend/use-next-action'
 import type { WordResult } from '@/lib/dictation/types'
 import { dictationFrom, dictationRetryHref, missedWordLookupHref, withDictationFrom, type DictationRetrySource } from '@/lib/dictation/return'
-import { MISSED_RETRY_HREF, missedRetryPayload, stashMissedRetry } from '@/lib/dictation/retry-missed'
+import { MISSED_RETRY_HREF, isMissedAttempt, missedRetryPayload, stashMissedRetry, type MissedRetryPayload } from '@/lib/dictation/retry-missed'
 
 const DICTATION_ACCENT = '#0EA5E9'
 
@@ -177,31 +177,42 @@ export function DictationResultsClient() {
   const retryScopeRef = useRef(retryScope)
   if (retryScopeRef.current !== retryScope) retryScopeRef.current.active = false
   retryScopeRef.current = retryScope
-  const [retryFailure, setRetryFailure] = useState<MissedRetryScope | null>(null)
+  // 실패는 그 결과 범위 + 누른 동작(전체 'all' · 행 itemIdx)에만 표시한다
+  const [retryFailure, setRetryFailure] = useState<{ scope: MissedRetryScope; target: 'all' | number } | null>(null)
   useEffect(() => {
     retryScope.active = true
     return () => { retryScope.active = false }
   }, [retryScope])
-  const retryMissed = useCallback(() => {
+  // 전체(target='all') · 한 문항(행) 모두 같은 범위의 handedOff 를 공유한다 — 성공한 넘김은 두 동작을 합쳐 한 번뿐이다.
+  const startRetry = useCallback((target: 'all' | number, payload: MissedRetryPayload | null) => {
     // 실행 시점 판정 — 누르는 순간에도 주인 확인(same)과 유효 snapshot 이어야 남의 결과 문장을 넘기지 않는다.
-    if (!missedRetry || !replayAllowed(liveRef.current, snapshotForAllow)) return
-    if (retryScope.handedOff || !missedRetryAllowed(retryScope, retryScopeRef.current, liveRef.current, epochRef.current.gen)) return
-    // 저장은 동기적이다. 성공한 넘김은 연속 클릭·키 입력에서도 한 번만 실행한다. 실패한 경우만 명시 재시도를 연다.
-    retryScope.handedOff = true
+    if (!payload || !replayAllowed(liveRef.current, snapshotForAllow)) return
     // 봉투는 확정된 결과 주인에게 묶는다 — 설정 화면은 그때 확정된 계정이 같을 때만 꺼낸다.
-    const stashed = stashMissedRetry(snapshotForAllow?.session.userId ?? null, missedRetry)
-    if (!missedRetryAllowed(retryScope, retryScopeRef.current, liveRef.current, epochRef.current.gen)) return
-    if (!stashed) {
-      retryScope.handedOff = false
-      setRetryFailure(retryScope)
-      return
-    }
-    setRetryFailure(null)
     // 들어온 자리(?from=)를 잇는다 — 설정 → 세션 → 결과가 같은 from 을 넘겨 닫기 · Esc · 결과 복귀가 읽던 글로 간다(없거나 불량이면 기존 경로 그대로)
-    router.push(withDictationFrom(MISSED_RETRY_HREF, from))
-  }, [missedRetry, snapshotForAllow, router, from, retryScope, epochRef])
-  const retryFailed = reviewEnabled && retryFailure === retryScope &&
+    const result = handOffMissedRetry({
+      scope: retryScope,
+      currentScope: () => retryScopeRef.current,
+      live: () => liveRef.current,
+      authEpoch: () => epochRef.current.gen,
+      ownerId: snapshotForAllow?.session.userId ?? null,
+      payload,
+      stash: stashMissedRetry,
+      navigate: (href) => router.push(href),
+      href: withDictationFrom(MISSED_RETRY_HREF, from),
+    })
+    if (result === 'failed') setRetryFailure({ scope: retryScope, target })
+    else if (result === 'navigated') setRetryFailure(null)
+  }, [snapshotForAllow, router, from, retryScope, epochRef])
+  const retryMissed = useCallback(() => startRetry('all', missedRetry), [startRetry, missedRetry])
+  // 행 동작 — 지금 유효한 snapshot 에서 그 원 문항을 다시 찾아(같은 객체일 때만) 그 하나로 만든다.
+  const retryOne = useCallback(
+    (a: Attempt) => startRetry(a.itemIdx, oneMissedRetryPayload(snapshotForAllow, a)),
+    [startRetry, snapshotForAllow],
+  )
+  const failureLive = reviewEnabled && !!retryFailure && retryFailure.scope === retryScope &&
     missedRetryAllowed(retryScope, retryScopeRef.current, liveRef.current, epochRef.current.gen)
+  const retryFailed = failureLive && retryFailure?.target === 'all'
+  const retryOneFailedIdx = failureLive && typeof retryFailure?.target === 'number' ? retryFailure.target : null
 
   const recommendation = useNextAction()
 
@@ -487,6 +498,8 @@ export function DictationResultsClient() {
           reviewEnabled={reviewEnabled}
           allowReplay={allowReplay}
           subscribeAllow={guard.subscribe}
+          onRetryOne={retryOne}
+          retryOneFailedIdx={retryOneFailedIdx}
         />
       </section>
 
@@ -576,6 +589,42 @@ export function missedRetryAllowed(
     replayAllowed(live, scope.detail)
 }
 
+/** 행 하나의 다시 받아쓰기 자료 — 현재 snapshot 에 같은 객체로 있는 틀림·건너뜀 원 문항만. 기존 정리(바깥 공백·중복) 그대로. */
+export function oneMissedRetryPayload(detail: SessionDetail | null, attempt: Attempt): MissedRetryPayload | null {
+  if (!detail) return null
+  const original = detail.attempts.find((a) => a.itemIdx === attempt.itemIdx)
+  if (!original || original !== attempt || !isMissedAttempt(original)) return null
+  return missedRetryPayload(detail.session.title, [original])
+}
+
+/**
+ * 넘김 실행 — 저장은 동기적이다. 저장 전후로 범위·신원·세대를 다시 보고, 성공하면 이동은 이 범위에서 한 번뿐이다.
+ * 'failed' = 저장 실패(이동 없음 · 명시 재시도 가능) · 'rejected' = 이미 넘김 · 자료 없음 · 옛 범위.
+ */
+export function handOffMissedRetry(o: {
+  scope: MissedRetryScope
+  currentScope: () => MissedRetryScope
+  live: () => { guard: { status: string }; detail: SessionDetail | null }
+  authEpoch: () => number
+  ownerId: string | null
+  payload: MissedRetryPayload | null
+  stash: (ownerId: string | null, payload: MissedRetryPayload) => boolean
+  navigate: (href: string) => void
+  href: string
+}): 'navigated' | 'failed' | 'rejected' {
+  const ok = () => missedRetryAllowed(o.scope, o.currentScope(), o.live(), o.authEpoch())
+  if (!o.payload || o.scope.handedOff || !ok()) return 'rejected'
+  o.scope.handedOff = true
+  const stashed = o.stash(o.ownerId, o.payload)
+  if (!ok()) return 'rejected'
+  if (!stashed) {
+    o.scope.handedOff = false
+    return 'failed'
+  }
+  o.navigate(o.href)
+  return 'navigated'
+}
+
 /**
  * 결과 화면 전용 발화 — 기존 AudioController 의 시스템 음성만 쓴다(신경망 준비 · 다운로드 · 음성 선호 변경 없음).
  * AudioController.speak 는 onerror 뒤에도 resolve 하므로, 여기서 onError 를 보고 실패를 reject 로 바꾼다.
@@ -610,6 +659,8 @@ export function DictationAttemptRows({
   voiceAvailable,
   allowReplay,
   subscribeAllow,
+  onRetryOne,
+  retryOneFailedIdx = null,
 }: {
   attempts: Attempt[]
   reviewEnabled: boolean
@@ -621,6 +672,10 @@ export function DictationAttemptRows({
   allowReplay?: () => boolean
   /** 허용 판정이 바뀔 수 있는 신호(guard 상태 변경) — 바뀌는 즉시 동기로 다시 판정해 재생을 끊는다 */
   subscribeAllow?: (fn: () => void) => () => void
+  /** 이 문항만 다시 — 없으면 행 동작을 그리지 않는다 */
+  onRetryOne?: (attempt: Attempt) => void
+  /** 준비(저장)에 실패한 행 — 그 행에만 상태를 보인다 */
+  retryOneFailedIdx?: number | null
 }) {
   const allow = allowReplay ?? (() => reviewEnabled)
   // 플레이어는 이 snapshot(attempts) 에 묶인다 — snapshot 이 바뀌거나 화면이 내려가면 폐기(dispose)되어
@@ -736,7 +791,31 @@ export function DictationAttemptRows({
                     >
                       {openIdx === a.itemIdx ? '당시 피드백 접기' : '당시 피드백'}
                     </button>
+                    {onRetryOne && isMissedAttempt(a) && a.expected.trim() && (
+                    <button
+                      type="button"
+                      data-testid="attempt-retry-one"
+                      onClick={() => onRetryOne(a)}
+                      aria-label={`${a.itemIdx + 1}번 문항만 다시 받아쓰기`}
+                      aria-describedby={retryOneFailedIdx === a.itemIdx ? `attempt-retry-one-status-${a.itemIdx}` : undefined}
+                      className={`inline-flex min-h-[44px] items-center gap-1 rounded-[var(--r-md)] border border-[var(--p)] bg-[var(--p-light)] px-3 py-2 font-display text-[12px] font-[700] text-[var(--on-p-tint)] transition-colors hover:bg-[var(--bg2)] ${FOCUS_RING}`}
+                    >
+                      <ListRestart size={12} aria-hidden="true" />
+                      이 문항만 다시
+                    </button>
+                    )}
                   </div>
+                  )}
+                  {reviewEnabled && onRetryOne && retryOneFailedIdx === a.itemIdx && (
+                    <p
+                      id={`attempt-retry-one-status-${a.itemIdx}`}
+                      role="status"
+                      aria-live="polite"
+                      data-testid="attempt-retry-one-status"
+                      className="mt-2 break-keep font-body text-[12px] text-[var(--t2)]"
+                    >
+                      이 문항 다시 받아쓰기를 준비하지 못했어요. 지금 결과는 그대로 볼 수 있어요. 「이 문항만 다시」를 누르면 다시 시도해요.
+                    </p>
                   )}
                   {canPlay && failedIdx === a.itemIdx && (
                     <p

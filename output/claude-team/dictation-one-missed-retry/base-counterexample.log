@@ -1,0 +1,219 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+◇ injected env (0) from ..\..\.env.local // tip: ⌁ auth for agents [www.vestauth.com]
+◇ injected env (0) from .env.local // tip: ⌘ custom filepath { path: '/custom/path/.env' }
+
+[7m[1m[36m RUN [39m[22m[27m [36mv1.6.1[39m [90mD:/workspace/vocaflow-dictation-relisten-recovery/apps/web[39m
+
+ [33m❯[39m src/components/dictation/__tests__/results-retry-one-missed.test.tsx [2m ([22m[2m16 tests[22m [2m|[22m [31m14 failed[39m[2m)[22m[90m 28[2mms[22m[39m
+[31m   [33m❯[31m src/components/dictation/__tests__/results-retry-one-missed.test.tsx[2m > [22moneMissedRetryPayload — 원 문항 하나를 그대로[2m > [22mselecting bundled item1 hands off only item1, intact (outer trim only, not split)[39m
+[31m     → oneMissedRetryPayload is not a function[39m
+[31m   [33m❯[31m src/components/dictation/__tests__/results-retry-one-missed.test.tsx[2m > [22moneMissedRetryPayload — 원 문항 하나를 그대로[2m > [22mselecting skipped item2 does not include item1[39m
+[31m     → oneMissedRetryPayload is not a function[39m
+[31m   [33m❯[31m src/components/dictation/__tests__/results-retry-one-missed.test.tsx[2m > [22moneMissedRetryPayload — 원 문항 하나를 그대로[2m > [22mcorrect or blank rows cannot start[39m
+[31m     → oneMissedRetryPayload is not a function[39m
+[31m   [33m❯[31m src/components/dictation/__tests__/results-retry-one-missed.test.tsx[2m > [22moneMissedRetryPayload — 원 문항 하나를 그대로[2m > [22munknown or different identity yields no payload (same itemIdx from another snapshot, absent itemIdx, no detail)[39m
+[31m     → oneMissedRetryPayload is not a function[39m
+[31m   [33m❯[31m src/components/dictation/__tests__/results-retry-one-missed.test.tsx[2m > [22moneMissedRetryPayload — 원 문항 하나를 그대로[2m > [22midentical expected strings follow the existing canonical trim/dedup (one item)[39m
+[31m     → oneMissedRetryPayload is not a function[39m
+[31m   [33m❯[31m src/components/dictation/__tests__/results-retry-one-missed.test.tsx[2m > [22mhandOffMissedRetry — owner envelope, from, one navigation[2m > [22mstashes owner-bound envelope with only item1 and preserves nested from[39m
+[31m     → oneMissedRetryPayload is not a function[39m
+[31m   [33m❯[31m src/components/dictation/__tests__/results-retry-one-missed.test.tsx[2m > [22mhandOffMissedRetry — owner envelope, from, one navigation[2m > [22mrepeated activation across row and all-missed actions gives one successful handoff[39m
+[31m     → oneMissedRetryPayload is not a function[39m
+[31m   [33m❯[31m src/components/dictation/__tests__/results-retry-one-missed.test.tsx[2m > [22mhandOffMissedRetry — owner envelope, from, one navigation[2m > [22mstash failure: no navigation, no envelope; explicit same-item retry then succeeds once[39m
+[31m     → oneMissedRetryPayload is not a function[39m
+[31m   [33m❯[31m src/components/dictation/__tests__/results-retry-one-missed.test.tsx[2m > [22mhandOffMissedRetry — owner envelope, from, one navigation[2m > [22mno payload yields no handoff[39m
+[31m     → handOffMissedRetry is not a function[39m
+[31m   [33m❯[31m src/components/dictation/__tests__/results-retry-one-missed.test.tsx[2m > [22mhandOffMissedRetry — owner envelope, from, one navigation[2m > [22maccount A→B→A invalidates the old action[39m
+[31m     → oneMissedRetryPayload is not a function[39m
+[31m   [33m❯[31m src/components/dictation/__tests__/results-retry-one-missed.test.tsx[2m > [22mhandOffMissedRetry — owner envelope, from, one navigation[2m > [22mnew result/props (replaced scope) or unmount invalidates the old action and cannot replace a new envelope[39m
+[31m     → oneMissedRetryPayload is not a function[39m
+[31m   [33m❯[31m src/components/dictation/__tests__/results-retry-one-missed.test.tsx[2m > [22mhandOffMissedRetry — owner envelope, from, one navigation[2m > [22mlate invalidation during stash (scope replaced after stash) does not navigate[39m
+[31m     → oneMissedRetryPayload is not a function[39m
+[31m   [33m❯[31m src/components/dictation/__tests__/results-retry-one-missed.test.tsx[2m > [22mDictationAttemptRows — row action rendering[2m > [22mrenders a labelled 44px focus-visible button only on missed rows while review is permitted[39m
+[31m     → expected [] to have a length of 2 but got +0[39m
+[31m   [33m❯[31m src/components/dictation/__tests__/results-retry-one-missed.test.tsx[2m > [22mDictationAttemptRows — row action rendering[2m > [22mshows an honest status only at the failed row with explicit retry[39m
+[31m     → Target cannot be null or undefined.[39m
+
+[31m⎯⎯⎯⎯⎯⎯[1m[7m Failed Tests 14 [27m[22m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/components/dictation/__tests__/results-retry-one-missed.test.tsx[2m > [22moneMissedRetryPayload — 원 문항 하나를 그대로[2m > [22mselecting bundled item1 hands off only item1, intact (outer trim only, not split)
+[31m[1mTypeError[22m: oneMissedRetryPayload is not a function[39m
+[36m [2m❯[22m src/components/dictation/__tests__/results-retry-one-missed.test.tsx:[2m69:12[22m[39m
+    [90m 67| [39m  [34mit[39m([32m'selecting bundled item1 hands off only item1, intact (outer trim[39m…
+    [90m 68| [39m    [35mconst[39m d [33m=[39m [34mmakeDetail[39m()
+    [90m 69| [39m    [34mexpect[39m([34moneMissedRetryPayload[39m(d[33m,[39m d[33m.[39mattempts[[34m1[39m]))[33m.[39m[34mtoEqual[39m({ title[33m:[39m [32m'[39m…
+    [90m   | [39m           [31m^[39m
+    [90m 70| [39m  })
+    [90m 71| [39m  [34mit[39m([32m'selecting skipped item2 does not include item1'[39m[33m,[39m () [33m=>[39m {
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/14]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/components/dictation/__tests__/results-retry-one-missed.test.tsx[2m > [22moneMissedRetryPayload — 원 문항 하나를 그대로[2m > [22mselecting skipped item2 does not include item1
+[31m[1mTypeError[22m: oneMissedRetryPayload is not a function[39m
+[36m [2m❯[22m src/components/dictation/__tests__/results-retry-one-missed.test.tsx:[2m73:12[22m[39m
+    [90m 71| [39m  [34mit[39m([32m'selecting skipped item2 does not include item1'[39m[33m,[39m () [33m=>[39m {
+    [90m 72| [39m    [35mconst[39m d [33m=[39m [34mmakeDetail[39m()
+    [90m 73| [39m    [34mexpect[39m([34moneMissedRetryPayload[39m(d[33m,[39m d[33m.[39mattempts[[34m2[39m])[33m?.[39mitems)[33m.[39m[34mtoEqual[39m([[32m'B[39m…
+    [90m   | [39m           [31m^[39m
+    [90m 74| [39m  })
+    [90m 75| [39m  [34mit[39m([32m'correct or blank rows cannot start'[39m[33m,[39m () [33m=>[39m {
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/14]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/components/dictation/__tests__/results-retry-one-missed.test.tsx[2m > [22moneMissedRetryPayload — 원 문항 하나를 그대로[2m > [22mcorrect or blank rows cannot start
+[31m[1mTypeError[22m: oneMissedRetryPayload is not a function[39m
+[36m [2m❯[22m src/components/dictation/__tests__/results-retry-one-missed.test.tsx:[2m77:12[22m[39m
+    [90m 75| [39m  [34mit[39m([32m'correct or blank rows cannot start'[39m[33m,[39m () [33m=>[39m {
+    [90m 76| [39m    [35mconst[39m d [33m=[39m [34mmakeDetail[39m([32m'actor-a'[39m[33m,[39m [[34matt[39m([34m0[39m[33m,[39m [32m'Fine.'[39m[33m,[39m [34m100[39m)[33m,[39m [34matt[39m([34m1[39m[33m,[39m [32m'   [39m…
+    [90m 77| [39m    [34mexpect[39m([34moneMissedRetryPayload[39m(d[33m,[39m d[33m.[39mattempts[[34m0[39m]))[33m.[39m[34mtoBeNull[39m()
+    [90m   | [39m           [31m^[39m
+    [90m 78| [39m    [34mexpect[39m([34moneMissedRetryPayload[39m(d[33m,[39m d[33m.[39mattempts[[34m1[39m]))[33m.[39m[34mtoBeNull[39m()
+    [90m 79| [39m  })
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/14]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/components/dictation/__tests__/results-retry-one-missed.test.tsx[2m > [22moneMissedRetryPayload — 원 문항 하나를 그대로[2m > [22munknown or different identity yields no payload (same itemIdx from another snapshot, absent itemIdx, no detail)
+[31m[1mTypeError[22m: oneMissedRetryPayload is not a function[39m
+[36m [2m❯[22m src/components/dictation/__tests__/results-retry-one-missed.test.tsx:[2m83:12[22m[39m
+    [90m 81| [39m    [35mconst[39m d [33m=[39m [34mmakeDetail[39m()
+    [90m 82| [39m    [35mconst[39m other [33m=[39m [34mmakeDetail[39m()
+    [90m 83| [39m    [34mexpect[39m([34moneMissedRetryPayload[39m(d[33m,[39m other[33m.[39mattempts[[34m1[39m]))[33m.[39m[34mtoBeNull[39m()
+    [90m   | [39m           [31m^[39m
+    [90m 84| [39m    [34mexpect[39m([34moneMissedRetryPayload[39m(d[33m,[39m [34matt[39m([34m7[39m[33m,[39m [32m'Not in record.'[39m[33m,[39m [34m0[39m)))[33m.[39m[34mtoBe[39m…
+    [90m 85| [39m    [34mexpect[39m([34moneMissedRetryPayload[39m([35mnull[39m[33m,[39m d[33m.[39mattempts[[34m1[39m]))[33m.[39m[34mtoBeNull[39m()
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/14]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/components/dictation/__tests__/results-retry-one-missed.test.tsx[2m > [22moneMissedRetryPayload — 원 문항 하나를 그대로[2m > [22midentical expected strings follow the existing canonical trim/dedup (one item)
+[31m[1mTypeError[22m: oneMissedRetryPayload is not a function[39m
+[36m [2m❯[22m src/components/dictation/__tests__/results-retry-one-missed.test.tsx:[2m89:12[22m[39m
+    [90m 87| [39m  [34mit[39m([32m'identical expected strings follow the existing canonical trim/de[39m…
+    [90m 88| [39m    [35mconst[39m d [33m=[39m [34mmakeDetail[39m([32m'actor-a'[39m[33m,[39m [[34matt[39m([34m0[39m[33m,[39m [32m'Same line.'[39m[33m,[39m [34m40[39m)[33m,[39m [34matt[39m([34m1[39m[33m,[39m …
+    [90m 89| [39m    [34mexpect[39m([34moneMissedRetryPayload[39m(d[33m,[39m d[33m.[39mattempts[[34m1[39m])[33m?.[39mitems)[33m.[39m[34mtoEqual[39m([[32m'S[39m…
+    [90m   | [39m           [31m^[39m
+    [90m 90| [39m    [34mexpect[39m([34mmissedRetryPayload[39m([32m'Controlled story'[39m[33m,[39m d[33m.[39mattempts)[33m?.[39mitems)[33m.[39m…
+    [90m 91| [39m  })
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/14]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/components/dictation/__tests__/results-retry-one-missed.test.tsx[2m > [22mhandOffMissedRetry — owner envelope, from, one navigation[2m > [22mstashes owner-bound envelope with only item1 and preserves nested from
+[31m[1mTypeError[22m: oneMissedRetryPayload is not a function[39m
+[36m [2m❯[22m src/components/dictation/__tests__/results-retry-one-missed.test.tsx:[2m97:18[22m[39m
+    [90m 95| [39m  [34mit[39m([32m'stashes owner-bound envelope with only item1 and preserves neste[39m…
+    [90m 96| [39m    [35mconst[39m h [33m=[39m [34mharness[39m()
+    [90m 97| [39m    [34mexpect[39m(h[33m.[39m[34mrun[39m([34moneMissedRetryPayload[39m(h[33m.[39mdetail[33m,[39m h[33m.[39mdetail[33m.[39mattempts[[34m1[39m])…
+    [90m   | [39m                 [31m^[39m
+    [90m 98| [39m    [34mexpect[39m(h[33m.[39mnav)[33m.[39m[34mtoEqual[39m([[32m'/dictate/setup?retry=missed&from=%2Ftext%2[39m…
+    [90m 99| [39m    [34mexpect[39m([34mreadMissedRetry[39m([32m'actor-a'[39m)[33m?.[39mitems)[33m.[39m[34mtoEqual[39m([[33mBUNDLED[39m])
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/14]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/components/dictation/__tests__/results-retry-one-missed.test.tsx[2m > [22mhandOffMissedRetry — owner envelope, from, one navigation[2m > [22mrepeated activation across row and all-missed actions gives one successful handoff
+[31m[1mTypeError[22m: oneMissedRetryPayload is not a function[39m
+[36m [2m❯[22m src/components/dictation/__tests__/results-retry-one-missed.test.tsx:[2m104:18[22m[39m
+    [90m102| [39m  [34mit[39m([32m'repeated activation across row and all-missed actions gives one [39m…
+    [90m103| [39m    [35mconst[39m h [33m=[39m [34mharness[39m()
+    [90m104| [39m    [34mexpect[39m(h[33m.[39m[34mrun[39m([34moneMissedRetryPayload[39m(h[33m.[39mdetail[33m,[39m h[33m.[39mdetail[33m.[39mattempts[[34m1[39m])…
+    [90m   | [39m                 [31m^[39m
+    [90m105| [39m    [34mexpect[39m(h[33m.[39m[34mrun[39m([34moneMissedRetryPayload[39m(h[33m.[39mdetail[33m,[39m h[33m.[39mdetail[33m.[39mattempts[[34m1[39m])…
+    [90m106| [39m    [34mexpect[39m(h[33m.[39m[34mrun[39m([34moneMissedRetryPayload[39m(h[33m.[39mdetail[33m,[39m h[33m.[39mdetail[33m.[39mattempts[[34m2[39m])…
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/14]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/components/dictation/__tests__/results-retry-one-missed.test.tsx[2m > [22mhandOffMissedRetry — owner envelope, from, one navigation[2m > [22mstash failure: no navigation, no envelope; explicit same-item retry then succeeds once
+[31m[1mTypeError[22m: oneMissedRetryPayload is not a function[39m
+[36m [2m❯[22m src/components/dictation/__tests__/results-retry-one-missed.test.tsx:[2m114:18[22m[39m
+    [90m112| [39m    [35mconst[39m h [33m=[39m [34mharness[39m()
+    [90m113| [39m    storage[33m.[39mfail [33m=[39m [35mtrue[39m
+    [90m114| [39m    [34mexpect[39m(h[33m.[39m[34mrun[39m([34moneMissedRetryPayload[39m(h[33m.[39mdetail[33m,[39m h[33m.[39mdetail[33m.[39mattempts[[34m1[39m])…
+    [90m   | [39m                 [31m^[39m
+    [90m115| [39m    [34mexpect[39m(h[33m.[39mnav)[33m.[39m[34mtoHaveLength[39m([34m0[39m)
+    [90m116| [39m    [34mexpect[39m(storage[33m.[39m[34mgetItem[39m([33mMISSED_RETRY_KEY[39m))[33m.[39m[34mtoBeNull[39m()
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/14]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/components/dictation/__tests__/results-retry-one-missed.test.tsx[2m > [22mhandOffMissedRetry — owner envelope, from, one navigation[2m > [22mno payload yields no handoff
+[31m[1mTypeError[22m: handOffMissedRetry is not a function[39m
+[36m [2m❯[22m Object.run src/components/dictation/__tests__/results-retry-one-missed.test.tsx:[2m52:78[22m[39m
+    [90m 50| [39m  [35mconst[39m nav[33m:[39m string[] [33m=[39m []
+    [90m 51| [39m  [35mconst[39m [35mfrom[39m [33m=[39m [34mdictationFrom[39m([32m'/text/t-9?mode=read&unit=2#s3'[39m)
+    [90m 52| [39m  [35mconst[39m run [33m=[39m (payload[33m:[39m [33mReturnType[39m[33m<[39m[35mtypeof[39m missedRetryPayload[33m>[39m[33m,[39m s [33m=[39m sco…
+    [90m   | [39m                                                                             [31m^[39m
+    [90m 53| [39m    scope[33m:[39m s[33m,[39m
+    [90m 54| [39m    currentScope[33m:[39m () [33m=>[39m state[33m.[39mcurrent[33m,[39m
+[90m [2m❯[22m src/components/dictation/__tests__/results-retry-one-missed.test.tsx:[2m123:14[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/14]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/components/dictation/__tests__/results-retry-one-missed.test.tsx[2m > [22mhandOffMissedRetry — owner envelope, from, one navigation[2m > [22maccount A→B→A invalidates the old action
+[31m[1mTypeError[22m: oneMissedRetryPayload is not a function[39m
+[36m [2m❯[22m src/components/dictation/__tests__/results-retry-one-missed.test.tsx:[2m133:18[22m[39m
+    [90m131| [39m    h[33m.[39mepoch[33m.[39m[34mobserve[39m({ event[33m:[39m [32m'SIGNED_IN'[39m[33m,[39m userId[33m:[39m [32m'actor-a'[39m })
+    [90m132| [39m    h[33m.[39mguard[33m.[39m[34mobserve[39m({ event[33m:[39m [32m'SIGNED_IN'[39m[33m,[39m userId[33m:[39m [32m'actor-a'[39m })
+    [90m133| [39m    [34mexpect[39m(h[33m.[39m[34mrun[39m([34moneMissedRetryPayload[39m(h[33m.[39mdetail[33m,[39m h[33m.[39mdetail[33m.[39mattempts[[34m1[39m])…
+    [90m   | [39m                 [31m^[39m
+    [90m134| [39m    [34mexpect[39m(h[33m.[39mnav)[33m.[39m[34mtoHaveLength[39m([34m0[39m)
+    [90m135| [39m    [34mexpect[39m(storage[33m.[39m[34mgetItem[39m([33mMISSED_RETRY_KEY[39m))[33m.[39m[34mtoBeNull[39m()
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/14]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/components/dictation/__tests__/results-retry-one-missed.test.tsx[2m > [22mhandOffMissedRetry — owner envelope, from, one navigation[2m > [22mnew result/props (replaced scope) or unmount invalidates the old action and cannot replace a new envelope
+[31m[1mTypeError[22m: oneMissedRetryPayload is not a function[39m
+[36m [2m❯[22m src/components/dictation/__tests__/results-retry-one-missed.test.tsx:[2m139:21[22m[39m
+    [90m137| [39m  [34mit[39m([32m'new result/props (replaced scope) or unmount invalidates the old[39m…
+    [90m138| [39m    [35mconst[39m h [33m=[39m [34mharness[39m()
+    [90m139| [39m    [35mconst[39m payload [33m=[39m [34moneMissedRetryPayload[39m(h[33m.[39mdetail[33m,[39m h[33m.[39mdetail[33m.[39mattempts[…
+    [90m   | [39m                    [31m^[39m
+    [90m140| [39m    [35mconst[39m newer [33m=[39m [34mmakeDetail[39m([32m'actor-a'[39m[33m,[39m [[34matt[39m([34m0[39m[33m,[39m [32m'New private sentence.[39m…
+    [90m141| [39m    [34mstashMissedRetry[39m([32m'actor-a'[39m[33m,[39m { title[33m:[39m [32m'new'[39m[33m,[39m items[33m:[39m [[32m'New private s[39m…
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/14]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/components/dictation/__tests__/results-retry-one-missed.test.tsx[2m > [22mhandOffMissedRetry — owner envelope, from, one navigation[2m > [22mlate invalidation during stash (scope replaced after stash) does not navigate
+[31m[1mTypeError[22m: oneMissedRetryPayload is not a function[39m
+[36m [2m❯[22m src/components/dictation/__tests__/results-retry-one-missed.test.tsx:[2m155:36[22m[39m
+    [90m153| [39m    [35mconst[39m res [33m=[39m [34mhandOffMissedRetry[39m({
+    [90m154| [39m      scope[33m:[39m h[33m.[39mscope[33m,[39m currentScope[33m:[39m () [33m=>[39m h[33m.[39mstate[33m.[39mcurrent[33m,[39m live[33m:[39m () [33m=>[39m…
+    [90m155| [39m      ownerId[33m:[39m [32m'actor-a'[39m[33m,[39m payload[33m:[39m [34moneMissedRetryPayload[39m(h[33m.[39mdetail[33m,[39m h[33m.[39md…
+    [90m   | [39m                                   [31m^[39m
+    [90m156| [39m      stash[33m:[39m (o[33m,[39m p) [33m=>[39m { [35mconst[39m ok [33m=[39m [34mstashMissedRetry[39m(o[33m,[39m p)[33m;[39m h[33m.[39mscope[33m.[39mac…
+    [90m157| [39m      navigate[33m:[39m (href) [33m=>[39m h[33m.[39mnav[33m.[39m[34mpush[39m(href)[33m,[39m href[33m:[39m [33mMISSED_RETRY_HREF[39m[33m,[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/14]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/components/dictation/__tests__/results-retry-one-missed.test.tsx[2m > [22mDictationAttemptRows — row action rendering[2m > [22mrenders a labelled 44px focus-visible button only on missed rows while review is permitted
+[31m[1mAssertionError[22m: expected [] to have a length of 2 but got +0[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 2[39m
+[31m+ 0[39m
+
+[36m [2m❯[22m src/components/dictation/__tests__/results-retry-one-missed.test.tsx:[2m173:15[22m[39m
+    [90m171| [39m    [35mconst[39m html [33m=[39m [34mrender[39m([35mtrue[39m)
+    [90m172| [39m    [35mconst[39m b [33m=[39m [34mbuttons[39m(html)
+    [90m173| [39m    [34mexpect[39m(b)[33m.[39m[34mtoHaveLength[39m([34m2[39m)
+    [90m   | [39m              [31m^[39m
+    [90m174| [39m    [34mexpect[39m(b[[34m0[39m])[33m.[39m[34mtoContain[39m([32m'aria-label="2번 문항만 다시 받아쓰기"'[39m)
+    [90m175| [39m    [34mexpect[39m(b[[34m1[39m])[33m.[39m[34mtoContain[39m([32m'aria-label="3번 문항만 다시 받아쓰기"'[39m)
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/14]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/components/dictation/__tests__/results-retry-one-missed.test.tsx[2m > [22mDictationAttemptRows — row action rendering[2m > [22mshows an honest status only at the failed row with explicit retry
+[31m[1mAssertionError[22m: Target cannot be null or undefined.[39m
+[36m [2m❯[22m src/components/dictation/__tests__/results-retry-one-missed.test.tsx:[2m190:67[22m[39m
+    [90m188| [39m  [34mit[39m([32m'shows an honest status only at the failed row with explicit retr[39m…
+    [90m189| [39m    [35mconst[39m html [33m=[39m [34mrender[39m([35mtrue[39m[33m,[39m [34m1[39m)
+    [90m190| [39m    [34mexpect[39m(html[33m.[39m[34mmatch[39m([36m/data-testid="attempt-retry-one-status"/g[39m))[33m.[39m[34mtoHa[39m…
+    [90m   | [39m                                                                  [31m^[39m
+    [90m191| [39m    [35mconst[39m status [33m=[39m html[33m.[39m[34mmatch[39m([36m/<p[^>]*id="attempt-retry-one-status-1"[[39m…
+    [90m192| [39m    [34mexpect[39m(status)[33m.[39m[34mtoContain[39m([32m'role="status"'[39m)
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/14]⎯[22m[39m
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m14 failed[39m[22m[2m | [22m[1m[32m2 passed[39m[22m[90m (16)[39m
+[2m   Start at [22m 16:22:30
+[2m   Duration [22m 1.39s[2m (transform 397ms, setup 0ms, collect 877ms, tests 28ms, environment 0ms, prepare 213ms)[22m
+

@@ -42,11 +42,15 @@ describe('DictationResultActions — 틀린 문항만 다시', () => {
   it('부모 결속 — same 일 때만 수를 넘기고, 누르는 순간 실행 시점 판정을 다시 본 뒤 계정 봉투로만 넘긴다', () => {
     const src = fs.readFileSync(path.resolve(__dirname, '../DictationResultsClient.tsx'), 'utf8')
     expect(src).toMatch(/missedCount=\{reviewEnabled && missedRetry \? missedRetry\.items\.length : 0\}/)
-    expect(src).toMatch(/if \(!missedRetry \|\| !replayAllowed\(liveRef\.current, snapshotForAllow\)\) return/)
+    // T-0419: 전체·행 동작이 같은 startRetry/handOffMissedRetry 경로를 쓴다 — 자료 없음·실행 시점 판정 실패면 넘기지 않는다
+    expect(src).toMatch(/if \(!payload \|\| !replayAllowed\(liveRef\.current, snapshotForAllow\)\) return/)
+    expect(src).toContain("const retryMissed = useCallback(() => startRetry('all', missedRetry), [startRetry, missedRetry])")
     // 봉투는 확정된 결과 주인에게 묶고, 못 두면 이동하지 않는다 — 붙여넣기 전역 키(stashCustomScript)는 쓰지 않는다(리뷰 P1)
     // 실패 피드백이 생겨도 계정 봉투·동일 복귀 경로를 쓴다. 실패 시 이동 0은 새 수명 테스트와 실제 mounted QA로 검증한다.
-    expect(src).toContain('stashMissedRetry(snapshotForAllow?.session.userId ?? null, missedRetry)')
-    expect(src).toContain('router.push(withDictationFrom(MISSED_RETRY_HREF, from))')
+    expect(src).toContain('ownerId: snapshotForAllow?.session.userId ?? null,')
+    expect(src).toContain('stash: stashMissedRetry,')
+    expect(src).toContain('navigate: (href) => router.push(href),')
+    expect(src).toContain('href: withDictationFrom(MISSED_RETRY_HREF, from),')
     expect(src).not.toMatch(/router\.push\(MISSED_RETRY_HREF\)/)
     expect(src).not.toMatch(/stashCustomScript/)
     expect(src).toMatch(/missedRetryPayload\(detail\.session\.title, detail\.attempts\)/)

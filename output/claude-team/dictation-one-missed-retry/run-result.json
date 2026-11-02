@@ -1,0 +1,538 @@
+{
+  "checks": {
+    "render": [
+      {
+        "ok": true,
+        "detail": {
+          "width": 1280,
+          "rows": [
+            {
+              "text": "The sun rose.",
+              "retry": false
+            },
+            {
+              "text": "She opened the door. Then she waited, quietly.",
+              "retry": true
+            },
+            {
+              "text": "Birds sang loudly.",
+              "retry": true
+            }
+          ],
+          "errors": []
+        }
+      },
+      {
+        "ok": true,
+        "detail": {
+          "width": 1440,
+          "rows": [
+            {
+              "text": "The sun rose.",
+              "retry": false
+            },
+            {
+              "text": "She opened the door. Then she waited, quietly.",
+              "retry": true
+            },
+            {
+              "text": "Birds sang loudly.",
+              "retry": true
+            }
+          ],
+          "errors": []
+        }
+      }
+    ],
+    "design_system": [
+      {
+        "ok": true,
+        "detail": {
+          "width": 1280,
+          "btn": {
+            "h": 44,
+            "w": 122.4375,
+            "label": "2번 문항만 다시 받아쓰기",
+            "text": "이 문항만 다시",
+            "font": "ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+            "size": "12px",
+            "weight": "700",
+            "border": "rgb(15, 37, 64)",
+            "bg": "rgb(227, 232, 238)",
+            "color": "rgb(15, 37, 64)",
+            "radius": "3px",
+            "sibH": 44,
+            "sameLine": true
+          },
+          "tokens": {
+            "p": "rgb(15, 37, 64)",
+            "pLight": "rgb(227, 232, 238)",
+            "onPTint": "rgb(15, 37, 64)"
+          }
+        }
+      },
+      {
+        "ok": true,
+        "detail": {
+          "width": 1440,
+          "btn": {
+            "h": 44,
+            "w": 122.4375,
+            "label": "2번 문항만 다시 받아쓰기",
+            "text": "이 문항만 다시",
+            "font": "ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+            "size": "12px",
+            "weight": "700",
+            "border": "rgb(15, 37, 64)",
+            "bg": "rgb(227, 232, 238)",
+            "color": "rgb(15, 37, 64)",
+            "radius": "3px",
+            "sibH": 44,
+            "sameLine": true
+          },
+          "tokens": {
+            "p": "rgb(15, 37, 64)",
+            "pLight": "rgb(227, 232, 238)",
+            "onPTint": "rgb(15, 37, 64)"
+          }
+        }
+      }
+    ],
+    "layout_pc": [
+      {
+        "ok": true,
+        "detail": {
+          "width": 1280,
+          "layout": {
+            "scrollW": 1280,
+            "clientW": 1280,
+            "overflowInRows": 0
+          },
+          "sameLine": true
+        }
+      },
+      {
+        "ok": true,
+        "detail": {
+          "width": 1440,
+          "layout": {
+            "scrollW": 1440,
+            "clientW": 1440,
+            "overflowInRows": 0
+          },
+          "sameLine": true
+        }
+      }
+    ],
+    "readability_hierarchy": [
+      {
+        "ok": true,
+        "detail": {
+          "width": 1280,
+          "hier": {
+            "textBottom": 1263.625,
+            "btnTop": 1295.125,
+            "textSize": "14px"
+          }
+        }
+      },
+      {
+        "ok": true,
+        "detail": {
+          "width": 1440,
+          "hier": {
+            "textBottom": 1263.625,
+            "btnTop": 1295.125,
+            "textSize": "14px"
+          }
+        }
+      }
+    ],
+    "accessibility": [
+      {
+        "ok": true,
+        "detail": {
+          "width": 1280,
+          "reached": {
+            "label": "2번 문항만 다시 받아쓰기",
+            "shadow": "rgb(255, 255, 255) 0px 0px 0px 2px, rgb(15, 37, 64) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+            "h": 44
+          }
+        }
+      },
+      {
+        "ok": true,
+        "detail": {
+          "width": 1440,
+          "reached": {
+            "label": "2번 문항만 다시 받아쓰기",
+            "shadow": "rgb(255, 255, 255) 0px 0px 0px 2px, rgb(15, 37, 64) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+            "h": 44
+          }
+        }
+      }
+    ],
+    "journey_interaction": [
+      {
+        "ok": true,
+        "detail": {
+          "width": 1280,
+          "s": {
+            "nav": [
+              "/dictate/setup?retry=missed&from=%2Ftext%2Ft-9%3Fmode%3Dread%26unit%3D2%23s3"
+            ],
+            "env": {
+              "title": "Controlled story · 틀린 문항 다시",
+              "items": [
+                "She opened the door. Then she waited, quietly."
+              ]
+            },
+            "envB": null,
+            "writes": [
+              "read"
+            ]
+          }
+        }
+      },
+      {
+        "ok": true,
+        "detail": {
+          "width": 1280,
+          "s": {
+            "nav": [
+              "/dictate/setup?retry=missed&from=%2Ftext%2Ft-9%3Fmode%3Dread%26unit%3D2%23s3"
+            ],
+            "env": {
+              "title": "Controlled story · 틀린 문항 다시",
+              "items": [
+                "Birds sang loudly."
+              ]
+            },
+            "envB": null,
+            "writes": [
+              "read"
+            ]
+          }
+        }
+      },
+      {
+        "ok": true,
+        "detail": {
+          "width": 1280,
+          "cnt": "2",
+          "s2": {
+            "nav": [
+              "/dictate/setup?retry=missed&from=%2Ftext%2Ft-9%3Fmode%3Dread%26unit%3D2%23s3"
+            ],
+            "env": {
+              "title": "Controlled story · 틀린 문항 다시",
+              "items": [
+                "She opened the door. Then she waited, quietly.",
+                "Birds sang loudly."
+              ]
+            },
+            "envB": null,
+            "writes": [
+              "read"
+            ]
+          }
+        }
+      },
+      {
+        "ok": true,
+        "detail": {
+          "width": 1440,
+          "s": {
+            "nav": [
+              "/dictate/setup?retry=missed&from=%2Ftext%2Ft-9%3Fmode%3Dread%26unit%3D2%23s3"
+            ],
+            "env": {
+              "title": "Controlled story · 틀린 문항 다시",
+              "items": [
+                "She opened the door. Then she waited, quietly."
+              ]
+            },
+            "envB": null,
+            "writes": [
+              "read"
+            ]
+          }
+        }
+      },
+      {
+        "ok": true,
+        "detail": {
+          "width": 1440,
+          "s": {
+            "nav": [
+              "/dictate/setup?retry=missed&from=%2Ftext%2Ft-9%3Fmode%3Dread%26unit%3D2%23s3"
+            ],
+            "env": {
+              "title": "Controlled story · 틀린 문항 다시",
+              "items": [
+                "Birds sang loudly."
+              ]
+            },
+            "envB": null,
+            "writes": [
+              "read"
+            ]
+          }
+        }
+      },
+      {
+        "ok": true,
+        "detail": {
+          "width": 1440,
+          "cnt": "2",
+          "s2": {
+            "nav": [
+              "/dictate/setup?retry=missed&from=%2Ftext%2Ft-9%3Fmode%3Dread%26unit%3D2%23s3"
+            ],
+            "env": {
+              "title": "Controlled story · 틀린 문항 다시",
+              "items": [
+                "She opened the door. Then she waited, quietly.",
+                "Birds sang loudly."
+              ]
+            },
+            "envB": null,
+            "writes": [
+              "read"
+            ]
+          }
+        }
+      }
+    ],
+    "states": [
+      {
+        "ok": true,
+        "detail": {
+          "width": 1280,
+          "st": [
+            {
+              "text": "이 문항 다시 받아쓰기를 준비하지 못했어요. 지금 결과는 그대로 볼 수 있어요. 「이 문항만 다시」를 누르면 다시 시도해요.",
+              "role": "status",
+              "id": "attempt-retry-one-status-1",
+              "rowIdx": 1
+            }
+          ],
+          "describedBy": "attempt-retry-one-status-1",
+          "s0": {
+            "nav": [],
+            "env": null,
+            "envB": null,
+            "writes": [
+              "read"
+            ]
+          }
+        }
+      },
+      {
+        "ok": true,
+        "detail": {
+          "width": 1280,
+          "s1": {
+            "nav": [
+              "/dictate/setup?retry=missed&from=%2Ftext%2Ft-9%3Fmode%3Dread%26unit%3D2%23s3"
+            ],
+            "env": {
+              "title": "Controlled story · 틀린 문항 다시",
+              "items": [
+                "She opened the door. Then she waited, quietly."
+              ]
+            },
+            "envB": null,
+            "writes": [
+              "read"
+            ]
+          }
+        }
+      },
+      {
+        "ok": true,
+        "detail": {
+          "width": 1280,
+          "after": {
+            "buttons": 0,
+            "failed": false,
+            "nav": [],
+            "envA": null,
+            "envB": null
+          }
+        }
+      },
+      {
+        "ok": true,
+        "detail": {
+          "width": 1440,
+          "st": [
+            {
+              "text": "이 문항 다시 받아쓰기를 준비하지 못했어요. 지금 결과는 그대로 볼 수 있어요. 「이 문항만 다시」를 누르면 다시 시도해요.",
+              "role": "status",
+              "id": "attempt-retry-one-status-1",
+              "rowIdx": 1
+            }
+          ],
+          "describedBy": "attempt-retry-one-status-1",
+          "s0": {
+            "nav": [],
+            "env": null,
+            "envB": null,
+            "writes": [
+              "read"
+            ]
+          }
+        }
+      },
+      {
+        "ok": true,
+        "detail": {
+          "width": 1440,
+          "s1": {
+            "nav": [
+              "/dictate/setup?retry=missed&from=%2Ftext%2Ft-9%3Fmode%3Dread%26unit%3D2%23s3"
+            ],
+            "env": {
+              "title": "Controlled story · 틀린 문항 다시",
+              "items": [
+                "She opened the door. Then she waited, quietly."
+              ]
+            },
+            "envB": null,
+            "writes": [
+              "read"
+            ]
+          }
+        }
+      },
+      {
+        "ok": true,
+        "detail": {
+          "width": 1440,
+          "after": {
+            "buttons": 0,
+            "failed": false,
+            "nav": [],
+            "envA": null,
+            "envB": null
+          }
+        }
+      }
+    ],
+    "visual_regression": [
+      {
+        "ok": true,
+        "detail": {
+          "width": 1280,
+          "same": {
+            "hero": true,
+            "cta": true
+          },
+          "baseRows": 0
+        }
+      },
+      {
+        "ok": true,
+        "detail": {
+          "width": 1440,
+          "same": {
+            "hero": true,
+            "cta": true
+          },
+          "baseRows": 0
+        }
+      }
+    ]
+  },
+  "widths": {
+    "1280": {
+      "button": {
+        "h": 44,
+        "w": 122.4375,
+        "label": "2번 문항만 다시 받아쓰기",
+        "text": "이 문항만 다시",
+        "font": "ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+        "size": "12px",
+        "weight": "700",
+        "border": "rgb(15, 37, 64)",
+        "bg": "rgb(227, 232, 238)",
+        "color": "rgb(15, 37, 64)",
+        "radius": "3px",
+        "sibH": 44,
+        "sameLine": true
+      },
+      "tokens": {
+        "p": "rgb(15, 37, 64)",
+        "pLight": "rgb(227, 232, 238)",
+        "onPTint": "rgb(15, 37, 64)"
+      },
+      "layout": {
+        "scrollW": 1280,
+        "clientW": 1280,
+        "overflowInRows": 0
+      },
+      "tabPresses": 6,
+      "keyboardJourney": {
+        "nav": [
+          "/dictate/setup?retry=missed&from=%2Ftext%2Ft-9%3Fmode%3Dread%26unit%3D2%23s3"
+        ],
+        "env": {
+          "title": "Controlled story · 틀린 문항 다시",
+          "items": [
+            "She opened the door. Then she waited, quietly."
+          ]
+        },
+        "envB": null,
+        "writes": [
+          "read"
+        ]
+      }
+    },
+    "1440": {
+      "button": {
+        "h": 44,
+        "w": 122.4375,
+        "label": "2번 문항만 다시 받아쓰기",
+        "text": "이 문항만 다시",
+        "font": "ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+        "size": "12px",
+        "weight": "700",
+        "border": "rgb(15, 37, 64)",
+        "bg": "rgb(227, 232, 238)",
+        "color": "rgb(15, 37, 64)",
+        "radius": "3px",
+        "sibH": 44,
+        "sameLine": true
+      },
+      "tokens": {
+        "p": "rgb(15, 37, 64)",
+        "pLight": "rgb(227, 232, 238)",
+        "onPTint": "rgb(15, 37, 64)"
+      },
+      "layout": {
+        "scrollW": 1440,
+        "clientW": 1440,
+        "overflowInRows": 0
+      },
+      "tabPresses": 6,
+      "keyboardJourney": {
+        "nav": [
+          "/dictate/setup?retry=missed&from=%2Ftext%2Ft-9%3Fmode%3Dread%26unit%3D2%23s3"
+        ],
+        "env": {
+          "title": "Controlled story · 틀린 문항 다시",
+          "items": [
+            "She opened the door. Then she waited, quietly."
+          ]
+        },
+        "envB": null,
+        "writes": [
+          "read"
+        ]
+      }
+    }
+  },
+  "fail": [],
+  "pass": true
+}
