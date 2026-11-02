@@ -1,0 +1,62 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+◇ injected env (0) from ..\..\.env.local // tip: ◈ secrets for agents [www.dotenvx.com]
+◇ injected env (0) from .env.local // tip: ⌘ override existing { override: true }
+
+[7m[1m[36m RUN [39m[22m[27m [36mv1.6.1[39m [90mD:/workspace/vocaflow-vocab-spread-read/apps/web[39m
+
+ [33m❯[39m src/components/library/vocab/__tests__/VocabSpreadSheet-read-failure.test.tsx [2m ([22m[2m8 tests[22m [2m|[22m [31m4 failed[39m [2m|[22m [33m2 skipped[39m[2m)[22m[33m 33987[2mms[22m[39m
+[31m   [33m❯[31m src/components/library/vocab/__tests__/VocabSpreadSheet-read-failure.test.tsx[2m > [22m지면 조회 실패는 「지면 없음」이 아니다[2m > [22m(a) 503 → 불러오지 못함 · 다시 불러오기 · 요청 1회[39m
+[31m     → expected '' to contain '지면을 불러오지 못했어요'[39m
+[31m   [33m❯[31m src/components/library/vocab/__tests__/VocabSpreadSheet-read-failure.test.tsx[2m > [22m지면 조회 실패는 「지면 없음」이 아니다[2m > [22m(b) 500 → 불러오지 못함 · 다시 불러오기 · 요청 1회[39m
+[31m     → expected '' to contain '지면을 불러오지 못했어요'[39m
+[31m   [33m❯[31m src/components/library/vocab/__tests__/VocabSpreadSheet-read-failure.test.tsx[2m > [22m지면 조회 실패는 「지면 없음」이 아니다[2m > [22m(c) 네트워크 실패 → 불러오지 못함 · 다시 불러오기 · 요청 1회[39m
+[31m     → expected '' to contain '지면을 불러오지 못했어요'[39m
+[31m   [33m❯[31m src/components/library/vocab/__tests__/VocabSpreadSheet-read-failure.test.tsx[2m > [22m지면 조회 실패는 「지면 없음」이 아니다[2m > [22m(e) 503 뒤 「다시 불러오기」(Enter) → 200 지면 · 요청 정확히 2회[39m
+[31m     → locator.focus: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for getByRole('button', { name: '다시 불러오기' })[22m
+[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[1m[7m Failed Tests 4 [27m[22m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/components/library/vocab/__tests__/VocabSpreadSheet-read-failure.test.tsx[2m > [22m지면 조회 실패는 「지면 없음」이 아니다[2m > [22m(a) 503 → 불러오지 못함 · 다시 불러오기 · 요청 1회
+[31m[1m[7m FAIL [27m[22m[39m src/components/library/vocab/__tests__/VocabSpreadSheet-read-failure.test.tsx[2m > [22m지면 조회 실패는 「지면 없음」이 아니다[2m > [22m(b) 500 → 불러오지 못함 · 다시 불러오기 · 요청 1회
+[31m[1m[7m FAIL [27m[22m[39m src/components/library/vocab/__tests__/VocabSpreadSheet-read-failure.test.tsx[2m > [22m지면 조회 실패는 「지면 없음」이 아니다[2m > [22m(c) 네트워크 실패 → 불러오지 못함 · 다시 불러오기 · 요청 1회
+[31m[1mAssertionError[22m: expected '' to contain '지면을 불러오지 못했어요'[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 지면을 불러오지 못했어요[39m
+
+[36m [2m❯[22m src/components/library/vocab/__tests__/VocabSpreadSheet-read-failure.test.tsx:[2m133:32[22m[39m
+    [90m131| [39m  ] [35mas[39m [35mconst[39m)([32m'%s → 불러오지 못함 · 다시 불러오기 · 요청 1회'[39m[33m,[39m [35masync[39m (…
+    [90m132| [39m    [35mawait[39m [34mopen[39m([res])
+    [90m133| [39m    [34mexpect[39m([35mawait[39m [34mspreadText[39m())[33m.[39m[34mtoContain[39m([32m'지면을 불러오지 못했어요'[39m)
+    [90m   | [39m                               [31m^[39m
+    [90m134| [39m    [34mexpect[39m([35mawait[39m page[33m.[39m[34mlocator[39m([32m'#spread [role="status"]'[39m)[33m.[39m[34mcount[39m())[33m.[39m[34mtoBe[39m…
+    [90m135| [39m    [34mexpect[39m([35mawait[39m [34mretry[39m()[33m.[39m[34mcount[39m())[33m.[39m[34mtoBe[39m([34m1[39m)
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/components/library/vocab/__tests__/VocabSpreadSheet-read-failure.test.tsx[2m > [22m지면 조회 실패는 「지면 없음」이 아니다[2m > [22m(e) 503 뒤 「다시 불러오기」(Enter) → 200 지면 · 요청 정확히 2회
+[31m[1mTimeoutError[22m: locator.focus: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for getByRole('button', { name: '다시 불러오기' })[22m
+[39m
+[36m [2m❯[22m src/components/library/vocab/__tests__/VocabSpreadSheet-read-failure.test.tsx:[2m148:19[22m[39m
+    [90m146| [39m  [34mit[39m([32m'(e) 503 뒤 「다시 불러오기」(Enter) → 200 지면 · 요청 정확히 2회[39m…
+    [90m147| [39m    [35mawait[39m [34mopen[39m([[34m503[39m[33m,[39m [34m200[39m])
+    [90m148| [39m    [35mawait[39m [34mretry[39m()[33m.[39m[34mfocus[39m()
+    [90m   | [39m                  [31m^[39m
+    [90m149| [39m    [35mawait[39m page[33m.[39mkeyboard[33m.[39m[34mpress[39m([32m'Enter'[39m)
+    [90m150| [39m    [35mawait[39m page[33m.[39m[34mlocator[39m([32m'#spread'[39m[33m,[39m { hasText[33m:[39m [32m'harbor'[39m })[33m.[39m[34mwaitFor[39m()
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯[22m[39m
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m4 failed[39m[22m[2m | [22m[1m[32m2 passed[39m[22m[2m | [22m[33m2 skipped[39m[90m (8)[39m
+[2m   Start at [22m 18:38:21
+[2m   Duration [22m 36.00s[2m (transform 57ms, setup 0ms, collect 859ms, tests 33.99s, environment 0ms, prepare 269ms)[22m
+
+exit=1

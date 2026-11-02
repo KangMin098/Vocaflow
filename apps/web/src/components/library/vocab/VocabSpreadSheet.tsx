@@ -101,13 +101,20 @@ const Kicker = ({ children }: { children: React.ReactNode }) => (
 
 export function VocabSpreadSheet({ setId }: { setId: string }) {
   const [data, setData] = useState<VocabSpreadData | null>(null)
-  const [state, setState] = useState<'loading' | 'ready' | 'none'>('loading')
+  // T-0460 — 'none' 은 「지면이 없다」(404 · 빈 parts)만. 500 · 503 · 네트워크 실패는 'failed' — 없음으로 위장하지 않는다.
+  const [state, setState] = useState<'loading' | 'ready' | 'none' | 'failed'>('loading')
+  /** 「다시 불러오기」 를 누를 때만 올린다 — 자동 재시도 없음 */
+  const [reload, setReload] = useState(0)
 
   useEffect(() => {
     let alive = true
     setState('loading')
     fetch(`/api/vocab/${setId}/spread`)
-      .then((r) => (r.ok ? r.json() : null))
+      .then((r) => {
+        if (r.ok) return r.json() as Promise<VocabSpreadData | null>
+        if (r.status === 404) return null
+        throw new Error(`spread ${r.status}`)
+      })
       .then((j: VocabSpreadData | null) => {
         if (!alive) return
         if (!j || j.parts.length === 0) {
@@ -118,12 +125,12 @@ export function VocabSpreadSheet({ setId }: { setId: string }) {
         setState('ready')
       })
       .catch(() => {
-        if (alive) setState('none')
+        if (alive) setState('failed')
       })
     return () => {
       alive = false
     }
-  }, [setId])
+  }, [setId, reload])
 
   if (state === 'loading') {
     return (
@@ -136,6 +143,20 @@ export function VocabSpreadSheet({ setId }: { setId: string }) {
     지면을 못 만들면 **아무것도 그리지 않는다.** 빈 칸을 그려 두면 "칸은 있는데 늘 비어 있다"
     가 되어 지면 지수가 스스로를 속인다(조판기가 `apparatus` 를 채워진 것만 세는 것과 같은 규칙).
   */
+  if (state === 'failed') {
+    return (
+      <div role="status" className="flex flex-wrap items-center justify-between gap-3 rounded-[var(--r-md)] border border-[var(--bd)] px-4 py-3">
+        <p className="break-keep font-body text-[13px] text-[var(--t2)]">지면을 불러오지 못했어요 — 없다는 뜻은 아니에요.</p>
+        <button
+          type="button"
+          onClick={() => setReload((n) => n + 1)}
+          className="inline-flex min-h-[44px] items-center gap-1.5 rounded-[var(--r-md)] border border-[var(--bd)] bg-[var(--bg2)] px-4 font-display text-[12px] font-[700] text-[var(--t1)] transition-colors hover:border-[var(--p)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--p)]"
+        >
+          <RotateCcw size={13} aria-hidden /> 다시 불러오기
+        </button>
+      </div>
+    )
+  }
   if (state === 'none' || !data) return null
 
   const days = data.parts.flatMap((p) => p.days)
