@@ -31,6 +31,11 @@ export interface SessionQueue {
   words: QueuedWord[]
   /** 내 단어 전체 (세션 상한 밖까지) — "225개 중 50개" 를 말할 수 있게 */
   vocabTotal: number
+  /**
+   * `false` 면 전체 개수 조회가 실패해 `vocabTotal` 은 세션 개수로 채운 **호환용 값**이다 —
+   * 「내 단어 N개」로 말하면 안 된다. 없거나 `true` 면 실제로 센 값(빈 큐 포함).
+   */
+  vocabTotalKnown?: boolean
   /** 세션이 상한에 걸렸나 — 걸렸으면 "이번에 다 담지 못했다" 를 말해야 한다 */
   capped: boolean
 }

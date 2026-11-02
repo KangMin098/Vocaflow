@@ -74,7 +74,8 @@ export default async function PracticePage() {
   return (
     <Screen width="content" background="bg2" padX="md">
       <PracticeChooser
-        ownedTotal={queue?.vocabTotal ?? null}
+        // 전체 개수를 못 센 날은 총수를 말하지 않는다 — 세션 개수(≤50)를 「내 단어」로 보이지 않게
+        ownedTotal={queue && queue.vocabTotalKnown !== false ? queue.vocabTotal : null}
         sessionSize={queue ? queue.words.length : null}
         gamePoolSize={gamePool ? gamePool.words.length : null}
         syntaxCount={dcp?.active ? dcp.items.length : null}

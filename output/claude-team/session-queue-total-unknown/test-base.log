@@ -1,0 +1,50 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+◇ injected env (0) from ..\..\.env.local // tip: ⌘ enable debugging { debug: true }
+◇ injected env (0) from .env.local // tip: ⌘ multiple files { path: ['.env.local', '.env'] }
+
+[7m[1m[36m RUN [39m[22m[27m [36mv1.6.1[39m [90mD:/workspace/vocaflow-session-queue-total/apps/web[39m
+
+ [33m❯[39m src/lib/learner/__tests__/session-queue-total-unknown.test.ts [2m ([22m[2m5 tests[22m [2m|[22m [31m2 failed[39m[2m)[22m[33m 2939[2mms[22m[39m
+[31m   [33m❯[31m src/lib/learner/__tests__/session-queue-total-unknown.test.ts[2m > [22mfetchSessionQueue — 전체 개수를 모를 때[2m > [22m(a) rows 50 + count 오류 → 총수 모름 · 상한 걸림[39m
+[31m     → expected undefined to be false // Object.is equality[39m
+[31m   [33m❯[31m src/lib/learner/__tests__/session-queue-total-unknown.test.ts[2m > [22m/practice — 머리글 총수[2m > [22m(d) 총수를 모르면 ownedTotal=null (「내 단어 50개」 금지)[39m
+[31m     → expected 50 to be null[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[1m[7m Failed Tests 2 [27m[22m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/lib/learner/__tests__/session-queue-total-unknown.test.ts[2m > [22mfetchSessionQueue — 전체 개수를 모를 때[2m > [22m(a) rows 50 + count 오류 → 총수 모름 · 상한 걸림
+[31m[1mAssertionError[22m: expected undefined to be false // Object.is equality[39m
+
+[32m- Expected:[39m 
+false
+
+[31m+ Received:[39m 
+undefined
+
+[36m [2m❯[22m src/lib/learner/__tests__/session-queue-total-unknown.test.ts:[2m50:31[22m[39m
+    [90m 48| [39m    [35mconst[39m q [33m=[39m [35mawait[39m [34mfetchSessionQueue[39m([34mclient[39m({ data[33m:[39m [34mrowsOf[39m([34m50[39m) }[33m,[39m { e…
+    [90m 49| [39m    [34mexpect[39m(q[33m.[39mwords)[33m.[39m[34mtoHaveLength[39m([34m50[39m)
+    [90m 50| [39m    [34mexpect[39m(q[33m.[39mvocabTotalKnown)[33m.[39m[34mtoBe[39m([35mfalse[39m)
+    [90m   | [39m                              [31m^[39m
+    [90m 51| [39m    [34mexpect[39m(q[33m.[39mcapped)[33m.[39m[34mtoBe[39m([35mtrue[39m)
+    [90m 52| [39m    [34mexpect[39m(q[33m.[39mvocabTotal)[33m.[39m[34mtoBe[39m([34m50[39m) [90m// 호환용 값 — 소비자는 vocabTotalKn[39m…
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/lib/learner/__tests__/session-queue-total-unknown.test.ts[2m > [22m/practice — 머리글 총수[2m > [22m(d) 총수를 모르면 ownedTotal=null (「내 단어 50개」 금지)
+[31m[1mAssertionError[22m: expected 50 to be null[39m
+[36m [2m❯[22m src/lib/learner/__tests__/session-queue-total-unknown.test.ts:[2m101:26[22m[39m
+    [90m 99| [39m  [34mit[39m([32m'(d) 총수를 모르면 ownedTotal=null (「내 단어 50개」 금지)'[39m[33m,[39m [35masyn[39m…
+    [90m100| [39m    [35mconst[39m p [33m=[39m [35mawait[39m [34mchooserProps[39m({ words[33m:[39m [34mrowsOf[39m([34m50[39m)[33m,[39m vocabTotal[33m:[39m [34m50[39m[33m,[39m …
+    [90m101| [39m    [34mexpect[39m(p[33m.[39mownedTotal)[33m.[39m[34mtoBeNull[39m()
+    [90m   | [39m                         [31m^[39m
+    [90m102| [39m    [34mexpect[39m(p[33m.[39msessionSize)[33m.[39m[34mtoBe[39m([34m50[39m)
+    [90m103| [39m  })
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯[22m[39m
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m2 failed[39m[22m[2m | [22m[1m[32m3 passed[39m[22m[90m (5)[39m
+[2m   Start at [22m 19:09:45
+[2m   Duration [22m 6.88s[2m (transform 2.75s, setup 0ms, collect 587ms, tests 2.94s, environment 0ms, prepare 636ms)[22m
+
