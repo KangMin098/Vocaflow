@@ -86,7 +86,11 @@ function Row({
   )
 }
 
-export function SourcePicker({ catalog }: { catalog: DictationCatalog }) {
+/**
+ * @param loadFailed 허브 조회 실패 — 빈 카탈로그는 「아직 없어요」가 아니라 「못 읽었다」다(T-0488).
+ *   개수 대신 「–」, 빈 안내 · 추가 링크 대신 위 배너의 다시 시도를 가리키는 한 줄. 붙여넣기는 그대로 쓸 수 있다.
+ */
+export function SourcePicker({ catalog, loadFailed = false }: { catalog: DictationCatalog; loadFailed?: boolean }) {
   const [tab, setTab] = useState<TabId>('books')
   // 사용자가 직접 고른 뒤에는 자동 전환하지 않는다.
   const chosenRef = useRef(false)
@@ -136,7 +140,7 @@ export function SourcePicker({ catalog }: { catalog: DictationCatalog }) {
             >
               <Icon size={13} strokeWidth={2.2} />
               {t.label}
-              <span className="font-mono text-[10px] tabular-nums opacity-70">{counts[t.id]}</span>
+              <span className="font-mono text-[10px] tabular-nums opacity-70">{loadFailed ? '–' : counts[t.id]}</span>
             </button>
           )
         })}
@@ -177,7 +181,15 @@ export function SourcePicker({ catalog }: { catalog: DictationCatalog }) {
             />
           ))}
 
-        {counts[tab] === 0 && (
+        {loadFailed && counts[tab] === 0 && (
+          <li className="px-3 py-5" data-testid="dictation-picker-load-failed">
+            <p className="break-keep font-body text-[12px] leading-relaxed text-[var(--t2)]">
+              자료 목록을 불러오지 못했어요 — 위의 「다시 시도」로 다시 불러올 수 있어요.
+            </p>
+          </li>
+        )}
+
+        {!loadFailed && counts[tab] === 0 && (
           <li className="flex flex-col items-start gap-3 px-3 py-5">
             <p className="font-body text-[12px] leading-relaxed text-[var(--t2)]">
               {EMPTY_COPY[tab].text}
