@@ -1,0 +1,151 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+◇ injected env (0) from ..\..\.env.local // tip: ◈ secrets for agents [www.dotenvx.com]
+◇ injected env (0) from .env.local // tip: ⌁ auth for agents [www.vestauth.com]
+
+ RUN  v1.6.1 D:/workspace/vocaflow-echo-read/apps/web
+
+X [ERROR] Could not resolve "./src/app/(main)/text/[id]/echo/read-failure" [plugin doubles]
+
+    <stdin>:4:32:
+      4 │ ...{ EchoReadFailure } from '@/app/(main)/text/[id]/echo/read-failure'
+        ╵                             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+ ❯ src/app/(main)/text/[id]/__tests__/echo-read-failure.test.tsx  (13 tests | 5 failed) 5964ms
+   ❯ src/app/(main)/text/[id]/__tests__/echo-read-failure.test.tsx > EchoModePage 읽기 상태 > 도서 장 + library_chapters_master 오류 → 읽기 실패(빈 문장 · 플레이어 아님)
+     → expected '<div><div class="mx-auto max-w-3xl px…' to contain '따라읽기 본문을 불러오지 못했어요'
+   ❯ src/app/(main)/text/[id]/__tests__/echo-read-failure.test.tsx > EchoModePage 읽기 상태 > 도서 장 + 장 조회 throw → 읽기 실패
+     → expected '<div><div class="mx-auto max-w-3xl px…' to contain '따라읽기 본문을 불러오지 못했어요'
+   ❯ src/app/(main)/text/[id]/__tests__/echo-read-failure.test.tsx > EchoModePage 읽기 상태 > 도서 장 + content_chunks 오류 → 읽기 실패(부분 본문 없음)
+     → expected '<div><div class="mx-auto max-w-3xl px…' to contain '따라읽기 본문을 불러오지 못했어요'
+   ❯ src/app/(main)/text/[id]/__tests__/echo-read-failure.test.tsx > EchoModePage 읽기 상태 > 도서 장 + content_chunks throw → 읽기 실패
+     → expected '<div><div class="mx-auto max-w-3xl px…' to contain '따라읽기 본문을 불러오지 못했어요'
+   ❯ src/app/(main)/text/[id]/__tests__/echo-read-failure.test.tsx > EchoModePage 읽기 상태 > texts 조회 오류 · throw → 404 가 아니라 읽기 실패
+     → expected 'NOT_FOUND' to contain '따라읽기 본문을 불러오지 못했어요'
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/app/(main)/text/[id]/__tests__/echo-read-failure.test.tsx > EchoReadFailure — 실제 컴포넌트 재시도 (chromium)
+Error: Build failed with 1 error:
+<stdin>:4:32: ERROR: [plugin: doubles] Could not resolve "./src/app/(main)/text/[id]/echo/read-failure"
+ ❯ failureErrorWithLog ../../node_modules/.pnpm/esbuild@0.21.5/node_modules/esbuild/lib/main.js:1472:15
+ ❯ ../../node_modules/.pnpm/esbuild@0.21.5/node_modules/esbuild/lib/main.js:945:25
+ ❯ runOnEndCallbacks ../../node_modules/.pnpm/esbuild@0.21.5/node_modules/esbuild/lib/main.js:1315:45
+ ❯ buildResponseToResult ../../node_modules/.pnpm/esbuild@0.21.5/node_modules/esbuild/lib/main.js:943:7
+ ❯ ../../node_modules/.pnpm/esbuild@0.21.5/node_modules/esbuild/lib/main.js:970:16
+ ❯ responseCallbacks.<computed> ../../node_modules/.pnpm/esbuild@0.21.5/node_modules/esbuild/lib/main.js:622:9
+ ❯ handleIncomingPacket ../../node_modules/.pnpm/esbuild@0.21.5/node_modules/esbuild/lib/main.js:677:12
+ ❯ Socket.readFromStdout ../../node_modules/.pnpm/esbuild@0.21.5/node_modules/esbuild/lib/main.js:600:7
+ ❯ Socket.emit node:events:514:28
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { errors: [ { detail: undefined, id: '', location: { column: 32, file: '<stdin>', length: 42, line: 4, lineText: 'import { EchoReadFailure } from \'@/app/(main)/text/[id]/echo/read-failure\'', namespace: '', suggestion: '' }, notes: [], pluginName: 'doubles', text: 'Could not resolve "./src/app/(main)/text/[id]/echo/read-failure"' } ], warnings: [] }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/app/(main)/text/[id]/__tests__/echo-read-failure.test.tsx > EchoModePage 읽기 상태 > 도서 장 + library_chapters_master 오류 → 읽기 실패(빈 문장 · 플레이어 아님)
+AssertionError: expected '<div><div class="mx-auto max-w-3xl px…' to contain '따라읽기 본문을 불러오지 못했어요'
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 따라읽기 본문을 불러오지 못했어요[39m
+[31m+ <div><div class="mx-auto max-w-3xl px-6 pt-6"><a class="inline-flex min-h-11 items-center gap-2 rounded-[var(--r-md)] pr-2 font-body text-[12px] font-[500] text-[var(--t2)] transition-colors hover:text-[var(--p)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--p)]" href="/text/t-book?mode=read"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-left" aria-hidden="true"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg>본문으로</a></div><div data-testid="echo-player" data-count="0">연습할 문장이 없어요. 본문을 확인해주세요.</div></div>[39m
+
+ ❯ expectFailure src/app/(main)/text/[id]/__tests__/echo-read-failure.test.tsx:88:16
+     86| 
+     87| function expectFailure(html: string, id = 't-book') {
+     88|   expect(html).toContain(FAILED)
+       |                ^
+     89|   expect(html).toContain('role="alert"')
+     90|   expect(html).toContain('다시 불러오기')
+ ❯ src/app/(main)/text/[id]/__tests__/echo-read-failure.test.tsx:101:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯
+
+ FAIL  src/app/(main)/text/[id]/__tests__/echo-read-failure.test.tsx > EchoModePage 읽기 상태 > 도서 장 + 장 조회 throw → 읽기 실패
+AssertionError: expected '<div><div class="mx-auto max-w-3xl px…' to contain '따라읽기 본문을 불러오지 못했어요'
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 따라읽기 본문을 불러오지 못했어요[39m
+[31m+ <div><div class="mx-auto max-w-3xl px-6 pt-6"><a class="inline-flex min-h-11 items-center gap-2 rounded-[var(--r-md)] pr-2 font-body text-[12px] font-[500] text-[var(--t2)] transition-colors hover:text-[var(--p)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--p)]" href="/text/t-book?mode=read"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-left" aria-hidden="true"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg>본문으로</a></div><div data-testid="echo-player" data-count="0">연습할 문장이 없어요. 본문을 확인해주세요.</div></div>[39m
+
+ ❯ expectFailure src/app/(main)/text/[id]/__tests__/echo-read-failure.test.tsx:88:16
+     86| 
+     87| function expectFailure(html: string, id = 't-book') {
+     88|   expect(html).toContain(FAILED)
+       |                ^
+     89|   expect(html).toContain('role="alert"')
+     90|   expect(html).toContain('다시 불러오기')
+ ❯ src/app/(main)/text/[id]/__tests__/echo-read-failure.test.tsx:105:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/6]⎯
+
+ FAIL  src/app/(main)/text/[id]/__tests__/echo-read-failure.test.tsx > EchoModePage 읽기 상태 > 도서 장 + content_chunks 오류 → 읽기 실패(부분 본문 없음)
+AssertionError: expected '<div><div class="mx-auto max-w-3xl px…' to contain '따라읽기 본문을 불러오지 못했어요'
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 따라읽기 본문을 불러오지 못했어요[39m
+[31m+ <div><div class="mx-auto max-w-3xl px-6 pt-6"><a class="inline-flex min-h-11 items-center gap-2 rounded-[var(--r-md)] pr-2 font-body text-[12px] font-[500] text-[var(--t2)] transition-colors hover:text-[var(--p)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--p)]" href="/text/t-book?mode=read"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-left" aria-hidden="true"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg>본문으로</a></div><div data-testid="echo-player" data-count="0">연습할 문장이 없어요. 본문을 확인해주세요.</div></div>[39m
+
+ ❯ expectFailure src/app/(main)/text/[id]/__tests__/echo-read-failure.test.tsx:88:16
+     86| 
+     87| function expectFailure(html: string, id = 't-book') {
+     88|   expect(html).toContain(FAILED)
+       |                ^
+     89|   expect(html).toContain('role="alert"')
+     90|   expect(html).toContain('다시 불러오기')
+ ❯ src/app/(main)/text/[id]/__tests__/echo-read-failure.test.tsx:109:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/6]⎯
+
+ FAIL  src/app/(main)/text/[id]/__tests__/echo-read-failure.test.tsx > EchoModePage 읽기 상태 > 도서 장 + content_chunks throw → 읽기 실패
+AssertionError: expected '<div><div class="mx-auto max-w-3xl px…' to contain '따라읽기 본문을 불러오지 못했어요'
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 따라읽기 본문을 불러오지 못했어요[39m
+[31m+ <div><div class="mx-auto max-w-3xl px-6 pt-6"><a class="inline-flex min-h-11 items-center gap-2 rounded-[var(--r-md)] pr-2 font-body text-[12px] font-[500] text-[var(--t2)] transition-colors hover:text-[var(--p)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--p)]" href="/text/t-book?mode=read"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-left" aria-hidden="true"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg>본문으로</a></div><div data-testid="echo-player" data-count="0">연습할 문장이 없어요. 본문을 확인해주세요.</div></div>[39m
+
+ ❯ expectFailure src/app/(main)/text/[id]/__tests__/echo-read-failure.test.tsx:88:16
+     86| 
+     87| function expectFailure(html: string, id = 't-book') {
+     88|   expect(html).toContain(FAILED)
+       |                ^
+     89|   expect(html).toContain('role="alert"')
+     90|   expect(html).toContain('다시 불러오기')
+ ❯ src/app/(main)/text/[id]/__tests__/echo-read-failure.test.tsx:113:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/6]⎯
+
+ FAIL  src/app/(main)/text/[id]/__tests__/echo-read-failure.test.tsx > EchoModePage 읽기 상태 > texts 조회 오류 · throw → 404 가 아니라 읽기 실패
+AssertionError: expected 'NOT_FOUND' to contain '따라읽기 본문을 불러오지 못했어요'
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 따라읽기 본문을 불러오지 못했어요[39m
+[31m+ NOT_FOUND[39m
+
+ ❯ expectFailure src/app/(main)/text/[id]/__tests__/echo-read-failure.test.tsx:88:16
+     86| 
+     87| function expectFailure(html: string, id = 't-book') {
+     88|   expect(html).toContain(FAILED)
+       |                ^
+     89|   expect(html).toContain('role="alert"')
+     90|   expect(html).toContain('다시 불러오기')
+ ❯ src/app/(main)/text/[id]/__tests__/echo-read-failure.test.tsx:117:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/6]⎯
+
+ Test Files  1 failed (1)
+      Tests  5 failed | 4 passed (13)
+   Start at  11:46:45
+   Duration  9.63s (transform 434ms, setup 0ms, collect 1.72s, tests 5.96s, environment 0ms, prepare 434ms)
+
+BASE_EXIT=1 (production files = ddd49ea2; read-failure.tsx absent)
