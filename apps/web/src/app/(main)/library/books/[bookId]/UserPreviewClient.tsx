@@ -3,10 +3,10 @@
 
 'use client';
 
-import { useState } from 'react';
+import { useState, useTransition } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
-import { ArrowLeft, BookPlus, Loader2, AlertCircle } from 'lucide-react';
+import { ArrowLeft, BookPlus, Loader2, AlertCircle, RotateCcw } from 'lucide-react';
 import type { ChapterContent, ChapterListItem } from '@/lib/library/reader-queries';
 import type { BookComposerSet } from '@/lib/library/books/queries';
 import { createClient } from '@/lib/supabase/client';
@@ -44,6 +44,11 @@ interface Props {
   composerSets?: BookComposerSet[];
   subscribedIds: string[];
   isLoggedIn: boolean;
+  /**
+   * T-0408 — 서버가 이 계정의 학습 기록(이어 읽기 위치)을 읽지 못했다. 미등록이 아니다.
+   * 이때 등록 CTA 를 숨긴다 — 멱등 enroll 이 1장으로 보내 이어 읽기 위치를 잃게 하지 않는다. 다시 확인은 사용자가 눌러야만(자동 재시도 없음).
+   */
+  resumeUnavailable?: boolean;
 }
 
 export function UserPreviewClient({
@@ -67,8 +72,10 @@ export function UserPreviewClient({
   composerSets = [],
   subscribedIds,
   isLoggedIn,
+  resumeUnavailable = false,
 }: Props) {
   const router = useRouter();
+  const [rechecking, startRecheck] = useTransition();
   const [enrolling, setEnrolling] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -142,6 +149,23 @@ export function UserPreviewClient({
         isLoggedIn={isLoggedIn}
         mode="user-preview"
         footerSlot={
+          resumeUnavailable ? (
+            <div role="status" className="flex flex-wrap items-center justify-between gap-3" data-testid="resume-unavailable">
+              <span className="inline-flex items-center gap-2 break-keep font-body text-[12px] text-[var(--t1)]">
+                <AlertCircle size={12} aria-hidden /> 학습 기록을 확인하지 못했어요. 이미 읽던 책이면 이어 읽기 위치를 다시 확인해 주세요.
+              </span>
+              <button
+                type="button"
+                onClick={() => startRecheck(() => router.refresh())}
+                disabled={rechecking}
+                aria-busy={rechecking || undefined}
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-[var(--r-sm)] border border-[var(--bd)] bg-[var(--bg)] px-5 font-display text-[13px] font-[700] text-[var(--t1)] transition-colors duration-[var(--dur-normal)] ease-[var(--ease)] hover:bg-[var(--bg2)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--p)] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+              >
+                <RotateCcw size={14} aria-hidden />
+                {rechecking ? '확인하는 중…' : '다시 확인'}
+              </button>
+            </div>
+          ) : (
           <div className="flex flex-wrap items-center justify-between gap-3">
             {error ? (
               <span className="inline-flex items-center gap-2 font-body text-[12px] text-[var(--learn-error)]">
@@ -166,6 +190,7 @@ export function UserPreviewClient({
               {enrolling ? '추가 중…' : '내 학습에 추가'}
             </button>
           </div>
+          )
         }
       />
     </>

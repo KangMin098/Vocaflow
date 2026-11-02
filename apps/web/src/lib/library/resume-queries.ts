@@ -6,6 +6,8 @@
 // 2. not_started 중 가장 낮은 chapter_idx
 // 3. 모두 completed → 가장 낮은 chapter_idx (다시 읽기)
 // 4. 책 자체 미enroll → null (호출자가 미리보기로 redirect)
+// 5. T-0408 — 조회 실패 · 예외 → { unavailable: true } (모름). null(미enroll)로 접지 않는다 —
+//    접으면 이미 읽던 학습자에게 등록 CTA 가 보이고, 멱등 enroll RPC 가 1장 id 를 돌려줘 이어 읽기 위치를 잃는다.
 
 import type { SupabaseClient } from '@supabase/supabase-js';
 
@@ -14,6 +16,15 @@ export interface ResumeTarget {
   chapterIdx: number;
   chapterTitle: string | null;
   status: 'in_progress' | 'not_started' | 'completed';
+}
+
+/** 조회 실패 — 등록 여부를 모른다 */
+export interface ResumeUnavailable {
+  unavailable: true;
+}
+
+export function isResumeUnavailable(v: ResumeTarget | ResumeUnavailable | null): v is ResumeUnavailable {
+  return v !== null && 'unavailable' in v;
 }
 
 interface TextRow {
@@ -25,23 +36,29 @@ interface TextRow {
 
 /**
  * 사용자가 특정 도서를 학습 재개할 다음 chapter의 texts.id 결정.
- * @returns ResumeTarget (다음 학습 대상) | null (책 미enroll)
+ * @returns ResumeTarget (다음 학습 대상) | null (책 미enroll — 행 0개) | ResumeUnavailable (조회 실패 · 예외)
  */
 export async function getResumeTarget(
   client: SupabaseClient,
   userId: string,
   libraryBookId: string,
-): Promise<ResumeTarget | null> {
-  const { data, error } = await client
-    .from('texts')
-    .select('id, chapter_idx, chapter_title, status')
-    .eq('user_id', userId)
-    .eq('library_book_id', libraryBookId)
-    .order('chapter_idx', { ascending: true });
+): Promise<ResumeTarget | ResumeUnavailable | null> {
+  let data: unknown;
+  let error: { message: string } | null;
+  try {
+    ({ data, error } = await client
+      .from('texts')
+      .select('id, chapter_idx, chapter_title, status')
+      .eq('user_id', userId)
+      .eq('library_book_id', libraryBookId)
+      .order('chapter_idx', { ascending: true }));
+  } catch {
+    return { unavailable: true };
+  }
 
   if (error) {
     console.error('[getResumeTarget] failed:', error.message);
-    return null;
+    return { unavailable: true };
   }
 
   const rows = (data ?? []) as TextRow[];

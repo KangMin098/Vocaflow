@@ -1,0 +1,34 @@
+[
+  {
+    "width": 120.578125,
+    "tabsToReach": 2,
+    "reached": true,
+    "ring": true,
+    "focused": true,
+    "height": 44,
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 2px, rgb(15, 37, 64) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+    "outlineStyle": "solid",
+    "roleStatus": true,
+    "statusContainsButton": true,
+    "enrollCta": false,
+    "overflowX": 0,
+    "pass": true,
+    "screenshot": "D:/workspace/vocaflow-library-resume/output/claude-team/library-resume-read/pc-1280-resume-unavailable-focus.png"
+  },
+  {
+    "width": 120.578125,
+    "tabsToReach": 2,
+    "reached": true,
+    "ring": true,
+    "focused": true,
+    "height": 44,
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 2px, rgb(15, 37, 64) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+    "outlineStyle": "solid",
+    "roleStatus": true,
+    "statusContainsButton": true,
+    "enrollCta": false,
+    "overflowX": 0,
+    "pass": true,
+    "screenshot": "D:/workspace/vocaflow-library-resume/output/claude-team/library-resume-read/pc-1440-resume-unavailable-focus.png"
+  }
+]

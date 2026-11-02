@@ -1,0 +1,16 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+◇ injected env (0) from ..\..\.env.local // tip: ⌘ multiple files { path: ['.env.local', '.env'] }
+◇ injected env (0) from .env.local // tip: ⌁ auth for agents [www.vestauth.com]
+
+[7m[1m[36m RUN [39m[22m[27m [36mv1.6.1[39m [90mD:/workspace/vocaflow-library-resume/output/claude-team/library-resume-read/harness[39m
+
+[90mstderr[2m | render.harness.test.tsx[2m > [22m[2mharness — resumeUnavailable 상태 HTML 출력[2m > [22m[2mwrites html[22m[39m
+[getResumeTarget] failed: network
+
+ [32m✓[39m render.harness.test.tsx [2m ([22m[2m1 test[22m[2m)[22m[90m 149[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m   Start at [22m 14:00:31
+[2m   Duration [22m 23.51s[2m (transform 10.22s, setup 1ms, collect 18.47s, tests 149ms, environment 3ms, prepare 2.18s)[22m
+
