@@ -1,0 +1,73 @@
+{
+  "task": "T-0500",
+  "label": "base",
+  "results": [
+    {
+      "width": 1280,
+      "F": {
+        "text": "harbor사전에 없는 단어예요. 문맥으로 뜻을 추측해 보세요. 내 단어장에서 찾기",
+        "failed": false,
+        "calls": [
+          "harbor"
+        ],
+        "overflow": false
+      },
+      "R": {
+        "text": "harbor사전에 없는 단어예요. 문맥으로 뜻을 추측해 보세요. 내 단어장에서 찾기",
+        "failed": false,
+        "calls": [
+          "harbor"
+        ]
+      },
+      "N": {
+        "text": "harbor사전에 없는 단어예요. 문맥으로 뜻을 추측해 보세요. 내 단어장에서 찾기",
+        "failed": false,
+        "calls": [
+          "harbor"
+        ]
+      },
+      "M": {
+        "text": "harbor항구 내 단어장에서 찾기",
+        "failed": false,
+        "calls": [
+          "harbor"
+        ]
+      },
+      "pass": false
+    },
+    {
+      "width": 1440,
+      "F": {
+        "text": "harbor사전에 없는 단어예요. 문맥으로 뜻을 추측해 보세요. 내 단어장에서 찾기",
+        "failed": false,
+        "calls": [
+          "harbor"
+        ],
+        "overflow": false
+      },
+      "R": {
+        "text": "harbor사전에 없는 단어예요. 문맥으로 뜻을 추측해 보세요. 내 단어장에서 찾기",
+        "failed": false,
+        "calls": [
+          "harbor"
+        ]
+      },
+      "N": {
+        "text": "harbor사전에 없는 단어예요. 문맥으로 뜻을 추측해 보세요. 내 단어장에서 찾기",
+        "failed": false,
+        "calls": [
+          "harbor"
+        ]
+      },
+      "M": {
+        "text": "harbor항구 내 단어장에서 찾기",
+        "failed": false,
+        "calls": [
+          "harbor"
+        ]
+      },
+      "pass": false
+    }
+  ],
+  "pass": false
+}

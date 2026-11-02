@@ -1,0 +1,101 @@
+{
+  "task": "T-0500",
+  "label": "fixed",
+  "results": [
+    {
+      "width": 1280,
+      "F": {
+        "text": "harbor뜻을 지금 불러오지 못했어요. 사전에 없는 게 아니에요. 다시 찾기 내 단어장에서 찾기",
+        "failed": true,
+        "calls": [
+          "harbor"
+        ],
+        "retryFocus": {
+          "focused": "pd-word-lookup-retry",
+          "h": 44,
+          "outline": "solid 2px",
+          "focusVisible": true
+        },
+        "afterRetry": {
+          "text": "harbor항구 내 단어장에서 찾기",
+          "failed": false,
+          "calls": [
+            "harbor",
+            "harbor"
+          ]
+        },
+        "overflow": false
+      },
+      "R": {
+        "text": "harbor뜻을 지금 불러오지 못했어요. 사전에 없는 게 아니에요. 다시 찾기 내 단어장에서 찾기",
+        "failed": true,
+        "calls": [
+          "harbor"
+        ]
+      },
+      "N": {
+        "text": "harbor사전에 없는 단어예요. 문맥으로 뜻을 추측해 보세요. 내 단어장에서 찾기",
+        "failed": false,
+        "calls": [
+          "harbor"
+        ]
+      },
+      "M": {
+        "text": "harbor항구 내 단어장에서 찾기",
+        "failed": false,
+        "calls": [
+          "harbor"
+        ]
+      },
+      "pass": true
+    },
+    {
+      "width": 1440,
+      "F": {
+        "text": "harbor뜻을 지금 불러오지 못했어요. 사전에 없는 게 아니에요. 다시 찾기 내 단어장에서 찾기",
+        "failed": true,
+        "calls": [
+          "harbor"
+        ],
+        "retryFocus": {
+          "focused": "pd-word-lookup-retry",
+          "h": 44,
+          "outline": "solid 2px",
+          "focusVisible": true
+        },
+        "afterRetry": {
+          "text": "harbor항구 내 단어장에서 찾기",
+          "failed": false,
+          "calls": [
+            "harbor",
+            "harbor"
+          ]
+        },
+        "overflow": false
+      },
+      "R": {
+        "text": "harbor뜻을 지금 불러오지 못했어요. 사전에 없는 게 아니에요. 다시 찾기 내 단어장에서 찾기",
+        "failed": true,
+        "calls": [
+          "harbor"
+        ]
+      },
+      "N": {
+        "text": "harbor사전에 없는 단어예요. 문맥으로 뜻을 추측해 보세요. 내 단어장에서 찾기",
+        "failed": false,
+        "calls": [
+          "harbor"
+        ]
+      },
+      "M": {
+        "text": "harbor항구 내 단어장에서 찾기",
+        "failed": false,
+        "calls": [
+          "harbor"
+        ]
+      },
+      "pass": true
+    }
+  ],
+  "pass": true
+}
