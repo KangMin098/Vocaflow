@@ -1,28 +1,39 @@
 ▶ source preflight (file-only)
-  ✔ pinned interface + proposal, app unfrozen → BLOCKED_SOURCE (app part only) (2.4628ms)
-  ✔ T-0503 frozen pin 5082d627: git-show bytes match every pinned file and contain the 3 RPC names + schema → SOURCES_PINNED (631.7285ms)
-  ✔ a frozen app pin with matching hashes is the only way to SOURCES_PINNED (0.4909ms)
-  ✔ missing / modified / malformed interface or proposal → BLOCKED_SOURCE (0.4813ms)
-  ✔ guards helpers load only on exact bytes (3.5911ms)
-✔ source preflight (file-only) (640.3324ms)
+  ✔ pinned interface + proposal, app unfrozen → BLOCKED_SOURCE (app part only) (2.5078ms)
+  ✔ T-0503 frozen pin 5082d627: git-show bytes match every pinned file and contain the 3 RPC names + schema → SOURCES_PINNED (680.7479ms)
+  ✔ a frozen app pin with matching hashes is the only way to SOURCES_PINNED (0.4396ms)
+  ✔ missing / modified / malformed interface or proposal → BLOCKED_SOURCE (0.4639ms)
+  ✔ guards helpers load only on exact bytes (2.2615ms)
+✔ source preflight (file-only) (687.7598ms)
 ▶ synthetic journey verifier
-  ✔ valid goal/revision → attempt_id == receipt.attemptId → same read identity → repeated read 0 writes (0.6524ms)
-  ✔ mismatched receipt id / foreign read id / read identity mismatch → FAIL (0.439ms)
-  ✔ unknown submission outcome is UNKNOWN_OUTCOME (never ok); follow-up after it is flagged; known SQL rejection stays distinct (0.4969ms)
-  ✔ missing RPC (not installed or unknown name) → MISSING_RPC (0.232ms)
-  ✔ invented answer index on a correct response → FAIL (0.341ms)
-  ✔ automatic retry, unbound fallback and alternate goal → FAIL (0.2778ms)
-  ✔ repeated read that writes, missing repeated read, wrong choice conversion, malformed input → FAIL (0.2906ms)
-✔ synthetic journey verifier (3.1187ms)
+  ✔ valid goal/revision → attempt_id == receipt.attemptId → same read identity → repeated read 0 writes (0.7786ms)
+  ✔ mismatched receipt id / foreign read id / read identity mismatch → FAIL (0.5318ms)
+  ✔ unknown submission outcome is UNKNOWN_OUTCOME (never ok); follow-up after it is flagged; known SQL rejection stays distinct (0.4885ms)
+  ✔ missing RPC (not installed or unknown name) → MISSING_RPC (0.2315ms)
+  ✔ invented answer index on a correct response → FAIL (0.2772ms)
+  ✔ automatic retry, unbound fallback and alternate goal → FAIL (0.2821ms)
+  ✔ repeated read that writes, missing repeated read, wrong choice conversion, malformed input → FAIL (0.3277ms)
+✔ synthetic journey verifier (3.3024ms)
+▶ journey order and write-counter evidence (T-0506 R2 · F01 · F02)
+  ✔ F01 goal selection after submit → FAIL (0.3971ms)
+  ✔ F01 read before submit (supplied id never inferred as received) → FAIL (0.1739ms)
+  ✔ F02 missing counter → FAIL (no NaN proof of zero writes) (0.154ms)
+  ✔ F02 string counter → FAIL (0.2121ms)
+  ✔ F02 negative / fractional counter → FAIL (0.2853ms)
+  ✔ F02 decreasing counter across a read → FAIL (0.1973ms)
+  ✔ F02 a read without its own before/after snapshot → FAIL (final total alone is not proof) (0.1699ms)
+  ✔ F02 a write inside one read that the end-to-end total masks → FAIL (0.1276ms)
+  ✔ the corrected fixture itself is still SYNTHETIC_JOURNEY_OK (0.1722ms)
+✔ journey order and write-counter evidence (T-0506 R2 · F01 · F02) (2.2375ms)
 ▶ CLI and offline guard
-  ✔ CLI with the synthetic file exits 0 (all sources PINNED, synthetic journey ok) and masks ids (404.8123ms)
-  ✔ no network/Auth/DB client or execute mode in the preflight sources (1.6383ms)
-✔ CLI and offline guard (406.6478ms)
-ℹ tests 14
-ℹ suites 3
-ℹ pass 14
+  ✔ CLI with the synthetic file exits 0 (all sources PINNED, synthetic journey ok) and masks ids (402.5215ms)
+  ✔ no network/Auth/DB client or execute mode in the preflight sources (0.7211ms)
+✔ CLI and offline guard (403.3812ms)
+ℹ tests 23
+ℹ suites 4
+ℹ pass 23
 ℹ fail 0
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 1152.654
+ℹ duration_ms 1199.8809

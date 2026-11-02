@@ -24,6 +24,7 @@
       "returned": { "answerIndex": 1, "explanation_ko": "합성 해설" },
       "feedbackRevisionId": "rev-synth", "currentFeedbackChanged": false } }
   },
+  { "kind": "writes", "attempts": 11, "goalUpdates": 5, "receipts": 4 },
   {
     "kind": "call", "rpc": "get_article_practice_receipt", "args": { "p_attempt_id": "attempt-synth-1" },
     "outcome": { "type": "ok", "result": {

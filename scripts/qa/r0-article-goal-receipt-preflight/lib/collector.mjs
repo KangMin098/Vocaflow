@@ -79,17 +79,36 @@ export function verifyJourney(events) {
     if (v.correct === true && res.answer_key && 'answer' in res.answer_key) fail('grade_returned_answer_on_correct')
   }
 
-  // writes: exactly +1 attempt, +1 goal update, +1 receipt across the submit; 0 across every read after it
-  if (writes.length < 2) fail('write_counters_missing')
-  else {
-    const idx = (e) => events.indexOf(e)
-    const before = writes.filter((w) => idx(w) < idx(s)).at(-1)
-    const afterSubmit = writes.filter((w) => idx(w) > idx(s)).at(0)
-    const last = writes.at(-1)
-    const d = (x, y, k) => (y?.[k] ?? NaN) - (x?.[k] ?? NaN)
-    if (!before || !afterSubmit) fail('write_counters_not_around_submit')
-    else if (d(before, afterSubmit, 'attempts') !== 1 || d(before, afterSubmit, 'goalUpdates') !== 1 || d(before, afterSubmit, 'receipts') !== 1) fail('submit_write_delta_not_1_1_1')
-    if (afterSubmit && last && (d(afterSubmit, last, 'attempts') || d(afterSubmit, last, 'goalUpdates') || d(afterSubmit, last, 'receipts'))) fail('read_wrote_rows')
+  // ── order (F01): the one goal selection precedes the submit; every read of the returned id comes after the submit.
+  //    A supplied id is never inferred as received earlier — position in the recorded list is the only evidence.
+  const at = (e) => events.indexOf(e)
+  if (s && selects.length === 1 && at(sel) > at(s)) fail('selection_not_before_submit')
+  if (s && reads.some((r) => at(r) < at(s))) fail('read_before_submit')
+
+  // ── writes (F02): every counter snapshot must be finite nonnegative integers; NaN/strings/missing never prove 0.
+  //    Submit: exactly +1/+1/+1 between the snapshot right before it and the snapshot right after it (before any read).
+  //    Each read: its own snapshot after the previous operation and before it, and one after it before the next
+  //    operation — with a known 0 change in all three counters. A final total alone is not evidence.
+  const KEYS = ['attempts', 'goalUpdates', 'receipts']
+  const validSnap = (w) => KEYS.every((k) => Number.isSafeInteger(w?.[k]) && w[k] >= 0)
+  if (writes.some((w) => !validSnap(w))) fail('write_counter_invalid')
+  const good = writes.filter(validSnap)
+  const lastIn = (lo, hi) => good.filter((w) => at(w) > lo && at(w) < hi).at(-1)
+  const firstIn = (lo, hi) => good.filter((w) => at(w) > lo && at(w) < hi).at(0)
+  const delta = (x, y) => KEYS.map((k) => y[k] - x[k])
+  if (s) {
+    const ops = [s, ...reads.filter((r) => at(r) > at(s))].sort((x, y) => at(x) - at(y))
+    const bounds = (i) => [i === 0 ? -1 : at(ops[i - 1]), i + 1 < ops.length ? at(ops[i + 1]) : events.length]
+    ops.forEach((op, i) => {
+      const [lo, hi] = bounds(i)
+      const pre = lastIn(lo, at(op))
+      const post = firstIn(at(op), hi)
+      if (i === 0) {
+        if (!pre || !post) fail('write_counters_not_around_submit')
+        else if (delta(pre, post).some((d) => d !== 1)) fail('submit_write_delta_not_1_1_1')
+      } else if (!pre || !post) fail('read_write_snapshot_missing')
+      else if (delta(pre, post).some((d) => d !== 0)) fail('read_wrote_rows')
+    })
   }
 
   return problems.length ? { verdict: 'FAIL', problems, notLiveQa: true } : { verdict: 'SYNTHETIC_JOURNEY_OK', problems: [], notLiveQa: true }

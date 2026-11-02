@@ -120,6 +120,53 @@ describe('synthetic journey verifier', () => {
   })
 })
 
+describe('journey order and write-counter evidence (T-0506 R2 · F01 · F02)', () => {
+  const idxOf = (e, ev) => e.indexOf(ev)
+  const sel = (e) => e.find((x) => x.kind === 'select_goal')
+  it('F01 goal selection after submit → FAIL', () => {
+    const e = clone(); const s = sel(e); e.splice(idxOf(e, s), 1); e.splice(idxOf(e, submit(e)) + 1, 0, s)
+    const r = verifyJourney(e)
+    assert.equal(r.verdict, 'FAIL'); assert.ok(r.problems.includes('selection_not_before_submit'))
+  })
+  it('F01 read before submit (supplied id never inferred as received) → FAIL', () => {
+    const e = clone(); const r0 = reads(e)[0]; e.splice(idxOf(e, r0), 1); e.splice(idxOf(e, submit(e)), 0, r0)
+    const r = verifyJourney(e)
+    assert.equal(r.verdict, 'FAIL'); assert.ok(r.problems.includes('read_before_submit'))
+  })
+  it('F02 missing counter → FAIL (no NaN proof of zero writes)', () => {
+    const e = clone(); delete e.at(-1).receipts
+    const r = verifyJourney(e)
+    assert.equal(r.verdict, 'FAIL'); assert.ok(r.problems.includes('write_counter_invalid'))
+  })
+  it('F02 string counter → FAIL', () => {
+    const e = clone(); e.at(-1).attempts = '11'
+    const r = verifyJourney(e)
+    assert.equal(r.verdict, 'FAIL'); assert.ok(r.problems.includes('write_counter_invalid'))
+  })
+  it('F02 negative / fractional counter → FAIL', () => {
+    let e = clone(); e.at(-1).goalUpdates = -1
+    assert.ok(verifyJourney(e).problems.includes('write_counter_invalid'))
+    e = clone(); e.at(-1).goalUpdates = 5.5
+    assert.ok(verifyJourney(e).problems.includes('write_counter_invalid'))
+  })
+  it('F02 decreasing counter across a read → FAIL', () => {
+    const e = clone(); e.at(-1).attempts = 10
+    assert.ok(verifyJourney(e).problems.includes('read_wrote_rows'))
+  })
+  it('F02 a read without its own before/after snapshot → FAIL (final total alone is not proof)', () => {
+    const e = clone(); const mid = e.filter((x) => x.kind === 'writes')[2]; e.splice(idxOf(e, mid), 1)
+    const r = verifyJourney(e)
+    assert.equal(r.verdict, 'FAIL'); assert.ok(r.problems.includes('read_write_snapshot_missing'))
+  })
+  it('F02 a write inside one read that the end-to-end total masks → FAIL', () => {
+    const e = clone(); e.filter((x) => x.kind === 'writes')[2].receipts = 5
+    assert.ok(verifyJourney(e).problems.includes('read_wrote_rows'))
+  })
+  it('the corrected fixture itself is still SYNTHETIC_JOURNEY_OK', () => {
+    assert.deepEqual(verifyJourney(clone()), { verdict: 'SYNTHETIC_JOURNEY_OK', problems: [], notLiveQa: true })
+  })
+})
+
 describe('CLI and offline guard', () => {
   it('CLI with the synthetic file exits 0 (all sources PINNED, synthetic journey ok) and masks ids', () => {
     let code = 0, out = ''
