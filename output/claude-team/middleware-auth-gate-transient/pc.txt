@@ -1,0 +1,15 @@
+T-0489 PC capture: NOT_RUN (not applicable).
+
+Why: the change is limited to apps/web/src/middleware.ts (Edge middleware routing decision).
+It adds no markup, style, copy or component. The learner-visible effect is that a protected
+route is no longer redirected to /login on a transient auth error; the page then renders its
+own existing identity-unavailable state, which this task does not change and which belongs to
+the page-level tasks that introduced it.
+
+Evidence instead: middleware-auth-gate-transient.test.ts calls the real middleware() with a
+NextRequest and checks status, Location header and the rotated session cookie for the
+retryable-error, throw, AuthSessionMissingError, no-error-null-user, signed-in and public-route cases.
+
+Scope note: the /admin guard is unchanged on purpose. With unknown identity it still goes to
+/login, because passing an unidentified request into the admin console is a different security
+decision from the learner protected-route gate this contract covers.

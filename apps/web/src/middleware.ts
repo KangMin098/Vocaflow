@@ -67,9 +67,20 @@ export async function middleware(request: NextRequest) {
     },
   )
 
-  const {
-    data: { user },
-  } = await supabase.auth.getUser()
+  // 신원을 **모르는 것**과 **로그인 안 한 것**을 가른다(T-0489). 세션이 없을 뿐(AuthSessionMissingError)이거나
+  // 오류가 없으면 비로그인이다. 그 밖의 인증 오류(일시적 네트워크 · 5xx)나 호출 자체의 throw 는 신원 미상 —
+  // 로그인한 학습자를 /login 으로 내쫓지 않고 통과시켜 페이지의 「신원 확인 불가」 상태가 뜨게 한다.
+  // 데이터는 여전히 RLS 가 막는다(여기서 여는 데이터 경로는 없다).
+  let user: Awaited<ReturnType<typeof supabase.auth.getUser>>['data']['user'] = null
+  let identityUnknown = false
+  try {
+    const { data, error } = await supabase.auth.getUser()
+    user = data?.user ?? null
+    if (!user && error && (error as { name?: unknown }).name !== 'AuthSessionMissingError') identityUnknown = true
+  } catch {
+    user = null
+    identityUnknown = true
+  }
 
   // 리다이렉트 응답에도 getUser 가 갱신/회전시킨 세션 쿠키를 반드시 실어 보낸다.
   //   (누락 시 토큰 회전이 리다이렉트와 겹치면 새 쿠키 유실 → 옛 refresh 토큰 무효 →
@@ -163,6 +174,8 @@ export async function middleware(request: NextRequest) {
   // 예전엔 페이지마다 손으로 붙인 getUser→redirect 뿐이라 48 중 32 라우트가 열려 있었다.
   // 도서·만화 카탈로그는 공개로 남긴다 (발견·SEO).
   if (!user && requiresAuth(pathname)) {
+    // 신원 미상이면 쿠키를 실은 통과 응답 — 페이지 가드가 신원 확인 불가 상태를 보인다.
+    if (identityUnknown) return response
     return toLogin()
   }
 
