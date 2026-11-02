@@ -8,6 +8,7 @@ import { BookOpen, Library } from 'lucide-react'
 import { Gwonjeom } from '@/components/ui/press/Gwonjeom';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { createClient } from '@/lib/supabase/server';
+import { BooksReadFailure } from './BooksReadRetry';
 
 export const metadata = {
   title: 'BookVault',
@@ -111,8 +112,14 @@ async function BookList() {
     .not('library_book_id', 'is', null)
     .order('updated_at', { ascending: false });
 
+  // 조회 실패는 빈 책장이 아니다(T-0431) — 제목은 남기되 모르는 수를 0 으로 보이지 않고, 명시적 다시 불러오기를 준다.
   if (error || !data) {
-    return <Empty message="책 정보를 불러올 수 없습니다" />;
+    return (
+      <>
+        <Hero stats={null} />
+        <BooksReadFailure />
+      </>
+    );
   }
 
   const bookMap = new Map<string, BookSummary>();
@@ -173,7 +180,7 @@ async function BookList() {
   if (books.length === 0) {
     return (
       <>
-        <Hero totalBooks={0} completedBooks={0} inProgressChapters={0} />
+        <Hero stats={{ totalBooks: 0, completedBooks: 0, inProgressChapters: 0 }} />
         <Empty message="아직 추가한 책이 없습니다" />
       </>
     );
@@ -191,11 +198,7 @@ async function BookList() {
 
   return (
     <>
-      <Hero
-        totalBooks={totalBooks}
-        completedBooks={completedBooks}
-        inProgressChapters={inProgressChapters}
-      />
+      <Hero stats={{ totalBooks, completedBooks, inProgressChapters }} />
 
       <ul role="list" className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {books.map((book) => (
@@ -208,14 +211,11 @@ async function BookList() {
   );
 }
 
+/** stats=null — 조회 실패(수를 모름). 통계 줄을 그리지 않는다. */
 function Hero({
-  totalBooks,
-  completedBooks,
-  inProgressChapters,
+  stats,
 }: {
-  totalBooks: number;
-  completedBooks: number;
-  inProgressChapters: number;
+  stats: { totalBooks: number; completedBooks: number; inProgressChapters: number } | null;
 }) {
   return (
     <header
@@ -240,11 +240,13 @@ function Hero({
           </p>
         </div>
 
-        <dl className="flex shrink-0 gap-4 md:gap-6">
-          <Stat label="총 권수" value={totalBooks} />
-          <Stat label="완독" value={completedBooks} highlight={completedBooks > 0} />
-          <Stat label="학습 중 장" value={inProgressChapters} />
-        </dl>
+        {stats && (
+          <dl className="flex shrink-0 gap-4 md:gap-6">
+            <Stat label="총 권수" value={stats.totalBooks} />
+            <Stat label="완독" value={stats.completedBooks} highlight={stats.completedBooks > 0} />
+            <Stat label="학습 중 장" value={stats.inProgressChapters} />
+          </dl>
+        )}
       </div>
     </header>
   );

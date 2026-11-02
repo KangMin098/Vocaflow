@@ -1,0 +1,47 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+◇ injected env (0) from ..\..\.env.local // tip: ⌘ override existing { override: true }
+◇ injected env (0) from .env.local // tip: ⌘ enable debugging { debug: true }
+
+[7m[1m[36m RUN [39m[22m[27m [36mv1.6.1[39m [90mD:/workspace/vocaflow-my-books-read/apps/web[39m
+
+ [33m❯[39m src/app/(main)/my/books/__tests__/books-read-failure.test.tsx [2m ([22m[2m5 tests[22m [2m|[22m [31m3 failed[39m[2m)[22m[90m 39[2mms[22m[39m
+[31m   [33m❯[31m src/app/(main)/my/books/__tests__/books-read-failure.test.tsx[2m > [22mBookVault read failure[2m > [22m(a) query error: alert + h1 + explicit retry, not the empty-shelf discover-only state[39m
+[31m     → expected '<div role="status" class="flex flex-c…' to contain 'role="alert"'[39m
+[31m   [33m❯[31m src/app/(main)/my/books/__tests__/books-read-failure.test.tsx[2m > [22mBookVault read failure[2m > [22m(b) null data without error: alert + h1 + explicit retry, not the empty-shelf discover-only state[39m
+[31m     → expected '<div role="status" class="flex flex-c…' to contain 'role="alert"'[39m
+[31m   [33m❯[31m src/app/(main)/my/books/__tests__/books-read-failure.test.tsx[2m > [22mBookVault read failure[2m > [22m(e) retry is a button that calls router.refresh exactly once per click (no auto retry)[39m
+[31m     → Failed to load url ../BooksReadRetry (resolved id: ../BooksReadRetry) in D:/workspace/vocaflow-my-books-read/apps/web/src/app/(main)/my/books/__tests__/books-read-failure.test.tsx. Does the file exist?[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[1m[7m Failed Tests 3 [27m[22m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/app/(main)/my/books/__tests__/books-read-failure.test.tsx[2m > [22mBookVault read failure[2m > [22m(a) query error: alert + h1 + explicit retry, not the empty-shelf discover-only state
+[31m[1m[7m FAIL [27m[22m[39m src/app/(main)/my/books/__tests__/books-read-failure.test.tsx[2m > [22mBookVault read failure[2m > [22m(b) null data without error: alert + h1 + explicit retry, not the empty-shelf discover-only state
+[31m[1mAssertionError[22m: expected '<div role="status" class="flex flex-c…' to contain 'role="alert"'[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- role="alert"[39m
+[31m+ <div role="status" class="flex flex-col gap-3 py-6 items-center text-center"><img src="/illustrations/tines/spot-empty-shelf.webp" alt="" class="w-[140px] select-none"/><h3 class="mt-1 break-keep font-serif font-[400] leading-[1.15] text-[var(--t1)] text-[24px] md:text-[28px]">책 정보를 불러올 수 없습니다</h3><div class="mt-2 flex flex-wrap gap-2 justify-center"><a class="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full px-5 font-display text-[14px] font-[700] tracking-[0.02em] no-underline transition-colors duration-[var(--dur-quick)] disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--p)] bg-[var(--p)] text-[var(--on-p)] hover:bg-[var(--ju)]" href="/library/books">Library에서 책 발견 →</a></div></div>[39m
+
+[36m [2m❯[22m src/app/(main)/my/books/__tests__/books-read-failure.test.tsx:[2m38:20[22m[39m
+    [90m 36| [39m    [34mit[39m([32m`[39m[36m${[39mname[36m}[39m[32m: alert + h1 + explicit retry, not the empty-shelf disc[39m…
+    [90m 37| [39m      [35mconst[39m html [33m=[39m [35mawait[39m [34mrenderList[39m(r)
+    [90m 38| [39m      [34mexpect[39m(html)[33m.[39m[34mtoContain[39m([32m'role="alert"'[39m)
+    [90m   | [39m                   [31m^[39m
+    [90m 39| [39m      [34mexpect[39m(html)[33m.[39mnot[33m.[39m[34mtoContain[39m([32m'role="status"'[39m)
+    [90m 40| [39m      [34mexpect[39m(html)[33m.[39mnot[33m.[39m[34mtoContain[39m([32m'spot-empty-shelf'[39m)
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/app/(main)/my/books/__tests__/books-read-failure.test.tsx[2m > [22mBookVault read failure[2m > [22m(e) retry is a button that calls router.refresh exactly once per click (no auto retry)
+[31m[1mError[22m: Failed to load url ../BooksReadRetry (resolved id: ../BooksReadRetry) in D:/workspace/vocaflow-my-books-read/apps/web/src/app/(main)/my/books/__tests__/books-read-failure.test.tsx. Does the file exist?[39m
+[90m [2m❯[22m loadAndTransform ../../../Vocaflow-main-serving/node_modules/.pnpm/vite@5.4.21_@types+node@20.19.39_terser@5.51.2/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:[2m51969:17[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯[22m[39m
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m3 failed[39m[22m[2m | [22m[1m[32m2 passed[39m[22m[90m (5)[39m
+[2m   Start at [22m 17:32:34
+[2m   Duration [22m 920ms[2m (transform 86ms, setup 0ms, collect 255ms, tests 39ms, environment 0ms, prepare 127ms)[22m
+

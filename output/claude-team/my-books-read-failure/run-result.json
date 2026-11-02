@@ -1,0 +1,469 @@
+{
+  "origin": "file://",
+  "checks": {
+    "render": [
+      {
+        "ok": true,
+        "d": {
+          "width": 1280,
+          "m": {
+            "h1": "내 책장",
+            "h1Count": 1,
+            "title": "내 책장을 불러오지 못했어요",
+            "body": "추가한 책과 진도 기록은 그대로예요. 잠시 뒤 다시 불러와 주세요.",
+            "statusRole": false,
+            "stats": false,
+            "emptyCta": false,
+            "btnType": "button",
+            "btnH": 44,
+            "btnW": 130.890625,
+            "linkH": 44,
+            "linkHref": "/library/books",
+            "imgSrcEnds": "spot-error.webp",
+            "imgLoaded": true,
+            "btnBg": "rgb(15, 37, 64)",
+            "btnColor": "rgb(255, 255, 255)",
+            "titleFont": "ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+            "scrollW": 1280,
+            "clientW": 1280,
+            "h1Bottom": 120.5,
+            "alertTop": 188.25,
+            "breakKeep": "keep-all",
+            "serifRef": "ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\""
+          },
+          "errors": []
+        }
+      },
+      {
+        "ok": true,
+        "d": {
+          "width": 1440,
+          "m": {
+            "h1": "내 책장",
+            "h1Count": 1,
+            "title": "내 책장을 불러오지 못했어요",
+            "body": "추가한 책과 진도 기록은 그대로예요. 잠시 뒤 다시 불러와 주세요.",
+            "statusRole": false,
+            "stats": false,
+            "emptyCta": false,
+            "btnType": "button",
+            "btnH": 44,
+            "btnW": 130.890625,
+            "linkH": 44,
+            "linkHref": "/library/books",
+            "imgSrcEnds": "spot-error.webp",
+            "imgLoaded": true,
+            "btnBg": "rgb(15, 37, 64)",
+            "btnColor": "rgb(255, 255, 255)",
+            "titleFont": "ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+            "scrollW": 1440,
+            "clientW": 1440,
+            "h1Bottom": 120.5,
+            "alertTop": 188.25,
+            "breakKeep": "keep-all",
+            "serifRef": "ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\""
+          },
+          "errors": []
+        }
+      }
+    ],
+    "states": [
+      {
+        "ok": true,
+        "d": {
+          "width": 1280,
+          "m": {
+            "h1": "내 책장",
+            "h1Count": 1,
+            "title": "내 책장을 불러오지 못했어요",
+            "body": "추가한 책과 진도 기록은 그대로예요. 잠시 뒤 다시 불러와 주세요.",
+            "statusRole": false,
+            "stats": false,
+            "emptyCta": false,
+            "btnType": "button",
+            "btnH": 44,
+            "btnW": 130.890625,
+            "linkH": 44,
+            "linkHref": "/library/books",
+            "imgSrcEnds": "spot-error.webp",
+            "imgLoaded": true,
+            "btnBg": "rgb(15, 37, 64)",
+            "btnColor": "rgb(255, 255, 255)",
+            "titleFont": "ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+            "scrollW": 1280,
+            "clientW": 1280,
+            "h1Bottom": 120.5,
+            "alertTop": 188.25,
+            "breakKeep": "keep-all",
+            "serifRef": "ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\""
+          }
+        }
+      },
+      {
+        "ok": true,
+        "d": {
+          "width": 1440,
+          "m": {
+            "h1": "내 책장",
+            "h1Count": 1,
+            "title": "내 책장을 불러오지 못했어요",
+            "body": "추가한 책과 진도 기록은 그대로예요. 잠시 뒤 다시 불러와 주세요.",
+            "statusRole": false,
+            "stats": false,
+            "emptyCta": false,
+            "btnType": "button",
+            "btnH": 44,
+            "btnW": 130.890625,
+            "linkH": 44,
+            "linkHref": "/library/books",
+            "imgSrcEnds": "spot-error.webp",
+            "imgLoaded": true,
+            "btnBg": "rgb(15, 37, 64)",
+            "btnColor": "rgb(255, 255, 255)",
+            "titleFont": "ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+            "scrollW": 1440,
+            "clientW": 1440,
+            "h1Bottom": 120.5,
+            "alertTop": 188.25,
+            "breakKeep": "keep-all",
+            "serifRef": "ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\""
+          }
+        }
+      }
+    ],
+    "layout_pc": [
+      {
+        "ok": true,
+        "d": {
+          "width": 1280,
+          "m": {
+            "h1": "내 책장",
+            "h1Count": 1,
+            "title": "내 책장을 불러오지 못했어요",
+            "body": "추가한 책과 진도 기록은 그대로예요. 잠시 뒤 다시 불러와 주세요.",
+            "statusRole": false,
+            "stats": false,
+            "emptyCta": false,
+            "btnType": "button",
+            "btnH": 44,
+            "btnW": 130.890625,
+            "linkH": 44,
+            "linkHref": "/library/books",
+            "imgSrcEnds": "spot-error.webp",
+            "imgLoaded": true,
+            "btnBg": "rgb(15, 37, 64)",
+            "btnColor": "rgb(255, 255, 255)",
+            "titleFont": "ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+            "scrollW": 1280,
+            "clientW": 1280,
+            "h1Bottom": 120.5,
+            "alertTop": 188.25,
+            "breakKeep": "keep-all",
+            "serifRef": "ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\""
+          }
+        }
+      },
+      {
+        "ok": true,
+        "d": {
+          "width": 1440,
+          "m": {
+            "h1": "내 책장",
+            "h1Count": 1,
+            "title": "내 책장을 불러오지 못했어요",
+            "body": "추가한 책과 진도 기록은 그대로예요. 잠시 뒤 다시 불러와 주세요.",
+            "statusRole": false,
+            "stats": false,
+            "emptyCta": false,
+            "btnType": "button",
+            "btnH": 44,
+            "btnW": 130.890625,
+            "linkH": 44,
+            "linkHref": "/library/books",
+            "imgSrcEnds": "spot-error.webp",
+            "imgLoaded": true,
+            "btnBg": "rgb(15, 37, 64)",
+            "btnColor": "rgb(255, 255, 255)",
+            "titleFont": "ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+            "scrollW": 1440,
+            "clientW": 1440,
+            "h1Bottom": 120.5,
+            "alertTop": 188.25,
+            "breakKeep": "keep-all",
+            "serifRef": "ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\""
+          }
+        }
+      }
+    ],
+    "readability_hierarchy": [
+      {
+        "ok": true,
+        "d": {
+          "width": 1280,
+          "m": {
+            "h1": "내 책장",
+            "h1Count": 1,
+            "title": "내 책장을 불러오지 못했어요",
+            "body": "추가한 책과 진도 기록은 그대로예요. 잠시 뒤 다시 불러와 주세요.",
+            "statusRole": false,
+            "stats": false,
+            "emptyCta": false,
+            "btnType": "button",
+            "btnH": 44,
+            "btnW": 130.890625,
+            "linkH": 44,
+            "linkHref": "/library/books",
+            "imgSrcEnds": "spot-error.webp",
+            "imgLoaded": true,
+            "btnBg": "rgb(15, 37, 64)",
+            "btnColor": "rgb(255, 255, 255)",
+            "titleFont": "ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+            "scrollW": 1280,
+            "clientW": 1280,
+            "h1Bottom": 120.5,
+            "alertTop": 188.25,
+            "breakKeep": "keep-all",
+            "serifRef": "ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\""
+          }
+        }
+      },
+      {
+        "ok": true,
+        "d": {
+          "width": 1440,
+          "m": {
+            "h1": "내 책장",
+            "h1Count": 1,
+            "title": "내 책장을 불러오지 못했어요",
+            "body": "추가한 책과 진도 기록은 그대로예요. 잠시 뒤 다시 불러와 주세요.",
+            "statusRole": false,
+            "stats": false,
+            "emptyCta": false,
+            "btnType": "button",
+            "btnH": 44,
+            "btnW": 130.890625,
+            "linkH": 44,
+            "linkHref": "/library/books",
+            "imgSrcEnds": "spot-error.webp",
+            "imgLoaded": true,
+            "btnBg": "rgb(15, 37, 64)",
+            "btnColor": "rgb(255, 255, 255)",
+            "titleFont": "ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+            "scrollW": 1440,
+            "clientW": 1440,
+            "h1Bottom": 120.5,
+            "alertTop": 188.25,
+            "breakKeep": "keep-all",
+            "serifRef": "ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\""
+          }
+        }
+      }
+    ],
+    "design_system": [
+      {
+        "ok": true,
+        "d": {
+          "width": 1280,
+          "m": {
+            "h1": "내 책장",
+            "h1Count": 1,
+            "title": "내 책장을 불러오지 못했어요",
+            "body": "추가한 책과 진도 기록은 그대로예요. 잠시 뒤 다시 불러와 주세요.",
+            "statusRole": false,
+            "stats": false,
+            "emptyCta": false,
+            "btnType": "button",
+            "btnH": 44,
+            "btnW": 130.890625,
+            "linkH": 44,
+            "linkHref": "/library/books",
+            "imgSrcEnds": "spot-error.webp",
+            "imgLoaded": true,
+            "btnBg": "rgb(15, 37, 64)",
+            "btnColor": "rgb(255, 255, 255)",
+            "titleFont": "ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+            "scrollW": 1280,
+            "clientW": 1280,
+            "h1Bottom": 120.5,
+            "alertTop": 188.25,
+            "breakKeep": "keep-all",
+            "serifRef": "ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\""
+          },
+          "tok": [
+            "rgb(15, 37, 64)",
+            "rgb(255, 255, 255)"
+          ]
+        }
+      },
+      {
+        "ok": true,
+        "d": {
+          "width": 1440,
+          "m": {
+            "h1": "내 책장",
+            "h1Count": 1,
+            "title": "내 책장을 불러오지 못했어요",
+            "body": "추가한 책과 진도 기록은 그대로예요. 잠시 뒤 다시 불러와 주세요.",
+            "statusRole": false,
+            "stats": false,
+            "emptyCta": false,
+            "btnType": "button",
+            "btnH": 44,
+            "btnW": 130.890625,
+            "linkH": 44,
+            "linkHref": "/library/books",
+            "imgSrcEnds": "spot-error.webp",
+            "imgLoaded": true,
+            "btnBg": "rgb(15, 37, 64)",
+            "btnColor": "rgb(255, 255, 255)",
+            "titleFont": "ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+            "scrollW": 1440,
+            "clientW": 1440,
+            "h1Bottom": 120.5,
+            "alertTop": 188.25,
+            "breakKeep": "keep-all",
+            "serifRef": "ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\""
+          },
+          "tok": [
+            "rgb(15, 37, 64)",
+            "rgb(255, 255, 255)"
+          ]
+        }
+      }
+    ],
+    "accessibility": [
+      {
+        "ok": true,
+        "d": {
+          "width": 1280,
+          "reached": {
+            "shadow": "none",
+            "outline": "solid",
+            "h": 44
+          }
+        }
+      },
+      {
+        "ok": true,
+        "d": {
+          "width": 1440,
+          "reached": {
+            "shadow": "none",
+            "outline": "solid",
+            "h": 44
+          }
+        }
+      }
+    ],
+    "journey_interaction": [
+      {
+        "ok": true,
+        "d": {
+          "width": 1280,
+          "before": {
+            "refresh": 0,
+            "reads": 1
+          },
+          "after": {
+            "refresh": 2,
+            "reads": 1
+          }
+        }
+      },
+      {
+        "ok": true,
+        "d": {
+          "width": 1440,
+          "before": {
+            "refresh": 0,
+            "reads": 1
+          },
+          "after": {
+            "refresh": 2,
+            "reads": 1
+          }
+        }
+      }
+    ],
+    "visual_regression": [
+      {
+        "ok": true,
+        "d": {
+          "width": 1280,
+          "e": {
+            "stats": true,
+            "cta": true,
+            "alert": false,
+            "img": "spot-empty-shelf.webp"
+          }
+        }
+      },
+      {
+        "ok": true,
+        "d": {
+          "width": 1440,
+          "e": {
+            "stats": true,
+            "cta": true,
+            "alert": false,
+            "img": "spot-empty-shelf.webp"
+          }
+        }
+      }
+    ]
+  },
+  "widths": {
+    "1280": {
+      "h1": "내 책장",
+      "h1Count": 1,
+      "title": "내 책장을 불러오지 못했어요",
+      "body": "추가한 책과 진도 기록은 그대로예요. 잠시 뒤 다시 불러와 주세요.",
+      "statusRole": false,
+      "stats": false,
+      "emptyCta": false,
+      "btnType": "button",
+      "btnH": 44,
+      "btnW": 130.890625,
+      "linkH": 44,
+      "linkHref": "/library/books",
+      "imgSrcEnds": "spot-error.webp",
+      "imgLoaded": true,
+      "btnBg": "rgb(15, 37, 64)",
+      "btnColor": "rgb(255, 255, 255)",
+      "titleFont": "ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+      "scrollW": 1280,
+      "clientW": 1280,
+      "h1Bottom": 120.5,
+      "alertTop": 188.25,
+      "breakKeep": "keep-all",
+      "serifRef": "ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\""
+    },
+    "1440": {
+      "h1": "내 책장",
+      "h1Count": 1,
+      "title": "내 책장을 불러오지 못했어요",
+      "body": "추가한 책과 진도 기록은 그대로예요. 잠시 뒤 다시 불러와 주세요.",
+      "statusRole": false,
+      "stats": false,
+      "emptyCta": false,
+      "btnType": "button",
+      "btnH": 44,
+      "btnW": 130.890625,
+      "linkH": 44,
+      "linkHref": "/library/books",
+      "imgSrcEnds": "spot-error.webp",
+      "imgLoaded": true,
+      "btnBg": "rgb(15, 37, 64)",
+      "btnColor": "rgb(255, 255, 255)",
+      "titleFont": "ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+      "scrollW": 1440,
+      "clientW": 1440,
+      "h1Bottom": 120.5,
+      "alertTop": 188.25,
+      "breakKeep": "keep-all",
+      "serifRef": "ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\""
+    }
+  },
+  "fail": [],
+  "pass": true
+}
