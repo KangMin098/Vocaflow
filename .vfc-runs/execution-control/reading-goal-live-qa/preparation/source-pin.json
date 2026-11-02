@@ -1,0 +1,61 @@
+{
+  "$comment": "T-0384 최종 원본 고정 — main c9c5f154 의 blob(T-0381 · T-0382 포함, 17개 모두 f276ccf0 · be66f7b5 와 같은 blob). provisional=false 는 **원본 고정에만** 해당한다. 패킷은 실제 승인(live grant)이 생기기 전까지 runnable=false — runner 는 runnable=false 면 드라이버를 만들지 않는다.",
+  "contract": "R0-READING-GOAL-LIVE-QA-PREP-20261102 v1",
+  "commit": "c9c5f154876caec2065a247ff2e756e5dde01a1c",
+  "status": "MAIN_PINNED_AWAITING_LIVE_GRANT",
+  "runnable": false,
+  "provisional": false,
+  "hash_basis": "git blob content at commit (git show <commit>:<path> | sha256)",
+  "files": {
+    "apps/web/src/app/(main)/library/scripts/page.tsx": "36a1470d8f9d494544e18a40f60e78fe4e6e32b31e57102f25473c3d6139eb6c",
+    "apps/web/src/app/(main)/library/scripts/actions.ts": "7cf188f0f3b69396d3d92104ed9e9c48db0fdbe6245d0d7261de139c12566f43",
+    "apps/web/src/components/library/browse/SavedReadingGoalsEntry.tsx": "00c9d1ef2bd43978b89724e4779dc3cf9b06349b951b19908b710939ef8d5f3d",
+    "apps/web/src/components/library/browse/SavedReadingGoals.tsx": "d6d8e7c6776ac832d36904e87902581dc2c01f675df0a2fd5fea044a47b193fd",
+    "apps/web/src/lib/learner/reading-goal-repository.server.ts": "a793a3cbafc8ca12da3f15d31c109a15e4eac037a444a8a2755fdfaaa28dc7cd",
+    "apps/web/src/lib/learner/reading-goals/types.ts": "cf81f01b58296d0cd030e926d53c1cf666bbe3683fdf34000ad262f8fd1b0638",
+    "apps/web/src/lib/learner/reading-goals/controller.ts": "79a65abd4a4930bad290f2cf70e9c3c11c8320af559244f2fa545e8941bb1a3f",
+    "apps/web/src/lib/learner/reading-goals/validation.ts": "6894f5e831f12c30e9a83e640079199834aacce8ba21b6d10dcb1a15c226b9de",
+    "apps/web/src/lib/learner/reading-goals/template.ts": "00dba93df979b8c676bf7f149b803c9f3f3562992babd481317256c6789d2a31",
+    "supabase/migrations/20261101235535_r0_reading_goal_revision.sql": "11ac517186b7ab2b804c85987fc595f70bf8eef707980afb9cdb2f747088e9cb",
+    "apps/web/src/components/layout/ScreenViewTracker.tsx": "942f679069cc17ce5f0d25cf1b526618367c2b1fd37ff863a47f8d79c3566013",
+    "apps/web/src/lib/analytics/client.ts": "29f4aa0611a7ec7cdc769a5d69a3e16d25ce4eb39add307416d19ed10f88a681",
+    "apps/web/src/middleware.ts": "c5cd06c6e60a146438e16679d7db22ca0cb9a6c4a7df84f4467ad8490aa813e9",
+    "apps/web/src/app/(main)/layout.tsx": "ab27f6bfb7fc0e4fb6b12c7fcda100e745d16843b852c7de29892886c1270fd8",
+    "apps/web/src/app/(auth)/login/page.tsx": "7e678416af16c3ab4e932b3d457df12c70f9aec674dbe66f2ac55a471afbfdca",
+    "apps/web/tests/e2e/utils/auth.ts": "ec1a7dde1b1418781c059ff0d6a94a4642b025bb8e7fffa92138f5e6f3576df0",
+    "apps/web/src/lib/supabase/server.ts": "a812e2329989b927c85457b464562681a304d1a0d6d4833cc85e784ad35deeaa"
+  },
+  "required": [
+    "apps/web/src/app/(main)/library/scripts/actions.ts",
+    "apps/web/src/components/library/browse/SavedReadingGoalsEntry.tsx",
+    "apps/web/src/lib/learner/reading-goal-repository.server.ts"
+  ],
+  "bindings": {
+    "route": "/library/scripts — page.tsx renders <SavedReadingGoalsEntry viewer={goalViewer} /> (getUser once per render; unavailable ≠ signed_out)",
+    "adapter": "SavedReadingGoalsEntry.readingGoalActionsPort → actions.ts loadReadingGoalsAction(expectedOwnerId) · appendReadingGoalAction(expectedOwnerId, req) · readingGoalStatusAction(expectedOwnerId, requestKey) → createReadingGoalRepository() per call (cookie-bound server client, getUser, owner compare, one RPC)",
+    "action_ids": "action-entry labels of the recorded installed Next (next_version_installed) (/* __next_internal_action_entry_do_not_use__ {\"<id>\":\"<exportName>\"} */, escaped or plain) in the served build: server page.js = static chunk page.js = server-reference-manifest node[id].workers ⊇ app/(main)/library/scripts/page; exactly one id per export name, else STOP (lib/server-proof.mjs)",
+    "selectors": "section[data-reading-goals] · button 「이 목표 저장하기」 → group 「목표 저장 확인」 button 「저장」 · 「잠시 멈추기」 · 「다시 시작하기」 · ul[aria-label=\"목표\"] > li (SavedReadingGoals.tsx d6d8e7c6)",
+    "login": "tests/e2e/utils/auth.ts attemptLogin form selectors (input[type=email|password], button[type=submit]); no retry, no storage-state reuse; /login?next=/library/scripts",
+    "schema": "schema-from-migration.json + historical Root receipts after.json (taken_at 2026-11-01T23:56:34.567107+00:00) and migration-binding.json (main_integration_checked_at 2026-11-02T00:44:24.983762+00:00) — historical, not fresh DB state",
+    "served_source": "R3 approach (T-0374/T-0383): server receipt (wx) + RECEIPT_PROCESS_OWNS_PORT + inline-sourcemap attestation of page/actions/Entry/SavedReadingGoals/repository against these pins",
+    "server_start": "start-server.mjs — narrow adaptation of the accepted R3 start-server.pilot.mjs (isolated checkout at this commit, fresh .next-pilot-trial-link-<8hex>, owned tsconfig selector, port 3321, receipt wx); lib/pilot-tsconfig-owned.mjs is the R3 packet copy byte-identical (sha256 1d40f84a69537991d07500cd688d33c68a978f992f8c57baf44d9a79283c19b1)"
+  },
+  "unresolved_bindings": [
+    "live grant (user approval bound to execution SHA · PACKET · scope)",
+    "isolated source checkout at this commit for start-server (VFC_QA_SOURCE_ROOT) — operator step, not created in preparation"
+  ],
+  "frozen_branch_commits": {
+    "T-0382": "f276ccf0336b18c2a10465c2c5a64308be0feef0",
+    "T-0382_merge_in_main": "33182b8d",
+    "T-0381": "d738c146600e95969dc183a84a6946ff3b526cbc",
+    "previous_main_pin": "be66f7b585dcb1198c67872238045a42ab1cf266"
+  },
+  "next_version_installed": {
+    "version": "14.2.35",
+    "observed_in": [
+      "D:/workspace/Vocaflow-main-serving/apps/web/node_modules/next/package.json",
+      "D:/workspace/Vocaflow-pilot-c/apps/web/node_modules/next/package.json"
+    ],
+    "note": "recorded from the installed package, dependencies unchanged; start-server and server proof STOP if the serving checkout differs"
+  }
+}
