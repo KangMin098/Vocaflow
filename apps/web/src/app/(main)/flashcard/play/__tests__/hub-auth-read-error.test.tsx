@@ -1,21 +1,24 @@
 // apps/web/src/app/(main)/flashcard/play/__tests__/hub-auth-read-error.test.tsx
 // T-0395 — 일반 진입(/flashcard/play, 범위 없음)에서 로그인 조회가 **실패**한 것을 「로그인이 필요해요」로 위장하지 않는다.
-//   조회 오류 → 같은 범위(limit · from)로 다시 여는 안내 · 단어 조회 0회.
-//   진짜 미로그인(오류 없음) · 빈 큐 · 정상 세션은 그대로.
+//   조회 오류(AuthSessionMissingError 가 아닌 오류) · 조회 예외 → 같은 범위(limit · from)로 다시 여는 안내 · 단어 조회 0회.
+//   세션 없음(AuthSessionMissingError) · 확정 미로그인 · 빈 큐 · 정상 세션은 그대로. owned 경로 회귀는 owned-set-page.test.tsx.
 // 대역: @/lib/supabase/server 의 getUser(user · error 통제) · 단어 조회 · 세션 구성 요소. 실제 Auth/DB 없음.
 import type { ReactElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { StoryAuthSourceContext, type StoryAuthSource } from '@/components/library/story/use-story-auth-guard'
 
-const controlled = vi.hoisted(() => ({ user: 'learner-a' as string | null, authError: false, due: [] as Array<{ id: string }>, dueCalls: 0 }))
+const controlled = vi.hoisted(() => ({ user: 'learner-a' as string | null, authError: false, errorName: 'AuthApiError', throws: false, due: [] as Array<{ id: string }>, dueCalls: 0 }))
 vi.mock('@/lib/supabase/server', () => ({
   createClient: async () => ({
     auth: {
-      getUser: async () => ({
-        data: { user: controlled.user ? { id: controlled.user } : null },
-        error: controlled.authError ? { message: 'controlled auth read failure' } : null,
-      }),
+      getUser: async () => {
+        if (controlled.throws) throw new Error('controlled getUser rejection')
+        return {
+          data: { user: controlled.user ? { id: controlled.user } : null },
+          error: controlled.authError ? { name: controlled.errorName, message: 'controlled auth read failure' } : null,
+        }
+      },
     },
   }),
 }))
@@ -36,7 +39,7 @@ const render = (el: ReactElement, known: string | undefined = 'learner-a') =>
   renderToStaticMarkup(<StoryAuthSourceContext.Provider value={source(known)}>{el}</StoryAuthSourceContext.Provider>)
 const hrefs = (html: string) => [...html.matchAll(/href="([^"]+)"/g)].map((m) => m[1].replaceAll('&amp;', '&'))
 
-beforeEach(() => { controlled.user = 'learner-a'; controlled.authError = false; controlled.due = []; controlled.dueCalls = 0 })
+beforeEach(() => { controlled.user = 'learner-a'; controlled.authError = false; controlled.errorName = 'AuthApiError'; controlled.throws = false; controlled.due = []; controlled.dueCalls = 0 })
 
 describe('일반 진입 — 로그인 조회 실패는 로그인 필요가 아니다', () => {
   it('조회 오류(user=null): 로그인 안내 없이 같은 범위 다시 열기, 단어 조회 0회', async () => {
@@ -60,16 +63,35 @@ describe('일반 진입 — 로그인 조회 실패는 로그인 필요가 아�
     expect(controlled.dueCalls).toBe(0)
   })
 
-  it('다시 열기 주소는 외부 from 을 싣지 않는다', async () => {
+  it('getUser 가 예외로 끝나도(rejected) 다시 열기, 단어 조회 0회', async () => {
+    controlled.throws = true
+    const html = render(await FlashcardPlayPage({ searchParams: { limit: '20' } }), undefined)
+    expect(html).toContain('flashcard-hub-unavailable')
+    expect(html).not.toContain('로그인이 필요해요')
+    expect(hrefs(html)).toContain('/flashcard/play?limit=20')
+    expect(controlled.dueCalls).toBe(0)
+  })
+
+  it.each(['https://evil.example', '//evil.example', '/\\evil.example', '%2F%2Fevil.example', 'javascript:alert(1)'])('다시 열기 · 돌아가기 주소는 빠져나가는 from(%s)을 싣지 않는다', async (from) => {
     controlled.user = null
     controlled.authError = true
-    const html = render(await FlashcardPlayPage({ searchParams: { limit: '10', from: 'https://evil.example' } }), undefined)
-    expect(hrefs(html).some((h) => h.includes('evil.example'))).toBe(false)
+    const html = render(await FlashcardPlayPage({ searchParams: { limit: '10', from } }), undefined)
+    expect(hrefs(html).some((h) => /evil\.example|javascript:/i.test(h))).toBe(false)
     expect(hrefs(html)).toContain('/flashcard/play?limit=10')
   })
 })
 
 describe('회귀 — 오류가 아닌 경우는 그대로', () => {
+  it('세션 없음(AuthSessionMissingError) = 확정 손님: 기존 로그인 안내, 단어 조회 0회', async () => {
+    controlled.user = null
+    controlled.authError = true
+    controlled.errorName = 'AuthSessionMissingError'
+    const html = render(await FlashcardPlayPage({ searchParams: { limit: '20' } }), undefined)
+    expect(html).toContain('로그인이 필요해요')
+    expect(html).not.toContain('flashcard-hub-unavailable')
+    expect(controlled.dueCalls).toBe(0)
+  })
+
   it('진짜 미로그인(오류 없음): 기존 로그인 안내', async () => {
     controlled.user = null
     const html = render(await FlashcardPlayPage({ searchParams: { limit: '20' } }), undefined)

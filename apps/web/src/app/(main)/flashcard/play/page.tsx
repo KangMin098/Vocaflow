@@ -121,14 +121,20 @@ export default async function FlashcardPlayPage({ searchParams }: PageProps) {
 
   // 일반 진입 (hub) — 사용자 SRS 큐의 due 단어 (실데이터)
   const client = (await createClient()) as unknown as SupabaseClient<Database>
+  // 로그인 조회 **실패**는 「로그인 안 됨」이 아니다 — 로그인 안내로 내보내면 로그인한 학습자가 이유 없이 쫓겨난다.
+  // 같은 범위(limit · from)로 다시 여는 길만 준다. 조회가 실패했으면 함께 온 user 도 믿지 않고 단어를 읽지 않는다.
+  // 세션이 없을 뿐(AuthSessionMissingError)이면 기존 비로그인 흐름이다(저장소 공통 판정 — scriptquiz/hub-state · record-score 와 같다).
+  let identity: Awaited<ReturnType<typeof client.auth.getUser>>
+  try {
+    identity = await client.auth.getUser()
+  } catch {
+    return <HubUnavailable retryHref={reopenHref} backHref={backHref} />
+  }
   const {
     data: { user },
     error: authError,
-  } = await client.auth.getUser()
-
-  // 로그인 조회 **실패**는 「로그인 안 됨」이 아니다 — 로그인 안내로 내보내면 로그인한 학습자가 이유 없이 쫓겨난다.
-  // 같은 범위(limit · from)로 다시 여는 길만 준다. 조회가 실패했으면 함께 온 user 도 믿지 않고 단어를 읽지 않는다.
-  if (authError) return <HubUnavailable retryHref={reopenHref} backHref={backHref} />
+  } = identity
+  if (authError && authError.name !== 'AuthSessionMissingError') return <HubUnavailable retryHref={reopenHref} backHref={backHref} />
   if (!user) return <HubEmpty reason="auth" />
 
   const all = await fetchDueFlashcardWords(client, user.id)

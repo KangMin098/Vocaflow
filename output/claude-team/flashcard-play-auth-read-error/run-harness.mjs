@@ -43,7 +43,7 @@ export async function renderScenario(s) {
   return { html: renderToStaticMarkup(el), dueCalls: globalThis.__dueCalls }
 }`
 const shims = {
-  '@/lib/supabase/server': `export async function createClient() { return { auth: { getUser: async () => ({ data: { user: globalThis.__auth.user ? { id: globalThis.__auth.user } : null }, error: globalThis.__auth.error ? { message: 'harness auth read failure' } : null }) } } }`,
+  '@/lib/supabase/server': `export async function createClient() { return { auth: { getUser: async () => { if (globalThis.__auth.throws) throw new Error('harness getUser rejection'); return { data: { user: globalThis.__auth.user ? { id: globalThis.__auth.user } : null }, error: globalThis.__auth.error ? { name: globalThis.__auth.errorName ?? 'AuthApiError', message: 'harness auth read failure' } : null } } } } }`,
   '@/lib/flashcard/hub-words': `export async function fetchDueFlashcardWords() { globalThis.__dueCalls++; return [] }
 export async function adaptPersonalFlashcardRows() { return [] }`,
   '@/lib/flashcard/scoped-words': `export async function fetchScopedFlashcardWords() { return null }`,
@@ -73,7 +73,9 @@ try { mod = await import(pathToFileURL(serverJs).href) } finally { fs.rmSync(ser
 const scenarios = {
   'auth-error': { user: null, error: true, searchParams: { limit: '20', from: '/wordvault' } },
   'auth-error-no-from': { user: null, error: true, searchParams: { limit: '20' } },
+  'auth-throw': { user: null, throws: true, searchParams: { limit: '20', from: '/wordvault' } },
   'signed-out': { user: null, error: false, searchParams: { limit: '20' } },
+  'session-missing': { user: null, error: true, errorName: 'AuthSessionMissingError', searchParams: { limit: '20' } },
 }
 const rendered = {}
 for (const [k, s] of Object.entries(scenarios)) rendered[k] = await mod.renderScenario(s)
@@ -99,14 +101,14 @@ for (const width of [1280, 1440]) {
   const errors = []
   page.on('pageerror', (e) => errors.push(String(e)))
   const shots = []
-  for (const k of ['auth-error', 'auth-error-no-from', 'signed-out']) {
+  for (const k of Object.keys(scenarios)) {
     await page.goto(BASE + `${k}.html`)
     const text = await page.locator('main').innerText()
-    if (k.startsWith('auth-error')) {
+    if (k.startsWith('auth-')) {
       check(`${width} ${k}: not login-required`, !text.includes('로그인이 필요해요') && (await page.locator('a[href^="/login"]').count()) === 0, text.slice(0, 120))
       check(`${width} ${k}: dueCalls 0`, rendered[k].dueCalls === 0, rendered[k].dueCalls)
       const retryHref = await page.getByTestId('flashcard-hub-retry').getAttribute('href')
-      check(`${width} ${k}: retry keeps scope`, k === 'auth-error' ? retryHref === '/flashcard/play?limit=20&from=%2Fwordvault' : retryHref === '/flashcard/play?limit=20', retryHref)
+      check(`${width} ${k}: retry keeps scope`, k !== 'auth-error-no-from' ? retryHref === '/flashcard/play?limit=20&from=%2Fwordvault' : retryHref === '/flashcard/play?limit=20', retryHref)
       await page.focus('#before')
       const seen = []
       for (let i = 0; i < 2; i++) {
@@ -117,13 +119,13 @@ for (const width of [1280, 1440]) {
         }))
       }
       const focusOk = (f) => f.h >= 44 && f.w >= 44 && ((f.ring && f.ring !== 'none') || !f.outline.startsWith('none'))
-      check(`${width} ${k}: Tab order retry -> return, 44px, visible focus`, seen[0].text === '다시 열기' && seen[1].href === (k === 'auth-error' ? '/wordvault' : '/flashcard') && seen.every(focusOk), seen)
+      check(`${width} ${k}: Tab order retry -> return, 44px, visible focus`, seen[0].text === '다시 열기' && seen[1].href === (k !== 'auth-error-no-from' ? '/wordvault' : '/flashcard') && seen.every(focusOk), seen)
       const ov = await page.evaluate(() => ({ doc: document.documentElement.scrollWidth, vw: innerWidth }))
       check(`${width} ${k}: no horizontal overflow`, ov.doc <= ov.vw, ov)
       // 초점이 다시 열기에 있는 상태로 찍는다
       await page.focus('#before'); await page.keyboard.press('Tab')
     } else {
-      check(`${width} signed-out (no error): login-required unchanged`, text.includes('로그인이 필요해요') && (await page.getByTestId('flashcard-hub-unavailable').count()) === 0, text.slice(0, 120))
+      check(`${width} ${k}: login-required unchanged, dueCalls 0`, text.includes('로그인이 필요해요') && (await page.getByTestId('flashcard-hub-unavailable').count()) === 0 && rendered[k].dueCalls === 0, text.slice(0, 120))
     }
     const f = path.join(HERE, `pc-${width}-${k}.png`)
     await page.screenshot({ path: f, fullPage: true })
@@ -141,7 +143,7 @@ const out = {
   render: 'actual FlashcardPlayPage server component rendered in node (renderToStaticMarkup), actual app CSS',
   sources: { 'src/app/(main)/flashcard/play/page.tsx': sha(fs.readFileSync(path.join(WEB, 'src/app/(main)/flashcard/play/page.tsx'))) },
   checks, pass: checks.filter((c) => c.ok).length, fail: checks.filter((c) => !c.ok).length, pc,
-  not_run: ['real Supabase auth read failure', 'Next.js request pipeline / middleware', 'client hydration of the page (static server HTML only)'],
+  not_run: ['real Supabase Auth (getUser) and DB — controlled doubles only', 'Next.js request pipeline / middleware', 'client hydration of the page (static server HTML only)'],
 }
 fs.writeFileSync(path.join(HERE, 'run-result.json'), JSON.stringify(out, null, 2))
 console.log(JSON.stringify({ pass: out.pass, fail: out.fail, failed: checks.filter((c) => !c.ok) }, null, 1))

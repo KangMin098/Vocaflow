@@ -1,19 +1,29 @@
 [33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
-◇ injected env (0) from ..\..\.env.local // tip: ◈ encrypted .env [www.dotenvx.com]
+◇ injected env (0) from ..\..\.env.local // tip: ⌘ enable debugging { debug: true }
 ◇ injected env (0) from .env.local // tip: ⌘ override existing { override: true }
 
 [7m[1m[36m RUN [39m[22m[27m [36mv1.6.1[39m [90mD:/workspace/Vocaflow-pilot-d/apps/web[39m
 
- [32m✓[39m src/app/(main)/flashcard/play/__tests__/owned-set-page.test.tsx [2m ([22m[2m15 tests[22m[2m)[22m[90m 29[2mms[22m[39m
- [33m❯[39m src/app/(main)/flashcard/play/__tests__/hub-auth-read-error.test.tsx [2m ([22m[2m6 tests[22m [2m|[22m [31m3 failed[39m[2m)[22m[90m 41[2mms[22m[39m
+ [32m✓[39m src/app/(main)/flashcard/play/__tests__/owned-set-page.test.tsx [2m ([22m[2m15 tests[22m[2m)[22m[90m 17[2mms[22m[39m
+ [33m❯[39m src/app/(main)/flashcard/play/__tests__/hub-auth-read-error.test.tsx [2m ([22m[2m12 tests[22m [2m|[22m [31m8 failed[39m[2m)[22m[90m 35[2mms[22m[39m
 [31m   [33m❯[31m src/app/(main)/flashcard/play/__tests__/hub-auth-read-error.test.tsx[2m > [22m일반 진입 — 로그인 조회 실패는 로그인 필요가 아니다[2m > [22m조회 오류(user=null): 로그인 안내 없이 같은 범위 다시 열기, 단어 조회 0회[39m
 [31m     → expected '<div class="mx-auto flex max-w-md fle…' not to contain '로그인이 필요해요'[39m
 [31m   [33m❯[31m src/app/(main)/flashcard/play/__tests__/hub-auth-read-error.test.tsx[2m > [22m일반 진입 — 로그인 조회 실패는 로그인 필요가 아니다[2m > [22m조회 오류인데 user 가 함께 와도 신뢰하지 않는다 — 다시 열기, 단어 조회 0회[39m
 [31m     → expected '<div class="mx-auto flex max-w-md fle…' to contain 'flashcard-hub-unavailable'[39m
-[31m   [33m❯[31m src/app/(main)/flashcard/play/__tests__/hub-auth-read-error.test.tsx[2m > [22m일반 진입 — 로그인 조회 실패는 로그인 필요가 아니다[2m > [22m다시 열기 주소는 외부 from 을 싣지 않는다[39m
+[31m   [33m❯[31m src/app/(main)/flashcard/play/__tests__/hub-auth-read-error.test.tsx[2m > [22m일반 진입 — 로그인 조회 실패는 로그인 필요가 아니다[2m > [22mgetUser 가 예외로 끝나도(rejected) 다시 열기, 단어 조회 0회[39m
+[31m     → controlled getUser rejection[39m
+[31m   [33m❯[31m src/app/(main)/flashcard/play/__tests__/hub-auth-read-error.test.tsx[2m > [22m일반 진입 — 로그인 조회 실패는 로그인 필요가 아니다[2m > [22m다시 열기 · 돌아가기 주소는 빠져나가는 from(https://evil.example)을 싣지 않는다[39m
+[31m     → expected [ '/login' ] to include '/flashcard/play?limit=10'[39m
+[31m   [33m❯[31m src/app/(main)/flashcard/play/__tests__/hub-auth-read-error.test.tsx[2m > [22m일반 진입 — 로그인 조회 실패는 로그인 필요가 아니다[2m > [22m다시 열기 · 돌아가기 주소는 빠져나가는 from(//evil.example)을 싣지 않는다[39m
+[31m     → expected [ '/login' ] to include '/flashcard/play?limit=10'[39m
+[31m   [33m❯[31m src/app/(main)/flashcard/play/__tests__/hub-auth-read-error.test.tsx[2m > [22m일반 진입 — 로그인 조회 실패는 로그인 필요가 아니다[2m > [22m다시 열기 · 돌아가기 주소는 빠져나가는 from(/\evil.example)을 싣지 않는다[39m
+[31m     → expected [ '/login' ] to include '/flashcard/play?limit=10'[39m
+[31m   [33m❯[31m src/app/(main)/flashcard/play/__tests__/hub-auth-read-error.test.tsx[2m > [22m일반 진입 — 로그인 조회 실패는 로그인 필요가 아니다[2m > [22m다시 열기 · 돌아가기 주소는 빠져나가는 from(%2F%2Fevil.example)을 싣지 않는다[39m
+[31m     → expected [ '/login' ] to include '/flashcard/play?limit=10'[39m
+[31m   [33m❯[31m src/app/(main)/flashcard/play/__tests__/hub-auth-read-error.test.tsx[2m > [22m일반 진입 — 로그인 조회 실패는 로그인 필요가 아니다[2m > [22m다시 열기 · 돌아가기 주소는 빠져나가는 from(javascript:alert(1))을 싣지 않는다[39m
 [31m     → expected [ '/login' ] to include '/flashcard/play?limit=10'[39m
 
-[31m⎯⎯⎯⎯⎯⎯⎯[1m[7m Failed Tests 3 [27m[22m⎯⎯⎯⎯⎯⎯⎯[39m
+[31m⎯⎯⎯⎯⎯⎯⎯[1m[7m Failed Tests 8 [27m[22m⎯⎯⎯⎯⎯⎯⎯[39m
 
 [31m[1m[7m FAIL [27m[22m[39m src/app/(main)/flashcard/play/__tests__/hub-auth-read-error.test.tsx[2m > [22m일반 진입 — 로그인 조회 실패는 로그인 필요가 아니다[2m > [22m조회 오류(user=null): 로그인 안내 없이 같은 범위 다시 열기, 단어 조회 0회
 [31m[1mAssertionError[22m: expected '<div class="mx-auto flex max-w-md fle…' not to contain '로그인이 필요해요'[39m
@@ -24,15 +34,15 @@
 [32m- 로그인이 필요해요[39m
 [31m+ <div class="mx-auto flex max-w-md flex-col items-center gap-4 px-6 py-24 text-center"><div class="select-none text-4xl" aria-hidden="true">🃏</div><h1 class="break-keep font-editorial text-[16px] font-[700] text-[var(--t1)]">로그인이 필요해요</h1><p class="break-keep font-body text-[13px] leading-relaxed text-[var(--t2)]">로그인하면 내 단어장의 복습 카드를 학습할 수 있어요.</p><a href="/login" class="rounded-[var(--r-md)] bg-[var(--ju)] px-5 py-3 font-display text-[13px] font-[700] text-[var(--on-ju)] transition-colors hover:bg-[var(--ju-ink)]">로그인</a></div>[39m
 
-[36m [2m❯[22m src/app/(main)/flashcard/play/__tests__/hub-auth-read-error.test.tsx:[2m46:22[22m[39m
-    [90m 44| [39m    controlled[33m.[39mauthError [33m=[39m [35mtrue[39m
-    [90m 45| [39m    [35mconst[39m html [33m=[39m [34mrender[39m([35mawait[39m [33mFlashcardPlayPage[39m({ searchParams[33m:[39m { limi…
-    [90m 46| [39m    [34mexpect[39m(html)[33m.[39mnot[33m.[39m[34mtoContain[39m([32m'로그인이 필요해요'[39m)
+[36m [2m❯[22m src/app/(main)/flashcard/play/__tests__/hub-auth-read-error.test.tsx:[2m49:22[22m[39m
+    [90m 47| [39m    controlled[33m.[39mauthError [33m=[39m [35mtrue[39m
+    [90m 48| [39m    [35mconst[39m html [33m=[39m [34mrender[39m([35mawait[39m [33mFlashcardPlayPage[39m({ searchParams[33m:[39m { limi…
+    [90m 49| [39m    [34mexpect[39m(html)[33m.[39mnot[33m.[39m[34mtoContain[39m([32m'로그인이 필요해요'[39m)
     [90m   | [39m                     [31m^[39m
-    [90m 47| [39m    [34mexpect[39m([34mhrefs[39m(html))[33m.[39mnot[33m.[39m[34mtoContain[39m([32m'/login'[39m)
-    [90m 48| [39m    [34mexpect[39m(html)[33m.[39m[34mtoContain[39m([32m'flashcard-hub-unavailable'[39m)
+    [90m 50| [39m    [34mexpect[39m([34mhrefs[39m(html))[33m.[39mnot[33m.[39m[34mtoContain[39m([32m'/login'[39m)
+    [90m 51| [39m    [34mexpect[39m(html)[33m.[39m[34mtoContain[39m([32m'flashcard-hub-unavailable'[39m)
 
-[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯[22m[39m
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/8]⎯[22m[39m
 
 [31m[1m[7m FAIL [27m[22m[39m src/app/(main)/flashcard/play/__tests__/hub-auth-read-error.test.tsx[2m > [22m일반 진입 — 로그인 조회 실패는 로그인 필요가 아니다[2m > [22m조회 오류인데 user 가 함께 와도 신뢰하지 않는다 — 다시 열기, 단어 조회 0회
 [31m[1mAssertionError[22m: expected '<div class="mx-auto flex max-w-md fle…' to contain 'flashcard-hub-unavailable'[39m
@@ -43,30 +53,48 @@
 [32m- flashcard-hub-unavailable[39m
 [31m+ <div class="mx-auto flex max-w-md flex-col items-center gap-4 px-6 py-24 text-center"><div class="select-none text-4xl" aria-hidden="true">🃏</div><h1 class="break-keep font-editorial text-[16px] font-[700] text-[var(--t1)]">복습할 단어가 아직 없어요</h1><p class="break-keep font-body text-[13px] leading-relaxed text-[var(--t2)]">단어장에 단어를 추가하면 SRS 큐에서 복습 카드가 채워져요. 본문에서 단어를 모으거나 단어장을 살펴보세요.</p><a href="/wordvault" class="rounded-[var(--r-md)] bg-[var(--ju)] px-5 py-3 font-display text-[13px] font-[700] text-[var(--on-ju)] transition-colors hover:bg-[var(--ju-ink)]">내 단어장으로</a></div>[39m
 
-[36m [2m❯[22m src/app/(main)/flashcard/play/__tests__/hub-auth-read-error.test.tsx:[2m57:18[22m[39m
-    [90m 55| [39m    controlled[33m.[39mauthError [33m=[39m [35mtrue[39m
-    [90m 56| [39m    [35mconst[39m html [33m=[39m [34mrender[39m([35mawait[39m [33mFlashcardPlayPage[39m({ searchParams[33m:[39m {} }))
-    [90m 57| [39m    [34mexpect[39m(html)[33m.[39m[34mtoContain[39m([32m'flashcard-hub-unavailable'[39m)
+[36m [2m❯[22m src/app/(main)/flashcard/play/__tests__/hub-auth-read-error.test.tsx:[2m60:18[22m[39m
+    [90m 58| [39m    controlled[33m.[39mauthError [33m=[39m [35mtrue[39m
+    [90m 59| [39m    [35mconst[39m html [33m=[39m [34mrender[39m([35mawait[39m [33mFlashcardPlayPage[39m({ searchParams[33m:[39m {} }))
+    [90m 60| [39m    [34mexpect[39m(html)[33m.[39m[34mtoContain[39m([32m'flashcard-hub-unavailable'[39m)
     [90m   | [39m                 [31m^[39m
-    [90m 58| [39m    [34mexpect[39m([34mhrefs[39m(html))[33m.[39m[34mtoContain[39m([32m'/flashcard/play'[39m)
-    [90m 59| [39m    [34mexpect[39m(html)[33m.[39mnot[33m.[39m[34mtoContain[39m([32m'controlled-card-session'[39m)
+    [90m 61| [39m    [34mexpect[39m([34mhrefs[39m(html))[33m.[39m[34mtoContain[39m([32m'/flashcard/play'[39m)
+    [90m 62| [39m    [34mexpect[39m(html)[33m.[39mnot[33m.[39m[34mtoContain[39m([32m'controlled-card-session'[39m)
 
-[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯[22m[39m
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/8]⎯[22m[39m
 
-[31m[1m[7m FAIL [27m[22m[39m src/app/(main)/flashcard/play/__tests__/hub-auth-read-error.test.tsx[2m > [22m일반 진입 — 로그인 조회 실패는 로그인 필요가 아니다[2m > [22m다시 열기 주소는 외부 from 을 싣지 않는다
+[31m[1m[7m FAIL [27m[22m[39m src/app/(main)/flashcard/play/__tests__/hub-auth-read-error.test.tsx[2m > [22m일반 진입 — 로그인 조회 실패는 로그인 필요가 아니다[2m > [22mgetUser 가 예외로 끝나도(rejected) 다시 열기, 단어 조회 0회
+[31m[1mError[22m: controlled getUser rejection[39m
+[36m [2m❯[22m Object.getUser src/app/(main)/flashcard/play/__tests__/hub-auth-read-error.test.tsx:[2m7:38[22m[39m
+    [90m  5| [39m[90m// 대역: @/lib/supabase/server 의 getUser(user · error 통제) · 단어 조[39m…
+    [90m  6| [39m[35mimport[39m type { [33mReactElement[39m } [35mfrom[39m [32m'react'[39m
+    [90m  7| [39m[35mimport[39m { renderToStaticMarkup } [35mfrom[39m [32m'react-dom/server'[39m
+    [90m   | [39m                                     [31m^[39m
+    [90m  8| [39m[35mimport[39m { beforeEach[33m,[39m describe[33m,[39m expect[33m,[39m it[33m,[39m vi } [35mfrom[39m [32m'vitest'[39m
+    [90m  9| [39m[35mimport[39m { [33mStoryAuthSourceContext[39m[33m,[39m type [33mStoryAuthSource[39m } [35mfrom[39m [32m'@/compon[39m…
+[90m [2m❯[22m Module.FlashcardPlayPage [as default] src/app/(main)/flashcard/play/page.tsx:[2m126:25[22m[39m
+[90m [2m❯[22m src/app/(main)/flashcard/play/__tests__/hub-auth-read-error.test.tsx:[2m68:25[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/8]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/app/(main)/flashcard/play/__tests__/hub-auth-read-error.test.tsx[2m > [22m일반 진입 — 로그인 조회 실패는 로그인 필요가 아니다[2m > [22m다시 열기 · 돌아가기 주소는 빠져나가는 from(https://evil.example)을 싣지 않는다
+[31m[1m[7m FAIL [27m[22m[39m src/app/(main)/flashcard/play/__tests__/hub-auth-read-error.test.tsx[2m > [22m일반 진입 — 로그인 조회 실패는 로그인 필요가 아니다[2m > [22m다시 열기 · 돌아가기 주소는 빠져나가는 from(//evil.example)을 싣지 않는다
+[31m[1m[7m FAIL [27m[22m[39m src/app/(main)/flashcard/play/__tests__/hub-auth-read-error.test.tsx[2m > [22m일반 진입 — 로그인 조회 실패는 로그인 필요가 아니다[2m > [22m다시 열기 · 돌아가기 주소는 빠져나가는 from(/\evil.example)을 싣지 않는다
+[31m[1m[7m FAIL [27m[22m[39m src/app/(main)/flashcard/play/__tests__/hub-auth-read-error.test.tsx[2m > [22m일반 진입 — 로그인 조회 실패는 로그인 필요가 아니다[2m > [22m다시 열기 · 돌아가기 주소는 빠져나가는 from(%2F%2Fevil.example)을 싣지 않는다
+[31m[1m[7m FAIL [27m[22m[39m src/app/(main)/flashcard/play/__tests__/hub-auth-read-error.test.tsx[2m > [22m일반 진입 — 로그인 조회 실패는 로그인 필요가 아니다[2m > [22m다시 열기 · 돌아가기 주소는 빠져나가는 from(javascript:alert(1))을 싣지 않는다
 [31m[1mAssertionError[22m: expected [ '/login' ] to include '/flashcard/play?limit=10'[39m
-[36m [2m❯[22m src/app/(main)/flashcard/play/__tests__/hub-auth-read-error.test.tsx:[2m68:25[22m[39m
-    [90m 66| [39m    [35mconst[39m html [33m=[39m [34mrender[39m([35mawait[39m [33mFlashcardPlayPage[39m({ searchParams[33m:[39m { limi…
-    [90m 67| [39m    [34mexpect[39m([34mhrefs[39m(html)[33m.[39m[34msome[39m((h) [33m=>[39m h[33m.[39m[34mincludes[39m([32m'evil.example'[39m)))[33m.[39m[34mtoBe[39m([35mf[39m…
-    [90m 68| [39m    [34mexpect[39m([34mhrefs[39m(html))[33m.[39m[34mtoContain[39m([32m'/flashcard/play?limit=10'[39m)
+[36m [2m❯[22m src/app/(main)/flashcard/play/__tests__/hub-auth-read-error.test.tsx:[2m80:25[22m[39m
+    [90m 78| [39m    [35mconst[39m html [33m=[39m [34mrender[39m([35mawait[39m [33mFlashcardPlayPage[39m({ searchParams[33m:[39m { limi…
+    [90m 79| [39m    [34mexpect[39m([34mhrefs[39m(html)[33m.[39m[34msome[39m((h) [33m=>[39m [36m/evil\.example|javascript:/i[39m[33m.[39m[34mtest[39m(h…
+    [90m 80| [39m    [34mexpect[39m([34mhrefs[39m(html))[33m.[39m[34mtoContain[39m([32m'/flashcard/play?limit=10'[39m)
     [90m   | [39m                        [31m^[39m
-    [90m 69| [39m  })
-    [90m 70| [39m})
+    [90m 81| [39m  })
+    [90m 82| [39m})
 
-[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯[22m[39m
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/8]⎯[22m[39m
 
 [2m Test Files [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m1 passed[39m[22m[90m (2)[39m
-[2m      Tests [22m [1m[31m3 failed[39m[22m[2m | [22m[1m[32m18 passed[39m[22m[90m (21)[39m
-[2m   Start at [22m 11:11:34
-[2m   Duration [22m 3.51s[2m (transform 533ms, setup 0ms, collect 1.25s, tests 70ms, environment 0ms, prepare 689ms)[22m
+[2m      Tests [22m [1m[31m8 failed[39m[22m[2m | [22m[1m[32m19 passed[39m[22m[90m (27)[39m
+[2m   Start at [22m 11:18:09
+[2m   Duration [22m 1.67s[2m (transform 201ms, setup 0ms, collect 515ms, tests 52ms, environment 0ms, prepare 337ms)[22m
 
