@@ -1,0 +1,401 @@
+{
+  "kind": "pglite-captured-sql-output",
+  "note": "Captured from isolated in-memory PGlite running the exact approved SQL bytes with synthetic users. Not a live DB / PostgREST / Auth capture.",
+  "sql": {
+    "path": "scripts/db/r0-reading-goal-continuity/proposal.sql",
+    "sha256": "11ac517186b7ab2b804c85987fc595f70bf8eef707980afb9cdb2f747088e9cb"
+  },
+  "engine": {
+    "name": "pglite",
+    "version": "PostgreSQL 18.3 (PGlite 0.5.8) on wasm32-unknown-emscripten, compiled by emcc (Emscripten gcc/clang-like replacement + linker emulating GNU ld) 3.1.74 (1092ec30a3fb1d46b1782ff1b4db5094d3d06ae5), 32-bit"
+  },
+  "users": {
+    "A": "aaaaaaaa-0000-4000-8000-00000000000a",
+    "B": "bbbbbbbb-0000-4000-8000-00000000000b"
+  },
+  "entries": [
+    {
+      "name": "load_empty_A",
+      "sub": "aaaaaaaa-0000-4000-8000-00000000000a",
+      "fn": "reading_goal_load",
+      "args": {},
+      "out": {
+        "goals": [],
+        "state": "own",
+        "history": [],
+        "ownerId": "aaaaaaaa-0000-4000-8000-00000000000a"
+      }
+    },
+    {
+      "name": "create_A",
+      "sub": "aaaaaaaa-0000-4000-8000-00000000000a",
+      "fn": "reading_goal_append",
+      "args": {
+        "p_request_key": "00000000-0000-4000-8000-000000000001",
+        "p_action": "create",
+        "p_goal_id": null,
+        "p_expected_previous_revision": null,
+        "p_template_id": "C-RD1",
+        "p_template_version": 1
+      },
+      "out": {
+        "status": "appended",
+        "revision": {
+          "action": "create",
+          "goalId": "89cd8c03-eee9-40bf-9b5e-2d51432f778a",
+          "revision": 1,
+          "lifecycle": "active",
+          "recordedAt": "2026-11-02T00:26:41.696Z",
+          "requestKey": "00000000-0000-4000-8000-000000000001",
+          "templateId": "C-RD1",
+          "templateVersion": 1,
+          "previousRevision": null
+        }
+      }
+    },
+    {
+      "name": "replay_create_A",
+      "sub": "aaaaaaaa-0000-4000-8000-00000000000a",
+      "fn": "reading_goal_append",
+      "args": {
+        "p_request_key": "00000000-0000-4000-8000-000000000001",
+        "p_action": "create",
+        "p_goal_id": null,
+        "p_expected_previous_revision": null,
+        "p_template_id": "C-RD1",
+        "p_template_version": 1
+      },
+      "out": {
+        "status": "replayed",
+        "revision": {
+          "action": "create",
+          "goalId": "89cd8c03-eee9-40bf-9b5e-2d51432f778a",
+          "revision": 1,
+          "lifecycle": "active",
+          "recordedAt": "2026-11-02T00:26:41.696Z",
+          "requestKey": "00000000-0000-4000-8000-000000000001",
+          "templateId": "C-RD1",
+          "templateVersion": 1,
+          "previousRevision": null
+        }
+      }
+    },
+    {
+      "name": "changed_body_same_key_A",
+      "sub": "aaaaaaaa-0000-4000-8000-00000000000a",
+      "fn": "reading_goal_append",
+      "args": {
+        "p_request_key": "00000000-0000-4000-8000-000000000001",
+        "p_action": "pause",
+        "p_goal_id": "89cd8c03-eee9-40bf-9b5e-2d51432f778a",
+        "p_expected_previous_revision": 1,
+        "p_template_id": "C-RD1",
+        "p_template_version": 1
+      },
+      "out": {
+        "status": "conflict",
+        "current": {
+          "action": "create",
+          "goalId": "89cd8c03-eee9-40bf-9b5e-2d51432f778a",
+          "revision": 1,
+          "lifecycle": "active",
+          "recordedAt": "2026-11-02T00:26:41.696Z",
+          "requestKey": "00000000-0000-4000-8000-000000000001",
+          "templateId": "C-RD1",
+          "templateVersion": 1,
+          "previousRevision": null
+        }
+      }
+    },
+    {
+      "name": "second_create_A",
+      "sub": "aaaaaaaa-0000-4000-8000-00000000000a",
+      "fn": "reading_goal_append",
+      "args": {
+        "p_request_key": "00000000-0000-4000-8000-000000000002",
+        "p_action": "create",
+        "p_goal_id": null,
+        "p_expected_previous_revision": null,
+        "p_template_id": "C-RD1",
+        "p_template_version": 1
+      },
+      "out": {
+        "status": "conflict",
+        "current": {
+          "action": "create",
+          "goalId": "89cd8c03-eee9-40bf-9b5e-2d51432f778a",
+          "revision": 1,
+          "lifecycle": "active",
+          "recordedAt": "2026-11-02T00:26:41.696Z",
+          "requestKey": "00000000-0000-4000-8000-000000000001",
+          "templateId": "C-RD1",
+          "templateVersion": 1,
+          "previousRevision": null
+        }
+      }
+    },
+    {
+      "name": "pause_A",
+      "sub": "aaaaaaaa-0000-4000-8000-00000000000a",
+      "fn": "reading_goal_append",
+      "args": {
+        "p_request_key": "00000000-0000-4000-8000-000000000003",
+        "p_action": "pause",
+        "p_goal_id": "89cd8c03-eee9-40bf-9b5e-2d51432f778a",
+        "p_expected_previous_revision": 1,
+        "p_template_id": "C-RD1",
+        "p_template_version": 1
+      },
+      "out": {
+        "status": "appended",
+        "revision": {
+          "action": "pause",
+          "goalId": "89cd8c03-eee9-40bf-9b5e-2d51432f778a",
+          "revision": 2,
+          "lifecycle": "paused",
+          "recordedAt": "2026-11-02T00:26:41.751Z",
+          "requestKey": "00000000-0000-4000-8000-000000000003",
+          "templateId": "C-RD1",
+          "templateVersion": 1,
+          "previousRevision": 1
+        }
+      }
+    },
+    {
+      "name": "stale_resume_A",
+      "sub": "aaaaaaaa-0000-4000-8000-00000000000a",
+      "fn": "reading_goal_append",
+      "args": {
+        "p_request_key": "00000000-0000-4000-8000-000000000004",
+        "p_action": "resume",
+        "p_goal_id": "89cd8c03-eee9-40bf-9b5e-2d51432f778a",
+        "p_expected_previous_revision": 1,
+        "p_template_id": "C-RD1",
+        "p_template_version": 1
+      },
+      "out": {
+        "status": "conflict",
+        "current": {
+          "action": "pause",
+          "goalId": "89cd8c03-eee9-40bf-9b5e-2d51432f778a",
+          "revision": 2,
+          "lifecycle": "paused",
+          "recordedAt": "2026-11-02T00:26:41.751Z",
+          "requestKey": "00000000-0000-4000-8000-000000000003",
+          "templateId": "C-RD1",
+          "templateVersion": 1,
+          "previousRevision": 1
+        }
+      }
+    },
+    {
+      "name": "resume_A",
+      "sub": "aaaaaaaa-0000-4000-8000-00000000000a",
+      "fn": "reading_goal_append",
+      "args": {
+        "p_request_key": "00000000-0000-4000-8000-000000000005",
+        "p_action": "resume",
+        "p_goal_id": "89cd8c03-eee9-40bf-9b5e-2d51432f778a",
+        "p_expected_previous_revision": 2,
+        "p_template_id": "C-RD1",
+        "p_template_version": 1
+      },
+      "out": {
+        "status": "appended",
+        "revision": {
+          "action": "resume",
+          "goalId": "89cd8c03-eee9-40bf-9b5e-2d51432f778a",
+          "revision": 3,
+          "lifecycle": "active",
+          "recordedAt": "2026-11-02T00:26:41.764Z",
+          "requestKey": "00000000-0000-4000-8000-000000000005",
+          "templateId": "C-RD1",
+          "templateVersion": 1,
+          "previousRevision": 2
+        }
+      }
+    },
+    {
+      "name": "invalid_version_A",
+      "sub": "aaaaaaaa-0000-4000-8000-00000000000a",
+      "fn": "reading_goal_append",
+      "args": {
+        "p_request_key": "00000000-0000-4000-8000-000000000006",
+        "p_action": "create",
+        "p_goal_id": null,
+        "p_expected_previous_revision": null,
+        "p_template_id": "C-RD1",
+        "p_template_version": 2
+      },
+      "out": {
+        "status": "invalid"
+      }
+    },
+    {
+      "name": "foreign_goal_B",
+      "sub": "bbbbbbbb-0000-4000-8000-00000000000b",
+      "fn": "reading_goal_append",
+      "args": {
+        "p_request_key": "00000000-0000-4000-8000-000000000007",
+        "p_action": "pause",
+        "p_goal_id": "89cd8c03-eee9-40bf-9b5e-2d51432f778a",
+        "p_expected_previous_revision": 3,
+        "p_template_id": "C-RD1",
+        "p_template_version": 1
+      },
+      "out": {
+        "status": "invalid"
+      }
+    },
+    {
+      "name": "signed_out_append",
+      "sub": null,
+      "fn": "reading_goal_append",
+      "args": {
+        "p_request_key": "00000000-0000-4000-8000-000000000008",
+        "p_action": "create",
+        "p_goal_id": null,
+        "p_expected_previous_revision": null,
+        "p_template_id": "C-RD1",
+        "p_template_version": 1
+      },
+      "out": {
+        "status": "signed_out"
+      }
+    },
+    {
+      "name": "status_found_A",
+      "sub": "aaaaaaaa-0000-4000-8000-00000000000a",
+      "fn": "reading_goal_status_by_request_key",
+      "args": {
+        "p_request_key": "00000000-0000-4000-8000-000000000003"
+      },
+      "out": {
+        "status": "found",
+        "revision": {
+          "action": "pause",
+          "goalId": "89cd8c03-eee9-40bf-9b5e-2d51432f778a",
+          "revision": 2,
+          "lifecycle": "paused",
+          "recordedAt": "2026-11-02T00:26:41.751Z",
+          "requestKey": "00000000-0000-4000-8000-000000000003",
+          "templateId": "C-RD1",
+          "templateVersion": 1,
+          "previousRevision": 1
+        }
+      }
+    },
+    {
+      "name": "status_absent_A",
+      "sub": "aaaaaaaa-0000-4000-8000-00000000000a",
+      "fn": "reading_goal_status_by_request_key",
+      "args": {
+        "p_request_key": "00000000-0000-4000-8000-000000000004"
+      },
+      "out": {
+        "status": "absent"
+      }
+    },
+    {
+      "name": "status_foreign_key_B",
+      "sub": "bbbbbbbb-0000-4000-8000-00000000000b",
+      "fn": "reading_goal_status_by_request_key",
+      "args": {
+        "p_request_key": "00000000-0000-4000-8000-000000000001"
+      },
+      "out": {
+        "status": "absent"
+      }
+    },
+    {
+      "name": "status_signed_out",
+      "sub": null,
+      "fn": "reading_goal_status_by_request_key",
+      "args": {
+        "p_request_key": "00000000-0000-4000-8000-000000000001"
+      },
+      "out": {
+        "status": "signed_out"
+      }
+    },
+    {
+      "name": "load_A",
+      "sub": "aaaaaaaa-0000-4000-8000-00000000000a",
+      "fn": "reading_goal_load",
+      "args": {},
+      "out": {
+        "goals": [
+          {
+            "action": "resume",
+            "goalId": "89cd8c03-eee9-40bf-9b5e-2d51432f778a",
+            "revision": 3,
+            "lifecycle": "active",
+            "recordedAt": "2026-11-02T00:26:41.764Z",
+            "requestKey": "00000000-0000-4000-8000-000000000005",
+            "templateId": "C-RD1",
+            "templateVersion": 1,
+            "previousRevision": 2
+          }
+        ],
+        "state": "own",
+        "history": [
+          {
+            "action": "create",
+            "goalId": "89cd8c03-eee9-40bf-9b5e-2d51432f778a",
+            "revision": 1,
+            "lifecycle": "active",
+            "recordedAt": "2026-11-02T00:26:41.696Z",
+            "requestKey": "00000000-0000-4000-8000-000000000001",
+            "templateId": "C-RD1",
+            "templateVersion": 1,
+            "previousRevision": null
+          },
+          {
+            "action": "pause",
+            "goalId": "89cd8c03-eee9-40bf-9b5e-2d51432f778a",
+            "revision": 2,
+            "lifecycle": "paused",
+            "recordedAt": "2026-11-02T00:26:41.751Z",
+            "requestKey": "00000000-0000-4000-8000-000000000003",
+            "templateId": "C-RD1",
+            "templateVersion": 1,
+            "previousRevision": 1
+          },
+          {
+            "action": "resume",
+            "goalId": "89cd8c03-eee9-40bf-9b5e-2d51432f778a",
+            "revision": 3,
+            "lifecycle": "active",
+            "recordedAt": "2026-11-02T00:26:41.764Z",
+            "requestKey": "00000000-0000-4000-8000-000000000005",
+            "templateId": "C-RD1",
+            "templateVersion": 1,
+            "previousRevision": 2
+          }
+        ],
+        "ownerId": "aaaaaaaa-0000-4000-8000-00000000000a"
+      }
+    },
+    {
+      "name": "load_empty_B",
+      "sub": "bbbbbbbb-0000-4000-8000-00000000000b",
+      "fn": "reading_goal_load",
+      "args": {},
+      "out": {
+        "goals": [],
+        "state": "own",
+        "history": [],
+        "ownerId": "bbbbbbbb-0000-4000-8000-00000000000b"
+      }
+    },
+    {
+      "name": "load_signed_out",
+      "sub": null,
+      "fn": "reading_goal_load",
+      "args": {},
+      "out": {
+        "state": "signed_out"
+      }
+    }
+  ]
+}
