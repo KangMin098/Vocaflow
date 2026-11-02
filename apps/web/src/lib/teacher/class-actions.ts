@@ -89,10 +89,10 @@ export interface ClassPeek {
  * 교사의 신원은 담기지 않는다. 코드를 아는 사람은 어차피 그 학급에 들어갈 수 있으므로
  * 노출 범위는 코드가 이미 주는 권한보다 좁다.
  *
- * 없는 코드면 `null`. 조회 실패도 `null` 이다 — 화면은 어느 쪽이든 "확인할 수 없다" 로
- * 말하고 가입을 권하지 않는다.
+ * 없는 코드면 `null`. 조회 실패는 `'unavailable'` 이다(T-0444) — 일시 장애를 「코드가 틀렸다」로 말하지 않는다.
+ * 화면은 어느 쪽이든 가입을 권하지 않는다.
  */
-export async function peekClassByCode(code: string): Promise<ClassPeek | null> {
+export async function peekClassByCode(code: string): Promise<ClassPeek | null | 'unavailable'> {
   const c = (code ?? '').trim().toUpperCase()
   if (c.length < 4) return null
 
@@ -100,7 +100,7 @@ export async function peekClassByCode(code: string): Promise<ClassPeek | null> {
   const { data, error } = await loose(client).rpc('peek_class_by_code', { p_code: c })
   if (error) {
     console.error('[peekClassByCode] 조회 실패', error.message)
-    return null
+    return 'unavailable'
   }
 
   const row = (Array.isArray(data) ? data[0] : data) as

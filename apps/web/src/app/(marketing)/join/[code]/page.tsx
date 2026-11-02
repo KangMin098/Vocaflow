@@ -56,6 +56,8 @@ export default async function JoinPage({ params }: PageProps) {
     data: { user },
   } = await client.auth.getUser()
 
+  // 조회 자체가 실패했다 — 코드가 틀렸다고 말하지 않고 같은 초대를 다시 열게 한다. 가입은 권하지 않는다(T-0444).
+  if (peek === 'unavailable') return <PeekUnavailable code={code} />
   // 코드가 가리키는 학급이 없다 — 가입을 권하지 않는다.
   if (!peek) return <UnknownCode code={code} />
 
@@ -148,6 +150,32 @@ function UnknownCode({ code }: { code: string }) {
         className="inline-flex min-h-[44px] w-fit items-center rounded-[var(--r-md)] border border-[var(--bd)] px-5 font-display text-[13px] font-[600] text-[var(--t1)] transition-colors duration-[var(--dur-normal)] hover:bg-[var(--bg2)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--p)]"
       >
         Vocaflow 둘러보기
+      </Link>
+    </section>
+  )
+}
+
+/**
+ * 초대 확인 조회가 실패했을 때(T-0444). 코드가 틀렸다는 뜻이 아니다 — 학생이 선생님께 새 코드를 받으러 가지 않게,
+ * 같은 초대 주소를 손으로 다시 열 자리 하나만 둔다(자동 재시도 · 가입 권유 없음).
+ */
+function PeekUnavailable({ code }: { code: string }) {
+  return (
+    <section className="join-reference mx-auto flex w-full max-w-[520px] flex-col gap-4 px-4 py-12 md:py-16" data-testid="join-peek-unavailable">
+      <Link2Off className="join-reference__icon" size={72} strokeWidth={1.25} aria-hidden />
+      <h1 className="m-0 font-editorial text-[22px] font-[800] tracking-tight text-[var(--t1)]">
+        이 초대 링크는 확인할 수 없어요
+      </h1>
+      <p role="status" className="m-0 break-keep font-body text-[13.5px] leading-relaxed text-[var(--t2)]">
+        지금은 초대를 확인하지 못했어요. 링크나 코드가 틀렸다는 뜻은 아니에요 — 잠시 뒤 다시 열어 주세요.
+      </p>
+      <Link
+        href={invitePath(code)}
+        prefetch={false}
+        data-testid="join-peek-retry"
+        className="inline-flex min-h-[44px] w-fit items-center rounded-[var(--r-md)] border border-[var(--bd)] px-5 font-display text-[13px] font-[600] text-[var(--t1)] transition-colors duration-[var(--dur-normal)] hover:bg-[var(--bg2)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--p)]"
+      >
+        다시 확인하기
       </Link>
     </section>
   )

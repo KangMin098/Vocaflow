@@ -1,0 +1,101 @@
+{
+  "url_origin": "http://127.0.0.1 (real node http server)",
+  "render": "actual JoinPage -> actual peekClassByCode; Supabase server client stubbed (peek rpc errors, signed out); actual app CSS; focus after keyboard Tab",
+  "sources": {
+    "src/app/(marketing)/join/[code]/page.tsx": "f384285f85fe285676fa3812b39dcf01653c0b53877b40bd8d3952f89e4a3885",
+    "src/lib/teacher/class-actions.ts": "8d1a49a3ce6391a8b1f07dc65c0aa634d4fed225a35a0315128d96ecb5e85e42"
+  },
+  "checks": [
+    {
+      "name": "peek rpc executed once",
+      "ok": true,
+      "detail": [
+        "peek_class_by_code"
+      ]
+    },
+    {
+      "name": "1280: unavailable copy, no wrong-code blame",
+      "ok": true,
+      "detail": "이 초대 링크는 확인할 수 없어요\n\n지금은 초대를 확인하지 못했어요. 링크나 코드가 틀렸다는 뜻은 아니에요 — 잠시 뒤 다시 열어 주세요.\n\n다시 확인하기"
+    },
+    {
+      "name": "1280: only link is retry to same invite",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "1280: keyboard reaches retry, 44px, visible focus",
+      "ok": true,
+      "detail": {
+        "testid": "join-peek-retry",
+        "text": "다시 확인하기",
+        "h": 44,
+        "w": 124.578125,
+        "outline": "solid 2px"
+      }
+    },
+    {
+      "name": "1280: no horizontal overflow",
+      "ok": true,
+      "detail": {
+        "doc": 1280,
+        "vw": 1280
+      }
+    },
+    {
+      "name": "1280 no page errors",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "1440: unavailable copy, no wrong-code blame",
+      "ok": true,
+      "detail": "이 초대 링크는 확인할 수 없어요\n\n지금은 초대를 확인하지 못했어요. 링크나 코드가 틀렸다는 뜻은 아니에요 — 잠시 뒤 다시 열어 주세요.\n\n다시 확인하기"
+    },
+    {
+      "name": "1440: only link is retry to same invite",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "1440: keyboard reaches retry, 44px, visible focus",
+      "ok": true,
+      "detail": {
+        "testid": "join-peek-retry",
+        "text": "다시 확인하기",
+        "h": 44,
+        "w": 124.578125,
+        "outline": "solid 2px"
+      }
+    },
+    {
+      "name": "1440: no horizontal overflow",
+      "ok": true,
+      "detail": {
+        "doc": 1440,
+        "vw": 1440
+      }
+    },
+    {
+      "name": "1440 no page errors",
+      "ok": true,
+      "detail": []
+    }
+  ],
+  "pass": 11,
+  "fail": 0,
+  "pc": {
+    "1280": {
+      "pc-1280-join-peek-unavailable.png": "3e6813082179ed78a9c758873e0fd27242607e801434712031d62039fc325bec"
+    },
+    "1440": {
+      "pc-1440-join-peek-unavailable.png": "1784020c25bc2bdc130ea2ca9336523ea73237b26bd31d364f5ffc52b5a6e5ee"
+    }
+  },
+  "not_run": [
+    "real Supabase Auth/DB",
+    "client hydration (static server HTML only)",
+    "clicking retry / Next navigation",
+    "marketing layout chrome (page rendered without layout)"
+  ]
+}
