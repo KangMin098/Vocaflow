@@ -1,0 +1,62 @@
+{
+  "task": "T-0475",
+  "results": [
+    {
+      "width": 1280,
+      "stops": [
+        {
+          "text": "연습",
+          "href": "/practice",
+          "h": 44,
+          "ring": "rgb(255, 255, 255) 0px 0px 0px 0px, rgb(84, 47, 156) 0px 0px 0px 2px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+        },
+        {
+          "text": "다시 불러오기",
+          "href": "/practice/dcp?from=%2Fpractice",
+          "h": 44,
+          "ring": "rgba(255, 255, 255, 0.235) 0px 0px 0px 0.473174px, rgba(84, 47, 156, 0.235) 0px 0px 0px 0.946349px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+        },
+        {
+          "text": "연습로 돌아가기",
+          "href": "/practice",
+          "h": 44,
+          "ring": "rgb(255, 255, 255) 0px 0px 0px 2px, rgb(84, 47, 156) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+        }
+      ],
+      "alert": true,
+      "locked": false,
+      "scrollW": 1280,
+      "clientW": 1280,
+      "pass": true
+    },
+    {
+      "width": 1440,
+      "stops": [
+        {
+          "text": "연습",
+          "href": "/practice",
+          "h": 44,
+          "ring": "rgb(255, 255, 255) 0px 0px 0px 0px, rgb(84, 47, 156) 0px 0px 0px 2px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+        },
+        {
+          "text": "다시 불러오기",
+          "href": "/practice/dcp?from=%2Fpractice",
+          "h": 44,
+          "ring": "rgba(255, 255, 255, 0.086) 0px 0px 0px 0.169845px, rgba(84, 47, 156, 0.086) 0px 0px 0px 0.339691px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+        },
+        {
+          "text": "연습로 돌아가기",
+          "href": "/practice",
+          "h": 44,
+          "ring": "rgb(255, 255, 255) 0px 0px 0px 2px, rgb(84, 47, 156) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+        }
+      ],
+      "alert": true,
+      "locked": false,
+      "scrollW": 1440,
+      "clientW": 1440,
+      "pass": true
+    }
+  ],
+  "pass": true
+}
