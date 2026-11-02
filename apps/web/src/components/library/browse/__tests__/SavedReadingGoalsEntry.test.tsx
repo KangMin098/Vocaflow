@@ -297,6 +297,19 @@ describe('서가 목표 입구 — 실제 결합(입구 → 컴포넌트 · 컨�
     expect(await panel().innerText()).not.toContain('개정 1')
   })
 
+  it('응답 유실: A→B→A 뒤 옛 A 수명의 found 는 새 A 를 확인하지 않는다(Root F02)', async () => {
+    await createLostThenCheck() // 호출 0 load · 1 append(유실) · 2 status(대기)
+    await mount({ state: 'own', id: B })
+    await tick()
+    await mount({ state: 'own', id: A })
+    await tick()
+    expect((await calls()).map((x) => x.kind)).toEqual([LOAD, APPEND, STATUS, LOAD, LOAD])
+    await settle(2, { status: 'found', revision: R1 }) // 옛 A 수명의 늦은 found
+    await tick()
+    expect(await chooserLink().count()).toBe(0)
+    expect(await panel().innerText()).not.toContain('개정 1') // 새 A 의 읽기는 아직 확인 전
+  })
+
   it('재전송(replayed)은 확인 · 충돌은 덮지 않고 길도 열지 않는다', async () => {
     await loadedAs(A, own(A, [], []))
     await createByKeyboard()

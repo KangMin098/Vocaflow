@@ -80,16 +80,17 @@ function Bound({
   authSource?: StoryAuthSource
   newRequestKey?: () => string
 }) {
-  // 어느 계정에서 저장이 확인됐는가 — 다른 계정의 확인은 지금 화면에 쓰지 않는다
-  const [ackFor, setAckFor] = useState<string | null>(null)
-  const viewerRef = useRef(viewerId)
-  viewerRef.current = viewerId
+  // 어느 **수명**에서 저장이 확인됐는가 — 수명은 관찰 포트를 새로 만들 때마다 단조 증가한다(A→B→A 의 새 A 는 새 수명).
+  //   계정 id 로만 비교하면 옛 A 수명의 늦은 found 가 새 A 를 확인해 버렸다(Root F02).
+  const [ackLife, setAckLife] = useState<number | null>(null)
+  const lifeRef = useRef(0)
 
   // 계정마다 관찰 포트 하나 — 결과는 바꾸지 않고, 이 계정의 확인된 목표가 있는지만 본다
   const observed = useMemo<ReadingGoalPort>(() => {
     const owner = viewerId
+    const life = ++lifeRef.current
     const ack = (ownerId: string) => {
-      if (owner && ownerId === owner && viewerRef.current === owner) setAckFor(owner)
+      if (owner && ownerId === owner && lifeRef.current === life) setAckLife(life)
     }
     return {
       load: async (expected) => {
@@ -111,7 +112,7 @@ function Bound({
     }
   }, [viewerId, port])
 
-  const acknowledged = !!viewerId && ackFor === viewerId
+  const acknowledged = !!viewerId && ackLife === lifeRef.current
   return (
     <div className="flex flex-col gap-2">
       <SavedReadingGoals viewerId={viewerId} port={observed} authSource={authSource} newRequestKey={newRequestKey} />

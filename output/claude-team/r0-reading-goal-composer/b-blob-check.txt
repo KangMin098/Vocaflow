@@ -1,0 +1,6 @@
+scripts/db/r0-reading-goal-continuity/proposal.sql HEAD=0ce001a2f10539297195b13278053c1f169fd339 d738c146=0ce001a2f10539297195b13278053c1f169fd339
+apps/web/src/lib/learner/reading-goal-repository.server.ts HEAD=d082f6511400a10580031d9649ee313403d38f79 d738c146=d082f6511400a10580031d9649ee313403d38f79
+apps/web/src/lib/learner/__tests__/reading-goal-repository.server.test.ts HEAD=9097e1dd33fd66c1fd0be6b9f7244b29f7c16dd6 d738c146=9097e1dd33fd66c1fd0be6b9f7244b29f7c16dd6
+apps/web/src/lib/learner/__tests__/fixtures/reading-goal-sql/corpus.json HEAD=1103c700460ad3ea3def9ee04f150e784f55f1d3 d738c146=1103c700460ad3ea3def9ee04f150e784f55f1d3
+proposal blob sha256: 11ac517186b7ab2b804c85987fc595f70bf8eef707980afb9cdb2f747088e9cb *-
+proposal worktree sha256: 9e99579b852159fecce666eaa5a7e0ccc061ac0c095f78b5518c360fa5a23ea8 *-
