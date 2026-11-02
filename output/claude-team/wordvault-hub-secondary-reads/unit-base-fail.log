@@ -1,0 +1,254 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+◇ injected env (0) from ..\..\.env.local // tip: ⌁ auth for agents [www.vestauth.com]
+◇ injected env (0) from .env.local // tip: ⌘ custom filepath { path: '/custom/path/.env' }
+
+[7m[1m[36m RUN [39m[22m[27m [36mv1.6.1[39m [90mD:/workspace/vocaflow-wordvault-hub-reads/apps/web[39m
+
+ [33m❯[39m src/lib/wordvault/__tests__/hub-query-read-errors.test.ts [2m ([22m[2m8 tests[22m [2m|[22m [31m6 failed[39m[2m)[22m[90m 52[2mms[22m[39m
+[31m   [33m❯[31m src/lib/wordvault/__tests__/hub-query-read-errors.test.ts[2m > [22mloadHubData read errors (T-0440)[2m > [22mrejects when user_profiles read errors[39m
+[31m     → promise resolved "{ total: 1, buckets: { …(4) }, …(11) }" instead of rejecting[39m
+[31m   [33m❯[31m src/lib/wordvault/__tests__/hub-query-read-errors.test.ts[2m > [22mloadHubData read errors (T-0440)[2m > [22mrejects when daily_activity read errors[39m
+[31m     → promise resolved "{ total: 1, buckets: { …(4) }, …(11) }" instead of rejecting[39m
+[31m   [33m❯[31m src/lib/wordvault/__tests__/hub-query-read-errors.test.ts[2m > [22mloadHubData read errors (T-0440)[2m > [22mrejects when texts read errors[39m
+[31m     → promise resolved "{ total: 1, buckets: { …(4) }, …(11) }" instead of rejecting[39m
+[31m   [33m❯[31m src/lib/wordvault/__tests__/hub-query-read-errors.test.ts[2m > [22mloadHubData read errors (T-0440)[2m > [22mrejects when user_word_set_subscriptions read errors[39m
+[31m     → promise resolved "{ total: 1, buckets: { …(4) }, …(11) }" instead of rejecting[39m
+[31m   [33m❯[31m src/lib/wordvault/__tests__/hub-query-read-errors.test.ts[2m > [22mloadHubData read errors (T-0440)[2m > [22mrejects when shared_word_sets read errors[39m
+[31m     → promise resolved "{ total: 1, buckets: { …(4) }, …(11) }" instead of rejecting[39m
+[31m   [33m❯[31m src/lib/wordvault/__tests__/hub-query-read-errors.test.ts[2m > [22mloadHubData read errors (T-0440)[2m > [22mrejects when library_books read errors[39m
+[31m     → promise resolved "{ total: 1, buckets: { …(4) }, …(11) }" instead of rejecting[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[1m[7m Failed Tests 6 [27m[22m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/lib/wordvault/__tests__/hub-query-read-errors.test.ts[2m > [22mloadHubData read errors (T-0440)[2m > [22mrejects when user_profiles read errors
+[31m[1m[7m FAIL [27m[22m[39m src/lib/wordvault/__tests__/hub-query-read-errors.test.ts[2m > [22mloadHubData read errors (T-0440)[2m > [22mrejects when daily_activity read errors
+[31m[1m[7m FAIL [27m[22m[39m src/lib/wordvault/__tests__/hub-query-read-errors.test.ts[2m > [22mloadHubData read errors (T-0440)[2m > [22mrejects when texts read errors
+[31m[1m[7m FAIL [27m[22m[39m src/lib/wordvault/__tests__/hub-query-read-errors.test.ts[2m > [22mloadHubData read errors (T-0440)[2m > [22mrejects when user_word_set_subscriptions read errors
+[31m[1m[7m FAIL [27m[22m[39m src/lib/wordvault/__tests__/hub-query-read-errors.test.ts[2m > [22mloadHubData read errors (T-0440)[2m > [22mrejects when shared_word_sets read errors
+[31m[1m[7m FAIL [27m[22m[39m src/lib/wordvault/__tests__/hub-query-read-errors.test.ts[2m > [22mloadHubData read errors (T-0440)[2m > [22mrejects when library_books read errors
+[31m[1mAssertionError[22m: promise resolved "{ total: 1, buckets: { …(4) }, …(11) }" instead of rejecting[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [Error: rejected promise][39m
+[31m+ Object {[39m
+[31m+   "accumulatedDays": 32,[39m
+[31m+   "buckets": Object {[39m
+[31m+     "new": 1,[39m
+[31m+     "risk": 0,[39m
+[31m+     "shaky": 0,[39m
+[31m+     "stable": 0,[39m
+[31m+   },[39m
+[31m+   "collectionsCount": 1,[39m
+[31m+   "currentVLevel": null,[39m
+[31m+   "flow": Object {[39m
+[31m+     "days": Array [[39m
+[31m+       Object {[39m
+[31m+         "date": "2026-10-06",[39m
+[31m+         "minutes": 0,[39m
+[31m+         "words": 0,[39m
+[31m+       },[39m
+[31m+       Object {[39m
+[31m+         "date": "2026-10-07",[39m
+[31m+         "minutes": 0,[39m
+[31m+         "words": 0,[39m
+[31m+       },[39m
+[31m+       Object {[39m
+[31m+         "date": "2026-10-08",[39m
+[31m+         "minutes": 0,[39m
+[31m+         "words": 0,[39m
+[31m+       },[39m
+[31m+       Object {[39m
+[31m+         "date": "2026-10-09",[39m
+[31m+         "minutes": 0,[39m
+[31m+         "words": 0,[39m
+[31m+       },[39m
+[31m+       Object {[39m
+[31m+         "date": "2026-10-10",[39m
+[31m+         "minutes": 0,[39m
+[31m+         "words": 0,[39m
+[31m+       },[39m
+[31m+       Object {[39m
+[31m+         "date": "2026-10-11",[39m
+[31m+         "minutes": 0,[39m
+[31m+         "words": 0,[39m
+[31m+       },[39m
+[31m+       Object {[39m
+[31m+         "date": "2026-10-12",[39m
+[31m+         "minutes": 0,[39m
+[31m+         "words": 0,[39m
+[31m+       },[39m
+[31m+       Object {[39m
+[31m+         "date": "2026-10-13",[39m
+[31m+         "minutes": 0,[39m
+[31m+         "words": 0,[39m
+[31m+       },[39m
+[31m+       Object {[39m
+[31m+         "date": "2026-10-14",[39m
+[31m+         "minutes": 0,[39m
+[31m+         "words": 0,[39m
+[31m+       },[39m
+[31m+       Object {[39m
+[31m+         "date": "2026-10-15",[39m
+[31m+         "minutes": 0,[39m
+[31m+         "words": 0,[39m
+[31m+       },[39m
+[31m+       Object {[39m
+[31m+         "date": "2026-10-16",[39m
+[31m+         "minutes": 0,[39m
+[31m+         "words": 0,[39m
+[31m+       },[39m
+[31m+       Object {[39m
+[31m+         "date": "2026-10-17",[39m
+[31m+         "minutes": 0,[39m
+[31m+         "words": 0,[39m
+[31m+       },[39m
+[31m+       Object {[39m
+[31m+         "date": "2026-10-18",[39m
+[31m+         "minutes": 0,[39m
+[31m+         "words": 0,[39m
+[31m+       },[39m
+[31m+       Object {[39m
+[31m+         "date": "2026-10-19",[39m
+[31m+         "minutes": 0,[39m
+[31m+         "words": 0,[39m
+[31m+       },[39m
+[31m+       Object {[39m
+[31m+         "date": "2026-10-20",[39m
+[31m+         "minutes": 0,[39m
+[31m+         "words": 0,[39m
+[31m+       },[39m
+[31m+       Object {[39m
+[31m+         "date": "2026-10-21",[39m
+[31m+         "minutes": 0,[39m
+[31m+         "words": 0,[39m
+[31m+       },[39m
+[31m+       Object {[39m
+[31m+         "date": "2026-10-22",[39m
+[31m+         "minutes": 0,[39m
+[31m+         "words": 0,[39m
+[31m+       },[39m
+[31m+       Object {[39m
+[31m+         "date": "2026-10-23",[39m
+[31m+         "minutes": 0,[39m
+[31m+         "words": 0,[39m
+[31m+       },[39m
+[31m+       Object {[39m
+[31m+         "date": "2026-10-24",[39m
+[31m+         "minutes": 0,[39m
+[31m+         "words": 0,[39m
+[31m+       },[39m
+[31m+       Object {[39m
+[31m+         "date": "2026-10-25",[39m
+[31m+         "minutes": 0,[39m
+[31m+         "words": 0,[39m
+[31m+       },[39m
+[31m+       Object {[39m
+[31m+         "date": "2026-10-26",[39m
+[31m+         "minutes": 0,[39m
+[31m+         "words": 0,[39m
+[31m+       },[39m
+[31m+       Object {[39m
+[31m+         "date": "2026-10-27",[39m
+[31m+         "minutes": 0,[39m
+[31m+         "words": 0,[39m
+[31m+       },[39m
+[31m+       Object {[39m
+[31m+         "date": "2026-10-28",[39m
+[31m+         "minutes": 0,[39m
+[31m+         "words": 0,[39m
+[31m+       },[39m
+[31m+       Object {[39m
+[31m+         "date": "2026-10-29",[39m
+[31m+         "minutes": 0,[39m
+[31m+         "words": 0,[39m
+[31m+       },[39m
+[31m+       Object {[39m
+[31m+         "date": "2026-10-30",[39m
+[31m+         "minutes": 0,[39m
+[31m+         "words": 0,[39m
+[31m+       },[39m
+[31m+       Object {[39m
+[31m+         "date": "2026-10-31",[39m
+[31m+         "minutes": 0,[39m
+[31m+         "words": 0,[39m
+[31m+       },[39m
+[31m+       Object {[39m
+[31m+         "date": "2026-11-01",[39m
+[31m+         "minutes": 0,[39m
+[31m+         "words": 0,[39m
+[31m+       },[39m
+[31m+       Object {[39m
+[31m+         "date": "2026-11-02",[39m
+[31m+         "minutes": 0,[39m
+[31m+         "words": 0,[39m
+[31m+       },[39m
+[31m+     ],[39m
+[31m+     "lastActivity": null,[39m
+[31m+   },[39m
+[31m+   "levelMap": Object {[39m
+[31m+     "byLevel": Array [[39m
+[31m+       0,[39m
+[31m+       0,[39m
+[31m+       0,[39m
+[31m+       0,[39m
+[31m+       0,[39m
+[31m+       0,[39m
+[31m+       0,[39m
+[31m+       0,[39m
+[31m+       0,[39m
+[31m+       0,[39m
+[31m+       0,[39m
+[31m+       0,[39m
+[31m+     ],[39m
+[31m+     "currentVLevel": null,[39m
+[31m+     "failed": false,[39m
+[31m+     "totalWithLevel": 0,[39m
+[31m+     "trackLevels": Object {},[39m
+[31m+   },[39m
+[31m+   "recommendedBooks": Array [],[39m
+[31m+   "recommendedSets": Array [],[39m
+[31m+   "recommendedSetsStatus": "no-diagnostic",[39m
+[31m+   "resources": Object {[39m
+[31m+     "books": Array [[39m
+[31m+       Object {[39m
+[31m+         "author": null,[39m
+[31m+         "bookId": "b1",[39m
+[31m+         "completedChapters": 0,[39m
+[31m+         "inProgressChapters": 0,[39m
+[31m+         "lastStudiedAt": null,[39m
+[31m+         "resumeTextId": "t1",[39m
+[31m+         "title": "B",[39m
+[31m+         "totalChapters": 1,[39m
+[31m+       },[39m
+[31m+     ],[39m
+[31m+     "scripts": Array [],[39m
+[31m+     "sets": Array [[39m
+[31m+       Object {[39m
+[31m+         "href": "/wordvault/browse?filter=set:s1",[39m
+[31m+         "title": "S",[39m
+[31m+         "wordCount": 1,[39m
+[31m+       },[39m
+[31m+     ],[39m
+[31m+   },[39m
+[31m+   "total": 1,[39m
+[31m+   "weeklyDone": 0,[39m
+[31m+   "weeklyTarget": 84,[39m
+[31m+ }[39m
+
+[36m [2m❯[22m src/lib/wordvault/__tests__/hub-query-read-errors.test.ts:[2m42:57[22m[39m
+    [90m 40| [39m  [35mfor[39m ([35mconst[39m t [35mof[39m [[32m'user_profiles'[39m[33m,[39m [32m'daily_activity'[39m[33m,[39m [32m'texts'[39m[33m,[39m [32m'user_w[39m…
+    [90m 41| [39m    [34mit[39m([32m`rejects when [39m[36m${[39mt[36m}[39m[32m read errors`[39m[33m,[39m [35masync[39m () [33m=>[39m {
+    [90m 42| [39m      [35mawait[39m [34mexpect[39m([34mloadHubData[39m([34mstub[39m({ [t][33m:[39m bad })[33m,[39m [32m'u1'[39m))[33m.[39mrejects[33m.[39m[34mtoTh[39m…
+    [90m   | [39m                                                        [31m^[39m
+    [90m 43| [39m    })
+    [90m 44| [39m  }
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯[22m[39m
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m6 failed[39m[22m[2m | [22m[1m[32m2 passed[39m[22m[90m (8)[39m
+[2m   Start at [22m 17:48:05
+[2m   Duration [22m 2.23s[2m (transform 265ms, setup 0ms, collect 368ms, tests 52ms, environment 0ms, prepare 363ms)[22m
+
