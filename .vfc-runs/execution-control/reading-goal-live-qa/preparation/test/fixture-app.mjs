@@ -4,7 +4,7 @@
 //   /library/scripts: section[data-reading-goals] · 「이 목표 저장하기」→ group「목표 저장 확인」「저장」· 「잠시 멈추기」「다시 시작하기」
 //   서버 액션 = 같은 경로 POST + Next-Action 머리 + 인자 배열 본문 → text/x-component 줄 응답
 //   화면 진입 때 분석(sendBeacon /api/analytics/event · fetch posthog 외부) 요청을 보낸다 — 드라이버가 막아야 한다
-//   결함 주입: /__fault { appendDrop, dupConfirm } — 실제 시스템을 흉내 낸 것이며 실제 Auth/DB 가 아니다.
+//   결함 주입: /__fault { appendDrop, dupConfirm, appendHold(커밋 뒤 응답을 닫을 때까지 보류) } — 실제 시스템을 흉내 낸 것이며 실제 Auth/DB 가 아니다.
 import http from 'node:http'
 import { randomUUID } from 'node:crypto'
 
@@ -52,7 +52,8 @@ export async function startFixture(o = {}) {
   const ledger = new Map()
   if (o.aExisting) ledger.set(users['a@qa.test'].id, [{ goalId: randomUUID(), revision: 1, previousRevision: null, templateId: 'C-RD1', templateVersion: 1, action: 'create', lifecycle: 'active', recordedAt: '2026-11-02T00:00:00.000Z', requestKey: randomUUID() }])
   const sessions = new Map()
-  const fault = { appendDrop: false, dupConfirm: false, ...o.fault }
+  const fault = { appendDrop: false, dupConfirm: false, appendHold: false, ...o.fault }
+  const sbHits = { token: 0 }
   const writes = { app: 0 }
   const rowsOf = (uid) => ledger.get(uid) ?? []
   const latest = (rows) => Object.values(rows.reduce((m, r) => ((m[r.goalId] = !m[r.goalId] || m[r.goalId].revision < r.revision ? r : m[r.goalId]), m), {}))
@@ -65,6 +66,7 @@ export async function startFixture(o = {}) {
       s.setHeader('access-control-allow-headers', 'content-type')
       if (q.method === 'OPTIONS') return void (s.writeHead(204), s.end())
       if (q.url.startsWith('/auth/v1/token?grant_type=password')) {
+        sbHits.token++
         const { email, password } = JSON.parse(body || '{}')
         const u = users[email]
         if (!u || u.pw !== password) return void (s.writeHead(400), s.end('{}'))
@@ -121,6 +123,7 @@ export async function startFixture(o = {}) {
           const prev = rows.filter((r) => r.goalId === goalId).length
           const row = { goalId, revision: prev + 1, previousRevision: prev || null, templateId: 'C-RD1', templateVersion: 1, action: req.action, lifecycle: req.action === 'pause' ? 'paused' : 'active', recordedAt: new Date(Date.UTC(2026, 10, 2, 1, 0, rows.length)).toISOString(), requestKey: req.requestKey }
           ledger.set(uid, [...rows, row])
+          if (fault.appendHold) return // 커밋했지만 응답을 보내지 않는다(요청은 나갔고 결과는 모름)
           if (fault.appendDrop) {
             fault.appendDrop = false
             // 커밋 뒤 응답을 읽을 수 없게(연결 끊기는 브라우저가 POST 를 조용히 다시 보낼 수 있어 응답 손상으로 흉내 낸다)
@@ -142,6 +145,11 @@ export async function startFixture(o = {}) {
     accounts: { A: { email: 'a@qa.test', password: 'pw-a' }, B: { email: 'b@qa.test', password: 'pw-b' } },
     ledgerRows: () => [...ledger.entries()].map(([k, v]) => ({ who: k === users['a@qa.test'].id ? 'A' : 'B', n: v.length })),
     writes,
-    close: () => Promise.all([new Promise((r) => app.close(r)), new Promise((r) => sb.close(r))]),
+    sbHits,
+    close: () => {
+      app.closeAllConnections?.()
+      sb.closeAllConnections?.()
+      return Promise.all([new Promise((r) => app.close(r)), new Promise((r) => sb.close(r))])
+    },
   }
 }

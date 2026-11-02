@@ -9,7 +9,7 @@ export const CONTRACT = 'R0-READING-GOAL-LIVE-QA-PREP-20261102 v1'
 export const APPROVED_SQL_SHA256 = '11ac517186b7ab2b804c85987fc595f70bf8eef707980afb9cdb2f747088e9cb'
 /** A 원장에 새로 생길 수 있는 최대 행 — create · pause · resume */
 export const BUDGET = Object.freeze({ A_NEW_LEDGER_ROWS: 3, B_NEW_LEDGER_ROWS: 0, OTHER_APP_WRITES: 0 })
-export const PHASES = Object.freeze(['preflight', 'source_pin', 'analytics_block', 'login_a', 'a_existing_check', 'create', 'reload_1', 'pause', 'resume', 'reload_history', 'login_b', 'b_isolation', 'verify'])
+export const PHASES = Object.freeze(['preflight', 'source_pin', 'server_proof', 'analytics_block', 'attempt_marker', 'login_a', 'a_existing_check', 'create', 'reload_1', 'pause', 'resume', 'reload_history', 'login_b', 'b_isolation', 'verify'])
 
 export const sha256 = (buf) => createHash('sha256').update(buf).digest('hex')
 

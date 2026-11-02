@@ -1,12 +1,12 @@
 {
-  "$comment": "승인 마이그레이션 원문에서 읽기 전용으로 도출 + Root 의 기존 DB 영수증(재사용, 지금 조회 아님)과 대조. DB 접근 없음.",
+  "$comment": "승인 마이그레이션 원문에서 읽기 전용으로 도출 + Root 의 기존 영수증 2개(역사적 기록 — 지금의 DB 상태가 아님)와 대조. DB 접근 없음.",
   "source": "supabase/migrations/20261101235535_r0_reading_goal_revision.sql",
   "source_sha256": "11ac517186b7ab2b804c85987fc595f70bf8eef707980afb9cdb2f747088e9cb",
   "applied_catalog": {
     "source": "D:/workspace/Vocaflow-AI-Control/runtime/execution-coordinator/r0-reading-goal-db-20261102/after.json",
     "source_sha256": "a627ae18aaebdc008ac0d7aaa429e6a6579d633d9a6412e3c85af281a8a8b9a4",
     "taken_at": "2026-11-01T23:56:34.567107+00:00",
-    "nature": "reused Root receipt — not a current query; state after that time is UNKNOWN",
+    "nature": "historical Root receipt — not fresh DB state; anything after taken_at is UNKNOWN",
     "observed": {
       "table_present": true,
       "rls": true,
@@ -63,5 +63,19 @@
     "reading_goal_status_by_request_key(uuid) → jsonb · stable security invoker · grant execute authenticated",
     "reading_goal_revision_json(reading_goal_revision) → jsonb · grant execute authenticated",
     "reading_goal_append_only() → trigger · no execute grant"
-  ]
+  ],
+  "migration_binding": {
+    "source": "D:/workspace/Vocaflow-AI-Control/runtime/execution-coordinator/r0-reading-goal-db-20261102/migration-binding.json",
+    "source_sha256": "034a3f1c602a1c82d9fd3450052be708296727fa96acc8204aaea3f073cb32d9",
+    "main_integration_checked_at": "2026-11-02T00:44:24.983762+00:00",
+    "observed": {
+      "version": "20261101235535",
+      "sql_sha256": "11ac517186b7ab2b804c85987fc595f70bf8eef707980afb9cdb2f747088e9cb",
+      "apply_verified": true,
+      "qa_records_created": 0,
+      "main_integration_sha": "8ab2ad3b5bf04a79fd7ae428b70f70ce65a338e9"
+    },
+    "nature": "historical, not fresh DB state",
+    "conflicts_with_migration": []
+  }
 }

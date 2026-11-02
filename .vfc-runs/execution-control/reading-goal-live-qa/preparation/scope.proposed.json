@@ -2,7 +2,7 @@
   "$comment": "제안 범위 — 승인 아님. 이 계약(T-0384)은 실행을 허가하지 않는다. 실제 실행은 Root 준비 수락 → 사용자의 새 승인(이 파일 sha256 + 실행 SHA 결속) 뒤 한 번만.",
   "contract": "R0-READING-GOAL-LIVE-QA-PREP-20261102 v1",
   "status": "PROPOSED_NOT_APPROVED",
-  "source_pin": "source-pin.json (main be66f7b5 blobs, MAIN_PINNED; runnable packet ≠ approval)",
+  "source_pin": "source-pin.json (main c9c5f154 blobs; source pins final, packet NOT runnable until a live grant exists)",
   "approved_sql_sha256": "11ac517186b7ab2b804c85987fc595f70bf8eef707980afb9cdb2f747088e9cb",
   "approved_sql_scope_note": "grant 11ac5171 is DDL-only and does not authorize QA rows",
   "accounts": {
@@ -74,6 +74,8 @@
   ],
   "route": "/library/scripts",
   "driver": "lib/driver.mjs (Playwright chromium; origin allowlist app + Supabase only)",
-  "counters": "attempted append sends (incl. uncertain) separate from server-confirmed appended writes",
-  "schema": "schema-from-migration.json + reused Root DB receipt (taken_at 2026-11-01T23:56:34Z); no current DB query"
+  "counters": "server-action POSTs recorded at the request event (before response); a sent request without a readable response is uncertain, never attempted=0; confirmed only on appended",
+  "schema": "schema-from-migration.json + historical receipts after.json (2026-11-01T23:56:34Z) and migration-binding.json (2026-11-02T00:44:24Z); not fresh DB state",
+  "server_proof": "before first goal write: receipt match · receipt process owns port · served-source sourcemap attestation · named action ids (R3 T-0374/T-0383 approach)",
+  "attempt_marker": "attempt-consumed.json created with flag wx before the first possible Auth call; existing marker → STOP; terminal recorded to attempt-terminal.json (wx); never deleted, never retried"
 }

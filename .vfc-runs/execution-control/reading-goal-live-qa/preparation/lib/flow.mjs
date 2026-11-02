@@ -6,6 +6,8 @@
 //   어떤 단계든 저장 결과가 확정 저장(appended)이 아니면 그 자리에서 멈춘다 — 다시 보내기 · 새 키 · 재무장 없음.
 //   카운터: attempted(브라우저가 실제로 보낸 append 수 — 결과 불명 포함) 와 confirmed(서버가 appended 로 확인) 를 따로 센다.
 //   모든 종료 경로는 정리(컨텍스트 · 브라우저 close)를 **기다린 뒤** 위생 처리된 phase · result · 시각 · 카운터를 남긴다.
+//   Root F01: 원본 고정 뒤 · 첫 쓰기 전 서버 증명(영수증 · 포트 소유 · 서빙 원본 · 이름 액션 id). F02: 첫 Auth 가능 호출 전 소비 표식(wx) —
+//   이미 있으면 그 자리 STOP(재시도 없음), 만든 뒤의 모든 종료는 그 종료 기록을 따로 남긴다(실패 상태 보존 · 덮어쓰지 않음).
 import { BUDGET, CONTRACT, checkBudget, checkScope, checkSourcePin, sanitizeTerminal } from './guards.mjs'
 
 const SAVED = new Set(['appended'])
@@ -39,6 +41,7 @@ export async function runFlow(d, cfg) {
   const authEffects = { freshLogins: counters.logins, sessionMarginMinutes: {}, refreshObserved: null, tokenRotationObserved: null, refreshGrantRequests: null, serverSideAuditEffects: 'UNKNOWN_NOT_OBSERVABLE' }
   let analytics = null
   let budget = null
+  let consumed = false
   const step = (p) => {
     phase = p
   }
@@ -67,7 +70,7 @@ export async function runFlow(d, cfg) {
     } catch {
       cleanup.push('browser_close_failed')
     }
-    return sanitizeTerminal({
+    const rec = sanitizeTerminal({
       contract: CONTRACT,
       phase,
       result,
@@ -83,6 +86,14 @@ export async function runFlow(d, cfg) {
       pass: result === 'completed',
       cleanup,
     })
+    if (consumed) {
+      try {
+        await d.recordTerminal(rec)
+      } catch {
+        rec.cleanup.push('terminal_record_failed')
+      }
+    }
+    return rec
   }
   const snapAnalytics = () => {
     if (!owned.length) return
@@ -100,11 +111,23 @@ export async function runFlow(d, cfg) {
     if (!pin.ok) throw new Stop(`source:${pin.problems[0]}`)
     done.push('source_pin')
 
+    step('server_proof')
+    const sp = await d.serverProof()
+    if (!sp?.ok) throw new Stop(`server:${sp?.problems?.[0] ?? 'unproven'}`)
+    if (!d.setActionIds(sp.actionIds)) throw new Stop('server:ACTION_BINDING_UNRESOLVED')
+    done.push('server_proof')
+
     step('analytics_block')
     const a = await d.newContext('A')
     owned.push(a)
     if (!a.blocker.state().armed) a.blocker.arm()
     done.push('analytics_block')
+
+    step('attempt_marker')
+    // 첫 Auth 가능 호출 바로 전 — 배타 생성(wx). 이미 있으면 이 승인은 소비됐다: 다시 시도하지 않는다
+    if (!(await d.consumeAttempt())) throw new Stop('attempt_already_consumed')
+    consumed = true
+    done.push('attempt_marker')
 
     step('login_a')
     counters.logins.A++

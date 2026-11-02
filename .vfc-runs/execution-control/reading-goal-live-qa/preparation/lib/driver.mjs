@@ -9,8 +9,8 @@
 //   - 선택자: SavedReadingGoals.tsx 의 section[data-reading-goals] · 버튼 이름 「이 목표 저장하기」「저장」「잠시 멈추기」「다시 시작하기」
 //             · ul[aria-label="목표"] > li · 「바뀐 기록」 ol > li
 //   - 로그인: tests/e2e/utils/auth.ts attemptLogin 과 같은 일반 비밀번호 폼(input[type=email|password] · button[type=submit]) — 단 재시도 · 상태 파일 재사용 없음
-//   서버 액션 식별: 브라우저가 실제로 보낸 POST(Next-Action 머리 · 인자 배열 모양)에서 관측한다. 상태 액션 id 는 load · append 와 같은 클라이언트 청크의
-//   나머지 하나로만 정한다(정확히 하나가 아니면 STOP — 추측하지 않는다).
+//   서버 액션 식별: 서버 증명(lib/server-proof.mjs)이 같은 빌드의 서버 산출물에서 export 이름으로 찾은 id 만 쓴다. 브라우저 POST 는 요청 이벤트에서 기록하고
+//   그 Next-Action 이 이름 id 와 다르면 action_id_mismatch 로 멈춘다. 이름 id 가 없거나 모호하면 실행 전 STOP.
 //   출처 허용 목록: 앱 출처 + Supabase 출처만. 그 밖과 분석(/api/analytics/event · posthog · sendBeacon)은 첫 탐색 전에 막는다.
 //   원응답 · id · 쿠키 · 토큰은 메모리에서만 비교하고 공개 기록에 싣지 않는다.
 import { createHash } from 'node:crypto'
@@ -55,15 +55,17 @@ export function classifyAction(args) {
   return null
 }
 
-/** 같은 청크 안의 액션 id 들 중 관측한 load · append 를 뺀 나머지가 정확히 하나일 때만 상태 액션 id */
-export function deriveStatusActionId(chunks, loadId, appendId) {
-  const found = new Set()
-  for (const src of chunks) {
-    if (!src.includes(loadId) || !src.includes(appendId)) continue
-    for (const m of src.matchAll(/["']([0-9a-f]{40,42})["']/g)) if (m[1] !== loadId && m[1] !== appendId) found.add(m[1])
-  }
-  return found.size === 1 ? [...found][0] : null
+/**
+ * Root F04 — 서버 액션 id 는 **같은 빌드의 서버 산출물에서 이름으로** 찾는다(registerServerReference(<export 이름>, "<id>")).
+ *   이름 하나에 서로 다른 id 가 둘 이상이거나 없으면 null → 실행은 STOP. 남은 hex 를 고르는 추측은 쓰지 않는다.
+ */
+export function findNamedActionId(serverArtifactText, exportName) {
+  const ids = new Set()
+  const re = /registerServerReference\)?\(\s*([A-Za-z0-9_$]+)\s*,\s*["']([0-9a-f]{40,42})["']/g
+  for (const m of String(serverArtifactText).matchAll(re)) if (m[1] === exportName) ids.add(m[2])
+  return ids.size === 1 ? [...ids][0] : null
 }
+export const ACTION_EXPORTS = Object.freeze({ load: 'loadReadingGoalsAction', append: 'appendReadingGoalAction', status: 'readingGoalStatusAction' })
 
 /**
  * @param o { chromium, appOrigin, supabaseOrigin, accounts: { A: {email,password}, B: {...} }, timeoutMs, minSessionMarginMinutes, now }
@@ -75,14 +77,14 @@ export function createBrowserDriver(o) {
   const sbOrigin = new URL(o.supabaseOrigin).origin
   const T = o.timeoutMs ?? 20_000
   const auth = { refreshGrants: 0, rotation: false }
-  /** 같은 빌드의 서버 액션 id — 컨텍스트끼리 공유(B 는 append 를 보내지 않으므로 A 가 관측한 id 를 쓴다) */
-  const ids = {}
+  /** 서버 증명이 이름으로 찾은 액션 id(setActionIds) — 관측한 요청의 Next-Action 이 이것과 다르면 그 쓰기는 action_id_mismatch */
+  let ids = null
 
   async function newContext(account) {
     browser ??= await o.chromium.launch()
     const context = await browser.newContext({ baseURL: appOrigin, viewport: { width: 1280, height: 900 } })
     const blocker = createAnalyticsBlocker()
-    const st = { leaked: 0, external: 0, actions: [], chunks: [], owner: null, cookieStart: null, lastLoad: null }
+    const st = { leaked: 0, external: 0, actions: [], owner: null, cookieStart: null, lastLoad: null }
     // ① 첫 탐색 전 — 네트워크 관문 + sendBeacon 가로채기
     await context.addInitScript(() => {
       const w = window
@@ -109,63 +111,79 @@ export function createBrowserDriver(o) {
     page.on('framenavigated', (f) => {
       if (f === page.mainFrame()) blocker.onNavigate()
     })
+    // Root F03 — 서버 액션 POST 는 **요청 이벤트에서** 기록한다(응답 전). 응답이 안 오거나 클릭이 시간 초과돼도 보낸 사실은 남는다
+    const byReq = new Map()
+    page.on('request', (req) => {
+      const id = req.headers()['next-action']
+      if (req.method() !== 'POST' || !id) return
+      let args = null
+      try {
+        args = JSON.parse(req.postData() ?? 'null')
+      } catch {
+        /* 모양 모름 */
+      }
+      const kind = classifyAction(args)
+      if (!kind) return
+      st.owner ??= args[0]
+      const entry = { kind, args, actionId: id, idMatches: !!ids && ids[kind] === id, state: 'pending', ok: false, body: null }
+      byReq.set(req, entry)
+      st.actions.push(entry)
+    })
     page.on('response', async (res) => {
       const req = res.request()
+      const entry = byReq.get(req)
+      if (!entry) return
       try {
-        if (req.resourceType() === 'script' && new URL(req.url()).origin === appOrigin) st.chunks.push(await res.text())
-        const id = req.headers()['next-action']
-        if (req.method() !== 'POST' || !id) return
-        const args = JSON.parse(req.postData() ?? 'null')
-        const kind = classifyAction(args)
-        if (!kind) return
-        ids[kind] = id
-        st.owner ??= args[0]
-        const entry = { kind, args, ok: res.ok(), body: null }
+        entry.ok = res.ok()
         entry.body = parseFlight(await res.text().catch(() => ''))
-        st.actions.push(entry)
       } catch {
-        /* 관측 실패는 결과를 만들지 않는다 — 아래 대기가 unconfirmed 로 본다 */
+        /* 해석 실패 — 결과 모름 */
       }
+      entry.state = 'responded'
     })
     page.on('requestfailed', (req) => {
-      const id = req.headers()['next-action']
-      if (req.method() === 'POST' && id) {
-        try {
-          const args = JSON.parse(req.postData() ?? 'null')
-          const kind = classifyAction(args)
-          if (kind) st.actions.push({ kind, args, ok: false, body: null })
-        } catch {
-          /* 무시 */
-        }
-      }
+      const entry = byReq.get(req)
+      if (entry) entry.state = 'failed'
     })
 
     const authCookie = async () => (await context.cookies(appOrigin)).filter((c) => /^sb-[a-z0-9]+-auth-token/.test(c.name)).map((c) => c.value).join('|')
+    /** 그 종류의 첫 요청이 응답(또는 실패)까지 가길 기다린다 — 시간 안에 안 끝나면 pending 그대로 돌려준다 */
     const waitAction = async (kind, from) => {
       const t0 = Date.now()
       while (Date.now() - t0 < T) {
         const hit = st.actions.slice(from).find((x) => x.kind === kind)
-        if (hit) return hit
+        if (hit && hit.state !== 'pending') return hit
         await page.waitForTimeout(50)
       }
-      return null
+      return st.actions.slice(from).find((x) => x.kind === kind) ?? null
     }
     const sendsSince = (kind, from) => st.actions.slice(from).filter((x) => x.kind === kind).length
     const loadNow = async (from) => {
       const r = await waitAction('load', from)
       const b = r?.body
-      if (!r || !r.ok || !b || typeof b.state !== 'string') return { state: 'unavailable', goals: [], history: [] }
+      if (!r || r.state !== 'responded' || !r.idMatches || !r.ok || !b || typeof b.state !== 'string') return { state: 'unavailable', goals: [], history: [] }
       st.lastLoad = b
       return { state: b.state, goals: Array.isArray(b.goals) ? b.goals : [], history: Array.isArray(b.history) ? b.history : [] }
     }
     const write = async (kind, click) => {
       const from = st.actions.length
-      await click()
+      let clickFailed = false
+      try {
+        await click()
+      } catch {
+        clickFailed = true // 클릭 시간 초과 — 그래도 요청이 나갔는지는 아래 요청 기록이 말한다
+      }
       const r = await waitAction('append', from)
       await page.waitForTimeout(300) // 같은 프레임 중복 전송 관측 창
       const attempted = sendsSince('append', from)
       const b = r?.body
-      const outcome = !r ? 'unconfirmed' : !r.ok || !b || typeof b.status !== 'string' ? 'unconfirmed' : b.status
+      const outcome = !r
+        ? clickFailed ? 'click_failed_not_sent' : 'not_sent'
+        : !r.idMatches
+          ? 'action_id_mismatch'
+          : r.state !== 'responded' || !r.ok || !b || typeof b.status !== 'string'
+            ? 'unconfirmed'
+            : b.status
       return { outcome, sends: attempted, goalId: b?.revision?.goalId ?? null, requestKey: r?.args?.[1]?.requestKey ?? null, kind }
     }
     const btn = (s, scope) => (scope ?? page).getByRole(s.role, { name: s.name, exact: true })
@@ -223,7 +241,7 @@ export function createBrowserDriver(o) {
       resume: async () => write('resume', () => btn(SELECTORS.resume).click({ timeout: T })),
       /** 같은 출처 · B 쿠키로 실제 상태 액션을 한 번 — id 는 관측 · 청크에서만 */
       statusByRequestKey: async (requestKey) => {
-        const id = ids.status ?? (ids.load && ids.append ? deriveStatusActionId(st.chunks, ids.load, ids.append) : null)
+        const id = ids?.status
         if (!id || !st.owner) return { status: 'action_unresolved' }
         const text = await page.evaluate(
           async ([path, actionId, body]) => {
@@ -257,6 +275,11 @@ export function createBrowserDriver(o) {
     pagePath: PAGE_PATH,
     sourceActual: o.sourceActual,
     newContext,
+    /** 서버 증명(lib/server-proof.mjs)이 이름으로 찾은 load · append · status id — 셋 다 있어야 한다 */
+    setActionIds: (x) => {
+      ids = x && x.load && x.append && x.status ? { ...x } : null
+      return !!ids
+    },
     ledgerCounts: async () => {
       const a = await ctxs.A.reload()
       const b = await ctxs.B.reload()

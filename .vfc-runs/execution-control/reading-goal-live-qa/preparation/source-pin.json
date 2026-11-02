@@ -1,9 +1,9 @@
 {
-  "$comment": "T-0384 최종 원본 고정 — main be66f7b5 의 blob(T-0382 33182b8d 병합 · T-0381 포함). 앞선 고정 f276ccf0 와 17개 모두 같은 blob. runnable=true 는 「패킷이 실행 가능한 원본에 결속됨」일 뿐 실행 승인이 아니다 — 실제 실행은 사용자 승인 파일(실행 SHA · PACKET · scope sha256) 이 있어야 한다.",
+  "$comment": "T-0384 최종 원본 고정 — main c9c5f154 의 blob(T-0381 · T-0382 포함, 17개 모두 f276ccf0 · be66f7b5 와 같은 blob). provisional=false 는 **원본 고정에만** 해당한다. 패킷은 실제 승인(live grant)이 생기기 전까지 runnable=false — runner 는 runnable=false 면 드라이버를 만들지 않는다.",
   "contract": "R0-READING-GOAL-LIVE-QA-PREP-20261102 v1",
-  "commit": "be66f7b585dcb1198c67872238045a42ab1cf266",
-  "status": "MAIN_PINNED",
-  "runnable": true,
+  "commit": "c9c5f154876caec2065a247ff2e756e5dde01a1c",
+  "status": "MAIN_PINNED_AWAITING_LIVE_GRANT",
+  "runnable": false,
   "provisional": false,
   "hash_basis": "git blob content at commit (git show <commit>:<path> | sha256)",
   "files": {
@@ -33,15 +33,20 @@
   "bindings": {
     "route": "/library/scripts — page.tsx renders <SavedReadingGoalsEntry viewer={goalViewer} /> (getUser once per render; unavailable ≠ signed_out)",
     "adapter": "SavedReadingGoalsEntry.readingGoalActionsPort → actions.ts loadReadingGoalsAction(expectedOwnerId) · appendReadingGoalAction(expectedOwnerId, req) · readingGoalStatusAction(expectedOwnerId, requestKey) → createReadingGoalRepository() per call (cookie-bound server client, getUser, owner compare, one RPC)",
-    "action_ids": "build-generated; observed from the browser's own POST (Next-Action header + argument shape); status id = the single remaining id in the chunk that holds both observed ids, else STOP",
+    "action_ids": "named server references in the served build artifact: registerServerReference(loadReadingGoalsAction|appendReadingGoalAction|readingGoalStatusAction, \"<id>\") — exactly one each, else STOP (lib/server-proof.mjs)",
     "selectors": "section[data-reading-goals] · button 「이 목표 저장하기」 → group 「목표 저장 확인」 button 「저장」 · 「잠시 멈추기」 · 「다시 시작하기」 · ul[aria-label=\"목표\"] > li (SavedReadingGoals.tsx d6d8e7c6)",
     "login": "tests/e2e/utils/auth.ts attemptLogin form selectors (input[type=email|password], button[type=submit]); no retry, no storage-state reuse; /login?next=/library/scripts",
-    "schema": "schema-from-migration.json + Root DB receipt after.json (taken_at 2026-11-01T23:56:34.567107+00:00) — reused receipt, not a current query"
+    "schema": "schema-from-migration.json + historical Root receipts after.json (taken_at 2026-11-01T23:56:34.567107+00:00) and migration-binding.json (main_integration_checked_at 2026-11-02T00:44:24.983762+00:00) — historical, not fresh DB state",
+    "served_source": "R3 approach (T-0374/T-0383): server receipt (wx) + RECEIPT_PROCESS_OWNS_PORT + inline-sourcemap attestation of page/actions/Entry/SavedReadingGoals/repository against these pins"
   },
-  "unresolved_bindings": [],
+  "unresolved_bindings": [
+    "live grant (user approval bound to execution SHA · PACKET · scope)",
+    "server receipt from an operator-started loopback server for this run (none exists yet)"
+  ],
   "frozen_branch_commits": {
     "T-0382": "f276ccf0336b18c2a10465c2c5a64308be0feef0",
     "T-0382_merge_in_main": "33182b8d",
-    "T-0381": "d738c146600e95969dc183a84a6946ff3b526cbc"
+    "T-0381": "d738c146600e95969dc183a84a6946ff3b526cbc",
+    "previous_main_pin": "be66f7b585dcb1198c67872238045a42ab1cf266"
   }
 }
