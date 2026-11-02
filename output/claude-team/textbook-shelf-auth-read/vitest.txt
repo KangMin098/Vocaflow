@@ -1,0 +1,14 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+◇ injected env (0) from ..\..\.env.local // tip: ⌘ multiple files { path: ['.env.local', '.env'] }
+◇ injected env (0) from .env.local // tip: ⌘ override existing { override: true }
+
+[7m[1m[36m RUN [39m[22m[27m [36mv1.6.1[39m [90mD:/workspace/vocaflow-textbook-auth/apps/web[39m
+
+ [32m✓[39m src/app/(main)/library/textbooks/__tests__/shelf-auth-read.test.tsx [2m ([22m[2m5 tests[22m[2m)[22m[90m 162[2mms[22m[39m
+ [32m✓[39m src/lib/textbook/__tests__/my-shelf-auth-read.test.ts [2m ([22m[2m5 tests[22m[2m)[22m[90m 9[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m2 passed[39m[22m[90m (2)[39m
+[2m      Tests [22m [1m[32m10 passed[39m[22m[90m (10)[39m
+[2m   Start at [22m 17:40:13
+[2m   Duration [22m 10.29s[2m (transform 3.33s, setup 1ms, collect 7.67s, tests 171ms, environment 1ms, prepare 686ms)[22m
+
