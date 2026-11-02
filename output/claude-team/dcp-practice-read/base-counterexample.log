@@ -1,0 +1,173 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+◇ injected env (0) from ..\..\.env.local // tip: ◈ secrets for agents [www.dotenvx.com]
+◇ injected env (0) from .env.local // tip: ⌘ suppress logs { quiet: true }
+
+[7m[1m[36m RUN [39m[22m[27m [36mv1.6.1[39m [90mD:/workspace/vocaflow-dcp-practice-read/apps/web[39m
+
+ [33m❯[39m src/lib/learner/__tests__/dcp-practice-unavailable.test.ts [2m ([22m[2m5 tests[22m [2m|[22m [31m5 failed[39m[2m)[22m[90m 51[2mms[22m[39m
+[31m   [33m❯[31m src/lib/learner/__tests__/dcp-practice-unavailable.test.ts[2m > [22mfetchDcpPracticeItems — 읽기 실패 ≠ 잠김[2m > [22ma getUser 오류(세션 없음 아님) → unavailable[39m
+[31m     → expected { active: false, items: [], …(2) } to match object { active: false, items: [], …(2) }
+(1 matching property omitted from actual)[39m
+[31m   [33m❯[31m src/lib/learner/__tests__/dcp-practice-unavailable.test.ts[2m > [22mfetchDcpPracticeItems — 읽기 실패 ≠ 잠김[2m > [22mb 로그인 세션 없음(AuthSessionMissingError) → unavailable 아님[39m
+[31m     → expected undefined to be false // Object.is equality[39m
+[31m   [33m❯[31m src/lib/learner/__tests__/dcp-practice-unavailable.test.ts[2m > [22mfetchDcpPracticeItems — 읽기 실패 ≠ 잠김[2m > [22mc prescribe_today 오류 → unavailable[39m
+[31m     → expected { active: false, items: [], …(2) } to match object { active: false, items: [], …(2) }
+(1 matching property omitted from actual)[39m
+[31m   [33m❯[31m src/lib/learner/__tests__/dcp-practice-unavailable.test.ts[2m > [22mfetchDcpPracticeItems — 읽기 실패 ≠ 잠김[2m > [22md prescribe_today 오류 없이 빈 응답(null) → unavailable[39m
+[31m     → expected undefined to be true // Object.is equality[39m
+[31m   [33m❯[31m src/lib/learner/__tests__/dcp-practice-unavailable.test.ts[2m > [22mfetchDcpPracticeItems — 읽기 실패 ≠ 잠김[2m > [22me 정상 응답이지만 연습 블록이 안 열림 → 잠김 안내 그대로(unavailable 아님)[39m
+[31m     → expected { active: false, items: [], …(2) } to deeply equal { active: false, items: [], …(3) }[39m
+ [33m❯[39m src/app/(main)/practice/dcp/__tests__/unavailable-page.test.tsx [2m ([22m[2m4 tests[22m [2m|[22m [31m2 failed[39m[2m)[22m[90m 166[2mms[22m[39m
+[31m   [33m❯[31m src/app/(main)/practice/dcp/__tests__/unavailable-page.test.tsx[2m > [22m/practice/dcp 읽기 실패 화면[2m > [22munavailable → role=alert 실패 안내 · 잠김 문구 없음 · 다시 불러오기(같은 주소 · from 보존) · 돌아가기[39m
+[31m     → expected '<div class="min-h-dvh bg-[var(--canva…' to contain 'role="alert"'[39m
+[31m   [33m❯[31m src/app/(main)/practice/dcp/__tests__/unavailable-page.test.tsx[2m > [22m/practice/dcp 읽기 실패 화면[2m > [22mfrom 없음 → 다시 불러오기는 /practice/dcp[39m
+[31m     → expected [ '/hub', '/hub' ] to include '/practice/dcp'[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[1m[7m Failed Tests 7 [27m[22m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/lib/learner/__tests__/dcp-practice-unavailable.test.ts[2m > [22mfetchDcpPracticeItems — 읽기 실패 ≠ 잠김[2m > [22ma getUser 오류(세션 없음 아님) → unavailable
+[31m[1mAssertionError[22m: expected { active: false, items: [], …(2) } to match object { active: false, items: [], …(2) }
+(1 matching property omitted from actual)[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  Object {[22m
+[2m    "active": false,[22m
+[2m    "doneToday": false,[22m
+[2m    "items": Array [],[22m
+[32m-   "unavailable": true,[39m
+[2m  }[22m
+
+[36m [2m❯[22m src/lib/learner/__tests__/dcp-practice-unavailable.test.ts:[2m39:15[22m[39m
+    [90m 37| [39m    ctl[33m.[39mauthError [33m=[39m { name[33m:[39m [32m'AuthRetryableFetchError'[39m[33m,[39m message[33m:[39m [32m'fetch[39m…
+    [90m 38| [39m    [35mconst[39m r [33m=[39m [35mawait[39m [34mfetchDcpPracticeItems[39m()
+    [90m 39| [39m    [34mexpect[39m(r)[33m.[39m[34mtoMatchObject[39m({ active[33m:[39m [35mfalse[39m[33m,[39m items[33m:[39m [][33m,[39m doneToday[33m:[39m [35mfal[39m…
+    [90m   | [39m              [31m^[39m
+    [90m 40| [39m  })
+    [90m 41| [39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/7]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/lib/learner/__tests__/dcp-practice-unavailable.test.ts[2m > [22mfetchDcpPracticeItems — 읽기 실패 ≠ 잠김[2m > [22mb 로그인 세션 없음(AuthSessionMissingError) → unavailable 아님
+[31m[1mAssertionError[22m: expected undefined to be false // Object.is equality[39m
+
+[32m- Expected:[39m 
+false
+
+[31m+ Received:[39m 
+undefined
+
+[36m [2m❯[22m src/lib/learner/__tests__/dcp-practice-unavailable.test.ts:[2m46:27[22m[39m
+    [90m 44| [39m    ctl[33m.[39mauthError [33m=[39m { name[33m:[39m [32m'AuthSessionMissingError'[39m[33m,[39m message[33m:[39m [32m'Auth [39m…
+    [90m 45| [39m    [35mconst[39m r [33m=[39m [35mawait[39m [34mfetchDcpPracticeItems[39m()
+    [90m 46| [39m    [34mexpect[39m(r[33m.[39munavailable)[33m.[39m[34mtoBe[39m([35mfalse[39m)
+    [90m   | [39m                          [31m^[39m
+    [90m 47| [39m    [34mexpect[39m(r[33m.[39mactive)[33m.[39m[34mtoBe[39m([35mfalse[39m)
+    [90m 48| [39m  })
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/7]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/lib/learner/__tests__/dcp-practice-unavailable.test.ts[2m > [22mfetchDcpPracticeItems — 읽기 실패 ≠ 잠김[2m > [22mc prescribe_today 오류 → unavailable
+[31m[1mAssertionError[22m: expected { active: false, items: [], …(2) } to match object { active: false, items: [], …(2) }
+(1 matching property omitted from actual)[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  Object {[22m
+[2m    "active": false,[22m
+[2m    "doneToday": false,[22m
+[2m    "items": Array [],[22m
+[32m-   "unavailable": true,[39m
+[2m  }[22m
+
+[36m [2m❯[22m src/lib/learner/__tests__/dcp-practice-unavailable.test.ts:[2m53:15[22m[39m
+    [90m 51| [39m    ctl[33m.[39mrpc [33m=[39m { data[33m:[39m [35mnull[39m[33m,[39m error[33m:[39m { message[33m:[39m [32m'statement timeout'[39m } }
+    [90m 52| [39m    [35mconst[39m r [33m=[39m [35mawait[39m [34mfetchDcpPracticeItems[39m()
+    [90m 53| [39m    [34mexpect[39m(r)[33m.[39m[34mtoMatchObject[39m({ active[33m:[39m [35mfalse[39m[33m,[39m items[33m:[39m [][33m,[39m doneToday[33m:[39m [35mfal[39m…
+    [90m   | [39m              [31m^[39m
+    [90m 54| [39m  })
+    [90m 55| [39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/7]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/lib/learner/__tests__/dcp-practice-unavailable.test.ts[2m > [22mfetchDcpPracticeItems — 읽기 실패 ≠ 잠김[2m > [22md prescribe_today 오류 없이 빈 응답(null) → unavailable
+[31m[1mAssertionError[22m: expected undefined to be true // Object.is equality[39m
+
+[32m- Expected:[39m 
+true
+
+[31m+ Received:[39m 
+undefined
+
+[36m [2m❯[22m src/lib/learner/__tests__/dcp-practice-unavailable.test.ts:[2m59:27[22m[39m
+    [90m 57| [39m    ctl[33m.[39mrpc [33m=[39m { data[33m:[39m [35mnull[39m[33m,[39m error[33m:[39m [35mnull[39m }
+    [90m 58| [39m    [35mconst[39m r [33m=[39m [35mawait[39m [34mfetchDcpPracticeItems[39m()
+    [90m 59| [39m    [34mexpect[39m(r[33m.[39munavailable)[33m.[39m[34mtoBe[39m([35mtrue[39m)
+    [90m   | [39m                          [31m^[39m
+    [90m 60| [39m  })
+    [90m 61| [39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/7]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/lib/learner/__tests__/dcp-practice-unavailable.test.ts[2m > [22mfetchDcpPracticeItems — 읽기 실패 ≠ 잠김[2m > [22me 정상 응답이지만 연습 블록이 안 열림 → 잠김 안내 그대로(unavailable 아님)
+[31m[1mAssertionError[22m: expected { active: false, items: [], …(2) } to deeply equal { active: false, items: [], …(3) }[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  Object {[22m
+[2m    "active": false,[22m
+[2m    "doneToday": false,[22m
+[2m    "items": Array [],[22m
+[2m    "steered": false,[22m
+[32m-   "unavailable": false,[39m
+[2m  }[22m
+
+[36m [2m❯[22m src/lib/learner/__tests__/dcp-practice-unavailable.test.ts:[2m65:15[22m[39m
+    [90m 63| [39m    ctl[33m.[39mrpc [33m=[39m { data[33m:[39m { blocks[33m:[39m [{ kind[33m:[39m [32m'practice'[39m[33m,[39m active[33m:[39m [35mfalse[39m }] …
+    [90m 64| [39m    [35mconst[39m r [33m=[39m [35mawait[39m [34mfetchDcpPracticeItems[39m()
+    [90m 65| [39m    [34mexpect[39m(r)[33m.[39m[34mtoEqual[39m({ active[33m:[39m [35mfalse[39m[33m,[39m items[33m:[39m [][33m,[39m steered[33m:[39m [35mfalse[39m[33m,[39m done…
+    [90m   | [39m              [31m^[39m
+    [90m 66| [39m  })
+    [90m 67| [39m})
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/7]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/app/(main)/practice/dcp/__tests__/unavailable-page.test.tsx[2m > [22m/practice/dcp 읽기 실패 화면[2m > [22munavailable → role=alert 실패 안내 · 잠김 문구 없음 · 다시 불러오기(같은 주소 · from 보존) · 돌아가기
+[31m[1mAssertionError[22m: expected '<div class="min-h-dvh bg-[var(--canva…' to contain 'role="alert"'[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- role="alert"[39m
+[31m+ <div class="min-h-dvh bg-[var(--canvas,var(--bg2))] pl-[env(safe-area-inset-left)] pr-[env(safe-area-inset-right)]"><main class="mx-auto w-full max-w-[580px] px-4"><div class="flex flex-col gap-4 py-6 md:py-8"><header class="flex flex-col gap-1"><a class="inline-flex min-h-[44px] w-fit min-w-[44px] items-center gap-1 font-display text-[12px] font-[700] text-[var(--t2)] no-underline transition-colors duration-[var(--dur-normal)] hover:text-[var(--p)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--p)]" href="/practice"><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-left" aria-hidden="true"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg>연습</a><h1 class="font-editorial text-[20px] font-[800] text-[var(--t1)]">구문 연습</h1><p class="break-keep font-body text-[13px] text-[var(--t2)]">문장의 순서와 위치로 글의 논리 구조를 훈련해요.</p></header><section aria-label="구문 연습 없음" class="flex flex-col items-center gap-3 rounded-[var(--r-lg)] border border-[var(--bd)] bg-[var(--bg)] p-8 text-center shadow-[var(--sh-sm)]"><p class="break-keep font-display text-[15px] font-[700] text-[var(--t1)]">오늘 준비된 구문 연습이 없어요</p><p class="break-keep font-body text-[13px] leading-relaxed text-[var(--t2)]">구문 연습은 학습 단계가 무르익으면 열려요. 오늘은 읽기와 복습으로 흐름을 이어가 볼까요?</p><a class="inline-flex min-h-[44px] items-center rounded-[var(--r-md)] bg-[var(--ju)] px-5 font-display text-[14px] font-[700] text-[var(--on-ju)] no-underline shadow-[var(--sh-xs)] transition-all duration-[var(--dur-normal)] hover:bg-[var(--ju-ink)] active:bg-[var(--p-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ju)]" href="/practice">연습로 돌아가기</a></section></div></main></div>[39m
+
+[36m [2m❯[22m src/app/(main)/practice/dcp/__tests__/unavailable-page.test.tsx:[2m26:18[22m[39m
+    [90m 24| [39m    ctl[33m.[39mr[33m.[39munavailable [33m=[39m [35mtrue[39m
+    [90m 25| [39m    [35mconst[39m html [33m=[39m [35mawait[39m [34mrender[39m([32m'/practice'[39m)
+    [90m 26| [39m    [34mexpect[39m(html)[33m.[39m[34mtoContain[39m([32m'role="alert"'[39m)
+    [90m   | [39m                 [31m^[39m
+    [90m 27| [39m    [34mexpect[39m(html)[33m.[39m[34mtoContain[39m([32m'구문 연습을 지금 불러오지 못했어요. 잠긴 [39m…
+    [90m 28| [39m    [34mexpect[39m(html)[33m.[39mnot[33m.[39m[34mtoContain[39m([32m'학습 단계가 무르익으면 열려요'[39m)
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/7]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/app/(main)/practice/dcp/__tests__/unavailable-page.test.tsx[2m > [22m/practice/dcp 읽기 실패 화면[2m > [22mfrom 없음 → 다시 불러오기는 /practice/dcp
+[31m[1mAssertionError[22m: expected [ '/hub', '/hub' ] to include '/practice/dcp'[39m
+[36m [2m❯[22m src/app/(main)/practice/dcp/__tests__/unavailable-page.test.tsx:[2m39:35[22m[39m
+    [90m 37| [39m  [34mit[39m([32m'from 없음 → 다시 불러오기는 /practice/dcp'[39m[33m,[39m [35masync[39m () [33m=>[39m {
+    [90m 38| [39m    ctl[33m.[39mr[33m.[39munavailable [33m=[39m [35mtrue[39m
+    [90m 39| [39m    [34mexpect[39m([34mhrefs[39m([35mawait[39m [34mrender[39m()))[33m.[39m[34mtoContain[39m([32m'/practice/dcp'[39m)
+    [90m   | [39m                                  [31m^[39m
+    [90m 40| [39m  })
+    [90m 41| [39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/7]⎯[22m[39m
+
+[2m Test Files [22m [1m[31m2 failed[39m[22m[90m (2)[39m
+[2m      Tests [22m [1m[31m7 failed[39m[22m[2m | [22m[1m[32m2 passed[39m[22m[90m (9)[39m
+[2m   Start at [22m 19:05:32
+[2m   Duration [22m 20.63s[2m (transform 6.89s, setup 0ms, collect 13.91s, tests 217ms, environment 1ms, prepare 1.19s)[22m
+

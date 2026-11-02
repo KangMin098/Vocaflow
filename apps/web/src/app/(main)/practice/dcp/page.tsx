@@ -37,7 +37,7 @@ export default async function DcpPracticePage({
 }: {
   searchParams?: { from?: string }
 }) {
-  const { active, items, doneToday } = await fetchDcpPracticeItems()
+  const { active, items, doneToday, unavailable } = await fetchDcpPracticeItems()
   const backHref = resolveSessionReturnHref(searchParams?.from, null, '/hub')
   const backLabel = BACK_LABEL[backHref.split('?')[0] ?? ''] ?? null
   const backCta = backLabel ? backLabel + '로 돌아가기' : '돌아가기'
@@ -65,7 +65,36 @@ export default async function DcpPracticePage({
           </p>
         </header>
 
-        {(
+        {unavailable ? (
+          /* T-0475 — 처방을 읽지 못한 날을 「아직 안 열림」(잠김)으로 말하지 않는다. 자동 재시도 없이 학습자가 다시 불러온다. */
+          <section
+            role="alert"
+            data-testid="dcp-practice-unavailable"
+            className="flex flex-col items-center gap-3 rounded-[var(--r-lg)] border border-[var(--bd)] bg-[var(--bg)] p-8 text-center shadow-[var(--sh-sm)]"
+          >
+            <p className="break-keep font-display text-[15px] font-[700] text-[var(--t1)]">
+              구문 연습을 지금 불러오지 못했어요. 잠긴 게 아니에요.
+            </p>
+            <p className="break-keep font-body text-[13px] leading-relaxed text-[var(--t2)]">
+              잠시 뒤 다시 불러와 주세요.
+            </p>
+            <div className="flex flex-wrap items-center justify-center gap-2">
+              <a
+                href={searchParams?.from ? `/practice/dcp?from=${encodeURIComponent(searchParams.from)}` : '/practice/dcp'}
+                data-testid="dcp-practice-reload"
+                className="inline-flex min-h-[44px] items-center rounded-[var(--r-md)] bg-[var(--ju)] px-5 font-display text-[14px] font-[700] text-[var(--on-ju)] no-underline shadow-[var(--sh-xs)] transition-all duration-[var(--dur-normal)] hover:bg-[var(--ju-ink)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--p)] focus-visible:ring-offset-2"
+              >
+                다시 불러오기
+              </a>
+              <Link
+                href={backHref}
+                className="inline-flex min-h-[44px] items-center rounded-[var(--r-md)] border border-[var(--bd)] px-5 font-display text-[14px] font-[700] text-[var(--t2)] no-underline transition-colors duration-[var(--dur-normal)] hover:text-[var(--p)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--p)] focus-visible:ring-offset-2"
+              >
+                {backCta}
+              </Link>
+            </div>
+          </section>
+        ) : (
           /* ⚠️ **다 푼 날과 아직 안 열린 날을 갈라 말한다.** 하나로 뭉개던 동안 오늘 몫을
              방금 마친 학습자에게 "학습 단계가 무르익으면 열려요"(잠김 안내)라고 말했다. */
           <section

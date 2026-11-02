@@ -157,26 +157,33 @@ export async function fetchDcpPracticeItems(): Promise<{
   items: DcpItem[]
   steered: boolean
   doneToday: boolean
+  /** T-0475 — 처방을 **읽지 못했다**(잠김이 아니다). 로그인 세션 없음(AuthSessionMissingError)은 해당하지 않는다. */
+  unavailable: boolean
 }> {
   const client = await createClient()
   const {
     data: { user },
+    error: authError,
   } = await client.auth.getUser()
-  if (!user) return { active: false, items: [], steered: false, doneToday: false }
+  if (!user) {
+    const unavailable = !!authError && authError.name !== 'AuthSessionMissingError'
+    return { active: false, items: [], steered: false, doneToday: false, unavailable }
+  }
 
   const loose = client as unknown as SupabaseClient
   const { data, error } = await loose.rpc('prescribe_today', {
     p_user_id: user.id,
     p_v_levels: await pickedVLevels(),
   })
-  if (error || !data) return { active: false, items: [], steered: false, doneToday: false }
+  // 조회 실패 · 빈 응답을 「아직 안 열림」으로 뭉개지 않는다 — 화면이 「못 불러왔다」고 말하게
+  if (error || !data) return { active: false, items: [], steered: false, doneToday: false, unavailable: true }
 
   const blocks = (data as { blocks?: unknown }).blocks
   const practice = Array.isArray(blocks)
     ? (blocks.find((b) => (b as { kind?: string } | null)?.kind === 'practice') as Record<string, unknown> | undefined)
     : undefined
   if (!practice || practice.active !== true) {
-    return { active: false, items: [], steered: false, doneToday: false }
+    return { active: false, items: [], steered: false, doneToday: false, unavailable: false }
   }
 
   const raw = practice.items
@@ -189,6 +196,7 @@ export async function fetchDcpPracticeItems(): Promise<{
     steered: practice.steered === true,
     // 처방은 있었는데 남은 것이 0 — 그 판정은 **실제 조회에 근거할 때만** 내린다.
     doneToday: checked && prescribed.length > 0 && items.length === 0,
+    unavailable: false,
   }
 }
 
