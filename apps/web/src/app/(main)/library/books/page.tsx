@@ -92,6 +92,9 @@ export default async function LibraryBooksPage({
   //    queued 35,545 가 대기 중이고 도서 발행 대기도 남아 있다. 넘기는 순간 학습자는
   //    "없다" 로 읽고, 오류가 아니라서 아무도 못 잡는다 — 이 저장소가 이미 세 번 치른 값이다.
   let catalogFailed = false;
+  // T-0423 — 내 진행(texts · comic_read_progress) 조회 실패. 실패를 「안 읽음」으로 접으면 모든 책이
+  //   미리보기 0% 로 보인다 — 카탈로그는 그대로 그리고, 진행을 읽지 못했다고 따로 말한다.
+  let progressUnavailable = false;
   let books: PublishedBook[] = [];
   try {
     books = await pagedSelect<PublishedBook>(
@@ -202,12 +205,19 @@ export default async function LibraryBooksPage({
 
     // 사용자 enrolled 도서들의 texts row 한 번에 fetch (chapter_idx ASC).
     if (user) {
-      const { data: texts } = await client
-        .from('texts')
-        .select('id, library_book_id, chapter_idx, status')
-        .eq('user_id', user.id)
-        .in('library_book_id', ids)
-        .order('chapter_idx', { ascending: true });
+      let texts: unknown[] | null = null;
+      try {
+        const res = await client
+          .from('texts')
+          .select('id, library_book_id, chapter_idx, status')
+          .eq('user_id', user.id)
+          .in('library_book_id', ids)
+          .order('chapter_idx', { ascending: true });
+        if (res.error) progressUnavailable = true;
+        else texts = res.data;
+      } catch {
+        progressUnavailable = true;
+      }
       const rows = (texts ?? []) as Array<{
         id: string;
         library_book_id: string;
@@ -333,10 +343,17 @@ export default async function LibraryBooksPage({
     const comicProgress = new Map<string, { pct: number; completed: boolean }>();
     if (user) {
       const panelsByBook = new Map(comicCatalog.map((c) => [c.bookId, c.panelsTotal]));
-      const { data: prog } = await client
-        .from('comic_read_progress')
-        .select('library_book_id, last_index, panels_total, completed_at')
-        .in('library_book_id', Array.from(comicBookIds));
+      let prog: unknown[] | null = null;
+      try {
+        const res = await client
+          .from('comic_read_progress')
+          .select('library_book_id, last_index, panels_total, completed_at')
+          .in('library_book_id', Array.from(comicBookIds));
+        if (res.error) progressUnavailable = true;
+        else prog = res.data;
+      } catch {
+        progressUnavailable = true;
+      }
       for (const r of (prog ?? []) as Array<{
         library_book_id: string;
         last_index: number | null;
@@ -381,7 +398,26 @@ export default async function LibraryBooksPage({
   ).length;
   const inProgressCount = books.filter((b) => b.enrollment_state === 'in_progress').length;
 
-  const header = (
+  const progressNote = progressUnavailable ? (
+    <div
+      role="status"
+      data-testid="books-progress-unavailable"
+      className="flex flex-wrap items-center justify-between gap-3 rounded-[var(--r-md)] border border-[var(--bd)] bg-[var(--bg)] px-4 py-3"
+    >
+      <p className="m-0 break-keep font-body text-[13px] text-[var(--t2)]">
+        내 학습 진행을 불러오지 못했어요 — 진행이 사라진 게 아니에요. 아래 책들의 진행 표시는 지금 정확하지 않아요.
+      </p>
+      <a
+        href="/library/books"
+        data-testid="books-progress-reload"
+        className="inline-flex min-h-[44px] items-center rounded-[var(--r-sm)] border border-[var(--bd)] px-4 font-display text-[13px] font-[600] text-[var(--t1)] transition-colors duration-[var(--dur-quick)] hover:border-[var(--p)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--p)] focus-visible:ring-offset-2"
+      >
+        다시 불러오기
+      </a>
+    </div>
+  ) : null;
+
+  const hero = (
         <AreaHero
           kicker="서가 · 영어 원서"
           title={MATERIAL_LABEL.book}
@@ -404,7 +440,8 @@ export default async function LibraryBooksPage({
                   { label: MATERIAL_LABEL.book, value: `${totalBooks}` },
                   { label: '챕터', value: COUNT.format(totalChapters) },
                   { label: '단어', value: COUNT.format(totalWords) },
-                  ...(myCount > 0
+                  // 진행을 못 읽었으면 「내 학습」 수를 말하지 않는다(0 도 몇 권도 근거가 없다)
+                  ...(myCount > 0 && !progressUnavailable
                     ? [{ label: '내 학습', value: inProgressCount > 0 ? `${myCount}권 · 진행 ${inProgressCount}` : `${myCount}권` }]
                     : []),
                 ]
@@ -423,6 +460,7 @@ export default async function LibraryBooksPage({
           )}
         </AreaHero>
   );
+  const header = progressNote ? <>{hero}{progressNote}</> : hero;
   const feature = comicHeroes.length > 0 ? <ComicHeroCard items={comicHeroes} /> : null;
   return (
     <Screen width="shelf" background="bg2" padX="md">
