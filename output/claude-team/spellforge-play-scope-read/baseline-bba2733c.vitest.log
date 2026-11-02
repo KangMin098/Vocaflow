@@ -1,0 +1,154 @@
+The CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.
+◇ injected env (0) from ..\..\.env.local // tip: ⌁ auth for agents [www.vestauth.com]
+◇ injected env (0) from .env.local // tip: ⌘ override existing { override: true }
+
+ RUN  v1.6.1 D:/workspace/vocaflow-spellforge-play/apps/web
+
+ ❯ src/app/(main)/spellforge/play/__tests__/scope-read.test.tsx  (11 tests | 7 failed) 25ms
+   ❯ src/app/(main)/spellforge/play/__tests__/scope-read.test.tsx > SpellForge play — 범위 조회 불가 · 계정 확인 오류 > ?set= 조회 불가(null) → 중립 안내(role=alert) · 같은 범위 다시 열기(범위 값 + 검증된 from) · 읽던 곳 — 빈 단어장이라고 말하지 않음
+     → expected '<div class="mx-auto flex max-w-md fle…' to contain '이 자료의 단어를 지금 불러오지 못했어요'
+   ❯ src/app/(main)/spellforge/play/__tests__/scope-read.test.tsx > SpellForge play — 범위 조회 불가 · 계정 확인 오류 > ?text= 조회 불가(null) → 같은 안내 · 외부 from 은 다시 열기 주소에 싣지 않음
+     → expected '<div class="mx-auto flex max-w-md fle…' to contain '이 자료의 단어를 지금 불러오지 못했어요'
+   ❯ src/app/(main)/spellforge/play/__tests__/scope-read.test.tsx > SpellForge play — 범위 조회 불가 · 계정 확인 오류 > 일반 진입 · 계정 확인 오류 응답(세션 없음 외) → 로그인 요구가 아니라 다시 열기
+     → expected '<div class="mx-auto flex max-w-md fle…' not to contain '로그인이 필요해요'
+   ❯ src/app/(main)/spellforge/play/__tests__/scope-read.test.tsx > SpellForge play — 범위 조회 불가 · 계정 확인 오류 > 범위 진입 · 계정 확인 오류 응답(세션 없음 외) → 범위 조회 전에 다시 열기(같은 범위)
+     → expected '<div class="mx-auto flex max-w-md fle…' to contain '이 자료의 단어를 지금 불러오지 못했어요'
+   ❯ src/app/(main)/spellforge/play/__tests__/scope-read.test.tsx > SpellForge play — 범위 조회 불가 · 계정 확인 오류 > 일반 진입 · 계정 확인 거절 → 로그인 요구가 아니라 다시 열기
+     → network
+   ❯ src/app/(main)/spellforge/play/__tests__/scope-read.test.tsx > SpellForge play — 범위 조회 불가 · 계정 확인 오류 > 범위 진입 · 계정 확인 거절 → 범위 조회 전에 다시 열기(같은 범위)
+     → network
+   ❯ src/app/(main)/spellforge/play/__tests__/scope-read.test.tsx > SpellForge play — 범위 조회 불가 · 계정 확인 오류 > 새 단추는 44px · 보이는 초점 클래스
+     → expected [ Array(1) ] to have a length of 2 but got 1
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 7 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/app/(main)/spellforge/play/__tests__/scope-read.test.tsx > SpellForge play — 범위 조회 불가 · 계정 확인 오류 > ?set= 조회 불가(null) → 중립 안내(role=alert) · 같은 범위 다시 열기(범위 값 + 검증된 from) · 읽던 곳 — 빈 단어장이라고 말하지 않음
+AssertionError: expected '<div class="mx-auto flex max-w-md fle…' to contain '이 자료의 단어를 지금 불러오지 못했어요'
+
+- Expected
++ Received
+
+- 이 자료의 단어를 지금 불러오지 못했어요
++ <div class="mx-auto flex max-w-md flex-col items-center gap-4 px-6 py-24 text-center"><div class="select-none text-4xl" aria-hidden="true">⌨️</div><h1 class="font-editorial text-[16px] font-[700] text-[var(--t1)]">연습할 단어가 아직 없어요</h1><p class="font-body text-[13px] leading-relaxed text-[var(--t2)]">단어장에 단어를 추가하면 SRS 큐에서 연습 단어가 채워져요. 본문에서 단어를 모으거나 단어장을 살펴보세요.</p><a href="/wordvault" class="rounded-[var(--r-md)] bg-[var(--ju)] px-5 py-3 font-display text-[13px] font-[700] text-[var(--on-ju)] transition-colors hover:bg-[var(--ju-ink)]">내 단어장으로</a></div>
+
+ ❯ src/app/(main)/spellforge/play/__tests__/scope-read.test.tsx:66:18
+     64|   it('?set= 조회 불가(null) → 중립 안내(role=alert) · 같은 범위 다시 …
+     65|     const html = await render({ set: 'S1', chapter: '2', limit: '10', …
+     66|     expect(html).toContain(UNAVAILABLE)
+       |                  ^
+     67|     expect(html).toContain('단어가 없다는 뜻은 아니에요')
+     68|     expect(html).toMatch(/role="alert"[^>]*>[^<]*이 자료의 단어를 지금…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/7]⎯
+
+ FAIL  src/app/(main)/spellforge/play/__tests__/scope-read.test.tsx > SpellForge play — 범위 조회 불가 · 계정 확인 오류 > ?text= 조회 불가(null) → 같은 안내 · 외부 from 은 다시 열기 주소에 싣지 않음
+AssertionError: expected '<div class="mx-auto flex max-w-md fle…' to contain '이 자료의 단어를 지금 불러오지 못했어요'
+
+- Expected
++ Received
+
+- 이 자료의 단어를 지금 불러오지 못했어요
++ <div class="mx-auto flex max-w-md flex-col items-center gap-4 px-6 py-24 text-center"><div class="select-none text-4xl" aria-hidden="true">⌨️</div><h1 class="font-editorial text-[16px] font-[700] text-[var(--t1)]">연습할 단어가 아직 없어요</h1><p class="font-body text-[13px] leading-relaxed text-[var(--t2)]">단어장에 단어를 추가하면 SRS 큐에서 연습 단어가 채워져요. 본문에서 단어를 모으거나 단어장을 살펴보세요.</p><a href="/wordvault" class="rounded-[var(--r-md)] bg-[var(--ju)] px-5 py-3 font-display text-[13px] font-[700] text-[var(--on-ju)] transition-colors hover:bg-[var(--ju-ink)]">내 단어장으로</a></div>
+
+ ❯ src/app/(main)/spellforge/play/__tests__/scope-read.test.tsx:75:18
+     73|   it('?text= 조회 불가(null) → 같은 안내 · 외부 from 은 다시 열기 주소…
+     74|     const html = await render({ text: 'T1', from: 'https://evil.exampl…
+     75|     expect(html).toContain(UNAVAILABLE)
+       |                  ^
+     76|     expect(html).not.toContain(EMPTY)
+     77|     const [reopen] = hrefs(html)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/7]⎯
+
+ FAIL  src/app/(main)/spellforge/play/__tests__/scope-read.test.tsx > SpellForge play — 범위 조회 불가 · 계정 확인 오류 > 일반 진입 · 계정 확인 오류 응답(세션 없음 외) → 로그인 요구가 아니라 다시 열기
+AssertionError: expected '<div class="mx-auto flex max-w-md fle…' not to contain '로그인이 필요해요'
+
+- Expected
++ Received
+
+- 로그인이 필요해요
++ <div class="mx-auto flex max-w-md flex-col items-center gap-4 px-6 py-24 text-center"><div class="select-none text-4xl" aria-hidden="true">⌨️</div><h1 class="font-editorial text-[16px] font-[700] text-[var(--t1)]">로그인이 필요해요</h1><p class="font-body text-[13px] leading-relaxed text-[var(--t2)]">로그인하면 내 단어장의 철자 연습 단어를 학습할 수 있어요.</p><a href="/login" class="rounded-[var(--r-md)] bg-[var(--ju)] px-5 py-3 font-display text-[13px] font-[700] text-[var(--on-ju)] transition-colors hover:bg-[var(--ju-ink)]">로그인</a></div>
+
+ ❯ src/app/(main)/spellforge/play/__tests__/scope-read.test.tsx:99:24
+     97|       setup()
+     98|       const html = await render({})
+     99|       expect(html).not.toContain(LOGIN)
+       |                        ^
+    100|       expect(html).not.toContain(EMPTY)
+    101|       expect(html).toContain('지금 확인하지 못했어요')
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/7]⎯
+
+ FAIL  src/app/(main)/spellforge/play/__tests__/scope-read.test.tsx > SpellForge play — 범위 조회 불가 · 계정 확인 오류 > 범위 진입 · 계정 확인 오류 응답(세션 없음 외) → 범위 조회 전에 다시 열기(같은 범위)
+AssertionError: expected '<div class="mx-auto flex max-w-md fle…' to contain '이 자료의 단어를 지금 불러오지 못했어요'
+
+- Expected
++ Received
+
+- 이 자료의 단어를 지금 불러오지 못했어요
++ <div class="mx-auto flex max-w-md flex-col items-center gap-4 px-6 py-24 text-center"><div class="select-none text-4xl" aria-hidden="true">⌨️</div><h1 class="font-editorial text-[16px] font-[700] text-[var(--t1)]">연습할 단어가 아직 없어요</h1><p class="font-body text-[13px] leading-relaxed text-[var(--t2)]">단어장에 단어를 추가하면 SRS 큐에서 연습 단어가 채워져요. 본문에서 단어를 모으거나 단어장을 살펴보세요.</p><a href="/wordvault" class="rounded-[var(--r-md)] bg-[var(--ju)] px-5 py-3 font-display text-[13px] font-[700] text-[var(--on-ju)] transition-colors hover:bg-[var(--ju-ink)]">내 단어장으로</a></div>
+
+ ❯ src/app/(main)/spellforge/play/__tests__/scope-read.test.tsx:108:20
+    106|       setup()
+    107|       const html = await render({ set: 'S1' })
+    108|       expect(html).toContain(UNAVAILABLE)
+       |                    ^
+    109|       expect(hrefs(html)[0]).toBe('/spellforge/play?set=S1')
+    110|       expect(st.calls.some((c) => c.startsWith('scoped:'))).toBe(false)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/7]⎯
+
+ FAIL  src/app/(main)/spellforge/play/__tests__/scope-read.test.tsx > SpellForge play — 범위 조회 불가 · 계정 확인 오류 > 일반 진입 · 계정 확인 거절 → 로그인 요구가 아니라 다시 열기
+Error: network
+ ❯ Object.getUser src/app/(main)/spellforge/play/__tests__/scope-read.test.tsx:16:47
+     14|   scopedThrows: false,
+     15|   due: [] as unknown[],
+     16|   calls: [] as string[],
+       |                                               ^
+     17| }))
+     18| 
+ ❯ Module.SpellForgePlayPage [as default] src/app/(main)/spellforge/play/page.tsx:43:25
+ ❯ render src/app/(main)/spellforge/play/__tests__/scope-read.test.tsx:48:69
+ ❯ src/app/(main)/spellforge/play/__tests__/scope-read.test.tsx:98:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/7]⎯
+
+ FAIL  src/app/(main)/spellforge/play/__tests__/scope-read.test.tsx > SpellForge play — 범위 조회 불가 · 계정 확인 오류 > 범위 진입 · 계정 확인 거절 → 범위 조회 전에 다시 열기(같은 범위)
+Error: network
+ ❯ Object.getUser src/app/(main)/spellforge/play/__tests__/scope-read.test.tsx:16:47
+     14|   scopedThrows: false,
+     15|   due: [] as unknown[],
+     16|   calls: [] as string[],
+       |                                               ^
+     17| }))
+     18| 
+ ❯ Module.SpellForgePlayPage [as default] src/app/(main)/spellforge/play/page.tsx:43:25
+ ❯ render src/app/(main)/spellforge/play/__tests__/scope-read.test.tsx:48:69
+ ❯ src/app/(main)/spellforge/play/__tests__/scope-read.test.tsx:107:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/7]⎯
+
+ FAIL  src/app/(main)/spellforge/play/__tests__/scope-read.test.tsx > SpellForge play — 범위 조회 불가 · 계정 확인 오류 > 새 단추는 44px · 보이는 초점 클래스
+AssertionError: expected [ Array(1) ] to have a length of 2 but got 1
+
+- Expected
++ Received
+
+- 2
++ 1
+
+ ❯ src/app/(main)/spellforge/play/__tests__/scope-read.test.tsx:128:18
+    126|     const html = await render({ set: 'S1', from: '/text/T9' })
+    127|     const btns = [...html.matchAll(/<a [^>]*>/g)].map((m) => m[0])
+    128|     expect(btns).toHaveLength(2)
+       |                  ^
+    129|     for (const b of btns) {
+    130|       expect(b).toContain('min-h-[44px]')
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/7]⎯
+
+ Test Files  1 failed (1)
+      Tests  7 failed | 4 passed (11)
+   Start at  11:34:27
+   Duration  851ms (transform 94ms, setup 0ms, collect 133ms, tests 25ms, environment 0ms, prepare 246ms)
+

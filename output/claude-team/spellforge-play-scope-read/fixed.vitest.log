@@ -1,0 +1,13 @@
+The CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.
+◇ injected env (0) from ..\..\.env.local // tip: ⌘ suppress logs { quiet: true }
+◇ injected env (0) from .env.local // tip: ⌘ enable debugging { debug: true }
+
+ RUN  v1.6.1 D:/workspace/vocaflow-spellforge-play/apps/web
+
+ ✓ src/app/(main)/spellforge/play/__tests__/scope-read.test.tsx  (11 tests) 13ms
+
+ Test Files  1 passed (1)
+      Tests  11 passed (11)
+   Start at  11:35:05
+   Duration  551ms (transform 78ms, setup 0ms, collect 129ms, tests 13ms, environment 0ms, prepare 179ms)
+
