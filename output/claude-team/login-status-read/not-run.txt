@@ -1,0 +1,4 @@
+CSS: built with output/claude-team/login-submit-focus/build-css.mjs (T-0468, merged prerequisite) into a temp file; not committed.
+real Supabase Auth/user_profiles read failure: NOT_RUN (client double).
+middleware re-check path: unchanged, NOT_RUN here.
+screen reader: NOT_RUN.

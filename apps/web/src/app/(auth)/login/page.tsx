@@ -24,6 +24,9 @@ import { loginUrlWithReturn, resolveReturnTo } from '@/lib/auth/redirect'
 import { isValidEmail } from '@/lib/auth/validation'
 import { createClient } from '@/lib/supabase/client'
 
+/** 계정 상태를 읽지 못함(T-0513) — 정지 · 해지와 다르다(확인하지 못했을 뿐) */
+const STATUS_UNVERIFIED_MESSAGE = '계정 상태를 지금 확인하지 못했어요. 잠시 뒤 다시 로그인해 주세요.'
+
 // ══════════════════════════════════════════════════════════════
 // Form — useSearchParams 를 쓰므로 Suspense 안쪽에 둔다
 // ══════════════════════════════════════════════════════════════
@@ -83,11 +86,30 @@ function LoginForm() {
       // ── 계정 상태 확인 — 정지·해지 계정은 자격증명이 맞아도 들여보내지 않는다 ──
       // (미들웨어도 매 요청 검사하지만, 여기서 막아야 사용자가 사유를 즉시 본다)
       if (data.user) {
-        const { data: profile } = await supabase
-          .from('user_profiles')
-          .select('status')
-          .eq('user_id', data.user.id)
-          .maybeSingle()
+        // 상태를 읽지 못했으면(오류 · 예외) 들여보내지 않는다(T-0513) — 예전엔 오류를 버려 status=undefined 가 「사용 가능」으로
+        //   통과했다(fail-open). 정지 · 해지 문구는 쓰지 않는다(그건 확인된 사실일 때만). 다시 묻기(자동 재시도)는 없다.
+        let profile: unknown = null
+        let statusReadFailed = false
+        try {
+          const res = await supabase
+            .from('user_profiles')
+            .select('status')
+            .eq('user_id', data.user.id)
+            .maybeSingle()
+          profile = res.data
+          statusReadFailed = !!res.error
+        } catch {
+          statusReadFailed = true
+        }
+        if (statusReadFailed) {
+          try {
+            await supabase.auth.signOut()
+          } catch {
+            /* 세션 정리 실패여도 이 화면은 들여보내지 않는다 — 미들웨어가 요청마다 다시 확인한다 */
+          }
+          setAuthError(STATUS_UNVERIFIED_MESSAGE)
+          return
+        }
 
         const status = (profile as { status?: string | null } | null)?.status
         if (!isUsableAccount(status)) {
