@@ -63,7 +63,18 @@ export default async function ScriptQuizPlayPage({
   } else if (scope.kind === 'text') {
     // 개인 스크립트 퀴즈 (quiz_questions · per user+text)
     if (viewerId) {
-      session = await fetchQuizSession(client, viewerId, scope.textId)
+      // T-0420 — 세션 조회 실패(문항 · texts)는 빈 퀴즈도 데모도 아니다. 기록 귀속을 모르면 풀게 하지 않는다.
+      try {
+        session = await fetchQuizSession(client, viewerId, scope.textId)
+      } catch {
+        return (
+          <main role="alert" className="mx-auto flex min-h-[60vh] max-w-xl flex-col items-start justify-center gap-4 px-6 py-16 break-keep">
+            <h1 className="text-xl font-semibold">퀴즈를 불러오지 못했어요</h1>
+            <p>이 글의 퀴즈 정보를 읽지 못했어요. 잠시 뒤 다시 열어 주세요. 결과를 기록하지 않았어요.</p>
+            <Link href="/scriptquiz" className="inline-flex min-h-[44px] items-center rounded-lg border px-5 py-3 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2">다른 퀴즈 고르기</Link>
+          </main>
+        )
+      }
       if (session) passageText = await readOwnPassage(ownPassageDeps(client, viewerId), scope.textId, null)
     }
   }

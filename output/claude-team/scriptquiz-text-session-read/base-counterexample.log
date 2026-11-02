@@ -1,0 +1,75 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+◇ injected env (0) from ..\..\.env.local // tip: ◈ encrypted .env [www.dotenvx.com]
+◇ injected env (0) from .env.local // tip: ◈ secrets for agents [www.dotenvx.com]
+
+[7m[1m[36m RUN [39m[22m[27m [36mv1.6.1[39m [90mD:/workspace/vocaflow-sq-attrib/apps/web[39m
+
+ [33m❯[39m src/app/(main)/scriptquiz/play/__tests__/text-session-read-failure.test.tsx [2m ([22m[2m2 tests[22m [2m|[22m [31m1 failed[39m[2m)[22m[90m 21[2mms[22m[39m
+[31m   [33m❯[31m src/app/(main)/scriptquiz/play/__tests__/text-session-read-failure.test.tsx[2m > [22m/scriptquiz/play?text= — texts 조회 실패 (T-0420)[2m > [22m오류 → role=alert 안내, ScriptQuiz 없음, /scriptquiz 44px 링크, 내부 오류 비노출[39m
+[31m     → expected { viewerId: 'viewer-A', …(5) } to be undefined[39m
+ [33m❯[39m src/lib/scriptquiz/__tests__/quiz-session-text-read.test.ts [2m ([22m[2m4 tests[22m [2m|[22m [31m1 failed[39m[2m)[22m[90m 24[2mms[22m[39m
+[31m   [33m❯[31m src/lib/scriptquiz/__tests__/quiz-session-text-read.test.ts[2m > [22mfetchQuizSession — texts 조회 실패를 text 귀속으로 추측하지 않는다 (T-0420)[2m > [22mtexts 오류 → reject (text ref 세션을 만들지 않는다)[39m
+[31m     → promise resolved "{ textTitle: '스크립트', …(3) }" instead of rejecting[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[1m[7m Failed Tests 2 [27m[22m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/lib/scriptquiz/__tests__/quiz-session-text-read.test.ts[2m > [22mfetchQuizSession — texts 조회 실패를 text 귀속으로 추측하지 않는다 (T-0420)[2m > [22mtexts 오류 → reject (text ref 세션을 만들지 않는다)
+[31m[1mAssertionError[22m: promise resolved "{ textTitle: '스크립트', …(3) }" instead of rejecting[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [Error: rejected promise][39m
+[31m+ Object {[39m
+[31m+   "content": Object {[39m
+[31m+     "id": "T1",[39m
+[31m+     "type": "text",[39m
+[31m+   },[39m
+[31m+   "questions": Array [[39m
+[31m+     Object {[39m
+[31m+       "id": "q1",[39m
+[31m+       "options": Array [[39m
+[31m+         Object {[39m
+[31m+           "id": "a",[39m
+[31m+           "text": "A",[39m
+[31m+         },[39m
+[31m+       ],[39m
+[31m+       "question": "Q?",[39m
+[31m+       "type": "multiple",[39m
+[31m+     },[39m
+[31m+   ],[39m
+[31m+   "source": Object {[39m
+[31m+     "kind": "text",[39m
+[31m+     "textId": "T1",[39m
+[31m+   },[39m
+[31m+   "textTitle": "스크립트",[39m
+[31m+ }[39m
+
+[36m [2m❯[22m src/lib/scriptquiz/__tests__/quiz-session-text-read.test.ts:[2m27:104[22m[39m
+    [90m 25| [39m[34mdescribe[39m([32m'fetchQuizSession — texts 조회 실패를 text 귀속으로 추측하지 [39m…
+    [90m 26| [39m  [34mit[39m([32m'texts 오류 → reject (text ref 세션을 만들지 않는다)'[39m[33m,[39m [35masync[39m () [33m=[39m…
+    [90m 27| [39m    [35mawait[39m [34mexpect[39m([34mfetchQuizSession[39m([34mclient[39m({ data[33m:[39m [35mnull[39m[33m,[39m error[33m:[39m { messag…
+    [90m   | [39m                                                                                                       [31m^[39m
+    [90m 28| [39m  })
+    [90m 29| [39m  [34mit[39m([32m'도서 챕터 texts 행 → book ref 그대로'[39m[33m,[39m [35masync[39m () [33m=>[39m {
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/app/(main)/scriptquiz/play/__tests__/text-session-read-failure.test.tsx[2m > [22m/scriptquiz/play?text= — texts 조회 실패 (T-0420)[2m > [22m오류 → role=alert 안내, ScriptQuiz 없음, /scriptquiz 44px 링크, 내부 오류 비노출
+[31m[1mAssertionError[22m: expected { viewerId: 'viewer-A', …(5) } to be undefined[39m
+[36m [2m❯[22m src/app/(main)/scriptquiz/play/__tests__/text-session-read-failure.test.tsx:[2m48:24[22m[39m
+    [90m 46| [39m    ctl[33m.[39mtextsError [33m=[39m [35mtrue[39m
+    [90m 47| [39m    [35mconst[39m tree [33m=[39m [35mawait[39m [33mPage[39m({ searchParams[33m:[39m { text[33m:[39m textId } })
+    [90m 48| [39m    [34mexpect[39m([34mfind[39m(tree))[33m.[39m[34mtoBeUndefined[39m()
+    [90m   | [39m                       [31m^[39m
+    [90m 49| [39m    [35mconst[39m html [33m=[39m [34mrenderToStaticMarkup[39m(tree)
+    [90m 50| [39m    [34mexpect[39m(html)[33m.[39m[34mtoContain[39m([32m'role="alert"'[39m)
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯[22m[39m
+
+[2m Test Files [22m [1m[31m2 failed[39m[22m[90m (2)[39m
+[2m      Tests [22m [1m[31m2 failed[39m[22m[2m | [22m[1m[32m4 passed[39m[22m[90m (6)[39m
+[2m   Start at [22m 16:23:27
+[2m   Duration [22m 2.50s[2m (transform 189ms, setup 0ms, collect 473ms, tests 45ms, environment 1ms, prepare 579ms)[22m
+
+BASE_EXIT=1

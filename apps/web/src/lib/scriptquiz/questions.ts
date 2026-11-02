@@ -176,7 +176,7 @@ export async function fetchQuizSession(
   userId: string,
   textId: string,
 ): Promise<QuizSession | null> {
-  const [{ data: qRows, error: qErr }, { data: textRow }] = await Promise.all([
+  const [{ data: qRows, error: qErr }, { data: textRow, error: textErr }] = await Promise.all([
     client
       .from('quiz_questions')
       // ⚠️ 정답·근거 열은 **받지도 않는다.** 받아 두면 다음 사람이 "있으니까" 실어 보낸다.
@@ -193,6 +193,9 @@ export async function fetchQuizSession(
       .maybeSingle(),
   ])
   if (qErr) throw qErr
+  // T-0420 — texts 를 읽지 못하면 이 글이 도서 챕터인지 모른다. text 귀속으로 추측하면 점수가
+  // 도서(대기열 · 도서 합계) 밖에 기록된다 — 추측하지 않고 실패로 올린다. (오류 없는 null 은 기존대로 text)
+  if (textErr) throw textErr
 
   // question_ko 는 신규 컬럼(20260628140000) — 생성 타입 미반영이라 unknown 경유 캐스팅.
   const rows = (qRows ?? []) as unknown as QuizQuestionRow[]
