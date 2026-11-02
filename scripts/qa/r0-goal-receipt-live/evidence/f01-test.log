@@ -1,0 +1,11 @@
+▶ packet: source and scope binding
+  ✔ F01 scope binding uses the scope FILE bytes: real file digest passes; byte mutation, missing file, other digest, no binding stop (4.7823ms)
+✔ packet: source and scope binding (6.3717ms)
+ℹ tests 1
+ℹ suites 1
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 101.7858

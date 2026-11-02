@@ -38,13 +38,22 @@ describe('packet: source and scope binding', () => {
     assert.deepEqual(checkSourcePins(PINS, fn).problems, ['function:grade_dcp_item'])
     assert.equal(checkSourcePins({}, actual).stop, STOPS.SOURCE)
   })
-  it('scope must be bound to an approval sha; mismatch or absence stops', async () => {
+  it('F01 scope binding uses the scope FILE bytes: real file digest passes; byte mutation, missing file, other digest, no binding stop', async () => {
     const g = await loadGuards()
     assert.equal(g.ok, true)
-    const good = g.sha256(Buffer.from(g.canonical(SCOPE)))
-    assert.deepEqual(checkScope(g, SCOPE, good), { stop: null, problems: [] })
-    assert.equal(checkScope(g, { ...SCOPE, write_budget_upper_bounds: {} }, good).stop, STOPS.SCOPE)
-    assert.deepEqual(checkScope(g, SCOPE, null).problems, ['no_approval_binding'])
+    const bytes = fs.readFileSync(path.join(HERE, 'scope.proposed.json'))
+    const fileSha = sha(bytes)                                  // == sha256sum scope.proposed.json
+    const ok = checkScope(g, bytes, fileSha)
+    assert.equal(ok.stop, null)
+    assert.deepEqual(ok.scope, SCOPE)                          // parsed from the same bytes
+    const mutated = Buffer.concat([bytes.subarray(0, bytes.length - 1), Buffer.from(' ')])
+    assert.deepEqual(checkScope(g, mutated, fileSha), { stop: STOPS.SCOPE, problems: ['scope_sha_mismatch'] })
+    assert.deepEqual(checkScope(g, null, fileSha), { stop: STOPS.SCOPE, problems: ['scope_file_missing'] })
+    assert.deepEqual(checkScope(g, bytes, 'f'.repeat(64)), { stop: STOPS.SCOPE, problems: ['scope_sha_mismatch'] })
+    // the old canonical-JSON digest is NOT the approved file digest
+    assert.notEqual(g.sha256(Buffer.from(g.canonical(SCOPE))), fileSha)
+    assert.deepEqual(checkScope(g, bytes, g.sha256(Buffer.from(g.canonical(SCOPE)))).problems, ['scope_sha_mismatch'])
+    assert.deepEqual(checkScope(g, bytes, null).problems, ['no_approval_binding'])
   })
   it('the packet itself is a proposal, blocked, with no retry and no fixture creation', () => {
     assert.equal(SCOPE.status, 'BLOCKED_MISSING_FIXTURE')

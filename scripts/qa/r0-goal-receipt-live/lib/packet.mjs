@@ -28,11 +28,20 @@ export function checkSourcePins(pins, actual) {
   return bad.length ? { stop: STOPS.SOURCE, problems: bad } : { stop: null, problems: [] }
 }
 
-/** scope binding: the approved scope sha must equal this scope's sha (canonical JSON via guards) */
-export function checkScope(guards, scope, approvedScopeSha256) {
+/**
+ * scope binding (F01): the approval binds the sha256 of the scope FILE'S ORIGINAL BYTES (the digest a user approves,
+ * e.g. sha256sum scope.proposed.json). Hash exactly those bytes and parse the scope from the same bytes — never re-serialize.
+ * @param {{ sha256: (b: Buffer) => string }} guards
+ * @param {Buffer|null} scopeBytes  raw bytes as read from disk (null = file missing)
+ * @param {string|null} approvedScopeSha256
+ */
+export function checkScope(guards, scopeBytes, approvedScopeSha256) {
   if (!approvedScopeSha256) return { stop: STOPS.SCOPE, problems: ['no_approval_binding'] }
-  const sha = guards.sha256(Buffer.from(guards.canonical(scope)))
-  return sha === approvedScopeSha256 ? { stop: null, problems: [] } : { stop: STOPS.SCOPE, problems: ['scope_sha_mismatch'] }
+  if (!Buffer.isBuffer(scopeBytes) || scopeBytes.length === 0) return { stop: STOPS.SCOPE, problems: ['scope_file_missing'] }
+  if (guards.sha256(scopeBytes) !== approvedScopeSha256) return { stop: STOPS.SCOPE, problems: ['scope_sha_mismatch'] }
+  let scope
+  try { scope = JSON.parse(scopeBytes.toString('utf8')) } catch { return { stop: STOPS.SCOPE, problems: ['scope_unparseable'] } }
+  return { stop: null, problems: [], scope }
 }
 
 /** fixtures: A has >=1 active C-RD1 v1 goal; A owns a current copy of an eligible article; both profiles active */
