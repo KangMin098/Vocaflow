@@ -1,0 +1,13 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+◇ injected env (0) from ..\..\.env.local // tip: ◈ secrets for agents [www.dotenvx.com]
+◇ injected env (0) from .env.local // tip: ◈ encrypted .env [www.dotenvx.com]
+
+[7m[1m[36m RUN [39m[22m[27m [36mv1.6.1[39m [90mD:/workspace/vocaflow-hub-article-start/apps/web[39m
+
+ [32m✓[39m src/components/hub/portal/__tests__/portal-article-start-failure.test.tsx [2m ([22m[2m6 tests[22m[2m)[22m[33m 6004[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m6 passed[39m[22m[90m (6)[39m
+[2m   Start at [22m 19:49:42
+[2m   Duration [22m 8.63s[2m (transform 125ms, setup 0ms, collect 776ms, tests 6.00s, environment 0ms, prepare 387ms)[22m
+
