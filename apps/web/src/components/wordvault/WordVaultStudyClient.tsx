@@ -6,13 +6,17 @@
 
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
-import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Check } from 'lucide-react'
 import { Gwonjeom } from '@/components/ui/press/Gwonjeom'
 import { Illustration } from '@/components/illustrations/Illustration'
 import { ILLO_30_NO_REVIEW_TODAY } from '@/components/illustrations/generated/illo-30-no-review-today'
 
-import { StudyMode } from '@/components/wordvault/StudyMode'
+import { StudyMode, type StudyCompletion } from '@/components/wordvault/StudyMode'
+import { useStoryAuthGuard } from '@/components/library/story/use-story-auth-guard'
+import { flushScopedPending } from '@/lib/srs/flush-session'
+import type { ScopedFlushOutcome } from '@/lib/srs/flush-types'
+import { getSrsQueueOwner } from '@/lib/srs/session-storage'
 import type { WordItem } from '@/components/wordvault/types'
 import { vocabMapLink } from '@/lib/csat/map-return'
 import { articleNextPracticeChoice, NEXT_READING_CHOICE } from '@/lib/learner/next-reading-choice'
@@ -114,6 +118,7 @@ function StudyBody({
     activeRef.current = true
     return () => { activeRef.current = false }
   }, [])
+  const completionAck = useCompletionAck(viewerId, activeRef)
 
   const screenName = mode === 'review' ? '복습' : '학습'
 
@@ -223,7 +228,7 @@ function StudyBody({
    *    폭죽·트로피는 쓰지 않는다(CLAUDE.md: 차분한 "오늘 잘 마쳤어요" 를 선호).
    */
   if (done) {
-    return <StudyDoneScreen count={words.length} screenName={screenName} backHref={backHref} mapBack={mapBack} source={source} articleContext={articleContext} />
+    return <StudyDoneScreen count={words.length} screenName={screenName} backHref={backHref} mapBack={mapBack} source={source} articleContext={articleContext} ack={completionAck.view} onRetry={completionAck.retry} />
   }
 
   return (
@@ -239,9 +244,10 @@ function StudyBody({
         words={words}
         viewerId={viewerId}
         articleRecallContext={articleRecallContext}
-        onExit={(reason) => {
+        onExit={(reason, completion) => {
           if (!activeRef.current) return
           if (reason === 'completed') {
+            if (completion) completionAck.begin(completion)
             setDone(true)
             return
           }
@@ -250,6 +256,108 @@ function StudyBody({
       />
     </>
   )
+}
+
+/**
+ * 완료 화면의 저장 확인 상태(T-0433).
+ * - checking — 확인 전송의 응답을 기다린다(학습 활동의 완료는 이미 보인다)
+ * - acknowledged — 이 학습이 만든 평가 키 **모두**에 서버의 명시적 ACK 가 있다
+ * - unconfirmed — 일부 · 전부 미확인(실패 · ACK 없음 · 큐에 없음). `remaining` = 아직 확인되지 않은 수
+ * - identity-unavailable — 계정을 확인하지 못했거나 바뀌었다(이 화면에서는 보내지 않는다)
+ */
+export type StudyAckView =
+  | { phase: 'checking'; total: number; acked: number }
+  | { phase: 'acknowledged'; total: number; acked: number }
+  | { phase: 'unconfirmed'; total: number; acked: number; remaining: number; retrying: boolean; canRetry: boolean; captureIncomplete?: boolean }
+  | { phase: 'identity-unavailable'; total: number; acked: number }
+
+interface AckScope { owner: string | null; keys: readonly string[]; acked: Set<string>; token: number; captureIncomplete: boolean }
+
+/**
+ * 완주 범위(주인 · 이 학습이 만든 평가 키)에 묶인 저장 확인 상태와 「남은 평가만 다시 보내기」.
+ * - 다시 보내기는 큐에 남은 **원래 평가**만 보낸다 — 새 평가 · 새 시각 · 새 대기열 항목을 만들지 않는다(flushScopedPending).
+ * - 동기 진행 가드 하나가 click · Enter · Space 를 모두 맡는다. 자동 재시도 · 폴링 없음.
+ * - 응답은 이 화면이 살아 있고, 그 사이 이 화면의 세대가 바뀌지 않았고, 계정 경계가 같은 사람(same)이고, 큐 주인이 그 주인일 때만 반영한다.
+ *   A→B · 로그아웃 · 범위 교체(StudyBody key) · 언마운트 뒤 늦게 온 응답은 화면을 바꾸지 않는다.
+ */
+function useCompletionAck(viewerId: string | null | undefined, activeRef: { current: boolean }) {
+  const { guard, status: authStatus } = useStoryAuthGuard(viewerId ?? null)
+  const guardRef = useRef(guard)
+  guardRef.current = guard
+  const scopeRef = useRef<AckScope | null>(null)
+  const generationRef = useRef(0)
+  const inFlightRef = useRef(false)
+  const [view, setView] = useState<StudyAckView | null>(null)
+
+  useLifetimeEffect(() => () => { generationRef.current += 1 }, [])
+
+  const identityHolds = useCallback((owner: string | null, token: number): boolean => {
+    if (!owner) return false
+    if (viewerId !== undefined && !guardRef.current.isCurrent(token)) return false
+    return getSrsQueueOwner() === owner
+  }, [viewerId])
+
+  const publish = useCallback((scope: AckScope, outcome: ScopedFlushOutcome) => {
+    const total = scope.keys.length
+    if (outcome.status === 'identity-unavailable' || !identityHolds(scope.owner, scope.token)) {
+      setView({ phase: 'identity-unavailable', total, acked: scope.acked.size })
+      return
+    }
+    if (outcome.status === 'sent') for (const k of outcome.acked) if (scope.keys.includes(k)) scope.acked.add(k)
+    const acked = scope.acked.size
+    // 대기열에 넣지 못한(확인 못 한) 평가가 있으면 범위 키를 모두 ACK 받아도 모두 저장이 아니다(F02).
+    if (total > 0 && acked === total && !scope.captureIncomplete) setView({ phase: 'acknowledged', total, acked })
+    else setView({ phase: 'unconfirmed', total, acked, remaining: total - acked, retrying: false, canRetry: total - acked > 0, captureIncomplete: scope.captureIncomplete })
+  }, [identityHolds])
+
+  const settle = useCallback((scope: AckScope, generation: number, pending: Promise<ScopedFlushOutcome>) => {
+    inFlightRef.current = true
+    pending
+      .catch((): ScopedFlushOutcome => ({ status: 'failed', acked: [], missing: [] }))
+      .then((outcome) => {
+        if (!activeRef.current || generationRef.current !== generation || scopeRef.current !== scope) return
+        inFlightRef.current = false
+        publish(scope, outcome)
+      })
+  }, [activeRef, publish])
+
+  const begin = useCallback((completion: StudyCompletion) => {
+    if (scopeRef.current) return
+    const scope: AckScope = { owner: completion.owner, keys: [...completion.keys], acked: new Set<string>(), token: guardRef.current.token(), captureIncomplete: completion.captureIncomplete === true }
+    scopeRef.current = scope
+    if (!scope.owner) {
+      setView({ phase: 'identity-unavailable', total: scope.keys.length, acked: 0 })
+      return
+    }
+    setView({ phase: 'checking', total: scope.keys.length, acked: 0 })
+    settle(scope, generationRef.current, completion.initial)
+  }, [settle])
+
+  const retry = useCallback(() => {
+    const scope = scopeRef.current
+    if (!scope || inFlightRef.current || !activeRef.current) return
+    const remaining = scope.keys.filter((k) => !scope.acked.has(k))
+    if (remaining.length === 0) return
+    // 보내기 직전 계정을 다시 확인한다 — 다른 사람 · 로그아웃이면 보내지 않는다.
+    if (!scope.owner || !identityHolds(scope.owner, scope.token)) {
+      generationRef.current += 1
+      setView({ phase: 'identity-unavailable', total: scope.keys.length, acked: scope.acked.size })
+      return
+    }
+    inFlightRef.current = true
+    setView({ phase: 'unconfirmed', total: scope.keys.length, acked: scope.acked.size, remaining: remaining.length, retrying: true, canRetry: true, captureIncomplete: scope.captureIncomplete })
+    settle(scope, generationRef.current, flushScopedPending(scope.owner, remaining))
+  }, [activeRef, identityHolds, settle])
+
+  // 완료 화면이 떠 있는 동안 계정이 바뀌면(A→B · 로그아웃) 이 화면의 상태 · 다시 보내기를 거둔다. 진행 중 응답도 낡은 것이 된다.
+  useEffect(() => {
+    const scope = scopeRef.current
+    if (!scope || viewerId === undefined || authStatus !== 'changed') return
+    generationRef.current += 1
+    setView((prev) => (prev?.phase === 'identity-unavailable' ? prev : { phase: 'identity-unavailable', total: scope.keys.length, acked: scope.acked.size }))
+  }, [authStatus, viewerId, view])
+
+  return { view, begin, retry }
 }
 
 /** 출처 세션의 「목록으로」 — 끝 · 빈 상태 · 실패에서 같은 목록으로 */
@@ -273,7 +381,12 @@ export function StudyDoneScreen({
   mapBack,
   source,
   articleContext = null,
+  ack = null,
+  onRetry,
 }: {
+  /** 저장 확인 상태(T-0433). 없으면 저장 여부를 말하지 않는다 — 일정 반영을 약속하지 않는다. */
+  ack?: StudyAckView | null
+  onRetry?: () => void
   count: number
   screenName: string
   backHref: string
@@ -293,9 +406,10 @@ export function StudyDoneScreen({
         <h2 className="mb-s-2 break-keep font-editorial text-[24px] font-[500] leading-snug tracking-[-0.015em] text-t1">
           오늘 잘 마쳤어요
         </h2>
-        <p className="mb-s-6 break-keep font-body text-sm text-t2">
-          {count}개를 {screenName}했어요. 방금 평가한 간격에 맞춰 다시 만나게 돼요.
+        <p className="mb-s-3 break-keep font-body text-sm text-t2">
+          {count}개를 {screenName}했어요.
         </p>
+        <StudyAckStatus ack={ack} onRetry={onRetry} />
         <div className="flex flex-col items-stretch gap-s-2 sm:flex-row">
           <Link
             href={backHref}
@@ -326,5 +440,63 @@ export function StudyDoneScreen({
           )}
         </div>
       </div>
+  )
+}
+
+/**
+ * 저장 확인 상태 한 줄 + (미확인일 때만) 남은 원래 평가 다시 보내기 단추 하나.
+ * 「간격에 맞춰 다시 만난다」는 모든 평가의 명시적 ACK 가 있을 때만 말한다. 서버 오류 원문은 보이지 않는다.
+ */
+function StudyAckStatus({ ack, onRetry }: { ack: StudyAckView | null; onRetry?: () => void }) {
+  const statusRef = useRef<HTMLParagraphElement>(null)
+  const hadFocusRef = useRef(false)
+  const showButton = ack?.phase === 'unconfirmed' && ack.canRetry && !!onRetry
+  // 단추에 초점이 있던 채 단추가 사라지면(모두 확인 · 계정 확인 불가) 초점을 상태 문장으로 옮긴다 — 초점이 body 로 떨어지지 않게.
+  useEffect(() => {
+    if (!showButton && hadFocusRef.current) {
+      hadFocusRef.current = false
+      statusRef.current?.focus()
+    }
+  }, [showButton])
+  const message = !ack
+    ? `이번 평가의 저장 여부는 이 화면에서 확인하지 않았어요.`
+    : ack.phase === 'checking'
+      ? `평가 ${ack.total}개의 저장을 확인하고 있어요.`
+      : ack.phase === 'acknowledged'
+        ? `평가 ${ack.total}개가 모두 저장됐어요. 방금 평가한 간격에 맞춰 다시 만나게 돼요.`
+        : ack.phase === 'identity-unavailable'
+          ? '로그인 상태를 확인하지 못해 이 화면에서는 저장을 확인할 수 없어요. 확인되지 않은 평가는 같은 계정으로 다시 들어오면 그때 보내져요.'
+          : ack.captureIncomplete && ack.remaining === 0
+            ? `보낸 평가 ${ack.total}개는 저장됐어요. 다만 이 기기에 남기지 못한 평가가 있어 모든 평가의 저장을 확인할 수는 없어요.`
+            : ack.total === 0
+              ? '이번 평가의 저장을 확인하지 못했어요.'
+              : `평가 ${ack.total}개 중 ${ack.remaining}개의 저장을 아직 확인하지 못했어요. 다시 매기지 않고 원래 평가 그대로 보낼 수 있어요.${ack.captureIncomplete ? ' 이 기기에 남기지 못한 평가는 확인할 수 없어요.' : ''}`
+  return (
+    <div className="mb-s-6 flex w-full flex-col items-center gap-s-3">
+      <p
+        ref={statusRef}
+        tabIndex={-1}
+        role="status"
+        aria-live="polite"
+        data-testid="study-done-ack"
+        data-phase={ack?.phase ?? 'none'}
+        className="break-keep font-body text-sm text-t2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--p)]"
+      >
+        {message}
+      </p>
+      {showButton && ack?.phase === 'unconfirmed' && (
+        <button
+          type="button"
+          data-testid="study-done-ack-retry"
+          aria-disabled={ack.retrying || undefined}
+          onFocus={() => { hadFocusRef.current = true }}
+          onBlur={() => { hadFocusRef.current = false }}
+          onClick={() => { if (!ack.retrying) onRetry?.() }}
+          className="inline-flex min-h-[44px] items-center justify-center rounded-md border border-bd bg-bg px-s-5 font-display text-[13px] font-semibold text-t1 transition-colors duration-normal hover:bg-bg2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--p)] aria-disabled:cursor-wait aria-disabled:text-t2 break-keep"
+        >
+          {ack.retrying ? '보내는 중…' : `남은 평가 ${ack.remaining}개 다시 보내기`}
+        </button>
+      )}
+    </div>
   )
 }

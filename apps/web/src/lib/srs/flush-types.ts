@@ -34,3 +34,18 @@ export type FlushResult =
       acked: string[];
     }
   | { ok: false; error: string };
+
+/**
+ * 범위를 정한 확인 전송(`flushScopedPending`)의 결과 — 한 학습 화면이 **스스로 만든 평가 키**에 대해서만 말한다(T-0433).
+ * 큐에 없음 · beacon 접수 · ACK 없는 HTTP 성공 · 다른 계정 ACK · persisted/duplicated 건수는 저장 확인이 아니다.
+ *
+ * - `sent`  — 응답을 받았다. `acked` = 보낸 범위 키 중 서버가 명시적으로 ACK 한 키(그 밖은 미확인).
+ * - `failed` — 서버가 ok:false 를 돌려줬거나 전송이 실패했다. 확인된 키 없음.
+ * - `nothing-queued` — 범위 키가 지금 계정 큐에 하나도 없다(보낼 원래 평가가 없다). 확인이 아니다.
+ * - `identity-unavailable` — 지금 계정을 확인하지 못했거나 기대한 주인과 다르다(로그아웃 · 계정 전환). 보내지 않았다.
+ */
+export type ScopedFlushOutcome =
+  | { status: 'sent'; acked: string[]; missing: string[] }
+  | { status: 'failed'; acked: []; missing: string[] }
+  | { status: 'nothing-queued'; acked: []; missing: string[] }
+  | { status: 'identity-unavailable'; acked: []; missing: [] };

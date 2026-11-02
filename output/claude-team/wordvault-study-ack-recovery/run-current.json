@@ -1,0 +1,2118 @@
+{
+  "mode": "current",
+  "url_origin": "http://127.0.0.1 (real node http server)",
+  "manifest": {
+    "mode": "current",
+    "source_ref": "worktree",
+    "head": "4dd75a64f5bd6aae967138b90e45cbacfe0c3dc9",
+    "sources_sha256": {
+      "study": "b3bcf7cc9cea6b5c54e07f850d90022120dfa7ffd37ba21e350e774d16429619",
+      "client": "77c521aa2087a4bbac9c02cea696101a9d457dda0e9e3ef34dca96d6fbf80096",
+      "flush": "db14e4f16ea1ad6aef68a6d0a7d3bfab9fa4525696dbe34a7fb49ba2548f0e6e"
+    },
+    "app_js_sha256": "e8ee15ce43e6857467d9853d06328b43969f9269445c6971917e1b5b2ea13d52",
+    "css_bytes": 390819
+  },
+  "results": {
+    "partial_then_retry": {
+      "pending": {
+        "done": true,
+        "phase": "checking",
+        "statusRole": "status",
+        "status": "평가 3개의 저장을 확인하고 있어요.",
+        "promisesInterval": false,
+        "showsServerError": false,
+        "retry": null,
+        "links": [
+          "/wordvault",
+          "/wordvault/browse",
+          "/library/scripts"
+        ],
+        "calls": [
+          [
+            {
+              "word": "harbor",
+              "rating": 2,
+              "at": "2026-11-02T09:03:07.645Z",
+              "owner": "viewer-a"
+            },
+            {
+              "word": "lantern",
+              "rating": 3,
+              "at": "2026-11-02T09:03:07.708Z",
+              "owner": "viewer-a"
+            },
+            {
+              "word": "meadow",
+              "rating": 4,
+              "at": "2026-11-02T09:03:07.762Z",
+              "owner": "viewer-a"
+            }
+          ]
+        ],
+        "applyReview": 3,
+        "cacheCard": 3,
+        "enqueue": [
+          {
+            "word": "harbor",
+            "rating": 2,
+            "at": "2026-11-02T09:03:07.645Z"
+          },
+          {
+            "word": "lantern",
+            "rating": 3,
+            "at": "2026-11-02T09:03:07.708Z"
+          },
+          {
+            "word": "meadow",
+            "rating": 4,
+            "at": "2026-11-02T09:03:07.762Z"
+          }
+        ],
+        "queue": [
+          {
+            "word": "harbor",
+            "owner": "viewer-a",
+            "rating": 2,
+            "at": "2026-11-02T09:03:07.645Z"
+          },
+          {
+            "word": "lantern",
+            "owner": "viewer-a",
+            "rating": 3,
+            "at": "2026-11-02T09:03:07.708Z"
+          },
+          {
+            "word": "meadow",
+            "owner": "viewer-a",
+            "rating": 4,
+            "at": "2026-11-02T09:03:07.762Z"
+          }
+        ],
+        "text": "학습 완료\n오늘 잘 마쳤어요\n\n3개를 학습했어요.\n\n평가 3개의 저장을 확인하고 있어요.\n\n돌아가기\n내 단어 보기 →\n다른 글 살펴보기"
+      },
+      "partial": {
+        "done": true,
+        "phase": "unconfirmed",
+        "statusRole": "status",
+        "status": "평가 3개 중 2개의 저장을 아직 확인하지 못했어요. 다시 매기지 않고 원래 평가 그대로 보낼 수 있어요.",
+        "promisesInterval": false,
+        "showsServerError": false,
+        "retry": {
+          "text": "남은 평가 2개 다시 보내기",
+          "disabled": null
+        },
+        "links": [
+          "/wordvault",
+          "/wordvault/browse",
+          "/library/scripts"
+        ],
+        "calls": [
+          [
+            {
+              "word": "harbor",
+              "rating": 2,
+              "at": "2026-11-02T09:03:07.645Z",
+              "owner": "viewer-a"
+            },
+            {
+              "word": "lantern",
+              "rating": 3,
+              "at": "2026-11-02T09:03:07.708Z",
+              "owner": "viewer-a"
+            },
+            {
+              "word": "meadow",
+              "rating": 4,
+              "at": "2026-11-02T09:03:07.762Z",
+              "owner": "viewer-a"
+            }
+          ]
+        ],
+        "applyReview": 3,
+        "cacheCard": 3,
+        "enqueue": [
+          {
+            "word": "harbor",
+            "rating": 2,
+            "at": "2026-11-02T09:03:07.645Z"
+          },
+          {
+            "word": "lantern",
+            "rating": 3,
+            "at": "2026-11-02T09:03:07.708Z"
+          },
+          {
+            "word": "meadow",
+            "rating": 4,
+            "at": "2026-11-02T09:03:07.762Z"
+          }
+        ],
+        "queue": [
+          {
+            "word": "lantern",
+            "owner": "viewer-a",
+            "rating": 3,
+            "at": "2026-11-02T09:03:07.708Z"
+          },
+          {
+            "word": "meadow",
+            "owner": "viewer-a",
+            "rating": 4,
+            "at": "2026-11-02T09:03:07.762Z"
+          }
+        ],
+        "text": "학습 완료\n오늘 잘 마쳤어요\n\n3개를 학습했어요.\n\n평가 3개 중 2개의 저장을 아직 확인하지 못했어요. 다시 매기지 않고 원래 평가 그대로 보낼 수 있어요.\n\n남은 평가 2개 다시 보내기\n돌아가기\n내 단어 보기 →\n다른 글 살펴보기"
+      },
+      "retrying": {
+        "done": true,
+        "phase": "unconfirmed",
+        "statusRole": "status",
+        "status": "평가 3개 중 2개의 저장을 아직 확인하지 못했어요. 다시 매기지 않고 원래 평가 그대로 보낼 수 있어요.",
+        "promisesInterval": false,
+        "showsServerError": false,
+        "retry": {
+          "text": "보내는 중…",
+          "disabled": "true"
+        },
+        "links": [
+          "/wordvault",
+          "/wordvault/browse",
+          "/library/scripts"
+        ],
+        "calls": [
+          [
+            {
+              "word": "harbor",
+              "rating": 2,
+              "at": "2026-11-02T09:03:07.645Z",
+              "owner": "viewer-a"
+            },
+            {
+              "word": "lantern",
+              "rating": 3,
+              "at": "2026-11-02T09:03:07.708Z",
+              "owner": "viewer-a"
+            },
+            {
+              "word": "meadow",
+              "rating": 4,
+              "at": "2026-11-02T09:03:07.762Z",
+              "owner": "viewer-a"
+            }
+          ],
+          [
+            {
+              "word": "lantern",
+              "rating": 3,
+              "at": "2026-11-02T09:03:07.708Z",
+              "owner": "viewer-a"
+            },
+            {
+              "word": "meadow",
+              "rating": 4,
+              "at": "2026-11-02T09:03:07.762Z",
+              "owner": "viewer-a"
+            }
+          ]
+        ],
+        "applyReview": 3,
+        "cacheCard": 3,
+        "enqueue": [
+          {
+            "word": "harbor",
+            "rating": 2,
+            "at": "2026-11-02T09:03:07.645Z"
+          },
+          {
+            "word": "lantern",
+            "rating": 3,
+            "at": "2026-11-02T09:03:07.708Z"
+          },
+          {
+            "word": "meadow",
+            "rating": 4,
+            "at": "2026-11-02T09:03:07.762Z"
+          }
+        ],
+        "queue": [
+          {
+            "word": "lantern",
+            "owner": "viewer-a",
+            "rating": 3,
+            "at": "2026-11-02T09:03:07.708Z"
+          },
+          {
+            "word": "meadow",
+            "owner": "viewer-a",
+            "rating": 4,
+            "at": "2026-11-02T09:03:07.762Z"
+          }
+        ],
+        "text": "학습 완료\n오늘 잘 마쳤어요\n\n3개를 학습했어요.\n\n평가 3개 중 2개의 저장을 아직 확인하지 못했어요. 다시 매기지 않고 원래 평가 그대로 보낼 수 있어요.\n\n보내는 중…\n돌아가기\n내 단어 보기 →\n다른 글 살펴보기"
+      },
+      "final": {
+        "done": true,
+        "phase": "acknowledged",
+        "statusRole": "status",
+        "status": "평가 3개가 모두 저장됐어요. 방금 평가한 간격에 맞춰 다시 만나게 돼요.",
+        "promisesInterval": true,
+        "showsServerError": false,
+        "retry": null,
+        "links": [
+          "/wordvault",
+          "/wordvault/browse",
+          "/library/scripts"
+        ],
+        "calls": [
+          [
+            {
+              "word": "harbor",
+              "rating": 2,
+              "at": "2026-11-02T09:03:07.645Z",
+              "owner": "viewer-a"
+            },
+            {
+              "word": "lantern",
+              "rating": 3,
+              "at": "2026-11-02T09:03:07.708Z",
+              "owner": "viewer-a"
+            },
+            {
+              "word": "meadow",
+              "rating": 4,
+              "at": "2026-11-02T09:03:07.762Z",
+              "owner": "viewer-a"
+            }
+          ],
+          [
+            {
+              "word": "lantern",
+              "rating": 3,
+              "at": "2026-11-02T09:03:07.708Z",
+              "owner": "viewer-a"
+            },
+            {
+              "word": "meadow",
+              "rating": 4,
+              "at": "2026-11-02T09:03:07.762Z",
+              "owner": "viewer-a"
+            }
+          ]
+        ],
+        "applyReview": 3,
+        "cacheCard": 3,
+        "enqueue": [
+          {
+            "word": "harbor",
+            "rating": 2,
+            "at": "2026-11-02T09:03:07.645Z"
+          },
+          {
+            "word": "lantern",
+            "rating": 3,
+            "at": "2026-11-02T09:03:07.708Z"
+          },
+          {
+            "word": "meadow",
+            "rating": 4,
+            "at": "2026-11-02T09:03:07.762Z"
+          }
+        ],
+        "queue": [],
+        "text": "학습 완료\n오늘 잘 마쳤어요\n\n3개를 학습했어요.\n\n평가 3개가 모두 저장됐어요. 방금 평가한 간격에 맞춰 다시 만나게 돼요.\n\n돌아가기\n내 단어 보기 →\n다른 글 살펴보기"
+      },
+      "focusAfter": "study-done-ack",
+      "pageErrors": []
+    },
+    "failure": {
+      "fail": {
+        "done": true,
+        "phase": "unconfirmed",
+        "statusRole": "status",
+        "status": "평가 3개 중 3개의 저장을 아직 확인하지 못했어요. 다시 매기지 않고 원래 평가 그대로 보낼 수 있어요.",
+        "promisesInterval": false,
+        "showsServerError": false,
+        "retry": {
+          "text": "남은 평가 3개 다시 보내기",
+          "disabled": null
+        },
+        "links": [
+          "/wordvault",
+          "/wordvault/browse",
+          "/library/scripts"
+        ],
+        "calls": [
+          [
+            {
+              "word": "harbor",
+              "rating": 2,
+              "at": "2026-11-02T09:03:08.407Z",
+              "owner": "viewer-a"
+            },
+            {
+              "word": "lantern",
+              "rating": 3,
+              "at": "2026-11-02T09:03:08.470Z",
+              "owner": "viewer-a"
+            },
+            {
+              "word": "meadow",
+              "rating": 4,
+              "at": "2026-11-02T09:03:08.533Z",
+              "owner": "viewer-a"
+            }
+          ]
+        ],
+        "applyReview": 3,
+        "cacheCard": 3,
+        "enqueue": [
+          {
+            "word": "harbor",
+            "rating": 2,
+            "at": "2026-11-02T09:03:08.407Z"
+          },
+          {
+            "word": "lantern",
+            "rating": 3,
+            "at": "2026-11-02T09:03:08.470Z"
+          },
+          {
+            "word": "meadow",
+            "rating": 4,
+            "at": "2026-11-02T09:03:08.533Z"
+          }
+        ],
+        "queue": [
+          {
+            "word": "harbor",
+            "owner": "viewer-a",
+            "rating": 2,
+            "at": "2026-11-02T09:03:08.407Z"
+          },
+          {
+            "word": "lantern",
+            "owner": "viewer-a",
+            "rating": 3,
+            "at": "2026-11-02T09:03:08.470Z"
+          },
+          {
+            "word": "meadow",
+            "owner": "viewer-a",
+            "rating": 4,
+            "at": "2026-11-02T09:03:08.533Z"
+          }
+        ],
+        "text": "학습 완료\n오늘 잘 마쳤어요\n\n3개를 학습했어요.\n\n평가 3개 중 3개의 저장을 아직 확인하지 못했어요. 다시 매기지 않고 원래 평가 그대로 보낼 수 있어요.\n\n남은 평가 3개 다시 보내기\n돌아가기\n내 단어 보기 →\n다른 글 살펴보기"
+      },
+      "pageErrors": []
+    },
+    "throw_then_retry_fail": {
+      "first": {
+        "done": true,
+        "phase": "unconfirmed",
+        "statusRole": "status",
+        "status": "평가 3개 중 3개의 저장을 아직 확인하지 못했어요. 다시 매기지 않고 원래 평가 그대로 보낼 수 있어요.",
+        "promisesInterval": false,
+        "showsServerError": false,
+        "retry": {
+          "text": "남은 평가 3개 다시 보내기",
+          "disabled": null
+        },
+        "links": [
+          "/wordvault",
+          "/wordvault/browse",
+          "/library/scripts"
+        ],
+        "calls": [
+          [
+            {
+              "word": "harbor",
+              "rating": 2,
+              "at": "2026-11-02T09:03:09.055Z",
+              "owner": "viewer-a"
+            },
+            {
+              "word": "lantern",
+              "rating": 3,
+              "at": "2026-11-02T09:03:09.101Z",
+              "owner": "viewer-a"
+            },
+            {
+              "word": "meadow",
+              "rating": 4,
+              "at": "2026-11-02T09:03:09.145Z",
+              "owner": "viewer-a"
+            }
+          ]
+        ],
+        "applyReview": 3,
+        "cacheCard": 3,
+        "enqueue": [
+          {
+            "word": "harbor",
+            "rating": 2,
+            "at": "2026-11-02T09:03:09.055Z"
+          },
+          {
+            "word": "lantern",
+            "rating": 3,
+            "at": "2026-11-02T09:03:09.101Z"
+          },
+          {
+            "word": "meadow",
+            "rating": 4,
+            "at": "2026-11-02T09:03:09.145Z"
+          }
+        ],
+        "queue": [
+          {
+            "word": "harbor",
+            "owner": "viewer-a",
+            "rating": 2,
+            "at": "2026-11-02T09:03:09.055Z"
+          },
+          {
+            "word": "lantern",
+            "owner": "viewer-a",
+            "rating": 3,
+            "at": "2026-11-02T09:03:09.101Z"
+          },
+          {
+            "word": "meadow",
+            "owner": "viewer-a",
+            "rating": 4,
+            "at": "2026-11-02T09:03:09.145Z"
+          }
+        ],
+        "text": "학습 완료\n오늘 잘 마쳤어요\n\n3개를 학습했어요.\n\n평가 3개 중 3개의 저장을 아직 확인하지 못했어요. 다시 매기지 않고 원래 평가 그대로 보낼 수 있어요.\n\n남은 평가 3개 다시 보내기\n돌아가기\n내 단어 보기 →\n다른 글 살펴보기"
+      },
+      "second": {
+        "done": true,
+        "phase": "unconfirmed",
+        "statusRole": "status",
+        "status": "평가 3개 중 3개의 저장을 아직 확인하지 못했어요. 다시 매기지 않고 원래 평가 그대로 보낼 수 있어요.",
+        "promisesInterval": false,
+        "showsServerError": false,
+        "retry": {
+          "text": "남은 평가 3개 다시 보내기",
+          "disabled": null
+        },
+        "links": [
+          "/wordvault",
+          "/wordvault/browse",
+          "/library/scripts"
+        ],
+        "calls": [
+          [
+            {
+              "word": "harbor",
+              "rating": 2,
+              "at": "2026-11-02T09:03:09.055Z",
+              "owner": "viewer-a"
+            },
+            {
+              "word": "lantern",
+              "rating": 3,
+              "at": "2026-11-02T09:03:09.101Z",
+              "owner": "viewer-a"
+            },
+            {
+              "word": "meadow",
+              "rating": 4,
+              "at": "2026-11-02T09:03:09.145Z",
+              "owner": "viewer-a"
+            }
+          ],
+          [
+            {
+              "word": "harbor",
+              "rating": 2,
+              "at": "2026-11-02T09:03:09.055Z",
+              "owner": "viewer-a"
+            },
+            {
+              "word": "lantern",
+              "rating": 3,
+              "at": "2026-11-02T09:03:09.101Z",
+              "owner": "viewer-a"
+            },
+            {
+              "word": "meadow",
+              "rating": 4,
+              "at": "2026-11-02T09:03:09.145Z",
+              "owner": "viewer-a"
+            }
+          ]
+        ],
+        "applyReview": 3,
+        "cacheCard": 3,
+        "enqueue": [
+          {
+            "word": "harbor",
+            "rating": 2,
+            "at": "2026-11-02T09:03:09.055Z"
+          },
+          {
+            "word": "lantern",
+            "rating": 3,
+            "at": "2026-11-02T09:03:09.101Z"
+          },
+          {
+            "word": "meadow",
+            "rating": 4,
+            "at": "2026-11-02T09:03:09.145Z"
+          }
+        ],
+        "queue": [
+          {
+            "word": "harbor",
+            "owner": "viewer-a",
+            "rating": 2,
+            "at": "2026-11-02T09:03:09.055Z"
+          },
+          {
+            "word": "lantern",
+            "owner": "viewer-a",
+            "rating": 3,
+            "at": "2026-11-02T09:03:09.101Z"
+          },
+          {
+            "word": "meadow",
+            "owner": "viewer-a",
+            "rating": 4,
+            "at": "2026-11-02T09:03:09.145Z"
+          }
+        ],
+        "text": "학습 완료\n오늘 잘 마쳤어요\n\n3개를 학습했어요.\n\n평가 3개 중 3개의 저장을 아직 확인하지 못했어요. 다시 매기지 않고 원래 평가 그대로 보낼 수 있어요.\n\n남은 평가 3개 다시 보내기\n돌아가기\n내 단어 보기 →\n다른 글 살펴보기"
+      },
+      "pageErrors": []
+    },
+    "mismatched_ack": {
+      "mismatched": {
+        "done": true,
+        "phase": "unconfirmed",
+        "statusRole": "status",
+        "status": "평가 3개 중 3개의 저장을 아직 확인하지 못했어요. 다시 매기지 않고 원래 평가 그대로 보낼 수 있어요.",
+        "promisesInterval": false,
+        "showsServerError": false,
+        "retry": {
+          "text": "남은 평가 3개 다시 보내기",
+          "disabled": null
+        },
+        "links": [
+          "/wordvault",
+          "/wordvault/browse",
+          "/library/scripts"
+        ],
+        "calls": [
+          [
+            {
+              "word": "harbor",
+              "rating": 2,
+              "at": "2026-11-02T09:03:09.786Z",
+              "owner": "viewer-a"
+            },
+            {
+              "word": "lantern",
+              "rating": 3,
+              "at": "2026-11-02T09:03:09.840Z",
+              "owner": "viewer-a"
+            },
+            {
+              "word": "meadow",
+              "rating": 4,
+              "at": "2026-11-02T09:03:09.886Z",
+              "owner": "viewer-a"
+            }
+          ]
+        ],
+        "applyReview": 3,
+        "cacheCard": 3,
+        "enqueue": [
+          {
+            "word": "harbor",
+            "rating": 2,
+            "at": "2026-11-02T09:03:09.786Z"
+          },
+          {
+            "word": "lantern",
+            "rating": 3,
+            "at": "2026-11-02T09:03:09.840Z"
+          },
+          {
+            "word": "meadow",
+            "rating": 4,
+            "at": "2026-11-02T09:03:09.886Z"
+          }
+        ],
+        "queue": [
+          {
+            "word": "harbor",
+            "owner": "viewer-a",
+            "rating": 2,
+            "at": "2026-11-02T09:03:09.786Z"
+          },
+          {
+            "word": "lantern",
+            "owner": "viewer-a",
+            "rating": 3,
+            "at": "2026-11-02T09:03:09.840Z"
+          },
+          {
+            "word": "meadow",
+            "owner": "viewer-a",
+            "rating": 4,
+            "at": "2026-11-02T09:03:09.886Z"
+          }
+        ],
+        "text": "학습 완료\n오늘 잘 마쳤어요\n\n3개를 학습했어요.\n\n평가 3개 중 3개의 저장을 아직 확인하지 못했어요. 다시 매기지 않고 원래 평가 그대로 보낼 수 있어요.\n\n남은 평가 3개 다시 보내기\n돌아가기\n내 단어 보기 →\n다른 글 살펴보기"
+      },
+      "pageErrors": []
+    },
+    "counts_without_ack": {
+      "counts": {
+        "done": true,
+        "phase": "unconfirmed",
+        "statusRole": "status",
+        "status": "평가 3개 중 3개의 저장을 아직 확인하지 못했어요. 다시 매기지 않고 원래 평가 그대로 보낼 수 있어요.",
+        "promisesInterval": false,
+        "showsServerError": false,
+        "retry": {
+          "text": "남은 평가 3개 다시 보내기",
+          "disabled": null
+        },
+        "links": [
+          "/wordvault",
+          "/wordvault/browse",
+          "/library/scripts"
+        ],
+        "calls": [
+          [
+            {
+              "word": "harbor",
+              "rating": 2,
+              "at": "2026-11-02T09:03:10.373Z",
+              "owner": "viewer-a"
+            },
+            {
+              "word": "lantern",
+              "rating": 3,
+              "at": "2026-11-02T09:03:10.436Z",
+              "owner": "viewer-a"
+            },
+            {
+              "word": "meadow",
+              "rating": 4,
+              "at": "2026-11-02T09:03:10.479Z",
+              "owner": "viewer-a"
+            }
+          ]
+        ],
+        "applyReview": 3,
+        "cacheCard": 3,
+        "enqueue": [
+          {
+            "word": "harbor",
+            "rating": 2,
+            "at": "2026-11-02T09:03:10.373Z"
+          },
+          {
+            "word": "lantern",
+            "rating": 3,
+            "at": "2026-11-02T09:03:10.436Z"
+          },
+          {
+            "word": "meadow",
+            "rating": 4,
+            "at": "2026-11-02T09:03:10.479Z"
+          }
+        ],
+        "queue": [
+          {
+            "word": "harbor",
+            "owner": "viewer-a",
+            "rating": 2,
+            "at": "2026-11-02T09:03:10.373Z"
+          },
+          {
+            "word": "lantern",
+            "owner": "viewer-a",
+            "rating": 3,
+            "at": "2026-11-02T09:03:10.436Z"
+          },
+          {
+            "word": "meadow",
+            "owner": "viewer-a",
+            "rating": 4,
+            "at": "2026-11-02T09:03:10.479Z"
+          }
+        ],
+        "text": "학습 완료\n오늘 잘 마쳤어요\n\n3개를 학습했어요.\n\n평가 3개 중 3개의 저장을 아직 확인하지 못했어요. 다시 매기지 않고 원래 평가 그대로 보낼 수 있어요.\n\n남은 평가 3개 다시 보내기\n돌아가기\n내 단어 보기 →\n다른 글 살펴보기"
+      },
+      "pageErrors": []
+    },
+    "missing_queued_key": {
+      "afterRetry": {
+        "done": true,
+        "phase": "unconfirmed",
+        "statusRole": "status",
+        "status": "평가 3개 중 1개의 저장을 아직 확인하지 못했어요. 다시 매기지 않고 원래 평가 그대로 보낼 수 있어요.",
+        "promisesInterval": false,
+        "showsServerError": false,
+        "retry": {
+          "text": "남은 평가 1개 다시 보내기",
+          "disabled": null
+        },
+        "links": [
+          "/wordvault",
+          "/wordvault/browse",
+          "/library/scripts"
+        ],
+        "calls": [
+          [
+            {
+              "word": "harbor",
+              "rating": 2,
+              "at": "2026-11-02T09:03:10.956Z",
+              "owner": "viewer-a"
+            },
+            {
+              "word": "lantern",
+              "rating": 3,
+              "at": "2026-11-02T09:03:11.012Z",
+              "owner": "viewer-a"
+            },
+            {
+              "word": "meadow",
+              "rating": 4,
+              "at": "2026-11-02T09:03:11.057Z",
+              "owner": "viewer-a"
+            }
+          ],
+          [
+            {
+              "word": "lantern",
+              "rating": 3,
+              "at": "2026-11-02T09:03:11.012Z",
+              "owner": "viewer-a"
+            }
+          ]
+        ],
+        "applyReview": 3,
+        "cacheCard": 3,
+        "enqueue": [
+          {
+            "word": "harbor",
+            "rating": 2,
+            "at": "2026-11-02T09:03:10.956Z"
+          },
+          {
+            "word": "lantern",
+            "rating": 3,
+            "at": "2026-11-02T09:03:11.012Z"
+          },
+          {
+            "word": "meadow",
+            "rating": 4,
+            "at": "2026-11-02T09:03:11.057Z"
+          }
+        ],
+        "queue": [],
+        "text": "학습 완료\n오늘 잘 마쳤어요\n\n3개를 학습했어요.\n\n평가 3개 중 1개의 저장을 아직 확인하지 못했어요. 다시 매기지 않고 원래 평가 그대로 보낼 수 있어요.\n\n남은 평가 1개 다시 보내기\n돌아가기\n내 단어 보기 →\n다른 글 살펴보기"
+      },
+      "afterSecondRetry": {
+        "done": true,
+        "phase": "unconfirmed",
+        "statusRole": "status",
+        "status": "평가 3개 중 1개의 저장을 아직 확인하지 못했어요. 다시 매기지 않고 원래 평가 그대로 보낼 수 있어요.",
+        "promisesInterval": false,
+        "showsServerError": false,
+        "retry": {
+          "text": "남은 평가 1개 다시 보내기",
+          "disabled": null
+        },
+        "links": [
+          "/wordvault",
+          "/wordvault/browse",
+          "/library/scripts"
+        ],
+        "calls": [
+          [
+            {
+              "word": "harbor",
+              "rating": 2,
+              "at": "2026-11-02T09:03:10.956Z",
+              "owner": "viewer-a"
+            },
+            {
+              "word": "lantern",
+              "rating": 3,
+              "at": "2026-11-02T09:03:11.012Z",
+              "owner": "viewer-a"
+            },
+            {
+              "word": "meadow",
+              "rating": 4,
+              "at": "2026-11-02T09:03:11.057Z",
+              "owner": "viewer-a"
+            }
+          ],
+          [
+            {
+              "word": "lantern",
+              "rating": 3,
+              "at": "2026-11-02T09:03:11.012Z",
+              "owner": "viewer-a"
+            }
+          ]
+        ],
+        "applyReview": 3,
+        "cacheCard": 3,
+        "enqueue": [
+          {
+            "word": "harbor",
+            "rating": 2,
+            "at": "2026-11-02T09:03:10.956Z"
+          },
+          {
+            "word": "lantern",
+            "rating": 3,
+            "at": "2026-11-02T09:03:11.012Z"
+          },
+          {
+            "word": "meadow",
+            "rating": 4,
+            "at": "2026-11-02T09:03:11.057Z"
+          }
+        ],
+        "queue": [],
+        "text": "학습 완료\n오늘 잘 마쳤어요\n\n3개를 학습했어요.\n\n평가 3개 중 1개의 저장을 아직 확인하지 못했어요. 다시 매기지 않고 원래 평가 그대로 보낼 수 있어요.\n\n남은 평가 1개 다시 보내기\n돌아가기\n내 단어 보기 →\n다른 글 살펴보기"
+      },
+      "pageErrors": []
+    },
+    "a_to_b_late": {
+      "switched": {
+        "done": true,
+        "phase": "identity-unavailable",
+        "statusRole": "status",
+        "status": "로그인 상태를 확인하지 못해 이 화면에서는 저장을 확인할 수 없어요. 확인되지 않은 평가는 같은 계정으로 다시 들어오면 그때 보내져요.",
+        "promisesInterval": false,
+        "showsServerError": false,
+        "retry": null,
+        "links": [
+          "/wordvault",
+          "/wordvault/browse",
+          "/library/scripts"
+        ],
+        "calls": [
+          [
+            {
+              "word": "harbor",
+              "rating": 2,
+              "at": "2026-11-02T09:03:11.798Z",
+              "owner": "viewer-a"
+            },
+            {
+              "word": "lantern",
+              "rating": 3,
+              "at": "2026-11-02T09:03:11.854Z",
+              "owner": "viewer-a"
+            },
+            {
+              "word": "meadow",
+              "rating": 4,
+              "at": "2026-11-02T09:03:11.903Z",
+              "owner": "viewer-a"
+            }
+          ]
+        ],
+        "applyReview": 3,
+        "cacheCard": 3,
+        "enqueue": [
+          {
+            "word": "harbor",
+            "rating": 2,
+            "at": "2026-11-02T09:03:11.798Z"
+          },
+          {
+            "word": "lantern",
+            "rating": 3,
+            "at": "2026-11-02T09:03:11.854Z"
+          },
+          {
+            "word": "meadow",
+            "rating": 4,
+            "at": "2026-11-02T09:03:11.903Z"
+          }
+        ],
+        "queue": [
+          {
+            "word": "apple",
+            "owner": "viewer-b",
+            "rating": 3,
+            "at": "2026-11-01T00:00:00.000Z"
+          },
+          {
+            "word": "harbor",
+            "owner": "viewer-a",
+            "rating": 2,
+            "at": "2026-11-02T09:03:11.798Z"
+          },
+          {
+            "word": "lantern",
+            "owner": "viewer-a",
+            "rating": 3,
+            "at": "2026-11-02T09:03:11.854Z"
+          },
+          {
+            "word": "meadow",
+            "owner": "viewer-a",
+            "rating": 4,
+            "at": "2026-11-02T09:03:11.903Z"
+          }
+        ],
+        "text": "학습 완료\n오늘 잘 마쳤어요\n\n3개를 학습했어요.\n\n로그인 상태를 확인하지 못해 이 화면에서는 저장을 확인할 수 없어요. 확인되지 않은 평가는 같은 계정으로 다시 들어오면 그때 보내져요.\n\n돌아가기\n내 단어 보기 →\n다른 글 살펴보기"
+      },
+      "late": {
+        "done": true,
+        "phase": "identity-unavailable",
+        "statusRole": "status",
+        "status": "로그인 상태를 확인하지 못해 이 화면에서는 저장을 확인할 수 없어요. 확인되지 않은 평가는 같은 계정으로 다시 들어오면 그때 보내져요.",
+        "promisesInterval": false,
+        "showsServerError": false,
+        "retry": null,
+        "links": [
+          "/wordvault",
+          "/wordvault/browse",
+          "/library/scripts"
+        ],
+        "calls": [
+          [
+            {
+              "word": "harbor",
+              "rating": 2,
+              "at": "2026-11-02T09:03:11.798Z",
+              "owner": "viewer-a"
+            },
+            {
+              "word": "lantern",
+              "rating": 3,
+              "at": "2026-11-02T09:03:11.854Z",
+              "owner": "viewer-a"
+            },
+            {
+              "word": "meadow",
+              "rating": 4,
+              "at": "2026-11-02T09:03:11.903Z",
+              "owner": "viewer-a"
+            }
+          ]
+        ],
+        "applyReview": 3,
+        "cacheCard": 3,
+        "enqueue": [
+          {
+            "word": "harbor",
+            "rating": 2,
+            "at": "2026-11-02T09:03:11.798Z"
+          },
+          {
+            "word": "lantern",
+            "rating": 3,
+            "at": "2026-11-02T09:03:11.854Z"
+          },
+          {
+            "word": "meadow",
+            "rating": 4,
+            "at": "2026-11-02T09:03:11.903Z"
+          }
+        ],
+        "queue": [
+          {
+            "word": "apple",
+            "owner": "viewer-b",
+            "rating": 3,
+            "at": "2026-11-01T00:00:00.000Z"
+          }
+        ],
+        "text": "학습 완료\n오늘 잘 마쳤어요\n\n3개를 학습했어요.\n\n로그인 상태를 확인하지 못해 이 화면에서는 저장을 확인할 수 없어요. 확인되지 않은 평가는 같은 계정으로 다시 들어오면 그때 보내져요.\n\n돌아가기\n내 단어 보기 →\n다른 글 살펴보기"
+      },
+      "afterClick": {
+        "done": true,
+        "phase": "identity-unavailable",
+        "statusRole": "status",
+        "status": "로그인 상태를 확인하지 못해 이 화면에서는 저장을 확인할 수 없어요. 확인되지 않은 평가는 같은 계정으로 다시 들어오면 그때 보내져요.",
+        "promisesInterval": false,
+        "showsServerError": false,
+        "retry": null,
+        "links": [
+          "/wordvault",
+          "/wordvault/browse",
+          "/library/scripts"
+        ],
+        "calls": [
+          [
+            {
+              "word": "harbor",
+              "rating": 2,
+              "at": "2026-11-02T09:03:11.798Z",
+              "owner": "viewer-a"
+            },
+            {
+              "word": "lantern",
+              "rating": 3,
+              "at": "2026-11-02T09:03:11.854Z",
+              "owner": "viewer-a"
+            },
+            {
+              "word": "meadow",
+              "rating": 4,
+              "at": "2026-11-02T09:03:11.903Z",
+              "owner": "viewer-a"
+            }
+          ]
+        ],
+        "applyReview": 3,
+        "cacheCard": 3,
+        "enqueue": [
+          {
+            "word": "harbor",
+            "rating": 2,
+            "at": "2026-11-02T09:03:11.798Z"
+          },
+          {
+            "word": "lantern",
+            "rating": 3,
+            "at": "2026-11-02T09:03:11.854Z"
+          },
+          {
+            "word": "meadow",
+            "rating": 4,
+            "at": "2026-11-02T09:03:11.903Z"
+          }
+        ],
+        "queue": [
+          {
+            "word": "apple",
+            "owner": "viewer-b",
+            "rating": 3,
+            "at": "2026-11-01T00:00:00.000Z"
+          }
+        ],
+        "text": "학습 완료\n오늘 잘 마쳤어요\n\n3개를 학습했어요.\n\n로그인 상태를 확인하지 못해 이 화면에서는 저장을 확인할 수 없어요. 확인되지 않은 평가는 같은 계정으로 다시 들어오면 그때 보내져요.\n\n돌아가기\n내 단어 보기 →\n다른 글 살펴보기"
+      },
+      "pageErrors": []
+    },
+    "signout_unconfirmed": {
+      "partial": {
+        "done": true,
+        "phase": "unconfirmed",
+        "statusRole": "status",
+        "status": "평가 3개 중 2개의 저장을 아직 확인하지 못했어요. 다시 매기지 않고 원래 평가 그대로 보낼 수 있어요.",
+        "promisesInterval": false,
+        "showsServerError": false,
+        "retry": {
+          "text": "남은 평가 2개 다시 보내기",
+          "disabled": null
+        },
+        "links": [
+          "/wordvault",
+          "/wordvault/browse",
+          "/library/scripts"
+        ],
+        "calls": [
+          [
+            {
+              "word": "harbor",
+              "rating": 2,
+              "at": "2026-11-02T09:03:12.745Z",
+              "owner": "viewer-a"
+            },
+            {
+              "word": "lantern",
+              "rating": 3,
+              "at": "2026-11-02T09:03:12.801Z",
+              "owner": "viewer-a"
+            },
+            {
+              "word": "meadow",
+              "rating": 4,
+              "at": "2026-11-02T09:03:12.847Z",
+              "owner": "viewer-a"
+            }
+          ]
+        ],
+        "applyReview": 3,
+        "cacheCard": 3,
+        "enqueue": [
+          {
+            "word": "harbor",
+            "rating": 2,
+            "at": "2026-11-02T09:03:12.745Z"
+          },
+          {
+            "word": "lantern",
+            "rating": 3,
+            "at": "2026-11-02T09:03:12.801Z"
+          },
+          {
+            "word": "meadow",
+            "rating": 4,
+            "at": "2026-11-02T09:03:12.847Z"
+          }
+        ],
+        "queue": [
+          {
+            "word": "lantern",
+            "owner": "viewer-a",
+            "rating": 3,
+            "at": "2026-11-02T09:03:12.801Z"
+          },
+          {
+            "word": "meadow",
+            "owner": "viewer-a",
+            "rating": 4,
+            "at": "2026-11-02T09:03:12.847Z"
+          }
+        ],
+        "text": "학습 완료\n오늘 잘 마쳤어요\n\n3개를 학습했어요.\n\n평가 3개 중 2개의 저장을 아직 확인하지 못했어요. 다시 매기지 않고 원래 평가 그대로 보낼 수 있어요.\n\n남은 평가 2개 다시 보내기\n돌아가기\n내 단어 보기 →\n다른 글 살펴보기"
+      },
+      "out": {
+        "done": true,
+        "phase": "identity-unavailable",
+        "statusRole": "status",
+        "status": "로그인 상태를 확인하지 못해 이 화면에서는 저장을 확인할 수 없어요. 확인되지 않은 평가는 같은 계정으로 다시 들어오면 그때 보내져요.",
+        "promisesInterval": false,
+        "showsServerError": false,
+        "retry": null,
+        "links": [
+          "/wordvault",
+          "/wordvault/browse",
+          "/library/scripts"
+        ],
+        "calls": [
+          [
+            {
+              "word": "harbor",
+              "rating": 2,
+              "at": "2026-11-02T09:03:12.745Z",
+              "owner": "viewer-a"
+            },
+            {
+              "word": "lantern",
+              "rating": 3,
+              "at": "2026-11-02T09:03:12.801Z",
+              "owner": "viewer-a"
+            },
+            {
+              "word": "meadow",
+              "rating": 4,
+              "at": "2026-11-02T09:03:12.847Z",
+              "owner": "viewer-a"
+            }
+          ]
+        ],
+        "applyReview": 3,
+        "cacheCard": 3,
+        "enqueue": [
+          {
+            "word": "harbor",
+            "rating": 2,
+            "at": "2026-11-02T09:03:12.745Z"
+          },
+          {
+            "word": "lantern",
+            "rating": 3,
+            "at": "2026-11-02T09:03:12.801Z"
+          },
+          {
+            "word": "meadow",
+            "rating": 4,
+            "at": "2026-11-02T09:03:12.847Z"
+          }
+        ],
+        "queue": [
+          {
+            "word": "lantern",
+            "owner": "viewer-a",
+            "rating": 3,
+            "at": "2026-11-02T09:03:12.801Z"
+          },
+          {
+            "word": "meadow",
+            "owner": "viewer-a",
+            "rating": 4,
+            "at": "2026-11-02T09:03:12.847Z"
+          }
+        ],
+        "text": "학습 완료\n오늘 잘 마쳤어요\n\n3개를 학습했어요.\n\n로그인 상태를 확인하지 못해 이 화면에서는 저장을 확인할 수 없어요. 확인되지 않은 평가는 같은 계정으로 다시 들어오면 그때 보내져요.\n\n돌아가기\n내 단어 보기 →\n다른 글 살펴보기"
+      },
+      "afterClick": {
+        "done": true,
+        "phase": "identity-unavailable",
+        "statusRole": "status",
+        "status": "로그인 상태를 확인하지 못해 이 화면에서는 저장을 확인할 수 없어요. 확인되지 않은 평가는 같은 계정으로 다시 들어오면 그때 보내져요.",
+        "promisesInterval": false,
+        "showsServerError": false,
+        "retry": null,
+        "links": [
+          "/wordvault",
+          "/wordvault/browse",
+          "/library/scripts"
+        ],
+        "calls": [
+          [
+            {
+              "word": "harbor",
+              "rating": 2,
+              "at": "2026-11-02T09:03:12.745Z",
+              "owner": "viewer-a"
+            },
+            {
+              "word": "lantern",
+              "rating": 3,
+              "at": "2026-11-02T09:03:12.801Z",
+              "owner": "viewer-a"
+            },
+            {
+              "word": "meadow",
+              "rating": 4,
+              "at": "2026-11-02T09:03:12.847Z",
+              "owner": "viewer-a"
+            }
+          ]
+        ],
+        "applyReview": 3,
+        "cacheCard": 3,
+        "enqueue": [
+          {
+            "word": "harbor",
+            "rating": 2,
+            "at": "2026-11-02T09:03:12.745Z"
+          },
+          {
+            "word": "lantern",
+            "rating": 3,
+            "at": "2026-11-02T09:03:12.801Z"
+          },
+          {
+            "word": "meadow",
+            "rating": 4,
+            "at": "2026-11-02T09:03:12.847Z"
+          }
+        ],
+        "queue": [
+          {
+            "word": "lantern",
+            "owner": "viewer-a",
+            "rating": 3,
+            "at": "2026-11-02T09:03:12.801Z"
+          },
+          {
+            "word": "meadow",
+            "owner": "viewer-a",
+            "rating": 4,
+            "at": "2026-11-02T09:03:12.847Z"
+          }
+        ],
+        "text": "학습 완료\n오늘 잘 마쳤어요\n\n3개를 학습했어요.\n\n로그인 상태를 확인하지 못해 이 화면에서는 저장을 확인할 수 없어요. 확인되지 않은 평가는 같은 계정으로 다시 들어오면 그때 보내져요.\n\n돌아가기\n내 단어 보기 →\n다른 글 살펴보기"
+      },
+      "pageErrors": []
+    },
+    "props_change_late": {
+      "replaced": {
+        "done": false,
+        "phase": null,
+        "statusRole": null,
+        "status": null,
+        "promisesInterval": false,
+        "showsServerError": false,
+        "retry": null,
+        "links": [
+          "/settings#audio"
+        ],
+        "calls": [
+          [
+            {
+              "word": "harbor",
+              "rating": 2,
+              "at": "2026-11-02T09:03:13.727Z",
+              "owner": "viewer-a"
+            },
+            {
+              "word": "lantern",
+              "rating": 3,
+              "at": "2026-11-02T09:03:13.790Z",
+              "owner": "viewer-a"
+            },
+            {
+              "word": "meadow",
+              "rating": 4,
+              "at": "2026-11-02T09:03:13.860Z",
+              "owner": "viewer-a"
+            }
+          ],
+          [
+            {
+              "word": "harbor",
+              "rating": 2,
+              "at": "2026-11-02T09:03:13.727Z",
+              "owner": "viewer-a"
+            },
+            {
+              "word": "lantern",
+              "rating": 3,
+              "at": "2026-11-02T09:03:13.790Z",
+              "owner": "viewer-a"
+            },
+            {
+              "word": "meadow",
+              "rating": 4,
+              "at": "2026-11-02T09:03:13.860Z",
+              "owner": "viewer-a"
+            }
+          ]
+        ],
+        "applyReview": 3,
+        "cacheCard": 3,
+        "enqueue": [
+          {
+            "word": "harbor",
+            "rating": 2,
+            "at": "2026-11-02T09:03:13.727Z"
+          },
+          {
+            "word": "lantern",
+            "rating": 3,
+            "at": "2026-11-02T09:03:13.790Z"
+          },
+          {
+            "word": "meadow",
+            "rating": 4,
+            "at": "2026-11-02T09:03:13.860Z"
+          }
+        ],
+        "queue": [
+          {
+            "word": "harbor",
+            "owner": "viewer-a",
+            "rating": 2,
+            "at": "2026-11-02T09:03:13.727Z"
+          },
+          {
+            "word": "lantern",
+            "owner": "viewer-a",
+            "rating": 3,
+            "at": "2026-11-02T09:03:13.790Z"
+          },
+          {
+            "word": "meadow",
+            "owner": "viewer-a",
+            "rating": 4,
+            "at": "2026-11-02T09:03:13.860Z"
+          }
+        ],
+        "text": "학습\n1 / 1\norchard\nn.\nB1\n🐢\n뜻 보기\nSpace\nSpace\n공개/재생\nM\n마이크\n1\n~\n2\n~\n3\n~\n4\n~\n5\n평가\nEsc\n종료"
+      },
+      "late": {
+        "done": false,
+        "phase": null,
+        "statusRole": null,
+        "status": null,
+        "promisesInterval": false,
+        "showsServerError": false,
+        "retry": null,
+        "links": [
+          "/settings#audio"
+        ],
+        "calls": [
+          [
+            {
+              "word": "harbor",
+              "rating": 2,
+              "at": "2026-11-02T09:03:13.727Z",
+              "owner": "viewer-a"
+            },
+            {
+              "word": "lantern",
+              "rating": 3,
+              "at": "2026-11-02T09:03:13.790Z",
+              "owner": "viewer-a"
+            },
+            {
+              "word": "meadow",
+              "rating": 4,
+              "at": "2026-11-02T09:03:13.860Z",
+              "owner": "viewer-a"
+            }
+          ],
+          [
+            {
+              "word": "harbor",
+              "rating": 2,
+              "at": "2026-11-02T09:03:13.727Z",
+              "owner": "viewer-a"
+            },
+            {
+              "word": "lantern",
+              "rating": 3,
+              "at": "2026-11-02T09:03:13.790Z",
+              "owner": "viewer-a"
+            },
+            {
+              "word": "meadow",
+              "rating": 4,
+              "at": "2026-11-02T09:03:13.860Z",
+              "owner": "viewer-a"
+            }
+          ]
+        ],
+        "applyReview": 3,
+        "cacheCard": 3,
+        "enqueue": [
+          {
+            "word": "harbor",
+            "rating": 2,
+            "at": "2026-11-02T09:03:13.727Z"
+          },
+          {
+            "word": "lantern",
+            "rating": 3,
+            "at": "2026-11-02T09:03:13.790Z"
+          },
+          {
+            "word": "meadow",
+            "rating": 4,
+            "at": "2026-11-02T09:03:13.860Z"
+          }
+        ],
+        "queue": [],
+        "text": "학습\n1 / 1\norchard\nn.\nB1\n🐢\n뜻 보기\nSpace\nSpace\n공개/재생\nM\n마이크\n1\n~\n2\n~\n3\n~\n4\n~\n5\n평가\nEsc\n종료"
+      },
+      "studyCardStill": true,
+      "pageErrors": []
+    },
+    "unmount_late": {
+      "after": {
+        "done": false,
+        "phase": null,
+        "statusRole": null,
+        "status": null,
+        "promisesInterval": false,
+        "showsServerError": false,
+        "retry": null,
+        "links": [],
+        "calls": [
+          [
+            {
+              "word": "harbor",
+              "rating": 2,
+              "at": "2026-11-02T09:03:14.495Z",
+              "owner": "viewer-a"
+            },
+            {
+              "word": "lantern",
+              "rating": 3,
+              "at": "2026-11-02T09:03:14.550Z",
+              "owner": "viewer-a"
+            },
+            {
+              "word": "meadow",
+              "rating": 4,
+              "at": "2026-11-02T09:03:14.614Z",
+              "owner": "viewer-a"
+            }
+          ]
+        ],
+        "applyReview": 3,
+        "cacheCard": 3,
+        "enqueue": [
+          {
+            "word": "harbor",
+            "rating": 2,
+            "at": "2026-11-02T09:03:14.495Z"
+          },
+          {
+            "word": "lantern",
+            "rating": 3,
+            "at": "2026-11-02T09:03:14.550Z"
+          },
+          {
+            "word": "meadow",
+            "rating": 4,
+            "at": "2026-11-02T09:03:14.614Z"
+          }
+        ],
+        "queue": [],
+        "text": "unmounted"
+      },
+      "pageErrors": []
+    }
+  },
+  "pc": {
+    "1280": {
+      "tabReachedRetry": true,
+      "retryFocus": {
+        "w": 197.828125,
+        "h": 44,
+        "outline": "solid 2px rgb(84, 47, 156)",
+        "outlineOk": true
+      },
+      "linkSizes": [
+        {
+          "href": "/wordvault",
+          "w": 92,
+          "h": 44
+        },
+        {
+          "href": "/wordvault/browse",
+          "w": 131.71875,
+          "h": 44
+        },
+        {
+          "href": "/library/scripts",
+          "w": 140.140625,
+          "h": 44
+        }
+      ],
+      "overflow": {
+        "scrollW": 1280,
+        "clientW": 1280
+      },
+      "unconfirmed": {
+        "done": true,
+        "phase": "unconfirmed",
+        "statusRole": "status",
+        "status": "평가 3개 중 2개의 저장을 아직 확인하지 못했어요. 다시 매기지 않고 원래 평가 그대로 보낼 수 있어요.",
+        "promisesInterval": false,
+        "showsServerError": false,
+        "retry": {
+          "text": "남은 평가 2개 다시 보내기",
+          "disabled": null
+        },
+        "links": [
+          "/wordvault",
+          "/wordvault/browse",
+          "/library/scripts"
+        ],
+        "calls": [
+          [
+            {
+              "word": "harbor",
+              "rating": 2,
+              "at": "2026-11-02T09:03:15.185Z",
+              "owner": "viewer-a"
+            },
+            {
+              "word": "lantern",
+              "rating": 3,
+              "at": "2026-11-02T09:03:15.245Z",
+              "owner": "viewer-a"
+            },
+            {
+              "word": "meadow",
+              "rating": 4,
+              "at": "2026-11-02T09:03:15.293Z",
+              "owner": "viewer-a"
+            }
+          ]
+        ],
+        "applyReview": 3,
+        "cacheCard": 3,
+        "enqueue": [
+          {
+            "word": "harbor",
+            "rating": 2,
+            "at": "2026-11-02T09:03:15.185Z"
+          },
+          {
+            "word": "lantern",
+            "rating": 3,
+            "at": "2026-11-02T09:03:15.245Z"
+          },
+          {
+            "word": "meadow",
+            "rating": 4,
+            "at": "2026-11-02T09:03:15.293Z"
+          }
+        ],
+        "queue": [
+          {
+            "word": "lantern",
+            "owner": "viewer-a",
+            "rating": 3,
+            "at": "2026-11-02T09:03:15.245Z"
+          },
+          {
+            "word": "meadow",
+            "owner": "viewer-a",
+            "rating": 4,
+            "at": "2026-11-02T09:03:15.293Z"
+          }
+        ],
+        "text": "학습 완료\n오늘 잘 마쳤어요\n\n3개를 학습했어요.\n\n평가 3개 중 2개의 저장을 아직 확인하지 못했어요. 다시 매기지 않고 원래 평가 그대로 보낼 수 있어요.\n\n남은 평가 2개 다시 보내기\n돌아가기\n내 단어 보기 →\n다른 글 살펴보기"
+      },
+      "shot_unconfirmed": {
+        "file": "pc-current-1280-unconfirmed.png",
+        "sha256": "e8e657407f3660b6567b5305ca35e37f99764395279c5c29f3c1e0fd8f0c4c56"
+      },
+      "retrying": {
+        "done": true,
+        "phase": "unconfirmed",
+        "statusRole": "status",
+        "status": "평가 3개 중 2개의 저장을 아직 확인하지 못했어요. 다시 매기지 않고 원래 평가 그대로 보낼 수 있어요.",
+        "promisesInterval": false,
+        "showsServerError": false,
+        "retry": {
+          "text": "보내는 중…",
+          "disabled": "true"
+        },
+        "links": [
+          "/wordvault",
+          "/wordvault/browse",
+          "/library/scripts"
+        ],
+        "calls": [
+          [
+            {
+              "word": "harbor",
+              "rating": 2,
+              "at": "2026-11-02T09:03:15.185Z",
+              "owner": "viewer-a"
+            },
+            {
+              "word": "lantern",
+              "rating": 3,
+              "at": "2026-11-02T09:03:15.245Z",
+              "owner": "viewer-a"
+            },
+            {
+              "word": "meadow",
+              "rating": 4,
+              "at": "2026-11-02T09:03:15.293Z",
+              "owner": "viewer-a"
+            }
+          ],
+          [
+            {
+              "word": "lantern",
+              "rating": 3,
+              "at": "2026-11-02T09:03:15.245Z",
+              "owner": "viewer-a"
+            },
+            {
+              "word": "meadow",
+              "rating": 4,
+              "at": "2026-11-02T09:03:15.293Z",
+              "owner": "viewer-a"
+            }
+          ]
+        ],
+        "applyReview": 3,
+        "cacheCard": 3,
+        "enqueue": [
+          {
+            "word": "harbor",
+            "rating": 2,
+            "at": "2026-11-02T09:03:15.185Z"
+          },
+          {
+            "word": "lantern",
+            "rating": 3,
+            "at": "2026-11-02T09:03:15.245Z"
+          },
+          {
+            "word": "meadow",
+            "rating": 4,
+            "at": "2026-11-02T09:03:15.293Z"
+          }
+        ],
+        "queue": [
+          {
+            "word": "lantern",
+            "owner": "viewer-a",
+            "rating": 3,
+            "at": "2026-11-02T09:03:15.245Z"
+          },
+          {
+            "word": "meadow",
+            "owner": "viewer-a",
+            "rating": 4,
+            "at": "2026-11-02T09:03:15.293Z"
+          }
+        ],
+        "text": "학습 완료\n오늘 잘 마쳤어요\n\n3개를 학습했어요.\n\n평가 3개 중 2개의 저장을 아직 확인하지 못했어요. 다시 매기지 않고 원래 평가 그대로 보낼 수 있어요.\n\n보내는 중…\n돌아가기\n내 단어 보기 →\n다른 글 살펴보기"
+      },
+      "acknowledged": {
+        "done": true,
+        "phase": "acknowledged",
+        "statusRole": "status",
+        "status": "평가 3개가 모두 저장됐어요. 방금 평가한 간격에 맞춰 다시 만나게 돼요.",
+        "promisesInterval": true,
+        "showsServerError": false,
+        "retry": null,
+        "links": [
+          "/wordvault",
+          "/wordvault/browse",
+          "/library/scripts"
+        ],
+        "calls": [
+          [
+            {
+              "word": "harbor",
+              "rating": 2,
+              "at": "2026-11-02T09:03:15.185Z",
+              "owner": "viewer-a"
+            },
+            {
+              "word": "lantern",
+              "rating": 3,
+              "at": "2026-11-02T09:03:15.245Z",
+              "owner": "viewer-a"
+            },
+            {
+              "word": "meadow",
+              "rating": 4,
+              "at": "2026-11-02T09:03:15.293Z",
+              "owner": "viewer-a"
+            }
+          ],
+          [
+            {
+              "word": "lantern",
+              "rating": 3,
+              "at": "2026-11-02T09:03:15.245Z",
+              "owner": "viewer-a"
+            },
+            {
+              "word": "meadow",
+              "rating": 4,
+              "at": "2026-11-02T09:03:15.293Z",
+              "owner": "viewer-a"
+            }
+          ]
+        ],
+        "applyReview": 3,
+        "cacheCard": 3,
+        "enqueue": [
+          {
+            "word": "harbor",
+            "rating": 2,
+            "at": "2026-11-02T09:03:15.185Z"
+          },
+          {
+            "word": "lantern",
+            "rating": 3,
+            "at": "2026-11-02T09:03:15.245Z"
+          },
+          {
+            "word": "meadow",
+            "rating": 4,
+            "at": "2026-11-02T09:03:15.293Z"
+          }
+        ],
+        "queue": [],
+        "text": "학습 완료\n오늘 잘 마쳤어요\n\n3개를 학습했어요.\n\n평가 3개가 모두 저장됐어요. 방금 평가한 간격에 맞춰 다시 만나게 돼요.\n\n돌아가기\n내 단어 보기 →\n다른 글 살펴보기"
+      },
+      "focusAfter": "study-done-ack",
+      "statusFocus": {
+        "w": 448,
+        "h": 40,
+        "outline": "solid 2px rgb(84, 47, 156)",
+        "outlineOk": true
+      },
+      "overflowAfter": {
+        "scrollW": 1280,
+        "clientW": 1280
+      },
+      "shot_acknowledged": {
+        "file": "pc-current-1280-acknowledged.png",
+        "sha256": "2672033923c2e1601ccbf2650692e1cf5b6f0e32d01e749f9f37b0c63bfa8381"
+      },
+      "pageErrors": []
+    },
+    "1440": {
+      "tabReachedRetry": true,
+      "retryFocus": {
+        "w": 197.828125,
+        "h": 44,
+        "outline": "solid 2px rgb(84, 47, 156)",
+        "outlineOk": true
+      },
+      "linkSizes": [
+        {
+          "href": "/wordvault",
+          "w": 92,
+          "h": 44
+        },
+        {
+          "href": "/wordvault/browse",
+          "w": 131.71875,
+          "h": 44
+        },
+        {
+          "href": "/library/scripts",
+          "w": 140.140625,
+          "h": 44
+        }
+      ],
+      "overflow": {
+        "scrollW": 1440,
+        "clientW": 1440
+      },
+      "unconfirmed": {
+        "done": true,
+        "phase": "unconfirmed",
+        "statusRole": "status",
+        "status": "평가 3개 중 2개의 저장을 아직 확인하지 못했어요. 다시 매기지 않고 원래 평가 그대로 보낼 수 있어요.",
+        "promisesInterval": false,
+        "showsServerError": false,
+        "retry": {
+          "text": "남은 평가 2개 다시 보내기",
+          "disabled": null
+        },
+        "links": [
+          "/wordvault",
+          "/wordvault/browse",
+          "/library/scripts"
+        ],
+        "calls": [
+          [
+            {
+              "word": "harbor",
+              "rating": 2,
+              "at": "2026-11-02T09:03:16.190Z",
+              "owner": "viewer-a"
+            },
+            {
+              "word": "lantern",
+              "rating": 3,
+              "at": "2026-11-02T09:03:16.247Z",
+              "owner": "viewer-a"
+            },
+            {
+              "word": "meadow",
+              "rating": 4,
+              "at": "2026-11-02T09:03:16.294Z",
+              "owner": "viewer-a"
+            }
+          ]
+        ],
+        "applyReview": 3,
+        "cacheCard": 3,
+        "enqueue": [
+          {
+            "word": "harbor",
+            "rating": 2,
+            "at": "2026-11-02T09:03:16.190Z"
+          },
+          {
+            "word": "lantern",
+            "rating": 3,
+            "at": "2026-11-02T09:03:16.247Z"
+          },
+          {
+            "word": "meadow",
+            "rating": 4,
+            "at": "2026-11-02T09:03:16.294Z"
+          }
+        ],
+        "queue": [
+          {
+            "word": "lantern",
+            "owner": "viewer-a",
+            "rating": 3,
+            "at": "2026-11-02T09:03:16.247Z"
+          },
+          {
+            "word": "meadow",
+            "owner": "viewer-a",
+            "rating": 4,
+            "at": "2026-11-02T09:03:16.294Z"
+          }
+        ],
+        "text": "학습 완료\n오늘 잘 마쳤어요\n\n3개를 학습했어요.\n\n평가 3개 중 2개의 저장을 아직 확인하지 못했어요. 다시 매기지 않고 원래 평가 그대로 보낼 수 있어요.\n\n남은 평가 2개 다시 보내기\n돌아가기\n내 단어 보기 →\n다른 글 살펴보기"
+      },
+      "shot_unconfirmed": {
+        "file": "pc-current-1440-unconfirmed.png",
+        "sha256": "3605671420d6a87500f98e203e0ce7854c55cbdbd9fc1548b64b88c38e659a26"
+      },
+      "retrying": {
+        "done": true,
+        "phase": "unconfirmed",
+        "statusRole": "status",
+        "status": "평가 3개 중 2개의 저장을 아직 확인하지 못했어요. 다시 매기지 않고 원래 평가 그대로 보낼 수 있어요.",
+        "promisesInterval": false,
+        "showsServerError": false,
+        "retry": {
+          "text": "보내는 중…",
+          "disabled": "true"
+        },
+        "links": [
+          "/wordvault",
+          "/wordvault/browse",
+          "/library/scripts"
+        ],
+        "calls": [
+          [
+            {
+              "word": "harbor",
+              "rating": 2,
+              "at": "2026-11-02T09:03:16.190Z",
+              "owner": "viewer-a"
+            },
+            {
+              "word": "lantern",
+              "rating": 3,
+              "at": "2026-11-02T09:03:16.247Z",
+              "owner": "viewer-a"
+            },
+            {
+              "word": "meadow",
+              "rating": 4,
+              "at": "2026-11-02T09:03:16.294Z",
+              "owner": "viewer-a"
+            }
+          ],
+          [
+            {
+              "word": "lantern",
+              "rating": 3,
+              "at": "2026-11-02T09:03:16.247Z",
+              "owner": "viewer-a"
+            },
+            {
+              "word": "meadow",
+              "rating": 4,
+              "at": "2026-11-02T09:03:16.294Z",
+              "owner": "viewer-a"
+            }
+          ]
+        ],
+        "applyReview": 3,
+        "cacheCard": 3,
+        "enqueue": [
+          {
+            "word": "harbor",
+            "rating": 2,
+            "at": "2026-11-02T09:03:16.190Z"
+          },
+          {
+            "word": "lantern",
+            "rating": 3,
+            "at": "2026-11-02T09:03:16.247Z"
+          },
+          {
+            "word": "meadow",
+            "rating": 4,
+            "at": "2026-11-02T09:03:16.294Z"
+          }
+        ],
+        "queue": [
+          {
+            "word": "lantern",
+            "owner": "viewer-a",
+            "rating": 3,
+            "at": "2026-11-02T09:03:16.247Z"
+          },
+          {
+            "word": "meadow",
+            "owner": "viewer-a",
+            "rating": 4,
+            "at": "2026-11-02T09:03:16.294Z"
+          }
+        ],
+        "text": "학습 완료\n오늘 잘 마쳤어요\n\n3개를 학습했어요.\n\n평가 3개 중 2개의 저장을 아직 확인하지 못했어요. 다시 매기지 않고 원래 평가 그대로 보낼 수 있어요.\n\n보내는 중…\n돌아가기\n내 단어 보기 →\n다른 글 살펴보기"
+      },
+      "acknowledged": {
+        "done": true,
+        "phase": "acknowledged",
+        "statusRole": "status",
+        "status": "평가 3개가 모두 저장됐어요. 방금 평가한 간격에 맞춰 다시 만나게 돼요.",
+        "promisesInterval": true,
+        "showsServerError": false,
+        "retry": null,
+        "links": [
+          "/wordvault",
+          "/wordvault/browse",
+          "/library/scripts"
+        ],
+        "calls": [
+          [
+            {
+              "word": "harbor",
+              "rating": 2,
+              "at": "2026-11-02T09:03:16.190Z",
+              "owner": "viewer-a"
+            },
+            {
+              "word": "lantern",
+              "rating": 3,
+              "at": "2026-11-02T09:03:16.247Z",
+              "owner": "viewer-a"
+            },
+            {
+              "word": "meadow",
+              "rating": 4,
+              "at": "2026-11-02T09:03:16.294Z",
+              "owner": "viewer-a"
+            }
+          ],
+          [
+            {
+              "word": "lantern",
+              "rating": 3,
+              "at": "2026-11-02T09:03:16.247Z",
+              "owner": "viewer-a"
+            },
+            {
+              "word": "meadow",
+              "rating": 4,
+              "at": "2026-11-02T09:03:16.294Z",
+              "owner": "viewer-a"
+            }
+          ]
+        ],
+        "applyReview": 3,
+        "cacheCard": 3,
+        "enqueue": [
+          {
+            "word": "harbor",
+            "rating": 2,
+            "at": "2026-11-02T09:03:16.190Z"
+          },
+          {
+            "word": "lantern",
+            "rating": 3,
+            "at": "2026-11-02T09:03:16.247Z"
+          },
+          {
+            "word": "meadow",
+            "rating": 4,
+            "at": "2026-11-02T09:03:16.294Z"
+          }
+        ],
+        "queue": [],
+        "text": "학습 완료\n오늘 잘 마쳤어요\n\n3개를 학습했어요.\n\n평가 3개가 모두 저장됐어요. 방금 평가한 간격에 맞춰 다시 만나게 돼요.\n\n돌아가기\n내 단어 보기 →\n다른 글 살펴보기"
+      },
+      "focusAfter": "study-done-ack",
+      "statusFocus": {
+        "w": 448,
+        "h": 40,
+        "outline": "solid 2px rgb(84, 47, 156)",
+        "outlineOk": true
+      },
+      "overflowAfter": {
+        "scrollW": 1440,
+        "clientW": 1440
+      },
+      "shot_acknowledged": {
+        "file": "pc-current-1440-acknowledged.png",
+        "sha256": "77c30f3d962744c9b9eda7d8539acc09d7cbfc28824bdabca3339cfba30f3a90"
+      },
+      "pageErrors": []
+    }
+  },
+  "at": "2026-11-02T09:03:17.936Z"
+}
