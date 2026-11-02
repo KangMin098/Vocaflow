@@ -33,20 +33,29 @@
   "bindings": {
     "route": "/library/scripts — page.tsx renders <SavedReadingGoalsEntry viewer={goalViewer} /> (getUser once per render; unavailable ≠ signed_out)",
     "adapter": "SavedReadingGoalsEntry.readingGoalActionsPort → actions.ts loadReadingGoalsAction(expectedOwnerId) · appendReadingGoalAction(expectedOwnerId, req) · readingGoalStatusAction(expectedOwnerId, requestKey) → createReadingGoalRepository() per call (cookie-bound server client, getUser, owner compare, one RPC)",
-    "action_ids": "named server references in the served build artifact: registerServerReference(loadReadingGoalsAction|appendReadingGoalAction|readingGoalStatusAction, \"<id>\") — exactly one each, else STOP (lib/server-proof.mjs)",
+    "action_ids": "action-entry labels of the recorded installed Next (next_version_installed) (/* __next_internal_action_entry_do_not_use__ {\"<id>\":\"<exportName>\"} */, escaped or plain) in the served build: server page.js = static chunk page.js = server-reference-manifest node[id].workers ⊇ app/(main)/library/scripts/page; exactly one id per export name, else STOP (lib/server-proof.mjs)",
     "selectors": "section[data-reading-goals] · button 「이 목표 저장하기」 → group 「목표 저장 확인」 button 「저장」 · 「잠시 멈추기」 · 「다시 시작하기」 · ul[aria-label=\"목표\"] > li (SavedReadingGoals.tsx d6d8e7c6)",
     "login": "tests/e2e/utils/auth.ts attemptLogin form selectors (input[type=email|password], button[type=submit]); no retry, no storage-state reuse; /login?next=/library/scripts",
     "schema": "schema-from-migration.json + historical Root receipts after.json (taken_at 2026-11-01T23:56:34.567107+00:00) and migration-binding.json (main_integration_checked_at 2026-11-02T00:44:24.983762+00:00) — historical, not fresh DB state",
-    "served_source": "R3 approach (T-0374/T-0383): server receipt (wx) + RECEIPT_PROCESS_OWNS_PORT + inline-sourcemap attestation of page/actions/Entry/SavedReadingGoals/repository against these pins"
+    "served_source": "R3 approach (T-0374/T-0383): server receipt (wx) + RECEIPT_PROCESS_OWNS_PORT + inline-sourcemap attestation of page/actions/Entry/SavedReadingGoals/repository against these pins",
+    "server_start": "start-server.mjs — narrow adaptation of the accepted R3 start-server.pilot.mjs (isolated checkout at this commit, fresh .next-pilot-trial-link-<8hex>, owned tsconfig selector, port 3321, receipt wx); lib/pilot-tsconfig-owned.mjs is the R3 packet copy byte-identical (sha256 1d40f84a69537991d07500cd688d33c68a978f992f8c57baf44d9a79283c19b1)"
   },
   "unresolved_bindings": [
     "live grant (user approval bound to execution SHA · PACKET · scope)",
-    "server receipt from an operator-started loopback server for this run (none exists yet)"
+    "isolated source checkout at this commit for start-server (VFC_QA_SOURCE_ROOT) — operator step, not created in preparation"
   ],
   "frozen_branch_commits": {
     "T-0382": "f276ccf0336b18c2a10465c2c5a64308be0feef0",
     "T-0382_merge_in_main": "33182b8d",
     "T-0381": "d738c146600e95969dc183a84a6946ff3b526cbc",
     "previous_main_pin": "be66f7b585dcb1198c67872238045a42ab1cf266"
+  },
+  "next_version_installed": {
+    "version": "14.2.35",
+    "observed_in": [
+      "D:/workspace/Vocaflow-main-serving/apps/web/node_modules/next/package.json",
+      "D:/workspace/Vocaflow-pilot-c/apps/web/node_modules/next/package.json"
+    ],
+    "note": "recorded from the installed package, dependencies unchanged; start-server and server proof STOP if the serving checkout differs"
   }
 }

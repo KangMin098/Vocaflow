@@ -113,6 +113,7 @@ export async function runFlow(d, cfg) {
 
     step('server_proof')
     const sp = await d.serverProof()
+    counters.preAuthProbe = sp?.probe ? { requests: sp.probe.requests, status: sp.probe.status, setCookies: sp.probe.setCookies } : null
     if (!sp?.ok) throw new Stop(`server:${sp?.problems?.[0] ?? 'unproven'}`)
     if (!d.setActionIds(sp.actionIds)) throw new Stop('server:ACTION_BINDING_UNRESOLVED')
     done.push('server_proof')

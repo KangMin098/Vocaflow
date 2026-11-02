@@ -16,7 +16,8 @@
     "B_new_reading_goal_revision_rows": 0,
     "other_app_table_writes": 0,
     "updates_or_deletes": 0,
-    "cleanup": "none (append-only ledger; rows remain)"
+    "cleanup": "none (append-only ledger; rows remain)",
+    "pre_auth_probe_requests": 1
   },
   "flow": [
     "A create",
@@ -76,6 +77,9 @@
   "driver": "lib/driver.mjs (Playwright chromium; origin allowlist app + Supabase only)",
   "counters": "server-action POSTs recorded at the request event (before response); a sent request without a readable response is uncertain, never attempted=0; confirmed only on appended",
   "schema": "schema-from-migration.json + historical receipts after.json (2026-11-01T23:56:34Z) and migration-binding.json (2026-11-02T00:44:24Z); not fresh DB state",
-  "server_proof": "before first goal write: receipt match · receipt process owns port · served-source sourcemap attestation · named action ids (R3 T-0374/T-0383 approach)",
-  "attempt_marker": "attempt-consumed.json created with flag wx before the first possible Auth call; existing marker → STOP; terminal recorded to attempt-terminal.json (wx); never deleted, never retried"
+  "server_proof": "before first goal write: receipt match · receipt process owns port · pre-auth probe · served-source sourcemap attestation · Next 14.2.35 action-entry labels (server page.js = static chunk = server-reference-manifest workers app/(main)/library/scripts/page), exactly one id per export name",
+  "attempt_marker": "attempt-consumed.json created with flag wx before the first possible Auth call; existing marker → STOP; terminal recorded to attempt-terminal.json (wx); never deleted, never retried",
+  "pre_auth_probe": "exactly one unauthenticated, cookie-free GET /library/scripts from the runner before attestation, the attempt marker and any login; any other request attempted before it is blocked and STOPs; redirect, non-200, Set-Cookie or network failure → STOP. Server-side render effects (session-less getUser) are not observable → recorded, not assumed zero",
+  "next_version": "recorded installed version from source-pin.next_version_installed (14.2.35); mismatch → STOP; no dependency change",
+  "server_start": "start-server.mjs --start (R3 starter, narrowly adapted) writes server-receipt.json; runner --server-receipt reads it"
 }

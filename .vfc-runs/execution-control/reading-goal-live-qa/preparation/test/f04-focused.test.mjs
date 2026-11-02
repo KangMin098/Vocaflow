@@ -15,7 +15,7 @@ import { fileURLToPath } from 'node:url'
 import { createBrowserDriver, findNamedActionId } from '../lib/driver.mjs'
 import { runFlow } from '../lib/flow.mjs'
 import { containsSecretLike } from '../lib/guards.mjs'
-import { SERVED_PATHS, proveServer } from '../lib/server-proof.mjs'
+import { SERVED_PATHS, probeOnce, proveServer } from '../lib/server-proof.mjs'
 import { IDS, startFixture } from './fixture-app.mjs'
 
 const here = path.dirname(fileURLToPath(import.meta.url))
@@ -79,8 +79,16 @@ const sourcemap = (contents) => {
   const map = { version: 3, sources: Object.keys(contents).map((p) => `webpack://_N_E/./${p.replace(/^apps\/web\//, '')}`), sourcesContent: Object.values(contents) }
   return `//# sourceMappingURL=data:application/json;charset=utf-8;base64,${Buffer.from(JSON.stringify(map)).toString('base64')}`
 }
-const named = (o = {}) =>
-  [`registerServerReference)(loadReadingGoalsAction, "${o.load ?? IDS.load}", null)`, `registerServerReference)(appendReadingGoalAction, "${IDS.append}", null)`, o.noStatus ? '' : `registerServerReference)(readingGoalStatusAction, "${IDS.status}", null)`, o.dupStatus ? `registerServerReference)(readingGoalStatusAction, "${'e'.repeat(40)}", null)` : ''].join('\n')
+// Next 14.2.35 'use server' 모듈 라벨 — 서버 dev 산출물은 eval 문자열 안이라 \" escape, 클라이언트 청크도 같은 eval 형식 · 평문 둘 다 시험
+const labelObj = (o = {}) => {
+  const m = { [o.load ?? IDS.load]: 'loadReadingGoalsAction', [IDS.append]: 'appendReadingGoalAction' }
+  if (!o.noStatus) m[o.status ?? IDS.status] = 'readingGoalStatusAction'
+  if (o.dupStatus) m['e'.repeat(40)] = 'readingGoalStatusAction'
+  return JSON.stringify(m)
+}
+const named = (o = {}) => `eval("/* __next_internal_action_entry_do_not_use__ ${labelObj(o).replace(/"/g, '\\"')} */ export ...")`
+const plainLabel = (o = {}) => `/* __next_internal_action_entry_do_not_use__ ${labelObj(o)} */`
+const refManifest = (ids = IDS, worker = 'app/(main)/library/scripts/page') => ({ node: Object.fromEntries(Object.values(ids).map((id) => [id, { workers: { [worker]: 1 }, layer: { [worker]: 'rsc' } }])) })
 const receipt = { pid: 100, host: '127.0.0.1', port: 3321, cwd: 'D:/w/apps/web', dist_dir: '.next-reading-goal-qa-0a1b2c3d', source_head: manifest.commit, source_pins_sha256: 'p', pins_verified_at_start: true }
 const base = (o = {}) => ({
   receipt: { ...receipt, ...o.receipt },
@@ -89,6 +97,10 @@ const base = (o = {}) => ({
   ancestry: o.ancestry ?? [120, 110, 100],
   owner: o.owner ?? { pid: 120, cwd: 'D:\\w\\apps\\web' },
   artifactText: o.artifactText ?? `${named()}\n${sourcemap(srcs)}`,
+  clientText: o.clientText ?? plainLabel(),
+  referenceManifest: 'referenceManifest' in o ? o.referenceManifest : refManifest(),
+  nextVersion: o.nextVersion ?? manifest.next_version_installed.version,
+  expectedNextVersion: manifest.next_version_installed.version,
   pins,
 })
 
@@ -104,15 +116,45 @@ test('(b) 서버 원본 · 액션 결속 — 모두 맞을 때만 통과, 하나
     [base({ artifactText: `${named()}\n${sourcemap(Object.fromEntries(Object.entries(srcs).slice(1)))}` }), 'NOT_SERVED_FROM_PINNED_SOURCE'],
     [base({ artifactText: `${named({ noStatus: true })}\n${sourcemap(srcs)}` }), 'ACTION_BINDING_UNRESOLVED'],
     [base({ artifactText: `${named({ dupStatus: true })}\n${sourcemap(srcs)}` }), 'ACTION_BINDING_UNRESOLVED'],
+    [base({ clientText: plainLabel({ status: 'e'.repeat(40) }) }), 'ACTION_LABEL_CLIENT_MISMATCH'],
+    [base({ clientText: '' }), 'ACTION_LABEL_CLIENT_MISMATCH'],
+    [base({ referenceManifest: refManifest(IDS, 'app/(main)/other/page') }), 'ACTION_NOT_IN_ROUTE_MANIFEST'],
+    [base({ referenceManifest: null }), 'ACTION_NOT_IN_ROUTE_MANIFEST'],
+    [base({ nextVersion: '14.2.36' }), 'NEXT_VERSION_DIFFERS_FROM_PACKET'],
   ]
   for (const [x, want] of cases) {
     const r = proveServer(x)
-    assert.equal(r.ok, false)
+    assert.equal(r.ok, false, want)
     assert.ok(r.problems.includes(want), `${want} in ${r.problems}`)
     assert.equal(r.actionIds, null)
   }
   // 남은 hex 추측은 없다 — 이름 없는 id 는 찾지 않는다
   assert.equal(findNamedActionId(`x("${IDS.status}")`, 'readingGoalStatusAction'), null)
+  // 두 형식(escape · 평문) 모두 같은 매핑으로 읽는다
+  assert.equal(findNamedActionId(named(), 'readingGoalStatusAction'), IDS.status)
+  assert.equal(findNamedActionId(plainLabel(), 'readingGoalStatusAction'), IDS.status)
+
+  // 사전 probe — 정확히 한 번의 쿠키 없는 GET, 그 전의 쓰기 가능 요청은 막고 STOP, 리다이렉트 · 쿠키 · 실패도 STOP
+  assert.equal(manifest.next_version_installed.version, '14.2.35')
+  const calls = []
+  const fake = (status, cookies = []) => async (u, init) => {
+    calls.push({ path: new URL(u).pathname, method: init.method, credentials: init.credentials, redirect: init.redirect, cookie: init.headers?.cookie ?? null })
+    return { status, headers: { getSetCookie: () => cookies }, text: async () => '' }
+  }
+  const p1 = await probeOnce({ fetchImpl: fake(200), origin: 'http://127.0.0.1:3321' })
+  assert.equal(p1.ok, true)
+  assert.deepEqual(calls, [{ path: '/library/scripts', method: 'GET', credentials: 'omit', redirect: 'manual', cookie: null }])
+  for (const [args, why] of [
+    [{ fetchImpl: fake(307), origin: 'http://127.0.0.1:3321' }, 'redirect'],
+    [{ fetchImpl: fake(200, ['x=1']), origin: 'http://127.0.0.1:3321' }, 'set-cookie'],
+    [{ fetchImpl: async () => { throw new Error('down') }, origin: 'http://127.0.0.1:3321' }, 'unavailable'],
+  ]) assert.equal((await probeOnce(args)).ok, false, why)
+  calls.length = 0
+  const p2 = await probeOnce({ fetchImpl: fake(200), origin: 'http://127.0.0.1:3321', plan: [{ method: 'POST', path: '/library/scripts' }] })
+  assert.equal(p2.ok, false)
+  assert.equal(p2.blockedWrites, 1)
+  assert.equal(calls.length, 0, 'nothing sent when a write-capable request was queued before the probe')
+  assert.equal((await probeOnce({ fetchImpl: fake(307), origin: 'http://127.0.0.1:3321' })).redirected, true)
 
   // 서버 증명 실패 → 표식 · Auth 전 STOP
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 't0384-b-'))

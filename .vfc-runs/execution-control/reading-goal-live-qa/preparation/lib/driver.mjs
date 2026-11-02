@@ -56,14 +56,32 @@ export function classifyAction(args) {
 }
 
 /**
- * Root F04 — 서버 액션 id 는 **같은 빌드의 서버 산출물에서 이름으로** 찾는다(registerServerReference(<export 이름>, "<id>")).
- *   이름 하나에 서로 다른 id 가 둘 이상이거나 없으면 null → 실행은 STOP. 남은 hex 를 고르는 추측은 쓰지 않는다.
+ * Root F04 — 서버 액션 id 는 **같은 빌드의 산출물에 붙은 Next 14.2.35 라벨에서 이름으로** 찾는다:
+ *   `/* __next_internal_action_entry_do_not_use__ {"<id>":"<exportName>", ...} *\/` (next/dist/build/analysis/get-page-static-info.js ACTION_MODULE_LABEL).
+ *   dev 산출물은 eval 문자열 안이라 따옴표가 \" 로 escape 돼 있다 — 두 형식 모두 읽는다.
+ *   반환: exportName → Set(id). 남은 hex 를 고르는 추측은 쓰지 않는다.
  */
-export function findNamedActionId(serverArtifactText, exportName) {
-  const ids = new Set()
-  const re = /registerServerReference\)?\(\s*([A-Za-z0-9_$]+)\s*,\s*["']([0-9a-f]{40,42})["']/g
-  for (const m of String(serverArtifactText).matchAll(re)) if (m[1] === exportName) ids.add(m[2])
-  return ids.size === 1 ? [...ids][0] : null
+export function parseActionLabels(text) {
+  const byName = new Map()
+  for (const m of String(text).matchAll(/__next_internal_action_entry_do_not_use__ (\{(?:\\"|[^}])*\})/g)) {
+    let obj
+    try {
+      obj = JSON.parse(m[1].replace(/\\"/g, '"'))
+    } catch {
+      continue
+    }
+    for (const [id, name] of Object.entries(obj)) {
+      if (!/^[0-9a-f]{40,42}$/.test(id) || typeof name !== 'string') continue
+      if (!byName.has(name)) byName.set(name, new Set())
+      byName.get(name).add(id)
+    }
+  }
+  return byName
+}
+/** 이름 하나에 id 가 정확히 하나일 때만 */
+export function findNamedActionId(text, exportName) {
+  const ids = parseActionLabels(text).get(exportName)
+  return ids && ids.size === 1 ? [...ids][0] : null
 }
 export const ACTION_EXPORTS = Object.freeze({ load: 'loadReadingGoalsAction', append: 'appendReadingGoalAction', status: 'readingGoalStatusAction' })
 
