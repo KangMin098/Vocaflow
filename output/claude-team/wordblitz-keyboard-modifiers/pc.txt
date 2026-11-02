@@ -1,0 +1,2 @@
+PC 1280/1440 capture: n/a. The change is one early return in a window keydown handler (WordBlitzGame.tsx onKey); no markup, class, style or layout changed, so no visible state differs. Keyboard behaviour is proven by the mounted Chromium test (real KeyboardEvent on window).
+Stage phase (card choice, Ctrl+digit picking a card) is NOT_RUN: the same onKey guard returns before the phase branch, but reaching the stage phase needs a full multi-shot run in the harness; not exercised.

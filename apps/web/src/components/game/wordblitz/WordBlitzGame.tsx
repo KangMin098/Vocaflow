@@ -1465,6 +1465,9 @@ export function WordBlitzGame({
   // ── 키보드 ──
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
+      // 브라우저 단축키(Ctrl/⌘/Alt+숫자 = 탭 전환 등) · 누르고 있는 자동 반복 · 한글 조합 중은 답이 아니다 (T-0476) —
+      //   막지 않고(preventDefault 없음) 그대로 브라우저에 넘긴다. 학습자가 고르지 않은 답을 채점 기록으로 보내지 않는다.
+      if (e.ctrlKey || e.metaKey || e.altKey || e.repeat || e.isComposing) return;
       const n = Number.parseInt(e.key, 10);
       if (Number.isNaN(n)) return;
       if (phase === 'playing' && question && n >= 1 && n <= question.options.length) {

@@ -1,0 +1,54 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+◇ injected env (0) from ..\..\.env.local // tip: ◈ encrypted .env [www.dotenvx.com]
+◇ injected env (0) from .env.local // tip: ◈ encrypted .env [www.dotenvx.com]
+
+[7m[1m[36m RUN [39m[22m[27m [36mv1.6.1[39m [90mD:/workspace/vocaflow-wordblitz-modifiers/apps/web[39m
+
+ [32m✓[39m src/components/game/wordblitz/__tests__/keyboard-modifier-guard.test.tsx [2m ([22m[2m7 tests[22m[2m)[22m[33m 11207[2mms[22m[39m
+ [32m✓[39m src/components/game/wordblitz/__tests__/question-options.test.ts [2m ([22m[2m34 tests[22m[2m)[22m[90m 29[2mms[22m[39m
+ [32m✓[39m src/components/game/wordblitz/__tests__/missed-rechoice.test.tsx [2m ([22m[2m20 tests[22m[2m)[22m[90m 49[2mms[22m[39m
+ [32m✓[39m src/components/game/wordblitz/__tests__/rechoice-lifetime.test.tsx [2m ([22m[2m10 tests[22m[2m)[22m[90m 12[2mms[22m[39m
+[90mstderr[2m | src/components/game/wordblitz/__tests__/mistake-compare.test.tsx[2m > [22m[2mMistakeCompare[2m > [22m[2m8개를 넘어도 놓친 단어를 전부 고를 수 있게 보여 준다[22m[39m
+Warning: useLayoutEffect does nothing on the server, because its effect cannot be encoded into the server renderer's output format. This will lead to a mismatch between the initial, non-hydrated UI and the intended UI. To avoid this, useLayoutEffect should only be used in components that render exclusively on the client. See https://reactjs.org/link/uselayouteffect-ssr for common fixes.
+    at MistakeCompare (D:\workspace\vocaflow-wordblitz-modifiers\apps\web\src\components\game\wordblitz\WordBlitzMistakes.tsx:25:27)
+Warning: useLayoutEffect does nothing on the server, because its effect cannot be encoded into the server renderer's output format. This will lead to a mismatch between the initial, non-hydrated UI and the intended UI. To avoid this, useLayoutEffect should only be used in components that render exclusively on the client. See https://reactjs.org/link/uselayouteffect-ssr for common fixes.
+    at MistakeCompare (D:\workspace\vocaflow-wordblitz-modifiers\apps\web\src\components\game\wordblitz\WordBlitzMistakes.tsx:25:27)
+
+[90mstderr[2m | src/components/game/wordblitz/__tests__/mistake-compare.test.tsx[2m > [22m[2mMistakeCompare[2m > [22m[2m처음엔 대조를 펼치지 않는다(고르기 전에는 상세 없음)[22m[39m
+Warning: useLayoutEffect does nothing on the server, because its effect cannot be encoded into the server renderer's output format. This will lead to a mismatch between the initial, non-hydrated UI and the intended UI. To avoid this, useLayoutEffect should only be used in components that render exclusively on the client. See https://reactjs.org/link/uselayouteffect-ssr for common fixes.
+    at MistakeCompare (D:\workspace\vocaflow-wordblitz-modifiers\apps\web\src\components\game\wordblitz\WordBlitzMistakes.tsx:25:27)
+Warning: useLayoutEffect does nothing on the server, because its effect cannot be encoded into the server renderer's output format. This will lead to a mismatch between the initial, non-hydrated UI and the intended UI. To avoid this, useLayoutEffect should only be used in components that render exclusively on the client. See https://reactjs.org/link/uselayouteffect-ssr for common fixes.
+    at MistakeCompare (D:\workspace\vocaflow-wordblitz-modifiers\apps\web\src\components\game\wordblitz\WordBlitzMistakes.tsx:25:27)
+
+[90mstderr[2m | src/components/game/wordblitz/__tests__/mistake-compare.test.tsx[2m > [22m[2mMistakeCompare[2m > [22m[2m놓친 단어가 없으면 아무것도 그리지 않는다[22m[39m
+Warning: useLayoutEffect does nothing on the server, because its effect cannot be encoded into the server renderer's output format. This will lead to a mismatch between the initial, non-hydrated UI and the intended UI. To avoid this, useLayoutEffect should only be used in components that render exclusively on the client. See https://reactjs.org/link/uselayouteffect-ssr for common fixes.
+    at MistakeCompare (D:\workspace\vocaflow-wordblitz-modifiers\apps\web\src\components\game\wordblitz\WordBlitzMistakes.tsx:25:27)
+Warning: useLayoutEffect does nothing on the server, because its effect cannot be encoded into the server renderer's output format. This will lead to a mismatch between the initial, non-hydrated UI and the intended UI. To avoid this, useLayoutEffect should only be used in components that render exclusively on the client. See https://reactjs.org/link/uselayouteffect-ssr for common fixes.
+    at MistakeCompare (D:\workspace\vocaflow-wordblitz-modifiers\apps\web\src\components\game\wordblitz\WordBlitzMistakes.tsx:25:27)
+
+[90mstderr[2m | src/components/game/wordblitz/__tests__/mistake-compare.test.tsx[2m > [22m[2mMistakeCompare[2m > [22m[2m원문이라 부르지 않는다[22m[39m
+Warning: useLayoutEffect does nothing on the server, because its effect cannot be encoded into the server renderer's output format. This will lead to a mismatch between the initial, non-hydrated UI and the intended UI. To avoid this, useLayoutEffect should only be used in components that render exclusively on the client. See https://reactjs.org/link/uselayouteffect-ssr for common fixes.
+    at MistakeCompare (D:\workspace\vocaflow-wordblitz-modifiers\apps\web\src\components\game\wordblitz\WordBlitzMistakes.tsx:25:27)
+Warning: useLayoutEffect does nothing on the server, because its effect cannot be encoded into the server renderer's output format. This will lead to a mismatch between the initial, non-hydrated UI and the intended UI. To avoid this, useLayoutEffect should only be used in components that render exclusively on the client. See https://reactjs.org/link/uselayouteffect-ssr for common fixes.
+    at MistakeCompare (D:\workspace\vocaflow-wordblitz-modifiers\apps\web\src\components\game\wordblitz\WordBlitzMistakes.tsx:25:27)
+
+[90mstderr[2m | src/components/game/wordblitz/__tests__/mistake-compare.test.tsx[2m > [22m[2m대조 닫기 → 그 단어 버튼으로 초점 복귀(T-0257 · 배선)[2m > [22m[2m첫 화면은 그대로다(초점 이동 속성 · 새 콜백 없음)[22m[39m
+Warning: useLayoutEffect does nothing on the server, because its effect cannot be encoded into the server renderer's output format. This will lead to a mismatch between the initial, non-hydrated UI and the intended UI. To avoid this, useLayoutEffect should only be used in components that render exclusively on the client. See https://reactjs.org/link/uselayouteffect-ssr for common fixes.
+    at MistakeCompare (D:\workspace\vocaflow-wordblitz-modifiers\apps\web\src\components\game\wordblitz\WordBlitzMistakes.tsx:25:27)
+Warning: useLayoutEffect does nothing on the server, because its effect cannot be encoded into the server renderer's output format. This will lead to a mismatch between the initial, non-hydrated UI and the intended UI. To avoid this, useLayoutEffect should only be used in components that render exclusively on the client. See https://reactjs.org/link/uselayouteffect-ssr for common fixes.
+    at MistakeCompare (D:\workspace\vocaflow-wordblitz-modifiers\apps\web\src\components\game\wordblitz\WordBlitzMistakes.tsx:25:27)
+
+ [32m✓[39m src/components/game/wordblitz/__tests__/mistake-compare.test.tsx [2m ([22m[2m9 tests[22m[2m)[22m[90m 33[2mms[22m[39m
+[90mstderr[2m | src/components/game/wordblitz/__tests__/game-rechoice.test.tsx[2m > [22m[2moriginal safe-board capture -> actual recap composition[2m > [22m[2mretains the actual safe builder order and original missed/timeout independently of a new choice[22m[39m
+Warning: useLayoutEffect does nothing on the server, because its effect cannot be encoded into the server renderer's output format. This will lead to a mismatch between the initial, non-hydrated UI and the intended UI. To avoid this, useLayoutEffect should only be used in components that render exclusively on the client. See https://reactjs.org/link/uselayouteffect-ssr for common fixes.
+    at MistakeCompare (D:\workspace\vocaflow-wordblitz-modifiers\apps\web\src\components\game\wordblitz\WordBlitzMistakes.tsx:25:27)
+Warning: useLayoutEffect does nothing on the server, because its effect cannot be encoded into the server renderer's output format. This will lead to a mismatch between the initial, non-hydrated UI and the intended UI. To avoid this, useLayoutEffect should only be used in components that render exclusively on the client. See https://reactjs.org/link/uselayouteffect-ssr for common fixes.
+    at MistakeCompare (D:\workspace\vocaflow-wordblitz-modifiers\apps\web\src\components\game\wordblitz\WordBlitzMistakes.tsx:25:27)
+
+ [32m✓[39m src/components/game/wordblitz/__tests__/game-rechoice.test.tsx [2m ([22m[2m1 test[22m[2m)[22m[90m 37[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m6 passed[39m[22m[90m (6)[39m
+[2m      Tests [22m [1m[32m81 passed[39m[22m[90m (81)[39m
+[2m   Start at [22m 19:17:57
+[2m   Duration [22m 19.45s[2m (transform 437ms, setup 1ms, collect 2.02s, tests 11.37s, environment 2ms, prepare 2.99s)[22m
+
