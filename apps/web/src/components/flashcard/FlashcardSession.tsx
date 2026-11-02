@@ -233,6 +233,8 @@ export function FlashcardSession({
     if (isComplete) return
     const handler = (e: KeyboardEvent) => {
       if (learnerModalOwnsKeyboard()) return
+      // T-0479 — 조합키(Ctrl · Cmd · Alt 예: 탭 전환) · 입력 조합 중 키는 학습자의 평가가 아니다(기록하지 않는다).
+      if (e.ctrlKey || e.metaKey || e.altKey || e.isComposing) return
       const target = e.target as HTMLElement
       if (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.isContentEditable) {
         return
@@ -247,6 +249,8 @@ export function FlashcardSession({
           flipCard()
         }
       } else if (phase === 'flipped') {
+        // 누르고 있는 반복은 한 번 고른 평가를 다시 기록하지 않는다 — 숫자 평가에만
+        if (e.repeat) return
         if (e.key === '1') handleSRSRating('again')
         else if (e.key === '2') handleSRSRating('hard')
         else if (e.key === '3') handleSRSRating('good')

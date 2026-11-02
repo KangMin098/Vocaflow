@@ -1,0 +1,1 @@
+PC 1280/1440 capture n/a (NOT_RUN): no new visual element — the change only ignores modifier/IME/repeat keydown in an existing handler. Keyboard behaviour is measured in real Chromium by session-keyboard-modifier-guard.test.tsx (vitest.txt).

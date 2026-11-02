@@ -1,0 +1,192 @@
+// apps/web/src/components/flashcard/__tests__/session-keyboard-modifier-guard.test.tsx
+//
+// T-0479 — 플래시카드 세션의 전역 단축키는 조합키(Ctrl · Cmd · Alt) · 입력 조합(isComposing) · 누르고 있는 반복(repeat)을
+//   학습자의 평가로 기록하지 않는다. 평범한 1~4 · Space 는 그대로다.
+//   실제 FlashcardSession + 실제 useFlashcardSession + 실제 applyReview · pushPendingResult(브라우저 localStorage srs_pending)를 esbuild 로 묶어
+//   127.0.0.1 정적 서버 + Playwright chromium 에 마운트하고, 실제 KeyboardEvent 를 window 로 보낸다.
+//   대역: next/navigation · next/link · flushPendingSession · useSrsFlushOnLeave · useNextAction(서버 경계) — 실제 Auth · DB · 네트워크 0.
+//   FLASHCARD_SESSION_SOURCE=<path> 로 다른 FlashcardSession 사본(예: 기준 커밋 판)을 묶는다(반례 확인용).
+import fs from 'node:fs'
+import http from 'node:http'
+import os from 'node:os'
+import path from 'node:path'
+import { createRequire } from 'node:module'
+import { fileURLToPath } from 'node:url'
+import type { Browser, Page } from '@playwright/test'
+import { afterAll, beforeAll, describe, expect, it } from 'vitest'
+
+const here = path.dirname(fileURLToPath(import.meta.url))
+const web = path.resolve(here, '../../../..')
+const req = createRequire(path.join(web, 'package.json'))
+const { chromium } = req('@playwright/test') as typeof import('@playwright/test')
+const esbuild = createRequire(req.resolve('vite'))('esbuild') as { build: (o: Record<string, unknown>) => Promise<unknown> }
+
+const DOUBLES: Record<string, string> = {
+  'nav.ts': `
+const router = { push: () => {}, replace: () => {}, back: () => {}, refresh: () => {}, prefetch: () => {} }
+export function useRouter() { return router }
+export function usePathname() { return '/flashcard/play' }
+export function useSearchParams() { return new URLSearchParams() }
+`,
+  'link.ts': `
+import { createElement } from 'react'
+export default function Link({ href, children, prefetch, ...rest }) { return createElement('a', { href, ...rest }, children) }
+`,
+  'flush.ts': `export async function flushPendingSession() { globalThis.__flushes = (globalThis.__flushes ?? 0) + 1 }`,
+  'leave.ts': `export function useSrsFlushOnLeave() {}`,
+  'next-action.ts': `export function useNextAction() { return null }`,
+}
+
+const ENTRY = `
+import { StrictMode } from 'react'
+import { createRoot } from 'react-dom/client'
+import { FlashcardSession } from '@/components/flashcard/FlashcardSession'
+import { createNewCard } from '@/lib/srs'
+import { createInitialSRS } from '@/lib/srs/sm2'
+const word = (i) => ({
+  id: 'w' + i, text: 'word' + i, meaning: '뜻' + i, pronunciation: '', pos: 'noun',
+  exampleSentence: '', exampleSentenceWithBlank: '', textId: 't', textTitle: 'T', textChapter: '1',
+  srs: createInitialSRS(), srsV2: createNewCard('w' + i, new Date('2026-11-01T00:00:00Z')),
+})
+// 대기열 원본(localStorage srs_pending) — 주인 필터 없이 실제로 쌓인 평가를 센다
+window.__pending = () => JSON.parse(localStorage.getItem('srs_pending') ?? '[]').map((p) => ({ word: p.word, rating: p.rating }))
+createRoot(document.getElementById('root')).render(<StrictMode><FlashcardSession initialWords={[word(1), word(2), word(3)]} /></StrictMode>)
+`
+
+let browser: Browser
+let server: http.Server
+let url = ''
+
+beforeAll(async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'fc-keys-'))
+  for (const [f, src] of Object.entries(DOUBLES)) fs.writeFileSync(path.join(dir, f), src)
+  fs.writeFileSync(path.join(dir, 'entry.tsx'), ENTRY)
+  await esbuild.build({
+    entryPoints: [path.join(dir, 'entry.tsx')],
+    bundle: true,
+    outdir: dir,
+    entryNames: 'app',
+    format: 'esm',
+    jsx: 'automatic',
+    logLevel: 'error',
+    banner: { js: 'globalThis.process ??= { env: {} };' },
+    define: { 'process.env.NODE_ENV': '"development"' },
+    nodePaths: [path.join(web, 'node_modules')],
+    loader: { '.module.css': 'local-css', '.css': 'empty' },
+    alias: {
+      'next/navigation': path.join(dir, 'nav.ts'),
+      'next/link': path.join(dir, 'link.ts'),
+      '@/lib/srs/flush-session': path.join(dir, 'flush.ts'),
+      '@/hooks/useSrsFlushOnLeave': path.join(dir, 'leave.ts'),
+      '@/lib/recommend/use-next-action': path.join(dir, 'next-action.ts'),
+      ...(process.env.FLASHCARD_SESSION_SOURCE
+        ? { '@/components/flashcard/FlashcardSession': path.resolve(process.env.FLASHCARD_SESSION_SOURCE) }
+        : {}),
+      '@': path.join(web, 'src'),
+    },
+  })
+  fs.writeFileSync(path.join(dir, 'index.html'), `<!doctype html><html lang="ko"><head><meta charset="utf-8"></head><body><div id="root"></div><script type="module" src="app.js"></script></body></html>`)
+  server = http.createServer((q, s) => {
+    const f = path.join(dir, new URL(q.url ?? '/', 'http://x').pathname.slice(1) || 'index.html')
+    if (!f.startsWith(dir) || !fs.existsSync(f)) return void (s.writeHead(404), s.end())
+    s.writeHead(200, { 'content-type': f.endsWith('.js') ? 'text/javascript' : f.endsWith('.css') ? 'text/css' : 'text/html' })
+    s.end(fs.readFileSync(f))
+  })
+  await new Promise<void>((r) => server.listen(0, '127.0.0.1', () => r()))
+  url = `http://127.0.0.1:${(server.address() as { port: number }).port}/`
+  browser = await chromium.launch()
+}, 120_000)
+
+afterAll(async () => {
+  await browser?.close()
+  await new Promise<void>((r) => (server ? server.close(() => r()) : r()))
+})
+
+const RATING_BAR = '[aria-label="SRS 평가"]'
+
+/** 새 판을 열고 회상 3초 → 평범한 Space 로 뒤집어 평가 단계(SRS 평가 막대)까지 간다 */
+async function openFlipped(): Promise<Page> {
+  const page = await browser.newPage({ viewport: { width: 1280, height: 900 } })
+  const errors: string[] = []
+  page.on('pageerror', (e) => errors.push(String(e)))
+  await page.goto(url)
+  await page.evaluate(() => { sessionStorage.clear(); localStorage.clear() })
+  await page.reload()
+  await page.waitForTimeout(3_400)
+  await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur())
+  await page.keyboard.press('Space')
+  await page.locator(RATING_BAR).waitFor({ state: 'visible', timeout: 5_000 })
+  expect(errors).toEqual([])
+  return page
+}
+const pending = (page: Page) => page.evaluate(() => (window as unknown as { __pending: () => { word: string; rating: number }[] }).__pending())
+type KeyInit = { key: string; code: string; isComposing?: boolean; repeat?: boolean }
+const dispatch = (page: Page, init: KeyInit): Promise<void> =>
+  page.evaluate((i: KeyInit) => { window.dispatchEvent(new KeyboardEvent('keydown', { bubbles: true, cancelable: true, ...i })) }, init)
+
+describe('FlashcardSession 전역 단축키 — 조합키 · 입력 조합 · 반복은 평가가 아니다', () => {
+  it('(a) Alt+1 → 평가 기록 0 · 카드 그대로(평가 막대 유지)', async () => {
+    const page = await openFlipped()
+    await page.keyboard.down('Alt')
+    await page.keyboard.press('Digit1')
+    await page.keyboard.up('Alt')
+    await page.waitForTimeout(500)
+    expect(await pending(page)).toEqual([])
+    expect(await page.locator(RATING_BAR).isVisible()).toBe(true)
+    await page.close()
+  }, 30_000)
+
+  it('(b) Ctrl+3 → 평가 기록 0', async () => {
+    const page = await openFlipped()
+    await page.keyboard.down('Control')
+    await page.keyboard.press('Digit3')
+    await page.keyboard.up('Control')
+    await page.waitForTimeout(500)
+    expect(await pending(page)).toEqual([])
+    expect(await page.locator(RATING_BAR).isVisible()).toBe(true)
+    await page.close()
+  }, 30_000)
+
+  it('(c) Meta(Cmd)+2 → 평가 기록 0', async () => {
+    const page = await openFlipped()
+    await page.keyboard.down('Meta')
+    await page.keyboard.press('Digit2')
+    await page.keyboard.up('Meta')
+    await page.waitForTimeout(500)
+    expect(await pending(page)).toEqual([])
+    expect(await page.locator(RATING_BAR).isVisible()).toBe(true)
+    await page.close()
+  }, 30_000)
+
+  it('(d) 입력 조합 중(isComposing) 4 → 평가 기록 0', async () => {
+    const page = await openFlipped()
+    await dispatch(page, { key: '4', code: 'Digit4', isComposing: true })
+    await page.waitForTimeout(500)
+    expect(await pending(page)).toEqual([])
+    expect(await page.locator(RATING_BAR).isVisible()).toBe(true)
+    await page.close()
+  }, 30_000)
+
+  it('(e) 누르고 있는 반복(repeat) 3 → 평가 기록 0', async () => {
+    const page = await openFlipped()
+    await dispatch(page, { key: '3', code: 'Digit3', repeat: true })
+    await page.waitForTimeout(500)
+    expect(await pending(page)).toEqual([])
+    expect(await page.locator(RATING_BAR).isVisible()).toBe(true)
+    await page.close()
+  }, 30_000)
+
+  it('(f) 평범한 3 → good(3) 정확히 1회 기록', async () => {
+    const page = await openFlipped()
+    await page.keyboard.press('Digit3')
+    await page.waitForTimeout(500)
+    expect(await pending(page)).toEqual([{ word: 'word1', rating: 3 }])
+    await page.close()
+  }, 30_000)
+
+  it('(g) 평범한 Space 는 뒤집기 그대로(openFlipped 가 Space 로 평가 단계에 닿는다) · 그 사이 기록 0', async () => {
+    const page = await openFlipped()
+    expect(await pending(page)).toEqual([])
+    await page.close()
+  }, 30_000)
+})
