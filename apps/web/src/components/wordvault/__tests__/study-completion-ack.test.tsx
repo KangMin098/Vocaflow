@@ -114,6 +114,23 @@ describe('수정 후: 확인이 아닌 응답은 모두 저장됐다고 말하�
   })
 })
 
+describe('F02 — 대기열 쓰기 실패가 있으면 보낸 평가를 모두 ACK 받아도 「모두 저장」이 아니다', () => {
+  it('기준선: 세 번째 평가가 큐에 없는데도 간격 반영을 약속한다', () => {
+    const r = s(baseline, 'capture_quota_failure', 'after')
+    expect(r.queue.map((q) => q.word)).not.toContain('meadow')
+    expect(r.promisesInterval).toBe(true)
+  })
+  it('수정 후: 미확인 · 간격 약속 없음 · meadow 를 다시 넣거나 다시 매기지 않는다', () => {
+    const r = s(current, 'capture_quota_failure', 'after')
+    expect(r.calls.map((c) => c.map((i) => i.word))).toEqual([['harbor', 'lantern']])
+    expect([r.phase, r.promisesInterval, r.retry]).toEqual(['unconfirmed', false, null])
+    expect(r.status).toContain('이 기기에 남기지 못한 평가')
+    expect([r.applyReview, r.cacheCard, r.enqueue.length]).toEqual([3, 3, 3])
+    expect(r.queue).toEqual([])
+    expect(current.results.capture_quota_failure.pageErrors).toEqual([])
+  })
+})
+
 describe('수정 후: 계정 · 자료 · 수명 경계', () => {
   it('A→B 뒤 A 의 늦은 전체 ACK: B 화면에 「모두 저장」 · 다시 보내기 없음 · B 의 항목은 그대로', () => {
     for (const step of ['switched', 'late', 'afterClick']) {

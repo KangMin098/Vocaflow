@@ -33,6 +33,11 @@ const useLifetimeEffect = typeof window === 'undefined' ? useEffect : useLayoutE
 export interface StudyCompletion {
   owner: string | null
   keys: readonly string[]
+  /**
+   * 이 학습의 평가 중 대기열에 들어갔는지 확인하지 못한 것이 있다(T-0433 F02 — 저장소 용량 · 쓰기 실패 등). 그 평가의 키는 범위에 없으므로,
+   * 범위 키를 모두 ACK 받아도 「모두 저장」이라 말하지 않는다. 그 평가를 다시 만들거나 다시 넣지 않는다.
+   */
+  captureIncomplete: boolean
   initial: Promise<ScopedFlushOutcome>
 }
 
@@ -152,6 +157,7 @@ function StudyLifetime({ words, onExit, viewerId, authSource, articleRecallConte
   const flushedRef = useRef(false)
   // 이 학습이 대기열에 넣은 평가 키 — 단어만으로 · 브라우저 큐 전체로 묶지 않는다. 넣는 순간 이 주인의 큐에 실제로 들어간 것만.
   const createdKeysRef = useRef<string[]>([])
+  const captureFailedRef = useRef(false)
   const finish = useCallback(
     (reason: 'completed' | 'aborted') => {
       if (!activeRef.current) return
@@ -170,7 +176,7 @@ function StudyLifetime({ words, onExit, viewerId, authSource, articleRecallConte
       const initial: Promise<ScopedFlushOutcome> = owner
         ? flushScopedPending(owner, keys, { includeUnscoped: true })
         : Promise.resolve({ status: 'identity-unavailable', acked: [], missing: [] })
-      onExit(reason, { owner, keys, initial })
+      onExit(reason, { owner, keys, initial, captureIncomplete: captureFailedRef.current })
     },
     [onExit, viewerId],
   )
@@ -233,6 +239,7 @@ function StudyLifetime({ words, onExit, viewerId, authSource, articleRecallConte
         const queuedKey = pendingKey(queued)
         const q = getSrsQueueOwner()
         if (q === null || getPendingResults().some((p) => pendingKey(p) === queuedKey)) createdKeysRef.current.push(queuedKey)
+        else captureFailedRef.current = true
       }
 
       const next = studyIndex + 1

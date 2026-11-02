@@ -88,6 +88,20 @@ describe('flushScopedPending', () => {
     }
   })
 
+  it('F01 — 보내지 않은 대기 항목(old)의 키가 ACK 에 들어 있어도 지우지 않고 확인으로 치지 않는다', async () => {
+    seed([entry('old', 0, 'user-A'), entry('harbor', 1, 'user-A')])
+    const { flush } = await load()
+    h.respond = () => ack([key('old', 0)])
+    const r = await flush.flushScopedPending('user-A', [key('harbor', 1)])
+    expect(h.calls[0].map((i) => i.word)).toEqual(['harbor'])
+    expect(r).toEqual({ status: 'sent', acked: [], missing: [] })
+    expect(queue().map((p) => p.word)).toEqual(['old', 'harbor'])
+    // 함께 보낸 경우(includeUnscoped)에는 그 ACK 로 지워도 된다(기존 동작)
+    const r2 = await flush.flushScopedPending('user-A', [key('harbor', 1)], { includeUnscoped: true })
+    expect(r2.acked).toEqual([])
+    expect(queue().map((p) => p.word)).toEqual(['harbor'])
+  })
+
   it('큐에 없는 범위 키는 missing — 보내지 않고 확인으로 치지 않는다', async () => {
     seed([entry('harbor', 1, 'user-A')])
     const { flush } = await load()

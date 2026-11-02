@@ -104,7 +104,9 @@ export async function flushScopedPending(
   try {
     const res = await flushPendingSrsResults(items);
     if (!res.ok) return { status: 'failed', acked: [], missing };
-    const acked = res.acked ?? [];
+    // 이번에 **실제로 보낸** 항목의 ACK 만 쓴다(T-0433 F01) — 보내지 않은 대기 항목은 응답에 그 키가 들어 있어도 지우지 않는다.
+    const sentKeys = new Set(items.map((i) => pendingKey(i)));
+    const acked = (res.acked ?? []).filter((k) => sentKeys.has(k));
     // 원 주인의 큐에서 원 주인의 ACK 키만 지운다(기존 동작). 다른 계정 항목은 남는다.
     removeAckedResults(owner, acked);
     const ackedSet = new Set(acked);

@@ -268,10 +268,10 @@ function StudyBody({
 export type StudyAckView =
   | { phase: 'checking'; total: number; acked: number }
   | { phase: 'acknowledged'; total: number; acked: number }
-  | { phase: 'unconfirmed'; total: number; acked: number; remaining: number; retrying: boolean; canRetry: boolean }
+  | { phase: 'unconfirmed'; total: number; acked: number; remaining: number; retrying: boolean; canRetry: boolean; captureIncomplete?: boolean }
   | { phase: 'identity-unavailable'; total: number; acked: number }
 
-interface AckScope { owner: string | null; keys: readonly string[]; acked: Set<string>; token: number }
+interface AckScope { owner: string | null; keys: readonly string[]; acked: Set<string>; token: number; captureIncomplete: boolean }
 
 /**
  * 완주 범위(주인 · 이 학습이 만든 평가 키)에 묶인 저장 확인 상태와 「남은 평가만 다시 보내기」.
@@ -305,8 +305,9 @@ function useCompletionAck(viewerId: string | null | undefined, activeRef: { curr
     }
     if (outcome.status === 'sent') for (const k of outcome.acked) if (scope.keys.includes(k)) scope.acked.add(k)
     const acked = scope.acked.size
-    if (total > 0 && acked === total) setView({ phase: 'acknowledged', total, acked })
-    else setView({ phase: 'unconfirmed', total, acked, remaining: total - acked, retrying: false, canRetry: total - acked > 0 })
+    // 대기열에 넣지 못한(확인 못 한) 평가가 있으면 범위 키를 모두 ACK 받아도 모두 저장이 아니다(F02).
+    if (total > 0 && acked === total && !scope.captureIncomplete) setView({ phase: 'acknowledged', total, acked })
+    else setView({ phase: 'unconfirmed', total, acked, remaining: total - acked, retrying: false, canRetry: total - acked > 0, captureIncomplete: scope.captureIncomplete })
   }, [identityHolds])
 
   const settle = useCallback((scope: AckScope, generation: number, pending: Promise<ScopedFlushOutcome>) => {
@@ -322,7 +323,7 @@ function useCompletionAck(viewerId: string | null | undefined, activeRef: { curr
 
   const begin = useCallback((completion: StudyCompletion) => {
     if (scopeRef.current) return
-    const scope: AckScope = { owner: completion.owner, keys: [...completion.keys], acked: new Set<string>(), token: guardRef.current.token() }
+    const scope: AckScope = { owner: completion.owner, keys: [...completion.keys], acked: new Set<string>(), token: guardRef.current.token(), captureIncomplete: completion.captureIncomplete === true }
     scopeRef.current = scope
     if (!scope.owner) {
       setView({ phase: 'identity-unavailable', total: scope.keys.length, acked: 0 })
@@ -344,7 +345,7 @@ function useCompletionAck(viewerId: string | null | undefined, activeRef: { curr
       return
     }
     inFlightRef.current = true
-    setView({ phase: 'unconfirmed', total: scope.keys.length, acked: scope.acked.size, remaining: remaining.length, retrying: true, canRetry: true })
+    setView({ phase: 'unconfirmed', total: scope.keys.length, acked: scope.acked.size, remaining: remaining.length, retrying: true, canRetry: true, captureIncomplete: scope.captureIncomplete })
     settle(scope, generationRef.current, flushScopedPending(scope.owner, remaining))
   }, [activeRef, identityHolds, settle])
 
@@ -465,9 +466,11 @@ function StudyAckStatus({ ack, onRetry }: { ack: StudyAckView | null; onRetry?: 
         ? `평가 ${ack.total}개가 모두 저장됐어요. 방금 평가한 간격에 맞춰 다시 만나게 돼요.`
         : ack.phase === 'identity-unavailable'
           ? '로그인 상태를 확인하지 못해 이 화면에서는 저장을 확인할 수 없어요. 확인되지 않은 평가는 같은 계정으로 다시 들어오면 그때 보내져요.'
-          : ack.total === 0
-            ? '이번 평가의 저장을 확인하지 못했어요.'
-            : `평가 ${ack.total}개 중 ${ack.remaining}개의 저장을 아직 확인하지 못했어요. 다시 매기지 않고 원래 평가 그대로 보낼 수 있어요.`
+          : ack.captureIncomplete && ack.remaining === 0
+            ? `보낸 평가 ${ack.total}개는 저장됐어요. 다만 이 기기에 남기지 못한 평가가 있어 모든 평가의 저장을 확인할 수는 없어요.`
+            : ack.total === 0
+              ? '이번 평가의 저장을 확인하지 못했어요.'
+              : `평가 ${ack.total}개 중 ${ack.remaining}개의 저장을 아직 확인하지 못했어요. 다시 매기지 않고 원래 평가 그대로 보낼 수 있어요.${ack.captureIncomplete ? ' 이 기기에 남기지 못한 평가는 확인할 수 없어요.' : ''}`
   return (
     <div className="mb-s-6 flex w-full flex-col items-center gap-s-3">
       <p

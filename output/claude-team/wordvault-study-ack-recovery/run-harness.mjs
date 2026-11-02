@@ -132,6 +132,25 @@ const scenarios = {
     await tick(page)
     return { afterRetry: s, afterSecondRetry: await snap(page) }
   },
+  // F02 — 세 번째 평가의 대기열 쓰기가 실패(localStorage 용량 초과) → 범위 키 2개만 · 둘 다 ACK 받아도 「모두 저장」이 아니다
+  async capture_quota_failure(page) {
+    for (const k of ['2', '4']) {
+      await page.keyboard.press('Space'); await page.keyboard.press('Space')
+      await page.getByRole('button', { name: /Fair/ }).waitFor()
+      await page.keyboard.press(k); await tick(page, 20)
+    }
+    await page.evaluate(() => {
+      const orig = Storage.prototype.setItem
+      Storage.prototype.setItem = function (k, v) { if (k === 'srs_pending' && String(v).includes('meadow')) throw new DOMException('quota', 'QuotaExceededError'); return orig.call(this, k, v) }
+    })
+    await page.keyboard.press('Space'); await page.keyboard.press('Space')
+    await page.getByRole('button', { name: /Fair/ }).waitFor()
+    await page.keyboard.press('5')
+    await page.waitForSelector('text=오늘 잘 마쳤어요')
+    const pending = await snap(page)
+    await respond(page, await lastCall(page), { kind: 'all' }); await tick(page)
+    return { pending, after: await snap(page)}
+  },
   // A→B: 응답 대기 중 계정이 B 로 바뀐 뒤 A 의 전체 ACK 가 늦게 온다 — B 화면에 「모두 저장」 · 다시 보내기를 띄우지 않는다
   async a_to_b_late(page) {
     await page.evaluate(() => localStorage.setItem('srs_pending', JSON.stringify([...window.__queue(), { cardId: 'c-apple', word: 'apple', cardUpdate: {}, rating: 3, reviewedAt: '2026-11-01T00:00:00.000Z', module: 'flashcard', owner: 'viewer-b' }])))
