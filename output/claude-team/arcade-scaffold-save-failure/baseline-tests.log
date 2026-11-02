@@ -1,0 +1,99 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+◇ injected env (0) from ..\..\.env.local // tip: ⌘ multiple files { path: ['.env.local', '.env'] }
+◇ injected env (0) from .env.local // tip: ⌘ override existing { override: true }
+
+[7m[1m[36m RUN [39m[22m[27m [36mv1.6.1[39m [90mD:/workspace/vocaflow-arcade-save-fail/apps/web[39m
+
+ [33m❯[39m src/lib/game/__tests__/scaffold-record-failure.test.tsx [2m ([22m[2m10 tests[22m [2m|[22m [31m4 failed[39m [2m|[22m [33m2 skipped[39m[2m)[22m[33m 3559[2mms[22m[39m
+[31m   [33m❯[31m src/lib/game/__tests__/scaffold-record-failure.test.tsx[2m > [22m저장 실패는 조용히 버려지지 않는다[2m > [22mok:false → 고지 「1개는 저장하지 못해」[39m
+[31m     → expected null to be '1개는 저장하지 못해 복습 일정에 반영되지 않았어요' // Object.is equality[39m
+[31m   [33m❯[31m src/lib/game/__tests__/scaffold-record-failure.test.tsx[2m > [22m저장 실패는 조용히 버려지지 않는다[2m > [22m거부(reject) → 같은 고지 · 처리 안 된 거부 없음[39m
+[31m     → expected null to be '1개는 저장하지 못해 복습 일정에 반영되지 않았어요' // Object.is equality[39m
+[31m   [33m❯[31m src/lib/game/__tests__/scaffold-record-failure.test.tsx[2m > [22m저장 실패는 조용히 버려지지 않는다[2m > [22m같은 단어 두 번 실패 = 1, 다른 단어 = 2[39m
+[31m     → expected null to be '1개는 저장하지 못해 복습 일정에 반영되지 않았어요' // Object.is equality[39m
+[31m   [33m❯[31m src/lib/game/__tests__/scaffold-record-failure.test.tsx[2m > [22m회귀 — 기존 고지는 그대로, 함께 오면 모두 말한다[2m > [22m승격 · not-mine 은 기존 문구, 실패와 함께면 셋 다[39m
+[31m     → expected '1개를 내 단어장에 담았어요 · 이제 복습에도 나옵니다 · 1개는 …' to be '1개를 내 단어장에 담았어요 · 이제 복습에도 나옵니다 · 1개는 …' // Object.is equality[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[1m[7m Failed Tests 4 [27m[22m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/lib/game/__tests__/scaffold-record-failure.test.tsx[2m > [22m저장 실패는 조용히 버려지지 않는다[2m > [22mok:false → 고지 「1개는 저장하지 못해」
+[31m[1mAssertionError[22m: expected null to be '1개는 저장하지 못해 복습 일정에 반영되지 않았어요' // Object.is equality[39m
+
+[32m- Expected:[39m 
+"1개는 저장하지 못해 복습 일정에 반영되지 않았어요"
+
+[31m+ Received:[39m 
+null
+
+[36m [2m❯[22m src/lib/game/__tests__/scaffold-record-failure.test.tsx:[2m167:28[22m[39m
+    [90m165| [39m    [35mawait[39m [34manswer[39m([32m'harbor'[39m)
+    [90m166| [39m    [35mawait[39m [34msettle[39m([32m'harbor'[39m[33m,[39m [33mUPDATE_FAILED[39m)
+    [90m167| [39m    [34mexpect[39m([35mawait[39m [34mnotice[39m())[33m.[39m[34mtoBe[39m([33mFAIL[39m([34m1[39m))
+    [90m   | [39m                           [31m^[39m
+    [90m168| [39m  })
+    [90m169| [39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/lib/game/__tests__/scaffold-record-failure.test.tsx[2m > [22m저장 실패는 조용히 버려지지 않는다[2m > [22m거부(reject) → 같은 고지 · 처리 안 된 거부 없음
+[31m[1mAssertionError[22m: expected null to be '1개는 저장하지 못해 복습 일정에 반영되지 않았어요' // Object.is equality[39m
+
+[32m- Expected:[39m 
+"1개는 저장하지 못해 복습 일정에 반영되지 않았어요"
+
+[31m+ Received:[39m 
+null
+
+[36m [2m❯[22m src/lib/game/__tests__/scaffold-record-failure.test.tsx:[2m174:28[22m[39m
+    [90m172| [39m    [35mawait[39m [34manswer[39m([32m'lantern'[39m[33m,[39m [35mfalse[39m)
+    [90m173| [39m    [35mawait[39m [34msettle[39m([32m'lantern'[39m[33m,[39m { reject[33m:[39m [32m'network down'[39m })
+    [90m174| [39m    [34mexpect[39m([35mawait[39m [34mnotice[39m())[33m.[39m[34mtoBe[39m([33mFAIL[39m([34m1[39m))
+    [90m   | [39m                           [31m^[39m
+    [90m175| [39m    [34mexpect[39m(errors)[33m.[39m[34mtoEqual[39m([])
+    [90m176| [39m  })
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/lib/game/__tests__/scaffold-record-failure.test.tsx[2m > [22m저장 실패는 조용히 버려지지 않는다[2m > [22m같은 단어 두 번 실패 = 1, 다른 단어 = 2
+[31m[1mAssertionError[22m: expected null to be '1개는 저장하지 못해 복습 일정에 반영되지 않았어요' // Object.is equality[39m
+
+[32m- Expected:[39m 
+"1개는 저장하지 못해 복습 일정에 반영되지 않았어요"
+
+[31m+ Received:[39m 
+null
+
+[36m [2m❯[22m src/lib/game/__tests__/scaffold-record-failure.test.tsx:[2m182:28[22m[39m
+    [90m180| [39m    [35mawait[39m [34manswer[39m([32m'harbor'[39m)[33m;[39m [35mawait[39m [34msettle[39m([32m'harbor'[39m[33m,[39m [33mUPDATE_FAILED[39m)
+    [90m181| [39m    [35mawait[39m [34manswer[39m([32m'HARBOR'[39m)[33m;[39m [35mawait[39m [34msettle[39m([32m'HARBOR'[39m[33m,[39m [33mUPDATE_FAILED[39m)
+    [90m182| [39m    [34mexpect[39m([35mawait[39m [34mnotice[39m())[33m.[39m[34mtoBe[39m([33mFAIL[39m([34m1[39m))
+    [90m   | [39m                           [31m^[39m
+    [90m183| [39m    [35mawait[39m [34manswer[39m([32m'tide'[39m)[33m;[39m [35mawait[39m [34msettle[39m([32m'tide'[39m[33m,[39m { reject[33m:[39m [32m'x'[39m })
+    [90m184| [39m    [34mexpect[39m([35mawait[39m [34mnotice[39m())[33m.[39m[34mtoBe[39m([33mFAIL[39m([34m2[39m))
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/lib/game/__tests__/scaffold-record-failure.test.tsx[2m > [22m회귀 — 기존 고지는 그대로, 함께 오면 모두 말한다[2m > [22m승격 · not-mine 은 기존 문구, 실패와 함께면 셋 다
+[31m[1mAssertionError[22m: expected '1개를 내 단어장에 담았어요 · 이제 복습에도 나옵니다 · 1개는 …' to be '1개를 내 단어장에 담았어요 · 이제 복습에도 나옵니다 · 1개는 …' // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 1개를 내 단어장에 담았어요 · 이제 복습에도 나옵니다 · 1개는 아직 내 단어가 아니어서 복습 일정에는 반영되지 않아요 · 1개는 저장하지 못해 복습 일정에 반영되지 않았어요[39m
+[31m+ 1개를 내 단어장에 담았어요 · 이제 복습에도 나옵니다 · 1개는 아직 내 단어가 아니어서 복습 일정에는 반영되지 않아요[39m
+
+[36m [2m❯[22m src/lib/game/__tests__/scaffold-record-failure.test.tsx:[2m219:28[22m[39m
+    [90m217| [39m    [34mexpect[39m([35mawait[39m [34mnotice[39m())[33m.[39m[34mtoBe[39m([32m'1개를 내 단어장에 담았어요 · 이제 복[39m…
+    [90m218| [39m    [35mawait[39m [34manswer[39m([32m'anchor'[39m)[33m;[39m [35mawait[39m [34msettle[39m([32m'anchor'[39m[33m,[39m [33mUPDATE_FAILED[39m)
+    [90m219| [39m    [34mexpect[39m([35mawait[39m [34mnotice[39m())[33m.[39m[34mtoBe[39m([32m`1개를 내 단어장에 담았어요 · 이제 복[39m…
+    [90m   | [39m                           [31m^[39m
+    [90m220| [39m  })
+    [90m221| [39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯[22m[39m
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m4 failed[39m[22m[2m | [22m[1m[32m4 passed[39m[22m[2m | [22m[33m2 skipped[39m[90m (10)[39m
+[2m   Start at [22m 17:39:46
+[2m   Duration [22m 5.69s[2m (transform 61ms, setup 0ms, collect 720ms, tests 3.56s, environment 0ms, prepare 231ms)[22m
+
