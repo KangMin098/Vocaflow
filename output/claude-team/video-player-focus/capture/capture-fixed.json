@@ -1,0 +1,59 @@
+{
+  "task": "T-0496",
+  "label": "fixed",
+  "results": [
+    {
+      "width": 1280,
+      "onPlayButton": "테스트 영상 영상 재생 · 0:06",
+      "playH": 376,
+      "afterEnter": "VIDEO",
+      "playing": true,
+      "outline": {
+        "style": "solid",
+        "width": "2px",
+        "offset": "2px",
+        "color": "rgb(113, 75, 208)",
+        "matchesFocusVisible": true,
+        "parentOverflow": "hidden",
+        "clippedByParent": true,
+        "visibleOutline": false
+      },
+      "pausedAfterSpace": true,
+      "overflow": false,
+      "onRetry": "다시 재생",
+      "retryH": 44,
+      "focusAfterRetry": [
+        "VIDEO",
+        "BUTTON:다시 재생"
+      ],
+      "pass": true
+    },
+    {
+      "width": 1440,
+      "onPlayButton": "테스트 영상 영상 재생 · 0:06",
+      "playH": 376,
+      "afterEnter": "VIDEO",
+      "playing": true,
+      "outline": {
+        "style": "solid",
+        "width": "2px",
+        "offset": "2px",
+        "color": "rgb(113, 75, 208)",
+        "matchesFocusVisible": true,
+        "parentOverflow": "hidden",
+        "clippedByParent": true,
+        "visibleOutline": false
+      },
+      "pausedAfterSpace": true,
+      "overflow": false,
+      "onRetry": "다시 재생",
+      "retryH": 44,
+      "focusAfterRetry": [
+        "VIDEO",
+        "BUTTON:다시 재생"
+      ],
+      "pass": true
+    }
+  ],
+  "pass": true
+}
