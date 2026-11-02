@@ -21,6 +21,19 @@
 > 복구 `_pending_lcp_story_s3_quarantine.sql`(SHA-256 `a9e7258907f6c0afeb564b8d2bc312f7ad7398588fa7a11357cd1be0ac74f016` · RPC 16개 실행 회수 · 이력 보존). 복구 적용도 SQL 전문·SHA·영향·복구의 사용자 승인을 지킨다. MCP 쓰기 또는 main-serving 의 승인형 러너를 쓸 수 있다.
 > **공유 DB 적용 완료** — 2026-10-25 09:44:50 UTC, MCP 원장 `20261025094450`, 저장된 SQL SHA-256이 승인본과 동일하다. 사후 검사 15/15 · 원본 5표 행/정의 지문 10/10 불변 · Story 표 12개 초기 행 0. 러너의 고정 버전도 실제 원장에 맞췄다. SQL 머리말의 보류 표시는 승인 당시 바이트를 보존한 역사적 표기다. 결정 · 실측: [S3_DB_AUDIT](lcp-story/S3_DB_AUDIT.md) · 계약: [LCP_STORY §15](LCP_STORY.md).
 
+> **승인·적용 완료 R0 읽기 목표 개정 원장**(2026-11-02, T-0380)
+> - 사용자 승인 SQL을 Root 가 MCP `apply_migration` 으로 dev 에 적용했다. 원장 **`20261101235535`** `r0_reading_goal_revision`, 저장 사본 `supabase/migrations/20261101235535_r0_reading_goal_revision.sql`, 적용 원문 sha256 `11ac5171…`. 다시 실행하지 않는다.
+> - `reading_goal_revision`
+>   - 본인 행만 읽고 추가만 한다. 트리거가 UPDATE·DELETE 를 막으며, 계정 삭제 cascade 만 예외다.
+>   - RLS 는 본인 SELECT 만 허용한다. 직접 쓰기 권한은 어느 역할에도 없다.
+> - RPC
+>   - `reading_goal_append`: definer · auth.uid() 단독 · 같은 키+본문이면 replayed, 다르면 conflict · 기대 개정 비교.
+>   - `reading_goal_load` · `reading_goal_status_by_request_key`: invoker.
+>   - 실행 권한은 authenticated 만 있다.
+> - 적용 직후 실측: 0행 · anon·service_role 표 권한 0 · 트리거 1 · 기존 표 변화 0.
+> - 비파괴 철회는 `scripts/db/r0-reading-goal-continuity/rollback.sql`(sha256 `4da9eccc…`)이다. 권한만 회수하고 행은 보존한다.
+> - 계약은 [scripts/db/r0-reading-goal-continuity/README.md](../scripts/db/r0-reading-goal-continuity/README.md) 에 있다. 실제 QA 기록은 아직 승인되지 않았다.
+
 > **승인·적용 완료 `/fit` 체험 계측 2종**(2026-10-28): 사용자 승인 SQL v2 를 MCP `apply_migration` 으로 dev 적용 — 원장 **`20261028015035`** `fit_trial_telemetry_events`(저장 사본 `supabase/migrations/20261028015035_fit_trial_telemetry_events.sql`, 적용 원문 sha256 `9ce0d2fd…`, 다시 실행 금지). `funnel_events_event_check` 를 스냅숏 허용 목록 ∪ {`fit_trial_opened`, `fit_trial_answered`} 로 다시 걸었다(기존 행 무변경 · VALID · 사후 정의 sha256 `3a5bf338…231d`). 두 이벤트는 속성 `{}` 만 — 수신구가 비어 있지 않은 속성을 넣기 전에 버린다.
 
 > **승인·적용 완료 LCP Story S5 읽기 문맥 · 이벤트 허용**(2026-10-25 · T-0176 후속): 사용자 명시 승인 SQL r3(SHA-256 `a57ef729cedddc9f6271370fa5f93595a1dca6e273230b741bdfffc535f161ab` · 34,577바이트)를
