@@ -1,0 +1,2 @@
+Base counterexample and base PC heights use bba2733c versions of video/page.tsx and video/[id]/page.tsx (identical to e4c65896b; git diff --quiet exit 0).
+Base heights measured with the same compiled app CSS: breadcrumb 17px, card title 27px (both widths).

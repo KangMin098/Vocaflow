@@ -83,8 +83,9 @@ export default function VideoDetailPage({ params }: { params: { id: string } }) 
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
-      <nav className="mb-4 font-body text-[13px] text-[var(--t3)]">
-        <Link href="/video" className="hover:text-[var(--t1)]">
+      {/* T-0459 — 빵부스러기 링크도 44px 누름 영역(글자 크기 · 모양은 그대로, 누름 영역만 키운다) */}
+      <nav className="mb-4 flex items-center font-body text-[13px] text-[var(--t3)]">
+        <Link href="/video" className="inline-flex min-h-[44px] items-center hover:text-[var(--t1)]">
           영상으로 보기
         </Link>
         <span className="mx-1.5" aria-hidden>
