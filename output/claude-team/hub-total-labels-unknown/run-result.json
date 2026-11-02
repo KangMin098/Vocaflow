@@ -1,0 +1,120 @@
+{
+  "url_origin": "http://127.0.0.1 (real node http server)",
+  "render": "actual FlashcardHubClient + SpellForgeHubClient with vocabTotalKnown=false queue (50 words, capped), rendered in node, actual app CSS",
+  "sources": {
+    "src/app/(main)/flashcard/FlashcardHubClient.tsx": "7c1eb435eed427e6f921999084a67f3431a50aab1d6ca083d1664a090184f8ad",
+    "src/app/(main)/spellforge/SpellForgeHubClient.tsx": "43d583225659f2936e19852baf98f40892f6b7fc8f1ebb776ad79672243a4b61"
+  },
+  "checks": [
+    {
+      "name": "1280 flashcard: no 내 단어 N개 total claim",
+      "ok": true,
+      "detail": "Flashcard · 능동적 회상\n·\n복습 카드\n·\n\n복습이 급한 것부터 담았어요\n\nThis Session\n20cards\nOverdue\n4due\nStreak\n3days\n오늘의 큐\n·\n\n기억 상태별 추천\n\n20장\n\n흐릿함\n\n0\n\n오늘 만나주세요\n\n흔들림\n\n7\n\n가끔 헷갈려요\n\nw0 · w3 · w6\n\n새 단어\n\n13\n\n처음 만나요\n\nw1 · w2 · w4\n\n안정\n\n0\n\n확실히 알고 있어요\n\n세션 길이\n·\n\n고른 만큼 급한 순서로 담아요\n\n길이\n10장\n20장\n30장\n전체 50장\n\n특정 도서·챕터·단어장으로 학습하려면 내 자료 에서 그 자료를 열고 카드로 들어오세요.\n\n준비됐어요. 시작 버튼을 눌러주세요.\n\n시작하기"
+    },
+    {
+      "name": "1280 flashcard: session-size label",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "1280 flashcard: no horizontal overflow",
+      "ok": true,
+      "detail": {
+        "doc": 1280,
+        "vw": 1280
+      }
+    },
+    {
+      "name": "1280 flashcard: no page errors",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "1280 spellforge: no 내 단어 N개 total claim",
+      "ok": true,
+      "detail": "SpellForge · 타이핑 단련\n·\n철자 연습\n·\n\n이번 세션에서 철자가 흔들리는 단어 7개를 만나요\n\nThis Session\n20words\nOverdue\n4due\nBest\n—\n오늘의 큐\n·\n\n기억 상태별 추천\n\n20개\n\n흐릿함\n\n0\n\n오늘 만나주세요\n\n흔들림\n\n7\n\n가끔 헷갈려요\n\nw0 · w3 · w6\n\n새 단어\n\n13\n\n처음 만나요\n\nw1 · w2 · w4\n\n안정\n\n0\n\n확실히 알고 있어요\n\n최근 기록\n\n아직 이 모듈 기록이 없어요. 한 세션을 마치면 점수와 정확도가 여기에 남아요.\n\n세션 길이\n·\n\n어려울수록 기억은 단단해져요 (Desirable Difficulty)\n\n길이\n10개\n20개\n30개\n전체 50개\n\n힌트를 쓰면 점수가 깎이는 게 아니라 다음 복습이 더 빨리 돌아와요 — 처음엔 그래도 쓰는 게 좋아요.\n\n특정 도서·챕터·단어장으로 연습하려면 내 자료 에서 그 자료를 열고 철자로 들어오세요.\n\n준비됐어요. 시작 버튼을 눌러주세요.\n\n시작하기"
+    },
+    {
+      "name": "1280 spellforge: session-size label",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "1280 spellforge: no horizontal overflow",
+      "ok": true,
+      "detail": {
+        "doc": 1280,
+        "vw": 1280
+      }
+    },
+    {
+      "name": "1280 spellforge: no page errors",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "1440 flashcard: no 내 단어 N개 total claim",
+      "ok": true,
+      "detail": "Flashcard · 능동적 회상\n·\n복습 카드\n·\n\n복습이 급한 것부터 담았어요\n\nThis Session\n20cards\nOverdue\n4due\nStreak\n3days\n오늘의 큐\n·\n\n기억 상태별 추천\n\n20장\n\n흐릿함\n\n0\n\n오늘 만나주세요\n\n흔들림\n\n7\n\n가끔 헷갈려요\n\nw0 · w3 · w6\n\n새 단어\n\n13\n\n처음 만나요\n\nw1 · w2 · w4\n\n안정\n\n0\n\n확실히 알고 있어요\n\n세션 길이\n·\n\n고른 만큼 급한 순서로 담아요\n\n길이\n10장\n20장\n30장\n전체 50장\n\n특정 도서·챕터·단어장으로 학습하려면 내 자료 에서 그 자료를 열고 카드로 들어오세요.\n\n준비됐어요. 시작 버튼을 눌러주세요.\n\n시작하기"
+    },
+    {
+      "name": "1440 flashcard: session-size label",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "1440 flashcard: no horizontal overflow",
+      "ok": true,
+      "detail": {
+        "doc": 1440,
+        "vw": 1440
+      }
+    },
+    {
+      "name": "1440 flashcard: no page errors",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "1440 spellforge: no 내 단어 N개 total claim",
+      "ok": true,
+      "detail": "SpellForge · 타이핑 단련\n·\n철자 연습\n·\n\n이번 세션에서 철자가 흔들리는 단어 7개를 만나요\n\nThis Session\n20words\nOverdue\n4due\nBest\n—\n오늘의 큐\n·\n\n기억 상태별 추천\n\n20개\n\n흐릿함\n\n0\n\n오늘 만나주세요\n\n흔들림\n\n7\n\n가끔 헷갈려요\n\nw0 · w3 · w6\n\n새 단어\n\n13\n\n처음 만나요\n\nw1 · w2 · w4\n\n안정\n\n0\n\n확실히 알고 있어요\n\n최근 기록\n\n아직 이 모듈 기록이 없어요. 한 세션을 마치면 점수와 정확도가 여기에 남아요.\n\n세션 길이\n·\n\n어려울수록 기억은 단단해져요 (Desirable Difficulty)\n\n길이\n10개\n20개\n30개\n전체 50개\n\n힌트를 쓰면 점수가 깎이는 게 아니라 다음 복습이 더 빨리 돌아와요 — 처음엔 그래도 쓰는 게 좋아요.\n\n특정 도서·챕터·단어장으로 연습하려면 내 자료 에서 그 자료를 열고 철자로 들어오세요.\n\n준비됐어요. 시작 버튼을 눌러주세요.\n\n시작하기"
+    },
+    {
+      "name": "1440 spellforge: session-size label",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "1440 spellforge: no horizontal overflow",
+      "ok": true,
+      "detail": {
+        "doc": 1440,
+        "vw": 1440
+      }
+    },
+    {
+      "name": "1440 spellforge: no page errors",
+      "ok": true,
+      "detail": []
+    }
+  ],
+  "pass": 16,
+  "fail": 0,
+  "pc": {
+    "1280": {
+      "pc-1280-flashcard-total-unknown.png": "423b2525f3e72c77f0b451096c8433d1c0290e1fb8afafdd0bcf32b576c5aa5e",
+      "pc-1280-spellforge-total-unknown.png": "18cc1c5064149afaaf782627dfc8852d9f7904f4bcaefac23c37012a95137758"
+    },
+    "1440": {
+      "pc-1440-flashcard-total-unknown.png": "8e53b9f4bfbdd907a8fede809d36d2e7f719868ade55a56c43c67b7194a6185c",
+      "pc-1440-spellforge-total-unknown.png": "a1183bcbaf273acb03186032a63cf4a17d8770f286f6adc698ecedb62043e646"
+    }
+  },
+  "not_run": [
+    "real Supabase Auth/DB",
+    "client hydration (static server HTML only)",
+    "server page.tsx + real session-queue read (clients rendered with the queue shape)",
+    "client hydration / length switching"
+  ]
+}

@@ -77,7 +77,8 @@ export function SpellForgeHubClient({
 
       <TodayQueue
         buckets={buckets}
-        totalLabel={empty ? '0개' : `내 단어 ${queue.vocabTotal}개 중 ${sessionSize}개`}
+        // 전체 수를 세지 못했으면(vocabTotalKnown=false) 「내 단어 N개 중」을 말하지 않는다(T-0511)
+        totalLabel={empty ? '0개' : queue.vocabTotalKnown !== false ? `내 단어 ${queue.vocabTotal}개 중 ${sessionSize}개` : `${sessionSize}개`}
       />
 
       <RecentScoresList
