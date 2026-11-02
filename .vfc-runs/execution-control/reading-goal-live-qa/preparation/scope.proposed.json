@@ -2,7 +2,7 @@
   "$comment": "제안 범위 — 승인 아님. 이 계약(T-0384)은 실행을 허가하지 않는다. 실제 실행은 Root 준비 수락 → 사용자의 새 승인(이 파일 sha256 + 실행 SHA 결속) 뒤 한 번만.",
   "contract": "R0-READING-GOAL-LIVE-QA-PREP-20261102 v1",
   "status": "PROPOSED_NOT_APPROVED",
-  "source_pin": "source-pin.json (C f276ccf0 + repository d738c146 blobs; PENDING_MAIN_INTEGRATION, runnable=false)",
+  "source_pin": "source-pin.json (main be66f7b5 blobs, MAIN_PINNED; runnable packet ≠ approval)",
   "approved_sql_sha256": "11ac517186b7ab2b804c85987fc595f70bf8eef707980afb9cdb2f747088e9cb",
   "approved_sql_scope_note": "grant 11ac5171 is DDL-only and does not authorize QA rows",
   "accounts": {
@@ -75,5 +75,5 @@
   "route": "/library/scripts",
   "driver": "lib/driver.mjs (Playwright chromium; origin allowlist app + Supabase only)",
   "counters": "attempted append sends (incl. uncertain) separate from server-confirmed appended writes",
-  "schema": "schema-from-migration.json; applied catalog UNKNOWN"
+  "schema": "schema-from-migration.json + reused Root DB receipt (taken_at 2026-11-01T23:56:34Z); no current DB query"
 }

@@ -1,11 +1,10 @@
 {
-  "$comment": "T-0384 run 2 원본 고정 — C 결합(T-0382 f276ccf0, T-0381 d738c146 저장소 포함)의 blob. main 통합 전이라 PENDING_MAIN_INTEGRATION · runnable=false · provisional=true(checkSourcePin 은 항상 STOP). main 에 들어오면 그 main 커밋으로 같은 목록을 다시 계산해 provisional=false 로 바꾼다.",
+  "$comment": "T-0384 최종 원본 고정 — main be66f7b5 의 blob(T-0382 33182b8d 병합 · T-0381 포함). 앞선 고정 f276ccf0 와 17개 모두 같은 blob. runnable=true 는 「패킷이 실행 가능한 원본에 결속됨」일 뿐 실행 승인이 아니다 — 실제 실행은 사용자 승인 파일(실행 SHA · PACKET · scope sha256) 이 있어야 한다.",
   "contract": "R0-READING-GOAL-LIVE-QA-PREP-20261102 v1",
-  "commit": "f276ccf0336b18c2a10465c2c5a64308be0feef0",
-  "repository_commit": "d738c146600e95969dc183a84a6946ff3b526cbc",
-  "status": "PENDING_MAIN_INTEGRATION",
-  "runnable": false,
-  "provisional": true,
+  "commit": "be66f7b585dcb1198c67872238045a42ab1cf266",
+  "status": "MAIN_PINNED",
+  "runnable": true,
+  "provisional": false,
   "hash_basis": "git blob content at commit (git show <commit>:<path> | sha256)",
   "files": {
     "apps/web/src/app/(main)/library/scripts/page.tsx": "36a1470d8f9d494544e18a40f60e78fe4e6e32b31e57102f25473c3d6139eb6c",
@@ -37,10 +36,12 @@
     "action_ids": "build-generated; observed from the browser's own POST (Next-Action header + argument shape); status id = the single remaining id in the chunk that holds both observed ids, else STOP",
     "selectors": "section[data-reading-goals] · button 「이 목표 저장하기」 → group 「목표 저장 확인」 button 「저장」 · 「잠시 멈추기」 · 「다시 시작하기」 · ul[aria-label=\"목표\"] > li (SavedReadingGoals.tsx d6d8e7c6)",
     "login": "tests/e2e/utils/auth.ts attemptLogin form selectors (input[type=email|password], button[type=submit]); no retry, no storage-state reuse; /login?next=/library/scripts",
-    "schema": "schema-from-migration.json (derived read-only from the approved migration); applied-DB catalog UNKNOWN (no DB access)"
+    "schema": "schema-from-migration.json + Root DB receipt after.json (taken_at 2026-11-01T23:56:34.567107+00:00) — reused receipt, not a current query"
   },
-  "unresolved_bindings": [
-    "main integration of f276ccf0 (T-0382) — source not yet in main",
-    "applied DB catalog snapshot — UNKNOWN until a separately authorized read-only catalog read"
-  ]
+  "unresolved_bindings": [],
+  "frozen_branch_commits": {
+    "T-0382": "f276ccf0336b18c2a10465c2c5a64308be0feef0",
+    "T-0382_merge_in_main": "33182b8d",
+    "T-0381": "d738c146600e95969dc183a84a6946ff3b526cbc"
+  }
 }

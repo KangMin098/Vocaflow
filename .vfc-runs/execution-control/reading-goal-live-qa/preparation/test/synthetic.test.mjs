@@ -104,7 +104,7 @@ test('승인 결속 없음 · 범위 불일치 · 원본 고정 불일치/잠정
     [cfg({ approvalBound: false }), 'approval_not_bound', {}],
     [cfg({ runScope: { ...scope, budget: { ...scope.budget, A_new_reading_goal_revision_rows: 4 } } }), 'scope_mismatch', {}],
     [cfg(), 'source:hash_mismatch:apps/web/src/middleware.ts', { fileOverride: { 'apps/web/src/middleware.ts': '0'.repeat(64) } }],
-    [cfg({ manifest: pinned }), 'source:pin_provisional', {}],
+    [cfg({ manifest: { ...pinned, provisional: true } }), 'source:pin_provisional', {}],
   ]) {
     const { d, ledger } = world(o)
     const r = await runFlow(d, c)

@@ -1,7 +1,7 @@
 <!-- .vfc-runs/execution-control/reading-goal-live-qa/preparation/approval-request.template.md -->
 # 읽기 목표 실제 QA 승인 요청(양식 — 아직 요청하지 않음)
 
-이 양식은 **실행 가능한 검증 해시가 생긴 뒤에만** 채운다. 지금(T-0384 run 2)은 source-pin 이 C f276ccf0 blob 에 고정됐지만 main 통합 전(PENDING_MAIN_INTEGRATION · runnable=false)이라 요청할 수 없다.
+이 양식은 **실행 가능한 검증 해시가 생긴 뒤에만** 채운다. T-0384 최종 고정: main be66f7b5 blob(MAIN_PINNED). 실제 요청은 Root 준비 수락 뒤에만 보낸다.
 
 선행: T-0381 · T-0382 수락 → source-pin.json 최종 고정(provisional=false, unresolved_bindings 0) → 실제 드라이버 작성 · 합성 재검증 → Root 준비 수락.
 
