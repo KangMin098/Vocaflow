@@ -1,0 +1,35 @@
+{
+  "task": "T-0485",
+  "note": "CsatShell/ClaimPractice are stand-ins; notice is real page output",
+  "results": [
+    {
+      "width": 1280,
+      "reload": {
+        "text": "다시 불러오기",
+        "href": "/csat/practice/claim-support?focus=claim",
+        "h": 44,
+        "ring": "rgb(255, 255, 255) 0px 0px 0px 2px, rgb(84, 47, 156) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+      },
+      "tabAfterReload": "practice-first",
+      "status": true,
+      "scrollW": 1280,
+      "clientW": 1280,
+      "pass": true
+    },
+    {
+      "width": 1440,
+      "reload": {
+        "text": "다시 불러오기",
+        "href": "/csat/practice/claim-support?focus=claim",
+        "h": 44,
+        "ring": "rgb(255, 255, 255) 0px 0px 0px 2px, rgb(84, 47, 156) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+      },
+      "tabAfterReload": "practice-first",
+      "status": true,
+      "scrollW": 1440,
+      "clientW": 1440,
+      "pass": true
+    }
+  ],
+  "pass": true
+}
