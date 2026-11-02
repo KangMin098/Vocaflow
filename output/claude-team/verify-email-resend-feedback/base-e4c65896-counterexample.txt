@@ -1,0 +1,82 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+◇ injected env (0) from ..\..\.env.local // tip: ⌘ suppress logs { quiet: true }
+◇ injected env (0) from .env.local // tip: ⌘ enable debugging { debug: true }
+
+[7m[1m[36m RUN [39m[22m[27m [36mv1.6.1[39m [90mD:/workspace/vocaflow-verify-email-resend/apps/web[39m
+
+ [33m❯[39m src/app/(auth)/verify-email/__tests__/resend-feedback.test.tsx [2m ([22m[2m6 tests[22m [2m|[22m [31m4 failed[39m [2m|[22m [33m1 skipped[39m[2m)[22m[33m 17484[2mms[22m[39m
+[31m   [33m❯[31m src/app/(auth)/verify-email/__tests__/resend-feedback.test.tsx[2m > [22m인증 메일 재발송 결과 · 초점(마운트 · chromium · 실제 CSS)[2m > [22merror → 화면 안 role=alert 가 3.5초 뒤에도 남는다 · 토스트도 그대로 · 재발송 1회[39m
+[31m     → expected +0 to be 1 // Object.is equality[39m
+[31m   [33m❯[31m src/app/(auth)/verify-email/__tests__/resend-feedback.test.tsx[2m > [22m인증 메일 재발송 결과 · 초점(마운트 · chromium · 실제 CSS)[2m > [22mreject → 화면 안 role=alert 가 3.5초 뒤에도 남는다 · 토스트도 그대로 · 재발송 1회[39m
+[31m     → expected +0 to be 1 // Object.is equality[39m
+[31m   [33m❯[31m src/app/(auth)/verify-email/__tests__/resend-feedback.test.tsx[2m > [22m인증 메일 재발송 결과 · 초점(마운트 · chromium · 실제 CSS)[2m > [22m성공 → 화면 안 role=status 「다시 보냈습니다」 · 쿨다운 표시 · 토스트 success[39m
+[31m     → expected +0 to be 1 // Object.is equality[39m
+[31m   [33m❯[31m src/app/(auth)/verify-email/__tests__/resend-feedback.test.tsx[2m > [22m인증 메일 재발송 결과 · 초점(마운트 · chromium · 실제 CSS)[2m > [22m키보드 Enter → 결과가 와도 초점은 재발송 버튼에 남고 초점 표시가 보인다[39m
+[31m     → expected 'BODY' to be 'BUTTON' // Object.is equality[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[1m[7m Failed Tests 4 [27m[22m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/app/(auth)/verify-email/__tests__/resend-feedback.test.tsx[2m > [22m인증 메일 재발송 결과 · 초점(마운트 · chromium · 실제 CSS)[2m > [22merror → 화면 안 role=alert 가 3.5초 뒤에도 남는다 · 토스트도 그대로 · 재발송 1회
+[31m[1m[7m FAIL [27m[22m[39m src/app/(auth)/verify-email/__tests__/resend-feedback.test.tsx[2m > [22m인증 메일 재발송 결과 · 초점(마운트 · chromium · 실제 CSS)[2m > [22mreject → 화면 안 role=alert 가 3.5초 뒤에도 남는다 · 토스트도 그대로 · 재발송 1회
+[31m[1mAssertionError[22m: expected +0 to be 1 // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 1[39m
+[31m+ 0[39m
+
+[36m [2m❯[22m src/app/(auth)/verify-email/__tests__/resend-feedback.test.tsx:[2m165:35[22m[39m
+    [90m163| [39m      [35mawait[39m p[33m.[39m[34mwaitForTimeout[39m([34m3500[39m)
+    [90m164| [39m      [35mconst[39m alert [33m=[39m p[33m.[39m[34mlocator[39m([32m'[role="alert"]'[39m)
+    [90m165| [39m      [34mexpect[39m([35mawait[39m alert[33m.[39m[34mcount[39m())[33m.[39m[34mtoBe[39m([34m1[39m)
+    [90m   | [39m                                  [31m^[39m
+    [90m166| [39m      [35mconst[39m text [33m=[39m [35mawait[39m alert[33m.[39m[34minnerText[39m()
+    [90m167| [39m      [34mexpect[39m(text[33m.[39mlength)[33m.[39m[34mtoBeGreaterThan[39m([34m0[39m)
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/app/(auth)/verify-email/__tests__/resend-feedback.test.tsx[2m > [22m인증 메일 재발송 결과 · 초점(마운트 · chromium · 실제 CSS)[2m > [22m성공 → 화면 안 role=status 「다시 보냈습니다」 · 쿨다운 표시 · 토스트 success
+[31m[1mAssertionError[22m: expected +0 to be 1 // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 1[39m
+[31m+ 0[39m
+
+[36m [2m❯[22m src/app/(auth)/verify-email/__tests__/resend-feedback.test.tsx:[2m181:88[22m[39m
+    [90m179| [39m    [35mawait[39m [34mpressResend[39m(p)
+    [90m180| [39m    [35mawait[39m [34muntil[39m([35masync[39m () [33m=>[39m ([35mawait[39m p[33m.[39m[34mlocator[39m([32m'[role="status"]'[39m[33m,[39m { hasT…
+    [90m181| [39m    [34mexpect[39m([35mawait[39m p[33m.[39m[34mlocator[39m([32m'[role="status"]'[39m[33m,[39m { hasText[33m:[39m [32m'인증 메일을 [39m…
+    [90m   | [39m                                                                                       [31m^[39m
+    [90m182| [39m    [34mexpect[39m([35mawait[39m p[33m.[39m[34mlocator[39m([32m'button'[39m[33m,[39m { hasText[33m:[39m [32m'초 후 다시 보내기'[39m })…
+    [90m183| [39m    [34mexpect[39m([35mawait[39m p[33m.[39m[34mlocator[39m([32m'[role="alert"]'[39m)[33m.[39m[34mcount[39m())[33m.[39m[34mtoBe[39m([34m0[39m)
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/app/(auth)/verify-email/__tests__/resend-feedback.test.tsx[2m > [22m인증 메일 재발송 결과 · 초점(마운트 · chromium · 실제 CSS)[2m > [22m키보드 Enter → 결과가 와도 초점은 재발송 버튼에 남고 초점 표시가 보인다
+[31m[1mAssertionError[22m: expected 'BODY' to be 'BUTTON' // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- BUTTON[39m
+[31m+ BODY[39m
+
+[36m [2m❯[22m src/app/(auth)/verify-email/__tests__/resend-feedback.test.tsx:[2m195:19[22m[39m
+    [90m193| [39m    [35mawait[39m [34muntil[39m([35masync[39m () [33m=>[39m ([35mawait[39m p[33m.[39m[34mlocator[39m([32m'button'[39m[33m,[39m { hasText[33m:[39m [32m'초 [39m…
+    [90m194| [39m    [35mconst[39m f [33m=[39m [35mawait[39m [34mfocusState[39m(p)
+    [90m195| [39m    [34mexpect[39m(f[33m.[39mtag)[33m.[39m[34mtoBe[39m([32m'BUTTON'[39m)
+    [90m   | [39m                  [31m^[39m
+    [90m196| [39m    [34mexpect[39m(f[33m.[39mtext)[33m.[39m[34mtoContain[39m([32m'초 후 다시 보내기'[39m)
+    [90m197| [39m    [34mexpect[39m(f[33m.[39moutline[33m.[39m[34mstartsWith[39m([32m'none'[39m))[33m.[39m[34mtoBe[39m([35mfalse[39m)
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯[22m[39m
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m4 failed[39m[22m[2m | [22m[1m[32m1 passed[39m[22m[2m | [22m[33m1 skipped[39m[90m (6)[39m
+[2m   Start at [22m 18:45:42
+[2m   Duration [22m 19.91s[2m (transform 79ms, setup 0ms, collect 542ms, tests 17.48s, environment 0ms, prepare 302ms)[22m
+
+exit=1
