@@ -203,7 +203,7 @@ export function DictationHubClient({ data, viewerId }: { data: DictationHubData;
       />
 
       {/* ─── 자료 고르기 ─── */}
-      <SourcePicker catalog={catalog} />
+      <SourcePicker catalog={catalog} loadFailed={data.failed} />
 
       {/* ─── 약점 ─── */}
       <WeaknessPanel rows={weakness} days={14} />
