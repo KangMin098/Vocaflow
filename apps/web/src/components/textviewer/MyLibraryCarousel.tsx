@@ -61,6 +61,13 @@ interface Props {
    * 탭줄을 복제하면 그 순간 두 번째 내비 표면이 생긴다(이 저장소가 반복해 겪은 실패).
    */
   textbooksSlot?: React.ReactNode
+  /**
+   * 구독 단어장 읽기 상태(useSubscribedSets.status) — 기본 'ready'(기존 호출부 그대로).
+   * 'pending' · 'error' 면 단어장 수는 0 이 아니라 모르는 값이다: 뱃지는 「확인 중 / 확인 못 함」, 탭은 눌리고, 그 면은 빈 목록 대신 상태와 다시 읽기를 보인다.
+   */
+  vocabReadState?: 'ready' | 'pending' | 'error'
+  /** 단어장 다시 읽기(같은 읽기) — vocabReadState 'error' 일 때 그 면에 보인다 */
+  onVocabRetry?: () => void
 }
 
 /** progressPercent → 학습 상태 */
@@ -116,7 +123,10 @@ export function MyLibraryCarousel({
   view = null,
   textbookCount = 0,
   textbooksSlot = null,
+  vocabReadState = 'ready',
+  onVocabRetry,
 }: Props) {
+  const vocabKnown = vocabReadState === 'ready'
   const router = useRouter()
   const pathname = usePathname()
 
@@ -297,12 +307,14 @@ export function MyLibraryCarousel({
     says: t.says,
     icon: t.icon,
     count: countOf[t.view],
+    // 모르는 수 — 확정된 0 처럼 탭을 막거나 「0」 을 보이지 않는다
+    unknown: t.view === 'vocab' && !vocabKnown,
     accent: t.accent,
   }))
   const currentTabAccent = tabs.find((t) => t.key === tab)!.accent
 
   // ⚠️ Textbooks 면에서는 사라지면 안 된다 — 0권이어도 그 면의 할 일은 "서가로 보내기" 다.
-  if (tab !== 'textbooks' && items.length === 0 && tabs.every((t) => t.count === 0)) return null
+  if (tab !== 'textbooks' && items.length === 0 && tabs.every((t) => t.count === 0 && !t.unknown)) return null
 
   return (
     <section aria-label="내 라이브러리 목록" className="flex flex-col items-center gap-5">
@@ -331,7 +343,7 @@ export function MyLibraryCarousel({
               aria-label={`${t.label} — ${t.says}`}
               onClick={() => selectTab(t.key)}
               // 0권이어도 Textbooks 탭은 눌려야 한다 — 그 면이 서가로 가는 통로다.
-              disabled={t.count === 0 && t.key !== 'textbooks'}
+              disabled={t.count === 0 && t.key !== 'textbooks' && !t.unknown}
               className={`inline-flex min-h-[44px] shrink-0 items-center gap-1 whitespace-nowrap rounded-[var(--r-full)] px-3 font-display text-[12.5px] font-[700] transition-all disabled:cursor-not-allowed disabled:opacity-40 sm:gap-2 sm:px-4 sm:text-[13px] ${
                 isActive
                   ? 'text-white shadow-[var(--sh-sm)]'
@@ -347,7 +359,7 @@ export function MyLibraryCarousel({
                   isActive ? 'bg-black/25' : 'bg-[var(--bg3)] text-[var(--t2)]'
                 }`}
               >
-                {t.count}
+                {t.unknown ? (vocabReadState === 'error' ? '확인 못 함' : '확인 중') : t.count}
               </span>
             </button>
           )
@@ -463,6 +475,15 @@ export function MyLibraryCarousel({
             </div>
           )}
         </>
+      ) : tab === 'vocab' && !vocabKnown ? (
+        // 단어장 수를 모를 때 — 「아직 구독한 단어장이 없어요」 라고 말하지 않는다
+        vocabReadState === 'error' ? (
+          <div data-vocab-lane="error">
+            <SpotState art="offline" size="sm" role="alert" title="구독한 단어장을 확인하지 못했어요" body="구독이 없어진 게 아니라 목록을 불러오지 못한 거예요." primary={onVocabRetry ? { label: '단어장 다시 불러오기', onClick: onVocabRetry } : undefined} />
+          </div>
+        ) : (
+          <p role="status" data-vocab-lane="pending" className="py-6 text-center text-[13px] text-[var(--t2)]">구독한 단어장을 확인하는 중이에요</p>
+        )
       ) : (
         <SpotState
           art={tab === 'books' ? 'empty-shelf' : tab === 'scripts' ? 'empty-page' : 'empty-vault'}

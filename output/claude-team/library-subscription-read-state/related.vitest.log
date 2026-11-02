@@ -1,0 +1,14 @@
+The CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.
+◇ injected env (0) from ..\..\.env.local // tip: ⌘ enable debugging { debug: true }
+◇ injected env (0) from .env.local // tip: ⌘ custom filepath { path: '/custom/path/.env' }
+
+ RUN  v1.6.1 D:/workspace/Vocaflow-pilot-c/apps/web
+
+ ✓ src/components/textviewer/__tests__/TextHubContent-vocab-read-state.test.tsx  (11 tests) 4982ms
+ ✓ src/components/textviewer/__tests__/TextHubContent-failure.test.tsx  (3 tests) 18ms
+
+ Test Files  2 passed (2)
+      Tests  14 passed (14)
+   Start at  10:53:04
+   Duration  23.44s (transform 4ms, setup 0ms, collect 840ms, tests 5.00s, environment 0ms, prepare 396ms)
+

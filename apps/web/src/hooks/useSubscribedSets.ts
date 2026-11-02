@@ -7,10 +7,14 @@
 //   enroll 시 자동 구독되지만(도서 상세의 챕터별 구독상태 표시용), "단어장"은 사용자가
 //   의도적으로 고른 독립 큐레이션(수능·TOEIC 등) 전용. 도서 vocab 은 도서 컨텍스트
 //   (/library/books/[id]) + WordVault(import된 단어)로만 접근.
+//
+// 읽기 상태(LIBRARY-SUBSCRIPTION-READ-STATE-20261102): 조회 실패(Supabase error · 거절 · 계정 확인 실패)는 「구독 0개」가 아니다.
+//   status 'pending' | 'error' | 'ready' 를 따로 내고, ready 일 때만 sets 가 확정값이다. retry 는 같은 읽기를 다시 한다(쓰기 없음).
+//   sets · isLoading 은 기존 호출부를 위해 그대로 둔다.
 
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import useSWR from 'swr'
 
 import { createClient } from '@/lib/supabase/client'
@@ -29,23 +33,59 @@ export interface SubscribedSet {
 function useAuthUserId() {
   const [userId, setUserId] = useState<string | null>(null)
   const [authReady, setAuthReady] = useState(false)
+  // 계정을 확인하지 못함(거절 · 세션 없음 외의 오류) — 로그아웃(확정)과 구분한다
+  const [authFailed, setAuthFailed] = useState(false)
+  const [attempt, setAttempt] = useState(0)
 
   useEffect(() => {
     const supabase = createClient()
     let mounted = true
+    // 계정 세대 — 인증 이벤트가 오면 올린다. 그 전에 보낸 getUser 의 늦은 응답은 지금 계정을 덮지 않는다
+    let gen = 0
+    const asked = gen
 
-    supabase.auth.getUser().then(({ data }) => {
+    supabase.auth.getUser().then(
+      ({ data, error }) => {
+        if (!mounted || asked !== gen) return
+        const user = data.user ?? null
+        // 세션 없음은 「로그아웃」으로 확정된 상태다. 그 밖의 오류로 사용자를 못 얻었으면 확인 실패
+        const failed = !user && !!error && error.name !== 'AuthSessionMissingError'
+        setUserId(user?.id ?? null)
+        setAuthFailed(failed)
+        setAuthReady(true)
+      },
+      () => {
+        if (!mounted || asked !== gen) return
+        setUserId(null)
+        setAuthFailed(true)
+        setAuthReady(true)
+      },
+    )
+
+    // useTexts 와 같은 규칙 — 명시적 SIGNED_OUT 만 계정을 비우고, session 이 있는 이벤트는 그 계정으로 바꾼다
+    // (INITIAL_SESSION 직후 TOKEN_REFRESHED 등 session=null 이 잠깐 오는 이벤트로 키를 깜빡이지 않는다)
+    const { data: sub } = supabase.auth.onAuthStateChange((event, session) => {
       if (!mounted) return
-      setUserId(data.user?.id ?? null)
+      const next = event === 'SIGNED_OUT' ? null : session?.user?.id
+      if (next === undefined) return
+      gen += 1
+      setUserId(next)
+      setAuthFailed(false)
       setAuthReady(true)
     })
 
     return () => {
       mounted = false
+      sub.subscription.unsubscribe()
     }
+  }, [attempt])
+
+  const retryAuth = useCallback(() => {
+    setAuthReady(false)
+    setAttempt((n) => n + 1)
   }, [])
 
-  return { userId, authReady }
+  return { userId, authReady, authFailed, retryAuth }
 }
 
 async function fetchSubscribedSets(userId: string): Promise<SubscribedSet[]> {
@@ -64,7 +104,8 @@ async function fetchSubscribedSets(userId: string): Promise<SubscribedSet[]> {
   if (error) {
     // eslint-disable-next-line no-console
     console.error('[useSubscribedSets] fetch error:', error)
-    return []
+    // 빈 목록으로 바꾸지 않는다 — 「구독한 단어장이 없다」는 거짓 확정이 된다
+    throw new Error('subscribed sets lookup failed')
   }
 
   type Row = {
@@ -98,20 +139,51 @@ async function fetchSubscribedSets(userId: string): Promise<SubscribedSet[]> {
     }))
 }
 
+export type SubscribedSetsStatus = 'pending' | 'error' | 'ready'
+
 export interface UseSubscribedSetsResult {
+  /** status 'ready' 일 때만 확정값. 그 밖에는 [] 지만 「0개」라는 뜻이 아니다 */
   sets: SubscribedSet[]
   isLoading: boolean
+  /** 'pending' 확인 중 · 'error' 확인 못 함(조회 · 계정) · 'ready' 확정(빈 목록 포함) */
+  status: SubscribedSetsStatus
+  /** 오류 상태에서 다시 읽는 중 */
+  isRetrying: boolean
+  /** 같은 읽기를 다시 한다 — 계정 확인이 실패했으면 계정부터, 아니면 지금 키의 조회를(SWR mutate) */
+  retry: () => void
 }
 
 export function useSubscribedSets(): UseSubscribedSetsResult {
-  const { userId, authReady } = useAuthUserId()
+  const { userId, authReady, authFailed, retryAuth } = useAuthUserId()
   const swr = useSWR(
     userId ? ['subscribed-sets', userId] : null,
-    () => fetchSubscribedSets(userId!),
-    { dedupingInterval: 5_000, revalidateOnFocus: true },
+    ([, id]: [string, string]) => fetchSubscribedSets(id),
+    // 오류 뒤 자동 재시도 없음 — 다시 읽기는 학습자가 누르는 retry(같은 읽기)뿐. 포커스 재검증은 기존 정책 그대로
+    { dedupingInterval: 5_000, revalidateOnFocus: true, shouldRetryOnError: false },
   )
+  const { mutate } = swr
+  // 지금 키의 결과만 본다 — SWR 은 키별 상태라 이전 계정의 늦은 응답이 이 값을 덮지 않는다
+  const status: SubscribedSetsStatus = !authReady
+    ? 'pending'
+    : authFailed
+      ? 'error'
+      : !userId
+        ? 'ready'
+        : // 이 키로 한 번 확정된 목록은 이후 재검증이 실패해도 그대로 쓴다(빈 목록으로 바뀌지 않는다)
+          swr.data !== undefined
+          ? 'ready'
+          : swr.error
+            ? 'error'
+            : 'pending'
+  const retry = useCallback(() => {
+    if (authFailed) retryAuth()
+    else if (userId) void mutate()
+  }, [authFailed, retryAuth, userId, mutate])
   return {
-    sets: swr.data ?? [],
-    isLoading: !authReady || (!!userId && swr.isLoading),
+    sets: status === 'ready' ? swr.data ?? [] : [],
+    isLoading: status === 'pending',
+    status,
+    isRetrying: status === 'error' && swr.isValidating,
+    retry,
   }
 }

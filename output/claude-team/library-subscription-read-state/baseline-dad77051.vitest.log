@@ -1,0 +1,154 @@
+The CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.
+◇ injected env (0) from ..\..\.env.local // tip: ⌘ custom filepath { path: '/custom/path/.env' }
+◇ injected env (0) from .env.local // tip: ⌘ override existing { override: true }
+
+ RUN  v1.6.1 D:/workspace/Vocaflow-pilot-c/apps/web
+
+ ❯ src/components/textviewer/__tests__/TextHubContent-vocab-read-state.test.tsx  (11 tests | 9 failed) 244900ms
+   ❯ src/components/textviewer/__tests__/TextHubContent-vocab-read-state.test.tsx > 내 라이브러리 — 구독 단어장 읽기 상태 (마운트 · chromium) > 구독 조회 오류 응답(resolved error) → 확인 못 함 · 첫 사용/0개라고 말하지 않음
+     → page.waitForSelector: Timeout 30000ms exceeded.
+Call log:
+  - waiting for locator('[role="alert"]') to be visible
+
+   ❯ src/components/textviewer/__tests__/TextHubContent-vocab-read-state.test.tsx > 내 라이브러리 — 구독 단어장 읽기 상태 (마운트 · chromium) > 구독 조회 거절(rejected) → 확인 못 함 · 첫 사용/0개라고 말하지 않음
+     → page.waitForSelector: Timeout 30000ms exceeded.
+Call log:
+  - waiting for locator('[role="alert"]') to be visible
+
+   ❯ src/components/textviewer/__tests__/TextHubContent-vocab-read-state.test.tsx > 내 라이브러리 — 구독 단어장 읽기 상태 (마운트 · chromium) > 계정 확인 실패(getUser 거절 · 세션 없음 외 오류) → 확인 못 함, 다시 불러오기는 계정부터 다시 읽는다
+     → page.waitForSelector: Timeout 30000ms exceeded.
+Call log:
+  - waiting for locator('[role="alert"]') to be visible
+
+   ❯ src/components/textviewer/__tests__/TextHubContent-vocab-read-state.test.tsx > 내 라이브러리 — 구독 단어장 읽기 상태 (마운트 · chromium) > 확인 중(계정 · 조회 응답 전) → 빈 화면이 아니다
+     → expected '내 라이브러리나만의 영어 스크립트 라이브러리, 여기서 시작합니다좋아…' not to contain '여기서 시작합니다'
+   ❯ src/components/textviewer/__tests__/TextHubContent-vocab-read-state.test.tsx > 내 라이브러리 — 구독 단어장 읽기 상태 (마운트 · chromium) > 실패 뒤 다시 불러오기(같은 읽기 · 같은 계정) → 채워짐
+     → page.waitForSelector: Timeout 30000ms exceeded.
+Call log:
+  - waiting for locator('[role="alert"]') to be visible
+
+   ❯ src/components/textviewer/__tests__/TextHubContent-vocab-read-state.test.tsx > 내 라이브러리 — 구독 단어장 읽기 상태 (마운트 · chromium) > 실패 뒤 다시 불러오기(같은 읽기 · 같은 계정) → 진짜 빈 목록
+     → page.waitForSelector: Timeout 30000ms exceeded.
+Call log:
+  - waiting for locator('[role="alert"]') to be visible
+
+   ❯ src/components/textviewer/__tests__/TextHubContent-vocab-read-state.test.tsx > 내 라이브러리 — 구독 단어장 읽기 상태 (마운트 · chromium) > 실패 뒤 다시 불러오기(같은 읽기 · 같은 계정) → 여전히 실패
+     → page.waitForSelector: Timeout 30000ms exceeded.
+Call log:
+  - waiting for locator('[role="alert"]') to be visible
+
+   ❯ src/components/textviewer/__tests__/TextHubContent-vocab-read-state.test.tsx > 내 라이브러리 — 구독 단어장 읽기 상태 (마운트 · chromium) > 도서가 있으면 도서 면은 그대로 · 단어장 실패는 한 줄로만 알린다 / 단어장 면을 보면 그 칸만 실패 + 다른 면 링크
+     → page.waitForSelector: Timeout 30000ms exceeded.
+Call log:
+  - waiting for locator('[data-vocab-lane="error"]') to be visible
+
+   ❯ src/components/textviewer/__tests__/TextHubContent-vocab-read-state.test.tsx > 내 라이브러리 — 구독 단어장 읽기 상태 (마운트 · chromium) > 키보드: Tab 으로 다시 불러오기에 닿고 Enter 로 같은 읽기 · 보이는 초점 · 44px
+     → page.waitForSelector: Timeout 30000ms exceeded.
+Call log:
+  - waiting for locator('[role="alert"]') to be visible
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 9 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/components/textviewer/__tests__/TextHubContent-vocab-read-state.test.tsx > 내 라이브러리 — 구독 단어장 읽기 상태 (마운트 · chromium) > 구독 조회 오류 응답(resolved error) → 확인 못 함 · 첫 사용/0개라고 말하지 않음
+ FAIL  src/components/textviewer/__tests__/TextHubContent-vocab-read-state.test.tsx > 내 라이브러리 — 구독 단어장 읽기 상태 (마운트 · chromium) > 구독 조회 거절(rejected) → 확인 못 함 · 첫 사용/0개라고 말하지 않음
+TimeoutError: page.waitForSelector: Timeout 30000ms exceeded.
+Call log:
+  - waiting for locator('[role="alert"]') to be visible
+
+ ❯ src/components/textviewer/__tests__/TextHubContent-vocab-read-state.test.tsx:190:18
+    188|       await waitQuery(page, 1)
+    189|       await settleQuery(page, 0, how)
+    190|       await page.waitForSelector('[role="alert"]')
+       |                  ^
+    191|       const t = await text(page)
+    192|       expect(t).toContain(UNAVAILABLE)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/9]⎯
+
+ FAIL  src/components/textviewer/__tests__/TextHubContent-vocab-read-state.test.tsx > 내 라이브러리 — 구독 단어장 읽기 상태 (마운트 · chromium) > 계정 확인 실패(getUser 거절 · 세션 없음 외 오류) → 확인 못 함, 다시 불러오기는 계정부터 다시 읽는다
+TimeoutError: page.waitForSelector: Timeout 30000ms exceeded.
+Call log:
+  - waiting for locator('[role="alert"]') to be visible
+
+ ❯ src/components/textviewer/__tests__/TextHubContent-vocab-read-state.test.tsx:205:16
+    203|     const page = await fresh()
+    204|     await signIn(page, 0, null, 'reject')
+    205|     await page.waitForSelector('[role="alert"]')
+       |                ^
+    206|     expect(await text(page)).not.toContain(FIRST_USE)
+    207|     await page.click('button:has-text("단어장 다시 불러오기")')
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/9]⎯
+
+ FAIL  src/components/textviewer/__tests__/TextHubContent-vocab-read-state.test.tsx > 내 라이브러리 — 구독 단어장 읽기 상태 (마운트 · chromium) > 확인 중(계정 · 조회 응답 전) → 빈 화면이 아니다
+AssertionError: expected '내 라이브러리나만의 영어 스크립트 라이브러리, 여기서 시작합니다좋아…' not to contain '여기서 시작합니다'
+
+- Expected
++ Received
+
+- 여기서 시작합니다
++ 내 라이브러리나만의 영어 스크립트 라이브러리, 여기서 시작합니다좋아하는 책, 강연, 기사를 직접 입력하거나 라이브러리에서 고르세요. AI가 핵심 단어를 추출해 학습 단어장을 만들어 드립니다.직접 입력하기라이브러리 둘러보기
+
+ ❯ src/components/textviewer/__tests__/TextHubContent-vocab-read-state.test.tsx:218:34
+    216|   it('확인 중(계정 · 조회 응답 전) → 빈 화면이 아니다', async () => {
+    217|     const page = await fresh()
+    218|     expect(await text(page)).not.toContain(FIRST_USE)
+       |                                  ^
+    219|     await signIn(page, 0, 'u1')
+    220|     await waitQuery(page, 1)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/9]⎯
+
+ FAIL  src/components/textviewer/__tests__/TextHubContent-vocab-read-state.test.tsx > 내 라이브러리 — 구독 단어장 읽기 상태 (마운트 · chromium) > 실패 뒤 다시 불러오기(같은 읽기 · 같은 계정) → 채워짐
+ FAIL  src/components/textviewer/__tests__/TextHubContent-vocab-read-state.test.tsx > 내 라이브러리 — 구독 단어장 읽기 상태 (마운트 · chromium) > 실패 뒤 다시 불러오기(같은 읽기 · 같은 계정) → 진짜 빈 목록
+ FAIL  src/components/textviewer/__tests__/TextHubContent-vocab-read-state.test.tsx > 내 라이브러리 — 구독 단어장 읽기 상태 (마운트 · chromium) > 실패 뒤 다시 불러오기(같은 읽기 · 같은 계정) → 여전히 실패
+TimeoutError: page.waitForSelector: Timeout 30000ms exceeded.
+Call log:
+  - waiting for locator('[role="alert"]') to be visible
+
+ ❯ src/components/textviewer/__tests__/TextHubContent-vocab-read-state.test.tsx:252:18
+    250|       await waitQuery(page, 1)
+    251|       await settleQuery(page, 0, 'error')
+    252|       await page.waitForSelector('[role="alert"]')
+       |                  ^
+    253|       await page.click('button:has-text("단어장 다시 불러오기")')
+    254|       await waitQuery(page, 2)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/9]⎯
+
+ FAIL  src/components/textviewer/__tests__/TextHubContent-vocab-read-state.test.tsx > 내 라이브러리 — 구독 단어장 읽기 상태 (마운트 · chromium) > 도서가 있으면 도서 면은 그대로 · 단어장 실패는 한 줄로만 알린다 / 단어장 면을 보면 그 칸만 실패 + 다른 면 링크
+TimeoutError: page.waitForSelector: Timeout 30000ms exceeded.
+Call log:
+  - waiting for locator('[data-vocab-lane="error"]') to be visible
+
+ ❯ src/components/textviewer/__tests__/TextHubContent-vocab-read-state.test.tsx:271:16
+    269|     await waitQuery(page, 1)
+    270|     await settleQuery(page, 0, 'error')
+    271|     await page.waitForSelector('[data-vocab-lane="error"]')
+       |                ^
+    272|     let t = await text(page)
+    273|     expect(t).toContain('The Little Prince')
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/9]⎯
+
+ FAIL  src/components/textviewer/__tests__/TextHubContent-vocab-read-state.test.tsx > 내 라이브러리 — 구독 단어장 읽기 상태 (마운트 · chromium) > 키보드: Tab 으로 다시 불러오기에 닿고 Enter 로 같은 읽기 · 보이는 초점 · 44px
+TimeoutError: page.waitForSelector: Timeout 30000ms exceeded.
+Call log:
+  - waiting for locator('[role="alert"]') to be visible
+
+ ❯ src/components/textviewer/__tests__/TextHubContent-vocab-read-state.test.tsx:313:16
+    311|     await waitQuery(page, 1)
+    312|     await settleQuery(page, 0, 'error')
+    313|     await page.waitForSelector('[role="alert"]')
+       |                ^
+    314|     let hit = false
+    315|     for (let i = 0; i < 40 && !hit; i++) {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/9]⎯
+
+ Test Files  1 failed (1)
+      Tests  9 failed | 2 passed (11)
+   Start at  10:48:06
+   Duration  253.92s (transform 100ms, setup 0ms, collect 782ms, tests 244.90s, environment 0ms, prepare 314ms)
+
