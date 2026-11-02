@@ -1,0 +1,26 @@
+▶ Core2 article-practice feedback receipt (isolated PGlite, synthetic)
+  ✔ T01 shape: private table (RLS on, no policy, no API privileges), cascade FKs, immutable trigger, EXECUTE only for authenticated (26.0447ms)
+  ✔ T02 no answer/explanation before legitimate grading: the public getter is answer-free; a rejected submit leaves no rows (18.5619ms)
+  ✔ T03 wrong answer: full key returned → answerIndex 0-based + explanations; submitted choice 0-based (choice conversion, end 5) (20.2558ms)
+  ✔ T04 correct answer: explanations returned WITHOUT answer index (not inferred from correctness); choice end 1 → 0 (8.9463ms)
+  ✔ T05 old capture absent: legacy 4-arg submit still works, writes no receipt, reads as legacy_summary without content (6.7167ms)
+  ✔ T06 old question/feedback remains after the current revision changes; history is never rewritten (6.5586ms)
+  ✔ T07 material change between load and submit: Presentation changed before grading, no attempt, no receipt (8.4106ms)
+  ✔ T08 failed capture leaves no orphan new attempt (whole call rolls back); known old attempts intact (29.9787ms)
+  ✔ T09 selected goal: binding and receipt refer to the SAME attempt; goal errors leave nothing (16.8093ms)
+  ✔ T10 repeated read writes 0 rows and changes nothing (12.0699ms)
+  ✔ T11 foreign actor (A→B) and nonexistent are indistinguishable; signed_out / invalid (11.9612ms)
+  ✔ T12 raw-table bypass denied for authenticated, anon and service_role (SELECT/INSERT/UPDATE/DELETE) (34.5088ms)
+  ✔ T13 rights withdrawal / unknown rights / suspended account → withheld, no content (11.6938ms)
+  ✔ T14 immutable: even the table owner cannot UPDATE a receipt (0.6977ms)
+  ✔ T15 cascade: deleting the attempt (owner) or the account removes its receipt in the same statement (8.4071ms)
+  ✔ T16 withdraw.sql: REVOKE only — capture/read no longer executable, rows kept, legacy 4-arg path still works (8.7263ms)
+✔ Core2 article-practice feedback receipt (isolated PGlite, synthetic) (1892.433ms)
+ℹ tests 16
+ℹ suites 1
+ℹ pass 16
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2070.5098
