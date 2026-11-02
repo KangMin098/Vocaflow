@@ -1,0 +1,14 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+◇ injected env (0) from ..\..\.env.local // tip: ⌘ custom filepath { path: '/custom/path/.env' }
+◇ injected env (0) from .env.local // tip: ⌁ auth for agents [www.vestauth.com]
+
+ RUN  v1.6.1 D:/workspace/vocaflow-echo-read/apps/web
+
+ ✓ src/app/(main)/text/[id]/__tests__/echo-read-failure.test.tsx  (13 tests) 19315ms
+
+ Test Files  1 passed (1)
+      Tests  13 passed (13)
+   Start at  11:47:35
+   Duration  26.46s (transform 852ms, setup 1ms, collect 2.74s, tests 19.32s, environment 1ms, prepare 914ms)
+
+VITEST_EXIT=0

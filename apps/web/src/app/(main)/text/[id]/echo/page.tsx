@@ -3,6 +3,8 @@
 // v06.32 — EchoMatch 따라읽기 메인 페이지.
 // library_book chapter → library_chapters_master + content_chunks JOIN (content + sentence_offsets).
 // 사용자 직접 입력 텍스트 → texts.content + splitIntoSentences fallback.
+// T-0407 — 읽기 실패(texts 오류 · 도서 장 master/chunk 오류 · throw)는 404 · 「문장 없음」 이 아니라 EchoReadFailure.
+//   도서 장의 texts.content 는 NULL 이라(본문은 content_chunks 뿐) 실패를 넘기면 빈 문장이 되기 때문이다.
 
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
@@ -14,6 +16,8 @@ import { splitIntoSentences } from '@/lib/echo/sentence-splitter'
 import type { EchoSentence } from '@/components/echo/EchoMatchPlayer'
 import { EchoMatchPlayerDynamic } from '@/components/echo/EchoMatchPlayerDynamic'
 import { assembleEchoSentences } from '@/lib/echo/assemble-echo-sentences'
+
+import { EchoReadFailure } from './read-failure'
 
 interface PageProps {
   params: { id: string }
@@ -30,13 +34,23 @@ export default async function EchoModePage({ params }: PageProps) {
   const client = (await createClient()) as unknown as SupabaseClient
 
   console.log('[Echo] fetching texts row...')
-  const { data: text, error: textErr } = await client
-    .from('texts')
-    .select('id, title, content, chapter_title, chapter_idx, library_book_id')
-    .eq('id', params.id)
-    .maybeSingle()
-
-  if (textErr) console.error('[Echo] texts fetch err:', textErr)
+  let text: unknown = null
+  try {
+    const { data, error: textErr } = await client
+      .from('texts')
+      .select('id, title, content, chapter_title, chapter_idx, library_book_id')
+      .eq('id', params.id)
+      .maybeSingle()
+    if (textErr) {
+      console.error('[Echo] texts fetch err:', textErr)
+      return <EchoReadFailure textId={params.id} />
+    }
+    text = data
+  } catch (e) {
+    console.error('[Echo] texts fetch threw:', e)
+    return <EchoReadFailure textId={params.id} />
+  }
+  // 오류 없이 행이 없을 때만 404(없는 id · 남의 글)
   if (!text) {
     console.warn('[Echo] text row not found, 404')
     notFound()
@@ -57,6 +71,8 @@ export default async function EchoModePage({ params }: PageProps) {
   let sentenceOffsets: number[] | null = null
   // T-0345 — 참조 content_chunks 행을 실제로 읽었을 때만 짧은 줄을 끼운다(실패 뒤 offsets 는 예전 그대로 쓰되 끼우지 않음)
   let trustedChunk = false
+  // 도서 장 본문 조회가 실패했는가 — 실패면 부분 본문 · 빈 문장으로 플레이어를 띄우지 않는다
+  let libraryReadFailed = false
 
   // library_book chapter — library_chapters_master JOIN content_chunks 에서 본문 fetch
   if (t.library_book_id && t.chapter_idx != null) {
@@ -75,7 +91,10 @@ export default async function EchoModePage({ params }: PageProps) {
           .eq('chapter_idx', t.chapter_idx)
           .maybeSingle(),
       ])
-      if (chErr) console.error('[Echo] chapter master err:', chErr)
+      if (chErr) {
+        console.error('[Echo] chapter master err:', chErr)
+        libraryReadFailed = true
+      }
 
       bookTitle = (book as { title: string } | null)?.title ?? null
 
@@ -93,7 +112,10 @@ export default async function EchoModePage({ params }: PageProps) {
           .select('content')
           .eq('hash', c.content_hash)
           .maybeSingle()
-        if (ccErr) console.error('[Echo] content_chunks err:', ccErr)
+        if (ccErr) {
+          console.error('[Echo] content_chunks err:', ccErr)
+          libraryReadFailed = true
+        }
         const chunkRow = chunk as { content: string } | null
         if (chunkRow?.content) {
           chapterContent = chunkRow.content
@@ -104,8 +126,10 @@ export default async function EchoModePage({ params }: PageProps) {
       }
     } catch (e) {
       console.error('[Echo] library fetch chain failed:', e)
+      libraryReadFailed = true
     }
   }
+  if (libraryReadFailed) return <EchoReadFailure textId={t.id} />
 
   // sentence 추출 — sentence_offsets 우선, fallback splitIntoSentences.
   //   예전 id(4자 이상 조각 순번) · 장 표식 처리 · 순서는 그대로, 믿을 수 있는 장 본문일 때만 짧은 줄을 `-s<offset 순번>` 으로 끼운다.
