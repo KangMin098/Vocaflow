@@ -1,0 +1,141 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+◇ injected env (0) from ..\..\.env.local // tip: ⌘ suppress logs { quiet: true }
+◇ injected env (0) from .env.local // tip: ⌘ suppress logs { quiet: true }
+
+[7m[1m[36m RUN [39m[22m[27m [36mv1.6.1[39m [90mD:/workspace/vocaflow-mw-auth-gate/apps/web[39m
+
+ [33m❯[39m src/lib/auth/__tests__/middleware-auth-gate-transient.test.ts [2m ([22m[2m11 tests[22m [2m|[22m [31m6 failed[39m[2m)[22m[90m 176[2mms[22m[39m
+[31m   [33m❯[31m src/lib/auth/__tests__/middleware-auth-gate-transient.test.ts[2m > [22m미들웨어 인증 게이트 — 신원 미상과 비로그인 구별[2m > [22m(a) 일시적 인증 오류(AuthRetryableFetchError) · 보호 경로 → /login 아님 · 중립 503 · 회전 쿠키 실림[39m
+[31m     → expected 200 to be 503 // Object.is equality[39m
+[31m   [33m❯[31m src/lib/auth/__tests__/middleware-auth-gate-transient.test.ts[2m > [22m미들웨어 인증 게이트 — 신원 미상과 비로그인 구별[2m > [22m(b) getUser 가 throw → 같은 503[39m
+[31m     → expected 200 to be 503 // Object.is equality[39m
+[31m   [33m❯[31m src/lib/auth/__tests__/middleware-auth-gate-transient.test.ts[2m > [22m미들웨어 인증 게이트 — 신원 미상과 비로그인 구별[2m > [22m(k) 합성 반례 — 신원 미상이면 하류 페이지에 닿지 않는다(정지 · 삭제 계정을 되찾아도 개인 조회 0)[39m
+[31m     → retryable: expected true to be false // Object.is equality[39m
+[31m   [33m❯[31m src/lib/auth/__tests__/middleware-auth-gate-transient.test.ts[2m > [22m미들웨어 인증 게이트 — 신원 미상과 비로그인 구별[2m > [22m(g) 401 bad_jwt(위조 토큰) → /login · 쿠키 실림[39m
+[31m     → expected 200 to be 307 // Object.is equality[39m
+[31m   [33m❯[31m src/lib/auth/__tests__/middleware-auth-gate-transient.test.ts[2m > [22m미들웨어 인증 게이트 — 신원 미상과 비로그인 구별[2m > [22m(h) refresh_token_not_found(폐기된 세션) → /login[39m
+[31m     → expected 200 to be 307 // Object.is equality[39m
+[31m   [33m❯[31m src/lib/auth/__tests__/middleware-auth-gate-transient.test.ts[2m > [22m미들웨어 인증 게이트 — 신원 미상과 비로그인 구별[2m > [22m(h2) AuthApiError status 500 → 중립 503(일시 실패) · /login 아님[39m
+[31m     → expected 200 to be 503 // Object.is equality[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[1m[7m Failed Tests 6 [27m[22m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/lib/auth/__tests__/middleware-auth-gate-transient.test.ts[2m > [22m미들웨어 인증 게이트 — 신원 미상과 비로그인 구별[2m > [22m(a) 일시적 인증 오류(AuthRetryableFetchError) · 보호 경로 → /login 아님 · 중립 503 · 회전 쿠키 실림
+[31m[1mAssertionError[22m: expected 200 to be 503 // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 503[39m
+[31m+ 200[39m
+
+[36m [2m❯[22m src/lib/auth/__tests__/middleware-auth-gate-transient.test.ts:[2m81:22[22m[39m
+    [90m 79| [39m    [35mconst[39m r [33m=[39m [35mawait[39m [34mrun[39m([32m'retryable'[39m)
+    [90m 80| [39m    [34mexpect[39m(r[33m.[39mlocation)[33m.[39m[34mtoBeNull[39m()
+    [90m 81| [39m    [34mexpect[39m(r[33m.[39mstatus)[33m.[39m[34mtoBe[39m([34m503[39m)
+    [90m   | [39m                     [31m^[39m
+    [90m 82| [39m    [34mexpect[39m(r[33m.[39mnoStore)[33m.[39m[34mtoBe[39m([35mtrue[39m)
+    [90m 83| [39m    [34mexpect[39m(r[33m.[39mrotated)[33m.[39m[34mtoBe[39m([32m'rotated-1'[39m)
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/lib/auth/__tests__/middleware-auth-gate-transient.test.ts[2m > [22m미들웨어 인증 게이트 — 신원 미상과 비로그인 구별[2m > [22m(b) getUser 가 throw → 같은 503
+[31m[1mAssertionError[22m: expected 200 to be 503 // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 503[39m
+[31m+ 200[39m
+
+[36m [2m❯[22m src/lib/auth/__tests__/middleware-auth-gate-transient.test.ts:[2m89:22[22m[39m
+    [90m 87| [39m    [35mconst[39m r [33m=[39m [35mawait[39m [34mrun[39m([32m'throw'[39m)
+    [90m 88| [39m    [34mexpect[39m(r[33m.[39mlocation)[33m.[39m[34mtoBeNull[39m()
+    [90m 89| [39m    [34mexpect[39m(r[33m.[39mstatus)[33m.[39m[34mtoBe[39m([34m503[39m)
+    [90m   | [39m                     [31m^[39m
+    [90m 90| [39m    [34mexpect[39m(r[33m.[39mrotated)[33m.[39m[34mtoBe[39m([32m'rotated-1'[39m)
+    [90m 91| [39m  })
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/lib/auth/__tests__/middleware-auth-gate-transient.test.ts[2m > [22m미들웨어 인증 게이트 — 신원 미상과 비로그인 구별[2m > [22m(k) 합성 반례 — 신원 미상이면 하류 페이지에 닿지 않는다(정지 · 삭제 계정을 되찾아도 개인 조회 0)
+[31m[1mAssertionError[22m: retryable: expected true to be false // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- false[39m
+[31m+ true[39m
+
+[36m [2m❯[22m src/lib/auth/__tests__/middleware-auth-gate-transient.test.ts:[2m96:34[22m[39m
+    [90m 94| [39m    [35mfor[39m ([35mconst[39m m [35mof[39m [[32m'retryable'[39m[33m,[39m [32m'throw'[39m[33m,[39m [32m'api500'[39m] [35mas[39m [35mconst[39m) {
+    [90m 95| [39m      [35mconst[39m r [33m=[39m [35mawait[39m [34mcomposed[39m(m)
+    [90m 96| [39m      [34mexpect[39m(r[33m.[39mpassedThrough[33m,[39m m)[33m.[39m[34mtoBe[39m([35mfalse[39m)
+    [90m   | [39m                                 [31m^[39m
+    [90m 97| [39m      [34mexpect[39m(r[33m.[39mpersonalReads[33m,[39m m)[33m.[39m[34mtoBe[39m([34m0[39m)
+    [90m 98| [39m    }
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/6]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/lib/auth/__tests__/middleware-auth-gate-transient.test.ts[2m > [22m미들웨어 인증 게이트 — 신원 미상과 비로그인 구별[2m > [22m(g) 401 bad_jwt(위조 토큰) → /login · 쿠키 실림
+[31m[1mAssertionError[22m: expected 200 to be 307 // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 307[39m
+[31m+ 200[39m
+
+[36m [2m❯[22m src/lib/auth/__tests__/middleware-auth-gate-transient.test.ts:[2m125:22[22m[39m
+    [90m123| [39m  [34mit[39m([32m'(g) 401 bad_jwt(위조 토큰) → /login · 쿠키 실림'[39m[33m,[39m [35masync[39m () [33m=>[39m {
+    [90m124| [39m    [35mconst[39m r [33m=[39m [35mawait[39m [34mrun[39m([32m'bad_jwt'[39m)
+    [90m125| [39m    [34mexpect[39m(r[33m.[39mstatus)[33m.[39m[34mtoBe[39m([34m307[39m)
+    [90m   | [39m                     [31m^[39m
+    [90m126| [39m    [34mexpect[39m([35mnew[39m [33mURL[39m(r[33m.[39mlocation[33m![39m)[33m.[39mpathname)[33m.[39m[34mtoBe[39m([32m'/login'[39m)
+    [90m127| [39m    [34mexpect[39m(r[33m.[39mrotated)[33m.[39m[34mtoBe[39m([32m'rotated-1'[39m)
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/6]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/lib/auth/__tests__/middleware-auth-gate-transient.test.ts[2m > [22m미들웨어 인증 게이트 — 신원 미상과 비로그인 구별[2m > [22m(h) refresh_token_not_found(폐기된 세션) → /login
+[31m[1mAssertionError[22m: expected 200 to be 307 // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 307[39m
+[31m+ 200[39m
+
+[36m [2m❯[22m src/lib/auth/__tests__/middleware-auth-gate-transient.test.ts:[2m132:22[22m[39m
+    [90m130| [39m  [34mit[39m([32m'(h) refresh_token_not_found(폐기된 세션) → /login'[39m[33m,[39m [35masync[39m () [33m=>[39m {
+    [90m131| [39m    [35mconst[39m r [33m=[39m [35mawait[39m [34mrun[39m([32m'refresh_missing'[39m)
+    [90m132| [39m    [34mexpect[39m(r[33m.[39mstatus)[33m.[39m[34mtoBe[39m([34m307[39m)
+    [90m   | [39m                     [31m^[39m
+    [90m133| [39m    [34mexpect[39m([35mnew[39m [33mURL[39m(r[33m.[39mlocation[33m![39m)[33m.[39mpathname)[33m.[39m[34mtoBe[39m([32m'/login'[39m)
+    [90m134| [39m  })
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/6]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/lib/auth/__tests__/middleware-auth-gate-transient.test.ts[2m > [22m미들웨어 인증 게이트 — 신원 미상과 비로그인 구별[2m > [22m(h2) AuthApiError status 500 → 중립 503(일시 실패) · /login 아님
+[31m[1mAssertionError[22m: expected 200 to be 503 // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 503[39m
+[31m+ 200[39m
+
+[36m [2m❯[22m src/lib/auth/__tests__/middleware-auth-gate-transient.test.ts:[2m139:22[22m[39m
+    [90m137| [39m    [35mconst[39m r [33m=[39m [35mawait[39m [34mrun[39m([32m'api500'[39m)
+    [90m138| [39m    [34mexpect[39m(r[33m.[39mlocation)[33m.[39m[34mtoBeNull[39m()
+    [90m139| [39m    [34mexpect[39m(r[33m.[39mstatus)[33m.[39m[34mtoBe[39m([34m503[39m)
+    [90m   | [39m                     [31m^[39m
+    [90m140| [39m    [34mexpect[39m(r[33m.[39mrotated)[33m.[39m[34mtoBe[39m([32m'rotated-1'[39m)
+    [90m141| [39m  })
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/6]⎯[22m[39m
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m6 failed[39m[22m[2m | [22m[1m[32m5 passed[39m[22m[90m (11)[39m
+[2m   Start at [22m 21:38:13
+[2m   Duration [22m 2.36s[2m (transform 175ms, setup 0ms, collect 199ms, tests 176ms, environment 0ms, prepare 439ms)[22m
+
