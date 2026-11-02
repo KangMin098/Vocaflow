@@ -69,6 +69,13 @@ export default function TextViewerNewPage() {
   const [pendingDraft, setPendingDraft] = useState<TextNewDraft | null>(null)
   /** 복구 배너에 답하기 전(또는 이미 복구·폐기한 뒤)인지 — 답하기 전에는 덮어쓰지 않는다 */
   const draftDecidedRef = useRef(false)
+  /**
+   * 디바운스가 아직 쓰지 않은 최신 스냅샷 — 라우트를 떠날 때(언마운트) · pagehide 에만 즉시 쓴다.
+   *   디바운스 정리(입력마다)에서 쓰지 않는다. 저장 성공 · 버리기 · 빈 폼이면 null 로 비워 되살아나지 않게 한다.
+   */
+  const unsavedDraftRef = useRef<Omit<TextNewDraft, 'savedAt'> | null>(null)
+  /** 저장이 성공한 뒤에는 이 화면의 어떤 늦은 타이머 · 떠나기도 초안을 쓰지 않는다 */
+  const draftConsumedRef = useRef(false)
 
   useEffect(() => {
     const d = readDraft()
@@ -87,14 +94,38 @@ export default function TextViewerNewPage() {
       bookAuthor,
       chapters,
     } as const
+    if (draftConsumedRef.current) return
     // 빈 폼은 초안으로 남기지 않는다 — 남기면 다음 진입마다 빈 배너가 뜬다.
     if (!hasDraftContent(snapshot)) {
+      unsavedDraftRef.current = null
       clearDraft()
       return
     }
-    const t = window.setTimeout(() => saveDraft(snapshot), 1_000)
+    unsavedDraftRef.current = snapshot
+    const t = window.setTimeout(() => {
+      // 늦은 타이머 — 그 사이 저장 · 버리기가 있었으면 쓰지 않는다
+      if (!draftDecidedRef.current || draftConsumedRef.current || unsavedDraftRef.current !== snapshot) return
+      saveDraft(snapshot)
+      unsavedDraftRef.current = null
+    }, 1_000)
     return () => window.clearTimeout(t)
   }, [structure, title, author, text, bookTitle, bookAuthor, chapters])
+
+  // 떠날 때(라우트 언마운트 · pagehide) — 아직 쓰지 않은 최신 스냅샷만 즉시 쓴다. 허용된 상태(결정됨 · 미저장)일 때만.
+  //   저장소가 막혀 있어도(quota 등) saveDraft 가 조용히 넘어간다 — 보존은 최선 노력이지 저장 보장이 아니다.
+  useEffect(() => {
+    const flush = () => {
+      const pending = unsavedDraftRef.current
+      if (!pending || !draftDecidedRef.current || draftConsumedRef.current) return
+      saveDraft(pending)
+      unsavedDraftRef.current = null
+    }
+    window.addEventListener('pagehide', flush)
+    return () => {
+      window.removeEventListener('pagehide', flush)
+      flush()
+    }
+  }, [])
 
   const restoreDraft = () => {
     if (!pendingDraft) return
@@ -110,9 +141,18 @@ export default function TextViewerNewPage() {
   }
 
   const discardDraft = () => {
+    unsavedDraftRef.current = null
     clearDraft()
     draftDecidedRef.current = true
     setPendingDraft(null)
+  }
+
+  /** 저장 성공 — 초안은 더 이상 초안이 아니다. 남은 디바운스 · 떠나기 쓰기도 끈다 */
+  const consumeDraft = () => {
+    draftConsumedRef.current = true
+    draftDecidedRef.current = false
+    unsavedDraftRef.current = null
+    clearDraft()
   }
 
   const trimmedTitle = title.trim()
@@ -142,21 +182,35 @@ export default function TextViewerNewPage() {
 
   const canSave = mode === 'text' && (canSaveSingle || canSaveBook)
 
+  /**
+   * 저장 Promise 가 거부됨 — 응답을 받지 못해 저장됐는지 알 수 없다(연결 끊김 · 서버 액션 실패 등).
+   *   자동으로 다시 보내지 않는다. 입력 · 초안은 그대로 두고, 이미 저장됐을 수 있으니 목록부터 확인하도록 안내한다.
+   */
+  const saveUnconfirmed = () => {
+    setError('저장 결과를 확인하지 못했어요. 이미 저장됐을 수 있으니 내 스크립트 목록을 먼저 확인하고, 없으면 다시 저장해 주세요.')
+    setIsSaving(false)
+  }
+
   const handleSave = async () => {
     if (!canSave || isSaving) return
     setError(null)
     setIsSaving(true)
 
     if (structure === 'single') {
-      const result = await saveText({
-        title: trimmedTitle,
-        content: trimmedContent,
-        author: author.trim() || undefined,
-      })
+      let result: Awaited<ReturnType<typeof saveText>>
+      try {
+        result = await saveText({
+          title: trimmedTitle,
+          content: trimmedContent,
+          author: author.trim() || undefined,
+        })
+      } catch {
+        saveUnconfirmed()
+        return
+      }
       if (result.ok) {
         // 저장됐으면 초안은 더 이상 초안이 아니다 — 남기면 다음 진입에 유령 배너가 뜬다.
-        draftDecidedRef.current = false
-        clearDraft()
+        consumeDraft()
         toast.success('스크립트가 저장됐어요', { title: '저장 완료' })
         router.push('/text')
       } else {
@@ -164,14 +218,19 @@ export default function TextViewerNewPage() {
         setIsSaving(false)
       }
     } else {
-      const result = await saveUserBook({
-        bookTitle: trimmedBookTitle,
-        author: bookAuthor.trim() || undefined,
-        chapters: validChapters,
-      })
+      let result: Awaited<ReturnType<typeof saveUserBook>>
+      try {
+        result = await saveUserBook({
+          bookTitle: trimmedBookTitle,
+          author: bookAuthor.trim() || undefined,
+          chapters: validChapters,
+        })
+      } catch {
+        saveUnconfirmed()
+        return
+      }
       if (result.ok) {
-        draftDecidedRef.current = false
-        clearDraft()
+        consumeDraft()
         toast.success(
           `${result.count}개 챕터로 "${trimmedBookTitle}" 저장됐어요`,
           { title: '책 저장 완료' },

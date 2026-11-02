@@ -1,0 +1,102 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+◇ injected env (0) from ..\..\.env.local // tip: ◈ encrypted .env [www.dotenvx.com]
+◇ injected env (0) from .env.local // tip: ⌘ enable debugging { debug: true }
+
+[7m[1m[36m RUN [39m[22m[27m [36mv1.6.1[39m [90mD:/workspace/vocaflow-reader-keyboard-wordpicker/apps/web[39m
+
+ [33m❯[39m src/app/(main)/text/new/__tests__/draft-leave.test.tsx [2m ([22m[2m11 tests[22m [2m|[22m [31m4 failed[39m[2m)[22m[33m 15744[2mms[22m[39m
+[31m   [33m❯[31m src/app/(main)/text/new/__tests__/draft-leave.test.tsx[2m > [22m/text/new 초안 — 떠날 때 마지막 입력 보존 (마운트 · chromium · StrictMode)[2m > [22m붙여넣고 500ms 안에 라우트를 떠나면(언마운트) 최신 스냅샷이 남고, 돌아오면 이어 쓰기로 그대로 복구된다[39m
+[31m     → expected undefined to be 'Chapter 1' // Object.is equality[39m
+[31m   [33m❯[31m src/app/(main)/text/new/__tests__/draft-leave.test.tsx[2m > [22m/text/new 초안 — 떠날 때 마지막 입력 보존 (마운트 · chromium · StrictMode)[2m > [22mpagehide 도 마지막 입력을 남긴다(디바운스 1초 전)[39m
+[31m     → expected undefined to be 'Pagehide title' // Object.is equality[39m
+[31m   [33m❯[31m src/app/(main)/text/new/__tests__/draft-leave.test.tsx[2m > [22m/text/new 초안 — 떠날 때 마지막 입력 보존 (마운트 · chromium · StrictMode)[2m > [22m책(챕터별) — 챕터 본문을 바꾸고 바로 떠나도 bookTitle · 챕터가 남는다[39m
+[31m     → expected undefined to be 'book' // Object.is equality[39m
+[31m   [33m❯[31m src/app/(main)/text/new/__tests__/draft-leave.test.tsx[2m > [22m/text/new 저장 Promise 거부 — 바쁜 화면으로 남지 않고 정직하게 알린다[2m > [22m거부 → 처리되지 않은 거부 없음 · 저장 중 해제 · 결과 미확인 안내 · 입력 · 초안 유지 · 자동 재전송 없음[39m
+[31m     → expected [ 'Error: network: response lost' ] to deeply equal [][39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[1m[7m Failed Tests 4 [27m[22m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/app/(main)/text/new/__tests__/draft-leave.test.tsx[2m > [22m/text/new 초안 — 떠날 때 마지막 입력 보존 (마운트 · chromium · StrictMode)[2m > [22m붙여넣고 500ms 안에 라우트를 떠나면(언마운트) 최신 스냅샷이 남고, 돌아오면 이어 쓰기로 그대로 복구된다
+[31m[1mAssertionError[22m: expected undefined to be 'Chapter 1' // Object.is equality[39m
+
+[32m- Expected:[39m 
+"Chapter 1"
+
+[31m+ Received:[39m 
+undefined
+
+[36m [2m❯[22m src/app/(main)/text/new/__tests__/draft-leave.test.tsx:[2m173:22[22m[39m
+    [90m171| [39m    [35mawait[39m [34munmount[39m(page)
+    [90m172| [39m    [35mconst[39m d [33m=[39m [35mawait[39m [34mstored[39m(page)
+    [90m173| [39m    [34mexpect[39m(d[33m?.[39mtitle)[33m.[39m[34mtoBe[39m([32m'Chapter 1'[39m)
+    [90m   | [39m                     [31m^[39m
+    [90m174| [39m    [34mexpect[39m(d[33m?.[39mtext)[33m.[39m[34mtoBe[39m([33mBODY[39m)
+    [90m175| [39m    [35mawait[39m [34mremount[39m(page)
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/app/(main)/text/new/__tests__/draft-leave.test.tsx[2m > [22m/text/new 초안 — 떠날 때 마지막 입력 보존 (마운트 · chromium · StrictMode)[2m > [22mpagehide 도 마지막 입력을 남긴다(디바운스 1초 전)
+[31m[1mAssertionError[22m: expected undefined to be 'Pagehide title' // Object.is equality[39m
+
+[32m- Expected:[39m 
+"Pagehide title"
+
+[31m+ Received:[39m 
+undefined
+
+[36m [2m❯[22m src/app/(main)/text/new/__tests__/draft-leave.test.tsx:[2m190:41[22m[39m
+    [90m188| [39m    [35mawait[39m [34mwait[39m(page[33m,[39m [34m200[39m)
+    [90m189| [39m    [35mawait[39m [34mpagehide[39m(page)
+    [90m190| [39m    [34mexpect[39m(([35mawait[39m [34mstored[39m(page))[33m?.[39mtitle)[33m.[39m[34mtoBe[39m([32m'Pagehide title'[39m)
+    [90m   | [39m                                        [31m^[39m
+    [90m191| [39m    [35mawait[39m page[33m.[39m[34mclose[39m()
+    [90m192| [39m  })
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/app/(main)/text/new/__tests__/draft-leave.test.tsx[2m > [22m/text/new 초안 — 떠날 때 마지막 입력 보존 (마운트 · chromium · StrictMode)[2m > [22m책(챕터별) — 챕터 본문을 바꾸고 바로 떠나도 bookTitle · 챕터가 남는다
+[31m[1mAssertionError[22m: expected undefined to be 'book' // Object.is equality[39m
+
+[32m- Expected:[39m 
+"book"
+
+[31m+ Received:[39m 
+undefined
+
+[36m [2m❯[22m src/app/(main)/text/new/__tests__/draft-leave.test.tsx:[2m203:26[22m[39m
+    [90m201| [39m    [35mawait[39m [34munmount[39m(page)
+    [90m202| [39m    [35mconst[39m d [33m=[39m [35mawait[39m [34mstored[39m(page)
+    [90m203| [39m    [34mexpect[39m(d[33m?.[39mstructure)[33m.[39m[34mtoBe[39m([32m'book'[39m)
+    [90m   | [39m                         [31m^[39m
+    [90m204| [39m    [34mexpect[39m(d[33m?.[39mbookTitle)[33m.[39m[34mtoBe[39m([32m'Alice'[39m)
+    [90m205| [39m    [34mexpect[39m(d[33m?.[39mbookAuthor)[33m.[39m[34mtoBe[39m([32m'Carroll'[39m)
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/app/(main)/text/new/__tests__/draft-leave.test.tsx[2m > [22m/text/new 저장 Promise 거부 — 바쁜 화면으로 남지 않고 정직하게 알린다[2m > [22m거부 → 처리되지 않은 거부 없음 · 저장 중 해제 · 결과 미확인 안내 · 입력 · 초안 유지 · 자동 재전송 없음
+[31m[1mAssertionError[22m: expected [ 'Error: network: response lost' ] to deeply equal [][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- Array [][39m
+[31m+ Array [[39m
+[31m+   "Error: network: response lost",[39m
+[31m+ ][39m
+
+[36m [2m❯[22m src/app/(main)/text/new/__tests__/draft-leave.test.tsx:[2m293:77[22m[39m
+    [90m291| [39m    [35mawait[39m [34mrejectSave[39m(page[33m,[39m [34m0[39m)
+    [90m292| [39m    [35mawait[39m [34mwait[39m(page[33m,[39m [34m100[39m)
+    [90m293| [39m    [34mexpect[39m([35mawait[39m page[33m.[39m[34mevaluate[39m(() [33m=>[39m (window [35mas[39m unknown [35mas[39m [33mW[39m)[33m.[39m__unhand…
+    [90m   | [39m                                                                            [31m^[39m
+    [90m294| [39m    [34mexpect[39m([35mawait[39m page[33m.[39m[34mlocator[39m([32m'button:has-text("저장 중...")'[39m)[33m.[39m[34mcount[39m()…
+    [90m295| [39m    [35mconst[39m alert [33m=[39m [35mawait[39m page[33m.[39m[34mlocator[39m([32m'[role="alert"]'[39m)[33m.[39m[34mtextContent[39m()
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯[22m[39m
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m4 failed[39m[22m[2m | [22m[1m[32m7 passed[39m[22m[90m (11)[39m
+[2m   Start at [22m 10:45:47
+[2m   Duration [22m 16.73s[2m (transform 44ms, setup 0ms, collect 571ms, tests 15.74s, environment 0ms, prepare 162ms)[22m
+
+EXIT=1
