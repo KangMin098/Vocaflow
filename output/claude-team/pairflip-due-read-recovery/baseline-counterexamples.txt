@@ -1,0 +1,12 @@
+⎯⎯⎯⎯⎯⎯ Failed Tests 10 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  src/app/(main)/pairflip/play/__tests__/due-read-recovery.test.ts > 일반 복습 큐 읽기 실패 → 읽기 오류(계정 바뀜 · mock 아님) > 복습 단어 읽기 거부 → 경고 + 재시도, 게임(=mock 판) 마운트 0
+ FAIL  src/app/(main)/pairflip/play/__tests__/due-read-recovery.test.ts > 일반 복습 큐 읽기 실패 → 읽기 오류(계정 바뀜 · mock 아님) > getUser 가 세션 없음이 아닌 오류를 돌려주면 읽기 오류(로그인 안 됨으로 확정하지 않는다)
+ FAIL  src/app/(main)/pairflip/play/__tests__/due-read-recovery.test.ts > 일반 복습 큐 읽기 실패 → 읽기 오류(계정 바뀜 · mock 아님) > getUser 자체가 거부돼도 읽기 오류
+ FAIL  src/app/(main)/pairflip/play/__tests__/due-read-recovery.test.ts > 일반 복습 큐 읽기 실패 → 읽기 오류(계정 바뀜 · mock 아님) > 수동 재시도: 새 클라이언트로 현재 사용자 → 같은 읽기 한 번 → 같은 레벨 · 모드로 게임
+ FAIL  src/app/(main)/pairflip/play/__tests__/due-read-recovery.test.ts > 일반 복습 큐 읽기 실패 → 읽기 오류(계정 바뀜 · mock 아님) > 재시도 → 진짜 빈 결과는 기존 정책 그대로(그 사용자 · 빈 배열로 게임)
+ FAIL  src/app/(main)/pairflip/play/__tests__/due-read-recovery.test.ts > 일반 복습 큐 읽기 실패 → 읽기 오류(계정 바뀜 · mock 아님) > 재시도가 또 실패하면 다시 읽기 오류 · 자동 재시도 0 · 재시도 버튼 유지
+ FAIL  src/app/(main)/pairflip/play/__tests__/due-read-recovery.test.ts > 일반 복습 큐 읽기 실패 → 읽기 오류(계정 바뀜 · mock 아님) > 재시도 때 사용자가 B 로 바뀌었으면 B 로 읽는다(A 의 판을 다시 쓰지 않는다)
+ FAIL  src/app/(main)/pairflip/play/__tests__/due-read-recovery.test.ts > 일반 복습 큐 읽기 실패 → 읽기 오류(계정 바뀜 · mock 아님) > 대기 중 재시도 버튼 연타 · Enter 반복 → 읽기 한 번
+ FAIL  src/app/(main)/pairflip/play/__tests__/due-read-recovery.test.ts > 일반 복습 큐 읽기 실패 → 읽기 오류(계정 바뀜 · mock 아님) > 늦은 옛 응답(StrictMode 이중 effect): 옛 세대 A 응답이 뒤늦게 와도 현재 세대 B 의 판을 덮지 않는다
+ FAIL  src/app/(main)/pairflip/play/__tests__/due-read-recovery.test.ts > 그대로 지키는 것 > 재시도 버튼은 44px 이상 · 초점 링 · 가로 넘침 0
+      Tests  10 failed | 4 passed | 1 skipped (15)

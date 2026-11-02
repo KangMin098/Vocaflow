@@ -1,0 +1,41 @@
+The CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.
+◇ injected env (0) from ..\..\.env.local // tip: ⌘ enable debugging { debug: true }
+◇ injected env (0) from .env.local // tip: ⌘ enable debugging { debug: true }
+
+ RUN  v1.6.1 D:/workspace/vocaflow-dictation-relisten-recovery/apps/web
+
+ ✓ src/app/(main)/pairflip/play/__tests__/due-read-recovery.test.ts  (15 tests) 6109ms
+ ✓ src/components/pairflip/__tests__/hub-config-recovery.test.tsx  (14 tests) 92ms
+ ✓ src/components/pairflip/__tests__/pairs-list-recall-draft.test.tsx  (15 tests) 180ms
+stderr | src/components/pairflip/__tests__/pairs-list-recall-draft.test.tsx > 결과 화면 — resultIdentity={result} 만 넘긴다(대역 기록 · 추가 저장 0) > 목록에 실제 result 객체가 그대로 가고, 서버 렌더는 기록 대역을 부르지 않는다(기준선과 같음)
+Warning: Received `true` for a non-boolean attribute `jsx`.
+
+If you want to write it to the DOM, pass a string instead: jsx="true" or jsx={value.toString()}.
+    at style
+    at div
+    at PairFlipMascot (D:\workspace\vocaflow-dictation-relisten-recovery\apps\web\src\components\pairflip\PairFlipMascot.tsx:5:3)
+    at header
+    at div
+    at div
+    at PairFlipResultScreen (D:\workspace\vocaflow-dictation-relisten-recovery\apps\web\src\components\pairflip\PairFlipResultScreen.tsx:24:33)
+Warning: Received `true` for a non-boolean attribute `global`.
+
+If you want to write it to the DOM, pass a string instead: global="true" or global={value.toString()}.
+    at style
+    at div
+    at PairFlipMascot (D:\workspace\vocaflow-dictation-relisten-recovery\apps\web\src\components\pairflip\PairFlipMascot.tsx:5:3)
+    at header
+    at div
+    at div
+    at PairFlipResultScreen (D:\workspace\vocaflow-dictation-relisten-recovery\apps\web\src\components\pairflip\PairFlipResultScreen.tsx:24:33)
+
+ ✓ src/components/pairflip/__tests__/pairs-list-recall.test.tsx  (9 tests) 40ms
+ ✓ src/components/pairflip/__tests__/replay-config.test.tsx  (6 tests) 33ms
+ ✓ src/components/pairflip/__tests__/cue-safe-board.test.ts  (10 tests) 8ms
+
+ Test Files  6 passed (6)
+      Tests  69 passed (69)
+   Start at  10:48:51
+   Duration  11.48s (transform 410ms, setup 0ms, collect 1.86s, tests 6.46s, environment 5ms, prepare 1.53s)
+
+EXIT=0
