@@ -1,0 +1,62 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+◇ injected env (0) from ..\..\.env.local // tip: ⌘ enable debugging { debug: true }
+◇ injected env (0) from .env.local // tip: ⌘ suppress logs { quiet: true }
+
+[7m[1m[36m RUN [39m[22m[27m [36mv1.6.1[39m [90mD:/workspace/vocaflow-scriptquiz-modifiers/apps/web[39m
+
+ [32m✓[39m src/components/game/scriptquiz/__tests__/score-ack.mounted.test.tsx [2m ([22m[2m10 tests[22m [2m|[22m [33m1 skipped[39m[2m)[22m[33m 12670[2mms[22m[39m
+ [32m✓[39m src/components/game/scriptquiz/__tests__/queue-read-failure.mounted.test.tsx [2m ([22m[2m8 tests[22m[2m)[22m[33m 10780[2mms[22m[39m
+ [32m✓[39m src/components/game/scriptquiz/__tests__/answer-keyboard-modifier-guard.test.tsx [2m ([22m[2m22 tests[22m[2m)[22m[33m 59193[2mms[22m[39m
+ [32m✓[39m src/lib/scriptquiz/__tests__/reader-anchor.test.ts [2m ([22m[2m17 tests[22m[2m)[22m[90m 25[2mms[22m[39m
+ [32m✓[39m src/lib/scriptquiz/__tests__/evidence.test.ts [2m ([22m[2m21 tests[22m[2m)[22m[90m 24[2mms[22m[39m
+ [32m✓[39m src/lib/scriptquiz/__tests__/queue.test.ts [2m ([22m[2m8 tests[22m[2m)[22m[90m 17[2mms[22m[39m
+ [32m✓[39m src/app/(main)/scriptquiz/__tests__/page.test.tsx [2m ([22m[2m7 tests[22m[2m)[22m[90m 80[2mms[22m[39m
+[90mstderr[2m | src/app/(main)/scriptquiz/__tests__/page.test.tsx[2m > [22m[2mScriptQuiz 진입면 읽기 상태[2m > [22m[2m대기열만 실패 → 읽기 실패(빈 상태 · 샘플 아님)[22m[39m
+[scriptquiz] hub read failed: pagedSelect failed
+
+[90mstderr[2m | src/app/(main)/scriptquiz/__tests__/page.test.tsx[2m > [22m[2mScriptQuiz 진입면 읽기 상태[2m > [22m[2m카탈로그만 실패 → 성공한 대기열을 완전한 것처럼 보이지 않는다[22m[39m
+[scriptquiz] hub read failed: rpc failed
+
+[90mstderr[2m | src/app/(main)/scriptquiz/__tests__/page.test.tsx[2m > [22m[2mScriptQuiz 진입면 읽기 상태[2m > [22m[2mgetUser 오류 · throw → 읽기 실패, 다른 사람(null)로 조회하지 않는다[22m[39m
+[scriptquiz] hub read failed: auth down
+
+ [32m✓[39m src/components/game/scriptquiz/__tests__/ScriptQuizQueue.render.test.tsx [2m ([22m[2m6 tests[22m[2m)[22m[90m 95[2mms[22m[39m
+ [32m✓[39m src/lib/scriptquiz/__tests__/own-passage.test.ts [2m ([22m[2m12 tests[22m[2m)[22m[90m 24[2mms[22m[39m
+ [32m✓[39m src/app/(main)/scriptquiz/play/__tests__/viewer-bound-page.test.tsx [2m ([22m[2m8 tests[22m[2m)[22m[90m 36[2mms[22m[39m
+ [32m✓[39m src/components/game/scriptquiz/__tests__/miss-review.test.tsx [2m ([22m[2m8 tests[22m[2m)[22m[90m 40[2mms[22m[39m
+ [32m✓[39m src/app/(main)/scriptquiz/play/__tests__/text-session-read-failure.test.tsx [2m ([22m[2m2 tests[22m[2m)[22m[90m 32[2mms[22m[39m
+ [32m✓[39m src/lib/scriptquiz/__tests__/queue-paging.test.ts [2m ([22m[2m3 tests[22m[2m)[22m[90m 32[2mms[22m[39m
+ [32m✓[39m src/components/game/scriptquiz/__tests__/miss-review-reader-anchor.test.tsx [2m ([22m[2m5 tests[22m[2m)[22m[90m 51[2mms[22m[39m
+ [32m✓[39m src/components/game/scriptquiz/__tests__/session-scope.test.ts [2m ([22m[2m15 tests[22m[2m)[22m[90m 13[2mms[22m[39m
+ [32m✓[39m src/components/game/scriptquiz/__tests__/source-boundary.test.tsx [2m ([22m[2m2 tests[22m[2m)[22m[90m 48[2mms[22m[39m
+[90mstderr[2m | src/components/game/scriptquiz/__tests__/source-boundary.test.tsx[2m > [22m[2mScriptQuiz initial source boundary (SSR; mounted races verified separately)[2m > [22m[2mrenders an explicit supplied empty scope with a disabled start and no demo or writes[22m[39m
+Warning: Received `true` for a non-boolean attribute `jsx`.
+
+If you want to write it to the DOM, pass a string instead: jsx="true" or jsx={value.toString()}.
+    at style
+    at div
+    at ScriptQuizSession (D:\workspace\vocaflow-scriptquiz-modifiers\apps\web\src\components\game\scriptquiz\ScriptQuiz.tsx:69:30)
+    at ScriptQuiz (D:\workspace\vocaflow-scriptquiz-modifiers\apps\web\src\components\game\scriptquiz\ScriptQuiz.tsx:52:48)
+
+ [32m✓[39m src/components/game/scriptquiz/__tests__/result-screen.test.tsx [2m ([22m[2m4 tests[22m[2m)[22m[90m 64[2mms[22m[39m
+ [32m✓[39m src/lib/scriptquiz/__tests__/hub-state.test.ts [2m ([22m[2m3 tests[22m[2m)[22m[90m 7[2mms[22m[39m
+ [32m✓[39m src/components/game/scriptquiz/__tests__/next-key-scope.test.ts [2m ([22m[2m4 tests[22m[2m)[22m[90m 15[2mms[22m[39m
+[90mstderr[2m | src/components/game/scriptquiz/__tests__/viewer-bound.test.tsx[2m > [22m[2mexplicit ScriptQuiz viewer initial visibility[2m > [22m[2mconfirmed explicit null retains the sample start behavior[22m[39m
+Warning: Received `true` for a non-boolean attribute `jsx`.
+
+If you want to write it to the DOM, pass a string instead: jsx="true" or jsx={value.toString()}.
+    at style
+    at div
+    at ScriptQuizSession (D:\workspace\vocaflow-scriptquiz-modifiers\apps\web\src\components\game\scriptquiz\ScriptQuiz.tsx:69:30)
+    at ScriptQuiz (D:\workspace\vocaflow-scriptquiz-modifiers\apps\web\src\components\game\scriptquiz\ScriptQuiz.tsx:52:48)
+
+ [32m✓[39m src/components/game/scriptquiz/__tests__/viewer-bound.test.tsx [2m ([22m[2m4 tests[22m[2m)[22m[90m 68[2mms[22m[39m
+ [32m✓[39m src/lib/scriptquiz/__tests__/quiz-session-text-read.test.ts [2m ([22m[2m4 tests[22m[2m)[22m[90m 10[2mms[22m[39m
+ [32m✓[39m src/components/game/scriptquiz/__tests__/ox-symbol.test.tsx [2m ([22m[2m6 tests[22m[2m)[22m[90m 18[2mms[22m[39m
+ [32m✓[39m src/lib/scriptquiz/__tests__/reader-anchor-exact-first.test.ts [2m ([22m[2m3 tests[22m[2m)[22m[90m 11[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m23 passed[39m[22m[90m (23)[39m
+[2m      Tests [22m [1m[32m181 passed[39m[22m[2m | [22m[33m1 skipped[39m[90m (182)[39m
+[2m   Start at [22m 21:15:59
+[2m   Duration [22m 123.25s[2m (transform 1.79s, setup 3ms, collect 15.20s, tests 83.35s, environment 12ms, prepare 11.67s)[22m
+
