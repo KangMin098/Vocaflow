@@ -92,6 +92,43 @@ export default function WordBlitzPage() {
     return <WordBlitzLoading message="단어 불러오는 중..." />;
   }
 
+  // 단어 읽기 실패 — 「단어장이 비었다」는 맛보기 판으로 덮지 않는다. 수동 재시도(자동 재시도 없음) + 기존 단어장 길.
+  if (scope.readFailed) {
+    return (
+      <main
+        className="flex h-screen w-screen flex-col items-center justify-center gap-4 px-6 text-center"
+        style={{ background: 'var(--bg2)', color: 'var(--t1)' }}
+      >
+        <div role="alert" className="flex max-w-md flex-col items-center gap-2">
+          <h1 className="break-keep font-editorial text-[16px] font-[700]" style={{ color: 'var(--t1)' }}>
+            {scope.kind === 'explicit' ? '이 자료의 단어를 불러오지 못했어요' : '복습 단어를 불러오지 못했어요'}
+          </h1>
+          <p className="break-keep font-body text-[13px]" style={{ color: 'var(--t2)' }}>
+            연결이 불안정했을 수 있어요. 단어장은 그대로 있어요 — 다시 불러오거나 단어장으로 이동하세요.
+          </p>
+        </div>
+        <div className="flex flex-wrap items-center justify-center gap-3">
+          <button
+            type="button"
+            onClick={() => scope.retry?.()}
+            className="min-h-[44px] rounded-[var(--r-md)] px-5 py-3 font-display text-[13px] font-[800] transition-[filter,transform] duration-150 hover:brightness-110 active:scale-[.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--combo)] focus-visible:ring-offset-2"
+            style={{ background: 'var(--combo)', color: 'var(--ti)' }}
+          >
+            다시 불러오기
+          </button>
+          <button
+            type="button"
+            onClick={() => router.push(resolveSessionReturnHref(scope.from, scope.text, '/wordvault'))}
+            className="min-h-[44px] rounded-[var(--r-md)] border px-5 py-3 font-display text-[13px] font-[800] transition-[filter,transform] duration-150 hover:brightness-110 active:scale-[.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--combo)] focus-visible:ring-offset-2"
+            style={{ borderColor: 'var(--b1)', color: 'var(--t1)' }}
+          >
+            내 단어장으로
+          </button>
+        </div>
+      </main>
+    );
+  }
+
   // ?set=/?text= 로 명시 진입했는데 그 자료에 단어가 없음 — 다른 단어로 바꿔치지 않고 안내.
   if (scope.insufficient) {
     return (

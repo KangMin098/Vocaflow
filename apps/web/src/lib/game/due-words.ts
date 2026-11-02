@@ -29,12 +29,17 @@ export interface DueWordsResult {
    * `vocabularies` head count 를 따로 센다.
    */
   total: number
+  /**
+   * 읽기 자체가 실패했다(`{ error }`). 빈 단어장(성공 · 0행)과 구분한다 — 실패를 「단어가 없다」로
+   * 말하면 거짓 안내가 된다. 성공이면 생략(기존 호출부 호환). 던진 예외는 그대로 호출부로 간다.
+   */
+  failed?: true
 }
 
 /**
  * 사용자 vocabularies 의 복습 임박 단어 → 게임 Word[].
  * meaning 이 빈 단어는 어떤 게임에서도 문제로 못 쓰므로 제외.
- * 실패(비로그인·네트워크)는 빈 배열 — 호출부가 맛보기 풀로 degrade.
+ * 읽기 오류는 빈 배열 + `failed: true` — 호출부가 「비었다」와 「못 읽었다」를 가른다.
  */
 export async function fetchDueGameWords(
   client: SupabaseClient,
@@ -50,7 +55,7 @@ export async function fetchDueGameWords(
     .order('next_review_at', { ascending: true, nullsFirst: true })
     .order('created_at', { ascending: true })
     .limit(limit)
-  if (error) return { words: [], total: 0 }
+  if (error) return { words: [], total: 0, failed: true }
 
   const rows = (data ?? []) as Array<{
     word: string

@@ -1,0 +1,16 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+◇ injected env (0) from ..\..\.env.local // tip: ⌘ suppress logs { quiet: true }
+◇ injected env (0) from .env.local // tip: ⌘ multiple files { path: ['.env.local', '.env'] }
+
+[7m[1m[36m RUN [39m[22m[27m [36mv1.6.1[39m [90mD:/workspace/vocaflow-wordblitz-read/apps/web[39m
+
+ [32m✓[39m src/app/(app)/play/wordblitz/__tests__/due-read-failure.test.ts [2m ([22m[2m16 tests[22m[2m)[22m[33m 5339[2mms[22m[39m
+ [32m✓[39m src/lib/game/__tests__/word-scope-scaffold-regression.test.ts [2m ([22m[2m6 tests[22m[2m)[22m[33m 1948[2mms[22m[39m
+ [32m✓[39m src/lib/game/__tests__/word-scope-scaffold-breadcrumb.test.ts [2m ([22m[2m3 tests[22m[2m)[22m[33m 1766[2mms[22m[39m
+ [32m✓[39m src/lib/game/__tests__/scope-resource-demo-label.test.ts [2m ([22m[2m3 tests[22m[2m)[22m[90m 3[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m4 passed[39m[22m[90m (4)[39m
+[2m      Tests [22m [1m[32m28 passed[39m[22m[90m (28)[39m
+[2m   Start at [22m 16:26:42
+[2m   Duration [22m 11.51s[2m (transform 72ms, setup 0ms, collect 975ms, tests 9.06s, environment 1ms, prepare 501ms)[22m
+
