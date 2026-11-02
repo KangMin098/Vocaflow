@@ -1,0 +1,29 @@
+ok  input hash snapshot
+ok  input hash inquiry
+ok  input hash usability_plan
+ok  observer binds same plan hash
+ok  snapshot answer/item binding
+ok  passage sha
+ok  analysis v5 verified units_hash
+ok  source link m1
+ok  source link m2
+ok  front has 3 options (plan §4)
+ok  key is one front option
+ok  every non-key has a failure reason
+ok  alternatives fail for scope/negation reason
+ok  front lacks "key"
+ok  front lacks "rationale"
+ok  front lacks "answer"
+ok  front lacks "meaning_id"
+ok  front lacks "source_unit"
+ok  front lacks "sentences"
+ok  front lacks "m1"
+ok  front lacks "m2"
+ok  front lacks "m3"
+ok  front lacks "REVIEW"
+ok  front lacks "정답"
+ok  front shares no 12-char span with review/source text
+ok  data NOT_RUN, no records
+ok  observer covers 5 tasks
+ok  non-scoring and invalid-help present
+PASS

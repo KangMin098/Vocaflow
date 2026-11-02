@@ -1,0 +1,52 @@
+{
+  "schema": "j-observer-instrument/v1",
+  "status": "DRAFT_OFFLINE_NOT_APPROVED_STUDY",
+  "data_collection": "NOT_RUN",
+  "binds": { "usability_plan_sha256": "4f80c9d5e55efc75c8c16357975ad95be5fee91da4a61ad8994319fbdbb7afe6", "tasks_section": "§3 과제 1~5" },
+  "session_fields": {
+    "session_code": { "type": "string", "note": "익명 코드, 개인정보 금지" },
+    "candidate_order": { "enum": ["ABC", "ACB", "BAC", "BCA", "CAB", "CBA"] },
+    "first_candidate": { "enum": ["A", "B", "C"] },
+    "viewport": { "enum": ["1280x900", "1440x900"] },
+    "state_cleared_before_start": { "enum": ["yes", "no"] },
+    "prior_exposure_2026_34": { "enum": ["yes", "no", "unsure"], "note": "yes/unsure 는 1차 분석 제외 표시" },
+    "keyboard_only_subgroup": { "enum": ["yes", "no"] }
+  },
+  "per_task_fields": {
+    "task_id": { "enum": [1, 2, 3, 4, 5] },
+    "outcome": { "enum": ["completed", "abandoned", "not_attempted"] },
+    "stall_30s_count": { "type": "integer_observed" },
+    "immediate_undo_count": { "type": "integer_observed" },
+    "pane_switch_count": { "type": "integer_observed", "note": "원문↔선지/도구 전환" },
+    "return_to_position_used": { "type": "integer_observed" },
+    "keyboard_blocked": { "enum": ["yes", "no", "not_applicable"] },
+    "help_requested": { "enum": ["none", "procedural", "content"] },
+    "help_given": { "enum": ["none", "procedural_script_only", "content_or_hint"] },
+    "record_validity": { "enum": ["valid", "invalid_help", "invalid_procedure"] },
+    "observer_note_code": { "enum": ["none", "ui_not_found", "misread_instruction", "technical_error", "other"] }
+  },
+  "task_specific_closed_values": {
+    "task3": { "choice1_judgement": ["맞을 것 같다", "아닐 것 같다", "모르겠다", "NO_RESPONSE"], "choice3_judgement": ["맞을 것 같다", "아닐 것 같다", "모르겠다", "NO_RESPONSE"] },
+    "task4": { "linked_includes_sentences_6_7": ["yes", "no", "NO_RESPONSE"] },
+    "task5": { "reveal_opened": ["yes", "no"], "judgement_changed_after_reveal": ["yes", "no", "not_applicable"] },
+    "condition_probe": { "response": ["A", "B", "C", "NO_RESPONSE"], "ref": "probe.json front" }
+  },
+  "non_scoring_conditions": [
+    "모든 기록은 프로토타입 로컬 기록 파일에만 둔다 — 학습 기록·숙달·점수·funnel_events 에 넣지 않는다",
+    "탐색·클릭·공개 열람은 이해나 숙달로 산입하지 않는다",
+    "자유서술·관찰자 메모는 채점하지 않는다",
+    "정답 공개를 먼저 고른 참가자도 정상 경로로 기록한다"
+  ],
+  "invalid_help_conditions": [
+    "관찰자가 정답 번호·근거 문장 번호·cannot/If 위치를 말하거나 가리킨 경우 → 해당 과제와 이후 과제 invalid_help",
+    "관찰자가 선지·조건 확인 문항 보기의 의미를 풀어 준 경우 → invalid_help",
+    "표준 안내문 밖의 절차 설명이 판단 내용에 닿은 경우 → invalid_help",
+    "허용 도움: 안내문 재낭독, 기술 오류 복구, 화면 위치 재안내(내용 언급 없이)만 procedural_script_only"
+  ],
+  "neutrality_rules": [
+    "관찰 가능한 행동만 기록하고 의도·이해를 추정해 적지 않는다",
+    "관찰자는 반응에 긍정·부정 피드백을 주지 않는다"
+  ],
+  "records": [],
+  "not_included": ["표본 크기·구간·효과 기준 결정(계획 문서 범위 밖 수치 추가 없음)", "모집·동의 절차", "실행·분석"]
+}
