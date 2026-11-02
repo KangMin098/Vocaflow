@@ -1,7 +1,8 @@
 // apps/web/src/lib/game/__tests__/scaffold-record-failure.test.tsx
 //
 // T-0430 — 아케이드 공용 스캐폴드(GamePlayScaffold)는 단어별 저장 **실패**(ok:false · 거부)를 조용히 버리지 않는다.
-//   로그인한 주인의 유효한 판에서 실패하면 기존 결합 고지(role=status)에 「N개는 저장하지 못해 복습 일정에 반영되지 않았어요」.
+//   로그인한 주인의 유효한 판에서 실패하면 기존 결합 고지(role=status)에 「N개는 저장 결과를 확인하지 못했어요 · 복습 일정에 반영됐는지 알 수 없어요」.
+//   F01(독립 리뷰) — 응답만 잃었을 수 있으므로 「반영되지 않았어요」 · 「저장하지 못해」(없음 단정) · 「저장했어요」(확정) 를 말하지 않는다.
 //   세지 않는 것: identity-changed(계정 경계가 따로 다룸) · 주인 없음(손님 맛보기 — 「로그인이 필요합니다」가 정상) ·
 //   판이 무효가 된 뒤의 늦은 결과. 다시 시도하지 않는다. 승격 · not-mine 고지는 그대로.
 // 실제 play-scaffold.tsx 를 chromium 에 마운트한다. 이중: 단어 스코프 · 세션 기록기(결과 약속을 시험이 끝낸다) · 브리핑 ·
@@ -149,7 +150,12 @@ async function settle(word: string, how: { value?: unknown; reject?: string }) {
   await tick()
 }
 const notice = async () => { const l = page.getByRole('status'); return (await l.count()) ? (await l.first().innerText()).trim() : null }
-const FAIL = (n: number) => `${n}개는 저장하지 못해 복습 일정에 반영되지 않았어요`
+const FAIL = (n: number) => `${n}개는 저장 결과를 확인하지 못했어요 · 복습 일정에 반영됐는지 알 수 없어요`
+/** F01 반례 — 결과를 모르는데 확정(저장됨) · 부재(반영 안 됨 · 저장 못 함)를 단정하는 문구 */
+const assertNeutral = (text: string | null) => {
+  expect(text).not.toBeNull()
+  for (const banned of ['반영되지 않았', '저장하지 못해', '저장했어요', '저장됐어요', '반영됐어요']) expect(text).not.toContain(banned)
+}
 const UPDATE_FAILED = { value: { ok: false, error: 'update failed' } }
 
 beforeEach(() => {
@@ -159,12 +165,13 @@ beforeEach(() => {
 })
 
 describe('저장 실패는 조용히 버려지지 않는다', () => {
-  it('ok:false → 고지 「1개는 저장하지 못해」', async () => {
+  it('ok:false → 중립 고지 「1개는 저장 결과를 확인하지 못했어요」', async () => {
     await open()
     expect(await notice()).toBeNull()
     await answer('harbor')
     await settle('harbor', UPDATE_FAILED)
     expect(await notice()).toBe(FAIL(1))
+    assertNeutral(await notice())
   })
 
   it('거부(reject) → 같은 고지 · 처리 안 된 거부 없음', async () => {
@@ -172,6 +179,7 @@ describe('저장 실패는 조용히 버려지지 않는다', () => {
     await answer('lantern', false)
     await settle('lantern', { reject: 'network down' })
     expect(await notice()).toBe(FAIL(1))
+    assertNeutral(await notice())
     expect(errors).toEqual([])
   })
 

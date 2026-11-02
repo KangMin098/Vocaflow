@@ -210,7 +210,8 @@ export function CouplingNotice({ promoted, notMine, failed = 0 }: { promoted: nu
   const parts: string[] = [];
   if (promoted > 0) parts.push(`${promoted}개를 내 단어장에 담았어요 · 이제 복습에도 나옵니다`);
   if (notMine > 0) parts.push(`${notMine}개는 아직 내 단어가 아니어서 복습 일정에는 반영되지 않아요`);
-  if (failed > 0) parts.push(`${failed}개는 저장하지 못해 복습 일정에 반영되지 않았어요`);
+  // T-0430 F01 — 기록기가 거부 · ok:false 를 돌려줘도 서버가 이미 썼는데 응답만 잃었을 수 있다. 「반영되지 않았다」 · 「저장됐다」 어느 쪽도 단정하지 않는다.
+  if (failed > 0) parts.push(`${failed}개는 저장 결과를 확인하지 못했어요 · 복습 일정에 반영됐는지 알 수 없어요`);
 
   return (
     <p
