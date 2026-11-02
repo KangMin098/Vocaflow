@@ -1,0 +1,86 @@
+{
+  "task": "T-0394",
+  "type": "ui",
+  "doubles": [
+    "next/navigation+next/link history router",
+    "StoryAuthSource user-a",
+    "readDictationSessionDetail",
+    "supabase createClient",
+    "useNextAction/NextActionCard null"
+  ],
+  "not_run": [
+    "live Auth/DB",
+    "mobile",
+    "human/learning effect"
+  ],
+  "css": "globals.css + tailwind.config.ts compiled",
+  "rows": [
+    {
+      "width": 1280,
+      "linkTabs": 1,
+      "link": {
+        "focused": true,
+        "focusVisible": true,
+        "ringVisible": true,
+        "outline": "solid 2px rgba(0, 0, 0, 0)",
+        "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 2px, rgb(15, 37, 64) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+        "width": 88.3,
+        "height": 44,
+        "overflowX": 0
+      },
+      "vaultUrl": "/wordvault/browse?q=drought&from=%2Fdictate%2Fresults%3FsessionId%3Dsess-a%26from%3D%252Ftext%252Ft1%253Fmode%253Dread",
+      "closeTabs": 2,
+      "close": {
+        "focused": true,
+        "focusVisible": true,
+        "ringVisible": true,
+        "outline": "solid 2px rgba(0, 0, 0, 0)",
+        "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 1px, rgb(15, 37, 64) 0px 0px 0px 3px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+        "width": 44,
+        "height": 44,
+        "overflowX": 0
+      },
+      "closeHref": "/dictate/results?sessionId=sess-a&from=%2Ftext%2Ft1%3Fmode%3Dread",
+      "errors": [],
+      "pass": true,
+      "shots": [
+        "ui-1280-results-link-focus.png",
+        "ui-1280-sessionframe-close-focus.png"
+      ]
+    },
+    {
+      "width": 1440,
+      "linkTabs": 1,
+      "link": {
+        "focused": true,
+        "focusVisible": true,
+        "ringVisible": true,
+        "outline": "solid 2px rgba(0, 0, 0, 0)",
+        "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 2px, rgb(15, 37, 64) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+        "width": 88.3,
+        "height": 44,
+        "overflowX": 0
+      },
+      "vaultUrl": "/wordvault/browse?q=drought&from=%2Fdictate%2Fresults%3FsessionId%3Dsess-a%26from%3D%252Ftext%252Ft1%253Fmode%253Dread",
+      "closeTabs": 2,
+      "close": {
+        "focused": true,
+        "focusVisible": true,
+        "ringVisible": true,
+        "outline": "solid 2px rgba(0, 0, 0, 0)",
+        "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 1px, rgb(15, 37, 64) 0px 0px 0px 3px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+        "width": 44,
+        "height": 44,
+        "overflowX": 0
+      },
+      "closeHref": "/dictate/results?sessionId=sess-a&from=%2Ftext%2Ft1%3Fmode%3Dread",
+      "errors": [],
+      "pass": true,
+      "shots": [
+        "ui-1440-results-link-focus.png",
+        "ui-1440-sessionframe-close-focus.png"
+      ]
+    }
+  ],
+  "pass": true
+}
