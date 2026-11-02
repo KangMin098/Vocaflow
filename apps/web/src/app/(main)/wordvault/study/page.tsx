@@ -43,6 +43,13 @@ interface PageProps {
 }
 
 export default async function WordVaultStudyPage({ searchParams }: PageProps) {
+  const parsed = parseStudyFilter(searchParams.filter, searchParams.q, searchParams.level)
+  const rawFrom = typeof searchParams.from === 'string' ? searchParams.from : undefined
+  const safeFrom = sanitizeInternalPath(rawFrom)
+
+  // 다시 열기 · 로그인 복귀 주소 — 검증한 값만 싣는다(uid 없음). 로그인 조회 실패 화면도 같은 범위로 다시 연다(T-0415).
+  const reopenHref = studyReopenHref(parsed, searchParams.filter, searchParams.level, safeFrom)
+
   const supabase = await createClient()
   // 로그인 조회 **실패**는 「로그인 안 됨」이 아니다 — 로그인 폼으로 보내면 로그인한 학습자가 쫓겨나고 고른 범위도 잃는다(T-0405 와 같은 판정).
   // 세션이 없을 뿐(AuthSessionMissingError)이면 기존 비로그인 흐름. 그 밖의 오류 · 예외는 누구인지 모르는 것 —
@@ -51,22 +58,15 @@ export default async function WordVaultStudyPage({ searchParams }: PageProps) {
   try {
     identity = await supabase.auth.getUser()
   } catch {
-    return <WordVaultStudyClient words={[]} loadFailed />
+    return <WordVaultStudyClient words={[]} loadFailed reopenHref={reopenHref} />
   }
   const {
     data: { user },
     error: authError,
   } = identity
   if (authError && authError.name !== 'AuthSessionMissingError') {
-    return <WordVaultStudyClient words={[]} loadFailed />
+    return <WordVaultStudyClient words={[]} loadFailed reopenHref={reopenHref} />
   }
-
-  const parsed = parseStudyFilter(searchParams.filter, searchParams.q, searchParams.level)
-  const rawFrom = typeof searchParams.from === 'string' ? searchParams.from : undefined
-  const safeFrom = sanitizeInternalPath(rawFrom)
-
-  // 다시 열기 · 로그인 복귀 주소 — 검증한 값만 싣는다(uid 없음).
-  const reopenHref = studyReopenHref(parsed, searchParams.filter, searchParams.level, safeFrom)
 
   if (!user) {
     // 로그인 후에도 같은 묶음으로 돌아오게 — 필터를 잃으면 전체 세션이 열린다.

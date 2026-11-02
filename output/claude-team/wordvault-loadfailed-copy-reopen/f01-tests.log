@@ -1,0 +1,16 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+◇ injected env (0) from ..\..\.env.local // tip: ◈ encrypted .env [www.dotenvx.com]
+◇ injected env (0) from .env.local // tip: ⌘ multiple files { path: ['.env.local', '.env'] }
+
+[7m[1m[36m RUN [39m[22m[27m [36mv1.6.1[39m [90mD:/workspace/vocaflow-wv-loadfailed/apps/web[39m
+
+ [32m✓[39m src/app/(main)/wordvault/review/__tests__/review-auth-read.test.tsx [2m ([22m[2m9 tests[22m[2m)[22m[90m 10[2mms[22m[39m
+ [32m✓[39m src/components/wordvault/__tests__/study-client-loadfailed.test.tsx [2m ([22m[2m10 tests[22m[2m)[22m[90m 14[2mms[22m[39m
+ [32m✓[39m src/app/(main)/wordvault/study/__tests__/study-auth-read.test.tsx [2m ([22m[2m7 tests[22m[2m)[22m[90m 6[2mms[22m[39m
+ [32m✓[39m src/app/(main)/wordvault/study/__tests__/article-recall-context-page.test.tsx [2m ([22m[2m11 tests[22m[2m)[22m[90m 5[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m4 passed[39m[22m[90m (4)[39m
+[2m      Tests [22m [1m[32m37 passed[39m[22m[90m (37)[39m
+[2m   Start at [22m 16:18:46
+[2m   Duration [22m 3.01s[2m (transform 575ms, setup 1ms, collect 1.32s, tests 35ms, environment 1ms, prepare 583ms)[22m
+
