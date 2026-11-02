@@ -1,0 +1,203 @@
+▶ source preflight (file-only)
+  ✔ pinned interface + proposal, app unfrozen → BLOCKED_SOURCE (app part only) (1.7167ms)
+  ✔ T-0503 frozen pin 5082d627: git-show bytes match every pinned file and contain the 3 RPC names + schema → SOURCES_PINNED (651.8166ms)
+  ✔ a frozen app pin with matching hashes is the only way to SOURCES_PINNED (0.3784ms)
+  ✔ missing / modified / malformed interface or proposal → BLOCKED_SOURCE (0.3632ms)
+  ✔ guards helpers load only on exact bytes (1.8359ms)
+✔ source preflight (file-only) (657.2321ms)
+▶ synthetic journey verifier
+  ✔ valid goal/revision → attempt_id == receipt.attemptId → same read identity → repeated read 0 writes (0.7037ms)
+  ✔ mismatched receipt id / foreign read id / read identity mismatch → FAIL (0.9161ms)
+  ✔ unknown submission outcome is UNKNOWN_OUTCOME (never ok); follow-up after it is flagged; known SQL rejection stays distinct (1.5753ms)
+  ✔ missing RPC (not installed or unknown name) → MISSING_RPC (0.3249ms)
+  ✔ invented answer index on a correct response → FAIL (0.2789ms)
+  ✔ automatic retry, unbound fallback and alternate goal → FAIL (0.2919ms)
+  ✔ repeated read that writes, missing repeated read, wrong choice conversion, malformed input → FAIL (0.2537ms)
+✔ synthetic journey verifier (4.9064ms)
+▶ journey order and write-counter evidence (T-0506 R2 · F01 · F02)
+  ✖ F01 goal selection after submit → FAIL (1.1095ms)
+  ✖ F01 read before submit (supplied id never inferred as received) → FAIL (0.2649ms)
+  ✖ F02 missing counter → FAIL (no NaN proof of zero writes) (0.2393ms)
+  ✖ F02 string counter → FAIL (0.1681ms)
+  ✖ F02 negative / fractional counter → FAIL (3.1053ms)
+  ✔ F02 decreasing counter across a read → FAIL (0.108ms)
+  ✖ F02 a read without its own before/after snapshot → FAIL (final total alone is not proof) (0.1854ms)
+  ✖ F02 a write inside one read that the end-to-end total masks → FAIL (0.3127ms)
+  ✔ the corrected fixture itself is still SYNTHETIC_JOURNEY_OK (0.1217ms)
+✖ journey order and write-counter evidence (T-0506 R2 · F01 · F02) (6.412ms)
+▶ CLI and offline guard
+  ✔ CLI with the synthetic file exits 0 (all sources PINNED, synthetic journey ok) and masks ids (356.7204ms)
+  ✔ no network/Auth/DB client or execute mode in the preflight sources (2.0186ms)
+✔ CLI and offline guard (358.9663ms)
+ℹ tests 23
+ℹ suites 4
+ℹ pass 16
+ℹ fail 7
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1138.9528
+
+✖ failing tests:
+
+test at scripts\qa\r0-article-goal-receipt-preflight\preflight.test.mjs:126:3
+✖ F01 goal selection after submit → FAIL (1.1095ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'SYNTHETIC_JOURNEY_OK'
+  - 'FAIL'
+  
+      at TestContext.<anonymous> (file:///D:/workspace/vocaflow-core3-preflight/scripts/qa/r0-article-goal-receipt-preflight/preflight.test.mjs:129:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.start (node:internal/test_runner/test:1262:17)
+      at node:internal/test_runner/test:1903:71
+      at node:internal/per_context/primordials:504:82
+      at new Promise (<anonymous>)
+      at new SafePromise (node:internal/per_context/primordials:478:3)
+      at node:internal/per_context/primordials:504:9
+      at Array.map (<anonymous>) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'SYNTHETIC_JOURNEY_OK',
+    expected: 'FAIL',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at scripts\qa\r0-article-goal-receipt-preflight\preflight.test.mjs:131:3
+✖ F01 read before submit (supplied id never inferred as received) → FAIL (0.2649ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'SYNTHETIC_JOURNEY_OK'
+  - 'FAIL'
+  
+      at TestContext.<anonymous> (file:///D:/workspace/vocaflow-core3-preflight/scripts/qa/r0-article-goal-receipt-preflight/preflight.test.mjs:134:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Suite.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Promise.all (index 0)
+      at async Suite.run (node:internal/test_runner/test:1905:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'SYNTHETIC_JOURNEY_OK',
+    expected: 'FAIL',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at scripts\qa\r0-article-goal-receipt-preflight\preflight.test.mjs:136:3
+✖ F02 missing counter → FAIL (no NaN proof of zero writes) (0.2393ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'SYNTHETIC_JOURNEY_OK'
+  - 'FAIL'
+  
+      at TestContext.<anonymous> (file:///D:/workspace/vocaflow-core3-preflight/scripts/qa/r0-article-goal-receipt-preflight/preflight.test.mjs:139:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Suite.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'SYNTHETIC_JOURNEY_OK',
+    expected: 'FAIL',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at scripts\qa\r0-article-goal-receipt-preflight\preflight.test.mjs:141:3
+✖ F02 string counter → FAIL (0.1681ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'SYNTHETIC_JOURNEY_OK'
+  - 'FAIL'
+  
+      at TestContext.<anonymous> (file:///D:/workspace/vocaflow-core3-preflight/scripts/qa/r0-article-goal-receipt-preflight/preflight.test.mjs:144:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Suite.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'SYNTHETIC_JOURNEY_OK',
+    expected: 'FAIL',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at scripts\qa\r0-article-goal-receipt-preflight\preflight.test.mjs:146:3
+✖ F02 negative / fractional counter → FAIL (3.1053ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(verifyJourney(e).problems.includes('write_counter_invalid'))
+  
+      at TestContext.<anonymous> (file:///D:/workspace/vocaflow-core3-preflight/scripts/qa/r0-article-goal-receipt-preflight/preflight.test.mjs:148:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Suite.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at scripts\qa\r0-article-goal-receipt-preflight\preflight.test.mjs:156:3
+✖ F02 a read without its own before/after snapshot → FAIL (final total alone is not proof) (0.1854ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'SYNTHETIC_JOURNEY_OK'
+  - 'FAIL'
+  
+      at TestContext.<anonymous> (file:///D:/workspace/vocaflow-core3-preflight/scripts/qa/r0-article-goal-receipt-preflight/preflight.test.mjs:159:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Suite.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'SYNTHETIC_JOURNEY_OK',
+    expected: 'FAIL',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at scripts\qa\r0-article-goal-receipt-preflight\preflight.test.mjs:161:3
+✖ F02 a write inside one read that the end-to-end total masks → FAIL (0.3127ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(verifyJourney(e).problems.includes('read_wrote_rows'))
+  
+      at TestContext.<anonymous> (file:///D:/workspace/vocaflow-core3-preflight/scripts/qa/r0-article-goal-receipt-preflight/preflight.test.mjs:163:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Suite.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

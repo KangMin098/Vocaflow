@@ -1,0 +1,39 @@
+[
+  { "kind": "select_goal", "goalId": "goal-synth-1", "revision": 2 },
+  { "kind": "writes", "attempts": 10, "goalUpdates": 4, "receipts": 3 },
+  {
+    "kind": "call",
+    "rpc": "submit_article_practice_with_goal_receipted",
+    "args": { "p_article_id": "article-synth", "p_text_id": "text-synth", "p_item_id": "item-synth", "p_choice": 5,
+              "p_presented": { "stem_ko": "합성 발문", "choices": ["c1", "c2", "c3", "c4", "c5"] },
+              "p_goal_id": "goal-synth-1", "p_goal_revision": 2 },
+    "outcome": { "type": "ok", "result": {
+      "correct": false, "attempt_id": "attempt-synth-1",
+      "answer_key": { "answer": 2, "explanation_ko": "합성 해설" },
+      "goal": { "goalId": "goal-synth-1", "revision": 2 },
+      "receipt": { "attemptId": "attempt-synth-1" } } }
+  },
+  { "kind": "writes", "attempts": 11, "goalUpdates": 5, "receipts": 4 },
+  {
+    "kind": "call", "rpc": "get_article_practice_receipt", "args": { "p_attempt_id": "attempt-synth-1" },
+    "outcome": { "type": "ok", "result": {
+      "schema": "vocaflow.article-practice-receipt/1", "state": "ready", "attemptId": "attempt-synth-1",
+      "capturedAt": "2026-11-02T09:00:00Z", "itemType": "title", "articleId": "article-synth",
+      "presentation": { "stem_ko": "합성 발문", "choices": ["c1", "c2", "c3", "c4", "c5"] },
+      "submittedChoiceIndex": 4, "correct": false,
+      "returned": { "answerIndex": 1, "explanation_ko": "합성 해설" },
+      "feedbackRevisionId": "rev-synth", "currentFeedbackChanged": false } }
+  },
+  { "kind": "writes", "attempts": 11, "goalUpdates": 5, "receipts": 4 },
+  {
+    "kind": "call", "rpc": "get_article_practice_receipt", "args": { "p_attempt_id": "attempt-synth-1" },
+    "outcome": { "type": "ok", "result": {
+      "schema": "vocaflow.article-practice-receipt/1", "state": "ready", "attemptId": "attempt-synth-1",
+      "capturedAt": "2026-11-02T09:00:00Z", "itemType": "title", "articleId": "article-synth",
+      "presentation": { "stem_ko": "합성 발문", "choices": ["c1", "c2", "c3", "c4", "c5"] },
+      "submittedChoiceIndex": 4, "correct": false,
+      "returned": { "answerIndex": 1, "explanation_ko": "합성 해설" },
+      "feedbackRevisionId": "rev-synth", "currentFeedbackChanged": false } }
+  },
+  { "kind": "writes", "attempts": 11, "goalUpdates": 5, "receipts": 4 }
+]
