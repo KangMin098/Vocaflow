@@ -21,6 +21,23 @@
 > 복구 `_pending_lcp_story_s3_quarantine.sql`(SHA-256 `a9e7258907f6c0afeb564b8d2bc312f7ad7398588fa7a11357cd1be0ac74f016` · RPC 16개 실행 회수 · 이력 보존). 복구 적용도 SQL 전문·SHA·영향·복구의 사용자 승인을 지킨다. MCP 쓰기 또는 main-serving 의 승인형 러너를 쓸 수 있다.
 > **공유 DB 적용 완료** — 2026-10-25 09:44:50 UTC, MCP 원장 `20261025094450`, 저장된 SQL SHA-256이 승인본과 동일하다. 사후 검사 15/15 · 원본 5표 행/정의 지문 10/10 불변 · Story 표 12개 초기 행 0. 러너의 고정 버전도 실제 원장에 맞췄다. SQL 머리말의 보류 표시는 승인 당시 바이트를 보존한 역사적 표기다. 결정 · 실측: [S3_DB_AUDIT](lcp-story/S3_DB_AUDIT.md) · 계약: [LCP_STORY §15](LCP_STORY.md).
 
+> **승인·적용 완료 R0 연습→목표 결속 + 기사 연습 피드백 영수증**(2026-11-02, T-0424 · T-0502 · 저장소 기록 T-0507)
+> - 사용자 승인 SQL 을 MCP `apply_migration` 으로 dev 에 적용했다. 다시 실행하지 않는다. 저장 사본은 원장 statements 원문과 바이트 동일(md5 대조)이다.
+>   - 원장 **`20261102131541`** `r0_practice_goal_binding_t0424` — `supabase/migrations/20261102131541_r0_practice_goal_binding_t0424.sql` (T-0424 proposal.sql sha256 `7774980b…` 42–150행).
+>   - 원장 **`20261102131644`** `r0_article_feedback_receipt_t0502` — `supabase/migrations/20261102131644_r0_article_feedback_receipt_t0502.sql` (T-0502 proposal.sql sha256 `3a920eda…` 29–243행). T-0424 가 먼저다.
+> - `csat_item_attempts` 추가 열: `goal_id uuid NULL` · `goal_revision integer NULL`(기본값 없음 · 기존 행 NULL · 역채움 없음).
+>   - CHECK `csat_item_attempts_goal_pair`(둘 다 NULL 이거나 둘 다 값) · FK `csat_item_attempts_goal_revision_fkey` → `reading_goal_revision(goal_id, revision)` ON DELETE/UPDATE NO ACTION.
+>   - 트리거 `csat_item_attempts_goal_guard`: API 역할은 쌍을 넣거나 바꿀 수 없다. definer 코드만 NULL→같은 사용자 개정으로 한 번 설정. 결속된 행의 `user_id` 변경 금지.
+> - 새 표 `article_practice_receipt`(시도 1:1 비공개 영수증): PK `attempt_id` FK→`csat_item_attempts(id)` ON DELETE CASCADE · `user_id` FK→`auth.users` ON DELETE CASCADE · 문항/기사/글 FK 없음.
+>   - RLS 켬 · 정책 0 · public/anon/authenticated/service_role 표 권한 0(원표 직접 읽기·쓰기 불가). 트리거 `article_practice_receipt_immutable` 이 모든 UPDATE 거부(삭제는 cascade 만).
+>   - 저장: 서버 시각 · 보여 주고 채점한 제시문 · 제출 선택(0-based) · 정오 · 실제 반환된 answer_key 그대로 · 반환됐을 때만 정답 번호(0-based) · 해설 필드 따로 · 비공개 sha256 2개 · 불투명 `feedback_revision_id`.
+> - RPC(모두 SECURITY DEFINER · `search_path = public, pg_temp`):
+>   - `submit_article_practice_with_goal(uuid,uuid,uuid,int,uuid,int)` — 목표 개정 확인(`reading_goal:` 자문 잠금) 뒤 기존 4인자 submit 위임, 그 시도에 결속.
+>   - `submit_article_practice_receipted(uuid,uuid,uuid,int,jsonb)` · `submit_article_practice_with_goal_receipted(…,jsonb,uuid,int)` — 잠금 아래 제시문 재확인 → 기존 submit 위임 → 같은 트랜잭션 시도에만 영수증 1행. 실패 시 시도까지 롤백.
+>   - `get_article_practice_receipt(uuid)` — STABLE, 쓰기 없음. 남의 것·없는 것 동일하게 not_found · 계정 정지/권리 미확인 withheld · 영수증 없으면 legacy_summary.
+>   - EXECUTE: 위 4개는 authenticated 만. 내부 `article_practice_receipt_capture` · `article_practice_receipt_presentation` · 트리거 함수 2개는 어느 API 역할에도 없음.
+> - 비파괴 철회: `scripts/db/r0-practice-goal-binding/withdraw.sql` · `scripts/db/r0-article-feedback-receipt/withdraw.sql`(REVOKE 만, 행 보존). 계약: 두 디렉터리의 README · `INTERFACE.md`.
+
 > **승인·적용 완료 R0 읽기 목표 개정 원장**(2026-11-02, T-0380)
 > - 사용자 승인 SQL을 Root 가 MCP `apply_migration` 으로 dev 에 적용했다. 원장 **`20261101235535`** `r0_reading_goal_revision`, 저장 사본 `supabase/migrations/20261101235535_r0_reading_goal_revision.sql`, 적용 원문 sha256 `11ac5171…`. 다시 실행하지 않는다.
 > - `reading_goal_revision`
