@@ -127,7 +127,53 @@ export function TeacherClient({
   unavailable?: boolean
 }) {
   const router = useRouter()
-  const [pending, startTransition] = useTransition()
+  const [, startTransition] = useTransition()
+  // React 18 의 startTransition 은 async 콜백의 await 를 기다리지 않는다 — pending 이 응답 전에 풀려 버튼이 다시 켜졌다.
+  // 그래서 개설 · 참여마다 자기 진행 중 상태와 동기 잠금(ref)을 둔다. 응답이 정착할 때까지 잠기고, 자기 잠금만 푼다.
+  const [busy, setBusy] = useState<{ create: boolean; join: boolean }>({ create: false, join: false })
+  const lock = useRef<{ create: number | null; join: number | null }>({ create: null, join: null })
+  const opSeq = useRef(0)
+  const alive = useRef(true)
+  useEffect(() => {
+    alive.current = true
+    return () => {
+      alive.current = false
+    }
+  }, [])
+
+  /**
+   * 하나의 쓰기 요청 — 거부(네트워크 · 서버 오류)는 결과를 모르는 것으로 알린다(성공 · 실패 단정 없음 · 자동 재시도 없음).
+   * 화면이 사라진 뒤 도착한 응답은 버린다.
+   */
+  function run(kind: 'create' | 'join', call: () => Promise<{ ok: boolean; error?: string }>, onOk: () => void, fallback: string, unknown: string) {
+    if (lock.current[kind] !== null) return
+    const op = ++opSeq.current
+    lock.current[kind] = op
+    setBusy((b) => ({ ...b, [kind]: true }))
+    setError(null)
+    let p: Promise<{ ok: boolean; error?: string }>
+    try {
+      p = call()
+    } catch (e) {
+      p = Promise.reject(e)
+    }
+    p.then(
+      (res) => {
+        if (!alive.current) return
+        if (res.ok) {
+          onOk()
+          startTransition(() => router.refresh())
+        } else setError(res.error ?? fallback)
+      },
+      () => {
+        if (alive.current) setError(unknown)
+      },
+    ).finally(() => {
+      if (lock.current[kind] !== op) return
+      lock.current[kind] = null
+      if (alive.current) setBusy((b) => ({ ...b, [kind]: false }))
+    })
+  }
   const [name, setName] = useState('')
   const [code, setCode] = useState('')
   const [error, setError] = useState<string | null>(null)
@@ -137,25 +183,23 @@ export function TeacherClient({
   const hasStudents = classes.some((c) => c.member_count > 0)
 
   function handleCreate() {
-    setError(null)
-    startTransition(async () => {
-      const res = await createClass(name)
-      if (res.ok) {
-        setName('')
-        router.refresh()
-      } else setError(res.error ?? '개설에 실패했어요.')
-    })
+    run(
+      'create',
+      () => createClass(name),
+      () => setName(''),
+      '개설에 실패했어요.',
+      '개설 결과를 확인하지 못했어요. 클래스가 만들어졌을 수도 있으니, 다시 누르기 전에 새로고침해서 클래스 목록을 확인해 주세요.',
+    )
   }
 
   function handleJoin() {
-    setError(null)
-    startTransition(async () => {
-      const res = await joinClassByCode(code)
-      if (res.ok) {
-        setCode('')
-        router.refresh()
-      } else setError(res.error ?? '참여에 실패했어요.')
-    })
+    run(
+      'join',
+      () => joinClassByCode(code),
+      () => setCode(''),
+      '참여에 실패했어요.',
+      '참여 결과를 확인하지 못했어요. 이미 참여됐을 수도 있으니, 다시 누르기 전에 새로고침해서 참여 중인 클래스를 확인해 주세요.',
+    )
   }
 
   /**
@@ -202,7 +246,7 @@ export function TeacherClient({
       )}
 
       {error && (
-        <p role="alert" className="font-body text-[13px] text-[var(--error-ink)]">
+        <p role="alert" className="break-keep font-body text-[13px] text-[var(--error-ink)]">
           {error}
         </p>
       )}
@@ -220,11 +264,16 @@ export function TeacherClient({
           />
           <button
             type="button"
-            onClick={handleCreate}
-            disabled={!name.trim() || pending}
-            className="inline-flex h-11 items-center justify-center gap-2 rounded-[var(--r-md)] bg-[var(--p)] font-display text-[13px] font-[700] text-[var(--on-p)] transition-colors hover:bg-[var(--p-hover)] disabled:opacity-50"
+            onClick={() => {
+              if (!busy.create) handleCreate()
+            }}
+            // 진행 중에는 disabled 대신 aria-disabled — 초점이 남아 결과 뒤 바로 이어서 쓸 수 있다
+            disabled={!busy.create && !name.trim()}
+            aria-disabled={busy.create || undefined}
+            aria-busy={busy.create || undefined}
+            className="inline-flex h-11 items-center justify-center gap-2 rounded-[var(--r-md)] bg-[var(--p)] font-display text-[13px] font-[700] text-[var(--on-p)] transition-colors hover:bg-[var(--p-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--p)] focus-visible:ring-offset-2 disabled:opacity-50 aria-disabled:cursor-default aria-disabled:opacity-70"
           >
-            <Plus size={14} strokeWidth={2} aria-hidden /> 개설
+            <Plus size={14} strokeWidth={2} aria-hidden /> {busy.create ? '개설하는 중' : '개설'}
           </button>
         </section>
 
@@ -240,11 +289,15 @@ export function TeacherClient({
           />
           <button
             type="button"
-            onClick={handleJoin}
-            disabled={code.trim().length < 4 || pending}
-            className="inline-flex h-11 items-center justify-center gap-2 rounded-[var(--r-md)] border border-[var(--bd)] bg-[var(--bg2)] font-display text-[13px] font-[700] text-[var(--t2)] transition-colors hover:border-[var(--p)] hover:text-[var(--p)] disabled:opacity-50"
+            onClick={() => {
+              if (!busy.join) handleJoin()
+            }}
+            disabled={!busy.join && code.trim().length < 4}
+            aria-disabled={busy.join || undefined}
+            aria-busy={busy.join || undefined}
+            className="inline-flex h-11 items-center justify-center gap-2 rounded-[var(--r-md)] border border-[var(--bd)] bg-[var(--bg2)] font-display text-[13px] font-[700] text-[var(--t2)] transition-colors hover:border-[var(--p)] hover:text-[var(--p)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--p)] focus-visible:ring-offset-2 disabled:opacity-50 aria-disabled:cursor-default aria-disabled:opacity-70"
           >
-            참여하기
+            {busy.join ? '참여하는 중' : '참여하기'}
           </button>
         </section>
       </div>
