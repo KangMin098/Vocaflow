@@ -1,0 +1,90 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+◇ injected env (0) from ..\..\.env.local // tip: ◈ secrets for agents [www.dotenvx.com]
+◇ injected env (0) from .env.local // tip: ◈ secrets for agents [www.dotenvx.com]
+
+[7m[1m[36m RUN [39m[22m[27m [36mv1.6.1[39m [90mD:/workspace/vocaflow-dictation-restored-summary/apps/web[39m
+
+ [33m❯[39m src/hooks/dictation/__tests__/restored-summary.test.tsx [2m ([22m[2m26 tests[22m [2m|[22m [31m2 failed[39m[2m)[22m[33m 7862[2mms[22m[39m
+[31m   [33m❯[31m src/hooks/dictation/__tests__/restored-summary.test.tsx[2m > [22mT-0429 F01 — 채점 시도의 정렬이 빠지면 반복 타깃의 높은 등급이 세션 최저를 가리지 못한다[2m > [22m저장 0번(alpha · 힌트 0 · 정렬 비었음) → unavailable · 뒤 문항의 alpha 를 맞혀 FSRS 4 로 보낼 길이 없다 · 쓰기 0[39m
+[31m     → expected { status: 'ready', index: 2, …(3) } to match object { status: 'unavailable', index: null }
+(3 matching properties omitted from actual)[39m
+[31m   [33m❯[31m src/hooks/dictation/__tests__/restored-summary.test.tsx[2m > [22mT-0429 F01 — 채점 시도의 정렬이 빠지면 반복 타깃의 높은 등급이 세션 최저를 가리지 못한다[2m > [22m저장 0번(alpha · 힌트 0 · 정렬에 타깃(Alpha) 토큰 없음) → unavailable · 뒤 문항의 alpha 를 맞혀 FSRS 4 로 보낼 길이 없다 · 쓰기 0[39m
+[31m     → expected { status: 'ready', index: 2, …(3) } to match object { status: 'unavailable', index: null }
+(3 matching properties omitted from actual)[39m
+ [33m❯[39m src/lib/dictation/__tests__/restored-attempts.test.ts [2m ([22m[2m24 tests[22m [2m|[22m [31m2 failed[39m[2m)[22m[90m 25[2mms[22m[39m
+[31m   [33m❯[31m src/lib/dictation/__tests__/restored-attempts.test.ts[2m > [22mprojectRestoredAttempts[2m > [22m채점 시도 · 정렬 비었음 → 거부(mismatch)[39m
+[31m     → expected { ok: true, attempts: [ { …(10) } ] } to deeply equal { ok: false, reason: 'mismatch' }[39m
+[31m   [33m❯[31m src/lib/dictation/__tests__/restored-attempts.test.ts[2m > [22mprojectRestoredAttempts[2m > [22m채점 시도 · 정렬에 타깃 토큰 없음 → 거부(mismatch)[39m
+[31m     → expected { ok: true, attempts: [ { …(10) } ] } to deeply equal { ok: false, reason: 'mismatch' }[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[1m[7m Failed Tests 4 [27m[22m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/lib/dictation/__tests__/restored-attempts.test.ts[2m > [22mprojectRestoredAttempts[2m > [22m채점 시도 · 정렬 비었음 → 거부(mismatch)
+[31m[1m[7m FAIL [27m[22m[39m src/lib/dictation/__tests__/restored-attempts.test.ts[2m > [22mprojectRestoredAttempts[2m > [22m채점 시도 · 정렬에 타깃 토큰 없음 → 거부(mismatch)
+[31m[1mAssertionError[22m: expected { ok: true, attempts: [ { …(10) } ] } to deeply equal { ok: false, reason: 'mismatch' }[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  Object {[22m
+[32m-   "ok": false,[39m
+[32m-   "reason": "mismatch",[39m
+[31m+   "attempts": Array [[39m
+[31m+     Object {[39m
+[31m+       "accuracy": 50,[39m
+[31m+       "errorTags": Array [],[39m
+[31m+       "hintsUsed": 0,[39m
+[31m+       "itemIdx": 0,[39m
+[31m+       "replayCount": 1,[39m
+[31m+       "skipped": false,[39m
+[31m+       "targetHits": Array [],[39m
+[31m+       "targetWords": Array [[39m
+[31m+         "two",[39m
+[31m+       ],[39m
+[31m+       "userInput": "x",[39m
+[31m+       "wordResults": Array [],[39m
+[31m+     },[39m
+[31m+   ],[39m
+[31m+   "ok": true,[39m
+[2m  }[22m
+
+[36m [2m❯[22m src/lib/dictation/__tests__/restored-attempts.test.ts:[2m55:29[22m[39m
+    [90m 53| [39m  [35mfor[39m ([35mconst[39m [name[33m,[39m rows[33m,[39m reason] [35mof[39m cases) {
+    [90m 54| [39m    [34mit[39m([32m`[39m[36m${[39mname[36m}[39m[32m → 거부([39m[36m${[39mreason[36m}[39m[32m)`[39m[33m,[39m () [33m=>[39m {
+    [90m 55| [39m      [34mexpect[39m([34mproject[39m(rows))[33m.[39m[34mtoEqual[39m({ ok[33m:[39m [35mfalse[39m[33m,[39m reason })
+    [90m   | [39m                            [31m^[39m
+    [90m 56| [39m    })
+    [90m 57| [39m  }
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/hooks/dictation/__tests__/restored-summary.test.tsx[2m > [22mT-0429 F01 — 채점 시도의 정렬이 빠지면 반복 타깃의 높은 등급이 세션 최저를 가리지 못한다[2m > [22m저장 0번(alpha · 힌트 0 · 정렬 비었음) → unavailable · 뒤 문항의 alpha 를 맞혀 FSRS 4 로 보낼 길이 없다 · 쓰기 0
+[31m[1m[7m FAIL [27m[22m[39m src/hooks/dictation/__tests__/restored-summary.test.tsx[2m > [22mT-0429 F01 — 채점 시도의 정렬이 빠지면 반복 타깃의 높은 등급이 세션 최저를 가리지 못한다[2m > [22m저장 0번(alpha · 힌트 0 · 정렬에 타깃(Alpha) 토큰 없음) → unavailable · 뒤 문항의 alpha 를 맞혀 FSRS 4 로 보낼 길이 없다 · 쓰기 0
+[31m[1mAssertionError[22m: expected { status: 'ready', index: 2, …(3) } to match object { status: 'unavailable', index: null }
+(3 matching properties omitted from actual)[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  Object {[22m
+[32m-   "index": null,[39m
+[32m-   "status": "unavailable",[39m
+[31m+   "index": 2,[39m
+[31m+   "status": "ready",[39m
+[2m  }[22m
+
+[36m [2m❯[22m src/hooks/dictation/__tests__/restored-summary.test.tsx:[2m304:25[22m[39m
+    [90m302| [39m      [35mawait[39m [34mfixture[39m([33mOK[39m([34msessionRow[39m([34m3[39m))[33m,[39m [33mOK[39m([{ [33m...[39m[34matt[39m([34m0[39m)[33m,[39m word_results[33m:[39m …
+    [90m303| [39m      [35mawait[39m [34mmount[39m()
+    [90m304| [39m      [34mexpect[39m([35mawait[39m [34mh[39m())[33m.[39m[34mtoMatchObject[39m({ status[33m:[39m [32m'unavailable'[39m[33m,[39m index[33m:[39m …
+    [90m   | [39m                        [31m^[39m
+    [90m305| [39m      [35mawait[39m [34mact[39m([32m'submitAnswer'[39m[33m,[39m [33mTEXTS[39m[[34m2[39m][33m![39m[33m,[39m [34m1000[39m)
+    [90m306| [39m      [35mawait[39m [34mact[39m([32m'next'[39m)
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯[22m[39m
+
+[2m Test Files [22m [1m[31m2 failed[39m[22m[90m (2)[39m
+[2m      Tests [22m [1m[31m4 failed[39m[22m[2m | [22m[1m[32m46 passed[39m[22m[90m (50)[39m
+[2m   Start at [22m 22:46:33
+[2m   Duration [22m 10.39s[2m (transform 142ms, setup 0ms, collect 802ms, tests 7.89s, environment 1ms, prepare 468ms)[22m
+

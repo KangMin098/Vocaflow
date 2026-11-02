@@ -1,0 +1,26 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+◇ injected env (0) from ..\..\.env.local // tip: ◈ encrypted .env [www.dotenvx.com]
+◇ injected env (0) from .env.local // tip: ⌘ suppress logs { quiet: true }
+
+[7m[1m[36m RUN [39m[22m[27m [36mv1.6.1[39m [90mD:/workspace/vocaflow-dictation-restored-summary/apps/web[39m
+
+ [32m✓[39m src/components/dictation/__tests__/session-restore-retry.test.tsx [2m ([22m[2m18 tests[22m [2m|[22m [33m1 skipped[39m[2m)[22m[33m 36401[2mms[22m[39m
+ [32m✓[39m src/hooks/dictation/__tests__/restored-summary.test.tsx [2m ([22m[2m23 tests[22m[2m)[22m[33m 30265[2mms[22m[39m
+ [32m✓[39m src/components/dictation/__tests__/hub-recent-resume.test.tsx [2m ([22m[2m5 tests[22m [2m|[22m [33m2 skipped[39m[2m)[22m[33m 24923[2mms[22m[39m
+ [32m✓[39m src/components/dictation/__tests__/results-retry-one-missed.test.tsx [2m ([22m[2m16 tests[22m[2m)[22m[90m 39[2mms[22m[39m
+ [32m✓[39m src/components/dictation/__tests__/results-retry-missed.test.tsx [2m ([22m[2m7 tests[22m[2m)[22m[90m 46[2mms[22m[39m
+ [32m✓[39m src/lib/dictation/__tests__/restore-read-failure.test.ts [2m ([22m[2m11 tests[22m[2m)[22m[90m 9[2mms[22m[39m
+ [32m✓[39m src/lib/dictation/__tests__/recent-resume.test.ts [2m ([22m[2m7 tests[22m[2m)[22m[90m 35[2mms[22m[39m
+ [32m✓[39m src/lib/dictation/__tests__/session-owner.test.ts [2m ([22m[2m5 tests[22m[2m)[22m[90m 11[2mms[22m[39m
+ [32m✓[39m src/lib/dictation/__tests__/targets-graded.test.ts [2m ([22m[2m8 tests[22m[2m)[22m[90m 7[2mms[22m[39m
+ [32m✓[39m src/components/dictation/__tests__/results-retry-lifetime.test.tsx [2m ([22m[2m9 tests[22m[2m)[22m[90m 32[2mms[22m[39m
+ [32m✓[39m src/lib/dictation/__tests__/restored-attempts.test.ts [2m ([22m[2m19 tests[22m[2m)[22m[90m 14[2mms[22m[39m
+ [32m✓[39m src/lib/dictation/__tests__/session-summary.test.ts [2m ([22m[2m5 tests[22m[2m)[22m[90m 14[2mms[22m[39m
+ [32m✓[39m src/components/dictation/__tests__/results-retry-storage-feedback.test.tsx [2m ([22m[2m4 tests[22m[2m)[22m[90m 27[2mms[22m[39m
+ [32m✓[39m src/lib/dictation/__tests__/persist-owner.test.ts [2m ([22m[2m2 tests[22m[2m)[22m[90m 13[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m14 passed[39m[22m[90m (14)[39m
+[2m      Tests [22m [1m[32m136 passed[39m[22m[2m | [22m[33m3 skipped[39m[90m (139)[39m
+[2m   Start at [22m 17:46:58
+[2m   Duration [22m 123.22s[2m (transform 1.93s, setup 19ms, collect 14.00s, tests 91.84s, environment 5ms, prepare 9.43s)[22m
+

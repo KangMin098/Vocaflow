@@ -88,6 +88,10 @@ export function DictationSessionClient() {
     isComplete,
     restoring,
     retryRestore,
+    restoredCount,
+    unknownHintCount,
+    awaitingFinish,
+    finishSaved,
     submitAnswer,
     consumeHint,
     noteReplay,
@@ -413,6 +417,48 @@ export function DictationSessionClient() {
     )
   }
 
+  // 이어 받은 저장 시도 안내 — 실제 수만 말한다. 힌트 단계가 저장되지 않은 낱말은 이번 복습 일정에 넣지 않는다(T-0429)
+  const restoredNotice =
+    session && restoredCount > 0 ? (
+      <p
+        role="status"
+        data-dictation-restored-notice
+        className="break-keep rounded-[var(--r-md)] border border-[var(--bd)] bg-[var(--bg2)] px-3 py-2 font-body text-[12px] leading-relaxed text-[var(--t2)]"
+      >
+        이전에 저장된 {restoredCount}문항을 이어서 결과에 함께 셉니다.
+        {unknownHintCount > 0 &&
+          ` 그중 힌트를 쓴 문항은 힌트 단계가 남아 있지 않아, 그 안의 단어 ${unknownHintCount}개는 이번 복습 일정에 반영하지 않아요.`}
+      </p>
+    ) : null
+
+  // 모든 문항이 이미 저장됐는데 완주 기록이 없다 — 마지막 문항을 다시 풀게 하지 않고, 누르면 저장된 결과로 마친다
+  if (session && awaitingFinish && viewable) {
+    return (
+      <div className="mx-auto flex max-w-md flex-col items-center gap-4 px-4 py-16 text-center" data-dictation-restore="all-attempted">
+        <div>
+          <h2 className="break-keep font-display text-[16px] font-[700] text-[var(--t1)]">
+            {session.items.length}문항을 모두 풀었어요
+          </h2>
+          <p className="mt-1.5 break-keep font-body text-[13px] leading-relaxed text-[var(--t2)]">
+            마치기 전에 화면이 닫혔어요. 저장된 답으로 결과를 정리할 수 있어요.
+          </p>
+        </div>
+        {restoredNotice}
+        <button
+          type="button"
+          onClick={() => {
+            if (usable()) finishSaved()
+          }}
+          className={`inline-flex min-h-[44px] items-center gap-2 rounded-[var(--r-md)] px-4 font-display text-[13px] font-[700] text-[var(--ti)] shadow-[var(--sh-sm)] transition-transform hover:-translate-y-0.5 ${FOCUS_RING}`}
+          style={{ background: `linear-gradient(135deg, ${DICTATION_ACCENT}, #1D4ED8)` }}
+        >
+          저장된 답으로 결과 보기
+          <ArrowRight size={14} aria-hidden />
+        </button>
+      </div>
+    )
+  }
+
   if (!session || !currentItem) {
     return (
       <div className="mx-auto max-w-3xl px-4 py-12 text-center font-body text-[14px] text-[var(--t2)]">
@@ -487,6 +533,8 @@ export function DictationSessionClient() {
             Focus
           </button>
         </header>
+
+        {restoredNotice}
 
         {/* ─── Audio Player ─── */}
         <section className="rounded-[var(--r-lg)] border border-[var(--bd)] bg-gradient-to-br from-[var(--bg)] to-[var(--bg2)] p-5 shadow-[var(--sh-sm)]">

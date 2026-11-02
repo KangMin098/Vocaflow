@@ -1,0 +1,68 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+◇ injected env (0) from ..\..\.env.local // tip: ⌘ override existing { override: true }
+◇ injected env (0) from .env.local // tip: ◈ secrets for agents [www.dotenvx.com]
+
+[7m[1m[36m RUN [39m[22m[27m [36mv1.6.1[39m [90mD:/workspace/vocaflow-dictation-restored-summary/apps/web[39m
+
+ [33m❯[39m src/hooks/dictation/__tests__/restored-summary.test.tsx [2m ([22m[2m23 tests[22m [2m|[22m [31m2 failed[39m [2m|[22m [33m21 skipped[39m[2m)[22m[33m 1896[2mms[22m[39m
+[31m   [33m❯[31m src/hooks/dictation/__tests__/restored-summary.test.tsx[2m > [22m반례 — 저장된 시도 + 이어서 푼 문항 → 완주 집계는 합친 전체[2m > [22m저장 0% + 새 100% → 2문항 · 평균 50(1문항 100 이 아니다)[39m
+[31m     → expected { completed_items: 1, …(5) } to match object { Object (completed_items, avg_accuracy) }
+(4 matching properties omitted from actual)[39m
+[31m   [33m❯[31m src/hooks/dictation/__tests__/restored-summary.test.tsx[2m > [22m반례 — 저장된 시도 + 이어서 푼 문항 → 완주 집계는 합친 전체[2m > [22m저장 100% + 새 100% → 2문항 · 평균 100(분자 2 / 분모 1 이 아니다)[39m
+[31m     → expected { completed_items: 1, …(5) } to match object { completed_items: 2, …(1) }
+(4 matching properties omitted from actual)[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[1m[7m Failed Tests 2 [27m[22m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/hooks/dictation/__tests__/restored-summary.test.tsx[2m > [22m반례 — 저장된 시도 + 이어서 푼 문항 → 완주 집계는 합친 전체[2m > [22m저장 0% + 새 100% → 2문항 · 평균 50(1문항 100 이 아니다)
+[31m[1mAssertionError[22m: expected { completed_items: 1, …(5) } to match object { Object (completed_items, avg_accuracy) }
+(4 matching properties omitted from actual)[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  Object {[22m
+[32m-   "avg_accuracy": 50,[39m
+[32m-   "completed_items": 2,[39m
+[31m+   "avg_accuracy": 100,[39m
+[31m+   "completed_items": 1,[39m
+[2m  }[22m
+
+[36m [2m❯[22m src/hooks/dictation/__tests__/restored-summary.test.tsx:[2m201:19[22m[39m
+    [90m199| [39m    [35mawait[39m [34manswer[39m([33mTEXTS[39m[[34m1[39m][33m![39m)
+    [90m200| [39m    [35mconst[39m c [33m=[39m [35mawait[39m [34mcompletion[39m()
+    [90m201| [39m    [34mexpect[39m(c[33m.[39mupd)[33m.[39m[34mtoMatchObject[39m({ completed_items[33m:[39m [34m2[39m[33m,[39m avg_accuracy[33m:[39m [34m50[39m…
+    [90m   | [39m                  [31m^[39m
+    [90m202| [39m    [34mexpect[39m(c[33m.[39mscore)[33m.[39m[34mtoMatchObject[39m({ correctCount[33m:[39m [34m2[39m[33m,[39m totalQuestions[33m:[39m [34m2[39m…
+    [90m203| [39m    [90m// 저장된 0번은 다시 적재하지 않는다 — 이번에 푼 1번만[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/hooks/dictation/__tests__/restored-summary.test.tsx[2m > [22m반례 — 저장된 시도 + 이어서 푼 문항 → 완주 집계는 합친 전체[2m > [22m저장 100% + 새 100% → 2문항 · 평균 100(분자 2 / 분모 1 이 아니다)
+[31m[1mAssertionError[22m: expected { completed_items: 1, …(5) } to match object { completed_items: 2, …(1) }
+(4 matching properties omitted from actual)[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  Object {[22m
+[2m    "avg_accuracy": 100,[22m
+[32m-   "completed_items": 2,[39m
+[31m+   "completed_items": 1,[39m
+[2m  }[22m
+
+[36m [2m❯[22m src/hooks/dictation/__tests__/restored-summary.test.tsx:[2m212:19[22m[39m
+    [90m210| [39m    [35mawait[39m [34manswer[39m([33mTEXTS[39m[[34m1[39m][33m![39m)
+    [90m211| [39m    [35mconst[39m c [33m=[39m [35mawait[39m [34mcompletion[39m()
+    [90m212| [39m    [34mexpect[39m(c[33m.[39mupd)[33m.[39m[34mtoMatchObject[39m({ completed_items[33m:[39m [34m2[39m[33m,[39m avg_accuracy[33m:[39m [34m10[39m…
+    [90m   | [39m                  [31m^[39m
+    [90m213| [39m    [34mexpect[39m(c[33m.[39mscore)[33m.[39m[34mtoMatchObject[39m({ correctCount[33m:[39m [34m2[39m[33m,[39m totalQuestions[33m:[39m [34m2[39m…
+    [90m214| [39m  })
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯[22m[39m
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m2 failed[39m[22m[2m | [22m[33m21 skipped[39m[90m (23)[39m
+[2m   Start at [22m 17:41:23
+[2m   Duration [22m 4.07s[2m (transform 74ms, setup 0ms, collect 614ms, tests 1.90s, environment 0ms, prepare 214ms)[22m
+
