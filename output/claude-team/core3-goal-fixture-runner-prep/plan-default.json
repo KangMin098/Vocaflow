@@ -1,0 +1,34 @@
+{
+  "contract": "CORE3-GOAL-FIXTURE-LIVE-RUNNER-PREP-20261102 v1",
+  "status": "EXTERNAL_DECISION",
+  "scope_sha256": "8595d8860d57bd867e342c97c46fff2b98e37ae6fe5f187686369e2d1bc71e52",
+  "flow": [
+    "A: login -> /library/scripts -> create goal (extra row) -> confirm the saved goal is listed",
+    "A: /practice/article/<one eligible article> -> picker shows exactly one goal option with revision 1 -> select it -> 「이대로 연습 시작」",
+    "A: pick one choice on the first item -> 「제출」 once -> feedback with article-goal-attribution and article-receipt-link (/practice/receipt/<attemptId>)",
+    "A: open receipt -> receipt-ready -> reload -> receipt-ready, same attemptId",
+    "B: separate context, login -> open the same /practice/receipt/<attemptId> -> receipt-not-found"
+  ],
+  "budget": {
+    "A": {
+      "attempts": 1,
+      "bound_attempts": 1,
+      "receipts": 1,
+      "goal_rows": 1,
+      "article_texts": 0,
+      "funnel_events": 0
+    },
+    "B": {
+      "attempts": 0,
+      "bound_attempts": 0,
+      "receipts": 0,
+      "goal_rows": 0,
+      "article_texts": 0,
+      "funnel_events": 0
+    }
+  },
+  "gate": {
+    "stop": "NOT_EXECUTED_DEFAULT",
+    "problems": []
+  }
+}

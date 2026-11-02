@@ -1,0 +1,21 @@
+✔ default: no execute flag -> NOT_EXECUTED_DEFAULT before anything (2.0574ms)
+✔ default CLI plan performs no live work and exits 0 (171.1857ms)
+✔ execute CLI refuses the shipped EXTERNAL_DECISION scope (exit 2), even with its exact sha (1602.4746ms)
+✔ real source pins match the pinned commit bytes; any change stops (1981.9905ms)
+✔ scope binding hashes raw file bytes: re-serialized or wrong sha stops (2969.0834ms)
+✔ an APPROVED scope must still bind the exact T-0509 scope sha (2612.0291ms)
+✔ T-0509 packet unchanged: scope file and packet.mjs hashes (1.2082ms)
+✔ budget: exactly one goal + attempt + bound + receipt for A, nothing for B (1.0876ms)
+✔ goal pick: exactly one own revision-1 goal plus none, else STOP_GOAL_MISMATCH (0.6145ms)
+✔ receipt href and error classification (0.5473ms)
+✔ selectors exist verbatim in pinned app source (870.9303ms)
+✔ journey refuses ineligible material before launching a browser (0.4183ms)
+✔ redaction removes uuid, email, jwt (0.5275ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 10419.8844
