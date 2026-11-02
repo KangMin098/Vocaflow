@@ -26,6 +26,24 @@ import { ChapterLevelWords } from './ChapterLevelWords'
 
 export type ReaderMode = 'admin-review' | 'user-preview'
 
+/** 화살표를 스스로 쓰는 자리 — 단어 뜻 창(대화상자) · 목록 · 선택 · 슬라이더 · 탭 · 메뉴 */
+const ARROW_OWNERS = '[role="dialog"], [role="listbox"], [role="radiogroup"], [role="slider"], [role="tablist"], [role="menu"]'
+
+/**
+ * ←/→ 장 넘기기를 할 키인가(T-0501). 맨 화살표만 — 수정 키(Alt=뒤로 가기 · Ctrl/⌘=낱말 이동 · Shift=선택 넓히기) ·
+ * 길게 누름(반복) · 다른 곳이 이미 처리한 키 · 입력/선택/편집 영역 · 단어 뜻 창 같은 화살표 소유 위젯 안에서는 넘기지 않는다.
+ * 예전에는 뜻 창 안에서 → 를 누르면 장이 바뀌며 창이 닫히고 초점이 문서 처음으로 떨어졌다.
+ */
+export function shouldFlipChapter(e: KeyboardEvent): boolean {
+  if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return false
+  if (e.defaultPrevented || e.repeat || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return false
+  const t = e.target as (Element & { isContentEditable?: boolean }) | null
+  if (!t || typeof t.closest !== 'function') return true
+  const tag = t.tagName
+  if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || t.isContentEditable) return false
+  return !t.closest(ARROW_OWNERS)
+}
+
 interface BookContentReaderProps {
   libraryBookId: string
   bookTitle: string
@@ -187,7 +205,7 @@ export function BookContentReader({
   // 키보드 ← / → 네비
   const handleKeyDown = useCallback(
     (e: KeyboardEvent) => {
-      if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return
+      if (!shouldFlipChapter(e)) return
       if (e.key === 'ArrowLeft' && activeIdx > 1) {
         setActiveIdx((i) => i - 1)
       } else if (e.key === 'ArrowRight' && activeIdx < chapters.length) {
