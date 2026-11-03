@@ -155,7 +155,7 @@ describe('Player 소스 결속 — 위 함수를 실제로 부른다', () => {
     expect(src).toMatch(/gateAfterStop\(\{/)
     expect(src).toMatch(/const outcome = scoredOutcome\(\{/)
     expect(src).toMatch(/setHeard\(outcome\.heard\)/)
-    expect(src).toMatch(/saverRef\.current\?\.start\(\s*outcome\.save,/)
+    expect(src).toMatch(/completeTake\([\s\S]*?saverRef\.current,\s*outcome\.save,/)
     expect(src).toMatch(/isLiveRecog\(gen, recogGenRef\.current, runGenRef\.current, \{\s*startedKey,\s*currentKey: materialKeyRef\.current,\s*authCurrent: authGuard\.isCurrent\(startedAuth\),/)
     expect(src.match(/if \(!live\(\)\) return/g)?.length).toBe(2)
     expect(src).toMatch(/onError: \(\) =>/)
