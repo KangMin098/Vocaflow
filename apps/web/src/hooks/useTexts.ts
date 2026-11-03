@@ -9,7 +9,7 @@
 
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import useSWR from 'swr'
 
 import { createClient } from '@/lib/supabase/client'
@@ -265,6 +265,7 @@ function aggregateBookChapters(
 }
 
 function useAuthUserId() {
+  const currentIdentity = useRef<string | null>(null)
   const [userId, setUserId] = useState<string | null>(null)
   const [authReady, setAuthReady] = useState(false)
   const [authError, setAuthError] = useState<Error | null>(null)
@@ -272,38 +273,83 @@ function useAuthUserId() {
   useEffect(() => {
     const supabase = createClient()
     let mounted = true
-
-    supabase.auth.getUser().then(({ data, error }) => {
-      if (!mounted) return
-      setUserId(data.user?.id ?? null)
-      setAuthError(error ? new Error('계정을 확인하지 못했습니다') : null)
-      setAuthReady(true)
-    }).catch(() => {
-      if (!mounted) return
-      setAuthError(new Error('계정을 확인하지 못했습니다'))
-      setAuthReady(true)
-    })
-
-    // 명시적 SIGNED_OUT 이외의 이벤트가 session=null 로 잠시 발화될 수 있어
-    // (INITIAL_SESSION 직후 TOKEN_REFRESHED 등) userId 를 null 로 내리면
-    // SWR 키가 깜빡이며 데이터가 사라졌다 돌아오는 플리커가 발생.
+    let generation = 0
+    let confirmed: string | null = null
+    let expected: string | undefined
+    let verifying = false
+    let timer: ReturnType<typeof setTimeout> | undefined
+    const clearTimer = () => { if (timer !== undefined) clearTimeout(timer); timer = undefined }
+    const verify = (mine: number, wanted?: string) => {
+      void supabase.auth.getUser().then(({ data, error }) => {
+        if (!mounted || mine !== generation) return
+        const id = data.user?.id ?? null
+        verifying = false
+        if (error || (wanted !== undefined && id !== wanted)) {
+          confirmed = null
+          currentIdentity.current = null
+          setUserId(null)
+          setAuthError(new Error('계정을 확인하지 못했습니다'))
+        } else {
+          confirmed = id
+          currentIdentity.current = id
+          setUserId(id)
+          setAuthError(null)
+        }
+        setAuthReady(true)
+      }).catch(() => {
+        if (!mounted || mine !== generation) return
+        verifying = false
+        confirmed = null
+        currentIdentity.current = null
+        setUserId(null)
+        setAuthError(new Error('계정을 확인하지 못했습니다'))
+        setAuthReady(true)
+      })
+    }
+    const begin = (wanted?: string, deferred = false) => {
+      const mine = ++generation
+      clearTimer()
+      expected = wanted
+      verifying = true
+      confirmed = null
+      currentIdentity.current = null
+      setUserId(null)
+      setAuthError(null)
+      setAuthReady(false)
+      if (deferred) timer = setTimeout(() => { timer = undefined; verify(mine, wanted) }, 0)
+      else verify(mine, wanted)
+    }
+    begin()
     const { data: sub } = supabase.auth.onAuthStateChange((event, session) => {
       if (!mounted) return
       if (event === 'SIGNED_OUT') {
+        ++generation
+        clearTimer()
+        verifying = false
+        expected = undefined
+        confirmed = null
+        currentIdentity.current = null
         setUserId(null)
+        setAuthError(null)
+        setAuthReady(true)
         return
       }
+      // Null refresh/initial notifications are not an explicit sign-out decision.
       const next = session?.user?.id
-      if (next) setUserId(next)
+      if (!next || next === confirmed || (verifying && expected === next)) return
+      // SDK reads must run after this synchronous subscriber releases the Auth lock.
+      begin(next, true)
     })
-
     return () => {
       mounted = false
+      currentIdentity.current = null
+      ++generation
+      clearTimer()
       sub.subscription.unsubscribe()
     }
   }, [])
 
-  return { userId, authReady, authError }
+  return { userId, authReady, authError, currentIdentity }
 }
 
 export async function fetchTexts(userId: string): Promise<LibraryText[]> {
@@ -412,19 +458,20 @@ export interface UseTextsResult {
 }
 
 export function useTexts(): UseTextsResult {
-  const { userId, authReady, authError } = useAuthUserId()
+  const { userId, authReady, authError, currentIdentity } = useAuthUserId()
 
   const swr = useSWR(
-    userId ? ['texts', userId] : null,
-    () => fetchTexts(userId!),
+    authReady && !authError && userId ? ['texts', userId] as const : null,
+    ([, id]) => currentIdentity.current === id ? fetchTexts(id) : Promise.resolve([]),
     {
+      keepPreviousData: false,
       dedupingInterval: 5_000,
       revalidateOnFocus: true,
       revalidateOnReconnect: true,
     },
   )
 
-  const texts = swr.data ?? []
+  const texts = authReady && !authError && userId ? swr.data ?? [] : []
 
   const stats = {
     total: texts.length,
@@ -447,11 +494,11 @@ export function useTexts(): UseTextsResult {
   return {
     texts,
     isLoading: !authReady || (!!userId && swr.isLoading),
-    error: authError ?? (swr.error as Error | undefined) ?? null,
+    error: authError ?? (authReady && userId ? (swr.error as Error | undefined) ?? null : null),
     stats,
     continueText,
     refresh: () => {
-      void swr.mutate()
+      if (authReady && !authError && userId && currentIdentity.current === userId) void swr.mutate()
     },
   }
 }
