@@ -1,0 +1,36 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+◇ injected env (0) from ..\..\.env.local // tip: ⌘ multiple files { path: ['.env.local', '.env'] }
+◇ injected env (0) from .env.local // tip: ◈ encrypted .env [www.dotenvx.com]
+
+[7m[1m[36m RUN [39m[22m[27m [36mv1.6.1[39m [90m<private>
+
+ [33m❯[39m src/components/diagnostic/__tests__/interest-recs-stale.test.tsx [2m ([22m[2m7 tests[22m [2m|[22m [31m1 failed[39m [2m|[22m [33m1 skipped[39m[2m)[22m[33m 7058[2mms[22m[39m
+[31m   [33m❯[31m src/components/diagnostic/__tests__/interest-recs-stale.test.tsx[2m > [22m결과 화면 관심 분야 추천 (T-0437)[2m > [22m반례(Root P2): result1 관심 요청이 남은 채 다른 진단으로 result2 를 끝낸 뒤 옛 응답이 와도 result2 목록 · 안내는 그대로[39m
+[31m     → expected +0 to be 1 // Object.is equality[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[1m[7m Failed Tests 1 [27m[22m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/components/diagnostic/__tests__/interest-recs-stale.test.tsx[2m > [22m결과 화면 관심 분야 추천 (T-0437)[2m > [22m반례(Root P2): result1 관심 요청이 남은 채 다른 진단으로 result2 를 끝낸 뒤 옛 응답이 와도 result2 목록 · 안내는 그대로
+[31m[1mAssertionError[22m: expected +0 to be 1 // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 1[39m
+[31m+ 0[39m
+
+[36m [2m❯[22m src/components/diagnostic/__tests__/interest-recs-stale.test.tsx:[2m256:51[22m[39m
+    [90m254| [39m    [34mexpect[39m([35mawait[39m [34msetTitle[39m([32m'두 번째 결과 단어장'[39m)[33m.[39m[34mcount[39m())[33m.[39m[34mtoBe[39m([34m1[39m)
+    [90m255| [39m    [35mawait[39m [34mresolveRec[39m([34m1[39m[33m,[39m { data[33m:[39m [33mONLY_A[39m[33m,[39m error[33m:[39m [35mnull[39m })
+    [90m256| [39m    [34mexpect[39m([35mawait[39m [34msetTitle[39m([32m'두 번째 결과 단어장'[39m)[33m.[39m[34mcount[39m())[33m.[39m[34mtoBe[39m([34m1[39m)
+    [90m   | [39m                                                  [31m^[39m
+    [90m257| [39m    [34mexpect[39m([35mawait[39m [34msetTitle[39m([32m'의학 단어장'[39m)[33m.[39m[34mcount[39m())[33m.[39m[34mtoBe[39m([34m0[39m)
+    [90m258| [39m    [34mexpect[39m([35mawait[39m [34mnotice[39m()[33m.[39m[34mcount[39m())[33m.[39m[34mtoBe[39m([34m0[39m)
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯[22m[39m
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m5 passed[39m[22m[2m | [22m[33m1 skipped[39m[90m (7)[39m
+[2m   Start at [22m 15:13:04
+[2m   Duration [22m 8.15s[2m (transform 52ms, setup 0ms, collect 617ms, tests 7.06s, environment 0ms, prepare 152ms)[22m
+

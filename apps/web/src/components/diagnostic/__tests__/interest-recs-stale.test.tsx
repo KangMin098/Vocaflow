@@ -216,6 +216,67 @@ describe('결과 화면 관심 분야 추천 (T-0437)', () => {
     expect(await notice().count()).toBe(0)
   })
 
+  // 기본 · 종합 진단 결과 화면에는 같은 마운트 안에서 시작 화면으로 돌아가는 단추가 없다(다음 단계는 다른 경로로 이동).
+  //   그래서 「다른 진단 고르기」 는 컴포넌트 자신의 phase 상태를 'start' 로 보내 재현한다 — 마운트 · ref 는 그대로다.
+  const goStart = () => page.evaluate(() => {
+    const host = document.getElementById('root')!
+    const key = Object.keys(host).find((k) => k.startsWith('__reactContainer$'))!
+    const stack: unknown[] = [(host as unknown as Record<string, unknown>)[key]]
+    while (stack.length) {
+      const f = stack.pop() as { memoizedState?: unknown; child?: unknown; sibling?: unknown } | null
+      if (!f) continue
+      for (let h = f.memoizedState as { memoizedState?: unknown; queue?: { dispatch?: (v: string) => void }; next?: unknown } | null; h && typeof h === 'object' && 'next' in h; h = h.next as typeof h) {
+        if (h.memoizedState === 'results' && h.queue?.dispatch) { h.queue.dispatch('start'); return true }
+      }
+      stack.push(f.child, f.sibling)
+    }
+    return false
+  })
+  async function secondDiagnostic() {
+    expect(await goStart()).toBe(true)
+    await tick()
+    await page.getByRole('button', { name: /진단 시작/ }).first().click()
+    await tick()
+    for (let i = 0; i < 2; i++) {
+      await page.getByRole('button', { name: /알아요/ }).click()
+      await tick()
+    }
+    await page.waitForFunction(() => (window as unknown as W).__recs.length === 3, undefined, { timeout: 5_000 })
+  }
+  const R2 = [rec('s-r2', '두 번째 결과 단어장')]
+
+  it('반례(Root P2): result1 관심 요청이 남은 채 다른 진단으로 result2 를 끝낸 뒤 옛 응답이 와도 result2 목록 · 안내는 그대로', async () => {
+    await interest('의학 영어').click()
+    await tick()
+    expect(await recCount()).toBe(2)
+    await secondDiagnostic()
+    await resolveRec(2, { data: R2, error: null })
+    expect(await setTitle('두 번째 결과 단어장').count()).toBe(1)
+    await resolveRec(1, { data: ONLY_A, error: null })
+    expect(await setTitle('두 번째 결과 단어장').count()).toBe(1)
+    expect(await setTitle('의학 단어장').count()).toBe(0)
+    expect(await notice().count()).toBe(0)
+  })
+
+  it('반례(Root P2): 결과를 떠난 사이 옛 응답(실패 포함)이 와도 다음 결과 화면을 바꾸지 않는다', async () => {
+    await interest('의학 영어').click()
+    await tick()
+    expect(await goStart()).toBe(true)
+    await tick()
+    await rejectRec(1)
+    await page.getByRole('button', { name: /진단 시작/ }).first().click()
+    await tick()
+    for (let i = 0; i < 2; i++) {
+      await page.getByRole('button', { name: /알아요/ }).click()
+      await tick()
+    }
+    await page.waitForFunction(() => (window as unknown as W).__recs.length === 3, undefined, { timeout: 5_000 })
+    await resolveRec(2, { data: R2, error: null })
+    expect(await setTitle('두 번째 결과 단어장').count()).toBe(1)
+    expect(await notice().count()).toBe(0)
+    expect(pageErrors).toEqual([])
+  })
+
   it.skipIf(!SHOTS)('PC 1280 · 1440 — 실패 안내(관심 분야 단추 초점) · 44px · 가로 넘침 0', async () => {
     fs.mkdirSync(SHOTS!, { recursive: true })
     const m: Record<string, unknown>[] = []

@@ -320,6 +320,10 @@ export function DiagnosticClient({
   /** 늦게 온 관심 분야 응답이 결과 화면을 떠난 뒤 화면을 바꾸지 않게 지금 phase 를 본다 */
   const phaseRef = useRef<Phase>(phase)
   phaseRef.current = phase
+  // 결과 화면을 떠나면 진행 중인 관심 분야 요청을 모두 무효로 한다(다시 돌아와도 옛 응답은 버린다 · Root P2)
+  useEffect(() => {
+    if (phase !== 'results') interestReq.current += 1
+  }, [phase])
 
   // V-Level 정의(SSoT) — 결과 평가 + 레벨 안내에 사용
   useEffect(() => {
@@ -737,7 +741,9 @@ export function DiagnosticClient({
    */
   async function refreshInterestRecommendations(selectedInterests: string[]) {
     const my = ++interestReq.current
-    const current = () => my === interestReq.current && phaseRef.current === 'results'
+    // 보낸 때의 결과 세대도 묶는다 — 기다리는 사이 다른 진단으로 새 결과가 나오면 옛 응답은 버린다(Root P2)
+    const forResult = resultSeq.current
+    const current = () => my === interestReq.current && forResult === resultSeq.current && phaseRef.current === 'results'
     let recs: Recommendation[] | null = null
     try {
       const { data: userData } = await supabase.auth.getUser()
