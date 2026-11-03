@@ -11,11 +11,12 @@ const st = vi.hoisted(() => ({
 }))
 const hit = (k: string) => { st.calls[k] = (st.calls[k] ?? 0) + 1 }
 
+const collectedMock = vi.hoisted(() => ({ value: { ids: [] as string[], failed: false } }))
 vi.mock('@/lib/analytics/funnel', () => ({ recordFunnel: vi.fn(async () => {}) }))
 vi.mock('@/lib/supabase/server', () => ({ createClient: vi.fn(async () => ({ auth: { getUser: async () => ({ data: { user: { id: 'u1' } } }) } })) }))
 vi.mock('@/lib/teacher/assignment-actions', () => ({
   fetchMyAssignments: vi.fn(async () => { hit('received'); return st.received }),
-  fetchMyCollectedIds: vi.fn(async () => { hit('collected'); return [] }),
+  fetchMyCollectedIds: vi.fn(async () => { hit('collected'); return collectedMock.value }),
   fetchSentAssignments: vi.fn(async () => { hit('sent'); return { rows: [], failed: false } }),
   markAssignmentCollected: vi.fn(async () => { hit('collect'); return { ok: true } }),
 }))
@@ -66,6 +67,7 @@ function screen(o: { assignments: ClassAssignment[]; failed: boolean; classes?: 
 beforeEach(() => {
   st.calls = {}
   st.received = { assignments: [], failed: false }
+  collectedMock.value = { ids: [], failed: false }
 })
 
 describe('page 배선 — failed 를 버리지 않고 넘긴다 · 조회 호출 수 불변', () => {
@@ -122,5 +124,32 @@ describe('실제 TeacherClient + ReceivedAssignments 표시', () => {
   it('표시에 담기 호출 0', () => {
     screen({ assignments: [A], failed: false })
     expect(st.calls.collect ?? 0).toBe(0)
+  })
+})
+
+describe('담음 조회 실패(T-0436) — 「아직 안 담음」으로 그리지 않는다', () => {
+  it('받은 과제 있음 + 담음 조회 실패 → 기존 받은 과제 실패 상태로 닫는다', async () => {
+    st.received = { assignments: [A], failed: false }
+    collectedMock.value = { ids: [], failed: true }
+    const tree = await TeacherPage()
+    expect(find(tree, ReceivedAssignments)?.props).toMatchObject({ failed: true })
+    expect(find(tree, TeacherClient)?.props).toMatchObject({ receivedFailed: true })
+    const r = find(tree, ReceivedAssignments)!.props as unknown as Parameters<typeof ReceivedAssignments>[0]
+    const html = renderToString(<ReceivedAssignments {...r} />)
+    expect(html).toContain(FAIL)
+    expect(html).not.toContain('첫 과제')
+    expect(st.calls).toEqual({ taught: 1, joined: 1, received: 1, sent: 1, collected: 1 })
+  })
+  it('받은 과제 없음 + 담음 조회 실패 → 실패를 꾸며내지 않는다(대기 안내 유지)', async () => {
+    collectedMock.value = { ids: [], failed: true }
+    const tree = await TeacherPage()
+    expect(find(tree, ReceivedAssignments)?.props).toMatchObject({ failed: false })
+    expect(find(tree, TeacherClient)?.props).toMatchObject({ receivedFailed: false })
+  })
+  it('담음 조회 성공 → ids 를 그대로 넘기고 실패 아님', async () => {
+    st.received = { assignments: [A], failed: false }
+    collectedMock.value = { ids: ['a-1'], failed: false }
+    const tree = await TeacherPage()
+    expect(find(tree, ReceivedAssignments)?.props).toMatchObject({ failed: false, collectedIds: ['a-1'] })
   })
 })

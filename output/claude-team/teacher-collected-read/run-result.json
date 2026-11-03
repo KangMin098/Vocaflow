@@ -1,0 +1,107 @@
+{
+  "url_origin": "http://127.0.0.1 (real node http server)",
+  "render": "actual TeacherPage -> actual assignment/class fetchers -> actual TeacherClient + ReceivedAssignments; Supabase server client stubbed (collected read errors); actual app CSS",
+  "sources": {
+    "src/app/(main)/teacher/page.tsx": "4e4ccab365a15e5d215bd6fe4647a43ccde5bb6f35f2b16e26bb424fb62574f3",
+    "src/lib/teacher/assignment-actions.ts": "5721c8662a05df0db6c2d1b4ff88f0a841a6c3a2c7202805ed4e93142f8ed63d",
+    "src/components/teacher/ReceivedAssignments.tsx": "a81f6e9dce4f6d5491b16f9d4597d2c11c5026dd0e50f08e808811d4d9964a3d"
+  },
+  "checks": [
+    {
+      "name": "collected read executed once",
+      "ok": true,
+      "detail": 1
+    },
+    {
+      "name": "1280: received failure status shown",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "1280: role=status on failure",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "1280: no received list / collect action",
+      "ok": true,
+      "detail": "교사 · 클래스\n\n클래스\n\n클래스를 만들어 초대코드로 학생을 모아요\n\n클래스 만들기\n개설\n초대코드로 참여\n참여하기\n내가 만든 클래스 (0)\n아직 만든 클래스가 없어요\n\n위에서 첫 클래스를 만들어 보세요.\n\n참여 중인 클래스 (1)\n옆 반\n\n받은 과제를 불러오지 못했어요. 잠시 뒤 새로고침해 주세요."
+    },
+    {
+      "name": "1280: membership still shown",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "1280: no waiting guidance",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "1280: no horizontal overflow",
+      "ok": true,
+      "detail": {
+        "doc": 1280,
+        "vw": 1280
+      }
+    },
+    {
+      "name": "1280 no page errors",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "1440: received failure status shown",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "1440: role=status on failure",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "1440: no received list / collect action",
+      "ok": true,
+      "detail": "교사 · 클래스\n\n클래스\n\n클래스를 만들어 초대코드로 학생을 모아요\n\n클래스 만들기\n개설\n초대코드로 참여\n참여하기\n내가 만든 클래스 (0)\n아직 만든 클래스가 없어요\n\n위에서 첫 클래스를 만들어 보세요.\n\n참여 중인 클래스 (1)\n옆 반\n\n받은 과제를 불러오지 못했어요. 잠시 뒤 새로고침해 주세요."
+    },
+    {
+      "name": "1440: membership still shown",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "1440: no waiting guidance",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "1440: no horizontal overflow",
+      "ok": true,
+      "detail": {
+        "doc": 1440,
+        "vw": 1440
+      }
+    },
+    {
+      "name": "1440 no page errors",
+      "ok": true,
+      "detail": []
+    }
+  ],
+  "pass": 15,
+  "fail": 0,
+  "pc": {
+    "1280": {
+      "pc-1280-teacher-collected-failed.png": "ae0578bc262468040e44a80f493c029c6a82356fd97c5b6619ea1215b41dad31"
+    },
+    "1440": {
+      "pc-1440-teacher-collected-failed.png": "ddf40c9b5eb90e79d9956eec3215251bcfe8a8a42e58b47a6a2c18a821486518"
+    }
+  },
+  "not_run": [
+    "real Supabase Auth/DB",
+    "client hydration (static server HTML only)",
+    "keyboard focus (reused status has no interactive control)"
+  ]
+}

@@ -32,7 +32,7 @@ export default async function TeacherPage() {
   const {
     data: { user },
   } = await (await createClient()).auth.getUser()
-  const [taught, joined, received, sent, collectedIds] = await Promise.all([
+  const [taught, joined, received, sent, collected] = await Promise.all([
     fetchTeacherClasses(),
     fetchMyMemberships(),
     fetchMyAssignments(),
@@ -44,6 +44,8 @@ export default async function TeacherPage() {
   // 교사가 자기 학급 학생이기도 한 경우는 없지만, 여러 학급에 걸친 사람은 있을 수 있다.
   const sentIds = new Set(sent.rows.map((r) => r.assignment.id))
   const receivedOnly = received.assignments.filter((a) => !sentIds.has(a.id))
+  // 담음 조회 실패를 「아직 안 담음」으로 그리지 않는다 — 받은 과제가 있을 때 기존 받은 과제 실패 상태로 닫는다(T-0436).
+  const receivedFailed = received.failed || (collected.failed && receivedOnly.length > 0)
 
   return (
     <Screen width="content" background="bg2" padX="md">
@@ -55,7 +57,7 @@ export default async function TeacherPage() {
           // `ReceivedAssignments` 는 빈 목록에서 아무것도 그리지 않아 학생이 막다른 골목에 선다.
           hasReceived={receivedOnly.length > 0}
           // 받은 과제 조회 실패 중에는 「아직 오지 않음」 대기 안내를 그리지 않는다 — 실패가 빈 상태를 흉내 내지 않게(T-0235)
-          receivedFailed={received.failed}
+          receivedFailed={receivedFailed}
           // 조회 실패와 "정말 클래스가 없음" 은 화면에서 구별되어야 한다 —
           // 빈 목록만 보여주면 교사는 자기 클래스가 사라졌다고 읽는다.
           unavailable={taught.unavailable || joined.unavailable}
@@ -63,8 +65,8 @@ export default async function TeacherPage() {
 
         <ReceivedAssignments
           assignments={receivedOnly}
-          failed={received.failed}
-          collectedIds={collectedIds}
+          failed={receivedFailed}
+          collectedIds={collected.ids}
           // 받은 낱말의 단어장 검색 링크는 브라우저 세션이 이 viewer 와 같을 때만(T-0273)
           viewerId={user?.id ?? null}
         />
