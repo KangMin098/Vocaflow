@@ -196,6 +196,7 @@ export function TrialRecordNotice({ status, onRetry }: { status: TrialRecordStat
 // ── 동의 화면 ───────────────────────────────────────────────────────────
 type Step =
   | { kind: 'start' }
+  | { kind: 'read_failed' }
   | { kind: 'busy'; op: 'prepare' | 'claim' | 'decline' | 'abandon' | 'result' }
   | { kind: 'summary'; summary: TrialLinkSummary }
   | { kind: 'error'; code: TrialLinkErrorCode; retryOp: 'prepare' | 'claim' | 'decline' | 'abandon' | 'result'; summary: TrialLinkSummary | null }
@@ -269,7 +270,7 @@ function ViewerConsent({ client }: { client: TrialLinkClient }) {
     void go()
   }
 
-  async function run(op: 'prepare' | 'claim' | 'decline' | 'abandon' | 'result', replayed = false, checked = false) {
+  async function run(op: 'prepare' | 'claim' | 'decline' | 'abandon' | 'result', replayed = false, checked = false, existingRead = false) {
     if (inflight.current) return
     inflight.current = true
     const current = begin()
@@ -289,7 +290,8 @@ function ViewerConsent({ client }: { client: TrialLinkClient }) {
       if (!current()) return
       if (!r.ok) {
         // F01 — 상태 확인(checked) 읽기 실패: 성공한 claim 영수증이 없으므로 결과 불명 그대로(읽기 전용 재확인만)
-        if (op === 'result' && checked) setStep({ kind: 'unknown', op: 'claim' })
+        if (op === 'result' && existingRead) setStep({ kind: 'read_failed' })
+        else if (op === 'result' && checked) setStep({ kind: 'unknown', op: 'claim' })
         // claim 성공 영수증이 있고 결과 읽기만 실패 — 연결됨은 사실이므로 그대로 두고 결과만 다시 읽게 한다
         else if (op === 'result') setStep({ kind: 'linked', records: null, replayed })
         else if ((op === 'claim' || op === 'decline' || op === 'abandon') && isUnknownOutcome(r.code)) setStep({ kind: 'unknown', op })
@@ -312,13 +314,21 @@ function ViewerConsent({ client }: { client: TrialLinkClient }) {
     }
   }
 
+  const readExisting = (
+    <button type="button" onClick={() => act('status', () => run('result', false, true, true))} className={`${BTN.secondary} self-start`} data-testid="trial-link-read-existing">
+      내 계정에 연결된 기록 보기
+    </button>
+  )
   const s = step
   return (
     <div className="flex flex-col gap-4" data-testid="trial-link-viewer">
       {s.kind === 'start' && (
-        <button type="button" onClick={() => void run('prepare')} className={`${BTN.primary} self-start`} data-testid="trial-link-prepare">
-          연결할 기록 확인하기
-        </button>
+        <>
+          <button type="button" onClick={() => void run('prepare')} className={`${BTN.primary} self-start`} data-testid="trial-link-prepare">
+            연결할 기록 확인하기
+          </button>
+          {readExisting}
+        </>
       )}
 
       {s.kind === 'busy' && (
@@ -341,6 +351,7 @@ function ViewerConsent({ client }: { client: TrialLinkClient }) {
                 다시 시도
               </button>
             )}
+            {(['no_chain', 'chain_closed', 'expired'] as TrialLinkErrorCode[]).includes(s.code) && readExisting}
             {s.code === 'unauthenticated' && (
               <Link href={TRIAL_LINK_LOGIN_HREF} prefetch={false} className={BTN.soft} data-testid="trial-link-login">
                 로그인하기
@@ -355,6 +366,15 @@ function ViewerConsent({ client }: { client: TrialLinkClient }) {
               연결 없이 계속하기
             </Link>
           </div>
+        </div>
+      )}
+
+      {s.kind === 'read_failed' && (
+        <div role="alert" className="flex flex-col gap-3" data-testid="trial-link-read-failed">
+          <p className="m-0 break-keep font-body text-[13.5px] text-[var(--t1)]">이 계정에 연결된 기록을 불러오지 못했어요. 연결 상태는 확인되지 않았어요.</p>
+          <button type="button" onClick={() => void run('result', false, true, true)} className={`${BTN.secondary} self-start`} data-testid="trial-link-result-retry">
+            다시 불러오기
+          </button>
         </div>
       )}
 

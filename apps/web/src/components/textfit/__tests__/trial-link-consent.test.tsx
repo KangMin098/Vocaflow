@@ -5,6 +5,7 @@
 //   켜짐: 서버 record 가 채점 · 저장 성공일 때만 로그인/가입(next=/fit/link) 권유 · 실패는 저장되지 않았다고 말하고 직접 재시도.
 //   동의 화면: 확인 버튼 전 호출 0 · 요약(수 · 기간 · 모듈 · guided) · 동의 기본 NO · 수락/거절 · 실패 · 재시도 · 계정 맥락 오류.
 import fs from 'node:fs'
+import { execFileSync } from 'node:child_process'
 import http from 'node:http'
 import os from 'node:os'
 import path from 'node:path'
@@ -34,11 +35,14 @@ const ANALYTICS_DOUBLE = `export function track(e) { (globalThis.__track ??= [])
 const AUTH_DOUBLE = `
 import { useSyncExternalStore } from 'react'
 let user = { id: 'viewer-A' }
+let loading = false
 const subs = new Set()
+globalThis.__setLoading = (value) => { loading = value; subs.forEach((f) => f()) }
 globalThis.__setUser = (id) => { user = id ? { id } : null; subs.forEach((f) => f()) }
 export function useUser() {
   const u = useSyncExternalStore((f) => (subs.add(f), () => subs.delete(f)), () => user)
-  return { user: u, profile: null, role: 'user', isLoading: false, isAuthenticated: !!u }
+  const isLoading = useSyncExternalStore((f) => (subs.add(f), () => subs.delete(f)), () => loading)
+  return { user: u, profile: null, role: 'user', isLoading, isAuthenticated: !!u }
 }
 `
 const ENTRY = `
@@ -108,7 +112,11 @@ beforeAll(async () => {
       '@': path.join(web, 'src'),
     },
   })
-  fs.writeFileSync(path.join(dir, 'index.html'), `<!doctype html><html lang="ko"><head><meta charset="utf-8"></head><body><div id="root"></div><script type="module" src="app.js"></script></body></html>`)
+  const cssInput = path.join(dir, 'tw.input.css'), cssOutput = path.join(dir, 'tw.css')
+  fs.writeFileSync(cssInput, '@tailwind base;\n@tailwind components;\n@tailwind utilities;\n')
+  execFileSync(process.execPath, [req.resolve('tailwindcss/lib/cli.js'), '-c', path.join(web, 'tailwind.config.ts'), '--content', [path.join(web, 'src/components/textfit/TrialLinkConsent.tsx'), path.join(web, 'src/components/ui/tines-kit.ts')].join(','), '-i', cssInput, '-o', cssOutput], { cwd: web, stdio: 'pipe' })
+  const styles = fs.readFileSync(path.resolve(web, '../../packages/design-tokens/src/tokens.css'), 'utf8') + fs.readFileSync(cssOutput, 'utf8')
+  fs.writeFileSync(path.join(dir, 'index.html'), `<!doctype html><html lang="ko"><head><meta charset="utf-8"><style>${styles}</style></head><body><div id="root"></div><script type="module" src="app.js"></script></body></html>`)
   server = http.createServer((q, s) => {
     const f = path.join(dir, new URL(q.url ?? '/', 'http://x').pathname.slice(1) || 'index.html')
     if (!f.startsWith(dir) || !fs.existsSync(f)) return void (s.writeHead(404), s.end())
@@ -633,4 +641,110 @@ describe('TrialLinkConsent 계측 (T-0360)', () => {
     expect(errors).toEqual([])
     await page.close()
   }, 60_000)
+})
+
+
+describe('TRIAL-LINK-RETURN-READ existing account records', () => {
+  it('fresh return reads only on explicit native action, showing checked records and existing withdrawal entry', async () => {
+    const page = await fresh('consent')
+    await settle(page)
+    expect(await calls(page)).toEqual([])
+    expect(await tid(page, 'trial-link-read-existing').count()).toBe(1)
+    await tid(page, 'trial-link-read-existing').focus()
+    await page.keyboard.press('Enter')
+    await tid(page, 'trial-link-records').waitFor()
+    expect(await calls(page)).toEqual(['result'])
+    expect(await tid(page, 'trial-link-withdraw').count()).toBe(1)
+    expect(await tid(page, 'trial-link-linked').textContent()).not.toContain('claim')
+    await page.close()
+  }, 60_000)
+})
+
+
+describe('TRIAL-LINK-RETURN-READ recovery and owner lifetime', () => {
+  it.each(['no_chain', 'chain_closed', 'expired'])('prepare %s recovers through result only', async code => {
+    const page = await fresh('consent', { prepare: [{ ok: false, code }] })
+    await tid(page, 'trial-link-prepare').click()
+    await tid(page, 'trial-link-error').waitFor()
+    await tid(page, 'trial-link-read-existing').click()
+    await tid(page, 'trial-link-records').waitFor()
+    expect(await calls(page)).toEqual(['prepare', 'result'])
+    expect(await tid(page, 'trial-link-withdraw').count()).toBe(1)
+    await page.close()
+  })
+  it('empty result stays distinct and never offers withdrawal', async () => {
+    const page = await fresh('consent', { result: [{ ok: true, records: [] }] })
+    await tid(page, 'trial-link-read-existing').click()
+    await tid(page, 'trial-link-none').waitFor()
+    expect(await tid(page, 'trial-link-withdraw').count()).toBe(0)
+    expect(await calls(page)).toEqual(['result'])
+    await page.close()
+  })
+  it.each([null, 'no_chain'])('failed read is not linked success and retries result only (%s)', async code => {
+    const page = await fresh('consent', { prepare: code ? [{ ok: false, code }] : [], result: [{ __throw: true }] })
+    const width = code ? 1440 : 1280
+    await page.setViewportSize({ width, height: 900 })
+    if (code) { await tid(page, 'trial-link-prepare').click(); await tid(page, 'trial-link-error').waitFor() }
+    await tid(page, 'trial-link-read-existing').click()
+    await tid(page, 'trial-link-read-failed').waitFor()
+    expect(await tid(page, 'trial-link-linked').count()).toBe(0)
+    expect(await tid(page, 'trial-link-unknown').count()).toBe(0)
+    expect(await tid(page, 'trial-link-withdraw').count()).toBe(0)
+    expect(await calls(page)).toEqual(code ? ['prepare', 'result'] : ['result'])
+    expect(await tid(page, 'trial-link-result-retry').boundingBox().then(b => b?.height)).toBeGreaterThanOrEqual(44)
+    await tid(page, 'trial-link-result-retry').focus()
+    if (process.env.TRIAL_RETURN_PC_OUT) await page.screenshot({ path: path.join(process.env.TRIAL_RETURN_PC_OUT, `trial-return-${width}-read-failed.png`), fullPage: true })
+    await page.keyboard.press('Enter')
+    await tid(page, 'trial-link-records').waitFor()
+    expect(await calls(page)).toEqual(code ? ['prepare', 'result', 'result'] : ['result', 'result'])
+    await page.close()
+  })
+  it('held A result and duplicate click cannot survive owner change or create another request', async () => {
+    const page = await fresh('consent', { result: [{ __hold: { ok: true, records: [] } }] })
+    await tid(page, 'trial-link-read-existing').dblclick()
+    await tid(page, 'trial-link-busy').waitFor()
+    expect(await calls(page)).toEqual(['result'])
+    await page.evaluate(() => (window as unknown as { __setUser: (id: string) => void }).__setUser('viewer-B'))
+    await tid(page, 'trial-link-read-existing').waitFor()
+    await page.evaluate(() => (window as unknown as { __release: () => void }).__release())
+    await settle(page)
+    expect(await tid(page, 'trial-link-none').count()).toBe(0)
+    expect(await tid(page, 'trial-link-linked').count()).toBe(0)
+    expect(await tid(page, 'trial-link-withdraw').count()).toBe(0)
+    await tid(page, 'trial-link-read-existing').click()
+    await tid(page, 'trial-link-records').waitFor()
+    expect(await calls(page)).toEqual(['result', 'result'])
+    await page.close()
+  })
+  it('loading and signed out never offer or automatically request existing records', async () => {
+    const page = await fresh('consent')
+    await page.evaluate(() => (window as unknown as { __setLoading: (v: boolean) => void }).__setLoading(true))
+    await tid(page, 'trial-link-viewer-loading').waitFor()
+    expect(await tid(page, 'trial-link-read-existing').count()).toBe(0)
+    await page.evaluate(() => { const w = window as unknown as { __setLoading: (v: boolean) => void; __setUser: (id: null) => void }; w.__setUser(null); w.__setLoading(false) })
+    await tid(page, 'trial-link-signed-out').waitFor()
+    expect(await tid(page, 'trial-link-read-existing').count()).toBe(0)
+    expect(await calls(page)).toEqual([])
+    await page.close()
+  })
+  it.each([1280, 1440])('native PC %i has visible focus, 44px target and honest existing-record result', async width => {
+    const page = await fresh('consent')
+    await page.setViewportSize({ width, height: 900 })
+    await tid(page, 'trial-link-prepare').focus()
+    await page.keyboard.press('Tab')
+    expect(await tid(page, 'trial-link-read-existing').evaluate(el => document.activeElement === el)).toBe(true)
+    const before = await tid(page, 'trial-link-read-existing').boundingBox()
+    expect(before?.height).toBeGreaterThanOrEqual(44)
+    const outline = await tid(page, 'trial-link-read-existing').evaluate(el => getComputedStyle(el).outlineStyle)
+    expect(outline).not.toBe('none')
+    if (process.env.TRIAL_RETURN_PC_OUT) await page.screenshot({ path: path.join(process.env.TRIAL_RETURN_PC_OUT, `trial-return-${width}-focused.png`), fullPage: true })
+    await page.keyboard.press(width === 1280 ? 'Enter' : 'Space')
+    await tid(page, 'trial-link-records').waitFor()
+    expect(await calls(page)).toEqual(['result'])
+    expect(await tid(page, 'trial-link-linked').textContent()).toContain('\uC5F0\uACB0\uB41C \uCCB4\uD5D8 \uAE30\uB85D\uC744 \uD655\uC778')
+    expect(await tid(page, 'trial-link-withdraw').count()).toBe(1)
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
+    if (process.env.TRIAL_RETURN_PC_OUT) await page.screenshot({ path: path.join(process.env.TRIAL_RETURN_PC_OUT, `trial-return-${width}-records.png`), fullPage: true })
+    await page.close()
+  })
 })
