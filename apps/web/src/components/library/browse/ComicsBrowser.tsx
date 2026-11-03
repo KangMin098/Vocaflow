@@ -8,8 +8,9 @@
 
 'use client'
 
-import { useCallback, useMemo, useState } from 'react'
+import { useCallback, useMemo, useState, useTransition } from 'react'
 import Link from 'next/link'
+import { useRouter } from 'next/navigation'
 import { ArrowRight, BookImage, PlayCircle } from 'lucide-react'
 
 import { V_BANDS, vBandOf, type VBand } from '@/lib/library/genres'
@@ -45,6 +46,13 @@ export function ComicsBrowser({
   // 고른 레벨 밴드는 주소가 기억한다 — 만화 하나를 열었다 뒤로 와도 조건이 남는다.
   //   왜 `router.replace` 가 아닌지는 `lib/library/shelf-url-state.ts` 머리 주석.
   const { searchParams, setParams } = useShelfUrlState()
+  // 못 읽은 목록은 이 자리에서 같은 목록을 다시 읽는다(T-0448) — 서버 데이터만 새로 받는다. 다시 읽는 동안 또 눌러도 한 번만.
+  const router = useRouter()
+  const [retrying, startRetry] = useTransition()
+  const retry = useCallback(() => {
+    if (retrying) return
+    startRetry(() => router.refresh())
+  }, [retrying, router])
   const [band, setBandState] = useState<VBand | null>(() =>
     readEnumParam<VBand>(
       searchParams,
@@ -85,9 +93,11 @@ export function ComicsBrowser({
       <ShelfEmptyState
         tone="error"
         title="지금 만화 목록을 불러오지 못했어요"
-        body="서가가 빈 게 아니라 목록을 읽는 데 실패했어요. 새로고침하면 대개 돌아오고, 그동안 원문으로 읽는 길은 열려 있어요."
+        body="서가가 빈 게 아니라 목록을 읽는 데 실패했어요. 「다시 불러오기」를 누르면 대개 돌아오고, 그동안 원문으로 읽는 길은 열려 있어요."
         ctaHref="/library/books"
         ctaLabel="도서 보러 가기"
+        onAction={retry}
+        actionLabel={retrying ? '다시 불러오는 중' : '다시 불러오기'}
       />
     ) : (
       <ShelfEmptyState

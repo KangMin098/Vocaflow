@@ -1,0 +1,56 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+◇ injected env (0) from ..\..\.env.local // tip: ⌘ enable debugging { debug: true }
+◇ injected env (0) from .env.local // tip: ⌘ multiple files { path: ['.env.local', '.env'] }
+
+[7m[1m[36m RUN [39m[22m[27m [36mv1.6.1[39m [90mD:/workspace/vocaflow-comics-catalog-retry/apps/web[39m
+
+ [33m❯[39m src/components/library/browse/__tests__/comics-catalog-retry.test.tsx [2m ([22m[2m4 tests[22m [2m|[22m [31m2 failed[39m[2m)[22m[33m 31943[2mms[22m[39m
+[31m   [33m❯[31m src/components/library/browse/__tests__/comics-catalog-retry.test.tsx[2m > [22mComicsBrowser — 목록을 못 읽었을 때[2m > [22m(a) 「다시 불러오기」 단추 → 같은 목록을 다시 읽는다(Enter · 클릭 각 1회)[39m
+[31m     → expected +0 to be 1 // Object.is equality[39m
+[31m   [33m❯[31m src/components/library/browse/__tests__/comics-catalog-retry.test.tsx[2m > [22mComicsBrowser — 목록을 못 읽었을 때[2m > [22m(b) 오류 알림 · 도서로 가는 길은 그대로 · 단추 44px · 초점 표시 · 넘침 없음[39m
+[31m     → locator.evaluate: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for getByRole('button', { name: /다시 불러오/ })[22m
+[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[1m[7m Failed Tests 2 [27m[22m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/components/library/browse/__tests__/comics-catalog-retry.test.tsx[2m > [22mComicsBrowser — 목록을 못 읽었을 때[2m > [22m(a) 「다시 불러오기」 단추 → 같은 목록을 다시 읽는다(Enter · 클릭 각 1회)
+[31m[1mAssertionError[22m: expected +0 to be 1 // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 1[39m
+[31m+ 0[39m
+
+[36m [2m❯[22m src/components/library/browse/__tests__/comics-catalog-retry.test.tsx:[2m121:31[22m[39m
+    [90m119| [39m    [35mawait[39m [34mmount[39m({ items[33m:[39m [][33m,[39m loadError[33m:[39m [35mtrue[39m })
+    [90m120| [39m    [35mconst[39m btn [33m=[39m [34mretryBtn[39m()
+    [90m121| [39m    [34mexpect[39m([35mawait[39m btn[33m.[39m[34mcount[39m())[33m.[39m[34mtoBe[39m([34m1[39m)
+    [90m   | [39m                              [31m^[39m
+    [90m122| [39m    [35mawait[39m btn[33m.[39m[34mfocus[39m()
+    [90m123| [39m    [35mawait[39m page[33m.[39mkeyboard[33m.[39m[34mpress[39m([32m'Enter'[39m)
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/components/library/browse/__tests__/comics-catalog-retry.test.tsx[2m > [22mComicsBrowser — 목록을 못 읽었을 때[2m > [22m(b) 오류 알림 · 도서로 가는 길은 그대로 · 단추 44px · 초점 표시 · 넘침 없음
+[31m[1mTimeoutError[22m: locator.evaluate: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for getByRole('button', { name: /다시 불러오/ })[22m
+[39m
+[36m [2m❯[22m src/components/library/browse/__tests__/comics-catalog-retry.test.tsx:[2m142:24[22m[39m
+    [90m140| [39m      [35mawait[39m page[33m.[39mkeyboard[33m.[39m[34mpress[39m([32m'Tab'[39m)
+    [90m141| [39m      [35mconst[39m btn [33m=[39m [34mretryBtn[39m()
+    [90m142| [39m      [34mexpect[39m([35mawait[39m btn[33m.[39m[34mevaluate[39m((el) [33m=>[39m el [33m===[39m document[33m.[39mactiveElement)…
+    [90m   | [39m                       [31m^[39m
+    [90m143| [39m      [35mif[39m ([33mCSS[39m) {
+    [90m144| [39m        [34mexpect[39m(([35mawait[39m btn[33m.[39m[34mboundingBox[39m())[33m![39m[33m.[39mheight)[33m.[39m[34mtoBeGreaterThanOrEqu[39m…
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯[22m[39m
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m2 failed[39m[22m[2m | [22m[1m[32m2 passed[39m[22m[90m (4)[39m
+[2m   Start at [22m 18:11:45
+[2m   Duration [22m 33.17s[2m (transform 41ms, setup 0ms, collect 478ms, tests 31.94s, environment 0ms, prepare 144ms)[22m
+
