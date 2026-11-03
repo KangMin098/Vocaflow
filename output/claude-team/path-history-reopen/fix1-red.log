@@ -1,0 +1,53 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+◇ injected env (0) from ..\..\.env.local // tip: ⌁ auth for agents [www.vestauth.com]
+◇ injected env (0) from .env.local // tip: ⌘ suppress logs { quiet: true }
+
+[7m[1m[36m RUN [39m[22m[27m [36mv1.6.1[39m [90mD:/workspace/vocaflow-path-history-reopen/apps/web[39m
+
+ [33m❯[39m src/lib/learner/__tests__/recent-activity-auth-read.test.ts [2m ([22m[2m4 tests[22m [2m|[22m [31m2 failed[39m[2m)[22m[90m 23[2mms[22m[39m
+[31m   [33m❯[31m src/lib/learner/__tests__/recent-activity-auth-read.test.ts[2m > [22mfetchRecentActivity — 신원 확인 실패[2m > [22m인증 오류(AuthRetryableFetchError) · 사용자 없음 → failed(빈 기록 아님) · 기록 표 조회 0[39m
+[31m     → expected false to be true // Object.is equality[39m
+[31m   [33m❯[31m src/lib/learner/__tests__/recent-activity-auth-read.test.ts[2m > [22mfetchRecentActivity — 신원 확인 실패[2m > [22mgetUser 예외 → failed[39m
+[31m     → Failed to fetch[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[1m[7m Failed Tests 2 [27m[22m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/lib/learner/__tests__/recent-activity-auth-read.test.ts[2m > [22mfetchRecentActivity — 신원 확인 실패[2m > [22m인증 오류(AuthRetryableFetchError) · 사용자 없음 → failed(빈 기록 아님) · 기록 표 조회 0
+[31m[1mAssertionError[22m: expected false to be true // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- true[39m
+[31m+ false[39m
+
+[36m [2m❯[22m src/lib/learner/__tests__/recent-activity-auth-read.test.ts:[2m38:22[22m[39m
+    [90m 36| [39m    db[33m.[39mauth [33m=[39m [35masync[39m () [33m=>[39m ({ data[33m:[39m { user[33m:[39m [35mnull[39m }[33m,[39m error[33m:[39m { name[33m:[39m [32m'Aut[39m…
+    [90m 37| [39m    [35mconst[39m r [33m=[39m [35mawait[39m [34mfetchRecentActivity[39m()
+    [90m 38| [39m    [34mexpect[39m(r[33m.[39mfailed)[33m.[39m[34mtoBe[39m([35mtrue[39m)
+    [90m   | [39m                     [31m^[39m
+    [90m 39| [39m    [34mexpect[39m(r[33m.[39mitems)[33m.[39m[34mtoEqual[39m([])
+    [90m 40| [39m    [34mexpect[39m(r[33m.[39mviewerId)[33m.[39m[34mtoBeNull[39m()
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/lib/learner/__tests__/recent-activity-auth-read.test.ts[2m > [22mfetchRecentActivity — 신원 확인 실패[2m > [22mgetUser 예외 → failed
+[31m[1mTypeError[22m: Failed to fetch[39m
+[36m [2m❯[22m Object.db.auth src/lib/learner/__tests__/recent-activity-auth-read.test.ts:[2m46:13[22m[39m
+    [90m 44| [39m  [34mit[39m([32m'getUser 예외 → failed'[39m[33m,[39m [35masync[39m () [33m=>[39m {
+    [90m 45| [39m    db[33m.[39mauth [33m=[39m [35masync[39m () [33m=>[39m {
+    [90m 46| [39m      [35mthrow[39m [35mnew[39m [33mTypeError[39m([32m'Failed to fetch'[39m)
+    [90m   | [39m            [31m^[39m
+    [90m 47| [39m    }
+    [90m 48| [39m    [35mconst[39m r [33m=[39m [35mawait[39m [34mfetchRecentActivity[39m()
+[90m [2m❯[22m Object.getUser src/lib/learner/__tests__/recent-activity-auth-read.test.ts:[2m9:31[22m[39m
+[90m [2m❯[22m Module.<anonymous> src/lib/learner/recent-activity-query.ts:[2m121:25[22m[39m
+[90m [2m❯[22m src/lib/learner/__tests__/recent-activity-auth-read.test.ts:[2m48:15[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯[22m[39m
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m2 failed[39m[22m[2m | [22m[1m[32m2 passed[39m[22m[90m (4)[39m
+[2m   Start at [22m 15:52:16
+[2m   Duration [22m 2.29s[2m (transform 244ms, setup 0ms, collect 198ms, tests 23ms, environment 0ms, prepare 434ms)[22m
+
