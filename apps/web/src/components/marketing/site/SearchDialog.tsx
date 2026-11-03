@@ -21,7 +21,29 @@ type State =
   | { kind: 'idle' }
   | { kind: 'loading' }
   | { kind: 'done'; q: string; groups: SearchGroups; partial: string[] }
-  | { kind: 'error' }
+  | { kind: 'error'; retrying: boolean }
+
+/**
+ * 검색 실패 안내 + 명시적 「다시 검색」(T-0499) — 같은 검색어를 한 번 다시 찾는다. 자동 재시도는 없다.
+ * 다시 찾는 동안에도 안내와 단추를 그대로 두어(aria-busy) 초점을 잃지 않는다.
+ */
+export function SearchErrorRetry({ retrying, onRetry }: { retrying: boolean; onRetry: () => void }) {
+  return (
+    <div className="flex flex-col items-center gap-3 px-3 py-10 text-center" data-testid="search-error">
+      <p className="font-display text-[15px] text-[var(--t1)]">지금 검색을 불러오지 못했어요. 잠시 뒤에 다시 해 보세요.</p>
+      <button
+        type="button"
+        data-testid="search-retry"
+        aria-busy={retrying ? 'true' : undefined}
+        aria-disabled={retrying ? 'true' : undefined}
+        onClick={() => { if (!retrying) onRetry() }}
+        className={`inline-flex min-h-[44px] items-center rounded-full border border-[var(--ju)] px-4 font-display text-[14px] font-[700] text-[var(--ju)] aria-disabled:opacity-60 ${FOCUS}`}
+      >
+        다시 검색
+      </button>
+    </div>
+  )
+}
 
 export function SearchButton() {
   const [open, setOpen] = useState(false)
@@ -62,6 +84,15 @@ function SearchDialog({ onClose }: { onClose: () => void }) {
   const titleId = useId()
 
   useEffect(() => { input.current?.focus() }, [])
+  // 다시 검색 — 같은 검색어로 한 번 더(검색어가 바뀌지 않으면 효과가 다시 돌지 않으므로 시도 번호를 둔다)
+  const [attempt, setAttempt] = useState(0)
+  const retryRun = useRef(false)
+  const retry = () => {
+    if (state.kind !== 'error' || state.retrying) return
+    retryRun.current = true
+    setState({ kind: 'error', retrying: true })
+    setAttempt((n) => n + 1)
+  }
 
   // 조회 — 200ms 모았다가, 앞선 요청은 취소
   useEffect(() => {
@@ -69,18 +100,23 @@ function SearchDialog({ onClose }: { onClose: () => void }) {
     if (!term) { setState({ kind: 'idle' }); return }
     const ctl = new AbortController()
     const t = setTimeout(async () => {
-      setState({ kind: 'loading' })
+      // 다시 검색이면 실패 안내 · 단추를 그대로 둔 채(초점 유지) 기다린다. 새 검색어면 기존처럼 「찾는 중」
+      if (retryRun.current) {
+        retryRun.current = false
+      } else {
+        setState({ kind: 'loading' })
+      }
       try {
         const r = await fetch(`/api/search?q=${encodeURIComponent(term)}`, { signal: ctl.signal })
         if (!r.ok) throw new Error(String(r.status))
         const j = (await r.json()) as { q: string; groups: SearchGroups; partial: string[] }
         setState({ kind: 'done', q: j.q, groups: j.groups, partial: j.partial })
       } catch (e) {
-        if ((e as Error).name !== 'AbortError') setState({ kind: 'error' })
+        if ((e as Error).name !== 'AbortError') setState({ kind: 'error', retrying: false })
       }
     }, 200)
     return () => { clearTimeout(t); ctl.abort() }
-  }, [q])
+  }, [q, attempt])
 
   // Esc 닫기 · Tab 은 창 안에서만
   const onKeyDown = (e: React.KeyboardEvent) => {
@@ -120,7 +156,8 @@ function SearchDialog({ onClose }: { onClose: () => void }) {
             id={`${titleId}-q`}
             ref={input}
             value={q}
-            onChange={(e) => setQ(e.target.value)}
+            onChange={(e) => { retryRun.current = false; setQ(e.target.value) }}
+            onKeyDown={(e) => { if (e.key === 'Enter' && state.kind === 'error') { e.preventDefault(); retry() } }}
             placeholder="화면 · 도서 · 단어 · 영상 검색"
             autoComplete="off"
             className="h-14 min-w-0 flex-1 bg-transparent font-display text-[17px] text-[var(--t1)] outline-none placeholder:text-[var(--t2)] focus:outline-none focus-visible:outline-none"
@@ -133,7 +170,7 @@ function SearchDialog({ onClose }: { onClose: () => void }) {
         <div className="max-h-[60vh] overflow-y-auto p-3" aria-live="polite">
           {state.kind === 'idle' && <p className="px-3 py-10 text-center font-display text-[15px] text-[var(--t2)]">검색어를 입력하세요.</p>}
           {state.kind === 'loading' && <p className="px-3 py-10 text-center font-display text-[15px] text-[var(--t2)]">찾는 중…</p>}
-          {state.kind === 'error' && <p className="px-3 py-10 text-center font-display text-[15px] text-[var(--t1)]">지금 검색을 불러오지 못했어요. 잠시 뒤에 다시 해 보세요.</p>}
+          {state.kind === 'error' && <SearchErrorRetry retrying={state.retrying} onRetry={retry} />}
           {state.kind === 'done' && total === 0 && (
             <div className="flex flex-col items-center px-3 py-8 text-center">
               <Image src="/illustrations/tines/spot-search.webp" alt="" width={1328} height={1328} className="w-[120px]" />

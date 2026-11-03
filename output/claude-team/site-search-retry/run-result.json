@@ -1,0 +1,483 @@
+{
+  "origin": "file://",
+  "checks": {
+    "states": [
+      {
+        "ok": true,
+        "d": {
+          "width": 1280,
+          "s0": {
+            "error": true,
+            "button": true,
+            "busy": null,
+            "focusOnRetry": false,
+            "focusOnInput": true,
+            "requests": 1,
+            "aborted": 0,
+            "loading": false,
+            "results": false,
+            "h": 44,
+            "outline": "none"
+          }
+        }
+      },
+      {
+        "ok": true,
+        "d": {
+          "width": 1280,
+          "s2": {
+            "error": true,
+            "button": true,
+            "busy": null,
+            "focusOnRetry": true,
+            "focusOnInput": false,
+            "requests": 2,
+            "aborted": 1,
+            "loading": false,
+            "results": false,
+            "h": 44,
+            "outline": "solid"
+          }
+        }
+      },
+      {
+        "ok": true,
+        "d": {
+          "width": 1280,
+          "before": {
+            "error": true,
+            "button": true,
+            "busy": "true",
+            "focusOnRetry": true,
+            "focusOnInput": false,
+            "requests": 5,
+            "aborted": 4,
+            "loading": false,
+            "results": false,
+            "h": 44,
+            "outline": "none"
+          },
+          "s4": {
+            "error": false,
+            "button": false,
+            "busy": null,
+            "focusOnRetry": false,
+            "focusOnInput": true,
+            "requests": 6,
+            "aborted": 5,
+            "loading": false,
+            "results": true,
+            "h": 0,
+            "outline": null
+          }
+        }
+      },
+      {
+        "ok": true,
+        "d": {
+          "width": 1280,
+          "r0": 6,
+          "r1": 6
+        }
+      },
+      {
+        "ok": true,
+        "d": {
+          "width": 1440,
+          "s0": {
+            "error": true,
+            "button": true,
+            "busy": null,
+            "focusOnRetry": false,
+            "focusOnInput": true,
+            "requests": 1,
+            "aborted": 0,
+            "loading": false,
+            "results": false,
+            "h": 44,
+            "outline": "none"
+          }
+        }
+      },
+      {
+        "ok": true,
+        "d": {
+          "width": 1440,
+          "s2": {
+            "error": true,
+            "button": true,
+            "busy": null,
+            "focusOnRetry": true,
+            "focusOnInput": false,
+            "requests": 2,
+            "aborted": 1,
+            "loading": false,
+            "results": false,
+            "h": 44,
+            "outline": "solid"
+          }
+        }
+      },
+      {
+        "ok": true,
+        "d": {
+          "width": 1440,
+          "before": {
+            "error": true,
+            "button": true,
+            "busy": "true",
+            "focusOnRetry": true,
+            "focusOnInput": false,
+            "requests": 5,
+            "aborted": 4,
+            "loading": false,
+            "results": false,
+            "h": 44,
+            "outline": "none"
+          },
+          "s4": {
+            "error": false,
+            "button": false,
+            "busy": null,
+            "focusOnRetry": false,
+            "focusOnInput": true,
+            "requests": 6,
+            "aborted": 5,
+            "loading": false,
+            "results": true,
+            "h": 0,
+            "outline": null
+          }
+        }
+      },
+      {
+        "ok": true,
+        "d": {
+          "width": 1440,
+          "r0": 6,
+          "r1": 6
+        }
+      }
+    ],
+    "accessibility": [
+      {
+        "ok": true,
+        "d": {
+          "width": 1280,
+          "sf": {
+            "error": true,
+            "button": true,
+            "busy": null,
+            "focusOnRetry": true,
+            "focusOnInput": false,
+            "requests": 1,
+            "aborted": 0,
+            "loading": false,
+            "results": false,
+            "h": 44,
+            "outline": "solid"
+          }
+        }
+      },
+      {
+        "ok": true,
+        "d": {
+          "width": 1440,
+          "sf": {
+            "error": true,
+            "button": true,
+            "busy": null,
+            "focusOnRetry": true,
+            "focusOnInput": false,
+            "requests": 1,
+            "aborted": 0,
+            "loading": false,
+            "results": false,
+            "h": 44,
+            "outline": "solid"
+          }
+        }
+      }
+    ],
+    "journey_interaction": [
+      {
+        "ok": true,
+        "d": {
+          "width": 1280,
+          "s1": {
+            "error": true,
+            "button": true,
+            "busy": "true",
+            "focusOnRetry": true,
+            "focusOnInput": false,
+            "requests": 2,
+            "aborted": 1,
+            "loading": false,
+            "results": false,
+            "h": 44,
+            "outline": "solid"
+          },
+          "s1b": {
+            "error": true,
+            "button": true,
+            "busy": "true",
+            "focusOnRetry": true,
+            "focusOnInput": false,
+            "requests": 2,
+            "aborted": 1,
+            "loading": false,
+            "results": false,
+            "h": 44,
+            "outline": "solid"
+          }
+        }
+      },
+      {
+        "ok": true,
+        "d": {
+          "width": 1280,
+          "s3": {
+            "error": false,
+            "button": false,
+            "busy": null,
+            "focusOnRetry": false,
+            "focusOnInput": true,
+            "requests": 3,
+            "aborted": 2,
+            "loading": false,
+            "results": true,
+            "h": 0,
+            "outline": null
+          }
+        }
+      },
+      {
+        "ok": true,
+        "d": {
+          "width": 1440,
+          "s1": {
+            "error": true,
+            "button": true,
+            "busy": "true",
+            "focusOnRetry": true,
+            "focusOnInput": false,
+            "requests": 2,
+            "aborted": 1,
+            "loading": false,
+            "results": false,
+            "h": 44,
+            "outline": "solid"
+          },
+          "s1b": {
+            "error": true,
+            "button": true,
+            "busy": "true",
+            "focusOnRetry": true,
+            "focusOnInput": false,
+            "requests": 2,
+            "aborted": 1,
+            "loading": false,
+            "results": false,
+            "h": 44,
+            "outline": "solid"
+          }
+        }
+      },
+      {
+        "ok": true,
+        "d": {
+          "width": 1440,
+          "s3": {
+            "error": false,
+            "button": false,
+            "busy": null,
+            "focusOnRetry": false,
+            "focusOnInput": true,
+            "requests": 3,
+            "aborted": 2,
+            "loading": false,
+            "results": true,
+            "h": 0,
+            "outline": null
+          }
+        }
+      }
+    ],
+    "layout_pc": [
+      {
+        "ok": true,
+        "d": {
+          "width": 1280,
+          "lay": {
+            "scrollW": 1280,
+            "clientW": 1280
+          }
+        }
+      },
+      {
+        "ok": true,
+        "d": {
+          "width": 1440,
+          "lay": {
+            "scrollW": 1440,
+            "clientW": 1440
+          }
+        }
+      }
+    ],
+    "render": [
+      {
+        "ok": true,
+        "d": {
+          "width": 1280,
+          "errors": []
+        }
+      },
+      {
+        "ok": true,
+        "d": {
+          "width": 1440,
+          "errors": []
+        }
+      }
+    ]
+  },
+  "widths": {
+    "1280": {
+      "s0": {
+        "error": true,
+        "button": true,
+        "busy": null,
+        "focusOnRetry": false,
+        "focusOnInput": true,
+        "requests": 1,
+        "aborted": 0,
+        "loading": false,
+        "results": false,
+        "h": 44,
+        "outline": "none"
+      },
+      "s1": {
+        "error": true,
+        "button": true,
+        "busy": "true",
+        "focusOnRetry": true,
+        "focusOnInput": false,
+        "requests": 2,
+        "aborted": 1,
+        "loading": false,
+        "results": false,
+        "h": 44,
+        "outline": "solid"
+      },
+      "s2": {
+        "error": true,
+        "button": true,
+        "busy": null,
+        "focusOnRetry": true,
+        "focusOnInput": false,
+        "requests": 2,
+        "aborted": 1,
+        "loading": false,
+        "results": false,
+        "h": 44,
+        "outline": "solid"
+      },
+      "s3": {
+        "error": false,
+        "button": false,
+        "busy": null,
+        "focusOnRetry": false,
+        "focusOnInput": true,
+        "requests": 3,
+        "aborted": 2,
+        "loading": false,
+        "results": true,
+        "h": 0,
+        "outline": null
+      },
+      "s4": {
+        "error": false,
+        "button": false,
+        "busy": null,
+        "focusOnRetry": false,
+        "focusOnInput": true,
+        "requests": 6,
+        "aborted": 5,
+        "loading": false,
+        "results": true,
+        "h": 0,
+        "outline": null
+      }
+    },
+    "1440": {
+      "s0": {
+        "error": true,
+        "button": true,
+        "busy": null,
+        "focusOnRetry": false,
+        "focusOnInput": true,
+        "requests": 1,
+        "aborted": 0,
+        "loading": false,
+        "results": false,
+        "h": 44,
+        "outline": "none"
+      },
+      "s1": {
+        "error": true,
+        "button": true,
+        "busy": "true",
+        "focusOnRetry": true,
+        "focusOnInput": false,
+        "requests": 2,
+        "aborted": 1,
+        "loading": false,
+        "results": false,
+        "h": 44,
+        "outline": "solid"
+      },
+      "s2": {
+        "error": true,
+        "button": true,
+        "busy": null,
+        "focusOnRetry": true,
+        "focusOnInput": false,
+        "requests": 2,
+        "aborted": 1,
+        "loading": false,
+        "results": false,
+        "h": 44,
+        "outline": "solid"
+      },
+      "s3": {
+        "error": false,
+        "button": false,
+        "busy": null,
+        "focusOnRetry": false,
+        "focusOnInput": true,
+        "requests": 3,
+        "aborted": 2,
+        "loading": false,
+        "results": true,
+        "h": 0,
+        "outline": null
+      },
+      "s4": {
+        "error": false,
+        "button": false,
+        "busy": null,
+        "focusOnRetry": false,
+        "focusOnInput": true,
+        "requests": 6,
+        "aborted": 5,
+        "loading": false,
+        "results": true,
+        "h": 0,
+        "outline": null
+      }
+    }
+  },
+  "fail": [],
+  "pass": true
+}
