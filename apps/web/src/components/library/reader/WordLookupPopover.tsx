@@ -114,6 +114,13 @@ export function WordLookupPopover({ surface, anchorRect, onClose, desktopLearner
     }
   }, [surface, attempt])
 
+  // 다시 불러오기(T-0461) — 누른 단추는 「찾는 중…」으로 바뀌며 사라진다. 비모달 초점이면 창으로 먼저 옮겨 두어
+  //   초점이 <body> 로 떨어지지 않게 한다(창은 tabIndex -1 · aria-busy · aria-live 로 결과를 알린다). 그 밖에는 그대로.
+  const retry = () => {
+    if (nonmodalFocus) ref.current?.focus({ preventScroll: true })
+    setAttempt((value) => value + 1)
+  }
+
   // close on Esc / scroll / outside click
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -242,7 +249,7 @@ export function WordLookupPopover({ surface, anchorRect, onClose, desktopLearner
               </p>
               <button
                 type="button"
-                onClick={() => setAttempt((value) => value + 1)}
+                onClick={retry}
                 className="mt-3 inline-flex min-h-11 items-center gap-2 rounded-full border border-[var(--bd)] px-3 font-body text-[12px] text-[var(--t1)] hover:bg-[var(--bg2)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--p)]"
               >
                 <RotateCw size={14} aria-hidden />
