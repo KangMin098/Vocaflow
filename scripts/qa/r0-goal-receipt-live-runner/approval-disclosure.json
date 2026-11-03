@@ -3,14 +3,14 @@
   "proposed": {
     "file": "scope.proposed.json",
     "status": "EXTERNAL_DECISION",
-    "sha256": "fd229d70d5f64c1f30f659fa3066753bfd02b252f498dfcae10fab7eea213964",
-    "bytes": 18924
+    "sha256": "012b94e0af4ca04fcbe018febedf6a19fe6d2f512fdc4aac82d4fa8314fd7010",
+    "bytes": 19264
   },
   "prospective_approved": {
     "file": "scope.approved.prospective.json",
     "status": "APPROVED",
-    "sha256": "980db57ab5720a95560afecda97aa807f011f69093f573662e5a24953e9aa8ca",
-    "bytes": 18915,
+    "sha256": "b54b8cb626466f5db0895061c22c530263472f1a9e6378c7b29c59b162cfd47f",
+    "bytes": 19255,
     "activated": false
   },
   "diff": "only line: \"status\": \"EXTERNAL_DECISION\" -> \"status\": \"APPROVED\""

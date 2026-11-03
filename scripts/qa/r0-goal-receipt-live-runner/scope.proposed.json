@@ -97,7 +97,7 @@
       }
     },
     "derivation": "live prosrc scan 2026-11-02: reading_goal_append writes only reading_goal_revision (def md5 f58a25c1...); reading_goal_load / status_by_request_key write nothing; grade_dcp_item inserts only csat_item_attempts; submit_article_practice_with_goal updates only that attempt; article_practice_receipt_capture inserts only article_practice_receipt; get_article_practice_receipt writes nothing. Triggers: reading_goal_revision_append_only (guard), csat_item_attempts_goal_guard (guard), article_practice_receipt_immutable (guard).",
-    "reentry": "the /practice history re-entry adds 0 DB rows: readPracticeAttemptHistory is a SELECT on csat_item_attempts; /practice page loads fetchSessionQueue / fetchDueGameWords (SELECT) and fetchDcpPracticeItems -> prescribe_today (no INSERT/UPDATE/DELETE in migration 20260918140100; live definition not re-read here)"
+    "reentry": "the /practice history re-entry adds 0 DB rows: readPracticeAttemptHistory is a SELECT on csat_item_attempts; /practice also loads fetchSessionQueue / fetchDueGameWords (SELECT) and fetchDcpPracticeItems -> prescribe_today. Root read-only observation 2026-11-03: live prescribe_today definition md5 c6af846cf4238b8d3567ffca6a2a8802, direct body contains reads only (repo migration 20260918140100 also has no INSERT/UPDATE/DELETE in it). Limitation: functions it calls internally are not observed or traced"
   },
   "auth_effects_enumerated_not_zero": [
     "2 password sign-ins (A, B): auth.sessions +1 each, auth.refresh_tokens +>=1 each, auth.audit_log_entries +>=1 each, auth.users.last_sign_in_at updated each",
@@ -262,6 +262,7 @@
     "the total UPDATE count is NOT observable: row counts prove one bound attempt, not that no other UPDATE happened",
     "server-side Auth calls are NOT observable from the browser",
     "a completed browser journey plus matching after rows is PARTIAL proof only (finalize: pass false, level UI_AND_COUNTS_OBSERVED_PARTIAL); never a full QA PASS",
-    "the whole-journey count of read-only GET /auth/v1/user is unmeasured; it is reported, not verified against a number"
+    "the whole-journey count of read-only GET /auth/v1/user is unmeasured; it is reported, not verified against a number",
+    "prescribe_today (on /practice) is observed read-only in its direct body only (Root, md5 c6af846c…); its internal calls are not observed"
   ]
 }
