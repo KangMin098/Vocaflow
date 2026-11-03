@@ -101,6 +101,7 @@ export function UnifiedHeader({
   const [navOpen, setNavOpen] = useState(false)
 
   const hasChapterContext = book != null && currentChapterIdx != null
+  const isUserBookGroup = hasChapterContext && !text.bookId && Boolean(text.userBookGroupId)
   const totalChapters = chapters.length
   const completedCount = chapters.filter(
     (c) => c.status === 'completed' || c.status === 'extracted' || c.status === 'conquered',
@@ -138,8 +139,8 @@ export function UnifiedHeader({
             도서 개요(챕터 그리드·단어장)로 가려면 /library/books/[bookId]?preview=1
             (preview=1 이 enroll 재개 redirect 우회 — page.tsx skipEnrollRedirect). */}
         <Link
-          href={hasChapterContext ? `/library/books/${book.id}?preview=1` : '/text'}
-          aria-label={hasChapterContext ? '책으로 돌아가기' : '라이브러리로 돌아가기'}
+          href={hasChapterContext && text.bookId ? `/library/books/${book.id}?preview=1` : isUserBookGroup ? '/text?view=scripts' : '/text'}
+          aria-label={isUserBookGroup ? '내 글 목록으로 돌아가기' : hasChapterContext && text.bookId ? '책으로 돌아가기' : '라이브러리로 돌아가기'}
           className="inline-flex h-8 w-8 lg:h-11 lg:w-11 shrink-0 items-center justify-center rounded-[var(--r-md)] border border-transparent text-[var(--t2)] transition-all duration-[var(--dur-normal)] hover:border-[var(--bd)] hover:bg-[var(--bg)] hover:text-[var(--t1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--p)]"
         >
           <ArrowLeft size={16} strokeWidth={2} aria-hidden />
@@ -315,7 +316,12 @@ export function UnifiedHeader({
               </button>
               <ChapterNavButton chapter={nextChapter} direction="next" label="다음 장" />
               <span className="ml-0.5" />
-              <CompleteChapterButton textId={currentTextId} currentStatus={currentChapterStatus} />
+              <CompleteChapterButton
+                textId={currentTextId}
+                currentStatus={currentChapterStatus}
+                completionHref={isUserBookGroup ? '/text?view=scripts' : '/my/books'}
+                completionLabel={isUserBookGroup ? '내 글 목록으로' : 'BookVault로'}
+              />
             </>
           )}
         </div>
