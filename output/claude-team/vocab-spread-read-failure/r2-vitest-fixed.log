@@ -1,0 +1,24 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+◇ injected env (0) from ..\..\.env.local // tip: ⌘ enable debugging { debug: true }
+◇ injected env (0) from .env.local // tip: ⌁ auth for agents [www.vestauth.com]
+
+[7m[1m[36m RUN [39m[22m[27m [36mv1.6.1[39m [90mD:/workspace/vocaflow-vocab-spread-read/apps/web[39m
+
+ [32m✓[39m src/components/library/vocab/__tests__/VocabSpreadSheet-read-failure.test.tsx [2m ([22m[2m10 tests[22m [2m|[22m [33m2 skipped[39m[2m)[22m[33m 4484[2mms[22m[39m
+ [32m✓[39m src/components/library/vocab/__tests__/VocabSetCarousel.test.tsx [2m ([22m[2m8 tests[22m[2m)[22m[90m 129[2mms[22m[39m
+[90mstderr[2m | src/components/library/vocab/__tests__/VocabSetCarousel.test.tsx[2m > [22m[2m히어로 표지 — 규격의 글자[2m > [22m[2mkicker 를 표지 맨 위에 찍는다[22m[39m
+Warning: Received `true` for a non-boolean attribute `jsx`.
+
+If you want to write it to the DOM, pass a string instead: jsx="true" or jsx={value.toString()}.
+    at style
+    at div
+    at VocabSetCarousel (D:\workspace\vocaflow-vocab-spread-read\apps\web\src\components\library\vocab\VocabSetCarousel.tsx:39:29)
+
+ [32m✓[39m src/app/(main)/library/books/__tests__/progress-read-unavailable.test.tsx [2m ([22m[2m6 tests[22m[2m)[22m[90m 37[2mms[22m[39m
+ [32m✓[39m src/components/textviewer/__tests__/TextHubContent-failure.test.tsx [2m ([22m[2m3 tests[22m[2m)[22m[90m 31[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m4 passed[39m[22m[90m (4)[39m
+[2m      Tests [22m [1m[32m25 passed[39m[22m[2m | [22m[33m2 skipped[39m[90m (27)[39m
+[2m   Start at [22m 15:12:30
+[2m   Duration [22m 40.52s[2m (transform 9ms, setup 0ms, collect 2.81s, tests 4.68s, environment 1ms, prepare 974ms)[22m
+
