@@ -77,9 +77,16 @@ export default async function FlashcardPlayPage({ searchParams }: PageProps) {
   // 스코프 진입 (워크스페이스 "카드" pill) — 자료의 실제 단어 fetch
   if (set || text) {
     const client = (await createClient()) as unknown as SupabaseClient
-    const {
-      data: { user },
-    } = await client.auth.getUser()
+    // 로그인 조회 **실패**(세션 없음 아닌 오류 · 예외)는 비로그인이 아니다 — user=null 로 읽으면 로그인한 학습자에게
+    // 계정 경계 화면(「로그인 상태가 바뀌었어요」)이 뜨고, 예외는 페이지째 터진다. 같은 범위로 다시 여는 안내만 준다(단어 조회 0).
+    let user: { id: string } | null = null
+    try {
+      const { data, error } = await client.auth.getUser()
+      if (error && error.name !== 'AuthSessionMissingError') return <ScopedUnavailable retryHref={reopenHref} backHref={backHref} />
+      user = data.user
+    } catch {
+      return <ScopedUnavailable retryHref={reopenHref} backHref={backHref} />
+    }
     const scoped = await fetchScopedFlashcardWords(client, {
       set,
       text,

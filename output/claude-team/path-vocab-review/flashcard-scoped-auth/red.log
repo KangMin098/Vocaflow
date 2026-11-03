@@ -1,0 +1,52 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+◇ injected env (0) from ..\..\.env.local // tip: ⌘ custom filepath { path: '/custom/path/.env' }
+◇ injected env (0) from .env.local // tip: ⌘ override existing { override: true }
+
+[7m[1m[36m RUN [39m[22m[27m [36mv1.6.1[39m [90mD:/workspace/vocaflow-path-vocab-review/apps/web[39m
+
+ [33m❯[39m src/app/(main)/flashcard/play/__tests__/scoped-auth-read.test.tsx [2m ([22m[2m4 tests[22m [2m|[22m [31m2 failed[39m[2m)[22m[90m 59[2mms[22m[39m
+[31m   [33m❯[31m src/app/(main)/flashcard/play/__tests__/scoped-auth-read.test.tsx[2m > [22m스코프 진입 — 로그인 조회 실패는 비로그인 카드가 아니다[2m > [22m조회 오류(세션 없음 아님) → 같은 범위 다시 열기 · 계정 바뀜 안내 없음 · 단어 조회 0회[39m
+[31m     → expected '<div class="mx-auto flex max-w-md fle…' to contain 'flashcard-scope-unavailable'[39m
+[31m   [33m❯[31m src/app/(main)/flashcard/play/__tests__/scoped-auth-read.test.tsx[2m > [22m스코프 진입 — 로그인 조회 실패는 비로그인 카드가 아니다[2m > [22m조회 예외 → 페이지가 터지지 않고 같은 범위 다시 열기 · 단어 조회 0회[39m
+[31m     → controlled getUser rejection[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[1m[7m Failed Tests 2 [27m[22m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/app/(main)/flashcard/play/__tests__/scoped-auth-read.test.tsx[2m > [22m스코프 진입 — 로그인 조회 실패는 비로그인 카드가 아니다[2m > [22m조회 오류(세션 없음 아님) → 같은 범위 다시 열기 · 계정 바뀜 안내 없음 · 단어 조회 0회
+[31m[1mAssertionError[22m: expected '<div class="mx-auto flex max-w-md fle…' to contain 'flashcard-scope-unavailable'[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- flashcard-scope-unavailable[39m
+[31m+ <div class="mx-auto flex max-w-md flex-col items-center gap-4 px-6 py-24 text-center" data-card-private="changed" role="status" aria-live="polite"><h1 class="break-keep font-editorial text-[16px] font-[700] text-[var(--t1)]">로그인 상태가 바뀌었어요</h1><p class="break-keep font-body text-[13px] leading-relaxed text-[var(--t2)]">이 화면의 카드와 평가를 멈췄어요. 지금 로그인한 계정으로 다시 열어 주세요.</p><a href="/flashcard/play?set=11111111-1111-4111-8111-111111111111&amp;limit=20&amp;from=%2Fwordvault" data-card-reopen="true" class="inline-flex min-h-[44px] items-center rounded-[var(--r-md)] border border-[var(--bd)] px-5 py-3 font-display text-[13px] font-[700] text-[var(--t1)] transition-colors hover:bg-[var(--bg2)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ju)] focus-visible:ring-offset-2">카드 다시 열기</a><a href="/login?next=%2Fflashcard%2Fplay%3Fset%3D11111111-1111-4111-8111-111111111111%26limit%3D20%26from%3D%252Fwordvault" data-card-login="true" class="inline-flex min-h-[44px] items-center px-4 font-display text-[13px] font-[700] text-[var(--t2)] underline-offset-2 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ju)] focus-visible:ring-offset-2">로그인 화면으로</a></div>[39m
+
+[36m [2m❯[22m src/app/(main)/flashcard/play/__tests__/scoped-auth-read.test.tsx:[2m55:18[22m[39m
+    [90m 53| [39m    c[33m.[39merror [33m=[39m { name[33m:[39m [32m'AuthRetryableFetchError'[39m[33m,[39m message[33m:[39m [32m'fetch faile[39m…
+    [90m 54| [39m    [35mconst[39m html [33m=[39m [34mrender[39m([35mawait[39m [33mFlashcardPlayPage[39m({ searchParams[33m:[39m { [35mset[39m[33m:[39m…
+    [90m 55| [39m    [34mexpect[39m(html)[33m.[39m[34mtoContain[39m([32m'flashcard-scope-unavailable'[39m)
+    [90m   | [39m                 [31m^[39m
+    [90m 56| [39m    [34mexpect[39m([34mhrefs[39m(html))[33m.[39m[34mtoContain[39m([32m`/flashcard/play?set=[39m[36m${[39m[33mSET[39m[36m}[39m[32m&limit=20[39m…
+    [90m 57| [39m    [34mexpect[39m(html)[33m.[39mnot[33m.[39m[34mtoContain[39m([32m'로그인 상태가 바뀌었어요'[39m)
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/app/(main)/flashcard/play/__tests__/scoped-auth-read.test.tsx[2m > [22m스코프 진입 — 로그인 조회 실패는 비로그인 카드가 아니다[2m > [22m조회 예외 → 페이지가 터지지 않고 같은 범위 다시 열기 · 단어 조회 0회
+[31m[1mError[22m: controlled getUser rejection[39m
+[36m [2m❯[22m Object.getUser src/app/(main)/flashcard/play/__tests__/scoped-auth-read.test.tsx:[2m12:29[22m[39m
+    [90m 10| [39m[35mimport[39m { [33mStoryAuthSourceContext[39m[33m,[39m type [33mStoryAuthSource[39m } [35mfrom[39m [32m'@/compon[39m…
+    [90m 11| [39m
+    [90m 12| [39m[35mconst[39m c [33m=[39m vi[33m.[39m[34mhoisted[39m(() [33m=>[39m ({
+    [90m   | [39m                            [31m^[39m
+    [90m 13| [39m  user[33m:[39m [32m'learner-a'[39m [35mas[39m string [33m|[39m [35mnull[39m[33m,[39m
+    [90m 14| [39m  error[33m:[39m [35mnull[39m [35mas[39m [35mnull[39m [33m|[39m { name[33m:[39m string[33m;[39m message[33m:[39m string }[33m,[39m
+[90m [2m❯[22m Module.FlashcardPlayPage [as default] src/app/(main)/flashcard/play/page.tsx:[2m82:27[22m[39m
+[90m [2m❯[22m src/app/(main)/flashcard/play/__tests__/scoped-auth-read.test.tsx:[2m64:25[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯[22m[39m
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m2 failed[39m[22m[2m | [22m[1m[32m2 passed[39m[22m[90m (4)[39m
+[2m   Start at [22m 16:05:38
+[2m   Duration [22m 5.58s[2m (transform 1.75s, setup 1ms, collect 3.01s, tests 59ms, environment 1ms, prepare 595ms)[22m
+

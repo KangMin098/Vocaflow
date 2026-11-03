@@ -1,0 +1,16 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+◇ injected env (0) from ..\..\.env.local // tip: ⌘ multiple files { path: ['.env.local', '.env'] }
+◇ injected env (0) from .env.local // tip: ⌘ suppress logs { quiet: true }
+
+[7m[1m[36m RUN [39m[22m[27m [36mv1.6.1[39m [90mD:/workspace/vocaflow-path-vocab-review/apps/web[39m
+
+ [32m✓[39m src/app/(main)/flashcard/__tests__/reader-card-return.test.tsx [2m ([22m[2m11 tests[22m[2m)[22m[90m 94[2mms[22m[39m
+ [32m✓[39m src/app/(main)/flashcard/play/__tests__/owned-set-page.test.tsx [2m ([22m[2m15 tests[22m[2m)[22m[90m 33[2mms[22m[39m
+ [32m✓[39m src/app/(main)/flashcard/play/__tests__/hub-auth-read-error.test.tsx [2m ([22m[2m12 tests[22m[2m)[22m[90m 73[2mms[22m[39m
+ [32m✓[39m src/app/(main)/flashcard/play/__tests__/scoped-auth-read.test.tsx [2m ([22m[2m4 tests[22m[2m)[22m[90m 64[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m4 passed[39m[22m[90m (4)[39m
+[2m      Tests [22m [1m[32m42 passed[39m[22m[90m (42)[39m
+[2m   Start at [22m 16:06:05
+[2m   Duration [22m 102.75s[2m (transform 54ms, setup 0ms, collect 7.28s, tests 264ms, environment 2ms, prepare 4.59s)[22m
+
