@@ -36,7 +36,7 @@ test('execute CLI refuses the shipped EXTERNAL_DECISION scope (exit 2), even wit
   try { execFileSync(process.execPath, [resolve(HERE, 'run.mjs'), 'execute', '--approved-scope-sha', R.sha256(scopeBytes)]) } catch (e) { code = e.status; out = String(e.stdout) }
   assert.equal(code, 2)
   // source pins fail first here only because the live function md5 file was not supplied — still a stop, never a run
-  assert.match(out, /STOP_SOURCE_MISMATCH|EXTERNAL_DECISION/)
+  assert.match(out, /STOP_SOURCE_MISMATCH|EXTERNAL_DECISION|STOP_DEPENDENCY_MISSING/) // dependency preflight may stop first (no node_modules here)
 })
 test('real source pins match the pinned commit bytes; any change stops', () => {
   assert.equal(R.gate({ execute: true, scopeBytes, approvedSha: R.sha256(scopeBytes), pins: pinsReady, actualPins: actual() }).stop, 'EXTERNAL_DECISION')
@@ -474,4 +474,44 @@ test('R3-approval: prospective APPROVED bytes differ only in status, are disclos
   assert.equal(R.gate({ execute: true, scopeBytes: prop, approvedSha: d.proposed.sha256, pins, actualPins: actual() }).stop, 'EXTERNAL_DECISION')
   const src = readFileSync(resolve(HERE, 'run.mjs'), 'utf8') + readFileSync(resolve(HERE, 'lib/runner.mjs'), 'utf8')
   assert.ok(!src.includes('scope.approved.prospective.json'))
+})
+
+// ── T-0517 dependency preflight: Playwright resolved from apps/web before the one-use claim ──
+test('DEP: missing @playwright/test → STOP_DEPENDENCY_MISSING and no marker (pre never called)', async () => {
+  const fs = memFs(); let preCalled = 0
+  const missing = () => R.loadPlaywright({ appPackageJson: '/x/apps/web/package.json', createRequireFn: () => ({ resolve: () => { const e = new Error('nf'); e.code = 'MODULE_NOT_FOUND'; throw e } }), importFn: async () => ({}) })
+  const r = await R.prepareExecute({ loadDep: missing, pre: () => { preCalled++; return pre({ fs }) } })
+  assert.equal(r.stop, 'STOP_DEPENDENCY_MISSING'); assert.deepEqual(r.problems, ['playwright_unresolvable_from_apps_web']); assert.equal(preCalled, 0); assert.equal(fs.files.size, 0)
+  const badImport = () => R.loadPlaywright({ appPackageJson: '/x', createRequireFn: () => ({ resolve: () => '/x/pw.js' }), importFn: async () => { throw new Error('boom') } })
+  const r2 = await R.prepareExecute({ loadDep: badImport, pre: () => { preCalled++; return pre({ fs }) } })
+  assert.deepEqual(r2.problems, ['playwright_import_failed']); assert.equal(preCalled, 0); assert.equal(fs.files.size, 0)
+})
+test('DEP: dependency present → order is resolve, import, then claim; pw handed to the run', async () => {
+  const order = [], fs = memFs(), PW = { chromium: { launch: () => {} } }
+  const dep = () => R.loadPlaywright({ appPackageJson: '/x/apps/web/package.json', createRequireFn: (p) => { order.push('createRequire:' + p); return { resolve: (m) => { order.push('resolve:' + m); return '/x/pw.js' } } }, importFn: async (p) => { order.push('import:' + p); return PW } })
+  const r = await R.prepareExecute({ loadDep: dep, pre: () => { order.push('claim'); return pre({ fs }) } })
+  assert.equal(r.stop, null); assert.equal(r.pw, PW); assert.equal(fs.files.size, 1)
+  assert.deepEqual(order, ['createRequire:/x/apps/web/package.json', 'resolve:@playwright/test', 'import:/x/pw.js', 'claim'])
+  const src = readFileSync(resolve(HERE, 'run.mjs'), 'utf8')
+  assert.ok(src.indexOf('loadPlaywright({') < src.indexOf('pre: () => preExecute(')); assert.ok(!src.includes("await import('@playwright/test')"))
+  assert.ok(src.includes("resolve(ROOT, 'apps/web/package.json')"))
+})
+
+// ── T-0517 DEP-2: namespace vs default normalization, chromium.launch validated before the claim ──
+test('DEP-2 smoke: the declared main-serving @playwright/test resolves and exposes chromium.launch (no launch, no app, no Auth)', async () => {
+  const { createRequire } = await import('node:module')
+  const { pathToFileURL } = await import('node:url')
+  const r = await R.loadPlaywright({ appPackageJson: 'D:/workspace/Vocaflow-main-serving/apps/web/package.json', createRequireFn: createRequire, importFn: (p) => import(pathToFileURL(p).href) })
+  assert.equal(r.stop, null, JSON.stringify(r.problems)); assert.equal(typeof r.pw.chromium.launch, 'function')
+})
+test('DEP-2: CJS-style namespace (exports on default) is normalized; malformed namespaces stop with no pre() and no marker', async () => {
+  const launch = () => {}
+  assert.equal(R.normalizePlaywright({ default: { chromium: { launch } } }).chromium.launch, launch)
+  assert.equal(R.normalizePlaywright({ chromium: { launch } }).chromium.launch, launch)
+  for (const ns of [{}, { default: {} }, { chromium: {} }, { default: { chromium: { launch: 'x' } } }, null]) {
+    const fs = memFs(); let preCalled = 0
+    const dep = () => R.loadPlaywright({ appPackageJson: '/x', createRequireFn: () => ({ resolve: () => '/x/index.js' }), importFn: async () => ns })
+    const r = await R.prepareExecute({ loadDep: dep, pre: () => { preCalled++; return pre({ fs }) } })
+    assert.equal(r.stop, 'STOP_DEPENDENCY_MISSING'); assert.deepEqual(r.problems, ['playwright_chromium_launch_unusable']); assert.equal(preCalled, 0); assert.equal(fs.files.size, 0)
+  }
 })

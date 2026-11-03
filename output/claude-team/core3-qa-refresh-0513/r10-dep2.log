@@ -1,0 +1,14 @@
+✔ execute CLI refuses the shipped EXTERNAL_DECISION scope (exit 2), even with its exact sha (82.2844ms)
+✔ R3-approval: prospective APPROVED bytes differ only in status, are disclosed by hash, gate-valid, and not activated (2210.7071ms)
+✔ DEP: missing @playwright/test → STOP_DEPENDENCY_MISSING and no marker (pre never called) (1.4387ms)
+✔ DEP: dependency present → order is resolve, import, then claim; pw handed to the run (1037.1827ms)
+✔ DEP-2 smoke: the declared main-serving @playwright/test resolves and exposes chromium.launch (no launch, no app, no Auth) (834.394ms)
+✔ DEP-2: CJS-style namespace (exports on default) is normalized; malformed namespaces stop with no pre() and no marker (0.5517ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4325.2608

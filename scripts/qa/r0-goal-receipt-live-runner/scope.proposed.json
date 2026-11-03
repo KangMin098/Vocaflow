@@ -13,7 +13,9 @@
       "T-0517 drafts 4c7ec641 / 644a6dea / d8102a33",
       "T-0517 R4 draft (unreleased, baseline 6d91de3df)",
       "T-0517 R5 draft (unreleased, baseline c7750af81)",
-      "T-0517 70be2b83 scope 35b7c9ef (app POST not blocked after latch)"
+      "T-0517 70be2b83 scope 35b7c9ef (app POST not blocked after latch)",
+      "T-0517 f079619f approved scope b54b8cb6 — CONSUMED (marker consumed-b54b8cb6….json claimed_at 2026-11-03T04:28:43.296Z; no Auth/DB happened: Playwright import failed after the claim)",
+      "T-0517 88a3e70f scope 88fe4690 / b7380b7e (unapproved; chromium on default not normalized)"
     ]
   },
   "origin": {
@@ -264,5 +266,6 @@
     "a completed browser journey plus matching after rows is PARTIAL proof only (finalize: pass false, level UI_AND_COUNTS_OBSERVED_PARTIAL); never a full QA PASS",
     "the whole-journey count of read-only GET /auth/v1/user is unmeasured; it is reported, not verified against a number",
     "prescribe_today (on /practice) is observed read-only in its direct body only (Root, md5 c6af846c…); its internal calls are not observed"
-  ]
+  ],
+  "dependency_preflight": "execute resolves @playwright/test from apps/web/package.json (createRequire().resolve, standard Node resolution), imports it, normalizes namespace vs default (CJS index.js exposes exports on default) and requires a usable chromium.launch function — all BEFORE preExecute/claimOneUse; missing, unloadable or malformed => STOP_DEPENDENCY_MISSING with no marker. No install, link or config change"
 }

@@ -363,3 +363,30 @@ export function createAuthGate() {
     state: () => ({ stopped: st.stopped, logins: { ...st.logins }, logouts: { ...st.logouts }, aborted: [...st.aborted] }),
   }
 }
+
+/**
+ * T-0517 dependency preflight — resolve the declared @playwright/test of apps/web (standard Node resolution from
+ * apps/web/package.json) and import it BEFORE any approval gate can claim the one-use marker. Missing or unloadable =>
+ * STOP_DEPENDENCY_MISSING, nothing claimed. No install, link or config change.
+ */
+export const STOP_DEPENDENCY_MISSING = 'STOP_DEPENDENCY_MISSING'
+export async function loadPlaywright({ appPackageJson, createRequireFn, importFn }) {
+  let path
+  try { path = createRequireFn(appPackageJson).resolve('@playwright/test') } catch { return { stop: STOP_DEPENDENCY_MISSING, problems: ['playwright_unresolvable_from_apps_web'] } }
+  let ns
+  try { ns = await importFn(path) } catch { return { stop: STOP_DEPENDENCY_MISSING, problems: ['playwright_import_failed'] } }
+  const pw = normalizePlaywright(ns)
+  return pw ? { stop: null, problems: [], pw } : { stop: STOP_DEPENDENCY_MISSING, problems: ['playwright_chromium_launch_unusable'] }
+}
+/** CJS index.js imported dynamically exposes the exports on namespace.default; pick whichever carries a usable chromium.launch */
+export function normalizePlaywright(ns) {
+  for (const c of [ns, ns?.default]) if (c && typeof c.chromium?.launch === 'function') return c
+  return null
+}
+/** order contract: dependency first, then the gates that claim the marker. A dependency stop never reaches pre(). */
+export async function prepareExecute({ loadDep, pre }) {
+  const dep = await loadDep()
+  if (dep.stop) return { stop: dep.stop, problems: dep.problems }
+  const g = pre()
+  return g.stop ? g : { stop: null, problems: [], pw: dep.pw }
+}
