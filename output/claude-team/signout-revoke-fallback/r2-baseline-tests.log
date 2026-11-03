@@ -1,0 +1,109 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+◇ injected env (0) from ..\..\.env.local // tip: ⌘ suppress logs { quiet: true }
+◇ injected env (0) from .env.local // tip: ⌁ auth for agents [www.vestauth.com]
+
+[7m[1m[36m RUN [39m[22m[27m [36mv1.6.1[39m [90mD:/workspace/vocaflow-signout-fallback/apps/web[39m
+
+ [33m❯[39m src/hooks/__tests__/signout-revoke-fallback.test.ts [2m ([22m[2m6 tests[22m [2m|[22m [31m4 failed[39m[2m)[22m[90m 212[2mms[22m[39m
+[31m   [33m❯[31m src/hooks/__tests__/signout-revoke-fallback.test.ts[2m > [22m서버 revoke 실패 → 로컬 세션이라도 지운다[2m > [22mR2 — local 정리도 실패(error · 던짐) → 로그아웃된 척하지 않는다: { ok: false } · 저장소 그대로 · 이동 없음[39m
+[31m     → expected undefined to deeply equal { ok: false }[39m
+[31m   [33m❯[31m src/hooks/__tests__/signout-revoke-fallback.test.ts[2m > [22m회귀 — 성공 경로 그대로[2m > [22m성공 → local 호출 없음 · 저장소 비움 · /login[39m
+[31m     → expected undefined to deeply equal { ok: true }[39m
+[31m   [33m❯[31m src/hooks/__tests__/signout-revoke-fallback.test.ts[2m > [22mR2 — 실제 SDK(격리 저장소 · fetch 대역)[2m > [22m전역 500 · local 500 → { ok: false } · SDK 세션 남음 · 저장소 · 위치 그대로[39m
+[31m     → expected { cleared: true, href: '/login' } to deeply equal { cleared: false, href: '/settings' }[39m
+[31m   [33m❯[31m src/hooks/__tests__/signout-revoke-fallback.test.ts[2m > [22mR2 — 실제 SDK(격리 저장소 · fetch 대역)[2m > [22m대조: 전역 500 · local 204 → SDK 세션 지움 · { ok: true } · 저장소 비움 · /login[39m
+[31m     → expected undefined to deeply equal { ok: true }[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[1m[7m Failed Tests 4 [27m[22m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/hooks/__tests__/signout-revoke-fallback.test.ts[2m > [22m서버 revoke 실패 → 로컬 세션이라도 지운다[2m > [22mR2 — local 정리도 실패(error · 던짐) → 로그아웃된 척하지 않는다: { ok: false } · 저장소 그대로 · 이동 없음
+[31m[1mAssertionError[22m: expected undefined to deeply equal { ok: false }[39m
+
+[32m- Expected:[39m 
+Object {
+  "ok": false,
+}
+
+[31m+ Received:[39m 
+undefined
+
+[36m [2m❯[22m src/hooks/__tests__/signout-revoke-fallback.test.ts:[2m66:7[22m[39m
+    [90m 64| [39m      h[33m.[39mcalls [33m=[39m [][33m;[39m h[33m.[39mglobal [33m=[39m [32m'error'[39m[33m;[39m h[33m.[39mlocal [33m=[39m local[33m;[39m loc[33m.[39mhref [33m=[39m [32m'/[39m…
+    [90m 65| [39m      useAuthStore[33m.[39m[34msetState[39m({ user[33m:[39m { id[33m:[39m [32m'u1'[39m } [35mas[39m never[33m,[39m profile[33m:[39m { …
+    [90m 66| [39m      [35mawait[39m [34mexpect[39m([34msignOut[39m())[33m.[39mresolves[33m.[39m[34mtoEqual[39m({ ok[33m:[39m [35mfalse[39m })
+    [90m   | [39m      [31m^[39m
+    [90m 67| [39m      [34mexpect[39m([34mlocalCalls[39m())[33m.[39m[34mtoBe[39m([34m1[39m)
+    [90m 68| [39m      [34mexpect[39m([34mcleared[39m())[33m.[39m[34mtoBe[39m([35mfalse[39m)
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/hooks/__tests__/signout-revoke-fallback.test.ts[2m > [22m회귀 — 성공 경로 그대로[2m > [22m성공 → local 호출 없음 · 저장소 비움 · /login
+[31m[1mAssertionError[22m: expected undefined to deeply equal { ok: true }[39m
+
+[32m- Expected:[39m 
+Object {
+  "ok": true,
+}
+
+[31m+ Received:[39m 
+undefined
+
+[36m [2m❯[22m src/hooks/__tests__/signout-revoke-fallback.test.ts:[2m76:5[22m[39m
+    [90m 74| [39m[34mdescribe[39m([32m'회귀 — 성공 경로 그대로'[39m[33m,[39m () [33m=>[39m {
+    [90m 75| [39m  [34mit[39m([32m'성공 → local 호출 없음 · 저장소 비움 · /login'[39m[33m,[39m [35masync[39m () [33m=>[39m {
+    [90m 76| [39m    [35mawait[39m [34mexpect[39m([34msignOut[39m())[33m.[39mresolves[33m.[39m[34mtoEqual[39m({ ok[33m:[39m [35mtrue[39m })
+    [90m   | [39m    [31m^[39m
+    [90m 77| [39m    [34mexpect[39m(h[33m.[39mcalls)[33m.[39m[34mtoEqual[39m([[35mnull[39m])
+    [90m 78| [39m    [34mexpect[39m([34mlocalCalls[39m())[33m.[39m[34mtoBe[39m([34m0[39m)
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/hooks/__tests__/signout-revoke-fallback.test.ts[2m > [22mR2 — 실제 SDK(격리 저장소 · fetch 대역)[2m > [22m전역 500 · local 500 → { ok: false } · SDK 세션 남음 · 저장소 · 위치 그대로
+[31m[1mAssertionError[22m: expected { cleared: true, href: '/login' } to deeply equal { cleared: false, href: '/settings' }[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  Object {[22m
+[32m-   "cleared": false,[39m
+[32m-   "href": "/settings",[39m
+[31m+   "cleared": true,[39m
+[31m+   "href": "/login",[39m
+[2m  }[22m
+
+[36m [2m❯[22m src/hooks/__tests__/signout-revoke-fallback.test.ts:[2m140:52[22m[39m
+    [90m138| [39m    [34mexpect[39m(storage[33m.[39m[34mhas[39m([33mSTORAGE_KEY[39m))[33m.[39m[34mtoBe[39m([35mtrue[39m) [90m// SDK 세션은 실제로 [39m…
+    [90m139| [39m    [90m// 행동부터 본다(기준선은 여기서 실패한다: 저장소를 비우고 /login [39m…
+    [90m140| [39m    [34mexpect[39m({ cleared[33m:[39m [34mcleared[39m()[33m,[39m href[33m:[39m loc[33m.[39mhref })[33m.[39m[34mtoEqual[39m({ cleared[33m:[39m …
+    [90m   | [39m                                                   [31m^[39m
+    [90m141| [39m    [34mexpect[39m(res)[33m.[39m[34mtoEqual[39m({ ok[33m:[39m [35mfalse[39m })
+    [90m142| [39m    h[33m.[39mreal [33m=[39m [35mnull[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/hooks/__tests__/signout-revoke-fallback.test.ts[2m > [22mR2 — 실제 SDK(격리 저장소 · fetch 대역)[2m > [22m대조: 전역 500 · local 204 → SDK 세션 지움 · { ok: true } · 저장소 비움 · /login
+[31m[1mAssertionError[22m: expected undefined to deeply equal { ok: true }[39m
+
+[32m- Expected:[39m 
+Object {
+  "ok": true,
+}
+
+[31m+ Received:[39m 
+undefined
+
+[36m [2m❯[22m src/hooks/__tests__/signout-revoke-fallback.test.ts:[2m149:5[22m[39m
+    [90m147| [39m    h[33m.[39mreal [33m=[39m client
+    [90m148| [39m    reply [33m=[39m (url) [33m=>[39m (url[33m.[39m[34mincludes[39m([32m'scope=local'[39m) [33m?[39m [34mstatus[39m([34m204[39m) [33m:[39m [34mstat[39m…
+    [90m149| [39m    [35mawait[39m [34mexpect[39m([34msignOut[39m())[33m.[39mresolves[33m.[39m[34mtoEqual[39m({ ok[33m:[39m [35mtrue[39m })
+    [90m   | [39m    [31m^[39m
+    [90m150| [39m    [34mexpect[39m(storage[33m.[39m[34mhas[39m([33mSTORAGE_KEY[39m))[33m.[39m[34mtoBe[39m([35mfalse[39m)
+    [90m151| [39m    [34mexpect[39m([34mcleared[39m())[33m.[39m[34mtoBe[39m([35mtrue[39m)
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯[22m[39m
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m4 failed[39m[22m[2m | [22m[1m[32m2 passed[39m[22m[90m (6)[39m
+[2m   Start at [22m 16:11:46
+[2m   Duration [22m 3.33s[2m (transform 659ms, setup 0ms, collect 608ms, tests 212ms, environment 0ms, prepare 523ms)[22m
+

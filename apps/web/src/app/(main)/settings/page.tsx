@@ -247,12 +247,18 @@ export default function SettingsPage() {
 
   // 로그아웃 — signOut() 이 세션 종료 후 '/login' 으로 hard reload 한다.
   // 실패해도 버튼이 영구히 잠기지 않도록 finally 에서 되돌린다.
+  // T-0491 R2 — 세션을 끝내지 못했으면(서버 · 로컬 정리 모두 실패) 로그아웃된 척하지 않는다:
+  //   이 화면에 머물며 사실대로 알리고(role=alert), 학습자가 직접 다시 누른다(자동 재시도 없음).
   const [signingOut, setSigningOut] = useState(false)
+  const [signOutFailed, setSignOutFailed] = useState(false)
   const handleSignOut = async () => {
     if (signingOut) return
     setSigningOut(true)
     try {
-      await signOut()
+      const res = await signOut()
+      setSignOutFailed(!res.ok)
+    } catch {
+      setSignOutFailed(true)
     } finally {
       setSigningOut(false)
     }
@@ -589,6 +595,22 @@ export default function SettingsPage() {
                 <LogOut size={12} aria-hidden />
                 {signingOut ? '로그아웃 중...' : '로그아웃'}
               </button>
+              {signOutFailed && (
+                <div role="alert" data-testid="settings-signout-failed" className="flex w-full flex-wrap items-center gap-2 rounded-[var(--r-sm)] border border-[color-mix(in_srgb,var(--error)_30%,transparent)] bg-[var(--error-light)] px-3 py-2">
+                  <p className="m-0 min-w-0 flex-1 break-keep font-body text-[12px] text-[var(--error-ink)]">
+                    로그아웃하지 못했어요. 아직 로그인된 상태예요 — 잠시 뒤 다시 시도해 주세요.
+                  </p>
+                  <button
+                    type="button"
+                    onClick={handleSignOut}
+                    disabled={signingOut}
+                    data-testid="settings-signout-retry"
+                    className="inline-flex min-h-[44px] items-center rounded-[var(--r-sm)] border border-[var(--bd)] bg-[var(--bg)] px-3 font-display text-[12px] font-[600] text-[var(--t1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--p)] disabled:cursor-not-allowed disabled:opacity-60"
+                  >
+                    {signingOut ? '다시 시도하는 중...' : '다시 시도'}
+                  </button>
+                </div>
+              )}
               {/* v06.140: 로그아웃과 같은 결함(onClick 없음)이었다. 해지 백엔드
                   (30일 보관 → 영구 삭제)가 아직 없으므로 배선 대신, 위 계정 항목들과
                   같은 '준비중' 규약으로 정직하게 표시한다. 눌리는데 아무 일도 없는 것이
