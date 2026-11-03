@@ -31,15 +31,14 @@ export function PracticeAttemptHistory({ history }: { history: History }) {
         </a>
       </div>
     )
-  } else if (history.rows.length === 0 && history.invalidCount === 0) {
-    body = (
-      <p className={NOTE} data-testid="practice-history-empty">
-        아직 남긴 연습 응답이 없어요.
-      </p>
-    )
   } else {
     body = (
       <ReceiptViewerGate viewerId={history.viewerId}>
+        {history.rows.length === 0 && history.invalidCount === 0 && (
+          <p className={NOTE} data-testid="practice-history-empty">
+            {history.beforeCursor ? '이 시각보다 앞선 연습 응답이 없어요.' : '아직 남긴 연습 응답이 없어요.'}
+          </p>
+        )}
         {history.rows.length > 0 && (
           <ol className="flex flex-col divide-y divide-[var(--bd)]" data-testid="practice-history-list">
             {history.rows.map((r) => (
@@ -60,13 +59,28 @@ export function PracticeAttemptHistory({ history }: { history: History }) {
             확인할 수 없는 기록 {history.invalidCount}개는 보이지 않아요.
           </p>
         )}
+        {history.paginationUnconfirmed && (
+          <p className={NOTE} role="status">더 이전 기록의 경계를 확인하지 못했어요. 마지막 기록이라는 뜻은 아니에요.</p>
+        )}
+        {(history.olderCursor || history.beforeCursor) && (
+          <nav aria-label="지난 응답 페이지" className="flex flex-wrap gap-3">
+            {history.olderCursor && (
+              <Link href={`/practice?history_before=${encodeURIComponent(history.olderCursor)}`} prefetch={false} className={LINK} data-testid="practice-history-older">
+                더 이전 응답 20개 보기
+              </Link>
+            )}
+            {history.beforeCursor && (
+              <Link href="/practice" prefetch={false} className={LINK} data-testid="practice-history-latest">최근 응답으로</Link>
+            )}
+          </nav>
+        )}
       </ReceiptViewerGate>
     )
   }
   return (
     <section aria-labelledby="practice-history-h" className="flex flex-col gap-2.5 pb-8" data-testid="practice-history" data-state={history.state}>
       <h2 id="practice-history-h" className="font-body text-[12px] text-[var(--t2)]">
-        지난 연습 응답 · 최근 20개까지
+        지난 연습 응답 · 한 번에 20개
       </h2>
       <p className={NOTE}>새로 풀지 않고, 그때 고른 답과 받은 피드백을 다시 봐요.</p>
       {body}

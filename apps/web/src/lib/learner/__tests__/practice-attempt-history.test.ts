@@ -29,7 +29,7 @@ function client(opts: { auth?: unknown; authThrows?: boolean; result?: { data: u
     from(table: string) {
       calls.push(['from', table])
       const q: Record<string, unknown> = {}
-      for (const m of ['select', 'eq', 'not', 'order', 'limit']) q[m] = (...a: unknown[]) => (calls.push([m, ...a]), q)
+      for (const m of ['select', 'eq', 'not', 'or', 'order', 'limit']) q[m] = (...a: unknown[]) => (calls.push([m, ...a]), q)
       for (const m of ['insert', 'update', 'upsert', 'delete']) q[m] = () => (writes.push(m), q)
       q.then = (ok: (v: unknown) => unknown, ko: (e: unknown) => unknown) =>
         (opts.queryThrows ? Promise.reject(new Error('fetch failed')) : Promise.resolve(opts.result ?? { data: ROWS, error: null })).then(ok, ko)
@@ -54,6 +54,7 @@ describe('readPracticeAttemptHistory — 읽기 범위', () => {
       ['eq', 'item_role', 'practice'],
       ['not', 'dcp_item_id', 'is', null],
       ['order', 'responded_at', { ascending: false }],
+      ['order', 'id', { ascending: false }],
       ['limit', 20],
     ])
     expect(PRACTICE_ATTEMPT_COLUMNS).not.toMatch(/answer|error_cause|text_id|question_id|dcp_item_id/)
@@ -117,5 +118,31 @@ describe('parsePracticeAttemptRows — 깨진 행은 세기만 · 지어내지 �
   })
   it('배열이 아니면 null', () => {
     expect(parsePracticeAttemptRows(null)).toBeNull()
+  })
+})
+
+describe('older history cursor', () => {
+  it('retains microsecond precision and stable UUID tie boundary with the same narrow own query', async () => {
+    const cursor = '2026-11-02T05:00:00.123456+00:00|' + A2
+    const { c, calls, writes } = client({})
+    const r = await readPracticeAttemptHistory(c as never, cursor)
+    expect(r).toMatchObject({ state: 'ok', beforeCursor: cursor })
+    expect(calls).toContainEqual(['or', `responded_at.lt.2026-11-02T05:00:00.123456+00:00,and(responded_at.eq.2026-11-02T05:00:00.123456+00:00,id.lt.${A2})`])
+    expect(writes).toEqual([])
+  })
+  it.each(['bad', ['2026-11-02T05:00:00Z|' + A1], 'x'.repeat(256), '2026-02-30T00:00:00Z|' + A1,
+    '2026-11-02T05:00:00Z|x),user_id.eq.foreign', '2026-11-02T05:00:00.1234567Z|' + A1])('rejects malformed cursor without querying: %s', async (value) => {
+    const { c, calls } = client({})
+    expect(await readPracticeAttemptHistory(c as never, value)).toEqual({ state: 'unavailable' })
+    expect(calls).toEqual([])
+  })
+  it('uses the exact twentieth raw boundary, never a normalized millisecond timestamp', async () => {
+    const data = Array.from({ length: 20 }, (_, i) => ({ id: `00000000-0000-4000-8000-${(100-i).toString(16).padStart(12, '0')}`, is_correct: true, responded_at: '2026-11-02T05:00:00.123456Z' }))
+    const { c } = client({ result: { data, error: null } })
+    expect(await readPracticeAttemptHistory(c as never)).toMatchObject({ olderCursor: data[19]!.responded_at + '|' + data[19]!.id })
+    data[19]!.id = 'broken'
+    const invalid = await readPracticeAttemptHistory(c as never)
+    expect(invalid).toMatchObject({ state: 'ok', paginationUnconfirmed: true })
+    expect(invalid).not.toHaveProperty('olderCursor')
   })
 })

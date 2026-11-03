@@ -44,7 +44,7 @@ export const metadata = {
   description: '오늘 어느 쪽을 연습할지 고르세요',
 }
 
-export default async function PracticePage() {
+export default async function PracticePage({ searchParams }: { searchParams?: { history_before?: string | string[] } } = {}) {
   const client = (await createClient()) as unknown as SupabaseClient<Database>
   const {
     data: { user },
@@ -73,7 +73,7 @@ export default async function PracticePage() {
       ])
     : [null, null, null]
   // T-0508 — 지난 응답(읽기만). 신원을 스스로 다시 확인한다(세션 없음만 손님 · 그 밖 실패는 불러오지 못함)
-  const history = await readPracticeAttemptHistory(client as unknown as SupabaseClient)
+  const history = await readPracticeAttemptHistory(client as unknown as SupabaseClient, searchParams?.history_before)
 
   return (
     <Screen width="content" background="bg2" padX="md">
