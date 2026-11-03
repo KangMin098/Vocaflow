@@ -1,0 +1,36 @@
+{
+  "contract": "CORE3-RECEIPT-REREAD-READONLY-20261103 v1 (T-0517)",
+  "status": "EXTERNAL_DECISION",
+  "scope_sha256": "45b880d795af8dc69c5436509d0c00454db27d1cfd8f35b05bc123b3d6b9ed48",
+  "flow": [
+    "dependency: @playwright/test resolved from apps/web/package.json with a usable chromium.launch, before any claim",
+    "A: login (normal, once); signed-in user.id from the sign-in response must equal expected A",
+    "B: login (normal, once, separate context); user.id must equal expected B",
+    "A: /practice -> own history (data-state ok) -> bounded read-only wait for ReceiptViewerGate: exactly one visible practice-history-open link to /practice/receipt/<attemptId> (timeout / changed viewer / duplicates => STOP) -> one click -> receipt-ready at that same path",
+    "B: /practice/receipt/<attemptId> -> bounded wait for a verdict: explicit receipt-not-found and no receipt-ready (ready => STOP_IDENTITY_MISMATCH, timeout => STOP)",
+    "operator: queries/reread-after.sql read-only; `reread.mjs check` requires 0 delta on every count for A and B"
+  ],
+  "budget": {
+    "db_rows": {
+      "A": "every counted table +0",
+      "B": "every counted table +0",
+      "any_table_writes": 0,
+      "funnel_events": 0
+    },
+    "app_requests": "every non-read (not GET/HEAD/OPTIONS) app request is aborted before dispatch from the first navigation; aborted counts are reported",
+    "auth_mutating_exact_per_account": {
+      "POST token?grant_type=password": 1,
+      "POST token?grant_type=refresh_token": 0,
+      "POST logout?scope=global": 0,
+      "POST logout?scope=local": "0 (failure path only: 1, then STOP)"
+    },
+    "auth_read_only_observed": "GET /auth/v1/user counted and reported per account; total unmeasured, no cap",
+    "auth_effects": "2 password sign-ins (auth.sessions +1 each, refresh_tokens +>=1, audit_log +>=1, last_sign_in_at updated)",
+    "sign_ins": 2,
+    "retries": 0
+  },
+  "gate": {
+    "stop": "NOT_EXECUTED_DEFAULT",
+    "problems": []
+  }
+}
