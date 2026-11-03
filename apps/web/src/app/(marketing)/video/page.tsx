@@ -76,7 +76,7 @@ export default function VideoIndexPage() {
                   <h3 className="mt-3 break-keep font-serif text-[20px] font-[700]">
                     <Link
                       href={`/video/${video.id}`}
-                      className="text-[var(--t1)] underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--p)]"
+                      className="inline-flex min-h-[44px] items-center text-[var(--t1)] underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--p)]"
                     >
                       {video.title}
                     </Link>

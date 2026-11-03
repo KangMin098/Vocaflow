@@ -1,0 +1,176 @@
+{
+  "surfaces": {
+    "breadcrumb": "/video/[id] nav a[href=\"/video\"] (영상으로 보기)",
+    "cardTitle": "/video h3 a[href^=\"/video/\"] (first card title)"
+  },
+  "css": "globals.css compiled with tailwind.config.ts (temp copy, absolute design-tokens paths)",
+  "render_source": "real page.tsx (base bba2733c vs fixed) + real lib/video/catalog via renderToStaticMarkup; ComponentVideo replaced by a 16:9 box, next/image null",
+  "scope_note": "static SSR HTML in chromium, page without the (marketing) layout; live server NOT_RUN",
+  "results": {
+    "1280": {
+      "breadcrumb": {
+        "checks": {
+          "base_below_44": true,
+          "fixed_at_least_44": true,
+          "tab_reaches": true,
+          "focus_ring_visible": true,
+          "overflow_0": true,
+          "font_unchanged": true,
+          "page_errors_0": true
+        },
+        "base": {
+          "height": 17,
+          "width": 82.58,
+          "text": "영상으로 보기",
+          "focusVisible": true,
+          "outline": "solid 2px rgb(15, 37, 64)",
+          "boxShadow": "none",
+          "ringVisible": true,
+          "fontSize": "13px",
+          "pageOverflowX": 0,
+          "tabReached": true,
+          "tabPresses": 1,
+          "pageErrors": []
+        },
+        "fixed": {
+          "height": 44,
+          "width": 82.58,
+          "text": "영상으로 보기",
+          "focusVisible": true,
+          "outline": "solid 2px rgb(15, 37, 64)",
+          "boxShadow": "none",
+          "ringVisible": true,
+          "fontSize": "13px",
+          "pageOverflowX": 0,
+          "tabReached": true,
+          "tabPresses": 1,
+          "pageErrors": []
+        },
+        "pass": true
+      },
+      "cardTitle": {
+        "checks": {
+          "base_below_44": true,
+          "fixed_at_least_44": true,
+          "tab_reaches": true,
+          "focus_ring_visible": true,
+          "overflow_0": true,
+          "font_unchanged": true,
+          "page_errors_0": true
+        },
+        "base": {
+          "height": 27,
+          "width": 85.56,
+          "text": "Vocaflow",
+          "focusVisible": true,
+          "outline": "solid 2px rgb(15, 37, 64)",
+          "boxShadow": "none",
+          "ringVisible": true,
+          "fontSize": "20px",
+          "pageOverflowX": 0,
+          "tabReached": true,
+          "tabPresses": 1,
+          "pageErrors": []
+        },
+        "fixed": {
+          "height": 44,
+          "width": 85.56,
+          "text": "Vocaflow",
+          "focusVisible": true,
+          "outline": "solid 2px rgb(15, 37, 64)",
+          "boxShadow": "none",
+          "ringVisible": true,
+          "fontSize": "20px",
+          "pageOverflowX": 0,
+          "tabReached": true,
+          "tabPresses": 1,
+          "pageErrors": []
+        },
+        "pass": true
+      }
+    },
+    "1440": {
+      "breadcrumb": {
+        "checks": {
+          "base_below_44": true,
+          "fixed_at_least_44": true,
+          "tab_reaches": true,
+          "focus_ring_visible": true,
+          "overflow_0": true,
+          "font_unchanged": true,
+          "page_errors_0": true
+        },
+        "base": {
+          "height": 17,
+          "width": 82.58,
+          "text": "영상으로 보기",
+          "focusVisible": true,
+          "outline": "solid 2px rgb(15, 37, 64)",
+          "boxShadow": "none",
+          "ringVisible": true,
+          "fontSize": "13px",
+          "pageOverflowX": 0,
+          "tabReached": true,
+          "tabPresses": 1,
+          "pageErrors": []
+        },
+        "fixed": {
+          "height": 44,
+          "width": 82.58,
+          "text": "영상으로 보기",
+          "focusVisible": true,
+          "outline": "solid 2px rgb(15, 37, 64)",
+          "boxShadow": "none",
+          "ringVisible": true,
+          "fontSize": "13px",
+          "pageOverflowX": 0,
+          "tabReached": true,
+          "tabPresses": 1,
+          "pageErrors": []
+        },
+        "pass": true
+      },
+      "cardTitle": {
+        "checks": {
+          "base_below_44": true,
+          "fixed_at_least_44": true,
+          "tab_reaches": true,
+          "focus_ring_visible": true,
+          "overflow_0": true,
+          "font_unchanged": true,
+          "page_errors_0": true
+        },
+        "base": {
+          "height": 27,
+          "width": 85.56,
+          "text": "Vocaflow",
+          "focusVisible": true,
+          "outline": "solid 2px rgb(15, 37, 64)",
+          "boxShadow": "none",
+          "ringVisible": true,
+          "fontSize": "20px",
+          "pageOverflowX": 0,
+          "tabReached": true,
+          "tabPresses": 1,
+          "pageErrors": []
+        },
+        "fixed": {
+          "height": 44,
+          "width": 85.56,
+          "text": "Vocaflow",
+          "focusVisible": true,
+          "outline": "solid 2px rgb(15, 37, 64)",
+          "boxShadow": "none",
+          "ringVisible": true,
+          "fontSize": "20px",
+          "pageOverflowX": 0,
+          "tabReached": true,
+          "tabPresses": 1,
+          "pageErrors": []
+        },
+        "pass": true
+      }
+    }
+  },
+  "pass": true
+}
