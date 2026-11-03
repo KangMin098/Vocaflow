@@ -30,6 +30,8 @@ export type ChapterDisplayStatus =
 interface CompleteChapterButtonProps {
   textId: string;
   currentStatus: ChapterDisplayStatus;
+  completionHref?: '/my/books' | '/text?view=scripts';
+  completionLabel?: string;
   /** 기본은 실제 저장 액션 — dev 하네스만 fake 응답을 넣는다 */
   complete?: (textId: string) => Promise<CompleteChapterResult>;
 }
@@ -44,6 +46,8 @@ export function CompleteChapterButton({
   textId,
   currentStatus,
   complete = completeChapter,
+  completionHref = '/my/books',
+  completionLabel = 'BookVault로',
 }: CompleteChapterButtonProps) {
   const router = useRouter();
   const [, startTransition] = useTransition();
@@ -71,7 +75,7 @@ export function CompleteChapterButton({
   const result = phase.kind === 'done' ? phase.result : null;
 
   if (result?.ok) {
-    return <CompletionResult result={result} router={router} />;
+    return <CompletionResult result={result} router={router} completionHref={completionHref} completionLabel={completionLabel} />;
   }
 
   if (isAlreadyCompleted) {
@@ -145,9 +149,13 @@ export function ChapterCompleteAction({
 function CompletionResult({
   result,
   router,
+  completionHref,
+  completionLabel,
 }: {
   result: CompleteChapterResult;
   router: RouterInstance;
+  completionHref: '/my/books' | '/text?view=scripts';
+  completionLabel: string;
 }) {
   // 완료 버튼이 사라지므로 키보드 포커스를 다음 행동으로 옮긴다(body 로 떨어지지 않게).
   const nextAction = useRef<HTMLButtonElement>(null);
@@ -168,11 +176,11 @@ function CompletionResult({
         <button
           ref={nextAction}
           type="button"
-          onClick={() => router.push('/my/books')}
+          onClick={() => router.push(completionHref)}
           className={`${ACTION_BASE} bg-[var(--learn-known)] text-[var(--ti)] hover:opacity-90 focus-visible:ring-[var(--learn-known)]`}
         >
           <Library size={14} aria-hidden />
-          BookVault로
+          {completionLabel}
         </button>
       </div>
     );
