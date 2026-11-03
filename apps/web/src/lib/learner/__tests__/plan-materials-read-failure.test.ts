@@ -19,9 +19,13 @@ vi.mock('@/lib/supabase/server', () => ({
     auth: { getUser: async () => ({ data: { user: st.user ? { id: st.user } : null }, error: null }) },
     from: (t: string) => {
       st.calls.push(t)
-      const chain: Record<string, unknown> = {}
-      for (const k of ['select', 'eq', 'in', 'not', 'order', 'limit', 'range']) chain[k] = () => chain
-      chain.then = (ok: (v: unknown) => unknown, bad?: (e: unknown) => unknown) => Promise.resolve(st.res[t] ?? { data: [], error: null }).then(ok, bad)
+      // 어떤 체인 메서드든 자기 자신을 돌려주고, await 하면 그 표의 결과(없으면 빈 성공) — 계획 snapshot 조회도 이 대역을 지난다
+      const chain: Record<string | symbol, unknown> = new Proxy({} as Record<string | symbol, unknown>, {
+        get(_t, k) {
+          if (k === 'then') return (ok: (v: unknown) => unknown, bad?: (e: unknown) => unknown) => Promise.resolve(st.res[t] ?? { data: [], error: null }).then(ok, bad)
+          return () => chain
+        },
+      })
       return chain
     },
   }),
@@ -29,7 +33,26 @@ vi.mock('@/lib/supabase/server', () => ({
 const q = vi.hoisted(() => ({ books: vi.fn(), curated: vi.fn(), chapter: vi.fn() }))
 vi.mock('@/lib/learner/plan-material-queries', () => ({ fetchPlanBooks: q.books, fetchPlanCuratedSets: q.curated, fetchPlanChapterSets: q.chapter }))
 
+vi.mock('next/navigation', () => ({ useRouter: () => ({ push: vi.fn(), refresh: vi.fn() }), usePathname: () => '/plan', useSearchParams: () => new URLSearchParams() }))
+vi.mock('@/components/ui/ios', () => ({ Screen: ({ children }: { children: unknown }) => children }))
+// 브라우저 신원 경계 — 서버가 읽은 viewer 와 같은 사람으로 확인된 상태(계획 화면이 그려진다)
+vi.mock('@/components/library/story/use-story-auth-guard', async () => {
+  const actual = await vi.importActual<typeof import('@/components/library/story/use-story-auth-guard')>('@/components/library/story/use-story-auth-guard')
+  return {
+    ...actual,
+    useStoryAuthGuard: (owner: string | null) => {
+      const guard = new actual.StoryAuthGuard(owner)
+      if (owner) guard.observe({ event: 'KNOWN', userId: owner })
+      return { guard, status: owner ? guard.status : 'same' }
+    },
+  }
+})
+
+import type { ReactElement } from 'react'
+import { renderToStaticMarkup } from 'react-dom/server'
+
 import { fetchAvailableMaterials } from '../plan-actions'
+import PlanPage from '@/app/(main)/plan/page'
 
 const TEXT = { id: 't1', title: 'My Script', author: null, text_v_level: 3, source: 'paste', library_book_id: 'b1', chapter_idx: 1 }
 const ARTICLE = { id: 'a1', title: 'Harbor News', author: null, source: 'feed', article_v_level: 4, word_count: 300, feed_label: null }
@@ -86,5 +109,36 @@ describe('회귀', () => {
     const m = await fetchAvailableMaterials()
     expect(m).toEqual({ viewerId: null, books: [], articles: [], wordSets: [], scripts: [] })
     expect(st.calls).toEqual([])
+  })
+})
+
+// 실제 사슬 — 실제 fetchAvailableMaterials(texts · library_articles 읽기 오류) → 실제 /plan 페이지(allSettled) → 실제 PlanClient.
+//   학습자가 보는 것: 「자료 목록을 불러오지 못했어요」 + 「자료 다시 불러오기」(44px · 초점 링), 「표시할 자료가 없어요」 아님.
+//   (다시 불러오기를 누른 뒤의 재조회는 PlanClient 기존 경로 — plan-read-state.test.tsx 가 소유한다.)
+describe('(e) 합성 — 읽기 오류 → 실제 페이지 → 실제 PlanClient 실패 안내 · 다시 불러오기', () => {
+  const render = async () => renderToStaticMarkup((await PlanPage()) as ReactElement)
+  it.each(['library_articles', 'texts'] as const)('%s 오류 → 실패 안내 + 다시 불러오기, 빈 자료 문구 없음', async (table) => {
+    st.res[table] = { data: null, error: { message: 'timeout' } }
+    const html = await render()
+    expect(html).toContain('data-testid="plan-materials-failed"')
+    expect(html).toContain('자료 목록을 불러오지 못했어요')
+    const retry = html.match(/<button[^>]*data-testid="plan-materials-retry"[^>]*>/)?.[0] ?? ''
+    expect(retry).toContain('min-h-11')
+    expect(retry).toContain('focus-visible:ring-2')
+    expect(html).not.toContain('표시할 자료가 없어요')
+  })
+  it('회귀: 모두 성공 → 실패 안내 없음', async () => {
+    const html = await render()
+    expect(html).not.toContain('data-testid="plan-materials-failed"')
+  })
+  it('대조: 읽기 성공 · 자료 0개 → 기존 빈 문구 그대로(실패 안내 없음)', async () => {
+    q.books.mockResolvedValue([])
+    q.curated.mockResolvedValue([])
+    q.chapter.mockResolvedValue([])
+    st.res.texts = { data: [], error: null }
+    st.res.library_articles = { data: [], error: null }
+    const html = await render()
+    expect(html).not.toContain('data-testid="plan-materials-failed"')
+    expect(html).toContain('표시할 자료가 없어요.')
   })
 })
