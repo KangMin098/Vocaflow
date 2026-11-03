@@ -1,0 +1,37 @@
+{
+  "task": "T-0438",
+  "round": "R2",
+  "results": [
+    {
+      "width": 1280,
+      "role": "status",
+      "text": "이번 점수가 학습 기록에 저장됐는지 확인하지 못했어요. 점수는 그대로 볼 수 있고, 연습은 계속 이어 갈 수 있어요.",
+      "visible": true,
+      "buttonsInNotice": 0,
+      "scoreShown": true,
+      "scrollW": 1280,
+      "clientW": 1280,
+      "firstTab": {
+        "id": "next",
+        "h": 44
+      },
+      "pass": true
+    },
+    {
+      "width": 1440,
+      "role": "status",
+      "text": "이번 점수가 학습 기록에 저장됐는지 확인하지 못했어요. 점수는 그대로 볼 수 있고, 연습은 계속 이어 갈 수 있어요.",
+      "visible": true,
+      "buttonsInNotice": 0,
+      "scoreShown": true,
+      "scrollW": 1440,
+      "clientW": 1440,
+      "firstTab": {
+        "id": "next",
+        "h": 44
+      },
+      "pass": true
+    }
+  ],
+  "pass": true
+}

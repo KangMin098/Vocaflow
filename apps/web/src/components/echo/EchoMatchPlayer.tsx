@@ -72,6 +72,7 @@ import {
 import { useStoryAuthGuard } from '@/components/library/story/use-story-auth-guard'
 import { useTextContentSafe } from '@/app/(main)/text/[id]/text-content-context'
 
+type SaveEchoPayload = Parameters<typeof saveEchoAttempt>[0]
 type Phase = 'idle' | 'listening' | 'recording' | 'comparing' | 'scored'
 
 export interface EchoSentence {
@@ -131,6 +132,10 @@ export function EchoMatchPlayer({
   //   같은 주인(서버가 읽은 ownerId)으로 기존 StoryAuthGuard 를 읽는다. 화면 게이트는 부모 몫이다.
   const ownerId = useTextContentSafe()?.ownerId ?? null
   const { guard: authGuard, status: authStatus } = useStoryAuthGuard(ownerId)
+  // T-0438 — 이번 시도 점수 저장 상태(실패 알림 · 다시 저장). 연습 흐름은 막지 않는다.
+  const [saveState, setSaveState] = useState<AttemptSaveState>({ kind: 'none' })
+  const saverRef = useRef<ReturnType<typeof createAttemptSaver<SaveEchoPayload>> | null>(null)
+  if (!saverRef.current) saverRef.current = createAttemptSaver<SaveEchoPayload>({ save: saveEchoAttempt, onState: setSaveState })
   // 이미 잡힌 콜백이 늦게 불려도 **지금** 값을 읽게 한다
   const phaseRef = useRef<Phase>('idle')
   const materialKeyRef = useRef<string | null>(null)
@@ -405,9 +410,19 @@ export function EchoMatchPlayer({
       setHeard(outcome.heard)
       setPhase('scored')
 
-      // 점수 DB 적재 (비로그인 silent skip)
-      attemptCountRef.current.set(sentenceId, outcome.attemptNumber)
-      void saveEchoAttempt(outcome.save)
+      // 점수 DB 적재 (비로그인 silent skip) — T-0438 R2: 시도 번호는 **이 유효한 시도가 끝난 지금** 잡는다(저장 응답과 무관 · 늦은 응답이 번호를 겹치게 하지 않는다).
+      //   저장 결과는 이 시도에 묶어 받되, 실패 · 거부는 「저장 안 됨」 을 증명하지 못하므로 「확인하지 못했어요」 로만 알리고 다시 보내지 않는다.
+      const saveAuth = authToken
+      if (saverRef.current) {
+        void completeTake(
+          attemptCountRef.current,
+          sentenceId,
+          outcome.attemptNumber,
+          saverRef.current,
+          outcome.save,
+          () => gen === runGenRef.current && authGuard.isCurrent(saveAuth),
+        )
+      }
 
       // 청각 면(F3) 신호 — 이 발화가 실어 나른 내 단어를 인출 기록으로 남긴다.
       // 판정 규칙(측정 실패 무기록 · 인식 신뢰 하한 · 근거 등급)은 word-signal.ts 가 갖는다.
@@ -436,6 +451,7 @@ export function EchoMatchPlayer({
     transcriptRef.current = ''
     recogGenRef.current = null
     setHeard(null)
+    saverRef.current?.reset()
   }
 
   function handleRetry() {
@@ -716,6 +732,7 @@ export function EchoMatchPlayer({
         <PitchVisualizer reference={refContour} user={userContour} />
       )}
       {score && fb && <ScoreCard score={score} feedback={fb.label} tone={fb.tone} />}
+      {phase === 'scored' && <AttemptSaveNotice state={saveState} />}
 
       {phase === 'scored' && current && (
         <ReplayPanel
@@ -790,6 +807,72 @@ export function EchoMatchPlayer({
           다음 <ChevronRight size={13} aria-hidden />
         </button>
       </footer>
+    </div>
+  )
+}
+
+// ─── T-0438 이번 시도 점수 저장 상태 ───────────────────
+// 저장은 연습을 막지 않는다(부수 효과). 결과를 성공처럼 숨기지도, 「저장 안 됨」 이라고 단정하지도 않는다(R2 F02):
+//   saveEchoAttempt 는 직접 INSERT 이고 멱등 계약이 없어, 오류 · 거부는 「커밋 뒤 응답만 잃음」 일 수 있다 → 「확인하지 못했어요」 · 다시 보내지 않음.
+export type AttemptSaveState = { kind: 'none' } | { kind: 'unconfirmed' }
+export type AttemptSaveResult = { ok: boolean; reason?: string }
+
+/**
+ * 시도 하나의 저장 결과를 받는다. start 는 새 시도(이전 응답은 버린다) · reset 은 시도 종료. 재전송 경로는 없다.
+ * 비로그인(unauthenticated)은 지금처럼 조용히 넘긴다. 이미 보낸 요청은 취소했다고 하지 않는다 — 늦게 온 응답만 버린다.
+ */
+export function createAttemptSaver<P>(deps: {
+  save: (payload: P) => Promise<AttemptSaveResult>
+  onState: (s: AttemptSaveState) => void
+}) {
+  let token = 0
+  return {
+    async start(payload: P, isCurrent: () => boolean): Promise<void> {
+      const my = ++token
+      deps.onState({ kind: 'none' })
+      let res: AttemptSaveResult
+      try {
+        res = await deps.save(payload)
+      } catch {
+        res = { ok: false, reason: 'threw' }
+      }
+      if (my !== token) return
+      if (!isCurrent()) {
+        deps.onState({ kind: 'none' })
+        return
+      }
+      deps.onState(res.ok || res.reason === 'unauthenticated' ? { kind: 'none' } : { kind: 'unconfirmed' })
+    },
+    reset(): void {
+      token += 1
+      deps.onState({ kind: 'none' })
+    },
+  }
+}
+
+/**
+ * R2 F01 — 유효한 시도가 끝났다: 그 문장의 시도 번호를 **지금** 한 번 잡고(저장 ACK 와 무관) 그 시도의 저장을 시작한다.
+ * 같은 시도를 다시 보내는 경로는 없으므로 번호가 두 번 오르지 않는다.
+ */
+export function completeTake<P>(
+  counts: Map<string, number>,
+  sentenceId: string,
+  attemptNumber: number,
+  saver: { start: (payload: P, isCurrent: () => boolean) => Promise<void> },
+  payload: P,
+  isCurrent: () => boolean,
+): Promise<void> {
+  counts.set(sentenceId, attemptNumber)
+  return saver.start(payload, isCurrent)
+}
+
+export function AttemptSaveNotice({ state }: { state: AttemptSaveState }) {
+  if (state.kind !== 'unconfirmed') return null
+  return (
+    <div role="status" data-testid="echo-save-unconfirmed" className="rounded-[var(--r-md)] border border-[var(--bd)] bg-[var(--bg)] px-3 py-2">
+      <p className="break-keep font-body text-[12px] leading-relaxed text-[var(--t2)]">
+        이번 점수가 학습 기록에 저장됐는지 확인하지 못했어요. 점수는 그대로 볼 수 있고, 연습은 계속 이어 갈 수 있어요.
+      </p>
     </div>
   )
 }

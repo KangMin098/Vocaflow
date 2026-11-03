@@ -1,0 +1,135 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+◇ injected env (0) from ..\..\.env.local // tip: ⌘ multiple files { path: ['.env.local', '.env'] }
+◇ injected env (0) from .env.local // tip: ⌘ enable debugging { debug: true }
+
+[7m[1m[36m RUN [39m[22m[27m [36mv1.6.1[39m [90mD:/workspace/vocaflow-echo-save/apps/web[39m
+
+ [33m❯[39m src/components/echo/__tests__/EchoMatchPlayer.save-status.test.tsx [2m ([22m[2m8 tests[22m [2m|[22m [31m8 failed[39m[2m)[22m[90m 15[2mms[22m[39m
+[31m   [33m❯[31m src/components/echo/__tests__/EchoMatchPlayer.save-status.test.tsx[2m > [22m저장 결과가 학습자에게 그대로 보인다[2m > [22m1 ok → 알림 없음 · 시도 번호 확정[39m
+[31m     → createAttemptSaver is not a function[39m
+[31m   [33m❯[31m src/components/echo/__tests__/EchoMatchPlayer.save-status.test.tsx[2m > [22m저장 결과가 학습자에게 그대로 보인다[2m > [22m2 {ok:false} → 알림 · 다시 저장 단추(44px · 보이는 초점)[39m
+[31m     → createAttemptSaver is not a function[39m
+[31m   [33m❯[31m src/components/echo/__tests__/EchoMatchPlayer.save-status.test.tsx[2m > [22m저장 결과가 학습자에게 그대로 보인다[2m > [22m3 throw → 알림 · 처리되지 않은 거부 없음[39m
+[31m     → createAttemptSaver is not a function[39m
+[31m   [33m❯[31m src/components/echo/__tests__/EchoMatchPlayer.save-status.test.tsx[2m > [22m저장 결과가 학습자에게 그대로 보인다[2m > [22m4 retry → ok 는 알림을 지우고, retry → 실패는 알림을 남긴다 · 같은 기록을 다시 보낸다[39m
+[31m     → createAttemptSaver is not a function[39m
+[31m   [33m❯[31m src/components/echo/__tests__/EchoMatchPlayer.save-status.test.tsx[2m > [22m저장 결과가 학습자에게 그대로 보인다[2m > [22m5 같은 프레임 두 번 누름 → 재전송 한 번 · 진행 중 단추는 비활성[39m
+[31m     → createAttemptSaver is not a function[39m
+[31m   [33m❯[31m src/components/echo/__tests__/EchoMatchPlayer.save-status.test.tsx[2m > [22m저장 결과가 학습자에게 그대로 보인다[2m > [22m6 늦은 실패: 다음 문장 · 다시(reset) 뒤나 세대가 바뀐 뒤면 아무것도 보이지 않는다[39m
+[31m     → createAttemptSaver is not a function[39m
+[31m   [33m❯[31m src/components/echo/__tests__/EchoMatchPlayer.save-status.test.tsx[2m > [22m저장 결과가 학습자에게 그대로 보인다[2m > [22m7 비로그인(unauthenticated) → 지금처럼 조용히 · 시도 번호 그대로[39m
+[31m     → createAttemptSaver is not a function[39m
+[31m   [33m❯[31m src/components/echo/__tests__/EchoMatchPlayer.save-status.test.tsx[2m > [22m저장 결과가 학습자에게 그대로 보인다[2m > [22m8 실패 뒤 시도 번호는 오르지 않는다 — 플레이어는 확인된 저장에서만 attemptCountRef 를 올린다[39m
+[31m     → createAttemptSaver is not a function[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[1m[7m Failed Tests 8 [27m[22m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/components/echo/__tests__/EchoMatchPlayer.save-status.test.tsx[2m > [22m저장 결과가 학습자에게 그대로 보인다[2m > [22m1 ok → 알림 없음 · 시도 번호 확정
+[31m[1mTypeError[22m: createAttemptSaver is not a function[39m
+[36m [2m❯[22m setup src/components/echo/__tests__/EchoMatchPlayer.save-status.test.tsx:[2m33:17[22m[39m
+    [90m 31| [39m    [35mreturn[39m ([35mawait[39m r) [33m??[39m { ok[33m:[39m [35mtrue[39m }
+    [90m 32| [39m  })
+    [90m 33| [39m  [35mconst[39m saver [33m=[39m createAttemptSaver[33m<[39m{ n[33m:[39m number }[33m>[39m({ save[33m,[39m onState[33m:[39m (s)…
+    [90m   | [39m                [31m^[39m
+    [90m 34| [39m  [35mconst[39m onOk [33m=[39m vi[33m.[39m[34mfn[39m()
+    [90m 35| [39m  [35mconst[39m last [33m=[39m () [33m=>[39m states[states[33m.[39mlength [33m-[39m [34m1[39m]
+[90m [2m❯[22m src/components/echo/__tests__/EchoMatchPlayer.save-status.test.tsx:[2m43:15[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/8]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/components/echo/__tests__/EchoMatchPlayer.save-status.test.tsx[2m > [22m저장 결과가 학습자에게 그대로 보인다[2m > [22m2 {ok:false} → 알림 · 다시 저장 단추(44px · 보이는 초점)
+[31m[1mTypeError[22m: createAttemptSaver is not a function[39m
+[36m [2m❯[22m setup src/components/echo/__tests__/EchoMatchPlayer.save-status.test.tsx:[2m33:17[22m[39m
+    [90m 31| [39m    [35mreturn[39m ([35mawait[39m r) [33m??[39m { ok[33m:[39m [35mtrue[39m }
+    [90m 32| [39m  })
+    [90m 33| [39m  [35mconst[39m saver [33m=[39m createAttemptSaver[33m<[39m{ n[33m:[39m number }[33m>[39m({ save[33m,[39m onState[33m:[39m (s)…
+    [90m   | [39m                [31m^[39m
+    [90m 34| [39m  [35mconst[39m onOk [33m=[39m vi[33m.[39m[34mfn[39m()
+    [90m 35| [39m  [35mconst[39m last [33m=[39m () [33m=>[39m states[states[33m.[39mlength [33m-[39m [34m1[39m]
+[90m [2m❯[22m src/components/echo/__tests__/EchoMatchPlayer.save-status.test.tsx:[2m51:15[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/8]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/components/echo/__tests__/EchoMatchPlayer.save-status.test.tsx[2m > [22m저장 결과가 학습자에게 그대로 보인다[2m > [22m3 throw → 알림 · 처리되지 않은 거부 없음
+[31m[1mTypeError[22m: createAttemptSaver is not a function[39m
+[36m [2m❯[22m setup src/components/echo/__tests__/EchoMatchPlayer.save-status.test.tsx:[2m33:17[22m[39m
+    [90m 31| [39m    [35mreturn[39m ([35mawait[39m r) [33m??[39m { ok[33m:[39m [35mtrue[39m }
+    [90m 32| [39m  })
+    [90m 33| [39m  [35mconst[39m saver [33m=[39m createAttemptSaver[33m<[39m{ n[33m:[39m number }[33m>[39m({ save[33m,[39m onState[33m:[39m (s)…
+    [90m   | [39m                [31m^[39m
+    [90m 34| [39m  [35mconst[39m onOk [33m=[39m vi[33m.[39m[34mfn[39m()
+    [90m 35| [39m  [35mconst[39m last [33m=[39m () [33m=>[39m states[states[33m.[39mlength [33m-[39m [34m1[39m]
+[90m [2m❯[22m src/components/echo/__tests__/EchoMatchPlayer.save-status.test.tsx:[2m63:15[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/8]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/components/echo/__tests__/EchoMatchPlayer.save-status.test.tsx[2m > [22m저장 결과가 학습자에게 그대로 보인다[2m > [22m4 retry → ok 는 알림을 지우고, retry → 실패는 알림을 남긴다 · 같은 기록을 다시 보낸다
+[31m[1mTypeError[22m: createAttemptSaver is not a function[39m
+[36m [2m❯[22m setup src/components/echo/__tests__/EchoMatchPlayer.save-status.test.tsx:[2m33:17[22m[39m
+    [90m 31| [39m    [35mreturn[39m ([35mawait[39m r) [33m??[39m { ok[33m:[39m [35mtrue[39m }
+    [90m 32| [39m  })
+    [90m 33| [39m  [35mconst[39m saver [33m=[39m createAttemptSaver[33m<[39m{ n[33m:[39m number }[33m>[39m({ save[33m,[39m onState[33m:[39m (s)…
+    [90m   | [39m                [31m^[39m
+    [90m 34| [39m  [35mconst[39m onOk [33m=[39m vi[33m.[39m[34mfn[39m()
+    [90m 35| [39m  [35mconst[39m last [33m=[39m () [33m=>[39m states[states[33m.[39mlength [33m-[39m [34m1[39m]
+[90m [2m❯[22m src/components/echo/__tests__/EchoMatchPlayer.save-status.test.tsx:[2m69:15[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/8]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/components/echo/__tests__/EchoMatchPlayer.save-status.test.tsx[2m > [22m저장 결과가 학습자에게 그대로 보인다[2m > [22m5 같은 프레임 두 번 누름 → 재전송 한 번 · 진행 중 단추는 비활성
+[31m[1mTypeError[22m: createAttemptSaver is not a function[39m
+[36m [2m❯[22m setup src/components/echo/__tests__/EchoMatchPlayer.save-status.test.tsx:[2m33:17[22m[39m
+    [90m 31| [39m    [35mreturn[39m ([35mawait[39m r) [33m??[39m { ok[33m:[39m [35mtrue[39m }
+    [90m 32| [39m  })
+    [90m 33| [39m  [35mconst[39m saver [33m=[39m createAttemptSaver[33m<[39m{ n[33m:[39m number }[33m>[39m({ save[33m,[39m onState[33m:[39m (s)…
+    [90m   | [39m                [31m^[39m
+    [90m 34| [39m  [35mconst[39m onOk [33m=[39m vi[33m.[39m[34mfn[39m()
+    [90m 35| [39m  [35mconst[39m last [33m=[39m () [33m=>[39m states[states[33m.[39mlength [33m-[39m [34m1[39m]
+[90m [2m❯[22m src/components/echo/__tests__/EchoMatchPlayer.save-status.test.tsx:[2m82:15[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/8]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/components/echo/__tests__/EchoMatchPlayer.save-status.test.tsx[2m > [22m저장 결과가 학습자에게 그대로 보인다[2m > [22m6 늦은 실패: 다음 문장 · 다시(reset) 뒤나 세대가 바뀐 뒤면 아무것도 보이지 않는다
+[31m[1mTypeError[22m: createAttemptSaver is not a function[39m
+[36m [2m❯[22m setup src/components/echo/__tests__/EchoMatchPlayer.save-status.test.tsx:[2m33:17[22m[39m
+    [90m 31| [39m    [35mreturn[39m ([35mawait[39m r) [33m??[39m { ok[33m:[39m [35mtrue[39m }
+    [90m 32| [39m  })
+    [90m 33| [39m  [35mconst[39m saver [33m=[39m createAttemptSaver[33m<[39m{ n[33m:[39m number }[33m>[39m({ save[33m,[39m onState[33m:[39m (s)…
+    [90m   | [39m                [31m^[39m
+    [90m 34| [39m  [35mconst[39m onOk [33m=[39m vi[33m.[39m[34mfn[39m()
+    [90m 35| [39m  [35mconst[39m last [33m=[39m () [33m=>[39m states[states[33m.[39mlength [33m-[39m [34m1[39m]
+[90m [2m❯[22m src/components/echo/__tests__/EchoMatchPlayer.save-status.test.tsx:[2m97:15[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/8]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/components/echo/__tests__/EchoMatchPlayer.save-status.test.tsx[2m > [22m저장 결과가 학습자에게 그대로 보인다[2m > [22m7 비로그인(unauthenticated) → 지금처럼 조용히 · 시도 번호 그대로
+[31m[1mTypeError[22m: createAttemptSaver is not a function[39m
+[36m [2m❯[22m setup src/components/echo/__tests__/EchoMatchPlayer.save-status.test.tsx:[2m33:17[22m[39m
+    [90m 31| [39m    [35mreturn[39m ([35mawait[39m r) [33m??[39m { ok[33m:[39m [35mtrue[39m }
+    [90m 32| [39m  })
+    [90m 33| [39m  [35mconst[39m saver [33m=[39m createAttemptSaver[33m<[39m{ n[33m:[39m number }[33m>[39m({ save[33m,[39m onState[33m:[39m (s)…
+    [90m   | [39m                [31m^[39m
+    [90m 34| [39m  [35mconst[39m onOk [33m=[39m vi[33m.[39m[34mfn[39m()
+    [90m 35| [39m  [35mconst[39m last [33m=[39m () [33m=>[39m states[states[33m.[39mlength [33m-[39m [34m1[39m]
+[90m [2m❯[22m src/components/echo/__tests__/EchoMatchPlayer.save-status.test.tsx:[2m116:15[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/8]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/components/echo/__tests__/EchoMatchPlayer.save-status.test.tsx[2m > [22m저장 결과가 학습자에게 그대로 보인다[2m > [22m8 실패 뒤 시도 번호는 오르지 않는다 — 플레이어는 확인된 저장에서만 attemptCountRef 를 올린다
+[31m[1mTypeError[22m: createAttemptSaver is not a function[39m
+[36m [2m❯[22m setup src/components/echo/__tests__/EchoMatchPlayer.save-status.test.tsx:[2m33:17[22m[39m
+    [90m 31| [39m    [35mreturn[39m ([35mawait[39m r) [33m??[39m { ok[33m:[39m [35mtrue[39m }
+    [90m 32| [39m  })
+    [90m 33| [39m  [35mconst[39m saver [33m=[39m createAttemptSaver[33m<[39m{ n[33m:[39m number }[33m>[39m({ save[33m,[39m onState[33m:[39m (s)…
+    [90m   | [39m                [31m^[39m
+    [90m 34| [39m  [35mconst[39m onOk [33m=[39m vi[33m.[39m[34mfn[39m()
+    [90m 35| [39m  [35mconst[39m last [33m=[39m () [33m=>[39m states[states[33m.[39mlength [33m-[39m [34m1[39m]
+[90m [2m❯[22m src/components/echo/__tests__/EchoMatchPlayer.save-status.test.tsx:[2m123:15[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/8]⎯[22m[39m
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m8 failed[39m[22m[90m (8)[39m
+[2m   Start at [22m 17:56:31
+[2m   Duration [22m 6.96s[2m (transform 1.08s, setup 0ms, collect 2.04s, tests 15ms, environment 0ms, prepare 494ms)[22m
+

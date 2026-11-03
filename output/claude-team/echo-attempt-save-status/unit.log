@@ -1,0 +1,19 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+◇ injected env (0) from ..\..\.env.local // tip: ◈ secrets for agents [www.dotenvx.com]
+◇ injected env (0) from .env.local // tip: ⌁ auth for agents [www.vestauth.com]
+
+[7m[1m[36m RUN [39m[22m[27m [36mv1.6.1[39m [90mD:/workspace/vocaflow-echo-save/apps/web[39m
+
+ [32m✓[39m src/components/echo/__tests__/echo-finish-attempt.test.ts [2m ([22m[2m15 tests[22m[2m)[22m[90m 14[2mms[22m[39m
+ [32m✓[39m src/components/echo/__tests__/EchoMatchPlayer.save-status.test.tsx [2m ([22m[2m8 tests[22m[2m)[22m[90m 42[2mms[22m[39m
+ [32m✓[39m src/components/echo/__tests__/mic-parent-fallback.test.tsx [2m ([22m[2m5 tests[22m[2m)[22m[90m 49[2mms[22m[39m
+ [32m✓[39m src/components/echo/__tests__/mic-permission-fallback.test.tsx [2m ([22m[2m19 tests[22m[2m)[22m[90m 124[2mms[22m[39m
+ [32m✓[39m src/components/echo/__tests__/retry-focus.test.ts [2m ([22m[2m5 tests[22m[2m)[22m[90m 7[2mms[22m[39m
+ [32m✓[39m src/components/echo/__tests__/heard-reference.test.ts [2m ([22m[2m4 tests[22m[2m)[22m[90m 7[2mms[22m[39m
+ [32m✓[39m src/components/echo/__tests__/model-retry.test.ts [2m ([22m[2m5 tests[22m[2m)[22m[90m 7[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m7 passed[39m[22m[90m (7)[39m
+[2m      Tests [22m [1m[32m61 passed[39m[22m[90m (61)[39m
+[2m   Start at [22m 17:55:27
+[2m   Duration [22m 34.40s[2m (transform 9.36s, setup 2ms, collect 19.01s, tests 250ms, environment 4ms, prepare 6.51s)[22m
+

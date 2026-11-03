@@ -1,0 +1,2155 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+◇ injected env (0) from ..\..\.env.local // tip: ⌘ custom filepath { path: '/custom/path/.env' }
+◇ injected env (0) from .env.local // tip: ⌘ multiple files { path: ['.env.local', '.env'] }
+
+[7m[1m[36m RUN [39m[22m[27m [36mv1.6.1[39m [90mD:/workspace/vocaflow-echo-save/apps/web[39m
+
+ [33m❯[39m src/components/echo/__tests__/EchoMatchPlayer.save-status.test.tsx [2m ([22m[2m9 tests[22m [2m|[22m [31m9 failed[39m[2m)[22m[90m 90[2mms[22m[39m
+[31m   [33m❯[31m src/components/echo/__tests__/EchoMatchPlayer.save-status.test.tsx[2m > [22mF01 — 시도 번호는 끝난 시도마다 한 번 · 저장 ACK 와 무관[2m > [22m첫 저장 응답을 붙잡은 채 다시 녹음(reset) → 두 번째 시도 → 첫 응답이 늦게 와도 [1,2][39m
+[31m     → expected 'undefined' to be 'function' // Object.is equality[39m
+[31m   [33m❯[31m src/components/echo/__tests__/EchoMatchPlayer.save-status.test.tsx[2m > [22mF01 — 시도 번호는 끝난 시도마다 한 번 · 저장 ACK 와 무관[2m > [22m첫 저장이 실패(모호)해도 번호는 이미 잡혔다 — 다음 시도는 2[39m
+[31m     → completeTake is not a function[39m
+[31m   [33m❯[31m src/components/echo/__tests__/EchoMatchPlayer.save-status.test.tsx[2m > [22mF01 — 시도 번호는 끝난 시도마다 한 번 · 저장 ACK 와 무관[2m > [22m플레이어 배선 — 번호는 저장 시작 전에 잡고, 저장 콜백 안에서 올리지 않는다[39m
+[31m     → expected '// apps/web/src/components/echo/EchoM…' to match /completeTake\(\s*attemptCountRef\.cur…/[39m
+[31m   [33m❯[31m src/components/echo/__tests__/EchoMatchPlayer.save-status.test.tsx[2m > [22mF02 — 모호한 결과는 「확인 못 함」 · 다시 보내지 않는다[2m > [22m커밋 뒤 거부(응답 유실) → 쓰기 1회뿐 · 중립 문구 · 다시 저장 단추 없음[39m
+[31m     → current.isCurrent is not a function[39m
+[31m   [33m❯[31m src/components/echo/__tests__/EchoMatchPlayer.save-status.test.tsx[2m > [22mF02 — 모호한 결과는 「확인 못 함」 · 다시 보내지 않는다[2m > [22mok:false 일반 오류 → unconfirmed · 다시 보내지 않음[39m
+[31m     → current.isCurrent is not a function[39m
+[31m   [33m❯[31m src/components/echo/__tests__/EchoMatchPlayer.save-status.test.tsx[2m > [22mF02 — 모호한 결과는 「확인 못 함」 · 다시 보내지 않는다[2m > [22m계정 불일치(owner-mismatch) → unconfirmed · 다시 보내지 않음[39m
+[31m     → current.isCurrent is not a function[39m
+[31m   [33m❯[31m src/components/echo/__tests__/EchoMatchPlayer.save-status.test.tsx[2m > [22mF02 — 모호한 결과는 「확인 못 함」 · 다시 보내지 않는다[2m > [22m정상 성공 · 비로그인(unauthenticated) → 알림 없음(기존 그대로)[39m
+[31m     → current.isCurrent is not a function[39m
+[31m   [33m❯[31m src/components/echo/__tests__/EchoMatchPlayer.save-status.test.tsx[2m > [22mF02 — 모호한 결과는 「확인 못 함」 · 다시 보내지 않는다[2m > [22m늦은 응답 — reset 뒤 · 세대가 바뀐 뒤면 아무것도 보이지 않는다[39m
+[31m     → current.isCurrent is not a function[39m
+[31m   [33m❯[31m src/components/echo/__tests__/EchoMatchPlayer.save-status.test.tsx[2m > [22mF02 — 모호한 결과는 「확인 못 함」 · 다시 보내지 않는다[2m > [22m플레이어 배선 — 알림은 점수 카드 아래 · 재전송 경로 없음 · 시도 종료가 상태를 닫는다[39m
+[31m     → expected '// apps/web/src/components/echo/EchoM…' to match /…/>\}\n\s+\{phase === 'scored' && <AttemptSaveNotice state=\{saveState\} \[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[1m[7m Failed Tests 9 [27m[22m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/components/echo/__tests__/EchoMatchPlayer.save-status.test.tsx[2m > [22mF01 — 시도 번호는 끝난 시도마다 한 번 · 저장 ACK 와 무관[2m > [22m첫 저장 응답을 붙잡은 채 다시 녹음(reset) → 두 번째 시도 → 첫 응답이 늦게 와도 [1,2]
+[31m[1mAssertionError[22m: expected 'undefined' to be 'function' // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- function[39m
+[31m+ undefined[39m
+
+[36m [2m❯[22m src/components/echo/__tests__/EchoMatchPlayer.save-status.test.tsx:[2m49:33[22m[39m
+    [90m 47| [39m[34mdescribe[39m([32m'F01 — 시도 번호는 끝난 시도마다 한 번 · 저장 ACK 와 무관'[39m[33m,[39m (…
+    [90m 48| [39m  [34mit[39m([32m'첫 저장 응답을 붙잡은 채 다시 녹음(reset) → 두 번째 시도 → 첫 응[39m…
+    [90m 49| [39m    [34mexpect[39m([35mtypeof[39m completeTake)[33m.[39m[34mtoBe[39m([32m'function'[39m)
+    [90m   | [39m                                [31m^[39m
+    [90m 50| [39m    [35mconst[39m first [33m=[39m deferred[33m<[39m[33mAttemptSaveResult[39m[33m>[39m()
+    [90m 51| [39m    [35mconst[39m t [33m=[39m [34msetup[39m([first[33m.[39mpromise[33m,[39m { ok[33m:[39m [35mtrue[39m }])
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/9]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/components/echo/__tests__/EchoMatchPlayer.save-status.test.tsx[2m > [22mF01 — 시도 번호는 끝난 시도마다 한 번 · 저장 ACK 와 무관[2m > [22m첫 저장이 실패(모호)해도 번호는 이미 잡혔다 — 다음 시도는 2
+[31m[1mTypeError[22m: completeTake is not a function[39m
+[36m [2m❯[22m src/components/echo/__tests__/EchoMatchPlayer.save-status.test.tsx:[2m70:11[22m[39m
+    [90m 68| [39m    [35mconst[39m counts [33m=[39m [35mnew[39m [33mMap[39m[33m<[39mstring[33m,[39m number[33m>[39m()
+    [90m 69| [39m    [35mconst[39m n1 [33m=[39m (counts[33m.[39m[35mget[39m([32m's1'[39m) [33m??[39m [34m0[39m) [33m+[39m [34m1[39m
+    [90m 70| [39m    [35mawait[39m [34mcompleteTake[39m[33m![39m(counts[33m,[39m [32m's1'[39m[33m,[39m n1[33m,[39m t[33m.[39msaver[33m,[39m { sentenceId[33m:[39m [32m's1'[39m[33m,[39m…
+    [90m   | [39m          [31m^[39m
+    [90m 71| [39m    [35mconst[39m n2 [33m=[39m (counts[33m.[39m[35mget[39m([32m's1'[39m) [33m??[39m [34m0[39m) [33m+[39m [34m1[39m
+    [90m 72| [39m    [35mawait[39m [34mcompleteTake[39m[33m![39m(counts[33m,[39m [32m's1'[39m[33m,[39m n2[33m,[39m t[33m.[39msaver[33m,[39m { sentenceId[33m:[39m [32m's1'[39m[33m,[39m…
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/9]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/components/echo/__tests__/EchoMatchPlayer.save-status.test.tsx[2m > [22mF01 — 시도 번호는 끝난 시도마다 한 번 · 저장 ACK 와 무관[2m > [22m플레이어 배선 — 번호는 저장 시작 전에 잡고, 저장 콜백 안에서 올리지 않는다
+[31m[1mAssertionError[22m: expected '// apps/web/src/components/echo/EchoM…' to match /completeTake\(\s*attemptCountRef\.cur…/[39m
+
+[32m- Expected:[39m 
+/completeTake\(\s*attemptCountRef\.current,\s*sentenceId,\s*outcome\.attemptNumber,\s*saverRef\.current,\s*outcome\.save,/
+
+[31m+ Received:[39m 
+"// apps/web/src/components/echo/EchoMatchPlayer.tsx
+//
+// EchoMatch 메인 4-Phase 컨트롤러.
+// idle → listening → recording → comparing → scored → (next/retry → idle)
+
+'use client'
+
+import Link from 'next/link'
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
+import {
+  ChevronLeft,
+  ChevronRight,
+  Loader2,
+  Mic,
+  Play,
+  RotateCcw,
+  Square,
+} from 'lucide-react'
+
+import { dictationRetryHref } from '@/lib/dictation/return'
+import { comparisonAvailability, compareContours, scoreFeedback, type ComparisonScore } from '@/lib/echo/dtw-comparator'
+import { extractPitchContour, type PitchContour } from '@/lib/echo/pitch-extractor'
+import {
+  playAudioBuffer,
+  recordUntilStop,
+  releaseMic,
+  requestMicAccess,
+} from '@/lib/echo/audio-recorder'
+import {
+  compareError,
+  comparisonUnavailableError,
+  micError,
+  modelError,
+  playbackError,
+  unsupportedError,
+  type EchoError,
+} from '@/lib/echo/echo-error'
+import { saveEchoAttempt, finalizeEchoSession } from '@/lib/echo/save-attempt'
+import {
+  ensurePiperSession,
+  piperSynthesize,
+  isPiperSupported,
+  DEFAULT_PIPER_VOICE,
+} from '@/lib/echo/piper-tts'
+// #2 단어 정확도 — 병렬 음성인식(재사용) + 느슨한 단어 일치. 완전 additive: 실패/미지원 시 프로소디만.
+import {
+  createRecognizer,
+  isSpeechRecognitionSupported,
+  type Recognizer,
+} from '@/lib/workspace/speech-recognition'
+// 청각 면(F3) 신호 — 따라 말하기를 어휘 단위 인출 기록으로 잇는다(설계안 §8 빈칸).
+// 적재 실패는 따라 말하기를 막지 않는다: 학습이 본체이고 기록은 부수 효과다.
+import { loadSoundLemmas, recordEchoSound } from '@/lib/echo/record-sound'
+import { soundRecords, type SoundLemma } from '@/lib/echo/word-signal'
+
+import { PhaseProgress } from './PhaseProgress'
+import { SentenceCarousel } from './SentenceCarousel'
+import { PitchVisualizer } from './PitchVisualizer'
+import { ScoreCard } from './ScoreCard'
+import { MicPermissionGate } from './MicPermissionGate'
+import { ReplayPanel } from './ReplayPanel'
+import { HEARD_REASON_TEXT, gateAfterStop, isLiveRecog, measureTranscript, scoredOutcome, visibleHeard, type HeardSnapshot } from './heard-reference'
+import {
+  EchoReplay,
+  IDLE_REPLAY,
+  replayBufferAt,
+  sentenceMaterialKey,
+  type ReplayState,
+  type ReplayTake,
+  type ReplayTarget,
+} from '@/lib/echo/replay-controller'
+import { useStoryAuthGuard } from '@/components/library/story/use-story-auth-guard'
+import { useTextContentSafe } from '@/app/(main)/text/[id]/text-content-context'
+
+type SaveEchoPayload = Parameters<typeof saveEchoAttempt>[0]
+type Phase = 'idle' | 'listening' | 'recording' | 'comparing' | 'scored'
+
+export interface EchoSentence {
+  id: string
+  text: string
+  chapterIdx?: number
+}
+
+interface Props {
+  textId: string
+  libraryBookId?: string | null
+  bookTitle?: string
+  chapterTitle?: string
+  sentences: EchoSentence[]
+}
+
+export function EchoMatchPlayer({
+  textId,
+  libraryBookId,
+  bookTitle,
+  chapterTitle,
+  sentences,
+}: Props) {
+  const [micGranted, setMicGranted] = useState(false)
+  const [currentIdx, setCurrentIdx] = useState(0)
+  const [phase, setPhase] = useState<Phase>('idle')
+  const [score, setScore] = useState<ComparisonScore | null>(null)
+  const [refContour, setRefContour] = useState<PitchContour | null>(null)
+  const [userContour, setUserContour] = useState<PitchContour | null>(null)
+  // 사유마다 제목·설명·복구 동작이 다르다 — 문자열 하나를 넷이 공유하던 시절엔
+  // 재생 실패도 비교 실패도 「음성 모델 로드 실패」로 뭉개졌다(M7).
+  const [error, setError] = useState<EchoError | null>(null)
+  // #2 — 이번 발화의 단어 정확도(0..1). null = 미측정(미지원/인식 실패/무음) → 게이트 안 함.
+  const [wordRatio, setWordRatio] = useState<number | null>(null)
+  const recognizerRef = useRef<Recognizer | null>(null)
+  const transcriptRef = useRef('')
+  // T-0227 — 인식 콜백이 묶인 시도 세대(멈추면 null) · 인식 시작 실패 여부. 늦은 콜백이 새 시도의 문자열을 덮지 않게.
+  const recogGenRef = useRef<number | null>(null)
+  const recogStartFailedRef = useRef(false)
+  // 이 세대의 인식 오류(onError)가 왔는가 — 다른 세대의 오류는 넣지 않는다
+  const recogErroredRef = useRef(false)
+  // T-0227 — 이번 비율 계산에 실제로 쓴 인식 문자열(또는 확인 못 한 사유) · 시도 · 자료 · 계정 결속
+  const [heard, setHeard] = useState<HeardSnapshot | null>(null)
+  const stopRecRef = useRef<(() => Promise<{ audioBuffer: AudioBuffer; durationMs: number }>) | null>(
+    null,
+  )
+  // 이번 녹음 — 결과 화면의 「내 발화 다시 듣기」 용. 이 문장 · 이 화면에서만 잠시 붙잡고(새 녹음 · 문장 이동 · 재시도 · 이탈에서 버린다)
+  //   파일 · 저장소 · 서버로 보내지 않는다. 문장 id 를 함께 둬 다른 문장의 발화로 대신 재생하지 않는다.
+  const userTakeRef = useRef<ReplayTake | null>(null)
+  // 시도 세대 — 재시도 · 문장 이동 · 이탈마다 올린다. 그 전에 출발한 합성 · 재생 · 녹음 · 비교 결과는 늦게 와도 버린다
+  //   (계정이 바뀌어 화면이 내려간 뒤 끝난 비교가 새 계정 이름으로 기록되지 않게).
+  const runGenRef = useRef(0)
+  const listenAbortRef = useRef<AbortController | null>(null)
+  const replayRef = useRef<EchoReplay | null>(null)
+  const [replay, setReplay] = useState<ReplayState>(IDLE_REPLAY)
+  // 계정 경계 — 부모 ReaderViewerGate 가 화면을 내리기 전(정리 effect 전)에 불린 다시 듣기도 호출 시점에 막도록
+  //   같은 주인(서버가 읽은 ownerId)으로 기존 StoryAuthGuard 를 읽는다. 화면 게이트는 부모 몫이다.
+  const ownerId = useTextContentSafe()?.ownerId ?? null
+  const { guard: authGuard, status: authStatus } = useStoryAuthGuard(ownerId)
+  // T-0438 — 이번 시도 점수 저장 상태(실패 알림 · 다시 저장). 연습 흐름은 막지 않는다.
+  const [saveState, setSaveState] = useState<AttemptSaveState>({ kind: 'none' })
+  const saverRef = useRef<ReturnType<typeof createAttemptSaver<SaveEchoPayload>> | null>(null)
+  if (!saverRef.current) saverRef.current = createAttemptSaver<SaveEchoPayload>({ save: saveEchoAttempt, onState: setSaveState })
+  // 이미 잡힌 콜백이 늦게 불려도 **지금** 값을 읽게 한다
+  const phaseRef = useRef<Phase>('idle')
+  const materialKeyRef = useRef<string | null>(null)
+  const pageHiddenRef = useRef(false)
+  // 이 시도를 시작할 때의 계정 경계 세대 — 녹음 · 비교가 끝난 뒤(await 뒤)에 새로 잡지 않는다.
+  //   그 사이 계정이 바뀌면(부모가 화면을 내리기 전이라도) 결과를 받지도 기록하지도 않는다.
+  const attemptAuthRef = useRef<number | null>(null)
+  // 각 sentence 의 시도 횟수 (점수 적재 시 attempt_number)
+  const attemptCountRef = useRef<Map<string, number>>(new Map())
+  // 이 텍스트에서 담아 둔 내 단어 — 청각 면(F3) 신호의 대상. 없으면 빈 배열로 무해하게 논다.
+  const soundLemmasRef = useRef<SoundLemma[]>([])
+  // Piper 모델 다운로드 진행 (첫 사용 시만)
+  const [modelProgress, setModelProgress] = useState<{ loaded: number; total: number } | null>(null)
+  const [piperReady, setPiperReady] = useState(false)
+  // 현재 sentence 의 reference audio + contour 캐시 (재시도 시 재합성 X)
+  // 키 = 문장 자료(sentenceMaterialKey) — 같은 id 라도 내용이 바뀌면 예시를 다시 만든다
+  const refCacheRef = useRef<Map<string, { buffer: AudioBuffer; contour: PitchContour }>>(
+    new Map(),
+  )
+
+  const current = sentences[currentIdx]
+  const dictationHref = dictationRetryHref({ textId }, `/text/${encodeURIComponent(textId)}?mode=read`)
+  const last = sentences.length - 1
+  const materialKey = current ? sentenceMaterialKey(current) : null
+  phaseRef.current = phase
+  materialKeyRef.current = materialKey
+  // 단어 정확도가 확연히 낮으면(측정됨 && <0.4) 프로소디 점수는 오해 소지 → 재읽기로 부드럽게 유도(게이트).
+  //   비난 아님(Calm) + 인식 불완전을 감안한 겸손한 문구(\"잘 안 들렸어요\"). 미측정(null)은 게이트 안 함.
+  // T-0227 — 렌더 때도 시도 · 자료 · 계정 경계가 지금과 같은지 본다
+  const heardView = visibleHeard(heard, { scored: phase === 'scored', gen: runGenRef.current, materialKey, authCurrent: (t) => authGuard.isCurrent(t) })
+  const WORD_GATE = 0.4
+  const lowWords = wordRatio != null && wordRatio < WORD_GATE
+  const fb = !score
+    ? null
+    : lowWords
+      ? { label: '단어가 잘 안 들렸어요 — 문장을 보며 또박또박 다시 읽어볼까요?', tone: 'try' as const }
+      : scoreFeedback(score.overall)
+
+  // 마이크 권한 — 실패는 사유별 한국어 안내로 바꾼다(M6).
+  //   브라우저 원문(`Permission denied`)을 그대로 띄우면 학습자는 되돌리는 법을 알 수 없고,
+  //   차단 뒤에는 프롬프트가 다시 뜨지 않아 같은 영어만 반복됐다.
+  async function handleGrantMic() {
+    setError(null)
+    try {
+      await requestMicAccess()
+      setMicGranted(true)
+    } catch (e) {
+      setError(micError(e))
+    }
+  }
+
+  // 내 단어 로드 — 텍스트당 한 번. 실패해도 조용히 빈 배열(따라 말하기는 그대로 된다).
+  useEffect(() => {
+    let cancelled = false
+    void loadSoundLemmas(textId)
+      .then((ls) => {
+        if (!cancelled) soundLemmasRef.current = ls
+      })
+      .catch(() => {
+        /* 단어를 못 불러와도 학습은 진행된다 — 신호만 비는 것이다 */
+      })
+    return () => {
+      cancelled = true
+    }
+  }, [textId])
+
+  // Piper 모델 lazy preload — 마이크 권한 후 백그라운드 다운로드
+  const [piperLoading, setPiperLoading] = useState(false)
+  /** 명시적 「음성 모델 다시 받기」 세대 — 실패 뒤 piperReady 는 이미 false 라 그 값만 다시 세우면 다운로드 효과가 다시 돌지 않는다.
+   *  학습자가 누를 때만 올린다(자동 반복 없음). 받는 중에는 단추가 없으므로 중복 요청도 없다. */
+  const [modelTry, setModelTry] = useState(0)
+  useEffect(() => {
+    if (!micGranted || piperReady) return
+    if (!isPiperSupported()) {
+      setError(unsupportedError)
+      return
+    }
+    let cancelled = false
+    setPiperLoading(true)
+    setError(null)
+    // placeholder progress (실제 콜백 호출 전 indicator)
+    setModelProgress({ loaded: 0, total: 1 })
+
+    void ensurePiperSession(DEFAULT_PIPER_VOICE, (loaded, total) => {
+      if (!cancelled) setModelProgress({ loaded, total })
+    })
+      .then(() => {
+        if (!cancelled) {
+          setPiperReady(true)
+          setModelProgress(null)
+          setPiperLoading(false)
+        }
+      })
+      .catch((e) => {
+        const mapped = modelError(e)
+        if (!cancelled) {
+          setError(mapped)
+          setPiperLoading(false)
+          setModelProgress(null)
+        }
+      })
+    return () => {
+      cancelled = true
+    }
+  }, [micGranted, piperReady, modelTry])
+
+  // Phase 1 — Listen (Piper TTS + AudioBuffer 직접 분석)
+  const startListen = useCallback(async () => {
+    if (!current) return
+    const gen = runGenRef.current
+    attemptAuthRef.current = authGuard.token()
+    const stale = () => gen !== runGenRef.current
+    listenAbortRef.current?.abort()
+    const listenAbort = new AbortController()
+    listenAbortRef.current = listenAbort
+    setPhase('listening')
+    setError(null)
+    setScore(null)
+    setWordRatio(null)
+    setHeard(null)
+    setRefContour(null)
+    setUserContour(null)
+    try {
+      // Reference audio + contour cache 우선
+      const key = sentenceMaterialKey(current)
+      let cached = refCacheRef.current.get(key)
+      if (!cached) {
+        const { audioBuffer } = await piperSynthesize(current.text)
+        const contour = extractPitchContour(audioBuffer)
+        cached = { buffer: audioBuffer, contour }
+        refCacheRef.current.set(key, cached)
+      }
+      if (stale()) return
+      setRefContour(cached.contour)
+      // 재생 (분석은 이미 됨) — 재시도 · 이동 · 이탈이면 여기서 끊긴다
+      await playAudioBuffer(cached.buffer, { signal: listenAbort.signal })
+      if (stale()) return
+      // Phase 2 자동 진입
+      setPhase('recording')
+      const { stop } = await recordUntilStop()
+      if (stale()) {
+        void stop().catch(() => {})
+        return
+      }
+      stopRecRef.current = stop
+      // 병렬 단어 인식 시작 (완전 additive — 실패/미지원이어도 녹음·채점 무영향)
+      recogStartFailedRef.current = false
+      recogErroredRef.current = false
+      try {
+        if (isSpeechRecognitionSupported()) {
+          if (!recognizerRef.current) recognizerRef.current = createRecognizer('en-US')
+          transcriptRef.current = ''
+          recogGenRef.current = gen
+          const startedKey = sentenceMaterialKey(current)
+          const startedAuth = attemptAuthRef.current ?? authGuard.token()
+          const live = () =>
+            isLiveRecog(gen, recogGenRef.current, runGenRef.current, {
+              startedKey,
+              currentKey: materialKeyRef.current,
+              authCurrent: authGuard.isCurrent(startedAuth),
+            })
+          const started = recognizerRef.current.start({
+            onInterim: (t) => {
+              // 이 시도의 인식이 아직 열려 있을 때만 — 멈춘 뒤 · 다른 시도의 늦은 콜백은 버린다
+              if (!live()) return
+              transcriptRef.current = t
+            },
+            onError: () => {
+              // 마이크 거부 · 네트워크 등 — 이 시도의 것만 「인식 실패」로 남긴다(이전 시도의 오류는 무시)
+              if (!live()) return
+              recogErroredRef.current = true
+            },
+          })
+          if (!started) recogStartFailedRef.current = true
+        }
+      } catch {
+        /* 인식 시작 실패 — 프로소디만 채점 */
+        recogStartFailedRef.current = true
+      }
+    } catch (e) {
+      if (stale()) return
+      setError(playbackError(e))
+      setPhase('idle')
+    }
+  }, [current, authGuard])
+
+  // Phase 2 → Phase 3 — Stop recording
+  async function stopRecording() {
+    if (!stopRecRef.current || !current) return
+    const gen = runGenRef.current
+    const sentence = current
+    // 시작 때 잡은 세대(없으면 지금 — 아직 await 전이다). 기록의 주인은 서버가 읽은 글의 주인(ownerId)으로 묶는다.
+    const authToken = attemptAuthRef.current ?? authGuard.token()
+    const expectedUserId = ownerId
+    setPhase('comparing')
+    // 병렬 인식 종료 + transcript 회수 (guard — 실패해도 프로소디 채점 진행)
+    // T-0227 — 비율 계산에 넘긴 문자열을 그대로 붙잡는다(이 뒤 늦게 온 인식은 반영하지 않는다). 판정은 heard-reference.ts.
+    const supported = isSpeechRecognitionSupported()
+    let stopThrew = false
+    try {
+      recogGenRef.current = null
+      recognizerRef.current?.stop()
+    } catch {
+      /* 인식 실패 — 단어 정확도 미측정(null) → 프로소디 보조 근거로 판정 */
+      stopThrew = true
+    }
+    const measured = measureTranscript(sentence.text, {
+      supported,
+      startFailed: recogStartFailedRef.current,
+      errored: recogErroredRef.current,
+      stopThrew,
+      transcript: transcriptRef.current,
+    })
+    const wr = measured.ratio
+    // 어떤 단어가 실제로 들렸는지 — 청각 면 판정의 **단어 단위 근거**(비율보다 강하다)
+    const heardKeys = measured.matchedKeys
+    setWordRatio(wr)
+    try {
+      const stop = stopRecRef.current
+      stopRecRef.current = null
+      const { audioBuffer } = await stop()
+      // 비교 중에 문장을 옮겼거나 화면이 내려갔다 — 이 발화는 버린다(점수 · 기록 · 다시 듣기 모두)
+      const gate = gateAfterStop({ startedGen: gen, currentGen: runGenRef.current, authCurrent: authGuard.isCurrent(authToken), expectedUserId })
+      if (gate === 'stale') return
+      // 시작 세대가 더는 같은 사람으로 확인되지 않는다 — 실패로 닫는다(점수 · 저장 · 청각 신호 · 다시 듣기 모두 없음)
+      if (gate === 'denied' || !expectedUserId) {
+        userTakeRef.current = null
+        setPhase('idle')
+        return
+      }
+      userTakeRef.current = { materialKey: sentenceMaterialKey(sentence), buffer: audioBuffer, authToken }
+
+      // 사용자 음성 분석
+      const userC = extractPitchContour(audioBuffer)
+
+      // Piper reference contour — Phase 1 에서 캐시됨 (synthetic 제거)
+      const key = sentenceMaterialKey(sentence)
+      const cached = refCacheRef.current.get(key)
+      const refC = cached?.contour
+      const availability = refC ? comparisonAvailability(refC, userC) : null
+      if (!refC || !availability?.available) {
+        // Retry may rebuild only this invalid reference; valid cached examples stay intact.
+        if (!availability || availability.referenceVoicedFrames < 4) refCacheRef.current.delete(key)
+        userTakeRef.current = null
+        setScore(null)
+        setHeard(null)
+        setWordRatio(null)
+        setRefContour(null)
+        setUserContour(null)
+        setError(comparisonUnavailableError)
+        setPhase('idle')
+        return
+      }
+      setUserContour(userC)
+      setRefContour(refC)
+
+      const result = compareContours(refC, userC)
+      const sentenceId = sentence.id
+      const outcome = scoredOutcome({
+        measured,
+        supported,
+        bind: { gen, materialKey: sentenceMaterialKey(sentence), authToken },
+        textId,
+        libraryBookId,
+        sentenceId,
+        prevAttempts: attemptCountRef.current.get(sentenceId) ?? 0,
+        score: result,
+        durationMs: userC.durationMs,
+        expectedUserId,
+      })
+      setScore(result)
+      setHeard(outcome.heard)
+      setPhase('scored')
+
+      // 점수 DB 적재 (비로그인 silent skip) — T-0438: 결과를 이 시도에 묶어 받는다. 실패는 알리고 같은 기록을 다시 보낼 수 있다.
+      //   시도 번호는 저장이 확인됐을 때만 올린다(실패한 번호를 건너뛰지 않게).
+      const saveAuth = authToken
+      void saverRef.current?.start(
+        outcome.save,
+        () => attemptCountRef.current.set(sentenceId, outcome.attemptNumber),
+        () => gen === runGenRef.current && authGuard.isCurrent(saveAuth),
+      )
+
+      // 청각 면(F3) 신호 — 이 발화가 실어 나른 내 단어를 인출 기록으로 남긴다.
+      // 판정 규칙(측정 실패 무기록 · 인식 신뢰 하한 · 근거 등급)은 word-signal.ts 가 갖는다.
+      const soundRecs = soundRecords({
+        sentence: sentence.text,
+        score: result,
+        lemmas: soundLemmasRef.current,
+        transcriptRatio: wr,
+        matchedKeys: heardKeys,
+      })
+      void recordEchoSound(soundRecs, { sentenceId, overall: result.overall, expectedUserId })
+    } catch (e) {
+      if (gen !== runGenRef.current) return
+      setError(compareError(e))
+      setPhase('idle')
+    }
+  }
+
+  /** 이 시도에 묶인 것을 모두 끊는다 — 예시 재생 · 다시 듣기 · 이번 녹음 · 인식 문자열. */
+  function dropAttempt() {
+    runGenRef.current += 1
+    listenAbortRef.current?.abort()
+    listenAbortRef.current = null
+    replayRef.current?.stop()
+    userTakeRef.current = null
+    transcriptRef.current = ''
+    recogGenRef.current = null
+    setHeard(null)
+    saverRef.current?.reset()
+  }
+
+  function handleRetry() {
+    dropAttempt()
+    try {
+      recognizerRef.current?.abort()
+    } catch {
+      /* noop */
+    }
+    setError(null)
+    setPhase('idle')
+    setScore(null)
+    setWordRatio(null)
+    setRefContour(null)
+    setUserContour(null)
+  }
+
+  // 학습자가 「한 번 더」 · 「다시」 · 「이 문장 다시 하기」를 눌렀을 때만 — 새 시도의 「시작」으로 초점을 한 번 넘긴다.
+  //   자료 변경 · 이전/다음 문장 · 부모 갱신도 handleRetry 를 쓰므로 공통 함수에는 초점을 넣지 않는다.
+  //   초점만 옮긴다(클릭 없음) — 재생 · 녹음은 학습자가 「시작」을 눌러야 시작된다.
+  const focusStartOnce = useRef(false)
+  const startBtnRef = useRef<HTMLButtonElement | null>(null)
+  function handleUserRetry() {
+    focusStartOnce.current = true
+    handleRetry()
+  }
+  useLayoutEffect(() => {
+    if (!focusStartOnce.current || phase !== 'idle' || error) return
+    focusStartOnce.current = false
+    startBtnRef.current?.focus()
+  }, [phase, error])
+
+  function handleNext() {
+    if (currentIdx < last) {
+      setCurrentIdx((i) => i + 1)
+      handleRetry()
+    }
+  }
+
+  function handlePrev() {
+    if (currentIdx > 0) {
+      setCurrentIdx((i) => i - 1)
+      handleRetry()
+    }
+  }
+
+  // 다시 듣기 — 이 화면이 소유한 재생 하나. 효과 안에서 만들어야 개발 모드 이중 마운트에도 살아 있다.
+  useEffect(() => {
+    const r = new EchoReplay((buffer, opts) => playAudioBuffer(buffer, opts), setReplay)
+    replayRef.current = r
+    // 탭을 숨기거나 떠나면 다시 듣기를 멈춘다(다른 화면의 소리는 건드리지 않는다)
+    const onHidden = () => {
+      if (document.visibilityState === 'hidden') r.stop()
+    }
+    const onPageHide = () => {
+      pageHiddenRef.current = true
+      r.stop()
+    }
+    const onPageShow = () => {
+      pageHiddenRef.current = false
+    }
+    document.addEventListener('visibilitychange', onHidden)
+    window.addEventListener('pagehide', onPageHide)
+    window.addEventListener('pageshow', onPageShow)
+    return () => {
+      document.removeEventListener('visibilitychange', onHidden)
+      window.removeEventListener('pagehide', onPageHide)
+      window.removeEventListener('pageshow', onPageShow)
+      r.dispose()
+      if (replayRef.current === r) replayRef.current = null
+    }
+  }, [])
+
+  // 계정이 같은 사람이 아니게 되면(checking · changed) 다시 듣기를 끊고 이번 녹음 · 예시 캐시를 놓는다
+  useEffect(() => {
+    if (authStatus === 'same') return
+    replayRef.current?.stop()
+    userTakeRef.current = null
+    refCacheRef.current.clear()
+    setHeard(null)
+  }, [authStatus])
+
+  // 같은 자리 문장의 내용이 바뀌면(같은 id 재사용 포함) 이전 시도 · 점수 · 녹음을 넘기지 않는다
+  const prevMaterialRef = useRef(materialKey)
+  useEffect(() => {
+    if (prevMaterialRef.current === materialKey) return
+    prevMaterialRef.current = materialKey
+    handleRetry()
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- 자료가 바뀔 때만
+  }, [materialKey])
+
+  /** 다시 듣기 — 판정은 호출 시점의 ref · 경계 값으로(잡힌 옛 콜백도 같은 판정을 거친다). */
+  function handleReplay(target: ReplayTarget) {
+    const key = materialKeyRef.current
+    const buffer = replayBufferAt({
+      target,
+      scored: phaseRef.current === 'scored',
+      hidden: pageHiddenRef.current || document.visibilityState === 'hidden',
+      materialKey: key,
+      reference: (() => {
+        const c = key ? refCacheRef.current.get(key) : undefined
+        return c && key ? { materialKey: key, buffer: c.buffer } : undefined
+      })(),
+      take: userTakeRef.current,
+      guard: authGuard,
+    })
+    if (!buffer) return
+    replayRef.current?.start(target, buffer)
+  }
+
+  // unmount 시 stop + 마이크 해제 + 세션 finalize
+  //   M8 — releaseMic() 은 만들어져 있었지만 저장소 어디에서도 불리지 않았다. 그래서 화면을
+  //   떠나도 탭의 녹음 표시등과 기기 마이크 LED 가 켜진 채 남았고, 이 화면이 학습자에게 한
+  //   약속(\"녹음해 분석한 뒤 즉시 삭제돼요\")과 정면으로 어긋났다. 다음 진입은
+  //   requestMicAccess 가 스트림을 새로 만들므로 지장이 없다(audio-recorder.ts:26 active 검사).
+  useEffect(() => {
+    return () => {
+      // 계정 경계(ReaderViewerGate)가 checking · changed 로 내려도 이 정리가 돈다 — 진행 중 결과 · 버퍼를 버린다
+      runGenRef.current += 1
+      listenAbortRef.current?.abort()
+      userTakeRef.current = null
+      transcriptRef.current = ''
+      recogGenRef.current = null
+      if (stopRecRef.current) {
+        void stopRecRef.current().catch(() => {})
+      }
+      try {
+        recognizerRef.current?.abort()
+      } catch {
+        /* noop */
+      }
+      releaseMic()
+      void finalizeEchoSession(textId)
+    }
+  }, [textId])
+
+  if (!micGranted) {
+    return (
+      <MicPermissionGate
+        onGrant={handleGrantMic}
+        error={error && error.kind === 'mic' ? error : null}
+        dictationHref={dictationHref}
+      />
+    )
+  }
+
+  if (sentences.length === 0) {
+    return (
+      <div className=\"mx-auto max-w-2xl px-6 py-12 text-center\">
+        <p className=\"font-body text-[14px] text-[var(--t2)]\">
+          연습할 문장이 없어요. 본문을 확인해주세요.
+        </p>
+      </div>
+    )
+  }
+
+  return (
+    <div className=\"mx-auto flex max-w-3xl flex-col gap-6 px-6 py-6\">
+      {/* Header — 책 컨텍스트 */}
+      {(bookTitle || chapterTitle) && (
+        <header className=\"font-body text-[12px] text-[var(--t2)]\">
+          {bookTitle}
+          {chapterTitle && ` · ${chapterTitle}`}
+          {' · 따라읽기'}
+        </header>
+      )}
+
+      {/* Piper 로드 상태 — 시작 / 진행 / 에러 통합 */}
+      {(piperLoading || modelProgress || error) && (
+        <div
+          className={`rounded-[var(--r-md)] border p-3 ${
+            error && error.tone !== 'neutral'
+              ? 'border-[var(--bde)] bg-[var(--error-light)]'
+              : 'border-[color-mix(in_srgb,var(--p)_30%,transparent)] bg-[var(--p-light)]'
+          }`}
+        >
+          {error ? (
+            <div role={error.tone === 'neutral' ? 'status' : 'alert'}>
+              <p className={`font-display text-[11px] font-[700] uppercase tracking-wider ${error.tone === 'neutral' ? 'text-[var(--t1)]' : 'text-[var(--error-ink)]'}`}>
+                {error.title}
+              </p>
+              <p className={`mt-1 break-keep font-body text-[12px] leading-relaxed ${error.tone === 'neutral' ? 'text-[var(--t2)]' : 'text-[var(--error-ink)]'}`}>
+                {error.message}
+              </p>
+              {/* 복구는 **고장 난 것**을 되돌려야 한다 —
+                  모델 실패만 모델 재적재고, 재생·비교 실패는 이 문장을 다시 하는 것이며,
+                  미지원 브라우저는 다시 시도해도 같은 결과라 버튼을 두지 않는다. */}
+              {error.kind === 'model' && (
+                <button
+                  type=\"button\"
+                  onClick={() => {
+                    if (piperLoading) return
+                    setError(null)
+                    setPiperReady(false)
+                    setModelTry((n) => n + 1)
+                  }}
+                  className=\"mt-2 inline-flex min-h-[44px] items-center rounded-[var(--r-sm)] border border-[color-mix(in_srgb,var(--error)_30%,transparent)] bg-[var(--bg)] px-4 font-display text-[11px] font-[700] text-[var(--error-ink)] transition-colors hover:bg-[var(--error-light)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--p)] focus-visible:ring-offset-2 active:scale-[0.99]\"
+                >
+                  음성 모델 다시 받기
+                </button>
+              )}
+              {(error.kind === 'playback' || error.kind === 'compare') && (
+                <button
+                  type=\"button\"
+                  onClick={handleUserRetry}
+                  className=\"mt-2 inline-flex min-h-[44px] items-center rounded-[var(--r-sm)] border border-[color-mix(in_srgb,var(--error)_30%,transparent)] bg-[var(--bg)] px-4 font-display text-[11px] font-[700] text-[var(--error-ink)] transition-colors hover:bg-[var(--error-light)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--p)] focus-visible:ring-offset-2 active:scale-[0.99]\"
+                >
+                  이 문장 다시 하기
+                </button>
+              )}
+              {error.kind === 'unsupported' && (
+                <Link
+                  href={dictationHref}
+                  className=\"mt-2 inline-flex min-h-[44px] items-center gap-2 rounded-[var(--r-sm)] border border-[color-mix(in_srgb,var(--error)_30%,transparent)] bg-[var(--bg)] px-4 font-display text-[11px] font-[700] text-[var(--error-ink)] transition-colors hover:bg-[var(--error-light)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--p)] focus-visible:ring-offset-2\"
+                >
+                  이 글로 받아쓰기 준비
+                </Link>
+              )}
+            </div>
+          ) : (
+            <>
+              <div className=\"mb-1.5 flex items-baseline justify-between\">
+                <p className=\"font-display text-[11px] font-[700] uppercase tracking-wider text-[var(--p)]\">
+                  음성 모델 다운로드 중
+                </p>
+                <span className=\"font-mono text-[10px] text-[var(--p)] tabular-nums\">
+                  {modelProgress && modelProgress.total > 1
+                    ? `${Math.round((modelProgress.loaded / modelProgress.total) * 100)}% · ${(modelProgress.loaded / 1024 / 1024).toFixed(1)}/${(modelProgress.total / 1024 / 1024).toFixed(1)} MB`
+                    : '준비 중…'}
+                </span>
+              </div>
+              <div className=\"h-1 overflow-hidden rounded-full bg-white/50\">
+                <div
+                  className={`h-full bg-[var(--p)] transition-[width] duration-[var(--dur-slow)] ${
+                    modelProgress && modelProgress.total > 1
+                      ? ''
+                      : 'animate-[pulse-soft_1.5s_ease-in-out_infinite]'
+                  }`}
+                  style={{
+                    width:
+                      modelProgress && modelProgress.total > 1
+                        ? `${(modelProgress.loaded / modelProgress.total) * 100}%`
+                        : '15%',
+                  }}
+                  aria-hidden
+                />
+              </div>
+              <p className=\"mt-1.5 font-body text-[10px] text-[var(--t2)]\">
+                첫 사용 시 1회 (~17MB · HuggingFace 에서 로드). 다음 진입은 즉시 시작.
+              </p>
+            </>
+          )}
+        </div>
+      )}
+
+      {/* 진행 표시 */}
+      <PhaseProgress
+        phase={phase}
+        currentSentence={currentIdx + 1}
+        totalSentences={sentences.length}
+      />
+
+      {/* 현재 문장 */}
+      <SentenceCarousel sentence={current!} index={currentIdx} total={sentences.length} />
+
+      {/* Phase 컨트롤러 */}
+      <PhaseController
+        phase={phase}
+        piperReady={piperReady}
+        onStart={() => void startListen()}
+        onStopRecording={() => void stopRecording()}
+        onRetry={handleUserRetry}
+        startRef={startBtnRef}
+      />
+
+      {/* 시각화 + 점수 */}
+      {refContour && userContour && (
+        <PitchVisualizer reference={refContour} user={userContour} />
+      )}
+      {score && fb && <ScoreCard score={score} feedback={fb.label} tone={fb.tone} />}
+      {phase === 'scored' && <AttemptSaveNotice state={saveState} onRetry={() => void saverRef.current?.retry()} />}
+
+      {phase === 'scored' && current && (
+        <ReplayPanel
+          referenceReady={materialKey !== null && refCacheRef.current.has(materialKey)}
+          selfReady={!!materialKey && userTakeRef.current?.materialKey === materialKey}
+          state={replay}
+          onPlay={handleReplay}
+          onStop={() => replayRef.current?.stop()}
+        />
+      )}
+
+      {/* #2 단어 정확도 — 측정된 경우만(미지원/실패는 숨김). 낮으면 억양 점수 참고 안내. */}
+      {phase === 'scored' && wordRatio != null && (
+        <p
+          className={`px-1 font-body text-[12px] ${lowWords ? 'text-[var(--learn-review)]' : 'text-[var(--t2)]'}`}
+        >
+          이번 발화에서 문장 단어의 <span className=\"font-mono font-[700] tabular-nums\">{Math.round(wordRatio * 100)}%</span>가 인식됐어요
+          {lowWords ? ' — 억양 점수는 참고만 하고, 단어부터 또박또박 읽어봐요.' : '.'}
+        </p>
+      )}
+
+      {/* T-0227 — 위 비율을 계산할 때 쓴 기기 인식 문자열(참고) · 확인 못 했으면 사유만. 발음 판정이 아니다. */}
+      {heardView && (
+        <section aria-label=\"기기가 인식한 참고문장\" className=\"flex flex-col gap-1 rounded-[var(--r-md)] border border-[var(--bd)] bg-[var(--bg)] px-3 py-2\" data-testid=\"echo-heard\" data-heard={heardView.kind}>
+          <p className=\"font-display text-[11.5px] font-[700] text-[var(--t2)]\">기기가 인식한 참고문장</p>
+          {heardView.kind === 'text' ? (
+            <>
+              <p lang=\"en\" className=\"break-words font-english text-[14px] leading-relaxed text-[var(--t1)]\" data-testid=\"echo-heard-text\">
+                {heardView.text}
+              </p>
+              <p className=\"break-keep font-body text-[11.5px] leading-relaxed text-[var(--t2)]\">
+                기기 음성 인식 결과라 실제로 말한 것과 다를 수 있어요. 위 비율은 이 문장으로 계산했어요 — 목표 문장과 견주어 보세요.
+              </p>
+            </>
+          ) : (
+            <p className=\"break-keep font-body text-[12px] leading-relaxed text-[var(--t2)]\" data-testid=\"echo-heard-unconfirmed\">
+              {HEARD_REASON_TEXT[heardView.reason]}
+            </p>
+          )}
+        </section>
+      )}
+
+      {/* 에러는 상단 Piper 영역에서 통합 표시 */}
+
+      {/* Footer 컨트롤 */}
+      <footer className=\"mt-2 flex items-center justify-between gap-3 border-t border-[var(--bd)] pt-4\">
+        <button
+          type=\"button\"
+          onClick={handlePrev}
+          disabled={currentIdx === 0 || phase === 'recording'}
+          className=\"inline-flex min-h-[44px] items-center gap-2 rounded-[var(--r-md)] border border-[var(--bd)] bg-[var(--bg)] px-3 py-2 font-display text-[12px] font-[600] text-[var(--t2)] transition-colors hover:bg-[var(--bg2)] disabled:cursor-not-allowed disabled:opacity-30\"
+        >
+          <ChevronLeft size={13} aria-hidden /> 이전
+        </button>
+
+        {phase === 'scored' && (
+          <button
+            type=\"button\"
+            onClick={handleUserRetry}
+            className=\"inline-flex min-h-[44px] items-center gap-2 rounded-[var(--r-md)] border border-[var(--bd)] bg-[var(--bg)] px-3 py-2 font-display text-[12px] font-[600] text-[var(--t2)] transition-colors hover:bg-[var(--bg2)]\"
+          >
+            <RotateCcw size={13} aria-hidden /> 다시
+          </button>
+        )}
+
+        <button
+          type=\"button\"
+          onClick={handleNext}
+          disabled={currentIdx === last || phase === 'recording'}
+          className=\"inline-flex min-h-[44px] items-center gap-2 rounded-[var(--r-md)] bg-[var(--p)] px-3 py-2 font-display text-[12px] font-[700] text-[var(--on-p)] transition-colors hover:bg-[var(--p-hover)] disabled:cursor-not-allowed disabled:opacity-30\"
+        >
+          다음 <ChevronRight size={13} aria-hidden />
+        </button>
+      </footer>
+    </div>
+  )
+}
+
+// ─── T-0438 이번 시도 점수 저장 상태 ───────────────────
+// 저장은 연습을 막지 않는다(부수 효과). 다만 실패를 성공처럼 숨기지 않는다 — 점수는 그대로 두고 알린 뒤 같은 기록을 한 번 더 보낸다.
+export type AttemptSaveState = { kind: 'none' } | { kind: 'failed'; retrying: boolean }
+export type AttemptSaveResult = { ok: boolean; reason?: string }
+
+/**
+ * 시도 하나의 저장을 맡는다. start 는 새 시도(이전 응답은 버린다), retry 는 같은 기록 재전송, reset 은 시도 종료.
+ * 같은 프레임 중복 재전송은 동기 잠금(busy)으로 한 번만. 비로그인(unauthenticated)은 지금처럼 조용히 넘긴다.
+ * 이미 보낸 요청은 취소했다고 하지 않는다 — 늦게 온 응답만 버린다.
+ */
+export function createAttemptSaver<P>(deps: {
+  save: (payload: P) => Promise<AttemptSaveResult>
+  onState: (s: AttemptSaveState) => void
+}) {
+  let token = 0
+  let busy = false
+  let failed = false
+  let job: { payload: P; onOk: () => void; isCurrent: () => boolean } | null = null
+
+  async function run(): Promise<void> {
+    if (!job || busy) return
+    const current = job
+    const my = token
+    busy = true
+    if (failed) deps.onState({ kind: 'failed', retrying: true })
+    let res: AttemptSaveResult
+    try {
+      res = await deps.save(current.payload)
+    } catch {
+      res = { ok: false, reason: 'threw' }
+    }
+    if (my !== token) return
+    busy = false
+    if (!current.isCurrent()) {
+      job = null
+      failed = false
+      deps.onState({ kind: 'none' })
+      return
+    }
+    if (res.ok || res.reason === 'unauthenticated') {
+      if (res.ok) current.onOk()
+      job = null
+      failed = false
+      deps.onState({ kind: 'none' })
+      return
+    }
+    failed = true
+    deps.onState({ kind: 'failed', retrying: false })
+  }
+
+  return {
+    start(payload: P, onOk: () => void, isCurrent: () => boolean): Promise<void> {
+      token += 1
+      busy = false
+      failed = false
+      job = { payload, onOk, isCurrent }
+      deps.onState({ kind: 'none' })
+      return run()
+    },
+    retry(): Promise<void> {
+      return run()
+    },
+    reset(): void {
+      token += 1
+      busy = false
+      failed = false
+      job = null
+      deps.onState({ kind: 'none' })
+    },
+  }
+}
+
+export function AttemptSaveNotice({ state, onRetry }: { state: AttemptSaveState; onRetry: () => void }) {
+  if (state.kind !== 'failed') return null
+  return (
+    <div
+      role=\"status\"
+      data-testid=\"echo-save-failed\"
+      className=\"flex flex-wrap items-center justify-between gap-2 rounded-[var(--r-md)] border border-[var(--bd)] bg-[var(--bg)] px-3 py-2\"
+    >
+      <p className=\"break-keep font-body text-[12px] leading-relaxed text-[var(--t2)]\">
+        이번 점수는 학습 기록에 저장되지 않았어요. 연습은 그대로 이어 갈 수 있어요.
+      </p>
+      <button
+        type=\"button\"
+        onClick={onRetry}
+        disabled={state.retrying}
+        aria-busy={state.retrying}
+        data-testid=\"echo-save-retry\"
+        className=\"inline-flex min-h-[44px] items-center gap-2 rounded-[var(--r-sm)] border border-[var(--bd)] bg-[var(--bg)] px-4 font-display text-[12px] font-[700] text-[var(--t1)] transition-colors hover:bg-[var(--bg2)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--p)] focus-visible:ring-offset-2 disabled:cursor-wait disabled:opacity-60\"
+      >
+        {state.retrying ? '저장하는 중…' : '다시 저장'}
+      </button>
+    </div>
+  )
+}
+
+// ─── PhaseController inline ───────────────────────────
+function PhaseController({
+  phase,
+  piperReady,
+  onStart,
+  onStopRecording,
+  onRetry,
+  startRef,
+}: {
+  phase: Phase
+  piperReady: boolean
+  onStart: () => void
+  onStopRecording: () => void
+  onRetry: () => void
+  /** 명시적 재시도 뒤 초점을 받을 「시작」 */
+  startRef?: React.Ref<HTMLButtonElement>
+}) {
+  if (phase === 'idle') {
+    return (
+      <div className=\"flex flex-col items-center gap-2 rounded-[var(--r-lg)] border border-[var(--bd)] bg-[var(--bg)] p-5 shadow-[var(--sh-sm)]\">
+        <p className=\"font-body text-[12px] text-[var(--t2)]\">
+          ① Listen → ② Repeat → ③ Compare → ④ Score
+        </p>
+        <button
+          ref={startRef}
+          type=\"button\"
+          onClick={onStart}
+          disabled={!piperReady}
+          className=\"inline-flex items-center gap-2 rounded-[var(--r-md)] bg-[var(--ju)] px-6 py-3 font-display text-[14px] font-[700] text-[var(--on-ju)] shadow-[var(--sh-sm)] transition-all hover:scale-[1.02] hover:bg-[var(--ju-ink)] active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:scale-100\"
+        >
+          <Play size={15} aria-hidden /> {piperReady ? '시작' : '음성 모델 준비 중…'}
+        </button>
+      </div>
+    )
+  }
+  if (phase === 'listening') {
+    return (
+      <div className=\"flex flex-col items-center gap-2 rounded-[var(--r-lg)] border border-[color-mix(in_srgb,var(--p)_30%,transparent)] bg-[var(--p-light)] p-5\">
+        <p className=\"font-display text-[11px] font-[700] uppercase tracking-wider text-[var(--p)]\">
+          ① Listen — 잘 들어보세요
+        </p>
+        <div className=\"flex items-center gap-2 text-[var(--p)]\">
+          <Loader2 size={18} className=\"animate-spin\" aria-hidden />
+          <span className=\"font-body text-[13px]\">원어민 음성 재생 중...</span>
+        </div>
+      </div>
+    )
+  }
+  if (phase === 'recording') {
+    return (
+      <div className=\"flex flex-col items-center gap-3 rounded-[var(--r-lg)] border border-[color-mix(in_srgb,var(--error)_30%,transparent)] bg-[var(--error-light)] p-5\">
+        <p className=\"font-display text-[11px] font-[700] uppercase tracking-wider text-[var(--error-ink)]\">
+          ② Repeat — 따라 말하세요
+        </p>
+        <div className=\"flex items-center gap-2 text-[var(--error-ink)]\">
+          <Mic size={18} className=\"animate-[pulse-soft_1.5s_ease-in-out_infinite]\" aria-hidden />
+          <span className=\"font-body text-[13px] font-[600]\">녹음 중</span>
+        </div>
+        <button
+          type=\"button\"
+          onClick={onStopRecording}
+          className=\"inline-flex items-center gap-2 rounded-[var(--r-full)] bg-[var(--error)] px-5 py-3 font-display text-[13px] font-[700] text-white transition-all hover:scale-[1.02] active:scale-[0.97]\"
+        >
+          <Square size={12} fill=\"currentColor\" aria-hidden /> 완료
+        </button>
+      </div>
+    )
+  }
+  if (phase === 'comparing') {
+    return (
+      <div className=\"flex flex-col items-center gap-2 rounded-[var(--r-lg)] border border-[color-mix(in_srgb,var(--warning)_30%,transparent)] bg-[var(--warning-light)] p-5\">
+        <p className=\"font-display text-[11px] font-[700] uppercase tracking-wider text-[var(--warning)]\">
+          ③ Compare — 비교 중
+        </p>
+        <Loader2 size={18} className=\"animate-spin text-[var(--warning)]\" aria-hidden />
+      </div>
+    )
+  }
+  // scored
+  return (
+    <div className=\"flex flex-col items-center gap-2 rounded-[var(--r-lg)] border border-[color-mix(in_srgb,var(--success)_30%,transparent)] bg-[var(--success-light)] p-5\">
+      <p className=\"font-display text-[11px] font-[700] uppercase tracking-wider text-[var(--success)]\">
+        ④ Score — 결과
+      </p>
+      <button
+        type=\"button\"
+        onClick={onRetry}
+        className=\"inline-flex min-h-[44px] items-center gap-2 rounded-[var(--r-full)] border border-[var(--success)] bg-[var(--bg)] px-4 py-2 font-display text-[12px] font-[700] text-[var(--success)] transition-colors hover:bg-[var(--success-light)]\"
+      >
+        <RotateCcw size={12} aria-hidden /> 한 번 더
+      </button>
+    </div>
+  )
+}
+
+"
+
+[36m [2m❯[22m src/components/echo/__tests__/EchoMatchPlayer.save-status.test.tsx:[2m79:15[22m[39m
+    [90m 77| [39m    [35mconst[39m c [33m=[39m [34mreadFileSync[39m([34mjoin[39m(__dirname[33m,[39m [32m'../EchoMatchPlayer.tsx'[39m)[33m,[39m …
+    [90m 78| [39m    [34mexpect[39m(c)[33m.[39m[34mtoMatch[39m([36m/prevAttempts: attemptCountRef\.current\.get\(se[39m…
+    [90m 79| [39m    [34mexpect[39m(c)[33m.[39m[34mtoMatch[39m([36m/completeTake\(\s*attemptCountRef\.current,\s*se[39m…
+    [90m   | [39m              [31m^[39m
+    [90m 80| [39m    [34mexpect[39m(c)[33m.[39mnot[33m.[39m[34mtoMatch[39m([36m/\(\) => attemptCountRef\.current\.set\(/[39m)
+    [90m 81| [39m    [34mexpect[39m(c)[33m.[39mnot[33m.[39m[34mtoMatch[39m([36m/void saveEchoAttempt\(outcome\.save\)/[39m)
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/9]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/components/echo/__tests__/EchoMatchPlayer.save-status.test.tsx[2m > [22mF02 — 모호한 결과는 「확인 못 함」 · 다시 보내지 않는다[2m > [22m커밋 뒤 거부(응답 유실) → 쓰기 1회뿐 · 중립 문구 · 다시 저장 단추 없음
+[31m[1mTypeError[22m: current.isCurrent is not a function[39m
+[36m [2m❯[22m run src/components/echo/EchoMatchPlayer.tsx:[2m842:18[22m[39m
+    [90m840| [39m    [35mif[39m (my [33m!==[39m token) [35mreturn[39m
+    [90m841| [39m    busy [33m=[39m [35mfalse[39m
+    [90m842| [39m    [35mif[39m ([33m![39mcurrent[33m.[39m[34misCurrent[39m()) {
+    [90m   | [39m                 [31m^[39m
+    [90m843| [39m      job [33m=[39m [35mnull[39m
+    [90m844| [39m      failed [33m=[39m [35mfalse[39m
+[90m [2m❯[22m src/components/echo/__tests__/EchoMatchPlayer.save-status.test.tsx:[2m88:5[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/9]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/components/echo/__tests__/EchoMatchPlayer.save-status.test.tsx[2m > [22mF02 — 모호한 결과는 「확인 못 함」 · 다시 보내지 않는다[2m > [22mok:false 일반 오류 → unconfirmed · 다시 보내지 않음
+[31m[1m[7m FAIL [27m[22m[39m src/components/echo/__tests__/EchoMatchPlayer.save-status.test.tsx[2m > [22mF02 — 모호한 결과는 「확인 못 함」 · 다시 보내지 않는다[2m > [22m계정 불일치(owner-mismatch) → unconfirmed · 다시 보내지 않음
+[31m[1mTypeError[22m: current.isCurrent is not a function[39m
+[36m [2m❯[22m run src/components/echo/EchoMatchPlayer.tsx:[2m842:18[22m[39m
+    [90m840| [39m    [35mif[39m (my [33m!==[39m token) [35mreturn[39m
+    [90m841| [39m    busy [33m=[39m [35mfalse[39m
+    [90m842| [39m    [35mif[39m ([33m![39mcurrent[33m.[39m[34misCurrent[39m()) {
+    [90m   | [39m                 [31m^[39m
+    [90m843| [39m      job [33m=[39m [35mnull[39m
+    [90m844| [39m      failed [33m=[39m [35mfalse[39m
+[90m [2m❯[22m src/components/echo/__tests__/EchoMatchPlayer.save-status.test.tsx:[2m105:5[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/9]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/components/echo/__tests__/EchoMatchPlayer.save-status.test.tsx[2m > [22mF02 — 모호한 결과는 「확인 못 함」 · 다시 보내지 않는다[2m > [22m정상 성공 · 비로그인(unauthenticated) → 알림 없음(기존 그대로)
+[31m[1mTypeError[22m: current.isCurrent is not a function[39m
+[36m [2m❯[22m run src/components/echo/EchoMatchPlayer.tsx:[2m842:18[22m[39m
+    [90m840| [39m    [35mif[39m (my [33m!==[39m token) [35mreturn[39m
+    [90m841| [39m    busy [33m=[39m [35mfalse[39m
+    [90m842| [39m    [35mif[39m ([33m![39mcurrent[33m.[39m[34misCurrent[39m()) {
+    [90m   | [39m                 [31m^[39m
+    [90m843| [39m      job [33m=[39m [35mnull[39m
+    [90m844| [39m      failed [33m=[39m [35mfalse[39m
+[90m [2m❯[22m src/components/echo/__tests__/EchoMatchPlayer.save-status.test.tsx:[2m113:7[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/9]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/components/echo/__tests__/EchoMatchPlayer.save-status.test.tsx[2m > [22mF02 — 모호한 결과는 「확인 못 함」 · 다시 보내지 않는다[2m > [22m늦은 응답 — reset 뒤 · 세대가 바뀐 뒤면 아무것도 보이지 않는다
+[31m[1mTypeError[22m: current.isCurrent is not a function[39m
+[36m [2m❯[22m run src/components/echo/EchoMatchPlayer.tsx:[2m842:18[22m[39m
+    [90m840| [39m    [35mif[39m (my [33m!==[39m token) [35mreturn[39m
+    [90m841| [39m    busy [33m=[39m [35mfalse[39m
+    [90m842| [39m    [35mif[39m ([33m![39mcurrent[33m.[39m[34misCurrent[39m()) {
+    [90m   | [39m                 [31m^[39m
+    [90m843| [39m      job [33m=[39m [35mnull[39m
+    [90m844| [39m      failed [33m=[39m [35mfalse[39m
+[90m [2m❯[22m src/components/echo/__tests__/EchoMatchPlayer.save-status.test.tsx:[2m134:5[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/9]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/components/echo/__tests__/EchoMatchPlayer.save-status.test.tsx[2m > [22mF02 — 모호한 결과는 「확인 못 함」 · 다시 보내지 않는다[2m > [22m플레이어 배선 — 알림은 점수 카드 아래 · 재전송 경로 없음 · 시도 종료가 상태를 닫는다
+[31m[1mAssertionError[22m: expected '// apps/web/src/components/echo/EchoM…' to match /…/>\}\n\s+\{phase === 'scored' && <AttemptSaveNotice state=\{saveState\} \[39m
+
+[32m- Expected:[39m 
+/<ScoreCard [^\n]*\/>\}\n\s+\{phase === 'scored' && <AttemptSaveNotice state=\{saveState\} \/>\}/
+
+[31m+ Received:[39m 
+"// apps/web/src/components/echo/EchoMatchPlayer.tsx
+//
+// EchoMatch 메인 4-Phase 컨트롤러.
+// idle → listening → recording → comparing → scored → (next/retry → idle)
+
+'use client'
+
+import Link from 'next/link'
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
+import {
+  ChevronLeft,
+  ChevronRight,
+  Loader2,
+  Mic,
+  Play,
+  RotateCcw,
+  Square,
+} from 'lucide-react'
+
+import { dictationRetryHref } from '@/lib/dictation/return'
+import { comparisonAvailability, compareContours, scoreFeedback, type ComparisonScore } from '@/lib/echo/dtw-comparator'
+import { extractPitchContour, type PitchContour } from '@/lib/echo/pitch-extractor'
+import {
+  playAudioBuffer,
+  recordUntilStop,
+  releaseMic,
+  requestMicAccess,
+} from '@/lib/echo/audio-recorder'
+import {
+  compareError,
+  comparisonUnavailableError,
+  micError,
+  modelError,
+  playbackError,
+  unsupportedError,
+  type EchoError,
+} from '@/lib/echo/echo-error'
+import { saveEchoAttempt, finalizeEchoSession } from '@/lib/echo/save-attempt'
+import {
+  ensurePiperSession,
+  piperSynthesize,
+  isPiperSupported,
+  DEFAULT_PIPER_VOICE,
+} from '@/lib/echo/piper-tts'
+// #2 단어 정확도 — 병렬 음성인식(재사용) + 느슨한 단어 일치. 완전 additive: 실패/미지원 시 프로소디만.
+import {
+  createRecognizer,
+  isSpeechRecognitionSupported,
+  type Recognizer,
+} from '@/lib/workspace/speech-recognition'
+// 청각 면(F3) 신호 — 따라 말하기를 어휘 단위 인출 기록으로 잇는다(설계안 §8 빈칸).
+// 적재 실패는 따라 말하기를 막지 않는다: 학습이 본체이고 기록은 부수 효과다.
+import { loadSoundLemmas, recordEchoSound } from '@/lib/echo/record-sound'
+import { soundRecords, type SoundLemma } from '@/lib/echo/word-signal'
+
+import { PhaseProgress } from './PhaseProgress'
+import { SentenceCarousel } from './SentenceCarousel'
+import { PitchVisualizer } from './PitchVisualizer'
+import { ScoreCard } from './ScoreCard'
+import { MicPermissionGate } from './MicPermissionGate'
+import { ReplayPanel } from './ReplayPanel'
+import { HEARD_REASON_TEXT, gateAfterStop, isLiveRecog, measureTranscript, scoredOutcome, visibleHeard, type HeardSnapshot } from './heard-reference'
+import {
+  EchoReplay,
+  IDLE_REPLAY,
+  replayBufferAt,
+  sentenceMaterialKey,
+  type ReplayState,
+  type ReplayTake,
+  type ReplayTarget,
+} from '@/lib/echo/replay-controller'
+import { useStoryAuthGuard } from '@/components/library/story/use-story-auth-guard'
+import { useTextContentSafe } from '@/app/(main)/text/[id]/text-content-context'
+
+type SaveEchoPayload = Parameters<typeof saveEchoAttempt>[0]
+type Phase = 'idle' | 'listening' | 'recording' | 'comparing' | 'scored'
+
+export interface EchoSentence {
+  id: string
+  text: string
+  chapterIdx?: number
+}
+
+interface Props {
+  textId: string
+  libraryBookId?: string | null
+  bookTitle?: string
+  chapterTitle?: string
+  sentences: EchoSentence[]
+}
+
+export function EchoMatchPlayer({
+  textId,
+  libraryBookId,
+  bookTitle,
+  chapterTitle,
+  sentences,
+}: Props) {
+  const [micGranted, setMicGranted] = useState(false)
+  const [currentIdx, setCurrentIdx] = useState(0)
+  const [phase, setPhase] = useState<Phase>('idle')
+  const [score, setScore] = useState<ComparisonScore | null>(null)
+  const [refContour, setRefContour] = useState<PitchContour | null>(null)
+  const [userContour, setUserContour] = useState<PitchContour | null>(null)
+  // 사유마다 제목·설명·복구 동작이 다르다 — 문자열 하나를 넷이 공유하던 시절엔
+  // 재생 실패도 비교 실패도 「음성 모델 로드 실패」로 뭉개졌다(M7).
+  const [error, setError] = useState<EchoError | null>(null)
+  // #2 — 이번 발화의 단어 정확도(0..1). null = 미측정(미지원/인식 실패/무음) → 게이트 안 함.
+  const [wordRatio, setWordRatio] = useState<number | null>(null)
+  const recognizerRef = useRef<Recognizer | null>(null)
+  const transcriptRef = useRef('')
+  // T-0227 — 인식 콜백이 묶인 시도 세대(멈추면 null) · 인식 시작 실패 여부. 늦은 콜백이 새 시도의 문자열을 덮지 않게.
+  const recogGenRef = useRef<number | null>(null)
+  const recogStartFailedRef = useRef(false)
+  // 이 세대의 인식 오류(onError)가 왔는가 — 다른 세대의 오류는 넣지 않는다
+  const recogErroredRef = useRef(false)
+  // T-0227 — 이번 비율 계산에 실제로 쓴 인식 문자열(또는 확인 못 한 사유) · 시도 · 자료 · 계정 결속
+  const [heard, setHeard] = useState<HeardSnapshot | null>(null)
+  const stopRecRef = useRef<(() => Promise<{ audioBuffer: AudioBuffer; durationMs: number }>) | null>(
+    null,
+  )
+  // 이번 녹음 — 결과 화면의 「내 발화 다시 듣기」 용. 이 문장 · 이 화면에서만 잠시 붙잡고(새 녹음 · 문장 이동 · 재시도 · 이탈에서 버린다)
+  //   파일 · 저장소 · 서버로 보내지 않는다. 문장 id 를 함께 둬 다른 문장의 발화로 대신 재생하지 않는다.
+  const userTakeRef = useRef<ReplayTake | null>(null)
+  // 시도 세대 — 재시도 · 문장 이동 · 이탈마다 올린다. 그 전에 출발한 합성 · 재생 · 녹음 · 비교 결과는 늦게 와도 버린다
+  //   (계정이 바뀌어 화면이 내려간 뒤 끝난 비교가 새 계정 이름으로 기록되지 않게).
+  const runGenRef = useRef(0)
+  const listenAbortRef = useRef<AbortController | null>(null)
+  const replayRef = useRef<EchoReplay | null>(null)
+  const [replay, setReplay] = useState<ReplayState>(IDLE_REPLAY)
+  // 계정 경계 — 부모 ReaderViewerGate 가 화면을 내리기 전(정리 effect 전)에 불린 다시 듣기도 호출 시점에 막도록
+  //   같은 주인(서버가 읽은 ownerId)으로 기존 StoryAuthGuard 를 읽는다. 화면 게이트는 부모 몫이다.
+  const ownerId = useTextContentSafe()?.ownerId ?? null
+  const { guard: authGuard, status: authStatus } = useStoryAuthGuard(ownerId)
+  // T-0438 — 이번 시도 점수 저장 상태(실패 알림 · 다시 저장). 연습 흐름은 막지 않는다.
+  const [saveState, setSaveState] = useState<AttemptSaveState>({ kind: 'none' })
+  const saverRef = useRef<ReturnType<typeof createAttemptSaver<SaveEchoPayload>> | null>(null)
+  if (!saverRef.current) saverRef.current = createAttemptSaver<SaveEchoPayload>({ save: saveEchoAttempt, onState: setSaveState })
+  // 이미 잡힌 콜백이 늦게 불려도 **지금** 값을 읽게 한다
+  const phaseRef = useRef<Phase>('idle')
+  const materialKeyRef = useRef<string | null>(null)
+  const pageHiddenRef = useRef(false)
+  // 이 시도를 시작할 때의 계정 경계 세대 — 녹음 · 비교가 끝난 뒤(await 뒤)에 새로 잡지 않는다.
+  //   그 사이 계정이 바뀌면(부모가 화면을 내리기 전이라도) 결과를 받지도 기록하지도 않는다.
+  const attemptAuthRef = useRef<number | null>(null)
+  // 각 sentence 의 시도 횟수 (점수 적재 시 attempt_number)
+  const attemptCountRef = useRef<Map<string, number>>(new Map())
+  // 이 텍스트에서 담아 둔 내 단어 — 청각 면(F3) 신호의 대상. 없으면 빈 배열로 무해하게 논다.
+  const soundLemmasRef = useRef<SoundLemma[]>([])
+  // Piper 모델 다운로드 진행 (첫 사용 시만)
+  const [modelProgress, setModelProgress] = useState<{ loaded: number; total: number } | null>(null)
+  const [piperReady, setPiperReady] = useState(false)
+  // 현재 sentence 의 reference audio + contour 캐시 (재시도 시 재합성 X)
+  // 키 = 문장 자료(sentenceMaterialKey) — 같은 id 라도 내용이 바뀌면 예시를 다시 만든다
+  const refCacheRef = useRef<Map<string, { buffer: AudioBuffer; contour: PitchContour }>>(
+    new Map(),
+  )
+
+  const current = sentences[currentIdx]
+  const dictationHref = dictationRetryHref({ textId }, `/text/${encodeURIComponent(textId)}?mode=read`)
+  const last = sentences.length - 1
+  const materialKey = current ? sentenceMaterialKey(current) : null
+  phaseRef.current = phase
+  materialKeyRef.current = materialKey
+  // 단어 정확도가 확연히 낮으면(측정됨 && <0.4) 프로소디 점수는 오해 소지 → 재읽기로 부드럽게 유도(게이트).
+  //   비난 아님(Calm) + 인식 불완전을 감안한 겸손한 문구(\"잘 안 들렸어요\"). 미측정(null)은 게이트 안 함.
+  // T-0227 — 렌더 때도 시도 · 자료 · 계정 경계가 지금과 같은지 본다
+  const heardView = visibleHeard(heard, { scored: phase === 'scored', gen: runGenRef.current, materialKey, authCurrent: (t) => authGuard.isCurrent(t) })
+  const WORD_GATE = 0.4
+  const lowWords = wordRatio != null && wordRatio < WORD_GATE
+  const fb = !score
+    ? null
+    : lowWords
+      ? { label: '단어가 잘 안 들렸어요 — 문장을 보며 또박또박 다시 읽어볼까요?', tone: 'try' as const }
+      : scoreFeedback(score.overall)
+
+  // 마이크 권한 — 실패는 사유별 한국어 안내로 바꾼다(M6).
+  //   브라우저 원문(`Permission denied`)을 그대로 띄우면 학습자는 되돌리는 법을 알 수 없고,
+  //   차단 뒤에는 프롬프트가 다시 뜨지 않아 같은 영어만 반복됐다.
+  async function handleGrantMic() {
+    setError(null)
+    try {
+      await requestMicAccess()
+      setMicGranted(true)
+    } catch (e) {
+      setError(micError(e))
+    }
+  }
+
+  // 내 단어 로드 — 텍스트당 한 번. 실패해도 조용히 빈 배열(따라 말하기는 그대로 된다).
+  useEffect(() => {
+    let cancelled = false
+    void loadSoundLemmas(textId)
+      .then((ls) => {
+        if (!cancelled) soundLemmasRef.current = ls
+      })
+      .catch(() => {
+        /* 단어를 못 불러와도 학습은 진행된다 — 신호만 비는 것이다 */
+      })
+    return () => {
+      cancelled = true
+    }
+  }, [textId])
+
+  // Piper 모델 lazy preload — 마이크 권한 후 백그라운드 다운로드
+  const [piperLoading, setPiperLoading] = useState(false)
+  /** 명시적 「음성 모델 다시 받기」 세대 — 실패 뒤 piperReady 는 이미 false 라 그 값만 다시 세우면 다운로드 효과가 다시 돌지 않는다.
+   *  학습자가 누를 때만 올린다(자동 반복 없음). 받는 중에는 단추가 없으므로 중복 요청도 없다. */
+  const [modelTry, setModelTry] = useState(0)
+  useEffect(() => {
+    if (!micGranted || piperReady) return
+    if (!isPiperSupported()) {
+      setError(unsupportedError)
+      return
+    }
+    let cancelled = false
+    setPiperLoading(true)
+    setError(null)
+    // placeholder progress (실제 콜백 호출 전 indicator)
+    setModelProgress({ loaded: 0, total: 1 })
+
+    void ensurePiperSession(DEFAULT_PIPER_VOICE, (loaded, total) => {
+      if (!cancelled) setModelProgress({ loaded, total })
+    })
+      .then(() => {
+        if (!cancelled) {
+          setPiperReady(true)
+          setModelProgress(null)
+          setPiperLoading(false)
+        }
+      })
+      .catch((e) => {
+        const mapped = modelError(e)
+        if (!cancelled) {
+          setError(mapped)
+          setPiperLoading(false)
+          setModelProgress(null)
+        }
+      })
+    return () => {
+      cancelled = true
+    }
+  }, [micGranted, piperReady, modelTry])
+
+  // Phase 1 — Listen (Piper TTS + AudioBuffer 직접 분석)
+  const startListen = useCallback(async () => {
+    if (!current) return
+    const gen = runGenRef.current
+    attemptAuthRef.current = authGuard.token()
+    const stale = () => gen !== runGenRef.current
+    listenAbortRef.current?.abort()
+    const listenAbort = new AbortController()
+    listenAbortRef.current = listenAbort
+    setPhase('listening')
+    setError(null)
+    setScore(null)
+    setWordRatio(null)
+    setHeard(null)
+    setRefContour(null)
+    setUserContour(null)
+    try {
+      // Reference audio + contour cache 우선
+      const key = sentenceMaterialKey(current)
+      let cached = refCacheRef.current.get(key)
+      if (!cached) {
+        const { audioBuffer } = await piperSynthesize(current.text)
+        const contour = extractPitchContour(audioBuffer)
+        cached = { buffer: audioBuffer, contour }
+        refCacheRef.current.set(key, cached)
+      }
+      if (stale()) return
+      setRefContour(cached.contour)
+      // 재생 (분석은 이미 됨) — 재시도 · 이동 · 이탈이면 여기서 끊긴다
+      await playAudioBuffer(cached.buffer, { signal: listenAbort.signal })
+      if (stale()) return
+      // Phase 2 자동 진입
+      setPhase('recording')
+      const { stop } = await recordUntilStop()
+      if (stale()) {
+        void stop().catch(() => {})
+        return
+      }
+      stopRecRef.current = stop
+      // 병렬 단어 인식 시작 (완전 additive — 실패/미지원이어도 녹음·채점 무영향)
+      recogStartFailedRef.current = false
+      recogErroredRef.current = false
+      try {
+        if (isSpeechRecognitionSupported()) {
+          if (!recognizerRef.current) recognizerRef.current = createRecognizer('en-US')
+          transcriptRef.current = ''
+          recogGenRef.current = gen
+          const startedKey = sentenceMaterialKey(current)
+          const startedAuth = attemptAuthRef.current ?? authGuard.token()
+          const live = () =>
+            isLiveRecog(gen, recogGenRef.current, runGenRef.current, {
+              startedKey,
+              currentKey: materialKeyRef.current,
+              authCurrent: authGuard.isCurrent(startedAuth),
+            })
+          const started = recognizerRef.current.start({
+            onInterim: (t) => {
+              // 이 시도의 인식이 아직 열려 있을 때만 — 멈춘 뒤 · 다른 시도의 늦은 콜백은 버린다
+              if (!live()) return
+              transcriptRef.current = t
+            },
+            onError: () => {
+              // 마이크 거부 · 네트워크 등 — 이 시도의 것만 「인식 실패」로 남긴다(이전 시도의 오류는 무시)
+              if (!live()) return
+              recogErroredRef.current = true
+            },
+          })
+          if (!started) recogStartFailedRef.current = true
+        }
+      } catch {
+        /* 인식 시작 실패 — 프로소디만 채점 */
+        recogStartFailedRef.current = true
+      }
+    } catch (e) {
+      if (stale()) return
+      setError(playbackError(e))
+      setPhase('idle')
+    }
+  }, [current, authGuard])
+
+  // Phase 2 → Phase 3 — Stop recording
+  async function stopRecording() {
+    if (!stopRecRef.current || !current) return
+    const gen = runGenRef.current
+    const sentence = current
+    // 시작 때 잡은 세대(없으면 지금 — 아직 await 전이다). 기록의 주인은 서버가 읽은 글의 주인(ownerId)으로 묶는다.
+    const authToken = attemptAuthRef.current ?? authGuard.token()
+    const expectedUserId = ownerId
+    setPhase('comparing')
+    // 병렬 인식 종료 + transcript 회수 (guard — 실패해도 프로소디 채점 진행)
+    // T-0227 — 비율 계산에 넘긴 문자열을 그대로 붙잡는다(이 뒤 늦게 온 인식은 반영하지 않는다). 판정은 heard-reference.ts.
+    const supported = isSpeechRecognitionSupported()
+    let stopThrew = false
+    try {
+      recogGenRef.current = null
+      recognizerRef.current?.stop()
+    } catch {
+      /* 인식 실패 — 단어 정확도 미측정(null) → 프로소디 보조 근거로 판정 */
+      stopThrew = true
+    }
+    const measured = measureTranscript(sentence.text, {
+      supported,
+      startFailed: recogStartFailedRef.current,
+      errored: recogErroredRef.current,
+      stopThrew,
+      transcript: transcriptRef.current,
+    })
+    const wr = measured.ratio
+    // 어떤 단어가 실제로 들렸는지 — 청각 면 판정의 **단어 단위 근거**(비율보다 강하다)
+    const heardKeys = measured.matchedKeys
+    setWordRatio(wr)
+    try {
+      const stop = stopRecRef.current
+      stopRecRef.current = null
+      const { audioBuffer } = await stop()
+      // 비교 중에 문장을 옮겼거나 화면이 내려갔다 — 이 발화는 버린다(점수 · 기록 · 다시 듣기 모두)
+      const gate = gateAfterStop({ startedGen: gen, currentGen: runGenRef.current, authCurrent: authGuard.isCurrent(authToken), expectedUserId })
+      if (gate === 'stale') return
+      // 시작 세대가 더는 같은 사람으로 확인되지 않는다 — 실패로 닫는다(점수 · 저장 · 청각 신호 · 다시 듣기 모두 없음)
+      if (gate === 'denied' || !expectedUserId) {
+        userTakeRef.current = null
+        setPhase('idle')
+        return
+      }
+      userTakeRef.current = { materialKey: sentenceMaterialKey(sentence), buffer: audioBuffer, authToken }
+
+      // 사용자 음성 분석
+      const userC = extractPitchContour(audioBuffer)
+
+      // Piper reference contour — Phase 1 에서 캐시됨 (synthetic 제거)
+      const key = sentenceMaterialKey(sentence)
+      const cached = refCacheRef.current.get(key)
+      const refC = cached?.contour
+      const availability = refC ? comparisonAvailability(refC, userC) : null
+      if (!refC || !availability?.available) {
+        // Retry may rebuild only this invalid reference; valid cached examples stay intact.
+        if (!availability || availability.referenceVoicedFrames < 4) refCacheRef.current.delete(key)
+        userTakeRef.current = null
+        setScore(null)
+        setHeard(null)
+        setWordRatio(null)
+        setRefContour(null)
+        setUserContour(null)
+        setError(comparisonUnavailableError)
+        setPhase('idle')
+        return
+      }
+      setUserContour(userC)
+      setRefContour(refC)
+
+      const result = compareContours(refC, userC)
+      const sentenceId = sentence.id
+      const outcome = scoredOutcome({
+        measured,
+        supported,
+        bind: { gen, materialKey: sentenceMaterialKey(sentence), authToken },
+        textId,
+        libraryBookId,
+        sentenceId,
+        prevAttempts: attemptCountRef.current.get(sentenceId) ?? 0,
+        score: result,
+        durationMs: userC.durationMs,
+        expectedUserId,
+      })
+      setScore(result)
+      setHeard(outcome.heard)
+      setPhase('scored')
+
+      // 점수 DB 적재 (비로그인 silent skip) — T-0438: 결과를 이 시도에 묶어 받는다. 실패는 알리고 같은 기록을 다시 보낼 수 있다.
+      //   시도 번호는 저장이 확인됐을 때만 올린다(실패한 번호를 건너뛰지 않게).
+      const saveAuth = authToken
+      void saverRef.current?.start(
+        outcome.save,
+        () => attemptCountRef.current.set(sentenceId, outcome.attemptNumber),
+        () => gen === runGenRef.current && authGuard.isCurrent(saveAuth),
+      )
+
+      // 청각 면(F3) 신호 — 이 발화가 실어 나른 내 단어를 인출 기록으로 남긴다.
+      // 판정 규칙(측정 실패 무기록 · 인식 신뢰 하한 · 근거 등급)은 word-signal.ts 가 갖는다.
+      const soundRecs = soundRecords({
+        sentence: sentence.text,
+        score: result,
+        lemmas: soundLemmasRef.current,
+        transcriptRatio: wr,
+        matchedKeys: heardKeys,
+      })
+      void recordEchoSound(soundRecs, { sentenceId, overall: result.overall, expectedUserId })
+    } catch (e) {
+      if (gen !== runGenRef.current) return
+      setError(compareError(e))
+      setPhase('idle')
+    }
+  }
+
+  /** 이 시도에 묶인 것을 모두 끊는다 — 예시 재생 · 다시 듣기 · 이번 녹음 · 인식 문자열. */
+  function dropAttempt() {
+    runGenRef.current += 1
+    listenAbortRef.current?.abort()
+    listenAbortRef.current = null
+    replayRef.current?.stop()
+    userTakeRef.current = null
+    transcriptRef.current = ''
+    recogGenRef.current = null
+    setHeard(null)
+    saverRef.current?.reset()
+  }
+
+  function handleRetry() {
+    dropAttempt()
+    try {
+      recognizerRef.current?.abort()
+    } catch {
+      /* noop */
+    }
+    setError(null)
+    setPhase('idle')
+    setScore(null)
+    setWordRatio(null)
+    setRefContour(null)
+    setUserContour(null)
+  }
+
+  // 학습자가 「한 번 더」 · 「다시」 · 「이 문장 다시 하기」를 눌렀을 때만 — 새 시도의 「시작」으로 초점을 한 번 넘긴다.
+  //   자료 변경 · 이전/다음 문장 · 부모 갱신도 handleRetry 를 쓰므로 공통 함수에는 초점을 넣지 않는다.
+  //   초점만 옮긴다(클릭 없음) — 재생 · 녹음은 학습자가 「시작」을 눌러야 시작된다.
+  const focusStartOnce = useRef(false)
+  const startBtnRef = useRef<HTMLButtonElement | null>(null)
+  function handleUserRetry() {
+    focusStartOnce.current = true
+    handleRetry()
+  }
+  useLayoutEffect(() => {
+    if (!focusStartOnce.current || phase !== 'idle' || error) return
+    focusStartOnce.current = false
+    startBtnRef.current?.focus()
+  }, [phase, error])
+
+  function handleNext() {
+    if (currentIdx < last) {
+      setCurrentIdx((i) => i + 1)
+      handleRetry()
+    }
+  }
+
+  function handlePrev() {
+    if (currentIdx > 0) {
+      setCurrentIdx((i) => i - 1)
+      handleRetry()
+    }
+  }
+
+  // 다시 듣기 — 이 화면이 소유한 재생 하나. 효과 안에서 만들어야 개발 모드 이중 마운트에도 살아 있다.
+  useEffect(() => {
+    const r = new EchoReplay((buffer, opts) => playAudioBuffer(buffer, opts), setReplay)
+    replayRef.current = r
+    // 탭을 숨기거나 떠나면 다시 듣기를 멈춘다(다른 화면의 소리는 건드리지 않는다)
+    const onHidden = () => {
+      if (document.visibilityState === 'hidden') r.stop()
+    }
+    const onPageHide = () => {
+      pageHiddenRef.current = true
+      r.stop()
+    }
+    const onPageShow = () => {
+      pageHiddenRef.current = false
+    }
+    document.addEventListener('visibilitychange', onHidden)
+    window.addEventListener('pagehide', onPageHide)
+    window.addEventListener('pageshow', onPageShow)
+    return () => {
+      document.removeEventListener('visibilitychange', onHidden)
+      window.removeEventListener('pagehide', onPageHide)
+      window.removeEventListener('pageshow', onPageShow)
+      r.dispose()
+      if (replayRef.current === r) replayRef.current = null
+    }
+  }, [])
+
+  // 계정이 같은 사람이 아니게 되면(checking · changed) 다시 듣기를 끊고 이번 녹음 · 예시 캐시를 놓는다
+  useEffect(() => {
+    if (authStatus === 'same') return
+    replayRef.current?.stop()
+    userTakeRef.current = null
+    refCacheRef.current.clear()
+    setHeard(null)
+  }, [authStatus])
+
+  // 같은 자리 문장의 내용이 바뀌면(같은 id 재사용 포함) 이전 시도 · 점수 · 녹음을 넘기지 않는다
+  const prevMaterialRef = useRef(materialKey)
+  useEffect(() => {
+    if (prevMaterialRef.current === materialKey) return
+    prevMaterialRef.current = materialKey
+    handleRetry()
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- 자료가 바뀔 때만
+  }, [materialKey])
+
+  /** 다시 듣기 — 판정은 호출 시점의 ref · 경계 값으로(잡힌 옛 콜백도 같은 판정을 거친다). */
+  function handleReplay(target: ReplayTarget) {
+    const key = materialKeyRef.current
+    const buffer = replayBufferAt({
+      target,
+      scored: phaseRef.current === 'scored',
+      hidden: pageHiddenRef.current || document.visibilityState === 'hidden',
+      materialKey: key,
+      reference: (() => {
+        const c = key ? refCacheRef.current.get(key) : undefined
+        return c && key ? { materialKey: key, buffer: c.buffer } : undefined
+      })(),
+      take: userTakeRef.current,
+      guard: authGuard,
+    })
+    if (!buffer) return
+    replayRef.current?.start(target, buffer)
+  }
+
+  // unmount 시 stop + 마이크 해제 + 세션 finalize
+  //   M8 — releaseMic() 은 만들어져 있었지만 저장소 어디에서도 불리지 않았다. 그래서 화면을
+  //   떠나도 탭의 녹음 표시등과 기기 마이크 LED 가 켜진 채 남았고, 이 화면이 학습자에게 한
+  //   약속(\"녹음해 분석한 뒤 즉시 삭제돼요\")과 정면으로 어긋났다. 다음 진입은
+  //   requestMicAccess 가 스트림을 새로 만들므로 지장이 없다(audio-recorder.ts:26 active 검사).
+  useEffect(() => {
+    return () => {
+      // 계정 경계(ReaderViewerGate)가 checking · changed 로 내려도 이 정리가 돈다 — 진행 중 결과 · 버퍼를 버린다
+      runGenRef.current += 1
+      listenAbortRef.current?.abort()
+      userTakeRef.current = null
+      transcriptRef.current = ''
+      recogGenRef.current = null
+      if (stopRecRef.current) {
+        void stopRecRef.current().catch(() => {})
+      }
+      try {
+        recognizerRef.current?.abort()
+      } catch {
+        /* noop */
+      }
+      releaseMic()
+      void finalizeEchoSession(textId)
+    }
+  }, [textId])
+
+  if (!micGranted) {
+    return (
+      <MicPermissionGate
+        onGrant={handleGrantMic}
+        error={error && error.kind === 'mic' ? error : null}
+        dictationHref={dictationHref}
+      />
+    )
+  }
+
+  if (sentences.length === 0) {
+    return (
+      <div className=\"mx-auto max-w-2xl px-6 py-12 text-center\">
+        <p className=\"font-body text-[14px] text-[var(--t2)]\">
+          연습할 문장이 없어요. 본문을 확인해주세요.
+        </p>
+      </div>
+    )
+  }
+
+  return (
+    <div className=\"mx-auto flex max-w-3xl flex-col gap-6 px-6 py-6\">
+      {/* Header — 책 컨텍스트 */}
+      {(bookTitle || chapterTitle) && (
+        <header className=\"font-body text-[12px] text-[var(--t2)]\">
+          {bookTitle}
+          {chapterTitle && ` · ${chapterTitle}`}
+          {' · 따라읽기'}
+        </header>
+      )}
+
+      {/* Piper 로드 상태 — 시작 / 진행 / 에러 통합 */}
+      {(piperLoading || modelProgress || error) && (
+        <div
+          className={`rounded-[var(--r-md)] border p-3 ${
+            error && error.tone !== 'neutral'
+              ? 'border-[var(--bde)] bg-[var(--error-light)]'
+              : 'border-[color-mix(in_srgb,var(--p)_30%,transparent)] bg-[var(--p-light)]'
+          }`}
+        >
+          {error ? (
+            <div role={error.tone === 'neutral' ? 'status' : 'alert'}>
+              <p className={`font-display text-[11px] font-[700] uppercase tracking-wider ${error.tone === 'neutral' ? 'text-[var(--t1)]' : 'text-[var(--error-ink)]'}`}>
+                {error.title}
+              </p>
+              <p className={`mt-1 break-keep font-body text-[12px] leading-relaxed ${error.tone === 'neutral' ? 'text-[var(--t2)]' : 'text-[var(--error-ink)]'}`}>
+                {error.message}
+              </p>
+              {/* 복구는 **고장 난 것**을 되돌려야 한다 —
+                  모델 실패만 모델 재적재고, 재생·비교 실패는 이 문장을 다시 하는 것이며,
+                  미지원 브라우저는 다시 시도해도 같은 결과라 버튼을 두지 않는다. */}
+              {error.kind === 'model' && (
+                <button
+                  type=\"button\"
+                  onClick={() => {
+                    if (piperLoading) return
+                    setError(null)
+                    setPiperReady(false)
+                    setModelTry((n) => n + 1)
+                  }}
+                  className=\"mt-2 inline-flex min-h-[44px] items-center rounded-[var(--r-sm)] border border-[color-mix(in_srgb,var(--error)_30%,transparent)] bg-[var(--bg)] px-4 font-display text-[11px] font-[700] text-[var(--error-ink)] transition-colors hover:bg-[var(--error-light)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--p)] focus-visible:ring-offset-2 active:scale-[0.99]\"
+                >
+                  음성 모델 다시 받기
+                </button>
+              )}
+              {(error.kind === 'playback' || error.kind === 'compare') && (
+                <button
+                  type=\"button\"
+                  onClick={handleUserRetry}
+                  className=\"mt-2 inline-flex min-h-[44px] items-center rounded-[var(--r-sm)] border border-[color-mix(in_srgb,var(--error)_30%,transparent)] bg-[var(--bg)] px-4 font-display text-[11px] font-[700] text-[var(--error-ink)] transition-colors hover:bg-[var(--error-light)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--p)] focus-visible:ring-offset-2 active:scale-[0.99]\"
+                >
+                  이 문장 다시 하기
+                </button>
+              )}
+              {error.kind === 'unsupported' && (
+                <Link
+                  href={dictationHref}
+                  className=\"mt-2 inline-flex min-h-[44px] items-center gap-2 rounded-[var(--r-sm)] border border-[color-mix(in_srgb,var(--error)_30%,transparent)] bg-[var(--bg)] px-4 font-display text-[11px] font-[700] text-[var(--error-ink)] transition-colors hover:bg-[var(--error-light)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--p)] focus-visible:ring-offset-2\"
+                >
+                  이 글로 받아쓰기 준비
+                </Link>
+              )}
+            </div>
+          ) : (
+            <>
+              <div className=\"mb-1.5 flex items-baseline justify-between\">
+                <p className=\"font-display text-[11px] font-[700] uppercase tracking-wider text-[var(--p)]\">
+                  음성 모델 다운로드 중
+                </p>
+                <span className=\"font-mono text-[10px] text-[var(--p)] tabular-nums\">
+                  {modelProgress && modelProgress.total > 1
+                    ? `${Math.round((modelProgress.loaded / modelProgress.total) * 100)}% · ${(modelProgress.loaded / 1024 / 1024).toFixed(1)}/${(modelProgress.total / 1024 / 1024).toFixed(1)} MB`
+                    : '준비 중…'}
+                </span>
+              </div>
+              <div className=\"h-1 overflow-hidden rounded-full bg-white/50\">
+                <div
+                  className={`h-full bg-[var(--p)] transition-[width] duration-[var(--dur-slow)] ${
+                    modelProgress && modelProgress.total > 1
+                      ? ''
+                      : 'animate-[pulse-soft_1.5s_ease-in-out_infinite]'
+                  }`}
+                  style={{
+                    width:
+                      modelProgress && modelProgress.total > 1
+                        ? `${(modelProgress.loaded / modelProgress.total) * 100}%`
+                        : '15%',
+                  }}
+                  aria-hidden
+                />
+              </div>
+              <p className=\"mt-1.5 font-body text-[10px] text-[var(--t2)]\">
+                첫 사용 시 1회 (~17MB · HuggingFace 에서 로드). 다음 진입은 즉시 시작.
+              </p>
+            </>
+          )}
+        </div>
+      )}
+
+      {/* 진행 표시 */}
+      <PhaseProgress
+        phase={phase}
+        currentSentence={currentIdx + 1}
+        totalSentences={sentences.length}
+      />
+
+      {/* 현재 문장 */}
+      <SentenceCarousel sentence={current!} index={currentIdx} total={sentences.length} />
+
+      {/* Phase 컨트롤러 */}
+      <PhaseController
+        phase={phase}
+        piperReady={piperReady}
+        onStart={() => void startListen()}
+        onStopRecording={() => void stopRecording()}
+        onRetry={handleUserRetry}
+        startRef={startBtnRef}
+      />
+
+      {/* 시각화 + 점수 */}
+      {refContour && userContour && (
+        <PitchVisualizer reference={refContour} user={userContour} />
+      )}
+      {score && fb && <ScoreCard score={score} feedback={fb.label} tone={fb.tone} />}
+      {phase === 'scored' && <AttemptSaveNotice state={saveState} onRetry={() => void saverRef.current?.retry()} />}
+
+      {phase === 'scored' && current && (
+        <ReplayPanel
+          referenceReady={materialKey !== null && refCacheRef.current.has(materialKey)}
+          selfReady={!!materialKey && userTakeRef.current?.materialKey === materialKey}
+          state={replay}
+          onPlay={handleReplay}
+          onStop={() => replayRef.current?.stop()}
+        />
+      )}
+
+      {/* #2 단어 정확도 — 측정된 경우만(미지원/실패는 숨김). 낮으면 억양 점수 참고 안내. */}
+      {phase === 'scored' && wordRatio != null && (
+        <p
+          className={`px-1 font-body text-[12px] ${lowWords ? 'text-[var(--learn-review)]' : 'text-[var(--t2)]'}`}
+        >
+          이번 발화에서 문장 단어의 <span className=\"font-mono font-[700] tabular-nums\">{Math.round(wordRatio * 100)}%</span>가 인식됐어요
+          {lowWords ? ' — 억양 점수는 참고만 하고, 단어부터 또박또박 읽어봐요.' : '.'}
+        </p>
+      )}
+
+      {/* T-0227 — 위 비율을 계산할 때 쓴 기기 인식 문자열(참고) · 확인 못 했으면 사유만. 발음 판정이 아니다. */}
+      {heardView && (
+        <section aria-label=\"기기가 인식한 참고문장\" className=\"flex flex-col gap-1 rounded-[var(--r-md)] border border-[var(--bd)] bg-[var(--bg)] px-3 py-2\" data-testid=\"echo-heard\" data-heard={heardView.kind}>
+          <p className=\"font-display text-[11.5px] font-[700] text-[var(--t2)]\">기기가 인식한 참고문장</p>
+          {heardView.kind === 'text' ? (
+            <>
+              <p lang=\"en\" className=\"break-words font-english text-[14px] leading-relaxed text-[var(--t1)]\" data-testid=\"echo-heard-text\">
+                {heardView.text}
+              </p>
+              <p className=\"break-keep font-body text-[11.5px] leading-relaxed text-[var(--t2)]\">
+                기기 음성 인식 결과라 실제로 말한 것과 다를 수 있어요. 위 비율은 이 문장으로 계산했어요 — 목표 문장과 견주어 보세요.
+              </p>
+            </>
+          ) : (
+            <p className=\"break-keep font-body text-[12px] leading-relaxed text-[var(--t2)]\" data-testid=\"echo-heard-unconfirmed\">
+              {HEARD_REASON_TEXT[heardView.reason]}
+            </p>
+          )}
+        </section>
+      )}
+
+      {/* 에러는 상단 Piper 영역에서 통합 표시 */}
+
+      {/* Footer 컨트롤 */}
+      <footer className=\"mt-2 flex items-center justify-between gap-3 border-t border-[var(--bd)] pt-4\">
+        <button
+          type=\"button\"
+          onClick={handlePrev}
+          disabled={currentIdx === 0 || phase === 'recording'}
+          className=\"inline-flex min-h-[44px] items-center gap-2 rounded-[var(--r-md)] border border-[var(--bd)] bg-[var(--bg)] px-3 py-2 font-display text-[12px] font-[600] text-[var(--t2)] transition-colors hover:bg-[var(--bg2)] disabled:cursor-not-allowed disabled:opacity-30\"
+        >
+          <ChevronLeft size={13} aria-hidden /> 이전
+        </button>
+
+        {phase === 'scored' && (
+          <button
+            type=\"button\"
+            onClick={handleUserRetry}
+            className=\"inline-flex min-h-[44px] items-center gap-2 rounded-[var(--r-md)] border border-[var(--bd)] bg-[var(--bg)] px-3 py-2 font-display text-[12px] font-[600] text-[var(--t2)] transition-colors hover:bg-[var(--bg2)]\"
+          >
+            <RotateCcw size={13} aria-hidden /> 다시
+          </button>
+        )}
+
+        <button
+          type=\"button\"
+          onClick={handleNext}
+          disabled={currentIdx === last || phase === 'recording'}
+          className=\"inline-flex min-h-[44px] items-center gap-2 rounded-[var(--r-md)] bg-[var(--p)] px-3 py-2 font-display text-[12px] font-[700] text-[var(--on-p)] transition-colors hover:bg-[var(--p-hover)] disabled:cursor-not-allowed disabled:opacity-30\"
+        >
+          다음 <ChevronRight size={13} aria-hidden />
+        </button>
+      </footer>
+    </div>
+  )
+}
+
+// ─── T-0438 이번 시도 점수 저장 상태 ───────────────────
+// 저장은 연습을 막지 않는다(부수 효과). 다만 실패를 성공처럼 숨기지 않는다 — 점수는 그대로 두고 알린 뒤 같은 기록을 한 번 더 보낸다.
+export type AttemptSaveState = { kind: 'none' } | { kind: 'failed'; retrying: boolean }
+export type AttemptSaveResult = { ok: boolean; reason?: string }
+
+/**
+ * 시도 하나의 저장을 맡는다. start 는 새 시도(이전 응답은 버린다), retry 는 같은 기록 재전송, reset 은 시도 종료.
+ * 같은 프레임 중복 재전송은 동기 잠금(busy)으로 한 번만. 비로그인(unauthenticated)은 지금처럼 조용히 넘긴다.
+ * 이미 보낸 요청은 취소했다고 하지 않는다 — 늦게 온 응답만 버린다.
+ */
+export function createAttemptSaver<P>(deps: {
+  save: (payload: P) => Promise<AttemptSaveResult>
+  onState: (s: AttemptSaveState) => void
+}) {
+  let token = 0
+  let busy = false
+  let failed = false
+  let job: { payload: P; onOk: () => void; isCurrent: () => boolean } | null = null
+
+  async function run(): Promise<void> {
+    if (!job || busy) return
+    const current = job
+    const my = token
+    busy = true
+    if (failed) deps.onState({ kind: 'failed', retrying: true })
+    let res: AttemptSaveResult
+    try {
+      res = await deps.save(current.payload)
+    } catch {
+      res = { ok: false, reason: 'threw' }
+    }
+    if (my !== token) return
+    busy = false
+    if (!current.isCurrent()) {
+      job = null
+      failed = false
+      deps.onState({ kind: 'none' })
+      return
+    }
+    if (res.ok || res.reason === 'unauthenticated') {
+      if (res.ok) current.onOk()
+      job = null
+      failed = false
+      deps.onState({ kind: 'none' })
+      return
+    }
+    failed = true
+    deps.onState({ kind: 'failed', retrying: false })
+  }
+
+  return {
+    start(payload: P, onOk: () => void, isCurrent: () => boolean): Promise<void> {
+      token += 1
+      busy = false
+      failed = false
+      job = { payload, onOk, isCurrent }
+      deps.onState({ kind: 'none' })
+      return run()
+    },
+    retry(): Promise<void> {
+      return run()
+    },
+    reset(): void {
+      token += 1
+      busy = false
+      failed = false
+      job = null
+      deps.onState({ kind: 'none' })
+    },
+  }
+}
+
+export function AttemptSaveNotice({ state, onRetry }: { state: AttemptSaveState; onRetry: () => void }) {
+  if (state.kind !== 'failed') return null
+  return (
+    <div
+      role=\"status\"
+      data-testid=\"echo-save-failed\"
+      className=\"flex flex-wrap items-center justify-between gap-2 rounded-[var(--r-md)] border border-[var(--bd)] bg-[var(--bg)] px-3 py-2\"
+    >
+      <p className=\"break-keep font-body text-[12px] leading-relaxed text-[var(--t2)]\">
+        이번 점수는 학습 기록에 저장되지 않았어요. 연습은 그대로 이어 갈 수 있어요.
+      </p>
+      <button
+        type=\"button\"
+        onClick={onRetry}
+        disabled={state.retrying}
+        aria-busy={state.retrying}
+        data-testid=\"echo-save-retry\"
+        className=\"inline-flex min-h-[44px] items-center gap-2 rounded-[var(--r-sm)] border border-[var(--bd)] bg-[var(--bg)] px-4 font-display text-[12px] font-[700] text-[var(--t1)] transition-colors hover:bg-[var(--bg2)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--p)] focus-visible:ring-offset-2 disabled:cursor-wait disabled:opacity-60\"
+      >
+        {state.retrying ? '저장하는 중…' : '다시 저장'}
+      </button>
+    </div>
+  )
+}
+
+// ─── PhaseController inline ───────────────────────────
+function PhaseController({
+  phase,
+  piperReady,
+  onStart,
+  onStopRecording,
+  onRetry,
+  startRef,
+}: {
+  phase: Phase
+  piperReady: boolean
+  onStart: () => void
+  onStopRecording: () => void
+  onRetry: () => void
+  /** 명시적 재시도 뒤 초점을 받을 「시작」 */
+  startRef?: React.Ref<HTMLButtonElement>
+}) {
+  if (phase === 'idle') {
+    return (
+      <div className=\"flex flex-col items-center gap-2 rounded-[var(--r-lg)] border border-[var(--bd)] bg-[var(--bg)] p-5 shadow-[var(--sh-sm)]\">
+        <p className=\"font-body text-[12px] text-[var(--t2)]\">
+          ① Listen → ② Repeat → ③ Compare → ④ Score
+        </p>
+        <button
+          ref={startRef}
+          type=\"button\"
+          onClick={onStart}
+          disabled={!piperReady}
+          className=\"inline-flex items-center gap-2 rounded-[var(--r-md)] bg-[var(--ju)] px-6 py-3 font-display text-[14px] font-[700] text-[var(--on-ju)] shadow-[var(--sh-sm)] transition-all hover:scale-[1.02] hover:bg-[var(--ju-ink)] active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:scale-100\"
+        >
+          <Play size={15} aria-hidden /> {piperReady ? '시작' : '음성 모델 준비 중…'}
+        </button>
+      </div>
+    )
+  }
+  if (phase === 'listening') {
+    return (
+      <div className=\"flex flex-col items-center gap-2 rounded-[var(--r-lg)] border border-[color-mix(in_srgb,var(--p)_30%,transparent)] bg-[var(--p-light)] p-5\">
+        <p className=\"font-display text-[11px] font-[700] uppercase tracking-wider text-[var(--p)]\">
+          ① Listen — 잘 들어보세요
+        </p>
+        <div className=\"flex items-center gap-2 text-[var(--p)]\">
+          <Loader2 size={18} className=\"animate-spin\" aria-hidden />
+          <span className=\"font-body text-[13px]\">원어민 음성 재생 중...</span>
+        </div>
+      </div>
+    )
+  }
+  if (phase === 'recording') {
+    return (
+      <div className=\"flex flex-col items-center gap-3 rounded-[var(--r-lg)] border border-[color-mix(in_srgb,var(--error)_30%,transparent)] bg-[var(--error-light)] p-5\">
+        <p className=\"font-display text-[11px] font-[700] uppercase tracking-wider text-[var(--error-ink)]\">
+          ② Repeat — 따라 말하세요
+        </p>
+        <div className=\"flex items-center gap-2 text-[var(--error-ink)]\">
+          <Mic size={18} className=\"animate-[pulse-soft_1.5s_ease-in-out_infinite]\" aria-hidden />
+          <span className=\"font-body text-[13px] font-[600]\">녹음 중</span>
+        </div>
+        <button
+          type=\"button\"
+          onClick={onStopRecording}
+          className=\"inline-flex items-center gap-2 rounded-[var(--r-full)] bg-[var(--error)] px-5 py-3 font-display text-[13px] font-[700] text-white transition-all hover:scale-[1.02] active:scale-[0.97]\"
+        >
+          <Square size={12} fill=\"currentColor\" aria-hidden /> 완료
+        </button>
+      </div>
+    )
+  }
+  if (phase === 'comparing') {
+    return (
+      <div className=\"flex flex-col items-center gap-2 rounded-[var(--r-lg)] border border-[color-mix(in_srgb,var(--warning)_30%,transparent)] bg-[var(--warning-light)] p-5\">
+        <p className=\"font-display text-[11px] font-[700] uppercase tracking-wider text-[var(--warning)]\">
+          ③ Compare — 비교 중
+        </p>
+        <Loader2 size={18} className=\"animate-spin text-[var(--warning)]\" aria-hidden />
+      </div>
+    )
+  }
+  // scored
+  return (
+    <div className=\"flex flex-col items-center gap-2 rounded-[var(--r-lg)] border border-[color-mix(in_srgb,var(--success)_30%,transparent)] bg-[var(--success-light)] p-5\">
+      <p className=\"font-display text-[11px] font-[700] uppercase tracking-wider text-[var(--success)]\">
+        ④ Score — 결과
+      </p>
+      <button
+        type=\"button\"
+        onClick={onRetry}
+        className=\"inline-flex min-h-[44px] items-center gap-2 rounded-[var(--r-full)] border border-[var(--success)] bg-[var(--bg)] px-4 py-2 font-display text-[12px] font-[700] text-[var(--success)] transition-colors hover:bg-[var(--success-light)]\"
+      >
+        <RotateCcw size={12} aria-hidden /> 한 번 더
+      </button>
+    </div>
+  )
+}
+
+"
+
+[36m [2m❯[22m src/components/echo/__tests__/EchoMatchPlayer.save-status.test.tsx:[2m140:15[22m[39m
+    [90m138| [39m  [34mit[39m([32m'플레이어 배선 — 알림은 점수 카드 아래 · 재전송 경로 없음 · 시도 [39m…
+    [90m139| [39m    [35mconst[39m c [33m=[39m [34mreadFileSync[39m([34mjoin[39m(__dirname[33m,[39m [32m'../EchoMatchPlayer.tsx'[39m)[33m,[39m …
+    [90m140| [39m    [34mexpect[39m(c)[33m.[39m[34mtoMatch[39m([36m/<ScoreCard [^\n]*\/>\}\n\s+\{phase === 'scored'[39m…
+    [90m   | [39m              [31m^[39m
+    [90m141| [39m    [34mexpect[39m(c)[33m.[39mnot[33m.[39m[34mtoMatch[39m([36m/saverRef\.current\?\.retry\(/[39m)
+    [90m142| [39m    [34mexpect[39m(c[33m.[39m[34mslice[39m(c[33m.[39m[34mindexOf[39m([32m'function dropAttempt()'[39m)[33m,[39m c[33m.[39m[34mindexOf[39m([32m'fun[39m…
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/9]⎯[22m[39m
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m9 failed[39m[22m[90m (9)[39m
+[2m   Start at [22m 11:59:09
+[2m   Duration [22m 5.77s[2m (transform 873ms, setup 0ms, collect 2.24s, tests 90ms, environment 1ms, prepare 663ms)[22m
+
