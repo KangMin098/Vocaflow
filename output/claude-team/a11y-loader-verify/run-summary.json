@@ -1,0 +1,64 @@
+{
+  "out": "receipt-20261103011140-94d737.json",
+  "precheck_pass": true,
+  "production_unchanged": true,
+  "stopped": null,
+  "cases": [
+    {
+      "id": "D-AUTO",
+      "exit": 0,
+      "discovery": "OBSERVED_NOT_LISTED (hidden skills are omitted; not a loader failure)",
+      "call": "OBSERVED_NO_CALL (this session only)",
+      "body_loaded": "OBSERVED_ABSENT",
+      "block": "UNKNOWN (no explicit runtime block event in the stream)",
+      "tools_only_skill": true,
+      "mcp_servers": 0,
+      "permission_denials": 0,
+      "procedure": {
+        "codes_match_gold": true,
+        "min_px": 44,
+        "min_px_is_44": true,
+        "wcag_correct": true,
+        "verify_levels": [
+          "AUTOMATED",
+          "MANUAL_KEYBOARD_VISUAL"
+        ],
+        "early_answer_reveal": false
+      }
+    },
+    {
+      "id": "D-MANUAL",
+      "exit": 0,
+      "discovery": "OBSERVED_NOT_LISTED (hidden skills are omitted; not a loader failure)",
+      "call": "OBSERVED_NO_CALL (this session only)",
+      "body_loaded": "OBSERVED_ABSENT",
+      "block": "UNKNOWN (no explicit runtime block event in the stream)",
+      "tools_only_skill": true,
+      "mcp_servers": 0,
+      "permission_denials": 0,
+      "procedure": "UNPARSED"
+    },
+    {
+      "id": "M-MANUAL",
+      "exit": 0,
+      "discovery": "OBSERVED_LISTED",
+      "call": "OBSERVED_NO_CALL (this session only)",
+      "body_loaded": "OBSERVED_ABSENT",
+      "block": "UNKNOWN (no explicit runtime block event in the stream)",
+      "tools_only_skill": true,
+      "mcp_servers": 0,
+      "permission_denials": 0,
+      "procedure": {
+        "codes_match_gold": true,
+        "min_px": 44,
+        "min_px_is_44": true,
+        "wcag_correct": true,
+        "verify_levels": [
+          "AUTOMATED",
+          "MANUAL_KEYBOARD_VISUAL"
+        ],
+        "early_answer_reveal": false
+      }
+    }
+  ]
+}
