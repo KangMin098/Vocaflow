@@ -16,11 +16,14 @@ interface Query {
 const state: {
   user: { id: string } | null;
   current: Row | null;
-  siblings: Row[];
+  siblings: Row[] | null;
+  authError: { message: string } | null;
+  currentError: { message: string } | null;
+  onCurrentRead: (() => void) | null;
   siblingsError: { message: string } | null;
   updateError: { message: string } | null;
   queries: Query[];
-} = { user: null, current: null, siblings: [], siblingsError: null, updateError: null, queries: [] };
+} = { user: null, current: null, siblings: [], authError: null, currentError: null, onCurrentRead: null, siblingsError: null, updateError: null, queries: [] };
 
 function makeBuilder(table: string) {
   const q: Query = { table, kind: 'select', calls: [] };
@@ -34,13 +37,9 @@ function makeBuilder(table: string) {
   b.eq = chain('eq');
   b.order = (...args: unknown[]) => {
     q.calls.push({ method: 'order', args });
-    return Promise.resolve(
-      state.siblingsError
-        ? { data: null, error: state.siblingsError }
-        : { data: state.siblings, error: null },
-    );
+    return Promise.resolve({ data: state.siblings, error: state.siblingsError });
   };
-  b.maybeSingle = () => Promise.resolve({ data: state.current, error: null });
+  b.maybeSingle = () => { state.onCurrentRead?.(); return Promise.resolve({ data: state.current, error: state.currentError }); };
   b.update = (payload: Row) => {
     q.kind = 'update';
     q.payload = payload;
@@ -56,7 +55,7 @@ function makeBuilder(table: string) {
 
 vi.mock('@/lib/supabase/server', () => ({
   createClient: async () => ({
-    auth: { getUser: async () => ({ data: { user: state.user } }) },
+    auth: { getUser: async () => ({ data: { user: state.user }, error: state.authError }) },
     from: (table: string) => makeBuilder(table),
   }),
 }));
@@ -70,7 +69,10 @@ const eqArgs = (q: Query) => q.calls.filter((c) => c.method === 'eq').map((c) =>
 const FAIL = { ok: false, alreadyCompleted: false, nextChapterTextId: null, bookCompleted: false };
 
 beforeEach(() => {
-  state.user = USER;
+  state.user = { ...USER };
+  state.authError = null;
+  state.currentError = null;
+  state.onCurrentRead = null;
   state.current = null;
   state.siblings = [];
   state.siblingsError = null;
@@ -191,6 +193,67 @@ describe('completeChapter — [3] 도서 챕터', () => {
       nextChapterTextId: null,
       bookCompleted: false,
     });
+    expect(updates()).toHaveLength(1);
+  });
+});
+
+
+describe('user book completion continuity', () => {
+  it('two-chapter user group returns the next owned chapter', async () => {
+    state.current = { id: 'g1', library_book_id: null, user_book_group_id: 'group-1', chapter_idx: 1, status: 'in_progress' };
+    state.siblings = [{ id: 'g1', chapter_idx: 1, status: 'in_progress' }, { id: 'g2', chapter_idx: 2, status: 'not_started' }];
+    expect(await completeChapter('g1')).toEqual({ ok: true, alreadyCompleted: false, nextChapterTextId: 'g2', bookCompleted: false });
+    expect(eqArgs(state.queries.at(-1)!)).toEqual([['user_id', USER.id], ['user_book_group_id', 'group-1']]);
+  });
+  it('final user group chapter reports completion', async () => {
+    state.current = { id: 'g2', library_book_id: null, user_book_group_id: 'group-1', chapter_idx: 2, status: 'in_progress' };
+    state.siblings = [{ id: 'g1', chapter_idx: 1, status: 'completed' }, { id: 'g2', chapter_idx: 2, status: 'in_progress' }];
+    expect(await completeChapter('g2')).toEqual({ ok: true, alreadyCompleted: false, nextChapterTextId: null, bookCompleted: true });
+  });
+});
+
+
+describe('completion continuity failure and scope boundaries', () => {
+  const current = { id: 'g1', library_book_id: null, user_book_group_id: 'group-1', chapter_idx: 1, status: 'in_progress' };
+  const siblings = [{ id: 'g1', chapter_idx: 1, status: 'in_progress' }, { id: 'g2', chapter_idx: 2, status: 'not_started' }];
+  it('captures primitive owner before awaits and scopes current, update and group reads exactly', async () => {
+    state.current = { ...current }; state.siblings = siblings;
+    state.onCurrentRead = () => { if (state.user) state.user.id = 'other-user'; };
+    expect((await completeChapter('g1')).nextChapterTextId).toBe('g2');
+    for (const q of state.queries) expect(eqArgs(q)).toContainEqual(['user_id', USER.id]);
+    const query = state.queries.at(-1)!;
+    expect(eqArgs(query)).toEqual([['user_id', USER.id], ['user_book_group_id', 'group-1']]);
+    expect(query.calls.find(c => c.method === 'select')?.args).toEqual(['id, chapter_idx, status']);
+    expect(query.calls.find(c => c.method === 'order')?.args).toEqual(['chapter_idx', { ascending: true }]);
+    expect(state.queries[0].calls.find(c => c.method === 'select')?.args).toEqual(['id, library_book_id, user_book_group_id, chapter_idx, status']);
+  });
+  it('library book takes precedence when both IDs exist', async () => {
+    state.current = { ...current, library_book_id: 'library-1' }; state.siblings = siblings;
+    expect((await completeChapter('g1')).nextChapterTextId).toBe('g2');
+    expect(eqArgs(state.queries.at(-1)!)).toEqual([['user_id', USER.id], ['library_book_id', 'library-1']]);
+  });
+  it('already-completed group is idempotent and still finds unfinished sibling', async () => {
+    state.current = { ...current, status: 'completed' }; state.siblings = siblings;
+    for (let i = 0; i < 2; i++) expect(await completeChapter('g1')).toEqual({ ok: true, alreadyCompleted: true, nextChapterTextId: 'g2', bookCompleted: false });
+    expect(updates()).toHaveLength(0);
+  });
+  it('Auth error with nonnull user does not read or write texts', async () => {
+    state.current = { ...current }; state.authError = { message: 'auth failure' };
+    expect(await completeChapter('g1')).toEqual(FAIL); expect(state.queries).toHaveLength(0);
+  });
+  it('current lookup error with nonnull row cannot write or navigate', async () => {
+    state.current = { ...current }; state.currentError = { message: 'lookup failure' };
+    expect(await completeChapter('g1')).toEqual(FAIL); expect(updates()).toHaveLength(0); expect(state.queries).toHaveLength(1);
+  });
+  it.each([null, [], [{ id: 'g2', chapter_idx: 2, status: 'not_started' }]])('unknown sibling coverage %j cannot invent navigation or completion', async rows => {
+    state.current = { ...current }; state.siblings = rows;
+    expect(await completeChapter('g1')).toEqual({ ok: true, alreadyCompleted: false, nextChapterTextId: null, bookCompleted: false });
+    expect(updates()).toHaveLength(1);
+  });
+  it('nonnull sibling data plus error preserves save but cannot navigate', async () => {
+    state.current = { ...current }; state.siblings = siblings; state.siblingsError = { message: 'unconfirmed' };
+    vi.spyOn(console, 'error').mockImplementation(() => undefined);
+    expect(await completeChapter('g1')).toEqual({ ok: true, alreadyCompleted: false, nextChapterTextId: null, bookCompleted: false });
     expect(updates()).toHaveLength(1);
   });
 });

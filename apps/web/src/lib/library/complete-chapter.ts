@@ -18,9 +18,10 @@ export async function completeChapter(textId: string): Promise<CompleteChapterRe
 
   const {
     data: { user },
+    error: authError,
   } = await client.auth.getUser();
 
-  if (!user) {
+  if (authError || !user) {
     return {
       ok: false,
       alreadyCompleted: false,
@@ -29,14 +30,15 @@ export async function completeChapter(textId: string): Promise<CompleteChapterRe
     };
   }
 
-  const { data: current } = await client
+  const userId = user.id;
+  const { data: current, error: currentError } = await client
     .from('texts')
-    .select('id, library_book_id, chapter_idx, status')
+    .select('id, library_book_id, user_book_group_id, chapter_idx, status')
     .eq('id', textId)
-    .eq('user_id', user.id)
+    .eq('user_id', userId)
     .maybeSingle();
 
-  if (!current) {
+  if (currentError || !current) {
     return {
       ok: false,
       alreadyCompleted: false,
@@ -48,6 +50,7 @@ export async function completeChapter(textId: string): Promise<CompleteChapterRe
   const c = current as {
     id: string;
     library_book_id: string | null;
+    user_book_group_id: string | null;
     chapter_idx: number | null;
     status: string;
   };
@@ -63,7 +66,7 @@ export async function completeChapter(textId: string): Promise<CompleteChapterRe
         updated_at: new Date().toISOString(),
       })
       .eq('id', textId)
-      .eq('user_id', user.id);
+      .eq('user_id', userId);
 
     if (error) {
       console.error('[completeChapter] update failed:', error.message);
@@ -76,15 +79,17 @@ export async function completeChapter(textId: string): Promise<CompleteChapterRe
     }
   }
 
-  if (!c.library_book_id) {
+  const siblingKey = c.library_book_id ? 'library_book_id' : c.user_book_group_id ? 'user_book_group_id' : null;
+  const siblingId = c.library_book_id || c.user_book_group_id;
+  if (!siblingKey || !siblingId) {
     return { ok: true, alreadyCompleted, nextChapterTextId: null, bookCompleted: false };
   }
 
   const { data: siblings, error: siblingsError } = await client
     .from('texts')
     .select('id, chapter_idx, status')
-    .eq('user_id', user.id)
-    .eq('library_book_id', c.library_book_id)
+    .eq('user_id', userId)
+    .eq(siblingKey, siblingId)
     .order('chapter_idx', { ascending: true });
 
   // 조회 실패를 빈 목록으로 삼키면 every() 가 true 가 돼 도서 완료를 오보한다.
@@ -99,6 +104,10 @@ export async function completeChapter(textId: string): Promise<CompleteChapterRe
     chapter_idx: number;
     status: string;
   }>;
+
+  if (allChapters.length === 0 || !allChapters.some((s) => s.id === textId)) {
+    return { ok: true, alreadyCompleted, nextChapterTextId: null, bookCompleted: false };
+  }
 
   const nextChapter = allChapters.find(
     (s) => s.id !== textId && (s.status === 'not_started' || s.status === 'in_progress'),
