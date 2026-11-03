@@ -36,7 +36,7 @@ export function TitleMarquee({ books }: { books: PortalBook[] }) {
             href={`/library/books/${b.id}`}
             tabIndex={copy > 0 ? -1 : undefined}
             onClick={() => track({ name: 'hub_promo_clicked', props: { slot: 'shelf', index: 40 + i } })}
-            className="whitespace-nowrap font-serif text-[24px] font-[600] tracking-[-0.01em] text-[var(--ju)] no-underline transition-opacity hover:opacity-70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--p)] md:text-[28px]"
+            className="inline-flex min-h-[44px] items-center whitespace-nowrap font-serif text-[24px] font-[600] tracking-[-0.01em] text-[var(--ju)] no-underline transition-opacity hover:opacity-70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--p)] md:text-[28px]"
           >
             {b.title}
           </Link>

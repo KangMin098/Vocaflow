@@ -1,0 +1,120 @@
+{
+  "selector": ".hub-mq ul:not([aria-hidden]) a[href^=\"/library/books/\"]",
+  "css": "globals.css compiled with tailwind.config.ts (per variant)",
+  "note": "marquee animation paused for measurement; static SSR HTML, no hydration",
+  "results": {
+    "1280": {
+      "base": {
+        "linkCount": 5,
+        "heights": [
+          37,
+          37,
+          37,
+          37,
+          37
+        ],
+        "minHeight": 37,
+        "firstWidth": 255.67,
+        "fontSize": "28px",
+        "focusVisible": true,
+        "outline": "solid 2px",
+        "ringVisible": true,
+        "trackHeight": 58,
+        "pauseButtonHeight": 44,
+        "pageOverflowX": 0,
+        "tabReached": true,
+        "tabPresses": 1,
+        "pageErrors": []
+      },
+      "fixed": {
+        "linkCount": 5,
+        "heights": [
+          44,
+          44,
+          44,
+          44,
+          44
+        ],
+        "minHeight": 44,
+        "firstWidth": 255.67,
+        "fontSize": "28px",
+        "focusVisible": true,
+        "outline": "solid 2px",
+        "ringVisible": true,
+        "trackHeight": 60,
+        "pauseButtonHeight": 44,
+        "pageOverflowX": 0,
+        "tabReached": true,
+        "tabPresses": 1,
+        "pageErrors": []
+      },
+      "checks": {
+        "base_below_44": true,
+        "fixed_all_at_least_44": true,
+        "tab_reaches": true,
+        "focus_ring_visible": true,
+        "overflow_0": true,
+        "font_unchanged": true,
+        "track_height_delta_px": 2,
+        "page_errors_0": true
+      }
+    },
+    "1440": {
+      "base": {
+        "linkCount": 5,
+        "heights": [
+          37,
+          37,
+          37,
+          37,
+          37
+        ],
+        "minHeight": 37,
+        "firstWidth": 255.67,
+        "fontSize": "28px",
+        "focusVisible": true,
+        "outline": "solid 2px",
+        "ringVisible": true,
+        "trackHeight": 58,
+        "pauseButtonHeight": 44,
+        "pageOverflowX": 0,
+        "tabReached": true,
+        "tabPresses": 1,
+        "pageErrors": []
+      },
+      "fixed": {
+        "linkCount": 5,
+        "heights": [
+          44,
+          44,
+          44,
+          44,
+          44
+        ],
+        "minHeight": 44,
+        "firstWidth": 255.67,
+        "fontSize": "28px",
+        "focusVisible": true,
+        "outline": "solid 2px",
+        "ringVisible": true,
+        "trackHeight": 60,
+        "pauseButtonHeight": 44,
+        "pageOverflowX": 0,
+        "tabReached": true,
+        "tabPresses": 1,
+        "pageErrors": []
+      },
+      "checks": {
+        "base_below_44": true,
+        "fixed_all_at_least_44": true,
+        "tab_reaches": true,
+        "focus_ring_visible": true,
+        "overflow_0": true,
+        "font_unchanged": true,
+        "track_height_delta_px": 2,
+        "page_errors_0": true
+      }
+    }
+  },
+  "pass": true
+}

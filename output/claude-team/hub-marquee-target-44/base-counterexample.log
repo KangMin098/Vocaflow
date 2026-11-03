@@ -1,0 +1,37 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+◇ injected env (0) from ..\..\.env.local // tip: ⌘ suppress logs { quiet: true }
+◇ injected env (0) from .env.local // tip: ⌘ multiple files { path: ['.env.local', '.env'] }
+
+[7m[1m[36m RUN [39m[22m[27m [36mv1.6.1[39m [90mD:/workspace/vocaflow-hub-marquee-44/apps/web[39m
+
+ [33m❯[39m src/components/hub/portal/__tests__/title-marquee-target-44.test.tsx [2m ([22m[2m2 tests[22m [2m|[22m [31m1 failed[39m[2m)[22m[90m 39[2mms[22m[39m
+[31m   [33m❯[31m src/components/hub/portal/__tests__/title-marquee-target-44.test.tsx[2m > [22mTitleMarquee 제목 링크 누름 영역 (T-0466)[2m > [22m모든 제목 링크(복제 흐름 포함)가 inline-flex min-h-[44px][39m
+[31m     → expected '<a class="whitespace-nowrap font-seri…' to contain 'min-h-[44px]'[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[1m[7m Failed Tests 1 [27m[22m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/components/hub/portal/__tests__/title-marquee-target-44.test.tsx[2m > [22mTitleMarquee 제목 링크 누름 영역 (T-0466)[2m > [22m모든 제목 링크(복제 흐름 포함)가 inline-flex min-h-[44px]
+[31m[1mAssertionError[22m: expected '<a class="whitespace-nowrap font-seri…' to contain 'min-h-[44px]'[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- min-h-[44px][39m
+[31m+ <a class="whitespace-nowrap font-serif text-[24px] font-[600] tracking-[-0.01em] text-[var(--ju)] no-underline transition-opacity hover:opacity-70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--p)] md:text-[28px]" href="/library/books/b0">[39m
+
+[36m [2m❯[22m src/components/hub/portal/__tests__/title-marquee-target-44.test.tsx:[2m19:17[22m[39m
+    [90m 17| [39m    [34mexpect[39m(links[33m.[39mlength)[33m.[39m[34mtoBe[39m(books[33m.[39mlength [33m*[39m [34m2[39m)
+    [90m 18| [39m    [35mfor[39m ([35mconst[39m a [35mof[39m links) {
+    [90m 19| [39m      [34mexpect[39m(a)[33m.[39m[34mtoContain[39m([32m'min-h-[44px]'[39m)
+    [90m   | [39m                [31m^[39m
+    [90m 20| [39m      [34mexpect[39m(a)[33m.[39m[34mtoContain[39m([32m'inline-flex'[39m)
+    [90m 21| [39m    }
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯[22m[39m
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m1 passed[39m[22m[90m (2)[39m
+[2m   Start at [22m 18:48:27
+[2m   Duration [22m 2.15s[2m (transform 89ms, setup 0ms, collect 353ms, tests 39ms, environment 0ms, prepare 250ms)[22m
+
+BASE_EXIT=1
