@@ -1,0 +1,34 @@
+{
+  "width": 1440,
+  "recorded": 0,
+  "pageErrors": 0,
+  "overflowPx": 0,
+  "ratingButtons": [
+    {
+      "w": 129,
+      "h": 104.5,
+      "right": 579
+    },
+    {
+      "w": 129,
+      "h": 104.5,
+      "right": 716
+    },
+    {
+      "w": 129,
+      "h": 104.5,
+      "right": 853
+    },
+    {
+      "w": 129,
+      "h": 104.5,
+      "right": 990
+    }
+  ],
+  "focusRing": {
+    "inBar": true,
+    "label": "몰라요, 1분 후",
+    "shadow": "none",
+    "outline": "solid"
+  }
+}

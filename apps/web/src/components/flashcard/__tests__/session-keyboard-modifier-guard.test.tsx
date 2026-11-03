@@ -53,6 +53,10 @@ window.__pending = () => JSON.parse(localStorage.getItem('srs_pending') ?? '[]')
 createRoot(document.getElementById('root')).render(<StrictMode><FlashcardSession initialWords={[word(1), word(2), word(3)]} /></StrictMode>)
 `
 
+/** 실제 앱 CSS(globals.css 를 tailwind 로 컴파일한 파일) — 있으면 PC 증거 블록이 돈다(없으면 NOT_RUN · 통과로 세지 않는다) */
+const APP_CSS = process.env.FLASHCARD_CSS
+const SHOTS = process.env.FLASHCARD_SHOTS
+
 let browser: Browser
 let server: http.Server
 let url = ''
@@ -85,7 +89,8 @@ beforeAll(async () => {
       '@': path.join(web, 'src'),
     },
   })
-  fs.writeFileSync(path.join(dir, 'index.html'), `<!doctype html><html lang="ko"><head><meta charset="utf-8"></head><body><div id="root"></div><script type="module" src="app.js"></script></body></html>`)
+  if (APP_CSS) fs.copyFileSync(APP_CSS, path.join(dir, 'tw.css'))
+  fs.writeFileSync(path.join(dir, 'index.html'), `<!doctype html><html lang="ko"><head><meta charset="utf-8">${APP_CSS ? '<link rel="stylesheet" href="tw.css">' : ''}<link rel="stylesheet" href="app.css"></head><body><div id="root"></div><script type="module" src="app.js"></script></body></html>`)
   server = http.createServer((q, s) => {
     const f = path.join(dir, new URL(q.url ?? '/', 'http://x').pathname.slice(1) || 'index.html')
     if (!f.startsWith(dir) || !fs.existsSync(f)) return void (s.writeHead(404), s.end())
@@ -105,8 +110,8 @@ afterAll(async () => {
 const RATING_BAR = '[aria-label="SRS 평가"]'
 
 /** 새 판을 열고 회상 3초 → 평범한 Space 로 뒤집어 평가 단계(SRS 평가 막대)까지 간다 */
-async function openFlipped(): Promise<Page> {
-  const page = await browser.newPage({ viewport: { width: 1280, height: 900 } })
+async function openFlipped(width = 1280): Promise<Page> {
+  const page = await browser.newPage({ viewport: { width, height: 900 } })
   const errors: string[] = []
   page.on('pageerror', (e) => errors.push(String(e)))
   await page.goto(url)
@@ -190,3 +195,55 @@ describe('FlashcardSession 전역 단축키 — 조합키 · 입력 조합 · �
     await page.close()
   }, 30_000)
 })
+
+// PC 증거(UI 게이트) — 제품 변경 없음. 실제 앱 CSS 로 뒤집은 뒤 Alt+1 을 누르고, 평가 막대가 그대로인 화면을 잰다.
+describe.runIf(!!APP_CSS)('PC 증거 — 실제 앱 CSS · Alt+1 뒤에도 평가 막대 그대로', () => {
+  for (const width of [1280, 1440]) {
+    it(`${width}px — 기록 0 · 페이지 오류 0 · 가로 넘침 0 · 평가 단추 44px 이상 · 보이는 포커스 링`, async () => {
+      const p = await openFlipped(width) // 뒤집기까지의 페이지 오류 0 은 openFlipped 가 확인한다
+      const errors: string[] = []
+      p.on('pageerror', (e) => errors.push(String(e)))
+      await p.keyboard.down('Alt')
+      await p.keyboard.press('Digit1')
+      await p.keyboard.up('Alt')
+      await p.waitForTimeout(500)
+      expect(await pending(p)).toEqual([])
+      expect(await p.locator(RATING_BAR).isVisible()).toBe(true)
+      const sizes = await p
+        .locator(`${RATING_BAR} button`)
+        .evaluateAll((els) => els.map((el) => { const r = el.getBoundingClientRect(); return { w: r.width, h: r.height, right: r.right } }))
+      expect(sizes.length).toBe(4)
+      for (const b of sizes) {
+        expect(b.h).toBeGreaterThanOrEqual(44)
+        expect(b.w).toBeGreaterThanOrEqual(44)
+        expect(b.right).toBeLessThanOrEqual(width)
+      }
+      const overflowPx = await p.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)
+      expect(overflowPx).toBeLessThanOrEqual(0)
+      const focusState = (sel: string) =>
+        p.evaluate((s) => {
+          const el = document.activeElement as HTMLElement
+          const cs = getComputedStyle(el)
+          return { inBar: !!el.closest(s), label: el.getAttribute('aria-label'), shadow: cs.boxShadow, outline: cs.outlineStyle }
+        }, sel)
+      let ring = await focusState(RATING_BAR)
+      for (let i = 0; i < 40 && !ring.inBar; i++) {
+        await p.keyboard.press('Tab')
+        ring = await focusState(RATING_BAR)
+      }
+      await p.waitForTimeout(300)
+      ring = await focusState(RATING_BAR)
+      expect(ring.inBar).toBe(true)
+      expect(ring.shadow !== 'none' || ring.outline !== 'none').toBe(true)
+      expect(await pending(p)).toEqual([])
+      expect(errors).toEqual([])
+      if (SHOTS) {
+        await p.screenshot({ path: path.join(SHOTS, `pc-${width}-after-alt1-focus.png`) })
+        const m = { width, recorded: (await pending(p)).length, pageErrors: errors.length, overflowPx, ratingButtons: sizes, focusRing: ring }
+        fs.writeFileSync(path.join(SHOTS, `pc-${width}-measurements.json`), JSON.stringify(m, null, 2))
+      }
+      await p.close()
+    }, 60_000)
+  }
+})
+
