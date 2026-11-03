@@ -215,8 +215,14 @@ export function VocabSetPreviewModal({
   // 모달 열릴 때 단어 fetch — 챕터형이면 전체(아코디언), 아니면 10개 미리보기.
   // T-0490: 읽기 실패에는 「다시 불러오기」(명시 · 자동 재시도 없음). 다시 불러오는 동안 실패 안내와 단추를 그대로 두어 초점을 지킨다.
   //   재시도 번호는 그 세트에 묶인다 — 다른 세트를 열면 처음부터(기존과 같은 초기화).
-  const [retry, setRetry] = useState<{ set: PublishedVocabSet | null; seq: number }>({ set: null, seq: 0 })
-  const retrySeq = retry.set === set ? retry.seq : 0
+  //   T-0490 R2 — 재시도는 **지금 열려 있는 세션**에만 묶는다. 같은 세트 객체라도 닫았다(null) 다시 열면 새 진입이다:
+  //   예전에는 retry.set 만 비교해서, A 재시도 성공 → 닫기 → B → 닫기 → 같은 A 객체 재진입 때 남은 seq>0 이
+  //   새 진입을 재시도로 오인해 초기화를 건너뛰고 B 의 단어를 A 제목 아래 보였다(목록 모달은 마운트된 채 객체를 재사용한다).
+  //   set 이 바뀌는 렌더에서 세션 번호를 올린다 — 렌더 중 갱신이라 아래 효과는 갱신된 번호로만 돈다.
+  const [session, setSession] = useState<{ set: PublishedVocabSet | null; n: number }>({ set, n: 0 })
+  if (session.set !== set) setSession({ set, n: session.n + 1 })
+  const [retry, setRetry] = useState<{ set: PublishedVocabSet | null; session: number; seq: number }>({ set: null, session: -1, seq: 0 })
+  const retrySeq = retry.set === set && retry.session === session.n && session.set === set ? retry.seq : 0
   const [retrying, setRetrying] = useState(false)
   useEffect(() => {
     if (!set) return
@@ -422,7 +428,7 @@ export function VocabSetPreviewModal({
             <PreviewReadError
               message={error}
               retrying={retrying}
-              onRetry={() => setRetry({ set, seq: retrySeq + 1 })}
+              onRetry={() => setRetry({ set, session: session.n, seq: retrySeq + 1 })}
             />
           )}
 
