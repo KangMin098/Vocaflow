@@ -1,0 +1,18 @@
+✔ journey refuses ineligible material before launching a browser (3.565ms)
+✔ F01: missing / wrong / look-alike origin stops before credentials or marker (14117.7638ms)
+✔ F01: login page redirected off-origin or off-path stops before credential read/fill (4.4356ms)
+✔ F01: post-login landing off-origin stops before any goal click (0.6683ms)
+✔ F03: list empty right after Confirm then 1 → proceeds; exactly one Confirm click (2.7371ms)
+✔ F03: never confirmed within the bound → STOP_AMBIGUOUS_SUBMIT, no resend; two goals → goal mismatch (2.0912ms)
+✔ R3: swapped A/B credentials stop before any goal Confirm or submit (1.8279ms)
+✔ R3: unknown third user C stops before any mutation (A slot and B slot) (0.7637ms)
+✔ R3: missing response / missing user id / missing expected identity stop before any mutation (0.9735ms)
+✔ R3: correct A then B identity proceeds to the goal step (0.8639ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 14359.9315

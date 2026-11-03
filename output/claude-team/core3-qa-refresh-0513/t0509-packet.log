@@ -1,21 +1,21 @@
 ▶ packet: source and scope binding
-  ✔ source pins equal the git-show bytes at the pinned commit; any mismatch stops (730.8321ms)
-  ✔ F01 scope binding uses the scope FILE bytes: real file digest passes; byte mutation, missing file, other digest, no binding stop (2.1482ms)
-  ✔ the packet itself is a proposal, blocked, with no retry and no fixture creation (0.2094ms)
-✔ packet: source and scope binding (734.1305ms)
+  ✔ source pins equal the git-show bytes at the pinned commit; any mismatch stops (1733.5948ms)
+  ✔ F01 scope binding uses the scope FILE bytes: real file digest passes; byte mutation, missing file, other digest, no binding stop (46.9561ms)
+  ✔ the packet itself is a proposal, blocked, with no retry and no fixture creation (0.6438ms)
+✔ packet: source and scope binding (1783.1996ms)
 ▶ packet: fixtures
-  ✔ the actual read-only observation is BLOCKED_MISSING_FIXTURE with the exact missing type (0.2566ms)
-  ✔ with an active goal present the fixtures pass; inactive profile or no eligible copy stop (0.2816ms)
-✔ packet: fixtures (0.7495ms)
+  ✔ the actual read-only observation is BLOCKED_MISSING_FIXTURE with the exact missing type (0.3434ms)
+  ✔ with an active goal present the fixtures pass; inactive profile or no eligible copy stop (0.4891ms)
+✔ packet: fixtures (1.1554ms)
 ▶ packet: identity, material, goal, budget, ambiguity
-  ✔ identity mismatch in a context stops; B must see exactly not_found (0.3471ms)
-  ✔ the synthetic journey (T-0506 collector) passes; material or goal mismatch stops before judging (1.271ms)
-  ✔ ambiguous submit stops without retry; a follow-up after it is flagged; known SQL rejection is a distinct stop (0.543ms)
-  ✔ budget: within bounds ok; exceeded (incl. any funnel row or B write) stops; unreadable counter = unknown stop (0.3535ms)
-✔ packet: identity, material, goal, budget, ambiguity (2.8379ms)
+  ✔ identity mismatch in a context stops; B must see exactly not_found (0.3652ms)
+  ✔ the synthetic journey (T-0506 collector) passes; material or goal mismatch stops before judging (1.3642ms)
+  ✔ ambiguous submit stops without retry; a follow-up after it is flagged; known SQL rejection is a distinct stop (0.9325ms)
+  ✔ budget: within bounds ok; exceeded (incl. any funnel row or B write) stops; unreadable counter = unknown stop (0.5061ms)
+✔ packet: identity, material, goal, budget, ambiguity (3.5653ms)
 ▶ packet: offline guard
-  ✔ no login/browser/network/DB client or execute mode in the packet sources (1.4759ms)
-✔ packet: offline guard (1.5762ms)
+  ✔ no login/browser/network/DB client or execute mode in the packet sources (2.4227ms)
+✔ packet: offline guard (2.5672ms)
 ℹ tests 10
 ℹ suites 4
 ℹ pass 10
@@ -23,4 +23,4 @@
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 829.081
+ℹ duration_ms 2036.2013

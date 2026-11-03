@@ -51,7 +51,7 @@ if (cmd === 'plan') {
     const j = await journey({ pw, baseURL: arg('--base-url'), loadCreds, expectedIdentity: JSON.parse(scopeBytes.toString('utf8')).expected_identity, articleId: arg('--article'), log: (s) => steps.push(s) })
     const sc = JSON.parse(scopeBytes.toString('utf8'))
     const ah = j.authHttp ? checkAuthHttp(sc.auth_http_budget, sc.auth_http_budget.expected_outcome, j.authHttp) : { stop: STOPS.BUDGET_UNKNOWN, problems: ['auth_http_unobserved'] }
-    const r = finalize(j.stop || !ah.stop ? { ...j, authRefresh: ah.refresh } : { ...j, stop: ah.stop, problems: ah.problems }, null) // after counts come later via `check`; never a full PASS here
+    const r = finalize(j.stop || !ah.stop ? { ...j, authRefresh: ah.refresh, authReadOnlyObserved: ah.readOnly } : { ...j, stop: ah.stop, problems: ah.problems }, null) // after counts come later via `check`; never a full PASS here
     writeFileSync(resolve(dir, 'live-run.redacted.json'), JSON.stringify(redact({ contract: CONTRACT, steps, result: r }), null, 2) + '\n')
     console.log(JSON.stringify(redact(r))); process.exitCode = r.stop ? 1 : 3
   }

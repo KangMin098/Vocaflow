@@ -1,0 +1,29 @@
+✔ default: no execute flag -> NOT_EXECUTED_DEFAULT before anything (5.2491ms)
+✔ default CLI plan performs no live work and exits 0 (263.3667ms)
+✔ execute CLI refuses the shipped EXTERNAL_DECISION scope (exit 2), even with its exact sha (5494.8292ms)
+✔ real source pins match the pinned commit bytes; any change stops (9548.4867ms)
+✔ scope binding hashes raw file bytes: re-serialized or wrong sha stops (8877.5185ms)
+✔ an APPROVED scope must still bind the exact T-0509 scope sha (7934.4092ms)
+✔ selectors exist verbatim in pinned app source (3589.8299ms)
+✔ T-0517: all pins are main c7750af81 bytes; login page is the merged T-0513 version (158.6988ms)
+✔ T-0517: a later source change breaks pins → STOP_SOURCE_MISMATCH; unbound final pin → BLOCKED_SOURCE (13988.5335ms)
+✔ T-0517: pinned login source has the paths the budget assumes (setSession success, scope:local attempt cleanup) (137.9243ms)
+✔ T-0517: authCallKey classifies by method + path/grant only (1.1511ms)
+✔ T-0517 R5: mutating Auth exact (one password login, logout only on failure, no refresh grant); GET user observed (3.2648ms)
+✔ T-0517 R5 counterexample: extra read-only GET user from /library/scripts is reported, not a stop and not capped at 1 (457.1903ms)
+✔ T-0517: one material with separate metadata / rights / passage-key sections (7055.7117ms)
+✔ R4: preflight/after queries are SELECT-only text, sha-bound in scope, and never executed by the packet (7.4472ms)
+✔ R4: preflight query copies the existing gates (item digests, body sha, rights flag, A copy) and covers every snapshot field (1.9741ms)
+✔ R4: /practice -> own history -> same receipt (read-only, one click, exact href) (2.4684ms)
+✔ R4: history not ok / link missing or duplicated / landing elsewhere stops without retry (1.6517ms)
+✔ R4: history selectors and states exist verbatim in pinned source; re-entry is in the scoped flow (316.167ms)
+✔ R4: minimal unused budget is exact and limitations deny a full PASS (1.2663ms)
+✔ R5: meaning evidence reuses the located Lincoln review (input hashes), records the USGS citation mismatch; text-only rights (191.7019ms)
+ℹ tests 21
+ℹ suites 0
+ℹ pass 21
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 58460.9575
