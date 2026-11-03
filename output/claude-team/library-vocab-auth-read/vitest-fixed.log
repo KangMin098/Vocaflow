@@ -1,0 +1,14 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+◇ injected env (0) from ..\..\.env.local // tip: ⌘ custom filepath { path: '/custom/path/.env' }
+◇ injected env (0) from .env.local // tip: ◈ encrypted .env [www.dotenvx.com]
+
+[7m[1m[36m RUN [39m[22m[27m [36mv1.6.1[39m [90mD:/workspace/vocaflow-library-vocab-auth/apps/web[39m
+
+ [32m✓[39m src/app/(main)/library/vocab/__tests__/page-auth-read.test.tsx [2m ([22m[2m6 tests[22m [2m|[22m [33m2 skipped[39m[2m)[22m[90m 34[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m4 passed[39m[22m[2m | [22m[33m2 skipped[39m[90m (6)[39m
+[2m   Start at [22m 18:04:40
+[2m   Duration [22m 30.52s[2m (transform 23ms, setup 1ms, collect 717ms, tests 34ms, environment 0ms, prepare 362ms)[22m
+
+exit=0

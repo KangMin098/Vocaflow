@@ -1,0 +1,54 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+◇ injected env (0) from ..\..\.env.local // tip: ◈ secrets for agents [www.dotenvx.com]
+◇ injected env (0) from .env.local // tip: ◈ encrypted .env [www.dotenvx.com]
+
+[7m[1m[36m RUN [39m[22m[27m [36mv1.6.1[39m [90mD:/workspace/vocaflow-library-vocab-auth/apps/web[39m
+
+ [33m❯[39m src/app/(main)/library/vocab/__tests__/page-auth-read.test.tsx [2m ([22m[2m6 tests[22m [2m|[22m [31m2 failed[39m [2m|[22m [33m2 skipped[39m[2m)[22m[90m 62[2mms[22m[39m
+[31m   [33m❯[31m src/app/(main)/library/vocab/__tests__/page-auth-read.test.tsx[2m > [22m공용 단어장 — 신원 조회 실패는 로그아웃이 아니다(T-0447)[2m > [22m(a) resolved 오류(AuthRetryableFetchError) → 불러오지 못함 · /library/vocab 다시 열기 · 구독 · 프로필 · 추천 조회 0 · 비로그인 그리드 없음[39m
+[31m     → expected '<div data-frame=""><div class="flex f…' to contain 'role="status"'[39m
+[31m   [33m❯[31m src/app/(main)/library/vocab/__tests__/page-auth-read.test.tsx[2m > [22m공용 단어장 — 신원 조회 실패는 로그아웃이 아니다(T-0447)[2m > [22m(b) getUser 거부 → 불러오지 못함 · /library/vocab 다시 열기 · 구독 · 프로필 · 추천 조회 0 · 비로그인 그리드 없음[39m
+[31m     → auth service down[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[1m[7m Failed Tests 2 [27m[22m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/app/(main)/library/vocab/__tests__/page-auth-read.test.tsx[2m > [22m공용 단어장 — 신원 조회 실패는 로그아웃이 아니다(T-0447)[2m > [22m(a) resolved 오류(AuthRetryableFetchError) → 불러오지 못함 · /library/vocab 다시 열기 · 구독 · 프로필 · 추천 조회 0 · 비로그인 그리드 없음
+[31m[1mAssertionError[22m: expected '<div data-frame=""><div class="flex f…' to contain 'role="status"'[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- role="status"[39m
+[31m+ <div data-frame=""><div class="flex flex-col gap-3 py-4 sm:gap-5 sm:py-6 md:py-8"><div data-testid="series-header"></div><div data-testid="vocab-grid" data-logged-in="false" data-subscribed="0"></div></div></div>[39m
+
+[36m [2m❯[22m src/app/(main)/library/vocab/__tests__/page-auth-read.test.tsx:[2m84:18[22m[39m
+    [90m 82| [39m    st[33m.[39mmode [33m=[39m mode
+    [90m 83| [39m    [35mconst[39m html [33m=[39m [35mawait[39m [34mrender[39m()
+    [90m 84| [39m    [34mexpect[39m(html)[33m.[39m[34mtoContain[39m([32m'role="status"'[39m)
+    [90m   | [39m                 [31m^[39m
+    [90m 85| [39m    [34mexpect[39m(html)[33m.[39m[34mtoContain[39m([32m'href="/library/vocab"'[39m)
+    [90m 86| [39m    [34mexpect[39m(html)[33m.[39m[34mtoContain[39m([32m'다시 열기'[39m)
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/app/(main)/library/vocab/__tests__/page-auth-read.test.tsx[2m > [22m공용 단어장 — 신원 조회 실패는 로그아웃이 아니다(T-0447)[2m > [22m(b) getUser 거부 → 불러오지 못함 · /library/vocab 다시 열기 · 구독 · 프로필 · 추천 조회 0 · 비로그인 그리드 없음
+[31m[1mError[22m: auth service down[39m
+[36m [2m❯[22m Object.getUser src/app/(main)/library/vocab/__tests__/page-auth-read.test.tsx:[2m13:46[22m[39m
+    [90m 12| [39m[35mimport[39m { beforeEach[33m,[39m describe[33m,[39m expect[33m,[39m it[33m,[39m vi } [35mfrom[39m [32m'vitest'[39m
+    [90m 13| [39m
+    [90m 14| [39m[35mconst[39m st [33m=[39m vi[33m.[39m[34mhoisted[39m(() [33m=>[39m ({
+    [90m   | [39m                                            [31m^[39m
+    [90m 15| [39m  mode[33m:[39m [32m'user'[39m [35mas[39m [32m'user'[39m [33m|[39m [32m'auth-error'[39m [33m|[39m [32m'auth-throws'[39m [33m|[39m [32m'auth-missin[39m…
+    [90m 16| [39m  setsCalls[33m:[39m [34m0[39m[33m,[39m
+[90m [2m❯[22m Module.LibraryVocabPage [as default] src/app/(main)/library/vocab/page.tsx:[2m31:27[22m[39m
+[90m [2m❯[22m render src/app/(main)/library/vocab/__tests__/page-auth-read.test.tsx:[2m66:31[22m[39m
+[90m [2m❯[22m src/app/(main)/library/vocab/__tests__/page-auth-read.test.tsx:[2m83:18[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯[22m[39m
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m2 failed[39m[22m[2m | [22m[1m[32m2 passed[39m[22m[2m | [22m[33m2 skipped[39m[90m (6)[39m
+[2m   Start at [22m 18:04:12
+[2m   Duration [22m 3.39s[2m (transform 706ms, setup 0ms, collect 1.56s, tests 62ms, environment 0ms, prepare 345ms)[22m
+
+exit=1
