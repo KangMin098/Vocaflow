@@ -1,0 +1,76 @@
+{
+  "1280": {
+    "links": {
+      "/terms": {
+        "reached": true,
+        "w": 48,
+        "h": 16,
+        "focused": true,
+        "shadow": "none",
+        "outline": "solid 2px"
+      },
+      "/privacy": {
+        "reached": true,
+        "w": 100.21875,
+        "h": 16,
+        "focused": true,
+        "shadow": "none",
+        "outline": "solid 2px"
+      }
+    },
+    "header": [
+      {
+        "s": "header a[href=\"/\"]",
+        "w": 121.84375,
+        "h": 44
+      },
+      {
+        "s": "header button",
+        "w": 44,
+        "h": 44
+      }
+    ],
+    "ov": {
+      "doc": 1280,
+      "vw": 1280
+    },
+    "errors": []
+  },
+  "1440": {
+    "links": {
+      "/terms": {
+        "reached": true,
+        "w": 48,
+        "h": 16,
+        "focused": true,
+        "shadow": "none",
+        "outline": "solid 2px"
+      },
+      "/privacy": {
+        "reached": true,
+        "w": 100.21875,
+        "h": 16,
+        "focused": true,
+        "shadow": "none",
+        "outline": "solid 2px"
+      }
+    },
+    "header": [
+      {
+        "s": "header a[href=\"/\"]",
+        "w": 121.84375,
+        "h": 44
+      },
+      {
+        "s": "header button",
+        "w": 44,
+        "h": 44
+      }
+    ],
+    "ov": {
+      "doc": 1440,
+      "vw": 1440
+    },
+    "errors": []
+  }
+}
