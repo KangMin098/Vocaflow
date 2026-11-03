@@ -1,0 +1,20 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+◇ injected env (0) from ..\..\.env.local // tip: ⌘ multiple files { path: ['.env.local', '.env'] }
+◇ injected env (0) from .env.local // tip: ⌘ multiple files { path: ['.env.local', '.env'] }
+
+[7m[1m[36m RUN [39m[22m[27m [36mv1.6.1[39m [90mD:/workspace/vocaflow-vocab-spread-read/apps/web[39m
+
+[90mstdout[2m | src/components/library/vocab/__tests__/VocabSpreadSheet-read-failure.test.tsx[2m > [22m[2m(g) PC — 실제 앱 CSS 실패 상태[2m > [22m[2m1280px — 다시 불러오기 44px · 초점 링 · 가로 넘침 0[22m[39m
+[pc 1280] {"text":"다시 불러오기","w":129.21875,"h":44,"ring":true,"overflow":false}
+
+[90mstdout[2m | src/components/library/vocab/__tests__/VocabSpreadSheet-read-failure.test.tsx[2m > [22m[2m(g) PC — 실제 앱 CSS 실패 상태[2m > [22m[2m1440px — 다시 불러오기 44px · 초점 링 · 가로 넘침 0[22m[39m
+[pc 1440] {"text":"다시 불러오기","w":129.21875,"h":44,"ring":true,"overflow":false}
+
+ [32m✓[39m src/components/library/vocab/__tests__/VocabSpreadSheet-read-failure.test.tsx [2m ([22m[2m8 tests[22m[2m)[22m[33m 4780[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m8 passed[39m[22m[90m (8)[39m
+[2m   Start at [22m 18:42:16
+[2m   Duration [22m 6.47s[2m (transform 47ms, setup 0ms, collect 637ms, tests 4.78s, environment 0ms, prepare 177ms)[22m
+
+exit=0
