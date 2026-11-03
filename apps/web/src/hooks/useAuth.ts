@@ -151,18 +151,38 @@ export function useUser(): UseUserResult {
  *   import { signOut } from '@/hooks/useAuth'
  *   <button onClick={() => signOut()}>로그아웃</button>
  */
-export async function signOut(): Promise<void> {
+export async function signOut(): Promise<{ ok: boolean }> {
+  // T-0491 — 서버 revoke 가 실패하면({ error } 반환 · 예외) 이 브라우저의 세션이라도 지운다(scope: 'local').
+  // R2 — 그 local 정리도 서버를 부른다(auth-js 2.104.1 _signOut: 네트워크 · 500 이면 세션을 지우기 **전에** error 를 돌려준다).
+  //   둘 다 실패하면 세션이 그대로 남는다 — 그때 저장소만 비우고 /login 으로 가면 「로그아웃됨」 이라는 거짓말이다.
+  //   그래서 둘 다 실패(또는 클라이언트 생성 실패)면 아무것도 비우지 않고 이동하지 않으며 { ok: false } 를 돌려준다.
+  //   호출부(설정)가 사실대로 알리고 학습자가 직접 다시 누른다(자동 재시도 없음). 성공 경로는 그대로다.
+  let signedOut = false
   try {
     const supabase = createClient()
-    await supabase.auth.signOut()
-  } catch {
-    // 서버 revoke 실패 — 아래에서 로컬 상태를 비우고 이동하는 것이 더 중요하다
-  } finally {
-    useAuthStore.getState().clear()
-    if (typeof window !== 'undefined') {
-      window.location.href = '/login'
+    try {
+      const { error } = await supabase.auth.signOut()
+      signedOut = !error
+    } catch {
+      signedOut = false
     }
+    if (!signedOut) {
+      try {
+        const { error } = await supabase.auth.signOut({ scope: 'local' })
+        signedOut = !error
+      } catch {
+        signedOut = false
+      }
+    }
+  } catch {
+    signedOut = false
   }
+  if (!signedOut) return { ok: false }
+  useAuthStore.getState().clear()
+  if (typeof window !== 'undefined') {
+    window.location.href = '/login'
+  }
+  return { ok: true }
 }
 
 // ────────────────────────────────────────────────────────────

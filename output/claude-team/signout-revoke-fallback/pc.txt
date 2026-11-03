@@ -1,0 +1,1 @@
+NOT_RUN: PC 1280/1440 capture. T-0491 changes only the signOut() control flow in hooks/useAuth.ts (no markup, styles, copy or controls). The settings logout button and the /login destination are unchanged, so there is no UI state to capture. Verified by unit tests instead (tests.log).
