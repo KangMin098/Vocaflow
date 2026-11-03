@@ -680,16 +680,23 @@ describe('TRIAL-LINK-RETURN-READ recovery and owner lifetime', () => {
     expect(await calls(page)).toEqual(['result'])
     await page.close()
   })
-  it('failed read is not linked success and retries result only', async () => {
-    const page = await fresh('consent', { result: [{ __throw: true }] })
+  it.each([null, 'no_chain'])('failed read is not linked success and retries result only (%s)', async code => {
+    const page = await fresh('consent', { prepare: code ? [{ ok: false, code }] : [], result: [{ __throw: true }] })
+    const width = code ? 1440 : 1280
+    await page.setViewportSize({ width, height: 900 })
+    if (code) { await tid(page, 'trial-link-prepare').click(); await tid(page, 'trial-link-error').waitFor() }
     await tid(page, 'trial-link-read-existing').click()
-    await tid(page, 'trial-link-unknown').waitFor()
+    await tid(page, 'trial-link-read-failed').waitFor()
     expect(await tid(page, 'trial-link-linked').count()).toBe(0)
+    expect(await tid(page, 'trial-link-unknown').count()).toBe(0)
     expect(await tid(page, 'trial-link-withdraw').count()).toBe(0)
-    expect(await calls(page)).toEqual(['result'])
-    await tid(page, 'trial-link-check-status').click()
+    expect(await calls(page)).toEqual(code ? ['prepare', 'result'] : ['result'])
+    expect(await tid(page, 'trial-link-result-retry').boundingBox().then(b => b?.height)).toBeGreaterThanOrEqual(44)
+    await tid(page, 'trial-link-result-retry').focus()
+    if (process.env.TRIAL_RETURN_PC_OUT) await page.screenshot({ path: path.join(process.env.TRIAL_RETURN_PC_OUT, `trial-return-${width}-read-failed.png`), fullPage: true })
+    await page.keyboard.press('Enter')
     await tid(page, 'trial-link-records').waitFor()
-    expect(await calls(page)).toEqual(['result', 'result'])
+    expect(await calls(page)).toEqual(code ? ['prepare', 'result', 'result'] : ['result', 'result'])
     await page.close()
   })
   it('held A result and duplicate click cannot survive owner change or create another request', async () => {
