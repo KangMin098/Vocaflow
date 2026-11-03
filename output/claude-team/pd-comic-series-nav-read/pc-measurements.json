@@ -1,0 +1,165 @@
+{
+  "state": "/comics/restored/iss-2 with list_pd_comics failing (panels + info OK)",
+  "css": "globals.css compiled with tailwind.config.ts (temp copy, absolute design-tokens paths)",
+  "render_source": "real page.tsx + real async SeriesNav (resolved by the test resolver) + real PdModernReader via renderToStaticMarkup; pd-comic queries doubled",
+  "scope_note": "static SSR HTML in chromium (no hydration); live server/Auth NOT_RUN",
+  "n_a": {
+    "navigation_progress": "n/a — single static status line inside the series nav box; no multi-step flow or progress indicator in this state.",
+    "design_acceptance": "n/a — reuses the existing series-nav box and token styling (design_system measures it); the contract defines no design sign-off item."
+  },
+  "results": {
+    "1280": {
+      "checks": {
+        "render": true,
+        "journey_interaction": true,
+        "states": true,
+        "accessibility": true,
+        "layout_pc": true,
+        "readability_hierarchy": true,
+        "design_system": true,
+        "visual_regression": true,
+        "page_errors": true
+      },
+      "measured": {
+        "render": {
+          "navVisible": true,
+          "text": "같은 시리즈의 다른 호를 불러오지 못했어요.",
+          "readerPresent": true,
+          "isNavLandmark": true
+        },
+        "states": {
+          "roleStatus": true,
+          "prevNextShown": false,
+          "privateErrorShown": false
+        },
+        "accessibility": {
+          "linkHeight": 44,
+          "linkWidth": 113.40625,
+          "min44": true,
+          "focusVisible": true,
+          "focusedBoxShadow": "rgb(255, 255, 255) 0px 0px 0px 2px, rgb(15, 37, 64) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+          "ringVisible": true,
+          "linkName": "다시 불러오기",
+          "isNativeAnchor": true
+        },
+        "layout_pc": {
+          "pageOverflowX": 0,
+          "navOverflowX": 0,
+          "linkInsideNav": true
+        },
+        "readability_hierarchy": {
+          "fontPx": 12.5,
+          "notClipped": true,
+          "wordBreak": "keep-all",
+          "color": "rgba(26, 23, 20, 0.74)",
+          "tokenT2": "rgba(26, 23, 20, 0.74)"
+        },
+        "design_system": {
+          "navBorder": "rgb(224, 219, 208)",
+          "tokenBd": "rgb(224, 219, 208)",
+          "navBg": "rgb(251, 250, 246)",
+          "tokenBg": "rgb(251, 250, 246)",
+          "navRadius": "4px",
+          "tokenRlg": "4px",
+          "linkRadius": "2px",
+          "tokenRsm": "2px"
+        },
+        "navBox": {
+          "x": 246,
+          "y": 307,
+          "w": 788,
+          "h": 78
+        },
+        "journey_interaction": {
+          "tabReachedReload": true,
+          "tabPresses": 2,
+          "href": "/comics/restored/iss-2"
+        },
+        "pageErrors": []
+      },
+      "baseline_series_nav_ok": {
+        "x": 246,
+        "y": 307,
+        "w": 788
+      },
+      "pass": true
+    },
+    "1440": {
+      "checks": {
+        "render": true,
+        "journey_interaction": true,
+        "states": true,
+        "accessibility": true,
+        "layout_pc": true,
+        "readability_hierarchy": true,
+        "design_system": true,
+        "visual_regression": true,
+        "page_errors": true
+      },
+      "measured": {
+        "render": {
+          "navVisible": true,
+          "text": "같은 시리즈의 다른 호를 불러오지 못했어요.",
+          "readerPresent": true,
+          "isNavLandmark": true
+        },
+        "states": {
+          "roleStatus": true,
+          "prevNextShown": false,
+          "privateErrorShown": false
+        },
+        "accessibility": {
+          "linkHeight": 44,
+          "linkWidth": 113.40625,
+          "min44": true,
+          "focusVisible": true,
+          "focusedBoxShadow": "rgb(255, 255, 255) 0px 0px 0px 2px, rgb(15, 37, 64) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+          "ringVisible": true,
+          "linkName": "다시 불러오기",
+          "isNativeAnchor": true
+        },
+        "layout_pc": {
+          "pageOverflowX": 0,
+          "navOverflowX": 0,
+          "linkInsideNav": true
+        },
+        "readability_hierarchy": {
+          "fontPx": 12.5,
+          "notClipped": true,
+          "wordBreak": "keep-all",
+          "color": "rgba(26, 23, 20, 0.74)",
+          "tokenT2": "rgba(26, 23, 20, 0.74)"
+        },
+        "design_system": {
+          "navBorder": "rgb(224, 219, 208)",
+          "tokenBd": "rgb(224, 219, 208)",
+          "navBg": "rgb(251, 250, 246)",
+          "tokenBg": "rgb(251, 250, 246)",
+          "navRadius": "4px",
+          "tokenRlg": "4px",
+          "linkRadius": "2px",
+          "tokenRsm": "2px"
+        },
+        "navBox": {
+          "x": 326,
+          "y": 307,
+          "w": 788,
+          "h": 78
+        },
+        "journey_interaction": {
+          "tabReachedReload": true,
+          "tabPresses": 2,
+          "href": "/comics/restored/iss-2"
+        },
+        "pageErrors": []
+      },
+      "baseline_series_nav_ok": {
+        "x": 326,
+        "y": 307,
+        "w": 788
+      },
+      "pass": true
+    }
+  },
+  "pass": true
+}
