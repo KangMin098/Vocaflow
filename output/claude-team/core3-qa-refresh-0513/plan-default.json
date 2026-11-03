@@ -1,7 +1,7 @@
 {
   "contract": "CORE3-GOAL-FIXTURE-LIVE-RUNNER-PREP-20261102 v1",
   "status": "EXTERNAL_DECISION",
-  "scope_sha256": "35b7c9eff896a2fff00691f03682feac3ce5584e70144b90915d1a553a8b5c4c",
+  "scope_sha256": "fd229d70d5f64c1f30f659fa3066753bfd02b252f498dfcae10fab7eea213964",
   "flow": [
     "A: login, then B: login in a separate context; each signed-in user.id is read in memory from the app normal sign-in response (/auth/v1/token?grant_type=password) and must equal expected_identity A/B exactly before the first mutation, else STOP_IDENTITY_MISMATCH (no retry, no extra login, token/body never logged)",
     "A: /library/scripts -> create goal (extra row) -> confirm the saved goal is listed",

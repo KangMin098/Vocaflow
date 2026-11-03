@@ -1,0 +1,23 @@
+✔ journey refuses ineligible material before launching a browser (5.5681ms)
+✔ F01: missing / wrong / look-alike origin stops before credentials or marker (30921.6073ms)
+✔ F01: login page redirected off-origin or off-path stops before credential read/fill (6.3011ms)
+✔ F01: post-login landing off-origin stops before any goal click (2.3634ms)
+✔ F03: list empty right after Confirm then 1 → proceeds; exactly one Confirm click (2.7189ms)
+✔ F03: never confirmed within the bound → STOP_AMBIGUOUS_SUBMIT, no resend; two goals → goal mismatch (2.9796ms)
+✔ R3: swapped A/B credentials stop before any goal Confirm or submit (2.7742ms)
+✔ R3: unknown third user C stops before any mutation (A slot and B slot) (1.4021ms)
+✔ R3: missing response / missing user id / missing expected identity stop before any mutation (1.5295ms)
+✔ R3: correct A then B identity proceeds to the goal step (4.2802ms)
+✔ R6 gate: first login and extra GET user continue; refresh and second password are aborted before dispatch (1.0275ms)
+✔ R6 gate: STOP latch blocks every later mutation (even an otherwise allowed first login); reads still continue (0.4562ms)
+✔ R6 gate: only attempt-local logout after own login passes; global, pre-login or second logout aborts (0.4753ms)
+✔ R6 route: the journey context route aborts refresh / second password before continue; first login + extra GET continue (39.4155ms)
+✔ R3-route: refresh denied, then a localhost app POST (goal confirm / submit) is aborted before continue; reads continue (9.1888ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 31348.2875

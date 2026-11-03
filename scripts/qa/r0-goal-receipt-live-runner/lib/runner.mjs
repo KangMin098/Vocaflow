@@ -185,6 +185,8 @@ export async function journey({ pw, baseURL, loadCreds, expectedIdentity, articl
       const ak = authCallKey(req.method(), req.url())
       if (ak) authHttp[who][ak] = (authHttp[who][ak] ?? 0) + 1
       if (ak && authGate.decide(who, req.method(), ak) === 'abort') return r.abort()
+      // R3: once STOP is latched, every later mutating request (Auth or app, e.g. a server-action POST) is aborted before dispatch
+      if (!ak && authStop() && !READ_METHODS.includes(req.method())) { authGate.blockLater(who, req.method()); return r.abort() }
       if (req.isNavigationRequest() && !sameOrigin(req.url(), baseURL)) { offOrigin.push(who); return r.abort() }
       return ANALYTICS.some((x) => x.test(req.url())) ? (blocked[who]++, r.abort()) : r.continue()
     })
@@ -342,6 +344,7 @@ export async function reenterFromHistory(page, attemptId, baseURL) {
  * second logout, any other non-GET /auth/v1 call — is aborted and latches STOP; after the latch every mutating Auth
  * request is aborted. Pure state machine: no SDK/config change.
  */
+export const READ_METHODS = Object.freeze(['GET', 'HEAD', 'OPTIONS'])
 export function createAuthGate() {
   const st = { stopped: null, logins: { A: 0, B: 0 }, logouts: { A: 0, B: 0 }, aborted: [] }
   const latch = (who, key, why) => { st.aborted.push(who + ':' + key); if (!st.stopped) st.stopped = { stop: STOPS.BUDGET_EXCEEDED, problems: ['auth_blocked_before_dispatch:' + who + ':' + why] }; return 'abort' }
@@ -356,6 +359,7 @@ export function createAuthGate() {
       if (key.startsWith('POST logout')) return latch(who, key, 'global_logout')
       return latch(who, key, 'mutating_auth_not_granted')
     },
+    blockLater(who, method) { st.aborted.push(who + ':app ' + method) },
     state: () => ({ stopped: st.stopped, logins: { ...st.logins }, logouts: { ...st.logouts }, aborted: [...st.aborted] }),
   }
 }

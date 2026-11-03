@@ -447,3 +447,31 @@ test('R6 route: the journey context route aborts refresh / second password befor
   assert.equal(await h.fire('GET', SB + 'user'), 'continue')
   await p
 })
+
+// ── T-0517 R3 review: STOP latch at route level also blocks later application mutations ──
+test('R3-route: refresh denied, then a localhost app POST (goal confirm / submit) is aborted before continue; reads continue', async () => {
+  const h = routeHarness()
+  const p = R.journey({ pw: h.pw, baseURL: 'http://localhost:3000', loadCreds: () => ({}), expectedIdentity: aScope.expected_identity, articleId: ART, log: () => {} }).catch(() => null)
+  for (let i = 0; i < 50 && !h.ready(); i++) await new Promise((r) => setTimeout(r, 1))
+  assert.equal(await h.fire('POST', 'http://localhost:3000/library/scripts'), 'continue') // before any stop: app POST allowed
+  assert.equal(await h.fire('POST', SB + 'token?grant_type=password'), 'continue')
+  assert.equal(await h.fire('POST', SB + 'token?grant_type=refresh_token'), 'abort')
+  assert.equal(await h.fire('POST', 'http://localhost:3000/library/scripts'), 'abort') // goal confirm server action
+  assert.equal(await h.fire('POST', 'http://localhost:3000/practice/article/' + ART), 'abort') // submit server action
+  assert.equal(await h.fire('PUT', 'http://localhost:3000/api/x'), 'abort')
+  assert.equal(await h.fire('GET', 'http://localhost:3000/practice'), 'continue')
+  assert.equal(await h.fire('GET', SB + 'user'), 'continue')
+  await p
+})
+test('R3-approval: prospective APPROVED bytes differ only in status, are disclosed by hash, gate-valid, and not activated', () => {
+  const prop = readFileSync(resolve(HERE, 'scope.proposed.json'))
+  const appr = readFileSync(resolve(HERE, 'scope.approved.prospective.json'))
+  const d = JSON.parse(readFileSync(resolve(HERE, 'approval-disclosure.json'), 'utf8'))
+  assert.equal(R.sha256(prop), d.proposed.sha256); assert.equal(R.sha256(appr), d.prospective_approved.sha256); assert.equal(d.prospective_approved.activated, false)
+  assert.equal(JSON.parse(prop.toString('utf8')).status, 'EXTERNAL_DECISION')
+  assert.equal(appr.toString('utf8'), prop.toString('utf8').replace('"status": "EXTERNAL_DECISION"', '"status": "APPROVED"'))
+  assert.equal(R.gate({ execute: true, scopeBytes: appr, approvedSha: d.prospective_approved.sha256, pins, actualPins: actual() }), null)
+  assert.equal(R.gate({ execute: true, scopeBytes: prop, approvedSha: d.proposed.sha256, pins, actualPins: actual() }).stop, 'EXTERNAL_DECISION')
+  const src = readFileSync(resolve(HERE, 'run.mjs'), 'utf8') + readFileSync(resolve(HERE, 'lib/runner.mjs'), 'utf8')
+  assert.ok(!src.includes('scope.approved.prospective.json'))
+})

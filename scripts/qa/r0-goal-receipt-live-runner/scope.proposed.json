@@ -12,7 +12,8 @@
       "T-0514 ae1e699a (pre-T-0513 login)",
       "T-0517 drafts 4c7ec641 / 644a6dea / d8102a33",
       "T-0517 R4 draft (unreleased, baseline 6d91de3df)",
-      "T-0517 R5 draft (unreleased, baseline c7750af81)"
+      "T-0517 R5 draft (unreleased, baseline c7750af81)",
+      "T-0517 70be2b83 scope 35b7c9ef (app POST not blocked after latch)"
     ]
   },
   "origin": {
@@ -134,7 +135,7 @@
       "B": "success"
     },
     "status_read": "own user_profiles REST SELECT after sign-in, 0 writes",
-    "enforcement": "BEFORE network dispatch in the existing context route (createAuthGate): first password POST per account continues; one attempt-local logout?scope=local per account after its own login continues (failure cleanup); a second password POST, any refresh_token, a global or second logout, or any other non-GET /auth/v1 call is aborted and latches STOP; after the latch every mutating Auth request is aborted; read-only GET (incl. extra GET user) continues and is reported. checkAuthHttp still verifies the counts after the run"
+    "enforcement": "BEFORE network dispatch in the existing context route (createAuthGate): first password POST per account continues; one attempt-local logout?scope=local per account after its own login continues (failure cleanup); a second password POST, any refresh_token, a global or second logout, or any other non-GET /auth/v1 call is aborted and latches STOP; after the latch every mutating Auth request is aborted; read-only GET (incl. extra GET user) continues and is reported. checkAuthHttp still verifies the counts after the run; once STOP is latched the same route also aborts every later non-read (non GET/HEAD/OPTIONS) application request, e.g. goal-confirm or submit server-action POSTs, before dispatch"
   },
   "material": {
     "chosen_article": "267ef969-2a3a-4dc9-b6b7-a85246df543f",
