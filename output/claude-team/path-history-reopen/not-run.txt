@@ -1,0 +1,2 @@
+fix2 (RECEIPT-LEARNING-CONTINUE-20261103): real Auth/DB/loadArticlePractice against Supabase NOT_RUN (loader doubled); page.tsx composition is SSR with mocked identity guard; Gate hide behaviour mounted with controlled auth source. CSS built with output/claude-team/login-submit-focus/build-css.mjs into a temp file (not committed).
+fix1: no screenshots (UI unchanged, existing failed alert).

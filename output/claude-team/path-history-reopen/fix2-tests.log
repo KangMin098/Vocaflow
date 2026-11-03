@@ -1,0 +1,18 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+◇ injected env (0) from ..\..\.env.local // tip: ⌘ enable debugging { debug: true }
+◇ injected env (0) from .env.local // tip: ◈ encrypted .env [www.dotenvx.com]
+
+[7m[1m[36m RUN [39m[22m[27m [36mv1.6.1[39m [90mD:/workspace/vocaflow-path-history-reopen/apps/web[39m
+
+ [32m✓[39m src/lib/learner/__tests__/article-feedback-receipt.test.ts [2m ([22m[2m77 tests[22m [2m|[22m [33m6 skipped[39m[2m)[22m[90m 190[2mms[22m[39m
+ [32m✓[39m src/components/practice/__tests__/article-receipt-link.mounted.test.tsx [2m ([22m[2m10 tests[22m [2m|[22m [33m1 skipped[39m[2m)[22m[33m 37344[2mms[22m[39m
+ [32m✓[39m src/app/(main)/practice/__tests__/practice-attempt-history.test.tsx [2m ([22m[2m14 tests[22m [2m|[22m [33m2 skipped[39m[2m)[22m[33m 379[2mms[22m[39m
+ [32m✓[39m src/app/(main)/practice/receipt/__tests__/receipt-continue.mounted.test.tsx [2m ([22m[2m3 tests[22m[2m)[22m[33m 13851[2mms[22m[39m
+ [32m✓[39m src/app/(main)/practice/receipt/__tests__/receipt-continue.test.tsx [2m ([22m[2m9 tests[22m[2m)[22m[90m 68[2mms[22m[39m
+ [32m✓[39m src/app/(main)/practice/receipt/__tests__/receipt-viewer-gate.mounted.test.tsx [2m ([22m[2m5 tests[22m[2m)[22m[33m 24097[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m6 passed[39m[22m[90m (6)[39m
+[2m      Tests [22m [1m[32m109 passed[39m[22m[2m | [22m[33m9 skipped[39m[90m (118)[39m
+[2m   Start at [22m 16:09:56
+[2m   Duration [22m 100.84s[2m (transform 9.42s, setup 0ms, collect 16.39s, tests 75.93s, environment 2ms, prepare 2.89s)[22m
+
