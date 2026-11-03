@@ -16,7 +16,7 @@
 'use client'
 
 import { useState } from 'react'
-import { Compass, ChevronDown, Loader2 } from 'lucide-react'
+import { Compass, ChevronDown, Loader2, RotateCcw } from 'lucide-react'
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { createClient } from '@/lib/supabase/client'
 
@@ -30,25 +30,33 @@ export function BookSupportVocabPanel({ bookId }: { bookId: string }) {
   const [open, setOpen] = useState(false)
   const [rows, setRows] = useState<SupportWord[] | null>(null)
   const [loading, setLoading] = useState(false)
+  // T-0465 — 조회 실패는 「고유 어휘가 없어요」가 아니다. rows 는 성공했을 때만 채운다(실패를 빈 배열로 캐시하지 않는다).
+  const [failed, setFailed] = useState(false)
+
+  async function load() {
+    setLoading(true)
+    setFailed(false)
+    try {
+      // database.ts 재생성 전이라 신규 RPC 가 타입에 없음 — 코드베이스 관례대로 loose client.
+      const sb = createClient() as unknown as SupabaseClient
+      const { data, error } = await sb.rpc('list_book_support_vocab', {
+        p_book_id: bookId,
+        p_limit: 60,
+      })
+      if (error) setFailed(true)
+      else setRows((data ?? []) as unknown as SupportWord[])
+    } catch {
+      setFailed(true)
+    } finally {
+      setLoading(false)
+    }
+  }
 
   async function toggle() {
     const next = !open
     setOpen(next)
     if (!next || rows || loading) return
-    setLoading(true)
-    try {
-      // database.ts 재생성 전이라 신규 RPC 가 타입에 없음 — 코드베이스 관례대로 loose client.
-      const sb = createClient() as unknown as SupabaseClient
-      const { data } = await sb.rpc('list_book_support_vocab', {
-        p_book_id: bookId,
-        p_limit: 60,
-      })
-      setRows((data ?? []) as unknown as SupportWord[])
-    } catch {
-      setRows([])
-    } finally {
-      setLoading(false)
-    }
+    await load()
   }
 
   // 열기 전에는 건수를 모른다 — 0건인 책에서도 헤더는 뜬다. 열어서 0이면 그 사실을 말한다.
@@ -92,7 +100,21 @@ export function BookSupportVocabPanel({ bookId }: { bookId: string }) {
               불러오는 중이에요
             </p>
           )}
-          {!loading && rows?.length === 0 && (
+          {!loading && failed && (
+            <div role="status" className="flex flex-wrap items-center justify-between gap-3">
+              <p className="break-keep font-body text-[12px] leading-relaxed text-[var(--t2)]">
+                이 책의 말을 불러오지 못했어요 — 없다는 뜻은 아니에요.
+              </p>
+              <button
+                type="button"
+                onClick={() => void load()}
+                className="inline-flex min-h-[44px] items-center gap-1.5 rounded-[var(--r-md)] border border-[var(--bd)] bg-[var(--bg2)] px-4 font-display text-[12px] font-[700] text-[var(--t1)] transition-colors hover:border-[var(--p)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--p)]"
+              >
+                <RotateCcw size={13} aria-hidden /> 다시 불러오기
+              </button>
+            </div>
+          )}
+          {!loading && !failed && rows?.length === 0 && (
             <p className="font-body text-[12px] leading-relaxed text-[var(--t2)]">
               이 책에는 따로 안내할 고유 어휘가 없어요.
             </p>
