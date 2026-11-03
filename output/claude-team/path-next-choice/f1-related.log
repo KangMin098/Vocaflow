@@ -1,0 +1,17 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+◇ injected env (0) from ..\..\.env.local // tip: ◈ secrets for agents [www.dotenvx.com]
+◇ injected env (0) from .env.local // tip: ⌘ override existing { override: true }
+
+[7m[1m[36m RUN [39m[22m[27m [36mv1.6.1[39m [90mD:/workspace/vocaflow-path-next-choice/apps/web[39m
+
+ [32m✓[39m src/lib/learner/__tests__/wayfinder.test.ts [2m ([22m[2m31 tests[22m[2m)[22m[90m 60[2mms[22m[39m
+ [32m✓[39m src/components/layout/__tests__/compass-ribbon.test.tsx [2m ([22m[2m13 tests[22m[2m)[22m[90m 28[2mms[22m[39m
+ [32m✓[39m src/components/hub/portal/__tests__/product-frame.test.tsx [2m ([22m[2m9 tests[22m[2m)[22m[90m 111[2mms[22m[39m
+ [32m✓[39m src/components/hub/portal/__tests__/kpi-activity-unavailable.test.tsx [2m ([22m[2m4 tests[22m[2m)[22m[90m 43[2mms[22m[39m
+ [32m✓[39m src/lib/learner/__tests__/wayfinder-unavailable.test.ts [2m ([22m[2m3 tests[22m[2m)[22m[90m 9[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m5 passed[39m[22m[90m (5)[39m
+[2m      Tests [22m [1m[32m60 passed[39m[22m[90m (60)[39m
+[2m   Start at [22m 15:52:30
+[2m   Duration [22m 8.01s[2m (transform 872ms, setup 1ms, collect 2.98s, tests 251ms, environment 2ms, prepare 1.87s)[22m
+

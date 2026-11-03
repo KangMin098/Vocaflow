@@ -98,6 +98,7 @@ export function CompassRibbon({ data }: CompassRibbonProps) {
         ? buildWayfinder({
             blocks: data.blocks,
             isDiagnosed: data.isDiagnosed,
+            unavailable: data.unavailable,
             pathname,
             reach: data.reach,
             forecast: data.forecast,

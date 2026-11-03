@@ -177,6 +177,10 @@ export interface WayfinderInput {
   /** 오늘의 5블록. 미진단·처방 실패면 빈 배열 */
   blocks: readonly WayfinderBlock[]
   isDiagnosed: boolean
+  /**
+   * 처방 계산 실패 — 이때의 빈 블록은 「진단 전」이 아니다. 진단된 학습자를 진단으로 다시 보내지 않는다.
+   */
+  unavailable?: boolean
   pathname: string
   reach: LevelReach
   forecast: MemoryForecast
@@ -208,7 +212,17 @@ export function buildWayfinder(input: WayfinderInput): WayfinderModel {
   let phase: WayfinderPhase
   let now: WayfinderNow
 
-  if (!input.isDiagnosed || input.blocks.length === 0) {
+  if (input.isDiagnosed && input.unavailable) {
+    // 진단됐지만 오늘 처방을 못 냈다 — 「진단 시작」은 거짓 방향이다. 실패를 말하고, 처방 없이도 되는 읽기로 잇는다.
+    //   단계가 없으므로 레일은 그리지 않는다(steps.length 가드). 국면은 시작 전(ready).
+    phase = 'ready'
+    now = {
+      kicker: '지금',
+      headline: '오늘 할 일을 지금은 불러오지 못했어요 — 읽을 글을 골라 이어 가요',
+      cta: '읽을 글 고르기',
+      href: '/library/scripts',
+    }
+  } else if (!input.isDiagnosed || input.blocks.length === 0) {
     phase = 'undiagnosed'
     now = diagnosticStep(input.reach, input.counts.fresh)
   } else if (total === 0) {

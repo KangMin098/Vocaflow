@@ -1,0 +1,14 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+◇ injected env (0) from ..\..\.env.local // tip: ⌘ enable debugging { debug: true }
+◇ injected env (0) from .env.local // tip: ⌘ override existing { override: true }
+
+[7m[1m[36m RUN [39m[22m[27m [36mv1.6.1[39m [90mD:/workspace/vocaflow-path-next-choice/apps/web[39m
+
+ [32m✓[39m src/lib/learner/__tests__/wayfinder.test.ts [2m ([22m[2m31 tests[22m[2m)[22m[90m 52[2mms[22m[39m
+ [32m✓[39m src/lib/learner/__tests__/wayfinder-unavailable.test.ts [2m ([22m[2m3 tests[22m[2m)[22m[90m 7[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m2 passed[39m[22m[90m (2)[39m
+[2m      Tests [22m [1m[32m34 passed[39m[22m[90m (34)[39m
+[2m   Start at [22m 15:52:16
+[2m   Duration [22m 3.05s[2m (transform 167ms, setup 0ms, collect 240ms, tests 59ms, environment 1ms, prepare 695ms)[22m
+

@@ -1,0 +1,30 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+◇ injected env (0) from ..\..\.env.local // tip: ⌘ override existing { override: true }
+◇ injected env (0) from .env.local // tip: ◈ encrypted .env [www.dotenvx.com]
+
+[7m[1m[36m RUN [39m[22m[27m [36mv1.6.1[39m [90mD:/workspace/vocaflow-path-next-choice/apps/web[39m
+
+ [33m❯[39m src/lib/learner/__tests__/wayfinder-unavailable.test.ts [2m ([22m[2m3 tests[22m [2m|[22m [31m1 failed[39m[2m)[22m[90m 33[2mms[22m[39m
+[31m   [33m❯[31m src/lib/learner/__tests__/wayfinder-unavailable.test.ts[2m > [22m처방 실패(unavailable) · 진단됨 → 진단으로 보내지 않는다[2m > [22m국면은 미진단이 아니고, 지금은 진단 시작이 아니며, 실패를 말하고 읽을거리로 잇는다[39m
+[31m     → expected 'undiagnosed' not to be 'undiagnosed' // Object.is equality[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[1m[7m Failed Tests 1 [27m[22m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/lib/learner/__tests__/wayfinder-unavailable.test.ts[2m > [22m처방 실패(unavailable) · 진단됨 → 진단으로 보내지 않는다[2m > [22m국면은 미진단이 아니고, 지금은 진단 시작이 아니며, 실패를 말하고 읽을거리로 잇는다
+[31m[1mAssertionError[22m: expected 'undiagnosed' not to be 'undiagnosed' // Object.is equality[39m
+[36m [2m❯[22m src/lib/learner/__tests__/wayfinder-unavailable.test.ts:[2m32:25[22m[39m
+    [90m 30| [39m  [34mit[39m([32m'국면은 미진단이 아니고, 지금은 진단 시작이 아니며, 실패를 말하고[39m…
+    [90m 31| [39m    [35mconst[39m m [33m=[39m [34mbuildWayfinder[39m([34minput[39m({ unavailable[33m:[39m [35mtrue[39m }))
+    [90m 32| [39m    [34mexpect[39m(m[33m.[39mphase)[33m.[39mnot[33m.[39m[34mtoBe[39m([32m'undiagnosed'[39m)
+    [90m   | [39m                        [31m^[39m
+    [90m 33| [39m    [34mexpect[39m(m[33m.[39mnow[33m.[39mhref)[33m.[39mnot[33m.[39m[34mtoBe[39m([32m'/diagnostic'[39m)
+    [90m 34| [39m    [34mexpect[39m(m[33m.[39mnow[33m.[39mcta)[33m.[39mnot[33m.[39m[34mtoContain[39m([32m'진단'[39m)
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯[22m[39m
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m2 passed[39m[22m[90m (3)[39m
+[2m   Start at [22m 15:51:58
+[2m   Duration [22m 2.28s[2m (transform 99ms, setup 0ms, collect 114ms, tests 33ms, environment 0ms, prepare 248ms)[22m
+
+exit=1
