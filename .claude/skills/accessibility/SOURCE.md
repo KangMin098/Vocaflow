@@ -28,6 +28,10 @@
 - **Not approved:** activation, invocation (`/accessibility` or the Skill tool), use in development TASKs, A/B experiments, any ECC-wide install.
 - Runtime effect of the frontmatter in a live session: UNKNOWN / NOT_RUN until there is a read-only catalog or loader observation.
 
+## Repository tracking exception
+
+`.gitignore` ignores `.claude/skills/*` (DD-07: third-party skills stay untracked). These three files are tracked as a **deliberate DD-07 exception approved by the user for these 3 files only**, added by exact path with `git add -f`; `.gitignore` itself is unchanged.
+
 ## Rollback (non-destructive)
 
 Scope is exactly these three files and their folder:

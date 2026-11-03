@@ -31,9 +31,10 @@ Adapted from ECC `skills/accessibility` (MIT, see `LICENSE` and `SOURCE.md`). We
   - **2.4.7 Focus Visible (AA)** — a focus indicator is visible;
   - **2.4.11 Focus Not Obscured (Minimum) (AA)** — the focused element is not fully hidden by sticky headers, overlays or session frames;
   - **2.4.13 Focus Appearance (AAA)** — indicator size/contrast; treat as a target, not a claimed level.
-  Single-pointer alternative for drag (2.5.7). Global key shortcuts must not fire on modifier combinations, IME composition or auto-repeat, and must not steal keys from focused native controls.
+  Single-pointer alternative for drag (2.5.7). Global key shortcuts follow the screen's documented key/modifier contract (a documented Ctrl/Alt shortcut is valid; an undocumented modifier combination must not trigger the plain-key action), ignore IME composition, and leave keys to focused native controls.
 - **Understandable:** errors described in text with a correction hint (3.3.1 / 3.3.3); consistent navigation; no redundant re-entry (3.3.7).
-- **Robust:** native elements first (`button`, `a`, `input`, `select`, `dialog`); correct name / role / state (`aria-expanded`, `aria-pressed`, `aria-busy`, `aria-disabled`, 4.1.2); status changes in a live region (`role="status"` / `role="alert"`, 4.1.3). Prefer `aria-disabled` over `disabled` when focus must stay on the control during a pending action.
+- **Robust:** native elements first (`button`, `a`, `input`, `select`, `dialog`); correct name / role / state (`aria-expanded`, `aria-pressed`, `aria-busy`, `aria-disabled`, 4.1.2); status changes in a live region (`role="status"` / `role="alert"`, 4.1.3). Prefer `aria-disabled` over `disabled` when focus must stay on the control during a pending action — `aria-disabled` does **not** block events, so the real action guard and duplicate-submit guard must still be enforced in code.
+- **Project invariant:** labels, hidden text and live regions must not reveal answers or review evidence early, and accessibility changes must not change grading, learning records, FSRS or auth.
 - **Dialogs / menus:** focus moves in on open, is contained while open, `Escape` or a close button exits, and focus returns to the trigger on close.
 
 ## 3. How to verify — keep three levels separate
