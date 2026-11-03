@@ -54,8 +54,9 @@ export default async function SpellForgePlayPage({ searchParams }: PageProps) {
   let identityUnknown = false
   try {
     const { data, error } = await client.auth.getUser()
-    user = data.user ?? null
-    identityUnknown = !user && !!error && error.name !== 'AuthSessionMissingError'
+    // 세션 없음이 아닌 오류는 함께 온 user 가 있어도 「모름」 — user 를 믿기 전에 판정하고 다른 조회를 하지 않는다(T-0486)
+    identityUnknown = !!error && error.name !== 'AuthSessionMissingError'
+    user = identityUnknown ? null : (data.user ?? null)
   } catch {
     identityUnknown = true
   }

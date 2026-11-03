@@ -1,0 +1,57 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+◇ injected env (0) from ..\..\.env.local // tip: ⌘ multiple files { path: ['.env.local', '.env'] }
+◇ injected env (0) from .env.local // tip: ⌘ override existing { override: true }
+
+[7m[1m[36m RUN [39m[22m[27m [36mv1.6.1[39m [90mD:/workspace/vocaflow-spellforge-identity/apps/web[39m
+
+ [33m❯[39m src/app/(main)/spellforge/play/__tests__/identity-co-user.test.tsx [2m ([22m[2m5 tests[22m [2m|[22m [31m2 failed[39m[2m)[22m[90m 25[2mms[22m[39m
+[31m   [33m❯[31m src/app/(main)/spellforge/play/__tests__/identity-co-user.test.tsx[2m > [22mSpellForge play — user 와 Auth 오류가 함께 와도 신원 확인 불가 (T-0486)[2m > [22m(a) 일반 진입 · user+AuthApiError → 계정 확인 불가 안내 · 큐 조회 0 · 세션 없음[39m
+[31m     → expected '<div data-testid="session">내 단어장<!-- …' to contain '지금 확인하지 못했어요'[39m
+[31m   [33m❯[31m src/app/(main)/spellforge/play/__tests__/identity-co-user.test.tsx[2m > [22mSpellForge play — user 와 Auth 오류가 함께 와도 신원 확인 불가 (T-0486)[2m > [22m(b) 범위 진입 ?set=s1 · user+AuthApiError → 조회 불가 안내 · 범위 조회 0 · 세션 없음[39m
+[31m     → expected '<div data-testid="session">Set<!-- --…' to contain '이 자료의 단어를 지금 불러오지 못했어요'[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[1m[7m Failed Tests 2 [27m[22m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/app/(main)/spellforge/play/__tests__/identity-co-user.test.tsx[2m > [22mSpellForge play — user 와 Auth 오류가 함께 와도 신원 확인 불가 (T-0486)[2m > [22m(a) 일반 진입 · user+AuthApiError → 계정 확인 불가 안내 · 큐 조회 0 · 세션 없음
+[31m[1mAssertionError[22m: expected '<div data-testid="session">내 단어장<!-- …' to contain '지금 확인하지 못했어요'[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 지금 확인하지 못했어요[39m
+[31m+ <div data-testid="session">내 단어장<!-- -->:<!-- -->1</div>[39m
+
+[36m [2m❯[22m src/app/(main)/spellforge/play/__tests__/identity-co-user.test.tsx:[2m68:18[22m[39m
+    [90m 66| [39m    st[33m.[39mdue [33m=[39m [[33mW[39m]
+    [90m 67| [39m    [35mconst[39m html [33m=[39m [35mawait[39m [34mrender[39m({})
+    [90m 68| [39m    [34mexpect[39m(html)[33m.[39m[34mtoContain[39m([32m'지금 확인하지 못했어요'[39m)
+    [90m   | [39m                 [31m^[39m
+    [90m 69| [39m    [34mexpect[39m(html)[33m.[39mnot[33m.[39m[34mtoContain[39m([33mLOGIN[39m)
+    [90m 70| [39m    [34mexpect[39m(html)[33m.[39mnot[33m.[39m[34mtoContain[39m([33mEMPTY[39m)
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/app/(main)/spellforge/play/__tests__/identity-co-user.test.tsx[2m > [22mSpellForge play — user 와 Auth 오류가 함께 와도 신원 확인 불가 (T-0486)[2m > [22m(b) 범위 진입 ?set=s1 · user+AuthApiError → 조회 불가 안내 · 범위 조회 0 · 세션 없음
+[31m[1mAssertionError[22m: expected '<div data-testid="session">Set<!-- --…' to contain '이 자료의 단어를 지금 불러오지 못했어요'[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 이 자료의 단어를 지금 불러오지 못했어요[39m
+[31m+ <div data-testid="session">Set<!-- -->:<!-- -->1</div>[39m
+
+[36m [2m❯[22m src/app/(main)/spellforge/play/__tests__/identity-co-user.test.tsx:[2m79:18[22m[39m
+    [90m 77| [39m    st[33m.[39mscoped [33m=[39m { words[33m:[39m [[33mW[39m][33m,[39m title[33m:[39m [32m'Set'[39m }
+    [90m 78| [39m    [35mconst[39m html [33m=[39m [35mawait[39m [34mrender[39m({ [35mset[39m[33m:[39m [32m's1'[39m })
+    [90m 79| [39m    [34mexpect[39m(html)[33m.[39m[34mtoContain[39m([33mUNAVAILABLE[39m)
+    [90m   | [39m                 [31m^[39m
+    [90m 80| [39m    [34mexpect[39m(html)[33m.[39mnot[33m.[39m[34mtoContain[39m([32m'data-testid="session"'[39m)
+    [90m 81| [39m    [34mexpect[39m([34mhrefs[39m(html)[[34m0[39m])[33m.[39m[34mtoBe[39m([32m'/spellforge/play?set=s1'[39m)
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯[22m[39m
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m2 failed[39m[22m[2m | [22m[1m[32m3 passed[39m[22m[90m (5)[39m
+[2m   Start at [22m 19:27:52
+[2m   Duration [22m 1.76s[2m (transform 113ms, setup 0ms, collect 184ms, tests 25ms, environment 0ms, prepare 215ms)[22m
+
