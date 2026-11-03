@@ -1,0 +1,1 @@
+PC 1280/1440 capture NOT_RUN: no new visual element; the fix reuses the existing available:false state (pick controls hidden). Render composition is covered by shelf-auth-read.test.tsx (no login CTA, shelf still rendered).

@@ -1,0 +1,44 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+◇ injected env (0) from ..\..\.env.local // tip: ⌘ enable debugging { debug: true }
+◇ injected env (0) from .env.local // tip: ◈ encrypted .env [www.dotenvx.com]
+
+[7m[1m[36m RUN [39m[22m[27m [36mv1.6.1[39m [90mD:/workspace/vocaflow-textbook-auth/apps/web[39m
+
+ [32m✓[39m src/components/practice/__tests__/dcp-insert-proposed-context.test.tsx [2m ([22m[2m13 tests[22m[2m)[22m[90m 117[2mms[22m[39m
+ [32m✓[39m src/components/practice/__tests__/reviewed-choice-evidence-bridge.test.tsx [2m ([22m[2m13 tests[22m[2m)[22m[90m 55[2mms[22m[39m
+ [32m✓[39m src/components/practice/__tests__/article-completion-vocab.test.tsx [2m ([22m[2m9 tests[22m[2m)[22m[90m 54[2mms[22m[39m
+ [32m✓[39m src/components/practice/__tests__/feedback-focus.test.tsx [2m ([22m[2m11 tests[22m[2m)[22m[90m 6[2mms[22m[39m
+ [32m✓[39m src/components/practice/__tests__/article-practice-vocab-link.test.tsx [2m ([22m[2m10 tests[22m[2m)[22m[90m 240[2mms[22m[39m
+ [32m✓[39m src/components/practice/__tests__/textbook-practice-scope.test.tsx [2m ([22m[2m9 tests[22m[2m)[22m[90m 45[2mms[22m[39m
+ [32m✓[39m src/components/practice/__tests__/article-practice-bridge.test.tsx [2m ([22m[2m10 tests[22m[2m)[22m[90m 46[2mms[22m[39m
+ [32m✓[39m src/components/practice/__tests__/cause-record-failure.test.tsx [2m ([22m[2m10 tests[22m[2m)[22m[90m 20[2mms[22m[39m
+ [32m✓[39m src/app/__tests__/factory-map-return.test.tsx [2m ([22m[2m6 tests[22m[2m)[22m[90m 23[2mms[22m[39m
+ [32m✓[39m src/components/practice/__tests__/blank-context-player.test.tsx [2m ([22m[2m9 tests[22m[2m)[22m[90m 73[2mms[22m[39m
+ [32m✓[39m src/app/(main)/library/textbooks/[series]/[step]/practice/__tests__/reopen.test.tsx [2m ([22m[2m10 tests[22m[2m)[22m[90m 27[2mms[22m[39m
+ [32m✓[39m src/lib/learner/__tests__/textbook-practice-scope-loader.test.ts [2m ([22m[2m8 tests[22m[2m)[22m[90m 20[2mms[22m[39m
+ [32m✓[39m src/components/practice/__tests__/textbook-practice-bridge.test.tsx [2m ([22m[2m7 tests[22m[2m)[22m[90m 19[2mms[22m[39m
+ [32m✓[39m src/components/practice/__tests__/DcpRevisit.test.tsx [2m ([22m[2m6 tests[22m[2m)[22m[90m 22[2mms[22m[39m
+ [32m✓[39m src/components/practice/__tests__/dcp-next-choice.test.tsx [2m ([22m[2m6 tests[22m[2m)[22m[90m 43[2mms[22m[39m
+ [32m✓[39m src/lib/textfit/__tests__/reading-trial-telemetry.test.tsx [2m ([22m[2m6 tests[22m[2m)[22m[90m 27[2mms[22m[39m
+ [32m✓[39m src/lib/textfit/__tests__/reading-trial.test.tsx [2m ([22m[2m8 tests[22m[2m)[22m[90m 38[2mms[22m[39m
+ [32m✓[39m src/components/practice/__tests__/pre-evidence.test.tsx [2m ([22m[2m6 tests[22m[2m)[22m[90m 26[2mms[22m[39m
+ [32m✓[39m src/lib/textfit/__tests__/reading-trial-goal.test.tsx [2m ([22m[2m7 tests[22m[2m)[22m[90m 27[2mms[22m[39m
+ [32m✓[39m src/components/practice/__tests__/answering-reference.test.tsx [2m ([22m[2m9 tests[22m[2m)[22m[90m 47[2mms[22m[39m
+ [32m✓[39m src/components/practice/__tests__/revisit-pre-evidence.test.tsx [2m ([22m[2m6 tests[22m[2m)[22m[90m 48[2mms[22m[39m
+ [32m✓[39m src/components/practice/__tests__/dcp-reviewed-evidence.test.tsx [2m ([22m[2m7 tests[22m[2m)[22m[90m 29[2mms[22m[39m
+ [32m✓[39m src/app/(main)/library/textbooks/__tests__/shelf-auth-read.test.tsx [2m ([22m[2m5 tests[22m[2m)[22m[33m 459[2mms[22m[39m
+ [32m✓[39m src/components/practice/__tests__/revisit-reading.test.tsx [2m ([22m[2m4 tests[22m[2m)[22m[90m 28[2mms[22m[39m
+ [32m✓[39m src/components/csat/factory/__tests__/factory-dcp-runner.test.ts [2m ([22m[2m16 tests[22m[2m)[22m[90m 14[2mms[22m[39m
+ [32m✓[39m src/app/(main)/practice/article/[articleId]/__tests__/failure-return.test.tsx [2m ([22m[2m12 tests[22m[2m)[22m[90m 40[2mms[22m[39m
+ [32m✓[39m src/components/practice/__tests__/items-swap-restart.test.tsx [2m ([22m[2m7 tests[22m[2m)[22m[90m 7[2mms[22m[39m
+ [32m✓[39m src/lib/textbook/__tests__/my-shelf-auth-read.test.ts [2m ([22m[2m5 tests[22m[2m)[22m[90m 17[2mms[22m[39m
+ [32m✓[39m src/components/practice/__tests__/next-focus.test.tsx [2m ([22m[2m6 tests[22m[2m)[22m[90m 19[2mms[22m[39m
+ [32m✓[39m src/components/practice/__tests__/article-reading-reference.test.tsx [2m ([22m[2m5 tests[22m[2m)[22m[90m 48[2mms[22m[39m
+ [32m✓[39m src/components/practice/__tests__/DcpPlayer.test.tsx [2m ([22m[2m4 tests[22m[2m)[22m[90m 67[2mms[22m[39m
+ [32m✓[39m src/components/flashcard/__tests__/completion-next-reading.test.tsx [2m ([22m[2m2 tests[22m[2m)[22m[90m 25[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m32 passed[39m[22m[90m (32)[39m
+[2m      Tests [22m [1m[32m252 passed[39m[22m[90m (252)[39m
+[2m   Start at [22m 17:44:29
+[2m   Duration [22m 117.24s[2m (transform 72ms, setup 6ms, collect 36.48s, tests 1.78s, environment 10ms, prepare 15.91s)[22m
+

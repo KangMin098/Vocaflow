@@ -50,9 +50,18 @@ export interface MySelection {
  */
 export async function fetchMyTextbooks(seriesId = 'reading'): Promise<MySelection> {
   const client = await createClient()
-  const {
-    data: { user },
-  } = await client.auth.getUser()
+  // T-0434 — 신원을 읽지 못함(세션 없음 AuthSessionMissingError 외의 오류 · 거부)은 비로그인이 아니다.
+  //   「못 읽음」(available:false)으로 올린다 — 매대는 canPick=false 로 담기 · 로그인 단추를 모두 숨긴다
+  //   (TextbookShelf VolumeRow · ShelfControls 의 `canPick &&` 확인). 읽지 못한 로그인 상태를 주장하지 않으므로 signedIn:false.
+  //   담김 조회는 하지 않는다 · 자동 재시도 없음.
+  let user: { id: string } | null
+  try {
+    const { data, error } = await client.auth.getUser()
+    if (error && error.name !== 'AuthSessionMissingError') return { steps: [], available: false, signedIn: false }
+    user = data.user
+  } catch {
+    return { steps: [], available: false, signedIn: false }
+  }
   // 비로그인은 "고른 것이 없다" 가 맞다 — 다만 **담을 수 없는 이유가 다르다**.
   if (!user) return { steps: [], available: true, signedIn: false }
 
