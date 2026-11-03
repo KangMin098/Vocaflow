@@ -49,6 +49,8 @@ import {
 } from '@/lib/auth/validation'
 import { createClient } from '@/lib/supabase/client'
 
+const TERMS_ERROR_ID = 'signup-terms-error'
+
 function SignupForm() {
   const router = useRouter()
   const toast = useToast()
@@ -325,6 +327,7 @@ function SignupForm() {
             checked={agreeTerms}
             onChange={(e) => setAgreeTerms(e.target.checked)}
             error={!!termsError && !agreeTerms}
+            aria-describedby={termsError && !agreeTerms ? TERMS_ERROR_ID : undefined}
           />
           <Checkbox
             label={
@@ -344,6 +347,7 @@ function SignupForm() {
             checked={agreePrivacy}
             onChange={(e) => setAgreePrivacy(e.target.checked)}
             error={!!termsError && !agreePrivacy}
+            aria-describedby={termsError && !agreePrivacy ? TERMS_ERROR_ID : undefined}
           />
           <Checkbox
             label={<span className="font-body text-sm text-t2">마케팅 정보 수신 동의 (선택)</span>}
@@ -351,7 +355,8 @@ function SignupForm() {
             onChange={(e) => setAgreeMarketing(e.target.checked)}
           />
           {termsError && (
-            <p className="pt-s-1 font-display text-[11px] font-[600] tracking-[0.04em] text-error">
+            // 다른 필드 오류(FormField)와 같이 알리고, 체크하지 않은 필수 동의 상자에 이유로 잇는다(T-0455)
+            <p id={TERMS_ERROR_ID} role="alert" className="pt-s-1 font-display text-[11px] font-[600] tracking-[0.04em] text-error">
               {termsError}
             </p>
           )}
