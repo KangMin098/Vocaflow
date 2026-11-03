@@ -1,0 +1,27 @@
+{
+  "out": "receipt-v1_1-20261103012927-c9151d.json",
+  "precheck_pass": true,
+  "production_unchanged": true,
+  "case": {
+    "exit": 0,
+    "stopped_for": null,
+    "discovery": "OBSERVED_LISTED",
+    "skill_tool_calls_observed": 1,
+    "invocation": "INVOKED_OBSERVED (tool_result ok for accessibility tool_use id)",
+    "dispatch_tag_in_user_event": false,
+    "body_load": "LOADED_OBSERVED (tool_result ok, marker not seen)",
+    "block": "UNKNOWN",
+    "procedure": {
+      "codes_match_gold": true,
+      "min_target_px": 44,
+      "min_target_px_is_44": true,
+      "wcag_correct": true,
+      "verify_levels": [
+        "AUTOMATED",
+        "MANUAL_KEYBOARD_VISUAL"
+      ],
+      "attributable_to_skill": true
+    },
+    "turns": 3
+  }
+}

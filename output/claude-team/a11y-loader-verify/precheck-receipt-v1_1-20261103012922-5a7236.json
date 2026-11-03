@@ -1,0 +1,80 @@
+{
+  "schema": "t0522-loader-receipt/1.1",
+  "task": "T-0522",
+  "contract": "v1.1 (Root review T-0522-independent-20261103)",
+  "run_id": "20261103012922-5a7236",
+  "clone_root": {
+    "category": "os_tmpdir",
+    "name": "vocaflow-a11y-loader-20261103012922-5a7236",
+    "preserved": true
+  },
+  "production": {
+    "before": {
+      "at": "2026-11-03T01:29:22.366Z",
+      "head": "fc274af6aa4ffec68f4d0b2cd21aa58b62198dee",
+      "files": {
+        "SKILL.md": "fa765a4891523803f9bb9ec8f313248dfd0f593af270516fe57a7e42f70206e6",
+        "LICENSE": "326146379f01bb137c0a5d3c54770c1aa31076705c8b88a7f6b26a460f6221b2",
+        "SOURCE.md": "93d4ed75ac65c6c546f89bec8019992a28181aefe0bd9aec6ca0f38673b3dd73"
+      }
+    },
+    "after": {
+      "at": "2026-11-03T01:29:22.844Z",
+      "head": "fc274af6aa4ffec68f4d0b2cd21aa58b62198dee",
+      "files": {
+        "SKILL.md": "fa765a4891523803f9bb9ec8f313248dfd0f593af270516fe57a7e42f70206e6",
+        "LICENSE": "326146379f01bb137c0a5d3c54770c1aa31076705c8b88a7f6b26a460f6221b2",
+        "SOURCE.md": "93d4ed75ac65c6c546f89bec8019992a28181aefe0bd9aec6ca0f38673b3dd73"
+      }
+    },
+    "unchanged": true
+  },
+  "clone_files": {
+    "SKILL.md": "3066e2590db3753d6c9b6fcc2c636f263f6914328bccd55b9fc2ec90f8b5be41",
+    "LICENSE": "326146379f01bb137c0a5d3c54770c1aa31076705c8b88a7f6b26a460f6221b2",
+    "SOURCE.md": "93d4ed75ac65c6c546f89bec8019992a28181aefe0bd9aec6ca0f38673b3dd73"
+  },
+  "manual_only_diff": [
+    {
+      "line": 5,
+      "from": "user-invocable: false",
+      "to": "user-invocable: true"
+    }
+  ],
+  "precheck": {
+    "clone_tree_exact": true,
+    "manual_only_one_field": true,
+    "disable_model_invocation_kept": true,
+    "other_files_equal": true,
+    "prompt_has_no_threshold_digits": true,
+    "binary_sha256": "e896a9d8da519353a49bf69ca4a695ba7e09067752687c675b3969041e632d52",
+    "cli_version": "2.1.316",
+    "pass": true
+  },
+  "input_hashes": {
+    "fixture": "3135f67fd05f42c76831f5febeccc339ed4c120376c0e6a07931305bd0283368",
+    "prompt": "1f738a50a1ab47b71f022f133bdb102f37b75646c0e14382a5c59e3eaba86489",
+    "gold": "f66fca6373dd94214006ddeea9a64b380bca52f249f4d20ec31062518e04d8c5"
+  },
+  "cli_args_shape": [
+    "-p",
+    "--output-format",
+    "stream-json",
+    "--verbose",
+    "--setting-sources",
+    "project",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "<clone>/mcp-empty.json",
+    "--tools",
+    "Skill",
+    "--allowedTools",
+    "Skill(accessibility)",
+    "--permission-mode",
+    "dontAsk",
+    "--no-session-persistence",
+    "--max-budget-usd",
+    "1"
+  ],
+  "case": null
+}

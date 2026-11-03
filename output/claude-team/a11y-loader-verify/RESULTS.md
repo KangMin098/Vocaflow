@@ -45,3 +45,42 @@ D-AUTO and M-MANUAL both returned the gold codes, `min_px` 44 and correct WCAG l
 - `--no-session-persistence` covers CLI session files; provider-side operational metadata is out of scope.
 - 19 skills and 55 slash commands were listed even with `--setting-sources project` (built-in or plugin sources). Their names were not stored.
 - Production stays DORMANT. No activation, TASK use or A/B. T-0518, T-0519 and T-0520 files were not touched. No perf-store write was made; the receipt is a compatible sanitized input only.
+
+---
+
+# v1.1 — Root review corrections (T-0522-independent-20261103)
+
+R1 artifacts above and `receipt-20261103011140-94d737.json` are preserved unchanged. Their corrected reading is in `r1-corrected-interpretation.json`: missing marker or tool_use means **UNKNOWN**, not observed absence (F01).
+
+## Code changes (new files; R1 runner/projector kept for history)
+
+- `projector-v1_1.mjs`: positive invocation/load proof only from a Skill `tool_use` for `accessibility` whose **id** matches a `tool_result`. A title echoed by the assistant, or a title in the prompt, an error or the result text, is not proof. Absence gives `UNKNOWN`. `stopCheck()` decides stop reasons per event: unsafe tools, MCP present, non-Skill tool use, permission denial, unexpected load in a dormant clone.
+- `runner-v1_1.mjs`: kills the child **while streaming** as soon as a stop reason appears, stores only the closed reason code, and starts no further case (F03). Neutral output vocabulary; no 24/44 anywhere in the prompt outside the fixture (F02).
+- `v1_1.test.mjs` plus `privacy.test.mjs`: **11/11 pass** (`v1_1-tests.log`, exit 0). Coverage:
+  - hidden direct dispatch → UNKNOWN; missing marker → UNKNOWN; assistant/prompt/error title echo → not load;
+  - id-correlated ok / blocked / mismatched id;
+  - prompt has no threshold hint; per-event stop reasons;
+  - a fake child that emits an unsafe init and would run for 3 s is killed in under 2.5 s, its later output is never read, and only `unsafe_tools` is stored;
+  - v1.1 privacy canaries, including the raw tool_use id.
+
+## The one new case — M-SKILLTOOL (manual-only clone, run `20261103012927-c9151d`)
+
+Precheck PASS:
+- clone tree exact; only `user-invocable` flipped; `disable-model-invocation: true` kept; LICENSE and SOURCE.md equal;
+- prompt has no threshold digits; CLI 2.1.316, binary sha256 `e896a9d8…2d52`.
+
+Prompt: ordinary text, then `/accessibility`, then a request to invoke the Skill tool before auditing the synthetic snippet.
+
+| item | result |
+|---|---|
+| time (UTC) | 01:29:28 – 01:29:36, exit 0, no stop condition, 3 turns |
+| tools / MCP / permission | `[Skill]` only / 0 / `dontAsk`, 0 denials |
+| discovery | OBSERVED_LISTED |
+| invocation | **INVOKED_OBSERVED** — 1 Skill tool_use for `accessibility`, matching tool_result ok (error 0) |
+| body content | tool_result ok, but the body title marker was **not** seen in the tool_result. The result proves a successful Skill call; the body text itself is not exposed in the stream (content load = UNKNOWN) |
+| block | n/a (manual-only clone; the model-side Skill call succeeded on an explicit user request with `disable-model-invocation: true` kept) |
+| procedure | gold codes matched, `min_target_px` 44 with no hint in the input, WCAG 2.4.7 AA / 2.4.11 AA / 2.4.13 AAA correct, verify levels AUTOMATED + MANUAL_KEYBOARD_VISUAL |
+
+Interpretation limits: 44px also appears in general knowledge (WCAG 2.5.5 AAA, platform guidelines), so this is a finite observation consistent with the Skill. It is not proof that the Skill supplied the procedure, and not an effect claim. No browser, axe or screen reader was run.
+
+Production `fc274af6a` and the three files are unchanged before and after this run (same hashes as above). The clone root is preserved. No R1 session was rerun.

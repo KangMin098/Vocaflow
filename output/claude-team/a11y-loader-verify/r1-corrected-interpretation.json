@@ -1,0 +1,10 @@
+{
+  "schema": "t0522-r1-corrected/1",
+  "note": "Corrected reading of the preserved R1 receipt receipt-20261103011140-94d737.json (not rewritten). Per Root F01: absence of an observed marker or tool_use is UNKNOWN, not observed absence.",
+  "cases": {
+    "D-AUTO": { "discovery": "NOT_LISTED (hidden; not a loader failure)", "skill_tool_calls_observed": 0, "invocation": "UNKNOWN", "body_load": "UNKNOWN", "block": "UNKNOWN" },
+    "D-MANUAL": { "discovery": "NOT_LISTED", "skill_tool_calls_observed": 0, "invocation": "NOT_DISPATCHED_TO_MODEL_OBSERVED (result success, 0 turns, 0 tokens)", "body_load": "UNKNOWN", "block": "UNKNOWN (mechanism not exposed)" },
+    "M-MANUAL": { "discovery": "OBSERVED_LISTED", "skill_tool_calls_observed": 0, "invocation": "UNKNOWN (direct slash dispatch not exposed in the stream)", "body_load": "UNKNOWN", "block": "n/a" }
+  },
+  "procedure_smoke": "INCONCLUSIVE (R1 prompt code TARGET_SIZE_BELOW_44 leaked the threshold)"
+}
