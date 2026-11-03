@@ -31,6 +31,11 @@ function VerifyEmailInner() {
   const searchParams = useSearchParams()
   const [resending, setResending] = useState(false)
   const [resendCooldown, setResendCooldown] = useState(0)
+  /**
+   * 마지막 재발송 결과 — 화면에 남는다(T-0464). 토스트는 몇 초 뒤 사라져 실패를 놓치면 다시 알 길이 없었다.
+   * 다음 시도를 시작하면 지운다.
+   */
+  const [resendResult, setResendResult] = useState<{ kind: 'error' | 'sent'; message: string } | null>(null)
 
   // 가입 시 사용한 이메일 — /signup 에서 ?email=... 로 전달
   const email = searchParams.get('email') ?? ''
@@ -61,6 +66,7 @@ function VerifyEmailInner() {
     if (resendCooldown > 0 || resending || !canResend) return
 
     setResending(true)
+    setResendResult(null)
     try {
       const supabase = createClient()
       const origin = typeof window !== 'undefined' ? window.location.origin : ''
@@ -77,14 +83,19 @@ function VerifyEmailInner() {
       })
 
       if (error) {
-        toast.error(mapResendError(error.message))
+        const message = mapResendError(error.message)
+        setResendResult({ kind: 'error', message })
+        toast.error(message)
         return
       }
 
       setResendCooldown(60) // 60초 쿨다운
+      setResendResult({ kind: 'sent', message: '인증 메일을 다시 보냈습니다' })
       toast.success('인증 메일을 다시 보냈습니다')
     } catch (err) {
-      toast.error(mapResendError(err instanceof Error ? err.message : null))
+      const message = mapResendError(err instanceof Error ? err.message : null)
+      setResendResult({ kind: 'error', message })
+      toast.error(message)
     } finally {
       setResending(false)
     }
@@ -165,8 +176,9 @@ function VerifyEmailInner() {
         <button
           type="button"
           onClick={handleResend}
-          disabled={resending || resendCooldown > 0 || !canResend}
-          className={`flex h-11 w-full items-center justify-center gap-s-2 rounded-md border border-bd bg-bg font-display text-sm font-medium text-t1 transition-all duration-normal hover:border-t2 hover:bg-bg2 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60`}
+          // disabled 는 누른 버튼에서 키보드 초점을 빼앗는다(T-0464) — 막기는 handleResend 의 가드가 한다
+          aria-disabled={resending || resendCooldown > 0 || !canResend}
+          className={`flex h-11 w-full items-center justify-center gap-s-2 rounded-md border border-bd bg-bg font-display text-sm font-medium text-t1 transition-all duration-normal hover:border-t2 hover:bg-bg2 active:scale-[0.99] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--p)] aria-disabled:cursor-not-allowed aria-disabled:opacity-60`}
         >
           {resending ? (
             <>
@@ -184,6 +196,16 @@ function VerifyEmailInner() {
             </>
           )}
         </button>
+
+        {resendResult && (
+          <p
+            role={resendResult.kind === 'error' ? 'alert' : 'status'}
+            data-testid="verify-resend-result"
+            className={`break-keep text-center font-body text-xs ${resendResult.kind === 'error' ? 'text-error' : 'text-t2'}`}
+          >
+            {resendResult.message}
+          </p>
+        )}
 
         {/* 주소를 모르면 재발송할 대상이 없다 — 버튼만 죽여두지 말고 이유를 말한다 */}
         {!canResend && (
