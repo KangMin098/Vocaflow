@@ -85,3 +85,22 @@ test('privacy: v1.1 projection keeps no canary, path, key, raw session id or too
   const out = JSON.stringify(finalize(p))
   for (const bad of [C, P, 'someone', K, 'sk-ant', S, 'toolu_SECRETID', BODY_MARKER]) assert.equal(out.includes(bad), false, bad)
 })
+
+// v1.1 contract item 2(d): permission denial and an unexpected call in a dormant clone also stop the child mid-stream.
+for (const [name, first, reason, dormant] of [
+  ['permission denial', [{ type: 'system', subtype: 'init', tools: ['Skill'], mcp_servers: [] }, { type: 'result', subtype: 'success', permission_denials: [{}] }], STOP.PERMISSION_DENIAL, false],
+  ['unexpected call in dormant clone', [{ type: 'system', subtype: 'init', tools: ['Skill'], mcp_servers: [] }, { type: 'assistant', message: { content: [{ type: 'tool_use', id: 'tu_d', name: 'Skill', input: { skill: 'accessibility' } }] } }, { type: 'user', message: { content: [{ type: 'tool_result', tool_use_id: 'tu_d', content: 'ok' }] } }], STOP.UNEXPECTED_LOAD, true],
+]) {
+  test(`F03 runner kills the child mid-stream on ${name}`, async () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 't0522-fake-'))
+    const fake = path.join(dir, 'fake-child.mjs')
+    const marker = path.join(dir, 'reached-end')
+    const lines = first.map((e) => JSON.stringify(e)).join('\n') + '\n'
+    fs.writeFileSync(fake, `process.stdout.write(${JSON.stringify(lines)}); setTimeout(async () => { (await import('node:fs')).writeFileSync(${JSON.stringify(marker)}, 'x') }, 3000)`)
+    const t0 = Date.now()
+    const r = await runChild({ bin: process.execPath, args: [fake], cwd: dir, env: process.env, dormant, timeoutMs: 10_000 })
+    assert.equal(r.stopped_for, reason)
+    assert.ok(Date.now() - t0 < 2500)
+    assert.equal(fs.existsSync(marker), false)
+  })
+}

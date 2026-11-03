@@ -1,19 +1,21 @@
-✔ projection keeps no canary, path, key or raw session id (2.169ms)
-✔ projection still records the closed metadata it is meant to (2.1717ms)
-✔ stderr is classified, never stored (1.8527ms)
-✔ F01 hidden direct dispatch: a model turn with no tool_use is UNKNOWN, not "no call" (3.1921ms)
-✔ F01 missing marker is UNKNOWN, not absent (0.4423ms)
-✔ F01 assistant echoing the title, or the title in prompt/error, is not load proof (0.5409ms)
-✔ F01 positive proof only through the matching tool_use id → tool_result (1.1675ms)
-✔ F02 prompt carries no threshold hint (no 24/44 outside the fixture) and keeps neutral codes (0.4128ms)
-✔ F03 stop conditions are decided per event (0.4237ms)
-✔ F03 runner kills the child while streaming and keeps only the reason code (135.5624ms)
-✔ privacy: v1.1 projection keeps no canary, path, key, raw session id or tool_use id (0.7562ms)
-ℹ tests 11
+✔ projection keeps no canary, path, key or raw session id (1.8954ms)
+✔ projection still records the closed metadata it is meant to (1.7714ms)
+✔ stderr is classified, never stored (0.3163ms)
+✔ F01 hidden direct dispatch: a model turn with no tool_use is UNKNOWN, not "no call" (1.7154ms)
+✔ F01 missing marker is UNKNOWN, not absent (0.2031ms)
+✔ F01 assistant echoing the title, or the title in prompt/error, is not load proof (0.3222ms)
+✔ F01 positive proof only through the matching tool_use id → tool_result (0.5173ms)
+✔ F02 prompt carries no threshold hint (no 24/44 outside the fixture) and keeps neutral codes (0.1599ms)
+✔ F03 stop conditions are decided per event (0.253ms)
+✔ F03 runner kills the child while streaming and keeps only the reason code (101.607ms)
+✔ privacy: v1.1 projection keeps no canary, path, key, raw session id or tool_use id (0.5235ms)
+✔ F03 runner kills the child mid-stream on permission denial (70.3109ms)
+✔ F03 runner kills the child mid-stream on unexpected call in dormant clone (65.9837ms)
+ℹ tests 13
 ℹ suites 0
-ℹ pass 11
+ℹ pass 13
 ℹ fail 0
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 274.8393
+ℹ duration_ms 364.9939

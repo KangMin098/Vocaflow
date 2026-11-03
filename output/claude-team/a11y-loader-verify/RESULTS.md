@@ -84,3 +84,10 @@ Prompt: ordinary text, then `/accessibility`, then a request to invoke the Skill
 Interpretation limits: 44px also appears in general knowledge (WCAG 2.5.5 AAA, platform guidelines), so this is a finite observation consistent with the Skill. It is not proof that the Skill supplied the procedure, and not an effect claim. No browser, axe or screen reader was run.
 
 Production `fc274af6a` and the three files are unchanged before and after this run (same hashes as above). The clone root is preserved. No R1 session was rerun.
+
+## v1.1 contract (86a71c08) conformance note
+
+- The single permitted new case is `M-SKILLTOOL` above (run `20261103012927-c9151d`, committed in `a956b9b9`). It is **not** rerun. Total sessions: 3 (R1) + 1 (v1.1).
+- Item 2(d) regression extended: fake children that stream a permission denial, or an id-correlated successful accessibility call inside a dormant clone, are killed mid-stream (under 2.5 s, end marker never written). Local regressions now pass **13/13** (`v1_1-tests.log`, exit 0).
+- The input schema uses neutral codes and a `min_target_px` number with no example value. 44 and 24 do not appear in the input, code names, examples or schema; the gold answer exists only in the runner (`GOLD`) and is never sent.
+- Perf linkage: no perf-store write and no T-0518/T-0519 file change. The receipt is a sanitized metadata input. For T-0519-style attribution it gives an explicit run id, an opaque session hash and start/end times. Linking is not done (T-0518 is not integrated and T-0519 auto-attribution is design-only).
