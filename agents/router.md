@@ -1,6 +1,6 @@
 # 두 에이전트 라우팅 — Claude Code · Codex CLI
 
-2026-10-20 일반 개발 절차는 `D:/workspace/Vocaflow-AI-Control/config/dev-mode.json`의 `development_policy`를 따른다. 아래 교대·큐·worker 절차는 실제 협업을 선택했을 때만 사용한다. 단일 세션 일반 작업에는 등록·교대 양식·반대 AI 검토를 요구하지 않는다. DB·데이터 삭제 승인과 다른 작업자 변경 보존은 유지한다.
+일반 개발은 `D:/workspace/Vocaflow-AI-Control/config/dev-mode.json`의 `development_policy`와 `operating_mode: VF-DEV-FIRST`를 따른다. 아래 교대·큐·worker 절차는 실제 지속 분담 시에만 사용한다. 기존 Lead/owner는 한 기능을 구현·수정·검증·로컬 통합까지 연속 처리하고, Root는 목표·중요 설계·차단 의존성·고위험 수용에 집중한다. 단일 세션·일회성 읽기 전용 자문에 새 등록·교대 양식·반대 AI 검토를 요구하지 않는다. DB/SQL SHA·권리·공식 도구 권한·기존 등록 수용·Git 잠금·다른 작업 보호는 유지한다.
 
 > 어떤 일을 어느 에이전트에 보내는가, 한도에 걸리면 어떻게 넘기는가. 규칙 정본은 [AGENTS.md](../AGENTS.md),
 > 설계 결정은 [DECISIONS.md](./DECISIONS.md), 지시문 원문은 [docs/dual-agent-brief.md](../docs/dual-agent-brief.md).
@@ -37,17 +37,16 @@ node agents/scripts/lock.mjs release <agent>     # 끝나면 (이름·pid 가 �
 
 ## 3. 한도(limit) 폴백 — 5규칙
 
-1. **한도 메시지를 보면 즉시** 인수인계를 쓴다:
+1. **한도로 실제 담당자가 바뀔 때만** 기존 공식 경로에 최소 인수를 남긴다. 기존 `handoff.mjs`를 쓰는 경우:
    ```
    node agents/scripts/handoff.mjs claude codex \
      --done "…" --todo "…" --accept "…" --next "…" [--forbid "…"]
    node agents/scripts/lock.mjs release claude
    ```
-   출력 끝의 「받는 쪽 시작 명령」을 사용자에게 그대로 전달한다.
+   기존 수신 경로로 전달하고 실제 인수 여부를 한 번 확인한다. 사용자 수동 중계를 기본 절차로 삼지 않으며, 전달 실패는 수신 완료로 기록하지 않는다.
 2. 인수인계 필수 6항목: 브랜치 · 변경 파일 · 완료된 것 · **남은 것과 수용 기준** · 다음 한 동작 · 실행 금지 사항.
    `handoff.mjs --validate` 가 검사한다(비면 exit 1). 양식: [handoff.md](./handoff.md).
-3. 받는 쪽 첫 동작은 항상 같다 — 세션 시작 훅이 `.agent-handoff/latest.md` 요약을 주입하면
-   **수용 기준 재확인 → `handoff.mjs --verify` → `lock.mjs acquire <agent>` → `handoff.mjs --ack <agent>`**.
+3. 받는 쪽은 현재 Git·수용 기준·필수 승인·잠금을 확인하고 이어서 실행한다. 기존 공식 인수 기록이 있으면 verify/ACK를 중복하지 않는다. 잠금은 기존 소유권 절차로 한 번만 획득하며, 일반 작업의 세션 시작마다 인수 절차를 강제하지 않는다.
 4. 한도가 풀려도 **작업 중인 기능은 받은 쪽이 끝낸다.** 중간 재이관 금지.
 5. 정기 배치(리뷰·테스트 생성·문서 갱신)는 한도가 넉넉한 쪽에 몰아 예약하고, 대화형 한도는 남겨 둔다.
 
