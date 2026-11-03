@@ -1,0 +1,26 @@
+[
+  {
+    "width": 1280,
+    "statusVisible": true,
+    "role": "status",
+    "text": "도서 정보를 불러오지 못했어요 — 본문은 그대로 읽을 수 있어요.\n다시 열기",
+    "linkHeight": 44,
+    "focusedIsLink": true,
+    "focusVisible": true,
+    "ring": "rgb(255, 255, 255) 0px 0px 0px 2px, rgb(15, 37, 64) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+    "overflowX": 0,
+    "pageErrors": []
+  },
+  {
+    "width": 1440,
+    "statusVisible": true,
+    "role": "status",
+    "text": "도서 정보를 불러오지 못했어요 — 본문은 그대로 읽을 수 있어요.\n다시 열기",
+    "linkHeight": 44,
+    "focusedIsLink": true,
+    "focusVisible": true,
+    "ring": "rgb(255, 255, 255) 0px 0px 0px 2px, rgb(15, 37, 64) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+    "overflowX": 0,
+    "pageErrors": []
+  }
+]

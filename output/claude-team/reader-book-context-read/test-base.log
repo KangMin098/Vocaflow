@@ -1,0 +1,75 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+◇ injected env (0) from ..\..\.env.local // tip: ◈ secrets for agents [www.dotenvx.com]
+◇ injected env (0) from .env.local // tip: ⌘ override existing { override: true }
+
+[7m[1m[36m RUN [39m[22m[27m [36mv1.6.1[39m [90mD:/workspace/vocaflow-path-reader/apps/web[39m
+
+ [33m❯[39m src/app/(main)/text/[id]/__tests__/book-context-read-failure.test.tsx [2m ([22m[2m6 tests[22m [2m|[22m [31m4 failed[39m[2m)[22m[90m 57[2mms[22m[39m
+[31m   [33m❯[31m src/app/(main)/text/[id]/__tests__/book-context-read-failure.test.tsx[2m > [22m지문 layout — 도서 정보 읽기 실패는 독립 글이 아니다[2m > [22m도서 챕터 · library_books 오류 → 본문 유지 + role=status 안내 + 같은 주소 다시 열기[39m
+[31m     → expected '<p data-child="true">chapters=0 book=…' to match /<p role="status"[^>]*data-testid="boo…/[39m
+[31m   [33m❯[31m src/app/(main)/text/[id]/__tests__/book-context-read-failure.test.tsx[2m > [22m지문 layout — 도서 정보 읽기 실패는 독립 글이 아니다[2m > [22m도서 챕터 · 형제 챕터 오류 → 본문 유지 + role=status 안내 + 같은 주소 다시 열기[39m
+[31m     → expected '<p data-child="true">chapters=0 book=…' to match /<p role="status"[^>]*data-testid="boo…/[39m
+[31m   [33m❯[31m src/app/(main)/text/[id]/__tests__/book-context-read-failure.test.tsx[2m > [22m지문 layout — 도서 정보 읽기 실패는 독립 글이 아니다[2m > [22m도서 챕터 · 조회 거부(throw) → 본문 유지 + role=status 안내 + 같은 주소 다시 열기[39m
+[31m     → fetch failed[39m
+[31m   [33m❯[31m src/app/(main)/text/[id]/__tests__/book-context-read-failure.test.tsx[2m > [22m지문 layout — 도서 정보 읽기 실패는 독립 글이 아니다[2m > [22m내 책 그룹 · 형제 챕터 오류 → 같은 안내[39m
+[31m     → expected '<p data-child="true">chapters=0 book=…' to contain 'data-testid="book-context-unavailable"'[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[1m[7m Failed Tests 4 [27m[22m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/app/(main)/text/[id]/__tests__/book-context-read-failure.test.tsx[2m > [22m지문 layout — 도서 정보 읽기 실패는 독립 글이 아니다[2m > [22m도서 챕터 · library_books 오류 → 본문 유지 + role=status 안내 + 같은 주소 다시 열기
+[31m[1m[7m FAIL [27m[22m[39m src/app/(main)/text/[id]/__tests__/book-context-read-failure.test.tsx[2m > [22m지문 layout — 도서 정보 읽기 실패는 독립 글이 아니다[2m > [22m도서 챕터 · 형제 챕터 오류 → 본문 유지 + role=status 안내 + 같은 주소 다시 열기
+[31m[1mAssertionError[22m: expected '<p data-child="true">chapters=0 book=…' to match /<p role="status"[^>]*data-testid="boo…/[39m
+
+[32m- Expected:[39m 
+/<p role="status"[^>]*data-testid="book-context-unavailable"/
+
+[31m+ Received:[39m 
+"<p data-child=\"true\">chapters=0 book=none</p>"
+
+[36m [2m❯[22m src/app/(main)/text/[id]/__tests__/book-context-read-failure.test.tsx:[2m98:18[22m[39m
+    [90m 96| [39m    [35mconst[39m html [33m=[39m [35mawait[39m [34mrender[39m()
+    [90m 97| [39m    [34mexpect[39m(html)[33m.[39m[34mtoContain[39m([32m'data-child="true"'[39m) [90m// 본문(children)은 그[39m…
+    [90m 98| [39m    [34mexpect[39m(html)[33m.[39m[34mtoMatch[39m([36m/<p role="status"[^>]*data-testid="book-conte[39m…
+    [90m   | [39m                 [31m^[39m
+    [90m 99| [39m    [34mexpect[39m(html)[33m.[39m[34mtoContain[39m([32m'도서 정보를 불러오지 못했어요'[39m)
+    [90m100| [39m    [35mconst[39m a [33m=[39m [36m/<a[^>]*data-testid="book-context-reopen"[^>]*>/[39m[33m.[39m[34mexec[39m(ht…
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/app/(main)/text/[id]/__tests__/book-context-read-failure.test.tsx[2m > [22m지문 layout — 도서 정보 읽기 실패는 독립 글이 아니다[2m > [22m도서 챕터 · 조회 거부(throw) → 본문 유지 + role=status 안내 + 같은 주소 다시 열기
+[31m[1mError[22m: fetch failed[39m
+[36m [2m❯[22m settle src/app/(main)/text/[id]/__tests__/book-context-read-failure.test.tsx:[2m36:60[22m[39m
+    [90m 34| [39m}))
+    [90m 35| [39m
+    [90m 36| [39m[35mconst[39m settle [33m=[39m (o[33m:[39m [33mOut[39m) [33m=>[39m (o [33m===[39m [32m'throw'[39m [33m?[39m [33mPromise[39m[33m.[39m[34mreject[39m([35mnew[39m [33mError[39m([32m'[39m…
+    [90m   | [39m                                                           [31m^[39m
+    [90m 37| [39m
+    [90m 38| [39m[35mfunction[39m [34mbuilder[39m(table[33m:[39m string) {
+[90m [2m❯[22m Object.b.then src/app/(main)/text/[id]/__tests__/book-context-read-failure.test.tsx:[2m51:73[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/app/(main)/text/[id]/__tests__/book-context-read-failure.test.tsx[2m > [22m지문 layout — 도서 정보 읽기 실패는 독립 글이 아니다[2m > [22m내 책 그룹 · 형제 챕터 오류 → 같은 안내
+[31m[1mAssertionError[22m: expected '<p data-child="true">chapters=0 book=…' to contain 'data-testid="book-context-unavailable"'[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- data-testid="book-context-unavailable"[39m
+[31m+ <p data-child="true">chapters=0 book=none</p>[39m
+
+[36m [2m❯[22m src/app/(main)/text/[id]/__tests__/book-context-read-failure.test.tsx:[2m112:18[22m[39m
+    [90m110| [39m    st[33m.[39msiblings [33m=[39m [33mERR[39m
+    [90m111| [39m    [35mconst[39m html [33m=[39m [35mawait[39m [34mrender[39m()
+    [90m112| [39m    [34mexpect[39m(html)[33m.[39m[34mtoContain[39m([32m'data-testid="book-context-unavailable"'[39m)
+    [90m   | [39m                 [31m^[39m
+    [90m113| [39m    [34mexpect[39m(html)[33m.[39m[34mtoContain[39m([32m'data-child="true"'[39m)
+    [90m114| [39m  })
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯[22m[39m
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m4 failed[39m[22m[2m | [22m[1m[32m2 passed[39m[22m[90m (6)[39m
+[2m   Start at [22m 15:53:01
+[2m   Duration [22m 3.90s[2m (transform 890ms, setup 1ms, collect 1.75s, tests 57ms, environment 0ms, prepare 483ms)[22m
+

@@ -152,9 +152,16 @@ export default async function TextWorkspaceLayout({ children, params }: LayoutPr
   let articleSourceHref: string | null = null;
   // v06.53 — 그림책 페이지별 삽화 (StoryWeaver 등) — 현재 챕터에 노출
   let illustrations: BookIllustration[] | null = null;
+  // 도서 · 형제 챕터 읽기 실패 — 본문은 읽혔으니 그대로 보이고, 도서 정보만 못 불러왔다고 알린다.
+  //   예전에는 오류를 버려 챕터 목록 · 이전/다음 장 · 저자 · 낭독이 말없이 사라졌다(독립 글처럼 보였다).
+  let bookContextUnavailable = false;
 
   if (text?.library_book_id && text.chapter_idx != null) {
-    const [{ data: bookData }, { data: siblingsData }] = await Promise.all([
+    type Res = { data: unknown; error: unknown };
+    let bookRes: Res = { data: null, error: null };
+    let siblingsRes: Res = { data: null, error: null };
+    try {
+      [bookRes, siblingsRes] = (await Promise.all([
       client
         .from('library_books')
         .select('id, title, author, cefr_level, chapter_count, librivox_audio, illustrations, audio_url')
@@ -166,10 +173,14 @@ export default async function TextWorkspaceLayout({ children, params }: LayoutPr
         .eq('user_id', text.user_id)
         .eq('library_book_id', text.library_book_id)
         .order('chapter_idx', { ascending: true }),
-    ]);
+      ])) as [Res, Res];
+    } catch {
+      bookRes = { data: null, error: 'threw' };
+    }
+    if (bookRes.error || siblingsRes.error) bookContextUnavailable = true;
 
-    const book = bookData as BookRow | null;
-    const siblings = (siblingsData ?? []) as SiblingRow[];
+    const book = bookContextUnavailable ? null : (bookRes.data as BookRow | null);
+    const siblings = (bookContextUnavailable ? [] : (siblingsRes.data ?? [])) as SiblingRow[];
 
     if (book && siblings.length > 0) {
       bookContext = {
@@ -220,12 +231,19 @@ export default async function TextWorkspaceLayout({ children, params }: LayoutPr
   } else if (text?.user_book_group_id && text.chapter_idx != null) {
     // v06.34 — 사용자 직접 입력 책 그룹: library_books 메타 없음, 형제 chapters 만 fetch.
     //   첫 chapter 의 title/author 를 책 메타로 합성.
-    const { data: siblingsData } = await client
-      .from('texts')
-      .select('id, chapter_idx, chapter_title, status, title, author')
-      .eq('user_id', text.user_id)
-      .eq('user_book_group_id', text.user_book_group_id)
-      .order('chapter_idx', { ascending: true });
+    let siblingsData: unknown = null;
+    try {
+      const { data, error } = await client
+        .from('texts')
+        .select('id, chapter_idx, chapter_title, status, title, author')
+        .eq('user_id', text.user_id)
+        .eq('user_book_group_id', text.user_book_group_id)
+        .order('chapter_idx', { ascending: true });
+      if (error) bookContextUnavailable = true;
+      else siblingsData = data;
+    } catch {
+      bookContextUnavailable = true;
+    }
 
     const siblings = (siblingsData ?? []) as Array<
       SiblingRow & { title: string | null; author: string | null }
@@ -482,6 +500,23 @@ export default async function TextWorkspaceLayout({ children, params }: LayoutPr
   return (
     <TextContentProvider value={textContentValue}>
       <ReaderViewerGate ownerId={text.user_id} textId={text.id}>
+        {bookContextUnavailable && (
+          <p
+            role="status"
+            data-testid="book-context-unavailable"
+            className="mx-auto m-0 flex max-w-3xl flex-wrap items-center gap-x-3 gap-y-1 break-keep px-4 pt-2 font-body text-[12.5px] text-[var(--t2)]"
+          >
+            도서 정보를 불러오지 못했어요 — 본문은 그대로 읽을 수 있어요.
+            {/* 같은 주소를 다시 연다(쿼리 유지 · 자동 재시도 없음) */}
+            <a
+              href=""
+              data-testid="book-context-reopen"
+              className="inline-flex min-h-[44px] items-center rounded-[var(--r-sm)] px-2 font-display text-[12.5px] font-[600] text-[var(--t1)] underline underline-offset-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--p)] focus-visible:ring-offset-2"
+            >
+              다시 열기
+            </a>
+          </p>
+        )}
         {children}
       </ReaderViewerGate>
     </TextContentProvider>

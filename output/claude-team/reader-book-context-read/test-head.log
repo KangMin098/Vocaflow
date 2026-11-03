@@ -1,0 +1,36 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+◇ injected env (0) from ..\..\.env.local // tip: ⌁ auth for agents [www.vestauth.com]
+◇ injected env (0) from .env.local // tip: ⌘ multiple files { path: ['.env.local', '.env'] }
+
+[7m[1m[36m RUN [39m[22m[27m [36mv1.6.1[39m [90mD:/workspace/vocaflow-path-reader/apps/web[39m
+
+ [32m✓[39m src/app/(main)/text/[id]/__tests__/echo-read-failure.test.tsx [2m ([22m[2m13 tests[22m[2m)[22m[33m 18017[2mms[22m[39m
+ [32m✓[39m src/app/(main)/text/[id]/__tests__/bookmark-read-state.test.tsx [2m ([22m[2m5 tests[22m[2m)[22m[33m 15755[2mms[22m[39m
+ [32m✓[39m src/app/(main)/text/[id]/__tests__/layout-read-failure.test.tsx [2m ([22m[2m6 tests[22m [2m|[22m [33m1 skipped[39m[2m)[22m[90m 52[2mms[22m[39m
+ [32m✓[39m src/app/(main)/text/[id]/__tests__/book-context-read-failure.test.tsx [2m ([22m[2m7 tests[22m [2m|[22m [33m1 skipped[39m[2m)[22m[90m 54[2mms[22m[39m
+ [32m✓[39m src/app/(main)/text/[id]/__tests__/chapter-marker-paragraphs.test.ts [2m ([22m[2m7 tests[22m[2m)[22m[90m 35[2mms[22m[39m
+ [32m✓[39m src/app/(main)/text/[id]/__tests__/spellforge-embedded-identity.test.tsx [2m ([22m[2m3 tests[22m[2m)[22m[90m 183[2mms[22m[39m
+[90mstderr[2m | src/app/(main)/text/[id]/__tests__/reader-viewer-gate.test.tsx[2m > [22m[2m읽기 화면 · 계정 경계(ReaderViewerGate)[2m > [22m[2m같은 주인이면 본문(개인 단어)을 그린다[22m[39m
+Warning: useLayoutEffect does nothing on the server, because its effect cannot be encoded into the server renderer's output format. This will lead to a mismatch between the initial, non-hydrated UI and the intended UI. To avoid this, useLayoutEffect should only be used in components that render exclusively on the client. See https://reactjs.org/link/uselayouteffect-ssr for common fixes.
+    at RecallCard (D:\workspace\vocaflow-path-reader\apps\web\src\components\workspace\RecallCard.tsx:30:23)
+    at div
+    at WorkspacePage (D:\workspace\vocaflow-path-reader\apps\web\src\app\(main)\text\[id]\page.tsx:82:26)
+    at ReaderViewerGate (D:\workspace\vocaflow-path-reader\apps\web\src\app\(main)\text\[id]\reader-viewer-gate.tsx:13:3)
+    at TextContentProvider (D:\workspace\vocaflow-path-reader\apps\web\src\app\(main)\text\[id]\text-content-context.tsx:8:3)
+    at ToastProvider (D:\workspace\vocaflow-path-reader\apps\web\src\components\ui\Toast.tsx:19:26)
+Warning: useLayoutEffect does nothing on the server, because its effect cannot be encoded into the server renderer's output format. This will lead to a mismatch between the initial, non-hydrated UI and the intended UI. To avoid this, useLayoutEffect should only be used in components that render exclusively on the client. See https://reactjs.org/link/uselayouteffect-ssr for common fixes.
+    at SupportGloss (D:\workspace\vocaflow-path-reader\apps\web\src\components\workspace\SupportGloss.tsx:16:25)
+    at div
+    at WorkspacePage (D:\workspace\vocaflow-path-reader\apps\web\src\app\(main)\text\[id]\page.tsx:82:26)
+    at ReaderViewerGate (D:\workspace\vocaflow-path-reader\apps\web\src\app\(main)\text\[id]\reader-viewer-gate.tsx:13:3)
+    at TextContentProvider (D:\workspace\vocaflow-path-reader\apps\web\src\app\(main)\text\[id]\text-content-context.tsx:8:3)
+    at ToastProvider (D:\workspace\vocaflow-path-reader\apps\web\src\components\ui\Toast.tsx:19:26)
+
+ [32m✓[39m src/app/(main)/text/[id]/__tests__/reader-viewer-gate.test.tsx [2m ([22m[2m2 tests[22m[2m)[22m[90m 173[2mms[22m[39m
+ [32m✓[39m src/app/(main)/text/[id]/__tests__/article-practice-entry.test.tsx [2m ([22m[2m4 tests[22m[2m)[22m[90m 26[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m8 passed[39m[22m[90m (8)[39m
+[2m      Tests [22m [1m[32m45 passed[39m[22m[2m | [22m[33m2 skipped[39m[90m (47)[39m
+[2m   Start at [22m 15:57:19
+[2m   Duration [22m 116.80s[2m (transform 27.61s, setup 1ms, collect 67.89s, tests 34.30s, environment 7ms, prepare 6.70s)[22m
+
