@@ -1,0 +1,178 @@
+{
+  "state": "/arcade with vocabularies total head-count error (count null + error)",
+  "css": "globals.css compiled with tailwind.config.ts (temp copy, absolute design-tokens paths)",
+  "render_source": "real arcade/page.tsx via renderToStaticMarkup (CourseBoard/sections/daily real); Supabase server client doubled; next/image null",
+  "scope_note": "static SSR HTML in chromium (no hydration); live server/Auth NOT_RUN. Identity-error path is mostly masked by middleware (lead note); count-error/throw paths proven by unit tests.",
+  "visual_regression": "n/a as geometry — by design the CourseBoard is replaced by the note in the failure state (option A); claims compared base vs fixed instead (claims.*)",
+  "n_a": {
+    "navigation_progress": "n/a — single static status note; no multi-step flow.",
+    "design_acceptance": "n/a — failure-state note in token styling; option A approved by Lead as honest omission, not a redesign."
+  },
+  "results": {
+    "1280": {
+      "checks": {
+        "render": true,
+        "journey_interaction": true,
+        "states": true,
+        "accessibility": true,
+        "layout_pc": true,
+        "readability_hierarchy": true,
+        "design_system": true,
+        "page_errors": true
+      },
+      "measured": {
+        "render": {
+          "noteVisible": true,
+          "text": "내 단어 수를 지금 불러오지 못했어요 — 단어가 사라진 게 아니에요. 코스 추천은 다시 불러온 뒤에 보여 드려요.",
+          "dailyPresent": true,
+          "dailyMeta": "시작하면 내 단어를 다시 불러와요"
+        },
+        "states": {
+          "roleStatus": true,
+          "courseBoardAbsent": true,
+          "privateErrorShown": false
+        },
+        "accessibility": {
+          "linkHeight": 44,
+          "linkWidth": 116.578125,
+          "min44": true,
+          "focusVisible": true,
+          "outline": "solid 2px",
+          "ringVisible": true,
+          "isNativeAnchor": true
+        },
+        "layout_pc": {
+          "pageOverflowX": 0,
+          "noteOverflowX": 0,
+          "linkInsideNote": true
+        },
+        "readability_hierarchy": {
+          "fontPx": 13,
+          "wordBreak": "keep-all",
+          "notClipped": true,
+          "color": "rgba(26, 23, 20, 0.74)",
+          "tokenT2": "rgba(26, 23, 20, 0.74)"
+        },
+        "design_system": {
+          "border": "rgb(224, 219, 208)",
+          "tokenBd": "rgb(224, 219, 208)",
+          "bg": "rgb(251, 250, 246)",
+          "tokenBg": "rgb(251, 250, 246)",
+          "linkRadius": "2px",
+          "tokenRsm": "2px"
+        },
+        "noteBox": {
+          "x": 164,
+          "w": 952
+        },
+        "journey_interaction": {
+          "tabReachedReload": true,
+          "tabPresses": 6,
+          "href": "/arcade"
+        },
+        "pageErrors": []
+      },
+      "claims": {
+        "fixed_count_error": {
+          "wordCountClaim": false,
+          "tasteBadge": false,
+          "loginCta": false
+        },
+        "base_count_error": {
+          "wordCountClaim": true,
+          "tasteBadge": true,
+          "loginCta": false
+        },
+        "fixed_ok_300": {
+          "wordCountClaim": true,
+          "tasteBadge": false,
+          "loginCta": false
+        }
+      },
+      "pass": true
+    },
+    "1440": {
+      "checks": {
+        "render": true,
+        "journey_interaction": true,
+        "states": true,
+        "accessibility": true,
+        "layout_pc": true,
+        "readability_hierarchy": true,
+        "design_system": true,
+        "page_errors": true
+      },
+      "measured": {
+        "render": {
+          "noteVisible": true,
+          "text": "내 단어 수를 지금 불러오지 못했어요 — 단어가 사라진 게 아니에요. 코스 추천은 다시 불러온 뒤에 보여 드려요.",
+          "dailyPresent": true,
+          "dailyMeta": "시작하면 내 단어를 다시 불러와요"
+        },
+        "states": {
+          "roleStatus": true,
+          "courseBoardAbsent": true,
+          "privateErrorShown": false
+        },
+        "accessibility": {
+          "linkHeight": 44,
+          "linkWidth": 116.578125,
+          "min44": true,
+          "focusVisible": true,
+          "outline": "solid 2px",
+          "ringVisible": true,
+          "isNativeAnchor": true
+        },
+        "layout_pc": {
+          "pageOverflowX": 0,
+          "noteOverflowX": 0,
+          "linkInsideNote": true
+        },
+        "readability_hierarchy": {
+          "fontPx": 13,
+          "wordBreak": "keep-all",
+          "notClipped": true,
+          "color": "rgba(26, 23, 20, 0.74)",
+          "tokenT2": "rgba(26, 23, 20, 0.74)"
+        },
+        "design_system": {
+          "border": "rgb(224, 219, 208)",
+          "tokenBd": "rgb(224, 219, 208)",
+          "bg": "rgb(251, 250, 246)",
+          "tokenBg": "rgb(251, 250, 246)",
+          "linkRadius": "2px",
+          "tokenRsm": "2px"
+        },
+        "noteBox": {
+          "x": 244,
+          "w": 952
+        },
+        "journey_interaction": {
+          "tabReachedReload": true,
+          "tabPresses": 6,
+          "href": "/arcade"
+        },
+        "pageErrors": []
+      },
+      "claims": {
+        "fixed_count_error": {
+          "wordCountClaim": false,
+          "tasteBadge": false,
+          "loginCta": false
+        },
+        "base_count_error": {
+          "wordCountClaim": true,
+          "tasteBadge": true,
+          "loginCta": false
+        },
+        "fixed_ok_300": {
+          "wordCountClaim": true,
+          "tasteBadge": false,
+          "loginCta": false
+        }
+      },
+      "pass": true
+    }
+  },
+  "pass": true
+}

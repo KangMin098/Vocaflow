@@ -76,7 +76,14 @@ interface VocabStats {
    *    그 벽을 카드 19장 뒤에 숨기지 않고 한 곳에서 미리 말한다.
    */
   anonymous: boolean;
+  /**
+   * T-0473 — 단어 수를 읽지 못했다(신원 조회 오류 · 개수 조회 오류/null · 예외). 이때 total · dueNow 의 0 은
+   * 「단어 0개」가 아니라 「모름」이다 — 개수 · 로그인 권유 · 맛보기/복습 임박 배지 · 코스 판을 말하지 않는다.
+   */
+  unavailable: boolean;
 }
+
+const STATS_UNAVAILABLE: VocabStats = { total: 0, dueNow: 0, anonymous: false, unavailable: true };
 
 /** 내 단어 보유량 + 지금 복습 임박 수 — 추천 분기와 섹션 문구의 근거. */
 async function fetchVocabStats(): Promise<VocabStats> {
@@ -84,8 +91,11 @@ async function fetchVocabStats(): Promise<VocabStats> {
     const client = (await createClient()) as unknown as SupabaseClient;
     const {
       data: { user },
+      error: authError,
     } = await client.auth.getUser();
-    if (!user) return { total: 0, dueNow: 0, anonymous: true };
+    // 세션 없음만 확정 비로그인이다. 다른 신원 조회 오류는 「모름」
+    if (authError && authError.name !== 'AuthSessionMissingError') return STATS_UNAVAILABLE;
+    if (!user) return { total: 0, dueNow: 0, anonymous: true, unavailable: false };
 
     const nowIso = new Date().toISOString();
     const [totalRes, dueRes] = await Promise.all([
@@ -103,10 +113,12 @@ async function fetchVocabStats(): Promise<VocabStats> {
         .neq('meaning', '')
         .or(`next_review_at.is.null,next_review_at.lte.${nowIso}`),
     ]);
-    return { total: totalRes.count ?? 0, dueNow: dueRes.count ?? 0, anonymous: false };
+    // 개수 조회 오류 · null 은 0 이 아니다(AGENTS: count ?? 0 금지)
+    if (totalRes.error || dueRes.error || totalRes.count == null || dueRes.count == null) return STATS_UNAVAILABLE;
+    return { total: totalRes.count, dueNow: dueRes.count, anonymous: false, unavailable: false };
   } catch {
-    // 조회 실패는 "로그인 안 함" 이 아니다 — 벽을 세우지 말고 단어 0 으로만 취급한다.
-    return { total: 0, dueNow: 0, anonymous: false };
+    // 조회 실패는 "로그인 안 함"도 「단어 0개」도 아니다 — 모른다고 따로 알린다(T-0473)
+    return STATS_UNAVAILABLE;
   }
 }
 
@@ -238,6 +250,8 @@ export default async function ArcadePage({
         .join(' · ')
     : `내 복습 큐 · 단어 ${stats.total}개`;
   const daily = pickDailyGame(kstDayIndex(), stats.total);
+  // T-0473 — 내 단어 수를 몰라 코스 판(단어 N개 · N개 더 필요)을 그릴 수 없다. 자료 스코프는 자기 풀을 쓰므로 영향 없음.
+  const statsUnknown = stats.unavailable && !scope.active;
   // 같은 인지 루프를 공유하는 계열은 한 장으로 접힌다(중복 체감 제거).
   const sections = hubSections();
   const dailyTrack = HUB_TRACKS.find((t) => t.key === trackOf(daily.slug));
@@ -308,12 +322,31 @@ export default async function ArcadePage({
 
         {/* 코스 — "이 자료로는 이 순서로". 19장을 깔기 **전에** 답을 하나 준다.
             근거(자료별 신호·풀 크기 실측)는 lib/game/sets.ts 헤더에 있다. */}
-        <CourseBoard
-          catalogPresentation
-          resolved={resolved}
-          scope={{ ...scopedHref(scope) }}
-          resourceLabel={courseResourceLabel}
-        />
+        {statsUnknown ? (
+          <div
+            role="status"
+            data-testid="arcade-vocab-stats-unavailable"
+            className="flex flex-wrap items-center justify-between gap-3 rounded-[var(--r-md)] border border-[var(--bd)] bg-[var(--bg)] px-4 py-3"
+          >
+            <p className="m-0 break-keep font-body text-[13px] text-[var(--t2)]">
+              내 단어 수를 지금 불러오지 못했어요 — 단어가 사라진 게 아니에요. 코스 추천은 다시 불러온 뒤에 보여 드려요.
+            </p>
+            <a
+              href="/arcade"
+              data-testid="arcade-vocab-stats-reload"
+              className="inline-flex min-h-[44px] items-center rounded-[var(--r-sm)] border border-[var(--bd)] px-4 font-display text-[13px] font-[600] text-[var(--t1)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--p)]"
+            >
+              다시 불러오기
+            </a>
+          </div>
+        ) : (
+          <CourseBoard
+            catalogPresentation
+            resolved={resolved}
+            scope={{ ...scopedHref(scope) }}
+            resourceLabel={courseResourceLabel}
+          />
+        )}
 
         {/* ① Today's Experiment — 고르지 않아도 시작되는 기본값 */}
         <DailyPick
@@ -338,10 +371,10 @@ export default async function ArcadePage({
             desc={scope.active ? `${t.desc.split('. ')[0]}. 선택한 자료의 단어로 진행합니다.` : t.desc}
             items={sections[t.key]}
             gameCount={countHubGames(sections[t.key])}
-            badge={i === 0 ? (scope.active ? '자료 적용됨' : mineBadge(mineReady, stats)) : undefined}
+            badge={i === 0 ? (scope.active ? '자료 적용됨' : statsUnknown ? undefined : mineBadge(mineReady, stats)) : undefined}
             badgeTone={scope.active || mineReady ? 'live' : 'muted'}
             action={
-              i === 0 && !scope.active && !mineReady
+              i === 0 && !scope.active && !mineReady && !statsUnknown
                 ? // 로그인하지 않았으면 `/wordvault` 도 보호 라우트다 — 거기로 보내면 이름은
                   // "단어 모으러 가기" 인데 도착지는 로그인 폼이라 두 번 속는다.
                   // 로그인으로 바로 보내되 돌아올 곳(`next`)을 이 화면으로 둔다.
@@ -400,6 +433,8 @@ function dailyMeta(usesMyWords: boolean, s: VocabStats): string {
   // v07.8 — 이전 문구는 '큐레이션 콘텐츠 · 단어 없이 바로 시작' 이었다. 전 게임이 학습자
   // 단어를 쓰게 된 지금 "큐레이션 콘텐츠"는 거짓이다. 단어가 부족하면 맛보기로 degrade
   // 되고 그때는 FSRS 에 남지 않는다 — 그 사실을 숨기지 않는다.
+  // T-0473 — 단어 수를 모르면 개수도 맛보기 여부도 말하지 않는다
+  if (s.unavailable) return '시작하면 내 단어를 다시 불러와요';
   if (!usesMyWords) return '단어 없이 바로 시작 · 맛보기 단어로 진행(기록 안 됨)';
   return s.dueNow > 0
     ? `복습 임박한 내 단어 ${s.dueNow}개로 진행 · 기억 곡선 반영`

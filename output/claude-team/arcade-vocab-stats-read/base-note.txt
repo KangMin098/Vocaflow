@@ -1,0 +1,3 @@
+Base: bba2733c arcade/page.tsx (identical to e4c65896b; git diff --quiet exit 0).
+Base with a total-count error renders the CourseBoard empty claim "지금 이 자료에는 단어가 0개예요." and the 맛보기 badge (claims.base_count_error in pc-measurements.json).
+Design note (disclosed): the failure note uses the page-wide --bg/--bd tokens, so it renders as a light box inside the dark arcade scene; token-correct but visually distinct from the arcade surface. A dark-scene variant would need arcade CSS (not in scope).

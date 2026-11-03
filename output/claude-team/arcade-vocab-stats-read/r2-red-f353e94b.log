@@ -1,0 +1,345 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+◇ injected env (0) from ..\..\.env.local // tip: ⌁ auth for agents [www.vestauth.com]
+◇ injected env (0) from .env.local // tip: ⌘ suppress logs { quiet: true }
+
+[7m[1m[36m RUN [39m[22m[27m [36mv1.6.1[39m [90mD:/workspace/vocaflow-arcade-vocab-stats/apps/web[39m
+
+ [33m❯[39m src/app/(main)/arcade/__tests__/vocab-stats-unavailable.test.tsx [2m ([22m[2m8 tests[22m [2m|[22m [31m1 failed[39m[2m)[22m[33m 380[2mms[22m[39m
+[31m   [33m❯[31m src/app/(main)/arcade/__tests__/vocab-stats-unavailable.test.tsx[2m > [22m/arcade — 내 단어 수 조회 실패 (T-0473)[2m > [22m사용자 + 신원 오류(세션 없음 아님) → 개수를 읽지 않고 안내(실제 수 300 · 12 를 보이지 않음)[39m
+[31m     → expected '<div class="arc-scene arc-reference">…' to match /role="status"[^>]*data-testid="arcade…/[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[1m[7m Failed Tests 1 [27m[22m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/app/(main)/arcade/__tests__/vocab-stats-unavailable.test.tsx[2m > [22m/arcade — 내 단어 수 조회 실패 (T-0473)[2m > [22m사용자 + 신원 오류(세션 없음 아님) → 개수를 읽지 않고 안내(실제 수 300 · 12 를 보이지 않음)
+[31m[1mAssertionError[22m: expected '<div class="arc-scene arc-reference">…' to match /role="status"[^>]*data-testid="arcade…/[39m
+
+[32m- Expected:[39m 
+/role="status"[^>]*data-testid="arcade-vocab-stats-unavailable"/
+
+[31m+ Received:[39m 
+"<div class=\"arc-scene arc-reference\"><style>
+  /* ── 아트 디렉션 ───────────────────────────────────────────────
+     플랫폼(Reading Room — deep ink #0F2540 · paper #FBFAF6 · muted gold #B0843A,
+     Linear식 단일 액센트 5% 미만)과 접점을 유지한다. 앱의 **다크 테마 캔버스
+     (warm dark paper #181410)** 를 바닥으로 깔고 deep ink 를 한 겹 씌운 야간 실험실.
+     게임별 개성은 풀블리드 색면이 아니라 **잉크 베이스 위 24% 틴트 + 2px 액센트 엣지 + 마크**로,
+     금빛은 Today's Experiment 한 곳에만.
+     ───────────────────────────────────────────────────────────── */
+  .arc-scene {
+    position: relative; min-height: calc(100vh - 96px); width: auto; overflow: hidden; isolation: isolate;
+    margin: 12px clamp(12px, 2vw, 20px) 20px;
+    border-radius: 24px;
+    background:
+      radial-gradient(125% 85% at 14% -8%, #16283E 0%, transparent 54%),
+      radial-gradient(115% 95% at 102% 106%, #241C14 0%, transparent 50%),
+      linear-gradient(160deg, #13100C 0%, #181410 46%, #121821 100%);
+    font-family: var(--font-display, system-ui, sans-serif);
+  }
+  .arc-glow { position: absolute; inset: -25%; z-index: 0; pointer-events: none;
+    background:
+      radial-gradient(38% 40% at 26% 20%, rgba(176,132,58,.16), transparent 70%),
+      radial-gradient(44% 46% at 80% 78%, rgba(15,37,64,.42), transparent 70%);
+    animation: arc-drift 26s ease-in-out infinite alternate; }
+  .arc-grain { position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: .05; mix-blend-mode: overlay; background-image: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E\"); }
+  .arc-vig { position: absolute; inset: 0; z-index: 0; pointer-events: none; box-shadow: inset 0 0 220px 30px rgba(0,0,0,.5), inset 0 0 60px rgba(0,0,0,.25); border-radius: 24px; }
+
+  .arc-inner { position: relative; z-index: 1; max-width: 1040px; margin: 0 auto; padding: clamp(36px, 7vh, 76px) clamp(20px, 4vw, 44px) 56px; }
+  .arc-head { margin-bottom: clamp(24px, 4vh, 40px); }
+  .arc-eyebrow { margin: 0; font-family: var(--font-english, ui-monospace, monospace); font-size: 11px; font-weight: 700; letter-spacing: .28em; text-transform: uppercase; color: rgba(212,168,86,.78); }
+  .arc-title { margin: 10px 0 0; font-size: clamp(38px, 7vw, 60px); font-weight: 800; letter-spacing: -.015em; line-height: 1; color: #FBF3EC;
+    text-shadow: 0 2px 30px rgba(0,0,0,.4); }
+  .arc-sub { margin: 16px 0 0; max-width: 48ch; font-size: clamp(14px, 1.4vw, 16px); line-height: 1.6; color: rgba(240,234,224,.55); word-break: keep-all; }
+
+  .arc-meta { display: flex; flex-wrap: wrap; align-items: center; gap: clamp(14px, 3vw, 30px); margin: 0 0 clamp(14px, 2.5vh, 20px); padding: 16px 20px; border-radius: 16px;
+    background: linear-gradient(150deg, rgba(255,255,255,.07), rgba(255,255,255,.02)); border: 1px solid rgba(255,255,255,.12); box-shadow: inset 0 1px 0 rgba(255,255,255,.12); }
+  .arc-meta--ghost { min-height: 66px; }
+  .arc-meta-item { display: flex; flex-direction: column; gap: 4px; }
+  .arc-meta-num { font-size: 21px; font-weight: 800; color: #FBF3EC; font-variant-numeric: tabular-nums; letter-spacing: -.01em; display: inline-flex; align-items: baseline; gap: 4px; }
+  .arc-meta-flame { font-size: 17px; }
+  .arc-meta-lbl { font-family: var(--font-english, ui-monospace, monospace); font-size: 9.5px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: rgba(240,234,224,.55); display: flex; flex-direction: column; gap: 4px; }
+  .arc-meta-level { min-width: 128px; }
+  .arc-meta-goal { min-width: 158px; margin-left: auto; }
+  .arc-meta-rank { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border-radius: 999px; text-decoration: none;
+    font-family: var(--font-display, system-ui, sans-serif); font-size: 12px; font-weight: 700; letter-spacing: -.01em; white-space: nowrap;
+    color: rgba(240,234,224,.7); background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.16);
+    transition: color .15s var(--ease, ease), background-color .15s var(--ease, ease), border-color .15s var(--ease, ease), transform .12s var(--ease, ease); }
+  .arc-meta-rank:hover { color: #FBF3EC; background: rgba(255,255,255,.12); border-color: rgba(255,255,255,.28); }
+  .arc-meta-rank:active { transform: scale(.97); }
+  .arc-meta-rank:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(255,225,200,.45); }
+  @media (prefers-reduced-motion: reduce) { .arc-meta-rank { transition: none; } }
+  .arc-meta-music { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border-radius: 999px; cursor: pointer;
+    font-family: var(--font-display, system-ui, sans-serif); font-size: 12px; font-weight: 700; letter-spacing: -.01em; white-space: nowrap;
+    color: rgba(240,234,224,.7); background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.16);
+    transition: color .15s var(--ease, ease), background-color .15s var(--ease, ease), border-color .15s var(--ease, ease), transform .12s var(--ease, ease); }
+  .arc-meta-music:hover { color: #FBF3EC; background: rgba(255,255,255,.12); border-color: rgba(255,255,255,.28); }
+  .arc-meta-music:active { transform: scale(.97); }
+  .arc-meta-music:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(255,225,200,.45); }
+  .arc-meta-music[data-on=\"1\"] { color: #FFE0C4; background: rgba(255,184,132,.16); border-color: rgba(255,184,132,.4); }
+  @media (prefers-reduced-motion: reduce) { .arc-meta-music { transition: none; } }
+  .arc-meta-goal-total { font-size: 12px; font-weight: 700; color: rgba(240,234,224,.55); }
+  .arc-meta-goal[data-met=\"1\"] .arc-meta-num { color: #9BE8C0; }
+  .arc-meta-bar { display: block; height: 5px; border-radius: 999px; background: rgba(255,255,255,.14); overflow: hidden; margin-top: 3px; }
+  .arc-meta-bar--goal { width: 100%; }
+  .arc-meta-bar-fill { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, #FFB984, #F0A084); transition: width .5s cubic-bezier(.2,.8,.2,1); }
+  .arc-meta-goal[data-met=\"1\"] .arc-meta-bar-fill { background: linear-gradient(90deg, #7FE0A8, #9BE8C0); }
+
+  /* ── Lab Index — 구역 목차 ── */
+  .arc-index { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 clamp(20px, 3.5vh, 30px); }
+  .arc-index-link { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border-radius: 999px;
+    text-decoration: none; color: rgba(240,234,224,.7); background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.13);
+    transition: background-color .15s var(--ease, ease), color .15s var(--ease, ease), border-color .15s var(--ease, ease); }
+  .arc-index-link:hover { color: #FBF3EC; background: rgba(255,255,255,.11); border-color: rgba(255,255,255,.28); }
+  .arc-index-link:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(255,225,200,.45); }
+  .arc-index-name { font-size: 12.5px; font-weight: 700; letter-spacing: -.01em; }
+  .arc-index-num { font-family: var(--font-english, ui-monospace, monospace); font-size: 10.5px; font-weight: 800; font-variant-numeric: tabular-nums;
+    color: rgba(240,234,224,.55); background: rgba(0,0,0,.3); border-radius: 999px; padding: 4px 8px; }
+
+  /* ── ① Today's Experiment ── */
+  .arc-daily { margin: 0 0 clamp(30px, 5vh, 46px); scroll-margin-top: 20px; }
+  /* 이 화면의 유일한 시그니처 모먼트.
+     브랜드 규칙(gold 는 5% 미만, 보상·시그니처에만)에 따라 **여기서만** 금빛을 쓴다.
+     추천 게임의 무드색은 마크에만 남겨 \"오늘\"이라는 의미가 색을 이기게 한다. */
+  .arc-daily-card {
+    position: relative; overflow: hidden; isolation: isolate;
+    display: flex; align-items: center; gap: clamp(16px, 3vw, 26px);
+    padding: clamp(20px, 3vw, 28px) clamp(20px, 3vw, 30px);
+    border-radius: 22px; text-decoration: none; color: #F7F0E4;
+    background:
+      radial-gradient(120% 160% at 0% 0%, rgba(176,132,58,.30) 0%, transparent 58%),
+      linear-gradient(122deg, #1F1710 0%, #171E2B 100%);
+    border: 1px solid rgba(212,168,86,.34);
+    box-shadow: 0 26px 56px -24px rgba(0,0,0,.85), inset 0 1px 0 rgba(212,168,86,.20);
+    transition: transform .42s cubic-bezier(.2,.8,.2,1), box-shadow .42s cubic-bezier(.2,.8,.2,1), border-color .42s ease;
+  }
+  .arc-daily-card:hover { transform: translateY(-5px); border-color: rgba(212,168,86,.6);
+    box-shadow: 0 36px 70px -24px rgba(0,0,0,.9), 0 0 44px -16px rgba(212,168,86,.5); }
+  .arc-daily-card:focus-visible { outline: none; box-shadow: 0 0 0 3px #D4A856, 0 26px 56px -24px rgba(0,0,0,.8); }
+  .arc-daily-mark { flex-shrink: 0; width: 62px; height: 62px; display: grid; place-items: center; border-radius: 16px;
+    color: var(--m-accent); background: rgba(255,255,255,.08); border: 1px solid rgba(212,168,86,.28);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.26), 0 6px 18px -6px rgba(0,0,0,.45); }
+  .arc-daily-mark svg { width: 36px; height: 36px; filter: drop-shadow(0 0 8px var(--m-glow)); }
+  .arc-daily-body { display: flex; min-width: 0; flex: 1; flex-direction: column; gap: 4px; }
+  .arc-daily-eyebrow { font-family: var(--font-english, ui-monospace, monospace); font-size: 10.5px; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; color: #D4A856; }
+  .arc-daily-name { margin: 3px 0 0; font-size: clamp(22px, 3vw, 27px); font-weight: 800; letter-spacing: -.01em; color: #fff; text-shadow: 0 1px 14px rgba(0,0,0,.3); }
+  .arc-daily-tag { margin-top: 4px; font-size: 13.5px; line-height: 1.45; color: rgba(255,255,255,.85); word-break: keep-all; }
+  .arc-daily-meta { margin-top: 9px; font-size: 11.5px; font-weight: 700; letter-spacing: .01em; color: #E7C182; }
+  .arc-daily-cta { flex-shrink: 0; display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; border-radius: 999px;
+    font-size: 14px; font-weight: 800; color: #17110A; background: linear-gradient(180deg,#E6C275,#C9A055);
+    box-shadow: 0 8px 22px -8px rgba(0,0,0,.5); }
+  .arc-daily-card:hover .arc-daily-cta { background: linear-gradient(180deg,#F0D08A,#D4A856); }
+  .arc-daily-aside { display: flex; justify-content: flex-end; margin-top: 10px; }
+  @media (max-width: 620px) {
+    .arc-daily-card { flex-wrap: wrap; }
+    .arc-daily-cta { width: 100%; justify-content: center; }
+  }
+
+  /* ── ②③④ 구역 ── */
+  .arc-sec { margin: 0 0 clamp(32px, 5.5vh, 52px); scroll-margin-top: 20px; }
+  .arc-sec-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; }
+  .arc-sec-eyebrow { margin: 0; font-family: var(--font-english, ui-monospace, monospace); font-size: 10px; font-weight: 800; letter-spacing: .22em; text-transform: uppercase; color: rgba(240,234,224,.4); }
+  .arc-sec-title { display: flex; align-items: center; gap: 8px; margin: 5px 0 0; font-size: clamp(19px, 2.4vw, 23px); font-weight: 800; letter-spacing: -.01em; color: #FBF3EC; }
+  .arc-sec-count { font-family: var(--font-english, ui-monospace, monospace); font-size: 11px; font-weight: 800; color: rgba(240,234,224,.55); background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14); border-radius: 999px; padding: 4px 8px; font-variant-numeric: tabular-nums; }
+  .arc-sec-badge { flex-shrink: 0; font-size: 11px; font-weight: 800; letter-spacing: .02em; padding: 8px 12px; border-radius: 999px; border: 1px solid transparent; }
+  .arc-sec-badge[data-tone=\"live\"] { color: #E6C275; background: rgba(176,132,58,.16); border-color: rgba(212,168,86,.36); }
+  .arc-sec-badge[data-tone=\"muted\"] { color: rgba(240,234,224,.7); background: rgba(255,255,255,.07); border-color: rgba(255,255,255,.14); }
+  .arc-sec-desc { margin: 10px 0 18px; max-width: 68ch; font-size: 12.5px; line-height: 1.65; color: rgba(240,234,224,.55); word-break: keep-all; }
+  .arc-sec-link { color: rgba(255,225,200,.85); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+  .arc-sec-link:hover { color: #fff; }
+
+  .arc-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(14px, 1.8vw, 20px); }
+  @media (max-width: 860px) { .arc-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 560px) { .arc-grid { grid-template-columns: 1fr; } }
+
+  /* 카드 슬롯 — 카드(<a>) 와 브리핑 트리거(<button>) 를 형제로 담는다.
+     중첩 인터랙티브를 만들지 않으면서 시각적으로는 한 장으로 읽히게. */
+  .arc-slot { position: relative; display: flex; }
+  .arc-slot--family { grid-column: span 2; }
+  @media (max-width: 560px) { .arc-slot--family { grid-column: span 1; } }
+  .arc-slot > .arc-card { flex: 1; min-width: 0; }
+
+  /* 카드 = 공통 잉크 베이스 + 게임 무드 24% 틴트. 색은 장식이 아니라 식별 신호. */
+  .arc-card {
+    position: relative; overflow: hidden; isolation: isolate;
+    display: flex; flex-direction: column; gap: 16px; min-height: 208px; padding: 24px 24px 20px;
+    border-radius: 20px; text-decoration: none; color: #F2ECE3;
+    background:
+      linear-gradient(158deg, color-mix(in srgb, var(--m-a) 24%, #171310) 0%, #131009 62%, #14171E 100%);
+    border: 1px solid rgba(255,255,255,.10);
+    box-shadow: 0 20px 44px -24px rgba(0,0,0,.8), inset 0 1px 0 rgba(255,255,255,.09);
+    transition: transform .42s cubic-bezier(.2,.8,.2,1), box-shadow .42s cubic-bezier(.2,.8,.2,1), border-color .42s ease;
+  }
+  /* 상단 2px 액센트 엣지 — 게임 정체성을 색면이 아닌 얇은 신호로 */
+  .arc-card::before { content: ''; position: absolute; inset: 0 0 auto 0; height: 2px; pointer-events: none;
+    background: linear-gradient(90deg, var(--m-accent), transparent 72%); opacity: .55; transition: opacity .42s ease; }
+  .arc-slot:hover .arc-card::before { opacity: 1; }
+  .arc-card-glow { position: absolute; inset: 0; z-index: -1; pointer-events: none;
+    background: radial-gradient(72% 54% at 26% 4%, var(--m-glow), transparent 64%); opacity: .30; transition: opacity .42s ease; }
+  .arc-card::after, .arc-daily-card::after { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; border-radius: inherit;
+    background: linear-gradient(180deg, rgba(255,255,255,.10), transparent 34%); }
+  a.arc-card:hover { transform: translateY(-5px); border-color: color-mix(in srgb, var(--m-accent) 34%, rgba(255,255,255,.10));
+    box-shadow: 0 30px 58px -24px rgba(0,0,0,.85), 0 0 32px -14px var(--m-glow); }
+  .arc-card:hover .arc-card-glow, .arc-daily-card:hover .arc-card-glow { opacity: .62; }
+  .arc-card:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--m-accent), 0 22px 48px -22px rgba(0,0,0,.75); }
+
+  /* 우상단 44px 은 브리핑 트리거 자리 — 칩이 그 아래로 흐르지 않게 확보한다. */
+  .arc-card-top { display: flex; align-items: flex-start; gap: 8px; padding-right: 44px; }
+  .arc-chips { display: flex; flex-wrap: wrap; gap: 4px; padding-top: 4px; }
+  .arc-mark { width: 42px; height: 42px; flex: none; display: grid; place-items: center; border-radius: 12px;
+    color: var(--m-accent); background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.14);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.25), 0 4px 14px -4px rgba(0,0,0,.4); }
+  .arc-mark svg { width: 26px; height: 26px; filter: drop-shadow(0 0 6px var(--m-glow)); }
+  .arc-chip { font-family: var(--font-english, ui-monospace, monospace); font-size: 10px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase;
+    color: rgba(240,234,224,.85); background: rgba(0,0,0,.28); padding: 4px 12px; border-radius: 999px; border: 1px solid rgba(255,255,255,.16); backdrop-filter: blur(4px); }
+  .arc-chip--3d { color: #EAF6FF; background: rgba(120,190,255,.24); border-color: rgba(180,220,255,.36); }
+  .arc-chip--beta { color: #FFE7C2; background: rgba(255,180,110,.22); border-color: rgba(255,200,150,.36); }
+  .arc-chip--modes { color: var(--m-accent); background: rgba(255,255,255,.16); border-color: rgba(255,255,255,.3); }
+
+  /* 브리핑 트리거 */
+  .arc-brief { position: absolute; top: 14px; right: 14px; z-index: 2;
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    width: 44px; height: 44px; border-radius: 999px; cursor: pointer; font: inherit;
+    color: rgba(240,234,224,.7); background: rgba(10,8,6,.5); border: 1px solid rgba(255,255,255,.16);
+    backdrop-filter: blur(4px);
+    transition: color .15s var(--ease, ease), background-color .15s var(--ease, ease), border-color .15s var(--ease, ease), transform .12s var(--ease, ease); }
+  .arc-brief:hover { color: #FFF6EA; background: rgba(20,16,12,.8); border-color: color-mix(in srgb, var(--m-accent) 55%, rgba(255,255,255,.2)); }
+  .arc-brief:active { transform: scale(.94); }
+  .arc-brief:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(255,225,200,.6); }
+  .arc-brief--pill { position: static; width: auto; padding: 0 16px; font-size: 12.5px; font-weight: 700; letter-spacing: -.01em;
+    color: rgba(240,234,224,.85); background: rgba(255,255,255,.06); }
+  @media (prefers-reduced-motion: reduce) { .arc-brief { transition: none; } }
+
+  /* ── 계열 카드 — 같은 인출, 다른 재미. 카드는 컨테이너, 모드 칩이 링크 ── */
+  .arc-card--family { cursor: default; min-height: 208px; }
+  .arc-modes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 14px 0 0; padding: 0; list-style: none; }
+  @media (max-width: 560px) { .arc-modes { grid-template-columns: 1fr; } }
+  .arc-mode { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 12px; border-radius: 12px; text-decoration: none;
+    background: rgba(0,0,0,.20); border: 1px solid rgba(255,255,255,.16); color: #fff;
+    transition: background-color .2s var(--ease, ease), border-color .2s var(--ease, ease), transform .2s var(--ease, ease); }
+  .arc-mode:hover { background: rgba(255,255,255,.16); border-color: rgba(255,255,255,.34); transform: translateX(2px); }
+  .arc-mode:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(255,255,255,.6); }
+  .arc-mode-name { font-family: var(--font-english, ui-monospace, monospace); font-size: 12px; font-weight: 800; letter-spacing: .02em; white-space: nowrap; }
+  .arc-mode-note { flex: 1; min-width: 0; font-size: 11px; line-height: 1.3; color: rgba(255,255,255,.7); word-break: keep-all; }
+  .arc-mode .arc-arrow { font-size: 12px; color: var(--m-accent); }
+  .arc-mode:hover .arc-arrow { transform: translateX(3px); }
+  @media (prefers-reduced-motion: reduce) { .arc-mode { transition: none; } }
+
+  .arc-card-body { margin-top: auto; }
+  .arc-name { margin: 0; font-size: 21px; font-weight: 800; letter-spacing: -.01em; color: #fff; text-shadow: 0 1px 12px rgba(0,0,0,.28); }
+  .arc-tag { margin: 5px 0 0; font-size: 13px; line-height: 1.4; color: rgba(255,255,255,.85); word-break: keep-all; }
+
+  .arc-card-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 16px; margin-top: 4px; border-top: 1px solid rgba(255,255,255,.14); }
+  .arc-ref { display: inline-flex; align-items: center; gap: 8px; min-width: 0; font-size: 11px; letter-spacing: .01em; color: rgba(255,255,255,.55); }
+  .arc-code { font-family: var(--font-english, ui-monospace, monospace); font-size: 10px; font-weight: 800; letter-spacing: .1em;
+    color: var(--m-accent); background: rgba(0,0,0,.34); border: 1px solid rgba(255,255,255,.14); border-radius: 6px; padding: 4px 8px; }
+  .arc-play { flex: none; display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-english, ui-monospace, monospace); font-size: 12px; font-weight: 800; letter-spacing: .04em; color: #fff; }
+  .arc-arrow { display: inline-block; transition: transform .3s cubic-bezier(.2,.8,.2,1); }
+  .arc-slot:hover .arc-arrow, .arc-daily-card:hover .arc-arrow { transform: translateX(4px); }
+
+  .arc-note { margin: clamp(20px, 4vh, 34px) 0 0; font-size: 12.5px; line-height: 1.6; color: rgba(240,234,224,.55); max-width: 68ch; word-break: keep-all; }
+  /* 자료 스코프 배너 — 도서/스크립트/단어장에서 들어왔을 때만. gold 액센트는 여기 한 곳. */
+  .arc-scope { display: flex; align-items: center; gap: 12px; padding: 12px 16px; margin-bottom: clamp(20px, 3.5vh, 30px); border-radius: 14px;
+    border: 1px solid rgba(212,168,86,.34); background: linear-gradient(140deg, rgba(212,168,86,.14), rgba(212,168,86,.05));
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.08); color: #F4EADB; }
+  .arc-scope-mark { display: grid; place-items: center; width: 28px; height: 28px; flex: none; border-radius: 9px;
+    background: rgba(212,168,86,.18); color: #E7C182; }
+  .arc-scope-text { flex: 1; min-width: 0; font-size: 13.5px; line-height: 1.5; }
+  .arc-scope-tag { display: block; font-family: var(--font-english, ui-monospace, monospace); font-size: 9.5px; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; color: #E7C182; }
+  .arc-scope-text strong { font-weight: 800; color: #FFF3DF; }
+  .arc-scope-ch { color: #E7C182; font-weight: 700; }
+  .arc-scope-sub { color: rgba(240,234,224,.7); }
+  .arc-scope-clear { flex: none; min-height: 44px; display: inline-flex; align-items: center; padding: 0 16px;
+    border-radius: 999px; border: 1px solid rgba(255,255,255,.18); color: rgba(240,234,224,.85);
+    font-size: 12.5px; font-weight: 700; text-decoration: none; transition: background .15s, color .15s, border-color .15s, transform .12s; }
+  .arc-scope-clear:hover { background: rgba(255,255,255,.1); color: #FBF3EC; border-color: rgba(255,255,255,.3); }
+  .arc-scope-clear:active { transform: scale(.97); }
+  .arc-scope-clear:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(255,225,200,.45); }
+  @media (max-width: 560px) { .arc-scope { flex-wrap: wrap; } .arc-scope-text { flex-basis: 100%; order: 2; } }
+  @media (prefers-reduced-motion: reduce) { .arc-scope-clear { transition: none; } }
+
+  .arc-credit { margin: 10px 0 0; font-size: 11px; color: rgba(240,234,224,.4); }
+  .arc-credit a { color: rgba(240,234,224,.55); text-decoration: underline; }
+  .arc-credit a:hover { color: rgba(255,225,200,.85); }
+
+  @keyframes arc-drift { from { transform: translate3d(-2%, -1%, 0); } to { transform: translate3d(2%, 2.5%, 0); } }
+  @media (prefers-reduced-motion: reduce) { .arc-glow { animation: none; } .arc-card, .arc-daily-card, .arc-arrow { transition: none; } }
+
+.crs{
+  margin: 0 0 34px;
+  padding: 24px 24px 20px;
+  border-radius: 18px;
+  border: 1px solid rgba(255,255,255,.10);
+  background: linear-gradient(180deg, rgba(255,255,255,.055), rgba(255,255,255,.018));
+  box-shadow: 0 18px 44px -30px rgba(0,0,0,.9);
+}
+.crs-head{ margin-bottom: 16px; }
+.crs-eyebrow{
+  margin:0 0 6px; font-size:11px; letter-spacing:.16em; text-transform:uppercase;
+  color: rgba(255,255,255,.46);
+}
+.crs-title{ margin:0; font-size:21px; font-weight:640; letter-spacing:-.01em; color: rgba(255,255,255,.94); }
+.crs-res{ margin:6px 0 0; font-size:13px; color: rgba(255,255,255,.62); }
+.crs-why{ margin:9px 0 0; font-size:13px; line-height:1.66; color: rgba(255,255,255,.56); max-width:62ch; }
+.crs-empty{ margin:0; font-size:13.5px; line-height:1.7; color: rgba(255,255,255,.6); max-width:62ch; }
+.crs-empty strong{ color: rgba(255,255,255,.88); font-weight:600; }
+
+.crs-steps{ list-style:none; margin:0; padding:0; display:grid; gap:8px; }
+.crs-step{ margin:0; }
+.crs-link{
+  display:flex; align-items:center; gap:16px;
+  padding:12px 16px; border-radius:13px; text-decoration:none;
+  border:1px solid rgba(255,255,255,.09);
+  background: linear-gradient(120deg, color-mix(in srgb, var(--m-a) 26%, transparent), rgba(255,255,255,.02));
+  transition: transform var(--dur-normal,.18s) var(--ease,cubic-bezier(.2,.7,.3,1)),
+              border-color var(--dur-normal,.18s) var(--ease,cubic-bezier(.2,.7,.3,1)),
+              box-shadow var(--dur-normal,.18s) var(--ease,cubic-bezier(.2,.7,.3,1));
+}
+.crs-link:hover{ transform: translateY(-1px); border-color: color-mix(in srgb, var(--m-accent) 44%, transparent); box-shadow: 0 12px 30px -22px var(--m-glow); }
+.crs-link:active{ transform: translateY(0); }
+.crs-link:focus-visible{ outline:2px solid var(--m-accent); outline-offset:2px; }
+.crs-link--locked{ opacity:.5; background: rgba(255,255,255,.02); }
+.crs-ord{ flex:none; width:22px; font-size:14px; color: rgba(255,255,255,.5); text-align:center; }
+.crs-mark{ flex:none; width:26px; height:26px; color: var(--m-accent); }
+.crs-mark svg{ width:100%; height:100%; }
+.crs-body{ flex:1 1 auto; min-width:0; display:grid; gap:4px; }
+.crs-role{ font-size:10.5px; letter-spacing:.14em; text-transform:uppercase; color: rgba(255,255,255,.44); }
+.crs-name{ font-size:15px; font-weight:600; color: rgba(255,255,255,.93); }
+.crs-name--muted{ font-size:13.5px; font-weight:500; color: rgba(255,255,255,.66); }
+.crs-tag{ font-size:12.5px; color: rgba(255,255,255,.55); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.crs-arrow{ flex:none; color: var(--m-accent); font-size:15px; }
+
+.crs-extra{ margin-top:15px; padding-top:16px; border-top:1px solid rgba(255,255,255,.07); }
+.crs-extra-label{ display:block; margin-bottom:8px; font-size:11px; letter-spacing:.14em; text-transform:uppercase; color: rgba(255,255,255,.4); }
+.crs-extra-list{ list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:8px; }
+.crs-chip{
+  display:inline-flex; align-items:center; justify-content:center; min-height:44px; min-width:44px; padding:0 12px;
+  border-radius:999px; text-decoration:none; font-size:12.5px;
+  color: var(--m-accent); border:1px solid color-mix(in srgb, var(--m-accent) 30%, transparent);
+  background: color-mix(in srgb, var(--m-a) 16%, transparent);
+  transition: background var(--dur-normal,.18s) var(--ease,cubic-bezier(.2,.7,.3,1)),
+              border-color var(--dur-normal,.18s) var(--ease,cubic-bezier(.2,.7,.3,1));
+}
+.crs-chip:hover{ background: color-mix(in srgb, var(--m-a) 30%, transparent); border-color: color-mix(in srgb, var(--m-accent) 52%, transparent); }
+.crs-chip:focus-visible{ outline:2px solid var(--m-accent); outline-offset:2px; }
+
+@media (max-width: 560px){
+  .crs{ padding:20px 16px 16px; }
+  .crs-tag{ display:none; }
+}
+</style><div class=\"arc-glow\" aria-hidden=\"true\"></div><div class=\"arc-grain\" aria-hidden=\"true\"></div><div class=\"arc-vig\" aria-hidden=\"true\"></div><div class=\"arc-inner\"><header class=\"arc-head\"><div><p class=\"arc-eyebrow\"><span class=\"lg:hidden\">Vocaflow Research Division · 19 Experiments</span><span class=\"hidden lg:block\">단어 연습 · 19가지 게임</span></p><h1 class=\"arc-title\">Game Lab</h1><p class=\"arc-sub\"><span class=\"lg:hidden\">단어를 실험하는 곳. 구역마다 다른 장치가 놓여 있고, 저마다 다른 것을 걸게 합니다 — 시계 · 거리 · 자본 · 박(拍).</span><span class=\"hidden lg:block\">떠올리고, 만들고, 추론하며 단어를 익혀요.</span></p></div></header><div class=\"arc-meta arc-meta--ghost\" aria-hidden=\"true\"></div><nav class=\"arc-index\" aria-label=\"Lab index\"><a class=\"arc-index-link\" href=\"#bay-today\"><span class=\"arc-index-name\">Today</span><span class=\"arc-index-num\">1</span></a><a class=\"arc-index-link\" href=\"#bay-recall\"><span class=\"arc-index-name\">Recall Bay</span><span class=\"arc-index-num\">6</span></a><a class=\"arc-index-link\" href=\"#bay-produce\"><span class=\"arc-index-name\">Synthesis Bay</span><span class=\"arc-index-num\">6</span></a><a class=\"arc-index-link\" href=\"#bay-reason\"><span class=\"arc-index-name\">Inference Bay</span><span class=\"arc-index-num\">7</span></a><a class=\"arc-index-link\" href=\"/arcade/ranking\"><span class=\"arc-index-name\">Standings</span><span class=\"arc-index-num\" aria-hidden=\"true\">→</span></a></nav><section class=\"crs\" aria-labelledby=\"crs-title\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"52\" height=\"52\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.25\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-layers arc-course-icon hidden lg:block\" aria-hidden=\"true\"><path d=\"M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z\"></path><path d=\"M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12\"></path><path d=\"M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17\"></path></svg><div class=\"crs-head\"><p class=\"crs-eyebrow\">Course · 3단계</p><h2 id=\"crs-title\" class=\"crs-title\">오늘의 복습</h2><p class=\"crs-res\">내 복습 큐 · 단어 300개</p><p class=\"crs-why\">복습이 임박한 단어부터 나옵니다. 재인 → 생성 → 추론 순으로 한 바퀴 돌면 같은 단어를 세 가지 다른 방식으로 인출하게 돼요.</p></div><ol class=\"crs-steps\"><li class=\"crs-step\"><a class=\"crs-link\" style=\"--m-a:#7C5AC9;--m-b:#2A1B45;--m-glow:rgba(190,160,255,.5);--m-accent:#E5DAFF\" href=\"/play/wordblitz?from=%2Farcade\"><span class=\"crs-ord\" aria-hidden=\"true\">①</span><span class=\"crs-mark\" aria-hidden=\"true\"><svg viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M16 4v7\"></path><path d=\"M9 11h14l-2.5 4h-9z\"></path><path d=\"M11 15l-2 9M21 15l2 9\" opacity=\".7\"></path><path d=\"M13 24h6\"></path></svg></span><span class=\"crs-body\"><span class=\"crs-role\">재인</span><span class=\"crs-name\">WordBlitz</span><span class=\"crs-tag\">시계가 없다 — 목숨 3개로 어디까지 버티는가</span></span><span class=\"crs-arrow\" aria-hidden=\"true\">→</span></a></li><li class=\"crs-step\"><a class=\"crs-link\" style=\"--m-a:#B5763A;--m-b:#3A2A1C;--m-glow:rgba(255,196,120,.5);--m-accent:#F2DCB0\" href=\"/play/wordsmith-vigil?from=%2Farcade\"><span class=\"crs-ord\" aria-hidden=\"true\">②</span><span class=\"crs-mark\" aria-hidden=\"true\"><svg viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M23 6l-11 11-3 6 6-3L26 9z\"></path><path d=\"M9 23l2 2\" opacity=\".7\"></path><path d=\"M6 26h6\" opacity=\".5\"></path></svg></span><span class=\"crs-body\"><span class=\"crs-role\">생성</span><span class=\"crs-name\">Wordsmith&#x27;s Vigil</span><span class=\"crs-tag\">뜻을 든 정령을 영단어 타이핑으로 흩어라</span></span><span class=\"crs-arrow\" aria-hidden=\"true\">→</span></a></li><li class=\"crs-step\"><a class=\"crs-link\" style=\"--m-a:#7150A8;--m-b:#2C2356;--m-glow:rgba(206,178,255,.5);--m-accent:#E3D4FF\" href=\"/play/connections?from=%2Farcade\"><span class=\"crs-ord\" aria-hidden=\"true\">③</span><span class=\"crs-mark\" aria-hidden=\"true\"><svg viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"10\" cy=\"10\" r=\"2.4\"></circle><circle cx=\"22\" cy=\"10\" r=\"2.4\"></circle><circle cx=\"10\" cy=\"22\" r=\"2.4\"></circle><circle cx=\"22\" cy=\"22\" r=\"2.4\"></circle><path d=\"M12.4 10h7.2M10 12.4v7.2M12 12l8 8\" opacity=\".7\"></path></svg></span><span class=\"crs-body\"><span class=\"crs-role\">추론</span><span class=\"crs-name\">Connections</span><span class=\"crs-tag\">뜻만 보고 숨은 규칙을 잇다</span></span><span class=\"crs-arrow\" aria-hidden=\"true\">→</span></a></li></ol><div class=\"crs-extra\"><span class=\"crs-extra-label\">더 해 볼 것</span><ul class=\"crs-extra-list\"><li><a class=\"crs-chip\" style=\"--m-a:#E8846A;--m-b:#7C3B5E;--m-glow:rgba(255,196,150,.55);--m-accent:#FFE0C4\" href=\"/play/daily-blitz?from=%2Farcade\">Daily Blitz</a></li><li><a class=\"crs-chip\" style=\"--m-a:#B34480;--m-b:#38296A;--m-glow:rgba(255,158,224,.5);--m-accent:#FFD1EE\" href=\"/play/ghost-race?from=%2Farcade\">Ghost Race</a></li><li><a class=\"crs-chip\" style=\"--m-a:#C99A34;--m-b:#77481E;--m-glow:rgba(255,216,124,.55);--m-accent:#FFECBB\" href=\"/play/word-economy?from=%2Farcade\">Word Economy</a></li><li><a class=\"crs-chip\" style=\"--m-a:#4C6FA6;--m-b:#182444;--m-glow:rgba(140,180,255,.44);--m-accent:#D4E2FA\" href=\"/play/wordfall-cadence?from=%2Farcade\">Wordfall Cadence</a></li></ul></div></section><section class=\"arc-daily\" id=\"bay-today\" aria-labelledby=\"arc-daily-title\"><a class=\"arc-daily-card\" data-design-card=\"true\" style=\"--m-a:#3E9E6A;--m-b:#173F2C;--m-glow:rgba(130,235,170,.44);--m-accent:#D2F3DE\" href=\"/play/morphmerge?from=%2Farcade\"><span class=\"arc-card-glow\" aria-hidden=\"true\"></span><span class=\"arc-daily-mark\" aria-hidden=\"true\"><svg viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"5\" y=\"5\" width=\"9\" height=\"9\" rx=\"1.6\"></rect><rect x=\"18\" y=\"5\" width=\"9\" height=\"9\" rx=\"1.6\" opacity=\".7\"></rect><rect x=\"11.5\" y=\"18\" width=\"9\" height=\"9\" rx=\"1.6\"></rect><path d=\"M14 9.5h4\" opacity=\".6\"></path></svg></span><span class=\"arc-daily-body\"><span class=\"arc-daily-eyebrow\">Today’s Experiment</span><h2 id=\"arc-daily-title\" class=\"arc-daily-name\">Morphmerge</h2><span class=\"arc-daily-tag\">같은 어족의 형태를 알아보고 합쳐 수집하라</span><span class=\"arc-daily-meta\">복습 임박한 내 단어 12개로 진행 · 기억 곡선 반영</span></span><span class=\"arc-daily-cta\">Start <span class=\"arc-arrow\">→</span></span></a><div class=\"arc-daily-aside\"><button type=\"button\" class=\"arc-brief arc-brief--pill\" aria-label=\"Morphmerge — 오늘의 실험 · 게임 설명과 연습 보기\" aria-haspopup=\"dialog\" aria-expanded=\"false\"><svg viewBox=\"0 0 24 24\" width=\"17\" height=\"17\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"9\"></circle><path d=\"M9.6 9.4a2.5 2.5 0 1 1 3.4 2.3c-.7.3-1 .9-1 1.6v.3\"></path><path d=\"M12 17.2h.01\"></path></svg><span>How to play</span></button></div></section><section class=\"arc-sec\" id=\"bay-recall\" aria-labelledby=\"arc-sec-recall\"><div class=\"arc-sec-head\"><div class=\"arc-sec-headline\"><p class=\"arc-sec-eyebrow\">Bay 01 · Recall</p><h2 id=\"arc-sec-recall\" class=\"arc-sec-title\">Recall Bay<span class=\"arc-sec-count\">6</span></h2></div><span class=\"arc-sec-badge\" data-tone=\"live\">복습 임박 12개</span></div><p class=\"arc-sec-desc\">뜻을 보고 단어를 즉시 인출해요. 속도와 자동화가 목표 — 짧고 몰아칩니다.</p><div class=\"arc-grid\"><div class=\"arc-slot\"><a class=\"arc-card\" data-design-card=\"true\" style=\"--m-a:#2E92A8;--m-b:#123C59;--m-glow:rgba(130,232,238,.5);--m-accent:#BEF3F7\" href=\"/play/cascade?from=%2Farcade\"><span class=\"arc-card-glow\" aria-hidden=\"true\"></span><div class=\"arc-card-top\"><span class=\"arc-mark\"><svg viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12c2.5-2 4.5-2 7 0s4.5 2 7 0 4.5-2 7 0\"></path><path d=\"M5 18c2.5-2 4.5-2 7 0s4.5 2 7 0 4.5-2 7 0\" opacity=\".7\"></path><path d=\"M5 24c2.5-2 4.5-2 7 0s4.5 2 7 0 4.5-2 7 0\" opacity=\".45\"></path></svg></span><span class=\"arc-chips\"></span></div><div class=\"arc-card-body\"><h3 data-design-title=\"true\" class=\"arc-name\">Cascade</h3><p class=\"arc-tag\">단어와 뜻을 이어 지우는 낙하 보드</p></div><div class=\"arc-card-foot\"><span class=\"arc-ref\"><span class=\"arc-code\">RC-01</span>L4a 재인</span><span class=\"arc-play\">Play <span class=\"arc-arrow\">→</span></span></div></a><button type=\"button\" class=\"arc-brief\" aria-label=\"Cascade — 게임 설명과 연습 보기\" aria-haspopup=\"dialog\" aria-expanded=\"false\"><svg viewBox=\"0 0 24 24\" width=\"17\" height=\"17\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"9\"></circle><path d=\"M9.6 9.4a2.5 2.5 0 1 1 3.4 2.3c-.7.3-1 .9-1 1.6v.3\"></path><path d=\"M12 17.2h.01\"></path></svg></button></div><div class=\"arc-slot arc-slot--family\"><div class=\"arc-card arc-card--family\" style=\"--m-a:#7C5AC9;--m-b:#2A1B45;--m-glow:rgba(190,160,255,.5);--m-accent:#E5DAFF\" role=\"group\" aria-labelledby=\"arc-fam-blitz\"><span class=\"arc-card-glow\" aria-hidden=\"true\"></span><div class=\"arc-card-top\"><span class=\"arc-mark\"><svg viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M16 4v7\"></path><path d=\"M9 11h14l-2.5 4h-9z\"></path><path d=\"M11 15l-2 9M21 15l2 9\" opacity=\".7\"></path><path d=\"M13 24h6\"></path></svg></span><span class=\"arc-chips\"><span class=\"arc-chip arc-chip--modes\">4 modes</span></span></div><div class=\"arc-card-body\"><h3 id=\"arc-fam-blitz\" data-design-title=\"true\" class=\"arc-name\">Rapid Recall</h3><p class=\"arc-tag\">뜻을 보고 단어를 빠르게 — 같은 인출을 네 가지 재미로</p></div><ul class=\"arc-modes\"><li><a class=\"arc-mode\" href=\"/play/wordblitz?from=%2Farcade\"><span class=\"arc-mode-name\">Classic</span><span class=\"arc-mode-note\">시계 없음 · 목숨 3 · 조임 카드</span><span class=\"arc-arrow\" aria-hidden=\"true\">→</span></a></li><li><a class=\"arc-mode\" href=\"/play/ghost-race?from=%2Farcade\"><span class=\"arc-mode-name\">Ghost</span><span class=\"arc-mode-note\">라인 선택 · 콤보로 유령 묶기</span><span class=\"arc-arrow\" aria-hidden=\"true\">→</span></a></li><li><a class=\"arc-mode\" href=\"/play/word-economy?from=%2Farcade\"><span class=\"arc-mode-name\">Economy</span><span class=\"arc-mode-note\">코인을 벌어 파워업에 투자</span><span class=\"arc-arrow\" aria-hidden=\"true\">→</span></a></li><li><a class=\"arc-mode\" href=\"/play/daily-blitz?from=%2Farcade\"><span class=\"arc-mode-name\">Daily</span><span class=\"arc-mode-note\">매일 10문항 · 하루 한 번 · 스트릭</span><span class=\"arc-arrow\" aria-hidden=\"true\">→</span></a></li></ul><div class=\"arc-card-foot\"><span class=\"arc-ref\"><span class=\"arc-code\">RC-02</span>L4a 재인</span></div></div><button type=\"button\" class=\"arc-brief\" aria-label=\"Rapid Recall — 게임 설명과 연습 보기\" aria-haspopup=\"dialog\" aria-expanded=\"false\"><svg viewBox=\"0 0 24 24\" width=\"17\" height=\"17\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"9\"></circle><path d=\"M9.6 9.4a2.5 2.5 0 1 1 3.4 2.3c-.7.3-1 .9-1 1.6v.3\"></path><path d=\"M12 17.2h.01\"></path></svg></button></div><div class=\"arc-slot\"><a class=\"arc-card\" data-design-card=\"true\" style=\"--m-a:#2E7D8F;--m-b:#123040;--m-glow:rgba(120,220,230,.45);--m-accent:#C8F0F5\" href=\"/play/pirate-quest?from=%2Farcade\"><span class=\"arc-card-glow\" aria-hidden=\"true\"></span><div class=\"arc-card-top\"><span class=\"arc-mark\"><svg viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M16 7v18\"></path><circle cx=\"16\" cy=\"5\" r=\"2\"></circle><path d=\"M8 18a8 8 0 0 0 16 0\"></path><path d=\"M11 11h5v5\" opacity=\".6\"></path></svg></span><span class=\"arc-chips\"><span class=\"arc-chip arc-chip--3d\">3D</span></span></div><div class=\"arc-card-body\"><h3 data-design-title=\"true\" class=\"arc-name\">Pirate&#x27;s Bounty</h3><p class=\"arc-tag\">해변에서 보물 단어를 찾는 3D 모험</p></div><div class=\"arc-card-foot\"><span class=\"arc-ref\"><span class=\"arc-code\">RC-03</span>L4a 재인</span><span class=\"arc-play\">Play <span class=\"arc-arrow\">→</span></span></div></a><button type=\"button\" class=\"arc-brief\" aria-label=\"Pirate&#x27;s Bounty — 게임 설명과 연습 보기\" aria-haspopup=\"dialog\" aria-expanded=\"false\"><svg viewBox=\"0 0 24 24\" width=\"17\" height=\"17\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"9\"></circle><path d=\"M9.6 9.4a2.5 2.5 0 1 1 3.4 2.3c-.7.3-1 .9-1 1.6v.3\"></path><path d=\"M12 17.2h.01\"></path></svg></button></div></div></section><section class=\"arc-sec\" id=\"bay-produce\" aria-labelledby=\"arc-sec-produce\"><div class=\"arc-sec-head\"><div class=\"arc-sec-headline\"><p class=\"arc-sec-eyebrow\">Bay 02 · Synthesis</p><h2 id=\"arc-sec-produce\" class=\"arc-sec-title\">Synthesis Bay<span class=\"arc-sec-count\">6</span></h2></div></div><p class=\"arc-sec-desc\">고르는 게 아니라 씁니다. 철자·형태소·발음으로 단어를 손수 만들어 내요.</p><div class=\"arc-grid\"><div class=\"arc-slot\"><a class=\"arc-card\" data-design-card=\"true\" style=\"--m-a:#4C6FA6;--m-b:#182444;--m-glow:rgba(140,180,255,.44);--m-accent:#D4E2FA\" href=\"/play/wordfall-cadence?from=%2Farcade\"><span class=\"arc-card-glow\" aria-hidden=\"true\"></span><div class=\"arc-card-top\"><span class=\"arc-mark\"><svg viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M6 16v6M12 11v11M18 7v15M24 13v9\" opacity=\".9\"></path><path d=\"M4 9a5 5 0 0 1 8 0\" opacity=\".55\"></path></svg></span><span class=\"arc-chips\"></span></div><div class=\"arc-card-body\"><h3 data-design-title=\"true\" class=\"arc-name\">Wordfall Cadence</h3><p class=\"arc-tag\">발음을 듣고 케이던스가 다하기 전에 뜻을 고르라</p></div><div class=\"arc-card-foot\"><span class=\"arc-ref\"><span class=\"arc-code\">SY-01</span>L4c 듣기</span><span class=\"arc-play\">Play <span class=\"arc-arrow\">→</span></span></div></a><button type=\"button\" class=\"arc-brief\" aria-label=\"Wordfall Cadence — 게임 설명과 연습 보기\" aria-haspopup=\"dialog\" aria-expanded=\"false\"><svg viewBox=\"0 0 24 24\" width=\"17\" height=\"17\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"9\"></circle><path d=\"M9.6 9.4a2.5 2.5 0 1 1 3.4 2.3c-.7.3-1 .9-1 1.6v.3\"></path><path d=\"M12 17.2h.01\"></path></svg></button></div><div class=\"arc-slot\"><a class=\"arc-card\" data-design-card=\"true\" style=\"--m-a:#C4692C;--m-b:#54261F;--m-glow:rgba(255,186,96,.55);--m-accent:#FFD9A0\" href=\"/play/letter-forge?from=%2Farcade\"><span class=\"arc-card-glow\" aria-hidden=\"true\"></span><div class=\"arc-card-top\"><span class=\"arc-mark\"><svg viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M7 20h13l4 4H11l-4-4Z\"></path><path d=\"M20 20l3-6\"></path><path d=\"M9 14l4-6 4 6\"></path><path d=\"M10.5 11.5h5\"></path></svg></span><span class=\"arc-chips\"></span></div><div class=\"arc-card-body\"><h3 data-design-title=\"true\" class=\"arc-name\">Letter Forge</h3><p class=\"arc-tag\">흩어진 글자로 철자를 벼려내다</p></div><div class=\"arc-card-foot\"><span class=\"arc-ref\"><span class=\"arc-code\">SY-02</span>L4b 생성</span><span class=\"arc-play\">Play <span class=\"arc-arrow\">→</span></span></div></a><button type=\"button\" class=\"arc-brief\" aria-label=\"Letter Forge — 게임 설명과 연습 보기\" aria-haspopup=\"dialog\" aria-expanded=\"false\"><svg viewBox=\"0 0 24 24\" width=\"17\" height=\"17\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"9\"></circle><path d=\"M9.6 9.4a2.5 2.5 0 1 1 3.4 2.3c-.7.3-1 .9-1 1.6v.3\"></path><path d=\"M12 17.2h.01\"></path></svg></button></div><div class=\"arc-slot\"><a class=\"arc-card\" data-design-card=\"true\" style=\"--m-a:#B5763A;--m-b:#3A2A1C;--m-glow:rgba(255,196,120,.5);--m-accent:#F2DCB0\" href=\"/play/wordsmith-vigil?from=%2Farcade\"><span class=\"arc-card-glow\" aria-hidden=\"true\"></span><div class=\"arc-card-top\"><span class=\"arc-mark\"><svg viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M23 6l-11 11-3 6 6-3L26 9z\"></path><path d=\"M9 23l2 2\" opacity=\".7\"></path><path d=\"M6 26h6\" opacity=\".5\"></path></svg></span><span class=\"arc-chips\"></span></div><div class=\"arc-card-body\"><h3 data-design-title=\"true\" class=\"arc-name\">Wordsmith&#x27;s Vigil</h3><p class=\"arc-tag\">뜻을 든 정령을 영단어 타이핑으로 흩어라</p></div><div class=\"arc-card-foot\"><span class=\"arc-ref\"><span class=\"arc-code\">SY-03</span>L4b 생성</span><span class=\"arc-play\">Play <span class=\"arc-arrow\">→</span></span></div></a><button type=\"button\" class=\"arc-brief\" aria-label=\"Wordsmith&#x27;s Vigil — 게임 설명과 연습 보기\" aria-haspopup=\"dialog\" aria-expanded=\"false\"><svg viewBox=\"0 0 24 24\" width=\"17\" height=\"17\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"9\"></circle><path d=\"M9.6 9.4a2.5 2.5 0 1 1 3.4 2.3c-.7.3-1 .9-1 1.6v.3\"></path><path d=\"M12 17.2h.01\"></path></svg></button></div><div class=\"arc-slot\"><a class=\"arc-card\" data-design-card=\"true\" style=\"--m-a:#3E9E6A;--m-b:#173F2C;--m-glow:rgba(130,235,170,.44);--m-accent:#D2F3DE\" href=\"/play/morphmerge?from=%2Farcade\"><span class=\"arc-card-glow\" aria-hidden=\"true\"></span><div class=\"arc-card-top\"><span class=\"arc-mark\"><svg viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"5\" y=\"5\" width=\"9\" height=\"9\" rx=\"1.6\"></rect><rect x=\"18\" y=\"5\" width=\"9\" height=\"9\" rx=\"1.6\" opacity=\".7\"></rect><rect x=\"11.5\" y=\"18\" width=\"9\" height=\"9\" rx=\"1.6\"></rect><path d=\"M14 9.5h4\" opacity=\".6\"></path></svg></span><span class=\"arc-chips\"></span></div><div class=\"arc-card-body\"><h3 data-design-title=\"true\" class=\"arc-name\">Morphmerge</h3><p class=\"arc-tag\">같은 어족의 형태를 알아보고 합쳐 수집하라</p></div><div class=\"arc-card-foot\"><span class=\"arc-ref\"><span class=\"arc-code\">SY-04</span>L4b 형태론</span><span class=\"arc-play\">Play <span class=\"arc-arrow\">→</span></span></div></a><button type=\"button\" class=\"arc-brief\" aria-label=\"Morphmerge — 게임 설명과 연습 보기\" aria-haspopup=\"dialog\" aria-expanded=\"false\"><svg viewBox=\"0 0 24 24\" width=\"17\" height=\"17\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"9\"></circle><path d=\"M9.6 9.4a2.5 2.5 0 1 1 3.4 2.3c-.7.3-1 .9-1 1.6v.3\"></path><path d=\"M12 17.2h.01\"></path></svg></button></div><div class=\"arc-slot\"><a class=\"arc-card\" data-design-card=\"true\" style=\"--m-a:#4C7A9E;--m-b:#1A2330;--m-glow:rgba(130,205,255,.44);--m-accent:#D4EAFA\" href=\"/play/morpheme-rules?from=%2Farcade\"><span class=\"arc-card-glow\" aria-hidden=\"true\"></span><div class=\"arc-card-top\"><span class=\"arc-mark\"><svg viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"5\" y=\"12\" width=\"9\" height=\"8\" rx=\"1.4\"></rect><rect x=\"18\" y=\"12\" width=\"9\" height=\"8\" rx=\"1.4\"></rect><path d=\"M14 16h4\"></path></svg></span><span class=\"arc-chips\"></span></div><div class=\"arc-card-body\"><h3 data-design-title=\"true\" class=\"arc-name\">Morpheme Rules</h3><p class=\"arc-tag\">형태소를 조립하면 그 뜻이 세계를 바꾼다</p></div><div class=\"arc-card-foot\"><span class=\"arc-ref\"><span class=\"arc-code\">SY-05</span>L4b 형태론</span><span class=\"arc-play\">Play <span class=\"arc-arrow\">→</span></span></div></a><button type=\"button\" class=\"arc-brief\" aria-label=\"Morpheme Rules — 게임 설명과 연습 보기\" aria-haspopup=\"dialog\" aria-expanded=\"false\"><svg viewBox=\"0 0 24 24\" width=\"17\" height=\"17\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"9\"></circle><path d=\"M9.6 9.4a2.5 2.5 0 1 1 3.4 2.3c-.7.3-1 .9-1 1.6v.3\"></path><path d=\"M12 17.2h.01\"></path></svg></button></div><div class=\"arc-slot\"><a class=\"arc-card\" data-design-card=\"true\" style=\"--m-a:#3E9E86;--m-b:#173F3B;--m-glow:rgba(140,235,190,.44);--m-accent:#D2F3E4\" href=\"/play/silent-rule?from=%2Farcade\"><span class=\"arc-card-glow\" aria-hidden=\"true\"></span><div class=\"arc-card-top\"><span class=\"arc-mark\"><svg viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"7\" y=\"7\" width=\"18\" height=\"18\" rx=\"3.5\"></rect><circle cx=\"11\" cy=\"11\" r=\"1.7\" fill=\"currentColor\" stroke=\"none\"></circle><path d=\"M11 11h5.5v5.5\"></path></svg></span><span class=\"arc-chips\"></span></div><div class=\"arc-card-body\"><h3 data-design-title=\"true\" class=\"arc-name\">The Silent Rule</h3><p class=\"arc-tag\">설명 없이 철자 규칙을 스스로 귀납하라</p></div><div class=\"arc-card-foot\"><span class=\"arc-ref\"><span class=\"arc-code\">SY-06</span>L4b 귀납</span><span class=\"arc-play\">Play <span class=\"arc-arrow\">→</span></span></div></a><button type=\"button\" class=\"arc-brief\" aria-label=\"The Silent Rule — 게임 설명과 연습 보기\" aria-haspopup=\"dialog\" aria-expanded=\"false\"><svg viewBox=\"0 0 24 24\" width=\"17\" height=\"17\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"9\"></circle><path d=\"M9.6 9.4a2.5 2.5 0 1 1 3.4 2.3c-.7.3-1 .9-1 1.6v.3\"></path><path d=\"M12 17.2h.01\"></path></svg></button></div></div></section><section class=\"arc-sec\" id=\"bay-reason\" aria-labelledby=\"arc-sec-reason\"><div class=\"arc-sec-head\"><div class=\"arc-sec-headline\"><p class=\"arc-sec-eyebrow\">Bay 03 · Inference</p><h2 id=\"arc-sec-reason\" class=\"arc-sec-title\">Inference Bay<span class=\"arc-sec-count\">7</span></h2></div></div><p class=\"arc-sec-desc\">문맥·규칙·의미 관계로 답에 도달해요. 느리지만 가장 오래 남습니다.</p><div class=\"arc-grid\"><div class=\"arc-slot\"><a class=\"arc-card\" data-design-card=\"true\" style=\"--m-a:#7150A8;--m-b:#2C2356;--m-glow:rgba(206,178,255,.5);--m-accent:#E3D4FF\" href=\"/play/connections?from=%2Farcade\"><span class=\"arc-card-glow\" aria-hidden=\"true\"></span><div class=\"arc-card-top\"><span class=\"arc-mark\"><svg viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"10\" cy=\"10\" r=\"2.4\"></circle><circle cx=\"22\" cy=\"10\" r=\"2.4\"></circle><circle cx=\"10\" cy=\"22\" r=\"2.4\"></circle><circle cx=\"22\" cy=\"22\" r=\"2.4\"></circle><path d=\"M12.4 10h7.2M10 12.4v7.2M12 12l8 8\" opacity=\".7\"></path></svg></span><span class=\"arc-chips\"></span></div><div class=\"arc-card-body\"><h3 data-design-title=\"true\" class=\"arc-name\">Connections</h3><p class=\"arc-tag\">뜻만 보고 숨은 규칙을 잇다</p></div><div class=\"arc-card-foot\"><span class=\"arc-ref\"><span class=\"arc-code\">IN-01</span>L5 관계</span><span class=\"arc-play\">Play <span class=\"arc-arrow\">→</span></span></div></a><button type=\"button\" class=\"arc-brief\" aria-label=\"Connections — 게임 설명과 연습 보기\" aria-haspopup=\"dialog\" aria-expanded=\"false\"><svg viewBox=\"0 0 24 24\" width=\"17\" height=\"17\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"9\"></circle><path d=\"M9.6 9.4a2.5 2.5 0 1 1 3.4 2.3c-.7.3-1 .9-1 1.6v.3\"></path><path d=\"M12 17.2h.01\"></path></svg></button></div><div class=\"arc-slot\"><a class=\"arc-card\" data-design-card=\"true\" style=\"--m-a:#6E86A6;--m-b:#333E56;--m-glow:rgba(184,210,230,.5);--m-accent:#DCE8F2\" href=\"/play/glyph-tongue?from=%2Farcade\"><span class=\"arc-card-glow\" aria-hidden=\"true\"></span><div class=\"arc-card-top\"><span class=\"arc-mark\"><svg viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M16 6v20\"></path><path d=\"M9 11h14M8 16h16M10 21h12\" opacity=\".85\"></path><circle cx=\"16\" cy=\"6\" r=\"1.5\"></circle></svg></span><span class=\"arc-chips\"></span></div><div class=\"arc-card-body\"><h3 data-design-title=\"true\" class=\"arc-name\">The Glyph Tongue</h3><p class=\"arc-tag\">뜻을 주지 않는다 — 문맥으로 룬을 해독</p></div><div class=\"arc-card-foot\"><span class=\"arc-ref\"><span class=\"arc-code\">IN-02</span>L2 해독</span><span class=\"arc-play\">Play <span class=\"arc-arrow\">→</span></span></div></a><button type=\"button\" class=\"arc-brief\" aria-label=\"The Glyph Tongue — 게임 설명과 연습 보기\" aria-haspopup=\"dialog\" aria-expanded=\"false\"><svg viewBox=\"0 0 24 24\" width=\"17\" height=\"17\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"9\"></circle><path d=\"M9.6 9.4a2.5 2.5 0 1 1 3.4 2.3c-.7.3-1 .9-1 1.6v.3\"></path><path d=\"M12 17.2h.01\"></path></svg></button></div><div class=\"arc-slot\"><a class=\"arc-card\" data-design-card=\"true\" style=\"--m-a:#B08444;--m-b:#4A3524;--m-glow:rgba(230,190,120,.5);--m-accent:#F2E2C0\" href=\"/play/word-customs?from=%2Farcade\"><span class=\"arc-card-glow\" aria-hidden=\"true\"></span><div class=\"arc-card-top\"><span class=\"arc-mark\"><svg viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M10 5h9l4 4v18H10z\"></path><path d=\"M19 5v4h4\" opacity=\".7\"></path><path d=\"M13 14h7M13 18h7M13 22h4\" opacity=\".85\"></path></svg></span><span class=\"arc-chips\"></span></div><div class=\"arc-card-body\"><h3 data-design-title=\"true\" class=\"arc-name\">Word Customs</h3><p class=\"arc-tag\">단어의 여권을 심사해 위조를 적발하라</p></div><div class=\"arc-card-foot\"><span class=\"arc-ref\"><span class=\"arc-code\">IN-03</span>L3+ 검증</span><span class=\"arc-play\">Play <span class=\"arc-arrow\">→</span></span></div></a><button type=\"button\" class=\"arc-brief\" aria-label=\"Word Customs — 게임 설명과 연습 보기\" aria-haspopup=\"dialog\" aria-expanded=\"false\"><svg viewBox=\"0 0 24 24\" width=\"17\" height=\"17\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"9\"></circle><path d=\"M9.6 9.4a2.5 2.5 0 1 1 3.4 2.3c-.7.3-1 .9-1 1.6v.3\"></path><path d=\"M12 17.2h.01\"></path></svg></button></div><div class=\"arc-slot\"><a class=\"arc-card\" data-design-card=\"true\" style=\"--m-a:#7B4BA6;--m-b:#241732;--m-glow:rgba(150,240,205,.42);--m-accent:#CFF6E6\" href=\"/play/lexicon-hands?from=%2Farcade\"><span class=\"arc-card-glow\" aria-hidden=\"true\"></span><div class=\"arc-card-top\"><span class=\"arc-mark\"><svg viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"7\" y=\"11\" width=\"11\" height=\"15\" rx=\"1.6\" transform=\"rotate(-10 12.5 18.5)\"></rect><rect x=\"14\" y=\"9\" width=\"11\" height=\"15\" rx=\"1.6\" transform=\"rotate(10 19.5 16.5)\"></rect></svg></span><span class=\"arc-chips\"></span></div><div class=\"arc-card-body\"><h3 data-design-title=\"true\" class=\"arc-name\">Lexicon Hands</h3><p class=\"arc-tag\">어원·품사 시너지로 배수를 폭발시켜라</p></div><div class=\"arc-card-foot\"><span class=\"arc-ref\"><span class=\"arc-code\">IN-04</span>L4+ 시너지</span><span class=\"arc-play\">Play <span class=\"arc-arrow\">→</span></span></div></a><button type=\"button\" class=\"arc-brief\" aria-label=\"Lexicon Hands — 게임 설명과 연습 보기\" aria-haspopup=\"dialog\" aria-expanded=\"false\"><svg viewBox=\"0 0 24 24\" width=\"17\" height=\"17\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"9\"></circle><path d=\"M9.6 9.4a2.5 2.5 0 1 1 3.4 2.3c-.7.3-1 .9-1 1.6v.3\"></path><path d=\"M12 17.2h.01\"></path></svg></button></div><div class=\"arc-slot\"><a class=\"arc-card\" data-design-card=\"true\" style=\"--m-a:#9A7B3C;--m-b:#2E2A1C;--m-glow:rgba(214,184,110,.46);--m-accent:#F0E4C2\" href=\"/play/lexicon-detective?from=%2Farcade\"><span class=\"arc-card-glow\" aria-hidden=\"true\"></span><div class=\"arc-card-top\"><span class=\"arc-mark\"><svg viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"14\" cy=\"13\" r=\"6.5\"></circle><path d=\"M18.8 17.8L25 24\"></path><path d=\"M11 13h6\" opacity=\".5\"></path></svg></span><span class=\"arc-chips\"></span></div><div class=\"arc-card-body\"><h3 data-design-title=\"true\" class=\"arc-name\">Lexicon Detective</h3><p class=\"arc-tag\">현장 단서를 수확해 사건을 재구성하라</p></div><div class=\"arc-card-foot\"><span class=\"arc-ref\"><span class=\"arc-code\">IN-05</span>L5 추리</span><span class=\"arc-play\">Play <span class=\"arc-arrow\">→</span></span></div></a><button type=\"button\" class=\"arc-brief\" aria-label=\"Lexicon Detective — 게임 설명과 연습 보기\" aria-haspopup=\"dialog\" aria-expanded=\"false\"><svg viewBox=\"0 0 24 24\" width=\"17\" height=\"17\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"9\"></circle><path d=\"M9.6 9.4a2.5 2.5 0 1 1 3.4 2.3c-.7.3-1 .9-1 1.6v.3\"></path><path d=\"M12 17.2h.01\"></path></svg></button></div><div class=\"arc-slot\"><a class=\"arc-card\" data-design-card=\"true\" style=\"--m-a:#3E6EA6;--m-b:#152238;--m-glow:rgba(130,180,255,.44);--m-accent:#CFE2FA\" href=\"/play/lexicon-estate?from=%2Farcade\"><span class=\"arc-card-glow\" aria-hidden=\"true\"></span><div class=\"arc-card-top\"><span class=\"arc-mark\"><svg viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"5\" y=\"6\" width=\"22\" height=\"20\" rx=\"2\"></rect><path d=\"M16 6v20M5 15h11\"></path><path d=\"M16 21h11\" opacity=\".5\"></path></svg></span><span class=\"arc-chips\"></span></div><div class=\"arc-card-body\"><h3 data-design-title=\"true\" class=\"arc-name\">Lexicon Estate</h3><p class=\"arc-tag\">단어-방을 배치해 의미장 저택을 짓다</p></div><div class=\"arc-card-foot\"><span class=\"arc-ref\"><span class=\"arc-code\">IN-06</span>L5 의미망</span><span class=\"arc-play\">Play <span class=\"arc-arrow\">→</span></span></div></a><button type=\"button\" class=\"arc-brief\" aria-label=\"Lexicon Estate — 게임 설명과 연습 보기\" aria-haspopup=\"dialog\" aria-expanded=\"false\"><svg viewBox=\"0 0 24 24\" width=\"17\" height=\"17\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"9\"></circle><path d=\"M9.6 9.4a2.5 2.5 0 1 1 3.4 2.3c-.7.3-1 .9-1 1.6v.3\"></path><path d=\"M12 17.2h.01\"></path></svg></button></div><div class=\"arc-slot\"><a class=\"arc-card\" data-design-card=\"true\" style=\"--m-a:#3B4468;--m-b:#0A0E1E;--m-glow:rgba(255,176,86,.42);--m-accent:#FFD9A0\" href=\"/play/word-orrery?from=%2Farcade\"><span class=\"arc-card-glow\" aria-hidden=\"true\"></span><div class=\"arc-card-top\"><span class=\"arc-mark\"><svg viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"16\" cy=\"16\" r=\"4.5\"></circle><ellipse cx=\"16\" cy=\"16\" rx=\"11\" ry=\"11\" opacity=\".55\"></ellipse><circle cx=\"27\" cy=\"16\" r=\"1.7\" fill=\"currentColor\" stroke=\"none\"></circle></svg></span><span class=\"arc-chips\"></span></div><div class=\"arc-card-body\"><h3 data-design-title=\"true\" class=\"arc-name\">The Word Orrery</h3><p class=\"arc-tag\">행성을 탐사해 앎으로 핵의 봉인을 연다</p></div><div class=\"arc-card-foot\"><span class=\"arc-ref\"><span class=\"arc-code\">IN-07</span>L5 탐사</span><span class=\"arc-play\">Play <span class=\"arc-arrow\">→</span></span></div></a><button type=\"button\" class=\"arc-brief\" aria-label=\"The Word Orrery — 게임 설명과 연습 보기\" aria-haspopup=\"dialog\" aria-expanded=\"false\"><svg viewBox=\"0 0 24 24\" width=\"17\" height=\"17\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"9\"></circle><path d=\"M9.6 9.4a2.5 2.5 0 1 1 3.4 2.3c-.7.3-1 .9-1 1.6v.3\"></path><path d=\"M12 17.2h.01\"></path></svg></button></div></div></section><p class=\"arc-note\">도서 챕터 · 공용 단어장 · 내 스크립트에서 <strong>“아케이드에서 플레이”</strong>로 들어오면 그 자료의 단어가 이 페이지의 <strong>모든 실험</strong>에 적용됩니다. 아무 것도 지정하지 않으면 복습 큐의 단어로 진행하고, 단어가 모자라면 맛보기로 열립니다 (맛보기는 기억 곡선에 남지 않아요).</p><p class=\"arc-credit\">배경음악: <a href=\"https://creatorchords.com\" target=\"_blank\" rel=\"noopener noreferrer\">Alexander Nakarada</a> · <a href=\"https://www.scottbuckley.com.au/\" target=\"_blank\" rel=\"noopener noreferrer\">Scott Buckley</a> · <a href=\"https://creativecommons.org/licenses/by/4.0/\" target=\"_blank\" rel=\"noopener noreferrer\">CC-BY 4.0</a> · 효과음: Mixkit · 곡별 크레딧은 <a href=\"/audio/games/CREDITS.txt\" target=\"_blank\" rel=\"noopener noreferrer\">CREDITS</a></p></div></div>"
+
+[36m [2m❯[22m expectUnavailable src/app/(main)/arcade/__tests__/vocab-stats-unavailable.test.tsx:[2m51:13[22m[39m
+    [90m 49| [39m
+    [90m 50| [39m[35mfunction[39m [34mexpectUnavailable[39m(h[33m:[39m string) {
+    [90m 51| [39m  [34mexpect[39m(h)[33m.[39m[34mtoMatch[39m([36m/role="status"[^>]*data-testid="arcade-vocab-stats[39m…
+    [90m   | [39m            [31m^[39m
+    [90m 52| [39m  [35mconst[39m a [33m=[39m h[33m.[39m[34mmatch[39m([36m/<a [^>]*data-testid="arcade-vocab-stats-reload"[^[39m…
+    [90m 53| [39m  [34mexpect[39m(a)[33m.[39m[34mtoContain[39m([32m'href="/arcade"'[39m)
+[90m [2m❯[22m src/app/(main)/arcade/__tests__/vocab-stats-unavailable.test.tsx:[2m89:5[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯[22m[39m
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m7 passed[39m[22m[90m (8)[39m
+[2m   Start at [22m 16:06:38
+[2m   Duration [22m 18.44s[2m (transform 7.83s, setup 0ms, collect 11.15s, tests 380ms, environment 1ms, prepare 1.02s)[22m
+
