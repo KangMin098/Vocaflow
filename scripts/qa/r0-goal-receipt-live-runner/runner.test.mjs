@@ -487,7 +487,7 @@ test('DEP: missing @playwright/test → STOP_DEPENDENCY_MISSING and no marker (p
   assert.deepEqual(r2.problems, ['playwright_import_failed']); assert.equal(preCalled, 0); assert.equal(fs.files.size, 0)
 })
 test('DEP: dependency present → order is resolve, import, then claim; pw handed to the run', async () => {
-  const order = [], fs = memFs(), PW = { chromium: {} }
+  const order = [], fs = memFs(), PW = { chromium: { launch: () => {} } }
   const dep = () => R.loadPlaywright({ appPackageJson: '/x/apps/web/package.json', createRequireFn: (p) => { order.push('createRequire:' + p); return { resolve: (m) => { order.push('resolve:' + m); return '/x/pw.js' } } }, importFn: async (p) => { order.push('import:' + p); return PW } })
   const r = await R.prepareExecute({ loadDep: dep, pre: () => { order.push('claim'); return pre({ fs }) } })
   assert.equal(r.stop, null); assert.equal(r.pw, PW); assert.equal(fs.files.size, 1)
@@ -495,4 +495,23 @@ test('DEP: dependency present → order is resolve, import, then claim; pw hande
   const src = readFileSync(resolve(HERE, 'run.mjs'), 'utf8')
   assert.ok(src.indexOf('loadPlaywright({') < src.indexOf('pre: () => preExecute(')); assert.ok(!src.includes("await import('@playwright/test')"))
   assert.ok(src.includes("resolve(ROOT, 'apps/web/package.json')"))
+})
+
+// ── T-0517 DEP-2: namespace vs default normalization, chromium.launch validated before the claim ──
+test('DEP-2 smoke: the declared main-serving @playwright/test resolves and exposes chromium.launch (no launch, no app, no Auth)', async () => {
+  const { createRequire } = await import('node:module')
+  const { pathToFileURL } = await import('node:url')
+  const r = await R.loadPlaywright({ appPackageJson: 'D:/workspace/Vocaflow-main-serving/apps/web/package.json', createRequireFn: createRequire, importFn: (p) => import(pathToFileURL(p).href) })
+  assert.equal(r.stop, null, JSON.stringify(r.problems)); assert.equal(typeof r.pw.chromium.launch, 'function')
+})
+test('DEP-2: CJS-style namespace (exports on default) is normalized; malformed namespaces stop with no pre() and no marker', async () => {
+  const launch = () => {}
+  assert.equal(R.normalizePlaywright({ default: { chromium: { launch } } }).chromium.launch, launch)
+  assert.equal(R.normalizePlaywright({ chromium: { launch } }).chromium.launch, launch)
+  for (const ns of [{}, { default: {} }, { chromium: {} }, { default: { chromium: { launch: 'x' } } }, null]) {
+    const fs = memFs(); let preCalled = 0
+    const dep = () => R.loadPlaywright({ appPackageJson: '/x', createRequireFn: () => ({ resolve: () => '/x/index.js' }), importFn: async () => ns })
+    const r = await R.prepareExecute({ loadDep: dep, pre: () => { preCalled++; return pre({ fs }) } })
+    assert.equal(r.stop, 'STOP_DEPENDENCY_MISSING'); assert.deepEqual(r.problems, ['playwright_chromium_launch_unusable']); assert.equal(preCalled, 0); assert.equal(fs.files.size, 0)
+  }
 })

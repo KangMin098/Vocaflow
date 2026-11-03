@@ -373,7 +373,15 @@ export const STOP_DEPENDENCY_MISSING = 'STOP_DEPENDENCY_MISSING'
 export async function loadPlaywright({ appPackageJson, createRequireFn, importFn }) {
   let path
   try { path = createRequireFn(appPackageJson).resolve('@playwright/test') } catch { return { stop: STOP_DEPENDENCY_MISSING, problems: ['playwright_unresolvable_from_apps_web'] } }
-  try { return { stop: null, problems: [], pw: await importFn(path) } } catch { return { stop: STOP_DEPENDENCY_MISSING, problems: ['playwright_import_failed'] } }
+  let ns
+  try { ns = await importFn(path) } catch { return { stop: STOP_DEPENDENCY_MISSING, problems: ['playwright_import_failed'] } }
+  const pw = normalizePlaywright(ns)
+  return pw ? { stop: null, problems: [], pw } : { stop: STOP_DEPENDENCY_MISSING, problems: ['playwright_chromium_launch_unusable'] }
+}
+/** CJS index.js imported dynamically exposes the exports on namespace.default; pick whichever carries a usable chromium.launch */
+export function normalizePlaywright(ns) {
+  for (const c of [ns, ns?.default]) if (c && typeof c.chromium?.launch === 'function') return c
+  return null
 }
 /** order contract: dependency first, then the gates that claim the marker. A dependency stop never reaches pre(). */
 export async function prepareExecute({ loadDep, pre }) {
