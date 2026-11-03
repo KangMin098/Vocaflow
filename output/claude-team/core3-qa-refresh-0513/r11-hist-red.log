@@ -1,0 +1,58 @@
+✖ HIST-GATE: links hidden while the gate is checking, then shown → same receipt (one click) (2.9879ms)
+✖ HIST-GATE: gate never resolves → timeout STOP; changed identity → STOP_IDENTITY_MISMATCH; duplicates → STOP; no click (0.3204ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 0
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 91.9586
+
+✖ failing tests:
+
+test at scripts\qa\r0-goal-receipt-live-runner\runner.test.mjs:541:1
+✖ HIST-GATE: links hidden while the gate is checking, then shown → same receipt (one click) (2.9879ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+  +   problems: [
+  +     'history_links_to_attempt:0'
+  +   ],
+  +   stop: 'STOP_JOURNEY_FAIL'
+  -   problems: [],
+  -   stop: null
+    }
+  
+      at TestContext.<anonymous> (file:///D:/workspace/vocaflow-core3-qa-refresh/scripts/qa/r0-goal-receipt-live-runner/runner.test.mjs:543:10)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { stop: 'STOP_JOURNEY_FAIL', problems: [ 'history_links_to_attempt:0' ] },
+    expected: { stop: null, problems: [] },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at scripts\qa\r0-goal-receipt-live-runner\runner.test.mjs:546:1
+✖ HIST-GATE: gate never resolves → timeout STOP; changed identity → STOP_IDENTITY_MISMATCH; duplicates → STOP; no click (0.3204ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  +   'history_links_to_attempt:0'
+  -   'history_link_timeout'
+    ]
+  
+      at TestContext.<anonymous> (file:///D:/workspace/vocaflow-core3-qa-refresh/scripts/qa/r0-goal-receipt-live-runner/runner.test.mjs:549:54)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'history_links_to_attempt:0' ],
+    expected: [ 'history_link_timeout' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

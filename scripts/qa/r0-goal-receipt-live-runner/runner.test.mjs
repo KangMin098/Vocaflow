@@ -361,9 +361,9 @@ test('R4: /practice -> own history -> same receipt (read-only, one click, exact 
   assert.deepEqual(h.rec.goto, ['/practice']); assert.equal(h.rec.clicks, 1)
 })
 test('R4: history not ok / link missing or duplicated / landing elsewhere stops without retry', async () => {
-  for (const [o, p] of [[{ state: 'unavailable' }, 'history_state:unavailable'], [{ state: 'signed_out' }, 'history_state:signed_out'], [{ links: 0 }, 'history_links_to_attempt:0'], [{ links: 2 }, 'history_links_to_attempt:2'], [{ landAt: 'http://localhost:3000/practice/receipt/99999999-2222-3333-4444-555555555555' }, 'history_reentry_other_receipt'], [{ landAt: 'http://evil.example/practice/receipt/' + AID }, 'history_reentry_other_receipt']]) {
+  for (const [o, p] of [[{ state: 'unavailable' }, 'history_state:unavailable'], [{ state: 'signed_out' }, 'history_state:signed_out'], [{ links: 0 }, 'history_link_timeout'], [{ links: 2 }, 'history_links_to_attempt:2'], [{ landAt: 'http://localhost:3000/practice/receipt/99999999-2222-3333-4444-555555555555' }, 'history_reentry_other_receipt'], [{ landAt: 'http://evil.example/practice/receipt/' + AID }, 'history_reentry_other_receipt']]) {
     const h = historyPage(o)
-    const r = await R.reenterFromHistory(h.page, AID, 'http://localhost:3000')
+    const r = await R.reenterFromHistory(h.page, AID, 'http://localhost:3000', fastWait)
     assert.equal(r.stop, 'STOP_JOURNEY_FAIL'); assert.deepEqual(r.problems, [p]); assert.ok(h.rec.clicks <= 1); assert.equal(h.rec.goto.length, 1)
   }
 })
@@ -514,4 +514,48 @@ test('DEP-2: CJS-style namespace (exports on default) is normalized; malformed n
     const r = await R.prepareExecute({ loadDep: dep, pre: () => { preCalled++; return pre({ fs }) } })
     assert.equal(r.stop, 'STOP_DEPENDENCY_MISSING'); assert.deepEqual(r.problems, ['playwright_chromium_launch_unusable']); assert.equal(preCalled, 0); assert.equal(fs.files.size, 0)
   }
+})
+
+// ── T-0517 69af correction: history links appear only after ReceiptViewerGate resolves ──
+function gatedHistoryPage({ checkingReads = 3, final = 'same', links = 1 } = {}) {
+  const rec = { goto: [], clicks: 0, reads: 0 }
+  let url = 'about:blank'
+  const resolved = () => rec.reads > checkingReads
+  const page = {
+    goto: async (p) => { rec.goto.push(p); url = new URL(p, 'http://localhost:3000').href },
+    url: () => url,
+    locator: (sel) => ({
+      waitFor: async () => {},
+      getAttribute: async (a) => (a === 'data-state' ? 'ok' : null),
+      count: async () => {
+        if (sel.startsWith(R.SEL.historyOpen)) { rec.reads++; return resolved() && final === 'same' ? links : 0 }
+        if (sel.includes('data-viewer="changed"')) return resolved() && final === 'changed' ? 1 : 0
+        return 0
+      },
+      click: async () => { rec.clicks++; const m = /href="([^"]+)"/.exec(sel); url = new URL(m[1], 'http://localhost:3000').href },
+    }),
+  }
+  return { page, rec }
+}
+const fastWait = { wait: (read, ok) => R.waitFor(read, ok, { timeoutMs: 2000, stepMs: 250, sleep: async () => {} }) }
+test('HIST-GATE: links hidden while the gate is checking, then shown → same receipt (one click)', async () => {
+  const h = gatedHistoryPage()
+  assert.deepEqual(await R.reenterFromHistory(h.page, AID, 'http://localhost:3000', fastWait), { stop: null, problems: [] })
+  assert.equal(h.rec.clicks, 1); assert.deepEqual(h.rec.goto, ['/practice'])
+})
+test('HIST-GATE: gate never resolves → timeout STOP; changed identity → STOP_IDENTITY_MISMATCH; duplicates → STOP; no click', async () => {
+  const t = gatedHistoryPage({ checkingReads: 1e9 })
+  const rt = await R.reenterFromHistory(t.page, AID, 'http://localhost:3000', fastWait)
+  assert.equal(rt.stop, 'STOP_JOURNEY_FAIL'); assert.deepEqual(rt.problems, ['history_link_timeout']); assert.equal(t.rec.clicks, 0)
+  const c = gatedHistoryPage({ final: 'changed' })
+  const rc = await R.reenterFromHistory(c.page, AID, 'http://localhost:3000', fastWait)
+  assert.equal(rc.stop, 'STOP_IDENTITY_MISMATCH'); assert.deepEqual(rc.problems, ['history_viewer_changed']); assert.equal(c.rec.clicks, 0)
+  const d = gatedHistoryPage({ links: 2 })
+  const rd = await R.reenterFromHistory(d.page, AID, 'http://localhost:3000', fastWait)
+  assert.equal(rd.stop, 'STOP_JOURNEY_FAIL'); assert.deepEqual(rd.problems, ['history_links_to_attempt:2']); assert.equal(d.rec.clicks, 0)
+})
+test('HIST-GATE: early stops keep the authHttp metadata that was already collected', async () => {
+  const f = fakePw({ uids: [aScope.expected_identity.B_user_id, aScope.expected_identity.A_user_id] })
+  const r = await run(f)
+  assert.equal(r.stop, 'STOP_IDENTITY_MISMATCH'); assert.ok(r.authHttp && typeof r.authHttp.A === 'object' && typeof r.authHttp.B === 'object')
 })

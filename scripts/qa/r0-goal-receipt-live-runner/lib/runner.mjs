@@ -30,6 +30,7 @@ export const SEL = Object.freeze({
   receiptNotFound: '[data-testid="receipt-not-found"]',
   history: '[data-testid="practice-history"]',
   historyOpen: '[data-testid="practice-history-open"]',
+  viewerChanged: '[data-testid="receipt-viewer-hidden"][data-viewer="changed"]',
 })
 export const ANALYTICS = Object.freeze([/\/api\/analytics\/event(\?|$)/, /posthog/i])
 
@@ -211,12 +212,12 @@ export async function journey({ pw, baseURL, loadCreds, expectedIdentity, articl
   }
   try {
     const a = await (await ctxFor('A')).newPage()
-    const la = await login(a, 'A'); if (la) return { ...la, blocked }
+    const la = await login(a, 'A'); if (la) return { ...la, blocked, authHttp }
     if (authStop()) return { ...authStop(), blocked, authHttp }
     log('A_login')
     // B signs in (separate context) and is identity-checked BEFORE the first mutation (goal create)
     const b = await (await ctxFor('B')).newPage()
-    const lb = await login(b, 'B'); if (lb) return { ...lb, blocked }
+    const lb = await login(b, 'B'); if (lb) return { ...lb, blocked, authHttp }
     if (authStop()) return { ...authStop(), blocked, authHttp }
     log('B_login')
     await a.goto('/library/scripts')
@@ -226,40 +227,40 @@ export async function journey({ pw, baseURL, loadCreds, expectedIdentity, articl
     await a.getByRole(SEL.goalConfirmGroup.role, { name: SEL.goalConfirmGroup.name }).getByRole(SEL.goalConfirm.role, { name: SEL.goalConfirm.name }).click()
     log('A_goal_create_clicked_once')
     const listed = await wait(() => a.getByRole(SEL.goalList.role, { name: SEL.goalList.name }).getByRole('listitem').count().catch(() => 0), (n) => n >= 1)
-    if (!listed.ok || listed.value !== 1) return { stop: listed.value > 1 ? STOPS.GOAL : STOPS.AMBIGUOUS, problems: [`goal_list_items:${listed.value}`], blocked }
+    if (!listed.ok || listed.value !== 1) return { stop: listed.value > 1 ? STOPS.GOAL : STOPS.AMBIGUOUS, problems: [`goal_list_items:${listed.value}`], blocked, authHttp }
 
     await a.goto(`/practice/article/${articleId}`)
     await a.locator(SEL.picker).waitFor()
     const values = await a.locator(SEL.pickerRadios).evaluateAll((els) => els.map((e) => e.value))
     const g = pickGoal(values)
-    if (g.stop) return { ...g, blocked }
+    if (g.stop) return { ...g, blocked, authHttp }
     await a.locator(`${SEL.pickerRadios}[value="${g.value}"]`).check()
     await a.locator(SEL.pickerStart).click(); log('A_goal_selected')
     await a.getByRole(SEL.choiceGroup.role, { name: SEL.choiceGroup.name }).getByRole('radio').first().click()
     if (authStop()) return { ...authStop(), blocked, authHttp }
     await a.getByRole(SEL.submit.role, { name: SEL.submit.name }).click(); log('A_submitted_once')
     const link = a.locator(SEL.receiptLink)
-    try { await link.waitFor({ timeout: 30_000 }) } catch { return { stop: classifyError(await a.locator('[role="alert"],[role="status"]').allInnerTexts().catch(() => [])), problems: ['no_receipt_link'], blocked } }
-    if (!(await a.locator(SEL.attribution).count())) return { stop: STOPS.GOAL, problems: ['goal_attribution_missing'], blocked }
+    try { await link.waitFor({ timeout: 30_000 }) } catch { return { stop: classifyError(await a.locator('[role="alert"],[role="status"]').allInnerTexts().catch(() => [])), problems: ['no_receipt_link'], blocked, authHttp } }
+    if (!(await a.locator(SEL.attribution).count())) return { stop: STOPS.GOAL, problems: ['goal_attribution_missing'], blocked, authHttp }
     const attemptId = attemptFromHref(await link.getAttribute('href'))
-    if (!attemptId) return { stop: STOPS.JOURNEY, problems: ['receipt_href_shape'], blocked }
+    if (!attemptId) return { stop: STOPS.JOURNEY, problems: ['receipt_href_shape'], blocked, authHttp }
 
     await a.goto(`/practice/receipt/${attemptId}`)
     await a.locator(SEL.receiptReady).waitFor(); log('A_receipt_ready')
     await a.reload()
     await a.locator(SEL.receiptReady).waitFor(); log('A_receipt_ready_after_reload')
-    const re = await reenterFromHistory(a, attemptId, baseURL)
-    if (re.stop) return { ...re, blocked }
+    const re = await reenterFromHistory(a, attemptId, baseURL, { wait })
+    if (re.stop) return { ...re, blocked, authHttp }
     log('A_history_reentry_same_receipt')
 
     await b.goto(`/practice/receipt/${attemptId}`)
     const bState = (await b.locator(SEL.receiptNotFound).count()) === 1 && (await b.locator(SEL.receiptReady).count()) === 0 ? 'not_found' : 'visible_or_other'
     const iso = checkIsolation({ state: bState })
-    if (iso.stop) return { ...iso, blocked }
+    if (iso.stop) return { ...iso, blocked, authHttp }
     log('B_denied')
-    if (offOrigin.length) return { stop: STOPS.SCOPE, problems: ['navigation_off_origin'], blocked }
+    if (offOrigin.length) return { stop: STOPS.SCOPE, problems: ['navigation_off_origin'], blocked, authHttp }
     if (authStop()) return { ...authStop(), blocked, authHttp }
-    return { stop: null, problems: [], authHttp, attemptId, goal: { goalId: g.goalId, revision: 1 }, blocked }
+    return { stop: null, problems: [], authHttp, attemptId, goal: { goalId: g.goalId, revision: 1 }, blocked, authHttp }
   } finally {
     await browser.close()
   }
@@ -319,15 +320,21 @@ export function checkAuthHttp(budget, outcome, observed) {
  * Exactly one history link must point at /practice/receipt/<attemptId>; it is opened by click (normal navigation), and the
  * receipt must render ready at that same path. Reads only; any other state stops (no retry, no other link, no guessed id).
  */
-export async function reenterFromHistory(page, attemptId, baseURL) {
+export async function reenterFromHistory(page, attemptId, baseURL, { wait = waitFor } = {}) {
   await page.goto('/practice')
   const sec = page.locator(SEL.history)
   await sec.waitFor()
   const state = await sec.getAttribute('data-state')
   if (state !== 'ok') return { stop: STOPS.JOURNEY, problems: ['history_state:' + state] } // readPracticeAttemptHistory states: ok | signed_out | unavailable
   const href = '/practice/receipt/' + attemptId
-  const link = page.locator(SEL.historyOpen + '[href="' + href + '"]')
-  const n = await link.count()
+  // the list is rendered inside ReceiptViewerGate: hidden while useStoryAuthGuard is 'checking'. Wait (bounded, read-only)
+  // until the exact visible link appears or the gate reports a changed viewer; never click before that, never resend.
+  const link = page.locator(SEL.historyOpen + '[href="' + href + '"]:visible')
+  const changed = page.locator(SEL.viewerChanged)
+  const seen = await wait(async () => ({ links: await link.count().catch(() => 0), changed: await changed.count().catch(() => 0) }), (v) => v.links >= 1 || v.changed >= 1)
+  if (seen.value?.changed >= 1) return { stop: STOPS.IDENTITY, problems: ['history_viewer_changed'] }
+  if (!seen.ok) return { stop: STOPS.JOURNEY, problems: ['history_link_timeout'] }
+  const n = seen.value.links
   if (n !== 1) return { stop: STOPS.JOURNEY, problems: ['history_links_to_attempt:' + n] }
   await link.click()
   await page.locator(SEL.receiptReady).waitFor()
