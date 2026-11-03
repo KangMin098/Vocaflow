@@ -1,0 +1,145 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+◇ injected env (0) from ..\..\.env.local // tip: ⌘ suppress logs { quiet: true }
+◇ injected env (0) from .env.local // tip: ⌁ auth for agents [www.vestauth.com]
+
+[7m[1m[36m RUN [39m[22m[27m [36mv1.6.1[39m [90mD:/workspace/vocaflow-flashcard-modifiers/apps/web[39m
+
+ [33m❯[39m src/components/flashcard/__tests__/session-keyboard-modifier-guard.test.tsx [2m ([22m[2m7 tests[22m [2m|[22m [31m5 failed[39m[2m)[22m[33m 30910[2mms[22m[39m
+[31m   [33m❯[31m src/components/flashcard/__tests__/session-keyboard-modifier-guard.test.tsx[2m > [22mFlashcardSession 전역 단축키 — 조합키 · 입력 조합 · 반복은 평가가 아니다[2m > [22m(a) Alt+1 → 평가 기록 0 · 카드 그대로(평가 막대 유지)[39m
+[31m     → expected [ { word: 'word1', rating: 1 } ] to deeply equal [][39m
+[31m   [33m❯[31m src/components/flashcard/__tests__/session-keyboard-modifier-guard.test.tsx[2m > [22mFlashcardSession 전역 단축키 — 조합키 · 입력 조합 · 반복은 평가가 아니다[2m > [22m(b) Ctrl+3 → 평가 기록 0[39m
+[31m     → expected [ { word: 'word1', rating: 3 } ] to deeply equal [][39m
+[31m   [33m❯[31m src/components/flashcard/__tests__/session-keyboard-modifier-guard.test.tsx[2m > [22mFlashcardSession 전역 단축키 — 조합키 · 입력 조합 · 반복은 평가가 아니다[2m > [22m(c) Meta(Cmd)+2 → 평가 기록 0[39m
+[31m     → expected [ { word: 'word1', rating: 2 } ] to deeply equal [][39m
+[31m   [33m❯[31m src/components/flashcard/__tests__/session-keyboard-modifier-guard.test.tsx[2m > [22mFlashcardSession 전역 단축키 — 조합키 · 입력 조합 · 반복은 평가가 아니다[2m > [22m(d) 입력 조합 중(isComposing) 4 → 평가 기록 0[39m
+[31m     → expected [ { word: 'word1', rating: 4 } ] to deeply equal [][39m
+[31m   [33m❯[31m src/components/flashcard/__tests__/session-keyboard-modifier-guard.test.tsx[2m > [22mFlashcardSession 전역 단축키 — 조합키 · 입력 조합 · 반복은 평가가 아니다[2m > [22m(e) 누르고 있는 반복(repeat) 3 → 평가 기록 0[39m
+[31m     → expected [ { word: 'word1', rating: 3 } ] to deeply equal [][39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[1m[7m Failed Tests 5 [27m[22m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/components/flashcard/__tests__/session-keyboard-modifier-guard.test.tsx[2m > [22mFlashcardSession 전역 단축키 — 조합키 · 입력 조합 · 반복은 평가가 아니다[2m > [22m(a) Alt+1 → 평가 기록 0 · 카드 그대로(평가 막대 유지)
+[31m[1mAssertionError[22m: expected [ { word: 'word1', rating: 1 } ] to deeply equal [][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- Array [][39m
+[31m+ Array [[39m
+[31m+   Object {[39m
+[31m+     "rating": 1,[39m
+[31m+     "word": "word1",[39m
+[31m+   },[39m
+[31m+ ][39m
+
+[36m [2m❯[22m src/components/flashcard/__tests__/session-keyboard-modifier-guard.test.tsx:[2m134:33[22m[39m
+    [90m132| [39m    [35mawait[39m page[33m.[39mkeyboard[33m.[39m[34mup[39m([32m'Alt'[39m)
+    [90m133| [39m    [35mawait[39m page[33m.[39m[34mwaitForTimeout[39m([34m500[39m)
+    [90m134| [39m    [34mexpect[39m([35mawait[39m [34mpending[39m(page))[33m.[39m[34mtoEqual[39m([])
+    [90m   | [39m                                [31m^[39m
+    [90m135| [39m    [34mexpect[39m([35mawait[39m page[33m.[39m[34mlocator[39m([33mRATING_BAR[39m)[33m.[39m[34misVisible[39m())[33m.[39m[34mtoBe[39m([35mtrue[39m)
+    [90m136| [39m    [35mawait[39m page[33m.[39m[34mclose[39m()
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/components/flashcard/__tests__/session-keyboard-modifier-guard.test.tsx[2m > [22mFlashcardSession 전역 단축키 — 조합키 · 입력 조합 · 반복은 평가가 아니다[2m > [22m(b) Ctrl+3 → 평가 기록 0
+[31m[1mAssertionError[22m: expected [ { word: 'word1', rating: 3 } ] to deeply equal [][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- Array [][39m
+[31m+ Array [[39m
+[31m+   Object {[39m
+[31m+     "rating": 3,[39m
+[31m+     "word": "word1",[39m
+[31m+   },[39m
+[31m+ ][39m
+
+[36m [2m❯[22m src/components/flashcard/__tests__/session-keyboard-modifier-guard.test.tsx:[2m145:33[22m[39m
+    [90m143| [39m    [35mawait[39m page[33m.[39mkeyboard[33m.[39m[34mup[39m([32m'Control'[39m)
+    [90m144| [39m    [35mawait[39m page[33m.[39m[34mwaitForTimeout[39m([34m500[39m)
+    [90m145| [39m    [34mexpect[39m([35mawait[39m [34mpending[39m(page))[33m.[39m[34mtoEqual[39m([])
+    [90m   | [39m                                [31m^[39m
+    [90m146| [39m    [34mexpect[39m([35mawait[39m page[33m.[39m[34mlocator[39m([33mRATING_BAR[39m)[33m.[39m[34misVisible[39m())[33m.[39m[34mtoBe[39m([35mtrue[39m)
+    [90m147| [39m    [35mawait[39m page[33m.[39m[34mclose[39m()
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/components/flashcard/__tests__/session-keyboard-modifier-guard.test.tsx[2m > [22mFlashcardSession 전역 단축키 — 조합키 · 입력 조합 · 반복은 평가가 아니다[2m > [22m(c) Meta(Cmd)+2 → 평가 기록 0
+[31m[1mAssertionError[22m: expected [ { word: 'word1', rating: 2 } ] to deeply equal [][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- Array [][39m
+[31m+ Array [[39m
+[31m+   Object {[39m
+[31m+     "rating": 2,[39m
+[31m+     "word": "word1",[39m
+[31m+   },[39m
+[31m+ ][39m
+
+[36m [2m❯[22m src/components/flashcard/__tests__/session-keyboard-modifier-guard.test.tsx:[2m156:33[22m[39m
+    [90m154| [39m    [35mawait[39m page[33m.[39mkeyboard[33m.[39m[34mup[39m([32m'Meta'[39m)
+    [90m155| [39m    [35mawait[39m page[33m.[39m[34mwaitForTimeout[39m([34m500[39m)
+    [90m156| [39m    [34mexpect[39m([35mawait[39m [34mpending[39m(page))[33m.[39m[34mtoEqual[39m([])
+    [90m   | [39m                                [31m^[39m
+    [90m157| [39m    [34mexpect[39m([35mawait[39m page[33m.[39m[34mlocator[39m([33mRATING_BAR[39m)[33m.[39m[34misVisible[39m())[33m.[39m[34mtoBe[39m([35mtrue[39m)
+    [90m158| [39m    [35mawait[39m page[33m.[39m[34mclose[39m()
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/components/flashcard/__tests__/session-keyboard-modifier-guard.test.tsx[2m > [22mFlashcardSession 전역 단축키 — 조합키 · 입력 조합 · 반복은 평가가 아니다[2m > [22m(d) 입력 조합 중(isComposing) 4 → 평가 기록 0
+[31m[1mAssertionError[22m: expected [ { word: 'word1', rating: 4 } ] to deeply equal [][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- Array [][39m
+[31m+ Array [[39m
+[31m+   Object {[39m
+[31m+     "rating": 4,[39m
+[31m+     "word": "word1",[39m
+[31m+   },[39m
+[31m+ ][39m
+
+[36m [2m❯[22m src/components/flashcard/__tests__/session-keyboard-modifier-guard.test.tsx:[2m165:33[22m[39m
+    [90m163| [39m    [35mawait[39m [34mdispatch[39m(page[33m,[39m { key[33m:[39m [32m'4'[39m[33m,[39m code[33m:[39m [32m'Digit4'[39m[33m,[39m isComposing[33m:[39m [35mtrue[39m…
+    [90m164| [39m    [35mawait[39m page[33m.[39m[34mwaitForTimeout[39m([34m500[39m)
+    [90m165| [39m    [34mexpect[39m([35mawait[39m [34mpending[39m(page))[33m.[39m[34mtoEqual[39m([])
+    [90m   | [39m                                [31m^[39m
+    [90m166| [39m    [34mexpect[39m([35mawait[39m page[33m.[39m[34mlocator[39m([33mRATING_BAR[39m)[33m.[39m[34misVisible[39m())[33m.[39m[34mtoBe[39m([35mtrue[39m)
+    [90m167| [39m    [35mawait[39m page[33m.[39m[34mclose[39m()
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/components/flashcard/__tests__/session-keyboard-modifier-guard.test.tsx[2m > [22mFlashcardSession 전역 단축키 — 조합키 · 입력 조합 · 반복은 평가가 아니다[2m > [22m(e) 누르고 있는 반복(repeat) 3 → 평가 기록 0
+[31m[1mAssertionError[22m: expected [ { word: 'word1', rating: 3 } ] to deeply equal [][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- Array [][39m
+[31m+ Array [[39m
+[31m+   Object {[39m
+[31m+     "rating": 3,[39m
+[31m+     "word": "word1",[39m
+[31m+   },[39m
+[31m+ ][39m
+
+[36m [2m❯[22m src/components/flashcard/__tests__/session-keyboard-modifier-guard.test.tsx:[2m174:33[22m[39m
+    [90m172| [39m    [35mawait[39m [34mdispatch[39m(page[33m,[39m { key[33m:[39m [32m'3'[39m[33m,[39m code[33m:[39m [32m'Digit3'[39m[33m,[39m repeat[33m:[39m [35mtrue[39m })
+    [90m173| [39m    [35mawait[39m page[33m.[39m[34mwaitForTimeout[39m([34m500[39m)
+    [90m174| [39m    [34mexpect[39m([35mawait[39m [34mpending[39m(page))[33m.[39m[34mtoEqual[39m([])
+    [90m   | [39m                                [31m^[39m
+    [90m175| [39m    [34mexpect[39m([35mawait[39m page[33m.[39m[34mlocator[39m([33mRATING_BAR[39m)[33m.[39m[34misVisible[39m())[33m.[39m[34mtoBe[39m([35mtrue[39m)
+    [90m176| [39m    [35mawait[39m page[33m.[39m[34mclose[39m()
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯[22m[39m
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m5 failed[39m[22m[2m | [22m[1m[32m2 passed[39m[22m[90m (7)[39m
+[2m   Start at [22m 23:10:19
+[2m   Duration [22m 32.10s[2m (transform 33ms, setup 1ms, collect 407ms, tests 30.91s, environment 0ms, prepare 151ms)[22m
+
