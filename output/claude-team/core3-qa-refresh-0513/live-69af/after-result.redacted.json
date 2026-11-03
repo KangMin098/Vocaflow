@@ -1,0 +1,115 @@
+{
+  "$comment": "T-0517 run of approved scope 69af9e3f… — read-only after check (queries/after.sql sections 1-4, plan 2: the single goal-bound A attempt). Ids redacted. Read by r-0413 via read-only SELECT at 2026-11-03T05:16:48Z. No write, login or retry.",
+  "preflight": {
+    "source": "D:/workspace/Vocaflow-AI-Control/runtime/execution-coordinator/t0517-live-69af-root-preflight/preflight.json",
+    "taken_at": "2026-11-03T04:48:35.574985Z"
+  },
+  "before": {
+    "A": {
+      "attempts": 4,
+      "bound_attempts": 0,
+      "receipts": 0,
+      "goal_rows": 0,
+      "article_texts": 2,
+      "funnel_events": 126
+    },
+    "B": {
+      "attempts": 0,
+      "bound_attempts": 0,
+      "receipts": 0,
+      "goal_rows": 0,
+      "article_texts": 0,
+      "funnel_events": 100
+    }
+  },
+  "after": {
+    "A": {
+      "attempts": 5,
+      "bound_attempts": 1,
+      "receipts": 1,
+      "goal_rows": 1,
+      "article_texts": 2,
+      "funnel_events": 126
+    },
+    "B": {
+      "attempts": 0,
+      "bound_attempts": 0,
+      "receipts": 0,
+      "goal_rows": 0,
+      "article_texts": 0,
+      "funnel_events": 100
+    }
+  },
+  "delta": {
+    "A": {
+      "attempts": 1,
+      "bound_attempts": 1,
+      "receipts": 1,
+      "goal_rows": 1,
+      "article_texts": 0,
+      "funnel_events": 0
+    },
+    "B": {
+      "attempts": 0,
+      "bound_attempts": 0,
+      "receipts": 0,
+      "goal_rows": 0,
+      "article_texts": 0,
+      "funnel_events": 0
+    }
+  },
+  "budget_check": {
+    "expected": {
+      "A": {
+        "attempts": 1,
+        "bound_attempts": 1,
+        "receipts": 1,
+        "goal_rows": 1,
+        "article_texts": 0,
+        "funnel_events": 0
+      },
+      "B": {
+        "attempts": 0,
+        "bound_attempts": 0,
+        "receipts": 0,
+        "goal_rows": 0,
+        "article_texts": 0,
+        "funnel_events": 0
+      }
+    },
+    "result": "EXACT MATCH (A +1/+1/+1/+1/0/0, B all 0)"
+  },
+  "goal": {
+    "count_for_A": 1,
+    "revision": 1,
+    "lifecycle": "active",
+    "action": "create",
+    "template": "C-RD1 v1",
+    "recorded_at": "2026-11-03T04:58:31.766Z"
+  },
+  "attempt": {
+    "goal_bound_rows_for_A": 1,
+    "selected_by": "plan 2 (exactly one goal-bound A row)",
+    "item_role": "practice",
+    "item_type": "title",
+    "responded_at": "2026-11-03T04:58:37.174Z",
+    "newest_A_practice_row": true,
+    "same_attempt_receipt": true,
+    "owner_a": true,
+    "bound_to_new_goal_revision_1": true,
+    "same_article": true,
+    "scoped_item": true,
+    "same_correct": true,
+    "choice_index_in_range": true
+  },
+  "functions": "all 10 def md5 unchanged vs pins",
+  "not_verified": [
+    "submitted RPC args / presented payload",
+    "total UPDATE count",
+    "server-side getUser",
+    "Auth HTTP counts: the stop path returned before authHttp was attached, so mutating/read-only Auth counts are not in the redacted result",
+    "B receipt denial: the journey stopped before B opened the receipt (B signed in only)",
+    "history re-entry: stopped (see diagnosis)"
+  ],
+  "outcome": "STOP_JOURNEY_FAIL at history re-entry; DB rows match the budget exactly; NOT a QA PASS (partial)"
+}

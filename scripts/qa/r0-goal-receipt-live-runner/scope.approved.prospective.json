@@ -15,7 +15,9 @@
       "T-0517 R5 draft (unreleased, baseline c7750af81)",
       "T-0517 70be2b83 scope 35b7c9ef (app POST not blocked after latch)",
       "T-0517 f079619f approved scope b54b8cb6 — CONSUMED (marker consumed-b54b8cb6….json claimed_at 2026-11-03T04:28:43.296Z; no Auth/DB happened: Playwright import failed after the claim)",
-      "T-0517 88a3e70f scope 88fe4690 / b7380b7e (unapproved; chromium on default not normalized)"
+      "T-0517 88a3e70f scope 88fe4690 / b7380b7e (unapproved; chromium on default not normalized)",
+      "T-0517 7bedddba approved scope 69af9e3f — CONSUMED (run 2026-11-03T04:58Z, STOP_JOURNEY_FAIL history race; marker untouched)",
+      "T-0517 7bedddba proposed 328c5b77"
     ]
   },
   "origin": {
@@ -63,7 +65,7 @@
     "A: /practice/article/<one eligible article> -> picker shows exactly one goal option with revision 1 -> select it -> 「이대로 연습 시작」",
     "A: pick one choice on the first item -> 「제출」 once -> feedback with article-goal-attribution and article-receipt-link (/practice/receipt/<attemptId>)",
     "A: open receipt -> receipt-ready -> reload -> receipt-ready, same attemptId",
-    "A: read-only re-entry — /practice -> own history (practice-history data-state ok) -> exactly one practice-history-open link to /practice/receipt/<attemptId> -> click -> receipt-ready at that same path",
+    "A: read-only re-entry — /practice -> own history (practice-history data-state ok) -> bounded read-only wait for ReceiptViewerGate: exactly one VISIBLE practice-history-open link to /practice/receipt/<attemptId> (timeout => STOP, data-viewer=changed => STOP_IDENTITY_MISMATCH, duplicates => STOP) -> one click -> receipt-ready at that same path",
     "B: (already signed in) open the same /practice/receipt/<attemptId> -> receipt-not-found"
   ],
   "write_budget_upper_bounds": {

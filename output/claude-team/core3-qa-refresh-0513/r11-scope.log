@@ -1,0 +1,13 @@
+✔ R4: history selectors and states exist verbatim in pinned source; re-entry is in the scoped flow (68.6008ms)
+✔ R3-approval: prospective APPROVED bytes differ only in status, are disclosed by hash, gate-valid, and not activated (2062.7881ms)
+✔ HIST-GATE: links hidden while the gate is checking, then shown → same receipt (one click) (1.6324ms)
+✔ HIST-GATE: gate never resolves → timeout STOP; changed identity → STOP_IDENTITY_MISMATCH; duplicates → STOP; no click (1.2442ms)
+✔ HIST-GATE: early stops keep the authHttp metadata that was already collected (1.6961ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2231.5668

@@ -1,0 +1,28 @@
+{
+  "contract": "CORE3-GOAL-FIXTURE-LIVE-RUNNER-PREP-20261102 v1",
+  "steps": [
+    "A_login",
+    "B_login",
+    "A_goal_create_clicked_once",
+    "A_goal_selected",
+    "A_submitted_once",
+    "A_receipt_ready",
+    "A_receipt_ready_after_reload"
+  ],
+  "result": {
+    "stop": "STOP_JOURNEY_FAIL",
+    "problems": [
+      "history_links_to_attempt:0"
+    ],
+    "blocked": {
+      "A": 6,
+      "B": 1
+    },
+    "pass": false,
+    "unverified": [
+      "submitted_rpc_args_and_presented_payload",
+      "server_goal_echo_same_attempt_row",
+      "total_update_budget"
+    ]
+  }
+}

@@ -3,16 +3,20 @@
   "proposed": {
     "file": "scope.proposed.json",
     "status": "EXTERNAL_DECISION",
-    "sha256": "328c5b77ab74aa227b6c17e69bada6963996083de32d2a5b9e3e9605f6ae232e",
-    "bytes": 19985
+    "sha256": "a8c967b984771418c7d7ffddaa347486816b13ed5daabbd33cdfc663d0b0f24b",
+    "bytes": 20307
   },
   "prospective_approved": {
     "file": "scope.approved.prospective.json",
     "status": "APPROVED",
-    "sha256": "69af9e3fe28827282952e982a0aff105bf9eb84e95ca37ac5c314d4bc49723a6",
-    "bytes": 19976,
+    "sha256": "a78f40d7b6782ee68d7434d2fa00757e06a400204201390acfb3ab76e1f6650f",
+    "bytes": 20298,
     "activated": false
   },
   "diff": "only line: \"status\": \"EXTERNAL_DECISION\" -> \"status\": \"APPROVED\"",
-  "superseded_consumed": "b54b8cb626466f5db0895061c22c530263472f1a9e6378c7b29c59b162cfd47f (consumed 2026-11-03T04:28:43.296Z, never reusable)"
+  "superseded_consumed": [
+    "b54b8cb626466f5db0895061c22c530263472f1a9e6378c7b29c59b162cfd47f (consumed 2026-11-03T04:28:43.296Z, never reusable)",
+    "69af9e3fe28827282952e982a0aff105bf9eb84e95ca37ac5c314d4bc49723a6 (consumed 2026-11-03T04:58Z, never reusable)"
+  ],
+  "note": "preparation only: per Root, any later live check is a separately authorized read-only scenario on the existing saved row; this pair is not a live-run request"
 }
