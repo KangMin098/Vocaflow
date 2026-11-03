@@ -1,0 +1,7 @@
+FAIL
+accessibility: {"width":1280,"before":{"dialog":true,"focusInDialog":true,"focusTag":"BUTTON","reads":2},"after":{"dialog":false,"focusInDialog":false,"focusTag":"BODY","reads":3},"c2":"2"}
+states: {"width":1280,"c3":"3","c4":"3"}
+journey_interaction: {"width":1280,"c5":"2"}
+accessibility: {"width":1440,"before":{"dialog":true,"focusInDialog":true,"focusTag":"BUTTON","reads":2},"after":{"dialog":false,"focusInDialog":false,"focusTag":"BODY","reads":3},"c2":"2"}
+states: {"width":1440,"c3":"3","c4":"3"}
+journey_interaction: {"width":1440,"c5":"2"}

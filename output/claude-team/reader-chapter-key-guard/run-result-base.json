@@ -1,0 +1,186 @@
+{
+  "origin": "file://",
+  "checks": {
+    "journey_interaction": [
+      {
+        "ok": true,
+        "d": {
+          "width": 1280,
+          "c0": "1",
+          "c1": "2"
+        }
+      },
+      {
+        "ok": false,
+        "d": {
+          "width": 1280,
+          "c5": "2"
+        }
+      },
+      {
+        "ok": true,
+        "d": {
+          "width": 1440,
+          "c0": "1",
+          "c1": "2"
+        }
+      },
+      {
+        "ok": false,
+        "d": {
+          "width": 1440,
+          "c5": "2"
+        }
+      }
+    ],
+    "render": [
+      {
+        "ok": true,
+        "d": {
+          "width": 1280,
+          "hasWord": true,
+          "errors": []
+        }
+      },
+      {
+        "ok": true,
+        "d": {
+          "width": 1440,
+          "hasWord": true,
+          "errors": []
+        }
+      }
+    ],
+    "accessibility": [
+      {
+        "ok": false,
+        "d": {
+          "width": 1280,
+          "before": {
+            "dialog": true,
+            "focusInDialog": true,
+            "focusTag": "BUTTON",
+            "reads": 2
+          },
+          "after": {
+            "dialog": false,
+            "focusInDialog": false,
+            "focusTag": "BODY",
+            "reads": 3
+          },
+          "c2": "2"
+        }
+      },
+      {
+        "ok": false,
+        "d": {
+          "width": 1440,
+          "before": {
+            "dialog": true,
+            "focusInDialog": true,
+            "focusTag": "BUTTON",
+            "reads": 2
+          },
+          "after": {
+            "dialog": false,
+            "focusInDialog": false,
+            "focusTag": "BODY",
+            "reads": 3
+          },
+          "c2": "2"
+        }
+      }
+    ],
+    "states": [
+      {
+        "ok": false,
+        "d": {
+          "width": 1280,
+          "c3": "3",
+          "c4": "3"
+        }
+      },
+      {
+        "ok": false,
+        "d": {
+          "width": 1440,
+          "c3": "3",
+          "c4": "3"
+        }
+      }
+    ],
+    "layout_pc": [
+      {
+        "ok": true,
+        "d": {
+          "width": 1280,
+          "lay": {
+            "scrollW": 1280,
+            "clientW": 1280
+          }
+        }
+      },
+      {
+        "ok": true,
+        "d": {
+          "width": 1440,
+          "lay": {
+            "scrollW": 1440,
+            "clientW": 1440
+          }
+        }
+      }
+    ]
+  },
+  "widths": {
+    "1280": {
+      "c0": "1",
+      "c1": "2",
+      "before": {
+        "dialog": true,
+        "focusInDialog": true,
+        "focusTag": "BUTTON",
+        "reads": 2
+      },
+      "after": {
+        "dialog": false,
+        "focusInDialog": false,
+        "focusTag": "BODY",
+        "reads": 3
+      },
+      "c2": "2",
+      "c3": "3",
+      "c4": "3",
+      "c5": "2"
+    },
+    "1440": {
+      "c0": "1",
+      "c1": "2",
+      "before": {
+        "dialog": true,
+        "focusInDialog": true,
+        "focusTag": "BUTTON",
+        "reads": 2
+      },
+      "after": {
+        "dialog": false,
+        "focusInDialog": false,
+        "focusTag": "BODY",
+        "reads": 3
+      },
+      "c2": "2",
+      "c3": "3",
+      "c4": "3",
+      "c5": "2"
+    }
+  },
+  "fail": [
+    "accessibility: {\"width\":1280,\"before\":{\"dialog\":true,\"focusInDialog\":true,\"focusTag\":\"BUTTON\",\"reads\":2},\"after\":{\"dialog\":false,\"focusInDialog\":false,\"focusTag\":\"BODY\",\"reads\":3},\"c2\":\"2\"}",
+    "states: {\"width\":1280,\"c3\":\"3\",\"c4\":\"3\"}",
+    "journey_interaction: {\"width\":1280,\"c5\":\"2\"}",
+    "accessibility: {\"width\":1440,\"before\":{\"dialog\":true,\"focusInDialog\":true,\"focusTag\":\"BUTTON\",\"reads\":2},\"after\":{\"dialog\":false,\"focusInDialog\":false,\"focusTag\":\"BODY\",\"reads\":3},\"c2\":\"2\"}",
+    "states: {\"width\":1440,\"c3\":\"3\",\"c4\":\"3\"}",
+    "journey_interaction: {\"width\":1440,\"c5\":\"2\"}"
+  ],
+  "pass": false
+}
