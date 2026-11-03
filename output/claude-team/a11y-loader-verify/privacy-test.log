@@ -1,0 +1,11 @@
+✔ projection keeps no canary, path, key or raw session id (1.6498ms)
+✔ projection still records the closed metadata it is meant to (0.9527ms)
+✔ stderr is classified, never stored (0.4871ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 90.1904
