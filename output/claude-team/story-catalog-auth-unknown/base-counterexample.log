@@ -1,0 +1,56 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+◇ injected env (0) from ..\..\.env.local // tip: ⌘ custom filepath { path: '/custom/path/.env' }
+◇ injected env (0) from .env.local // tip: ⌘ custom filepath { path: '/custom/path/.env' }
+
+[7m[1m[36m RUN [39m[22m[27m [36mv1.6.1[39m [90mD:/workspace/vocaflow-story-catalog-auth/apps/web[39m
+
+ [33m❯[39m src/components/library/story/__tests__/catalog-auth-unknown.test.tsx [2m ([22m[2m6 tests[22m [2m|[22m [31m2 failed[39m[2m)[22m[33m 32704[2mms[22m[39m
+[31m   [33m❯[31m src/components/library/story/__tests__/catalog-auth-unknown.test.tsx[2m > [22mStoryCatalog — 로그인 확인 일시 실패[2m > [22m(a) signedIn=false · progressError(temporary) → 「로그인 상태를 확인하지 못했어요」 상태 + 다시 시도[39m
+[31m     → expected +0 to be 1 // Object.is equality[39m
+[31m   [33m❯[31m src/components/library/story/__tests__/catalog-auth-unknown.test.tsx[2m > [22mStoryCatalog — 로그인 확인 일시 실패[2m > [22m(b) 다시 시도: 키보드 Enter → 서가를 다시 읽는다(refresh 1회) · 44px · 초점 표시 · 넘침 없음[39m
+[31m     → locator.focus: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for locator('[data-story-identity="unknown"]').getByRole('button', { name: '다시 시도' })[22m
+[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[1m[7m Failed Tests 2 [27m[22m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/components/library/story/__tests__/catalog-auth-unknown.test.tsx[2m > [22mStoryCatalog — 로그인 확인 일시 실패[2m > [22m(a) signedIn=false · progressError(temporary) → 「로그인 상태를 확인하지 못했어요」 상태 + 다시 시도
+[31m[1mAssertionError[22m: expected +0 to be 1 // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 1[39m
+[31m+ 0[39m
+
+[36m [2m❯[22m src/components/library/story/__tests__/catalog-auth-unknown.test.tsx:[2m129:43[22m[39m
+    [90m127| [39m  [34mit[39m([32m'(a) signedIn=false · progressError(temporary) → 「로그인 상태를 [39m…
+    [90m128| [39m    [35mawait[39m [34mmount[39m([34mready[39m({ progressError[33m:[39m temporary }))
+    [90m129| [39m    [34mexpect[39m([35mawait[39m [34munknownNotice[39m()[33m.[39m[34mcount[39m())[33m.[39m[34mtoBe[39m([34m1[39m)
+    [90m   | [39m                                          [31m^[39m
+    [90m130| [39m    [34mexpect[39m([35mawait[39m [34munknownNotice[39m()[33m.[39m[34mgetAttribute[39m([32m'role'[39m))[33m.[39m[34mtoBe[39m([32m'status'[39m)
+    [90m131| [39m    [34mexpect[39m([35mawait[39m [34munknownNotice[39m()[33m.[39m[34mtextContent[39m())[33m.[39m[34mtoContain[39m([32m'로그인 상태[39m…
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/components/library/story/__tests__/catalog-auth-unknown.test.tsx[2m > [22mStoryCatalog — 로그인 확인 일시 실패[2m > [22m(b) 다시 시도: 키보드 Enter → 서가를 다시 읽는다(refresh 1회) · 44px · 초점 표시 · 넘침 없음
+[31m[1mTimeoutError[22m: locator.focus: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for locator('[data-story-identity="unknown"]').getByRole('button', { name: '다시 시도' })[22m
+[39m
+[36m [2m❯[22m src/components/library/story/__tests__/catalog-auth-unknown.test.tsx:[2m142:24[22m[39m
+    [90m140| [39m      [35mawait[39m page[33m.[39m[34msetViewportSize[39m({ width[33m:[39m w[33m,[39m height[33m:[39m [34m900[39m })
+    [90m141| [39m      [35mawait[39m page[33m.[39m[34mwaitForTimeout[39m([34m20[39m)
+    [90m142| [39m      [35mawait[39m [34mretryBtn[39m()[33m.[39m[34mfocus[39m()
+    [90m   | [39m                       [31m^[39m
+    [90m143| [39m      [34mexpect[39m([35mawait[39m [34mretryBtn[39m()[33m.[39m[34mevaluate[39m((el) [33m=>[39m el [33m===[39m document[33m.[39mactiveE…
+    [90m144| [39m      [35mif[39m ([33mCSS[39m) {
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯[22m[39m
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m2 failed[39m[22m[2m | [22m[1m[32m4 passed[39m[22m[90m (6)[39m
+[2m   Start at [22m 18:48:38
+[2m   Duration [22m 34.92s[2m (transform 91ms, setup 0ms, collect 805ms, tests 32.70s, environment 0ms, prepare 305ms)[22m
+

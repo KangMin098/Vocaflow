@@ -1,0 +1,21 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+◇ injected env (0) from ..\..\.env.local // tip: ⌘ multiple files { path: ['.env.local', '.env'] }
+◇ injected env (0) from .env.local // tip: ◈ encrypted .env [www.dotenvx.com]
+
+[7m[1m[36m RUN [39m[22m[27m [36mv1.6.1[39m [90mD:/workspace/vocaflow-story-catalog-auth/apps/web[39m
+
+ [32m✓[39m src/components/library/story/__tests__/story-render.test.tsx [2m ([22m[2m59 tests[22m[2m)[22m[90m 250[2mms[22m[39m
+ [32m✓[39m src/components/library/story/__tests__/story-reader-session.test.ts [2m ([22m[2m46 tests[22m[2m)[22m[90m 31[2mms[22m[39m
+ [32m✓[39m src/components/library/story/__tests__/story-activity-view.test.ts [2m ([22m[2m25 tests[22m[2m)[22m[90m 29[2mms[22m[39m
+ [32m✓[39m src/components/library/story/__tests__/story-view.test.ts [2m ([22m[2m22 tests[22m[2m)[22m[90m 26[2mms[22m[39m
+ [32m✓[39m src/components/library/story/__tests__/catalog-auth-unknown.test.tsx [2m ([22m[2m6 tests[22m[2m)[22m[33m 2640[2mms[22m[39m
+ [32m✓[39m src/components/library/story/__tests__/story-return-anchor.test.tsx [2m ([22m[2m22 tests[22m[2m)[22m[90m 26[2mms[22m[39m
+ [32m✓[39m src/components/library/story/__tests__/story-vault-after.test.tsx [2m ([22m[2m7 tests[22m[2m)[22m[90m 14[2mms[22m[39m
+ [32m✓[39m src/components/library/story/__tests__/complete-control-focus.test.tsx [2m ([22m[2m4 tests[22m[2m)[22m[90m 12[2mms[22m[39m
+ [32m✓[39m src/components/library/story/__tests__/story-revisit-return.test.tsx [2m ([22m[2m3 tests[22m[2m)[22m[90m 28[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m9 passed[39m[22m[90m (9)[39m
+[2m      Tests [22m [1m[32m194 passed[39m[22m[90m (194)[39m
+[2m   Start at [22m 18:49:17
+[2m   Duration [22m 13.33s[2m (transform 992ms, setup 1ms, collect 4.26s, tests 3.06s, environment 3ms, prepare 2.77s)[22m
+

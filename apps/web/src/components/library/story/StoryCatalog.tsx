@@ -103,6 +103,9 @@ export function StoryCatalog({ state, onEvent, onRetry, authSource, onReload, on
   const personal = state.signedIn && authStatus === 'same'
   const checking = state.signedIn && authStatus === 'checking'
   const signedIn = state.signedIn && !authChanged
+  // 로그인 확인 자체가 일시 실패(T-0467) — 서버가 signedIn=false · progressError 를 준다(learner.ts checkLearner · 확정된 로그아웃은 progressError=null).
+  //   「로그아웃」으로 보이게 두지 않고, 확인하지 못했다고 말하고 같은 서가를 다시 읽게 한다. 판본 단추는 그대로다(독서 화면이 서버에서 다시 판정한다).
+  const identityUnknown = !state.signedIn && !authChanged && state.progressError !== null
   const progress = personal ? state.progress : null
   const { works, editions } = countWorksAndEditions(state.releases)
   const grouping = groupCatalogByWork(state.releases, progress)
@@ -123,6 +126,15 @@ export function StoryCatalog({ state, onEvent, onRetry, authSource, onReload, on
       {checking ? (
         <div className={styles.notice} role="status" aria-live="polite" data-story-identity="checking">
           <p className={styles.statusText}>로그인 상태를 확인하고 있어요 — 확인되면 내 진도가 보여요.</p>
+        </div>
+      ) : null}
+
+      {identityUnknown ? (
+        <div className={`${styles.notice} ${styles.noticeError}`} role="status" data-story-identity="unknown">
+          <p className={styles.statusText}>로그인 상태를 확인하지 못했어요. 서가는 그대로 볼 수 있어요.</p>
+          <button type="button" className={styles.ctaSecondary} onClick={retry}>
+            다시 시도
+          </button>
         </div>
       ) : null}
 
