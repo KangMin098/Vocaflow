@@ -1,0 +1,2 @@
+dest absent
+precommit read-only check 2026-11-03T00:56:37Z: only .claude/skills/accessibility (this task) found across project/user .claude/.agents skills; no accessibility/skillOverride entries in user or project settings (settings.local.json absent). Note: this check ran after publishing; the pre-publish check covered destination absence only.

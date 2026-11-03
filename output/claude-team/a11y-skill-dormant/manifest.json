@@ -1,0 +1,69 @@
+{
+  "schema": "t0521-manifest/1",
+  "task": "T-0521",
+  "contract": "ACCESSIBILITY-WEB-LOCAL-DORMANT-20261103 v1 (bf78a4c5)",
+  "base": "c6f080d4f",
+  "branch": "feat/a11y-skill-local-dormant-20261103",
+  "upstream": {
+    "repo": "affaan-m/everything-claude-code",
+    "pin": "b38be6a7f6350964d59328b52f0624e1d1d552d1",
+    "files": {
+      "skills/accessibility/SKILL.md": {
+        "bytes": 6546,
+        "sha256": "2762f21d09d199009ed4f95b28c911436b367c30963dc5ddb48b8e1ad7fc1585",
+        "verified": true
+      },
+      "LICENSE": {
+        "bytes": 1071,
+        "sha256": "326146379f01bb137c0a5d3c54770c1aa31076705c8b88a7f6b26a460f6221b2",
+        "verified": true
+      }
+    }
+  },
+  "published": {
+    "path": ".claude/skills/accessibility/",
+    "destination_absent_before": true,
+    "method": "validated staging copy, single directory rename",
+    "files": {
+      "SKILL.md": {
+        "bytes": 4611,
+        "sha256": "c500fdb6e6e97ad1b56afdcfa6d741a380a071aa1b65a0b754cc59ddd37aa13c"
+      },
+      "LICENSE": {
+        "bytes": 1071,
+        "sha256": "326146379f01bb137c0a5d3c54770c1aa31076705c8b88a7f6b26a460f6221b2"
+      },
+      "SOURCE.md": {
+        "bytes": 3306,
+        "sha256": "683f898b3b83cbc745018a4e8e74cf9390c45b616575863fcc21d3471ba30b80"
+      }
+    }
+  },
+  "static_checks": {
+    "pass": true,
+    "count": 21
+  },
+  "status": [
+    "LOCAL_FILES_PRESENT",
+    "AUTO_MODEL_INVOCATION_DISABLED (frontmatter, static)",
+    "USER_INVOCATION_HIDDEN (frontmatter, static)",
+    "ACTIVATION_NOT_AUTHORIZED",
+    "EFFECT_UNKNOWN"
+  ],
+  "runtime": {
+    "claude_code_version": "2.1.316",
+    "catalog_observation": "NOT_RUN — no read-only catalog/loader observation available without starting a session in this worktree",
+    "effective": "UNKNOWN"
+  },
+  "observed_window": "this implementation session: no /accessibility or Skill-tool call was made; upstream SKILL.md was read as source data only",
+  "not_run": [
+    "Skill invocation",
+    "runtime test agent",
+    "Auth/DB",
+    "network MCP",
+    "E2E",
+    "A/B",
+    "screen reader"
+  ],
+  "token_or_ops_impact": "not measured (no invocation)"
+}
