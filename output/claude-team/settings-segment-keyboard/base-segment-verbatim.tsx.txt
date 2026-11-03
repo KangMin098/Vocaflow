@@ -1,0 +1,42 @@
+// verbatim extraction of base e4c65896 page.tsx Segment — base behaviour probe only
+import type { LucideIcon } from 'lucide-react'
+// ── Segment switch ──
+interface SegmentProps<T extends string> {
+  value: T
+  options: { value: T; label: string; icon?: LucideIcon }[]
+  onChange: (v: T) => void
+  ariaLabel: string
+}
+
+export function Segment<T extends string>({ value, options, onChange, ariaLabel }: SegmentProps<T>) {
+  return (
+    <div
+      role="radiogroup"
+      aria-label={ariaLabel}
+      className="inline-flex items-center gap-1 rounded-[var(--r-md)] border border-[var(--bd)] bg-[var(--bg2)] p-1"
+    >
+      {options.map((opt) => {
+        const Icon = opt.icon
+        const active = value === opt.value
+        return (
+          <button
+            key={opt.value}
+            role="radio"
+            aria-checked={active}
+            onClick={() => onChange(opt.value)}
+            // 44px 하한 — 실측 87x30 이었다(a11y 스윕 17회차). 세그먼트는 좁은 화면에서
+            // 나란히 서므로 높이만 올린다(너비는 라벨이 정한다).
+            className={`inline-flex min-h-[44px] items-center gap-2 rounded-[var(--r-sm)] px-3 py-2 font-display text-[12px] font-[600] transition-all duration-[var(--dur-normal)] ${
+              active
+                ? 'bg-[var(--bg)] text-[var(--t1)] shadow-[var(--sh-xs)]'
+                : 'text-[var(--t2)] hover:text-[var(--t1)]'
+            }`}
+          >
+            {Icon && <Icon size={13} strokeWidth={2} aria-hidden />}
+            {opt.label}
+          </button>
+        )
+      })}
+    </div>
+  )
+}
