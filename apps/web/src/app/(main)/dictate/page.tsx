@@ -19,15 +19,49 @@ import { createClient } from '@/lib/supabase/server'
 
 export const dynamic = 'force-dynamic'
 
+/** 세션 없음(오류 없음 · AuthSessionMissingError)만 비로그인. 그 밖의 오류 · 거부는 unavailable(저장소 공통 판정 — flashcard · scripts 와 같다). */
+async function readIdentity(supabase: Awaited<ReturnType<typeof createClient>>): Promise<{ state: 'user'; id: string } | { state: 'signed_out' } | { state: 'unavailable' }> {
+  try {
+    const { data, error } = await supabase.auth.getUser()
+    if (error && error.name !== 'AuthSessionMissingError') return { state: 'unavailable' }
+    return data.user ? { state: 'user', id: data.user.id } : { state: 'signed_out' }
+  } catch {
+    return { state: 'unavailable' }
+  }
+}
+
+/**
+ * 신원 조회 실패(T-0470) — 세션 없음이 아니라 「누구인지 지금 확인하지 못함」. 로그인으로 보내지 않고, 개인 기록도 읽지 않는다.
+ * 다시 열기는 학습자가 직접 누르는 기본 링크다(자동 재시도 없음).
+ */
+function IdentityUnavailable({ reopenHref }: { reopenHref: string }) {
+  return (
+    <div className="mx-auto flex max-w-[480px] flex-col items-center gap-s-3 px-s-4 py-s-16 text-center" data-testid="identity-unavailable">
+      <h1 className="sr-only">받아쓰기</h1>
+      <div role="alert" className="flex flex-col items-center gap-s-2">
+        <h2 className="break-keep font-editorial text-[24px] font-[500] leading-snug tracking-[-0.015em] text-t1">로그인 상태를 확인하지 못했어요</h2>
+        <p className="break-keep font-body text-sm text-t2">로그아웃된 것이 아니에요. 받아쓰기 기록은 그대로예요. 잠시 뒤 다시 열어 주세요.</p>
+      </div>
+      <a
+        href={reopenHref}
+        className="inline-flex min-h-[44px] items-center rounded-md bg-bg2 px-s-4 font-display text-[13px] font-semibold text-t1 no-underline transition-colors duration-normal hover:bg-bg3 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
+      >
+        다시 열기
+      </a>
+    </div>
+  )
+}
+
 export default async function DictationHubPage() {
   const supabase = await createClient()
-  const {
-    data: { user },
-  } = await supabase.auth.getUser()
+  const identity = await readIdentity(supabase)
+  // 신원을 확인하지 못했으면 로그인으로 튕기지 않는다(로그아웃이 아니다) — 정직한 안내 + 다시 열기.
+  if (identity.state === 'unavailable') return <IdentityUnavailable reopenHref="/dictate" />
 
   // 미들웨어(`lib/auth/protected-routes`)가 이미 막지만, 화면이 스스로도 막는다 —
   // 이 화면은 개인 학습 이력만 그리므로 세션 없이 도달하면 빈 화면이 된다.
-  if (!user) redirect('/login?next=%2Fdictate')
+  if (identity.state === 'signed_out') redirect('/login?next=%2Fdictate')
+  const user = { id: identity.id }
 
   const data = await loadDictationHubData(supabase, user.id)
 

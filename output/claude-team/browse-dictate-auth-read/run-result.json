@@ -1,0 +1,1511 @@
+{
+  "origin": "file://",
+  "checks": {
+    "render": [
+      {
+        "ok": true,
+        "d": {
+          "key": "1280-dictate-error",
+          "m": {
+            "h1": 1,
+            "alertText": "로그인 상태를 확인하지 못했어요로그아웃된 것이 아니에요. 받아쓰기 기록은 그대로예요. 잠시 뒤 다시 열어 주세요.",
+            "href": "/dictate",
+            "linkText": "다시 열기",
+            "tag": "A",
+            "h": 44,
+            "w": 88.578125,
+            "redirects": [],
+            "reads": 0,
+            "loginLinks": 0,
+            "scrollW": 1280,
+            "clientW": 1280,
+            "titleSize": "24px",
+            "bodySize": "14px",
+            "wordBreak": "keep-all",
+            "linkBg": "rgb(244, 240, 233)",
+            "bg2": "rgb(244, 240, 233)",
+            "linkColor": "rgb(26, 23, 20)",
+            "t1": "rgb(26, 23, 20)"
+          },
+          "errors": []
+        }
+      },
+      {
+        "ok": true,
+        "d": {
+          "key": "1280-dictate-reject",
+          "m": {
+            "h1": 1,
+            "alertText": "로그인 상태를 확인하지 못했어요로그아웃된 것이 아니에요. 받아쓰기 기록은 그대로예요. 잠시 뒤 다시 열어 주세요.",
+            "href": "/dictate",
+            "linkText": "다시 열기",
+            "tag": "A",
+            "h": 44,
+            "w": 88.578125,
+            "redirects": [],
+            "reads": 0,
+            "loginLinks": 0,
+            "scrollW": 1280,
+            "clientW": 1280,
+            "titleSize": "24px",
+            "bodySize": "14px",
+            "wordBreak": "keep-all",
+            "linkBg": "rgb(244, 240, 233)",
+            "bg2": "rgb(244, 240, 233)",
+            "linkColor": "rgb(26, 23, 20)",
+            "t1": "rgb(26, 23, 20)"
+          },
+          "errors": []
+        }
+      },
+      {
+        "ok": true,
+        "d": {
+          "key": "1280-browse-error",
+          "m": {
+            "h1": 1,
+            "alertText": "로그인 상태를 확인하지 못했어요로그아웃된 것이 아니에요. 모은 단어은 그대로예요. 잠시 뒤 다시 열어 주세요.",
+            "href": "/wordvault/browse",
+            "linkText": "다시 열기",
+            "tag": "A",
+            "h": 44,
+            "w": 88.578125,
+            "redirects": [],
+            "reads": 0,
+            "loginLinks": 0,
+            "scrollW": 1280,
+            "clientW": 1280,
+            "titleSize": "24px",
+            "bodySize": "14px",
+            "wordBreak": "keep-all",
+            "linkBg": "rgb(244, 240, 233)",
+            "bg2": "rgb(244, 240, 233)",
+            "linkColor": "rgb(26, 23, 20)",
+            "t1": "rgb(26, 23, 20)"
+          },
+          "errors": []
+        }
+      },
+      {
+        "ok": true,
+        "d": {
+          "key": "1280-browse-reject",
+          "m": {
+            "h1": 1,
+            "alertText": "로그인 상태를 확인하지 못했어요로그아웃된 것이 아니에요. 모은 단어은 그대로예요. 잠시 뒤 다시 열어 주세요.",
+            "href": "/wordvault/browse",
+            "linkText": "다시 열기",
+            "tag": "A",
+            "h": 44,
+            "w": 88.578125,
+            "redirects": [],
+            "reads": 0,
+            "loginLinks": 0,
+            "scrollW": 1280,
+            "clientW": 1280,
+            "titleSize": "24px",
+            "bodySize": "14px",
+            "wordBreak": "keep-all",
+            "linkBg": "rgb(244, 240, 233)",
+            "bg2": "rgb(244, 240, 233)",
+            "linkColor": "rgb(26, 23, 20)",
+            "t1": "rgb(26, 23, 20)"
+          },
+          "errors": []
+        }
+      },
+      {
+        "ok": true,
+        "d": {
+          "key": "1440-dictate-error",
+          "m": {
+            "h1": 1,
+            "alertText": "로그인 상태를 확인하지 못했어요로그아웃된 것이 아니에요. 받아쓰기 기록은 그대로예요. 잠시 뒤 다시 열어 주세요.",
+            "href": "/dictate",
+            "linkText": "다시 열기",
+            "tag": "A",
+            "h": 44,
+            "w": 88.578125,
+            "redirects": [],
+            "reads": 0,
+            "loginLinks": 0,
+            "scrollW": 1440,
+            "clientW": 1440,
+            "titleSize": "24px",
+            "bodySize": "14px",
+            "wordBreak": "keep-all",
+            "linkBg": "rgb(244, 240, 233)",
+            "bg2": "rgb(244, 240, 233)",
+            "linkColor": "rgb(26, 23, 20)",
+            "t1": "rgb(26, 23, 20)"
+          },
+          "errors": []
+        }
+      },
+      {
+        "ok": true,
+        "d": {
+          "key": "1440-dictate-reject",
+          "m": {
+            "h1": 1,
+            "alertText": "로그인 상태를 확인하지 못했어요로그아웃된 것이 아니에요. 받아쓰기 기록은 그대로예요. 잠시 뒤 다시 열어 주세요.",
+            "href": "/dictate",
+            "linkText": "다시 열기",
+            "tag": "A",
+            "h": 44,
+            "w": 88.578125,
+            "redirects": [],
+            "reads": 0,
+            "loginLinks": 0,
+            "scrollW": 1440,
+            "clientW": 1440,
+            "titleSize": "24px",
+            "bodySize": "14px",
+            "wordBreak": "keep-all",
+            "linkBg": "rgb(244, 240, 233)",
+            "bg2": "rgb(244, 240, 233)",
+            "linkColor": "rgb(26, 23, 20)",
+            "t1": "rgb(26, 23, 20)"
+          },
+          "errors": []
+        }
+      },
+      {
+        "ok": true,
+        "d": {
+          "key": "1440-browse-error",
+          "m": {
+            "h1": 1,
+            "alertText": "로그인 상태를 확인하지 못했어요로그아웃된 것이 아니에요. 모은 단어은 그대로예요. 잠시 뒤 다시 열어 주세요.",
+            "href": "/wordvault/browse",
+            "linkText": "다시 열기",
+            "tag": "A",
+            "h": 44,
+            "w": 88.578125,
+            "redirects": [],
+            "reads": 0,
+            "loginLinks": 0,
+            "scrollW": 1440,
+            "clientW": 1440,
+            "titleSize": "24px",
+            "bodySize": "14px",
+            "wordBreak": "keep-all",
+            "linkBg": "rgb(244, 240, 233)",
+            "bg2": "rgb(244, 240, 233)",
+            "linkColor": "rgb(26, 23, 20)",
+            "t1": "rgb(26, 23, 20)"
+          },
+          "errors": []
+        }
+      },
+      {
+        "ok": true,
+        "d": {
+          "key": "1440-browse-reject",
+          "m": {
+            "h1": 1,
+            "alertText": "로그인 상태를 확인하지 못했어요로그아웃된 것이 아니에요. 모은 단어은 그대로예요. 잠시 뒤 다시 열어 주세요.",
+            "href": "/wordvault/browse",
+            "linkText": "다시 열기",
+            "tag": "A",
+            "h": 44,
+            "w": 88.578125,
+            "redirects": [],
+            "reads": 0,
+            "loginLinks": 0,
+            "scrollW": 1440,
+            "clientW": 1440,
+            "titleSize": "24px",
+            "bodySize": "14px",
+            "wordBreak": "keep-all",
+            "linkBg": "rgb(244, 240, 233)",
+            "bg2": "rgb(244, 240, 233)",
+            "linkColor": "rgb(26, 23, 20)",
+            "t1": "rgb(26, 23, 20)"
+          },
+          "errors": []
+        }
+      }
+    ],
+    "states": [
+      {
+        "ok": true,
+        "d": {
+          "key": "1280-dictate-error",
+          "m": {
+            "h1": 1,
+            "alertText": "로그인 상태를 확인하지 못했어요로그아웃된 것이 아니에요. 받아쓰기 기록은 그대로예요. 잠시 뒤 다시 열어 주세요.",
+            "href": "/dictate",
+            "linkText": "다시 열기",
+            "tag": "A",
+            "h": 44,
+            "w": 88.578125,
+            "redirects": [],
+            "reads": 0,
+            "loginLinks": 0,
+            "scrollW": 1280,
+            "clientW": 1280,
+            "titleSize": "24px",
+            "bodySize": "14px",
+            "wordBreak": "keep-all",
+            "linkBg": "rgb(244, 240, 233)",
+            "bg2": "rgb(244, 240, 233)",
+            "linkColor": "rgb(26, 23, 20)",
+            "t1": "rgb(26, 23, 20)"
+          }
+        }
+      },
+      {
+        "ok": true,
+        "d": {
+          "key": "1280-dictate-error",
+          "late": {
+            "url": "?page=dictate&auth=error",
+            "redirects": 0
+          }
+        }
+      },
+      {
+        "ok": true,
+        "d": {
+          "key": "1280-dictate-reject",
+          "m": {
+            "h1": 1,
+            "alertText": "로그인 상태를 확인하지 못했어요로그아웃된 것이 아니에요. 받아쓰기 기록은 그대로예요. 잠시 뒤 다시 열어 주세요.",
+            "href": "/dictate",
+            "linkText": "다시 열기",
+            "tag": "A",
+            "h": 44,
+            "w": 88.578125,
+            "redirects": [],
+            "reads": 0,
+            "loginLinks": 0,
+            "scrollW": 1280,
+            "clientW": 1280,
+            "titleSize": "24px",
+            "bodySize": "14px",
+            "wordBreak": "keep-all",
+            "linkBg": "rgb(244, 240, 233)",
+            "bg2": "rgb(244, 240, 233)",
+            "linkColor": "rgb(26, 23, 20)",
+            "t1": "rgb(26, 23, 20)"
+          }
+        }
+      },
+      {
+        "ok": true,
+        "d": {
+          "key": "1280-dictate-reject",
+          "late": {
+            "url": "?page=dictate&auth=reject",
+            "redirects": 0
+          }
+        }
+      },
+      {
+        "ok": true,
+        "d": {
+          "key": "1280-browse-error",
+          "m": {
+            "h1": 1,
+            "alertText": "로그인 상태를 확인하지 못했어요로그아웃된 것이 아니에요. 모은 단어은 그대로예요. 잠시 뒤 다시 열어 주세요.",
+            "href": "/wordvault/browse",
+            "linkText": "다시 열기",
+            "tag": "A",
+            "h": 44,
+            "w": 88.578125,
+            "redirects": [],
+            "reads": 0,
+            "loginLinks": 0,
+            "scrollW": 1280,
+            "clientW": 1280,
+            "titleSize": "24px",
+            "bodySize": "14px",
+            "wordBreak": "keep-all",
+            "linkBg": "rgb(244, 240, 233)",
+            "bg2": "rgb(244, 240, 233)",
+            "linkColor": "rgb(26, 23, 20)",
+            "t1": "rgb(26, 23, 20)"
+          }
+        }
+      },
+      {
+        "ok": true,
+        "d": {
+          "key": "1280-browse-error",
+          "late": {
+            "url": "?page=browse&auth=error",
+            "redirects": 0
+          }
+        }
+      },
+      {
+        "ok": true,
+        "d": {
+          "key": "1280-browse-reject",
+          "m": {
+            "h1": 1,
+            "alertText": "로그인 상태를 확인하지 못했어요로그아웃된 것이 아니에요. 모은 단어은 그대로예요. 잠시 뒤 다시 열어 주세요.",
+            "href": "/wordvault/browse",
+            "linkText": "다시 열기",
+            "tag": "A",
+            "h": 44,
+            "w": 88.578125,
+            "redirects": [],
+            "reads": 0,
+            "loginLinks": 0,
+            "scrollW": 1280,
+            "clientW": 1280,
+            "titleSize": "24px",
+            "bodySize": "14px",
+            "wordBreak": "keep-all",
+            "linkBg": "rgb(244, 240, 233)",
+            "bg2": "rgb(244, 240, 233)",
+            "linkColor": "rgb(26, 23, 20)",
+            "t1": "rgb(26, 23, 20)"
+          }
+        }
+      },
+      {
+        "ok": true,
+        "d": {
+          "key": "1280-browse-reject",
+          "late": {
+            "url": "?page=browse&auth=reject",
+            "redirects": 0
+          }
+        }
+      },
+      {
+        "ok": true,
+        "d": {
+          "key": "1440-dictate-error",
+          "m": {
+            "h1": 1,
+            "alertText": "로그인 상태를 확인하지 못했어요로그아웃된 것이 아니에요. 받아쓰기 기록은 그대로예요. 잠시 뒤 다시 열어 주세요.",
+            "href": "/dictate",
+            "linkText": "다시 열기",
+            "tag": "A",
+            "h": 44,
+            "w": 88.578125,
+            "redirects": [],
+            "reads": 0,
+            "loginLinks": 0,
+            "scrollW": 1440,
+            "clientW": 1440,
+            "titleSize": "24px",
+            "bodySize": "14px",
+            "wordBreak": "keep-all",
+            "linkBg": "rgb(244, 240, 233)",
+            "bg2": "rgb(244, 240, 233)",
+            "linkColor": "rgb(26, 23, 20)",
+            "t1": "rgb(26, 23, 20)"
+          }
+        }
+      },
+      {
+        "ok": true,
+        "d": {
+          "key": "1440-dictate-error",
+          "late": {
+            "url": "?page=dictate&auth=error",
+            "redirects": 0
+          }
+        }
+      },
+      {
+        "ok": true,
+        "d": {
+          "key": "1440-dictate-reject",
+          "m": {
+            "h1": 1,
+            "alertText": "로그인 상태를 확인하지 못했어요로그아웃된 것이 아니에요. 받아쓰기 기록은 그대로예요. 잠시 뒤 다시 열어 주세요.",
+            "href": "/dictate",
+            "linkText": "다시 열기",
+            "tag": "A",
+            "h": 44,
+            "w": 88.578125,
+            "redirects": [],
+            "reads": 0,
+            "loginLinks": 0,
+            "scrollW": 1440,
+            "clientW": 1440,
+            "titleSize": "24px",
+            "bodySize": "14px",
+            "wordBreak": "keep-all",
+            "linkBg": "rgb(244, 240, 233)",
+            "bg2": "rgb(244, 240, 233)",
+            "linkColor": "rgb(26, 23, 20)",
+            "t1": "rgb(26, 23, 20)"
+          }
+        }
+      },
+      {
+        "ok": true,
+        "d": {
+          "key": "1440-dictate-reject",
+          "late": {
+            "url": "?page=dictate&auth=reject",
+            "redirects": 0
+          }
+        }
+      },
+      {
+        "ok": true,
+        "d": {
+          "key": "1440-browse-error",
+          "m": {
+            "h1": 1,
+            "alertText": "로그인 상태를 확인하지 못했어요로그아웃된 것이 아니에요. 모은 단어은 그대로예요. 잠시 뒤 다시 열어 주세요.",
+            "href": "/wordvault/browse",
+            "linkText": "다시 열기",
+            "tag": "A",
+            "h": 44,
+            "w": 88.578125,
+            "redirects": [],
+            "reads": 0,
+            "loginLinks": 0,
+            "scrollW": 1440,
+            "clientW": 1440,
+            "titleSize": "24px",
+            "bodySize": "14px",
+            "wordBreak": "keep-all",
+            "linkBg": "rgb(244, 240, 233)",
+            "bg2": "rgb(244, 240, 233)",
+            "linkColor": "rgb(26, 23, 20)",
+            "t1": "rgb(26, 23, 20)"
+          }
+        }
+      },
+      {
+        "ok": true,
+        "d": {
+          "key": "1440-browse-error",
+          "late": {
+            "url": "?page=browse&auth=error",
+            "redirects": 0
+          }
+        }
+      },
+      {
+        "ok": true,
+        "d": {
+          "key": "1440-browse-reject",
+          "m": {
+            "h1": 1,
+            "alertText": "로그인 상태를 확인하지 못했어요로그아웃된 것이 아니에요. 모은 단어은 그대로예요. 잠시 뒤 다시 열어 주세요.",
+            "href": "/wordvault/browse",
+            "linkText": "다시 열기",
+            "tag": "A",
+            "h": 44,
+            "w": 88.578125,
+            "redirects": [],
+            "reads": 0,
+            "loginLinks": 0,
+            "scrollW": 1440,
+            "clientW": 1440,
+            "titleSize": "24px",
+            "bodySize": "14px",
+            "wordBreak": "keep-all",
+            "linkBg": "rgb(244, 240, 233)",
+            "bg2": "rgb(244, 240, 233)",
+            "linkColor": "rgb(26, 23, 20)",
+            "t1": "rgb(26, 23, 20)"
+          }
+        }
+      },
+      {
+        "ok": true,
+        "d": {
+          "key": "1440-browse-reject",
+          "late": {
+            "url": "?page=browse&auth=reject",
+            "redirects": 0
+          }
+        }
+      }
+    ],
+    "layout_pc": [
+      {
+        "ok": true,
+        "d": {
+          "key": "1280-dictate-error",
+          "m": {
+            "h1": 1,
+            "alertText": "로그인 상태를 확인하지 못했어요로그아웃된 것이 아니에요. 받아쓰기 기록은 그대로예요. 잠시 뒤 다시 열어 주세요.",
+            "href": "/dictate",
+            "linkText": "다시 열기",
+            "tag": "A",
+            "h": 44,
+            "w": 88.578125,
+            "redirects": [],
+            "reads": 0,
+            "loginLinks": 0,
+            "scrollW": 1280,
+            "clientW": 1280,
+            "titleSize": "24px",
+            "bodySize": "14px",
+            "wordBreak": "keep-all",
+            "linkBg": "rgb(244, 240, 233)",
+            "bg2": "rgb(244, 240, 233)",
+            "linkColor": "rgb(26, 23, 20)",
+            "t1": "rgb(26, 23, 20)"
+          }
+        }
+      },
+      {
+        "ok": true,
+        "d": {
+          "key": "1280-dictate-reject",
+          "m": {
+            "h1": 1,
+            "alertText": "로그인 상태를 확인하지 못했어요로그아웃된 것이 아니에요. 받아쓰기 기록은 그대로예요. 잠시 뒤 다시 열어 주세요.",
+            "href": "/dictate",
+            "linkText": "다시 열기",
+            "tag": "A",
+            "h": 44,
+            "w": 88.578125,
+            "redirects": [],
+            "reads": 0,
+            "loginLinks": 0,
+            "scrollW": 1280,
+            "clientW": 1280,
+            "titleSize": "24px",
+            "bodySize": "14px",
+            "wordBreak": "keep-all",
+            "linkBg": "rgb(244, 240, 233)",
+            "bg2": "rgb(244, 240, 233)",
+            "linkColor": "rgb(26, 23, 20)",
+            "t1": "rgb(26, 23, 20)"
+          }
+        }
+      },
+      {
+        "ok": true,
+        "d": {
+          "key": "1280-browse-error",
+          "m": {
+            "h1": 1,
+            "alertText": "로그인 상태를 확인하지 못했어요로그아웃된 것이 아니에요. 모은 단어은 그대로예요. 잠시 뒤 다시 열어 주세요.",
+            "href": "/wordvault/browse",
+            "linkText": "다시 열기",
+            "tag": "A",
+            "h": 44,
+            "w": 88.578125,
+            "redirects": [],
+            "reads": 0,
+            "loginLinks": 0,
+            "scrollW": 1280,
+            "clientW": 1280,
+            "titleSize": "24px",
+            "bodySize": "14px",
+            "wordBreak": "keep-all",
+            "linkBg": "rgb(244, 240, 233)",
+            "bg2": "rgb(244, 240, 233)",
+            "linkColor": "rgb(26, 23, 20)",
+            "t1": "rgb(26, 23, 20)"
+          }
+        }
+      },
+      {
+        "ok": true,
+        "d": {
+          "key": "1280-browse-reject",
+          "m": {
+            "h1": 1,
+            "alertText": "로그인 상태를 확인하지 못했어요로그아웃된 것이 아니에요. 모은 단어은 그대로예요. 잠시 뒤 다시 열어 주세요.",
+            "href": "/wordvault/browse",
+            "linkText": "다시 열기",
+            "tag": "A",
+            "h": 44,
+            "w": 88.578125,
+            "redirects": [],
+            "reads": 0,
+            "loginLinks": 0,
+            "scrollW": 1280,
+            "clientW": 1280,
+            "titleSize": "24px",
+            "bodySize": "14px",
+            "wordBreak": "keep-all",
+            "linkBg": "rgb(244, 240, 233)",
+            "bg2": "rgb(244, 240, 233)",
+            "linkColor": "rgb(26, 23, 20)",
+            "t1": "rgb(26, 23, 20)"
+          }
+        }
+      },
+      {
+        "ok": true,
+        "d": {
+          "key": "1440-dictate-error",
+          "m": {
+            "h1": 1,
+            "alertText": "로그인 상태를 확인하지 못했어요로그아웃된 것이 아니에요. 받아쓰기 기록은 그대로예요. 잠시 뒤 다시 열어 주세요.",
+            "href": "/dictate",
+            "linkText": "다시 열기",
+            "tag": "A",
+            "h": 44,
+            "w": 88.578125,
+            "redirects": [],
+            "reads": 0,
+            "loginLinks": 0,
+            "scrollW": 1440,
+            "clientW": 1440,
+            "titleSize": "24px",
+            "bodySize": "14px",
+            "wordBreak": "keep-all",
+            "linkBg": "rgb(244, 240, 233)",
+            "bg2": "rgb(244, 240, 233)",
+            "linkColor": "rgb(26, 23, 20)",
+            "t1": "rgb(26, 23, 20)"
+          }
+        }
+      },
+      {
+        "ok": true,
+        "d": {
+          "key": "1440-dictate-reject",
+          "m": {
+            "h1": 1,
+            "alertText": "로그인 상태를 확인하지 못했어요로그아웃된 것이 아니에요. 받아쓰기 기록은 그대로예요. 잠시 뒤 다시 열어 주세요.",
+            "href": "/dictate",
+            "linkText": "다시 열기",
+            "tag": "A",
+            "h": 44,
+            "w": 88.578125,
+            "redirects": [],
+            "reads": 0,
+            "loginLinks": 0,
+            "scrollW": 1440,
+            "clientW": 1440,
+            "titleSize": "24px",
+            "bodySize": "14px",
+            "wordBreak": "keep-all",
+            "linkBg": "rgb(244, 240, 233)",
+            "bg2": "rgb(244, 240, 233)",
+            "linkColor": "rgb(26, 23, 20)",
+            "t1": "rgb(26, 23, 20)"
+          }
+        }
+      },
+      {
+        "ok": true,
+        "d": {
+          "key": "1440-browse-error",
+          "m": {
+            "h1": 1,
+            "alertText": "로그인 상태를 확인하지 못했어요로그아웃된 것이 아니에요. 모은 단어은 그대로예요. 잠시 뒤 다시 열어 주세요.",
+            "href": "/wordvault/browse",
+            "linkText": "다시 열기",
+            "tag": "A",
+            "h": 44,
+            "w": 88.578125,
+            "redirects": [],
+            "reads": 0,
+            "loginLinks": 0,
+            "scrollW": 1440,
+            "clientW": 1440,
+            "titleSize": "24px",
+            "bodySize": "14px",
+            "wordBreak": "keep-all",
+            "linkBg": "rgb(244, 240, 233)",
+            "bg2": "rgb(244, 240, 233)",
+            "linkColor": "rgb(26, 23, 20)",
+            "t1": "rgb(26, 23, 20)"
+          }
+        }
+      },
+      {
+        "ok": true,
+        "d": {
+          "key": "1440-browse-reject",
+          "m": {
+            "h1": 1,
+            "alertText": "로그인 상태를 확인하지 못했어요로그아웃된 것이 아니에요. 모은 단어은 그대로예요. 잠시 뒤 다시 열어 주세요.",
+            "href": "/wordvault/browse",
+            "linkText": "다시 열기",
+            "tag": "A",
+            "h": 44,
+            "w": 88.578125,
+            "redirects": [],
+            "reads": 0,
+            "loginLinks": 0,
+            "scrollW": 1440,
+            "clientW": 1440,
+            "titleSize": "24px",
+            "bodySize": "14px",
+            "wordBreak": "keep-all",
+            "linkBg": "rgb(244, 240, 233)",
+            "bg2": "rgb(244, 240, 233)",
+            "linkColor": "rgb(26, 23, 20)",
+            "t1": "rgb(26, 23, 20)"
+          }
+        }
+      }
+    ],
+    "readability_hierarchy": [
+      {
+        "ok": true,
+        "d": {
+          "key": "1280-dictate-error",
+          "m": {
+            "h1": 1,
+            "alertText": "로그인 상태를 확인하지 못했어요로그아웃된 것이 아니에요. 받아쓰기 기록은 그대로예요. 잠시 뒤 다시 열어 주세요.",
+            "href": "/dictate",
+            "linkText": "다시 열기",
+            "tag": "A",
+            "h": 44,
+            "w": 88.578125,
+            "redirects": [],
+            "reads": 0,
+            "loginLinks": 0,
+            "scrollW": 1280,
+            "clientW": 1280,
+            "titleSize": "24px",
+            "bodySize": "14px",
+            "wordBreak": "keep-all",
+            "linkBg": "rgb(244, 240, 233)",
+            "bg2": "rgb(244, 240, 233)",
+            "linkColor": "rgb(26, 23, 20)",
+            "t1": "rgb(26, 23, 20)"
+          }
+        }
+      },
+      {
+        "ok": true,
+        "d": {
+          "key": "1280-dictate-reject",
+          "m": {
+            "h1": 1,
+            "alertText": "로그인 상태를 확인하지 못했어요로그아웃된 것이 아니에요. 받아쓰기 기록은 그대로예요. 잠시 뒤 다시 열어 주세요.",
+            "href": "/dictate",
+            "linkText": "다시 열기",
+            "tag": "A",
+            "h": 44,
+            "w": 88.578125,
+            "redirects": [],
+            "reads": 0,
+            "loginLinks": 0,
+            "scrollW": 1280,
+            "clientW": 1280,
+            "titleSize": "24px",
+            "bodySize": "14px",
+            "wordBreak": "keep-all",
+            "linkBg": "rgb(244, 240, 233)",
+            "bg2": "rgb(244, 240, 233)",
+            "linkColor": "rgb(26, 23, 20)",
+            "t1": "rgb(26, 23, 20)"
+          }
+        }
+      },
+      {
+        "ok": true,
+        "d": {
+          "key": "1280-browse-error",
+          "m": {
+            "h1": 1,
+            "alertText": "로그인 상태를 확인하지 못했어요로그아웃된 것이 아니에요. 모은 단어은 그대로예요. 잠시 뒤 다시 열어 주세요.",
+            "href": "/wordvault/browse",
+            "linkText": "다시 열기",
+            "tag": "A",
+            "h": 44,
+            "w": 88.578125,
+            "redirects": [],
+            "reads": 0,
+            "loginLinks": 0,
+            "scrollW": 1280,
+            "clientW": 1280,
+            "titleSize": "24px",
+            "bodySize": "14px",
+            "wordBreak": "keep-all",
+            "linkBg": "rgb(244, 240, 233)",
+            "bg2": "rgb(244, 240, 233)",
+            "linkColor": "rgb(26, 23, 20)",
+            "t1": "rgb(26, 23, 20)"
+          }
+        }
+      },
+      {
+        "ok": true,
+        "d": {
+          "key": "1280-browse-reject",
+          "m": {
+            "h1": 1,
+            "alertText": "로그인 상태를 확인하지 못했어요로그아웃된 것이 아니에요. 모은 단어은 그대로예요. 잠시 뒤 다시 열어 주세요.",
+            "href": "/wordvault/browse",
+            "linkText": "다시 열기",
+            "tag": "A",
+            "h": 44,
+            "w": 88.578125,
+            "redirects": [],
+            "reads": 0,
+            "loginLinks": 0,
+            "scrollW": 1280,
+            "clientW": 1280,
+            "titleSize": "24px",
+            "bodySize": "14px",
+            "wordBreak": "keep-all",
+            "linkBg": "rgb(244, 240, 233)",
+            "bg2": "rgb(244, 240, 233)",
+            "linkColor": "rgb(26, 23, 20)",
+            "t1": "rgb(26, 23, 20)"
+          }
+        }
+      },
+      {
+        "ok": true,
+        "d": {
+          "key": "1440-dictate-error",
+          "m": {
+            "h1": 1,
+            "alertText": "로그인 상태를 확인하지 못했어요로그아웃된 것이 아니에요. 받아쓰기 기록은 그대로예요. 잠시 뒤 다시 열어 주세요.",
+            "href": "/dictate",
+            "linkText": "다시 열기",
+            "tag": "A",
+            "h": 44,
+            "w": 88.578125,
+            "redirects": [],
+            "reads": 0,
+            "loginLinks": 0,
+            "scrollW": 1440,
+            "clientW": 1440,
+            "titleSize": "24px",
+            "bodySize": "14px",
+            "wordBreak": "keep-all",
+            "linkBg": "rgb(244, 240, 233)",
+            "bg2": "rgb(244, 240, 233)",
+            "linkColor": "rgb(26, 23, 20)",
+            "t1": "rgb(26, 23, 20)"
+          }
+        }
+      },
+      {
+        "ok": true,
+        "d": {
+          "key": "1440-dictate-reject",
+          "m": {
+            "h1": 1,
+            "alertText": "로그인 상태를 확인하지 못했어요로그아웃된 것이 아니에요. 받아쓰기 기록은 그대로예요. 잠시 뒤 다시 열어 주세요.",
+            "href": "/dictate",
+            "linkText": "다시 열기",
+            "tag": "A",
+            "h": 44,
+            "w": 88.578125,
+            "redirects": [],
+            "reads": 0,
+            "loginLinks": 0,
+            "scrollW": 1440,
+            "clientW": 1440,
+            "titleSize": "24px",
+            "bodySize": "14px",
+            "wordBreak": "keep-all",
+            "linkBg": "rgb(244, 240, 233)",
+            "bg2": "rgb(244, 240, 233)",
+            "linkColor": "rgb(26, 23, 20)",
+            "t1": "rgb(26, 23, 20)"
+          }
+        }
+      },
+      {
+        "ok": true,
+        "d": {
+          "key": "1440-browse-error",
+          "m": {
+            "h1": 1,
+            "alertText": "로그인 상태를 확인하지 못했어요로그아웃된 것이 아니에요. 모은 단어은 그대로예요. 잠시 뒤 다시 열어 주세요.",
+            "href": "/wordvault/browse",
+            "linkText": "다시 열기",
+            "tag": "A",
+            "h": 44,
+            "w": 88.578125,
+            "redirects": [],
+            "reads": 0,
+            "loginLinks": 0,
+            "scrollW": 1440,
+            "clientW": 1440,
+            "titleSize": "24px",
+            "bodySize": "14px",
+            "wordBreak": "keep-all",
+            "linkBg": "rgb(244, 240, 233)",
+            "bg2": "rgb(244, 240, 233)",
+            "linkColor": "rgb(26, 23, 20)",
+            "t1": "rgb(26, 23, 20)"
+          }
+        }
+      },
+      {
+        "ok": true,
+        "d": {
+          "key": "1440-browse-reject",
+          "m": {
+            "h1": 1,
+            "alertText": "로그인 상태를 확인하지 못했어요로그아웃된 것이 아니에요. 모은 단어은 그대로예요. 잠시 뒤 다시 열어 주세요.",
+            "href": "/wordvault/browse",
+            "linkText": "다시 열기",
+            "tag": "A",
+            "h": 44,
+            "w": 88.578125,
+            "redirects": [],
+            "reads": 0,
+            "loginLinks": 0,
+            "scrollW": 1440,
+            "clientW": 1440,
+            "titleSize": "24px",
+            "bodySize": "14px",
+            "wordBreak": "keep-all",
+            "linkBg": "rgb(244, 240, 233)",
+            "bg2": "rgb(244, 240, 233)",
+            "linkColor": "rgb(26, 23, 20)",
+            "t1": "rgb(26, 23, 20)"
+          }
+        }
+      }
+    ],
+    "design_system": [
+      {
+        "ok": true,
+        "d": {
+          "key": "1280-dictate-error",
+          "m": {
+            "h1": 1,
+            "alertText": "로그인 상태를 확인하지 못했어요로그아웃된 것이 아니에요. 받아쓰기 기록은 그대로예요. 잠시 뒤 다시 열어 주세요.",
+            "href": "/dictate",
+            "linkText": "다시 열기",
+            "tag": "A",
+            "h": 44,
+            "w": 88.578125,
+            "redirects": [],
+            "reads": 0,
+            "loginLinks": 0,
+            "scrollW": 1280,
+            "clientW": 1280,
+            "titleSize": "24px",
+            "bodySize": "14px",
+            "wordBreak": "keep-all",
+            "linkBg": "rgb(244, 240, 233)",
+            "bg2": "rgb(244, 240, 233)",
+            "linkColor": "rgb(26, 23, 20)",
+            "t1": "rgb(26, 23, 20)"
+          }
+        }
+      },
+      {
+        "ok": true,
+        "d": {
+          "key": "1280-dictate-reject",
+          "m": {
+            "h1": 1,
+            "alertText": "로그인 상태를 확인하지 못했어요로그아웃된 것이 아니에요. 받아쓰기 기록은 그대로예요. 잠시 뒤 다시 열어 주세요.",
+            "href": "/dictate",
+            "linkText": "다시 열기",
+            "tag": "A",
+            "h": 44,
+            "w": 88.578125,
+            "redirects": [],
+            "reads": 0,
+            "loginLinks": 0,
+            "scrollW": 1280,
+            "clientW": 1280,
+            "titleSize": "24px",
+            "bodySize": "14px",
+            "wordBreak": "keep-all",
+            "linkBg": "rgb(244, 240, 233)",
+            "bg2": "rgb(244, 240, 233)",
+            "linkColor": "rgb(26, 23, 20)",
+            "t1": "rgb(26, 23, 20)"
+          }
+        }
+      },
+      {
+        "ok": true,
+        "d": {
+          "key": "1280-browse-error",
+          "m": {
+            "h1": 1,
+            "alertText": "로그인 상태를 확인하지 못했어요로그아웃된 것이 아니에요. 모은 단어은 그대로예요. 잠시 뒤 다시 열어 주세요.",
+            "href": "/wordvault/browse",
+            "linkText": "다시 열기",
+            "tag": "A",
+            "h": 44,
+            "w": 88.578125,
+            "redirects": [],
+            "reads": 0,
+            "loginLinks": 0,
+            "scrollW": 1280,
+            "clientW": 1280,
+            "titleSize": "24px",
+            "bodySize": "14px",
+            "wordBreak": "keep-all",
+            "linkBg": "rgb(244, 240, 233)",
+            "bg2": "rgb(244, 240, 233)",
+            "linkColor": "rgb(26, 23, 20)",
+            "t1": "rgb(26, 23, 20)"
+          }
+        }
+      },
+      {
+        "ok": true,
+        "d": {
+          "key": "1280-browse-reject",
+          "m": {
+            "h1": 1,
+            "alertText": "로그인 상태를 확인하지 못했어요로그아웃된 것이 아니에요. 모은 단어은 그대로예요. 잠시 뒤 다시 열어 주세요.",
+            "href": "/wordvault/browse",
+            "linkText": "다시 열기",
+            "tag": "A",
+            "h": 44,
+            "w": 88.578125,
+            "redirects": [],
+            "reads": 0,
+            "loginLinks": 0,
+            "scrollW": 1280,
+            "clientW": 1280,
+            "titleSize": "24px",
+            "bodySize": "14px",
+            "wordBreak": "keep-all",
+            "linkBg": "rgb(244, 240, 233)",
+            "bg2": "rgb(244, 240, 233)",
+            "linkColor": "rgb(26, 23, 20)",
+            "t1": "rgb(26, 23, 20)"
+          }
+        }
+      },
+      {
+        "ok": true,
+        "d": {
+          "key": "1440-dictate-error",
+          "m": {
+            "h1": 1,
+            "alertText": "로그인 상태를 확인하지 못했어요로그아웃된 것이 아니에요. 받아쓰기 기록은 그대로예요. 잠시 뒤 다시 열어 주세요.",
+            "href": "/dictate",
+            "linkText": "다시 열기",
+            "tag": "A",
+            "h": 44,
+            "w": 88.578125,
+            "redirects": [],
+            "reads": 0,
+            "loginLinks": 0,
+            "scrollW": 1440,
+            "clientW": 1440,
+            "titleSize": "24px",
+            "bodySize": "14px",
+            "wordBreak": "keep-all",
+            "linkBg": "rgb(244, 240, 233)",
+            "bg2": "rgb(244, 240, 233)",
+            "linkColor": "rgb(26, 23, 20)",
+            "t1": "rgb(26, 23, 20)"
+          }
+        }
+      },
+      {
+        "ok": true,
+        "d": {
+          "key": "1440-dictate-reject",
+          "m": {
+            "h1": 1,
+            "alertText": "로그인 상태를 확인하지 못했어요로그아웃된 것이 아니에요. 받아쓰기 기록은 그대로예요. 잠시 뒤 다시 열어 주세요.",
+            "href": "/dictate",
+            "linkText": "다시 열기",
+            "tag": "A",
+            "h": 44,
+            "w": 88.578125,
+            "redirects": [],
+            "reads": 0,
+            "loginLinks": 0,
+            "scrollW": 1440,
+            "clientW": 1440,
+            "titleSize": "24px",
+            "bodySize": "14px",
+            "wordBreak": "keep-all",
+            "linkBg": "rgb(244, 240, 233)",
+            "bg2": "rgb(244, 240, 233)",
+            "linkColor": "rgb(26, 23, 20)",
+            "t1": "rgb(26, 23, 20)"
+          }
+        }
+      },
+      {
+        "ok": true,
+        "d": {
+          "key": "1440-browse-error",
+          "m": {
+            "h1": 1,
+            "alertText": "로그인 상태를 확인하지 못했어요로그아웃된 것이 아니에요. 모은 단어은 그대로예요. 잠시 뒤 다시 열어 주세요.",
+            "href": "/wordvault/browse",
+            "linkText": "다시 열기",
+            "tag": "A",
+            "h": 44,
+            "w": 88.578125,
+            "redirects": [],
+            "reads": 0,
+            "loginLinks": 0,
+            "scrollW": 1440,
+            "clientW": 1440,
+            "titleSize": "24px",
+            "bodySize": "14px",
+            "wordBreak": "keep-all",
+            "linkBg": "rgb(244, 240, 233)",
+            "bg2": "rgb(244, 240, 233)",
+            "linkColor": "rgb(26, 23, 20)",
+            "t1": "rgb(26, 23, 20)"
+          }
+        }
+      },
+      {
+        "ok": true,
+        "d": {
+          "key": "1440-browse-reject",
+          "m": {
+            "h1": 1,
+            "alertText": "로그인 상태를 확인하지 못했어요로그아웃된 것이 아니에요. 모은 단어은 그대로예요. 잠시 뒤 다시 열어 주세요.",
+            "href": "/wordvault/browse",
+            "linkText": "다시 열기",
+            "tag": "A",
+            "h": 44,
+            "w": 88.578125,
+            "redirects": [],
+            "reads": 0,
+            "loginLinks": 0,
+            "scrollW": 1440,
+            "clientW": 1440,
+            "titleSize": "24px",
+            "bodySize": "14px",
+            "wordBreak": "keep-all",
+            "linkBg": "rgb(244, 240, 233)",
+            "bg2": "rgb(244, 240, 233)",
+            "linkColor": "rgb(26, 23, 20)",
+            "t1": "rgb(26, 23, 20)"
+          }
+        }
+      }
+    ],
+    "accessibility": [
+      {
+        "ok": true,
+        "d": {
+          "key": "1280-dictate-error",
+          "f": {
+            "text": "다시 열기",
+            "outline": "solid",
+            "ow": "2px",
+            "h": 44
+          }
+        }
+      },
+      {
+        "ok": true,
+        "d": {
+          "key": "1280-dictate-reject",
+          "f": {
+            "text": "다시 열기",
+            "outline": "solid",
+            "ow": "2px",
+            "h": 44
+          }
+        }
+      },
+      {
+        "ok": true,
+        "d": {
+          "key": "1280-browse-error",
+          "f": {
+            "text": "다시 열기",
+            "outline": "solid",
+            "ow": "2px",
+            "h": 44
+          }
+        }
+      },
+      {
+        "ok": true,
+        "d": {
+          "key": "1280-browse-reject",
+          "f": {
+            "text": "다시 열기",
+            "outline": "solid",
+            "ow": "2px",
+            "h": 44
+          }
+        }
+      },
+      {
+        "ok": true,
+        "d": {
+          "key": "1440-dictate-error",
+          "f": {
+            "text": "다시 열기",
+            "outline": "solid",
+            "ow": "2px",
+            "h": 44
+          }
+        }
+      },
+      {
+        "ok": true,
+        "d": {
+          "key": "1440-dictate-reject",
+          "f": {
+            "text": "다시 열기",
+            "outline": "solid",
+            "ow": "2px",
+            "h": 44
+          }
+        }
+      },
+      {
+        "ok": true,
+        "d": {
+          "key": "1440-browse-error",
+          "f": {
+            "text": "다시 열기",
+            "outline": "solid",
+            "ow": "2px",
+            "h": 44
+          }
+        }
+      },
+      {
+        "ok": true,
+        "d": {
+          "key": "1440-browse-reject",
+          "f": {
+            "text": "다시 열기",
+            "outline": "solid",
+            "ow": "2px",
+            "h": 44
+          }
+        }
+      }
+    ],
+    "journey_interaction": [
+      {
+        "ok": true,
+        "d": {
+          "key": "1280-dictate-error",
+          "href": "/dictate"
+        }
+      },
+      {
+        "ok": true,
+        "d": {
+          "key": "1280-dictate-reject",
+          "href": "/dictate"
+        }
+      },
+      {
+        "ok": true,
+        "d": {
+          "key": "1280-browse-error",
+          "href": "/wordvault/browse"
+        }
+      },
+      {
+        "ok": true,
+        "d": {
+          "key": "1280-browse-reject",
+          "href": "/wordvault/browse"
+        }
+      },
+      {
+        "ok": true,
+        "d": {
+          "key": "1440-dictate-error",
+          "href": "/dictate"
+        }
+      },
+      {
+        "ok": true,
+        "d": {
+          "key": "1440-dictate-reject",
+          "href": "/dictate"
+        }
+      },
+      {
+        "ok": true,
+        "d": {
+          "key": "1440-browse-error",
+          "href": "/wordvault/browse"
+        }
+      },
+      {
+        "ok": true,
+        "d": {
+          "key": "1440-browse-reject",
+          "href": "/wordvault/browse"
+        }
+      }
+    ]
+  },
+  "cases": {
+    "1280-dictate-error": {
+      "h1": 1,
+      "alertText": "로그인 상태를 확인하지 못했어요로그아웃된 것이 아니에요. 받아쓰기 기록은 그대로예요. 잠시 뒤 다시 열어 주세요.",
+      "href": "/dictate",
+      "linkText": "다시 열기",
+      "tag": "A",
+      "h": 44,
+      "w": 88.578125,
+      "redirects": [],
+      "reads": 0,
+      "loginLinks": 0,
+      "scrollW": 1280,
+      "clientW": 1280,
+      "titleSize": "24px",
+      "bodySize": "14px",
+      "wordBreak": "keep-all",
+      "linkBg": "rgb(244, 240, 233)",
+      "bg2": "rgb(244, 240, 233)",
+      "linkColor": "rgb(26, 23, 20)",
+      "t1": "rgb(26, 23, 20)"
+    },
+    "1280-dictate-reject": {
+      "h1": 1,
+      "alertText": "로그인 상태를 확인하지 못했어요로그아웃된 것이 아니에요. 받아쓰기 기록은 그대로예요. 잠시 뒤 다시 열어 주세요.",
+      "href": "/dictate",
+      "linkText": "다시 열기",
+      "tag": "A",
+      "h": 44,
+      "w": 88.578125,
+      "redirects": [],
+      "reads": 0,
+      "loginLinks": 0,
+      "scrollW": 1280,
+      "clientW": 1280,
+      "titleSize": "24px",
+      "bodySize": "14px",
+      "wordBreak": "keep-all",
+      "linkBg": "rgb(244, 240, 233)",
+      "bg2": "rgb(244, 240, 233)",
+      "linkColor": "rgb(26, 23, 20)",
+      "t1": "rgb(26, 23, 20)"
+    },
+    "1280-browse-error": {
+      "h1": 1,
+      "alertText": "로그인 상태를 확인하지 못했어요로그아웃된 것이 아니에요. 모은 단어은 그대로예요. 잠시 뒤 다시 열어 주세요.",
+      "href": "/wordvault/browse",
+      "linkText": "다시 열기",
+      "tag": "A",
+      "h": 44,
+      "w": 88.578125,
+      "redirects": [],
+      "reads": 0,
+      "loginLinks": 0,
+      "scrollW": 1280,
+      "clientW": 1280,
+      "titleSize": "24px",
+      "bodySize": "14px",
+      "wordBreak": "keep-all",
+      "linkBg": "rgb(244, 240, 233)",
+      "bg2": "rgb(244, 240, 233)",
+      "linkColor": "rgb(26, 23, 20)",
+      "t1": "rgb(26, 23, 20)"
+    },
+    "1280-browse-reject": {
+      "h1": 1,
+      "alertText": "로그인 상태를 확인하지 못했어요로그아웃된 것이 아니에요. 모은 단어은 그대로예요. 잠시 뒤 다시 열어 주세요.",
+      "href": "/wordvault/browse",
+      "linkText": "다시 열기",
+      "tag": "A",
+      "h": 44,
+      "w": 88.578125,
+      "redirects": [],
+      "reads": 0,
+      "loginLinks": 0,
+      "scrollW": 1280,
+      "clientW": 1280,
+      "titleSize": "24px",
+      "bodySize": "14px",
+      "wordBreak": "keep-all",
+      "linkBg": "rgb(244, 240, 233)",
+      "bg2": "rgb(244, 240, 233)",
+      "linkColor": "rgb(26, 23, 20)",
+      "t1": "rgb(26, 23, 20)"
+    },
+    "1440-dictate-error": {
+      "h1": 1,
+      "alertText": "로그인 상태를 확인하지 못했어요로그아웃된 것이 아니에요. 받아쓰기 기록은 그대로예요. 잠시 뒤 다시 열어 주세요.",
+      "href": "/dictate",
+      "linkText": "다시 열기",
+      "tag": "A",
+      "h": 44,
+      "w": 88.578125,
+      "redirects": [],
+      "reads": 0,
+      "loginLinks": 0,
+      "scrollW": 1440,
+      "clientW": 1440,
+      "titleSize": "24px",
+      "bodySize": "14px",
+      "wordBreak": "keep-all",
+      "linkBg": "rgb(244, 240, 233)",
+      "bg2": "rgb(244, 240, 233)",
+      "linkColor": "rgb(26, 23, 20)",
+      "t1": "rgb(26, 23, 20)"
+    },
+    "1440-dictate-reject": {
+      "h1": 1,
+      "alertText": "로그인 상태를 확인하지 못했어요로그아웃된 것이 아니에요. 받아쓰기 기록은 그대로예요. 잠시 뒤 다시 열어 주세요.",
+      "href": "/dictate",
+      "linkText": "다시 열기",
+      "tag": "A",
+      "h": 44,
+      "w": 88.578125,
+      "redirects": [],
+      "reads": 0,
+      "loginLinks": 0,
+      "scrollW": 1440,
+      "clientW": 1440,
+      "titleSize": "24px",
+      "bodySize": "14px",
+      "wordBreak": "keep-all",
+      "linkBg": "rgb(244, 240, 233)",
+      "bg2": "rgb(244, 240, 233)",
+      "linkColor": "rgb(26, 23, 20)",
+      "t1": "rgb(26, 23, 20)"
+    },
+    "1440-browse-error": {
+      "h1": 1,
+      "alertText": "로그인 상태를 확인하지 못했어요로그아웃된 것이 아니에요. 모은 단어은 그대로예요. 잠시 뒤 다시 열어 주세요.",
+      "href": "/wordvault/browse",
+      "linkText": "다시 열기",
+      "tag": "A",
+      "h": 44,
+      "w": 88.578125,
+      "redirects": [],
+      "reads": 0,
+      "loginLinks": 0,
+      "scrollW": 1440,
+      "clientW": 1440,
+      "titleSize": "24px",
+      "bodySize": "14px",
+      "wordBreak": "keep-all",
+      "linkBg": "rgb(244, 240, 233)",
+      "bg2": "rgb(244, 240, 233)",
+      "linkColor": "rgb(26, 23, 20)",
+      "t1": "rgb(26, 23, 20)"
+    },
+    "1440-browse-reject": {
+      "h1": 1,
+      "alertText": "로그인 상태를 확인하지 못했어요로그아웃된 것이 아니에요. 모은 단어은 그대로예요. 잠시 뒤 다시 열어 주세요.",
+      "href": "/wordvault/browse",
+      "linkText": "다시 열기",
+      "tag": "A",
+      "h": 44,
+      "w": 88.578125,
+      "redirects": [],
+      "reads": 0,
+      "loginLinks": 0,
+      "scrollW": 1440,
+      "clientW": 1440,
+      "titleSize": "24px",
+      "bodySize": "14px",
+      "wordBreak": "keep-all",
+      "linkBg": "rgb(244, 240, 233)",
+      "bg2": "rgb(244, 240, 233)",
+      "linkColor": "rgb(26, 23, 20)",
+      "t1": "rgb(26, 23, 20)"
+    }
+  },
+  "fail": [],
+  "pass": true
+}

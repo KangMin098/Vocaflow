@@ -1,0 +1,84 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+◇ injected env (0) from ..\..\.env.local // tip: ⌘ multiple files { path: ['.env.local', '.env'] }
+◇ injected env (0) from .env.local // tip: ⌁ auth for agents [www.vestauth.com]
+
+[7m[1m[36m RUN [39m[22m[27m [36mv1.6.1[39m [90mD:/workspace/vocaflow-browse-dictate-auth/apps/web[39m
+
+ [33m❯[39m src/app/(main)/wordvault/browse/__tests__/page-auth-read.test.tsx [2m ([22m[2m5 tests[22m [2m|[22m [31m2 failed[39m[2m)[22m[90m 23[2mms[22m[39m
+[31m   [33m❯[31m src/app/(main)/wordvault/browse/__tests__/page-auth-read.test.tsx[2m > [22m/wordvault/browse identity read[2m > [22mother auth error → honest unavailable view with native 44px reopen link, no redirect, no private read[39m
+[31m     → REDIRECT:/login?next=%2Fwordvault%2Fbrowse[39m
+[31m   [33m❯[31m src/app/(main)/wordvault/browse/__tests__/page-auth-read.test.tsx[2m > [22m/wordvault/browse identity read[2m > [22mrejected getUser → honest unavailable view with native 44px reopen link, no redirect, no private read[39m
+[31m     → network down[39m
+ [33m❯[39m src/app/(main)/dictate/__tests__/page-auth-read.test.tsx [2m ([22m[2m5 tests[22m [2m|[22m [31m2 failed[39m[2m)[22m[90m 58[2mms[22m[39m
+[31m   [33m❯[31m src/app/(main)/dictate/__tests__/page-auth-read.test.tsx[2m > [22m/dictate identity read[2m > [22mother auth error → honest unavailable view with native 44px reopen link, no redirect, no data read[39m
+[31m     → REDIRECT:/login?next=%2Fdictate[39m
+[31m   [33m❯[31m src/app/(main)/dictate/__tests__/page-auth-read.test.tsx[2m > [22m/dictate identity read[2m > [22mrejected getUser → honest unavailable view with native 44px reopen link, no redirect, no data read[39m
+[31m     → network down[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[1m[7m Failed Tests 4 [27m[22m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/app/(main)/dictate/__tests__/page-auth-read.test.tsx[2m > [22m/dictate identity read[2m > [22mother auth error → honest unavailable view with native 44px reopen link, no redirect, no data read
+[31m[1mError[22m: REDIRECT:/login?next=%2Fdictate[39m
+[36m [2m❯[22m src/app/(main)/dictate/__tests__/page-auth-read.test.tsx:[2m8:48[22m[39m
+    [90m  6| [39m[35mimport[39m { beforeEach[33m,[39m describe[33m,[39m expect[33m,[39m it[33m,[39m vi } [35mfrom[39m [32m'vitest'[39m
+    [90m  7| [39m
+    [90m  8| [39m[35mconst[39m redirect [33m=[39m vi[33m.[39m[34mfn[39m((to[33m:[39m string) [33m=>[39m { [35mthrow[39m [35mnew[39m [33mError[39m([32m`REDIRECT:[39m[36m${[39mt…
+    [90m   | [39m                                               [31m^[39m
+    [90m  9| [39mvi[33m.[39m[34mmock[39m([32m'next/navigation'[39m[33m,[39m () [33m=>[39m ({ redirect[33m:[39m (to[33m:[39m string) [33m=>[39m [34mredirect[39m…
+    [90m 10| [39m[35mlet[39m getUser[33m:[39m () [33m=>[39m [33mPromise[39m[33m<[39munknown[33m>[39m [33m=[39m [35masync[39m () [33m=>[39m ({ data[33m:[39m { user[33m:[39m [35mnul[39m…
+[90m [2m❯[22m Proxy.redirect src/app/(main)/dictate/__tests__/page-auth-read.test.tsx:[2m2:55[22m[39m
+[90m [2m❯[22m Module.DictationHubPage [as default] src/app/(main)/dictate/page.tsx:[2m30:14[22m[39m
+[90m [2m❯[22m src/app/(main)/dictate/__tests__/page-auth-read.test.tsx:[2m41:35[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/app/(main)/dictate/__tests__/page-auth-read.test.tsx[2m > [22m/dictate identity read[2m > [22mrejected getUser → honest unavailable view with native 44px reopen link, no redirect, no data read
+[31m[1mError[22m: network down[39m
+[36m [2m❯[22m getUser src/app/(main)/dictate/__tests__/page-auth-read.test.tsx:[2m37:46[22m[39m
+    [90m 35| [39m  [35mfor[39m ([35mconst[39m [name[33m,[39m impl] [35mof[39m [
+    [90m 36| [39m    [[32m'other auth error'[39m[33m,[39m [35masync[39m () [33m=>[39m ({ data[33m:[39m { user[33m:[39m [35mnull[39m }[33m,[39m error[33m:[39m t…
+    [90m 37| [39m    [[32m'rejected getUser'[39m[33m,[39m [35masync[39m () [33m=>[39m { [35mthrow[39m [35mnew[39m [33mError[39m([32m'network down'[39m)…
+    [90m   | [39m                                             [31m^[39m
+    [90m 38| [39m  ] [35mas[39m [35mconst[39m) {
+    [90m 39| [39m    [34mit[39m([32m`[39m[36m${[39mname[36m}[39m[32m → honest unavailable view with native 44px reopen link[39m…
+[90m [2m❯[22m Object.getUser src/app/(main)/dictate/__tests__/page-auth-read.test.tsx:[2m3:95[22m[39m
+[90m [2m❯[22m Module.DictationHubPage [as default] src/app/(main)/dictate/page.tsx:[2m26:27[22m[39m
+[90m [2m❯[22m src/app/(main)/dictate/__tests__/page-auth-read.test.tsx:[2m41:35[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/app/(main)/wordvault/browse/__tests__/page-auth-read.test.tsx[2m > [22m/wordvault/browse identity read[2m > [22mother auth error → honest unavailable view with native 44px reopen link, no redirect, no private read
+[31m[1mError[22m: REDIRECT:/login?next=%2Fwordvault%2Fbrowse[39m
+[36m [2m❯[22m src/app/(main)/wordvault/browse/__tests__/page-auth-read.test.tsx:[2m8:48[22m[39m
+    [90m  6| [39m[35mimport[39m { beforeEach[33m,[39m describe[33m,[39m expect[33m,[39m it[33m,[39m vi } [35mfrom[39m [32m'vitest'[39m
+    [90m  7| [39m
+    [90m  8| [39m[35mconst[39m redirect [33m=[39m vi[33m.[39m[34mfn[39m((to[33m:[39m string) [33m=>[39m { [35mthrow[39m [35mnew[39m [33mError[39m([32m`REDIRECT:[39m[36m${[39mt…
+    [90m   | [39m                                               [31m^[39m
+    [90m  9| [39mvi[33m.[39m[34mmock[39m([32m'next/navigation'[39m[33m,[39m () [33m=>[39m ({ redirect[33m:[39m (to[33m:[39m string) [33m=>[39m [34mredirect[39m…
+    [90m 10| [39m[35mlet[39m getUser[33m:[39m () [33m=>[39m [33mPromise[39m[33m<[39munknown[33m>[39m [33m=[39m [35masync[39m () [33m=>[39m ({ data[33m:[39m { user[33m:[39m [35mnul[39m…
+[90m [2m❯[22m Proxy.redirect src/app/(main)/wordvault/browse/__tests__/page-auth-read.test.tsx:[2m2:55[22m[39m
+[90m [2m❯[22m Module.WordVaultBrowsePage [as default] src/app/(main)/wordvault/browse/page.tsx:[2m59:5[22m[39m
+[90m [2m❯[22m src/app/(main)/wordvault/browse/__tests__/page-auth-read.test.tsx:[2m53:35[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/app/(main)/wordvault/browse/__tests__/page-auth-read.test.tsx[2m > [22m/wordvault/browse identity read[2m > [22mrejected getUser → honest unavailable view with native 44px reopen link, no redirect, no private read
+[31m[1mError[22m: network down[39m
+[36m [2m❯[22m getUser src/app/(main)/wordvault/browse/__tests__/page-auth-read.test.tsx:[2m49:46[22m[39m
+    [90m 47| [39m  [35mfor[39m ([35mconst[39m [name[33m,[39m impl] [35mof[39m [
+    [90m 48| [39m    [[32m'other auth error'[39m[33m,[39m [35masync[39m () [33m=>[39m ({ data[33m:[39m { user[33m:[39m [35mnull[39m }[33m,[39m error[33m:[39m t…
+    [90m 49| [39m    [[32m'rejected getUser'[39m[33m,[39m [35masync[39m () [33m=>[39m { [35mthrow[39m [35mnew[39m [33mError[39m([32m'network down'[39m)…
+    [90m   | [39m                                             [31m^[39m
+    [90m 50| [39m  ] [35mas[39m [35mconst[39m) {
+    [90m 51| [39m    [34mit[39m([32m`[39m[36m${[39mname[36m}[39m[32m → honest unavailable view with native 44px reopen link[39m…
+[90m [2m❯[22m Object.getUser src/app/(main)/wordvault/browse/__tests__/page-auth-read.test.tsx:[2m3:95[22m[39m
+[90m [2m❯[22m Module.WordVaultBrowsePage [as default] src/app/(main)/wordvault/browse/page.tsx:[2m50:27[22m[39m
+[90m [2m❯[22m src/app/(main)/wordvault/browse/__tests__/page-auth-read.test.tsx:[2m53:35[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯[22m[39m
+
+[2m Test Files [22m [1m[31m2 failed[39m[22m[90m (2)[39m
+[2m      Tests [22m [1m[31m4 failed[39m[22m[2m | [22m[1m[32m6 passed[39m[22m[90m (10)[39m
+[2m   Start at [22m 18:56:56
+[2m   Duration [22m 4.25s[2m (transform 460ms, setup 0ms, collect 956ms, tests 81ms, environment 1ms, prepare 946ms)[22m
+
