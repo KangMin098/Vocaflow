@@ -1,0 +1,103 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+◇ injected env (0) from ..\..\.env.local // tip: ◈ encrypted .env [www.dotenvx.com]
+◇ injected env (0) from .env.local // tip: ⌘ custom filepath { path: '/custom/path/.env' }
+
+[7m[1m[36m RUN [39m[22m[27m [36mv1.6.1[39m [90mD:/workspace/vocaflow-enroll-cta/apps/web[39m
+
+[90mstdout[2m | src/app/(main)/library/books/[bookId]/__tests__/enroll-cta-failure.test.tsx[2m > [22m[2m(c) PC — 실제 앱 CSS 단추 44px[2m > [22m[2m1280px — 단추 높이 ≥ 44 · 초점 링 · 가로 넘침 0[22m[39m
+[pc 1280] {"w":149.140625,"h":40,"focused":true,"ring":true,"overflow":false}
+
+[90mstdout[2m | src/app/(main)/library/books/[bookId]/__tests__/enroll-cta-failure.test.tsx[2m > [22m[2m(c) PC — 실제 앱 CSS 단추 44px[2m > [22m[2m1440px — 단추 높이 ≥ 44 · 초점 링 · 가로 넘침 0[22m[39m
+[pc 1440] {"w":149.140625,"h":40,"focused":true,"ring":true,"overflow":false}
+
+ [33m❯[39m src/app/(main)/library/books/[bookId]/__tests__/enroll-cta-failure.test.tsx [2m ([22m[2m6 tests[22m [2m|[22m [31m5 failed[39m[2m)[22m[33m 7479[2mms[22m[39m
+[31m   [33m❯[31m src/app/(main)/library/books/[bookId]/__tests__/enroll-cta-failure.test.tsx[2m > [22m「내 학습에 추가」 실패는 원문이 아니라 알림으로[2m > [22m(a) Error 로 거부 → role=alert 고정 문구 · 원문 없음 · 단추 다시 사용 · 이동 없음[39m
+[31m     → expected +0 to be 1 // Object.is equality[39m
+[31m   [33m❯[31m src/app/(main)/library/books/[bookId]/__tests__/enroll-cta-failure.test.tsx[2m > [22m「내 학습에 추가」 실패는 원문이 아니라 알림으로[2m > [22m(b) Error 아닌 값으로 거부 → 같은 고정 문구('unknown' 아님)[39m
+[31m     → expected 'unknown\n내 학습에 추가' to contain '내 학습에 추가하지 못했어요'[39m
+[31m   [33m❯[31m src/app/(main)/library/books/[bookId]/__tests__/enroll-cta-failure.test.tsx[2m > [22m「내 학습에 추가」 실패는 원문이 아니라 알림으로[2m > [22m(e) (a) 뒤 다시 눌러 해결 → alert 사라지고 이동[39m
+[31m     → expected +0 to be 1 // Object.is equality[39m
+[31m   [33m❯[31m src/app/(main)/library/books/[bookId]/__tests__/enroll-cta-failure.test.tsx[2m > [22m(c) PC — 실제 앱 CSS 단추 44px[2m > [22m1280px — 단추 높이 ≥ 44 · 초점 링 · 가로 넘침 0[39m
+[31m     → expected 40 to be greater than or equal to 44[39m
+[31m   [33m❯[31m src/app/(main)/library/books/[bookId]/__tests__/enroll-cta-failure.test.tsx[2m > [22m(c) PC — 실제 앱 CSS 단추 44px[2m > [22m1440px — 단추 높이 ≥ 44 · 초점 링 · 가로 넘침 0[39m
+[31m     → expected 40 to be greater than or equal to 44[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[1m[7m Failed Tests 5 [27m[22m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/app/(main)/library/books/[bookId]/__tests__/enroll-cta-failure.test.tsx[2m > [22m「내 학습에 추가」 실패는 원문이 아니라 알림으로[2m > [22m(a) Error 로 거부 → role=alert 고정 문구 · 원문 없음 · 단추 다시 사용 · 이동 없음
+[31m[1mAssertionError[22m: expected +0 to be 1 // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 1[39m
+[31m+ 0[39m
+
+[36m [2m❯[22m src/app/(main)/library/books/[bookId]/__tests__/enroll-cta-failure.test.tsx:[2m137:33[22m[39m
+    [90m135| [39m    [35mawait[39m [34msettle[39m()
+    [90m136| [39m    [35mconst[39m alert [33m=[39m [34mfooter[39m()[33m.[39m[34mlocator[39m([32m'[role="alert"]'[39m)
+    [90m137| [39m    [34mexpect[39m([35mawait[39m alert[33m.[39m[34mcount[39m())[33m.[39m[34mtoBe[39m([34m1[39m)
+    [90m   | [39m                                [31m^[39m
+    [90m138| [39m    [34mexpect[39m(([35mawait[39m alert[33m.[39m[34minnerText[39m())[33m.[39m[34mtrim[39m())[33m.[39m[34mtoBe[39m([32m'내 학습에 추가하지 [39m…
+    [90m139| [39m    [35mconst[39m t [33m=[39m [35mawait[39m [34mfooter[39m()[33m.[39m[34minnerText[39m()
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/app/(main)/library/books/[bookId]/__tests__/enroll-cta-failure.test.tsx[2m > [22m「내 학습에 추가」 실패는 원문이 아니라 알림으로[2m > [22m(b) Error 아닌 값으로 거부 → 같은 고정 문구('unknown' 아님)
+[31m[1mAssertionError[22m: expected 'unknown\n내 학습에 추가' to contain '내 학습에 추가하지 못했어요'[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 내 학습에 추가하지 못했어요[39m
+[31m+ unknown[39m
+[31m+ 내 학습에 추가[39m
+
+[36m [2m❯[22m src/app/(main)/library/books/[bookId]/__tests__/enroll-cta-failure.test.tsx:[2m151:15[22m[39m
+    [90m149| [39m    [35mawait[39m [34msettle[39m()
+    [90m150| [39m    [35mconst[39m t [33m=[39m [35mawait[39m [34mfooter[39m()[33m.[39m[34minnerText[39m()
+    [90m151| [39m    [34mexpect[39m(t)[33m.[39m[34mtoContain[39m([32m'내 학습에 추가하지 못했어요'[39m)
+    [90m   | [39m              [31m^[39m
+    [90m152| [39m    [34mexpect[39m(t)[33m.[39mnot[33m.[39m[34mtoContain[39m([32m'unknown'[39m)
+    [90m153| [39m  })
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/app/(main)/library/books/[bookId]/__tests__/enroll-cta-failure.test.tsx[2m > [22m「내 학습에 추가」 실패는 원문이 아니라 알림으로[2m > [22m(e) (a) 뒤 다시 눌러 해결 → alert 사라지고 이동
+[31m[1mAssertionError[22m: expected +0 to be 1 // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 1[39m
+[31m+ 0[39m
+
+[36m [2m❯[22m src/app/(main)/library/books/[bookId]/__tests__/enroll-cta-failure.test.tsx:[2m168:62[22m[39m
+    [90m166| [39m    [35mawait[39m [34mcta[39m()[33m.[39m[34mclick[39m()
+    [90m167| [39m    [35mawait[39m [34msettle[39m()
+    [90m168| [39m    [34mexpect[39m([35mawait[39m [34mfooter[39m()[33m.[39m[34mlocator[39m([32m'[role="alert"]'[39m)[33m.[39m[34mcount[39m())[33m.[39m[34mtoBe[39m([34m1[39m)
+    [90m   | [39m                                                             [31m^[39m
+    [90m169| [39m    [35mawait[39m [34mcta[39m()[33m.[39m[34mclick[39m()
+    [90m170| [39m    [35mawait[39m page[33m.[39m[34mwaitForTimeout[39m([34m300[39m)
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/app/(main)/library/books/[bookId]/__tests__/enroll-cta-failure.test.tsx[2m > [22m(c) PC — 실제 앱 CSS 단추 44px[2m > [22m1280px — 단추 높이 ≥ 44 · 초점 링 · 가로 넘침 0
+[31m[1m[7m FAIL [27m[22m[39m src/app/(main)/library/books/[bookId]/__tests__/enroll-cta-failure.test.tsx[2m > [22m(c) PC — 실제 앱 CSS 단추 44px[2m > [22m1440px — 단추 높이 ≥ 44 · 초점 링 · 가로 넘침 0
+[31m[1mAssertionError[22m: expected 40 to be greater than or equal to 44[39m
+[36m [2m❯[22m src/app/(main)/library/books/[bookId]/__tests__/enroll-cta-failure.test.tsx:[2m198:19[22m[39m
+    [90m196| [39m      console[33m.[39m[34mlog[39m([32m`[pc [39m[36m${[39mwidth[36m}[39m[32m]`[39m[33m,[39m [33mJSON[39m[33m.[39m[34mstringify[39m(m))
+    [90m197| [39m      [34mexpect[39m(m[33m.[39mfocused)[33m.[39m[34mtoBe[39m([35mtrue[39m)
+    [90m198| [39m      [34mexpect[39m(m[33m.[39mh)[33m.[39m[34mtoBeGreaterThanOrEqual[39m([34m44[39m)
+    [90m   | [39m                  [31m^[39m
+    [90m199| [39m      [34mexpect[39m(m[33m.[39mring)[33m.[39m[34mtoBe[39m([35mtrue[39m)
+    [90m200| [39m      [34mexpect[39m(m[33m.[39moverflow)[33m.[39m[34mtoBe[39m([35mfalse[39m)
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯[22m[39m
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m5 failed[39m[22m[2m | [22m[1m[32m1 passed[39m[22m[90m (6)[39m
+[2m   Start at [22m 18:59:57
+[2m   Duration [22m 10.69s[2m (transform 166ms, setup 1ms, collect 957ms, tests 7.48s, environment 0ms, prepare 430ms)[22m
+
+exit=1

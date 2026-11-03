@@ -88,7 +88,9 @@ export function UserPreviewClient({
       const firstTextId = textIds[0];
       router.push(firstTextId ? `/text/${firstTextId}` : '/');
     } catch (e) {
-      setError(e instanceof Error ? e.message : 'unknown');
+      // T-0471 — 원문 오류(RPC · DB 문구)는 학습자에게 보이지 않는다 — 콘솔에만 남기고 화면은 고정 문구 + 같은 단추로 다시 시도.
+      console.error('[enroll] 내 학습에 추가 실패', e);
+      setError('내 학습에 추가하지 못했어요 — 다시 눌러 주세요.');
       setEnrolling(false);
     }
   }
@@ -168,7 +170,7 @@ export function UserPreviewClient({
           ) : (
           <div className="flex flex-wrap items-center justify-between gap-3">
             {error ? (
-              <span className="inline-flex items-center gap-2 font-body text-[12px] text-[var(--learn-error)]">
+              <span role="alert" className="inline-flex items-center gap-2 break-keep font-body text-[12px] text-[var(--learn-error)]">
                 <AlertCircle size={12} aria-hidden /> {error}
               </span>
             ) : (
@@ -180,7 +182,7 @@ export function UserPreviewClient({
               type="button"
               onClick={handleEnroll}
               disabled={enrolling}
-              className="inline-flex min-h-[40px] items-center gap-2 rounded-[var(--r-sm)] bg-[var(--p)] px-5 font-display text-[13px] font-[700] text-[var(--on-p)] transition-colors duration-[var(--dur-normal)] ease-[var(--ease)] hover:bg-[var(--p-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--p)] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-[var(--r-sm)] bg-[var(--p)] px-5 font-display text-[13px] font-[700] text-[var(--on-p)] transition-colors duration-[var(--dur-normal)] ease-[var(--ease)] hover:bg-[var(--p-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--p)] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
             >
               {enrolling ? (
                 <Loader2 size={14} className="animate-spin" aria-hidden />
