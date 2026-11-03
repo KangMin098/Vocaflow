@@ -1,0 +1,40 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+◇ injected env (0) from ..\..\.env.local // tip: ◈ secrets for agents [www.dotenvx.com]
+◇ injected env (0) from .env.local // tip: ⌘ suppress logs { quiet: true }
+
+[7m[1m[36m RUN [39m[22m[27m [36mv1.6.1[39m [90mD:/workspace/vocaflow-dash-retry-focus/apps/web[39m
+
+ [33m❯[39m src/components/dashboard/__tests__/recent-activity-retry-focus.test.tsx [2m ([22m[2m2 tests[22m [2m|[22m [31m2 failed[39m[2m)[22m[33m 2873[2mms[22m[39m
+[31m   [33m❯[31m src/components/dashboard/__tests__/recent-activity-retry-focus.test.tsx[2m > [22mRecentActivity 「다시 시도」 — 진행 중 초점 유지 (T-0484)[2m > [22m조회 실패: Enter → 새로 고침 1회 · 진행 중(aria-busy) 초점이 단추에 남음 · 다시 Enter 해도 추가 새로 고침 없음[39m
+[31m     → expected false to be true // Object.is equality[39m
+[31m   [33m❯[31m src/components/dashboard/__tests__/recent-activity-retry-focus.test.tsx[2m > [22mRecentActivity 「다시 시도」 — 진행 중 초점 유지 (T-0484)[2m > [22m일부 실패: Enter → 새로 고침 1회 · 진행 중(aria-busy) 초점이 단추에 남음 · 다시 Enter 해도 추가 새로 고침 없음[39m
+[31m     → expected false to be true // Object.is equality[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[1m[7m Failed Tests 2 [27m[22m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/components/dashboard/__tests__/recent-activity-retry-focus.test.tsx[2m > [22mRecentActivity 「다시 시도」 — 진행 중 초점 유지 (T-0484)[2m > [22m조회 실패: Enter → 새로 고침 1회 · 진행 중(aria-busy) 초점이 단추에 남음 · 다시 Enter 해도 추가 새로 고침 없음
+[31m[1m[7m FAIL [27m[22m[39m src/components/dashboard/__tests__/recent-activity-retry-focus.test.tsx[2m > [22mRecentActivity 「다시 시도」 — 진행 중 초점 유지 (T-0484)[2m > [22m일부 실패: Enter → 새로 고침 1회 · 진행 중(aria-busy) 초점이 단추에 남음 · 다시 Enter 해도 추가 새로 고침 없음
+[31m[1mAssertionError[22m: expected false to be true // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- true[39m
+[31m+ false[39m
+
+[36m [2m❯[22m src/components/dashboard/__tests__/recent-activity-retry-focus.test.tsx:[2m143:37[22m[39m
+    [90m141| [39m      [35mawait[39m [34mpressRetryByKeyboard[39m()
+    [90m142| [39m      [34mexpect[39m([35mawait[39m [34mrefreshes[39m())[33m.[39m[34mtoBe[39m([34m1[39m)
+    [90m143| [39m      [34mexpect[39m([35mawait[39m [34mactiveIsRetry[39m())[33m.[39m[34mtoBe[39m([35mtrue[39m) [90m// base: disabled 로 초[39m…
+    [90m   | [39m                                    [31m^[39m
+    [90m144| [39m      [35mconst[39m busy [33m=[39m [35mawait[39m page[33m.[39m[34mevaluate[39m(() [33m=>[39m (document[33m.[39mactiveElement [35ma[39m…
+    [90m145| [39m      [34mexpect[39m(busy)[33m.[39m[34mtoBe[39m([32m'true'[39m) [90m// 진행 중임을 보조기술에 알린다[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯[22m[39m
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m2 failed[39m[22m[90m (2)[39m
+[2m   Start at [22m 19:50:31
+[2m   Duration [22m 4.80s[2m (transform 60ms, setup 0ms, collect 682ms, tests 2.87s, environment 0ms, prepare 237ms)[22m
+
+BASE_EXIT=1

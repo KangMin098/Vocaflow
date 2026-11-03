@@ -112,9 +112,11 @@ export function RecentActivity({ data }: { data: RecentActivityData }) {
         </p>
         <button
           type="button"
-          onClick={retry}
-          disabled={retrying}
-          className="inline-flex min-h-[44px] shrink-0 items-center justify-center gap-2 rounded-[var(--r-sm)] border border-[color-mix(in_srgb,var(--error)_30%,transparent)] bg-[var(--bg)] px-4 font-display text-[12px] font-[700] text-[var(--error-ink)] transition-colors duration-[var(--dur-normal)] ease-[var(--ease)] hover:bg-[var(--error-light)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--p)] focus-visible:ring-offset-2 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60"
+          // T-0484 — disabled 대신 aria-disabled: 진행 중에도 키보드 초점이 단추에 남는다(연타는 가드가 막는다)
+          onClick={() => { if (!retrying) retry() }}
+          aria-disabled={retrying || undefined}
+          aria-busy={retrying || undefined}
+          className="inline-flex min-h-[44px] shrink-0 items-center justify-center gap-2 rounded-[var(--r-sm)] border border-[color-mix(in_srgb,var(--error)_30%,transparent)] bg-[var(--bg)] px-4 font-display text-[12px] font-[700] text-[var(--error-ink)] transition-colors duration-[var(--dur-normal)] ease-[var(--ease)] hover:bg-[var(--error-light)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--p)] focus-visible:ring-offset-2 active:scale-[0.99] aria-disabled:cursor-not-allowed aria-disabled:opacity-60"
         >
           <RotateCcw size={13} className={retrying ? 'animate-spin' : undefined} aria-hidden />
           다시 시도
@@ -176,9 +178,10 @@ export function RecentActivity({ data }: { data: RecentActivityData }) {
           읽기 연습 기록 일부를 못 불러왔어요
           <button
             type="button"
-            onClick={retry}
-            disabled={retrying}
-            className="inline-flex min-h-[44px] items-center gap-1 rounded-[var(--r-sm)] border border-[var(--bd)] bg-[var(--bg)] px-3 font-display text-[12px] font-[700] text-[var(--t1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--p)] focus-visible:ring-offset-2 disabled:opacity-60"
+            onClick={() => { if (!retrying) retry() }}
+            aria-disabled={retrying || undefined}
+            aria-busy={retrying || undefined}
+            className="inline-flex min-h-[44px] items-center gap-1 rounded-[var(--r-sm)] border border-[var(--bd)] bg-[var(--bg)] px-3 font-display text-[12px] font-[700] text-[var(--t1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--p)] focus-visible:ring-offset-2 aria-disabled:opacity-60"
           >
             <RotateCcw size={12} className={retrying ? 'animate-spin' : undefined} aria-hidden />
             다시 시도
