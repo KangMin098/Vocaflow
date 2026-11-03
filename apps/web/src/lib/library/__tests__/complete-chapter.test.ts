@@ -22,8 +22,9 @@ const state: {
   onCurrentRead: (() => void) | null;
   siblingsError: { message: string } | null;
   updateError: { message: string } | null;
+  updateRows: Row[] | null | undefined;
   queries: Query[];
-} = { user: null, current: null, siblings: [], authError: null, currentError: null, onCurrentRead: null, siblingsError: null, updateError: null, queries: [] };
+} = { user: null, current: null, siblings: [], authError: null, currentError: null, onCurrentRead: null, siblingsError: null, updateError: null, updateRows: undefined, queries: [] };
 
 function makeBuilder(table: string) {
   const q: Query = { table, kind: 'select', calls: [] };
@@ -46,7 +47,14 @@ function makeBuilder(table: string) {
     return b;
   };
   b.then = (resolve: (v: unknown) => unknown, reject?: (e: unknown) => unknown) =>
-    Promise.resolve({ data: null, error: q.kind === 'update' ? state.updateError : null }).then(
+    Promise.resolve({
+      data: q.kind === 'update'
+        ? state.updateRows === undefined
+          ? state.current?.id ? [{ id: state.current.id }] : null
+          : state.updateRows
+        : null,
+      error: q.kind === 'update' ? state.updateError : null,
+    }).then(
       resolve,
       reject,
     );
@@ -77,6 +85,7 @@ beforeEach(() => {
   state.siblings = [];
   state.siblingsError = null;
   state.updateError = null;
+  state.updateRows = undefined;
   state.queries = [];
 });
 
@@ -103,6 +112,23 @@ describe('completeChapter — [0] 거부 경로', () => {
     vi.spyOn(console, 'error').mockImplementation(() => undefined);
     expect(await completeChapter('t1')).toEqual(FAIL);
   });
+
+  it.each([
+    ['zero rows', null],
+    ['empty rows', []],
+    ['wrong row id', [{ id: 'other-text' }]],
+    ['multiple rows', [{ id: 't1' }, { id: 't2' }]],
+  ] as const)('returns failure and skips sibling lookup when UPDATE confirms %s', async (_label, rows) => {
+    state.current = { id: 't1', library_book_id: 'book-1', chapter_idx: 1, status: 'in_progress' };
+    state.siblings = [{ id: 't1', chapter_idx: 1, status: 'in_progress' }, { id: 't2', chapter_idx: 2, status: 'not_started' }];
+    state.updateRows = rows as Row[] | null;
+
+    expect(await completeChapter('t1')).toEqual(FAIL);
+    expect(updates()).toHaveLength(1);
+    expect(state.queries).toHaveLength(2);
+    expect(updates()[0].calls.find((call) => call.method === 'select')?.args).toEqual(['id']);
+    expect(eqArgs(updates()[0])).toEqual([['id', 't1'], ['user_id', USER.id]]);
+  });
 });
 
 describe('completeChapter — [1] 완료 기록', () => {
@@ -115,6 +141,7 @@ describe('completeChapter — [1] 완료 기록', () => {
     expect(u[0].table).toBe('texts');
     expect(u[0].payload).toMatchObject({ status: 'completed', progress_percent: 100 });
     expect(typeof u[0].payload?.updated_at).toBe('string');
+    expect(u[0].calls.find((call) => call.method === 'select')?.args).toEqual(['id']);
     expect(eqArgs(u[0])).toEqual([
       ['id', 't1'],
       ['user_id', USER.id],

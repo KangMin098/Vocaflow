@@ -58,7 +58,7 @@ export async function completeChapter(textId: string): Promise<CompleteChapterRe
   const alreadyCompleted = c.status === 'completed';
 
   if (!alreadyCompleted) {
-    const { error } = await client
+    const { data: updatedRows, error } = await client
       .from('texts')
       .update({
         status: 'completed',
@@ -66,10 +66,11 @@ export async function completeChapter(textId: string): Promise<CompleteChapterRe
         updated_at: new Date().toISOString(),
       })
       .eq('id', textId)
-      .eq('user_id', userId);
+      .eq('user_id', userId)
+      .select('id');
 
-    if (error) {
-      console.error('[completeChapter] update failed:', error.message);
+    if (error || !Array.isArray(updatedRows) || updatedRows.length !== 1 || updatedRows[0]?.id !== textId) {
+      console.error('[completeChapter] update failed:', error?.message ?? 'updated row not confirmed');
       return {
         ok: false,
         alreadyCompleted: false,
