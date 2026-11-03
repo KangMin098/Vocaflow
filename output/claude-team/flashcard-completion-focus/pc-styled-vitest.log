@@ -1,0 +1,20 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+◇ injected env (0) from ..\..\.env.local // tip: ⌘ custom filepath { path: '/custom/path/.env' }
+◇ injected env (0) from .env.local // tip: ◈ secrets for agents [www.dotenvx.com]
+
+[7m[1m[36m RUN [39m[22m[27m [36mv1.6.1[39m [90mD:/workspace/vocaflow-flashcard-completion-focus/apps/web[39m
+
+[90mstdout[2m | src/components/flashcard/__tests__/completion-focus.test.tsx[2m > [22m[2m(f) PC — 실제 앱 CSS 완료 제목 초점[2m > [22m[2m1280px — 제목 초점 링 · 가로 넘침 0 · 완료 조작 44px · 페이지 오류 0[22m[39m
+[pc 1280] {"tag":"H1","ring":true,"overflow":false,"small":[]}
+
+[90mstdout[2m | src/components/flashcard/__tests__/completion-focus.test.tsx[2m > [22m[2m(f) PC — 실제 앱 CSS 완료 제목 초점[2m > [22m[2m1440px — 제목 초점 링 · 가로 넘침 0 · 완료 조작 44px · 페이지 오류 0[22m[39m
+[pc 1440] {"tag":"H1","ring":true,"overflow":false,"small":[]}
+
+ [32m✓[39m src/components/flashcard/__tests__/completion-focus.test.tsx [2m ([22m[2m5 tests[22m[2m)[22m[33m 3701[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m5 passed[39m[22m[90m (5)[39m
+[2m   Start at [22m 18:26:21
+[2m   Duration [22m 6.22s[2m (transform 78ms, setup 0ms, collect 1.05s, tests 3.70s, environment 0ms, prepare 301ms)[22m
+
+exit=0
