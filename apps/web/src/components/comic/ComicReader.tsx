@@ -185,6 +185,8 @@ export function ComicReader({ textId, bookTitle, pages, libraryBookId = null, in
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (vocab) return // 모달 열림 → 리더 조작 차단(모달 자체 Esc 는 아래 effect)
+      // 조합키(Alt+← 브라우저 뒤로 · Cmd+← · Ctrl+M 등)와 입력 조합 중 키는 브라우저 · IME 몫이다 — 막지도 넘기지도 않는다(T-0476 · T-0479 계열)
+      if (e.ctrlKey || e.metaKey || e.altKey || e.isComposing) return
       // 입력 필드/모달 안에서는 무조건 양보.
       if (isTextEntry(document.activeElement)) return
       // ⚠️ 예전엔 "버튼에 포커스가 있으면" 전부 양보했는데, 이전/다음 컷 버튼을 마우스로 한 번 누르면

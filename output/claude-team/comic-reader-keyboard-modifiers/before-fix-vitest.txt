@@ -1,0 +1,99 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+◇ injected env (0) from ..\..\.env.local // tip: ⌘ suppress logs { quiet: true }
+◇ injected env (0) from .env.local // tip: ◈ encrypted .env [www.dotenvx.com]
+
+[7m[1m[36m RUN [39m[22m[27m [36mv1.6.1[39m [90mD:/workspace/vocaflow-path-select-resume/apps/web[39m
+
+ [33m❯[39m src/components/comic/__tests__/reader-keyboard-modifier-guard.test.tsx [2m ([22m[2m5 tests[22m [2m|[22m [31m4 failed[39m[2m)[22m[33m 57512[2mms[22m[39m
+[31m   [33m❯[31m src/components/comic/__tests__/reader-keyboard-modifier-guard.test.tsx[2m > [22mComicReader 키보드 — 조합키 · 입력 조합은 컷 넘김 · 크롬 토글이 아니다[2m > [22mAlt+ArrowLeft(브라우저 뒤로) → 컷 그대로 · defaultPrevented false[39m
+[31m     → expected true to be false // Object.is equality[39m
+[31m   [33m❯[31m src/components/comic/__tests__/reader-keyboard-modifier-guard.test.tsx[2m > [22mComicReader 키보드 — 조합키 · 입력 조합은 컷 넘김 · 크롬 토글이 아니다[2m > [22mMeta+ArrowRight(Cmd) · Ctrl+ArrowRight → 컷 그대로 · defaultPrevented false[39m
+[31m     → expected true to be false // Object.is equality[39m
+[31m   [33m❯[31m src/components/comic/__tests__/reader-keyboard-modifier-guard.test.tsx[2m > [22mComicReader 키보드 — 조합키 · 입력 조합은 컷 넘김 · 크롬 토글이 아니다[2m > [22mCtrl+M · Cmd+M → 크롬 그대로[39m
+[31m     → expected false to be true // Object.is equality[39m
+[31m   [33m❯[31m src/components/comic/__tests__/reader-keyboard-modifier-guard.test.tsx[2m > [22mComicReader 키보드 — 조합키 · 입력 조합은 컷 넘김 · 크롬 토글이 아니다[2m > [22m입력 조합 중(isComposing) ArrowRight → 컷 그대로[39m
+[31m     → expected true to be false // Object.is equality[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[1m[7m Failed Tests 4 [27m[22m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/components/comic/__tests__/reader-keyboard-modifier-guard.test.tsx[2m > [22mComicReader 키보드 — 조합키 · 입력 조합은 컷 넘김 · 크롬 토글이 아니다[2m > [22mAlt+ArrowLeft(브라우저 뒤로) → 컷 그대로 · defaultPrevented false
+[31m[1mAssertionError[22m: expected true to be false // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- false[39m
+[31m+ true[39m
+
+[36m [2m❯[22m src/components/comic/__tests__/reader-keyboard-modifier-guard.test.tsx:[2m146:85[22m[39m
+    [90m144| [39m    [35mawait[39m [34mwait[39m(page[33m,[39m [34m300[39m)
+    [90m145| [39m    [34mexpect[39m([35mawait[39m [34mpanel[39m(page))[33m.[39m[34mtoBe[39m([34m3[39m)
+    [90m146| [39m    [34mexpect[39m([35mawait[39m [34msend[39m(page[33m,[39m { key[33m:[39m [32m'ArrowLeft'[39m[33m,[39m code[33m:[39m [32m'ArrowLeft'[39m[33m,[39m alt…
+    [90m   | [39m                                                                                    [31m^[39m
+    [90m147| [39m    [35mawait[39m [34mwait[39m(page[33m,[39m [34m300[39m)
+    [90m148| [39m    [34mexpect[39m([35mawait[39m [34mpanel[39m(page))[33m.[39m[34mtoBe[39m([34m3[39m)
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/components/comic/__tests__/reader-keyboard-modifier-guard.test.tsx[2m > [22mComicReader 키보드 — 조합키 · 입력 조합은 컷 넘김 · 크롬 토글이 아니다[2m > [22mMeta+ArrowRight(Cmd) · Ctrl+ArrowRight → 컷 그대로 · defaultPrevented false
+[31m[1mAssertionError[22m: expected true to be false // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- false[39m
+[31m+ true[39m
+
+[36m [2m❯[22m src/components/comic/__tests__/reader-keyboard-modifier-guard.test.tsx:[2m156:88[22m[39m
+    [90m154| [39m    [35mconst[39m page [33m=[39m [35mawait[39m [34mopen[39m()
+    [90m155| [39m    [34mexpect[39m([35mawait[39m [34mpanel[39m(page))[33m.[39m[34mtoBe[39m([34m1[39m)
+    [90m156| [39m    [34mexpect[39m([35mawait[39m [34msend[39m(page[33m,[39m { key[33m:[39m [32m'ArrowRight'[39m[33m,[39m code[33m:[39m [32m'ArrowRight'[39m[33m,[39m m…
+    [90m   | [39m                                                                                       [31m^[39m
+    [90m157| [39m    [34mexpect[39m([35mawait[39m [34msend[39m(page[33m,[39m { key[33m:[39m [32m'ArrowRight'[39m[33m,[39m code[33m:[39m [32m'ArrowRight'[39m[33m,[39m c…
+    [90m158| [39m    [35mawait[39m [34mwait[39m(page[33m,[39m [34m300[39m)
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/components/comic/__tests__/reader-keyboard-modifier-guard.test.tsx[2m > [22mComicReader 키보드 — 조합키 · 입력 조합은 컷 넘김 · 크롬 토글이 아니다[2m > [22mCtrl+M · Cmd+M → 크롬 그대로
+[31m[1mAssertionError[22m: expected false to be true // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- true[39m
+[31m+ false[39m
+
+[36m [2m❯[22m src/components/comic/__tests__/reader-keyboard-modifier-guard.test.tsx:[2m169:37[22m[39m
+    [90m167| [39m    [35mawait[39m [34msend[39m(page[33m,[39m { key[33m:[39m [32m'm'[39m[33m,[39m code[33m:[39m [32m'KeyM'[39m[33m,[39m ctrlKey[33m:[39m [35mtrue[39m })
+    [90m168| [39m    [35mawait[39m [34mwait[39m(page[33m,[39m [34m300[39m)
+    [90m169| [39m    [34mexpect[39m([35mawait[39m [34mchromeShown[39m(page))[33m.[39m[34mtoBe[39m([35mtrue[39m)
+    [90m   | [39m                                    [31m^[39m
+    [90m170| [39m    [35mawait[39m [34msend[39m(page[33m,[39m { key[33m:[39m [32m'm'[39m[33m,[39m code[33m:[39m [32m'KeyM'[39m[33m,[39m metaKey[33m:[39m [35mtrue[39m })
+    [90m171| [39m    [35mawait[39m [34mwait[39m(page[33m,[39m [34m300[39m)
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/components/comic/__tests__/reader-keyboard-modifier-guard.test.tsx[2m > [22mComicReader 키보드 — 조합키 · 입력 조합은 컷 넘김 · 크롬 토글이 아니다[2m > [22m입력 조합 중(isComposing) ArrowRight → 컷 그대로
+[31m[1mAssertionError[22m: expected true to be false // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- false[39m
+[31m+ true[39m
+
+[36m [2m❯[22m src/components/comic/__tests__/reader-keyboard-modifier-guard.test.tsx:[2m178:92[22m[39m
+    [90m176| [39m  [34mit[39m([32m'입력 조합 중(isComposing) ArrowRight → 컷 그대로'[39m[33m,[39m [35masync[39m () [33m=>[39m {
+    [90m177| [39m    [35mconst[39m page [33m=[39m [35mawait[39m [34mopen[39m()
+    [90m178| [39m    [34mexpect[39m([35mawait[39m [34msend[39m(page[33m,[39m { key[33m:[39m [32m'ArrowRight'[39m[33m,[39m code[33m:[39m [32m'ArrowRight'[39m[33m,[39m i…
+    [90m   | [39m                                                                                           [31m^[39m
+    [90m179| [39m    [35mawait[39m [34mwait[39m(page[33m,[39m [34m300[39m)
+    [90m180| [39m    [34mexpect[39m([35mawait[39m [34mpanel[39m(page))[33m.[39m[34mtoBe[39m([34m1[39m)
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯[22m[39m
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m4 failed[39m[22m[2m | [22m[1m[32m1 passed[39m[22m[90m (5)[39m
+[2m   Start at [22m 15:55:10
+[2m   Duration [22m 63.23s[2m (transform 526ms, setup 0ms, collect 1.43s, tests 57.51s, environment 0ms, prepare 636ms)[22m
+
