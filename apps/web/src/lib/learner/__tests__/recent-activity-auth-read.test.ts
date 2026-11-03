@@ -41,6 +41,13 @@ describe('fetchRecentActivity — 신원 확인 실패', () => {
     expect(db.tables).toEqual([])
   })
 
+  it('사용자와 함께 온 인증 오류(user + AuthRetryableFetchError) → failed · 개인 기록 조회 0', async () => {
+    db.auth = async () => ({ data: { user: { id: 'user-A' } }, error: { name: 'AuthRetryableFetchError', message: 'Failed to fetch', status: 0 } })
+    const r = await fetchRecentActivity()
+    expect(r).toEqual({ items: [], failed: true, partial: false, viewerId: null })
+    expect(db.tables).toEqual([])
+  })
+
   it('getUser 예외 → failed', async () => {
     db.auth = async () => {
       throw new TypeError('Failed to fetch')

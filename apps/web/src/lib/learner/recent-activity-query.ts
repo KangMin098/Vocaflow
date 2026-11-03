@@ -122,7 +122,8 @@ export const fetchRecentActivity = cache(async (): Promise<RecentActivityData> =
   try {
     const { data, error } = await client.auth.getUser()
     user = data?.user ?? null
-    if (!user && error && (error as { name?: unknown }).name !== 'AuthSessionMissingError') return failedRecentActivity(null)
+    // 사용자가 함께 와도 인증 오류(세션 없음 아님)가 있으면 확인되지 않은 것이다 — 개인 기록을 읽지 않는다
+    if (error && (error as { name?: unknown }).name !== 'AuthSessionMissingError') return failedRecentActivity(null)
   } catch {
     return failedRecentActivity(null)
   }
