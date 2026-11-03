@@ -1,0 +1,25 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+◇ injected env (0) from ..\..\.env.local // tip: ◈ encrypted .env [www.dotenvx.com]
+◇ injected env (0) from .env.local // tip: ⌘ override existing { override: true }
+
+[7m[1m[36m RUN [39m[22m[27m [36mv1.6.1[39m [90mD:/workspace/vocaflow-vocab-toggle-reject/apps/web[39m
+
+[90mstdout[2m | src/components/library/vocab/__tests__/VocabSetGrid-toggle-reject.test.tsx[2m > [22m[2m(f) PC — 실제 앱 CSS 오류 상태 카드[2m > [22m[2m1280px — 오류 문구 보임 · 가로 넘침 0 · 단추 44px · 초점 링 · 페이지 오류 0[22m[39m
+[pc 1280] {"label":"항해 단어 내 단어장에 추가","w":44,"h":44,"ring":true,"alertVisible":true,"overflow":false}
+
+[90mstdout[2m | src/components/library/vocab/__tests__/VocabSetGrid-toggle-reject.test.tsx[2m > [22m[2m(f) PC — 실제 앱 CSS 오류 상태 카드[2m > [22m[2m1280px 기본(선반) 진입 — 세트별 오류 alert 보임 · 가로 넘침 0 · 담기 단추 44 · 초점 링[22m[39m
+[pc-grouped 1280] {"action":true,"h":44,"ring":true,"alertVisible":true,"overflow":false}
+
+[90mstdout[2m | src/components/library/vocab/__tests__/VocabSetGrid-toggle-reject.test.tsx[2m > [22m[2m(f) PC — 실제 앱 CSS 오류 상태 카드[2m > [22m[2m1440px — 오류 문구 보임 · 가로 넘침 0 · 단추 44px · 초점 링 · 페이지 오류 0[22m[39m
+[pc 1440] {"label":"항해 단어 내 단어장에 추가","w":44,"h":44,"ring":true,"alertVisible":true,"overflow":false}
+
+[90mstdout[2m | src/components/library/vocab/__tests__/VocabSetGrid-toggle-reject.test.tsx[2m > [22m[2m(f) PC — 실제 앱 CSS 오류 상태 카드[2m > [22m[2m1440px 기본(선반) 진입 — 세트별 오류 alert 보임 · 가로 넘침 0 · 담기 단추 44 · 초점 링[22m[39m
+[pc-grouped 1440] {"action":true,"h":44,"ring":true,"alertVisible":true,"overflow":false}
+
+ [32m✓[39m src/components/library/vocab/__tests__/VocabSetGrid-toggle-reject.test.tsx [2m ([22m[2m12 tests[22m[2m)[22m[33m 7730[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m12 passed[39m[22m[90m (12)[39m
+[2m   Start at [22m 23:39:47
+[2m   Duration [22m 8.94s[2m (transform 50ms, setup 0ms, collect 414ms, tests 7.73s, environment 0ms, prepare 159ms)[22m
+

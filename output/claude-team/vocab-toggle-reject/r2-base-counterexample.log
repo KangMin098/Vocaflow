@@ -1,0 +1,139 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+◇ injected env (0) from ..\..\.env.local // tip: ⌘ multiple files { path: ['.env.local', '.env'] }
+◇ injected env (0) from .env.local // tip: ⌘ suppress logs { quiet: true }
+
+[7m[1m[36m RUN [39m[22m[27m [36mv1.6.1[39m [90mD:/workspace/vocaflow-vocab-toggle-reject/apps/web[39m
+
+ [33m❯[39m src/components/library/vocab/__tests__/VocabSetGrid-toggle-reject.test.tsx [2m ([22m[2m10 tests[22m [2m|[22m [31m6 failed[39m [2m|[22m [33m2 skipped[39m[2m)[22m[33m 64497[2mms[22m[39m
+[31m   [33m❯[31m src/components/library/vocab/__tests__/VocabSetGrid-toggle-reject.test.tsx[2m > [22m추가 · 제외 요청이 던지면 카드가 말한다[2m > [22m(a) 추가 요청이 던짐 → 오류 문구 · 추가 안 됨 · 토스트 없음 · 요청 1회[39m
+[31m     → expected '추가하지 못했어요 — 다시 눌러 주세요' to be '추가 요청의 결과를 확인하지 못했어요 — 새로고침하면 실제 상태를 …' // Object.is equality[39m
+[31m   [33m❯[31m src/components/library/vocab/__tests__/VocabSetGrid-toggle-reject.test.tsx[2m > [22m추가 · 제외 요청이 던지면 카드가 말한다[2m > [22m(b) 제외 요청이 던짐(확인 뒤) → 오류 문구 · 구독 그대로[39m
+[31m     → expected '제외하지 못했어요 — 다시 눌러 주세요' to be '제외 요청의 결과를 확인하지 못했어요 — 새로고침하면 실제 상태를 …' // Object.is equality[39m
+[31m   [33m❯[31m src/components/library/vocab/__tests__/VocabSetGrid-toggle-reject.test.tsx[2m > [22m추가 · 제외 요청이 던지면 카드가 말한다[2m > [22m(e) (a) 뒤 다시 눌러 성공 → 오류가 지워지고 구독 · 요청은 누를 때만[39m
+[31m     → expected '추가하지 못했어요 — 다시 눌러 주세요' to be '추가 요청의 결과를 확인하지 못했어요 — 새로고침하면 실제 상태를 …' // Object.is equality[39m
+[31m   [33m❯[31m src/components/library/vocab/__tests__/VocabSetGrid-toggle-reject.test.tsx[2m > [22m기본(묶음 · 선반) 진입에서도 세트별 오류가 보인다 — F02[2m > [22m(g) 선반 「내 단어장에 추가」 가 던짐 → 세트 제목 + 결과 미확인 문구 alert · 추가 안 된 표시 그대로 · 요청 1회[39m
+[31m     → expected +0 to be 1 // Object.is equality[39m
+[31m   [33m❯[31m src/components/library/vocab/__tests__/VocabSetGrid-toggle-reject.test.tsx[2m > [22m기본(묶음 · 선반) 진입에서도 세트별 오류가 보인다 — F02[2m > [22m(h) 선반 제외가 던짐 → 결과 미확인 제외 문구 · 추가됨 표시 그대로[39m
+[31m     → locator.innerText: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for locator('[data-testid="vocab-toggle-errors"][role="alert"]')[22m
+[39m
+[31m   [33m❯[31m src/components/library/vocab/__tests__/VocabSetGrid-toggle-reject.test.tsx[2m > [22m기본(묶음 · 선반) 진입에서도 세트별 오류가 보인다 — F02[2m > [22m(i) 선반 추가가 { ok:false } 로 해결 → 기존 서버 문구가 같은 자리에[39m
+[31m     → locator.innerText: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for locator('[data-testid="vocab-toggle-errors"][role="alert"]')[22m
+[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[1m[7m Failed Tests 6 [27m[22m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/components/library/vocab/__tests__/VocabSetGrid-toggle-reject.test.tsx[2m > [22m추가 · 제외 요청이 던지면 카드가 말한다[2m > [22m(a) 추가 요청이 던짐 → 오류 문구 · 추가 안 됨 · 토스트 없음 · 요청 1회
+[31m[1mAssertionError[22m: expected '추가하지 못했어요 — 다시 눌러 주세요' to be '추가 요청의 결과를 확인하지 못했어요 — 새로고침하면 실제 상태를 …' // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 추가 요청의 결과를 확인하지 못했어요 — 새로고침하면 실제 상태를 볼 수 있어요[39m
+[31m+ 추가하지 못했어요 — 다시 눌러 주세요[39m
+
+[36m [2m❯[22m src/components/library/vocab/__tests__/VocabSetGrid-toggle-reject.test.tsx:[2m163:31[22m[39m
+    [90m161| [39m    [35mawait[39m page[33m.[39mkeyboard[33m.[39m[34mpress[39m([32m'Enter'[39m)
+    [90m162| [39m    [35mawait[39m [34msettle[39m()
+    [90m163| [39m    [34mexpect[39m([35mawait[39m [34malertText[39m())[33m.[39m[34mtoBe[39m([32m'추가 요청의 결과를 확인하지 못했어[39m…
+    [90m   | [39m                              [31m^[39m
+    [90m164| [39m    [34mexpect[39m([35mawait[39m [34maddBtn[39m()[33m.[39m[34mcount[39m())[33m.[39m[34mtoBe[39m([34m1[39m)
+    [90m165| [39m    [34mexpect[39m([35mawait[39m [34mremoveBtn[39m()[33m.[39m[34mcount[39m())[33m.[39m[34mtoBe[39m([34m0[39m)
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/components/library/vocab/__tests__/VocabSetGrid-toggle-reject.test.tsx[2m > [22m추가 · 제외 요청이 던지면 카드가 말한다[2m > [22m(b) 제외 요청이 던짐(확인 뒤) → 오류 문구 · 구독 그대로
+[31m[1mAssertionError[22m: expected '제외하지 못했어요 — 다시 눌러 주세요' to be '제외 요청의 결과를 확인하지 못했어요 — 새로고침하면 실제 상태를 …' // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 제외 요청의 결과를 확인하지 못했어요 — 새로고침하면 실제 상태를 볼 수 있어요[39m
+[31m+ 제외하지 못했어요 — 다시 눌러 주세요[39m
+
+[36m [2m❯[22m src/components/library/vocab/__tests__/VocabSetGrid-toggle-reject.test.tsx:[2m175:31[22m[39m
+    [90m173| [39m    [35mawait[39m page[33m.[39mkeyboard[33m.[39m[34mpress[39m([32m'Enter'[39m)
+    [90m174| [39m    [35mawait[39m [34msettle[39m()
+    [90m175| [39m    [34mexpect[39m([35mawait[39m [34malertText[39m())[33m.[39m[34mtoBe[39m([32m'제외 요청의 결과를 확인하지 못했어[39m…
+    [90m   | [39m                              [31m^[39m
+    [90m176| [39m    [34mexpect[39m([35mawait[39m [34mremoveBtn[39m()[33m.[39m[34mcount[39m())[33m.[39m[34mtoBe[39m([34m1[39m)
+    [90m177| [39m    [34mexpect[39m([35mawait[39m [34mcalls[39m())[33m.[39m[34mtoEqual[39m([[32m'unsub'[39m])
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/components/library/vocab/__tests__/VocabSetGrid-toggle-reject.test.tsx[2m > [22m추가 · 제외 요청이 던지면 카드가 말한다[2m > [22m(e) (a) 뒤 다시 눌러 성공 → 오류가 지워지고 구독 · 요청은 누를 때만
+[31m[1mAssertionError[22m: expected '추가하지 못했어요 — 다시 눌러 주세요' to be '추가 요청의 결과를 확인하지 못했어요 — 새로고침하면 실제 상태를 …' // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 추가 요청의 결과를 확인하지 못했어요 — 새로고침하면 실제 상태를 볼 수 있어요[39m
+[31m+ 추가하지 못했어요 — 다시 눌러 주세요[39m
+
+[36m [2m❯[22m src/components/library/vocab/__tests__/VocabSetGrid-toggle-reject.test.tsx:[2m201:31[22m[39m
+    [90m199| [39m    [35mawait[39m [34maddBtn[39m()[33m.[39m[34mclick[39m()
+    [90m200| [39m    [35mawait[39m [34msettle[39m()
+    [90m201| [39m    [34mexpect[39m([35mawait[39m [34malertText[39m())[33m.[39m[34mtoBe[39m([32m'추가 요청의 결과를 확인하지 못했어[39m…
+    [90m   | [39m                              [31m^[39m
+    [90m202| [39m    [35mawait[39m page[33m.[39m[34mwaitForTimeout[39m([34m300[39m)
+    [90m203| [39m    [34mexpect[39m([35mawait[39m [34mcalls[39m())[33m.[39m[34mtoEqual[39m([[32m'sub'[39m]) [90m// 자동 재시도 없음[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/6]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/components/library/vocab/__tests__/VocabSetGrid-toggle-reject.test.tsx[2m > [22m기본(묶음 · 선반) 진입에서도 세트별 오류가 보인다 — F02[2m > [22m(g) 선반 「내 단어장에 추가」 가 던짐 → 세트 제목 + 결과 미확인 문구 alert · 추가 안 된 표시 그대로 · 요청 1회
+[31m[1mAssertionError[22m: expected +0 to be 1 // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 1[39m
+[31m+ 0[39m
+
+[36m [2m❯[22m src/components/library/vocab/__tests__/VocabSetGrid-toggle-reject.test.tsx:[2m225:42[22m[39m
+    [90m223| [39m    [35mawait[39m page[33m.[39m[34mwaitForFunction[39m(() [33m=>[39m [33m![39mdocument[33m.[39m[34mquerySelector[39m([32m'[data-vo[39m…
+    [90m224| [39m    [35mawait[39m page[33m.[39m[34mwaitForTimeout[39m([34m80[39m)
+    [90m225| [39m    [34mexpect[39m([35mawait[39m [34mgroupedAlert[39m()[33m.[39m[34mcount[39m())[33m.[39m[34mtoBe[39m([34m1[39m)
+    [90m   | [39m                                         [31m^[39m
+    [90m226| [39m    [35mconst[39m t [33m=[39m [35mawait[39m [34mgroupedAlert[39m()[33m.[39m[34minnerText[39m()
+    [90m227| [39m    [34mexpect[39m(t)[33m.[39m[34mtoContain[39m(title)
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/6]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/components/library/vocab/__tests__/VocabSetGrid-toggle-reject.test.tsx[2m > [22m기본(묶음 · 선반) 진입에서도 세트별 오류가 보인다 — F02[2m > [22m(h) 선반 제외가 던짐 → 결과 미확인 제외 문구 · 추가됨 표시 그대로
+[31m[1mTimeoutError[22m: locator.innerText: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for locator('[data-testid="vocab-toggle-errors"][role="alert"]')[22m
+[39m
+[36m [2m❯[22m src/components/library/vocab/__tests__/VocabSetGrid-toggle-reject.test.tsx:[2m240:33[22m[39m
+    [90m238| [39m    [35mawait[39m page[33m.[39m[34mwaitForFunction[39m(() [33m=>[39m [33m![39mdocument[33m.[39m[34mquerySelector[39m([32m'[data-vo[39m…
+    [90m239| [39m    [35mawait[39m page[33m.[39m[34mwaitForTimeout[39m([34m80[39m)
+    [90m240| [39m    [34mexpect[39m([35mawait[39m [34mgroupedAlert[39m()[33m.[39m[34minnerText[39m())[33m.[39m[34mtoContain[39m([32m'제외 요청의 결[39m…
+    [90m   | [39m                                [31m^[39m
+    [90m241| [39m    [34mexpect[39m([35mawait[39m page[33m.[39m[34mlocator[39m([32m'[data-vocab-action]'[39m[33m,[39m { hasText[33m:[39m [32m'추가[39m…
+    [90m242| [39m    [34mexpect[39m([35mawait[39m [34mcalls[39m())[33m.[39m[34mtoEqual[39m([[32m'unsub'[39m])
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/6]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/components/library/vocab/__tests__/VocabSetGrid-toggle-reject.test.tsx[2m > [22m기본(묶음 · 선반) 진입에서도 세트별 오류가 보인다 — F02[2m > [22m(i) 선반 추가가 { ok:false } 로 해결 → 기존 서버 문구가 같은 자리에
+[31m[1mTimeoutError[22m: locator.innerText: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for locator('[data-testid="vocab-toggle-errors"][role="alert"]')[22m
+[39m
+[36m [2m❯[22m src/components/library/vocab/__tests__/VocabSetGrid-toggle-reject.test.tsx:[2m250:33[22m[39m
+    [90m248| [39m    [35mawait[39m page[33m.[39m[34mwaitForFunction[39m(() [33m=>[39m [33m![39mdocument[33m.[39m[34mquerySelector[39m([32m'[data-vo[39m…
+    [90m249| [39m    [35mawait[39m page[33m.[39m[34mwaitForTimeout[39m([34m80[39m)
+    [90m250| [39m    [34mexpect[39m([35mawait[39m [34mgroupedAlert[39m()[33m.[39m[34minnerText[39m())[33m.[39m[34mtoContain[39m([32m'서버가 거절했[39m…
+    [90m   | [39m                                [31m^[39m
+    [90m251| [39m    [34mexpect[39m(pageErrors[33m.[39m[34mfilter[39m((e) [33m=>[39m [33m![39m[36m/Failed to fetch/[39m[33m.[39m[34mtest[39m(e)))[33m.[39m[34mtoEqu[39m…
+    [90m252| [39m  })
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/6]⎯[22m[39m
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m6 failed[39m[22m[2m | [22m[1m[32m2 passed[39m[22m[2m | [22m[33m2 skipped[39m[90m (10)[39m
+[2m   Start at [22m 23:37:19
+[2m   Duration [22m 66.40s[2m (transform 67ms, setup 0ms, collect 642ms, tests 64.50s, environment 0ms, prepare 216ms)[22m
+
