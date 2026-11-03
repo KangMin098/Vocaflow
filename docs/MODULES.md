@@ -191,6 +191,8 @@ FAST 빠른 학습지(`/admin/csat/new/fast`, 2026-10-21): 원문 파생 지도 
 
 집계: [`useTexts.ts`](../apps/web/src/hooks/useTexts.ts) `aggregateUserBookChapters` — 그룹 → 1 LibraryText 카드 (category="내 책").
 
+사용자 책 완료·복귀(2026-11-04): `completeChapter`는 라이브러리 도서를 우선하고, 그 외에는 현재 사용자와 `user_book_group_id`로 형제 장을 조회한다. 저장 성공 뒤 다음 미완료 장과 전체 완료를 안내하되, 형제 조회 오류·빈 결과·현재 장 누락은 이동·전체 완료로 추정하지 않는다. 사용자 책의 뒤로가기와 최종 완료는 내 스크립트 `/text?view=scripts`로 연결하며, 실제 라이브러리 도서의 개요·BookVault 복귀와 독립 글·다음 장 경로는 유지한다.
+
 ### v06.37 — TextFit (지문 적합도 판정)
 
 `/text/new` 에서 **추출 패널보다 위**에 붙는다. 순서에 의미가 있다 — 추출은 "무엇을 배울까" 고

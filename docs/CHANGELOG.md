@@ -1,6 +1,6 @@
 # CHANGELOG
 
-- fix(reader): retain owned user-book chapter completion and next-chapter continuity; preserve library precedence and defer navigation on uncertain reads.
+- fix(reader): 사용자 책의 다음 장·전체 완료를 복구하고 뒤로가기·최종 완료를 내 스크립트로 연결 — 실제 라이브러리 도서·독립 글·기존 저장·owner 경계 유지.
 
 - fix(ui): integrate approved 44px video, book marquee and legal navigation targets; preserve links, copy, events and existing verification (T-0459/T-0466/T-0498).
 
