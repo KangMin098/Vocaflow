@@ -209,10 +209,13 @@ export function VocabSetGrid({ sets, subscribedIds, isLoggedIn, userVLevel, reco
         }
       } catch {
         // T-0450 — 요청 자체가 던지면(네트워크 끊김 · 서버 액션 실패) 조용히 되돌아가지 않는다.
-        //   구독 상태 · 토스트는 바꾸지 않고, 같은 단추가 수동 재시도다(자동 재시도 없음).
+        //   응답만 잃고 서버는 이미 반영했을 수 있다 — 「못 했다」 고 단정하지 않고 「결과를 확인하지 못했다」 고만 말한다.
+        //   구독 상태 · 토스트는 바꾸지 않고(추측하지 않는다), 자동 재시도도 없다.
         setErrors((m) => ({
           ...m,
-          [set.id]: wasSubscribed ? '제외하지 못했어요 — 다시 눌러 주세요' : '추가하지 못했어요 — 다시 눌러 주세요',
+          [set.id]: wasSubscribed
+            ? '제외 요청의 결과를 확인하지 못했어요 — 새로고침하면 실제 상태를 볼 수 있어요'
+            : '추가 요청의 결과를 확인하지 못했어요 — 새로고침하면 실제 상태를 볼 수 있어요',
         }))
       } finally {
         setPendingId(null)
@@ -272,6 +275,14 @@ export function VocabSetGrid({ sets, subscribedIds, isLoggedIn, userVLevel, reco
 
   // '전체' + 검색·필터 미사용 시에만 카테고리별 섹션 그룹핑 (chunking — Miller 7±2).
   // 검색/구독필터/특정 카테고리 선택 시에는 평탄 그리드 (사용자 의도 명확).
+  /** 기본(묶음) 진입에서 보여 줄 세트별 오류 — 선반(Carousel)은 오류 줄을 그리지 않으므로 여기서 모은다 */
+  const carouselErrors = useMemo(
+    () =>
+      sets
+        .filter((s) => errors[s.id])
+        .map((s) => ({ id: s.id, title: s.title, message: errors[s.id] as string })),
+    [sets, errors],
+  )
   const isGrouped = category === 'all' && query.trim() === '' && !mineOnly && sort === 'recommended'
 
   // 개인 맞춤 추천 — recommend_word_sets_for_user RPC 결과를 라이브러리 세트에 매핑(티어·사유 유지).
@@ -431,6 +442,16 @@ export function VocabSetGrid({ sets, subscribedIds, isLoggedIn, userVLevel, reco
             onToggle={handleToggle}
             onSelectCategory={(id) => setCategory(id)}
           />
+          {/* T-0450 F02 — 기본(묶음) 진입은 카드가 아니라 선반이라 카드별 오류 줄이 없다. 이 자리에서 세트별로 말한다. */}
+          {carouselErrors.length > 0 && (
+            <div role="alert" data-testid="vocab-toggle-errors" className="flex flex-col gap-1 px-1">
+              {carouselErrors.map(({ id, title, message }) => (
+                <p key={id} className="break-keep font-body text-[12px] text-[var(--error-ink)]">
+                  <span className="font-[700]">{title}</span> — {message}
+                </p>
+              ))}
+            </div>
+          )}
         </div>
       ) : (
         // Dense matrix grid — Are.na / Linear board 영감

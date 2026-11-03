@@ -1,6 +1,8 @@
 // apps/web/src/components/library/vocab/__tests__/VocabSetGrid-toggle-reject.test.tsx
 //
 // T-0450 — 공용 단어장 그리드의 추가 · 제외 요청이 **던지면**(네트워크 끊김 · 서버 액션 실패) 카드가 조용히 되돌아가지 않는다.
+//   T-0450 r2(F01) — 던짐은 응답 유실일 수 있다: 「못 했다」 가 아니라 「결과를 확인하지 못했다」 · 상태 추측 없음.
+//   T-0450 r2(F02) — 기본(묶음 · 선반) 진입에서도 세트별 오류가 보인다: (g) 추가 거부 (h) 제외 거부 (i) 해결 거부는 기존 문구.
 //   (a) 추가 요청이 던짐 → 카드 오류 문구 · 추가 안 된 상태 그대로 · 토스트 없음 · 요청 1회
 //   (b) 제외(확인 뒤) 요청이 던짐 → 오류 문구 · 구독 상태 그대로
 //   (c) 추가가 { ok:false, reason:'error' } 로 해결 → 기존 문구 그대로(회귀)
@@ -52,11 +54,12 @@ const STUBS: Record<string, string> = {
   image: `import { createElement } from 'react'
     export default function Image({ src, alt, fill, priority, sizes, ...p }) { return createElement('img', { src: typeof src === 'string' ? src : '', alt, ...p }) }`,
   analytics: `export function track() {}`,
+  supabase: `export function createClient() { return { from() { const q = { select: () => q, eq: () => q, not: () => q, order: () => q, limit: () => Promise.resolve({ data: [], error: null }) }; return q } } }`,
 }
 
 function set(id: string, title: string, wordCount: number) {
   return {
-    id, title, description: `${title} 설명`, category: 'theme', categoryNode: null, additionalCategoryIds: [],
+    id, title, description: `${title} 설명`, category: 'themed', categoryNode: null, additionalCategoryIds: [],
     cefrLevel: 'B1', coverEmoji: null, sortOrder: 0, wordCount, subscriberCount: 3, createdAt: '2026-10-01T00:00:00Z',
     kind: null, coverImageUrl: null, coverImageMeta: null, brandFingerprint: null, ladderStep: null, brandFamily: null,
     brandLockup: null, slug: null, imprintCode: null, qa: null, level: null,
@@ -71,7 +74,7 @@ window.__pushed = []
 window.confirm = () => true
 const params = new URLSearchParams(window.location.search)
 createRoot(document.getElementById('root')).render(h('main', { style: { padding: 24 } },
-  h(VocabSetGrid, { sets: ${JSON.stringify(SETS)}, subscribedIds: params.get('subbed') ? [${JSON.stringify(SETS[0].id)}] : [], isLoggedIn: true, userVLevel: 0, recommended: [] })))
+  h(VocabSetGrid, { sets: ${JSON.stringify(SETS)}, subscribedIds: params.get('subbed') === 'all' ? ${JSON.stringify(SETS.map((x) => x.id))} : params.get('subbed') ? [${JSON.stringify(SETS[0].id)}] : [], isLoggedIn: true, userVLevel: 0, recommended: [] })))
 window.__ready = true`
 
 async function build(css: string): Promise<string> {
@@ -91,6 +94,7 @@ async function build(css: string): Promise<string> {
         b.onResolve({ filter: /^next\/link$/ }, () => stub('link'))
         b.onResolve({ filter: /^next\/image$/ }, () => stub('image'))
         b.onResolve({ filter: /^@\/lib\/analytics\/client$/ }, () => stub('analytics'))
+        b.onResolve({ filter: /^@\/lib\/supabase\/client$/ }, () => stub('supabase'))
         b.onLoad({ filter: /.*/, namespace: 'stub' }, (a) => ({ contents: STUBS[a.path], loader: 'jsx', resolveDir: WEB }))
         b.onResolve({ filter: /^@\// }, async (a) => {
           const rel = 'src/' + a.path.slice(2)
@@ -132,11 +136,12 @@ beforeEach(() => {
   pageErrors.length = 0
 })
 
-async function open(act: { sub?: string; unsub?: string }, subbed = false) {
+async function open(act: { sub?: string; unsub?: string }, subbed = false, grouped = false) {
   await page.addInitScript((a) => { (window as unknown as { __act: unknown }).__act = { calls: [], sub: 'ok', unsub: 'ok', ...a } }, act)
-  await page.goto(`${origin}/?sort=most_words${subbed ? '&subbed=1' : ''}`)
+  await page.goto(`${origin}/?${grouped ? '' : 'sort=most_words'}${subbed ? (grouped ? '&subbed=all' : '&subbed=1') : ''}`)
   await page.waitForFunction(() => (window as unknown as { __ready?: boolean }).__ready)
-  await page.locator('article').first().waitFor()
+  if (grouped) await page.locator('[data-vocab-action]').first().waitFor()
+  else await page.locator('article').first().waitFor()
 }
 const card = () => page.locator('article', { hasText: '항해 단어' }).first()
 const addBtn = () => page.getByRole('button', { name: '항해 단어 내 단어장에 추가' })
@@ -155,7 +160,7 @@ describe('추가 · 제외 요청이 던지면 카드가 말한다', () => {
     await addBtn().focus()
     await page.keyboard.press('Enter')
     await settle()
-    expect(await alertText()).toBe('추가하지 못했어요 — 다시 눌러 주세요')
+    expect(await alertText()).toBe('추가 요청의 결과를 확인하지 못했어요 — 새로고침하면 실제 상태를 볼 수 있어요')
     expect(await addBtn().count()).toBe(1)
     expect(await removeBtn().count()).toBe(0)
     expect(await toastShown()).toBe(0)
@@ -167,7 +172,7 @@ describe('추가 · 제외 요청이 던지면 카드가 말한다', () => {
     await removeBtn().focus()
     await page.keyboard.press('Enter')
     await settle()
-    expect(await alertText()).toBe('제외하지 못했어요 — 다시 눌러 주세요')
+    expect(await alertText()).toBe('제외 요청의 결과를 확인하지 못했어요 — 새로고침하면 실제 상태를 볼 수 있어요')
     expect(await removeBtn().count()).toBe(1)
     expect(await calls()).toEqual(['unsub'])
   })
@@ -193,7 +198,7 @@ describe('추가 · 제외 요청이 던지면 카드가 말한다', () => {
     await open({ sub: 'reject' })
     await addBtn().click()
     await settle()
-    expect(await alertText()).toBe('추가하지 못했어요 — 다시 눌러 주세요')
+    expect(await alertText()).toBe('추가 요청의 결과를 확인하지 못했어요 — 새로고침하면 실제 상태를 볼 수 있어요')
     await page.waitForTimeout(300)
     expect(await calls()).toEqual(['sub']) // 자동 재시도 없음
     await page.evaluate(() => { (window as unknown as { __act: { sub: string } }).__act.sub = 'ok' })
@@ -202,6 +207,48 @@ describe('추가 · 제외 요청이 던지면 카드가 말한다', () => {
     expect(await alertText()).toBeNull()
     expect(await removeBtn().count()).toBe(1)
     expect(await calls()).toEqual(['sub', 'sub'])
+  })
+})
+
+const shelfAction = () => page.locator('[data-vocab-action]').first()
+const shelfTitle = async () => (await page.locator('[data-vocab-wall] h2').first().innerText()).trim()
+const groupedAlert = () => page.locator('[data-testid="vocab-toggle-errors"][role="alert"]')
+
+describe('기본(묶음 · 선반) 진입에서도 세트별 오류가 보인다 — F02', () => {
+  it('(g) 선반 「내 단어장에 추가」 가 던짐 → 세트 제목 + 결과 미확인 문구 alert · 추가 안 된 표시 그대로 · 요청 1회', async () => {
+    await open({ sub: 'reject' }, false, true)
+    const title = await shelfTitle()
+    await shelfAction().focus()
+    await page.keyboard.press('Enter')
+    await page.waitForFunction(() => !document.querySelector('[data-vocab-action][disabled]'))
+    await page.waitForTimeout(80)
+    expect(await groupedAlert().count()).toBe(1)
+    const t = await groupedAlert().innerText()
+    expect(t).toContain(title)
+    expect(t).toContain('추가 요청의 결과를 확인하지 못했어요 — 새로고침하면 실제 상태를 볼 수 있어요')
+    expect((await shelfAction().innerText()).trim()).toBe('내 단어장에 추가')
+    expect(await calls()).toEqual(['sub'])
+  })
+
+  it('(h) 선반 제외가 던짐 → 결과 미확인 제외 문구 · 추가됨 표시 그대로', async () => {
+    await open({ unsub: 'reject' }, true, true)
+    await page.locator('[data-vocab-action]', { hasText: '추가됨' }).first().waitFor()
+    const btn = page.locator('[data-vocab-action]', { hasText: '추가됨' }).first()
+    await btn.click()
+    await page.waitForFunction(() => !document.querySelector('[data-vocab-action][disabled]'))
+    await page.waitForTimeout(80)
+    expect(await groupedAlert().innerText()).toContain('제외 요청의 결과를 확인하지 못했어요 — 새로고침하면 실제 상태를 볼 수 있어요')
+    expect(await page.locator('[data-vocab-action]', { hasText: '추가됨' }).count()).toBe(1)
+    expect(await calls()).toEqual(['unsub'])
+  })
+
+  it('(i) 선반 추가가 { ok:false } 로 해결 → 기존 서버 문구가 같은 자리에', async () => {
+    await open({ sub: 'fail' }, false, true)
+    await shelfAction().click()
+    await page.waitForFunction(() => !document.querySelector('[data-vocab-action][disabled]'))
+    await page.waitForTimeout(80)
+    expect(await groupedAlert().innerText()).toContain('서버가 거절했어요')
+    expect(pageErrors.filter((e) => !/Failed to fetch/.test(e))).toEqual([])
   })
 })
 
@@ -239,6 +286,40 @@ describe.runIf(!!CSS)('(f) PC — 실제 앱 CSS 오류 상태 카드', () => {
       if (SHOTS) {
         fs.mkdirSync(SHOTS, { recursive: true })
         await page.screenshot({ path: resolve(SHOTS, `vocab-toggle-reject-${width}.png`), fullPage: false })
+      }
+    }, 60_000)
+
+    it(`${width}px 기본(선반) 진입 — 세트별 오류 alert 보임 · 가로 넘침 0 · 담기 단추 44 · 초점 링`, async () => {
+      await page.setViewportSize({ width, height: 900 })
+      await open({ sub: 'reject' }, false, true)
+      await shelfAction().focus()
+      await page.keyboard.press('Enter')
+      await page.waitForFunction(() => !document.querySelector('[data-vocab-action][disabled]'))
+      await shelfAction().focus()
+      await page.waitForTimeout(400)
+      const m = await page.evaluate(() => {
+        const btn = document.activeElement as HTMLElement
+        const r = btn.getBoundingClientRect()
+        const cs = getComputedStyle(btn)
+        const al = document.querySelector('[data-testid="vocab-toggle-errors"]') as HTMLElement | null
+        const ar = al?.getBoundingClientRect()
+        return {
+          action: btn.hasAttribute('data-vocab-action'), h: r.height,
+          ring: cs.boxShadow !== 'none' || (cs.outlineStyle !== 'none' && cs.outlineWidth !== '0px'),
+          alertVisible: !!ar && ar.width > 0 && ar.height > 0,
+          overflow: document.documentElement.scrollWidth > window.innerWidth,
+        }
+      })
+      console.log(`[pc-grouped ${width}]`, JSON.stringify(m))
+      expect(m.action).toBe(true)
+      expect(m.h).toBeGreaterThanOrEqual(44)
+      expect(m.ring).toBe(true)
+      expect(m.alertVisible).toBe(true)
+      expect(m.overflow).toBe(false)
+      if (SHOTS) {
+        fs.mkdirSync(SHOTS, { recursive: true })
+        await page.locator('[data-testid="vocab-toggle-errors"]').scrollIntoViewIfNeeded()
+        await page.screenshot({ path: resolve(SHOTS, `vocab-toggle-reject-grouped-${width}.png`), fullPage: false })
       }
     }, 60_000)
   }
