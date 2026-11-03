@@ -1,0 +1,35 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+◇ injected env (0) from ..\..\.env.local // tip: ◈ encrypted .env [www.dotenvx.com]
+◇ injected env (0) from .env.local // tip: ⌁ auth for agents [www.vestauth.com]
+
+[7m[1m[36m RUN [39m[22m[27m [36mv1.6.1[39m [90mD:/workspace/vocaflow-pairflip-home-target/apps/web[39m
+
+[90mstderr[2m | src/components/pairflip/__tests__/result-home-link-target.test.tsx[2m > [22m[2m결과 화면 원점 복귀 링크 — 44px[2m > [22m[2m(a) 「PairFlip 홈으로」 링크: min-h-[44px] · 초점 링 · /pairflip 그대로[22m[39m
+Warning: Received `true` for a non-boolean attribute `jsx`.
+
+If you want to write it to the DOM, pass a string instead: jsx="true" or jsx={value.toString()}.
+    at style
+    at div
+    at PairFlipMascot (D:\workspace\vocaflow-pairflip-home-target\apps\web\src\components\pairflip\PairFlipMascot.tsx:5:3)
+    at header
+    at div
+    at div
+    at PairFlipResultScreen (D:\workspace\vocaflow-pairflip-home-target\apps\web\src\components\pairflip\PairFlipResultScreen.tsx:24:33)
+Warning: Received `true` for a non-boolean attribute `global`.
+
+If you want to write it to the DOM, pass a string instead: global="true" or global={value.toString()}.
+    at style
+    at div
+    at PairFlipMascot (D:\workspace\vocaflow-pairflip-home-target\apps\web\src\components\pairflip\PairFlipMascot.tsx:5:3)
+    at header
+    at div
+    at div
+    at PairFlipResultScreen (D:\workspace\vocaflow-pairflip-home-target\apps\web\src\components\pairflip\PairFlipResultScreen.tsx:24:33)
+
+ [32m✓[39m src/components/pairflip/__tests__/result-home-link-target.test.tsx [2m ([22m[2m3 tests[22m[2m)[22m[33m 2960[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m3 passed[39m[22m[90m (3)[39m
+[2m   Start at [22m 17:57:49
+[2m   Duration [22m 5.31s[2m (transform 308ms, setup 1ms, collect 1.30s, tests 2.96s, environment 0ms, prepare 365ms)[22m
+

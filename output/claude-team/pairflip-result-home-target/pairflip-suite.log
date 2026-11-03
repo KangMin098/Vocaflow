@@ -1,0 +1,62 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+◇ injected env (0) from ..\..\.env.local // tip: ⌘ custom filepath { path: '/custom/path/.env' }
+◇ injected env (0) from .env.local // tip: ⌘ enable debugging { debug: true }
+
+[7m[1m[36m RUN [39m[22m[27m [36mv1.6.1[39m [90mD:/workspace/vocaflow-pairflip-home-target/apps/web[39m
+
+ [32m✓[39m src/components/pairflip/__tests__/hub-config-recovery.test.tsx [2m ([22m[2m14 tests[22m[2m)[22m[90m 108[2mms[22m[39m
+ [32m✓[39m src/components/pairflip/__tests__/pairs-list-recall-draft.test.tsx [2m ([22m[2m15 tests[22m[2m)[22m[33m 1309[2mms[22m[39m
+[90mstderr[2m | src/components/pairflip/__tests__/pairs-list-recall-draft.test.tsx[2m > [22m[2m결과 화면 — resultIdentity={result} 만 넘긴다(대역 기록 · 추가 저장 0)[2m > [22m[2m목록에 실제 result 객체가 그대로 가고, 서버 렌더는 기록 대역을 부르지 않는다(기준선과 같음)[22m[39m
+Warning: Received `true` for a non-boolean attribute `jsx`.
+
+If you want to write it to the DOM, pass a string instead: jsx="true" or jsx={value.toString()}.
+    at style
+    at div
+    at PairFlipMascot (D:\workspace\vocaflow-pairflip-home-target\apps\web\src\components\pairflip\PairFlipMascot.tsx:5:3)
+    at header
+    at div
+    at div
+    at PairFlipResultScreen (D:\workspace\vocaflow-pairflip-home-target\apps\web\src\components\pairflip\PairFlipResultScreen.tsx:24:33)
+Warning: Received `true` for a non-boolean attribute `global`.
+
+If you want to write it to the DOM, pass a string instead: global="true" or global={value.toString()}.
+    at style
+    at div
+    at PairFlipMascot (D:\workspace\vocaflow-pairflip-home-target\apps\web\src\components\pairflip\PairFlipMascot.tsx:5:3)
+    at header
+    at div
+    at div
+    at PairFlipResultScreen (D:\workspace\vocaflow-pairflip-home-target\apps\web\src\components\pairflip\PairFlipResultScreen.tsx:24:33)
+
+ [32m✓[39m src/components/pairflip/__tests__/pairs-list-recall.test.tsx [2m ([22m[2m9 tests[22m[2m)[22m[90m 46[2mms[22m[39m
+[90mstderr[2m | src/components/pairflip/__tests__/result-home-link-target.test.tsx[2m > [22m[2m결과 화면 원점 복귀 링크 — 44px[2m > [22m[2m(a) 「PairFlip 홈으로」 링크: min-h-[44px] · 초점 링 · /pairflip 그대로[22m[39m
+Warning: Received `true` for a non-boolean attribute `jsx`.
+
+If you want to write it to the DOM, pass a string instead: jsx="true" or jsx={value.toString()}.
+    at style
+    at div
+    at PairFlipMascot (D:\workspace\vocaflow-pairflip-home-target\apps\web\src\components\pairflip\PairFlipMascot.tsx:5:3)
+    at header
+    at div
+    at div
+    at PairFlipResultScreen (D:\workspace\vocaflow-pairflip-home-target\apps\web\src\components\pairflip\PairFlipResultScreen.tsx:24:33)
+Warning: Received `true` for a non-boolean attribute `global`.
+
+If you want to write it to the DOM, pass a string instead: global="true" or global={value.toString()}.
+    at style
+    at div
+    at PairFlipMascot (D:\workspace\vocaflow-pairflip-home-target\apps\web\src\components\pairflip\PairFlipMascot.tsx:5:3)
+    at header
+    at div
+    at div
+    at PairFlipResultScreen (D:\workspace\vocaflow-pairflip-home-target\apps\web\src\components\pairflip\PairFlipResultScreen.tsx:24:33)
+
+ [32m✓[39m src/components/pairflip/__tests__/result-home-link-target.test.tsx [2m ([22m[2m3 tests[22m [2m|[22m [33m1 skipped[39m[2m)[22m[90m 61[2mms[22m[39m
+ [32m✓[39m src/components/pairflip/__tests__/replay-config.test.tsx [2m ([22m[2m6 tests[22m[2m)[22m[90m 56[2mms[22m[39m
+ [32m✓[39m src/components/pairflip/__tests__/cue-safe-board.test.ts [2m ([22m[2m10 tests[22m[2m)[22m[90m 16[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m6 passed[39m[22m[90m (6)[39m
+[2m      Tests [22m [1m[32m56 passed[39m[22m[2m | [22m[33m1 skipped[39m[90m (57)[39m
+[2m   Start at [22m 17:48:28
+[2m   Duration [22m 14.03s[2m (transform 1.25s, setup 0ms, collect 3.62s, tests 1.60s, environment 2ms, prepare 3.34s)[22m
+

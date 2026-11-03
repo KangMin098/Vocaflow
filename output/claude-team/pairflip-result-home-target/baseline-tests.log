@@ -1,0 +1,58 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+◇ injected env (0) from ..\..\.env.local // tip: ⌘ enable debugging { debug: true }
+◇ injected env (0) from .env.local // tip: ◈ secrets for agents [www.dotenvx.com]
+
+[7m[1m[36m RUN [39m[22m[27m [36mv1.6.1[39m [90mD:/workspace/vocaflow-pairflip-home-target/apps/web[39m
+
+[90mstderr[2m | src/components/pairflip/__tests__/result-home-link-target.test.tsx[2m > [22m[2m결과 화면 원점 복귀 링크 — 44px[2m > [22m[2m(a) 「PairFlip 홈으로」 링크: min-h-[44px] · 초점 링 · /pairflip 그대로[22m[39m
+Warning: Received `true` for a non-boolean attribute `jsx`.
+
+If you want to write it to the DOM, pass a string instead: jsx="true" or jsx={value.toString()}.
+    at style
+    at div
+    at PairFlipMascot (D:\workspace\vocaflow-pairflip-home-target\apps\web\src\components\pairflip\PairFlipMascot.tsx:5:3)
+    at header
+    at div
+    at div
+    at PairFlipResultScreen (D:\workspace\vocaflow-pairflip-home-target\apps\web\src\components\pairflip\PairFlipResultScreen.tsx:24:33)
+Warning: Received `true` for a non-boolean attribute `global`.
+
+If you want to write it to the DOM, pass a string instead: global="true" or global={value.toString()}.
+    at style
+    at div
+    at PairFlipMascot (D:\workspace\vocaflow-pairflip-home-target\apps\web\src\components\pairflip\PairFlipMascot.tsx:5:3)
+    at header
+    at div
+    at div
+    at PairFlipResultScreen (D:\workspace\vocaflow-pairflip-home-target\apps\web\src\components\pairflip\PairFlipResultScreen.tsx:24:33)
+
+ [33m❯[39m src/components/pairflip/__tests__/result-home-link-target.test.tsx [2m ([22m[2m3 tests[22m [2m|[22m [31m1 failed[39m[2m)[22m[33m 2545[2mms[22m[39m
+[31m   [33m❯[31m src/components/pairflip/__tests__/result-home-link-target.test.tsx[2m > [22m결과 화면 원점 복귀 링크 — 44px[2m > [22m(a) 「PairFlip 홈으로」 링크: min-h-[44px] · 초점 링 · /pairflip 그대로[39m
+[31m     → expected '<a class="mt-1 inline-flex items-cent…' to contain 'min-h-[44px]'[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[1m[7m Failed Tests 1 [27m[22m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/components/pairflip/__tests__/result-home-link-target.test.tsx[2m > [22m결과 화면 원점 복귀 링크 — 44px[2m > [22m(a) 「PairFlip 홈으로」 링크: min-h-[44px] · 초점 링 · /pairflip 그대로
+[31m[1mAssertionError[22m: expected '<a class="mt-1 inline-flex items-cent…' to contain 'min-h-[44px]'[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- min-h-[44px][39m
+[31m+ <a class="mt-1 inline-flex items-center justify-center gap-1 self-center rounded-[var(--r-md)] px-4 py-2 font-display text-[13px] font-[600] text-[var(--t2)] transition-colors duration-[var(--dur-normal)] hover:bg-[var(--bg2)] hover:text-[var(--t1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--p)]" href="/pairflip">PairFlip 홈으로</a>[39m
+
+[36m [2m❯[22m src/components/pairflip/__tests__/result-home-link-target.test.tsx:[2m43:17[22m[39m
+    [90m 41| [39m    [35mconst[39m tag [33m=[39m [34mhomeTag[39m([34mhtml[39m())
+    [90m 42| [39m    [34mexpect[39m(tag)[33m.[39mnot[33m.[39m[34mtoBeNull[39m()
+    [90m 43| [39m    [34mexpect[39m(tag)[33m.[39m[34mtoContain[39m([32m'min-h-[44px]'[39m)
+    [90m   | [39m                [31m^[39m
+    [90m 44| [39m    [34mexpect[39m(tag)[33m.[39m[34mtoContain[39m([32m'focus-visible:ring-2'[39m)
+    [90m 45| [39m  })
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯[22m[39m
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m2 passed[39m[22m[90m (3)[39m
+[2m   Start at [22m 17:57:58
+[2m   Duration [22m 5.23s[2m (transform 269ms, setup 0ms, collect 1.19s, tests 2.54s, environment 0ms, prepare 282ms)[22m
+
