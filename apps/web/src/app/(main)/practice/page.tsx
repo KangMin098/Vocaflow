@@ -44,7 +44,7 @@ export const metadata = {
   description: '오늘 어느 쪽을 연습할지 고르세요',
 }
 
-export default async function PracticePage({ searchParams }: { searchParams?: { history_before?: string | string[] } } = {}) {
+export default async function PracticePage({ searchParams }: { searchParams?: { history_before?: string | string[] } }) {
   const client = (await createClient()) as unknown as SupabaseClient<Database>
   const {
     data: { user },
