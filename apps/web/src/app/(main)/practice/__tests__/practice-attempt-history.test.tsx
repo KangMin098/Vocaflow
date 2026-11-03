@@ -26,7 +26,7 @@ vi.mock('@/lib/supabase/server', () => ({
     from(table: string) {
       st.queries.push(['from', table])
       const q: Record<string, unknown> = {}
-      for (const m of ['select', 'eq', 'not', 'order', 'limit']) q[m] = (...a: unknown[]) => (st.queries.push([m, ...a]), q)
+      for (const m of ['select', 'eq', 'not', 'or', 'order', 'limit']) q[m] = (...a: unknown[]) => (st.queries.push([m, ...a]), q)
       for (const m of ['insert', 'update', 'upsert', 'delete']) q[m] = () => (st.writes.push(`${m}:${table}`), q)
       q.then = (ok: (v: unknown) => unknown, ko: (e: unknown) => unknown) => Promise.resolve(st.rows).then(ok, ko)
       return q
@@ -56,8 +56,8 @@ const ROWS = [
 ]
 const authAs = (known: string | null | undefined): StoryAuthSource => ({ subscribe: () => () => {}, currentUserId: async () => known ?? null, testOnlyKnownUserId: () => known })
 /** browser: 'checking' = 아직 확인 전 */
-const render = async (browser: string | null = ME) =>
-  renderToString(createElement(StoryAuthSourceContext.Provider, { value: authAs(browser === 'checking' ? undefined : browser) }, await PracticePage()))
+const render = async (browser: string | null = ME, history_before?: string | string[]) =>
+  renderToString(createElement(StoryAuthSourceContext.Provider, { value: authAs(browser === 'checking' ? undefined : browser) }, await PracticePage({ searchParams: { history_before } })))
 const hrefs = (html: string) => [...html.matchAll(/href="(\/practice\/receipt\/[^"]*)"/g)].map((m) => m[1])
 
 beforeEach(() => {
@@ -191,4 +191,76 @@ describe.skipIf(!CSS)('PC 1280 · 1440 — 지난 응답 링크(실제 page · �
       expect(errors).toEqual([])
     }, 60_000)
   }
+})
+
+describe('older history page navigation', () => {
+  const boundary = '2026-11-02T05:00:00.123456Z|' + A2
+  it('renders safe older/latest links with exact raw cursor, no user identity, and a stable receipt on row21', async () => {
+    st.rows = { data: Array.from({ length: 20 }, (_, i) => ({ id: `00000000-0000-4000-8000-${(100-i).toString(16).padStart(12, '0')}`, is_correct: true, responded_at: '2026-11-02T05:00:00.123456Z' })), error: null }
+    const first = await render()
+    expect(first).toContain('practice-history-older')
+    expect(first).toContain(encodeURIComponent('2026-11-02T05:00:00.123456Z|00000000-0000-4000-8000-000000000051'))
+    st.rows = { data: ROWS, error: null }
+    const older = await render(ME, boundary)
+    expect(hrefs(older)).toContain(receiptHrefFor({ ok: true, attemptId: A1, receipt: { attemptId: A1 } }))
+    expect(older).toContain('practice-history-latest')
+    expect(st.queries).toContainEqual(['or', `responded_at.lt.2026-11-02T05:00:00.123456Z,and(responded_at.eq.2026-11-02T05:00:00.123456Z,id.lt.${A2})`])
+    expect(older).not.toContain(ME)
+    expect(st.writes).toEqual([])
+  })
+  it('empty older page offers latest; read failure and bad cursor remain unconfirmed', async () => {
+    st.rows = { data: [], error: null }
+    expect(await render(ME, boundary)).toContain('이 시각보다 앞선 연습 응답이 없어요')
+    expect(await render(ME, boundary)).toContain('practice-history-latest')
+    st.rows = { data: null, error: { code: '500' } }
+    expect(await render(ME, boundary)).toContain('practice-history-unavailable')
+    expect(await render(ME, ['bad'])).toContain('practice-history-unavailable')
+  })
+  it.each(['user-b', 'checking', null])('does not expose older navigation to changed/checking/signedout browser %s', async (viewer) => {
+    st.rows = { data: Array.from({ length: 20 }, (_, i) => ({ id: `00000000-0000-4000-8000-${(100-i).toString(16).padStart(12, '0')}`, is_correct: true, responded_at: '2026-11-02T05:00:00Z' })), error: null }
+    const html = await render(viewer)
+    expect(html).not.toContain('practice-history-older')
+    expect(hrefs(html)).toEqual([])
+  })
+})
+describe.skipIf(!CSS)('PC older/latest real page navigation', () => {
+  for (const width of [1280, 1440]) it(`${width}: native older and latest navigation, row21 exact receipt, focus/44px/overflow`, async () => {
+    const data = Array.from({ length: 21 }, (_, i) => ({ id: `00000000-0000-4000-8000-${(100-i).toString(16).padStart(12, '0')}`, is_correct: i % 2 === 0, responded_at: '2026-11-02T05:00:00.123456Z' }))
+    st.rows = { data: data.slice(0, 20), error: null }
+    const first = await render()
+    const cursor = data[19]!.responded_at + '|' + data[19]!.id
+    st.rows = { data: data.slice(20), error: null }
+    const second = await render(ME, cursor)
+    expect(st.queries).toContainEqual(['or', `responded_at.lt.${data[19]!.responded_at},and(responded_at.eq.${data[19]!.responded_at},id.lt.${data[19]!.id})`])
+    const req = createRequire(path.resolve(process.cwd(), 'package.json'))
+    const { chromium } = req('@playwright/test') as typeof import('@playwright/test')
+    const browser = await chromium.launch()
+    try {
+      const page = await browser.newPage({ viewport: { width, height: 900 } })
+      const errors: string[] = []
+      page.on('pageerror', e => errors.push(String(e)))
+      const html = (body: string) => `<!doctype html><html lang="ko"><head><meta charset="utf-8"><style>${fs.readFileSync(CSS!, 'utf8')}</style></head><body>${body}</body></html>`
+      await page.route('http://history.test/**', route => route.fulfill({ status: 200, contentType: 'text/html', body: html(new URL(route.request().url()).searchParams.has('history_before') ? second : first) }))
+      await page.goto('http://history.test/practice')
+      for (let i = 0; i < 65 && !(await page.getByTestId('practice-history-older').evaluate(el => el === document.activeElement)); i++) await page.keyboard.press('Tab')
+      const measure = await page.getByTestId('practice-history-older').evaluate(el => {
+        const cs = getComputedStyle(el)
+        return { focused: el === document.activeElement, height: el.getBoundingClientRect().height, ring: el.matches(':focus-visible') && (cs.boxShadow !== 'none' || cs.outlineStyle !== 'none'), overflow: document.documentElement.scrollWidth - innerWidth }
+      })
+      expect(measure.focused).toBe(true); expect(measure.height).toBeGreaterThanOrEqual(44); expect(measure.ring).toBe(true); expect(measure.overflow).toBeLessThanOrEqual(0)
+      if (SHOTS) { fs.mkdirSync(SHOTS, { recursive: true }); await page.locator(':focus').scrollIntoViewIfNeeded(); await page.screenshot({ path: path.join(SHOTS, `pc${width}-older-focus.png`) }) }
+      await page.keyboard.press('Enter')
+      await page.getByTestId('practice-history-latest').waitFor()
+      expect(await page.getByTestId('practice-history-open').getAttribute('href')).toBe(`/practice/receipt/${data[20]!.id}`)
+      expect(await page.getByTestId('practice-history-open').count()).toBe(1)
+      for (let i = 0; i < 65 && !(await page.getByTestId('practice-history-latest').evaluate(el => el === document.activeElement)); i++) await page.keyboard.press('Tab')
+      const latest = await page.getByTestId('practice-history-latest').evaluate(el => ({ focused: el === document.activeElement, height: el.getBoundingClientRect().height, overflow: document.documentElement.scrollWidth - innerWidth }))
+      expect(latest.focused).toBe(true); expect(latest.height).toBeGreaterThanOrEqual(44); expect(latest.overflow).toBeLessThanOrEqual(0)
+      if (SHOTS) await page.screenshot({ path: path.join(SHOTS, `pc${width}-row21-latest-focus.png`) })
+      await page.keyboard.press('Enter')
+      await page.getByTestId('practice-history-older').waitFor()
+      expect(await page.getByTestId('practice-history-open').count()).toBe(20)
+      expect(errors).toEqual([])
+    } finally { await browser.close() }
+  }, 60_000)
 })
