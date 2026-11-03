@@ -1,0 +1,46 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+◇ injected env (0) from ..\..\.env.local // tip: ◈ encrypted .env [www.dotenvx.com]
+◇ injected env (0) from .env.local // tip: ⌘ suppress logs { quiet: true }
+
+[7m[1m[36m RUN [39m[22m[27m [36mv1.6.1[39m [90m<private>
+
+ [33m❯[39m src/lib/auth/__tests__/rpc-call-sites.test.ts [2m ([22m[2m14 tests[22m [2m|[22m [31m1 failed[39m[2m)[22m[90m 41[2mms[22m[39m
+[31m   [33m❯[31m src/lib/auth/__tests__/rpc-call-sites.test.ts[2m > [22mRPC 호출 이름은 정적으로 수집 가능해야 한다[2m > [22mrpc() 에 변수를 넘기지 않는다 (예외는 리터럴 배열 순회뿐)[39m
+[31m     → rpc() 에 변수를 넘긴 곳이 있다. 리터럴로 펴야 권한 감사가 이 함수를 "사용 중" 으로 인식한다:
+lib/learner/reading-goal-repository.server.ts:114  const r = await (args === undefined ? client.rpc(fn) : client.rpc(fn, args))
+lib/learner/reading-goal-repository.server.ts:114  const r = await (args === undefined ? client.rpc(fn) : client.rpc(fn, args))
+lib/textfit/trial-link-store.ts:213  const { data, error } = await client.rpc(fn as never, args as never): expected [ …(3) ] to deeply equal [][39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[1m[7m Failed Tests 1 [27m[22m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/lib/auth/__tests__/rpc-call-sites.test.ts[2m > [22mRPC 호출 이름은 정적으로 수집 가능해야 한다[2m > [22mrpc() 에 변수를 넘기지 않는다 (예외는 리터럴 배열 순회뿐)
+[31m[1mAssertionError[22m: rpc() 에 변수를 넘긴 곳이 있다. 리터럴로 펴야 권한 감사가 이 함수를 "사용 중" 으로 인식한다:
+lib/learner/reading-goal-repository.server.ts:114  const r = await (args === undefined ? client.rpc(fn) : client.rpc(fn, args))
+lib/learner/reading-goal-repository.server.ts:114  const r = await (args === undefined ? client.rpc(fn) : client.rpc(fn, args))
+lib/textfit/trial-link-store.ts:213  const { data, error } = await client.rpc(fn as never, args as never): expected [ …(3) ] to deeply equal [][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- Array [][39m
+[31m+ Array [[39m
+[31m+   "lib/learner/reading-goal-repository.server.ts:114  const r = await (args === undefined ? client.rpc(fn) : client.rpc(fn, args))",[39m
+[31m+   "lib/learner/reading-goal-repository.server.ts:114  const r = await (args === undefined ? client.rpc(fn) : client.rpc(fn, args))",[39m
+[31m+   "lib/textfit/trial-link-store.ts:213  const { data, error } = await client.rpc(fn as never, args as never)",[39m
+[31m+ ][39m
+
+[36m [2m❯[22m src/lib/auth/__tests__/rpc-call-sites.test.ts:[2m210:7[22m[39m
+    [90m208| [39m      offenders[33m,[39m
+    [90m209| [39m      [32m`rpc() 에 변수를 넘긴 곳이 있다. 리터럴로 펴야 권한 감사가 이 함[39m…
+    [90m210| [39m    )[33m.[39m[34mtoEqual[39m([])
+    [90m   | [39m      [31m^[39m
+    [90m211| [39m  })
+    [90m212| [39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯[22m[39m
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m13 passed[39m[22m[90m (14)[39m
+[2m   Start at [22m 15:15:26
+[2m   Duration [22m 5.50s[2m (transform 50ms, setup 0ms, collect 4.51s, tests 41ms, environment 0ms, prepare 199ms)[22m
+

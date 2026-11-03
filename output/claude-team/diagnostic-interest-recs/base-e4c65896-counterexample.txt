@@ -1,0 +1,108 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+◇ injected env (0) from ..\..\.env.local // tip: ⌁ auth for agents [www.vestauth.com]
+◇ injected env (0) from .env.local // tip: ⌘ enable debugging { debug: true }
+
+[7m[1m[36m RUN [39m[22m[27m [36mv1.6.1[39m [90mD:/workspace/vocaflow-diagnostic-interest/apps/web[39m
+
+ [33m❯[39m src/components/diagnostic/__tests__/interest-recs-stale.test.tsx [2m ([22m[2m5 tests[22m [2m|[22m [31m3 failed[39m [2m|[22m [33m1 skipped[39m[2m)[22m[33m 11791[2mms[22m[39m
+[31m   [33m❯[31m src/components/diagnostic/__tests__/interest-recs-stale.test.tsx[2m > [22m결과 화면 관심 분야 추천 (T-0437)[2m > [22m반례: A → B 를 누르고 [A,B] 응답이 먼저, 늦은 [A] 가 와도 목록은 [A,B] 것[39m
+[31m     → expected +0 to be 1 // Object.is equality[39m
+[31m   [33m❯[31m src/components/diagnostic/__tests__/interest-recs-stale.test.tsx[2m > [22m결과 화면 관심 분야 추천 (T-0437)[2m > [22m반례: rpc 가 { error } → 이전 목록 · 1차 단추 유지 + role=status 안내, 자동 재시도 없음[39m
+[31m     → expected '진단 완료 · 내 수준은\n\nV3\n\n정답률 80%\n\n 이 …' to contain '맞춤 단어장'[39m
+[31m   [33m❯[31m src/components/diagnostic/__tests__/interest-recs-stale.test.tsx[2m > [22m결과 화면 관심 분야 추천 (T-0437)[2m > [22m반례: rpc 거부 → 이전 목록 유지 + 안내 · 처리 안 된 거부 없음, 다음 성공이 안내를 지운다[39m
+[31m     → expected +0 to be 1 // Object.is equality[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[1m[7m Failed Tests 3 [27m[22m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/components/diagnostic/__tests__/interest-recs-stale.test.tsx[2m > [22m결과 화면 관심 분야 추천 (T-0437)[2m > [22m반례: A → B 를 누르고 [A,B] 응답이 먼저, 늦은 [A] 가 와도 목록은 [A,B] 것
+[31m[1mAssertionError[22m: expected +0 to be 1 // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 1[39m
+[31m+ 0[39m
+
+[36m [2m❯[22m src/components/diagnostic/__tests__/interest-recs-stale.test.tsx:[2m185:51[22m[39m
+    [90m183| [39m    [35mawait[39m [34mresolveRec[39m([34m2[39m[33m,[39m { data[33m:[39m [33mA_B[39m[33m,[39m error[33m:[39m [35mnull[39m })
+    [90m184| [39m    [35mawait[39m [34mresolveRec[39m([34m1[39m[33m,[39m { data[33m:[39m [33mONLY_A[39m[33m,[39m error[33m:[39m [35mnull[39m })
+    [90m185| [39m    [34mexpect[39m([35mawait[39m [34msetTitle[39m([32m'의학·비즈니스 단어장'[39m)[33m.[39m[34mcount[39m())[33m.[39m[34mtoBe[39m([34m1[39m)
+    [90m   | [39m                                                  [31m^[39m
+    [90m186| [39m    [34mexpect[39m([35mawait[39m [34msetTitle[39m([32m'의학 단어장'[39m)[33m.[39m[34mcount[39m())[33m.[39m[34mtoBe[39m([34m0[39m)
+    [90m187| [39m    [34mexpect[39m([35mawait[39m [34minterest[39m([32m'의학 영어'[39m)[33m.[39m[34mgetAttribute[39m([32m'aria-pressed'[39m))[33m.[39m[34mt[39m…
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/components/diagnostic/__tests__/interest-recs-stale.test.tsx[2m > [22m결과 화면 관심 분야 추천 (T-0437)[2m > [22m반례: rpc 가 { error } → 이전 목록 · 1차 단추 유지 + role=status 안내, 자동 재시도 없음
+[31m[1mAssertionError[22m: expected '진단 완료 · 내 수준은\n\nV3\n\n정답률 80%\n\n 이 …' to contain '맞춤 단어장'[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 맞춤 단어장[39m
+[31m+ 진단 완료 · 내 수준은[39m
+[31m+[39m
+[31m+ V3[39m
+[31m+[39m
+[31m+ 정답률 80%[39m
+[31m+[39m
+[31m+  이 레벨이 뭔가요?[39m
+[31m+ 결과 평가[39m
+[31m+[39m
+[31m+ 적정 난이도예요. 지금 수준을 다지며 조금씩 올려가요.[39m
+[31m+[39m
+[31m+  개선 방안[39m
+[31m+ 지금보다 살짝 어려운 V4 단어에 집중하면 가장 빠르게 늘어요 (i+1).[39m
+[31m+ 진단에서 모른 단어를 단어장에 담아 반복 학습하세요.[39m
+[31m+ 아는 단어는 빠르게 넘기고, 모르는 단어에 시간을 쓰세요.[39m
+[31m+ 내가 모른다고 답한 단어[39m
+[31m+[39m
+[31m+ 이번 진단에서 「모릅니다」를 고른 내 응답이에요. 정답 · 오답이나 측정된 실력이 아니에요.[39m
+[31m+[39m
+[31m+ 이번 진단에서 「모릅니다」로 답한 단어가 없어요.[39m
+[31m+[39m
+[31m+  진행 방안[39m
+[31m+ 1‘딱 맞아요’로 표시된 추천 단어장부터 시작하세요.[39m
+[31m+ 2하루 학습 목표를 정해 꾸준히 이어가세요.[39m
+[31m+ 3단어가 충분히 늘면 다시 진단해 레벨을 확인하세요 (자동 상향도 돼요).[39m
+[31m+ 관심 분야가 있나요?[39m
+[31m+[39m
+[31m+ 선택하면 관련 단어장을 함께 추천해드려요. (선택)[39m
+[31m+[39m
+[31m+ 의의학 영어비비즈니스 영어영영문학학학술 영어[39m
+[31m+ 오늘 할 일 보러 가기[39m
+
+[36m [2m❯[22m src/components/diagnostic/__tests__/interest-recs-stale.test.tsx:[2m196:15[22m[39m
+    [90m194| [39m    [35mawait[39m [34mresolveRec[39m([34m1[39m[33m,[39m { data[33m:[39m [35mnull[39m[33m,[39m error[33m:[39m { message[33m:[39m [32m'permission de[39m…
+    [90m195| [39m    [35mconst[39m t [33m=[39m [35mawait[39m [34mtext[39m()
+    [90m196| [39m    [34mexpect[39m(t)[33m.[39m[34mtoContain[39m([32m'맞춤 단어장'[39m)
+    [90m   | [39m              [31m^[39m
+    [90m197| [39m    [34mexpect[39m([35mawait[39m [34msetTitle[39m([32m'기본 단어장'[39m)[33m.[39m[34mcount[39m())[33m.[39m[34mtoBe[39m([34m1[39m)
+    [90m198| [39m    [34mexpect[39m(t)[33m.[39mnot[33m.[39m[34mtoContain[39m([32m'오늘 할 일 보러 가기'[39m)
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/components/diagnostic/__tests__/interest-recs-stale.test.tsx[2m > [22m결과 화면 관심 분야 추천 (T-0437)[2m > [22m반례: rpc 거부 → 이전 목록 유지 + 안내 · 처리 안 된 거부 없음, 다음 성공이 안내를 지운다
+[31m[1mAssertionError[22m: expected +0 to be 1 // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 1[39m
+[31m+ 0[39m
+
+[36m [2m❯[22m src/components/diagnostic/__tests__/interest-recs-stale.test.tsx:[2m210:36[22m[39m
+    [90m208| [39m    [35mawait[39m [34mrejectRec[39m([34m1[39m)
+    [90m209| [39m    [34mexpect[39m([35mawait[39m [34msetTitle[39m([32m'기본 단어장'[39m)[33m.[39m[34mcount[39m())[33m.[39m[34mtoBe[39m([34m1[39m)
+    [90m210| [39m    [34mexpect[39m([35mawait[39m [34mnotice[39m()[33m.[39m[34mcount[39m())[33m.[39m[34mtoBe[39m([34m1[39m)
+    [90m   | [39m                                   [31m^[39m
+    [90m211| [39m    [34mexpect[39m(pageErrors)[33m.[39m[34mtoEqual[39m([])
+    [90m212| [39m    [35mawait[39m [34minterest[39m([32m'비즈니스 영어'[39m)[33m.[39m[34mclick[39m()
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯[22m[39m
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m3 failed[39m[22m[2m | [22m[1m[32m1 passed[39m[22m[2m | [22m[33m1 skipped[39m[90m (5)[39m
+[2m   Start at [22m 17:45:51
+[2m   Duration [22m 14.65s[2m (transform 103ms, setup 0ms, collect 974ms, tests 11.79s, environment 0ms, prepare 479ms)[22m
+
