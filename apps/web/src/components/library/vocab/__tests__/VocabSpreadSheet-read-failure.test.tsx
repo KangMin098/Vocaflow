@@ -18,9 +18,10 @@ import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest'
 
 const WEB = resolve(__dirname, '../../../../..')
 const vitestRequire = createRequire(createRequire(resolve(WEB, 'package.json')).resolve('vitest/package.json'))
-interface Resolved { path?: string }
+interface Resolved { path?: string; namespace?: string }
 interface PluginBuild {
   onResolve(o: { filter: RegExp }, cb: (a: { path: string; kind: string }) => Resolved | Promise<Resolved>): void
+  onLoad(o: { filter: RegExp; namespace: string }, cb: (a: { path: string }) => { contents: string; loader: string; resolveDir?: string }): void
   resolve(p: string, o: { resolveDir: string; kind: string }): Promise<Resolved>
 }
 const esbuild = createRequire(vitestRequire.resolve('vite'))('esbuild') as {
@@ -31,11 +32,26 @@ const SET_ID = '11111111-1111-4111-8111-111111111111'
 const ENTRY = `import { createElement as h } from 'react'
 import { createRoot } from 'react-dom/client'
 import { VocabSpreadSheet } from '@/components/library/vocab/VocabSpreadSheet'
-createRoot(document.getElementById('root')).render(h('main', { style: { padding: 24, maxWidth: 720 } },
-  h('p', { id: 'before' }, '세트 상세'),
-  h('div', { id: 'spread' }, h(VocabSpreadSheet, { setId: ${JSON.stringify(SET_ID)} })),
-  h('p', { id: 'after' }, '낱말 미리보기')))
+import { NetflixDetailSheet } from '@/components/library/shared/NetflixDetailSheet'
+// ?composed=1 — 실제 부모(단어장 상세 시트 · Dialog) 안의 지면. 그 밖은 지면 단독.
+const composed = new URLSearchParams(location.search).get('composed') === '1'
+createRoot(document.getElementById('root')).render(composed
+  ? h(NetflixDetailSheet, { onClose: () => {}, variant: {
+      type: 'vocab', id: ${JSON.stringify(SET_ID)}, title: '항해 단어', category: 'themed', categoryLabel: '테마별',
+      categoryColor: { from: '#334', to: '#223', accent: '#556' }, wordCount: 40, ctaLabel: '내 단어장에 추가',
+      samples: [{ word: 'anchor', meaningKo: '닻' }],
+    } })
+  : h('main', { style: { padding: 24, maxWidth: 720 } },
+      h('p', { id: 'before' }, '세트 상세'),
+      h('div', { id: 'spread' }, h(VocabSpreadSheet, { setId: ${JSON.stringify(SET_ID)} })),
+      h('p', { id: 'after' }, '낱말 미리보기')))
 window.__ready = true`
+const NEXT_STUBS: Record<string, string> = {
+  link: `import { createElement } from 'react'
+    export default function Link({ href, prefetch, ...p }) { return createElement('a', { href: typeof href === 'string' ? href : '#', ...p }) }`,
+  image: `import { createElement } from 'react'
+    export default function Image({ src, alt, fill, priority, sizes, ...p }) { return createElement('img', { src: typeof src === 'string' ? src : '', alt, ...p }) }`,
+}
 
 const SPREAD = {
   title: '항해 단어',
@@ -61,6 +77,9 @@ async function build(css: string): Promise<string> {
     plugins: [{
       name: 'alias',
       setup(b) {
+        b.onResolve({ filter: /^next\/link$/ }, () => ({ path: 'link', namespace: 'next-stub' }))
+        b.onResolve({ filter: /^next\/image$/ }, () => ({ path: 'image', namespace: 'next-stub' }))
+        b.onLoad({ filter: /.*/, namespace: 'next-stub' }, (a) => ({ contents: NEXT_STUBS[a.path], loader: 'jsx', resolveDir: WEB }))
         b.onResolve({ filter: /^@\// }, async (a) => b.resolve('./src/' + a.path.slice(2), { resolveDir: WEB, kind: a.kind }))
       },
     }],
@@ -158,6 +177,46 @@ describe('지면 조회 실패는 「지면 없음」이 아니다', () => {
     const t = await spreadText()
     expect(t).toContain('harbor')
     expect(t).not.toContain('불러오지 못했어요')
+    expect(pageErrors).toEqual([])
+  })
+})
+
+/** 실제 부모(단어장 상세 시트 · Dialog) 안에서 연다 */
+async function openComposed(responses: Array<number | 'abort'>) {
+  plan = [...responses]
+  await page.goto(origin + '/?composed=1')
+  await page.waitForFunction(() => (window as unknown as { __ready?: boolean }).__ready)
+  await page.getByRole('dialog').waitFor()
+  await page.waitForFunction(() => !document.querySelector('[role="dialog"]')?.textContent?.includes('지면을 여는 중'))
+  await page.waitForTimeout(50)
+}
+const dialog = () => page.getByRole('dialog')
+
+describe('실제 부모 시트 합성 — 지면 실패 · 수동 다시 불러오기', () => {
+  it('(h) 503 → 상세 시트 안에 불러오지 못함 status · 다시 불러오기 · 낱말 미리보기는 그대로', async () => {
+    await openComposed([503])
+    const d = dialog()
+    expect(await d.locator('[role="status"]', { hasText: '지면을 불러오지 못했어요' }).count()).toBe(1)
+    expect(await d.getByRole('button', { name: '다시 불러오기' }).count()).toBe(1)
+    expect(await d.innerText()).toContain('anchor')
+    await page.waitForTimeout(300)
+    expect(spreadCalls).toBe(1)
+  })
+
+  it('(i) 시트 안에서 Tab 으로 「다시 불러오기」 에 닿아 Enter → 200 지면 · 요청 정확히 2회', async () => {
+    await openComposed([503, 200])
+    const btn = dialog().getByRole('button', { name: '다시 불러오기' })
+    let reached = false
+    for (let k = 0; k < 15 && !reached; k++) {
+      await page.keyboard.press('Tab')
+      reached = await btn.evaluate((el) => el === document.activeElement)
+    }
+    expect(reached, 'Dialog 초점 가둠 안에서 Tab 으로 닿지 않았다').toBe(true)
+    await page.keyboard.press('Enter')
+    await dialog().locator(':scope', { hasText: 'harbor' }).first().waitFor()
+    expect(await dialog().getByRole('button', { name: '다시 불러오기' }).count()).toBe(0)
+    await page.waitForTimeout(300)
+    expect(spreadCalls).toBe(2)
     expect(pageErrors).toEqual([])
   })
 })
