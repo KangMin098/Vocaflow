@@ -312,13 +312,21 @@ function ViewerConsent({ client }: { client: TrialLinkClient }) {
     }
   }
 
+  const readExisting = (
+    <button type="button" onClick={() => act('status', () => run('result', false, true))} className={`${BTN.secondary} self-start`} data-testid="trial-link-read-existing">
+      내 계정에 연결된 기록 보기
+    </button>
+  )
   const s = step
   return (
     <div className="flex flex-col gap-4" data-testid="trial-link-viewer">
       {s.kind === 'start' && (
-        <button type="button" onClick={() => void run('prepare')} className={`${BTN.primary} self-start`} data-testid="trial-link-prepare">
-          연결할 기록 확인하기
-        </button>
+        <>
+          <button type="button" onClick={() => void run('prepare')} className={`${BTN.primary} self-start`} data-testid="trial-link-prepare">
+            연결할 기록 확인하기
+          </button>
+          {readExisting}
+        </>
       )}
 
       {s.kind === 'busy' && (
@@ -341,6 +349,7 @@ function ViewerConsent({ client }: { client: TrialLinkClient }) {
                 다시 시도
               </button>
             )}
+            {(['no_chain', 'chain_closed', 'expired'] as TrialLinkErrorCode[]).includes(s.code) && readExisting}
             {s.code === 'unauthenticated' && (
               <Link href={TRIAL_LINK_LOGIN_HREF} prefetch={false} className={BTN.soft} data-testid="trial-link-login">
                 로그인하기
