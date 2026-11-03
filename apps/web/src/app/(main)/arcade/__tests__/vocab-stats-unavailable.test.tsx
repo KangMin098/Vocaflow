@@ -11,6 +11,7 @@ const ctl = vi.hoisted(() => ({
   authErrorName: null as string | null,
   total: { count: 300, error: null } as Count,
   due: { count: 12, error: null } as Count,
+  tables: [] as string[],
 }))
 vi.mock('next/image', () => ({ default: () => null }))
 vi.mock('@/lib/supabase/server', () => ({
@@ -21,7 +22,8 @@ vi.mock('@/lib/supabase/server', () => ({
         error: ctl.authErrorName ? { name: ctl.authErrorName, message: 'PRIVATE_AUTH' } : null,
       }),
     },
-    from() {
+    from(table: string) {
+      ctl.tables.push(table)
       let isDue = false
       const chain: Record<string, unknown> = {}
       for (const m of ['select', 'eq', 'not', 'neq', 'in', 'order', 'limit']) chain[m] = () => chain
@@ -41,7 +43,7 @@ import ArcadePage from '../page'
 
 const html = async () => renderToStaticMarkup(await ArcadePage({ searchParams: {} }))
 beforeEach(() => {
-  ctl.user = 'u1'; ctl.authErrorName = null
+  ctl.user = 'u1'; ctl.authErrorName = null; ctl.tables = []
   ctl.total = { count: 300, error: null }; ctl.due = { count: 12, error: null }
 })
 
@@ -80,6 +82,13 @@ describe('/arcade — 내 단어 수 조회 실패 (T-0473)', () => {
   it('신원 조회 오류(세션 없음 아님) → 로그인 권유 대신 안내', async () => {
     ctl.user = null; ctl.authErrorName = 'AuthRetryableFetchError'
     expectUnavailable(await html())
+  })
+  it('사용자 + 신원 오류(세션 없음 아님) → 개수를 읽지 않고 안내(실제 수 300 · 12 를 보이지 않음)', async () => {
+    ctl.user = 'u1'; ctl.authErrorName = 'AuthRetryableFetchError'
+    const h = await html()
+    expectUnavailable(h)
+    expect(h).not.toContain('300')
+    expect(ctl.tables.filter((x) => x === 'vocabularies')).toHaveLength(0)
   })
   it('세션 없음(확정 비로그인) → 기존 로그인 권유 그대로, 안내 없음', async () => {
     ctl.user = null; ctl.authErrorName = 'AuthSessionMissingError'

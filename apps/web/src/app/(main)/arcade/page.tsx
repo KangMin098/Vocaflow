@@ -94,7 +94,7 @@ async function fetchVocabStats(): Promise<VocabStats> {
       error: authError,
     } = await client.auth.getUser();
     // 세션 없음만 확정 비로그인이다. 다른 신원 조회 오류는 「모름」
-    if (!user && authError && authError.name !== 'AuthSessionMissingError') return STATS_UNAVAILABLE;
+    if (authError && authError.name !== 'AuthSessionMissingError') return STATS_UNAVAILABLE;
     if (!user) return { total: 0, dueNow: 0, anonymous: true, unavailable: false };
 
     const nowIso = new Date().toISOString();
