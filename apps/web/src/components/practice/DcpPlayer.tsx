@@ -245,6 +245,12 @@ export function DcpPlayer({
       return
     }
     if (!res.ok) {
+      // 결과 모름(전송 실패 등 — 서버가 이미 기록했을 수 있다): 「채점을 못 했어요 · 한 번 더 눌러」 로 재전송을 부추기지 않는다.
+      //   고른 답은 그대로 두고, 중립 안내는 호출부(ArticlePracticeBridge)가 낸다.
+      if ((res as { outcomeUnknown?: unknown }).outcomeUnknown === true) {
+        setPhase('answering')
+        return
+      }
       setGradeError(res.error)
       setPhase('answering')
       return
