@@ -31,10 +31,10 @@ import { fetchDictationCatalog, type DictationCatalog } from './catalog'
 // ⚠️ `./persist` 가 아니라 `./reads` 에서 가져온다 — `persist.ts` 는 `'use client'` 라
 //    서버가 꺼내면 함수가 아니라 클라이언트 참조가 온다(그 자리에서 첫 렌더가 죽는다).
 import {
-  fetchDictationOverview,
-  fetchDictationWeakness,
-  fetchRecentDictationSessions,
   fetchResumableSessionId,
+  readDictationOverview,
+  readDictationWeakness,
+  readRecentDictationSessions,
   type DictationOverview,
   type RecentSessionRow,
   type WeaknessRow,
@@ -90,14 +90,27 @@ export async function loadDictationHubData(
 ): Promise<DictationHubData> {
   try {
     const [overview, catalog, weakness, recent, daily, resumeSessionId] = await Promise.all([
-      fetchDictationOverview(supabase),
+      readDictationOverview(supabase),
       fetchDictationCatalog(supabase, userId),
-      fetchDictationWeakness(supabase, 14),
-      fetchRecentDictationSessions(supabase, 5),
+      readDictationWeakness(supabase, 14),
+      readRecentDictationSessions(supabase, 5),
       buildDailyDictation(supabase, userId),
       fetchResumableSessionId(supabase),
     ])
-    return { overview, catalog, weakness, recent, daily, resumeSessionId, failed: false }
+    // 기록 셋 중 하나라도 못 읽었으면 화면 전체를 실패로 — 빈 값을 「아직 없어요」로 그리지 않는다(T-0443)
+    if (!overview.ok || !weakness.ok || !recent.ok) {
+      console.error('[Dictation] 허브 기록 조회 실패:', { overview: overview.ok, weakness: weakness.ok, recent: recent.ok })
+      return failedDictationHubData()
+    }
+    return {
+      overview: overview.value,
+      catalog,
+      weakness: weakness.value,
+      recent: recent.value,
+      daily,
+      resumeSessionId,
+      failed: false,
+    }
   } catch (e) {
     // 로그는 남긴다 — 화면은 "왜" 를 말할 수 없고(사용자에게 스택은 소음이다),
     // 서버 로그마저 없으면 재현 불가능한 신고가 된다.
