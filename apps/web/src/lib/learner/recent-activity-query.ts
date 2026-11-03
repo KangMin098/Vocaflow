@@ -116,9 +116,17 @@ export function failedRecentActivity(viewerId: string | null = null): RecentActi
  */
 export const fetchRecentActivity = cache(async (): Promise<RecentActivityData> => {
   const client = await createClient()
-  const {
-    data: { user },
-  } = await client.auth.getUser()
+  // 누구인지 확인하지 못한 것(세션 없음이 아닌 인증 오류 · 예외)은 비로그인이 아니다 — 빈 목록 · 「계정이 바뀌었어요」로 보이지 않게
+  //   실패로 내린다(화면이 「불러오지 못했어요 + 다시 시도」). 페이지의 개요 조회와 이 조회는 신원을 따로 묻는다.
+  let user: { id: string } | null
+  try {
+    const { data, error } = await client.auth.getUser()
+    user = data?.user ?? null
+    // 사용자가 함께 와도 인증 오류(세션 없음 아님)가 있으면 확인되지 않은 것이다 — 개인 기록을 읽지 않는다
+    if (error && (error as { name?: unknown }).name !== 'AuthSessionMissingError') return failedRecentActivity(null)
+  } catch {
+    return failedRecentActivity(null)
+  }
   // 비로그인은 실패가 아니다 — 페이지가 이미 "로그인하면 볼 수 있어요" 로 갈라진다.
   if (!user) return EMPTY_RECENT_ACTIVITY
 

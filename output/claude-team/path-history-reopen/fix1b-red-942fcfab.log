@@ -1,0 +1,42 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+◇ injected env (0) from ..\..\.env.local // tip: ⌘ suppress logs { quiet: true }
+◇ injected env (0) from .env.local // tip: ⌘ override existing { override: true }
+
+[7m[1m[36m RUN [39m[22m[27m [36mv1.6.1[39m [90mD:/workspace/vocaflow-path-history-reopen/apps/web[39m
+
+ [33m❯[39m src/lib/learner/__tests__/recent-activity-auth-read.test.ts [2m ([22m[2m5 tests[22m [2m|[22m [31m1 failed[39m[2m)[22m[90m 18[2mms[22m[39m
+[31m   [33m❯[31m src/lib/learner/__tests__/recent-activity-auth-read.test.ts[2m > [22mfetchRecentActivity — 신원 확인 실패[2m > [22m사용자와 함께 온 인증 오류(user + AuthRetryableFetchError) → failed · 개인 기록 조회 0[39m
+[31m     → expected { items: [], failed: false, …(2) } to deeply equal { items: [], failed: true, …(2) }[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[1m[7m Failed Tests 1 [27m[22m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/lib/learner/__tests__/recent-activity-auth-read.test.ts[2m > [22mfetchRecentActivity — 신원 확인 실패[2m > [22m사용자와 함께 온 인증 오류(user + AuthRetryableFetchError) → failed · 개인 기록 조회 0
+[31m[1mAssertionError[22m: expected { items: [], failed: false, …(2) } to deeply equal { items: [], failed: true, …(2) }[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  Object {[22m
+[32m-   "failed": true,[39m
+[31m+   "failed": false,[39m
+[2m    "items": Array [],[22m
+[2m    "partial": false,[22m
+[32m-   "viewerId": null,[39m
+[31m+   "viewerId": "user-A",[39m
+[2m  }[22m
+
+[36m [2m❯[22m src/lib/learner/__tests__/recent-activity-auth-read.test.ts:[2m47:15[22m[39m
+    [90m 45| [39m    db[33m.[39mauth [33m=[39m [35masync[39m () [33m=>[39m ({ data[33m:[39m { user[33m:[39m { id[33m:[39m [32m'user-A'[39m } }[33m,[39m error[33m:[39m …
+    [90m 46| [39m    [35mconst[39m r [33m=[39m [35mawait[39m [34mfetchRecentActivity[39m()
+    [90m 47| [39m    [34mexpect[39m(r)[33m.[39m[34mtoEqual[39m({ items[33m:[39m [][33m,[39m failed[33m:[39m [35mtrue[39m[33m,[39m partial[33m:[39m [35mfalse[39m[33m,[39m viewe…
+    [90m   | [39m              [31m^[39m
+    [90m 48| [39m    [34mexpect[39m(db[33m.[39mtables)[33m.[39m[34mtoEqual[39m([])
+    [90m 49| [39m  })
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯[22m[39m
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m4 passed[39m[22m[90m (5)[39m
+[2m   Start at [22m 16:13:37
+[2m   Duration [22m 1.21s[2m (transform 87ms, setup 0ms, collect 145ms, tests 18ms, environment 0ms, prepare 212ms)[22m
+

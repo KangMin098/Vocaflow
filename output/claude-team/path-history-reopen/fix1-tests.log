@@ -1,0 +1,19 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+◇ injected env (0) from ..\..\.env.local // tip: ⌘ override existing { override: true }
+◇ injected env (0) from .env.local // tip: ◈ secrets for agents [www.dotenvx.com]
+
+[7m[1m[36m RUN [39m[22m[27m [36mv1.6.1[39m [90mD:/workspace/vocaflow-path-history-reopen/apps/web[39m
+
+ [32m✓[39m src/components/dashboard/__tests__/recent-activity-article-practice.test.tsx [2m ([22m[2m6 tests[22m[2m)[22m[33m 4366[2mms[22m[39m
+ [32m✓[39m src/lib/learner/__tests__/recent-activity-query.test.ts [2m ([22m[2m6 tests[22m[2m)[22m[90m 25[2mms[22m[39m
+[90mstderr[2m | src/lib/learner/__tests__/recent-activity-query.test.ts[2m > [22m[2mfetchRecentActivity — 기사 연습 포함[2m > [22m[2m기존 원천 실패 정책은 그대로 — 학습 기록 실패면 failed[22m[39m
+[recent-activity] read failed: { message: [32m'x'[39m }
+
+ [32m✓[39m src/app/(main)/dashboard/__tests__/identity-unavailable.test.tsx [2m ([22m[2m6 tests[22m[2m)[22m[90m 39[2mms[22m[39m
+ [32m✓[39m src/lib/learner/__tests__/recent-activity-auth-read.test.ts [2m ([22m[2m4 tests[22m[2m)[22m[90m 10[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m4 passed[39m[22m[90m (4)[39m
+[2m      Tests [22m [1m[32m22 passed[39m[22m[90m (22)[39m
+[2m   Start at [22m 15:52:21
+[2m   Duration [22m 11.64s[2m (transform 578ms, setup 1ms, collect 2.12s, tests 4.44s, environment 3ms, prepare 2.22s)[22m
+

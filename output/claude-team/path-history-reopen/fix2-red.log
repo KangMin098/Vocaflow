@@ -1,0 +1,38 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+◇ injected env (0) from ..\..\.env.local // tip: ⌘ suppress logs { quiet: true }
+◇ injected env (0) from .env.local // tip: ⌘ suppress logs { quiet: true }
+
+[7m[1m[36m RUN [39m[22m[27m [36mv1.6.1[39m [90mD:/workspace/vocaflow-path-history-reopen/apps/web[39m
+
+ [33m❯[39m src/app/(main)/practice/receipt/__tests__/receipt-continue.test.tsx [2m ([22m[2m9 tests[22m [2m|[22m [31m1 failed[39m[2m)[22m[90m 161[2mms[22m[39m
+[31m   [33m❯[31m src/app/(main)/practice/receipt/__tests__/receipt-continue.test.tsx[2m > [22m실제 page.tsx 조립(서버 렌더)[2m > [22msame · 같은 주인 → 연습 다시 열기 + 내 글 + 단어(정확한 주소 · prefetch=false)[39m
+[31m     → expected [] to deeply equal [ Array(1) ][39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[1m[7m Failed Tests 1 [27m[22m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/app/(main)/practice/receipt/__tests__/receipt-continue.test.tsx[2m > [22m실제 page.tsx 조립(서버 렌더)[2m > [22msame · 같은 주인 → 연습 다시 열기 + 내 글 + 단어(정확한 주소 · prefetch=false)
+[31m[1mAssertionError[22m: expected [] to deeply equal [ Array(1) ][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- Array [[39m
+[32m-   "11111111-1111-4111-8111-111111111111",[39m
+[32m- ][39m
+[31m+ Array [][39m
+
+[36m [2m❯[22m src/app/(main)/practice/receipt/__tests__/receipt-continue.test.tsx:[2m125:25[22m[39m
+    [90m123| [39m  [34mit[39m([32m'same · 같은 주인 → 연습 다시 열기 + 내 글 + 단어(정확한 주소 · p[39m…
+    [90m124| [39m    [35mconst[39m html [33m=[39m [35mawait[39m [34mrender[39m()
+    [90m125| [39m    [34mexpect[39m(h[33m.[39mloadCalls)[33m.[39m[34mtoEqual[39m([[33mARTICLE[39m])
+    [90m   | [39m                        [31m^[39m
+    [90m126| [39m    [34mexpect[39m(html)[33m.[39m[34mtoContain[39m([32m'data-testid="receipt-practice-again"'[39m)
+    [90m127| [39m    [34mexpect[39m(html)[33m.[39m[34mtoMatch[39m([35mnew[39m [33mRegExp[39m([32m`href="/text/[39m[36m${[39m[33mTEXT[39m[36m}[39m[32m" data-prefetc[39m…
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯[22m[39m
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m8 passed[39m[22m[90m (9)[39m
+[2m   Start at [22m 16:07:24
+[2m   Duration [22m 12.78s[2m (transform 3.17s, setup 0ms, collect 5.27s, tests 161ms, environment 2ms, prepare 607ms)[22m
+

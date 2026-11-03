@@ -1,0 +1,15 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+◇ injected env (0) from ..\..\.env.local // tip: ◈ encrypted .env [www.dotenvx.com]
+◇ injected env (0) from .env.local // tip: ◈ encrypted .env [www.dotenvx.com]
+
+[7m[1m[36m RUN [39m[22m[27m [36mv1.6.1[39m [90mD:/workspace/vocaflow-path-history-reopen/apps/web[39m
+
+ [32m✓[39m src/app/(main)/practice/receipt/__tests__/receipt-continue.mounted.test.tsx [2m ([22m[2m3 tests[22m[2m)[22m[33m 1514[2mms[22m[39m
+ [32m✓[39m src/app/(main)/practice/receipt/__tests__/receipt-continue.test.tsx [2m ([22m[2m9 tests[22m[2m)[22m[90m 69[2mms[22m[39m
+ [32m✓[39m src/app/(main)/practice/receipt/__tests__/receipt-viewer-gate.mounted.test.tsx [2m ([22m[2m5 tests[22m[2m)[22m[33m 2047[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m3 passed[39m[22m[90m (3)[39m
+[2m      Tests [22m [1m[32m17 passed[39m[22m[90m (17)[39m
+[2m   Start at [22m 16:14:31
+[2m   Duration [22m 7.18s[2m (transform 309ms, setup 1ms, collect 1.47s, tests 3.63s, environment 1ms, prepare 791ms)[22m
+

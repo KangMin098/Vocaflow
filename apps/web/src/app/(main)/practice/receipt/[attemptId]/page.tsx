@@ -14,6 +14,9 @@ import { Screen } from '@/components/ui/ios'
 import { choiceLabel } from '@/lib/learner/article-feedback-receipt/parse'
 import { readArticlePracticeReceiptForViewer } from '@/lib/learner/article-feedback-receipt/repository.server'
 import type { ArticlePracticeReceiptView, ReadyReceipt } from '@/lib/learner/article-feedback-receipt/types'
+import { loadArticlePractice } from '@/lib/learner/article-practice-actions'
+import { readReceiptContinuation, type ReceiptContinuation } from '@/lib/learner/receipt-continue.server'
+import { ReceiptContinueLinks } from './ReceiptContinueLinks'
 import { ReceiptViewerGate } from './ReceiptViewerGate'
 
 export const metadata = {
@@ -49,7 +52,7 @@ function StateNotice({ children, testId, alert = false }: { children: ReactNode;
   )
 }
 
-function ReadyView({ r }: { r: ReadyReceipt }) {
+function ReadyView({ r, next }: { r: ReadyReceipt; next: ReceiptContinuation | null }) {
   const choices = r.presentation.choices ?? []
   const explanations: { key: keyof ReadyReceipt['returned']; label: string }[] = [
     { key: 'explanation_ko', label: '해설' },
@@ -129,18 +132,20 @@ function ReadyView({ r }: { r: ReadyReceipt }) {
         <Link href={`/practice/article/${r.articleId}`} className={LINK} data-testid="receipt-practice-again">
           이 글의 연습 다시 열기
         </Link>
+        {/* RECEIPT-LEARNING-CONTINUE — 같은 사람의 확인된 내 글 · 그 글 범위 단어로 이어 가기(못 읽으면 이 둘만 숨긴다) */}
+        <ReceiptContinueLinks next={next} />
       </div>
     </article>
   )
 }
 
-function Body({ view, attemptId, viewerId }: { view: ArticlePracticeReceiptView; attemptId: string; viewerId: string | null }) {
+function Body({ view, attemptId, viewerId, next }: { view: ArticlePracticeReceiptView; attemptId: string; viewerId: string | null; next: ReceiptContinuation | null }) {
   switch (view.state) {
     case 'ready':
       // F04 — 개인 기록은 읽은 서버 신원과 브라우저 신원이 같다고 확인된 동안만
       return viewerId ? (
         <ReceiptViewerGate viewerId={viewerId}>
-          <ReadyView r={view} />
+          <ReadyView r={view} next={next} />
         </ReceiptViewerGate>
       ) : null
     case 'legacy_summary':
@@ -198,6 +203,8 @@ function Body({ view, attemptId, viewerId }: { view: ArticlePracticeReceiptView;
 
 export default async function ArticlePracticeReceiptPage({ params }: { params: { attemptId: string } }) {
   const { view, viewerId } = await readArticlePracticeReceiptForViewer(params.attemptId)
+  // ready · 확인된 주인일 때만 기존 읽기 전용 loader 를 부른다(그 밖은 0회). 실패해도 기록은 그대로다
+  const next = await readReceiptContinuation(view, viewerId, loadArticlePractice)
   return (
     <Screen width="compact" background="bg2" padX="md">
       <div className="flex flex-col gap-4 py-6 md:py-8" data-receipt-state={view.state}>
@@ -214,7 +221,7 @@ export default async function ArticlePracticeReceiptPage({ params }: { params: {
           </h1>
           <p className={SMALL}>읽은 글의 발췌문으로 한 안내 연습에서 남긴 답과 그때 받은 피드백이에요. 실력이나 이해 정도를 잰 결과는 아니에요.</p>
         </header>
-        <Body view={view} attemptId={params.attemptId} viewerId={viewerId} />
+        <Body view={view} attemptId={params.attemptId} viewerId={viewerId} next={next} />
       </div>
     </Screen>
   )
