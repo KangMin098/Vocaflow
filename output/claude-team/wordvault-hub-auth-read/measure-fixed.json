@@ -1,0 +1,32 @@
+{
+  "1280": {
+    "state": "error",
+    "text": "지금 단어장을 세지 못했어요. 다시 불러오거나 잠시 뒤 다시 열어 주세요 — 단어가 사라진 건 아니에요.\n\n다시 불러오기",
+    "reached": true,
+    "label": "다시 불러오기",
+    "w": 147.75,
+    "h": 44,
+    "outline": "solid 2px",
+    "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(195, 181, 255) 0px 0px 0px 1px",
+    "ov": {
+      "doc": 1280,
+      "vw": 1280
+    },
+    "errors": []
+  },
+  "1440": {
+    "state": "error",
+    "text": "지금 단어장을 세지 못했어요. 다시 불러오거나 잠시 뒤 다시 열어 주세요 — 단어가 사라진 건 아니에요.\n\n다시 불러오기",
+    "reached": true,
+    "label": "다시 불러오기",
+    "w": 147.75,
+    "h": 44,
+    "outline": "solid 2px",
+    "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(195, 181, 255) 0px 0px 0px 1px",
+    "ov": {
+      "doc": 1440,
+      "vw": 1440
+    },
+    "errors": []
+  }
+}
