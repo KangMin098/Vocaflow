@@ -46,7 +46,10 @@ const pages = Array.from({ length: 6 }, (_, k) => ({ pageOrder: k, chapterIdx: 1
 window.__props = { known }
 const props = { textId: 't1', bookTitle: 'Synthetic Book', pages, libraryBookId: 'b1', initialIndex: 0, format: null }
 if (q.get('omit') !== '1') props.serverProgressKnown = known
-createRoot(document.getElementById('root')).render(<StrictMode><ComicReader {...props} /></StrictMode>)
+const root = createRoot(document.getElementById('root'))
+root.render(<StrictMode><ComicReader {...props} /></StrictMode>)
+// 같은 인스턴스에 새 props(RSC 새로고침 흉내) — key 를 바꾸지 않으므로 재마운트가 아니다
+window.__rerender = (next) => root.render(<StrictMode><ComicReader {...props} {...next} /></StrictMode>)
 `
 
 const WIDTH = Number(process.env.COMIC_WIDTH ?? 1280)
@@ -149,6 +152,20 @@ describe('ComicReader — 서버 진도를 모르면 저장하지 않는다 (T-0
       fs.writeFileSync(path.join(SHOTS, `pc-${WIDTH}-measure.json`), JSON.stringify({ width: WIDTH, tabbedControl: tabbed, ...m, pageErrors: page.__errors }, null, 2))
       await page.screenshot({ path: path.join(SHOTS, `pc-${WIDTH}-comic-progress-unknown.png`), fullPage: false })
     }
+    expect(page.__errors).toEqual([])
+    await page.close()
+  }, 60_000)
+
+  it('F01 같은 인스턴스 false/0 → true/initialIndex 4 → 타이머 · 넘김 뒤에도 save 0회, 안내 유지', async () => {
+    const page = await open('known=0')
+    await wait(page, 300)
+    await page.evaluate(() => (window as unknown as { __rerender: (p: object) => void }).__rerender({ serverProgressKnown: true, initialIndex: 4 }))
+    await wait(page, 2_500)
+    expect(await saves(page)).toEqual([])
+    await page.keyboard.press('ArrowRight')
+    await wait(page, 2_000)
+    expect(await saves(page)).toEqual([])
+    expect(await page.getByTestId('comic-progress-unknown').count()).toBe(1)
     expect(page.__errors).toEqual([])
     await page.close()
   }, 60_000)

@@ -1,15 +1,14 @@
 [33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
-◇ injected env (0) from ..\..\.env.local // tip: ⌘ custom filepath { path: '/custom/path/.env' }
-◇ injected env (0) from .env.local // tip: ⌘ enable debugging { debug: true }
+◇ injected env (0) from ..\..\.env.local // tip: ⌘ override existing { override: true }
+◇ injected env (0) from .env.local // tip: ⌘ suppress logs { quiet: true }
 
 [7m[1m[36m RUN [39m[22m[27m [36mv1.6.1[39m [90mD:/workspace/vocaflow-comic-progress/apps/web[39m
 
- [32m✓[39m src/components/comic/__tests__/comic-progress-unknown.test.tsx [2m ([22m[2m3 tests[22m[2m)[22m[33m 12386[2mms[22m[39m
- [32m✓[39m src/app/(main)/text/[id]/comic/__tests__/progress-read-unknown.test.tsx [2m ([22m[2m4 tests[22m[2m)[22m[90m 7[2mms[22m[39m
- [32m✓[39m src/components/comic/__tests__/pd-word-search.test.ts [2m ([22m[2m4 tests[22m[2m)[22m[90m 7[2mms[22m[39m
+ [32m✓[39m src/components/comic/__tests__/comic-progress-unknown.test.tsx [2m ([22m[2m4 tests[22m[2m)[22m[33m 17383[2mms[22m[39m
+ [32m✓[39m src/app/(main)/text/[id]/comic/__tests__/progress-read-unknown.test.tsx [2m ([22m[2m4 tests[22m[2m)[22m[90m 8[2mms[22m[39m
 
-[2m Test Files [22m [1m[32m3 passed[39m[22m[90m (3)[39m
-[2m      Tests [22m [1m[32m11 passed[39m[22m[90m (11)[39m
-[2m   Start at [22m 17:45:38
-[2m   Duration [22m 18.12s[2m (transform 247ms, setup 0ms, collect 1.56s, tests 12.40s, environment 1ms, prepare 1.30s)[22m
+[2m Test Files [22m [1m[32m2 passed[39m[22m[90m (2)[39m
+[2m      Tests [22m [1m[32m8 passed[39m[22m[90m (8)[39m
+[2m   Start at [22m 23:19:16
+[2m   Duration [22m 21.43s[2m (transform 210ms, setup 0ms, collect 1.26s, tests 17.39s, environment 1ms, prepare 716ms)[22m
 

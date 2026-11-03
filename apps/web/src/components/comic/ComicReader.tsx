@@ -87,6 +87,12 @@ const isOnControl = (el: EventTarget | null): boolean =>
 
 export function ComicReader({ textId, bookTitle, pages, libraryBookId = null, initialIndex = 0, format = null, serverProgressKnown = true }: ComicReaderProps) {
   const total = pages.length
+  // 한 번이라도 서버 진도를 모른 채 그려졌으면 이 인스턴스가 사는 동안 서버 저장을 막는다(T-0435 F01).
+  // 같은 인스턴스에 나중에 known=true · initialIndex 가 와도 복원 효과는 마운트 때만 돌아 현재 위치는 그대로라,
+  // 그때 저장을 다시 켜면 옛 위치(예: 0)가 서버의 37 을 덮어쓴다. 자동 재시도 · 재마운트 없음.
+  const progressUnknownSeen = useRef(!serverProgressKnown)
+  if (!serverProgressKnown) progressUnknownSeen.current = true
+  const saveBlocked = progressUnknownSeen.current
   const [i, setI] = useState(0)
   const [revealed, setRevealed] = useState<Set<string>>(new Set())
   const [vocab, setVocab] = useState<string | null>(null)
@@ -133,14 +139,14 @@ export function ComicReader({ textId, bookTitle, pages, libraryBookId = null, in
   // 서버 진도 저장(기기 간 이어보기) — 디바운스 1.2s · 미적용/미로그인 시 조용히 무시
   useEffect(() => {
     if (!libraryBookId) return
-    if (!serverProgressKnown) return // 모르는 위치를 덮어쓰지 않는다(자동 재시도 없음)
+    if (saveBlocked) return // 모르는 위치를 덮어쓰지 않는다(자동 재시도 없음 · 이 인스턴스 동안 유지)
     const id = setTimeout(() => {
       ;(createClient() as unknown as SupabaseClient)
         .rpc('save_comic_progress', { p_book_id: libraryBookId, p_last_index: i, p_total: total, p_completed: i >= total })
         .then(undefined, () => { /* 미적용/오류 무시 */ })
     }, 1200)
     return () => clearTimeout(id)
-  }, [i, libraryBookId, total, serverProgressKnown])
+  }, [i, libraryBookId, total, saveBlocked])
 
   const dismissCoach = useCallback(() => {
     setCoach(false)
@@ -433,7 +439,7 @@ export function ComicReader({ textId, bookTitle, pages, libraryBookId = null, in
           }
         }}
       >
-        {!serverProgressKnown && libraryBookId && (
+        {saveBlocked && libraryBookId && (
           <p
             role="status"
             data-testid="comic-progress-unknown"
