@@ -1,0 +1,76 @@
+{
+  "task": "T-0492",
+  "results": [
+    {
+      "width": 1280,
+      "initial": [
+        "true",
+        "false",
+        "false"
+      ],
+      "afterClick": [
+        "false",
+        "true",
+        "false"
+      ],
+      "tabFocus": "URL웹 페이지 가져오기",
+      "afterEnter": [
+        "false",
+        "false",
+        "true"
+      ],
+      "ring": "none",
+      "outline": "solid 3px",
+      "heights": [
+        105,
+        105,
+        105
+      ],
+      "labels": [
+        "텍스트직접 입력 또는 붙여넣기",
+        "파일PDF · DOCX · TXT",
+        "URL웹 페이지 가져오기"
+      ],
+      "scrollW": 1280,
+      "clientW": 1280,
+      "ringVisible": true,
+      "pass": true
+    },
+    {
+      "width": 1440,
+      "initial": [
+        "true",
+        "false",
+        "false"
+      ],
+      "afterClick": [
+        "false",
+        "true",
+        "false"
+      ],
+      "tabFocus": "URL웹 페이지 가져오기",
+      "afterEnter": [
+        "false",
+        "false",
+        "true"
+      ],
+      "ring": "none",
+      "outline": "solid 3px",
+      "heights": [
+        105,
+        105,
+        105
+      ],
+      "labels": [
+        "텍스트직접 입력 또는 붙여넣기",
+        "파일PDF · DOCX · TXT",
+        "URL웹 페이지 가져오기"
+      ],
+      "scrollW": 1440,
+      "clientW": 1440,
+      "ringVisible": true,
+      "pass": true
+    }
+  ],
+  "pass": true
+}

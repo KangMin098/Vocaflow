@@ -41,7 +41,8 @@ const tabs: Array<{
 
 export function InputModeTabs({ value, onChange }: InputModeTabsProps) {
   return (
-    <div className="mb-s-4 grid grid-cols-3 gap-s-2">
+    // T-0492 — 고른 방식을 색 · 점만으로 알리지 않는다: 묶음 이름 + 버튼마다 aria-pressed
+    <div role="group" aria-label="입력 방식" className="mb-s-4 grid grid-cols-3 gap-s-2">
       {tabs.map((tab) => {
         const Icon = tab.icon
         const isActive = value === tab.value
@@ -49,6 +50,7 @@ export function InputModeTabs({ value, onChange }: InputModeTabsProps) {
           <button
             key={tab.value}
             type="button"
+            aria-pressed={isActive}
             onClick={() => onChange(tab.value)}
             className={cn(
               'group relative flex flex-col items-center gap-s-2',
