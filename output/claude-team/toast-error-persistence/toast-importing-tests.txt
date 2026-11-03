@@ -1,0 +1,9 @@
+src/app/(main)/text/new/__tests__/draft-leave.test.tsx
+src/app/(main)/text/[id]/__tests__/bookmark-read-state.test.tsx
+src/app/(main)/text/[id]/__tests__/reader-viewer-gate.test.tsx
+src/app/(main)/text/[id]/__tests__/spellforge-embedded-identity.test.tsx
+src/components/diagnostic/__tests__/catalog-read-recovery.mounted.test.tsx
+src/components/diagnostic/__tests__/diagnostic-first-reading-choice.test.tsx
+src/components/diagnostic/__tests__/DiagnosticClient.ssr.test.tsx
+src/components/text-extract/__tests__/ExtractionPanel.context.test.tsx
+src/components/workspace/__tests__/reader-word-picker-integration.test.tsx
