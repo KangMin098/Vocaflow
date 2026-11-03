@@ -1,0 +1,71 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+◇ injected env (0) from ..\..\.env.local // tip: ⌘ custom filepath { path: '/custom/path/.env' }
+◇ injected env (0) from .env.local // tip: ⌘ custom filepath { path: '/custom/path/.env' }
+
+[7m[1m[36m RUN [39m[22m[27m [36mv1.6.1[39m [90mD:/workspace/vocaflow-reset-password-targets/apps/web[39m
+
+[90mstdout[2m | src/app/(auth)/reset-password/__tests__/reset-password-targets-a11y.test.tsx[22m[39m
+MEASURED {"update:대신 재설정 메일 받기":{"h":16.5,"w":131.640625,"outline":"solid 2px"},"update→request focus":{"tag":"BODY","text":"걱정마세요, 도와드릴게요비밀번호를 잊으셨나요?이메일을 입력하시면 비밀번호 재설정링크를 보내드립니다.이메일*가입 시 사용한 이메일 주소를 입력하세요재설정 링크 받기← 로그인으로회원가입 →","type":null,"h":507.5,"w":1280,"outline":"none 3px"},"request:← 로그인으로":{"h":16.5,"w":72.953125,"outline":"solid 2px"},"request:회원가입 →":{"h":16.5,"w":61.515625,"outline":"solid 2px"}}
+
+ [33m❯[39m src/app/(auth)/reset-password/__tests__/reset-password-targets-a11y.test.tsx [2m ([22m[2m6 tests[22m [2m|[22m [31m4 failed[39m [2m|[22m [33m1 skipped[39m[2m)[22m[33m 5656[2mms[22m[39m
+[31m   [33m❯[31m src/app/(auth)/reset-password/__tests__/reset-password-targets-a11y.test.tsx[2m > [22m재설정 화면 탈출 · 복귀 컨트롤(마운트 · chromium · 실제 CSS)[2m > [22mupdate 모드 — 「대신 재설정 메일 받기」 44px · 초점 표시[39m
+[31m     → expected 16.5 to be greater than or equal to 44[39m
+[31m   [33m❯[31m src/app/(auth)/reset-password/__tests__/reset-password-targets-a11y.test.tsx[2m > [22m재설정 화면 탈출 · 복귀 컨트롤(마운트 · chromium · 실제 CSS)[2m > [22mupdate → request 전환(Enter) 뒤 초점은 이메일 입력 — body 로 떨어지지 않는다 · 인증 호출 0[39m
+[31m     → expected 'BODY' to be 'INPUT' // Object.is equality[39m
+[31m   [33m❯[31m src/app/(auth)/reset-password/__tests__/reset-password-targets-a11y.test.tsx[2m > [22m재설정 화면 탈출 · 복귀 컨트롤(마운트 · chromium · 실제 CSS)[2m > [22mrequest 모드 — 「← 로그인으로」 44px · 초점 표시 · href /login[39m
+[31m     → expected 16.5 to be greater than or equal to 44[39m
+[31m   [33m❯[31m src/app/(auth)/reset-password/__tests__/reset-password-targets-a11y.test.tsx[2m > [22m재설정 화면 탈출 · 복귀 컨트롤(마운트 · chromium · 실제 CSS)[2m > [22mrequest 모드 — 「회원가입 →」 44px · 초점 표시 · href /signup[39m
+[31m     → expected 16.5 to be greater than or equal to 44[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[1m[7m Failed Tests 4 [27m[22m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/app/(auth)/reset-password/__tests__/reset-password-targets-a11y.test.tsx[2m > [22m재설정 화면 탈출 · 복귀 컨트롤(마운트 · chromium · 실제 CSS)[2m > [22mupdate 모드 — 「대신 재설정 메일 받기」 44px · 초점 표시
+[31m[1mAssertionError[22m: expected 16.5 to be greater than or equal to 44[39m
+[36m [2m❯[22m src/app/(auth)/reset-password/__tests__/reset-password-targets-a11y.test.tsx:[2m155:17[22m[39m
+    [90m153| [39m    measured[[32m'update:대신 재설정 메일 받기'[39m] [33m=[39m { h[33m:[39m f[33m.[39mh[33m,[39m w[33m:[39m f[33m.[39mw[33m,[39m outli…
+    [90m154| [39m    [34mexpect[39m(f[33m.[39mtag)[33m.[39m[34mtoBe[39m([32m'BUTTON'[39m)
+    [90m155| [39m    [34mexpect[39m(f[33m.[39mh)[33m.[39m[34mtoBeGreaterThanOrEqual[39m([34m44[39m)
+    [90m   | [39m                [31m^[39m
+    [90m156| [39m    [34mexpect[39m(f[33m.[39mw)[33m.[39m[34mtoBeGreaterThanOrEqual[39m([34m44[39m)
+    [90m157| [39m    [34mexpect[39m([34mvisibleOutline[39m(f))[33m.[39m[34mtoBe[39m([35mtrue[39m)
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/app/(auth)/reset-password/__tests__/reset-password-targets-a11y.test.tsx[2m > [22m재설정 화면 탈출 · 복귀 컨트롤(마운트 · chromium · 실제 CSS)[2m > [22mupdate → request 전환(Enter) 뒤 초점은 이메일 입력 — body 로 떨어지지 않는다 · 인증 호출 0
+[31m[1mAssertionError[22m: expected 'BODY' to be 'INPUT' // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- INPUT[39m
+[31m+ BODY[39m
+
+[36m [2m❯[22m src/app/(auth)/reset-password/__tests__/reset-password-targets-a11y.test.tsx:[2m171:23[22m[39m
+    [90m169| [39m    [35mconst[39m after [33m=[39m [35mawait[39m [34mactive[39m(p)
+    [90m170| [39m    measured[[32m'update→request focus'[39m] [33m=[39m after
+    [90m171| [39m    [34mexpect[39m(after[33m.[39mtag)[33m.[39m[34mtoBe[39m([32m'INPUT'[39m)
+    [90m   | [39m                      [31m^[39m
+    [90m172| [39m    [34mexpect[39m(after[33m.[39mtype)[33m.[39m[34mtoBe[39m([32m'email'[39m)
+    [90m173| [39m    [34mexpect[39m([35mawait[39m [34mauthCalls[39m(p))[33m.[39m[34mtoMatchObject[39m([33mNO_WRITES[39m)
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/app/(auth)/reset-password/__tests__/reset-password-targets-a11y.test.tsx[2m > [22m재설정 화면 탈출 · 복귀 컨트롤(마운트 · chromium · 실제 CSS)[2m > [22mrequest 모드 — 「← 로그인으로」 44px · 초점 표시 · href /login
+[31m[1m[7m FAIL [27m[22m[39m src/app/(auth)/reset-password/__tests__/reset-password-targets-a11y.test.tsx[2m > [22m재설정 화면 탈출 · 복귀 컨트롤(마운트 · chromium · 실제 CSS)[2m > [22mrequest 모드 — 「회원가입 →」 44px · 초점 표시 · href /signup
+[31m[1mAssertionError[22m: expected 16.5 to be greater than or equal to 44[39m
+[36m [2m❯[22m src/app/(auth)/reset-password/__tests__/reset-password-targets-a11y.test.tsx:[2m184:19[22m[39m
+    [90m182| [39m      measured[[32m`request:[39m[36m${[39mtext[36m}[39m[32m`[39m] [33m=[39m { h[33m:[39m f[33m.[39mh[33m,[39m w[33m:[39m f[33m.[39mw[33m,[39m outline[33m:[39m f[33m.[39moutli…
+    [90m183| [39m      [34mexpect[39m(f[33m.[39mtag)[33m.[39m[34mtoBe[39m([32m'A'[39m)
+    [90m184| [39m      [34mexpect[39m(f[33m.[39mh)[33m.[39m[34mtoBeGreaterThanOrEqual[39m([34m44[39m)
+    [90m   | [39m                  [31m^[39m
+    [90m185| [39m      [34mexpect[39m(f[33m.[39mw)[33m.[39m[34mtoBeGreaterThanOrEqual[39m([34m44[39m)
+    [90m186| [39m      [34mexpect[39m([34mvisibleOutline[39m(f))[33m.[39m[34mtoBe[39m([35mtrue[39m)
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯[22m[39m
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m4 failed[39m[22m[2m | [22m[1m[32m1 passed[39m[22m[2m | [22m[33m1 skipped[39m[90m (6)[39m
+[2m   Start at [22m 18:38:20
+[2m   Duration [22m 7.55s[2m (transform 63ms, setup 0ms, collect 666ms, tests 5.66s, environment 0ms, prepare 217ms)[22m
+
+exit=1

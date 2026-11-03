@@ -1,0 +1,16 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+◇ injected env (0) from ..\..\.env.local // tip: ⌁ auth for agents [www.vestauth.com]
+◇ injected env (0) from .env.local // tip: ◈ secrets for agents [www.dotenvx.com]
+
+[7m[1m[36m RUN [39m[22m[27m [36mv1.6.1[39m [90mD:/workspace/vocaflow-reset-password-targets/apps/web[39m
+
+[90mstdout[2m | src/app/(auth)/reset-password/__tests__/reset-password-targets-a11y.test.tsx[22m[39m
+MEASURED {"update:대신 재설정 메일 받기":{"h":44,"w":147.640625,"outline":"solid 2px"},"update→request focus":{"tag":"INPUT","text":"","type":"email","h":50,"w":374,"outline":"solid 2px"},"request:← 로그인으로":{"h":44,"w":72.953125,"outline":"solid 2px"},"request:회원가입 →":{"h":44,"w":61.515625,"outline":"solid 2px"}}
+
+ [32m✓[39m src/app/(auth)/reset-password/__tests__/reset-password-targets-a11y.test.tsx [2m ([22m[2m6 tests[22m[2m)[22m[33m 7680[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m6 passed[39m[22m[90m (6)[39m
+[2m   Start at [22m 18:38:07
+[2m   Duration [22m 9.47s[2m (transform 78ms, setup 0ms, collect 617ms, tests 7.68s, environment 0ms, prepare 244ms)[22m
+
