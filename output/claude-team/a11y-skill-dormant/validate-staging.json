@@ -1,0 +1,119 @@
+{
+  "dir": "D:\\workspace\\vocaflow-a11y-skill-dormant\\output\\claude-team\\a11y-skill-dormant\\staging",
+  "pass": true,
+  "checks": [
+    {
+      "name": "first_line_delimiter",
+      "pass": true
+    },
+    {
+      "name": "closing_delimiter",
+      "pass": true,
+      "detail": 9
+    },
+    {
+      "name": "no_bom",
+      "pass": true
+    },
+    {
+      "name": "yaml_parses_no_duplicate_keys",
+      "pass": true
+    },
+    {
+      "name": "name_accessibility",
+      "pass": true
+    },
+    {
+      "name": "description_string",
+      "pass": true
+    },
+    {
+      "name": "disable_model_invocation_boolean_true",
+      "pass": true,
+      "detail": "boolean"
+    },
+    {
+      "name": "user_invocable_boolean_false",
+      "pass": true,
+      "detail": "boolean"
+    },
+    {
+      "name": "metadata_dormant",
+      "pass": true
+    },
+    {
+      "name": "no_forbidden_keys",
+      "pass": true,
+      "detail": [
+        "name",
+        "description",
+        "disable-model-invocation",
+        "user-invocable",
+        "metadata"
+      ]
+    },
+    {
+      "name": "no_dynamic_shell_injection",
+      "pass": true
+    },
+    {
+      "name": "dormant_notice_first",
+      "pass": true
+    },
+    {
+      "name": "wcag_numbering",
+      "pass": true
+    },
+    {
+      "name": "project_44px_canon",
+      "pass": true
+    },
+    {
+      "name": "three_verification_levels",
+      "pass": true
+    },
+    {
+      "name": "no_native_mobile",
+      "pass": true
+    },
+    {
+      "name": "references_exist",
+      "pass": true
+    },
+    {
+      "name": "license_upstream_bytes",
+      "pass": true
+    },
+    {
+      "name": "source_records",
+      "pass": true
+    },
+    {
+      "name": "source_no_self_hash",
+      "pass": true
+    },
+    {
+      "name": "exactly_three_files",
+      "pass": true,
+      "detail": [
+        "LICENSE",
+        "SKILL.md",
+        "SOURCE.md"
+      ]
+    }
+  ],
+  "files": {
+    "SKILL.md": {
+      "bytes": 5049,
+      "sha256": "fa765a4891523803f9bb9ec8f313248dfd0f593af270516fe57a7e42f70206e6"
+    },
+    "LICENSE": {
+      "bytes": 1071,
+      "sha256": "326146379f01bb137c0a5d3c54770c1aa31076705c8b88a7f6b26a460f6221b2"
+    },
+    "SOURCE.md": {
+      "bytes": 3609,
+      "sha256": "93d4ed75ac65c6c546f89bec8019992a28181aefe0bd9aec6ca0f38673b3dd73"
+    }
+  }
+}
