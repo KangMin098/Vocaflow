@@ -81,11 +81,11 @@ describe('readReceiptContinuation — 순수 결정', () => {
   it('같은 주인 · vocab=set → 내 글 + 그 세트 단어 목록', async () => {
     const { r, calls } = await run(ready(), 'user-a', async () => okLoad({ kind: 'set', setId: SET }))
     expect(calls).toEqual([ARTICLE])
-    expect(r).toEqual({ textHref: `/text/${TEXT}`, wordsHref: `/wordvault/browse?filter=${encodeURIComponent(`set:${SET}`)}` })
+    expect(r).toEqual({ textHref: `/text/${TEXT}`, wordsHref: `/wordvault/browse?filter=${encodeURIComponent(`set:${SET}`)}&from=${encodeURIComponent(`/text/${TEXT}`)}` })
   })
   it('vocab=text → 그 본인 글 범위 단어', async () => {
     const { r } = await run(ready(), 'user-a', async () => okLoad({ kind: 'text' }))
-    expect(r).toEqual({ textHref: `/text/${TEXT}`, wordsHref: `/wordvault/browse?filter=${encodeURIComponent(`text:${TEXT}`)}` })
+    expect(r).toEqual({ textHref: `/text/${TEXT}`, wordsHref: `/wordvault/browse?filter=${encodeURIComponent(`text:${TEXT}`)}&from=${encodeURIComponent(`/text/${TEXT}`)}` })
   })
   it('vocab=unknown → 내 글만 · 단어 링크 없음', async () => {
     const { r } = await run(ready(), 'user-a', async () => okLoad({ kind: 'unknown' }))
@@ -125,7 +125,8 @@ describe('실제 page.tsx 조립(서버 렌더)', () => {
     expect(h.loadCalls).toEqual([ARTICLE])
     expect(html).toContain('data-testid="receipt-practice-again"')
     expect(html).toMatch(new RegExp(`href="/text/${TEXT}" data-prefetch="false"[^>]*data-testid="receipt-read-text"`))
-    expect(html).toContain(`href="/wordvault/browse?filter=${encodeURIComponent(`set:${SET}`)}"`)
+    // 단어 목록에서 같은 글로 돌아오는 from(확인된 본인 글) — HTML 속성에서는 & 가 &amp; 로 나온다
+    expect(html).toContain(`href="/wordvault/browse?filter=${encodeURIComponent(`set:${SET}`)}&amp;from=${encodeURIComponent(`/text/${TEXT}`)}"`)
     expect(html).toMatch(/data-prefetch="false"[^>]*data-testid="receipt-scope-words"/)
   })
 

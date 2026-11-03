@@ -34,7 +34,7 @@ const LINK_DOUBLE = [
 
 const TEXT = '22222222-2222-4222-8222-222222222222'
 const SET = '33333333-3333-4333-8333-333333333333'
-const NEXT = { textHref: `/text/${TEXT}`, wordsHref: `/wordvault/browse?filter=${encodeURIComponent(`set:${SET}`)}` }
+const NEXT = { textHref: `/text/${TEXT}`, wordsHref: `/wordvault/browse?filter=${encodeURIComponent(`set:${SET}`)}&from=${encodeURIComponent(`/text/${TEXT}`)}` }
 
 const ENTRY = [
   "import { createElement as h } from 'react'",
