@@ -177,6 +177,10 @@ interface SetRow {
 const emptyBuckets = (): HubBuckets => ({ stable: 0, shaky: 0, risk: 0, new: 0 })
 
 /** 로컬 날짜(ISO yyyy-mm-dd). `toISOString()` 은 UTC 라 한국 자정 근처에서 하루가 밀린다. */
+function throwIfReadError(res: { error: { message: string } | null }, label: string): void {
+  if (res.error) throw new Error(`wordvault hub ${label} 조회 실패: ${res.error.message}`)
+}
+
 function isoDay(d: Date): string {
   const y = d.getFullYear()
   const m = String(d.getMonth() + 1).padStart(2, '0')
@@ -270,6 +274,13 @@ export async function loadHubData(
       .order('last_opened', { ascending: false, nullsFirst: false }),
     supabase.from('user_word_set_subscriptions').select('set_id').eq('user_id', userId),
   ])
+
+  // T-0440 — 조회 실패를 0 · 빈 목록 · 「진단 받기」로 말하지 않는다. 던지면 페이지가 기존 오류 + 다시 불러오기를 그린다.
+  // (프로필 행이 없는 것 — data null · error null — 은 실패가 아니다)
+  throwIfReadError(profileRes, 'user_profiles')
+  throwIfReadError(activityRes, 'daily_activity')
+  throwIfReadError(textsRes, 'texts')
+  throwIfReadError(subsRes, 'user_word_set_subscriptions')
 
   const profile = (profileRes.data ?? null) as {
     current_v_level: number | null
@@ -464,10 +475,12 @@ async function buildResources(
   // 구독 세트 메타 — 여기서 한 번만 읽는다.
   let setRows: SetRow[] = []
   if (subscribedSetIds.length > 0) {
-    const { data } = await supabase
+    const res = await supabase
       .from('shared_word_sets')
       .select('id, title, category, curation_query, cefr_level, cover_emoji')
       .in('id', subscribedSetIds)
+    throwIfReadError(res, 'shared_word_sets')
+    const { data } = res
     setRows = (data ?? []) as SetRow[]
   }
 
@@ -492,10 +505,12 @@ async function buildResources(
   const allBookIds = Array.from(new Set([...bookGroups.keys(), ...setBookGroups.keys()]))
   const bookMeta = new Map<string, { title: string; author: string | null }>()
   if (allBookIds.length > 0) {
-    const { data } = await supabase
+    const res = await supabase
       .from('library_books')
       .select('id, title, author')
       .in('id', allBookIds)
+    throwIfReadError(res, 'library_books')
+    const { data } = res
     for (const b of (data ?? []) as Array<{ id: string; title: string; author: string | null }>) {
       bookMeta.set(b.id, { title: b.title, author: b.author })
     }
