@@ -12,6 +12,9 @@ const ROOT = resolve(HERE, '../../..')
 const scopeBytes = readFileSync(resolve(HERE, 'scope.proposed.json'))
 const scope = JSON.parse(scopeBytes.toString('utf8'))
 const pins = JSON.parse(readFileSync(resolve(HERE, 'source-pins.json'), 'utf8'))
+const CAND_WT = 'D:/workspace/vocaflow-login-status-read'
+// released copy of the pins for tests that exercise checks AFTER the final source block
+const pinsReady = pins // baseline main pins are the execution pins (T-0517 Root clarification)
 const show = (p) => R.sha256(execFileSync('git', ['show', `${pins.commit}:${p}`], { cwd: ROOT }))
 const actual = () => {
   const o = { app: {}, reused_offline: {}, functions: { ...pins.live_function_def_md5_2026_11_02 } }
@@ -36,20 +39,20 @@ test('execute CLI refuses the shipped EXTERNAL_DECISION scope (exit 2), even wit
   assert.match(out, /STOP_SOURCE_MISMATCH|EXTERNAL_DECISION/)
 })
 test('real source pins match the pinned commit bytes; any change stops', () => {
-  assert.equal(R.gate({ execute: true, scopeBytes, approvedSha: R.sha256(scopeBytes), pins, actualPins: actual() }).stop, 'EXTERNAL_DECISION')
+  assert.equal(R.gate({ execute: true, scopeBytes, approvedSha: R.sha256(scopeBytes), pins: pinsReady, actualPins: actual() }).stop, 'EXTERNAL_DECISION')
   const a = actual(); a.app[Object.keys(a.app)[0]] = '0'.repeat(64)
   assert.equal(R.gate({ execute: true, scopeBytes, approvedSha: R.sha256(scopeBytes), pins, actualPins: a }).stop, 'STOP_SOURCE_MISMATCH')
 })
 test('scope binding hashes raw file bytes: re-serialized or wrong sha stops', () => {
   const reser = Buffer.from(JSON.stringify(scope))
-  assert.equal(R.gate({ execute: true, scopeBytes: reser, approvedSha: R.sha256(scopeBytes), pins, actualPins: actual() }).stop, 'STOP_SCOPE_MISMATCH')
-  assert.equal(R.gate({ execute: true, scopeBytes, approvedSha: null, pins, actualPins: actual() }).stop, 'STOP_SCOPE_MISMATCH')
+  assert.equal(R.gate({ execute: true, scopeBytes: reser, approvedSha: R.sha256(scopeBytes), pins: pinsReady, actualPins: actual() }).stop, 'STOP_SCOPE_MISMATCH')
+  assert.equal(R.gate({ execute: true, scopeBytes, approvedSha: null, pins: pinsReady, actualPins: actual() }).stop, 'STOP_SCOPE_MISMATCH')
 })
 test('an APPROVED scope must still bind the exact T-0509 scope sha', () => {
   const ok = Buffer.from(scopeBytes.toString('utf8').replace('"EXTERNAL_DECISION"', '"APPROVED"'))
-  assert.equal(R.gate({ execute: true, scopeBytes: ok, approvedSha: R.sha256(ok), pins, actualPins: actual() }), null)
+  assert.equal(R.gate({ execute: true, scopeBytes: ok, approvedSha: R.sha256(ok), pins: pinsReady, actualPins: actual() }), null)
   const bad = Buffer.from(ok.toString('utf8').replace(R.T0509.scopeSha256, 'f'.repeat(64)))
-  assert.equal(R.gate({ execute: true, scopeBytes: bad, approvedSha: R.sha256(bad), pins, actualPins: actual() }).stop, 'STOP_SCOPE_MISMATCH')
+  assert.equal(R.gate({ execute: true, scopeBytes: bad, approvedSha: R.sha256(bad), pins: pinsReady, actualPins: actual() }).stop, 'STOP_SCOPE_MISMATCH')
 })
 test('T-0509 packet unchanged: scope file and packet.mjs hashes', () => {
   assert.equal(R.sha256(readFileSync(resolve(ROOT, 'scripts/qa/r0-goal-receipt-live/scope.proposed.json'))), R.T0509.scopeSha256)
@@ -106,7 +109,7 @@ const snap = (over = {}) => ({
   before: counts({}), ...over,
 })
 const memFs = () => { const files = new Map(); return { files, writeFileSync: (p, b, o) => { if (o?.flag === 'wx' && files.has(p)) { const e = new Error('exists'); e.code = 'EEXIST'; throw e } files.set(p, b) } } }
-const pre = (o = {}) => R.preExecute({ scopeBytes: approved, approvedSha: R.sha256(approved), pins, actualPins: actual(), baseURL: 'http://localhost:3000', preflight: snap(), articleId: ART, now: NOW, fs: memFs(), markerPath: 'm', ...o })
+const pre = (o = {}) => R.preExecute({ scopeBytes: approved, approvedSha: R.sha256(approved), pins: pinsReady, actualPins: actual(), baseURL: 'http://localhost:3000', preflight: snap(), articleId: ART, now: NOW, fs: memFs(), markerPath: 'm', ...o })
 
 test('F01: missing / wrong / look-alike origin stops before credentials or marker', () => {
   for (const baseURL of [null, 'http://evil.example', 'http://localhost:3001', 'https://localhost:3000', 'http://localhost:3000.evil.example', 'http://localhost:3000/x']) {
@@ -130,7 +133,7 @@ function fakePw({ loginLandsAt = 'http://localhost:3000/login', afterLogin = 'ht
   const page = {
     goto: async (p) => {
       const target = new URL(p, 'http://localhost:3000').href
-      if (navOff && routeFn) await routeFn({ request: () => ({ url: () => 'http://evil.example/', isNavigationRequest: () => true }), abort: () => {}, continue: () => {} })
+      if (navOff && routeFn) await routeFn({ request: () => ({ url: () => 'http://evil.example/', method: () => 'GET', isNavigationRequest: () => true }), abort: () => {}, continue: () => {} })
       url = p === '/login' ? loginLandsAt : target
     },
     waitForResponse: async () => { const id = ids[logins++]; return id === undefined ? null : { ok: () => true, json: async () => ({ access_token: 'secret', user: id ? { id } : {} }) } },
@@ -234,4 +237,241 @@ test('R3: correct A then B identity proceeds to the goal step', async () => {
   const f = fakePw()
   const r = await run(f)
   assert.notEqual(r.stop, 'STOP_IDENTITY_MISMATCH'); assert.equal(f.rec.clicks.filter((c) => c.endsWith('button:저장')).length, 1)
+})
+
+// ── T-0517: baseline main c6f080d4 (T-0513 merged); accepted Auth budget; one material, separate proofs ──
+const LOGIN = 'apps/web/src/app/(auth)/login/page.tsx'
+test('T-0517: all pins are main 6d95d7dfe bytes; login page is the merged T-0513 version', () => {
+  assert.equal(pins.commit, '6d95d7dfe0ba9378a251fbcb1ee0ff81d01fdad1')
+  assert.deepEqual(pins.final_execution_pin, { status: 'PINNED_MAIN', commit: pins.commit })
+  assert.equal(pins.app[LOGIN], show(LOGIN)); assert.equal(pins.app[LOGIN], '87b4f722d0842f37cd6cb1a0737d9c1291a61b57c3a82d16300d7ce3dae0abe1')
+  assert.equal(pins.candidate, undefined); assert.equal(pins.pending_source_changes, undefined); assert.equal(scope.pending_source_changes, undefined)
+  assert.equal(scope.source_baseline.commit, pins.commit); assert.equal(scope.binds.app_source_commit, pins.commit)
+  assert.ok(scope.binds.superseded_scopes_not_reusable.join(' ').includes('644a6dea')); assert.ok(scope.binds.superseded_scopes_not_reusable.join(' ').includes('d8102a33'))
+})
+test('T-0517: a later source change breaks pins → STOP_SOURCE_MISMATCH; unbound final pin → BLOCKED_SOURCE', () => {
+  const a = actual(); a.app[LOGIN] = '7e678416af16c3ab4e932b3d457df12c70f9aec674dbe66f2ac55a471afbfdca' // e.g. the pre-T-0513 page
+  assert.equal(R.gate({ execute: true, scopeBytes: approved, approvedSha: R.sha256(approved), pins, actualPins: a }).stop, 'STOP_SOURCE_MISMATCH')
+  assert.equal(R.gate({ execute: true, scopeBytes: approved, approvedSha: R.sha256(approved), pins: { ...pins, final_execution_pin: { status: 'PINNED_MAIN', commit: 'x' } }, actualPins: actual() }).stop, 'BLOCKED_SOURCE')
+  assert.equal(R.gate({ execute: true, scopeBytes: approved, approvedSha: R.sha256(approved), pins: { ...pins, final_execution_pin: undefined }, actualPins: actual() }).stop, 'BLOCKED_SOURCE')
+})
+test('T-0517: pinned login source has the paths the budget assumes (setSession success, scope:local attempt cleanup)', () => {
+  const src = execFileSync('git', ['show', pins.commit + ':' + LOGIN], { cwd: ROOT }).toString()
+  assert.ok(src.includes('.auth.setSession(')); assert.ok(src.includes("signOut({ scope: 'local' })")); assert.ok(src.includes('signInWithPassword('))
+  assert.ok(src.includes('persistSession: false'))
+})
+test('T-0517: authCallKey classifies by method + path/grant only', () => {
+  assert.equal(R.authCallKey('POST', 'https://x.supabase.co/auth/v1/token?grant_type=password'), 'POST token?grant_type=password')
+  assert.equal(R.authCallKey('GET', 'https://x.supabase.co/auth/v1/user'), 'GET user')
+  assert.equal(R.authCallKey('POST', 'https://x.supabase.co/auth/v1/logout?scope=local'), 'POST logout?scope=local')
+  assert.equal(R.authCallKey('GET', 'https://x.supabase.co/rest/v1/user_profiles'), null)
+})
+test('T-0517 R5: mutating Auth exact (one password login, logout only on failure, no refresh grant); GET user observed', () => {
+  const B = scope.auth_http_budget
+  assert.equal(B.success['POST token?grant_type=password'], 1); assert.equal(B.success['POST token?grant_type=refresh_token'], 0)
+  assert.equal(B.failure['POST logout?scope=local'], 1); assert.ok(!('GET user' in B.success) && !('GET user' in B.failure))
+  const ok = { 'POST token?grant_type=password': 1, 'GET user': 1 }
+  assert.equal(R.checkAuthHttp(B, B.expected_outcome, { A: ok, B: ok }).stop, null)
+  assert.equal(R.checkAuthHttp(B, B.expected_outcome, { A: { 'POST token?grant_type=password': 2 }, B: ok }).stop, 'STOP_BUDGET_EXCEEDED') // second login
+  assert.equal(R.checkAuthHttp(B, B.expected_outcome, { A: { ...ok, 'POST token?grant_type=refresh_token': 1 }, B: ok }).stop, 'STOP_BUDGET_EXCEEDED') // refresh not granted
+  assert.equal(R.checkAuthHttp(B, B.expected_outcome, { A: { ...ok, 'POST logout?scope=local': 1 }, B: ok }).stop, 'STOP_BUDGET_EXCEEDED') // logout on success
+  assert.equal(R.checkAuthHttp(B, { A: 'failure', B: 'success' }, { A: { 'POST token?grant_type=password': 1, 'POST logout?scope=local': 1 }, B: ok }).stop, null)
+  assert.equal(R.checkAuthHttp(B, { A: 'failure', B: 'success' }, { A: { 'POST token?grant_type=password': 1 }, B: ok }).stop, 'STOP_BUDGET_EXCEEDED') // +0 cleanup
+  assert.equal(R.checkAuthHttp(B, { A: 'failure', B: 'success' }, { A: { 'POST token?grant_type=password': 1, 'POST logout?scope=global': 1 }, B: ok }).stop, 'STOP_BUDGET_EXCEEDED') // global
+  assert.equal(R.checkAuthHttp(B, { A: 'x' }, {}).stop, 'STOP_BUDGET_UNKNOWN')
+})
+test('T-0517 R5 counterexample: extra read-only GET user from /library/scripts is reported, not a stop and not capped at 1', () => {
+  // source: /library/scripts renders ScriptsBrowser -> useUserVLevelRead -> hooks/useUserVLevel.ts browser auth.getUser()
+  const page = execFileSync('git', ['show', pins.commit + ':apps/web/src/app/(main)/library/scripts/page.tsx'], { cwd: ROOT }).toString()
+  const browser = execFileSync('git', ['show', pins.commit + ':apps/web/src/components/library/browse/ScriptsBrowser.tsx'], { cwd: ROOT }).toString()
+  const hook = execFileSync('git', ['show', pins.commit + ':apps/web/src/hooks/useUserVLevel.ts'], { cwd: ROOT }).toString()
+  assert.ok(page.includes('ScriptsBrowser')); assert.ok(browser.includes('useUserVLevelRead')); assert.ok(hook.split('\n')[39].includes('supabase.auth.getUser()'))
+  const B = scope.auth_http_budget
+  const seen = { 'POST token?grant_type=password': 1, 'GET user': 3 }
+  const r = R.checkAuthHttp(B, B.expected_outcome, { A: seen, B: { 'POST token?grant_type=password': 1, 'GET user': 2 } })
+  assert.equal(r.stop, null); assert.deepEqual(r.readOnly, { A: { 'GET user': 3 }, B: { 'GET user': 2 } })
+  assert.match(B.$comment, /not been measured/); assert.match(scope.limitations.join(' '), /GET \/auth\/v1\/user is unmeasured/)
+})
+test('T-0517: one material with separate metadata / rights / passage-key sections', () => {
+  const m = scope.material
+  assert.equal(m.chosen_article, '267ef969-2a3a-4dc9-b6b7-a85246df543f'); assert.deepEqual(Object.keys(m.items), ['title', 'topic'])
+  assert.deepEqual(Object.keys(m).filter((k) => /metadata|proof/.test(k)), ['current_metadata', 'rights_proof', 'passage_key_proof'])
+  assert.equal(m.current_metadata.status, 'published'); assert.equal(m.current_metadata.copyright_safe_in_kr, true); assert.equal(m.current_metadata.adapted_from_id, null)
+  assert.match(m.rights_proof.scope, /TEXT/); assert.match(m.rights_proof.scope, /NOT cleared/)
+  assert.match(m.rights_proof.primary_source, /7990415/)
+  // body is compared to the raw full-article sha only; the item passage digest is never used as a body digest
+  assert.equal(m.current_metadata.raw_full_article_sha256, 'f6fce3159b15c2c0cb8c6795d5e6e51f02240eb3725d14f40601b119c195f1df')
+  assert.ok(m.passage_key_proof.body.includes(m.current_metadata.raw_full_article_sha256))
+  assert.ok(!m.passage_key_proof.body.includes('780700b2')); assert.ok(!m.current_metadata.raw_full_article_sha256.startsWith('20d24745'))
+  const mig = readFileSync(resolve(ROOT, 'supabase/migrations/20261027201035_r0_article_practice_items_lincoln.sql'), 'utf8')
+  for (const k of ['title', 'topic']) {
+    const it = m.passage_key_proof[k]
+    assert.ok(mig.includes("('" + it.item + "'::uuid, '" + k + "', '" + it.payload_sha256 + "', '" + it.answer_key_sha256 + "')"), k)
+  }
+  assert.ok(mig.includes(m.current_metadata.raw_full_article_sha256)); assert.ok(mig.includes('copyright_safe_in_kr IS TRUE'))
+  assert.match(m.passage_key_proof.observation, /NOT a rights approval/)
+  assert.ok(m.gaps.length >= 2 && m.gaps.every((g) => g.startsWith('GAP ')))
+  const fs = memFs()
+  assert.deepEqual(pre({ articleId: m.alternative_not_selected, fs, preflight: snap({ material: { ...snap().material, article_id: m.alternative_not_selected } }) }).problems, ['not_the_one_scoped_material']); assert.equal(fs.files.size, 0)
+  assert.equal(R.sha256(readFileSync(resolve(ROOT, 'scripts/qa/r0-goal-receipt-live/fixtures.observed.json'))).slice(0, 8), 'ee442173')
+})
+
+// ── T-0517 R4: read-only queries (text only), /practice history re-entry, minimal budget, limitations, meaning evidence ──
+test('R4: preflight/after queries are SELECT-only text, sha-bound in scope, and never executed by the packet', () => {
+  for (const k of ['preflight', 'after']) {
+    const q = scope.queries[k]
+    const bytes = readFileSync(resolve(HERE, q.file))
+    assert.equal(R.sha256(bytes), q.sha256, k); assert.equal(q.executed, false)
+    const sql = bytes.toString('utf8').split('\n').filter((l) => !l.trim().startsWith('--')).join('\n').toLowerCase()
+    assert.ok(!/\b(insert|update|delete|truncate|drop|alter|create|grant|revoke|copy|call|do)\b/.test(sql), k + ' has a write keyword')
+    assert.ok(!/\b(reading_goal_append|submit_article_practice\w*|grade_dcp_item|article_practice_receipt_capture|get_article_practice_receipt|prescribe_today)\s*\(/.test(sql), k + ' calls a function with side effects')
+  }
+  const runSrc = readFileSync(resolve(HERE, 'run.mjs'), 'utf8') + readFileSync(resolve(HERE, 'lib/runner.mjs'), 'utf8')
+  assert.ok(!runSrc.includes('preflight.sql') && !runSrc.includes('after.sql'), 'runner must not load or run the queries')
+})
+test('R4: preflight query copies the existing gates (item digests, body sha, rights flag, A copy) and covers every snapshot field', () => {
+  const sql = readFileSync(resolve(HERE, 'queries/preflight.sql'), 'utf8')
+  const m = scope.material
+  for (const k of ['title', 'topic']) { assert.ok(sql.includes(m.passage_key_proof[k].payload_sha256)); assert.ok(sql.includes(m.passage_key_proof[k].answer_key_sha256)); assert.ok(sql.includes(m.items[k])) }
+  assert.ok(sql.includes(m.current_metadata.raw_full_article_sha256)); assert.ok(sql.includes('copyright_safe_in_kr is true')); assert.ok(sql.includes('csat_source_is_gradeable'))
+  assert.ok(!sql.includes('780700b2'), 'item passage digest must not be used as a body digest')
+  for (const f of ['profile_status', 'goal_rows', 'attempts', 'bound_attempts', 'receipts', 'article_texts', 'funnel_events', 'published', 'body_hash_ok', 'payload_hash_ok', 'key_hash_ok', 'gradeable', 'a_own_copies', 'a_copy_body_matches']) assert.ok(sql.includes(f), f)
+  const after = readFileSync(resolve(HERE, 'queries/after.sql'), 'utf8')
+  assert.ok(after.includes(":'attempt_id'::uuid")); assert.ok(!/order by[^;]*limit 1/i.test(after), 'after must not guess the latest attempt')
+})
+function historyPage({ state = 'ok', links = 1, landAt = null } = {}) {
+  const rec = { goto: [], clicks: 0 }
+  let url = 'about:blank'
+  const page = {
+    goto: async (p) => { rec.goto.push(p); url = new URL(p, 'http://localhost:3000').href },
+    url: () => url,
+    locator: (sel) => ({
+      waitFor: async () => {},
+      getAttribute: async (a) => (a === 'data-state' ? state : null),
+      count: async () => (sel.startsWith(R.SEL.historyOpen) ? links : 0),
+      click: async () => { rec.clicks++; const m = /href="([^"]+)"/.exec(sel); url = landAt ?? new URL(m[1], 'http://localhost:3000').href },
+    }),
+  }
+  return { page, rec }
+}
+const AID = '11111111-2222-3333-4444-555555555555'
+test('R4: /practice -> own history -> same receipt (read-only, one click, exact href)', async () => {
+  const h = historyPage()
+  assert.deepEqual(await R.reenterFromHistory(h.page, AID, 'http://localhost:3000'), { stop: null, problems: [] })
+  assert.deepEqual(h.rec.goto, ['/practice']); assert.equal(h.rec.clicks, 1)
+})
+test('R4: history not ok / link missing or duplicated / landing elsewhere stops without retry', async () => {
+  for (const [o, p] of [[{ state: 'unavailable' }, 'history_state:unavailable'], [{ state: 'signed_out' }, 'history_state:signed_out'], [{ links: 0 }, 'history_links_to_attempt:0'], [{ links: 2 }, 'history_links_to_attempt:2'], [{ landAt: 'http://localhost:3000/practice/receipt/99999999-2222-3333-4444-555555555555' }, 'history_reentry_other_receipt'], [{ landAt: 'http://evil.example/practice/receipt/' + AID }, 'history_reentry_other_receipt']]) {
+    const h = historyPage(o)
+    const r = await R.reenterFromHistory(h.page, AID, 'http://localhost:3000')
+    assert.equal(r.stop, 'STOP_JOURNEY_FAIL'); assert.deepEqual(r.problems, [p]); assert.ok(h.rec.clicks <= 1); assert.equal(h.rec.goto.length, 1)
+  }
+})
+test('R4: history selectors and states exist verbatim in pinned source; re-entry is in the scoped flow', () => {
+  const src = execFileSync('git', ['show', pins.commit + ':apps/web/src/app/(main)/practice/PracticeAttemptHistory.tsx'], { cwd: ROOT }).toString()
+  assert.ok(src.includes('data-testid="practice-history"')); assert.ok(src.includes('data-testid="practice-history-open"')); assert.ok(src.includes('href={' + String.fromCharCode(96) + '/practice/receipt/' + String.fromCharCode(36) + '{r.id}' + String.fromCharCode(96) + '}')); assert.ok(src.includes('data-state={history.state}'))
+  const srv = execFileSync('git', ['show', pins.commit + ':apps/web/src/lib/learner/practice-attempt-history.server.ts'], { cwd: ROOT }).toString()
+  assert.ok(srv.includes("state: 'ok'")); assert.ok(!/\.(insert|upsert|update|delete)\(/.test(srv))
+  assert.ok(scope.flow.some((f) => f.includes('/practice -> own history')))
+})
+test('R4: minimal unused budget is exact and limitations deny a full PASS', () => {
+  const b = scope.qa_budget_minimal
+  assert.deepEqual(b.db_rows.A, { 'reading_goal_revision INSERT': 1, 'csat_item_attempts INSERT': 1, 'csat_item_attempts UPDATE goal_id/goal_revision (same row)': 1, 'article_practice_receipt INSERT': 1, 'any other app table': 0 })
+  assert.deepEqual(b.db_rows.B, { 'any app table': 0 }); assert.equal(b.db_rows.funnel_events, 0); assert.equal(b.db_rows.deletes, 0)
+  for (const w of ['A', 'B']) assert.deepEqual(b.auth_mutating_exact_per_account[w], { 'POST token?grant_type=password': 1 })
+  assert.equal(b.auth_mutating_exact_per_account.refresh_token, 0); assert.match(b.auth_read_only_observed, /no cap/)
+  assert.deepEqual(R.bounds(scope), { A: { attempts: 1, bound_attempts: 1, receipts: 1, goal_rows: 1, article_texts: 0, funnel_events: 0 }, B: { attempts: 0, bound_attempts: 0, receipts: 0, goal_rows: 0, article_texts: 0, funnel_events: 0 } })
+  const L = scope.limitations.join(' ')
+  assert.match(L, /submitted RPC args/); assert.match(L, /total UPDATE count is NOT observable/); assert.match(L, /never a full QA PASS/)
+  assert.equal(R.finalize({ stop: null, problems: [] }, { stop: null, problems: [] }).pass, false)
+  assert.equal(scope.status, 'EXTERNAL_DECISION')
+})
+test('R5: meaning evidence reuses the located Lincoln review (input hashes), records the USGS citation mismatch; text-only rights', () => {
+  const e = scope.material.meaning_review_evidence
+  assert.match(e.located, /R0-REVIEWED-EVIDENCE-LINCOLN-20261031/)
+  assert.deepEqual(Object.values(e.inputs), ['38a0517453e7d1131abdf5359c475357ccbdb8b1efe7bb1ccc5d7a36ec204611', '3cb35d3de6d33959ad939c38cb894a21011c69b23db1e5d33d26381a0c0613d8'])
+  assert.match(e.citation_mismatch, /USGS/); assert.match(e.citation_mismatch, /NOT used as Lincoln evidence/)
+  assert.match(e.not_claimed, /not legal or semantic proof/)
+  assert.match(scope.material.rights_proof.scope, /No new rights, publication or media approval/); assert.match(scope.material.rights_proof.scope, /C06, Drone and media stay on HOLD/)
+  assert.ok(!JSON.stringify(scope.material).match(/"(approved|meaning_approved)"\s*:\s*true/))
+  const usgs = execFileSync('git', ['show', '07eecb82e:scripts/db/r0-article-practice/apply.proposal.sql'], { cwd: ROOT }).toString()
+  assert.ok(usgs.includes('CODEX_REVIEW.md') && usgs.includes('035b1c37') && !usgs.includes('267ef969'))
+})
+
+// ── T-0517 R6: mutating Auth enforced before dispatch inside the existing route (fake route) ──
+function routeHarness() {
+  let fn = null
+  const pw = { chromium: { launch: async () => ({ newContext: async () => ({ route: async (_p, f) => { fn = f }, newPage: async () => ({}) }), close: async () => {} }) } }
+  const fire = async (method, url, nav = false) => { let out = 'none'; await fn({ request: () => ({ url: () => url, method: () => method, isNavigationRequest: () => nav }), abort: () => { out = 'abort' }, continue: () => { out = 'continue' } }); return out }
+  return { pw, fire: (...a) => fire(...a), ready: () => !!fn }
+}
+const SB = 'https://x.supabase.co/auth/v1/'
+test('R6 gate: first login and extra GET user continue; refresh and second password are aborted before dispatch', () => {
+  const g = R.createAuthGate()
+  assert.equal(g.decide('A', 'POST', 'POST token?grant_type=password'), 'continue')
+  assert.equal(g.decide('A', 'GET', 'GET user'), 'continue'); assert.equal(g.decide('A', 'GET', 'GET user'), 'continue')
+  assert.equal(g.decide('A', 'POST', 'POST token?grant_type=refresh_token'), 'abort')
+  assert.equal(g.state().stopped.stop, 'STOP_BUDGET_EXCEEDED')
+  const g2 = R.createAuthGate()
+  g2.decide('B', 'POST', 'POST token?grant_type=password')
+  assert.equal(g2.decide('B', 'POST', 'POST token?grant_type=password'), 'abort')
+  assert.deepEqual(g2.state().stopped.problems, ['auth_blocked_before_dispatch:B:second_password_login'])
+})
+test('R6 gate: STOP latch blocks every later mutation (even an otherwise allowed first login); reads still continue', () => {
+  const g = R.createAuthGate()
+  g.decide('A', 'POST', 'POST token?grant_type=password'); g.decide('A', 'POST', 'POST token?grant_type=refresh_token')
+  assert.equal(g.decide('B', 'POST', 'POST token?grant_type=password'), 'abort')
+  assert.equal(g.decide('A', 'POST', 'POST logout?scope=local'), 'abort')
+  assert.equal(g.decide('A', 'GET', 'GET user'), 'continue')
+})
+test('R6 gate: only attempt-local logout after own login passes; global, pre-login or second logout aborts', () => {
+  const g = R.createAuthGate()
+  assert.equal(g.decide('A', 'POST', 'POST logout?scope=local'), 'abort') // before A's own login
+  const h = R.createAuthGate()
+  h.decide('A', 'POST', 'POST token?grant_type=password')
+  assert.equal(h.decide('A', 'POST', 'POST logout?scope=local'), 'continue')
+  assert.equal(h.decide('A', 'POST', 'POST logout?scope=local'), 'abort')
+  const k = R.createAuthGate(); k.decide('A', 'POST', 'POST token?grant_type=password')
+  assert.equal(k.decide('A', 'POST', 'POST logout?scope=global'), 'abort')
+  const u = R.createAuthGate(); assert.equal(u.decide('A', 'PUT', 'PUT user'), 'abort')
+})
+test('R6 route: the journey context route aborts refresh / second password before continue; first login + extra GET continue', async () => {
+  const h = routeHarness()
+  const p = R.journey({ pw: h.pw, baseURL: 'http://localhost:3000', loadCreds: () => ({}), expectedIdentity: aScope.expected_identity, articleId: ART, log: () => {} }).catch(() => null)
+  for (let i = 0; i < 50 && !h.ready(); i++) await new Promise((r) => setTimeout(r, 1))
+  assert.ok(h.ready())
+  assert.equal(await h.fire('POST', SB + 'token?grant_type=password'), 'continue')
+  assert.equal(await h.fire('GET', SB + 'user'), 'continue'); assert.equal(await h.fire('GET', SB + 'user'), 'continue')
+  assert.equal(await h.fire('POST', SB + 'token?grant_type=refresh_token'), 'abort')
+  assert.equal(await h.fire('POST', SB + 'token?grant_type=password'), 'abort') // latched
+  assert.equal(await h.fire('GET', SB + 'user'), 'continue')
+  await p
+})
+
+// ── T-0517 R3 review: STOP latch at route level also blocks later application mutations ──
+test('R3-route: refresh denied, then a localhost app POST (goal confirm / submit) is aborted before continue; reads continue', async () => {
+  const h = routeHarness()
+  const p = R.journey({ pw: h.pw, baseURL: 'http://localhost:3000', loadCreds: () => ({}), expectedIdentity: aScope.expected_identity, articleId: ART, log: () => {} }).catch(() => null)
+  for (let i = 0; i < 50 && !h.ready(); i++) await new Promise((r) => setTimeout(r, 1))
+  assert.equal(await h.fire('POST', 'http://localhost:3000/library/scripts'), 'continue') // before any stop: app POST allowed
+  assert.equal(await h.fire('POST', SB + 'token?grant_type=password'), 'continue')
+  assert.equal(await h.fire('POST', SB + 'token?grant_type=refresh_token'), 'abort')
+  assert.equal(await h.fire('POST', 'http://localhost:3000/library/scripts'), 'abort') // goal confirm server action
+  assert.equal(await h.fire('POST', 'http://localhost:3000/practice/article/' + ART), 'abort') // submit server action
+  assert.equal(await h.fire('PUT', 'http://localhost:3000/api/x'), 'abort')
+  assert.equal(await h.fire('GET', 'http://localhost:3000/practice'), 'continue')
+  assert.equal(await h.fire('GET', SB + 'user'), 'continue')
+  await p
+})
+test('R3-approval: prospective APPROVED bytes differ only in status, are disclosed by hash, gate-valid, and not activated', () => {
+  const prop = readFileSync(resolve(HERE, 'scope.proposed.json'))
+  const appr = readFileSync(resolve(HERE, 'scope.approved.prospective.json'))
+  const d = JSON.parse(readFileSync(resolve(HERE, 'approval-disclosure.json'), 'utf8'))
+  assert.equal(R.sha256(prop), d.proposed.sha256); assert.equal(R.sha256(appr), d.prospective_approved.sha256); assert.equal(d.prospective_approved.activated, false)
+  assert.equal(JSON.parse(prop.toString('utf8')).status, 'EXTERNAL_DECISION')
+  assert.equal(appr.toString('utf8'), prop.toString('utf8').replace('"status": "EXTERNAL_DECISION"', '"status": "APPROVED"'))
+  assert.equal(R.gate({ execute: true, scopeBytes: appr, approvedSha: d.prospective_approved.sha256, pins, actualPins: actual() }), null)
+  assert.equal(R.gate({ execute: true, scopeBytes: prop, approvedSha: d.proposed.sha256, pins, actualPins: actual() }).stop, 'EXTERNAL_DECISION')
+  const src = readFileSync(resolve(HERE, 'run.mjs'), 'utf8') + readFileSync(resolve(HERE, 'lib/runner.mjs'), 'utf8')
+  assert.ok(!src.includes('scope.approved.prospective.json'))
 })

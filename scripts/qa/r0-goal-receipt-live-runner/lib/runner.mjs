@@ -9,7 +9,7 @@ import { KNOWN_SQL_ERRORS } from '../../r0-article-goal-receipt-preflight/lib/co
 export const CONTRACT = 'CORE3-GOAL-FIXTURE-LIVE-RUNNER-PREP-20261102 v1'
 export const T0509 = Object.freeze({ commit: 'a442f2008ed8fe889efab75fa44902ce30d67fd8', scopeSha256: 'eb89164689a7171c268b2eb7fc9560ab84067a3025ee2dfaba68e18a7e93d4ae' })
 export const ELIGIBLE_ARTICLES = Object.freeze(['267ef969-2a3a-4dc9-b6b7-a85246df543f', '62fd54db-ce5d-479a-b897-f0732c0da664'])
-export const RUNNER_STOPS = Object.freeze({ ...STOPS, NOT_APPROVED: 'EXTERNAL_DECISION', NO_EXECUTE: 'NOT_EXECUTED_DEFAULT' })
+export const RUNNER_STOPS = Object.freeze({ ...STOPS, NOT_APPROVED: 'EXTERNAL_DECISION', NO_EXECUTE: 'NOT_EXECUTED_DEFAULT', BLOCKED_SOURCE: 'BLOCKED_SOURCE' })
 
 /** Real selectors read from the pinned app source (see source-pins.json) — not guessed */
 export const SEL = Object.freeze({
@@ -28,6 +28,8 @@ export const SEL = Object.freeze({
   receiptLink: '[data-testid="article-receipt-link"]',
   receiptReady: '[data-testid="receipt-ready"]',
   receiptNotFound: '[data-testid="receipt-not-found"]',
+  history: '[data-testid="practice-history"]',
+  historyOpen: '[data-testid="practice-history-open"]',
 })
 export const ANALYTICS = Object.freeze([/\/api\/analytics\/event(\?|$)/, /posthog/i])
 
@@ -38,6 +40,10 @@ export function gate({ scopeBytes, approvedSha, pins, actualPins, execute }) {
   if (!execute) return { stop: RUNNER_STOPS.NO_EXECUTE, problems: [] }
   const src = checkSourcePins(pins, actualPins)
   if (src.stop) return src
+  // T-0517: candidate (not-yet-main) login page must match its pin, and the final execution pin must be released
+  const cand = Object.entries(pins?.candidate?.app ?? {}).filter(([p, h]) => actualPins?.candidate?.[p] !== h).map(([p]) => `candidate:${p}`)
+  if (cand.length) return { stop: STOPS.SOURCE, problems: cand }
+  if (pins?.final_execution_pin?.status !== 'PINNED_MAIN' || pins.final_execution_pin.commit !== pins.commit) return { stop: RUNNER_STOPS.BLOCKED_SOURCE, problems: [`final_execution_pin:${pins?.final_execution_pin?.status ?? 'missing'}`] }
   const sc = checkScope({ sha256 }, scopeBytes, approvedSha)
   if (sc.stop) return sc
   let scope
@@ -169,10 +175,18 @@ export async function journey({ pw, baseURL, loadCreds, expectedIdentity, articl
   const offOrigin = []
   const browser = await pw.chromium.launch()
   const blocked = { A: 0, B: 0 }
+  const authHttp = { A: {}, B: {} }
+  const authGate = createAuthGate()
+  const authStop = () => authGate.state().stopped
   const ctxFor = async (who) => {
     const ctx = await browser.newContext({ baseURL, viewport: { width: 1280, height: 900 } })
     await ctx.route('**/*', (r) => {
       const req = r.request()
+      const ak = authCallKey(req.method(), req.url())
+      if (ak) authHttp[who][ak] = (authHttp[who][ak] ?? 0) + 1
+      if (ak && authGate.decide(who, req.method(), ak) === 'abort') return r.abort()
+      // R3: once STOP is latched, every later mutating request (Auth or app, e.g. a server-action POST) is aborted before dispatch
+      if (!ak && authStop() && !READ_METHODS.includes(req.method())) { authGate.blockLater(who, req.method()); return r.abort() }
       if (req.isNavigationRequest() && !sameOrigin(req.url(), baseURL)) { offOrigin.push(who); return r.abort() }
       return ANALYTICS.some((x) => x.test(req.url())) ? (blocked[who]++, r.abort()) : r.continue()
     })
@@ -198,13 +212,16 @@ export async function journey({ pw, baseURL, loadCreds, expectedIdentity, articl
   try {
     const a = await (await ctxFor('A')).newPage()
     const la = await login(a, 'A'); if (la) return { ...la, blocked }
+    if (authStop()) return { ...authStop(), blocked, authHttp }
     log('A_login')
     // B signs in (separate context) and is identity-checked BEFORE the first mutation (goal create)
     const b = await (await ctxFor('B')).newPage()
     const lb = await login(b, 'B'); if (lb) return { ...lb, blocked }
+    if (authStop()) return { ...authStop(), blocked, authHttp }
     log('B_login')
     await a.goto('/library/scripts')
     await a.locator(SEL.goalsSection).first().waitFor()
+    if (authStop()) return { ...authStop(), blocked, authHttp }
     await a.getByRole(SEL.goalDraft.role, { name: SEL.goalDraft.name }).click()
     await a.getByRole(SEL.goalConfirmGroup.role, { name: SEL.goalConfirmGroup.name }).getByRole(SEL.goalConfirm.role, { name: SEL.goalConfirm.name }).click()
     log('A_goal_create_clicked_once')
@@ -219,6 +236,7 @@ export async function journey({ pw, baseURL, loadCreds, expectedIdentity, articl
     await a.locator(`${SEL.pickerRadios}[value="${g.value}"]`).check()
     await a.locator(SEL.pickerStart).click(); log('A_goal_selected')
     await a.getByRole(SEL.choiceGroup.role, { name: SEL.choiceGroup.name }).getByRole('radio').first().click()
+    if (authStop()) return { ...authStop(), blocked, authHttp }
     await a.getByRole(SEL.submit.role, { name: SEL.submit.name }).click(); log('A_submitted_once')
     const link = a.locator(SEL.receiptLink)
     try { await link.waitFor({ timeout: 30_000 }) } catch { return { stop: classifyError(await a.locator('[role="alert"],[role="status"]').allInnerTexts().catch(() => [])), problems: ['no_receipt_link'], blocked } }
@@ -230,6 +248,9 @@ export async function journey({ pw, baseURL, loadCreds, expectedIdentity, articl
     await a.locator(SEL.receiptReady).waitFor(); log('A_receipt_ready')
     await a.reload()
     await a.locator(SEL.receiptReady).waitFor(); log('A_receipt_ready_after_reload')
+    const re = await reenterFromHistory(a, attemptId, baseURL)
+    if (re.stop) return { ...re, blocked }
+    log('A_history_reentry_same_receipt')
 
     await b.goto(`/practice/receipt/${attemptId}`)
     const bState = (await b.locator(SEL.receiptNotFound).count()) === 1 && (await b.locator(SEL.receiptReady).count()) === 0 ? 'not_found' : 'visible_or_other'
@@ -237,7 +258,8 @@ export async function journey({ pw, baseURL, loadCreds, expectedIdentity, articl
     if (iso.stop) return { ...iso, blocked }
     log('B_denied')
     if (offOrigin.length) return { stop: STOPS.SCOPE, problems: ['navigation_off_origin'], blocked }
-    return { stop: null, problems: [], attemptId, goal: { goalId: g.goalId, revision: 1 }, blocked }
+    if (authStop()) return { ...authStop(), blocked, authHttp }
+    return { stop: null, problems: [], authHttp, attemptId, goal: { goalId: g.goalId, revision: 1 }, blocked }
   } finally {
     await browser.close()
   }
@@ -254,7 +276,90 @@ export function preExecute({ scopeBytes, approvedSha, pins, actualPins, baseURL,
   const scope = JSON.parse(Buffer.from(scopeBytes).toString('utf8'))
   const o = checkOrigin(scope, baseURL)
   if (o.stop) return o
+  if (!scope.material?.chosen_article || articleId !== scope.material.chosen_article) return { stop: STOPS.MATERIAL, problems: ['not_the_one_scoped_material'] }
   const pf = checkPreflight(scope, sha256(scopeBytes), preflight, { now, articleId, sourceCommit: pins.commit })
   if (pf.stop) return pf
   return claimOneUse(fs, markerPath, JSON.stringify({ scope_sha256: sha256(scopeBytes), claimed_at: new Date(now).toISOString() }) + '\n')
+}
+
+/** T-0517: classify an Auth HTTP call by method + path/grant only (no body, no token) */
+export function authCallKey(method, url) {
+  let u
+  try { u = new URL(url) } catch { return null }
+  if (!u.pathname.startsWith('/auth/v1/')) return null
+  const p = u.pathname.slice('/auth/v1/'.length)
+  if (p === 'token') return method + ' token?grant_type=' + (u.searchParams.get('grant_type') ?? '')
+  if (p === 'logout') return method + ' logout?scope=' + (u.searchParams.get('scope') ?? '')
+  return method + ' ' + p
+}
+/**
+ * Exact per-account Auth HTTP check against scope.auth_http_budget. outcome 'success' | 'failure' per account.
+ * Refresh-token calls are counted and reported, never assumed 0, and never part of PASS.
+ */
+export const READ_ONLY_AUTH = Object.freeze(['GET user'])
+export function checkAuthHttp(budget, outcome, observed) {
+  // T-0517 R5: only state-changing Auth calls are exact (incl. refresh_token and logout: not granted unless listed).
+  // Read-only GET user is observed and reported per account, never capped (other normal pages also call getUser).
+  const problems = [], refresh = {}, readOnly = {}
+  for (const who of ['A', 'B']) {
+    const want0 = budget?.[outcome?.[who]]
+    if (!want0) return { stop: STOPS.BUDGET_UNKNOWN, problems: ['auth_budget_or_outcome_missing:' + who] }
+    const want = Object.fromEntries(Object.entries(want0).filter(([k]) => !READ_ONLY_AUTH.includes(k)))
+    const got = { ...(observed?.[who] ?? {}) }
+    refresh[who] = got['POST token?grant_type=refresh_token'] ?? 0
+    readOnly[who] = Object.fromEntries(READ_ONLY_AUTH.map((k) => [k, got[k] ?? 0]))
+    for (const k of READ_ONLY_AUTH) delete got[k]
+    for (const k of new Set([...Object.keys(want), ...Object.keys(got)])) if ((got[k] ?? 0) !== (want[k] ?? 0)) problems.push(who + '.' + k + ':' + (got[k] ?? 0) + '!=' + (want[k] ?? 0))
+  }
+  return problems.length ? { stop: STOPS.BUDGET_EXCEEDED, problems, refresh, readOnly } : { stop: null, problems: [], refresh, readOnly }
+}
+
+/**
+ * T-0517 R4 — read-only re-entry: /practice -> own history (T-0508 PracticeAttemptHistory) -> the SAME receipt.
+ * Exactly one history link must point at /practice/receipt/<attemptId>; it is opened by click (normal navigation), and the
+ * receipt must render ready at that same path. Reads only; any other state stops (no retry, no other link, no guessed id).
+ */
+export async function reenterFromHistory(page, attemptId, baseURL) {
+  await page.goto('/practice')
+  const sec = page.locator(SEL.history)
+  await sec.waitFor()
+  const state = await sec.getAttribute('data-state')
+  if (state !== 'ok') return { stop: STOPS.JOURNEY, problems: ['history_state:' + state] } // readPracticeAttemptHistory states: ok | signed_out | unavailable
+  const href = '/practice/receipt/' + attemptId
+  const link = page.locator(SEL.historyOpen + '[href="' + href + '"]')
+  const n = await link.count()
+  if (n !== 1) return { stop: STOPS.JOURNEY, problems: ['history_links_to_attempt:' + n] }
+  await link.click()
+  await page.locator(SEL.receiptReady).waitFor()
+  const at = new URL(page.url())
+  if (!sameOrigin(at.href, baseURL) || at.pathname !== href) return { stop: STOPS.JOURNEY, problems: ['history_reentry_other_receipt'] }
+  return { stop: null, problems: [] }
+}
+
+/**
+ * T-0517 R6 — enforce the mutating Auth budget BEFORE network dispatch (called from the existing ctx.route).
+ * Allowed through: the first password POST per account; at most one attempt-local logout?scope=local per account, only
+ * after that account's own login (the app's failure cleanup); every read-only GET (e.g. extra GET /auth/v1/user from
+ * normal pages). Everything else that can change Auth state — a second password POST, any refresh_token, a global or
+ * second logout, any other non-GET /auth/v1 call — is aborted and latches STOP; after the latch every mutating Auth
+ * request is aborted. Pure state machine: no SDK/config change.
+ */
+export const READ_METHODS = Object.freeze(['GET', 'HEAD', 'OPTIONS'])
+export function createAuthGate() {
+  const st = { stopped: null, logins: { A: 0, B: 0 }, logouts: { A: 0, B: 0 }, aborted: [] }
+  const latch = (who, key, why) => { st.aborted.push(who + ':' + key); if (!st.stopped) st.stopped = { stop: STOPS.BUDGET_EXCEEDED, problems: ['auth_blocked_before_dispatch:' + who + ':' + why] }; return 'abort' }
+  return {
+    decide(who, method, key) {
+      if (!key) return 'continue'
+      if (method === 'GET') return 'continue' // read-only (observed, reported)
+      if (st.stopped) { st.aborted.push(who + ':' + key); return 'abort' }
+      if (key === 'POST token?grant_type=password') return st.logins[who]++ === 0 ? 'continue' : latch(who, key, 'second_password_login')
+      if (key === 'POST logout?scope=local') return st.logins[who] === 1 && st.logouts[who]++ === 0 ? 'continue' : latch(who, key, 'unscoped_local_logout')
+      if (key === 'POST token?grant_type=refresh_token') return latch(who, key, 'refresh_not_granted')
+      if (key.startsWith('POST logout')) return latch(who, key, 'global_logout')
+      return latch(who, key, 'mutating_auth_not_granted')
+    },
+    blockLater(who, method) { st.aborted.push(who + ':app ' + method) },
+    state: () => ({ stopped: st.stopped, logins: { ...st.logins }, logouts: { ...st.logouts }, aborted: [...st.aborted] }),
+  }
 }

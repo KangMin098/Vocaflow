@@ -1,0 +1,15 @@
+✔ default CLI plan performs no live work and exits 0 (166.2909ms)
+✔ execute CLI refuses the shipped EXTERNAL_DECISION scope (exit 2), even with its exact sha (2920.4564ms)
+✔ T-0517: all pins are main 6d95d7dfe bytes; login page is the merged T-0513 version (67.7605ms)
+✔ R6 gate: first login and extra GET user continue; refresh and second password are aborted before dispatch (1.0149ms)
+✔ R6 gate: STOP latch blocks every later mutation (even an otherwise allowed first login); reads still continue (0.4102ms)
+✔ R6 gate: only attempt-local logout after own login passes; global, pre-login or second logout aborts (0.3872ms)
+✔ R6 route: the journey context route aborts refresh / second password before continue; first login + extra GET continue (8.9515ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3496.7179

@@ -1,0 +1,17 @@
+✔ T-0517: all pins are main 6d95d7dfe bytes; login page is the merged T-0513 version (260.2669ms)
+✔ T-0517: a later source change breaks pins → STOP_SOURCE_MISMATCH; unbound final pin → BLOCKED_SOURCE (16790.6088ms)
+✔ T-0517: pinned login source has the paths the budget assumes (setSession success, scope:local attempt cleanup) (200.2494ms)
+✔ T-0517: authCallKey classifies by method + path/grant only (0.9419ms)
+✔ T-0517 R5: mutating Auth exact (one password login, logout only on failure, no refresh grant); GET user observed (1.7116ms)
+✔ T-0517 R5 counterexample: extra read-only GET user from /library/scripts is reported, not a stop and not capped at 1 (497.0862ms)
+✔ T-0517: one material with separate metadata / rights / passage-key sections (4276.1497ms)
+✔ R4: minimal unused budget is exact and limitations deny a full PASS (3.9273ms)
+✔ R3-approval: prospective APPROVED bytes differ only in status, are disclosed by hash, gate-valid, and not activated (12480.134ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 35181.9013

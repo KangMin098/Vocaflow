@@ -1,0 +1,17 @@
+{
+  "$comment": "Disclosure for the one-shot user approval (T-0517). NOT an approval and NOT activated: the runner reads only scope.proposed.json. The prospective file differs from the proposed file ONLY in the status value. If the user approves, the operator replaces scope.proposed.json with exactly the prospective bytes and passes the APPROVED sha to execute; no other byte may change.",
+  "proposed": {
+    "file": "scope.proposed.json",
+    "status": "EXTERNAL_DECISION",
+    "sha256": "012b94e0af4ca04fcbe018febedf6a19fe6d2f512fdc4aac82d4fa8314fd7010",
+    "bytes": 19264
+  },
+  "prospective_approved": {
+    "file": "scope.approved.prospective.json",
+    "status": "APPROVED",
+    "sha256": "b54b8cb626466f5db0895061c22c530263472f1a9e6378c7b29c59b162cfd47f",
+    "bytes": 19255,
+    "activated": false
+  },
+  "diff": "only line: \"status\": \"EXTERNAL_DECISION\" -> \"status\": \"APPROVED\""
+}

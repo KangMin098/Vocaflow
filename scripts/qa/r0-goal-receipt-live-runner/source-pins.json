@@ -1,24 +1,30 @@
 {
-  "$comment": "T-0514 source pins: sha256 of git show <commit>:<path>. Any mismatch at run time = STOP.",
-  "commit": "9384c0d92e3ba07b119c22e36dae4a6d17131375",
+  "$comment": "T-0517 R6: baseline = main 6d95d7dfe (T-0442, T-0467 merged; pinned bytes changed vs c7750af81: none). sha256 of git show <commit>:<path>. Any later app change breaks these pins => refresh affected bytes, new scope sha and fresh approval before any run.",
+  "commit": "6d95d7dfe0ba9378a251fbcb1ee0ff81d01fdad1",
   "app": {
+    "apps/web/src/app/(auth)/login/page.tsx": "87b4f722d0842f37cd6cb1a0737d9c1291a61b57c3a82d16300d7ce3dae0abe1",
+    "apps/web/src/app/(main)/layout.tsx": "ab27f6bfb7fc0e4fb6b12c7fcda100e745d16843b852c7de29892886c1270fd8",
     "apps/web/src/app/(main)/library/scripts/actions.ts": "7cf188f0f3b69396d3d92104ed9e9c48db0fdbe6245d0d7261de139c12566f43",
     "apps/web/src/app/(main)/library/scripts/page.tsx": "36a1470d8f9d494544e18a40f60e78fe4e6e32b31e57102f25473c3d6139eb6c",
+    "apps/web/src/app/(main)/practice/PracticeAttemptHistory.tsx": "c3313679ef4f03091665ece6bbcd7d3670ea1f8c9d23c991e41ddb7c756abc1c",
+    "apps/web/src/app/(main)/practice/article/[articleId]/page.tsx": "e093389f4901fb0a31f3fe9a09735b23277ba7a32fae7d271863a29b465f418f",
+    "apps/web/src/app/(main)/practice/page.tsx": "e54aa8b03877f2652e5cebf230acd7296f689cf881562a480336d912a3dd6cd3",
+    "apps/web/src/app/(main)/practice/receipt/[attemptId]/ReceiptViewerGate.tsx": "6c53384bbc916f1b414e77341de87a6ea6d1562568508a562f099c456de35573",
+    "apps/web/src/app/(main)/practice/receipt/[attemptId]/page.tsx": "82a379c262c5fe7c12c430f1a232e66bba80e5e3f2da1a2638cc9973d63aa785",
+    "apps/web/src/components/layout/ScreenViewTracker.tsx": "942f679069cc17ce5f0d25cf1b526618367c2b1fd37ff863a47f8d79c3566013",
     "apps/web/src/components/library/browse/SavedReadingGoals.tsx": "d6d8e7c6776ac832d36904e87902581dc2c01f675df0a2fd5fea044a47b193fd",
     "apps/web/src/components/library/browse/SavedReadingGoalsEntry.tsx": "00c9d1ef2bd43978b89724e4779dc3cf9b06349b951b19908b710939ef8d5f3d",
-    "apps/web/src/lib/learner/reading-goals/controller.ts": "79a65abd4a4930bad290f2cf70e9c3c11c8320af559244f2fa545e8941bb1a3f",
-    "apps/web/src/lib/learner/reading-goals/types.ts": "cf81f01b58296d0cd030e926d53c1cf666bbe3683fdf34000ad262f8fd1b0638",
-    "apps/web/src/lib/learner/reading-goal-repository.server.ts": "a793a3cbafc8ca12da3f15d31c109a15e4eac037a444a8a2755fdfaaa28dc7cd",
-    "apps/web/src/app/(main)/practice/article/[articleId]/page.tsx": "e093389f4901fb0a31f3fe9a09735b23277ba7a32fae7d271863a29b465f418f",
+    "apps/web/src/components/library/browse/ScriptsBrowser.tsx": "1c5ce12ce81b7134e151d98205c87631c3b74f1f29c210d9d2d7f728bb5250f8",
     "apps/web/src/components/practice/ArticlePracticeBridge.tsx": "f3af015059108d6ea1ba9526e1f8e1a6ba68923552ebf40c31a0e475403b78dd",
-    "apps/web/src/components/practice/DcpPlayer.tsx": "58e6f27280c16e922de21c56d6dc683b535d7d3edf97bc83f2aec1c704ce3c66",
     "apps/web/src/components/practice/DcpItems.tsx": "2515d62447665f603d27347313689193feec42723eb58e9d00c2aa4a9b4ae63c",
+    "apps/web/src/components/practice/DcpPlayer.tsx": "58e6f27280c16e922de21c56d6dc683b535d7d3edf97bc83f2aec1c704ce3c66",
+    "apps/web/src/hooks/useUserVLevel.ts": "c51b7d66b279b295f42cf89457aef8683c68b2ba8bad4e3c470cac5415520643",
     "apps/web/src/lib/learner/article-practice-actions.ts": "1b6095728000c44cdd4913fe8a58140f694637eca88b1a238ef27156cc3ad0c4",
-    "apps/web/src/app/(main)/practice/receipt/[attemptId]/page.tsx": "82a379c262c5fe7c12c430f1a232e66bba80e5e3f2da1a2638cc9973d63aa785",
-    "apps/web/src/app/(main)/practice/receipt/[attemptId]/ReceiptViewerGate.tsx": "6c53384bbc916f1b414e77341de87a6ea6d1562568508a562f099c456de35573",
-    "apps/web/src/app/(auth)/login/page.tsx": "7e678416af16c3ab4e932b3d457df12c70f9aec674dbe66f2ac55a471afbfdca",
-    "apps/web/src/app/(main)/layout.tsx": "ab27f6bfb7fc0e4fb6b12c7fcda100e745d16843b852c7de29892886c1270fd8",
-    "apps/web/src/components/layout/ScreenViewTracker.tsx": "942f679069cc17ce5f0d25cf1b526618367c2b1fd37ff863a47f8d79c3566013"
+    "apps/web/src/lib/learner/dcp-actions.ts": "44f2a8502f0e1faf38a289272a1a5d84edcd797eb47376db218753c1845bd7b7",
+    "apps/web/src/lib/learner/practice-attempt-history.server.ts": "baa350198d2a141ce3b16145a67403eb3e27c0a78a904494c6e6399744b8150b",
+    "apps/web/src/lib/learner/reading-goal-repository.server.ts": "a793a3cbafc8ca12da3f15d31c109a15e4eac037a444a8a2755fdfaaa28dc7cd",
+    "apps/web/src/lib/learner/reading-goals/controller.ts": "79a65abd4a4930bad290f2cf70e9c3c11c8320af559244f2fa545e8941bb1a3f",
+    "apps/web/src/lib/learner/reading-goals/types.ts": "cf81f01b58296d0cd030e926d53c1cf666bbe3683fdf34000ad262f8fd1b0638"
   },
   "reused_offline": {
     "scripts/qa/r0-goal-receipt-live/scope.proposed.json": "eb89164689a7171c268b2eb7fc9560ab84067a3025ee2dfaba68e18a7e93d4ae",
@@ -27,6 +33,10 @@
     "scripts/qa/r0-article-goal-receipt-preflight/lib/collector.mjs": "db2ab6348a30ddff71f15d773c941cfc356970ae2daa65cc5a6458f82e17de10",
     "scripts/qa/r0-article-goal-receipt-preflight/lib/pins.mjs": "341b636ad144ea4247b06a05df94741d68b66b33ff71d1e4e6108cf141be1b89",
     "apps/web/tests/e2e/utils/auth.ts": "ec1a7dde1b1418781c059ff0d6a94a4642b025bb8e7fffa92138f5e6f3576df0"
+  },
+  "final_execution_pin": {
+    "status": "PINNED_MAIN",
+    "commit": "6d95d7dfe0ba9378a251fbcb1ee0ff81d01fdad1"
   },
   "t0509": {
     "commit": "a442f2008ed8fe889efab75fa44902ce30d67fd8",
