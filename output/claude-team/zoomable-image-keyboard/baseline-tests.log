@@ -1,0 +1,143 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+◇ injected env (0) from ..\..\.env.local // tip: ◈ secrets for agents [www.dotenvx.com]
+◇ injected env (0) from .env.local // tip: ◈ secrets for agents [www.dotenvx.com]
+
+[7m[1m[36m RUN [39m[22m[27m [36mv1.6.1[39m [90mD:/workspace/vocaflow-zoomable-image/apps/web[39m
+
+ [33m❯[39m src/components/ui/__tests__/zoomable-image-keyboard.test.tsx [2m ([22m[2m8 tests[22m [2m|[22m [31m7 failed[39m[2m)[22m[33m 4217[2mms[22m[39m
+[31m   [33m❯[31m src/components/ui/__tests__/zoomable-image-keyboard.test.tsx[2m > [22m키보드로 연다 · 초점을 잃지 않는다[2m > [22m(a) Tab 으로 썸네일에 닿는다(이름 있는 버튼 역할)[39m
+[31m     → expected false to be true // Object.is equality[39m
+[31m   [33m❯[31m src/components/ui/__tests__/zoomable-image-keyboard.test.tsx[2m > [22m키보드로 연다 · 초점을 잃지 않는다[2m > [22m(b) Enter 로 열린다 · Space 로도 열린다[39m
+[31m     → expected false to be true // Object.is equality[39m
+[31m   [33m❯[31m src/components/ui/__tests__/zoomable-image-keyboard.test.tsx[2m > [22m키보드로 연다 · 초점을 잃지 않는다[2m > [22m(c) 열리면 초점이 닫기 버튼 · Tab 이 뒤 화면으로 새지 않는다[39m
+[31m     → expected { tag: 'BODY', label: null, id: '' } to match object { tag: 'BUTTON', label: '닫기' }
+(1 matching property omitted from actual)[39m
+[31m   [33m❯[31m src/components/ui/__tests__/zoomable-image-keyboard.test.tsx[2m > [22m키보드로 연다 · 초점을 잃지 않는다[2m > [22m(d) 닫기 버튼 ≥ 44×44[39m
+[31m     → expected 40 to be greater than or equal to 44[39m
+[31m   [33m❯[31m src/components/ui/__tests__/zoomable-image-keyboard.test.tsx[2m > [22m키보드로 연다 · 초점을 잃지 않는다[2m > [22m(e) Esc 로 닫히고 초점이 썸네일로 돌아온다 · 닫기 버튼도 같다[39m
+[31m     → expected false to be true // Object.is equality[39m
+[31m   [33m❯[31m src/components/ui/__tests__/zoomable-image-keyboard.test.tsx[2m > [22m(g) PC 1280 · 1440 — 실제 앱 CSS[2m > [22m1280px: 썸네일 · 닫기 초점 링 보임 · 가로 넘침 0 · 페이지 오류 0[39m
+[31m     → expected false to be true // Object.is equality[39m
+[31m   [33m❯[31m src/components/ui/__tests__/zoomable-image-keyboard.test.tsx[2m > [22m(g) PC 1280 · 1440 — 실제 앱 CSS[2m > [22m1440px: 썸네일 · 닫기 초점 링 보임 · 가로 넘침 0 · 페이지 오류 0[39m
+[31m     → expected false to be true // Object.is equality[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[1m[7m Failed Tests 7 [27m[22m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/components/ui/__tests__/zoomable-image-keyboard.test.tsx[2m > [22m키보드로 연다 · 초점을 잃지 않는다[2m > [22m(a) Tab 으로 썸네일에 닿는다(이름 있는 버튼 역할)
+[31m[1mAssertionError[22m: expected false to be true // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- true[39m
+[31m+ false[39m
+
+[36m [2m❯[22m src/components/ui/__tests__/zoomable-image-keyboard.test.tsx:[2m110:32[22m[39m
+    [90m108| [39m[34mdescribe[39m([32m'키보드로 연다 · 초점을 잃지 않는다'[39m[33m,[39m () [33m=>[39m {
+    [90m109| [39m  [34mit[39m([32m'(a) Tab 으로 썸네일에 닿는다(이름 있는 버튼 역할)'[39m[33m,[39m [35masync[39m () [33m=>[39m {
+    [90m110| [39m    [34mexpect[39m([35mawait[39m [34mtabToThumb[39m())[33m.[39m[34mtoBe[39m([35mtrue[39m)
+    [90m   | [39m                               [31m^[39m
+    [90m111| [39m    [34mexpect[39m([35mawait[39m [34mthumb[39m()[33m.[39m[34mgetAttribute[39m([32m'role'[39m))[33m.[39m[34mtoBe[39m([32m'button'[39m)
+    [90m112| [39m    [34mexpect[39m([35mawait[39m [34mthumb[39m()[33m.[39m[34mgetAttribute[39m([32m'aria-label'[39m))[33m.[39m[34mtoBe[39m([32m'항구의 등불[39m…
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/7]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/components/ui/__tests__/zoomable-image-keyboard.test.tsx[2m > [22m키보드로 연다 · 초점을 잃지 않는다[2m > [22m(b) Enter 로 열린다 · Space 로도 열린다
+[31m[1mAssertionError[22m: expected false to be true // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- true[39m
+[31m+ false[39m
+
+[36m [2m❯[22m src/components/ui/__tests__/zoomable-image-keyboard.test.tsx:[2m116:32[22m[39m
+    [90m114| [39m
+    [90m115| [39m  [34mit[39m([32m'(b) Enter 로 열린다 · Space 로도 열린다'[39m[33m,[39m [35masync[39m () [33m=>[39m {
+    [90m116| [39m    [34mexpect[39m([35mawait[39m [34mtabToThumb[39m())[33m.[39m[34mtoBe[39m([35mtrue[39m)
+    [90m   | [39m                               [31m^[39m
+    [90m117| [39m    [35mawait[39m page[33m.[39mkeyboard[33m.[39m[34mpress[39m([32m'Enter'[39m)
+    [90m118| [39m    [34mexpect[39m([35mawait[39m [34mdialog[39m()[33m.[39m[34mcount[39m())[33m.[39m[34mtoBe[39m([34m1[39m)
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/7]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/components/ui/__tests__/zoomable-image-keyboard.test.tsx[2m > [22m키보드로 연다 · 초점을 잃지 않는다[2m > [22m(c) 열리면 초점이 닫기 버튼 · Tab 이 뒤 화면으로 새지 않는다
+[31m[1mAssertionError[22m: expected { tag: 'BODY', label: null, id: '' } to match object { tag: 'BUTTON', label: '닫기' }
+(1 matching property omitted from actual)[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  Object {[22m
+[32m-   "label": "닫기",[39m
+[32m-   "tag": "BUTTON",[39m
+[31m+   "label": null,[39m
+[31m+   "tag": "BODY",[39m
+[2m  }[22m
+
+[36m [2m❯[22m src/components/ui/__tests__/zoomable-image-keyboard.test.tsx:[2m129:28[22m[39m
+    [90m127| [39m    [35mawait[39m [34mthumb[39m()[33m.[39m[34mfocus[39m()
+    [90m128| [39m    [35mawait[39m page[33m.[39mkeyboard[33m.[39m[34mpress[39m([32m'Enter'[39m)
+    [90m129| [39m    [34mexpect[39m([35mawait[39m [34mactive[39m())[33m.[39m[34mtoMatchObject[39m({ tag[33m:[39m [32m'BUTTON'[39m[33m,[39m label[33m:[39m [32m'닫기[39m…
+    [90m   | [39m                           [31m^[39m
+    [90m130| [39m    [35mawait[39m page[33m.[39mkeyboard[33m.[39m[34mpress[39m([32m'Tab'[39m)
+    [90m131| [39m    [34mexpect[39m([35mawait[39m [34mactive[39m())[33m.[39m[34mtoMatchObject[39m({ tag[33m:[39m [32m'BUTTON'[39m[33m,[39m label[33m:[39m [32m'닫기[39m…
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/7]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/components/ui/__tests__/zoomable-image-keyboard.test.tsx[2m > [22m키보드로 연다 · 초점을 잃지 않는다[2m > [22m(d) 닫기 버튼 ≥ 44×44
+[31m[1mAssertionError[22m: expected 40 to be greater than or equal to 44[39m
+[36m [2m❯[22m src/components/ui/__tests__/zoomable-image-keyboard.test.tsx:[2m139:17[22m[39m
+    [90m137| [39m    [35mawait[39m [34mthumb[39m()[33m.[39m[34mclick[39m()
+    [90m138| [39m    [35mconst[39m r [33m=[39m [35mawait[39m page[33m.[39m[34mgetByRole[39m([32m'button'[39m[33m,[39m { name[33m:[39m [32m'닫기'[39m })[33m.[39m[34mevaluat[39m…
+    [90m139| [39m    [34mexpect[39m(r[33m.[39mw)[33m.[39m[34mtoBeGreaterThanOrEqual[39m([34m44[39m)
+    [90m   | [39m                [31m^[39m
+    [90m140| [39m    [34mexpect[39m(r[33m.[39mh)[33m.[39m[34mtoBeGreaterThanOrEqual[39m([34m44[39m)
+    [90m141| [39m  })
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/7]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/components/ui/__tests__/zoomable-image-keyboard.test.tsx[2m > [22m키보드로 연다 · 초점을 잃지 않는다[2m > [22m(e) Esc 로 닫히고 초점이 썸네일로 돌아온다 · 닫기 버튼도 같다
+[31m[1mAssertionError[22m: expected false to be true // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- true[39m
+[31m+ false[39m
+
+[36m [2m❯[22m src/components/ui/__tests__/zoomable-image-keyboard.test.tsx:[2m148:75[22m[39m
+    [90m146| [39m    [35mawait[39m page[33m.[39mkeyboard[33m.[39m[34mpress[39m([32m'Escape'[39m)
+    [90m147| [39m    [34mexpect[39m([35mawait[39m [34mdialog[39m()[33m.[39m[34mcount[39m())[33m.[39m[34mtoBe[39m([34m0[39m)
+    [90m148| [39m    [34mexpect[39m([35mawait[39m [34mthumb[39m()[33m.[39m[34mevaluate[39m((el) [33m=>[39m el [33m===[39m document[33m.[39mactiveElemen…
+    [90m   | [39m                                                                          [31m^[39m
+    [90m149| [39m    [35mawait[39m page[33m.[39mkeyboard[33m.[39m[34mpress[39m([32m'Enter'[39m)
+    [90m150| [39m    [35mawait[39m page[33m.[39mkeyboard[33m.[39m[34mpress[39m([32m'Enter'[39m) [90m// 초점이 닫기 버튼 → Enter 로 [39m…
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/7]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/components/ui/__tests__/zoomable-image-keyboard.test.tsx[2m > [22m(g) PC 1280 · 1440 — 실제 앱 CSS[2m > [22m1280px: 썸네일 · 닫기 초점 링 보임 · 가로 넘침 0 · 페이지 오류 0
+[31m[1m[7m FAIL [27m[22m[39m src/components/ui/__tests__/zoomable-image-keyboard.test.tsx[2m > [22m(g) PC 1280 · 1440 — 실제 앱 CSS[2m > [22m1440px: 썸네일 · 닫기 초점 링 보임 · 가로 넘침 0 · 페이지 오류 0
+[31m[1mAssertionError[22m: expected false to be true // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- true[39m
+[31m+ false[39m
+
+[36m [2m❯[22m src/components/ui/__tests__/zoomable-image-keyboard.test.tsx:[2m185:21[22m[39m
+    [90m183| [39m    [35mconst[39m m [33m=[39m { reached[33m,[39m ring[33m,[39m open[33m,[39m close[33m,[39m ov1[33m,[39m ov2[33m,[39m errors[33m:[39m [[33m...[39merro…
+    [90m184| [39m    [35mif[39m ([33mSHOTS[39m) fs[33m.[39m[34mwriteFileSync[39m([34mresolve[39m([33mSHOTS[39m[33m,[39m [32m`measure-[39m[36m${[39m[33mLABEL[39m[36m}[39m[32m-[39m[36m${[39mwid…
+    [90m185| [39m    [34mexpect[39m(reached)[33m.[39m[34mtoBe[39m([35mtrue[39m)
+    [90m   | [39m                    [31m^[39m
+    [90m186| [39m    [34mexpect[39m(ring[33m.[39mstyle)[33m.[39mnot[33m.[39m[34mtoBe[39m([32m'none'[39m)
+    [90m187| [39m    [34mexpect[39m([34mparseFloat[39m(ring[33m.[39mwidth))[33m.[39m[34mtoBeGreaterThan[39m([34m0[39m)
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/7]⎯[22m[39m
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m7 failed[39m[22m[2m | [22m[1m[32m1 passed[39m[22m[90m (8)[39m
+[2m   Start at [22m 18:04:19
+[2m   Duration [22m 6.37s[2m (transform 71ms, setup 0ms, collect 740ms, tests 4.22s, environment 0ms, prepare 274ms)[22m
+
