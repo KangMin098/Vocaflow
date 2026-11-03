@@ -1,0 +1,394 @@
+{
+  "origin": "file://",
+  "source": "8f1c2711 (worktree HEAD, unmodified)",
+  "checks": {
+    "sequence_a_retry_then_b": [
+      {
+        "ok": true,
+        "d": {
+          "width": 1280,
+          "a1": {
+            "open": true,
+            "title": "세트 A · 항구 단어",
+            "loading": false,
+            "aWords": 3,
+            "bWords": 0,
+            "error": false,
+            "reads": 3
+          },
+          "b1": {
+            "open": true,
+            "title": "세트 B · 숲 단어",
+            "loading": false,
+            "aWords": 0,
+            "bWords": 3,
+            "error": false,
+            "reads": 5
+          }
+        }
+      },
+      {
+        "ok": true,
+        "d": {
+          "width": 1440,
+          "a1": {
+            "open": true,
+            "title": "세트 A · 항구 단어",
+            "loading": false,
+            "aWords": 3,
+            "bWords": 0,
+            "error": false,
+            "reads": 3
+          },
+          "b1": {
+            "open": true,
+            "title": "세트 B · 숲 단어",
+            "loading": false,
+            "aWords": 0,
+            "bWords": 3,
+            "error": false,
+            "reads": 5
+          }
+        }
+      }
+    ],
+    "reopen_a_loading_under_a_title": [
+      {
+        "ok": true,
+        "d": {
+          "width": 1280,
+          "loading": {
+            "open": true,
+            "title": "세트 A · 항구 단어",
+            "loading": true,
+            "aWords": 0,
+            "bWords": 0,
+            "error": false,
+            "reads": 6
+          }
+        }
+      },
+      {
+        "ok": true,
+        "d": {
+          "width": 1440,
+          "loading": {
+            "open": true,
+            "title": "세트 A · 항구 단어",
+            "loading": true,
+            "aWords": 0,
+            "bWords": 0,
+            "error": false,
+            "reads": 6
+          }
+        }
+      }
+    ],
+    "reopen_a_then_a_words": [
+      {
+        "ok": true,
+        "d": {
+          "width": 1280,
+          "done": {
+            "open": true,
+            "title": "세트 A · 항구 단어",
+            "loading": false,
+            "aWords": 3,
+            "bWords": 0,
+            "error": false,
+            "reads": 7
+          }
+        }
+      },
+      {
+        "ok": true,
+        "d": {
+          "width": 1440,
+          "done": {
+            "open": true,
+            "title": "세트 A · 항구 단어",
+            "loading": false,
+            "aWords": 3,
+            "bWords": 0,
+            "error": false,
+            "reads": 7
+          }
+        }
+      }
+    ],
+    "visible_focus": [
+      {
+        "ok": true,
+        "d": {
+          "width": 1280,
+          "ring": {
+            "label": "닫기",
+            "outline": "solid 2px",
+            "shadow": false,
+            "h": 44
+          }
+        }
+      },
+      {
+        "ok": true,
+        "d": {
+          "width": 1440,
+          "ring": {
+            "label": "닫기",
+            "outline": "solid 2px",
+            "shadow": false,
+            "h": 44
+          }
+        }
+      }
+    ],
+    "targets_44": [
+      {
+        "ok": true,
+        "d": {
+          "width": 1280,
+          "smallLoading": [],
+          "smallDone": []
+        }
+      },
+      {
+        "ok": true,
+        "d": {
+          "width": 1440,
+          "smallLoading": [],
+          "smallDone": []
+        }
+      }
+    ],
+    "no_overflow": [
+      {
+        "ok": true,
+        "d": {
+          "width": 1280,
+          "loading": [
+            1280,
+            1280
+          ],
+          "done": [
+            1280,
+            1280
+          ]
+        }
+      },
+      {
+        "ok": true,
+        "d": {
+          "width": 1440,
+          "loading": [
+            1440,
+            1440
+          ],
+          "done": [
+            1440,
+            1440
+          ]
+        }
+      }
+    ],
+    "zero_page_errors": [
+      {
+        "ok": true,
+        "d": {
+          "width": 1280,
+          "errors": []
+        }
+      },
+      {
+        "ok": true,
+        "d": {
+          "width": 1440,
+          "errors": []
+        }
+      }
+    ],
+    "no_external_requests": [
+      {
+        "ok": true,
+        "d": {
+          "width": 1280,
+          "external": []
+        }
+      },
+      {
+        "ok": true,
+        "d": {
+          "width": 1440,
+          "external": []
+        }
+      }
+    ]
+  },
+  "widths": {
+    "1280": {
+      "a1": {
+        "open": true,
+        "title": "세트 A · 항구 단어",
+        "loading": false,
+        "aWords": 3,
+        "bWords": 0,
+        "error": false,
+        "reads": 3
+      },
+      "b1": {
+        "open": true,
+        "title": "세트 B · 숲 단어",
+        "loading": false,
+        "aWords": 0,
+        "bWords": 3,
+        "error": false,
+        "reads": 5
+      },
+      "loading": {
+        "open": true,
+        "title": "세트 A · 항구 단어",
+        "loading": true,
+        "aWords": 0,
+        "bWords": 0,
+        "error": false,
+        "reads": 6
+      },
+      "done": {
+        "open": true,
+        "title": "세트 A · 항구 단어",
+        "loading": false,
+        "aWords": 3,
+        "bWords": 0,
+        "error": false,
+        "reads": 7
+      },
+      "ring": {
+        "label": "닫기",
+        "outline": "solid 2px",
+        "shadow": false,
+        "h": 44
+      },
+      "targetsDone": [
+        {
+          "label": "닫기",
+          "h": 44,
+          "w": 44,
+          "hit44": true
+        },
+        {
+          "label": "harbor 발음 듣기",
+          "h": 36,
+          "w": 36,
+          "hit44": true
+        },
+        {
+          "label": "lantern 발음 듣기",
+          "h": 36,
+          "w": 36,
+          "hit44": true
+        },
+        {
+          "label": "anchor 발음 듣기",
+          "h": 36,
+          "w": 36,
+          "hit44": true
+        },
+        {
+          "label": "닫기",
+          "h": 44,
+          "w": 71,
+          "hit44": true
+        },
+        {
+          "label": "내 단어장에 추가",
+          "h": 44,
+          "w": 172,
+          "hit44": true
+        }
+      ]
+    },
+    "1440": {
+      "a1": {
+        "open": true,
+        "title": "세트 A · 항구 단어",
+        "loading": false,
+        "aWords": 3,
+        "bWords": 0,
+        "error": false,
+        "reads": 3
+      },
+      "b1": {
+        "open": true,
+        "title": "세트 B · 숲 단어",
+        "loading": false,
+        "aWords": 0,
+        "bWords": 3,
+        "error": false,
+        "reads": 5
+      },
+      "loading": {
+        "open": true,
+        "title": "세트 A · 항구 단어",
+        "loading": true,
+        "aWords": 0,
+        "bWords": 0,
+        "error": false,
+        "reads": 6
+      },
+      "done": {
+        "open": true,
+        "title": "세트 A · 항구 단어",
+        "loading": false,
+        "aWords": 3,
+        "bWords": 0,
+        "error": false,
+        "reads": 7
+      },
+      "ring": {
+        "label": "닫기",
+        "outline": "solid 2px",
+        "shadow": false,
+        "h": 44
+      },
+      "targetsDone": [
+        {
+          "label": "닫기",
+          "h": 44,
+          "w": 44,
+          "hit44": true
+        },
+        {
+          "label": "harbor 발음 듣기",
+          "h": 36,
+          "w": 36,
+          "hit44": true
+        },
+        {
+          "label": "lantern 발음 듣기",
+          "h": 36,
+          "w": 36,
+          "hit44": true
+        },
+        {
+          "label": "anchor 발음 듣기",
+          "h": 36,
+          "w": 36,
+          "hit44": true
+        },
+        {
+          "label": "닫기",
+          "h": 44,
+          "w": 71,
+          "hit44": true
+        },
+        {
+          "label": "내 단어장에 추가",
+          "h": 44,
+          "w": 172,
+          "hit44": true
+        }
+      ]
+    }
+  },
+  "fail": [],
+  "pass": true
+}

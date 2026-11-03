@@ -1,0 +1,393 @@
+{
+  "origin": "file://",
+  "checks": {
+    "states": [
+      {
+        "ok": true,
+        "d": {
+          "width": 1280,
+          "s0": {
+            "error": "단어를 불러오지 못했어요",
+            "button": true,
+            "busy": null,
+            "focusOnRetry": false,
+            "reads": 1,
+            "words": 0,
+            "loading": false,
+            "h": 44,
+            "outline": "none",
+            "shadow": "none"
+          }
+        }
+      },
+      {
+        "ok": true,
+        "d": {
+          "width": 1280,
+          "s2": {
+            "error": "단어를 불러오지 못했어요",
+            "button": true,
+            "busy": null,
+            "focusOnRetry": true,
+            "reads": 3,
+            "words": 0,
+            "loading": false,
+            "h": 44,
+            "outline": "solid",
+            "shadow": "none"
+          }
+        }
+      },
+      {
+        "ok": true,
+        "d": {
+          "width": 1280,
+          "s4": {
+            "error": null,
+            "button": false,
+            "busy": null,
+            "focusOnRetry": false,
+            "reads": 5,
+            "words": 3,
+            "loading": false,
+            "h": 0,
+            "outline": null,
+            "shadow": null
+          }
+        }
+      },
+      {
+        "ok": true,
+        "d": {
+          "width": 1440,
+          "s0": {
+            "error": "단어를 불러오지 못했어요",
+            "button": true,
+            "busy": null,
+            "focusOnRetry": false,
+            "reads": 1,
+            "words": 0,
+            "loading": false,
+            "h": 44,
+            "outline": "none",
+            "shadow": "none"
+          }
+        }
+      },
+      {
+        "ok": true,
+        "d": {
+          "width": 1440,
+          "s2": {
+            "error": "단어를 불러오지 못했어요",
+            "button": true,
+            "busy": null,
+            "focusOnRetry": true,
+            "reads": 3,
+            "words": 0,
+            "loading": false,
+            "h": 44,
+            "outline": "solid",
+            "shadow": "none"
+          }
+        }
+      },
+      {
+        "ok": true,
+        "d": {
+          "width": 1440,
+          "s4": {
+            "error": null,
+            "button": false,
+            "busy": null,
+            "focusOnRetry": false,
+            "reads": 5,
+            "words": 3,
+            "loading": false,
+            "h": 0,
+            "outline": null,
+            "shadow": null
+          }
+        }
+      }
+    ],
+    "accessibility": [
+      {
+        "ok": true,
+        "d": {
+          "width": 1280,
+          "sf": {
+            "error": "단어를 불러오지 못했어요",
+            "button": true,
+            "busy": null,
+            "focusOnRetry": true,
+            "reads": 1,
+            "words": 0,
+            "loading": false,
+            "h": 44,
+            "outline": "solid",
+            "shadow": "none"
+          }
+        }
+      },
+      {
+        "ok": true,
+        "d": {
+          "width": 1440,
+          "sf": {
+            "error": "단어를 불러오지 못했어요",
+            "button": true,
+            "busy": null,
+            "focusOnRetry": true,
+            "reads": 1,
+            "words": 0,
+            "loading": false,
+            "h": 44,
+            "outline": "solid",
+            "shadow": "none"
+          }
+        }
+      }
+    ],
+    "journey_interaction": [
+      {
+        "ok": true,
+        "d": {
+          "width": 1280,
+          "s1": {
+            "error": "단어를 불러오지 못했어요",
+            "button": true,
+            "busy": "true",
+            "focusOnRetry": true,
+            "reads": 3,
+            "words": 0,
+            "loading": false,
+            "h": 44,
+            "outline": "solid",
+            "shadow": "none"
+          },
+          "s1b": {
+            "error": "단어를 불러오지 못했어요",
+            "button": true,
+            "busy": "true",
+            "focusOnRetry": true,
+            "reads": 3,
+            "words": 0,
+            "loading": false,
+            "h": 44,
+            "outline": "solid",
+            "shadow": "none"
+          }
+        }
+      },
+      {
+        "ok": true,
+        "d": {
+          "width": 1280,
+          "s3": {
+            "error": null,
+            "button": false,
+            "busy": null,
+            "focusOnRetry": false,
+            "reads": 5,
+            "words": 3,
+            "loading": false,
+            "h": 0,
+            "outline": null,
+            "shadow": null
+          }
+        }
+      },
+      {
+        "ok": true,
+        "d": {
+          "width": 1440,
+          "s1": {
+            "error": "단어를 불러오지 못했어요",
+            "button": true,
+            "busy": "true",
+            "focusOnRetry": true,
+            "reads": 3,
+            "words": 0,
+            "loading": false,
+            "h": 44,
+            "outline": "solid",
+            "shadow": "none"
+          },
+          "s1b": {
+            "error": "단어를 불러오지 못했어요",
+            "button": true,
+            "busy": "true",
+            "focusOnRetry": true,
+            "reads": 3,
+            "words": 0,
+            "loading": false,
+            "h": 44,
+            "outline": "solid",
+            "shadow": "none"
+          }
+        }
+      },
+      {
+        "ok": true,
+        "d": {
+          "width": 1440,
+          "s3": {
+            "error": null,
+            "button": false,
+            "busy": null,
+            "focusOnRetry": false,
+            "reads": 5,
+            "words": 3,
+            "loading": false,
+            "h": 0,
+            "outline": null,
+            "shadow": null
+          }
+        }
+      }
+    ],
+    "layout_pc": [
+      {
+        "ok": true,
+        "d": {
+          "width": 1280,
+          "lay": {
+            "scrollW": 1280,
+            "clientW": 1280
+          }
+        }
+      },
+      {
+        "ok": true,
+        "d": {
+          "width": 1440,
+          "lay": {
+            "scrollW": 1440,
+            "clientW": 1440
+          }
+        }
+      }
+    ],
+    "render": [
+      {
+        "ok": true,
+        "d": {
+          "width": 1280,
+          "errors": []
+        }
+      },
+      {
+        "ok": true,
+        "d": {
+          "width": 1440,
+          "errors": []
+        }
+      }
+    ]
+  },
+  "widths": {
+    "1280": {
+      "s0": {
+        "error": "단어를 불러오지 못했어요",
+        "button": true,
+        "busy": null,
+        "focusOnRetry": false,
+        "reads": 1,
+        "words": 0,
+        "loading": false,
+        "h": 44,
+        "outline": "none",
+        "shadow": "none"
+      },
+      "s1": {
+        "error": "단어를 불러오지 못했어요",
+        "button": true,
+        "busy": "true",
+        "focusOnRetry": true,
+        "reads": 3,
+        "words": 0,
+        "loading": false,
+        "h": 44,
+        "outline": "solid",
+        "shadow": "none"
+      },
+      "s2": {
+        "error": "단어를 불러오지 못했어요",
+        "button": true,
+        "busy": null,
+        "focusOnRetry": true,
+        "reads": 3,
+        "words": 0,
+        "loading": false,
+        "h": 44,
+        "outline": "solid",
+        "shadow": "none"
+      },
+      "s3": {
+        "error": null,
+        "button": false,
+        "busy": null,
+        "focusOnRetry": false,
+        "reads": 5,
+        "words": 3,
+        "loading": false,
+        "h": 0,
+        "outline": null,
+        "shadow": null
+      }
+    },
+    "1440": {
+      "s0": {
+        "error": "단어를 불러오지 못했어요",
+        "button": true,
+        "busy": null,
+        "focusOnRetry": false,
+        "reads": 1,
+        "words": 0,
+        "loading": false,
+        "h": 44,
+        "outline": "none",
+        "shadow": "none"
+      },
+      "s1": {
+        "error": "단어를 불러오지 못했어요",
+        "button": true,
+        "busy": "true",
+        "focusOnRetry": true,
+        "reads": 3,
+        "words": 0,
+        "loading": false,
+        "h": 44,
+        "outline": "solid",
+        "shadow": "none"
+      },
+      "s2": {
+        "error": "단어를 불러오지 못했어요",
+        "button": true,
+        "busy": null,
+        "focusOnRetry": true,
+        "reads": 3,
+        "words": 0,
+        "loading": false,
+        "h": 44,
+        "outline": "solid",
+        "shadow": "none"
+      },
+      "s3": {
+        "error": null,
+        "button": false,
+        "busy": null,
+        "focusOnRetry": false,
+        "reads": 5,
+        "words": 3,
+        "loading": false,
+        "h": 0,
+        "outline": null,
+        "shadow": null
+      }
+    }
+  },
+  "fail": [],
+  "pass": true
+}

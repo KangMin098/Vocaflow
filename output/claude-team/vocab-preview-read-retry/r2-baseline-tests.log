@@ -1,0 +1,71 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+◇ injected env (0) from ..\..\.env.local // tip: ⌘ enable debugging { debug: true }
+◇ injected env (0) from .env.local // tip: ⌘ enable debugging { debug: true }
+
+[7m[1m[36m RUN [39m[22m[27m [36mv1.6.1[39m [90mD:/workspace/vocaflow-vocab-preview-retry/apps/web[39m
+
+ [33m❯[39m src/components/library/vocab/__tests__/VocabSetPreviewModal-read-retry.test.tsx [2m ([22m[2m6 tests[22m [2m|[22m [31m1 failed[39m [2m|[22m [33m5 skipped[39m[2m)[22m[33m 2234[2mms[22m[39m
+[31m   [33m❯[31m src/components/library/vocab/__tests__/VocabSetPreviewModal-read-retry.test.tsx[2m > [22m(f) R2 — 실제 모달: 재시도한 A → 닫기 → B → 닫기 → 같은 A 객체 재진입(지연)은 새 진입이다[2m > [22m지연되는 동안 B 단어가 A 제목 아래 보이지 않고 「불러오는 중」, A 응답 뒤 A 단어[39m
+[31m     → expected '단어장›서가›theme\nSet A\n\n총 2개 단어 · 미리보기…' not to contain 'banana-b'[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[1m[7m Failed Tests 1 [27m[22m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/components/library/vocab/__tests__/VocabSetPreviewModal-read-retry.test.tsx[2m > [22m(f) R2 — 실제 모달: 재시도한 A → 닫기 → B → 닫기 → 같은 A 객체 재진입(지연)은 새 진입이다[2m > [22m지연되는 동안 B 단어가 A 제목 아래 보이지 않고 「불러오는 중」, A 응답 뒤 A 단어
+[31m[1mAssertionError[22m: expected '단어장›서가›theme\nSet A\n\n총 2개 단어 · 미리보기…' not to contain 'banana-b'[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- banana-b[39m
+[31m+ 단어장›서가›theme[39m
+[31m+ Set A[39m
+[31m+[39m
+[31m+ 총 2개 단어 · 미리보기 10개[39m
+[31m+[39m
+[31m+ 2단어[39m
+[31m+ A2[39m
+[31m+ 학습 플랜[39m
+[31m+[39m
+[31m+ 하루 22단어씩 · 약 1일에 새 단어를 익혀요.[39m
+[31m+[39m
+[31m+ 복습은 기억이 흐려질 때 자동으로 배치돼요 — 고정 일정이 아니라 당신의 기억에 맞춰 조절돼요.[39m
+[31m+[39m
+[31m+ banana-bnA2[39m
+[31m+[39m
+[31m+ banana-b 뜻[39m
+[31m+[39m
+[31m+ beacon-bnA2[39m
+[31m+[39m
+[31m+ beacon-b 뜻[39m
+[31m+[39m
+[31m+ Vocaflow Vocabulary[39m
+[31m+[39m
+[31m+ 1 2 [3] 4 5 6 7[39m
+[31m+[39m
+[31m+ 단계[39m
+[31m+ 3단 · 중학 1-2학년(수준·분류로 추정)[39m
+[31m+ 판차[39m
+[31m+ 초판 2026[39m
+[31m+ 발행[39m
+[31m+ 2026-01-01[39m
+[31m+ 구성[39m
+[31m+ 표제어 2 · 하루 20 · 1일[39m
+[31m+ 출처[39m
+[31m+ 표제어는 공개 말뭉치·공개 어휘 목록에서 골랐고, 뜻과 예문은 이 서비스가 직접 썼다.[39m
+[31m+ 닫기내 단어장에 추가[39m
+
+[36m [2m❯[22m src/components/library/vocab/__tests__/VocabSetPreviewModal-read-retry.test.tsx:[2m231:24[22m[39m
+    [90m229| [39m    [35mconst[39m during [33m=[39m [35mawait[39m [34mbody[39m()
+    [90m230| [39m    [34mexpect[39m(during)[33m.[39m[34mtoContain[39m([32m'Set A'[39m)
+    [90m231| [39m    [34mexpect[39m(during)[33m.[39mnot[33m.[39m[34mtoContain[39m([32m'banana-b'[39m)
+    [90m   | [39m                       [31m^[39m
+    [90m232| [39m    [34mexpect[39m(during)[33m.[39mnot[33m.[39m[34mtoContain[39m([32m'beacon-b'[39m)
+    [90m233| [39m    [34mexpect[39m(during)[33m.[39m[34mtoContain[39m([32m'단어를 불러오는 중'[39m)
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯[22m[39m
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m1 failed[39m[22m[2m | [22m[33m5 skipped[39m[90m (6)[39m
+[2m   Start at [22m 15:25:18
+[2m   Duration [22m 3.59s[2m (transform 198ms, setup 0ms, collect 686ms, tests 2.23s, environment 0ms, prepare 124ms)[22m
+
