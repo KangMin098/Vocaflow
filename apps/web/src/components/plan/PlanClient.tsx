@@ -948,9 +948,12 @@ export function PlanClient({
 
               <div className="max-h-[420px] min-w-0 flex-1 overflow-y-auto pr-1">
                 {visibleGroups.length === 0 ? (
-                  <p className="px-1 py-3 font-body text-[13px] text-[var(--t2)]">
-                    {tabMaterials[activeTab].length === 0 ? '표시할 자료가 없어요.' : '이 분류에 자료가 없어요.'}
-                  </p>
+                  // 자료 목록을 못 읽었으면 「없어요」 를 말하지 않는다 — 위의 실패 안내 · 다시 불러오기가 그 자리를 맡는다
+                  matsFailed ? null : (
+                    <p className="px-1 py-3 font-body text-[13px] text-[var(--t2)]">
+                      {tabMaterials[activeTab].length === 0 ? '표시할 자료가 없어요.' : '이 분류에 자료가 없어요.'}
+                    </p>
+                  )
                 ) : (
                   <div className="flex flex-col gap-3">
                     {visibleGroups.map((g) => (
