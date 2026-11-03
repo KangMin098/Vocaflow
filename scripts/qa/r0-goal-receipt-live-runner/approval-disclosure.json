@@ -3,15 +3,16 @@
   "proposed": {
     "file": "scope.proposed.json",
     "status": "EXTERNAL_DECISION",
-    "sha256": "012b94e0af4ca04fcbe018febedf6a19fe6d2f512fdc4aac82d4fa8314fd7010",
-    "bytes": 19264
+    "sha256": "88fe4690da233b95b6b2746038d8260e67facb6cd7366bf20f197ab9a65ca316",
+    "bytes": 19747
   },
   "prospective_approved": {
     "file": "scope.approved.prospective.json",
     "status": "APPROVED",
-    "sha256": "b54b8cb626466f5db0895061c22c530263472f1a9e6378c7b29c59b162cfd47f",
-    "bytes": 19255,
+    "sha256": "b7380b7eeb0eddb5442fe1171df32b5aed303e20e75fa2d64c2031f55c51e373",
+    "bytes": 19738,
     "activated": false
   },
-  "diff": "only line: \"status\": \"EXTERNAL_DECISION\" -> \"status\": \"APPROVED\""
+  "diff": "only line: \"status\": \"EXTERNAL_DECISION\" -> \"status\": \"APPROVED\"",
+  "superseded_consumed": "b54b8cb626466f5db0895061c22c530263472f1a9e6378c7b29c59b162cfd47f (consumed 2026-11-03T04:28:43.296Z, never reusable)"
 }

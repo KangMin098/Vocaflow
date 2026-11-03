@@ -36,7 +36,7 @@ test('execute CLI refuses the shipped EXTERNAL_DECISION scope (exit 2), even wit
   try { execFileSync(process.execPath, [resolve(HERE, 'run.mjs'), 'execute', '--approved-scope-sha', R.sha256(scopeBytes)]) } catch (e) { code = e.status; out = String(e.stdout) }
   assert.equal(code, 2)
   // source pins fail first here only because the live function md5 file was not supplied — still a stop, never a run
-  assert.match(out, /STOP_SOURCE_MISMATCH|EXTERNAL_DECISION/)
+  assert.match(out, /STOP_SOURCE_MISMATCH|EXTERNAL_DECISION|STOP_DEPENDENCY_MISSING/) // dependency preflight may stop first (no node_modules here)
 })
 test('real source pins match the pinned commit bytes; any change stops', () => {
   assert.equal(R.gate({ execute: true, scopeBytes, approvedSha: R.sha256(scopeBytes), pins: pinsReady, actualPins: actual() }).stop, 'EXTERNAL_DECISION')
@@ -474,4 +474,25 @@ test('R3-approval: prospective APPROVED bytes differ only in status, are disclos
   assert.equal(R.gate({ execute: true, scopeBytes: prop, approvedSha: d.proposed.sha256, pins, actualPins: actual() }).stop, 'EXTERNAL_DECISION')
   const src = readFileSync(resolve(HERE, 'run.mjs'), 'utf8') + readFileSync(resolve(HERE, 'lib/runner.mjs'), 'utf8')
   assert.ok(!src.includes('scope.approved.prospective.json'))
+})
+
+// ── T-0517 dependency preflight: Playwright resolved from apps/web before the one-use claim ──
+test('DEP: missing @playwright/test → STOP_DEPENDENCY_MISSING and no marker (pre never called)', async () => {
+  const fs = memFs(); let preCalled = 0
+  const missing = () => R.loadPlaywright({ appPackageJson: '/x/apps/web/package.json', createRequireFn: () => ({ resolve: () => { const e = new Error('nf'); e.code = 'MODULE_NOT_FOUND'; throw e } }), importFn: async () => ({}) })
+  const r = await R.prepareExecute({ loadDep: missing, pre: () => { preCalled++; return pre({ fs }) } })
+  assert.equal(r.stop, 'STOP_DEPENDENCY_MISSING'); assert.deepEqual(r.problems, ['playwright_unresolvable_from_apps_web']); assert.equal(preCalled, 0); assert.equal(fs.files.size, 0)
+  const badImport = () => R.loadPlaywright({ appPackageJson: '/x', createRequireFn: () => ({ resolve: () => '/x/pw.js' }), importFn: async () => { throw new Error('boom') } })
+  const r2 = await R.prepareExecute({ loadDep: badImport, pre: () => { preCalled++; return pre({ fs }) } })
+  assert.deepEqual(r2.problems, ['playwright_import_failed']); assert.equal(preCalled, 0); assert.equal(fs.files.size, 0)
+})
+test('DEP: dependency present → order is resolve, import, then claim; pw handed to the run', async () => {
+  const order = [], fs = memFs(), PW = { chromium: {} }
+  const dep = () => R.loadPlaywright({ appPackageJson: '/x/apps/web/package.json', createRequireFn: (p) => { order.push('createRequire:' + p); return { resolve: (m) => { order.push('resolve:' + m); return '/x/pw.js' } } }, importFn: async (p) => { order.push('import:' + p); return PW } })
+  const r = await R.prepareExecute({ loadDep: dep, pre: () => { order.push('claim'); return pre({ fs }) } })
+  assert.equal(r.stop, null); assert.equal(r.pw, PW); assert.equal(fs.files.size, 1)
+  assert.deepEqual(order, ['createRequire:/x/apps/web/package.json', 'resolve:@playwright/test', 'import:/x/pw.js', 'claim'])
+  const src = readFileSync(resolve(HERE, 'run.mjs'), 'utf8')
+  assert.ok(src.indexOf('loadPlaywright({') < src.indexOf('pre: () => preExecute(')); assert.ok(!src.includes("await import('@playwright/test')"))
+  assert.ok(src.includes("resolve(ROOT, 'apps/web/package.json')"))
 })

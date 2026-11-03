@@ -7,8 +7,9 @@ import { STOPS } from '../r0-goal-receipt-live/lib/packet.mjs'
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs'
 import { execFileSync } from 'node:child_process'
 import { dirname, resolve } from 'node:path'
-import { fileURLToPath } from 'node:url'
-import { gate, preExecute, checkRun, finalize, checkAuthHttp, UNVERIFIED, sha256, redact, journey, CONTRACT } from './lib/runner.mjs'
+import { fileURLToPath, pathToFileURL } from 'node:url'
+import { createRequire } from 'node:module'
+import { loadPlaywright, prepareExecute, gate, preExecute, checkRun, finalize, checkAuthHttp, UNVERIFIED, sha256, redact, journey, CONTRACT } from './lib/runner.mjs'
 
 const HERE = dirname(fileURLToPath(import.meta.url))
 const ROOT = resolve(HERE, '../../..')
@@ -38,7 +39,11 @@ if (cmd === 'plan') {
   let preflight = null
   try { preflight = JSON.parse(readFileSync(arg('--preflight'), 'utf8')) } catch { preflight = null }
   mkdirSync(dir, { recursive: true })
-  const g = preExecute({ scopeBytes, approvedSha: arg('--approved-scope-sha'), pins, actualPins: actualPins(), baseURL: arg('--base-url'), preflight, articleId: arg('--article'), now: Date.now(), fs: { writeFileSync }, markerPath: resolve(dir, 'consumed-' + sha256(scopeBytes) + '.json') })
+  // dependency preflight BEFORE preExecute/claimOneUse (a missing Playwright must not spend the approval)
+  const g = await prepareExecute({
+    loadDep: () => loadPlaywright({ appPackageJson: resolve(ROOT, 'apps/web/package.json'), createRequireFn: createRequire, importFn: (p) => import(pathToFileURL(p).href) }),
+    pre: () => preExecute({ scopeBytes, approvedSha: arg('--approved-scope-sha'), pins, actualPins: actualPins(), baseURL: arg('--base-url'), preflight, articleId: arg('--article'), now: Date.now(), fs: { writeFileSync }, markerPath: resolve(dir, 'consumed-' + sha256(scopeBytes) + '.json') }),
+  })
   if (g.stop) { console.log(JSON.stringify(g)); process.exitCode = 2 } else {
     // reached only after all pre-checks; credentials are read lazily inside journey after the login-page origin check
     const loadCreds = (who) => {
@@ -47,7 +52,7 @@ if (cmd === 'plan') {
       return { email: env[p + '_EMAIL'], password: env[p + '_PASSWORD'] }
     }
     const steps = []
-    const pw = await import('@playwright/test')
+    const pw = g.pw
     const j = await journey({ pw, baseURL: arg('--base-url'), loadCreds, expectedIdentity: JSON.parse(scopeBytes.toString('utf8')).expected_identity, articleId: arg('--article'), log: (s) => steps.push(s) })
     const sc = JSON.parse(scopeBytes.toString('utf8'))
     const ah = j.authHttp ? checkAuthHttp(sc.auth_http_budget, sc.auth_http_budget.expected_outcome, j.authHttp) : { stop: STOPS.BUDGET_UNKNOWN, problems: ['auth_http_unobserved'] }

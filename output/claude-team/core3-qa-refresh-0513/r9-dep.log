@@ -1,0 +1,13 @@
+✔ default CLI plan performs no live work and exits 0 (72.8748ms)
+✔ execute CLI refuses the shipped EXTERNAL_DECISION scope (exit 2), even with its exact sha (65.0087ms)
+✔ R3-approval: prospective APPROVED bytes differ only in status, are disclosed by hash, gate-valid, and not activated (1969.3256ms)
+✔ DEP: missing @playwright/test → STOP_DEPENDENCY_MISSING and no marker (pre never called) (1.5504ms)
+✔ DEP: dependency present → order is resolve, import, then claim; pw handed to the run (895.15ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3093.7338
