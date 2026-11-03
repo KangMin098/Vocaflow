@@ -1,0 +1,122 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+◇ injected env (0) from ..\..\.env.local // tip: ⌘ custom filepath { path: '/custom/path/.env' }
+◇ injected env (0) from .env.local // tip: ⌘ override existing { override: true }
+
+[7m[1m[36m RUN [39m[22m[27m [36mv1.6.1[39m [90mD:/workspace/vocaflow-comic-progress/apps/web[39m
+
+ [33m❯[39m src/components/comic/__tests__/comic-progress-unknown.test.tsx [2m ([22m[2m3 tests[22m [2m|[22m [31m1 failed[39m[2m)[22m[33m 6408[2mms[22m[39m
+[31m   [33m❯[31m src/components/comic/__tests__/comic-progress-unknown.test.tsx[2m > [22mComicReader — 서버 진도를 모르면 저장하지 않는다 (T-0435)[2m > [22mserverProgressKnown=false → role=status 안내, 2.5s · 넘김 뒤에도 save_comic_progress 0회[39m
+[31m     → expected false to be true // Object.is equality[39m
+ [33m❯[39m src/app/(main)/text/[id]/comic/__tests__/progress-read-unknown.test.tsx [2m ([22m[2m4 tests[22m [2m|[22m [31m4 failed[39m[2m)[22m[90m 120[2mms[22m[39m
+[31m   [33m❯[31m src/app/(main)/text/[id]/comic/__tests__/progress-read-unknown.test.tsx[2m > [22m/text/[id]/comic — 진도 조회 실패 (T-0435)[2m > [22m오류 → serverProgressKnown=false, initialIndex 0[39m
+[31m     → expected undefined to be false // Object.is equality[39m
+[31m   [33m❯[31m src/app/(main)/text/[id]/comic/__tests__/progress-read-unknown.test.tsx[2m > [22m/text/[id]/comic — 진도 조회 실패 (T-0435)[2m > [22m예외 → serverProgressKnown=false[39m
+[31m     → expected undefined to be false // Object.is equality[39m
+[31m   [33m❯[31m src/app/(main)/text/[id]/comic/__tests__/progress-read-unknown.test.tsx[2m > [22m/text/[id]/comic — 진도 조회 실패 (T-0435)[2m > [22m저장된 위치 3 → known, initialIndex 3 (기존)[39m
+[31m     → expected undefined to be true // Object.is equality[39m
+[31m   [33m❯[31m src/app/(main)/text/[id]/comic/__tests__/progress-read-unknown.test.tsx[2m > [22m/text/[id]/comic — 진도 조회 실패 (T-0435)[2m > [22m행 없음(오류 없음) → known, 0 (기존)[39m
+[31m     → expected undefined to be true // Object.is equality[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[1m[7m Failed Tests 5 [27m[22m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/components/comic/__tests__/comic-progress-unknown.test.tsx[2m > [22mComicReader — 서버 진도를 모르면 저장하지 않는다 (T-0435)[2m > [22mserverProgressKnown=false → role=status 안내, 2.5s · 넘김 뒤에도 save_comic_progress 0회
+[31m[1mAssertionError[22m: expected false to be true // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- true[39m
+[31m+ false[39m
+
+[36m [2m❯[22m src/components/comic/__tests__/comic-progress-unknown.test.tsx:[2m122:5[22m[39m
+    [90m120| [39m    [35mconst[39m page [33m=[39m [35mawait[39m [34mopen[39m([32m'known=0'[39m)
+    [90m121| [39m    [35mconst[39m status [33m=[39m page[33m.[39m[34mgetByTestId[39m([32m'comic-progress-unknown'[39m)
+    [90m122| [39m    [35mawait[39m [34mexpect[39m(status[33m.[39m[34misVisible[39m())[33m.[39mresolves[33m.[39m[34mtoBe[39m([35mtrue[39m)
+    [90m   | [39m    [31m^[39m
+    [90m123| [39m    [34mexpect[39m([35mawait[39m status[33m.[39m[34mgetAttribute[39m([32m'role'[39m))[33m.[39m[34mtoBe[39m([32m'status'[39m)
+    [90m124| [39m    [34mexpect[39m([35mawait[39m status[33m.[39m[34minnerText[39m())[33m.[39m[34mtoContain[39m([32m'이어 보던 위치를 불러[39m…
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/app/(main)/text/[id]/comic/__tests__/progress-read-unknown.test.tsx[2m > [22m/text/[id]/comic — 진도 조회 실패 (T-0435)[2m > [22m오류 → serverProgressKnown=false, initialIndex 0
+[31m[1mAssertionError[22m: expected undefined to be false // Object.is equality[39m
+
+[32m- Expected:[39m 
+false
+
+[31m+ Received:[39m 
+undefined
+
+[36m [2m❯[22m src/app/(main)/text/[id]/comic/__tests__/progress-read-unknown.test.tsx:[2m49:36[22m[39m
+    [90m 47| [39m    ctl[33m.[39mprog [33m=[39m [32m'error'[39m
+    [90m 48| [39m    [35mconst[39m p [33m=[39m [35mawait[39m [34mrun[39m()
+    [90m 49| [39m    [34mexpect[39m(p[33m?.[39mserverProgressKnown)[33m.[39m[34mtoBe[39m([35mfalse[39m)
+    [90m   | [39m                                   [31m^[39m
+    [90m 50| [39m    [34mexpect[39m(p[33m?.[39minitialIndex)[33m.[39m[34mtoBe[39m([34m0[39m)
+    [90m 51| [39m    [34mexpect[39m(ctl[33m.[39mreads)[33m.[39m[34mtoBe[39m([34m1[39m)
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/app/(main)/text/[id]/comic/__tests__/progress-read-unknown.test.tsx[2m > [22m/text/[id]/comic — 진도 조회 실패 (T-0435)[2m > [22m예외 → serverProgressKnown=false
+[31m[1mAssertionError[22m: expected undefined to be false // Object.is equality[39m
+
+[32m- Expected:[39m 
+false
+
+[31m+ Received:[39m 
+undefined
+
+[36m [2m❯[22m src/app/(main)/text/[id]/comic/__tests__/progress-read-unknown.test.tsx:[2m55:48[22m[39m
+    [90m 53| [39m  [34mit[39m([32m'예외 → serverProgressKnown=false'[39m[33m,[39m [35masync[39m () [33m=>[39m {
+    [90m 54| [39m    ctl[33m.[39mprog [33m=[39m [32m'throw'[39m
+    [90m 55| [39m    [34mexpect[39m(([35mawait[39m [34mrun[39m())[33m?.[39mserverProgressKnown)[33m.[39m[34mtoBe[39m([35mfalse[39m)
+    [90m   | [39m                                               [31m^[39m
+    [90m 56| [39m  })
+    [90m 57| [39m  [34mit[39m([32m'저장된 위치 3 → known, initialIndex 3 (기존)'[39m[33m,[39m [35masync[39m () [33m=>[39m {
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/app/(main)/text/[id]/comic/__tests__/progress-read-unknown.test.tsx[2m > [22m/text/[id]/comic — 진도 조회 실패 (T-0435)[2m > [22m저장된 위치 3 → known, initialIndex 3 (기존)
+[31m[1mAssertionError[22m: expected undefined to be true // Object.is equality[39m
+
+[32m- Expected:[39m 
+true
+
+[31m+ Received:[39m 
+undefined
+
+[36m [2m❯[22m src/app/(main)/text/[id]/comic/__tests__/progress-read-unknown.test.tsx:[2m60:36[22m[39m
+    [90m 58| [39m    ctl[33m.[39mprog [33m=[39m [32m'row'[39m
+    [90m 59| [39m    [35mconst[39m p [33m=[39m [35mawait[39m [34mrun[39m()
+    [90m 60| [39m    [34mexpect[39m(p[33m?.[39mserverProgressKnown)[33m.[39m[34mtoBe[39m([35mtrue[39m)
+    [90m   | [39m                                   [31m^[39m
+    [90m 61| [39m    [34mexpect[39m(p[33m?.[39minitialIndex)[33m.[39m[34mtoBe[39m([34m3[39m)
+    [90m 62| [39m  })
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/app/(main)/text/[id]/comic/__tests__/progress-read-unknown.test.tsx[2m > [22m/text/[id]/comic — 진도 조회 실패 (T-0435)[2m > [22m행 없음(오류 없음) → known, 0 (기존)
+[31m[1mAssertionError[22m: expected undefined to be true // Object.is equality[39m
+
+[32m- Expected:[39m 
+true
+
+[31m+ Received:[39m 
+undefined
+
+[36m [2m❯[22m src/app/(main)/text/[id]/comic/__tests__/progress-read-unknown.test.tsx:[2m66:36[22m[39m
+    [90m 64| [39m    ctl[33m.[39mprog [33m=[39m [32m'none'[39m
+    [90m 65| [39m    [35mconst[39m p [33m=[39m [35mawait[39m [34mrun[39m()
+    [90m 66| [39m    [34mexpect[39m(p[33m?.[39mserverProgressKnown)[33m.[39m[34mtoBe[39m([35mtrue[39m)
+    [90m   | [39m                                   [31m^[39m
+    [90m 67| [39m    [34mexpect[39m(p[33m?.[39minitialIndex)[33m.[39m[34mtoBe[39m([34m0[39m)
+    [90m 68| [39m  })
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯[22m[39m
+
+[2m Test Files [22m [1m[31m2 failed[39m[22m[90m (2)[39m
+[2m      Tests [22m [1m[31m5 failed[39m[22m[2m | [22m[1m[32m2 passed[39m[22m[90m (7)[39m
+[2m   Start at [22m 17:43:33
+[2m   Duration [22m 11.41s[2m (transform 296ms, setup 0ms, collect 1.58s, tests 6.53s, environment 1ms, prepare 830ms)[22m
+
+BASE_EXIT=1

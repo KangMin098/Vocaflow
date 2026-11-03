@@ -1,0 +1,38 @@
+{
+  "1280": {
+    "checks": {
+      "render": true,
+      "states": true,
+      "journey_interaction": true,
+      "accessibility": true,
+      "layout_pc": true,
+      "readability_hierarchy": true,
+      "design_system": true,
+      "page_errors": true,
+      "no_server_save": true
+    },
+    "pass": true
+  },
+  "1440": {
+    "checks": {
+      "render": true,
+      "states": true,
+      "journey_interaction": true,
+      "accessibility": true,
+      "layout_pc": true,
+      "readability_hierarchy": true,
+      "design_system": true,
+      "page_errors": true,
+      "no_server_save": true
+    },
+    "pass": true
+  },
+  "no_server_save_source": "comic-progress-unknown.test.tsx first case asserts save_comic_progress 0 calls in the same run (pc-<w>.log exit 0)",
+  "visual_regression": "known/omitted cases render no status line (asserted count 0); reader layout otherwise unchanged — the line is the only added node",
+  "n_a": {
+    "navigation_progress": "n/a — single static status line; no multi-step flow",
+    "design_acceptance": "n/a — token-styled status line; no design sign-off item in the contract"
+  },
+  "scope_note": "real ComicReader bundled with esbuild, mounted in chromium (StrictMode, real timers), compiled app CSS; supabase client/link/addWord doubled; live server/Auth NOT_RUN",
+  "pass": true
+}

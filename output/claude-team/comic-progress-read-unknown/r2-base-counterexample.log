@@ -1,0 +1,46 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+◇ injected env (0) from ..\..\.env.local // tip: ⌁ auth for agents [www.vestauth.com]
+◇ injected env (0) from .env.local // tip: ⌘ override existing { override: true }
+
+[7m[1m[36m RUN [39m[22m[27m [36mv1.6.1[39m [90mD:/workspace/vocaflow-comic-progress/apps/web[39m
+
+ [33m❯[39m src/components/comic/__tests__/comic-progress-unknown.test.tsx [2m ([22m[2m4 tests[22m [2m|[22m [31m1 failed[39m[2m)[22m[33m 15386[2mms[22m[39m
+[31m   [33m❯[31m src/components/comic/__tests__/comic-progress-unknown.test.tsx[2m > [22mComicReader — 서버 진도를 모르면 저장하지 않는다 (T-0435)[2m > [22mF01 같은 인스턴스 false/0 → true/initialIndex 4 → 타이머 · 넘김 뒤에도 save 0회, 안내 유지[39m
+[31m     → expected [ { fn: 'save_comic_progress', …(1) } ] to deeply equal [][39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[1m[7m Failed Tests 1 [27m[22m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/components/comic/__tests__/comic-progress-unknown.test.tsx[2m > [22mComicReader — 서버 진도를 모르면 저장하지 않는다 (T-0435)[2m > [22mF01 같은 인스턴스 false/0 → true/initialIndex 4 → 타이머 · 넘김 뒤에도 save 0회, 안내 유지
+[31m[1mAssertionError[22m: expected [ { fn: 'save_comic_progress', …(1) } ] to deeply equal [][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- Array [][39m
+[31m+ Array [[39m
+[31m+   Object {[39m
+[31m+     "args": Object {[39m
+[31m+       "p_book_id": "b1",[39m
+[31m+       "p_completed": false,[39m
+[31m+       "p_last_index": 0,[39m
+[31m+       "p_total": 6,[39m
+[31m+     },[39m
+[31m+     "fn": "save_comic_progress",[39m
+[31m+   },[39m
+[31m+ ][39m
+
+[36m [2m❯[22m src/components/comic/__tests__/comic-progress-unknown.test.tsx:[2m164:31[22m[39m
+    [90m162| [39m    [35mawait[39m page[33m.[39m[34mevaluate[39m(() [33m=>[39m (window [35mas[39m unknown [35mas[39m { __rerender[33m:[39m (p[33m:[39m …
+    [90m163| [39m    [35mawait[39m [34mwait[39m(page[33m,[39m [34m2_500[39m)
+    [90m164| [39m    [34mexpect[39m([35mawait[39m [34msaves[39m(page))[33m.[39m[34mtoEqual[39m([])
+    [90m   | [39m                              [31m^[39m
+    [90m165| [39m    [35mawait[39m page[33m.[39mkeyboard[33m.[39m[34mpress[39m([32m'ArrowRight'[39m)
+    [90m166| [39m    [35mawait[39m [34mwait[39m(page[33m,[39m [34m2_000[39m)
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯[22m[39m
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m3 passed[39m[22m[90m (4)[39m
+[2m   Start at [22m 23:18:55
+[2m   Duration [22m 17.66s[2m (transform 68ms, setup 1ms, collect 676ms, tests 15.39s, environment 0ms, prepare 229ms)[22m
+
