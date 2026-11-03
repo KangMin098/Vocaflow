@@ -1,0 +1,129 @@
+{
+  "$comment": "T-0517 READ-ONLY re-read PROPOSED scope — NOT an approval (status EXTERNAL_DECISION). Re-reads the ONE existing goal-bound receipt of A created by the consumed 69af run; creates no goal, attempt, receipt or funnel row. Separate entrypoint (reread.mjs) and one-use marker. Never reuses the write scopes or any consumed grant. Execution needs Root review and a fresh exact user approval of the prospective APPROVED bytes.",
+  "contract": "CORE3-RECEIPT-REREAD-READONLY-20261103 v1 (T-0517)",
+  "status": "APPROVED",
+  "mode": "reread_readonly",
+  "binds": {
+    "t0509_packet_commit": "a442f2008ed8fe889efab75fa44902ce30d67fd8",
+    "t0509_scope_file_sha256": "eb89164689a7171c268b2eb7fc9560ab84067a3025ee2dfaba68e18a7e93d4ae",
+    "app_source_commit": "6d95d7dfe0ba9378a251fbcb1ee0ff81d01fdad1",
+    "write_scopes_not_reusable": [
+      "every T-0509 / T-0514 / T-0517 write-journey scope",
+      "consumed b54b8cb6…",
+      "consumed 69af9e3f…"
+    ]
+  },
+  "source_baseline": {
+    "commit": "6d95d7dfe0ba9378a251fbcb1ee0ff81d01fdad1",
+    "status": "PINNED_MAIN",
+    "includes": [
+      "T-0513 login status read",
+      "T-0468",
+      "T-0516",
+      "T-0503/T-0508 goal, attempt, receipt and own-history features (reused, not recreated)",
+      "T-0438 (EchoMatch only; no pinned file changed)",
+      "T-0442, T-0467 (no pinned file changed)"
+    ],
+    "rule": "source pins break on any later app change => refresh affected bytes before approval or run"
+  },
+  "origin": {
+    "base_url": "http://localhost:3000",
+    "rule": "every document navigation and redirect (login page before fill, post-login landing, all later pages) must stay on exactly this origin; checked before credentials are read or filled"
+  },
+  "expected_identity": {
+    "A_user_id": "4820844c-7887-4209-9d0f-e66be804a8c5",
+    "B_user_id": "8ab0fef0-e746-4226-afb0-087a1b7169cf"
+  },
+  "accounts": {
+    "config_file": "D:/workspace/Vocaflow-AI-Control/.env.lcp-story-dev-e2e.local (existing private config; never printed)",
+    "A": "VFC_STORY_DEV_LEARNER_A_* (expected role user)",
+    "B": "VFC_STORY_DEV_LEARNER_B_* (expected role user)",
+    "login": "normal password login at /login, once per account, separate fresh browser contexts; no service key, fake JWT, stored session or retry login"
+  },
+  "material": {
+    "chosen_article": "267ef969-2a3a-4dc9-b6b7-a85246df543f",
+    "items": {
+      "title": "b69f287f-7d20-4770-8b88-8dfe0050ad0f",
+      "topic": "b72011b0-91e1-46bc-bf35-d2ef20f1aaea"
+    },
+    "rights_proof": {
+      "primary_source": "https://learningenglish.voanews.com/a/lincoln-s-cottage-a-country-house-for-the-president-/7990415.html (VOA story voa:7990415; author Nancy Steinbach, adaptation John Russell)",
+      "reuse_terms": "https://learningenglish.voanews.com/p/6861.html — attributed reuse of Learning English text allowed for educational and commercial use; third-party agency media excluded",
+      "scope": "TEXT and the two reviewed items only. No new rights, publication or media approval. Photos (Brian Rimm, Carol Highsmith), audio and cover are NOT cleared. C06, Drone and media stay on HOLD",
+      "attribution_required": "VOA Learning English, Nancy Steinbach / John Russell",
+      "server_gate": "migration 20261027201035 requires library_articles.copyright_safe_in_kr IS TRUE",
+      "root_verified_2026_11_03": "Root read VOA terms p/6861 and article 7990415 directly: attributed reuse of Learning English text allowed; third-party agency media excluded"
+    },
+    "meaning_review_evidence": {
+      "located": "D:/workspace/Vocaflow/output/platform-audit-20261025/EXECUTION_BACKLOG.md section R0-REVIEWED-EVIDENCE-LINCOLN-20261031 (~line 1182): Root content review of both current Lincoln title/topic keys and two unique reference spans [289,343) and [748,832); correct title 1, topic 2",
+      "inputs": {
+        "D:/workspace/Vocaflow-AI-Control/runtime/team-pilot-20261028/mc-cfb-items.json": "38a0517453e7d1131abdf5359c475357ccbdb8b1efe7bb1ccc5d7a36ec204611",
+        "D:/workspace/Vocaflow-AI-Control/runtime/team-pilot-20261028/mc-c-feedback-result.json": "3cb35d3de6d33959ad939c38cb894a21011c69b23db1e5d33d26381a0c0613d8"
+      },
+      "citation_mismatch": "migration 20261027201035 cites \"Codex 의미 검토 CODEX_REVIEW.md\", but that comment was copied from the USGS proposal (scripts/db/r0-article-practice/apply.proposal.sql, commit 07eecb82e, article 035b1c37) — a different article/scope; no CODEX_REVIEW.md exists in git history, and it is NOT used as Lincoln evidence",
+      "other_found": [
+        "AI-Control verification/reviews/T-0205-codex-approve.json (ba234c2a0765…): hash/return-contract review of the Lincoln 2 items, not a meaning review",
+        "output/claude-team/r0-lincoln-grass-pair/ (T-0351): candidate comparison only"
+      ],
+      "not_claimed": "DB flags are not legal or semantic proof; no new review, approval or audit was made here"
+    }
+  },
+  "preflight_snapshot": {
+    "max_age_minutes": 30,
+    "shape": "{ scope_sha256, source_commit, taken_at, accounts:{A:{user_id,profile_status},B:{...}}, receipt:{attempt_id, goal_bound_attempts_for_A, receipt_exists, same_attempt, owner_a, bound_to_goal_rev1, same_article, scoped_item}, material:{article_id,published,copyright_safe_in_kr,body_hash_ok,payload_hash_ok,key_hash_ok,gradeable}, before:{A:{counts},B:{counts}} } from queries/reread-preflight.sql",
+    "requires": "A goal_rows 1, bound_attempts 1, receipts 1 and exactly one goal-bound attempt with its receipt; B attempts/receipts/goal_rows 0. The old zero-goal preflight is invalid and not used",
+    "one_use": "execute exclusively creates output/claude-team/core3-qa-refresh-0513/reread-live/consumed-reread-<scope sha>.json before reading credentials; an existing file stops"
+  },
+  "flow": [
+    "dependency: @playwright/test resolved from apps/web/package.json with a usable chromium.launch, before any claim",
+    "A: login (normal, once); signed-in user.id from the sign-in response must equal expected A",
+    "B: login (normal, once, separate context); user.id must equal expected B",
+    "A: /practice -> own history (data-state ok) -> bounded read-only wait for ReceiptViewerGate: exactly one visible practice-history-open link to /practice/receipt/<attemptId> (timeout / changed viewer / duplicates => STOP) -> one click -> receipt-ready at that same path",
+    "B: /practice/receipt/<attemptId> -> bounded wait for a verdict: explicit receipt-not-found and no receipt-ready (ready => STOP_IDENTITY_MISMATCH, timeout => STOP)",
+    "operator: queries/reread-after.sql read-only; `reread.mjs check` requires 0 delta on every count for A and B"
+  ],
+  "budget": {
+    "db_rows": {
+      "A": "every counted table +0",
+      "B": "every counted table +0",
+      "any_table_writes": 0,
+      "funnel_events": 0
+    },
+    "app_requests": "every non-read (not GET/HEAD/OPTIONS) app request is aborted before dispatch from the first navigation; aborted counts are reported",
+    "auth_mutating_exact_per_account": {
+      "POST token?grant_type=password": 1,
+      "POST token?grant_type=refresh_token": 0,
+      "POST logout?scope=global": 0,
+      "POST logout?scope=local": "0 (failure path only: 1, then STOP)"
+    },
+    "auth_read_only_observed": "GET /auth/v1/user counted and reported per account; total unmeasured, no cap",
+    "auth_effects": "2 password sign-ins (auth.sessions +1 each, refresh_tokens +>=1, audit_log +>=1, last_sign_in_at updated)",
+    "sign_ins": 2,
+    "retries": 0
+  },
+  "queries": {
+    "preflight": {
+      "file": "queries/reread-preflight.sql",
+      "sha256": "bd30a6589c6b203f34e6a9a8072b30887b386209b307e24e99800b20ef5ab3ef",
+      "executed": false
+    },
+    "after": {
+      "file": "queries/reread-after.sql",
+      "sha256": "f3c5a4d5afb080a889f2e7693beac62e9d742e28d5be492335a014fee6dce503",
+      "executed": false
+    }
+  },
+  "runner_files": {
+    "reread.mjs": "296b7a5e9724aa9c4ae151d30cbc208e2a905ffc6e25d57ca7f908b56b380685",
+    "lib/reread.mjs": "1581094537b41978022a34b2d14dd91caa9e9c82264be71a4d8f8afe347fab4c",
+    "lib/runner.mjs": "a706a36dd20d4a6f4a595e2c2f6beb0f6244d3ab9dd543b726287ad7ee78e25b",
+    "source-pins.json": "7112202fc51c2aa85a6a46c64943d7570e0b6001bcbb12b0c565b5aa6e5829df"
+  },
+  "limitations": [
+    "equal counts do not prove that no UPDATE happened",
+    "server-side getUser and the whole-journey read-only GET user total are not observable",
+    "the result is partial proof only (pass false); never a full QA PASS",
+    "this proves the persisted receipt is re-readable by A and hidden from B in the normal app; it is not a learning or education effect claim"
+  ],
+  "evidence": "output/claude-team/core3-qa-refresh-0513/reread-live/ (redacted: no uuid, email, jwt or cookie)"
+}

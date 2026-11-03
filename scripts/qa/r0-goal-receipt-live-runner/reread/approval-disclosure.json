@@ -1,0 +1,17 @@
+{
+  "$comment": "Disclosure for a one-shot read-only re-read approval (T-0517). NOT an approval and NOT activated: reread.mjs reads only reread/scope.proposed.json. The prospective file differs ONLY in the status value; if approved, the operator copies exactly those bytes over reread/scope.proposed.json and passes this sha.",
+  "proposed": {
+    "file": "reread/scope.proposed.json",
+    "status": "EXTERNAL_DECISION",
+    "sha256": "45b880d795af8dc69c5436509d0c00454db27d1cfd8f35b05bc123b3d6b9ed48",
+    "bytes": 8802
+  },
+  "prospective_approved": {
+    "file": "reread/scope.approved.prospective.json",
+    "status": "APPROVED",
+    "sha256": "64140f816a5600e4be12f64186478991cea03289928a1718327db406749d7d12",
+    "bytes": 8793,
+    "activated": false
+  },
+  "diff": "only line: \"status\": \"EXTERNAL_DECISION\" -> \"status\": \"APPROVED\""
+}

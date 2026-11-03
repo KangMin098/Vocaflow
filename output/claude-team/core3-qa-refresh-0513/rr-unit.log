@@ -1,0 +1,18 @@
+✔ RR offline: default plan runs nothing (exit 0); execute refuses (exit 2, no marker) (646.123ms)
+✔ RR offline: the read-only entry cannot run the write journey (1.0601ms)
+✔ RR offline: fresh preflight must show exactly the one existing goal-bound receipt; zero-goal or other states stop (2.1018ms)
+✔ RR offline: after counts must show 0 delta for A and B (0.6915ms)
+✔ RR offline: B verdict — explicit not_found passes; ready → identity stop; no verdict → timeout (2.2096ms)
+✔ RR offline: route aborts every non-read app request from the first request; first login and reads continue (9.1243ms)
+✔ RR offline: prospective APPROVED bytes differ only in status and pass the gate; proposed bytes stop (1707.6169ms)
+✔ RR browser: delayed identity gate → waits, exactly one visible link, one click, same receipt ready (3442.239ms)
+✔ RR browser: changed viewer → STOP_IDENTITY_MISMATCH; never resolves → timeout; duplicate links → STOP (no click) (6470.532ms)
+✔ RR browser: B verdict on a real page — explicit not_found passes; a ready page is an identity stop (4597.612ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 17125.1479
