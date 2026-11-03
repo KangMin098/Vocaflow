@@ -2,6 +2,8 @@
 
 'use client'
 
+import { useEffect, useRef } from 'react'
+
 import { formatNextReview } from '@/lib/srs/sm2'
 import type { SRSRating, SRSState } from '@/types/flashcard'
 
@@ -60,7 +62,22 @@ const VARIANT_STYLES = {
   },
 }
 
+
+/**
+ * T-0457 — 방금 누른 단추가 든 묶음이 inert 가 되면 초점이 body 로 떨어진다(HTML focus fixup).
+ *   이 묶음이 보이게 될 때 **초점을 잃은 경우에만** 첫 단추로 옮긴다 — 학습자가 고른 다른 조작(북마크 · 발음 · 뒤집기)에
+ *   있는 초점은 빼앗지 않는다. 초점 이동일 뿐 판정 · 평가는 하지 않는다(자동 제출 없음).
+ */
+function focusWasLost(): boolean {
+  const el = document.activeElement
+  return !el || el === document.body || !!el.closest('[inert]')
+}
+
 export function SRSBar({ visible, srs, onJudge }: SRSBarProps) {
+  const firstRef = useRef<HTMLButtonElement>(null)
+  useEffect(() => {
+    if (visible && focusWasLost()) firstRef.current?.focus()
+  }, [visible])
   return (
     <div
       className={`mt-6 grid w-full max-w-[540px] grid-cols-4 gap-2 transition-all duration-[var(--dur-slow)] ease-[var(--ease)] ${
@@ -72,11 +89,12 @@ export function SRSBar({ visible, srs, onJudge }: SRSBarProps) {
       role="group"
       aria-label="SRS 평가"
     >
-      {SRS_OPTIONS.map(({ rating, bars, label, variant, keyHint }) => {
+      {SRS_OPTIONS.map(({ rating, bars, label, variant, keyHint }, i) => {
         const styles = VARIANT_STYLES[variant]
         return (
           <button
             key={rating}
+            ref={i === 0 ? firstRef : undefined}
             onClick={() => onJudge(rating)}
             className={`group/srs relative flex min-h-[88px] flex-col items-center gap-2 rounded-[var(--r-md)] border bg-[var(--bg)] px-2 py-4 pb-3 text-center transition-[background-color,border-color] duration-[var(--dur-fast)] ease-[var(--ease)] active:translate-y-[1px] ${styles.border} ${styles.hover} `}
             aria-label={`${label}, ${formatNextReview(rating, srs)}`}

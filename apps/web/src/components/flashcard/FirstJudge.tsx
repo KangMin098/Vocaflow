@@ -16,6 +16,8 @@
 
 'use client'
 
+import { useEffect, useRef } from 'react'
+
 interface FirstJudgeProps {
   visible: boolean
   onJudge: (answer: 'yes' | 'no') => void
@@ -24,7 +26,22 @@ interface FirstJudgeProps {
 const BASE =
   'flex flex-1 items-center justify-center gap-2.5 rounded-[var(--r-md)] border bg-[var(--bg)] px-4 py-4 min-h-[56px] font-display text-[14.5px] font-[600] transition-[background-color,border-color,color] duration-[var(--dur-fast)] ease-[var(--ease)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2'
 
+
+/**
+ * T-0457 — 방금 누른 단추가 든 묶음이 inert 가 되면 초점이 body 로 떨어진다(HTML focus fixup).
+ *   이 묶음이 보이게 될 때 **초점을 잃은 경우에만** 첫 단추로 옮긴다 — 학습자가 고른 다른 조작(북마크 · 발음 · 뒤집기)에
+ *   있는 초점은 빼앗지 않는다. 초점 이동일 뿐 판정 · 평가는 하지 않는다(자동 제출 없음).
+ */
+function focusWasLost(): boolean {
+  const el = document.activeElement
+  return !el || el === document.body || !!el.closest('[inert]')
+}
+
 export function FirstJudge({ visible, onJudge }: FirstJudgeProps) {
+  const firstRef = useRef<HTMLButtonElement>(null)
+  useEffect(() => {
+    if (visible && focusWasLost()) firstRef.current?.focus()
+  }, [visible])
   return (
     <div
       className={`mt-4 flex w-full max-w-[540px] gap-2 transition-[opacity,transform] duration-[var(--dur-slow)] ease-[var(--ease)] ${
@@ -35,6 +52,7 @@ export function FirstJudge({ visible, onJudge }: FirstJudgeProps) {
       ref={(node) => { if (node) node.inert = !visible }}
     >
       <button
+        ref={firstRef}
         onClick={() => onJudge('no')}
         className={`${BASE} border-[var(--bd)] text-[var(--t2)] hover:border-[var(--t3)] hover:bg-[var(--bg2)] hover:text-[var(--t1)] focus-visible:ring-[var(--t3)]`}
       >
