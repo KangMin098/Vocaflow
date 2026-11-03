@@ -1,0 +1,44 @@
+[
+  {
+    "width": 1280,
+    "question_unchanged_after_ctrl2": true,
+    "graded_after_ctrl2": 0,
+    "ctrl2_default_prevented": false,
+    "overflow_x": 0,
+    "option_heights": [
+      74,
+      74,
+      74,
+      74
+    ],
+    "focus_ring": {
+      "focusVisible": true,
+      "outline": "none 3px",
+      "boxShadow": "color(srgb 0.545098 0.360784 0.964706 / 0.32) 0px 0px 0px 3px"
+    },
+    "focus_ring_visible": true,
+    "page_errors": 0,
+    "app_css_bytes": 359242
+  },
+  {
+    "width": 1440,
+    "question_unchanged_after_ctrl2": true,
+    "graded_after_ctrl2": 0,
+    "ctrl2_default_prevented": false,
+    "overflow_x": 0,
+    "option_heights": [
+      74,
+      74,
+      74,
+      74
+    ],
+    "focus_ring": {
+      "focusVisible": true,
+      "outline": "none 3px",
+      "boxShadow": "color(srgb 0.545098 0.360784 0.964706 / 0.32) 0px 0px 0px 3px"
+    },
+    "focus_ring_visible": true,
+    "page_errors": 0,
+    "app_css_bytes": 359242
+  }
+]

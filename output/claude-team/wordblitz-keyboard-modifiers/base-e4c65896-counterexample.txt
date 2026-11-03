@@ -1,0 +1,109 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+◇ injected env (0) from ..\..\.env.local // tip: ◈ encrypted .env [www.dotenvx.com]
+◇ injected env (0) from .env.local // tip: ⌘ override existing { override: true }
+
+[7m[1m[36m RUN [39m[22m[27m [36mv1.6.1[39m [90mD:/workspace/vocaflow-wordblitz-modifiers/apps/web[39m
+
+ [33m❯[39m src/components/game/wordblitz/__tests__/keyboard-modifier-guard.test.tsx [2m ([22m[2m7 tests[22m [2m|[22m [31m6 failed[39m[2m)[22m[33m 33100[2mms[22m[39m
+[31m   [33m❯[31m src/components/game/wordblitz/__tests__/keyboard-modifier-guard.test.tsx[2m > [22mWordBlitz 숫자 키 — 수식 키 · 반복 · 조합은 답이 아니다 (T-0476)[2m > [22m반례: ctrlKey+2 → 채점 0건 · 같은 문항 그대로 · 브라우저 동작을 막지 않는다[39m
+[31m     → expected true to be false // Object.is equality[39m
+[31m   [33m❯[31m src/components/game/wordblitz/__tests__/keyboard-modifier-guard.test.tsx[2m > [22mWordBlitz 숫자 키 — 수식 키 · 반복 · 조합은 답이 아니다 (T-0476)[2m > [22m반례: metaKey+2 → 채점 0건 · 같은 문항 그대로 · 브라우저 동작을 막지 않는다[39m
+[31m     → expected true to be false // Object.is equality[39m
+[31m   [33m❯[31m src/components/game/wordblitz/__tests__/keyboard-modifier-guard.test.tsx[2m > [22mWordBlitz 숫자 키 — 수식 키 · 반복 · 조합은 답이 아니다 (T-0476)[2m > [22m반례: altKey+2 → 채점 0건 · 같은 문항 그대로 · 브라우저 동작을 막지 않는다[39m
+[31m     → expected true to be false // Object.is equality[39m
+[31m   [33m❯[31m src/components/game/wordblitz/__tests__/keyboard-modifier-guard.test.tsx[2m > [22mWordBlitz 숫자 키 — 수식 키 · 반복 · 조합은 답이 아니다 (T-0476)[2m > [22m반례: 자동 반복(repeat) 1 → 채점 0건[39m
+[31m     → expected true to be false // Object.is equality[39m
+[31m   [33m❯[31m src/components/game/wordblitz/__tests__/keyboard-modifier-guard.test.tsx[2m > [22mWordBlitz 숫자 키 — 수식 키 · 반복 · 조합은 답이 아니다 (T-0476)[2m > [22m반례: 한글 조합 중(isComposing) 1 → 채점 0건[39m
+[31m     → expected [ 'wrong:inclined' ] to deeply equal [][39m
+[31m   [33m❯[31m src/components/game/wordblitz/__tests__/keyboard-modifier-guard.test.tsx[2m > [22mWordBlitz 숫자 키 — 수식 키 · 반복 · 조합은 답이 아니다 (T-0476)[2m > [22m수식 키 뒤 맨 숫자는 그대로 답한다 · 처리 안 된 오류 없음[39m
+[31m     → expected [ 'correct:courage' ] to deeply equal [][39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[1m[7m Failed Tests 6 [27m[22m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/components/game/wordblitz/__tests__/keyboard-modifier-guard.test.tsx[2m > [22mWordBlitz 숫자 키 — 수식 키 · 반복 · 조합은 답이 아니다 (T-0476)[2m > [22m반례: ctrlKey+2 → 채점 0건 · 같은 문항 그대로 · 브라우저 동작을 막지 않는다
+[31m[1m[7m FAIL [27m[22m[39m src/components/game/wordblitz/__tests__/keyboard-modifier-guard.test.tsx[2m > [22mWordBlitz 숫자 키 — 수식 키 · 반복 · 조합은 답이 아니다 (T-0476)[2m > [22m반례: metaKey+2 → 채점 0건 · 같은 문항 그대로 · 브라우저 동작을 막지 않는다
+[31m[1m[7m FAIL [27m[22m[39m src/components/game/wordblitz/__tests__/keyboard-modifier-guard.test.tsx[2m > [22mWordBlitz 숫자 키 — 수식 키 · 반복 · 조합은 답이 아니다 (T-0476)[2m > [22m반례: altKey+2 → 채점 0건 · 같은 문항 그대로 · 브라우저 동작을 막지 않는다
+[31m[1mAssertionError[22m: expected true to be false // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- false[39m
+[31m+ true[39m
+
+[36m [2m❯[22m src/components/game/wordblitz/__tests__/keyboard-modifier-guard.test.tsx:[2m139:25[22m[39m
+    [90m137| [39m      [35mconst[39m prevented [33m=[39m [35mawait[39m [34mkey[39m({ key[33m:[39m [32m'2'[39m[33m,[39m [mod][33m:[39m [35mtrue[39m })
+    [90m138| [39m      [35mawait[39m [34mtick[39m([34m200[39m)
+    [90m139| [39m      [34mexpect[39m(prevented)[33m.[39m[34mtoBe[39m([35mfalse[39m)
+    [90m   | [39m                        [31m^[39m
+    [90m140| [39m      [34mexpect[39m([35mawait[39m [34mgraded[39m())[33m.[39m[34mtoEqual[39m([])
+    [90m141| [39m      [34mexpect[39m([35mawait[39m page[33m.[39m[34mlocator[39m([32m'section.wbz-tiles'[39m)[33m.[39m[34minnerText[39m())[33m.[39m[34mtoBe[39m…
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/components/game/wordblitz/__tests__/keyboard-modifier-guard.test.tsx[2m > [22mWordBlitz 숫자 키 — 수식 키 · 반복 · 조합은 답이 아니다 (T-0476)[2m > [22m반례: 자동 반복(repeat) 1 → 채점 0건
+[31m[1mAssertionError[22m: expected true to be false // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- false[39m
+[31m+ true[39m
+
+[36m [2m❯[22m src/components/game/wordblitz/__tests__/keyboard-modifier-guard.test.tsx:[2m149:23[22m[39m
+    [90m147| [39m    [35mconst[39m prevented [33m=[39m [35mawait[39m [34mkey[39m({ key[33m:[39m [32m'1'[39m[33m,[39m repeat[33m:[39m [35mtrue[39m })
+    [90m148| [39m    [35mawait[39m [34mtick[39m([34m200[39m)
+    [90m149| [39m    [34mexpect[39m(prevented)[33m.[39m[34mtoBe[39m([35mfalse[39m)
+    [90m   | [39m                      [31m^[39m
+    [90m150| [39m    [34mexpect[39m([35mawait[39m [34mgraded[39m())[33m.[39m[34mtoEqual[39m([])
+    [90m151| [39m  })
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/components/game/wordblitz/__tests__/keyboard-modifier-guard.test.tsx[2m > [22mWordBlitz 숫자 키 — 수식 키 · 반복 · 조합은 답이 아니다 (T-0476)[2m > [22m반례: 한글 조합 중(isComposing) 1 → 채점 0건
+[31m[1mAssertionError[22m: expected [ 'wrong:inclined' ] to deeply equal [][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- Array [][39m
+[31m+ Array [[39m
+[31m+   "wrong:inclined",[39m
+[31m+ ][39m
+
+[36m [2m❯[22m src/components/game/wordblitz/__tests__/keyboard-modifier-guard.test.tsx:[2m156:28[22m[39m
+    [90m154| [39m    [35mawait[39m [34mkey[39m({ key[33m:[39m [32m'1'[39m[33m,[39m isComposing[33m:[39m [35mtrue[39m })
+    [90m155| [39m    [35mawait[39m [34mtick[39m([34m200[39m)
+    [90m156| [39m    [34mexpect[39m([35mawait[39m [34mgraded[39m())[33m.[39m[34mtoEqual[39m([])
+    [90m   | [39m                           [31m^[39m
+    [90m157| [39m  })
+    [90m158| [39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/6]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/components/game/wordblitz/__tests__/keyboard-modifier-guard.test.tsx[2m > [22mWordBlitz 숫자 키 — 수식 키 · 반복 · 조합은 답이 아니다 (T-0476)[2m > [22m수식 키 뒤 맨 숫자는 그대로 답한다 · 처리 안 된 오류 없음
+[31m[1mAssertionError[22m: expected [ 'correct:courage' ] to deeply equal [][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- Array [][39m
+[31m+ Array [[39m
+[31m+   "correct:courage",[39m
+[31m+ ][39m
+
+[36m [2m❯[22m src/components/game/wordblitz/__tests__/keyboard-modifier-guard.test.tsx:[2m162:28[22m[39m
+    [90m160| [39m    [35mawait[39m [34mkey[39m({ key[33m:[39m [32m'2'[39m[33m,[39m ctrlKey[33m:[39m [35mtrue[39m })
+    [90m161| [39m    [35mawait[39m [34mtick[39m()
+    [90m162| [39m    [34mexpect[39m([35mawait[39m [34mgraded[39m())[33m.[39m[34mtoEqual[39m([])
+    [90m   | [39m                           [31m^[39m
+    [90m163| [39m    [34mexpect[39m([35mawait[39m [34mprompt[39m())[33m.[39m[34mtoBeTruthy[39m()
+    [90m164| [39m    [35mawait[39m [34mkey[39m({ key[33m:[39m [32m'2'[39m })
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/6]⎯[22m[39m
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m6 failed[39m[22m[2m | [22m[1m[32m1 passed[39m[22m[90m (7)[39m
+[2m   Start at [22m 19:06:35
+[2m   Duration [22m 37.44s[2m (transform 183ms, setup 0ms, collect 942ms, tests 33.10s, environment 1ms, prepare 511ms)[22m
+

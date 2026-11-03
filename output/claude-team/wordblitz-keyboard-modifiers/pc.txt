@@ -1,0 +1,2 @@
+PC 1280/1440: captured with real app CSS (css/build-css.mjs -> app.css, not committed) via keyboard-modifier-guard.test.tsx WBZ_CSS/WBZ_SHOTS case; log vitest-pc.txt (8/8, exit 0). Playing phase, focus on option 1 via Tab, then Ctrl+2: question unchanged, 0 graded, defaultPrevented false, overflow-x 0, options 74px, focus-visible ring (3px box-shadow), page errors 0. See shots/pc-measurements.json and shots/pc1280|pc1440-after-ctrl2-focus.png.
+Stage phase (card choice) NOT_RUN: guard returns before the phase branch; reaching stage in the harness needs a multi-shot run.
