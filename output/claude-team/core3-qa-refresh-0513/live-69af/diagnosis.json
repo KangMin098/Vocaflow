@@ -1,0 +1,14 @@
+{
+  "$comment": "T-0517 69af — read-only diagnosis of history_links_to_attempt:0 (source at pinned 6d95d7dfe + read-only data). No rerun, no login.",
+  "finding": "RUNNER DEFECT (race), not an app or data defect",
+  "data": "the new attempt is A newest practice row (responded_at 04:58:37Z, item_role practice, dcp_item_id set) — readPracticeAttemptHistory (eq user_id, item_role practice, dcp_item_id not null, order responded_at desc, limit 20) returns it first",
+  "source": [
+    "PracticeAttemptHistory.tsx renders the list (and every practice-history-open link) INSIDE <ReceiptViewerGate viewerId=…>",
+    "ReceiptViewerGate (client) uses useStoryAuthGuard; while status is 'checking' it renders receipt-viewer-hidden instead of children; links appear only after status becomes 'same'",
+    "the receipt page uses the same gate; there the runner waits for receipt-ready (locator.waitFor), which is why A_receipt_ready passed twice"
+  ],
+  "runner": "reenterFromHistory waits only for the practice-history section and data-state ok (server-rendered), then counts practice-history-open[href=/practice/receipt/<id>] immediately — before the client gate can finish checking, so the count is 0",
+  "not_excluded": "a gate result of 'changed' cannot be ruled out from the redacted evidence (no DOM state recorded); the receipt page gate resolved 'same' seconds earlier in the same context",
+  "minimal_fix_proposal": "in reenterFromHistory, wait boundedly (read-only) for the gate to resolve: either the exact link appears, or receipt-viewer-hidden shows data-viewer=changed (=> STOP_IDENTITY_MISMATCH); count only after that. Needs new hashes and a fresh approval; not implemented here",
+  "also": "result.blocked {A:6,B:1} is the analytics-blocked request count, not Auth latch aborts; the Auth latch did not fire per the result (no auth_blocked problem)"
+}
