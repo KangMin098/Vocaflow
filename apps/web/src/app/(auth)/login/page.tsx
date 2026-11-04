@@ -38,6 +38,9 @@ function LoginForm() {
 
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
+  // handleSubmit 안에서는 제출 순간의 실제 입력값과 구분한다
+  const emailState = email
+  const passwordState = password
   const [loading, setLoading] = useState(false)
   const [submitted, setSubmitted] = useState(false)
   /** 인증 실패 인라인 배너 메시지 — null 이면 미표시 */
@@ -77,9 +80,19 @@ function LoginForm() {
     }
   }, [])
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
     if (inflight.current) return
+    // 제출 시점의 실제 입력값 — 하이드레이션 전에 친 글자 · 자동 완성은 DOM 에만 있고 onChange 가 오지 않을 수 있다.
+    //   표준 FormData 로 같은 순간에 읽어 검증과 이번 시도 하나에 똑같이 쓴다(기록 · 저장 안 함).
+    const form = new FormData(e.currentTarget)
+    const formEmail = form.get('email')
+    const formPassword = form.get('password')
+    // 제출된 값이 정본이다 — 칸이 없거나(비활성 · 누락) 문자열이 아니면 빈 값으로 검증한다(낡은 state 로 대신하지 않는다)
+    const email = typeof formEmail === 'string' ? formEmail : ''
+    const password = typeof formPassword === 'string' ? formPassword : ''
+    if (email !== emailState) setEmail(email)
+    if (password !== passwordState) setPassword(password)
     setSubmitted(true)
     setAuthError(null)
 
@@ -232,7 +245,8 @@ function LoginForm() {
       )}
 
       {/* ── 폼 ── */}
-      <form onSubmit={handleSubmit} className="space-y-s-4">
+      {/* method="post" — 하이드레이션 전 기본 제출이 GET 이면 이메일 · 비밀번호가 주소창 · 기록에 남는다 */}
+      <form method="post" onSubmit={handleSubmit} className="space-y-s-4">
         {/* 이메일 */}
         <FormField label="이메일" required error={emailError}>
           {(props) => (
@@ -241,6 +255,7 @@ function LoginForm() {
               placeholder="user@vocaflow.com"
               prefix={<Mail size={16} />}
               state={emailError ? 'error' : 'default'}
+              name="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               autoComplete="email"
@@ -271,6 +286,7 @@ function LoginForm() {
               prefix={<Lock size={16} />}
               showPasswordToggle
               state={passwordError ? 'error' : 'default'}
+              name="password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               autoComplete="current-password"

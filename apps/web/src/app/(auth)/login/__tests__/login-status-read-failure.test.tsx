@@ -126,7 +126,8 @@ beforeAll(async () => {
     logLevel: 'error',
     banner: { js: 'globalThis.process ??= { env: {} };' },
     define: { 'process.env.NODE_ENV': '"development"', 'process.env.NEXT_PUBLIC_SUPABASE_URL': `"${SB_URL}"`, 'process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY': '"synthetic-anon"' },
-    nodePaths: [path.join(web, 'node_modules')],
+    // node_modules 가 없는 격리 worktree 에서는 NODE_PATH(설치된 main 의존성, 읽기 전용)로 찾는다
+    nodePaths: [path.join(web, 'node_modules'), ...(process.env.NODE_PATH?.split(path.delimiter).filter(Boolean) ?? [])],
     loader: { '.css': 'empty', '.png': 'empty', '.svg': 'empty', '.webp': 'empty' },
     plugins: BASE ? [baseSwap(BASE)] : [],
     alias: {

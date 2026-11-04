@@ -32,8 +32,10 @@ globalThis.__held = []
 globalThis.__release = () => { const q = globalThis.__held; globalThis.__held = []; q.forEach((f) => f()) }
 const client = {
   auth: {
-    signInWithPassword: async () => {
+    signInWithPassword: async (c) => {
       globalThis.__signIn++
+      globalThis.__lastEmail = c && c.email
+      globalThis.__lastPasswordMatches = !!c && c.password === 'abcd1234'
       if (plan === 'reject') throw new Error('Failed to fetch')
       if (plan === 'error') return { data: { user: null, session: null }, error: { message: 'Invalid login credentials' } }
       if (plan === 'hold') await new Promise((r) => globalThis.__held.push(r))
@@ -97,7 +99,8 @@ beforeAll(async () => {
     logLevel: 'error',
     banner: { js: 'globalThis.process ??= { env: {} };' },
     define: { 'process.env.NODE_ENV': '"development"', 'process.env.NEXT_PUBLIC_SUPABASE_URL': '"http://127.0.0.1:9"', 'process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY': '"double"' },
-    nodePaths: [path.join(web, 'node_modules')],
+    // node_modules 가 없는 격리 worktree 에서는 NODE_PATH(설치된 main 의존성, 읽기 전용)로 찾는다
+    nodePaths: [path.join(web, 'node_modules'), ...(process.env.NODE_PATH?.split(path.delimiter).filter(Boolean) ?? [])],
     loader: { '.css': 'empty', '.png': 'empty', '.svg': 'empty', '.webp': 'empty' },
     plugins: BASE ? [BASE_SWAP] : [],
     alias: {
@@ -231,6 +234,88 @@ describe('로그인 제출 초점 · 중복 제출 · 회원가입 링크(마운
     expect(await p.locator('p[role="alert"]', { hasText: '이메일을 입력해주세요' }).count()).toBe(1)
     expect(await p.locator('p[role="alert"]', { hasText: '비밀번호를 입력해주세요' }).count()).toBe(1)
     expect(await signIns(p)).toBe(0)
+    await p.close()
+  }, 60_000)
+
+  // 하이드레이션 전에 친 글자 · 자동 완성 — DOM 값은 있는데 React onChange 가 오지 않아 state 가 비어 있는 경우
+  const setDomOnly = (p: Page, email: string, password: string) =>
+    p.evaluate(([e, pw]) => {
+      const em = document.querySelector('input[type="email"]') as HTMLInputElement
+      const ps = document.querySelector('input[autocomplete="current-password"]') as HTMLInputElement
+      em.value = e
+      ps.value = pw
+    }, [email, password])
+  async function openEmpty(plan: Plan): Promise<Page> {
+    const page = await browser.newPage({ viewport: { width: 1280, height: 900 } })
+    await page.route('**/*', (r) => (r.request().url().startsWith('http://127.0.0.1') ? r.continue() : r.abort()))
+    await page.goto(`${url}?next=%2Fjoin%2FABC234&plan=${plan}`)
+    await page.waitForSelector('form button[type="submit"]', { timeout: 15_000 })
+    return page
+  }
+
+  it('DOM 에만 있는 입력(onChange 없음)도 제출 순간 값으로 1회 시도 · 오류 없음 · 이동', async () => {
+    const p = await openEmpty('ok')
+    await setDomOnly(p, 'learner@example.com', 'abcd1234')
+    await submit(p).click()
+    await until(async () => (await signIns(p)) > 0)
+    expect(await signIns(p)).toBe(1)
+    expect(await p.evaluate(() => (globalThis as unknown as { __lastEmail: string }).__lastEmail)).toBe('learner@example.com')
+    expect(await p.evaluate(() => (globalThis as unknown as { __lastPasswordMatches: boolean }).__lastPasswordMatches)).toBe(true)
+    expect(await p.locator('p[role="alert"]').count()).toBe(0)
+    await until(async () => (await nav(p)).length > 0)
+    expect((await nav(p)).filter((x) => x[0] === 'replace')).toEqual([['replace', '/join/ABC234']])
+    await p.close()
+  }, 60_000)
+
+  it('DOM 에만 있는 잘못된 이메일 — 타이핑과 같이 막힌다 · signIn 0 · 이동 없음 · 입력 보존', async () => {
+    const p = await openEmpty('ok')
+    await setDomOnly(p, 'not-an-email', 'abcd1234')
+    await submit(p).click()
+    await p.waitForTimeout(300)
+    expect(await signIns(p)).toBe(0)
+    expect(await nav(p)).toEqual([])
+    expect(await p.inputValue('input[type="email"]')).toBe('not-an-email')
+    await p.close()
+  }, 60_000)
+
+  it('DOM 에만 있는 이메일 + 빈 비밀번호 — 비밀번호 오류 · signIn 0 · 이메일 state 맞춤', async () => {
+    const p = await openEmpty('ok')
+    await setDomOnly(p, 'learner@example.com', '')
+    await p.evaluate(() => { (document.querySelector('form') as HTMLFormElement).noValidate = true })
+    await submit(p).click()
+    await until(async () => (await p.locator('p[role="alert"]').count()) > 0)
+    expect(await p.locator('p[role="alert"]', { hasText: '비밀번호를 입력해주세요' }).count()).toBe(1)
+    expect(await p.locator('p[role="alert"]', { hasText: '이메일을 입력해주세요' }).count()).toBe(0)
+    expect(await p.inputValue('input[type="email"]')).toBe('learner@example.com')
+    expect(await signIns(p)).toBe(0)
+    await p.close()
+  }, 60_000)
+
+  it('하이드레이션 전 기본 제출 계약 — form method=post(GET 이면 자격 증명이 주소에 실린다) · 칸 이름 email/password', async () => {
+    const p = await openEmpty('ok')
+    const c = await p.evaluate(() => {
+      const f = document.querySelector('form') as HTMLFormElement
+      return { attr: f.getAttribute('method'), method: f.method, names: [...f.elements].map((e) => (e as HTMLInputElement).name).filter(Boolean) }
+    })
+    expect(c.attr).toBe('post')
+    expect(c.method).toBe('post')
+    expect(c.names).toEqual(['email', 'password'])
+    expect(await submit(p).getAttribute('disabled')).toBeNull()
+    await p.close()
+  }, 60_000)
+
+  it('제출 값이 정본 — state 에 값이 있어도 칸이 비활성(FormData 에 없음)이면 빈 값으로 검증 · signIn 0', async () => {
+    const { page: p } = await open('ok')
+    await p.evaluate(() => {
+      const f = document.querySelector('form') as HTMLFormElement
+      f.noValidate = true
+      ;(document.querySelector('input[type="email"]') as HTMLInputElement).disabled = true
+    })
+    await submit(p).click()
+    await until(async () => (await p.locator('p[role="alert"]').count()) > 0)
+    expect(await p.locator('p[role="alert"]', { hasText: '이메일을 입력해주세요' }).count()).toBe(1)
+    expect(await signIns(p)).toBe(0)
+    expect(await nav(p)).toEqual([])
     await p.close()
   }, 60_000)
 
