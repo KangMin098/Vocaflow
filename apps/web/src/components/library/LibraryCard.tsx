@@ -1,6 +1,7 @@
 // apps/web/src/components/library/LibraryCard.tsx
 
 import type { LibraryText } from '@/types/library'
+import { readingLifecycleOf } from '@/lib/library/reading-lifecycle'
 import { BookOpen } from 'lucide-react'
 import Link from 'next/link'
 import { CEFRBadge } from './CEFRBadge'
@@ -10,8 +11,8 @@ interface LibraryCardProps {
 }
 
 export function LibraryCard({ text }: LibraryCardProps) {
-  const isComplete = text.progressPercent >= 100
-  const isStarted = text.progressPercent > 0
+  const isComplete = readingLifecycleOf(text) === 'completed'
+  const isStarted = readingLifecycleOf(text) === 'in_progress'
 
   let progressLabel = '시작'
   let progressColor: string = 'var(--t3)'
@@ -19,7 +20,7 @@ export function LibraryCard({ text }: LibraryCardProps) {
     progressLabel = '완료'
     progressColor = 'var(--success)'
   } else if (isStarted) {
-    progressLabel = `${text.progressPercent}%`
+    progressLabel = text.progressPercent > 0 ? `${text.progressPercent}%` : '이어 학습'
     progressColor = 'var(--p)'
   }
 

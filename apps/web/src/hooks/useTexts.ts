@@ -13,6 +13,7 @@ import { useEffect, useRef, useState } from 'react'
 import useSWR from 'swr'
 
 import { createClient } from '@/lib/supabase/client'
+import { readingLifecycleFromStatus, readingLifecycleOf } from '@/lib/library/reading-lifecycle'
 import type { CEFRLevel, LibraryText } from '@/types/library'
 
 import type { Tables } from '@vocaflow/types'
@@ -64,6 +65,7 @@ function mapDbToLibraryText(row: TextsRow, articleMeta?: Map<string, ArticleCove
       content.slice(0, 100).trim() + (content.length > 100 ? '…' : ''),
     wordCount,
     progressPercent: progress,
+    readingLifecycle: readingLifecycleFromStatus(row.status, progress),
     totalPages,
     currentPage,
     coverGradient: {
@@ -111,6 +113,11 @@ type JoinedRow = TextsRow & { library_books: LibraryBookMeta | null }
  * v06.32 — getResumeTarget 로직 client-side 동일 적용 (서버 redirect 우회).
  * 우선순위: in_progress > not_started > 첫 chapter.
  */
+function groupReadingLifecycle(rows: JoinedRow[], total: number) {
+  const states = rows.map(r => readingLifecycleFromStatus(r.status, Number(r.progress_percent ?? 0)))
+  if (rows.length > 0 && rows.length === total && states.every(s => s === 'completed')) return 'completed' as const
+  return states.some(s => s !== 'not_started') ? 'in_progress' as const : 'not_started' as const
+}
 function pickResumeTextId(sortedChapters: JoinedRow[]): string | null {
   const inProg = sortedChapters.find((r) => r.status === 'in_progress')
   if (inProg) return inProg.id
@@ -139,16 +146,18 @@ function aggregateUserBookChapters(
   const cefrLevel = (first.cefr_level || 'B1') as CEFRLevel
 
   const totalChapters = sorted.length
-  const completed = sorted.filter(
+  const progressCompleted = sorted.filter(
     (r) => Number(r.progress_percent ?? 0) >= 100,
   ).length
+  const completed = sorted.filter(
+    (r) => Number(r.progress_percent ?? 0) >= 100 && readingLifecycleFromStatus(r.status, Number(r.progress_percent ?? 0)) === 'completed',
+  ).length
   const inProgress = sorted.filter((r) => {
-    const p = Number(r.progress_percent ?? 0)
-    return p > 0 && p < 100
+    return readingLifecycleFromStatus(r.status, Number(r.progress_percent ?? 0)) === 'in_progress'
   }).length
 
   const progressPercent =
-    totalChapters > 0 ? Math.round((completed / totalChapters) * 100) : 0
+    totalChapters > 0 ? Math.round((progressCompleted / totalChapters) * 100) : 0
 
   const wordCount = sorted.reduce((acc, r) => {
     const c = r.content ?? ''
@@ -174,6 +183,7 @@ function aggregateUserBookChapters(
     preview: previewParts.join(' · '),
     wordCount,
     progressPercent,
+    readingLifecycle: groupReadingLifecycle(sorted, totalChapters),
     totalPages: totalChapters,
     currentPage: completed,
     coverGradient: {
@@ -209,16 +219,18 @@ function aggregateBookChapters(
     'B1') as CEFRLevel
 
   const totalChapters = meta?.chapter_count ?? sorted.length
-  const completed = sorted.filter(
+  const progressCompleted = sorted.filter(
     (r) => Number(r.progress_percent ?? 0) >= 100,
   ).length
+  const completed = sorted.filter(
+    (r) => Number(r.progress_percent ?? 0) >= 100 && readingLifecycleFromStatus(r.status, Number(r.progress_percent ?? 0)) === 'completed',
+  ).length
   const inProgress = sorted.filter((r) => {
-    const p = Number(r.progress_percent ?? 0)
-    return p > 0 && p < 100
+    return readingLifecycleFromStatus(r.status, Number(r.progress_percent ?? 0)) === 'in_progress'
   }).length
 
   const progressPercent =
-    totalChapters > 0 ? Math.round((completed / totalChapters) * 100) : 0
+    totalChapters > 0 ? Math.round((progressCompleted / totalChapters) * 100) : 0
 
   const wordCount = sorted.reduce((acc, r) => {
     const c = r.content ?? ''
@@ -244,6 +256,7 @@ function aggregateBookChapters(
     preview: previewParts.join(' · '),
     wordCount,
     progressPercent,
+    readingLifecycle: groupReadingLifecycle(sorted, totalChapters),
     totalPages: totalChapters,
     currentPage: completed,
     coverGradient: {
@@ -475,16 +488,16 @@ export function useTexts(): UseTextsResult {
 
   const stats = {
     total: texts.length,
-    conquered: texts.filter((t) => t.progressPercent >= 100).length,
+    conquered: texts.filter((t) => readingLifecycleOf(t) === 'completed').length,
     inProgress: texts.filter(
-      (t) => t.progressPercent > 0 && t.progressPercent < 100,
+      (t) => readingLifecycleOf(t) === 'in_progress',
     ).length,
-    notStarted: texts.filter((t) => t.progressPercent === 0).length,
+    notStarted: texts.filter((t) => readingLifecycleOf(t) === 'not_started').length,
   }
 
   const continueText =
     texts
-      .filter((t) => t.progressPercent > 0 && t.progressPercent < 100)
+      .filter((t) => readingLifecycleOf(t) === 'in_progress')
       .sort((a, b) => {
         const aTime = a.lastStudiedAt?.getTime() ?? 0
         const bTime = b.lastStudiedAt?.getTime() ?? 0

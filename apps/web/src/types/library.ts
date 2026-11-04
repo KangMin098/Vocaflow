@@ -25,6 +25,8 @@ export type ModeKey =
 
 export type ModeStatus = 'done' | 'active' | 'pending'
 
+export type ReadingLifecycle = 'not_started' | 'in_progress' | 'completed'
+
 export interface LibraryText {
   id: string
   title: string
@@ -33,6 +35,8 @@ export interface LibraryText {
   category: string
   preview: string
   wordCount: number
+  /** Reading lifecycle is separate from numeric completion and skill mastery. */
+  readingLifecycle?: ReadingLifecycle
   progressPercent: number
   totalPages: number
   currentPage: number
