@@ -104,7 +104,7 @@ export function UnifiedHeader({
   const isUserBookGroup = hasChapterContext && !text.bookId && Boolean(text.userBookGroupId)
   const totalChapters = chapters.length
   const completedCount = chapters.filter(
-    (c) => c.status === 'completed' || c.status === 'extracted' || c.status === 'conquered',
+    (c) => c.status === 'completed' || c.status === 'conquered',
   ).length
 
   const currentIdx = hasChapterContext

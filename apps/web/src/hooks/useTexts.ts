@@ -149,9 +149,7 @@ function aggregateUserBookChapters(
   const progressCompleted = sorted.filter(
     (r) => Number(r.progress_percent ?? 0) >= 100,
   ).length
-  const completed = sorted.filter(
-    (r) => Number(r.progress_percent ?? 0) >= 100 && readingLifecycleFromStatus(r.status, Number(r.progress_percent ?? 0)) === 'completed',
-  ).length
+  const completed = progressCompleted
   const inProgress = sorted.filter((r) => {
     return readingLifecycleFromStatus(r.status, Number(r.progress_percent ?? 0)) === 'in_progress'
   }).length
@@ -222,9 +220,7 @@ function aggregateBookChapters(
   const progressCompleted = sorted.filter(
     (r) => Number(r.progress_percent ?? 0) >= 100,
   ).length
-  const completed = sorted.filter(
-    (r) => Number(r.progress_percent ?? 0) >= 100 && readingLifecycleFromStatus(r.status, Number(r.progress_percent ?? 0)) === 'completed',
-  ).length
+  const completed = progressCompleted
   const inProgress = sorted.filter((r) => {
     return readingLifecycleFromStatus(r.status, Number(r.progress_percent ?? 0)) === 'in_progress'
   }).length
