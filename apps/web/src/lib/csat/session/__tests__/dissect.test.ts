@@ -100,6 +100,11 @@ describe('출제자의 수 — 학습자 세션 규칙', () => {
     expect(plan.map(i => i.id)).not.toContain(a.id)
     expect(new Set(plan.map(i => i.id)).size).toBe(3)
     expect(plan[0].topic).not.toBe(plan[1].topic)
+    // 같은 공식의 다른 문항이 없거나(누락·준비 안 됨) 원문을 빼면 쌍이 모자라면 외운 원문항으로 대신하지 않는다
+    expect(composeDissection(catalog([a, c, d]), record, due, [], a.formulaTag)).toEqual([])
+    const unready = { ...b, history: [] }
+    expect(composeDissection(catalog([a, unready, c, d]), record, due, [], a.formulaTag)).toEqual([])
+    expect(composeDissection(catalog([a, b, c]), record, due, [], a.formulaTag)).toEqual([])
   })
   it('지정 공식과 무관한 도래 복습은 그 공식의 선택을 가로채지 않는다', () => {
     const e = item('2026#35', '역사', '원리 둘')

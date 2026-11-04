@@ -229,6 +229,8 @@ export function composeDissection(catalog: DissectionCatalog, record: Dissection
     // 공식을 지정해 들어왔으면 그 공식의 복습만 예약한다 — 다른 공식의 도래 복습이 선택을 가로채지 않게
     const dueFor = tag ? due.filter(q => q.tag === tag) : due
     const reserved = dueFor.flatMap(q => items.filter(i => i.formulaTag === q.tag && i.id !== q.source))[0]
+    // 지정 공식의 복습이 도래했는데 다른 문항이 없으면 외운 원문항으로 대신하지 않는다 — 이 유형은 건너뛴다(S6)
+    if (tag && dueFor.length > 0 && !reserved) continue
     // 복습이 걸린 세트에서는 그 복습의 **원래 문항**도 뺀다 — 한 세트 안에서 외운 문항을 다시 보면 복습이 아니다(ia-design S6)
     const reservedSource = reserved ? dueFor.find(q => q.tag === reserved.formulaTag && q.source !== reserved.id)?.source : undefined
     const available = items.filter(i => i.id !== reserved?.id && i.id !== reservedSource)
