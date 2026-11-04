@@ -20,6 +20,7 @@ import type { CEFRLevel, LibraryText } from '@/types/library';
 import { TextContentProvider, type TextContentData } from './text-content-context';
 import { TextLayoutReadFailure } from './layout-read-failure';
 import { ReaderViewerGate } from './reader-viewer-gate';
+import { ReadingOpenMarker } from './reading-open-marker';
 import { buildParagraphsFromContent } from './text-content-helpers';
 import { buildEvidenceSentenceMap, contentHash } from '@/lib/scriptquiz/reader-anchor';
 import {
@@ -500,6 +501,7 @@ export default async function TextWorkspaceLayout({ children, params }: LayoutPr
   return (
     <TextContentProvider value={textContentValue}>
       <ReaderViewerGate ownerId={text.user_id} textId={text.id}>
+        <ReadingOpenMarker textId={text.id} ownerId={text.user_id} />
         {bookContextUnavailable && (
           <p
             role="status"
