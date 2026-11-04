@@ -26,9 +26,8 @@ export type {
 } from '@/components/game/scriptquiz/types'
 
 /**
- * 화면용으로 읽는 열만. **`correct_index`·`source_snippet` 은 일부러 없다** —
- * RPC 는 그 열까지 돌려주지만(시그니처 고정) 여기서 받지 않으면 다음 사람이
- * "있으니까 쓰자" 로 다시 실어 보내는 일이 안 생긴다.
+ * 화면용으로 읽는 열만. **`correct_index`·`source_snippet` 은 공개 RPC 응답에도 없다.**
+ * 데이터베이스 계약과 앱 타입 양쪽에서 정답표가 화면으로 전달되지 않게 한다.
  */
 interface QuizQuestionRow {
   id: string
@@ -61,7 +60,7 @@ function rowToQuestion(r: QuizQuestionRow): QuizQuestion {
 
 /**
  * 큐레이션 챕터 퀴즈 세션 (공유 · library_book_id + chapter_idx 키).
- * select_book_chapter_quiz RPC(SECURITY DEFINER) 로 read — RLS 우회, 학습자 공유 콘텐츠.
+ * select_book_chapter_quiz_public RPC(SECURITY DEFINER) 로 read — 정답·근거 없이 학습자 공유 콘텐츠.
  * 제목은 list_book_chapter_quiz_catalog 에서 매칭(library_books RLS 비의존).
  * 문제 0개면 null(→ 호출부 폴백/빈 상태).
  */
@@ -77,7 +76,7 @@ export async function fetchChapterQuizSession(
   ) => Promise<{ data: unknown; error: { message: string } | null }>
 
   const [{ data: qData, error: qErr }, { data: catData }] = await Promise.all([
-    rpc('select_book_chapter_quiz', {
+    rpc('select_book_chapter_quiz_public', {
       p_book_id: libraryBookId,
       p_chapter_idx: chapterIdx,
     }),

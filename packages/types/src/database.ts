@@ -9048,6 +9048,31 @@ export type Database = {
           type: string
         }[]
       }
+      select_book_chapter_quiz_public: {
+        Args: { p_book_id: string; p_chapter_idx: number }
+        Returns: {
+          id: string
+          q_order: number
+          type: string
+          question: string
+          question_ko: string | null
+          options: Json
+        }[]
+      }
+      submit_book_chapter_quiz_answer: {
+        Args: {
+          p_book_id: string
+          p_chapter_idx: number
+          p_question_id: string
+          p_selected_index: number
+        }
+        Returns: {
+          id: string
+          correct: boolean
+          correct_index: number
+          source_snippet: string
+        }[]
+      }
       select_book_chapter_vocab: {
         Args: { p_book_id: string }
         Returns: {

@@ -12,8 +12,8 @@
 //      ① 화면에 내려가는 문항에는 정답이 없다(`QuizQuestion` 타입에서 제거).
 //      ② 답을 받은 뒤 **그 문항 하나의** 정답·근거만 서버가 다시 읽어 판정해 돌려준다.
 //
-// ⚠️ **마이그레이션·RPC 변경 없이** 한다. RPC 응답은 서버가 받으므로 앱 계층에서 자르면 된다.
-//    그래서 여기서는 같은 RPC 를 다시 부르되 **문항 하나만 골라** 내보낸다.
+// 챕터 퀴즈는 공개 문항 조회 RPC와 별도의 단일 문항 제출 RPC를 사용한다.
+// 서버는 현재 로그인·계정 상태·도서·챕터·문항·선지 범위를 다시 확인하고, 쓰기는 하지 않는다.
 //
 // ⚠️ 실패를 「오답」으로 번역하지 않는다(DCP `DcpGradeFailed` 와 같은 규칙) —
 //    맞힌 학습자에게 틀렸다고 말하는 것이 조용한 오류보다 나쁘다.
@@ -47,6 +47,10 @@ interface AnswerRow {
   source_snippet: string | null
 }
 
+interface ChapterGradeRow extends AnswerRow {
+  correct: boolean
+}
+
 /**
  * 답 하나를 서버에서 채점한다.
  *
@@ -58,6 +62,15 @@ export async function gradeScriptQuizAnswer(
   questionId: string,
   selectedIndex: number,
 ): Promise<ScriptQuizGrade> {
+  if (
+    !source ||
+    typeof source !== 'object' ||
+    !('kind' in source) ||
+    (source.kind !== 'sample' && source.kind !== 'book' && source.kind !== 'text')
+  ) {
+    return { ok: false, error: '이 자료를 사용할 수 없어요.' }
+  }
+
   if (typeof questionId !== 'string' || !questionId) return { ok: false, error: '문항을 알 수 없어요.' }
   if (!Number.isInteger(selectedIndex)) return { ok: false, error: '선택을 읽지 못했어요.' }
 
@@ -72,26 +85,36 @@ export async function gradeScriptQuizAnswer(
     }
   }
 
-  const client = await createClient()
-
   if (source.kind === 'book') {
-    if (!UUID.test(source.bookId) || !Number.isFinite(source.chapterIdx)) {
+    if (!UUID.test(source.bookId) || !UUID.test(questionId) || !Number.isInteger(source.chapterIdx)) {
       return { ok: false, error: '이 챕터를 알 수 없어요.' }
     }
+
+    const client = await createClient()
+    const { data: auth, error: authError } = await client.auth.getUser()
+    if (authError || !auth.user) return { ok: false, error: '로그인이 풀렸어요.' }
+
     // client.rpc 를 변수로 떼어내면 this 바인딩이 풀려 호출 시 throw — bind 필수
     const rpc = client.rpc.bind(client) as unknown as (
       fn: string,
       args?: Record<string, unknown>,
     ) => Promise<{ data: unknown; error: { message: string } | null }>
-    const { data, error } = await rpc('select_book_chapter_quiz', {
+    const { data, error } = await rpc('submit_book_chapter_quiz_answer', {
       p_book_id: source.bookId,
       p_chapter_idx: source.chapterIdx,
+      p_question_id: questionId,
+      p_selected_index: selectedIndex,
     })
     if (error) return { ok: false, error: error.message }
-    const row = (Array.isArray(data) ? (data as unknown as AnswerRow[]) : []).find((r) => r.id === questionId)
+    const row = (Array.isArray(data) ? (data as unknown as ChapterGradeRow[]) : []).find((r) => r.id === questionId)
     if (!row) return { ok: false, error: '이 문항을 찾지 못했어요.' }
-    return toGrade(row, selectedIndex)
+    if (typeof row.correct !== 'boolean') return { ok: false, error: '채점 결과를 확인할 수 없어요.' }
+    const grade = toGrade(row, selectedIndex)
+    if (!grade.ok || grade.correct !== row.correct) return { ok: false, error: '채점 결과를 확인할 수 없어요.' }
+    return grade
   }
+
+  const client = await createClient()
 
   // 개인 퀴즈 — `quiz_questions` 는 RLS 로 본인 행만 열린다. 그래도 user_id 를 명시해
   // "누구의 문항인가" 를 코드에도 남긴다(정책이 느슨해져도 남의 정답이 안 나가게).
