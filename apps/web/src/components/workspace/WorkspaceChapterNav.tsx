@@ -141,10 +141,10 @@ function ChapterStatusIcon({
 }) {
   const color = active ? 'text-[var(--ti)]' : 'text-[var(--t2)]';
 
-  if (status === 'completed' || status === 'extracted' || status === 'conquered') {
+  if (status === 'completed' || status === 'conquered') {
     return <Check size={12} className={`shrink-0 ${color}`} aria-label="완료" />;
   }
-  if (status === 'in_progress') {
+  if (status === 'in_progress' || status === 'extracted') {
     return <Clock size={12} className={`shrink-0 ${color}`} aria-label="진행 중" />;
   }
   return <Circle size={12} className={`shrink-0 ${color}`} aria-label="시작 전" />;

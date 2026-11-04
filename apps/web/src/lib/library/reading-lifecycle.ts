@@ -7,8 +7,8 @@ import type { LibraryText, ReadingLifecycle } from '@/types/library'
  */
 export function readingLifecycleFromStatus(status: unknown, progress: number): ReadingLifecycle {
   if (status == null) return progress >= 100 ? 'completed' : progress > 0 ? 'in_progress' : 'not_started'
-  if (status === 'completed' || status === 'extracted' || status === 'conquered') return 'completed'
-  if (status === 'in_progress' || progress > 0) return 'in_progress'
+  if (status === 'completed' || status === 'conquered') return 'completed'
+  if (status === 'in_progress' || status === 'extracted' || progress > 0) return 'in_progress'
   return 'not_started'
 }
 

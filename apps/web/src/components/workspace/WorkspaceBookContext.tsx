@@ -57,7 +57,7 @@ export function WorkspaceBookContext({
   const nextChapter = currentIdx < chapters.length - 1 ? chapters[currentIdx + 1]! : null;
 
   const completedCount = chapters.filter(
-    (c) => c.status === 'completed' || c.status === 'extracted' || c.status === 'conquered',
+    (c) => c.status === 'completed' || c.status === 'conquered',
   ).length;
 
   return (

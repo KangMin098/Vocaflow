@@ -88,8 +88,8 @@ describe('useTexts actual SWR auth race',()=>{
       await p.evaluate('window.refresh()');await p.waitForFunction('window.fetches.length===3')
       await p.evaluate(`window.fetches[2].resolve({error:null,data:[{id:'explicit',title:'Contradictory',user_book_group_id:'E',chapter_idx:1,status:'in_progress',progress_percent:100,created_at:'2026-11-01T00:00:00Z'},{id:'unknown',title:'Contradictory',user_book_group_id:'E',chapter_idx:2,status:'unrecognized',progress_percent:100,created_at:'2026-11-01T00:00:00Z'}]})`)
       await p.waitForFunction(`window.snapshot.titles[0]==='Contradictory'`)
-      expect(await p.evaluate('window.snapshot.rows[0]')).toMatchObject({lifecycle:'in_progress',percent:100,currentPage:0,completed:0,next:'explicit'})
-      expect(await p.evaluate('window.snapshot.rows[0].preview')).not.toContain('완료')
+      expect(await p.evaluate('window.snapshot.rows[0]')).toMatchObject({lifecycle:'in_progress',percent:100,currentPage:2,completed:2,next:'explicit'})
+      expect(await p.evaluate('window.snapshot.rows[0].preview')).toContain('완료 2장')
       await p.evaluate('window.refresh()');await p.waitForFunction('window.fetches.length===4')
       await p.evaluate(`window.fetches[3].resolve({error:null,data:[{id:'terminal-zero',title:'Marked done zero',user_book_group_id:'T',chapter_idx:1,status:'completed',progress_percent:0,created_at:'2026-11-01T00:00:00Z'}]})`)
       await p.waitForFunction(`window.snapshot.titles[0]==='Marked done zero'`)
@@ -112,4 +112,26 @@ describe('useTexts actual SWR auth race',()=>{
       expect(await p.getByRole('link',{name:'Legacy - 20%'}).count()).toBe(1);expect(await p.getByRole('link',{name:'이어 학습',exact:true}).count()).toBe(1)
     }finally{await p.close()}
   })
+
+  it('auto-extracted zero remains started across standalone and both owned group types; completed zero never adds numeric chapters',async()=>{
+    const p=await open();try{
+      await confirmed(p,0,'A');await p.evaluate('window.refresh()');await p.waitForFunction('window.fetches.length===1')
+      await p.evaluate(`window.fetches[0].resolve({error:null,data:[
+        {id:'extracted-alone',title:'Extracted alone',status:'extracted',progress_percent:0,created_at:'2026-11-01T00:00:00Z'},
+        {id:'extracted-user',title:'Extracted user',user_book_group_id:'EU',chapter_idx:1,status:'extracted',progress_percent:0,created_at:'2026-11-01T00:00:00Z'},
+        {id:'extracted-library',title:'Extracted library',library_book_id:'EL',library_books:{id:'EL',title:'Extracted library',chapter_count:1},chapter_idx:1,status:'extracted',progress_percent:0,created_at:'2026-11-01T00:00:00Z'},
+        {id:'completed-user',title:'Completed user zero',user_book_group_id:'CU',chapter_idx:1,status:'completed',progress_percent:0,created_at:'2026-11-01T00:00:00Z'},
+        {id:'completed-library',title:'Completed library zero',library_book_id:'CL',library_books:{id:'CL',title:'Completed library zero',chapter_count:1},chapter_idx:1,status:'completed',progress_percent:0,created_at:'2026-11-01T00:00:00Z'}
+      ]})`)
+      await p.waitForFunction(`window.snapshot.titles.includes('Extracted alone')`)
+      const rows=await p.evaluate('window.snapshot.rows') as {id:string;lifecycle:string;percent:number;currentPage:number;completed?:number;next?:string;preview:string}[]
+      for(const id of ['extracted-alone','EU','EL']) expect(rows.find(r=>r.id===id)).toMatchObject({lifecycle:'in_progress',percent:0,currentPage:0})
+      expect(rows.find(r=>r.id==='EU')).toMatchObject({completed:0,next:'extracted-user'})
+      expect(rows.find(r=>r.id==='EL')).toMatchObject({completed:0,next:'extracted-library'})
+      for(const id of ['CU','CL']){expect(rows.find(r=>r.id===id)).toMatchObject({lifecycle:'completed',percent:0,currentPage:0,completed:0});expect(rows.find(r=>r.id===id)!.preview).not.toContain('완료')}
+      expect(await p.evaluate('window.snapshot.stats')).toEqual({total:5,inProgress:3,notStarted:0,conquered:2})
+      expect(await p.evaluate('window.snapshot.continuing')).toContain('Extracted')
+    }finally{await p.close()}
+  })
+
 })
