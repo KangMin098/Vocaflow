@@ -226,11 +226,14 @@ export function composeDissection(catalog: DissectionCatalog, record: Dissection
     const items = pool.filter(i => i.type_id === type).sort((a, b) =>
       last(a) - last(b) || Number(cached.includes(b.exam_id)) - Number(cached.includes(a.exam_id)) || b.exam_id.localeCompare(a.exam_id) || a.no - b.no)
     // Reserve a due sibling before picking the comparison pair; otherwise the pair can consume it.
-    const reserved = due.flatMap(q => items.filter(i => i.formulaTag === q.tag && i.id !== q.source))[0]
+    // 공식을 지정해 들어왔으면 그 공식의 복습만 예약한다 — 다른 공식의 도래 복습이 선택을 가로채지 않게
+    const dueFor = tag ? due.filter(q => q.tag === tag) : due
+    const reserved = dueFor.flatMap(q => items.filter(i => i.formulaTag === q.tag && i.id !== q.source))[0]
     // 복습이 걸린 세트에서는 그 복습의 **원래 문항**도 뺀다 — 한 세트 안에서 외운 문항을 다시 보면 복습이 아니다(ia-design S6)
-    const reservedSource = reserved ? due.find(q => q.tag === reserved.formulaTag && q.source !== reserved.id)?.source : undefined
+    const reservedSource = reserved ? dueFor.find(q => q.tag === reserved.formulaTag && q.source !== reserved.id)?.source : undefined
     const available = items.filter(i => i.id !== reserved?.id && i.id !== reservedSource)
-    const candidates = tag ? available.filter(i => i.formulaTag === tag) : available
+    // 지정 공식의 복습이 전이 자리에 예약됐으면 그 공식은 이미 세션에 있다 — 대조 쌍까지 같은 공식으로 묶으면 빈 세션이 된다
+    const candidates = tag && !reserved ? available.filter(i => i.formulaTag === tag) : available
     for (const first of candidates) {
       for (const second of available.filter(i => i.id !== first.id && i.topic !== first.topic)) {
         const rest = items.filter(i => i.id !== first.id && i.id !== second.id)

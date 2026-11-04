@@ -88,6 +88,29 @@ describe('출제자의 수 — 학습자 세션 규칙', () => {
     expect(finished.queue).toHaveLength(0)
     expect(recordDecision(emptyDissectionRecord(1), c, 'unsure', now, [a, b, c, d]).queue).toHaveLength(0)
   })
+  it('내 공식에서 고른 공식에 도래 복습이 있으면 그 다른 문항을 전이에 두고 3문항을 만든다', () => {
+    const now = Date.UTC(2026, 8, 17)
+    const record = recordDecision(emptyDissectionRecord(1), a, 'unsure', now, [a, b, c, d])
+    const due = now + 3 * 86400000
+    expect(composeDissection(catalog(), record, now, [], a.formulaTag).map(i => i.id)).toHaveLength(3)
+    expect(composeDissection(catalog(), record, due).map(i => i.id)).toHaveLength(3)
+    const plan = composeDissection(catalog(), record, due, [], a.formulaTag)
+    expect(plan).toHaveLength(3)
+    expect(plan[2].id).toBe(b.id)
+    expect(plan.map(i => i.id)).not.toContain(a.id)
+    expect(new Set(plan.map(i => i.id)).size).toBe(3)
+    expect(plan[0].topic).not.toBe(plan[1].topic)
+  })
+  it('지정 공식과 무관한 도래 복습은 그 공식의 선택을 가로채지 않는다', () => {
+    const e = item('2026#35', '역사', '원리 둘')
+    const rec = emptyDissectionRecord(1)
+    rec.queue = [{ tag: c.formulaTag, source: c.id, due: 0 }]
+    const plan = composeDissection(catalog([a, b, c, d, e]), rec, 1, [], a.formulaTag)
+    expect(plan).toHaveLength(3)
+    expect(plan[0].formulaTag).toBe(a.formulaTag)
+    expect(plan[2].id).not.toBe(e.id)
+    expect(composeDissection(catalog(), emptyDissectionRecord(1), 0, [], 'unknown-tag')).toEqual([])
+  })
   it('동일 공식은 하나로 모으고 출처를 보존한다', () => {
     const once = recordDecision(emptyDissectionRecord(1), a, 'save', 1, [a, b])
     const twice = recordDecision(once, b, 'save', 2, [a, b])

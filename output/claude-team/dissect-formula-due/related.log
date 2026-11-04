@@ -1,0 +1,94 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+◇ injected env (0) from ..\..\.env.local // tip: ◈ secrets for agents [www.dotenvx.com]
+◇ injected env (5) from .env.local // tip: ⌁ auth for agents [www.vestauth.com]
+
+ RUN  v1.6.1 D:/workspace/vocaflow-dissect-formula-due/apps/web
+
+ ❯ src/lib/__tests__/offset-paging-budget.test.ts  (5 tests | 1 failed) 2023ms
+   ❯ src/lib/__tests__/offset-paging-budget.test.ts > OFFSET 페이징 예산 > 저장소 전체 후보가 기준선을 넘지 않는다
+     → OFFSET 페이징이 208 → 214 로 늘었다.
+뒤 페이지가 앞을 다시 훑으므로 표가 커지면 반드시 느려진다 — 이 저장소에서
+같은 이유로 네 개의 명령이 죽었다(가장 큰 것은 656,988행 · 657페이지).
+고유한 열(대개 pk)로 커서를 잡으면 산출물은 같고 깊이 비용이 사라진다.
+파일별 상위:
+  11  src/lib/vcb/compose/resolve.ts
+  5  src/lib/csat/guide.ts
+  5  src/lib/csat/learner.ts
+  4  ../../scripts/audit-dict-pos-mismatch.mts
+  4  ../../scripts/dict/repair-first-sentence.mts
+  4  src/lib/wordvault/hub-query.ts
+  4  ../../packages/vcb-curate-core/src/queries.ts
+  3  ../../scripts/acp/harvest-voa-sitemap.mjs
+가장 최근에 바뀐 파일(여기부터 본다):
+  1  src/lib/wordvault/study-queries.ts
+  2  src/app/(main)/library/books/page.tsx
+  1  src/components/library/vocab/VocabSetPreviewModal.tsx
+  4  src/lib/wordvault/hub-query.ts
+  1  src/lib/learner/growth-stats.ts
+  1  src/app/(main)/library/scripts/page.tsx
+ ✓ src/lib/csat/session/__tests__/dissect.test.ts  (13 tests) 40ms
+ ❯ src/components/csat/theater/__tests__/UnderstandingChecks.test.tsx  (0 test)
+ ❯ src/components/csat/theater/__tests__/session-done-review-days.test.tsx  (0 test)
+ ✓ src/lib/csat/authored/__tests__/self-explanation.test.ts  (12 tests) 8ms
+ ❯ src/components/csat/theater/__tests__/ReasoningNoteRevision.test.tsx  (0 test)
+ ❯ src/components/csat/session/__tests__/original-paper.test.tsx  (0 test)
+ ✓ src/lib/csat/map/v62/__tests__/learning-notes.test.ts  (7 tests) 8ms
+ ❯ src/components/csat/home/__tests__/useCsatRecord.test.ts  (0 test)
+ ❯ src/components/csat/theater/__tests__/SelfExplain.test.tsx  (0 test)
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 6 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/components/csat/home/__tests__/useCsatRecord.test.ts [ src/components/csat/home/__tests__/useCsatRecord.test.ts ]
+Error: Failed to load url react (resolved id: react). Does the file exist?
+ ❯ loadAndTransform ../../../Vocaflow-main-serving/node_modules/.pnpm/vite@5.4.21_@types+node@20.19.39_terser@5.51.2/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:51969:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/7]⎯
+
+ FAIL  src/components/csat/session/__tests__/original-paper.test.tsx [ src/components/csat/session/__tests__/original-paper.test.tsx ]
+ FAIL  src/components/csat/theater/__tests__/ReasoningNoteRevision.test.tsx [ src/components/csat/theater/__tests__/ReasoningNoteRevision.test.tsx ]
+ FAIL  src/components/csat/theater/__tests__/SelfExplain.test.tsx [ src/components/csat/theater/__tests__/SelfExplain.test.tsx ]
+ FAIL  src/components/csat/theater/__tests__/session-done-review-days.test.tsx [ src/components/csat/theater/__tests__/session-done-review-days.test.tsx ]
+ FAIL  src/components/csat/theater/__tests__/UnderstandingChecks.test.tsx [ src/components/csat/theater/__tests__/UnderstandingChecks.test.tsx ]
+Error: Failed to load url react/jsx-dev-runtime (resolved id: react/jsx-dev-runtime) in D:/workspace/vocaflow-dissect-formula-due/apps/web/src/components/csat/theater/__tests__/UnderstandingChecks.test.tsx. Does the file exist?
+ ❯ loadAndTransform ../../../Vocaflow-main-serving/node_modules/.pnpm/vite@5.4.21_@types+node@20.19.39_terser@5.51.2/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:51969:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/7]⎯
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/lib/__tests__/offset-paging-budget.test.ts > OFFSET 페이징 예산 > 저장소 전체 후보가 기준선을 넘지 않는다
+Error: OFFSET 페이징이 208 → 214 로 늘었다.
+뒤 페이지가 앞을 다시 훑으므로 표가 커지면 반드시 느려진다 — 이 저장소에서
+같은 이유로 네 개의 명령이 죽었다(가장 큰 것은 656,988행 · 657페이지).
+고유한 열(대개 pk)로 커서를 잡으면 산출물은 같고 깊이 비용이 사라진다.
+파일별 상위:
+  11  src/lib/vcb/compose/resolve.ts
+  5  src/lib/csat/guide.ts
+  5  src/lib/csat/learner.ts
+  4  ../../scripts/audit-dict-pos-mismatch.mts
+  4  ../../scripts/dict/repair-first-sentence.mts
+  4  src/lib/wordvault/hub-query.ts
+  4  ../../packages/vcb-curate-core/src/queries.ts
+  3  ../../scripts/acp/harvest-voa-sitemap.mjs
+가장 최근에 바뀐 파일(여기부터 본다):
+  1  src/lib/wordvault/study-queries.ts
+  2  src/app/(main)/library/books/page.tsx
+  1  src/components/library/vocab/VocabSetPreviewModal.tsx
+  4  src/lib/wordvault/hub-query.ts
+  1  src/lib/learner/growth-stats.ts
+  1  src/app/(main)/library/scripts/page.tsx
+ ❯ src/lib/__tests__/offset-paging-budget.test.ts:156:13
+    154|         .slice(0, 6)
+    155| 
+    156|       throw new Error(
+       |             ^
+    157|         `OFFSET 페이징이 ${BASELINE} → ${hits.length} 로 늘었다.\n` +
+    158|           `뒤 페이지가 앞을 다시 훑으므로 표가 커지면 반드시 느려진다 …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/7]⎯
+
+ Test Files  7 failed | 3 passed (10)
+      Tests  1 failed | 36 passed (37)
+   Start at  22:25:31
+   Duration  8.48s (transform 1.24s, setup 1ms, collect 1.66s, tests 2.08s, environment 3ms, prepare 2.08s)
+

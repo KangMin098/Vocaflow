@@ -1,0 +1,8 @@
+exit=2 total_errors=60447 (environment: no apps/web node_modules)
+  49151 error TS7026
+   4361 error TS7006
+   4016 error TS2307
+   1095 error TS7031
+    805 error TS2741
+errors in changed files:
+../../../vocaflow-dissect-formula-due/apps/web/src/lib/csat/session/__tests__/dissect.test.ts(2,38): error TS2307: Cannot find module 'vitest' or its corresponding type declarations.
