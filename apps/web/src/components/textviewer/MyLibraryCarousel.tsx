@@ -32,6 +32,7 @@ import { MediaCover } from '@/components/library/MediaCover'
 import { resolveMediaForm, mediaFormSrLabel } from '@/lib/library/media-form'
 import { workspaceHref } from '@/lib/text-viewer/workspace-href'
 import type { LibraryText } from '@/types/library'
+import { readingLifecycleOf } from '@/lib/library/reading-lifecycle'
 import type { SubscribedSet } from '@/hooks/useSubscribedSets'
 import {
   NetflixDetailSheet,
@@ -71,10 +72,8 @@ interface Props {
 }
 
 /** progressPercent → 학습 상태 */
-function deriveStatus(p: number): 'not_started' | 'in_progress' | 'completed' {
-  if (p >= 100) return 'completed'
-  if (p > 0) return 'in_progress'
-  return 'not_started'
+function deriveStatus(text: LibraryText) {
+  return readingLifecycleOf(text)
 }
 
 const VOCAB_COLOR: Record<string, { from: string; to: string; accent: string }> = {
@@ -190,14 +189,14 @@ export function MyLibraryCarousel({
         isPictureBook: t.isPictureBook ?? false,
         userVLevel,
         mine: {
-          status: deriveStatus(t.progressPercent),
+          status: deriveStatus(t),
           progressPercent: t.progressPercent,
           completedUnits: t.completedChapters ?? null,
           totalUnits: t.chapterCount ?? null,
           unitLabel: '챕터',
         },
         ctaHref: workspaceHref(t),
-        ctaLabel: t.progressPercent > 0 ? '이어 학습' : '학습 시작',
+        ctaLabel: readingLifecycleOf(t) !== 'not_started' ? '이어 학습' : '학습 시작',
       })
     } else if (type === 'scripts') {
       const t = item as LibraryText
@@ -214,14 +213,14 @@ export function MyLibraryCarousel({
         coverFrom: t.coverGradient.from,
         coverTo: t.coverGradient.to,
         mine: {
-          status: deriveStatus(t.progressPercent),
+          status: deriveStatus(t),
           progressPercent: t.progressPercent,
           completedUnits: t.currentPage,
           totalUnits: t.totalPages,
           unitLabel: '페이지',
         },
         ctaHref: workspaceHref(t),
-        ctaLabel: t.progressPercent > 0 ? '이어 학습' : '학습 시작',
+        ctaLabel: readingLifecycleOf(t) !== 'not_started' ? '이어 학습' : '학습 시작',
       })
     } else {
       const v = item as SubscribedSet
@@ -796,7 +795,7 @@ function HeroInfo({
     if (t.wordCount > 0) parts.push(`${t.wordCount.toLocaleString()}단어`)
     subtitle = parts.join(' · ')
     href = workspaceHref(t)
-    cta = t.progressPercent > 0 ? '이어 학습' : '학습 시작'
+    cta = readingLifecycleOf(t) !== 'not_started' ? '이어 학습' : '학습 시작'
   } else {
     const v = item as SubscribedSet
     title = v.title
