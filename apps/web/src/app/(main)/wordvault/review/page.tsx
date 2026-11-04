@@ -2,7 +2,7 @@
 // WordVault Review 풀스크린 세션 (실 데이터 · A2b).
 //
 // study 라우트 미러 — 복습 대상 = due+new(next_review_at ≤ now 또는 NULL),
-// fetchStudyVocabularies(due 우선 정렬)로 fetch → StudyMode(복습 프레이밍).
+// fetchStudyVocabularies(dueOnly)로 fetch → StudyMode(복습 프레이밍). 지도 진입은 전체 단어 유지.
 // 평가 결과는 study 와 동일 flush 경로(A1.1)로 vocabularies/learning_records 영속화.
 
 import { redirect } from 'next/navigation'
@@ -52,7 +52,7 @@ export default async function WordVaultReviewPage({ searchParams = {} }: { searc
   // 조회 실패를 「복습할 단어 0」 으로 보이지 않게 — 지도에서 온 화면은 실패를 그대로 알리고 돌아갈 길을 둔다(일반 진입은 예전처럼 오류 경계)
   let rows: Awaited<ReturnType<typeof fetchStudyVocabularies>>
   try {
-    rows = await fetchStudyVocabularies(supabase, user.id)
+    rows = await fetchStudyVocabularies(supabase, user.id, null, new Date(), !mapBack)
   } catch (e) {
     if (!mapBack) throw e
     return <WordVaultStudyClient words={[]} mode="review" mapBack={mapBack} reopenHref={reopenHref} loadFailed />
