@@ -291,6 +291,34 @@ describe('로그인 제출 초점 · 중복 제출 · 회원가입 링크(마운
     await p.close()
   }, 60_000)
 
+  it('하이드레이션 전 기본 제출 계약 — form method=post(GET 이면 자격 증명이 주소에 실린다) · 칸 이름 email/password', async () => {
+    const p = await openEmpty('ok')
+    const c = await p.evaluate(() => {
+      const f = document.querySelector('form') as HTMLFormElement
+      return { attr: f.getAttribute('method'), method: f.method, names: [...f.elements].map((e) => (e as HTMLInputElement).name).filter(Boolean) }
+    })
+    expect(c.attr).toBe('post')
+    expect(c.method).toBe('post')
+    expect(c.names).toEqual(['email', 'password'])
+    expect(await submit(p).getAttribute('disabled')).toBeNull()
+    await p.close()
+  }, 60_000)
+
+  it('제출 값이 정본 — state 에 값이 있어도 칸이 비활성(FormData 에 없음)이면 빈 값으로 검증 · signIn 0', async () => {
+    const { page: p } = await open('ok')
+    await p.evaluate(() => {
+      const f = document.querySelector('form') as HTMLFormElement
+      f.noValidate = true
+      ;(document.querySelector('input[type="email"]') as HTMLInputElement).disabled = true
+    })
+    await submit(p).click()
+    await until(async () => (await p.locator('p[role="alert"]').count()) > 0)
+    expect(await p.locator('p[role="alert"]', { hasText: '이메일을 입력해주세요' }).count()).toBe(1)
+    expect(await signIns(p)).toBe(0)
+    expect(await nav(p)).toEqual([])
+    await p.close()
+  }, 60_000)
+
   it.runIf(!!SHOTS)('PC 1280 · 1440 — 오류 상태, 초점은 제출 버튼', async () => {
     for (const w of [1280, 1440]) {
       const { page: p, errors } = await open('error', w)

@@ -88,8 +88,9 @@ function LoginForm() {
     const form = new FormData(e.currentTarget)
     const formEmail = form.get('email')
     const formPassword = form.get('password')
-    const email = typeof formEmail === 'string' ? formEmail : emailState
-    const password = typeof formPassword === 'string' ? formPassword : passwordState
+    // 제출된 값이 정본이다 — 칸이 없거나(비활성 · 누락) 문자열이 아니면 빈 값으로 검증한다(낡은 state 로 대신하지 않는다)
+    const email = typeof formEmail === 'string' ? formEmail : ''
+    const password = typeof formPassword === 'string' ? formPassword : ''
     if (email !== emailState) setEmail(email)
     if (password !== passwordState) setPassword(password)
     setSubmitted(true)
@@ -244,7 +245,8 @@ function LoginForm() {
       )}
 
       {/* ── 폼 ── */}
-      <form onSubmit={handleSubmit} className="space-y-s-4">
+      {/* method="post" — 하이드레이션 전 기본 제출이 GET 이면 이메일 · 비밀번호가 주소창 · 기록에 남는다 */}
+      <form method="post" onSubmit={handleSubmit} className="space-y-s-4">
         {/* 이메일 */}
         <FormField label="이메일" required error={emailError}>
           {(props) => (
