@@ -35,12 +35,13 @@ export async function startArticleLearning(articleId: string): Promise<Result> {
   }
 
   // 1) 이미 학습 텍스트가 있으면 재사용 (멱등)
-  const { data: existing } = await supabase
+  const { data: existing, error: existingErr } = await supabase
     .from('texts')
     .select('id')
     .eq('user_id', user.id)
     .eq('source_url', marker)
     .maybeSingle()
+  if (existingErr) return { ok: false, error: '학습 시작 여부를 확인할 수 없어요. 잠시 뒤 다시 시도해 주세요.' }
   if (existing && (existing as { id: string }).id) {
     await subscribeWordSet()
     return { ok: true, textId: (existing as { id: string }).id }
