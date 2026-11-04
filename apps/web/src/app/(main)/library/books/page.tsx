@@ -79,7 +79,7 @@ export default async function LibraryBooksPage({
   // resumeTextId 가 없으면 첫 chapter 또는 마지막 chapter 의 textId 사용 (재학습 CTA).
   const enrollmentByBook = new Map<
     string,
-    { completed: number; total: number; resumeTextId: string | null; firstTextId: string }
+    { completed: number; total: number; resumeTextId: string | null; inProgressTextId: string | null; firstTextId: string }
   >();
 
   // 공개 출시 판정은 published_at (정식 publish RPC 가 찍음) 으로 한다.
@@ -229,12 +229,15 @@ export default async function LibraryBooksPage({
           completed: 0,
           total: 0,
           resumeTextId: null as string | null,
+          inProgressTextId: null as string | null,
           firstTextId: r.id,
         };
         cur.total += 1;
         if (r.status === 'completed') cur.completed += 1;
         // 첫 미완료 chapter = resume target (chapter_idx ASC 정렬됨)
         else if (cur.resumeTextId == null) cur.resumeTextId = r.id;
+        // 재개 라우트와 같은 우선순위: 읽던 장을 아직 시작하지 않은 장보다 먼저 연다.
+        if (r.status === 'in_progress' && cur.inProgressTextId == null) cur.inProgressTextId = r.id;
         enrollmentByBook.set(r.library_book_id, cur);
       }
     }
@@ -282,10 +285,10 @@ export default async function LibraryBooksPage({
           enrollState = 'completed';
           ctaLabel = '다시 학습';
           ctaHref = `/text/${e.firstTextId}?mode=read`;
-        } else if (e.completed > 0 || e.resumeTextId !== e.firstTextId) {
+        } else if (e.inProgressTextId || e.completed > 0 || e.resumeTextId !== e.firstTextId) {
           enrollState = 'in_progress';
           ctaLabel = '이어서 학습';
-          ctaHref = `/text/${e.resumeTextId ?? e.firstTextId}?mode=read`;
+          ctaHref = `/text/${e.inProgressTextId ?? e.resumeTextId ?? e.firstTextId}?mode=read`;
         } else {
           enrollState = 'enrolled';
           ctaLabel = '학습 시작';

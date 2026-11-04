@@ -7,7 +7,8 @@ import type { ReactNode } from 'react'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 type Mode = 'ok' | 'error' | 'throw'
-const ctl = vi.hoisted(() => ({ user: 'u1' as string | null, texts: 'ok' as Mode, comic: 'ok' as Mode, reads: [] as string[] }))
+type ChapterRow = { id: string; library_book_id: string; chapter_idx: number; status: string }
+const ctl = vi.hoisted(() => ({ user: 'u1' as string | null, texts: 'ok' as Mode, comic: 'ok' as Mode, reads: [] as string[], chapters: null as ChapterRow[] | null }))
 const BOOKS = [
   { id: 'b1', title: 'Book One', chapter_count: 3, word_count: 1000 },
   { id: 'b2', title: 'Book Two', chapter_count: 2, word_count: 800 },
@@ -25,7 +26,7 @@ vi.mock('@/lib/supabase/server', () => ({
         const mode = table === 'texts' ? ctl.texts : table === 'comic_read_progress' ? ctl.comic : 'ok'
         if (mode === 'throw') throw new Error(`controlled ${table} rejection`)
         if (mode === 'error') return { data: null, error: { message: `PRIVATE_${table}_ERROR` } }
-        if (table === 'texts') return { data: TEXTS, error: null }
+        if (table === 'texts') return { data: ctl.chapters ?? TEXTS, error: null }
         if (table === 'comic_read_progress') return { data: [{ library_book_id: 'b2', last_index: 5, panels_total: 10, completed_at: null }], error: null }
         return { data: null, error: null }
       }
@@ -46,10 +47,10 @@ vi.mock('@/lib/comic/catalog', () => ({
 }))
 vi.mock('@/components/comic/ComicHeroCard', () => ({ ComicHeroCard: () => null }))
 vi.mock('@/components/library/browse/BooksExplorer', () => ({
-  BooksExplorer: ({ header, books }: { header: ReactNode; books: Array<{ id: string; enrollment_state?: string; progress_pct?: number }> }) => (
+  BooksExplorer: ({ header, books }: { header: ReactNode; books: Array<{ id: string; enrollment_state?: string; progress_pct?: number; cta_href?: string; cta_label?: string }> }) => (
     <div>
       {header}
-      <ul data-testid="explorer-books">{books.map((b) => <li key={b.id} data-state={b.enrollment_state} data-pct={b.progress_pct}>{b.id}</li>)}</ul>
+      <ul data-testid="explorer-books">{books.map((b) => <li key={b.id} data-state={b.enrollment_state} data-pct={b.progress_pct}>{b.id}<a href={b.cta_href}>{b.cta_label}</a></li>)}</ul>
     </div>
   ),
 }))
@@ -57,7 +58,7 @@ vi.mock('@/components/library/browse/BooksExplorer', () => ({
 import Page from '../page'
 
 const html = async () => renderToStaticMarkup(await Page({ searchParams: {} } as never))
-beforeEach(() => { ctl.user = 'u1'; ctl.texts = 'ok'; ctl.comic = 'ok'; ctl.reads = [] })
+beforeEach(() => { ctl.user = 'u1'; ctl.texts = 'ok'; ctl.comic = 'ok'; ctl.reads = []; ctl.chapters = null })
 
 describe('/library/books — 진행 조회 실패 (T-0423)', () => {
   for (const [which, mode] of [['texts', 'error'], ['texts', 'throw'], ['comic', 'error'], ['comic', 'throw']] as const) {
@@ -91,5 +92,25 @@ describe('/library/books — 진행 조회 실패 (T-0423)', () => {
     expect(ctl.reads).not.toContain('texts')
     expect(ctl.reads).not.toContain('comic_read_progress')
     expect(h).not.toContain('books-progress-unavailable')
+  })
+})
+
+describe('/library/books — existing reader resume priority (T-0524)', () => {
+  it.each([
+    { statuses: ['not_started', 'in_progress'], state: 'in_progress', chapter: 2, label: '이어서 학습' },
+    { statuses: ['in_progress', 'not_started'], state: 'in_progress', chapter: 1, label: '이어서 학습' },
+    { statuses: ['not_started', 'in_progress', 'in_progress'], state: 'in_progress', chapter: 2, label: '이어서 학습' },
+    { statuses: ['completed', 'not_started', 'in_progress'], state: 'in_progress', chapter: 3, label: '이어서 학습' },
+    { statuses: ['not_started', 'not_started'], state: 'enrolled', chapter: 1, label: '학습 시작' },
+    { statuses: ['completed', 'not_started', 'not_started'], state: 'in_progress', chapter: 2, label: '이어서 학습' },
+    { statuses: ['completed', 'completed'], state: 'completed', chapter: 1, label: '다시 학습' },
+  ])('$statuses → $state, chapter $chapter', async ({ statuses, state, chapter, label }) => {
+    ctl.chapters = statuses.map((status, index) => ({ id: `t${index + 1}`, library_book_id: 'b1', chapter_idx: index + 1, status }))
+    const h = await html()
+    const book = h.match(/<li[^>]*>b1<a[^>]*>[^<]*<\/a><\/li>/)?.[0] ?? ''
+    expect(book).toContain(`data-state="${state}"`)
+    expect(book).toContain(`href="/text/t${chapter}?mode=read"`)
+    expect(book).toContain(`>${label}</a>`)
+    expect(ctl.reads.filter((table) => table === 'texts')).toHaveLength(1)
   })
 })
