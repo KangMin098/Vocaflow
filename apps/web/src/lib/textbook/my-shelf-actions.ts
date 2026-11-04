@@ -56,7 +56,8 @@ async function userClient() {
  */
 export async function addTextbook(step: number, series = 'reading'): Promise<ToggleResult> {
   if (!Number.isInteger(step) || step < 1) return { ok: false, error: '잘못된 교재입니다.' }
-  if (!SERIES_CATALOG.some((s) => s.id === series)) {
+  const seriesDefinition = SERIES_CATALOG.find((s) => s.id === series)
+  if (!seriesDefinition?.rungs.some((rung) => rung.step === step)) {
     return { ok: false, error: '잘못된 교재입니다.' }
   }
   const { lc, userId } = await userClient()
