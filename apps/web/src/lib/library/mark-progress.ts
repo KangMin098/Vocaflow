@@ -35,12 +35,12 @@ export async function markChapterStarted(textId: string): Promise<void> {
 /** Browser-displayed owned entry only. RSC/prefetch must keep using markChapterStarted. */
 export async function markTextOpened(textId: string, expectedOwnerId: string): Promise<void> {
   try {
+    const openedAt = new Date().toISOString();
     const client = await createClient();
     const { data: { user }, error: authError } = await client.auth.getUser();
     if (authError || !user || user.id !== expectedOwnerId) return;
     const userId = user.id;
-    const openedAt = new Date().toISOString();
-    const { error } = await client.from('texts').update({ last_opened: openedAt }).eq('id', textId).eq('user_id', userId);
+    const { error } = await client.from('texts').update({ last_opened: openedAt }).eq('id', textId).eq('user_id', userId).or(`last_opened.is.null,last_opened.lt.${openedAt}`);
     if (error) console.error('[markTextOpened] failed:', error.message);
   } catch {
     // Recency is best-effort: a failed entry observation must not block the reader or retry a write.
