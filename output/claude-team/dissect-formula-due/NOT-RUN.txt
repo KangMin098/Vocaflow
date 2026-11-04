@@ -1,0 +1,5 @@
+tsc/related-suite environment note (isolated worktree, 2026-11-04):
+- apps/web/node_modules junction to main-serving was refused by the tool permission check; not bypassed.
+- Full-project tsc in this worktree reports 60447 environment errors (missing node_modules types); the only errors in the 2 changed files are "Cannot find module 'vitest'" (environment). No type error in changed logic. Real tsc must run on the merge result in main.
+- Related React component suites fail to load 'react' (environment). offset-paging-budget fails in this worktree layout (repo-wide scan). Neither is caused by this change; re-run on the merge result in main.
+- dissect.test.ts: red on 8279b7de (2 failed / 11 passed), green 13/13. eslint 0 on both files.

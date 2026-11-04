@@ -1,0 +1,50 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+◇ injected env (0) from ..\..\.env.local // tip: ◈ secrets for agents [www.dotenvx.com]
+◇ injected env (5) from .env.local // tip: ⌘ suppress logs { quiet: true }
+
+ RUN  v1.6.1 D:/workspace/vocaflow-dissect-formula-due/apps/web
+
+ ❯ src/lib/csat/session/__tests__/dissect.test.ts  (13 tests | 2 failed) 60ms
+   ❯ src/lib/csat/session/__tests__/dissect.test.ts > 출제자의 수 — 학습자 세션 규칙 > 내 공식에서 고른 공식에 도래 복습이 있으면 그 다른 문항을 전이에 두고 3문항을 만든다
+     → expected [] to have a length of 3 but got +0
+   ❯ src/lib/csat/session/__tests__/dissect.test.ts > 출제자의 수 — 학습자 세션 규칙 > 지정 공식과 무관한 도래 복습은 그 공식의 선택을 가로채지 않는다
+     → expected '2026#35' not to be '2026#35' // Object.is equality
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/lib/csat/session/__tests__/dissect.test.ts > 출제자의 수 — 학습자 세션 규칙 > 내 공식에서 고른 공식에 도래 복습이 있으면 그 다른 문항을 전이에 두고 3문항을 만든다
+AssertionError: expected [] to have a length of 3 but got +0
+
+- Expected
++ Received
+
+- 3
++ 0
+
+ ❯ src/lib/csat/session/__tests__/dissect.test.ts:98:18
+     96|     expect(composeDissection(catalog(), record, due).map(i => i.id)).t…
+     97|     const plan = composeDissection(catalog(), record, due, [], a.formu…
+     98|     expect(plan).toHaveLength(3)
+       |                  ^
+     99|     expect(plan[2].id).toBe(b.id)
+    100|     expect(plan.map(i => i.id)).not.toContain(a.id)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/lib/csat/session/__tests__/dissect.test.ts > 출제자의 수 — 학습자 세션 규칙 > 지정 공식과 무관한 도래 복습은 그 공식의 선택을 가로채지 않는다
+AssertionError: expected '2026#35' not to be '2026#35' // Object.is equality
+ ❯ src/lib/csat/session/__tests__/dissect.test.ts:111:28
+    109|     expect(plan).toHaveLength(3)
+    110|     expect(plan[0].formulaTag).toBe(a.formulaTag)
+    111|     expect(plan[2].id).not.toBe(e.id)
+       |                            ^
+    112|     expect(composeDissection(catalog(), emptyDissectionRecord(1), 0, […
+    113|   })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 11 passed (13)
+   Start at  22:23:56
+   Duration  1.23s (transform 122ms, setup 1ms, collect 164ms, tests 60ms, environment 0ms, prepare 190ms)
+
