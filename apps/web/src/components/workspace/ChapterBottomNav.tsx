@@ -56,7 +56,6 @@ export function ChapterBottomNav({ chapters, currentChapterIdx }: ChapterBottomN
 
   function go(item: ChapterNavItem) {
     router.push(`/text/${item.textId}?mode=read`)
-    window.scrollTo({ top: 0, behavior: 'smooth' })
   }
 
   return (
@@ -73,7 +72,6 @@ export function ChapterBottomNav({ chapters, currentChapterIdx }: ChapterBottomN
             e.preventDefault()
             return
           }
-          window.scrollTo({ top: 0, behavior: 'smooth' })
         }}
         className={`inline-flex items-center gap-2 rounded-[var(--r-md)] border border-[var(--bd)] bg-[var(--bg2)] px-4 py-2 font-display text-[13px] font-[600] text-[var(--t2)] transition-all duration-[var(--dur-normal)] ${
           prev
@@ -125,7 +123,6 @@ export function ChapterBottomNav({ chapters, currentChapterIdx }: ChapterBottomN
             e.preventDefault()
             return
           }
-          window.scrollTo({ top: 0, behavior: 'smooth' })
         }}
         className={`inline-flex items-center gap-2 rounded-[var(--r-md)] border border-[var(--bd)] bg-[var(--bg2)] px-4 py-2 font-display text-[13px] font-[600] text-[var(--t2)] transition-all duration-[var(--dur-normal)] ${
           next
