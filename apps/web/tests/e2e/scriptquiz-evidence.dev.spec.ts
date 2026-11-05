@@ -22,13 +22,17 @@ type BookUiPhase =
   | 'BOOK_LEAK_PREDICATE' | 'BOOK_SCREEN_READY' | 'QUIZ_START' | 'GRADE_DISPATCH' | 'GRADE_WAIT_RESPONSE'
   | 'GRADE_CHECK_HTTP' | 'GRADE_WAIT_FEEDBACK' | 'NEXT_QUESTION' | 'FINAL_GUARDS'
 
-type SafeErrorName = 'ERROR' | 'TYPE_ERROR' | 'TIMEOUT_ERROR' | 'ABORT_ERROR' | 'OTHER'
-type SafeErrorCategory = 'GENERIC' | 'TYPE' | 'TIMEOUT' | 'ABORT' | 'OTHER'
+type SafeErrorName = 'ERROR' | 'TYPE_ERROR' | 'TIMEOUT_ERROR' | 'ABORT_ERROR' | 'REDIRECT_BODY_ERROR' | 'OTHER'
+type SafeErrorCategory = 'GENERIC' | 'TYPE' | 'TIMEOUT' | 'ABORT' | 'REDIRECT_BODY_UNAVAILABLE' | 'OTHER'
 type SafeRequestType = 'DOCUMENT' | 'FETCH' | 'XHR' | 'OTHER' | 'UNKNOWN'
 type SafeResponseType = 'RSC_FLIGHT' | 'HTML' | 'OTHER' | 'UNKNOWN'
 
 function classifySafeError(error: unknown): { name: SafeErrorName; category: SafeErrorCategory } {
   const name = error instanceof Error ? error.name : ''
+  const message = error instanceof Error ? error.message : ''
+  if (name === 'Error' && message === 'Response body is unavailable for redirect responses') {
+    return { name: 'REDIRECT_BODY_ERROR', category: 'REDIRECT_BODY_UNAVAILABLE' }
+  }
   switch (name) {
     case 'Error': return { name: 'ERROR', category: 'GENERIC' }
     case 'TypeError': return { name: 'TYPE_ERROR', category: 'TYPE' }
@@ -62,22 +66,58 @@ function classifySafeResponseType(contentType: string | undefined): SafeResponse
 }
 
 test('book UI failure diagnostics keep only closed error and transport categories', () => {
-  const privateValue = 'https://example.invalid/path?token=private-account-id'
+  const privateValue = 'https://example.invalid/path?token=private-token&book=private-id&body=private-answer'
+  const namedError = (name: string) => {
+    const error = new Error(privateValue)
+    error.name = name
+    return error
+  }
+  const genericError = classifySafeError(new Error(privateValue))
   const typedError = classifySafeError(new TypeError(privateValue))
-  const renamedError = new TypeError(privateValue)
-  renamedError.name = privateValue
-  const unknownError = classifySafeError(renamedError)
+  const timeoutError = classifySafeError(namedError('TimeoutError'))
+  const abortError = classifySafeError(namedError('AbortError'))
+  const redirectError = classifySafeError(new Error('Response body is unavailable for redirect responses'))
+  const redirectWithSuffix = classifySafeError(new Error(`Response body is unavailable for redirect responses ${privateValue}`))
+  const unknownError = classifySafeError(namedError(privateValue))
+  const nonError = classifySafeError({ name: 'TimeoutError', message: privateValue })
   const safeRequestType = classifySafeRequestType('fetch')
   const unknownRequestType = classifySafeRequestType(privateValue)
   const safeResponseType = classifySafeResponseType('text/x-component; boundary=private')
+  const htmlResponseType = classifySafeResponseType('text/html; charset=utf-8')
   const unknownResponseType = classifySafeResponseType(privateValue)
-  const safeJson = JSON.stringify({ typedError, unknownError, safeRequestType, unknownRequestType, safeResponseType, unknownResponseType })
+  const unknownContentType = classifySafeResponseType(undefined)
+  const safeJson = JSON.stringify({
+    phase: 'BOOK_BODY_READ',
+    genericError,
+    typedError,
+    timeoutError,
+    abortError,
+    redirectError,
+    redirectWithSuffix,
+    unknownError,
+    nonError,
+    requestType: safeRequestType,
+    unknownRequestType,
+    responseType: safeResponseType,
+    htmlResponseType,
+    unknownResponseType,
+    unknownContentType,
+    requestFailed: true,
+    bodyReadFailed: true,
+  })
 
+  expect(genericError.name === 'ERROR' && genericError.category === 'GENERIC').toBe(true)
   expect(typedError.name === 'TYPE_ERROR' && typedError.category === 'TYPE').toBe(true)
-  expect(unknownError.name === 'OTHER' && unknownError.category === 'OTHER').toBe(true)
+  expect(timeoutError.name === 'TIMEOUT_ERROR' && timeoutError.category === 'TIMEOUT').toBe(true)
+  expect(abortError.name === 'ABORT_ERROR' && abortError.category === 'ABORT').toBe(true)
+  expect(redirectError.name === 'REDIRECT_BODY_ERROR' && redirectError.category === 'REDIRECT_BODY_UNAVAILABLE').toBe(true)
+  expect(redirectWithSuffix.name === 'ERROR' && redirectWithSuffix.category === 'GENERIC').toBe(true)
+  expect(unknownError.name === 'OTHER' && nonError.name === 'OTHER').toBe(true)
   expect(!safeJson.includes(privateValue)).toBe(true)
+  expect(!safeJson.includes('private-token') && !safeJson.includes('private-id') && !safeJson.includes('private-answer')).toBe(true)
   expect(safeRequestType === 'FETCH' && unknownRequestType === 'UNKNOWN').toBe(true)
-  expect(safeResponseType === 'RSC_FLIGHT' && unknownResponseType === 'OTHER').toBe(true)
+  expect(safeResponseType === 'RSC_FLIGHT' && htmlResponseType === 'HTML').toBe(true)
+  expect(unknownResponseType === 'OTHER' && unknownContentType === 'UNKNOWN').toBe(true)
 })
 
 async function startDemo(page: Page) {
