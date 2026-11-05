@@ -16,6 +16,7 @@
 
 - 개발 절차의 최신 공용 정책은 `D:/workspace/Vocaflow-AI-Control/config/dev-mode.json`의 `development_policy`(`dev-minimal-20261020`)다. 오래된 작업 절차보다 우선하며 제품 정본·DB 승인·권한 보호는 그대로다. 요청→목표 확인→기획·설계→구현→영향 범위 테스트→제품 검증→커밋→로컬 통합을 한 작업으로 이어 가며, 완료 기준은 요청한 제품 기능의 실제 달성이다.
 - **VF-DEV-FIRST(2026-11-03)**: 중앙 정책의 `operating_mode`를 적용한다. 기존 owner가 한 기능의 구현·테스트·수정을 로컬 통합까지 연속 처리한다. Root는 목표·중요 설계·차단 의존성·고위험 수용에 집중하고 경미한 수정의 재승인·새 TASK·반복 ACK·동일 SHA 검사를 요구하지 않는다. LOW=L1, MEDIUM=L2, HIGH=L3/L4이며 기존 공식 계약은 임의 생략하지 않는다. 제품의 직접 차단이 아닌 ECC·운영/계측/Agent 구조 확장은 보류한다. DB/SQL SHA·권리·공식 권한·Git 잠금·미커밋 보호는 유지한다.
+- **고속 제품 개발 필수 지침(2026-11-05)**: 중앙 `operating_mode.continuous_delivery`를 준수한다. 일반 LOW는 L1 자동 검사·기존 owner 검증, MEDIUM은 L2 영향 검증으로 연속 완료하며 명시적 계약 밖의 Root 재승인·owner 재결속·중복 ACK·반복 제출을 추가하지 않는다. HIGH의 필수 독립 검토와 기존 VFC 강제 게이트는 유지하고, 변경은 공식 개정·검증 후 적용한다. 재개 시 VFC·Git·실행자·잠금·승인만 최소 확인하고 기존 체크포인트와 유효 증거를 재사용한다. 통합 가능한 결과는 단일 writer가 즉시 공식 로컬 통합한다. T-0195 등 기존 승인 범위·단계 순서는 확대하지 않으며 PID 조작·도구 거부 우회·허위 완료는 금지한다. 새 운영 TASK·ECC·Skill·Harness·Coordinator·계측 프로젝트를 만들지 않고 제품 구현을 계속한다.
 
 - **최상위 목표 = 승인 정본 v1.1.0**(2026-10-09): `D:/workspace/Vocaflow-AI-Control/goals/PROJECT_GOAL.md`(VG-L0~L4) · `GOAL_ACCEPTANCE_CRITERIA.json` — 원격은 브랜치 `ai-control`. 사본을 만들지 않는다(봉인 `CANON_MANIFEST.json`). 이 파일의 제품 서술(「9 모듈」·「모바일 Phase 2」 등)과 다르면 정본이 우선한다.
 - 확정 전략 SD-R0-01~04(중등 일반 독해 · 비로그인 체험→가입 · PC 웹 우선 · 교실/결제 후순위)는 다시 묻지 않는다. 바꿀 필요는 제안으로만.
