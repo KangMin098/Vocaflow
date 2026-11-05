@@ -12,8 +12,8 @@
 //      ① 화면에 내려가는 문항에는 정답이 없다(`QuizQuestion` 타입에서 제거).
 //      ② 답을 받은 뒤 **그 문항 하나의** 정답·근거만 서버가 다시 읽어 판정해 돌려준다.
 //
-// 챕터 퀴즈는 공개 문항 조회 RPC와 별도의 단일 문항 제출 RPC를 사용한다.
-// 서버는 현재 로그인·계정 상태·도서·챕터·문항·선지 범위를 다시 확인하고, 쓰기는 하지 않는다.
+// 도서 챕터는 정답 없는 공개 조회와 1문항 제출 채점 RPC를 분리한다.
+// 새 함수 실패 시 기존 정답표 RPC로 폴백하지 않는다.
 //
 // ⚠️ 실패를 「오답」으로 번역하지 않는다(DCP `DcpGradeFailed` 와 같은 규칙) —
 //    맞힌 학습자에게 틀렸다고 말하는 것이 조용한 오류보다 나쁘다.
@@ -23,9 +23,11 @@
 import type { SupabaseClient } from '@supabase/supabase-js'
 
 import type { QuizSource } from '@/components/game/scriptquiz/types'
+import { isUsableAccount } from '@/lib/auth/account'
 import { createClient } from '@/lib/supabase/server'
 
 import { SAMPLE_ANSWERS } from './sample-answers'
+import { mapSubmitResult, readBookSubmission } from './submit-contract'
 
 export type ScriptQuizGrade =
   | {
@@ -38,17 +40,10 @@ export type ScriptQuizGrade =
     }
   | { ok: false; error: string }
 
-/** `library_books.id` 는 uuid 다. 모양이 아니면 RPC 가 `invalid input syntax` 로 터진다. */
-const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
-
 interface AnswerRow {
   id: string
   correct_index: number
   source_snippet: string | null
-}
-
-interface ChapterGradeRow extends AnswerRow {
-  correct: boolean
 }
 
 /**
@@ -86,32 +81,37 @@ export async function gradeScriptQuizAnswer(
   }
 
   if (source.kind === 'book') {
-    if (!UUID.test(source.bookId) || !UUID.test(questionId) || !Number.isInteger(source.chapterIdx)) {
-      return { ok: false, error: '이 챕터를 알 수 없어요.' }
+    const submission = readBookSubmission(source, questionId, selectedIndex)
+    if (!submission) return { ok: false, error: '이 문항을 알 수 없어요.' }
+    try {
+      const client = await createClient()
+      const { data: { user }, error: authError } = await client.auth.getUser()
+      if (authError || !user) return { ok: false, error: '로그인을 확인하지 못했어요.' }
+      const loose = client as unknown as SupabaseClient
+      const { data: profile, error: profileError } = await loose
+        .from('user_profiles')
+        .select('status')
+        .eq('user_id', user.id)
+        .maybeSingle()
+      if (profileError || !isUsableAccount((profile as { status?: string } | null)?.status)) {
+        return { ok: false, error: '지금은 채점할 수 없는 계정이에요.' }
+      }
+      // client.rpc 를 변수로 떼어내면 this 바인딩이 풀려 호출 시 throw — bind 필수
+      const rpc = client.rpc.bind(client) as unknown as (
+        fn: string,
+        args?: Record<string, unknown>,
+      ) => Promise<{ data: unknown; error: { message: string } | null }>
+      const { data, error } = await rpc('submit_book_chapter_quiz_answer', {
+        p_book_id: submission.bookId,
+        p_chapter_idx: submission.chapterIdx,
+        p_question_id: submission.questionId,
+        p_selected_index: submission.selectedIndex,
+      })
+      if (error) return { ok: false, error: error.message }
+      return mapSubmitResult(data, submission.questionId)
+    } catch {
+      return { ok: false, error: '지금은 채점할 수 없어요. 다시 시도해 주세요.' }
     }
-
-    const client = await createClient()
-    const { data: auth, error: authError } = await client.auth.getUser()
-    if (authError || !auth.user) return { ok: false, error: '로그인이 풀렸어요.' }
-
-    // client.rpc 를 변수로 떼어내면 this 바인딩이 풀려 호출 시 throw — bind 필수
-    const rpc = client.rpc.bind(client) as unknown as (
-      fn: string,
-      args?: Record<string, unknown>,
-    ) => Promise<{ data: unknown; error: { message: string } | null }>
-    const { data, error } = await rpc('submit_book_chapter_quiz_answer', {
-      p_book_id: source.bookId,
-      p_chapter_idx: source.chapterIdx,
-      p_question_id: questionId,
-      p_selected_index: selectedIndex,
-    })
-    if (error) return { ok: false, error: error.message }
-    const row = (Array.isArray(data) ? (data as unknown as ChapterGradeRow[]) : []).find((r) => r.id === questionId)
-    if (!row) return { ok: false, error: '이 문항을 찾지 못했어요.' }
-    if (typeof row.correct !== 'boolean') return { ok: false, error: '채점 결과를 확인할 수 없어요.' }
-    const grade = toGrade(row, selectedIndex)
-    if (!grade.ok || grade.correct !== row.correct) return { ok: false, error: '채점 결과를 확인할 수 없어요.' }
-    return grade
   }
 
   const client = await createClient()

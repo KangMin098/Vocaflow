@@ -60,7 +60,7 @@ function rowToQuestion(r: QuizQuestionRow): QuizQuestion {
 
 /**
  * 큐레이션 챕터 퀴즈 세션 (공유 · library_book_id + chapter_idx 키).
- * select_book_chapter_quiz_public RPC(SECURITY DEFINER) 로 read — 정답·근거 없이 학습자 공유 콘텐츠.
+ * select_book_chapter_quiz_public RPC(SECURITY DEFINER) 로 read — RLS 우회, 학습자 공유 콘텐츠.
  * 제목은 list_book_chapter_quiz_catalog 에서 매칭(library_books RLS 비의존).
  * 문제 0개면 null(→ 호출부 폴백/빈 상태).
  */
