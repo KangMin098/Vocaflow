@@ -10,7 +10,21 @@ const h = vi.hoisted(() => ({
   redirects: [] as string[],
   loggedIn: true,
   textReads: 0,
+  guard: null as import('@/components/library/story/use-story-auth-guard').StoryAuthGuard | null,
+  observedOwners: [] as Array<string | null>,
 }))
+
+vi.mock('@/components/library/story/use-story-auth-guard', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('@/components/library/story/use-story-auth-guard')>()
+  return {
+    ...actual,
+    // RSC cannot run client effects: keep the actual event-driven guard and substitute only its hook snapshot.
+    useStoryAuthGuard: (owner: string | null) => {
+      h.observedOwners.push(owner)
+      return { guard: h.guard, status: h.guard?.status ?? 'same' }
+    },
+  }
+})
 
 vi.mock('next/navigation', () => ({
   useRouter: () => ({ push() {}, replace() {}, refresh() {}, prefetch() {} }),
@@ -59,6 +73,7 @@ vi.mock('@/components/library/reader/BookContentReader', () => ({
 vi.mock('@/components/library/books/BookSupportVocabPanel', () => ({ BookSupportVocabPanel: () => null }))
 
 import LibraryBookPreviewPage from '../page'
+import { StoryAuthGuard, type StoryAuthChange } from '@/components/library/story/use-story-auth-guard'
 
 async function render(preview = false) {
   try {
@@ -74,6 +89,67 @@ beforeEach(() => {
   h.redirects = []
   h.loggedIn = true
   h.textReads = 0
+  h.guard = null
+  h.observedOwners = []
+})
+
+describe('도서 이어읽기 링크 — 계정 변경 경계', () => {
+  const fixture = () => {
+    h.texts = { data: [{ id: 't5', chapter_idx: 5, chapter_title: '5', status: 'in_progress' }], error: null }
+    h.guard = new StoryAuthGuard('u1')
+    let emit!: (event: StoryAuthChange) => void
+    const off = h.guard.connect({
+      subscribe: (listener) => { emit = listener; return () => {} },
+      currentUserId: () => new Promise(() => {}),
+    })
+    return { emit, off }
+  }
+
+  it('checking에서는 이전 링크를 숨기고 같은 계정 긍정 확인 후 표시한다', async () => {
+    const auth = fixture()
+    try {
+      const checking = await render(true)
+      expect(checking).not.toContain('href="/text/t5?mode=read"')
+      expect(checking).not.toContain('내 학습에 추가')
+      expect(checking).toContain('다시 확인')
+      expect(checking).toContain('min-h-[44px]')
+      expect(checking).toContain('focus-visible:ring-2')
+      auth.emit({ event: 'SIGNED_IN', userId: 'u1' })
+      expect(await render(true)).toContain('href="/text/t5?mode=read"')
+      expect(h.observedOwners).toEqual(['u1', 'u1'])
+    } finally { auth.off() }
+  })
+
+  it.each([
+    { event: 'SIGNED_OUT', userId: null },
+    { event: 'SIGNED_IN', userId: 'u2' },
+  ])('$event/$userId 뒤 이전 본인 링크를 폐기하며 옛 계정 이벤트로 되살리지 않는다', async (change) => {
+    const auth = fixture()
+    try {
+      auth.emit({ event: 'SIGNED_IN', userId: 'u1' })
+      expect(await render(true)).toContain('href="/text/t5?mode=read"')
+      auth.emit(change)
+      const changed = await render(true)
+      expect(changed).not.toContain('href="/text/t5?mode=read"')
+      expect(changed).not.toContain('내 학습에 추가')
+      expect(changed).toContain('다시 확인')
+      expect(changed).not.toContain('u1')
+      expect(changed).not.toContain('u2')
+      auth.emit({ event: 'SIGNED_IN', userId: 'u1' })
+      expect(await render(true)).not.toContain('href="/text/t5?mode=read"')
+      expect(h.observedOwners).toEqual(['u1', 'u1', 'u1'])
+    } finally { auth.off() }
+  })
+
+  it.each([true, false])('읽기 대상 없는 로그인=%s 화면은 새 계정 구독 없이 기존 등록 안내를 유지한다', async (loggedIn) => {
+    h.loggedIn = loggedIn
+    h.texts = { data: [], error: null }
+    h.guard = new StoryAuthGuard('u1')
+    const html = await render(true)
+    expect(html).toContain(loggedIn ? '내 학습에 추가' : '로그인하고 내 학습에 추가')
+    expect(html).not.toContain('href="/text/')
+    expect(h.observedOwners).toEqual([])
+  })
 })
 
 describe('도서 개요 복귀 — 실제 읽던 장 연결', () => {

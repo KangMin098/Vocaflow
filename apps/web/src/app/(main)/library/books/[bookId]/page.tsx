@@ -182,6 +182,7 @@ export default async function LibraryBookPreviewPage({
         isLoggedIn={!!user}
         resumeUnavailable={resumeUnavailable}
         resumeTextId={resumeTextId}
+        resumeOwnerId={user?.id ?? null}
       />
     </div>
   );
