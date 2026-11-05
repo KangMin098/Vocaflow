@@ -10,7 +10,20 @@ const web = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..
 const dependencyWeb = process.env.VFC_TEST_DEPENDENCY_WEB ?? web
 const req = createRequire(path.join(dependencyWeb, 'package.json'))
 const { chromium } = req('@playwright/test') as typeof import('@playwright/test')
-const esbuild = createRequire(createRequire(req.resolve('vitest/package.json')).resolve('vite'))('esbuild') as typeof import('esbuild')
+// esbuild belongs to Vite's dependency tree; describe only this fixture's used API.
+type TransportBuild = {
+  onResolve(options: { filter: RegExp }, callback: (args: { path: string }) => { path: string; namespace: string }): void
+  onLoad(options: { filter: RegExp; namespace: string }, callback: (args: { path: string }) => { contents: string; loader: 'js'; resolveDir: string }): void
+}
+type FixtureBuildOptions = {
+  stdin: { contents: string; loader: 'tsx'; resolveDir: string }
+  outfile: string; write: false; bundle: true; format: 'iife'; jsx: 'automatic'
+  nodePaths: string[]; alias: Record<string, string>; define: Record<string, string>; logLevel: 'silent'
+  plugins: { name: string; setup(build: TransportBuild): void }[]
+}
+const esbuild = createRequire(createRequire(req.resolve('vitest/package.json')).resolve('vite'))('esbuild') as {
+  build(options: FixtureBuildOptions): Promise<{ outputFiles: { path: string; text: string }[] }>
+}
 const entry = `
 import {createElement as h,StrictMode} from 'react'
 import {createRoot} from 'react-dom/client'

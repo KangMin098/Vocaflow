@@ -96,6 +96,7 @@ import { checkLocateBinding, checkLocateFocus, checkLocateKey, isCheckLocateKey,
 import { ComparePairs, type ComparePair } from './ComparePairs'
 import { reviewDays, type UnderstandingCheck } from '@/lib/csat/understanding-check'
 import { hashTag } from '@/lib/csat/dissect'
+import { persistPrinciple } from '@/lib/csat/principle-save'
 import { SessionDone } from './SessionDone'
 import { InquiryDock } from './InquiryDock'
 import { PaperResizer } from './PaperResizer'
@@ -529,16 +530,23 @@ export function AnalysisTheater({
   // 원리 저장(M4) — 유형 관계 · 적용 조건 · 한계 · 출처 문항을 함께. 같은 유형 원리는 한 줄로 모이고 출처만 늘어난다
   const principleTag = goal ? hashTag(`theater|${typeId}|${goal.relation}`) : null
   const [principleSaved, setPrincipleSaved] = useState(false)
+  const principleSaving = useRef(false)
   const savePrinciple = () => {
-    if (!goal || !principleTag) return
-    setPrincipleSaved(true)
-    track({ name: 'csat_principle_saved', props: { from: 'theater' } })
-    void persist((r) => {
-      const prev = r.formulas.find((f) => f.tag === principleTag)
-      // 검수된 탐구 원리가 있으면 그 통하는 조건 · 쓰면 안 되는 조건을 함께 담는다(M4 — 관계 문장만 저장하던 공백)
-      const ip = inquiry?.principle
-      const f = { tag: principleTag, text: goal.relation, type: typeId ?? '', sources: [...new Set([...(prev?.sources ?? []), itemId])], conditions: ip ? ip.when_applies.join(' · ') : goal.answerDesign, limit: ip ? ip.when_not.join(' · ') : goal.pitfalls[0], from: 'theater' as const }
-      return { ...r, formulas: [...r.formulas.filter((x) => x.tag !== principleTag), f], updatedAt: Date.now() }
+    if (!goal || !principleTag || principleSaved) return
+    void persistPrinciple({
+      pending: principleSaving,
+      save: () => persist((r) => {
+        const prev = r.formulas.find((f) => f.tag === principleTag)
+        // 검수된 탐구 원리가 있으면 그 통하는 조건 · 쓰면 안 되는 조건을 함께 담는다(M4 — 관계 문장만 저장하던 공백)
+        const ip = inquiry?.principle
+        const f = { tag: principleTag, text: goal.relation, type: typeId ?? '', sources: [...new Set([...(prev?.sources ?? []), itemId])], conditions: ip ? ip.when_applies.join(' · ') : goal.answerDesign, limit: ip ? ip.when_not.join(' · ') : goal.pitfalls[0], from: 'theater' as const }
+        return { ...r, formulas: [...r.formulas.filter((x) => x.tag !== principleTag), f], updatedAt: Date.now() }
+      }),
+      onSaved: () => {
+        setPrincipleSaved(true)
+        track({ name: 'csat_principle_saved', props: { from: 'theater' } })
+      },
+      onFailed: () => setSaveFailed(true),
     })
   }
   const recordCompare = (other: string) => {
