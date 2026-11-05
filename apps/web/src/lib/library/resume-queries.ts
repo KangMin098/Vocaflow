@@ -2,7 +2,7 @@
 // IA G0 — BookVault 학습 재개 로직
 //
 // 우선순위:
-// 1. in_progress chapter (가장 낮은 chapter_idx)
+// 1. in_progress / extracted chapter (가장 낮은 chapter_idx)
 // 2. not_started 중 가장 낮은 chapter_idx
 // 3. 모두 completed → 가장 낮은 chapter_idx (다시 읽기)
 // 4. 책 자체 미enroll → null (호출자가 미리보기로 redirect)
@@ -65,7 +65,8 @@ export async function getResumeTarget(
 
   if (rows.length === 0) return null;
 
-  const inProgress = rows.find((r) => r.status === 'in_progress');
+  // 단어 추출은 독서 완료가 아니다 — reading-lifecycle과 같은 읽던 장으로 재개한다.
+  const inProgress = rows.find((r) => r.status === 'in_progress' || r.status === 'extracted');
   if (inProgress) {
     return {
       textId: inProgress.id,

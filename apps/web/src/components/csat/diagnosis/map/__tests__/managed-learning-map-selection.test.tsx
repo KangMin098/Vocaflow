@@ -12,20 +12,14 @@ const dependencyWeb = process.env.VFC_TEST_DEPENDENCY_WEB ?? web
 const req = createRequire(path.join(dependencyWeb, 'package.json'))
 const { chromium } = req('@playwright/test') as typeof import('@playwright/test')
 const viteRequire = createRequire(createRequire(req.resolve('vitest/package.json')).resolve('vite'))
-// esbuild belongs to Vite's dependency tree; describe only this fixture's used API.
-type TransportBuild = {
+type MapTransportBuild = {
   onResolve(options: { filter: RegExp }, callback: (args: { path: string }) => { path: string; namespace: string }): void
   onLoad(options: { filter: RegExp; namespace: string }, callback: (args: { path: string }) => { contents: string; loader: 'js'; resolveDir: string }): void
 }
-type FixtureBuildOptions = {
-  stdin: { contents: string; loader: 'tsx'; resolveDir: string }
-  outfile: string; write: false; bundle: true; format: 'iife'; jsx: 'automatic'
-  nodePaths: string[]; alias: Record<string, string>; define: Record<string, string>; logLevel: 'silent'
-  plugins: { name: string; setup(build: TransportBuild): void }[]
+type MapEsbuildApi = {
+  build(options: Record<string, unknown> & { plugins: Array<{ name: string; setup(build: MapTransportBuild): void }> }): Promise<{ outputFiles: Array<{ path: string; text: string }> }>
 }
-const esbuild = viteRequire('esbuild') as {
-  build(options: FixtureBuildOptions): Promise<{ outputFiles: { path: string; text: string }[] }>
-}
+const esbuild = viteRequire('esbuild') as MapEsbuildApi
 const entry = `
 import { createElement as h } from 'react'
 import { createRoot } from 'react-dom/client'

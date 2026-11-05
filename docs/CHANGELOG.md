@@ -1,4 +1,5 @@
 # CHANGELOG
+- fix(flashcard): 같은 카드의 연속 평가 입력을 한 번만 처리해 중복 FSRS 대기·집계를 막고 다음 카드의 정상 평가를 유지.
 - fix(scriptquiz): use the answer-free chapter quiz reader and guarded single-question grading RPC (T-0195).
 
 - fix(wordvault): 다음 학습 안내의 진단 진입 링크를 최소 44px로 보정 — 기존 이동·문구·키보드 초점 유지.

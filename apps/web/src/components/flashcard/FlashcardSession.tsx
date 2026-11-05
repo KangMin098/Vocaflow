@@ -169,7 +169,12 @@ export function FlashcardSession({
   }, [cardChangeKey])
 
   // SRS 평가 — 스와이프 방향 결정 + 훅 호출 + (있다면) FSRS applyReview
+  // 같은 카드의 click · 숫자 키가 재렌더 전에 연속 들어와도 평가 기회는 한 번이다.
+  // 큐 쓰기 전에 소비하고, 저장 실패 여부가 불명확해도 같은 평가를 다시 만들지 않는다.
+  const ratedIndexRef = useRef(-1)
   const handleSRSRating = (rating: SRSRating) => {
+    if (phase !== 'flipped' || !currentWord || ratedIndexRef.current >= currentIdx) return
+    ratedIndexRef.current = currentIdx
     setSwipeDirection(rating === 'again' || rating === 'hard' ? 'left' : 'right')
 
     // §17 [4] 기억 축 — FSRS 경로. srsV2 없으면 SM-2만 동작 (호환성).

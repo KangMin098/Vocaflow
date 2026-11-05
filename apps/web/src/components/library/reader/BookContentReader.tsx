@@ -14,6 +14,7 @@ import {
   type SampleWord,
 } from '@/lib/library/reader-queries'
 import { RETURN_PARAM } from '@/lib/auth/redirect'
+import { publicSourceHref } from '@/lib/reader/public-source-href'
 import { createClient } from '@/lib/supabase/client'
 import { ChevronDown, ChevronLeft, ChevronRight, ChevronUp, List } from 'lucide-react'
 import Link from 'next/link'
@@ -48,6 +49,9 @@ interface BookContentReaderProps {
   libraryBookId: string
   bookTitle: string
   bookAuthor: string | null
+  /** Stored book metadata only; this display does not establish edition rights or modification history. */
+  sourceUrl?: string | null
+  license?: string | null
   cefrLevel: string | null
   totalWordCount: number
   chapters: ChapterListItem[]
@@ -82,6 +86,8 @@ export function BookContentReader({
   libraryBookId,
   bookTitle,
   bookAuthor,
+  sourceUrl,
+  license,
   cefrLevel,
   totalWordCount,
   chapters,
@@ -232,6 +238,10 @@ export function BookContentReader({
     setRetryNonce((n) => n + 1)
   }
   const activeSamples = sampleCache[activeIdx] ?? []
+  const sourceHref = publicSourceHref(sourceUrl)
+  const licenseLabel = license?.trim() || null
+  // Same official CC BY 4.0 destination as structured-data; unknown labels remain plain metadata.
+  const licenseHref = licenseLabel === 'CC BY 4.0' ? 'https://creativecommons.org/licenses/by/4.0/' : null
 
   return (
     <>
@@ -301,6 +311,38 @@ export function BookContentReader({
           )}
         </div>
       </header>
+
+      {(sourceHref || licenseLabel) && (
+        <aside aria-label="도서 출처와 라이선스" className="flex flex-wrap items-center gap-x-4 gap-y-1 break-keep border-b border-[var(--bd)] px-5 py-1 font-body text-[12px] text-[var(--t2)]">
+          {sourceHref && (
+            <a
+              href={sourceHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-11 min-w-[44px] items-center rounded-[var(--r-sm)] underline decoration-[var(--bd)] underline-offset-4 hover:text-[var(--t1)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--p)]"
+            >
+              도서 출처
+            </a>
+          )}
+          {licenseLabel && (
+            <span className="inline-flex flex-wrap items-center gap-2">
+              <span>라이선스</span>
+              {licenseHref ? (
+                <a
+                  href={licenseHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-11 min-w-[44px] items-center rounded-[var(--r-sm)] underline decoration-[var(--bd)] underline-offset-4 hover:text-[var(--t1)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--p)]"
+                >
+                  {licenseLabel}
+                </a>
+              ) : (
+                <span className="break-all">{licenseLabel}</span>
+              )}
+            </span>
+          )}
+        </aside>
+      )}
 
       {/* Body — 좁으면 세로(목차가 본문 위로 접힘) · md 이상은 레일 + 본문 */}
       <div className="flex flex-1 flex-col overflow-hidden md:flex-row">
