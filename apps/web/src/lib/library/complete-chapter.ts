@@ -111,7 +111,7 @@ export async function completeChapter(textId: string): Promise<CompleteChapterRe
   }
 
   const nextChapter = allChapters.find(
-    (s) => s.id !== textId && (s.status === 'not_started' || s.status === 'in_progress'),
+    (s) => s.id !== textId && (s.status === 'not_started' || s.status === 'in_progress' || s.status === 'extracted'),
   );
 
   const allCompleted = allChapters.every(
