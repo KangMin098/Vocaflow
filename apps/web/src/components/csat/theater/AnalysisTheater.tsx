@@ -586,7 +586,11 @@ export function AnalysisTheater({
       if (!fresh) return
       setResumedAt(null)
       setCursor(0)
-      sync(record, (fresh as LearningSession).id)
+      const s = sync(record, (fresh as LearningSession).id)
+      if (s?.stage === 'revealed' && s.revealedAt != null) {
+        const revealedAt = new Date(s.revealedAt).toISOString()
+        void currentUserId().then((userId) => sendReveal({ slug: toItemSlug(itemId), sessionId: s.id, help: 'viewed_first', revealedAt, userId }))
+      }
     })
   }
   const [tab, setTab] = useState<TabId>('analysis')
