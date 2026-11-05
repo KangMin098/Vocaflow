@@ -50,6 +50,12 @@ const word = (i) => ({
 })
 // 대기열 원본(localStorage srs_pending) — 주인 필터 없이 실제로 쌓인 평가를 센다
 window.__pending = () => JSON.parse(localStorage.getItem('srs_pending') ?? '[]').map((p) => ({ word: p.word, rating: p.rating }))
+// 늦게 불린 이전 카드 콜백의 회귀에서, 실제 세션이 등록한 마지막 키 핸들러를 보존한다.
+const addListener = window.addEventListener.bind(window)
+window.addEventListener = (type, handler, options) => {
+  if (type === 'keydown') window.__lastKeydown = handler
+  addListener(type, handler, options)
+}
 createRoot(document.getElementById('root')).render(<StrictMode><FlashcardSession initialWords={[word(1), word(2), word(3)]} /></StrictMode>)
 `
 
@@ -192,6 +198,81 @@ describe('FlashcardSession 전역 단축키 — 조합키 · 입력 조합 · �
   it('(g) 평범한 Space 는 뒤집기 그대로(openFlipped 가 Space 로 평가 단계에 닿는다) · 그 사이 기록 0', async () => {
     const page = await openFlipped()
     expect(await pending(page)).toEqual([])
+    await page.close()
+  }, 30_000)
+
+  it('(h) 같은 task 에 들어온 두 숫자 평가는 현재 카드를 한 번만 기록한다', async () => {
+    const page = await openFlipped()
+    await page.evaluate(() => {
+      for (const key of ['3', '1']) {
+        window.dispatchEvent(new KeyboardEvent('keydown', { key, code: `Digit${key}`, bubbles: true }))
+      }
+    })
+    expect(await pending(page)).toEqual([{ word: 'word1', rating: 3 }])
+    await page.getByLabel('2번째 카드, 총 3개').waitFor()
+    await page.waitForTimeout(3_400)
+    await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur())
+    await page.keyboard.press('Space')
+    await page.locator(RATING_BAR).waitFor({ state: 'visible' })
+    await page.keyboard.press('Digit2')
+    expect(await pending(page)).toEqual([{ word: 'word1', rating: 3 }, { word: 'word2', rating: 2 }])
+    await page.close()
+  }, 30_000)
+
+  it('(i) 같은 task 의 평가 click 뒤 숫자 키도 첫 평가만 남긴다', async () => {
+    const page = await openFlipped()
+    await page.evaluate((bar) => {
+      const buttons = document.querySelectorAll<HTMLButtonElement>(`${bar} button`)
+      buttons[1].click()
+      window.dispatchEvent(new KeyboardEvent('keydown', { key: '4', code: 'Digit4', bubbles: true }))
+    }, RATING_BAR)
+    expect(await pending(page)).toEqual([{ word: 'word1', rating: 2 }])
+    await page.close()
+  }, 30_000)
+
+  it('(j) 큐 저장이 실패한 평가를 같은 task 의 두 번째 입력으로 다시 만들지 않는다', async () => {
+    const page = await openFlipped()
+    await page.evaluate(() => {
+      const original = Storage.prototype.setItem
+      Storage.prototype.setItem = function (key, value) {
+        if (key === 'srs_pending') throw new DOMException('Storage full', 'QuotaExceededError')
+        original.call(this, key, value)
+      }
+      try {
+        window.dispatchEvent(new KeyboardEvent('keydown', { key: '1', code: 'Digit1', bubbles: true }))
+      } finally {
+        Storage.prototype.setItem = original
+      }
+      window.dispatchEvent(new KeyboardEvent('keydown', { key: '3', code: 'Digit3', bubbles: true }))
+    })
+    expect(await pending(page)).toEqual([])
+    await page.getByLabel('2번째 카드, 총 3개').waitFor()
+    expect(await page.getByLabel('2번째 카드, 총 3개').isVisible()).toBe(true)
+    await page.close()
+  }, 30_000)
+
+  it('(k) 다음 카드에서 늦게 불린 이전 카드 핸들러는 지난 평가를 다시 기록하지 않는다', async () => {
+    const page = await openFlipped()
+    await page.evaluate(() => {
+      const win = window as unknown as { __lastKeydown: EventListener; __staleKeydown: EventListener }
+      win.__staleKeydown = win.__lastKeydown
+    })
+    await page.keyboard.press('Digit3')
+    await page.getByLabel('2번째 카드, 총 3개').waitFor()
+    await page.waitForTimeout(3_400)
+    await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur())
+    await page.keyboard.press('Space')
+    await page.locator(RATING_BAR).waitFor({ state: 'visible' })
+    await page.evaluate(() => {
+      const stale = (window as unknown as { __staleKeydown: EventListener }).__staleKeydown
+      window.addEventListener('keydown', stale)
+      try {
+        window.dispatchEvent(new KeyboardEvent('keydown', { key: '1', code: 'Digit1', bubbles: true }))
+      } finally {
+        window.removeEventListener('keydown', stale)
+      }
+    })
+    expect(await pending(page)).toEqual([{ word: 'word1', rating: 3 }, { word: 'word2', rating: 1 }])
     await page.close()
   }, 30_000)
 })
