@@ -57,6 +57,34 @@ export function FlashcardSession({
   backHref = '/flashcard',
   content,
 }: FlashcardSessionProps) {
+  // 뜻 · 예문 · 출처가 바뀌면 옛 큐와 완료 통계를 새 자료에 붙이지 않는다.
+  // 같은 값의 새 배열과 SRS 갱신만으로는 진행을 지우지 않는다. 원문은 메모리에서만 비교하고 key 는 세대 번호만 쓴다.
+  const material = JSON.stringify([
+    backHref, content?.type, content?.id, content?.chapter,
+    initialWords.map((word) => [
+      word.id, word.text, word.meaning, word.pronunciation, word.pos,
+      word.exampleSentence, word.exampleSentenceWithBlank, word.inflectedForms,
+      word.collocations, word.derived, word.synonyms, word.antonyms,
+      word.senses?.map((sense) => [sense.pos, sense.meaning, sense.example, sense.exampleKo]),
+      word.exampleTranslation,
+      word.roots?.map((root) => [root.root, root.gloss, root.affix]),
+      word.mnemonic, word.textId, word.textTitle, word.textChapter, word.illustrationUrl,
+    ]),
+  ])
+  const lifetime = useRef({ material, generation: 0 })
+  if (lifetime.current.material !== material) {
+    lifetime.current = { material, generation: lifetime.current.generation + 1 }
+  }
+  const generation = lifetime.current.generation
+  return <FlashcardSessionBody key={generation} initialWords={initialWords} backHref={backHref} content={content} isCurrent={() => lifetime.current.generation === generation} />
+}
+
+function FlashcardSessionBody({
+  initialWords,
+  backHref = '/flashcard',
+  content,
+  isCurrent,
+}: FlashcardSessionProps & { isCurrent: () => boolean }) {
   // §17.3 추천 축 (3곳 중 1곳: 세션 종료 직후) — 실 사용자 상태 기반 (decide P1~P4)
   const recommendation = useNextAction()
 
@@ -173,7 +201,7 @@ export function FlashcardSession({
   // 큐 쓰기 전에 소비하고, 저장 실패 여부가 불명확해도 같은 평가를 다시 만들지 않는다.
   const ratedIndexRef = useRef(-1)
   const handleSRSRating = (rating: SRSRating) => {
-    if (phase !== 'flipped' || !currentWord || ratedIndexRef.current >= currentIdx) return
+    if (!isCurrent() || phase !== 'flipped' || !currentWord || ratedIndexRef.current >= currentIdx) return
     ratedIndexRef.current = currentIdx
     setSwipeDirection(rating === 'again' || rating === 'hard' ? 'left' : 'right')
 
