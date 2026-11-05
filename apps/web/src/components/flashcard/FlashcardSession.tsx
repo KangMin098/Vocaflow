@@ -2,21 +2,22 @@
 
 'use client'
 
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 
 import { useFlashcardSession } from '@/hooks/useFlashcardSession'
 import { useNextAction } from '@/lib/recommend/use-next-action'
 import { useSrsFlushOnLeave } from '@/hooks/useSrsFlushOnLeave'
 import { useSpeechSynthesis } from '@/hooks/useSpeechSynthesis'
-import { flushPendingSession } from '@/lib/srs/flush-session'
+import { flushPendingSession, flushScopedPending } from '@/lib/srs/flush-session'
+import type { ScopedFlushOutcome } from '@/lib/srs/flush-types'
 import { Rating, applyReview, type RatingValue } from '@/lib/srs'
-import { pushPendingResult } from '@/lib/srs/session-storage'
+import { getPendingResults, getSrsQueueOwner, pendingKey, pushPendingResult } from '@/lib/srs/session-storage'
 import { cardToUpdatePayload } from '@/lib/srs/supabase-adapter'
 import { learnerModalOwnsKeyboard } from '@/lib/ui/learner-keyboard-scope'
 import type { FlashcardWord, PauseMessage, SRSRating } from '@/types/flashcard'
 
 import { Card } from './Card'
-import { CompletionState } from './CompletionState'
+import { CompletionState, type FlashcardSaveState } from './CompletionState'
 import { FirstJudge } from './FirstJudge'
 import type { ContentRef } from '@/lib/content/content-ref'
 import { HonestyHint } from './HonestyHint'
@@ -36,6 +37,7 @@ const RECALL_DURATION_MS = 3000
 const HINT_DELAY_MS = 1500
 const SWIPE_DURATION_MS = 300
 const MICRO_PAUSE_MS = 700
+const useLifetimeEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect
 
 const PAUSE_MESSAGES: PauseMessage[] = [
   { icon: '🌱', text: '잘하고 있어요. 계속해요.' },
@@ -104,6 +106,64 @@ function FlashcardSessionBody({
     goToNextCard,
   } = session
 
+  const activeRef = useRef(true)
+  useLifetimeEffect(() => {
+    activeRef.current = true
+    return () => { activeRef.current = false }
+  }, [])
+  // 이 화면이 실제 만든 평가만 확인한다. 큐 전체 개수 · 큐에서 사라짐은 저장 ACK가 아니다.
+  const saveScope = useRef({ owner: null as string | null, ownerCaptured: false, total: 0, keys: [] as string[], acked: new Set<string>(), captureIncomplete: false })
+  const saveInFlight = useRef(false)
+  const [saveState, setSaveState] = useState<FlashcardSaveState | null>(null)
+  const publishSave = (outcome: ScopedFlushOutcome) => {
+    if (!activeRef.current || !isCurrent()) return
+    const scope = saveScope.current
+    if (scope.total === 0) {
+      setSaveState({ phase: 'unconfirmed', total: 0, acked: 0, remaining: 0, retrying: false, captureIncomplete: false })
+      return
+    }
+    if (!scope.owner || getSrsQueueOwner() !== scope.owner || outcome.status === 'identity-unavailable') {
+      setSaveState({ phase: 'identity-unavailable', total: scope.total, acked: scope.acked.size })
+      return
+    }
+    if (outcome.status === 'sent') for (const key of outcome.acked) if (scope.keys.includes(key)) scope.acked.add(key)
+    const acked = scope.acked.size
+    if (scope.total > 0 && acked === scope.total && !scope.captureIncomplete) setSaveState({ phase: 'acknowledged', total: scope.total, acked })
+    else setSaveState({ phase: 'unconfirmed', total: scope.total, acked, remaining: scope.keys.filter((key) => !scope.acked.has(key)).length, retrying: false, captureIncomplete: scope.captureIncomplete })
+  }
+  const confirmSave = (keys: string[], includeUnscoped = false) => {
+    const scope = saveScope.current
+    saveInFlight.current = true
+    const owner = scope.ownerCaptured ? scope.owner : getSrsQueueOwner()
+    const sameOwner = !!owner && getSrsQueueOwner() === owner
+    // 범위 키가 이미 없어도 기존 완료 전송은 남은 대기열을 한 번 보냈다. 그 void 응답은 이번 평가의 ACK로 세지 않는다.
+    const hasQueuedKey = sameOwner && getPendingResults().some((pending) => keys.includes(pendingKey(pending)))
+    const pending: Promise<ScopedFlushOutcome> = !sameOwner
+      ? Promise.resolve({ status: 'identity-unavailable', acked: [], missing: [] })
+      : includeUnscoped && !hasQueuedKey
+        ? flushPendingSession().then(() => ({ status: 'nothing-queued' as const, acked: [], missing: keys }))
+        : owner && keys.length > 0
+          ? flushScopedPending(owner, keys, includeUnscoped ? { includeUnscoped: true } : undefined)
+          : Promise.resolve({ status: 'nothing-queued', acked: [], missing: keys })
+    pending.catch((): ScopedFlushOutcome => ({ status: 'failed', acked: [], missing: [] })).then((outcome) => {
+      if (!activeRef.current || !isCurrent()) return
+      saveInFlight.current = false
+      publishSave(outcome)
+    })
+  }
+  const retrySave = () => {
+    if (!activeRef.current || !isCurrent() || saveInFlight.current) return
+    const scope = saveScope.current
+    if (!scope.owner || getSrsQueueOwner() !== scope.owner) {
+      publishSave({ status: 'identity-unavailable', acked: [], missing: [] })
+      return
+    }
+    const remaining = scope.keys.filter((key) => !scope.acked.has(key))
+    if (remaining.length === 0) return
+    setSaveState({ phase: 'unconfirmed', total: scope.total, acked: scope.acked.size, remaining: remaining.length, retrying: true, captureIncomplete: scope.captureIncomplete })
+    confirmSave(remaining)
+  }
+
   // ── 뷰 상태 ──
   const [recallProgress, setRecallProgress] = useState(0)
   const [hintVisible, setHintVisible] = useState(false)
@@ -130,14 +190,15 @@ function FlashcardSessionBody({
     return () => document.body.classList.remove('studying')
   }, [])
 
-  // 세션 종료 시 SRS 큐 → DB flush (멱등 가드, 1회).
+  // 기존 완료 전송을 범위가 있는 확인 전송 하나로 대체한다. 진입 · 이탈 전송은 기존 훅이 맡는다.
   const flushedRef = useRef(false)
   useEffect(() => {
     if (isComplete && !flushedRef.current) {
       flushedRef.current = true
-      void flushPendingSession()
+      setSaveState({ phase: 'checking', total: saveScope.current.total, acked: 0 })
+      confirmSave([...saveScope.current.keys], true)
     }
-  }, [isComplete])
+  }, [isComplete]) // eslint-disable-line react-hooks/exhaustive-deps
 
   // **완주하지 않고 떠나도** 평가가 남는다 — ✕ · Esc · 뒤로가기 · 사이드바 이동 · 탭 닫기.
   // 완주 flush 와 겹칠 수 있으나 서버가 멱등하다(`lib/srs/flush-actions.ts`).
@@ -201,8 +262,12 @@ function FlashcardSessionBody({
   // 큐 쓰기 전에 소비하고, 저장 실패 여부가 불명확해도 같은 평가를 다시 만들지 않는다.
   const ratedIndexRef = useRef(-1)
   const handleSRSRating = (rating: SRSRating) => {
-    if (!isCurrent() || phase !== 'flipped' || !currentWord || ratedIndexRef.current >= currentIdx) return
+    if (!activeRef.current || !isCurrent() || phase !== 'flipped' || !currentWord || ratedIndexRef.current >= currentIdx) return
     ratedIndexRef.current = currentIdx
+    const scope = saveScope.current
+    const owner = getSrsQueueOwner()
+    if (!scope.ownerCaptured) { scope.owner = owner; scope.ownerCaptured = true }
+    scope.total += 1
     setSwipeDirection(rating === 'again' || rating === 'hard' ? 'left' : 'right')
 
     // §17 [4] 기억 축 — FSRS 경로. srsV2 없으면 SM-2만 동작 (호환성).
@@ -214,15 +279,19 @@ function FlashcardSessionBody({
         module: 'flashcard',
       })
       // DB 연동 전 임시 큐. 연동 후엔 supabase.from('vocabularies').update(...) 직접 호출.
-      pushPendingResult({
+      const queued = {
         cardId: result.card.id,
         word: currentWord.text,
         cardUpdate: cardToUpdatePayload(result.card),
         rating: result.log.rating,
         reviewedAt: result.log.reviewedAt.toISOString(),
         module: result.log.module,
-      })
-    }
+      }
+      pushPendingResult(queued)
+      const key = pendingKey(queued)
+      if (owner && owner === scope.owner && !scope.keys.includes(key) && getPendingResults().some((pending) => pending.owner === owner && pendingKey(pending) === key)) scope.keys.push(key)
+      else scope.captureIncomplete = true
+    } else scope.captureIncomplete = true
 
     submitRating(rating)
   }
@@ -306,6 +375,8 @@ function FlashcardSessionBody({
         content={content}
         onRestart={handleRestart}
         recommendation={recommendation}
+        saveState={saveState}
+        onRetrySave={retrySave}
       />
     )
   }
