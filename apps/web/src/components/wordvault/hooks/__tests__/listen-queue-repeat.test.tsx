@@ -28,7 +28,13 @@ vi.mock('react', () => ({
   useCallback: <T,>(fn: T) => rt.slot(() => ({ fn }))[0].fn,
   useState: <T,>(v: T) => {
     const [box] = rt.slot(() => ({ v }))
-    return [box.v, (n: T) => { box.v = n; rt.state.render?.() }]
+    return [box.v, (n: T | ((previous: T) => T)) => {
+      const next = typeof n === 'function' ? (n as (previous: T) => T)(box.v) : n
+      // React는 같은 상태 값이면 렌더를 생략한다. ref 변경을 무조건 렌더해 주면 재시작의 낡은 표시를 가린다.
+      if (Object.is(box.v, next)) return
+      box.v = next
+      rt.state.render?.()
+    }]
   },
   useEffect: (fn: () => void | (() => void)) => {
     const [, i] = rt.slot(() => null)
@@ -218,6 +224,8 @@ describe('재시작', () => {
     const aUtter = last()
     endUtter(aUtter) // A 완료 — 간격 타이머 대기 중
     api.startQueue([B])
+    expect(api.currentWord).toBe(B)
+    expect(api.queueLength).toBe(1)
     aUtter.onEnd?.() // 늦은 중복 완료
     vi.advanceTimersByTime(1000) // A 의 간격 타이머 시각
     expect(said()).toEqual(['A', 'B'])
@@ -235,6 +243,44 @@ describe('재시작', () => {
     for (let i = 0; i < 4; i++) finish()
     expect(said()).toEqual(['A', 'B', 'A', 'A', 'B', 'A', 'B'])
     expect(api.isPlaying).toBe(false)
+  })
+  it('첫 낱말을 읽는 중 다른 목록으로 바꾸면 음성과 표시가 즉시 같은 자료다', () => {
+    mount()
+    api.startQueue([A, C])
+    const old = last()
+    api.startQueue([B])
+    expect(said()).toEqual(['A', 'B'])
+    expect(api.currentWord).toBe(B)
+    expect(api.queueLength).toBe(1)
+    expect(api.currentIndex).toBe(0)
+    old.onEnd?.()
+    vi.advanceTimersByTime(10_000)
+    expect(api.currentWord).toBe(B)
+    expect(said()).toEqual(['A', 'B'])
+  })
+  it('같은 ID의 뜻·예문이 바뀐 목록을 다시 시작해도 이전 표시가 남지 않는다', () => {
+    mount()
+    api.startQueue([A])
+    const revised = { ...A, meaning: '개정한 뜻', exampleEn: 'Revised example.' }
+    api.startQueue([revised])
+    expect(api.currentWord).toBe(revised)
+    expect(api.currentWord?.meaning).toBe('개정한 뜻')
+    expect(api.currentWord?.exampleEn).toBe('Revised example.')
+    expect(api.queueLength).toBe(1)
+  })
+  it('일시정지 중 새 목록 시작은 첫 낱말로 재생하고 정지 뒤에는 큐 표시를 비운다', () => {
+    mount()
+    api.startQueue([A, C])
+    api.togglePause()
+    expect(api.isPaused).toBe(true)
+    api.startQueue([B])
+    expect(api.isPaused).toBe(false)
+    expect(api.currentWord).toBe(B)
+    expect(api.currentIndex).toBe(0)
+    api.stopQueue()
+    expect(api.isPlaying).toBe(false)
+    expect(api.currentWord).toBeNull()
+    expect(api.queueLength).toBe(0)
   })
 })
 

@@ -47,6 +47,7 @@ export function useListenQueue(settings: ListenSettings): UseListenQueueReturn {
   const [isPlaying, setIsPlaying] = useState(false)
   const [isPaused, setIsPaused] = useState(false)
   const [currentIndex, setCurrentIndex] = useState(0)
+  const [, setQueueRevision] = useState(0)
   const [failed, setFailed] = useState(false)
   const failedRef = useRef(false)
   const queueRef = useRef<WordItem[]>([])
@@ -99,6 +100,7 @@ export function useListenQueue(settings: ListenSettings): UseListenQueueReturn {
     setIsPlaying(false)
     setIsPaused(false)
     queueRef.current = []
+    setQueueRevision((revision) => revision + 1)
   }, [cancel, clearFailed, invalidate])
 
   // 순환 참조(playStep ↔ advance)는 ref 로 잇는다.
@@ -209,6 +211,8 @@ export function useListenQueue(settings: ListenSettings): UseListenQueueReturn {
       setIsPlaying(true)
       setIsPaused(false)
       setCurrentIndex(0)
+      // 첫 낱말에서 재시작하면 true/false/0은 모두 같아 React가 렌더를 생략한다. 새 큐 표시도 함께 갱신한다.
+      setQueueRevision((revision) => revision + 1)
       playStep()
     },
     [cancel, clearFailed, invalidate, playStep, stopQueue]
