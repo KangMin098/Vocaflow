@@ -8,8 +8,10 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 const source = fs.readFileSync(path.resolve(__dirname, '../SpellForge.tsx'), 'utf8').replace(/\r\n/g, '\n')
 const match = /const handleSkip = useCallback\(\(\) => \{([\s\S]*?)\n  \}, \[([^\]]+)\]\)/.exec(source)
 if (!match) throw new Error('Actual SpellForge skip callback not found')
+const successMatch = /const handleSuccess = useCallback\(\(\) => \{([\s\S]*?)\n  \}, \[([^\]]+)\]\)/.exec(source)
+if (!successMatch) throw new Error('Actual SpellForge success callback not found')
 
-function callback(options: { terminal?: boolean; accepted?: boolean; owner?: boolean; word?: boolean } = {}) {
+function callback(options: { terminal?: boolean; accepted?: boolean; owner?: boolean; word?: boolean; settledIndexRef?: { current: number }; index?: number } = {}) {
   const word = { id: 'word-one', text: 'resilient' }
   const dependencies = {
     currentWord: options.word === false ? undefined : word,
@@ -30,10 +32,31 @@ function callback(options: { terminal?: boolean; accepted?: boolean; owner?: boo
     skipWord: vi.fn(),
     isComplete: options.terminal !== false,
     setShowCompletion: vi.fn(),
+    settledIndexRef: options.settledIndexRef ?? { current: -1 },
+    session: { currentIdx: options.index ?? 0, startedAt: new Date('2026-11-05T00:00:00Z') },
   }
   const compiled = ts.transpileModule(`function skip() {\n${match![1]}\n}`, { compilerOptions: { target: ts.ScriptTarget.ES2020, module: ts.ModuleKind.ESNext } }).outputText
   const names = Object.keys(dependencies)
   const run = new Function(...names, compiled + '\nreturn skip')(...names.map(name => dependencies[name as keyof typeof dependencies])) as () => void
+  return { dependencies, run }
+}
+
+function successCallback(index = 0, settledIndexRef = { current: -1 }) {
+  const base = callback()
+  const dependencies = {
+    ...base.dependencies,
+    settledIndexRef,
+    session: { ...base.dependencies.session, currentIdx: index },
+    setPhase: vi.fn(),
+    result: null,
+    setTimeout: vi.fn(),
+    playWordAudio: vi.fn(),
+    setPauseInfo: vi.fn(),
+    SUCCESS_MESSAGES: [{ icon: '', message: '' }],
+  }
+  const compiled = ts.transpileModule(`function success() {\n${successMatch![1]}\n}`, { compilerOptions: { target: ts.ScriptTarget.ES2020, module: ts.ModuleKind.ESNext } }).outputText
+  const names = Object.keys(dependencies)
+  const run = new Function(...names, compiled + '\nreturn success')(...names.map(name => dependencies[name as keyof typeof dependencies])) as () => void
   return { dependencies, run }
 }
 
@@ -86,5 +109,71 @@ describe('SpellForge terminal skip — actual parent callback', () => {
 
   it('binds the callback to the current completion position', () => {
     expect(match![2].split(',').map(value => value.trim())).toContain('isComplete')
+  })
+})
+
+describe('SpellForge one outcome per current word — actual parent callbacks', () => {
+  it('repeated correct submissions before a render enqueue and count the word only once', () => {
+    const { dependencies: d, run } = successCallback()
+    run()
+    run()
+    expect(d.pushOwnedResult).toHaveBeenCalledTimes(1)
+    expect(d.recordRating).toHaveBeenCalledTimes(1)
+    expect(d.applyReview).toHaveBeenCalledTimes(1)
+    expect(d.setTimeout).toHaveBeenCalledTimes(2)
+  })
+
+  it('repeated skips confirm and record the current word only once', () => {
+    const { dependencies: d, run } = callback({ terminal: false })
+    run()
+    run()
+    expect(d.window.confirm).toHaveBeenCalledTimes(1)
+    expect(d.pushOwnedResult).toHaveBeenCalledTimes(1)
+    expect(d.recordRating).toHaveBeenCalledTimes(1)
+    expect(d.skipWord).toHaveBeenCalledTimes(1)
+  })
+
+  it('success and skip share the same word outcome boundary in either order', () => {
+    for (const skipFirst of [false, true]) {
+      const settledIndexRef = { current: -1 }
+      const correct = successCallback(0, settledIndexRef)
+      const skip = callback({ settledIndexRef })
+      if (skipFirst) { skip.run(); correct.run() }
+      else { correct.run(); skip.run() }
+      expect(correct.dependencies.pushOwnedResult.mock.calls.length + skip.dependencies.pushOwnedResult.mock.calls.length).toBe(1)
+      expect(correct.dependencies.recordRating.mock.calls.length + skip.dependencies.recordRating.mock.calls.length).toBe(1)
+    }
+  })
+
+  it('a cancelled skip leaves the word available for a correct submission', () => {
+    const settledIndexRef = { current: -1 }
+    const skip = callback({ accepted: false, settledIndexRef })
+    skip.run()
+    expect(settledIndexRef.current).toBe(-1)
+    const correct = successCallback(0, settledIndexRef)
+    correct.run()
+    expect(correct.dependencies.pushOwnedResult).toHaveBeenCalledTimes(1)
+  })
+
+  it('the next index can complete, while a late previous-word callback cannot record again', () => {
+    const settledIndexRef = { current: -1 }
+    const first = successCallback(0, settledIndexRef)
+    const next = successCallback(1, settledIndexRef)
+    first.run()
+    next.run()
+    first.run()
+    expect(first.dependencies.pushOwnedResult).toHaveBeenCalledTimes(1)
+    expect(next.dependencies.pushOwnedResult).toHaveBeenCalledTimes(1)
+    expect(settledIndexRef.current).toBe(1)
+  })
+
+  it('does not repeat an outcome after a processing exception with an unknown save result', () => {
+    const { dependencies: d, run } = successCallback()
+    d.pushOwnedResult.mockImplementationOnce(() => { throw new Error('unknown storage result') })
+    expect(run).toThrow('unknown storage result')
+    expect(run).not.toThrow()
+    expect(d.applyReview).toHaveBeenCalledTimes(1)
+    expect(d.pushOwnedResult).toHaveBeenCalledTimes(1)
+    expect(d.recordRating).not.toHaveBeenCalled()
   })
 })
