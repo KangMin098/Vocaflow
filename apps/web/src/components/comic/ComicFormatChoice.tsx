@@ -71,17 +71,10 @@ export function ComicFormatChoice({
             ? `/text/${first}?mode=listen`
             : `/text/${first}?mode=read`,
       )
-    } catch (e) {
+    } catch {
       setBusy(null)
-      // 실패 원인을 삼키지 않는다 — 이전엔 전부 "잠시 후 다시" 로 뭉개져
-      // 도서 메타 결손(cefr_level NULL 등)으로 등록이 막혀도 아무도 알 수 없었다(2026-08-09 실측).
-      // 학습자에겐 차분한 한 줄, 그 뒤에 실제 사유를 작게 붙여 자가진단/문의가 가능하게 한다.
-      const detail = e instanceof Error ? e.message.replace(/^enrollBook failed:\s*/, '') : ''
-      setError(
-        detail
-          ? `지금은 시작할 수 없었어요. 잠시 후 다시 시도해 주세요. (${detail.slice(0, 160)})`
-          : '지금은 시작할 수 없었어요. 잠시 후 다시 시도해 주세요.',
-      )
+      // RPC 원문의 내부 사유·식별자·주소를 노출하지 않고 같은 선택지에서 재시도를 안내한다.
+      setError('지금은 시작할 수 없었어요. 잠시 후 다시 시도해 주세요.')
     }
   }
 

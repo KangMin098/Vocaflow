@@ -325,6 +325,31 @@ describe('중복 완료 · 일시정지', () => {
     api.togglePause()
     expect(said()).toEqual(['A', 'B'])
   })
+
+  it('일시정지 중 탐색은 표시만 바꾸고 발화하지 않는다', () => {
+    mount({ repeat: 999 })
+    api.startQueue([A, B, C])
+    api.togglePause()
+
+    api.next()
+    expect(api.currentIndex).toBe(1)
+    expect(api.currentWord?.word).toBe('B')
+    expect(said()).toEqual(['A'])
+
+    api.prev()
+    expect(api.currentIndex).toBe(0)
+    expect(api.currentWord?.word).toBe('A')
+    expect(said()).toEqual(['A'])
+
+    api.next(); api.next()
+    expect(api.currentIndex).toBe(2)
+    expect(api.currentWord?.word).toBe('C')
+    api.next() // Loop 경계
+    expect(api.currentIndex).toBe(0)
+    expect(api.currentWord?.word).toBe('A')
+    expect(api.isPaused).toBe(true)
+    expect(said()).toEqual(['A'])
+  })
 })
 
 describe('반복 값은 회차 경계에서 최신 값을 읽는다', () => {
