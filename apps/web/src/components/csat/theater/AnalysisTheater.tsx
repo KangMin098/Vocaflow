@@ -581,7 +581,7 @@ export function AnalysisTheater({
     void persist((r) => {
       const o = restartSession(r, itemId, steps.length, Date.now(), newId)
       fresh = o.session
-      return o.record
+      return revealSession(o.record, o.session.id, 'viewed_first', null, Date.now())
     }).then(({ record }) => {
       if (!fresh) return
       setResumedAt(null)
