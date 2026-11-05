@@ -19,7 +19,7 @@ import {
   withView,
   withoutHeldCorrectness,
 } from '../continuity'
-import { emptyDissectionRecord, type DissectionRecord } from '../dissect'
+import { emptyDissectionRecord, type DissectionDraft, type DissectionRecord } from '../dissect'
 
 // 시계를 읽지 않는다 — 고정 시각(AGENTS 「시계를 직접 읽는 코드·테스트」).
 const NOW = Date.UTC(2026, 8, 24, 12)
@@ -117,6 +117,66 @@ describe('mergeDissection', () => {
   })
 })
 
+describe('sameRecord — 현재 초안과 근거 복구', () => {
+  const draft = (over: Partial<DissectionDraft> = {}): DissectionDraft => ({ phase: 'predict1', selection: null, answers: [], ...over })
+  const active = { items: ['a', 'b', 'c'], index: 1, pairSeen: false, loci: { a: '1번째 문장' } }
+
+  it('같은 문항·index에서도 서버의 최신 선택값을 실제 복구 후보로 남긴다', () => {
+    const local = base({ updatedAt: 1, active, drafts: { b: draft() } })
+    const server = base({ updatedAt: 2, active, drafts: { b: draft({ selection: '1' }) } })
+    const merged = mergeDissection(local, server)
+    // loadSyncedDissectionRecord가 쓰는 실제 current 재사용 조건.
+    const restored = sameRecord(merged, local) ? local : merged
+    expect(restored.drafts?.b.selection).toBe('1')
+    expect(sameRecord(restored, server)).toBe(true)
+    expect(sameRecord(local, local)).toBe(true)
+    const cleared = base({ updatedAt: 3, active, drafts: { b: draft() } })
+    const clearedMerge = mergeDissection(server, cleared)
+    expect(sameRecord(clearedMerge, server)).toBe(false)
+    expect(clearedMerge.drafts?.b.selection).toBeNull()
+  })
+
+  it('예측 단계 변경과 문항별 초안 추가·삭제를 구분한다', () => {
+    const rec = base({ drafts: { b: draft() } })
+    expect(sameRecord(rec, base({ drafts: { b: draft({ phase: 'predict2' }) } }))).toBe(false)
+    expect(sameRecord(rec, base())).toBe(false)
+    expect(sameRecord(base(), rec)).toBe(false)
+    expect(sameRecord(rec, base({ drafts: { c: draft() } }))).toBe(false)
+  })
+
+  it.each([
+    { step: 2, hit: true, selection: '0' },
+    { step: 1, hit: false, selection: '0' },
+    { step: 1, hit: true, selection: '1' },
+  ])('같은 수의 예측이어도 저장된 응답 내용 변경을 구분한다: %j', (answer) => {
+    const rec = base({ drafts: { b: draft({ answers: [{ step: 1, hit: true, selection: '0' }] }) } })
+    expect(sameRecord(rec, base({ drafts: { b: draft({ answers: [answer] }) } }))).toBe(false)
+  })
+
+  it('응답 순서와 응답 추가·삭제는 복구 내용의 변화다', () => {
+    const first = { step: 1, hit: true, selection: '0' }
+    const second = { step: 2, hit: false, selection: '다른 선택' }
+    const rec = base({ drafts: { b: draft({ answers: [first, second] }) } })
+    expect(sameRecord(rec, base({ drafts: { b: draft({ answers: [second, first] }) } }))).toBe(false)
+    expect(sameRecord(rec, base({ drafts: { b: draft({ answers: [first] }) } }))).toBe(false)
+  })
+
+  it('같은 문항·index에서도 비교 통과 여부와 근거 자리 변경·삭제를 구분한다', () => {
+    const rec = base({ active })
+    expect(sameRecord(rec, base({ active: { ...active, pairSeen: true } }))).toBe(false)
+    expect(sameRecord(rec, base({ active: { ...active, loci: { a: '2번째 문장' } } }))).toBe(false)
+    expect(sameRecord(rec, base({ active: { ...active, loci: {} } }))).toBe(false)
+    expect(sameRecord(base({ active: { ...active, loci: {} } }), rec)).toBe(false)
+  })
+
+  it('초안·근거 객체의 키 순서와 갱신 시각만 다르면 current 재사용을 유지한다', () => {
+    const a = base({ updatedAt: 1, active: { ...active, loci: { a: '1', b: '2' } }, drafts: { a: draft(), b: draft({ selection: '0' }) } })
+    const b = base({ updatedAt: 2, active: { ...active, loci: { b: '2', a: '1' } }, drafts: { b: draft({ selection: '0' }), a: draft() } })
+    expect(sameRecord(a, b)).toBe(true)
+    expect(sameRecord(base(), base({ drafts: {} }))).toBe(true)
+  })
+})
+
 describe('이벤트 버킷', () => {
   it('닫힌 열거형으로만 나간다', () => {
     expect([0, 2, 3, 4].map(dueBucket)).toEqual(['0', '1-3', '1-3', '4+'])
@@ -132,6 +192,7 @@ describe('mergeDissection — 보류로 빠진 진행 세트(activeWithheld · R
     const out = mergeDissection(local, server)
     expect(out.active).toEqual(active)
     expect(out.activeWithheld).toBeUndefined()
+    expect(sameRecord(out, local)).toBe(true)
   })
   it('표시 없이 새 쪽에 세트가 없으면(끝낸 세트) 옛 세트를 되살리지 않는다', () => {
     const out = mergeDissection(base({ active, updatedAt: 5 }), base({ updatedAt: 9 }))
