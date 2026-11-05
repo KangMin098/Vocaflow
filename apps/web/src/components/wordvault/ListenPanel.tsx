@@ -102,7 +102,7 @@ export function ListenPanel({
   failed = false,
   onRetry,
 }: ListenPanelProps) {
-  const selectedCount = selectedIds.size
+  const selectedCount = allWords.filter((word) => selectedIds.has(word.id)).length
 
   const handleToggleAll = () => {
     if (isPlaying) onStop()

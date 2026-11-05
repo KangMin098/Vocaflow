@@ -221,7 +221,7 @@ export function WordVaultBrowseClient({
 
   const handleToggleSelectAll = useCallback(() => {
     setSelectedIds((prev) => {
-      if (prev.size === words.length) return new Set()
+      if (words.length > 0 && words.every((word) => prev.has(word.id))) return new Set()
       return new Set(words.map((w) => w.id))
     })
   }, [words])
