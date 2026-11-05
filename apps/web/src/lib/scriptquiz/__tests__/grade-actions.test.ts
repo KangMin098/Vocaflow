@@ -78,10 +78,12 @@ describe('gradeScriptQuizAnswer source validation', () => {
     }))
     const getUser = vi.fn(async () => ({ data: { user }, error: null }))
     const query = {
-      select: vi.fn(() => query),
-      eq: vi.fn(() => query),
+      select: vi.fn(),
+      eq: vi.fn(),
       maybeSingle: vi.fn(async () => ({ data: { status: 'active' }, error: null })),
     }
+    query.select.mockReturnValue(query)
+    query.eq.mockReturnValue(query)
     const from = vi.fn(() => query)
     createClientMock.mockResolvedValue({ auth: { getUser }, from, rpc })
 
@@ -125,10 +127,12 @@ describe('gradeScriptQuizAnswer source validation', () => {
   it('does not mistake an empty server grading result for a wrong answer', async () => {
     const rpc = vi.fn(async () => ({ data: [], error: null }))
     const query = {
-      select: vi.fn(() => query),
-      eq: vi.fn(() => query),
+      select: vi.fn(),
+      eq: vi.fn(),
       maybeSingle: vi.fn(async () => ({ data: { status: 'active' }, error: null })),
     }
+    query.select.mockReturnValue(query)
+    query.eq.mockReturnValue(query)
     createClientMock.mockResolvedValue({
       auth: { getUser: vi.fn(async () => ({ data: { user: { id: 'owner-1' } }, error: null })) },
       from: vi.fn(() => query),
@@ -141,5 +145,11 @@ describe('gradeScriptQuizAnswer source validation', () => {
       1,
     )).resolves.toEqual({ ok: false, error: '채점하지 못했어요. 다시 시도해 주세요.' })
     expect(rpc).toHaveBeenCalledTimes(1)
+    expect(rpc).toHaveBeenCalledWith('submit_book_chapter_quiz_answer', {
+      p_book_id: '22222222-2222-4222-8222-222222222222',
+      p_chapter_idx: 3,
+      p_question_id: '11111111-1111-4111-8111-111111111111',
+      p_selected_index: 1,
+    })
   })
 })
