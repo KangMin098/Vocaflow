@@ -7,6 +7,8 @@
 > 어떤 일을 어느 에이전트에 보내는가, 한도에 걸리면 어떻게 넘기는가. 규칙 정본은 [AGENTS.md](../AGENTS.md),
 > 설계 결정은 [DECISIONS.md](./DECISIONS.md), 지시문 원문은 [docs/dual-agent-brief.md](../docs/dual-agent-brief.md).
 
+**상시 병행(2026-11-05)**: 중앙 `development_policy.parallel_execution`이 기본 운영 계약이다. 독립 실행 가능 작업이 2건 이상이면 Root의 설계·즉시 수용·다음 READY 준비와 기존 Lead/owner의 구현·검증을 병행한다. 승인·QA·리뷰 대기는 해당 작업만 멈추며 main 통합만 단일 writer로 직렬화한다. 실제 선행 의존성·파일/owner 충돌·필수 승인/검증·모델/실행 자원 차단은 기존 VFC 기록에 남긴다. 완료·제출·수용·통합·READY 등록·차단·유휴·승인 확보 시 다음 독립 제품 READY를 확인하며 팀 전체 종료를 기다리지 않는다. 기존 Lead·owner·세션을 우선 재사용하고 실제 처리량에 따라 규모를 조정한다. 모델 한도는 다른 세션/계정으로 우회하지 않는다. READY 부재·종료 후 자동 실행 부재·미수신은 그대로 보고하며 운영 TASK로 인원을 채우지 않는다. CLAUDE.md는 AGENTS.md 참조를 유지하며 같은 정책을 복사하지 않는다.
+
 ## 1. 기본 담당
 
 | 작업 형태 | 기본 담당 | 이유 |
