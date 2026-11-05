@@ -72,7 +72,7 @@ export function WordList({
 
   const visibleWords = useMemo(() => words.slice(0, visibleCount), [words, visibleCount])
 
-  const selectedCount = selectedIds.size
+  const selectedCount = words.filter((word) => selectedIds.has(word.id)).length
   const totalCount = words.length
   const isAll = selectedCount === totalCount && totalCount > 0
   const isPartial = selectedCount > 0 && selectedCount < totalCount

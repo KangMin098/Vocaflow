@@ -4,6 +4,7 @@
 //   @/lib/wordvault/set-membership-actions · @/lib/supabase/client(불리면 던짐). 실제 Auth · 서버 · DB · 네트워크 0.
 // 합성 자료 — /dev/wordvault-membership 하네스와 같은 네 행 · 기사 A/B 정본.
 import { createRequire } from 'node:module'
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import http from 'node:http'
 import { resolve } from 'node:path'
 import type { AddressInfo } from 'node:net'
@@ -12,6 +13,8 @@ import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest'
 
 const WEB = resolve(__dirname, '../../../..')
 const SRC = process.env.BROWSE_SRC ? resolve(process.env.BROWSE_SRC) : resolve(WEB, 'src/components/wordvault/WordVaultBrowseClient.tsx')
+const APP_CSS = process.env.BROWSE_CSS ? readFileSync(process.env.BROWSE_CSS, 'utf8') : ''
+const SHOTS = process.env.BROWSE_SHOTS
 
 const vitestRequire = createRequire(createRequire(resolve(WEB, 'package.json')).resolve('vitest/package.json'))
 interface Resolved { path: string; namespace?: string }
@@ -34,6 +37,9 @@ export default forwardRef(function Link({ href, prefetch, ...rest }, ref) { retu
   '@/lib/supabase/client': `export function createClient() { window.__supabase = (window.__supabase || 0) + 1; throw new Error('no supabase in harness') }`,
   // 'use server' 모듈 — 실제 앱에서는 Next 가 서버 참조로 바꾼다. 하네스에서는 불리면 기록만(이 화면 흐름은 부르지 않는다)
   '@/lib/srs/flush-actions': `export function flushPendingSrsResults() { window.__srsFlush = (window.__srsFlush || 0) + 1; return Promise.resolve({ ok: true }) }`,
+  '@/components/wordvault/hooks/useSpeech': `const speak = (text) => window.__spoken.push(text)
+const noop = () => {}
+export function useSpeech() { return { speak, cancel: noop, pause: noop, resume: noop, supported: true, englishVoice: true } }`,
 }
 
 export const A = '00000000-0000-4000-8000-00000000000a'
@@ -45,7 +51,7 @@ import { createRoot } from 'react-dom/client'
 import { flushSync } from 'react-dom'
 import { WordVaultBrowseClient } from '__src__'
 const A = '${A}', B = '${B}', T = '${T}'
-window.__calls = []; window.__nav = []
+window.__calls = []; window.__nav = []; window.__spoken = []
 window.__router = { push: (h) => window.__nav.push(['push', h]), replace: (h) => window.__nav.push(['replace', h]), refresh() {}, prefetch() {}, back() {} }
 window.__sp = new URLSearchParams('')
 const word = (id, w, meaning, setId, textId, level) => ({ id, dbId: 'h-' + id, setId, textId, word: w, pos: 'n.', meaning, exampleEn: '', level, levelClass: level[0].toLowerCase(), mastery: 1, lastDays: 0, nextDays: 0 })
@@ -73,7 +79,8 @@ export async function buildHarness(css = ''): Promise<string> {
       name: 'doubles',
       setup(b) {
         b.onResolve({ filter: /^__src__$/ }, () => ({ path: SRC }))
-        b.onResolve({ filter: /^(next\/navigation|next\/link|@\/lib\/wordvault\/set-membership-actions|@\/lib\/supabase\/client|@\/lib\/srs\/flush-actions)$/ }, (a) => ({ path: a.path, namespace: 'double' }))
+        b.onResolve({ filter: /^(next\/navigation|next\/link|@\/lib\/wordvault\/set-membership-actions|@\/lib\/supabase\/client|@\/lib\/srs\/flush-actions|@\/components\/wordvault\/hooks\/useSpeech)$/ }, (a) => ({ path: a.path, namespace: 'double' }))
+        b.onResolve({ filter: /^\.\/useSpeech$/ }, () => ({ path: '@/components/wordvault/hooks/useSpeech', namespace: 'double' }))
         b.onResolve({ filter: /^\.\/flush-actions$/ }, () => ({ path: '@/lib/srs/flush-actions', namespace: 'double' }))
         b.onLoad({ filter: /.*/, namespace: 'double' }, (a) => ({ contents: DOUBLES[a.path], loader: 'jsx', resolveDir: WEB }))
         b.onResolve({ filter: /^@\// }, async (a) => b.resolve('./src/' + a.path.slice(2), { resolveDir: WEB, kind: a.kind }))
@@ -94,7 +101,8 @@ let external = 0
 const pageErrors: string[] = []
 
 beforeAll(async () => {
-  const html = await buildHarness()
+  const html = await buildHarness(APP_CSS)
+  if (SHOTS) mkdirSync(SHOTS, { recursive: true })
   server = http.createServer((_q, s) => { s.writeHead(200, { 'content-type': 'text/html; charset=utf-8' }); s.end(html) })
   await new Promise<void>((r) => server.listen(0, '127.0.0.1', () => r()))
   url = `http://127.0.0.1:${(server.address() as AddressInfo).port}/`
@@ -292,5 +300,72 @@ describe('늦은 옛 응답은 지금 화면을 바꾸지 않는다', () => {
     await settle(0, CANON_A)
     await tick()
     expect(await page.evaluate(() => [(window as unknown as W).__defaultAction ?? 0, (window as unknown as W).__supabase ?? 0])).toEqual([0, 0])
+  })
+})
+
+describe('현재 목록의 선택과 선택 듣기', () => {
+  const selectedListen = () => page.getByRole('button', { name: /선택 듣기/ })
+  const allChoice = () => page.getByRole('checkbox', { name: '전체 선택 토글' })
+  const selectRow = (id: number) => page.locator(`[data-testid="word-row"][data-id="${id}"]`).getByRole('button', { name: '선택', exact: true }).click()
+  const spoken = () => page.evaluate(() => (window as unknown as { __spoken: string[] }).__spoken)
+  const evidence = async (name: string) => {
+    if (!SHOTS) return
+    const data = await page.evaluate(() => ({
+      url: location.href, viewport: { width: innerWidth, height: innerHeight },
+      overflowPx: document.documentElement.scrollWidth - innerWidth,
+      allChecked: document.querySelector('[aria-label="전체 선택 토글"]')?.getAttribute('aria-checked'),
+      selectionText: [...document.querySelectorAll('div')].find((node) => node.childElementCount === 1 && node.textContent?.endsWith('개 선택됨'))?.textContent ?? null,
+      listen: [...document.querySelectorAll<HTMLButtonElement>('button')].filter((button) => button.textContent?.includes('선택 듣기')).map((button) => ({ text: button.textContent?.trim(), disabled: button.disabled, width: button.getBoundingClientRect().width, height: button.getBoundingClientRect().height })),
+      spoken: (window as unknown as { __spoken: string[] }).__spoken,
+    }))
+    await page.screenshot({ path: resolve(SHOTS, `${name}.png`) })
+    writeFileSync(resolve(SHOTS, `${name}.json`), JSON.stringify({ ...data, pageErrors, external, actualAuthDb: '미실행', speech: '대역', unmeasured: ['정상 Next 전체 경로', '스크린리더', '학습 효과'] }, null, 2))
+  }
+
+  for (const width of [1280, 1440]) {
+    it(`${width}px 검색에 가려진 선택은 개수·전체 선택·듣기에 들어가지 않는다`, async () => {
+      await page.setViewportSize({ width, height: 900 })
+      await mount({ qs: '' })
+      await selectRow(1)
+      await page.getByLabel('단어 검색').fill('harvest')
+      await tick()
+      expect(await ids()).toEqual([2])
+      await evidence(`pc-${width}-filtered-before-select`)
+      expect(await allChoice().getAttribute('aria-checked')).toBe('false')
+      expect(await selectedListen().isDisabled()).toBe(true)
+      expect(await selectedListen().innerText()).toContain('0')
+      await allChoice().click()
+      expect(await page.locator('[data-id="2"]').getByRole('button', { name: '선택 해제', exact: true }).count()).toBe(1)
+      expect(await allChoice().getAttribute('aria-checked')).toBe('true')
+      await selectedListen().click()
+      expect(await spoken()).toEqual(['harvest'])
+      await evidence(`pc-${width}-visible-selection-playing`)
+      await page.getByRole('button', { name: '정지', exact: true }).first().click()
+      await page.getByLabel('단어 검색').fill('')
+      await selectRow(1)
+      await page.getByLabel('단어 검색').fill('harvest')
+      await tick()
+      expect(await allChoice().getAttribute('aria-checked')).toBe('true')
+      expect(await selectedListen().innerText()).toContain('1')
+      await allChoice().click()
+      expect(await allChoice().getAttribute('aria-checked')).toBe('false')
+      expect(await selectedListen().isDisabled()).toBe(true)
+      expect(await spoken()).toEqual(['harvest'])
+      expect(await calls()).toEqual([])
+      console.log(`WordVault 선택: ${width}px URL=${url} 검색 뒤 선택=0 현재 목록 전체 선택/해제 정상, 선택 듣기=harvest`)
+    })
+  }
+
+  it('난이도로 가려진 선택도 선택 듣기를 활성화하지 않는다', async () => {
+    await mount({ qs: '' })
+    await selectRow(1)
+    await page.getByRole('combobox').first().selectOption('c')
+    await tick()
+    expect(await ids()).toEqual([5])
+    expect(await selectedListen().isDisabled()).toBe(true)
+    expect(await allChoice().getAttribute('aria-checked')).toBe('false')
+    await allChoice().click()
+    await selectedListen().click()
+    expect(await spoken()).toEqual(['hailstorm'])
   })
 })
