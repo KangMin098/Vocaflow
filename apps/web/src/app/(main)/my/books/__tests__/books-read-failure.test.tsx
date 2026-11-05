@@ -86,3 +86,34 @@ describe('BookVault read failure', () => {
     expect(refresh).toHaveBeenCalledTimes(2)
   })
 })
+
+describe('BookVault extracted reading hint', () => {
+  const row = (chapter_idx: number, status: string) => ({ ...book, chapter_idx, status, library_books: { ...book.library_books, chapter_count: 3 } })
+
+  it.each([true, false])('the extracted reading chapter is the next hint, with a later untouched chapter: %s', async (hasLaterChapter) => {
+    const rows = [row(1, 'completed'), row(2, 'extracted'), ...(hasLaterChapter ? [row(3, 'not_started')] : [])]
+    const html = await renderList({ data: rows, error: null })
+    expect(html).toContain('href="/my/books/b1"')
+    expect(html).toContain('Chapter <!-- -->2')
+    expect(html).not.toContain('Chapter <!-- -->3')
+    expect(html).toContain('title="Chapter 2 · Reading"')
+    expect(html).not.toContain('title="Chapter 2 · Not Added"')
+    expect(html).toContain('aria-label="3장 중 1장 완료"')
+    expect(html).not.toContain('완독했어요')
+  })
+
+  it.each(['not_started', 'in_progress'])('preserves the existing %s reading hint', async (status) => {
+    const html = await renderList({ data: [row(1, 'completed'), row(2, status), row(3, 'not_started')], error: null })
+    expect(html).toContain('Chapter <!-- -->2')
+    expect(html).toContain('aria-label="3장 중 1장 완료"')
+    expect(html).not.toContain('완독했어요')
+  })
+
+  it('preserves an actually completed book without inventing a next unfinished chapter', async () => {
+    const html = await renderList({ data: [row(1, 'completed'), row(2, 'completed'), row(3, 'completed')], error: null })
+    expect(html).toContain('완독했어요')
+    expect(html).toContain('aria-label="3장 중 3장 완료"')
+    expect(html).not.toContain('다음 <strong')
+    expect(html).toContain('href="/my/books/b1"')
+  })
+})

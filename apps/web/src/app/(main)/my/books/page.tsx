@@ -69,7 +69,7 @@ interface BookSummary {
 
 function classifyStatus(s: string): ChapterStatus {
   if (s === 'completed') return 'completed';
-  if (s === 'in_progress') return 'in_progress';
+  if (s === 'in_progress' || s === 'extracted') return 'in_progress';
   if (s === 'not_started') return 'not_started';
   return 'other';
 }
