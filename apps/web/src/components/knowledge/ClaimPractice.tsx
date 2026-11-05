@@ -162,7 +162,7 @@ export function ClaimPractice(props: {
     } catch {
       v.saved = false
     }
-    if (!v.saved) setError('해설 열람을 기록하지 못했어요 — 맞춰 보기를 누르면 다시 보내요')
+    if (!v.saved && preView.current === v) setError('해설 열람을 기록하지 못했어요 — 맞춰 보기를 누르면 다시 보내요')
     return v.saved
   }
 
@@ -181,9 +181,9 @@ export function ClaimPractice(props: {
     })
       .then(async (res) => {
         const j = (await res.json().catch(() => null)) as { ok?: boolean; error?: string } | null
-        if (!j?.ok) setError(j?.error ?? '해설 열람을 기록하지 못했어요')
+        if (!j?.ok && lastBody.current === body) setError(j?.error ?? '해설 열람을 기록하지 못했어요')
       })
-      .catch(() => setError('해설 열람을 기록하지 못했어요'))
+      .catch(() => { if (lastBody.current === body) setError('해설 열람을 기록하지 못했어요') })
   }
 
   async function submit() {
