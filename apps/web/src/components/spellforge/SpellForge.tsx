@@ -361,7 +361,11 @@ export function SpellForge({ textId, textTitle, words, backHref, content, viewer
    * Pause → 다음 단어
    * 마지막 단어(isComplete) 처리 직후엔 nextWord 호출 대신 완료 화면으로 전환
    */
+  // 같은 피드백에서 연속으로 누른 다음 키도 한 번만 소비한다 — 미평가 단어를 건너뛰지 않는다.
+  const advancedIndexRef = useRef(-1)
   const handlePauseSkip = useCallback(() => {
+    if (!ownsSession() || phase !== 'paused' || advancedIndexRef.current >= session.currentIdx) return
+    advancedIndexRef.current = session.currentIdx
     setPauseInfo(null)
     setPhase('typing')
     if (isComplete) {
@@ -370,7 +374,7 @@ export function SpellForge({ textId, textTitle, words, backHref, content, viewer
     }
     nextWord()
     setTimeout(() => inputRef.current?.focus(), 100)
-  }, [isComplete, nextWord])
+  }, [isComplete, nextWord, ownsSession, phase, session.currentIdx])
 
   /**
    * 발음 재생
