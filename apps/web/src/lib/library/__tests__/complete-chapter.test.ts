@@ -159,6 +159,63 @@ describe('completeChapter — [2] 멱등', () => {
 });
 
 describe('completeChapter — [3] 도서 챕터', () => {
+  it.each([true, false])('다음 extracted 장을 건너뛰지 않는다 — 그 뒤 미시작 장 %s', async (hasLaterChapter) => {
+    state.current = { id: 'c1', library_book_id: 'b1', chapter_idx: 1, status: 'in_progress' };
+    state.siblings = [
+      { id: 'c1', chapter_idx: 1, status: 'in_progress' },
+      { id: 'c2', chapter_idx: 2, status: 'extracted' },
+      ...(hasLaterChapter ? [{ id: 'c3', chapter_idx: 3, status: 'not_started' }] : []),
+    ];
+    expect(await completeChapter('c1')).toEqual({
+      ok: true, alreadyCompleted: false, nextChapterTextId: 'c2', bookCompleted: false,
+    });
+    expect(updates()).toHaveLength(1);
+    expect(updates()[0].payload).toMatchObject({ status: 'completed', progress_percent: 100 });
+    expect(eqArgs(updates()[0])).toEqual([['id', 'c1'], ['user_id', USER.id]]);
+  });
+
+  it.each(['not_started', 'in_progress', 'extracted'])('완료·보관 상태를 제외하고 기존 장 순서의 %s 장을 선택한다', async (status) => {
+    state.current = { id: 'c1', library_book_id: 'b1', chapter_idx: 1, status: 'completed' };
+    state.siblings = [
+      { id: 'c1', chapter_idx: 1, status: 'completed' },
+      { id: 'c2', chapter_idx: 2, status: 'completed' },
+      { id: 'c3', chapter_idx: 3, status: 'conquered' },
+      { id: 'c4', chapter_idx: 4, status: 'archived' },
+      { id: 'c5', chapter_idx: 5, status },
+      { id: 'c6', chapter_idx: 6, status: 'in_progress' },
+    ];
+    expect(await completeChapter('c1')).toEqual({
+      ok: true, alreadyCompleted: true, nextChapterTextId: 'c5', bookCompleted: false,
+    });
+    expect(updates()).toHaveLength(0);
+  });
+
+  it('완료한 현재 extracted 장은 다시 선택하지 않고 완료 기록은 한 번만 쓴다', async () => {
+    state.current = { id: 'c1', library_book_id: 'b1', chapter_idx: 1, status: 'extracted' };
+    state.siblings = [
+      { id: 'c1', chapter_idx: 1, status: 'extracted' },
+      { id: 'c2', chapter_idx: 2, status: 'not_started' },
+    ];
+    expect(await completeChapter('c1')).toEqual({
+      ok: true, alreadyCompleted: false, nextChapterTextId: 'c2', bookCompleted: false,
+    });
+    expect(updates()).toHaveLength(1);
+    expect(eqArgs(state.queries.at(-1)!)).toEqual([['user_id', USER.id], ['library_book_id', 'b1']]);
+  });
+
+  it('다른 장이 완료·보관 상태뿐이면 다음 장을 만들지 않고 완료 산입도 바꾸지 않는다', async () => {
+    state.current = { id: 'c1', library_book_id: 'b1', chapter_idx: 1, status: 'completed' };
+    state.siblings = [
+      { id: 'c1', chapter_idx: 1, status: 'completed' },
+      { id: 'c2', chapter_idx: 2, status: 'conquered' },
+      { id: 'c3', chapter_idx: 3, status: 'archived' },
+    ];
+    expect(await completeChapter('c1')).toEqual({
+      ok: true, alreadyCompleted: true, nextChapterTextId: null, bookCompleted: false,
+    });
+    expect(updates()).toHaveLength(0);
+  });
+
   it('다음 미완료 챕터 id 를 돌려주고 남은 챕터가 있으면 bookCompleted:false', async () => {
     state.current = { id: 'c2', library_book_id: 'b1', chapter_idx: 2, status: 'in_progress' };
     state.siblings = [
