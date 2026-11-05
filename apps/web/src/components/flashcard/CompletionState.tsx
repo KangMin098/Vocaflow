@@ -16,6 +16,12 @@ import type { RecommendedAction } from '@/lib/recommend/types'
 import { useRecordGameScore } from '@/lib/scores/record-score'
 import type { SessionStats } from '@/types/flashcard'
 
+export type FlashcardSaveState =
+  | { phase: 'checking'; total: number; acked: number }
+  | { phase: 'acknowledged'; total: number; acked: number }
+  | { phase: 'identity-unavailable'; total: number; acked: number }
+  | { phase: 'unconfirmed'; total: number; acked: number; remaining: number; retrying: boolean; captureIncomplete: boolean }
+
 interface CompletionStateProps {
   stats: SessionStats
   /** 세션 종료 시 복귀 경로 — 페이지가 ?from/스코프로 계산 (스코프 진입 시 단어 id 오용 방지). */
@@ -25,6 +31,9 @@ interface CompletionStateProps {
   content?: ContentRef
   /** §17.3 추천 축 (3곳 중 1곳: 세션 종료 직후) — 부모가 주입 */
   recommendation?: RecommendedAction
+  /** 학습 활동 완료와 별개인, 이번 평가 키의 명시적 서버 ACK. */
+  saveState?: FlashcardSaveState | null
+  onRetrySave?: () => void
 }
 
 export function CompletionState({
@@ -33,6 +42,8 @@ export function CompletionState({
   onRestart,
   content,
   recommendation,
+  saveState,
+  onRetrySave,
 }: CompletionStateProps) {
   const totalMinutes = Math.round(stats.durationSeconds / 60)
 
@@ -126,8 +137,6 @@ export function CompletionState({
                     이번에{' '}
                     <strong className="font-display font-[700] not-italic text-[var(--p)]">{hardOrAgainCount}개</strong>
                     를 「몰라요」·「어려워요」로 평가했어요.
-                    <br />
-                    다음 복습 시점은 평가에 따라 정해져요.
                   </>
                 ) : (
                   <>이번에는 「몰라요」·「어려워요」로 평가한 카드가 없어요.</>
@@ -136,6 +145,8 @@ export function CompletionState({
             </div>
           </div>
         </div>
+
+        {saveState && <CompletionSaveStatus state={saveState} onRetry={onRetrySave} />}
 
         {/* §17.3 추천 축 (3곳 중 1곳: 세션 종료 직후) */}
         {recommendation && (
@@ -180,6 +191,37 @@ export function CompletionState({
         </div>
       </div>
     </section>
+  )
+}
+
+function CompletionSaveStatus({ state, onRetry }: { state: FlashcardSaveState; onRetry?: () => void }) {
+  const statusRef = useRef<HTMLParagraphElement>(null)
+  const retryHadFocus = useRef(false)
+  const canRetry = state.phase === 'unconfirmed' && state.remaining > 0 && !!onRetry
+  useEffect(() => {
+    if (!canRetry && retryHadFocus.current) {
+      retryHadFocus.current = false
+      statusRef.current?.focus()
+    }
+  }, [canRetry])
+  const message = state.phase === 'checking'
+    ? `평가 ${state.total}개의 저장을 확인하고 있어요.`
+    : state.phase === 'acknowledged'
+      ? `평가 ${state.total}개가 모두 저장됐어요. 방금 평가한 간격에 맞춰 다시 만나게 돼요.`
+      : state.phase === 'identity-unavailable'
+        ? '이번 평가의 계정을 확인할 수 없어 이 화면에서는 저장을 확인하지 못했어요. 확인되지 않은 평가를 저장 완료로 세지 않았어요.'
+        : state.total === 0
+          ? '이번 학습에는 저장을 확인할 평가가 없어요.'
+          : `평가 ${state.total}개 중 ${state.acked}개의 저장을 확인했어요. 나머지는 저장됐는지 확인하지 못했어요.${state.captureIncomplete ? ' 대기열에 담겼는지 확인하지 못한 평가도 있어요. 새 평가로 다시 만들지 않았어요.' : ''}`
+  return (
+    <div className="mb-8 flex flex-col items-center gap-3" data-testid="flashcard-save-status" data-phase={state.phase}>
+      <p ref={statusRef} role="status" tabIndex={-1} className="break-keep rounded-[var(--r-md)] font-body text-[13px] leading-relaxed text-[var(--t2)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--p)]">{message}</p>
+      {canRetry && state.phase === 'unconfirmed' && (
+        <button type="button" aria-disabled={state.retrying || undefined} onFocus={() => { retryHadFocus.current = true }} onBlur={() => { retryHadFocus.current = false }} onClick={() => { if (!state.retrying) onRetry?.() }} className="inline-flex min-h-[44px] items-center justify-center rounded-[var(--r-md)] border border-[var(--bd)] px-4 font-display text-[13px] text-[var(--t1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--p)] aria-disabled:cursor-wait">
+          {state.retrying ? '보내는 중…' : `남은 평가 ${state.remaining}개 다시 보내기`}
+        </button>
+      )}
+    </div>
   )
 }
 

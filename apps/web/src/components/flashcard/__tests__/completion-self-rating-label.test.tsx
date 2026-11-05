@@ -22,6 +22,20 @@ const statsOf = (again: number, hard: number) => ({
 const html = (again: number, hard: number) => renderToStaticMarkup(<CompletionState stats={statsOf(again, hard)} backHref="/workspace" onRestart={() => {}} />).replace(/<!-- -->/g, '')
 
 describe('CompletionState 자기평가 문구', () => {
+  it('완료 활동과 저장 확인을 구분하고, 확인 중에는 복습 일정 반영을 약속하지 않는다', () => {
+    const props = { stats: statsOf(1, 0), backHref: '/workspace?from=cards', onRestart: () => {}, saveState: { phase: 'checking' as const, total: 4, acked: 0 } }
+    const h = renderToStaticMarkup(<CompletionState {...props} />)
+    expect(h).toContain('오늘의 학습이 완료됐어요')
+    expect(h).toContain('평가 4개의 저장을 확인하고 있어요.')
+    expect(h).toContain('role="status"')
+    expect(h).not.toContain('다음 복습 시점은 평가에 따라 정해져요.')
+    expect(h).toContain('href="/workspace?from=cards"')
+  })
+  it('명시적 전체 ACK가 있을 때만 저장 완료를 말한다', () => {
+    const props = { stats: statsOf(1, 0), backHref: '/workspace', onRestart: () => {}, saveState: { phase: 'acknowledged' as const, total: 4, acked: 4 } }
+    const h = renderToStaticMarkup(<CompletionState {...props} />)
+    expect(h).toContain('평가 4개가 모두 저장됐어요.')
+  })
   it('0건 — 평가한 카드가 없다고 사실대로 · 일정 약속 없음', () => {
     const h = html(0, 0)
     expect(h).toContain('이번에는 「몰라요」·「어려워요」로 평가한 카드가 없어요.')

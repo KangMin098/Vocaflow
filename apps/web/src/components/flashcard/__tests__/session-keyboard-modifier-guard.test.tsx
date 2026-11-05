@@ -32,7 +32,9 @@ export function useSearchParams() { return new URLSearchParams() }
 import { createElement } from 'react'
 export default function Link({ href, children, prefetch, ...rest }) { return createElement('a', { href, ...rest }, children) }
 `,
-  'flush.ts': `export async function flushPendingSession() { globalThis.__flushes = (globalThis.__flushes ?? 0) + 1 }`,
+  'flush.ts': `export async function flushPendingSession() { globalThis.__flushes = (globalThis.__flushes ?? 0) + 1 }
+export function flushScopedPending(owner, keys, options) { return new Promise((resolve, reject) => globalThis.__scopedCalls.push({ owner, keys: [...keys], options, resolve, reject })) }`,
+  'score.ts': `export function useRecordGameScore() {}`,
   'leave.ts': `export function useSrsFlushOnLeave() {}`,
   'next-action.ts': `export function useNextAction() { return null }`,
 }
@@ -41,6 +43,9 @@ const ENTRY = `
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { FlashcardSession } from '@/components/flashcard/FlashcardSession'
+import { FlashcardViewerGate } from '@/components/flashcard/FlashcardViewerGate'
+import { StoryAuthSourceContext } from '@/components/library/story/use-story-auth-guard'
+import { getPendingResults, pushPendingResult, setSrsQueueOwner } from '@/lib/srs/session-storage'
 import { createNewCard } from '@/lib/srs'
 import { createInitialSRS } from '@/lib/srs/sm2'
 const word = (i) => ({
@@ -57,6 +62,26 @@ window.addEventListener = (type, handler, options) => {
   addListener(type, handler, options)
 }
 const root = createRoot(document.getElementById('root'))
+window.__scopedCalls = []
+const authListeners = new Set()
+const auth = { subscribe(fn) { authListeners.add(fn); return () => authListeners.delete(fn) }, currentUserId: async () => 'owner-a', testOnlyKnownUserId: () => 'owner-a' }
+const renderAck = (words) => root.render(<StrictMode><StoryAuthSourceContext.Provider value={auth}><FlashcardViewerGate viewerId="owner-a" reopenHref="/flashcard/play"><FlashcardSession initialWords={words} backHref="/text/reading?from=cards" /></FlashcardViewerGate></StoryAuthSourceContext.Provider></StrictMode>)
+window.__startAck = (kind = 'normal', count = 1) => {
+  setSrsQueueOwner('owner-a')
+  const words = Array.from({ length: count }, (_, i) => word(i + 1))
+  if (kind === 'legacy') words[words.length - 1].srsV2 = undefined
+  if (kind === 'quota') {
+    const original = Storage.prototype.setItem
+    Storage.prototype.setItem = function (key, value) { if (key === 'srs_pending') throw new DOMException('full', 'QuotaExceededError'); original.call(this, key, value) }
+  }
+  renderAck(words)
+}
+window.__replaceAckMaterial = () => renderAck([word(4)])
+window.__leaveAck = () => root.render(<p>left</p>)
+window.__loseOwnQueue = () => { const first = getPendingResults()[0]; localStorage.removeItem('srs_pending'); if (first) pushPendingResult({ ...first, cardId: 'other', word: 'other' }) }
+window.__changeAckOwner = () => { setSrsQueueOwner('owner-b'); for (const fn of authListeners) fn({ event: 'SIGNED_IN', userId: 'owner-b' }) }
+window.__settleAck = (index, outcome) => window.__scopedCalls[index].resolve(outcome)
+window.__rejectAck = (index) => window.__scopedCalls[index].reject(new Error('PRIVATE_SERVER_ERROR'))
 window.__renderSession = (patch = {}) => root.render(<StrictMode><FlashcardSession initialWords={[word(1), word(2), word(3)]} {...patch} /></StrictMode>)
 window.__replaceMaterial = () => window.__renderSession({ initialWords: [word(4), word(5)] })
 window.__reviseMaterial = () => window.__renderSession({ initialWords: [{ ...word(1), meaning: '새 뜻', exampleSentence: 'A revised example.' }, word(2), word(3)] })
@@ -94,6 +119,7 @@ beforeAll(async () => {
       '@/lib/srs/flush-session': path.join(dir, 'flush.ts'),
       '@/hooks/useSrsFlushOnLeave': path.join(dir, 'leave.ts'),
       '@/lib/recommend/use-next-action': path.join(dir, 'next-action.ts'),
+      '@/lib/scores/record-score': path.join(dir, 'score.ts'),
       ...(process.env.FLASHCARD_SESSION_SOURCE
         ? { '@/components/flashcard/FlashcardSession': path.resolve(process.env.FLASHCARD_SESSION_SOURCE) }
         : {}),
@@ -141,6 +167,136 @@ const pending = (page: Page) => page.evaluate(() => (window as unknown as { __pe
 type KeyInit = { key: string; code: string; isComposing?: boolean; repeat?: boolean }
 const dispatch = (page: Page, init: KeyInit): Promise<void> =>
   page.evaluate((i: KeyInit) => { window.dispatchEvent(new KeyboardEvent('keydown', { bubbles: true, cancelable: true, ...i })) }, init)
+
+type AckWindow = Window & {
+  __startAck: (kind?: string, count?: number) => void
+  __changeAckOwner: () => void
+  __replaceMaterial: () => void
+  __replaceAckMaterial: () => void
+  __leaveAck: () => void
+  __loseOwnQueue: () => void
+  __rejectAck: (index: number) => void
+  __settleAck: (index: number, outcome: unknown) => void
+  __scopedCalls: { owner: string; keys: string[]; options?: { includeUnscoped?: boolean } }[]
+  __flushes?: number
+}
+async function completeForAck(kind = 'normal', count = 1): Promise<Page> {
+  const page = await browser.newPage()
+  await page.route('**/*', (route) => route.request().url().startsWith(url) ? route.continue() : (externalRequests++, route.abort()))
+  await page.goto(url)
+  await page.evaluate(([k, n]) => { localStorage.clear(); (window as unknown as AckWindow).__startAck(k as string, n as number) }, [kind, count])
+  for (let i = 0; i < count; i++) {
+    if (i > 0) await page.getByLabel(`${i + 1}번째 카드, 총 ${count}개`).waitFor()
+    await page.waitForTimeout(3_400)
+    await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur())
+    await page.keyboard.press('Space')
+    await page.keyboard.press('Digit3')
+    if (kind === 'missing' && i === count - 1) await page.evaluate(() => (window as unknown as AckWindow).__loseOwnQueue())
+  }
+  await page.getByRole('heading', { name: '오늘의 학습이 완료됐어요' }).waitFor()
+  return page
+}
+
+describe('Flashcard 완료 저장 ACK', () => {
+  it('원래 평가만 한 번 확인하고, 응답 전 완료 활동과 저장 확인을 구분한다', async () => {
+    const page = await completeForAck()
+    expect(await page.locator('[data-testid="flashcard-save-status"]').textContent()).toContain('평가 1개의 저장을 확인하고 있어요.')
+    const calls = await page.evaluate(() => (window as unknown as AckWindow).__scopedCalls.map(({ owner, keys, options }) => ({ owner, keys, options })))
+    expect(calls).toHaveLength(1)
+    expect(calls[0].keys).toHaveLength(1)
+    expect(calls[0].owner).toBe('owner-a')
+    expect(calls[0].options).toEqual({ includeUnscoped: true })
+    expect(await page.evaluate(() => (window as unknown as AckWindow).__flushes ?? 0)).toBe(0)
+    expect(await page.getByRole('link', { name: 'Workspace 돌아가기' }).getAttribute('href')).toBe('/text/reading?from=cards')
+    await page.close()
+  }, 15_000)
+  it('부분 ACK 뒤 미ACK 원래 키만 재전송하며 같은 task의 중복 클릭은 한 번이다', async () => {
+    const page = await completeForAck('normal', 2)
+    const original = await page.evaluate(() => (window as unknown as AckWindow).__scopedCalls[0].keys)
+    await page.evaluate((key) => (window as unknown as AckWindow).__settleAck(0, { status: 'sent', acked: [key, 'foreign-key'], missing: [] }), original[0])
+    const status = page.locator('[data-testid="flashcard-save-status"]')
+    await page.getByRole('button', { name: '남은 평가 1개 다시 보내기' }).waitFor()
+    expect(await status.textContent()).toContain('평가 2개 중 1개의 저장을 확인했어요.')
+    const before = await pending(page)
+    await page.getByRole('button', { name: '남은 평가 1개 다시 보내기' }).focus()
+    await page.evaluate(() => {
+      const button = [...document.querySelectorAll<HTMLButtonElement>('button')].find((b) => b.textContent?.startsWith('남은 평가'))!
+      button.click(); button.click()
+    })
+    const retry = await page.evaluate(() => (window as unknown as AckWindow).__scopedCalls.map(({ keys }) => keys))
+    expect(retry).toEqual([original, [original[1]]])
+    expect(await pending(page)).toEqual(before)
+    await page.evaluate((key) => (window as unknown as AckWindow).__settleAck(1, { status: 'sent', acked: [key], missing: [] }), original[1])
+    await page.waitForFunction(() => document.querySelector('[data-testid="flashcard-save-status"]')?.getAttribute('data-phase') === 'acknowledged')
+    expect(await status.textContent()).toContain('평가 2개가 모두 저장됐어요.')
+    expect(await page.getByRole('button', { name: /남은 평가/ }).count()).toBe(0)
+    expect(await page.evaluate(() => document.activeElement?.getAttribute('role'))).toBe('status')
+    await page.close()
+  }, 25_000)
+  it.each(['failed', 'no-ack', 'throw'])('%s는 저장 성공이 아니며 서버 오류 원문을 보이지 않는다', async (kind) => {
+    const page = await completeForAck()
+    await page.evaluate((k) => {
+      const w = window as unknown as AckWindow
+      if (k === 'throw') w.__rejectAck(0)
+      else w.__settleAck(0, { status: k === 'no-ack' ? 'sent' : 'failed', acked: [], missing: [] })
+    }, kind)
+    await page.getByRole('button', { name: '남은 평가 1개 다시 보내기' }).waitFor()
+    const text = await page.locator('[data-testid="flashcard-save-status"]').textContent()
+    expect(text).toContain('저장됐는지 확인하지 못했어요.')
+    expect(text).not.toContain('모두 저장됐어요')
+    expect(text).not.toContain('PRIVATE_SERVER_ERROR')
+    await page.close()
+  }, 15_000)
+  it.each(['owner', 'material', 'leave'])('%s 변경 뒤 늦은 전체 ACK는 옛 완료를 되살리지 않는다', async (kind) => {
+    const page = await completeForAck()
+    await page.evaluate((k) => {
+      const w = window as unknown as AckWindow
+      if (k === 'owner') w.__changeAckOwner()
+      else if (k === 'material') w.__replaceAckMaterial()
+      else w.__leaveAck()
+    }, kind)
+    if (kind === 'owner') await page.getByRole('heading', { name: '로그인 상태가 바뀌었어요' }).waitFor()
+    if (kind === 'material') await page.getByLabel('word4 — 카드 뒤집어 정답 확인').waitFor()
+    if (kind === 'leave') await page.getByText('left', { exact: true }).waitFor()
+    await page.evaluate(() => {
+      const w = window as unknown as AckWindow
+      w.__settleAck(0, { status: 'sent', acked: w.__scopedCalls[0].keys, missing: [] })
+    })
+    await page.waitForTimeout(100)
+    expect(await page.locator('[data-testid="flashcard-save-status"]').count()).toBe(0)
+    expect(await page.getByText(/모두 저장됐어요/).count()).toBe(0)
+    await page.close()
+  }, 15_000)
+  it.each(['quota', 'legacy', 'missing'])('%s: 범위 키가 없어진 완료도 기존 전송 1회는 보존하되 ACK로 추론하지 않는다', async (kind) => {
+    const page = await completeForAck(kind)
+    await page.waitForFunction(() => document.querySelector('[data-testid="flashcard-save-status"]')?.getAttribute('data-phase') === 'unconfirmed')
+    const calls = await page.evaluate(() => ({ generic: (window as unknown as AckWindow).__flushes ?? 0, scoped: (window as unknown as AckWindow).__scopedCalls.length }))
+    expect(calls).toEqual({ generic: 1, scoped: 0 })
+    expect(await page.locator('[data-testid="flashcard-save-status"]').textContent()).not.toContain('모두 저장됐어요')
+    if (kind !== 'missing') expect(await page.getByRole('button', { name: /남은 평가/ }).count()).toBe(0)
+    if (kind === 'missing') expect(await pending(page)).toEqual([{ word: 'other', rating: 3 }])
+    await page.close()
+  }, 15_000)
+  it('비FSRS 카드가 섞이면 생성 키가 모두 ACK여도 전체 평가 저장으로 말하지 않는다', async () => {
+    const page = await completeForAck('legacy', 2)
+    await page.evaluate(() => {
+      const w = window as unknown as AckWindow
+      w.__settleAck(0, { status: 'sent', acked: w.__scopedCalls[0].keys, missing: [] })
+    })
+    await page.waitForFunction(() => document.querySelector('[data-testid="flashcard-save-status"]')?.getAttribute('data-phase') === 'unconfirmed')
+    expect(await page.locator('[data-testid="flashcard-save-status"]').textContent()).toContain('평가 2개 중 1개의 저장을 확인했어요.')
+    expect(await page.getByRole('button', { name: /남은 평가/ }).count()).toBe(0)
+    await page.close()
+  }, 25_000)
+  it('0건 완료는 기존 전송을 한 번 호출해도 저장 성공이 아니다', async () => {
+    const page = await completeForAck('normal', 0)
+    await page.waitForFunction(() => document.querySelector('[data-testid="flashcard-save-status"]')?.getAttribute('data-phase') === 'unconfirmed')
+    expect(await page.locator('[data-testid="flashcard-save-status"]').textContent()).toContain('저장을 확인할 평가가 없어요.')
+    expect(await page.evaluate(() => (window as unknown as AckWindow).__flushes ?? 0)).toBe(1)
+    expect(await page.getByRole('button', { name: /남은 평가/ }).count()).toBe(0)
+    await page.close()
+  }, 15_000)
+})
 
 describe('FlashcardSession 전역 단축키 — 조합키 · 입력 조합 · 반복은 평가가 아니다', () => {
   it('새 단어 자료로 재렌더하면 이전 카드와 회상 단계가 남지 않는다', async () => {
