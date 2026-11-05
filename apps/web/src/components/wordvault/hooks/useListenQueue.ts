@@ -106,15 +106,18 @@ export function useListenQueue(settings: ListenSettings): UseListenQueueReturn {
 
   /** indexRef 의 낱말을 새 토큰으로 읽는다 */
   const playStep = useCallback(() => {
-    if (!playingRef.current || pausedRef.current) return
+    if (!playingRef.current) return
     const w = queueRef.current[indexRef.current]
     if (!w) return
+
+    // 일시정지 중 수동 다음·이전도 현재 표시를 동기화하되 발화는 시작하지 않는다.
+    setCurrentIndex(indexRef.current)
+    if (pausedRef.current) return
 
     invalidate()
     const token = stepRef.current
     const alive = () => stepRef.current === token && playingRef.current
     stepDoneRef.current = false
-    setCurrentIndex(indexRef.current)
 
     let settled = false
     const complete = () => {
