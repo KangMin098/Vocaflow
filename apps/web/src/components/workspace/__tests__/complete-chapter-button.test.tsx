@@ -121,3 +121,28 @@ describe('ChapterCompleteAction 마크업', () => {
     expect(html).toContain('다시 시도')
   })
 })
+
+describe('reopened read completion state', () => {
+  it.each(['completed', 'conquered'] as const)('keeps %s chapters completed without offering a repeat completion write', (currentStatus) => {
+    const complete = vi.fn()
+    const view = CompleteChapterButton({ textId: 'chapter-A', currentStatus, complete })
+    const html = renderToString(view)
+    expect(html).toContain('완료됨')
+    expect(html).toContain('role="status"')
+    expect(html).not.toContain('data-testid="complete-chapter"')
+    expect(html).not.toContain('이 장 완료')
+    expect(complete).not.toHaveBeenCalled()
+    expect(h.refresh).not.toHaveBeenCalled()
+  })
+
+  it.each(['not_started', 'in_progress', 'extracted'] as const)('preserves the explicit completion action for unfinished %s chapters', (currentStatus) => {
+    const complete = vi.fn()
+    const view = CompleteChapterButton({ textId: 'chapter-A', currentStatus, complete })
+    const html = renderToString(view)
+    expect(html).toContain('data-testid="complete-chapter"')
+    expect(html).toContain('이 장 완료')
+    expect(html).not.toContain('완료됨')
+    expect(complete).not.toHaveBeenCalled()
+    expect(h.refresh).not.toHaveBeenCalled()
+  })
+})

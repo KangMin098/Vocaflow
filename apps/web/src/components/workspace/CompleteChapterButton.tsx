@@ -77,7 +77,7 @@ export function CompleteChapterButton({
     controller.current?.setTextId(textId);
   }, [textId]);
 
-  const isAlreadyCompleted = currentStatus === 'completed';
+  const isAlreadyCompleted = currentStatus === 'completed' || currentStatus === 'conquered';
   const result = phase.kind === 'done' ? phase.result : null;
 
   if (result?.ok) {
