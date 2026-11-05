@@ -39,6 +39,39 @@ describe('CompletionState 자기평가 문구', () => {
     html(1, 2)
     expect(recorded.calls[0]).toMatchObject({ module: 'flashcard', score: 1, correctCount: 1, totalQuestions: 4, accuracy: 25, metadata: { ratingCounts: { again: 1, hard: 2, good: 1, easy: 0 } } })
   })
+  it('4장 중 마지막 1장만 재개해 평가하면 이번 완료 표시도 1장이다', () => {
+    const stats = { ...statsOf(0, 0), ratingCounts: { again: 0, hard: 0, good: 1, easy: 0 } }
+    const h = renderToStaticMarkup(<CompletionState stats={stats} backHref="/workspace" onRestart={() => {}} />).replace(/<!-- -->/g, '')
+    expect(h).toContain('1개의 단어와 함께한')
+    expect(h).not.toContain('4개의 단어와 함께한')
+    expect(h).toMatch(/>1<\/p><p[^>]*>학습한 단어<\/p>/)
+  })
+  it('재개 후 1장 평가한 점수는 전체 큐 4장이 아닌 같은 1장을 분모로 한다', () => {
+    recorded.calls.length = 0
+    const stats = { ...statsOf(0, 0), ratingCounts: { again: 0, hard: 0, good: 1, easy: 0 } }
+    renderToStaticMarkup(<CompletionState stats={stats} backHref="/workspace" onRestart={() => {}} />)
+    expect(recorded.calls).toHaveLength(1)
+    expect(recorded.calls[0]).toMatchObject({
+      module: 'flashcard', score: 1, totalQuestions: 1, correctCount: 1, accuracy: 100,
+      metadata: { ratingCounts: { again: 0, hard: 0, good: 1, easy: 0 } },
+    })
+  })
+  it.each([
+    { ratingCounts: { again: 1, hard: 2, good: 1, easy: 0 }, total: 4, score: 1, accuracy: 25 },
+    { ratingCounts: { again: 1, hard: 0, good: 0, easy: 1 }, total: 2, score: 1, accuracy: 50 },
+    { ratingCounts: { again: 0, hard: 0, good: 0, easy: 0 }, total: 0, score: 0, accuracy: 0 },
+  ])('새 4장 · 재개 혼합 · 0건에서 표시와 기존 자기평가 payload가 같은 범위다: $total', ({ ratingCounts, total, score, accuracy }) => {
+    recorded.calls.length = 0
+    const stats = { ...statsOf(0, 0), ratingCounts, honestyScore: 25 }
+    const h = renderToStaticMarkup(<CompletionState stats={stats} backHref="/workspace" onRestart={() => {}} />).replace(/<!-- -->/g, '')
+    expect(h).toContain(`${total}개의 단어와 함께한`)
+    expect(h).toMatch(new RegExp(`>${total}</p><p[^>]*>학습한 단어</p>`))
+    expect(recorded.calls).toEqual([{
+      module: 'flashcard', score, totalQuestions: total, correctCount: score, accuracy,
+      durationSeconds: 120, content: undefined,
+      metadata: { ratingCounts, honestyScore: 25, difficultCount: 0 },
+    }])
+  })
   it('긴 한글 문단은 keep-all 로 줄바꿈(낱말 쪼개짐 방지)', () => {
     expect(html(2, 1)).toMatch(/\[word-break:keep-all\][^>]*>이번에/)
   })

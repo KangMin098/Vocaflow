@@ -49,6 +49,7 @@ export function CompletionState({
   const hardOrAgainCount = stats.ratingCounts.again + stats.ratingCounts.hard
 
   // 게임 세션 점수 적재 (scores) — 완료 화면 1회. learning_records(단어별)와 별개.
+  // 큐 전체 크기(totalCards)와 이번 자기평가 수는 다르다. 재개하면 남은 카드의 통계만 다시 쌓인다.
   const totalRated =
     stats.ratingCounts.again +
     stats.ratingCounts.hard +
@@ -58,7 +59,7 @@ export function CompletionState({
   useRecordGameScore({
     module: 'flashcard',
     score: correctCount,
-    totalQuestions: stats.totalCards,
+    totalQuestions: totalRated,
     correctCount,
     accuracy: totalRated > 0 ? Math.round((correctCount / totalRated) * 100) : 0,
     durationSeconds: stats.durationSeconds,
@@ -88,12 +89,12 @@ export function CompletionState({
           오늘의 학습이 완료됐어요
         </h1>
         <p className="mb-8 font-editorial text-[17px] text-[var(--t2)] [word-break:keep-all]">
-          {stats.totalCards}개의 단어와 함께한 {totalMinutes}분의 깊은 시간
+          {totalRated}개의 단어와 함께한 {totalMinutes}분의 깊은 시간
         </p>
 
         {/* 통계 3-카드 */}
         <div className="mb-8 grid grid-cols-3 gap-3">
-          <CompletionStat value={stats.totalCards} label="학습한 단어" />
+          <CompletionStat value={totalRated} label="학습한 단어" />
           <CompletionStat value={`${totalMinutes}m`} label="학습 시간" />
           <CompletionStat value={hardOrAgainCount} label="몰라요·어려워요" />
         </div>
