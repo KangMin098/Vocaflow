@@ -11,6 +11,7 @@
 // 데이터는 해시 결속 독립 검수를 지난 쌍만 온다. 숨긴 쌍은 이유별 수를 밝힌다(누락을 정상처럼 보이지 않는다).
 
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react'
+import Link from 'next/link'
 
 import { PAIR_ABSENCE_TEXT, PAIR_KIND_LABEL, type PairAbsence, type PairKind, type V3PairView } from '@/lib/csat/inquiry/labels'
 
@@ -139,7 +140,7 @@ export function V3CompareExplorer({
   if (!pairs.length) {
     return (
       <>
-        {returnTo ? <a className={styles.back} href={returnTo.href} data-testid="v3-compare-return">← {returnTo.label}로 돌아가기</a> : null}
+        {returnTo ? <Link className={styles.back} href={returnTo.href} prefetch={false} data-testid="v3-compare-return">← {returnTo.label}로 돌아가기</Link> : null}
         {absence ? (
           <p className="break-keep text-[13px] text-[var(--t2)]" data-testid="v3-compare-absent" data-reason={absence}>
             {PAIR_ABSENCE_TEXT[absence]}
@@ -165,9 +166,9 @@ export function V3CompareExplorer({
         <span className={styles.epistemic}>독립 검수 · 두 문항 범위</span>
       </p>
       {returnTo ? (
-        <a className={styles.back} href={returnTo.href} data-testid="v3-compare-return">
+        <Link className={styles.back} href={returnTo.href} prefetch={false} data-testid="v3-compare-return">
           ← {returnTo.label}로 돌아가기
-        </a>
+        </Link>
       ) : null}
       {withheldNote}
 
@@ -259,9 +260,9 @@ export function V3CompareExplorer({
           })}
           <p className="break-keep"><span className={styles.diagramLabel}>이 비교가 말하지 않는 것</span>{selected.limitation}</p>
           <p className={styles.cmpActions}>
-            <a className={styles.back} href={otherHref(selected)} data-testid="v3-pair-go-other">
+            <Link className={styles.back} href={otherHref(selected)} prefetch={false} data-testid="v3-pair-go-other">
               {selected.otherLabel}에서 이 비교 보기 →
-            </a>
+            </Link>
             <button type="button" className={styles.back} onClick={() => choose(null)} data-testid="v3-pair-clear">
               선택 해제
             </button>
