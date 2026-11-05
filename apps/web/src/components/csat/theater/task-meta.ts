@@ -42,20 +42,25 @@ export async function theaterHelpLevel(slug: string): Promise<TaskHelpLevel> {
 
 export function useTaskMeta(slug: string) {
   const session = useRef<string>(newId())
-  const pending = useRef<{ key: string; meta: TaskMeta } | null>(null)
+  const pending = useRef<{ key: string; meta: Promise<TaskMeta> } | null>(null)
   return {
     /** answerKey = 이번 답의 정규화된 표현. 같은 답의 재전송이면 같은 메타를 돌려준다 */
     async meta(answerKey: string, sec: number | null): Promise<TaskMeta> {
       if (pending.current?.key === answerKey) return pending.current.meta
-      const meta: TaskMeta = {
+      // Bind the in-flight lookup immediately, before help/account awaits can overlap.
+      // A late completion must not overwrite a newer answer or a restarted session.
+      const meta = (async (): Promise<TaskMeta> => ({
         clientSessionId: session.current,
         clientMutationId: newId(),
         answeredAt: new Date().toISOString(),
         helpLevel: await theaterHelpLevel(slug),
         sec,
         ownerId: await createBrowserClient().auth.getSession().then((r) => r.data.session?.user.id ?? null).catch(() => null),
-      }
+      }))()
       pending.current = { key: answerKey, meta }
+      void meta.catch(() => {
+        if (pending.current?.meta === meta) pending.current = null
+      })
       return meta
     },
     /** 서버가 받았다 — 다음 답은 새 mutation */
