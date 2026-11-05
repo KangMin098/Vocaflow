@@ -1,5 +1,5 @@
 # CHANGELOG
-- fix(csat): 문항 전환 뒤 늦게 도착한 이전 응답 오류가 현재 해설 상태를 덮지 않도록 콜백을 제한.
+- fix(learning): CSAT 해설을 최신 상태에 결속하고 완료 단원 재진입·재개 플래시카드의 완료 및 평가 상태를 실제 항목에 맞춤.
 - fix(learning): 비교 경로를 유지하고 늦은 단원 완료·오래된 플래시카드 평가 콜백이 새 학습 상태를 덮지 않게 보정.
 - fix(flashcard): 같은 카드의 연속 평가 입력을 한 번만 처리해 중복 FSRS 대기·집계를 막고 다음 카드의 정상 평가를 유지.
 - fix(scriptquiz): use the answer-free chapter quiz reader and guarded single-question grading RPC (T-0195).
