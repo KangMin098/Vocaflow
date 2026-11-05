@@ -22,6 +22,104 @@ type BookUiPhase =
   | 'BOOK_LEAK_PREDICATE' | 'BOOK_SCREEN_READY' | 'QUIZ_START' | 'GRADE_DISPATCH' | 'GRADE_WAIT_RESPONSE'
   | 'GRADE_CHECK_HTTP' | 'GRADE_WAIT_FEEDBACK' | 'NEXT_QUESTION' | 'FINAL_GUARDS'
 
+type SafeErrorName = 'ERROR' | 'TYPE_ERROR' | 'TIMEOUT_ERROR' | 'ABORT_ERROR' | 'REDIRECT_BODY_ERROR' | 'OTHER'
+type SafeErrorCategory = 'GENERIC' | 'TYPE' | 'TIMEOUT' | 'ABORT' | 'REDIRECT_BODY_UNAVAILABLE' | 'OTHER'
+type SafeRequestType = 'DOCUMENT' | 'FETCH' | 'XHR' | 'OTHER' | 'UNKNOWN'
+type SafeResponseType = 'RSC_FLIGHT' | 'HTML' | 'OTHER' | 'UNKNOWN'
+
+function classifySafeError(error: unknown): { name: SafeErrorName; category: SafeErrorCategory } {
+  const name = error instanceof Error ? error.name : ''
+  const message = error instanceof Error ? error.message : ''
+  if (name === 'Error' && message === 'Response body is unavailable for redirect responses') {
+    return { name: 'REDIRECT_BODY_ERROR', category: 'REDIRECT_BODY_UNAVAILABLE' }
+  }
+  switch (name) {
+    case 'Error': return { name: 'ERROR', category: 'GENERIC' }
+    case 'TypeError': return { name: 'TYPE_ERROR', category: 'TYPE' }
+    case 'TimeoutError': return { name: 'TIMEOUT_ERROR', category: 'TIMEOUT' }
+    case 'AbortError': return { name: 'ABORT_ERROR', category: 'ABORT' }
+    default: return { name: 'OTHER', category: 'OTHER' }
+  }
+}
+
+function classifySafeRequestType(resourceType: string): SafeRequestType {
+  if (resourceType === 'document') return 'DOCUMENT'
+  if (resourceType === 'fetch') return 'FETCH'
+  if (resourceType === 'xhr') return 'XHR'
+  if (
+    resourceType === 'script' ||
+    resourceType === 'stylesheet' ||
+    resourceType === 'image' ||
+    resourceType === 'font' ||
+    resourceType === 'media' ||
+    resourceType === 'manifest' ||
+    resourceType === 'other'
+  ) return 'OTHER'
+  return 'UNKNOWN'
+}
+
+function classifySafeResponseType(contentType: string | undefined): SafeResponseType {
+  const mediaType = contentType?.split(';', 1)[0]?.trim().toLowerCase()
+  if (mediaType === 'text/x-component') return 'RSC_FLIGHT'
+  if (mediaType === 'text/html') return 'HTML'
+  return mediaType ? 'OTHER' : 'UNKNOWN'
+}
+
+test('book UI failure diagnostics keep only closed error and transport categories', () => {
+  const privateValue = 'https://example.invalid/path?token=private-token&book=private-id&body=private-answer'
+  const namedError = (name: string) => {
+    const error = new Error(privateValue)
+    error.name = name
+    return error
+  }
+  const genericError = classifySafeError(new Error(privateValue))
+  const typedError = classifySafeError(new TypeError(privateValue))
+  const timeoutError = classifySafeError(namedError('TimeoutError'))
+  const abortError = classifySafeError(namedError('AbortError'))
+  const redirectError = classifySafeError(new Error('Response body is unavailable for redirect responses'))
+  const redirectWithSuffix = classifySafeError(new Error(`Response body is unavailable for redirect responses ${privateValue}`))
+  const unknownError = classifySafeError(namedError(privateValue))
+  const nonError = classifySafeError({ name: 'TimeoutError', message: privateValue })
+  const safeRequestType = classifySafeRequestType('fetch')
+  const unknownRequestType = classifySafeRequestType(privateValue)
+  const safeResponseType = classifySafeResponseType('text/x-component; boundary=private')
+  const htmlResponseType = classifySafeResponseType('text/html; charset=utf-8')
+  const unknownResponseType = classifySafeResponseType(privateValue)
+  const unknownContentType = classifySafeResponseType(undefined)
+  const safeJson = JSON.stringify({
+    phase: 'BOOK_BODY_READ',
+    genericError,
+    typedError,
+    timeoutError,
+    abortError,
+    redirectError,
+    redirectWithSuffix,
+    unknownError,
+    nonError,
+    requestType: safeRequestType,
+    unknownRequestType,
+    responseType: safeResponseType,
+    htmlResponseType,
+    unknownResponseType,
+    unknownContentType,
+    requestFailed: true,
+    bodyReadFailed: true,
+  })
+
+  expect(genericError.name === 'ERROR' && genericError.category === 'GENERIC').toBe(true)
+  expect(typedError.name === 'TYPE_ERROR' && typedError.category === 'TYPE').toBe(true)
+  expect(timeoutError.name === 'TIMEOUT_ERROR' && timeoutError.category === 'TIMEOUT').toBe(true)
+  expect(abortError.name === 'ABORT_ERROR' && abortError.category === 'ABORT').toBe(true)
+  expect(redirectError.name === 'REDIRECT_BODY_ERROR' && redirectError.category === 'REDIRECT_BODY_UNAVAILABLE').toBe(true)
+  expect(redirectWithSuffix.name === 'ERROR' && redirectWithSuffix.category === 'GENERIC').toBe(true)
+  expect(unknownError.name === 'OTHER' && nonError.name === 'OTHER').toBe(true)
+  expect(!safeJson.includes(privateValue)).toBe(true)
+  expect(!safeJson.includes('private-token') && !safeJson.includes('private-id') && !safeJson.includes('private-answer')).toBe(true)
+  expect(safeRequestType === 'FETCH' && unknownRequestType === 'UNKNOWN').toBe(true)
+  expect(safeResponseType === 'RSC_FLIGHT' && htmlResponseType === 'HTML').toBe(true)
+  expect(unknownResponseType === 'OTHER' && unknownContentType === 'UNKNOWN').toBe(true)
+})
+
 async function startDemo(page: Page) {
   await page.goto('/scriptquiz/play')
   await page.getByRole('button', { name: /시작/ }).first().click()
@@ -164,12 +262,18 @@ test.describe('book chapter quiz live UI one-question acceptance', () => {
       responseObserved: false,
       httpStatus: null as number | null,
       httpStatusOk: null as boolean | null,
+      requestType: 'UNKNOWN' as SafeRequestType,
+      responseType: 'UNKNOWN' as SafeResponseType,
+      requestFailed: null as boolean | null,
       bodyRead: false,
+      bodyReadFailed: false,
+      bodyReadErrorName: 'NOT_OBSERVED' as SafeErrorName | 'NOT_OBSERVED',
+      bodyReadErrorCategory: 'NOT_OBSERVED' as SafeErrorCategory | 'NOT_OBSERVED',
       leakPredicateCompleted: false,
       answerFieldsLeaked: null as boolean | null,
       screenReady: false,
     }
-    const emitSafeResult = () => {
+    const emitSafeResult = (failure: { name: SafeErrorName; category: SafeErrorCategory } | null = null) => {
       const snapshot = {
         phase,
         phaseDurationsMs: {
@@ -181,6 +285,7 @@ test.describe('book chapter quiz live UI one-question acceptance', () => {
         gradeResponseObserved,
         gradeHttpStatus,
         unexpectedRequestLatched,
+        failure,
       }
       console.log(`T0195_BOOK_UI_SAFE_RESULT ${JSON.stringify(snapshot)}`)
     }
@@ -316,6 +421,19 @@ test.describe('book chapter quiz live UI one-question acceptance', () => {
       }
       return route.continue()
     })
+    page.on('requestfailed', (request) => {
+      try {
+        const url = new URL(request.url())
+        if (url.origin === appOrigin
+          && url.pathname === '/scriptquiz/play'
+          && url.searchParams.get('book') === bookId
+          && url.searchParams.get('ch') === '1') {
+          bookRscEvidence.requestFailed = true
+        }
+      } catch {
+        // URLs and event errors are intentionally not retained in the safe result.
+      }
+    })
 
     setPhase('LOGIN_NAVIGATION')
     await page.goto('/login?next=' + encodeURIComponent(target))
@@ -344,8 +462,20 @@ test.describe('book chapter quiz live UI one-question acceptance', () => {
     bookRscEvidence.httpStatusOk = bookRscEvidence.httpStatus === 200
     expect(bookRscEvidence.httpStatusOk).toBe(true)
     setPhase('BOOK_BODY_READ')
-    const rscHtml = await bookResponse.text()
-    bookRscEvidence.bodyRead = true
+    const bookRequest = bookResponse.request()
+    bookRscEvidence.requestType = classifySafeRequestType(bookRequest.resourceType())
+    bookRscEvidence.responseType = classifySafeResponseType(bookResponse.headers()['content-type'])
+    let rscHtml: string
+    try {
+      rscHtml = await bookResponse.text()
+      bookRscEvidence.bodyRead = true
+    } catch (error) {
+      bookRscEvidence.bodyReadFailed = true
+      const safeError = classifySafeError(error)
+      bookRscEvidence.bodyReadErrorName = safeError.name
+      bookRscEvidence.bodyReadErrorCategory = safeError.category
+      throw new Error('BOOK_BODY_READ_FAILED')
+    }
     setPhase('BOOK_LEAK_PREDICATE')
     bookRscEvidence.answerFieldsLeaked = /(?:correctIndex|correct_index|sourceSnippet|source_snippet|answer_key)/i.test(rscHtml)
     bookRscEvidence.leakPredicateCompleted = true
@@ -437,8 +567,8 @@ test.describe('book chapter quiz live UI one-question acceptance', () => {
       { type: 'scores-blocked', description: String(observed.scoreWritesBlocked) },
       { type: 'unexpected-supabase-blocked', description: String(observed.unexpectedSupabaseBlocked) },
     )
-    } catch {
-      emitSafeResult()
+    } catch (error) {
+      emitSafeResult(classifySafeError(error))
       test.info().annotations.push(
         { type: 'closed-phase', description: phase },
         { type: 'grade-response-observed', description: String(gradeResponseObserved) },

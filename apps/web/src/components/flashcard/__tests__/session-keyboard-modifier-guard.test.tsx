@@ -56,7 +56,11 @@ window.addEventListener = (type, handler, options) => {
   if (type === 'keydown') window.__lastKeydown = handler
   addListener(type, handler, options)
 }
-createRoot(document.getElementById('root')).render(<StrictMode><FlashcardSession initialWords={[word(1), word(2), word(3)]} /></StrictMode>)
+const root = createRoot(document.getElementById('root'))
+window.__renderSession = (patch = {}) => root.render(<StrictMode><FlashcardSession initialWords={[word(1), word(2), word(3)]} {...patch} /></StrictMode>)
+window.__replaceMaterial = () => window.__renderSession({ initialWords: [word(4), word(5)] })
+window.__reviseMaterial = () => window.__renderSession({ initialWords: [{ ...word(1), meaning: '새 뜻', exampleSentence: 'A revised example.' }, word(2), word(3)] })
+window.__renderSession()
 `
 
 /** 실제 앱 CSS(globals.css 를 tailwind 로 컴파일한 파일) — 있으면 PC 증거 블록이 돈다(없으면 NOT_RUN · 통과로 세지 않는다) */
@@ -66,6 +70,7 @@ const SHOTS = process.env.FLASHCARD_SHOTS
 let browser: Browser
 let server: http.Server
 let url = ''
+let externalRequests = 0
 
 beforeAll(async () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'fc-keys-'))
@@ -111,6 +116,7 @@ beforeAll(async () => {
 afterAll(async () => {
   await browser?.close()
   await new Promise<void>((r) => (server ? server.close(() => r()) : r()))
+  expect(externalRequests).toBe(0)
 })
 
 const RATING_BAR = '[aria-label="SRS 평가"]'
@@ -120,6 +126,7 @@ async function openFlipped(width = 1280): Promise<Page> {
   const page = await browser.newPage({ viewport: { width, height: 900 } })
   const errors: string[] = []
   page.on('pageerror', (e) => errors.push(String(e)))
+  await page.route('**/*', (route) => route.request().url().startsWith(url) ? route.continue() : (externalRequests++, route.abort()))
   await page.goto(url)
   await page.evaluate(() => { sessionStorage.clear(); localStorage.clear() })
   await page.reload()
@@ -136,6 +143,61 @@ const dispatch = (page: Page, init: KeyInit): Promise<void> =>
   page.evaluate((i: KeyInit) => { window.dispatchEvent(new KeyboardEvent('keydown', { bubbles: true, cancelable: true, ...i })) }, init)
 
 describe('FlashcardSession 전역 단축키 — 조합키 · 입력 조합 · 반복은 평가가 아니다', () => {
+  it('새 단어 자료로 재렌더하면 이전 카드와 회상 단계가 남지 않는다', async () => {
+    const page = await openFlipped()
+    await page.evaluate(() => (window as unknown as { __replaceMaterial: () => void }).__replaceMaterial())
+    await page.getByLabel('1번째 카드, 총 2개').waitFor({ timeout: 3_000 })
+    expect(await page.getByLabel('word4 — 카드 뒤집어 정답 확인').count()).toBe(1)
+    expect(await page.getByLabel('word1 — 카드 뒤집어 정답 확인').count()).toBe(0)
+    expect(await page.locator(RATING_BAR).getAttribute('aria-hidden')).toBe('true')
+    expect(await pending(page)).toEqual([])
+    await page.close()
+  }, 15_000)
+  it('같은 단어 id의 뜻·예문이 개정되면 옛 정답면을 계속 보여 주지 않는다', async () => {
+    const page = await openFlipped()
+    await page.evaluate(() => (window as unknown as { __reviseMaterial: () => void }).__reviseMaterial())
+    await page.waitForTimeout(100)
+    expect(await page.getByLabel('새 뜻 — 카드 앞면 보기').count()).toBe(1)
+    expect(await page.getByLabel('뜻1 — 카드 앞면 보기').count()).toBe(0)
+    expect(await page.locator(RATING_BAR).getAttribute('aria-hidden')).toBe('true')
+    expect(await pending(page)).toEqual([])
+    await page.close()
+  }, 15_000)
+  it('같은 값의 새 배열과 SRS 객체는 뒤집은 단계·진행을 유지한다', async () => {
+    const page = await openFlipped()
+    await page.keyboard.press('Digit3')
+    await page.getByLabel('2번째 카드, 총 3개').waitFor()
+    await page.waitForTimeout(3_400)
+    await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur())
+    await page.keyboard.press('Space')
+    await page.locator(RATING_BAR).waitFor({ state: 'visible' })
+    await page.evaluate(() => (window as unknown as { __renderSession: () => void }).__renderSession())
+    await page.waitForTimeout(100)
+    expect(await page.getByLabel('2번째 카드, 총 3개').count()).toBe(1)
+    expect(await page.locator(RATING_BAR).isVisible()).toBe(true)
+    expect(await pending(page)).toEqual([{ word: 'word1', rating: 3 }])
+    await page.close()
+  }, 20_000)
+  it('자료 교체 뒤 이전 자료의 늦은 평가 콜백은 새 평가를 만들지 않는다', async () => {
+    const page = await openFlipped()
+    await page.evaluate(() => {
+      const win = window as unknown as { __lastKeydown: EventListener; __staleKeydown: EventListener; __replaceMaterial: () => void }
+      win.__staleKeydown = win.__lastKeydown
+      win.__replaceMaterial()
+    })
+    await page.getByLabel('1번째 카드, 총 2개').waitFor()
+    await page.evaluate(() => {
+      const stale = (window as unknown as { __staleKeydown: EventListener }).__staleKeydown
+      window.addEventListener('keydown', stale)
+      try {
+        window.dispatchEvent(new KeyboardEvent('keydown', { key: '3', code: 'Digit3', bubbles: true }))
+      } finally {
+        window.removeEventListener('keydown', stale)
+      }
+    })
+    expect(await pending(page)).toEqual([])
+    await page.close()
+  }, 15_000)
   it('(a) Alt+1 → 평가 기록 0 · 카드 그대로(평가 막대 유지)', async () => {
     const page = await openFlipped()
     await page.keyboard.down('Alt')
