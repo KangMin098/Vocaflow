@@ -1,4 +1,5 @@
 # CHANGELOG
+- fix(scriptquiz): use the answer-free chapter quiz reader and guarded single-question grading RPC (T-0195).
 
 - fix(wordvault): 다음 학습 안내의 진단 진입 링크를 최소 44px로 보정 — 기존 이동·문구·키보드 초점 유지.
 

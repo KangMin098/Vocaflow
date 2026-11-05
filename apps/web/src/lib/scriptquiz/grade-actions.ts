@@ -12,8 +12,8 @@
 //      ① 화면에 내려가는 문항에는 정답이 없다(`QuizQuestion` 타입에서 제거).
 //      ② 답을 받은 뒤 **그 문항 하나의** 정답·근거만 서버가 다시 읽어 판정해 돌려준다.
 //
-// ⚠️ **마이그레이션·RPC 변경 없이** 한다. RPC 응답은 서버가 받으므로 앱 계층에서 자르면 된다.
-//    그래서 여기서는 같은 RPC 를 다시 부르되 **문항 하나만 골라** 내보낸다.
+// 도서 챕터는 정답 없는 공개 조회와 1문항 제출 채점 RPC를 분리한다.
+// 새 함수 실패 시 기존 정답표 RPC로 폴백하지 않는다.
 //
 // ⚠️ 실패를 「오답」으로 번역하지 않는다(DCP `DcpGradeFailed` 와 같은 규칙) —
 //    맞힌 학습자에게 틀렸다고 말하는 것이 조용한 오류보다 나쁘다.
@@ -23,9 +23,11 @@
 import type { SupabaseClient } from '@supabase/supabase-js'
 
 import type { QuizSource } from '@/components/game/scriptquiz/types'
+import { isUsableAccount } from '@/lib/auth/account'
 import { createClient } from '@/lib/supabase/server'
 
 import { SAMPLE_ANSWERS } from './sample-answers'
+import { mapSubmitResult, readBookSubmission } from './submit-contract'
 
 export type ScriptQuizGrade =
   | {
@@ -37,9 +39,6 @@ export type ScriptQuizGrade =
       sourceSnippet: string
     }
   | { ok: false; error: string }
-
-/** `library_books.id` 는 uuid 다. 모양이 아니면 RPC 가 `invalid input syntax` 로 터진다. */
-const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
 
 interface AnswerRow {
   id: string
@@ -58,6 +57,15 @@ export async function gradeScriptQuizAnswer(
   questionId: string,
   selectedIndex: number,
 ): Promise<ScriptQuizGrade> {
+  if (
+    !source ||
+    typeof source !== 'object' ||
+    !('kind' in source) ||
+    (source.kind !== 'sample' && source.kind !== 'book' && source.kind !== 'text')
+  ) {
+    return { ok: false, error: '이 자료를 사용할 수 없어요.' }
+  }
+
   if (typeof questionId !== 'string' || !questionId) return { ok: false, error: '문항을 알 수 없어요.' }
   if (!Number.isInteger(selectedIndex)) return { ok: false, error: '선택을 읽지 못했어요.' }
 
@@ -72,26 +80,41 @@ export async function gradeScriptQuizAnswer(
     }
   }
 
-  const client = await createClient()
-
   if (source.kind === 'book') {
-    if (!UUID.test(source.bookId) || !Number.isFinite(source.chapterIdx)) {
-      return { ok: false, error: '이 챕터를 알 수 없어요.' }
+    const submission = readBookSubmission(source, questionId, selectedIndex)
+    if (!submission) return { ok: false, error: '이 문항을 알 수 없어요.' }
+    try {
+      const client = await createClient()
+      const { data: { user }, error: authError } = await client.auth.getUser()
+      if (authError || !user) return { ok: false, error: '로그인을 확인하지 못했어요.' }
+      const loose = client as unknown as SupabaseClient
+      const { data: profile, error: profileError } = await loose
+        .from('user_profiles')
+        .select('status')
+        .eq('user_id', user.id)
+        .maybeSingle()
+      if (profileError || !isUsableAccount((profile as { status?: string } | null)?.status)) {
+        return { ok: false, error: '지금은 채점할 수 없는 계정이에요.' }
+      }
+      // client.rpc 를 변수로 떼어내면 this 바인딩이 풀려 호출 시 throw — bind 필수
+      const rpc = client.rpc.bind(client) as unknown as (
+        fn: string,
+        args?: Record<string, unknown>,
+      ) => Promise<{ data: unknown; error: { message: string } | null }>
+      const { data, error } = await rpc('submit_book_chapter_quiz_answer', {
+        p_book_id: submission.bookId,
+        p_chapter_idx: submission.chapterIdx,
+        p_question_id: submission.questionId,
+        p_selected_index: submission.selectedIndex,
+      })
+      if (error) return { ok: false, error: error.message }
+      return mapSubmitResult(data, submission.questionId)
+    } catch {
+      return { ok: false, error: '지금은 채점할 수 없어요. 다시 시도해 주세요.' }
     }
-    // client.rpc 를 변수로 떼어내면 this 바인딩이 풀려 호출 시 throw — bind 필수
-    const rpc = client.rpc.bind(client) as unknown as (
-      fn: string,
-      args?: Record<string, unknown>,
-    ) => Promise<{ data: unknown; error: { message: string } | null }>
-    const { data, error } = await rpc('select_book_chapter_quiz', {
-      p_book_id: source.bookId,
-      p_chapter_idx: source.chapterIdx,
-    })
-    if (error) return { ok: false, error: error.message }
-    const row = (Array.isArray(data) ? (data as unknown as AnswerRow[]) : []).find((r) => r.id === questionId)
-    if (!row) return { ok: false, error: '이 문항을 찾지 못했어요.' }
-    return toGrade(row, selectedIndex)
   }
+
+  const client = await createClient()
 
   // 개인 퀴즈 — `quiz_questions` 는 RLS 로 본인 행만 열린다. 그래도 user_id 를 명시해
   // "누구의 문항인가" 를 코드에도 남긴다(정책이 느슨해져도 남의 정답이 안 나가게).
