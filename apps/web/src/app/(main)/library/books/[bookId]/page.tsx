@@ -58,7 +58,7 @@ export default async function LibraryBookPreviewPage({
   const { data: book } = await client
     .from('library_books')
     .select(
-      'id, title, author, cefr_level, cefr_band, book_v_level, ' +
+      'id, title, author, source_url, license, cefr_level, cefr_band, book_v_level, ' +
         'v_level_centroid_precise, cefrj_level, cefrj_confidence, ' +
         'flesch_kincaid_grade, flesch_reading_ease, ' +
         'word_count, chapter_count, reading_minutes, vrl_components',
@@ -94,6 +94,8 @@ export default async function LibraryBookPreviewPage({
     id: string;
     title: string;
     author: string | null;
+    source_url: string | null;
+    license: string | null;
     cefr_level: string | null;
     cefr_band: string | null;
     book_v_level: number | null;
@@ -153,6 +155,8 @@ export default async function LibraryBookPreviewPage({
         bookId={b.id}
         title={b.title}
         author={b.author}
+        sourceUrl={b.source_url}
+        license={b.license}
         cefrLevel={b.cefr_level}
         cefrBand={b.cefr_band}
         bookVLevel={b.book_v_level}

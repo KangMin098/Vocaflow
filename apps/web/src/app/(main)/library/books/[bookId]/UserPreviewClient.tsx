@@ -24,6 +24,8 @@ interface Props {
   bookId: string;
   title: string;
   author: string | null;
+  sourceUrl?: string | null;
+  license?: string | null;
   cefrLevel: string | null;
   /** CLAUDE.md v06.29 4축 — detail 화면 노출 */
   cefrBand: string | null;
@@ -56,6 +58,8 @@ export function UserPreviewClient({
   bookId,
   title,
   author,
+  sourceUrl,
+  license,
   cefrLevel,
   cefrBand,
   bookVLevel,
@@ -149,6 +153,8 @@ export function UserPreviewClient({
         libraryBookId={bookId}
         bookTitle={title}
         bookAuthor={author}
+        sourceUrl={sourceUrl}
+        license={license}
         cefrLevel={cefrLevel}
         totalWordCount={totalWordCount}
         chapters={chapters}
