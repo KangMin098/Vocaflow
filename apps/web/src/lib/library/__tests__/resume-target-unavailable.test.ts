@@ -47,4 +47,38 @@ describe('getResumeTarget — 조회 실패를 미등록으로 접지 않는다'
     expect(isResumeUnavailable(r)).toBe(false)
     expect(r).toEqual({ textId: 't5', chapterIdx: 5, chapterTitle: '5장', status: 'in_progress' })
   })
+
+  it.each([true, false])('단어를 추출한 읽던 장을 건너뛰거나 완료로 오인하지 않는다 — 다음 미시작 장 %s', async (hasNext) => {
+    const rows = [
+      { id: 't1', chapter_idx: 1, chapter_title: '1장', status: 'completed' },
+      { id: 't2', chapter_idx: 2, chapter_title: '2장', status: 'extracted' },
+      ...(hasNext ? [{ id: 't3', chapter_idx: 3, chapter_title: '3장', status: 'not_started' }] : []),
+    ]
+    expect(await getResumeTarget(client({ data: rows, error: null }), 'u1', 'b1')).toEqual({
+      textId: 't2', chapterIdx: 2, chapterTitle: '2장', status: 'in_progress',
+    })
+  })
+
+  it.each([
+    ['extracted', 'in_progress'],
+    ['in_progress', 'extracted'],
+  ])('진행 중과 추출 완료가 섞이면 낮은 장 번호를 우선한다 — %s / %s', async (firstStatus, laterStatus) => {
+    const rows = [
+      { id: 't2', chapter_idx: 2, chapter_title: '2장', status: firstStatus },
+      { id: 't5', chapter_idx: 5, chapter_title: '5장', status: laterStatus },
+    ]
+    expect(await getResumeTarget(client({ data: rows, error: null }), 'u1', 'b1')).toEqual({
+      textId: 't2', chapterIdx: 2, chapterTitle: '2장', status: 'in_progress',
+    })
+  })
+
+  it.each(['not_started', 'completed'] as const)('시작한 장이 없으면 기존 %s 첫 장을 유지한다', async (status) => {
+    const rows = [
+      { id: 't1', chapter_idx: 1, chapter_title: '1장', status },
+      { id: 't2', chapter_idx: 2, chapter_title: '2장', status },
+    ]
+    expect(await getResumeTarget(client({ data: rows, error: null }), 'u1', 'b1')).toEqual({
+      textId: 't1', chapterIdx: 1, chapterTitle: '1장', status,
+    })
+  })
 })

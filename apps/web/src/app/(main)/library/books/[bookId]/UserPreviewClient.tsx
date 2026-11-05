@@ -11,6 +11,7 @@ import type { ChapterContent, ChapterListItem } from '@/lib/library/reader-queri
 import type { BookComposerSet } from '@/lib/library/books/queries';
 import { createClient } from '@/lib/supabase/client';
 import { enrollBook } from '@/lib/library/enroll';
+import { loginUrlWithReturn } from '@/lib/auth/redirect';
 import { BookContentReader } from '@/components/library/reader/BookContentReader';
 import {
   BookDetailClient,
@@ -80,6 +81,10 @@ export function UserPreviewClient({
   const [error, setError] = useState<string | null>(null);
 
   async function handleEnroll() {
+    if (!isLoggedIn) {
+      router.push(loginUrlWithReturn(`/library/books/${bookId}`));
+      return;
+    }
     setEnrolling(true);
     setError(null);
     try {
@@ -189,7 +194,7 @@ export function UserPreviewClient({
               ) : (
                 <BookPlus size={14} aria-hidden />
               )}
-              {enrolling ? '추가 중…' : '내 학습에 추가'}
+              {enrolling ? '추가 중…' : isLoggedIn ? '내 학습에 추가' : '로그인하고 내 학습에 추가'}
             </button>
           </div>
           )
