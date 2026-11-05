@@ -62,7 +62,7 @@ export function NextStepList({ sets, status, vLevel }: NextStepListProps) {
           </p>
           <Link
             href="/diagnostic"
-            className="inline-flex shrink-0 items-center gap-2 rounded-[var(--r-full)] bg-[var(--p)] px-4 py-2 font-display text-[12.5px] font-[600] text-white shadow-[0_2px_8px_rgba(88,86,214,0.25)] transition-all duration-[var(--dur-fast)] hover:bg-[var(--p-hover)] active:scale-[0.97]"
+            className="inline-flex min-h-[44px] shrink-0 items-center gap-2 rounded-[var(--r-full)] bg-[var(--p)] px-4 py-2 font-display text-[12.5px] font-[600] text-white shadow-[0_2px_8px_rgba(88,86,214,0.25)] transition-all duration-[var(--dur-fast)] hover:bg-[var(--p-hover)] active:scale-[0.97]"
           >
             <Compass size={13} aria-hidden />
             진단 받기
