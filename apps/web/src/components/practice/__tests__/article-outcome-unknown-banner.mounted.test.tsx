@@ -49,7 +49,9 @@ import { StoryAuthSourceContext } from '@/components/library/story/use-story-aut
 window.__serverCalls = 0
 window.__submits = []
 window.__reloads = []
-const auth = { subscribe() { return () => {} }, currentUserId: async () => 'owner-a', testOnlyKnownUserId: () => 'owner-a' }
+const listeners = new Set()
+const auth = { subscribe(listener) { listeners.add(listener); return () => listeners.delete(listener) }, currentUserId: async () => 'owner-a', testOnlyKnownUserId: () => 'owner-a' }
+window.__changeAccount = () => { for (const listener of listeners) listener({ event: 'SIGNED_IN', userId: 'owner-b' }) }
 const submit = (...args) => new Promise((resolve, reject) => {
   window.__submits.push({ args: JSON.parse(JSON.stringify(args)), argc: args.length, resolve, reject })
 })
@@ -62,6 +64,7 @@ window.__mount = (props) => {
       h(ArticlePracticeBridge, { articleId: 'article-1', textId: 't1', ownerId: 'owner-a', vocab: { kind: 'unknown' }, submit, reloadGoals, ...props })))))
 }
 window.__settle = (i, value) => window.__submits[i].resolve(value)
+window.__reject = (i) => window.__submits[i].reject(new TypeError('Failed to fetch'))
 window.__settleReload = (i, value) => window.__reloads[i].resolve(value)
 window.__ready = true`
 
@@ -99,7 +102,7 @@ let external = 0
 const pageErrors: string[] = []
 
 type Sub = { args: unknown[]; argc: number }
-type W = Window & { __serverCalls: number; __submits: Sub[]; __mount: (p: Record<string, unknown>) => void; __settle: (i: number, v: unknown) => void; __ready?: boolean }
+type W = Window & { __serverCalls: number; __submits: Sub[]; __mount: (p: Record<string, unknown>) => void; __settle: (i: number, v: unknown) => void; __reject: (i: number) => void; __changeAccount: () => void; __ready?: boolean }
 
 beforeAll(async () => {
   const html = await buildHtml()
@@ -147,6 +150,39 @@ const UNKNOWN = { ok: false, error: '제출한 답이 저장됐는지 확인하�
 const root = () => page.locator('#root').innerText()
 
 describe('결과 모름 — 다시 제출하라는 빨간 안내를 띄우지 않는다', () => {
+  it('전송 Promise 거부 → 결과 모름 안내 · 재제출 유도 없음 · 고른 답 유지', async () => {
+    await answer()
+    await page.evaluate(() => (window as unknown as W).__reject(0))
+    await tick()
+    const t = await root()
+    expect(t).toContain('저장됐는지 확인하지 못했어요')
+    expect(t).not.toContain('채점을 못 했어요')
+    expect(t).not.toContain('한 번 더 눌러')
+    expect(t).not.toContain('Failed to fetch')
+    expect(await page.locator('[role="alert"]').count()).toBe(0)
+    expect(await page.locator('[role="radio"]:not(input)').nth(1).getAttribute('aria-checked')).toBe('true')
+    expect(await page.getByRole('button', { name: '제출', exact: true }).count()).toBe(1)
+    expect(await submits()).toHaveLength(1)
+    expect(pageErrors).toEqual([])
+  })
+  it('계정 전환 뒤 전송 Promise 거부 → 옛 안내 · 지문 · 재제출 유도 없음', async () => {
+    await answer()
+    await page.evaluate(() => {
+      const w = window as unknown as W
+      w.__changeAccount()
+      w.__reject(0)
+    })
+    await tick()
+    const t = await root()
+    expect(t).toContain('로그인 상태가 바뀌었어요')
+    expect(t).not.toContain('저장됐는지 확인하지 못했어요')
+    expect(t).not.toContain('PASSAGE-ONE')
+    expect(t).not.toContain('채점을 못 했어요')
+    expect(t).not.toContain('한 번 더 눌러')
+    expect(await page.getByRole('button', { name: '제출', exact: true }).count()).toBe(0)
+    expect(await submits()).toHaveLength(1)
+    expect(pageErrors).toEqual([])
+  })
   it('outcomeUnknown → 중립 안내만 · 「채점을 못 했어요」 · 「한 번 더 눌러」 없음 · 고른 답 · 제출 단추는 그대로', async () => {
     await answer()
     await settle(0, UNKNOWN)
