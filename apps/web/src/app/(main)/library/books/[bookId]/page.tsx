@@ -81,12 +81,14 @@ export default async function LibraryBookPreviewPage({
   } = await client.auth.getUser();
   const skipEnrollRedirect = searchParams?.preview === '1';
   let resumeUnavailable = false;
-  if (user && !skipEnrollRedirect) {
+  let resumeTextId: string | null = null;
+  if (user) {
     const target = await getResumeTarget(client, user.id, params.bookId);
     if (isResumeUnavailable(target)) {
       resumeUnavailable = true;
     } else if (target) {
-      redirect(`/text/${target.textId}?mode=read`);
+      if (!skipEnrollRedirect) redirect(`/text/${target.textId}?mode=read`);
+      resumeTextId = target.textId;
     }
   }
 
@@ -179,6 +181,7 @@ export default async function LibraryBookPreviewPage({
         subscribedIds={Array.from(subscribedSet)}
         isLoggedIn={!!user}
         resumeUnavailable={resumeUnavailable}
+        resumeTextId={resumeTextId}
       />
     </div>
   );
