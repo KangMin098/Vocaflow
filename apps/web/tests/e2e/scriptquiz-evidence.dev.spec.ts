@@ -16,6 +16,12 @@ const MIN = 44
 const RECOMMENDATION_ACTION_ID = 'f9b1748099fd6f7d7ef8806c52801d5e9199bc92'
 const GRADE_ACTION_ID = 'd082e61e6f42dbde9ab3dcd7dfc25f9022aa2c54'
 
+type BookUiPhase =
+  | 'PRIVACY_GUARD' | 'CONTEXT_SETUP' | 'ROUTE_GUARD' | 'LOGIN_NAVIGATION' | 'LOGIN_FIELDS'
+  | 'BOOK_SUBMIT' | 'BOOK_URL_WAIT' | 'BOOK_RESPONSE_WAIT' | 'BOOK_HTTP_STATUS' | 'BOOK_BODY_READ'
+  | 'BOOK_LEAK_PREDICATE' | 'BOOK_SCREEN_READY' | 'QUIZ_START' | 'GRADE_DISPATCH' | 'GRADE_WAIT_RESPONSE'
+  | 'GRADE_CHECK_HTTP' | 'GRADE_WAIT_FEEDBACK' | 'NEXT_QUESTION' | 'FINAL_GUARDS'
+
 async function startDemo(page: Page) {
   await page.goto('/scriptquiz/play')
   await page.getByRole('button', { name: /시작/ }).first().click()
@@ -122,7 +128,14 @@ test.describe('book chapter quiz live UI one-question acceptance', () => {
 
   test('fresh login -> book RSC -> one server grade -> feedback -> next question; stop before completion', async ({ page }) => {
     test.setTimeout(240_000)
-    let phase: 'PRIVACY_GUARD' | 'CONTEXT_SETUP' | 'ROUTE_GUARD' | 'LOGIN_NAVIGATION' | 'LOGIN_FIELDS' | 'BOOK_RSC' | 'QUIZ_START' | 'GRADE_DISPATCH' | 'GRADE_WAIT_RESPONSE' | 'GRADE_CHECK_HTTP' | 'GRADE_WAIT_FEEDBACK' | 'NEXT_QUESTION' | 'FINAL_GUARDS' = 'PRIVACY_GUARD'
+    let phase: BookUiPhase = 'PRIVACY_GUARD'
+    let phaseStartedAt = performance.now()
+    const phaseDurationsMs: Partial<Record<BookUiPhase, number>> = {}
+    const setPhase = (next: BookUiPhase) => {
+      phaseDurationsMs[phase] = Math.max(0, Math.round(performance.now() - phaseStartedAt))
+      phase = next
+      phaseStartedAt = performance.now()
+    }
     const observed = {
       passwordGrant: 0,
       authUserGets: 0,
@@ -144,18 +157,36 @@ test.describe('book chapter quiz live UI one-question acceptance', () => {
     let unexpectedRequestLatched = false
     let gradeResponseObserved = false
     let gradeHttpStatus: number | null = null
+    const bookRscEvidence = {
+      submitStarted: false,
+      submitCompleted: false,
+      bookUrlObserved: false,
+      responseObserved: false,
+      httpStatus: null as number | null,
+      httpStatusOk: null as boolean | null,
+      bodyRead: false,
+      leakPredicateCompleted: false,
+      answerFieldsLeaked: null as boolean | null,
+      screenReady: false,
+    }
     const emitSafeResult = () => {
-      console.log(`T0195_BOOK_UI_SAFE_RESULT ${JSON.stringify({
+      const snapshot = {
         phase,
-        counters: observed,
+        phaseDurationsMs: {
+          ...phaseDurationsMs,
+          [phase]: Math.max(0, Math.round(performance.now() - phaseStartedAt)),
+        },
+        bookRsc: { ...bookRscEvidence },
+        counters: { ...observed },
         gradeResponseObserved,
         gradeHttpStatus,
         unexpectedRequestLatched,
-      })}`)
+      }
+      console.log(`T0195_BOOK_UI_SAFE_RESULT ${JSON.stringify(snapshot)}`)
     }
     try {
     if (process.env.PLAYWRIGHT_NO_COPY_PROMPT !== '1') throw new Error('NO_COPY_PROMPT_REQUIRED')
-    phase = 'CONTEXT_SETUP'
+    setPhase('CONTEXT_SETUP')
     const qaEmail = email!
     const qaPassword = password!
     const qaUserId = userId!
@@ -166,7 +197,7 @@ test.describe('book chapter quiz live UI one-question acceptance', () => {
     const exactQaUserFilter = `eq.${qaUserId}`
     page.setDefaultTimeout(120_000)
     page.setDefaultNavigationTimeout(120_000)
-    phase = 'ROUTE_GUARD'
+    setPhase('ROUTE_GUARD')
     await page.route('**/*', async (route) => {
       const request = route.request()
       const url = new URL(request.url())
@@ -286,27 +317,45 @@ test.describe('book chapter quiz live UI one-question acceptance', () => {
       return route.continue()
     })
 
-    phase = 'LOGIN_NAVIGATION'
+    setPhase('LOGIN_NAVIGATION')
     await page.goto('/login?next=' + encodeURIComponent(target))
-    phase = 'LOGIN_FIELDS'
+    setPhase('LOGIN_FIELDS')
     await page.locator('input[type="email"]').fill(qaEmail)
     await page.locator('input[type="password"]').fill(qaPassword)
-    phase = 'BOOK_RSC'
-    const bookResponsePromise = page.waitForResponse((response) => {
+    setPhase('BOOK_SUBMIT')
+    const bookResponseOutcome = page.waitForResponse((response) => {
       const url = new URL(response.url())
       return url.origin === appOrigin && url.pathname === '/scriptquiz/play'
-    }, { timeout: 120_000 })
+    }, { timeout: 120_000 }).then((response) => {
+      bookRscEvidence.responseObserved = true
+      bookRscEvidence.httpStatus = response.status()
+      return { response }
+    }, () => ({ response: null }))
+    bookRscEvidence.submitStarted = true
     await page.locator('form button[type="submit"]').click()
+    bookRscEvidence.submitCompleted = true
+    setPhase('BOOK_URL_WAIT')
     await page.waitForURL((url) => url.pathname === '/scriptquiz/play' && url.searchParams.get('book') === bookId && url.searchParams.get('ch') === '1', { timeout: 120_000 })
-    const bookResponse = await bookResponsePromise
-    expect(bookResponse.status()).toBe(200)
+    bookRscEvidence.bookUrlObserved = true
+    setPhase('BOOK_RESPONSE_WAIT')
+    const { response: bookResponse } = await bookResponseOutcome
+    if (!bookResponse) throw new Error('BOOK_RESPONSE_NOT_OBSERVED')
+    setPhase('BOOK_HTTP_STATUS')
+    bookRscEvidence.httpStatusOk = bookRscEvidence.httpStatus === 200
+    expect(bookRscEvidence.httpStatusOk).toBe(true)
+    setPhase('BOOK_BODY_READ')
     const rscHtml = await bookResponse.text()
-    const answerFieldsLeaked = /(?:correctIndex|correct_index|sourceSnippet|source_snippet|answer_key)/i.test(rscHtml)
-    expect(answerFieldsLeaked).toBe(false)
+    bookRscEvidence.bodyRead = true
+    setPhase('BOOK_LEAK_PREDICATE')
+    bookRscEvidence.answerFieldsLeaked = /(?:correctIndex|correct_index|sourceSnippet|source_snippet|answer_key)/i.test(rscHtml)
+    bookRscEvidence.leakPredicateCompleted = true
+    expect(bookRscEvidence.answerFieldsLeaked).toBe(false)
 
-    phase = 'QUIZ_START'
     const startButton = page.getByRole('button', { name: '\uC2DC\uC791' }).first()
+    setPhase('BOOK_SCREEN_READY')
     await expect(startButton).toBeVisible()
+    bookRscEvidence.screenReady = true
+    setPhase('QUIZ_START')
     await startButton.click()
     await expect(page.getByText('01 / 05')).toBeVisible()
     const questionHeading = page.locator('h2.font-english').first()
@@ -328,7 +377,7 @@ test.describe('book chapter quiz live UI one-question acceptance', () => {
     const firstChoiceFocusVisible = await options.first().evaluate((el) => getComputedStyle(el).outlineStyle !== 'none')
     expect(firstChoiceFocusVisible).toBe(true)
 
-    phase = 'GRADE_DISPATCH'
+    setPhase('GRADE_DISPATCH')
     const gradeResponsePromise = page.waitForResponse((response) => {
       const request = response.request()
       const url = new URL(response.url())
@@ -341,27 +390,27 @@ test.describe('book chapter quiz live UI one-question acceptance', () => {
     }, { timeout: 120_000 })
     gradeWindow = true
     const responseOutcome = gradeResponsePromise.then((response) => ({ response }), () => ({ response: null }))
-    const dispatchPromise = page.keyboard.press('Enter').then(() => { phase = 'GRADE_WAIT_RESPONSE' })
+    const dispatchPromise = page.keyboard.press('Enter').then(() => { setPhase('GRADE_WAIT_RESPONSE') })
     const [, outcome] = await Promise.all([dispatchPromise, responseOutcome])
     if (!outcome.response) throw new Error('GRADE_RESPONSE_NOT_OBSERVED')
     const gradeResponse = outcome.response
     gradeWindow = false
-    phase = 'GRADE_CHECK_HTTP'
+    setPhase('GRADE_CHECK_HTTP')
     gradeResponseObserved = true
     gradeHttpStatus = gradeResponse.status()
     expect(gradeResponse.status()).toBe(200)
     expect(observed.passwordGrant).toBe(1)
     expect(observed.profileStatusGets).toBe(1)
     expect(observed.nextActionPosts).toBe(1)
-    phase = 'GRADE_WAIT_FEEDBACK'
+    setPhase('GRADE_WAIT_FEEDBACK')
     await expect(page.locator('[aria-live="polite"]').filter({ hasText: /맞혔어요|아쉬워요/ })).toBeVisible()
     const registeredSnippetCount = await page.locator('p.font-english.italic').count()
     if (registeredSnippetCount > 0) await expect(page.locator('p.font-english.italic').first()).toBeVisible()
 
-    phase = 'NEXT_QUESTION'
+    setPhase('NEXT_QUESTION')
     await page.keyboard.press('Enter')
     await expect(page.getByText('02 / 05')).toBeVisible()
-    phase = 'FINAL_GUARDS'
+    setPhase('FINAL_GUARDS')
     expect(observed.nextActionPosts).toBe(1)
     expect(observed.scoreWritesBlocked).toBe(0)
     expect(observed.unexpectedSupabaseBlocked).toBe(0)

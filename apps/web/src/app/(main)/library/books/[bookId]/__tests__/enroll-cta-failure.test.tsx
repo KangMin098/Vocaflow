@@ -65,7 +65,7 @@ createRoot(document.getElementById('root')).render(h('main', { style: { padding:
   h(UserPreviewClient, {
     bookId: 'book-1', title: 'Great Expectations', author: 'Charles Dickens', cefrLevel: 'B2', cefrBand: 'B2', bookVLevel: 7,
     vLevelCentroid: null, cefrjLevel: null, cefrjConfidence: null, fleschKincaidGrade: null, fleschReadingEase: null, lemmaCoveragePct: null,
-    totalWordCount: 1000, readingMinutes: 30, chapters: [], initialContent: null, chapterSets: [], composerSets: [], subscribedIds: [], isLoggedIn: true,
+    totalWordCount: 1000, readingMinutes: 30, chapters: [], initialContent: null, chapterSets: [], composerSets: [], subscribedIds: [], isLoggedIn: !new URLSearchParams(location.search).has('guest'),
   })))
 window.__ready = true`
 
@@ -117,8 +117,8 @@ beforeEach(() => {
   pageErrors.length = 0
 })
 
-async function open(plan: string[]) {
-  await page.goto(origin + '/')
+async function open(plan: string[], isLoggedIn = true) {
+  await page.goto(origin + '/' + (isLoggedIn ? '' : '?guest=1'))
   await page.evaluate((pl) => { (window as unknown as { __enroll: unknown }).__enroll = { calls: 0, plan: pl } }, plan)
   await page.waitForFunction(() => (window as unknown as { __ready?: boolean }).__ready)
 }
@@ -128,6 +128,16 @@ const state = () => page.evaluate(() => ({ calls: (window as unknown as { __enro
 const settle = () => page.waitForTimeout(150)
 
 describe('「내 학습에 추가」 실패는 원문이 아니라 알림으로', () => {
+  it('비로그인은 등록 요청 없이 로그인으로 이동하고 같은 도서 복귀 주소를 보존한다', async () => {
+    await open(['error'], false)
+    await cta().focus()
+    await page.keyboard.press('Enter')
+    await settle()
+    expect(await state()).toEqual({ calls: 0, pushed: ['/login?next=%2Flibrary%2Fbooks%2Fbook-1'] })
+    expect(await footer().locator('[role="alert"]').count()).toBe(0)
+    expect(await cta().innerText()).toContain('로그인')
+  })
+
   it('(a) Error 로 거부 → role=alert 고정 문구 · 원문 없음 · 단추 다시 사용 · 이동 없음', async () => {
     await open(['error'])
     await cta().focus()

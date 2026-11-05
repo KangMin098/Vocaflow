@@ -95,4 +95,14 @@ describe('도서 상세 — 이어 읽기 조회 실패는 미등록이 아니�
     expect(await render()).toBeNull()
     expect(h.redirects).toEqual(['/text/t5?mode=read'])
   })
+
+  it('단어를 추출한 2장 → 미시작 3장을 건너뛰고 읽던 2장으로 redirect', async () => {
+    h.texts = { data: [
+      { id: 't1', chapter_idx: 1, chapter_title: '1', status: 'completed' },
+      { id: 't2', chapter_idx: 2, chapter_title: '2', status: 'extracted' },
+      { id: 't3', chapter_idx: 3, chapter_title: '3', status: 'not_started' },
+    ], error: null }
+    expect(await render()).toBeNull()
+    expect(h.redirects).toEqual(['/text/t2?mode=read'])
+  })
 })
