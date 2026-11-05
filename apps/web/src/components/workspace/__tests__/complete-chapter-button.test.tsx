@@ -1,7 +1,102 @@
 // apps/web/src/components/workspace/__tests__/complete-chapter-button.test.tsx
 import { renderToString } from 'react-dom/server'
-import { describe, expect, it } from 'vitest'
-import { ChapterCompleteAction } from '../CompleteChapterButton'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
+import type { ReactElement } from 'react'
+import type { CompleteChapterResult } from '@/lib/library/complete-chapter'
+
+const h = vi.hoisted(() => ({
+  frame: { slots: [] as unknown[], cursor: 0, effects: [] as Array<() => void | (() => void)> },
+  refresh: vi.fn(),
+}))
+vi.mock('react', async (importOriginal) => ({
+  ...await importOriginal<typeof import('react')>(),
+  useState: (initial: unknown) => {
+    const frame = h.frame
+    const index = frame.cursor++
+    if (!(index in frame.slots)) frame.slots[index] = initial
+    return [frame.slots[index], (value: unknown) => { frame.slots[index] = value }]
+  },
+  useRef: (initial: unknown) => {
+    const index = h.frame.cursor++
+    if (!(index in h.frame.slots)) h.frame.slots[index] = { current: initial }
+    return h.frame.slots[index]
+  },
+  useEffect: (effect: () => void | (() => void)) => { h.frame.effects.push(effect) },
+  useTransition: () => [false, (action: () => void) => action()],
+}))
+vi.mock('next/navigation', () => ({ useRouter: () => ({ refresh: h.refresh, push: vi.fn() }) }))
+vi.mock('@/lib/library/complete-chapter', () => ({ completeChapter: () => { throw new Error('UNEXPECTED_RECORD_ACTION') } }))
+
+import { ChapterCompleteAction, CompleteChapterButton } from '../CompleteChapterButton'
+
+beforeEach(() => {
+  h.frame = { slots: [], cursor: 0, effects: [] }
+  h.refresh.mockReset()
+})
+
+function deferred() {
+  let resolve!: (value: CompleteChapterResult) => void
+  let reject!: (error: Error) => void
+  const promise = new Promise<CompleteChapterResult>((yes, no) => { resolve = yes; reject = no })
+  return { promise, resolve, reject }
+}
+const SUCCESS: CompleteChapterResult = { ok: true, alreadyCompleted: false, nextChapterTextId: 'next', bookCompleted: false }
+const flush = async () => { await Promise.resolve(); await Promise.resolve() }
+
+// Isolated effect setup/cleanup runs the actual component callback and completion controller; no browser or record action.
+function mount(textId: string, complete: (id: string) => Promise<CompleteChapterResult>, strictReplay = false) {
+  h.frame = { slots: [], cursor: 0, effects: [] }
+  const view = CompleteChapterButton({ textId, currentStatus: 'in_progress', complete }) as ReactElement<{ onComplete: () => void }>
+  const setup = () => h.frame.effects.map((effect) => effect()).filter((cleanup): cleanup is () => void => typeof cleanup === 'function')
+  let cleanups = setup()
+  if (strictReplay) {
+    cleanups.forEach((cleanup) => cleanup())
+    cleanups = setup()
+  }
+  return { start: () => view.props.onComplete(), leave: () => cleanups.forEach((cleanup) => cleanup()) }
+}
+
+describe('completion callback lifetime', () => {
+  it.each(['success', 'failed', 'rejected'] as const)('leaving during a request prevents a late %s response from refreshing the new screen', async (outcome) => {
+    const pending = deferred()
+    const complete = vi.fn(() => pending.promise)
+    const screen = mount('chapter-A', complete)
+    screen.start()
+    screen.leave()
+    if (outcome === 'rejected') pending.reject(new Error('fixture network error'))
+    else pending.resolve({ ...SUCCESS, ok: outcome === 'success' })
+    await flush()
+    expect(complete).toHaveBeenCalledTimes(1)
+    expect(complete).toHaveBeenCalledWith('chapter-A')
+    expect(h.refresh).not.toHaveBeenCalled()
+  })
+
+  it('returning to the same chapter accepts only the new screen response', async () => {
+    const oldRequest = deferred()
+    const oldScreen = mount('chapter-A', () => oldRequest.promise)
+    oldScreen.start()
+    oldScreen.leave()
+    const newRequest = deferred()
+    const newScreen = mount('chapter-A', () => newRequest.promise)
+    newScreen.start()
+    oldRequest.resolve(SUCCESS)
+    await flush()
+    expect(h.refresh).not.toHaveBeenCalled()
+    newRequest.resolve(SUCCESS)
+    await flush()
+    expect(h.refresh).toHaveBeenCalledTimes(1)
+  })
+
+  it.each([false, true])('keeps the mounted completion refresh, including Strict Mode setup replay: %s', async (strictReplay) => {
+    const pending = deferred()
+    const screen = mount('chapter-A', () => pending.promise, strictReplay)
+    screen.start()
+    pending.resolve(SUCCESS)
+    await flush()
+    expect(h.refresh).toHaveBeenCalledTimes(1)
+    screen.leave()
+  })
+})
 
 describe('ChapterCompleteAction 마크업', () => {
   it('기본: 44px 완료 버튼 · 보이는 focus · 오류 없음', () => {

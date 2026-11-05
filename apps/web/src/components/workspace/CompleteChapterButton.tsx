@@ -54,6 +54,11 @@ export function CompleteChapterButton({
   const [phase, setPhase] = useState<CompletionPhase>({ kind: 'idle' });
   const completeRef = useRef(complete);
   completeRef.current = complete;
+  const active = useRef(true);
+  useEffect(() => {
+    active.current = true;
+    return () => { active.current = false; };
+  }, []);
   // 요청 세대 관리(중복 조작 차단 · 장 변경 뒤 옛 응답 폐기)는 컨트롤러가 맡는다.
   const controller = useRef<CompletionController | null>(null);
   if (!controller.current) {
@@ -61,6 +66,7 @@ export function CompleteChapterButton({
       textId,
       (id) => completeRef.current(id),
       (next) => {
+        if (!active.current) return;
         setPhase(next);
         if (next.kind === 'done') startTransition(() => router.refresh());
       },
