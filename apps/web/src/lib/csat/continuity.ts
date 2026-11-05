@@ -236,7 +236,14 @@ export function mergeDissection(local: DissectionRecord, server: DissectionRecor
   }
 }
 
-/** 저장할 필요가 있을 만큼 달라졌나(개수 · 키로만 본다). */
+/** 객체의 키 순서는 복구 의미가 아니다. 키별 실제 값만 비교한다. */
+function sameEntries<T>(a: Record<string, T> | undefined, b: Record<string, T> | undefined, equal: (x: T, y: T) => boolean = Object.is): boolean {
+  const left = a ?? {}, right = b ?? {}
+  const keys = Object.keys(left)
+  return keys.length === Object.keys(right).length && keys.every((key) => Object.hasOwn(right, key) && equal(left[key], right[key]))
+}
+
+/** 저장할 필요가 있을 만큼 달라졌나 — 현재 초안과 근거 자리도 복구 내용이다. */
 export function sameRecord(a: DissectionRecord, b: DissectionRecord): boolean {
   return (
     a.predictions.length === b.predictions.length &&
@@ -256,8 +263,13 @@ export function sameRecord(a: DissectionRecord, b: DissectionRecord): boolean {
     (a.explanations ?? []).every((x, i) => x.compared === b.explanations?.[i]?.compared) &&
     (a.checks ?? []).length === (b.checks ?? []).length &&
     (a.compares ?? []).length === (b.compares ?? []).length &&
+    sameEntries(a.drafts, b.drafts, (x, y) => x.phase === y.phase && x.selection === y.selection &&
+      x.answers.length === y.answers.length && x.answers.every((answer, i) =>
+        answer.step === y.answers[i].step && answer.hit === y.answers[i].hit && answer.selection === y.answers[i].selection)) &&
     (a.active?.index ?? -1) === (b.active?.index ?? -1) &&
-    (a.active?.items.join(',') ?? '') === (b.active?.items.join(',') ?? '')
+    (a.active?.items.join(',') ?? '') === (b.active?.items.join(',') ?? '') &&
+    a.active?.pairSeen === b.active?.pairSeen &&
+    sameEntries(a.active?.loci, b.active?.loci)
   )
 }
 
