@@ -113,7 +113,11 @@ export function PaperDrop({
               const sel = document.getElementById(`${inputId}-exam`) as HTMLSelectElement | null
               if (!sel) return
               setPhase({ kind: 'reading' })
-              await settle(await phase.finish(sel.value), true)
+              try {
+                await settle(await phase.finish(sel.value), true)
+              } catch {
+                setPhase({ kind: 'error', message: '파일을 읽지 못했어요. 다른 파일로 다시 놓아 주세요.' })
+              }
             }}
           >
             이 회차예요
