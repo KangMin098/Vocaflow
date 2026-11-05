@@ -22,6 +22,7 @@ function DissectionBody({ draft, onDraft, item, paper, crop, seed, seq, typeName
   const draftCallback = useRef(onDraft); draftCallback.current = onDraft
   useEffect(() => { draftCallback.current?.({ phase, selection, answers }) }, [phase, selection, answers])
   const [busy, setBusy] = useState(false)
+  const finishPending = useRef(false)
   const [history, setHistory] = useState(false)
   const heading = useRef<HTMLHeadingElement>(null)
   const model = useMemo(() => buildDissectionPassage(paper.passage, item.skeleton), [paper.passage, item.skeleton])
@@ -52,9 +53,13 @@ function DissectionBody({ draft, onDraft, item, paper, crop, seed, seq, typeName
     move(`compare${step}` as Phase)
   }
   const finish = async (decision: 'save' | 'unsure' | 'transfer') => {
+    if (finishPending.current) return
     if (busy) return
+    finishPending.current = true
     setBusy(true)
-    try { await onDone(decision, evidenceLabel) } finally { setBusy(false) }
+    try { await onDone(decision, evidenceLabel) }
+    catch (error) { finishPending.current = false; throw error }
+    finally { setBusy(false) }
   }
   const question = step === 1 ? '정답 근거는 어느 문장에 심었을까요?' : step === 2 ? '이 오답은 어떤 제조법일까요?' : '출제 의도는 무엇일까요?'
   const summary = [ ['소재', item.topic], ['형식', item.format], ['근거 자리', evidenceLabel], ['함정 계열', item.distractor.family], ['의도', item.intent] ]

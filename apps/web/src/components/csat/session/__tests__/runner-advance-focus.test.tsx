@@ -40,10 +40,11 @@ describe('SessionRunner advance focus', () => {
     expect(src).toMatch(/focusOnAdvance\.current = false\s*\n?\s*target\.focus\(\{ preventScroll: true \}\)/)
   })
 
-  it('(d) the existing double-advance guard stays: onDone awaits the save, ItemScreen finish is busy/disabled-guarded', () => {
+  it('(d) completion awaits saving and keeps both immediate and rendered busy guards', () => {
     expect(src).toContain('persist(next); await saves.current')
     const item = fs.readFileSync(path.resolve(__dirname, '../ItemScreen.tsx'), 'utf8')
-    expect(item).toMatch(/if \(busy\) return\s*\n\s*setBusy\(true\)/)
+    expect(item).toContain('if (finishPending.current) return')
+    expect(item).toMatch(/if \(busy\) return\s*\n\s*finishPending\.current = true\s*\n\s*setBusy\(true\)/)
     expect(item).toContain('disabled={busy}')
   })
 })
