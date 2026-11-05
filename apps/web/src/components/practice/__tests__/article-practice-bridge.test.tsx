@@ -7,9 +7,9 @@ vi.mock('@/lib/learner/dcp-actions', () => ({ gradeDcpItem: vi.fn(), recordDcpEr
 
 import { StoryAuthSourceContext, type StoryAuthSource } from '@/components/library/story/use-story-auth-guard'
 import type { StoryAuthStatus } from '@/components/library/story/use-story-auth-guard'
-import { keepCentralMeaningRows, toDcpChoiceItem } from '@/lib/learner/article-practice-contract'
+import { keepCentralMeaningRows, OUTCOME_UNKNOWN_COPY, toDcpChoiceItem } from '@/lib/learner/article-practice-contract'
 import { isMeaningEvidenceType } from '@/lib/learner/meaning-evidence'
-import { ArticlePracticeBridge, articlePracticeDoneCopy, makeArticleGrade } from '../ArticlePracticeBridge'
+import { ArticlePracticeBridge, articlePracticeDoneCopy, makeArticleGrade, SCOPE_CHANGED } from '../ArticlePracticeBridge'
 
 const ART = '267ef969-2a3a-4dc9-b6b7-a85246df543f'
 const CTX = { articleId: ART, textId: 'text-a', ownerId: 'user-a' }
@@ -39,6 +39,43 @@ describe('makeArticleGrade — 문맥 · 신원', () => {
     const r = await makeArticleGrade(CTX, guardOf('same', 'changed'), submit)(item.id, { choice: 1 })
     expect(submit).toHaveBeenCalledTimes(1)
     expect(r).toEqual({ ok: false, error: '로그인 상태가 바뀌었어요. 글을 다시 열어 주세요.' })
+  })
+  it('서버가 반환한 확정 실패와 결과 모름은 그대로 전달한다', async () => {
+    for (const result of [
+      { ok: false as const, error: '이 답은 저장되지 않았어요. 다시 제출해 주세요.' },
+      { ok: false as const, error: OUTCOME_UNKNOWN_COPY, outcomeUnknown: true as const },
+    ]) {
+      const submit = vi.fn(async () => result)
+      expect(await makeArticleGrade(CTX, guardOf('same'), submit)(item.id, { choice: 1 })).toBe(result)
+      expect(submit).toHaveBeenCalledTimes(1)
+    }
+  })
+  it('제출 Promise가 거부되면 저장 여부를 추측하거나 자동 재전송하지 않는다', async () => {
+    const submit = vi.fn().mockRejectedValue(new TypeError('Failed to fetch'))
+    await expect(makeArticleGrade(CTX, guardOf('same'), submit)(item.id, { choice: 1 })).resolves.toEqual({
+      ok: false, error: OUTCOME_UNKNOWN_COPY, outcomeUnknown: true,
+    })
+    expect(submit).toHaveBeenCalledTimes(1)
+  })
+  it.each(['changed', 'checking'] as const)('제출 중 신원이 %s로 바뀐 뒤 Promise가 거부되면 옛 안내를 버린다', async (status) => {
+    let reject!: (error: Error) => void
+    const submit = vi.fn(() => new Promise<never>((_resolve, fail) => { reject = fail }))
+    let currentStatus: StoryAuthStatus = 'same'
+    const pending = makeArticleGrade(CTX, { getStatus: () => currentStatus }, submit)(item.id, { choice: 1 })
+    currentStatus = status
+    reject(new TypeError('Failed to fetch'))
+    await expect(pending).resolves.toEqual({ ok: false, error: '로그인 상태가 바뀌었어요. 글을 다시 열어 주세요.' })
+    expect(submit).toHaveBeenCalledTimes(1)
+  })
+  it('제출 중 화면이 바뀐 뒤 Promise가 거부되면 옛 안내를 버린다', async () => {
+    let reject!: (error: Error) => void
+    const submit = vi.fn(() => new Promise<never>((_resolve, fail) => { reject = fail }))
+    let current = true
+    const pending = makeArticleGrade(CTX, guardOf('same'), submit, undefined, () => current)(item.id, { choice: 1 })
+    current = false
+    reject(new TypeError('Failed to fetch'))
+    await expect(pending).resolves.toBe(SCOPE_CHANGED)
+    expect(submit).toHaveBeenCalledTimes(1)
   })
 })
 

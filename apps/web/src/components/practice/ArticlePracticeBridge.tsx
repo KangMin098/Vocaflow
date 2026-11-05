@@ -17,6 +17,7 @@ import { useStoryAuthGuard, type StoryAuthGuard } from '@/components/library/sto
 import type { DcpGradeResult, DcpItem } from '@/lib/learner/dcp'
 import { submitArticlePractice, type ArticlePracticeContext, type ArticlePracticeGradeResult, type ArticleVocabSource } from '@/lib/learner/article-practice-actions'
 import type { ArticleGoalSelection, ArticlePresentation } from '@/lib/learner/article-practice-contract'
+import { OUTCOME_UNKNOWN_COPY } from '@/lib/learner/article-practice-contract'
 import { READING_GOAL_MEANING, readingGoalTemplate } from '@/lib/learner/reading-goals/template'
 import type { ReadingGoalLoad, ReadingGoalRevision } from '@/lib/learner/reading-goals/types'
 import { articleNextPracticeChoice, NEXT_READING_CHOICE } from '@/lib/learner/next-reading-choice'
@@ -99,11 +100,17 @@ export function makeArticleGrade(
     if (guard.getStatus() !== 'same') return CHANGED
     if (!isCurrent()) return SCOPE_CHANGED
     const expected = expectedFor(itemId)
-    const res = expected
-      ? await submit(context, itemId, { choice: answer.choice }, goal, expected)
-      : goal
-        ? await submit(context, itemId, { choice: answer.choice }, goal)
-        : await submit(context, itemId, { choice: answer.choice })
+    let res: ArticlePracticeGradeResult | DcpGradeResult
+    try {
+      res = expected
+        ? await submit(context, itemId, { choice: answer.choice }, goal, expected)
+        : goal
+          ? await submit(context, itemId, { choice: answer.choice }, goal)
+          : await submit(context, itemId, { choice: answer.choice })
+    } catch {
+      // 전송이 끊겨도 서버가 이미 기록했을 수 있다. 현재 계정 · 화면 검사는 아래에서 그대로 거친다.
+      res = { ok: false, error: OUTCOME_UNKNOWN_COPY, outcomeUnknown: true }
+    }
     if (guard.getStatus() !== 'same') return CHANGED
     return isCurrent() ? res : SCOPE_CHANGED
   }
