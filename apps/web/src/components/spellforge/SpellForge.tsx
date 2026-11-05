@@ -255,8 +255,12 @@ export function SpellForge({ textId, textTitle, words, backHref, content, viewer
   /**
    * 정답 처리
    */
+  // 같은 단어의 연속 제출 · 정답 직후 건너뛰기는 렌더 전에도 하나의 최종 평가만 만든다.
+  // 기록 전에 소비하며, 저장 결과가 불명확해도 자동으로 다시 평가하지 않는다.
+  const settledIndexRef = useRef(-1)
   const handleSuccess = useCallback(() => {
-    if (!currentWord || !ownsSession()) return
+    if (!currentWord || !ownsSession() || settledIndexRef.current >= session.currentIdx) return
+    settledIndexRef.current = session.currentIdx
 
     setPhase('success')
 
@@ -303,7 +307,7 @@ export function SpellForge({ textId, textTitle, words, backHref, content, viewer
       setPauseInfo(msg)
       setPhase('paused')
     }, 800)
-  }, [currentWord, hintCount, recordRating, result?.errorPositions.length, session.startedAt, ownsSession])
+  }, [currentWord, hintCount, recordRating, result?.errorPositions.length, session.startedAt, session.currentIdx, ownsSession])
 
   /**
    * 오답 처리 + Reflection
@@ -396,8 +400,9 @@ export function SpellForge({ textId, textTitle, words, backHref, content, viewer
    * 단어 건너뛰기
    */
   const handleSkip = useCallback(() => {
-    if (!currentWord || !ownsSession()) return
+    if (!currentWord || !ownsSession() || settledIndexRef.current >= session.currentIdx) return
     if (window.confirm('이 단어를 건너뛸까요? 다음에 다시 만나게 됩니다.')) {
+      settledIndexRef.current = session.currentIdx
       // §17 [4] 기억 축 — FSRS applyReview (오답 처리, Again rating)
       markMissed(currentWord.id, 'skipped')
       const existingCard = getCachedCard(currentWord.id) ?? createNewCard(currentWord.id)
@@ -435,7 +440,7 @@ export function SpellForge({ textId, textTitle, words, backHref, content, viewer
       }
       skipWord()
     }
-  }, [currentWord, hintCount, recordRating, skipWord, ownsSession, markMissed, isComplete])
+  }, [currentWord, hintCount, recordRating, skipWord, ownsSession, markMissed, isComplete, session.currentIdx])
 
   // Esc = 건너뛰기 — 화면이 그렇게 광고한다. 셸도 같은 키로 세션을 닫고 있어서,
   // 예전에는 한 번의 Esc 가 단어를 건너뛰는 **동시에** 세션 밖으로 내보냈다(v08.7 [B1]).
