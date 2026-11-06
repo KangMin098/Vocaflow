@@ -1,4 +1,5 @@
 # CHANGELOG
+- fix(library): return current-chapter vocabulary to its source sentence.
 - feat(textbook): add recall practice from prepared preview-unit vocabulary.
 - feat(flashcard): reveal the current card's example and translation after difficult-word recall.
 - fix(library): recover book vocabulary toggles and preview reads after failure.
