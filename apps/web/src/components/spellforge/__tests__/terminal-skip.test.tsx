@@ -10,6 +10,29 @@ const match = /const handleSkip = useCallback\(\(\) => \{([\s\S]*?)\n  \}, \[([^
 if (!match) throw new Error('Actual SpellForge skip callback not found')
 const successMatch = /const handleSuccess = useCallback\(\(\) => \{([\s\S]*?)\n  \}, \[([^\]]+)\]\)/.exec(source)
 if (!successMatch) throw new Error('Actual SpellForge success callback not found')
+const pauseMatch = /const handlePauseSkip = useCallback\(\(\) => \{([\s\S]*?)\n  \}, \[([^\]]+)\]\)/.exec(source)
+if (!pauseMatch) throw new Error('Actual SpellForge next callback not found')
+
+function pauseCallback(options: { index?: number; terminal?: boolean; owner?: boolean; phase?: string; advancedIndexRef?: { current: number } } = {}) {
+  let position = options.index ?? 0
+  const dependencies = {
+    session: { currentIdx: position },
+    phase: options.phase ?? 'paused',
+    ownsSession: () => options.owner !== false,
+    advancedIndexRef: options.advancedIndexRef ?? { current: -1 },
+    setPauseInfo: vi.fn(),
+    setPhase: vi.fn(),
+    isComplete: options.terminal ?? false,
+    setShowCompletion: vi.fn(),
+    nextWord: vi.fn(() => { position = Math.min(position + 1, 2) }),
+    setTimeout: vi.fn(),
+    inputRef: { current: { focus: vi.fn() } },
+  }
+  const compiled = ts.transpileModule(`function next() {\n${pauseMatch![1]}\n}`, { compilerOptions: { target: ts.ScriptTarget.ES2020, module: ts.ModuleKind.ESNext } }).outputText
+  const names = Object.keys(dependencies)
+  const run = new Function(...names, compiled + '\nreturn next')(...names.map(name => dependencies[name as keyof typeof dependencies])) as () => void
+  return { dependencies, run, position: () => position }
+}
 
 function callback(options: { terminal?: boolean; accepted?: boolean; owner?: boolean; word?: boolean; settledIndexRef?: { current: number }; index?: number } = {}) {
   const word = { id: 'word-one', text: 'resilient' }
@@ -61,6 +84,47 @@ function successCallback(index = 0, settledIndexRef = { current: -1 }) {
 }
 
 afterEach(() => { vi.useRealTimers() })
+
+describe('SpellForge feedback to next word — actual parent callback', () => {
+  it('consumes one feedback only once before a render, leaving the next word available to answer', () => {
+    const c = pauseCallback()
+    c.run()
+    c.run()
+    expect(c.position()).toBe(1)
+    expect(c.dependencies.nextWord).toHaveBeenCalledTimes(1)
+  })
+
+  it('the next answered word can advance, while a held previous feedback cannot advance again', () => {
+    const advancedIndexRef = { current: -1 }
+    const first = pauseCallback({ advancedIndexRef })
+    first.run()
+    const second = pauseCallback({ index: 1, advancedIndexRef })
+    first.run()
+    second.run()
+    first.run()
+    expect(first.position()).toBe(1)
+    expect(second.position()).toBe(2)
+    expect(first.dependencies.nextWord).toHaveBeenCalledTimes(1)
+    expect(second.dependencies.nextWord).toHaveBeenCalledTimes(1)
+  })
+
+  it('the final feedback opens completion once and never advances past the last word', () => {
+    const c = pauseCallback({ index: 2, terminal: true })
+    c.run()
+    c.run()
+    expect(c.dependencies.setShowCompletion).toHaveBeenCalledTimes(1)
+    expect(c.dependencies.setShowCompletion).toHaveBeenCalledWith(true)
+    expect(c.dependencies.nextWord).not.toHaveBeenCalled()
+    expect(c.dependencies.setTimeout).not.toHaveBeenCalled()
+  })
+
+  it.each([{ owner: false }, { phase: 'typing' }, { phase: 'error' }, { phase: 'success' }])('does not consume unavailable feedback: %j', options => {
+    const c = pauseCallback(options)
+    c.run()
+    expect(c.dependencies.advancedIndexRef.current).toBe(-1)
+    for (const effect of [c.dependencies.setPhase, c.dependencies.setPauseInfo, c.dependencies.nextWord, c.dependencies.setShowCompletion, c.dependencies.setTimeout]) expect(effect).not.toHaveBeenCalled()
+  })
+})
 
 describe('SpellForge terminal skip — actual parent callback', () => {
   it('finishes a confirmed last word after the existing skipped/Again bookkeeping', () => {
