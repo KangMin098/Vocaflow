@@ -7,7 +7,6 @@ import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import {
   evaluateT0195BookUiVerdict,
-  T0195_BOOK_UI_DECLARED_ENV,
   T0195_BOOK_UI_LIVE_TITLE,
   T0195_BOOK_UI_REQUIRED_ENV,
   validateT0195BookUiPreflight,
@@ -233,24 +232,33 @@ function validPreflightFixture() {
   const resultPath = resolve(scopeDirectory, 'result.json')
   const project = 'vocaflow-dev'
   const projectRef = 'testprojectref'
+  const appSupabaseUrl = `https://${projectRef}.supabase.co`
   const userId = 'qa-user-id'
   const group = '177-test-group'
+  const processEnvironment = {
+    T0195_BOOK_UI_APPROVED: '1',
+    T0195_BOOK_ID: 'fixture-book-id',
+    PLAYWRIGHT_NO_COPY_PROMPT: '1',
+    PLAYWRIGHT_BASE_URL: origin,
+    DOTENV_CONFIG_QUIET: 'true',
+    DOTENV_CONFIG_OVERRIDE: 'true',
+    DOTENV_CONFIG_PATH: dotenvPath,
+  }
   const scope = {
     status: 'PROPOSED_NOT_APPROVED',
     source_head: 'source-head',
     spec_path: 'apps/web/tests/e2e/scriptquiz-evidence.dev.spec.ts',
     spec_sha256: specSha,
     project,
-    project_ref: projectRef,
     origin,
-    account_binding: { user_id: userId },
+    account: 'synthetic existing QA A alias',
     cli_environment_reference: {
       cwd, dotenv_path: dotenvPath,
       fixture_path: fixturePath,
       fixture_book_id: 'fixture-book-id',
-      process_local_environment: Object.fromEntries(T0195_BOOK_UI_DECLARED_ENV.map((key) => [key, 'synthetic-binding'])),
+      process_local_environment: processEnvironment,
     },
-    fixture: 'Ammachi chapter 1',
+    fixture: 'fixture.json',
     server_binding: {
       proof_file: 'server-proof.json', proof_sha256: 'proof-sha', origin, project,
       listener_pid: 177, process_created_at: createdAt, launch_handle: 9,
@@ -264,7 +272,7 @@ function validPreflightFixture() {
     status: 'APPROVED_CONDITIONAL', approval_ref: 'user-approval', granted_by: 'user',
     scope_sha256: 'scope-sha', source_head: 'source-head', spec_sha256: specSha,
     scope_file: 'scope.json', server_proof_file: 'server-proof.json', executions: 1, retries: 0,
-    project, origin, server_proof_sha256: 'proof-sha',
+    project, account: scope.account, origin, server_proof_sha256: 'proof-sha',
   }
   const serverProof = {
     status: 'OWNED_SERVER_IDENTITY_CONFIRMED', main_head: 'source-head',
@@ -280,7 +288,6 @@ function validPreflightFixture() {
     VFC_STORY_DEV_LEARNER_A_EMAIL: 'qa@example.invalid',
     VFC_STORY_DEV_LEARNER_A_PASSWORD: 'private-test-password',
     VFC_STORY_DEV_LEARNER_A_USER_ID: userId,
-    NEXT_PUBLIC_SUPABASE_URL: `https://${projectRef}.supabase.co`,
   }
   const env: NodeJS.ProcessEnv = {
     T0195_BOOK_UI_APPROVED: '1', T0195_BOOK_ID: 'fixture-book-id',
@@ -299,6 +306,7 @@ function validPreflightFixture() {
     T0195_BOOK_UI_RESULT_PATH: resultPath,
     DOTENV_CONFIG_PATH: dotenvPath, DOTENV_CONFIG_QUIET: 'true', DOTENV_CONFIG_OVERRIDE: 'true',
     PLAYWRIGHT_BASE_URL: origin, PLAYWRIGHT_NO_COPY_PROMPT: '1',
+    NEXT_PUBLIC_SUPABASE_URL: appSupabaseUrl,
     ...dotenvValues,
   }
   const facts = {
@@ -312,7 +320,8 @@ function validPreflightFixture() {
       scope_sha256: 'scope-sha', source_head: 'source-head', spec_sha256: specSha,
       server_proof_sha256: 'proof-sha', executions: 1, retries: 0,
     },
-    dotenvValues, dotenvPreloadObserved: true, supabaseProjectRef: projectRef, fixtureBookId: 'fixture-book-id',
+    dotenvValues, dotenvPreloadObserved: true, appSupabaseUrl,
+    supabaseProjectRef: projectRef, fixtureProjectRef: projectRef, fixtureBookId: 'fixture-book-id',
     owner: { pid: 177, group, cwd }, ownerHeartbeatFresh: true, listenerProcessAlive: true,
     markerExists: true, resultExists: false, scopePath,
     currentWorkingDirectory: cwd,
@@ -340,6 +349,15 @@ test('T0195 offline preflight accepts only a complete source-bound, owned-server
   expect(result.ok).toBe(true)
 })
 
+test('T0195 offline preflight accepts a consumed marker before CLI bootstrap and rejects missing-marker or replay states', () => {
+  const { env, facts } = validPreflightFixture()
+  const args = ['test', '--grep', T0195_BOOK_UI_LIVE_TITLE]
+  expect(facts.markerExists && !facts.resultExists && facts.marker?.status === 'CONSUMED').toBe(true)
+  expect(validateT0195BookUiPreflight(env, args, facts).ok).toBe(true)
+  expect(validateT0195BookUiPreflight(env, args, { ...facts, markerExists: false }).ok).toBe(false)
+  expect(validateT0195BookUiPreflight(env, args, { ...facts, resultExists: true }).ok).toBe(false)
+})
+
 test('T0195 offline preflight rejects source, artifact, project, origin, fixture and server pin mismatches', () => {
   const { env, facts } = validPreflightFixture()
   const args = ['test', '--grep', 'fresh login -> book RSC -> one server grade -> feedback -> next question; stop before completion']
@@ -348,8 +366,9 @@ test('T0195 offline preflight rejects source, artifact, project, origin, fixture
     { env: { ...env, T0195_BOOK_UI_SPEC_SHA256: 'other-spec' }, code: 'SPEC_PIN_MISMATCH' },
     { env: { ...env, T0195_BOOK_UI_SCOPE_SHA256: 'other-scope' }, code: 'SCOPE_PIN_MISMATCH' },
     { env: { ...env, T0195_BOOK_UI_APPROVAL_SHA256: 'other-approval' }, code: 'APPROVAL_PIN_MISMATCH' },
-    { env: { ...env, PLAYWRIGHT_BASE_URL: 'http://localhost:3000' }, code: 'ORIGIN_PIN_MISMATCH' },
+    { env: { ...env, PLAYWRIGHT_BASE_URL: 'http://localhost:3000' }, code: 'SCOPE_PIN_MISMATCH' },
     { env: { ...env, T0195_BOOK_UI_PROJECT: 'other-project' }, code: 'PROJECT_PIN_MISMATCH' },
+    { env: { ...env, NEXT_PUBLIC_SUPABASE_URL: 'https://otherproject.supabase.co' }, code: 'PROJECT_PIN_MISMATCH' },
     { env: { ...env, T0195_BOOK_UI_SERVER_ORIGIN: 'http://localhost:3000' }, code: 'ORIGIN_PIN_MISMATCH' },
     { env: { ...env, T0195_BOOK_UI_SERVER_PROOF_SHA256: 'other-proof' }, code: 'SERVER_PIN_MISMATCH' },
     { env: { ...env, T0195_BOOK_UI_SERVER_OWNER_GROUP: 'other-group' }, code: 'SERVER_PIN_MISMATCH' },
@@ -357,16 +376,21 @@ test('T0195 offline preflight rejects source, artifact, project, origin, fixture
     { env: { ...env, T0195_BOOK_UI_FIXTURE_PATH: resolve(process.cwd(), 'qa/other.json') }, code: 'FIXTURE_PIN_MISMATCH' },
     { mutate: (f) => { f.marker = { ...f.marker, retries: 1 } }, code: 'CONSUMPTION_MARKER_INVALID' },
     { mutate: (f) => { f.resultExists = true }, code: 'CONSUMPTION_MARKER_INVALID' },
-    { mutate: (f) => { delete f.scope.cli_environment_reference.process_local_environment.T0195_BOOK_UI_SOURCE_HEAD }, code: 'SCOPE_PIN_MISMATCH' },
+    { mutate: (f) => { f.scope.cli_environment_reference.process_local_environment.PLAYWRIGHT_BASE_URL = 'http://localhost:3000' }, code: 'SCOPE_PIN_MISMATCH' },
     { mutate: (f) => { f.ownerHeartbeatFresh = false }, code: 'SERVER_PIN_MISMATCH' },
     { mutate: (f) => { f.dotenvPreloadObserved = false }, code: 'DOTENV_PIN_MISMATCH' },
     { mutate: (f) => { f.supabaseProjectRef = 'other-project-ref' }, code: 'PROJECT_PIN_MISMATCH' },
+    { mutate: (f) => { f.fixtureProjectRef = 'other-project-ref' }, code: 'PROJECT_PIN_MISMATCH' },
+    { mutate: (f) => { Object.assign(f.scope, { fixture: { book_id: 'fixture-book-id' } }) }, code: 'FIXTURE_PIN_MISMATCH' },
+    { mutate: (f) => { f.scope.cli_environment_reference.process_local_environment.T0195_BOOK_ID = 'other-book' }, code: 'SCOPE_PIN_MISMATCH' },
+    { mutate: (f) => { f.markerExists = false }, code: 'CONSUMPTION_MARKER_INVALID' },
   ]
-  for (const testCase of invalidCases) {
+  for (const [index, testCase] of invalidCases.entries()) {
     const testFacts = structuredClone(facts)
     testCase.mutate?.(testFacts)
     const result = validateT0195BookUiPreflight(testCase.env ?? env, args, testFacts)
-    expect(result.ok === false && result.code === testCase.code).toBe(true)
+    expect(result.ok === false && result.code === testCase.code,
+      `closed_case_${index}_expected_${testCase.code}_actual_${result.ok ? 'OK' : result.code}`).toBe(true)
   }
 })
 
@@ -401,11 +425,21 @@ test('T0195 offline verdict rejects skip, exit-zero without evidence, incomplete
   expect(evaluateT0195BookUiVerdict('skipped', valid).code === 'SELECTED_SCENARIO_NOT_PASSED').toBe(true)
   expect(evaluateT0195BookUiVerdict('passed', undefined).code === 'SAFE_EVIDENCE_INVALID').toBe(true)
   expect(evaluateT0195BookUiVerdict('passed', { ...valid, phase: 'COMPLETE' }).code === 'FINAL_PHASE_MISSING').toBe(true)
+  expect(evaluateT0195BookUiVerdict('passed', { ...valid, selectedScenarioExecuted: 'UNKNOWN' }).code === 'SAFE_EVIDENCE_INVALID').toBe(true)
+  expect(evaluateT0195BookUiVerdict('passed', { ...valid, evidenceComplete: 'UNKNOWN' }).code === 'SAFE_EVIDENCE_INVALID').toBe(true)
   const missingStage = Object.fromEntries(Object.entries(valid.stages).filter(([key]) => key !== 'feedback'))
   expect(evaluateT0195BookUiVerdict('passed', { ...valid, stages: missingStage }).code === 'STAGE_INCOMPLETE').toBe(true)
   expect(evaluateT0195BookUiVerdict('passed', { ...valid, stages: { ...valid.stages, feedback: 'UNKNOWN' } }).code === 'STAGE_INCOMPLETE').toBe(true)
   expect(evaluateT0195BookUiVerdict('passed', { ...valid, stages: { ...valid.stages, nextQuestion: 'NOT_RUN' } }).code === 'STAGE_INCOMPLETE').toBe(true)
   expect(evaluateT0195BookUiVerdict('passed', { ...valid, counters: { ...valid.counters, passwordGrant: 2 } }).code === 'REQUEST_CAP_VIOLATION').toBe(true)
+  for (const key of ['profileFullGets', 'authPreflights', 'profilePreflights', 'recommendationActionPostsBlocked']) {
+    const counters = { ...valid.counters }
+    delete (counters as Record<string, number>)[key]
+    expect(evaluateT0195BookUiVerdict('passed', { ...valid, counters }).code === 'REQUEST_CAP_VIOLATION').toBe(true)
+  }
+  for (const badCount of [Number.NaN, Number.POSITIVE_INFINITY, 'UNKNOWN']) {
+    expect(evaluateT0195BookUiVerdict('passed', { ...valid, counters: { ...valid.counters, profileFullGets: badCount } }).code === 'REQUEST_CAP_VIOLATION').toBe(true)
+  }
   expect(evaluateT0195BookUiVerdict('passed', { ...valid, counters: { ...valid.counters, authUserGets: 3 } }).code === 'REQUEST_CAP_VIOLATION').toBe(true)
   expect(evaluateT0195BookUiVerdict('passed', { ...valid, counters: { ...valid.counters, nextActionPosts: 2 } }).code === 'REQUEST_CAP_VIOLATION').toBe(true)
   expect(evaluateT0195BookUiVerdict('passed', { ...valid, counters: { ...valid.counters, otherWritesBlocked: 1 } }).code === 'WRITE_OR_GUARD_VIOLATION').toBe(true)

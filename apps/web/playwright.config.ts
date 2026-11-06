@@ -41,17 +41,9 @@ export const T0195_BOOK_UI_REQUIRED_ENV = [
   'PLAYWRIGHT_BASE_URL', 'PLAYWRIGHT_NO_COPY_PROMPT',
 ] as const;
 export const T0195_BOOK_UI_DECLARED_ENV = [
-  'T0195_BOOK_UI_APPROVED', 'T0195_BOOK_ID', 'T0195_BOOK_UI_PROJECT',
-  'T0195_BOOK_UI_SOURCE_HEAD', 'T0195_BOOK_UI_SPEC_SHA256',
-  'T0195_BOOK_UI_SCOPE_PATH',
-  'T0195_BOOK_UI_APPROVAL_PATH',
-  'T0195_BOOK_UI_SERVER_PROOF_PATH', 'T0195_BOOK_UI_SERVER_PROOF_SHA256',
-  'T0195_BOOK_UI_SERVER_PID', 'T0195_BOOK_UI_SERVER_CREATED_AT',
-  'T0195_BOOK_UI_SERVER_OWNER_GROUP', 'T0195_BOOK_UI_SERVER_LAUNCH_HANDLE',
-  'T0195_BOOK_UI_SERVER_CWD', 'T0195_BOOK_UI_SERVER_ORIGIN', 'T0195_BOOK_UI_SERVER_DIST_DIR',
-  'T0195_BOOK_UI_FIXTURE_PATH', 'T0195_BOOK_UI_MARKER_PATH',
-  'T0195_BOOK_UI_RESULT_PATH', 'DOTENV_CONFIG_PATH', 'DOTENV_CONFIG_QUIET',
-  'DOTENV_CONFIG_OVERRIDE', 'PLAYWRIGHT_BASE_URL', 'PLAYWRIGHT_NO_COPY_PROMPT', 'NEXT_DIST_DIR',
+  'T0195_BOOK_UI_APPROVED', 'T0195_BOOK_ID', 'PLAYWRIGHT_NO_COPY_PROMPT',
+  'PLAYWRIGHT_BASE_URL', 'DOTENV_CONFIG_QUIET', 'DOTENV_CONFIG_OVERRIDE',
+  'DOTENV_CONFIG_PATH',
 ] as const;
 
 type T0195PreflightCode =
@@ -74,7 +66,9 @@ type T0195PreflightFacts = {
   marker: JsonRecord | null;
   dotenvValues: Record<string, string>;
   dotenvPreloadObserved: boolean;
+  appSupabaseUrl: string | null;
   supabaseProjectRef: string | null;
+  fixtureProjectRef: string | null;
   fixtureBookId: string | null;
   owner: JsonRecord | null;
   ownerHeartbeatFresh: boolean;
@@ -105,6 +99,19 @@ function pathEqual(left: string, right: string): boolean {
   return resolve(left).toLowerCase() === resolve(right).toLowerCase();
 }
 
+function projectRefFromUrl(value: string | undefined): string | null {
+  if (!value) return null;
+  try {
+    const url = new URL(value);
+    const suffix = '.supabase.co';
+    return url.protocol === 'https:' && url.hostname.endsWith(suffix)
+      ? url.hostname.slice(0, -suffix.length) || null
+      : null;
+  } catch {
+    return null;
+  }
+}
+
 export function validateT0195BookUiPreflight(
   env: NodeJS.ProcessEnv,
   args: readonly string[],
@@ -128,6 +135,7 @@ export function validateT0195BookUiPreflight(
   const proofChecks = asRecord(proof.checks);
   const owner = asRecord(facts.owner);
   const marker = asRecord(facts.marker);
+  const scopedEnvironment = asRecord(cliEnvironment.process_local_environment);
   const appPath = resolve(__dirname, 'tests/e2e/scriptquiz-evidence.dev.spec.ts');
   const actualSpecSha = createHash('sha256').update(readFileSync(appPath)).digest('hex');
   if (actualSpecSha !== facts.currentSpecSha256 || actualSpecSha !== env.T0195_BOOK_UI_SPEC_SHA256
@@ -140,7 +148,8 @@ export function validateT0195BookUiPreflight(
     || facts.currentSourceHead !== proof.main_head) return { ok: false, code: 'SOURCE_PIN_MISMATCH' };
   if (facts.scopeSha256 !== env.T0195_BOOK_UI_SCOPE_SHA256
     || scope.status === 'APPROVED' || !scope.source_head
-    || !T0195_BOOK_UI_DECLARED_ENV.every((key) => Object.hasOwn(asRecord(cliEnvironment.process_local_environment), key))) {
+    || !T0195_BOOK_UI_DECLARED_ENV.every((key) => Object.hasOwn(scopedEnvironment, key)
+      && scopedEnvironment[key] === env[key])) {
     return { ok: false, code: 'SCOPE_PIN_MISMATCH' };
   }
   if (facts.approvalSha256 !== env.T0195_BOOK_UI_APPROVAL_SHA256
@@ -149,12 +158,17 @@ export function validateT0195BookUiPreflight(
     || approval.scope_file !== basename(env.T0195_BOOK_UI_SCOPE_PATH!)
     || approval.server_proof_file !== basename(env.T0195_BOOK_UI_SERVER_PROOF_PATH!)
     || approval.executions !== 1 || approval.retries !== 0
-    || !approval.approval_ref || approval.granted_by !== 'user') {
+    || !approval.approval_ref || approval.granted_by !== 'user'
+    || typeof scope.account !== 'string' || approval.account !== scope.account) {
     return { ok: false, code: 'APPROVAL_PIN_MISMATCH' };
   }
   if (env.T0195_BOOK_UI_PROJECT !== scope.project || env.T0195_BOOK_UI_PROJECT !== approval.project
-    || env.T0195_BOOK_UI_PROJECT !== proof.project || !scope.project_ref
-    || facts.supabaseProjectRef !== scope.project_ref) return { ok: false, code: 'PROJECT_PIN_MISMATCH' };
+    || env.T0195_BOOK_UI_PROJECT !== proof.project || !facts.supabaseProjectRef
+    || !facts.appSupabaseUrl || env.NEXT_PUBLIC_SUPABASE_URL !== facts.appSupabaseUrl
+    || facts.supabaseProjectRef !== facts.fixtureProjectRef
+    || facts.supabaseProjectRef !== projectRefFromUrl(env.NEXT_PUBLIC_SUPABASE_URL)) {
+    return { ok: false, code: 'PROJECT_PIN_MISMATCH' };
+  }
   const origin = env.PLAYWRIGHT_BASE_URL;
   if (!origin || origin !== scope.origin || origin !== approval.origin || origin !== proof.origin
     || origin !== env.T0195_BOOK_UI_SERVER_ORIGIN || origin !== 'http://127.0.0.1:3000') {
@@ -203,15 +217,17 @@ export function validateT0195BookUiPreflight(
 
   const privateNames = [
     'VFC_STORY_DEV_LEARNER_A_EMAIL', 'VFC_STORY_DEV_LEARNER_A_PASSWORD',
-    'VFC_STORY_DEV_LEARNER_A_USER_ID', 'NEXT_PUBLIC_SUPABASE_URL',
+    'VFC_STORY_DEV_LEARNER_A_USER_ID',
   ] as const;
   if (!pathEqual(env.DOTENV_CONFIG_PATH!, String(cliEnvironment.dotenv_path ?? ''))
     || privateNames.some((key) => !facts.dotenvValues[key] || env[key] !== facts.dotenvValues[key])
     || !facts.dotenvPreloadObserved
-    || facts.dotenvValues.VFC_STORY_DEV_LEARNER_A_USER_ID !== asRecord(scope.account_binding).user_id) {
+    || !facts.dotenvValues.VFC_STORY_DEV_LEARNER_A_USER_ID) {
     return { ok: false, code: 'DOTENV_PIN_MISMATCH' };
   }
-  if (!pathEqual(env.T0195_BOOK_UI_FIXTURE_PATH!, String(cliEnvironment.fixture_path ?? ''))
+  if (typeof scope.fixture !== 'string'
+    || basename(scope.fixture) !== basename(env.T0195_BOOK_UI_FIXTURE_PATH!)
+    || !pathEqual(env.T0195_BOOK_UI_FIXTURE_PATH!, String(cliEnvironment.fixture_path ?? ''))
     || facts.fixtureBookId !== env.T0195_BOOK_ID
     || env.T0195_BOOK_ID !== cliEnvironment.fixture_book_id) {
     return { ok: false, code: 'FIXTURE_PIN_MISMATCH' };
@@ -294,16 +310,16 @@ export function evaluateT0195BookUiVerdict(
   if (actualSafeKeys !== safeKeys.join('|') && actualSafeKeys !== safeKeysWithoutVerdict) {
     return { verdict: 'FAIL', code: 'SAFE_EVIDENCE_INVALID' };
   }
-  if (safe.schema !== 't0195-book-ui-safe-result/v2' || !safe.selectedScenarioExecuted
-    || !safe.evidenceComplete || safe.failure !== null || safe.gradeResponseObserved !== true
+  if (safe.schema !== 't0195-book-ui-safe-result/v2' || safe.selectedScenarioExecuted !== true
+    || safe.evidenceComplete !== true || safe.failure !== null || safe.gradeResponseObserved !== true
     || safe.gradeHttpStatus !== 200 || safe.unexpectedRequestLatched !== false
-    || !safe.bookRsc?.bookUrlObserved || !safe.bookRsc.responseObserved
+    || safe.bookRsc?.bookUrlObserved !== true || safe.bookRsc.responseObserved !== true
     || safe.bookRsc.httpStatus !== 200 || safe.bookRsc.httpStatusOk !== true
     || !['DOCUMENT', 'FETCH'].includes(safe.bookRsc.requestType)
     || safe.bookRsc.responseType !== 'RSC_FLIGHT' || safe.bookRsc.requestFailed !== false
-    || !safe.bookRsc.bodyRead || safe.bookRsc.bodyReadFailed
-    || !safe.bookRsc.leakPredicateCompleted || safe.bookRsc.answerFieldsLeaked !== false
-    || !safe.bookRsc.screenReady
+    || safe.bookRsc.bodyRead !== true || safe.bookRsc.bodyReadFailed !== false
+    || safe.bookRsc.leakPredicateCompleted !== true || safe.bookRsc.answerFieldsLeaked !== false
+    || safe.bookRsc.screenReady !== true
     || safe.uiEvidence?.questionTextPresent !== true || safe.uiEvidence?.choiceTextPresent !== true
     || safe.uiEvidence?.choiceTouchTarget44 !== true || safe.uiEvidence?.choiceKeyboardFocused !== true
     || safe.uiEvidence?.choiceFocusVisible !== true) {
@@ -321,8 +337,11 @@ export function evaluateT0195BookUiVerdict(
     'unexpectedAppRequestsBlocked', 'scoreWritesBlocked', 'otherWritesBlocked',
     'unexpectedSupabaseBlocked',
   ].sort();
-  const nonnegativeCounts = c && Object.keys(c).sort().join('|') === counterKeys.join('|')
-    && Object.values(c).every((value) => Number.isInteger(value) && value >= 0);
+  const nonnegativeCounts = c && typeof c === 'object' && !Array.isArray(c)
+    && Object.keys(c).sort().join('|') === counterKeys.join('|')
+    && counterKeys.every((key) => Object.hasOwn(c, key)
+      && typeof c[key] === 'number' && Number.isFinite(c[key])
+      && Number.isInteger(c[key]) && c[key] >= 0);
   if (!nonnegativeCounts || c.passwordGrant !== 1 || c.authUserGets < 1 || c.authUserGets > 2
     || c.profileStatusGets !== 1 || c.profileFullGets > 2 || c.authPreflights > 3
     || c.profilePreflights > 3 || c.nextActionPosts !== 1
@@ -368,10 +387,9 @@ function assertT0195LivePreflight(): void {
     const serverProof = readJson(proofPath);
     const fixture = readJson(fixturePath);
     const dotenvValues = parseDotenv(readFileSync(dotenvPath));
-    const supabaseUrl = new URL(dotenvValues.NEXT_PUBLIC_SUPABASE_URL ?? '');
-    const projectRef = supabaseUrl.hostname.endsWith('.supabase.co')
-      ? supabaseUrl.hostname.slice(0, -'.supabase.co'.length)
-      : null;
+    const appDotenvValues = parseDotenv(readFileSync(resolve(__dirname, './.env.local')));
+    const appSupabaseUrl = appDotenvValues.NEXT_PUBLIC_SUPABASE_URL ?? null;
+    const projectRef = projectRefFromUrl(appSupabaseUrl ?? undefined);
     const ownerPath = resolve(env.T0195_BOOK_UI_SERVER_CWD!, String(asRecord(serverProof.owner).file ?? ''));
     const owner = readJson(ownerPath);
     const heartbeatValue = owner.heartbeat_at ?? owner.startedAt;
@@ -388,11 +406,14 @@ function assertT0195LivePreflight(): void {
       scopeSha256: hashFile(scopePath), scope,
       approvalSha256: hashFile(approvalPath), approval,
       serverProofSha256: hashFile(proofPath), serverProof,
-      markerSha256: hashFile(markerPath), marker: readJson(markerPath),
+      markerSha256: existsSync(markerPath) ? hashFile(markerPath) : '',
+      marker: existsSync(markerPath) ? readJson(markerPath) : null,
       dotenvValues,
       dotenvPreloadObserved: process.execArgv.some((arg, index) =>
         (arg === '--require' || arg === '-r') && process.execArgv[index + 1]?.includes('dotenv/config')),
       supabaseProjectRef: projectRef,
+      appSupabaseUrl,
+      fixtureProjectRef: typeof fixture.project_ref === 'string' ? fixture.project_ref : null,
       fixtureBookId: asRecord(fixture.fixture).book_id as string | null,
       owner,
       ownerHeartbeatFresh: Number.isFinite(heartbeatAt) && Date.now() >= heartbeatAt && Date.now() - heartbeatAt <= 180_000,
