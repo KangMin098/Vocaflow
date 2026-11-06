@@ -52,6 +52,8 @@ interface Props {
    * 이때 등록 CTA 를 숨긴다 — 멱등 enroll 이 1장으로 보내 이어 읽기 위치를 잃게 하지 않는다. 다시 확인은 사용자가 눌러야만(자동 재시도 없음).
    */
   resumeUnavailable?: boolean;
+  /** 확인된 기존 학습 대상 — 명시적 도서 개요에서 재등록 대신 이어 읽기. */
+  resumeTextId?: string | null;
 }
 
 export function UserPreviewClient({
@@ -78,6 +80,7 @@ export function UserPreviewClient({
   subscribedIds,
   isLoggedIn,
   resumeUnavailable = false,
+  resumeTextId = null,
 }: Props) {
   const router = useRouter();
   const [rechecking, startRecheck] = useTransition();
@@ -177,6 +180,16 @@ export function UserPreviewClient({
                 <RotateCcw size={14} aria-hidden />
                 {rechecking ? '확인하는 중…' : '다시 확인'}
               </button>
+            </div>
+          ) : isLoggedIn && resumeTextId ? (
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <span className="font-body text-[12px] text-[var(--t2)]">이 책의 학습을 계속할 수 있어요.</span>
+              <Link
+                href={`/text/${resumeTextId}?mode=read`}
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-[var(--r-sm)] bg-[var(--p)] px-5 font-display text-[13px] font-[700] text-[var(--on-p)] transition-colors duration-[var(--dur-normal)] ease-[var(--ease)] hover:bg-[var(--p-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--p)] focus-visible:ring-offset-2"
+              >
+                이어 읽기
+              </Link>
             </div>
           ) : (
           <div className="flex flex-wrap items-center justify-between gap-3">

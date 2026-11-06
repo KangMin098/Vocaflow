@@ -8,6 +8,8 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 const h = vi.hoisted(() => ({
   texts: { data: [] as unknown, error: null as { message: string } | null },
   redirects: [] as string[],
+  loggedIn: true,
+  textReads: 0,
 }))
 
 vi.mock('next/navigation', () => ({
@@ -33,12 +35,15 @@ vi.mock('@/lib/supabase/server', () => ({
       const c = {
         select: () => c,
         eq: () => c,
-        order: () => Promise.resolve(table === 'texts' ? h.texts : { data: [], error: null }),
+        order: () => {
+          if (table === 'texts') h.textReads++
+          return Promise.resolve(table === 'texts' ? h.texts : { data: [], error: null })
+        },
         maybeSingle: () => Promise.resolve(table === 'library_books' ? { data: BOOK, error: null } : { data: null, error: null }),
       }
       return c
     }
-    return { from: q, auth: { getUser: async () => ({ data: { user: { id: 'u1' } }, error: null }) } }
+    return { from: q, auth: { getUser: async () => ({ data: { user: h.loggedIn ? { id: 'u1' } : null }, error: null }) } }
   },
 }))
 vi.mock('@/lib/library/reader-queries', () => ({
@@ -55,9 +60,9 @@ vi.mock('@/components/library/books/BookSupportVocabPanel', () => ({ BookSupport
 
 import LibraryBookPreviewPage from '../page'
 
-async function render() {
+async function render(preview = false) {
   try {
-    const el = await LibraryBookPreviewPage({ params: { bookId: 'b1' }, searchParams: {} } as Parameters<typeof LibraryBookPreviewPage>[0])
+    const el = await LibraryBookPreviewPage({ params: { bookId: 'b1' }, searchParams: preview ? { preview: '1' } : {} } as Parameters<typeof LibraryBookPreviewPage>[0])
     return renderToStaticMarkup(el)
   } catch (e) {
     if (String(e).includes('NEXT_REDIRECT')) return null
@@ -67,6 +72,66 @@ async function render() {
 
 beforeEach(() => {
   h.redirects = []
+  h.loggedIn = true
+  h.textReads = 0
+})
+
+describe('도서 개요 복귀 — 실제 읽던 장 연결', () => {
+  const reading = [
+    { id: 't1', chapter_idx: 1, chapter_title: '1', status: 'completed' },
+    { id: 't5', chapter_idx: 5, chapter_title: '5', status: 'in_progress' },
+  ]
+
+  it('preview=1은 개요에 머물고 재등록 대신 읽던 5장으로 연결한다', async () => {
+    h.texts = { data: reading, error: null }
+    const html = await render(true)
+    expect(h.redirects).toEqual([])
+    expect(html).toContain('이어 읽기')
+    expect(html).not.toContain('내 학습에 추가')
+    expect(h.textReads).toBe(1)
+    const link = /<a[^>]*href="\/text\/t5\?mode=read"[^>]*>/.exec(html ?? '')?.[0] ?? ''
+    expect(link).toContain('min-h-[44px]')
+    expect(link).toContain('focus-visible:ring-2')
+    expect(html).not.toContain('/text/t1')
+  })
+
+  it('preview=1의 미등록 확인은 등록 버튼을 유지한다', async () => {
+    h.texts = { data: [], error: null }
+    const html = await render(true)
+    expect(h.textReads).toBe(1)
+    expect(h.redirects).toEqual([])
+    expect(html).toContain('내 학습에 추가')
+    expect(html).not.toContain('이어 읽기')
+    expect(html).not.toContain('학습 기록을 확인하지 못했어요')
+  })
+
+  it('preview=1의 조회 실패는 등록/이어읽기로 추정하지 않고 재확인을 안내한다', async () => {
+    h.texts = { data: null, error: { message: 'network' } }
+    const html = await render(true)
+    expect(h.redirects).toEqual([])
+    expect(html).toContain('학습 기록을 확인하지 못했어요')
+    expect(h.textReads).toBe(1)
+    expect(html).toContain('다시 확인')
+    expect(html).not.toContain('내 학습에 추가')
+    expect(html).not.toContain('href="/text/')
+  })
+
+  it('익명 preview=1은 사용자 기록 조회 없이 로그인 등록 버튼을 유지한다', async () => {
+    h.loggedIn = false
+    h.texts = { data: reading, error: null }
+    const html = await render(true)
+    expect(h.textReads).toBe(0)
+    expect(h.redirects).toEqual([])
+    expect(html).toContain('로그인하고 내 학습에 추가')
+    expect(html).not.toContain('이어 읽기')
+  })
+
+  it('명시적 개요가 아닌 진입은 읽던 장으로 자동 이동한다', async () => {
+    h.texts = { data: reading, error: null }
+    expect(await render()).toBeNull()
+    expect(h.textReads).toBe(1)
+    expect(h.redirects).toEqual(['/text/t5?mode=read'])
+  })
 })
 
 describe('도서 상세 — 이어 읽기 조회 실패는 미등록이 아니다', () => {
