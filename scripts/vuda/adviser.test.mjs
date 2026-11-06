@@ -719,3 +719,38 @@ test('MOCK replay of actual Terra schema-compilation rejection preserves error a
   const repeated = await createAdviser({ ...f.options, store: reopened })(actor, question)
   assert.equal(repeated.duplicate, true); assert.equal(repeated.state, 'UNKNOWN'); assert.equal(f.calls.length, 1)
 })
+
+test('MOCK final compact wire schema has only supported keywords, required objects and bounded enum totals', async t => {
+  const f = compactFixture(t), registry = evidenceRegistry(await f.collectContext('T-0012'))
+  const schema = compactRequestSchema(registry), allowed = new Set(['type', 'properties', 'additionalProperties', 'required', 'items', 'maxItems', 'anyOf', 'enum', 'pattern'])
+  let enumCount = 0, totalStrings = 0, objects = 0
+  const inspect = node => {
+    for (const key of Object.keys(node)) assert.ok(allowed.has(key), key)
+    assert.equal(node.maxLength, undefined)
+    if (node.type === 'object') { objects++; assert.equal(node.additionalProperties, false); assert.deepEqual([...node.required].sort(), Object.keys(node.properties).sort()) }
+    if (node.enum) { enumCount += node.enum.length; totalStrings += node.enum.reduce((n, v) => n + String(v).length, 0) }
+    if (node.properties) for (const [key, value] of Object.entries(node.properties)) { totalStrings += key.length; inspect(value) }
+    if (node.items) inspect(node.items)
+    for (const child of node.anyOf || []) inspect(child)
+  }
+  inspect(schema)
+  assert.equal(objects, 2); assert.equal(schema.required.length, 5); assert.equal(schema.properties.claims.maxItems, 2)
+  assert.ok(enumCount <= 1000); assert.ok(totalStrings <= 120000)
+  assert.deepEqual(schema.properties.claims.items.properties.evidence_ids.items.enum, registry.map(e => e.id))
+  assert.equal(compactAdviceSchema.properties.claims.items.properties.field.maxLength, 32)
+  const long = { decision: 'UNKNOWN', claims: [], uncertainties: ['x'.repeat(65)], next_action: 'BLOCKED', approval_required: false }
+  assert.throws(() => decodeCompactAdvice(long, registry, 'T-0012', 'owner'), { code: 'ADVICE_RESPONSE_INVALID' })
+})
+
+test('MOCK request-specific enum follows changed source versions without mutating previous schemas', async t => {
+  const f = compactFixture(t), oldContext = await f.collectContext('T-0012'), oldRegistry = evidenceRegistry(oldContext)
+  const oldSchema = compactRequestSchema(oldRegistry), saved = JSON.stringify(oldSchema)
+  f.snapshot.head = 'd'.repeat(40)
+  const current = evidenceRegistry(await f.collectContext('T-0012')), next = compactRequestSchema(current)
+  const oldGit = oldRegistry.find(e => e.source === 'Git HEAD/rev-list').id
+  const newGit = current.find(e => e.source === 'Git HEAD/rev-list').id
+  assert.notEqual(oldGit, newGit)
+  assert.ok(next.properties.claims.items.properties.evidence_ids.items.enum.includes(newGit))
+  assert.ok(!next.properties.claims.items.properties.evidence_ids.items.enum.includes(oldGit))
+  assert.equal(JSON.stringify(oldSchema), saved)
+})

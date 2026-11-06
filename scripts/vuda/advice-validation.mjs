@@ -22,6 +22,13 @@ export function compactRequestSchema(registry) {
     e.id.length > 96 || !/^[a-f0-9]{64}$/.test(e.sha256 || ''))) throw failure('COMPACT_EVIDENCE_REGISTRY_INVALID')
   const schema = structuredClone(compactAdviceSchema)
   schema.properties.claims.items.properties.evidence_ids.items = { type: 'string', enum: [...new Set(registry.map(e => e.id))] }
+  // Keep length enforcement in decodeCompactAdvice, not in the server's regex/length compiler.
+  const stripWireLengths = node => {
+    if (!node || typeof node !== 'object') return
+    delete node.maxLength
+    for (const value of Object.values(node)) if (value && typeof value === 'object') stripWireLengths(value)
+  }
+  stripWireLengths(schema)
   return schema
 }
 

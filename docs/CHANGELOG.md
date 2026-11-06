@@ -1,4 +1,5 @@
 # CHANGELOG
+- fix(vuda): remove wire-only length constraints, statically verify strict compact schemas and refresh request-specific evidence enums while preserving local validation.
 - fix(vuda): replace the rejected wire Evidence ID regex intersection with exact registry enums while retaining local validation; preserve Terra's HTTP schema error without retrying.
 - docs(vuda): record Terra's one-shot completed-text acceptance, persisted usage and restart evidence; prepare the separately approved structured-response stage.
 - feat(vuda): add configurable staged GPT delegate judgments with bounded canonical context, one-shot model consent, evidence checks and unsent contract-bound instructions; quarantine the failed Sol route.

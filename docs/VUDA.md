@@ -236,9 +236,9 @@ node scripts/vuda/cli.mjs delegate T-0002 '기존 Lead 보고의 근거 부족�
 
 2단계는 FAIL/BLOCKED다. SERVER_SCHEMA_COMPILE=FAIL, JSON·출력 스키마·ID 형식·근거 검증은 NOT_RUN, 오류 원본 보존·재시작은 PASS다. 사용량은 명시적 0이 아니라 응답에 미제공됐고 추정/실제 청구액 모두 UNKNOWN이다. 이번 예약 $0.03851625를 환불하지 않고 이전 예약과 합쳐 누적 $0.27893525를 유지했다. 기존 1단계 정상 텍스트 PASS는 보존한다. 1회 승인은 소진됐으며 재시도·모델 전환·3단계 호출은 하지 않았다.
 
-오프라인 최소 보완은 전송용 Evidence ID 항목만 정확한 이번 registry ID의 enum으로 생성하는 것이다. 기존 5필드·주장 최대 2개·UNKNOWN의 빈 ID 배열·로컬 ID 정규식/길이·TASK/SHA/시점·의미 검증은 유지한다. 전송 enum은 다른 ID 생성을 더 제한하며 로컬 검증을 대체하지 않는다. [공식 Structured Outputs](https://developers.openai.com/api/docs/guides/structured-outputs)가 지원하는 enum을 사용하고 빈/잘못된 registry는 호출 전에 거부한다. 실제 오류 본문 모의 재생·거부 후 재시작/중복 방지·허용 ID 집합·다른 TASK ID 거부를 포함한 관련 검사 128/128 MOCK PASS다. 수정안의 서버 컴파일 성공은 아직 미검증이다.
+오프라인 최소 보완은 전송용 Evidence ID를 정확한 이번 registry ID의 enum으로 생성하고 전송 스키마의 maxLength를 제거하는 것이다. 기존 5필드·주장 최대 2개·UNKNOWN의 빈 ID 배열·로컬 ID 정규식/길이·TASK/SHA/시점·의미 검증은 유지한다. 전송 enum은 다른 ID 생성을 더 제한하며 로컬 검증을 대체하지 않는다. [공식 Structured Outputs](https://developers.openai.com/api/docs/guides/structured-outputs)가 지원하는 enum을 사용하고 빈/잘못된 registry는 호출 전에 거부한다. 실제 오류 본문 모의 재생·거부 후 재시작/중복 방지·허용 ID 집합·다른 TASK ID 거부·최신 소스 버전의 ID 갱신을 포함한 관련 검사 130/130 MOCK PASS다. 최종 전송 스키마는 객체 2개 모두 additionalProperties=false 및 전체 필드를 required에 포함하며 enum 총 16개·속성/enum 문자열 총 657자로 1,000개/120,000자 한도 이내다. UNKNOWN은 유효하고 로컬 길이 초과는 계속 거부한다. 이는 정적 계약 검사이며 수정안의 서버 컴파일 성공은 아직 미검증이다.
 
-별도 재승인 후보 `VUDA-TERRA-STRUCTURED-20261107-02`는 같은 모델·none·출력 4,096·입력 상한 16,000을 유지한다. 수정 payload의 보수적 입력은 14,846, 최악 예약 $0.0390375이며 전체 입력 상한 기준 $0.04048다. 요청 상한 $0.05와 누적 일/월 상한 $0.32893525가 새 승인 대상이고 아직 호출하지 않았다. 유료 호출 0회의 보완 결과를 실제 2단계 PASS로 승격하지 않는다.
+별도 재승인 후보 `VUDA-TERRA-STRUCTURED-20261107-02`는 같은 모델·none·출력 4,096·입력 상한 16,000을 유지한다. 최종 수정 payload의 보수적 입력은 14,801, 최악 예약 $0.03898125이며 전체 입력 상한 기준 $0.04048다. 현재 예약 $0.27893525와 이전 한도 $0.290419 사이의 여유 $0.01148375로는 부족하다. 요청 상한 $0.05와 누적 일/월 상한 $0.32893525가 새 승인 대상이고 아직 호출하지 않았다. 유료 호출 0회의 보완 결과를 실제 2단계 PASS로 승격하지 않는다. 호출 직전 최신 정본으로 enum을 재생성하며 이 정적 스냅샷의 Git 근거 ID를 재사용하지 않는다. 2단계 완료·JSON·스키마·참조·보존의 실제 PASS 후에만 3단계의 기존 ANSWERED_UNVERIFIED 사례 판단을 별도 승인 대상으로 준비한다.
 
 ### 실제 재검증 및 공식 지원 대기
 
