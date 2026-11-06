@@ -52,6 +52,7 @@ export function BookDetailClient({
   const [supplementaryExpanded, setSupplementaryExpanded] = useState(false)
   const [previewSet, setPreviewSet] = useState<PublishedVocabSet | null>(null)
   const [pendingId, setPendingId] = useState<string | null>(null)
+  const [toggleError, setToggleError] = useState<{ setId: string; message: string } | null>(null)
   /**
    * 챕터 칩을 한 번에 몇 개까지 그릴 것인가.
    *
@@ -70,17 +71,25 @@ export function BookDetailClient({
     if (!isLoggedIn) return
     const wasSubscribed = localSubscribed.has(set.id)
     setPendingId(set.id)
+    setToggleError(null)
     startTransition(async () => {
-      const res = wasSubscribed ? await unsubscribeSet(set.id) : await subscribeSet(set.id)
-      if (res.ok) {
-        setLocalSubscribed((prev) => {
-          const next = new Set(prev)
-          if (wasSubscribed) next.delete(set.id)
-          else next.add(set.id)
-          return next
-        })
+      try {
+        const res = wasSubscribed ? await unsubscribeSet(set.id) : await subscribeSet(set.id)
+        if (res.ok) {
+          setLocalSubscribed((prev) => {
+            const next = new Set(prev)
+            if (wasSubscribed) next.delete(set.id)
+            else next.add(set.id)
+            return next
+          })
+        } else {
+          setToggleError({ setId: set.id, message: '단어장 변경 결과를 확인하지 못했어요. 다시 시도해 주세요.' })
+        }
+      } catch {
+        setToggleError({ setId: set.id, message: '단어장 변경 결과를 확인하지 못했어요. 다시 시도해 주세요.' })
+      } finally {
+        setPendingId(null)
       }
-      setPendingId(null)
     })
   }
 
@@ -193,7 +202,7 @@ export function BookDetailClient({
                   <button
                     key={set.id}
                     type="button"
-                    onClick={() => setPreviewSet(set)}
+                    onClick={() => { setToggleError(null); setPreviewSet(set) }}
                     className={`group relative flex flex-col items-start gap-1 rounded-[var(--r-md)] border p-3 text-left shadow-[var(--sh-sm)] transition-all hover:-translate-y-0.5 hover:border-[#D97706] hover:shadow-[var(--sh-md)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D97706] ${subscribed ? 'border-[color-mix(in_srgb,var(--success)_40%,transparent)] bg-[color-mix(in_srgb,var(--success-light)_40%,transparent)]' : 'border-[var(--bd)] bg-[var(--bg)]'}`}
                     aria-label={`Ch.${set.chapterIdx} — ${set.wordCount}단어 미리보기`}
                   >
@@ -271,7 +280,7 @@ export function BookDetailClient({
                 <button
                   key={set.id}
                   type="button"
-                  onClick={() => setPreviewSet(set)}
+                  onClick={() => { setToggleError(null); setPreviewSet(set) }}
                   className={`flex min-h-[44px] items-start gap-3 rounded-[var(--r-md)] border p-3 text-left shadow-[var(--sh-sm)] transition-all duration-[var(--dur-normal)] hover:-translate-y-0.5 hover:shadow-[var(--sh-md)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--p)] active:translate-y-0 ${
                     subscribed
                       ? 'border-[color-mix(in_srgb,var(--success)_40%,transparent)] bg-[color-mix(in_srgb,var(--success-light)_40%,transparent)]'
@@ -322,6 +331,7 @@ export function BookDetailClient({
         set={previewSet}
         isSubscribed={previewSet ? localSubscribed.has(previewSet.id) : false}
         isPending={previewSet ? pendingId === previewSet.id : false}
+        errorMessage={previewSet && toggleError?.setId === previewSet.id ? toggleError.message : null}
         onToggle={handleToggle}
         onClose={() => setPreviewSet(null)}
         fromPath={`/library/books/${bookId}?preview=1`}

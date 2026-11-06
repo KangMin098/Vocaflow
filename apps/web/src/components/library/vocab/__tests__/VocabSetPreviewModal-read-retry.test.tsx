@@ -13,8 +13,36 @@ import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest'
 
 vi.mock('@/lib/supabase/client', () => ({ createClient: vi.fn() }))
 vi.mock('@/components/game/CourseLauncher', () => ({ default: () => null }))
+vi.mock('@/components/ui/Dialog', () => ({ Dialog: ({ footer }: { footer?: React.ReactNode }) => <section role="dialog">{footer}</section> }))
 
-import { PreviewReadError, loadPreviewWords } from '../VocabSetPreviewModal'
+import { PreviewReadError, loadPreviewWords, VocabSetPreviewModal } from '../VocabSetPreviewModal'
+import type { PublishedVocabSet } from '@/lib/library/vocab/queries'
+
+describe('VocabSetPreviewModal subscription error display', () => {
+  const set = { id: 's1', title: 'Chapter words', category: 'themed', wordCount: 8 } as PublishedVocabSet
+  const draw = (extra: { errorMessage?: string | null; isPending?: boolean; isSubscribed?: boolean } = {}) => renderToString(
+    <VocabSetPreviewModal set={set} isSubscribed={false} isPending={false} onToggle={() => {}} onClose={() => {}} {...extra} />,
+  )
+  it.each([false, true])('shows a caller failure beside the enabled 44px action, subscribed=%s', (isSubscribed) => {
+    const html = draw({ errorMessage: '변경 결과를 확인하지 못했어요.', isSubscribed })
+    expect(html).toContain('role="dialog"')
+    expect(html).toContain('role="alert"')
+    expect(html).toContain('변경 결과를 확인하지 못했어요.')
+    expect(html).toContain(isSubscribed ? '구독 해지' : '내 단어장에 추가')
+    expect(html).toContain('min-h-[44px]')
+    expect(html).toContain('focus-visible:')
+    expect(html).not.toContain('disabled=""')
+  })
+  it('keeps the error visible while the existing retry action is pending', () => {
+    const html = draw({ errorMessage: '확인하지 못했어요.', isPending: true })
+    expect(html).toContain('role="alert"')
+    expect(html).toContain('disabled=""')
+  })
+  it('omitting the new prop produces the same controls as an explicitly empty error', () => {
+    expect(draw()).toBe(draw({ errorMessage: null }))
+    expect(draw()).not.toContain('role="alert"')
+  })
+})
 
 /** shared_words 질의 대역 — 호출 순서대로 결과를 돌려준다(체인 어디서 끝나도 thenable) */
 function scripted(results: Array<{ data: unknown; error: unknown } | 'throw'>) {

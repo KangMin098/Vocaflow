@@ -60,6 +60,8 @@ interface Props {
   set: PublishedVocabSet | null
   isSubscribed: boolean
   isPending: boolean
+  /** 선택한 세트의 구독 변경 실패 — 생략하면 기존 표시 유지. */
+  errorMessage?: string | null
   onToggle: (set: PublishedVocabSet) => void
   onClose: () => void
   /** 챕터 게임 launch 의 닫기 복귀 경로(?from) — 재사용처(/wordvault 등)가 지정. 기본 /library/vocab. */
@@ -192,6 +194,7 @@ export function VocabSetPreviewModal({
   set,
   isSubscribed,
   isPending,
+  errorMessage,
   onToggle,
   onClose,
   fromPath = '/library/vocab',
@@ -393,27 +396,19 @@ export function VocabSetPreviewModal({
           <button type="button" onClick={onClose} className={BTN.secondary}>
             닫기
           </button>
-          {isSubscribed ? (
+          <div className={errorMessage ? 'ml-auto flex min-w-0 flex-col items-end gap-2' : 'contents'}>
+            {errorMessage && <p key="error" role="alert" className="break-keep font-body text-[12px] text-[var(--error-ink)]">{errorMessage}</p>}
             <button
+              key="subscription"
               type="button"
               onClick={() => onToggle(set)}
               disabled={isPending}
-              className={`${BTN.soft} ml-auto`}
+              className={`${isSubscribed ? BTN.soft : BTN.primary} ml-auto`}
             >
-              {isPending ? <Loader2 size={14} className="animate-spin" aria-hidden /> : <Check size={14} aria-hidden />}
-              구독 해지
+              {isPending ? <Loader2 size={14} className="animate-spin" aria-hidden /> : isSubscribed ? <Check size={14} aria-hidden /> : <Plus size={14} aria-hidden />}
+              {isSubscribed ? '구독 해지' : '내 단어장에 추가'}
             </button>
-          ) : (
-            <button
-              type="button"
-              onClick={() => onToggle(set)}
-              disabled={isPending}
-              className={`${BTN.primary} ml-auto`}
-            >
-              {isPending ? <Loader2 size={14} className="animate-spin" aria-hidden /> : <Plus size={14} aria-hidden />}
-              내 단어장에 추가
-            </button>
-          )}
+          </div>
         </>
       }
     >
