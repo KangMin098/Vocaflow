@@ -1,4 +1,5 @@
 # CHANGELOG
+- feat(vuda): add evidence-bound Responses API advice with bounded local conversation, strict judgment validation and unsent Lead drafts; keep model advice separate from approval and execution.
 - feat(vuda): hand off an explicitly approved existing docs-only read task through the current Lead, with separate scope and repeated readiness checks.
 - fix(vuda): separate transport, protocol and independent-result validation; preserve malformed replies and resolve abbreviated Git commits without changing VFC records.
 - fix(vuda): prepare bounded Lead status handoffs from natural phrasing, reuse pending approvals, and clarify mixed instructions without sending.

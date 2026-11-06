@@ -137,6 +137,20 @@ MCP는 현재 **로컬 stdio 어댑터**이며 `vuda_ask`, `vuda_command`, `vuda
 
 기존 초안의 선택적 Responses API는 자연어 질문 해석과 미분류 의도·위험 제안에 사용한다. 기본은 비활성이다. 비용에 대한 명시적 사용자 승인 후 `VUDA_API_ENABLED=1`, `VUDA_API_SPEND_APPROVED=1`, `OPENAI_API_KEY`, `VUDA_MODEL`, `VUDA_API_DAILY_USD`, `VUDA_API_MONTHLY_USD`, `VUDA_API_INPUT_PER_MILLION`, `VUDA_API_OUTPUT_PER_MILLION`을 비공개 환경에 설정해야 켜진다. 키·예산·비용 동의가 없거나 API가 실패하면 API 기능만 BLOCKED이고 로컬 조회는 유지한다. 모델 해석은 확인된 사실과 구분하며 실행 승인으로 사용하지 않는다. 모델·단가는 공식 요금과 대조하고 구독과 API 과금을 혼동하지 않는다.
 
+### 개발 증거에 대한 GPT 자동 자문
+
+로컬 채팅에서 `/gpt T-0012 과거 QA 실패를 검토하고 허용된 다음 행동을 제안해줘` 또는 `GPT에게 T-0012 과거 QA 실패를 검토해줘`를 사용한다. 비대화형은 `node scripts/vuda/cli.mjs advise T-0012 "질문"`이며 `--preview`는 외부 호출·자문 상태 쓰기 없이 컨텍스트를 수집한다. 인자 없는 `advise`는 stdin JSON의 taskId/text/requestId/conversationId/preview를 받는다. 같은 requestId는 재시작 후에도 결과를 재사용하며 입력이 다르면 거부한다. 키는 채팅·명령 인자로 보내지 않는다. 로컬 PowerShell 환경이나 Git에서 제외된 `.env.vuda.local`에 위 설정을 직접 두고, 파일 방식은 `node --env-file=.env.vuda.local scripts/vuda/cli.mjs chat`으로 실행한다. 비밀값 파일은 출력·커밋하지 않는다. 설정만으로 비용에 대한 명시적 사용자 승인을 대체하지 않는다.
+
+기존 원자적 저장소의 consultations는 commands·approval·VFC와 독립된다. Responses API에 strict JSON Schema로 판단 유형, 근거, 권장 행동, 대상 실행자, 사용자 승인 필요 여부, 미확인 정보, 실행 금지 조건 및 근거 참조를 요구한다. 실제 VFC 계약·Git HEAD·정본 목표 발췌·원문 해시가 일치한 과거 QA 로그 한 건만 최소 컨텍스트로 전달한다. 후속 pass 기록은 원문 미조회로 표시한다. canonical verification/tests/**의 정확한 로그만 허용하며 해시 불일치·비밀값·경로 이탈·symlink/junction은 호출 전에 거부한다. 컨텍스트는 30,000자, 로그 발췌는 6,000자로 제한한다.
+
+대화 상태는 [공식 Responses API의 수동 메시지 관리](https://developers.openai.com/api/docs/guides/conversation-state)를 사용한다. 같은 로컬 사용자·TASK·conversationId의 최근 두 자문 질문/검증된 JSON 답변을 메시지로 다시 구성하고 매 호출에 최신 증거·지시를 넣는다. `store:false`로 요청하며 API의 reasoning item이나 웹 ChatGPT 세션을 이어가는 기능은 아니다. 서버 Conversations 객체와 previous_response_id는 사용하지 않는다. 로컬 재시작 복구는 기존 저장소가 담당한다. 불명확한 호출·중단 시 예약 비용을 유지하고 같은 대화에서 자동 재시도하지 않는다.
+
+응답 구조·참조·대상 owner를 검증하고 호출 후 계약·HEAD·상태·목표·증거 변화가 있으면 초안을 차단한다. 모델이 작업 재개를 권해도 COMPLETED는 REPORT_ONLY이며, 승인·공식 수용을 생성하지 않는다. 기존 TASK의 실행 준비 조건이 불명확하면 BLOCKED다. 전달 초안은 읽기 전용 증거 논의이며 모델 제안은 신뢰되지 않은 별도 필드다. 실제 Lead/Root/Claude 전송 함수가 연결되지 않아 초안으로 세션에 메시지를 보낼 수 없다. 추가 전송은 별도 정확한 승인·계약 확인 대상이다. 토큰·보수적 예약액·설정 단가 기반 추정 비용은 기존 usage에 기록하며 실제 청구 비용은 미확인(null)이다.
+
+2026-11-06 실제 환경에서 T-0012(COMPLETED)의 과거 실패 T-0012-R1-E01을 수집했다. 원문 SHA-256 `9028c2d75abf90d5960396b89dc726bbc4c89c4c095e7057548745243b6a0f3e`가 VFC 기록과 일치했다. preview와 로컬 GPT 질문은 실행됐지만 API 키·모델·예산·비용 승인 설정이 없어 외부 호출은 0회다. 실제 GPT 응답·전체 API E2E 성공을 뜻하지 않는다. 모의 HTTP 응답으로 증거 수집→엄격한 API 요청→응답→계약 제한→미전송 초안과 재시작·중복·비밀·경로 방어를 검증한다.
+
+T-0002 인계의 기존 turn은 완료됐고 실제 최종 회신은 status=blocked다. Lead가 공식 task start에서 BRANCH_MISMATCH(VFC branch=null, 직접 Git 조회는 지정 branch) 거부를 보고했다. VFC는 READY/run=null/증거 없음이다. 정식 ACK는 ACK_PENDING이며 실제 수신·계약 확인·차단 응답과 구별한다. DB 조회·보고서 작성·실행 ID는 없다. 재전송·세션 변경·게이트 우회는 하지 않았다.
+
 외부 전송은 제한된 사용자 입력과 TASK ID·상태뿐이다. 실행 전 보수적인 비용 예약을 잠금 하에 기록하고 일·월 상한을 넘으면 중단한다. 실패 시 예약을 환불하거나 재시도하지 않는다. 실제 입력·출력·추론·캐시 토큰을 `usage`에 기록하고 설정 단가로 추정 비용을 별도 기록한다. 이는 청구서 실측 금액이 아니며 단가 설정 오류·공급자 요금 변경까지 강제할 수 없다. 출력은 고정된 의도·TASK 제안에만 사용하고 사용자 승인이나 실행 근거로 쓰지 않는다.
 
 ## 로컬 대화에서 수용된 연결 근거 재사용

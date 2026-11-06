@@ -15,6 +15,7 @@ import { createLocalHistory } from './history.mjs'
 import { readReceipt, receiptCommand, assertNotTicketLocation } from './receipt.mjs'
 import { receiptIntegrity } from './integrity.mjs'
 import { createReadOnlyConversation } from './conversation.mjs'
+import { createAdviser, createAdviceContext } from './adviser.mjs'
 
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 const controlRoot = process.env.VUDA_CONTROL_ROOT || 'D:/workspace/Vocaflow-AI-Control'
@@ -53,10 +54,11 @@ const targetConfig = process.env.VUDA_LEAD_UUID || importedReceipt ? {
 const localHistory = targetConfig?.codeHome ? await createLocalHistory({ codeHome: targetConfig.codeHome }) : null
 if (process.env.VUDA_CODEX_BIN || localHistory) transport = await createCodexTransport({ controlRoot, repoRoot,
   executable: process.env.VUDA_CODEX_BIN || null, binding, targetConfig, localHistory, store, now })
-const { interpreter, apiStatus } = mode === 'collect-receipt'
+const { interpreter, apiStatus, responseClient } = mode === 'collect-receipt'
   ? { interpreter: null, apiStatus: { state: 'DISABLED' } } : configureInterpreter({ store, now })
 const core = readOnlyReceipt ? null : createCore({ store, evidence, now, transport, interpreter, apiStatus,
   readOnlyConversation: createReadOnlyConversation({ repoRoot, evidence }) })
+if (core) core.advise = createAdviser({ store, now, collectContext: createAdviceContext({ controlRoot, evidence }), responseClient, apiStatus })
 const reportError = error => ({ error: error.code || 'REQUEST_FAILED' })
 try {
   if (mode === 'collect-receipt') {
@@ -74,6 +76,9 @@ try {
       console.log(render({ kind: 'lead_collection', command: core.command(actor, importedReceipt.requestId) }))
     }
   }
+  else if (mode === 'advise') console.log(render(await core.advise(actor, words.length
+    ? { taskId: words[0], text: words.slice(1).filter(w => w !== '--preview').join(' '), preview: words.includes('--preview') }
+    : JSON.parse(fs.readFileSync(0, 'utf8')))))
   else if (mode === 'handoff') console.log(render(await core.prepareTaskHandoff(actor, JSON.parse(fs.readFileSync(0, 'utf8')))))
   else if (mode === 'lead-bind') {
     const { findAgentPid } = await import('../../agents/scripts/lock.mjs')

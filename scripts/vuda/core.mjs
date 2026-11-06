@@ -79,6 +79,7 @@ export function createCore({ store, evidence, now, transport = null, interpreter
     contract: command.contract, approval: command.approval, history: command.history, result: command.result, evidence: command.evidence,
     ...(command.requestId ? { requestId: command.requestId, sendAttempts: command.sendAttempts || 0, response: command.response, verifiedFacts: command.verifiedFacts,
       transportState: command.ackProof ? 'TRANSPORT_ACKED' : command.state,
+      ackState: command.ackProof ? 'ACK_RECEIVED' : 'ACK_PENDING',
       validation: command.validation || (command.response ? { state: 'ANSWERED_UNVERIFIED', defects: [
         ...(command.evidence?.result?.protocolVerified === false ? ['RESULT_MARKER_MISSING'] : []), 'INDEPENDENT_EVIDENCE_MISSING'], leadLookup: 'UNPROVEN' } : null) } : {}) })
   const step = (command, state, detail = {}) => {

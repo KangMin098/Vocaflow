@@ -2,6 +2,8 @@
 import { failure } from './store.mjs'
 
 export async function handleInput(core, actor, input) {
+  const gpt = /^\/gpt\s+(T-\d+)\s+([\s\S]+)$/i.exec(input.trim()) || /^(?:GPT|지피티)(?:에게|에)?\s+(T-\d+)\s+([\s\S]+)$/i.exec(input.trim())
+  if (gpt && core.advise) return core.advise(actor, { taskId: gpt[1].toUpperCase(), text: gpt[2] })
   const decide = async args => {
     const command = await core.decide(actor, args)
     return ['lead_status', 'task_handoff'].includes(command.intent) && command.state === 'QUEUED' ? core.dispatch(actor, command.id) : command
@@ -23,6 +25,14 @@ export async function handleInput(core, actor, input) {
 
 export function render(result) {
   if (Array.isArray(result)) return result.map(n => `${n.type}: ${n.text}\n${JSON.stringify(n.context)}`).join('\n') || '새 알림이 없습니다.'
+  if (result.kind === 'gpt_advice') return [
+    `GPT 자문 ${result.requestId} · ${result.state}${result.reason ? ` · ${result.reason}` : ''}`,
+    `${result.context.task.id} ${result.context.task.status} · Git ${result.context.head}`,
+    `과거 QA 실패 ${result.context.qa.ref} · SHA-256 ${result.context.qa.sha256} · 원문 해시 일치`,
+    ...(result.modelJudgment ? [`모델 판단(승인·수용 아님): ${JSON.stringify(result.modelJudgment)}`,
+      `계약·권한 판정: ${JSON.stringify(result.policy)}`, `Lead 전달 초안(미전송): ${JSON.stringify(result.leadInstructionDraft)}`] : []),
+    '추가 세션 전송·작업 실행·승인 생성: 없음. ChatGPT 웹 세션과 별개의 API 자문입니다.',
+  ].join('\n')
   if (result.kind === 'lead_request') return [
     `읽기 전용 Lead 상태 질의 계획 · Request ID ${result.command.requestId}`,
     `상태 ${result.command.state} · 전송 시도 ${result.command.sendAttempts}회${result.duplicate ? ' · 기존 요청 재사용' : ''}`,
@@ -60,6 +70,7 @@ export function render(result) {
       ...facts.tasks.map(t => `${t.id} ${t.status} · ${t.title}\n  ACK ${t.ack ? '기록 있음' : '미확인'} · 실행 ${t.started ? 'VFC 시작·프로세스 생존 확인' : '미확인'} · 통합 ${t.integrated ? t.commit : '미확인'}`),
       ...(facts.today ? ['오늘 Git main 이력(한국 시간):', ...facts.today.map(c => `${c.commit} ${c.subject}`)] : []),
       ...(result.command ? [`지시 ${result.command.id} · ${result.command.state} · ${result.command.reason || result.command.result || '실행 증거 대기'}`] : []),
+      ...(result.command?.ackState ? [`공식 ACK ${result.command.ackState} · 수신·응답·TASK 착수와 별도 판정`] : []),
       ...(result.command?.validation ? [`전달 ${result.command.transportState} · 검증 ${result.command.validation.state} · 결함 ${result.command.validation.defects.join(', ') || '없음'}`] : []),
       ...(result.command?.response ? [`실제 Lead 보고: ${result.command.response.summary}`,
         ...(result.command.verifiedFacts || []).map(f => `${f.task}: Lead ${f.status} / VFC ${f.authorityStatus || '미확인'} · ${f.verified ? '일치 검증' : '미검증·불일치'}`),
