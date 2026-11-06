@@ -167,6 +167,27 @@ T-0002 인계의 기존 turn은 완료됐고 실제 최종 회신은 status=bloc
 
 오프라인 자문 검증 21/21 MOCK PASS, 전체 VUDA 회귀 88/88, 설정 13/13 PASS를 확인한다. 근거 ID·다른 TASK·SHA·시점·내용 불일치·UNKNOWN·JSON/스키마 오류·원문 보존·저장 실패/재시작·개인정보 제거·30일 만료·중복 방지를 포함한다. 테스트의 실제 fetch는 금지하고 모의 fetch만 사용한다. 외부 추가 호출과 Lead 전송은 0회이며 실제 GPT 자문 E2E는 BLOCKED다.
 
+### 빈 출력·사용량 0 응답의 진단과 비용 경계
+
+`VUDA-GPT-T0012-COMPACT-20261106-03`의 보존 기록은 HTTP 200, Response ID `resp_001fe447660ea09b016aedcaa2523487d2b9f2c87876a70725`, API `incomplete/max_output_tokens`, 빈 추출 문자열, 명시적인 입력·출력·추론·캐시 토큰 0이다. 기존 구현은 native fetch의 `response.json()` 결과에서 일부 필드만 보관했으므로 SDK 객체나 HTTP 원본 보존으로 볼 수 없다. 전체 output 배열·HTTP 본문·서버가 반환한 reasoning 설정은 복구 불가다. 당시 코드가 요청한 effort는 low, mode는 미설정이나 실제 서버 적용값은 UNKNOWN이다. 최종 메시지가 원래 없었는지, 비가시적 토큰으로 한도를 소진했는지는 UNKNOWN이다. 내부 추론 소비를 원인으로 확정하지 않는다.
+
+확인된 결함은 캐시 사용량 null/누락을 0으로 처리한 점, 전체 응답·요청 설정의 출처 정보 누락, 0 비용 추정의 오해 가능성이다. 기존 입력·출력 총량에는 null을 0으로 바꾸는 코드가 없었고, 출력 추출기도 이미 모든 배열 위치를 순회했다. 이번 수정은 이를 고정 위치 오류로 설명하지 않는다.
+
+새 수집 순서는 HTTP 본문 읽기→JSON 파싱 결과·HTTP 상태·API 상태·사용량 관측·출력 항목 보존→각 단계 검증이다. `FETCH_HTTP_TEXT_PARSED`는 fetch가 디코딩한 본문이며 네트워크 패킷 원본이 아니다. `.json()`만 제공하는 transport는 `FETCHER_JSON_OBJECT_NOT_HTTP_RAW`로 구분한다. 인증 헤더를 저장하지 않고 x-request-id/content-type만 보관한다. 구성한 요청의 해시·모델·reasoning·상한·strict schema·service tier·캐시 TTL은 입력 원문 없이 기록한다. 본문은 비밀·개인정보·encrypted_content를 제거하고 최대 131,072자, output 항목은 65,536자까지 보관하며 생략·변형 여부를 표시한다. 기존 접근 제한·30일 보존·원자적 저장을 재사용한다.
+
+usage 자체와 각 토큰은 MISSING/NULL/ZERO/VALUE/INVALID로 구분한다. 누락된 토큰을 채우지 않는다. 총량 미확인, 전체 0, 캐시 내역 미확인·충돌은 비용 UNKNOWN, estimatedUsd=null, billingActualUsd=null이며 예약액을 유지한다. 과거 0 비용 기록은 변조하지 않고 조회 시 costAssessment에 UNKNOWN과 기존 추정값을 함께 표시한다. 최종 출력은 모든 위치의 assistant 최종 message에서 문자열 output_text만 추출한다. reasoning/tool/commentary/refusal은 최종 답변으로 사용하지 않는다. 최종 텍스트가 없으면 근거 검증과 초안 생성을 차단하며 부분 JSON을 복구하지 않는다.
+
+실제 실패의 보존된 선택 필드만 임시 저장소에서 재생했고, 원래 없던 output 배열이나 HTTP 본문을 재구성하지 않았다. OUTPUT_TRUNCATED·사용량 ZERO·비용 UNKNOWN·재시작 후 UNKNOWN을 확인했다. 정상·오류 transport를 포함한 자문 테스트 43/43 MOCK PASS, 전체 관련 VUDA 110/110, 설정 13/13 PASS다. 추가 외부 모델 호출·응답 API 조회·Lead 전송은 0회이며 실제 자문 E2E는 BLOCKED다.
+
+다음 호출 후보는 모두 gpt-6.1-sol의 low와 동일한 compact-v2 5필드·주장 최대 2개를 유지한다. [공식 모델 문서](https://developers.openai.com/api/docs/models/gpt-6.1-sol)의 standard 단가(백만 토큰당 입력 $2, 캐시 읽기 $0.10, 30분 쓰기 $2.50, 12시간 쓰기 $5, 출력 $10)를 사용한다. 입력 상한 15,000은 보수적 예약 기준이며 현재 증거 입력의 계산값은 14,457이다. 상한은 캐시 할인에 의존하지 않고 입력 전부가 쓰기 과금될 경우를 포함한다.
+
+| 후보 | effort / 출력 상한 | 입력 15,000·30분 쓰기 최악 비용 | 12시간 쓰기 최악 비용 | 판단 |
+|---|---|---|---|---|
+| A | low / 2,048 | $0.05798 | $0.09548 | 기본값 유지, 실제 빈 출력 실패가 있었음 |
+| B | low / 4,096 | $0.07846 | $0.11596 | standard·30분 TTL 명시와 입력 상한 준수 조건에서만 권장 |
+
+두 상한과 strict Structured Outputs는 공식 지원 범위다. [reasoning 문서](https://developers.openai.com/api/docs/guides/reasoning)에 따라 출력 상한은 비가시적 추론·형식 토큰도 포함하므로 B는 완료 여유를 늘리지만 실제 성공이나 판단 품질 향상을 입증하지 않는다. 두 후보 모두 low이므로 effort 변경에 의한 상대 품질 저하는 없으나 복잡한 판단의 정확성을 보장하지 않는다. 기본값은 A이며 B는 명시적 새 승인 후에만 선택한다. 이전 승인은 모두 소진됐다. 새 1회 호출은 입력·단가·일/월 기존 예약액·$0.10 한도를 다시 확인하고 재시도 없이 수행해야 한다. 12시간 TTL에서 B는 한도 초과로 거부한다.
+
 ### 2,048토큰 내 compact-v2 자문
 
 2차 실제 호출 `VUDA-GPT-T0012-RECHECK-20261106-02`은 API_PASS/PERSIST_PASS, FORMAT_PASS=FAIL, GROUNDING_PASS=NOT_RUN, ADVICE_VERIFIED=NOT_ACCEPTED였다. 입력 3,883·출력 2,048·추론 0토큰, 추정 $0.030186(청구 실액 UNKNOWN)이다. status=incomplete, incomplete_reason=max_output_tokens이며 근거 실패로 분류하지 않는다. 보존된 4,556자 원문은 SHA-256 `fd78761f8d85e5a19992a8baab0f85775ae9087091245528f49ea13b543b0bbb`로 유지한다. 긴 grounds/unknowns/executionForbiddenWhen과 반복 메타데이터 뒤 9번째 주장 도중 끊겼고 기존 스키마는 최대 20개를 허용했다. 원문을 닫거나 복구해 정상 JSON으로 만들지 않는다.

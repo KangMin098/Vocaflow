@@ -1,4 +1,5 @@
 # CHANGELOG
+- fix(vuda): preserve response transport and output diagnostics, distinguish zero/null/missing usage and unknown costs, and block absent final answers without paid retries.
 - fix(vuda): cap compact GPT advice at two core claims, preserve evidence-bound validation and distinguish token truncation from format or grounding failures without retrying paid calls.
 - fix(vuda): persist redacted GPT response diagnostics before validation, bind claims to versioned evidence IDs and separate supported, unsupported, unknown and contradicted claims; preserve spent API consent.
 - feat(vuda): add evidence-bound Responses API advice with bounded local conversation, strict judgment validation and unsent Lead drafts; keep model advice separate from approval and execution.

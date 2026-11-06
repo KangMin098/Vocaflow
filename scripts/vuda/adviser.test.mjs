@@ -12,7 +12,7 @@ import { configureInterpreter } from './interpreter.mjs'
 import { handleInput } from './adapters.mjs'
 import { evidenceRegistry, checkClaims, compactAdviceSchema, compactOutputBytes, decodeCompactAdvice } from './advice-validation.mjs'
 import { readAdviceDiagnostic, diagnosticRetentionMs } from './advice-diagnostics.mjs'
-import { createResponseClient } from './interpreter.mjs'
+import { createResponseClient, observeResponseUsage, extractResponseOutput } from './interpreter.mjs'
 import { findSecrets } from '../../agents/scripts/lib.mjs'
 
 let networkFetch
@@ -383,10 +383,15 @@ function compactFixture(t) {
     const output = structuredClone(wire)
     for (const c of output.claims) c.evidence_ids = c.evidence_ids.map(id => id === '$VFC' ? registry.find(e => e.source === 'VFC TASK_QUEUE').id : id === '$QA' ? registry.find(e => e.version === 'T-0012-R1-E01').id : id)
     simulation.beforeReturn?.()
-    return { ok: true, json: async () => ({ id: 'resp_compact_mock', model: 'gpt-6.1-sol', status: simulation.status,
+    let data = { id: 'resp_compact_mock', model: 'gpt-6.1-sol', status: simulation.status,
       incomplete_details: simulation.reason ? { reason: simulation.reason } : null,
       usage: { input_tokens: 100, output_tokens: simulation.status === 'incomplete' ? 2048 : 300 },
-      output: [{ type: 'message', content: [{ type: 'output_text', text: simulation.raw ?? JSON.stringify(output) }] }] }) }
+      output: [{ type: 'message', content: [{ type: 'output_text', text: simulation.raw ?? JSON.stringify(output) }] }] }
+    if (simulation.bodyFactory) data = simulation.bodyFactory(data)
+    if (simulation.httpText || simulation.rawHttp !== undefined) return { ok: (simulation.httpStatus || 200) < 400, status: simulation.httpStatus || 200,
+      headers: { get: name => { assert.ok(['x-request-id', 'content-type'].includes(name)); return name === 'x-request-id' ? 'req_mock' : 'application/json' } },
+      text: async () => { if (simulation.readError) throw Error('mock body read failed'); return simulation.rawHttp ?? JSON.stringify(data) } }
+    return { ok: true, json: async () => data }
   } })
   const options = { ...f.options, ...configured, responseContract: 'compact-v2' }
   return { ...f, wire, simulation, calls, options, advise: createAdviser(options) }
@@ -491,4 +496,187 @@ test('MOCK compact grounding is not PASS when authoritative HEAD changes during 
   assert.equal(result.classification.grounding, 'UNKNOWN')
   assert.equal(result.leadInstructionDraft, null)
   assert.equal(result.policy.action, 'BLOCKED')
+})
+
+for (const [name, usage, expectedPresence, fieldKind] of [
+  ['explicit zeros', { input_tokens: 0, output_tokens: 0, input_tokens_details: { cached_tokens: 0, cache_write_tokens: 0 }, output_tokens_details: { reasoning_tokens: 0 } }, 'OBJECT', 'ZERO'],
+  ['null usage', null, 'NULL', 'MISSING'],
+  ['missing usage', undefined, 'MISSING', 'MISSING'],
+  ['null token fields', { input_tokens: null, output_tokens: null, output_tokens_details: { reasoning_tokens: null } }, 'OBJECT', 'NULL'],
+]) test(`MOCK incomplete plus ${name}: HTTP body, original values and UNKNOWN cost survive restart`, async t => {
+  const f = compactFixture(t)
+  f.simulation.httpText = true
+  f.simulation.bodyFactory = data => {
+    data.status = 'incomplete'; data.incomplete_details = { reason: 'max_output_tokens' }; data.output = []
+    if (usage === undefined) delete data.usage; else data.usage = usage
+    return data
+  }
+  await assert.rejects(f.advise(actor, question), { code: 'OUTPUT_TRUNCATED' })
+  const restarted = createStore(path.join(f.directory, 'vuda'))
+  const d = readAdviceDiagnostic({ store: restarted, actor, requestId: question.requestId, now: f.now }).diagnostic
+  assert.equal(d.transport.source, 'FETCH_HTTP_TEXT_PARSED')
+  assert.equal(d.transport.httpStatus, 200)
+  assert.equal(d.responseStatus, 'incomplete')
+  assert.equal(d.incompleteReason, 'max_output_tokens')
+  assert.deepEqual(d.outputItems, [])
+  assert.equal(d.extraction.presence, 'ARRAY')
+  assert.equal(d.usageObservation.presence, expectedPresence)
+  assert.equal(d.usageObservation.fields.input.kind, fieldKind)
+  assert.equal(d.estimatedUsd, null)
+  assert.equal(d.billingActualUsd, null)
+  const raw = JSON.parse(d.transport.rawBody)
+  assert.equal(Object.hasOwn(raw, 'usage'), usage !== undefined)
+  if (usage !== undefined) assert.deepEqual(raw.usage, usage)
+  assert.equal(sha(d.transport.rawBody), d.transport.rawBodySha256)
+  assert.deepEqual(d.requestSettings.reasoning, { effort: 'low' })
+  assert.equal(d.requestSettings.reasoningModePresence, 'MISSING')
+  assert.equal(d.requestSettings.maxOutputTokens, 2048)
+  assert.equal(d.requestSettings.textFormat.name, 'vuda_compact_advice_v2')
+  const recorded = restarted.read().usage[0]
+  assert.equal(recorded.state, 'USAGE_UNKNOWN')
+  assert.equal(recorded.inputTokens, fieldKind === 'ZERO' ? 0 : null)
+  assert.equal(recorded.estimatedUsd, null)
+  assert.ok(recorded.reservedUsd > 0)
+  const duplicate = await createAdviser({ ...f.options, store: restarted })(actor, question)
+  assert.equal(duplicate.state, 'UNKNOWN')
+  assert.equal(duplicate.executionAuthorized, false)
+  assert.equal(f.calls.length, 1)
+})
+
+test('MOCK all output positions are inspected; reasoning, calls and commentary never become final JSON', async t => {
+  const f = compactFixture(t)
+  f.simulation.httpText = true
+  f.simulation.bodyFactory = data => {
+    const final = { ...data.output[0], role: 'assistant', phase: 'final_answer' }
+    data.output = [{ type: 'reasoning', summary: [{ type: 'summary_text', text: '{"not":"final"}' }] },
+      { type: 'function_call', name: 'untrusted' }, { type: 'message', role: 'assistant', phase: 'commentary', content: [{ type: 'output_text', text: 'not final' }] }, final]
+    return data
+  }
+  const result = await f.advise(actor, question)
+  assert.equal(result.classification.grounding, 'GROUNDING_PASS')
+  assert.equal(result.executionAuthorized, false)
+  const d = f.store.read().consultations[0].diagnostic
+  assert.deepEqual(d.extraction.itemTypes, ['reasoning', 'function_call', 'message', 'message'])
+  assert.equal(d.extraction.finalMessageCount, 1)
+  assert.equal(d.outputItems.length, 4)
+  assert.deepEqual(JSON.parse(d.output), result.wireJudgment)
+})
+
+for (const [name, output, expectedCode] of [
+  ['reasoning only', [{ type: 'reasoning', encrypted_content: 'private-reasoning-cipher', summary: [{ type: 'summary_text', text: '{}' }] }], 'API_FINAL_TEXT_MISSING'],
+  ['empty array', [], 'API_FINAL_TEXT_MISSING'],
+  ['null output', null, 'API_OUTPUT_SHAPE_INVALID'],
+  ['nonstring final text', [{ type: 'message', content: [{ type: 'output_text', text: { value: '{}' } }] }], 'API_OUTPUT_SHAPE_INVALID'],
+  ['refusal', [{ type: 'message', content: [{ type: 'refusal', refusal: 'No response' }] }], 'API_MODEL_REFUSAL'],
+]) test(`MOCK ${name}: preserve original item shape and block JSON/grounding without coercion`, async t => {
+  const f = compactFixture(t)
+  f.simulation.httpText = true
+  f.simulation.bodyFactory = data => ({ ...data, output })
+  await assert.rejects(f.advise(actor, question), { code: expectedCode })
+  const d = f.store.read().consultations[0].diagnostic
+  assert.equal(d.validation.stage, 'OUTPUT')
+  assert.equal(d.validation.category, 'ADVICE_UNVERIFIED')
+  assert.equal(d.validation.failureCode, expectedCode)
+  assert.equal(d.validation.claims, undefined)
+  assert.ok(!JSON.stringify(f.store.read()).includes('private-reasoning-cipher'))
+  assert.equal(f.store.read().commands.length, 0)
+  assert.equal(f.calls.length, 1)
+})
+
+test('MOCK usage observers keep cache/reasoning null and missing distinct, never infer free billing', () => {
+  const price = { inputPerMillion: 2, outputPerMillion: 10, cachedInputPerMillion: 0.1, cacheWritePerMillion: 2.5 }
+  const data = { usage: { input_tokens: 100, output_tokens: 10, input_tokens_details: { cached_tokens: null }, output_tokens_details: { reasoning_tokens: null } } }
+  const observed = observeResponseUsage(data, price)
+  assert.equal(observed.fields.cached.kind, 'NULL')
+  assert.equal(observed.fields.cacheWrite.kind, 'MISSING')
+  assert.equal(observed.fields.reasoning.kind, 'NULL')
+  assert.equal(observed.estimatedUsd, null)
+  assert.equal(observed.costReason, 'CACHE_BREAKDOWN_UNKNOWN')
+  const invalid = observeResponseUsage({ usage: { input_tokens: 'password=private-usage', output_tokens: 1 } }, price)
+  assert.equal(invalid.fields.input.kind, 'INVALID')
+  assert.ok(!JSON.stringify(invalid).includes('private-usage'))
+  assert.equal(observeResponseUsage({ usage: 0 }, price).presence, 'INVALID')
+  assert.equal(extractResponseOutput({ output_text: '{}' }).sdkOutputTextPresent, true)
+  assert.equal(extractResponseOutput({ output_text: '{}' }).text, '')
+})
+
+test('MOCK HTTP and body parse failures are preserved before failure, with safe provenance and no credentials', async t => {
+  const f = compactFixture(t)
+  f.simulation.httpText = true
+  f.simulation.httpStatus = 500
+  f.simulation.bodyFactory = data => ({ ...data, status: 'failed', error: { message: 'password=private-response-value' } })
+  await assert.rejects(f.advise(actor, question), { code: 'API_HTTP_ERROR' })
+  const d = f.store.read().consultations[0].diagnostic
+  assert.equal(d.transport.httpStatus, 500)
+  assert.equal(d.responseStatus, 'failed')
+  assert.equal(d.validation.stage, 'HTTP')
+  assert.equal(d.transport.rawBodyRedacted, true)
+  assert.ok(!JSON.stringify(f.store.read()).includes('private-response-value'))
+  assert.equal(findSecrets(JSON.stringify(f.store.read())).length, 0)
+  const g = compactFixture(t)
+  g.simulation.rawHttp = '{broken HTTP body'
+  await assert.rejects(g.advise(actor, question), { code: 'API_RESPONSE_JSON_INVALID' })
+  const saved = g.store.read().consultations[0].diagnostic
+  assert.equal(saved.transport.rawBody, '{broken HTTP body')
+  assert.equal(saved.transport.parseError, 'API_RESPONSE_JSON_INVALID')
+  assert.equal(saved.validation.stage, 'RESPONSE_PARSE')
+  assert.equal(saved.estimatedUsd, null)
+})
+
+test('MOCK constructed request settings survive transport failure without inventing a response', async t => {
+  const f = fixture(t)
+  const client = createResponseClient({ store: f.store, now: f.now, config: { apiKey: 'test-only', model: 'gpt-6.1-sol', dailyUsd: 1, monthlyUsd: 1, inputPerMillion: 2, outputPerMillion: 10 },
+    fetcher: async () => { throw Error('offline network failure') } })
+  await assert.rejects(client({ input: 'test', instructions: 'test', reasoningEffort: 'low', maxOutputTokens: 4096 }), { code: 'API_OUTCOME_UNKNOWN' })
+  const record = f.store.read().usage[0]
+  assert.equal(record.state, 'UNKNOWN')
+  assert.equal(record.requestSettings.maxOutputTokens, 4096)
+  assert.equal(record.requestSettings.reasoning.effort, 'low')
+  assert.equal(record.requestSettings.reasoningModePresence, 'MISSING')
+  assert.ok(!JSON.stringify(record).includes('test-only'))
+})
+
+test('MOCK A/B output budgets keep the same compact contract and low effort; B reserves extra tokens before calling', async t => {
+  const a = compactFixture(t), b = compactFixture(t)
+  await a.advise(actor, question)
+  await createAdviser({ ...b.options, maxOutputTokens: 4096 })(actor, question)
+  assert.equal(a.calls[0].max_output_tokens, 2048)
+  assert.equal(b.calls[0].max_output_tokens, 4096)
+  assert.equal(b.calls[0].service_tier, 'default')
+  assert.deepEqual(b.calls[0].prompt_cache_options, { ttl: '30m' })
+  assert.deepEqual(a.calls[0].reasoning, { effort: 'low' })
+  assert.deepEqual(a.calls[0].reasoning, b.calls[0].reasoning)
+  assert.deepEqual(a.calls[0].text.format, b.calls[0].text.format)
+  assert.equal(b.calls[0].text.format.schema.properties.claims.maxItems, 2)
+  const extra = 2048 * b.store.read().usage[0].priceBasis.outputPerMillion / 1e6
+  assert.ok(Math.abs(b.store.read().usage[0].reservedUsd - a.store.read().usage[0].reservedUsd - extra) < 1e-9)
+  assert.equal(a.store.read().commands.length, 0)
+  assert.equal(b.store.read().commands.length, 0)
+})
+
+test('MOCK body-read failure retains HTTP metadata and does not fabricate a response body or usage', async t => {
+  const f = compactFixture(t)
+  f.simulation.httpText = true; f.simulation.readError = true
+  await assert.rejects(f.advise(actor, question), { code: 'API_RESPONSE_BODY_READ_FAILED' })
+  const d = f.store.read().consultations[0].diagnostic
+  assert.equal(d.transport.httpStatus, 200)
+  assert.equal(d.transport.rawBody, null)
+  assert.equal(d.usageObservation.presence, 'MISSING')
+  assert.equal(d.estimatedUsd, null)
+  assert.equal(d.validation.stage, 'RESPONSE_PARSE')
+})
+
+test('MOCK legacy zero estimate is flagged UNKNOWN on inspection without rewriting retained evidence', async t => {
+  const f = compactFixture(t)
+  await f.advise(actor, question)
+  f.store.update(state => {
+    const d = state.consultations[0].diagnostic
+    delete d.usageObservation; d.usage = { input_tokens: 0, output_tokens: 0 }; d.estimatedUsd = 0
+  })
+  const before = JSON.stringify(f.store.read())
+  const inspected = readAdviceDiagnostic({ store: f.store, actor, requestId: question.requestId, now: f.now })
+  assert.equal(inspected.diagnostic.estimatedUsd, 0)
+  assert.equal(inspected.costAssessment.estimatedUsd, null)
+  assert.equal(inspected.costAssessment.state, 'UNKNOWN')
+  assert.equal(JSON.stringify(f.store.read()), before)
 })

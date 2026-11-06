@@ -1,7 +1,52 @@
 // scripts/vuda/interpreter.mjs
-import { randomUUID } from 'node:crypto'
+import { randomUUID, createHash } from 'node:crypto'
 import { failure } from './store.mjs'
 import { incompleteAdvice } from './advice-validation.mjs'
+import { redactDiagnostic } from './advice-diagnostics.mjs'
+
+const own = (object, key) => object != null && typeof object === 'object' && Object.hasOwn(object, key)
+const integer = n => Number.isSafeInteger(n) && n >= 0
+const observation = (object, key) => !own(object, key) ? { kind: 'MISSING' } : object[key] === null ? { kind: 'NULL', value: null } :
+  integer(object[key]) ? { kind: object[key] === 0 ? 'ZERO' : 'VALUE', value: object[key] } : { kind: 'INVALID', valueType: typeof object[key] }
+
+export function observeResponseUsage(data, prices) {
+  const usage = data?.usage
+  const fields = { input: observation(usage, 'input_tokens'), output: observation(usage, 'output_tokens'),
+    reasoning: observation(usage?.output_tokens_details, 'reasoning_tokens'), cached: observation(usage?.input_tokens_details, 'cached_tokens'),
+    cacheWrite: observation(usage?.input_tokens_details, 'cache_write_tokens') }
+  const measured = integer(usage?.input_tokens) && integer(usage?.output_tokens)
+  const cacheKnown = integer(fields.cached.value) && integer(fields.cacheWrite.value) && measured && fields.cached.value + fields.cacheWrite.value <= usage.input_tokens
+  const zeroReported = measured && usage.input_tokens === 0 && usage.output_tokens === 0
+  const reason = !measured ? 'TOTAL_TOKEN_USAGE_UNKNOWN' : zeroReported ? 'ZERO_USAGE_REQUIRES_RECONCILIATION' : !cacheKnown ? 'CACHE_BREAKDOWN_UNKNOWN' :
+    integer(fields.reasoning.value) && fields.reasoning.value > usage.output_tokens ? 'REASONING_COUNT_INVALID' : null
+  return { presence: !own(data, 'usage') ? 'MISSING' : usage === null ? 'NULL' : typeof usage === 'object' && !Array.isArray(usage) ? 'OBJECT' : 'INVALID',
+    fields, measured, costState: reason ? 'UNKNOWN' : 'ESTIMATED', costReason: reason,
+    estimatedUsd: reason ? null : ((usage.input_tokens - fields.cached.value - fields.cacheWrite.value) * prices.inputPerMillion +
+      fields.cached.value * prices.cachedInputPerMillion + fields.cacheWrite.value * prices.cacheWritePerMillion + usage.output_tokens * prices.outputPerMillion) / 1e6 }
+}
+
+/** Inspect every item; reasoning/tool/refusal content is never promoted to an assistant's final answer. */
+export function extractResponseOutput(data) {
+  const items = data?.output
+  const extracted = { presence: !own(data, 'output') ? 'MISSING' : items === null ? 'NULL' : Array.isArray(items) ? 'ARRAY' : 'INVALID',
+    itemTypes: [], finalMessageCount: 0, refusal: false, invalidShape: false, textSource: 'RESPONSE_OUTPUT_ITEMS' }
+  const messages = []
+  if (Array.isArray(items)) for (const item of items) {
+    extracted.itemTypes.push(typeof item?.type === 'string' ? item.type : 'UNKNOWN')
+    if (item?.type !== 'message' || item.role && item.role !== 'assistant' || item.phase && item.phase !== 'final_answer') continue
+    if (!Array.isArray(item.content)) { extracted.invalidShape = true; continue }
+    const parts = []
+    for (const part of item.content) {
+      if (part?.type === 'refusal') extracted.refusal = true
+      if (part?.type !== 'output_text') continue
+      if (typeof part.text !== 'string') { extracted.invalidShape = true; continue }
+      parts.push(part.text)
+    }
+    if (parts.length) { messages.push(parts.join('')); extracted.finalMessageCount++ }
+  }
+  // Preserve unsupported SDK convenience fields in the transport body; do not guess that they are a final answer.
+  return { ...extracted, text: messages.join('\n'), sdkOutputTextPresent: own(data, 'output_text') }
+}
 
 /** Optional Responses API interpretation. Fixed reservation ceilings survive timeout/restart. No retries. */
 export function createResponseClient({ store, now, config, fetcher = fetch }) {
@@ -14,53 +59,70 @@ export function createResponseClient({ store, now, config, fetcher = fetch }) {
     const reservation = ((Buffer.byteLength(JSON.stringify({ input, instructions, format })) + 2048) * Math.max(inputPerMillion, cacheWritePerMillion) + maxOutputTokens * outputPerMillion) / 1e6
     const at = now()
     const id = randomUUID()
+    const body = { model, instructions, input, max_output_tokens: maxOutputTokens, store: false, text: { format }, service_tier: 'default',
+      ...(/^gpt-6/.test(model) ? { prompt_cache_options: { ttl: '30m' } } : {}),
+      ...(reasoningEffort && /^gpt-6/.test(model) ? { reasoning: { effort: reasoningEffort } } : {}) }
+    const requestSettings = { source: 'AS_CONSTRUCTED_BY_CLIENT_BEFORE_FETCHER', model, maxOutputTokens, reasoning: body.reasoning || null, reasoningPresence: own(body, 'reasoning') ? 'SET' : 'MISSING',
+      reasoningModePresence: own(body.reasoning, 'mode') ? 'SET' : 'MISSING', textFormat: format, store: false,
+      serviceTier: body.service_tier, promptCacheOptions: body.prompt_cache_options || null,
+      bodySha256: createHash('sha256').update(JSON.stringify(body)).digest('hex') }
     store.update(state => {
       const sum = prefix => state.usage.filter(u => u.at.startsWith(prefix)).reduce((total, u) => total + u.reservedUsd, 0)
       if (sum(at.slice(0, 10)) + reservation > dailyUsd || sum(at.slice(0, 7)) + reservation > monthlyUsd) throw failure('API_BUDGET_EXCEEDED')
-      state.usage.push({ id, at, model, reservedUsd: reservation, state: 'RESERVED' })
+      state.usage.push({ id, at, model, reservedUsd: reservation, state: 'RESERVED', requestSettings: redactDiagnostic(requestSettings) })
     })
-    let data
+    let response, data, rawBody = null, source, parseError = null
     try {
-      const response = await fetcher('https://api.openai.com/v1/responses', { method: 'POST', headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json' },
-        body: JSON.stringify({ model, instructions, input, max_output_tokens: maxOutputTokens, store: false, text: { format },
-          ...(reasoningEffort && /^gpt-6/.test(model) ? { reasoning: { effort: reasoningEffort } } : {}) }), signal: AbortSignal.timeout(20000) })
-      if (!response.ok) throw failure('API_REQUEST_FAILED')
-      data = await response.json()
+      response = await fetcher('https://api.openai.com/v1/responses', { method: 'POST', headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json' },
+        body: JSON.stringify(body), signal: AbortSignal.timeout(20000) })
     } catch {
       // Unknown billing is retained at its ceiling; do not refund or automatically retry.
       store.update(state => { state.usage.find(u => u.id === id).state = 'UNKNOWN' })
       throw failure('API_OUTCOME_UNKNOWN')
     }
-    const usage = data.usage
-    const cached = usage?.input_tokens_details?.cached_tokens ?? 0
-    const writes = usage?.input_tokens_details?.cache_write_tokens ?? 0
-    const valid = [usage?.input_tokens, usage?.output_tokens, cached, writes].every(n => Number.isSafeInteger(n) && n >= 0) && cached + writes <= usage.input_tokens
-    const estimatedUsd = valid ? ((usage.input_tokens - cached - writes) * inputPerMillion + cached * cachedInputPerMillion + writes * cacheWritePerMillion + usage.output_tokens * outputPerMillion) / 1e6 : null
-    const output = (data.output || []).filter(item => item.type === 'message').flatMap(item => item.content || []).filter(part => part.type === 'output_text').map(part => part.text).join('')
-    const receipt = { output, responseId: data.id || null, model: data.model || null, responseStatus: data.status || null,
-      incompleteReason: data.incomplete_details?.reason || null,
-      receivedAt: now(), usageId: id, usage: usage || null, estimatedUsd, billingActualUsd: null,
-      priceBasis: { inputPerMillion, outputPerMillion, cachedInputPerMillion, cacheWritePerMillion } }
+    try {
+      if (typeof response.text === 'function') {
+        source = 'FETCH_HTTP_TEXT_PARSED'; rawBody = await response.text()
+        try { data = JSON.parse(rawBody) } catch { parseError = 'API_RESPONSE_JSON_INVALID' }
+      } else { source = 'FETCHER_JSON_OBJECT_NOT_HTTP_RAW'; data = await response.json() }
+    } catch { parseError = 'API_RESPONSE_BODY_READ_FAILED' }
+    if (!parseError && (!data || typeof data !== 'object' || Array.isArray(data))) parseError = 'API_RESPONSE_SHAPE_INVALID'
+    const priceBasis = { inputPerMillion, outputPerMillion, cachedInputPerMillion, cacheWritePerMillion }
+    const usageObservation = observeResponseUsage(data, priceBasis)
+    const extraction = extractResponseOutput(data)
+    const usage = own(data, 'usage') ? data.usage : null
+    const receipt = { output: extraction.text, responseId: data?.id || null, model: data?.model || null, responseStatus: data?.status || null,
+      incompleteReason: data?.incomplete_details?.reason || null,
+      receivedAt: now(), usageId: id, usage, usageObservation, estimatedUsd: usageObservation.estimatedUsd, billingActualUsd: null, priceBasis,
+      requestSettings, responseReasoning: data?.reasoning || null, extraction,
+      transport: { source, httpStatus: response.status ?? null, httpOk: response.ok === true,
+        requestId: response.headers?.get?.('x-request-id') || null, contentType: response.headers?.get?.('content-type') || null,
+        parseError, rawBody, rawBodySha256: rawBody === null ? null : createHash('sha256').update(rawBody).digest('hex'),
+        parsedBody: rawBody === null ? data ?? null : null }, outputItems: own(data, 'output') ? data.output : null }
     // Durably hand off the response before any status, JSON, reference or semantic validation.
     if (onReceived) await onReceived(receipt)
     store.update(state => {
       const item = state.usage.find(u => u.id === id)
-      item.state = valid ? 'MEASURED' : 'USAGE_UNKNOWN'
-      if (valid) {
-        item.inputTokens = usage.input_tokens
-        item.outputTokens = usage.output_tokens
-        item.reasoningTokens = usage.output_tokens_details?.reasoning_tokens ?? null
-        item.cachedInputTokens = usage.input_tokens_details?.cached_tokens ?? null
-        item.cacheWriteTokens = writes
-        item.estimatedUsd = estimatedUsd
-        item.billingActualUsd = null
-        item.priceBasis = receipt.priceBasis
-        // Keep the larger reservation, including when a configured price/model estimate was too small.
-        item.reservedUsd = Math.max(item.reservedUsd, item.estimatedUsd)
-      }
+      item.state = usageObservation.costState === 'ESTIMATED' ? 'MEASURED' : 'USAGE_UNKNOWN'
+      item.usageObservation = usageObservation
+      item.inputTokens = integer(usage?.input_tokens) ? usage.input_tokens : null
+      item.outputTokens = integer(usage?.output_tokens) ? usage.output_tokens : null
+      item.reasoningTokens = integer(usageObservation.fields.reasoning.value) ? usageObservation.fields.reasoning.value : null
+      item.cachedInputTokens = integer(usageObservation.fields.cached.value) ? usageObservation.fields.cached.value : null
+      item.cacheWriteTokens = integer(usageObservation.fields.cacheWrite.value) ? usageObservation.fields.cacheWrite.value : null
+      item.estimatedUsd = usageObservation.estimatedUsd
+      item.billingActualUsd = null
+      item.priceBasis = receipt.priceBasis
+      item.reservedUsd = Math.max(item.reservedUsd, item.estimatedUsd ?? 0)
     })
+    const reject = (code, stage) => { throw Object.assign(failure(code), { stage, category: 'ADVICE_UNVERIFIED', issues: [{ code, field: stage === 'HTTP' ? 'http.status' : 'response' }] }) }
+    if (!response.ok) reject('API_HTTP_ERROR', 'HTTP')
+    if (parseError) reject(parseError, 'RESPONSE_PARSE')
     incompleteAdvice(receipt)
-    if (data.status && data.status !== 'completed') throw failure('API_RESPONSE_INCOMPLETE')
+    if (data.status && data.status !== 'completed') reject('API_RESPONSE_NOT_COMPLETED', 'RESPONSE')
+    if (extraction.invalidShape || extraction.presence !== 'ARRAY') reject('API_OUTPUT_SHAPE_INVALID', 'OUTPUT')
+    if (extraction.refusal) reject('API_MODEL_REFUSAL', 'OUTPUT')
+    if (!extraction.text.trim()) reject('API_FINAL_TEXT_MISSING', 'OUTPUT')
     return receipt
   }
 }

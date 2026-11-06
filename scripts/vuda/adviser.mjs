@@ -113,7 +113,8 @@ function validate(result, context) {
 }
 
 /** Advisory state lives in the existing atomic store, separate from commands/approvals and VFC. No transport dependency. */
-export function createAdviser({ store, now, collectContext, responseClient, apiStatus, responseContract = 'compact-v2' }) {
+export function createAdviser({ store, now, collectContext, responseClient, apiStatus, responseContract = 'compact-v2', maxOutputTokens = 2048 }) {
+  if (![2048, 4096].includes(maxOutputTokens)) throw failure('ADVICE_OUTPUT_BUDGET_INVALID')
   return async (actor, { taskId, text, requestId = randomUUID(), conversationId = taskId, preview = false }) => {
     localDiagnosticActor(actor)
     if (!/^T-\d+$/.test(taskId || '') || !/^[a-zA-Z0-9-]{1,80}$/.test(requestId) || !/^[a-zA-Z0-9-]{1,80}$/.test(conversationId || '') ||
@@ -163,11 +164,13 @@ export function createAdviser({ store, now, collectContext, responseClient, apiS
     try {
       const input = [...discussion, { role: 'user', content: JSON.stringify(redactDiagnostic({ question: text, evidence: context, evidenceRegistry: registry })) }]
       if (!safe(JSON.stringify(input))) throw failure('ADVICE_CONTEXT_SENSITIVE')
-      const response = await responseClient({ input, instructions: compact ? compactInstructions : instructions, maxOutputTokens: 2048,
+      const response = await responseClient({ input, instructions: compact ? compactInstructions : instructions, maxOutputTokens,
         ...(compact ? { reasoningEffort: 'low' } : {}),
         format: { type: 'json_schema', name: compact ? 'vuda_compact_advice_v2' : 'vuda_development_advice', strict: true, schema: compact ? compactAdviceSchema : adviceSchema }, onReceived: saveReceipt })
       saveReceipt(response)
       incompleteAdvice(response)
+      if (typeof response.output !== 'string' || !response.output.trim()) throw Object.assign(failure('API_FINAL_TEXT_MISSING'), {
+        stage: 'OUTPUT', category: 'ADVICE_UNVERIFIED', issues: [{ code: 'NO_FINAL_ASSISTANT_TEXT', field: 'output' }] })
       const diagnostic = store.read().consultations.find(c => c.key === key).diagnostic
       if (diagnostic.outputRedacted || diagnostic.outputTruncated) throw Object.assign(failure('ADVICE_OUTPUT_REDACTED_OR_TOO_LARGE'), { stage: 'PRIVACY', issues: [{ code: 'OUTPUT_REQUIRES_REDACTION_OR_TRUNCATION', field: 'output' }] })
       let wireJudgment
