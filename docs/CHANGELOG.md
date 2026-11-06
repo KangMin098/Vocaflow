@@ -1,4 +1,5 @@
 # CHANGELOG
+- fix(vuda): replace the rejected wire Evidence ID regex intersection with exact registry enums while retaining local validation; preserve Terra's HTTP schema error without retrying.
 - docs(vuda): record Terra's one-shot completed-text acceptance, persisted usage and restart evidence; prepare the separately approved structured-response stage.
 - feat(vuda): add configurable staged GPT delegate judgments with bounded canonical context, one-shot model consent, evidence checks and unsent contract-bound instructions; quarantine the failed Sol route.
 - docs(vuda): record the preserved empty-output API failure, support submission context and isolated advice blocker without enabling retries or stopping independent work.

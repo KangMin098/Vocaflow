@@ -230,6 +230,16 @@ node scripts/vuda/cli.mjs delegate T-0002 '기존 Lead 보고의 근거 부족�
 
 2단계는 추가 호출 없이 기존 T-0012 정본과 compact-v2 5필드 요청을 준비했다. Terra / none / 출력 4,096 / 입력 상한 16,000 / Standard / 30m 후보이며 현재 보수적 입력 14,429에서 최악 예약 $0.03851625, 입력 상한 전체에서는 $0.04048다. 제안 호출 한도는 $0.05, 기존 예약에 더한 일/월 누적 상한 제안은 $0.290419다. 이는 별도 1회 승인 대상이며 아직 호출하지 않았다. 수용 범위는 완전한 구조화 출력·보존·Evidence ID 형식이고 실제 분석·설계 판단 및 업무 대행의 수용과 구분한다.
 
+### Terra 2단계 스키마 컴파일 거부 — 2026-11-07
+
+승인 요청 `VUDA-TERRA-STRUCTURED-20261107-01`은 1회 전송 후 HTTP 400 `invalid_request_error / invalid_json_schema`로 거부됐다. 오류 param은 `text.format.schema`이며 서버는 Evidence ID의 `^EV-T-[0-9]+-[a-f0-9]{64}$` 정규식과 maxLength=96의 교집합을 컴파일하는 중 `Unable to determine if regex is empty` 및 compilation limits를 보고했다. 이는 확인된 서버 스키마 컴파일 거부이며 이전 Sol의 빈 output/max_output_tokens와 다른 실패다. 생성 응답 ID·usage·모델 판단은 반환되지 않았다. HTTP Request ID는 `req_8cdfef600d234045ada6be041adc8570`, 수신 UTC 2026-11-06 22:39:38.699 / KST 2026-11-07 07:39:38.699다. 원본 HTTP 오류 본문 SHA-256은 `c2b7d2c83cb1453756f5110e3ca0a10acf8f09c861730f6e5c90ed37cd30cb2c`이며 재시작 후 일치를 확인했다.
+
+2단계는 FAIL/BLOCKED다. SERVER_SCHEMA_COMPILE=FAIL, JSON·출력 스키마·ID 형식·근거 검증은 NOT_RUN, 오류 원본 보존·재시작은 PASS다. 사용량은 명시적 0이 아니라 응답에 미제공됐고 추정/실제 청구액 모두 UNKNOWN이다. 이번 예약 $0.03851625를 환불하지 않고 이전 예약과 합쳐 누적 $0.27893525를 유지했다. 기존 1단계 정상 텍스트 PASS는 보존한다. 1회 승인은 소진됐으며 재시도·모델 전환·3단계 호출은 하지 않았다.
+
+오프라인 최소 보완은 전송용 Evidence ID 항목만 정확한 이번 registry ID의 enum으로 생성하는 것이다. 기존 5필드·주장 최대 2개·UNKNOWN의 빈 ID 배열·로컬 ID 정규식/길이·TASK/SHA/시점·의미 검증은 유지한다. 전송 enum은 다른 ID 생성을 더 제한하며 로컬 검증을 대체하지 않는다. [공식 Structured Outputs](https://developers.openai.com/api/docs/guides/structured-outputs)가 지원하는 enum을 사용하고 빈/잘못된 registry는 호출 전에 거부한다. 실제 오류 본문 모의 재생·거부 후 재시작/중복 방지·허용 ID 집합·다른 TASK ID 거부를 포함한 관련 검사 128/128 MOCK PASS다. 수정안의 서버 컴파일 성공은 아직 미검증이다.
+
+별도 재승인 후보 `VUDA-TERRA-STRUCTURED-20261107-02`는 같은 모델·none·출력 4,096·입력 상한 16,000을 유지한다. 수정 payload의 보수적 입력은 14,846, 최악 예약 $0.0390375이며 전체 입력 상한 기준 $0.04048다. 요청 상한 $0.05와 누적 일/월 상한 $0.32893525가 새 승인 대상이고 아직 호출하지 않았다. 유료 호출 0회의 보완 결과를 실제 2단계 PASS로 승격하지 않는다.
+
 ### 실제 재검증 및 공식 지원 대기
 
 2026-11-06 마지막 승인 호출 `VUDA-GPT-T0012-FINAL-20261106-04`은 HTTP 200이지만 `incomplete/max_output_tokens`, 원본 `output=[]`, 모든 사용량 항목 명시적 0이었다. Response ID는 `resp_07f89e042921ba83016aedd519fda487d28795831287f20c38`, HTTP Request ID는 `req_166c585c6a7346b8afe0392aced9862f`다. 요청 준비 기록은 UTC 13:24:39.747 / KST 22:24:39.747, 응답 수신은 UTC 13:24:44.478 / KST 22:24:44.478이다. API_PASS/PERSIST_PASS만 PASS이며 FORMAT_PASS/GROUNDING_PASS는 NOT_RUN, 자문은 UNKNOWN·E2E BLOCKED다. 수신 HTTP 본문의 SHA-256은 `d0df77ce47a38cc8588ffc26533d155c26a0abe850aac98641cf6813a04574b0`이며 원본 보존 기록을 대체하거나 수정하지 않는다.

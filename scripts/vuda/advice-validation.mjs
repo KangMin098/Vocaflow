@@ -15,6 +15,16 @@ export const compactAdviceSchema = { type: 'object', additionalProperties: false
   approval_required: { type: 'boolean' },
 }, required: ['decision', 'claims', 'uncertainties', 'next_action', 'approval_required'] }
 
+/** Wire-only compiler compatibility: exact sent IDs replace regex/length intersection; local checks stay strict. */
+export function compactRequestSchema(registry) {
+  if (!Array.isArray(registry) || !registry.length || registry.length > 40 || registry.some(e =>
+    !e || !/^T-\d+$/.test(e.taskId || '') || !new RegExp(`^EV-${e.taskId}-[a-f0-9]{64}$`).test(e.id || '') ||
+    e.id.length > 96 || !/^[a-f0-9]{64}$/.test(e.sha256 || ''))) throw failure('COMPACT_EVIDENCE_REGISTRY_INVALID')
+  const schema = structuredClone(compactAdviceSchema)
+  schema.properties.claims.items.properties.evidence_ids.items = { type: 'string', enum: [...new Set(registry.map(e => e.id))] }
+  return schema
+}
+
 export function decodeCompactAdvice(value, registry, taskId, owner) {
   const invalid = (field, code = 'COMPACT_SCHEMA_INVALID') => { throw Object.assign(failure('ADVICE_RESPONSE_INVALID'), { stage: 'SCHEMA', issues: [{ code, field }] }) }
   if (!value || typeof value !== 'object' || Array.isArray(value)) invalid('response')

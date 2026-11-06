@@ -5,7 +5,7 @@ import { createHash, randomUUID } from 'node:crypto'
 import { failure } from './store.mjs'
 import { hash } from './evidence.mjs'
 import { findSecrets } from '../../agents/scripts/lib.mjs'
-import { claimSchema, evidenceRegistry, checkClaims, evidenceMaxAgeMs, compactAdviceSchema, decodeCompactAdvice, incompleteAdvice } from './advice-validation.mjs'
+import { claimSchema, evidenceRegistry, checkClaims, evidenceMaxAgeMs, compactRequestSchema, decodeCompactAdvice, incompleteAdvice } from './advice-validation.mjs'
 import { responseDiagnostic, redactDiagnostic, expireDiagnostics, localDiagnosticActor } from './advice-diagnostics.mjs'
 
 const digest = bytes => createHash('sha256').update(bytes).digest('hex')
@@ -167,7 +167,7 @@ export function createAdviser({ store, now, collectContext, responseClient, apiS
       if (!safe(JSON.stringify(input))) throw failure('ADVICE_CONTEXT_SENSITIVE')
       const response = await responseClient({ requestId, input, instructions: compact ? compactInstructions : responseContract === 'delegate-v1' ? `${instructions} ${context.delegateInstructions}` : instructions, maxOutputTokens,
         ...(reasoningEffort || compact ? { reasoningEffort: reasoningEffort || 'low' } : {}),
-        format: { type: 'json_schema', name: compact ? 'vuda_compact_advice_v2' : 'vuda_development_advice', strict: true, schema: compact ? compactAdviceSchema : adviceSchema }, onReceived: saveReceipt })
+        format: { type: 'json_schema', name: compact ? 'vuda_compact_advice_v2' : 'vuda_development_advice', strict: true, schema: compact ? compactRequestSchema(registry) : adviceSchema }, onReceived: saveReceipt })
       saveReceipt(response)
       incompleteAdvice(response)
       if (typeof response.output !== 'string' || !response.output.trim()) throw Object.assign(failure('API_FINAL_TEXT_MISSING'), {

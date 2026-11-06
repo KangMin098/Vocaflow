@@ -10,7 +10,7 @@ import { hash } from './evidence.mjs'
 import { createAdviceContext, createAdviser } from './adviser.mjs'
 import { configureInterpreter } from './interpreter.mjs'
 import { handleInput } from './adapters.mjs'
-import { evidenceRegistry, checkClaims, compactAdviceSchema, compactOutputBytes, decodeCompactAdvice } from './advice-validation.mjs'
+import { evidenceRegistry, checkClaims, compactAdviceSchema, compactRequestSchema, compactOutputBytes, decodeCompactAdvice } from './advice-validation.mjs'
 import { readAdviceDiagnostic, diagnosticRetentionMs } from './advice-diagnostics.mjs'
 import { createResponseClient, observeResponseUsage, extractResponseOutput } from './interpreter.mjs'
 import { findSecrets } from '../../agents/scripts/lib.mjs'
@@ -404,7 +404,7 @@ test('MOCK compact strict schema completes two core claims with token headroom a
   const result = await f.advise(actor, question)
   assert.equal(f.calls[0].text.format.name, 'vuda_compact_advice_v2')
   assert.equal(f.calls[0].text.format.strict, true)
-  assert.deepEqual(f.calls[0].text.format.schema, compactAdviceSchema)
+  assert.deepEqual(f.calls[0].text.format.schema, compactRequestSchema(evidenceRegistry(await f.collectContext('T-0012'))))
   assert.equal(compactAdviceSchema.properties.claims.maxItems, 2)
   assert.equal(f.calls[0].max_output_tokens, 2048)
   assert.deepEqual(f.calls[0].reasoning, { effort: 'low' })
@@ -681,4 +681,41 @@ test('MOCK legacy zero estimate is flagged UNKNOWN on inspection without rewriti
   assert.equal(inspected.costAssessment.estimatedUsd, null)
   assert.equal(inspected.costAssessment.state, 'UNKNOWN')
   assert.equal(JSON.stringify(f.store.read()), before)
+})
+
+test('MOCK wire schema uses exact sent IDs without the rejected regex intersection; local contract remains unchanged', async t => {
+  const f = compactFixture(t)
+  await f.advise(actor, question)
+  const registry = evidenceRegistry(await f.collectContext('T-0012'))
+  const schema = f.calls[0].text.format.schema
+  assert.deepEqual(schema.required, compactAdviceSchema.required)
+  assert.equal(schema.properties.claims.maxItems, 2)
+  assert.deepEqual(schema.properties.claims.items.properties.evidence_ids.items, { type: 'string', enum: registry.map(e => e.id) })
+  assert.equal(compactAdviceSchema.properties.claims.items.properties.evidence_ids.items.pattern, '^EV-T-[0-9]+-[a-f0-9]{64}$')
+  const unknown = { decision: 'UNKNOWN', claims: [{ field: 'qa.result', value: null, evidence_ids: [] }],
+    uncertainties: ['No proof'], next_action: 'BLOCKED', approval_required: false }
+  assert.equal(decodeCompactAdvice(unknown, registry, 'T-0012', 'owner').claims[0].value, null)
+  const foreign = structuredClone(f.wire)
+  foreign.claims[0].evidence_ids = ['EV-T-9999-' + 'a'.repeat(64)]
+  foreign.claims[1].evidence_ids = []
+  foreign.claims[1].value = null
+  const result = decodeCompactAdvice(foreign, registry, 'T-0012', 'owner')
+  assert.ok(checkClaims(result, registry, 'T-0012', f.now()).issues.some(i => i.code === 'EVIDENCE_TASK_MISMATCH'))
+  assert.throws(() => compactRequestSchema([]), { code: 'COMPACT_EVIDENCE_REGISTRY_INVALID' })
+  assert.throws(() => compactRequestSchema([{ ...registry[0], id: 'EV-T-9999-' + 'a'.repeat(64) }]), { code: 'COMPACT_EVIDENCE_REGISTRY_INVALID' })
+})
+
+test('MOCK replay of actual Terra schema-compilation rejection preserves error and UNKNOWN billing without retry', async t => {
+  const f = compactFixture(t)
+  const actualError = { error: { message: "Invalid schema for 'text.format.schema': Unable to determine if regex is empty:  (And (SearchRegex /^EV-T-[0-9]+-[a-f0-9]{64}$/) (Regex /(?s:.{0,96})/)). Compilation limits apply to all strict schemas in the request.",
+    type: 'invalid_request_error', param: 'text.format.schema', code: 'invalid_json_schema' } }
+  f.simulation.rawHttp = JSON.stringify(actualError); f.simulation.httpStatus = 400
+  await assert.rejects(f.advise(actor, question), { code: 'API_HTTP_ERROR' })
+  const reopened = createStore(path.join(f.directory, 'vuda')), d = reopened.read().consultations[0].diagnostic
+  assert.deepEqual(JSON.parse(d.transport.rawBody), actualError)
+  assert.equal(d.transport.httpStatus, 400); assert.equal(d.responseId, null)
+  assert.equal(d.usageObservation.presence, 'MISSING'); assert.equal(d.estimatedUsd, null)
+  assert.equal(d.validation.stage, 'HTTP'); assert.equal(d.validation.category, 'ADVICE_UNVERIFIED')
+  const repeated = await createAdviser({ ...f.options, store: reopened })(actor, question)
+  assert.equal(repeated.duplicate, true); assert.equal(repeated.state, 'UNKNOWN'); assert.equal(f.calls.length, 1)
 })
