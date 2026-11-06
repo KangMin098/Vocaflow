@@ -1,4 +1,5 @@
 # CHANGELOG
+- fix(spellforge): consume paused feedback progression once.
 - fix(library): 도서 개요 복귀 시 현재 이어 읽기 링크를 제공하고 계정 전환 시 이전 링크를 숨김.
 - fix(wordvault): keep the paused listening cursor and visible word in sync.
 - fix(library): show extracted books accurately and preserve read-error handling.
