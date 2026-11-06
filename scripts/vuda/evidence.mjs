@@ -44,6 +44,7 @@ export function createEvidence({ controlRoot, repoRoot, now }) {
         approval_required: task.approval_required, depends_on: task.depends_on }
       return { id: task.task_id, title: task.title, owner: task.owner_id, status: task.status, contract: hash(contract),
         approvalRequired: task.approval_required !== false, dependencies: task.depends_on || [],
+        hasRun: !!task.run, dbMode: task.db_scope?.mode || null, allowedPaths: task.allowed_paths || [], worktree: task.worktree || null, branch: task.branch || null,
         session: session?.session_id || session?.label || null, agent: session?.agent || null,
         processLive: alive(session?.pid), started: !!task.run?.started_at && alive(task.run?.pid),
         ack: !!task.dispatch?.accepted_at, commit: commit || null, recordedCommit: recordedCommit || null,

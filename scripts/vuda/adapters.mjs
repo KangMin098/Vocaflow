@@ -4,7 +4,7 @@ import { failure } from './store.mjs'
 export async function handleInput(core, actor, input) {
   const decide = async args => {
     const command = await core.decide(actor, args)
-    return command.intent === 'lead_status' && command.state === 'QUEUED' ? core.dispatch(actor, command.id) : command
+    return ['lead_status', 'task_handoff'].includes(command.intent) && command.state === 'QUEUED' ? core.dispatch(actor, command.id) : command
   }
   if (input.startsWith('/decide ')) return decide(JSON.parse(input.slice(8)))
   if (input.startsWith('/command ')) return core.command(actor, input.slice(9).trim())

@@ -63,6 +63,59 @@ async function approve(core, command) {
   return core.decide(actor, { commandId: command.id, approvalId: command.approval.id, digest: command.approval.digest, decision: 'approve' })
 }
 
+function handoffInput(f) {
+  Object.assign(f.snapshot.tasks[0], { owner: 'lead', session: target, agent: 'codex', processLive: true,
+    approvalRequired: false, dbMode: 'read', allowedPaths: ['docs/task-report/**'], hasRun: false })
+  const requestId = '11111111-2222-3333-4444-555555555555'
+  const message = `Approved handoff ${requestId} T-0001 docs only and read-only DB.`
+  return { requestId, taskId: 'T-0001', taskContract: 'task-contract', message, messageHash: messageDigest(message) }
+}
+test('task handoff reuses exact consent and atomic delivery, with no duplicate execution', async t => {
+  const f = fixture(t); const input = handoffInput(f)
+  const { core, sends } = await operational(f)
+  const plan = await core.prepareTaskHandoff(actor, input)
+  assert.equal(plan.command.state, 'AWAITING_APPROVAL')
+  assert.equal((await core.prepareTaskHandoff(actor, input)).duplicate, true)
+  assert.equal((await core.dispatch(actor, input.requestId)).state, 'AWAITING_APPROVAL')
+  assert.equal(sends(), 0)
+  await approve(core, plan.command)
+  await Promise.all([core.dispatch(actor, input.requestId), core.dispatch(actor, input.requestId)])
+  assert.equal(sends(), 1)
+  assert.equal(f.store.read().commands[0].approval.scope, 'ONE_EXISTING_READ_ONLY_TASK_HANDOFF')
+  assert.ok(f.store.read().commands[0].approval.consumedAt)
+})
+test('handoff denies stale contracts, duplicate runs, product paths and old status-query approvals', async t => {
+  for (const mutate of [f => { f.snapshot.tasks[0].hasRun = true }, f => { f.snapshot.tasks[0].dbMode = 'write' },
+    f => { f.snapshot.tasks[0].allowedPaths.push('apps/web/**') }, f => { f.snapshot.tasks[0].contract = 'changed' }]) {
+    const f = fixture(t); const input = handoffInput(f); const { core, sends } = await operational(f); mutate(f)
+    await assert.rejects(core.prepareTaskHandoff(actor, input), { code: 'HANDOFF_CONTRACT_OR_READINESS_CHANGED' })
+    assert.equal(sends(), 0)
+  }
+  const f = fixture(t); const input = handoffInput(f); const { core, sends } = await operational(f)
+  const plan = await core.prepareTaskHandoff(actor, input); await approve(core, plan.command)
+  f.store.update(state => { state.commands[0].approval.scope = 'ONE_READ_ONLY_LEAD_STATUS_MESSAGE' })
+  assert.equal((await core.dispatch(actor, input.requestId)).state, 'BLOCKED')
+  assert.equal(sends(), 0)
+})
+test('handoff blocking reply is recorded without fabricating an ACK or task start', async t => {
+  const f = fixture(t); const input = handoffInput(f)
+  const { core, transport } = await operational(f)
+  const plan = await core.prepareTaskHandoff(actor, input); await approve(core, plan.command); await core.dispatch(actor, input.requestId)
+  const saved = f.store.read().commands[0]
+  const history = rows(saved).slice(0, 1)
+  history.push({ turnId: 'turn1', ordinal: 2, item: { type: 'agentMessage', id: 'blocked1', text: JSON.stringify({
+    request_id: input.requestId, lead_uuid: target, task_id: input.taskId, status: 'BLOCKED', accepted: false, summary: 'Tools unavailable.' }) } })
+  transport.observe = async command => correlateHistory(command, history, 'FIXTURE')
+  f.setTime('2026-11-06T08:00:00.000Z')
+  await core.poll(actor)
+  const command = core.command(actor, input.requestId)
+  assert.equal(command.state, 'BLOCKED')
+  assert.notEqual(command.transportState, 'TRANSPORT_ACKED')
+  assert.equal(command.evidence.ack, null)
+  assert.equal(command.response.summary, 'Tools unavailable.')
+  assert.equal(f.snapshot.tasks[0].status, 'READY')
+})
+
 test('bounded status paraphrases prepare a single request; ambiguity and mixed instructions never send', async t => {
   for (const text of ['Lead에 현재 진행 상황을 확인하고, 실제 결과를 검증해서 나에게 보고해.',
     '리드한테 진행 현황 좀 알아봐서 보고해', 'Lead에게 상태 좀 물어봐']) {

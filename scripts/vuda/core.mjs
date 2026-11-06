@@ -86,7 +86,41 @@ export function createCore({ store, evidence, now, transport = null, interpreter
     Object.assign(command, detail)
     command.history.push({ state, at: now() })
   }
+  const checkHandoff = (command, snapshot, binding) => {
+    const task = snapshot.tasks.find(task => task.id === command.task)
+    if (!task || task.contract !== command.contract || task.status !== 'READY' || task.hasRun || task.started || task.approvalRequired ||
+        task.dbMode !== 'read' || !task.allowedPaths?.length || task.allowedPaths.some(p => !p.startsWith('docs/')) ||
+        task.owner !== binding.owner || task.session !== binding.session || !task.processLive ||
+        task.dependencies.some(id => snapshot.tasks.find(other => other.id === id)?.status !== 'COMPLETED')) throw failure('HANDOFF_CONTRACT_OR_READINESS_CHANGED')
+  }
   const core = {
+    async prepareTaskHandoff(actor, { requestId, taskId, taskContract, message, messageHash }) {
+      authenticate(actor)
+      if (actor.channel !== 'local' || actor.role !== 'approver' || !/^[a-f0-9-]{36}$/.test(requestId || '') ||
+          !/^T-\d+$/.test(taskId || '') || typeof message !== 'string' || message.length > 12000 || sensitive.test(message) ||
+          !message.includes(requestId) || !message.includes(taskId) || messageDigest(message) !== messageHash) throw failure('HANDOFF_INPUT_INVALID')
+      const snapshot = await evidence()
+      const binding = transport?.inspect()
+      if (!binding) throw failure('LEAD_TARGET_NOT_CONFIGURED')
+      checkHandoff({ task: taskId, contract: taskContract }, snapshot, binding)
+      return store.update(state => {
+        const prior = state.commands.find(command => command.id === requestId)
+        if (prior) {
+          if (prior.principal !== actor.principal || prior.intent !== 'task_handoff' || prior.messageHash !== messageHash || prior.contract !== taskContract) throw failure('REQUEST_ID_CONFLICT')
+          return { kind: 'handoff_request', duplicate: true, command: view(prior), preview: prior.message }
+        }
+        if (state.commands.some(command => command.task === taskId && !['BLOCKED', 'REJECTED', 'COMPLETED', 'ANSWERED_UNVERIFIED'].includes(command.state))) throw failure('INSTRUCTION_CONFLICT')
+        const approval = { id: randomUUID(), requestId, task: taskId, taskContract, target: binding.session, owner: binding.owner,
+          scope: 'ONE_EXISTING_READ_ONLY_TASK_HANDOFF', bindingContract: binding.contract, messageHash,
+          expires: new Date(Date.parse(now()) + 30 * 60000).toISOString(), status: 'PENDING' }
+        approval.digest = hash(approval)
+        const command = { id: requestId, requestId, principal: actor.principal, task: taskId, intent: 'task_handoff',
+          target: binding.session, contract: taskContract, bindingContract: binding.contract, message, messageHash, approval,
+          state: 'AWAITING_APPROVAL', sendAttempts: 0, history: [{ state: 'RECEIVED', at: now() }, { state: 'AWAITING_APPROVAL', at: now() }] }
+        state.commands.push(command)
+        return { kind: 'handoff_request', command: view(command), preview: message }
+      })
+    },
     async receive(actor, { text, context = {}, requestId = randomUUID() }) {
       authenticate(actor)
       if (typeof text !== 'string' || !text.trim() || text.length > 8000 || sensitive.test(text)) throw failure('INVALID_OR_SENSITIVE_INPUT')
@@ -269,7 +303,11 @@ export function createCore({ store, evidence, now, transport = null, interpreter
       if (actor.role !== 'approver' || !['approve', 'reject', 'hold', 'revise'].includes(decision)) throw failure('APPROVAL_FORBIDDEN')
       const snapshot = await evidence()
       const pending = store.read().commands.find(c => c.id === commandId && c.principal === actor.principal)
-      const leadBinding = pending?.intent === 'lead_status' ? transport?.inspect() : null
+      const leadBinding = ['lead_status', 'task_handoff'].includes(pending?.intent) ? transport?.inspect() : null
+      if (pending?.intent === 'task_handoff') {
+        if (leadBinding?.contract !== pending.bindingContract) throw failure('LEAD_BINDING_CHANGED')
+        checkHandoff(pending, snapshot, leadBinding)
+      }
       return store.update(state => {
         const command = state.commands.find(c => c.id === commandId && c.principal === actor.principal)
         const approval = command?.approval
@@ -280,22 +318,24 @@ export function createCore({ store, evidence, now, transport = null, interpreter
         approval.status = decision.toUpperCase()
         if (decision === 'approve') approval.status = 'APPROVED'
         approval.decidedBy = actor.principal
-        step(command, command.intent === 'lead_status' && decision === 'approve' ? 'QUEUED' : decision === 'reject' ? 'REJECTED' : decision === 'hold' ? 'HELD' : 'BLOCKED',
-          { reason: decision === 'approve' ? command.intent === 'lead_status' ? 'ONE_READ_ONLY_MESSAGE_APPROVED' : 'OFFICIAL_APPROVAL_GATE_REQUIRED' : decision === 'revise' ? 'REVISION_REQUIRED' : decision.toUpperCase() })
+        step(command, ['lead_status', 'task_handoff'].includes(command.intent) && decision === 'approve' ? 'QUEUED' : decision === 'reject' ? 'REJECTED' : decision === 'hold' ? 'HELD' : 'BLOCKED',
+          { reason: decision === 'approve' ? ['lead_status', 'task_handoff'].includes(command.intent) ? 'ONE_SCOPED_MESSAGE_APPROVED' : 'OFFICIAL_APPROVAL_GATE_REQUIRED' : decision === 'revise' ? 'REVISION_REQUIRED' : decision.toUpperCase() })
         notice(state, actor.principal, 'DECISION', `승인 요청 처리: ${decision}`, { command: command.id })
         return view(command)
       })
     },
     async dispatch(actor, commandId) {
       authenticate(actor)
-      const leadRequest = store.read().commands.find(c => c.id === commandId && c.principal === actor.principal && c.intent === 'lead_status')
+      const leadRequest = store.read().commands.find(c => c.id === commandId && c.principal === actor.principal && ['lead_status', 'task_handoff'].includes(c.intent))
       if (leadRequest) {
         if (leadRequest.state !== 'QUEUED') return view(leadRequest)
         let binding
         try {
           binding = transport.inspect()
           if (binding.contract !== leadRequest.bindingContract) throw failure('LEAD_BINDING_CHANGED')
+          if (leadRequest.intent === 'task_handoff') checkHandoff(leadRequest, await evidence(), binding)
           await transport.probe({ session: binding.session, agent: 'codex', processLive: true })
+          if (leadRequest.intent === 'task_handoff') checkHandoff(leadRequest, await evidence(), transport.inspect())
         } catch (error) {
           store.update(state => step(state.commands.find(c => c.id === commandId), 'BLOCKED', { reason: error.code || 'LEAD_UNAVAILABLE' }))
           return core.command(actor, commandId)
@@ -369,7 +409,7 @@ export function createCore({ store, evidence, now, transport = null, interpreter
       if (transport?.observe) {
           for (const command of store.read().commands.filter(c => c.principal === actor.principal && (!commandId || c.id === commandId) && !(c.intent === 'historical_ping' && c.state === 'ACKED') && ['DISPATCHING', 'QUEUED_REMOTE', 'DELIVERED', 'ACKED', 'STARTED', 'VERIFIED', 'UNKNOWN', 'TIMED_OUT'].includes(c.state))) {
           try {
-            if (command.intent === 'lead_status' && transport.inspect().contract !== command.bindingContract) throw failure('LEAD_BINDING_CHANGED')
+              if (['lead_status', 'task_handoff'].includes(command.intent) && transport.inspect().contract !== command.bindingContract) throw failure('LEAD_BINDING_CHANGED')
             observations.set(command.id, await transport.observe(command))
           } catch (error) { observations.set(command.id, { state: 'UNKNOWN', reason: error.code || 'EXECUTOR_UNAVAILABLE' }) }
         }
@@ -401,6 +441,19 @@ export function createCore({ store, evidence, now, transport = null, interpreter
             }
             command.evidence = { source: observed.source, received: command.deliveryProof || null, ack: command.ackProof || null,
               compatibility: observed.compatibility || null, officialApi: observed.officialApi || { state: 'AVAILABLE' } }
+            if (command.intent === 'task_handoff' && observed.handoffReply) {
+              const reply = observed.handoffReply
+              if (reply.rawText && !sensitive.test(reply.rawText)) {
+                command.response = { summary: typeof reply.value.summary === 'string' ? reply.value.summary.slice(0, 2000) : reply.rawText.slice(0, 2000),
+                  unknown: ['작업 착수·산출물·완료는 VFC 실행 기록과 실제 파일 증거로 별도 확인해야 합니다.'], rawText: reply.rawText, rawDigest: messageDigest(reply.rawText) }
+                command.evidence.handoff = { source: reply.source, turnId: reply.turnId, itemId: reply.itemId }
+                command.validation = { state: 'ANSWERED_UNVERIFIED', defects: ['TASK_EXECUTION_EVIDENCE_PENDING'], leadLookup: 'UNPROVEN' }
+                if (String(reply.value.status).toUpperCase() === 'BLOCKED' || reply.value.accepted === false) {
+                  command.validation.state = 'BLOCKED'
+                  if (command.state !== 'BLOCKED') step(command, 'BLOCKED', { reason: 'AGENT_HANDOFF_BLOCKED' })
+                }
+              }
+            }
             const reply = observed.result || observed.unverifiedReply
             if (command.intent === 'lead_status' && observed.ack && reply) {
               const response = reply.value
@@ -427,8 +480,8 @@ export function createCore({ store, evidence, now, transport = null, interpreter
                   reason: !observed.result ? 'LEAD_RESULT_MARKER_MISSING' : validation.state === 'CONTRADICTED' ? 'LEAD_FACTS_MISMATCH' : validation.state !== 'VERIFIED' ? 'INDEPENDENT_EVIDENCE_MISSING' : 'LEAD_RESPONSE_COLLECTED' })
               }
             }
-            if (command.sentAt && Date.parse(now()) - Date.parse(command.sentAt) > responseTimeoutMs &&
-                !['ANSWERED', 'ANSWERED_UNVERIFIED', 'TIMED_OUT'].includes(command.state) && !(command.historicalReadOnly && command.ackProof)) {
+            if (command.sentAt && Date.parse(now()) - Date.parse(command.sentAt) > responseTimeoutMs && !(command.intent === 'task_handoff' && command.ackProof) &&
+                !['ANSWERED', 'ANSWERED_UNVERIFIED', 'TIMED_OUT', 'BLOCKED'].includes(command.state) && !(command.historicalReadOnly && command.ackProof)) {
               step(command, 'TIMED_OUT', { reason: 'LEAD_RESPONSE_TIMEOUT' })
             }
             if (command.state !== previous) notice(state, actor.principal, 'RESULT', `Lead 요청 ${command.id}: ${command.state}`, {

@@ -1,5 +1,6 @@
 // scripts/vuda/cli.mjs
 import path from 'node:path'
+import fs from 'node:fs'
 import os from 'node:os'
 import { fileURLToPath } from 'node:url'
 import { createInterface } from 'node:readline'
@@ -73,6 +74,7 @@ try {
       console.log(render({ kind: 'lead_collection', command: core.command(actor, importedReceipt.requestId) }))
     }
   }
+  else if (mode === 'handoff') console.log(render(await core.prepareTaskHandoff(actor, JSON.parse(fs.readFileSync(0, 'utf8')))))
   else if (mode === 'lead-bind') {
     const { findAgentPid } = await import('../../agents/scripts/lock.mjs')
     const self = createBinding({ ...bindingOptions, callerThread: process.env.CODEX_THREAD_ID, callerPid: findAgentPid('codex') })

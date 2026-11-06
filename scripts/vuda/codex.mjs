@@ -35,7 +35,7 @@ export async function createCodexTransport({ controlRoot, repoRoot, executable, 
       if (!binding) throw failure('LEAD_CONNECTION_NOT_APPROVED')
       return binding.current()
     },
-    supports(intent) { return targetConfig ? intent === 'lead_status' : !binding || (!!rpcFactory && binding.current().scope === 'READ_ONLY_PING' && intent === 'ping') },
+    supports(intent) { return targetConfig ? ['lead_status', 'task_handoff'].includes(intent) : !binding || (!!rpcFactory && binding.current().scope === 'READ_ONLY_PING' && intent === 'ping') },
     async probe(task) {
       confirmed.delete(task.session)
       if (!uuid.test(task.session || '') || task.agent !== 'codex' || !task.processLive) throw failure('EXECUTOR_UNBOUND')
@@ -58,12 +58,14 @@ export async function createCodexTransport({ controlRoot, repoRoot, executable, 
       if (!confirmed.has(command.target)) throw failure('EXECUTOR_UNVERIFIED')
       if (targetConfig) {
         const current = this.inspect()
-        if (command.intent !== 'lead_status' || command.target !== current.session || command.bindingContract !== current.contract || command.messageHash !== messageDigest(command.message)) throw failure('LEAD_BINDING_CHANGED')
+        if (!['lead_status', 'task_handoff'].includes(command.intent) || command.target !== current.session || command.bindingContract !== current.contract || command.messageHash !== messageDigest(command.message)) throw failure('LEAD_BINDING_CHANGED')
+        const scope = command.intent === 'task_handoff' ? 'ONE_EXISTING_READ_ONLY_TASK_HANDOFF' : 'ONE_READ_ONLY_LEAD_STATUS_MESSAGE'
         if (!store) throw failure('OUTBOUND_APPROVAL_REQUIRED')
         store.update(state => {
           const stored = state.commands.find(c => c.id === command.id)
           const approval = stored?.approval
-          if (!approval || approval.status !== 'APPROVED' || approval.scope !== 'ONE_READ_ONLY_LEAD_STATUS_MESSAGE' || approval.digest !== command.approval?.digest ||
+          if (!approval || approval.status !== 'APPROVED' || approval.scope !== scope || approval.digest !== command.approval?.digest ||
+              (command.intent === 'task_handoff' && (approval.task !== command.task || approval.taskContract !== command.contract || stored.contract !== command.contract)) ||
               Date.parse(approval.expires) <= Date.parse(now()) || stored.state !== 'DISPATCHING' || stored.target !== command.target || stored.principal !== command.principal ||
               stored.messageHash !== command.messageHash || stored.requestId !== command.requestId || stored.bindingContract !== current.contract) throw failure('OUTBOUND_APPROVAL_REQUIRED')
           if (stored.sendAttempts) throw failure('DUPLICATE_SEND_BLOCKED')
