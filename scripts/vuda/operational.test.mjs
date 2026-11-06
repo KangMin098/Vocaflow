@@ -1,0 +1,334 @@
+// scripts/vuda/operational.test.mjs
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import fs from 'node:fs'
+import os from 'node:os'
+import path from 'node:path'
+import { execFileSync } from 'node:child_process'
+import { DatabaseSync } from 'node:sqlite'
+import { createStore } from './store.mjs'
+import { createCore } from './core.mjs'
+import { createCodexTransport } from './codex.mjs'
+import { createBinding } from './binding.mjs'
+import { correlateHistory, createLocalHistory, messageDigest, readOfficialHistory } from './history.mjs'
+import { readReceipt, assertNotTicketLocation } from './receipt.mjs'
+import { deployApprovals } from '../../agents/scripts/guard.mjs'
+
+const actor = { principal: 'test-user', channel: 'local', role: 'approver' }
+const target = 'aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee'
+const scope = { ownerId: 'lead', sessionId: target }
+function fixture(t) {
+  const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'vocaflow-vuda-operation-'))
+  t.after(() => {
+    assert.ok(path.resolve(directory).startsWith(path.resolve(os.tmpdir()) + path.sep))
+    fs.rmSync(directory, { recursive: true, force: true })
+  })
+  const store = createStore(path.join(directory, 'vuda'))
+  let time = '2026-11-06T07:00:00.000Z'
+  const now = () => time
+  const snapshot = { head: 'a'.repeat(40), at: time, policy: 'fixture', sources: ['VFC fixture', 'Git fixture'], unknown: [],
+    tasks: [{ id: 'T-0001', status: 'READY', contract: 'task-contract', dependencies: [] }] }
+  return { directory, store, now, snapshot, evidence: async () => structuredClone(snapshot), setTime: value => { time = value } }
+}
+function rows(command, { result = false, wrongTurn = false, wrongTarget = false } = {}) {
+  const request = command.requestId || command.id
+  const targetId = wrongTarget ? 'ffffffff-bbbb-cccc-dddd-eeeeeeeeeeee' : command.target
+  return [
+    { turnId: 'turn1', ordinal: 1, item: { type: 'userMessage', id: 'user1', content: [{ type: 'text', text: command.message || request }] } },
+    { turnId: wrongTurn ? 'turn2' : 'turn1', ordinal: 2, item: { type: 'agentMessage', id: 'ack1', text: JSON.stringify({ request_id: request, lead_uuid: targetId, status: 'ACK' }) } },
+    ...(result ? [{ turnId: 'turn1', ordinal: 3, item: { type: 'agentMessage', id: 'result1', text: JSON.stringify({ request_id: request, lead_uuid: targetId, status: 'RESULT', summary: '현재 READY입니다.', facts: [{ task_id: 'T-0001', status: 'READY' }], unknown: [] }) } }] : []),
+  ]
+}
+async function operational(f, { run, inspect, observe } = {}) {
+  let sends = 0
+  const binding = { inspect: inspect || (() => ({ owner: 'lead', session: target, pid: 123, codeHome: f.directory, contract: 'binding-v1' })) }
+  const transport = await createCodexTransport({ controlRoot: 'D:/workspace/Vocaflow-AI-Control', repoRoot: process.cwd(), executable: 'fixture-cli',
+    binding, targetConfig: { ...scope, codeHome: f.directory }, store: f.store, now: f.now,
+    rpcFactory: () => ({ closed: false, initialize: async () => {}, close() {}, request: async method => {
+      assert.equal(method, 'thread/items/list')
+      return { data: [] }
+    } }),
+    run: run || ((_exe, args, options) => {
+      sends++
+      assert.deepEqual(args.slice(0, 3), ['queue', '--thread', target])
+      assert.ok(!args.includes('--resume'))
+      assert.equal(options.env.CODEX_HOME, f.directory)
+      return `Queued message aaaaaaaa-bbbb-cccc-dddd-111111111111 for thread ${target}`
+    }),
+  })
+  if (observe) transport.observe = observe
+  return { transport, sends: () => sends, core: createCore({ ...f, transport }) }
+}
+async function approve(core, command) {
+  return core.decide(actor, { commandId: command.id, approvalId: command.approval.id, digest: command.approval.digest, decision: 'approve' })
+}
+
+test('collector rejects quoted user ACK, wrong target, wrong turn and reversed ordering', () => {
+  const command = { id: 'request1', target, message: 'request1' }
+  assert.equal(correlateHistory(command, rows(command).slice(0, 1), 'test').ack, null)
+  assert.equal(correlateHistory(command, rows(command, { wrongTarget: true }), 'test').ack, null)
+  assert.equal(correlateHistory(command, rows(command, { wrongTurn: true }), 'test').ack, null)
+  const reversed = rows(command); reversed[1].ordinal = 0
+  assert.equal(correlateHistory(command, reversed, 'test').ack, null)
+  assert.equal(correlateHistory({ ...command, messageHash: messageDigest('different') }, rows(command), 'test').received, null)
+  assert.equal(correlateHistory(command, rows(command, { result: true }), 'test').state, 'ANSWERED')
+})
+test('official paginated API is preferred and never resumes/starts a thread', async () => {
+  const command = { id: 'request1', target }
+  const history = rows(command)
+  let page = 0
+  const result = await readOfficialHistory({ request: async (method, args) => {
+    assert.equal(method, 'thread/items/list')
+    assert.equal(args.threadId, target)
+    page++
+    return page === 1 ? { data: [history[1]], nextCursor: 'older' } : { data: [history[0]] }
+  } }, command)
+  assert.equal(page, 2)
+  assert.equal(result.state, 'ACKED')
+  assert.equal(result.source, 'OFFICIAL_APP_SERVER_API')
+})
+test('repeating official cursor is detected instead of scanning forever', async () => {
+  await assert.rejects(readOfficialHistory({ request: async () => ({ data: [], nextCursor: 'loop' }) }, { id: 'request', target }), { code: 'HISTORY_CURSOR_REPEATED' })
+})
+test('fresh status question requires a new exact approval; repeat request ID does not send', async t => {
+  const f = fixture(t)
+  const { core, sends } = await operational(f)
+  const result = await core.prepareLeadStatus(actor, 'question1')
+  assert.equal(result.command.state, 'AWAITING_APPROVAL')
+  assert.equal(result.command.sendAttempts, 0)
+  assert.match(result.preview, /No general work execution permission/)
+  assert.equal((await core.prepareLeadStatus(actor, 'question1')).duplicate, true)
+  assert.equal((await core.dispatch(actor, 'question1')).state, 'AWAITING_APPROVAL')
+  assert.equal(sends(), 0)
+  await assert.rejects(core.decide(actor, { commandId: 'question1', approvalId: result.command.approval.id, digest: 'old-ping-approval', decision: 'approve' }), { code: 'APPROVAL_TARGET_MISMATCH' })
+})
+test('approved request sends once despite parallel dispatch; retry after timeout never resends', async t => {
+  const f = fixture(t)
+  const { core, sends } = await operational(f)
+  const { command } = await core.prepareLeadStatus(actor, 'question1')
+  await approve(core, command)
+  await Promise.all([core.dispatch(actor, command.id), core.dispatch(actor, command.id)])
+  assert.equal(sends(), 1)
+  assert.equal(f.store.read().commands[0].sendAttempts, 1)
+  f.setTime('2026-11-06T07:03:00.000Z')
+  await core.poll(actor)
+  assert.equal(core.command(actor, command.id).state, 'TIMED_OUT')
+  await core.dispatch(actor, command.id)
+  assert.equal(sends(), 1)
+})
+test('unknown CLI outcome retains consumed approval and cannot be resent after restart', async t => {
+  const f = fixture(t)
+  let sends = 0
+  const { core, transport } = await operational(f, { run: () => { sends++; throw new Error('timeout') } })
+  const { command } = await core.prepareLeadStatus(actor, 'question1')
+  await approve(core, command)
+  assert.equal((await core.dispatch(actor, command.id)).state, 'UNKNOWN')
+  const restarted = createCore({ ...f, transport })
+  await restarted.dispatch(actor, command.id)
+  assert.equal(sends, 1)
+  assert.equal(f.store.read().commands[0].sendAttempts, 1)
+})
+test('PID/session contract change blocks send and pending result collection', async t => {
+  const f = fixture(t)
+  let contract = 'binding-v1'
+  const { core, sends } = await operational(f, { inspect: () => ({ session: target, owner: 'lead', pid: 123, codeHome: f.directory, contract }) })
+  const { command } = await core.prepareLeadStatus(actor, 'question1')
+  await approve(core, command)
+  contract = 'binding-v2'
+  assert.equal((await core.dispatch(actor, command.id)).reason, 'LEAD_BINDING_CHANGED')
+  assert.equal(sends(), 0)
+})
+test('automatic answer collection compares facts and generates a user report without task completion', async t => {
+  const f = fixture(t)
+  const { core } = await operational(f)
+  const { command } = await core.prepareLeadStatus(actor, 'question1')
+  await approve(core, command)
+  await core.dispatch(actor, command.id)
+  const saved = f.store.read().commands[0]
+  const transport = { inspect: () => ({ contract: 'binding-v1' }), observe: async () => correlateHistory(saved, rows(saved, { result: true }), 'OFFICIAL_APP_SERVER_API') }
+  const collector = createCore({ ...f, transport })
+  const notices = await collector.poll(actor)
+  assert.equal(collector.command(actor, command.id).state, 'ANSWERED')
+  assert.equal(collector.command(actor, command.id).verifiedFacts[0].verified, true)
+  assert.ok(notices.some(n => n.context.response?.summary === '현재 READY입니다.'))
+  assert.equal(f.snapshot.tasks[0].status, 'READY')
+})
+test('mismatched claimed status is shown as unverified rather than successful', async t => {
+  const f = fixture(t)
+  const { core } = await operational(f)
+  const { command } = await core.prepareLeadStatus(actor, 'question1')
+  await approve(core, command); await core.dispatch(actor, command.id)
+  const saved = f.store.read().commands[0]
+  const history = rows(saved, { result: true })
+  const result = JSON.parse(history[2].item.text); result.facts[0].status = 'COMPLETED'; history[2].item.text = JSON.stringify(result)
+  const collector = createCore({ ...f, transport: { inspect: () => ({ contract: 'binding-v1' }), observe: async () => correlateHistory(saved, history, 'fixture') } })
+  await collector.poll(actor)
+  assert.equal(collector.command(actor, command.id).state, 'ANSWERED_UNVERIFIED')
+  assert.equal(collector.command(actor, command.id).reason, 'LEAD_FACTS_MISMATCH')
+})
+
+function databaseFixture(directory, command, version = '0.166.0') {
+  const state = new DatabaseSync(path.join(directory, 'state_5.sqlite'))
+  state.exec('CREATE TABLE threads (id TEXT, cli_version TEXT, history_mode TEXT, archived INTEGER)')
+  state.prepare('INSERT INTO threads VALUES (?,?,?,?)').run(target, version, 'paginated', 0); state.close()
+  const history = new DatabaseSync(path.join(directory, 'thread_history_1.sqlite'))
+  history.exec('CREATE TABLE thread_items (thread_id TEXT,turn_id TEXT,item_id TEXT,item_type TEXT,item_json TEXT,rollout_ordinal INTEGER,created_at_ms INTEGER)')
+  for (const row of rows(command)) history.prepare('INSERT INTO thread_items VALUES (?,?,?,?,?,?,?)').run(target,row.turnId,row.item.id,row.item.type,JSON.stringify(row.item),row.ordinal,Date.parse(command.sentAt)+100)
+  history.close()
+}
+test('compatible local store fallback is read-only and detects unsupported version/schema', async t => {
+  const f = fixture(t)
+  const command = { id: 'request1', requestId: 'request1', target, sentAt: f.now(), message: 'request1', messageHash: messageDigest('request1') }
+  databaseFixture(f.directory, command)
+  const reader = await createLocalHistory({ codeHome: f.directory })
+  const result = await reader.read(command)
+  assert.equal(result.state, 'ACKED')
+  assert.match(result.compatibility.historySchema, /^[a-f0-9]{64}$/)
+  const state = new DatabaseSync(path.join(f.directory, 'state_5.sqlite')); state.prepare('UPDATE threads SET cli_version=?').run('unsupported'); state.close()
+  await assert.rejects(reader.read(command), { code: 'HISTORY_VERSION_UNSUPPORTED' })
+  const other = fixture(t)
+  const invalid = new DatabaseSync(path.join(other.directory, 'state_5.sqlite')); invalid.exec('CREATE TABLE threads (id TEXT)'); invalid.close()
+  await assert.rejects((await createLocalHistory({ codeHome: other.directory })).read(command), { code: 'HISTORY_SCHEMA_UNSUPPORTED' })
+})
+test('receipt import and automatic collection have no send authorization and survive a new CLI process', async t => {
+  const f = fixture(t)
+  const message = 'fixture request1'
+  const command = { id: 'request1', requestId: 'request1', target, sentAt: f.now(), message }
+  databaseFixture(f.directory, command)
+  const receipt = { requestId: command.id, target, codeHome: f.directory, preflight: { vfcOwner: 'fixture-owner' },
+    expectedAck: { request_id: command.id, lead_uuid: target }, sentAt: command.sentAt, attempts: 1, message, queueId: 'fixture-queue' }
+  const file = path.join(f.directory, 'fixture-receipt.json'); fs.writeFileSync(file, JSON.stringify(receipt))
+  const env = { ...process.env, VUDA_STATE_DIR: path.join(f.directory, 'vuda'), VUDA_CODEX_BIN: '', VUDA_LEAD_UUID: '', VUDA_LEAD_OWNER: '', VUDA_CODEX_HOME: '', VUDA_API_ENABLED: '0' }
+  for (let run = 0; run < 2; run++) {
+    const output = execFileSync(process.execPath, ['--disable-warning=ExperimentalWarning', 'scripts/vuda/cli.mjs', 'collect-receipt', file], { env, encoding: 'utf8', timeout: 20000 })
+    assert.equal(JSON.parse(output).command.state, 'ACKED')
+    assert.equal(JSON.parse(output).command.sendAttempts, 1)
+  }
+  assert.equal(f.store.read().commands.length, 1)
+})
+
+test('read-only receipt CLI collects a synthetic ACK without creating VUDA state or changing input databases', t => {
+  const f = fixture(t)
+  const command = { id: 'inspection1', requestId: 'inspection1', target, sentAt: f.now(), message: 'fixture inspection1' }
+  databaseFixture(f.directory, command)
+  const file = path.join(f.directory, 'inspection.json')
+  fs.writeFileSync(file, JSON.stringify({ requestId: command.id, target, codeHome: f.directory,
+    expectedAck: { request_id: command.id, lead_uuid: target }, sentAt: command.sentAt, attempts: 1, message: command.message }))
+  const inputs = [file, path.join(f.directory, 'state_5.sqlite'), path.join(f.directory, 'thread_history_1.sqlite')]
+  const before = inputs.map(file => fs.readFileSync(file))
+  const directory = path.join(f.directory, 'must-not-be-created')
+  const env = { ...process.env, VUDA_STATE_DIR: directory, VUDA_CODEX_BIN: '', VUDA_LEAD_UUID: '', VUDA_LEAD_OWNER: '', VUDA_CODEX_HOME: '', VUDA_API_ENABLED: '1' }
+  const result = JSON.parse(execFileSync(process.execPath, ['--disable-warning=ExperimentalWarning', 'scripts/vuda/cli.mjs', 'collect-receipt', file, '--read-only'],
+    { env, encoding: 'utf8', timeout: 20000 }))
+  assert.equal(result.readOnly, true)
+  assert.equal(result.observation.state, 'ACKED')
+  assert.equal(result.integrity.unchanged, true)
+  assert.deepEqual(result.integrity.before, result.integrity.after)
+  assert.equal(fs.existsSync(directory), false)
+  for (let i = 0; i < inputs.length; i++) assert.deepEqual(fs.readFileSync(inputs[i]), before[i])
+})
+
+test('receipt paths reject ticket directories, traversal, custom ticket paths and junction aliases', t => {
+  const f = fixture(t)
+  const tickets = path.join(f.directory, 'custom-tickets')
+  fs.mkdirSync(tickets)
+  const ticket = path.join(tickets, 'not-an-evidence.json')
+  fs.writeFileSync(ticket, '{}')
+  assert.throws(() => readReceipt(ticket, { ticketDirectory: tickets }), { code: 'RECEIPT_APPROVAL_PATH_FORBIDDEN' })
+  assert.throws(() => assertNotTicketLocation(path.join(tickets, '../custom-tickets/new'), tickets), { code: 'RECEIPT_APPROVAL_PATH_FORBIDDEN' })
+  const alias = path.join(f.directory, 'alias')
+  fs.symlinkSync(tickets, alias, 'junction')
+  assert.throws(() => assertNotTicketLocation(path.join(alias, 'new-state'), tickets), { code: 'RECEIPT_APPROVAL_PATH_FORBIDDEN' })
+  assert.throws(() => assertNotTicketLocation(path.join(f.directory, '.vocaflow/db-approvals/a')), { code: 'RECEIPT_APPROVAL_PATH_FORBIDDEN' })
+  assert.doesNotThrow(() => assertNotTicketLocation(path.join(f.directory, '.vocaflow/vuda/verification/a.json'), tickets))
+})
+
+test('existing guard still blocks ticket mutation and VUDA receipt command under protected parent', () => {
+  for (const command of [
+    'node writer.mjs C:/Users/example/.vocaflow/db-approvals/a.json',
+    'node scripts/vuda/cli.mjs collect-receipt C:/Users/example/.vocaflow/vuda/verification/a.json --read-only',
+    'cp data.json C:/Users/example/.vocaflow/db-approvals/a.json',
+  ]) assert.ok(deployApprovals(command).denies.length > 0)
+})
+
+test('scoped receipt collection preserves unrelated commands, approval and observed task state', async t => {
+  const f = fixture(t)
+  const seen = []
+  const transport = { observe: async c => { seen.push(c.id); return correlateHistory(c, rows({ ...c, message: c.id }), 'FIXTURE') } }
+  const core = createCore({ ...f, transport })
+  const receipt = id => ({ requestId: id, target, sentAt: f.now(), attempts: 1, message: id, expectedAck: { request_id: id, lead_uuid: target } })
+  core.trackReceipt(actor, receipt('only-this'))
+  core.trackReceipt(actor, receipt('untouched'))
+  f.store.update(state => { state.commands[1].approval = { id: 'unconsumed', consumedAt: null }; state.observed = { existing: 'fingerprint' } })
+  const before = structuredClone(f.store.read())
+  await core.poll(actor, { commandId: 'only-this' })
+  const after = f.store.read()
+  assert.deepEqual(seen, ['only-this'])
+  assert.equal(after.commands[0].state, 'ACKED')
+  assert.deepEqual(after.commands[1], before.commands[1])
+  assert.deepEqual(after.observed, before.observed)
+})
+test('process identity requires exact UUID and creation time; PID reuse changes the pinned contract', t => {
+  const f = fixture(t)
+  fs.mkdirSync(path.join(f.directory, 'state'))
+  fs.writeFileSync(path.join(f.directory, 'state/OWNERSHIP_REGISTRY.json'), JSON.stringify({ owners: { lead: { current_session: { agent: 'codex', session_id: target, pid: 123 } } } }))
+  let createdAt = 'first-process'
+  let exact = true
+  const binding = createBinding({ store: f.store, controlRoot: f.directory, now: f.now, principal: actor.principal, processAlive: () => true,
+    identifyProcess: () => ({ pid: 123, codex: true, createdAt, args: exact ? ['resume', target] : ['resume', 'other'] }) })
+  const before = binding.inspect({ ...scope, codeHome: f.directory })
+  createdAt = 'reused-pid'
+  assert.notEqual(binding.inspect({ ...scope, codeHome: f.directory }).contract, before.contract)
+  exact = false
+  assert.throws(() => binding.inspect({ ...scope, codeHome: f.directory }), { code: 'PROCESS_IDENTITY_UNCONFIRMED' })
+})
+test('unavailable existing proxy falls back explicitly and is not respawned on every poll', async t => {
+  const f = fixture(t)
+  const command = { id: 'request1', requestId: 'request1', target, sentAt: f.now(), message: 'request1' }
+  let connections = 0
+  const transport = await createCodexTransport({ controlRoot: 'D:/workspace/Vocaflow-AI-Control', repoRoot: process.cwd(), executable: 'fixture-cli',
+    targetConfig: { ...scope, codeHome: f.directory },
+    rpcFactory: options => {
+      connections++
+      assert.deepEqual(options.args, ['app-server', 'proxy'])
+      return { closed: false, close() {}, initialize: async () => { throw Object.assign(new Error(), { code: 'TRANSPORT_CLOSED' }) } }
+    },
+    localHistory: { read: async c => correlateHistory(c, rows(c), 'LOCAL_CODEX_STORE_READ_ONLY') },
+  })
+  for (let i = 0; i < 2; i++) {
+    const result = await transport.observe(command)
+    assert.equal(result.state, 'ACKED')
+    assert.equal(result.officialApi.reason, 'TRANSPORT_CLOSED')
+  }
+  assert.equal(connections, 1)
+})
+test('late answer recovers a timed-out request by collection only', async t => {
+  const f = fixture(t)
+  const { core, transport, sends } = await operational(f)
+  const { command } = await core.prepareLeadStatus(actor, 'question1')
+  await approve(core, command); await core.dispatch(actor, command.id)
+  f.setTime('2026-11-06T07:03:00.000Z')
+  await core.poll(actor)
+  assert.equal(core.command(actor, command.id).state, 'TIMED_OUT')
+  transport.observe = async c => correlateHistory(c, rows(c, { result: true }), 'fixture')
+  await core.poll(actor)
+  assert.equal(core.command(actor, command.id).state, 'ANSWERED')
+  assert.equal(sends(), 1)
+})
+test('session exit while waiting produces UNKNOWN without duplicate reports or sends', async t => {
+  const f = fixture(t)
+  let alive = true
+  const { core, sends } = await operational(f, { inspect: () => {
+    if (!alive) throw Object.assign(new Error(), { code: 'LEAD_BINDING_CHANGED' })
+    return { session: target, owner: 'lead', pid: 123, codeHome: f.directory, contract: 'binding-v1' }
+  } })
+  const { command } = await core.prepareLeadStatus(actor, 'question1')
+  await approve(core, command); await core.dispatch(actor, command.id)
+  alive = false
+  await core.poll(actor)
+  const count = core.command(actor, command.id).history.length
+  await core.poll(actor)
+  assert.equal(core.command(actor, command.id).state, 'UNKNOWN')
+  assert.equal(core.command(actor, command.id).history.length, count)
+  assert.equal(sends(), 1)
+})

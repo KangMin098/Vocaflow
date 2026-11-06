@@ -2,6 +2,7 @@
 import { randomUUID } from 'node:crypto'
 import { hash } from './evidence.mjs'
 import { failure } from './store.mjs'
+import { messageDigest } from './history.mjs'
 
 const sensitive = /sk-[\w-]{12,}|gh[pousr]_[\w]{12,}|\beyJ[\w-]+\.[\w-]+\.[\w-]+|(?:postgres(?:ql)?|mysql):\/\/|(?:api[_ -]?key|password|secret|token)\s*[:=]\s*\S+/i
 const dangerous = /\b(?:DB|SQL|DROP|TRUNCATE|DELETE|Auth)\b|데이터.*삭제|마이그레이션|권한|보안|인증|배포|공개|유료|결제|권리|HOLD/i
@@ -23,7 +24,7 @@ export function classify(text) {
   return { kind: 'clarify', reason: 'INTENT_UNCONFIRMED' }
 }
 
-export function createCore({ store, evidence, now, transport = null, interpreter = null }) {
+export function createCore({ store, evidence, now, transport = null, interpreter = null, apiStatus = { state: 'DISABLED' }, responseTimeoutMs = 120000, readOnlyConversation = null }) {
   const authenticate = actor => {
     if (!actor?.principal || !['local', 'telegram', 'mcp'].includes(actor.channel) || !['operator', 'approver'].includes(actor.role)) throw failure('UNAUTHENTICATED')
   }
@@ -32,7 +33,8 @@ export function createCore({ store, evidence, now, transport = null, interpreter
     if (!state.notices.some(n => n.key === key)) state.notices.push({ id: randomUUID(), key, principal, type, text, context, at: now(), seen: [] })
   }
   const view = command => ({ id: command.id, task: command.task, intent: command.intent, state: command.state, reason: command.reason,
-    contract: command.contract, approval: command.approval, history: command.history, result: command.result })
+    contract: command.contract, approval: command.approval, history: command.history, result: command.result, evidence: command.evidence,
+    ...(command.requestId ? { requestId: command.requestId, sendAttempts: command.sendAttempts || 0, response: command.response, verifiedFacts: command.verifiedFacts } : {}) })
   const step = (command, state, detail = {}) => {
     command.state = state
     Object.assign(command, detail)
@@ -43,28 +45,57 @@ export function createCore({ store, evidence, now, transport = null, interpreter
       authenticate(actor)
       if (typeof text !== 'string' || !text.trim() || text.length > 8000 || sensitive.test(text)) throw failure('INVALID_OR_SENSITIVE_INPUT')
       if (typeof requestId !== 'string' || requestId.length > 160) throw failure('INVALID_REQUEST_ID')
+      if (actor.channel === 'local' && readOnlyConversation) {
+        const answer = await readOnlyConversation(text)
+        if (answer) return answer
+      }
       const existing = store.read().messages.find(m => m.principal === actor.principal && m.requestId === requestId)
       if (existing) {
         if (existing.inputHash !== hash([text, context])) throw failure('REQUEST_ID_CONFLICT')
         return existing.answer
       }
+      if (/^(?:Lead|리드)(?:에게|에)?\s*.*(?:개발\s*상태|진행\s*상황).*(?:물어|질문|조회|확인|알려)/i.test(text)) return core.prepareLeadStatus(actor, requestId)
+      if (/^(?:Lead|리드|VUDA).*연결.*확인/i.test(text)) {
+        const answer = await core.ping(actor)
+        store.update(state => state.messages.push({ principal: actor.principal, channel: actor.channel, requestId,
+          inputHash: hash([text, context]), context: { task: null }, answer, at: now() }))
+        return answer
+      }
       const snapshot = await evidence()
       let parsed = classify(text.trim())
+      let interpreted = null
+      let api = apiStatus
       if (parsed.kind === 'clarify' && interpreter) {
-        const result = await interpreter({ text, snapshot, principal: actor.principal })
+        let result
+        try { result = await interpreter({ text, snapshot, principal: actor.principal }); api = { state: 'VERIFIED_RESPONSE' } }
+        catch (error) { api = { state: 'BLOCKED', reason: error.code || 'API_UNAVAILABLE' } }
         // Model interpretation can propose a target/intent, never approve or send freeform commands.
         if (intents.includes(result?.intent) && /^T-\d+$/.test(result.task || '') &&
             (text.includes(result.task) || context.task === result.task)) parsed = { kind: 'command', intent: result.intent, task: result.task }
+        if (result?.risk === 'HUMAN_APPROVAL') parsed = { kind: 'approval', reason: 'API_RISK_ESCALATION' }
+        if (result?.risk === 'HUMAN_DECISION') parsed = { kind: 'decision', reason: 'API_DECISION_ESCALATION' }
+        if (result?.intent === 'question') { parsed = { kind: 'question' }; interpreted = result }
       }
       const historyTask = store.read().messages.filter(m => m.principal === actor.principal).at(-1)?.context?.task
       const taskId = /\bT-\d+\b/.exec(text)?.[0] || context.task || parsed.task || historyTask
       let answer
       if (parsed.kind === 'question') {
+        const instructionId = /[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}/i.exec(text)?.[0]
+        const priorMessage = store.read().messages.filter(m => m.principal === actor.principal).at(-1)
+        const priorCommandId = priorMessage?.answer?.command?.id
+        if (instructionId || (priorCommandId && /지시|수신|실행|결과/.test(text))) await core.poll(actor)
+        const command = store.read().commands.find(c => c.principal === actor.principal && c.id === (instructionId || (/지시|수신|실행|결과/.test(text) ? priorCommandId : null)))
+        if (instructionId && !command) throw failure('COMMAND_NOT_FOUND')
         const tasks = taskId ? snapshot.tasks.filter(t => t.id === taskId) : snapshot.tasks.filter(t => !terminal.has(t.status))
+        if (interpreter && !interpreted) {
+          try { interpreted = await interpreter({ text, snapshot: { ...snapshot, tasks }, principal: actor.principal }); api = { state: 'VERIFIED_RESPONSE' } }
+          catch (error) { api = { state: 'BLOCKED', reason: error.code || 'API_UNAVAILABLE' } }
+        }
         answer = { kind: 'answer', facts: { at: snapshot.at, head: snapshot.head, policy: snapshot.policy,
-          totalMatched: tasks.length, tasks: tasks.slice(0, 20), ...(/오늘.*(?:main|통합)/i.test(text) ? { today: snapshot.today || [] } : {}) }, sources: snapshot.sources, inference: [], unknown: snapshot.unknown }
+          totalMatched: tasks.length, tasks: tasks.slice(0, 20), ...(/오늘.*(?:main|통합)/i.test(text) ? { today: snapshot.today || [] } : {}) }, sources: snapshot.sources,
+          inference: interpreted?.answer ? [interpreted.answer] : [], unknown: snapshot.unknown, api, ...(command ? { command: view(command) } : {}) }
       } else if (parsed.kind === 'clarify' || !taskId) {
-        answer = { kind: 'question', reason: 'EXACT_TASK_REQUIRED', text: '대상 TASK ID와 원하는 행동을 알려 주세요. 예: T-0123 원인을 분석해.', context: { task: taskId || null } }
+        answer = { kind: 'question', reason: 'EXACT_TASK_REQUIRED', text: '대상 TASK ID와 원하는 행동을 알려 주세요. 예: T-0123 원인을 분석해.', context: { task: taskId || null }, api }
       } else {
         const task = snapshot.tasks.find(t => t.id === taskId)
         if (!task) throw failure('TASK_NOT_FOUND')
@@ -99,27 +130,140 @@ export function createCore({ store, evidence, now, transport = null, interpreter
       })
       return answer
     },
+    trackReceipt(actor, receipt) {
+      authenticate(actor)
+      if (!receipt?.requestId || receipt.expectedAck?.request_id !== receipt.requestId || receipt.expectedAck?.lead_uuid !== receipt.target ||
+          !Number.isFinite(Date.parse(receipt.sentAt)) || receipt.attempts !== 1 || typeof receipt.message !== 'string') throw failure('RECEIPT_INVALID')
+      return store.update(state => {
+        const prior = state.commands.find(c => c.id === receipt.requestId)
+        const digest = messageDigest(receipt.message)
+        if (prior) {
+          if (prior.principal !== actor.principal || prior.target !== receipt.target || prior.messageHash !== digest) throw failure('REQUEST_ID_CONFLICT')
+          return view(prior)
+        }
+        const command = { id: receipt.requestId, requestId: receipt.requestId, principal: actor.principal, task: null,
+          intent: 'historical_ping', target: receipt.target, sentAt: receipt.sentAt, receipt: receipt.queueId,
+          messageHash: digest, sendAttempts: 1, state: 'QUEUED_REMOTE', historicalReadOnly: true,
+          history: [{ state: 'QUEUED_REMOTE', at: receipt.sentAt }] }
+        state.commands.push(command)
+        return view(command)
+      })
+    },
+    async prepareLeadStatus(actor, requestId = randomUUID()) {
+      authenticate(actor)
+      const snapshot = await evidence()
+      const binding = transport?.inspect()
+      if (!binding) throw failure('LEAD_TARGET_NOT_CONFIGURED')
+      return store.update(state => {
+        const prior = state.commands.find(c => c.id === requestId)
+        if (prior) {
+          if (prior.principal !== actor.principal || prior.intent !== 'lead_status') throw failure('REQUEST_ID_CONFLICT')
+          return { kind: 'lead_request', duplicate: true, command: view(prior) }
+        }
+        const message = [
+          'One read-only development status question for the existing Execution Lead. No general work execution permission is granted.',
+          `Request ID: ${requestId}`,
+          'First reply with a JSON ACK line: ' + JSON.stringify({ request_id: requestId, lead_uuid: binding.session, status: 'ACK' }),
+          'Then reply with a JSON RESULT line using the same request_id and lead_uuid, a brief summary, facts as [{task_id,status,commit}], and unknown as an array.',
+          'Use existing context or read-only VFC/Git evidence. Do not change code, Git, VFC or DB; do not run QA, deploy, create/continue tasks, change permissions or contact Root.',
+          'Report only established facts; mark unavailable information unknown. This question grants no follow-up execution authority.',
+          JSON.stringify({ observedHead: snapshot.head, observedAt: snapshot.at }),
+        ].join('\n')
+        const approval = { id: randomUUID(), requestId, target: binding.session, owner: binding.owner,
+          scope: 'ONE_READ_ONLY_LEAD_STATUS_MESSAGE', bindingContract: binding.contract, messageHash: messageDigest(message),
+          expires: new Date(Date.parse(now()) + 30 * 60000).toISOString(), status: 'PENDING' }
+        approval.digest = hash(approval)
+        const command = { id: requestId, requestId, principal: actor.principal, task: null, intent: 'lead_status', target: binding.session,
+          bindingContract: binding.contract, message, messageHash: approval.messageHash, approval, contract: approval.digest,
+          state: 'AWAITING_APPROVAL', sendAttempts: 0, history: [{ state: 'RECEIVED', at: now() }, { state: 'AWAITING_APPROVAL', at: now() }] }
+        state.commands.push(command)
+        notice(state, actor.principal, 'APPROVAL', 'Lead 읽기 전용 상태 질문 1건의 새 전송 승인이 필요합니다. 기존 Ping 승인은 재사용하지 않습니다.', { command: command.id, approval })
+        return { kind: 'lead_request', command: view(command), preview: message }
+      })
+    },
+    async ping(actor) {
+      authenticate(actor)
+      let grant
+      try { grant = transport?.binding() } catch (error) { return { kind: 'connection', state: 'BLOCKED', reason: error.code || 'LEAD_CONNECTION_NOT_APPROVED' } }
+      if (!grant) return { kind: 'connection', state: 'BLOCKED', reason: 'LEAD_CONNECTION_NOT_APPROVED' }
+      const command = store.update(state => {
+        const key = hash([actor.principal, grant.id, 'ping'])
+        const prior = state.commands.find(c => c.key === key)
+        if (prior) return { ...prior, duplicate: true }
+        const item = { id: randomUUID(), key, principal: actor.principal, task: null, intent: 'ping', target: grant.session,
+          bindingId: grant.id, nonce: randomUUID(), contract: hash([grant.id, grant.owner, grant.session, grant.expires]), state: 'VALIDATED', history: [{ state: 'RECEIVED', at: now() }, { state: 'VALIDATED', at: now() }] }
+        state.commands.push(item)
+        return { ...item }
+      })
+      if (command.duplicate) return { kind: 'connection', duplicate: true, command: view(command) }
+      try {
+        await transport.probe({ session: grant.session, agent: 'codex', processLive: true })
+        // Probe success does not authorize execution. This grant allows only one read-only ACK exchange.
+        store.update(state => step(state.commands.find(c => c.id === command.id), 'DISPATCHING'))
+        const receipt = await transport.send(command)
+        store.update(state => step(state.commands.find(c => c.id === command.id), receipt?.queued ? 'QUEUED_REMOTE' : 'UNKNOWN', { receipt: receipt?.id || null }))
+      } catch (error) {
+        store.update(state => {
+          const item = state.commands.find(c => c.id === command.id)
+          step(item, item.state === 'DISPATCHING' ? 'UNKNOWN' : 'BLOCKED', { reason: error.code || 'LEAD_UNAVAILABLE' })
+        })
+      }
+      return { kind: 'connection', command: core.command(actor, command.id) }
+    },
     async decide(actor, { commandId, approvalId, digest, decision }) {
       authenticate(actor)
       if (actor.role !== 'approver' || !['approve', 'reject', 'hold', 'revise'].includes(decision)) throw failure('APPROVAL_FORBIDDEN')
       const snapshot = await evidence()
+      const pending = store.read().commands.find(c => c.id === commandId && c.principal === actor.principal)
+      const leadBinding = pending?.intent === 'lead_status' ? transport?.inspect() : null
       return store.update(state => {
         const command = state.commands.find(c => c.id === commandId && c.principal === actor.principal)
         const approval = command?.approval
         if (!approval || approval.id !== approvalId || approval.digest !== digest) throw failure('APPROVAL_TARGET_MISMATCH')
         if (approval.status !== 'PENDING' || command.state !== 'AWAITING_APPROVAL') throw failure('APPROVAL_ALREADY_DECIDED')
         if (Date.parse(approval.expires) <= Date.parse(now())) throw failure('APPROVAL_EXPIRED')
-        if (snapshot.tasks.find(t => t.id === command.task)?.contract !== command.contract) throw failure('CONTRACT_CHANGED')
+        if (command.intent === 'lead_status' ? leadBinding?.contract !== command.bindingContract : snapshot.tasks.find(t => t.id === command.task)?.contract !== command.contract) throw failure('CONTRACT_CHANGED')
         approval.status = decision.toUpperCase()
+        if (decision === 'approve') approval.status = 'APPROVED'
         approval.decidedBy = actor.principal
-        step(command, decision === 'reject' ? 'REJECTED' : decision === 'hold' ? 'HELD' : 'BLOCKED',
-          { reason: decision === 'approve' ? 'OFFICIAL_APPROVAL_GATE_REQUIRED' : decision === 'revise' ? 'REVISION_REQUIRED' : decision.toUpperCase() })
+        step(command, command.intent === 'lead_status' && decision === 'approve' ? 'QUEUED' : decision === 'reject' ? 'REJECTED' : decision === 'hold' ? 'HELD' : 'BLOCKED',
+          { reason: decision === 'approve' ? command.intent === 'lead_status' ? 'ONE_READ_ONLY_MESSAGE_APPROVED' : 'OFFICIAL_APPROVAL_GATE_REQUIRED' : decision === 'revise' ? 'REVISION_REQUIRED' : decision.toUpperCase() })
         notice(state, actor.principal, 'DECISION', `승인 요청 처리: ${decision}`, { command: command.id })
         return view(command)
       })
     },
     async dispatch(actor, commandId) {
       authenticate(actor)
+      const leadRequest = store.read().commands.find(c => c.id === commandId && c.principal === actor.principal && c.intent === 'lead_status')
+      if (leadRequest) {
+        if (leadRequest.state !== 'QUEUED') return view(leadRequest)
+        let binding
+        try {
+          binding = transport.inspect()
+          if (binding.contract !== leadRequest.bindingContract) throw failure('LEAD_BINDING_CHANGED')
+          await transport.probe({ session: binding.session, agent: 'codex', processLive: true })
+        } catch (error) {
+          store.update(state => step(state.commands.find(c => c.id === commandId), 'BLOCKED', { reason: error.code || 'LEAD_UNAVAILABLE' }))
+          return core.command(actor, commandId)
+        }
+        const reserved = store.update(state => {
+          const command = state.commands.find(c => c.id === commandId)
+          if (command.state !== 'QUEUED' || command.sendAttempts) return null
+          if (command.approval?.status !== 'APPROVED' || Date.parse(command.approval.expires) <= Date.parse(now())) throw failure('OUTBOUND_APPROVAL_REQUIRED')
+          step(command, 'DISPATCHING')
+          return { ...command }
+        })
+        if (reserved) {
+          let receipt
+          let reason = null
+          try { receipt = await transport.send(reserved) } catch (error) { reason = error.code || 'CLI_QUEUE_OUTCOME_UNKNOWN' }
+          store.update(state => {
+            const command = state.commands.find(c => c.id === commandId)
+            step(command, receipt?.queued ? 'QUEUED_REMOTE' : command.sendAttempts ? 'UNKNOWN' : 'BLOCKED', { receipt: receipt?.id || null, reason })
+          })
+        }
+        return core.command(actor, commandId)
+      }
       let snapshot = await evidence()
       const pending = store.read().commands.find(c => c.id === commandId && c.principal === actor.principal)
       const candidate = snapshot.tasks.find(t => t.id === pending?.task)
@@ -138,6 +282,9 @@ export function createCore({ store, evidence, now, transport = null, interpreter
         }
         if (!transport || !transport.verified(task)) {
           step(command, 'BLOCKED', { reason: 'EXECUTOR_CONNECTION_UNVERIFIED' }); return null
+        }
+        if (transport.supports && !transport.supports(command.intent)) {
+          step(command, 'BLOCKED', { reason: 'CONNECTION_SCOPE_FORBIDDEN' }); return null
         }
         // Durable reservation BEFORE I/O: lost response/restart requires reconciliation, never resend.
         step(command, 'DISPATCHING')
@@ -161,19 +308,90 @@ export function createCore({ store, evidence, now, transport = null, interpreter
       if (!command) throw failure('COMMAND_NOT_FOUND')
       return view(command)
     },
-    async poll(actor) {
+    async poll(actor, { commandId = null } = {}) {
       authenticate(actor)
-      const snapshot = await evidence()
+      let snapshot = await evidence()
       const observations = new Map()
       if (transport?.observe) {
-        for (const command of store.read().commands.filter(c => c.principal === actor.principal && ['DISPATCHING', 'QUEUED_REMOTE', 'ACKED', 'STARTED', 'VERIFIED', 'UNKNOWN'].includes(c.state))) {
-          try { observations.set(command.id, await transport.observe(command)) } catch { observations.set(command.id, { state: 'UNKNOWN' }) }
+          for (const command of store.read().commands.filter(c => c.principal === actor.principal && (!commandId || c.id === commandId) && !(c.intent === 'historical_ping' && c.state === 'ACKED') && ['DISPATCHING', 'QUEUED_REMOTE', 'DELIVERED', 'ACKED', 'STARTED', 'VERIFIED', 'UNKNOWN', 'TIMED_OUT'].includes(c.state))) {
+          try {
+            if (command.intent === 'lead_status' && transport.inspect().contract !== command.bindingContract) throw failure('LEAD_BINDING_CHANGED')
+            observations.set(command.id, await transport.observe(command))
+          } catch (error) { observations.set(command.id, { state: 'UNKNOWN', reason: error.code || 'EXECUTOR_UNAVAILABLE' }) }
         }
       }
+      if (observations.size) snapshot = await evidence()
       return store.update(state => {
-        for (const command of state.commands.filter(c => c.principal === actor.principal)) {
+          for (const command of state.commands.filter(c => c.principal === actor.principal && (!commandId || c.id === commandId))) {
           const task = snapshot.tasks.find(t => t.id === command.task)
           const observed = observations.get(command.id)
+          if (command.requestId) {
+            if (!observed) continue
+            if (observed.state === 'UNKNOWN') {
+              if (command.state !== 'UNKNOWN') {
+                step(command, 'UNKNOWN', { reason: observed.reason })
+                notice(state, actor.principal, 'BLOCKER', 'Lead 응답 조회를 확인할 수 없습니다. 재전송하지 않습니다.', { command: command.id, reason: observed.reason })
+              }
+              continue
+            }
+            const previous = command.state
+            if (observed.received && !command.deliveryProof) {
+              command.deliveryProof = observed.received
+              step(command, 'DELIVERED')
+            }
+            if (observed.ack && !command.ackProof) {
+              command.ackProof = observed.ack
+              step(command, 'ACKED')
+              command.result = JSON.stringify(observed.ack.value)
+            }
+            command.evidence = { source: observed.source, received: command.deliveryProof || null, ack: command.ackProof || null,
+              compatibility: observed.compatibility || null, officialApi: observed.officialApi || { state: 'AVAILABLE' } }
+            if (command.intent === 'lead_status' && observed.ack && observed.result) {
+              const response = observed.result.value
+              const facts = response.facts
+              if (typeof response.summary !== 'string' || response.summary.length > 2000 || sensitive.test(response.summary) || !Array.isArray(facts) || facts.length > 50 ||
+                  facts.some(f => !f || typeof f !== 'object' || !/^T-\d+$/.test(f.task_id || '') || typeof f.status !== 'string') ||
+                  !Array.isArray(response.unknown) || response.unknown.length > 20 || response.unknown.some(s => typeof s !== 'string' || s.length > 500 || sensitive.test(s))) {
+                step(command, 'ANSWERED_UNVERIFIED', { reason: 'LEAD_RESPONSE_INVALID' })
+              } else {
+                const verified = facts.map(f => {
+                  const task = snapshot.tasks.find(t => t.id === f.task_id)
+                  return { task: f.task_id, status: f.status, verified: !!task && f.status === task.status && (!f.commit || f.commit === task.commit || f.commit === snapshot.head) }
+                })
+                command.response = { summary: response.summary, unknown: response.unknown }
+                command.verifiedFacts = verified
+                command.evidence.result = { source: observed.result.source, turnId: observed.result.turnId, itemId: observed.result.itemId }
+                step(command, facts.length > 0 && verified.every(f => f.verified) ? 'ANSWERED' : 'ANSWERED_UNVERIFIED', { reason: verified.some(f => !f.verified) ? 'LEAD_FACTS_MISMATCH' : 'LEAD_RESPONSE_COLLECTED' })
+              }
+            }
+            if (command.sentAt && Date.parse(now()) - Date.parse(command.sentAt) > responseTimeoutMs &&
+                !['ANSWERED', 'ANSWERED_UNVERIFIED', 'TIMED_OUT'].includes(command.state) && !(command.historicalReadOnly && command.ackProof)) {
+              step(command, 'TIMED_OUT', { reason: 'LEAD_RESPONSE_TIMEOUT' })
+            }
+            if (command.state !== previous) notice(state, actor.principal, 'RESULT', `Lead 요청 ${command.id}: ${command.state}`, {
+              command: command.id, state: command.state, response: command.response || command.result || null, verifiedFacts: command.verifiedFacts || [], source: observed.source,
+            })
+            continue
+          }
+          if (command.intent === 'ping') {
+            if (observed?.state === 'ACKED' && observed.command === command.id && observed.contract === command.contract && observed.nonce === command.nonce &&
+                observed.bindingId === command.bindingId && observed.summary === 'VUDA_PING_ACK' && command.state !== 'ACKED') {
+              step(command, 'DELIVERED')
+              step(command, 'ACKED', { result: observed.summary, evidence: { source: 'OFFICIAL_ASSISTANT_MESSAGE', queueId: command.receipt, bindingId: command.bindingId } })
+              notice(state, actor.principal, 'RESULT', 'Lead의 비파괴 연결 확인 응답을 받았습니다. 작업 실행·완료는 요청하지 않았습니다.', { command: command.id })
+            } else if (observed?.state === 'UNKNOWN' && !['ACKED', 'UNKNOWN'].includes(command.state)) {
+              step(command, 'UNKNOWN', { reason: 'EXECUTOR_DISCONNECTED' })
+              notice(state, actor.principal, 'BLOCKER', 'Lead 연결 결과를 확인할 수 없습니다. 재전송하지 않았습니다.', { command: command.id })
+            }
+            continue
+          }
+          if (observed?.state === 'UNKNOWN' || (task && (task.session !== command.target || task.contract !== command.contract) && ['QUEUED_REMOTE', 'ACKED', 'STARTED', 'VERIFIED', 'DISPATCHING'].includes(command.state))) {
+            if (command.state !== 'UNKNOWN') {
+              step(command, 'UNKNOWN', { reason: 'EXECUTOR_CONNECTION_UNCONFIRMED' })
+              notice(state, actor.principal, 'BLOCKER', 'Agent 연결 또는 계약이 바뀌었습니다. 재전송하지 않았습니다.', { command: command.id, task: command.task })
+            }
+            continue
+          }
           if (observed && task?.contract === command.contract) {
             const chain = ['QUEUED_REMOTE', 'DELIVERED', 'ACKED', 'STARTED', 'VERIFIED', 'COMPLETED']
             const index = chain.indexOf(observed.state)
@@ -190,11 +408,11 @@ export function createCore({ store, evidence, now, transport = null, interpreter
             }
           }
           // A task record alone cannot bind an execution result to this particular instruction.
-          if (['DISPATCHING', 'ACKED', 'STARTED', 'VERIFIED'].includes(command.state) && (!task || !task.processLive)) {
+          if (['DISPATCHING', 'QUEUED_REMOTE', 'ACKED', 'STARTED', 'VERIFIED'].includes(command.state) && (!task || !task.processLive)) {
             step(command, 'UNKNOWN', { reason: 'EXECUTOR_DISCONNECTED' })
           }
         }
-        for (const task of snapshot.tasks) {
+        for (const task of commandId ? [] : snapshot.tasks) {
           const key = `${actor.principal}:${task.id}`
           const previous = state.observed[key]
           const next = hash([task.status, task.commit, task.integrated, task.blocker, task.processLive])

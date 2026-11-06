@@ -8,36 +8,85 @@ import { createEvidence } from './evidence.mjs'
 import { createCore } from './core.mjs'
 import { createCodexTransport } from './codex.mjs'
 import { handleInput, render, createTelegram, handleMcp } from './adapters.mjs'
-import { createInterpreter } from './interpreter.mjs'
+import { configureInterpreter } from './interpreter.mjs'
+import { createBinding } from './binding.mjs'
+import { createLocalHistory } from './history.mjs'
+import { readReceipt, receiptCommand, assertNotTicketLocation } from './receipt.mjs'
+import { receiptIntegrity } from './integrity.mjs'
+import { createReadOnlyConversation } from './conversation.mjs'
 
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 const controlRoot = process.env.VUDA_CONTROL_ROOT || 'D:/workspace/Vocaflow-AI-Control'
 const now = () => new Date().toISOString()
-const store = createStore(process.env.VUDA_STATE_DIR || path.join(os.homedir(), '.vocaflow', 'vuda'))
+const [mode = 'chat', ...words] = process.argv.slice(2)
+const readOnlyReceipt = mode === 'collect-receipt' && words[1] === '--read-only'
+let importedReceipt = null
+let integrityBefore = null
+if (mode === 'collect-receipt') {
+  try {
+    if (words.length !== (readOnlyReceipt ? 2 : 1)) throw Object.assign(new Error(), { code: 'RECEIPT_ARGUMENTS_INVALID' })
+    importedReceipt = readReceipt(words[0])
+    if (readOnlyReceipt) integrityBefore = receiptIntegrity({ file: words[0], codeHome: process.env.VUDA_CODEX_HOME || importedReceipt.codeHome,
+      stateDirectory: process.env.VUDA_STATE_DIR || path.join(os.homedir(), '.vocaflow', 'vuda') })
+  } catch (error) { console.error(JSON.stringify({ error: error.code || 'RECEIPT_UNREADABLE' })); process.exit(1) }
+}
+const stateDirectory = process.env.VUDA_STATE_DIR || path.join(os.homedir(), '.vocaflow', 'vuda')
+let activeStore = null
+const activateStore = () => {
+  if (!activeStore) { assertNotTicketLocation(stateDirectory); activeStore = createStore(stateDirectory) }
+  return activeStore
+}
+const store = readOnlyReceipt ? null : { read: () => activateStore().read(), update: callback => activateStore().update(callback) }
 const evidence = createEvidence({ controlRoot, repoRoot, now })
 // The OS account is the local identity. Remote adapters require an explicit mapping to it.
 const principal = `local:${os.userInfo().username}`
 const actor = { principal, role: 'approver', channel: 'local' }
 let transport = null
-if (process.env.VUDA_CODEX_BIN) transport = await createCodexTransport({ controlRoot, repoRoot, executable: process.env.VUDA_CODEX_BIN })
-let interpreter = null
-if (process.env.VUDA_API_ENABLED === '1') interpreter = createInterpreter({ store, now, config: {
-  apiKey: process.env.OPENAI_API_KEY, model: process.env.VUDA_MODEL,
-  dailyUsd: Number(process.env.VUDA_API_DAILY_USD), monthlyUsd: Number(process.env.VUDA_API_MONTHLY_USD),
-  inputPerMillion: Number(process.env.VUDA_API_INPUT_PER_MILLION), outputPerMillion: Number(process.env.VUDA_API_OUTPUT_PER_MILLION),
-} })
-const core = createCore({ store, evidence, now, transport, interpreter })
-const [mode = 'chat', ...words] = process.argv.slice(2)
+const bindingOptions = { store, controlRoot, now, principal }
+const binding = createBinding(bindingOptions)
+const targetConfig = process.env.VUDA_LEAD_UUID || importedReceipt ? {
+  ownerId: process.env.VUDA_LEAD_OWNER || importedReceipt?.preflight?.vfcOwner,
+  sessionId: process.env.VUDA_LEAD_UUID || importedReceipt?.target,
+  codeHome: process.env.VUDA_CODEX_HOME || importedReceipt?.codeHome,
+} : null
+const localHistory = targetConfig?.codeHome ? await createLocalHistory({ codeHome: targetConfig.codeHome }) : null
+if (process.env.VUDA_CODEX_BIN || localHistory) transport = await createCodexTransport({ controlRoot, repoRoot,
+  executable: process.env.VUDA_CODEX_BIN || null, binding, targetConfig, localHistory, store, now })
+const { interpreter, apiStatus } = mode === 'collect-receipt'
+  ? { interpreter: null, apiStatus: { state: 'DISABLED' } } : configureInterpreter({ store, now })
+const core = readOnlyReceipt ? null : createCore({ store, evidence, now, transport, interpreter, apiStatus,
+  readOnlyConversation: createReadOnlyConversation({ repoRoot, evidence }) })
 const reportError = error => ({ error: error.code || 'REQUEST_FAILED' })
 try {
-  if (mode === 'ask') console.log(render(await handleInput(core, actor, words.join(' '))))
+  if (mode === 'collect-receipt') {
+    if (readOnlyReceipt) {
+      if (!transport) throw Object.assign(new Error(), { code: 'EXECUTOR_UNAVAILABLE' })
+      const observation = await transport.observe(receiptCommand(importedReceipt))
+      const integrityAfter = receiptIntegrity({ file: words[0], codeHome: targetConfig.codeHome, stateDirectory })
+      const unchanged = JSON.stringify(integrityBefore) === JSON.stringify(integrityAfter)
+      console.log(JSON.stringify({ kind: 'lead_collection_inspection', readOnly: true,
+        requestId: importedReceipt.requestId, observation, integrity: { unchanged, before: integrityBefore, after: integrityAfter } }))
+      if (!unchanged) process.exitCode = 1
+    } else {
+      core.trackReceipt(actor, importedReceipt)
+      await core.poll(actor, { commandId: importedReceipt.requestId })
+      console.log(render({ kind: 'lead_collection', command: core.command(actor, importedReceipt.requestId) }))
+    }
+  }
+  else if (mode === 'lead-bind') {
+    const { findAgentPid } = await import('../../agents/scripts/lock.mjs')
+    const self = createBinding({ ...bindingOptions, callerThread: process.env.CODEX_THREAD_ID, callerPid: findAgentPid('codex') })
+    console.log(JSON.stringify(self.register({ ownerId: words[0], codeHome: process.env.VUDA_CODEX_HOME || process.env.CODEX_HOME })))
+  }
+  else if (mode === 'lead-unbind') console.log(JSON.stringify(binding.revoke()))
+  else if (mode === 'ask') console.log(render(await handleInput(core, actor, words.join(' '))))
   else if (mode === 'poll') console.log(render(await core.poll(actor)))
   else if (mode === 'chat') {
     console.log('VUDA · 로컬 대화. /poll 알림 · /command ID · /decide JSON · /exit 종료')
     const input = createInterface({ input: process.stdin, output: process.stdout, terminal: process.stdin.isTTY })
     let busy = false
     const timer = setInterval(async () => {
-      if (busy) return
+      if (busy || !activeStore) return
       busy = true
       try {
         for (const item of await core.poll(actor)) {

@@ -8,9 +8,10 @@ import { execFileSync } from 'node:child_process'
 import { createStore } from './store.mjs'
 import { createCore, classify } from './core.mjs'
 import { createEvidence } from './evidence.mjs'
-import { telegramActor, handleMcp, createTelegram } from './adapters.mjs'
-import { createInterpreter } from './interpreter.mjs'
+import { telegramActor, handleMcp, createTelegram, handleInput } from './adapters.mjs'
+import { createInterpreter, configureInterpreter } from './interpreter.mjs'
 import { createCodexTransport } from './codex.mjs'
+import { createBinding } from './binding.mjs'
 
 const local = { principal: 'user', channel: 'local', role: 'approver' }
 const telegram = { ...local, channel: 'telegram' }
@@ -265,4 +266,124 @@ test('official Codex adapter verifies live binding and ignores user messages as 
   assert.equal(observation.state, 'ACKED')
   assert.deepEqual(observation.phases, ['ACKED'])
   transport.close()
+})
+test('Lead self-registration requires current VFC UUID and exact caller PID; expiration and revoke are enforced', t => {
+  const { directory, store, now, setTime } = fixture(t)
+  const control = path.join(directory, 'control')
+  fs.mkdirSync(path.join(control, 'state'), { recursive: true })
+  const current = { agent: 'codex', session_id: 'aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee', pid: 123 }
+  const file = path.join(control, 'state/OWNERSHIP_REGISTRY.json')
+  fs.writeFileSync(file, JSON.stringify({ owners: { lead: { current_session: current } } }))
+  const options = { store, controlRoot: control, now, principal: 'user', callerThread: current.session_id, callerPid: 123, processAlive: () => true }
+  const binding = createBinding(options)
+  assert.throws(() => createBinding({ ...options, callerPid: 456 }).register({ ownerId: 'lead', codeHome: directory }), { code: 'LEAD_SELF_REGISTRATION_REQUIRED' })
+  assert.equal(binding.register({ ownerId: 'lead', codeHome: directory }).scope, 'READ_ONLY_PING')
+  assert.equal(binding.current().session, current.session_id)
+  fs.writeFileSync(file, JSON.stringify({ owners: { lead: { current_session: null } } }))
+  assert.throws(() => binding.current(), { code: 'LEAD_BINDING_CHANGED' })
+  fs.writeFileSync(file, JSON.stringify({ owners: { lead: { current_session: current } } }))
+  setTime('2026-11-06T05:00:00.000Z')
+  assert.throws(() => binding.current(), { code: 'LEAD_CONNECTION_NOT_APPROVED' })
+  binding.register({ ownerId: 'lead', codeHome: directory })
+  binding.revoke()
+  assert.throws(() => binding.current(), { code: 'LEAD_CONNECTION_NOT_APPROVED' })
+})
+test('read-only ping records queue, actual assistant ACK and duplicate suppression separately', async t => {
+  let sent = 0
+  let message
+  let correctNonce = false
+  const grant = { id: 'grant', owner: 'lead', session: 'session', expires: '2026-11-06T05:00:00Z' }
+  const transport = { binding: () => grant, probe: async () => {}, send: async c => { sent++; message = c; return { queued: true, id: 'queue' } }, observe: async c => ({
+    command: c.id, contract: c.contract, bindingId: c.bindingId, nonce: correctNonce ? c.nonce : 'wrong', state: 'ACKED', summary: 'VUDA_PING_ACK',
+  }) }
+  const { core } = fixture(t, { transport })
+  const a = await submit(core, 'Lead 연결 확인해')
+  assert.equal(a.command.state, 'QUEUED_REMOTE')
+  await core.poll(local)
+  assert.equal(core.command(local, message.id).state, 'QUEUED_REMOTE')
+  correctNonce = true
+  assert.ok((await core.poll(local)).some(n => n.type === 'RESULT'))
+  assert.equal(core.command(local, message.id).state, 'ACKED')
+  assert.deepEqual(core.command(local, message.id).history.slice(-2).map(h => h.state), ['DELIVERED', 'ACKED'])
+  const b = await submit(core, 'Lead 연결 확인해', telegram)
+  assert.equal(b.duplicate, true)
+  assert.equal(sent, 1)
+  assert.equal(core.command(local, message.id).evidence.source, 'OFFICIAL_ASSISTANT_MESSAGE')
+})
+test('missing Lead approval never probes or queues a message', async t => {
+  const { core } = fixture(t)
+  assert.equal((await submit(core, 'Lead 연결 확인해')).reason, 'LEAD_CONNECTION_NOT_APPROVED')
+})
+test('scope consent for ping does not authorize ordinary task execution', async t => {
+  const { core } = fixture(t, { transport: { verified: () => true, supports: () => false, send: () => assert.fail('no scope') } })
+  const { command } = await submit(core)
+  assert.equal((await core.dispatch(local, command.id)).reason, 'CONNECTION_SCOPE_FORBIDDEN')
+})
+test('unavailable observation becomes UNKNOWN once and reports without resend', async t => {
+  const transport = { verified: () => true, send: async () => ({ queued: true, id: 'queue' }), observe: async () => { throw new Error('offline') } }
+  const { core } = fixture(t, { transport })
+  const { command } = await submit(core)
+  await core.dispatch(local, command.id)
+  assert.ok((await core.poll(local)).some(n => n.type === 'BLOCKER'))
+  assert.equal(core.command(local, command.id).state, 'UNKNOWN')
+  const count = core.command(local, command.id).history.length
+  await core.poll(local)
+  assert.equal(core.command(local, command.id).history.length, count)
+})
+test('optional API configuration and runtime failures preserve factual local queries', async t => {
+  const { store, now } = fixture(t)
+  const disabled = configureInterpreter({ store, now, env: { VUDA_API_ENABLED: '1' } })
+  assert.equal(disabled.apiStatus.reason, 'API_SPENDING_APPROVAL_REQUIRED')
+  const missing = configureInterpreter({ store, now, env: { VUDA_API_ENABLED: '1', VUDA_API_SPEND_APPROVED: '1' } })
+  assert.equal(missing.interpreter, null)
+  const { core } = fixture(t, { interpreter: async () => { throw Object.assign(new Error(), { code: 'API_BUDGET_EXCEEDED' }) } })
+  const result = await submit(core, '개발 상태 알려줘')
+  assert.equal(result.kind, 'answer')
+  assert.equal(result.api.reason, 'API_BUDGET_EXCEEDED')
+  assert.equal(result.facts.tasks[0].id, 'T-0001')
+})
+test('model risk elevates approval and cannot manufacture a verified answer', async t => {
+  const { core } = fixture(t, { interpreter: async () => ({ intent: 'analyze', task: 'T-0001', risk: 'HUMAN_APPROVAL' }) })
+  const result = await submit(core, 'T-0001 이것 좀 처리해줘')
+  assert.equal(result.command.state, 'AWAITING_APPROVAL')
+  assert.equal(result.command.approval.risk, 'API_RISK_ESCALATION')
+  const another = fixture(t, { interpreter: async () => ({ intent: 'question', risk: 'AUTO', answer: '미확인 사유는 추가 확인이 필요합니다.' }) })
+  const answer = await submit(another.core, '개발 상태 알려줘')
+  assert.equal(answer.inference.length, 1)
+  assert.equal(answer.facts.tasks[0].status, 'READY')
+})
+test('natural approval requires the exact displayed command ID; generic approval changes nothing', async t => {
+  const { core } = fixture(t)
+  const { command } = await submit(core, 'T-0001 DB 변경해')
+  assert.equal((await handleInput(core, local, '승인해')).kind, 'question')
+  assert.equal(core.command(local, command.id).approval.status, 'PENDING')
+  assert.equal((await handleInput(core, local, `${command.id} 보류`)).state, 'HELD')
+})
+test('natural execution-status question returns the persisted instruction and evidence', async t => {
+  const { core } = fixture(t)
+  const { command } = await submit(core)
+  await core.dispatch(local, command.id)
+  const result = await submit(core, '방금 지시 실행 상태 알려줘')
+  assert.equal(result.command.id, command.id)
+  assert.equal(result.command.state, 'BLOCKED')
+})
+test('local chat really reads VFC/Git even with API enabled but unconfigured; ping stays blocked', t => {
+  const { directory } = fixture(t)
+  const input = '현재 개발 진행 상태 알려줘\nT-0001 지연 이유 알려줘\nLead 연결 확인해\n/exit\n'
+  const output = execFileSync(process.execPath, ['scripts/vuda/cli.mjs', 'chat'], { input, encoding: 'utf8', timeout: 20000,
+    env: { ...process.env, VUDA_STATE_DIR: directory, VUDA_CODEX_BIN: '', VUDA_API_ENABLED: '1', VUDA_API_SPEND_APPROVED: '1', OPENAI_API_KEY: '', VUDA_MODEL: '' } })
+  assert.match(output, /Git [a-f0-9]{40}/)
+  assert.match(output, /VFC TASK_QUEUE/)
+  assert.match(output, /API BLOCKED: API_BUDGET_NOT_CONFIGURED/)
+  assert.match(output, /LEAD_CONNECTION_NOT_APPROVED/)
+})
+test('local chat approval input uses real VFC contract; no DB or Agent execution is attempted', t => {
+  const { directory } = fixture(t)
+  const env = { ...process.env, VUDA_STATE_DIR: directory, VUDA_CODEX_BIN: '', VUDA_API_ENABLED: '0' }
+  const output = execFileSync(process.execPath, ['scripts/vuda/cli.mjs', 'ask', 'T-0001 DB 변경해'], { env, encoding: 'utf8', timeout: 20000 })
+  const { command } = JSON.parse(output)
+  assert.equal(command.state, 'AWAITING_APPROVAL')
+  const answer = execFileSync(process.execPath, ['scripts/vuda/cli.mjs', 'chat'], { input: `${command.id} 거절\n/exit\n`, env, encoding: 'utf8', timeout: 20000 })
+  assert.match(answer, /REJECTED/)
+  assert.equal(createStore(directory).read().commands[0].approval.status, 'REJECT')
 })

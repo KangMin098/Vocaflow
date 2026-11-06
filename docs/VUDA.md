@@ -24,7 +24,91 @@ node --test scripts/vuda/vuda.test.mjs
 
 자연어 지시는 `analyze / prioritize / pause / resume / next / review`로 제한한다. 정확한 TASK가 없으면 질문하고, 후속 대화는 같은 사용자의 직전 TASK 맥락을 재사용한다. 임의 셸 명령이나 모델이 생성한 코드를 실행하지 않는다. 우선순위·중단·재개는 기존 실행자에게 요청하며 프로세스를 강제 종료하거나 VFC 상태를 직접 수정하지 않는다. 같은 사용자·TASK·계약·의도의 지시는 채널이 달라도 중복 실행하지 않는다. 의미가 다른 같은 의도의 재요청·수정, 충돌 지시의 자동 해소는 아직 지원하지 않는다.
 
-`VUDA_CODEX_BIN`에 설치된 실제 `codex.exe` 경로를 설정한 경우에만 Codex 전송을 켠다. VFC의 현재 owner 세션이 Codex UUID에 결속되고 프로세스가 살아 있으며 공식 `thread/read`가 같은 UUID를 반환해야 한다. 과거 세션 이력은 연결 자격이 아니다. `codex queue`는 기존 세션에만 보낸다. 새 세션 생성·기존 writer resume·권한 응답·세션 takeover를 하지 않는다. Claude 직접 연결과 Agent Teams 작업 복원은 미지원이며 `BLOCKED`다.
+`VUDA_CODEX_BIN`에는 설치된 실제 `codex.exe`를 지정한다. 운영 연결은 `VUDA_CODEX_HOME`, `VUDA_LEAD_UUID`, `VUDA_LEAD_OWNER`를 함께 지정한다. 전송 직전 VFC의 현재 UUID·PID·결속 시각·worktree 계약과 실제 프로세스의 이름·정확한 UUID 인자·생성 시각을 대조한다. PID가 재사용돼도 기존 승인을 재사용하지 않는다. 과거 세션 이력은 연결 자격이 아니다.
+
+중앙 실행 코드에서 `codex-execution-lead`라는 owner 문자열 자체를 필수 조건으로 요구하는 계약은 확인되지 않았다. VFC는 작업별 실제 owner 결속을 확인한다. 사용자가 지정한 공식 Lead UUID를 현재 VFC owner에 대조하며, 빈 별칭 owner를 자동 갱신하지 않는다. 현재 검증된 Lead의 실제 결속은 `data-contract`이고 `codex-execution-lead`는 비어 있다. 이 사실은 업무 실행 권한을 부여하지 않는다.
+
+전송은 공식 `codex queue --thread <UUID> --message <고정된 요청>` 한 번이다. `--resume`, 새 서버·세션 생성, 권한 응답, 세션 takeover를 사용하지 않는다. 운영 연결은 읽기 전용 상태 질문에만 한정하며 일반 개발·QA·통합·DB·Root 전송은 지원 범위에 포함하지 않는다. Claude 직접 연결과 Agent Teams 복원도 미지원이다.
+
+```powershell
+$env:VUDA_CODEX_HOME = 'D:/cx'
+$env:VUDA_LEAD_UUID = '01a18b1f-557c-7a83-afb7-27129d09e4ef'
+$env:VUDA_LEAD_OWNER = 'data-contract'
+# VUDA_CODEX_BIN은 실제 설치된 native codex.exe 경로로 지정한다.
+node scripts/vuda/cli.mjs chat
+```
+
+`Lead에게 현재 개발 상태를 물어봐`는 VFC·Git 확인 후 Request ID·대상·결속 digest·고정 메시지·30분 만료가 있는 새 승인 요청을 만든다. 기존 Ping 승인은 사용하지 않는다. 승인 전 전송 횟수는 0이다. 명시적 사용자 승인 후 표시된 정확한 지시 ID로 승인한 요청만 한 번 보낼 수 있다. 일반 질문은 기존처럼 로컬 VFC·Git만 읽는다.
+
+## 응답 자동 수집
+
+접근 가능한 **기존** App Server의 `thread/items/list`를 우선 사용한다. 연결은 공식 `app-server proxy`만 사용하며 새 App Server는 띄우지 않는다. 접근 불가·미지원이면 설정된 로컬 저장소의 읽기 전용 호환 경로를 사용하고, 그 사실과 오류 코드를 증거에 남긴다. 실패한 proxy를 같은 실행에서 무한 재생성하지 않는다. 기존 서버 이벤트를 구독하는 상시 연결은 아직 실증되지 않았다.
+
+로컬 호환 경로는 Node의 `node:sqlite`가 있는 런타임(이 환경은 Node 24)에서 `readOnly:true`로 `state_5.sqlite`·`thread_history_1.sqlite`를 읽는다. 직접 확인한 Codex **0.166.0 / paginated** 형식과 필수 테이블·열·행 모양을 검사하고 스키마 fingerprint를 기록한다. 다른 버전·스키마·손상·잠금·조회 창 초과는 오류로 중단한다. 세션 파일·DB·마이그레이션을 수정하지 않으며 232MB 이상의 원본 JSONL 전체를 반복 스캔하지 않는다. 내부 저장 형식은 공개 안정 API가 아니므로 이후 Codex 업그레이드에는 호환성 재검증이 필요하다.
+
+같은 target·Request ID·메시지 해시의 실제 `userMessage`와 **같은 turn의 이후** `agentMessage`를 연결한다. 사용자 메시지에 인용된 ACK, 다른 세션/turn의 ACK, 큐 항목 제거만으로 성공 처리하지 않는다. `QUEUED_REMOTE → DELIVERED → ACKED`를 구분한다. 상태 답변은 별도의 `RESULT` 응답이며 VFC·Git 사실 대조가 모두 맞으면 `ANSWERED`, 누락·불일치면 `ANSWERED_UNVERIFIED`다. 이 상태는 제품 TASK 완료나 독립 수용을 뜻하지 않는다.
+
+2분 안에 응답을 확인하지 못하면 `TIMED_OUT`이며 재전송하지 않는다. CLI 결과 유실은 `UNKNOWN`, PID·UUID·계약 변경은 차단한다. 저장된 한 번의 전송 예약과 소진된 승인은 프로세스 재시작 후에도 유지한다. 같은 결속에서 늦은 응답을 읽어 복구할 수 있지만 새 메시지를 보내지 않는다. 채팅의 기존 15초 poll이 새 수집 결과를 사용자 알림으로 표시한다.
+
+이미 승인·전송된 Ping의 자동 수집 명령은 아래와 같다. **새 전송이나 기존 승인 재사용은 하지 않지만, 기본 모드는 읽기 전용이 아니다.** 입력 증거 JSON은 읽기만 하고, 해당 Request ID의 수신·ACK·알림을 VUDA `state.json`에 기록한다(디렉터리 생성, `writer.lock`, 임시 파일, rename 포함). 다른 요청·승인·VFC 상태 관측값은 갱신하지 않는다. 실제 Codex 기록을 독립 조회하며 입력 JSON 안의 ACK를 성공으로 받아들이지 않는다. API 판단 호출은 하지 않는다.
+
+```powershell
+node --disable-warning=ExperimentalWarning scripts/vuda/cli.mjs collect-receipt 'C:/Users/kille/.vocaflow/vuda/verification/VUDA-PING-20261106-62c1a642-ad0b-482c-9816-faa3b082d72c.json'
+```
+
+명령 끝에 `--read-only`를 붙이면 원본 증거와 Codex 기록만 조회해 관측 JSON을 출력한다. 이 모드는 VUDA 저장소·승인·알림을 생성하거나 변경하지 않는다. 공식 기존 proxy 조회를 우선하며, 사용할 수 없으면 버전·스키마를 확인한 로컬 기록을 읽는다. ACK 조회는 실행 당시 Lead의 생존이나 현재 권한을 증명하지 않는다.
+
+증거는 `.vocaflow/vuda/verification`, VUDA 실행 상태는 `.vocaflow/vuda/state.json`, DB 사용자 승인 티켓은 `.vocaflow/db-approvals` 또는 `VF_DB_APPROVAL_DIR`로 구분한다. 입력 증거와 VUDA 상태 경로가 티켓 디렉터리를 가리키면 거부한다(경로 정규화와 junction 해석 포함). 증거는 일반 JSON 파일만 읽는다. 증거 파일에 있는 과거 승인 설명은 새 전송을 허가하는 티켓이 아니다.
+
+2026-11-06 실제 명령은 PreToolUse guard에 의해 실행 전 차단됐다. `agents/scripts/guard.mjs`의 `deployApprovals`는 실제 티켓 경로뿐 아니라 `[\\/]\.vocaflow\b` 전체를 보호하므로 VUDA 증거 경로도 일치한다. `node`는 순수 조회 동사 목록에 없으며, 새 `--read-only` 옵션도 가드 허용을 뜻하지 않는다. 가드를 변경·예외 등록하거나 경로·도구를 바꿔 실행하지 않았고 사용자 수동 실행 요청도 보류했다. 기존 공식 제어 소켓 조회는 `os error 10061`로 실패했다. 따라서 fixture CLI 검사와 실제 ACK 자동 수집 PASS는 구분하며 후자는 미검증이다.
+
+### 마지막 차단의 정책 검토 — 승인 전 조사
+
+가드 도입 커밋 `a7b6da075`는 DB 승인 티켓 위조 방지를 위해 `.vocaflow` 부모까지 차단했다. 후속 `6e7f48122`는 허용된 명령의 1회용 난수 결속을 추가하고 순수 조회 동사만 구별했으며 부모 보호는 유지했다. `db-approval.mjs`는 이 가드가 흔한 위조 형태를 막는 보조 장치라고 명시한다. 중앙 `lib/qa-credentials.mjs`와 `runtime/qa-account/REVOKE-20261027.md`에는 과거 QA 자격 경로도 이 보호와 충돌해 새 `.env` 위치로 전환한 기록이 있다. 따라서 현재 DB 티켓 외의 보호 대상이 없다고 단정하거나 부모 보호를 축소하지 않는다. 현재 디렉터리 메타데이터 조회도 `get-childitem`이 순수 조회 동사 목록에 없어 실행 전 거부됐다. 다른 명령으로 바꿔 재시도하지 않았다.
+
+확인한 정책 변경 권한은 `agents/policies/PR_AUTOMATION_POLICY.md` §1의 관리형 보안 정책 변경에 대한 사용자 명시 승인이다. Git 이력의 작성자는 현재 정책 변경 권한을 증명하지 않는다. VFC의 `environment-control-readonly`는 읽기 전용 협업 검증 담당으로 가드 변경 권한이 확인되지 않았으며, `data-contract` Lead 결속도 가드 변경 승인으로 해석하지 않는다. 담당자에 대한 새 메시지는 보내지 않았다.
+
+정상 경로 후보는 다음과 같다. 기존 공식 App Server 조회가 우선이지만 마지막 확인에서 제어 소켓 연결 거부(10061)로 실패했다. `queue`는 전송 기능이므로 응답 조회를 대체할 수 없고 새 전송에 사용하지 않는다. 남은 후보는 기존 수집기의 0.166.0/paginated 읽기 전용 로컬 기록 조회다. 이 경로는 내부 저장 형식에 의존하며 공개 안정 조회 API로 표시하지 않는다.
+
+사용자에게 제시할 최소 정책 개정안은 **부모·티켓 보호를 그대로 두고 아래 단독 명령 형태 하나만 별도 검증 후 허용**하는 것이다. 아직 적용하지 않았고 현재 가드는 계속 거부한다.
+
+```text
+"C:/Program Files/nodejs/node.exe" --disable-warning=ExperimentalWarning D:/workspace/Vocaflow-main-serving/scripts/vuda/cli.mjs collect-receipt C:/Users/kille/.vocaflow/vuda/verification/VUDA-PING-20261106-62c1a642-ad0b-482c-9816-faa3b082d72c.json --read-only
+```
+
+- 대상은 위 Request ID와 Lead `01a18b1f-557c-7a83-afb7-27129d09e4ef`의 기존 증거 한 건이다. `node` 일반 허용, `PURE_READ_VERBS`에 `node` 추가, `.vocaflow` 정규식 축소, 경로 이동은 하지 않는다.
+- 명령·인자 수·옵션·정규 경로를 정확히 검증하고 alias, 다른 파일, symlink/junction 경유, 연결 명령·리다이렉트·eval/import/require·`NODE_OPTIONS` 선행 로드를 거부한다. 감사한 진입점과 실행에 필요한 코드의 해시를 고정하고 변하면 거부한다. 현재 감사한 CLI SHA-256은 `34763141863c15047da755152f737b7cc96e8f1729277595b370df14ea5967fd`다. 이 해시는 허가나 실행 증거가 아니다.
+- 허용 범위는 입력·Codex 기록 조회와 결과 출력뿐이다. VUDA 상태 기록·사용자 승인 변경·DB 티켓 발급/소비·Lead 전송은 포함하지 않는다. 원본 JSON·Codex DB의 전후 내용 불변, 정확한 Request ID/Lead/메시지 해시/같은 turn의 이후 ACK, 중복 증거를 확인한다. 실행 중인 Lead의 DB는 계속 변할 수 있으므로 다른 정상 세션 기록 갱신을 수집기의 변경으로 오인하지 않는다.
+- 회귀 계획: 기존 가드·DB 승인 99건에 더해 정확한 명령의 허용과 각 인자 변조·쓰기 모드·우회 경로·코드 해시 변경의 거부를 확인한다. 합성 자료에서 승인 상태·입력·Codex DB 불변을 검증한 뒤, 기존 실제 증거 한 건을 조회하고 사용자에게 결과를 표시한다. 실제 조회 없이 PASS로 올리지 않는다.
+- 운영용 상태 기록은 별도 승인과 권한 검증 대상이다. 기존 기본 기록 모드는 이번 E2E에서 실행하지 않으며 읽기 전용 허용을 기록 권한으로 재사용하지 않는다. 복구는 이 좁은 조회 허용 규칙만 제거해 현재 가드로 돌아가는 것이며, 기존 승인/티켓 데이터는 변경하지 않는다.
+
+기존 VUDA 55/55·가드/DB 승인 99/99·설정 13/13 결과는 해당 코드의 기존 증거로 재사용한다. 이번 정책 조사에서는 동작 코드·가드를 변경하지 않았고 동일 기능 검사를 반복하지 않았다. 실제 ACK 자동 조회와 운영 상태 기록은 각각 미검증이며 E2E BLOCKED를 유지한다.
+
+### 제한 승인 후 실제 수집 — 읽기 전용 PASS, 허용 규칙 닫힘
+
+위 조사 후 사용자가 기존 Ping 증거 한 건의 읽기 전용 단독 명령에 대한 제한적 정책 개정을 명시 승인했다. `guard.mjs`는 `vuda-receipt-policy.mjs`의 정확한 명령·환경·경로·입력 신원·소스 해시 검증이 모두 성공할 때만 DB 배포 판정의 티켓 경로 거부를 면제한다. 기존 `.vocaflow` 정규식·순수 조회 목록·다른 보안 판정은 유지했다. Node 실행 파일과 수집 경로의 코드/의존성 총 17개 SHA-256을 `agents/policies/vuda-receipt-read-only.json`에 고정했다. 해당 manifest는 자격 증명이나 DB 승인 티켓이 아니다.
+
+회귀검증 후 승인된 정확한 PowerShell 단독 명령을 한 번 실행했다. 종료 코드 0, `readOnly:true`, `state:ACKED`, `integrity.unchanged:true`였다. 경로는 `LOCAL_CODEX_STORE_READ_ONLY`, Codex `0.166.0/paginated` 호환 조회이며, 이 실행의 공식 API 상태는 `UNAVAILABLE/OFFICIAL_API_NOT_CONFIGURED`였다. 공식 API 조회 성공으로 표시하지 않는다.
+
+- Request ID: `VUDA-PING-20261106-62c1a642-ad0b-482c-9816-faa3b082d72c`
+- Lead: `01a18b1f-557c-7a83-afb7-27129d09e4ef`
+- 같은 turn: `01a1af81-95aa-73a1-b2d9-190677b52be5`
+- 실제 수신: `01a1af81-986c-7630-9ec7-fcb4c9704e2d`, ordinal `63729`
+- 실제 assistant ACK: `msg_0fc29efbd8f43a88016aed7110061887d0ac41907e77bd3346`, ordinal `63730`
+- ACK 본문의 `request_id`, `lead_uuid`, `status:ACK`가 일치했다. 입력 JSON의 과거 ACK를 그대로 반환한 것이 아니라 Codex 저장 기록을 독립 조회해 같은 메시지 해시·turn의 순서를 연결했다. 새 전송·재전송은 0회다.
+
+입력 JSON, VUDA `state.json`, Codex DB 2개와 각 WAL/SHM의 크기·전체 SHA-256 전후 값이 모두 같았다. VUDA `writer.lock`은 전후 모두 없었다. 따라서 기존 VUDA 승인 상태를 포함한 상태 파일은 바뀌지 않았으며 DB 승인 티켓 발급·소비 경로도 호출하지 않았다.
+
+| 대상 | 전후 동일 SHA-256 |
+|---|---|
+| 입력 JSON (4,124 B) | `46971ad3535b3a6c8edf688b47e4b94e53de6bfaa54f9a86537e07074621ad20` |
+| VUDA state (12,407 B) | `13d986afa248a0f1c090678e9831a73e77f6e63f4059502f52603ada0acf63dc` |
+| state_5.sqlite (138,186,752 B) | `589de690bb1fbdc8ff738dc599042129499d1d8d1a1774ef3623cdd319b20b46` |
+| thread_history_1.sqlite (2,132,766,720 B) | `e7e7cc70e74d99c88171d239a1deb91aa4a0843b155acdd34665c95fe03d3467` |
+
+조회 직후 manifest의 `enabled`를 `false`로 바꿔 같은 명령의 추가 허용도 닫았다. 기록 모드·다른 파일·명령·환경·코드 변경으로 승인을 확대하지 않는다. 운영 상태 기록, 일반 개발 상태 질문의 새 Lead 왕복, 공식 API 연결은 별도 미검증/승인 대상으로 남는다. 이 결과는 한 건의 읽기 전용 ACK 수집 PASS이며 VUDA 전체 운영 수용을 뜻하지 않는다.
+
+변경 후 검증: VUDA 55/55, 가드·DB 승인·새 제한 정책 122/122 통과. 새 정책 23건은 정확한 명령의 허용과 인자/환경/해시/신원/별칭 경로 변조 거부를 합성 자료로 검사했다. 실제 허용은 위 한 번의 명령으로 확인했다. 유료 API 호출은 하지 않았다.
 
 전송 전 상태 예약을 원자적으로 저장한다. 큐 접수는 `QUEUED_REMOTE`이며 전달/ACK/실행 성공을 뜻하지 않는다. 기존 Agent는 전달 프롬프트의 command ID·contract digest를 포함한 JSON을 assistant 응답의 독립 줄로 반환해야 한다. 각 실제 단계 `ACKED`, `STARTED`, `VERIFIED`, `COMPLETED`를 따로 증명한다. 사용자 메시지는 실행 증거로 읽지 않는다. 실행 시작에는 VFC 시작 및 프로세스 증거가, 검증에는 VFC 근거·같은 commit이, 완료에는 VFC 완료 및 그 commit의 로컬 Git 이력 포함이 추가로 필요하다. 세션 연결 상실은 `UNKNOWN`이다. 다음 작업은 명시된 TASK가 READY이며 선행 TASK가 모두 COMPLETED일 때만 요청한다. 다음 READY의 자율 선정·연쇄 실행은 아직 미지원이다.
 
@@ -51,9 +135,46 @@ MCP는 현재 **로컬 stdio 어댑터**이며 `vuda_ask`, `vuda_command`, `vuda
 
 ## 선택적 API
 
-규칙으로 해석하지 못한 입력에만 Responses API를 사용한다. 기본은 비활성이다. `VUDA_API_ENABLED=1`, `OPENAI_API_KEY`, `VUDA_MODEL`, `VUDA_API_DAILY_USD`, `VUDA_API_MONTHLY_USD`, `VUDA_API_INPUT_PER_MILLION`, `VUDA_API_OUTPUT_PER_MILLION`을 비공개 환경에 설정해야 켜진다. 새 유료 비용은 기존 사용자 승인 범위가 있어야 한다. 모델·단가는 운영자가 공식 요금과 대조해 설정하며 구독 사용량과 API 과금을 혼동하지 않는다.
+기존 초안의 선택적 Responses API는 자연어 질문 해석과 미분류 의도·위험 제안에 사용한다. 기본은 비활성이다. 비용에 대한 명시적 사용자 승인 후 `VUDA_API_ENABLED=1`, `VUDA_API_SPEND_APPROVED=1`, `OPENAI_API_KEY`, `VUDA_MODEL`, `VUDA_API_DAILY_USD`, `VUDA_API_MONTHLY_USD`, `VUDA_API_INPUT_PER_MILLION`, `VUDA_API_OUTPUT_PER_MILLION`을 비공개 환경에 설정해야 켜진다. 키·예산·비용 동의가 없거나 API가 실패하면 API 기능만 BLOCKED이고 로컬 조회는 유지한다. 모델 해석은 확인된 사실과 구분하며 실행 승인으로 사용하지 않는다. 모델·단가는 공식 요금과 대조하고 구독과 API 과금을 혼동하지 않는다.
 
 외부 전송은 제한된 사용자 입력과 TASK ID·상태뿐이다. 실행 전 보수적인 비용 예약을 잠금 하에 기록하고 일·월 상한을 넘으면 중단한다. 실패 시 예약을 환불하거나 재시도하지 않는다. 실제 입력·출력·추론·캐시 토큰을 `usage`에 기록하고 설정 단가로 추정 비용을 별도 기록한다. 이는 청구서 실측 금액이 아니며 단가 설정 오류·공급자 요금 변경까지 강제할 수 없다. 출력은 고정된 의도·TASK 제안에만 사용하고 사용자 승인이나 실행 근거로 쓰지 않는다.
+
+## 로컬 대화에서 수용된 연결 근거 재사용
+
+`현재 Codex Lead 연결 상태와 마지막으로 확인된 ACK 결과를 알려줘.`는 아래 사용자 수용 기록과 현재 VFC·Git을 읽는다. 보호된 원본 증거·Codex DB·VUDA 상태는 읽거나 쓰지 않는다. 현재 VFC의 UUID 결속·등록 PID 생존과 과거 ACK를 구분하며 PID 생존만으로 활성 세션·실행을 주장하지 않는다. 공식 API 실시간 연결, 운영 상태 자동 기록, 일반 업무 실행은 미수용으로 표시한다. 일반 대화 기록·명령 저장은 기존 저장소를 재사용하지만 이 읽기 전용 답변과 계획은 거기에 등록하지 않는다.
+
+`T-0002 작업을 분석해. 실행 전에 계획만 보여줘.`는 VFC의 담당자·세션·계약·의존성·필요 승인·예상 단계를 출력한다. 명령 생성·승인 소진·전송은 하지 않으며 다른 대상 TASK를 선택하지 않는다. 정확한 TASK가 없으면 질문한다. 기존 보호 저장소 접근은 새로 허용하지 않았다.
+
+아래 블록은 위 실제 E2E 및 사용자 수용의 재사용용 요약이다. 원본 기록이나 실시간 조회, VFC 계약, 승인 티켓의 대체물이 아니며 실행 권한을 부여하지 않는다.
+
+<!-- vuda-accepted-connection:start -->
+```json
+{
+  "schema": 1,
+  "historical": true,
+  "lead": "01a18b1f-557c-7a83-afb7-27129d09e4ef",
+  "ack": {
+    "state": "ACKED",
+    "requestId": "VUDA-PING-20261106-62c1a642-ad0b-482c-9816-faa3b082d72c",
+    "lead": "01a18b1f-557c-7a83-afb7-27129d09e4ef",
+    "turnId": "01a1af81-95aa-73a1-b2d9-190677b52be5",
+    "receivedItem": "01a1af81-986c-7630-9ec7-fcb4c9704e2d",
+    "assistantItem": "msg_0fc29efbd8f43a88016aed7110061887d0ac41907e77bd3346",
+    "receivedOrdinal": 63729,
+    "assistantOrdinal": 63730,
+    "source": "LOCAL_CODEX_STORE_READ_ONLY",
+    "cliVersion": "0.166.0",
+    "filesUnchanged": true
+  }
+}
+```
+<!-- vuda-accepted-connection:end -->
+
+기존 17개 파일의 해시 manifest는 과거 검증 대상을 고정한 채 비활성으로 보존한다. 이후 채팅 코드가 바뀌었다고 해시를 갱신하거나 과거 조회 승인을 되살리지 않는다.
+
+2026-11-06 실제 `node scripts/vuda/cli.mjs chat`에 위 두 문장을 입력해 확인했다. 상태 질문은 Git `c5465399900e968f08441d6183ce5515fcf428c4`와 VFC 조회 시각 `2026-11-06T07:36:37.045Z`를 출력했다. 같은 UUID의 `data-contract` 등록 PID 16360은 생존, 과거 `r0-learning-journey` PID 2768은 생존 미확인으로 구분했고 현재 세션 활성·실행은 미검증으로 표시했다. 마지막 ACK는 위 수용 기록의 Request ID와 같은 turn의 항목을 출력했다. 계획은 실제 VFC `T-0002 READY`, owner `data-contract`, 계약 `03e08c5ab3d9dce883f3d437f8a647ba46137271d59486472a5792ca000cbf79`와 새 메시지 승인 필요·예상 6단계를 출력했다. 새 명령 생성·전송·운영 상태 기록은 하지 않았다.
+
+새 대화 검사 6건을 포함한 VUDA 61/61이 통과했다. 재시작·같은 질문 반복 시 보호 저장소/유료 API/전송을 호출하지 않는 검사와 실제 VFC/Git 채팅 자식 프로세스 검사도 포함한다. 기존 저장소의 Request ID/계약 중복 방지, 단일 writer 잠금, 임시 파일·fsync·rename, 불명확한 전송 결과의 재전송 금지, 승인 만료·결속 변경 거부를 재사용한다. 운영용 ACK 상태 기록 자체의 실제 수용을 뜻하지 않는다. 가드·DB 승인 122/122의 기존 증거는 재사용하며 가드는 다시 열지 않았다. 변경 파일 검사에서 비밀값 패턴 0건이고 보호된 증거·자격·승인 티켓 원본은 커밋 대상이 아니다.
 
 ## 수용 상태
 
@@ -61,11 +182,11 @@ MCP는 현재 **로컬 stdio 어댑터**이며 `vuda_ask`, `vuda_command`, `vuda
 
 | 단계 | 상태 | 확인 / 남은 조건 |
 |---|---|---|
-| P0 | PARTIAL | 실제 VFC·Git 로컬 질문/stdio 조회 검증. 실제 기존 Agent 지시→ACK→실행→통합은 미검증. 현재 codex-execution-lead의 current_session=null. Claude 직접 전송 미지원. |
+| P0 | PARTIAL | 지정 Lead의 공식 queue 1회→실제 수신→ACK는 사용자 PASS. 제한 승인 후 기존 ACK의 실제 읽기 전용 자동 수집·출력·파일 불변도 PASS. 운영 상태 기록과 새 상태 질문·결과 대조·자동 보고 전체 왕복은 미검증/새 승인 대기. |
 | P1 | PARTIAL | Telegram 어댑터·인증·공유 상태·알림 모의 검증. 토큰·사용자 매핑·실제 모바일 왕복 미검증. |
 | P2 | PARTIAL | 로컬 stdio MCP 프로세스 검증. 공식 ChatGPT Plugin 원격 연결·인증·승인 처리는 BLOCKED. |
 | P3 | BLOCKED | 실제 Agent와 원격 채널을 포함한 전체 업무 흐름, 장시간 실환경 복구·효과 측정은 미실행. |
 
-설치된 Codex CLI 0.166.0의 실제 App Server 초기화는 성공했다. 과거 Lead UUID의 읽기 전용 `thread/read`는 `RPC_REJECTED`였으며 지시는 전송하지 않았다. 프로세스 환경과 기존 `apps/web/.env.local`에서 API 키·Telegram 토큰·VUDA 모델·예산·Telegram 사용자 매핑 존재 여부만 확인했고 모두 미설정이었다. 비밀값은 출력하거나 복사하지 않았다.
+초기 `thread/read` 실패는 셸의 잘못된 CODEX_HOME과 관련돼 있었다. `CODEX_HOME=D:/cx`에서 Root·Lead의 공식 저장 기록 조회는 성공했고, 기존 control socket의 proxy는 연결 거부(10061)였다. 별도 조회 서버의 `notLoaded`를 실제 Lead 종료로 해석하지 않는다. 이후 별도 1회 승인으로 지정 Lead에만 `VUDA-PING-20261106-62c1a642-ad0b-482c-9816-faa3b082d72c`를 전송했고 같은 turn의 수신·assistant ACK·VFC 불변을 확인했다. 이 승인은 소진됐으며 추가 메시지는 보내지 않았다.
 
 테스트의 Agent/API/Telegram 모의 성공은 실제 서비스 성공으로 표시하지 않는다. 현재 실제 API 토큰·청구 비용·수동 중계 감소량은 미측정이다. 모든 수용 조건이 충족되기 전 VUDA 전체 완료로 보고하지 않는다.

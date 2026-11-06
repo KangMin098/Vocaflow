@@ -2,9 +2,20 @@
 import { failure } from './store.mjs'
 
 export async function handleInput(core, actor, input) {
-  if (input.startsWith('/decide ')) return core.decide(actor, JSON.parse(input.slice(8)))
+  const decide = async args => {
+    const command = await core.decide(actor, args)
+    return command.intent === 'lead_status' && command.state === 'QUEUED' ? core.dispatch(actor, command.id) : command
+  }
+  if (input.startsWith('/decide ')) return decide(JSON.parse(input.slice(8)))
   if (input.startsWith('/command ')) return core.command(actor, input.slice(9).trim())
   if (input === '/poll') return core.poll(actor)
+  const decision = /^([a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12})\s+(승인|거절|보류)(?:해|합니다)?[.!]?$/i.exec(input.trim())
+  if (decision) {
+    const command = core.command(actor, decision[1])
+    return decide({ commandId: command.id, approvalId: command.approval?.id, digest: command.approval?.digest,
+      decision: { 승인: 'approve', 거절: 'reject', 보류: 'hold' }[decision[2]] })
+  }
+  if (/^(?:승인|거절|보류)(?:해|합니다)?[.!]?$/.test(input.trim())) return { kind: 'question', text: '표시된 승인 요청의 지시 ID와 결정을 함께 입력해 주세요. 예: <지시 ID> 보류' }
   const result = await core.receive(actor, { text: input })
   if (result.command?.state === 'QUEUED') result.command = await core.dispatch(actor, result.command.id)
   return result
@@ -12,11 +23,35 @@ export async function handleInput(core, actor, input) {
 
 export function render(result) {
   if (Array.isArray(result)) return result.map(n => `${n.type}: ${n.text}\n${JSON.stringify(n.context)}`).join('\n') || '새 알림이 없습니다.'
+  if (result.kind === 'connection_status') return [
+    `Codex Lead ${result.lead}`,
+    `마지막 사용자 수용 ACK: ${result.ack.requestId} · ${result.ack.state} (과거 검증 기록)`,
+    `근거: turn ${result.ack.turnId} · 수신 ${result.ack.receivedItem} → assistant ${result.ack.assistantItem}`,
+    `순서 ${result.ack.receivedOrdinal} → ${result.ack.assistantOrdinal} · Request ID·Lead UUID 일치 · 파일 불변 검증 수용`,
+    `현재 VFC 조회 ${result.observedAt} · ${result.live.bindings.map(b => `${b.owner} PID ${b.pid}: ${b.processLive ? '생존 확인' : '생존 미확인'}`).join(', ') || '해당 UUID 결속 미확인'}`,
+    '현재 세션 활성·작업 실행: 미검증. 과거 ACK는 실시간 상태나 실행 승인이 아닙니다.',
+    '공식 API 실시간 연결: 미검증 · 마지막 socket 오류 10061은 기록된 BLOCKED',
+    '운영용 자동 기록·일반 업무 실행: 미수용. 새 전송·실행은 별도 승인 필요',
+    `Git ${result.head} · 근거: ${result.sources.join(', ')}`,
+    '읽기 전용 대화: 보호된 원본 ACK·Codex DB 재조회 및 VUDA 상태 기록 없음.',
+  ].join('\n')
+  if (result.kind === 'action_plan') return [
+    `${result.task} ${result.taskState} · 실행 전 계획 (지시 생성·전송·실행 없음)`,
+    `대상 ${result.target.owner} · ${result.target.agent || '미확인'} · ${result.target.session || '세션 미결속'}`,
+    `VFC 계약 ${result.contract} · Git ${result.head}`,
+    `차단: ${result.blockers.join(', ') || '현재 조회에서 확인된 차단 없음'}`,
+    `필요 승인: ${result.approval.join(' / ')}`,
+    ...result.steps.map((step, index) => `${index + 1}. ${step}`),
+    `다음 행동: ${result.nextAction}`, `근거: ${result.sources.join(', ')}`,
+  ].join('\n')
   if (result.kind === 'answer') {
     const { facts } = result
     return [`확인 시각 ${facts.at} · Git ${facts.head}`, `정책 ${facts.policy} · 대상 ${facts.totalMatched}건 (최대 20건 표시)`,
       ...facts.tasks.map(t => `${t.id} ${t.status} · ${t.title}\n  ACK ${t.ack ? '기록 있음' : '미확인'} · 실행 ${t.started ? 'VFC 시작·프로세스 생존 확인' : '미확인'} · 통합 ${t.integrated ? t.commit : '미확인'}`),
       ...(facts.today ? ['오늘 Git main 이력(한국 시간):', ...facts.today.map(c => `${c.commit} ${c.subject}`)] : []),
+      ...(result.command ? [`지시 ${result.command.id} · ${result.command.state} · ${result.command.reason || result.command.result || '실행 증거 대기'}`] : []),
+      ...(result.inference?.length ? [`API 해석(추론): ${result.inference.join(' ')}`] : []),
+      ...(result.api?.state === 'BLOCKED' ? [`API BLOCKED: ${result.api.reason} · 실제 상태 조회는 계속 사용할 수 있습니다.`] : []),
       `근거: ${result.sources.join(', ')}`, `미확인: ${result.unknown.join(' ')}`].join('\n')
   }
   return JSON.stringify(result, null, 2)

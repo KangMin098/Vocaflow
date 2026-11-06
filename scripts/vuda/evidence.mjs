@@ -42,7 +42,10 @@ export function createEvidence({ controlRoot, repoRoot, now }) {
         blocker: task.blocker?.reason ? 'VFC_BLOCKER_RECORDED' : null,
         evidenceCount: Array.isArray(task.evidence) ? task.evidence.length : 0 }
     })
-    return { at: observedAt, head, policy: policy.version, tasks, today, sources: ['VFC TASK_QUEUE', 'VFC OWNERSHIP_REGISTRY', 'Git HEAD/rev-list/log'],
+    const executors = Object.entries(owners).filter(([, owner]) => owner.current_session).map(([owner, record]) => ({ owner,
+      session: record.current_session.session_id || record.current_session.label || null,
+      pid: record.current_session.pid || null, processLive: alive(record.current_session.pid) }))
+    return { at: observedAt, head, policy: policy.version, tasks, today, executors, sources: ['VFC TASK_QUEUE', 'VFC OWNERSHIP_REGISTRY', 'Git HEAD/rev-list/log'],
       unknown: ['프로세스 생존은 Agent 작업 수행의 증거가 아닙니다.', 'QA 상세 원인은 해당 검증 원문 확인이 필요합니다.'] }
   }
 }

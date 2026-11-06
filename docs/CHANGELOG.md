@@ -1,4 +1,5 @@
 # CHANGELOG
+- feat(vuda): answer local Lead connection questions from accepted ACK evidence and live VFC/Git, and preview task handoffs without state writes or sending messages; preserve the closed one-time security policy.
 - feat(vuda): add a shared local conversation core, evidence-bound instructions, approval records, and Telegram/stdio MCP adapters; live Agent and remote-channel acceptance remains blocked.
 - fix(library): return current-chapter vocabulary to its source sentence.
 - feat(textbook): add recall practice from prepared preview-unit vocabulary.
