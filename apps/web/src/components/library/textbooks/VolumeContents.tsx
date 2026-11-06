@@ -30,6 +30,7 @@ import {
 import { TYPE_GUIDE } from '@/lib/textbook/type-guide'
 import { ComponentVideo } from '@/components/video/ComponentVideo'
 import { typeVideo } from '@/lib/video/catalog'
+import { VolumeVocabularyRecall } from './VolumeVocabularyRecall'
 
 /**
  * 펼쳐 두는 분량 — **모양을 보여 줄 만큼만**이고 그 이상은 접는다.
@@ -572,23 +573,9 @@ export function VolumeWordList({ contents: c }: { contents: VolumeContents }) {
       />
       <p className="mt-2 max-w-[62ch] font-body text-[12.5px] leading-[1.75] text-[var(--t2)] [word-break:keep-all]">
         지문에 <strong className="font-display text-[var(--t1)]">실제로 나온</strong> 낱말만
-        모았습니다. 여기서 막힌 낱말은 단어장으로 그대로 넘어가요 — 옮겨 적을 일이 없습니다.
+        모았습니다. 미리보기 단원의 뜻을 목록에서 확인하거나, 가리고 한 낱말씩 떠올려 보세요.
       </p>
-      <ul className="mt-4 grid grid-cols-1 gap-x-10 sm:grid-cols-2">
-        {words.map((w) => (
-          <li
-            key={w.word}
-            className="flex items-baseline gap-3 border-b border-[var(--bd)] py-2.5"
-          >
-            <span className="min-w-[104px] shrink-0 font-english text-[14.5px] font-[600] text-[var(--t1)]">
-              {w.word}
-            </span>
-            <span className="font-body text-[12.5px] leading-[1.6] text-[var(--t2)] [word-break:keep-all]">
-              {w.meaningKo}
-            </span>
-          </li>
-        ))}
-      </ul>
+      <VolumeVocabularyRecall words={words} scope={JSON.stringify([c.seriesId ?? 'reading', c.band, c.step, c.sample!.no])} />
     </Sheet>
   )
 }
