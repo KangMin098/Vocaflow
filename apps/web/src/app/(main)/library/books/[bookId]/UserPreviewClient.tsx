@@ -18,6 +18,7 @@ import {
   type ChapterSet,
 } from '@/components/library/books/BookDetailClient';
 import { BookSupportVocabPanel } from '@/components/library/books/BookSupportVocabPanel';
+import { useStoryAuthGuard } from '@/components/library/story/use-story-auth-guard';
 import { formatReadingTime } from '@/lib/library/reading-time'
 
 interface Props {
@@ -54,6 +55,8 @@ interface Props {
   resumeUnavailable?: boolean;
   /** 확인된 기존 학습 대상 — 명시적 도서 개요에서 재등록 대신 이어 읽기. */
   resumeTextId?: string | null;
+  /** 서버가 이어 읽기 대상을 조회한 계정. 비교에만 쓰고 화면에는 싣지 않는다. */
+  resumeOwnerId?: string | null;
 }
 
 export function UserPreviewClient({
@@ -81,6 +84,7 @@ export function UserPreviewClient({
   isLoggedIn,
   resumeUnavailable = false,
   resumeTextId = null,
+  resumeOwnerId = null,
 }: Props) {
   const router = useRouter();
   const [rechecking, startRecheck] = useTransition();
@@ -182,15 +186,7 @@ export function UserPreviewClient({
               </button>
             </div>
           ) : isLoggedIn && resumeTextId ? (
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <span className="font-body text-[12px] text-[var(--t2)]">이 책의 학습을 계속할 수 있어요.</span>
-              <Link
-                href={`/text/${resumeTextId}?mode=read`}
-                className="inline-flex min-h-[44px] items-center gap-2 rounded-[var(--r-sm)] bg-[var(--p)] px-5 font-display text-[13px] font-[700] text-[var(--on-p)] transition-colors duration-[var(--dur-normal)] ease-[var(--ease)] hover:bg-[var(--p-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--p)] focus-visible:ring-offset-2"
-              >
-                이어 읽기
-              </Link>
-            </div>
+            <ResumeReadingAction ownerId={resumeOwnerId} textId={resumeTextId} rechecking={rechecking} onRecheck={() => startRecheck(() => router.refresh())} />
           ) : (
           <div className="flex flex-wrap items-center justify-between gap-3">
             {error ? (
@@ -224,9 +220,48 @@ export function UserPreviewClient({
 }
 
 // ─────────────────────────────────────────────
-// DifficultyCard — CLAUDE.md v06.29 §"라이브러리 도서 난이도 지수" detail 표시
-// 메인은 cefr_band + V-Level / detail 은 centroid 정밀값 + F-K + coverage + CEFR-J
+// 확인된 이어 읽기 대상에만 계정 경계를 둔다 — 미등록 · 익명 CTA는 기존 경로 유지.
 // ─────────────────────────────────────────────
+function ResumeReadingAction({ ownerId, textId, rechecking, onRecheck }: {
+  ownerId: string | null;
+  textId: string;
+  rechecking: boolean;
+  onRecheck: () => void;
+}) {
+  const { status } = useStoryAuthGuard(ownerId);
+  if (!ownerId || status !== 'same') {
+    return (
+      <div role="status" className="flex flex-wrap items-center justify-between gap-3">
+        <span className="break-keep font-body text-[12px] text-[var(--t1)]">
+          {status === 'changed' ? '로그인 상태가 바뀌었어요. 이어 읽기 위치를 다시 확인해 주세요.' : '로그인한 계정을 확인하고 있어요.'}
+        </span>
+        <button
+          type="button"
+          onClick={onRecheck}
+          disabled={rechecking}
+          aria-busy={rechecking || undefined}
+          className="inline-flex min-h-[44px] items-center gap-2 rounded-[var(--r-sm)] border border-[var(--bd)] bg-[var(--bg)] px-5 font-display text-[13px] font-[700] text-[var(--t1)] transition-colors duration-[var(--dur-normal)] ease-[var(--ease)] hover:bg-[var(--bg2)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--p)] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+        >
+          <RotateCcw size={14} aria-hidden />
+          {rechecking ? '확인하는 중…' : '다시 확인'}
+        </button>
+      </div>
+    );
+  }
+  return (
+    <div className="flex flex-wrap items-center justify-between gap-3">
+      <span className="font-body text-[12px] text-[var(--t2)]">이 책의 학습을 계속할 수 있어요.</span>
+      <Link
+        href={`/text/${textId}?mode=read`}
+        className="inline-flex min-h-[44px] items-center gap-2 rounded-[var(--r-sm)] bg-[var(--p)] px-5 font-display text-[13px] font-[700] text-[var(--on-p)] transition-colors duration-[var(--dur-normal)] ease-[var(--ease)] hover:bg-[var(--p-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--p)] focus-visible:ring-offset-2"
+      >
+        이어 읽기
+      </Link>
+    </div>
+  );
+}
+
+// DifficultyCard — 메인은 cefr_band + V-Level / detail 은 centroid 정밀값 + F-K + coverage + CEFR-J
 function DifficultyCard({
   cefrBand,
   cefrLevel,
