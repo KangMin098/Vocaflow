@@ -1,12 +1,421 @@
 // apps/web/playwright.config.ts
 // Lexicon Unification Phase 1 — e2e 회귀 베이스라인용
 import { defineConfig, devices } from '@playwright/test';
-import { resolve } from 'node:path';
-import { config as dotenvConfig } from 'dotenv';
+import { dirname, resolve, basename } from 'node:path';
+import { createHash } from 'node:crypto';
+import { execFileSync } from 'node:child_process';
+import { existsSync, readFileSync } from 'node:fs';
+import { config as dotenvConfig, parse as parseDotenv } from 'dotenv';
 
 // 검증 계정 비밀번호는 코드에 대체값이 없다(2026-09-19 교체 — design/DECISIONS DD-48). 로컬은 apps/web/.env.local 에서,
 // CI 는 저장소 시크릿에서 받는다. dotenv 는 이미 설정된 키를 덮지 않으므로 CI 환경변수가 우선이다(vitest.config.ts 와 같은 방식).
 dotenvConfig({ path: resolve(__dirname, './.env.local') });
+
+export const T0195_BOOK_UI_LIVE_TITLE = 'fresh login -> book RSC -> one server grade -> feedback -> next question; stop before completion';
+const BOOK_UI_STAGE_NAMES = ['login', 'questionDisplay', 'gradeResponse', 'feedback', 'nextQuestion'] as const;
+type BookUiStageName = typeof BOOK_UI_STAGE_NAMES[number];
+type BookUiStageStatus = 'PASS' | 'FAIL' | 'NOT_RUN' | 'UNKNOWN';
+type BookUiSelectedStatus = 'passed' | 'failed' | 'skipped' | 'timedOut' | 'interrupted' | 'unknown';
+type JsonRecord = Record<string, unknown>;
+
+function asRecord(value: unknown): JsonRecord {
+  return value !== null && typeof value === 'object' && !Array.isArray(value)
+    ? value as JsonRecord
+    : {};
+}
+
+export const T0195_BOOK_UI_REQUIRED_ENV = [
+  'T0195_BOOK_UI_APPROVED', 'T0195_BOOK_ID', 'T0195_BOOK_UI_PROJECT',
+  'VFC_STORY_DEV_LEARNER_A_EMAIL', 'VFC_STORY_DEV_LEARNER_A_PASSWORD',
+  'VFC_STORY_DEV_LEARNER_A_USER_ID', 'NEXT_PUBLIC_SUPABASE_URL', 'NEXT_DIST_DIR',
+  'T0195_BOOK_UI_SOURCE_HEAD', 'T0195_BOOK_UI_SPEC_SHA256',
+  'T0195_BOOK_UI_SCOPE_PATH', 'T0195_BOOK_UI_SCOPE_SHA256',
+  'T0195_BOOK_UI_APPROVAL_PATH', 'T0195_BOOK_UI_APPROVAL_SHA256',
+  'T0195_BOOK_UI_SERVER_PROOF_PATH', 'T0195_BOOK_UI_SERVER_PROOF_SHA256',
+  'T0195_BOOK_UI_SERVER_PID', 'T0195_BOOK_UI_SERVER_CREATED_AT',
+  'T0195_BOOK_UI_SERVER_OWNER_GROUP', 'T0195_BOOK_UI_SERVER_LAUNCH_HANDLE',
+  'T0195_BOOK_UI_SERVER_CWD', 'T0195_BOOK_UI_SERVER_ORIGIN', 'T0195_BOOK_UI_SERVER_DIST_DIR',
+  'T0195_BOOK_UI_FIXTURE_PATH', 'T0195_BOOK_UI_MARKER_PATH', 'T0195_BOOK_UI_MARKER_SHA256',
+  'T0195_BOOK_UI_RESULT_PATH',
+  'DOTENV_CONFIG_PATH', 'DOTENV_CONFIG_QUIET', 'DOTENV_CONFIG_OVERRIDE',
+  'PLAYWRIGHT_BASE_URL', 'PLAYWRIGHT_NO_COPY_PROMPT',
+] as const;
+export const T0195_BOOK_UI_DECLARED_ENV = [
+  'T0195_BOOK_UI_APPROVED', 'T0195_BOOK_ID', 'T0195_BOOK_UI_PROJECT',
+  'T0195_BOOK_UI_SOURCE_HEAD', 'T0195_BOOK_UI_SPEC_SHA256',
+  'T0195_BOOK_UI_SCOPE_PATH',
+  'T0195_BOOK_UI_APPROVAL_PATH',
+  'T0195_BOOK_UI_SERVER_PROOF_PATH', 'T0195_BOOK_UI_SERVER_PROOF_SHA256',
+  'T0195_BOOK_UI_SERVER_PID', 'T0195_BOOK_UI_SERVER_CREATED_AT',
+  'T0195_BOOK_UI_SERVER_OWNER_GROUP', 'T0195_BOOK_UI_SERVER_LAUNCH_HANDLE',
+  'T0195_BOOK_UI_SERVER_CWD', 'T0195_BOOK_UI_SERVER_ORIGIN', 'T0195_BOOK_UI_SERVER_DIST_DIR',
+  'T0195_BOOK_UI_FIXTURE_PATH', 'T0195_BOOK_UI_MARKER_PATH',
+  'T0195_BOOK_UI_RESULT_PATH', 'DOTENV_CONFIG_PATH', 'DOTENV_CONFIG_QUIET',
+  'DOTENV_CONFIG_OVERRIDE', 'PLAYWRIGHT_BASE_URL', 'PLAYWRIGHT_NO_COPY_PROMPT', 'NEXT_DIST_DIR',
+] as const;
+
+type T0195PreflightCode =
+  | 'SCENARIO_NOT_EXPLICITLY_SELECTED' | 'REQUIRED_SETTING_MISSING' | 'SETTING_INVALID'
+  | 'SCOPE_PIN_MISMATCH' | 'APPROVAL_PIN_MISMATCH' | 'SOURCE_PIN_MISMATCH'
+  | 'SPEC_PIN_MISMATCH' | 'PROJECT_PIN_MISMATCH' | 'ORIGIN_PIN_MISMATCH'
+  | 'SERVER_PIN_MISMATCH' | 'DOTENV_PIN_MISMATCH' | 'FIXTURE_PIN_MISMATCH'
+  | 'CONSUMPTION_MARKER_INVALID';
+
+type T0195PreflightFacts = {
+  currentSourceHead: string | null;
+  currentSpecSha256: string;
+  scopeSha256: string;
+  scope: JsonRecord;
+  approvalSha256: string;
+  approval: JsonRecord;
+  serverProofSha256: string;
+  serverProof: JsonRecord;
+  markerSha256: string;
+  marker: JsonRecord | null;
+  dotenvValues: Record<string, string>;
+  dotenvPreloadObserved: boolean;
+  supabaseProjectRef: string | null;
+  fixtureBookId: string | null;
+  owner: JsonRecord | null;
+  ownerHeartbeatFresh: boolean;
+  listenerProcessAlive: boolean;
+  markerExists: boolean;
+  resultExists: boolean;
+  scopePath: string;
+  currentWorkingDirectory: string;
+};
+
+type T0195PreflightResult = { ok: true } | { ok: false; code: T0195PreflightCode };
+
+function isT0195BookUiSelected(args: readonly string[]): boolean {
+  return args.some((arg, index) => {
+    if ((arg === '--grep' || arg === '-g') && args[index + 1]?.includes(T0195_BOOK_UI_LIVE_TITLE)) return true;
+    return arg.startsWith('--grep=') && arg.slice('--grep='.length).includes(T0195_BOOK_UI_LIVE_TITLE);
+  });
+}
+
+function isT0195OfflineRegressionSelected(args: readonly string[]): boolean {
+  return args.some((arg, index) => {
+    if ((arg === '--grep' || arg === '-g') && args[index + 1]?.includes('T0195 offline')) return true;
+    return arg.startsWith('--grep=') && arg.slice('--grep='.length).includes('T0195 offline');
+  });
+}
+
+function pathEqual(left: string, right: string): boolean {
+  return resolve(left).toLowerCase() === resolve(right).toLowerCase();
+}
+
+export function validateT0195BookUiPreflight(
+  env: NodeJS.ProcessEnv,
+  args: readonly string[],
+  facts: T0195PreflightFacts,
+): T0195PreflightResult {
+  if (!isT0195BookUiSelected(args)) return { ok: false, code: 'SCENARIO_NOT_EXPLICITLY_SELECTED' };
+  if (T0195_BOOK_UI_REQUIRED_ENV.some((key) => !env[key]) || !env.NEXT_DIST_DIR) return { ok: false, code: 'REQUIRED_SETTING_MISSING' };
+  if (env.T0195_BOOK_UI_APPROVED !== '1' || env.PLAYWRIGHT_NO_COPY_PROMPT !== '1'
+    || env.DOTENV_CONFIG_QUIET !== 'true' || env.DOTENV_CONFIG_OVERRIDE !== 'true') {
+    return { ok: false, code: 'SETTING_INVALID' };
+  }
+
+  const scope = facts.scope;
+  const approval = facts.approval;
+  const proof = facts.serverProof;
+  const cliEnvironment = asRecord(scope.cli_environment_reference);
+  const serverBinding = asRecord(scope.server_binding);
+  const proofListener = asRecord(proof.listener);
+  const proofProcess = asRecord(proof.process);
+  const proofOwner = asRecord(proof.owner);
+  const proofChecks = asRecord(proof.checks);
+  const owner = asRecord(facts.owner);
+  const marker = asRecord(facts.marker);
+  const appPath = resolve(__dirname, 'tests/e2e/scriptquiz-evidence.dev.spec.ts');
+  const actualSpecSha = createHash('sha256').update(readFileSync(appPath)).digest('hex');
+  if (actualSpecSha !== facts.currentSpecSha256 || actualSpecSha !== env.T0195_BOOK_UI_SPEC_SHA256
+    || actualSpecSha !== scope.spec_sha256 || actualSpecSha !== approval.spec_sha256
+    || scope.spec_path !== 'apps/web/tests/e2e/scriptquiz-evidence.dev.spec.ts') {
+    return { ok: false, code: 'SPEC_PIN_MISMATCH' };
+  }
+  if (!facts.currentSourceHead || facts.currentSourceHead !== env.T0195_BOOK_UI_SOURCE_HEAD
+    || facts.currentSourceHead !== scope.source_head || facts.currentSourceHead !== approval.source_head
+    || facts.currentSourceHead !== proof.main_head) return { ok: false, code: 'SOURCE_PIN_MISMATCH' };
+  if (facts.scopeSha256 !== env.T0195_BOOK_UI_SCOPE_SHA256
+    || scope.status === 'APPROVED' || !scope.source_head
+    || !T0195_BOOK_UI_DECLARED_ENV.every((key) => Object.hasOwn(asRecord(cliEnvironment.process_local_environment), key))) {
+    return { ok: false, code: 'SCOPE_PIN_MISMATCH' };
+  }
+  if (facts.approvalSha256 !== env.T0195_BOOK_UI_APPROVAL_SHA256
+    || approval.status !== 'APPROVED_CONDITIONAL'
+    || approval.scope_sha256 !== facts.scopeSha256
+    || approval.scope_file !== basename(env.T0195_BOOK_UI_SCOPE_PATH!)
+    || approval.server_proof_file !== basename(env.T0195_BOOK_UI_SERVER_PROOF_PATH!)
+    || approval.executions !== 1 || approval.retries !== 0
+    || !approval.approval_ref || approval.granted_by !== 'user') {
+    return { ok: false, code: 'APPROVAL_PIN_MISMATCH' };
+  }
+  if (env.T0195_BOOK_UI_PROJECT !== scope.project || env.T0195_BOOK_UI_PROJECT !== approval.project
+    || env.T0195_BOOK_UI_PROJECT !== proof.project || !scope.project_ref
+    || facts.supabaseProjectRef !== scope.project_ref) return { ok: false, code: 'PROJECT_PIN_MISMATCH' };
+  const origin = env.PLAYWRIGHT_BASE_URL;
+  if (!origin || origin !== scope.origin || origin !== approval.origin || origin !== proof.origin
+    || origin !== env.T0195_BOOK_UI_SERVER_ORIGIN || origin !== 'http://127.0.0.1:3000') {
+    return { ok: false, code: 'ORIGIN_PIN_MISMATCH' };
+  }
+
+  const proofPid = String(proofListener.pid ?? '');
+  const expectedPid = env.T0195_BOOK_UI_SERVER_PID;
+  const createdAt = env.T0195_BOOK_UI_SERVER_CREATED_AT;
+  const processCreatedAt = proofProcess.created_at;
+  const stableServerMatch = typeof proof.status === 'string'
+    && proof.status.startsWith('OWNED_SERVER_IDENTITY_CONFIRMED')
+    && proofChecks.listener_pid_matches_owner === true
+    && proofChecks.launch_handle_output_observed === true
+    && proofChecks.current_source_served_equivalence === 'VERIFIED'
+    && proofPid === expectedPid
+    && String(proofProcess.pid ?? '') === expectedPid
+    && String(proofOwner.pid ?? '') === expectedPid
+    && String(serverBinding.listener_pid ?? '') === expectedPid
+    && processCreatedAt === createdAt
+    && serverBinding.process_created_at === createdAt
+    && proofOwner.group === env.T0195_BOOK_UI_SERVER_OWNER_GROUP
+    && serverBinding.owner_group === env.T0195_BOOK_UI_SERVER_OWNER_GROUP
+    && String(proof.launch_handle) === env.T0195_BOOK_UI_SERVER_LAUNCH_HANDLE
+    && String(serverBinding.launch_handle) === env.T0195_BOOK_UI_SERVER_LAUNCH_HANDLE
+    && proofOwner.cwd === env.T0195_BOOK_UI_SERVER_CWD
+    && serverBinding.cwd === env.T0195_BOOK_UI_SERVER_CWD
+    && pathEqual(facts.currentWorkingDirectory, env.T0195_BOOK_UI_SERVER_CWD!)
+    && pathEqual(facts.currentWorkingDirectory, String(cliEnvironment.cwd ?? ''))
+    && proof.dist_dir === env.T0195_BOOK_UI_SERVER_DIST_DIR
+    && serverBinding.dist_dir === env.T0195_BOOK_UI_SERVER_DIST_DIR
+    && env.NEXT_DIST_DIR === env.T0195_BOOK_UI_SERVER_DIST_DIR
+    && proofListener.address === '127.0.0.1'
+    && Number(proofListener.port) === 3000
+    && owner.pid === Number(expectedPid)
+    && owner.group === env.T0195_BOOK_UI_SERVER_OWNER_GROUP
+    && owner.cwd === env.T0195_BOOK_UI_SERVER_CWD
+    && facts.ownerHeartbeatFresh
+    && facts.listenerProcessAlive;
+  if (!stableServerMatch || basename(env.T0195_BOOK_UI_SERVER_PROOF_PATH!) !== basename(String(serverBinding.proof_file ?? ''))
+    || facts.serverProofSha256 !== env.T0195_BOOK_UI_SERVER_PROOF_SHA256
+    || facts.serverProofSha256 !== serverBinding.proof_sha256
+    || approval.server_proof_sha256 !== facts.serverProofSha256) {
+    return { ok: false, code: 'SERVER_PIN_MISMATCH' };
+  }
+
+  const privateNames = [
+    'VFC_STORY_DEV_LEARNER_A_EMAIL', 'VFC_STORY_DEV_LEARNER_A_PASSWORD',
+    'VFC_STORY_DEV_LEARNER_A_USER_ID', 'NEXT_PUBLIC_SUPABASE_URL',
+  ] as const;
+  if (!pathEqual(env.DOTENV_CONFIG_PATH!, String(cliEnvironment.dotenv_path ?? ''))
+    || privateNames.some((key) => !facts.dotenvValues[key] || env[key] !== facts.dotenvValues[key])
+    || !facts.dotenvPreloadObserved
+    || facts.dotenvValues.VFC_STORY_DEV_LEARNER_A_USER_ID !== asRecord(scope.account_binding).user_id) {
+    return { ok: false, code: 'DOTENV_PIN_MISMATCH' };
+  }
+  if (!pathEqual(env.T0195_BOOK_UI_FIXTURE_PATH!, String(cliEnvironment.fixture_path ?? ''))
+    || facts.fixtureBookId !== env.T0195_BOOK_ID
+    || env.T0195_BOOK_ID !== cliEnvironment.fixture_book_id) {
+    return { ok: false, code: 'FIXTURE_PIN_MISMATCH' };
+  }
+  const scopeDirectory = dirname(facts.scopePath);
+  if (!pathEqual(env.T0195_BOOK_UI_SCOPE_PATH!, facts.scopePath)
+    || !pathEqual(env.T0195_BOOK_UI_APPROVAL_PATH!, resolve(scopeDirectory, String(scope.approval_artifact ?? '')))
+    || !pathEqual(env.T0195_BOOK_UI_SERVER_PROOF_PATH!, resolve(scopeDirectory, String(serverBinding.proof_file ?? '')))
+    || !pathEqual(env.T0195_BOOK_UI_MARKER_PATH!, resolve(scopeDirectory, String(scope.consumption_artifact ?? '')))
+    || !pathEqual(env.T0195_BOOK_UI_RESULT_PATH!, resolve(scopeDirectory, String(scope.result_artifact ?? '')))
+    || facts.resultExists
+    || !facts.markerExists
+    || facts.markerSha256 !== env.T0195_BOOK_UI_MARKER_SHA256
+    || marker.status !== 'CONSUMED'
+    || marker.approval_ref !== approval.approval_ref
+    || marker.approval_sha256 !== facts.approvalSha256
+    || marker.scope_sha256 !== facts.scopeSha256
+    || marker.source_head !== facts.currentSourceHead
+    || marker.spec_sha256 !== actualSpecSha
+    || marker.server_proof_sha256 !== facts.serverProofSha256
+    || marker.executions !== 1 || marker.retries !== 0) {
+    return { ok: false, code: 'CONSUMPTION_MARKER_INVALID' };
+  }
+  return { ok: true };
+}
+
+type T0195SafeResult = {
+  schema: 't0195-book-ui-safe-result/v2';
+  phase: string;
+  selectedScenarioExecuted: boolean;
+  evidenceComplete: boolean;
+  stages: Record<BookUiStageName, BookUiStageStatus>;
+  bookRsc: {
+    bookUrlObserved: boolean;
+    responseObserved: boolean;
+    httpStatus: number | null;
+    httpStatusOk: boolean | null;
+    requestType: string;
+    responseType: string;
+    requestFailed: boolean | null;
+    bodyRead: boolean;
+    bodyReadFailed: boolean;
+    leakPredicateCompleted: boolean;
+    answerFieldsLeaked: boolean | null;
+    screenReady: boolean;
+  };
+  uiEvidence: {
+    questionTextPresent: boolean | null;
+    choiceTextPresent: boolean | null;
+    choiceTouchTarget44: boolean | null;
+    choiceKeyboardFocused: boolean | null;
+    choiceFocusVisible: boolean | null;
+  };
+  counters: Record<string, number>;
+  gradeResponseObserved: boolean;
+  gradeHttpStatus: number | null;
+  unexpectedRequestLatched: boolean;
+  failure: { name: string; category: string } | null;
+};
+
+type T0195VerdictCode =
+  | 'ACCEPTED_FINAL_GUARDS' | 'SELECTED_SCENARIO_NOT_PASSED' | 'SAFE_EVIDENCE_INVALID'
+  | 'FINAL_PHASE_MISSING' | 'STAGE_INCOMPLETE' | 'REQUEST_CAP_VIOLATION'
+  | 'WRITE_OR_GUARD_VIOLATION';
+
+export function evaluateT0195BookUiVerdict(
+  selectedStatus: BookUiSelectedStatus,
+  result: unknown,
+): { verdict: 'PASS' | 'FAIL'; code: T0195VerdictCode } {
+  if (selectedStatus !== 'passed') return { verdict: 'FAIL', code: 'SELECTED_SCENARIO_NOT_PASSED' };
+  if (!result || typeof result !== 'object') return { verdict: 'FAIL', code: 'SAFE_EVIDENCE_INVALID' };
+  const safe = result as T0195SafeResult;
+  const safeKeys = [
+    'schema', 'phase', 'phaseDurationsMs', 'bookRsc', 'counters', 'stages', 'uiEvidence',
+    'selectedScenarioExecuted', 'evidenceComplete', 'gradeResponseObserved', 'gradeHttpStatus',
+    'unexpectedRequestLatched', 'failure', 'adjudication',
+  ].sort();
+  const actualSafeKeys = Object.keys(safe).sort().join('|');
+  const safeKeysWithoutVerdict = safeKeys.filter((key) => key !== 'adjudication').join('|');
+  if (actualSafeKeys !== safeKeys.join('|') && actualSafeKeys !== safeKeysWithoutVerdict) {
+    return { verdict: 'FAIL', code: 'SAFE_EVIDENCE_INVALID' };
+  }
+  if (safe.schema !== 't0195-book-ui-safe-result/v2' || !safe.selectedScenarioExecuted
+    || !safe.evidenceComplete || safe.failure !== null || safe.gradeResponseObserved !== true
+    || safe.gradeHttpStatus !== 200 || safe.unexpectedRequestLatched !== false
+    || !safe.bookRsc?.bookUrlObserved || !safe.bookRsc.responseObserved
+    || safe.bookRsc.httpStatus !== 200 || safe.bookRsc.httpStatusOk !== true
+    || !['DOCUMENT', 'FETCH'].includes(safe.bookRsc.requestType)
+    || safe.bookRsc.responseType !== 'RSC_FLIGHT' || safe.bookRsc.requestFailed !== false
+    || !safe.bookRsc.bodyRead || safe.bookRsc.bodyReadFailed
+    || !safe.bookRsc.leakPredicateCompleted || safe.bookRsc.answerFieldsLeaked !== false
+    || !safe.bookRsc.screenReady
+    || safe.uiEvidence?.questionTextPresent !== true || safe.uiEvidence?.choiceTextPresent !== true
+    || safe.uiEvidence?.choiceTouchTarget44 !== true || safe.uiEvidence?.choiceKeyboardFocused !== true
+    || safe.uiEvidence?.choiceFocusVisible !== true) {
+    return { verdict: 'FAIL', code: 'SAFE_EVIDENCE_INVALID' };
+  }
+  if (safe.phase !== 'FINAL_GUARDS') return { verdict: 'FAIL', code: 'FINAL_PHASE_MISSING' };
+  if (!BOOK_UI_STAGE_NAMES.every((stage) => safe.stages?.[stage] === 'PASS')) {
+    return { verdict: 'FAIL', code: 'STAGE_INCOMPLETE' };
+  }
+  const c = safe.counters;
+  const counterKeys = [
+    'passwordGrant', 'authUserGets', 'profileStatusGets', 'profileFullGets',
+    'authPreflights', 'profilePreflights', 'nextActionPosts', 'recommendationActionPostsBlocked',
+    'analyticsBlocked', 'externalAssetsBlocked', 'unexpectedExternalBlocked',
+    'unexpectedAppRequestsBlocked', 'scoreWritesBlocked', 'otherWritesBlocked',
+    'unexpectedSupabaseBlocked',
+  ].sort();
+  const nonnegativeCounts = c && Object.keys(c).sort().join('|') === counterKeys.join('|')
+    && Object.values(c).every((value) => Number.isInteger(value) && value >= 0);
+  if (!nonnegativeCounts || c.passwordGrant !== 1 || c.authUserGets < 1 || c.authUserGets > 2
+    || c.profileStatusGets !== 1 || c.profileFullGets > 2 || c.authPreflights > 3
+    || c.profilePreflights > 3 || c.nextActionPosts !== 1
+    || c.recommendationActionPostsBlocked < 0 || c.recommendationActionPostsBlocked > 1) {
+    return { verdict: 'FAIL', code: 'REQUEST_CAP_VIOLATION' };
+  }
+  if (c.scoreWritesBlocked !== 0 || c.otherWritesBlocked !== 0 || c.unexpectedSupabaseBlocked !== 0
+    || c.unexpectedAppRequestsBlocked !== 0 || c.unexpectedExternalBlocked !== 0
+    || safe.unexpectedRequestLatched !== false) {
+    return { verdict: 'FAIL', code: 'WRITE_OR_GUARD_VIOLATION' };
+  }
+  return { verdict: 'PASS', code: 'ACCEPTED_FINAL_GUARDS' };
+}
+
+function readJson(path: string): JsonRecord {
+  return JSON.parse(readFileSync(path, 'utf8')) as JsonRecord;
+}
+
+function hashFile(path: string): string {
+  return createHash('sha256').update(readFileSync(path)).digest('hex');
+}
+
+function assertT0195LivePreflight(): void {
+  const selected = isT0195BookUiSelected(process.argv.slice(2));
+  const approved = process.env.T0195_BOOK_UI_APPROVED === '1';
+  if (!selected && !approved) return;
+  if (!selected) throw new Error('T0195_BOOK_UI_PREFLIGHT_SCENARIO_NOT_EXPLICITLY_SELECTED');
+
+  const env = process.env;
+  if (T0195_BOOK_UI_REQUIRED_ENV.some((key) => !env[key]) || !env.NEXT_DIST_DIR) {
+    throw new Error('T0195_BOOK_UI_PREFLIGHT_REQUIRED_SETTING_MISSING');
+  }
+  try {
+    const scopePath = resolve(env.T0195_BOOK_UI_SCOPE_PATH!);
+    const approvalPath = resolve(env.T0195_BOOK_UI_APPROVAL_PATH!);
+    const proofPath = resolve(env.T0195_BOOK_UI_SERVER_PROOF_PATH!);
+    const fixturePath = resolve(env.T0195_BOOK_UI_FIXTURE_PATH!);
+    const markerPath = resolve(env.T0195_BOOK_UI_MARKER_PATH!);
+    const resultPath = resolve(env.T0195_BOOK_UI_RESULT_PATH!);
+    const dotenvPath = resolve(env.DOTENV_CONFIG_PATH!);
+    const scope = readJson(scopePath);
+    const approval = readJson(approvalPath);
+    const serverProof = readJson(proofPath);
+    const fixture = readJson(fixturePath);
+    const dotenvValues = parseDotenv(readFileSync(dotenvPath));
+    const supabaseUrl = new URL(dotenvValues.NEXT_PUBLIC_SUPABASE_URL ?? '');
+    const projectRef = supabaseUrl.hostname.endsWith('.supabase.co')
+      ? supabaseUrl.hostname.slice(0, -'.supabase.co'.length)
+      : null;
+    const ownerPath = resolve(env.T0195_BOOK_UI_SERVER_CWD!, String(asRecord(serverProof.owner).file ?? ''));
+    const owner = readJson(ownerPath);
+    const heartbeatValue = owner.heartbeat_at ?? owner.startedAt;
+    const heartbeatAt = typeof heartbeatValue === 'string' ? Date.parse(heartbeatValue) : NaN;
+    const currentSourceHead = execFileSync('git', ['rev-parse', 'HEAD'], {
+      cwd: resolve(__dirname, '../..'), encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'],
+    }).trim();
+    const listenerProcessAlive = (() => {
+      try { process.kill(Number(env.T0195_BOOK_UI_SERVER_PID), 0); return true } catch { return false }
+    })();
+    const facts: T0195PreflightFacts = {
+      currentSourceHead,
+      currentSpecSha256: hashFile(resolve(__dirname, 'tests/e2e/scriptquiz-evidence.dev.spec.ts')),
+      scopeSha256: hashFile(scopePath), scope,
+      approvalSha256: hashFile(approvalPath), approval,
+      serverProofSha256: hashFile(proofPath), serverProof,
+      markerSha256: hashFile(markerPath), marker: readJson(markerPath),
+      dotenvValues,
+      dotenvPreloadObserved: process.execArgv.some((arg, index) =>
+        (arg === '--require' || arg === '-r') && process.execArgv[index + 1]?.includes('dotenv/config')),
+      supabaseProjectRef: projectRef,
+      fixtureBookId: asRecord(fixture.fixture).book_id as string | null,
+      owner,
+      ownerHeartbeatFresh: Number.isFinite(heartbeatAt) && Date.now() >= heartbeatAt && Date.now() - heartbeatAt <= 180_000,
+      listenerProcessAlive,
+      markerExists: existsSync(markerPath), resultExists: existsSync(resultPath),
+      scopePath,
+      currentWorkingDirectory: process.cwd(),
+    };
+    const validation = validateT0195BookUiPreflight(env, process.argv.slice(2), facts);
+    if (!validation.ok) throw new Error(`T0195_BOOK_UI_PREFLIGHT_${validation.code}`);
+  } catch (error) {
+    if (error instanceof Error && /^T0195_BOOK_UI_PREFLIGHT_[A-Z_]+$/.test(error.message)) throw error;
+    throw new Error('T0195_BOOK_UI_PREFLIGHT_BINDING_INVALID');
+  }
+}
+
+// The config process validates before Playwright starts any browser fixture. Test workers
+// import these pure validators for offline regressions, so only Playwright's actual worker
+// entrypoint is exempt from repeating the already completed config-process check.
+const normalizedEntry = (process.argv[1] ?? '').replace(/\\/g, '/').toLowerCase();
+const isPlaywrightWorker = process.env.TEST_WORKER_INDEX !== undefined
+  && normalizedEntry.endsWith('/worker/workerprocessentry.js');
+if (!isPlaywrightWorker) assertT0195LivePreflight();
 
 export default defineConfig({
   testDir: './tests/e2e',
@@ -23,9 +432,9 @@ export default defineConfig({
   ],
   use: {
     baseURL: process.env.PLAYWRIGHT_BASE_URL || 'http://localhost:3000',
-    trace: 'retain-on-failure',
-    screenshot: 'only-on-failure',
-    video: 'retain-on-failure',
+    trace: isT0195OfflineRegressionSelected(process.argv.slice(2)) ? 'off' : 'retain-on-failure',
+    screenshot: isT0195OfflineRegressionSelected(process.argv.slice(2)) ? 'off' : 'only-on-failure',
+    video: isT0195OfflineRegressionSelected(process.argv.slice(2)) ? 'off' : 'retain-on-failure',
     actionTimeout: 10_000,
     navigationTimeout: 30_000,
     // headless-shell 사용 명시 (Playwright 1.49+ 기본동작이지만 명시화).

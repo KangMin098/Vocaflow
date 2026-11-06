@@ -2,6 +2,16 @@
 // T-0193 — 채점 뒤 근거 문장 짚기. 개발 서버 + 실제 QA 로그인(storageState) 전용 — CI 대상 아님.
 // 데모 세션(서버 샘플 채점 · DB 없음). ⚠️ 마지막 문항 뒤 결과로 넘기지 않는다 — 넘기면 점수가 기록된다.
 import { expect, test, type Page } from '@playwright/test'
+import { createHash } from 'node:crypto'
+import { readFileSync } from 'node:fs'
+import { resolve } from 'node:path'
+import {
+  evaluateT0195BookUiVerdict,
+  T0195_BOOK_UI_DECLARED_ENV,
+  T0195_BOOK_UI_LIVE_TITLE,
+  T0195_BOOK_UI_REQUIRED_ENV,
+  validateT0195BookUiPreflight,
+} from '../../playwright.config'
 
 if (process.env.T0195_BOOK_UI_APPROVED === '1') {
   test.use({ trace: 'off', video: 'off', screenshot: 'off' })
@@ -26,6 +36,14 @@ type SafeErrorName = 'ERROR' | 'TYPE_ERROR' | 'TIMEOUT_ERROR' | 'ABORT_ERROR' | 
 type SafeErrorCategory = 'GENERIC' | 'TYPE' | 'TIMEOUT' | 'ABORT' | 'REDIRECT_BODY_UNAVAILABLE' | 'OTHER'
 type SafeRequestType = 'DOCUMENT' | 'FETCH' | 'XHR' | 'OTHER' | 'UNKNOWN'
 type SafeResponseType = 'RSC_FLIGHT' | 'HTML' | 'OTHER' | 'UNKNOWN'
+type BookUiStageStatus = 'PASS' | 'FAIL' | 'NOT_RUN' | 'UNKNOWN'
+type BookUiStages = {
+  login: BookUiStageStatus
+  questionDisplay: BookUiStageStatus
+  gradeResponse: BookUiStageStatus
+  feedback: BookUiStageStatus
+  nextQuestion: BookUiStageStatus
+}
 
 function classifySafeError(error: unknown): { name: SafeErrorName; category: SafeErrorCategory } {
   const name = error instanceof Error ? error.name : ''
@@ -63,6 +81,60 @@ function classifySafeResponseType(contentType: string | undefined): SafeResponse
   if (mediaType === 'text/x-component') return 'RSC_FLIGHT'
   if (mediaType === 'text/html') return 'HTML'
   return mediaType ? 'OTHER' : 'UNKNOWN'
+}
+
+function safeBookUiEvidence(input: {
+  phase: BookUiPhase
+  stages: BookUiStages
+  phaseDurationsMs: Partial<Record<BookUiPhase, number>>
+  bookRsc: Record<string, unknown>
+  counters: Record<string, number>
+  uiEvidence: {
+    questionTextPresent: boolean | null
+    choiceTextPresent: boolean | null
+    choiceTouchTarget44: boolean | null
+    choiceKeyboardFocused: boolean | null
+    choiceFocusVisible: boolean | null
+  }
+  gradeResponseObserved: boolean
+  gradeHttpStatus: number | null
+  unexpectedRequestLatched: boolean
+  failure: { name: SafeErrorName; category: SafeErrorCategory } | null
+  selectedStatus: 'passed' | 'failed'
+}) {
+  const evidenceComplete = input.failure === null
+    && Object.values(input.stages).every((status) => status === 'PASS')
+    && Object.values(input.uiEvidence).every((value) => value === true)
+    && input.bookRsc.bookUrlObserved === true
+    && input.bookRsc.responseObserved === true
+    && input.bookRsc.httpStatusOk === true
+    && input.bookRsc.requestFailed === false
+    && input.bookRsc.bodyRead === true
+    && input.bookRsc.bodyReadFailed === false
+    && input.bookRsc.leakPredicateCompleted === true
+    && input.bookRsc.answerFieldsLeaked === false
+    && input.bookRsc.screenReady === true
+    && input.gradeResponseObserved
+    && input.gradeHttpStatus === 200
+  const safe = {
+    schema: 't0195-book-ui-safe-result/v2' as const,
+    phase: input.phase,
+    phaseDurationsMs: input.phaseDurationsMs,
+    bookRsc: input.bookRsc,
+    counters: input.counters,
+    stages: input.stages,
+    uiEvidence: input.uiEvidence,
+    selectedScenarioExecuted: true,
+    evidenceComplete,
+    gradeResponseObserved: input.gradeResponseObserved,
+    gradeHttpStatus: input.gradeHttpStatus,
+    unexpectedRequestLatched: input.unexpectedRequestLatched,
+    failure: input.failure,
+  }
+  return {
+    ...safe,
+    adjudication: evaluateT0195BookUiVerdict(input.selectedStatus, safe),
+  }
 }
 
 test('book UI failure diagnostics keep only closed error and transport categories', () => {
@@ -118,6 +190,226 @@ test('book UI failure diagnostics keep only closed error and transport categorie
   expect(safeRequestType === 'FETCH' && unknownRequestType === 'UNKNOWN').toBe(true)
   expect(safeResponseType === 'RSC_FLIGHT' && htmlResponseType === 'HTML').toBe(true)
   expect(unknownResponseType === 'OTHER' && unknownContentType === 'UNKNOWN').toBe(true)
+})
+
+test('T0195 offline first-failure evidence keeps only the first closed phase and never serializes raw exception data', () => {
+  const rawSecret = 'private-token private-answer https://private.invalid/book/private-id'
+  const failure = classifySafeError(new Error(rawSecret))
+  const snapshot = safeBookUiEvidence({
+    phase: 'BOOK_BODY_READ',
+    stages: { login: 'PASS', questionDisplay: 'UNKNOWN', gradeResponse: 'UNKNOWN', feedback: 'UNKNOWN', nextQuestion: 'UNKNOWN' },
+    phaseDurationsMs: { BOOK_BODY_READ: 17 },
+    bookRsc: { responseObserved: true, httpStatus: 200, bodyReadFailed: true },
+    counters: { passwordGrant: 1, nextActionPosts: 0 },
+    uiEvidence: {
+      questionTextPresent: null, choiceTextPresent: null, choiceTouchTarget44: null,
+      choiceKeyboardFocused: null, choiceFocusVisible: null,
+    },
+    gradeResponseObserved: false,
+    gradeHttpStatus: null,
+    unexpectedRequestLatched: false,
+    failure,
+    selectedStatus: 'failed',
+  })
+  const serialized = JSON.stringify(snapshot)
+  expect(snapshot.phase === 'BOOK_BODY_READ' && snapshot.failure?.category === 'GENERIC').toBe(true)
+  expect(!serialized.includes(rawSecret) && !serialized.includes('private-token')
+    && !serialized.includes('private-answer') && !serialized.includes('private-id')).toBe(true)
+})
+
+function validPreflightFixture() {
+  const specSha = createHash('sha256')
+    .update(readFileSync(resolve(process.cwd(), 'tests/e2e/scriptquiz-evidence.dev.spec.ts')))
+    .digest('hex')
+  const cwd = process.cwd()
+  const scopePath = resolve(cwd, 'qa/scope.json')
+  const scopeDirectory = resolve(cwd, 'qa')
+  const origin = 'http://127.0.0.1:3000'
+  const createdAt = '2026-11-06T00:00:00.000Z'
+  const dotenvPath = resolve(cwd, 'qa/private.env')
+  const fixturePath = resolve(cwd, 'qa/fixture.json')
+  const proofPath = resolve(scopeDirectory, 'server-proof.json')
+  const markerPath = resolve(scopeDirectory, 'execution-used.json')
+  const resultPath = resolve(scopeDirectory, 'result.json')
+  const project = 'vocaflow-dev'
+  const projectRef = 'testprojectref'
+  const userId = 'qa-user-id'
+  const group = '177-test-group'
+  const scope = {
+    status: 'PROPOSED_NOT_APPROVED',
+    source_head: 'source-head',
+    spec_path: 'apps/web/tests/e2e/scriptquiz-evidence.dev.spec.ts',
+    spec_sha256: specSha,
+    project,
+    project_ref: projectRef,
+    origin,
+    account_binding: { user_id: userId },
+    cli_environment_reference: {
+      cwd, dotenv_path: dotenvPath,
+      fixture_path: fixturePath,
+      fixture_book_id: 'fixture-book-id',
+      process_local_environment: Object.fromEntries(T0195_BOOK_UI_DECLARED_ENV.map((key) => [key, 'synthetic-binding'])),
+    },
+    fixture: 'Ammachi chapter 1',
+    server_binding: {
+      proof_file: 'server-proof.json', proof_sha256: 'proof-sha', origin, project,
+      listener_pid: 177, process_created_at: createdAt, launch_handle: 9,
+      owner_group: group, cwd, dist_dir: '.next-test',
+    },
+    approval_artifact: 'approval.json',
+    consumption_artifact: 'execution-used.json',
+    result_artifact: 'result.json',
+  }
+  const approval = {
+    status: 'APPROVED_CONDITIONAL', approval_ref: 'user-approval', granted_by: 'user',
+    scope_sha256: 'scope-sha', source_head: 'source-head', spec_sha256: specSha,
+    scope_file: 'scope.json', server_proof_file: 'server-proof.json', executions: 1, retries: 0,
+    project, origin, server_proof_sha256: 'proof-sha',
+  }
+  const serverProof = {
+    status: 'OWNED_SERVER_IDENTITY_CONFIRMED', main_head: 'source-head',
+    origin, project, listener: { pid: 177, address: '127.0.0.1', port: 3000 },
+    process: { pid: 177, created_at: createdAt }, launch_handle: 9,
+    owner: { pid: 177, group, cwd }, dist_dir: '.next-test',
+    checks: {
+      listener_pid_matches_owner: true, launch_handle_output_observed: true,
+      current_source_served_equivalence: 'VERIFIED',
+    },
+  }
+  const dotenvValues = {
+    VFC_STORY_DEV_LEARNER_A_EMAIL: 'qa@example.invalid',
+    VFC_STORY_DEV_LEARNER_A_PASSWORD: 'private-test-password',
+    VFC_STORY_DEV_LEARNER_A_USER_ID: userId,
+    NEXT_PUBLIC_SUPABASE_URL: `https://${projectRef}.supabase.co`,
+  }
+  const env: NodeJS.ProcessEnv = {
+    T0195_BOOK_UI_APPROVED: '1', T0195_BOOK_ID: 'fixture-book-id',
+    T0195_BOOK_UI_PROJECT: project, T0195_BOOK_UI_SOURCE_HEAD: 'source-head',
+    T0195_BOOK_UI_SPEC_SHA256: specSha,
+    T0195_BOOK_UI_SCOPE_PATH: scopePath, T0195_BOOK_UI_SCOPE_SHA256: 'scope-sha',
+    T0195_BOOK_UI_APPROVAL_PATH: resolve(scopeDirectory, 'approval.json'),
+    T0195_BOOK_UI_APPROVAL_SHA256: 'approval-sha',
+    T0195_BOOK_UI_SERVER_PROOF_PATH: proofPath, T0195_BOOK_UI_SERVER_PROOF_SHA256: 'proof-sha',
+    T0195_BOOK_UI_SERVER_PID: '177', T0195_BOOK_UI_SERVER_CREATED_AT: createdAt,
+    T0195_BOOK_UI_SERVER_OWNER_GROUP: group, T0195_BOOK_UI_SERVER_LAUNCH_HANDLE: '9',
+    T0195_BOOK_UI_SERVER_CWD: cwd, T0195_BOOK_UI_SERVER_ORIGIN: origin,
+    T0195_BOOK_UI_SERVER_DIST_DIR: '.next-test', NEXT_DIST_DIR: '.next-test',
+    T0195_BOOK_UI_FIXTURE_PATH: fixturePath,
+    T0195_BOOK_UI_MARKER_PATH: markerPath, T0195_BOOK_UI_MARKER_SHA256: 'marker-sha',
+    T0195_BOOK_UI_RESULT_PATH: resultPath,
+    DOTENV_CONFIG_PATH: dotenvPath, DOTENV_CONFIG_QUIET: 'true', DOTENV_CONFIG_OVERRIDE: 'true',
+    PLAYWRIGHT_BASE_URL: origin, PLAYWRIGHT_NO_COPY_PROMPT: '1',
+    ...dotenvValues,
+  }
+  const facts = {
+    currentSourceHead: 'source-head', currentSpecSha256: specSha,
+    scopeSha256: 'scope-sha', scope,
+    approvalSha256: 'approval-sha', approval,
+    serverProofSha256: 'proof-sha', serverProof,
+    markerSha256: 'marker-sha',
+    marker: {
+      status: 'CONSUMED', approval_ref: 'user-approval', approval_sha256: 'approval-sha',
+      scope_sha256: 'scope-sha', source_head: 'source-head', spec_sha256: specSha,
+      server_proof_sha256: 'proof-sha', executions: 1, retries: 0,
+    },
+    dotenvValues, dotenvPreloadObserved: true, supabaseProjectRef: projectRef, fixtureBookId: 'fixture-book-id',
+    owner: { pid: 177, group, cwd }, ownerHeartbeatFresh: true, listenerProcessAlive: true,
+    markerExists: true, resultExists: false, scopePath,
+    currentWorkingDirectory: cwd,
+  }
+  return { env, facts, scopePath }
+}
+
+test('T0195 offline preflight fails closed for each missing live input before browser fixtures', () => {
+  const { env, facts } = validPreflightFixture()
+  const args = ['test', '--grep', T0195_BOOK_UI_LIVE_TITLE]
+  for (const key of T0195_BOOK_UI_REQUIRED_ENV) {
+    const missing = { ...env }
+    delete missing[key]
+    const result = validateT0195BookUiPreflight(missing, args, facts)
+    expect(result.ok === false && result.code === 'REQUIRED_SETTING_MISSING').toBe(true)
+  }
+  expect(validateT0195BookUiPreflight(env, ['test', 'tests/e2e/scriptquiz-evidence.dev.spec.ts'], facts))
+    .toEqual({ ok: false, code: 'SCENARIO_NOT_EXPLICITLY_SELECTED' })
+})
+
+test('T0195 offline preflight accepts only a complete source-bound, owned-server, approved one-use invocation', () => {
+  const { env, facts } = validPreflightFixture()
+  const args = ['test', '--grep', T0195_BOOK_UI_LIVE_TITLE]
+  const result = validateT0195BookUiPreflight(env, args, facts)
+  expect(result.ok).toBe(true)
+})
+
+test('T0195 offline preflight rejects source, artifact, project, origin, fixture and server pin mismatches', () => {
+  const { env, facts } = validPreflightFixture()
+  const args = ['test', '--grep', 'fresh login -> book RSC -> one server grade -> feedback -> next question; stop before completion']
+  const invalidCases: Array<{ env?: NodeJS.ProcessEnv; mutate?: (f: typeof facts) => void; code: string }> = [
+    { env: { ...env, T0195_BOOK_UI_SOURCE_HEAD: 'other-source' }, code: 'SOURCE_PIN_MISMATCH' },
+    { env: { ...env, T0195_BOOK_UI_SPEC_SHA256: 'other-spec' }, code: 'SPEC_PIN_MISMATCH' },
+    { env: { ...env, T0195_BOOK_UI_SCOPE_SHA256: 'other-scope' }, code: 'SCOPE_PIN_MISMATCH' },
+    { env: { ...env, T0195_BOOK_UI_APPROVAL_SHA256: 'other-approval' }, code: 'APPROVAL_PIN_MISMATCH' },
+    { env: { ...env, PLAYWRIGHT_BASE_URL: 'http://localhost:3000' }, code: 'ORIGIN_PIN_MISMATCH' },
+    { env: { ...env, T0195_BOOK_UI_PROJECT: 'other-project' }, code: 'PROJECT_PIN_MISMATCH' },
+    { env: { ...env, T0195_BOOK_UI_SERVER_ORIGIN: 'http://localhost:3000' }, code: 'ORIGIN_PIN_MISMATCH' },
+    { env: { ...env, T0195_BOOK_UI_SERVER_PROOF_SHA256: 'other-proof' }, code: 'SERVER_PIN_MISMATCH' },
+    { env: { ...env, T0195_BOOK_UI_SERVER_OWNER_GROUP: 'other-group' }, code: 'SERVER_PIN_MISMATCH' },
+    { env: { ...env, DOTENV_CONFIG_OVERRIDE: 'false' }, code: 'SETTING_INVALID' },
+    { env: { ...env, T0195_BOOK_UI_FIXTURE_PATH: resolve(process.cwd(), 'qa/other.json') }, code: 'FIXTURE_PIN_MISMATCH' },
+    { mutate: (f) => { f.marker = { ...f.marker, retries: 1 } }, code: 'CONSUMPTION_MARKER_INVALID' },
+    { mutate: (f) => { f.resultExists = true }, code: 'CONSUMPTION_MARKER_INVALID' },
+    { mutate: (f) => { delete f.scope.cli_environment_reference.process_local_environment.T0195_BOOK_UI_SOURCE_HEAD }, code: 'SCOPE_PIN_MISMATCH' },
+    { mutate: (f) => { f.ownerHeartbeatFresh = false }, code: 'SERVER_PIN_MISMATCH' },
+    { mutate: (f) => { f.dotenvPreloadObserved = false }, code: 'DOTENV_PIN_MISMATCH' },
+    { mutate: (f) => { f.supabaseProjectRef = 'other-project-ref' }, code: 'PROJECT_PIN_MISMATCH' },
+  ]
+  for (const testCase of invalidCases) {
+    const testFacts = structuredClone(facts)
+    testCase.mutate?.(testFacts)
+    const result = validateT0195BookUiPreflight(testCase.env ?? env, args, testFacts)
+    expect(result.ok === false && result.code === testCase.code).toBe(true)
+  }
+})
+
+function validSafeBookUiResult() {
+  return {
+    schema: 't0195-book-ui-safe-result/v2',
+    phase: 'FINAL_GUARDS', phaseDurationsMs: {}, selectedScenarioExecuted: true, evidenceComplete: true,
+    stages: { login: 'PASS', questionDisplay: 'PASS', gradeResponse: 'PASS', feedback: 'PASS', nextQuestion: 'PASS' },
+    bookRsc: {
+      bookUrlObserved: true, responseObserved: true, httpStatus: 200, httpStatusOk: true,
+      requestType: 'FETCH', responseType: 'RSC_FLIGHT', requestFailed: false,
+      bodyRead: true, bodyReadFailed: false, leakPredicateCompleted: true,
+      answerFieldsLeaked: false, screenReady: true,
+    },
+    counters: {
+      passwordGrant: 1, authUserGets: 1, profileStatusGets: 1, profileFullGets: 0,
+      authPreflights: 1, profilePreflights: 1, nextActionPosts: 1,
+      analyticsBlocked: 0, externalAssetsBlocked: 0,
+      recommendationActionPostsBlocked: 1, scoreWritesBlocked: 0, otherWritesBlocked: 0,
+      unexpectedSupabaseBlocked: 0, unexpectedAppRequestsBlocked: 0, unexpectedExternalBlocked: 0,
+    },
+    uiEvidence: {
+      questionTextPresent: true, choiceTextPresent: true, choiceTouchTarget44: true,
+      choiceKeyboardFocused: true, choiceFocusVisible: true,
+    },
+    gradeResponseObserved: true, gradeHttpStatus: 200, unexpectedRequestLatched: false, failure: null,
+  }
+}
+
+test('T0195 offline verdict rejects skip, exit-zero without evidence, incomplete stages, unknown and cap violations', () => {
+  const valid = validSafeBookUiResult()
+  expect(evaluateT0195BookUiVerdict('skipped', valid).code === 'SELECTED_SCENARIO_NOT_PASSED').toBe(true)
+  expect(evaluateT0195BookUiVerdict('passed', undefined).code === 'SAFE_EVIDENCE_INVALID').toBe(true)
+  expect(evaluateT0195BookUiVerdict('passed', { ...valid, phase: 'COMPLETE' }).code === 'FINAL_PHASE_MISSING').toBe(true)
+  const missingStage = Object.fromEntries(Object.entries(valid.stages).filter(([key]) => key !== 'feedback'))
+  expect(evaluateT0195BookUiVerdict('passed', { ...valid, stages: missingStage }).code === 'STAGE_INCOMPLETE').toBe(true)
+  expect(evaluateT0195BookUiVerdict('passed', { ...valid, stages: { ...valid.stages, feedback: 'UNKNOWN' } }).code === 'STAGE_INCOMPLETE').toBe(true)
+  expect(evaluateT0195BookUiVerdict('passed', { ...valid, stages: { ...valid.stages, nextQuestion: 'NOT_RUN' } }).code === 'STAGE_INCOMPLETE').toBe(true)
+  expect(evaluateT0195BookUiVerdict('passed', { ...valid, counters: { ...valid.counters, passwordGrant: 2 } }).code === 'REQUEST_CAP_VIOLATION').toBe(true)
+  expect(evaluateT0195BookUiVerdict('passed', { ...valid, counters: { ...valid.counters, authUserGets: 3 } }).code === 'REQUEST_CAP_VIOLATION').toBe(true)
+  expect(evaluateT0195BookUiVerdict('passed', { ...valid, counters: { ...valid.counters, nextActionPosts: 2 } }).code === 'REQUEST_CAP_VIOLATION').toBe(true)
+  expect(evaluateT0195BookUiVerdict('passed', { ...valid, counters: { ...valid.counters, otherWritesBlocked: 1 } }).code === 'WRITE_OR_GUARD_VIOLATION').toBe(true)
+  expect(evaluateT0195BookUiVerdict('passed', valid).code === 'ACCEPTED_FINAL_GUARDS').toBe(true)
 })
 
 async function startDemo(page: Page) {
@@ -224,7 +516,7 @@ test.describe('book chapter quiz live UI one-question acceptance', () => {
     viewport: { width: 1280, height: 900 },
   })
 
-  test('fresh login -> book RSC -> one server grade -> feedback -> next question; stop before completion', async ({ page }) => {
+  test(T0195_BOOK_UI_LIVE_TITLE, async ({ page }) => {
     test.setTimeout(240_000)
     let phase: BookUiPhase = 'PRIVACY_GUARD'
     let phaseStartedAt = performance.now()
@@ -255,6 +547,13 @@ test.describe('book chapter quiz live UI one-question acceptance', () => {
     let unexpectedRequestLatched = false
     let gradeResponseObserved = false
     let gradeHttpStatus: number | null = null
+    const stages: BookUiStages = {
+      login: 'UNKNOWN',
+      questionDisplay: 'UNKNOWN',
+      gradeResponse: 'UNKNOWN',
+      feedback: 'UNKNOWN',
+      nextQuestion: 'UNKNOWN',
+    }
     const bookRscEvidence = {
       submitStarted: false,
       submitCompleted: false,
@@ -273,8 +572,18 @@ test.describe('book chapter quiz live UI one-question acceptance', () => {
       answerFieldsLeaked: null as boolean | null,
       screenReady: false,
     }
-    const emitSafeResult = (failure: { name: SafeErrorName; category: SafeErrorCategory } | null = null) => {
-      const snapshot = {
+    const uiEvidence = {
+      questionTextPresent: null as boolean | null,
+      choiceTextPresent: null as boolean | null,
+      choiceTouchTarget44: null as boolean | null,
+      choiceKeyboardFocused: null as boolean | null,
+      choiceFocusVisible: null as boolean | null,
+    }
+    const emitSafeResult = (
+      failure: { name: SafeErrorName; category: SafeErrorCategory } | null = null,
+      selectedStatus: 'passed' | 'failed' = 'passed',
+    ) => {
+      const snapshot = safeBookUiEvidence({
         phase,
         phaseDurationsMs: {
           ...phaseDurationsMs,
@@ -282,11 +591,14 @@ test.describe('book chapter quiz live UI one-question acceptance', () => {
         },
         bookRsc: { ...bookRscEvidence },
         counters: { ...observed },
+        stages: { ...stages },
+        uiEvidence: { ...uiEvidence },
         gradeResponseObserved,
         gradeHttpStatus,
         unexpectedRequestLatched,
         failure,
-      }
+        selectedStatus,
+      })
       console.log(`T0195_BOOK_UI_SAFE_RESULT ${JSON.stringify(snapshot)}`)
     }
     try {
@@ -458,9 +770,15 @@ test.describe('book chapter quiz live UI one-question acceptance', () => {
     setPhase('BOOK_RESPONSE_WAIT')
     const { response: bookResponse } = await bookResponseOutcome
     if (!bookResponse) throw new Error('BOOK_RESPONSE_NOT_OBSERVED')
+    bookRscEvidence.requestFailed = false
     setPhase('BOOK_HTTP_STATUS')
     bookRscEvidence.httpStatusOk = bookRscEvidence.httpStatus === 200
     expect(bookRscEvidence.httpStatusOk).toBe(true)
+    expect(observed.passwordGrant).toBe(1)
+    expect(observed.authUserGets).toBeGreaterThanOrEqual(1)
+    expect(observed.authUserGets).toBeLessThanOrEqual(2)
+    expect(observed.profileStatusGets).toBe(1)
+    stages.login = 'PASS'
     setPhase('BOOK_BODY_READ')
     const bookRequest = bookResponse.request()
     bookRscEvidence.requestType = classifySafeRequestType(bookRequest.resourceType())
@@ -491,20 +809,26 @@ test.describe('book chapter quiz live UI one-question acceptance', () => {
     const questionHeading = page.locator('h2.font-english').first()
     await expect(questionHeading).toBeVisible()
     const questionTextPresent = await questionHeading.evaluate((el) => Boolean(el.textContent?.trim()))
+    uiEvidence.questionTextPresent = questionTextPresent
     expect(questionTextPresent).toBe(true)
     const options = page.locator('ul button')
     await expect(options.first()).toBeVisible()
     const firstChoiceText = options.first().locator('span.font-english').first()
     await expect(firstChoiceText).toBeVisible()
     const firstChoiceTextPresent = await firstChoiceText.evaluate((el) => Boolean(el.textContent?.trim()))
+    uiEvidence.choiceTextPresent = firstChoiceTextPresent
     expect(firstChoiceTextPresent).toBe(true)
+    stages.questionDisplay = 'PASS'
     const box = await options.first().boundingBox()
-    expect(box?.height ?? 0).toBeGreaterThanOrEqual(44)
+    uiEvidence.choiceTouchTarget44 = (box?.height ?? 0) >= 44
+    expect(uiEvidence.choiceTouchTarget44).toBe(true)
     await page.keyboard.press('Tab')
     await options.first().focus()
     const firstChoiceFocused = await options.first().evaluate((el) => el === document.activeElement)
+    uiEvidence.choiceKeyboardFocused = firstChoiceFocused
     expect(firstChoiceFocused).toBe(true)
     const firstChoiceFocusVisible = await options.first().evaluate((el) => getComputedStyle(el).outlineStyle !== 'none')
+    uiEvidence.choiceFocusVisible = firstChoiceFocusVisible
     expect(firstChoiceFocusVisible).toBe(true)
 
     setPhase('GRADE_DISPATCH')
@@ -532,14 +856,17 @@ test.describe('book chapter quiz live UI one-question acceptance', () => {
     expect(observed.passwordGrant).toBe(1)
     expect(observed.profileStatusGets).toBe(1)
     expect(observed.nextActionPosts).toBe(1)
+    stages.gradeResponse = 'PASS'
     setPhase('GRADE_WAIT_FEEDBACK')
     await expect(page.locator('[aria-live="polite"]').filter({ hasText: /맞혔어요|아쉬워요/ })).toBeVisible()
+    stages.feedback = 'PASS'
     const registeredSnippetCount = await page.locator('p.font-english.italic').count()
     if (registeredSnippetCount > 0) await expect(page.locator('p.font-english.italic').first()).toBeVisible()
 
     setPhase('NEXT_QUESTION')
     await page.keyboard.press('Enter')
     await expect(page.getByText('02 / 05')).toBeVisible()
+    stages.nextQuestion = 'PASS'
     setPhase('FINAL_GUARDS')
     expect(observed.nextActionPosts).toBe(1)
     expect(observed.scoreWritesBlocked).toBe(0)
@@ -550,7 +877,7 @@ test.describe('book chapter quiz live UI one-question acceptance', () => {
     expect(unexpectedRequestLatched).toBe(false)
     // book+chapter only intentionally leaves the own-evidence picker and original-text return NOT_RUN.
     await expect(page.getByTestId('evidence-picker')).toHaveCount(0)
-    emitSafeResult()
+    emitSafeResult(null, 'passed')
     test.info().annotations.push(
       { type: 'auth-user-gets', description: String(observed.authUserGets) },
       { type: 'profile-reads-status-full', description: `${observed.profileStatusGets}+${observed.profileFullGets}` },
@@ -568,7 +895,7 @@ test.describe('book chapter quiz live UI one-question acceptance', () => {
       { type: 'unexpected-supabase-blocked', description: String(observed.unexpectedSupabaseBlocked) },
     )
     } catch (error) {
-      emitSafeResult(classifySafeError(error))
+      emitSafeResult(classifySafeError(error), 'failed')
       test.info().annotations.push(
         { type: 'closed-phase', description: phase },
         { type: 'grade-response-observed', description: String(gradeResponseObserved) },
