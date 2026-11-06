@@ -7,7 +7,24 @@
 import { renderToStaticMarkup } from 'react-dom/server'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
-const { recordScore } = vi.hoisted(() => ({ recordScore: vi.fn() }))
+const { recordScore, recallSeed } = vi.hoisted(() => ({
+  recordScore: vi.fn(),
+  recallSeed: { revealed: null as boolean | null, held: null as Record<string, unknown> | null, initial: null as Record<string, unknown> | null },
+}))
+vi.mock('react', async () => {
+  const actual = await vi.importActual<typeof import('react')>('react')
+  return {
+    ...actual,
+    useState: (initial: unknown) => {
+      const value = typeof initial === 'function' ? initial() : initial
+      const recall = value && typeof value === 'object' && 'activeId' in value
+      if (recall) recallSeed.initial = value as Record<string, unknown>
+      return actual.useState(recall
+        ? recallSeed.held ?? (recallSeed.revealed !== null ? { ...value, activeId: 'a', triggerId: 'a', draft: '떠올린 뜻', revealed: recallSeed.revealed } : value)
+        : value)
+    },
+  }
+})
 vi.mock('@/lib/scores/record-score', () => ({ useRecordGameScore: recordScore }))
 vi.mock('@/components/recommend/NextActionCard', () => ({ NextActionCard: () => null }))
 
@@ -38,7 +55,7 @@ function stats(words: Array<[string, string, string]>): SessionStats {
 const render = (value: SessionStats, backHref = '/text/T?mode=read#s3') =>
   renderToStaticMarkup(<CompletionState stats={value} backHref={backHref} onRestart={() => {}} />)
 
-beforeEach(() => recordScore.mockClear())
+beforeEach(() => { recordScore.mockClear(); recallSeed.revealed = null; recallSeed.held = null; recallSeed.initial = null })
 
 describe('DifficultWordRecall first paint inside CompletionState', () => {
   it('keeps the original list (meanings + lookup) and adds a separate unscored recall button per word', () => {
@@ -73,5 +90,63 @@ describe('DifficultWordRecall first paint inside CompletionState', () => {
     expect(recordScore).toHaveBeenCalledTimes(1)
     expect(recordScore.mock.calls[0][0].metadata.difficultCount).toBe(1)
     expect(RECALL_DRAFT_MAX).toBe(60)
+  })
+})
+
+describe('DifficultWordRecall meaning comparison to existing card context', () => {
+  function withExample(exampleSentence = 'Context makes the meaning clear.', translation?: string) {
+    const value = stats([['a', 'context', '맥락']])
+    value.difficultWords[0].word.exampleSentence = exampleSentence
+    value.difficultWords[0].word.exampleTranslation = translation
+    return value
+  }
+
+  it('after meaning comparison offers a closed, keyboard accessible disclosure of the existing card example', () => {
+    recallSeed.revealed = true
+    const html = render(withExample('Context makes the meaning clear.', '문맥은 뜻을 분명하게 해요.'))
+    expect(html).toContain('학습 카드의 예문 보기')
+    expect(html).toMatch(/<details[^>]*data-testid="difficult-recall-example"/)
+    expect(html).not.toMatch(/<details[^>]*\sopen(?:=|\s|>)/)
+    expect(html).toMatch(/<summary[^>]*min-h-\[44px\][^>]*focus-visible:outline/)
+    expect(html).toContain('Context makes the meaning clear.')
+    expect(html).toContain('문맥은 뜻을 분명하게 해요.')
+    expect(html).not.toContain('원문')
+    expect(recordScore).toHaveBeenCalledTimes(1)
+  })
+
+  it('keeps the example unavailable until the learner reveals the meaning', () => {
+    recallSeed.revealed = false
+    const html = render(withExample())
+    expect(html).toContain('difficult-recall-panel')
+    expect(html).not.toContain('difficult-recall-example')
+    expect(html).not.toContain('Context makes the meaning clear.')
+  })
+
+  it.each(['', '   '])('does not invent a context action without an example: %j', example => {
+    recallSeed.revealed = true
+    const html = render(withExample(example, '번역만 있어요.'))
+    expect(html).not.toContain('difficult-recall-example')
+    expect(html).not.toContain('번역만 있어요.')
+  })
+
+  it('uses only the supplied English example when there is no translation, escaping markup', () => {
+    recallSeed.revealed = true
+    const html = render(withExample('A <script> is only text & context.'))
+    expect(html).toContain('A &lt;script&gt; is only text &amp; context.')
+    expect(html).not.toContain('<script>')
+    expect(html).not.toContain('번역이 없')
+  })
+
+  it.each(['exampleSentence', 'exampleTranslation'] as const)('same-id %s replacement discards the old open recall before first paint', field => {
+    const value = withExample('Old card example.', '기존 카드 예문.')
+    recallSeed.revealed = true
+    render(value)
+    recallSeed.held = { ...recallSeed.initial!, activeId: 'a', triggerId: 'a', draft: '이전 초안', revealed: true }
+    value.difficultWords[0].word[field] = 'Changed card context.'
+    const html = render(value)
+    expect(html).not.toContain('difficult-recall-panel')
+    expect(html).not.toContain('difficult-recall-example')
+    expect(html).not.toContain('이전 초안')
+    expect(html).toContain('다시 떠올리기')
   })
 })
