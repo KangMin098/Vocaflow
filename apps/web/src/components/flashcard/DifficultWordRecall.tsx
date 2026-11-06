@@ -35,7 +35,7 @@ function hasMeaning(dw: DifficultWord): boolean {
 }
 
 function signatureOf(words: DifficultWord[]): string {
-  return JSON.stringify(words.map((dw) => [dw.word.id, dw.word.text, dw.word.meaning]))
+  return JSON.stringify(words.map((dw) => [dw.word.id, dw.word.text, dw.word.meaning, dw.word.exampleSentence, dw.word.exampleTranslation]))
 }
 
 function initialState(stats: SessionStats): RecallState {
@@ -62,7 +62,7 @@ const SECONDARY_BUTTON = `inline-flex min-h-[44px] items-center justify-center r
 export function DifficultWordRecall({ stats, lookupHref }: DifficultWordRecallProps) {
   const [state, setState] = useState<RecallState>(() => initialState(stats))
 
-  // 결과 객체나 단어 id·철자·뜻이 바뀌면 첫 표시 전에 초기화한다(렌더 중 파생 — effect 로 미루면 한 프레임 낡은 회상이 보인다).
+  // 결과 객체나 단어 id·철자·뜻·예문·번역이 바뀌면 첫 표시 전에 초기화한다(렌더 중 파생 — effect 로 미루면 한 프레임 낡은 회상이 보인다).
   const signature = signatureOf(stats.difficultWords)
   let current = state
   if (state.source !== stats || state.signature !== signature) {
@@ -132,6 +132,8 @@ export function DifficultWordRecall({ stats, lookupHref }: DifficultWordRecallPr
   if (active) {
     const isLast = activeIndex === recallable.length - 1
     const draft = current.draft.trim()
+    const example = active.word.exampleSentence.trim()
+    const translation = active.word.exampleTranslation?.trim()
     return (
       <div
         data-testid="difficult-recall-panel"
@@ -174,6 +176,18 @@ export function DifficultWordRecall({ stats, lookupHref }: DifficultWordRecallPr
               <dd className="font-body text-[15px] text-[var(--t1)] [overflow-wrap:anywhere] [word-break:keep-all]">{active.word.meaning}</dd>
             </div>
           </dl>
+        )}
+
+        {current.revealed && example && (
+          <details key={active.word.id} data-testid="difficult-recall-example" className="mb-4 rounded-[var(--r-md)] border border-[var(--bd)] bg-[var(--bg2)] px-3">
+            <summary className={`min-h-[44px] cursor-pointer rounded-[var(--r-md)] py-3 font-display text-[13px] font-[700] text-[var(--t1)] [word-break:keep-all] ${FOCUS_RING}`}>
+              학습 카드의 예문 보기
+            </summary>
+            <div className="pb-3">
+              <p lang="en" className="font-english text-[15px] leading-relaxed text-[var(--t1)] [overflow-wrap:anywhere]">{example}</p>
+              {translation && <p className="mt-2 font-body text-[13px] leading-relaxed text-[var(--t2)] [word-break:keep-all] [overflow-wrap:anywhere]">{translation}</p>}
+            </div>
+          </details>
         )}
 
         <div className="flex flex-wrap gap-2">
