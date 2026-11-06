@@ -23,6 +23,16 @@ export async function handleInput(core, actor, input) {
 
 export function render(result) {
   if (Array.isArray(result)) return result.map(n => `${n.type}: ${n.text}\n${JSON.stringify(n.context)}`).join('\n') || '새 알림이 없습니다.'
+  if (result.kind === 'lead_request') return [
+    `읽기 전용 Lead 상태 질의 계획 · Request ID ${result.command.requestId}`,
+    `상태 ${result.command.state} · 전송 시도 ${result.command.sendAttempts}회${result.duplicate ? ' · 기존 요청 재사용' : ''}`,
+    `대상 ${result.command.approval.target} · owner ${result.command.approval.owner}`,
+    `승인 범위 ${result.command.approval.scope} · 만료 ${result.command.approval.expires}`,
+    `승인 ID ${result.command.approval.id} · digest ${result.command.approval.digest}`,
+    '예상 동작: 결속 재검증 → 1회 공식 CLI 전달 → 실제 수신·ACK·RESULT 수집 → VFC/Git 대조 → 사용자 보고',
+    '새 메시지는 명시 승인 전에는 보내지 않습니다. 과거 ACK 승인은 재사용하지 않습니다.',
+    '전달할 정확한 메시지:', result.preview,
+  ].join('\n')
   if (result.kind === 'connection_status') return [
     `Codex Lead ${result.lead}`,
     `마지막 사용자 수용 ACK: ${result.ack.requestId} · ${result.ack.state} (과거 검증 기록)`,

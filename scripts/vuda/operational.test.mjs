@@ -7,7 +7,7 @@ import path from 'node:path'
 import { execFileSync } from 'node:child_process'
 import { DatabaseSync } from 'node:sqlite'
 import { createStore } from './store.mjs'
-import { createCore } from './core.mjs'
+import { createCore, leadStatusInstruction } from './core.mjs'
 import { createCodexTransport } from './codex.mjs'
 import { createBinding } from './binding.mjs'
 import { correlateHistory, createLocalHistory, messageDigest, readOfficialHistory } from './history.mjs'
@@ -62,6 +62,31 @@ async function operational(f, { run, inspect, observe } = {}) {
 async function approve(core, command) {
   return core.decide(actor, { commandId: command.id, approvalId: command.approval.id, digest: command.approval.digest, decision: 'approve' })
 }
+
+test('bounded status paraphrases prepare a single request; ambiguity and mixed instructions never send', async t => {
+  for (const text of ['Lead에 현재 진행 상황을 확인하고, 실제 결과를 검증해서 나에게 보고해.',
+    '리드한테 진행 현황 좀 알아봐서 보고해', 'Lead에게 상태 좀 물어봐']) {
+    assert.equal(leadStatusInstruction(text).kind, 'lead_status')
+  }
+  const f = fixture(t)
+  const { core, sends } = await operational(f)
+  const first = await core.receive(actor, { text: '리드한테 진행 현황 좀 알아봐서 보고해', requestId: 'paraphrase1' })
+  assert.equal(first.command.state, 'AWAITING_APPROVAL')
+  const again = await core.receive(actor, { text: '리드한테 진행 현황 좀 알아봐서 보고해', requestId: 'paraphrase1' })
+  assert.equal(again.duplicate, true)
+  const paraphrase = await core.receive(actor, { text: 'Lead에게 상태 좀 물어봐', requestId: 'paraphrase2' })
+  assert.equal(paraphrase.command.id, first.command.id)
+  assert.equal(paraphrase.duplicate, true)
+  assert.equal(f.store.read().commands.length, 1)
+  for (const text of ['리드한테 그거 처리해줘', 'Lead에 현재 진행 상황을 확인하고 코드 수정도 해줘',
+    'Lead에게 현재 상태를 승인 없이 전송해', 'Root와 Lead에 현재 진행 상황을 보고해']) {
+    const result = await core.receive(actor, { text })
+    assert.equal(result.kind, 'question')
+    assert.equal(result.readOnly, true)
+  }
+  assert.equal(f.store.read().commands.length, 1)
+  assert.equal(sends(), 0)
+})
 
 test('collector rejects quoted user ACK, wrong target, wrong turn and reversed ordering', () => {
   const command = { id: 'request1', target, message: 'request1' }

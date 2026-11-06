@@ -10,6 +10,18 @@ const goalChange = /목표.*변경|교육.*철학|사업.*방향|고위험.*예�
 const terminal = new Set(['COMPLETED', 'CANCELLED', 'FAILED'])
 const intents = ['analyze', 'prioritize', 'pause', 'resume', 'next', 'review']
 
+/** Bounded read-only intent recognition; ambiguous/mixed instructions never become permission. */
+export function leadStatusInstruction(text) {
+  if (!/(?:Lead|리드)/i.test(text) || /연결\s*확인/.test(text)) return null
+  if (/Root|루트|QA|\bDB\b|배포|코드\s*수정|제품\s*수정|강제\s*재개|테스트\s*실행/i.test(text) ||
+      /보내지|전송하지|승인\s*없이/.test(text)) return { kind: 'question', readOnly: true,
+    text: '현재 허용 가능한 요청은 기존 Lead의 읽기 전용 진행 상태 질의 1건입니다. 충돌하는 실행·전송 지시를 분리해 주세요. 새 전송은 별도 명시 승인 전에는 하지 않습니다.' }
+  if (/진행\s*(?:상황|현황)|개발\s*상태|현재.*상태|상태.*(?:물어|알아)/.test(text) && /물어|확인|조회|알아|질문|보고|질의/.test(text)) return { kind: 'lead_status' }
+  if (/처리|해줘|부탁|보고/.test(text)) return { kind: 'question', readOnly: true,
+    text: 'Lead에게 무엇을 확인할지 구체적으로 알려 주세요. 예: 현재 진행 상황을 확인해서 보고해. 모호한 지시는 전송하거나 실행하지 않습니다.' }
+  return null
+}
+
 export function classify(text) {
   if (goalChange.test(text)) return { kind: 'decision', reason: 'PRODUCT_DECISION' }
   // A risky question remains read-only; an approval word never grants execution authority.
@@ -49,12 +61,14 @@ export function createCore({ store, evidence, now, transport = null, interpreter
         const answer = await readOnlyConversation(text)
         if (answer) return answer
       }
+      const leadInstruction = leadStatusInstruction(text)
+      if (leadInstruction?.kind === 'question') return leadInstruction
       const existing = store.read().messages.find(m => m.principal === actor.principal && m.requestId === requestId)
       if (existing) {
         if (existing.inputHash !== hash([text, context])) throw failure('REQUEST_ID_CONFLICT')
         return existing.answer
       }
-      if (/^(?:Lead|리드)(?:에게|에)?\s*.*(?:개발\s*상태|진행\s*상황).*(?:물어|질문|조회|확인|알려)/i.test(text)) return core.prepareLeadStatus(actor, requestId)
+      if (leadInstruction?.kind === 'lead_status') return core.prepareLeadStatus(actor, requestId)
       if (/^(?:Lead|리드|VUDA).*연결.*확인/i.test(text)) {
         const answer = await core.ping(actor)
         store.update(state => state.messages.push({ principal: actor.principal, channel: actor.channel, requestId,
@@ -158,14 +172,19 @@ export function createCore({ store, evidence, now, transport = null, interpreter
         const prior = state.commands.find(c => c.id === requestId)
         if (prior) {
           if (prior.principal !== actor.principal || prior.intent !== 'lead_status') throw failure('REQUEST_ID_CONFLICT')
-          return { kind: 'lead_request', duplicate: true, command: view(prior) }
+          return { kind: 'lead_request', duplicate: true, command: view(prior), preview: prior.message }
         }
+        const pending = state.commands.find(command => command.principal === actor.principal && command.intent === 'lead_status' &&
+          command.target === binding.session && command.bindingContract === binding.contract && command.state === 'AWAITING_APPROVAL' &&
+          command.approval?.status === 'PENDING' && Date.parse(command.approval.expires) > Date.parse(now()))
+        if (pending) return { kind: 'lead_request', duplicate: true, command: view(pending), preview: pending.message }
         const message = [
           'One read-only development status question for the existing Execution Lead. No general work execution permission is granted.',
           `Request ID: ${requestId}`,
           'First reply with a JSON ACK line: ' + JSON.stringify({ request_id: requestId, lead_uuid: binding.session, status: 'ACK' }),
           'Then reply with a JSON RESULT line using the same request_id and lead_uuid, a brief summary, facts as [{task_id,status,commit}], and unknown as an array.',
           'Use existing context or read-only VFC/Git evidence. Do not change code, Git, VFC or DB; do not run QA, deploy, create/continue tasks, change permissions or contact Root.',
+          'Focus on these existing assigned tasks; do not start them: ' + JSON.stringify(snapshot.tasks.filter(task => task.session === binding.session && task.owner === binding.owner).map(task => ({ task_id: task.id, status: task.status, contract: task.contract }))),
           'Report only established facts; mark unavailable information unknown. This question grants no follow-up execution authority.',
           JSON.stringify({ observedHead: snapshot.head, observedAt: snapshot.at }),
         ].join('\n')
