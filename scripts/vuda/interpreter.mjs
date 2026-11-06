@@ -1,6 +1,7 @@
 // scripts/vuda/interpreter.mjs
 import { randomUUID } from 'node:crypto'
 import { failure } from './store.mjs'
+import { incompleteAdvice } from './advice-validation.mjs'
 
 /** Optional Responses API interpretation. Fixed reservation ceilings survive timeout/restart. No retries. */
 export function createResponseClient({ store, now, config, fetcher = fetch }) {
@@ -9,7 +10,7 @@ export function createResponseClient({ store, now, config, fetcher = fetch }) {
   if (!Number.isFinite(cachedInputPerMillion) || cachedInputPerMillion < 0 || cachedInputPerMillion > inputPerMillion) throw failure('API_PRICE_INVALID')
   const cacheWritePerMillion = config.cacheWritePerMillion ?? inputPerMillion * 1.25
   if (!Number.isFinite(cacheWritePerMillion) || cacheWritePerMillion < 0) throw failure('API_PRICE_INVALID')
-  return async ({ input, instructions, format = { type: 'json_object' }, maxOutputTokens = 1024, onReceived }) => {
+  return async ({ input, instructions, format = { type: 'json_object' }, maxOutputTokens = 1024, onReceived, reasoningEffort }) => {
     const reservation = ((Buffer.byteLength(JSON.stringify({ input, instructions, format })) + 2048) * Math.max(inputPerMillion, cacheWritePerMillion) + maxOutputTokens * outputPerMillion) / 1e6
     const at = now()
     const id = randomUUID()
@@ -21,7 +22,8 @@ export function createResponseClient({ store, now, config, fetcher = fetch }) {
     let data
     try {
       const response = await fetcher('https://api.openai.com/v1/responses', { method: 'POST', headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json' },
-        body: JSON.stringify({ model, instructions, input, max_output_tokens: maxOutputTokens, store: false, text: { format } }), signal: AbortSignal.timeout(20000) })
+        body: JSON.stringify({ model, instructions, input, max_output_tokens: maxOutputTokens, store: false, text: { format },
+          ...(reasoningEffort && /^gpt-6/.test(model) ? { reasoning: { effort: reasoningEffort } } : {}) }), signal: AbortSignal.timeout(20000) })
       if (!response.ok) throw failure('API_REQUEST_FAILED')
       data = await response.json()
     } catch {
@@ -36,6 +38,7 @@ export function createResponseClient({ store, now, config, fetcher = fetch }) {
     const estimatedUsd = valid ? ((usage.input_tokens - cached - writes) * inputPerMillion + cached * cachedInputPerMillion + writes * cacheWritePerMillion + usage.output_tokens * outputPerMillion) / 1e6 : null
     const output = (data.output || []).filter(item => item.type === 'message').flatMap(item => item.content || []).filter(part => part.type === 'output_text').map(part => part.text).join('')
     const receipt = { output, responseId: data.id || null, model: data.model || null, responseStatus: data.status || null,
+      incompleteReason: data.incomplete_details?.reason || null,
       receivedAt: now(), usageId: id, usage: usage || null, estimatedUsd, billingActualUsd: null,
       priceBasis: { inputPerMillion, outputPerMillion, cachedInputPerMillion, cacheWritePerMillion } }
     // Durably hand off the response before any status, JSON, reference or semantic validation.
@@ -56,6 +59,7 @@ export function createResponseClient({ store, now, config, fetcher = fetch }) {
         item.reservedUsd = Math.max(item.reservedUsd, item.estimatedUsd)
       }
     })
+    incompleteAdvice(receipt)
     if (data.status && data.status !== 'completed') throw failure('API_RESPONSE_INCOMPLETE')
     return receipt
   }

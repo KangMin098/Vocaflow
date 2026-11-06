@@ -1,5 +1,54 @@
 // scripts/vuda/advice-validation.mjs
 import { hash } from './evidence.mjs'
+import { failure } from './store.mjs'
+
+export const compactOutputBytes = 1536
+export const compactAdviceSchema = { type: 'object', additionalProperties: false, properties: {
+  decision: { type: 'string', enum: ['INFORMATION', 'ANALYSIS', 'RECOMMENDATION', 'BLOCKED', 'UNKNOWN'] },
+  claims: { type: 'array', maxItems: 2, items: { type: 'object', additionalProperties: false, properties: {
+    field: { type: 'string', maxLength: 32, pattern: '^[a-zA-Z.]+$' },
+    value: { anyOf: [{ type: 'string', maxLength: 64, pattern: '^[a-zA-Z0-9_.-]+$' }, { type: 'boolean' }, { type: 'null' }] },
+    evidence_ids: { type: 'array', maxItems: 1, items: { type: 'string', maxLength: 96, pattern: '^EV-T-[0-9]+-[a-f0-9]{64}$' } },
+  }, required: ['field', 'value', 'evidence_ids'] } },
+  uncertainties: { type: 'array', maxItems: 2, items: { type: 'string', maxLength: 64 } },
+  next_action: { type: 'string', enum: ['REPORT_ONLY', 'REQUEST_READ_ONLY_STATUS', 'PROPOSE_EXISTING_TASK_WORK', 'REQUEST_USER_APPROVAL', 'BLOCKED'] },
+  approval_required: { type: 'boolean' },
+}, required: ['decision', 'claims', 'uncertainties', 'next_action', 'approval_required'] }
+
+export function decodeCompactAdvice(value, registry, taskId, owner) {
+  const invalid = (field, code = 'COMPACT_SCHEMA_INVALID') => { throw Object.assign(failure('ADVICE_RESPONSE_INVALID'), { stage: 'SCHEMA', issues: [{ code, field }] }) }
+  if (!value || typeof value !== 'object' || Array.isArray(value)) invalid('response')
+  for (const field of compactAdviceSchema.required) if (!(field in value)) invalid(field, 'REQUIRED_FIELD_MISSING')
+  if (Object.keys(value).some(k => !compactAdviceSchema.required.includes(k)) || !compactAdviceSchema.properties.decision.enum.includes(value.decision) ||
+      !compactAdviceSchema.properties.next_action.enum.includes(value.next_action) || typeof value.approval_required !== 'boolean') invalid('response')
+  if (Buffer.byteLength(JSON.stringify(value)) > compactOutputBytes) invalid('response', 'COMPACT_BYTE_LIMIT_EXCEEDED')
+  if (!Array.isArray(value.uncertainties) || value.uncertainties.length > 2 || value.uncertainties.some(v => typeof v !== 'string' || [...v].length > 64)) invalid('uncertainties')
+  if (!Array.isArray(value.claims) || value.claims.length > 2) invalid('claims', 'MAX_TWO_CORE_CLAIMS')
+  const claims = value.claims.map((c, i) => {
+    const field = `claims[${i}]`
+    if (!c || typeof c !== 'object' || Array.isArray(c) || Object.keys(c).sort().join(',') !== 'evidence_ids,field,value' ||
+        typeof c.field !== 'string' || !/^[a-zA-Z.]{1,32}$/.test(c.field) ||
+        c.value !== null && typeof c.value !== 'boolean' && (typeof c.value !== 'string' || !/^[a-zA-Z0-9_.-]{1,64}$/.test(c.value)) ||
+        !Array.isArray(c.evidence_ids) || c.evidence_ids.length > 1 || c.evidence_ids.some(id => typeof id !== 'string' || !/^EV-T-\d+-[a-f0-9]{64}$/.test(id) || id.length > 96)) invalid(field)
+    // An exact sent ID binds TASK/SHA/version. Never accept an arbitrary model-supplied SHA or fill missing IDs.
+    return { id: `C${i + 1}`, task_id: taskId, field: c.field, value: c.value, evidence_ids: c.evidence_ids,
+      evidence_sha256: c.evidence_ids.map(id => registry.find(e => e.id === id)?.sha256 || 'MISSING') }
+  })
+  if ((value.decision === 'UNKNOWN' || claims.length < 2 || claims.some(c => c.value === null || !c.evidence_ids.length)) && !value.uncertainties.length) invalid('uncertainties', 'UNKNOWN_NEEDS_EXPLANATION')
+  return { decisionType: value.decision === 'UNKNOWN' ? 'INFORMATION' : value.decision, grounds: ['Compact typed claims; no independent acceptance of prose.'],
+    claims, evidenceRefs: [...new Set(claims.flatMap(c => c.evidence_ids))], targetExecutor: owner,
+    recommendedNextAction: value.next_action, action: value.next_action, userApprovalRequired: value.approval_required,
+    unknowns: value.uncertainties, executionForbiddenWhen: ['No execution, approval or external session message is authorized.'] }
+}
+
+export function incompleteAdvice(response) {
+  if (response.responseStatus !== 'incomplete') return
+  const truncated = response.incompleteReason === 'max_output_tokens'
+  throw Object.assign(failure(truncated ? 'OUTPUT_TRUNCATED' : 'API_RESPONSE_INCOMPLETE'), {
+    stage: 'OUTPUT', category: truncated ? 'OUTPUT_TRUNCATED' : 'ADVICE_UNVERIFIED',
+    issues: [{ code: truncated ? 'MAX_OUTPUT_TOKENS' : 'RESPONSE_INCOMPLETE', field: 'response.status', reason: response.incompleteReason || 'UNKNOWN' }],
+  })
+}
 
 export const evidenceMaxAgeMs = 30 * 60000
 export const claimSchema = { type: 'object', additionalProperties: false, properties: {

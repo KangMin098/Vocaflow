@@ -10,7 +10,7 @@ import { hash } from './evidence.mjs'
 import { createAdviceContext, createAdviser } from './adviser.mjs'
 import { configureInterpreter } from './interpreter.mjs'
 import { handleInput } from './adapters.mjs'
-import { evidenceRegistry, checkClaims } from './advice-validation.mjs'
+import { evidenceRegistry, checkClaims, compactAdviceSchema, compactOutputBytes, decodeCompactAdvice } from './advice-validation.mjs'
 import { readAdviceDiagnostic, diagnosticRetentionMs } from './advice-diagnostics.mjs'
 import { createResponseClient } from './interpreter.mjs'
 import { findSecrets } from '../../agents/scripts/lib.mjs'
@@ -73,7 +73,7 @@ function fixture(t) {
       model: 'test-model', output: [{ type: 'message', content: [{ type: 'output_text', text: JSON.stringify(renderJudgment(JSON.parse(options.body).input)) }] }] }) }
   }
   const configured = configureInterpreter({ store, now, env, fetcher })
-  const options = { store, now, collectContext, ...configured }
+  const options = { store, now, collectContext, ...configured, responseContract: 'legacy-v1' }
   const advise = createAdviser(options)
   return { directory, file, original, writeQueue, snapshot, store, now, collectContext, judgment, env, calls, configured, options, advise, renderJudgment }
 }
@@ -366,4 +366,129 @@ test('MOCK cache-write tokens are priced without double counting; incomplete res
   assert.equal(received.estimatedUsd, 0.015961)
   assert.equal(f.store.read().usage[0].estimatedUsd, 0.015961)
   assert.equal(f.store.read().usage[0].billingActualUsd, null)
+})
+
+function compactFixture(t) {
+  const f = fixture(t)
+  const wire = { decision: 'ANALYSIS', claims: [
+    { field: 'task.status', value: 'COMPLETED', evidence_ids: ['$VFC'] },
+    { field: 'qa.result', value: 'fail', evidence_ids: ['$QA'] },
+  ], uncertainties: ['현재 QA와 제품 수용은 UNKNOWN'], next_action: 'REPORT_ONLY', approval_required: false }
+  const calls = []
+  const simulation = { status: 'completed', reason: null, raw: null }
+  const configured = configureInterpreter({ store: f.store, now: f.now, env: { ...f.env, VUDA_MODEL: 'gpt-6.1-sol' }, fetcher: async (url, options) => {
+    const request = JSON.parse(options.body)
+    calls.push(request)
+    const registry = JSON.parse(request.input.at(-1).content).evidenceRegistry
+    const output = structuredClone(wire)
+    for (const c of output.claims) c.evidence_ids = c.evidence_ids.map(id => id === '$VFC' ? registry.find(e => e.source === 'VFC TASK_QUEUE').id : id === '$QA' ? registry.find(e => e.version === 'T-0012-R1-E01').id : id)
+    simulation.beforeReturn?.()
+    return { ok: true, json: async () => ({ id: 'resp_compact_mock', model: 'gpt-6.1-sol', status: simulation.status,
+      incomplete_details: simulation.reason ? { reason: simulation.reason } : null,
+      usage: { input_tokens: 100, output_tokens: simulation.status === 'incomplete' ? 2048 : 300 },
+      output: [{ type: 'message', content: [{ type: 'output_text', text: simulation.raw ?? JSON.stringify(output) }] }] }) }
+  } })
+  const options = { ...f.options, ...configured, responseContract: 'compact-v2' }
+  return { ...f, wire, simulation, calls, options, advise: createAdviser(options) }
+}
+
+test('MOCK compact strict schema completes two core claims with token headroom and preserves existing evidence checks', async t => {
+  const f = compactFixture(t)
+  const result = await f.advise(actor, question)
+  assert.equal(f.calls[0].text.format.name, 'vuda_compact_advice_v2')
+  assert.equal(f.calls[0].text.format.strict, true)
+  assert.deepEqual(f.calls[0].text.format.schema, compactAdviceSchema)
+  assert.equal(compactAdviceSchema.properties.claims.maxItems, 2)
+  assert.equal(f.calls[0].max_output_tokens, 2048)
+  assert.deepEqual(f.calls[0].reasoning, { effort: 'low' })
+  const diagnostic = f.store.read().consultations[0].diagnostic
+  assert.ok(Buffer.byteLength(diagnostic.output) < compactOutputBytes)
+  assert.deepEqual(JSON.parse(diagnostic.output), result.wireJudgment)
+  assert.equal(result.classification.format, 'FORMAT_PASS')
+  assert.equal(result.classification.grounding, 'GROUNDING_PASS')
+  assert.equal(result.classification.advice, 'ADVICE_UNVERIFIED')
+  assert.equal(result.policy.scopeCovered, true)
+  assert.equal(result.claims.length, 2)
+  assert.ok(result.claims.every(c => c.state === 'SUPPORTED'))
+  assert.equal(result.executionAuthorized, false)
+  assert.equal(result.approvalCreated, false)
+})
+
+test('MOCK maximum compact scalar lengths leave visible-output headroom without claiming a live tokenizer measurement', t => {
+  const evidence = `EV-T-${'1'.repeat(26)}-${'a'.repeat(64)}`
+  assert.equal(evidence.length, 96)
+  const output = { decision: 'RECOMMENDATION', claims: [0, 1].map(() => ({ field: 'a'.repeat(32), value: 'A'.repeat(64), evidence_ids: [evidence] })),
+    uncertainties: ['\u0000'.repeat(64), '\u0000'.repeat(64)], next_action: 'PROPOSE_EXISTING_TASK_WORK', approval_required: false }
+  const bytes = Buffer.byteLength(JSON.stringify(output))
+  assert.ok(bytes <= compactOutputBytes, `encoded upper-bound fixture: ${bytes}`)
+  assert.ok(2048 - bytes >= 256)
+})
+
+test('MOCK UNKNOWN or omitted material coverage cannot generate a task instruction', async t => {
+  const f = compactFixture(t)
+  f.wire.decision = 'UNKNOWN'
+  f.wire.claims[1].value = null
+  f.wire.claims[1].evidence_ids = []
+  const result = await f.advise(actor, question)
+  assert.equal(result.classification.grounding, 'UNKNOWN')
+  assert.equal(result.policy.scopeCovered, false)
+  assert.equal(result.leadInstructionDraft, null)
+  assert.equal(result.executionAuthorized, false)
+  const g = compactFixture(t)
+  g.wire.claims[1] = { field: 'task.owner', value: 'owner', evidence_ids: ['$VFC'] }
+  const incompleteScope = await g.advise(actor, question)
+  assert.ok(incompleteScope.claims.every(c => c.state === 'SUPPORTED'))
+  assert.equal(incompleteScope.policy.scopeCovered, false)
+  assert.equal(incompleteScope.leadInstructionDraft, null)
+})
+
+test('MOCK output truncation is saved before parsing and distinguished from invalid JSON or failed grounding after restart', async t => {
+  const f = compactFixture(t)
+  f.simulation.status = 'incomplete'
+  f.simulation.reason = 'max_output_tokens'
+  f.simulation.raw = '{"decision":"ANALYSIS","claims":['
+  await assert.rejects(f.advise(actor, question), { code: 'OUTPUT_TRUNCATED' })
+  const store = createStore(path.join(f.directory, 'vuda'))
+  const saved = readAdviceDiagnostic({ store, actor, requestId: question.requestId, now: f.now }).diagnostic
+  assert.equal(saved.output, f.simulation.raw)
+  assert.equal(saved.responseId, 'resp_compact_mock')
+  assert.equal(saved.incompleteReason, 'max_output_tokens')
+  assert.equal(saved.modelOutputTruncated, true)
+  assert.equal(saved.validation.category, 'OUTPUT_TRUNCATED')
+  assert.equal(saved.validation.issues[0].reason, 'max_output_tokens')
+  assert.equal((await createAdviser({ ...f.options, store })(actor, question)).state, 'UNKNOWN')
+  assert.equal(f.calls.length, 1)
+  const g = compactFixture(t)
+  g.simulation.raw = f.simulation.raw
+  await assert.rejects(g.advise(actor, question), { code: 'ADVICE_JSON_INVALID' })
+  assert.equal(g.store.read().consultations[0].diagnostic.validation.category, 'FORMAT_INVALID')
+  const h = compactFixture(t)
+  h.wire.claims[0].evidence_ids = [`EV-T-0012-${'0'.repeat(64)}`]
+  await assert.rejects(h.advise(actor, question), { code: 'ADVICE_UNGROUNDED' })
+  assert.equal(h.store.read().consultations[0].diagnostic.validation.category, 'GROUNDING_FAILED')
+})
+
+test('MOCK extra claims, echoed SHA/TASK metadata and unbounded text cannot bypass compact contract', async t => {
+  for (const mutate of [
+    wire => wire.claims.push(structuredClone(wire.claims[0])),
+    wire => { wire.claims[0].evidence_sha256 = ['0'.repeat(64)] },
+    wire => { wire.claims[0].task_id = 'T-9999' },
+    wire => { wire.uncertainties = ['x'.repeat(81)] },
+  ]) {
+    const f = compactFixture(t)
+    mutate(f.wire)
+    await assert.rejects(f.advise(actor, question), { code: 'ADVICE_RESPONSE_INVALID' })
+    assert.equal(f.store.read().consultations[0].diagnostic.validation.category, 'FORMAT_INVALID')
+    assert.equal(f.store.read().commands.length, 0)
+  }
+})
+
+test('MOCK compact grounding is not PASS when authoritative HEAD changes during response collection', async t => {
+  const f = compactFixture(t)
+  f.simulation.beforeReturn = () => { f.snapshot.head = 'c'.repeat(40) }
+  const result = await f.advise(actor, question)
+  assert.equal(result.policy.authorityChanged, true)
+  assert.equal(result.classification.grounding, 'UNKNOWN')
+  assert.equal(result.leadInstructionDraft, null)
+  assert.equal(result.policy.action, 'BLOCKED')
 })

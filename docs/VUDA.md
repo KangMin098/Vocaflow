@@ -167,6 +167,31 @@ T-0002 인계의 기존 turn은 완료됐고 실제 최종 회신은 status=bloc
 
 오프라인 자문 검증 21/21 MOCK PASS, 전체 VUDA 회귀 88/88, 설정 13/13 PASS를 확인한다. 근거 ID·다른 TASK·SHA·시점·내용 불일치·UNKNOWN·JSON/스키마 오류·원문 보존·저장 실패/재시작·개인정보 제거·30일 만료·중복 방지를 포함한다. 테스트의 실제 fetch는 금지하고 모의 fetch만 사용한다. 외부 추가 호출과 Lead 전송은 0회이며 실제 GPT 자문 E2E는 BLOCKED다.
 
+### 2,048토큰 내 compact-v2 자문
+
+2차 실제 호출 `VUDA-GPT-T0012-RECHECK-20261106-02`은 API_PASS/PERSIST_PASS, FORMAT_PASS=FAIL, GROUNDING_PASS=NOT_RUN, ADVICE_VERIFIED=NOT_ACCEPTED였다. 입력 3,883·출력 2,048·추론 0토큰, 추정 $0.030186(청구 실액 UNKNOWN)이다. status=incomplete, incomplete_reason=max_output_tokens이며 근거 실패로 분류하지 않는다. 보존된 4,556자 원문은 SHA-256 `fd78761f8d85e5a19992a8baab0f85775ae9087091245528f49ea13b543b0bbb`로 유지한다. 긴 grounds/unknowns/executionForbiddenWhen과 반복 메타데이터 뒤 9번째 주장 도중 끊겼고 기존 스키마는 최대 20개를 허용했다. 원문을 닫거나 복구해 정상 JSON으로 만들지 않는다.
+
+기존 CLI 자문의 기본 요청은 `vuda_compact_advice_v2` strict JSON Schema다. GPT-6.1 Sol의 [Structured Outputs 지원](https://developers.openai.com/api/docs/models/gpt-6.1-sol) 및 [maxItems/maxLength 지원과 incomplete 처리](https://developers.openai.com/api/docs/guides/structured-outputs)를 확인했다. 기존 기록과 기존 호출자의 v1 어댑터는 유지하되 CLI에서 v1을 선택하는 환경 설정은 없다.
+
+| 항목 | 기존 v1 | 기본 compact-v2 |
+|---|---|---|
+| 최상위 필드 | decisionType/grounds/recommendedNextAction/action/targetExecutor/userApprovalRequired/unknowns/executionForbiddenWhen/evidenceRefs/claims | decision/claims/uncertainties/next_action/approval_required |
+| 주장 | 최대 20개, id/TASK/field/value/ID/SHA 반복 | 최대 2개, field/value/evidence_ids만 출력, 주장별 ID 최대 1개 |
+| 설명 | 여러 장문 배열 | uncertainties 최대 2개·각 64 Unicode 문자, 나머지는 닫힌 enum |
+| SHA·TASK·출처·버전·시점 | 모델 출력에 재진술 | 기존 내부 registry/diagnostic에 보존하고 정확한 ID와 최신 정본으로 검증 |
+
+field는 최대 32자, 문자열 value는 ASCII 최대 64자, Evidence ID는 최대 96자다. next_action은 기존 허용 행동의 제안 enum이며 실행 권한이 아니다. 모델 출력에 추가 TASK/SHA 필드를 보내면 형식 오류로 거부한다. 정확한 전송 ID는 TASK·SHA·버전에 결속되므로 모델이 SHA를 되풀이하지 않아도 내부 정본 대조는 유지한다. 존재하지 않는 ID나 다른 TASK ID는 의미 검증에서 거부하고, 최신 파일 SHA/계약/HEAD 변화도 기존 방식으로 차단한다. 기존 SHA 오류·오래된 근거·내용 불일치 검사도 유지한다.
+
+현재 T-0012 과거 QA 자문의 핵심 coverage는 task.status와 qa.result다. qa.result는 과거 실패 기록이며 현재 QA가 아니다. Git 및 목표·후속 증거는 계속 입력/진단/정본 대조에 포함한다. 두 주장으로 질문의 중요한 범위를 다룰 수 없거나 근거가 부족하면 decision=UNKNOWN과 uncertainties로 범위를 밝히도록 요구한다. 두 핵심 필드가 모두 독립 SUPPORTED가 아니거나 모델이 UNKNOWN이면 초안을 만들지 않는다. 다른 두 사실을 맞혔다는 이유로 핵심 범위를 충족한 것으로 처리하지 않는다. 자유 서술과 제품 수용은 여전히 UNKNOWN이며 자동 수용·사용자 승인·실행 권한은 생성하지 않는다.
+
+출력 상한은 2,048토큰 그대로다. minified JSON과 명시적 길이 제한을 요구하고 canonical JSON은 1,536 UTF-8 바이트를 넘으면 거부한다. 최대 문자열/이스케이프 경계 사례는 1,373바이트, 실제 T-0012 컨텍스트의 정상 모의 응답은 415바이트였다. 이는 BPE 실측이 아닌 보수적 가시 출력 크기 검사다. 512토큰 이상의 여유를 목표로 하며 현재 GPT-6 모델에는 reasoning.effort=low를 명시한다. 비가시 추론·불필요한 공백 등 실제 모델 출력 길이는 오프라인에서 보장하지 않는다. 실제 상한 초과는 그대로 차단하며 자동 재시도하지 않는다.
+
+응답 수신 시 incompleteReason과 modelOutputTruncated도 검증 전에 보존한다. incomplete/max_output_tokens는 OUTPUT_TRUNCATED(OUTPUT 단계), 완료됐지만 문법/스키마 위반은 FORMAT_INVALID, 유효한 JSON의 근거 실패는 GROUNDING_FAILED, 기타 미검증은 ADVICE_UNVERIFIED로 구분한다. 원문 저장 한도의 outputTruncated와 모델 상한 초과 modelOutputTruncated는 다른 필드다. 근거 검증에 도달하지 않은 부분 JSON을 GROUNDING_FAILED로 표시하지 않는다.
+
+기존 실제 부분 응답을 임시 로컬 저장소에서 모의 transport로 재생해 OUTPUT_TRUNCATED·원문/Response ID/원인 보존·재시작 UNKNOWN을 확인했다. 원본 운영 기록은 수정하지 않았다. compact 및 기존 자문 오프라인 27/27 MOCK PASS, 전체 VUDA 94/94, 설정 13/13 PASS다. 응답 수집 중 정본 HEAD가 달라진 경우에도 GROUNDING_PASS나 지시 초안을 내지 않는 검사를 포함한다. 추가 외부 호출·Lead 전송·TASK 실행은 0회다. 실제 자문 E2E는 BLOCKED다.
+
+현재 최소 입력 컨텍스트의 보수적 상한은 14,457토큰으로 계산됐다. 출력 2,048을 모두 쓰는 30분 캐시 쓰기 최대 예약 추정은 $0.0566225, 보수적인 12시간 쓰기 단가 상한은 $0.092765다. 입력·출력·캐시 조건에 따른 실제 청구는 미확인이다. 재검증이 필요하면 별도 승인된 T-0012 자문 1회만 하며 호출 직전 최신 토큰/비용과 기존 일·월 예약액을 합산해 확인한다. 기존 두 호출 승인은 소진됐고 출력 상한을 늘리거나 추가 모델 호출로 보완하지 않는다.
+
 외부 전송은 제한된 사용자 입력과 TASK ID·상태뿐이다. 실행 전 보수적인 비용 예약을 잠금 하에 기록하고 일·월 상한을 넘으면 중단한다. 실패 시 예약을 환불하거나 재시도하지 않는다. 실제 입력·출력·추론·캐시 토큰을 `usage`에 기록하고 설정 단가로 추정 비용을 별도 기록한다. 이는 청구서 실측 금액이 아니며 단가 설정 오류·공급자 요금 변경까지 강제할 수 없다. 출력은 고정된 의도·TASK 제안에만 사용하고 사용자 승인이나 실행 근거로 쓰지 않는다.
 
 ## 로컬 대화에서 수용된 연결 근거 재사용

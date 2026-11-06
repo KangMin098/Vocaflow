@@ -38,9 +38,10 @@ export function responseDiagnostic(response, requestId, registry, at) {
   const output = typeof response.output === 'string' ? response.output : ''
   const redacted = redactDiagnostic(output)
   return redactDiagnostic({ requestId, responseId: response.responseId || null, model: response.model || null,
-    responseStatus: response.responseStatus || null, usageId: response.usageId || null, usage: response.usage || null,
+    responseStatus: response.responseStatus || null, incompleteReason: response.incompleteReason || null, usageId: response.usageId || null, usage: response.usage || null,
     estimatedUsd: response.estimatedUsd ?? null, billingActualUsd: null, priceBasis: response.priceBasis || null,
     output: redacted.slice(0, 65536), outputRedacted: output !== redacted, outputTruncated: redacted.length > 65536,
+    modelOutputTruncated: response.responseStatus === 'incomplete' && response.incompleteReason === 'max_output_tokens',
     outputSha256: createHash('sha256').update(output).digest('hex'), evidence: registry,
     receivedAt: response.receivedAt || at, persistedAt: at, expiresAt: new Date(Date.parse(at) + diagnosticRetentionMs).toISOString(),
     validation: { stage: 'RECEIVED', state: 'NOT_VALIDATED', issues: [] } })
