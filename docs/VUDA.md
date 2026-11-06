@@ -240,6 +240,16 @@ node scripts/vuda/cli.mjs delegate T-0002 '기존 Lead 보고의 근거 부족�
 
 별도 재승인 후보 `VUDA-TERRA-STRUCTURED-20261107-02`는 같은 모델·none·출력 4,096·입력 상한 16,000을 유지한다. 최종 수정 payload의 보수적 입력은 14,801, 최악 예약 $0.03898125이며 전체 입력 상한 기준 $0.04048다. 현재 예약 $0.27893525와 이전 한도 $0.290419 사이의 여유 $0.01148375로는 부족하다. 요청 상한 $0.05와 누적 일/월 상한 $0.32893525가 새 승인 대상이고 아직 호출하지 않았다. 유료 호출 0회의 보완 결과를 실제 2단계 PASS로 승격하지 않는다. 호출 직전 최신 정본으로 enum을 재생성하며 이 정적 스냅샷의 Git 근거 ID를 재사용하지 않는다. 2단계 완료·JSON·스키마·참조·보존의 실제 PASS 후에만 3단계의 기존 ANSWERED_UNVERIFIED 사례 판단을 별도 승인 대상으로 준비한다.
 
+### Terra 수정 스키마 실제 2단계 수용 — 2026-11-07
+
+`VUDA-TERRA-STRUCTURED-20261107-02`는 별도 승인된 1회 호출에서 HTTP 200 / completed를 반환했다. gpt-6.1-terra / none / Standard / 30m / 입력 상한 16,000 / 출력 상한 4,096을 확인했고, 전송 직전 최신 T-0012 정본·6개 Evidence ID·QA SHA/시점과 승인한 스키마를 대조했다. 서버 스키마 수용·완전한 JSON·5필드·참조 ID 형식·정확한 전송 registry 결속·원문 보존·별도 프로세스 재시작 후 해시 일치가 모두 PASS다. 2단계 구조화 기술 검증은 종료하며 같은 연결/형식 검증을 반복하지 않는다.
+
+Response ID `resp_0d61804313061029016aee5bdebe8487d2b6ca1915f73ee667`, HTTP Request ID `req_9fc233634d7c411ca4e9e6cbe1248a5a`, 수신 UTC 2026-11-06 22:59:45.153 / KST 2026-11-07 07:59:45.153이다. 원본 본문 SHA-256은 `ffdbf74cb806a768961b8c225802f2834b1b821b69e3182efbd7a043b377eb29`다. 입력 4,052·출력 191·추론 0·캐시 읽기 0·30분 쓰기 4,049·12시간 쓰기 0·총 4,243토큰, 추정 $0.00601925이며 실제 청구액은 UNKNOWN이다. 이번 예약 $0.03898125를 이전 예약과 구분하고 누적 $0.3179165를 유지한다. 이번 승인은 소진됐고 재시도·Lead 전송·TASK/DB/배포 변경·추가 API 호출은 없었다.
+
+모델은 decision=UNKNOWN, task.status=COMPLETED, qa.result=fail, next_action=REQUEST_READ_ONLY_STATUS, approval_required=false를 반환했다. 두 typed 사실은 각각 현재 VFC 및 해시 일치 과거 QA에 의해 SUPPORTED다. 후속 로그 미열람·현재 QA/제품 수용 미확인은 불확실성으로 남겼다. 다만 과거 실패와 후속 통과가 “상충한다”는 서술은 시점/조건의 비교 없이 실제 모순으로 수용하지 않는다. 전체 자문은 UNKNOWN_NOT_VERIFIED이고 free prose는 MODEL_INFERENCE다. 모델의 승인 불필요 표시는 새 전송 권한이 아니며 Core의 실제 행동은 REPORT_ONLY, 전달 초안은 null이다. 이 결과를 실제 개발 판단 품질 PASS로 확대하지 않는다.
+
+추가 호출 없이 준비한 3단계 후보는 `VUDA-TERRA-JUDGMENT-20261107-01`, Terra / medium / 입력 상한 32,000 / 출력 8,192 / Standard / 30m / 1회다. 기존 요청 `1bc2c9ac-c183-401c-b7ac-dccf5c7444f7`의 ANSWERED_UNVERIFIED 보고와 최신 T-0002/VFC/Git·목표/계약을 사용해 사실·추론·UNKNOWN, 근거 부족, 대안, 실행 가능한 읽기 전용 후속 행동, 사용자 고유 승인 경계를 평가한다. 현재 보수적 입력 29,827에서 최악 예약 $0.07824375, 입력 상한 전체 기준 $0.08096이며 요청당 $0.10·일/월 누적 $0.4179165가 새 승인 대상이다. 정확성·근거 충실도·실행 가능성·사용자 수정 필요를 JSON 유효성과 별도로 평가하며, 세션 전송·제품 업무 실행은 포함하지 않는다. 3단계 유료 호출은 아직 승인/실행하지 않았다.
+
 ### 실제 재검증 및 공식 지원 대기
 
 2026-11-06 마지막 승인 호출 `VUDA-GPT-T0012-FINAL-20261106-04`은 HTTP 200이지만 `incomplete/max_output_tokens`, 원본 `output=[]`, 모든 사용량 항목 명시적 0이었다. Response ID는 `resp_07f89e042921ba83016aedd519fda487d28795831287f20c38`, HTTP Request ID는 `req_166c585c6a7346b8afe0392aced9862f`다. 요청 준비 기록은 UTC 13:24:39.747 / KST 22:24:39.747, 응답 수신은 UTC 13:24:44.478 / KST 22:24:44.478이다. API_PASS/PERSIST_PASS만 PASS이며 FORMAT_PASS/GROUNDING_PASS는 NOT_RUN, 자문은 UNKNOWN·E2E BLOCKED다. 수신 HTTP 본문의 SHA-256은 `d0df77ce47a38cc8588ffc26533d155c26a0abe850aac98641cf6813a04574b0`이며 원본 보존 기록을 대체하거나 수정하지 않는다.
