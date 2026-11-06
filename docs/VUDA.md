@@ -1,6 +1,18 @@
 <!-- docs/VUDA.md -->
 # VUDA local delegate
 
+## 근거 기반 후속 계획: 4A와 4B 분리
+
+`node scripts/vuda/cli.mjs followup VUDA-TERRA-JUDGMENT-20261107-01`은 기존 수신 자문을 읽고 현재 VFC·Git·검증 파일을 대조해 전송하지 않은 후속 지시 초안을 출력한다. API·Agent 전송·TASK 실행·상태 기록을 호출하지 않는다. 기존 draft의 담당자·세션·계약·steps·acceptance·allowedPaths·금지 조건을 확장하며 별도 모델 응답 스키마는 만들지 않았다. GPT 5필드·주장 2개 계약과 기존 ACTION_QUALITY UNKNOWN은 유지한다. 계획의 출처는 `VUDA_RULE_PLAN_SEPARATE_FROM_GPT_JUDGMENT`로 표시한다.
+
+각 계획은 최신 TASK·관측 시점, 정확한 증거 누락, 기존 owner/session, 조회 단계, 승인·의존성, 독립 완료 조건, 실패 시 UNKNOWN/BLOCKED, 계약·근거·기존 요청 기반 중복 키, 사용자 보고 형식을 포함한다. 기존 전송 요청은 수신 ACK·차단 상태와 VFC run을 따로 표시한다. 완료 TASK의 과거 run 기록이나 PID 생존을 현재 실행으로 승격하지 않는다. 명시적으로 TASK에 결속된 기록의 commit/@SHA만 Git main과 대조하며, 제목 검색만으로 무관한 커밋을 연결하지 않는다. 기존 통합 확인이 끝난 다른 TASK는 새 계획 대상에서 제외한다. `verification/**` 정규 상대 경로만 읽고 링크·junction·상위 경로·보호 runtime 영역은 거부한다. 읽을 수 없는 자료는 UNKNOWN이며 범위를 넓혀 우회하지 않는다.
+
+2026-11-07 08:22 KST 실제 로컬 조회: T-0006은 COMPLETED, verified_commit null이지만 `T-0006-R1-E01`의 `cfc1833b9858a25b6cb28ad64c6bbe4841fb5fe0`, `T-0006-R2-E06/E08/E09`의 `6165b71607447f33a3951b2b82fee29638f5cf15` 모두 main 포함이다. `verification/reviews/T-0006-codex-r2.md` SHA-256 `055c58646acdfc84ef97444055c96b4f6078897057b0b33110dae83f4f4799a8`의 APPROVE·상위 목표 AC1 PARTIAL을 확인했다. 신규 QA나 완료 TASK 재개 대신 기존 증거 연결·수용 범위 보고가 다음 행동이다. VFC 정본의 빈 필드는 임의 갱신하지 않는다.
+
+T-0002는 현재 READY·run 없음이다. 기존 인계 `9e0f6b4b-1472-4e69-a157-a5c7061e61b3`은 이미 전송됐으며 `AGENT_HANDOFF_BLOCKED`, 정식 ACK_PENDING이다. 새 인계·RUNNING 전환 없이 기존 요청과 차단 근거만 대조한다. T-0195의 2026-11-05 09:05:10 KST FAIL은 기록상 의존성 없는 worktree의 타입 검사 환경 차단이며, 후속 범위 타입·수용 기록과 72e6e9454 main 포함이 존재한다. 재실행 없이 조건·시점을 구분하며 실제 로그인/HTTP 미실행은 PASS로 바꾸지 않는다.
+
+실제 CLI 출력과 별도 프로세스 재조회에서 VUDA 상태 SHA-256 `5e20087a7a0ce3abb5645c49c287de43d0a2f758fd6a4b044321e537273247cd`, TASK_QUEUE `fb7ba5fc4bcc3c124c8f32d5809e015dc9fedd9985b3e3f440ffba1d9ffdaf60` 불변을 확인했다. 4A는 읽기 전용 초안 생성·검증 PASS이며 의미·제품 수용을 자동 부여하지 않는다. 4B는 NOT_AUTHORIZED다. 새 모델 호출 필요성은 현재 입증되지 않았다.
+
 ## Terra 3단계 실제 판단 검증 — 2026-11-07
 
 `VUDA-TERRA-JUDGMENT-20261107-01`은 승인된 외부 호출 1회를 소진했다. 모델 `gpt-6.1-terra`, medium, 입력 상한 32,000·출력 상한 8,192, Standard/default, 캐시 30m을 사용했다. 응답 전 고정한 평가 기준 SHA-256은 `752506a542f33cc039d6a732a5335b21b700dfb611411763e89bd9ff40d6ca3a`이며 사후 변경하지 않았다. 요청 전 입력 보수 상한 30,992토큰·최악 비용 $0.0797, 기존 예약 $0.3179165를 합한 예약 $0.3976165로 승인 한도 $0.4179165 이내였다.

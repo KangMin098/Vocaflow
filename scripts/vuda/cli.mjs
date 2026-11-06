@@ -18,6 +18,7 @@ import { createReadOnlyConversation } from './conversation.mjs'
 import { createAdviser, createAdviceContext } from './adviser.mjs'
 import { readAdviceDiagnostic } from './advice-diagnostics.mjs'
 import { configureDelegate, createDelegateContext, createDelegate, createModelCheck } from './delegate.mjs'
+import { createFollowupPlanner } from './followup.mjs'
 
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 const controlRoot = process.env.VUDA_CONTROL_ROOT || 'D:/workspace/Vocaflow-AI-Control'
@@ -88,6 +89,10 @@ try {
       await core.poll(actor, { commandId: importedReceipt.requestId })
       console.log(render({ kind: 'lead_collection', command: core.command(actor, importedReceipt.requestId) }))
     }
+  }
+  else if (mode === 'followup') {
+    if (words.length !== 1) throw Object.assign(new Error(), { code: 'FOLLOWUP_ARGUMENTS_INVALID' })
+    console.log(JSON.stringify(await createFollowupPlanner({ store, evidence, controlRoot, repoRoot, now })(actor, { requestId: words[0] })))
   }
   else if (mode === 'advice-inspect') {
     if (words.length !== 1) throw Object.assign(new Error(), { code: 'ADVICE_ARGUMENTS_INVALID' })
