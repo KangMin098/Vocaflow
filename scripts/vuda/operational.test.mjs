@@ -7,7 +7,7 @@ import path from 'node:path'
 import { execFileSync } from 'node:child_process'
 import { DatabaseSync } from 'node:sqlite'
 import { createStore } from './store.mjs'
-import { createCore, leadStatusInstruction } from './core.mjs'
+import { createCore, leadStatusInstruction, judgeLeadAnswer } from './core.mjs'
 import { createCodexTransport } from './codex.mjs'
 import { createBinding } from './binding.mjs'
 import { correlateHistory, createLocalHistory, messageDigest, readOfficialHistory } from './history.mjs'
@@ -36,7 +36,7 @@ function rows(command, { result = false, wrongTurn = false, wrongTarget = false 
   return [
     { turnId: 'turn1', ordinal: 1, item: { type: 'userMessage', id: 'user1', content: [{ type: 'text', text: command.message || request }] } },
     { turnId: wrongTurn ? 'turn2' : 'turn1', ordinal: 2, item: { type: 'agentMessage', id: 'ack1', text: JSON.stringify({ request_id: request, lead_uuid: targetId, status: 'ACK' }) } },
-    ...(result ? [{ turnId: 'turn1', ordinal: 3, item: { type: 'agentMessage', id: 'result1', text: JSON.stringify({ request_id: request, lead_uuid: targetId, status: 'RESULT', summary: '현재 READY입니다.', facts: [{ task_id: 'T-0001', status: 'READY' }], unknown: [] }) } }] : []),
+    ...(result ? [{ turnId: 'turn1', ordinal: 3, item: { type: 'agentMessage', id: 'result1', text: JSON.stringify({ request_id: request, lead_uuid: targetId, status: 'RESULT', summary: '현재 READY입니다.', facts: [{ task_id: 'T-0001', status: 'READY' }], unknown: [], evidence_origin: 'independent', evidence_refs: ['VFC:T-0001', `Git:${'a'.repeat(40)}`] }) } }] : []),
   ]
 }
 async function operational(f, { run, inspect, observe } = {}) {
@@ -86,6 +86,48 @@ test('bounded status paraphrases prepare a single request; ambiguity and mixed i
   }
   assert.equal(f.store.read().commands.length, 1)
   assert.equal(sends(), 0)
+})
+
+test('a same-turn structured reply without RESULT marker is collected but never protocol-verified', async t => {
+  const f = fixture(t)
+  const command = { id: 'missing-marker', requestId: 'missing-marker', target, message: 'missing-marker' }
+  const input = rows(command, { result: true })
+  const value = JSON.parse(input[2].item.text)
+  delete value.status
+  input[2].item.text = JSON.stringify(value)
+  const observed = correlateHistory(command, input, 'FIXTURE')
+  assert.equal(observed.result, null)
+  assert.equal(observed.unverifiedReply.value.status, undefined)
+  assert.equal(observed.state, 'ANSWERED_UNVERIFIED')
+  const { core } = await operational(f, { observe: async () => observed })
+  const prepared = await core.prepareLeadStatus(actor, 'missing-marker')
+  await approve(core, prepared.command)
+  await core.dispatch(actor, prepared.command.id)
+  await core.poll(actor)
+  const actual = core.command(actor, prepared.command.id)
+  assert.equal(actual.state, 'ANSWERED_UNVERIFIED')
+  assert.equal(actual.reason, 'LEAD_RESULT_MARKER_MISSING')
+  assert.equal(actual.evidence.result.protocolVerified, false)
+  assert.equal(actual.response.rawText, input[2].item.text)
+  input[2].turnId = 'other-turn'
+  assert.equal(correlateHistory(command, input, 'FIXTURE').unverifiedReply, null)
+})
+
+test('answer contract separates protocol, checkpoint echoes, contradiction and independent authority', () => {
+  const snapshot = { head: 'a'.repeat(40), at: '2026-11-06T09:00:00Z', sources: ['VFC', 'Git'], tasks: [{ id: 'T-0001', status: 'READY' }] }
+  const response = { summary: 'Ready.', facts: [{ task_id: 'T-0001', status: 'READY' }], unknown: [], evidence_origin: 'independent', evidence_refs: ['VFC:T-0001', `Git:${snapshot.head}`] }
+  assert.equal(judgeLeadAnswer(response, true, snapshot).state, 'VERIFIED')
+  assert.equal(judgeLeadAnswer(response, true, snapshot).leadLookup, 'UNPROVEN')
+  const echo = { ...response, summary: 'Using supplied checkpoint; no live lookup.', evidence_origin: 'checkpoint' }
+  const missing = judgeLeadAnswer(echo, false, snapshot)
+  assert.equal(missing.state, 'ANSWERED_UNVERIFIED')
+  assert.deepEqual(missing.defects, ['RESULT_MARKER_MISSING', 'INDEPENDENT_EVIDENCE_MISSING'])
+  assert.equal(judgeLeadAnswer(echo, true, snapshot).state, 'ANSWERED_UNVERIFIED')
+  assert.equal(judgeLeadAnswer({ ...response, facts: [{ task_id: 'T-0001', status: 'COMPLETED' }] }, true, snapshot).state, 'CONTRADICTED')
+  assert.equal(judgeLeadAnswer(response, true, { ...snapshot, sources: [] }).state, 'BLOCKED')
+  assert.equal(judgeLeadAnswer({ ...response, facts: [{ task_id: 'T-0001', status: 'UNKNOWN' }] }, true, snapshot).state, 'ANSWERED_UNVERIFIED')
+  assert.equal(judgeLeadAnswer(response, true, snapshot).facts[0].qa, 'UNKNOWN')
+  assert.equal(judgeLeadAnswer(response, true, snapshot).facts[0].productAcceptance, 'UNKNOWN')
 })
 
 test('collector rejects quoted user ACK, wrong target, wrong turn and reversed ordering', () => {

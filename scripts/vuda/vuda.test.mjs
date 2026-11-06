@@ -231,6 +231,17 @@ test('real Git and fixture VFC project evidence without copying control state', 
   assert.match(evidence.head, /^[a-f0-9]{40}$/)
   assert.equal(evidence.tasks[0].started, false)
   assert.equal(store.read().commands.length, 0)
+  const short = evidence.head.slice(0, 12)
+  fs.writeFileSync(path.join(directory, 'state/TASK_QUEUE.json'), JSON.stringify({ tasks: [
+    { task_id: 'T-0001', owner_id: 'a', status: 'COMPLETED', verified_commit: short },
+    { task_id: 'T-0002', owner_id: 'a', status: 'COMPLETED', verified_commit: '0'.repeat(40) },
+  ] }))
+  const resolved = createEvidence({ controlRoot: directory, repoRoot: process.cwd(), now })()
+  assert.equal(resolved.tasks[0].commit, evidence.head)
+  assert.equal(resolved.tasks[0].recordedCommit, short)
+  assert.equal(resolved.tasks[0].integrated, true)
+  assert.equal(resolved.tasks[1].commitResolution, 'UNKNOWN')
+  assert.equal(resolved.tasks[1].integrated, false)
 })
 test('local stdio MCP interface runs as a child process with real VFC/Git read access', t => {
   const { directory } = fixture(t)

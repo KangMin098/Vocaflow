@@ -10,6 +10,37 @@ const goalChange = /목표.*변경|교육.*철학|사업.*방향|고위험.*예�
 const terminal = new Set(['COMPLETED', 'CANCELLED', 'FAILED'])
 const intents = ['analyze', 'prioritize', 'pause', 'resume', 'next', 'review']
 
+/** Claim validation is separate from transport/lifecycle state and never grants execution authority. */
+export function judgeLeadAnswer(response, protocolVerified, snapshot) {
+  const defects = protocolVerified ? [] : ['RESULT_MARKER_MISSING']
+  const authorityAvailable = Array.isArray(snapshot?.tasks) && snapshot.sources?.some(s => /VFC/.test(s)) && snapshot.sources.some(s => /Git/.test(s))
+  if (!authorityAvailable) return { state: 'BLOCKED', defects: [...defects, 'AUTHORITY_UNAVAILABLE'], facts: [], leadLookup: 'UNPROVEN' }
+  const checkpoint = response.evidence_origin === 'checkpoint' || /supplied|checkpoint|no live|not independently|재진술/i.test([response.summary, ...(response.unknown || [])].join(' ')) ||
+    response.facts.some(fact => /\(supplied\)/i.test(fact.status))
+  const independentRefs = response.evidence_origin === 'independent' && Array.isArray(response.evidence_refs) &&
+    response.evidence_refs.includes(`Git:${snapshot.head}`) && response.facts.every(fact => response.evidence_refs.includes(`VFC:${fact.task_id}`))
+  if (checkpoint || !independentRefs) defects.push('INDEPENDENT_EVIDENCE_MISSING')
+  const facts = response.facts.map(fact => {
+    const task = snapshot.tasks.find(task => task.id === fact.task_id)
+    const claimedStatus = fact.status.replace(/\s*\(supplied\)$/i, '')
+    const knownStatus = ['DRAFT', 'READY', 'IN_PROGRESS', 'RUNNING', 'REVIEW', 'BLOCKED', 'COMPLETED', 'CANCELLED', 'FAILED'].includes(claimedStatus)
+    const statusConflict = !!task && knownStatus && claimedStatus !== task.status
+    const expected = task?.commit
+    const commitMatches = !fact.commit || (typeof fact.commit === 'string' && /^[a-f0-9]{7,40}$/.test(fact.commit) &&
+      ((expected && (expected.startsWith(fact.commit) || fact.commit === expected)) || fact.commit === snapshot.head))
+    const commitConflict = typeof fact.commit === 'string' && /^[a-f0-9]{7,40}$/.test(fact.commit) && !!expected && !commitMatches
+    return { task: fact.task_id, status: fact.status, authorityStatus: task?.status || null,
+      contradicted: statusConflict || commitConflict,
+      vfcState: !task || !knownStatus ? 'UNKNOWN' : statusConflict ? 'CONTRADICTED' : 'VERIFIED',
+      gitIntegration: fact.commit && commitMatches && (task?.integrated || fact.commit === snapshot.head) ? 'VERIFIED' : 'UNKNOWN',
+      qa: 'UNKNOWN', productAcceptance: 'UNKNOWN',
+      verified: !!task && knownStatus && !statusConflict && !commitConflict && commitMatches && (!fact.commit || task.integrated || fact.commit === snapshot.head) && !checkpoint && independentRefs }
+  })
+  if (facts.some(fact => fact.contradicted)) defects.push('CLAIMS_CONTRADICT_AUTHORITY')
+  const state = facts.some(fact => fact.contradicted) ? 'CONTRADICTED' : protocolVerified && facts.length > 0 && facts.every(fact => fact.verified) ? 'VERIFIED' : 'ANSWERED_UNVERIFIED'
+  return { state, defects, facts, leadLookup: 'UNPROVEN', authorityAt: snapshot.at, authorityHead: snapshot.head }
+}
+
 /** Bounded read-only intent recognition; ambiguous/mixed instructions never become permission. */
 export function leadStatusInstruction(text) {
   if (!/(?:Lead|리드)/i.test(text) || /연결\s*확인/.test(text)) return null
@@ -46,7 +77,10 @@ export function createCore({ store, evidence, now, transport = null, interpreter
   }
   const view = command => ({ id: command.id, task: command.task, intent: command.intent, state: command.state, reason: command.reason,
     contract: command.contract, approval: command.approval, history: command.history, result: command.result, evidence: command.evidence,
-    ...(command.requestId ? { requestId: command.requestId, sendAttempts: command.sendAttempts || 0, response: command.response, verifiedFacts: command.verifiedFacts } : {}) })
+    ...(command.requestId ? { requestId: command.requestId, sendAttempts: command.sendAttempts || 0, response: command.response, verifiedFacts: command.verifiedFacts,
+      transportState: command.ackProof ? 'TRANSPORT_ACKED' : command.state,
+      validation: command.validation || (command.response ? { state: 'ANSWERED_UNVERIFIED', defects: [
+        ...(command.evidence?.result?.protocolVerified === false ? ['RESULT_MARKER_MISSING'] : []), 'INDEPENDENT_EVIDENCE_MISSING'], leadLookup: 'UNPROVEN' } : null) } : {}) })
   const step = (command, state, detail = {}) => {
     command.state = state
     Object.assign(command, detail)
@@ -183,6 +217,7 @@ export function createCore({ store, evidence, now, transport = null, interpreter
           `Request ID: ${requestId}`,
           'First reply with a JSON ACK line: ' + JSON.stringify({ request_id: requestId, lead_uuid: binding.session, status: 'ACK' }),
           'Then reply with a JSON RESULT line using the same request_id and lead_uuid, a brief summary, facts as [{task_id,status,commit}], and unknown as an array.',
+          'The RESULT object must include status:"RESULT", evidence_origin:"independent"|"checkpoint"|"unknown", and evidence_refs:["VFC:<task_id>","Git:<full HEAD>"]. Use canonical task statuses. Set evidence_origin to checkpoint if you only repeat supplied facts; list missing verification in unknown. Claimed references alone do not prove lookup.',
           'Use existing context or read-only VFC/Git evidence. Do not change code, Git, VFC or DB; do not run QA, deploy, create/continue tasks, change permissions or contact Root.',
           'Focus on these existing assigned tasks; do not start them: ' + JSON.stringify(snapshot.tasks.filter(task => task.session === binding.session && task.owner === binding.owner).map(task => ({ task_id: task.id, status: task.status, contract: task.contract }))),
           'Report only established facts; mark unavailable information unknown. This question grants no follow-up execution authority.',
@@ -347,6 +382,7 @@ export function createCore({ store, evidence, now, transport = null, interpreter
           if (command.requestId) {
             if (!observed) continue
             if (observed.state === 'UNKNOWN') {
+              command.validation = { state: 'BLOCKED', defects: [observed.reason || 'OBSERVATION_UNAVAILABLE'], leadLookup: 'UNPROVEN' }
               if (command.state !== 'UNKNOWN') {
                 step(command, 'UNKNOWN', { reason: observed.reason })
                 notice(state, actor.principal, 'BLOCKER', 'Lead 응답 조회를 확인할 수 없습니다. 재전송하지 않습니다.', { command: command.id, reason: observed.reason })
@@ -365,22 +401,30 @@ export function createCore({ store, evidence, now, transport = null, interpreter
             }
             command.evidence = { source: observed.source, received: command.deliveryProof || null, ack: command.ackProof || null,
               compatibility: observed.compatibility || null, officialApi: observed.officialApi || { state: 'AVAILABLE' } }
-            if (command.intent === 'lead_status' && observed.ack && observed.result) {
-              const response = observed.result.value
+            const reply = observed.result || observed.unverifiedReply
+            if (command.intent === 'lead_status' && observed.ack && reply) {
+              const response = reply.value
               const facts = response.facts
+              command.evidence.result = { source: reply.source, turnId: reply.turnId, itemId: reply.itemId, protocolVerified: !!observed.result }
               if (typeof response.summary !== 'string' || response.summary.length > 2000 || sensitive.test(response.summary) || !Array.isArray(facts) || facts.length > 50 ||
-                  facts.some(f => !f || typeof f !== 'object' || !/^T-\d+$/.test(f.task_id || '') || typeof f.status !== 'string') ||
+                  facts.some(f => !f || typeof f !== 'object' || !/^T-\d+$/.test(f.task_id || '') || typeof f.status !== 'string' || sensitive.test(f.status) ||
+                    (f.commit != null && (typeof f.commit !== 'string' || !/^[a-f0-9]{7,40}$/.test(f.commit)))) ||
                   !Array.isArray(response.unknown) || response.unknown.length > 20 || response.unknown.some(s => typeof s !== 'string' || s.length > 500 || sensitive.test(s))) {
+                command.validation = { state: 'ANSWERED_UNVERIFIED', defects: ['LEAD_RESPONSE_INVALID', ...(!observed.result ? ['RESULT_MARKER_MISSING'] : [])], leadLookup: 'UNPROVEN' }
+                command.response = { summary: 'Lead 답변 형식이 유효하지 않습니다.', unknown: ['원문 항목과 형식 결함을 확인해야 합니다.'],
+                  rawText: reply.rawText && !sensitive.test(reply.rawText) ? reply.rawText : null, rawDigest: reply.rawText ? messageDigest(reply.rawText) : null }
                 step(command, 'ANSWERED_UNVERIFIED', { reason: 'LEAD_RESPONSE_INVALID' })
               } else {
-                const verified = facts.map(f => {
-                  const task = snapshot.tasks.find(t => t.id === f.task_id)
-                  return { task: f.task_id, status: f.status, verified: !!task && f.status === task.status && (!f.commit || f.commit === task.commit || f.commit === snapshot.head) }
-                })
-                command.response = { summary: response.summary, unknown: response.unknown }
-                command.verifiedFacts = verified
-                command.evidence.result = { source: observed.result.source, turnId: observed.result.turnId, itemId: observed.result.itemId }
-                step(command, facts.length > 0 && verified.every(f => f.verified) ? 'ANSWERED' : 'ANSWERED_UNVERIFIED', { reason: verified.some(f => !f.verified) ? 'LEAD_FACTS_MISMATCH' : 'LEAD_RESPONSE_COLLECTED' })
+                const validation = judgeLeadAnswer(response, !!observed.result, snapshot)
+                command.validation = validation
+                command.response = { summary: response.summary, unknown: response.unknown,
+                  rawText: reply.rawText && !sensitive.test(reply.rawText) ? reply.rawText : null,
+                  rawDigest: reply.rawText ? messageDigest(reply.rawText) : null }
+                command.verifiedFacts = validation.facts
+                command.evidence.result = { source: reply.source, turnId: reply.turnId, itemId: reply.itemId,
+                  protocolVerified: !!observed.result }
+                step(command, validation.state === 'VERIFIED' ? 'ANSWERED' : 'ANSWERED_UNVERIFIED', {
+                  reason: !observed.result ? 'LEAD_RESULT_MARKER_MISSING' : validation.state === 'CONTRADICTED' ? 'LEAD_FACTS_MISMATCH' : validation.state !== 'VERIFIED' ? 'INDEPENDENT_EVIDENCE_MISSING' : 'LEAD_RESPONSE_COLLECTED' })
               }
             }
             if (command.sentAt && Date.parse(now()) - Date.parse(command.sentAt) > responseTimeoutMs &&

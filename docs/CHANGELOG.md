@@ -1,4 +1,5 @@
 # CHANGELOG
+- fix(vuda): separate transport, protocol and independent-result validation; preserve malformed replies and resolve abbreviated Git commits without changing VFC records.
 - fix(vuda): prepare bounded Lead status handoffs from natural phrasing, reuse pending approvals, and clarify mixed instructions without sending.
 - feat(vuda): answer local Lead connection questions from accepted ACK evidence and live VFC/Git, and preview task handoffs without state writes or sending messages; preserve the closed one-time security policy.
 - feat(vuda): add a shared local conversation core, evidence-bound instructions, approval records, and Telegram/stdio MCP adapters; live Agent and remote-channel acceptance remains blocked.

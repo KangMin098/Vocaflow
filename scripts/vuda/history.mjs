@@ -29,13 +29,16 @@ export function correlateHistory(command, rows, source) {
       for (const line of text.split('\n')) {
         let value
         try { value = JSON.parse(line.trim()) } catch { continue }
-        if (value.request_id !== requestId || value.lead_uuid !== command.target || !['ACK', 'RESULT'].includes(value.status)) continue
-        replies.push({ ...proof, value })
+        if (value.request_id !== requestId || value.lead_uuid !== command.target) continue
+        const unmarked = value.status === undefined && typeof value.summary === 'string' && Array.isArray(value.facts) && Array.isArray(value.unknown)
+        if (!['ACK', 'RESULT'].includes(value.status) && !unmarked) continue
+        replies.push({ ...proof, value, rawText: line })
       }
     }
   }
   let ack = null
   let result = null
+  let unverifiedReply = null
   let delivery = null
   for (const reply of replies) {
     const user = received.find(r => r.turnId === reply.turnId && (r.ordinal === null || reply.ordinal === null || r.ordinal < reply.ordinal))
@@ -43,11 +46,14 @@ export function correlateHistory(command, rows, source) {
     delivery = user
     if (reply.value.status === 'ACK') ack = reply
     if (reply.value.status === 'RESULT') result = reply
+    if (reply.value.status === undefined) unverifiedReply = reply
   }
   if (!delivery && received.length) delivery = received[0]
   // A result is not an ACK. Both must come from the same actual request turn.
   if (ack && result && ack.turnId !== result.turnId) result = null
-  return { source, received: delivery, ack, result, state: ack && result ? 'ANSWERED' : ack ? 'ACKED' : delivery ? 'DELIVERED' : 'QUEUED_REMOTE' }
+  if (!ack || unverifiedReply?.turnId !== ack.turnId) unverifiedReply = null
+  return { source, received: delivery, ack, result, unverifiedReply,
+    state: ack && result ? 'ANSWERED' : unverifiedReply ? 'ANSWERED_UNVERIFIED' : ack ? 'ACKED' : delivery ? 'DELIVERED' : 'QUEUED_REMOTE' }
 }
 
 export async function readOfficialHistory(rpc, command) {

@@ -12,7 +12,8 @@ const alive = pid => {
 }
 export function createEvidence({ controlRoot, repoRoot, now }) {
   const read = name => JSON.parse(fs.readFileSync(path.join(controlRoot, name), 'utf8').replace(/^\uFEFF/, ''))
-  const git = args => execFileSync('git', ['-C', repoRoot, ...args], { encoding: 'utf8', timeout: 10000, maxBuffer: 16 * 1024 * 1024, windowsHide: true, stdio: ['ignore', 'pipe', 'ignore'] }).trim()
+  const git = (args, input = null) => execFileSync('git', ['-C', repoRoot, ...args], { encoding: 'utf8', input: input ?? undefined,
+    timeout: 10000, maxBuffer: 16 * 1024 * 1024, windowsHide: true, stdio: [input === null ? 'ignore' : 'pipe', 'pipe', 'ignore'] }).trim()
   return () => {
     // Missing or malformed authority is an error, never an empty/healthy queue.
     const queue = read('state/TASK_QUEUE.json')
@@ -21,6 +22,12 @@ export function createEvidence({ controlRoot, repoRoot, now }) {
     if (!Array.isArray(queue.tasks) || !owners || !policy?.version) throw failure('AUTHORITY_UNREADABLE')
     const head = git(['rev-parse', 'HEAD'])
     const ancestors = new Set(git(['rev-list', head]).split('\n'))
+    const refs = [...new Set(queue.tasks.map(task => task.verified_commit).filter(commit => /^[a-f0-9]{7,40}$/.test(commit || '')))]
+    const resolved = new Map()
+    if (refs.length) {
+      const objects = git(['cat-file', '--batch-check'], refs.map(ref => `${ref}^{commit}`).join('\n') + '\n').split('\n')
+      refs.forEach((ref, index) => { const match = /^([a-f0-9]{40}) commit \d+$/.exec(objects[index] || ''); if (match) resolved.set(ref, match[1]) })
+    }
     const observedAt = now()
     const localDay = new Date(Date.parse(observedAt) + 9 * 3600000).toISOString().slice(0, 10)
     const today = git(['log', head, '--first-parent', `--since=${localDay}T00:00:00+09:00`, '--format=%H%x09%s']).split('\n').filter(Boolean).map(line => {
@@ -29,8 +36,9 @@ export function createEvidence({ controlRoot, repoRoot, now }) {
     })
     const tasks = queue.tasks.map(task => {
       const session = owners[task.owner_id]?.current_session
-      const commit = task.verified_commit
-      const integrated = /^[0-9a-f]{40}$/.test(commit || '') && ancestors.has(commit)
+      const recordedCommit = task.verified_commit
+      const commit = resolved.get(recordedCommit) || recordedCommit
+      const integrated = resolved.has(recordedCommit) && ancestors.has(commit)
       const contract = { task_id: task.task_id, goal_id: task.goal_id, owner_id: task.owner_id, allowed_paths: task.allowed_paths,
         forbidden_paths: task.forbidden_paths, acceptance: task.acceptance, db_scope: task.db_scope,
         approval_required: task.approval_required, depends_on: task.depends_on }
@@ -38,7 +46,8 @@ export function createEvidence({ controlRoot, repoRoot, now }) {
         approvalRequired: task.approval_required !== false, dependencies: task.depends_on || [],
         session: session?.session_id || session?.label || null, agent: session?.agent || null,
         processLive: alive(session?.pid), started: !!task.run?.started_at && alive(task.run?.pid),
-        ack: !!task.dispatch?.accepted_at, commit: commit || null, integrated,
+        ack: !!task.dispatch?.accepted_at, commit: commit || null, recordedCommit: recordedCommit || null,
+        commitResolution: resolved.has(recordedCommit) ? 'RESOLVED' : 'UNKNOWN', integrated,
         blocker: task.blocker?.reason ? 'VFC_BLOCKER_RECORDED' : null,
         evidenceCount: Array.isArray(task.evidence) ? task.evidence.length : 0 }
     })

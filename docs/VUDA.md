@@ -141,6 +141,27 @@ MCP는 현재 **로컬 stdio 어댑터**이며 `vuda_ask`, `vuda_command`, `vuda
 
 ## 로컬 대화에서 수용된 연결 근거 재사용
 
+### 응답 검증 계약과 기존 정본의 후속 조사
+
+전달·응답 lifecycle은 기존 상태를 유지하고 `transportState`와 `validation`을 따로 표시한다. 실제 ACK 근거가 있으면 `TRANSPORT_ACKED`다. 검증은 `ANSWERED_UNVERIFIED`(답변 수신·독립 근거 부족), `VERIFIED`(조회한 VFC/Git 근거와 해당 주장 일치), `CONTRADICTED`(알려진 정본과 주장 충돌), `BLOCKED`(정본/관측 접근 불가)로 구분한다. lifecycle의 `ANSWERED`는 검증 필드의 `VERIFIED`와 함께만 새로 기록한다. 기존 `ANSWERED_UNVERIFIED` 기록은 소급 승격하지 않는다.
+
+`RESULT_MARKER_MISSING`과 `INDEPENDENT_EVIDENCE_MISSING`는 독립된 결함이다. RESULT가 빠진 구조화 답변도 같은 Request ID·Lead·사용자 메시지 해시·turn·순서·ACK를 만족할 때만 미검증 답변으로 보존한다. 수집한 원문 줄과 digest, 원본 Codex 항목 참조를 보존하며, 비밀값이 의심되는 원문은 복사하지 않는다. 기존 요청 `1bc2c9ac-c183-401c-b7ac-dccf5c7444f7`은 Codex 원문 항목 `msg_0fc29efbd8f43a88016aed9abc6b9c87d0a143550a1485f876`을 참조한 채 `ANSWERED_UNVERIFIED`를 유지한다. 이번 조사에서 해당 ACK/응답을 다시 읽거나 재전송하지 않았다.
+
+향후 상태 응답 계약은 `status:"RESULT"`, `evidence_origin`(independent/checkpoint/unknown), `evidence_refs`(VFC TASK와 Git HEAD 참조)를 요구한다. 참조 문자열이나 모델의 독립 조회 주장은 증거가 아니다. VUDA가 읽은 정본과 대조하고, 체크포인트 재진술은 표식이 정상이어도 VERIFIED로 인정하지 않는다. `leadLookup:UNPROVEN`은 Lead 자체의 조회 실행을 증명하지 못했다는 뜻이다. VFC 상태, Git 통합, QA, 실제 제품 수용을 별도 필드로 구분하며 마지막 두 항목은 별도 증거가 없으면 UNKNOWN이다.
+
+2026-11-06 미확인 4건의 기존 리뷰·Git을 조사한 결과는 아래와 같다. 짧은 SHA는 Git `cat-file --batch-check`로 모호하지 않은 commit 객체인지 확인해 전체 SHA로 해석한다. 해석 실패는 UNKNOWN이며 VFC 정본 값은 수정하지 않는다. T-0006은 VFC `verified_commit`이 비어 있어 기존 독립 리뷰의 대상 커밋을 별도로 확인했다. 앞서 수용한 T-0195·T-0527·T-0528 Git 포함 증거는 다시 조사하지 않았다.
+
+| TASK | 검토 대상 전체 SHA | 현재 main 포함 | 기존 수용·QA 한계 |
+|---|---|---|---|
+| T-0006 | `6165b71607447f33a3951b2b82fee29638f5cf15` | 확인 | `verification/reviews/T-0006-codex-r2.md` APPROVE, 관련 60 passed/skip 0 로그 검토. 상위 AC1은 PARTIAL. VFC verified_commit은 여전히 미기록. |
+| T-0007 | `37132a83a8c5dcbe4f97fd425989afb350615207` | 확인 | `T-0007-codex-r1.md` APPROVE, 기존 4,281 pass/247 skip 기록. 리뷰의 테스트 직접 실행은 false. skip은 PASS가 아님. |
+| T-0008 | `b3c55933a19557d7369d8a8a97c3d2357ce74658` | 확인 | `T-0008-orch-20261008T235208-44646b-r1.md` 범위 한정 APPROVE, 리뷰 직접 테스트 false. 상위 목표 전체 수용 아님. |
+| T-0164 | `0ef4f090a8fb1305c4a94f713bd5438d80549464` | 확인 | `T-0164-codex-review-0ef4f090a.md` 정적 APPROVE. 작성자 2,294 pass/2 skip 기록, 독립 테스트는 NOT_RUN. |
+
+4건 모두 VFC COMPLETED와 기존 범위 수용 기록이 있으며 Git 포함을 새로 확인했다. 이는 현재 QA 재실행이나 실제 제품·학습 효과 수용을 뜻하지 않는다. 현재 QA·제품 수용은 해당 증거가 없으면 UNKNOWN으로 둔다.
+
+T-0002는 data-contract 소유, READY, run 없음, 의존성 없음, approval_required=false다. 허용 범위는 지정 worktree `D:/workspace/vocaflow-t0195-r4-native`의 `docs/platform-audit/step3/migration-diff/**`, 개발 DB 읽기이며 apps 및 migration 변경은 금지다. 지정 브랜치가 일치하고 tracked 변경·소유 잠금이 없으며, 같은 owner의 실행 중 VFC 작업은 조회에서 없었다. 기존 Lead PID 16360과 UUID도 일치했다. 이는 작업 계약상 실행 가능성 확인이며 실시간 세션의 유휴를 보장하지 않는다. 기존 1회 상태 질의 전송 승인은 소진됐으므로 실제 작업 인계 전송으로 전용하지 않는다. 인계는 새 TASK/Lead 없이 기존 담당자에게 해당 TASK만 전달하는 명시적 범위를 확인한 뒤 수행한다.
+
 ### 다음 실제 업무: 승인 대기 상태 질의
 
 `Lead에 현재 진행 상황을 확인하고, 실제 결과를 검증해서 나에게 보고해.`와 `리드한테 진행 현황 좀 알아봐서 보고해`, `Lead에게 상태 좀 물어봐`는 기존 전송 어댑터·Request ID·원자적 저장을 이용해 읽기 전용 질의 계획과 새 승인 요청을 만든다. 메시지에는 기존 Lead의 현재 담당 TASK 목록을 포함하고 실행·QA·DB·코드·VFC·Git 변경을 금지한다. 표시된 정확한 메시지·대상·결속·digest·만료가 승인 대상이며 승인 전 전송은 0회다.

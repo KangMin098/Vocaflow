@@ -60,6 +60,10 @@ export function render(result) {
       ...facts.tasks.map(t => `${t.id} ${t.status} · ${t.title}\n  ACK ${t.ack ? '기록 있음' : '미확인'} · 실행 ${t.started ? 'VFC 시작·프로세스 생존 확인' : '미확인'} · 통합 ${t.integrated ? t.commit : '미확인'}`),
       ...(facts.today ? ['오늘 Git main 이력(한국 시간):', ...facts.today.map(c => `${c.commit} ${c.subject}`)] : []),
       ...(result.command ? [`지시 ${result.command.id} · ${result.command.state} · ${result.command.reason || result.command.result || '실행 증거 대기'}`] : []),
+      ...(result.command?.validation ? [`전달 ${result.command.transportState} · 검증 ${result.command.validation.state} · 결함 ${result.command.validation.defects.join(', ') || '없음'}`] : []),
+      ...(result.command?.response ? [`실제 Lead 보고: ${result.command.response.summary}`,
+        ...(result.command.verifiedFacts || []).map(f => `${f.task}: Lead ${f.status} / VFC ${f.authorityStatus || '미확인'} · ${f.verified ? '일치 검증' : '미검증·불일치'}`),
+        `Lead가 명시한 미확인: ${(result.command.response.unknown || []).join(' ')}`] : []),
       ...(result.inference?.length ? [`API 해석(추론): ${result.inference.join(' ')}`] : []),
       ...(result.api?.state === 'BLOCKED' ? [`API BLOCKED: ${result.api.reason} · 실제 상태 조회는 계속 사용할 수 있습니다.`] : []),
       `근거: ${result.sources.join(', ')}`, `미확인: ${result.unknown.join(' ')}`].join('\n')
