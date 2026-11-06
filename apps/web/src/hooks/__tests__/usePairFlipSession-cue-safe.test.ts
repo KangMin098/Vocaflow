@@ -1,4 +1,5 @@
 // apps/web/src/hooks/__tests__/usePairFlipSession-cue-safe.test.ts
+// apps/web/src/hooks/__tests__/usePairFlipSession-cue-safe.test.ts
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import type { PairFlipMockWord } from '@/components/pairflip/mock-data'
 
@@ -64,6 +65,11 @@ it('valid matching flow wins/completes once and keeps original pair IDs', () => 
   const onComplete = vi.fn(); const options: Options = { level: 'easy', mode: 'word_meaning', pairs: pool(4), onComplete }
   for (let i = 0; i < 4; i++) { render(options).handleCardClick(`p${i}-w`); render(options).handleCardClick(`p${i}-m`); render(options); vi.advanceTimersByTime(2000); render(options) }
   expect(onComplete).toHaveBeenCalledTimes(1); expect(onComplete.mock.calls[0][0].phase).toBe('won'); expect(onComplete.mock.calls[0][0].pairResults.map((p: { pairId: string }) => p.pairId)).toEqual(['p0', 'p1', 'p2', 'p3'])
+  const remainingAtWin = render(options).remainingTime
+  vi.advanceTimersByTime(5000)
+  expect(render(options).remainingTime).toBe(remainingAtWin)
+  expect(onComplete).toHaveBeenCalledTimes(1)
+  expect(vi.getTimerCount()).toBe(0)
 })
 it('unmount makes captured callbacks inert and preserves undersized demo behavior', () => {
   const options: Options = { level: 'easy', mode: 'word_meaning', pairs: pool(2) }; const old = render(options)
@@ -80,6 +86,51 @@ it('valid mismatch and hint retain timing while equivalent rerenders do not rese
   expect(next.session.phase).toBe('idle'); expect(next.remainingTime).toBeLessThan(first.remainingTime)
   next.useHint(); expect(render(options).session.hintsUsed).toBe(1)
   vi.advanceTimersByTime(1000); expect(render(options).session.cards.some(c => c.state === 'flipped')).toBe(false)
+})
+it('keeps the countdown running across first reveal and mismatch feedback', () => {
+  const options: Options = { level: 'easy', mode: 'word_meaning', pairs: pool(4) }
+  const initial = render(options)
+  vi.advanceTimersByTime(500)
+  initial.handleCardClick('p0-w')
+  expect(render(options).session.phase).toBe('reveal_first')
+  vi.advanceTimersByTime(400)
+  render(options).handleCardClick('p1-m')
+  expect(render(options).session.phase).toBe('mismatched')
+  vi.advanceTimersByTime(100)
+  expect(render(options).remainingTime).toBe(initial.remainingTime - 1)
+})
+it('keeps the same clock when matched feedback returns to the next round', () => {
+  const options: Options = { level: 'easy', mode: 'word_meaning', pairs: pool(4) }
+  const initial = render(options)
+  vi.advanceTimersByTime(500)
+  initial.handleCardClick('p0-w'); render(options).handleCardClick('p0-m')
+  expect(render(options).session.phase).toBe('matched')
+  vi.advanceTimersByTime(700)
+  expect(render(options).session.phase).toBe('idle')
+  vi.advanceTimersByTime(800)
+  expect(render(options).remainingTime).toBe(initial.remainingTime - 2)
+})
+it('pauses the clock during account recheck and resumes only its remaining time', () => {
+  const options: Options = { level: 'easy', mode: 'word_meaning', pairs: pool(4) }
+  const initial = render(options)
+  vi.advanceTimersByTime(1000)
+  expect(render({ ...options, paused: true }).remainingTime).toBe(initial.remainingTime - 1)
+  vi.advanceTimersByTime(5000)
+  expect(render({ ...options, paused: true }).remainingTime).toBe(initial.remainingTime - 1)
+  render(options)
+  vi.advanceTimersByTime(1000)
+  expect(render(options).remainingTime).toBe(initial.remainingTime - 2)
+})
+it('stops the countdown and completes only once after time expires', () => {
+  const onComplete = vi.fn()
+  const options: Options = { level: 'easy', mode: 'word_meaning', pairs: pool(4), onComplete }
+  const initial = render(options)
+  vi.advanceTimersByTime(initial.remainingTime * 1000)
+  expect(render(options).session.phase).toBe('lost')
+  vi.advanceTimersByTime(5000)
+  expect(render(options).remainingTime).toBe(0)
+  expect(onComplete).toHaveBeenCalledTimes(1)
+  expect(vi.getTimerCount()).toBe(0)
 })
 it('changed level/mode latches neutral state and cannot silently reuse the old board', () => {
   const options: Options = { level: 'easy', mode: 'word_meaning', pairs: pool(10) }
