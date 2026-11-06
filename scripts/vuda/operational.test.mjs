@@ -7,7 +7,7 @@ import path from 'node:path'
 import { execFileSync } from 'node:child_process'
 import { DatabaseSync } from 'node:sqlite'
 import { createStore } from './store.mjs'
-import { createCore, leadStatusInstruction, judgeLeadAnswer } from './core.mjs'
+import { createCore, leadStatusInstruction, judgeLeadAnswer, leadResponseIssues } from './core.mjs'
 import { createCodexTransport } from './codex.mjs'
 import { createBinding } from './binding.mjs'
 import { correlateHistory, createLocalHistory, messageDigest, readOfficialHistory } from './history.mjs'
@@ -17,6 +17,38 @@ import { deployApprovals } from '../../agents/scripts/guard.mjs'
 const actor = { principal: 'test-user', channel: 'local', role: 'approver' }
 const target = 'aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee'
 const scope = { ownerId: 'lead', sessionId: target }
+
+test('reply wire contract diagnoses length and concatenated SHAs separately without repairing input', () => {
+  const reply = { summary: 'x'.repeat(2091), facts: [{ task_id: 'T-0006', status: 'COMPLETED', commit: 'cfc1833b9; 6165b7160' }], unknown: [] }
+  const original = JSON.stringify(reply)
+  assert.deepEqual(leadResponseIssues(reply).map(i => i.code), ['SUMMARY_LIMIT_EXCEEDED', 'SINGLE_COMMIT_REQUIRED'])
+  assert.equal(JSON.stringify(reply), original)
+  const compatible = { summary: 'Within the existing contract; no semantic acceptance.', facts: [
+    { task_id: 'T-0006', status: 'COMPLETED', commit: 'cfc1833b9' },
+    { task_id: 'T-0006', status: 'COMPLETED', commit: '6165b7160' }], unknown: [] }
+  assert.deepEqual(leadResponseIssues(compatible), [])
+  assert.equal(judgeLeadAnswer({ ...compatible, evidence_origin: 'checkpoint' }, true, { at: '2026-11-07T00:00:00Z', head: 'a'.repeat(40), tasks: [], sources: ['VFC', 'Git'] }).state, 'ANSWERED_UNVERIFIED')
+  assert.ok(leadResponseIssues(null).length)
+})
+
+test('invalid reply persists exact raw text, both failure reasons and nonacceptance across restart', async t => {
+  const f = fixture(t), op = await operational(f)
+  const { command } = await op.core.prepareLeadStatus(actor, 'invalid-wire')
+  await approve(op.core, command); await op.core.dispatch(actor, command.id)
+  let original
+  op.transport.observe = async c => {
+    const r = rows(c, { result: true }), response = JSON.parse(r[2].item.text)
+    response.summary = 'x'.repeat(2091); response.facts[0].commit = 'cfc1833b9; 6165b7160'
+    original = JSON.stringify(response); r[2].item.text = original
+    return correlateHistory(c, r, 'MOCK_HISTORY')
+  }
+  await op.core.poll(actor, { commandId: command.id })
+  const saved = createStore(path.join(f.directory, 'vuda')).read().commands.find(c => c.id === command.id)
+  assert.equal(saved.state, 'ANSWERED_UNVERIFIED'); assert.equal(saved.response.rawText, original)
+  assert.equal(saved.response.rawDigest, messageDigest(original))
+  assert.deepEqual(saved.validation.issues.map(i => i.code), ['SUMMARY_LIMIT_EXCEEDED', 'SINGLE_COMMIT_REQUIRED'])
+  assert.equal(op.sends(), 1)
+})
 
 test('focused completed-task evidence inquiry remains pending, task-bound and cannot resend under a new ID', async t => {
   const f = fixture(t)

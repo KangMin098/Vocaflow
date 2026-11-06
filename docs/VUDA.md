@@ -1,6 +1,34 @@
 <!-- docs/VUDA.md -->
 # VUDA local delegate
 
+## Knowledge 계정 lineage 독립 조사 및 응답 형식 보완 — 2026-11-07
+
+현재 조사 판정은 **소스상 cohort 제외 공백 확인 / 실제 오염 UNKNOWN / 제품 수정 권한 없음**이다. 4B 요청 `68af3048-8f86-4e32-9ac8-f4a15c242e2b`의 PARTIAL·ANSWERED_UNVERIFIED, 응답 형식 FAIL, T-0006 AC1 PARTIAL 및 GPT ACTION_QUALITY UNKNOWN을 유지한다. 새 메시지·유료 API·DB/Auth 조회·제품 수정은 수행하지 않는다.
+
+입력 흐름은 다음처럼 구분한다.
+
+1. `/api/csat/practice/attempt`는 서버 `getUser()`의 id/email을 받아 `isSyntheticEmail(email)`을 호출한다. `submitPractice`는 `userId`와 `who.synthetic || preview`를 `AttemptWrite`에 넣는다. `recordItemTaskAttempt`도 세션 사용자 id/email에서 같은 이메일 판정을 사용한다. 이 경로에는 admin 계정 cohort/registry 분류가 없다. 별도 `isSyntheticAccount`는 신뢰된 app_metadata의 AI 계정을 식별하고 그 테스트도 있지만, 조사한 위 제출 경로는 이 함수를 호출하지 않는다. 기존 synthetic 규칙은 변경하지 않았다.
+2. direct writer는 `user_id`·`application_id`·`synthetic`을 저장한다. G2/atomic writer는 `p_user`·`p_synthetic` 등을 기존 RPC에 전달한다. 저장 계정 lineage 자체가 사라지는 것은 아니다. 저장소 SQL의 `learning_first_attempts`는 시도/세션 synthetic을 OR하고 도움·해설·시각 조건을 결합하지만 계정 cohort를 조인하지 않는다. 저장소 SQL `knowledge_trial_sample_state`도 비합성·독립·사전/사후 표본 조건을 쓰며 account-cohort 판정은 없다. **이것은 저장소 정의이며 실제 DB 적용/현재 정의를 확인한 결과가 아니다.**
+3. 운영 중 호출 경로가 있는 `loadEffectSignals` → `learning_first_attempts` → `computeSignals/isEligible`는 userId를 전달하지만 cohort 판정은 하지 않는다. 비합성·독립·도움/해설/시각 및 과제/세션/내용 해시 결속은 검사한다. 따라서 일반 메일의 내부 계정이 synthetic=false이고 나머지 자격 조건을 만족하면 이 함수 입력에서는 계정 유형으로 제외되지 않는다. 실제로 그런 행이 존재하거나 실제 효과가 오판됐다는 증거는 없다.
+4. `listApplications`의 시도 집계는 application_id/synthetic만 읽어 비합성을 센다. 이는 계정이 검증된 외부 학습자라는 증거가 아니다. 이미 완료된 **T-0085**는 비합성·재계산·현재 분석의 표시 의미를 교정했으므로 같은 라벨 작업을 반복하지 않는다. 순수 `evaluateProtocol`의 호출은 조사한 apps/scripts TypeScript·JS 범위에서 테스트만 발견됐다. 운영 계산 호출이 연결됐다고 가정하지 않는다.
+
+테스트 소스 검토: `practice-server.test.ts`는 전달받은 synthetic/preview의 writer 상속을, `practice.test.ts`는 synthetic/골격/도움/버전 제외와 프로토콜 계산을, `effect-signals.test.ts`는 synthetic/독립 조건·신호를, paging 테스트는 전량 조회를 확인한다. `synthetic-account.test.ts`는 신뢰된 AI app_metadata와 위조 거부를 검증한다. 그러나 이것들은 관리자 cohort 판정이 Knowledge 로더에 연결됐다는 증거가 아니다. T-0084의 `account-cohort.test.ts` 및 독립 cohort-probe는 KPI·교사 퍼널·영상 등 해당 허용 경로를 다루며 Knowledge 입력까지 검증하지 않는다. 이번에는 해당 제품 테스트를 재실행하지 않았고 새 PASS를 부여하지 않았다.
+
+T-0084 수용 항목 1·2의 공용 분류/관리자 지표와 항목 4·5의 통계·범위 fixture는 기존 수용 증거를 재사용한다. 항목 3의 실제 사용자 지표 lineage·synthetic 제외 요구가 Knowledge 전체 효과 입력까지 충족됐다는 증거는 부족하다. 항목 6과 독립 ACCEPT_WITH_LIMITS는 전체 목표/실제 학습 효과 PASS를 주장하지 않는다는 제한을 유지한다. T-0084의 owner는 final-product, 상태 COMPLETED, db_scope=none이며 **knowledge/**·**api/csat/**·SQL이 금지 경로다. T-0006도 Knowledge 수정이 금지돼 있다. T-0085는 표시 개선만 허용하고 protocol.ts/vnext-server.ts/API·SQL 수정은 금지한다. 수용 문구가 넓다는 이유로 파일 수정 권한을 추론할 수 없다. 앞선 “T-0084 기존 범위에서 보완” 제안은 이 실행 경계에 맞춰 **실행 불가**로 보정한다.
+
+결정된 최소 후속 행동: 기존 final-product owner의 T-0084 항목 3과 증거 공백을 연결하되 완료 TASK를 재개하거나 새 TASK를 만들지 않는다. 제품 보완을 진행하려면 공식 계약에서 정확한 Knowledge 읽기 경로·회귀 테스트 경로의 범위를 먼저 개정하고 제품 수정 권한을 받아야 한다. 후보는 현재 `effect-signals-server`/`vnext-server` 읽기 입력에서 기존 서버 cohort를 재사용해 계정별 포함/제외/UNKNOWN을 보장하는 최소 변경이며, 기존 synthetic·G2·프로토콜·표시 규칙은 유지한다. 완료 조건은 external/internal/unknown × synthetic × 조회 실패 fixture에서 계정 lineage·분자/분모·fail-closed를 검증하는 것이다. 실제 오염/배포된 SQL까지 판정하려면 data-contract 담당의 명시적 SELECT 전용 DB/Auth 범위와 개인정보 최소화 계약이 별도로 필요하다. 현 단계의 소스 공백 확인에는 실 DB 조회가 필요하지 않으며, 미실행 상태로 남긴다. 검증할 원본은 위 소스·기존 T-0084 수용 항목·AC1의 lineage/권한 기준이고, 보호 경로 계약이 없으면 실행은 BLOCKED다. 기존 KPI·T-0085 표시 수정은 중복 제안에서 제외한다.
+
+CRLF/LF 증거는 원본을 바꾸지 않고 기존 4B 검증 기록을 재사용한다. 정규화는 UTF-8 디코딩 후 **CRLF만 LF로 치환**하며 BOM·공백·키 순서 등은 바꾸지 않는다. 아래 네 건만 해당 변환으로 VFC 해시와 일치했다. 다른 내용 차이에 일반화하지 않는다.
+
+| T-0084 근거 | 현재 원본 SHA-256 | LF 정규화 SHA-256 = 기존 VFC 해시 |
+|---|---|---|
+| R3-E03 | dff69f75f86739a4146e3d1e6c53096c1b8eccfde24f8b92b72ca292a602cf49 | 1aa2c79d3e4ca573118311565ccdbbdd253b534f10d224de0d09cf871ea267ed |
+| R3-E04 | d9f5241e79b51552fe050f75136ba5efa3f8c246bdbc65e5b49560a6d14f59fb | 38575e79cd8beca66f634c02b86977b56fa27b9806052a17988a30b954e597b9 |
+| R3-E05 | 61959fc9e846ef5497c62f3a6d45ab2b8fa7600b7d887f4a05365b2c0c555d45 | 0e2c610e939744f129d5434199a7b6874acdac1cb9a61f570dd23f2f4f4dc944 |
+| R3-E06 | a7f268d56b42de8da4088021be2ebc1f096be756a45296be2c6c66fa28d04502 | 250fa7bca46e6bbd5a4a7ffdd2cd114cf2f48839a14df8c24837ac96610038e7 |
+
+Lead 출력 계약은 바꾸지 않았다. 앞으로 보낼 요청에는 summary 2,000 UTF-16 code units, facts 50건, unknown 20×500 제한과 단일 commit SHA/null을 명시한다. 복수 커밋은 기존 facts의 같은 TASK 별도 항목 또는 별도 Git evidence_refs를 사용한다. 새 commits 배열 필드는 도입하지 않는다. 수집기는 SUMMARY_LIMIT_EXCEEDED와 SINGLE_COMMIT_REQUIRED를 따로 진단하며 원문을 보완하지 않는다. 기존 2,091자·두 SHA 문자열 FAIL은 그대로다. 형식 정상화는 의미·권한·수용 검증과 별도다. 새 원문 보존·재시작 및 호환 형식 검사를 포함해 VUDA 141/141 PASS다. 조사한 소스·테스트·SQL 15개 해시와 실행 불가 판정을 기존 VUDA 요청의 별도 검토 기록에 보존했고, 기존 응답·메시지 해시·명령 수·API 사용량은 유지했다.
+
 ## 4B 준비: T-0006 AC1 근거 질의 1건
 
 기존 `prepareLeadStatus`에 고정된 `T0006_AC1_PARTIAL` 조회 범위를 추가했다. 새 전송 어댑터·intent·실행 권한은 만들지 않았다. COMPLETED인 T-0006을 재개하는 handoff가 아니라 기존 공식 담당자에게 보내는 읽기 전용 근거 질문이다. TASK 계약·owner·session·생존 프로세스와 Lead PID 결속을 준비·승인·전송 직전에 검증한다. 질문·메시지 해시는 기존 1회 승인 계약에 포함되며 같은 주제의 전송 시도가 있으면 새 ID로도 반복 전송하지 않는다. 승인 전에는 AWAITING_APPROVAL·sendAttempts=0이다.

@@ -10,6 +10,23 @@ const goalChange = /목표.*변경|교육.*철학|사업.*방향|고위험.*예�
 const terminal = new Set(['COMPLETED', 'CANCELLED', 'FAILED'])
 const intents = ['analyze', 'prioritize', 'pause', 'resume', 'next', 'review']
 
+/** Wire-shape failures stay separate from factual/semantic acceptance. Never repair a received reply. */
+export function leadResponseIssues(response) {
+  const issues = []
+  if (typeof response?.summary !== 'string') issues.push({ code: 'SUMMARY_REQUIRED', field: 'summary' })
+  else {
+    if (response.summary.length > 2000) issues.push({ code: 'SUMMARY_LIMIT_EXCEEDED', field: 'summary', actual: response.summary.length, max: 2000 })
+    if (sensitive.test(response.summary)) issues.push({ code: 'SENSITIVE_SUMMARY', field: 'summary' })
+  }
+  if (!Array.isArray(response?.facts) || response.facts.length > 50) issues.push({ code: 'FACTS_ARRAY_INVALID', field: 'facts' })
+  else response.facts.forEach((f, i) => {
+    if (!f || typeof f !== 'object' || !/^T-\d+$/.test(f.task_id || '') || typeof f.status !== 'string' || sensitive.test(f.status)) issues.push({ code: 'FACT_INVALID', field: `facts[${i}]` })
+    else if (f.commit != null && (typeof f.commit !== 'string' || !/^[a-f0-9]{7,40}$/.test(f.commit))) issues.push({ code: 'SINGLE_COMMIT_REQUIRED', field: `facts[${i}].commit` })
+  })
+  if (!Array.isArray(response?.unknown) || response.unknown.length > 20 || response.unknown.some(s => typeof s !== 'string' || s.length > 500 || sensitive.test(s))) issues.push({ code: 'UNKNOWN_ARRAY_INVALID', field: 'unknown' })
+  return issues
+}
+
 /** Claim validation is separate from transport/lifecycle state and never grants execution authority. */
 export function judgeLeadAnswer(response, protocolVerified, snapshot) {
   const defects = protocolVerified ? [] : ['RESULT_MARKER_MISSING']
@@ -265,6 +282,7 @@ export function createCore({ store, evidence, now, transport = null, interpreter
           `Request ID: ${requestId}`,
           'First reply with a JSON ACK line: ' + JSON.stringify({ request_id: requestId, lead_uuid: binding.session, status: 'ACK' }),
           'Then reply with a JSON RESULT line using the same request_id and lead_uuid, a brief summary, facts as [{task_id,status,commit}], and unknown as an array.',
+          'Wire limits: summary <= 2000 UTF-16 code units, facts <= 50, unknown <= 20 strings of <= 500 code units. Keep summary short and put missing proof in unknown. Each commit is one 7-40 character lowercase hexadecimal SHA or null. For multiple commits, use separate fact entries (same task_id allowed) or separate Git:<SHA> evidence_refs; never concatenate SHAs or add a new commits field. Omitting a commit does not verify integration.',
           'The RESULT object must include status:"RESULT", evidence_origin:"independent"|"checkpoint"|"unknown", and evidence_refs:["VFC:<task_id>","Git:<full HEAD>"]. Use canonical task statuses. Set evidence_origin to checkpoint if you only repeat supplied facts; list missing verification in unknown. Claimed references alone do not prove lookup.',
           'Use existing context or read-only VFC/Git evidence. Do not change code, Git, VFC or DB; do not run QA, deploy, create/continue tasks, change permissions or contact Root.',
           'Focus on these existing assigned tasks; do not start them: ' + JSON.stringify(snapshot.tasks.filter(task => task.session === binding.session && task.owner === binding.owner && (!focus || task.id === 'T-0006')).map(task => ({ task_id: task.id, status: task.status, contract: task.contract }))),
@@ -484,13 +502,10 @@ export function createCore({ store, evidence, now, transport = null, interpreter
             const reply = observed.result || observed.unverifiedReply
             if (command.intent === 'lead_status' && observed.ack && reply) {
               const response = reply.value
-              const facts = response.facts
+              const issues = leadResponseIssues(response)
               command.evidence.result = { source: reply.source, turnId: reply.turnId, itemId: reply.itemId, protocolVerified: !!observed.result }
-              if (typeof response.summary !== 'string' || response.summary.length > 2000 || sensitive.test(response.summary) || !Array.isArray(facts) || facts.length > 50 ||
-                  facts.some(f => !f || typeof f !== 'object' || !/^T-\d+$/.test(f.task_id || '') || typeof f.status !== 'string' || sensitive.test(f.status) ||
-                    (f.commit != null && (typeof f.commit !== 'string' || !/^[a-f0-9]{7,40}$/.test(f.commit)))) ||
-                  !Array.isArray(response.unknown) || response.unknown.length > 20 || response.unknown.some(s => typeof s !== 'string' || s.length > 500 || sensitive.test(s))) {
-                command.validation = { state: 'ANSWERED_UNVERIFIED', defects: ['LEAD_RESPONSE_INVALID', ...(!observed.result ? ['RESULT_MARKER_MISSING'] : [])], leadLookup: 'UNPROVEN' }
+              if (issues.length) {
+                command.validation = { state: 'ANSWERED_UNVERIFIED', defects: ['LEAD_RESPONSE_INVALID', ...(!observed.result ? ['RESULT_MARKER_MISSING'] : [])], issues, leadLookup: 'UNPROVEN' }
                 command.response = { summary: 'Lead 답변 형식이 유효하지 않습니다.', unknown: ['원문 항목과 형식 결함을 확인해야 합니다.'],
                   rawText: reply.rawText && !sensitive.test(reply.rawText) ? reply.rawText : null, rawDigest: reply.rawText ? messageDigest(reply.rawText) : null }
                 step(command, 'ANSWERED_UNVERIFIED', { reason: 'LEAD_RESPONSE_INVALID' })
