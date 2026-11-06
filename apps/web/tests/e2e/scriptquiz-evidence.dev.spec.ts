@@ -450,6 +450,20 @@ test('T0195 offline verdict rejects skip, exit-zero without evidence, incomplete
   expect(evaluateT0195BookUiVerdict('passed', { ...valid, phase: 'COMPLETE' }).code === 'FINAL_PHASE_MISSING').toBe(true)
   expect(evaluateT0195BookUiVerdict('passed', { ...valid, selectedScenarioExecuted: 'UNKNOWN' }).code === 'SAFE_EVIDENCE_INVALID').toBe(true)
   expect(evaluateT0195BookUiVerdict('passed', { ...valid, evidenceComplete: 'UNKNOWN' }).code === 'SAFE_EVIDENCE_INVALID').toBe(true)
+  const unknownRequiredBooleans: unknown[] = [
+    { ...valid, bookRsc: { ...valid.bookRsc, bookUrlObserved: 'UNKNOWN' } },
+    { ...valid, bookRsc: { ...valid.bookRsc, responseObserved: 'UNKNOWN' } },
+    { ...valid, bookRsc: { ...valid.bookRsc, bodyRead: 'UNKNOWN' } },
+    { ...valid, bookRsc: { ...valid.bookRsc, leakPredicateCompleted: 'UNKNOWN' } },
+    { ...valid, bookRsc: { ...valid.bookRsc, screenReady: 'UNKNOWN' } },
+    { ...valid, bookRsc: { ...valid.bookRsc, bodyReadFailed: 'UNKNOWN' } },
+  ]
+  const withoutBodyReadFailed = structuredClone(valid) as unknown as { bookRsc: Record<string, unknown> }
+  delete withoutBodyReadFailed.bookRsc.bodyReadFailed
+  unknownRequiredBooleans.push(withoutBodyReadFailed)
+  for (const malformed of unknownRequiredBooleans) {
+    expect(evaluateT0195BookUiVerdict('passed', malformed).code === 'SAFE_EVIDENCE_INVALID').toBe(true)
+  }
   const missingStage = Object.fromEntries(Object.entries(valid.stages).filter(([key]) => key !== 'feedback'))
   expect(evaluateT0195BookUiVerdict('passed', { ...valid, stages: missingStage }).code === 'STAGE_INCOMPLETE').toBe(true)
   expect(evaluateT0195BookUiVerdict('passed', { ...valid, stages: { ...valid.stages, feedback: 'UNKNOWN' } }).code === 'STAGE_INCOMPLETE').toBe(true)
