@@ -89,8 +89,10 @@ export function usePairFlipSession({ level, mode, pairs, onComplete, paused = fa
   }, [preparationBlocked])
 
   // ── 타이머 ───────────────────────────────────────────────────
+  // 카드 선택·정오 피드백 전환은 같은 판의 시간이다 — 단계마다 1초를 새로 시작하지 않는다.
+  const sessionEnded = session.phase === 'won' || session.phase === 'lost'
   useEffect(() => {
-    if (session.phase === 'won' || session.phase === 'lost') return
+    if (sessionEnded) return
     if (preparationBlocked || paused) return
     const interval = setInterval(() => {
       setRemainingTime((t) => {
@@ -108,7 +110,7 @@ export function usePairFlipSession({ level, mode, pairs, onComplete, paused = fa
       })
     }, 1000)
     return () => clearInterval(interval)
-  }, [session.phase, paused, preparationBlocked])
+  }, [sessionEnded, paused, preparationBlocked])
 
   // ── 종료 시 onComplete 호출 ───────────────────────────────────
   useEffect(() => {
