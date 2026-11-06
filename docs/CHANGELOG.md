@@ -1,4 +1,5 @@
 # CHANGELOG
+- feat(textbook): add recall practice from prepared preview-unit vocabulary.
 - feat(flashcard): reveal the current card's example and translation after difficult-word recall.
 - fix(library): recover book vocabulary toggles and preview reads after failure.
 - fix(practice): consume grading and next-item transitions once.
