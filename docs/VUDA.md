@@ -188,6 +188,16 @@ usage 자체와 각 토큰은 MISSING/NULL/ZERO/VALUE/INVALID로 구분한다. �
 
 두 상한과 strict Structured Outputs는 공식 지원 범위다. [reasoning 문서](https://developers.openai.com/api/docs/guides/reasoning)에 따라 출력 상한은 비가시적 추론·형식 토큰도 포함하므로 B는 완료 여유를 늘리지만 실제 성공이나 판단 품질 향상을 입증하지 않는다. 두 후보 모두 low이므로 effort 변경에 의한 상대 품질 저하는 없으나 복잡한 판단의 정확성을 보장하지 않는다. 기본값은 A이며 B는 명시적 새 승인 후에만 선택한다. 이전 승인은 모두 소진됐다. 새 1회 호출은 입력·단가·일/월 기존 예약액·$0.10 한도를 다시 확인하고 재시도 없이 수행해야 한다. 12시간 TTL에서 B는 한도 초과로 거부한다.
 
+### 실제 재검증 및 공식 지원 대기
+
+2026-11-06 마지막 승인 호출 `VUDA-GPT-T0012-FINAL-20261106-04`은 HTTP 200이지만 `incomplete/max_output_tokens`, 원본 `output=[]`, 모든 사용량 항목 명시적 0이었다. Response ID는 `resp_07f89e042921ba83016aedd519fda487d28795831287f20c38`, HTTP Request ID는 `req_166c585c6a7346b8afe0392aced9862f`다. 요청 준비 기록은 UTC 13:24:39.747 / KST 22:24:39.747, 응답 수신은 UTC 13:24:44.478 / KST 22:24:44.478이다. API_PASS/PERSIST_PASS만 PASS이며 FORMAT_PASS/GROUNDING_PASS는 NOT_RUN, 자문은 UNKNOWN·E2E BLOCKED다. 수신 HTTP 본문의 SHA-256은 `d0df77ce47a38cc8588ffc26533d155c26a0abe850aac98641cf6813a04574b0`이며 원본 보존 기록을 대체하거나 수정하지 않는다.
+
+지원 문의의 대상은 `POST https://api.openai.com/v1/responses`다. 실행 환경은 Windows (`win32`, OS release `10.0.26300`, x64), Node.js `v24.22.2` 내장 fetch / Undici `7.30.1`이며 OpenAI SDK는 사용하지 않았다. 요청과 반환값 모두 gpt-6.1-sol, effort=low, 출력 4,096, TTL=30m, service_tier=default이고 반환 reasoning.mode는 standard다. 12시간 캐시 쓰기 반환 토큰도 0이지만 실제 청구액은 UNKNOWN이다. 이번 예약 $0.076765와 이전 예약 $0.155749는 별도 기록했으며 누적 예약은 $0.232514다. 1회 승인은 소진됐고 동일 설정 재호출·자동 재시도·모델 전환을 허용하지 않는다. 지원 회신 후 원인·청구·해결안을 검토하고 필요한 최소 재검증을 별도 승인 대상으로 제시한다.
+
+API 조직 ID와 프로젝트 ID는 로컬 설정과 보존 응답에서 확인되지 않아 UNKNOWN이다. API 키로 추정하거나 별도 API 조회하지 않는다. 제출자가 실제 사용한 API 조직·프로젝트를 Platform 설정에서 확인해 지원 문의에 추가해야 하며 키·인증 헤더·내부 업무 본문은 보내지 않는다. [공식 지원 안내](https://help.openai.com/en/articles/6614161-how-can-i-contact-support)에 따라 Help Center 우측 하단 채팅에서 문의할 수 있다. 준비 자료의 외부 제출은 별도 승인 전 수행하지 않는다. 접수번호는 아직 없으며, 전달받으면 기존 apiVerifications의 해당 requestId에 있는 support.supportCaseId와 연결한다. 새 이슈 관리 시스템은 만들지 않는다.
+
+GPT 자문 BLOCKED는 선택적 자문 경로에 한정한다. 기존 규칙 기반 VFC/Git 조회·Lead 연결·승인 경계는 유지한다. 지원 대기 때문에 전체 제품 개발을 중단하거나 이미 승인된 업무를 새로 승인받게 하지 않으며, 소진된 전송·API 승인을 재사용하지 않는다.
+
 ### 2,048토큰 내 compact-v2 자문
 
 2차 실제 호출 `VUDA-GPT-T0012-RECHECK-20261106-02`은 API_PASS/PERSIST_PASS, FORMAT_PASS=FAIL, GROUNDING_PASS=NOT_RUN, ADVICE_VERIFIED=NOT_ACCEPTED였다. 입력 3,883·출력 2,048·추론 0토큰, 추정 $0.030186(청구 실액 UNKNOWN)이다. status=incomplete, incomplete_reason=max_output_tokens이며 근거 실패로 분류하지 않는다. 보존된 4,556자 원문은 SHA-256 `fd78761f8d85e5a19992a8baab0f85775ae9087091245528f49ea13b543b0bbb`로 유지한다. 긴 grounds/unknowns/executionForbiddenWhen과 반복 메타데이터 뒤 9번째 주장 도중 끊겼고 기존 스키마는 최대 20개를 허용했다. 원문을 닫거나 복구해 정상 JSON으로 만들지 않는다.
