@@ -1,4 +1,5 @@
 # CHANGELOG
+- docs(vuda): preserve Terra's one-shot substantive judgment, frozen six-part evaluation and restart evidence; leave action quality UNKNOWN and stage four unaccepted.
 - feat(vuda): preserve five-field delegate judgments with substantive read-only analysis, protocol and temporal evidence, and independently frozen quality criteria.
 - docs(vuda): accept Terra's corrected structured-response stage with separate claim checks, preserve overall UNKNOWN advice and prepare the real development-judgment evaluation.
 - fix(vuda): remove wire-only length constraints, statically verify strict compact schemas and refresh request-specific evidence enums while preserving local validation.

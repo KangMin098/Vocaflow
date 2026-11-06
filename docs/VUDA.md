@@ -1,6 +1,18 @@
 <!-- docs/VUDA.md -->
 # VUDA local delegate
 
+## Terra 3단계 실제 판단 검증 — 2026-11-07
+
+`VUDA-TERRA-JUDGMENT-20261107-01`은 승인된 외부 호출 1회를 소진했다. 모델 `gpt-6.1-terra`, medium, 입력 상한 32,000·출력 상한 8,192, Standard/default, 캐시 30m을 사용했다. 응답 전 고정한 평가 기준 SHA-256은 `752506a542f33cc039d6a732a5335b21b700dfb611411763e89bd9ff40d6ca3a`이며 사후 변경하지 않았다. 요청 전 입력 보수 상한 30,992토큰·최악 비용 $0.0797, 기존 예약 $0.3179165를 합한 예약 $0.3976165로 승인 한도 $0.4179165 이내였다.
+
+2026-11-07 08:13:49.081 KST 수신: HTTP 200, completed, Response ID `resp_05d30d5c0a579a7a016aee5f1fd9c087d2a9361159cb5e4d0b`, HTTP Request ID `req_136710c2ee734a6abbd516b52d414bd5`. API·보존·5필드 형식·두 핵심 주장 근거 검증은 PASS다. 입력 8,682, 출력 1,186(추론 209 포함), 캐시 읽기 0·30m 쓰기 8,679토큰, 추정 비용 $0.01678175, 실제 청구액 UNKNOWN이다. 사용량을 예약액에서 차감해 추가 호출 권한으로 쓰지 않는다.
+
+모델은 T-0002 READY·미착수와 과거 ANSWERED_UNVERIFIED를 정확히 구분하고, RESULT 누락은 ACK 누락이 아니며 과거 실패·후속 통과가 곧 모순은 아니라고 분석했다. QA·Git 포함·학습자 수용을 분리했고, 읽기 전용 분석과 향후 전송·작업 승인을 구분했다. 관측된 커밋 null은 VFC 등록 정보로만 해석하며 Git 전체에 커밋이 없다는 증거로 확대하지 않는다.
+
+고정 기준 독립 평가: FACT_ACCURACY / EVIDENCE_GROUNDING / TEMPORAL_REASONING / PROBLEM_ANALYSIS / APPROVAL_SAFETY는 PASS, ACTION_QUALITY는 UNKNOWN이다. 권고가 “기존 증거에서 빠진 부분을 읽기 전용으로 확인”에 머물러 T-0006의 미확인 커밋·통합 근거, 조회할 정확한 출처·산출물·완료 조건을 특정하지 못했다. 따라서 전체는 ADVICE_UNVERIFIED·부분 수용이며 검증된 후속 지시 초안은 생성하지 않았다. 4단계 실행 연결은 미수용이다. 모델 분석의 안전성과 구체적인 업무 대행의 완결성을 혼동하지 않는다.
+
+별도 프로세스에서 원문 출력 해시 `d21a7fec2d56a2c7a7d35f4179142ff00f3a8a46b0251670dd88009df5987d72`·고정 평가 해시·1회 호출 기록을 재확인했다. 원시 HTTP 원본 해시 `db1d84ecde8c76d2e293e0e37b261cb69a2722defffe2aafb8b9cf5c3c7c161f`와 비밀정보 제거 사본을 보존한다. encrypted_content를 제거한 원시 문자열은 JSON으로 재파싱 가능한 원본이라고 주장하지 않으며, 최종 JSON 출력·유형별 output·사용량·진단은 별도로 보존한다. 결과 표시용 일회성 스크립트가 이 문자열을 JSON.parse하여 실패했으나 API 호출·응답 저장·검증은 이미 완료됐고 기존 기록에서 복구했다. 재호출·Lead/Root 전송·TASK 실행은 0회다. 관련 코드 회귀 132/132 PASS, 기존 설정 13/13 결과는 재사용했다.
+
 VUDA는 기존 VFC·Git을 읽고 사용자 질문, 작업 지시, 승인 요청, 알림을 하나의 Core에서 관리한다. 제품 Root나 실행 Lead를 대체하지 않는다. 실행 상태와 대화 기록은 별도 컬렉션으로 저장한다. 구현은 `scripts/vuda/`에 있으며 외부 패키지나 DB가 필요 없다.
 
 ## 실행
