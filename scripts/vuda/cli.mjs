@@ -1,0 +1,81 @@
+// scripts/vuda/cli.mjs
+import path from 'node:path'
+import os from 'node:os'
+import { fileURLToPath } from 'node:url'
+import { createInterface } from 'node:readline'
+import { createStore } from './store.mjs'
+import { createEvidence } from './evidence.mjs'
+import { createCore } from './core.mjs'
+import { createCodexTransport } from './codex.mjs'
+import { handleInput, render, createTelegram, handleMcp } from './adapters.mjs'
+import { createInterpreter } from './interpreter.mjs'
+
+const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
+const controlRoot = process.env.VUDA_CONTROL_ROOT || 'D:/workspace/Vocaflow-AI-Control'
+const now = () => new Date().toISOString()
+const store = createStore(process.env.VUDA_STATE_DIR || path.join(os.homedir(), '.vocaflow', 'vuda'))
+const evidence = createEvidence({ controlRoot, repoRoot, now })
+// The OS account is the local identity. Remote adapters require an explicit mapping to it.
+const principal = `local:${os.userInfo().username}`
+const actor = { principal, role: 'approver', channel: 'local' }
+let transport = null
+if (process.env.VUDA_CODEX_BIN) transport = await createCodexTransport({ controlRoot, repoRoot, executable: process.env.VUDA_CODEX_BIN })
+let interpreter = null
+if (process.env.VUDA_API_ENABLED === '1') interpreter = createInterpreter({ store, now, config: {
+  apiKey: process.env.OPENAI_API_KEY, model: process.env.VUDA_MODEL,
+  dailyUsd: Number(process.env.VUDA_API_DAILY_USD), monthlyUsd: Number(process.env.VUDA_API_MONTHLY_USD),
+  inputPerMillion: Number(process.env.VUDA_API_INPUT_PER_MILLION), outputPerMillion: Number(process.env.VUDA_API_OUTPUT_PER_MILLION),
+} })
+const core = createCore({ store, evidence, now, transport, interpreter })
+const [mode = 'chat', ...words] = process.argv.slice(2)
+const reportError = error => ({ error: error.code || 'REQUEST_FAILED' })
+try {
+  if (mode === 'ask') console.log(render(await handleInput(core, actor, words.join(' '))))
+  else if (mode === 'poll') console.log(render(await core.poll(actor)))
+  else if (mode === 'chat') {
+    console.log('VUDA · 로컬 대화. /poll 알림 · /command ID · /decide JSON · /exit 종료')
+    const input = createInterface({ input: process.stdin, output: process.stdout, terminal: process.stdin.isTTY })
+    let busy = false
+    const timer = setInterval(async () => {
+      if (busy) return
+      busy = true
+      try {
+        for (const item of await core.poll(actor)) {
+          console.log(`\nVUDA → ${render([item])}`)
+          core.acknowledgeNotice(actor, item.id)
+        }
+      } catch (error) { console.error(JSON.stringify(reportError(error))) }
+      finally { busy = false }
+    }, 15000)
+    try {
+      for await (const line of input) {
+        if (line.trim() === '/exit') break
+        if (!line.trim()) continue
+        try { console.log(render(await handleInput(core, actor, line))) } catch (error) { console.error(JSON.stringify(reportError(error))) }
+      }
+    } finally { clearInterval(timer); input.close() }
+  } else if (mode === 'telegram') {
+    const adapter = createTelegram({ core, store, config: { token: process.env.TELEGRAM_BOT_TOKEN,
+      userId: process.env.VUDA_TELEGRAM_USER_ID, chatId: process.env.VUDA_TELEGRAM_CHAT_ID,
+      principal: process.env.VUDA_TELEGRAM_PRINCIPAL === principal ? principal : null } })
+    for (;;) await adapter.tick()
+  } else if (mode === 'mcp') {
+    const input = createInterface({ input: process.stdin })
+    const remoteActor = { principal, role: 'operator', channel: 'mcp' }
+    for await (const line of input) {
+      let request
+      try {
+        if (line.length > 16384) throw new Error('too large')
+        request = JSON.parse(line)
+        if (request.id === undefined) continue
+        const result = await handleMcp(core, remoteActor, request)
+        console.log(JSON.stringify({ jsonrpc: '2.0', id: request.id, result }))
+      } catch (error) {
+        console.log(JSON.stringify({ jsonrpc: '2.0', id: request?.id ?? null, error: { code: -32603, message: error.code || 'INVALID_REQUEST' } }))
+      }
+    }
+  } else throw Object.assign(new Error(), { code: 'UNKNOWN_MODE' })
+} catch (error) {
+  console.error(JSON.stringify(reportError(error)))
+  process.exitCode = 1
+} finally { transport?.close() }

@@ -1,4 +1,5 @@
 # CHANGELOG
+- feat(vuda): add a shared local conversation core, evidence-bound instructions, approval records, and Telegram/stdio MCP adapters; live Agent and remote-channel acceptance remains blocked.
 - fix(library): return current-chapter vocabulary to its source sentence.
 - feat(textbook): add recall practice from prepared preview-unit vocabulary.
 - feat(flashcard): reveal the current card's example and translation after difficult-word recall.

@@ -1,0 +1,48 @@
+// scripts/vuda/evidence.mjs
+import fs from 'node:fs'
+import path from 'node:path'
+import crypto from 'node:crypto'
+import { execFileSync } from 'node:child_process'
+import { failure } from './store.mjs'
+
+export const hash = value => crypto.createHash('sha256').update(JSON.stringify(value)).digest('hex')
+const alive = pid => {
+  if (!Number.isSafeInteger(pid) || pid < 1) return false
+  try { process.kill(pid, 0); return true } catch { return false }
+}
+export function createEvidence({ controlRoot, repoRoot, now }) {
+  const read = name => JSON.parse(fs.readFileSync(path.join(controlRoot, name), 'utf8').replace(/^\uFEFF/, ''))
+  const git = args => execFileSync('git', ['-C', repoRoot, ...args], { encoding: 'utf8', timeout: 10000, maxBuffer: 16 * 1024 * 1024, windowsHide: true, stdio: ['ignore', 'pipe', 'ignore'] }).trim()
+  return () => {
+    // Missing or malformed authority is an error, never an empty/healthy queue.
+    const queue = read('state/TASK_QUEUE.json')
+    const owners = read('state/OWNERSHIP_REGISTRY.json').owners
+    const policy = read('config/dev-mode.json').development_policy
+    if (!Array.isArray(queue.tasks) || !owners || !policy?.version) throw failure('AUTHORITY_UNREADABLE')
+    const head = git(['rev-parse', 'HEAD'])
+    const ancestors = new Set(git(['rev-list', head]).split('\n'))
+    const observedAt = now()
+    const localDay = new Date(Date.parse(observedAt) + 9 * 3600000).toISOString().slice(0, 10)
+    const today = git(['log', head, '--first-parent', `--since=${localDay}T00:00:00+09:00`, '--format=%H%x09%s']).split('\n').filter(Boolean).map(line => {
+      const tab = line.indexOf('\t')
+      return { commit: line.slice(0, tab), subject: line.slice(tab + 1) }
+    })
+    const tasks = queue.tasks.map(task => {
+      const session = owners[task.owner_id]?.current_session
+      const commit = task.verified_commit
+      const integrated = /^[0-9a-f]{40}$/.test(commit || '') && ancestors.has(commit)
+      const contract = { task_id: task.task_id, goal_id: task.goal_id, owner_id: task.owner_id, allowed_paths: task.allowed_paths,
+        forbidden_paths: task.forbidden_paths, acceptance: task.acceptance, db_scope: task.db_scope,
+        approval_required: task.approval_required, depends_on: task.depends_on }
+      return { id: task.task_id, title: task.title, owner: task.owner_id, status: task.status, contract: hash(contract),
+        approvalRequired: task.approval_required !== false, dependencies: task.depends_on || [],
+        session: session?.session_id || session?.label || null, agent: session?.agent || null,
+        processLive: alive(session?.pid), started: !!task.run?.started_at && alive(task.run?.pid),
+        ack: !!task.dispatch?.accepted_at, commit: commit || null, integrated,
+        blocker: task.blocker?.reason ? 'VFC_BLOCKER_RECORDED' : null,
+        evidenceCount: Array.isArray(task.evidence) ? task.evidence.length : 0 }
+    })
+    return { at: observedAt, head, policy: policy.version, tasks, today, sources: ['VFC TASK_QUEUE', 'VFC OWNERSHIP_REGISTRY', 'Git HEAD/rev-list/log'],
+      unknown: ['프로세스 생존은 Agent 작업 수행의 증거가 아닙니다.', 'QA 상세 원인은 해당 검증 원문 확인이 필요합니다.'] }
+  }
+}
