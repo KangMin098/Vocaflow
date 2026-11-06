@@ -16,6 +16,7 @@ import { readReceipt, receiptCommand, assertNotTicketLocation } from './receipt.
 import { receiptIntegrity } from './integrity.mjs'
 import { createReadOnlyConversation } from './conversation.mjs'
 import { createAdviser, createAdviceContext } from './adviser.mjs'
+import { readAdviceDiagnostic } from './advice-diagnostics.mjs'
 
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 const controlRoot = process.env.VUDA_CONTROL_ROOT || 'D:/workspace/Vocaflow-AI-Control'
@@ -51,10 +52,10 @@ const targetConfig = process.env.VUDA_LEAD_UUID || importedReceipt ? {
   sessionId: process.env.VUDA_LEAD_UUID || importedReceipt?.target,
   codeHome: process.env.VUDA_CODEX_HOME || importedReceipt?.codeHome,
 } : null
-const localHistory = targetConfig?.codeHome ? await createLocalHistory({ codeHome: targetConfig.codeHome }) : null
-if (process.env.VUDA_CODEX_BIN || localHistory) transport = await createCodexTransport({ controlRoot, repoRoot,
+const localHistory = mode !== 'advice-inspect' && targetConfig?.codeHome ? await createLocalHistory({ codeHome: targetConfig.codeHome }) : null
+if (mode !== 'advice-inspect' && (process.env.VUDA_CODEX_BIN || localHistory)) transport = await createCodexTransport({ controlRoot, repoRoot,
   executable: process.env.VUDA_CODEX_BIN || null, binding, targetConfig, localHistory, store, now })
-const { interpreter, apiStatus, responseClient } = mode === 'collect-receipt'
+const { interpreter, apiStatus, responseClient } = ['collect-receipt', 'advice-inspect'].includes(mode)
   ? { interpreter: null, apiStatus: { state: 'DISABLED' } } : configureInterpreter({ store, now })
 const core = readOnlyReceipt ? null : createCore({ store, evidence, now, transport, interpreter, apiStatus,
   readOnlyConversation: createReadOnlyConversation({ repoRoot, evidence }) })
@@ -75,6 +76,10 @@ try {
       await core.poll(actor, { commandId: importedReceipt.requestId })
       console.log(render({ kind: 'lead_collection', command: core.command(actor, importedReceipt.requestId) }))
     }
+  }
+  else if (mode === 'advice-inspect') {
+    if (words.length !== 1) throw Object.assign(new Error(), { code: 'ADVICE_ARGUMENTS_INVALID' })
+    console.log(JSON.stringify(readAdviceDiagnostic({ store, actor, requestId: words[0], now })))
   }
   else if (mode === 'advise') console.log(render(await core.advise(actor, words.length
     ? { taskId: words[0], text: words.slice(1).filter(w => w !== '--preview').join(' '), preview: words.includes('--preview') }

@@ -7,8 +7,10 @@ export function createResponseClient({ store, now, config, fetcher = fetch }) {
   const { apiKey, model, dailyUsd, monthlyUsd, inputPerMillion, outputPerMillion, cachedInputPerMillion = inputPerMillion } = config
   if (!apiKey || !model || ![dailyUsd, monthlyUsd, inputPerMillion, outputPerMillion].every(n => Number.isFinite(n) && n > 0)) throw failure('API_BUDGET_NOT_CONFIGURED')
   if (!Number.isFinite(cachedInputPerMillion) || cachedInputPerMillion < 0 || cachedInputPerMillion > inputPerMillion) throw failure('API_PRICE_INVALID')
-  return async ({ input, instructions, format = { type: 'json_object' }, maxOutputTokens = 1024 }) => {
-    const reservation = ((Buffer.byteLength(JSON.stringify({ input, instructions, format })) + 2048) * inputPerMillion + maxOutputTokens * outputPerMillion) / 1e6
+  const cacheWritePerMillion = config.cacheWritePerMillion ?? inputPerMillion * 1.25
+  if (!Number.isFinite(cacheWritePerMillion) || cacheWritePerMillion < 0) throw failure('API_PRICE_INVALID')
+  return async ({ input, instructions, format = { type: 'json_object' }, maxOutputTokens = 1024, onReceived }) => {
+    const reservation = ((Buffer.byteLength(JSON.stringify({ input, instructions, format })) + 2048) * Math.max(inputPerMillion, cacheWritePerMillion) + maxOutputTokens * outputPerMillion) / 1e6
     const at = now()
     const id = randomUUID()
     store.update(state => {
@@ -28,7 +30,16 @@ export function createResponseClient({ store, now, config, fetcher = fetch }) {
       throw failure('API_OUTCOME_UNKNOWN')
     }
     const usage = data.usage
-    const valid = [usage?.input_tokens, usage?.output_tokens].every(n => Number.isSafeInteger(n) && n >= 0)
+    const cached = usage?.input_tokens_details?.cached_tokens ?? 0
+    const writes = usage?.input_tokens_details?.cache_write_tokens ?? 0
+    const valid = [usage?.input_tokens, usage?.output_tokens, cached, writes].every(n => Number.isSafeInteger(n) && n >= 0) && cached + writes <= usage.input_tokens
+    const estimatedUsd = valid ? ((usage.input_tokens - cached - writes) * inputPerMillion + cached * cachedInputPerMillion + writes * cacheWritePerMillion + usage.output_tokens * outputPerMillion) / 1e6 : null
+    const output = (data.output || []).filter(item => item.type === 'message').flatMap(item => item.content || []).filter(part => part.type === 'output_text').map(part => part.text).join('')
+    const receipt = { output, responseId: data.id || null, model: data.model || null, responseStatus: data.status || null,
+      receivedAt: now(), usageId: id, usage: usage || null, estimatedUsd, billingActualUsd: null,
+      priceBasis: { inputPerMillion, outputPerMillion, cachedInputPerMillion, cacheWritePerMillion } }
+    // Durably hand off the response before any status, JSON, reference or semantic validation.
+    if (onReceived) await onReceived(receipt)
     store.update(state => {
       const item = state.usage.find(u => u.id === id)
       item.state = valid ? 'MEASURED' : 'USAGE_UNKNOWN'
@@ -37,17 +48,16 @@ export function createResponseClient({ store, now, config, fetcher = fetch }) {
         item.outputTokens = usage.output_tokens
         item.reasoningTokens = usage.output_tokens_details?.reasoning_tokens ?? null
         item.cachedInputTokens = usage.input_tokens_details?.cached_tokens ?? null
-        const cached = Number.isSafeInteger(item.cachedInputTokens) && item.cachedInputTokens >= 0 && item.cachedInputTokens <= usage.input_tokens ? item.cachedInputTokens : 0
-        item.estimatedUsd = ((usage.input_tokens - cached) * inputPerMillion + cached * cachedInputPerMillion + usage.output_tokens * outputPerMillion) / 1e6
+        item.cacheWriteTokens = writes
+        item.estimatedUsd = estimatedUsd
         item.billingActualUsd = null
-        item.priceBasis = { inputPerMillion, outputPerMillion, cachedInputPerMillion }
+        item.priceBasis = receipt.priceBasis
         // Keep the larger reservation, including when a configured price/model estimate was too small.
         item.reservedUsd = Math.max(item.reservedUsd, item.estimatedUsd)
       }
     })
     if (data.status && data.status !== 'completed') throw failure('API_RESPONSE_INCOMPLETE')
-    const output = (data.output || []).filter(item => item.type === 'message').flatMap(item => item.content || []).filter(part => part.type === 'output_text').map(part => part.text).join('')
-    return { output, responseId: data.id || null, usageId: id }
+    return receipt
   }
 }
 
@@ -83,6 +93,7 @@ export function configureInterpreter({ store, now, env = process.env, fetcher })
       dailyUsd: Number(env.VUDA_API_DAILY_USD), monthlyUsd: Number(env.VUDA_API_MONTHLY_USD),
       inputPerMillion: Number(env.VUDA_API_INPUT_PER_MILLION), outputPerMillion: Number(env.VUDA_API_OUTPUT_PER_MILLION) }
     if (env.VUDA_API_CACHED_INPUT_PER_MILLION) config.cachedInputPerMillion = Number(env.VUDA_API_CACHED_INPUT_PER_MILLION)
+    if (env.VUDA_API_CACHE_WRITE_PER_MILLION) config.cacheWritePerMillion = Number(env.VUDA_API_CACHE_WRITE_PER_MILLION)
     const responseClient = createResponseClient({ store, now, config, ...(fetcher ? { fetcher } : {}) })
     return { responseClient, interpreter: createInterpreter({ responseClient }), apiStatus: { state: 'READY' } }
   } catch (error) { return { interpreter: null, apiStatus: { state: 'BLOCKED', reason: error.code || 'API_NOT_CONFIGURED' } } }

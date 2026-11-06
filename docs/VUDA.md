@@ -151,6 +151,22 @@ MCP는 현재 **로컬 stdio 어댑터**이며 `vuda_ask`, `vuda_command`, `vuda
 
 T-0002 인계의 기존 turn은 완료됐고 실제 최종 회신은 status=blocked다. Lead가 공식 task start에서 BRANCH_MISMATCH(VFC branch=null, 직접 Git 조회는 지정 branch) 거부를 보고했다. VFC는 READY/run=null/증거 없음이다. 정식 ACK는 ACK_PENDING이며 실제 수신·계약 확인·차단 응답과 구별한다. DB 조회·보고서 작성·실행 ID는 없다. 재전송·세션 변경·게이트 우회는 하지 않았다.
 
+### 거부 응답 진단과 Evidence ID 계약
+
+실제 GPT 호출 `VUDA-GPT-T0012-20261106-SINGLE-01`은 `gpt-6.1-sol`, HTTP 200/completed, 입력 2,429·출력 989·추론 0토큰, 캐시 쓰기 2,426토큰이었다. 추정 비용 $0.015961이며 청구 실액은 UNKNOWN이다. Response ID는 `resp_0654fa8a4781996e016aedb91639b887d2a9373fb25768750c`다. 기존 1회 승인은 소진됐으며 추가 호출 권한은 없다. 당시 원문은 validate() 전에 저장되지 않았고 catch가 기본 report만 남겨 유실됐다. 로컬 consultations와 apiVerifications에는 원문이 없으며 정확한 거부 참조는 UNKNOWN이다. 당시 요청은 store:false였고 외부 재조회는 하지 않는다. API PASS와 실제 자문 E2E BLOCKED를 유지한다.
+
+이후 응답 수신→기존 consultations.diagnostic 원자적 저장→JSON 해석→schema 검사→근거 의미 검사→최신 정본 대조→결과 기록 순서다. 클라이언트의 onReceived는 API 완료 상태 검사와 사용량 기록보다 먼저 호출되므로 incomplete 응답도 진단할 수 있다. 실제 모델·상태·Response ID·출력·출력 해시·근거 목록·수신/검증 시각·토큰·추정 비용을 보존한다. JSON, SCHEMA, EVIDENCE, PRIVACY, STORAGE 단계와 실패 코드·필드·claimId·evidenceId·예상/실제 SHA를 구분한다. 원문은 비밀·이메일·IP·로컬 개인 경로를 제거하고 최대 65,536자로 보관하며 redacted/truncated 여부를 표시한다. 원문 수정이 필요한 응답은 실행에 사용하지 않는다. 저장 또는 검증 결과 커밋 실패 시 RESERVED/RECEIVED도 재시작 후 UNKNOWN이며 재호출하지 않는다.
+
+각 근거는 EV-<TASK>-<출처·SHA·버전의 해시>로 식별한다. VFC TASK, Git HEAD/포함 여부, 해시 일치 과거 QA 로그, 목표 정본, 미열람 후속 QA 메타데이터를 구분하고 TASK·출처·SHA·버전·verifiedAt·원자료 observedAt·독립 조회 여부·직접 확인한 typed facts를 저장한다. verifiedAt만 바뀌어도 ID는 유지한다. 후속 QA 메타데이터는 독립 검증으로 쓰지 않는다. 과거 QA의 생성일이 오래됐다는 이유로 지우지는 않으며, 현재 검사에 사용할 근거의 조회 시점 유효성은 30분이다.
+
+기존 strict JSON Schema의 decisionType/grounds/recommendedNextAction/action/targetExecutor/userApprovalRequired/unknowns/executionForbiddenWhen/evidenceRefs를 보존하고 claims를 추가했다. claims는 id/task_id/field/value/evidence_ids/evidence_sha256를 가지며 각 evidence_sha256는 ID와 같은 순서다. 근거 ID는 전달한 집합과 정확히 대조한다. 존재하지 않는 ID, 다른 TASK, 잘못된 SHA, 오래된 조회를 별도 진단한다. task.status/contract/owner/hasRun/started, git.head/commit/integrated, 과거 qa.result/commit/observedAt 등 직접 확인한 필드 값만 SUPPORTED가 될 수 있다. 임의의 자유 서술은 독립 검증으로 승격하지 않는다. 유효한 참조의 내용이 해당 필드를 지지하지 않으면 UNSUPPORTED, 정본 값과 충돌하면 CONTRADICTED, null/빈 근거 또는 판정 불가면 UNKNOWN이다. UNKNOWN 응답은 정상적인 읽기 전용 자문으로 허용하지만, 중요한 typed claims가 모두 SUPPORTED가 아니면 지시 초안 생성·실행 제안 전환을 차단한다. 이미 수신한 결과를 30분 후 다시 표시할 때도 과거 결과로 표시하고 현재 실행용 초안은 차단한다. 어떤 결과도 사용자 승인·공식 수용·전송 권한을 만들지 않는다.
+
+진단은 로컬 OS 사용자 principal과 local approver 채널에만 노출한다. `node scripts/vuda/cli.mjs advice-inspect <Request-ID>`는 API와 Lead transport를 초기화하지 않는다. 기존 원자적 파일 저장(0700 디렉터리/0600 파일, Windows는 기존 사용자 프로필 NTFS ACL 상속)을 재사용하며 새 보안 정책 예외를 만들지 않는다. 원문·컨텍스트·대화 텍스트·근거 페이로드는 30일 보존 후 다음 해당 사용자 조회/자문 시 원자적으로 삭제한다. 만료된 내용은 조회에 노출하지 않으며 삭제 저장에 실패하면 조회도 실패한다. Request ID·principal·입력 해시·메타데이터 tombstone은 중복 유료 호출을 막기 위해 남긴다. 사용량과 기존 소진 승인 기록은 삭제하지 않는다. 키·로컬 비밀 설정은 변경하지 않는다.
+
+캐시 쓰기 토큰은 일반 입력에서 차감해 중복 과금 계산을 막는다. 기본 30분 캐시 쓰기 단가는 일반 입력의 1.25배이며 `VUDA_API_CACHE_WRITE_PER_MILLION`으로 승인된 모델의 정확한 단가를 지정할 수 있다. 예약 비용은 일반/쓰기 단가 중 높은 값을 사용하고 실제 청구액은 null로 유지한다. 이 변경은 추가 호출을 허용하지 않는다.
+
+오프라인 자문 검증 21/21 MOCK PASS, 전체 VUDA 회귀 88/88, 설정 13/13 PASS를 확인한다. 근거 ID·다른 TASK·SHA·시점·내용 불일치·UNKNOWN·JSON/스키마 오류·원문 보존·저장 실패/재시작·개인정보 제거·30일 만료·중복 방지를 포함한다. 테스트의 실제 fetch는 금지하고 모의 fetch만 사용한다. 외부 추가 호출과 Lead 전송은 0회이며 실제 GPT 자문 E2E는 BLOCKED다.
+
 외부 전송은 제한된 사용자 입력과 TASK ID·상태뿐이다. 실행 전 보수적인 비용 예약을 잠금 하에 기록하고 일·월 상한을 넘으면 중단한다. 실패 시 예약을 환불하거나 재시도하지 않는다. 실제 입력·출력·추론·캐시 토큰을 `usage`에 기록하고 설정 단가로 추정 비용을 별도 기록한다. 이는 청구서 실측 금액이 아니며 단가 설정 오류·공급자 요금 변경까지 강제할 수 없다. 출력은 고정된 의도·TASK 제안에만 사용하고 사용자 승인이나 실행 근거로 쓰지 않는다.
 
 ## 로컬 대화에서 수용된 연결 근거 재사용

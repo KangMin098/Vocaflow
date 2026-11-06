@@ -1,5 +1,5 @@
 // scripts/vuda/adviser.test.mjs
-import test from 'node:test'
+import test, { before, after } from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import os from 'node:os'
@@ -10,6 +10,14 @@ import { hash } from './evidence.mjs'
 import { createAdviceContext, createAdviser } from './adviser.mjs'
 import { configureInterpreter } from './interpreter.mjs'
 import { handleInput } from './adapters.mjs'
+import { evidenceRegistry, checkClaims } from './advice-validation.mjs'
+import { readAdviceDiagnostic, diagnosticRetentionMs } from './advice-diagnostics.mjs'
+import { createResponseClient } from './interpreter.mjs'
+import { findSecrets } from '../../agents/scripts/lib.mjs'
+
+let networkFetch
+before(() => { networkFetch = globalThis.fetch; globalThis.fetch = () => assert.fail('OFFLINE TEST: real network forbidden') })
+after(() => { globalThis.fetch = networkFetch })
 
 const actor = { principal: 'local:test', channel: 'local', role: 'approver' }
 const sha = text => createHash('sha256').update(text).digest('hex')
@@ -42,19 +50,32 @@ function fixture(t) {
   const collectContext = createAdviceContext({ controlRoot: directory, evidence: () => structuredClone(snapshot) })
   const judgment = { decisionType: 'RECOMMENDATION', grounds: ['Historical failure; later pass record is not independently inspected'],
     recommendedNextAction: 'Review evidence; do not restart completed work', action: 'PROPOSE_EXISTING_TASK_WORK', targetExecutor: 'owner',
-    userApprovalRequired: false, unknowns: ['Current product acceptance'], executionForbiddenWhen: ['No explicit message approval'], evidenceRefs: ['T-0012-R1-E01', 'T-0012'] }
+    userApprovalRequired: false, unknowns: ['Current product acceptance'], executionForbiddenWhen: ['No explicit message approval'], evidenceRefs: ['$QA', '$VFC'],
+    claims: [{ id: 'status', task_id: 'T-0012', field: 'task.status', value: 'COMPLETED', evidence_ids: ['$VFC'], evidence_sha256: ['$VFC'] }] }
   const env = { VUDA_API_ENABLED: '1', VUDA_API_SPEND_APPROVED: '1', OPENAI_API_KEY: 'test-only', VUDA_MODEL: 'test-model',
     VUDA_API_DAILY_USD: '1', VUDA_API_MONTHLY_USD: '2', VUDA_API_INPUT_PER_MILLION: '1', VUDA_API_OUTPUT_PER_MILLION: '2' }
   const calls = []
+  const renderJudgment = input => {
+    const registry = JSON.parse(input.at(-1).content).evidenceRegistry
+    const vfc = registry.find(e => e.source === 'VFC TASK_QUEUE')
+    const qa = registry.find(e => e.version === 'T-0012-R1-E01')
+    const output = structuredClone(judgment)
+    output.evidenceRefs = output.evidenceRefs.map(id => id === '$VFC' ? vfc.id : id === '$QA' ? qa.id : id)
+    for (const c of output.claims || []) {
+      c.evidence_ids = c.evidence_ids.map(id => id === '$VFC' ? vfc.id : id === '$QA' ? qa.id : id)
+      c.evidence_sha256 = c.evidence_sha256.map(id => id === '$VFC' ? vfc.sha256 : id === '$QA' ? qa.sha256 : id)
+    }
+    return output
+  }
   const fetcher = async (url, options) => {
     calls.push({ url, ...JSON.parse(options.body) })
     return { ok: true, json: async () => ({ id: 'resp_test', status: 'completed', usage: { input_tokens: 200, output_tokens: 100 },
-      output: [{ type: 'message', content: [{ type: 'output_text', text: JSON.stringify(judgment) }] }] }) }
+      model: 'test-model', output: [{ type: 'message', content: [{ type: 'output_text', text: JSON.stringify(renderJudgment(JSON.parse(options.body).input)) }] }] }) }
   }
   const configured = configureInterpreter({ store, now, env, fetcher })
   const options = { store, now, collectContext, ...configured }
   const advise = createAdviser(options)
-  return { directory, file, original, writeQueue, snapshot, store, now, collectContext, judgment, env, calls, configured, options, advise }
+  return { directory, file, original, writeQueue, snapshot, store, now, collectContext, judgment, env, calls, configured, options, advise, renderJudgment }
 }
 const question = { taskId: 'T-0012', text: 'Review the historical failed QA and recommend the next allowed action', requestId: 'request-1' }
 
@@ -122,16 +143,16 @@ test('forged references, new approval fields, wrong executor, and changed author
   const f = fixture(t)
   f.judgment.evidenceRefs = ['invented-qa']
   await assert.rejects(f.advise(actor, question), { code: 'ADVICE_UNGROUNDED' })
-  f.judgment.evidenceRefs = ['T-0012']
+  f.judgment.evidenceRefs = ['$VFC']
   f.judgment.approved = true
   await assert.rejects(f.advise(actor, { ...question, conversationId: 'new-1', requestId: 'new-1' }), { code: 'ADVICE_RESPONSE_INVALID' })
   delete f.judgment.approved
   f.judgment.targetExecutor = 'root'
   assert.equal((await f.advise(actor, { ...question, conversationId: 'new-2', requestId: 'new-2' })).policy.action, 'BLOCKED')
   f.judgment.targetExecutor = 'owner'
-  const advise = createAdviser({ ...f.options, responseClient: async () => {
+  const advise = createAdviser({ ...f.options, responseClient: async request => {
     f.snapshot.head = 'c'.repeat(40)
-    return { output: JSON.stringify(f.judgment) }
+    return { output: JSON.stringify(f.renderJudgment(request.input)) }
   } })
   const result = await advise(actor, { ...question, conversationId: 'new-3', requestId: 'new-3' })
   assert.equal(result.policy.action, 'BLOCKED')
@@ -170,4 +191,179 @@ test('local chat routes explicit GPT question, while preview and remote actor ne
   assert.equal(f.store.read().consultations.length, before)
   await assert.rejects(f.advise({ ...actor, channel: 'mcp' }, question), { code: 'ADVICE_LOCAL_IDENTITY_REQUIRED' })
   assert.equal(f.calls.length, 1)
+})
+
+test('MOCK valid typed claim is supported and raw response/actual model/usage are durably saved first', async t => {
+  const f = fixture(t)
+  const result = await f.advise(actor, question)
+  assert.equal(result.claims[0].state, 'SUPPORTED')
+  const diagnostic = readAdviceDiagnostic({ store: f.store, actor, requestId: question.requestId, now: f.now }).diagnostic
+  assert.equal(diagnostic.responseId, 'resp_test')
+  assert.equal(diagnostic.model, 'test-model')
+  assert.equal(diagnostic.responseStatus, 'completed')
+  assert.deepEqual(JSON.parse(diagnostic.output), result.modelJudgment)
+  assert.equal(diagnostic.usage.input_tokens, 200)
+  assert.equal(diagnostic.receivedAt, f.now())
+  assert.equal(diagnostic.validation.validatedAt, f.now())
+  assert.equal(diagnostic.validation.state, 'CHECKED')
+  assert.equal(diagnostic.evidence[0].taskId, 'T-0012')
+  assert.match(diagnostic.evidence[0].id, /^EV-T-0012-/)
+  assert.equal(diagnostic.outputSha256, sha(diagnostic.output))
+  assert.equal(result.freeTextState, 'UNKNOWN')
+})
+
+for (const [name, mutate, expectedCode, expectedState] of [
+  ['nonexistent ID', j => { j.claims[0].evidence_ids = ['invented-id'] }, 'EVIDENCE_ID_NOT_SENT', 'UNKNOWN'],
+  ['other TASK ID', j => { j.claims[0].evidence_ids = [`EV-T-9999-${'a'.repeat(64)}`] }, 'EVIDENCE_TASK_MISMATCH', 'UNKNOWN'],
+  ['other TASK claim', j => { j.claims[0].task_id = 'T-9999' }, 'CLAIM_TASK_MISMATCH', 'UNKNOWN'],
+  ['wrong SHA', j => { j.claims[0].evidence_sha256 = ['0'.repeat(64)] }, 'EVIDENCE_SHA_MISMATCH', 'UNKNOWN'],
+  ['right ID but unsupported content', j => { j.claims[0].field = 'product.current_regression'; j.claims[0].value = true }, 'REFERENCED_CONTENT_DOES_NOT_SUPPORT_FIELD', 'UNSUPPORTED'],
+  ['authority contradiction', j => { j.claims[0].value = 'READY' }, 'CLAIM_CONFLICTS_WITH_AUTHORITY', 'CONTRADICTED'],
+]) test(`MOCK ${name}: detailed failure and exact safe output survive restart without another call`, async t => {
+  const f = fixture(t)
+  mutate(f.judgment)
+  await assert.rejects(f.advise(actor, question), { code: 'ADVICE_UNGROUNDED' })
+  const restartedStore = createStore(path.join(f.directory, 'vuda'))
+  const inspected = readAdviceDiagnostic({ store: restartedStore, actor, requestId: question.requestId, now: f.now })
+  assert.equal(inspected.state, 'UNKNOWN')
+  assert.equal(inspected.diagnostic.validation.stage, 'EVIDENCE')
+  assert.equal(inspected.diagnostic.validation.claims[0].state, expectedState)
+  const detail = inspected.diagnostic.validation.issues.find(i => i.code === expectedCode)
+  assert.ok(detail)
+  assert.equal(detail.claimId, 'status')
+  assert.match(detail.field, /^claims\[0\]/)
+  assert.equal(JSON.parse(inspected.diagnostic.output).claims[0].field, f.judgment.claims[0].field)
+  const result = await createAdviser({ ...f.options, store: restartedStore })(actor, question)
+  assert.equal(result.duplicate, true)
+  assert.equal(result.state, 'UNKNOWN')
+  assert.equal(f.calls.length, 1)
+  assert.equal(restartedStore.read().commands.length, 0)
+})
+
+test('MOCK stale evidence and SHA identity are checked separately from historical QA date', async t => {
+  const f = fixture(t)
+  const context = await f.collectContext('T-0012')
+  const registry = evidenceRegistry(context)
+  const current = f.renderJudgment([{ content: JSON.stringify({ evidenceRegistry: registry }) }])
+  const before = checkClaims(current, registry, 'T-0012', f.now())
+  assert.equal(before.claims[0].state, 'SUPPORTED')
+  const later = new Date(Date.parse(f.now()) + 31 * 60000).toISOString()
+  const stale = checkClaims(current, registry, 'T-0012', later)
+  assert.equal(stale.claims[0].state, 'UNKNOWN')
+  assert.ok(stale.issues.some(i => i.code === 'EVIDENCE_STALE'))
+  const copied = evidenceRegistry({ ...context, observedAt: later })
+  assert.equal(copied[0].id, registry[0].id)
+  assert.notEqual(copied[0].verifiedAt, registry[0].verifiedAt)
+  registry[0].taskId = 'T-0002'
+  assert.ok(checkClaims(current, registry, 'T-0012', f.now()).issues.some(i => i.code === 'EVIDENCE_TASK_MISMATCH'))
+})
+
+test('MOCK normal UNKNOWN is valid read-only advice, never creates a draft or approval', async t => {
+  const f = fixture(t)
+  f.judgment.claims[0].value = null
+  f.judgment.claims[0].evidence_ids = []
+  f.judgment.claims[0].evidence_sha256 = []
+  f.judgment.evidenceRefs = []
+  const result = await f.advise(actor, question)
+  assert.equal(result.claims[0].state, 'UNKNOWN')
+  assert.equal(result.leadInstructionDraft, null)
+  assert.equal(result.policy.taskExecutionApproved, false)
+  assert.equal(result.approvalCreated, false)
+})
+
+test('MOCK missing field is SCHEMA failure and malformed JSON is JSON failure; both retain output', async t => {
+  const f = fixture(t)
+  delete f.judgment.targetExecutor
+  await assert.rejects(f.advise(actor, question), { code: 'ADVICE_RESPONSE_INVALID' })
+  let diagnostic = f.store.read().consultations[0].diagnostic
+  assert.equal(diagnostic.validation.stage, 'SCHEMA')
+  assert.equal(diagnostic.validation.issues[0].field, 'targetExecutor')
+  assert.ok(diagnostic.output.includes('decisionType'))
+  const advise = createAdviser({ ...f.options, responseClient: async () => ({ output: '{broken-json', responseId: 'resp_broken', model: 'test-model', responseStatus: 'completed' }) })
+  await assert.rejects(advise(actor, { ...question, requestId: 'broken-json', conversationId: 'broken-json' }), { code: 'ADVICE_JSON_INVALID' })
+  diagnostic = f.store.read().consultations.at(-1).diagnostic
+  assert.equal(diagnostic.validation.stage, 'JSON')
+  assert.equal(diagnostic.output, '{broken-json')
+  assert.equal(diagnostic.responseId, 'resp_broken')
+})
+
+test('MOCK receipt write failure and validation commit failure remain nonaccepted after restart', async t => {
+  const f = fixture(t)
+  let writes = 0
+  const failingStore = { read: f.store.read, update: cb => {
+    writes++
+    if (writes >= 2) throw Error('disk unavailable')
+    return f.store.update(cb)
+  } }
+  const advise = createAdviser({ ...f.options, store: failingStore, responseClient: async request => {
+    return { output: JSON.stringify(f.renderJudgment(request.input)), responseId: 'resp_disk' }
+  } })
+  await assert.rejects(advise(actor, question), { code: 'ADVICE_DIAGNOSTIC_STORAGE_FAILED' })
+  const restarted = createAdviser(f.options)
+  const result = await restarted(actor, question)
+  assert.equal(result.state, 'UNKNOWN')
+  assert.equal(result.reason, 'ADVICE_INTERRUPTED_OR_STORAGE_FAILURE')
+  assert.equal(result.executionAuthorized, false)
+  assert.equal(f.calls.length, 0)
+
+  const g = fixture(t)
+  writes = 0
+  const receivedStore = { read: g.store.read, update: cb => {
+    writes++
+    if (writes >= 3) throw Error('disk unavailable')
+    return g.store.update(cb)
+  } }
+  const second = createAdviser({ ...g.options, store: receivedStore, responseClient: async request => ({ output: JSON.stringify(g.renderJudgment(request.input)) }) })
+  await assert.rejects(second(actor, question), { code: 'ADVICE_DIAGNOSTIC_STORAGE_FAILED' })
+  assert.ok(g.store.read().consultations[0].diagnostic.output)
+  const inspected = readAdviceDiagnostic({ store: g.store, actor, requestId: question.requestId, now: g.now })
+  assert.equal(inspected.state, 'UNKNOWN')
+  assert.equal(inspected.diagnostic.validation.state, 'NOT_VALIDATED')
+  assert.equal((await createAdviser(g.options)(actor, question)).state, 'UNKNOWN')
+  assert.equal(g.calls.length, 0)
+})
+
+test('MOCK sensitive output is redacted before persistence and cannot become accepted advice', async t => {
+  const f = fixture(t)
+  const token = 'sk-proj-' + 'Z'.repeat(40)
+  const raw = `password=private-value ${token} person@example.test 192.0.2.18 C:/Users/PrivatePerson/account.txt`
+  const advise = createAdviser({ ...f.options, responseClient: async () => ({ output: raw }) })
+  await assert.rejects(advise(actor, question), { code: 'ADVICE_OUTPUT_REDACTED_OR_TOO_LARGE' })
+  const persisted = JSON.stringify(f.store.read())
+  for (const secret of [token, 'private-value', 'person@example.test', '192.0.2.18', 'PrivatePerson']) assert.ok(!persisted.includes(secret))
+  assert.equal(findSecrets(persisted).length, 0)
+  assert.equal(f.store.read().consultations[0].diagnostic.outputRedacted, true)
+})
+
+test('MOCK diagnostic access is principal-local and expiry removes all payload but prevents replay', async t => {
+  const f = fixture(t)
+  await f.advise(actor, question)
+  assert.throws(() => readAdviceDiagnostic({ store: f.store, actor: { ...actor, principal: 'other' }, requestId: question.requestId, now: f.now }), { code: 'ADVICE_DIAGNOSTIC_NOT_FOUND' })
+  assert.throws(() => readAdviceDiagnostic({ store: f.store, actor: { ...actor, channel: 'telegram' }, requestId: question.requestId, now: f.now }), { code: 'ADVICE_LOCAL_IDENTITY_REQUIRED' })
+  const expiredNow = () => new Date(Date.parse(f.now()) + diagnosticRetentionMs + 1).toISOString()
+  const result = readAdviceDiagnostic({ store: f.store, actor, requestId: question.requestId, now: expiredNow })
+  assert.equal(result.diagnostic.expired, true)
+  const c = f.store.read().consultations[0]
+  assert.equal(c.text, null)
+  assert.equal(c.diagnostic.output, undefined)
+  assert.equal(c.diagnostic.evidence, undefined)
+  assert.equal(c.report.context, undefined)
+  assert.equal((await createAdviser({ ...f.options, now: expiredNow })(actor, question)).reason, 'DIAGNOSTIC_EXPIRED')
+  assert.equal(f.calls.length, 1)
+})
+
+test('MOCK cache-write tokens are priced without double counting; incomplete responses are saved before rejection', async t => {
+  const f = fixture(t)
+  const request = createResponseClient({ store: f.store, now: f.now,
+    config: { apiKey: 'test-only', model: 'test-model', dailyUsd: 1, monthlyUsd: 1, inputPerMillion: 2, outputPerMillion: 10 },
+    fetcher: async () => ({ ok: true, json: async () => ({ id: 'resp_incomplete', model: 'test-model', status: 'incomplete',
+      usage: { input_tokens: 2429, output_tokens: 989, input_tokens_details: { cache_write_tokens: 2426, cached_tokens: 0 } },
+      output: [{ type: 'message', content: [{ type: 'output_text', text: 'partial output' }] }] }) }) })
+  let received
+  await assert.rejects(request({ input: 'test', instructions: 'JSON', onReceived: receipt => { received = receipt } }), { code: 'API_RESPONSE_INCOMPLETE' })
+  assert.equal(received.responseId, 'resp_incomplete')
+  assert.equal(received.output, 'partial output')
+  assert.equal(received.estimatedUsd, 0.015961)
+  assert.equal(f.store.read().usage[0].estimatedUsd, 0.015961)
+  assert.equal(f.store.read().usage[0].billingActualUsd, null)
 })

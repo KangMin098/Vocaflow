@@ -27,8 +27,8 @@ export function render(result) {
   if (Array.isArray(result)) return result.map(n => `${n.type}: ${n.text}\n${JSON.stringify(n.context)}`).join('\n') || '새 알림이 없습니다.'
   if (result.kind === 'gpt_advice') return [
     `GPT 자문 ${result.requestId} · ${result.state}${result.reason ? ` · ${result.reason}` : ''}`,
-    `${result.context.task.id} ${result.context.task.status} · Git ${result.context.head}`,
-    `과거 QA 실패 ${result.context.qa.ref} · SHA-256 ${result.context.qa.sha256} · 원문 해시 일치`,
+    ...(result.context ? [`${result.context.task.id} ${result.context.task.status} · Git ${result.context.head}`,
+      `과거 QA 실패 ${result.context.qa.ref} · SHA-256 ${result.context.qa.sha256} · 원문 해시 일치`] : []),
     ...(result.modelJudgment ? [`모델 판단(승인·수용 아님): ${JSON.stringify(result.modelJudgment)}`,
       `계약·권한 판정: ${JSON.stringify(result.policy)}`, `Lead 전달 초안(미전송): ${JSON.stringify(result.leadInstructionDraft)}`] : []),
     '추가 세션 전송·작업 실행·승인 생성: 없음. ChatGPT 웹 세션과 별개의 API 자문입니다.',
