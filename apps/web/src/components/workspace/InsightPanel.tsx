@@ -2,7 +2,7 @@
 
 'use client'
 
-import { ChapterLevelWords } from '@/components/library/reader/ChapterLevelWords'
+import { ChapterLevelWords, type SourceSentenceAction } from '@/components/library/reader/ChapterLevelWords'
 import { ArrowUpRight, Bookmark, Info, Layers, X } from 'lucide-react'
 import Link from 'next/link'
 import { useEffect, useRef } from 'react'
@@ -38,6 +38,8 @@ interface InsightPanelProps {
    */
   libraryBookId?: string | null
   chapterIdx?: number | null
+  sourceContext?: string | null
+  sourceSentenceAction?: SourceSentenceAction
 }
 
 export function InsightPanel({
@@ -48,6 +50,8 @@ export function InsightPanel({
   memoryHref = '/wordvault',
   libraryBookId,
   chapterIdx,
+  sourceContext,
+  sourceSentenceAction,
 }: InsightPanelProps) {
   const panelRef = useRef<HTMLElement>(null)
   useFocusTrap(isOpen, panelRef)
@@ -107,7 +111,7 @@ export function InsightPanel({
           {/* 이 챕터에서 익힐 단어 (도서 챕터에서만) — 패널이 열릴 때만 조회한다 */}
           {isOpen && libraryBookId && chapterIdx != null && (
             <div className="mb-8">
-              <ChapterLevelWords libraryBookId={libraryBookId} chapterIdx={chapterIdx} bare />
+              <ChapterLevelWords key={sourceContext ?? `${libraryBookId}:${chapterIdx}`} libraryBookId={libraryBookId} chapterIdx={chapterIdx} bare sourceSentenceAction={sourceSentenceAction} />
             </div>
           )}
 

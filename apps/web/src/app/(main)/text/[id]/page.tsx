@@ -16,6 +16,7 @@ import { ChapterBottomNav } from '@/components/workspace/ChapterBottomNav'
 import { FloatingAudioPlayer } from '@/components/workspace/FloatingAudioPlayer'
 import { useTTS, type SentenceItem } from '@/lib/workspace/tts-controller'
 import { useReaderEvidenceAnchor } from '@/lib/scriptquiz/reader-anchor-context'
+import { chapterSourceAction, chapterSourceIdentity, nextChapterQuizRequest, visibleChapterSourceAnchor } from '@/components/library/reader/ChapterLevelWords'
 import { useShadowSession } from '@/lib/workspace/use-shadow-session'
 import { FloatingSparkle } from '@/components/workspace/FloatingSparkle'
 import { InsightPanel } from '@/components/workspace/InsightPanel'
@@ -134,6 +135,28 @@ export default function WorkspacePage({ params }: PageProps) {
   //   표에서 하나에 맞지 않으면(-1) 없음 — 지금처럼 첫머리. 꺼낸 뒤 지우므로 새로 고침 · 다른 글에서는 다시 쓰지 않는다.
   //   「옮김」 은 이 페이지가 기억한다 — 읽기 ↔ Spell 등 모드 전환으로 Reader 가 다시 마운트돼도 스크롤 · 초점은 한 번만(Codex P2).
   const { anchorSentenceId, anchorAutoMove, onAnchorMoved } = useReaderEvidenceAnchor(ctx.textId, ctx.evidenceAnchor)
+  const chapterSentences = useMemo(() => paragraphs.flatMap((p) => p.sentences.map((s) => ({ id: s.id, text: s.parts.map((part) => part.text).join('') }))), [paragraphs])
+  const chapterSourceContext = useMemo(() => chapterSourceIdentity({ ownerId: ctx.ownerId, bookId: ctx.libraryBookId, chapterIdx: ctx.chapterIdx, textId: ctx.textId }, chapterSentences), [ctx.ownerId, ctx.libraryBookId, ctx.chapterIdx, ctx.textId, chapterSentences])
+  const quizRequest = useRef<ReturnType<typeof nextChapterQuizRequest> | null>(null)
+  quizRequest.current = nextChapterQuizRequest(quizRequest.current, anchorSentenceId, anchorAutoMove)
+  const quizGeneration = quizRequest.current.generation
+  const sourceContextRef = useRef(chapterSourceContext)
+  sourceContextRef.current = chapterSourceContext
+  const sourceReaderRef = useRef<HTMLDivElement>(null)
+  const [chapterAnchor, setChapterAnchor] = useState<{ context: string; sentenceId: number; quizGeneration: number } | null>(null)
+  const chapterAnchorSentenceId = visibleChapterSourceAnchor(chapterAnchor, chapterSourceContext, quizGeneration)
+  const visibleChapterAnchor = chapterAnchorSentenceId !== null ? chapterAnchor : null
+  // Explicit requests may revisit the same sentence. Keep Quiz's once-only anchor movement unchanged.
+  useEffect(() => {
+    if (!visibleChapterAnchor) return
+    const request = requestAnimationFrame(() => {
+      if (sourceContextRef.current !== visibleChapterAnchor.context) return
+      const target = sourceReaderRef.current?.querySelector<HTMLElement>('[data-evidence-anchor]')
+      target?.scrollIntoView({ block: 'center' })
+      target?.focus({ preventScroll: true })
+    })
+    return () => cancelAnimationFrame(request)
+  }, [visibleChapterAnchor])
 
   // Chapter 내 학습 단어 카운트 (참고 풋터용)
   const wordsOnPage = useMemo(() => {
@@ -215,6 +238,14 @@ export default function WorkspacePage({ params }: PageProps) {
   )
   const { bookmark, isBookmarked, toggle: handleBookmarkToggle } = useTextBookmark(text.id, onBookmarkNotice)
   const [isInsightOpen, setIsInsightOpen] = useState(false)
+  const sourceSentenceAction = useCallback((sentence: string) => chapterSourceAction(
+    sentence, chapterSentences, chapterSourceContext, () => sourceContextRef.current,
+    (sentenceId) => {
+      if (!chapterSourceContext) return
+      setChapterAnchor({ context: chapterSourceContext, sentenceId, quizGeneration })
+      setIsInsightOpen(false)
+    },
+  ), [chapterSentences, chapterSourceContext, quizGeneration])
   const [recallWord, setRecallWord] = useState<Word | null>(null)
   const [recallAnchor, setRecallAnchor] = useState<DOMRect | null>(null)
   // 그림책 단어 학습 카드의 시각 단서 (Dual Coding)
@@ -571,7 +602,7 @@ export default function WorkspacePage({ params }: PageProps) {
   }
 
   return (
-    <div className="min-h-screen bg-[var(--reading-bg)]">
+    <div ref={sourceReaderRef} className="min-h-screen bg-[var(--reading-bg)]">
       <UnifiedHeader
         text={text}
         book={ctx?.book ?? null}
@@ -618,8 +649,8 @@ export default function WorkspacePage({ params }: PageProps) {
         playingSentenceId={playingSentenceId}
         chapterMeta={chapterMeta}
         articleSourceHref={ctx?.articleSourceHref ?? null}
-        anchorSentenceId={anchorSentenceId}
-        anchorAutoMove={anchorAutoMove}
+        anchorSentenceId={visibleChapterAnchor?.sentenceId ?? anchorSentenceId}
+        anchorAutoMove={visibleChapterAnchor ? false : anchorAutoMove}
         onAnchorMoved={onAnchorMoved}
         onSupportTap={handleSupportTap}
         onWordLookup={handleWordLookup}
@@ -716,6 +747,8 @@ export default function WorkspacePage({ params }: PageProps) {
         memoryHref={wordsHref}
         libraryBookId={ctx?.libraryBookId ?? null}
         chapterIdx={ctx?.chapterIdx ?? null}
+        sourceContext={chapterSourceContext}
+        sourceSentenceAction={sourceSentenceAction}
       />
 
       <KeyboardHints />
