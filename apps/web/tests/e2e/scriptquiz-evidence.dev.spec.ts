@@ -44,6 +44,19 @@ type BookUiStages = {
   nextQuestion: BookUiStageStatus
 }
 
+function observeBookUiLogin(
+  stages: BookUiStages,
+  counters: Pick<Record<string, number>, 'passwordGrant' | 'authUserGets' | 'profileStatusGets'>,
+  protectedRouteObserved: boolean,
+): boolean {
+  const successfulLoginObserved = protectedRouteObserved === true
+    && counters.passwordGrant === 1
+    && counters.authUserGets >= 1 && counters.authUserGets <= 2
+    && counters.profileStatusGets === 1
+  if (successfulLoginObserved) stages.login = 'PASS'
+  return successfulLoginObserved
+}
+
 function classifySafeError(error: unknown): { name: SafeErrorName; category: SafeErrorCategory } {
   const name = error instanceof Error ? error.name : ''
   const message = error instanceof Error ? error.message : ''
@@ -194,9 +207,18 @@ test('book UI failure diagnostics keep only closed error and transport categorie
 test('T0195 offline first-failure evidence keeps only the first closed phase and never serializes raw exception data', () => {
   const rawSecret = 'private-token private-answer https://private.invalid/book/private-id'
   const failure = classifySafeError(new Error(rawSecret))
+  const stages: BookUiStages = {
+    login: 'UNKNOWN', questionDisplay: 'UNKNOWN', gradeResponse: 'UNKNOWN', feedback: 'UNKNOWN', nextQuestion: 'UNKNOWN',
+  }
+  const loginCounters = { passwordGrant: 1, authUserGets: 1, profileStatusGets: 1 }
+  const loginObserved = observeBookUiLogin(stages, loginCounters, true)
+  const missingLoginObservation: BookUiStages = { ...stages, login: 'UNKNOWN' }
+  const missingLoginRecorded = observeBookUiLogin(missingLoginObservation, loginCounters, false)
+  expect(loginObserved && stages.login === 'PASS').toBe(true)
+  expect(!missingLoginRecorded && missingLoginObservation.login === 'UNKNOWN').toBe(true)
   const snapshot = safeBookUiEvidence({
     phase: 'BOOK_BODY_READ',
-    stages: { login: 'PASS', questionDisplay: 'UNKNOWN', gradeResponse: 'UNKNOWN', feedback: 'UNKNOWN', nextQuestion: 'UNKNOWN' },
+    stages,
     phaseDurationsMs: { BOOK_BODY_READ: 17 },
     bookRsc: { responseObserved: true, httpStatus: 200, bodyReadFailed: true },
     counters: { passwordGrant: 1, nextActionPosts: 0 },
@@ -211,7 +233,8 @@ test('T0195 offline first-failure evidence keeps only the first closed phase and
     selectedStatus: 'failed',
   })
   const serialized = JSON.stringify(snapshot)
-  expect(snapshot.phase === 'BOOK_BODY_READ' && snapshot.failure?.category === 'GENERIC').toBe(true)
+  expect(snapshot.phase === 'BOOK_BODY_READ' && snapshot.stages.login === 'PASS'
+    && snapshot.failure?.category === 'GENERIC').toBe(true)
   expect(!serialized.includes(rawSecret) && !serialized.includes('private-token')
     && !serialized.includes('private-answer') && !serialized.includes('private-id')).toBe(true)
 })
@@ -799,8 +822,10 @@ test.describe('book chapter quiz live UI one-question acceptance', () => {
     await page.locator('form button[type="submit"]').click()
     bookRscEvidence.submitCompleted = true
     setPhase('BOOK_URL_WAIT')
-    await page.waitForURL((url) => url.pathname === '/scriptquiz/play' && url.searchParams.get('book') === bookId && url.searchParams.get('ch') === '1', { timeout: 120_000 })
-    bookRscEvidence.bookUrlObserved = true
+    await page.waitForURL((url) => url.pathname === '/scriptquiz/play' && url.searchParams.get('book') === bookId && url.searchParams.get('ch') === '1', { timeout: 120_000 }).then(() => {
+      bookRscEvidence.bookUrlObserved = true
+      if (!observeBookUiLogin(stages, observed, true)) throw new Error('LOGIN_OBSERVATION_NOT_CONFIRMED')
+    })
     setPhase('BOOK_RESPONSE_WAIT')
     const { response: bookResponse } = await bookResponseOutcome
     if (!bookResponse) throw new Error('BOOK_RESPONSE_NOT_OBSERVED')
@@ -808,11 +833,6 @@ test.describe('book chapter quiz live UI one-question acceptance', () => {
     setPhase('BOOK_HTTP_STATUS')
     bookRscEvidence.httpStatusOk = bookRscEvidence.httpStatus === 200
     expect(bookRscEvidence.httpStatusOk).toBe(true)
-    expect(observed.passwordGrant).toBe(1)
-    expect(observed.authUserGets).toBeGreaterThanOrEqual(1)
-    expect(observed.authUserGets).toBeLessThanOrEqual(2)
-    expect(observed.profileStatusGets).toBe(1)
-    stages.login = 'PASS'
     setPhase('BOOK_BODY_READ')
     const bookRequest = bookResponse.request()
     bookRscEvidence.requestType = classifySafeRequestType(bookRequest.resourceType())
