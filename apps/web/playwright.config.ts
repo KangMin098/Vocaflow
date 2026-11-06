@@ -41,10 +41,12 @@ export const T0195_BOOK_UI_REQUIRED_ENV = [
   'PLAYWRIGHT_BASE_URL', 'PLAYWRIGHT_NO_COPY_PROMPT',
 ] as const;
 export const T0195_BOOK_UI_DECLARED_ENV = [
-  'T0195_BOOK_UI_APPROVED', 'T0195_BOOK_ID', 'PLAYWRIGHT_NO_COPY_PROMPT',
+  'T0195_BOOK_UI_APPROVED', 'PLAYWRIGHT_NO_COPY_PROMPT',
   'PLAYWRIGHT_BASE_URL', 'DOTENV_CONFIG_QUIET', 'DOTENV_CONFIG_OVERRIDE',
   'DOTENV_CONFIG_PATH',
 ] as const;
+export const T0195_BOOK_UI_FIXTURE_BOOK_ID_REFERENCE = 'IN_MEMORY_ONLY_NOT_RECORDED';
+export const T0195_BOOK_UI_PROCESS_BOOK_ID_REFERENCE = 'Read from fixed fixture in memory; value omitted';
 
 type T0195PreflightCode =
   | 'SCENARIO_NOT_EXPLICITLY_SELECTED' | 'REQUIRED_SETTING_MISSING' | 'SETTING_INVALID'
@@ -93,6 +95,16 @@ function isT0195OfflineRegressionSelected(args: readonly string[]): boolean {
     if ((arg === '--grep' || arg === '-g') && args[index + 1]?.includes('T0195 offline')) return true;
     return arg.startsWith('--grep=') && arg.slice('--grep='.length).includes('T0195 offline');
   });
+}
+
+export function getPlaywrightWebServerConfig(args: readonly string[], env: NodeJS.ProcessEnv) {
+  if (env.CI || env.PLAYWRIGHT_BASE_URL || isT0195OfflineRegressionSelected(args)) return undefined;
+  return {
+    command: 'pnpm dev',
+    url: 'http://localhost:3000',
+    reuseExistingServer: true,
+    timeout: 120_000,
+  };
 }
 
 function pathEqual(left: string, right: string): boolean {
@@ -228,8 +240,10 @@ export function validateT0195BookUiPreflight(
   if (typeof scope.fixture !== 'string'
     || basename(scope.fixture) !== basename(env.T0195_BOOK_UI_FIXTURE_PATH!)
     || !pathEqual(env.T0195_BOOK_UI_FIXTURE_PATH!, String(cliEnvironment.fixture_path ?? ''))
+    || cliEnvironment.fixture_book_id !== T0195_BOOK_UI_FIXTURE_BOOK_ID_REFERENCE
+    || scopedEnvironment.T0195_BOOK_ID !== T0195_BOOK_UI_PROCESS_BOOK_ID_REFERENCE
     || facts.fixtureBookId !== env.T0195_BOOK_ID
-    || env.T0195_BOOK_ID !== cliEnvironment.fixture_book_id) {
+  ) {
     return { ok: false, code: 'FIXTURE_PIN_MISMATCH' };
   }
   const scopeDirectory = dirname(facts.scopePath);
@@ -468,12 +482,5 @@ export default defineConfig({
   // `PLAYWRIGHT_BASE_URL` 을 주면 **서버를 우리가 띄우지 않는다.**
   // 이 워크스페이스는 여러 세션이 공유하므로 3000 의 dev 서버를 함부로 죽이면 남의 실행이 깨진다.
   // 프로덕션 빌드로 재고 싶을 때는 `next start -p 3100` 을 따로 띄우고 이 변수로 가리킨다.
-  webServer: process.env.CI || process.env.PLAYWRIGHT_BASE_URL
-    ? undefined
-    : {
-        command: 'pnpm dev',
-        url: 'http://localhost:3000',
-        reuseExistingServer: true,
-        timeout: 120_000,
-      },
+  webServer: getPlaywrightWebServerConfig(process.argv.slice(2), process.env),
 });

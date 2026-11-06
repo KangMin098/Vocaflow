@@ -9,6 +9,9 @@ import {
   evaluateT0195BookUiVerdict,
   T0195_BOOK_UI_LIVE_TITLE,
   T0195_BOOK_UI_REQUIRED_ENV,
+  T0195_BOOK_UI_FIXTURE_BOOK_ID_REFERENCE,
+  T0195_BOOK_UI_PROCESS_BOOK_ID_REFERENCE,
+  getPlaywrightWebServerConfig,
   validateT0195BookUiPreflight,
 } from '../../playwright.config'
 
@@ -260,7 +263,7 @@ function validPreflightFixture() {
   const group = '177-test-group'
   const processEnvironment = {
     T0195_BOOK_UI_APPROVED: '1',
-    T0195_BOOK_ID: 'fixture-book-id',
+    T0195_BOOK_ID: 'Read from fixed fixture in memory; value omitted',
     PLAYWRIGHT_NO_COPY_PROMPT: '1',
     PLAYWRIGHT_BASE_URL: origin,
     DOTENV_CONFIG_QUIET: 'true',
@@ -278,7 +281,7 @@ function validPreflightFixture() {
     cli_environment_reference: {
       cwd, dotenv_path: dotenvPath,
       fixture_path: fixturePath,
-      fixture_book_id: 'fixture-book-id',
+      fixture_book_id: 'IN_MEMORY_ONLY_NOT_RECORDED',
       process_local_environment: processEnvironment,
     },
     fixture: 'fixture.json',
@@ -372,6 +375,18 @@ test('T0195 offline preflight accepts only a complete source-bound, owned-server
   expect(result.ok).toBe(true)
 })
 
+test('T0195 offline selection disables Playwright webServer without probing the app', () => {
+  const offlineArgs = ['test', '--grep', 'T0195 offline verdict']
+  const liveArgs = ['test', '--grep', T0195_BOOK_UI_LIVE_TITLE]
+  expect(T0195_BOOK_UI_FIXTURE_BOOK_ID_REFERENCE).toBe('IN_MEMORY_ONLY_NOT_RECORDED')
+  expect(T0195_BOOK_UI_PROCESS_BOOK_ID_REFERENCE).toBe('Read from fixed fixture in memory; value omitted')
+  expect(getPlaywrightWebServerConfig(offlineArgs, {})).toBeUndefined()
+  expect(getPlaywrightWebServerConfig(offlineArgs, { PLAYWRIGHT_BASE_URL: 'http://127.0.0.1:3000' })).toBeUndefined()
+  expect(getPlaywrightWebServerConfig(liveArgs, {})).toEqual({
+    command: 'pnpm dev', url: 'http://localhost:3000', reuseExistingServer: true, timeout: 120_000,
+  })
+})
+
 test('T0195 offline preflight accepts a consumed marker before CLI bootstrap and rejects missing-marker or replay states', () => {
   const { env, facts } = validPreflightFixture()
   const args = ['test', '--grep', T0195_BOOK_UI_LIVE_TITLE]
@@ -405,7 +420,10 @@ test('T0195 offline preflight rejects source, artifact, project, origin, fixture
     { mutate: (f) => { f.supabaseProjectRef = 'other-project-ref' }, code: 'PROJECT_PIN_MISMATCH' },
     { mutate: (f) => { f.fixtureProjectRef = 'other-project-ref' }, code: 'PROJECT_PIN_MISMATCH' },
     { mutate: (f) => { Object.assign(f.scope, { fixture: { book_id: 'fixture-book-id' } }) }, code: 'FIXTURE_PIN_MISMATCH' },
-    { mutate: (f) => { f.scope.cli_environment_reference.process_local_environment.T0195_BOOK_ID = 'other-book' }, code: 'SCOPE_PIN_MISMATCH' },
+    { mutate: (f) => { f.scope.cli_environment_reference.process_local_environment.T0195_BOOK_ID = 'other-book' }, code: 'FIXTURE_PIN_MISMATCH' },
+    { mutate: (f) => { f.scope.cli_environment_reference.fixture_book_id = 'fixture-book-id' }, code: 'FIXTURE_PIN_MISMATCH' },
+    { mutate: (f) => { f.fixtureBookId = 'other-book' }, code: 'FIXTURE_PIN_MISMATCH' },
+    { env: { ...env, T0195_BOOK_ID: 'other-book' }, code: 'FIXTURE_PIN_MISMATCH' },
     { mutate: (f) => { f.markerExists = false }, code: 'CONSUMPTION_MARKER_INVALID' },
   ]
   for (const [index, testCase] of invalidCases.entries()) {
