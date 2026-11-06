@@ -55,7 +55,8 @@ export function createResponseClient({ store, now, config, fetcher = fetch }) {
   if (!Number.isFinite(cachedInputPerMillion) || cachedInputPerMillion < 0 || cachedInputPerMillion > inputPerMillion) throw failure('API_PRICE_INVALID')
   const cacheWritePerMillion = config.cacheWritePerMillion ?? inputPerMillion * 1.25
   if (!Number.isFinite(cacheWritePerMillion) || cacheWritePerMillion < 0) throw failure('API_PRICE_INVALID')
-  return async ({ requestId, input, instructions, format = { type: 'json_object' }, cacheTtl = '30m', maxOutputTokens = 1024, onReceived, reasoningEffort }) => {
+  return async ({ requestId, input, instructions, format = { type: 'json_object' }, cacheTtl = '30m', maxOutputTokens = 1024, onReceived, reasoningEffort, timeoutMs = 20000 }) => {
+    if (!Number.isSafeInteger(timeoutMs) || timeoutMs < 1000 || timeoutMs > 180000) throw failure('API_TIMEOUT_INVALID')
     const reservation = ((Buffer.byteLength(JSON.stringify({ input, instructions, format })) + 2048) * Math.max(inputPerMillion, cacheWritePerMillion) + maxOutputTokens * outputPerMillion) / 1e6
     const at = now()
     const id = randomUUID()
@@ -75,7 +76,7 @@ export function createResponseClient({ store, now, config, fetcher = fetch }) {
     let response, data, rawBody = null, source, parseError = null
     try {
       response = await fetcher('https://api.openai.com/v1/responses', { method: 'POST', headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json' },
-        body: JSON.stringify(body), signal: AbortSignal.timeout(20000) })
+        body: JSON.stringify(body), signal: AbortSignal.timeout(timeoutMs) })
     } catch {
       // Unknown billing is retained at its ceiling; do not refund or automatically retry.
       store.update(state => { state.usage.find(u => u.id === id).state = 'UNKNOWN' })

@@ -32,6 +32,23 @@ export function compactRequestSchema(registry) {
   return schema
 }
 
+/** Same five fields/types; judgment prose belongs in next_action and never becomes an executable action. */
+export function judgmentRequestSchema(registry) {
+  const schema = compactRequestSchema(registry)
+  schema.properties.next_action = { type: 'string' }
+  return schema
+}
+
+export function decodeJudgmentAdvice(value, registry, taskId, owner) {
+  if (typeof value?.next_action !== 'string' || !value.next_action.trim() || value.next_action.length > 2000) {
+    throw Object.assign(failure('ADVICE_RESPONSE_INVALID'), { stage: 'SCHEMA', issues: [{ code: 'JUDGMENT_TEXT_INVALID', field: 'next_action' }] })
+  }
+  // Existing compact validation still checks every field, claim, ID and uncertainty. Prose is bounded separately.
+  const decoded = decodeCompactAdvice({ ...value, next_action: 'REPORT_ONLY' }, registry, taskId, owner)
+  return { ...decoded, recommendedNextAction: value.next_action, action: 'REPORT_ONLY',
+    grounds: ['Five-field user-delegate analysis; typed facts and narrative quality are independently evaluated.'] }
+}
+
 export function decodeCompactAdvice(value, registry, taskId, owner) {
   const invalid = (field, code = 'COMPACT_SCHEMA_INVALID') => { throw Object.assign(failure('ADVICE_RESPONSE_INVALID'), { stage: 'SCHEMA', issues: [{ code, field }] }) }
   if (!value || typeof value !== 'object' || Array.isArray(value)) invalid('response')

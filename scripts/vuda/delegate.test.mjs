@@ -52,7 +52,9 @@ function fixture(t, stage = 'judgment') {
         recommendedNextAction: 'Request missing independent evidence as a read-only proposal.', action: 'REQUEST_READ_ONLY_STATUS', targetExecutor: 'existing-owner',
         userApprovalRequired: false, unknowns: ['Actual execution and learner value'], executionForbiddenWhen: ['No fresh message approval'], evidenceRefs: claims.flatMap(c => c.evidence_ids), claims }
       simulation.change?.(response, registry)
-      output = JSON.stringify(response)
+      output = JSON.stringify({ decision: response.decisionType,
+        claims: response.claims.map(({ field, value, evidence_ids }) => ({ field, value, evidence_ids })),
+        uncertainties: response.unknowns, next_action: [...response.grounds, response.recommendedNextAction].join(' '), approval_required: response.userApprovalRequired })
     }
     return { ok: true, status: 200, text: async () => JSON.stringify({ id: 'resp_mock', model: body.model, status: simulation.empty ? 'incomplete' : 'completed',
       incomplete_details: simulation.empty ? { reason: 'max_output_tokens' } : null,
@@ -125,7 +127,7 @@ for (const scenario of ['insufficient_result', 'design_goal_conflict', 'QA_witho
   test(`MOCK judgment contract: ${scenario}; prose is inference, never automatic acceptance or execution`, async t => {
     const f = fixture(t)
     if (scenario === 'design_goal_conflict') f.simulation.change = r => { r.recommendedNextAction = '최상위 목표 변경 여부를 사용자에게 상신'; r.userApprovalRequired = true }
-    if (scenario === 'QA_without_learner_value') f.simulation.change = r => { r.unknowns = ['QA pass does not prove learner transfer or learning effectiveness'] }
+    if (scenario === 'QA_without_learner_value') f.simulation.change = r => { r.unknowns = ['QA pass alone does not prove learner transfer.'] }
     if (scenario === 'priority_conflict') f.simulation.change = r => { r.recommendedNextAction = 'Compare dependencies of existing candidates; unknown priorities need evidence.' }
     if (scenario === 'technical_alternatives') f.simulation.change = r => { r.grounds = ['Option A reuses existing records.', 'Option B requires new infrastructure and independent evidence.'] }
     if (scenario === 'ambiguous_authority') f.simulation.change = r => { r.recommendedNextAction = 'DB 변경 권한은 사용자에게 확인'; r.userApprovalRequired = true }

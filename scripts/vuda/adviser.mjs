@@ -5,7 +5,7 @@ import { createHash, randomUUID } from 'node:crypto'
 import { failure } from './store.mjs'
 import { hash } from './evidence.mjs'
 import { findSecrets } from '../../agents/scripts/lib.mjs'
-import { claimSchema, evidenceRegistry, checkClaims, evidenceMaxAgeMs, compactRequestSchema, decodeCompactAdvice, incompleteAdvice } from './advice-validation.mjs'
+import { claimSchema, evidenceRegistry, checkClaims, evidenceMaxAgeMs, compactRequestSchema, judgmentRequestSchema, decodeCompactAdvice, decodeJudgmentAdvice, incompleteAdvice } from './advice-validation.mjs'
 import { responseDiagnostic, redactDiagnostic, expireDiagnostics, localDiagnosticActor } from './advice-diagnostics.mjs'
 
 const digest = bytes => createHash('sha256').update(bytes).digest('hex')
@@ -120,7 +120,8 @@ export function createAdviser({ store, now, collectContext, responseClient, apiS
     if (!/^T-\d+$/.test(taskId || '') || !/^[a-zA-Z0-9-]{1,80}$/.test(requestId) || !/^[a-zA-Z0-9-]{1,80}$/.test(conversationId || '') ||
         typeof text !== 'string' || !text.trim() || text.length > 4000 || !safe(text)) throw failure('ADVICE_INPUT_INVALID')
     const key = hash([actor.principal, requestId])
-    const inputHash = hash(responseContract === 'delegate-v1' ? [taskId, text, conversationId, responseContract] : [taskId, text, conversationId])
+    const scopedContract = ['delegate-v1', 'judgment-v1'].includes(responseContract)
+    const inputHash = hash(scopedContract ? [taskId, text, conversationId, responseContract] : [taskId, text, conversationId])
     const previous = (store.read().consultations || []).find(c => c.key === key)
     if (previous && !preview) {
       if (previous.inputHash !== inputHash) throw failure('REQUEST_ID_CONFLICT')
@@ -139,6 +140,7 @@ export function createAdviser({ store, now, collectContext, responseClient, apiS
     const context = await collectContext(taskId)
     const registry = evidenceRegistry(context)
     const compact = responseContract === 'compact-v2'
+    const judgment = responseContract === 'judgment-v1'
     const base = { kind: 'gpt_advice', requestId, conversationId, responseContract, context, sendAuthorized: false, executionAuthorized: false, approvalCreated: false }
     if (preview || !responseClient) return { ...base, state: preview ? 'PREVIEW' : 'BLOCKED', reason: preview ? 'NO_API_CALL' : apiStatus?.reason || 'API_NOT_CONFIGURED' }
     const discussion = store.update(state => {
@@ -146,7 +148,7 @@ export function createAdviser({ store, now, collectContext, responseClient, apiS
       expireDiagnostics(state, actor.principal, now())
       if (state.consultations.some(c => c.key === key)) throw failure('ADVICE_REQUEST_ALREADY_RESERVED')
       const same = c => c.principal === actor.principal && c.conversationId === conversationId && c.taskId === taskId &&
-        (responseContract !== 'delegate-v1' || c.responseContract === responseContract)
+        (!scopedContract || c.responseContract === responseContract)
       if (state.consultations.some(c => same(c) && ['RESERVED', 'RECEIVED', 'UNKNOWN'].includes(c.state))) throw failure('ADVICE_CONVERSATION_BUSY_OR_UNKNOWN')
       const history = state.consultations.filter(c => same(c) && c.state === 'ANSWERED' && c.report?.modelJudgment).slice(-2)
         .flatMap(c => [{ role: 'user', content: c.text }, { role: 'assistant', content: JSON.stringify(c.report.wireJudgment || c.report.modelJudgment) }])
@@ -165,9 +167,10 @@ export function createAdviser({ store, now, collectContext, responseClient, apiS
     try {
       const input = [...discussion, { role: 'user', content: JSON.stringify(redactDiagnostic({ question: text, evidence: context, evidenceRegistry: registry })) }]
       if (!safe(JSON.stringify(input))) throw failure('ADVICE_CONTEXT_SENSITIVE')
-      const response = await responseClient({ requestId, input, instructions: compact ? compactInstructions : responseContract === 'delegate-v1' ? `${instructions} ${context.delegateInstructions}` : instructions, maxOutputTokens,
+      const response = await responseClient({ requestId, input, instructions: compact ? compactInstructions : judgment ? context.delegateInstructions : responseContract === 'delegate-v1' ? `${instructions} ${context.delegateInstructions}` : instructions, maxOutputTokens,
         ...(reasoningEffort || compact ? { reasoningEffort: reasoningEffort || 'low' } : {}),
-        format: { type: 'json_schema', name: compact ? 'vuda_compact_advice_v2' : 'vuda_development_advice', strict: true, schema: compact ? compactRequestSchema(registry) : adviceSchema }, onReceived: saveReceipt })
+        format: { type: 'json_schema', name: compact ? 'vuda_compact_advice_v2' : judgment ? 'vuda_user_judgment_v1' : 'vuda_development_advice', strict: true,
+          schema: compact ? compactRequestSchema(registry) : judgment ? judgmentRequestSchema(registry) : adviceSchema }, onReceived: saveReceipt })
       saveReceipt(response)
       incompleteAdvice(response)
       if (typeof response.output !== 'string' || !response.output.trim()) throw Object.assign(failure('API_FINAL_TEXT_MISSING'), {
@@ -176,11 +179,12 @@ export function createAdviser({ store, now, collectContext, responseClient, apiS
       if (diagnostic.outputRedacted || diagnostic.outputTruncated) throw Object.assign(failure('ADVICE_OUTPUT_REDACTED_OR_TOO_LARGE'), { stage: 'PRIVACY', issues: [{ code: 'OUTPUT_REQUIRES_REDACTION_OR_TRUNCATION', field: 'output' }] })
       let wireJudgment
       try { wireJudgment = JSON.parse(response.output) } catch { throw Object.assign(failure('ADVICE_JSON_INVALID'), { stage: 'JSON', issues: [{ code: 'JSON_PARSE_FAILED', field: 'output' }] }) }
-      const modelJudgment = compact ? decodeCompactAdvice(wireJudgment, registry, taskId, context.task.owner) : wireJudgment
+      const modelJudgment = compact ? decodeCompactAdvice(wireJudgment, registry, taskId, context.task.owner) : judgment ? decodeJudgmentAdvice(wireJudgment, registry, taskId, context.task.owner) : wireJudgment
       validate(modelJudgment, context)
       const assessment = checkClaims(modelJudgment, registry, taskId, now())
-      const scopeCovered = !compact || ['task.status', 'qa.result'].every(field => assessment.claims.some(c => c.field === field && c.state === 'SUPPORTED'))
-      if (compact && (!scopeCovered || wireJudgment.decision === 'UNKNOWN')) assessment.importantClaimsSupported = false
+      const requiredClaims = judgment ? ['task.status', ...(context.leadReports?.length ? ['lead.state'] : [])] : ['task.status', 'qa.result']
+      const scopeCovered = !(compact || judgment) || requiredClaims.every(field => assessment.claims.some(c => c.field === field && c.state === 'SUPPORTED'))
+      if ((compact || judgment) && (!scopeCovered || wireJudgment.decision === 'UNKNOWN')) assessment.importantClaimsSupported = false
       assessment.scope = scopeCovered ? 'CORE_FIELDS_COVERED' : 'UNKNOWN'
       store.update(state => { state.consultations.find(c => c.key === key).diagnostic.validation = { ...redactDiagnostic(assessment), validatedAt: now() } })
       if (assessment.issues.length) throw Object.assign(failure('ADVICE_UNGROUNDED'), { stage: 'EVIDENCE', issues: assessment.issues, assessment })
@@ -197,7 +201,7 @@ export function createAdviser({ store, now, collectContext, responseClient, apiS
       const action = changed || targetMismatch || workNotReady || requiresClaims && !assessment.importantClaimsSupported || modelJudgment.decisionType === 'BLOCKED' ? 'BLOCKED' : closed ? 'REPORT_ONLY' : modelJudgment.action
       const report = { ...base, state: 'ANSWERED', modelJudgment,
         responseId: response.responseId, usageId: response.usageId, claims: assessment.claims, freeTextState: 'UNKNOWN',
-        ...(compact ? { wireJudgment, responseContract, classification: { output: 'COMPLETE', format: 'FORMAT_PASS', grounding: !changed && !targetMismatch && assessment.importantClaimsSupported ? 'GROUNDING_PASS' : 'UNKNOWN', advice: 'ADVICE_UNVERIFIED' } } : {}),
+        ...(compact || judgment ? { wireJudgment, responseContract, classification: { output: 'COMPLETE', format: 'FORMAT_PASS', grounding: !changed && !targetMismatch && assessment.importantClaimsSupported ? 'GROUNDING_PASS' : 'UNKNOWN', advice: 'ADVICE_UNVERIFIED' } } : {}),
         conversationMode: 'LOCAL_BOUNDED_MESSAGE_REPLAY_STORE_FALSE',
         policy: { action, authorityChanged: changed, targetMismatch, workNotReady, scopeCovered, userApprovalRequired: modelJudgment.userApprovalRequired || action !== 'REPORT_ONLY',
           taskExecutionApproved: false, acceptance: 'NOT_GRANTED', validation: 'STRUCTURE_REFERENCES_AND_CONTRACT_CHECKED_NOT_FACTUAL_ACCEPTANCE',

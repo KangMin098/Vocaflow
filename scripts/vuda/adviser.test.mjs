@@ -10,7 +10,7 @@ import { hash } from './evidence.mjs'
 import { createAdviceContext, createAdviser } from './adviser.mjs'
 import { configureInterpreter } from './interpreter.mjs'
 import { handleInput } from './adapters.mjs'
-import { evidenceRegistry, checkClaims, compactAdviceSchema, compactRequestSchema, compactOutputBytes, decodeCompactAdvice } from './advice-validation.mjs'
+import { evidenceRegistry, checkClaims, compactAdviceSchema, compactRequestSchema, judgmentRequestSchema, decodeJudgmentAdvice, compactOutputBytes, decodeCompactAdvice } from './advice-validation.mjs'
 import { readAdviceDiagnostic, diagnosticRetentionMs } from './advice-diagnostics.mjs'
 import { createResponseClient, observeResponseUsage, extractResponseOutput } from './interpreter.mjs'
 import { findSecrets } from '../../agents/scripts/lib.mjs'
@@ -753,4 +753,28 @@ test('MOCK request-specific enum follows changed source versions without mutatin
   assert.ok(next.properties.claims.items.properties.evidence_ids.items.enum.includes(newGit))
   assert.ok(!next.properties.claims.items.properties.evidence_ids.items.enum.includes(oldGit))
   assert.equal(JSON.stringify(oldSchema), saved)
+})
+
+test('MOCK five-field judgment permits substantive analysis but cannot promote prose to an executable action', async t => {
+  const f = compactFixture(t), registry = evidenceRegistry(await f.collectContext('T-0012'))
+  const wire = { decision: 'ANALYSIS', claims: [{ field: 'task.status', value: 'COMPLETED', evidence_ids: [registry[0].id] }],
+    uncertainties: ['Learner value unverified'], next_action: 'Evidence and alternatives: ' + 'analysis '.repeat(180), approval_required: false }
+  const schema = judgmentRequestSchema(registry)
+  assert.deepEqual(schema.required, compactAdviceSchema.required)
+  assert.equal(schema.properties.claims.maxItems, 2)
+  assert.equal(schema.properties.next_action.type, 'string')
+  assert.equal(schema.properties.next_action.enum, undefined)
+  const decoded = decodeJudgmentAdvice(wire, registry, 'T-0012', 'owner')
+  assert.equal(decoded.action, 'REPORT_ONLY')
+  assert.equal(decoded.recommendedNextAction, wire.next_action)
+  assert.equal(checkClaims(decoded, registry, 'T-0012', f.now()).importantClaimsSupported, true)
+  assert.throws(() => decodeJudgmentAdvice({ ...wire, next_action: 'x'.repeat(2001) }, registry, 'T-0012', 'owner'), { code: 'ADVICE_RESPONSE_INVALID' })
+})
+
+test('MOCK invalid request timeout is rejected before a reservation or external call', async t => {
+  const f = fixture(t)
+  const client = createResponseClient({ store: f.store, now: f.now, config: { apiKey: 'test-only', model: 'gpt-6.1-terra', dailyUsd: 1, monthlyUsd: 1, inputPerMillion: 1, outputPerMillion: 5 },
+    fetcher: () => assert.fail('No network for invalid timeout') })
+  await assert.rejects(client({ input: 'test', instructions: 'test', timeoutMs: 181000 }), { code: 'API_TIMEOUT_INVALID' })
+  assert.equal(f.store.read().usage.length, 0)
 })
