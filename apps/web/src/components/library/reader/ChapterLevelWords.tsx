@@ -19,6 +19,8 @@ import {
   type LeveledChapterResult,
 } from '@/lib/library/chapter-words-queries'
 import { createClient } from '@/lib/supabase/client'
+import { normalizeForMatch } from '@/lib/scriptquiz/evidence'
+import { readerSentenceFor } from '@/lib/scriptquiz/reader-anchor'
 import { Check, ChevronDown, Target } from 'lucide-react'
 import { useCallback, useEffect, useRef, useState } from 'react'
 
@@ -30,6 +32,50 @@ interface ChapterLevelWordsProps {
    * 실제 읽기 리더(`/text/[id]`)의 학습 인사이트 패널이 이 형태를 쓴다.
    */
   bare?: boolean
+  sourceSentenceAction?: SourceSentenceAction
+}
+
+export type SourceSentenceAction = (sentence: string) => (() => void) | null
+
+export function chapterSourceIdentity(
+  scope: { ownerId?: string | null; bookId: string | null; chapterIdx: number | null; textId: string },
+  sentences: ReadonlyArray<{ id: number; text: string }>,
+): string | null {
+  if (!scope.ownerId || !scope.bookId || scope.chapterIdx === null) return null
+  return JSON.stringify([scope.ownerId, scope.bookId, scope.chapterIdx, scope.textId, sentences.map((s) => [s.id, s.text])])
+}
+
+interface ChapterQuizRequest { sentenceId: number | null; autoMove: boolean; generation: number }
+
+export function nextChapterQuizRequest(previous: ChapterQuizRequest | null, sentenceId: number | null, autoMove: boolean): ChapterQuizRequest {
+  const started = autoMove && sentenceId !== null && (!previous?.autoMove || previous.sentenceId !== sentenceId)
+  return { sentenceId, autoMove, generation: (previous?.generation ?? 0) + (started ? 1 : 0) }
+}
+
+export function visibleChapterSourceAnchor(
+  anchor: { context: string; sentenceId: number; quizGeneration?: number } | null,
+  context: string | null,
+  quizGeneration = 0,
+): number | null {
+  return anchor && anchor.context === context && (anchor.quizGeneration ?? 0) === quizGeneration ? anchor.sentenceId : null
+}
+
+/** A prepared source sentence must identify exactly one sentence in this viewer's current chapter. */
+export function chapterSourceAction(
+  sentence: string,
+  sentences: ReadonlyArray<{ id: number; text: string }>,
+  context: string | null,
+  currentContext: () => string | null,
+  reveal: (sentenceId: number) => void,
+): (() => void) | null {
+  if (!context) return null
+  const target = normalizeForMatch(sentence)
+  if (!target) return null
+  const exact = sentences.filter((item) => normalizeForMatch(item.text) === target)
+  if (exact.length !== 1) return null
+  const id = readerSentenceFor(sentence, 0, exact)
+  if (id === null) return null
+  return () => { if (currentContext() === context) reveal(id) }
 }
 
 /** 선정 근거 문구 → 색 토큰. 색만으로 구분하지 않도록 문구를 항상 함께 노출한다. */
@@ -59,6 +105,7 @@ export function ChapterLevelWords({
   libraryBookId,
   chapterIdx,
   bare = false,
+  sourceSentenceAction,
 }: ChapterLevelWordsProps) {
   const [state, setState] = useState<PanelState>({ kind: 'loading' })
   const [saving, setSaving] = useState(false)
@@ -183,6 +230,7 @@ export function ChapterLevelWords({
           saved={saved}
           saveError={saveError}
           onSave={handleSave}
+          sourceSentenceAction={sourceSentenceAction}
         />
       )}
 
@@ -232,12 +280,14 @@ function DeliveredBody({
   saved,
   saveError,
   onSave,
+  sourceSentenceAction,
 }: {
   result: DeliveryResult
   saving: boolean
   saved: boolean
   saveError: string | null
   onSave: () => void
+  sourceSentenceAction?: SourceSentenceAction
 }) {
   const [openWord, setOpenWord] = useState<string | null>(null)
   const m = result.meta
@@ -268,6 +318,7 @@ function DeliveredBody({
           const rs = reasonStyle(w.reason)
           const open = openWord === w.word
           const hasContext = !!(w.sourceSentence ?? w.exampleEn)
+          const viewSource = w.sourceSentence ? sourceSentenceAction?.(w.sourceSentence) : null
           return (
             <li key={w.word} className="py-1">
               <button
@@ -308,9 +359,14 @@ function DeliveredBody({
               </button>
 
               {open && hasContext && (
-                <p className="mb-2 ml-1 mr-1 rounded-[var(--r-sm)] bg-[var(--bg3)] px-3 py-2 font-body text-[12px] italic leading-relaxed text-[var(--t2)]">
-                  {w.sourceSentence ?? w.exampleEn}
-                </p>
+                <div className="mb-2 ml-1 mr-1 rounded-[var(--r-sm)] bg-[var(--bg3)] px-3 py-2">
+                  <p className="font-body text-[12px] italic leading-relaxed text-[var(--t2)]">{w.sourceSentence ?? w.exampleEn}</p>
+                  {viewSource && (
+                    <button type="button" onClick={viewSource} className="mt-1 inline-flex min-h-[44px] items-center rounded-[var(--r-sm)] px-2 font-body text-[12px] font-[600] text-[var(--p)] underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--p)]">
+                      원문에서 보기
+                    </button>
+                  )}
+                </div>
               )}
             </li>
           )

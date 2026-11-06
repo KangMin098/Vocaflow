@@ -8,7 +8,7 @@
 import { createRequire } from 'node:module'
 import fs from 'node:fs'
 import http from 'node:http'
-import { resolve } from 'node:path'
+import { basename, dirname, resolve } from 'node:path'
 import type { AddressInfo } from 'node:net'
 import { chromium, type Browser, type Page } from '@playwright/test'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
@@ -47,13 +47,36 @@ export async function getChapterWordsForUser() { return window.__legacy }
 export async function commitChapterVocab() { window.__writes.push('commit'); return 3 }`,
 }
 
-const ENTRY = `import { createElement } from 'react'
+const ENTRY = `import { createElement, useEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { flushSync } from 'react-dom'
-import { ChapterLevelWords } from '__src__'
+import * as ChapterPanel from '__src__'
+import { InsightPanel } from '@/components/workspace/InsightPanel'
+import { ReadingUniverse } from '@/components/workspace/ReadingUniverse'
+const { ChapterLevelWords } = ChapterPanel
 window.__calls = []; window.__writes = []; window.__authCalls = 0; window.__authMode = 'user'; window.__legacy = { words: [], meta: null }
 let root = null
 window.__mount = (book, ch) => { root = createRoot(document.getElementById('root')); flushSync(() => root.render(createElement(ChapterLevelWords, { libraryBookId: book, chapterIdx: ch }))) }
+function SourceReturn({ duplicate }) {
+  const [open, setOpen] = useState(true), [picked, setPicked] = useState(null)
+  const context = useRef('owner/book/chapter/body'), host = useRef(null)
+  const sentences = [{id:3,text:'A river here.'},{id:7,text:'A harbor here.'}, ...(duplicate ? [{id:9,text:'A harbor here.'}] : [])]
+  const sourceAction = sentence => {
+    const make = ChapterPanel[window.__sourceFactory]
+    return make ? make(sentence, sentences, context.current, () => context.current, id => { window.__sourceMoves++; setPicked({id}); setOpen(false) }) : null
+  }
+  useEffect(() => {
+    if(!picked) return
+    const frame = requestAnimationFrame(() => { const el = host.current?.querySelector('[data-evidence-anchor]'); el?.scrollIntoView({block:'center'}); el?.focus({preventScroll:true}) })
+    return () => cancelAnimationFrame(frame)
+  }, [picked])
+  return createElement('div', {ref:host},
+    createElement('button',{type:'button',onClick:()=>setOpen(true)},'학습 단어 보기'),
+    createElement(ReadingUniverse,{paragraphs:[{id:0,sentences:sentences.map(s=>({id:s.id,parts:[{text:s.text}]}))}],isFocusMode:false,onWordHover(){},onSentencePlay(){},playingSentenceId:null,anchorSentenceId:picked?.id??null,anchorAutoMove:false}),
+    createElement(InsightPanel,{isOpen:open,onClose:()=>setOpen(false),bookmarks:[],memoryStats:null,libraryBookId:'book-1',chapterIdx:2,sourceContext:context.current,sourceSentenceAction:sourceAction}))
+}
+window.__sourceFactory='chapterSourceAction';window.__sourceMoves=0
+window.__mountSourceReturn = duplicate => {root=createRoot(document.getElementById('root'));flushSync(()=>root.render(createElement(SourceReturn,{duplicate})))}
 window.__ready = true`
 
 async function buildHarness(): Promise<string> {
@@ -68,6 +91,7 @@ async function buildHarness(): Promise<string> {
       name: 'doubles',
       setup(b) {
         b.onResolve({ filter: /^__src__$/ }, () => ({ path: SRC }))
+        b.onResolve({ filter: /^@\/components\/library\/reader\/ChapterLevelWords$/ }, () => ({ path: SRC }))
         b.onResolve({ filter: /^(@\/lib\/supabase\/client|@\/lib\/library\/chapter-words-queries)$/ }, (a) => ({ path: a.path, namespace: 'double' }))
         b.onLoad({ filter: /.*/, namespace: 'double' }, (a) => ({ contents: DOUBLES[a.path]!, loader: 'jsx', resolveDir: WEB }))
         b.onResolve({ filter: /^@\// }, async (a) => b.resolve('./src/' + a.path.slice(2), { resolveDir: WEB, kind: a.kind }))
@@ -86,30 +110,39 @@ const DELIVERED = (word: string) => ({
 })
 
 type Call = { book: string; ch: number; resolve: (v: unknown) => void; reject: (e: unknown) => void }
-type W = Window & { __calls: Call[]; __writes: string[]; __authCalls: number; __authMode: string; __legacy: unknown; __mount: (b: string, c: number) => void; __ready?: boolean }
+type W = Window & { __calls: Call[]; __writes: string[]; __authCalls: number; __authMode: string; __legacy: unknown; __mount: (b: string, c: number) => void; __mountSourceReturn: (duplicate: boolean) => void; __sourceMoves: number; __ready?: boolean }
 
 let server: http.Server
 let browser: Browser
 let page: Page
 let url = ''
 let external = 0
+let fixtureGets = 0
 const pageErrors: string[] = []
 
 beforeAll(async () => {
   const html = await buildHarness()
-  server = http.createServer((_q, s) => { s.writeHead(200, { 'content-type': 'text/html; charset=utf-8' }); s.end(html) })
+  server = http.createServer((q, s) => { if (q.method === 'GET') fixtureGets++; s.writeHead(200, { 'content-type': 'text/html; charset=utf-8' }); s.end(html) })
   await new Promise<void>((r) => server.listen(0, '127.0.0.1', () => r()))
   url = `http://127.0.0.1:${(server.address() as AddressInfo).port}/`
   browser = await chromium.launch()
   page = await browser.newPage({ viewport: { width: 1280, height: 900 } })
   page.on('pageerror', (e) => pageErrors.push(String(e)))
   page.on('console', () => {})
-  await page.route('**/*', (r) => (r.request().url().startsWith(url) ? r.continue() : (external++, r.abort())))
+  await page.route('**/*', (r) => {
+    const requested = new URL(r.request().url())
+    if (CSS && requested.origin === new URL(url).origin && requested.pathname.startsWith('/_next/static/media/')) {
+      const asset = resolve(dirname(resolve(process.env.CLW_CSS!)), '../../media', basename(requested.pathname))
+      if (fs.existsSync(asset)) return r.fulfill({ body: fs.readFileSync(asset) })
+    }
+    return r.request().url() === url ? r.continue() : (external++, r.abort())
+  })
 }, 120_000)
 
 afterAll(async () => {
   await browser?.close()
   server?.close()
+  console.info('[CLW isolated fixture]', { fixtureGets, blockedExternalRequests: external })
   expect(external).toBe(0)
 })
 
@@ -132,6 +165,66 @@ const settle = (i: number, ok: boolean, word = 'harbor') =>
   }, [i, ok, DELIVERED(word)] as const)
 const text = () => page.locator('#root').innerText()
 const retryBtn = () => page.getByRole('button', { name: /다시 불러오/ })
+
+describe('ChapterLevelWords — source return', () => {
+  async function sourcePreview(width: number, duplicate = false, exampleOnly = false) {
+    pageErrors.length = 0
+    await page.setViewportSize({ width, height: 900 })
+    await page.goto(url)
+    await page.waitForFunction(() => (window as unknown as W).__ready)
+    await page.evaluate((duplicate) => (window as unknown as W).__mountSourceReturn(duplicate), duplicate)
+    await page.waitForFunction(() => (window as unknown as W).__calls.length === 1)
+    const result = DELIVERED('harbor')
+    if (exampleOnly) Object.assign(result.words[0]!, { sourceSentence: null, exampleEn: 'A harbor here.' })
+    await page.evaluate((result) => (window as unknown as W).__calls[0]!.resolve(result), result)
+    const word = page.getByRole('button', { name: /^harbor/ })
+    await word.focus()
+    await page.keyboard.press('Enter')
+    if (SHOTS) {
+      fs.mkdirSync(SHOTS, { recursive: true })
+      await page.screenshot({ path: resolve(SHOTS, `source-open-${width}-${duplicate}-${exampleOnly}.png`), fullPage: true })
+    }
+  }
+
+  for (const width of [1280, 1440]) it(`${width}: explicit keyboard return closes the actual insight and focuses the highlighted source; repeat return still works`, async () => {
+    await sourcePreview(width)
+    const action = page.getByRole('button', { name: '원문에서 보기', exact: true })
+    expect(await action.count()).toBe(1)
+    await page.keyboard.press('Tab')
+    expect(await action.evaluate((el) => el === document.activeElement && el.matches(':focus-visible'))).toBe(true)
+    const box = await action.boundingBox()
+    expect(box!.height).toBeGreaterThanOrEqual(44)
+    expect(box!.width).toBeGreaterThanOrEqual(44)
+    expect(await action.evaluate((el) => getComputedStyle(el).outlineStyle)).not.toBe('none')
+    await page.keyboard.press('Enter')
+    await page.waitForFunction(() => document.activeElement?.hasAttribute('data-evidence-anchor'))
+    expect(await page.locator('[data-evidence-anchor]').textContent()).toContain('A harbor here.')
+    expect(await page.getByRole('dialog', { name: '학습 인사이트', includeHidden: true }).getAttribute('aria-hidden')).toBe('true')
+    await page.waitForFunction(() => {
+      const panel = document.querySelector('[role="dialog"][aria-label="학습 인사이트"]')
+      return panel && panel.getBoundingClientRect().left >= innerWidth - 0.5
+    })
+    expect(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)).toBe(false)
+    if (SHOTS) await page.screenshot({ path: resolve(SHOTS, `source-return-${width}.png`), fullPage: true })
+    await page.getByRole('button', { name: '학습 단어 보기' }).click()
+    await page.waitForFunction(() => (window as unknown as W).__calls.length === 2)
+    await page.evaluate((result) => (window as unknown as W).__calls[1]!.resolve(result), DELIVERED('harbor'))
+    await page.getByRole('button', { name: /^harbor/ }).click()
+    await action.click()
+    await page.waitForFunction(() => (window as unknown as W).__sourceMoves === 2 && document.activeElement?.hasAttribute('data-evidence-anchor'))
+    expect(await page.evaluate(() => (window as unknown as W).__writes)).toEqual([])
+    expect(pageErrors).toEqual([])
+  })
+
+  it.each([['duplicate', true, false], ['example only', false, true]] as const)('%s offers no source movement', async (_label, duplicate, exampleOnly) => {
+    await sourcePreview(1280, duplicate, exampleOnly)
+    expect(await page.getByRole('button', { name: '원문에서 보기', exact: true }).count()).toBe(0)
+    expect(await page.evaluate(() => (window as unknown as W).__sourceMoves)).toBe(0)
+    expect(await page.locator('[data-evidence-anchor]').count()).toBe(0)
+    expect(await page.evaluate(() => (window as unknown as W).__writes)).toEqual([])
+    expect(pageErrors).toEqual([])
+  })
+})
 
 describe('ChapterLevelWords — 읽기 실패 복구 · 인증 오류 구분', () => {
   it('(a) deliver 실패 → 다시 불러오기 버튼 · Enter 로 다시 읽어 단어를 보인다(자동 재시도 없음)', async () => {
