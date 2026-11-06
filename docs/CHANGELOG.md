@@ -1,4 +1,5 @@
 # CHANGELOG
+- fix(library): recover book vocabulary toggles and preview reads after failure.
 - fix(practice): consume grading and next-item transitions once.
 - fix(pairflip): preserve the countdown across card feedback.
 - fix(spellforge): consume paused feedback progression once.
