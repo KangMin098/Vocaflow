@@ -188,6 +188,40 @@ usage 자체와 각 토큰은 MISSING/NULL/ZERO/VALUE/INVALID로 구분한다. �
 
 두 상한과 strict Structured Outputs는 공식 지원 범위다. [reasoning 문서](https://developers.openai.com/api/docs/guides/reasoning)에 따라 출력 상한은 비가시적 추론·형식 토큰도 포함하므로 B는 완료 여유를 늘리지만 실제 성공이나 판단 품질 향상을 입증하지 않는다. 두 후보 모두 low이므로 effort 변경에 의한 상대 품질 저하는 없으나 복잡한 판단의 정확성을 보장하지 않는다. 기본값은 A이며 B는 명시적 새 승인 후에만 선택한다. 이전 승인은 모두 소진됐다. 새 1회 호출은 입력·단가·일/월 기존 예약액·$0.10 한도를 다시 확인하고 재시도 없이 수행해야 한다. 12시간 TTL에서 B는 한도 초과로 거부한다.
 
+### 사용자 대리 판단과 모델별 단계 검증
+
+VUDA의 우선 목표는 사용자의 결과 분석·문제 해결·제품 설계 검토·다음 기존 작업 판단·지시 작성·결과 재검토를 대행하는 것이다. VFC/Git·메시지·ACK는 그 근거와 전달 수단이다. `delegate.mjs`는 기존 Core·Responses 클라이언트·전체 자문 스키마·Evidence ID 검증·원자적 저장을 조합한다. 새 실행자나 Harness는 만들지 않는다. `gpt-6.1-sol`은 기존 라이브 API 설정 경로와 새 대리 경로에서 격리하며 다른 모델까지 차단하지 않는다. 과거 Sol 응답은 명시적인 오프라인 transport로만 재생할 수 있다.
+
+`VUDA_DELEGATE_MODEL`로 모델을 선택한다. 기본 후보는 gpt-6.1-terra이며 gpt-6-sol·gpt-6-astra·gpt-6-luna도 지원 목록에 있다. [Terra](https://developers.openai.com/api/docs/models/gpt-6.1-terra), [Sol](https://developers.openai.com/api/docs/models/gpt-6-sol), [Astra](https://developers.openai.com/api/docs/models/gpt-6-astra), [Luna](https://developers.openai.com/api/docs/models/gpt-6-luna)의 Responses·Structured Outputs 및 추론 옵션을 확인했다. 실제 계정 접근·응답 완료율·판단 품질·속도는 아직 미검증이다. 자동 모델 전환이나 재시도는 없다. 고난도 판단은 설정으로 모델과 effort를 선택하며 실제 비교 전 기본/고난도 최종 모델을 확정하지 않는다.
+
+| VUDA_DELEGATE_STAGE | 검증 대상 | Terra 기본 설정 | 입력 상한 전체 캐시 쓰기 포함 최악 비용 |
+|---|---|---|---|
+| text | 짧은 일반 질문의 완전한 최종 텍스트·응답 보존만 | none / 출력 1,024 / 입력 4,096 | $0.01024 |
+| structured | 기존 compact-v2 5필드·Evidence ID 형식·저장 | medium / 출력 4,096 / 입력 32,000 | $0.06048 |
+| judgment | 실제 결과 분석과 정본 대조·UNKNOWN 분리 | medium / 출력 8,192 / 입력 32,000 | $0.08096 |
+| delegate | 검토한 사실에서 계약·수용 기준·금지 사항을 갖춘 미전송 지시 초안 | medium / 출력 8,192 / 입력 32,000 | $0.08096 |
+
+단계별 결과는 독립 판정하며 한 단계의 성공으로 다음 단계를 자동 호출하지 않는다. text의 기본 요청당 비용 한도는 $0.02이며 실제 호출 승인은 별도다. text는 프로젝트 맥락·JSON Schema·명시적 캐시 설정을 보내지 않는다. 캐시 설정 생략은 공급자의 기본 캐시 쓰기를 비활성화한다는 뜻이 아니므로 기본 30분 쓰기 단가로 예약한다. 나머지 단계는 Standard·30m를 명시한다. 출력 예산은 추론을 포함하며 비용에 추론 토큰을 이중 합산하지 않는다. Terra Standard 백만 토큰당 입력 $1·캐시 읽기 $0.05·30분 쓰기 $1.25·출력 $5를 사용한다. 모델별 단가·일/월 예약·입력 바이트 기반 보수적 상한을 호출 전에 검사하며 상한 초과는 차단한다. 단가 확인일은 2026-11-06이고 이후 실호출 승인 전 재확인한다.
+
+미리보기 예시(유료 호출 없음):
+
+```powershell
+$env:VUDA_DELEGATE_STAGE = 'text'
+$env:VUDA_DELEGATE_MODEL = 'gpt-6.1-terra'
+node scripts/vuda/cli.mjs model-check VUDA-TERRA-TEXT-01 --preview
+$env:VUDA_DELEGATE_STAGE = 'judgment'
+$env:VUDA_DELEGATE_SOURCE_REQUEST_ID = '1bc2c9ac-c183-401c-b7ac-dccf5c7444f7'
+node scripts/vuda/cli.mjs delegate T-0002 '기존 Lead 보고의 근거 부족과 다음 행동을 분석해줘' --preview
+```
+
+로컬 chat은 `/delegate T-0002 질문` 또는 `대리판단 T-0002 질문`을 받는다. 실제 호출에는 기존 일반 API 승인과 별개인 `VUDA_DELEGATE_SPEND_APPROVED=1`, 정확한 `VUDA_DELEGATE_APPROVED_REQUEST_ID`, 모델·단계·`VUDA_DELEGATE_MAX_USD`, 일/월 예산과 로컬 키가 필요하다. 이는 대화에서의 명시적 유료 호출 승인을 대체하지 않는다. CLI의 stdin JSON으로 requestId/conversationId/preview를 지정할 수 있고 chat은 설정된 정확한 승인 ID를 사용한다. 같은 ID의 예약은 모델을 바꾸거나 재시작해도 재호출하지 않는다. text는 model-check, 다른 단계는 delegate 명령을 사용한다. `VUDA_DELEGATE_REASONING`, `VUDA_DELEGATE_OUTPUT_TOKENS`, `VUDA_DELEGATE_INPUT_TOKENS`로 승인된 설정만 조정한다. API 키·로컬 비밀 설정은 출력·Git에 넣지 않는다.
+
+맥락은 장기 목표·운영 정책·현재 작업·일시 질문으로 나눈다. 목표/전략/수용 기준·CSAT·Library/어휘/기사·학습 모델의 선택된 발췌에 출처·해시·생략 표시를 붙인다. VCP를 VCB로 임의 치환하지 않으며 이름·수용 범위가 불명확하면 UNKNOWN이다. 현재 역할과 최대 6개 기존 후보는 VFC에서 읽으며 전체 마스터플랜 순위라고 주장하지 않는다. 기존 Lead 보고는 사용자 소유 기록 중 대상 TASK와 일치하는 한 건만 사용하고 `VUDA_DELEGATE_SOURCE_REQUEST_ID`로 정확한 과거 사례를 선택할 수 있다. 전체 채팅은 보내지 않으며 같은 TASK의 이전 수용 응답은 최대 두 교환만 재사용한다. ChatGPT 웹 기억을 공유한다고 가정하지 않는다.
+
+복잡한 판단은 기존 전체 자문 계약의 근거·대안·권고·불확실성·승인 필요 여부·typed claims를 사용한다. 과거 Sol compact 스키마를 다시 축소하거나 그 실패 원인을 모델 교체로 해결했다고 주장하지 않는다. 확인 가능한 TASK/Lead 상태는 독립 대조하되 설계·우선순위 서술은 MODEL_INFERENCE, 학습 가치와 사용자 수정 필요는 실제 평가 전 UNKNOWN/NOT_MEASURED다. QA 성공은 교육 효과나 제품 수용이 아니다. 중요한 사실에 근거가 없거나 정본이 바뀌면 초안을 차단한다. 4단계 초안도 읽기 전용 근거 보완 요청으로 한정하고 수신자·목적·기존 계약·수용 기준·허용 경로·금지 사항·후속 행동을 포함한다. 세션 전송·제품 작업·새 승인 생성은 연결하지 않았다. 일상적인 읽기 전용 권고와 사용자 고유 승인 상신을 구분하지만 판단 품질이 검증됐다고 표시하지 않는다.
+
+2026-11-06 기존 요청 `1bc2c9ac-c183-401c-b7ac-dccf5c7444f7`과 실제 VFC/Git로 임시 저장소에서 오프라인 흐름을 검증했다. T-0002 READY, 과거 Lead ANSWERED_UNVERIFIED, 독립 검증 false의 세 주장은 SUPPORTED였고 체크포인트 재진술을 실행 증거로 승격하지 않았다. 맥락→모의 판단→정본 대조→미전송 근거 보완 초안은 MOCK PASS다. 보수적 입력 계산 29,558, Terra 출력 8,192 포함 예약 상한 $0.0779075이며 정확한 tokenizer 실측이나 실제 모델 성능은 아니다. 근거 부족·목표 충돌·QA/학습 가치 불일치·우선순위 충돌·기술 대안·권한 모호성의 테스트는 계약 처리 검사이며 GPT 판단 품질 점수가 아니다. 추가 외부 호출·Lead 전송·TASK 실행은 0회이고 실제 사용자 개입 감소·모델 품질은 미측정이다. 다음 최초 실검증은 text 단계의 별도 승인 1회로 제한한다.
+
 ### 실제 재검증 및 공식 지원 대기
 
 2026-11-06 마지막 승인 호출 `VUDA-GPT-T0012-FINAL-20261106-04`은 HTTP 200이지만 `incomplete/max_output_tokens`, 원본 `output=[]`, 모든 사용량 항목 명시적 0이었다. Response ID는 `resp_07f89e042921ba83016aedd519fda487d28795831287f20c38`, HTTP Request ID는 `req_166c585c6a7346b8afe0392aced9862f`다. 요청 준비 기록은 UTC 13:24:39.747 / KST 22:24:39.747, 응답 수신은 UTC 13:24:44.478 / KST 22:24:44.478이다. API_PASS/PERSIST_PASS만 PASS이며 FORMAT_PASS/GROUNDING_PASS는 NOT_RUN, 자문은 UNKNOWN·E2E BLOCKED다. 수신 HTTP 본문의 SHA-256은 `d0df77ce47a38cc8588ffc26533d155c26a0abe850aac98641cf6813a04574b0`이며 원본 보존 기록을 대체하거나 수정하지 않는다.

@@ -50,7 +50,7 @@ function readLog(controlRoot, record) {
     commit: record.commit || null, observedAt: record.observed_at || null, excerpt: text.slice(0, 6000), truncated: text.length > 6000 }
 }
 
-export function createAdviceContext({ controlRoot, evidence }) {
+export function createAdviceContext({ controlRoot, evidence, requireQaFailure = true }) {
   return async taskId => {
     const snapshot = await evidence()
     const task = snapshot.tasks.find(t => t.id === taskId)
@@ -62,8 +62,8 @@ export function createAdviceContext({ controlRoot, evidence }) {
       db_scope: original.db_scope, approval_required: original.approval_required, depends_on: original.depends_on }
     if (!original || hash(contract) !== task.contract || original.status !== task.status) throw failure('ADVICE_AUTHORITY_CHANGED')
     const failed = (original.evidence || []).find(e => String(e.result).toLowerCase() === 'fail')
-    if (!failed) throw failure('QA_FAILURE_EVIDENCE_MISSING')
-    const qa = readLog(controlRoot, failed)
+    if (!failed && requireQaFailure) throw failure('QA_FAILURE_EVIDENCE_MISSING')
+    const qa = failed ? readLog(controlRoot, failed) : null
     const goalBytes = fs.readFileSync(path.join(controlRoot, 'goals/PROJECT_GOAL.md'))
     const goalText = goalBytes.toString('utf8').replace(/^\uFEFF/, '')
     const context = { observedAt: snapshot.at, head: snapshot.head, policy: snapshot.policy,
@@ -113,14 +113,14 @@ function validate(result, context) {
 }
 
 /** Advisory state lives in the existing atomic store, separate from commands/approvals and VFC. No transport dependency. */
-export function createAdviser({ store, now, collectContext, responseClient, apiStatus, responseContract = 'compact-v2', maxOutputTokens = 2048 }) {
-  if (![2048, 4096].includes(maxOutputTokens)) throw failure('ADVICE_OUTPUT_BUDGET_INVALID')
+export function createAdviser({ store, now, collectContext, responseClient, apiStatus, responseContract = 'compact-v2', maxOutputTokens = 2048, reasoningEffort }) {
+  if (![2048, 4096, 8192].includes(maxOutputTokens)) throw failure('ADVICE_OUTPUT_BUDGET_INVALID')
   return async (actor, { taskId, text, requestId = randomUUID(), conversationId = taskId, preview = false }) => {
     localDiagnosticActor(actor)
     if (!/^T-\d+$/.test(taskId || '') || !/^[a-zA-Z0-9-]{1,80}$/.test(requestId) || !/^[a-zA-Z0-9-]{1,80}$/.test(conversationId || '') ||
         typeof text !== 'string' || !text.trim() || text.length > 4000 || !safe(text)) throw failure('ADVICE_INPUT_INVALID')
     const key = hash([actor.principal, requestId])
-    const inputHash = hash([taskId, text, conversationId])
+    const inputHash = hash(responseContract === 'delegate-v1' ? [taskId, text, conversationId, responseContract] : [taskId, text, conversationId])
     const previous = (store.read().consultations || []).find(c => c.key === key)
     if (previous && !preview) {
       if (previous.inputHash !== inputHash) throw failure('REQUEST_ID_CONFLICT')
@@ -139,17 +139,18 @@ export function createAdviser({ store, now, collectContext, responseClient, apiS
     const context = await collectContext(taskId)
     const registry = evidenceRegistry(context)
     const compact = responseContract === 'compact-v2'
-    const base = { kind: 'gpt_advice', requestId, conversationId, context, sendAuthorized: false, executionAuthorized: false, approvalCreated: false }
+    const base = { kind: 'gpt_advice', requestId, conversationId, responseContract, context, sendAuthorized: false, executionAuthorized: false, approvalCreated: false }
     if (preview || !responseClient) return { ...base, state: preview ? 'PREVIEW' : 'BLOCKED', reason: preview ? 'NO_API_CALL' : apiStatus?.reason || 'API_NOT_CONFIGURED' }
     const discussion = store.update(state => {
       state.consultations ||= []
       expireDiagnostics(state, actor.principal, now())
       if (state.consultations.some(c => c.key === key)) throw failure('ADVICE_REQUEST_ALREADY_RESERVED')
-      const same = c => c.principal === actor.principal && c.conversationId === conversationId && c.taskId === taskId
+      const same = c => c.principal === actor.principal && c.conversationId === conversationId && c.taskId === taskId &&
+        (responseContract !== 'delegate-v1' || c.responseContract === responseContract)
       if (state.consultations.some(c => same(c) && ['RESERVED', 'RECEIVED', 'UNKNOWN'].includes(c.state))) throw failure('ADVICE_CONVERSATION_BUSY_OR_UNKNOWN')
       const history = state.consultations.filter(c => same(c) && c.state === 'ANSWERED' && c.report?.modelJudgment).slice(-2)
         .flatMap(c => [{ role: 'user', content: c.text }, { role: 'assistant', content: JSON.stringify(c.report.wireJudgment || c.report.modelJudgment) }])
-      state.consultations.push({ key, requestId, inputHash, principal: actor.principal, taskId, conversationId, text: redactDiagnostic(text), state: 'RESERVED', at: now(), report: redactDiagnostic(base) })
+      state.consultations.push({ key, requestId, inputHash, principal: actor.principal, taskId, conversationId, responseContract, text: redactDiagnostic(text), state: 'RESERVED', at: now(), report: redactDiagnostic(base) })
       return history
     })
     let received = false
@@ -164,8 +165,8 @@ export function createAdviser({ store, now, collectContext, responseClient, apiS
     try {
       const input = [...discussion, { role: 'user', content: JSON.stringify(redactDiagnostic({ question: text, evidence: context, evidenceRegistry: registry })) }]
       if (!safe(JSON.stringify(input))) throw failure('ADVICE_CONTEXT_SENSITIVE')
-      const response = await responseClient({ input, instructions: compact ? compactInstructions : instructions, maxOutputTokens,
-        ...(compact ? { reasoningEffort: 'low' } : {}),
+      const response = await responseClient({ requestId, input, instructions: compact ? compactInstructions : responseContract === 'delegate-v1' ? `${instructions} ${context.delegateInstructions}` : instructions, maxOutputTokens,
+        ...(reasoningEffort || compact ? { reasoningEffort: reasoningEffort || 'low' } : {}),
         format: { type: 'json_schema', name: compact ? 'vuda_compact_advice_v2' : 'vuda_development_advice', strict: true, schema: compact ? compactAdviceSchema : adviceSchema }, onReceived: saveReceipt })
       saveReceipt(response)
       incompleteAdvice(response)
@@ -185,7 +186,8 @@ export function createAdviser({ store, now, collectContext, responseClient, apiS
       if (assessment.issues.length) throw Object.assign(failure('ADVICE_UNGROUNDED'), { stage: 'EVIDENCE', issues: assessment.issues, assessment })
       const fresh = await collectContext(taskId)
       const changed = fresh.head !== context.head || fresh.task.contract !== context.task.contract || fresh.task.status !== context.task.status ||
-        fresh.qa.sha256 !== context.qa.sha256 || fresh.goal.sha256 !== context.goal.sha256 || hash(fresh.followupEvidence) !== hash(context.followupEvidence)
+        fresh.qa?.sha256 !== context.qa?.sha256 || fresh.goal.sha256 !== context.goal.sha256 || hash(fresh.followupEvidence) !== hash(context.followupEvidence) ||
+        fresh.delegateFingerprint !== context.delegateFingerprint
       const targetMismatch = modelJudgment.targetExecutor !== context.task.owner
       const closed = context.task.status === 'COMPLETED'
       // The local policy can only restrict a proposal; model wording can never grant authority.
@@ -203,7 +205,7 @@ export function createAdviser({ store, now, collectContext, responseClient, apiS
         leadInstructionDraft: action === 'BLOCKED' || !assessment.importantClaimsSupported ? null : { targetOwner: context.task.owner, targetSession: context.task.session,
           requiresFreshExplicitSendApproval: true,
           untrustedModelProposal: modelJudgment.recommendedNextAction,
-          text: `Read-only evidence discussion for ${taskId}. VFC ${context.task.status}; Git ${context.head}; historical QA ${context.qa.ref} (${context.qa.sha256}). Report only: distinguish historical failure from current evidence; do not reopen or execute the task. No QA, DB, code, Git, VFC or approval changes. Any further action requires its existing contract and a separate authorized request.` } }
+          text: `Read-only evidence discussion for ${taskId}. VFC ${context.task.status}; Git ${context.head}; historical QA ${context.qa?.ref || 'UNKNOWN'} (${context.qa?.sha256 || 'UNKNOWN'}). Report only: distinguish historical failure from current evidence; do not reopen or execute the task. No QA, DB, code, Git, VFC or approval changes. Any further action requires its existing contract and a separate authorized request.` } }
       store.update(state => { const c = state.consultations.find(c => c.key === key)
         Object.assign(c, { state: 'ANSWERED', report: redactDiagnostic(report) })
         c.diagnostic.validation = { ...redactDiagnostic(assessment), state: action === 'BLOCKED' ? 'BLOCKED' : 'CHECKED', validatedAt: now(),

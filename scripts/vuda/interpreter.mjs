@@ -55,12 +55,12 @@ export function createResponseClient({ store, now, config, fetcher = fetch }) {
   if (!Number.isFinite(cachedInputPerMillion) || cachedInputPerMillion < 0 || cachedInputPerMillion > inputPerMillion) throw failure('API_PRICE_INVALID')
   const cacheWritePerMillion = config.cacheWritePerMillion ?? inputPerMillion * 1.25
   if (!Number.isFinite(cacheWritePerMillion) || cacheWritePerMillion < 0) throw failure('API_PRICE_INVALID')
-  return async ({ input, instructions, format = { type: 'json_object' }, maxOutputTokens = 1024, onReceived, reasoningEffort }) => {
+  return async ({ requestId, input, instructions, format = { type: 'json_object' }, cacheTtl = '30m', maxOutputTokens = 1024, onReceived, reasoningEffort }) => {
     const reservation = ((Buffer.byteLength(JSON.stringify({ input, instructions, format })) + 2048) * Math.max(inputPerMillion, cacheWritePerMillion) + maxOutputTokens * outputPerMillion) / 1e6
     const at = now()
     const id = randomUUID()
-    const body = { model, instructions, input, max_output_tokens: maxOutputTokens, store: false, text: { format }, service_tier: 'default',
-      ...(/^gpt-6/.test(model) ? { prompt_cache_options: { ttl: '30m' } } : {}),
+    const body = { model, instructions, input, max_output_tokens: maxOutputTokens, store: false, ...(format ? { text: { format } } : {}), service_tier: 'default',
+      ...(/^gpt-6/.test(model) && cacheTtl ? { prompt_cache_options: { ttl: cacheTtl } } : {}),
       ...(reasoningEffort && /^gpt-6/.test(model) ? { reasoning: { effort: reasoningEffort } } : {}) }
     const requestSettings = { source: 'AS_CONSTRUCTED_BY_CLIENT_BEFORE_FETCHER', model, maxOutputTokens, reasoning: body.reasoning || null, reasoningPresence: own(body, 'reasoning') ? 'SET' : 'MISSING',
       reasoningModePresence: own(body.reasoning, 'mode') ? 'SET' : 'MISSING', textFormat: format, store: false,
@@ -69,7 +69,8 @@ export function createResponseClient({ store, now, config, fetcher = fetch }) {
     store.update(state => {
       const sum = prefix => state.usage.filter(u => u.at.startsWith(prefix)).reduce((total, u) => total + u.reservedUsd, 0)
       if (sum(at.slice(0, 10)) + reservation > dailyUsd || sum(at.slice(0, 7)) + reservation > monthlyUsd) throw failure('API_BUDGET_EXCEEDED')
-      state.usage.push({ id, at, model, reservedUsd: reservation, state: 'RESERVED', requestSettings: redactDiagnostic(requestSettings) })
+      if (requestId && state.usage.some(u => u.requestId === requestId)) throw failure('API_REQUEST_ALREADY_RESERVED')
+      state.usage.push({ id, ...(requestId ? { requestId } : {}), at, model, reservedUsd: reservation, state: 'RESERVED', requestSettings: redactDiagnostic(requestSettings) })
     })
     let response, data, rawBody = null, source, parseError = null
     try {
@@ -152,6 +153,7 @@ export function createInterpreter(options) {
 
 /** A missing key, explicit spending consent or budget disables only the optional API. */
 export function configureInterpreter({ store, now, env = process.env, fetcher }) {
+  if (env.VUDA_MODEL === 'gpt-6.1-sol') return { interpreter: null, apiStatus: { state: 'BLOCKED', reason: 'MODEL_QUARANTINED_EMPTY_OUTPUT' } }
   if (env.VUDA_API_ENABLED !== '1') return { interpreter: null, apiStatus: { state: 'DISABLED' } }
   if (env.VUDA_API_SPEND_APPROVED !== '1') return { interpreter: null, apiStatus: { state: 'BLOCKED', reason: 'API_SPENDING_APPROVAL_REQUIRED' } }
   try {

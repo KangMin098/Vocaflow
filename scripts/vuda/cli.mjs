@@ -17,6 +17,7 @@ import { receiptIntegrity } from './integrity.mjs'
 import { createReadOnlyConversation } from './conversation.mjs'
 import { createAdviser, createAdviceContext } from './adviser.mjs'
 import { readAdviceDiagnostic } from './advice-diagnostics.mjs'
+import { configureDelegate, createDelegateContext, createDelegate, createModelCheck } from './delegate.mjs'
 
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 const controlRoot = process.env.VUDA_CONTROL_ROOT || 'D:/workspace/Vocaflow-AI-Control'
@@ -60,6 +61,17 @@ const { interpreter, apiStatus, responseClient } = ['collect-receipt', 'advice-i
 const core = readOnlyReceipt ? null : createCore({ store, evidence, now, transport, interpreter, apiStatus,
   readOnlyConversation: createReadOnlyConversation({ repoRoot, evidence }) })
 if (core) core.advise = createAdviser({ store, now, collectContext: createAdviceContext({ controlRoot, evidence }), responseClient, apiStatus })
+const delegateConfig = configureDelegate({ store, now })
+if (core) {
+  const collectContext = createDelegateContext({ controlRoot, repoRoot, evidence, store, principal, sourceRequestId: process.env.VUDA_DELEGATE_SOURCE_REQUEST_ID || null })
+  const delegateHandler = ['judgment', 'delegate'].includes(delegateConfig.plan.stage)
+    ? createDelegate({ store, now, collectContext, ...delegateConfig })
+    : delegateConfig.plan.stage === 'structured'
+      ? createAdviser({ store, now, collectContext: createAdviceContext({ controlRoot, evidence }), ...delegateConfig,
+        maxOutputTokens: [2048, 4096, 8192].includes(delegateConfig.plan.maxOutputTokens) ? delegateConfig.plan.maxOutputTokens : 4096, reasoningEffort: delegateConfig.plan.reasoningEffort })
+      : async () => ({ kind: 'gpt_advice', state: 'BLOCKED', reason: 'USE_MODEL_CHECK_FOR_TEXT_STAGE', modelPlan: delegateConfig.plan })
+  core.delegate = (who, args) => delegateHandler(who, { ...args, requestId: args.requestId || process.env.VUDA_DELEGATE_APPROVED_REQUEST_ID })
+}
 const reportError = error => ({ error: error.code || 'REQUEST_FAILED' })
 try {
   if (mode === 'collect-receipt') {
@@ -81,6 +93,11 @@ try {
     if (words.length !== 1) throw Object.assign(new Error(), { code: 'ADVICE_ARGUMENTS_INVALID' })
     console.log(JSON.stringify(readAdviceDiagnostic({ store, actor, requestId: words[0], now })))
   }
+  else if (mode === 'model-check') console.log(render(await createModelCheck({ store, now, ...delegateConfig })(actor,
+    { requestId: words[0], preview: words.includes('--preview') })))
+  else if (mode === 'delegate') console.log(render(await core.delegate(actor, words.length
+    ? { taskId: words[0], text: words.slice(1).filter(w => w !== '--preview').join(' '), preview: words.includes('--preview') }
+    : JSON.parse(fs.readFileSync(0, 'utf8')))))
   else if (mode === 'advise') console.log(render(await core.advise(actor, words.length
     ? { taskId: words[0], text: words.slice(1).filter(w => w !== '--preview').join(' '), preview: words.includes('--preview') }
     : JSON.parse(fs.readFileSync(0, 'utf8')))))

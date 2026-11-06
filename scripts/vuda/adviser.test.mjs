@@ -376,7 +376,9 @@ function compactFixture(t) {
   ], uncertainties: ['현재 QA와 제품 수용은 UNKNOWN'], next_action: 'REPORT_ONLY', approval_required: false }
   const calls = []
   const simulation = { status: 'completed', reason: null, raw: null }
-  const configured = configureInterpreter({ store: f.store, now: f.now, env: { ...f.env, VUDA_MODEL: 'gpt-6.1-sol' }, fetcher: async (url, options) => {
+  // Historical quarantined-model replay uses an explicit offline transport, never the live configurator.
+  const configured = { apiStatus: { state: 'READY' }, responseClient: createResponseClient({ store: f.store, now: f.now,
+    config: { apiKey: 'test-only', model: 'gpt-6.1-sol', dailyUsd: 1, monthlyUsd: 2, inputPerMillion: 1, outputPerMillion: 2 }, fetcher: async (url, options) => {
     const request = JSON.parse(options.body)
     calls.push(request)
     const registry = JSON.parse(request.input.at(-1).content).evidenceRegistry
@@ -392,7 +394,7 @@ function compactFixture(t) {
       headers: { get: name => { assert.ok(['x-request-id', 'content-type'].includes(name)); return name === 'x-request-id' ? 'req_mock' : 'application/json' } },
       text: async () => { if (simulation.readError) throw Error('mock body read failed'); return simulation.rawHttp ?? JSON.stringify(data) } }
     return { ok: true, json: async () => data }
-  } })
+  } }) }
   const options = { ...f.options, ...configured, responseContract: 'compact-v2' }
   return { ...f, wire, simulation, calls, options, advise: createAdviser(options) }
 }

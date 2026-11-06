@@ -2,6 +2,8 @@
 import { failure } from './store.mjs'
 
 export async function handleInput(core, actor, input) {
+  const delegate = /^(?:\/delegate|대리판단)\s+(T-\d+)\s+([\s\S]+)$/i.exec(input.trim())
+  if (delegate && core.delegate) return core.delegate(actor, { taskId: delegate[1].toUpperCase(), text: delegate[2] })
   const gpt = /^\/gpt\s+(T-\d+)\s+([\s\S]+)$/i.exec(input.trim()) || /^(?:GPT|지피티)(?:에게|에)?\s+(T-\d+)\s+([\s\S]+)$/i.exec(input.trim())
   if (gpt && core.advise) return core.advise(actor, { taskId: gpt[1].toUpperCase(), text: gpt[2] })
   const decide = async args => {
@@ -28,7 +30,9 @@ export function render(result) {
   if (result.kind === 'gpt_advice') return [
     `GPT 자문 ${result.requestId} · ${result.state}${result.reason ? ` · ${result.reason}` : ''}`,
     ...(result.context ? [`${result.context.task.id} ${result.context.task.status} · Git ${result.context.head}`,
-      `과거 QA 실패 ${result.context.qa.ref} · SHA-256 ${result.context.qa.sha256} · 원문 해시 일치`] : []),
+      result.context.qa ? `과거 QA 실패 ${result.context.qa.ref} · SHA-256 ${result.context.qa.sha256} · 원문 해시 일치` : 'QA 실패 원문: 없음/UNKNOWN'] : []),
+    ...(result.modelPlan ? [`모델·단계·비용 계획: ${JSON.stringify(result.modelPlan)}`] : []),
+    ...(result.delegateReview ? [`사용자 대리 판단 검토: ${JSON.stringify(result.delegateReview)}`] : []),
     ...(result.modelJudgment ? [`모델 판단(승인·수용 아님): ${JSON.stringify(result.modelJudgment)}`,
       `계약·권한 판정: ${JSON.stringify(result.policy)}`, `Lead 전달 초안(미전송): ${JSON.stringify(result.leadInstructionDraft)}`] : []),
     '추가 세션 전송·작업 실행·승인 생성: 없음. ChatGPT 웹 세션과 별개의 API 자문입니다.',

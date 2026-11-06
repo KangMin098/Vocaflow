@@ -1,4 +1,5 @@
 # CHANGELOG
+- feat(vuda): add configurable staged GPT delegate judgments with bounded canonical context, one-shot model consent, evidence checks and unsent contract-bound instructions; quarantine the failed Sol route.
 - docs(vuda): record the preserved empty-output API failure, support submission context and isolated advice blocker without enabling retries or stopping independent work.
 - fix(vuda): preserve response transport and output diagnostics, distinguish zero/null/missing usage and unknown costs, and block absent final answers without paid retries.
 - fix(vuda): cap compact GPT advice at two core claims, preserve evidence-bound validation and distinguish token truncation from format or grounding failures without retrying paid calls.

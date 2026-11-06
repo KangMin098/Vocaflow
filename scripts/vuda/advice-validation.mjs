@@ -73,11 +73,14 @@ export function evidenceRegistry(context) {
     make('Git HEAD/rev-list', hash([context.head, context.task.commit, context.task.integrated]), context.head, {
       'git.head': context.head, 'git.commit': context.task.commit, 'git.integrated': context.task.integrated,
     }),
-    make(context.qa.path, context.qa.sha256, context.qa.ref, { 'qa.result': context.qa.result,
-      'qa.commit': context.qa.commit, 'qa.observedAt': context.qa.observedAt }, true, context.qa.observedAt),
+    ...(context.qa ? [make(context.qa.path, context.qa.sha256, context.qa.ref, { 'qa.result': context.qa.result,
+      'qa.commit': context.qa.commit, 'qa.observedAt': context.qa.observedAt }, true, context.qa.observedAt)] : []),
     make(context.goal.ref, context.goal.sha256, context.goal.sha256, {}, true),
     ...context.followupEvidence.map(e => make(`VFC evidence metadata:${e.ref}`, hash(e), e.ref,
       { 'followup.recordedResult': e.result }, false, e.observedAt)),
+    ...(context.documents || []).map(d => make(d.ref, d.sha256, d.sha256, {})),
+    ...(context.leadReports || []).map(r => make(`VUDA report:${r.requestId}`, hash(r), r.requestId,
+      { 'lead.state': r.state, 'lead.independentlyVerified': r.independentlyVerified })),
   ]
 }
 
