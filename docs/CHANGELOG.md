@@ -1,4 +1,5 @@
 # CHANGELOG
+- feat(vuda): prepare one consent-bound T-0006 AC1 evidence question through the existing Lead route, recheck task ownership and prevent status-only proof from accepting AC1.
 - feat(vuda): expand preserved GPT advice into canonical read-only follow-up drafts, resolve task-bound historical commits and separate stage 4A validation from unauthorized stage 4B execution.
 - docs(vuda): preserve Terra's one-shot substantive judgment, frozen six-part evaluation and restart evidence; leave action quality UNKNOWN and stage four unaccepted.
 - feat(vuda): preserve five-field delegate judgments with substantive read-only analysis, protocol and temporal evidence, and independently frozen quality criteria.

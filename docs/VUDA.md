@@ -1,6 +1,16 @@
 <!-- docs/VUDA.md -->
 # VUDA local delegate
 
+## 4B 준비: T-0006 AC1 근거 질의 1건
+
+기존 `prepareLeadStatus`에 고정된 `T0006_AC1_PARTIAL` 조회 범위를 추가했다. 새 전송 어댑터·intent·실행 권한은 만들지 않았다. COMPLETED인 T-0006을 재개하는 handoff가 아니라 기존 공식 담당자에게 보내는 읽기 전용 근거 질문이다. TASK 계약·owner·session·생존 프로세스와 Lead PID 결속을 준비·승인·전송 직전에 검증한다. 질문·메시지 해시는 기존 1회 승인 계약에 포함되며 같은 주제의 전송 시도가 있으면 새 ID로도 반복 전송하지 않는다. 승인 전에는 AWAITING_APPROVAL·sendAttempts=0이다.
+
+2026-11-07 준비 조회에서 VFC T-0006의 owner는 data-contract, 기존 Codex 세션 `01a18b1f-557c-7a83-afb7-27129d09e4ef`, PID 16360, CODEX_HOME `D:/cx`가 일치했다. 공식 `codex queue --thread <UUID> --message <승인된 본문>` 경로와 기존 수신/ACK/RESULT 수집기를 재사용한다. App Server 실시간 연결 성공을 새로 주장하지 않으며 전송 전 재검증이 필수다. T-0006의 기존 전송 기록은 없고 T-0002의 소진된 인계 승인은 재사용하지 않는다.
+
+현재 AC1의 정확한 condition은 「QA·합성 데이터가 사용자 지표와 효과 평가에서 제외된다」, verification_method는 「데이터 lineage 및 권한 테스트」, required_evidence는 「user_type 및 분석 쿼리」다. 공식 criterion JSON의 `not_evaluated`와 과거 T-0006 감사의 PARTIAL을 별도 기록으로 보존한다. 과거 감사는 리텐션 밖 대시보드·퍼널·교사 채널·영상·효과 지표를 지목했으나 현재 미충족을 그대로 입증하지 않는다. 관련 T-0084는 COMPLETED이므로 그 수용 근거와 겹치는지 먼저 확인해야 한다. 이미 확인한 커밋 포함과 독립 리뷰는 반복 조사하지 않는다.
+
+질문은 실제 잔여 미충족 조건·원래 기준·필요한 추가 근거·실제 수정 필요성·기존 TASK 중복 여부만 요청한다. 결과에는 근거 ID·SHA·관측 시점을 요구하고, TASK 상태·Git 참조만 맞아도 AC1 의미 검증은 `ANSWERED_UNVERIFIED`로 남긴다. 응답의 실제 원문과 정본을 독립 대조하기 전에는 AC1 완료나 업무 수용을 부여하지 않는다. 이 준비 단계의 실제 메시지 전송·ACK·담당자 응답·수동 중계는 모두 0회/미실행이며 효과 감소율은 측정하지 않았다.
+
 ## 근거 기반 후속 계획: 4A와 4B 분리
 
 `node scripts/vuda/cli.mjs followup VUDA-TERRA-JUDGMENT-20261107-01`은 기존 수신 자문을 읽고 현재 VFC·Git·검증 파일을 대조해 전송하지 않은 후속 지시 초안을 출력한다. API·Agent 전송·TASK 실행·상태 기록을 호출하지 않는다. 기존 draft의 담당자·세션·계약·steps·acceptance·allowedPaths·금지 조건을 확장하며 별도 모델 응답 스키마는 만들지 않았다. GPT 5필드·주장 2개 계약과 기존 ACTION_QUALITY UNKNOWN은 유지한다. 계획의 출처는 `VUDA_RULE_PLAN_SEPARATE_FROM_GPT_JUDGMENT`로 표시한다.

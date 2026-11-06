@@ -17,6 +17,45 @@ import { deployApprovals } from '../../agents/scripts/guard.mjs'
 const actor = { principal: 'test-user', channel: 'local', role: 'approver' }
 const target = 'aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee'
 const scope = { ownerId: 'lead', sessionId: target }
+
+test('focused completed-task evidence inquiry remains pending, task-bound and cannot resend under a new ID', async t => {
+  const f = fixture(t)
+  f.snapshot.tasks = [{ id: 'T-0006', status: 'COMPLETED', owner: 'lead', session: target, processLive: true, contract: 't6-contract', dependencies: [] }]
+  const { core, sends } = await operational(f)
+  const request = await core.prepareLeadStatus(actor, 'ac1-question', 'T0006_AC1_PARTIAL')
+  assert.equal(request.command.state, 'AWAITING_APPROVAL'); assert.equal(sends(), 0)
+  assert.match(request.preview, /Only T-0006/); assert.match(request.preview, /do not assume its old findings/)
+  assert.equal((await core.prepareLeadStatus(actor, 'ac1-duplicate', 'T0006_AC1_PARTIAL')).command.id, 'ac1-question')
+  await assert.rejects(core.prepareLeadStatus(actor, 'ac1-question'), { code: 'REQUEST_ID_CONFLICT' })
+  f.snapshot.tasks[0].contract = 'changed'
+  await assert.rejects(approve(core, request.command), { code: 'EVIDENCE_QUESTION_CONTRACT_CHANGED' })
+  assert.equal(sends(), 0)
+  f.snapshot.tasks[0].contract = 't6-contract'
+  await approve(core, request.command)
+  await core.dispatch(actor, request.command.id)
+  assert.equal(sends(), 1)
+  await assert.rejects(core.prepareLeadStatus(actor, 'new-id', 'T0006_AC1_PARTIAL'), { code: 'EVIDENCE_QUESTION_ALREADY_SENT' })
+})
+
+test('focused inquiry rejects an unbound owner and does not accept task-status proof as AC1 acceptance', async t => {
+  const f = fixture(t)
+  f.snapshot.tasks = [{ id: 'T-0006', status: 'COMPLETED', owner: 'wrong', session: target, processLive: true, contract: 't6-contract', dependencies: [] }]
+  const op = await operational(f)
+  await assert.rejects(op.core.prepareLeadStatus(actor, 'wrong-owner', 'T0006_AC1_PARTIAL'), { code: 'EVIDENCE_QUESTION_CONTRACT_CHANGED' })
+  f.snapshot.tasks[0].owner = 'lead'
+  const { command } = await op.core.prepareLeadStatus(actor, 'ac1-unverified', 'T0006_AC1_PARTIAL')
+  await approve(op.core, command); await op.core.dispatch(actor, command.id)
+  op.transport.observe = async c => {
+    const r = rows(c, { result: true }); const result = JSON.parse(r[2].item.text)
+    result.facts = [{ task_id: 'T-0006', status: 'COMPLETED' }]; result.evidence_refs = ['VFC:T-0006', `Git:${f.snapshot.head}`]
+    r[2].item.text = JSON.stringify(result)
+    return correlateHistory(c, r, 'MOCK_HISTORY')
+  }
+  await op.core.poll(actor, { commandId: command.id })
+  const saved = f.store.read().commands.find(c => c.id === command.id)
+  assert.equal(saved.validation.state, 'ANSWERED_UNVERIFIED')
+  assert.ok(saved.validation.defects.includes('AC1_SEMANTIC_EVIDENCE_REVIEW_REQUIRED'))
+})
 function fixture(t) {
   const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'vocaflow-vuda-operation-'))
   t.after(() => {

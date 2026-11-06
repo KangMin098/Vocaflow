@@ -94,6 +94,13 @@ export function createCore({ store, evidence, now, transport = null, interpreter
         task.owner !== binding.owner || task.session !== binding.session || !task.processLive ||
         task.dependencies.some(id => snapshot.tasks.find(other => other.id === id)?.status !== 'COMPLETED')) throw failure('HANDOFF_CONTRACT_OR_READINESS_CHANGED')
   }
+  const checkEvidenceQuestion = (command, snapshot, binding) => {
+    if (!command.focusTopic) return
+    const task = snapshot.tasks.find(t => t.id === command.task)
+    if (command.focusTopic !== 'T0006_AC1_PARTIAL' || task?.id !== 'T-0006' || task.status !== 'COMPLETED' ||
+        task.contract !== command.taskContract || task.owner !== binding?.owner || task.session !== binding?.session ||
+        !task.processLive) throw failure('EVIDENCE_QUESTION_CONTRACT_CHANGED')
+  }
   const core = {
     async prepareTaskHandoff(actor, { requestId, taskId, taskContract, message, messageHash }) {
       authenticate(actor)
@@ -232,21 +239,27 @@ export function createCore({ store, evidence, now, transport = null, interpreter
         return view(command)
       })
     },
-    async prepareLeadStatus(actor, requestId = randomUUID()) {
+    async prepareLeadStatus(actor, requestId = randomUUID(), focus = null) {
       authenticate(actor)
+      if (focus && (actor.channel !== 'local' || actor.role !== 'approver' || focus !== 'T0006_AC1_PARTIAL')) throw failure('EVIDENCE_QUESTION_SCOPE_INVALID')
       const snapshot = await evidence()
       const binding = transport?.inspect()
       if (!binding) throw failure('LEAD_TARGET_NOT_CONFIGURED')
+      const focusedTask = focus ? snapshot.tasks.find(t => t.id === 'T-0006') : null
+      const focused = focus ? { focusTopic: focus, task: 'T-0006', taskContract: focusedTask?.contract } : {}
+      checkEvidenceQuestion(focused, snapshot, binding)
       return store.update(state => {
         const prior = state.commands.find(c => c.id === requestId)
         if (prior) {
-          if (prior.principal !== actor.principal || prior.intent !== 'lead_status') throw failure('REQUEST_ID_CONFLICT')
+          if (prior.principal !== actor.principal || prior.intent !== 'lead_status' || (prior.focusTopic || null) !== focus) throw failure('REQUEST_ID_CONFLICT')
           return { kind: 'lead_request', duplicate: true, command: view(prior), preview: prior.message }
         }
         const pending = state.commands.find(command => command.principal === actor.principal && command.intent === 'lead_status' &&
+          (command.focusTopic || null) === focus &&
           command.target === binding.session && command.bindingContract === binding.contract && command.state === 'AWAITING_APPROVAL' &&
           command.approval?.status === 'PENDING' && Date.parse(command.approval.expires) > Date.parse(now()))
         if (pending) return { kind: 'lead_request', duplicate: true, command: view(pending), preview: pending.message }
+        if (focus && state.commands.some(c => c.principal === actor.principal && c.focusTopic === focus && c.sendAttempts)) throw failure('EVIDENCE_QUESTION_ALREADY_SENT')
         const message = [
           'One read-only development status question for the existing Execution Lead. No general work execution permission is granted.',
           `Request ID: ${requestId}`,
@@ -254,15 +267,25 @@ export function createCore({ store, evidence, now, transport = null, interpreter
           'Then reply with a JSON RESULT line using the same request_id and lead_uuid, a brief summary, facts as [{task_id,status,commit}], and unknown as an array.',
           'The RESULT object must include status:"RESULT", evidence_origin:"independent"|"checkpoint"|"unknown", and evidence_refs:["VFC:<task_id>","Git:<full HEAD>"]. Use canonical task statuses. Set evidence_origin to checkpoint if you only repeat supplied facts; list missing verification in unknown. Claimed references alone do not prove lookup.',
           'Use existing context or read-only VFC/Git evidence. Do not change code, Git, VFC or DB; do not run QA, deploy, create/continue tasks, change permissions or contact Root.',
-          'Focus on these existing assigned tasks; do not start them: ' + JSON.stringify(snapshot.tasks.filter(task => task.session === binding.session && task.owner === binding.owner).map(task => ({ task_id: task.id, status: task.status, contract: task.contract }))),
+          'Focus on these existing assigned tasks; do not start them: ' + JSON.stringify(snapshot.tasks.filter(task => task.session === binding.session && task.owner === binding.owner && (!focus || task.id === 'T-0006')).map(task => ({ task_id: task.id, status: task.status, contract: task.contract }))),
+          ...(focus ? [
+            'Only T-0006 / VG-L3-D1-02-AC1 PARTIAL evidence clarification. Do not contact or resend T-0002.',
+            'Reuse accepted T-0006 COMPLETED, main inclusion of cfc1833b9 and 6165b7160, and independent APPROVE; do not recheck those accepted facts.',
+            'Read existing verification/audits/T-0006-metric-contamination-audit.md and verification/reports/T-0006-claude-run.md plus the current canonical AC1 criterion. The historical audit concerns metrics outside retention; do not assume its old findings still describe current code.',
+            'Check the existing metric-separation follow-up if present in VFC: ' + JSON.stringify(snapshot.tasks.filter(t => t.id === 'T-0084').map(t => ({ task: t.id, status: t.status, owner: t.owner }))) + '. Inspect existing acceptance/evidence for overlap before recommending work; do not reopen it or contact its owner. Distinguish canonical criterion status from historical T-0006 PARTIAL reporting; do not overwrite either.',
+            'Explain the exact remaining unmet AC1 condition, original acceptance criterion, additional evidence needed, whether product work is actually necessary, and which existing TASK already covers it. Use current VFC records before proposing any next action; do not create or start a TASK.',
+            'Return criterion ID and verbatim bounded criterion excerpt, artifact/evidence IDs, SHA-256 and observation times for material conclusions. Include these details in summary (max 2000 characters) / unknown (max 20 strings, 500 characters each) within the existing RESULT shape. Distinguish historical findings, currently supported conclusions and UNKNOWN. A missing reference must stay UNKNOWN.',
+            'AC1 PARTIAL must not be marked complete. This is evidence inquiry only, not task handoff or work execution approval.',
+          ] : []),
           'Report only established facts; mark unavailable information unknown. This question grants no follow-up execution authority.',
           JSON.stringify({ observedHead: snapshot.head, observedAt: snapshot.at }),
         ].join('\n')
         const approval = { id: randomUUID(), requestId, target: binding.session, owner: binding.owner,
+          ...focused,
           scope: 'ONE_READ_ONLY_LEAD_STATUS_MESSAGE', bindingContract: binding.contract, messageHash: messageDigest(message),
           expires: new Date(Date.parse(now()) + 30 * 60000).toISOString(), status: 'PENDING' }
         approval.digest = hash(approval)
-        const command = { id: requestId, requestId, principal: actor.principal, task: null, intent: 'lead_status', target: binding.session,
+        const command = { id: requestId, requestId, principal: actor.principal, task: null, ...focused, intent: 'lead_status', target: binding.session,
           bindingContract: binding.contract, message, messageHash: approval.messageHash, approval, contract: approval.digest,
           state: 'AWAITING_APPROVAL', sendAttempts: 0, history: [{ state: 'RECEIVED', at: now() }, { state: 'AWAITING_APPROVAL', at: now() }] }
         state.commands.push(command)
@@ -305,6 +328,7 @@ export function createCore({ store, evidence, now, transport = null, interpreter
       const snapshot = await evidence()
       const pending = store.read().commands.find(c => c.id === commandId && c.principal === actor.principal)
       const leadBinding = ['lead_status', 'task_handoff'].includes(pending?.intent) ? transport?.inspect() : null
+      if (pending?.focusTopic) checkEvidenceQuestion(pending, snapshot, leadBinding)
       if (pending?.intent === 'task_handoff') {
         if (leadBinding?.contract !== pending.bindingContract) throw failure('LEAD_BINDING_CHANGED')
         checkHandoff(pending, snapshot, leadBinding)
@@ -334,8 +358,10 @@ export function createCore({ store, evidence, now, transport = null, interpreter
         try {
           binding = transport.inspect()
           if (binding.contract !== leadRequest.bindingContract) throw failure('LEAD_BINDING_CHANGED')
+          if (leadRequest.focusTopic) checkEvidenceQuestion(leadRequest, await evidence(), binding)
           if (leadRequest.intent === 'task_handoff') checkHandoff(leadRequest, await evidence(), binding)
           await transport.probe({ session: binding.session, agent: 'codex', processLive: true })
+          if (leadRequest.focusTopic) checkEvidenceQuestion(leadRequest, await evidence(), transport.inspect())
           if (leadRequest.intent === 'task_handoff') checkHandoff(leadRequest, await evidence(), transport.inspect())
         } catch (error) {
           store.update(state => step(state.commands.find(c => c.id === commandId), 'BLOCKED', { reason: error.code || 'LEAD_UNAVAILABLE' }))
@@ -470,6 +496,10 @@ export function createCore({ store, evidence, now, transport = null, interpreter
                 step(command, 'ANSWERED_UNVERIFIED', { reason: 'LEAD_RESPONSE_INVALID' })
               } else {
                 const validation = judgeLeadAnswer(response, !!observed.result, snapshot)
+                if (command.focusTopic && validation.state === 'VERIFIED') {
+                  validation.state = 'ANSWERED_UNVERIFIED'
+                  validation.defects.push('AC1_SEMANTIC_EVIDENCE_REVIEW_REQUIRED')
+                }
                 command.validation = validation
                 command.response = { summary: response.summary, unknown: response.unknown,
                   rawText: reply.rawText && !sensitive.test(reply.rawText) ? reply.rawText : null,
