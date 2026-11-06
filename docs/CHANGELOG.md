@@ -1,4 +1,5 @@
 # CHANGELOG
+- fix(library): 도서 개요 복귀 시 현재 이어 읽기 링크를 제공하고 계정 전환 시 이전 링크를 숨김.
 - fix(wordvault): keep the paused listening cursor and visible word in sync.
 - fix(library): show extracted books accurately and preserve read-error handling.
 - fix(learning): CSAT 해설을 최신 상태에 결속하고 완료 단원 재진입·재개 플래시카드의 완료 및 평가 상태를 실제 항목에 맞춤.
