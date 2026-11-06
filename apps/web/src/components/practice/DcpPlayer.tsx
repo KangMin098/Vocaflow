@@ -131,6 +131,8 @@ export function DcpPlayer({
 }) {
   const [idx, setIdx] = useState(0)
   const [phase, setPhase] = useState<Phase>('answering')
+  // Consume a transition before React renders: repeated/stale callbacks cannot grade twice or skip an item.
+  const progress = useRef<{ idx: number; phase: Phase }>({ idx: 0, phase: 'answering' })
   const [result, setResult] = useState<DcpGradeOk | null>(null)
   /**
    * 채점을 **못 한** 이유. 오답과 다른 상태다 — 예전에는 둘이 같은 값이라
@@ -219,7 +221,8 @@ export function DcpPlayer({
   const preShown = preEvidenceFor(preSnap, item)
 
   async function handleSubmit(answer: Record<string, unknown>, pre?: { sentence: string | null }) {
-    if (!item) return
+    if (!item || phase !== 'answering' || progress.current.idx !== idx || progress.current.phase !== 'answering') return
+    progress.current.phase = 'grading'
     setGradeError(null)
     setSubmitted(answer)
     const submissionPre = preSentences && pre ? { item, sentence: pre.sentence } : null
@@ -241,6 +244,7 @@ export function DcpPlayer({
       // 학습자가 고른 답은 그대로 둔다(입력 유실 금지) — 화면을 'answering' 으로 되돌리면
       // 문항 컴포넌트가 언마운트되지 않으므로 배열·선택이 남는다.
       setGradeError(e instanceof Error ? e.message : '연결이 끊겼어요.')
+      progress.current.phase = 'answering'
       setPhase('answering')
       return
     }
@@ -248,10 +252,12 @@ export function DcpPlayer({
       // 결과 모름(전송 실패 등 — 서버가 이미 기록했을 수 있다): 「채점을 못 했어요 · 한 번 더 눌러」 로 재전송을 부추기지 않는다.
       //   고른 답은 그대로 두고, 중립 안내는 호출부(ArticlePracticeBridge)가 낸다.
       if ((res as { outcomeUnknown?: unknown }).outcomeUnknown === true) {
+        progress.current.phase = 'answering'
         setPhase('answering')
         return
       }
       setGradeError(res.error)
+      progress.current.phase = 'answering'
       setPhase('answering')
       return
     }
@@ -259,6 +265,7 @@ export function DcpPlayer({
     if (revisit) setSeen((s) => [...s, { item, result: res, submitted: answer, pre: submissionPre }])
     onGraded?.(item, res)
     if (res.correct) setCorrectCount((c) => c + 1)
+    progress.current.phase = 'graded'
     setPhase('graded')
   }
 
@@ -289,6 +296,8 @@ export function DcpPlayer({
   }
 
   function handleNext() {
+    if (!result || phase !== 'graded' || progress.current.idx !== idx || progress.current.phase !== 'graded') return
+    progress.current = { idx: isLast ? idx : idx + 1, phase: isLast ? 'done' : 'answering' }
     focusIntent.current = isLast ? 'done' : 'item'
     if (isLast) {
       setPhase('done')
