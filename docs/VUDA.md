@@ -222,6 +222,14 @@ node scripts/vuda/cli.mjs delegate T-0002 '기존 Lead 보고의 근거 부족�
 
 2026-11-06 기존 요청 `1bc2c9ac-c183-401c-b7ac-dccf5c7444f7`과 실제 VFC/Git로 임시 저장소에서 오프라인 흐름을 검증했다. T-0002 READY, 과거 Lead ANSWERED_UNVERIFIED, 독립 검증 false의 세 주장은 SUPPORTED였고 체크포인트 재진술을 실행 증거로 승격하지 않았다. 맥락→모의 판단→정본 대조→미전송 근거 보완 초안은 MOCK PASS다. 보수적 입력 계산 29,558, Terra 출력 8,192 포함 예약 상한 $0.0779075이며 정확한 tokenizer 실측이나 실제 모델 성능은 아니다. 근거 부족·목표 충돌·QA/학습 가치 불일치·우선순위 충돌·기술 대안·권한 모호성의 테스트는 계약 처리 검사이며 GPT 판단 품질 점수가 아니다. 추가 외부 호출·Lead 전송·TASK 실행은 0회이고 실제 사용자 개입 감소·모델 품질은 미측정이다. 다음 최초 실검증은 text 단계의 별도 승인 1회로 제한한다.
 
+### Terra 순수 텍스트 실제 1단계 수용 — 2026-11-07
+
+요청 `VUDA-TERRA-TEXT-20261107-01`은 별도 승인된 1회만 호출했다. gpt-6.1-terra / effort=none / Standard / 출력 상한 1,024, 입력 상한 4,096이며 프로젝트 맥락·JSON Schema·명시적 캐시 설정·도구를 보내지 않았다. 응답은 HTTP 200, status=completed, 최종 assistant message도 completed였다. 최종 텍스트는 `A software test checks whether software behaves as expected.`다. Response ID `resp_04fe825056aced2b016aee5504334887d282dbfeac7935bbce`, HTTP Request ID `req_11f3a609c6d349d3a5450952e97d01f2`, 수신 UTC 2026-11-06 22:30:29.309 / KST 2026-11-07 07:30:29.309이다.
+
+원본 usage는 입력 36·출력 14·추론 0·캐시 읽기 0·쓰기 0·총 50토큰이다. 추정 $0.000106, 실제 청구액 UNKNOWN(null)이다. 이번 예약 $0.007905와 이전 예약 $0.232514를 구분하고 누적 $0.240419를 유지한다. 사용하지 않은 호출 승인이나 예약을 다음 단계 권한으로 넘기지 않는다. 수신 본문 SHA-256 `39b4ad1f8d72718ffd2da54295b80839914790d154c857f457643502c40b3aa6`을 별도 프로세스에서 재계산했고 저장 상태 ANSWERED·원본 출력·설정·사용량의 일치를 확인했다. 1단계 실제 정상 텍스트·보존·재시작 검증은 PASS이며 자문 판단 품질은 NOT_EVALUATED다. Sol 격리는 유지하고 연결 확인을 반복하지 않는다.
+
+2단계는 추가 호출 없이 기존 T-0012 정본과 compact-v2 5필드 요청을 준비했다. Terra / none / 출력 4,096 / 입력 상한 16,000 / Standard / 30m 후보이며 현재 보수적 입력 14,429에서 최악 예약 $0.03851625, 입력 상한 전체에서는 $0.04048다. 제안 호출 한도는 $0.05, 기존 예약에 더한 일/월 누적 상한 제안은 $0.290419다. 이는 별도 1회 승인 대상이며 아직 호출하지 않았다. 수용 범위는 완전한 구조화 출력·보존·Evidence ID 형식이고 실제 분석·설계 판단 및 업무 대행의 수용과 구분한다.
+
 ### 실제 재검증 및 공식 지원 대기
 
 2026-11-06 마지막 승인 호출 `VUDA-GPT-T0012-FINAL-20261106-04`은 HTTP 200이지만 `incomplete/max_output_tokens`, 원본 `output=[]`, 모든 사용량 항목 명시적 0이었다. Response ID는 `resp_07f89e042921ba83016aedd519fda487d28795831287f20c38`, HTTP Request ID는 `req_166c585c6a7346b8afe0392aced9862f`다. 요청 준비 기록은 UTC 13:24:39.747 / KST 22:24:39.747, 응답 수신은 UTC 13:24:44.478 / KST 22:24:44.478이다. API_PASS/PERSIST_PASS만 PASS이며 FORMAT_PASS/GROUNDING_PASS는 NOT_RUN, 자문은 UNKNOWN·E2E BLOCKED다. 수신 HTTP 본문의 SHA-256은 `d0df77ce47a38cc8588ffc26533d155c26a0abe850aac98641cf6813a04574b0`이며 원본 보존 기록을 대체하거나 수정하지 않는다.
