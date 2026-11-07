@@ -193,8 +193,9 @@ export function createWorkPackages({ store, evidence, now, core, inspectLead, in
         let p = get(actor, id)
         if (p.state === 'STOPPED') return { kind: 'work_package', ...p }
         // Only attached, already sent requests are collected. A timed-out send is never retransmitted.
-        const linked = store.read().commands.filter(c => c.principal === actor.principal &&
-          (c.packageId === id || p.sourceCommandIds.includes(c.id)))
+        const linkedToPackage = c => c.principal === actor.principal &&
+          (c.packageId === id || p.sourceCommandIds.includes(c.id) || p.taskIds.includes(c.task) && c.sendAttempts)
+        const linked = store.read().commands.filter(linkedToPackage)
         for (const c of linked.filter(c => c.state === 'QUEUED' && c.approval?.status === 'APPROVED' && !c.sendAttempts)) await core.dispatch(actor, c.id)
         if (collect) for (const c of linked.filter(c => active.has(c.state))) await core.poll(actor, { commandId: c.id })
         const operatingResult = store.read().commands.find(c => c.packageId === id && c.operationAction === 'OPERATIONS_REVIEW' && c.response?.rawDigest)
@@ -226,7 +227,7 @@ export function createWorkPackages({ store, evidence, now, core, inspectLead, in
           catch (e) { store.update(s => { packageOf(s, actor, id).operatingReviewBlocker = e.code || 'OPERATING_REVIEW_BLOCKED' }) }
         }
         const fingerprint = hash([snapshot.head, snapshot.tasks.filter(t => p.taskIds.includes(t.id)),
-          state.commands.filter(c => c.principal === actor.principal && (c.packageId === id || p.sourceCommandIds.includes(c.id))).map(c => [c.id, c.state, c.response?.rawDigest]), p.adviceRequestId])
+          state.commands.filter(linkedToPackage).map(c => [c.id, c.state, c.response?.rawDigest]), p.adviceRequestId])
         let advice = p.advice || { state: 'BLOCKED', reason: 'NO_APPROVED_GPT_RESULT', modelActionQuality: 'UNKNOWN' }
         if (p.adviceRequestId && (p.fingerprint !== fingerprint || !p.advice)) {
           try { const plan = await followup(actor, { requestId: p.adviceRequestId }); advice = { state: plan.stage4A, source: p.adviceRequestId,

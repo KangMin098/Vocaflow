@@ -181,3 +181,14 @@ test('only a new ACK-bound handoff plus canonical run, completion and integratio
   assert.equal(r.report.actualE2E, 'TASK_COMPLETION_VERIFIED_PRODUCT_ACCEPTANCE_SEPARATE')
   assert.equal(r.report.productAcceptance, 'NOT_GRANTED'); assert.equal(f.calls(), 0)
 })
+
+test('restart reconciliation includes already-sent scoped handoffs but never adopts unsent unrelated approvals', async t => {
+  const f = await fixture(t), polled = []
+  f.store.update(s => s.commands.push(
+    { id: 'prior-handoff', principal: actor.principal, task: 'T-0020', intent: 'task_handoff', state: 'TIMED_OUT', sendAttempts: 1 },
+    { id: 'unsent', principal: actor.principal, task: 'T-0020', intent: 'task_handoff', state: 'QUEUED', sendAttempts: 0, approval: { status: 'APPROVED' } }))
+  f.core.poll = async (_actor, args) => { polled.push(args.commandId); return [] }
+  await f.packages.run(actor, { id: 'work' })
+  assert.deepEqual(polled, ['prior-handoff']); assert.equal(f.calls(), 0)
+  assert.equal(f.store.read().commands.find(c => c.id === 'prior-handoff').sendAttempts, 1)
+})
