@@ -1,6 +1,14 @@
 <!-- docs/VUDA.md -->
 # VUDA local delegate
 
+## T-0530 한정 실행 승인 기록 (2026-11-07)
+
+사용자가 기준 `92413873c`, 계약 digest `6bbf2a78019e16a2325194b8cfdfcdcc184f81121ab7ce36f92e5abe2638bc13`의 공식 배정·단일 ScriptQuiz 파일 4곳 보완·검증·독립 수용·로컬 통합을 승인했다. 원본 제안의 PENDING은 작성 당시 상태로 해시 보존한다. 사용자 승인 시각의 서버 타임스탬프가 없으므로 승인 전 기준 커밋 시각 `2026-11-07T10:34:43Z`부터 `14:34:43Z`까지 보수적으로 제한한다. 실제 승인 후 4시간보다 일찍 중단하는 한도다.
+
+새 요청 `2942c9e7-d238-4cda-a667-552ad5d21ed3`만 기존 Core에 연결하며 Root 1건·기존 Child 작업 지시 1건·재전송 0회·추가 GPT API $0다. 기존 T-0193의 `r0-learning-journey` 소유권과 T-0195 계약을 보존하고, 이 승인에 따른 단일 fixture 파일의 한정 보완 배정을 Root가 공식 기록한 뒤에만 제품 작업을 진행한다. 권한·경로·작업 공간·writer 충돌이면 중단한다. T-0529 COMPLETED run 1, 원본 검증 SHA와 제품 3파일은 변경하지 않는다.
+
+새 전달·수집 정책은 독립 보안 검토·정확한 코드/정규 경로 pin·보안 회귀·정식 guard 검증 후에만 활성화한다. 종료된 정책·위임은 재활성화하지 않으며 중앙 통합 게이트와 VFC 스키마는 변경하지 않는다.
+
 ## T-0529 final integration prerequisite approval (2026-11-07)
 
 PENDING_NOT_AUTHORIZED. No source edits, new task, messages or integration have executed. Only this documentation proposal is written.

@@ -7,6 +7,7 @@ import { approvedDl0294Exception } from './vuda-dl0294-policy.mjs'
 import { approvedT0051UiException } from './vuda-t0051-ui-policy.mjs'
 import { approvedRootDecisionException } from './vuda-root-decision-policy.mjs'
 
+import { approvedT0530Exception } from './vuda-t0530-policy.mjs'
 import { approvedT0529Exception } from './vuda-t0529-policy.mjs'
 
 export const REQUEST = 'VUDA-PING-20261106-62c1a642-ad0b-482c-9816-faa3b082d72c'
@@ -56,6 +57,7 @@ export function verifyReceiptException(command, manifest, { io = fs, env = proce
 }
 
 export function approvedReceiptException(command) {
+  if (approvedT0530Exception(command)) return true
   if (approvedT0529Exception(command)) return true
   if (approvedRootDecisionException(command)) return true
   if (approvedT0051UiException(command)) return true

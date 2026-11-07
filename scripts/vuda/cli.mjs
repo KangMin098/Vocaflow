@@ -30,6 +30,13 @@ const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../
 const controlRoot = process.env.VUDA_CONTROL_ROOT || 'D:/workspace/Vocaflow-AI-Control'
 const now = () => new Date().toISOString()
 const [mode = 'chat', ...words] = process.argv.slice(2)
+if (mode === 't0530') {
+  try {
+    const { runT0530 } = await import('./t0530.mjs')
+    console.log(JSON.stringify(await runT0530({ words, now })))
+  } catch (error) { console.error(JSON.stringify({ error: error.code || 'T0530_FAILED' })); process.exitCode = 1 }
+  process.exit(process.exitCode || 0)
+}
 if (mode === 't0529') {
   try {
     const { runT0529 } = await import('./t0529.mjs')
