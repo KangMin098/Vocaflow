@@ -4,6 +4,8 @@ import fs from 'node:fs'
 import path from 'node:path'
 import os from 'node:os'
 import { execFileSync } from 'node:child_process'
+import { createRequire } from 'node:module'
+import { pathToFileURL } from 'node:url'
 import { createStore, failure } from './store.mjs'
 import { hash, contractForTask, createEvidence } from './evidence.mjs'
 import { messageDigest, createLocalHistory } from './history.mjs'
@@ -16,6 +18,7 @@ import { ROOT_THREAD, REPO, STATE, REQUEST_ID, DIGEST, MESSAGE_HASH, APPROVED_AT
 
 const check = (value, code) => { if (!value) throw failure(code) }
 const json = file => JSON.parse(fs.readFileSync(file, 'utf8').replace(/^\uFEFF/, ''))
+const norm = p => path.resolve(p).replaceAll('\\', '/').toLowerCase()
 export function uiProposal(doc) {
   const section = doc.replaceAll('\r\n', '\n').split('## T-0051 최종 PC UI 수용 — 새 한정 승인안 (2026-11-07)')[1]?.split('\n## ')[0]
   const terms = JSON.parse(section?.match(/```json\n([\s\S]*?)\n```/)?.[1] || 'null')
@@ -56,6 +59,8 @@ export function assertUiCoordination(state, command, at, authority, binding, { r
 export const UI_PROFILE = { requestId: REQUEST_ID, digest: DIGEST, messageHash: MESSAGE_HASH, approvedAt: APPROVED_AT, expires: EXPIRES,
   stateKey: STATE_KEY, approvalScope: SCOPE, authorize: assertUiCoordination }
 export async function runT0051Ui({ words, now }) {
+  // No protected state, credentials, network, app or browser access in this mode.
+  if (words.length === 1 && words[0] === 'preflight') return inspectUiPreparation()
   check(words.length === 2 && ACTIONS.includes(words[0]) && words[1] === STATE && os.userInfo().username === 'kille', 'UI_ARGUMENTS_INVALID')
   const [action] = words
   const policy = () => check(verifyT0051UiPolicy(commandFor(action), json(MANIFEST), { at: now() }), 'UI_POLICY_UNVERIFIED')
@@ -70,4 +75,118 @@ export async function runT0051Ui({ words, now }) {
   const collectEvidence = createEvidence({ controlRoot: CONTROL, repoRoot: REPO, now, gitExecutable: 'C:/Program Files/Git/cmd/git.exe' })
   const controller = createRootContinuation({ store, transport, now, authority: readUiAuthority, collectEvidence, profile: UI_PROFILE })
   try { return await controller[{ dispatch: 'send', close: 'revoke' }[action] || action]() } finally { transport.close() }
+}
+
+const PROFILE_SOURCES = ['supabase/migrations/20251101000005_user_stats_table.sql',
+  'supabase/migrations/20260504101620_add_user_profile_role_and_cefr.sql', 'packages/types/src/database.ts',
+  'apps/web/src/lib/auth/require-admin.ts']
+/** Local source contract, NOT a claim that the deployed DB matches migrations/types. */
+export function profileReadContract(root = REPO, read = p => fs.readFileSync(p, 'utf8')) {
+  const texts = PROFILE_SOURCES.map(p => read(path.join(root, p)).replaceAll('\r\n', '\n'))
+  const [initial, roles, types, guard] = texts
+  const row = types.match(/\buser_profiles:\s*\{\s*Row:\s*\{([^}]+)\}/)?.[1] || ''
+  check(/CREATE TABLE user_profiles\s*\(\s*user_id UUID PRIMARY KEY REFERENCES auth.users\(id\)/i.test(initial) &&
+    /ADD COLUMN role TEXT NOT NULL/i.test(roles) && /ADD COLUMN status TEXT NOT NULL/i.test(roles) &&
+    ['user_id', 'role', 'status'].every(k => new RegExp('\\b' + k + ': string\\b').test(row)) && !/\bid:/.test(row) &&
+    /\.from\('user_profiles'\)\s*\.select\('role, status'\)\s*\.eq\('user_id', user.id\)\s*\.maybeSingle\(\)/.test(guard), 'UI_PROFILE_SOURCE_MISMATCH')
+  return { table: 'user_profiles', select: 'role,status', filter: 'user_id',
+    sources: PROFILE_SOURCES.map((file, i) => ({ file, normalizedSha256: messageDigest(texts[i]) })), deployedSchema: 'UNKNOWN' }
+}
+export function assertProfileRead(query, contract) {
+  check(contract?.table === 'user_profiles' && contract.select === 'role,status' && contract.filter === 'user_id' &&
+    query?.table === contract.table && query.select === contract.select && query.filter === contract.filter &&
+    query.method === 'GET' && query.cardinality === 'maybeSingle' &&
+    /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(query.subject || '') &&
+    Object.keys(query).sort().join(',') === 'cardinality,filter,method,select,subject,table', 'UI_PROFILE_QUERY_INVALID')
+}
+/** Reuse the product's Supabase query shape. Never accepts an arbitrary REST filter. No refresh/login here. */
+export async function readUiProfile({ client, subject, contract = profileReadContract(), query = { table: 'user_profiles', select: 'role,status',
+  filter: 'user_id', method: 'GET', cardinality: 'maybeSingle', subject }, authorize = () => false }) {
+  assertProfileRead(query, contract)
+  check(query.subject === subject && await authorize() === true, 'UI_READ_NOT_AUTHORIZED')
+  try {
+    const r = await client.from(query.table).select(query.select).eq(query.filter, subject).maybeSingle()
+    const diagnostic = { stage: 'PROFILE_READ', httpStatus: Number.isInteger(r?.status) ? r.status : null,
+      errorCode: /^[A-Z0-9_]{1,32}$/.test(r?.error?.code || '') ? r.error.code : null }
+    if (r?.error || !r?.data || typeof r.data.role !== 'string' || typeof r.data.status !== 'string')
+      return { ...diagnostic, result: 'BLOCKED', profile: null }
+    return { ...diagnostic, result: 'READ', profile: { role: r.data.role, status: r.data.status } }
+  } catch { return { stage: 'PROFILE_READ', result: 'BLOCKED', httpStatus: null, errorCode: null, profile: null } }
+}
+
+/** The official VFC task start must acquire the real worktree lock BEFORE any preparation callback.
+ * No shell command list, automatic fast-forward, reset or writer-policy change. */
+export async function withUiWriter({ terms, authorize = () => false, startTask, inspect = () => inspectUiWriter(terms), operation }) {
+  check(terms?.owner === 'admin-restructure-20261019' && terms.actor === '01a1ac50-c61d-7353-95d0-2dcf78a115bf' &&
+    terms.worktree === 'D:/workspace/vocaflow-admin-restructure-20261019' && await authorize() === true, 'UI_WRITER_NOT_AUTHORIZED')
+  // Source/schema mismatch must stop preparation before the callback can consume Auth.
+  const profileContract = profileReadContract()
+  const started = await startTask()
+  check(started?.ok === true && started.code === 0, 'UI_TASK_START_FAILED')
+  const verify = () => {
+    const s = inspect()
+    check(s?.task?.task_id === 'T-0051' && s.task.status === 'RUNNING' && s.task.owner_id === terms.owner &&
+      s.actor === terms.actor && s.task.run?.session_id === terms.actor && s.task.run.agent === 'codex' &&
+      s.worktree === terms.worktree && s.branch === 'feat/admin-restructure-20261019' &&
+      s.head === terms.sourceHead && s.task.run.start_head === s.head &&
+      Number.isInteger(s.pid) && s.pid > 0 && s.processAlive === true && s.lockHeld === true && s.lock?.pid === s.pid &&
+      s.pid === s.task.run.pid && s.lock.agent === s.task.run.agent && s.lock.branch === s.branch &&
+      s.lockPath === `${terms.worktree}/.agent-lock` && s.trackedClean === true &&
+      s.gitBusy === false && s.productInputsMatch === true, 'UI_WRITER_UNCONFIRMED')
+    return hash(s)
+  }
+  const before = verify()
+  check(await authorize() === true && verify() === before, 'UI_WRITER_CHANGED')
+  // The callback must use guard() immediately before EVERY authorized mutation; no implicit FF.
+  const guard = async () => { check(await authorize() === true, 'UI_WRITER_NOT_AUTHORIZED'); check(verify() === before, 'UI_WRITER_CHANGED') }
+  return operation(guard, profileContract)
+}
+
+/** Read the official run and exact product lock in memory; never return lock tokens. */
+export function inspectUiWriter(terms) {
+  check(canonical(terms.worktree) && canonical(`${terms.worktree}/.agent-lock`), 'UI_WRITER_PATH_INVALID')
+  const task = json(`${CONTROL}/state/TASK_QUEUE.json`).tasks.find(t => t.task_id === 'T-0051')
+  const actor = json(`${CONTROL}/state/OWNERSHIP_REGISTRY.json`).owners[terms.owner]?.current_session
+  const rawLock = json(`${terms.worktree}/.agent-lock`)
+  const pid = task?.run?.pid
+  let processAlive = false
+  try { process.kill(pid, 0); processAlive = true } catch {}
+  const git = args => execFileSync('C:/Program Files/Git/cmd/git.exe', ['--no-optional-locks', '--no-pager', '-C', terms.worktree, ...args],
+    { encoding: 'utf8', windowsHide: true, timeout: 10000 }).trim()
+  const gitDir = git(['rev-parse', '--absolute-git-dir'])
+  const lock = { pid: rawLock.pid, agent: rawLock.agent, branch: rawLock.branch, host: rawLock.host }
+  return { task: { task_id: task?.task_id, status: task?.status, owner_id: task?.owner_id,
+    run: { pid, agent: task?.run?.agent, session_id: task?.run?.session_id, start_head: task?.run?.start_head,
+      run_seq: task?.run?.run_seq, started_at: task?.run?.started_at } },
+    actor: actor?.session_id || actor?.label, worktree: terms.worktree, branch: git(['symbolic-ref', '--short', 'HEAD']), pid, processAlive,
+    head: git(['rev-parse', 'HEAD']), lock, lockHeld: rawLock.host === os.hostname() && !!rawLock.vfc_token && rawLock.vfc_token === task?.run?.product_lock_token &&
+      actor?.pid === pid && canonical(git(['rev-parse', '--show-toplevel'])) &&
+      norm(git(['rev-parse', '--show-toplevel'])) === norm(terms.worktree) && norm(task?.worktree || '') === norm(terms.worktree),
+    lockPath: `${terms.worktree}/.agent-lock`, trackedClean: git(['status', '--porcelain', '--untracked-files=no']) === '',
+    gitBusy: ['MERGE_HEAD', 'CHERRY_PICK_HEAD', 'REVERT_HEAD', 'rebase-merge', 'rebase-apply'].some(f => fs.existsSync(path.join(gitDir, f))),
+    productInputsMatch: Object.entries(terms.productInputs).every(([p, sha]) => git(['rev-parse', `HEAD:${p}`]) === sha) }
+}
+
+/** Offline only. Presence and source checks never become runtime/Auth/UI PASS. */
+export async function inspectUiPreparation(root = REPO) {
+  const contract = profileReadContract(root)
+  const require = createRequire(path.join(root, 'apps/web/package.json'))
+  let chromium = false, next = false
+  try { chromium = fs.existsSync(require('@playwright/test').chromium.executablePath()) } catch {}
+  try { next = fs.existsSync(require.resolve('next/dist/bin/next')) } catch {}
+  const { terms } = uiProposal(fs.readFileSync(`${root}/docs/VUDA.md`, 'utf8'))
+  const git = args => execFileSync('C:/Program Files/Git/cmd/git.exe', ['--no-optional-locks', '--no-pager', '-C', terms.worktree, ...args],
+    { encoding: 'utf8', windowsHide: true, timeout: 10000 }).trim()
+  const productInputsMatch = Object.entries(terms.productInputs).every(([p, sha]) => git(['rev-parse', `HEAD:${p}`]) === sha)
+  const trackedClean = git(['status', '--porcelain', '--untracked-files=no']) === ''
+  const specs = ['apps/web/tests/e2e/admin-final.spec.ts', 'apps/web/tests/e2e/admin-restructure.spec.ts', 'apps/web/playwright.config.ts']
+  const { UI_CHECKS } = await import(pathToFileURL(`${CONTROL}/lib/uigate.mjs`).href)
+  return { mode: 'OFFLINE_ONLY', contract, tooling: { nextExecutablePresent: next, chromiumExecutablePresent: chromium,
+    appBuild: 'NOT_RUN', appStart: 'NOT_RUN', browserLaunch: 'NOT_RUN' },
+    workspace: { head: git(['rev-parse', 'HEAD']), branch: git(['symbolic-ref', '--short', 'HEAD']), trackedClean, productInputsMatch,
+      synchronization: productInputsMatch && trackedClean ? 'NO_GIT_MUTATION_NEEDED' : 'BLOCKED' },
+    sourcePins: specs.map(file => ({ file, sha256: messageDigest(fs.readFileSync(path.join(root, file))) })),
+    livePrerequisites: { auth: 'NOT_RUN', deployedProfileSchema: 'UNKNOWN', eligibleFixtures: 'UNKNOWN', installedReadonlyRpc: 'UNKNOWN' },
+    checks: Object.entries(UI_CHECKS).map(([id, label]) => ({ id, label, result: 'NOT_RUN' })),
+    actualUi: 'NOT_RUN', authority: 'PREPARED_NOT_AUTHORIZED', externalRequests: 0, stateWrites: 0 }
 }

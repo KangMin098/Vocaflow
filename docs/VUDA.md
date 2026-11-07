@@ -1,6 +1,108 @@
 <!-- docs/VUDA.md -->
 # VUDA local delegate
 
+## T-0051 재실행 사전 검증 및 단일 승인 패키지 (2026-11-07)
+
+현재 지시는 로컬 수정·오프라인 검증만 허용한다. 아래 새 요청은 **PREPARED_NOT_AUTHORIZED**다. 이전 요청 `6911cc26-c073-4dd2-ba70-a5637a9d76c2`·grant·정책 예외는 종료 상태를 유지한다. DL-0297 HOLD, T-0051 REVIEW, 실제 UI 10항목 NOT_RUN도 유지한다.
+
+### 수정과 확인 근거
+
+- 잘못된 `id` 필터는 제품 API가 아닌 담당자의 일회성 사전 조회 명령에서 만들어졌다. 원래 명령을 제품 기능 결함으로 취급하지 않는다. `20251101000005_user_stats_table.sql`의 `user_profiles.user_id` PK, `20260504101620_add_user_profile_role_and_cefr.sql`의 role/status, `packages/types/src/database.ts`의 Row, `require-admin.ts`의 실제 `select('role, status').eq('user_id', user.id).maybeSingle()`가 일치한다. 배포 DB의 현재 스키마는 아직 UNKNOWN이며 소스 일치로 설치를 주장하지 않는다.
+- 기존 `scripts/vuda/t0051-ui.mjs`에 `profileReadContract`, `assertProfileRead`, `readUiProfile`을 추가했다. `id`·추가 인자·전체 컬럼·다른 테이블·쓰기 method는 client 호출 전에 거부한다. 정상 요청도 새 읽기 권한 확인 없이는 호출하지 않는다. 프로필 읽기 성공은 관리자 활성 판정과 별개다. 제품의 기존 역할·상태 판정을 유지한다. HTTP status와 안전한 오류코드만 기록하며 계정 ID·오류 원문·토큰은 진단 기록에 넣지 않는다.
+- Git 사건은 기존 child `commandExecution` ordinal 2236, `2026-11-07T07:18:52.417Z`의 잠금→fast-forward 연속 명령에서 종료 코드 검사가 빠진 것으로 확인했다. owner는 `admin-restructure-20261019`인데 일반 lock 도구의 그 이름은 Codex 프로세스 탐색용 agent 식별자가 아니므로 탐색 실패했다. PowerShell은 비영(非零) 네이티브 종료만으로 다음 명령을 중단하지 않았다. reflog는 지정 feature의 HEAD가 `800cd968babfafe60b4e0ce11979369cea479416`에서 `32c6a3e63d3ed08257f93f4fd660a35d1d76e429`로 `2026-11-07T16:18:53+09:00`에 fast-forward된 것을 확인한다. main 변경은 없었다. 실제 OS writer 생성 시각은 별도 미확인이며 공식 run은 이후 07:19:11.105Z에 시작했다.
+- 수정은 전역 lock·Git Hook·writer 정책을 바꾸지 않는다. `withUiWriter`는 기존 공식 VFC task.start가 성공한 뒤 정확한 task/run/owner/session/worktree/product lock을 다시 확인하고 준비 콜백을 호출한다. 실패·잠금 변경·만료는 콜백 전에 throw한다. 셸 명령 연결·자동 fast-forward·reset은 없다. 콜백의 후속 변경 직전에도 제공된 guard를 사용해야 한다. 잠금 해제는 기존 VFC submit 절차의 소유자만 수행한다. 현재 owner checkout은 이미 기준 제품 트리와 일치해 **Git 변경 없이 재사용**한다.
+
+### Auth 이전 오프라인 검사와 실행 순서
+
+읽기 전용 `node scripts/vuda/cli.mjs t0051-ui preflight`는 소스 계약·해시·기존 worktree·Next/Chromium 실행 파일·공식 10개 UI 검사 목록만 확인한다. 인증 파일 원문·보호 state·환경 비밀은 읽지 않으며 앱·브라우저·DB/API 호출과 상태 쓰기를 하지 않는다. 이 모드는 새 권한의 활성화나 실환경 성공 증거가 아니다.
+
+이번 변경 검증: VUDA **246/246 PASS**(추가 22건 포함), 보안·정책 **138/138 PASS**, 설정 **13/13 PASS**, fail/skip 0. 변경 JS 구문·diff 검사 PASS. 잘못된 필터·권한 없음은 DB 호출 0회, task.start 실패·writer/HEAD/run 변경은 준비/후속 변경 0회로 검증했다. 오류 진단은 기존 원자적 저장의 재시작 뒤에도 유지됐고 민감 원문은 제외됐다. 테스트는 Mock/로컬 사전 검증이며 실제 PC UI PASS가 아니다. 실제 Auth·DB·브라우저·Agent 메시지·유료 API 호출과 VFC 변경은 이번 작업에서 0회다.
+
+기존 main과 담당자 checkout의 제품 트리가 같고 추적 변경이 없음을 확인했다. Next 실행 파일과 Chromium 실행 파일이 존재하고, 기존 스펙/설정 3파일의 메모리 내 TS 구문 검사는 PASS다. Playwright `--list`로 기출·수행·적용 3건 및 PC light/dark 4건을 실제 선택했다. 이는 **7건 수집 가능성**이며 브라우저 7 PASS가 아니다. 전체 Next build는 데이터 의존 코드 실행 가능성이 있어 NOT_RUN, 앱 실행 준비의 동적 컴파일도 UNKNOWN이다.
+
+실행은 아래 순서를 고정한다. 어느 단계도 이전의 소진된 권한을 재사용하지 않는다.
+
+1. 새 사용자 승인·4시간 만료·정확한 Root/owner/session·제품 트리·중복 요청을 확인한다. 새로운 전달·정규 VUDA 상태 경로 예외가 필요하면 새 요청의 해시·정규 경로·독립 검토·보안 회귀·정식 정책 검증을 거친 뒤에만 한정 활성화한다. 일반 `.vocaflow`/DB 티켓 보호는 유지한다.
+2. 실제 호출 전 `preflight`와 프로필 쿼리 검사를 수행하고, 공식 VFC task.start가 잠금·writer를 확보한 뒤 기존 준비 콜백으로 진입한다. `lock.mjs acquire <owner>; git merge ...`를 셸로 연결하지 않는다. owner checkout에 추가 FF는 필요 없다. 상황이 바뀌면 변경을 강행하지 않고 해당 단계를 차단한다.
+3. 승인 후 기존 개발 DB의 제한된 메타데이터 읽기로 profile 컬럼과 필요한 RPC의 설치/정의/실행 권한을 확인한다. 대상은 `workspace_line_fulfillment`, `factory_lineage_read`, `csat_ec_reveal_state`, `csat_ec_embargoed_exams/items`다. 기존 읽기 전용 연결이 없으면 새 RPC·DDL·권한을 만들지 않는다. 로컬에서 `workspace_line_fulfillment` 정의는 pending SQL에만 확인되어 **설치 여부 UNKNOWN**이다. 누락은 실제 앱의 not_installed/UNKNOWN 처리로 기록하며 양성 기능 PASS로 바꾸지 않는다. 쓰기 RPC와 learning_session_apply/attempt-submit 호출은 금지한다.
+4. 동일한 기존 개발용 계정의 승인된 유효 세션을 우선 사용한다. 필요할 때만 **새 한도 최대 1회** 정상 refresh를 실행하며 SDK 자동 갱신·재시도·비밀번호 로그인·다른 계정·service-role 로그인 대체를 막는다. 이전 성공 refresh가 토큰을 회전했을 수 있으므로 원본 토큰의 재사용 가능성은 UNKNOWN이다. 실패하면 추가 인증을 하지 않는다. 성공한 컨텍스트는 같은 실행의 제한적 읽기·브라우저 검증에만 사용하고, 원본 세션을 덮어쓰지 않는 접근 제한된 ignored 임시 사본이 필요하면 종료 시 삭제한다.
+5. 수정된 `readUiProfile`의 정확한 본인 조회와 기존 제품 역할/상태 검증을 통과해야 관리자 UI에 진입한다. 별도의 role/status 보정·계정 수정은 없다. 동일 subject의 기존 수행 메타데이터 최대 25행+count, 기존 적용 후보 최대 1개 및 다른 계정 혼합 여부 최대 1행만 확인한다. 수행/계획/진단/버전 미상 사례가 없으면 해당 양성 검증은 NOT_RUN이다. 새 fixture를 생성하지 않는다.
+6. 기존 owner의 Next dev 하나를 `127.0.0.1:3100`, `DEV_ADMIN_BYPASS=0`으로 시작한다. 기존 포트가 점유됐거나 PID·cwd·소스가 다르면 종료/포트 변경으로 우회하지 않는다. 기존 스펙 첫 3건과 PC 4건만 실행하고 retries=0, worker=1, 비밀번호 대체 변수 미설정, trace/video=off를 적용한다. mutation HTTP/서버 action/권한·진단·수행 제출은 실행하지 않는다. RSC/테이블/RPC 읽기도 위 승인된 경로만 허용하고 예상 밖 쓰기 필요는 해당 단계를 중단한다. 실제 앱 응답을 모킹하지 않는다.
+7. 기존 `lib/uigate.mjs`의 10항목 각각을 같은 run/검증 commit으로 기록한다. 기존 7스펙이 다 통과해도 표의 추가 관찰이 빠지면 해당 항목은 NOT_RUN이다. 실제로 유발할 수 없는 빈 상태·오류 사례를 데이터 조작이나 응답 모킹으로 만들지 않는다. 실패/NOT_RUN·가린 스크린샷·해시·안전한 오류코드를 기존 산출물 영역에 분리 보존해 재시작 후 동일 항목부터 판정한다.
+8. 객관적인 비보안 결함만 기존 T-0051 allowed_paths 안에서 최소 수정하고 영향 검증 후 실패 범위 1회 재검증한다. Auth·DB·보안·데이터·권리 변경이 필요하면 차단한다. 실제 결함 수정 권한은 기존 T-0051 계약을 확대하지 않으며 별도 제품 기능 개발은 포함하지 않는다. Root 독립 검토가 APPROVE하고 필수 gate를 통과한 경우에만 기존 VFC 완료와 `bin/local-integrate.mjs --task T-0051`의 공식 로컬 절차를 사용한다. 이미 포함된 제품에 새 통합이 없으면 그대로 보고한다.
+
+| 공식 UI 검사 | 필요한 실제 근거 | 현재 |
+|---|---|---|
+| render | 지정 목록·수행·적용·설정 실제 렌더/오류 유무 | NOT_RUN |
+| layout_pc | Chromium 1440×900·1280×900, light/dark, overflow | NOT_RUN |
+| readability_hierarchy | 같은 화면 스크린샷의 글자·정보 위계 직접 확인 | NOT_RUN |
+| design_system | 현재 공식 Admin 스킨·타이포·focus 일치 | NOT_RUN |
+| journey_interaction | 목록 복귀·수행 패널·허용된 기존 계획/진단 읽기 | NOT_RUN |
+| states | 실제 관찰한 로딩·빈 상태·오류 상태별 증거 | NOT_RUN |
+| accessibility | axe·키보드·focus·읽기 순서·터치 표적 | NOT_RUN |
+| navigation_progress | q/exam/returnTo·같은 사용자·페이지 복원 | NOT_RUN |
+| visual_regression | 현재 유효 참조와 실제 화면 비교, 열린 객관 결함 0 | NOT_RUN |
+| design_acceptance | T-0051 기존 ui_acceptance 각각 실제 근거 | NOT_RUN |
+
+### 새 한정 승인 대상
+
+요청 ID **`4a545fbf-a921-4469-8875-568332624597`**, 대상 Root `01a1720c-2ed2-70f3-abc2-d4b149c0fbee`, 기존 owner/actor/작업 공간과 제품 기준은 위와 같다. **승인 시점부터 4시간**, Root 메시지 최대 **2건**(실행 연결·최종 수용 회수), 재전송 0회, GPT API $0. 기존 개발 계정의 필요한 정상 갱신 최대 1회, 위 제한 Auth/DB/메타데이터 읽기, localhost PC UI와 기존 계약 내 최소 비보안 수정·해당 범위 재검증 1회, Root 독립 수용·정식 VFC/Git 로컬 절차만 요청한다. 실제 승인 전에는 이 작업을 실행하지 않는다.
+
+새 계정·업무 데이터 쓰기/삭제·제품 기능 확대·DB/보안/권리 변경·배포·원격 작업·T-0020·새 세션·종료 위임 재활성화는 제외한다. 새로운 전달/기록 예외는 해당 요청·정규 VUDA 소유 상태 파일·감사된 코드 해시에만 한정하며 독립 검토·보안 회귀·관리형 정책 검사 전에는 활성화하지 않는다. 별도 통제를 느슨하게 하거나 기존 승인 contract/digest를 수정하지 않는다.
+
+```json
+{
+  "version": "VUDA_T0051_UI_RECHECK_PROPOSAL_V1",
+  "status": "PREPARED_NOT_AUTHORIZED",
+  "requestId": "4a545fbf-a921-4469-8875-568332624597",
+  "root": "01a1720c-2ed2-70f3-abc2-d4b149c0fbee",
+  "owner": "admin-restructure-20261019",
+  "actor": "01a1ac50-c61d-7353-95d0-2dcf78a115bf",
+  "worktree": "D:/workspace/vocaflow-admin-restructure-20261019",
+  "sourceHead": "32c6a3e63d3ed08257f93f4fd660a35d1d76e429",
+  "approvalDurationHours": 4,
+  "maxRootMessages": 2,
+  "resends": 0,
+  "newGptCalls": 0,
+  "normalAuthRefreshMax": 1,
+  "appOrigin": "http://127.0.0.1:3100",
+  "viewports": [
+    1440,
+    1280
+  ],
+  "requiredUiChecks": 10,
+  "applicationDataWrites": 0,
+  "allowedNonsecurityReruns": 1,
+  "helperSha256": "f6752e5bbff3e239789373bd62276add5f5319f5cd560875ed897fc89bb883ea",
+  "messageSha256": "3c73094e55ec1dc3be21c5e229dccd34e632f56a15b448798c80de65a51a733b",
+  "previousGrant": "CLOSED_NOT_REUSABLE",
+  "projectRef": "jajenrevcbmrpaliomxv",
+  "authSource": "D:/workspace/Vocaflow-main-serving/apps/web/playwright-auth/.auth-design-capture.json",
+  "authSourceSha256": "6765da0a2b76a7c1413733f863b2e0122b247536b2cf89c6fc8be9b8008fbc79",
+  "authSubjectSha256": "23a2ddee5d345257d81870494e2d430d6d37fe0ea18372f715012c8346872b04",
+  "productInputs": {
+    "apps/web": "a4f31c147f6d1d4087b07de06714c16e1277a83f",
+    "packages": "65e9c0f5e7277ab0fc78641935c7c5580a15e821",
+    "pnpm-lock.yaml": "c72e119b0f3463adb36b856e9826dcf3a55add15"
+  }
+}
+```
+
+Approval digest (existing VUDA JSON.stringify SHA-256): `886615b09cd82829e6bf4f5cf73feff8933af2952bc103f2c66b5afe5298611f`. First message SHA-256: `3c73094e55ec1dc3be21c5e229dccd34e632f56a15b448798c80de65a51a733b`.
+
+Root에 보낼 고정 최초 요청 원문(아직 미전송):
+
+```text
+[VUDA T-0051 UI RECHECK]
+Request ID: 4a545fbf-a921-4469-8875-568332624597
+Recipient: independent-review / 01a1720c-2ed2-70f3-abc2-d4b149c0fbee
+기존 owner admin-restructure-20261019 / actor 01a1ac50-c61d-7353-95d0-2dcf78a115bf와 D:/workspace/vocaflow-admin-restructure-20261019만 재사용하십시오. DL-0297 HOLD를 유지한 채 docs/VUDA.md의 T-0051 재실행 사전 검증 및 단일 승인 패키지를 적용하십시오. 이전 한정 위임은 종료됐으며 새 사용자 승인과 만료·해시·writer 검증이 없으면 실행하지 마십시오.
+제품 기준 32c6a3e63d3ed08257f93f4fd660a35d1d76e429의 앱/packages/lockfile 트리 일치를 확인하고 추가 fast-forward 없이 기존 checkout을 사용하십시오. 공식 VFC task.start의 성공과 정확한 owner/run/세션/product lock을 먼저 확인하고 scripts/vuda/t0051-ui.mjs의 withUiWriter, profileReadContract, readUiProfile을 사용하십시오. ad hoc id 필터 및 실패한 lock 뒤 Git 명령 연결은 금지합니다.
+새 승인 이후에만 기존 계정의 유효한 컨텍스트 또는 정상 refresh 최대 1회, 지정 개발 DB의 한정된 메타데이터·본인 Auth/profile·기존 fixture 읽기를 수행하십시오. 자동 갱신/재시도/다른 로그인/새 데이터는 금지합니다. RPC 설치·읽기 전용성과 기존 사용자 fixture를 입증한 경로만 127.0.0.1:3100 bypass=0에서 Chromium PC 1440/1280으로 검증하십시오. 기존 스펙과 공식 UI 10항목을 각각 기록하고 미실행을 PASS로 처리하지 마십시오. 업무 데이터 쓰기·Auth/DB/보안/권리 변경·T-0020·새 세션·유료 API·원격 작업은 금지합니다.
+실패는 안전한 진단·항목별 근거로 보존하고 기존 계약 내 객관적 비보안 결함만 최소 수정 및 실패 범위 1회 재검증하십시오. Root 독립 APPROVE와 필수 gate가 실제 충족된 경우에만 공식 VFC 수용·기존 로컬 통합 절차를 수행하십시오. 아니면 HOLD/REVIEW를 유지하십시오. 결과와 증거 경로·SHA·시점, UI 10항목, Auth 횟수, 제품 변경/통합 유무, 남은 조건을 보고하고 임시 인증 사본·이번 소유 앱/브라우저·잠금을 정리하십시오.
+동일 Request ID와 본인 UUID의 ACK 및 RESULT를 반환하십시오. RESULT는 summary 2000자 이하, facts 배열, unknown 배열, evidence_origin, evidence_refs를 사용하고 복수 커밋은 개별 항목으로 표기하십시오. 재전송은 하지 않습니다.
+```
+
 ## T-0051 한정 실행 종료 — 실제 UI NOT_RUN (2026-11-07)
 
 요청 `6911cc26-c073-4dd2-ba70-a5637a9d76c2`는 기존 Root에 1회 전달했고 실제 ACK와 RESULT를 자동 수집했다. 재전송·추가 GPT 호출·사용자 수동 중계는 0회이며 이번 사용자 승인 1회 이후 추가 승인 요청은 없었다. 기존 담당자가 기준 `32c6a3e63`에서 run 3을 수행하고 REVIEW로 제출했다. 새 제품 구현·제품 커밋·추가 main 통합은 없었다.

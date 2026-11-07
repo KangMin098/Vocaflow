@@ -8,7 +8,7 @@ import { createStore } from './store.mjs'
 import { createCodexTransport } from './codex.mjs'
 import { createRootContinuation } from './dl0294.mjs'
 import { correlateHistory, messageDigest } from './history.mjs'
-import { uiProposal, assertUiCoordination, UI_PROFILE } from './t0051-ui.mjs'
+import { uiProposal, assertUiCoordination, UI_PROFILE, profileReadContract, assertProfileRead, readUiProfile, withUiWriter, inspectUiPreparation } from './t0051-ui.mjs'
 import { ROOT_THREAD, REQUEST_ID, DIGEST, APPROVED_AT, EXPIRES, SCOPE, STATE_KEY, PIN_FILES, commandFor, verifyT0051UiPolicy } from '../../agents/scripts/vuda-t0051-ui-policy.mjs'
 
 async function fixture(t, uncertain = false) {
@@ -86,4 +86,111 @@ test('UI audit policy rejects expired/revoked/missing review/tampered binaries/a
   for (const key of ['NODE_OPTIONS', 'NODE_PATH', 'VUDA_STATE_DIR', 'GIT_DIR', 'VF_DB_APPROVAL_DIR']) {
     const f = policyFixture(); f.env[key] = 'untrusted'; assert.equal(verifyT0051UiPolicy(commandFor('dispatch'), f.manifest, f), false)
   }
+})
+
+const mockSubject = '11111111-2222-4333-8444-555555555555'
+const readQuery = () => ({ table: 'user_profiles', select: 'role,status', filter: 'user_id', method: 'GET', cardinality: 'maybeSingle', subject: mockSubject })
+test('profile read contract agrees with SQL, generated Row and actual product guard (LF/CRLF)', () => {
+  const root = path.resolve(import.meta.dirname, '../..')
+  const contract = profileReadContract(root)
+  assert.equal(contract.deployedSchema, 'UNKNOWN')
+  assert.equal(contract.sources.length, 4)
+  assertProfileRead(readQuery(), contract)
+  assert.deepEqual(profileReadContract(root, p => fs.readFileSync(p, 'utf8').replaceAll('\r\n', '\n').replaceAll('\n', '\r\n')), contract)
+  assert.throws(() => profileReadContract(root, p => fs.readFileSync(p, 'utf8').replace(".eq('user_id', user.id)", ".eq('id', user.id)")), { code: 'UI_PROFILE_SOURCE_MISMATCH' })
+  assert.throws(() => profileReadContract(root, p => fs.readFileSync(p, 'utf8').replaceAll('user_id UUID PRIMARY KEY', 'id UUID PRIMARY KEY')), { code: 'UI_PROFILE_SOURCE_MISMATCH' })
+})
+test('wrong profile field/extra scope is blocked BEFORE contacting Supabase or consuming Auth', async () => {
+  let requests = 0
+  const client = { from() { requests++; throw Error('must not contact DB') } }
+  const contract = profileReadContract()
+  for (const alter of [q => { q.filter = 'id' }, q => { q.select = '*' }, q => { q.method = 'POST' },
+    q => { q.table = 'auth.users' }, q => { q.or = 'user_id.neq.other' }, q => { q.subject = 'invalid' }]) {
+    const query = readQuery(); alter(query)
+    await assert.rejects(readUiProfile({ client, subject: mockSubject, query, contract, authorize: () => true }), { code: 'UI_PROFILE_QUERY_INVALID' })
+  }
+  await assert.rejects(readUiProfile({ client, subject: mockSubject, contract }), { code: 'UI_READ_NOT_AUTHORIZED' })
+  assert.equal(requests, 0)
+})
+function profileClient(response, calls) {
+  return { from(t) { calls.push(['from', t]); return { select(s) { calls.push(['select', s]); return { eq(k, v) {
+    calls.push(['eq', k, v]); return { async maybeSingle() { calls.push(['maybeSingle']); return response } }
+  } } } } } }
+}
+test('profile read uses product query, keeps role/status only, and captures safe HTTP/schema error diagnostics', async () => {
+  const calls = [], contract = profileReadContract(), authorize = () => true
+  const r = await readUiProfile({ client: profileClient({ status: 200, data: { role: 'admin', status: 'active', email: 'must-not-persist' } }, calls), subject: mockSubject, contract, authorize })
+  assert.deepEqual(calls, [['from', 'user_profiles'], ['select', 'role,status'], ['eq', 'user_id', mockSubject], ['maybeSingle']])
+  assert.deepEqual(r.profile, { role: 'admin', status: 'active' })
+  const error = await readUiProfile({ client: profileClient({ status: 400, error: { code: '42703', message: 'private server text', details: mockSubject } }, []), subject: mockSubject, contract, authorize })
+  assert.deepEqual(error, { stage: 'PROFILE_READ', httpStatus: 400, errorCode: '42703', result: 'BLOCKED', profile: null })
+  assert.equal(JSON.stringify([r, error]).includes(mockSubject), false)
+  assert.equal(JSON.stringify([r, error]).includes('private'), false)
+})
+for (const response of [{ status: 200, data: null }, { status: 200, data: { role: 'admin' } }, { status: 401, error: { code: 'unsafe code with sensitive data' } }, null])
+  test('missing/error profile stays BLOCKED without synthetic success or retries: ' + JSON.stringify(response), async () => {
+    const calls = []
+    const r = await readUiProfile({ client: profileClient(response, calls), subject: mockSubject, contract: profileReadContract(), authorize: () => true })
+    assert.equal(r.result, 'BLOCKED'); assert.equal(r.profile, null); assert.equal(calls.length, 4)
+    assert.equal(r.errorCode, null)
+  })
+function writerFixture() {
+  const terms = uiProposal(fs.readFileSync(new URL('../../docs/VUDA.md', import.meta.url), 'utf8')).terms
+  const s = { task: { task_id: 'T-0051', status: 'RUNNING', owner_id: terms.owner, run: { agent: 'codex', session_id: terms.actor, pid: 123, start_head: terms.sourceHead } }, head: terms.sourceHead,
+    actor: terms.actor, worktree: terms.worktree, branch: 'feat/admin-restructure-20261019', pid: 123, processAlive: true, lockHeld: true,
+    lock: { pid: 123, agent: 'codex', branch: 'feat/admin-restructure-20261019' }, lockPath: terms.worktree + '/.agent-lock',
+    trackedClean: true, gitBusy: false, productInputsMatch: true }
+  let operations = 0, starts = 0
+  return { s, options: { terms, authorize: () => true, startTask: async () => { starts++; return { ok: true, code: 0 } },
+    inspect: () => s, operation: async guard => { await guard(); operations++; return 'MOCK_READY' } }, operations: () => operations, starts: () => starts }
+}
+test('failed official task/lock start cannot execute ANY preparation callback (PowerShell continuation regression)', async () => {
+  const f = writerFixture()
+  f.options.startTask = () => ({ ok: false, code: 64 })
+  await assert.rejects(withUiWriter(f.options), { code: 'UI_TASK_START_FAILED' })
+  assert.equal(f.operations(), 0)
+  f.options.startTask = () => { throw Error('lock failed') }
+  await assert.rejects(withUiWriter(f.options)); assert.equal(f.operations(), 0)
+})
+test('valid official owner/run lock reaches preparation once; revoked authority never starts', async () => {
+  const f = writerFixture(); assert.equal(await withUiWriter(f.options), 'MOCK_READY'); assert.equal(f.operations(), 1)
+  const r = writerFixture(); r.options.authorize = () => false
+  await assert.rejects(withUiWriter(r.options), { code: 'UI_WRITER_NOT_AUTHORIZED' }); assert.equal(r.starts(), 0)
+})
+for (const key of ['lockHeld', 'pid', 'actor', 'head', 'trackedClean', 'gitBusy', 'productInputsMatch', 'lockPath', 'run'])
+  test('unconfirmed worktree writer blocks callback: ' + key, async () => {
+    const f = writerFixture()
+    if (key === 'pid') f.s.lock.pid++
+    else if (key === 'run') f.s.task.run.session_id = 'other'
+    else if (key === 'gitBusy') f.s[key] = true
+    else if (['actor', 'head', 'lockPath'].includes(key)) f.s[key] = 'other'
+    else f.s[key] = false
+    await assert.rejects(withUiWriter(f.options), { code: 'UI_WRITER_UNCONFIRMED' }); assert.equal(f.operations(), 0)
+  })
+test('lease loss during preparation blocks next mutation and does not release someone else\'s lock', async () => {
+  const f = writerFixture(); let mutations = 0
+  f.options.operation = async guard => { f.s.lockHeld = false; await guard(); mutations++ }
+  await assert.rejects(withUiWriter(f.options), { code: 'UI_WRITER_UNCONFIRMED' }); assert.equal(mutations, 0)
+})
+test('same owner cannot silently replace the started run during a preparation callback', async () => {
+  const f = writerFixture(); let mutations = 0
+  f.options.operation = async guard => { f.s.task.run.run_seq = 99; await guard(); mutations++ }
+  await assert.rejects(withUiWriter(f.options), { code: 'UI_WRITER_CHANGED' }); assert.equal(mutations, 0)
+})
+
+test('offline preparation reuses official ten checks; tooling presence cannot become live/UI acceptance', async () => {
+  const r = await inspectUiPreparation()
+  assert.equal(r.mode, 'OFFLINE_ONLY'); assert.equal(r.externalRequests, 0); assert.equal(r.stateWrites, 0)
+  assert.equal(r.checks.length, 10); assert.ok(r.checks.every(c => c.result === 'NOT_RUN'))
+  assert.equal(r.actualUi, 'NOT_RUN'); assert.equal(r.authority, 'PREPARED_NOT_AUTHORIZED')
+  assert.equal(r.livePrerequisites.deployedProfileSchema, 'UNKNOWN')
+})
+
+test('sanitized profile error survives the existing atomic store restart without account/server secrets', async t => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ui-diagnostic-')); t.after(() => fs.rmSync(dir, { recursive: true, force: true }))
+  const r = await readUiProfile({ client: profileClient({ status: 400, error: { code: '42703', details: mockSubject } }, []),
+    subject: mockSubject, authorize: () => true })
+  createStore(dir).update(s => { s.uiReadDiagnostic = r })
+  assert.deepEqual(createStore(dir).read().uiReadDiagnostic, r)
+  assert.equal(fs.readFileSync(path.join(dir, 'state.json'), 'utf8').includes(mockSubject), false)
 })

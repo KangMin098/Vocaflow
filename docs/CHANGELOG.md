@@ -1,4 +1,5 @@
 # CHANGELOG
+- fix(vuda): validate T-0051 profile reads against SQL/types/product guards before I/O, require official writer confirmation before preparation, and stage one fresh UI recheck without reopening closed authority.
 - feat(vuda): bind fresh T-0051 UI authority to audited Root delivery and collection, then close it on independently confirmed HOLD; preserve actual UI NOT_RUN and exhausted refresh evidence.
 - feat(vuda): add the approved DL-0294 fixed Root continuation with bounded IDE identity/history compatibility, audited canonical-state policy and independent response comparison; preserve held V2 and product acceptance gates.
 - fix(vuda): keep already-started requests in package reconciliation through independently verified completion without retransmission.
