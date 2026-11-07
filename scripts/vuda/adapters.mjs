@@ -27,14 +27,32 @@ export async function handleInput(core, actor, input) {
 }
 
 export function render(result) {
+  if (result.kind === 'next_action_plan') return [
+    `후속 업무 판단 ${result.state} · 읽기 전용 준비 (메시지·제품 실행 없음)`,
+    ...(result.reason ? [`차단 ${result.reason}`] : [
+      `관측 ${result.observedAt} · Git ${result.head} · Root ${result.rootConnection}`,
+      `수신 결과 후속 처리: ${result.source.nextAction} · 원래 판정 ${result.source.validation || '해당 없음'} 유지`,
+      ...result.ready.map(t => `${t.taskId} · ${t.owner} · ${t.blockers.join(', ') || '기존 위임 경로 재검증 후 인계 준비 가능'}`),
+      ...(result.candidate ? [`WP 후보 ${result.candidate.goalId}: ${result.candidate.purpose}`,
+        '기존 구현 재사용·수용 근거 공백 확인 후보이며 새 코드 결함·신규 TASK·실행 승인이 아닙니다.',
+        `정확한 공식 결정: ${result.approvalNeeded.join(' / ')}`] : []),
+      ...(result.selected ? [`공식 후속 지시 준비: ${JSON.stringify(result.selected.dispatchPreparation)}`] : []),
+      'Root 연결·전송 위임이 없어도 A(정본 분석·준비)는 계속합니다. B(전달·실행)는 기존 유효 위임을 다시 검사하고, C(DB/Auth·실환경 QA·권리·배포 등)는 별도 승인을 유지합니다.',
+    ]),
+  ].join('\n')
   if (result.kind === 'work_package') return [
     `목표 패키지 ${result.id} · ${result.state}: ${result.goal}`,
     ...result.portfolio.map(t => `${t.taskId} · ${t.canonicalStatus || 'UNKNOWN'} · ${t.state} · ${t.reasons.join(', ') || t.nextAction}`),
     `GPT/후속 계획: ${result.advice?.state || 'UNKNOWN'} · GPT ACTION_QUALITY ${result.advice?.modelActionQuality || 'UNKNOWN'}`,
     `읽기 위임 ${result.delegation?.status || 'NOT_GRANTED'} · 실행 위임 ${result.executionDelegation?.status || 'NOT_GRANTED'} · 제품 수용 ${result.report?.productAcceptance || 'NOT_GRANTED'}`,
+    ...(result.nextAction ? [`미완료 목표 후속 준비: ${result.nextAction.state} · ${result.nextAction.candidate?.goalId || result.nextAction.selected?.taskId || result.nextAction.reason || 'UNKNOWN'}`] : []),
     '조회·ACK·답변·실제 착수·제품 수용은 별도 기록합니다. 자동 운영에는 실행 중인 chat 또는 operate 프로세스가 필요하며 PC 재부팅 자동 시작은 설정하지 않았습니다.',
   ].join('\n')
-  if (Array.isArray(result)) return result.map(n => `${n.type}: ${n.text}\n${JSON.stringify(n.context)}`).join('\n') || '새 알림이 없습니다.'
+  if (Array.isArray(result)) return result.map(n => {
+    if (!n.context?.nextAction) return `${n.type}: ${n.text}\n${JSON.stringify(n.context)}`
+    const { nextAction, ...context } = n.context
+    return `${n.type}: ${n.text}\n${JSON.stringify(context)}\n${render({ kind: 'next_action_plan', ...nextAction })}`
+  }).join('\n') || '새 알림이 없습니다.'
   if (result.kind === 'gpt_advice') return [
     `GPT 자문 ${result.requestId} · ${result.state}${result.reason ? ` · ${result.reason}` : ''}`,
     ...(result.context ? [`${result.context.task.id} ${result.context.task.status} · Git ${result.context.head}`,

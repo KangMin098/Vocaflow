@@ -90,7 +90,7 @@ export function assertRootCoordination(state, command, at, authority, binding, {
   if (reserve) grant.reservations.push({ requestId: REQUEST_ID, messageHash: MESSAGE_HASH, at, state: 'RESERVED_BEFORE_SEND' })
 }
 
-export function createRootContinuation({ store, transport, now, authority = readDl0294Authority, principal = 'local:kille', collectEvidence = null, profile = {} }) {
+export function createRootContinuation({ store, transport, now, authority = readDl0294Authority, principal = 'local:kille', collectEvidence = null, nextActionPlanner = null, profile = {} }) {
   // Fresh scoped approvals reuse collection machinery; they never read or reactivate the old grant.
   const requestId = profile.requestId || REQUEST_ID, digest = profile.digest || CONTRACT_DIGEST, messageHash = profile.messageHash || MESSAGE_HASH
   const approvedAt = profile.approvedAt || APPROVED_AT, expires = profile.expires || EXPIRES, stateKey = profile.stateKey || 'dl0294'
@@ -182,7 +182,15 @@ export function createRootContinuation({ store, transport, now, authority = read
           // Factual consistency alone does not prove actual owner execution, QA or product acceptance.
         })
       }
-      return summary()
+      const result = summary()
+      if (nextActionPlanner) {
+        try {
+          result.nextAction = await nextActionPlanner({ sourceCommand: { id: requestId, state: result.state,
+            sendAttempts: result.sendAttempts, ackProof: result.ack ? {} : null, response: result.result,
+            validation: { state: result.state } } })
+        } catch (error) { result.nextAction = { state: 'BLOCKED', readOnly: true, reason: error.code || 'FOLLOWUP_PREPARATION_UNAVAILABLE', executionAuthorized: false } }
+      }
+      return result
     },
     revoke() { store.update(s => { check(s[stateKey]?.digest === digest, 'ROOT_SCOPE_INACTIVE'); s[stateKey].status = 'REVOKED'; s[stateKey].revokedAt = now() }); return summary() },
   }

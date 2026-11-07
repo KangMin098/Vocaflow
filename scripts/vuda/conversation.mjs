@@ -5,8 +5,10 @@ import { hash } from './evidence.mjs'
 import { failure } from './store.mjs'
 
 /** Accepted repository evidence is historical context, never an execution grant or a fresh ACK lookup. */
-export function createReadOnlyConversation({ repoRoot, evidence }) {
+export function createReadOnlyConversation({ repoRoot, evidence, nextActionPlanner = null }) {
   return async text => {
+    const nextWork = !/\bT-\d+\b/.test(text) && /다음.*(?:업무|작업|행동|단계)|미완료.*목표|진행.*작업.*없|Root.*(?:부재|없|종료)/i.test(text)
+    if (nextWork && nextActionPlanner) return nextActionPlanner()
     const connection = /(?:Lead|리드)/i.test(text) && /연결.*상태|ACK|마지막.*응답/i.test(text) && /알려|상태|결과|근거|확인/.test(text) && !/전송|보내/.test(text)
     const planning = /계획만|미리보기|실행.*(?:전|없이)|다음.*행동|필요한?\s*승인|예상.*단계/.test(text)
     if (!connection && !planning) return null

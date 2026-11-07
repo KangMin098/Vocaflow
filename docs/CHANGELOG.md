@@ -1,4 +1,5 @@
 # CHANGELOG
+- fix(vuda): continue canonical next-work preparation without Root connectivity or a send grant; preserve response defects, idle state and existing execution gates.
 - fix(vuda): reconcile historical answers with later VFC/Git state, retain response and verification history, and preserve inactive delegation boundaries after product completion.
 - fix(csat): integrate accepted map read-failure retry with preserved selection/return context; repair four offline NODE_ENV fixtures without weakening type or approval gates.
 - feat(vuda): bind one approved Root product-scope decision to audited canonical-state delivery and collection, preserving closed grants and all product execution boundaries.

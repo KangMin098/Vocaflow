@@ -120,7 +120,7 @@ export function classify(text) {
   return { kind: 'clarify', reason: 'INTENT_UNCONFIRMED' }
 }
 
-export function createCore({ store, evidence, now, transport = null, interpreter = null, apiStatus = { state: 'DISABLED' }, responseTimeoutMs = 120000, readOnlyConversation = null }) {
+export function createCore({ store, evidence, now, transport = null, interpreter = null, apiStatus = { state: 'DISABLED' }, responseTimeoutMs = 120000, readOnlyConversation = null, nextActionPlanner = null }) {
   const authenticate = actor => {
     if (!actor?.principal || !['local', 'telegram', 'mcp'].includes(actor.channel) || !['operator', 'approver'].includes(actor.role)) throw failure('UNAUTHENTICATED')
   }
@@ -580,7 +580,7 @@ export function createCore({ store, evidence, now, transport = null, interpreter
         }
       }
       if (observations.size) snapshot = await evidence()
-      return store.update(state => {
+      const notices = store.update(state => {
           for (const command of state.commands.filter(c => c.intent !== 'root_coordination' && c.principal === actor.principal && (!commandId || c.id === commandId))) {
           const task = snapshot.tasks.find(t => t.id === command.task)
           const observed = observations.get(command.id)
@@ -734,6 +734,20 @@ export function createCore({ store, evidence, now, transport = null, interpreter
         }
         return state.notices.filter(n => n.principal === actor.principal && !n.seen.includes(actor.channel))
       })
+      // Preparation survives transport failure/expired grants; it never dispatches or edits the historical response.
+      if (!nextActionPlanner) return notices
+      const current = store.read()
+      const plans = new Map()
+      for (const n of notices.filter(n => ['RESULT', 'BLOCKER', 'REPORT'].includes(n.type))) {
+        const command = current.commands.find(c => c.id === n.context?.command && c.principal === actor.principal)
+        const key = command?.id || n.context?.task || 'goals'
+        if (!plans.has(key)) {
+          try { plans.set(key, await nextActionPlanner({ snapshot, sourceCommand: command, state: current, principal: actor.principal })) }
+          catch (error) { plans.set(key, { kind: 'next_action_plan', readOnly: true, state: 'BLOCKED', reason: error.code || 'FOLLOWUP_PREPARATION_UNAVAILABLE', executionAuthorized: false }) }
+        }
+        n.context = { ...n.context, nextAction: plans.get(key) }
+      }
+      return notices
     },
     acknowledgeNotice(actor, id) {
       authenticate(actor)

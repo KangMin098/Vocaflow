@@ -10,6 +10,7 @@ import { messageDigest, createLocalHistory } from './history.mjs'
 import { createBinding } from './binding.mjs'
 import { createCodexTransport } from './codex.mjs'
 import { PROFILE, verifyIdeIdentity, createRootContinuation } from './dl0294.mjs'
+import { createNextActionPlanner } from './followup.mjs'
 import { CONTROL, QUEUE_EXE, canonical } from '../../agents/scripts/vuda-dl0294-policy.mjs'
 import { ROOT_DECISION, ROOT_RESUME, ROOT_THREAD, REPO, STATE, commandFor, verifyRootDecisionPolicy } from '../../agents/scripts/vuda-root-decision-policy.mjs'
 
@@ -110,7 +111,8 @@ export async function runRootDecision({ words, now, profile: P = ROOT_DECISION }
       check(binding.inspect(targetConfig).contract === BINDING, 'ROOT_DECISION_BINDING_CHANGED')
       check(['dl0294', 't0051UiAcceptance', 't0051UiRecheck'].every(k => store.read()[k]?.status !== 'ACTIVE'), 'CLOSED_LEGACY_SCOPE_REQUIRED')
     }
-    const controller = createRootContinuation({ store, transport, now, authority: () => readRootDecisionAuthority(P), collectEvidence, profile })
+    const controller = createRootContinuation({ store, transport, now, authority: () => readRootDecisionAuthority(P), collectEvidence, profile,
+      nextActionPlanner: createNextActionPlanner({ evidence: collectEvidence, controlRoot: CONTROL, repoRoot: REPO }) })
     return await controller[{ dispatch: 'send', close: 'revoke' }[action] || action]()
   } finally { transport.close() }
 }

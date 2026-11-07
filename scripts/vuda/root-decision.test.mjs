@@ -31,7 +31,7 @@ async function fixture(t, uncertain = false, profile = P) {
     { turnId: 'turn', ordinal: 2, item: { id: 'ack', type: 'agentMessage', text: JSON.stringify({ request_id: c.id, lead_uuid: ROOT_THREAD, status: 'ACK' }) } },
     { turnId: 'turn', ordinal: 3, item: { id: 'result', type: 'agentMessage', text: JSON.stringify({ request_id: c.id, lead_uuid: ROOT_THREAD, status: 'RESULT', summary: 'MOCK NONE', facts: [], unknown: ['Product execution not authorized'] }) } },
   ] : [])
-  const create = () => createRootContinuation({ store, transport, now, authority: () => authority,
+  const create = (extra = {}) => createRootContinuation({ store, transport, now, authority: () => authority, ...extra,
     profile: { ...profile, approvalScope: profile.scope, authorize: (s, c, time, a, b, opts) => assertRootDecision(s, c, time, a, b, opts, profile) } })
   return { store, base, authority, binding: b, create, sends: () => sends, setTime: value => { at = value } }
 }
@@ -56,6 +56,21 @@ test('MOCK uncertain send cannot repeat after restart and consumes the one-messa
   assert.equal((await f.create().send()).state, 'UNKNOWN'); assert.equal(f.sends(), 1)
   await assert.rejects(f.create().send(), { code: 'DUPLICATE_SEND_BLOCKED' })
   assert.equal((await f.create().collect()).messagesUsed, 1)
+})
+
+test('MOCK no-work Root RESULT automatically continues local preparation after preserving the response', async t => {
+  const f = await fixture(t, false, ROOT_RESUME)
+  await f.create().activate(); await f.create().send()
+  let prepared = 0
+  const r = await f.create({ nextActionPlanner: async ({ sourceCommand }) => {
+    prepared++
+    assert.equal(sourceCommand.state, 'ANSWERED_UNVERIFIED')
+    assert.equal(f.base.read().commands[0].observation.result.value.summary, 'MOCK NONE')
+    return { state: 'SAFE_IDLE', readOnly: true, candidate: { goalId: 'R0-CORE-JOURNEY' }, sentMessages: 0 }
+  } }).collect()
+  assert.equal(prepared, 1); assert.equal(r.nextAction.candidate.goalId, 'R0-CORE-JOURNEY')
+  assert.equal(r.state, 'ANSWERED_UNVERIFIED'); assert.equal(f.sends(), 1)
+  assert.equal(f.base.read().commands[0].nextAction, undefined)
 })
 for (const kind of ['expiry', 'beforeApproval', 'revoked', 'binding', 'contract', 'canon', 'legacy', 'secondReservation'])
   test('MOCK scope mismatch prevents real queue invocation: ' + kind, async t => {

@@ -51,7 +51,7 @@ export function packageInquiryMessage(c) {
 }
 
 /** Bounded in-process continuation of Core, not a server, scheduler or replacement executor. */
-export function createWorkPackages({ store, evidence, now, core, inspectLead, inspectTask, followup }) {
+export function createWorkPackages({ store, evidence, now, core, inspectLead, inspectTask, followup, nextActionPlanner = null }) {
   const busy = new Set()
   const get = (actor, id) => { localDiagnosticActor(actor); return structuredClone(packageOf(store.read(), actor, id)) }
   return {
@@ -306,7 +306,12 @@ export function createWorkPackages({ store, evidence, now, core, inspectLead, in
               item.actions.push({ taskId: t.taskId, permission: 'DELEGATED_EXECUTION', action: 'READ_ONLY_STATUS', result: 'BLOCKED', reason: e.code || 'INQUIRY_BLOCKED' }) }) }
           }
         }
-        return { kind: 'work_package', ...get(actor, id) }
+        let nextAction = null
+        if (nextActionPlanner) {
+          try { nextAction = await nextActionPlanner({ state: store.read(), principal: actor.principal }) }
+          catch (error) { nextAction = { state: 'BLOCKED', readOnly: true, reason: error.code || 'FOLLOWUP_PREPARATION_UNAVAILABLE', executionAuthorized: false } }
+        }
+        return { kind: 'work_package', ...get(actor, id), ...(nextAction ? { nextAction } : {}) }
       } finally { busy.delete(lockKey) }
     },
   }

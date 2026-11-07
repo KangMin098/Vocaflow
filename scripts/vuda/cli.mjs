@@ -20,7 +20,7 @@ import { createReadOnlyConversation } from './conversation.mjs'
 import { createAdviser, createAdviceContext } from './adviser.mjs'
 import { readAdviceDiagnostic } from './advice-diagnostics.mjs'
 import { configureDelegate, createDelegateContext, createDelegate, createModelCheck } from './delegate.mjs'
-import { createFollowupPlanner } from './followup.mjs'
+import { createFollowupPlanner, createNextActionPlanner } from './followup.mjs'
 import { createWorkPackages } from './work-package.mjs'
 import { runPackageRuntime } from './runtime.mjs'
 import { hash } from './evidence.mjs'
@@ -87,6 +87,7 @@ const activateStore = () => {
 }
 const store = readOnlyReceipt ? null : { read: () => activateStore().read(), update: callback => activateStore().update(callback) }
 const evidence = createEvidence({ controlRoot, repoRoot, now })
+const nextActionPlanner = createNextActionPlanner({ evidence, controlRoot, repoRoot, inspectTask: (...args) => inspectTask(...args) })
 // The OS account is the local identity. Remote adapters require an explicit mapping to it.
 const principal = `local:${os.userInfo().username}`
 const actor = { principal, role: 'approver', channel: 'local' }
@@ -104,7 +105,7 @@ if (mode !== 'advice-inspect' && (process.env.VUDA_CODEX_BIN || localHistory)) t
 const { interpreter, apiStatus, responseClient } = ['collect-receipt', 'advice-inspect'].includes(mode)
   ? { interpreter: null, apiStatus: { state: 'DISABLED' } } : configureInterpreter({ store, now })
 const core = readOnlyReceipt ? null : createCore({ store, evidence, now, transport, interpreter, apiStatus,
-  readOnlyConversation: createReadOnlyConversation({ repoRoot, evidence }) })
+  nextActionPlanner, readOnlyConversation: createReadOnlyConversation({ repoRoot, evidence, nextActionPlanner }) })
 if (core) core.advise = createAdviser({ store, now, collectContext: createAdviceContext({ controlRoot, evidence }), responseClient, apiStatus })
 const delegateConfig = configureDelegate({ store, now })
 if (core) {
@@ -136,9 +137,7 @@ const planEvidenceMatches = plan => Array.isArray(plan?.evidence) && plan.eviden
   } catch { return false }
 })
 let inspectedLead = null
-const packages = core && createWorkPackages({ store, evidence, now, core,
-  inspectLead: () => { const lead = core.inspectLead(); if (!lead) throw Object.assign(new Error(), { code: 'LEAD_TARGET_NOT_CONFIGURED' }); return lead },
-  inspectTask: (task, { snapshot, packageId, candidatePlan } = {}) => {
+const inspectTask = (task, { snapshot, packageId, candidatePlan } = {}) => {
     if (!inspectedLead || inspectedLead.at !== snapshot?.at) inspectedLead = { at: snapshot?.at, lead: core.inspectLead() }
     const lead = inspectedLead.lead
     if (!lead || !task.ownerAgentAllowed || !task.processLive || task.owner !== lead.owner || task.session !== lead.session || !task.worktree) return { verified: false, workspaceVerified: false }
@@ -151,7 +150,9 @@ const packages = core && createWorkPackages({ store, evidence, now, core,
       remainingScopeVerified: plan?.state === 'CANON_REVIEWED' && plan.taskContract === task.contract && plan.head === snapshot?.head && digest === hash(unsigned) && evidenceVerified && planFilesAllowed(task, plan),
       workspaceVerified: !executionConflict(task, plan, snapshot, store.read().commands) && task.registeredWorkspaces?.some(w => path.resolve(w).toLowerCase() === path.resolve(real).toLowerCase()) &&
         fs.statSync(real).isDirectory() && path.resolve(real).toLowerCase() === path.resolve(task.worktree).toLowerCase() && path.resolve(top).toLowerCase() === path.resolve(real).toLowerCase() }
-  },
+  }
+const packages = core && createWorkPackages({ store, evidence, now, core, nextActionPlanner, inspectTask,
+  inspectLead: () => { const lead = core.inspectLead(); if (!lead) throw Object.assign(new Error(), { code: 'LEAD_TARGET_NOT_CONFIGURED' }); return lead },
   followup: createFollowupPlanner({ store, evidence, controlRoot, repoRoot, now }) })
 if (core) core.workPackage = async (who, { action = 'run', ...args }) => {
   if (!['open', 'get', 'run', 'propose', 'decide', 'stop', 'proposeExecution', 'decideExecution', 'reviewPlan', 'reviewOrganization'].includes(action)) throw Object.assign(new Error(), { code: 'PACKAGE_ACTION_INVALID' })

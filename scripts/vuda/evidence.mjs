@@ -42,7 +42,7 @@ export function createEvidence({ controlRoot, repoRoot, now, gitExecutable = 'gi
       const recordedCommit = task.verified_commit
       const commit = resolved.get(recordedCommit) || recordedCommit
       const integrated = resolved.has(recordedCommit) && ancestors.has(commit)
-      return { id: task.task_id, title: task.title, owner: task.owner_id, status: task.status, contract: contractForTask(task),
+      return { id: task.task_id, title: task.title, goalId: task.goal_id || null, owner: task.owner_id, status: task.status, contract: contractForTask(task),
         priority: task.priority || null, ownerAgentAllowed: !!session && !!owners[task.owner_id]?.agent_kinds?.includes(session.agent),
         acceptance: task.acceptance || [],
         registeredWorkspaces: (owners[task.owner_id]?.worktrees || []).map(w => w.path),

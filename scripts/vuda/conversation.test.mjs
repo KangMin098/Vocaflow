@@ -64,11 +64,13 @@ test('real local chat uses live VFC/Git plus accepted ACK, creates no runtime st
   const state = path.join(directory, 'must-not-be-created')
   const env = { ...process.env, VUDA_STATE_DIR: state, VUDA_CODEX_BIN: '', VUDA_LEAD_UUID: '', VUDA_API_ENABLED: '0' }
   for (let run = 0; run < 2; run++) {
-    const output = execFileSync(process.execPath, ['scripts/vuda/cli.mjs', 'chat'], { input: question + '\nT-0002 작업을 분석해. 실행 전에 계획만 보여줘.\n/exit\n', env, encoding: 'utf8', timeout: 20000 })
+    const output = execFileSync(process.execPath, ['scripts/vuda/cli.mjs', 'chat'], { input: question + '\nT-0002 작업을 분석해. 실행 전에 계획만 보여줘.\nRoot가 없어도 다음 업무를 판단해줘.\n/exit\n', env, encoding: 'utf8', timeout: 20000 })
     assert.match(output, /VUDA-PING-20261106-62c1a642-ad0b-482c-9816-faa3b082d72c/)
     assert.match(output, /Git [a-f0-9]{40}/)
     assert.match(output, /실행 전 계획/)
     assert.match(output, /미수용/)
+    assert.match(output, /R0-CORE-JOURNEY/)
+    assert.match(output, /후속 업무 판단 SAFE_IDLE|후속 업무 판단 READY_FOR_EXISTING_AUTHORIZED_ROUTE/)
     assert.equal(fs.existsSync(state), false)
   }
 })
