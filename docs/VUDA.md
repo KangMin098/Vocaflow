@@ -1,6 +1,64 @@
 <!-- docs/VUDA.md -->
 # VUDA local delegate
 
+## 마스터플랜 기존 Root 재개 — 한정 정책 결속 승인 대기 (2026-11-07)
+
+이번 사용자의 직접 재개 지시를 확인했다. Root·작업 조직·우선순위를 새로 만들거나 바꾸지 않는다. 현재 로컬 Root 신원은 기존 IDE profile/UUID/프로젝트/Child 계보와 일치하며 VFC·Git 정본은 직전 수용 이후 불변이다. 그러나 모든 기존 VUDA 전달 manifest는 disabled이고 이전 한정 위임은 종료됐다. 이 문단은 새 실행 권한이나 승인 상태를 생성하지 않는다. 관리형 정책 개정은 PR_AUTOMATION_POLICY §1의 명시 승인 경계를 따른다.
+
+현재 Root의 마지막 저장 항목은 `2026-11-07T10:50:05.179Z`의 T-0530 RESULT(요청 `2942c9e7-d238-4cda-a667-552ad5d21ed3`, item SHA-256 `acd171f598d5a1b8b4e5f1a586fa01a75e2c41b5aebb3ce6afc477f7f2c5fdee`)다. 이후 수용된 통합 증거를 우선하며, 과거 통합 차단을 다시 해결하지 않는다. 현재 공식 IN_PROGRESS/RUNNING·미종료 run은 0건이다. 진행 중인 제품 업무나 새 Root 응답을 임의 생성하지 않았다.
+
+아래는 기존 createRootContinuation의 새 profile/stateKey와 전송·수집 기능을 재사용하기 위한 **정확한 한정 정책 결속 승인안**이다. 구조를 재설계하지 않는다. 신규 메시지 1건의 실제 전송과 보호 상태 기록은 명시 승인 및 독립 검토·정식 가드 통과 전까지 금지한다. 제품 착수 권한은 포함하지 않는다. 운영 재개 요청 자체를 다시 묻는 것이 아니라, 종료된 예외를 재사용하지 않고 필요한 보호 정책 범위만 확정한다.
+
+```json
+{
+  "version": "VUDA_EXISTING_ROOT_RESUME_V1",
+  "status": "PENDING_MANAGED_POLICY_APPROVAL",
+  "requestId": "bcbd78b9-970b-4a21-b1e1-cc4c1cfd18c9",
+  "principal": "local:kille",
+  "root": "01a1720c-2ed2-70f3-abc2-d4b149c0fbee",
+  "owner": "independent-review",
+  "bindingContract": "ee68e27ef785b1439cb1ce8001f8b6ea5e1edd1eb173d7197fa5f5ebb5252804",
+  "baseMain": "0a7fa669edeba5398eeb669ea2a356c9f61e218c",
+  "durationHoursFromApproval": 4,
+  "maxMessages": 1,
+  "resends": 0,
+  "childMessages": 0,
+  "apiCalls": 0,
+  "apiBudgetUsd": 0,
+  "stateKey": "rootMasterPlanResume20261107",
+  "scope": "READ_ONLY_EXISTING_ROOT_CONTINUATION_AND_ACK_RESULT_COLLECTION",
+  "messageSha256": "a03608cc1ceb7b58169616bad22665399747c3b81c01395658496dfdcee8ed51",
+  "managedPolicy": "Fresh exact-request/code/canonical-path allowance after explicit approval, independent security review, regression and formal guard checks; close on completion. Never reactivate previous manifests/grants.",
+  "writes": [
+    "new scoped VUDA grant only",
+    "commands[bcbd78b9-970b-4a21-b1e1-cc4c1cfd18c9] and own atomic-store lock/temporary file only"
+  ],
+  "forbidden": [
+    "product/task execution",
+    "VFC/owner/session changes",
+    "new tasks or agents",
+    "Root/Lead/Child/Claude follow-up messages",
+    "DB/Auth/QA/browser/deployment/remote Git",
+    "paid API",
+    "PC startup or runtime service changes",
+    "old grant reactivation"
+  ]
+}
+```
+
+```text
+VUDA continuation of the existing Vocaflow Master Plan, not a new project or Agent organization.
+Request ID: bcbd78b9-970b-4a21-b1e1-cc4c1cfd18c9. Recipient: existing Root 01a1720c-2ed2-70f3-abc2-d4b149c0fbee / independent-review.
+The user has instructed VUDA to continue your existing approved work and preserve your design/acceptance responsibility, the middle-school general-reading R0 goal and current priorities. Reuse existing work, decisions, owners, sessions, workspaces and evidence; do not restart planning.
+Current canonical main is 0a7fa669edeba5398eeb669ea2a356c9f61e218c. TASK_QUEUE updated_at=2026-11-07T10:47:43.002Z has no IN_PROGRESS/RUNNING or unended task run. Your last stored RESULT 2942c9e7-d238-4cda-a667-552ad5d21ed3 at 2026-11-07T10:50:05.179Z predates the accepted integration. T-0529/T-0530 and 775ee4f0c/0ea352257/628b2e461 are already accepted and integrated; do not repeat implementation, tests or integration.
+Using your latest existing checkpoint and permitted VFC/Git/source evidence, return: (1) the actual current Master Plan work and next step, distinguishing active execution from completed or blocked work, (2) the existing R0 Work Package and its still-unmet learner behavior, or NONE with the single missing official decision, (3) the existing TASK/owner/session/workspace/branch/exact files, prior authority and nonduplication evidence, (4) acceptance, independent review and local-main writer conditions, (5) exactly which next actions already have valid authority and which require user-only approval. Keep independent eligible tasks separable; do not turn READY/PID existence into a claim of actual start.
+Reuse the current learning-outcomes FINAL-STATUS/00-ROADMAP and later evidence in temporal order. Do not resurrect superseded drafts, duplicate an already implemented R0 path, or treat isolated QA/AI simulation as actual learner effect. Preserve T-0051 REVIEW/run5/DL-0300 HOLD, all remaining T-0020 Claude-only boundaries and the completed T-0529 carve-out.
+This one request authorizes read-only continuation clarification and a response only. Do not create/rebind/resume sessions, create tasks/owners, send Child/Lead/Claude messages, edit product/VFC/Git/policies, run QA/browser/Auth/DB/deployment or paid APIs. A proposed Work Package is not an execution grant. VUDA will independently check your response and use existing authority only; absent authority must stay blocked.
+Return JSON ACK {"request_id":"bcbd78b9-970b-4a21-b1e1-cc4c1cfd18c9","lead_uuid":"01a1720c-2ed2-70f3-abc2-d4b149c0fbee","status":"ACK"}, then JSON RESULT with matching IDs, status:"RESULT", summary<=2000 UTF-16 units, facts:[{task_id,status,commit}], unknown:[], evidence_origin, evidence_refs and a concrete resume_plan. Each commit is one SHA or null; references must identify the consulted source, hash and observation time. State UNKNOWN explicitly rather than inventing an active task, implementation gap, permission or new execution evidence.
+```
+
+계약 digest(`JSON.stringify`, 위 키 순서): `bc881929b5e8f033eb2b88b15045e58a38fc0797bd8fe6b224d3d938e782af99`. 메시지 SHA-256(UTF-8·LF, 마지막 개행 제외): `a03608cc1ceb7b58169616bad22665399747c3b81c01395658496dfdcee8ed51`. 실제 전송 직전에 신원·정본 변경·권한·원문·시간 한도를 다시 대조한다. 변화가 있으면 기존 허가로 범위를 넓히지 않는다. 기존 위임·VFC·제품·PC 운영 설정은 보존한다.
+
 ## 관측 전용 실운영 최종 결과 (2026-11-07)
 
 요청 `83c8526e-1afb-4348-aaa2-980ff1000fe3`의 실제 관측을 완료했다. CHAT_INDEPENDENCE / SINGLE_INSTANCE / NATURAL_EXPIRY / RESTART_RECOVERY / EXPIRED_AUTHORIZATION_BLOCK / STATE_INTEGRITY / SECURITY_GUARD 각각 PASS다. 원문 실측 증거의 SHA-256은 `c3d15f3e742647ccd6e666b296d46a524043e8ce8974c1caccec3881e8098d7a`다. 원문에 남긴 SECURITY_GUARD의 종료 후 검사 대기는 별도 closure 증거로 해소했으며 원문·보호 상태는 다시 수정하지 않았다.
