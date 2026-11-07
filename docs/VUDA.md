@@ -27,7 +27,7 @@
   "apiBudgetUsd": 0,
   "stateKey": "rootMasterPlanResume20261107",
   "scope": "READ_ONLY_EXISTING_ROOT_CONTINUATION_AND_ACK_RESULT_COLLECTION",
-  "messageSha256": "a03608cc1ceb7b58169616bad22665399747c3b81c01395658496dfdcee8ed51",
+  "messageSha256": "48abc93b01e09958201569847e6d15df48c0bd19084a92c4c34fc7e84ba0d8c6",
   "managedPolicy": "Fresh exact-request/code/canonical-path allowance after explicit approval, independent security review, regression and formal guard checks; close on completion. Never reactivate previous manifests/grants.",
   "writes": [
     "new scoped VUDA grant only",
@@ -50,14 +50,14 @@
 VUDA continuation of the existing Vocaflow Master Plan, not a new project or Agent organization.
 Request ID: bcbd78b9-970b-4a21-b1e1-cc4c1cfd18c9. Recipient: existing Root 01a1720c-2ed2-70f3-abc2-d4b149c0fbee / independent-review.
 The user has instructed VUDA to continue your existing approved work and preserve your design/acceptance responsibility, the middle-school general-reading R0 goal and current priorities. Reuse existing work, decisions, owners, sessions, workspaces and evidence; do not restart planning.
-Current canonical main is 0a7fa669edeba5398eeb669ea2a356c9f61e218c. TASK_QUEUE updated_at=2026-11-07T10:47:43.002Z has no IN_PROGRESS/RUNNING or unended task run. Your last stored RESULT 2942c9e7-d238-4cda-a667-552ad5d21ed3 at 2026-11-07T10:50:05.179Z predates the accepted integration. T-0529/T-0530 and 775ee4f0c/0ea352257/628b2e461 are already accepted and integrated; do not repeat implementation, tests or integration.
+Accepted baseline main is 0a7fa669edeba5398eeb669ea2a356c9f61e218c; subsequent VUDA handoff-only documentation commits may advance HEAD without changing the product. TASK_QUEUE updated_at=2026-11-07T10:47:43.002Z has no IN_PROGRESS/RUNNING or unended task run. Your last stored RESULT 2942c9e7-d238-4cda-a667-552ad5d21ed3 at 2026-11-07T10:50:05.179Z predates the accepted integration. T-0529/T-0530 and 775ee4f0c/0ea352257/628b2e461 are already accepted and integrated; do not repeat implementation, tests or integration.
 Using your latest existing checkpoint and permitted VFC/Git/source evidence, return: (1) the actual current Master Plan work and next step, distinguishing active execution from completed or blocked work, (2) the existing R0 Work Package and its still-unmet learner behavior, or NONE with the single missing official decision, (3) the existing TASK/owner/session/workspace/branch/exact files, prior authority and nonduplication evidence, (4) acceptance, independent review and local-main writer conditions, (5) exactly which next actions already have valid authority and which require user-only approval. Keep independent eligible tasks separable; do not turn READY/PID existence into a claim of actual start.
 Reuse the current learning-outcomes FINAL-STATUS/00-ROADMAP and later evidence in temporal order. Do not resurrect superseded drafts, duplicate an already implemented R0 path, or treat isolated QA/AI simulation as actual learner effect. Preserve T-0051 REVIEW/run5/DL-0300 HOLD, all remaining T-0020 Claude-only boundaries and the completed T-0529 carve-out.
 This one request authorizes read-only continuation clarification and a response only. Do not create/rebind/resume sessions, create tasks/owners, send Child/Lead/Claude messages, edit product/VFC/Git/policies, run QA/browser/Auth/DB/deployment or paid APIs. A proposed Work Package is not an execution grant. VUDA will independently check your response and use existing authority only; absent authority must stay blocked.
 Return JSON ACK {"request_id":"bcbd78b9-970b-4a21-b1e1-cc4c1cfd18c9","lead_uuid":"01a1720c-2ed2-70f3-abc2-d4b149c0fbee","status":"ACK"}, then JSON RESULT with matching IDs, status:"RESULT", summary<=2000 UTF-16 units, facts:[{task_id,status,commit}], unknown:[], evidence_origin, evidence_refs and a concrete resume_plan. Each commit is one SHA or null; references must identify the consulted source, hash and observation time. State UNKNOWN explicitly rather than inventing an active task, implementation gap, permission or new execution evidence.
 ```
 
-계약 digest(`JSON.stringify`, 위 키 순서): `bc881929b5e8f033eb2b88b15045e58a38fc0797bd8fe6b224d3d938e782af99`. 메시지 SHA-256(UTF-8·LF, 마지막 개행 제외): `a03608cc1ceb7b58169616bad22665399747c3b81c01395658496dfdcee8ed51`. 실제 전송 직전에 신원·정본 변경·권한·원문·시간 한도를 다시 대조한다. 변화가 있으면 기존 허가로 범위를 넓히지 않는다. 기존 위임·VFC·제품·PC 운영 설정은 보존한다.
+계약 digest(`JSON.stringify`, 위 키 순서): `51915a2c62939c367a1bb0d3dd2ce3e5e3b115c000d49c950b79bdc32bab7630`. 메시지 SHA-256(UTF-8·LF, 마지막 개행 제외): `48abc93b01e09958201569847e6d15df48c0bd19084a92c4c34fc7e84ba0d8c6`. 실제 전송 직전에 신원·정본 변경·권한·원문·시간 한도를 다시 대조한다. 변화가 있으면 기존 허가로 범위를 넓히지 않는다. 기존 위임·VFC·제품·PC 운영 설정은 보존한다.
 
 ## 관측 전용 실운영 최종 결과 (2026-11-07)
 
