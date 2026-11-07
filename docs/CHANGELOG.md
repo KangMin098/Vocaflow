@@ -1,4 +1,5 @@
 # CHANGELOG
+- docs(vuda): prepare an unsent Root/final-product contract review with canonical cohort expectations, completed-task amendment limits and explicit inactive-owner connection blockers.
 - fix(vuda): diagnose Lead wire defects separately, clarify compatible multi-commit references and document Knowledge cohort lineage gaps with existing task path restrictions.
 - feat(vuda): prepare one consent-bound T-0006 AC1 evidence question through the existing Lead route, recheck task ownership and prevent status-only proof from accepting AC1.
 - feat(vuda): expand preserved GPT advice into canonical read-only follow-up drafts, resolve task-bound historical commits and separate stage 4A validation from unauthorized stage 4B execution.

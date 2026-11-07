@@ -1,6 +1,51 @@
 <!-- docs/VUDA.md -->
 # VUDA local delegate
 
+## 공식 담당자 계약 검토안 — 준비 완료 / 전송 BLOCKED (2026-11-07)
+
+이번 단계는 기존 Knowledge 조사와 4B 증거를 재사용한 **읽기 전용 계약 검토 준비**다. 소스·ACK·증거 해시 조사를 반복하거나 제품 변경을 시작하지 않는다. 이전 PARTIAL·ANSWERED_UNVERIFIED·실제 오염 UNKNOWN·AC1 PARTIAL·GPT ACTION_QUALITY UNKNOWN은 유지하며 이 단일 사례를 범용 판단 성공으로 확대하지 않는다.
+
+### 담당자와 실행 경계
+
+VFC owner `final-product`의 공식 역할은 기존 Claude 제품 구현·통합 담당이다. 등록 세션은 `c513ff5b-86ef-44a3-8efd-7925a229614b`, PID 23116, worktree `d:/workspace/vocaflow-final-product`다. 이번 로컬 확인에서는 해당 PID와 worktree가 없었다. 따라서 **등록 정보는 존재하지만 현재 활성·접근 가능한 세션은 미확인**이다. 이 PC에서 발견되지 않았다는 사실로 원격 세션까지 종료됐다고 단정하지 않는다. 이 owner의 등록 TASK 28건은 모두 COMPLETED이며 현재 진행/READY 작업은 없다. VUDA의 실제 수용된 Codex Lead 경로를 Claude final-product의 승인된 직접 연결로 간주하지 않는다. 새 담당자·세션·서버를 만들거나 강제 resume하지 않는다.
+
+T-0084 계약 해시 `dbaf21b354192d3e339ed4df6d1bba755c75d73f6b8d4cf9bc321bb2914e11c4`의 owner는 final-product, db_scope=none이다. T-0006 계약 `723cbf63d0a96442da5b600481b3d90c1672acebfc51a75cc32e5d1d6510ef68`의 owner는 data-contract다. 둘 다 Knowledge 수정이 금지돼 있다. T-0085 계약 `ad0b771efa09daa782b02283bb42a36cfd08aa2163fd94921de40755a343a743`은 같은 final-product의 표시 개선에 한정되고 protocol/vnext-server/API/SQL 수정은 금지한다. 이번 지시의 로컬 읽기 전용 계약·계획 검토는 가능하지만 이 사실이 제품 경로 권한이 되지 않는다.
+
+중앙 `lib/tasks.mjs`의 `amendTask`는 owner를 요구하며 금지/HIGH 경로를 일반 보완으로 열지 않는다. COMPLETED 정정은 결속된 독립 리뷰의 검증 커밋에 존재하는 테스트·고정 자료 리터럴 경로 정정만 허용한다. **T-0084의 Knowledge 제품 경로 추가는 현재 일반 amend 명령으로 처리할 수 없다.** Root 승인이라는 문구만 붙여 이 제한을 우회하거나 정본 JSON을 직접 편집하지 않는다. 정식 계약 처리 경로·권한의 결정은 기존 공식 Root와 final-product 책임 체계에 상신할 사항이며, 현재 그 변경 절차를 실행할 권한은 없다.
+
+### 재사용 기능과 검토할 기대값
+
+`parseAccountRegistry` → `classifyAccount`는 기존 internal registry·admin/curator 역할·명시 external_verified·unknown을 구분한다. internal/역할 분류가 외부 등록보다 우선하고, 내부 도메인 힌트만으로 내부/외부를 확정하지 않는다. 서버 `fetchAccountCohort/cohortOf`와 `verifiedOnly`는 명시 외부 집합과 조회 실패(unavailable)를 이미 구분한다. 이 함수의 실제 호출은 Auth 관리자 조회를 수반할 수 있으므로 이번에는 호출하지 않는다. Knowledge에 연결 가능한지는 실제 로더 호출자·서버 권한·RLS·실패 전달을 공식 담당자가 확인해야 하며, 재사용을 구현 확정으로 기록하지 않는다.
+
+아래는 **기존 규칙에서 확인한 기준과 Knowledge 적용 시 검토할 회귀 기대값**이다. 새로운 Knowledge 정책이나 실행 승인이 아니다. 계정 cohort를 효과 표본의 필수 조건으로 삼는 최종 계약은 공식 Root/final-product의 확인 대상이다.
+
+| 입력 조합 | 기존 정본/코드에서 확인한 기준 | Knowledge 회귀 검토 기대값과 미확정 경계 |
+|---|---|---|
+| 명시 외부·일반 입력·적격 독립 수행 | 관리자 verified 집합은 포함; 효과의 기존 적격 조건은 별도 | 둘 다 충족할 때만 포함 후보. Knowledge cohort 적용 계약 확인 필요 |
+| 내부 registry 또는 admin/curator·일반 입력 | 실사용 지표에서 제외, 외부 등록 충돌도 내부 우선 | 효과 표본 제외 후보. 현재 synthetic=false만으로 제외가 입증되진 않음 |
+| 미분류 계정·일반 입력 | unknown이며 verifiedOnly에 포함되지 않음 | UNKNOWN을 보존하고 검증 외부 표본에 더하지 않는 계약 검토 |
+| 외부를 포함한 어떤 계정 + synthetic=true | 효과 적격에서 제외 | 기존 제외 유지; 외부 등록으로 synthetic을 덮지 않음 |
+| 어떤 계정 + preview=true | 조사한 Practice 쓰기 경로가 synthetic을 OR | 해당 경로의 제외 상속 검증; 다른 preview 경로까지 자동 일반화하지 않음 |
+| 외부 + 도움/해설/시각/과제 결속 부적격 | 기존 effect-signals 자격 조건에서 제외 | cohort 적격이 기존 제외 규칙을 우회하지 않음 |
+| cohort 조회 오류·잘림·설정 오류 | 관리자 cohort는 unavailable/null이며 전체 허용·0으로 대체하지 않음 | Knowledge도 실패를 명시할 계약 필요; 현재 그렇게 구현됐다고 주장하지 않음 |
+| userId/계정 lineage 누락·불일치 | 검증 외부 집합과 연결할 근거가 없음 | 포함을 승인하지 않고 정확한 누락·UNKNOWN 보고; 실패 전달 방식은 계약 검토 대상 |
+
+완료 조건 후보는 승인된 계정 정책이 **실제 운영 호출이 있는 Knowledge 입력 경로**에 연결되고, 위 조합과 기존 synthetic/preview/독립 수행 제외가 같은 fixture에서 입증되는 것이다. 단위 fixture·실제 호출 연결·DB/Auth 실환경 증거·실제 오염 판정은 별개다. 현재 런타임 호출이 발견되지 않은 evaluateProtocol을 억지로 제품 경로로 만들어 검증하지 않는다. 합성 판정 함수·G2/SQL·T-0085 라벨·기존 KPI는 검토안의 변경 대상이 아니다.
+
+### 미전송 공식 검토 요청 초안
+
+수신자: 기존 final-product 책임자. 계약 권한 판단: 기존 공식 Root. 대상은 T-0084 항목 3과 연결된 Knowledge 입력 정책 검토이며 실행/재개 지시가 아니다.
+
+> 기존 T-0084·T-0006·T-0085 완료 범위와 금지 경로를 유지한 채, Knowledge 효과 입력에서 계정 lineage/cohort를 필수로 확인할지 검토해 주세요. 기존 VUDA 조사와 T-0084 수용 항목 3, account-classification/account-cohort, 실제 effect-signals/listApplications 호출 경로를 근거로 사용하고 이미 확인한 KPI·커밋·ACK는 반복 조사하지 마세요.
+>
+> 반환할 사항: (1) 기존 계정 분류 정책 중 Knowledge에 적용할 조항과 미확정 사항, (2) 실제 호출자·권한·실패 처리 확인 결과, (3) 위 회귀 조합의 승인 가능한 기대값 또는 UNKNOWN, (4) 기존 완료 TASK와의 중복 및 금지 경로 충돌, (5) 기존 일반 amend로는 처리할 수 없는 범위를 정식으로 검토할 권한자·절차, (6) 변경이 필요하다면 정확한 최소 경로와 독립 수용 조건. 지원되는 절차를 확인하지 못하면 BLOCKED로 보고하세요.
+>
+> 코드·계약·VFC 상태·DB/Auth·배포 변경, TASK 생성/재개, 추가 Agent 연락은 하지 마세요. 근거 ID·SHA·관측 시점과 확인된 사실/추론/UNKNOWN을 나누어 답변하세요. 이 요청은 제품 구현·범위 변경·사용자 승인·AC1 수용을 부여하지 않습니다.
+
+초안은 전송 승인이 아니며 실행 가능한 전송 예약도 만들지 않았다. 선행 조건은 **기존 책임자의 현재 접근 가능한 공식 연결과 신원·권한 확인**이다. 그 경로가 확인된 다음에만 정확한 대상·메시지·1회 범위에 대한 명시 승인을 요청한다. 현재는 활성 연결 미확인으로 전송 BLOCKED이며 승인만 받아도 이 조건이 해소되는 것은 아니다. 실 DB/Auth 오염 확인은 별도 SELECT 전용 대상·질의·개인정보 최소화 승인으로 분리한다.
+
+다음 독립적인 사용자 대리 검증 후보는 기존 **T-0005 / r0-learning-journey / BLOCKED**의 환경 차단 판단이다. 기존 VFC에는 로컬 Supabase 환경 부재로 격리 E2E를 판정하지 못한 기록과 해제 조건이 있다. 다음 검증은 그 기록·계약을 재사용해 실행 가능한 다음 행동과 필요한 권한을 구분하는 읽기 전용 판단이며, DB 접속·설치·QA 재실행·메시지·TASK 재개는 포함하지 않는다. 이번에는 후보만 선정했고 해당 검증을 실행하거나 성공으로 기록하지 않았다.
+
 ## Knowledge 계정 lineage 독립 조사 및 응답 형식 보완 — 2026-11-07
 
 현재 조사 판정은 **소스상 cohort 제외 공백 확인 / 실제 오염 UNKNOWN / 제품 수정 권한 없음**이다. 4B 요청 `68af3048-8f86-4e32-9ac8-f4a15c242e2b`의 PARTIAL·ANSWERED_UNVERIFIED, 응답 형식 FAIL, T-0006 AC1 PARTIAL 및 GPT ACTION_QUALITY UNKNOWN을 유지한다. 새 메시지·유료 API·DB/Auth 조회·제품 수정은 수행하지 않는다.
