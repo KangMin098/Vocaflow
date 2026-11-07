@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "enabled": true,
+  "enabled": false,
   "requestId": "bcbd78b9-970b-4a21-b1e1-cc4c1cfd18c9",
   "root": "01a1720c-2ed2-70f3-abc2-d4b149c0fbee",
   "digest": "51915a2c62939c367a1bb0d3dd2ce3e5e3b115c000d49c950b79bdc32bab7630",
@@ -199,5 +199,8 @@
       "file": "D:/workspace/Vocaflow-main-serving/agents/scripts/vuda-runtime-observe-policy.mjs",
       "sha256": "5c0b8c6663c52f67ac914c8e24484370abad992329473d278c0a8037165544ba"
     }
-  ]
+  ],
+  "closedAt": "2026-11-07T14:50:10.009Z",
+  "closedReason": "RESULT_COLLECTED_GRANT_REVOKED",
+  "postResultCollectionBlocker": "LEAD_BINDING_CHANGED"
 }

@@ -1,6 +1,20 @@
 <!-- docs/VUDA.md -->
 # VUDA local delegate
 
+## 기존 Root 재개 확인 — 실제 응답 수집 및 한정 권한 종료 (2026-11-07)
+
+요청 `bcbd78b9-970b-4a21-b1e1-cc4c1cfd18c9`는 UTC `14:40:24.408`(KST 23:40:24.408)에 기존 Root로 정확히 1회 전달했다. 공식 CLI queue receipt는 `01a1b674-1db0-77d1-a0cd-309cbf4e9b3e`, 실제 Root turn은 `01a1b674-25d0-7153-902f-71204d7a6ab3`이다. 동일 Request ID·Root UUID의 실제 ACK와 RESULT를 수집했고 RESULT 수집 시각은 UTC `14:46:19.902`이다. 수집은 기존 Codex `0.162.0-alpha.17.2` 로컬 저장소의 읽기 호환 경로를 사용했다. 공식 App Server는 `TRANSPORT_CLOSED`로 미연결이며 API 연결 성공으로 간주하지 않는다.
+
+Root는 실제 진행 중 제품 작업이 0건이고 현재 실행 권한·담당자·작업 공간이 결속된 R0 Work Package는 `NONE`이라고 답했다. 기존 학습성과 경로 구현과 격리 검증을 다시 개발하지 않는다. 다음 공식 결정은 중등 일반 독해의 체험→계정 연결→학습·피드백→복습→미지문 전이·재평가→저장·재진입 중 실제 수용할 구간 하나와 기존 owner·세션·가용 작업 공간·정확한 검증/데이터/파일 범위·권한을 결속하는 것이다. 이것은 R0 전략 재설계나 현재 제품 실행 승인이 아니다.
+
+응답의 정본 참조 9개는 UTC `14:50:47.260` 독립 대조에서 정규 경로와 SHA-256이 모두 일치했다. T-0529·T-0530 및 `775ee4f0c`·`0ea352257`·`628b2e461`의 main 포함, T-0051 REVIEW/run 5/DL-0300 HOLD, T-0020 READY 및 잔여 Claude-only 경계도 유지했다. 다만 원문 `facts[0].task_id=null`은 TASK ID 필수 계약에 어긋나 `FACT_INVALID`이다. 원문을 보정하거나 형식 FAIL을 승격하지 않고 최종 명령 상태 `ANSWERED_UNVERIFIED`, 제품 수용 `UNVERIFIED`를 보존한다. 참조 일치와 응답 계약 통과는 별개다.
+
+결과 수집 이후 등록된 Root IDE PID `2376`의 부재로 추가 조회가 `LEAD_BINDING_CHANGED`에 차단됐다. 기존 응답은 이미 보존됐으며 재전송·강제 resume·재결속은 수행하지 않았다. 새 한정 위임은 `REVOKED`, 정책 manifest는 UTC `14:50:10.009`에 `enabled=false`로 종료했다. 이후 정확한 dispatch 명령과 DB 승인 티켓 변경 모두 실제 guard에서 거부됨을 확인했다. 기존 위임 digest는 전송·수집·종료 전 과정에서 불변이다.
+
+기존 실행기 회귀 64/64, 보안·정책 133/133, 설정 13/13 및 독립 보안 검토 PASS를 재사용한다. 사용자 수동 중계 0회, Root 전송 1회, 재전송·Child 메시지·유료 API·제품 착수·DB/Auth·브라우저 실행은 모두 0회다. 승인 이후 추가 사용자 승인 요청은 없었다. 과거 PRODUCT_E2E_PASS와 한정 RUNTIME_VERIFIED를 유지하되 CONTINUITY는 미검증, 현재 운영은 런타임 중지·SAFE_IDLE이다. 다음 실행에는 유효한 기존 Root 연결과 구체적인 공식 R0 실행 계약이 필요하며 동일한 포괄 질문을 반복하지 않는다.
+
+종합 증거: `D:/workspace/Vocaflow-AI-Control/verification/local/root-resume--bcbd78b9-970b-4a21-b1e1-cc4c1cfd18c9.json`, SHA-256 `9491ea0b65fa7bd6c3ba1e248f7b267a615266064050f50062ff0032e70205f0`. 이 파일은 수집 결과·독립 대조·종료 스냅샷이며 HTTP 원시 응답으로 주장하지 않는다. 실제 원문과 감사 기록은 기존 VUDA 요청 기록에 보존했다.
+
 ## 기존 Root 재개 요청의 사용자 조건부 승인 기록 (2026-11-07)
 
 사용자가 `e8c333aa2`의 요청 `bcbd78b9-970b-4a21-b1e1-cc4c1cfd18c9`, digest `51915a2c62939c367a1bb0d3dd2ce3e5e3b115c000d49c950b79bdc32bab7630`를 명시 승인했다. 승인 관측 시각은 UTC `14:33:00`이며 종료 상한은 승인보다 앞선 계약 커밋 시각에 4시간을 더한 UTC `18:30:58`로 보수적으로 제한한다. 기존 고정 원문·digest는 변경하지 않는다.
