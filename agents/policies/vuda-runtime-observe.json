@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "enabled": true,
+  "enabled": false,
   "requestId": "83c8526e-1afb-4348-aaa2-980ff1000fe3",
   "digest": "569866cae3c97134c203591616afe00276c933eb6c2b28a46b1446aa54647ec3",
   "packageId": "VUDA-RUNTIME-OBSERVE-20261107-01",
@@ -187,5 +187,11 @@
       "file": "D:/workspace/Vocaflow-main-serving/agents/scripts/vuda-runtime-observe-policy.mjs",
       "sha256": "5c0b8c6663c52f67ac914c8e24484370abad992329473d278c0a8037165544ba"
     }
-  ]
+  ],
+  "consumed": {
+    "pid": 16084,
+    "at": "2026-11-07T13:37:33.893Z"
+  },
+  "closedAt": "2026-11-07T13:39:06.031Z",
+  "closedReason": "OBSERVATION_FINISHED"
 }

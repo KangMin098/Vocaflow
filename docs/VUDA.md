@@ -1,6 +1,19 @@
 <!-- docs/VUDA.md -->
 # VUDA local delegate
 
+## 관측 전용 실운영 최종 결과 (2026-11-07)
+
+요청 `83c8526e-1afb-4348-aaa2-980ff1000fe3`의 실제 관측을 완료했다. CHAT_INDEPENDENCE / SINGLE_INSTANCE / NATURAL_EXPIRY / RESTART_RECOVERY / EXPIRED_AUTHORIZATION_BLOCK / STATE_INTEGRITY / SECURITY_GUARD 각각 PASS다. 원문 실측 증거의 SHA-256은 `c3d15f3e742647ccd6e666b296d46a524043e8ce8974c1caccec3881e8098d7a`다. 원문에 남긴 SECURITY_GUARD의 종료 후 검사 대기는 별도 closure 증거로 해소했으며 원문·보호 상태는 다시 수정하지 않았다.
+
+- UTC 13:37:34.077 승인 활성화, 관측 PID 20700은 13:37:35.199 시작 → 13:39:03.948 자연 만료 중단이다. KST 22:37:35.199→22:39:03.948. 승인된 90초 창에 시작 비용이 포함되어 실제 실행기 수명은 **88.749초**다. 전체 정본 대조 3회다.
+- 소유 chat PID 21640은 13:37:36.945 종료했고 이후 관측 cycle 2·3이 실제 실행됐다. 중복 PID 18904는 `RUNTIME_ALREADY_RUNNING`으로 종료 1, 기존 runId를 보존했다.
+- 새 PID 20552는 13:39:05.620 기존 STOPPED/DELEGATION_EXPIRED 기록을 복구하고 `NO_ACTIVE_DELEGATION`, cycle 0으로 종료했다. 3회 기동 시도 한도를 지켰고 강제 정리는 없었다.
+- 신규 패키지만 추가·기록·중단했다. 기존 상태 해시 `4fd59b6ab3568ebe0bf8f1bebff1515edb738170bb2a9f999d8accd4fe2f29e6`는 신규 패키지를 제외한 사후 상태와 일치한다. 전체 state.json은 신규 패키지 기록 때문에 변경됐으며 VFC·Git 정본은 관측 동안 불변, writer.lock 잔존 0이다.
+- UTC 13:39:06.031 이번 정책 예외를 비활성화했다. 실제 가드가 동일 명령을 다시 거부하고 DB 승인 티켓 보호도 유지한다. 보안 회귀 133/133, 관련 package·정책 검사 22/22, 설정 검사 13/13을 확인했다. 기존 제품 검증은 재실행하지 않았다.
+- Agent 메시지·유료 API·제품 착수·사용자 추가 개입·수동 중계 각각 0이다. 모든 소유 프로세스는 종료됐다. PC 자동 시작·서비스 설치는 없다.
+
+증거는 기존 중앙 `verification/local/runtime-observe--83c8526e-1afb-4348-aaa2-980ff1000fe3.json`과 `runtime-observe-closure--83c8526e-1afb-4348-aaa2-980ff1000fe3.json`에 보존했다. PRODUCT_E2E_PASS는 유지, RUNTIME_VERIFIED는 이번 한정 로컬 관측·정상 재시작 범위 PASS다. 실제 후속 유효 업무가 없어 CONTINUITY_VERIFIED는 미검증이며 SAFE_IDLE로 대기한다. 상시 무인 운영·전원 종료·절전·실제 네트워크 장애 복구는 이번 결과로 수용하지 않는다.
+
 ## 90초 관측 전용 실행 승인 기록 (2026-11-07)
 
 사용자는 문서 커밋 `222983f54`의 요청 `83c8526e-1afb-4348-aaa2-980ff1000fe3`와 digest `569866cae3c97134c203591616afe00276c933eb6c2b28a46b1446aa54647ec3`를 승인했다. 메시지 최소 한도 1→0은 읽기 관측 계약 한 곳에만 적용하며 일반 실행 V2 제한은 유지한다. 기존 runtime/CLI/store를 그대로 호출하는 1회 도구 명령을 코드·경로·명령 hash로 감사하고 독립 보안 검토·정식 가드·회귀 검증 후 실행한다. 새 실행 프레임워크·Agent·서버는 만들지 않는다. 승인 전 문서 커밋 시각부터 4시간을 외부 가드의 보수적 종료 한도로 사용하며, 실제 새 관측 위임은 90초만 유효하다. 기존 위임은 수정하지 않는다. 완료 후 이번 예외만 비활성화한다.
