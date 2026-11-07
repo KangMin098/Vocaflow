@@ -1,6 +1,115 @@
 <!-- docs/VUDA.md -->
 # VUDA local delegate
 
+## DL-0294 제품 재개와 VUDA 전달 권한의 분리 (2026-11-07)
+
+현재 사용자 승인 정본은 DL-0294다. 승인된 product-resume 파일 SHA-256은 `ea75b8a98143a0c6313e0c6e7abca2e321bd89747e9e097a8389659ad9734715`, T-0051의 최종 교정 수용 기준 파일 SHA-256은 `99ce8b2299d4a9cf08f2c2e829ddd990b6cdc5edcbce5f8a92e4af39a9e17b0e`다. 최초 proposed 수용 파일을 사용하지 않는다. 기존 Root/owner 구조를 유지한다. 이 승인을 새 VUDA 위임으로 해석하지 않는다.
+
+### 현재 확인된 진전과 마지막 차단
+
+- Root는 기존 UUID `01a1720c-2ed2-70f3-abc2-d4b149c0fbee`로 independent-review/PID 2376에 다시 등록돼 있다. T-0051은 기존 자식 `01a1ac50-c61d-7353-95d0-2dcf78a115bf`와 원래 owner에 등록됐고, 원래 작업 공간이 현재 main f4dc8729b로 복원돼 있다. 아직 VFC는 READY, 종료된 과거 run만 있으므로 새 착수로 표시하지 않는다.
+- T-0051의 기존 제품·검증 증거와 Root가 수행한 현재 main 3파일/26 PASS를 재사용한다. 교정된 수용 항목 3의 공식 적용·필수 격리 PC UI·REVIEW/독립 수용은 별도 실제 증거가 필요하다. 과거 CI UNKNOWN은 보존한다.
+- T-0020은 지정된 기존 Claude `7101c582-ac92-4dcf-8ed2-999a18638461`/PID 1992의 정확한 ACK 전에는 재결속·착수하지 않는다. 승인된 최소 수정은 기록 조회 실패를 미수행으로 단정하지 않고 선택 맥락을 유지한 재시도를 제공하는 두 파일 범위다. 전체 v9 완료로 확대하지 않는다.
+- 현재 Root와 T-0051 자식은 CODEX_HOME D:/cx의 실제 thread 메타데이터에서 `0.162.0-alpha.17.2`/paginated/non-archived로 확인됐다. Root는 vscode, 자식은 정확한 parent_thread_id와 /root/acp_transport_recovery가 기록돼 있다. 이는 등록·기록 증거이며 현재 task 실행 증거는 아니다.
+- 기존 VUDA의 Root 결속 사전 검사는 `PROCESS_IDENTITY_UNCONFIRMED`, 기존 로컬 응답 수집기는 `HISTORY_VERSION_UNSUPPORTED`를 실제 반환했다. CLI UUID 인자를 요구하는 결속 검사는 공유 IDE host를 입증하지 못하며, 검증된 0.166.0 수집 프로파일도 이 버전을 허용하지 않는다. 공식 proxy 읽기 조회는 `TRANSPORT_CLOSED`였다. 신규 서버·resume·버전 검사 해제는 하지 않았다.
+- 승인 product-resume 문서는 VUDA 위임·보호 정책 변경을 명시적으로 제외한다. 또한 다른 공식 세션에서 보고된 VUDA state 경로의 PreToolUse 차단을 우회하지 않는다. 보호된 state/승인 파일 대신 다른 경로에 실행 권한을 저장하지 않는다. 아래는 **사람이 검토하는 설계 초안**이며 실행 가능한 승인 티켓이 아니다.
+
+### 하나의 한정 승인안
+
+제품 업무 자체를 다시 승인받는 것이 아니라, DL-0294 두 업무에 필요한 VUDA 전달·수집 권한과 최소 호환성/보호 정책 검토를 한 번에 묶는다. 대상은 기존 Root 하나이며 VUDA가 Claude나 다른 owner에 직접 일반 명령을 보내는 계약이 아니다.
+
+변경 검토 범위는 기존 scripts/vuda의 binding/history/codex/core/cli/work-package/runtime 중 필요한 모듈, 해당 회귀 테스트, 기존 guard/제한 정책과 이 문서다. 새 서버·Coordinator·다중 프로젝트 기능은 만들지 않는다. 현재 이 호환성 코드나 가드 정책은 변경·활성화하지 않았다.
+
+- CLI-only 검사를 없애지 않고 **별도 한정 IDE 신원 프로파일**을 검토한다. 승인 DL, 정확한 VFC owner/UUID, 실제 host PID·생성 시점·설치 실행 파일, read-only thread UUID/source/cwd/parent, 정규 경로를 함께 검증한다. 현재 등록을 복사해 임의 argv/PID를 만드는 방식은 금지한다. 프로세스만 살아 있거나 thread 기록만 존재하면 전송하지 않는다.
+- 응답 수집은 정확한 0.162.0-alpha.17.2의 검증된 schema/항목 구조에 한정하고, 다른 버전·schema 변경은 계속 차단한다. Request ID·역할·순서·같은 turn·SHA 검증과 원문 보존은 유지한다. 호환성 테스트 PASS와 실제 Root 왕복은 별개다.
+- Root에 승인 제품 업무를 연결하는 **명시적인 조정 권한**을 사용한다. 제품 지시를 읽기 전용 lead_status로 위장하거나, 기존 직접 owner handoff 검사를 완화하지 않는다. 기존 V2는 PENDING 그대로다.
+- 보호 정책은 감사한 정확한 CLI 명령·인자·의존 코드 해시·정규 VUDA 소유 파일에만 한정한다. 일반 .vocaflow 예외, DB 승인 티켓 접근, 임의 shell/node 허용, 선행 코드 로드·명령 연결·환경/경로 변경·symlink/junction 우회는 금지한다. 필요한 정식 정책 승인이 없거나 통제가 성립하지 않으면 활성화하지 않는다.
+- 승인 후 필요한 독립 검토·오프라인 회귀·정식 정책 검증을 통과해야 실제 전송할 수 있다. 첫 전송 전 실제 지원 경로가 확인되지 않으면 BLOCKED로 유지한다. 전송 결과 불명·만료·철회·계약/결속 변경은 새 전송 중단이며, 다른 경로나 새 Request ID로 반복하지 않는다.
+- 한도는 승인 시점부터 4시간, Root 메시지 최대 3건(최초 연결 1건과 근거 있는 후속/다음 T-0020 연결 최대 2건), 자동 재전송 0회, 신규 GPT API 예산 $0다. 이미 실행 중이거나 완료된 업무에는 새 인계를 하지 않는다. 실제 Codex/Claude 모델 자원 사용은 별도 측정 없이는 비용 $0으로 확정하지 않는다.
+
+고정 최초 Request ID는 `63f9d3f8-9242-4b73-a4e2-60a064984cdc`, 최초 메시지 SHA-256은 `c7f009abd79f38d9e4f509db29a32991215902f6a1e32fc032a2b14744f2ae17`, 아래 계약 초안의 JSON.stringify(UTF-8) SHA-256은 `bbee7609853974fd1157d53a4fd895ca3d799e12a58a5bc638af64243c165bd9`다. 사람의 승인 전에는 이 문서가 아무 실행 권한도 부여하지 않는다. 조건이 바뀌면 같은 digest를 재사용하지 않는다.
+
+```json
+{
+  "version": "VUDA_DL0294_ROOT_CONTINUATION_DRAFT_V1",
+  "status": "PENDING_USER_AND_POLICY_APPROVAL_NOT_ACTIVE",
+  "project": "Vocaflow",
+  "repo": "D:/workspace/Vocaflow-main-serving",
+  "baseHead": "f4dc8729bd5b4eb41ea2b65cf2e47e246e387268",
+  "decision": "DL-0294",
+  "productResumeSha256": "ea75b8a98143a0c6313e0c6e7abca2e321bd89747e9e097a8389659ad9734715",
+  "t0051AcceptanceSha256": "99ce8b2299d4a9cf08f2c2e829ddd990b6cdc5edcbce5f8a92e4af39a9e17b0e",
+  "t0020PathsSha256": "4886783819b172d7cba107d8e2aa7eeccbe1d508fb8408024a13ef065a3ec900",
+  "target": {
+    "owner": "independent-review",
+    "session": "01a1720c-2ed2-70f3-abc2-d4b149c0fbee",
+    "hostPid": 2376,
+    "processCreatedAt": "/Date(1793875254059)/",
+    "source": "vscode",
+    "codeHome": "D:/cx",
+    "threadVersion": "0.162.0-alpha.17.2"
+  },
+  "tasks": [
+    "T-0051",
+    "T-0020"
+  ],
+  "durationHoursAfterApproval": 4,
+  "maxRootMessages": 3,
+  "automaticResends": 0,
+  "newGptApiBudgetUsd": 0,
+  "existingT0051Actor": {
+    "session": "01a1ac50-c61d-7353-95d0-2dcf78a115bf",
+    "parent": "01a1720c-2ed2-70f3-abc2-d4b149c0fbee",
+    "owner": "admin-restructure-20261019"
+  },
+  "existingT0020Actor": {
+    "session": "7101c582-ac92-4dcf-8ed2-999a18638461",
+    "pid": 1992,
+    "owner": "learning-map",
+    "explicitAckBeforeRebind": true
+  },
+  "actions": [
+    "ONE_DL0294_CONTINUATION_TO_EXISTING_ROOT",
+    "RESULT_COLLECTION_AND_INDEPENDENT_COMPARISON",
+    "EVIDENCE_BOUND_FOLLOWUP_OR_T0020_CONTINUATION_WITHIN_SAME_DL"
+  ],
+  "policyReviewScope": [
+    "Existing VUDA state access only through audited exact CLI and canonical VUDA owned files; no general .vocaflow exception or DB-ticket access",
+    "Add exact IDE-host identity profile using signed DL, VFC binding, verified live host and readonly thread metadata; preserve native CLI checks",
+    "Add explicit root-coordination approval scope; never disguise it as read-only status or bypass direct-task-owner gate",
+    "Pin the exact 0.162.0-alpha.17.2 reader schema/profile; reject unknown versions or schema drift"
+  ],
+  "activationRequirements": [
+    "Required policy/user approvals and independent review pass",
+    "Exact command/dependency hashes and canonical unaliased paths verified",
+    "Target, actor, DL, contract and message hashes verified immediately before send",
+    "Record reservation atomically before queue; after uncertain send only collect, never resend"
+  ],
+  "exclusions": [
+    "V2 activation or alteration",
+    "New Root/Lead/owner/session/Teams",
+    "Forced resume or takeover",
+    "T-0002 handoff or unrelated TASKs",
+    "DB/Auth/security/rights/deployment changes outside narrowly reviewed VUDA policy",
+    "Paid API calls",
+    "Arbitrary source preloads/argument chaining/state path redirection",
+    "General guard weakening or manual state/ticket forgery"
+  ]
+}
+```
+
+최초 Root 전달 원문:
+
+```text
+VUDA scoped continuation of USER-APPROVED DL-0294. Request ID: 63f9d3f8-9242-4b73-a4e2-60a064984cdc. Recipient: existing Root 01a1720c-2ed2-70f3-abc2-d4b149c0fbee; retain current Root/data-contract/Claude/owner/main-writer roles.
+Read the approved product-resume.20261107.proposed.json only if SHA-256 ea75b8a98143a0c6313e0c6e7abca2e321bd89747e9e097a8389659ad9734715 matches and DL-0294 is still APPROVED. Its PROPOSED_NOT_APPROVED label is historical; authority comes from the exact approved DL, not this VUDA message.
+T-0051 first: use existing owner admin-restructure-20261019 and already-designated existing child 01a1ac50-c61d-7353-95d0-2dcf78a115bf. Check existing start/run/results before any direction; do not duplicate an in-progress handoff. Preserve existing branch and restored worktree. Apply only the corrected acceptance file t0051-local-fast-acceptance.20261107.corrected.json SHA-256 99ce8b2299d4a9cf08f2c2e829ddd990b6cdc5edcbce5f8a92e4af39a9e17b0e via official procedures; it supersedes the old proposed acceptance file. Reuse valid integrated implementation/evidence and the 26 current-main offline checks; run only genuinely missing scoped checks and approved existing isolated PC UI checks. No actual Auth/DB/browser login. Use official REVIEW, genuinely independent acceptance and the existing single writer's local integration. No fabricated completion or CI PASS.
+After independently supportable T-0051 results, proceed to T-0020 only within DL-0294: existing Claude 7101c582-ac92-4dcf-8ed2-999a18638461/PID1992 must explicitly ACK its owner/task and match live metadata before rebind/start. Do not substitute another session. Only the approved path patch SHA-256 4886783819b172d7cba107d8e2aa7eeccbe1d508fb8408024a13ef065a3ec900 and read-error uncertainty/retry preserving selected task/context are in scope. Preserve v6.2 single-map canon, valid v9 boundaries and the prohibition on 54 simultaneous decisions. This one correction does not complete every v9 criterion.
+Do not activate old VUDA V2, send T-0002 again, create sessions/owners/Teams/Coordinator, force resume, modify guards/credentials, call paid APIs, access real Auth/DB, deploy or push remotely. Respect any denied tool action; never retry it through an alternate path. Missing authority/ACK/evidence blocks only that step.
+First return JSON ACK {"request_id":"63f9d3f8-9242-4b73-a4e2-60a064984cdc","lead_uuid":"01a1720c-2ed2-70f3-abc2-d4b149c0fbee","status":"ACK"}. Then report actual owner acceptance/start, scoped verification, independent acceptance, Git commit/integration and remaining blockers separately. Return JSON RESULT with the same IDs, summary <=2000 UTF-16 units, facts:[{task_id,status,commit}], unknown:[], evidence_origin and evidence_refs. One SHA per commit field; cite actual artifacts/hashes/times. ACK or claimed completion is never independent product acceptance.
+```
+
+
 ## 운영 복구 관문 — 권한 검토 대기 / 실제 제품 E2E 미수용 (2026-11-07)
 
 현재 V1 8건 읽기 계약과 보류된 V2의 terms/digest는 그대로 보존한다. 아래 복구안은 V2 활성화나 제품 착수 승인이 아니다. 새 메시지·유료 API·owner 재결속·OS 자동 시작·제품 작업은 실행하지 않았다. HFP의 권한·저장소는 이 패키지에 포함하지 않는다.
