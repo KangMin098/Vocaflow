@@ -1,0 +1,175 @@
+{
+  "schema": 1,
+  "enabled": true,
+  "requestId": "6911cc26-c073-4dd2-ba70-a5637a9d76c2",
+  "digest": "f4b7cc2bacec2ef3526f18f880e8ee029b6d61483f5b5777575824c61c252240",
+  "root": "01a1720c-2ed2-70f3-abc2-d4b149c0fbee",
+  "approvedAt": "2026-11-07T07:07:59.000Z",
+  "expires": "2026-11-07T11:07:59.000Z",
+  "scope": "T0051_UI_ACCEPTANCE",
+  "independentReview": {
+    "passed": true,
+    "reviewer": "/root/dl0294_security_review",
+    "verdict": "pass"
+  },
+  "securityRegression": {
+    "passed": true,
+    "vudaTests": 224,
+    "securityTests": 138,
+    "configurationChecks": 13
+  },
+  "files": [
+    {
+      "file": "C:/Program Files/nodejs/node.exe",
+      "sha256": "1c331340fa6cac5e4294725959070a143fa0507195a78ad77eed7943f719aac9"
+    },
+    {
+      "file": "C:/Users/kille/.vscode/extensions/openai.chatgpt-26.1007.21434-win32-x64/bin/windows-x86_64/codex.exe",
+      "sha256": "f5521b058ca08e249afd3b25b4681e81100181d92e73aa6b94bb8e75c2aa487b"
+    },
+    {
+      "file": "C:/Users/kille/AppData/Roaming/npm/node_modules/@openai/codex/node_modules/@openai/codex-win32-x64/vendor/x86_64-pc-windows-msvc/bin/codex.exe",
+      "sha256": "9d563ee4e0441ff9d59d612013e0460ddf8e5709735c2d9f6b98b7ef8ca4eb42"
+    },
+    {
+      "file": "C:/Program Files/Git/cmd/git.exe",
+      "sha256": "3b64043b9e4dc225225f43ff9c1173b57493ff72e5b729accfae051eb160cca3"
+    },
+    {
+      "file": "C:/Windows/System32/WindowsPowerShell/v1.0/powershell.exe",
+      "sha256": "60c9b29843624dd8af6b6a7b26147753be6aeef65098b9a503cc50850afe410f"
+    },
+    {
+      "file": "C:/Windows/System32/WindowsPowerShell/v1.0/Modules/CimCmdlets/CimCmdlets.psd1",
+      "sha256": "c11649524f29913c6b6c2bfdaf87d21d4d04699c71c9a8dab370265786603902"
+    },
+    {
+      "file": "C:/Windows/System32/WindowsPowerShell/v1.0/Modules/Microsoft.PowerShell.Utility/Microsoft.PowerShell.Utility.psd1",
+      "sha256": "c09df190addc67f7c6c38e7ea1dca719fd87807107f688c3f60ed8816e1c48a6"
+    },
+    {
+      "file": "D:/workspace/Vocaflow-main-serving/scripts/vuda/adapters.mjs",
+      "sha256": "923a2a78556ece823c3c657aac9309e60c3e64b88c50629775f1f4318f993640"
+    },
+    {
+      "file": "D:/workspace/Vocaflow-main-serving/scripts/vuda/advice-diagnostics.mjs",
+      "sha256": "bd67ca4c039bcf3b93d42d39d91dcf8ca9365f1d7ad12bc6b098a55c548676ea"
+    },
+    {
+      "file": "D:/workspace/Vocaflow-main-serving/scripts/vuda/advice-validation.mjs",
+      "sha256": "29ce46ea5a64f99f01cfc82f7a83e2185c2ed83fe99d03b3137cc63e01014737"
+    },
+    {
+      "file": "D:/workspace/Vocaflow-main-serving/scripts/vuda/adviser.mjs",
+      "sha256": "9c8d988bc6b8bf3b14a8dd3fbc010a1d250c9eb684e0b7e6313d3df771cc3b8c"
+    },
+    {
+      "file": "D:/workspace/Vocaflow-main-serving/scripts/vuda/binding.mjs",
+      "sha256": "79a627677d84ff2e7119c05a24800d7711a1f0c4a0b6d477cb3d4c0188693956"
+    },
+    {
+      "file": "D:/workspace/Vocaflow-main-serving/scripts/vuda/cli.mjs",
+      "sha256": "a1cc9b3c2085e0e66df757b0dfeac797e4cd8c46c76c3486e99c21eaad55c267"
+    },
+    {
+      "file": "D:/workspace/Vocaflow-main-serving/scripts/vuda/codex.mjs",
+      "sha256": "d37c8ffa63ed0fc9cbe5cb141e67c777e7c30c8d93f492b8d4d3cd7ab2bdf9a7"
+    },
+    {
+      "file": "D:/workspace/Vocaflow-main-serving/scripts/vuda/conversation.mjs",
+      "sha256": "027c24e3b428d84bcf9b87fb93616b7f3fe1174fda2977994684dac6e4d97965"
+    },
+    {
+      "file": "D:/workspace/Vocaflow-main-serving/scripts/vuda/core.mjs",
+      "sha256": "c5802edcb11408084861648c4878444be4e6579234a0055a8193783ab0a3ad0e"
+    },
+    {
+      "file": "D:/workspace/Vocaflow-main-serving/scripts/vuda/delegate.mjs",
+      "sha256": "40eacbeeecbe6a462c36bb5676fee6e688cb5485616cb44b9e489490ebaa379e"
+    },
+    {
+      "file": "D:/workspace/Vocaflow-main-serving/scripts/vuda/dl0294.mjs",
+      "sha256": "26f6310431792dda7e1c455d0f6db12378933425afd9981e57d45b31745c7068"
+    },
+    {
+      "file": "D:/workspace/Vocaflow-main-serving/scripts/vuda/evidence.mjs",
+      "sha256": "582bdde6a2f2390a05083d588cba54f321db3e4bfbf8bdc285ad9f850d4a2f82"
+    },
+    {
+      "file": "D:/workspace/Vocaflow-main-serving/scripts/vuda/execution-policy.mjs",
+      "sha256": "6cc3b7fb9b97157ed1f064e9b9f05a4b825924e3b8e6fd8dde3beb4c419f98b5"
+    },
+    {
+      "file": "D:/workspace/Vocaflow-main-serving/scripts/vuda/followup.mjs",
+      "sha256": "27d2e2f076a46731ba5800ea7184550549a8e7c4d2a3af08d006bfa15726d09b"
+    },
+    {
+      "file": "D:/workspace/Vocaflow-main-serving/scripts/vuda/history.mjs",
+      "sha256": "f7b42dbf63ba7f67a3677d2a8c9d303e9ecd6864c72987a85e0d646acb24bd6c"
+    },
+    {
+      "file": "D:/workspace/Vocaflow-main-serving/scripts/vuda/integrity.mjs",
+      "sha256": "38a1d699fe1677f2e51b2ec1a614beca1c680265ae04c2006f34faa9f9fa1005"
+    },
+    {
+      "file": "D:/workspace/Vocaflow-main-serving/scripts/vuda/interpreter.mjs",
+      "sha256": "a070d4ec895a81334d4e143d8f922154f96483589d249556458decd1378f97e7"
+    },
+    {
+      "file": "D:/workspace/Vocaflow-main-serving/scripts/vuda/receipt.mjs",
+      "sha256": "c6a6bd7c4ca6e028b77239f2f03e365c5847f7c3c9c8015c187275c6d73f8547"
+    },
+    {
+      "file": "D:/workspace/Vocaflow-main-serving/scripts/vuda/runtime.mjs",
+      "sha256": "daf96d2f51b95d10f5245889b6e8267678725f136595cc5480dda2fed7324c47"
+    },
+    {
+      "file": "D:/workspace/Vocaflow-main-serving/scripts/vuda/store.mjs",
+      "sha256": "8647e89408cdd2162478eea5e8dfe9d4861efc642a98e73495981dc8906a1eb0"
+    },
+    {
+      "file": "D:/workspace/Vocaflow-main-serving/scripts/vuda/work-package.mjs",
+      "sha256": "c14c138b83b477fdb90b6db119b2dd6bf77f7a5413b41f1df78059435a302af3"
+    },
+    {
+      "file": "D:/workspace/Vocaflow-main-serving/agents/scripts/db-approval.mjs",
+      "sha256": "1b40d2d16673714489373ae1d693121675df75821c75e58ef35e472e379534ff"
+    },
+    {
+      "file": "D:/workspace/Vocaflow-main-serving/agents/scripts/guard.mjs",
+      "sha256": "25d0236fdd92c319113b20aa4caf6daa920bde1d6d57505fafc6cc957db9f854"
+    },
+    {
+      "file": "D:/workspace/Vocaflow-main-serving/agents/scripts/lib.mjs",
+      "sha256": "a7c8a57a8a96d9bb1350344dbaf6304679b50d023ece9833c607ebe44f984a59"
+    },
+    {
+      "file": "D:/workspace/Vocaflow-main-serving/agents/scripts/vuda-receipt-policy.mjs",
+      "sha256": "eb83cd4443be39c1e15f65ccef162c1d413222ba98230668b371d4b7102efd9e"
+    },
+    {
+      "file": "D:/workspace/Vocaflow-main-serving/agents/scripts/vuda-dl0294-policy.mjs",
+      "sha256": "2b95cf4a323c217eae55105022ab3d4b5db010a734025b320f0e988030107b2d"
+    },
+    {
+      "file": "D:/workspace/Vocaflow-AI-Control/lib/execution-coordinator-transport.mjs",
+      "sha256": "45bedd5b6f6e3d733e1564cbace546afc85a462aa269d516213315387204cd28"
+    },
+    {
+      "file": "D:/workspace/Vocaflow-AI-Control/lib/execution-coordinator-observation.mjs",
+      "sha256": "fb449a63059087917238ee625b921bb6b10d1c0b598163bca52074590ec6352e"
+    },
+    {
+      "file": "D:/workspace/Vocaflow-main-serving/docs/VUDA.md",
+      "sha256": "35b6a53e081c43b8cbdf3bee21875f013892ec010990d262e4a6d6c310551f81"
+    },
+    {
+      "file": "D:/workspace/Vocaflow-main-serving/scripts/vuda/t0051-ui.mjs",
+      "sha256": "bb78b266f114b32b1be6f7224938b3c2fa874b1358fe98eddfe76f38c2d321e8"
+    },
+    {
+      "file": "D:/workspace/Vocaflow-main-serving/agents/scripts/vuda-t0051-ui-policy.mjs",
+      "sha256": "7841f1f2252868f591d8ce63773ab3a473ffd56f983d568edfbbb1b1ea369af5"
+    }
+  ]
+}

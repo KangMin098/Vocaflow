@@ -90,11 +90,16 @@ export function assertRootCoordination(state, command, at, authority, binding, {
   if (reserve) grant.reservations.push({ requestId: REQUEST_ID, messageHash: MESSAGE_HASH, at, state: 'RESERVED_BEFORE_SEND' })
 }
 
-export function createRootContinuation({ store, transport, now, authority = readDl0294Authority, principal = 'local:kille', collectEvidence = null }) {
-  const get = () => store.read().commands.find(c => c.id === REQUEST_ID)
+export function createRootContinuation({ store, transport, now, authority = readDl0294Authority, principal = 'local:kille', collectEvidence = null, profile = {} }) {
+  // Fresh scoped approvals reuse collection machinery; they never read or reactivate the old grant.
+  const requestId = profile.requestId || REQUEST_ID, digest = profile.digest || CONTRACT_DIGEST, messageHash = profile.messageHash || MESSAGE_HASH
+  const approvedAt = profile.approvedAt || APPROVED_AT, expires = profile.expires || EXPIRES, stateKey = profile.stateKey || 'dl0294'
+  const approvalScope = profile.approvalScope || 'DL0294_ROOT_COORDINATION', authorize = profile.authorize || assertRootCoordination
+  const activeTime = at => Number.isFinite(Date.parse(at)) && Date.parse(at) >= Date.parse(approvedAt) && Date.parse(at) < Date.parse(expires)
+  const get = () => store.read().commands.find(c => c.id === requestId)
   const summary = () => {
-    const s = store.read(), c = s.commands.find(c => c.id === REQUEST_ID)
-    return { requestId: REQUEST_ID, grant: s.dl0294?.status || 'NOT_ACTIVE', expires: EXPIRES, messagesUsed: s.dl0294?.reservations?.length || 0,
+    const s = store.read(), c = s.commands.find(c => c.id === requestId), grant = s[stateKey]
+    return { requestId, grant: grant?.status || 'NOT_ACTIVE', expires, messagesUsed: grant?.reservations?.length || 0,
       state: c?.state || 'NOT_SENT', sendAttempts: c?.sendAttempts || 0, ack: !!c?.observation?.ack, received: !!c?.observation?.received,
       sentAt: c?.sentAt || null, observedAt: c?.observedAt || null, queueReceipt: c?.queueReceipt || null,
       receiptEvidence: c?.observation ? { source: c.observation.source, received: c.observation.received, ack: c.observation.ack,
@@ -103,43 +108,44 @@ export function createRootContinuation({ store, transport, now, authority = read
       result: c?.observation?.result?.value || null, verification: c?.verification || null, reason: c?.reason || null }
   }
   return {
-    inspect() { const a = authority(); return { ...summary(), binding: transport.inspect(), tasks: a.tasks, digest: CONTRACT_DIGEST, messageHash: MESSAGE_HASH } },
+    inspect() { const a = authority(); return { ...summary(), binding: transport.inspect(), tasks: a.tasks, digest, messageHash } },
     activate() {
       const at = now(), a = authority(), b = transport.inspect()
-      check(validTime(at), 'DL0294_EXPIRED')
+      check(activeTime(at), 'ROOT_SCOPE_EXPIRED')
       store.update(s => {
-        if (s.dl0294) { check(s.dl0294.status === 'ACTIVE' && s.dl0294.digest === CONTRACT_DIGEST && !s.dl0294.revokedAt, 'DL0294_ALREADY_DECIDED'); return }
-        check(!s.commands.some(c => c.id === REQUEST_ID), 'DUPLICATE_SEND_BLOCKED')
-        s.dl0294 = { status: 'ACTIVE', digest: CONTRACT_DIGEST, principal, root: ROOT_THREAD, approvedAt: APPROVED_AT, expires: EXPIRES,
+        if (s[stateKey]) { check(s[stateKey].status === 'ACTIVE' && s[stateKey].digest === digest && !s[stateKey].revokedAt, 'ROOT_SCOPE_ALREADY_DECIDED'); return }
+        check(!s.commands.some(c => c.id === requestId), 'DUPLICATE_SEND_BLOCKED')
+        s[stateKey] = { status: 'ACTIVE', digest, principal, root: ROOT_THREAD, approvedAt, expires,
           bindingContract: b.contract, decisionHash: a.decisionHash, taskContracts: a.taskContracts, reservations: [], apiBudgetUsd: 0 }
       })
       return summary()
     },
     async send() {
       const a = authority(), b = transport.inspect()
-      const command = { id: REQUEST_ID, requestId: REQUEST_ID, intent: 'root_coordination', principal, target: ROOT_THREAD,
-        message: a.message, messageHash: MESSAGE_HASH, bindingContract: b.contract,
-        approval: { status: 'APPROVED', scope: 'DL0294_ROOT_COORDINATION', digest: CONTRACT_DIGEST, expires: EXPIRES }, state: 'DISPATCHING', sendAttempts: 0,
+      const command = { id: requestId, requestId, intent: 'root_coordination', principal, target: ROOT_THREAD,
+        message: a.message, messageHash, bindingContract: b.contract,
+        approval: { status: 'APPROVED', scope: approvalScope, digest, expires }, state: 'DISPATCHING', sendAttempts: 0,
         history: [{ state: 'DISPATCHING', at: now() }] }
       // Probe is read-only, never resume; persisted DISPATCHING prevents concurrent/restart retransmission.
       await transport.probe({ session: ROOT_THREAD, agent: 'codex', processLive: true })
-      store.update(s => { check(!s.commands.some(c => c.id === REQUEST_ID), 'DUPLICATE_SEND_BLOCKED'); assertRootCoordination(s, command, now(), authority(), transport.inspect()); s.commands.push(command) })
+      store.update(s => { check(!s.commands.some(c => c.id === requestId), 'DUPLICATE_SEND_BLOCKED'); authorize(s, command, now(), authority(), transport.inspect()); s.commands.push(command) })
       try {
         const queued = await transport.send(command)
-        store.update(s => { const c = s.commands.find(c => c.id === REQUEST_ID); c.queueReceipt = queued; c.state = 'QUEUED_REMOTE' })
+        store.update(s => { const c = s.commands.find(c => c.id === requestId); c.queueReceipt = queued; c.state = 'QUEUED_REMOTE' })
       } catch (error) {
-        store.update(s => { const c = s.commands.find(c => c.id === REQUEST_ID); c.state = c.sendAttempts ? 'UNKNOWN' : 'BLOCKED'; c.reason = error.code || 'SEND_FAILED' })
+        store.update(s => { const c = s.commands.find(c => c.id === requestId); c.state = c.sendAttempts ? 'UNKNOWN' : 'BLOCKED'; c.reason = error.code || 'SEND_FAILED' })
       }
       return summary()
     },
     async collect() {
-      const c = get(); check(c?.sendAttempts === 1 && c.target === ROOT_THREAD && c.messageHash === MESSAGE_HASH, 'DL0294_NOT_SENT')
+      const c = get(); check(c?.sendAttempts === 1 && c.target === ROOT_THREAD && c.messageHash === messageHash, 'ROOT_SCOPE_NOT_SENT')
       // Collection does not require old task-contract equality: legitimate Root progress changes it.
-      check(store.read().dl0294?.status === 'ACTIVE' && validTime(now()), 'DL0294_GRANT_INACTIVE')
+      check(store.read()[stateKey]?.status === 'ACTIVE' && activeTime(now()), 'ROOT_SCOPE_INACTIVE')
       transport.inspect()
       const observation = await transport.observe(c)
       store.update(s => {
-        const stored = s.commands.find(c => c.id === REQUEST_ID)
+        check(s[stateKey]?.status === 'ACTIVE' && activeTime(now()), 'ROOT_SCOPE_INACTIVE')
+        const stored = s.commands.find(c => c.id === requestId)
         stored.observation = observation; stored.observedAt = now()
         stored.state = observation.ack && observation.result ? 'ANSWERED_UNVERIFIED' : observation.ack ? 'ACKED' : observation.received ? 'DELIVERED' : stored.state
         const issues = observation.result ? leadResponseIssues(observation.result.value) : []
@@ -155,7 +161,8 @@ export function createRootContinuation({ store, transport, now, authority = read
         try { claims = judgeLeadAnswer(observation.result.value, true, await collectEvidence()) }
         catch (error) { claims = { state: 'BLOCKED', defects: [error.code || 'AUTHORITY_UNAVAILABLE'] } }
         store.update(s => {
-          const stored = s.commands.find(c => c.id === REQUEST_ID)
+          check(s[stateKey]?.status === 'ACTIVE' && activeTime(now()), 'ROOT_SCOPE_INACTIVE')
+          const stored = s.commands.find(c => c.id === requestId)
           stored.verification.claims = claims
           if (claims.state === 'CONTRADICTED') stored.state = 'CONTRADICTED'
           // Factual consistency alone does not prove actual owner execution, QA or product acceptance.
@@ -163,7 +170,7 @@ export function createRootContinuation({ store, transport, now, authority = read
       }
       return summary()
     },
-    revoke() { store.update(s => { check(s.dl0294?.digest === CONTRACT_DIGEST, 'DL0294_GRANT_INACTIVE'); s.dl0294.status = 'REVOKED'; s.dl0294.revokedAt = now() }); return summary() },
+    revoke() { store.update(s => { check(s[stateKey]?.digest === digest, 'ROOT_SCOPE_INACTIVE'); s[stateKey].status = 'REVOKED'; s[stateKey].revokedAt = now() }); return summary() },
   }
 }
 

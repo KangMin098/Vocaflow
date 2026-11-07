@@ -7,7 +7,7 @@ import { readOfficialHistory, messageDigest } from './history.mjs'
 import { assertPackageDelegation } from './work-package.mjs'
 
 /** Reuses the existing official stdio client. Does not resume/take over an existing writer. */
-export async function createCodexTransport({ controlRoot, repoRoot, executable, binding = null, targetConfig = null, localHistory = null, store = null, authorizeRoot = null, now = () => new Date().toISOString(), run = execFileSync, rpcFactory = null }) {
+export async function createCodexTransport({ controlRoot, repoRoot, executable, binding = null, targetConfig = null, localHistory = null, store = null, authorizeRoot = null, rootApprovalScope = 'DL0294_ROOT_COORDINATION', now = () => new Date().toISOString(), run = execFileSync, rpcFactory = null }) {
   const { createStdioAppServer } = await import(pathToFileURL(path.join(controlRoot, 'lib/execution-coordinator-transport.mjs')))
   let rpc
   const confirmed = new Set()
@@ -61,7 +61,7 @@ export async function createCodexTransport({ controlRoot, repoRoot, executable, 
         const current = this.inspect()
         const root = command.intent === 'root_coordination' && !!authorizeRoot
         if ((!root && !['lead_status', 'task_handoff'].includes(command.intent)) || command.target !== current.session || command.bindingContract !== current.contract || command.messageHash !== messageDigest(command.message)) throw failure('LEAD_BINDING_CHANGED')
-        const scope = root ? 'DL0294_ROOT_COORDINATION' : command.intent === 'task_handoff' ? command.executionGrant ? 'ONE_DELEGATED_EXISTING_TASK_ACTION' : 'ONE_EXISTING_READ_ONLY_TASK_HANDOFF' : 'ONE_READ_ONLY_LEAD_STATUS_MESSAGE'
+        const scope = root ? rootApprovalScope : command.intent === 'task_handoff' ? command.executionGrant ? 'ONE_DELEGATED_EXISTING_TASK_ACTION' : 'ONE_EXISTING_READ_ONLY_TASK_HANDOFF' : 'ONE_READ_ONLY_LEAD_STATUS_MESSAGE'
         if (!store) throw failure('OUTBOUND_APPROVAL_REQUIRED')
         store.update(state => {
           const stored = state.commands.find(c => c.id === command.id)
