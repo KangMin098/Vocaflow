@@ -348,7 +348,8 @@ export function ReadingUniverse({
                     onClick={() => onSentencePlay(s.id)}
                     aria-label={`문장 ${s.id + 1} 듣기`}
                     aria-pressed={isPlaying}
-                    className={`mr-1 inline-flex h-[18px] w-[18px] -translate-y-px items-center justify-center rounded-full align-middle transition-all duration-[var(--dur-normal)] ease-[var(--ease)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--p)] focus-visible:ring-offset-1 focus-visible:ring-offset-[var(--reading-bg)] ${
+                    // 보이는 점은 18px 로 두고 터치 영역만 44×44 로 넓힌다(before 가상 요소 · 본문 줄 흐름 유지)
+                    className={`relative mr-1 inline-flex h-[18px] w-[18px] -translate-y-px items-center before:absolute before:-inset-[13px] before:content-[''] before:rounded-full justify-center rounded-full align-middle transition-all duration-[var(--dur-normal)] ease-[var(--ease)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--p)] focus-visible:ring-offset-1 focus-visible:ring-offset-[var(--reading-bg)] ${
                       isPlaying
                         ? 'animate-[playing-ring_1.6s_ease-in-out_infinite] bg-[var(--p)] text-white'
                         : 'bg-[radial-gradient(circle,color-mix(in_srgb,var(--t3)_75%,transparent)_2.5px,transparent_3.5px)] text-transparent hover:scale-110 hover:bg-[var(--p)] hover:text-white group-hover/sentence:bg-[color-mix(in_srgb,var(--t4)_85%,transparent)] group-hover/paragraph:bg-[color-mix(in_srgb,var(--t4)_55%,transparent)]'
