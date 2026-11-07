@@ -37,3 +37,14 @@ MATCH 167 · DB_ONLY_SHIFTED 333 · MAIN_ONLY_SHIFTED 318 · NAME_DIFF 1 · DB_O
 - 미확인 9건(ALTER/데이터/enum)의 효과가 DB 에 있는지는 보지 않았다.
 - 객체 존재는 이름만 본다 — 함수 시그니처·본문이 main 파일과 같은지는 비교하지 않았다.
 - SHIFTED 쌍의 SQL 본문이 DB 적용본과 같은지(statements 비교)는 보지 않았다.
+
+## 재측정 · 병합 순서 제안 (2026-11-08, 실행 아님)
+
+재측정: DB 이력 755행 · origin/main 536 · 로컬 main 571 파일(origin 미반영 35 = 버전 파일 24 + `_pending` 11, 버전 파일 24건은 모두 DB 이력에 있음 — 다음 `main-sync` 대기분).
+이력 미기록 main 파일(이름 정규화 대조 후) 27건 — 표본 `comic_books`·`comic_pages`·`comic_styles`·`comic_read_progress`·`enqueue_comic_jobs`·`save_comic_progress` 가 DB 에 존재(2026-11-08 `to_regclass`/`pg_proc`) → 이력 밖 적용. 미병합 브랜치에만 있고 DB 에도 없는 파일 5건: `20260929090000_funnel_allow_csat_workspace`(CSAT 계열 20 브랜치) · `20261027081000_chapter_quiz_answer_split`(`fix/chapter-quiz-answer-rpc`) · `20261027090000_chapter_quiz_submit_grade`(`fix/t0195-submit-grade`) · `_pending_ai_verified_ledger`(`feat/autonomous-delegated-policy`) · `_pending_funnel_allow_hub_curve`(`feat/screen-redesign`).
+
+1. **이력 정합 먼저** — 객체가 있는 MAIN_ONLY 를 `supabase migration repair --status applied <version>` 로 기록만 맞춘다(스키마 무변경이지만 이력 쓰기 → 사용자 승인 대상). 그 전에는 새 환경 `db push`/reset 금지(비멱등 SQL 재실행 위험).
+2. **중복 버전 재번호** — 한 버전에 파일 2개 이상인 묶음과 NAME_DIFF `20260811111430` 을 고유 버전으로 이름만 바꾸고, 같은 작업에서 1번 repair 버전도 새 이름에 맞춘다(rename 과 repair 를 분리하면 다시 미기록이 된다).
+3. **브랜치 전용 5건 정리** — chapter_quiz 2건은 main 의 `20261103135034_t0195_chapter_quiz_submit_grade_r4`·`20261105012545_t0195_revoke_legacy_chapter_quiz_rpc`(적용됨)로 대체됐는지 확인 후 폐기 결정 · `funnel_allow_csat_workspace` 는 현재 funnel CHECK 와 대조 · `_pending` 2건은 소유 작업의 승인 흐름으로.
+4. **DB_ONLY 의 기능 브랜치 24건** — 해당 브랜치 병합 시 버전을 DB 와 같게 유지(재번호 금지).
+5. 재발 방지는 별도 결정: MCP 적용 직후 같은 이름 파일을 main 에 커밋 · 8+6자리 신규 파일명 금지 검사.
