@@ -316,6 +316,7 @@ function validPreflightFixture() {
     VFC_STORY_DEV_LEARNER_A_USER_ID: userId,
   }
   const env: NodeJS.ProcessEnv = {
+    NODE_ENV: 'test',
     T0195_BOOK_UI_APPROVED: '1', T0195_BOOK_ID: 'fixture-book-id',
     T0195_BOOK_UI_PROJECT: project, T0195_BOOK_UI_SOURCE_HEAD: 'source-head',
     T0195_BOOK_UI_SPEC_SHA256: specSha,
@@ -380,9 +381,9 @@ test('T0195 offline selection disables Playwright webServer without probing the 
   const liveArgs = ['test', '--grep', T0195_BOOK_UI_LIVE_TITLE]
   expect(T0195_BOOK_UI_FIXTURE_BOOK_ID_REFERENCE).toBe('IN_MEMORY_ONLY_NOT_RECORDED')
   expect(T0195_BOOK_UI_PROCESS_BOOK_ID_REFERENCE).toBe('Read from fixed fixture in memory; value omitted')
-  expect(getPlaywrightWebServerConfig(offlineArgs, {})).toBeUndefined()
-  expect(getPlaywrightWebServerConfig(offlineArgs, { PLAYWRIGHT_BASE_URL: 'http://127.0.0.1:3000' })).toBeUndefined()
-  expect(getPlaywrightWebServerConfig(liveArgs, {})).toEqual({
+  expect(getPlaywrightWebServerConfig(offlineArgs, { NODE_ENV: 'test' })).toBeUndefined()
+  expect(getPlaywrightWebServerConfig(offlineArgs, { NODE_ENV: 'test', PLAYWRIGHT_BASE_URL: 'http://127.0.0.1:3000' })).toBeUndefined()
+  expect(getPlaywrightWebServerConfig(liveArgs, { NODE_ENV: 'test' })).toEqual({
     command: 'pnpm dev', url: 'http://localhost:3000', reuseExistingServer: true, timeout: 120_000,
   })
 })
