@@ -31,6 +31,8 @@ V2 승인안은 선택적으로 Terra medium 판단 최대 3회, 요청당 $0.10
 
 로컬 실제 시험은 기존 읽기 승인으로만 수행하고, 새 일반 실행/GPT 위임은 사용자 승인 전 PENDING으로 남긴다. 오프라인 제품 인계·실행·결과 검증 테스트는 MOCK이며 실제 제품 E2E PASS가 아니다. 현재 유효한 제품 인계 대상이 입증되지 않았으므로 실제 제품 착수·완료 수용은 BLOCKED다.
 
+실제 독립 CLI 프로세스 두 번의 종료/재시작과, 별도 chat 종료 후 `operate`의 주기 증가를 확인했다. 메시지 예약과 유료 사용 원장은 불변이었다. 이는 정상 프로세스 재시작 검증이며 PC 전원 차단·절전·실제 네트워크 장애 검증으로 확대하지 않는다.
+
 ## 목표 패키지 운영 — 로컬 연결 / 실제 제품 E2E 미수용 (2026-11-07)
 
 `scripts/vuda/work-package.mjs`는 기존 Core·원자적 store·Responses 자문/근거 검증·4A planner·Codex 전송·ACK/RESULT 수집을 연결한다. 새 서버·Coordinator·TASK·owner를 만들지 않는다. 저장은 기존 VUDA state의 `workPackages`와 기존 `commands`를 쓴다. VFC/Git 정본과 DB 승인 티켓은 변경하지 않는다.

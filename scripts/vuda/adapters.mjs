@@ -32,7 +32,7 @@ export function render(result) {
     ...result.portfolio.map(t => `${t.taskId} · ${t.canonicalStatus || 'UNKNOWN'} · ${t.state} · ${t.reasons.join(', ') || t.nextAction}`),
     `GPT/후속 계획: ${result.advice?.state || 'UNKNOWN'} · GPT ACTION_QUALITY ${result.advice?.modelActionQuality || 'UNKNOWN'}`,
     `읽기 위임 ${result.delegation?.status || 'NOT_GRANTED'} · 실행 위임 ${result.executionDelegation?.status || 'NOT_GRANTED'} · 제품 수용 ${result.report?.productAcceptance || 'NOT_GRANTED'}`,
-    '조회·ACK·답변·실제 착수·제품 수용은 별도 기록합니다. 실행 중인 chat 프로세스 밖에서 자동 운영을 보장하지 않습니다.',
+    '조회·ACK·답변·실제 착수·제품 수용은 별도 기록합니다. 자동 운영에는 실행 중인 chat 또는 operate 프로세스가 필요하며 PC 재부팅 자동 시작은 설정하지 않았습니다.',
   ].join('\n')
   if (Array.isArray(result)) return result.map(n => `${n.type}: ${n.text}\n${JSON.stringify(n.context)}`).join('\n') || '새 알림이 없습니다.'
   if (result.kind === 'gpt_advice') return [
