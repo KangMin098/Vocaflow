@@ -72,7 +72,7 @@ export function createWorkPackages({ store, evidence, now, core, inspectLead, in
       const sum = prefix => reservations.filter(r => r.at.startsWith(prefix)).reduce((n, r) => n + r.reservedUsd, 0)
       const api = apiCalls ? { model: 'gpt-6.1-terra', reasoningEffort: 'medium', maxInputTokens: 32000, maxOutputTokens: 8192,
         serviceTier: 'default', cacheTtl: '30m', priceBasis: { inputPerMillion: 1, cachedInputPerMillion: 0.05, cacheWritePerMillion: 1.25, outputPerMillion: 5 },
-        perRequestUsd: 0.1, maxCalls: apiCalls, totalUsd: apiCalls * 0.1,
+        perRequestUsd: 0.1, maxCalls: apiCalls, totalUsd: Number((apiCalls * 0.1).toFixed(9)),
         budgetClock: 'UTC', previousReservedDayUsd: sum(at.slice(0, 10)), previousReservedMonthUsd: sum(at.slice(0, 7)),
         dailyUsd: Number((sum(at.slice(0, 10)) + apiCalls * 0.1).toFixed(9)), monthlyUsd: Number((sum(at.slice(0, 7)) + apiCalls * 0.1).toFixed(9)),
         priceSource: 'https://developers.openai.com/api/docs/models/gpt-6.1-terra', worstRequestUsd: 0.08096 } : null

@@ -69,6 +69,7 @@ test('MOCK V2 is separate from V1 and pending approval cannot send or use an API
   const v1 = await f.packages.propose(actor, { id: 'work', expires: '2026-11-07T02:00:00.000Z' })
   await f.packages.decide(actor, { id: 'work', digest: v1.delegation.digest, decision: 'approve' })
   const p = await f.packages.proposeExecution(actor, { id: 'work', expires: '2026-11-07T02:00:00.000Z', apiCalls: 3 })
+  assert.equal(p.executionDelegation.terms.api.totalUsd, 0.3)
   assert.equal(p.delegation.digest, v1.delegation.digest); assert.equal(p.delegation.status, 'ACTIVE')
   await assert.rejects(f.core.preparePackageOperation(actor, { packageId: 'work', action: 'OPERATIONS_REVIEW' }), { code: 'EXECUTION_GRANT_INVALID' })
   assert.equal(configureDelegate({ store: f.store, now: f.now, executionPackageId: 'work', env: {} }).apiStatus.state, 'BLOCKED')
