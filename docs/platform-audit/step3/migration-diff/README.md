@@ -56,3 +56,7 @@ MATCH 167 · DB_ONLY_SHIFTED 333 · MAIN_ONLY_SHIFTED 318 · NAME_DIFF 1 · DB_O
 - 전후: 이력 755 → 768 · 대상 버전 0 → 13 · 스키마 무변경.
 - 복구(별도 삭제 승인 필요): `delete from supabase_migrations.schema_migrations where created_by = 'repair-T0002-20261108';` SHA-256 `9871854290724d1c8900348b7c97e6d6829d2daf869b816314098783f8475222`.
 - 남은 14건: 8+6자리 2 · 버전 중복 8(2단계 재번호 뒤) · 객체로 증명 불가 4(`republish_library_books_with_p1_p4` · `surface_variants_derivational_suffixes` · `comic_gen_models_run_envs` · `csat_items_public_hide_stem`).
+
+### 수용 기준 0 보완 — 버전별 origin/main 존재 (2026-11-08)
+
+TABLE.md 는 2026-10-28 로컬 스냅샷 `2de055ceb` 기준이라 origin/main 구분이 없다(독립 검토 r1 P1). [ORIGIN_TABLE.md](./ORIGIN_TABLE.md) 가 로컬 main 571 파일 전부에 origin/main 존재(Y/N)와 현재 DB 이력 상태를 버전별로 적는다. origin/main 미존재 35(버전 파일 24 · _pending 11)는 로컬 main 에 통합되고 일일 main-sync 로 아직 원격에 안 간 파일이다.
