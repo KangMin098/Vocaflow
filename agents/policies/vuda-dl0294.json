@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "enabled": true,
+  "enabled": false,
   "digest": "bbee7609853974fd1157d53a4fd895ca3d799e12a58a5bc638af64243c165bd9",
   "root": "01a1720c-2ed2-70f3-abc2-d4b149c0fbee",
   "approvedAt": "2026-11-07T05:45:51.000Z",
@@ -165,7 +165,10 @@
     },
     {
       "file": "D:/workspace/Vocaflow-main-serving/docs/VUDA.md",
-      "sha256": "70f066b9b463d63a43f225e118203494255072b9e919d7f40dab7adb80af221e"
+      "sha256": "c83d3bc45fb17b5fb959e90e76f0616c3782d3b6cc680eebe530f0d0ff791a0a"
     }
-  ]
+  ],
+  "closedReason": "RESULT_COLLECTED_REQUIRED_PRODUCT_GATES_BLOCKED",
+  "messagesSent": 1,
+  "resends": 0
 }

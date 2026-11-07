@@ -11,6 +11,32 @@
 
 IDE 프로파일은 정확한 Root/owner/PID·생성 시각·설치 실행 파일과 스레드 프로젝트·source·기존 자식 parent를 함께 확인한다. 기존 CLI UUID 인자 검사는 유지한다. `0.162.0-alpha.17.2` 조회는 Root 하나와 두 SQLite 스키마 해시에 한정되며 다른 버전·구조는 차단한다. 공식 proxy 조회 실패는 로컬 읽기 호환성 성공으로 덮지 않는다.
 
+### 이번 한정 실행 결과
+
+Request `63f9d3f8-9242-4b73-a4e2-60a064984cdc`는 승인된 원문·digest로 **1회 전송, 재전송 0회**다. 공식 CLI `queue --thread`를 사용했으며 resume·새 서버·새 실행자를 만들지 않았다. 실제 수신·ACK·RESULT를 정확한 Root UUID와 같은 turn으로 자동 수집했다. 조회 근거는 `LOCAL_CODEX_STORE_READ_ONLY`, 정확한 `0.162.0-alpha.17.2` 프로파일이며 공식 proxy는 계속 `TRANSPORT_CLOSED`다.
+
+| 실제 단계 | UTC (2026-11-07) | KST | 근거 |
+|---|---|---|---|
+| 전송 전 원자적 예약·전달 | 06:01:05.023 | 15:01:05.023 | queue `01a1b498-a7a0-7560-ba28-7b753aaedddb` |
+| Root ACK | 06:01:09.630 | 15:01:09.630 | turn `01a1b498-a95d-7a10-82b4-c7c5d948a8a4`, ACK item `msg_05eda2306ac59cde016aeebea700fc87d0a4ed2418f8dc19c3` |
+| 기존 담당자 T-0051 run 2 착수 | 06:02:58.430 | 15:02:58.430 | VFC 기존 owner/자식 UUID, READY→IN_PROGRESS |
+| 담당자 REVIEW 제출 | 06:05:44.231 | 15:05:44.231 | 새 증거 R2-E07~E10, IN_PROGRESS→REVIEW |
+| Root 독립 HOLD 기록 | 06:08:35.788 | 15:08:35.788 | DL-0295 |
+| Root 최종 RESULT | 06:08:48.660 | 15:08:48.660 | item `msg_05eda2306ac59cde016aeec07209e087d08a8d4a099a8f695e` |
+| 수정 수집기 실제 결과 보존·대조 | 06:11:29.370 | 15:11:29.370 | 원문 SHA `fab6788ee3c5ac1832e4d44912aa950615ee1745cf860c0f7eee2567550463be` |
+
+Root RESULT는 유효한 여러 줄 JSON이었다. 기존 JSONL 전용 파서가 이를 누락한 결함을 실제 기록으로 확인해, 전체 JSON 우선 파싱 후 기존 JSONL을 지원하도록 최소 수정했다. 원문·줄바꿈을 그대로 보존하고 부분 JSON 보완·다른 ID/UUID 수용은 하지 않는다. 공용 chat의 Lead 수집기는 별도 Root 권한을 사용하거나 상태를 덮어쓰지 않는다.
+
+T-0051 교정 수용 기준은 승인 파일과 정확히 일치한다. 실제 담당자는 새로운 3파일/17 PASS(FAIL 0·SKIP 0)를 실행했으며, 기존 3파일/26 PASS는 원래 SHA와 제품 입력 불변을 확인해 재사용했다. 둘을 새 실행 43개로 합산하지 않는다. VUDA가 R2 증거 4건의 실제 파일 해시를 VFC와 대조했다. 결과 JSON SHA는 `ae303563a681f556d159a6d48ca7046a3be7f1401ec2d30f8237f269409dd30a`, 신규 단위 로그 SHA는 `d839233f03364052de50eac722d68363a23564b17ccb3b4342e85da3f39d17f8`다.
+
+Root 독립 검토 파일 `D:/workspace/Vocaflow-AI-Control/runtime/execution-coordinator/t0051-dl0294-root-review.20261107.json`의 실제 SHA `364a36eacef5f7d7c8642b145284bd29d566aa977c43b4fe75b9ac85710c6e37`와 DL-0295 기록이 일치한다. 판정은 **HOLD**다. 필수 동일 커밋 PC UI가 NOT_RUN이고 현재 기존 경로는 실 Auth를 필요로 해 이번 제외 범위에 걸린다. 과거 CI UNKNOWN은 유지한다. 새 제품 코드·제품 커밋·제품 main 통합은 없다. T-0020은 지정 Claude의 owner/task ACK가 확인되지 않아 재결속·착수하지 않았다.
+
+자동 검증은 수신·ACK·RESULT·응답 형식 PASS와 T-0051 REVIEW/T-0020 READY의 VFC 일치를 기록했다. 기존 검증기가 요구하는 정규 독립 참조 조건은 충족하지 못해 `INDEPENDENT_EVIDENCE_MISSING` 및 `ANSWERED_UNVERIFIED`를 보존한다. Root의 실제 HOLD 증거와 별개이며 원문을 변환해 VERIFIED로 올리지 않는다. 제품 E2E·기존 GPT ACTION_QUALITY/ADVICE_UNVERIFIED도 승격하지 않는다.
+
+오프라인 회귀는 VUDA **211/211**, 보안·정책 **138/138**, 설정 **13/13** PASS다. 독립 보안 검토에서 발견된 PowerShell 검색 경로 문제를 고정 실행 파일·모듈 경로로 수정한 뒤 PASS를 받았다. 정확 CLI 정식 가드 허용과 변형 인자·명령 연결·DB 티켓 경로 거부도 실제 확인했다. 이후 결과 회수와 외부 차단이 확정돼 이번 한정 grant를 종료하고 정책 manifest를 비활성화했다. 기존 V1·보류 V2의 상태·digest는 동일하다(비교 digest `f65ade80e6e3b0d0090132d3579345d11613f34eefa77ad5fd96be280e626d25`).
+
+이번 승인 이후 사용자 추가 승인·수동 복사·전달은 각각 **0회**다. Root 메시지는 1건이며 새 GPT API 호출은 0회다. 기존 Codex 세션의 모델 사용 비용은 측정하지 않았다. 사용자 목표→기존 Root→기존 담당자 실제 착수·검증·REVIEW→독립 HOLD→VUDA 결과 회수까지는 진행됐으나, 최종 제품 완료·통합·다음 업무 실행은 필수 증거/ACK 차단으로 **미수용**이다. 자동 시작·상주 운영을 설치하거나 무인 지속 실행을 입증한 결과도 아니다.
+
 ## DL-0294 제품 재개와 VUDA 전달 권한의 분리 (2026-11-07)
 
 현재 사용자 승인 정본은 DL-0294다. 승인된 product-resume 파일 SHA-256은 `ea75b8a98143a0c6313e0c6e7abca2e321bd89747e9e097a8389659ad9734715`, T-0051의 최종 교정 수용 기준 파일 SHA-256은 `99ce8b2299d4a9cf08f2c2e829ddd990b6cdc5edcbce5f8a92e4af39a9e17b0e`다. 최초 proposed 수용 파일을 사용하지 않는다. 기존 Root/owner 구조를 유지한다. 이 승인을 새 VUDA 위임으로 해석하지 않는다.
