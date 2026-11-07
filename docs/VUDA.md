@@ -1,6 +1,44 @@
 <!-- docs/VUDA.md -->
 # VUDA local delegate
 
+## T-0051 재실행 통합 결과 — 관리자 자격 차단·최종 HOLD (2026-11-07)
+
+사용자 승인 요청 `4a545fbf-a921-4469-8875-568332624597`와 같은 grant의 후속 `7460fe5c-d12c-41c7-8b49-f62b8f43027a`를 각각 1회 전달해 실제 ACK/RESULT를 자동 수집했다. Root 메시지 **2/2**, 재전송 **0**, 신규 GPT 호출 **0**이며 추가 사용자 승인·지시·수동 복사 전달은 **0회**다. 승인 기간을 연장하거나 종료된 grant를 재활성화하지 않았다. 최초 상태 계약 결함, 수정, 실제 실행, 독립 수용의 근거를 각각 보존한다.
+
+최초 Root 검토 `DL-0298`은 실제 VFC `IN_PROGRESS`와 helper의 `RUNNING` 요구 불일치를 발견해 Auth 이전에 HOLD했다. 기존 모듈을 공식 source/CLI 계약과 대조해 수정했고, source가 바뀌면 콜백 이전에 차단하는 회귀를 추가했다. 기존 읽기 전용 reviewer의 독립 검토 PASS, VUDA **253/253**, 보안·정책 **138/138**, 설정 **13/13 PASS**, 실제 정식 guard의 정확한 5명령 허용·변형 3건 거부를 통과한 코드만 재결속했다. 테스트 fail/skip은 0이며 이 오프라인 검증은 실제 UI PASS가 아니다.
+
+Root는 `DL-0299`에 같은 승인 아래 후속 실행을 기록했다. 기존 owner/actor가 기준 제품 소스 `32c6a3e63d3ed08257f93f4fd660a35d1d76e429`에서 공식 run 4 및 run 5를 수행했다. run 4는 native writer·제한된 실제 RPC 메타데이터 읽기 후 입력 EOF로 프로세스가 종료돼 Auth/앱/브라우저 호출 **0회**로 제출했다. 종료된 guard를 재구성하지 않고 정식 제출·새 run 5의 시작/잠금을 거쳐 같은 승인 안에서 복구했다. task 상태를 위조하거나 새 owner/세션·강제 resume·추가 fast-forward를 사용하지 않았다.
+
+run 5에서 정상 refresh **1회 HTTP 200**, 실제 본인 확인 **1회 HTTP 200**, 수정된 `user_profiles` 본인 `user_id` 조회 **1회 HTTP 200**이 성공했다. 그러나 반환된 실제 계정은 **role=user, status=active**였다. 제품의 기존 관리자 진입 계약은 admin/curator를 허용하므로 이 계정은 관리자 자격을 충족하지 않는다. 이는 제품 기능 결함으로 입증된 것이 아니며 역할 변경·다른 계정·인증 우회로 통과시키지 않았다. 지정 계정의 실제 권한을 확인한 뒤에만 앱에 진입하도록 한 보호 조건이 작동했다.
+
+| 공식 UI 항목 | 실제 결과 |
+|---|---|
+| render | NOT_RUN |
+| layout_pc | NOT_RUN |
+| readability_hierarchy | NOT_RUN |
+| design_system | NOT_RUN |
+| journey_interaction | NOT_RUN |
+| states | NOT_RUN |
+| accessibility | NOT_RUN |
+| navigation_progress | NOT_RUN |
+| visual_regression | NOT_RUN |
+| design_acceptance | NOT_RUN |
+
+앱·브라우저·스크린샷 생성은 **0회**, 업무 데이터 쓰기·제품 수정·제품 커밋·제품 추가 통합도 **0건**이다. 실제 UI 재검증은 시작되지 않았다. 기존 검사 17 PASS·재사용 26 PASS와 당시 CI UNKNOWN은 그대로 보존한다. 기존 fixture 적격성과 중첩 RPC 전체의 읽기 전용성은 UNKNOWN이다. 메타데이터 조회 성공을 해당 RPC 실행 또는 모든 종속 경로의 검증 성공으로 확대하지 않는다.
+
+Root는 최종 독립 검토 **DL-0300 HOLD**를 기록했다. **DL-0297 HOLD 미해소**, 공식 VFC **T-0051 REVIEW / run 5**, 실제 사용자 대리 UI 수용 E2E는 **BLOCKED**다. 두 요청의 원문·결과를 보존하고 VUDA 상태를 `ANSWERED_UNVERIFIED`로 유지했다. Auth 갱신 1/1 한도는 소진됐으며 새 grant는 REVOKED, 해당 manifest도 disabled로 종료했다. 이전 두 manifest와 보류 V2의 권한을 열지 않았다.
+
+독립 대조한 근거:
+
+- Root 최종 리뷰 `D:/workspace/Vocaflow-AI-Control/verification/reviews/T-0051-ui-continuation-7460fe5c.root-review.json`: SHA-256 `d8b9e107aa1d2e555288101b5ec5453916a196a0929bf9bd134aa7f32afb0663`.
+- 실제 결과 `D:/workspace/vocaflow-admin-restructure-20261019/.agent-logs/t0051-r5-results.json`: SHA-256 `0264c5b120c28cd688f2da746d19b29120711318893e7683e17e4cfb9b6e5b73`, VFC 근거 `T-0051-R5-E13`.
+- 실제 Auth/프로필 진단 `t0051-r5-auth-result.json`: SHA-256 `8ad96cc8642a0e62d689bf857ddb71a4ffd33b6015cde4713b7aa89150996b20`.
+- 실제 writer 근거 `t0051-r5-writer.json`: SHA-256 `66cf8ec324d0df9a6c6964add9144e516e94f1d9a5fede7b45e12e2791522793`.
+
+원본 인증 파일 SHA-256 `6765da0a2b76a7c1413733f863b2e0122b247536b2cf89c6fc8be9b8008fbc79`는 다시 계산해 불변을 확인했다. 새 인증 정보는 메모리에서 폐기됐고 소유 TTY도 정상 종료했다. 임시 인증 사본·소유 앱/브라우저·남은 소유 잠금은 0, 담당자 추적 파일은 clean이다. 정상 refresh의 Auth 내부 회전/로그 효과는 있었을 수 있어 DB 전체 불변을 주장하지 않는다.
+
+다음 실행의 필수 조건은 **실제 관리자 자격이 확인된 기존 검증 계정/세션의 명시적 지정**이다. 현재 승인은 역할 변경과 대체 계정 사용을 허용하지 않으므로 이를 임의 수행하지 않는다. 그런 컨텍스트와 새 한정 권한이 확보되기 전에는 갱신·UI 실행을 재시도하지 않는다. 확인되지 않은 fixture/RPC와 실제 UI 10항목도 후속 실행의 관문으로 유지한다. 기존 조직 연결·결함 수정·정식 재착수·실제 증거 회수·독립 판정은 사용자 재중계 없이 진행했지만 초기 최종 목표의 UI·제품 수용 완료는 달성하지 못했다.
+
 ## T-0051 공식 writer 상태 정합화 후 한정 후속 요청 (2026-11-07)
 
 최초 요청의 실제 ACK/RESULT는 보존한다. Root는 `DL-0298 HOLD`에서 helper의 `RUNNING` 요구와 VFC의 실제 `IN_PROGRESS` 전이 불일치를 확인했다. 공식 source와 CLI의 start_head 기록을 대조한 뒤 helper를 정확한 VFC 상태 계약에 맞춘다. source가 다른 상태로 변하면 Auth 이전에 다시 차단하며 상태를 위조하거나 정규화해 통과시키지 않는다. 최초 요청의 실제 Auth/DB/UI 실행은 0회였고 갱신 한도는 사용되지 않았다.
