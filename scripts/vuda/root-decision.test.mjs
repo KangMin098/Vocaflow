@@ -8,7 +8,7 @@ import { createStore } from './store.mjs'
 import { createCodexTransport } from './codex.mjs'
 import { createRootContinuation } from './dl0294.mjs'
 import { correlateHistory, messageDigest } from './history.mjs'
-import { rootDecisionProposal, readRootDecisionAuthority, assertRootDecision, assertRootDecisionReceipt, decisionStore } from './root-decision.mjs'
+import { rootDecisionProposal, assertRootDecision, assertRootDecisionReceipt, decisionStore } from './root-decision.mjs'
 import { ROOT_DECISION as P, ROOT_THREAD, commandFor, verifyRootDecisionPolicy } from '../../agents/scripts/vuda-root-decision-policy.mjs'
 const binding = { contract: 'ee68e27ef785b1439cb1ce8001f8b6ea5e1edd1eb173d7197fa5f5ebb5252804', session: ROOT_THREAD, codeHome: 'D:/cx' }
 const proposal = () => rootDecisionProposal(fs.readFileSync(new URL('../../docs/VUDA.md', import.meta.url), 'utf8'))
@@ -35,9 +35,9 @@ async function fixture(t, uncertain = false) {
     profile: { ...P, approvalScope: P.scope, authorize: assertRootDecision } })
   return { store, base, authority, binding: b, create, sends: () => sends, setTime: value => { at = value } }
 }
-test('fixed approved proposal and current read-only canon match; no task or state mutation', () => {
+test('fixed approved proposal remains exact without depending on future live VFC state', () => {
   assert.equal(proposal().terms.limits.rootMessages, 1)
-  assert.equal(readRootDecisionAuthority().terms.requestId, P.requestId)
+  assert.equal(proposal().terms.requestId, P.requestId)
   assert.throws(() => rootDecisionProposal(fs.readFileSync(new URL('../../docs/VUDA.md', import.meta.url), 'utf8').replace('This is one decision request', 'Start product execution')), { code: 'ROOT_DECISION_PROPOSAL_CHANGED' })
 })
 test('MOCK one exact Root decision survives restart and collects ACK/RESULT without product acceptance', async t => {

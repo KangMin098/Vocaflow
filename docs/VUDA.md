@@ -1,6 +1,37 @@
 <!-- docs/VUDA.md -->
 # VUDA local delegate
 
+## Root 단일 결정 통합 결과 — NONE / 최소 제품 배정안 확정 (2026-11-07)
+
+승인 요청 `9dc67bd6-6307-4952-a7c9-7acee9798f2b`를 기존 Root `01a1720c-2ed2-70f3-abc2-d4b149c0fbee`에 **정확히 1회** 전달했다. 전송 시각은 `2026-11-07T08:57:36.692Z`(17:57:36.692 KST), 공식 queue receipt=`01a1b53a-4512-7f51-83e1-d113dd27356e`, 실제 turn=`01a1b53a-4643-7a62-83c8-df2e977dd23c`다. 동일 Request ID/Root UUID의 실제 수신·ACK·RESULT를 자동 수집했고, 새 CLI 프로세스의 재수집에서도 동일 RESULT와 digest가 보존됨을 확인했다. 재전송 0, 사용자 추가 지시/승인 0, 수동 복사·전달 0이다. 이번 패키지의 최초 사용자 승인은 1건으로 집계한다.
+
+- **전달·ACK·RESULT·응답 형식: PASS.** Root의 최종 공식 판단은 `decision=NONE`이다. 현재 권한으로 착수 가능한 기존 Codex 제품 TASK가 없다고 확인했다. 실제 제품 착수·수정·테스트·통합은 이번 요청에서 0이다.
+- **정본 대조:** T-0051 REVIEW run 5 / DL-0300 HOLD, T-0020 READY·Claude-only, READY 5건의 범위가 일치했다. 원본 VFC 세 파일 SHA도 앞 절의 지문과 전부 일치했다. Root가 제시한 source SHA·작업 공간·branch/HEAD·tracked clean·잠금 부재를 직접 대조했다. 이는 현재 source/계약 판정이며 제품 검증이나 새 업무 인수 증거가 아니다.
+- **보존:** 실제 RESULT 원문 digest=`3eebdc26ae1f25ef4165fe02bb63b224c8e50c45a0e5f4d2654c74b913f5148e`. 기존 Core는 상태를 **ANSWERED_UNVERIFIED**, productAcceptance=UNVERIFIED로 유지했다. 사실의 VFC/Git 일치와 새 제품 실행·QA·최종 수용은 구분한다. Root가 보고한 기존 child completed 상태도 새 요청의 ACK/착수로 해석하지 않는다.
+- **연결 범위:** 실제 수집은 검증된 `0.162.0-alpha.17.2` 로컬 Codex 저장소 조회다. 공식 API는 여전히 `UNAVAILABLE/TRANSPORT_CLOSED`다. 이를 실시간 App Server 연결 PASS로 바꾸지 않는다.
+- **권한 종료:** 수집·독립 대조 후 새 grant를 REVOKED 처리했고, `2026-11-07T09:06:14.025Z`에 새 manifest도 disabled로 닫았다. 정식 guard는 활성 시 정확한 4명령 ALLOW·변형 4건 BLOCK, 종료 후 정확한 4명령도 모두 BLOCK했다. 과거 세 manifest는 계속 disabled이며 기존 위임 digest=`f65ade80e6e3b0d0090132d3579345d11613f34eefa77ad5fd96be280e626d25`도 전송 전후 동일하다. 보호 파일을 다른 경로로 옮기지 않았다.
+
+### Root가 확정한 최소 제안 — PROPOSED_NOT_GRANTED
+
+**제품 문제:** 관리형 학습지도에서 수행 조회가 실패하면 `managedLearnerState`는 `{states:{},readError:true}`를 반환한다. 현재 `ManagedLearningMap`에는 이미 오류 공지가 있다. 그러나 항목/상세의 fallback은 여전히 `아직 확인하지 않았어요`이며 명시적 재조회 조작이 없다. 따라서 “오류 표시가 전혀 없음”으로 과장하지 않고, **조회 불확실성의 항목별 구분과 선택/복귀 맥락을 유지한 명시적 재조회 부족**을 source 수준 미충족으로 판정한다. 실제 화면 반례 재현·수정 후 검증은 이번 승인에 없어 NOT_RUN이다. `MapScreen`의 관리형 분기에서 이 실제 컴포넌트를 사용함도 확인했다.
+
+| 항목 | Root 제안 및 독립 확인 |
+|---|---|
+| 목표 | VG-L3-A1-01. 조회 실패를 기록 없음/미수행과 구분하고, 현재 선택 TASK·복귀 맥락을 보존해 재조회한다. |
+| 등록 | **단일 신규 Codex 제품 TASK 배정이 필요한 제안**이다. 기존 적격 TASK가 없어 Root가 최소 예외로 제안했다. 현재는 task_id=null이며 사용자 승인·공식 VFC 부여 전에는 생성하지 않는다. |
+| 기존 실행자 | owner=`admin-restructure-20261019`, actor=`01a1ac50-c61d-7353-95d0-2dcf78a115bf`, 공용 IDE host PID2376. 기존 등록/계보는 유효하며 이 owner의 IN_PROGRESS task는 0이다. Root는 기존 child의 completed를 보고했다. **신규 제품 업무 수락·착수는 아직 없음**. |
+| 재사용 공간 | `D:/workspace/vocaflow-admin-restructure-20261019`, 현 branch=`feat/admin-restructure-20261019`, HEAD=`32c6a3e63d3ed08257f93f4fd660a35d1d76e429`, tracked clean·잠금 없음. 승인 후 별도 제품 branch를 사용하고 T-0051 branch/커밋/REVIEW 기록을 보존한다. 현재 branch 전환은 하지 않았다. |
+| 허용 제안 파일 | `apps/web/src/components/csat/diagnosis/map/ManagedLearningMap.tsx`; `apps/web/src/lib/csat/map/management/__tests__/learner-boundary.test.tsx`; `apps/web/src/components/csat/diagnosis/map/__tests__/managed-learning-map-selection.test.tsx`. 아직 기존 owner 계약에 추가하지 않았다. |
+| 중복·권한 정합화 | 이 최소 복구 경로만 DL-0294의 기존 Claude 조건과 중복되지 않게 명시 배정해야 한다. T-0020 나머지 목표·Claude 소유권·기존 지정 ACK 조건은 유지한다. 신규 TASK나 Codex 허용을 현재 VUDA가 추론하지 않는다. |
+| 완료 조건 | 실패/빈 기록 구분, 명시적 재조회와 선택·복귀 맥락 유지, 정상 학습 판정 보존, 기존 단위/컴포넌트 Chromium 검증에서 변경 전 반례·수정 후 증거, 실제 제작과 독립된 Root 수용, 정식 VFC gate 충족 후 단일 writer 로컬 통합. |
+| 검증 경계 | 기존 실제 컴포넌트 Chromium 테스트는 Link/analytics만 격리하고 앱 서버·Auth·DB를 사용하지 않는 경로를 갖는다. 이는 전체 앱 로그인/DB E2E 또는 학습 효과를 증명하지 않는다. 새 TASK 수용으로 T-0020 전체 v9 완료를 주장하지 않는다. |
+| 통합 경계 | 일반 등록 TASK는 COMPLETED 및 실제 독립 수용/검증 SHA가 필요하다. `localgate.mjs`의 T-0195 전용 단계 통합을 재사용하지 않는다. |
+| 후속 업무 | 실제 통합 결과와 남은 요구를 확인해 다음 독립 업무를 판단한다. 신규 후속 TASK를 미리 파생하지 않는다. |
+
+현재 기존 권한으로 가능한 행동은 이 제안과 근거 보존·로컬 계약 대조·종합 보고까지다. **다음 필수 공식 결정은 위 세 파일의 복구만 신규 Codex 제품 TASK로 분리하고 기존 actor/owner에 배정하도록 승인하는 것**이다. 이 결정에는 겹치는 Claude 경로의 정확한 범위 정합화, 기존 T-0051을 보존하는 branch 사용, 실제 제작·격리 컴포넌트 검증·Root 독립 수용·VFC 완료·단일 writer 통합과 그 범위에 한정된 새 전달/수집 권한을 한 번에 명시해야 한다. 이번 Root 결정 요청 승인은 제품 실행·owner 계약 변경·새 TASK 생성·후속 메시지 권한을 포함하지 않는다.
+
+추가 유료 GPT API·다른 Agent 연락·실 Auth/DB·제품 배포는 모두 0이다. Codex 기존 세션의 모델 사용량/청구액은 별도 실측하지 않아 UNKNOWN이며 GPT API 0회를 전체 모델 비용 $0으로 바꾸지 않는다. 기존 Terra ACTION_QUALITY UNKNOWN/ADVICE_UNVERIFIED, T-0051 HOLD는 유지한다. 이번 요청의 **공식 결정 회수·정본 대조는 완료**했지만 **초기 실제 제품 개발 E2E는 아직 BLOCKED**다.
+
 ## Root 단일 결정 요청 — 새 승인 적용 (2026-11-07)
 
 사용자는 기준 `aa6e67273`의 요청 `9dc67bd6-6307-4952-a7c9-7acee9798f2b`와 정확한 정규 VUDA 경로의 한정 정책 보완을 새로 명시 승인했다. 승인 확인 시각을 `2026-11-07T08:49:20Z`, 고정 만료를 `2026-11-07T12:49:20Z`로 기록한다. Root 1건·재전송 0·다른 Agent 메시지 0·GPT 0·제품 착수 0·Auth/DB 0 범위다. 아래 고정 제안 JSON의 PENDING 표기는 당시 원문으로 보존하며, 이 승인으로 과거 위임을 부활시키지 않는다.
