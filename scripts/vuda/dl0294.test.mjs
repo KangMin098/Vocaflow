@@ -7,6 +7,7 @@ import path from 'node:path'
 import { createStore } from './store.mjs'
 import { DatabaseSync } from 'node:sqlite'
 import { createCodexTransport } from './codex.mjs'
+import { createCore } from './core.mjs'
 import { correlateHistory, messageDigest, createLocalHistory } from './history.mjs'
 import { verifyIdeIdentity, createRootContinuation, assertRootCoordination, fixedProposal, PROFILE } from './dl0294.mjs'
 import { ROOT_THREAD, REQUEST_ID, CONTRACT_DIGEST, MESSAGE_HASH, APPROVED_AT, EXPIRES, HOST_EXE, STATE, REPO,
@@ -168,4 +169,14 @@ test('existing independent verifier catches a Root claim conflicting with canoni
   const result = await f.create(() => ({ at: f.now(), head: 'a'.repeat(40), sources: ['VFC', 'Git'], tasks: [{ id: 'T-0051', status: 'READY' }] })).collect()
   assert.equal(result.state, 'CONTRADICTED'); assert.equal(result.verification.productAcceptance, 'UNVERIFIED')
   assert.equal(result.verification.claims.facts[0].vfcState, 'CONTRADICTED')
+})
+
+test('ordinary chat polling never adopts or rewrites the separately authorized Root request', async t => {
+  const f = await fixture(t); await f.create().activate(); await f.create().send(); await f.create().collect()
+  const before = JSON.stringify(f.store.read().commands)
+  let observations = 0
+  const core = createCore({ store: f.store, now: f.now, evidence: () => ({ tasks: [], sources: ['VFC', 'Git'], head: 'a'.repeat(40) }),
+    transport: { observe() { observations++; throw Error('wrong transport') } } })
+  await core.poll({ principal: 'local:kille', channel: 'local', role: 'approver' })
+  assert.equal(observations, 0); assert.equal(JSON.stringify(f.store.read().commands), before)
 })

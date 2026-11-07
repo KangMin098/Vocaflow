@@ -96,6 +96,9 @@ export function createRootContinuation({ store, transport, now, authority = read
     const s = store.read(), c = s.commands.find(c => c.id === REQUEST_ID)
     return { requestId: REQUEST_ID, grant: s.dl0294?.status || 'NOT_ACTIVE', expires: EXPIRES, messagesUsed: s.dl0294?.reservations?.length || 0,
       state: c?.state || 'NOT_SENT', sendAttempts: c?.sendAttempts || 0, ack: !!c?.observation?.ack, received: !!c?.observation?.received,
+      sentAt: c?.sentAt || null, observedAt: c?.observedAt || null, queueReceipt: c?.queueReceipt || null,
+      receiptEvidence: c?.observation ? { source: c.observation.source, received: c.observation.received, ack: c.observation.ack,
+        compatibility: c.observation.compatibility, officialApi: c.observation.officialApi } : null,
       existingDelegationsDigest: hash((s.workPackages || []).map(p => ({ id: p.id, delegation: p.delegation, executionDelegation: p.executionDelegation }))),
       result: c?.observation?.result?.value || null, verification: c?.verification || null, reason: c?.reason || null }
   }
@@ -116,7 +119,8 @@ export function createRootContinuation({ store, transport, now, authority = read
       const a = authority(), b = transport.inspect()
       const command = { id: REQUEST_ID, requestId: REQUEST_ID, intent: 'root_coordination', principal, target: ROOT_THREAD,
         message: a.message, messageHash: MESSAGE_HASH, bindingContract: b.contract,
-        approval: { status: 'APPROVED', scope: 'DL0294_ROOT_COORDINATION', digest: CONTRACT_DIGEST, expires: EXPIRES }, state: 'DISPATCHING', sendAttempts: 0 }
+        approval: { status: 'APPROVED', scope: 'DL0294_ROOT_COORDINATION', digest: CONTRACT_DIGEST, expires: EXPIRES }, state: 'DISPATCHING', sendAttempts: 0,
+        history: [{ state: 'DISPATCHING', at: now() }] }
       // Probe is read-only, never resume; persisted DISPATCHING prevents concurrent/restart retransmission.
       await transport.probe({ session: ROOT_THREAD, agent: 'codex', processLive: true })
       store.update(s => { check(!s.commands.some(c => c.id === REQUEST_ID), 'DUPLICATE_SEND_BLOCKED'); assertRootCoordination(s, command, now(), authority(), transport.inspect()); s.commands.push(command) })

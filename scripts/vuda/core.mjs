@@ -538,7 +538,7 @@ export function createCore({ store, evidence, now, transport = null, interpreter
       let snapshot = await evidence()
       const observations = new Map()
       if (transport?.observe) {
-          for (const command of store.read().commands.filter(c => c.principal === actor.principal && (!commandId || c.id === commandId) && !(c.intent === 'historical_ping' && c.state === 'ACKED') && ['DISPATCHING', 'QUEUED_REMOTE', 'DELIVERED', 'ACKED', 'STARTED', 'VERIFIED', 'UNKNOWN', 'TIMED_OUT'].includes(c.state))) {
+          for (const command of store.read().commands.filter(c => c.intent !== 'root_coordination' && c.principal === actor.principal && (!commandId || c.id === commandId) && !(c.intent === 'historical_ping' && c.state === 'ACKED') && ['DISPATCHING', 'QUEUED_REMOTE', 'DELIVERED', 'ACKED', 'STARTED', 'VERIFIED', 'UNKNOWN', 'TIMED_OUT'].includes(c.state))) {
           try {
               if (['lead_status', 'task_handoff'].includes(command.intent) && transport.inspect().contract !== command.bindingContract) throw failure('LEAD_BINDING_CHANGED')
             observations.set(command.id, await transport.observe(command))
@@ -547,7 +547,7 @@ export function createCore({ store, evidence, now, transport = null, interpreter
       }
       if (observations.size) snapshot = await evidence()
       return store.update(state => {
-          for (const command of state.commands.filter(c => c.principal === actor.principal && (!commandId || c.id === commandId))) {
+          for (const command of state.commands.filter(c => c.intent !== 'root_coordination' && c.principal === actor.principal && (!commandId || c.id === commandId))) {
           const task = snapshot.tasks.find(t => t.id === command.task)
           const observed = observations.get(command.id)
           if (command.requestId) {

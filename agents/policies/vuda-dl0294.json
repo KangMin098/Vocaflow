@@ -19,7 +19,7 @@
   "securityRegression": {
     "passed": true,
     "securityTests": 138,
-    "vudaTests": 209,
+    "vudaTests": 210,
     "configurationChecks": 13
   },
   "files": [
@@ -85,7 +85,7 @@
     },
     {
       "file": "D:/workspace/Vocaflow-main-serving/scripts/vuda/core.mjs",
-      "sha256": "c04acec31dc8f762c6aded90523f560c5d15e0a0e3b669f6eeee24b027426498"
+      "sha256": "c5802edcb11408084861648c4878444be4e6579234a0055a8193783ab0a3ad0e"
     },
     {
       "file": "D:/workspace/Vocaflow-main-serving/scripts/vuda/delegate.mjs",
@@ -93,7 +93,7 @@
     },
     {
       "file": "D:/workspace/Vocaflow-main-serving/scripts/vuda/dl0294.mjs",
-      "sha256": "42a4913450ecd202d53f0b5c7505eace44e74902caa7a4d7cbfaee92e75a27b1"
+      "sha256": "0c1581755053f92a1d0d8f13fe4e43e14378be38a7f1e13c71850b6f56693fff"
     },
     {
       "file": "D:/workspace/Vocaflow-main-serving/scripts/vuda/evidence.mjs",
