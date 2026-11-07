@@ -1,4 +1,5 @@
 # CHANGELOG
+- fix(csat): integrate accepted map read-failure retry with preserved selection/return context; repair four offline NODE_ENV fixtures without weakening type or approval gates.
 - feat(vuda): bind one approved Root product-scope decision to audited canonical-state delivery and collection, preserving closed grants and all product execution boundaries.
 - fix(vuda): reject known ineligible UI accounts before Auth or task start, aggregate evidence-bound prerequisites, and preserve T-0051 HOLD with existing admin candidates and unresolved RPC/data authority.
 - fix(vuda): align UI writer checks with official VFC transitions, complete bounded Root continuation and preserve the verified non-admin account blocker without accepting unrun UI or reopening authority.

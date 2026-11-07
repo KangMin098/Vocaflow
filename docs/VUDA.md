@@ -1,6 +1,21 @@
 <!-- docs/VUDA.md -->
 # VUDA local delegate
 
+## T-0530 실제 수용·T-0529 로컬 통합 결과 (2026-11-07)
+
+승인된 신규 fixture 보완은 `apps/web/tests/e2e/scriptquiz-evidence.dev.spec.ts`의 기존 환경 객체 4곳에 `NODE_ENV: 'test'`를 추가한 것뿐이다. main의 기존 오류는 TS2741 1곳·TS2345 3곳이며 Next의 `ProcessEnv.NODE_ENV` 필수 선언과 충돌했다. T-0529 제품 변경의 원인이 아니었다. 기존 Root는 DL-0303으로 한정 배정을 기록했고 기존 Child가 T-0530 run 1을 실제 수행했다. 원래 T-0193/T-0195 owner와 계약은 바꾸지 않았다.
+
+- T-0530 보완 커밋: `0ea352257221937c2afc60a8a9b95dc8b0582f18`. Root 독립 APPROVE 후 VFC COMPLETED (`2026-11-07T10:47:43.001Z`). [독립 리뷰](D:/workspace/Vocaflow-AI-Control/verification/reviews/T-0530-0ea352257.root-review.json)의 SHA-256은 `98ce19dde43504e801ec450eb26afb52daa5e38294d5389c42f17ceb4fdd1975`다.
+- 로컬 main 통합: `628b2e461479bd54052548937224c83fc7d29439`. 원래 제품 커밋 `775ee4f0c6af832cabb8af08baf84aec2548a2c7`과 보완 커밋 모두 실제 조상임을 확인했다. 원래 T-0529 COMPLETED/run 1·검증 SHA·브랜치·제품 3파일 blob·기존 증거를 보존했다.
+- 실제 검사: 보완 SHA의 web/scripts 전체 타입·fixture lint·기존 오프라인 7건 PASS. 중앙 통합 검사도 타입·lint·관련 17건 PASS/0 FAIL/0 SKIP. 통합 main에서 `pnpm --filter web typecheck`(web와 scripts)를 추가 실행해 exit 0을 확인했다. 기존 Chromium 1280/1440 UI 10항목은 원래 실행 증거를 재사용했고, 입력 14개·스크린샷 13개 해시를 대조했다. 새 UI 실행으로 기록하지 않았다.
+- VUDA 한정 전달 보완 회귀: 317/317, 보안·정책 138/138, 설정 13/13 PASS. Root 실제 수신·ACK·RESULT를 Request ID와 UUID로 연결했다. 이번 승인 이후 Root 전송 1건, 기존 Child 작업 지시 1건, 재전송 0회, 추가 사용자 지시·승인·수동 복사 전달 0회, 유료 API 0회/$0다.
+
+중앙 `local-integrate --task T-0530`의 **검사는 모두 PASS**했으나 오래된 타 owner의 `local/integration` 보존 조건으로 전체 명령은 exit 1이었다. 원래 실패 기록을 그대로 보존했다. 중앙 코드가 명시한 `main_worktree exact-task` 후속 경로를 독립 검토한 뒤, 현재 main writer가 기존 `localMerge`의 잠금·경로·index·미추적 보호를 사용했다. 잠금 전후 같은 TASK·승인·Root 신원·리뷰·정적 게이트·검사 해시를 다시 대조했다. 기존 integration ref를 이동하거나 게이트를 수정하지 않았다. 첫 병합은 Git 작성자 설정 누락으로 ref/index 변경 없이 중단됐고, 이 작업의 기존 작성자 정보를 임시 로컬 설정한 뒤 복구했다. 두 설정 키는 원래 부재 상태로 복원했다. 최종 [정확 TASK 통합 기록](D:/workspace/Vocaflow-AI-Control/verification/local/integrate-exact-task--T-0530--0ea352257221-completed.json)의 SHA-256은 `2a7796a7b73dedd0d9e1276d9d735d113bab6a9911f86f5078a89d9091fa16eb`다. 해당 시점 main의 독립 미추적 451개 경로를 보존했다.
+
+Root 원문은 통합 **전**의 `INTEGRATION_BLOCKED` 답변이다. 원문 digest `829f9cc4f40254c2e47ef7ae74b8433f941e0a2a0bdcff38890d3e1b9d9ba647`를 유지하며, 이후 writer의 실제 통합을 Root가 보고한 것으로 변경하지 않았다. 통합 후 재시작 수집은 같은 원문을 복구했지만 현재 main과 과거 `MAIN_NOT_INTEGRATED`를 비교해 기존 수집 상태를 `CONTRADICTED`로 남겼다. 이 시간 차이와 일반 수집기의 `productAcceptance=UNVERIFIED`는 보존하며, 별도 통합 증거를 근거로 실제 제품 수용·main 포함만 독립 확인했다. 기록을 VERIFIED로 강제 승격하지 않았다.
+
+한정 요청은 REVOKED로 종료하고 이 요청의 정책도 disabled로 복구했다. 기존 종료된 위임·일반 `.vocaflow`/DB 티켓 보호는 유지한다. T-0051 HOLD와 T-0020 잔여 Claude 조건은 그대로이며 후속 작업 착수 권한은 없다. 이번 제품 구현·보완·독립 수용·로컬 통합 Work Package는 완료했지만, 과거 응답과 후속 writer 결과의 자동 정합화·다음 제품 업무의 연속 자동 실행까지 입증한 것은 아니다. VUDA 초기 전체 목표는 PARTIAL로 남긴다.
+
 ## T-0530 한정 실행 승인 기록 (2026-11-07)
 
 사용자가 기준 `92413873c`, 계약 digest `6bbf2a78019e16a2325194b8cfdfcdcc184f81121ab7ce36f92e5abe2638bc13`의 공식 배정·단일 ScriptQuiz 파일 4곳 보완·검증·독립 수용·로컬 통합을 승인했다. 원본 제안의 PENDING은 작성 당시 상태로 해시 보존한다. 사용자 승인 시각의 서버 타임스탬프가 없으므로 승인 전 기준 커밋 시각 `2026-11-07T10:34:43Z`부터 `14:34:43Z`까지 보수적으로 제한한다. 실제 승인 후 4시간보다 일찍 중단하는 한도다.
