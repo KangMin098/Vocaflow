@@ -1,6 +1,12 @@
 <!-- docs/VUDA.md -->
 # VUDA local delegate
 
+## T-0051 재실행 승인 적용 (2026-11-07)
+
+사용자는 기준 `b9e0d848e`의 요청 `4a545fbf-a921-4469-8875-568332624597`, digest `886615b09cd82829e6bf4f5cf73feff8933af2952bc103f2c66b5afe5298611f`를 이 대화에서 명시 승인했다. 보수적 승인 처리 시작은 `2026-11-07T07:47:12Z`, 고정 만료는 `2026-11-07T11:47:12Z`이다. 아래 원문·제안 status는 고정 증거로 유지하며 실제 상태는 **별도** `t0051UiRecheck`에 기록한다. Root 최대 2건·재전송 0·새 Auth refresh 최대 1·GPT $0 등 승인된 한도만 적용한다.
+
+기존 `t0051UiAcceptance`·DL-0294 grant와 manifest는 종료/비활성을 유지한다. 새 `cli.mjs t0051-ui-recheck <activate|dispatch|collect|close> C:/Users/kille/.vocaflow/vuda/state.json`과 `agents/policies/vuda-t0051-recheck.json`만 정확한 코드 pin·독립 검토·보안 회귀·정식 guard 검증 후에 활성화한다. 기존 controller·원자적 예약·Root 신원 검증·수집 기능을 재사용하며 V2·일반 DB 티켓 권한을 열지 않는다. 새 최초 메시지는 아래 승인된 원문 그대로다. frozen helper SHA는 기준 커밋의 blob과 대조하고, 실제 적용 helper는 새 manifest의 검토된 hash로 고정한다.
+
 ## T-0051 재실행 사전 검증 및 단일 승인 패키지 (2026-11-07)
 
 현재 지시는 로컬 수정·오프라인 검증만 허용한다. 아래 새 요청은 **PREPARED_NOT_AUTHORIZED**다. 이전 요청 `6911cc26-c073-4dd2-ba70-a5637a9d76c2`·grant·정책 예외는 종료 상태를 유지한다. DL-0297 HOLD, T-0051 REVIEW, 실제 UI 10항목 NOT_RUN도 유지한다.

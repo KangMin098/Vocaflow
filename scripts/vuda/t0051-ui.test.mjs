@@ -9,28 +9,32 @@ import { createCodexTransport } from './codex.mjs'
 import { createRootContinuation } from './dl0294.mjs'
 import { correlateHistory, messageDigest } from './history.mjs'
 import { uiProposal, assertUiCoordination, UI_PROFILE, profileReadContract, assertProfileRead, readUiProfile, withUiWriter, inspectUiPreparation } from './t0051-ui.mjs'
-import { ROOT_THREAD, REQUEST_ID, DIGEST, APPROVED_AT, EXPIRES, SCOPE, STATE_KEY, PIN_FILES, commandFor, verifyT0051UiPolicy } from '../../agents/scripts/vuda-t0051-ui-policy.mjs'
+import { ROOT_THREAD, REQUEST_ID, DIGEST, APPROVED_AT, EXPIRES, SCOPE, STATE_KEY, PIN_FILES, commandFor, verifyT0051UiPolicy, UI_SCOPE, UI_RECHECK } from '../../agents/scripts/vuda-t0051-ui-policy.mjs'
 
-async function fixture(t, uncertain = false) {
+async function fixture(t, uncertain = false, scope = UI_SCOPE) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'vuda-ui-')); t.after(() => fs.rmSync(dir, { recursive: true, force: true }))
   const store = createStore(dir), old = { status: 'REVOKED', digest: 'closed-original', revokedAt: '2026-11-07T06:30:00Z' }
   store.update(s => { s.dl0294 = old; s.workPackages = [{ delegation: { status: 'ACTIVE', digest: 'V1' }, executionDelegation: { status: 'PENDING', digest: 'V2' } }] })
-  const proposal = uiProposal(fs.readFileSync(new URL('../../docs/VUDA.md', import.meta.url), 'utf8'))
+  if (scope === UI_RECHECK) store.update(s => { s[STATE_KEY] = { status: 'REVOKED', digest: DIGEST } })
+  const proposal = uiProposal(fs.readFileSync(new URL('../../docs/VUDA.md', import.meta.url), 'utf8'), scope)
   const authority = { ...proposal, decisionHash: 'DL0294-and-HOLD0295', taskContracts: { 'T-0051': 'existing-contract' }, tasks: [] }
   const binding = { session: ROOT_THREAD, contract: 'exact-existing-IDE-root', codeHome: 'D:/cx' }
-  let at = '2026-11-07T07:20:00Z', sends = 0
+  let at = new Date(Date.parse(scope.approvedAt) + 600000).toISOString(), sends = 0
   const now = () => at
   const transport = await createCodexTransport({ controlRoot: 'D:/workspace/Vocaflow-AI-Control', repoRoot: dir, executable: 'MOCK', store, now,
-    binding: { inspect: () => binding }, targetConfig: { sessionId: ROOT_THREAD }, rootApprovalScope: SCOPE,
-    authorizeRoot: (s, c, time, opts) => assertUiCoordination(s, c, time, authority, binding, opts),
+    binding: { inspect: () => binding }, targetConfig: { sessionId: ROOT_THREAD }, rootApprovalScope: scope.scope,
+    authorizeRoot: (s, c, time, opts) => assertUiCoordination(s, c, time, authority, binding, opts, scope),
     rpcFactory: () => ({ initialize: async () => {}, close() {}, request: async () => ({ data: [] }) }),
     run: (_exe, args) => { sends++; assert.deepEqual(args, ['queue', '--thread', ROOT_THREAD, '--message', proposal.message]); if (uncertain) throw Error('MOCK timeout'); return `Queued message aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee for thread ${ROOT_THREAD}` } })
   transport.observe = async c => correlateHistory(c, c.sentAt ? [
     { turnId: 'turn', ordinal: 1, item: { id: 'u', type: 'userMessage', content: [{ type: 'text', text: c.message }] } },
-    { turnId: 'turn', ordinal: 2, item: { id: 'a', type: 'agentMessage', text: JSON.stringify({ request_id: REQUEST_ID, lead_uuid: ROOT_THREAD, status: 'ACK' }) } },
-    { turnId: 'turn', ordinal: 3, item: { id: 'r', type: 'agentMessage', text: JSON.stringify({ request_id: REQUEST_ID, lead_uuid: ROOT_THREAD, status: 'RESULT', summary: 'MOCK UI remains NOT_RUN; Auth unavailable', facts: [{ task_id: 'T-0051', status: 'REVIEW' }], unknown: ['No actual UI acceptance'] }, null, 2) } },
+    { turnId: 'turn', ordinal: 2, item: { id: 'a', type: 'agentMessage', text: JSON.stringify({ request_id: scope.requestId, lead_uuid: ROOT_THREAD, status: 'ACK' }) } },
+    { turnId: 'turn', ordinal: 3, item: { id: 'r', type: 'agentMessage', text: JSON.stringify({ request_id: scope.requestId, lead_uuid: ROOT_THREAD, status: 'RESULT', summary: 'MOCK UI remains NOT_RUN; Auth unavailable', facts: [{ task_id: 'T-0051', status: 'REVIEW' }], unknown: ['No actual UI acceptance'] }, null, 2) } },
   ] : [], 'MOCK')
-  const create = () => createRootContinuation({ store, transport, now, authority: () => authority, profile: UI_PROFILE })
+  const profile = scope === UI_SCOPE ? UI_PROFILE : { requestId: scope.requestId, digest: scope.digest, messageHash: scope.messageHash,
+    approvedAt: scope.approvedAt, expires: scope.expires, stateKey: scope.stateKey, approvalScope: scope.scope,
+    authorize: (s, c, time, a, b, opts) => assertUiCoordination(s, c, time, a, b, opts, scope) }
+  const create = () => createRootContinuation({ store, transport, now, authority: () => authority, profile })
   return { store, create, authority, binding, old, dir, now, sends: () => sends, setTime: value => { at = value } }
 }
 test('fresh UI grant sends exact approved request once and cannot reactivate/change closed DL0294 or V1/V2', async t => {
@@ -65,11 +69,12 @@ test('UI missing authorization or failed persistence cannot queue; collecting pr
   await f.create().send(); const r = await f.create().collect(); assert.equal(r.verification.productAcceptance, 'UNVERIFIED')
   await f.create().revoke(); await assert.rejects(f.create().collect()); assert.deepEqual(f.store.read().dl0294, f.old)
 })
-function policyFixture() {
-  const manifest = { enabled: true, root: ROOT_THREAD, digest: DIGEST, approvedAt: APPROVED_AT, expires: EXPIRES,
+function policyFixture(profile = UI_SCOPE) {
+  const manifest = { enabled: true, root: ROOT_THREAD, digest: profile.digest, approvedAt: profile.approvedAt, expires: profile.expires,
+    requestId: profile.requestId, scope: profile.scope,
     independentReview: { passed: true }, securityRegression: { passed: true }, files: PIN_FILES.map(file => ({ file, sha256: messageDigest('reviewed') })) }
   const io = { existsSync: () => true, realpathSync: f => f, lstatSync: () => ({ isSymbolicLink: () => false }), readFileSync: () => Buffer.from('reviewed') }
-  return { manifest, io, env: {}, at: '2026-11-07T07:20:00Z' }
+  return { manifest, io, env: {}, at: new Date(Date.parse(profile.approvedAt) + 600000).toISOString(), profile }
 }
 test('new exact UI policy accepts only its four commands, rejecting old scope/extra args/chains/preloads/tickets', () => {
   const f = policyFixture()
@@ -193,4 +198,32 @@ test('sanitized profile error survives the existing atomic store restart without
   createStore(dir).update(s => { s.uiReadDiagnostic = r })
   assert.deepEqual(createStore(dir).read().uiReadDiagnostic, r)
   assert.equal(fs.readFileSync(path.join(dir, 'state.json'), 'utf8').includes(mockSubject), false)
+})
+
+test('fresh recheck grant dispatches once, collects after restart and leaves both closed scopes unchanged', async t => {
+  const f = await fixture(t, false, UI_RECHECK)
+  const old = JSON.stringify({ dl0294: f.store.read().dl0294, ui: f.store.read()[STATE_KEY] })
+  await f.create().activate(); await f.create().send(); const r = await f.create().collect()
+  assert.equal(r.requestId, UI_RECHECK.requestId); assert.equal(r.ack, true); assert.equal(f.sends(), 1)
+  assert.equal(r.verification.productAcceptance, 'UNVERIFIED')
+  await assert.rejects(f.create().send(), { code: 'DUPLICATE_SEND_BLOCKED' })
+  assert.equal(JSON.stringify({ dl0294: f.store.read().dl0294, ui: f.store.read()[STATE_KEY] }), old)
+  await f.create().revoke(); await assert.rejects(f.create().collect())
+})
+test('fresh recheck cannot reuse an active previous UI grant, changed contract or completed task', async t => {
+  for (const kind of ['oldActive', 'contract', 'completed']) {
+    const f = await fixture(t, false, UI_RECHECK); await f.create().activate()
+    if (kind === 'oldActive') f.store.update(s => { s[STATE_KEY].status = 'ACTIVE' })
+    if (kind === 'contract') f.authority.decisionHash = 'changed'
+    if (kind === 'completed') f.authority.tasks = [{ id: 'T-0051', state: 'COMPLETED' }]
+    await assert.rejects(f.create().send()); assert.equal(f.sends(), 0)
+  }
+})
+test('fresh recheck policy is exact, separately expired/revocable and cannot authorize the old command', () => {
+  const f = policyFixture(UI_RECHECK)
+  for (const a of ['activate', 'dispatch', 'collect', 'close']) assert.equal(verifyT0051UiPolicy(commandFor(a, UI_RECHECK), f.manifest, f), true)
+  assert.equal(verifyT0051UiPolicy(commandFor('dispatch'), f.manifest, f), false)
+  f.at = UI_RECHECK.expires; assert.equal(verifyT0051UiPolicy(commandFor('dispatch', UI_RECHECK), f.manifest, f), false)
+  f.at = UI_RECHECK.approvedAt; f.manifest.enabled = false
+  assert.equal(verifyT0051UiPolicy(commandFor('dispatch', UI_RECHECK), f.manifest, f), false)
 })

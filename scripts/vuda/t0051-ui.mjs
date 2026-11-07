@@ -14,24 +14,24 @@ import { createCodexTransport } from './codex.mjs'
 import { PROFILE, verifyIdeIdentity, createRootContinuation } from './dl0294.mjs'
 import { CONTROL, QUEUE_EXE, canonical } from '../../agents/scripts/vuda-dl0294-policy.mjs'
 import { ROOT_THREAD, REPO, STATE, REQUEST_ID, DIGEST, MESSAGE_HASH, APPROVED_AT, EXPIRES, SCOPE, STATE_KEY,
-  MANIFEST, ACTIONS, commandFor, scopeTime, verifyT0051UiPolicy } from '../../agents/scripts/vuda-t0051-ui-policy.mjs'
+  MANIFEST, ACTIONS, commandFor, scopeTime, verifyT0051UiPolicy, UI_SCOPE, UI_RECHECK } from '../../agents/scripts/vuda-t0051-ui-policy.mjs'
 
 const check = (value, code) => { if (!value) throw failure(code) }
 const json = file => JSON.parse(fs.readFileSync(file, 'utf8').replace(/^\uFEFF/, ''))
 const norm = p => path.resolve(p).replaceAll('\\', '/').toLowerCase()
-export function uiProposal(doc) {
-  const section = doc.replaceAll('\r\n', '\n').split('## T-0051 최종 PC UI 수용 — 새 한정 승인안 (2026-11-07)')[1]?.split('\n## ')[0]
+export function uiProposal(doc, profile = UI_SCOPE) {
+  const section = doc.replaceAll('\r\n', '\n').split(`## ${profile.proposalSection}`)[1]?.split('\n## ')[0]
   const terms = JSON.parse(section?.match(/```json\n([\s\S]*?)\n```/)?.[1] || 'null')
   const message = section?.match(/```text\n([\s\S]*?)\n```/)?.[1]
-  check(hash(terms) === DIGEST && messageDigest(message || '') === MESSAGE_HASH, 'UI_PROPOSAL_CHANGED')
+  check(hash(terms) === profile.digest && messageDigest(message || '') === profile.messageHash, 'UI_PROPOSAL_CHANGED')
   return { terms, message }
 }
-export function readUiAuthority() {
-  const proposal = uiProposal(fs.readFileSync(`${REPO}/docs/VUDA.md`, 'utf8'))
+export function readUiAuthority(profile = UI_SCOPE) {
+  const proposal = uiProposal(fs.readFileSync(`${REPO}/docs/VUDA.md`, 'utf8'), profile)
   const { terms } = proposal
   const decisions = json(`${CONTROL}/state/DECISION_LOG.json`).entries
   const approval = decisions.find(d => d.decision_id === 'DL-0294')
-  const hold = decisions.find(d => d.decision_id === 'DL-0295')
+  const hold = decisions.find(d => d.decision_id === profile.holdDecision)
   check(approval?.status === 'APPROVED' && approval.approved_by === 'user' && hold?.kind === 'scoped_independent_review', 'UI_DECISION_CHANGED')
   const owners = json(`${CONTROL}/state/OWNERSHIP_REGISTRY.json`).owners
   const actor = owners[terms.owner]?.current_session
@@ -39,31 +39,35 @@ export function readUiAuthority() {
   check(canonical(terms.worktree) && fs.statSync(terms.worktree).isDirectory(), 'UI_WORKSPACE_UNAVAILABLE')
   check(canonical(terms.authSource) && messageDigest(fs.readFileSync(terms.authSource)) === terms.authSourceSha256, 'UI_AUTH_SOURCE_CHANGED')
   const git = args => execFileSync('C:/Program Files/Git/cmd/git.exe', ['--no-pager', '-C', REPO, ...args], { encoding: 'utf8', timeout: 10000, windowsHide: true }).trim()
+  if (profile === UI_RECHECK) check(messageDigest(git(['show', 'b9e0d848e9707fe494d4fa64e41e571fdcf39203:scripts/vuda/t0051-ui.mjs']) + '\n') === terms.helperSha256, 'UI_BASE_HELPER_CHANGED')
   for (const [p, sha] of Object.entries(terms.productInputs)) check(git(['rev-parse', `HEAD:${p}`]) === sha && git(['rev-parse', `${terms.sourceHead}:${p}`]) === sha, 'UI_PRODUCT_INPUT_CHANGED')
   const task = json(`${CONTROL}/state/TASK_QUEUE.json`).tasks.find(t => t.task_id === 'T-0051')
-  check(task?.owner_id === terms.owner && task.status === 'REVIEW' && task.ui_gate === true && task.db_scope?.mode === 'none', 'UI_TASK_CONTRACT_CHANGED')
+  check(task?.owner_id === terms.owner && ['REVIEW', 'RUNNING', 'COMPLETED'].includes(task.status) && task.ui_gate === true && task.db_scope?.mode === 'none', 'UI_TASK_CONTRACT_CHANGED')
+  if (task.status === 'RUNNING') check(task.run?.session_id === terms.actor && task.run?.pid === actor.pid, 'UI_ACTIVE_ACTOR_CHANGED')
   return { ...proposal, decisionHash: hash([approval, hold]), taskContracts: { 'T-0051': contractForTask(task) }, tasks: [{ id: task.task_id, state: task.status, run: task.run }] }
 }
-export function assertUiCoordination(state, command, at, authority, binding, { reserve = false } = {}) {
-  const grant = state[STATE_KEY]
+export function assertUiCoordination(state, command, at, authority, binding, { reserve = false } = {}, profile = UI_SCOPE) {
+  const grant = state[profile.stateKey]
   check(state.dl0294?.status !== 'ACTIVE', 'CLOSED_LEGACY_SCOPE_REQUIRED')
-  check(scopeTime(at) && grant?.status === 'ACTIVE' && !grant.revokedAt && grant.digest === DIGEST && grant.approvedAt === APPROVED_AT && grant.expires === EXPIRES &&
+  if (profile === UI_RECHECK) check(state[STATE_KEY]?.status !== 'ACTIVE', 'CLOSED_LEGACY_SCOPE_REQUIRED')
+  check(scopeTime(at, profile) && grant?.status === 'ACTIVE' && !grant.revokedAt && grant.digest === profile.digest && grant.approvedAt === profile.approvedAt && grant.expires === profile.expires &&
     grant.root === ROOT_THREAD && grant.principal === command.principal, 'UI_GRANT_INACTIVE')
-  check(command.intent === 'root_coordination' && command.id === REQUEST_ID && command.requestId === REQUEST_ID && command.target === ROOT_THREAD &&
-    command.message === authority.message && command.messageHash === MESSAGE_HASH && command.approval?.scope === SCOPE && command.approval?.digest === DIGEST &&
+  check(command.intent === 'root_coordination' && command.id === profile.requestId && command.requestId === profile.requestId && command.target === ROOT_THREAD &&
+    command.message === authority.message && command.messageHash === profile.messageHash && command.approval?.scope === profile.scope && command.approval?.digest === profile.digest &&
     command.bindingContract === binding.contract && grant.bindingContract === binding.contract, 'UI_COMMAND_CHANGED')
   check(grant.decisionHash === authority.decisionHash && hash(grant.taskContracts) === hash(authority.taskContracts), 'UI_CONTRACT_CHANGED')
-  check(Array.isArray(grant.reservations) && grant.reservations.length < 2 && !grant.reservations.some(r => r.requestId === REQUEST_ID) && !command.sendAttempts, 'DUPLICATE_SEND_BLOCKED')
-  if (reserve) grant.reservations.push({ requestId: REQUEST_ID, messageHash: MESSAGE_HASH, at, state: 'RESERVED_BEFORE_SEND' })
+  check(!authority.tasks.length || authority.tasks[0].state === 'REVIEW', 'UI_ALREADY_RUNNING_OR_COMPLETED')
+  check(Array.isArray(grant.reservations) && grant.reservations.length < 2 && !grant.reservations.some(r => r.requestId === profile.requestId) && !command.sendAttempts, 'DUPLICATE_SEND_BLOCKED')
+  if (reserve) grant.reservations.push({ requestId: profile.requestId, messageHash: profile.messageHash, at, state: 'RESERVED_BEFORE_SEND' })
 }
 export const UI_PROFILE = { requestId: REQUEST_ID, digest: DIGEST, messageHash: MESSAGE_HASH, approvedAt: APPROVED_AT, expires: EXPIRES,
   stateKey: STATE_KEY, approvalScope: SCOPE, authorize: assertUiCoordination }
-export async function runT0051Ui({ words, now }) {
+export async function runT0051Ui({ words, now, scope = UI_SCOPE }) {
   // No protected state, credentials, network, app or browser access in this mode.
   if (words.length === 1 && words[0] === 'preflight') return inspectUiPreparation()
   check(words.length === 2 && ACTIONS.includes(words[0]) && words[1] === STATE && os.userInfo().username === 'kille', 'UI_ARGUMENTS_INVALID')
   const [action] = words
-  const policy = () => check(verifyT0051UiPolicy(commandFor(action), json(MANIFEST), { at: now() }), 'UI_POLICY_UNVERIFIED')
+  const policy = () => check(verifyT0051UiPolicy(commandFor(action, scope), json(scope.manifest), { at: now(), profile: scope }), 'UI_POLICY_UNVERIFIED')
   policy()
   const base = createStore(path.dirname(STATE))
   const store = { read() { policy(); return base.read() }, update(fn) { policy(); return base.update(fn) } }
@@ -71,9 +75,11 @@ export async function runT0051Ui({ words, now }) {
   const targetConfig = { ownerId: 'independent-review', sessionId: ROOT_THREAD, codeHome: 'D:/cx' }
   const localHistory = await createLocalHistory({ codeHome: 'D:/cx', compatibilityProfile: PROFILE })
   const transport = await createCodexTransport({ controlRoot: CONTROL, repoRoot: REPO, executable: QUEUE_EXE, binding, targetConfig, localHistory, store, now,
-    rootApprovalScope: SCOPE, authorizeRoot: (s, c, at, opts) => { policy(); assertUiCoordination(s, c, at, readUiAuthority(), binding.inspect(targetConfig), opts) } })
+    rootApprovalScope: scope.scope, authorizeRoot: (s, c, at, opts) => { policy(); assertUiCoordination(s, c, at, readUiAuthority(scope), binding.inspect(targetConfig), opts, scope) } })
   const collectEvidence = createEvidence({ controlRoot: CONTROL, repoRoot: REPO, now, gitExecutable: 'C:/Program Files/Git/cmd/git.exe' })
-  const controller = createRootContinuation({ store, transport, now, authority: readUiAuthority, collectEvidence, profile: UI_PROFILE })
+  const profile = { requestId: scope.requestId, digest: scope.digest, messageHash: scope.messageHash, approvedAt: scope.approvedAt, expires: scope.expires,
+    stateKey: scope.stateKey, approvalScope: scope.scope, authorize: (s, c, at, a, b, opts) => assertUiCoordination(s, c, at, a, b, opts, scope) }
+  const controller = createRootContinuation({ store, transport, now, authority: () => readUiAuthority(scope), collectEvidence, profile })
   try { return await controller[{ dispatch: 'send', close: 'revoke' }[action] || action]() } finally { transport.close() }
 }
 

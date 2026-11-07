@@ -30,10 +30,11 @@ const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../
 const controlRoot = process.env.VUDA_CONTROL_ROOT || 'D:/workspace/Vocaflow-AI-Control'
 const now = () => new Date().toISOString()
 const [mode = 'chat', ...words] = process.argv.slice(2)
-if (mode === 't0051-ui') {
+if (mode === 't0051-ui' || mode === 't0051-ui-recheck') {
   try {
     const { runT0051Ui } = await import('./t0051-ui.mjs')
-    console.log(JSON.stringify(await runT0051Ui({ words, now })))
+    const { UI_RECHECK } = await import('../../agents/scripts/vuda-t0051-ui-policy.mjs')
+    console.log(JSON.stringify(await runT0051Ui({ words, now, ...(mode === 't0051-ui-recheck' ? { scope: UI_RECHECK } : {}) })))
   } catch (error) { console.error(JSON.stringify({ error: error.code || 'T0051_UI_FAILED' })); process.exitCode = 1 }
   process.exit(process.exitCode || 0)
 }
