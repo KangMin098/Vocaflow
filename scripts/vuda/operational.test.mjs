@@ -7,7 +7,7 @@ import path from 'node:path'
 import { execFileSync } from 'node:child_process'
 import { DatabaseSync } from 'node:sqlite'
 import { createStore } from './store.mjs'
-import { createCore, leadStatusInstruction, judgeLeadAnswer, leadResponseIssues } from './core.mjs'
+import { createCore, leadStatusInstruction, judgeLeadAnswer, reconcileLeadAnswer, leadResponseIssues } from './core.mjs'
 import { createCodexTransport } from './codex.mjs'
 import { createBinding } from './binding.mjs'
 import { correlateHistory, createLocalHistory, messageDigest, readOfficialHistory } from './history.mjs'
@@ -247,11 +247,87 @@ test('answer contract separates protocol, checkpoint echoes, contradiction and i
   assert.equal(missing.state, 'ANSWERED_UNVERIFIED')
   assert.deepEqual(missing.defects, ['RESULT_MARKER_MISSING', 'INDEPENDENT_EVIDENCE_MISSING'])
   assert.equal(judgeLeadAnswer(echo, true, snapshot).state, 'ANSWERED_UNVERIFIED')
-  assert.equal(judgeLeadAnswer({ ...response, facts: [{ task_id: 'T-0001', status: 'COMPLETED' }] }, true, snapshot).state, 'CONTRADICTED')
+  assert.equal(judgeLeadAnswer({ ...response, facts: [{ task_id: 'T-0001', status: 'COMPLETED' }] }, true, snapshot, { pointVerified: true }).state, 'CONTRADICTED')
   assert.equal(judgeLeadAnswer(response, true, { ...snapshot, sources: [] }).state, 'BLOCKED')
   assert.equal(judgeLeadAnswer({ ...response, facts: [{ task_id: 'T-0001', status: 'UNKNOWN' }] }, true, snapshot).state, 'ANSWERED_UNVERIFIED')
   assert.equal(judgeLeadAnswer(response, true, snapshot).facts[0].qa, 'UNKNOWN')
   assert.equal(judgeLeadAnswer(response, true, snapshot).facts[0].productAcceptance, 'UNKNOWN')
+})
+
+function temporalFixture() {
+  const response = { summary: 'Task completed; main integration was blocked at this observation.', unknown: [], facts: [
+    { task_id: 'T-0530', status: 'COMPLETED', commit: 'b'.repeat(40) },
+    { task_id: 'T-0530', status: 'MAIN_NOT_INTEGRATED', commit: 'a'.repeat(40) }] }
+  const snapshot = { at: '2026-11-07T10:52:08Z', head: 'a'.repeat(40), sources: ['VFC', 'Git'],
+    tasks: [{ id: 'T-0530', status: 'COMPLETED', commit: 'b'.repeat(40), commitResolution: 'RESOLVED', integrated: false }] }
+  return { response, snapshot, rawDigest: messageDigest(JSON.stringify(response)) }
+}
+
+test('historical main absence names the observed HEAD, not a conflicting task product SHA', () => {
+  const f = temporalFixture(), result = reconcileLeadAnswer(f.response, true, f.snapshot, f)
+  assert.equal(result.state, 'ANSWERED_UNVERIFIED')
+  assert.equal(result.facts[1].gitIntegration, 'VERIFIED_ABSENT')
+  assert.equal(result.facts.some(f => f.contradicted), false)
+  assert.equal(result.temporal.executionAuthorized, false)
+})
+
+test('later integration gets a separate current record while original response and historical verdict stay unchanged', () => {
+  const f = temporalFixture(), first = reconcileLeadAnswer(f.response, true, f.snapshot, f), original = JSON.stringify(first)
+  const later = { ...f.snapshot, at: '2026-11-07T11:01:22Z', head: 'c'.repeat(40), tasks: [{ ...f.snapshot.tasks[0], integrated: true }] }
+  const result = reconcileLeadAnswer(f.response, true, later, { rawDigest: f.rawDigest, baseline: first.basis })
+  assert.equal(result.state, 'ANSWERED_UNVERIFIED'); assert.equal(result.temporal.state, 'STATE_ADVANCED')
+  assert.equal(result.temporal.latestFacts[0].integrated, true)
+  assert.equal(result.facts[1].gitIntegration, 'VERIFIED_ABSENT')
+  assert.equal(JSON.stringify(first), original); assert.equal(result.temporal.productAcceptance, 'UNKNOWN')
+})
+
+test('an absent baseline cannot make an old main reference contradict a newer HEAD', () => {
+  const f = temporalFixture(), latest = { ...f.snapshot, head: 'c'.repeat(40), tasks: [{ ...f.snapshot.tasks[0], integrated: true }] }
+  assert.equal(judgeLeadAnswer(f.response, true, latest).facts[1].contradicted, false)
+  assert.equal(judgeLeadAnswer({ ...f.response, facts: [{ task_id: 'T-0530', status: 'READY' }] }, true, latest).state, 'ANSWERED_UNVERIFIED')
+})
+
+test('same-point evidence of main inclusion contradicts a negative integration claim', () => {
+  const f = temporalFixture(); f.snapshot.tasks[0].integrated = true
+  assert.equal(reconcileLeadAnswer(f.response, true, f.snapshot, f).state, 'CONTRADICTED')
+})
+
+test('VFC progresses on an unchanged Git HEAD without contradicting an earlier verified READY answer', () => {
+  const f = temporalFixture(); f.response.facts = [{ task_id: 'T-0530', status: 'READY' }]
+  f.response.evidence_origin = 'independent'; f.response.evidence_refs = [`Git:${f.snapshot.head}`, 'VFC:T-0530']
+  f.rawDigest = messageDigest(JSON.stringify(f.response)); f.snapshot.tasks[0].status = 'READY'
+  const first = reconcileLeadAnswer(f.response, true, f.snapshot, f)
+  const latest = { ...f.snapshot, at: '2026-11-07T11:01:22Z', tasks: [{ ...f.snapshot.tasks[0], status: 'COMPLETED' }] }
+  const result = reconcileLeadAnswer(f.response, true, latest, { rawDigest: f.rawDigest, baseline: first.basis })
+  assert.equal(result.state, 'VERIFIED'); assert.equal(result.temporal.state, 'STATE_ADVANCED')
+  assert.equal(result.facts[0].authorityStatus, 'READY'); assert.equal(result.temporal.latestFacts[0].status, 'COMPLETED')
+  assert.equal(result.temporal.executionAuthorized, false)
+})
+
+test('authority ordering changes are not simultaneous factual conflicts', () => {
+  const f = temporalFixture(); f.response.facts.push({ task_id: 'T-0529', status: 'COMPLETED' })
+  f.snapshot.tasks.push({ ...f.snapshot.tasks[0], id: 'T-0529' }); f.rawDigest = messageDigest(JSON.stringify(f.response))
+  const first = reconcileLeadAnswer(f.response, true, f.snapshot, f)
+  const result = reconcileLeadAnswer(f.response, true, { ...f.snapshot, tasks: [...f.snapshot.tasks].reverse() }, { rawDigest: f.rawDigest, baseline: first.basis })
+  assert.equal(result.temporal.state, 'UNCHANGED'); assert.equal(result.state, 'ANSWERED_UNVERIFIED')
+})
+
+test('missing integration evidence remains UNKNOWN instead of proving historical absence', () => {
+  const f = temporalFixture(); delete f.snapshot.tasks[0].integrated
+  const result = reconcileLeadAnswer(f.response, true, f.snapshot, f)
+  assert.equal(result.facts[1].gitIntegration, 'UNKNOWN'); assert.equal(result.temporal.latestFacts[0].integrated, null)
+})
+
+for (const mode of ['raw', 'hash', 'future', 'same-time-conflict', 'missing-current-authority']) test('temporal authority fails closed: ' + mode, () => {
+  const f = temporalFixture(), first = reconcileLeadAnswer(f.response, true, f.snapshot, f)
+  const baseline = structuredClone(first.basis), current = structuredClone(f.snapshot)
+  if (mode === 'raw') baseline.rawDigest = 'd'.repeat(64)
+  if (mode === 'hash') baseline.snapshot.tasks[0].status = 'READY'
+  if (mode === 'future') current.at = '2026-11-07T10:00:00Z'
+  if (mode === 'same-time-conflict') current.tasks[0].integrated = true
+  if (mode === 'missing-current-authority') current.sources = []
+  const result = reconcileLeadAnswer(f.response, true, current, { rawDigest: f.rawDigest, baseline })
+  assert.equal(result.state, mode === 'same-time-conflict' ? 'CONTRADICTED' : 'BLOCKED')
 })
 
 test('collector rejects quoted user ACK, wrong target, wrong turn and reversed ordering', () => {
@@ -355,7 +431,7 @@ test('mismatched claimed status is shown as unverified rather than successful', 
   const collector = createCore({ ...f, transport: { inspect: () => ({ contract: 'binding-v1' }), observe: async () => correlateHistory(saved, history, 'fixture') } })
   await collector.poll(actor)
   assert.equal(collector.command(actor, command.id).state, 'ANSWERED_UNVERIFIED')
-  assert.equal(collector.command(actor, command.id).reason, 'LEAD_FACTS_MISMATCH')
+  assert.equal(collector.command(actor, command.id).reason, 'LEAD_COMPARISON_TIME_UNCONFIRMED')
 })
 
 function databaseFixture(directory, command, version = '0.166.0') {

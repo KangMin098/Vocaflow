@@ -30,7 +30,7 @@ export function leadResponseIssues(response) {
 }
 
 /** Claim validation is separate from transport/lifecycle state and never grants execution authority. */
-export function judgeLeadAnswer(response, protocolVerified, snapshot) {
+export function judgeLeadAnswer(response, protocolVerified, snapshot, { pointVerified = false } = {}) {
   const defects = protocolVerified ? [] : ['RESULT_MARKER_MISSING']
   const authorityAvailable = Array.isArray(snapshot?.tasks) && snapshot.sources?.some(s => /VFC/.test(s)) && snapshot.sources.some(s => /Git/.test(s))
   if (!authorityAvailable) return { state: 'BLOCKED', defects: [...defects, 'AUTHORITY_UNAVAILABLE'], facts: [], leadLookup: 'UNPROVEN' }
@@ -39,25 +39,59 @@ export function judgeLeadAnswer(response, protocolVerified, snapshot) {
   const independentRefs = response.evidence_origin === 'independent' && Array.isArray(response.evidence_refs) &&
     response.evidence_refs.includes(`Git:${snapshot.head}`) && response.facts.every(fact => response.evidence_refs.includes(`VFC:${fact.task_id}`))
   if (checkpoint || !independentRefs) defects.push('INDEPENDENT_EVIDENCE_MISSING')
+  // Git refs alone do not date VFC state: a TASK can advance without any Git commit.
+  const samePoint = pointVerified
   const facts = response.facts.map(fact => {
     const task = snapshot.tasks.find(task => task.id === fact.task_id)
     const claimedStatus = fact.status.replace(/\s*\(supplied\)$/i, '')
     const knownStatus = ['DRAFT', 'READY', 'IN_PROGRESS', 'RUNNING', 'REVIEW', 'BLOCKED', 'COMPLETED', 'CANCELLED', 'FAILED'].includes(claimedStatus)
-    const statusConflict = !!task && knownStatus && claimedStatus !== task.status
+    const statusDiffers = !!task && knownStatus && claimedStatus !== task.status
+    const statusConflict = statusDiffers && samePoint
     const expected = task?.commit
     const commitMatches = !fact.commit || (typeof fact.commit === 'string' && /^[a-f0-9]{7,40}$/.test(fact.commit) &&
       ((expected && (expected.startsWith(fact.commit) || fact.commit === expected)) || fact.commit === snapshot.head))
-    const commitConflict = typeof fact.commit === 'string' && /^[a-f0-9]{7,40}$/.test(fact.commit) && !!expected && !commitMatches
+    // A main-status fact names its observation HEAD, not the TASK's product commit.
+    const mainAbsent = claimedStatus === 'MAIN_NOT_INTEGRATED'
+    const mainPoint = mainAbsent && fact.commit === snapshot.head
+    const commitConflict = knownStatus && samePoint && typeof fact.commit === 'string' && /^[a-f0-9]{7,40}$/.test(fact.commit) && !!expected && !commitMatches
+    if (statusDiffers && !samePoint) defects.push('COMPARISON_TIME_UNCONFIRMED')
     return { task: fact.task_id, status: fact.status, authorityStatus: task?.status || null,
-      contradicted: statusConflict || commitConflict,
-      vfcState: !task || !knownStatus ? 'UNKNOWN' : statusConflict ? 'CONTRADICTED' : 'VERIFIED',
-      gitIntegration: fact.commit && commitMatches && (task?.integrated || fact.commit === snapshot.head) ? 'VERIFIED' : 'UNKNOWN',
+      contradicted: statusConflict || commitConflict || !!(mainPoint && task?.integrated),
+      vfcState: !task || !knownStatus || statusDiffers && !samePoint ? 'UNKNOWN' : statusConflict ? 'CONTRADICTED' : 'VERIFIED',
+      gitIntegration: mainAbsent ? mainPoint && task?.commit && task.commitResolution === 'RESOLVED' && task.integrated === false ? 'VERIFIED_ABSENT' : 'UNKNOWN'
+        : fact.commit && commitMatches && (task?.integrated || fact.commit === snapshot.head) ? 'VERIFIED' : 'UNKNOWN',
       qa: 'UNKNOWN', productAcceptance: 'UNKNOWN',
-      verified: !!task && knownStatus && !statusConflict && !commitConflict && commitMatches && (!fact.commit || task.integrated || fact.commit === snapshot.head) && !checkpoint && independentRefs }
+      verified: !!task && knownStatus && !statusDiffers && !commitConflict && commitMatches && (!fact.commit || task.integrated || fact.commit === snapshot.head) && !checkpoint && independentRefs }
   })
   if (facts.some(fact => fact.contradicted)) defects.push('CLAIMS_CONTRADICT_AUTHORITY')
   const state = facts.some(fact => fact.contradicted) ? 'CONTRADICTED' : protocolVerified && facts.length > 0 && facts.every(fact => fact.verified) ? 'VERIFIED' : 'ANSWERED_UNVERIFIED'
   return { state, defects, facts, leadLookup: 'UNPROVEN', authorityAt: snapshot.at, authorityHead: snapshot.head }
+}
+
+/** A locally captured authority point is bound to the exact received text, never model-supplied time metadata. */
+export function reconcileLeadAnswer(response, protocolVerified, snapshot, { rawDigest, baseline = null } = {}) {
+  const ids = new Set((response.facts || []).map(f => f.task_id))
+  const compact = s => ({ at: s.at, head: s.head, sources: s.sources,
+    tasks: s.tasks?.filter(t => ids.has(t.id)).map(t => ({ id: t.id, status: t.status, commit: t.commit || null,
+      commitResolution: t.commitResolution || 'UNKNOWN', integrated: typeof t.integrated === 'boolean' ? t.integrated : null })).sort((a, b) => a.id.localeCompare(b.id)) })
+  const latest = compact(snapshot), invalid = reason => ({ state: 'BLOCKED', defects: [reason], facts: [], leadLookup: 'UNPROVEN' })
+  if (!/^[a-f0-9]{64}$/.test(rawDigest || '') || !/^[a-f0-9]{40}$/.test(latest.head || '') || !Number.isFinite(Date.parse(latest.at))) return invalid('RESPONSE_POINT_UNCONFIRMED')
+  if (baseline && (baseline.rawDigest !== rawDigest || baseline.authorityDigest !== hash(baseline.snapshot) ||
+      !/^[a-f0-9]{40}$/.test(baseline.snapshot?.head || '') || !Number.isFinite(Date.parse(baseline.snapshot?.at)) ||
+      Date.parse(baseline.snapshot.at) > Date.parse(latest.at))) return invalid('HISTORICAL_BASIS_INVALID')
+  const basis = baseline || { rawDigest, snapshot: latest, authorityDigest: hash(latest) }
+  const historical = judgeLeadAnswer(response, protocolVerified, basis.snapshot)
+  const contents = s => hash({ head: s.head, tasks: s.tasks })
+  const changed = contents(basis.snapshot) !== contents(latest)
+  const simultaneousConflict = changed && Date.parse(basis.snapshot.at) === Date.parse(latest.at)
+  const currentAvailable = Array.isArray(latest.tasks) && latest.sources?.some(s => /VFC/.test(s)) && latest.sources.some(s => /Git/.test(s)) &&
+    [...ids].every(id => latest.tasks.some(t => t.id === id))
+  return { ...historical,
+    state: simultaneousConflict ? 'CONTRADICTED' : !currentAvailable ? 'BLOCKED' : historical.state,
+    defects: [...historical.defects, ...(simultaneousConflict ? ['SAME_POINT_AUTHORITY_CONFLICT'] : []), ...(!currentAvailable ? ['LATEST_AUTHORITY_UNAVAILABLE'] : [])],
+    basis, temporal: { state: simultaneousConflict ? 'AUTHORITY_CONFLICT' : !currentAvailable ? 'UNKNOWN' : changed ? 'STATE_ADVANCED' : 'UNCHANGED',
+      basisAt: basis.snapshot.at, basisHead: basis.snapshot.head, latestAt: latest.at, latestHead: latest.head,
+      latestFacts: latest.tasks || [], productAcceptance: 'UNKNOWN', executionAuthorized: false } }
 }
 
 /** Bounded read-only intent recognition; ambiguous/mixed instructions never become permission. */
@@ -601,6 +635,10 @@ export function createCore({ store, evidence, now, transport = null, interpreter
             if (command.intent === 'lead_status' && observed.ack && reply) {
               const response = reply.value
               const issues = leadResponseIssues(response)
+              if (command.response?.rawDigest && reply.rawText && command.response.rawDigest !== messageDigest(reply.rawText)) {
+                command.responseHistory ||= []
+                command.responseHistory.push(command.response)
+              }
               command.evidence.result = { source: reply.source, turnId: reply.turnId, itemId: reply.itemId, protocolVerified: !!observed.result }
               if (issues.length) {
                 command.validation = { state: 'ANSWERED_UNVERIFIED', defects: ['LEAD_RESPONSE_INVALID', ...(!observed.result ? ['RESULT_MARKER_MISSING'] : [])], issues, leadLookup: 'UNPROVEN' }
@@ -608,7 +646,9 @@ export function createCore({ store, evidence, now, transport = null, interpreter
                   rawText: reply.rawText && !sensitive.test(reply.rawText) ? reply.rawText : null, rawDigest: reply.rawText ? messageDigest(reply.rawText) : null }
                 step(command, 'ANSWERED_UNVERIFIED', { reason: 'LEAD_RESPONSE_INVALID' })
               } else {
-                const validation = judgeLeadAnswer(response, !!observed.result, snapshot)
+                const rawDigest = reply.rawText ? messageDigest(reply.rawText) : hash(response)
+                const validation = reconcileLeadAnswer(response, !!observed.result, snapshot, { rawDigest,
+                  baseline: command.response?.rawDigest === rawDigest ? command.validation?.basis : null })
                 if (command.focusTopic && validation.state === 'VERIFIED') {
                   validation.state = 'ANSWERED_UNVERIFIED'
                   validation.defects.push('AC1_SEMANTIC_EVIDENCE_REVIEW_REQUIRED')
@@ -616,6 +656,11 @@ export function createCore({ store, evidence, now, transport = null, interpreter
                 if (command.packageId && validation.state === 'VERIFIED') {
                   validation.state = 'ANSWERED_UNVERIFIED'
                   validation.defects.push('PACKAGE_ACCEPTANCE_REVIEW_REQUIRED')
+                }
+                const old = command.validation
+                if (old && hash([old.state, old.temporal?.latestHead, old.temporal?.latestFacts]) !== hash([validation.state, validation.temporal?.latestHead, validation.temporal?.latestFacts])) {
+                  command.validationHistory ||= []
+                  command.validationHistory.push(old)
                 }
                 command.validation = validation
                 command.response = { summary: response.summary, unknown: response.unknown,
@@ -625,7 +670,9 @@ export function createCore({ store, evidence, now, transport = null, interpreter
                 command.evidence.result = { source: reply.source, turnId: reply.turnId, itemId: reply.itemId,
                   protocolVerified: !!observed.result }
                 step(command, validation.state === 'VERIFIED' ? 'ANSWERED' : 'ANSWERED_UNVERIFIED', {
-                  reason: !observed.result ? 'LEAD_RESULT_MARKER_MISSING' : validation.state === 'CONTRADICTED' ? 'LEAD_FACTS_MISMATCH' : validation.state !== 'VERIFIED' ? 'INDEPENDENT_EVIDENCE_MISSING' : 'LEAD_RESPONSE_COLLECTED' })
+                  reason: !observed.result ? 'LEAD_RESULT_MARKER_MISSING' : validation.state === 'CONTRADICTED' ? 'LEAD_FACTS_MISMATCH'
+                    : validation.defects.includes('COMPARISON_TIME_UNCONFIRMED') ? 'LEAD_COMPARISON_TIME_UNCONFIRMED'
+                      : validation.state !== 'VERIFIED' ? 'INDEPENDENT_EVIDENCE_MISSING' : 'LEAD_RESPONSE_COLLECTED' })
               }
             }
             if (command.sentAt && Date.parse(now()) - Date.parse(command.sentAt) > responseTimeoutMs && !(command.intent === 'task_handoff' && command.ackProof) &&

@@ -1,6 +1,24 @@
 <!-- docs/VUDA.md -->
 # VUDA local delegate
 
+## 완료 후 시점 정합화와 다음 업무 판정 (2026-11-07)
+
+T-0529/T-0530 제품 Work Package PASS, 기존 독립 수용·VFC COMPLETED·`775ee4f0c`/`0ea352257`/`628b2e461`을 보존했다. 새로운 제품 구현·UI 검증·API 호출·Agent 메시지는 수행하지 않았다.
+
+실제 순서는 Root 응답 독립 대조 `2026-11-07T10:52:08.909Z`(19:52:08 KST, main `880f03fb0`) → main 통합 `11:00:57Z`(20:00:57 KST, `628b2e461`) → 최신 대조다. `MAIN_NOT_INTEGRATED`의 commit은 관측 당시 main이며 TASK 제품 SHA가 아니다. 기존 Core를 보완해 수신 원문 digest에 결속한 당시 정본과 최신 정본을 분리한다. VFC는 Git HEAD가 그대로인 동안에도 진행될 수 있으므로 Git 참조만으로 같은 시점의 충돌을 단정하지 않는다. 시점 불명의 불일치는 UNKNOWN/미검증, 같은 시점의 정본 충돌만 CONTRADICTED로 판정한다.
+
+실제 사례는 `temporal.state=STATE_ADVANCED`이며 최신 T-0529/T-0530은 COMPLETED·main 포함 확인이다. Root 과거 답변 자체는 ANSWERED_UNVERIFIED로 유지하고 QA·제품 수용·실행 권한을 자동 부여하지 않는다. 기존 CONTRADICTED 감사 기록과 원문 digest는 변경하지 않았다. 종료된 보호 상태 파일을 다시 읽거나 쓰지 않고 이전의 정당한 수집 캐시·VFC 전이 이력·Git 불변 객체·기존 리뷰와 통합 증거를 재사용했다. 새 프로세스에서도 저장된 근거로 동일한 시점 판정을 재현했다.
+
+이후 허용된 수집에서는 이전 검증을 이력에 저장하며, 응답 원문이 달라져도 이전 수신문을 보존한다. 같은 내용의 재수집은 이력을 중복 추가하지 않는다. 기존 Core·원자적 store 안에서 보완했으며 종료된 위임이나 보호 예외를 재활성화하지 않는다.
+
+최신 VFC에 새 TASK·계약 변경은 없다. 기존 package의 `observeOnly` 판정을 독립 로컬 진단용 store에서 실행한 결과 착수 가능한 다음 제품 업무는 0건이다. T-0001은 문서 분석, T-0002는 문서 전용이며 기존 인계 재전송 금지다. T-0020은 잔여 Claude 계약과 연결·작업 범위 미확정, T-0051은 계정·데이터·RPC 선행 조건 HOLD, T-0005는 Auth·DB 선행 조건 미해소다. 완료된 제품을 다시 착수하거나 미확인 잔여 범위·owner·권한을 생성하지 않았다.
+
+필요한 공식 결정은 하나로 묶는다. 기존 Root `01a1720c-2ed2-70f3-abc2-d4b149c0fbee`가 완료된 패키지 다음에 수행할 Codex 제품 범위·미충족 수용 조건·기존 owner와 작업 공간·파일 소유권·독립 수용 조건을 확정해야 한다. 이후에만 대상 TASK·세션·기간·필요 메시지 수·재전송 0·API $0을 고정한 최소 운영 위임을 제시한다. 범위가 미확정인 상태에서 V2나 일반 실행 권한을 요청·활성화하지 않는다. 이번에는 Root에 새 메시지를 보내지 않았다.
+
+검증은 VUDA 330/330(시점·이력·재시작 신규 13건 포함), skip 0이다. chat과 분리된 기존 runtime, 만료·철회·지연 응답·중복 방지·정본 변경·네트워크 장애·절전 공백 검증은 OFFLINE/MOCK PASS로 구분한다. 실제 지속 운영은 유효한 위임이 없어 NOT_RUN이며 실행 중인 chat/operate Node 프로세스도 발견하지 못했다. PC 전원 종료 중 실행이나 재부팅 자동 시작을 주장하지 않는다. 보안 정책·VFC·DB/Auth·Git writer를 유지했고 추가 사용자 승인·수동 중계·Agent 전송·유료 API는 모두 0건이다.
+
+최종 [재시작·시점 대조 증거](D:/workspace/Vocaflow-AI-Control/verification/local/reconcile-final--T-0530--ff3aa8b47ba5.json)의 SHA-256은 `6ab2d925b20d9c83a99a9c6d316793bab421b01049b4cec23a6e13373037224d`다. 제품 Work Package와 완료 후 시점 정합화는 PASS다. 다음 업무 판단은 정확한 외부 의존성을 확정했으나 실제 후속 Agent 인계·상시 연속 운영을 포함한 초기 전체 목표는 PARTIAL로 유지한다.
+
 ## T-0530 실제 수용·T-0529 로컬 통합 결과 (2026-11-07)
 
 승인된 신규 fixture 보완은 `apps/web/tests/e2e/scriptquiz-evidence.dev.spec.ts`의 기존 환경 객체 4곳에 `NODE_ENV: 'test'`를 추가한 것뿐이다. main의 기존 오류는 TS2741 1곳·TS2345 3곳이며 Next의 `ProcessEnv.NODE_ENV` 필수 선언과 충돌했다. T-0529 제품 변경의 원인이 아니었다. 기존 Root는 DL-0303으로 한정 배정을 기록했고 기존 Child가 T-0530 run 1을 실제 수행했다. 원래 T-0193/T-0195 owner와 계약은 바꾸지 않았다.

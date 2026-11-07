@@ -162,13 +162,45 @@ test('response persists before independent evidence failure and cannot become ac
   assert.equal(f.store.read().commands.at(-1).observation.result.value.status, 'RESULT')
   assert.deepEqual(result.verification.claims.defects, ['MOCK_GIT_UNAVAILABLE'])
 })
-test('existing independent verifier catches a Root claim conflicting with canonical VFC, without product acceptance', async t => {
+test('a VFC mismatch without a dated response basis remains unverified and cannot become product acceptance', async t => {
   const f = await fixture(t); await f.create().activate(); await f.create().send()
   const observe = f.transport.observe
-  f.transport.observe = async c => { const o = await observe(c); o.result.value.facts = [{ task_id: 'T-0051', status: 'COMPLETED' }]; return o }
+  f.transport.observe = async c => { const o = await observe(c); o.result.value.facts = [{ task_id: 'T-0051', status: 'COMPLETED' }]; o.result.value.evidence_refs = [`Git:${'a'.repeat(40)}`]; return o }
   const result = await f.create(() => ({ at: f.now(), head: 'a'.repeat(40), sources: ['VFC', 'Git'], tasks: [{ id: 'T-0051', status: 'READY' }] })).collect()
-  assert.equal(result.state, 'CONTRADICTED'); assert.equal(result.verification.productAcceptance, 'UNVERIFIED')
-  assert.equal(result.verification.claims.facts[0].vfcState, 'CONTRADICTED')
+  assert.equal(result.state, 'ANSWERED_UNVERIFIED'); assert.equal(result.verification.productAcceptance, 'UNVERIFIED')
+  assert.equal(result.verification.claims.facts[0].vfcState, 'UNKNOWN')
+  assert.equal(result.verification.claims.defects.includes('COMPARISON_TIME_UNCONFIRMED'), true)
+})
+
+test('MOCK restarted collection preserves original verification, reconciles later Git state and never resends', async t => {
+  const f = await fixture(t); await f.create().activate(); await f.create().send()
+  const observe = f.transport.observe
+  let revised = false
+  f.transport.observe = async c => {
+    const o = await observe(c)
+    if (!o.result) return o
+    const value = { ...o.result.value, facts: [
+      { task_id: 'T-0051', status: 'COMPLETED', commit: 'b'.repeat(40) },
+      { task_id: 'T-0051', status: 'MAIN_NOT_INTEGRATED', commit: 'a'.repeat(40) }] }
+    if (revised) value.summary += ' Later independent observation.'
+    return { ...o, result: { ...o.result, value, rawText: JSON.stringify(value) } }
+  }
+  const snapshot = { at: f.now(), head: 'a'.repeat(40), sources: ['VFC', 'Git'],
+    tasks: [{ id: 'T-0051', status: 'COMPLETED', commit: 'b'.repeat(40), commitResolution: 'RESOLVED', integrated: false }] }
+  const first = await f.create(() => structuredClone(snapshot)).collect(), historical = JSON.stringify(first.verification)
+  f.setTime('2026-11-07T06:01:00Z'); snapshot.at = f.now(); snapshot.head = 'c'.repeat(40); snapshot.tasks[0].integrated = true
+  const current = await f.create(() => structuredClone(snapshot)).collect()
+  assert.equal(current.state, 'ANSWERED_UNVERIFIED'); assert.equal(current.verification.claims.temporal.state, 'STATE_ADVANCED')
+  assert.equal(current.verification.rawDigest, first.verification.rawDigest)
+  const saved = createStore(f.directory).read().commands.at(-1)
+  assert.equal(JSON.stringify(saved.verificationHistory[0]), historical)
+  await f.create(() => structuredClone(snapshot)).collect()
+  assert.equal(createStore(f.directory).read().commands.at(-1).verificationHistory.length, 1)
+  revised = true; await f.create(() => structuredClone(snapshot)).collect()
+  const history = createStore(f.directory).read().commands.at(-1)
+  assert.equal(messageDigest(history.observationHistory[0].rawText), first.verification.rawDigest)
+  assert.notEqual(history.verification.rawDigest, first.verification.rawDigest)
+  await assert.rejects(f.create().send(), { code: 'DUPLICATE_SEND_BLOCKED' }); assert.equal(f.sends(), 1)
 })
 
 test('ordinary chat polling never adopts or rewrites the separately authorized Root request', async t => {

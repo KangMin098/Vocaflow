@@ -9,7 +9,7 @@ import { hash, contractForTask, createEvidence } from './evidence.mjs'
 import { createBinding } from './binding.mjs'
 import { createLocalHistory, messageDigest } from './history.mjs'
 import { createCodexTransport } from './codex.mjs'
-import { leadResponseIssues, judgeLeadAnswer } from './core.mjs'
+import { leadResponseIssues, reconcileLeadAnswer } from './core.mjs'
 import { ROOT_THREAD, REQUEST_ID, CONTRACT_DIGEST, MESSAGE_HASH, APPROVED_AT, EXPIRES, REPO, CONTROL, STATE, MANIFEST, HOST_EXE, QUEUE_EXE,
   ACTIONS, commandFor, canonical, verifyDl0294Policy } from '../../agents/scripts/vuda-dl0294-policy.mjs'
 
@@ -146,6 +146,10 @@ export function createRootContinuation({ store, transport, now, authority = read
       store.update(s => {
         check(s[stateKey]?.status === 'ACTIVE' && activeTime(now()), 'ROOT_SCOPE_INACTIVE')
         const stored = s.commands.find(c => c.id === requestId)
+        if (stored.observation?.result && observation.result && messageDigest(stored.observation.result.rawText) !== messageDigest(observation.result.rawText)) {
+          stored.observationHistory ||= []
+          stored.observationHistory.push(stored.observation.result)
+        }
         stored.observation = observation; stored.observedAt = now()
         stored.state = observation.ack && observation.result ? 'ANSWERED_UNVERIFIED' : observation.ack ? 'ACKED' : observation.received ? 'DELIVERED' : stored.state
         const issues = observation.result ? leadResponseIssues(observation.result.value) : []
@@ -158,11 +162,21 @@ export function createRootContinuation({ store, transport, now, authority = read
       // Preserve the exact response first, then reuse the existing independent VFC/Git claim check.
       if (observation.result && collectEvidence && !leadResponseIssues(observation.result.value).length) {
         let claims
-        try { claims = judgeLeadAnswer(observation.result.value, true, await collectEvidence()) }
+        try {
+          const rawDigest = messageDigest(observation.result.rawText)
+          claims = reconcileLeadAnswer(observation.result.value, true, await collectEvidence(), {
+            rawDigest, baseline: c.verification?.rawDigest === rawDigest ? c.verification?.claims?.basis : null })
+        }
         catch (error) { claims = { state: 'BLOCKED', defects: [error.code || 'AUTHORITY_UNAVAILABLE'] } }
         store.update(s => {
           check(s[stateKey]?.status === 'ACTIVE' && activeTime(now()), 'ROOT_SCOPE_INACTIVE')
           const stored = s.commands.find(c => c.id === requestId)
+          const old = c.verification
+          const signature = v => hash([v?.rawDigest, v?.claims?.state, v?.claims?.temporal?.latestHead, v?.claims?.temporal?.latestFacts])
+          if (old?.claims && signature(old) !== signature({ rawDigest: stored.verification.rawDigest, claims })) {
+            stored.verificationHistory ||= []
+            stored.verificationHistory.push(old)
+          }
           stored.verification.claims = claims
           if (claims.state === 'CONTRADICTED') stored.state = 'CONTRADICTED'
           // Factual consistency alone does not prove actual owner execution, QA or product acceptance.
