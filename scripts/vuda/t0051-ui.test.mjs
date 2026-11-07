@@ -8,8 +8,8 @@ import { createStore } from './store.mjs'
 import { createCodexTransport } from './codex.mjs'
 import { createRootContinuation } from './dl0294.mjs'
 import { correlateHistory, messageDigest } from './history.mjs'
-import { uiProposal, assertUiCoordination, UI_PROFILE, profileReadContract, assertProfileRead, readUiProfile, withUiWriter, inspectUiPreparation } from './t0051-ui.mjs'
-import { ROOT_THREAD, REQUEST_ID, DIGEST, APPROVED_AT, EXPIRES, SCOPE, STATE_KEY, PIN_FILES, commandFor, verifyT0051UiPolicy, UI_SCOPE, UI_RECHECK } from '../../agents/scripts/vuda-t0051-ui-policy.mjs'
+import { uiProposal, assertUiCoordination, UI_PROFILE, profileReadContract, assertProfileRead, readUiProfile, withUiWriter, inspectUiPreparation, officialWriterContract } from './t0051-ui.mjs'
+import { ROOT_THREAD, REQUEST_ID, DIGEST, APPROVED_AT, EXPIRES, SCOPE, STATE_KEY, PIN_FILES, commandFor, verifyT0051UiPolicy, UI_SCOPE, UI_RECHECK, UI_RECHECK_FOLLOWUP } from '../../agents/scripts/vuda-t0051-ui-policy.mjs'
 
 async function fixture(t, uncertain = false, scope = UI_SCOPE) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'vuda-ui-')); t.after(() => fs.rmSync(dir, { recursive: true, force: true }))
@@ -141,7 +141,7 @@ for (const response of [{ status: 200, data: null }, { status: 200, data: { role
   })
 function writerFixture() {
   const terms = uiProposal(fs.readFileSync(new URL('../../docs/VUDA.md', import.meta.url), 'utf8')).terms
-  const s = { task: { task_id: 'T-0051', status: 'RUNNING', owner_id: terms.owner, run: { agent: 'codex', session_id: terms.actor, pid: 123, start_head: terms.sourceHead } }, head: terms.sourceHead,
+  const s = { task: { task_id: 'T-0051', status: 'IN_PROGRESS', owner_id: terms.owner, run: { agent: 'codex', session_id: terms.actor, pid: 123, start_head: terms.sourceHead } }, head: terms.sourceHead,
     actor: terms.actor, worktree: terms.worktree, branch: 'feat/admin-restructure-20261019', pid: 123, processAlive: true, lockHeld: true,
     lock: { pid: 123, agent: 'codex', branch: 'feat/admin-restructure-20261019' }, lockPath: terms.worktree + '/.agent-lock',
     trackedClean: true, gitBusy: false, productInputsMatch: true }
@@ -226,4 +226,45 @@ test('fresh recheck policy is exact, separately expired/revocable and cannot aut
   f.at = UI_RECHECK.expires; assert.equal(verifyT0051UiPolicy(commandFor('dispatch', UI_RECHECK), f.manifest, f), false)
   f.at = UI_RECHECK.approvedAt; f.manifest.enabled = false
   assert.equal(verifyT0051UiPolicy(commandFor('dispatch', UI_RECHECK), f.manifest, f), false)
+})
+
+test('writer contract agrees with real VFC start transition; display RUNNING cannot replace IN_PROGRESS', async () => {
+  const official = officialWriterContract()
+  assert.equal(official.activeState, 'IN_PROGRESS')
+  assert.throws(() => officialWriterContract(p => fs.readFileSync(p, 'utf8').replace("history(t, 'READY', 'IN_PROGRESS', owner_id, session?.label)", "history(t, 'READY', 'RUNNING', owner_id, session?.label)")), { code: 'UI_OFFICIAL_WRITER_CONTRACT_CHANGED' })
+  const f = writerFixture(); f.s.task.status = 'RUNNING'
+  await assert.rejects(withUiWriter(f.options), { code: 'UI_WRITER_UNCONFIRMED' }); assert.equal(f.operations(), 0)
+})
+function seedFirstResult(f, { refresh = 0 } = {}) {
+  f.store.update(s => {
+    s[UI_RECHECK.stateKey].reservations.push({ requestId: UI_RECHECK.requestId })
+    s.commands.push({ id: UI_RECHECK.requestId, sendAttempts: 1, verification: { responseFormat: 'PASS' }, observation: { result: { value: {
+      request_id: UI_RECHECK.requestId, lead_uuid: ROOT_THREAD, status: 'RESULT', facts: [{ task_id: 'T-0051', run_seq: 3 }],
+      auth_counts_this_request: { refresh, db_reads: 0, auth_or_profile_reads: 0 } } } } })
+  })
+}
+test('MOCK second fixed message shares the original grant/deadline/cap and preserves the first result', async t => {
+  const f = await fixture(t, false, UI_RECHECK_FOLLOWUP); await f.create().activate(); seedFirstResult(f)
+  const first = JSON.stringify(f.store.read().commands[0])
+  await f.create().send(); const r = await f.create().collect()
+  assert.equal(r.messagesUsed, 2); assert.equal(r.expires, UI_RECHECK.expires); assert.equal(r.requestId, UI_RECHECK_FOLLOWUP.requestId)
+  assert.equal(JSON.stringify(f.store.read().commands[0]), first)
+  await assert.rejects(f.create().send(), { code: 'DUPLICATE_SEND_BLOCKED' }); assert.equal(f.sends(), 1)
+})
+test('MOCK continuation never sends without a confirmed unused Auth/DB result or after original expiry', async t => {
+  for (const kind of ['missing', 'usedAuth', 'expired', 'newRun']) {
+    const f = await fixture(t, false, UI_RECHECK_FOLLOWUP); await f.create().activate()
+    if (kind !== 'missing') seedFirstResult(f, { refresh: kind === 'usedAuth' ? 1 : 0 })
+    if (kind === 'expired') f.setTime(UI_RECHECK.expires)
+    if (kind === 'newRun') f.authority.tasks = [{ id: 'T-0051', state: 'REVIEW', run: { run_seq: 4 } }]
+    await assert.rejects(f.create().send()); assert.equal(f.sends(), 0)
+  }
+})
+test('continue policy requires the exact reviewed followup identity and hash, never a general send permission', () => {
+  const f = policyFixture(UI_RECHECK)
+  assert.equal(verifyT0051UiPolicy(commandFor('continue', UI_RECHECK), f.manifest, f), false)
+  f.manifest.followup = { requestId: UI_RECHECK_FOLLOWUP.requestId, messageHash: UI_RECHECK_FOLLOWUP.messageHash }
+  assert.equal(verifyT0051UiPolicy(commandFor('continue', UI_RECHECK), f.manifest, f), true)
+  f.manifest.followup.messageHash = '0'.repeat(64)
+  assert.equal(verifyT0051UiPolicy(commandFor('continue', UI_RECHECK), f.manifest, f), false)
 })

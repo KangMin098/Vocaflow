@@ -1,6 +1,24 @@
 <!-- docs/VUDA.md -->
 # VUDA local delegate
 
+## T-0051 공식 writer 상태 정합화 후 한정 후속 요청 (2026-11-07)
+
+최초 요청의 실제 ACK/RESULT는 보존한다. Root는 `DL-0298 HOLD`에서 helper의 `RUNNING` 요구와 VFC의 실제 `IN_PROGRESS` 전이 불일치를 확인했다. 공식 source와 CLI의 start_head 기록을 대조한 뒤 helper를 정확한 VFC 상태 계약에 맞춘다. source가 다른 상태로 변하면 Auth 이전에 다시 차단하며 상태를 위조하거나 정규화해 통과시키지 않는다. 최초 요청의 실제 Auth/DB/UI 실행은 0회였고 갱신 한도는 사용되지 않았다.
+
+후속 ID `7460fe5c-d12c-41c7-8b49-f62b8f43027a`는 같은 승인 digest·grant·고정 만료 `2026-11-07T11:47:12Z`·최대 2건 한도를 공유하는 **두 번째이자 마지막** Root 메시지다. 첫 요청 재전송이 아니다. 최초 RESULT가 형식 PASS이고 정확한 ID/Root와 Auth·DB 읽기 0회를 확인한 상태에서만 허용하며, run 변경·만료·철회·2건 소진은 차단한다. 이전 요청과 종료된 grant는 수정하지 않는다. 새 `continue` 명령은 이 원문만 전송하고 이후 기존 `collect`가 후속 결과를 자동 선택한다. 수정 기간에는 새 manifest도 일시 비활성화하고 독립 검토·보안 회귀·현재 코드 hash·정식 guard 검증 후 같은 기간 안에서만 다시 적용한다.
+
+```text
+[VUDA T-0051 UI CONTRACT CORRECTION CONTINUATION]
+Request ID: 7460fe5c-d12c-41c7-8b49-f62b8f43027a
+Parent Request ID: 4a545fbf-a921-4469-8875-568332624597
+Recipient: independent-review / 01a1720c-2ed2-70f3-abc2-d4b149c0fbee
+동일 사용자 승인 digest 886615b09cd82829e6bf4f5cf73feff8933af2952bc103f2c66b5afe5298611f 안의 두 번째이자 마지막 메시지입니다. 기존 승인 고정 만료 2026-11-07T11:47:12Z와 전체 Root 메시지 2건·재전송0·GPT0 한도를 연장하지 않습니다. 최초 요청의 ACK/RESULT 및 DL-0298 HOLD는 보존하십시오. 최초 실제 Auth/DB/UI 실행0, 갱신0이라는 공식 결과와 동일 run3/REVIEW를 먼저 대조하십시오. 조건이 다르면 실행하지 마십시오.
+Root와 기존 담당자가 발견한 VUDA writer 상태 결함을 공식 VFC source의 IN_PROGRESS 전이와 CLI start_head 기록에 맞춰 수정했습니다. 상태를 바꾸거나 guard를 우회한 것이 아닙니다. scripts/vuda/t0051-ui.mjs의 officialWriterContract는 실제 source 전이를 검사하며, withUiWriter는 그 계약과 정확한 run·owner·세션·HEAD·제품 잠금이 일치한 경우에만 준비 콜백을 허용합니다. 새 manifest의 독립 검토·보안 회귀·현재 코드 pin·정식 guard PASS를 확인한 뒤 기존 owner admin-restructure-20261019 / actor 01a1ac50-c61d-7353-95d0-2dcf78a115bf / D:/workspace/vocaflow-admin-restructure-20261019에서 같은 승인된 UI 검증을 연속 진행하십시오. 추가 fast-forward는 필요 없습니다. 공식 task.start 성공 전에 Git/Auth/DB/앱/브라우저를 실행하지 마십시오.
+기존 승인대로 필요한 메타데이터 읽기로 배포 profile 스키마와 RPC의 설치·읽기 전용성을 먼저 확인하고, 기존 같은 계정의 유효 컨텍스트 또는 필요한 정상 refresh 최대1회만 사용하십시오. 자동 갱신·재시도·비밀번호 로그인·다른 계정·새 fixture는 금지합니다. profileReadContract와 readUiProfile의 본인 user_id/role,status 조회를 사용하고 실제 역할/상태를 제품 계약으로 검증하십시오. 127.0.0.1:3100 bypass=0, 기존 Chromium 1440/1280에서 기존 스펙과 공식 UI 10항목을 각각 실제 검증하십시오. 필수 데이터나 읽기 권한이 없으면 해당 항목은 NOT_RUN/UNKNOWN이며 쓰기·권한 변경으로 해소하지 마십시오.
+예상 밖 쓰기나 계약 변경이 필요하면 해당 단계만 중단하십시오. 기존 T-0051 계약 안의 객관적 비보안 결함 최소 수정 및 실패 범위 재검증1회만 허용합니다. Root 독립 PASS와 공식 VFC 필수 조건을 실제 충족한 경우에만 HOLD 해소·완료·기존 로컬 통합 절차로 진행하십시오. 그렇지 않으면 HOLD/REVIEW를 유지하십시오. T-0020·새 세션·유료 API·배포·원격·DB/Auth/보안/권리 변경·업무 데이터 생성/수정/삭제는 금지합니다. 새 승인을 다시 요청하거나 세 번째 메시지를 전제로 하지 말고 가능한 승인 과정을 끝까지 수행하십시오.
+동일 후속 Request ID와 본인 UUID로 ACK 및 RESULT를 반환하십시오. summary<=2000자, facts 배열, unknown 배열, evidence_origin, evidence_refs를 사용하고 UI 10항목별 실제 결과·Auth 횟수·근거 경로/SHA/시점·제품 변경/통합·독립 수용·VFC 상태·남은 필수 차단을 보고하십시오. 이번 소유 임시 인증·앱/브라우저·잠금만 정리하십시오.
+```
+
 ## T-0051 재실행 승인 적용 (2026-11-07)
 
 사용자는 기준 `b9e0d848e`의 요청 `4a545fbf-a921-4469-8875-568332624597`, digest `886615b09cd82829e6bf4f5cf73feff8933af2952bc103f2c66b5afe5298611f`를 이 대화에서 명시 승인했다. 보수적 승인 처리 시작은 `2026-11-07T07:47:12Z`, 고정 만료는 `2026-11-07T11:47:12Z`이다. 아래 원문·제안 status는 고정 증거로 유지하며 실제 상태는 **별도** `t0051UiRecheck`에 기록한다. Root 최대 2건·재전송 0·새 Auth refresh 최대 1·GPT $0 등 승인된 한도만 적용한다.

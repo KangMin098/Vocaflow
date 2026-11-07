@@ -23,14 +23,20 @@ export const UI_RECHECK = { requestId: '4a545fbf-a921-4469-8875-568332624597',
   approvedAt: '2026-11-07T07:47:12.000Z', expires: '2026-11-07T11:47:12.000Z', scope: 'T0051_UI_RECHECK', stateKey: 't0051UiRecheck',
   manifest: `${REPO}/agents/policies/vuda-t0051-recheck.json`, cliMode: 't0051-ui-recheck',
   proposalSection: 'T-0051 재실행 사전 검증 및 단일 승인 패키지 (2026-11-07)', holdDecision: 'DL-0297' }
+export const UI_RECHECK_FOLLOWUP = { ...UI_RECHECK, requestId: '7460fe5c-d12c-41c7-8b49-f62b8f43027a',
+  messageHash: 'a09ea09bbdfd9d591705b684e8e29c495f3202fa596ade350952d990fedc0c54', grantRequestId: UI_RECHECK.requestId,
+  followupSection: 'T-0051 공식 writer 상태 정합화 후 한정 후속 요청 (2026-11-07)' }
+export const actionsFor = profile => profile.stateKey === UI_RECHECK.stateKey ? [...ACTIONS, 'continue'] : ACTIONS
 export const commandFor = (action, profile = UI_SCOPE) => `& 'C:/Program Files/nodejs/node.exe' --disable-warning=ExperimentalWarning ${REPO}/scripts/vuda/cli.mjs ${profile.cliMode} ${action} ${STATE}`
 export const PIN_FILES = [...EXISTING_PINS, `${REPO}/scripts/vuda/t0051-ui.mjs`, `${REPO}/agents/scripts/vuda-t0051-ui-policy.mjs`]
 export const scopeTime = (at, profile = UI_SCOPE) => Number.isFinite(Date.parse(at)) && Date.parse(at) >= Date.parse(profile.approvedAt) && Date.parse(at) < Date.parse(profile.expires)
 export function verifyT0051UiPolicy(command, manifest, { io = fs, env = process.env, at = new Date().toISOString(), profile = UI_SCOPE } = {}) {
   try {
-    if (!ACTIONS.some(a => command === commandFor(a, profile)) || manifest?.enabled !== true || manifest.digest !== profile.digest || manifest.root !== ROOT_THREAD ||
+    if (!actionsFor(profile).some(a => command === commandFor(a, profile)) || manifest?.enabled !== true || manifest.digest !== profile.digest || manifest.root !== ROOT_THREAD ||
       manifest.approvedAt !== profile.approvedAt || manifest.expires !== profile.expires || manifest.requestId !== profile.requestId || manifest.scope !== profile.scope ||
       manifest.independentReview?.passed !== true || manifest.securityRegression?.passed !== true || !scopeTime(at, profile)) return false
+    if (command === commandFor('continue', profile) && (manifest.followup?.requestId !== UI_RECHECK_FOLLOWUP.requestId ||
+      manifest.followup?.messageHash !== UI_RECHECK_FOLLOWUP.messageHash)) return false
     if (Object.entries(env).some(([key, value]) => value && !(/^GIT_PAGER$/i.test(key) && value === 'cat') &&
       (/^(VUDA_|GIT_)/i.test(key) || /^(NODE_OPTIONS|NODE_PATH|VF_DB_APPROVAL_DIR)$/i.test(key)))) return false
     if (!canonical(profile.manifest, io) || !Array.isArray(manifest.files) || manifest.files.length !== PIN_FILES.length) return false
@@ -42,7 +48,7 @@ export function verifyT0051UiPolicy(command, manifest, { io = fs, env = process.
   } catch { return false }
 }
 export function approvedT0051UiException(command) {
-  const profile = [UI_SCOPE, UI_RECHECK].find(p => ACTIONS.some(a => command === commandFor(a, p)))
+  const profile = [UI_SCOPE, UI_RECHECK].find(p => actionsFor(p).some(a => command === commandFor(a, p)))
   if (!profile) return false
   try { return verifyT0051UiPolicy(command, JSON.parse(fs.readFileSync(profile.manifest, 'utf8')), { profile }) } catch { return false }
 }

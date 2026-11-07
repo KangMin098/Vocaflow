@@ -14,12 +14,19 @@ import { createCodexTransport } from './codex.mjs'
 import { PROFILE, verifyIdeIdentity, createRootContinuation } from './dl0294.mjs'
 import { CONTROL, QUEUE_EXE, canonical } from '../../agents/scripts/vuda-dl0294-policy.mjs'
 import { ROOT_THREAD, REPO, STATE, REQUEST_ID, DIGEST, MESSAGE_HASH, APPROVED_AT, EXPIRES, SCOPE, STATE_KEY,
-  MANIFEST, ACTIONS, commandFor, scopeTime, verifyT0051UiPolicy, UI_SCOPE, UI_RECHECK } from '../../agents/scripts/vuda-t0051-ui-policy.mjs'
+  MANIFEST, ACTIONS, commandFor, scopeTime, verifyT0051UiPolicy, UI_SCOPE, UI_RECHECK, UI_RECHECK_FOLLOWUP, actionsFor } from '../../agents/scripts/vuda-t0051-ui-policy.mjs'
 
 const check = (value, code) => { if (!value) throw failure(code) }
 const json = file => JSON.parse(fs.readFileSync(file, 'utf8').replace(/^\uFEFF/, ''))
 const norm = p => path.resolve(p).replaceAll('\\', '/').toLowerCase()
 export function uiProposal(doc, profile = UI_SCOPE) {
+  if (profile === UI_RECHECK_FOLLOWUP) {
+    const original = uiProposal(doc, UI_RECHECK)
+    const section = doc.replaceAll('\r\n', '\n').split(`## ${profile.followupSection}`)[1]?.split('\n## ')[0]
+    const message = section?.match(/```text\n([\s\S]*?)\n```/)?.[1]
+    check(messageDigest(message || '') === profile.messageHash, 'UI_FOLLOWUP_CHANGED')
+    return { terms: original.terms, message }
+  }
   const section = doc.replaceAll('\r\n', '\n').split(`## ${profile.proposalSection}`)[1]?.split('\n## ')[0]
   const terms = JSON.parse(section?.match(/```json\n([\s\S]*?)\n```/)?.[1] || 'null')
   const message = section?.match(/```text\n([\s\S]*?)\n```/)?.[1]
@@ -39,17 +46,26 @@ export function readUiAuthority(profile = UI_SCOPE) {
   check(canonical(terms.worktree) && fs.statSync(terms.worktree).isDirectory(), 'UI_WORKSPACE_UNAVAILABLE')
   check(canonical(terms.authSource) && messageDigest(fs.readFileSync(terms.authSource)) === terms.authSourceSha256, 'UI_AUTH_SOURCE_CHANGED')
   const git = args => execFileSync('C:/Program Files/Git/cmd/git.exe', ['--no-pager', '-C', REPO, ...args], { encoding: 'utf8', timeout: 10000, windowsHide: true }).trim()
-  if (profile === UI_RECHECK) check(messageDigest(git(['show', 'b9e0d848e9707fe494d4fa64e41e571fdcf39203:scripts/vuda/t0051-ui.mjs']) + '\n') === terms.helperSha256, 'UI_BASE_HELPER_CHANGED')
+  if (profile.stateKey === UI_RECHECK.stateKey) check(messageDigest(git(['show', 'b9e0d848e9707fe494d4fa64e41e571fdcf39203:scripts/vuda/t0051-ui.mjs']) + '\n') === terms.helperSha256, 'UI_BASE_HELPER_CHANGED')
   for (const [p, sha] of Object.entries(terms.productInputs)) check(git(['rev-parse', `HEAD:${p}`]) === sha && git(['rev-parse', `${terms.sourceHead}:${p}`]) === sha, 'UI_PRODUCT_INPUT_CHANGED')
   const task = json(`${CONTROL}/state/TASK_QUEUE.json`).tasks.find(t => t.task_id === 'T-0051')
-  check(task?.owner_id === terms.owner && ['REVIEW', 'RUNNING', 'COMPLETED'].includes(task.status) && task.ui_gate === true && task.db_scope?.mode === 'none', 'UI_TASK_CONTRACT_CHANGED')
-  if (task.status === 'RUNNING') check(task.run?.session_id === terms.actor && task.run?.pid === actor.pid, 'UI_ACTIVE_ACTOR_CHANGED')
+  check(task?.owner_id === terms.owner && ['REVIEW', 'IN_PROGRESS', 'COMPLETED'].includes(task.status) && task.ui_gate === true && task.db_scope?.mode === 'none', 'UI_TASK_CONTRACT_CHANGED')
+  if (task.status === 'IN_PROGRESS') check(task.run?.session_id === terms.actor && task.run?.pid === actor.pid, 'UI_ACTIVE_ACTOR_CHANGED')
   return { ...proposal, decisionHash: hash([approval, hold]), taskContracts: { 'T-0051': contractForTask(task) }, tasks: [{ id: task.task_id, state: task.status, run: task.run }] }
 }
 export function assertUiCoordination(state, command, at, authority, binding, { reserve = false } = {}, profile = UI_SCOPE) {
   const grant = state[profile.stateKey]
   check(state.dl0294?.status !== 'ACTIVE', 'CLOSED_LEGACY_SCOPE_REQUIRED')
-  if (profile === UI_RECHECK) check(state[STATE_KEY]?.status !== 'ACTIVE', 'CLOSED_LEGACY_SCOPE_REQUIRED')
+  if (profile.stateKey === UI_RECHECK.stateKey) check(state[STATE_KEY]?.status !== 'ACTIVE', 'CLOSED_LEGACY_SCOPE_REQUIRED')
+  if (profile === UI_RECHECK_FOLLOWUP) {
+    const first = state.commands.find(c => c.id === UI_RECHECK.requestId)
+    const result = first?.observation?.result?.value
+    check(first?.sendAttempts === 1 && first.verification?.responseFormat === 'PASS' && result?.request_id === UI_RECHECK.requestId &&
+      result.lead_uuid === ROOT_THREAD && result.status === 'RESULT' && result.auth_counts_this_request?.refresh === 0 &&
+      result.auth_counts_this_request?.db_reads === 0 && result.auth_counts_this_request?.auth_or_profile_reads === 0, 'UI_FOLLOWUP_PREREQUISITE_MISSING')
+    const reported = result.facts?.find(f => f.task_id === 'T-0051')
+    check(!authority.tasks.length || authority.tasks[0].run?.run_seq === reported?.run_seq, 'UI_FOLLOWUP_RUN_CHANGED')
+  }
   check(scopeTime(at, profile) && grant?.status === 'ACTIVE' && !grant.revokedAt && grant.digest === profile.digest && grant.approvedAt === profile.approvedAt && grant.expires === profile.expires &&
     grant.root === ROOT_THREAD && grant.principal === command.principal, 'UI_GRANT_INACTIVE')
   check(command.intent === 'root_coordination' && command.id === profile.requestId && command.requestId === profile.requestId && command.target === ROOT_THREAD &&
@@ -65,22 +81,24 @@ export const UI_PROFILE = { requestId: REQUEST_ID, digest: DIGEST, messageHash: 
 export async function runT0051Ui({ words, now, scope = UI_SCOPE }) {
   // No protected state, credentials, network, app or browser access in this mode.
   if (words.length === 1 && words[0] === 'preflight') return inspectUiPreparation()
-  check(words.length === 2 && ACTIONS.includes(words[0]) && words[1] === STATE && os.userInfo().username === 'kille', 'UI_ARGUMENTS_INVALID')
+  check(words.length === 2 && actionsFor(scope).includes(words[0]) && words[1] === STATE && os.userInfo().username === 'kille', 'UI_ARGUMENTS_INVALID')
   const [action] = words
+  let requestScope = action === 'continue' ? UI_RECHECK_FOLLOWUP : scope
   const policy = () => check(verifyT0051UiPolicy(commandFor(action, scope), json(scope.manifest), { at: now(), profile: scope }), 'UI_POLICY_UNVERIFIED')
   policy()
   const base = createStore(path.dirname(STATE))
   const store = { read() { policy(); return base.read() }, update(fn) { policy(); return base.update(fn) } }
+  if (scope === UI_RECHECK && action === 'collect' && store.read().commands.some(c => c.id === UI_RECHECK_FOLLOWUP.requestId)) requestScope = UI_RECHECK_FOLLOWUP
   const binding = createBinding({ store, controlRoot: CONTROL, now, principal: 'local:kille', verifyIdeProcess: verifyIdeIdentity })
   const targetConfig = { ownerId: 'independent-review', sessionId: ROOT_THREAD, codeHome: 'D:/cx' }
   const localHistory = await createLocalHistory({ codeHome: 'D:/cx', compatibilityProfile: PROFILE })
   const transport = await createCodexTransport({ controlRoot: CONTROL, repoRoot: REPO, executable: QUEUE_EXE, binding, targetConfig, localHistory, store, now,
-    rootApprovalScope: scope.scope, authorizeRoot: (s, c, at, opts) => { policy(); assertUiCoordination(s, c, at, readUiAuthority(scope), binding.inspect(targetConfig), opts, scope) } })
+    rootApprovalScope: scope.scope, authorizeRoot: (s, c, at, opts) => { policy(); assertUiCoordination(s, c, at, readUiAuthority(requestScope), binding.inspect(targetConfig), opts, requestScope) } })
   const collectEvidence = createEvidence({ controlRoot: CONTROL, repoRoot: REPO, now, gitExecutable: 'C:/Program Files/Git/cmd/git.exe' })
-  const profile = { requestId: scope.requestId, digest: scope.digest, messageHash: scope.messageHash, approvedAt: scope.approvedAt, expires: scope.expires,
-    stateKey: scope.stateKey, approvalScope: scope.scope, authorize: (s, c, at, a, b, opts) => assertUiCoordination(s, c, at, a, b, opts, scope) }
-  const controller = createRootContinuation({ store, transport, now, authority: () => readUiAuthority(scope), collectEvidence, profile })
-  try { return await controller[{ dispatch: 'send', close: 'revoke' }[action] || action]() } finally { transport.close() }
+  const profile = { requestId: requestScope.requestId, digest: scope.digest, messageHash: requestScope.messageHash, approvedAt: scope.approvedAt, expires: scope.expires,
+    stateKey: scope.stateKey, approvalScope: scope.scope, authorize: (s, c, at, a, b, opts) => assertUiCoordination(s, c, at, a, b, opts, requestScope) }
+  const controller = createRootContinuation({ store, transport, now, authority: () => readUiAuthority(requestScope), collectEvidence, profile })
+  try { return await controller[{ dispatch: 'send', continue: 'send', close: 'revoke' }[action] || action]() } finally { transport.close() }
 }
 
 const PROFILE_SOURCES = ['supabase/migrations/20251101000005_user_stats_table.sql',
@@ -127,11 +145,12 @@ export async function withUiWriter({ terms, authorize = () => false, startTask, 
     terms.worktree === 'D:/workspace/vocaflow-admin-restructure-20261019' && await authorize() === true, 'UI_WRITER_NOT_AUTHORIZED')
   // Source/schema mismatch must stop preparation before the callback can consume Auth.
   const profileContract = profileReadContract()
+  const writerContract = officialWriterContract()
   const started = await startTask()
   check(started?.ok === true && started.code === 0, 'UI_TASK_START_FAILED')
   const verify = () => {
     const s = inspect()
-    check(s?.task?.task_id === 'T-0051' && s.task.status === 'RUNNING' && s.task.owner_id === terms.owner &&
+    check(s?.task?.task_id === 'T-0051' && s.task.status === writerContract.activeState && s.task.owner_id === terms.owner &&
       s.actor === terms.actor && s.task.run?.session_id === terms.actor && s.task.run.agent === 'codex' &&
       s.worktree === terms.worktree && s.branch === 'feat/admin-restructure-20261019' &&
       s.head === terms.sourceHead && s.task.run.start_head === s.head &&
@@ -146,6 +165,15 @@ export async function withUiWriter({ terms, authorize = () => false, startTask, 
   // The callback must use guard() immediately before EVERY authorized mutation; no implicit FF.
   const guard = async () => { check(await authorize() === true, 'UI_WRITER_NOT_AUTHORIZED'); check(verify() === before, 'UI_WRITER_CHANGED') }
   return operation(guard, profileContract)
+}
+
+/** Bind the preflight to the real VFC transition, not a VUDA display label or a fabricated fixture. */
+export function officialWriterContract(read = p => fs.readFileSync(p, 'utf8')) {
+  const source = read(`${CONTROL}/lib/tasks.mjs`).replaceAll('\r\n', '\n')
+  const cli = read(`${CONTROL}/bin/vfc.mjs`).replaceAll('\r\n', '\n')
+  check(/history\(t, 'READY', 'IN_PROGRESS', owner_id, session\?\.label\)/.test(source) &&
+    /started\.run\.start_head = execFileSync\('git', \['-C', started.worktree, 'rev-parse', 'HEAD'\]/.test(cli), 'UI_OFFICIAL_WRITER_CONTRACT_CHANGED')
+  return { activeState: 'IN_PROGRESS', sourceSha256: messageDigest(source), cliSha256: messageDigest(cli) }
 }
 
 /** Read the official run and exact product lock in memory; never return lock tokens. */
@@ -187,7 +215,7 @@ export async function inspectUiPreparation(root = REPO) {
   const trackedClean = git(['status', '--porcelain', '--untracked-files=no']) === ''
   const specs = ['apps/web/tests/e2e/admin-final.spec.ts', 'apps/web/tests/e2e/admin-restructure.spec.ts', 'apps/web/playwright.config.ts']
   const { UI_CHECKS } = await import(pathToFileURL(`${CONTROL}/lib/uigate.mjs`).href)
-  return { mode: 'OFFLINE_ONLY', contract, tooling: { nextExecutablePresent: next, chromiumExecutablePresent: chromium,
+  return { mode: 'OFFLINE_ONLY', contract, writerContract: officialWriterContract(), tooling: { nextExecutablePresent: next, chromiumExecutablePresent: chromium,
     appBuild: 'NOT_RUN', appStart: 'NOT_RUN', browserLaunch: 'NOT_RUN' },
     workspace: { head: git(['rev-parse', 'HEAD']), branch: git(['symbolic-ref', '--short', 'HEAD']), trackedClean, productInputsMatch,
       synchronization: productInputsMatch && trackedClean ? 'NO_GIT_MUTATION_NEEDED' : 'BLOCKED' },
