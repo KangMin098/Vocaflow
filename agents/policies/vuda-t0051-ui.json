@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "enabled": true,
+  "enabled": false,
   "requestId": "6911cc26-c073-4dd2-ba70-a5637a9d76c2",
   "digest": "f4b7cc2bacec2ef3526f18f880e8ee029b6d61483f5b5777575824c61c252240",
   "root": "01a1720c-2ed2-70f3-abc2-d4b149c0fbee",
@@ -161,7 +161,7 @@
     },
     {
       "file": "D:/workspace/Vocaflow-main-serving/docs/VUDA.md",
-      "sha256": "35b6a53e081c43b8cbdf3bee21875f013892ec010990d262e4a6d6c310551f81"
+      "sha256": "b3f3930e64d6304d65f185239d418217a9384c6daa1b80491f9d2e397fc10248"
     },
     {
       "file": "D:/workspace/Vocaflow-main-serving/scripts/vuda/t0051-ui.mjs",

@@ -1,6 +1,18 @@
 <!-- docs/VUDA.md -->
 # VUDA local delegate
 
+## T-0051 한정 실행 종료 — 실제 UI NOT_RUN (2026-11-07)
+
+요청 `6911cc26-c073-4dd2-ba70-a5637a9d76c2`는 기존 Root에 1회 전달했고 실제 ACK와 RESULT를 자동 수집했다. 재전송·추가 GPT 호출·사용자 수동 중계는 0회이며 이번 사용자 승인 1회 이후 추가 승인 요청은 없었다. 기존 담당자가 기준 `32c6a3e63`에서 run 3을 수행하고 REVIEW로 제출했다. 새 제품 구현·제품 커밋·추가 main 통합은 없었다.
+
+정상 Auth 갱신 1회와 실제 본인 확인은 각각 HTTP 200이었다. 그러나 검증용 `user_profiles` 필터가 제품의 `user_id` 대신 `id`를 사용해 HTTP 400으로 중단했다. **검증 쿼리의 정적 계약 불일치는 확인됐으나 서버 상세 오류코드는 저장되지 않아 UNKNOWN이다.** 계정 이상이나 제품 Auth 결함으로 확정하지 않는다. 다음 검증은 제품 `apps/web/src/lib/auth/require-admin.ts`의 `user_id` 및 `role,status` 계약을 따라야 한다. 갱신 한도는 소진됐고 메모리의 새 인증 정보는 폐기되어 추가 갱신·다른 계정·권한 우회로 이어가지 않았다. 원본 인증 파일 SHA는 불변이다.
+
+앱·브라우저 실행은 0회, 필수 PC UI 10항목은 모두 **NOT_RUN**이다. 관리자 활성 상태, 기존 수행·적용 fixture 적격성, 설치 RPC의 읽기 전용성은 미확인이다. Root 독립 검토 `DL-0297`은 HOLD이며 `DL-0295 HOLD`와 T-0051 REVIEW를 유지한다. VUDA 응답은 `ANSWERED_UNVERIFIED`다. Root 원문이 `unknown` 대신 `unknowns`를 반환한 형식 결함도 보존하고 FAIL을 사후 PASS로 변경하지 않는다.
+
+독립 검토 원본: `D:/workspace/Vocaflow-AI-Control/verification/reviews/T-0051-ui-acceptance-20261107-01.root-review.json`, SHA-256 `1d6e5c301c68dd7ff58ede274efc3e392e16f916adec26f239bfb675033d4f19`. 담당자 원본 `t0051-r3-ui-prerequisite-results.json` SHA-256 `900d6fba0871302c46e947ad337b71c506e13479ce717ff22a80f95fb51770f4`와 `t0051-r3-auth-result.json` SHA-256 `48fcc4864cff389b2124e8bb8f1a02ff65b8bab3bc5e538b2ca38cce3d9c9bad`를 재계산해 대조했다. 공식 VFC 근거는 `T-0051-R3-E11`, 결과 `not_run`이다. 잠금 획득 실패 뒤 승인된 fast-forward가 진행된 절차 오류도 원본·독립 리뷰에 보존했다. 이후 공식 task 잠금은 Auth 실행 전에 획득했고 해제했으며, 전체 Git 절차를 PASS로 주장하지 않는다.
+
+새 grant는 명시적으로 REVOKED 처리했고 새 정책 manifest도 비활성화했다. 예전 DL-0294 예외와 보류 V2는 활성화하지 않았다. 구현 검증 VUDA 224/224, 보안·정책 138/138, 설정 13/13 PASS는 UI 수용과 별개다. 기존 제품 검사 17 PASS·재사용 26 PASS도 유지한다. 실제 UI 재개에는 올바른 조회, 유효하고 승인된 기존 인증 컨텍스트, fixture·RPC 선행 입증이 필요하다. 소진된 갱신 승인은 재사용하지 않는다. 초기 사용자 대리 목표는 기존 조직 연결·결과 자동 회수까지 부분 입증됐으며 실제 UI·독립 APPROVE·VFC 완료는 미달성이다.
+
 ## T-0051 새 한정 실행 승인 적용 (2026-11-07)
 
 사용자는 요청 `6911cc26-c073-4dd2-ba70-a5637a9d76c2`와 digest `f4b7cc2bacec2ef3526f18f880e8ee029b6d61483f5b5777575824c61c252240`의 통합 UI 검증·독립 수용을 이 대화에서 명시 승인했다. 승인 실행 처리의 보수적 시작 시각은 `2026-11-07T07:07:59Z`, 고정 만료는 `2026-11-07T11:07:59Z`이며 재시작으로 연장하지 않는다. 아래 `PREPARED_NOT_AUTHORIZED` 계약 원문은 승인 대상의 고정 증거로 보존하고, 실제 활성 상태는 새 `t0051UiAcceptance` 기록과 새 정책 manifest에서 관리한다. 예전 DL-0294 grant·예외를 다시 활성화하지 않는다.
