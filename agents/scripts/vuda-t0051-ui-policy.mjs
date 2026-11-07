@@ -39,8 +39,9 @@ export function verifyT0051UiPolicy(command, manifest, { io = fs, env = process.
       manifest.followup?.messageHash !== UI_RECHECK_FOLLOWUP.messageHash)) return false
     if (Object.entries(env).some(([key, value]) => value && !(/^GIT_PAGER$/i.test(key) && value === 'cat') &&
       (/^(VUDA_|GIT_)/i.test(key) || /^(NODE_OPTIONS|NODE_PATH|VF_DB_APPROVAL_DIR)$/i.test(key)))) return false
-    if (!canonical(profile.manifest, io) || !Array.isArray(manifest.files) || manifest.files.length !== PIN_FILES.length) return false
-    for (const [i, file] of PIN_FILES.entries()) {
+    const pins = profile.pinFiles || PIN_FILES // Profiles are trusted, fixed imports, never CLI/user input.
+    if (!canonical(profile.manifest, io) || !Array.isArray(manifest.files) || manifest.files.length !== pins.length) return false
+    for (const [i, file] of pins.entries()) {
       const pin = manifest.files[i]
       if (pin?.file !== file || !/^[a-f0-9]{64}$/.test(pin.sha256) || !canonical(file, io) || createHash('sha256').update(io.readFileSync(file)).digest('hex') !== pin.sha256) return false
     }

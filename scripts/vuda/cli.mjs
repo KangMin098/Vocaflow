@@ -30,6 +30,13 @@ const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../
 const controlRoot = process.env.VUDA_CONTROL_ROOT || 'D:/workspace/Vocaflow-AI-Control'
 const now = () => new Date().toISOString()
 const [mode = 'chat', ...words] = process.argv.slice(2)
+if (mode === 'root-decision') {
+  try {
+    const { runRootDecision } = await import('./root-decision.mjs')
+    console.log(JSON.stringify(await runRootDecision({ words, now })))
+  } catch (error) { console.error(JSON.stringify({ error: error.code || 'ROOT_DECISION_FAILED' })); process.exitCode = 1 }
+  process.exit(process.exitCode || 0)
+}
 if (mode === 't0051-ui' || mode === 't0051-ui-recheck') {
   try {
     const { runT0051Ui } = await import('./t0051-ui.mjs')

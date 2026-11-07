@@ -1,6 +1,14 @@
 <!-- docs/VUDA.md -->
 # VUDA local delegate
 
+## Root 단일 결정 요청 — 새 승인 적용 (2026-11-07)
+
+사용자는 기준 `aa6e67273`의 요청 `9dc67bd6-6307-4952-a7c9-7acee9798f2b`와 정확한 정규 VUDA 경로의 한정 정책 보완을 새로 명시 승인했다. 승인 확인 시각을 `2026-11-07T08:49:20Z`, 고정 만료를 `2026-11-07T12:49:20Z`로 기록한다. Root 1건·재전송 0·다른 Agent 메시지 0·GPT 0·제품 착수 0·Auth/DB 0 범위다. 아래 고정 제안 JSON의 PENDING 표기는 당시 원문으로 보존하며, 이 승인으로 과거 위임을 부활시키지 않는다.
+
+기존 `createRootContinuation`·Codex 전달/수집·원자적 store를 재사용한다. 새 `root-decision` 진입점은 승인된 고정 Request ID만 연결하고, 새 manifest는 정확한 Node/기존 CLI·모듈·Root 프로세스/코드 해시와 정규 state 경로를 검사한다. 일반 `.vocaflow`·DB 티켓 보호, 종료된 세 manifest, V2 보류는 유지한다. 해당 Request ID/새 grant를 제외한 지시·승인·usage·다른 상태가 바뀌면 트랜잭션을 거부한다. 이 경로는 새 관리 시스템이나 제품 실행 위임이 아니다.
+
+독립 보안 검토 `/root/dl0294_security_review`는 수집 시 binding 변경 누락 1건을 지적했고, 고정 binding·저장 command/grant·원문·시점·현재 TASK 계약을 기존 observe 전후에 대조해 해소했다. 최종 verdict=pass, 검토된 `root-decision.mjs` SHA-256=`f9e4f2cb5fb74158e6554cfd5843710618605ed18a2d0124cab14f9537518891`다. VUDA **287/287**(새 요청 15건 포함), 보안·정책 **138/138**, 설정 **13/13 PASS**를 확보했으며 실제 정식 guard 검증과 전송 직전 정본/신원/해시 재확인이 남아 있다. 이 검사 결과는 실제 Root ACK/RESULT 또는 제품 E2E 성공이 아니다.
+
 ## 초기 제품 E2E — T-0051 분리 및 Root 단일 결정 패키지 (2026-11-07)
 
 기준 `74cc840a4f5b09bb6fa0ea91403a9a65b68fcf32` 이후 제품 코드·VFC 변경은 확인되지 않았다. VFC `updated_at=2026-11-07T08:16:13.759Z`, READY는 **5건**이다. 이전 6건에서 T-0051이 REVIEW로 이동한 차이를 반영했으며 전체 차단 목록을 다시 조사하지 않았다. T-0051의 계정/RPC 조사는 동결하고 DL-0300 HOLD·REVIEW run 5·UI 10항목 NOT_RUN을 별도 외부 의존성으로 보존한다.

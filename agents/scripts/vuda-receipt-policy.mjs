@@ -5,6 +5,7 @@ import path from 'node:path'
 import { createHash } from 'node:crypto'
 import { approvedDl0294Exception } from './vuda-dl0294-policy.mjs'
 import { approvedT0051UiException } from './vuda-t0051-ui-policy.mjs'
+import { approvedRootDecisionException } from './vuda-root-decision-policy.mjs'
 
 export const REQUEST = 'VUDA-PING-20261106-62c1a642-ad0b-482c-9816-faa3b082d72c'
 export const LEAD = '01a18b1f-557c-7a83-afb7-27129d09e4ef'
@@ -53,6 +54,7 @@ export function verifyReceiptException(command, manifest, { io = fs, env = proce
 }
 
 export function approvedReceiptException(command) {
+  if (approvedRootDecisionException(command)) return true
   if (approvedT0051UiException(command)) return true
   if (approvedDl0294Exception(command)) return true
   if (command !== COMMAND) return false
