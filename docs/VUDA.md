@@ -1,6 +1,203 @@
 <!-- docs/VUDA.md -->
 # VUDA local delegate
 
+## 실제 제품 E2E 착수 — 단일 최종 승인 계약 (2026-11-07)
+
+**PENDING_NOT_AUTHORIZED.** 사용자 지시는 계약 검토·준비이며 실제 제품 실행 승인이 아니다. 패키지 `6777b6a9-e1fb-4a1a-b5bf-477dfd0e8a83`를 한 번의 최종 승인 대상으로 고정한다. 제품 TASK 후보는 **T-0529**다. 현재 `next_seq=529`이고 해당 ID/같은 복구 제목의 작업이 없음을 확인했지만 **예약·등록하지 않았다**. 승인 후 공식 `vfc task add`에서만 생성하며, 이미 사용됐거나 동등 작업이 발견되면 새 ID/중복 TASK를 자동 생성하지 않는다.
+
+### 현재 입증된 실행 준비와 계약 충돌
+
+- 기존 owner=`admin-restructure-20261019`는 Codex 허용, actor=`01a1ac50-c61d-7353-95d0-2dcf78a115bf`, 기존 Root=`01a1720c-2ed2-70f3-abc2-d4b149c0fbee`다. 두 세션을 교체하지 않는다. 해당 owner의 IN_PROGRESS 작업은 없고, 작업 공간은 tracked clean·잠금 없음이다. 새 업무의 실제 ACK/착수는 아직 없다.
+- `D:/workspace/vocaflow-admin-restructure-20261019`의 기존 branch=`feat/admin-restructure-20261019`, HEAD=`32c6a3e63d3ed08257f93f4fd660a35d1d76e429`를 보존한다. 기준 main=`427864046ac034b485d507ea172d1320e906d7f8`과 apps/web·packages·lockfile tree가 같고 아래 3파일의 바이트도 일치한다. 승인 후 **기존 공간에서 새 branch `fix/managed-map-read-recovery-20261107`**만 사용한다. 새 worktree·owner·세션을 만들지 않는다. 다른 작업·잠금·미커밋이 있으면 branch 전환을 강행하지 않는다.
+- T-0051은 REVIEW run 5 / DL-0300 HOLD로 남긴다. 새 제품 TASK가 T-0051 계약/수용/기존 run을 인수하지 않는다. 새 작업 종료 후 안전한 상태에서 기존 branch로 복귀하며, T-0051 재개와 동시 실행하지 않는다. 기존 VFC는 새 task의 `worktree/branch`를 명시할 수 있어 owner 세션 재결속이나 T-0051의 branch 필드를 바꿀 필요가 없다.
+- T-0020은 기존 Claude-only 및 지정 ACK 조건을 유지한다. **DL-0294에서 조건부 승인된 동일 조회 실패 복구 경로만 신규 TASK가 독점 수행하는 추가 공식 배정 결정**이 필요하다. 이 범위는 Claude 쪽 중복 착수 대상에서 제외하고 결과를 재사용하도록 기록한다. T-0020의 다른 제품 목표·agent_kinds·수용 기준·세션은 변경하지 않는다. 이 결정을 받기 전에는 Codex가 해당 경로를 수정하지 않는다.
+- 실제 누락은 이미 존재하는 오류 공지의 재구현이 아니다. `readError=true`에서 항목/상세 fallback이 미확인 상태와 구분되지 않고, 선택·복귀 맥락을 유지하는 명시적 재조회가 없다. 기존 정상 상태/선택 복원·변경된 catalog 처리·키보드/URL 테스트는 재사용한다. 아직 코드 수정·새 테스트/브라우저 실행은 하지 않았다.
+
+### 승인 대상 VFC 제품 TASK 명세
+
+아래 명세는 제안 원문이다. `approval_required=false`는 DB/secret/deploy 종류의 별도 승인이 없는 db_scope=none 작업이라는 기존 VFC 필드 의미이며, **이번 신규 배정에 필요한 사용자 승인을 면제하지 않는다**. `duplicate_reason`/`reopen_reason`도 정본 상태나 보호 게이트를 해제하지 않으며, 아래 한정 배정이 승인된 경우의 추적 근거다.
+
+```json
+{
+  "task_id": "T-0529",
+  "goal_id": "VG-L3-A1-01",
+  "title": "관리형 학습지도 조회 실패 구분 및 선택 보존 재조회",
+  "description": "Fix only the confirmed managed-map read-error presentation and explicit retry while preserving selected TASK and return context. Reuse the existing error notice, normal learning judgement and component browser tests. Package 6777b6a9-e1fb-4a1a-b5bf-477dfd0e8a83 requires explicit user approval before official registration or execution. T-0051 REVIEW and all other T-0020 Claude-only work remain unchanged.",
+  "priority": "P0",
+  "complexity": "simple",
+  "owner_id": "admin-restructure-20261019",
+  "worktree": "D:/workspace/vocaflow-admin-restructure-20261019",
+  "branch": "fix/managed-map-read-recovery-20261107",
+  "base_commit": "427864046ac034b485d507ea172d1320e906d7f8",
+  "allowed_paths": [
+    "apps/web/src/components/csat/diagnosis/map/ManagedLearningMap.tsx",
+    "apps/web/src/lib/csat/map/management/__tests__/learner-boundary.test.tsx",
+    "apps/web/src/components/csat/diagnosis/map/__tests__/managed-learning-map-selection.test.tsx"
+  ],
+  "forbidden_paths": ["supabase/**", "**/*.sql", "**/.env*", ".github/**", "**/package.json", "**/pnpm-lock.yaml", "goals/**", "agents/**", "scripts/**"],
+  "db_scope": { "mode": "none", "targets": [] },
+  "approval_required": false,
+  "approval_kinds": [],
+  "depends_on": [],
+  "criterion_claims": [{ "criterion_id": "VG-L3-A1-01-AC1", "claim": "partial" }],
+  "ui_impact": ["interaction", "navigation", "visual"],
+  "ui_acceptance": [
+    "Read failure is distinguishable from no records in task labels and selected-task details; the existing error notice remains.",
+    "An explicit retry is keyboard accessible and preserves selected TASK, map_task/map_av, return URL and current browsing context.",
+    "Successful reread shows the returned state without inventing completion or changing established learning judgement.",
+    "At PC widths 1280 and 1440 the actual component, retry, focus, error/loading/empty/success states and relevant visual regression meet the existing UI gate; unrun checks are never PASS."
+  ],
+  "acceptance": [
+    "Demonstrate the missing retry or misleading fallback before the fix using the existing real-component test path; distinguish source findings from rendered evidence.",
+    "On readError, all affected task and detail status labels express unknown/unavailable rather than no attempt; normal and empty-record states remain distinct.",
+    "Explicit retry preserves selected TASK and return/query context, avoids duplicate pending retries and supports success, continued failure and keyboard focus without data mutation.",
+    "Reuse and extend only the two named test files; affected unit, TypeScript and lint checks pass with zero in-scope failures or skips.",
+    "Mount the actual component in existing isolated Chromium tests at 1280/1440 with fixture props and transport/analytics doubles; no app Auth, DB, deployment or external data calls.",
+    "An existing independent Root session reviews actual source/diff and same-run same-commit evidence, then uses official VFC acceptance and local-integrate only after every mandatory gate passes.",
+    "Preserve T-0051 HOLD/REVIEW, T-0020 remaining Claude scope, existing history and single-writer locks; report real product commit/main inclusion and assess next work without automatically creating it."
+  ],
+  "impact": {
+    "kind": "platform",
+    "parent_goal_id": "VG-L3-A1-01",
+    "acceptance_ids": ["VG-L3-A1-01-AC1"],
+    "current_gap": "ManagedLearningMap has a read-error notice but empty error states still use not-yet-checked labels and no explicit selected-context-preserving retry exists.",
+    "expected_impact": "advances",
+    "evidence_required": ["before-fix-counterexample", "affected-unit-type-lint", "actual-component-Chromium-PC", "independent-Root-review", "official-VFC-completion", "local-main-inclusion"],
+    "next_dependency": null,
+    "out_of_scope": ["Full T-0020 v9 acceptance", "T-0051 acceptance or Auth remediation", "Learning effect claims", "DB/Auth/rights/deployment changes", "New VUDA infrastructure"],
+    "dependency_type": "direct"
+  },
+  "duplicate_reason": "Only after explicit package approval, allocate this narrow recovery scope exclusively to the existing Codex owner and exclude duplicate Claude recovery work under DL-0294; preserve all other T-0020 ownership and gates.",
+  "reopen_reason": "Preserve completed selection/return behaviour and evidence; address only the source-confirmed read-error fallback and absent retry not covered by the prior completed scope.",
+  "source": "USER-APPROVAL-PACKAGE:6777b6a9-e1fb-4a1a-b5bf-477dfd0e8a83"
+}
+```
+
+### 승인 후 연속 실행·통신·기록 한도
+
+이 패키지는 위 신규 TASK 1건의 공식 배정과 해당 3파일에 대한 기존 owner의 한정 실행 권한, 겹치는 DL-0294 복구 범위의 추가 배정 결정을 함께 승인받는다. 기존 owner의 일반 역할·다른 경로·T-0020 Claude-only를 바꾸는 위임은 아니다. 실제 상태 등록은 공식 VFC 명령/트랜잭션만 사용하며 원본 JSON을 직접 수정하거나 사용자 APPROVED 결정·실행 ACK를 모델이 만들어 넣지 않는다.
+
+- 승인 확인부터 **최대 8시간**, VUDA→기존 Root 메시지 최대 **2건**(최초 통합 실행, 필요한 경우 같은 TASK의 증거 보완/재작업 1건), 각 Request ID 재전송 **0회**다. Root→지정된 기존 child 작업 지시는 최초 1회와 객관적 범위 내 재작업 1회까지다. 상태/결과 대기는 전송·TASK 생성으로 세지 않으며 무제한 재시도하지 않는다. 새 GPT API 호출/예산은 **0회/$0**다.
+- 최초 Request ID=`447230a2-f56b-49ae-8edd-02687e51524e`, 조건부 후속 ID=`85418543-02cf-4082-b681-462c3fa5c56d`다. 첫 RESULT의 실제 실패/증거 누락이 같은 TASK 범위 안에서 확인된 경우에만 후속을 사용한다. 이미 완료된 업무나 불확실한 전송은 재전송하지 않는다.
+- 기존 Root가 정상 지원되는 기존 child 후속 지시로 actor를 재사용한다. `codex resume`, 새 세션/Agent/Lead 생성, 임의 owner 재결속은 하지 않는다. actor가 응답하지 않거나 다른 owner/작업/잠금과 충돌하면 해당 실행을 중단한다. 새 제품 ACK·착수·run/증거·수용·통합을 각각 확인한다.
+- 제품 변경은 위 3파일뿐이다. 기존 VFC run/리뷰/증거 및 ignored 산출물에 기록하고, 단일 writer의 기존 통합 기록/CHANGELOG 한 줄과 `docs/VUDA.md`의 결과 기록은 제품 범위와 별도로 유지한다. 다른 제품 문서·라우트·RPC·의존성을 변경하지 않는다.
+- VUDA의 새 패키지 기록·전달·수집은 기존 Core와 정규 `C:/Users/kille/.vocaflow/vuda/state.json`만 재사용한다. 정확한 신규 요청/단계만 허용하는 최소 계약/정책 보완이 필요하면 **독립 보안 검토·코드 해시/정규 경로 검사·영향 보안 회귀·정식 guard 검증 후에만** 적용하도록 함께 승인받는다. 종료된 네 위임/정책·V2를 재활성화하지 않으며 일반 `.vocaflow`·DB 티켓 보호는 유지한다.
+- 실제 제품 검증은 db_scope=none의 단위/통합 및 기존 격리 Chromium 컴포넌트 경로에 한정한다. 1280/1440 PC·키보드/초점·실패/빈 기록/재시도/성공·선택/복귀를 검증한다. 실 Auth·DB·전체 앱 로그인 E2E·외부 호출이 필요하면 해당 부분은 UNKNOWN/BLOCKED이며 별도 승인 없이 실행하지 않는다. 더 좁은 gate로 바꾸거나 테스트 doubles를 실환경 PASS로 기록하지 않는다.
+- 제작은 기존 child, 독립 수용은 기존 Root의 실제 별도 세션이다. Root는 제품을 직접 수정한 뒤 자기 수용하지 않는다. 기존 mandatory gate에 추가 역할/검증이 실제 요구되면 임의 해제하지 않는다. 정상 완료는 `REVIEW → 독립 수용 → COMPLETED → 중앙 local-integrate → main 단일 writer 통합` 순서이며 T-0195 단계 통합 예외를 전용하지 않는다.
+- 범위 내 확인된 비보안 결함의 수정·재검증은 동일 TASK에서 최대 1회 연속 수행한다. 세 파일 밖 변경, 승인 확대, 신원/계약 변경, 취소/만료 또는 예상 밖 쓰기 필요 시 중단한다. 실제 통합이 확인되면 다음 독립 업무를 판단해 보고하며 새 TASK/전송/제품 실행을 자동 파생하지 않는다.
+
+### 사전 검증과 현재 상태
+
+현재 신규 TASK/공식 결정/branch/owner 변경·Agent 메시지·제품 수정·테스트/브라우저·GPT·Auth/DB 실행은 **0**이다. 기존 VUDA 287/287·보안 138/138·설정 13/13 증거를 재사용하며 이를 제품 검증으로 승격하지 않는다. 계약 정적 검사와 공식 addTask의 복제 상태 메모리 검증만 수행해 등록 적합성을 확인한다. 이것은 실제 VFC 등록/작업 시작이 아니다. 승인 전에는 이 절의 어느 실행 단계도 활성화하지 않는다.
+
+공식 `addTask`를 복제 상태에서 검사한 결과, 위 명세는 3파일·db_scope=none·READY 후보로 적합했고 실제 정본 세 파일은 불변이었다. UI 영향의 합집합은 기존 10검사를 모두 요구한다. 이 요건을 사후 축소하지 않는다. 실제 등록·테스트 PASS가 아니라 **MEMORY_ONLY_MOCK** 판정이다. VFC 작업 명세 digest(JSON.stringify): `bbbfe7604e804b7754322113639375a3f3c9316db59d8cdeb9df9cf77813739f`.
+
+### 통합 위임 계약과 고정 Root 요청
+
+```json
+{
+  "status": "PENDING_NOT_AUTHORIZED",
+  "packageId": "6777b6a9-e1fb-4a1a-b5bf-477dfd0e8a83",
+  "taskId": "T-0529",
+  "taskSpecDigest": "bbbfe7604e804b7754322113639375a3f3c9316db59d8cdeb9df9cf77813739f",
+  "baseMain": "427864046ac034b485d507ea172d1320e906d7f8",
+  "root": {
+    "owner": "independent-review",
+    "session": "01a1720c-2ed2-70f3-abc2-d4b149c0fbee"
+  },
+  "producer": {
+    "owner": "admin-restructure-20261019",
+    "session": "01a1ac50-c61d-7353-95d0-2dcf78a115bf"
+  },
+  "workspace": "D:/workspace/vocaflow-admin-restructure-20261019",
+  "branch": "fix/managed-map-read-recovery-20261107",
+  "exclusiveRecoveryScope": "Allocate only the taskSpec's three-file read-failure recovery to the existing Codex actor; exclude duplicate recovery under DL-0294 while preserving the remaining T-0020 Claude-only contract and T-0051 REVIEW/HOLD.",
+  "authority": [
+    "One official product TASK registration",
+    "Exact task-local Codex assignment",
+    "Existing actor handoff and scoped implementation",
+    "Existing isolated component/unit/type/lint verification",
+    "One in-scope correction and targeted rerun",
+    "Independent existing Root acceptance",
+    "Official VFC completion and single-writer local integration",
+    "VUDA collection and independent comparison",
+    "Next-work assessment only"
+  ],
+  "limits": {
+    "hoursFromExplicitApproval": 8,
+    "rootMessages": 2,
+    "existingChildInstructions": 2,
+    "resendsPerRequest": 0,
+    "reworkRounds": 1,
+    "gptApiCalls": 0,
+    "gptBudgetUsd": 0
+  },
+  "initialRootRequest": "447230a2-f56b-49ae-8edd-02687e51524e",
+  "conditionalRootRequest": "85418543-02cf-4082-b681-462c3fa5c56d",
+  "deliveryPolicy": {
+    "state": "C:/Users/kille/.vocaflow/vuda/state.json",
+    "newScopeOnly": true,
+    "conditions": [
+      "Independent security review",
+      "Exact canonical paths and code hashes",
+      "Affected security regressions",
+      "Official guard validation"
+    ],
+    "generalProtectionRelaxation": false,
+    "reactivateClosedScopes": false
+  },
+  "recording": [
+    "Official VFC run/review/evidence records",
+    "Existing ignored product artifacts",
+    "Existing single-writer integration record and one CHANGELOG line",
+    "VUDA canonical request state and docs/VUDA.md result"
+  ],
+  "excluded": [
+    "Other product files",
+    "T-0051 acceptance",
+    "Remaining T-0020 Claude scope",
+    "New owner/agent/session/worktree",
+    "Forced resume/rebinding",
+    "Live Auth/DB",
+    "Rights/security/deployment/remote changes",
+    "Paid GPT API",
+    "Automatic follow-on TASK creation or execution",
+    "T-0195-only stage integration exception"
+  ],
+  "stopOn": [
+    "No explicit approval or revoked/expired approval",
+    "Task ID taken or equivalent task exists",
+    "Actor/workspace/lock/contract conflict",
+    "Unexpected out-of-scope code or data effects",
+    "Missing mandatory independent review or evidence",
+    "Denied or unverified delivery policy",
+    "Ambiguous send outcome"
+  ],
+  "acceptanceBoundary": "Only actual scoped implementation, evidence, independent Root acceptance, VFC completion and local main inclusion can pass this product package; no full-app Auth/DB E2E, learning-effect, full v9 or general VUDA-autonomy claim.",
+  "initialMessageSha256": "1704f3ccd21373c22a54deff45ea27bd78793570e91c6c60bfaea82eab835fcb",
+  "conditionalMessageSha256": "69597a2c709bc098eb81779a421db58e75885652bdd4acc224a525dd6b739efb"
+}
+```
+
+최초 Root 원문(승인 전 전송 금지):
+
+```text
+VUDA scoped product implementation package 6777b6a9-e1fb-4a1a-b5bf-477dfd0e8a83. Request ID 447230a2-f56b-49ae-8edd-02687e51524e. Recipient: existing Root 01a1720c-2ed2-70f3-abc2-d4b149c0fbee. Act only after explicit approval of this package in docs/VUDA.md, including taskSpec digest bbbfe7604e804b7754322113639375a3f3c9316db59d8cdeb9df9cf77813739f and narrow DL-0294 recovery-scope allocation. This is not an extension of any closed VUDA grant.
+Register only proposed T-0529 through official VFC if that ID is unused and no equivalent work exists. Retain owner admin-restructure-20261019 and existing child 01a1ac50-c61d-7353-95d0-2dcf78a115bf. Reuse its clean owned workspace and create only fix/managed-map-read-recovery-20261107; preserve the original T-0051 branch, run5 REVIEW and DL-0300 HOLD. Do not replace or rebind actors. The exact taskSpec permits only ManagedLearningMap.tsx and the two named existing tests. Preserve all other T-0020 Claude-only work; record the approved narrow nonduplication allocation through official procedures, never by silently editing existing contracts.
+Use the existing child for implementation, not a new worker. First prove the missing explicit retry/misleading read-error fallback with existing tests, then implement only error/no-record distinction and explicit retry preserving selected TASK and return context. Reuse normal judgement, existing error notice, selection and catalog-change behaviour. Run affected unit/type/lint and actual-component Chromium checks at 1280/1440 using the existing isolated fixture/transport path. No live Auth/DB, app login, external calls, dependency changes or new Harness. Record all mandatory UI checks honestly; no unrun check is PASS. One scoped correction/rerun is permitted.
+Independently review actual source and same-run same-commit evidence as the existing Root. Do not produce code and accept it yourself. Complete the official VFC task only after its required gates; use central local-integrate and the existing main single writer. Do not use the T-0195-only stage exception. Collect actual actor ACK/start, product commit, verification, acceptance and main inclusion separately. Then assess next independent work without creating or executing it. Stop on expired/revoked approval, conflicting work/locks, out-of-scope changes, unavailable existing actor, missing evidence or unapproved data/security requirements. Limits: approval+8h, VUDA-to-Root max2 messages, Root-to-existing-child max2 work instructions, no resend, no paid GPT API. No other TASK or agent work.
+Return ACK and final RESULT with this Request ID and Root UUID. Preserve the existing wire contract: summary<=2000 UTF-16 units, facts/unknown arrays, evidence_origin/evidence_refs, one SHA per commit field. Include actual TASK/run/actor acknowledgement, exact changed paths, negative and passing checks, independent verdict, VFC state, product commit/main inclusion, preserved T-0051/T-0020 boundaries and next-work assessment. Distinguish proposals, execution and independent acceptance. If blocked, return the exact cause and the existing evidence; do not invent completion.
+```
+
+조건부 후속 Root 원문(같은 TASK의 실제 실패/증거 누락이 확인된 경우에만):
+
+```text
+VUDA bounded follow-up for approved product package 6777b6a9-e1fb-4a1a-b5bf-477dfd0e8a83. Request ID 85418543-02cf-4082-b681-462c3fa5c56d. Recipient existing Root 01a1720c-2ed2-70f3-abc2-d4b149c0fbee. Use only if initial request 447230a2-f56b-49ae-8edd-02687e51524e has an actual ACK/RESULT and VUDA independently confirms a failed in-scope check or missing completion evidence for T-0529. This is a second bounded instruction, never a resend, a new task or extended authority.
+Reuse the same existing actor, exact three-file scope, worktree and branch. Within the original approval deadline and single remaining correction/rerun allowance, address only the objectively recorded defect or collect the missing actual evidence. Preserve all mandatory review/UI/VFC/Git gates. Do not change contracts, add actors, access Auth/DB, call paid APIs, contact T-0002/Claude, reactivate closed grants or execute next work. If the defect needs broader authority, preserve the partial result and stop. Return ACK/RESULT with this ID, Root UUID and the same wire format, including evidence and actual independent acceptance/main inclusion or the precise blocker.
+```
+
+?? ?? digest(`JSON.stringify`): `6ef0177a2b3f6807d2dce2ea4a6a5d8efde0563c529f9453d996de5b417fe70b`. ?? ?? SHA-256(LF, ???? ??): `1704f3ccd21373c22a54deff45ea27bd78793570e91c6c60bfaea82eab835fcb`. ??? ?? ?? SHA-256(?? ??): `69597a2c709bc098eb81779a421db58e75885652bdd4acc224a525dd6b739efb`. ? ??? ?? ??? ????? ?? ??? ??? ???.
+
 ## Root 단일 결정 통합 결과 — NONE / 최소 제품 배정안 확정 (2026-11-07)
 
 승인 요청 `9dc67bd6-6307-4952-a7c9-7acee9798f2b`를 기존 Root `01a1720c-2ed2-70f3-abc2-d4b149c0fbee`에 **정확히 1회** 전달했다. 전송 시각은 `2026-11-07T08:57:36.692Z`(17:57:36.692 KST), 공식 queue receipt=`01a1b53a-4512-7f51-83e1-d113dd27356e`, 실제 turn=`01a1b53a-4643-7a62-83c8-df2e977dd23c`다. 동일 Request ID/Root UUID의 실제 수신·ACK·RESULT를 자동 수집했고, 새 CLI 프로세스의 재수집에서도 동일 RESULT와 digest가 보존됨을 확인했다. 재전송 0, 사용자 추가 지시/승인 0, 수동 복사·전달 0이다. 이번 패키지의 최초 사용자 승인은 1건으로 집계한다.
