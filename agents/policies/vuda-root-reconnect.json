@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "enabled": true,
+  "enabled": false,
   "requestId": "c7dacb0e-4850-453c-894a-35875c338a76",
   "root": "01a1720c-2ed2-70f3-abc2-d4b149c0fbee",
   "digest": "dd3833d1028c2036b7752884d593a146e208908831a4a28955d7cda1054b3a2c",
@@ -208,5 +208,7 @@
     "at": "2026-11-07T15:57:38.813Z",
     "exactCommands": 4,
     "mutationsBlocked": 4
-  }
+  },
+  "closedAt": "2026-11-07T16:09:13.057Z",
+  "closedReason": "ONE_MESSAGE_CONSUMED_RESULT_COLLECTED_GRANT_REVOKED"
 }

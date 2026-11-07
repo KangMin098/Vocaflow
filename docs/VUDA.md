@@ -1,6 +1,24 @@
 <!-- docs/VUDA.md -->
 # VUDA local delegate
 
+## 재연결 R0 요청 — 실제 ACK/RESULT 및 권한 종료 (2026-11-08)
+
+요청 `c7dacb0e-4850-453c-894a-35875c338a76`은 독립 보안 검토 PASS, VUDA 344/344·보안/정책 133/133·설정 13/13, 43개 코드/정규 경로 해시, 실제 PreToolUse 4개 정확한 명령 ALLOW·변형 4개 BLOCK 후 전송했다. 신원 보정은 새 고정 profile에만 적용하며 기존 PID 2376 검사와 종료된 위임은 유지한다. 공식 VFC의 Root PID 16980·부모 4232·생성 시각·이전 결속 이력·UUID·프로젝트·Root/Child 계보가 실제 검사에서 모두 일치했다.
+
+전송 시각은 UTC `2026-11-07T15:58:39.558Z`(KST 11월 8일 00:58:39.558), 공식 CLI queue receipt는 `01a1b6bb-c06d-7d20-9e06-5b247fb849a3`이다. 실제 Root turn `01a1b6bb-da1a-7ce1-98d4-f64671bdbbd9`의 수신 item `01a1b6bb-dd56-7070-bd05-70229d7ed5b4`(ordinal 139477) 다음에 동일 ID/UUID의 ACK `msg_05eda2306ac59cde016aef4abe370887d084dfdbd78f30cd51`(139478)를 수집했다. RESULT 수집 시각은 UTC `16:07:13.340Z`(KST 01:07:13.340), 원문 SHA-256은 `bc0eef1963ce386a35adb37c59b74bafc226a73d345c4ac7950e4de3380bc899`이다. 기존 버전/스키마 검증을 거친 로컬 Codex 저장소 조회로 수집했다. 공식 App Server는 `TRANSPORT_CLOSED`로 미연결이며 API 성공으로 보고하지 않는다.
+
+Root가 확정한 첫 WP는 **기존 T-0005의 조건부 재개: 실제 화면 → 챕터 완료 → `texts.status=completed`·`progress_percent=100` 저장 → 재조회**다. T-0192 구현은 main에 있으므로 재구현하지 않는다. 현재 새 제품 결함은 UNKNOWN이며 즉시 실행 가능한 새 제품 수정은 없다. 기존 owner는 `r0-learning-journey`, 등록 session은 `01a18b1f-557c-7a83-afb7-27129d09e4ef`/member `r0_storage_comparison`/PID 2768로, 새 ACK·실행 가능성은 미확인이다. 작업 공간 `D:/workspace/vocaflow-r0-journey`, branch `feat/r0-journey-20261025`, HEAD `3749258253a24414ee1f5c9a241ca4c9d18623aa`는 오래된 기준이다. 기존 작업을 보존한 최신 main 기준 정합화가 필요하며 브랜치 전체를 합치지 않는다.
+
+기존 변경 범위는 `docs/r0/reading-completion/REPRO.md`와 `apps/web/tests/e2e-isolated/r0-reading-completion.isolated.spec.ts`다. `CompleteChapterButton.tsx`·`complete-chapter.ts`·`complete-chapter-controller.ts`는 재사용 대상이며 새 제품 수정 권한이 아니다. 독립 대조에서 기존 스펙의 로컬 Auth 사용자 1명 생성·texts 2건 삽입·완료 갱신을 확인했다. 로그인/페이지의 부수 동작·실패 trace의 비밀정보 방지·데이터 보존/정리 범위를 먼저 확정해야 하며 삭제는 허용되지 않았다. 현재 T-0005의 개발 DB read 계약을 이 쓰기의 승인으로 사용하지 않는다. 로컬 Supabase 가용성은 UNKNOWN이다. 공유 DB 대체 실행, 새 계정/권한, 제품 수정은 자동 진행하지 않는다.
+
+수용 조건은 같은 사용자/text ID의 조작 전후 UI/DB 값과 재조회가 일치하고, 실패 원인을 제품/테스트/환경으로 구분하며, 실행 로그·판본·범위에 대한 Root 독립 수용을 확보하는 것이다. 실제 결함이 확인됐을 때만 정확한 수정 범위를 별도 판단한다. T-0005 성공을 R0 전체 완결이나 학습 효과로 승격하지 않는다. 독립 후보 T-0020은 지정 Claude ACK·공식 공간·잔여 범위, T-0003은 실행자·배포/secret 승인 등 외부 조건이 없어 모두 미착수이며 현재 제품 병렬 실행 수에 포함하지 않는다.
+
+RESULT의 출처 11개는 정규 파일/정확한 Git blob에 대해 독립 SHA 대조가 모두 일치했다. 관련 VFC 6건의 상태와 T-0192·T-0529·T-0530의 main 포함도 확인했다. 응답 형식은 PASS이나 `COMPLETED_AND_IN_MAIN` 등 합성 상태 문자열과 객체형 evidence_refs는 기존 자동 의미 검증 계약의 canonical 상태/참조 형식에 해당하지 않아 최종 `ANSWERED_UNVERIFIED`를 유지한다. 독립 출처 일치와 자동 의미 검증·제품 수용은 별개이며 원문·기존 판정을 사후 보정하지 않는다.
+
+이번 요청은 Root 전송 1회·재전송 0회·Child 0회·유료 API 0회·제품 착수/QA/Auth/DB 실행 0회·수동 중계 0회로 종료했다. 새 grant는 `REVOKED`, 새 manifest는 UTC `16:09:13.057Z`에 disabled로 닫았고 실제 dispatch 및 DB 티켓 변경이 다시 차단됨을 확인했다. 기존 위임 digest `afa5684af15db6840560fbe106fac0669b1580fc8abd1ce458e34b6860fab528`는 활성화·수집·종료에서 불변이다. Root·VFC 연결 복원과 실제 업무 응답 회수는 PASS, 제품 실행/CONTINUITY는 미검증이다. 현재 런타임은 중지 상태이며 다음 단계의 owner/환경/정확한 실행 권한 확보 전에는 SAFE_IDLE을 유지한다.
+
+종합 증거: `D:/workspace/Vocaflow-AI-Control/verification/local/root-reconnect--c7dacb0e-4850-453c-894a-35875c338a76.json`, SHA-256 `8ec46dc80deb7b639a0033a3e3539b8790f64c8e8f9054698446099ab011a68b`. 수집기의 파싱된 스냅샷·독립 대조·종료 증거이며 원시 HTTP 응답이 아니다. 원문은 기존 한정 VUDA 명령 기록에 보존한다.
+
 ## 재연결 신원 보정의 사용자 승인 관측 (2026-11-08)
 
 사용자가 커밋 `d1978f01c`, 계약 digest `dd3833d1028c2036b7752884d593a146e208908831a4a28955d7cda1054b3a2c`, 요청 `c7dacb0e-4850-453c-894a-35875c338a76`를 명시 승인했다. 승인 관측 시각은 UTC `2026-11-07T15:52:39Z`이며, 실행 상한은 그보다 보수적인 UTC `19:45:00Z`로 고정한다. 기존 원문과 digest는 아래에 그대로 보존한다. 검증된 PID 16980·부모 4232·생성 시각·공식 VFC 갱신 이력·프로젝트·Root/Child 저장 계보를 모두 확인하는 새 고정 profile만 추가하고, 과거 PID 검사/manifest/위임은 유지한다. 검증 완료 전 새 manifest도 disabled이며 독립 검토·회귀·정식 guard 검사 후에만 활성화한다. 전송 전 예약을 남겨 1회 사용 후 추가 전송을 차단하고, 남은 시간의 읽기 전용 ACK/RESULT 수집과 종료만 허용한다. 원문·진단·다음 행동은 보존하되 제품 실행 권한은 부여하지 않는다.
