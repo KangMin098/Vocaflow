@@ -22,7 +22,6 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { isSingleCommand, parseApply } from './db-approval.mjs'
-import { approvedReceiptException } from './vuda-receipt-policy.mjs'
 import { ROOT, findSecrets, git, isEnvFile, isMain } from './lib.mjs'
 
 const SHELL_TOOLS = /^(Bash|PowerShell|shell|local_shell|exec_command|container\.exec)$/
@@ -187,8 +186,6 @@ function checkEnvRead(verb, args) {
 export function deployApprovals(cmd) {
   const asks = []
   const denies = []
-  // Narrow explicit user approval; all existing parent/ticket protections remain below.
-  if (approvedReceiptException(cmd)) return { asks, denies }
   for (const seg of segments(cmd)) {
     const h = head(seg)
     if (!h) continue

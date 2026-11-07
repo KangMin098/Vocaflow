@@ -1,4 +1,5 @@
 # CHANGELOG
+- chore(dev): remove the retired user-delegate runtime, adapters, tests and temporary guard exceptions; preserve product code, records and shared protections.
 - fix(vuda): continue canonical next-work preparation without Root connectivity or a send grant; preserve response defects, idle state and existing execution gates.
 - fix(vuda): reconcile historical answers with later VFC/Git state, retain response and verification history, and preserve inactive delegation boundaries after product completion.
 - fix(csat): integrate accepted map read-failure retry with preserved selection/return context; repair four offline NODE_ENV fixtures without weakening type or approval gates.

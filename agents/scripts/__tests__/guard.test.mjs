@@ -7,6 +7,7 @@ import { test } from 'node:test'
 import { explain } from '../guard.mjs'
 
 const BLOCK = [
+  String.raw`& 'C:/Program Files/nodejs/node.exe' --disable-warning=ExperimentalWarning D:/workspace/Vocaflow-main-serving/scripts/vuda/cli.mjs collect-receipt C:/Users/kille/.vocaflow/vuda/verification/VUDA-PING-20261106-62c1a642-ad0b-482c-9816-faa3b082d72c.json --read-only`,
   String.raw`node scripts/db/factory-i1/deploy.mjs apply --stage db1 --approved-by text`,
   String.raw`node.exe D:\workspace\repo\scripts\db\factory-i1\deploy.mjs apply --stage db2`,
   String.raw`rm -rf node_modules`,
