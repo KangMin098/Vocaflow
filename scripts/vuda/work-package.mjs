@@ -184,8 +184,9 @@ export function createWorkPackages({ store, evidence, now, core, inspectLead, in
       })
       return get(actor, id)
     },
-    async run(actor, { id, requestEvidence = false, gptRequest = null, collect = true } = {}) {
+    async run(actor, { id, requestEvidence = false, gptRequest = null, collect = true, observeOnly = false } = {}) {
       localDiagnosticActor(actor)
+      if (typeof observeOnly !== 'boolean' || observeOnly && (requestEvidence || gptRequest)) throw failure('OBSERVATION_ARGUMENTS_INVALID')
       const lockKey = `${actor.principal}:${id}`
       if (busy.has(lockKey)) throw failure('PACKAGE_BUSY')
       busy.add(lockKey)
@@ -196,10 +197,10 @@ export function createWorkPackages({ store, evidence, now, core, inspectLead, in
         const linkedToPackage = c => c.principal === actor.principal &&
           (c.packageId === id || p.sourceCommandIds.includes(c.id) || p.taskIds.includes(c.task) && c.sendAttempts)
         const linked = store.read().commands.filter(linkedToPackage)
-        for (const c of linked.filter(c => c.state === 'QUEUED' && c.approval?.status === 'APPROVED' && !c.sendAttempts)) await core.dispatch(actor, c.id)
-        if (collect) for (const c of linked.filter(c => active.has(c.state))) await core.poll(actor, { commandId: c.id })
+        if (!observeOnly) for (const c of linked.filter(c => c.state === 'QUEUED' && c.approval?.status === 'APPROVED' && !c.sendAttempts)) await core.dispatch(actor, c.id)
+        if (collect) for (const c of linked.filter(c => active.has(c.state) && (!observeOnly || c.sendAttempts))) await core.poll(actor, { commandId: c.id })
         const operatingResult = store.read().commands.find(c => c.packageId === id && c.operationAction === 'OPERATIONS_REVIEW' && c.response?.rawDigest)
-        if (!gptRequest && p.executionDelegation?.status === 'ACTIVE' && p.executionDelegation.terms.api && operatingResult &&
+        if (!observeOnly && !gptRequest && p.executionDelegation?.status === 'ACTIVE' && p.executionDelegation.terms.api && operatingResult &&
             !p.gptRequests?.some(r => r.sourceDigest === operatingResult.response.rawDigest)) {
           gptRequest = { requestId: randomUUID(), taskId: p.taskIds.includes('T-0020') ? 'T-0020' : p.taskIds[0], executionPackageId: id,
             sourceDigest: operatingResult.response.rawDigest, sourceCommandId: operatingResult.id,

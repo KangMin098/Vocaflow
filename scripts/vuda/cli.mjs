@@ -138,12 +138,13 @@ try {
   }
   else if (mode === 'package') console.log(JSON.stringify(await core.workPackage(actor, JSON.parse(fs.readFileSync(0, 'utf8')))))
   else if (mode === 'operate') {
-    if (!words[0] || words.length > 2 || words[1] && words[1] !== '--once') throw Object.assign(new Error(), { code: 'RUNTIME_ARGUMENTS_INVALID' })
+    const flags = words.slice(1)
+    if (!words[0] || flags.some(f => !['--once', '--observe'].includes(f)) || new Set(flags).size !== flags.length) throw Object.assign(new Error(), { code: 'RUNTIME_ARGUMENTS_INVALID' })
     const controller = new AbortController()
     const stop = () => controller.abort()
     process.once('SIGINT', stop); process.once('SIGTERM', stop)
     try { console.log(JSON.stringify(await runPackageRuntime({ packages, store, directory: stateDirectory, actor, id: words[0], now,
-      once: words[1] === '--once', signal: controller.signal, onReport: r => console.log(render(r)) }))) }
+      once: flags.includes('--once'), observeOnly: flags.includes('--observe'), signal: controller.signal, onReport: r => console.log(render(r)) }))) }
     finally { process.removeListener('SIGINT', stop); process.removeListener('SIGTERM', stop) }
   }
   else if (mode === 'followup') {

@@ -53,8 +53,8 @@ async function approve(f, apiCalls = 0) {
   const p = await f.packages.proposeExecution(actor, { id: 'work', expires: '2026-11-07T02:00:00.000Z', apiCalls })
   await f.packages.decideExecution(actor, { id: 'work', digest: p.executionDelegation.digest, decision: 'approve' })
 }
-async function review(f) {
-  await f.packages.run(actor, { id: 'work', requestEvidence: true }); await f.packages.run(actor, { id: 'work' })
+async function review(f, observeOnly = false) {
+  await f.packages.run(actor, { id: 'work', requestEvidence: true }); await f.packages.run(actor, { id: 'work', observeOnly })
   const c = f.store.read().commands.find(c => c.operationAction === 'OPERATIONS_REVIEW')
   await f.packages.reviewOrganization(actor, { id: 'work', requestId: c.id, responseDigest: c.response.rawDigest })
 }
@@ -197,4 +197,79 @@ test('MOCK revocation between global reservation and fetch preserves reservation
   await assert.rejects(configured.responseClient({ requestId: 'race', input: 'Evidence', instructions: 'Analyze', format: { name: 'vuda_user_judgment_v1' }, maxOutputTokens: 8192, reasoningEffort: 'medium' }), { code: 'EXECUTION_GRANT_INVALID' })
   assert.equal(fetches, 0); assert.equal(f.store.read().usage[0].state, 'BLOCKED_BEFORE_FETCH')
   assert.equal(f.packages.get(actor, 'work').executionDelegation.apiReservations.length, 1)
+})
+
+test('MOCK observation collects sent requests but cannot dispatch queued approvals or auto-call GPT', async t => {
+  const f = await fixture(t); await approve(f, 1); await review(f, true); await plan(f)
+  const c = await f.core.preparePackageOperation(actor, { packageId: 'work', action: 'TASK_HANDOFF', taskId: f.task.id })
+  let paid = 0
+  f.core.delegate = async () => { paid++; throw Error('MUST_NOT_CALL') }
+  const before = f.calls(), grants = JSON.stringify(f.store.read().workPackages[0].executionDelegation)
+  const result = await f.packages.run(actor, { id: 'work', observeOnly: true })
+  assert.equal(f.calls(), before); assert.equal(paid, 0)
+  assert.equal(f.store.read().commands.find(x => x.id === c.id).state, 'QUEUED')
+  assert.equal(JSON.stringify(f.store.read().workPackages[0].executionDelegation), grants)
+  assert.ok(result.portfolio[0].evidence.some(x => x.result))
+  assert.equal(f.store.read().workPackages[0].gptRequests?.length || 0, 0)
+  await assert.rejects(f.packages.run(actor, { id: 'work', observeOnly: true, requestEvidence: true }), { code: 'OBSERVATION_ARGUMENTS_INVALID' })
+  await assert.rejects(f.packages.run(actor, { id: 'work', observeOnly: true, gptRequest: { requestId: 'forbidden' } }), { code: 'OBSERVATION_ARGUMENTS_INVALID' })
+})
+
+test('MOCK standalone observation remains non-dispatching after restart and preserves reservations', async t => {
+  const f = await fixture(t); await approve(f, 1); await review(f, true); await plan(f)
+  await f.core.preparePackageOperation(actor, { packageId: 'work', action: 'TASK_HANDOFF', taskId: f.task.id })
+  const before = f.calls(), grant = JSON.stringify(f.packages.get(actor, 'work').executionDelegation)
+  const args = { packages: f.packages, store: f.store, actor, id: 'work', now: f.now, observeOnly: true, once: true }
+  await runPackageRuntime(args); await runPackageRuntime(args)
+  assert.equal(f.calls(), before); assert.equal(JSON.stringify(f.packages.get(actor, 'work').executionDelegation), grant)
+  const runtime = f.packages.get(actor, 'work').runtime
+  assert.equal(runtime.observeOnly, true); assert.equal(runtime.recovery.previousState, 'STOPPED')
+  assert.equal(runtime.recovery.outcome, 'NORMAL_RESTART')
+})
+
+test('MOCK suspension past expiry records an unknown observation gap and never resumes dispatch', async t => {
+  const f = await fixture(t); await approve(f)
+  const r = await runPackageRuntime({ packages: f.packages, store: f.store, actor, id: 'work', now: f.now, observeOnly: true,
+    sleep: async () => f.setTime('2026-11-07T03:00:00.000Z') })
+  assert.equal(r.reason, 'DELEGATION_EXPIRED'); assert.equal(r.cycles, 1); assert.equal(f.calls(), 0)
+  const saved = createStore(path.join(f.root, 'state')).read().workPackages[0]
+  assert.equal(saved.runtime.observationGap.cause, 'UNKNOWN'); assert.equal(saved.runtime.observationGap.executionDuringGap, 'UNKNOWN')
+  assert.equal(saved.executionDelegation.status, 'EXPIRED')
+})
+
+test('MOCK unchanged observations back off and notify once; stop interrupts the normal timer', async t => {
+  const f = await fixture(t); await approve(f)
+  const controller = new AbortController(), waits = []; let reports = 0
+  await runPackageRuntime({ packages: f.packages, store: f.store, actor, id: 'work', now: f.now, observeOnly: true, signal: controller.signal,
+    onReport: () => { reports++ }, sleep: async ms => {
+      waits.push(ms); f.setTime(new Date(Date.parse(f.now()) + ms).toISOString())
+      if (waits.length === 3) controller.abort()
+    } })
+  assert.deepEqual(waits, [15000, 60000, 60000]); assert.equal(reports, 1); assert.equal(f.calls(), 0)
+  const stop = new AbortController()
+  const r = await runPackageRuntime({ packages: f.packages, store: f.store, actor, id: 'work', now: f.now, observeOnly: true,
+    signal: stop.signal, onReport: () => stop.abort() })
+  assert.equal(r.reason, 'STOP_REQUESTED'); assert.equal(r.cycles, 1)
+})
+
+test('MOCK network failure stops with durable error; restart retains grant and does not retry a send', async t => {
+  const f = await fixture(t); await approve(f)
+  const run = f.packages.run, before = JSON.stringify(f.packages.get(actor, 'work').executionDelegation)
+  f.packages.run = async () => { throw Object.assign(Error(), { code: 'MOCK_NETWORK_LOST' }) }
+  const args = { packages: f.packages, store: f.store, actor, id: 'work', now: f.now, observeOnly: true, once: true }
+  await assert.rejects(runPackageRuntime(args), { code: 'MOCK_NETWORK_LOST' })
+  assert.equal(createStore(path.join(f.root, 'state')).read().workPackages[0].runtime.reason, 'MOCK_NETWORK_LOST')
+  f.packages.run = run; await runPackageRuntime(args)
+  assert.equal(f.packages.get(actor, 'work').runtime.recovery.previousState, 'ERROR')
+  assert.equal(f.packages.get(actor, 'work').runtime.recovery.previousReason, 'MOCK_NETWORK_LOST')
+  await runPackageRuntime(args)
+  assert.equal(f.packages.get(actor, 'work').runtime.lastFailure.reason, 'MOCK_NETWORK_LOST')
+  assert.equal(JSON.stringify(f.packages.get(actor, 'work').executionDelegation), before); assert.equal(f.calls(), 0)
+})
+
+test('MOCK backward clock is blocked before another collection or send', async t => {
+  const f = await fixture(t); await approve(f)
+  await assert.rejects(runPackageRuntime({ packages: f.packages, store: f.store, actor, id: 'work', now: f.now, observeOnly: true,
+    sleep: async () => f.setTime('2026-11-07T00:59:00.000Z') }), { code: 'RUNTIME_CLOCK_UNTRUSTED' })
+  assert.equal(f.packages.get(actor, 'work').runtime.cycles, 1); assert.equal(f.calls(), 0)
 })
