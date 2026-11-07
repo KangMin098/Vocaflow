@@ -176,7 +176,7 @@ export function AppHeader() {
             aria-label={CLASS_ENTRY.kind === 'link' ? CLASS_ENTRY.item.ariaLabel : undefined}
             onMouseEnter={close}
             /* 참조 「BOOK A DEMO」 — 진한 보라 채움 · 모노 대문자 · 넓은 자간 */
-            className={`inline-flex min-h-[40px] shrink-0 items-center gap-1.5 rounded-full bg-[var(--p)] px-5 font-mono text-[13px] font-[700] uppercase tracking-[0.08em] text-[var(--on-p)] transition-colors duration-[var(--dur-quick)] hover:bg-[var(--ju)] ${FOCUS}`}
+            className={`inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-full bg-[var(--p)] px-5 font-mono text-[13px] font-[700] uppercase tracking-[0.08em] text-[var(--on-p)] transition-colors duration-[var(--dur-quick)] hover:bg-[var(--ju)] ${FOCUS}`}
           >
             {CLASS_ENTRY.label}
             <ArrowUpRight size={14} aria-hidden className="shrink-0" />
@@ -378,7 +378,7 @@ function Panel({
               aria-current={current === item.href ? 'page' : undefined}
               aria-label={item.ariaLabel ?? item.label}
               onClick={onNavigate}
-              className={`inline-flex min-h-[40px] items-center gap-1.5 rounded-full px-2 font-display text-[13.5px] text-[var(--t1)] transition-colors hover:bg-[color-mix(in_srgb,var(--t1)_10%,transparent)] ${
+              className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-full px-2 font-display text-[13.5px] text-[var(--t1)] transition-colors hover:bg-[color-mix(in_srgb,var(--t1)_10%,transparent)] ${
                 current === item.href ? 'font-[700]' : 'font-[500]'
               } ${FOCUS}`}
             >
