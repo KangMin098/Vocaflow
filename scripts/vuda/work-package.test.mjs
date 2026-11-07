@@ -175,7 +175,7 @@ test('only a new ACK-bound handoff plus canonical run, completion and integratio
   assert.equal(r.portfolio[1].taskCompletionVerified, false)
   task.runStartedAt = f.now()
   f.store.update(s => s.commands.push({ id: 'new-handoff', principal: actor.principal, task: 'T-0020', intent: 'task_handoff',
-    state: 'ANSWERED_UNVERIFIED', sentAt: f.now(), sendAttempts: 1, ackProof: { itemId: 'actual-ack' } }))
+    state: 'COMPLETED', validation: { state: 'VERIFIED' }, sentAt: f.now(), sendAttempts: 1, ackProof: { itemId: 'actual-ack' } }))
   r = await f.packages.run(actor, { id: 'work' })
   assert.equal(r.portfolio[1].taskCompletionVerified, true)
   assert.equal(r.report.actualE2E, 'TASK_COMPLETION_VERIFIED_PRODUCT_ACCEPTANCE_SEPARATE')

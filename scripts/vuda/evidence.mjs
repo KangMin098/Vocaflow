@@ -6,6 +6,9 @@ import { execFileSync } from 'node:child_process'
 import { failure } from './store.mjs'
 
 export const hash = value => crypto.createHash('sha256').update(JSON.stringify(value)).digest('hex')
+export const contractForTask = task => hash({ task_id: task.task_id, goal_id: task.goal_id, owner_id: task.owner_id, allowed_paths: task.allowed_paths,
+  forbidden_paths: task.forbidden_paths, acceptance: task.acceptance, db_scope: task.db_scope,
+  approval_required: task.approval_required, depends_on: task.depends_on })
 const alive = pid => {
   if (!Number.isSafeInteger(pid) || pid < 1) return false
   try { process.kill(pid, 0); return true } catch { return false }
@@ -39,14 +42,13 @@ export function createEvidence({ controlRoot, repoRoot, now }) {
       const recordedCommit = task.verified_commit
       const commit = resolved.get(recordedCommit) || recordedCommit
       const integrated = resolved.has(recordedCommit) && ancestors.has(commit)
-      const contract = { task_id: task.task_id, goal_id: task.goal_id, owner_id: task.owner_id, allowed_paths: task.allowed_paths,
-        forbidden_paths: task.forbidden_paths, acceptance: task.acceptance, db_scope: task.db_scope,
-        approval_required: task.approval_required, depends_on: task.depends_on }
-      return { id: task.task_id, title: task.title, owner: task.owner_id, status: task.status, contract: hash(contract),
+      return { id: task.task_id, title: task.title, owner: task.owner_id, status: task.status, contract: contractForTask(task),
         priority: task.priority || null, ownerAgentAllowed: !!session && !!owners[task.owner_id]?.agent_kinds?.includes(session.agent),
+        acceptance: task.acceptance || [],
         registeredWorkspaces: (owners[task.owner_id]?.worktrees || []).map(w => w.path),
         approvalRequired: task.approval_required !== false, dependencies: task.depends_on || [],
         hasRun: !!task.run, dbMode: task.db_scope?.mode || null, allowedPaths: task.allowed_paths || [], worktree: task.worktree || null, branch: task.branch || null,
+        forbiddenPaths: task.forbidden_paths || [],
         runStartedAt: task.run?.started_at || null, runEndedAt: task.run?.ended_at || null,
         session: session?.session_id || session?.label || null, agent: session?.agent || null,
         processLive: alive(session?.pid), started: !!task.run?.started_at && alive(task.run?.pid),

@@ -4,7 +4,8 @@ import path from 'node:path'
 import { createHash } from 'node:crypto'
 import { createAdviser, createAdviceContext } from './adviser.mjs'
 import { createResponseClient } from './interpreter.mjs'
-import { hash } from './evidence.mjs'
+import { hash, contractForTask } from './evidence.mjs'
+import { executionGrant, assertExecutionApi } from './execution-policy.mjs'
 import { failure } from './store.mjs'
 import { redactDiagnostic } from './advice-diagnostics.mjs'
 import { responseDiagnostic, localDiagnosticActor } from './advice-diagnostics.mjs'
@@ -51,13 +52,21 @@ export function createDelegateContext({ controlRoot, repoRoot, evidence, store, 
       document(repoRoot, 'docs/CSAT_LEARNER_DELIVERY.md', 700),
       document(repoRoot, 'docs/LEARNING_MODEL.md', 700),
     ]
-    const leadReports = (store.read().commands || []).filter(c => c.principal === principal && c.response && (!sourceRequestId || (c.requestId || c.id) === sourceRequestId) &&
-      (c.task === taskId || c.verifiedFacts?.some(f => f.task === taskId))).slice(-1).map(c => ({
-      requestId: c.requestId || c.id, state: c.validation?.state || c.state, summary: redactDiagnostic(c.response.summary),
+    if (taskId === 'T-0020') documents.push(document(repoRoot, 'docs/csat-learner/v62/LEARNING_MAP_V6_2_CANON.md', 1600,
+      text => text.split('### 10.2')[1]?.split('### 10.3')[0] || text))
+    const state = store.read()
+    const raw = c => { try { const value = JSON.parse(c.response?.rawText || '{}'); return { ...value, facts: Array.isArray(value?.facts) ? value.facts.filter(f => f && typeof f === 'object') : [] } } catch { return { facts: [] } } }
+    const leadReports = (state.commands || []).filter(c => c.principal === principal && c.response && (!sourceRequestId || (c.requestId || c.id) === sourceRequestId) &&
+      (c.task === taskId || c.inquiryTask === taskId || c.verifiedFacts?.some(f => f.task === taskId) || raw(c).facts?.some(f => f.task_id === taskId) ||
+        c.operationAction === 'OPERATIONS_REVIEW' && state.workPackages?.some(p => p.id === c.packageId && p.taskIds.includes(taskId)))).slice(-1).map(c => ({
+      requestId: c.requestId || c.id, state: c.validation?.state || c.state, summary: redactDiagnostic(raw(c).summary || c.response.summary),
+      responseFormatIssues: c.validation?.issues || [], responseSha256: c.response.rawDigest || null,
       unknowns: redactDiagnostic(c.response.unknown || []), sentAt: c.sentAt || null,
       reason: c.reason || null, answeredAt: c.history?.find(e => e.state === 'ANSWERED_UNVERIFIED')?.at || null,
       independentlyVerified: !!c.verifiedFacts?.length && c.verifiedFacts.every(f => f.verified === true),
-      transportAcked: !!c.ackProof, reportedFacts: (c.verifiedFacts || []).map(f => ({ task: f.task, reportedStatus: f.status, independentlyVerified: f.verified === true })),
+      transportAcked: !!c.ackProof, reportedFacts: c.verifiedFacts?.length
+        ? c.verifiedFacts.map(f => ({ task: f.task, reportedStatus: f.status, independentlyVerified: f.verified === true }))
+        : (raw(c).facts || []).filter(f => /^T-\d+$/.test(f.task_id || '')).map(f => ({ task: f.task_id, reportedStatus: f.status, independentlyVerified: false })),
     }))
     if (sourceRequestId && !leadReports.length) throw failure('DELEGATE_SOURCE_REPORT_NOT_FOUND')
     const relatedIds = new Set(leadReports.flatMap(r => r.reportedFacts.map(f => f.task)))
@@ -88,12 +97,18 @@ export function createDelegateContext({ controlRoot, repoRoot, evidence, store, 
 }
 
 /** Separate one-shot consent: spent Sol consent and generic interpreter approval cannot enable this route. */
-export function configureDelegate({ store, now, env = process.env, fetcher }) {
-  const model = env.VUDA_DELEGATE_MODEL || 'gpt-6.1-terra', prices = delegateModels[model]
-  const stage = env.VUDA_DELEGATE_STAGE || 'judgment'
-  const reasoningEffort = env.VUDA_DELEGATE_REASONING || (stage === 'text' && model !== 'gpt-6-astra' ? 'none' : 'medium')
-  const maxOutputTokens = Number(env.VUDA_DELEGATE_OUTPUT_TOKENS || (stage === 'text' ? 1024 : stage === 'structured' ? 4096 : 8192)), maxInputTokens = Number(env.VUDA_DELEGATE_INPUT_TOKENS || (stage === 'text' ? 4096 : 32000))
-  const requestCapUsd = Number(env.VUDA_DELEGATE_MAX_USD || (stage === 'text' ? 0.02 : 0.1))
+export function configureDelegate({ store, now, env = process.env, fetcher, executionPackageId = null }) {
+  let delegatedApi = null
+  if (executionPackageId) {
+    try { delegatedApi = executionGrant(store.read(), executionPackageId, now()).terms.api }
+    catch { return { plan: { model: 'gpt-6.1-terra', stage: 'judgment' }, responseClient: null, apiStatus: { state: 'BLOCKED', reason: 'EXECUTION_GRANT_INVALID' } } }
+    if (!delegatedApi) return { plan: { model: 'gpt-6.1-terra', stage: 'judgment' }, responseClient: null, apiStatus: { state: 'BLOCKED', reason: 'EXECUTION_API_NOT_GRANTED' } }
+  }
+  const model = delegatedApi?.model || env.VUDA_DELEGATE_MODEL || 'gpt-6.1-terra', prices = delegateModels[model]
+  const stage = executionPackageId ? 'judgment' : env.VUDA_DELEGATE_STAGE || 'judgment'
+  const reasoningEffort = delegatedApi?.reasoningEffort || env.VUDA_DELEGATE_REASONING || (stage === 'text' && model !== 'gpt-6-astra' ? 'none' : 'medium')
+  const maxOutputTokens = Number(delegatedApi?.maxOutputTokens || env.VUDA_DELEGATE_OUTPUT_TOKENS || (stage === 'text' ? 1024 : stage === 'structured' ? 4096 : 8192)), maxInputTokens = Number(delegatedApi?.maxInputTokens || env.VUDA_DELEGATE_INPUT_TOKENS || (stage === 'text' ? 4096 : 32000))
+  const requestCapUsd = Number(delegatedApi?.perRequestUsd || env.VUDA_DELEGATE_MAX_USD || (stage === 'text' ? 0.02 : 0.1))
   const plan = { model, stage, reasoningEffort, maxOutputTokens, maxInputTokens, requestCapUsd, serviceTier: 'default', cacheTtl: stage === 'text' ? null : '30m',
     priceBasis: prices || null, worstUsd: prices ? (maxInputTokens * prices.cacheWritePerMillion + maxOutputTokens * prices.outputPerMillion) / 1e6 : null }
   const blocked = reason => ({ plan, responseClient: null, apiStatus: { state: 'BLOCKED', reason } })
@@ -102,12 +117,23 @@ export function configureDelegate({ store, now, env = process.env, fetcher }) {
     !Number.isSafeInteger(maxInputTokens) || maxInputTokens < 1 || maxInputTokens > 64000 || !Number.isFinite(requestCapUsd) || requestCapUsd <= 0) return blocked('DELEGATE_LIMITS_INVALID')
   if (plan.worstUsd > requestCapUsd) return blocked('DELEGATE_REQUEST_COST_EXCEEDED')
   const approvedId = env.VUDA_DELEGATE_APPROVED_REQUEST_ID
-  if (env.VUDA_DELEGATE_SPEND_APPROVED !== '1' || !/^[a-zA-Z0-9-]{1,80}$/.test(approvedId || '')) return blocked('DELEGATE_SINGLE_CALL_APPROVAL_REQUIRED')
+  if (!executionPackageId && (env.VUDA_DELEGATE_SPEND_APPROVED !== '1' || !/^[a-zA-Z0-9-]{1,80}$/.test(approvedId || ''))) return blocked('DELEGATE_SINGLE_CALL_APPROVAL_REQUIRED')
   try {
+    const currentScope = requestId => {
+      const state = store.read(), g = executionGrant(state, executionPackageId, now())
+      const c = state.consultations?.find(c => c.requestId === requestId && c.principal === g.terms.principal)
+      const queue = JSON.parse(fs.readFileSync(path.join(env.VUDA_CONTROL_ROOT || 'D:/workspace/Vocaflow-AI-Control', 'state/TASK_QUEUE.json'), 'utf8').replace(/^\uFEFF/, ''))
+      const task = queue.tasks.find(t => t.task_id === c?.taskId)
+      if (!task || !g.terms.tasks.some(t => t.id === task.task_id && t.contract === contractForTask(task)) || c.report.context.task.contract !== contractForTask(task)) throw failure('EXECUTION_API_CONTRACT_CHANGED')
+    }
     const request = createResponseClient({ store, now, config: { ...prices, apiKey: env.OPENAI_API_KEY, model,
-      dailyUsd: Number(env.VUDA_API_DAILY_USD), monthlyUsd: Number(env.VUDA_API_MONTHLY_USD) }, ...(fetcher ? { fetcher } : {}) })
+      dailyUsd: Number(delegatedApi?.dailyUsd || env.VUDA_API_DAILY_USD), monthlyUsd: Number(delegatedApi?.monthlyUsd || env.VUDA_API_MONTHLY_USD) },
+      ...(fetcher ? { fetcher } : {}), ...(executionPackageId ? { beforeFetch: ({ requestId }) => currentScope(requestId) } : {}) })
     return { plan, apiStatus: { state: 'READY' }, responseClient: async args => {
-      if (args.requestId !== approvedId) throw failure('DELEGATE_REQUEST_NOT_APPROVED')
+      if (executionPackageId) {
+        currentScope(args.requestId)
+        store.update(s => assertExecutionApi(s, executionPackageId, args, now(), { reserve: true }))
+      } else if (args.requestId !== approvedId) throw failure('DELEGATE_REQUEST_NOT_APPROVED')
       if (args.maxOutputTokens !== maxOutputTokens || args.reasoningEffort !== reasoningEffort) throw failure('DELEGATE_APPROVED_SETTINGS_CHANGED')
       if ((stage === 'text') !== (args.format === null) || stage === 'text' && args.cacheTtl !== null) throw failure('DELEGATE_APPROVED_STAGE_CHANGED')
       if (stage === 'structured' && args.format?.name !== 'vuda_compact_advice_v2' || ['judgment', 'delegate'].includes(stage) && args.format?.name !== 'vuda_user_judgment_v1') throw failure('DELEGATE_APPROVED_STAGE_CHANGED')

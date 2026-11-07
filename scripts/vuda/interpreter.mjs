@@ -49,7 +49,7 @@ export function extractResponseOutput(data) {
 }
 
 /** Optional Responses API interpretation. Fixed reservation ceilings survive timeout/restart. No retries. */
-export function createResponseClient({ store, now, config, fetcher = fetch }) {
+export function createResponseClient({ store, now, config, fetcher = fetch, beforeFetch = null }) {
   const { apiKey, model, dailyUsd, monthlyUsd, inputPerMillion, outputPerMillion, cachedInputPerMillion = inputPerMillion } = config
   if (!apiKey || !model || ![dailyUsd, monthlyUsd, inputPerMillion, outputPerMillion].every(n => Number.isFinite(n) && n > 0)) throw failure('API_BUDGET_NOT_CONFIGURED')
   if (!Number.isFinite(cachedInputPerMillion) || cachedInputPerMillion < 0 || cachedInputPerMillion > inputPerMillion) throw failure('API_PRICE_INVALID')
@@ -74,6 +74,13 @@ export function createResponseClient({ store, now, config, fetcher = fetch }) {
       state.usage.push({ id, ...(requestId ? { requestId } : {}), at, model, reservedUsd: reservation, state: 'RESERVED', requestSettings: redactDiagnostic(requestSettings) })
     })
     let response, data, rawBody = null, source, parseError = null
+    if (beforeFetch) {
+      try { await beforeFetch({ requestId, requestSettings }) }
+      catch (e) {
+        store.update(state => { const usage = state.usage.find(u => u.id === id); usage.state = 'BLOCKED_BEFORE_FETCH'; usage.reason = e.code || 'PREFLIGHT_CHANGED' })
+        throw failure(e.code || 'API_PREFLIGHT_CHANGED')
+      }
+    }
     try {
       response = await fetcher('https://api.openai.com/v1/responses', { method: 'POST', headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json' },
         body: JSON.stringify(body), signal: AbortSignal.timeout(timeoutMs) })

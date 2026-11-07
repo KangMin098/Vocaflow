@@ -4,6 +4,7 @@ import { hash } from './evidence.mjs'
 import { failure } from './store.mjs'
 import { messageDigest } from './history.mjs'
 import { assertPackageDelegation, packageInquiryMessage } from './work-package.mjs'
+import { executionGrant, executionTask, operationMessage, productActions, executionConflict } from './execution-policy.mjs'
 
 const sensitive = /sk-[\w-]{12,}|gh[pousr]_[\w]{12,}|\beyJ[\w-]+\.[\w-]+\.[\w-]+|(?:postgres(?:ql)?|mysql):\/\/|(?:api[_ -]?key|password|secret|token)\s*[:=]\s*\S+/i
 const dangerous = /\b(?:DB|SQL|DROP|TRUNCATE|DELETE|Auth)\b|데이터.*삭제|마이그레이션|권한|보안|인증|배포|공개|유료|결제|권리|HOLD/i
@@ -107,6 +108,14 @@ export function createCore({ store, evidence, now, transport = null, interpreter
   }
   const checkHandoff = (command, snapshot, binding) => {
     const task = snapshot.tasks.find(task => task.id === command.task)
+    if (command.executionGrant) {
+      const grant = assertPackageDelegation(store.read(), command, now())
+      executionTask(task, command.executionPlan, snapshot, grant, command.operationAction)
+      if (executionConflict(task, command.executionPlan, snapshot, store.read().commands, command.id)) throw failure('WORKSPACE_WRITE_CONFLICT')
+      if (binding.contract !== grant.terms.bindingContract || store.read().commands.some(c => c.id !== command.id && c.task === command.task &&
+          c.intent === 'task_handoff' && c.sendAttempts && command.operationAction === 'TASK_HANDOFF')) throw failure('DUPLICATE_HANDOFF_BLOCKED')
+      return
+    }
     if (!task || task.contract !== command.contract || task.status !== 'READY' || task.hasRun || task.started || task.approvalRequired ||
         task.dbMode !== 'read' || !task.allowedPaths?.length || task.allowedPaths.some(p => !p.startsWith('docs/')) ||
         task.owner !== binding.owner || task.session !== binding.session || !task.processLive ||
@@ -121,6 +130,45 @@ export function createCore({ store, evidence, now, transport = null, interpreter
   }
   const core = {
     inspectLead() { return transport?.inspect() || null },
+    async preparePackageOperation(actor, { packageId, action, taskId = null, predecessorId = null }) {
+      authenticate(actor)
+      if (actor.channel !== 'local' || actor.role !== 'approver') throw failure('PACKAGE_LOCAL_APPROVER_REQUIRED')
+      const snapshot = await evidence(), binding = transport?.inspect()
+      const state = store.read(), grant = executionGrant(state, packageId, now())
+      const p = state.workPackages.find(p => p.id === packageId && p.principal === actor.principal)
+      if (!p || binding?.contract !== grant.terms.bindingContract || !grant.terms.actions.includes(action) ||
+          grant.terms.tasks.some(t => snapshot.tasks.find(q => q.id === t.id)?.contract !== t.contract)) throw failure('PACKAGE_CONTRACT_CHANGED')
+      const task = snapshot.tasks.find(t => t.id === taskId), plan = p.executionPlans?.[taskId] || null
+      if (action !== 'OPERATIONS_REVIEW' && (!task || !p.taskIds.includes(taskId))) throw failure('PACKAGE_TASK_UNKNOWN')
+      const predecessor = predecessorId ? state.commands.find(c => c.id === predecessorId && c.principal === actor.principal &&
+        (c.inquiryTask === taskId || c.packageId === packageId && c.operationAction === 'OPERATIONS_REVIEW')) : null
+      if (['EVIDENCE_FOLLOWUP', 'REWORK'].includes(action) && (!predecessor?.response?.rawDigest || predecessor.validation?.state === 'VERIFIED')) throw failure('OPERATION_PREDECESSOR_INVALID')
+      if (action === 'REWORK' && predecessor.verification?.independentReview?.state !== 'FAILED') throw failure('REWORK_FAILURE_EVIDENCE_REQUIRED')
+      if (action === 'EVIDENCE_FOLLOWUP' && state.commands.some(c => c.packageId === packageId && c.operationAction === action && c.inquiryTask === taskId && c.sendAttempts)) throw failure('FOLLOWUP_ALREADY_SENT_REVIEW_NEW_EVIDENCE')
+      if (productActions.has(action)) executionTask(task, plan, snapshot, grant, action)
+      if (productActions.has(action) && executionConflict(task, plan, snapshot, state.commands)) throw failure('WORKSPACE_WRITE_CONFLICT')
+      if (action === 'TASK_HANDOFF' && state.commands.some(c => c.task === taskId && c.intent === 'task_handoff' && c.sendAttempts)) throw failure('DUPLICATE_HANDOFF_BLOCKED')
+      return store.update(s => {
+        const current = s.workPackages.find(p => p.id === packageId)
+        const key = hash([packageId, grant.digest, action, taskId, task?.contract, predecessor?.response?.rawDigest, plan?.digest])
+        const prior = s.commands.find(c => c.operationKey === key && c.principal === actor.principal)
+        if (prior) return { ...prior }
+        const requestId = action === 'OPERATIONS_REVIEW' ? grant.terms.reviewRequestId : randomUUID(), product = productActions.has(action)
+        const c = { id: requestId, requestId, packageId, operationKey: key, executionGrant: true, operationAction: action,
+          principal: actor.principal, task: product ? taskId : null, inquiryTask: taskId, inquiryContract: task?.contract || null,
+          target: binding.session, bindingContract: binding.contract, intent: product ? 'task_handoff' : 'lead_status',
+          executionPlan: product ? structuredClone(current.executionPlans?.[taskId]) : null, predecessorDigest: predecessor?.response?.rawDigest || null,
+          followupIssues: action === 'EVIDENCE_FOLLOWUP' ? predecessor.validation?.issues || predecessor.validation?.defects || [] : null,
+          state: 'QUEUED', sendAttempts: 0, history: [{ state: 'QUEUED', at: now() }],
+          approval: { id: randomUUID(), status: 'APPROVED', source: 'EXECUTION_DELEGATION', executionGrantId: grant.id, executionDigest: grant.digest,
+            scope: product ? 'ONE_DELEGATED_EXISTING_TASK_ACTION' : 'ONE_READ_ONLY_LEAD_STATUS_MESSAGE', expires: grant.terms.expires,
+            task: product ? taskId : null, taskContract: product ? task.contract : null, decidedBy: `delegation:${grant.id}` } }
+        c.message = operationMessage(c, grant); c.messageHash = messageDigest(c.message)
+        c.approval.messageHash = c.messageHash; c.approval.digest = hash(c.approval)
+        c.contract = product ? task.contract : c.approval.digest
+        assertPackageDelegation(s, c, now()); s.commands.push(c); return { ...c }
+      })
+    },
     async preparePackageInquiry(actor, { packageId, taskId, taskContract }) {
       authenticate(actor)
       if (actor.channel !== 'local' || actor.role !== 'approver') throw failure('PACKAGE_LOCAL_APPROVER_REQUIRED')
@@ -409,14 +457,14 @@ export function createCore({ store, evidence, now, transport = null, interpreter
           if (leadRequest.focusTopic) checkEvidenceQuestion(leadRequest, await evidence(), binding)
           if (leadRequest.packageId) {
             assertPackageDelegation(store.read(), leadRequest, now())
-            if ((await evidence()).tasks.find(t => t.id === leadRequest.inquiryTask)?.contract !== leadRequest.inquiryContract) throw failure('PACKAGE_CONTRACT_CHANGED')
+            if (leadRequest.inquiryTask && (await evidence()).tasks.find(t => t.id === leadRequest.inquiryTask)?.contract !== leadRequest.inquiryContract) throw failure('PACKAGE_CONTRACT_CHANGED')
           }
           if (leadRequest.intent === 'task_handoff') checkHandoff(leadRequest, await evidence(), binding)
           await transport.probe({ session: binding.session, agent: 'codex', processLive: true })
           if (leadRequest.focusTopic) checkEvidenceQuestion(leadRequest, await evidence(), transport.inspect())
           if (leadRequest.packageId) {
             assertPackageDelegation(store.read(), leadRequest, now())
-            if ((await evidence()).tasks.find(t => t.id === leadRequest.inquiryTask)?.contract !== leadRequest.inquiryContract) throw failure('PACKAGE_CONTRACT_CHANGED')
+            if (leadRequest.inquiryTask && (await evidence()).tasks.find(t => t.id === leadRequest.inquiryTask)?.contract !== leadRequest.inquiryContract) throw failure('PACKAGE_CONTRACT_CHANGED')
           }
           if (leadRequest.intent === 'task_handoff') checkHandoff(leadRequest, await evidence(), transport.inspect())
         } catch (error) {
@@ -534,6 +582,18 @@ export function createCore({ store, evidence, now, transport = null, interpreter
                 if (String(reply.value.status).toUpperCase() === 'BLOCKED' || reply.value.accepted === false) {
                   command.validation.state = 'BLOCKED'
                   if (command.state !== 'BLOCKED') step(command, 'BLOCKED', { reason: 'AGENT_HANDOFF_BLOCKED' })
+                }
+                if (command.executionGrant && command.ackProof?.turnId === reply.turnId && observed.result && !leadResponseIssues(reply.value).length &&
+                    task?.contract === command.contract && task.session === command.target && task.owner === snapshot.executors?.find(e => e.session === command.target)?.owner &&
+                    Date.parse(task.runStartedAt) >= Date.parse(command.sentAt)) {
+                  if (task.started && command.state !== 'STARTED') step(command, 'STARTED')
+                  const commitMatches = reply.value.facts.some(f => f.task_id === command.task && f.commit &&
+                    (f.commit === task.commit || f.commit === task.recordedCommit || task.commit?.startsWith(f.commit)))
+                  if (reply.value.execution_state === 'COMPLETED' && task.status === 'COMPLETED' && task.integrated && task.evidenceCount > 0 && commitMatches) {
+                    command.validation = { state: 'VERIFIED', defects: [], scope: 'TASK_COMPLETION_ONLY_PRODUCT_EFFECT_SEPARATE',
+                      evidence: { at: snapshot.at, contract: task.contract, commit: task.commit, runStartedAt: task.runStartedAt, source: observed.source } }
+                    if (command.state !== 'COMPLETED') step(command, 'COMPLETED')
+                  }
                 }
               }
             }

@@ -4,6 +4,8 @@ import fs from 'node:fs'
 import os from 'node:os'
 import { fileURLToPath } from 'node:url'
 import { createInterface } from 'node:readline'
+import { execFileSync } from 'node:child_process'
+import { createHash } from 'node:crypto'
 import { createStore } from './store.mjs'
 import { createEvidence } from './evidence.mjs'
 import { createCore } from './core.mjs'
@@ -20,6 +22,9 @@ import { readAdviceDiagnostic } from './advice-diagnostics.mjs'
 import { configureDelegate, createDelegateContext, createDelegate, createModelCheck } from './delegate.mjs'
 import { createFollowupPlanner } from './followup.mjs'
 import { createWorkPackages } from './work-package.mjs'
+import { runPackageRuntime } from './runtime.mjs'
+import { hash } from './evidence.mjs'
+import { planFilesAllowed, executionConflict } from './execution-policy.mjs'
 
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 const controlRoot = process.env.VUDA_CONTROL_ROOT || 'D:/workspace/Vocaflow-AI-Control'
@@ -72,22 +77,46 @@ if (core) {
       ? createAdviser({ store, now, collectContext: createAdviceContext({ controlRoot, evidence }), ...delegateConfig,
         maxOutputTokens: [2048, 4096, 8192].includes(delegateConfig.plan.maxOutputTokens) ? delegateConfig.plan.maxOutputTokens : 4096, reasoningEffort: delegateConfig.plan.reasoningEffort })
       : async () => ({ kind: 'gpt_advice', state: 'BLOCKED', reason: 'USE_MODEL_CHECK_FOR_TEXT_STAGE', modelPlan: delegateConfig.plan })
-  core.delegate = (who, args) => delegateHandler(who, { ...args, requestId: args.requestId || process.env.VUDA_DELEGATE_APPROVED_REQUEST_ID })
+  core.delegate = (who, args) => {
+    if (args.executionPackageId) {
+      const config = configureDelegate({ store, now, executionPackageId: args.executionPackageId })
+      return createDelegate({ store, now, ...config, collectContext: createDelegateContext({ controlRoot, repoRoot, evidence, store,
+        principal: who.principal, sourceRequestId: args.sourceCommandId || null }) })(who, args)
+    }
+    return delegateHandler(who, { ...args, requestId: args.requestId || process.env.VUDA_DELEGATE_APPROVED_REQUEST_ID })
+  }
 }
 const reportError = error => ({ error: error.code || 'REQUEST_FAILED' })
+const planEvidenceMatches = plan => Array.isArray(plan?.evidence) && plan.evidence.length > 0 && plan.evidence.every(e => {
+  try {
+    if (!['repo', 'control'].includes(e.source) || !/^[a-f0-9]{64}$/.test(e.sha256 || '') || typeof e.ref !== 'string' || e.ref.split('/').includes('..') ||
+        !/^(?:apps|packages|docs|scripts|verification|goals)\/[a-zA-Z0-9_./-]+$/.test(e.ref) || /(?:^|\/)\.env/.test(e.ref)) return false
+    const root = fs.realpathSync(e.source === 'control' ? controlRoot : repoRoot)
+    let file = root
+    for (const segment of e.ref.split('/')) { file = path.join(file, segment); if (fs.lstatSync(file).isSymbolicLink()) return false }
+    return fs.statSync(file).isFile() && fs.statSync(file).size <= 2e6 && createHash('sha256').update(fs.readFileSync(file)).digest('hex') === e.sha256
+  } catch { return false }
+})
+let inspectedLead = null
 const packages = core && createWorkPackages({ store, evidence, now, core,
   inspectLead: () => { const lead = core.inspectLead(); if (!lead) throw Object.assign(new Error(), { code: 'LEAD_TARGET_NOT_CONFIGURED' }); return lead },
-  inspectTask: task => {
-    const lead = core.inspectLead()
+  inspectTask: (task, { snapshot, packageId, candidatePlan } = {}) => {
+    if (!inspectedLead || inspectedLead.at !== snapshot?.at) inspectedLead = { at: snapshot?.at, lead: core.inspectLead() }
+    const lead = inspectedLead.lead
     if (!lead || !task.ownerAgentAllowed || !task.processLive || task.owner !== lead.owner || task.session !== lead.session || !task.worktree) return { verified: false, workspaceVerified: false }
     const real = fs.realpathSync(task.worktree)
-    return { ...lead, verified: true, remainingScopeVerified: false,
-      workspaceVerified: task.registeredWorkspaces?.some(w => path.resolve(w).toLowerCase() === path.resolve(real).toLowerCase()) &&
-        fs.statSync(real).isDirectory() && path.resolve(real).toLowerCase() === path.resolve(task.worktree).toLowerCase() }
+    const plan = candidatePlan || store.read().workPackages?.find(p => p.id === packageId && p.principal === principal)?.executionPlans?.[task.id]
+    const { digest, ...unsigned } = plan || {}
+    const evidenceVerified = planEvidenceMatches(plan)
+    const top = execFileSync('git', ['--no-optional-locks', '-C', real, 'rev-parse', '--show-toplevel'], { encoding: 'utf8', timeout: 5000, windowsHide: true, stdio: ['ignore', 'pipe', 'ignore'] }).trim()
+    return { ...lead, verified: true, planEvidenceVerified: evidenceVerified,
+      remainingScopeVerified: plan?.state === 'CANON_REVIEWED' && plan.taskContract === task.contract && plan.head === snapshot?.head && digest === hash(unsigned) && evidenceVerified && planFilesAllowed(task, plan),
+      workspaceVerified: !executionConflict(task, plan, snapshot, store.read().commands) && task.registeredWorkspaces?.some(w => path.resolve(w).toLowerCase() === path.resolve(real).toLowerCase()) &&
+        fs.statSync(real).isDirectory() && path.resolve(real).toLowerCase() === path.resolve(task.worktree).toLowerCase() && path.resolve(top).toLowerCase() === path.resolve(real).toLowerCase() }
   },
   followup: createFollowupPlanner({ store, evidence, controlRoot, repoRoot, now }) })
 if (core) core.workPackage = async (who, { action = 'run', ...args }) => {
-  if (!['open', 'get', 'run', 'propose', 'decide', 'stop'].includes(action)) throw Object.assign(new Error(), { code: 'PACKAGE_ACTION_INVALID' })
+  if (!['open', 'get', 'run', 'propose', 'decide', 'stop', 'proposeExecution', 'decideExecution', 'reviewPlan', 'reviewOrganization'].includes(action)) throw Object.assign(new Error(), { code: 'PACKAGE_ACTION_INVALID' })
   const result = await packages[action](who, action === 'get' ? args.id : args)
   return action === 'open' ? packages.run(who, { id: result.id }) : result
 }
@@ -108,6 +137,15 @@ try {
     }
   }
   else if (mode === 'package') console.log(JSON.stringify(await core.workPackage(actor, JSON.parse(fs.readFileSync(0, 'utf8')))))
+  else if (mode === 'operate') {
+    if (!words[0] || words.length > 2 || words[1] && words[1] !== '--once') throw Object.assign(new Error(), { code: 'RUNTIME_ARGUMENTS_INVALID' })
+    const controller = new AbortController()
+    const stop = () => controller.abort()
+    process.once('SIGINT', stop); process.once('SIGTERM', stop)
+    try { console.log(JSON.stringify(await runPackageRuntime({ packages, store, directory: stateDirectory, actor, id: words[0], now,
+      once: words[1] === '--once', signal: controller.signal, onReport: r => console.log(render(r)) }))) }
+    finally { process.removeListener('SIGINT', stop); process.removeListener('SIGTERM', stop) }
+  }
   else if (mode === 'followup') {
     if (words.length !== 1) throw Object.assign(new Error(), { code: 'FOLLOWUP_ARGUMENTS_INVALID' })
     console.log(JSON.stringify(await createFollowupPlanner({ store, evidence, controlRoot, repoRoot, now })(actor, { requestId: words[0] })))
@@ -146,6 +184,7 @@ try {
           core.acknowledgeNotice(actor, item.id)
         }
         for (const item of store.read().workPackages?.filter(p => p.principal === principal && p.state !== 'STOPPED') || []) {
+          if (item.runtime?.kind === 'LOCAL_STANDALONE' && item.runtime.state === 'RUNNING') continue
           const signature = p => JSON.stringify([p.state, p.portfolio.map(t => [t.taskId, t.state, t.reasons, t.evidence]), p.delegation?.status])
           const before = signature(item)
           const result = await packages.run(actor, { id: item.id, requestEvidence: item.delegation?.status === 'ACTIVE', collect: false })
