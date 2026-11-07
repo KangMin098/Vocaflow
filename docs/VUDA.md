@@ -3,6 +3,36 @@
 
 ## T-0529 승인 실행 기록 (2026-11-07)
 
+### 최종 결과: 구현·독립 수용 PASS / main 통합 BLOCKED
+
+요청 `447230a2-f56b-49ae-8edd-02687e51524e`를 `2026-11-07T09:55:18.467Z`에 기존 Root로 1회 전송했다. queue receipt=`01a1b56f-17df-7d81-88d9-109893333c7c`, 실제 수신/ACK turn=`01a1b56f-38fa-7831-aada-e233baadece0`. 동일 ID의 ACK·RESULT 및 응답 형식 PASS를 자동 수집했다. RESULT 원문 digest=`f1684ef6d304941f7148b663a17bd6661bcb9b3129ef58db375baaad7f9b0445`, 재시작 수집에서도 일치했다. 공식 App Server는 TRANSPORT_CLOSED이며, 회수는 정확한 Codex `0.162.0-alpha.17.2` 읽기 호환성 경로다.
+
+DL-0301에 사용자 승인을 참조한 배정(RECORDED, 사람 TTY 승인 위장 아님)을 기록한 뒤 T-0529를 공식 등록했다. 기존 owner/Child가 지정 브랜치에서 run 1을 `09:59:37.705Z`에 실제 착수했다. 제품 커밋 `775ee4f0c6af832cabb8af08baf84aec2548a2c7`의 변경은 고정된 3파일뿐이다. 조회 실패/지연을 미수행과 구분하고, 명시적 재조회와 중복 요청 차단·선택/검색/펼침/map_task/map_av/복귀 맥락·키보드 초점을 보존한다.
+
+| 단계 | 실제 결과 |
+|---|---|
+| 변경 전 반례 | 예상 실패 2개로 누락 입증. 필터된 9개는 NOT_RUN이며 PASS로 계산하지 않음 |
+| 제품 회귀 | 같은 제품 커밋에서 17 PASS / 0 FAIL / 0 SKIP: 실제 Chromium 컴포넌트 12개 + SSR 5개 |
+| 범위 타입·lint | 정확한 3파일/가져온 타입 범위 0 diagnostics, lint 0 errors / 0 warnings |
+| PC UI | 1280·1440px 오류/로딩/성공/재실패/빈 기록/빈 목록·키보드·접근성 등 필수 10항목 PASS, 스크린샷 13개 |
+| 독립 수용 | 기존 Root가 소스·증거·실제 화면을 검토해 APPROVE. 제작 Child와 다른 세션 |
+| 공식 VFC | COMPLETED run 1, verified_commit=`775ee4f0c6af832cabb8af08baf84aec2548a2c7` |
+| 중앙 로컬 통합 | BLOCKED. 관련 17개·lint PASS, 전체 typecheck는 범위 밖 `tests/e2e/scriptquiz-evidence.dev.spec.ts`의 필수 `ProcessEnv.NODE_ENV` 누락으로 exit 2. integrated=null |
+| main 포함 | 제품 커밋 미포함. VFC 완료와 Git 통합을 구분 |
+| 전체 제품 E2E | PARTIAL / INTEGRATION_BLOCKED. 요청 상태 ANSWERED_UNVERIFIED 유지 |
+
+전체 앱/Auth/DB E2E·학습 효과·동일 CSS 조건의 픽셀 golden 비교는 미검증이다. 제품 3파일의 범위 타입 PASS와 중앙 전체 타입 FAIL을 혼동하지 않는다. 주요 원본은 다음과 같다.
+
+- 기존 owner `.agent-logs/t0529-results.json`: SHA-256 `b1aa879775140e459620527c0db85e63364da03b487d7d395b617c645771e645`.
+- 중앙 `verification/reviews/T-0529-775ee4f0c.root-review.json`: `3d64f3a2b9300b8760a82ae87f4612dc81cd03af84a22a23a40db6608ea27dfb`.
+- 중앙 `verification/local/integrate--T-0529--775ee4f0c6af.json`: `d900d3806aced96f3575797e56dbcc8dc7d9bb86c3225d48bb5f3dfd8a83f4c6`.
+
+VUDA 측에서 등록 증거 4건의 지문, 스크린샷 13개, 원시 로그 8개, 실제 3경로 변경, Root/Child 독립성, VFC 완료 및 main 미포함을 대조했다. 차단 파일의 Git blob은 기준 main·제품 커밋·현재 main 모두 `a9646b69ba9da5c1c0dcc8362f6aba7b40abca8d`로 같다. 변경 전 전체 타입 검사는 다시 실행하지 않아 그 실행 결과는 UNKNOWN이다. 결과는 DL-0302에도 기록됐다. 범위 밖 파일 수정·T-0195 예외·게이트 우회·추가 통합 재시도는 하지 않았다.
+
+이번 통합 승인 이후 사용자 추가 지시 0회·추가 승인 0회·수동 복사/전달 0회, VUDA→Root 1건/상한 2건·재전송 0회·추가 GPT API 0회/$0다. 실제 Codex 사용량·청구액은 별도 UNKNOWN이다. VUDA가 신원/권한 확인, 전달·수신/ACK/RESULT 회수, 실제 착수·제품 증거·독립 수용·통합 실패 구분 및 다음 행동 분류를 수행했다. 다음 행동은 기존 공식 담당자가 **범위 밖 ScriptQuiz E2E 타입 결함을 제한적으로 수정·검증한 뒤 T-0529 공식 통합을 재개**하는 것이다. 이번 승인으로 해당 파일 수정·새 TASK·후속 전송은 수행하지 않았다. T-0051 REVIEW run 5 / DL-0300 HOLD 및 T-0020 잔여 Claude-only 계약과 외부 차단은 유지한다.
+
+회수 후 새 grant는 REVOKED, 새 정책 manifest는 disabled로 종료했다. 기존 위임 digest `f65ade80e6e3b0d0090132d3579345d11613f34eefa77ad5fd96be280e626d25`는 불변이며 미사용 후속 ID는 활성화하지 않았다. 복구용 제품 브랜치·기존 원본 브랜치·미추적 파일을 보존했다. 이 결과 기록의 커밋은 **제품 커밋의 main 통합이 아니다**.
+
 사용자가 `56f9c32c9`의 계약 digest `6ef0177a2b3f6807d2dce2ea4a6a5d8efde0563c529f9453d996de5b417fe70b`에 대해 공식 배정·구현·검증·독립 수용·로컬 통합을 명시 승인했다. 아래 원본 제안의 PENDING 표기는 해시를 보존하기 위한 작성 당시 상태이며, 이 승인 기록과 구분한다. 사용자 승인 시각의 서버 타임스탬프는 제공되지 않았으므로 승인 전 기준 커밋 시각 `2026-11-07T09:45:14Z`를 보수적 기산으로 사용하고 `17:45:14Z`까지 중단한다. 승인 후 8시간을 초과하지 않도록 일찍 종료하는 한도다.
 
 새 초기 요청 `447230a2-f56b-49ae-8edd-02687e51524e`만 기존 Core에 연결한다. 현재 구현은 1회 전송만 허용하며, 승인된 최대 2건을 자동 소진하지 않는다. 과거 위임·정책은 비활성 상태를 유지한다. 독립 보안 검토, 정확한 경로·코드 pin, 보안 회귀 및 정식 guard 검사 전에는 새 정책도 활성화하지 않는다. 사용자 승인을 VFC의 사람 TTY 승인으로 가장하지 않으며, 별도 공식 게이트가 요구되면 해당 단계에서 중단한다.

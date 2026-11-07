@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "enabled": true,
+  "enabled": false,
   "requestId": "447230a2-f56b-49ae-8edd-02687e51524e",
   "digest": "6ef0177a2b3f6807d2dce2ea4a6a5d8efde0563c529f9453d996de5b417fe70b",
   "root": "01a1720c-2ed2-70f3-abc2-d4b149c0fbee",
@@ -185,5 +185,7 @@
       "file": "D:/workspace/Vocaflow-main-serving/scripts/vuda/t0529.mjs",
       "sha256": "005085ed5b4d29460a3b828ec8a413e8030cccbaf872691560926fa5a2812222"
     }
-  ]
+  ],
+  "closedAt": "2026-11-07T10:19:02.178Z",
+  "closeReason": "One initial message answered; T-0529 independently accepted and VFC completed, central integration blocked by out-of-scope full typecheck; grant revoked and unused follow-up not enabled."
 }
