@@ -1,6 +1,73 @@
 <!-- docs/VUDA.md -->
 # VUDA local delegate
 
+## 초기 목표 수용 마무리 — SAFE_IDLE / 관측 실행 승인 대기 (2026-11-07)
+
+제품 E2E와 시점 정합화의 수용 증거를 재사용한다. 기준 `65e7c6cd9`에서 VFC TASK_QUEUE·OWNERSHIP_REGISTRY·DECISION_LOG의 해시가 직전 실제 대조 기록과 같고, 제품·보완·통합 커밋은 계속 main 조상이다. 이번에는 완료 검사를 반복하거나 실행 가능한 업무를 새로 추정하지 않았다. 착수 가능 제품 0건을 **SAFE_IDLE(정당한 정상 대기)**로 해석한다. 기존 VFC 상태·위임·digest를 변경하지 않으며, 같은 Root 질문을 다시 요청하지 않는다. 다음 평가는 실제 정본·공식 결정·실행 권한 변화가 있을 때 수행한다. 실제 후속 업무 자동 인계 성공은 여전히 미검증이다.
+
+기존 `operate --observe`는 별도 프로세스·원자적 저장·재시작 lease·만료 중단·새 전송 차단을 제공한다. 이전 실제 관측/정상 재시작 증거와 330/330 검증을 보존하고 다시 실행하지 않았다. 현재는 승인된 위임이 종료됐고 모든 한정 정책이 비활성이다. 따라서 보호 상태 파일을 열거나 새 운영 프로세스를 시작하지 않았다. PC 자동 시작·서비스·예약 작업도 변경하지 않았다.
+
+필수 승인안은 아래 **관측 1회만**이다. 메시지 위임이나 후속 제품 작업 권한은 요청하지 않는다. 현재 `propose`의 메시지 한도 하한이 1이라 0건 계약을 생성할 수 없으므로, 승인 시 그 기존 조건 한 곳과 해당 회귀 검사만 최소 보완한다. 전송 예약 게이트는 변경하지 않아 0건이면 첫 전송부터 거부한다. 이 제한적 코드 예외와 정확한 실행·상태 경로에 대한 정식 관리형 정책 검토를 같은 승인에 묶는다. 지금은 제안만 고정하며 코드·정책·실제 승인 레코드는 변경하지 않는다.
+
+실행은 기존 public package/runtime/CLI API를 사용한다. 별도 실행 프레임워크·Harness·Agent·서버를 만들지 않는다. 최신 코드·정규 경로·고정 인자와 신규 패키지만 쓰는 범위를 검토하고 필요한 보안 회귀·정식 가드 검증을 통과한 뒤에만 활성화한다. 기존 `.vocaflow`·DB 티켓 보호를 유지하며 이전 위임을 재활성화하지 않는다. 테스트는 소유한 빈 chat 프로세스의 종료, 관측 프로세스 생존, 동시 기동 거부, 자연 만료, 만료 후 새 프로세스 재시작을 한 번에 확인한다. 사용자나 기존 Agent 프로세스는 종료하지 않는다. 정상 무변화 상태의 전체 대조는 90초 동안 예상 3회이며, 실제 변화가 있어도 최대 6회다. 이 한정 검증 후 상주 반복 조회를 남기지 않는다. PC 전원 종료·절전·실제 네트워크 장애는 이번 실측 범위가 아니다.
+
+다음 JSON의 계약 digest는 `569866cae3c97134c203591616afe00276c933eb6c2b28a46b1446aa54647ec3`이며 PENDING이다. `status`는 이 제안의 작성 상태이고 승인이나 실제 권한을 뜻하지 않는다.
+
+```json
+{
+  "version": "VUDA_BOUNDED_RUNTIME_OBSERVATION_V1",
+  "status": "PENDING_NOT_AUTHORIZED",
+  "baseImplementation": "65e7c6cd99506a0cf5d60f3017169eeed4e4d0a3",
+  "requestId": "83c8526e-1afb-4348-aaa2-980ff1000fe3",
+  "packageId": "VUDA-RUNTIME-OBSERVE-20261107-01",
+  "principal": "local:kille",
+  "taskIds": ["T-0529", "T-0530"],
+  "purpose": "Actual chat-independent local observation, controlled normal restart, expiry and duplicate-process refusal; not a product handoff",
+  "newAgentMessages": 0,
+  "messageQuota": 0,
+  "paidApiCalls": 0,
+  "apiBudgetUsd": 0,
+  "observerSeconds": 90,
+  "maximumRuntimeLaunchAttempts": 3,
+  "normalRuntimeStarts": 2,
+  "concurrentDuplicateAttempt": 1,
+  "maximumFullEvaluations": 6,
+  "unchangedFullEvaluationsExpected": 3,
+  "afterExpiryCycles": 0,
+  "scopeOfWrites": ["workPackages[VUDA-RUNTIME-OBSERVE-20261107-01] only", "own atomic-store writer lease and temporary files"],
+  "canonicalStateFile": "C:/Users/kille/.vocaflow/vuda/state.json",
+  "transport": "DISABLED_NO_AGENT_HISTORY_LOOKUP",
+  "sourceCommandIds": [],
+  "previousGrants": "IMMUTABLE_NO_REACTIVATION",
+  "pcAutostartChanges": false,
+  "pcSettingsChanges": false,
+  "windowsBackground": "Own observer process only, hidden, no service or scheduled task",
+  "accountAndData": "NO_AUTH_DB_OR_ACCOUNT_ACCESS",
+  "safeIdle": "No executable work; no repeated Root request; evaluate only on meaningful canon change or bounded proof sampling",
+  "proposedCodeException": {
+    "file": "scripts/vuda/work-package.mjs",
+    "from": "maxMessages < 1 || maxMessages > 20",
+    "to": "maxMessages < 0 || maxMessages > 20",
+    "beforeSha256": "c14c138b83b477fdb90b6db119b2dd6bf77f7a5413b41f1df78059435a302af3",
+    "afterSha256": "35d7505287fa6125951595016b8b9b1783303e9072771c63d7cfc2eb90210e4c",
+    "activation": "Only after explicit approval and targeted regression; zero quota still refuses every transmission"
+  },
+  "managedPolicy": "Fresh exact-command/code/path reviewed allowance for this scope only; protected parent and DB tickets unchanged; disable on completion",
+  "prohibited": ["new Root/Lead/Claude messages", "new tasks or owners", "product work", "VFC changes", "paid API", "DB/Auth", "remote Git", "deployment", "PC startup changes", "ticket mutations", "force unlock or session resume"],
+  "acceptance": [
+    "Product and temporal evidence preserved",
+    "Own chat exits while actual observer remains alive",
+    "Concurrent duplicate runtime refused without sends",
+    "Existing state recovered in a new process",
+    "Natural 90s expiry stops; expired restart performs zero observation cycles or new transmission",
+    "All unrelated messages/grants/usage and VFC unchanged",
+    "Close scope and remain SAFE_IDLE; continuity stays UNVERIFIED until a real eligible next task exists"
+  ]
+}
+```
+
+승인 후에도 PRODUCT_E2E_PASS, 실제 후속 연결 CONTINUITY_VERIFIED, 한정 실제 운영 RUNTIME_VERIFIED를 독립 판정한다. 관측 실행 성공을 제품 후속 인계나 상시 운영·재부팅 복구 성공으로 확대하지 않는다. 이번 준비의 신규 Agent 메시지·유료 호출·사용자 수동 중계·실제 운영 시작은 모두 0건이다.
+
 ## 완료 후 시점 정합화와 다음 업무 판정 (2026-11-07)
 
 T-0529/T-0530 제품 Work Package PASS, 기존 독립 수용·VFC COMPLETED·`775ee4f0c`/`0ea352257`/`628b2e461`을 보존했다. 새로운 제품 구현·UI 검증·API 호출·Agent 메시지는 수행하지 않았다.
