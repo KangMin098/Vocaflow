@@ -79,6 +79,26 @@ test('pending delegation never sends; exact approval permits bounded repeated in
   await f.packages.run(actor, { id: 'work', requestEvidence: true }); assert.equal(f.calls(), 2)
 })
 
+test('zero-message read-only observation grant cannot reserve its first transmission', async t => {
+  const f = await fixture(t), p = await f.packages.propose(actor, { id: 'work', expires: '2026-11-07T02:00:00Z', maxMessages: 0 })
+  assert.equal(p.delegation.status, 'PENDING'); assert.equal(p.delegation.maxMessages, 0)
+  await f.packages.decide(actor, { id: 'work', digest: p.delegation.digest, decision: 'approve' })
+  const command = { id: 'never-send', requestId: 'never-send', packageId: 'work', principal: actor.principal, target,
+    bindingContract: f.binding.contract, intent: 'lead_status', inquiryTask: 'T-0020', inquiryContract: 't20',
+    approval: { delegationDigest: p.delegation.digest, delegationId: p.delegation.id } }
+  const { packageInquiryMessage } = await import('./work-package.mjs')
+  command.message = packageInquiryMessage(command)
+  assert.throws(() => assertPackageDelegation(f.store.read(), command, f.now(), { reserve: true }), { code: 'PACKAGE_MESSAGE_LIMIT' })
+  await f.packages.run(actor, { id: 'work', observeOnly: true }); assert.equal(f.calls(), 0)
+  assert.deepEqual(f.packages.get(actor, 'work').delegation.reservations, [])
+})
+
+test('ordinary execution delegation still rejects a zero-message bound', async t => {
+  const f = await fixture(t)
+  await assert.rejects(f.packages.proposeExecution(actor, { id: 'work', expires: '2026-11-07T02:00:00Z', maxMessages: 0, apiCalls: 0 }), { code: 'EXECUTION_GRANT_BOUNDS' })
+  assert.equal(f.calls(), 0)
+})
+
 for (const kind of ['revoke', 'expire', 'binding', 'task']) test(`delegation blocks changed ${kind} before a send`, async t => {
   const f = await fixture(t), g = await grant(f)
   if (kind === 'revoke') await f.packages.decide(actor, { id: 'work', digest: g.digest, decision: 'revoke' })

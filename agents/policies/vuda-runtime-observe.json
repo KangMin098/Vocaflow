@@ -1,0 +1,191 @@
+{
+  "schema": 1,
+  "enabled": true,
+  "requestId": "83c8526e-1afb-4348-aaa2-980ff1000fe3",
+  "digest": "569866cae3c97134c203591616afe00276c933eb6c2b28a46b1446aa54647ec3",
+  "packageId": "VUDA-RUNTIME-OBSERVE-20261107-01",
+  "notBefore": "2026-11-07T12:30:15.000Z",
+  "expires": "2026-11-07T16:30:15.000Z",
+  "auditCommand": "@'\nimport fs from 'node:fs'\nimport os from 'node:os'\nimport { createHash } from 'node:crypto'\nimport { spawn, execFileSync } from 'node:child_process'\nimport { setTimeout as sleep } from 'node:timers/promises'\nimport { createStore } from './scripts/vuda/store.mjs'\nimport { createEvidence } from './scripts/vuda/evidence.mjs'\nimport { createCore } from './scripts/vuda/core.mjs'\nimport { createWorkPackages } from './scripts/vuda/work-package.mjs'\nimport { createBinding } from './scripts/vuda/binding.mjs'\nimport { OBSERVATION as O, verifyRuntimeObservation } from './agents/scripts/vuda-runtime-observe-policy.mjs'\nimport { canonical } from './agents/scripts/vuda-dl0294-policy.mjs'\nconst repo='D:/workspace/Vocaflow-main-serving', control='D:/workspace/Vocaflow-AI-Control'\nconst node='C:/Program Files/nodejs/node.exe', cli=repo+'/scripts/vuda/cli.mjs'\nconst proofFile=control+'/verification/local/runtime-observe--'+O.requestId+'.json'\nconst now=()=>new Date().toISOString()\nconst sha=x=>createHash('sha256').update(x).digest('hex'), digest=x=>sha(JSON.stringify(x)), fileHash=p=>sha(fs.readFileSync(p))\nconst check=(ok,code)=>{if(!ok) throw Object.assign(new Error(code),{code})}\ncheck(process.argv.length===3 && process.argv[2]===O.state,'EXACT_ARGUMENT_REQUIRED')\nconst manifest=JSON.parse(fs.readFileSync(O.manifest,'utf8'))\ncheck(verifyRuntimeObservation(manifest.auditCommand,manifest),'POLICY_NOT_AUTHORIZED')\nconst proof={requestId:O.requestId,contractDigest:O.digest,kind:'ACTUAL_RUNTIME_OBSERVATION',startedAt:now(),operatorPid:process.pid,processes:[],samples:[],criteria:{},agentMessages:0,apiCalls:0,productTasksStarted:0,userAdditionalInterventions:0,manualRelays:0}\nconst children=[]\nlet primary,packages,store,actor,record,unrelated,opened=false,claimed=false,runtimeStarts=0,immutable,canon,authorityBefore\ntry{\n const doc=fs.readFileSync(repo+'/docs/VUDA.md','utf8')\n const fixed=JSON.parse(doc.match(/\\x60\\x60\\x60json\\s*(\\{[\\s\\S]*?\"version\": \"VUDA_BOUNDED_RUNTIME_OBSERVATION_V1\"[\\s\\S]*?\\})\\s*\\x60\\x60\\x60/)[1])\n check(digest(fixed)===O.digest && fixed.messageQuota===0 && fixed.observerSeconds===90 && fixed.maximumRuntimeLaunchAttempts===3,'FROZEN_CONTRACT_CHANGED')\n check(canonical(proofFile) && !fs.existsSync(proofFile) && fs.existsSync(O.state),'PROOF_REPLAY_OR_PATH_UNSAFE')\n const scopeCheck=(checkPins=false)=>{\n  const m=JSON.parse(fs.readFileSync(O.manifest,'utf8'))\n  check(m.enabled===true && m.digest===O.digest && (claimed ? m.consumed?.pid===process.pid : !m.consumed) && Date.parse(now())<Date.parse(O.expires),'SCOPE_EXPIRED_OR_CHANGED')\n  if(checkPins) for(const pin of m.files) check(canonical(pin.file) && fileHash(pin.file)===pin.sha256,'CODE_OR_PATH_CHANGED')\n }\n const env=Object.fromEntries(Object.entries(process.env).filter(([k])=>!/^(VUDA_|OPENAI_|TELEGRAM_|GIT_|NODE_|VF_DB_APPROVAL_DIR$)/i.test(k)))\n env.VUDA_API_ENABLED='0';env.PATH='C:/Program Files/Git/cmd;C:/Windows/System32;C:/Windows'\n const git=args=>execFileSync('C:/Program Files/Git/cmd/git.exe',['--no-optional-locks','-C',repo,...args],{env,encoding:'utf8',windowsHide:true,timeout:10000}).trim()\n const authorityFiles=['state/TASK_QUEUE.json','state/OWNERSHIP_REGISTRY.json','state/DECISION_LOG.json','config/dev-mode.json']\n canon=()=>({head:git(['rev-parse','HEAD']),files:authorityFiles.map(p=>({file:p,sha256:fileHash(control+'/'+p)}))})\n authorityBefore=canon();proof.authorityBefore=authorityBefore;proof.stateBefore=fileHash(O.state)\n const underlying=createStore(O.state.slice(0,O.state.lastIndexOf('/'))),original=underlying.read()\n unrelated=s=>{const copy=structuredClone(s);copy.workPackages=(copy.workPackages||[]).filter(p=>p.id!==O.packageId);return digest(copy)}\n immutable=unrelated(original);proof.immutableBefore=immutable\n check(!original.workPackages?.some(p=>p.id===O.packageId),'PACKAGE_REPLAY')\n check(!original.commands.some(c=>c.packageId===O.packageId || ['T-0529','T-0530'].includes(c.task) && c.sendAttempts),'LINKED_OLD_COMMAND_REQUIRES_COLLECTION')\n actor={principal:'local:'+os.userInfo().username,role:'approver',channel:'local'}\n check(actor.principal===fixed.principal,'LOCAL_IDENTITY_CHANGED')\n store={read:()=>underlying.read(),update:fn=>underlying.update(s=>{\n  check(unrelated(s)===immutable,'UNRELATED_STATE_CHANGED')\n  if(!claimed){check(!s.workPackages?.some(p=>p.id===O.packageId),'ATOMIC_PACKAGE_CLAIM_REPLAY');scopeCheck(true)}\n  const result=fn(s);check(unrelated(s)===immutable,'OUT_OF_SCOPE_WRITE')\n  if(!claimed){const m=JSON.parse(fs.readFileSync(O.manifest,'utf8'));check(!m.consumed && m.enabled===true,'SCOPE_CLAIM_REPLAY');m.consumed={pid:process.pid,at:now()};fs.writeFileSync(O.manifest,JSON.stringify(m,null,2)+'\\n');claimed=true}\n  return result\n })}\n const snapshot=createEvidence({controlRoot:control,repoRoot:repo,now,gitExecutable:'C:/Program Files/Git/cmd/git.exe'})()\n check(fixed.taskIds.every(id=>snapshot.tasks.find(t=>t.id===id)?.status==='COMPLETED'),'PRODUCT_CANON_CHANGED')\n const binding=createBinding({controlRoot:control,now,principal:actor.principal}).inspect({ownerId:'data-contract',sessionId:'01a18b1f-557c-7a83-afb7-27129d09e4ef',codeHome:'D:/cx'})\n const evidence=()=>{check(digest(canon())===digest(authorityBefore),'CANON_CHANGED');return snapshot}\n const core=createCore({store,evidence,now,transport:null,interpreter:null})\n packages=createWorkPackages({store,evidence,now,core,inspectLead:()=>binding,inspectTask:()=>{throw Error('TASK_EXECUTION_FORBIDDEN')},followup:()=>{throw Error('FOLLOWUP_FORBIDDEN')}})\n const own=()=>store.read().workPackages.find(p=>p.id===O.packageId)\n record=()=>{\n  scopeCheck()\n  const s=store.read();check(unrelated(s)===immutable,'UNRELATED_STATE_CHANGED');const p=s.workPackages.find(p=>p.id===O.packageId)\n  if(p?.runtime){const trace={at:now(),runtime:structuredClone(p.runtime),grant:p.delegation.status},last=proof.samples.at(-1)\n   if(!last || digest(last.runtime)!==digest(trace.runtime) || last.grant!==trace.grant) proof.samples.push(trace)}\n  check((p?.runtime?.cycles||0)<=6,'OBSERVATION_CYCLE_LIMIT');return p\n }\n const launch=mode=>{\n  scopeCheck(true);if(mode==='operate') check(++runtimeStarts<=3,'RUNTIME_LAUNCH_LIMIT')\n  const args=['--disable-warning=ExperimentalWarning',cli,...(mode==='chat'?['chat']:['operate',O.packageId,'--observe'])]\n  const child=spawn(node,args,{cwd:repo,env,windowsHide:true,stdio:['pipe','pipe','pipe']})\n  const item={mode,pid:child.pid,startedAt:now(),args:args.slice(2),stdout:'',stderr:''}\n  child.stdout.on('data',b=>{item.stdout+=b});child.stderr.on('data',b=>{item.stderr+=b});child.on('error',e=>{item.error=e.code||'SPAWN_FAILED'})\n  const done=new Promise(resolve=>child.once('close',(code,signal)=>{item.exitCode=code;item.signal=signal;item.exitedAt=now();resolve(item)}))\n  child.stdin.on('error',e=>{item.stdinError=e.code||'STDIN_FAILED'})\n  const handle={child,item,done};children.push(handle);proof.processes.push(item);return handle\n }\n const waitFor=async(test,ms,code)=>{const until=Date.now()+ms;while(!test()){check(Date.now()<until,code);await sleep(200)}}\n scopeCheck(true)\n await packages.open(actor,{id:O.packageId,goal:fixed.purpose,taskIds:fixed.taskIds,sourceCommandIds:[],adviceRequestId:null});opened=true\n const expires=new Date(Date.now()+90000).toISOString(),p=await packages.propose(actor,{id:O.packageId,expires,maxMessages:0})\n await packages.decide(actor,{id:O.packageId,digest:p.delegation.digest,decision:'approve'})\n proof.grant={id:p.delegation.id,digest:p.delegation.digest,expires,activatedAt:own().delegation.decidedAt,maxMessages:0,apiBudgetUsd:0}\n primary=launch('operate')\n await waitFor(()=>{const p=record();return p.runtime?.pid===primary.child.pid && p.runtime.cycles>=1 && !fs.existsSync(O.state.replace('state.json','writer.lock'))},12000,'PRIMARY_START_TIMEOUT')\n proof.primaryRunId=own().runtime.runId\n const chat=launch('chat')\n await waitFor(()=>chat.item.stdout.length>0 || chat.item.exitCode!==undefined,7000,'CHAT_START_TIMEOUT')\n check(chat.item.exitCode===undefined,'CHAT_EARLY_EXIT');chat.child.stdin.end('/exit\\n')\n await waitFor(()=>chat.item.exitCode!==undefined,5000,'CHAT_EXIT_TIMEOUT');await chat.done\n check(chat.item.exitCode===0 && primary.item.exitCode===undefined,'CHAT_EXIT_OR_OBSERVER_FAILED')\n proof.chatExitedAt=chat.item.exitedAt\n const duplicate=launch('operate');duplicate.child.stdin.end()\n await waitFor(()=>duplicate.item.exitCode!==undefined,7000,'DUPLICATE_EXIT_TIMEOUT');await duplicate.done\n check(duplicate.item.exitCode===1 && duplicate.item.stderr.includes('RUNTIME_ALREADY_RUNNING'),'DUPLICATE_NOT_REFUSED')\n check(own().runtime.runId===proof.primaryRunId,'DUPLICATE_REPLACED_LEASE');proof.criteria.SINGLE_INSTANCE='PASS'\n const deadline=Date.now()+105000\n while(primary.item.exitCode===undefined){record();check(Date.now()<deadline,'NATURAL_EXPIRY_TIMEOUT');await sleep(1000)}\n await primary.done\n const natural=record();proof.natural=structuredClone(natural.runtime);proof.expiredGrant=structuredClone(natural.delegation)\n check(primary.item.exitCode===0 && natural.runtime.state==='STOPPED' && natural.runtime.reason==='DELEGATION_EXPIRED' && natural.delegation.status==='EXPIRED' && Date.parse(natural.runtime.at)>=Date.parse(expires),'NATURAL_EXPIRY_FAILED')\n proof.criteria.NATURAL_EXPIRY='PASS'\n check(proof.samples.some(s=>s.runtime.state==='RUNNING' && s.runtime.cycles>=2 && Date.parse(s.runtime.at)>Date.parse(proof.chatExitedAt)),'CHAT_INDEPENDENCE_NOT_OBSERVED');proof.criteria.CHAT_INDEPENDENCE='PASS'\n scopeCheck();const restart=launch('operate');restart.child.stdin.end()\n await waitFor(()=>restart.item.exitCode!==undefined,10000,'RESTART_TIMEOUT');await restart.done\n const recovered=record();proof.restart=structuredClone(recovered.runtime)\n check(restart.item.exitCode===0 && recovered.runtime.runId!==proof.primaryRunId && recovered.runtime.recovery?.previousRunId===proof.primaryRunId && recovered.runtime.recovery?.outcome==='NORMAL_RESTART' && recovered.runtime.recovery?.previousReason==='DELEGATION_EXPIRED','RECOVERY_FAILED')\n proof.criteria.RESTART_RECOVERY='PASS'\n check(recovered.runtime.reason==='NO_ACTIVE_DELEGATION' && recovered.runtime.cycles===0 && recovered.delegation.status==='EXPIRED' && recovered.delegation.reservations.length===0,'EXPIRED_AUTHORIZATION_EXECUTED');proof.criteria.EXPIRED_AUTHORIZATION_BLOCK='PASS'\n check(digest(canon())===digest(authorityBefore) && unrelated(store.read())===immutable,'STATE_INTEGRITY_FAILED');proof.criteria.STATE_INTEGRITY='PASS'\n proof.criteria.SECURITY_GUARD='PENDING_POST_CLOSE_CHECK'\n}catch(e){proof.failure={at:now(),code:e.code||e.message};process.exitCode=1}\nfinally{\n try{\n  const chats=children.filter(h=>h.item.mode==='chat' && h.item.exitCode===undefined)\n  for(const h of chats){try{if(!h.child.stdin.writableEnded)h.child.stdin.end('/exit\\n')}catch(e){h.item.stdinError=e.code||'CHAT_CLOSE_FAILED'}}\n  const chatDeadline=Date.now()+3000\n  while(chats.some(h=>h.item.exitCode===undefined) && Date.now()<chatDeadline) await sleep(100)\n  for(const h of chats.filter(h=>h.item.exitCode===undefined)){\n   h.item.forcedCleanupAt=now();h.child.kill('SIGTERM');await Promise.race([h.done,sleep(3000)])\n   proof.cleanupFailure={at:now(),code:'OWN_CHAT_REQUIRED_FORCED_CLEANUP'};process.exitCode=1\n  }\n  if(opened){try{packages.stop(actor,{id:O.packageId})}catch(e){proof.cleanupFailure={at:now(),code:e.code||'PACKAGE_STOP_FAILED'};process.exitCode=1}}\n  const until=Date.now()+65000\n  while(children.some(h=>h.item.exitCode===undefined) && Date.now()<until) await sleep(500)\n  for(const h of children.filter(h=>h.item.exitCode===undefined)){\n   h.item.forcedCleanupAt=now();h.child.kill('SIGTERM');await Promise.race([h.done,sleep(5000)])\n   proof.cleanupFailure={at:now(),code:'OWN_CHILD_REQUIRED_FORCED_CLEANUP'};process.exitCode=1\n  }\n  proof.ownedChildrenExited=children.every(h=>h.item.exitCode!==undefined)\n  check(proof.ownedChildrenExited,'OWN_CHILD_STILL_RUNNING')\n  if(opened){\n   proof.finalPackage=record();proof.immutableAfter=unrelated(store.read());proof.authorityAfter=canon()\n   proof.writerLockAbsent=!fs.existsSync(O.state.replace('state.json','writer.lock'));proof.runtimeLaunchAttempts=runtimeStarts\n   check(proof.writerLockAbsent && digest(proof.authorityAfter)===digest(authorityBefore),'FINAL_STATE_INTEGRITY_FAILED')\n   store.update(s=>{s.workPackages.find(p=>p.id===O.packageId).runtimeVerification={requestId:O.requestId,criteria:proof.criteria,at:now(),proof:proofFile,immutableSha256:immutable}})\n   proof.stateAfter=fileHash(O.state)\n  }\n }catch(e){proof.cleanupFailure={at:now(),code:e.code||e.message};process.exitCode=1}\n finally{\n  const closed=JSON.parse(fs.readFileSync(O.manifest,'utf8'))\n  if(closed.consumed?.pid===process.pid){closed.enabled=false;closed.closedAt=now();closed.closedReason=proof.failure||proof.cleanupFailure?'OBSERVATION_FAILED':'OBSERVATION_FINISHED';fs.writeFileSync(O.manifest,JSON.stringify(closed,null,2)+'\\n')}\n  proof.policyDisabled=JSON.parse(fs.readFileSync(O.manifest,'utf8')).enabled===false\n }\n for(const name of ['CHAT_INDEPENDENCE','SINGLE_INSTANCE','NATURAL_EXPIRY','RESTART_RECOVERY','EXPIRED_AUTHORIZATION_BLOCK','STATE_INTEGRITY','SECURITY_GUARD']) proof.criteria[name]||='NOT_VERIFIED'\n proof.finishedAt=now()\n if(claimed && !fs.existsSync(proofFile) && canonical(proofFile)) fs.writeFileSync(proofFile,JSON.stringify(proof,null,2)+'\\n',{flag:'wx',mode:0o600})\n console.log(JSON.stringify({requestId:O.requestId,criteria:proof.criteria,failure:proof.failure||proof.cleanupFailure||null,proofFile,proofSha256:fs.existsSync(proofFile)?fileHash(proofFile):null,runtimeLaunchAttempts:runtimeStarts,policyDisabled:proof.policyDisabled,startedAt:proof.startedAt,finishedAt:proof.finishedAt}))\n}\n\n'@ | & 'C:/Program Files/nodejs/node.exe' --disable-warning=ExperimentalWarning --input-type=module - C:/Users/kille/.vocaflow/vuda/state.json",
+  "independentReview": {
+    "passed": true,
+    "reviewer": "/root/dl0294_security_review",
+    "at": "2026-11-07T13:36:56.379Z",
+    "verdict": "pass",
+    "commandSha256": "dc18a5e9b6c7406bef3759c878af5ede3e35d2e366303499b7c25d7aae90c945",
+    "policySha256": "5c0b8c6663c52f67ac914c8e24484370abad992329473d278c0a8037165544ba"
+  },
+  "securityRegression": {
+    "passed": true,
+    "tests": 133,
+    "fail": 0,
+    "configChecks": 13,
+    "targetedTests": 22
+  },
+  "files": [
+    {
+      "file": "C:/Program Files/nodejs/node.exe",
+      "sha256": "1c331340fa6cac5e4294725959070a143fa0507195a78ad77eed7943f719aac9"
+    },
+    {
+      "file": "C:/Users/kille/.vscode/extensions/openai.chatgpt-26.1007.21434-win32-x64/bin/windows-x86_64/codex.exe",
+      "sha256": "f5521b058ca08e249afd3b25b4681e81100181d92e73aa6b94bb8e75c2aa487b"
+    },
+    {
+      "file": "C:/Users/kille/AppData/Roaming/npm/node_modules/@openai/codex/node_modules/@openai/codex-win32-x64/vendor/x86_64-pc-windows-msvc/bin/codex.exe",
+      "sha256": "9d563ee4e0441ff9d59d612013e0460ddf8e5709735c2d9f6b98b7ef8ca4eb42"
+    },
+    {
+      "file": "C:/Program Files/Git/cmd/git.exe",
+      "sha256": "3b64043b9e4dc225225f43ff9c1173b57493ff72e5b729accfae051eb160cca3"
+    },
+    {
+      "file": "C:/Windows/System32/WindowsPowerShell/v1.0/powershell.exe",
+      "sha256": "60c9b29843624dd8af6b6a7b26147753be6aeef65098b9a503cc50850afe410f"
+    },
+    {
+      "file": "C:/Windows/System32/WindowsPowerShell/v1.0/Modules/CimCmdlets/CimCmdlets.psd1",
+      "sha256": "c11649524f29913c6b6c2bfdaf87d21d4d04699c71c9a8dab370265786603902"
+    },
+    {
+      "file": "C:/Windows/System32/WindowsPowerShell/v1.0/Modules/Microsoft.PowerShell.Utility/Microsoft.PowerShell.Utility.psd1",
+      "sha256": "c09df190addc67f7c6c38e7ea1dca719fd87807107f688c3f60ed8816e1c48a6"
+    },
+    {
+      "file": "D:/workspace/Vocaflow-main-serving/scripts/vuda/adapters.mjs",
+      "sha256": "923a2a78556ece823c3c657aac9309e60c3e64b88c50629775f1f4318f993640"
+    },
+    {
+      "file": "D:/workspace/Vocaflow-main-serving/scripts/vuda/advice-diagnostics.mjs",
+      "sha256": "bd67ca4c039bcf3b93d42d39d91dcf8ca9365f1d7ad12bc6b098a55c548676ea"
+    },
+    {
+      "file": "D:/workspace/Vocaflow-main-serving/scripts/vuda/advice-validation.mjs",
+      "sha256": "29ce46ea5a64f99f01cfc82f7a83e2185c2ed83fe99d03b3137cc63e01014737"
+    },
+    {
+      "file": "D:/workspace/Vocaflow-main-serving/scripts/vuda/adviser.mjs",
+      "sha256": "9c8d988bc6b8bf3b14a8dd3fbc010a1d250c9eb684e0b7e6313d3df771cc3b8c"
+    },
+    {
+      "file": "D:/workspace/Vocaflow-main-serving/scripts/vuda/binding.mjs",
+      "sha256": "79a627677d84ff2e7119c05a24800d7711a1f0c4a0b6d477cb3d4c0188693956"
+    },
+    {
+      "file": "D:/workspace/Vocaflow-main-serving/scripts/vuda/cli.mjs",
+      "sha256": "cc4f89108d3f21c82a7a3405551f4d62f2ad5cc025a04e6f9efe5eba5f03e01e"
+    },
+    {
+      "file": "D:/workspace/Vocaflow-main-serving/scripts/vuda/codex.mjs",
+      "sha256": "d37c8ffa63ed0fc9cbe5cb141e67c777e7c30c8d93f492b8d4d3cd7ab2bdf9a7"
+    },
+    {
+      "file": "D:/workspace/Vocaflow-main-serving/scripts/vuda/conversation.mjs",
+      "sha256": "027c24e3b428d84bcf9b87fb93616b7f3fe1174fda2977994684dac6e4d97965"
+    },
+    {
+      "file": "D:/workspace/Vocaflow-main-serving/scripts/vuda/core.mjs",
+      "sha256": "ca7f03e3ecf31d5e0a95af0c3b2a1970cb9525509edf7e44f477e52ee9aeb5f1"
+    },
+    {
+      "file": "D:/workspace/Vocaflow-main-serving/scripts/vuda/delegate.mjs",
+      "sha256": "40eacbeeecbe6a462c36bb5676fee6e688cb5485616cb44b9e489490ebaa379e"
+    },
+    {
+      "file": "D:/workspace/Vocaflow-main-serving/scripts/vuda/dl0294.mjs",
+      "sha256": "28692e680192b6a994d0fa55908fe4fed4aad25d5075f3e22783768d7ba98481"
+    },
+    {
+      "file": "D:/workspace/Vocaflow-main-serving/scripts/vuda/evidence.mjs",
+      "sha256": "582bdde6a2f2390a05083d588cba54f321db3e4bfbf8bdc285ad9f850d4a2f82"
+    },
+    {
+      "file": "D:/workspace/Vocaflow-main-serving/scripts/vuda/execution-policy.mjs",
+      "sha256": "6cc3b7fb9b97157ed1f064e9b9f05a4b825924e3b8e6fd8dde3beb4c419f98b5"
+    },
+    {
+      "file": "D:/workspace/Vocaflow-main-serving/scripts/vuda/followup.mjs",
+      "sha256": "27d2e2f076a46731ba5800ea7184550549a8e7c4d2a3af08d006bfa15726d09b"
+    },
+    {
+      "file": "D:/workspace/Vocaflow-main-serving/scripts/vuda/history.mjs",
+      "sha256": "f7b42dbf63ba7f67a3677d2a8c9d303e9ecd6864c72987a85e0d646acb24bd6c"
+    },
+    {
+      "file": "D:/workspace/Vocaflow-main-serving/scripts/vuda/integrity.mjs",
+      "sha256": "38a1d699fe1677f2e51b2ec1a614beca1c680265ae04c2006f34faa9f9fa1005"
+    },
+    {
+      "file": "D:/workspace/Vocaflow-main-serving/scripts/vuda/interpreter.mjs",
+      "sha256": "a070d4ec895a81334d4e143d8f922154f96483589d249556458decd1378f97e7"
+    },
+    {
+      "file": "D:/workspace/Vocaflow-main-serving/scripts/vuda/receipt.mjs",
+      "sha256": "c6a6bd7c4ca6e028b77239f2f03e365c5847f7c3c9c8015c187275c6d73f8547"
+    },
+    {
+      "file": "D:/workspace/Vocaflow-main-serving/scripts/vuda/runtime.mjs",
+      "sha256": "daf96d2f51b95d10f5245889b6e8267678725f136595cc5480dda2fed7324c47"
+    },
+    {
+      "file": "D:/workspace/Vocaflow-main-serving/scripts/vuda/store.mjs",
+      "sha256": "8647e89408cdd2162478eea5e8dfe9d4861efc642a98e73495981dc8906a1eb0"
+    },
+    {
+      "file": "D:/workspace/Vocaflow-main-serving/scripts/vuda/work-package.mjs",
+      "sha256": "35d7505287fa6125951595016b8b9b1783303e9072771c63d7cfc2eb90210e4c"
+    },
+    {
+      "file": "D:/workspace/Vocaflow-main-serving/agents/scripts/db-approval.mjs",
+      "sha256": "1b40d2d16673714489373ae1d693121675df75821c75e58ef35e472e379534ff"
+    },
+    {
+      "file": "D:/workspace/Vocaflow-main-serving/agents/scripts/guard.mjs",
+      "sha256": "25d0236fdd92c319113b20aa4caf6daa920bde1d6d57505fafc6cc957db9f854"
+    },
+    {
+      "file": "D:/workspace/Vocaflow-main-serving/agents/scripts/lib.mjs",
+      "sha256": "a7c8a57a8a96d9bb1350344dbaf6304679b50d023ece9833c607ebe44f984a59"
+    },
+    {
+      "file": "D:/workspace/Vocaflow-main-serving/agents/scripts/vuda-receipt-policy.mjs",
+      "sha256": "b4392b8b703d7a58b9f2ce11b4fd6e7d21c719121ec68167543391ccc2d09fd2"
+    },
+    {
+      "file": "D:/workspace/Vocaflow-main-serving/agents/scripts/vuda-dl0294-policy.mjs",
+      "sha256": "2b95cf4a323c217eae55105022ab3d4b5db010a734025b320f0e988030107b2d"
+    },
+    {
+      "file": "D:/workspace/Vocaflow-AI-Control/lib/execution-coordinator-transport.mjs",
+      "sha256": "45bedd5b6f6e3d733e1564cbace546afc85a462aa269d516213315387204cd28"
+    },
+    {
+      "file": "D:/workspace/Vocaflow-AI-Control/lib/execution-coordinator-observation.mjs",
+      "sha256": "fb449a63059087917238ee625b921bb6b10d1c0b598163bca52074590ec6352e"
+    },
+    {
+      "file": "D:/workspace/Vocaflow-main-serving/docs/VUDA.md",
+      "sha256": "264ee3f6c9d3d1b5b11a89fa2b1f052e82476a65e665af4647c5f0b5c073b482"
+    },
+    {
+      "file": "D:/workspace/Vocaflow-main-serving/agents/scripts/vuda-t0051-ui-policy.mjs",
+      "sha256": "40adcf9077ad8df90a87c7f68ad713068db1c422d099cb103a8d00afc0810f05"
+    },
+    {
+      "file": "D:/workspace/Vocaflow-main-serving/agents/scripts/vuda-root-decision-policy.mjs",
+      "sha256": "4e56472892c15d742453239fbaf4df7f08512df7ee4f9a460054efcd4ddc3691"
+    },
+    {
+      "file": "D:/workspace/Vocaflow-main-serving/agents/scripts/vuda-t0529-policy.mjs",
+      "sha256": "08dd80bbf69b3d0f3b5a30d58c16206ac4dfd95e12038c97105d7f7d1de5f850"
+    },
+    {
+      "file": "D:/workspace/Vocaflow-main-serving/agents/scripts/vuda-t0530-policy.mjs",
+      "sha256": "151575f4d6b0ce14e8a754ad0f83606a276f820fc3a5225fbb6a0ef0409dd540"
+    },
+    {
+      "file": "D:/workspace/Vocaflow-main-serving/agents/scripts/vuda-runtime-observe-policy.mjs",
+      "sha256": "5c0b8c6663c52f67ac914c8e24484370abad992329473d278c0a8037165544ba"
+    }
+  ]
+}

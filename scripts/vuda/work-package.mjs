@@ -155,7 +155,7 @@ export function createWorkPackages({ store, evidence, now, core, inspectLead, in
     },
     async propose(actor, { id, expires, maxMessages = 8 }) {
       const p = get(actor, id), snapshot = await evidence(), lead = inspectLead()
-      if (!Number.isInteger(maxMessages) || maxMessages < 1 || maxMessages > 20 || !Number.isFinite(Date.parse(expires)) ||
+      if (!Number.isInteger(maxMessages) || maxMessages < 0 || maxMessages > 20 || !Number.isFinite(Date.parse(expires)) ||
           Date.parse(expires) <= Date.parse(now()) || Date.parse(expires) > Date.parse(now()) + 12 * 3600000) throw failure('PACKAGE_DELEGATION_BOUNDS')
       const tasks = p.taskIds.map(id => { const t = snapshot.tasks.find(t => t.id === id); if (!t) throw failure('PACKAGE_TASK_UNKNOWN'); return { id, contract: t.contract } })
       store.update(state => {

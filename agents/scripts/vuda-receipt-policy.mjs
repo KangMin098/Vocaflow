@@ -6,6 +6,7 @@ import { createHash } from 'node:crypto'
 import { approvedDl0294Exception } from './vuda-dl0294-policy.mjs'
 import { approvedT0051UiException } from './vuda-t0051-ui-policy.mjs'
 import { approvedRootDecisionException } from './vuda-root-decision-policy.mjs'
+import { approvedRuntimeObservationException } from './vuda-runtime-observe-policy.mjs'
 
 import { approvedT0530Exception } from './vuda-t0530-policy.mjs'
 import { approvedT0529Exception } from './vuda-t0529-policy.mjs'
@@ -57,6 +58,7 @@ export function verifyReceiptException(command, manifest, { io = fs, env = proce
 }
 
 export function approvedReceiptException(command) {
+  if (approvedRuntimeObservationException(command)) return true
   if (approvedT0530Exception(command)) return true
   if (approvedT0529Exception(command)) return true
   if (approvedRootDecisionException(command)) return true
