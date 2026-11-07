@@ -2,6 +2,7 @@
 import { describe,it,expect,vi } from 'vitest'
 import { renderToStaticMarkup } from 'react-dom/server'
 vi.mock('@/lib/analytics/client',()=>({track:vi.fn()}))
+vi.mock('next/navigation',()=>({useRouter:()=>({refresh:vi.fn()})}))
 import { baselineCatalog } from '../baseline'
 import { learnerCatalog } from '../model'
 import { ManagedLearningMap } from '@/components/csat/diagnosis/map/ManagedLearningMap'
@@ -18,6 +19,15 @@ describe('learner map separation',()=>{
     const d=baselineCatalog();d.tasks[0].interpretation='recheck'
     const html=renderToStaticMarkup(<ManagedLearningMap catalog={learnerCatalog(d,'r')} states={{}} readError initialTask="v.core_meaning"/>)
     expect(html).toContain('수행 기록을 불러오지 못했어요');expect(html).toContain('새 기준으로 확인이 필요해요');expect(html).not.toContain('숙달률')
+    expect(html).toContain('기록을 확인할 수 없어요')
+    expect(html).not.toContain('아직 확인하지 않았어요')
+    expect(html).toContain('수행 기록 다시 불러오기')
+  })
+  it('keeps successful empty records distinct from an unavailable read',()=>{
+    const html=renderToStaticMarkup(<ManagedLearningMap catalog={learnerCatalog(baselineCatalog(),'r')} states={{}} initialTask="v.core_meaning"/>)
+    expect(html).toContain('아직 확인하지 않았어요')
+    expect(html).not.toContain('기록을 확인할 수 없어요')
+    expect(html).not.toContain('수행 기록 다시 불러오기')
   })
   it('removes research-review ledgers and platform coverage from the original learner detail',()=>{
     const src=fs.readFileSync(path.resolve(process.cwd(),'src/components/csat/diagnosis/map/TaskInspector.tsx'),'utf8')
