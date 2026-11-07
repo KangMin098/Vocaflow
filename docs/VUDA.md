@@ -1,6 +1,57 @@
 <!-- docs/VUDA.md -->
 # VUDA local delegate
 
+## T-0051 통합 적격성 조사 — 외부 의존성 차단 (2026-11-07)
+
+이번 작업은 오프라인 조사·VUDA 내부 선행 순서 보완만 수행한다. **DL-0300 HOLD / T-0051 REVIEW run 5 / UI 10항목 모두 NOT_RUN**을 유지한다. 새 Auth·DB·앱 HTTP 요청·브라우저 실행·Agent 메시지·GPT 호출·VFC 변경은 하지 않는다. 종료된 위임과 정책 예외는 활성화하지 않는다. 모든 적격성이 입증되지 않았으므로 **새 UI 실행 승인안을 제출하지 않는다**.
+
+### 계정 후보와 실제 적격성
+
+중앙 `development_policy.ai_work_roles.development_account_configurations`는 기존 개발 cohort의 producer=curator, reviewer=admin을 명시한다. `scripts/db/lcp-story-s3/dev-accounts/README.md`와 승인 SQL은 네 신규 개발 계정의 출처·역할·active 상태를 설명한다. 기존 플랫폼 관리자 유지, 정상 로그인, 제작·독립 검수 UID 분리, 서비스 키·가짜 JWT 대체 금지를 유지한다.
+
+- 중앙 Git 제외 비공개 설정에 두 후보의 이메일·비밀번호·Auth ID 필드가 존재하고 UUID 형식이 맞는 것만 메모리에서 확인했다. 값은 출력·복사·Git 기록하지 않았다. 두 후보 모두 기존 run-5 지정 subject와 다르다. 후보가 있다는 사실은 T-0051 계정 변경·로그인 권한을 만들지 않는다.
+- 기존 `runtime/lcp-story-20261025/s5-dev-account-user-approval.json`의 SHA-256은 `985ca17481fd639a90223b163fff6cb7a8ca9adb1128f0ecc5a1ed777a3a69a9`, 승인 기록 시각은 `2026-10-25T17:41:28.845Z`다. 범위는 네 개발 계정 생성 및 정확한 역할 SQL 적용이었다. 이를 새 T-0051 실행 승인으로 재사용하지 않는다.
+- 같은 디렉터리 `dev-account-auth-verification.json`은 `2026-10-25T17:48:16.121Z`–`17:48:17.817Z`, SHA-256 `bd33ef9dc038a84af4c0daa0b8e60c30c9da9b644829fea81dae38801c8e64c1`, 기존 23/23 PASS다. 정상 로그인·SSR 본인 확인·active 역할·당시 staff RPC 경계를 입증한다. 이는 **과거 다른 개발 검증 증거**이며 현재 세션·T-0051 서버 권한·CSAT 수행/계획/진단 데이터를 입증하지 않는다. 기존 PASS를 다시 실행하지 않았다.
+- 현재 T-0051에 고정된 계정의 실제 run-5 결과는 **user/active**, 관리자 부적격이다. 정확한 원본 `t0051-r5-auth-result.json` 해시 `8ad96cc8642a0e62d689bf857ddb71a4ffd33b6015cde4713b7aa89150996b20`를 재사용한다. 계정 역할 승격이나 다른 계정의 자동 대체를 하지 않는다. 현재 정상 세션 재사용/갱신 가능성은 UNKNOWN이다.
+
+### UI 호출·데이터·부작용 대조
+
+검토 기준은 기존 `admin-final.spec.ts` 첫 3개와 `admin-restructure.spec.ts` PC 4개, 공식 `lib/uigate.mjs`의 필수 10항목이다. curation 테스트와 진단 생성/삭제·연습 수행은 범위 밖이다. 7개 스펙의 수집 가능성이나 제목 존재는 10항목 실제 PASS가 아니다.
+
+| UI/단계 | 실제 경로·필요 데이터 | 읽기/부작용 및 차단 조건 |
+|---|---|---|
+| 인증·관리자 진입 | middleware → Auth `getUser`; RSC/API `requireAdmin` → `user_profiles(user_id,role,status)` | middleware/SSR가 만료 세션의 refresh·쿠키 회전을 발생시킬 수 있다. GET 페이지 진입도 무부작용으로 간주하지 않는다. 현재 계정은 Auth 이전에 부적격 차단. 후보 계정은 공식 지정·현재 신원/역할/권한 근거 및 허용된 인증 방식이 먼저 필요하다. |
+| 기출 목록·다음·복귀 | `learner.ts` → `csat_items_public`, 유형/회차/발행 분석; `AdminItemHandoff` → 등록 적용; 보류 gate RPC | R-PURPOSE/2017의 검색 결과·다음 문항이 실제로 있어야 한다. 보류·권리 gate를 우회하지 않는다. 목록 탐색·링크 복귀만 대상이며 강의 재생은 제외한다. `LectureStage` 재생은 analytics POST/외부 계측을 유발할 수 있다. |
+| 학습자 수행·저장 진단 | `[id]/page.tsx` → **서버 Auth Admin `getUserById` 읽기**, `loadExamReport`; `learner-activity.ts` → 단일 user의 `learning_task_attempts`, `workspace_delivery_attempt`, `csat_dx_snapshot` | 검증 주체와 조회 대상의 공식 지정이 필요하다. 기존 수행 >0, 명시적 계획 결속/미결속, 저장 진단 및 페이지 경계에 필요한 행 존재는 UNKNOWN. 데이터가 없으면 NOT_RUN/BLOCKED이며 생성하지 않는다. 시험 기록 추가/삭제 modal/API는 제외한다. |
+| 기존 목표·계획·개인 공급 | `AdminLearnerPlans` → `loadSavedPlans` → 목표/Workspace/저장 PLAN; `AdminWorkspaceSupply` → 공급 테이블 및 조건부 `workspace_line_fulfillment`; `factory_lineage_read` | `<details>`가 접혀 있어도 서버 컴포넌트 조회는 렌더 중 실행된다. 테이블은 지정 user/workspace로 제한하며 조회와 쓰기가 섞인 일반 지도 loader를 호출하지 않는다. 공급 행이 있는 줄은 아래 미확인 RPC 체인에 도달할 수 있어 사전 확증 없이 페이지를 실행하지 않는다. |
+| Knowledge 적용·버전·효과 경계 | `knowledge/product/[id]` → 적용·항목·연결·근거·탐구·trial; `loadApplicationAttempts` → 해당 적용의 수행 원장; 보류 gate | 기존 적용 ID와 현재 선택 버전/버전 미상 수행/사슬 경계의 실제 데이터가 필요하다. 적용 페이지는 **여러 user의 해당 적용 원장**을 읽을 수 있어 단일 user 읽기 승인만으로 포괄하지 않는다. 기존 효과 상태 표시와 새 효과 계산/검증 실행을 구분한다. |
+| PC 프레임·접근성·디자인 | `/admin/settings`, 1440/1280px, light/dark | 설정 화면 자체의 저장 기능은 없고 공통 관리자 인증이 필요하다. 테마/초점/접힘은 격리 브라우저 메모리·로컬 저장소에 한정한다. 실제 render/layout/states/a11y/시각 수용은 실행 전 UNKNOWN. |
+
+RPC는 이름·GET·STABLE 속성만으로 허용하지 않는다. 기존 run-4 `t0051-r4-results.json` 원본 SHA-256 `b51ef982b25a945fe95f606967b82d9d9d676ab483af257527f1a11e9067f4fd`를 변경 없이 대조했다. 당시 실제 설치된 최상위 5개 함수 정의와 실행권한, 첫 의존성 7개 및 추가 3개가 보존돼 있다.
+
+- `csat_ec_embargoed_exams/items`, `csat_ec_reveal_state` → `exam_answer_embargoed`, `item_answer_embargoed` → `any_embargo`: 보존된 정의의 SELECT 경로를 확인했다. 최상위 authenticated 실행은 false이며 기존 서버 연결의 gate를 경유한다. 새로운 권한을 부여하지 않는다.
+- `factory_lineage_read` → `factory_lineage_actor(p_actor,false)`, `factory_product_order_is_current`, `factory_lineage_personal_current`: 보존된 SELECT 정의를 확인했다. 최상위 authenticated 실행은 false다. 내부 helper의 직접 server EXECUTE=false를 외부 wrapper의 불가로 단정하지 않으며 SECURITY DEFINER 체계와 외부 실제 실행권한의 최신성은 별개다.
+- `workspace_line_fulfillment` → `is_admin_or_curator`, `supply_delivery_valid` → `supply_delivery_valid_i2`, `supply_human_decisions_ok`: 여기까지 당시 배포 정의가 있다. 그러나 **`supply_delivery_valid_i1`, `supply_annotation_matches` 및 rename된 helper, `supply_human_decisions_ok_human`, `supply_dcp_source_policy_ok` 등의 더 깊은 실제 배포 정의/의존성이 전부 보존된 것은 아니다**. 승인 migration의 소스 경로는 존재하나 현재 설치 버전·전체 부작용 확인을 대체하지 않는다. 해당 경로는 UNKNOWN/BLOCKED다.
+- 공급 기록/주문 등록·철회/연결, `learning_session_apply`, attempt 제출, 진단 저장/삭제, 목표/PLAN 저장, 서버 액션 POST는 실행 대상이 아니다. 예상하지 못한 쓰기·함수 호출·외부 계측이 필요하면 그 단계만 차단한다. 브라우저 HTTP 차단만으로 RSC 내부 DB/RPC 부작용을 통제했다고 주장하지 않는다.
+
+### 재사용한 게이트와 순서 보완
+
+`scripts/vuda/t0051-ui.mjs`의 기존 `preflight`를 확장했다. 정확한 run-5 원본 해시로 확인된 user/active를 재사용해 **새 Auth·TASK 시작 이전**에 관리자 부적격을 반환한다. 파일 누락·변조는 UNKNOWN이다. `.env`·인증 파일 원문·보호 VUDA 상태는 이 명령에서 읽지 않는다.
+
+기존 준비 결과에 계정 지정, 현재 세션, 서버 권한, 기존 데이터, RPC 전체 의존성, 앱/브라우저, 실행자, writer, UI 수용 계약, 읽기 승인, 중단/독립 리뷰 경로를 모은다. `assessUiEligibility`는 하나라도 FAIL/UNKNOWN이거나 TASK/제품 SHA/subject·근거 해시·시점이 결속되지 않으면 BLOCKED로 반환한다. 검증된 검사 결과를 집계하는 내부 함수이며 해시나 PASS 문자열의 진위를 스스로 인증하는 권한 발급기가 아니다. 준비 결과가 모두 충족돼도 executionAuthorized=false이며 별도 유효 승인·writer 검증은 유지한다.
+
+`withUiWriter`는 준비 게이트를 공식 task.start와 작업 콜백 전에 검사하고, 콜백 진입 직전 및 후속 guard마다 재확인한다. 기본 오프라인 준비 결과로는 실행할 수 없다. 새 실행자는 당시 유효한 독립 증거를 확인하는 기존 준비 콜백과 새 한정 승인을 제공해야 한다. 재시작 진단은 기존 원자적 store를 재사용하며 신규 상태 시스템은 만들지 않는다.
+
+사전 `workspaceWriter` 조건은 공식 시작이 가능한 작업 공간·중복 writer 부재의 확인이며, 시작 전에 VFC 상태를 IN_PROGRESS로 만들라는 뜻이 아니다. 실제 run/잠금은 기존 공식 task.start 성공 직후 별도로 검증한다. 오프라인 VUDA **272/272**, 보안·정책 **138/138**, 설정 **13/13 PASS**, fail/skip 0. 새 회귀 19건은 부적격 계정의 Auth 이전 차단, 시점·TASK·제품 SHA·subject 불일치, 미입증 데이터/RPC, 후속 조건 소실, 재시작 진단을 검증했다. MOCK 적격성 PASS는 실제 계정/서버/UI 수용이 아니다. 읽기 전용 CLI 사전 검사도 실제 실행해 accountRole=FAIL, eligibility=BLOCKED, UI 10항목 NOT_RUN을 확인했다.
+
+### 외부 의존성 — 일괄 해결 조건
+
+1. **계정·인증 범위:** 공식 권한자가 기존 producer(curator)/reviewer(admin) 중 실제 T-0051 검증 주체를 지정하고, 검수 UID 분리와 조회할 learner/application 범위를 확정해야 한다. 현재 고정된 일반 user 계정의 역할 변경은 해결안이 아니다. 후보 계정에 사용할 정상 세션/인증 방식·한도, 서버 Auth Admin 본인/대상 조회, 제한 DB/메타데이터 읽기의 새 권한 또는 유효한 최신 공식 증거가 필요하다. 과거 refresh 1회 승인·다른 cohort의 로그인 승인을 재사용하지 않는다.
+2. **데이터·RPC:** 새 업무 데이터를 만들지 않고 기존 수행·계획 결속/미결속·진단·적용 버전·페이지 경계를 실제 검증할 fixture가 있는지 확인해야 한다. 전체 적용 원장의 다계정 읽기 범위를 별도로 명시한다. 기존 기록에 없는 깊은 공급 RPC 의존성은 허용된 메타데이터 읽기 또는 유효한 최신 원본으로 입증해야 한다. 부족하면 해당 UI는 계속 NOT_RUN이다.
+3. **실행·독립 수용:** 공식 Root/owner 등록과 기존 작업 공간은 남아 있고 공용 IDE host PID 2376은 살아 있다. 이는 각 세션의 현재 응답 가능성을 보장하지 않는다. 새 전송/실행 권한은 없다. 앱 3100의 listener는 이번 오프라인 확인에서 발견되지 않았고 Next/Chromium 파일 존재만 확인했다. 실제 앱 기동·세션·UI·writer·실행자·Root 독립 리뷰를 결속할 새 계약이 필요하다. 승인된 모든 조건 확보 후에만 단일 UI 실행 승인안을 제시한다.
+
+이번 차단은 계정 부재로 확정한 것이 아니라 **기존 관리자 후보의 현재 적격성·T-0051 데이터·깊은 배포 의존성·실행 권한이 아직 미입증**인 상태다. 기존 원본·상태·종료된 grant를 보존하며 사용자 수동 복사·전달이나 일반 선택 질문 없이 로컬 보완을 완료한다.
+
 ## T-0051 재실행 통합 결과 — 관리자 자격 차단·최종 HOLD (2026-11-07)
 
 사용자 승인 요청 `4a545fbf-a921-4469-8875-568332624597`와 같은 grant의 후속 `7460fe5c-d12c-41c7-8b49-f62b8f43027a`를 각각 1회 전달해 실제 ACK/RESULT를 자동 수집했다. Root 메시지 **2/2**, 재전송 **0**, 신규 GPT 호출 **0**이며 추가 사용자 승인·지시·수동 복사 전달은 **0회**다. 승인 기간을 연장하거나 종료된 grant를 재활성화하지 않았다. 최초 상태 계약 결함, 수정, 실제 실행, 독립 수용의 근거를 각각 보존한다.

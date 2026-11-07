@@ -1,4 +1,5 @@
 # CHANGELOG
+- fix(vuda): reject known ineligible UI accounts before Auth or task start, aggregate evidence-bound prerequisites, and preserve T-0051 HOLD with existing admin candidates and unresolved RPC/data authority.
 - fix(vuda): align UI writer checks with official VFC transitions, complete bounded Root continuation and preserve the verified non-admin account blocker without accepting unrun UI or reopening authority.
 - fix(vuda): validate T-0051 profile reads against SQL/types/product guards before I/O, require official writer confirmation before preparation, and stage one fresh UI recheck without reopening closed authority.
 - feat(vuda): bind fresh T-0051 UI authority to audited Root delivery and collection, then close it on independently confirmed HOLD; preserve actual UI NOT_RUN and exhausted refresh evidence.

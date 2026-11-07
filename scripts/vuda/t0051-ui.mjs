@@ -80,7 +80,7 @@ export const UI_PROFILE = { requestId: REQUEST_ID, digest: DIGEST, messageHash: 
   stateKey: STATE_KEY, approvalScope: SCOPE, authorize: assertUiCoordination }
 export async function runT0051Ui({ words, now, scope = UI_SCOPE }) {
   // No protected state, credentials, network, app or browser access in this mode.
-  if (words.length === 1 && words[0] === 'preflight') return inspectUiPreparation()
+  if (words.length === 1 && words[0] === 'preflight') return inspectUiPreparation(REPO, { now: now() })
   check(words.length === 2 && actionsFor(scope).includes(words[0]) && words[1] === STATE && os.userInfo().username === 'kille', 'UI_ARGUMENTS_INVALID')
   const [action] = words
   let requestScope = action === 'continue' ? UI_RECHECK_FOLLOWUP : scope
@@ -140,7 +140,12 @@ export async function readUiProfile({ client, subject, contract = profileReadCon
 
 /** The official VFC task start must acquire the real worktree lock BEFORE any preparation callback.
  * No shell command list, automatic fast-forward, reset or writer-policy change. */
-export async function withUiWriter({ terms, authorize = () => false, startTask, inspect = () => inspectUiWriter(terms), operation }) {
+export async function withUiWriter({ terms, authorize = () => false, startTask, inspect = () => inspectUiWriter(terms),
+  prepare = () => inspectUiPreparation(), now, operation }) {
+  // Eligibility is a prerequisite, never an authority grant. The default offline report cannot authorize a run.
+  const preparation = await prepare()
+  check(assessUiEligibility(preparation, { sourceHead: terms?.sourceHead, now: now?.() }).readyForApproval, 'UI_PREREQUISITES_UNCONFIRMED')
+  const preparationHash = hash(preparation)
   check(terms?.owner === 'admin-restructure-20261019' && terms.actor === '01a1ac50-c61d-7353-95d0-2dcf78a115bf' &&
     terms.worktree === 'D:/workspace/vocaflow-admin-restructure-20261019' && await authorize() === true, 'UI_WRITER_NOT_AUTHORIZED')
   // Source/schema mismatch must stop preparation before the callback can consume Auth.
@@ -163,7 +168,13 @@ export async function withUiWriter({ terms, authorize = () => false, startTask, 
   const before = verify()
   check(await authorize() === true && verify() === before, 'UI_WRITER_CHANGED')
   // The callback must use guard() immediately before EVERY authorized mutation; no implicit FF.
-  const guard = async () => { check(await authorize() === true, 'UI_WRITER_NOT_AUTHORIZED'); check(verify() === before, 'UI_WRITER_CHANGED') }
+  const guard = async () => {
+    const current = await prepare()
+    check(assessUiEligibility(current, { sourceHead: terms.sourceHead, now: now?.() }).readyForApproval && hash(current) === preparationHash,
+      'UI_PREREQUISITES_UNCONFIRMED')
+    check(await authorize() === true, 'UI_WRITER_NOT_AUTHORIZED'); check(verify() === before, 'UI_WRITER_CHANGED')
+  }
+  await guard()
   return operation(guard, profileContract)
 }
 
@@ -201,8 +212,46 @@ export function inspectUiWriter(terms) {
     productInputsMatch: Object.entries(terms.productInputs).every(([p, sha]) => git(['rev-parse', `HEAD:${p}`]) === sha) }
 }
 
+const UI_PREREQUISITES = ['accountDesignation', 'sessionIdentity', 'serverPermissions', 'existingFixtures', 'readonlyDependencies',
+  'appBrowserRuntime', 'executorConnection', 'workspaceWriter', 'uiAcceptance', 'approvedReadScope', 'recoveryReview']
+/** Aggregate trusted inspection results; not an authorization API. Unknown, stale and source-only facts fail closed.
+ * Callers must independently validate evidence; a PASS string or hash is not a signature or a permission. */
+export function assessUiEligibility(report, { sourceHead, now } = {}) {
+  const sha = value => /^[a-f0-9]{64}$/.test(value || '')
+  const checks = []
+  const add = (id, result) => checks.push({ id, result })
+  const account = report?.account
+  add('accountRole', !account?.role || !account?.status ? 'UNKNOWN' :
+    ['admin', 'curator'].includes(account.role) && account.status === 'active' ? 'PASS' : 'FAIL')
+  add('accountEvidence', sha(account?.evidenceSha256) && sha(account?.subjectSha256) ? 'PASS' : 'UNKNOWN')
+  const at = Date.parse(now), observed = Date.parse(report?.observedAt), until = Date.parse(report?.validUntil)
+  add('context', report?.taskId === 'T-0051' && /^[a-f0-9]{40}$/.test(sourceHead || '') && report?.sourceHead === sourceHead &&
+    Number.isFinite(at) && observed <= at && at < until ? 'PASS' : 'UNKNOWN')
+  for (const id of UI_PREREQUISITES) {
+    const fact = report?.prerequisites?.[id]
+    add(id, fact?.result === 'FAIL' ? 'FAIL' : fact?.result === 'PASS' && sha(fact.evidenceSha256) &&
+      fact.taskId === report?.taskId && fact.sourceHead === sourceHead && fact.subjectSha256 === account?.subjectSha256 ? 'PASS' : 'UNKNOWN')
+  }
+  return { status: checks.every(c => c.result === 'PASS') ? 'READY_FOR_APPROVAL' : 'BLOCKED',
+    readyForApproval: checks.every(c => c.result === 'PASS'), executionAuthorized: false, checks,
+    blockers: checks.filter(c => c.result !== 'PASS').map(c => c.id) }
+}
+
+/** Reuse exact accepted run-5 evidence, never credentials or a live query. Changed/missing artifacts remain UNKNOWN. */
+export function readUiAccountEvidence(read = p => fs.readFileSync(p)) {
+  try {
+    const raw = read('D:/workspace/vocaflow-admin-restructure-20261019/.agent-logs/t0051-r5-auth-result.json')
+    check(messageDigest(raw) === '8ad96cc8642a0e62d689bf857ddb71a4ffd33b6015cde4713b7aa89150996b20', 'UI_ACCOUNT_EVIDENCE_CHANGED')
+    const result = JSON.parse(raw.toString('utf8'))
+    check(result.returned_subject_matches === true && result.actual_subject_verified === true && result.profile?.result === 'READ', 'UI_ACCOUNT_EVIDENCE_INVALID')
+    return { role: result.profile.profile.role, status: result.profile.profile.status,
+      subjectSha256: '23a2ddee5d345257d81870494e2d430d6d37fe0ea18372f715012c8346872b04',
+      evidenceSha256: messageDigest(raw), provenance: 'ACCEPTED_RUN_5_HISTORICAL', currentSession: 'UNKNOWN' }
+  } catch { return { role: null, status: null, provenance: 'UNKNOWN', currentSession: 'UNKNOWN' } }
+}
+
 /** Offline only. Presence and source checks never become runtime/Auth/UI PASS. */
-export async function inspectUiPreparation(root = REPO) {
+export async function inspectUiPreparation(root = REPO, { now } = {}) {
   const contract = profileReadContract(root)
   const require = createRequire(path.join(root, 'apps/web/package.json'))
   let chromium = false, next = false
@@ -215,7 +264,10 @@ export async function inspectUiPreparation(root = REPO) {
   const trackedClean = git(['status', '--porcelain', '--untracked-files=no']) === ''
   const specs = ['apps/web/tests/e2e/admin-final.spec.ts', 'apps/web/tests/e2e/admin-restructure.spec.ts', 'apps/web/playwright.config.ts']
   const { UI_CHECKS } = await import(pathToFileURL(`${CONTROL}/lib/uigate.mjs`).href)
-  return { mode: 'OFFLINE_ONLY', contract, writerContract: officialWriterContract(), tooling: { nextExecutablePresent: next, chromiumExecutablePresent: chromium,
+  const report = { mode: 'OFFLINE_ONLY', taskId: 'T-0051', sourceHead: terms.sourceHead,
+    account: readUiAccountEvidence(), observedAt: null, validUntil: null,
+    prerequisites: Object.fromEntries(UI_PREREQUISITES.map(id => [id, { result: 'UNKNOWN' }])),
+    contract, writerContract: officialWriterContract(), tooling: { nextExecutablePresent: next, chromiumExecutablePresent: chromium,
     appBuild: 'NOT_RUN', appStart: 'NOT_RUN', browserLaunch: 'NOT_RUN' },
     workspace: { head: git(['rev-parse', 'HEAD']), branch: git(['symbolic-ref', '--short', 'HEAD']), trackedClean, productInputsMatch,
       synchronization: productInputsMatch && trackedClean ? 'NO_GIT_MUTATION_NEEDED' : 'BLOCKED' },
@@ -223,4 +275,5 @@ export async function inspectUiPreparation(root = REPO) {
     livePrerequisites: { auth: 'NOT_RUN', deployedProfileSchema: 'UNKNOWN', eligibleFixtures: 'UNKNOWN', installedReadonlyRpc: 'UNKNOWN' },
     checks: Object.entries(UI_CHECKS).map(([id, label]) => ({ id, label, result: 'NOT_RUN' })),
     actualUi: 'NOT_RUN', authority: 'PREPARED_NOT_AUTHORIZED', externalRequests: 0, stateWrites: 0 }
+  return { ...report, eligibility: assessUiEligibility(report, { sourceHead: terms.sourceHead, now }) }
 }

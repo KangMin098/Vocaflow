@@ -8,7 +8,7 @@ import { createStore } from './store.mjs'
 import { createCodexTransport } from './codex.mjs'
 import { createRootContinuation } from './dl0294.mjs'
 import { correlateHistory, messageDigest } from './history.mjs'
-import { uiProposal, assertUiCoordination, UI_PROFILE, profileReadContract, assertProfileRead, readUiProfile, withUiWriter, inspectUiPreparation, officialWriterContract } from './t0051-ui.mjs'
+import { uiProposal, assertUiCoordination, UI_PROFILE, profileReadContract, assertProfileRead, readUiProfile, withUiWriter, inspectUiPreparation, officialWriterContract, assessUiEligibility, readUiAccountEvidence } from './t0051-ui.mjs'
 import { ROOT_THREAD, REQUEST_ID, DIGEST, APPROVED_AT, EXPIRES, SCOPE, STATE_KEY, PIN_FILES, commandFor, verifyT0051UiPolicy, UI_SCOPE, UI_RECHECK, UI_RECHECK_FOLLOWUP } from '../../agents/scripts/vuda-t0051-ui-policy.mjs'
 
 async function fixture(t, uncertain = false, scope = UI_SCOPE) {
@@ -139,6 +139,15 @@ for (const response of [{ status: 200, data: null }, { status: 200, data: { role
     assert.equal(r.result, 'BLOCKED'); assert.equal(r.profile, null); assert.equal(calls.length, 4)
     assert.equal(r.errorCode, null)
   })
+const gateNow = '2026-11-07T09:00:00Z'
+function mockPreparation(sourceHead) {
+  // Inspection fixtures only: these do not attest a real account, installed RPC or a live UI run.
+  return { taskId: 'T-0051', sourceHead, observedAt: '2026-11-07T08:59:00Z', validUntil: '2026-11-07T09:10:00Z',
+    account: { role: 'admin', status: 'active', evidenceSha256: 'a'.repeat(64), subjectSha256: 'b'.repeat(64) },
+    prerequisites: Object.fromEntries(['accountDesignation', 'sessionIdentity', 'serverPermissions', 'existingFixtures', 'readonlyDependencies',
+      'appBrowserRuntime', 'executorConnection', 'workspaceWriter', 'uiAcceptance', 'approvedReadScope', 'recoveryReview']
+      .map(id => [id, { result: 'PASS', evidenceSha256: 'c'.repeat(64), taskId: 'T-0051', sourceHead, subjectSha256: 'b'.repeat(64) }])) }
+}
 function writerFixture() {
   const terms = uiProposal(fs.readFileSync(new URL('../../docs/VUDA.md', import.meta.url), 'utf8')).terms
   const s = { task: { task_id: 'T-0051', status: 'IN_PROGRESS', owner_id: terms.owner, run: { agent: 'codex', session_id: terms.actor, pid: 123, start_head: terms.sourceHead } }, head: terms.sourceHead,
@@ -146,7 +155,8 @@ function writerFixture() {
     lock: { pid: 123, agent: 'codex', branch: 'feat/admin-restructure-20261019' }, lockPath: terms.worktree + '/.agent-lock',
     trackedClean: true, gitBusy: false, productInputsMatch: true }
   let operations = 0, starts = 0
-  return { s, options: { terms, authorize: () => true, startTask: async () => { starts++; return { ok: true, code: 0 } },
+  return { s, options: { terms, prepare: () => mockPreparation(terms.sourceHead), now: () => gateNow,
+    authorize: () => true, startTask: async () => { starts++; return { ok: true, code: 0 } },
     inspect: () => s, operation: async guard => { await guard(); operations++; return 'MOCK_READY' } }, operations: () => operations, starts: () => starts }
 }
 test('failed official task/lock start cannot execute ANY preparation callback (PowerShell continuation regression)', async () => {
@@ -189,6 +199,73 @@ test('offline preparation reuses official ten checks; tooling presence cannot be
   assert.equal(r.checks.length, 10); assert.ok(r.checks.every(c => c.result === 'NOT_RUN'))
   assert.equal(r.actualUi, 'NOT_RUN'); assert.equal(r.authority, 'PREPARED_NOT_AUTHORIZED')
   assert.equal(r.livePrerequisites.deployedProfileSchema, 'UNKNOWN')
+  assert.equal(r.eligibility.status, 'BLOCKED'); assert.equal(r.eligibility.executionAuthorized, false)
+  assert.ok(r.eligibility.blockers.includes('sessionIdentity'))
+})
+
+test('accepted historical user role blocks before task start, authorization callback or Auth consumption', async () => {
+  const f = writerFixture(); let authorizationCalls = 0
+  f.options.prepare = () => ({ ...mockPreparation(f.options.terms.sourceHead), account: readUiAccountEvidence() })
+  f.options.authorize = () => { authorizationCalls++; return true }
+  await assert.rejects(withUiWriter(f.options), { code: 'UI_PREREQUISITES_UNCONFIRMED' })
+  assert.equal(f.starts(), 0); assert.equal(f.operations(), 0); assert.equal(authorizationCalls, 0)
+})
+
+test('accepted account evidence is hash-bound and missing/modified evidence cannot invent an admin', () => {
+  const account = readUiAccountEvidence()
+  assert.equal(account.role, 'user'); assert.equal(account.status, 'active'); assert.equal(account.currentSession, 'UNKNOWN')
+  for (const read of [() => { throw Error('absent') }, () => Buffer.from('{"profile":{"profile":{"role":"admin"}}}')]) {
+    assert.equal(readUiAccountEvidence(read).role, null)
+  }
+  assert.equal(JSON.stringify(account).includes(mockSubject), false)
+})
+
+test('configured admin and historical role alone do not establish designation, session, data or RPC eligibility', () => {
+  const sourceHead = 'd'.repeat(40), r = mockPreparation(sourceHead)
+  r.account = { role: 'admin', status: 'active' }; r.prerequisites = {}
+  const g = assessUiEligibility(r, { sourceHead, now: gateNow })
+  assert.equal(g.status, 'BLOCKED'); assert.ok(g.blockers.includes('accountEvidence'))
+  assert.ok(g.blockers.includes('accountDesignation')); assert.ok(g.blockers.includes('existingFixtures'))
+  assert.ok(g.blockers.includes('readonlyDependencies')); assert.ok(g.blockers.includes('serverPermissions'))
+})
+
+for (const kind of ['expired', 'future', 'timeMissing', 'sourceChanged', 'otherTask', 'unknownRole', 'suspended', 'subjectMissing', 'missingProof', 'rpcUnknown', 'fixtureFail', 'otherSubject', 'otherProofTask', 'oldProofSource'])
+  test('MOCK integrated eligibility fails closed: ' + kind, () => {
+    const sourceHead = 'd'.repeat(40), r = mockPreparation(sourceHead)
+    if (kind === 'expired') r.validUntil = gateNow
+    if (kind === 'future') r.observedAt = '2026-11-07T09:01:00Z'
+    if (kind === 'timeMissing') r.validUntil = null
+    if (kind === 'sourceChanged') r.sourceHead = 'e'.repeat(40)
+    if (kind === 'otherTask') r.taskId = 'T-0020'
+    if (kind === 'unknownRole') delete r.account.role
+    if (kind === 'suspended') r.account.status = 'suspended'
+    if (kind === 'subjectMissing') delete r.account.subjectSha256
+    if (kind === 'missingProof') delete r.prerequisites.accountDesignation.evidenceSha256
+    if (kind === 'rpcUnknown') r.prerequisites.readonlyDependencies.result = 'UNKNOWN'
+    if (kind === 'fixtureFail') r.prerequisites.existingFixtures.result = 'FAIL'
+    if (kind === 'otherSubject') r.prerequisites.sessionIdentity.subjectSha256 = 'f'.repeat(64)
+    if (kind === 'otherProofTask') r.prerequisites.existingFixtures.taskId = 'T-0005'
+    if (kind === 'oldProofSource') r.prerequisites.readonlyDependencies.sourceHead = 'f'.repeat(40)
+    const g = assessUiEligibility(r, { sourceHead, now: gateNow })
+    assert.equal(g.readyForApproval, false); assert.equal(g.executionAuthorized, false)
+  })
+
+test('MOCK complete eligibility cannot replace fresh authorization; dependency loss stops the next callback mutation', async () => {
+  const f = writerFixture(), prep = mockPreparation(f.options.terms.sourceHead)
+  const g = assessUiEligibility(prep, { sourceHead: f.options.terms.sourceHead, now: gateNow })
+  assert.equal(g.readyForApproval, true); assert.equal(g.executionAuthorized, false)
+  f.options.prepare = () => prep
+  let mutations = 0
+  f.options.operation = async guard => { prep.prerequisites.sessionIdentity.result = 'UNKNOWN'; await guard(); mutations++ }
+  await assert.rejects(withUiWriter(f.options), { code: 'UI_PREREQUISITES_UNCONFIRMED' }); assert.equal(mutations, 0)
+})
+
+test('eligibility diagnostics survive existing atomic-store restart without identity or credentials', t => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ui-gate-')); t.after(() => fs.rmSync(dir, { recursive: true, force: true }))
+  const diagnostic = assessUiEligibility({ account: readUiAccountEvidence() })
+  createStore(dir).update(s => { s.uiEligibility = diagnostic })
+  assert.deepEqual(createStore(dir).read().uiEligibility, diagnostic)
+  assert.equal(JSON.stringify(diagnostic).includes('subjectSha256'), false)
 })
 
 test('sanitized profile error survives the existing atomic store restart without account/server secrets', async t => {
