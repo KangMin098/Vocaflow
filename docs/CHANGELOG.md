@@ -1,4 +1,5 @@
 # CHANGELOG
+- fix(vuda): keep already-started requests in package reconciliation through independently verified completion without retransmission.
 - fix(vuda): separate non-dispatching observation from delegated execution, preserve restart/gap diagnostics and prepare one scoped official recovery review without activating held authority.
 - feat(vuda): stage bounded execution/API delegation behind official review and canonical plan gates; separate chat from lease-protected runtime with expiry and restart recovery, preserving prior read-only authority.
 - feat(vuda): connect goal work packages to existing evidence, grounded advice, scoped continuation and dormant, revocable read-only delegation; preserve product and paid-call approval gates.

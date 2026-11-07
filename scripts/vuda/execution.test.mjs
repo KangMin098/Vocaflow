@@ -273,3 +273,20 @@ test('MOCK backward clock is blocked before another collection or send', async t
     sleep: async () => f.setTime('2026-11-07T00:59:00.000Z') }), { code: 'RUNTIME_CLOCK_UNTRUSTED' })
   assert.equal(f.packages.get(actor, 'work').runtime.cycles, 1); assert.equal(f.calls(), 0)
 })
+
+test('MOCK observation continues an already STARTED task through independently verified completion', async t => {
+  const f = await fixture(t); await approve(f); await review(f); await plan(f)
+  await f.packages.run(actor, { id: 'work', requestEvidence: true })
+  const c = f.store.read().commands.find(c => c.operationAction === 'TASK_HANDOFF')
+  f.task.started = true; f.task.hasRun = true; f.task.runStartedAt = f.now(); f.task.status = 'RUNNING'
+  await f.packages.run(actor, { id: 'work', observeOnly: true })
+  assert.equal(f.store.read().commands.find(x => x.id === c.id).state, 'STARTED')
+  const sends = f.calls()
+  f.task.started = false; f.task.status = 'COMPLETED'; f.task.integrated = true; f.task.commit = 'c'.repeat(40); f.task.evidenceCount = 1
+  f.reportCommit(f.task.commit)
+  const restarted = createWorkPackages({ store: f.store, evidence: async () => f.snapshot, now: f.now, core: f.core,
+    inspectLead: () => f.binding, inspectTask: () => ({ verified: true, workspaceVerified: true }), followup: async () => { throw Error('UNUSED') } })
+  await restarted.run(actor, { id: 'work', observeOnly: true })
+  const saved = createStore(path.join(f.root, 'state')).read().commands.find(x => x.id === c.id)
+  assert.equal(saved.state, 'COMPLETED'); assert.equal(saved.validation.state, 'VERIFIED'); assert.equal(f.calls(), sends)
+})

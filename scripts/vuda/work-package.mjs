@@ -5,7 +5,7 @@ import { failure } from './store.mjs'
 import { localDiagnosticActor, redactDiagnostic } from './advice-diagnostics.mjs'
 import { executionActions, executionDigest, executionGrant, assertExecutionCommand, planFilesAllowed } from './execution-policy.mjs'
 
-const active = new Set(['DISPATCHING', 'QUEUED_REMOTE', 'DELIVERED', 'ACKED', 'TIMED_OUT', 'UNKNOWN'])
+const active = new Set(['DISPATCHING', 'QUEUED_REMOTE', 'DELIVERED', 'ACKED', 'STARTED', 'VERIFIED', 'TIMED_OUT', 'UNKNOWN'])
 const concerns = (c, taskId) => {
   if (c.task === taskId || c.inquiryTask === taskId || c.verifiedFacts?.some(f => f.task === taskId)) return true
   try { return JSON.parse(c.response?.rawText || '{}').facts?.some(f => f.task_id === taskId) === true } catch { return false }
