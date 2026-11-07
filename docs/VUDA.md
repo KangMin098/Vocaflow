@@ -1,6 +1,12 @@
 <!-- docs/VUDA.md -->
 # VUDA local delegate
 
+## 기존 Root 재개 요청의 사용자 조건부 승인 기록 (2026-11-07)
+
+사용자가 `e8c333aa2`의 요청 `bcbd78b9-970b-4a21-b1e1-cc4c1cfd18c9`, digest `51915a2c62939c367a1bb0d3dd2ce3e5e3b115c000d49c950b79bdc32bab7630`를 명시 승인했다. 승인 관측 시각은 UTC `14:33:00`이며 종료 상한은 승인보다 앞선 계약 커밋 시각에 4시간을 더한 UTC `18:30:58`로 보수적으로 제한한다. 기존 고정 원문·digest는 변경하지 않는다.
+
+기존 `root-decision` 실행기와 `createRootContinuation`을 그대로 사용하고 `root-resume` 고정 profile만 추가한다. 새 계약·명령 1건 외의 VUDA 상태는 기존 원자 저장 검증으로 불변을 강제한다. 전송은 1건·재전송 0, Child·GPT API·제품 실행 0이며 이전 manifest와 위임은 재활성화하지 않는다. `vuda-root-resume.json`은 독립 보안 검토·43개 코드/경로 hash·관련 회귀·정식 관리형 guard 통과 후에만 활성화하고 수집 종료 시 닫는다. 기존 `.vocaflow` 및 DB 티켓 보호는 유지한다.
+
 ## 마스터플랜 기존 Root 재개 — 한정 정책 결속 승인 대기 (2026-11-07)
 
 이번 사용자의 직접 재개 지시를 확인했다. Root·작업 조직·우선순위를 새로 만들거나 바꾸지 않는다. 현재 로컬 Root 신원은 기존 IDE profile/UUID/프로젝트/Child 계보와 일치하며 VFC·Git 정본은 직전 수용 이후 불변이다. 그러나 모든 기존 VUDA 전달 manifest는 disabled이고 이전 한정 위임은 종료됐다. 이 문단은 새 실행 권한이나 승인 상태를 생성하지 않는다. 관리형 정책 개정은 PR_AUTOMATION_POLICY §1의 명시 승인 경계를 따른다.

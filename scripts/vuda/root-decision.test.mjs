@@ -9,21 +9,21 @@ import { createCodexTransport } from './codex.mjs'
 import { createRootContinuation } from './dl0294.mjs'
 import { correlateHistory, messageDigest } from './history.mjs'
 import { rootDecisionProposal, assertRootDecision, assertRootDecisionReceipt, decisionStore } from './root-decision.mjs'
-import { ROOT_DECISION as P, ROOT_THREAD, commandFor, verifyRootDecisionPolicy } from '../../agents/scripts/vuda-root-decision-policy.mjs'
+import { ROOT_DECISION as P, ROOT_RESUME, ROOT_THREAD, commandFor, verifyRootDecisionPolicy } from '../../agents/scripts/vuda-root-decision-policy.mjs'
 const binding = { contract: 'ee68e27ef785b1439cb1ce8001f8b6ea5e1edd1eb173d7197fa5f5ebb5252804', session: ROOT_THREAD, codeHome: 'D:/cx' }
-const proposal = () => rootDecisionProposal(fs.readFileSync(new URL('../../docs/VUDA.md', import.meta.url), 'utf8'))
-async function fixture(t, uncertain = false) {
+const proposal = (profile = P) => rootDecisionProposal(fs.readFileSync(new URL('../../docs/VUDA.md', import.meta.url), 'utf8'), profile)
+async function fixture(t, uncertain = false, profile = P) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'root-decision-'))
   t.after(() => fs.rmSync(dir, { recursive: true, force: true }))
   const base = createStore(dir)
   base.update(s => { s.dl0294 = { status: 'REVOKED' }; s.t0051UiRecheck = { status: 'REVOKED' }; s.usage = [{ reserved: 1 }]; s.workPackages = [{ delegation: { status: 'ACTIVE' }, executionDelegation: { status: 'PENDING' } }] })
-  const store = decisionStore(base, () => {}), authority = { ...proposal(), decisionHash: 'mock-canon', taskContracts: { 'T-0001': 'fixed' }, tasks: [] }
+  const store = decisionStore(base, () => {}, profile), authority = { ...proposal(profile), decisionHash: 'mock-canon', taskContracts: { 'T-0001': 'fixed' }, tasks: [] }
   const b = structuredClone(binding)
-  let at = '2026-11-07T09:00:00Z', sends = 0
+  let at = profile === ROOT_RESUME ? '2026-11-07T15:00:00Z' : '2026-11-07T09:00:00Z', sends = 0
   const now = () => at
   const transport = await createCodexTransport({ controlRoot: 'D:/workspace/Vocaflow-AI-Control', repoRoot: dir, executable: 'MOCK', store, now,
-    binding: { inspect: () => b }, targetConfig: { sessionId: ROOT_THREAD }, rootApprovalScope: P.scope,
-    authorizeRoot: (s, c, time, opts) => assertRootDecision(s, c, time, authority, b, opts),
+    binding: { inspect: () => b }, targetConfig: { sessionId: ROOT_THREAD }, rootApprovalScope: profile.scope,
+    authorizeRoot: (s, c, time, opts) => assertRootDecision(s, c, time, authority, b, opts, profile),
     rpcFactory: () => ({ initialize: async () => {}, close() {}, request: async () => ({ data: [] }) }),
     run: (_exe, args) => { sends++; assert.deepEqual(args, ['queue', '--thread', ROOT_THREAD, '--message', authority.message]); if (uncertain) throw Error('MOCK timeout'); return `Queued message aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee for thread ${ROOT_THREAD}` } })
   transport.observe = async c => correlateHistory(c, c.sentAt ? [
@@ -32,7 +32,7 @@ async function fixture(t, uncertain = false) {
     { turnId: 'turn', ordinal: 3, item: { id: 'result', type: 'agentMessage', text: JSON.stringify({ request_id: c.id, lead_uuid: ROOT_THREAD, status: 'RESULT', summary: 'MOCK NONE', facts: [], unknown: ['Product execution not authorized'] }) } },
   ] : [])
   const create = () => createRootContinuation({ store, transport, now, authority: () => authority,
-    profile: { ...P, approvalScope: P.scope, authorize: assertRootDecision } })
+    profile: { ...profile, approvalScope: profile.scope, authorize: (s, c, time, a, b, opts) => assertRootDecision(s, c, time, a, b, opts, profile) } })
   return { store, base, authority, binding: b, create, sends: () => sends, setTime: value => { at = value } }
 }
 test('fixed approved proposal remains exact without depending on future live VFC state', () => {
@@ -93,13 +93,40 @@ test('MOCK receipt rejects changed binding, grant, command or TASK contract befo
     assert.throws(() => assertRootDecisionReceipt(state, c, kind === 'expiry' ? P.expires : at, b, contracts))
   }
 })
-function policyFixture() {
-  const manifest = { enabled: true, root: ROOT_THREAD, requestId: P.requestId, digest: P.digest, scope: P.scope,
-    approvedAt: P.approvedAt, expires: P.expires, independentReview: { passed: true }, securityRegression: { passed: true },
-    files: P.pinFiles.map(file => ({ file, sha256: messageDigest('MOCK audited') })) }
+function policyFixture(profile = P) {
+  const manifest = { enabled: true, root: ROOT_THREAD, requestId: profile.requestId, digest: profile.digest, scope: profile.scope,
+    approvedAt: profile.approvedAt, expires: profile.expires, independentReview: { passed: true }, securityRegression: { passed: true },
+    files: profile.pinFiles.map(file => ({ file, sha256: messageDigest('MOCK audited') })) }
   const io = { existsSync: () => true, realpathSync: f => f, lstatSync: () => ({ isSymbolicLink: () => false }), readFileSync: () => Buffer.from('MOCK audited') }
-  return { manifest, io, env: {}, at: '2026-11-07T09:00:00Z' }
+  return { manifest, io, env: {}, at: profile === ROOT_RESUME ? '2026-11-07T15:00:00Z' : '2026-11-07T09:00:00Z', profile }
 }
+
+test('MOCK approved resume uses only its fresh grant, collects once and leaves legacy scope unchanged', async t => {
+  const f = await fixture(t, false, ROOT_RESUME), before = JSON.stringify(f.base.read())
+  assert.equal(proposal(ROOT_RESUME).terms.messageSha256, ROOT_RESUME.messageHash)
+  await f.create().activate(); await f.create().send()
+  const result = await f.create().collect()
+  assert.equal(result.requestId, ROOT_RESUME.requestId); assert.equal(result.ack, true)
+  assert.equal(result.state, 'ANSWERED_UNVERIFIED'); assert.equal(result.messagesUsed, 1)
+  await assert.rejects(f.create().send(), { code: 'DUPLICATE_SEND_BLOCKED' })
+  assert.throws(() => f.store.update(s => { s.dl0294.status = 'ACTIVE' }), { code: 'ROOT_DECISION_UNRELATED_WRITE' })
+  f.setTime(ROOT_RESUME.expires); await assert.rejects(f.create().collect())
+  await f.create().revoke()
+  const state = f.base.read(); delete state[ROOT_RESUME.stateKey]; state.commands = []
+  assert.equal(JSON.stringify(state), before); assert.equal(f.sends(), 1)
+})
+
+test('resume policy cannot reuse legacy manifest, extra shell, widened profile or inherited Node writes', () => {
+  const f = policyFixture(ROOT_RESUME)
+  for (const action of ['activate', 'dispatch', 'collect', 'close']) assert.equal(verifyRootDecisionPolicy(commandFor(action, ROOT_RESUME), f.manifest, f), true)
+  assert.equal(verifyRootDecisionPolicy(commandFor('dispatch', ROOT_RESUME), policyFixture().manifest, f), false)
+  assert.equal(verifyRootDecisionPolicy(commandFor('dispatch', ROOT_RESUME) + '; echo changed', f.manifest, f), false)
+  assert.equal(verifyRootDecisionPolicy(commandFor('dispatch', ROOT_RESUME), f.manifest, { ...f, profile: { ...ROOT_RESUME } }), false)
+  for (const key of ['NODE_OPTIONS', 'NODE_PATH', 'NODE_V8_COVERAGE', 'NODE_REDIRECT_WARNINGS', 'NODE_COMPILE_CACHE']) {
+    assert.equal(verifyRootDecisionPolicy(commandFor('dispatch', ROOT_RESUME), f.manifest, { ...f, env: { [key]: 'untrusted' } }), false)
+  }
+  assert.equal(verifyRootDecisionPolicy(commandFor('dispatch', ROOT_RESUME), f.manifest, { ...f, at: ROOT_RESUME.expires }), false)
+})
 test('exact single-request policy accepts four operations and rejects added args, commands and other paths', () => {
   const f = policyFixture()
   for (const a of ['activate', 'dispatch', 'collect', 'close']) assert.equal(verifyRootDecisionPolicy(commandFor(a), f.manifest, f), true)
