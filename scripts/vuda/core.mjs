@@ -3,6 +3,7 @@ import { randomUUID } from 'node:crypto'
 import { hash } from './evidence.mjs'
 import { failure } from './store.mjs'
 import { messageDigest } from './history.mjs'
+import { assertPackageDelegation, packageInquiryMessage } from './work-package.mjs'
 
 const sensitive = /sk-[\w-]{12,}|gh[pousr]_[\w]{12,}|\beyJ[\w-]+\.[\w-]+\.[\w-]+|(?:postgres(?:ql)?|mysql):\/\/|(?:api[_ -]?key|password|secret|token)\s*[:=]\s*\S+/i
 const dangerous = /\b(?:DB|SQL|DROP|TRUNCATE|DELETE|Auth)\b|데이터.*삭제|마이그레이션|권한|보안|인증|배포|공개|유료|결제|권리|HOLD/i
@@ -119,6 +120,35 @@ export function createCore({ store, evidence, now, transport = null, interpreter
         !task.processLive) throw failure('EVIDENCE_QUESTION_CONTRACT_CHANGED')
   }
   const core = {
+    inspectLead() { return transport?.inspect() || null },
+    async preparePackageInquiry(actor, { packageId, taskId, taskContract }) {
+      authenticate(actor)
+      if (actor.channel !== 'local' || actor.role !== 'approver') throw failure('PACKAGE_LOCAL_APPROVER_REQUIRED')
+      const snapshot = await evidence(), binding = transport?.inspect()
+      if (!binding || snapshot.tasks.find(t => t.id === taskId)?.contract !== taskContract) throw failure('PACKAGE_CONTRACT_CHANGED')
+      return store.update(state => {
+        const p = state.workPackages?.find(p => p.id === packageId && p.principal === actor.principal)
+        const g = p?.delegation
+        const task = snapshot.tasks.find(t => t.id === taskId)
+        const key = hash([packageId, taskId, taskContract, task?.status, task?.session, task?.recordedCommit, task?.evidenceCount, task?.blocker, task?.started])
+        const prior = state.commands.find(c => c.packageKey === key && c.principal === actor.principal)
+        if (prior) return { ...prior }
+        const requestId = randomUUID()
+        const command = { id: requestId, requestId, packageId, packageKey: key, principal: actor.principal,
+          task: null, inquiryTask: taskId, inquiryContract: taskContract, intent: 'lead_status', target: binding.session,
+          bindingContract: binding.contract, state: 'QUEUED', sendAttempts: 0, history: [{ state: 'QUEUED', at: now() }],
+          approval: { id: randomUUID(), status: 'APPROVED', source: 'DELEGATION', scope: 'ONE_READ_ONLY_LEAD_STATUS_MESSAGE',
+            delegationId: g?.id, delegationDigest: g?.digest, expires: g?.expires, decidedBy: `delegation:${g?.id}` } }
+        command.message = packageInquiryMessage(command)
+        command.messageHash = messageDigest(command.message)
+        command.approval.messageHash = command.messageHash
+        command.approval.digest = hash(command.approval)
+        command.contract = command.approval.digest
+        assertPackageDelegation(state, command, now())
+        state.commands.push(command)
+        return { ...command }
+      })
+    },
     async prepareTaskHandoff(actor, { requestId, taskId, taskContract, message, messageHash }) {
       authenticate(actor)
       if (actor.channel !== 'local' || actor.role !== 'approver' || !/^[a-f0-9-]{36}$/.test(requestId || '') ||
@@ -377,9 +407,17 @@ export function createCore({ store, evidence, now, transport = null, interpreter
           binding = transport.inspect()
           if (binding.contract !== leadRequest.bindingContract) throw failure('LEAD_BINDING_CHANGED')
           if (leadRequest.focusTopic) checkEvidenceQuestion(leadRequest, await evidence(), binding)
+          if (leadRequest.packageId) {
+            assertPackageDelegation(store.read(), leadRequest, now())
+            if ((await evidence()).tasks.find(t => t.id === leadRequest.inquiryTask)?.contract !== leadRequest.inquiryContract) throw failure('PACKAGE_CONTRACT_CHANGED')
+          }
           if (leadRequest.intent === 'task_handoff') checkHandoff(leadRequest, await evidence(), binding)
           await transport.probe({ session: binding.session, agent: 'codex', processLive: true })
           if (leadRequest.focusTopic) checkEvidenceQuestion(leadRequest, await evidence(), transport.inspect())
+          if (leadRequest.packageId) {
+            assertPackageDelegation(store.read(), leadRequest, now())
+            if ((await evidence()).tasks.find(t => t.id === leadRequest.inquiryTask)?.contract !== leadRequest.inquiryContract) throw failure('PACKAGE_CONTRACT_CHANGED')
+          }
           if (leadRequest.intent === 'task_handoff') checkHandoff(leadRequest, await evidence(), transport.inspect())
         } catch (error) {
           store.update(state => step(state.commands.find(c => c.id === commandId), 'BLOCKED', { reason: error.code || 'LEAD_UNAVAILABLE' }))
@@ -514,6 +552,10 @@ export function createCore({ store, evidence, now, transport = null, interpreter
                 if (command.focusTopic && validation.state === 'VERIFIED') {
                   validation.state = 'ANSWERED_UNVERIFIED'
                   validation.defects.push('AC1_SEMANTIC_EVIDENCE_REVIEW_REQUIRED')
+                }
+                if (command.packageId && validation.state === 'VERIFIED') {
+                  validation.state = 'ANSWERED_UNVERIFIED'
+                  validation.defects.push('PACKAGE_ACCEPTANCE_REVIEW_REQUIRED')
                 }
                 command.validation = validation
                 command.response = { summary: response.summary, unknown: response.unknown,

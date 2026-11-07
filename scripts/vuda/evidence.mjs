@@ -43,8 +43,11 @@ export function createEvidence({ controlRoot, repoRoot, now }) {
         forbidden_paths: task.forbidden_paths, acceptance: task.acceptance, db_scope: task.db_scope,
         approval_required: task.approval_required, depends_on: task.depends_on }
       return { id: task.task_id, title: task.title, owner: task.owner_id, status: task.status, contract: hash(contract),
+        priority: task.priority || null, ownerAgentAllowed: !!session && !!owners[task.owner_id]?.agent_kinds?.includes(session.agent),
+        registeredWorkspaces: (owners[task.owner_id]?.worktrees || []).map(w => w.path),
         approvalRequired: task.approval_required !== false, dependencies: task.depends_on || [],
         hasRun: !!task.run, dbMode: task.db_scope?.mode || null, allowedPaths: task.allowed_paths || [], worktree: task.worktree || null, branch: task.branch || null,
+        runStartedAt: task.run?.started_at || null, runEndedAt: task.run?.ended_at || null,
         session: session?.session_id || session?.label || null, agent: session?.agent || null,
         processLive: alive(session?.pid), started: !!task.run?.started_at && alive(task.run?.pid),
         ack: !!task.dispatch?.accepted_at, commit: commit || null, recordedCommit: recordedCommit || null,

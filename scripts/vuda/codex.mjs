@@ -4,6 +4,7 @@ import { pathToFileURL } from 'node:url'
 import path from 'node:path'
 import { failure } from './store.mjs'
 import { readOfficialHistory, messageDigest } from './history.mjs'
+import { assertPackageDelegation } from './work-package.mjs'
 
 /** Reuses the existing official stdio client. Does not resume/take over an existing writer. */
 export async function createCodexTransport({ controlRoot, repoRoot, executable, binding = null, targetConfig = null, localHistory = null, store = null, now = () => new Date().toISOString(), run = execFileSync, rpcFactory = null }) {
@@ -69,6 +70,10 @@ export async function createCodexTransport({ controlRoot, repoRoot, executable, 
               Date.parse(approval.expires) <= Date.parse(now()) || stored.state !== 'DISPATCHING' || stored.target !== command.target || stored.principal !== command.principal ||
               stored.messageHash !== command.messageHash || stored.requestId !== command.requestId || stored.bindingContract !== current.contract) throw failure('OUTBOUND_APPROVAL_REQUIRED')
           if (stored.sendAttempts) throw failure('DUPLICATE_SEND_BLOCKED')
+          if (stored.packageId || approval.source === 'DELEGATION') {
+            if (stored.message !== command.message || stored.inquiryTask !== command.inquiryTask || stored.inquiryContract !== command.inquiryContract) throw failure('PACKAGE_COMMAND_CHANGED')
+            assertPackageDelegation(state, stored, now(), { reserve: true })
+          }
           stored.sendAttempts = 1
           stored.sentAt = now()
           stored.approval.consumedAt = stored.sentAt

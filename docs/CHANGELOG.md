@@ -1,4 +1,5 @@
 # CHANGELOG
+- feat(vuda): connect goal work packages to existing evidence, grounded advice, scoped continuation and dormant, revocable read-only delegation; preserve product and paid-call approval gates.
 - docs(vuda): prepare an unsent Root/final-product contract review with canonical cohort expectations, completed-task amendment limits and explicit inactive-owner connection blockers.
 - fix(vuda): diagnose Lead wire defects separately, clarify compatible multi-commit references and document Knowledge cohort lineage gaps with existing task path restrictions.
 - feat(vuda): prepare one consent-bound T-0006 AC1 evidence question through the existing Lead route, recheck task ownership and prevent status-only proof from accepting AC1.

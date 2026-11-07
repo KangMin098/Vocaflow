@@ -1,6 +1,30 @@
 <!-- docs/VUDA.md -->
 # VUDA local delegate
 
+## 목표 패키지 운영 — 로컬 연결 / 실제 제품 E2E 미수용 (2026-11-07)
+
+`scripts/vuda/work-package.mjs`는 기존 Core·원자적 store·Responses 자문/근거 검증·4A planner·Codex 전송·ACK/RESULT 수집을 연결한다. 새 서버·Coordinator·TASK·owner를 만들지 않는다. 저장은 기존 VUDA state의 `workPackages`와 기존 `commands`를 쓴다. VFC/Git 정본과 DB 승인 티켓은 변경하지 않는다.
+
+- **AUTO:** 목표에 연결된 실제 TASK의 최신 상태·계약·의존성·실행자·작업 공간·기존 인계를 확인하고, 차단 업무를 보존한 채 다른 후보를 평가한다. 검증된 기존 GPT 근거와 4A 계획은 재사용하며 GPT ACTION_QUALITY와 규칙 기반 계획 성공을 분리한다. 기존 응답이 있는 업무는 재질의하지 않는다. 다른 코드의 HEAD 변경만으로 동일 질의를 다시 보내지 않는다.
+- **DELEGATED_EXECUTION:** 새 기간제 계약은 기본 PENDING이다. 현 구현의 새 위임 범위는 고정 템플릿의 **읽기 전용 상태/근거 질의만**이다. 대상 UUID·프로세스/VFC 결속 해시·TASK별 계약·최대 12시간·최대 20건·API 예산 $0·감사 기록·철회를 고정하고 digest에 대한 로컬 approver의 명시 결정 후 활성화한다. 이는 관리형 승인 경계를 바꾸는 기능이므로 이번 구현 지시나 과거 소진된 1회 승인을 활성화 근거로 사용하지 않는다.
+- **기존 업무 인계:** 이미 해당 메시지에 승인된 QUEUED 명령만 기존 Core의 계약 검사와 전송 가드로 이어 간다. 기간제 읽기 위임을 일반 제품 개발 인계·재작업 권한으로 확대하지 않는다. 일반 제품 업무의 반복 인계 위임은 현재 미지원이며, 실제 대상 owner/세션·미충족 계약·허용 행동이 확정된 별도 정책 수용이 필요하다.
+- **HUMAN_APPROVAL / HUMAN_DECISION:** DB/Auth·보안·권리·배포·관리형 정책·예산 확대·실행자 권한 변경, 최상위 목표·중요 교육 설계·사업 방향·최종 사업 수용은 자동 생성하지 않는다. GPT는 기존의 정확한 1회 비용 승인 경로만 재사용하고, 새 기간제 메시지 위임은 유료 호출을 허용하지 않는다.
+
+PowerShell에서 UTF-8 JSON을 stdin으로 전달한다. `node scripts/vuda/cli.mjs package`의 action은 `open/get/run/propose/decide/stop`이며, chat에서는 같은 JSON을 `/package ` 뒤에 입력한다. 예시(새 메시지·API 호출 없음):
+
+```json
+{"action":"open","id":"vocaflow-continuity","goal":"승인된 제품 개발의 연속성 확보","taskIds":["T-0005","T-0020","T-0084"]}
+```
+
+`run`은 기본적으로 정본 분석과 연결된 기존 요청 수집만 한다. 선택적 `gptRequest`도 기존 delegate의 정확한 request ID·단가·누적 예산·중복 방지 검사를 통과해야 한다. 호출 전에 예약하며 실패·저장 오류·재시작 시 자동 재호출하지 않는다. 승인된 자문이 없으면 GPT 단계만 BLOCKED다. 운영 패키지 `VUDA-GOAL-CONTINUITY-20261107`은 기존 Terra 판단과 4A 계획 3건을 재사용했다. API 재호출은 없다.
+
+위임 제안은 `{"action":"propose","id":"...","expires":"UTC ISO 시각","maxMessages":8}`로 만들고, 승인은 `{"action":"decide","id":"...","digest":"제시된 정확한 digest","decision":"approve"}`다. 사용자의 별도 명시 승인이 선행해야 한다. `decision=revoke`는 미전송 명령을 즉시 차단한다. `stop`은 패키지를 멈추고 위임을 철회한다. 이미 전송된 요청의 취소나 원격 Agent 강제 종료는 하지 않는다. 횟수 예약은 실제 CLI 호출 전에 기존 store 트랜잭션에서 이뤄지고, 불명확한 CLI 결과도 예약을 소진한다. 만료·철회·변조·결속/계약 변경은 전송 전 차단한다.
+
+실행 중인 `chat`의 기존 15초 주기는 패키지별 분석·수집·허용된 다음 질의를 이어 간다. 프로그램 종료·재부팅 뒤 실행 중이라고 표시하지 않는다. 다음 chat/run에서 기존 기록을 읽어 이어 갈 수 있지만 전송 예약이나 유료 호출 예약을 재실행하지 않는다. READY와 살아 있는 PID만으로 착수를 인정하지 않으며, owner의 유효한 연결·작업 공간·실제 잔여 범위·승인·중복 여부를 별도 확인한다. 완료된 TASK는 재개하지 않는다.
+
+현재 실제 포트폴리오에서는 READY 6건 모두 실행 필수 조건이 부족하다. Knowledge/final-product 연결, T-0020 v9/v6.2 범위 및 owner, T-0005 실환경 승인 차단을 보존한다. 관리 코드의 오프라인 실행 성공은 제품 착수·AC8·전체 자율 E2E 성공이 아니다. 새 handoff의 ACK와 그 이후 실제 VFC run, 완료·main 포함·증거를 함께 확인할 때만 새로운 TASK 완료 검증으로 분류하며, 제품·교육 효과 수용은 계속 별도다.
+
+
 ## 공식 담당자 계약 검토안 — 준비 완료 / 전송 BLOCKED (2026-11-07)
 
 이번 단계는 기존 Knowledge 조사와 4B 증거를 재사용한 **읽기 전용 계약 검토 준비**다. 소스·ACK·증거 해시 조사를 반복하거나 제품 변경을 시작하지 않는다. 이전 PARTIAL·ANSWERED_UNVERIFIED·실제 오염 UNKNOWN·AC1 PARTIAL·GPT ACTION_QUALITY UNKNOWN은 유지하며 이 단일 사례를 범용 판단 성공으로 확대하지 않는다.

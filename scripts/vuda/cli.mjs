@@ -19,6 +19,7 @@ import { createAdviser, createAdviceContext } from './adviser.mjs'
 import { readAdviceDiagnostic } from './advice-diagnostics.mjs'
 import { configureDelegate, createDelegateContext, createDelegate, createModelCheck } from './delegate.mjs'
 import { createFollowupPlanner } from './followup.mjs'
+import { createWorkPackages } from './work-package.mjs'
 
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 const controlRoot = process.env.VUDA_CONTROL_ROOT || 'D:/workspace/Vocaflow-AI-Control'
@@ -74,6 +75,22 @@ if (core) {
   core.delegate = (who, args) => delegateHandler(who, { ...args, requestId: args.requestId || process.env.VUDA_DELEGATE_APPROVED_REQUEST_ID })
 }
 const reportError = error => ({ error: error.code || 'REQUEST_FAILED' })
+const packages = core && createWorkPackages({ store, evidence, now, core,
+  inspectLead: () => { const lead = core.inspectLead(); if (!lead) throw Object.assign(new Error(), { code: 'LEAD_TARGET_NOT_CONFIGURED' }); return lead },
+  inspectTask: task => {
+    const lead = core.inspectLead()
+    if (!lead || !task.ownerAgentAllowed || !task.processLive || task.owner !== lead.owner || task.session !== lead.session || !task.worktree) return { verified: false, workspaceVerified: false }
+    const real = fs.realpathSync(task.worktree)
+    return { ...lead, verified: true, remainingScopeVerified: false,
+      workspaceVerified: task.registeredWorkspaces?.some(w => path.resolve(w).toLowerCase() === path.resolve(real).toLowerCase()) &&
+        fs.statSync(real).isDirectory() && path.resolve(real).toLowerCase() === path.resolve(task.worktree).toLowerCase() }
+  },
+  followup: createFollowupPlanner({ store, evidence, controlRoot, repoRoot, now }) })
+if (core) core.workPackage = async (who, { action = 'run', ...args }) => {
+  if (!['open', 'get', 'run', 'propose', 'decide', 'stop'].includes(action)) throw Object.assign(new Error(), { code: 'PACKAGE_ACTION_INVALID' })
+  const result = await packages[action](who, action === 'get' ? args.id : args)
+  return action === 'open' ? packages.run(who, { id: result.id }) : result
+}
 try {
   if (mode === 'collect-receipt') {
     if (readOnlyReceipt) {
@@ -90,6 +107,7 @@ try {
       console.log(render({ kind: 'lead_collection', command: core.command(actor, importedReceipt.requestId) }))
     }
   }
+  else if (mode === 'package') console.log(JSON.stringify(await core.workPackage(actor, JSON.parse(fs.readFileSync(0, 'utf8')))))
   else if (mode === 'followup') {
     if (words.length !== 1) throw Object.assign(new Error(), { code: 'FOLLOWUP_ARGUMENTS_INVALID' })
     console.log(JSON.stringify(await createFollowupPlanner({ store, evidence, controlRoot, repoRoot, now })(actor, { requestId: words[0] })))
@@ -126,6 +144,12 @@ try {
         for (const item of await core.poll(actor)) {
           console.log(`\nVUDA → ${render([item])}`)
           core.acknowledgeNotice(actor, item.id)
+        }
+        for (const item of store.read().workPackages?.filter(p => p.principal === principal && p.state !== 'STOPPED') || []) {
+          const signature = p => JSON.stringify([p.state, p.portfolio.map(t => [t.taskId, t.state, t.reasons, t.evidence]), p.delegation?.status])
+          const before = signature(item)
+          const result = await packages.run(actor, { id: item.id, requestEvidence: item.delegation?.status === 'ACTIVE', collect: false })
+          if (before !== signature(result)) console.log(`\nVUDA → ${render(result)}`)
         }
       } catch (error) { console.error(JSON.stringify(reportError(error))) }
       finally { busy = false }

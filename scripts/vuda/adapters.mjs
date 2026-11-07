@@ -2,6 +2,7 @@
 import { failure } from './store.mjs'
 
 export async function handleInput(core, actor, input) {
+  if (input.startsWith('/package ') && core.workPackage) return core.workPackage(actor, JSON.parse(input.slice(9)))
   const delegate = /^(?:\/delegate|대리판단)\s+(T-\d+)\s+([\s\S]+)$/i.exec(input.trim())
   if (delegate && core.delegate) return core.delegate(actor, { taskId: delegate[1].toUpperCase(), text: delegate[2] })
   const gpt = /^\/gpt\s+(T-\d+)\s+([\s\S]+)$/i.exec(input.trim()) || /^(?:GPT|지피티)(?:에게|에)?\s+(T-\d+)\s+([\s\S]+)$/i.exec(input.trim())
@@ -26,6 +27,13 @@ export async function handleInput(core, actor, input) {
 }
 
 export function render(result) {
+  if (result.kind === 'work_package') return [
+    `목표 패키지 ${result.id} · ${result.state}: ${result.goal}`,
+    ...result.portfolio.map(t => `${t.taskId} · ${t.canonicalStatus || 'UNKNOWN'} · ${t.state} · ${t.reasons.join(', ') || t.nextAction}`),
+    `GPT/후속 계획: ${result.advice?.state || 'UNKNOWN'} · GPT ACTION_QUALITY ${result.advice?.modelActionQuality || 'UNKNOWN'}`,
+    `위임 ${result.delegation?.status || 'NOT_GRANTED'} · 제품 수용 ${result.report?.productAcceptance || 'NOT_GRANTED'}`,
+    '조회·ACK·답변·실제 착수·제품 수용은 별도 기록합니다. 실행 중인 chat 프로세스 밖에서 자동 운영을 보장하지 않습니다.',
+  ].join('\n')
   if (Array.isArray(result)) return result.map(n => `${n.type}: ${n.text}\n${JSON.stringify(n.context)}`).join('\n') || '새 알림이 없습니다.'
   if (result.kind === 'gpt_advice') return [
     `GPT 자문 ${result.requestId} · ${result.state}${result.reason ? ` · ${result.reason}` : ''}`,
