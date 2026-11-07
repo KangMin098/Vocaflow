@@ -26,14 +26,18 @@ export function correlateHistory(command, rows, source) {
       if (command.messageHash && digest(text) !== command.messageHash) continue
       received.push(proof)
     } else {
-      for (const line of text.split('\n')) {
-        let value
-        try { value = JSON.parse(line.trim()) } catch { continue }
+      // A complete JSON object may span lines. Parse it without repairing/reformatting its raw text.
+      // JSONL remains supported for existing agents; partial JSON is never completed by the reader.
+      let candidates
+      try { candidates = [{ value: JSON.parse(text), rawText: text }] }
+      catch { candidates = text.split('\n').flatMap(line => { try { return [{ value: JSON.parse(line.trim()), rawText: line }] } catch { return [] } }) }
+      for (const { value, rawText } of candidates) {
+        if (!value || typeof value !== 'object') continue
         if (value.request_id !== requestId || value.lead_uuid !== command.target) continue
         const unmarked = value.status === undefined && typeof value.summary === 'string' && Array.isArray(value.facts) && Array.isArray(value.unknown)
         const handoff = command.intent === 'task_handoff' && value.task_id === command.task
         if (!['ACK', 'RESULT'].includes(value.status) && !unmarked && !handoff) continue
-        replies.push({ ...proof, value, rawText: line })
+        replies.push({ ...proof, value, rawText })
       }
     }
   }

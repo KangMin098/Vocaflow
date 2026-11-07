@@ -19,7 +19,7 @@
   "securityRegression": {
     "passed": true,
     "securityTests": 138,
-    "vudaTests": 210,
+    "vudaTests": 211,
     "configurationChecks": 13
   },
   "files": [
@@ -109,7 +109,7 @@
     },
     {
       "file": "D:/workspace/Vocaflow-main-serving/scripts/vuda/history.mjs",
-      "sha256": "c2b108d019cd00085659c1fd4267ee0e48b83537c24f974a8915a5382bd37af6"
+      "sha256": "f7b42dbf63ba7f67a3677d2a8c9d303e9ecd6864c72987a85e0d646acb24bd6c"
     },
     {
       "file": "D:/workspace/Vocaflow-main-serving/scripts/vuda/integrity.mjs",

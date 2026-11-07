@@ -180,3 +180,19 @@ test('ordinary chat polling never adopts or rewrites the separately authorized R
   await core.poll({ principal: 'local:kille', channel: 'local', role: 'approver' })
   assert.equal(observations, 0); assert.equal(JSON.stringify(f.store.read().commands), before)
 })
+
+test('complete multiline RESULT is correlated without raw reformatting; partial JSON and wrong IDs remain unaccepted', () => {
+  const message = 'fixed request ' + REQUEST_ID
+  const command = { requestId: REQUEST_ID, target: ROOT_THREAD, messageHash: messageDigest(message) }
+  const result = JSON.stringify({ request_id: REQUEST_ID, lead_uuid: ROOT_THREAD, status: 'RESULT', summary: 'MOCK independent HOLD', facts: [], unknown: [] }, null, 2) + '\n'
+  const rows = [
+    { turnId: 'turn', ordinal: 1, item: { type: 'userMessage', id: 'u', content: [{ type: 'text', text: message }] } },
+    { turnId: 'turn', ordinal: 2, item: { type: 'agentMessage', id: 'a', text: JSON.stringify({ request_id: REQUEST_ID, lead_uuid: ROOT_THREAD, status: 'ACK' }) } },
+    { turnId: 'turn', ordinal: 3, item: { type: 'agentMessage', id: 'r', text: result } },
+  ]
+  const observed = correlateHistory(command, rows, 'MOCK')
+  assert.equal(observed.state, 'ANSWERED'); assert.equal(observed.result.rawText, result)
+  assert.equal(messageDigest(observed.result.rawText), messageDigest(result))
+  rows[2].item.text = result.slice(0, -4); assert.equal(correlateHistory(command, rows, 'MOCK').result, null)
+  rows[2].item.text = result.replace(ROOT_THREAD, childId); assert.equal(correlateHistory(command, rows, 'MOCK').result, null)
+})
