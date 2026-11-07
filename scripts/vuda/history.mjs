@@ -78,7 +78,7 @@ export async function readOfficialHistory(rpc, command) {
 }
 
 /** Limited compatibility fallback for the directly verified 0.166.0 paginated store. No writes/migrations. */
-export async function createLocalHistory({ codeHome }) {
+export async function createLocalHistory({ codeHome, compatibilityProfile = null }) {
   const { DatabaseSync } = await import('node:sqlite')
   function open(name, required) {
     let db
@@ -102,8 +102,11 @@ export async function createLocalHistory({ codeHome }) {
       const state = open('state_5.sqlite', { threads: ['id', 'cli_version', 'history_mode', 'archived'] })
       let thread
       try { thread = state.db.prepare('SELECT id,cli_version,history_mode,archived FROM threads WHERE id=?').get(command.target) } finally { state.db.close() }
-      if (!thread || thread.archived || thread.cli_version !== '0.166.0' || thread.history_mode !== 'paginated') throw failure('HISTORY_VERSION_UNSUPPORTED')
+      const alpha = compatibilityProfile && command.target === compatibilityProfile.thread && thread?.cli_version === '0.162.0-alpha.17.2' && compatibilityProfile.version === thread.cli_version
+      if (!thread || thread.archived || (!alpha && thread.cli_version !== '0.166.0') || thread.history_mode !== 'paginated') throw failure('HISTORY_VERSION_UNSUPPORTED')
+      if (alpha && state.schema !== compatibilityProfile.stateSchema) throw failure('HISTORY_SCHEMA_UNSUPPORTED')
       const history = open('thread_history_1.sqlite', { thread_items: ['thread_id', 'turn_id', 'item_id', 'item_type', 'item_json', 'rollout_ordinal', 'created_at_ms'] })
+      if (alpha && history.schema !== compatibilityProfile.historySchema) { history.db.close(); throw failure('HISTORY_SCHEMA_UNSUPPORTED') }
       let records
       try {
         records = history.db.prepare("SELECT turn_id,item_id,item_type,item_json,rollout_ordinal FROM thread_items WHERE thread_id=? AND created_at_ms>=? AND instr(item_json,?)>0 AND item_type IN ('userMessage','agentMessage') ORDER BY rollout_ordinal ASC LIMIT 129")

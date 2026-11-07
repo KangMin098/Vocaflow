@@ -30,6 +30,14 @@ const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../
 const controlRoot = process.env.VUDA_CONTROL_ROOT || 'D:/workspace/Vocaflow-AI-Control'
 const now = () => new Date().toISOString()
 const [mode = 'chat', ...words] = process.argv.slice(2)
+// Narrow approved entry point, before ordinary API/configuration or store activation.
+if (mode === 'dl0294') {
+  try {
+    const { runDl0294 } = await import('./dl0294.mjs')
+    console.log(JSON.stringify(await runDl0294({ words, now })))
+  } catch (error) { console.error(JSON.stringify({ error: error.code || 'DL0294_FAILED' })); process.exitCode = 1 }
+  process.exit(process.exitCode || 0)
+}
 const readOnlyReceipt = mode === 'collect-receipt' && words[1] === '--read-only'
 let importedReceipt = null
 let integrityBefore = null

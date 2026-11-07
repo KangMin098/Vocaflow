@@ -7,14 +7,16 @@ import { hash } from './evidence.mjs'
 import { failure } from './store.mjs'
 
 /** VUDA consent only. Never changes the VFC owner, session, task or writer. */
-export function createBinding({ store, controlRoot, now, callerThread, callerPid, principal, identifyProcess = pid => {
+export function createBinding({ store, controlRoot, now, callerThread, callerPid, principal, verifyIdeProcess = null, identifyProcess = pid => {
   if (!Number.isSafeInteger(pid) || pid < 1 || process.platform !== 'win32') throw failure('PROCESS_IDENTITY_UNAVAILABLE')
   let processRecord
   try {
-    processRecord = JSON.parse(execFileSync('powershell.exe', ['-NoProfile', '-Command', `Get-CimInstance Win32_Process -Filter 'ProcessId=${pid}' | Select-Object ProcessId,Name,CommandLine,CreationDate | ConvertTo-Json -Compress`], { encoding: 'utf8', timeout: 5000, windowsHide: true, stdio: ['ignore', 'pipe', 'ignore'] }))
+    processRecord = JSON.parse(execFileSync('C:/Windows/System32/WindowsPowerShell/v1.0/powershell.exe', ['-NoProfile', '-NonInteractive', '-Command', `CimCmdlets\\Get-CimInstance Win32_Process -Filter 'ProcessId=${pid}' | Microsoft.PowerShell.Utility\\Select-Object ProcessId,Name,ExecutablePath,CommandLine,CreationDate | Microsoft.PowerShell.Utility\\ConvertTo-Json -Compress`], {
+      env: { ...process.env, PSModulePath: 'C:/Windows/System32/WindowsPowerShell/v1.0/Modules' },
+      encoding: 'utf8', timeout: 5000, windowsHide: true, stdio: ['ignore', 'pipe', 'ignore'] }))
   } catch { throw failure('PROCESS_IDENTITY_UNAVAILABLE') }
   const args = processRecord?.CommandLine?.match(/"[^"]*"|[^\s]+/g)?.map(value => value.replace(/^"|"$/g, '')) || []
-  return { pid: processRecord?.ProcessId, codex: processRecord?.Name?.toLowerCase() === 'codex.exe', args, createdAt: processRecord?.CreationDate }
+  return { pid: processRecord?.ProcessId, codex: processRecord?.Name?.toLowerCase() === 'codex.exe', executable: processRecord?.ExecutablePath, args, createdAt: processRecord?.CreationDate }
 }, processAlive = pid => {
   try { process.kill(pid, 0); return true } catch { return false }
 } }) {
@@ -32,10 +34,13 @@ export function createBinding({ store, controlRoot, now, callerThread, callerPid
       if (!/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i.test(sessionId || '') || session?.agent !== 'codex' ||
           (session.session_id || session.label) !== sessionId || !Number.isSafeInteger(session.pid) || !processAlive(session.pid)) throw failure('LEAD_BINDING_CHANGED')
       const process = identifyProcess(session.pid)
-      if (process.pid !== session.pid || !process.codex || !process.args.includes(sessionId) || !process.createdAt) throw failure('PROCESS_IDENTITY_UNCONFIRMED')
+      if (process.pid !== session.pid || !process.codex || !process.createdAt) throw failure('PROCESS_IDENTITY_UNCONFIRMED')
+      // The approved IDE profile is opt-in; native CLI identity still requires its UUID argument.
+      const ide = verifyIdeProcess ? verifyIdeProcess({ record, session, process, ownerId, sessionId, codeHome }) : null
+      if (!ide && !process.args.includes(sessionId)) throw failure('PROCESS_IDENTITY_UNCONFIRMED')
       if (!codeHome || !fs.statSync(codeHome).isDirectory()) throw failure('CODEX_HOME_REQUIRED')
-      const contract = { owner: ownerId, session: sessionId, pid: session.pid, processCreatedAt: process.createdAt, boundAt: session.bound_at, worktrees: record.worktrees || [] }
-      return { ...contract, codeHome: path.resolve(codeHome), contract: hash(contract), role: 'EXECUTION_LEAD', executionLeadOwnerRequired: false }
+      const contract = { owner: ownerId, session: sessionId, pid: session.pid, processCreatedAt: process.createdAt, boundAt: session.bound_at, worktrees: record.worktrees || [], ...(ide ? { ide } : {}) }
+      return { ...contract, codeHome: path.resolve(codeHome), contract: hash(contract), role: ide ? 'ROOT_COORDINATION' : 'EXECUTION_LEAD', executionLeadOwnerRequired: false }
     },
     current() { return validate(store.read().leadConnection) },
     register({ ownerId, codeHome }) {

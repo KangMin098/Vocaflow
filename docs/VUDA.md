@@ -1,6 +1,16 @@
 <!-- docs/VUDA.md -->
 # VUDA local delegate
 
+## DL-0294 한정 운영 승인 적용 (2026-11-07)
+
+사용자는 아래 고정 digest의 연결·보호 정책 보완·운영 위임을 명시 승인했다. 보수적으로 최초 승인 처리 시각 `2026-11-07T05:45:51Z`부터 4시간, 만료 `2026-11-07T09:45:51Z`로 고정하며 재시작으로 연장하지 않는다. 기존 V1·V2 계약은 변경하지 않는다.
+
+`cli.mjs dl0294 <inspect|activate|send|collect|revoke> C:/Users/kille/.vocaflow/vuda/state.json`은 정확한 Node 실행 파일·옵션·경로와 감사된 의존 해시가 일치할 때만 허용된다. `agents/policies/vuda-dl0294.json`의 독립 검토·보안 회귀 및 활성 여부를 매 접근에서 확인한다. 다른 `.vocaflow` 경로, DB 티켓, 인자 추가·환경 우회·junction·선행 코드 로드는 허용하지 않는다. 기존 Hook 설치와 Git writer는 바꾸지 않는다.
+
+현재 최소 구현은 고정된 최초 메시지 한 건과 그 응답 수집만 지원한다. 승인 한도 3건을 모두 보내는 기능이나 임의 후속 메시지는 만들지 않는다. 기존 store의 별도 `dl0294` 기록에 한정 권한과 전송 전 예약을 원자적으로 남기며, 원격 결과 불명·저장 실패·재시작 후에도 동일 요청은 재전송하지 않는다. 응답 수신과 제품 독립 수용은 별개이며 결과는 우선 ANSWERED_UNVERIFIED로 보존한다.
+
+IDE 프로파일은 정확한 Root/owner/PID·생성 시각·설치 실행 파일과 스레드 프로젝트·source·기존 자식 parent를 함께 확인한다. 기존 CLI UUID 인자 검사는 유지한다. `0.162.0-alpha.17.2` 조회는 Root 하나와 두 SQLite 스키마 해시에 한정되며 다른 버전·구조는 차단한다. 공식 proxy 조회 실패는 로컬 읽기 호환성 성공으로 덮지 않는다.
+
 ## DL-0294 제품 재개와 VUDA 전달 권한의 분리 (2026-11-07)
 
 현재 사용자 승인 정본은 DL-0294다. 승인된 product-resume 파일 SHA-256은 `ea75b8a98143a0c6313e0c6e7abca2e321bd89747e9e097a8389659ad9734715`, T-0051의 최종 교정 수용 기준 파일 SHA-256은 `99ce8b2299d4a9cf08f2c2e829ddd990b6cdc5edcbce5f8a92e4af39a9e17b0e`다. 최초 proposed 수용 파일을 사용하지 않는다. 기존 Root/owner 구조를 유지한다. 이 승인을 새 VUDA 위임으로 해석하지 않는다.

@@ -13,9 +13,9 @@ const alive = pid => {
   if (!Number.isSafeInteger(pid) || pid < 1) return false
   try { process.kill(pid, 0); return true } catch { return false }
 }
-export function createEvidence({ controlRoot, repoRoot, now }) {
+export function createEvidence({ controlRoot, repoRoot, now, gitExecutable = 'git' }) {
   const read = name => JSON.parse(fs.readFileSync(path.join(controlRoot, name), 'utf8').replace(/^\uFEFF/, ''))
-  const git = (args, input = null) => execFileSync('git', ['-C', repoRoot, ...args], { encoding: 'utf8', input: input ?? undefined,
+  const git = (args, input = null) => execFileSync(gitExecutable, ['--no-pager', '-C', repoRoot, ...args], { encoding: 'utf8', input: input ?? undefined,
     timeout: 10000, maxBuffer: 16 * 1024 * 1024, windowsHide: true, stdio: [input === null ? 'ignore' : 'pipe', 'pipe', 'ignore'] }).trim()
   return () => {
     // Missing or malformed authority is an error, never an empty/healthy queue.
