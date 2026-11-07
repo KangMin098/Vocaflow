@@ -1,6 +1,74 @@
 <!-- docs/VUDA.md -->
 # VUDA local delegate
 
+## 초기 제품 E2E — T-0051 분리 및 Root 단일 결정 패키지 (2026-11-07)
+
+기준 `74cc840a4f5b09bb6fa0ea91403a9a65b68fcf32` 이후 제품 코드·VFC 변경은 확인되지 않았다. VFC `updated_at=2026-11-07T08:16:13.759Z`, READY는 **5건**이다. 이전 6건에서 T-0051이 REVIEW로 이동한 차이를 반영했으며 전체 차단 목록을 다시 조사하지 않았다. T-0051의 계정/RPC 조사는 동결하고 DL-0300 HOLD·REVIEW run 5·UI 10항목 NOT_RUN을 별도 외부 의존성으로 보존한다.
+
+현재 READY 중 즉시 개발 가능한 **Codex 제품 업무는 0건**이다. 이는 제품 요구가 없다는 결론이 아니라 현재 공식 실행 계약에서 적격한 업무가 아직 확정되지 않았다는 뜻이다.
+
+| READY | 정본으로 확인한 E2E 부적격 사유 |
+|---|---|
+| T-0001·T-0002 | 허용 산출물이 분석 문서이고 apps/packages 수정은 금지된다. 서류 납품을 새 제품 개발로 계산하지 않는다. T-0002 기존 인계도 반복하지 않는다. |
+| T-0003 | secret/deploy 승인이 없고 지정 작업 공간도 없다. 배포/보안 승인을 일반 운영 위임에 섞지 않는다. |
+| T-0020 | 공식 agent_kinds는 Claude 전용이고 DL-0294의 정확한 기존 Claude ACK 조건이 남아 있다. Codex로 대체하지 않는다. |
+| T-0146 | 공식 owner의 허용 agent_kinds에 Codex가 없고 DBwrite approval=null, 지정 작업 공간도 확인되지 않는다. 판단 공개 코드는 이미 main에 존재하므로 새 구현 필요성도 별도로 입증해야 한다. |
+
+오래된 FAILED를 새 제품 후보로 오인하지 않도록 정본 이력만 확인했다. T-0024는 사용자 원복 요청으로 취소된 작업이며, T-0064는 테스트 전용 좁은 계약이 원수용 범위를 덮지 못해 대체된 작업이다. 둘을 재개하거나 기존 owner를 인수하지 않는다. REVIEW의 기존 설계·독립 수용 기록을 새 제품 구현으로 계산하지 않는다.
+
+기존 `createBinding.inspect` + `verifyIdeIdentity`를 **VUDA state 읽기/쓰기를 차단하는 store stub**으로 실행해 Root 등록·실제 프로세스 생성 시각·Codex 로컬 스키마/버전·프로젝트·기존 자식 계보가 일치하는 것을 확인했다. owner=`independent-review`, Root=`01a1720c-2ed2-70f3-abc2-d4b149c0fbee`, PID=2376, 생성 시각=`/Date(1793875254059)/`, CODEX_HOME=`D:/cx`, profile=`0.162.0-alpha.17.2`, binding contract=`ee68e27ef785b1439cb1ce8001f8b6ea5e1edd1eb173d7197fa5f5ebb5252804`다. 이는 읽기 전용 신원 검사 PASS이며 새 메시지 권한·현재 응답·업무 수락을 뜻하지 않는다. 종료된 VUDA grants/manifest는 활성화하지 않았다.
+
+### 하나의 공식 결정 요청 — PENDING_NOT_AUTHORIZED
+
+무엇을 개발할지 미확정인 상태에서 포괄 제품 실행·owner 변경·유료 GPT 예산을 먼저 요청하지 않는다. 아래 **Root 결정 요청 1건**에 한해 새 전송·응답 수집·정본 대조·종합 보고 승인을 요청한다. 제품 실행 승인이 아니며 기존 V2와도 독립이다. 사용자 승인 후에도 기존 경로가 이 정확한 신규 계약을 지원하고 모든 권한/정책 조건을 통과할 때만 보낸다. 종료된 전용 CLI의 Request ID나 만료 시간을 바꿔 재사용하지 않는다.
+
+실행 경로 제약도 같은 승인안에 명시한다. 현재 Root용 CLI 세 계약은 모두 종료/비활성 상태여서 새 요청을 그대로 실행할 수 없다. 필요한 경우 **기존 Core/Root continuation을 이용한 이 Request ID 전용 계약 등록 및 정규 VUDA state의 해당 요청 기록·수집·철회만** 허용하는 최소 정책 보완을 함께 요청한다. 독립 검토·실제 정규 경로/코드 해시 고정·해당 보안 회귀·정식 가드 검증을 통과해야 하며 원문·인자 변형, 다른 Request ID, 추가 메시지·다른 상태/티켓 경로는 차단한다. `.vocaflow` 전체/DB 티켓 보호는 유지하고 새 Core·Harness·일반 위임을 개발하지 않는다. 이 조건부 정책 승인 없이 보호 경로를 다른 경로나 호출 형태로 우회하지 않는다. 현 단계에서는 코드를 변경하거나 정책을 활성화하지 않았다.
+
+Root는 다음 다섯 결정을 하나로 반환해야 한다. (1) 기존 Codex 실행자/owner의 유효한 경로, (2) 현재 main에 없는 실제 제품 목표와 기존 TASK, (3) 이미 유효한 실행 권한과 부족한 공식 권한, (4) 기존 TASK/worktree/단일 writer 정합성, (5) 정확한 파일·기존 구현 재사용·선행 조건·검증/독립 수용/통합·다음 업무 조건을 포함한 Work Package. 실제 후보가 없으면 NONE과 필요한 최소 결정만 반환한다. 신규 TASK/owner·세션·승인 상태를 생성하거나 변경하지 않는다. Root 결정을 받았다는 사실만으로 제품 인계·실행·추가 GPT 호출을 자동 승인하지 않는다.
+
+```json
+{
+  "status": "PENDING_NOT_AUTHORIZED",
+  "requestId": "9dc67bd6-6307-4952-a7c9-7acee9798f2b",
+  "scope": "EXISTING_ROOT_PRODUCT_WORK_PACKAGE_DECISION_ONLY",
+  "baseMain": "74cc840a4f5b09bb6fa0ea91403a9a65b68fcf32",
+  "recipient": {
+    "owner": "independent-review",
+    "session": "01a1720c-2ed2-70f3-abc2-d4b149c0fbee",
+    "codeHome": "D:/cx",
+    "pid": 2376,
+    "processCreatedAt": "/Date(1793875254059)/",
+    "bindingContract": "ee68e27ef785b1439cb1ce8001f8b6ea5e1edd1eb173d7197fa5f5ebb5252804"
+  },
+  "limits": { "hoursFromExplicitApproval": 4, "rootMessages": 1, "resends": 0, "otherAgentMessages": 0, "gptApiCalls": 0, "gptBudgetUsd": 0 },
+  "deliveryPolicy": {
+    "state": "C:/Users/kille/.vocaflow/vuda/state.json",
+    "scope": "Only this Request ID registration, single send reservation, receipt collection and revocation through existing Core",
+    "activationConditions": ["Fresh explicit scoped policy approval", "Independent review", "Exact canonical paths and audited code hashes", "Affected security regressions", "Official guard validation"],
+    "generalProtectionRelaxation": false,
+    "reuseClosedGrant": false
+  },
+  "allowed": ["One exact Root decision request", "ACK and RESULT collection", "Read-only comparison against VFC/Git", "One consolidated proposed Work Package or NONE", "User report"],
+  "excluded": ["Product execution or handoff", "Owner/session/worktree rebinding", "New TASK/agent/server", "T-0051 UI or account/RPC reanalysis", "T-0002 retransmission", "Claude contact", "VFC or general managed-policy changes", "Auth/DB access or writes", "Deployment/remote Git", "Paid GPT calls", "Old grant/policy reactivation"],
+  "stopOn": ["Expiry/revocation", "Identity or message hash mismatch", "Changed relevant official contract", "Unsupported or denied delivery/collection path", "Ambiguous prior send outcome"],
+  "authority": "Only a fresh explicit user approval; this repository proposal creates no execution permission"
+}
+```
+
+```text
+VUDA existing Codex product Work Package decision. Request ID 9dc67bd6-6307-4952-a7c9-7acee9798f2b. Recipient: existing Root 01a1720c-2ed2-70f3-abc2-d4b149c0fbee / independent-review. This is one decision request, not a product execution or delegation grant.
+The user's priority is a real Codex-owned product implementation E2E, beyond already-integrated acceptance paperwork. Reuse current goals, VFC, Git and prior decisions. Freeze T-0051 at REVIEW run5 / DL-0300 HOLD / ten UI NOT_RUN; do not repeat account/RPC investigation. Do not contact T-0002 or Claude.
+Current canonical queue updated 2026-11-07T08:16:13.759Z has five READY tasks: T-0001/0002 permit analysis documents, T-0003 lacks secret/deploy approval and workspace, T-0020 is Claude-only with the existing exact ACK condition, T-0146 has no Codex owner permission or DBwrite approval and its judgment-reveal code already exists in main. No eligible Codex product execution has been established. Do not restore cancelled T-0024 or scope-superseded T-0064 merely to populate a queue.
+Return ONE official consolidated decision: (1) a genuinely available existing Codex actor/owner and supported route, (2) an existing TASK and evidenced unmet product behavior against current main, (3) exact existing authority and any missing approval, (4) reusable worktree/branch, nonduplication and single-writer conditions, (5) a proposed Work Package with exact files, reusable implementation, prerequisites, implementation/verification/independent-acceptance/integration evidence and next-work conditions. If no eligible work exists, return NONE and the smallest exact official decision required. Do not invent an owner, TASK, SHA, approval or implementation gap. This request does not authorize starting work, changing contracts/state/owners, new messages to other agents, session creation/resume, Auth/DB/QA/browser execution, policy changes, remote Git, deployment or paid APIs.
+Return ACK and RESULT using this Request ID and your Root UUID. Keep the existing wire contract: summary<=2000 UTF-16 units, facts array, unknown array, evidence_origin and evidence_refs; at most one SHA in each commit field. Distinguish proposed authority from granted authority, current evidence from history, and a decision from actual product execution. Provide precise references for the Work Package or NONE; do not claim E2E completion.
+```
+
+고정 원문 SHA-256: `e43ae0dab336b92a8be95d9303760fb7567fec8809a978ca1dc33e5e53b23409`. 위 JSON 계약 digest(JSON.stringify 바이트 기준): `4c1bfe2587415558956b82612975da4ba56c9cc326b5ca1f859811c76cd90a5d`. 사람의 검토용 제안이며 VUDA 실행 상태·사용자 승인 티켓을 생성하지 않는다.
+
+### 로컬 검사와 수용 경계
+
+이번 변경은 위 결정 패키지 문서만이며 VUDA 런타임/검증기/보안 정책을 변경하지 않는다. 수용된 272/272·138/138·13/13 증거를 재사용하고 불필요한 단위 검사를 반복하지 않는다. 공식 정본 세 파일의 조회 시점 지문은 TASK_QUEUE=`6f0365fbd5ed14d533d7665a261980edf31725538300c130df3308d9a2ea28da`, OWNERSHIP_REGISTRY=`8c9e0c6b6867fc876ecc2d0af83d12447f93de280850a728e3d141f09d3bfe15`, DECISION_LOG=`a07f37cddc82310143d7f287e0a440f671427b8e9106107345c22813e858b6a2`다. 새 전송·제품 변경·신규 테스트·실환경 호출은 0이며 현재 사례의 새 GPT 판단도 NOT_RUN이다. 기존 Terra 판단 능력과 ACTION_QUALITY UNKNOWN/ADVICE_UNVERIFIED 판정은 변경하지 않는다. 신원 조사·후보 제외·단일 제안 작성 외 실제 제품 E2E 단계는 미수용이다.
+
 ## T-0051 통합 적격성 조사 — 외부 의존성 차단 (2026-11-07)
 
 이번 작업은 오프라인 조사·VUDA 내부 선행 순서 보완만 수행한다. **DL-0300 HOLD / T-0051 REVIEW run 5 / UI 10항목 모두 NOT_RUN**을 유지한다. 새 Auth·DB·앱 HTTP 요청·브라우저 실행·Agent 메시지·GPT 호출·VFC 변경은 하지 않는다. 종료된 위임과 정책 예외는 활성화하지 않는다. 모든 적격성이 입증되지 않았으므로 **새 UI 실행 승인안을 제출하지 않는다**.
