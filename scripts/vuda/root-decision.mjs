@@ -9,10 +9,10 @@ import { hash, contractForTask, createEvidence } from './evidence.mjs'
 import { messageDigest, createLocalHistory } from './history.mjs'
 import { createBinding } from './binding.mjs'
 import { createCodexTransport } from './codex.mjs'
-import { PROFILE, verifyIdeIdentity, createRootContinuation } from './dl0294.mjs'
+import { PROFILE, verifyIdeIdentity, threadMetadata, createRootContinuation } from './dl0294.mjs'
 import { createNextActionPlanner } from './followup.mjs'
-import { CONTROL, QUEUE_EXE, canonical } from '../../agents/scripts/vuda-dl0294-policy.mjs'
-import { ROOT_DECISION, ROOT_RESUME, ROOT_THREAD, REPO, STATE, commandFor, verifyRootDecisionPolicy } from '../../agents/scripts/vuda-root-decision-policy.mjs'
+import { CONTROL, HOST_EXE, QUEUE_EXE, canonical } from '../../agents/scripts/vuda-dl0294-policy.mjs'
+import { ROOT_DECISION, ROOT_RESUME, ROOT_RECONNECT, ROOT_THREAD, REPO, STATE, commandFor, verifyRootDecisionPolicy } from '../../agents/scripts/vuda-root-decision-policy.mjs'
 
 const check = (v, code) => { if (!v) throw failure(code) }
 const json = file => JSON.parse(fs.readFileSync(file, 'utf8').replace(/^\uFEFF/, ''))
@@ -20,6 +20,23 @@ const BINDING = 'ee68e27ef785b1439cb1ce8001f8b6ea5e1edd1eb173d7197fa5f5ebb525280
 const CANON = { 'TASK_QUEUE.json': '6f0365fbd5ed14d533d7665a261980edf31725538300c130df3308d9a2ea28da',
   'OWNERSHIP_REGISTRY.json': '8c9e0c6b6867fc876ecc2d0af83d12447f93de280850a728e3d141f09d3bfe15',
   'DECISION_LOG.json': 'a07f37cddc82310143d7f287e0a440f671427b8e9106107345c22813e858b6a2' }
+/** One approved replacement host only. Legacy profiles still use their original identity verifier. */
+export function verifyReconnectedIdeIdentity({ ownerId, sessionId, codeHome, process, session, record }, readThread = threadMetadata) {
+  const norm = p => path.resolve((p || '').replace(/^\\\\\?\\/, '')).replaceAll('\\', '/').toLowerCase()
+  check(ownerId === 'independent-review' && sessionId === ROOT_THREAD && norm(codeHome) === norm('D:/cx') &&
+    process.codex && process.pid === 16980 && process.parentPid === 4232 && process.createdAt === '/Date(1794062855045)/' &&
+    norm(process.executable) === norm(HOST_EXE) && process.args.includes('app-server') && !process.args.includes('proxy') &&
+    session?.pid === process.pid && session.session_id === ROOT_THREAD && session.bound_at === '2026-11-07T15:40:31.428Z' &&
+    record?.session_history?.some(s => s.pid === 2376 && s.session_id === ROOT_THREAD && s.unbound_at === session.bound_at), 'IDE_IDENTITY_MISMATCH')
+  const root = readThread(ROOT_THREAD), child = readThread('01a1ac50-c61d-7353-95d0-2dcf78a115bf')
+  for (const t of [root, child]) check(t && !t.archived && t.cli_version === PROFILE.version && t.history_mode === 'paginated' && norm(t.cwd) === norm(REPO), 'IDE_THREAD_MISMATCH')
+  check(root.id === ROOT_THREAD && root.source === 'vscode' && child.id === '01a1ac50-c61d-7353-95d0-2dcf78a115bf', 'IDE_THREAD_MISMATCH')
+  let source
+  try { source = JSON.parse(child.source) } catch { throw failure('IDE_PARENT_MISMATCH') }
+  check(source.subagent?.thread_spawn?.parent_thread_id === ROOT_THREAD && source.subagent.thread_spawn.depth === 1, 'IDE_PARENT_MISMATCH')
+  return { profile: 'APPROVED_RECONNECTED_IDE_ROOT_20261108', thread: ROOT_THREAD, version: PROFILE.version,
+    source: root.source, child: child.id, project: norm(root.cwd), hostParentPid: process.parentPid }
+}
 export function rootDecisionProposal(doc, P = ROOT_DECISION) {
   const section = doc.replaceAll('\r\n', '\n').split('## ' + (P.proposalSection || '초기 제품 E2E — T-0051 분리 및 Root 단일 결정 패키지 (2026-11-07)'))[1]?.split('\n## ')[0]
   const terms = JSON.parse(section?.match(/```json\n([\s\S]*?)\n```/)?.[1] || 'null')
@@ -38,7 +55,7 @@ export function readRootDecisionAuthority(P = ROOT_DECISION) {
     { encoding: 'utf8', windowsHide: true, timeout: 10000 }).trim()
   git(['merge-base', '--is-ancestor', P.baseCommit || 'aa6e672737f560c2a33386d1b1cc01bcde587f09', 'HEAD'])
   for (const p of ['apps/web', 'packages', 'pnpm-lock.yaml'])
-    check(git(['rev-parse', `HEAD:${p}`]) === git(['rev-parse', `${proposal.terms.baseMain}:${p}`]), 'ROOT_DECISION_PRODUCT_CHANGED')
+    check(git(['rev-parse', `HEAD:${p}`]) === git(['rev-parse', `${proposal.terms.baseMain || proposal.terms.baselineMain}:${p}`]), 'ROOT_DECISION_PRODUCT_CHANGED')
   const tasks = json(`${CONTROL}/state/TASK_QUEUE.json`).tasks
   const hold = json(`${CONTROL}/state/DECISION_LOG.json`).entries.find(d => d.decision_id === 'DL-0300')
   check(hold?.summary.includes('independent HOLD') && tasks.find(t => t.task_id === 'T-0051')?.status === 'REVIEW', 'ROOT_DECISION_HOLD_CHANGED')
@@ -51,7 +68,8 @@ export function assertRootDecision(state, command, at, authority, binding, { res
   check(Number.isFinite(Date.parse(at)) && Date.parse(at) >= Date.parse(P.approvedAt) && Date.parse(at) < Date.parse(P.expires) &&
     grant?.status === 'ACTIVE' && !grant.revokedAt && grant.digest === P.digest && grant.root === ROOT_THREAD &&
     grant.approvedAt === P.approvedAt && grant.expires === P.expires && grant.principal === command.principal, 'ROOT_DECISION_GRANT_INACTIVE')
-  check(binding.contract === BINDING && command.bindingContract === BINDING && grant.bindingContract === BINDING &&
+  const expectedBinding = P.bindingContract || BINDING
+  check(binding.contract === expectedBinding && command.bindingContract === expectedBinding && grant.bindingContract === expectedBinding &&
     command.intent === 'root_coordination' && command.target === ROOT_THREAD && command.id === P.requestId && command.requestId === P.requestId &&
     command.message === authority.message && command.messageHash === P.messageHash && command.approval?.scope === P.scope && command.approval?.digest === P.digest,
   'ROOT_DECISION_COMMAND_CHANGED')
@@ -61,7 +79,8 @@ export function assertRootDecision(state, command, at, authority, binding, { res
 }
 export function assertRootDecisionReceipt(state, command, at, binding, taskContracts, P = ROOT_DECISION) {
   const grant = state[P.stateKey]
-  check(binding.contract === BINDING && grant?.bindingContract === BINDING && command?.bindingContract === BINDING,
+  const expectedBinding = P.bindingContract || BINDING
+  check(binding.contract === expectedBinding && grant?.bindingContract === expectedBinding && command?.bindingContract === expectedBinding,
     'ROOT_DECISION_BINDING_CHANGED')
   check(grant?.status === 'ACTIVE' && !grant.revokedAt && grant.digest === P.digest && grant.root === ROOT_THREAD &&
     grant.approvedAt === P.approvedAt && grant.expires === P.expires && Date.parse(at) >= Date.parse(P.approvedAt) && Date.parse(at) < Date.parse(P.expires) &&
@@ -79,14 +98,15 @@ export function decisionStore(base, policy, P = ROOT_DECISION) {
   }) } }
 }
 export async function runRootDecision({ words, now, profile: P = ROOT_DECISION }) {
-  check([ROOT_DECISION, ROOT_RESUME].includes(P), 'ROOT_DECISION_PROFILE_INVALID')
+  check([ROOT_DECISION, ROOT_RESUME, ROOT_RECONNECT].includes(P), 'ROOT_DECISION_PROFILE_INVALID')
   check(words.length === 2 && ['activate', 'dispatch', 'collect', 'close'].includes(words[0]) && words[1] === STATE &&
     os.userInfo().username === 'kille', 'ROOT_DECISION_ARGUMENTS_INVALID')
   const [action] = words
   const policy = () => check(verifyRootDecisionPolicy(commandFor(action, P), json(P.manifest), { at: now(), profile: P }), 'ROOT_DECISION_POLICY_UNVERIFIED')
   policy()
   const store = decisionStore(createStore(path.dirname(STATE)), policy, P)
-  const binding = createBinding({ store, controlRoot: CONTROL, now, principal: 'local:kille', verifyIdeProcess: verifyIdeIdentity })
+  const expectedBinding = P.bindingContract || BINDING
+  const binding = createBinding({ store, controlRoot: CONTROL, now, principal: 'local:kille', verifyIdeProcess: P === ROOT_RECONNECT ? verifyReconnectedIdeIdentity : verifyIdeIdentity })
   const targetConfig = { ownerId: 'independent-review', sessionId: ROOT_THREAD, codeHome: 'D:/cx' }
   const localHistory = await createLocalHistory({ codeHome: 'D:/cx', compatibilityProfile: PROFILE })
   const transport = await createCodexTransport({ controlRoot: CONTROL, repoRoot: REPO, executable: QUEUE_EXE, binding, targetConfig, localHistory, store, now,
@@ -96,7 +116,7 @@ export async function runRootDecision({ words, now, profile: P = ROOT_DECISION }
     const validate = () => {
       policy()
       const current = binding.inspect(targetConfig)
-      check(current.contract === BINDING, 'ROOT_DECISION_BINDING_CHANGED')
+      check(current.contract === expectedBinding, 'ROOT_DECISION_BINDING_CHANGED')
       if ((command.requestId || command.id) === P.requestId) {
         const contracts = Object.fromEntries(json(`${CONTROL}/state/TASK_QUEUE.json`).tasks.map(t => [t.task_id, contractForTask(t)]))
         assertRootDecisionReceipt(store.read(), command, now(), current, contracts, P)
@@ -108,7 +128,7 @@ export async function runRootDecision({ words, now, profile: P = ROOT_DECISION }
   const profile = { ...P, approvalScope: P.scope, authorize: (s, c, at, a, b, opts) => assertRootDecision(s, c, at, a, b, opts, P) }
   try {
     if (action === 'activate') {
-      check(binding.inspect(targetConfig).contract === BINDING, 'ROOT_DECISION_BINDING_CHANGED')
+      check(binding.inspect(targetConfig).contract === expectedBinding, 'ROOT_DECISION_BINDING_CHANGED')
       check(['dl0294', 't0051UiAcceptance', 't0051UiRecheck'].every(k => store.read()[k]?.status !== 'ACTIVE'), 'CLOSED_LEGACY_SCOPE_REQUIRED')
     }
     const controller = createRootContinuation({ store, transport, now, authority: () => readRootDecisionAuthority(P), collectEvidence, profile,

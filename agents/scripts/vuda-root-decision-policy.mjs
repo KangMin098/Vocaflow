@@ -30,15 +30,29 @@ export const ROOT_RESUME = {
   pinFiles: [...new Set([...ROOT_DECISION.pinFiles, ...['vuda-t0529-policy', 'vuda-t0530-policy', 'vuda-runtime-observe-policy']
     .map(n => `D:/workspace/Vocaflow-main-serving/agents/scripts/${n}.mjs`)])],
 }
+export const ROOT_RECONNECT = {
+  ...ROOT_RESUME,
+  requestId: 'c7dacb0e-4850-453c-894a-35875c338a76',
+  digest: 'dd3833d1028c2036b7752884d593a146e208908831a4a28955d7cda1054b3a2c',
+  messageHash: '8b1bfb754bdd481b7dc8ceae69428ea141c89a175f6ccbd2ef5c1e67168ae5a7',
+  approvedAt: '2026-11-07T15:52:39.000Z', expires: '2026-11-07T19:45:00.000Z',
+  scope: 'ONE_READ_ONLY_R0_WORK_PACKAGE_DECISION_AND_RECEIPT_COLLECTION',
+  stateKey: 'rootReconnect20261108', cliMode: 'root-reconnect',
+  manifest: 'D:/workspace/Vocaflow-main-serving/agents/policies/vuda-root-reconnect.json',
+  proposalSection: '기존 IDE Root 재연결 — 공식 결속 복원 및 한정 정책 승인안 (2026-11-08)',
+  baseCommit: 'd1978f01c5cac43d9adbaa0ffd9d9a8b0f1dac6e',
+  bindingContract: 'e615ced934f2bbdd55286deb2ff33c3b3b4d7acf14789723bf811207b0f259ea',
+  canon: { ...ROOT_RESUME.canon, 'OWNERSHIP_REGISTRY.json': '442d75a2e2457e4167549a0b60eca764aff86f4af66a4d8eeddca24d8ab807f0' },
+}
 export const commandFor = (action, profile = ROOT_DECISION) => uiCommand(action, profile)
 export const verifyRootDecisionPolicy = (command, manifest, options = {}) => {
   const profile = options.profile || ROOT_DECISION
-  if (![ROOT_DECISION, ROOT_RESUME].includes(profile)) return false
-  if (profile === ROOT_RESUME && Object.entries(options.env || process.env).some(([k, v]) => v && /^NODE_/i.test(k))) return false
+  if (![ROOT_DECISION, ROOT_RESUME, ROOT_RECONNECT].includes(profile)) return false
+  if ([ROOT_RESUME, ROOT_RECONNECT].includes(profile) && Object.entries(options.env || process.env).some(([k, v]) => v && /^NODE_/i.test(k))) return false
   return verifyT0051UiPolicy(command, manifest, { ...options, profile })
 }
 export function approvedRootDecisionException(command) {
-  const profile = [ROOT_DECISION, ROOT_RESUME].find(p => ['activate', 'dispatch', 'collect', 'close'].some(a => command === commandFor(a, p)))
+  const profile = [ROOT_DECISION, ROOT_RESUME, ROOT_RECONNECT].find(p => ['activate', 'dispatch', 'collect', 'close'].some(a => command === commandFor(a, p)))
   if (!profile) return false
   try { return verifyRootDecisionPolicy(command, JSON.parse(fs.readFileSync(profile.manifest, 'utf8')), { profile }) } catch { return false }
 }

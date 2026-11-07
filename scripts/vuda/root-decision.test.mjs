@@ -8,8 +8,8 @@ import { createStore } from './store.mjs'
 import { createCodexTransport } from './codex.mjs'
 import { createRootContinuation } from './dl0294.mjs'
 import { correlateHistory, messageDigest } from './history.mjs'
-import { rootDecisionProposal, assertRootDecision, assertRootDecisionReceipt, decisionStore } from './root-decision.mjs'
-import { ROOT_DECISION as P, ROOT_RESUME, ROOT_THREAD, commandFor, verifyRootDecisionPolicy } from '../../agents/scripts/vuda-root-decision-policy.mjs'
+import { rootDecisionProposal, assertRootDecision, assertRootDecisionReceipt, decisionStore, verifyReconnectedIdeIdentity } from './root-decision.mjs'
+import { ROOT_DECISION as P, ROOT_RESUME, ROOT_RECONNECT, ROOT_THREAD, commandFor, verifyRootDecisionPolicy } from '../../agents/scripts/vuda-root-decision-policy.mjs'
 const binding = { contract: 'ee68e27ef785b1439cb1ce8001f8b6ea5e1edd1eb173d7197fa5f5ebb5252804', session: ROOT_THREAD, codeHome: 'D:/cx' }
 const proposal = (profile = P) => rootDecisionProposal(fs.readFileSync(new URL('../../docs/VUDA.md', import.meta.url), 'utf8'), profile)
 async function fixture(t, uncertain = false, profile = P) {
@@ -19,7 +19,8 @@ async function fixture(t, uncertain = false, profile = P) {
   base.update(s => { s.dl0294 = { status: 'REVOKED' }; s.t0051UiRecheck = { status: 'REVOKED' }; s.usage = [{ reserved: 1 }]; s.workPackages = [{ delegation: { status: 'ACTIVE' }, executionDelegation: { status: 'PENDING' } }] })
   const store = decisionStore(base, () => {}, profile), authority = { ...proposal(profile), decisionHash: 'mock-canon', taskContracts: { 'T-0001': 'fixed' }, tasks: [] }
   const b = structuredClone(binding)
-  let at = profile === ROOT_RESUME ? '2026-11-07T15:00:00Z' : '2026-11-07T09:00:00Z', sends = 0
+  if (profile.bindingContract) b.contract = profile.bindingContract
+  let at = profile === ROOT_RECONNECT ? '2026-11-07T16:00:00Z' : profile === ROOT_RESUME ? '2026-11-07T15:00:00Z' : '2026-11-07T09:00:00Z', sends = 0
   const now = () => at
   const transport = await createCodexTransport({ controlRoot: 'D:/workspace/Vocaflow-AI-Control', repoRoot: dir, executable: 'MOCK', store, now,
     binding: { inspect: () => b }, targetConfig: { sessionId: ROOT_THREAD }, rootApprovalScope: profile.scope,
@@ -113,8 +114,41 @@ function policyFixture(profile = P) {
     approvedAt: profile.approvedAt, expires: profile.expires, independentReview: { passed: true }, securityRegression: { passed: true },
     files: profile.pinFiles.map(file => ({ file, sha256: messageDigest('MOCK audited') })) }
   const io = { existsSync: () => true, realpathSync: f => f, lstatSync: () => ({ isSymbolicLink: () => false }), readFileSync: () => Buffer.from('MOCK audited') }
-  return { manifest, io, env: {}, at: profile === ROOT_RESUME ? '2026-11-07T15:00:00Z' : '2026-11-07T09:00:00Z', profile }
+  return { manifest, io, env: {}, at: new Date(Date.parse(profile.approvedAt) + 60000).toISOString(), profile }
 }
+
+test('approved reconnected IDE identity requires exact host lineage, VFC history and both persisted thread identities', () => {
+  const args = { ownerId: 'independent-review', sessionId: ROOT_THREAD, codeHome: 'D:/cx',
+    process: { pid: 16980, parentPid: 4232, createdAt: '/Date(1794062855045)/', codex: true,
+      executable: 'C:/Users/kille/.vscode/extensions/openai.chatgpt-26.1007.21434-win32-x64/bin/windows-x86_64/codex.exe', args: ['app-server'] },
+    session: { pid: 16980, session_id: ROOT_THREAD, bound_at: '2026-11-07T15:40:31.428Z' },
+    record: { session_history: [{ pid: 2376, session_id: ROOT_THREAD, unbound_at: '2026-11-07T15:40:31.428Z' }] } }
+  const metadata = id => ({ id, cwd: 'D:/workspace/Vocaflow-main-serving', cli_version: '0.162.0-alpha.17.2', history_mode: 'paginated', archived: 0,
+    source: id === ROOT_THREAD ? 'vscode' : JSON.stringify({ subagent: { thread_spawn: { parent_thread_id: ROOT_THREAD, depth: 1 } } }) })
+  assert.equal(verifyReconnectedIdeIdentity(args, metadata).profile, 'APPROVED_RECONNECTED_IDE_ROOT_20261108')
+  for (const change of [a => { a.process.pid = 2376 }, a => { a.process.parentPid = 999 }, a => { a.process.createdAt = 'reused' },
+    a => { a.session.bound_at = 'changed' }, a => { a.session.session_id = 'wrong' }, a => { a.record.session_history = [] },
+    a => { a.codeHome = 'C:/elsewhere' }, a => { a.process.args.push('proxy') }, a => { a.ownerId = 'learning-map' }]) {
+    const a = structuredClone(args); change(a); assert.throws(() => verifyReconnectedIdeIdentity(a, metadata), { code: 'IDE_IDENTITY_MISMATCH' })
+  }
+  for (const key of ['cwd', 'cli_version', 'history_mode', 'source']) assert.throws(() => verifyReconnectedIdeIdentity(args, id => ({ ...metadata(id), [key]: 'wrong' })))
+})
+
+test('MOCK fresh reconnect grant is isolated, one-shot and cannot reuse revoked grants or legacy binding', async t => {
+  const f = await fixture(t, false, ROOT_RECONNECT)
+  assert.equal(proposal(ROOT_RECONNECT).terms.messageSha256, ROOT_RECONNECT.messageHash)
+  await f.create().activate(); await f.create().send(); const result = await f.create().collect()
+  assert.equal(result.messagesUsed, 1); assert.equal(result.ack, true); assert.equal(result.state, 'ANSWERED_UNVERIFIED')
+  await assert.rejects(f.create().send(), { code: 'DUPLICATE_SEND_BLOCKED' })
+  const s = f.base.read(); const c = s.commands[0]
+  assert.throws(() => assertRootDecisionReceipt(s, c, '2026-11-07T16:00:00Z', binding, f.authority.taskContracts, ROOT_RECONNECT), { code: 'ROOT_DECISION_BINDING_CHANGED' })
+  await f.create().revoke(); await assert.rejects(f.create().collect()); assert.equal(f.sends(), 1)
+  const p = policyFixture(ROOT_RECONNECT)
+  for (const action of ['activate', 'dispatch', 'collect', 'close']) assert.equal(verifyRootDecisionPolicy(commandFor(action, ROOT_RECONNECT), p.manifest, p), true)
+  assert.equal(verifyRootDecisionPolicy(commandFor('dispatch', ROOT_RECONNECT), policyFixture(ROOT_RESUME).manifest, p), false)
+  assert.equal(verifyRootDecisionPolicy(commandFor('dispatch', ROOT_RECONNECT) + '; echo changed', p.manifest, p), false)
+  for (const name of ['NODE_OPTIONS', 'NODE_PATH', 'NODE_V8_COVERAGE']) assert.equal(verifyRootDecisionPolicy(commandFor('dispatch', ROOT_RECONNECT), p.manifest, { ...p, env: { [name]: 'unsafe' } }), false)
+})
 
 test('MOCK approved resume uses only its fresh grant, collects once and leaves legacy scope unchanged', async t => {
   const f = await fixture(t, false, ROOT_RESUME), before = JSON.stringify(f.base.read())

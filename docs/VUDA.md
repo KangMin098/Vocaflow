@@ -1,6 +1,10 @@
 <!-- docs/VUDA.md -->
 # VUDA local delegate
 
+## 재연결 신원 보정의 사용자 승인 관측 (2026-11-08)
+
+사용자가 커밋 `d1978f01c`, 계약 digest `dd3833d1028c2036b7752884d593a146e208908831a4a28955d7cda1054b3a2c`, 요청 `c7dacb0e-4850-453c-894a-35875c338a76`를 명시 승인했다. 승인 관측 시각은 UTC `2026-11-07T15:52:39Z`이며, 실행 상한은 그보다 보수적인 UTC `19:45:00Z`로 고정한다. 기존 원문과 digest는 아래에 그대로 보존한다. 검증된 PID 16980·부모 4232·생성 시각·공식 VFC 갱신 이력·프로젝트·Root/Child 저장 계보를 모두 확인하는 새 고정 profile만 추가하고, 과거 PID 검사/manifest/위임은 유지한다. 검증 완료 전 새 manifest도 disabled이며 독립 검토·회귀·정식 guard 검사 후에만 활성화한다. 전송 전 예약을 남겨 1회 사용 후 추가 전송을 차단하고, 남은 시간의 읽기 전용 ACK/RESULT 수집과 종료만 허용한다. 원문·진단·다음 행동은 보존하되 제품 실행 권한은 부여하지 않는다.
+
 ## 기존 IDE Root 재연결 — 공식 결속 복원 및 한정 정책 승인안 (2026-11-08)
 
 사용자의 자동 복구 지시에 따라 현재 프로세스·IDE 로그·Codex 저장 메타데이터를 대조했다. 기존 Root는 새 호스트에서 이미 재개돼 있었다. `Code/logs/20261107T234728/window1/exthost/openai.chatgpt/Codex.log`의 `2026-11-07 23:49:07.937`(KST)에는 동일 UUID의 `maybe_resume_success`, `assignedStreamRole=owner`, `vmEvent=thread_resumed`가 있으며, `2026-11-08 00:21:44.546`에는 같은 owner 스트림의 활성 이벤트가 있다. window1 extension host PID 4232의 Codex app-server 자식은 PID 16980, 생성 시각 `/Date(1794062855045)/`이다. 프로세스 부재였던 것은 이전 등록 PID 2376이며 세션 전체 부재와 구분한다. 따라서 새 Root/서버 생성·CLI 중복 resume·다른 프로젝트 연결은 수행하지 않았다.

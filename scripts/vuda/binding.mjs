@@ -11,12 +11,12 @@ export function createBinding({ store, controlRoot, now, callerThread, callerPid
   if (!Number.isSafeInteger(pid) || pid < 1 || process.platform !== 'win32') throw failure('PROCESS_IDENTITY_UNAVAILABLE')
   let processRecord
   try {
-    processRecord = JSON.parse(execFileSync('C:/Windows/System32/WindowsPowerShell/v1.0/powershell.exe', ['-NoProfile', '-NonInteractive', '-Command', `CimCmdlets\\Get-CimInstance Win32_Process -Filter 'ProcessId=${pid}' | Microsoft.PowerShell.Utility\\Select-Object ProcessId,Name,ExecutablePath,CommandLine,CreationDate | Microsoft.PowerShell.Utility\\ConvertTo-Json -Compress`], {
+    processRecord = JSON.parse(execFileSync('C:/Windows/System32/WindowsPowerShell/v1.0/powershell.exe', ['-NoProfile', '-NonInteractive', '-Command', `CimCmdlets\\Get-CimInstance Win32_Process -Filter 'ProcessId=${pid}' | Microsoft.PowerShell.Utility\\Select-Object ProcessId,ParentProcessId,Name,ExecutablePath,CommandLine,CreationDate | Microsoft.PowerShell.Utility\\ConvertTo-Json -Compress`], {
       env: { ...process.env, PSModulePath: 'C:/Windows/System32/WindowsPowerShell/v1.0/Modules' },
       encoding: 'utf8', timeout: 5000, windowsHide: true, stdio: ['ignore', 'pipe', 'ignore'] }))
   } catch { throw failure('PROCESS_IDENTITY_UNAVAILABLE') }
   const args = processRecord?.CommandLine?.match(/"[^"]*"|[^\s]+/g)?.map(value => value.replace(/^"|"$/g, '')) || []
-  return { pid: processRecord?.ProcessId, codex: processRecord?.Name?.toLowerCase() === 'codex.exe', executable: processRecord?.ExecutablePath, args, createdAt: processRecord?.CreationDate }
+  return { pid: processRecord?.ProcessId, parentPid: processRecord?.ParentProcessId, codex: processRecord?.Name?.toLowerCase() === 'codex.exe', executable: processRecord?.ExecutablePath, args, createdAt: processRecord?.CreationDate }
 }, processAlive = pid => {
   try { process.kill(pid, 0); return true } catch { return false }
 } }) {

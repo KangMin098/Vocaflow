@@ -30,7 +30,7 @@ export function fixedProposal(doc) {
   return { terms, message }
 }
 
-function threadMetadata(id) {
+export function threadMetadata(id) {
   const db = new DatabaseSync('D:/cx/state_5.sqlite', { readOnly: true, timeout: 2000 })
   try {
     const columns = db.prepare('PRAGMA table_info(threads)').all().map(a => [a.name, a.type])

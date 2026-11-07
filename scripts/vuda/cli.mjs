@@ -44,11 +44,11 @@ if (mode === 't0529') {
   } catch (error) { console.error(JSON.stringify({ error: error.code || 'T0529_FAILED' })); process.exitCode = 1 }
   process.exit(process.exitCode || 0)
 }
-if (mode === 'root-decision' || mode === 'root-resume') {
+if (mode === 'root-decision' || mode === 'root-resume' || mode === 'root-reconnect') {
   try {
     const { runRootDecision } = await import('./root-decision.mjs')
-    const { ROOT_RESUME } = await import('../../agents/scripts/vuda-root-decision-policy.mjs')
-    console.log(JSON.stringify(await runRootDecision({ words, now, ...(mode === 'root-resume' ? { profile: ROOT_RESUME } : {}) })))
+    const { ROOT_RESUME, ROOT_RECONNECT } = await import('../../agents/scripts/vuda-root-decision-policy.mjs')
+    console.log(JSON.stringify(await runRootDecision({ words, now, ...(mode === 'root-resume' ? { profile: ROOT_RESUME } : mode === 'root-reconnect' ? { profile: ROOT_RECONNECT } : {}) })))
   } catch (error) { console.error(JSON.stringify({ error: error.code || 'ROOT_DECISION_FAILED' })); process.exitCode = 1 }
   process.exit(process.exitCode || 0)
 }
