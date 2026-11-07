@@ -1,6 +1,79 @@
 <!-- docs/VUDA.md -->
 # VUDA local delegate
 
+## 기존 IDE Root 재연결 — 공식 결속 복원 및 한정 정책 승인안 (2026-11-08)
+
+사용자의 자동 복구 지시에 따라 현재 프로세스·IDE 로그·Codex 저장 메타데이터를 대조했다. 기존 Root는 새 호스트에서 이미 재개돼 있었다. `Code/logs/20261107T234728/window1/exthost/openai.chatgpt/Codex.log`의 `2026-11-07 23:49:07.937`(KST)에는 동일 UUID의 `maybe_resume_success`, `assignedStreamRole=owner`, `vmEvent=thread_resumed`가 있으며, `2026-11-08 00:21:44.546`에는 같은 owner 스트림의 활성 이벤트가 있다. window1 extension host PID 4232의 Codex app-server 자식은 PID 16980, 생성 시각 `/Date(1794062855045)/`이다. 프로세스 부재였던 것은 이전 등록 PID 2376이며 세션 전체 부재와 구분한다. 따라서 새 Root/서버 생성·CLI 중복 resume·다른 프로젝트 연결은 수행하지 않았다.
+
+공식 `vfc owner bind-session independent-review --agent codex --session 01a1720c-2ed2-70f3-abc2-d4b149c0fbee --session-id 01a1720c-2ed2-70f3-abc2-d4b149c0fbee --pid 16980 --by vuda`가 성공했다. 결속 시각은 UTC `2026-11-07T15:40:31.428Z`(KST 11월 8일 00:40:31.428). 기존 owner·UUID를 유지하고 PID 2376의 이전 결속은 공식 session_history에 보존됐다. member가 구별되는 기존 Subagent/owner 결속·TASK·Git writer는 바꾸지 않았다.
+
+원래 rollout은 UUID/VS Code 출처/`D:/workspace/Vocaflow`/`design/replica-first`를 확인하는 과거 기록이다. 현재 저장 메타데이터는 기존 수용 작업의 `D:/workspace/Vocaflow-main-serving`, `history_mode=paginated`, `cli_version=0.162.0-alpha.17.2`, `source=vscode`, `archived=0`이다. 원래 worktree의 진행 중 Git 충돌·미커밋 파일은 보존했고 reset/clean/merge abort/checkout/병합을 실행하지 않았다. Root의 세션 로드·스트림 활성은 제품 착수나 RUNNING 증거가 아니다.
+
+현재 VUDA 검사는 기존 승인에서 PID 2376·그 프로세스 생성 시각을 하드코딩해 검증한다(`scripts/vuda/dl0294.mjs: verifyIdeIdentity`). VFC 공식 재결속 후 실제 재검사는 `LEAD_BINDING_CHANGED` 대신 `IDE_IDENTITY_MISMATCH`에 차단됐다. 종료된 manifest/위임을 재활성화하거나 직접 CLI로 이 보호를 우회하지 않았다. Root 메시지·유료 API·제품 착수는 이번 복구 과정에서 모두 0건이다.
+
+아래는 **새 실행 위임이 아닌, 이미 요청된 R0 질의 1건을 현재 검증된 호스트에 결속하기 위한 한정 관리형 정책 승인안**이다. PR_AUTOMATION_POLICY §1은 관리형 보안 정책 변경에 정확한 범위의 명시 승인을 요구한다. 기존 사용자 지시가 이 추가 승인 경계를 명시했으므로 현재 PENDING으로 유지한다. 승인 이후에만 기존 신원 검사/고정 profile의 최소 호환 보완·독립 보안 검토·코드 및 정규 경로 해시·관련 회귀·정식 guard 검증을 수행하고, 모두 통과할 때 새 manifest로 1회 전송한다. 이전 정책·위임의 원문과 digest는 변경하지 않는다. PID·생성 시각·프로젝트·계약 불일치 시 전송하지 않고, 승인 후 4시간 만료 또는 한 번 전송 후 추가 전송을 금지한다. 종료 시 새 위임을 철회하고 새 manifest도 비활성화한다.
+
+계약 digest: `dd3833d1028c2036b7752884d593a146e208908831a4a28955d7cda1054b3a2c`. 메시지 SHA-256: `8b1bfb754bdd481b7dc8ceae69428ea141c89a175f6ccbd2ef5c1e67168ae5a7`. 이 기록만으로 정책·위임을 활성화하지 않는다.
+
+```json
+{
+  "version": "VUDA_EXISTING_IDE_ROOT_RECONNECT_V1",
+  "status": "PENDING_MANAGED_POLICY_APPROVAL",
+  "requestId": "c7dacb0e-4850-453c-894a-35875c338a76",
+  "messageSha256": "8b1bfb754bdd481b7dc8ceae69428ea141c89a175f6ccbd2ef5c1e67168ae5a7",
+  "principal": "local:kille",
+  "owner": "independent-review",
+  "root": "01a1720c-2ed2-70f3-abc2-d4b149c0fbee",
+  "codeHome": "D:/cx",
+  "hostPid": 16980,
+  "hostParentPid": 4232,
+  "hostCreatedAt": "/Date(1794062855045)/",
+  "hostExecutable": "C:/Users/kille/.vscode/extensions/openai.chatgpt-26.1007.21434-win32-x64/bin/windows-x86_64/codex.exe",
+  "hostMode": "app-server",
+  "threadVersion": "0.162.0-alpha.17.2",
+  "threadSource": "vscode",
+  "threadHistory": "paginated",
+  "currentThreadWorkspace": "D:/workspace/Vocaflow-main-serving",
+  "originalWorkspacePreserved": "D:/workspace/Vocaflow",
+  "officialBindingAt": "2026-11-07T15:40:31.428Z",
+  "baselineMain": "ebfdc22a52e178f8a38b816b659a1de5e2135e27",
+  "durationHoursFromApproval": 4,
+  "rootMessages": 1,
+  "resends": 0,
+  "childMessages": 0,
+  "paidApiCalls": 0,
+  "stateKey": "rootReconnect20261108",
+  "manifest": "agents/policies/vuda-root-reconnect.json",
+  "scope": "ONE_READ_ONLY_R0_WORK_PACKAGE_DECISION_AND_RECEIPT_COLLECTION",
+  "policyChange": "Add one exact new host/request profile to the existing IDE identity and fixed Root executor; preserve all previous profiles and disabled manifests. Audit all transitive code hashes and canonical paths before activation. No general PID trust or path allowance.",
+  "writes": [
+    "new rootReconnect20261108 grant only",
+    "commands[c7dacb0e-4850-453c-894a-35875c338a76] and existing VUDA atomic-store lock/temporary file only"
+  ],
+  "gate": "Explicit exact approval; existing PID/UUID/project/VFC binding; independent security review; audited code and canonical-path hashes; relevant regressions; formal managed guard validation; exact message hash; one reservation before I/O",
+  "forbidden": [
+    "old grant or manifest reactivation",
+    "new or duplicate Root/Lead/Child sessions, servers or forced resume",
+    "owner/TASK/worktree/Git-writer changes",
+    "product implementation, tests or integration",
+    "DB/Auth/rights/security privilege changes, deletion or deployment",
+    "paid API calls, remote Git and PC startup changes",
+    "automatic resend or follow-up Agent messages"
+  ]
+}
+```
+
+```text
+Request ID: c7dacb0e-4850-453c-894a-35875c338a76
+Recipient: existing Vocaflow Root 01a1720c-2ed2-70f3-abc2-d4b149c0fbee / independent-review.
+기존 Vocaflow 최종 목표와 최신 VFC·Git·수용 증거를 기준으로, 중등 일반 독해 R0의 실제 종단 학습 여정에서 아직 충족되지 않은 실행 구간을 확정하세요.
+기존 T-0192 구현 및 T-0005 차단 상태를 재사용하고, 중복 구현 없이 기존 TASK·Owner·세션·worktree·수정 파일 범위·수용 기준·검증 조건·필수 승인을 명시하세요.
+실제 구현 가능한 첫 Work Package와 독립 병렬 작업 후보를 확정하고, 기존 공식 실행자에게 연결하기 위해 필요한 실행 조건을 보고하세요.
+기존 학습성과 구현·격리 검증과 실제 일반 독해 R0 수용을 구분하세요. T-0529/T-0530의 구현·수용·main 통합, T-0051 HOLD와 T-0020 잔여 Claude-only 계약을 보존하세요. 원래 D:/workspace/Vocaflow의 design/replica-first에는 미해결 Git 작업이 있으므로 변경하거나 정리하지 마세요.
+이번 메시지는 읽기 전용 판단과 응답만 승인합니다. 제품 구현·QA·브라우저·Git/VFC/owner/세션 변경·DB/Auth·권리·삭제·배포·추가 Agent 연락·유료 API 호출을 하지 마세요. 실행 불가 또는 미확정 사항은 UNKNOWN과 정확한 조건으로 구분하고 새 TASK·실행자를 추정하지 마세요.
+Return JSON ACK {"request_id":"c7dacb0e-4850-453c-894a-35875c338a76","lead_uuid":"01a1720c-2ed2-70f3-abc2-d4b149c0fbee","status":"ACK"}, then JSON RESULT with the same IDs, status:"RESULT", summary <=2000 UTF-16 units, facts:[{task_id,status,commit}], unknown:[], evidence_origin and evidence_refs (source, SHA, observation time). TASK facts require actual TASK IDs and one SHA or null each. If no TASK exists, use facts:[] and explain absence separately; never use task_id:null. Include work_package and parallel_candidates with exact unmet behavior, reuse evidence, existing TASK/owner/session/workspace/files, authority, acceptance and blockers. A proposal is not an execution grant.
+```
+
 ## 후속 판단과 전송 권한의 분리 (2026-11-08)
 
 기존 `followup.mjs`에 읽기 전용 다음 행동 판단을 연결했다. 기존 GPT 수용 결과가 있어야 하는 4A 계획은 유지하고, 별도로 정본 목표·R0 수용 기준·VFC 목표 상태·TASK·Git·기존 구현 완료 기록에서 다음 준비 후보를 도출한다. Root 부재나 전송 위임 종료는 이 분석의 중단 조건이 아니다. 로컬 chat의 “Root가 없어도 다음 업무를 판단해줘”, 기존 Root 수집기의 응답 저장 이후 처리, RESULT/BLOCKER/REPORT 알림·업무 패키지 결과가 같은 판단 경로를 사용한다. 규칙 기반 준비이며 GPT가 새로 판단한 결과로 기록하지 않는다.
