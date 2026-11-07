@@ -1,6 +1,201 @@
 <!-- docs/VUDA.md -->
 # VUDA local delegate
 
+## T-0529 final integration prerequisite approval (2026-11-07)
+
+PENDING_NOT_AUTHORIZED. No source edits, new task, messages or integration have executed. Only this documentation proposal is written.
+
+Main 647ca7328 reproduces TS2741 at 318:9 and TS2345 at 383:52,384:52,385:49. Next types/global.d.ts:21-22 requires NODE_ENV; four offline test objects omit it. Existing seven offline tests pass. In-memory-only four-site correction gives zero diagnostics for tsconfig.json (3570 files) and tsconfig.scripts.json (57 files). Actual source remains unchanged. Raw source SHA-256: 1d9c9d98865fe3e4fcdf38cacd41a04a4e59bb63463c25e42041cc2a5aa879e6.
+
+T0193 originally owns the file under r0-learning-journey; that owner has no currently demonstrated live producer. The later T0195 fixture additions are security-preflight tests; original T0195 task scope does not grant this VUDA session a general file-edit permission. No active VFC implementation or writer was found. The proposed supplemental allocation uses the already available Root/Child without rewriting those original owners.
+
+A main-only fixture fix cannot unblock the original central command: local-integrate.mjs reads the task branch, and localgate.mjs requires its exact HEAD equal immutable verified_commit 775ee4f0c. There is no completed-task reopening/reverify path that preserves that original acceptance. Therefore one supplemental integration-prerequisite task is proposed instead of changing gates, silently changing VFC JSON, or duplicating the product. Its only new code is the fixture correction; its combined commit retains 775ee4f0c as an ancestor. T0529 COMPLETED/run1 and all original evidence stay untouched.
+
+Exact proposed four-site correction (test objects only):
+
+```diff
+ const env: NodeJS.ProcessEnv = {
++  NODE_ENV: 'test',
+-getPlaywrightWebServerConfig(offlineArgs, {})
++getPlaywrightWebServerConfig(offlineArgs, { NODE_ENV: 'test' })
+-getPlaywrightWebServerConfig(offlineArgs, { PLAYWRIGHT_BASE_URL: 'http://127.0.0.1:3000' })
++getPlaywrightWebServerConfig(offlineArgs, { NODE_ENV: 'test', PLAYWRIGHT_BASE_URL: 'http://127.0.0.1:3000' })
+-getPlaywrightWebServerConfig(liveArgs, {})
++getPlaywrightWebServerConfig(liveArgs, { NODE_ENV: 'test' })
+```
+
+Official addTask validates this spec against a cloned in-memory state; real VFC canonical files remain unchanged. T-0530 is proposed, not reserved/registered. approval_required=false only denotes no DB/secret/deployment approval kind; it never waives this pending user scope approval.
+
+```json
+{
+  "task_id": "T-0530",
+  "goal_id": "VG-L3-A1-01",
+  "title": "T0529 integration prerequisite: offline environment fixture typing",
+  "description": "Add NODE_ENV=test to exactly four existing offline environment object sites. Reuse accepted T0529 implementation byte-for-byte and obtain a separately verified combined integration commit. Explicit approval required before registration or execution.",
+  "priority": "P0",
+  "complexity": "simple",
+  "owner_id": "admin-restructure-20261019",
+  "worktree": "d:/workspace/vocaflow-admin-restructure-20261019",
+  "branch": "fix/t0529-integration-type-fixture-20261107",
+  "base_commit": "775ee4f0c6af832cabb8af08baf84aec2548a2c7",
+  "allowed_paths": [
+    "apps/web/src/components/csat/diagnosis/map/ManagedLearningMap.tsx",
+    "apps/web/src/lib/csat/map/management/__tests__/learner-boundary.test.tsx",
+    "apps/web/src/components/csat/diagnosis/map/__tests__/managed-learning-map-selection.test.tsx",
+    "apps/web/tests/e2e/scriptquiz-evidence.dev.spec.ts"
+  ],
+  "forbidden_paths": [
+    "supabase/**",
+    "**/*.sql",
+    "**/.env*",
+    ".github/**",
+    "**/package.json",
+    "**/pnpm-lock.yaml",
+    "goals/**",
+    "agents/**",
+    "scripts/**"
+  ],
+  "db_scope": {
+    "mode": "none",
+    "targets": []
+  },
+  "approval_required": false,
+  "approval_kinds": [],
+  "depends_on": [
+    "T-0529"
+  ],
+  "criterion_claims": [
+    {
+      "criterion_id": "VG-L3-A1-01-AC1",
+      "claim": "partial"
+    }
+  ],
+  "ui_impact": [
+    "interaction",
+    "navigation",
+    "visual"
+  ],
+  "ui_acceptance": [
+    "Read failure is distinguishable from no records in task labels and selected-task details; the existing error notice remains.",
+    "An explicit retry is keyboard accessible and preserves selected TASK, map_task/map_av, return URL and current browsing context.",
+    "Successful reread shows the returned state without inventing completion or changing established learning judgement.",
+    "At PC widths 1280 and 1440 the actual component, retry, focus, error/loading/empty/success states and relevant visual regression meet the existing UI gate; unrun checks are never PASS."
+  ],
+  "acceptance": [
+    "New code diff is only NODE_ENV=test in four existing test environment objects. No production behavior, validator, config, type weakening or live approval changes.",
+    "Preserve all three accepted T0529 product-file blobs, its original branch, COMPLETED run1, verified SHA and evidence. No completed TASK reopening or silent owner change.",
+    "Actual combined commit passes full web and scripts typecheck, changed-file lint and seven existing T0195 offline cases, with no app/Auth/DB calls.",
+    "Reuse existing 17-test/UI evidence honestly only with explicit source/environment equivalence. Keep mandatory UI gates; run the existing isolated component checks at most once only if mandatory reuse is not accepted. Central mandatory related checks remain enabled.",
+    "Existing Root independently reviews the narrow fixture diff, actual combined-commit evidence and byte-identical accepted product source before supplemental task completion.",
+    "Unchanged central local-integrate --task T-0530 passes and main single-writer integration succeeds. Confirm both original product and combined commits are main ancestors, preserving the old T0529 completion and failed integration artifact.",
+    "Preserve T0193/T0195 original ownership and live/security contracts, T0051 HOLD and T0020 remaining Claude scope. Assess next work without creating or executing it."
+  ],
+  "impact": {
+    "kind": "platform",
+    "parent_goal_id": "VG-L3-A1-01",
+    "acceptance_ids": [
+      "VG-L3-A1-01-AC1"
+    ],
+    "current_gap": "Four ProcessEnv fixture errors reproduce on main. Immutable completed T0529 verified SHA cannot include the prerequisite fix; central integration requires exact branch HEAD equality.",
+    "expected_impact": "prerequisite",
+    "dependency_type": "prerequisite",
+    "unblocks": "T-0529 local Git integration; VG-L3-A1-01-AC1 evidence availability",
+    "evidence_required": [
+      "main-baseline-diagnostics",
+      "four-site-only-fixture-diff",
+      "full-combined-typecheck",
+      "seven-offline-tests",
+      "product-blob-equality",
+      "independent-review",
+      "central-integration",
+      "main-ancestry"
+    ],
+    "next_dependency": null,
+    "out_of_scope": [
+      "New product implementation",
+      "Live application/Auth/DB/external calls",
+      "Central gate or VFC schema changes",
+      "Other source files"
+    ]
+  },
+  "duplicate_reason": "Different existing offline fixture defect and separate combined integration SHA. Accepted T0529 implementation is reused unchanged, not reimplemented.",
+  "source": "USER-APPROVAL-PACKAGE:d3c6e0ff-a7cb-4ee0-aa50-321d07000767"
+}
+```
+
+```json
+{
+  "status": "PENDING_NOT_AUTHORIZED",
+  "packageId": "d3c6e0ff-a7cb-4ee0-aa50-321d07000767",
+  "requestId": "2942c9e7-d238-4cda-a667-552ad5d21ed3",
+  "taskId": "T-0530",
+  "taskSpecDigest": "90273bf309b529b8a504477ca7e5d0b358621a8a1b8b50ef191bb46c69c7f1f6",
+  "baseMain": "647ca7328446a6bb612fd5c8e6c9ead0797e3878",
+  "originalTask": "T-0529",
+  "originalProductCommit": "775ee4f0c6af832cabb8af08baf84aec2548a2c7",
+  "preserveOriginalCompletion": true,
+  "root": {
+    "owner": "independent-review",
+    "session": "01a1720c-2ed2-70f3-abc2-d4b149c0fbee"
+  },
+  "producer": {
+    "owner": "admin-restructure-20261019",
+    "session": "01a1ac50-c61d-7353-95d0-2dcf78a115bf"
+  },
+  "workspace": "d:/workspace/vocaflow-admin-restructure-20261019",
+  "branch": "fix/t0529-integration-type-fixture-20261107",
+  "onlyNewSourceFile": "apps/web/tests/e2e/scriptquiz-evidence.dev.spec.ts",
+  "sourceSha256": "1d9c9d98865fe3e4fcdf38cacd41a04a4e59bb63463c25e42041cc2a5aa879e6",
+  "supplementalAllocation": "Only four offline fixture environment objects; preserve original T0193/T0195 owners and security/live contracts.",
+  "limits": {
+    "hoursFromExplicitApproval": 4,
+    "rootMessages": 1,
+    "existingChildInstructions": 1,
+    "resends": 0,
+    "correctionRounds": 1,
+    "gptApiCalls": 0,
+    "gptBudgetUsd": 0
+  },
+  "messageSha256": "38eb08899211ad3f758c7b8652ad7c2c9e1ee4dd6fba906dc9879a71f9fa9c2d",
+  "deliveryPolicy": {
+    "state": "C:/Users/kille/.vocaflow/vuda/state.json",
+    "newScopeOnly": true,
+    "conditions": [
+      "Independent security review",
+      "Exact canonical paths and audited code hashes",
+      "Affected security regressions",
+      "Formal guard validation"
+    ],
+    "generalProtectionRelaxation": false,
+    "reactivateClosedScopes": false
+  },
+  "noCentralPolicyOrVfcSchemaChanges": true,
+  "excluded": [
+    "T0529 product implementation changes",
+    "Original completed-state/evidence overwrite",
+    "Other source files",
+    "New owner/agent/session/worktree",
+    "Live application/Auth/DB/external calls",
+    "Paid APIs",
+    "Remote/deployment",
+    "Automatic next TASK"
+  ]
+}
+```
+
+```text
+VUDA final T0529 integration prerequisite package d3c6e0ff-a7cb-4ee0-aa50-321d07000767. Request ID 2942c9e7-d238-4cda-a667-552ad5d21ed3. Recipient existing Root 01a1720c-2ed2-70f3-abc2-d4b149c0fbee only. Execute only after explicit approval of the frozen docs/VUDA.md contract and taskSpec digest 90273bf309b529b8a504477ca7e5d0b358621a8a1b8b50ef191bb46c69c7f1f6. No closed grant is reactivated.
+Register exact T-0530 only if unused with no equivalent work. Reuse existing admin-restructure-20261019 / 01a1ac50-c61d-7353-95d0-2dcf78a115bf and owned workspace d:/workspace/vocaflow-admin-restructure-20261019. Create only fix/t0529-integration-type-fixture-20261107 from accepted 775ee4f0c6af832cabb8af08baf84aec2548a2c7. Preserve original T0529 branch, COMPLETED/run1/verified SHA/evidence. Record the approved one-off supplemental offline-fixture allocation without changing T0193/T0195 owners or live-run authority. Check exact identity, locks and contracts before edits.
+Only add NODE_ENV:'test' to the existing env object at original line318 and three getPlaywrightWebServerConfig argument objects at original lines383-385 of apps/web/tests/e2e/scriptquiz-evidence.dev.spec.ts. All three accepted T0529 product blobs must remain identical. Do not modify playwright.config.ts, Next/Node types, tsconfig, validators, production env, SQL or integration gate code. No any, ts-ignore or exclusions.
+Reuse existing evidence honestly with source/environment equality and original-run references, never relabel old execution as new. Keep all mandatory gates. If an existing mandatory UI gate cannot accept reuse, run the same isolated component checks once only. Execute actual combined web/scripts typecheck, changed-file lint and seven T0195 offline cases. No live application, Auth, DB or external calls. Isolated component Chromium is permitted only for a mandatory gate that cannot accept source-equivalent reuse. Existing Root independently reviews actual narrow diff and same-commit evidence, then official T0530 completion and unchanged central local-integrate --task T-0530. Confirm original 775ee4f0c and combined commit in main; link the new integration artifact to old T0529 without overwriting its completion or old failure. Assess next work only.
+Limits approval+4h; VUDA-to-Root max1, Root-to-existing-child max1 work instruction, no resend, at most one in-scope correction/recheck round, GPT API0/$0. No new owner/agent/session/worktree, forced resume/rebind, deployment or remote Git. Stop on identity/owner/workspace/lock/contract/hash conflict, ID collision, denied policy, unexpected source/data effects or failed mandatory gate. Return ACK and RESULT with this ID and Root UUID, summary<=2000 UTF-16 units, facts/unknown arrays, evidence_origin/evidence_refs and one SHA per commit field. Include actual task/producer ACK/start, correction, checks, independent verdict, VFC records, central integration and main ancestry or precise blocker.
+```
+
+Contract digest (JSON.stringify): `6bbf2a78019e16a2325194b8cfdfcdcc184f81121ab7ce36f92e5abe2638bc13`. Task spec digest: `90273bf309b529b8a504477ca7e5d0b358621a8a1b8b50ef191bb46c69c7f1f6`. Message SHA-256 (LF): `38eb08899211ad3f758c7b8652ad7c2c9e1ee4dd6fba906dc9879a71f9fa9c2d`.
+
+After explicit approval: reviewed new exact delivery scope only; no old exception revival. Existing Root hands the bounded package to the same Child, freezes/independently accepts actual combined commit, uses unchanged central integration and verifies both SHAs in main. Preserve mandatory review/UI/Git gates. A real remaining blocker stops that step; no speculative completion. The prior full E2E remains PARTIAL until actual integration.
+
+
 ## T-0529 승인 실행 기록 (2026-11-07)
 
 ### 최종 결과: 구현·독립 수용 PASS / main 통합 BLOCKED
