@@ -48,3 +48,11 @@ MATCH 167 · DB_ONLY_SHIFTED 333 · MAIN_ONLY_SHIFTED 318 · NAME_DIFF 1 · DB_O
 3. **브랜치 전용 5건 정리** — chapter_quiz 2건은 main 의 `20261103135034_t0195_chapter_quiz_submit_grade_r4`·`20261105012545_t0195_revoke_legacy_chapter_quiz_rpc`(적용됨)로 대체됐는지 확인 후 폐기 결정 · `funnel_allow_csat_workspace` 는 현재 funnel CHECK 와 대조 · `_pending` 2건은 소유 작업의 승인 흐름으로.
 4. **DB_ONLY 의 기능 브랜치 24건** — 해당 브랜치 병합 시 버전을 DB 와 같게 유지(재번호 금지).
 5. 재발 방지는 별도 결정: MCP 적용 직후 같은 이름 파일을 main 에 커밋 · 8+6자리 신규 파일명 금지 검사.
+
+### 적용 기록 — 1단계 이력 정합 13건 (2026-11-08, 사용자 대화 승인)
+
+- SQL SHA-256 `98d531a87219eff4adc96969b393c80d6f5b43e68bca6d888696ded58edf12c0` · MCP `execute_sql`(이력 표 DML — `apply_migration` 은 자기 이력 행을 더 만들어 쓰지 않음) · `created_by='repair-T0002-20261108'`.
+- 대상: `20260518120000` wikibooks_activation · `20260710180000` · `20260710200000` · `20260712120000` · `20260712140000` · `20260712150000` · `20260713100500` · `20260722180000` · `20260808120000`~`20260808200000` comic 5건. 각 파일이 만드는 객체 29개 존재를 적용 전 확인(함수는 존재만, 본문 동일성 미대조).
+- 전후: 이력 755 → 768 · 대상 버전 0 → 13 · 스키마 무변경.
+- 복구(별도 삭제 승인 필요): `delete from supabase_migrations.schema_migrations where created_by = 'repair-T0002-20261108';` SHA-256 `9871854290724d1c8900348b7c97e6d6829d2daf869b816314098783f8475222`.
+- 남은 14건: 8+6자리 2 · 버전 중복 8(2단계 재번호 뒤) · 객체로 증명 불가 4(`republish_library_books_with_p1_p4` · `surface_variants_derivational_suffixes` · `comic_gen_models_run_envs` · `csat_items_public_hide_stem`).
