@@ -62,8 +62,11 @@
 | T-0195 앱 RPC 계약 | **TECH_DONE**, 검증 커밋 `72e6e9454b8887de1fac4aaef95e5244be8192b1` main 조상 | `24fda4e65a69cec54a751fd5df6cc07c672f28fff0ecc98d05d5bc48b2e84d55` |
 | T-0527/0528 평가 중복 방지·저장 상태 UI | **TECH_DONE**, `74f242d5da1f3d66cd84db155cb45eb29bc3c436`, `4b71d692fe8f8a0dd1dc6a57e654425441f6b180` main 조상 | 각각 `61c2b4340056b2b91238dd4108227b642c67436d0c05fcc0bce44cd137684cf3`, `b10e84335488fb5578888f0086c51c147ae38304bfa0da6b7371148b33468c71` |
 | T-0529/0530 조회 복구·통합 보정 | **TECH_DONE**, `775ee4f0c6af832cabb8af08baf84aec2548a2c7`, `0ea352257221937c2afc60a8a9b95dc8b0582f18` main 조상 | 각각 `3d64f3a2b9300b8760a82ae87f4612dc81cd03af84a22a23a40db6608ea27dfb`, `98ce19dde43504e801ec450eb26afb52daa5e38294d5389c42f17ceb4fdd1975` |
+| 기존 R5 체험 기록 계정 분리·해제·재조회 | **TECH_DONE**, 당시 소스 `25c98629ee770505ce201091225dba0e92b23e5c`의 대표 체험 연결 계약에 한정 | `.vfc-runs/r0-trial-link-remaining-25c9862-20261105-r4/acceptance.r5-profile.json`, SHA `bde4ae83fdcfcb574b3357a55a8ea01419df5f080bbc97acfb11789d8d6c69b1`의 PASS_TECHNICAL_ACCEPTANCE_REPRESENTATIVE_TRIAL_LINK_ONLY 보존 |
 
 위는 VFC COMPLETED와 리뷰 원본 해시·Git 조상을 2026-11-09 읽기 전용으로 확인한 **해당 계약 범위**다. 현재 DB·브라우저·전체 서비스 성공을 재관측한 것이 아니다. 실제 검증을 반복하지 않았다. 리뷰 경로는 중앙 TASK_QUEUE의 각 `review_record`를 따른다.
+
+R5 체험 연결 수용과 과거 어휘 복습 후 DB 대조(`reading-reentry-qa-20261104-r5-root/after-review.json`, SHA `38852a3a218463401bbad850cac407860226df84240470661b30a2fa5f119dfe`)도 삭제하거나 미실행으로 정정하지 않는다. B01은 현재 필수 경로에 대한 증거 결속의 부족이며, 과거에 실제 저장이 한 번도 없었다는 주장이 아니다. 기존 유효한 세부 단계가 확인되면 해당 부분을 재사용하고 다시 실행하지 않는다.
 
 T-0192 COMPLETED/기존 APPROVE와 승인 커밋 `cedd62c7eb636072546607255113f61e6b263884` main 포함을 보존한다. 리뷰의 CRLF SHA `6827cc95f0f0b058d27f8a9e8bbf43f59e0acfea91bc8c8fc8b74a0bce7f8c11`, LF SHA `f859a7501d546ddb455d9912e46315e769b91980bc205684f4858ea2b0977462`는 원장과 줄바꿈 차이임을 확인했다. 원본 수정·새 테스트·실제 저장 성공 주장은 없다.
 
