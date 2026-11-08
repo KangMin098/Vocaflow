@@ -91,6 +91,26 @@ describe('DifficultWordRecall first paint inside CompletionState', () => {
     expect(recordScore.mock.calls[0][0].metadata.difficultCount).toBe(1)
     expect(RECALL_DRAFT_MAX).toBe(60)
   })
+
+  it('lets the learner return from the last recallable word without closing the exercise', () => {
+    const value = stats([['a', 'context', '맥락'], ['b', 'void', ''], ['c', 'retain', '간직하다']])
+    render(value)
+    recallSeed.held = { ...recallSeed.initial!, activeId: 'c', triggerId: 'a', draft: '', revealed: false }
+    const html = render(value)
+    expect(html).toContain('2/2')
+    expect(html).toMatch(/<button[^>]*min-h-\[44px\][^>]*>이전 단어<\/button>/)
+    expect(html).not.toContain('다음 단어')
+    expect(html).toContain('목록으로 돌아가기')
+    expect(html).not.toContain('difficult-recall-compare')
+  })
+
+  it('does not offer a previous word at the start, including a single-word exercise', () => {
+    recallSeed.revealed = false
+    const html = render(stats([['a', 'context', '맥락']]))
+    expect(html).toContain('1/1')
+    expect(html).not.toContain('이전 단어')
+    expect(html).not.toContain('다음 단어')
+  })
 })
 
 describe('DifficultWordRecall meaning comparison to existing card context', () => {

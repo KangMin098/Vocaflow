@@ -110,9 +110,9 @@ export function DifficultWordRecall({ stats, lookupHref }: DifficultWordRecallPr
       return { ...prev, activeId: null, draft: '', revealed: false }
     })
   }
-  const next = () => {
-    const following = recallable[activeIndex + 1]
-    if (!following) return
+  const move = (direction: -1 | 1) => {
+    const following = recallable[activeIndex + direction]
+    if (!following || current.activeId === null) return
     const expected = current.activeId
     owned((prev) => {
       if (prev.activeId !== expected) return prev
@@ -194,8 +194,13 @@ export function DifficultWordRecall({ stats, lookupHref }: DifficultWordRecallPr
           <button type="button" onClick={toggleReveal} aria-expanded={current.revealed} className={SECONDARY_BUTTON}>
             {current.revealed ? '뜻 다시 가리기' : '뜻 확인하고 비교'}
           </button>
+          {activeIndex > 0 && (
+            <button type="button" onClick={() => move(-1)} className={SECONDARY_BUTTON}>
+              이전 단어
+            </button>
+          )}
           {!isLast && (
-            <button type="button" onClick={next} className={SECONDARY_BUTTON}>
+            <button type="button" onClick={() => move(1)} className={SECONDARY_BUTTON}>
               다음 단어
             </button>
           )}
