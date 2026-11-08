@@ -1,4 +1,5 @@
 # CHANGELOG
+- docs(product): freeze nine required learning journeys and finite completion states; preserve accepted work, stop optional expansion and repeated QA, and retain Auth/DB, rights and release gates.
 - feat(flashcard): 어려웠던 단어 회상에서 이전 단어로 돌아가 다시 비교하고, 이동 시 초안·공개 상태와 입력 초점을 초기화한다. 채점·저장·복습 일정은 유지한다.
 - chore(dev): remove the retired user-delegate runtime, adapters, tests and temporary guard exceptions; preserve product code, records and shared protections.
 - fix(vuda): continue canonical next-work preparation without Root connectivity or a send grant; preserve response defects, idle state and existing execution gates.
