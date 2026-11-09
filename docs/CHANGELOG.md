@@ -1,4 +1,7 @@
 # CHANGELOG
+- fix(story): 단위 완료 성공 시에만 /library/stories 레이아웃을 재검증하고, 독서 세션이 위치 기록 성공값(lastUnitIndex)을 스냅샷에 담아 「마지막으로 연 단위」·「이어 읽기」 목적지를 라우터 캐시 값 대신 계산한다.
+- fix(text): text/[id] 레이아웃의 글(article) 경로 조회 오류(마커·글 메타·글 단어장·shared_words·v_level)를 「없음」으로 접지 않고 「글 정보를 불러오지 못했어요 · 다시 열기」 안내를 그린다(본문은 그대로).
+- fix(vocab): 단어장 담기의 부분 성공(구독 upsert 뒤 단어 적재 실패)을 「구독 안 됨」으로 말하지 않고 subscribed 표지와 「다시 담기」(멱등 재호출)로 단어 담기만 다시 하며, 공용 단어장의 프로필·추천 RPC 조회 실패를 「미진단·추천 없음」으로 접지 않는다.
 - fix(story): 독서 화면의 로그인 확인이 끝나지 않을 때(브라우저 세션 읽기 거부·미응답) 「다시 확인」 단추로 같은 경계 규칙을 다시 돌린다(자동 same 승격 없음).
 - fix(game): 아케이드 기록의 세트 단어 lazy 승격이 shared_words 조회·vocabularies 담기 실패를 「내 단어 아님」으로 확정하지 않고 저장 미확인(ok:false)으로 돌려 다음 기록 때 다시 담으며, UNIQUE 경합은 기존 내 행을 읽어 이어 간다.
 - fix(vocab): 단어장 담기(subscribeSet)의 다섯 실패 경로가 DB 오류 원문 대신 기존 humanDbError 문구를 토스트에 보인다.
