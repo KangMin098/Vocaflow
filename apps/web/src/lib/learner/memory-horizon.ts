@@ -334,6 +334,8 @@ async function fetchReach(
     ),
   )
 
+  // 조회 실패를 「순위 아는 단어 없음」으로 접으면 카드가 조용히 사라진다 — 실패는 실패로 낸다
+  if (results.some((r) => r.error)) return { ...empty, failed: true }
   const ranks: number[] = []
   for (const { data } of results) {
     for (const r of (data ?? []) as Array<{ frequency_rank: number | null }>) {

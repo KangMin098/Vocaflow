@@ -168,4 +168,10 @@ describe('LexicalReach — 순위를 아는 단어가 없을 때', () => {
     const empty: Reach = { bands: [], ranked: 0, medianRank: null }
     expect(renderToString(<LexicalReach reach={empty} />)).toBe('')
   })
+  it('순위 조회 실패는 사라지지 않고 실패라고 말한다', () => {
+    const failed: Reach = { bands: [], ranked: 0, medianRank: null, failed: true }
+    const html = renderToString(<LexicalReach reach={failed} />)
+    expect(html).toContain('data-testid="lexical-reach-failed"')
+    expect(html).toContain('불러오지 못했어요')
+  })
 })

@@ -75,9 +75,10 @@ export default async function DashboardPage() {
   //    (실측 2026-09-06: 마지막 줄 `RecentActivity` 가 `useHubData()` 를 부르는 바람에
   //     이미 서버 컴포넌트인 이 페이지가 브라우저 데이터 요청 10건을 냈다.
   //     자세한 경위는 `lib/learner/recent-activity-query.ts` 머리주석.)
-  const [overviewResult, horizon, recent] = await Promise.all([
+  const [overviewResult, horizonResult, recent] = await Promise.all([
     fetchManageOverviewResult(),
-    fetchMemoryHorizon(),
+    // 회고 조회 실패(pagedSelect 가 던진다)가 화면 전체를 오류 경계로 넘기면 이미 읽은 학습 관리까지 잃는다 — 이 구획만 실패로 표시한다
+    fetchMemoryHorizon().catch(() => 'failed' as const),
     fetchRecentActivity(),
   ])
 
@@ -108,6 +109,9 @@ export default async function DashboardPage() {
   }
 
   const overview = overviewResult.overview
+  // 로그인이 확인됐는데 회고가 비었다(null)면 그 조회의 신원 확인이 실패한 것이다 — 「기록 없음」이 아니다
+  const horizonFailed = horizonResult === 'failed' || horizonResult === null
+  const horizon = horizonFailed ? null : horizonResult
 
   return (
     <Screen width="shelf" background="bg2" padX="md">
@@ -143,6 +147,13 @@ export default async function DashboardPage() {
             위계가 글자 크기로만 생기니 어디부터 읽어야 할지가 매번 새로 판단된다.
             그래서 상자를 더 꾸미는 대신 **판면의 구획**을 얹는다 — 번호 붙은 괘선이
             "여기서부터 다른 이야기" 를 말하고, 블록 자체는 그대로 둔다. ─────────────── */}
+
+        {horizonFailed && (
+          <div role="status" data-testid="dashboard-horizon-failed" className="mt-12 flex flex-col items-start gap-3 font-body text-[14px] text-[var(--t2)]">
+            <p className="break-keep">기억 기록을 지금 불러오지 못했어요. 기록이 없어진 게 아니에요.</p>
+            <ManageReadRetry />
+          </div>
+        )}
 
         {/* 2. 히어로 — 기억이 버티는 시간 */}
         {horizon && (
