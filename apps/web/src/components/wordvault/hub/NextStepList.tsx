@@ -11,7 +11,7 @@ import { ChevronRight, Compass } from 'lucide-react'
 import Link from 'next/link'
 
 import { Capsule, Frame } from '@/components/ui/ios'
-import type { RecommendedSetEntry } from '@/lib/wordvault/hub-query'
+import type { RecommendedSetEntry, RecommendedSetsStatus } from '@/lib/wordvault/hub-query'
 
 type RecommendationType =
   | 'primary'
@@ -42,8 +42,8 @@ const TYPE_META: Record<
 interface NextStepListProps {
   /** 서버가 이미 추린 추천 세트(최대 5). */
   sets: RecommendedSetEntry[]
-  /** 왜 비었는가 — 진단 전인지, 조회는 됐는데 결과가 없는지. 둘을 뭉치면 안내가 틀린다. */
-  status: 'ok' | 'no-diagnostic' | 'empty'
+  /** 왜 비었는가 — 진단 전인지, 조회는 됐는데 결과가 없는지, 조회 자체가 실패했는지. 셋을 뭉치면 안내가 틀린다. */
+  status: RecommendedSetsStatus
   vLevel: number | null
 }
 
@@ -68,6 +68,17 @@ export function NextStepList({ sets, status, vLevel }: NextStepListProps) {
             진단 받기
           </Link>
         </div>
+      </Frame>
+    )
+  }
+
+  if (status === 'failed') {
+    // 조회 실패 — 「없어요」가 아니다. 자동으로 다시 조회하지 않는다(허브 전체 다시 불러오기 · 다음 방문이 다시 읽는다)
+    return (
+      <Frame title="다음 한 단계">
+        <p role="status" data-testid="next-step-unavailable" className="break-keep font-body text-[13px] text-[var(--t2)]">
+          추천 단어장을 지금 불러오지 못했어요. 추천할 단어장이 없다는 뜻은 아니에요.
+        </p>
       </Frame>
     )
   }
