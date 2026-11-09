@@ -19,12 +19,16 @@ vi.mock('@/lib/srs/flush-actions', () => ({
 
 import { completeDictationSession, restoreDictationSession, saveDictationAttempt, startDictationSession } from '../persist'
 
-function client(userId: string | null, row?: Record<string, unknown>) {
+function client(userId: string | null, row?: Record<string, unknown>, upd: { data: unknown; error: unknown } = { data: [{ id: 'sess-1' }], error: null }) {
   const q = (table: string) => {
     const b = {
       insert: () => (h.writes.push(`insert:${table}`), { select: () => ({ single: async () => ({ data: { id: 'sess-1' }, error: null }) }) }),
       upsert: async () => (h.writes.push(`upsert:${table}`), { error: null }),
-      update: () => (h.writes.push(`update:${table}`), { eq: async () => ({ error: null }) }),
+      update: () => {
+        h.writes.push(`update:${table}`)
+        const u = { eq: () => u, select: async () => upd }
+        return u
+      },
       select: () => b,
       eq: () => b,
       order: () => b,
@@ -82,6 +86,26 @@ describe('받아쓰기 세션 주인', () => {
     expect(h.writes).toEqual(['update:dictation_sessions'])
     expect(h.scores).toEqual([expect.objectContaining({ expectedUserId: 'user-a' })])
     expect(h.flush).toEqual([[expect.objectContaining({ word: 'harbor', owner: 'user-a' })]])
+  })
+
+  it('완주 확정: 갱신된 행이 돌아와야 sessionSaved · 오류 · 0행(RLS)이면 점수 · FSRS 를 남기지 않는다', async () => {
+    const ok = await completeDictationSession(client('user-a'), { ...complete, expectedOwner: 'user-a' })
+    expect(ok.sessionSaved).toBe(true)
+    for (const upd of [{ data: null, error: { message: 'net' } }, { data: [], error: null }]) {
+      h.scores = []
+      h.flush = []
+      const res = await completeDictationSession(client('user-a', undefined, upd), { ...complete, expectedOwner: 'user-a' })
+      expect(res.sessionSaved).toBe(false)
+      expect([h.scores, h.flush]).toEqual([[], []])
+    }
+  })
+
+  it('문항 적재 결과: 저장 · 주인 불일치 · 오류를 구분해 돌려준다', async () => {
+    expect(await saveDictationAttempt(client('user-a'), { ...attempt, expectedOwner: 'user-a' })).toBe('saved')
+    expect(await saveDictationAttempt(client('user-b'), { ...attempt, expectedOwner: 'user-a' })).toBe('identity')
+    const bad = { auth: { getUser: async () => ({ data: { user: { id: 'user-a' } } }) }, from: () => ({ upsert: async () => ({ error: { message: 'x' } }) }) } as never
+    expect(await saveDictationAttempt(bad, { ...attempt, expectedOwner: 'user-a' })).toBe('failed')
+    expect(await saveDictationAttempt(client('user-a'), { ...attempt, sessionId: 'local-1' })).toBe('local')
   })
 
   it('복원: 주인은 읽힌 행의 user_id(지금 브라우저 신원과 무관)', async () => {

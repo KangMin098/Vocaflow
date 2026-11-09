@@ -20,6 +20,8 @@ import {
   saveDictationAttempt,
   restoreDictationSession,
   startDictationSession,
+  type AttemptInput,
+  type AttemptSaveResult,
   type CompleteResult,
 } from '@/lib/dictation/persist'
 import { scoreSentence } from '@/lib/dictation/scoring'
@@ -193,8 +195,15 @@ export function useDictationSession(sessionId: string | null) {
   /** 같은 세션 다시 읽기 진행 중(화면의 대기 표시) */
   const [restoring, setRestoring] = useState(false)
   const [finishResult, setFinishResult] = useState<CompleteResult | null>(null)
-  // 완주 적재는 정확히 1회 (StrictMode 이중 마운트·재렌더 방어)
+  // 완주 적재는 정확히 1회 (StrictMode 이중 마운트·재렌더 방어) — 확정 실패면 풀어 다시 시도하게 한다
   const finishedRef = useRef(false)
+  /** 완주 저장 중 · 확정 실패(완료로 넘어가지 않고 다시 시도를 연다) */
+  const [finishing, setFinishing] = useState(false)
+  const [finishFailed, setFinishFailed] = useState(false)
+  /** 이 화면에서 보낸 문항 적재(문항 번호별 최신 1건) — 완주는 이것이 모두 확정된 뒤에만 기록한다 */
+  const attemptsRef = useRef(new Map<number, { input: AttemptInput; pending: Promise<AttemptSaveResult> }>())
+  const sessionIdRef = useRef(sessionId)
+  sessionIdRef.current = sessionId
   // 복원 요청 세대 — 다시 읽기 · id 변경 · 언마운트마다 올린다. 옛 응답은 상태 · 캐시를 건드리지 못한다
   const requestRef = useRef(0)
   // 한 번에 읽기 하나 — 같은 프레임의 연속 「다시 시도」도 동기적으로 막는다
@@ -295,6 +304,20 @@ export function useDictationSession(sessionId: string | null) {
     restore(sessionId)
   }, [sessionId, live, statusState, restore])
 
+  /** 문항 적재 — 결과를 기억해 완주가 기다리고, 실패한 것은 완주 전에 한 번 더 보낸다 */
+  const sendAttempt = useCallback((input: AttemptInput) => {
+    const pending = saveDictationAttempt(createClient(), input).catch((): AttemptSaveResult => 'failed')
+    attemptsRef.current.set(input.itemIdx, { input, pending })
+  }, [])
+
+  // 세션이 바뀌면 앞 세션의 적재 기록 · 완주 상태를 넘기지 않는다
+  useEffect(() => {
+    attemptsRef.current = new Map()
+    finishedRef.current = false
+    setFinishing(false)
+    setFinishFailed(false)
+  }, [sessionId])
+
   const persist = useCallback((next: DictationSession) => {
     setSession(next)
     saveSession(next)
@@ -357,7 +380,7 @@ export function useDictationSession(sessionId: string | null) {
         items: session.items.map((it, idx) => (idx === session.currentIndex ? updated : it)),
       })
 
-      void saveDictationAttempt(createClient(), {
+      sendAttempt({
         expectedOwner: session.owner,
         sessionId: session.id,
         itemIdx: item.index,
@@ -376,7 +399,7 @@ export function useDictationSession(sessionId: string | null) {
 
       return { result, errorTags, targetHits, targetMisses }
     },
-    [session, persist],
+    [session, persist, sendAttempt],
   )
 
   /** 힌트 1회 — 단계(level)를 함께 받는다. 강도가 등급을 가른다(targets.ts 참조). */
@@ -402,6 +425,27 @@ export function useDictationSession(sessionId: string | null) {
     async (final: DictationSession) => {
       if (finishedRef.current) return
       finishedRef.current = true
+      setFinishing(true)
+      setFinishFailed(false)
+      const attempts = attemptsRef.current
+      /** 실패 처리 — 완료로 넘어가지 않는다(결과 화면이 빠진 문항 · 미완주 세션을 읽지 않게) */
+      const fail = () => {
+        if (sessionIdRef.current !== final.id || attemptsRef.current !== attempts) return
+        finishedRef.current = false
+        setFinishing(false)
+        setFinishFailed(true)
+      }
+
+      // ① 이 화면에서 보낸 문항 적재가 모두 확정돼야 한다 — 실패한 것은 한 번 더 보낸다
+      for (const [idx, entry] of [...attempts.entries()]) {
+        let r = await entry.pending
+        if (r === 'failed') {
+          const pending = saveDictationAttempt(createClient(), entry.input).catch((): AttemptSaveResult => 'failed')
+          attempts.set(idx, { input: entry.input, pending })
+          r = await pending
+        }
+        if (r !== 'saved' && r !== 'local') return fail()
+      }
 
       // 이 기기에서 푼 문항 + 이미 저장된 시도(있으면)를 문항 번호로 한 번씩 합친다 — session-summary.ts
       const summary = summarizeDictationSession(final.items, final.totalHintsUsed, final.restored)
@@ -414,9 +458,9 @@ export function useDictationSession(sessionId: string | null) {
         totalAccuracy,
         totalTimeMs,
       }
-      persist(completed)
-
-      const res = await completeDictationSession(createClient(), {
+      let res: CompleteResult
+      try {
+        res = await completeDictationSession(createClient(), {
         expectedOwner: final.owner,
         sessionId: final.id,
         source: {
@@ -437,10 +481,24 @@ export function useDictationSession(sessionId: string | null) {
         longestPerfectWords: summary.longestPerfectWords,
         targetRatings: summary.targetRatings,
       })
+      } catch {
+        return fail()
+      }
+      // ② 완주가 DB 에 확정된 뒤에만 완료로 표시한다(결과 화면 이동은 이 표시를 따른다)
+      if (!res.sessionSaved) return fail()
+      if (sessionIdRef.current !== final.id || attemptsRef.current !== attempts) return
+      persist(completed)
+      setFinishing(false)
       setFinishResult(res)
     },
     [persist],
   )
+
+  /** 완주 확정에 실패한 뒤 — 같은 결과로 다시 마친다(새 채점 · 새 시도 없음) */
+  const retryFinish = useCallback(() => {
+    if (!session || session.completedAt || !finishFailed) return
+    void finish(session)
+  }, [session, finish, finishFailed])
 
   const next = useCallback(() => {
     if (!session || session.allAttempted) return
@@ -469,7 +527,7 @@ export function useDictationSession(sessionId: string | null) {
     }
     persist(nextSession)
 
-    void saveDictationAttempt(createClient(), {
+    sendAttempt({
       expectedOwner: session.owner,
       sessionId: session.id,
       itemIdx: item.index,
@@ -491,7 +549,7 @@ export function useDictationSession(sessionId: string | null) {
       return
     }
     persist({ ...nextSession, currentIndex: nextSession.currentIndex + 1 })
-  }, [session, persist, finish])
+  }, [session, persist, finish, sendAttempt])
 
   /**
    * 모든 문항이 이미 저장됐지만 완주 기록이 없는 세션 — 학습자가 누를 때만 저장된 결과로 마친다.
@@ -524,6 +582,9 @@ export function useDictationSession(sessionId: string | null) {
     unknownHintCount,
     awaitingFinish,
     finishSaved,
+    finishing,
+    finishFailed,
+    retryFinish,
     submitAnswer,
     consumeHint,
     noteReplay,

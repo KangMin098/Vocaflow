@@ -192,6 +192,7 @@ export default async function LibraryScriptsResolve({ params }: PageProps) {
   }
 
   // 로그인 사용자는 곧장 학습으로. (실패하면 아래 미리보기로 떨어진다 — 목록으로 튕기지 않는다.)
+  let startFailed = false
   if (user) {
     let res: Awaited<ReturnType<typeof startArticleLearning>> | null = null
     try {
@@ -200,6 +201,7 @@ export default async function LibraryScriptsResolve({ params }: PageProps) {
       // A start failure may follow a partial save; only keep the existing public preview.
     }
     if (res?.ok) redirect(`/text/${res.textId}?mode=read`)
+    startFailed = true
   }
 
   const [nextUp, vocab] = await Promise.all([
@@ -207,7 +209,7 @@ export default async function LibraryScriptsResolve({ params }: PageProps) {
     vocabOnce(article.id),
   ])
 
-  return <ArticlePreview a={article} isLoggedIn={!!user} identityUnavailable={identityUnavailable} nextUp={nextUp} vocab={vocab} />
+  return <ArticlePreview a={article} isLoggedIn={!!user} identityUnavailable={identityUnavailable} startFailed={startFailed} nextUp={nextUp} vocab={vocab} />
 }
 
 function ArticleUnavailable({ id }: { id: string }) {
@@ -247,6 +249,7 @@ function ArticlePreview({
   a,
   isLoggedIn,
   identityUnavailable = false,
+  startFailed = false,
   nextUp,
   vocab,
 }: {
@@ -254,6 +257,8 @@ function ArticlePreview({
   isLoggedIn: boolean
   /** 신원 조회 실패 — 로그인 안내 대신 「확인하지 못했어요」 + 같은 주소 다시 열기 */
   identityUnavailable?: boolean
+  /** 로그인은 확인됐지만 학습 시작(본인 글 만들기·찾기)이 실패 — 안내 없는 미리보기로 남기지 않는다 */
+  startFailed?: boolean
   nextUp: NextUpRow[]
   vocab: ArticleVocabPreview | null
 }) {
@@ -455,6 +460,22 @@ function ArticlePreview({
           <a
             href={`/library/scripts/${encodeURIComponent(a.id)}`}
             data-testid="article-identity-reopen"
+            className="inline-flex min-h-[44px] items-center rounded-[var(--r-sm)] bg-[var(--ju)] px-5 font-display text-[13px] font-[700] text-[var(--on-ju)] transition-colors duration-[var(--dur-normal)] hover:bg-[var(--ju-ink)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ju)] focus-visible:ring-offset-2"
+          >
+            이 글 다시 열기
+          </a>
+        </section>
+      )}
+
+      {isLoggedIn && startFailed && (
+        <section role="status" data-testid="article-start-failed" className="flex flex-col items-start gap-2 rounded-[var(--r-md)] border border-[var(--bd)] bg-[var(--bg2)] p-4">
+          <p className="m-0 break-keep font-body text-[13px] leading-relaxed text-[var(--t2)]">
+            이 글로 학습을 시작하지 못했어요. 글은 그대로 있어요 — 잠시 뒤 다시 열면 읽던 곳부터 이어 갈 수 있어요.
+          </p>
+          {/* 같은 주소는 문서 이동(<a>)이어야 서버 렌더를 새로 받는다(T-0418 E01) */}
+          <a
+            href={`/library/scripts/${encodeURIComponent(a.id)}`}
+            data-testid="article-start-retry"
             className="inline-flex min-h-[44px] items-center rounded-[var(--r-sm)] bg-[var(--ju)] px-5 font-display text-[13px] font-[700] text-[var(--on-ju)] transition-colors duration-[var(--dur-normal)] hover:bg-[var(--ju-ink)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ju)] focus-visible:ring-offset-2"
           >
             이 글 다시 열기

@@ -6,7 +6,7 @@ import { renderToStaticMarkup } from 'react-dom/server'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 vi.mock('server-only', () => ({}))
-const ctl = vi.hoisted(() => ({ mode: 'error' as 'error' | 'throw' | 'missing' | 'none' | 'ok' | 'user_error', fromCalls: 0 }))
+const ctl = vi.hoisted(() => ({ mode: 'error' as 'error' | 'throw' | 'missing' | 'none' | 'ok' | 'user_error', fromCalls: 0, horizon: 'null' as 'null' | 'throw' }))
 vi.mock('@/lib/supabase/server', () => ({
   createClient: async () => ({
     auth: {
@@ -29,7 +29,12 @@ vi.mock('@/lib/supabase/server', () => ({
 }))
 const m0 = () => ({ current_v_level: 4, display_name: '민지' })
 vi.mock('@/lib/learner/plan-actions', () => ({ fetchStudyPlanSnapshot: async () => ({ items: [], failed: false, viewerId: 'u1' }) }))
-vi.mock('@/lib/learner/memory-horizon', () => ({ fetchMemoryHorizon: async () => null }))
+vi.mock('@/lib/learner/memory-horizon', () => ({
+  fetchMemoryHorizon: async () => {
+    if (ctl.horizon === 'throw') throw new Error('memory-horizon vocabularies 조회 실패: x')
+    return null
+  },
+}))
 vi.mock('@/lib/learner/recent-activity-query', () => ({ fetchRecentActivity: async () => null }))
 vi.mock('@/components/dashboard/RecentActivity', () => ({ RecentActivity: () => null }))
 vi.mock('next/navigation', () => ({ useRouter: () => ({ refresh: () => {} }) }))
@@ -40,7 +45,7 @@ import DashboardPage from '../page'
 const html = async () => renderToStaticMarkup(await DashboardPage())
 const SIGNED_OUT = '로그인하면 성장 기록을 볼 수 있어요.'
 
-beforeEach(() => { ctl.fromCalls = 0 })
+beforeEach(() => { ctl.fromCalls = 0; ctl.horizon = 'null' })
 
 describe('/dashboard — 로그인 조회 실패는 비로그인 문구가 아니다 (T-0413)', () => {
   for (const mode of ['error', 'throw', 'user_error'] as const) {
@@ -64,6 +69,16 @@ describe('/dashboard — 로그인 조회 실패는 비로그인 문구가 아�
       expect(h).not.toContain('manage-read-retry')
     })
   }
+  it('ok + 회고 조회 실패(throw) → 화면 전체 오류가 아니라 그 구획만 실패 안내 + 학습 관리 유지', async () => {
+    ctl.mode = 'ok'
+    ctl.horizon = 'throw'
+    const h = await html()
+    expect(h).toContain('data-testid="dashboard-horizon-failed"')
+    expect(h).toContain('님이 지나온 길')
+    expect(h).toContain('학습 관리')
+    expect(h.match(/data-testid="manage-read-retry"/g)?.length).toBeGreaterThanOrEqual(1)
+  })
+
   it('ok → 이름 헤더 + 학습 관리, 안내 없음', async () => {
     ctl.mode = 'ok'
     const h = await html()

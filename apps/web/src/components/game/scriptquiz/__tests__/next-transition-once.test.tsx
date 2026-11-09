@@ -51,6 +51,8 @@ type Props = {
   onNext?: () => void
   onRetry?: () => void
   totalQ?: number
+  gradeError?: string | null
+  selectedIdx?: number | null
 }
 const session: QuizSession = {
   textTitle: 'Synthetic chapter', source: { kind: 'book', bookId: 'book', chapterIdx: 1 },
@@ -144,5 +146,17 @@ describe('ScriptQuiz consumes each feedback transition once', () => {
     question().onNext()
     expect(question().questionIdx).toBe(1)
     expect(recordGameScoreWithStatus).toHaveBeenCalledTimes(1)
+  })
+
+  it('a thrown grading action shows learner copy, not raw text, and stays unanswered', async () => {
+    vi.mocked(gradeScriptQuizAnswer).mockRejectedValueOnce(new Error('PGRST internal: relation leaked'))
+    await question().onSelect(1)
+    const q = question()
+    expect(q.gradeError).toBe('지금은 채점할 수 없어요. 다시 시도해 주세요.')
+    expect(q.selectedIdx).toBeNull()
+    expect(q.questionIdx).toBe(0)
+    await q.onSelect(0)
+    expect(question().gradeError).toBeNull()
+    expect(gradeScriptQuizAnswer).toHaveBeenCalledTimes(2)
   })
 })
