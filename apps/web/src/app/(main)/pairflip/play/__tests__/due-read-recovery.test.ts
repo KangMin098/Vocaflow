@@ -259,6 +259,54 @@ describe('일반 복습 큐 읽기 실패 → 읽기 오류(계정 바뀜 · moc
   })
 })
 
+describe('계획 launch(?set=) 자료 읽기 실패 → 읽기 오류(계정 바뀜 · mock 아님)', () => {
+  const SCOPED = { level: 'normal', mode: 'word_meaning' }
+
+  it('로그인한 사용자의 자료 읽기 거부 → 게임(= null 주인 mock 판) 마운트 0 · 경고 · 재시도', async () => {
+    await open('?set=s2')
+    await settle('getUser', userOk(A))
+    await settle(`fetchScoped:s2:${A}`, { reject: 'x' })
+    expect(await mounts()).toEqual([])
+    expect(await alertText()).toContain('이 자료의 단어를 불러오지 못했어요')
+    expect(await retryBtn().isVisible()).toBe(true)
+  })
+
+  it('getUser 장애(세션 없음 아님) → 읽기 오류 · 자료 읽기 0', async () => {
+    await open('?set=s2')
+    await settle('getUser', authOutage)
+    expect(await mounts()).toEqual([])
+    expect(await retryBtn().isVisible()).toBe(true)
+    expect((await log()).some((x) => x.startsWith('fetchScoped:'))).toBe(false)
+  })
+
+  it('수동 재시도: 새 클라이언트 → 현재 사용자 → 같은 자료 읽기 한 번 → 그 사용자의 판', async () => {
+    await open('?set=s2')
+    await settle('getUser', userOk(A))
+    await settle(`fetchScoped:s2:${A}`, { reject: 'x' })
+    const before = (await log()).length
+    await retryBtn().focus()
+    await page.keyboard.press('Enter')
+    await tick()
+    await settle('getUser', userOk(A), 1)
+    await settle(`fetchScoped:s2:${A}`, { value: PAIRS_A }, 1)
+    expect((await log()).slice(before)).toEqual(['createClient', 'getUser', `fetchScoped:s2:${A}`])
+    expect(await mounts()).toEqual([{ config: SCOPED, pairs: PAIRS_A, viewerId: A }])
+  })
+
+  it('늦은 옛 응답(StrictMode 이중 effect) 은 현재 세대의 판을 덮지 않는다', async () => {
+    await open('?set=s2', CONFIG, true)
+    expect((await log()).filter((x) => x === 'getUser')).toHaveLength(2)
+    await settle('getUser', userOk(B), 1)
+    await settle(`fetchScoped:s2:${B}`, { value: PAIRS_B })
+    await settle('getUser', userOk(A), 0)
+    await tick()
+    if ((await log()).includes(`fetchScoped:s2:${A}`)) await settle(`fetchScoped:s2:${A}`, { value: PAIRS_A })
+    const ms = await mounts()
+    expect(ms.at(-1)).toEqual({ config: SCOPED, pairs: PAIRS_B, viewerId: B })
+    expect(ms.some((m) => m.viewerId === A)).toBe(false)
+  })
+})
+
 describe('그대로 지키는 것', () => {
   it('세션 없음으로 확정된 로그아웃 → 기존 정책(viewerId null · 빈 배열로 게임)', async () => {
     await open()
@@ -271,16 +319,18 @@ describe('그대로 지키는 것', () => {
     expect(await page.evaluate(() => (window as unknown as W).__replaced)).toEqual(['/pairflip'])
   })
 
-  it('계획 launch(?set=) 는 기존 그대로 — 성공 · 실패(mock 폴백) 모두', async () => {
+  it('계획 launch(?set=) 성공은 기존 그대로 — 그 사용자 · 그 자료 단어 · default config', async () => {
     await open('?set=s1')
     await settle('getUser', userOk(A))
     await settle(`fetchScoped:s1:${A}`, { value: PAIRS_A })
     expect(await mounts()).toEqual([{ config: { level: 'normal', mode: 'word_meaning' }, pairs: PAIRS_A, viewerId: A }])
-    await page.evaluate(() => (window as unknown as W).__unmount())
-    await open('?set=s2')
-    await settle('getUser', userOk(A))
-    await settle(`fetchScoped:s2:${A}`, { reject: 'x' })
-    expect(await mounts()).toEqual([{ config: { level: 'normal', mode: 'word_meaning' }, pairs: [], viewerId: null }])
+  })
+
+  it('계획 launch 로그아웃(세션 없음 확정) → 기존 그대로 로그인 없이 그 자료로(viewerId null)', async () => {
+    await open('?set=s1')
+    await settle('getUser', sessionMissing)
+    await settle('fetchScoped:s1:', { value: PAIRS_A })
+    expect(await mounts()).toEqual([{ config: { level: 'normal', mode: 'word_meaning' }, pairs: PAIRS_A, viewerId: null }])
   })
 
   it('재시도 버튼은 44px 이상 · 초점 링 · 가로 넘침 0', async () => {
