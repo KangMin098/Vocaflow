@@ -42,7 +42,17 @@ export function usePathname() { return '/dictate/session' }`,
       const c = { filters: [] }
       for (const m of ['select', 'order', 'is', 'not', 'in']) c[m] = () => c
       c.eq = (k, v) => { c.filters.push(k + '=' + v); return c }
-      for (const m of ['insert', 'update', 'upsert', 'delete']) c[m] = (p) => { window.__writes.push({ op: m + ':' + table, payload: JSON.parse(JSON.stringify(p ?? null)) }); return c }
+      for (const m of ['insert', 'update', 'upsert', 'delete']) c[m] = (p) => {
+        window.__writes.push({ op: m + ':' + table, payload: JSON.parse(JSON.stringify(p ?? null)) })
+        // 쓰기 응답: 실패 횟수(window.__fail[op])만큼 오류, 그 뒤 성공(갱신은 갱신된 행을 돌려준다)
+        const op = m + ':' + table
+        c.then = (res, rej) => Promise.resolve().then(() => {
+          const left = (window.__fail || {})[op] || 0
+          if (left > 0) { window.__fail[op] = left - 1; return { data: null, error: { message: 'net' } } }
+          return { data: m === 'update' ? [{ id: 's-1' }] : null, error: null }
+        }).then(res, rej)
+        return c
+      }
       c.maybeSingle = async () => { window.__reads.push(table + ':' + c.filters.join('&')); return window.__fx.session }
       c.limit = async () => { window.__reads.push(table + ':' + c.filters.join('&')); const a = window.__fx.attempts; if (a === 'throw') throw new Error('net'); return a }
       c.single = async () => ({ data: null, error: { message: 'no' } })
@@ -62,7 +72,7 @@ import { flushSync } from 'react-dom'
 import { DictationSessionClient } from '__client__'
 import { useDictationSession } from '__hook__'
 import { getSession } from '__storage__'
-window.__writes = []; window.__reads = []; window.__pushes = []; window.__search = ''; window.__user = 'u-owner'
+window.__writes = []; window.__reads = []; window.__fail = {}; window.__pushes = []; window.__search = ''; window.__user = 'u-owner'
 window.__router = { push: (d) => window.__pushes.push(d), replace: (d) => window.__pushes.push(d), refresh() {}, prefetch() {}, back() {} }
 window.__getSession = getSession
 function Probe({ id }) {
@@ -138,9 +148,10 @@ const pageErrors: string[] = []
 type Write = { op: string; payload?: unknown }
 type H = {
   status: string; session: { id: string; currentIndex: number; restored?: unknown[] } | null; restoredCount?: number; unknownHintCount?: number
-  awaitingFinish?: boolean; finishSaved?: () => void; submitAnswer: (t: string, ms: number) => unknown; next: () => void; skip: () => void; consumeHint: (l: number) => void
+  awaitingFinish?: boolean; finishSaved?: () => void; isComplete?: boolean; finishFailed?: boolean; retryFinish?: () => void; submitAnswer: (t: string, ms: number) => unknown; next: () => void; skip: () => void; consumeHint: (l: number) => void
 }
 type W = Window & {
+  __fail: Record<string, number>
   __ready?: boolean; __writes: Write[]; __reads: string[]; __pushes: string[]; __h?: H
   __fx: { session: unknown; attempts: unknown }; __mountHook: (id: string) => void; __mountClient: (s: string) => void; __getSession: (id: string) => unknown
 }
@@ -150,7 +161,7 @@ const fixture = (session: unknown, attempts: unknown) => page.evaluate(([s, a]) 
 const mount = async () => { await page.evaluate(() => (window as unknown as W).__mountHook('s-1')); await settle() }
 const h = () => page.evaluate(() => {
   const x = (window as unknown as W).__h!
-  return { status: x.status, index: x.session?.currentIndex ?? null, restoredCount: x.restoredCount, unknownHintCount: x.unknownHintCount, awaitingFinish: x.awaitingFinish }
+  return { status: x.status, index: x.session?.currentIndex ?? null, restoredCount: x.restoredCount, unknownHintCount: x.unknownHintCount, awaitingFinish: x.awaitingFinish, isComplete: x.isComplete, finishFailed: x.finishFailed }
 })
 const writes = () => page.evaluate(() => (window as unknown as W).__writes)
 const act = async (fn: string, ...args: unknown[]) => {
@@ -211,6 +222,49 @@ describe('반례 — 저장된 시도 + 이어서 푼 문항 → 완주 집계�
     const c = await completion()
     expect(c.upd).toMatchObject({ completed_items: 2, avg_accuracy: 100 })
     expect(c.score).toMatchObject({ correctCount: 2, totalQuestions: 2, score: 100 })
+  })
+})
+
+describe('완주는 저장이 확정된 뒤에만 — 적재 실패를 완료로 보이지 않는다', () => {
+  const failNext = (op: string, n: number) => page.evaluate(([o, k]) => { (window as unknown as W).__fail[o as string] = k as number }, [op, n] as const)
+
+  it('세션 완주 갱신 실패 → 완료 아님 · 점수 · FSRS 없음 · 다시 저장하면 한 번만 남는다', async () => {
+    await fixture(OK(sessionRow(1)), OK([]))
+    await mount()
+    await failNext('update:dictation_sessions', 1)
+    await answer(TEXTS[0]!)
+    expect(await h()).toMatchObject({ isComplete: false, finishFailed: true })
+    let w = await writes()
+    expect(w.some((x) => x.op === 'score' || x.op === 'fsrs')).toBe(false)
+    await act('retryFinish')
+    expect(await h()).toMatchObject({ isComplete: true, finishFailed: false })
+    w = await writes()
+    expect(w.filter((x) => x.op === 'score')).toHaveLength(1)
+    expect(w.filter((x) => x.op === 'update:dictation_sessions')).toHaveLength(2)
+    expect(w.filter((x) => x.op === 'upsert:dictation_attempts')).toHaveLength(1)
+  })
+
+  it('마지막 문항 적재 실패 → 완주 전에 한 번 더 보내고, 그 뒤에 완주를 기록한다', async () => {
+    await fixture(OK(sessionRow(1)), OK([]))
+    await mount()
+    await failNext('upsert:dictation_attempts', 1)
+    await answer(TEXTS[0]!)
+    const ops = (await writes()).map((x) => x.op)
+    expect(ops.filter((o) => o === 'upsert:dictation_attempts')).toHaveLength(2)
+    expect(ops.lastIndexOf('upsert:dictation_attempts')).toBeLessThan(ops.indexOf('update:dictation_sessions'))
+    expect(await h()).toMatchObject({ isComplete: true })
+  })
+
+  it('문항 적재가 두 번 실패 → 완주 갱신 · 점수 없음 · 완료 아님', async () => {
+    await fixture(OK(sessionRow(1)), OK([]))
+    await mount()
+    await failNext('upsert:dictation_attempts', 2)
+    await answer(TEXTS[0]!)
+    const ops = (await writes()).map((x) => x.op)
+    expect(ops).not.toContain('update:dictation_sessions')
+    expect(ops).not.toContain('score')
+    expect(await h()).toMatchObject({ isComplete: false, finishFailed: true })
+    expect(await page.evaluate(() => (window as unknown as W).__pushes)).toEqual([])
   })
 })
 
