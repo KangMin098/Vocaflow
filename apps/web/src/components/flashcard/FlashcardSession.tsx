@@ -11,7 +11,8 @@ import { useSpeechSynthesis } from '@/hooks/useSpeechSynthesis'
 import { flushPendingSession, flushScopedPending } from '@/lib/srs/flush-session'
 import type { ScopedFlushOutcome } from '@/lib/srs/flush-types'
 import { Rating, applyReview, type RatingValue } from '@/lib/srs'
-import { getPendingResults, getSrsQueueOwner, pendingKey, pushPendingResult } from '@/lib/srs/session-storage'
+import { pushOwnedResult } from '@/lib/srs/push-owned'
+import { getPendingResults, getSrsQueueOwner, hasPendingResult, pendingKey } from '@/lib/srs/session-storage'
 import { cardToUpdatePayload } from '@/lib/srs/supabase-adapter'
 import { learnerModalOwnsKeyboard } from '@/lib/ui/learner-keyboard-scope'
 import type { FlashcardWord, PauseMessage, SRSRating } from '@/types/flashcard'
@@ -38,6 +39,18 @@ const HINT_DELAY_MS = 1500
 const SWIPE_DURATION_MS = 300
 const MICRO_PAUSE_MS = 700
 const useLifetimeEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect
+
+/**
+ * 새 평가가 붙는 대기열 주인 — pushOwnedResult 와 같은 규칙(lib/srs/push-owned).
+ *   viewerId 없음(미지정 · 로그인 없이 한 판) → 전역 주인 그대로(예전 동작)
+ *   전역 주인 미정 · 또는 viewerId 와 같음      → viewerId
+ *   전역 주인이 다른 사람                       → null(넣지 않는다)
+ */
+export function flashcardQueueOwner(queueOwner: string | null, viewerId: string | null | undefined): string | null {
+  if (viewerId === undefined || viewerId === null) return queueOwner
+  if (queueOwner === null || queueOwner === viewerId) return viewerId
+  return null
+}
 
 const PAUSE_MESSAGES: PauseMessage[] = [
   { icon: '🌱', text: '잘하고 있어요. 계속해요.' },
@@ -274,7 +287,11 @@ function FlashcardSessionBody({
     if (!activeRef.current || !isCurrent() || phase !== 'flipped' || !currentWord || ratedIndexRef.current >= currentIdx) return
     ratedIndexRef.current = currentIdx
     const scope = saveScope.current
-    const owner = getSrsQueueOwner()
+    // 이 평가가 붙는 주인 — 대기열 주인이 정해졌으면 그 값, 미정이면 서버가 이 세션을 읽어 준 사람(viewerId).
+    //   예전에는 전역 주인(getSrsQueueOwner)만 썼다. 그 주인은 마운트 뒤 flush-session 이 브라우저 세션을 읽어야 정해지므로,
+    //   그 전에(또는 세션 읽기가 실패해 끝내 미정이면) 넣은 평가는 주인 없이 보류되고 T-0172 규칙상 나중에 인수되지 않아
+    //   학습자의 첫 평가들이 영영 반영되지 않았다 — SpellForge · StudyMode · PairFlip 이 pushOwnedResult 로 고친 것과 같은 결함.
+    const owner = flashcardQueueOwner(getSrsQueueOwner(), viewerId)
     if (!scope.ownerCaptured) { scope.owner = owner; scope.ownerCaptured = true }
     scope.total += 1
     setSwipeDirection(rating === 'again' || rating === 'hard' ? 'left' : 'right')
@@ -296,9 +313,12 @@ function FlashcardSessionBody({
         reviewedAt: result.log.reviewedAt.toISOString(),
         module: result.log.module,
       }
-      pushPendingResult(queued)
+      // 주인 미정이면 viewerId 몫으로 명시해 넣는다(FlashcardViewerGate 가 same 일 때만 이 화면을 그린다 — 긍정 확인된 판).
+      //   전역 주인이 다른 사람이면 넣지 않는다(그 사람의 큐가 되면 안 된다 · 아래 captureIncomplete 로 드러난다).
+      pushOwnedResult(queued, viewerId)
       const key = pendingKey(queued)
-      if (owner && owner === scope.owner && !scope.keys.includes(key) && getPendingResults().some((pending) => pending.owner === owner && pendingKey(pending) === key)) scope.keys.push(key)
+      // 담겼는지는 **그 주인으로 표시된 항목**으로 본다 — 전역 주인이 아직 미정이면 getPendingResults() 는 비어 있다
+      if (owner && owner === scope.owner && !scope.keys.includes(key) && hasPendingResult(owner, key)) scope.keys.push(key)
       else scope.captureIncomplete = true
     } else scope.captureIncomplete = true
 

@@ -109,7 +109,7 @@ export function WordVaultHub({ data, facets, state }: WordVaultHubProps) {
       />
 
       {/* Section 5 — Recommended Books: i+1 권장 도서 */}
-      <RecommendedBooks books={data.recommendedBooks} vLevel={data.currentVLevel} />
+      <RecommendedBooks books={data.recommendedBooks} vLevel={data.currentVLevel} failed={data.recommendedBooksFailed} />
 
       {/* Section 6 — Next Step (단어장 추천): recommend_word_sets_for_user */}
       <NextStepList

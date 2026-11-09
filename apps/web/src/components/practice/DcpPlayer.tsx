@@ -26,6 +26,7 @@ import {
 import { isChoiceDcpType } from '@/lib/learner/dcp-types'
 import { isUnderlineChoiceDcpType, type DcpUnderlinePayload } from '@/lib/learner/dcp-underline'
 import { gradeDcpItem, recordDcpErrorCause } from '@/lib/learner/dcp-actions'
+import { OUTCOME_UNKNOWN_COPY } from '@/lib/learner/article-practice-contract'
 
 import { DcpChoiceItem, DcpInsertItem, DcpOrderItem, DcpUnderlineChoiceItem } from './DcpItems'
 import { MeaningEvidence, reviewedEvidenceQuotes } from './MeaningEvidence'
@@ -57,6 +58,7 @@ export function DcpPlayer({
   revisitExtra,
   feedbackFocus = false,
   blankContextCompare = false,
+  outcomeUnknownNotice = true,
 }: {
   items: DcpItem[]
   /** 온 곳으로 돌아가는 경로 — 페이지가 `?from=` 을 검증해 넘긴다(하드코딩 `/hub` 였다). */
@@ -128,6 +130,11 @@ export function DcpPlayer({
   feedbackFocus?: boolean
   /** 기사 연습만 켜는 채점 뒤 빈칸 문맥 비교. 다른 호출자는 기본 출력 그대로. */
   blankContextCompare?: boolean
+  /**
+   * 결과 모름(전송 실패 · 응답 없음 — 서버가 이미 기록했을 수 있다) 안내를 이 플레이어가 직접 그린다(기본 켬).
+   * 자기 안내를 따로 두는 호출자(기사 연습 다리)만 끈다 — 같은 말이 두 번 보이지 않게.
+   */
+  outcomeUnknownNotice?: boolean
 }) {
   const [idx, setIdx] = useState(0)
   const [phase, setPhase] = useState<Phase>('answering')
@@ -224,6 +231,7 @@ export function DcpPlayer({
     if (!item || phase !== 'answering' || progress.current.idx !== idx || progress.current.phase !== 'answering') return
     progress.current.phase = 'grading'
     setGradeError(null)
+    setOutcomeUnknown(false)
     setSubmitted(answer)
     const submissionPre = preSentences && pre ? { item, sentence: pre.sentence } : null
     setPreSnap(submissionPre)
@@ -240,18 +248,21 @@ export function DcpPlayer({
     let res
     try {
       res = await grade(item.id, answer)
-    } catch (e) {
+    } catch {
       // 학습자가 고른 답은 그대로 둔다(입력 유실 금지) — 화면을 'answering' 으로 되돌리면
       // 문항 컴포넌트가 언마운트되지 않으므로 배열·선택이 남는다.
-      setGradeError(e instanceof Error ? e.message : '연결이 끊겼어요.')
+      // 서버 액션이 reject 했다 = 응답을 못 받았다(전송 끊김 · 세션 만료). 서버가 이미 채점 · 기록했을 수 있으므로
+      //   「한 번 더」 가 아니라 결과 모름이다(기사 연습 makeArticleGrade 의 catch 와 같은 규칙).
+      setOutcomeUnknown(true)
       progress.current.phase = 'answering'
       setPhase('answering')
       return
     }
     if (!res.ok) {
       // 결과 모름(전송 실패 등 — 서버가 이미 기록했을 수 있다): 「채점을 못 했어요 · 한 번 더 눌러」 로 재전송을 부추기지 않는다.
-      //   고른 답은 그대로 두고, 중립 안내는 호출부(ArticlePracticeBridge)가 낸다.
+      //   고른 답은 그대로 두고 중립 안내를 낸다(outcomeUnknownNotice 를 끈 호출부(ArticlePracticeBridge)는 자기 안내를 낸다).
       if ((res as { outcomeUnknown?: unknown }).outcomeUnknown === true) {
+        setOutcomeUnknown(true)
         progress.current.phase = 'answering'
         setPhase('answering')
         return
@@ -274,6 +285,12 @@ export function DcpPlayer({
    * 늦게 온 응답은 **문항 · attempt · 현재 선택 · 마지막 호출**이 모두 같을 때만 표시한다(선택을 바꿨거나 다음 문항이면 버린다).
    */
   const [causeFailed, setCauseFailed] = useState<{ item: DcpItem; attemptId: string; cause: DcpErrorCause } | null>(null)
+  /**
+   * 결과 모름 — 채점 실패(gradeError)와 다른 상태다. 「제출을 한 번 더」 로 부추기면 서버가 이미 기록한 답이 두 번 기록된다.
+   * 고른 답은 그대로 두고 중립 안내만 낸다(다음 제출 · 다음 문항이 지운다).
+   * ⚠️ 기존 useState 뒤에 둔다 — 시험이 useState 순서(idx · phase · result · gradeError · cause · submitted …)를 seed 로 쓴다.
+   */
+  const [outcomeUnknown, setOutcomeUnknown] = useState(false)
   const causeSeq = useRef(0)
   const live = useRef<{ item: DcpItem | undefined; attemptId: string | null; cause: DcpErrorCause | null }>({ item: undefined, attemptId: null, cause: null })
   live.current = { item: items[idx], attemptId: result?.attemptId ?? null, cause }
@@ -311,6 +328,7 @@ export function DcpPlayer({
     setCauseFailed(null)
     causeSeq.current++
     setGradeError(null)
+    setOutcomeUnknown(false)
     setPhase('answering')
   }
 
@@ -413,6 +431,17 @@ export function DcpPlayer({
           />
         </div>
       </div>
+
+      {/* 결과 모름 — 서버가 이미 기록했을 수 있다. 성공도 「기록 안 됨」 도 아니므로 재전송을 부추기지 않는다(고른 답은 그대로). */}
+      {outcomeUnknown && outcomeUnknownNotice && phase !== 'graded' && (
+        <p
+          role="status"
+          data-testid="dcp-outcome-unknown"
+          className="break-keep rounded-[var(--r-md)] border border-[var(--bd)] bg-[var(--bg)] p-3 font-body text-[13px] leading-relaxed text-[var(--t1)]"
+        >
+          {OUTCOME_UNKNOWN_COPY}
+        </p>
+      )}
 
       {/* 채점 실패 — **오답이 아니라 「못 했다」**. 고른 답은 그대로 남아 있으므로
           「제출」을 다시 누르면 된다(그 사실을 말해 주지 않으면 학습자는 새로고침한다). */}

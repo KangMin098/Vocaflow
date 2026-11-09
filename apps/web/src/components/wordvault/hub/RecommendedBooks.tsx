@@ -36,6 +36,8 @@ interface RecommendedBooksProps {
   books: PublishedBook[]
   /** 진단 전이면 `null` — 그때는 추천이 아니라 진단으로 안내한다. */
   vLevel: number | null
+  /** 서버의 권장 도서 조회가 실패했다 — 빈 목록(「모든 권장 도서를 학습 중」)으로 말하지 않는다. */
+  failed?: boolean
 }
 
 /**
@@ -48,7 +50,7 @@ interface RecommendedBooksProps {
  * 지금은 `lib/wordvault/hub-query.ts` 가 서버에서 한 벌로 읽고 내려준다. 여기서 다시
  * 조회를 붙이면 그 낭비가 되살아난다 — 필요한 데이터가 없으면 **props 를 늘려라.**
  */
-export function RecommendedBooks({ books, vLevel }: RecommendedBooksProps) {
+export function RecommendedBooks({ books, vLevel, failed = false }: RecommendedBooksProps) {
   const ranked = useMemo(() => {
     if (vLevel == null) return []
     return books
@@ -82,6 +84,23 @@ export function RecommendedBooks({ books, vLevel }: RecommendedBooksProps) {
             </span>
           </PrimaryButton>
         </div>
+      </Frame>
+    )
+  }
+
+  if (failed) {
+    // 조회 실패 — 「모든 권장 도서를 학습 중」 이 아니다. 자동 재조회 없음(허브 전체 다시 불러오기 · 다음 방문이 다시 읽는다)
+    return (
+      <Frame title="다음 권장 도서">
+        <p role="status" data-testid="recommended-books-unavailable" className="break-keep font-body text-[13px] text-[var(--t2)]">
+          권장 도서를 지금 불러오지 못했어요. 권장 도서가 없다는 뜻은 아니에요.{' '}
+          <Link
+            href="/library/books"
+            className="font-display font-[600] text-[var(--p)] underline-offset-2 hover:underline"
+          >
+            라이브러리 둘러보기 →
+          </Link>
+        </p>
       </Frame>
     )
   }

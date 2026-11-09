@@ -121,11 +121,13 @@ export interface HubData {
 
   /** ── 4. RecommendedBooks ── */
   recommendedBooks: PublishedBook[]
+  /** 권장 도서 조회가 **실패**했다 — 빈 목록(「모든 권장 도서를 학습 중」)과 다르다. 진단 전(조회 안 함)은 false */
+  recommendedBooksFailed: boolean
 
   /** ── 5. NextStepList ── */
   recommendedSets: RecommendedSetEntry[]
-  /** 추천 RPC 가 답을 못 준 이유 — 진단 전 / 조회 실패 / 결과 0 */
-  recommendedSetsStatus: 'ok' | 'no-diagnostic' | 'empty'
+  /** 추천 RPC 가 답을 못 준 이유 — 진단 전 / 결과 0 / 조회 실패. 실패를 「없음」으로 접지 않는다 */
+  recommendedSetsStatus: RecommendedSetsStatus
 
   /** ── 6. FlowStripe ── */
   flow: {
@@ -133,6 +135,8 @@ export interface HubData {
     lastActivity: { date: string; modules: string[] } | null
   }
 }
+
+export type RecommendedSetsStatus = 'ok' | 'no-diagnostic' | 'empty' | 'failed'
 
 const DEFAULT_DAILY_GOAL = 12
 const FLOW_DAYS = 28
@@ -332,7 +336,8 @@ export async function loadHubData(
       scripts: resources.scripts,
       sets: resources.sets,
     },
-    recommendedBooks,
+    recommendedBooks: recommendedBooks.books,
+    recommendedBooksFailed: recommendedBooks.failed,
     recommendedSets: recommended.sets,
     recommendedSetsStatus: recommended.status,
     flow,
@@ -641,8 +646,8 @@ async function loadRecommendedBooks(
   supabase: SupabaseClient,
   texts: TextRow[],
   currentVLevel: number | null,
-): Promise<PublishedBook[]> {
-  if (currentVLevel == null) return []
+): Promise<{ books: PublishedBook[]; failed: boolean }> {
+  if (currentVLevel == null) return { books: [], failed: false }
   const enrolled = new Set(
     texts.map((t) => t.library_book_id).filter((v): v is string => typeof v === 'string'),
   )
@@ -658,18 +663,20 @@ async function loadRecommendedBooks(
     .not('published_at', 'is', null)
     // 표시용 상위 후보만 — 점수는 아래 클라이언트 리프가 매긴다(순수 계산).
     .limit(80)
-  if (error) return []
-  return ((data ?? []) as unknown as PublishedBook[]).filter((b) => !enrolled.has(b.id))
+  // 조회 실패를 빈 목록으로 접지 않는다 — 화면이 「모든 권장 도서를 학습 중」 이라고 거짓말하게 된다(T-0440 과 같은 규칙).
+  if (error) return { books: [], failed: true }
+  return { books: ((data ?? []) as unknown as PublishedBook[]).filter((b) => !enrolled.has(b.id)), failed: false }
 }
 
 async function loadRecommendedSets(
   supabase: SupabaseClient,
   userId: string,
   currentVLevel: number | null,
-): Promise<{ sets: RecommendedSetEntry[]; status: 'ok' | 'no-diagnostic' | 'empty' }> {
+): Promise<{ sets: RecommendedSetEntry[]; status: RecommendedSetsStatus }> {
   if (currentVLevel == null) return { sets: [], status: 'no-diagnostic' }
   const { data, error } = await supabase.rpc('recommend_word_sets_for_user', { p_user_id: userId })
-  if (error) return { sets: [], status: 'empty' }
+  // RPC 실패는 「추천 가능한 단어장이 없음」 이 아니다 — 화면이 실패를 그대로 말하게 한다
+  if (error) return { sets: [], status: 'failed' }
   const raws = (data ?? []) as Array<{
     set_id: string
     slug: string

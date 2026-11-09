@@ -159,6 +159,15 @@ export const KNOWN_SQL_ROLLBACK_MESSAGES: readonly string[] = [
 
 type RpcError = { code?: unknown; message?: unknown; status?: unknown } | null | undefined
 
+/**
+ * 요청이 서버(PostgREST · SQL)에서 **거부**됐는가 — 코드(SQLSTATE · PGRST*)가 있고 전송 실패 표지(status 0)가 아니다.
+ * 거부면 함수 본문의 쓰기는 되돌려졌거나 시작되지 않았다(기록 없음 — 다시 제출해도 된다).
+ * 코드 없는 오류(fetch 실패 · 응답 없음)는 서버가 이미 기록했을 수 있다 → 결과 모름(OUTCOME_UNKNOWN_COPY).
+ */
+export function isRpcRejected(error: RpcError): boolean {
+  return isSqlRaised(error)
+}
+
 /** SQL 이 올린 응답인가 — SQLSTATE(빈 값 아님)가 있고, 전송 실패 표지(status 0)가 아니다 */
 function isSqlRaised(error: RpcError): boolean {
   if (!error) return false
