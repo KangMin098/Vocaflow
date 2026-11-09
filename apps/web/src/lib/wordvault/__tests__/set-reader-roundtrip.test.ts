@@ -21,8 +21,9 @@ const ART = '267ef969-2a3a-4dc9-b6b7-a85246df543f'
 
 function client(body: string, rows: Array<{ word: string; source_sentence: string }>) {
   const set = { id: A, category: 'library_article', is_published: true, curation_query: { article_id: ART } }
+  // 마커 조회는 order → limit(행 배열) — maybeSingle 과 같은 답을 배열로(article-text-duplicates.test.ts)
   const one = (data: unknown) => {
-    const q = { select: () => q, eq: () => q, maybeSingle: async () => ({ data, error: null }) }
+    const q = { select: () => q, eq: () => q, order: () => q, limit: async () => ({ data: data == null ? [] : [data], error: null }), maybeSingle: async () => ({ data, error: null }) }
     return q
   }
   return {

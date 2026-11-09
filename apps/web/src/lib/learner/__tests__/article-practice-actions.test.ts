@@ -33,8 +33,15 @@ function queryWithError(result: unknown, error: unknown) {
   const q = { select: () => q, eq: () => q, maybeSingle: async () => ({ data: error ? null : result, error }) }
   return q
 }
+// 마커 조회는 order → limit(행 배열) — maybeSingle 과 같은 답을 배열로(article-text-duplicates.test.ts)
 function query(result: unknown) {
-  const q = { select: () => q, eq: () => q, maybeSingle: async () => ({ data: result, error: null }) }
+  const q = {
+    select: () => q,
+    eq: () => q,
+    order: () => q,
+    limit: async () => ({ data: result == null ? [] : [result], error: null }),
+    maybeSingle: async () => ({ data: result, error: null }),
+  }
   return q
 }
 

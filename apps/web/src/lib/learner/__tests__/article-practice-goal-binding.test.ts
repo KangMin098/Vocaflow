@@ -31,6 +31,8 @@ vi.mock('@/lib/supabase/server', () => ({
         data: t === 'user_profiles' ? { status: 'active' } : t === 'texts' ? { id: 'text-1' } : t === 'library_articles' ? { content: BODY } : null,
         error: null,
       })
+      // 마커 조회는 order → limit(행 배열) — maybeSingle 과 같은 답을 배열로(article-text-duplicates.test.ts)
+      q.limit = async () => ({ data: t === 'texts' ? [{ id: 'text-1' }] : [], error: null })
       return q
     },
     rpc: async (fn: string, args: Record<string, unknown>) => {

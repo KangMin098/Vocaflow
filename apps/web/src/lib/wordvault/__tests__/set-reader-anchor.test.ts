@@ -64,6 +64,11 @@ function fake(o: { uid?: string | null; texts?: TextRow[]; textsErr?: boolean; o
         },
         order: () => q,
         range: async () => result(o.rows ?? ROWS),
+        // 마커 조회는 order → limit(행 배열) — maybeSingle 과 같은 답을 배열로(article-text-duplicates.test.ts)
+        limit: async () => {
+          const r = await q.maybeSingle()
+          return r.error ? r : { data: r.data == null ? [] : [r.data], error: null }
+        },
         maybeSingle: async () => {
           if (t === 'shared_word_sets') return result(set)
           if (t === 'library_articles') return result({ status: 'published', copyright_safe_in_kr: true, content: body })
