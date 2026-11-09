@@ -158,3 +158,19 @@ describe('쓰기 중간 실패 뒤 재전송은 같은 평가를 카드에 두 �
     expect(recordsOf('va')).toHaveLength(1)
   })
 })
+
+describe('모르는 모듈 값은 module_history · learning_records 에 쓰지 않는다', () => {
+  it('알 수 없는 module 항목은 건너뛰고 ACK, 같은 flush 의 정상 항목은 적용된다', async () => {
+    const res = await flushPendingSrsResults([
+      { word: 'apple', rating: 3, reviewedAt: T1, module: 'not-a-module', owner: USER },
+      { word: 'banana', rating: 3, reviewedAt: T2, module: 'flashcard', owner: USER },
+    ])
+    expect(res).toMatchObject({ ok: true, persisted: 1, skipped: 1, duplicated: 0 })
+    expect(card('va').review_count).toBe(0)
+    expect(card('va').module_history).toEqual([])
+    expect(recordsOf('va')).toHaveLength(0)
+    expect(db.records.every((r) => r.module === 'flashcard')).toBe(true)
+    expect(card('vb').module_history).toEqual(['flashcard'])
+    expect(res.ok && res.acked).toEqual([`apple@${T1}@not-a-module`, `banana@${T2}@flashcard`])
+  })
+})

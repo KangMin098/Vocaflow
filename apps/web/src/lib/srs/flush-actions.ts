@@ -14,7 +14,8 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { createClient } from '@/lib/supabase/server';
 import { applyReview } from '@/lib/srs';
-import type { ModuleId, RatingValue, SrsCard } from '@/lib/srs';
+import type { RatingValue, SrsCard } from '@/lib/srs';
+import { isModuleId } from './types';
 import {
   rowToCard,
   cardToUpdatePayload,
@@ -149,11 +150,18 @@ export async function flushPendingSrsResults(
       continue;
     }
     seen.add(dedupeKey); // 한 요청 안의 중복도 같은 자로 막는다
+    // 모르는 모듈 값은 module_history 와 learning_records.module(NOT NULL module_id enum)에 쓸 수 없다.
+    //   기록 없이 D/S 만 움직이면 위 멱등 가드(기록 기준)가 재전송을 못 걸러 이중 적용되고, 그대로 insert 하면
+    //   enum 오류로 이 flush 전체가 매번 실패해 큐가 막힌다 — 건너뛴 수로 세고 ACK 해 큐에서 내린다.
+    if (!isModuleId(it.module)) {
+      skipped += 1;
+      continue;
+    }
     const card = running.get(key) ?? rowToCard(row);
     const result = applyReview({
       card,
       rating: clampRating(it.rating),
-      module: it.module as ModuleId,
+      module: it.module,
       reviewedAt: new Date(it.reviewedAt),
     });
     running.set(key, result.card);

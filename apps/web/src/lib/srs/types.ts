@@ -85,6 +85,30 @@ export type ModuleId =
   | 'wordfall-cadence'; // L4c 듣기 케이던스 (리듬 계열)
 
 /**
+ * ModuleId 의 런타임 목록 — 클라이언트가 보낸 문자열을 DB enum(module_id)에 쓰기 전에 거른다.
+ * 아래 `_ModuleIdsExhaustive` 가 union 과 목록이 어긋나면 타입 오류를 낸다.
+ */
+export const MODULE_IDS = [
+  'flashcard', 'spellforge', 'wordblitz', 'pairflip', 'scriptquiz', 'dictation',
+  'wordvault', 'workspace', 'textviewer', 'echo', 'cascade', 'connections',
+  'word-economy', 'daily-blitz', 'letter-forge', 'ghost-race', 'glyph-tongue',
+  'word-customs', 'lexicon-hands', 'lexicon-detective', 'morpheme-rules',
+  'silent-rule', 'lexicon-estate', 'word-orrery', 'pirate-quest',
+  'wordsmith-vigil', 'morphmerge', 'wordfall-cadence',
+] as const satisfies readonly ModuleId[];
+
+type _ModuleIdsExhaustive = Exclude<ModuleId, (typeof MODULE_IDS)[number]> extends never
+  ? true
+  : never;
+export const _moduleIdsExhaustive: _ModuleIdsExhaustive = true;
+
+const MODULE_ID_SET: ReadonlySet<string> = new Set(MODULE_IDS);
+
+export function isModuleId(value: unknown): value is ModuleId {
+  return typeof value === 'string' && MODULE_ID_SET.has(value);
+}
+
+/**
  * 사용자 단계 — §17.2 [2] 상태 축 — 사용자 상태
  * Hub 진입 시 user_stats.mastery_level 1쿼리로 조회
  */

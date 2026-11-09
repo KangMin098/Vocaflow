@@ -107,7 +107,7 @@ export async function gradeScriptQuizAnswer(
         p_question_id: submission.questionId,
         p_selected_index: submission.selectedIndex,
       })
-      if (error) return { ok: false, error: error.message }
+      if (error) return { ok: false, error: '지금은 채점할 수 없어요. 다시 시도해 주세요.' }
       return mapSubmitResult(data, submission.questionId)
     } catch {
       return { ok: false, error: '지금은 채점할 수 없어요. 다시 시도해 주세요.' }
@@ -131,7 +131,7 @@ export async function gradeScriptQuizAnswer(
     .eq('text_id', source.textId)
     .eq('id', questionId)
     .maybeSingle()
-  if (error) return { ok: false, error: error.message }
+  if (error) return { ok: false, error: '지금은 채점할 수 없어요. 다시 시도해 주세요.' }
   if (!data) return { ok: false, error: '이 문항을 찾지 못했어요.' }
   return toGrade(data as unknown as AnswerRow, selectedIndex)
 }
