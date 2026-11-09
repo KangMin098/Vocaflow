@@ -10,6 +10,7 @@ import { redirect } from 'next/navigation'
 
 import { DiagnosisBoard, boardHref, parseBoardTab } from '@/components/csat/diagnosis/DiagnosisBoard'
 import { DiagnosisShell } from '@/components/csat/diagnosis/DiagnosisShell'
+import { IdentityUnavailable } from '@/components/csat/diagnosis/IdentityUnavailable'
 import { MapScreen, parseMapView } from '@/components/csat/diagnosis/map/MapScreen'
 import { MapPreparing } from '@/components/csat/diagnosis/map/MapPreparing'
 import { RecordDetailModal } from '@/components/csat/diagnosis/RecordDetailModal'
@@ -29,7 +30,15 @@ export const dynamic = 'force-dynamic'
 const BASE = '/csat/diagnosis'
 
 export default async function DiagnosisPage({ searchParams }: { searchParams: { tab?: string; view?: string; modal?: string; record?: string; focus?: string; asof?: string; task?: string; map_task?: string; ws?: string; step?: string; map_ws?: string; map_plan?: string; map_goal?: string; map_legacy?: string } }) {
-  const { userId } = await learnerSession()
+  const { userId, identity } = await learnerSession()
+  // 로그인 확인 실패는 비로그인이 아니다 — 로그인 화면으로 보내지 않고 같은 주소를 다시 열게 한다
+  if (identity === 'unavailable') {
+    return (
+      <DiagnosisShell exams={await railExams()} screen="report">
+        <IdentityUnavailable href="/csat/diagnosis" />
+      </DiagnosisShell>
+    )
+  }
   if (!userId) redirect('/login?next=/csat/diagnosis')
   const { tab, view } = parseBoardTab(searchParams.tab, searchParams.view, { map: true })
   const db = createAdminClient() as unknown as SupabaseClient

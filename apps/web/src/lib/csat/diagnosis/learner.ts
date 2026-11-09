@@ -15,12 +15,23 @@ import { keysetSelect } from '@/lib/supabase/keyset-select'
 import { createAdminClient } from '@/lib/supabase/admin'
 import { createClient } from '@/lib/supabase/server'
 
-export async function learnerSession(): Promise<{ db: SupabaseClient; userId: string | null }> {
+/**
+ * 로그인 판정 — `signed_out` 은 세션이 없음이 **확인된** 경우(AuthSessionMissingError · 오류 없이 user null)뿐이다.
+ * 그 밖의 인증 조회 오류 · 예외는 `unavailable`(누구인지 모름) — 로그인한 학습자를 로그인 화면으로 보내거나 손님으로 그리지 않는다
+ * (T-0413 · T-0474 와 같은 규칙). 화면은 「읽지 못했어요 · 다시 불러오기」 로 둔다.
+ */
+export type LearnerIdentity = 'ok' | 'signed_out' | 'unavailable'
+
+export async function learnerSession(): Promise<{ db: SupabaseClient; userId: string | null; identity: LearnerIdentity }> {
   const db = (await createClient()) as unknown as SupabaseClient
-  const {
-    data: { user },
-  } = await db.auth.getUser()
-  return { db, userId: user?.id ?? null }
+  try {
+    const { data, error } = await db.auth.getUser()
+    if (error && (error as { name?: unknown }).name !== 'AuthSessionMissingError') return { db, userId: null, identity: 'unavailable' }
+    const userId = data?.user?.id ?? null
+    return { db, userId, identity: userId ? 'ok' : 'signed_out' }
+  } catch {
+    return { db, userId: null, identity: 'unavailable' }
+  }
 }
 
 interface SessionKey { id: string; exam_id: string; taken_at: string; created_at: string }
@@ -28,7 +39,9 @@ interface SessionKey { id: string; exam_id: string; taken_at: string; created_at
 /** 홈 카드 — 실패해도 홈을 깨뜨리지 않는다. 못 읽음(error)과 기록 없음(none)은 다른 상태다 */
 export async function loadHomeDiagnosis(): Promise<HomeDiagnosis> {
   try {
-    const { userId } = await learnerSession()
+    const { userId, identity } = await learnerSession()
+    // 누구인지 확인하지 못한 것은 비로그인이 아니다 — 「기록 없음 · 로그인하면」 으로 안내하지 않는다
+    if (identity === 'unavailable') return { kind: 'error' }
     if (!userId) return { kind: 'anon' }
     // userId 는 위 로그인 확인에서만 온다 — 서버 클라이언트는 그 학습자의 행만 읽는다
     const db = createAdminClient() as unknown as SupabaseClient
