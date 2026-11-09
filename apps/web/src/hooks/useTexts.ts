@@ -111,7 +111,8 @@ type JoinedRow = TextsRow & { library_books: LibraryBookMeta | null }
 
 /**
  * v06.32 — getResumeTarget 로직 client-side 동일 적용 (서버 redirect 우회).
- * 우선순위: in_progress > not_started > 첫 chapter.
+ * 우선순위: 읽던 장(in_progress · extracted — reading-lifecycle 정본) > not_started > 첫 chapter.
+ *   단어 추출(extracted)은 독서 완료가 아니다 — lib/library/resume-queries · complete-chapter 와 같은 장으로 재개한다.
  */
 function groupReadingLifecycle(rows: JoinedRow[], total: number) {
   const states = rows.map(r => readingLifecycleFromStatus(r.status, Number(r.progress_percent ?? 0)))
@@ -119,11 +120,10 @@ function groupReadingLifecycle(rows: JoinedRow[], total: number) {
   return states.some(s => s !== 'not_started') ? 'in_progress' as const : 'not_started' as const
 }
 function pickResumeTextId(sortedChapters: JoinedRow[]): string | null {
-  const inProg = sortedChapters.find((r) => r.status === 'in_progress')
+  const lifecycleOf = (r: JoinedRow) => readingLifecycleFromStatus(r.status, Number(r.progress_percent ?? 0))
+  const inProg = sortedChapters.find((r) => lifecycleOf(r) === 'in_progress')
   if (inProg) return inProg.id
-  const notStarted = sortedChapters.find(
-    (r) => !r.status || r.status === 'not_started',
-  )
+  const notStarted = sortedChapters.find((r) => lifecycleOf(r) === 'not_started')
   if (notStarted) return notStarted.id
   return sortedChapters[0]?.id ?? null
 }
