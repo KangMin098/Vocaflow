@@ -35,8 +35,25 @@ function mondayOf(d: Date): string {
   return monday.toISOString().slice(0, 10)
 }
 
-/** 격려형 코멘트(§철학3 Empathetic · Lora italic 렌더). 압박/비난 금지. */
-/** 현재(또는 지정) 주의 daily_activity 를 집계 → weekly_reports upsert. 멱등. */
+const WEEK_START_INVALID = '주 시작일이 올바르지 않습니다.'
+/** 리포트 주 시작일의 하한 — 그 전에는 daily_activity 가 없다(격자 밖 과거 입력 거부) */
+const WEEK_START_FLOOR = '2020-01-01'
+
+/**
+ * 지정 주 시작일 검증 — `YYYY-MM-DD` · 실재하는 날짜 · 월요일 · 하한 이상 · 이번 주 월요일(latest) 이하.
+ * 문자열 비교는 ISO date 형식이 같을 때만 날짜 순서와 같다(형식 검사가 먼저다).
+ */
+function isValidWeekStart(s: string, latest: string): boolean {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(s)) return false
+  const t = Date.parse(`${s}T00:00:00Z`)
+  if (!Number.isFinite(t)) return false
+  const d = new Date(t)
+  if (d.toISOString().slice(0, 10) !== s) return false // 2026-02-30 같은 넘침 거부
+  if (d.getUTCDay() !== 1) return false
+  return s >= WEEK_START_FLOOR && s <= latest
+}
+
+/** 현재(또는 지정) 주의 daily_activity 를 집계 → weekly_reports upsert. 멱등. 지정 주가 검증에 어긋나면 { ok: false, error } */
 export async function generateWeeklyReport(
   weekStartIso?: string,
 ): Promise<{ ok: boolean; error?: string }> {
@@ -47,7 +64,11 @@ export async function generateWeeklyReport(
   if (!user) return { ok: false, error: '로그인이 필요합니다.' }
 
   const lc = loose(client)
-  const weekStart = weekStartIso ?? mondayOf(new Date())
+  // 서버 액션 인자는 클라이언트 문자열이다 — 검증 없이 Date 에 넣으면 잘못된 값이 RangeError 로 던져지고,
+  // 월요일 아닌 날 · 아직 오지 않은 주는 (user_id, week_start) 격자 밖 리포트를 만든다. 기본 경로(undefined)는 그대로 이번 주 월요일
+  const thisMonday = mondayOf(new Date())
+  if (weekStartIso !== undefined && !isValidWeekStart(weekStartIso, thisMonday)) return { ok: false, error: WEEK_START_INVALID }
+  const weekStart = weekStartIso ?? thisMonday
   const weekEnd = new Date(new Date(`${weekStart}T00:00:00Z`).getTime() + 6 * 86_400_000)
     .toISOString()
     .slice(0, 10)
