@@ -72,17 +72,20 @@ export function DictationHubClient({ data, viewerId }: { data: DictationHubData;
   const [starting, setStarting] = useState(false)
   const [startError, setStartError] = useState<string | null>(null)
   /**
-   * 이어하기 — 서버가 준 DB 값으로 먼저 그리고, 이 기기 캐시가 있으면 그쪽으로 바꾼다.
+   * 이어하기 — 서버가 준 DB 값으로 먼저 그리고, 이 기기 캐시에 **이 학습자(viewerId)의** 미완주 세션이 있으면 그쪽으로 바꾼다.
    * 폰에서 시작하고 PC 에서 허브를 열어도 떠야 하므로 둘 다 본다(세션 URL 복원과 같은 이유).
+   * 캐시는 기기 공용이라 주인을 대조한다 — 공용 PC 의 다른 계정 세션으로 서버 값을 덮으면 남의 세션 링크가 뜨고 내 이어하기가 사라진다.
+   * viewerId 가 없거나(서버가 사용자를 못 읽음) 내 캐시가 없으면 서버 값을 그대로 둔다.
    */
   const [resumeId, setResumeId] = useState<string | null>(data.resumeSessionId)
   /** [다시 시도] 가 서버 렌더를 다시 받는 동안 — 버튼이 죽은 것처럼 보이면 안 된다. */
   const [retrying, startRetry] = useTransition()
 
   useEffect(() => {
-    const local = getResumableSession()?.id ?? null
+    if (!viewerId) return
+    const local = getResumableSession(viewerId)?.id ?? null
     if (local) setResumeId(local)
-  }, [])
+  }, [viewerId])
 
   const startDaily = useCallback(async () => {
     if (!daily || starting) return

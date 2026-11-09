@@ -75,11 +75,14 @@ export function deleteSession(id: string): void {
 }
 
 /**
- * 완주하지 않은 가장 최근 세션 — 허브 "이어하기".
+ * 완주하지 않은 가장 최근 세션 — 허브 "이어하기". **이 학습자(ownerId)의 것만.**
  *
  * ⚠️ `isUsable` 를 함께 본다. 그리지 못하는 세션을 이어하기로 내놓으면 **허브가 자기 손으로
  *    막다른 화면으로 보내는 링크**를 만든다(인덱스가 끝을 넘었거나 형태가 깨진 캐시).
+ * ⚠️ 주인을 본다. 이 캐시는 기기 공용이라 공용 PC 에서 다른 계정의 미완주 세션이 남아 있을 수 있다 —
+ *    주인 없이 고르면 허브가 남의 세션 링크를 「이어하기」로 내놓고, 서버가 아는 내 미완주 세션을 덮어 지운다.
+ *    주인이 기록되지 않은 옛 캐시(owner 없음)는 올리지 않는다(누구 것인지 모른다).
  */
-export function getResumableSession(): DictationSession | undefined {
-  return readAll().find((s) => isUsable(s) && !s.completedAt)
+export function getResumableSession(ownerId: string): DictationSession | undefined {
+  return readAll().find((s) => isUsable(s) && !s.completedAt && s.owner === ownerId)
 }

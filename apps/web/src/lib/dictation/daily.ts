@@ -70,15 +70,17 @@ async function fetchDueSentences(
 ): Promise<DictationSentence[]> {
   // next_review_at 이 이른 순 — 지금 가장 흔들리는 단어부터.
   // 아직 복습일이 안 온 단어까지 포함해 풀을 넓게 잡고(예문 없는 행이 많다) 앞에서 자른다.
-  const { data } = await client
+  const { data, error } = await client
     .from('vocabularies')
     .select('word, lemma, example_sentence, next_review_at, text_id')
     .eq('user_id', userId)
     .not('example_sentence', 'is', null)
     .order('next_review_at', { ascending: true, nullsFirst: false })
     .limit(120)
+  // 조회 오류는 던진다 — 빈 배열로 접으면 조립이 null(「재료 없음」)이 돼 허브가 「첫 세션을 마치면…」을 말한다(fetchTodayDone 과 같은 결)
+  if (error || !Array.isArray(data)) throw new Error(`복습 임박 문장 조회 실패: ${error?.message ?? '배열이 아님'}`)
 
-  const rows = (data ?? []) as DueVocabRow[]
+  const rows = data as DueVocabRow[]
   if (rows.length === 0) return []
 
   const formsMap = await loadInflectedForms(
@@ -125,7 +127,8 @@ async function fetchRetrySentences(
   limit: number,
 ): Promise<DictationSentence[]> {
   const { data, error } = await client.rpc('dictation_recent_misses', { p_limit: 8 })
-  if (error) return []
+  // 조회 오류는 던진다 — 빈 배열로 접지 않는다(위 fetchDueSentences 와 같은 이유). 정상 응답의 null 은 0행이다.
+  if (error) throw new Error(`재도전 문장 조회 실패: ${error.message}`)
   const rows = (data ?? []) as MissRow[]
   const out: DictationSentence[] = []
   for (const r of rows) {
@@ -156,14 +159,16 @@ async function fetchFreshSentences(
 ): Promise<DictationSentence[]> {
   // content 로 거르지 않는다 — 도서 챕터는 texts.content 가 NULL 이고 본문이
   // content_chunks 에 있다(source.loadTextContent). 걸러내면 도서가 통째로 빠진다.
-  const { data } = await client
+  const { data, error } = await client
     .from('texts')
     .select('id, title, content, chapter_title, chapter_idx, library_book_id, last_opened')
     .eq('user_id', userId)
     .order('last_opened', { ascending: false, nullsFirst: false })
     .limit(3)
+  // 조회 오류는 던진다 — 빈 배열로 접지 않는다(fetchDueSentences 와 같은 이유)
+  if (error || !Array.isArray(data)) throw new Error(`읽던 자료 조회 실패: ${error?.message ?? '배열이 아님'}`)
 
-  const rows = (data ?? []) as Array<{
+  const rows = data as Array<{
     id: string
     title: string | null
     content: string | null
@@ -177,7 +182,8 @@ async function fetchFreshSentences(
     if (out.length >= limit) break
     let body = t.content ?? ''
     if (body.trim().length === 0) {
-      const { data: rpcData } = await client.rpc('get_chapter_content', { p_text_id: t.id })
+      const { data: rpcData, error: rpcError } = await client.rpc('get_chapter_content', { p_text_id: t.id })
+      if (rpcError) throw new Error(`읽던 자료 본문 조회 실패: ${rpcError.message}`)
       body = typeof rpcData === 'string' ? rpcData : ''
     }
     const pool = splitSentences(body).filter(
