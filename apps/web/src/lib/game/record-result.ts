@@ -112,13 +112,19 @@ export type RecordResult =
  * 경합은 UNIQUE(user_id, word) 가 잡는다 — 같은 세션에서 같은 단어가 동시에 두 번
  * 들어오면 뒤엣것이 23505 로 실패하고, 호출부는 그 다음 조회에서 정상 경로를 탄다.
  */
+/**
+ * 승격 결과 — 셋을 가른다. `absent`(세트에 없음 · 뜻 없음)만 not-mine 이고, `failed`(조회 · 담기 실패)는
+ * 「내 단어 아님」이 아니라 「이번엔 확인하지 못함」이다 — not-mine 으로 확정하면 결합 실패로 세어지고 다음 기록 때 다시 담아 보지 않는다.
+ */
+type Promotion = { kind: 'promoted' | 'existing'; row: VocabularyRow } | { kind: 'absent' } | { kind: 'failed' };
+
 async function promoteFromSet(
   client: SupabaseClient,
   userId: string,
   normalizedWord: string,
   setId: string,
-): Promise<VocabularyRow | null> {
-  const { data } = await client
+): Promise<Promotion> {
+  const { data, error: readErr } = await client
     .from('shared_words')
     .select('word, lemma, meaning_ko, example_en, source_sentence, pronunciation, part_of_speech, cefr_level')
     .eq('set_id', setId)
@@ -136,10 +142,12 @@ async function promoteFromSet(
     part_of_speech: string | null;
     cefr_level: string | null;
   } | null;
-  if (!src) return null;
+  // 세트 조회 실패는 「세트에 없음」이 아니다 — 이번 기록만 보류한다(호출부가 ok:false 로 돌린다)
+  if (readErr) return { kind: 'failed' };
+  if (!src) return { kind: 'absent' };
 
   const meaning = (src.meaning_ko ?? '').trim();
-  if (!meaning) return null;
+  if (!meaning) return { kind: 'absent' };
 
   const base = {
     user_id: userId,
@@ -162,13 +170,32 @@ async function promoteFromSet(
   // 없으면 INSERT 전체가 23503 으로 죽는다 — 부가 정보 하나 때문에 승격을 통째로 잃는다.
   // 그래서 붙여 보고, 실패하면 **lemma 없이 다시** 담는다(결합 키는 어차피 소문자 word 다).
   const first = await insert(src.lemma ? { ...base, lemma: src.lemma } : base);
-  if (!first.error && first.data) return first.data as VocabularyRow;
-  if (!src.lemma) return null;
+  if (!first.error && first.data) return { kind: 'promoted', row: first.data as VocabularyRow };
+  // 같은 세션의 동시 호출이 먼저 담았다(UNIQUE 23505) — 그 행을 읽어 이어 간다(이번 호출이 담은 것은 아니다)
+  if (first.error?.code === '23505') return readOwnRow(client, userId, normalizedWord);
+  if (!src.lemma) return { kind: 'failed' };
 
   const retry = await insert(base);
-  if (retry.error || !retry.data) return null;
-  return retry.data as VocabularyRow;
+  if (!retry.error && retry.data) return { kind: 'promoted', row: retry.data as VocabularyRow };
+  if (retry.error?.code === '23505') return readOwnRow(client, userId, normalizedWord);
+  // 담기 실패 — 세트에 없는 것이 아니다. 다음 기록 때 다시 담아 본다
+  return { kind: 'failed' };
 }
+
+/** UNIQUE 경합 뒤 이미 있는 내 행을 읽는다 — 못 읽으면 실패(not-mine 아님) */
+async function readOwnRow(client: SupabaseClient, userId: string, normalizedWord: string): Promise<Promotion> {
+  const { data, error } = await client
+    .from('vocabularies')
+    .select(VOCAB_COLUMNS)
+    .eq('user_id', userId)
+    .eq('word', normalizedWord)
+    .maybeSingle();
+  if (error || !data) return { kind: 'failed' };
+  return { kind: 'existing', row: data as VocabularyRow };
+}
+
+/** 승격(세트 조회 · 담기) 실패 — 저장 여부를 확인하지 못했다. 백엔드 원문은 싣지 않는다 */
+const PROMOTE_FAILED_COPY = '세트 단어를 내 단어장에 담는 조회를 확인하지 못했어요.';
 
 const VOCAB_COLUMNS =
   'id, user_id, text_id, word, meaning, example_sentence, pronunciation, difficulty, stability, last_review_at, next_review_at, module_history, review_count, created_at';
@@ -201,9 +228,13 @@ export async function recordGameResult(
   if (!vocabRow) {
     const setId = input.content?.type === 'set' ? input.content.id : undefined;
     if (!setId) return { ok: true, updated: false, reason: 'not-mine' };
-    vocabRow = await promoteFromSet(client, user.id, normalizedWord, setId);
-    if (!vocabRow) return { ok: true, updated: false, reason: 'not-mine' };
-    promoted = true;
+    const promotion = await promoteFromSet(client, user.id, normalizedWord, setId);
+    if (promotion.kind === 'absent') return { ok: true, updated: false, reason: 'not-mine' };
+    // 조회 · 담기 실패는 not-mine 으로 확정하지 않는다 — 화면(play-scaffold)은 「저장 결과를 확인하지 못했어요」로 말하고,
+    //   같은 단어의 다음 기록이 다시 담아 본다(세트 단어의 복습 등록이 조용히 빠지지 않게).
+    if (promotion.kind === 'failed') return { ok: false, error: PROMOTE_FAILED_COPY };
+    vocabRow = promotion.row;
+    promoted = promotion.kind === 'promoted';
   }
 
   // ── FSRS 무결성 가드 (v07.8) ──────────────────────────────────────────
