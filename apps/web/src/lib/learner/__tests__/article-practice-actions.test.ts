@@ -16,7 +16,7 @@ const state = {
   articleBody: BODY,
   rpc: { data: [row] as unknown, error: null as null | { code?: string; message: string } },
   profileError: null as null | { message: string },
-  submit: { data: { correct: true, attempt_id: '99999999-9999-4999-8999-999999999999', answer_key: null } as unknown, error: null as null | { message: string } },
+  submit: { data: { correct: true, attempt_id: '99999999-9999-4999-8999-999999999999', answer_key: null } as unknown, error: null as null | { code?: string; message: string; status?: number } },
   submitCalls: [] as unknown[],
   rpcCalls: [] as string[],
   /** 영수증 wrapper 응답 — 없으면 설치 전(PGRST202) */
@@ -120,10 +120,10 @@ describe('reviewed evidence is attached only after a valid Grass grade receipt',
     expect(result).not.toHaveProperty('reviewedEvidence')
     expect(state.submitCalls).toHaveLength(1)
   })
-  it('grade RPC rejection remains the original failure', async () => {
+  it('known SQL grade RPC rejection remains the original failure', async () => {
     prepare()
-    state.submit.error = { message: 'controlled grade rejection' }
-    expect(await submitArticlePractice(ctx, title, { choice: 2 })).toEqual({ ok: false, error: 'controlled grade rejection' })
+    state.submit.error = { code: 'P0001', message: 'Item not available' }
+    expect(await submitArticlePractice(ctx, title, { choice: 2 })).toEqual({ ok: false, error: 'Item not available' })
     expect(state.submitCalls).toHaveLength(1)
   })
   it.each([payload.passage + ' ', 'X' + payload.passage.slice(1), payload.passage.replace('Springtime is', 'Springtime  is')])('same item with drifted passage keeps its grade but no optional data', async passage => {
@@ -276,7 +276,7 @@ describe('submitArticlePractice', () => {
     expect((await submitArticlePractice(CTX, ITEM, { choice: 1 })).ok).toBe(false)
   })
   it('서버 거부(잠금 뒤 재확인 실패 등)는 오답이 아닌 실패', async () => {
-    state.submit = { data: null, error: { message: 'Stale copy' } }
+    state.submit = { data: null, error: { code: 'P0001', message: 'Stale copy' } }
     expect(await submitArticlePractice(CTX, ITEM, { choice: 1 })).toEqual({ ok: false, error: 'Stale copy' })
   })
   it('선택 누락·범위 밖·다른 문항·후보 철회·판본 불일치·프로필 조회 오류는 서버 제출 전에 막는다', async () => {
@@ -318,8 +318,8 @@ describe('article reviewed choice adapter — getter와 같은 문항의 단일 
   })
   it.each(['blank', 'content_match'] as const)('%s 제출 오류는 오답 결과로 바꾸지 않는다', async (type) => {
     state.rpc = { data: [{ ...row, type }], error: null }
-    state.submit.error = { message: 'Controlled unavailable grade' }
-    expect(await submitArticlePractice(CTX, ITEM, { choice: 3 })).toEqual({ ok: false, error: 'Controlled unavailable grade' })
+    state.submit.error = { code: 'P0001', message: 'Item not available' }
+    expect(await submitArticlePractice(CTX, ITEM, { choice: 3 })).toEqual({ ok: false, error: 'Item not available' })
     expect(state.submitCalls).toHaveLength(1)
   })
   it.each(['blank', 'content_match'] as const)('%s도 계정 교체 · 현재 본문 변경 · 후보 철회 때 채점하지 않는다', async (type) => {
@@ -523,8 +523,8 @@ describe('remaining reviewed annotations post-grade', () => {
     prepareRemaining(item)
     state.submit.data = { correct: true, attempt_id: 'not-a-uuid' }
     expect((await submitArticlePractice({ ...CTX, articleId: item.articleId }, item.itemId, { choice: 2 })).ok).toBe(false)
-    state.submit.error = { message: 'controlled rejection' }
-    expect(await submitArticlePractice({ ...CTX, articleId: item.articleId }, item.itemId, { choice: 2 })).toEqual({ ok: false, error: 'controlled rejection' })
+    state.submit.error = { code: 'P0001', message: 'Item not available' }
+    expect(await submitArticlePractice({ ...CTX, articleId: item.articleId }, item.itemId, { choice: 2 })).toEqual({ ok: false, error: 'Item not available' })
     expect(state.submitCalls).toHaveLength(2)
   })
   it.each(REMAINING_REVIEWED_ITEMS)('remaining reviewed $itemId revision drift keeps original successful grade', async item => {
@@ -633,8 +633,8 @@ describe('DishUp reviewed annotations post-grade', () => {
       expect(result.ok).toBe(false)
       expect(result).not.toHaveProperty('reviewedEvidence')
     }
-    state.submit.error = { message: 'controlled rejection' }
-    expect(await submitArticlePractice(ctx, item.itemId, { choice: 2 })).toEqual({ ok: false, error: 'controlled rejection' })
+    state.submit.error = { code: 'P0001', message: 'Item not available' }
+    expect(await submitArticlePractice(ctx, item.itemId, { choice: 2 })).toEqual({ ok: false, error: 'Item not available' })
   })
   it('crossed DishUp passage keeps the grade but attaches nothing', async () => {
     const [blank, contentMatch] = DISHUP_REVIEWED_ITEMS
@@ -674,5 +674,37 @@ describe('T-0503 Core 2 — 영수증 wrapper 확인은 「없는 함수」 일 
     expect(r).toEqual({ ok: false, error: '제출한 답이 저장됐는지 확인하지 못했어요. 같은 답을 바로 다시 보내면 두 번 기록될 수 있어요.', outcomeUnknown: true })
     expect(state.submitCalls).toHaveLength(0)
     expect(state.rpcCalls).toEqual(['get_chapter_content', 'article_practice_items', 'submit_article_practice_receipted'])
+  })
+})
+
+describe.each([
+  ['직접 기존 제출', undefined],
+  ['영수증 함수 미설치 후 기존 제출', row.payload],
+] as const)('%s — 저장 여부가 불명확하면 재제출을 유도하지 않는다', (_route, presented) => {
+  it.each([
+    { code: '', message: 'TypeError: fetch failed', status: 0 },
+    { code: '57014', message: 'canceling statement due to statement timeout' },
+    { code: 'XX000', message: 'unclassified backend error' },
+  ])('$message 응답은 결과 미확인으로 반환하고 제출을 반복하지 않는다', async error => {
+    state.submit.error = error
+    const result = await submitArticlePractice(CTX, ITEM, { choice: 2 }, undefined, presented)
+    expect(result).toEqual({ ok: false, error: '제출한 답이 저장됐는지 확인하지 못했어요. 같은 답을 바로 다시 보내면 두 번 기록될 수 있어요.', outcomeUnknown: true })
+    expect(state.submitCalls).toHaveLength(1)
+    expect(state.rpcCalls).toEqual([
+      'get_chapter_content', 'article_practice_items',
+      ...(presented ? ['submit_article_practice_receipted'] : []),
+      'submit_article_practice',
+    ])
+    expect(result).not.toHaveProperty('reviewedEvidence')
+    expect(result).not.toHaveProperty('receipt')
+  })
+
+  it.each([
+    { code: 'P0001', message: 'Item not available' },
+    { code: 'PGRST202', message: 'Could not find the function public.submit_article_practice' },
+  ])('실행 전 거부/확인된 SQL 롤백 $code 는 일반 실패로 유지한다', async error => {
+    state.submit.error = error
+    expect(await submitArticlePractice(CTX, ITEM, { choice: 2 }, undefined, presented)).toEqual({ ok: false, error: error.message })
+    expect(state.submitCalls).toHaveLength(1)
   })
 })
