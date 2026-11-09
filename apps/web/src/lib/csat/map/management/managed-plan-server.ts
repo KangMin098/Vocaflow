@@ -8,6 +8,8 @@ import { readLearnerCatalog,readRelease } from './server'
 import { buildManagedPlan,managedMetadata,sameManagedRequest,type ManagedPlanRequest } from './managed-plan'
 export const managedTemplate=(workspaceId:string)=>`ws.managed-${createHash('sha256').update(workspaceId).digest('hex').slice(0,20)}`
 export class ManagedPlanConflict extends Error {}
+/** 저장 구조 미설치(승인 대기) — 라우트가 503 으로 메시지를 그대로 낸다 */
+export class ManagedPlanUnavailable extends Error {}
 export async function readManagedPlans(db:SupabaseClient,userId:string) {
   const saved=await loadSavedPlans(db,userId)
   const plans=[]
@@ -27,7 +29,7 @@ export async function saveManagedPlan(db:SupabaseClient,userId:string,request:Ma
   const current=await readLearnerCatalog(db)
   if(current.status!=='active'||!current.catalog||current.catalog.releaseId!==request.releaseId)throw new ManagedPlanConflict('학습 기준이 바뀌었어요. 지도를 다시 확인해 주세요.')
   const built=buildManagedPlan(current.catalog,request)
-  const saved=await loadSavedPlans(db,userId);if(saved.status!=='installed')throw Error('계획 저장 기능을 준비하고 있어요.')
+  const saved=await loadSavedPlans(db,userId);if(saved.status!=='installed')throw new ManagedPlanUnavailable('계획 저장 기능을 준비하고 있어요.')
   const template=managedTemplate(request.workspaceId);const old=saved.byTemplate[template]
   const res=await commitPlan(db,{userId,template,templateTasks:built.order,canon:`map-${request.releaseId}`,plan:built,reason:!old?'initial':managedMetadata(old.latest.plan)?.releaseId!==request.releaseId?'definition_change':'learner_adjust',note:null,asOf:now,goalVersionId:saved.goalVersionId,expectedVersion:request.expectedVersion,clientKey:request.clientKey,restoreOf:null})
   if(!res.ok){if(res.status===409)throw new ManagedPlanConflict('계획이 먼저 바뀌었어요. 다시 불러와 주세요.');throw Error('계획을 저장하지 못했어요. 다시 확인해 주세요.')}
