@@ -11,15 +11,16 @@ import { BookOpenCheck } from 'lucide-react'
 
 import { CsatShell } from '@/components/csat/home/CsatShell'
 import { AuthoredRunner } from '@/components/csat/authored/AuthoredRunner'
+import { IdentityUnavailable } from '@/components/csat/diagnosis/IdentityUnavailable'
 import { AUTHORED_ROLE_LABEL as ROLE_LABEL } from '@/lib/knowledge/authored/labels'
 import { loginUrlWithReturn } from '@/lib/auth/redirect'
 import { randomUUID } from 'node:crypto'
 
 import { openDelivered, recordOpen, taskKeyOf } from '@/lib/csat/authored/server'
+import { learnerSession } from '@/lib/csat/diagnosis/learner'
 import { AUTHORED_TASK_LABEL } from '@/lib/knowledge/authored/tasks'
 import { railExams } from '@/lib/csat/rail-data'
 import { createAdminClient } from '@/lib/supabase/admin'
-import { createClient } from '@/lib/supabase/server'
 
 import styles from '@/components/knowledge/practice.module.css'
 import { learnReturnHref, learnSelfHref } from '@/lib/csat/authored/learn-return'
@@ -33,11 +34,18 @@ export default async function LearnPage({ params, searchParams }: { params: { id
   //   돌아가는 곳은 원래 링크와 같은 전체 지도(Workspace 행 · 받은 자료 카드가 있는 화면) — 지도 홈(/csat)에는 Workspace 행이 없다(fbc5667f5 CI 실측)
   const returnHref = learnReturnHref(params.id, searchParams)
   if (!/^[a-z0-9][a-z0-9.-]{2,80}$/.test(params.id)) notFound()
-  const db = (await createClient()) as unknown as SupabaseClient
-  const { data: { user } } = await db.auth.getUser()
-  if (!user) redirect(loginUrlWithReturn(learnSelfHref(params.id, searchParams, searchParams.d)))
+  const { db, userId, email, identity } = await learnerSession()
+  // 로그인 확인 실패는 비로그인이 아니다 — 로그인 화면으로 보내지 않고 같은 주소를 다시 열게 한다
+  if (identity === 'unavailable') {
+    return (
+      <CsatShell place="practice" exams={await railExams()} pill={<><BookOpenCheck size={13} aria-hidden="true" />학습 · 자료</>} bare>
+        <IdentityUnavailable href={learnSelfHref(params.id, searchParams, searchParams.d)} />
+      </CsatShell>
+    )
+  }
+  if (!userId) redirect(loginUrlWithReturn(learnSelfHref(params.id, searchParams, searchParams.d)))
   // 출처 = 지도 · Workspace 링크의 납품 id(?d=). 같은 자료가 여러 묶음 · 역할로 납품됐으면 고르게 한다(최신 추측 금지 · FI-001)
-  const opened = await openDelivered(createAdminClient() as unknown as SupabaseClient, db, user.id, `authored:${params.id}`, searchParams.d ?? null)
+  const opened = await openDelivered(createAdminClient() as unknown as SupabaseClient, db, userId, `authored:${params.id}`, searchParams.d ?? null)
     .catch((e: unknown) => { console.error('[csat-learn] 자료 열기 실패', params.id, e instanceof Error ? e.message : e); throw e })
   const pill = <><BookOpenCheck size={13} aria-hidden="true" />학습 · {opened.status === 'ok' ? ROLE_LABEL[opened.view.role as keyof typeof ROLE_LABEL] ?? '자료' : '자료'}</>
   if (opened.status === 'choose') {
@@ -82,7 +90,7 @@ export default async function LearnPage({ params, searchParams }: { params: { id
   // FI-010 — 본문을 연 사실을 노출 원장에 남기고, 이 페이지의 제출은 같은 세션 id 를 쓴다(다른 페이지로 다시 열면 첫 노출이 아니다)
   const sessionId = randomUUID()
   const taskKey = await taskKeyOf(createAdminClient() as unknown as SupabaseClient, v.ref)
-  const opened2 = !v.done && taskKey ? await recordOpen(createAdminClient() as unknown as SupabaseClient, { id: user.id, email: user.email ?? null }, v, taskKey, sessionId, new Date().toISOString()) : false
+  const opened2 = !v.done && taskKey ? await recordOpen(createAdminClient() as unknown as SupabaseClient, { id: userId, email }, v, taskKey, sessionId, new Date().toISOString()) : false
   // FI-010(#302) — 본문을 학습자에게 주기 전에 열기(노출) 기록을 확보한다. 기록이 실패했는데 본문을 주면, 나중의 정상 열기 · 제출이
   //   「첫 노출 · 독립 근거」로 잘못 승격된다(본문은 이미 나갔다). 그래서 미완료 자료는 기록 실패 시 본문 없이 재진입 안내만 준다(fail-closed).
   //   본문을 주지 않았으므로 다음 정상 열기가 실제 첫 공개다 — 정상 첫 열기의 독립 수행은 막지 않는다. 완료 자료(다시 보기)는 노출 판정과 무관
