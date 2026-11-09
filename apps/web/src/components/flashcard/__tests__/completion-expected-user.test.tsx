@@ -48,7 +48,7 @@ vi.mock('@/lib/recommend/use-next-action', () => ({ useNextAction: () => undefin
 vi.mock('@/hooks/useSrsFlushOnLeave', () => ({ useSrsFlushOnLeave: () => {} }))
 vi.mock('@/hooks/useSpeechSynthesis', () => ({ useSpeechSynthesis: () => ({ speak: () => {}, cancel: () => {}, isPlaying: false, supported: false }) }))
 vi.mock('@/lib/srs/flush-session', () => ({ flushPendingSession: vi.fn(), flushScopedPending: vi.fn() }))
-vi.mock('@/lib/srs/session-storage', () => ({ getPendingResults: () => [], getSrsQueueOwner: () => null, pendingKey: () => '', pushPendingResult: vi.fn() }))
+vi.mock('@/lib/srs/session-storage', () => ({ getPendingResults: () => [], getSrsQueueOwner: () => null, hasPendingResult: () => false, pendingKey: () => '', pushPendingResult: vi.fn(), pushPendingResultAs: vi.fn() }))
 
 import { CompletionState } from '../CompletionState'
 import { FlashcardSession } from '../FlashcardSession'
