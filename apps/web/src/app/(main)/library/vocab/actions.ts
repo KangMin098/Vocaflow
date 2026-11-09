@@ -67,7 +67,8 @@ export async function subscribeSet(setId: string): Promise<SubscribeResult> {
     .select('id, is_published, category, curation_query')
     .eq('id', setId)
     .maybeSingle()
-  if (setErr) return { ok: false, reason: 'error', message: setErr.message }
+  // DB 오류 원문(HTML 응답 · Postgres 문장)을 학습자 토스트에 그대로 내지 않는다 — 아래 적재 경로와 같은 규칙(humanDbError)
+  if (setErr) return { ok: false, reason: 'error', message: humanDbError(setErr.message) }
   if (!set || !set.is_published) return { ok: false, reason: 'not_published' }
 
   // 1) 구독 upsert
@@ -77,7 +78,7 @@ export async function subscribeSet(setId: string): Promise<SubscribeResult> {
       { user_id: user.id, set_id: setId },
       { onConflict: 'user_id,set_id', ignoreDuplicates: true },
     )
-  if (subErr) return { ok: false, reason: 'error', message: subErr.message }
+  if (subErr) return { ok: false, reason: 'error', message: humanDbError(subErr.message) }
 
   // 2) 도서 챕터 세트 — L2 에 위임한다.
   //    리더에서 쓰는 것과 **같은 함수**라 선정 기준이 갈라지지 않는다:
@@ -93,7 +94,7 @@ export async function subscribeSet(setId: string): Promise<SubscribeResult> {
         ) => Promise<{ data: number | null; error: { message: string } | null }>
       }
     ).rpc('commit_chapter_vocab', { p_book_id: cq.book_id, p_chapter_idx: cq.chapter_idx })
-    if (cErr) return { ok: false, reason: 'error', message: cErr.message }
+    if (cErr) return { ok: false, reason: 'error', message: humanDbError(cErr.message) }
 
     const { count: total } = await supabase
       .from('shared_words')
@@ -124,7 +125,7 @@ export async function subscribeSet(setId: string): Promise<SubscribeResult> {
     .eq('set_id', setId)
     .order('sort_order', { ascending: true, nullsFirst: false })
     .limit(INITIAL_IMPORT_LIMIT)
-  if (wErr) return { ok: false, reason: 'error', message: wErr.message }
+  if (wErr) return { ok: false, reason: 'error', message: humanDbError(wErr.message) }
 
   // totalWords 는 **세트 전체 크기** — 이번에 담은 양(words.length)이 아니다.
   //   UI 가 "N개 중 M개 시작" 을 안내할 수 있어야 한다 (상한이 생겼으므로 둘이 다르다).
@@ -155,7 +156,7 @@ export async function subscribeSet(setId: string): Promise<SubscribeResult> {
     .select('word')
     .eq('user_id', user.id)
     .in('word', wordList)
-  if (exErr) return { ok: false, reason: 'error', message: exErr.message }
+  if (exErr) return { ok: false, reason: 'error', message: humanDbError(exErr.message) }
   const alreadyOwnedCount = existing?.length ?? 0
 
   // 청크 단위 upsert — UNIQUE(user_id, word) 충돌 무시
