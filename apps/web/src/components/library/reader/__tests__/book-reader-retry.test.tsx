@@ -10,7 +10,7 @@ import { describe, expect, it, vi } from 'vitest'
 vi.mock('next/navigation', () => ({ usePathname: () => '/library/books/b', useRouter: () => ({ push: vi.fn() }) }))
 vi.mock('@/lib/supabase/client', () => ({ createClient: () => ({}) }))
 
-import { ContentError } from '../BookContentReader'
+import { CHAPTER_LOAD_FAILURE_MESSAGE, ContentError } from '../BookContentReader'
 
 const SRC = readFileSync(path.resolve(__dirname, '../BookContentReader.tsx'), 'utf8').replace(/\r\n/g, '\n')
 
@@ -50,5 +50,23 @@ describe('본문 조회 실패 — 다시 불러오기', () => {
     expect(then).toContain('if (retryFocus.current) {')
     expect(then.indexOf('if (retryFocus.current) {')).toBeLessThan(then.indexOf('if (!content) return'))
     expect(then).toContain('contentRef.current?.focus({ preventScroll: true })')
+  })
+})
+
+describe('본문 조회 실패 — 학습자 문구 (서버 오류 원문 비노출)', () => {
+  it('실패 안내는 고정 한국어 문구 하나 · 조회 예외의 message(PostgREST · RLS 원문)는 화면 상태에 싣지 않는다', () => {
+    expect(CHAPTER_LOAD_FAILURE_MESSAGE).toMatch(/본문을 불러오지 못했어요/)
+    expect(CHAPTER_LOAD_FAILURE_MESSAGE).not.toMatch(/failed|error|permission/i)
+    const catchBlock = SRC.slice(SRC.indexOf('.catch((e) => {'), SRC.indexOf('.finally(() => {'))
+    expect(catchBlock).toContain('setFailure({ idx: activeIdx, message: CHAPTER_LOAD_FAILURE_MESSAGE })')
+    expect(catchBlock).not.toMatch(/message:\s*e(\.message|\s*instanceof)/)
+    // 원문은 콘솔에만 남긴다(진단 가능)
+    expect(catchBlock).toContain('console.error(')
+  })
+
+  it('안내 문구가 role=alert 에 그대로 보인다 · 원문 조각이 섞이지 않는다', () => {
+    const html = renderToString(<ContentError message={CHAPTER_LOAD_FAILURE_MESSAGE} retrying={false} onRetry={() => {}} />)
+    expect(html).toContain('이 장의 본문을 불러오지 못했어요')
+    expect(html).not.toContain('getChapterContent')
   })
 })

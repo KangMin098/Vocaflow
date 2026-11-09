@@ -274,8 +274,14 @@ export class StoryReaderSession {
       result = temporaryFailure()
     }
 
-    // 낡은 결과: 화면이 떠났거나 · 더 새 위치 요청이 있거나 · 인증이 바뀌었다.
-    if (epoch !== this.epoch || seq !== this.navSeq || !this.opts.auth.isCurrent(token)) return
+    // 낡은 결과: 화면이 떠났거나 · 더 새 위치 요청이 있다 — 새 상태가 이미 덮었으니 손대지 않는다.
+    if (epoch !== this.epoch || seq !== this.navSeq) return
+    // 인증 경계가 다시 확인 중(BFCache 복원 recheck)이라 결과를 적용하지 않는다. 다만 이 요청이 남긴 「저장하는 중」은 거둔다 —
+    //   두면 이동 링크 · 다시 시도가 영영 잠긴다(새로 고침 외 탈출구 없음). 성공 · 실패 어느 쪽도 말하지 않는다.
+    if (!this.opts.auth.isCurrent(token)) {
+      this.update({ ...this.snap, navPending: null, status: null })
+      return
+    }
 
     if (!result.ok) {
       if (isDenial(result.code)) {
@@ -342,9 +348,14 @@ export class StoryReaderSession {
       result = temporaryFailure()
     }
 
-    if (epoch !== this.epoch || this.completeSeq.get(input.unitIndex) !== seq || !this.opts.auth.isCurrent(token)) return
+    if (epoch !== this.epoch || this.completeSeq.get(input.unitIndex) !== seq) return
     this.completeSeq.delete(input.unitIndex)
     const completing = this.snap.completing.filter((u) => u !== input.unitIndex)
+    // 인증 재확인 중에 온 결과는 적용하지 않되, 이 단위의 「표시하는 중」은 거둔다(단추 · 상태 잠김 방지). 성공 · 실패 어느 쪽도 말하지 않는다.
+    if (!this.opts.auth.isCurrent(token)) {
+      this.update({ ...this.snap, completing, status: null })
+      return
+    }
 
     if (!result.ok) {
       if (isDenial(result.code)) {

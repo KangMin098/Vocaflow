@@ -642,3 +642,72 @@ describe('readerAuthDecision — 바뀜 화면 · 자동 새로 고침은 개인
     expect(refresh).toHaveBeenCalledTimes(1)
   })
 })
+
+describe('인증 재확인(BFCache recheck) 중에 도착한 결과 — 적용하지 않되 잠금은 거둔다', () => {
+  it('위치 저장: 결과(이동 · 이벤트)는 버리고 navPending · pending 상태를 거둔다 → 재확인 뒤 다시 보낼 수 있다', async () => {
+    const d = deferred<PosResult>()
+    const { session, guard, events, navigate, recordPosition } = setup({ actions: { recordPosition: () => d.promise } })
+    const p = session.go(1, 'navigate')
+    expect(session.getSnapshot().navPending).toEqual({ unitIndex: 1, reason: 'navigate' })
+    const baseline = deferred<string | null>()
+    guard.recheck({ currentUserId: () => baseline.promise })
+    expect(guard.status).toBe('checking')
+    d.resolve(pos(1))
+    await p
+    expect(navigate).not.toHaveBeenCalled()
+    expect(events).toEqual([])
+    // 잠금 해제 — 예전에는 navPending · 「위치를 저장하는 중…」 이 남아 모든 이동 링크와 다시 시도가 새로 고침 전까지 잠겼다
+    expect(session.getSnapshot().navPending).toBeNull()
+    expect(session.getSnapshot().status).toBeNull()
+    expect(session.getSnapshot().denied).toBeNull()
+    baseline.resolve(VIEWER)
+    await flush()
+    expect(guard.status).toBe('same')
+    expect(session.canSend()).toBe(true)
+    await session.go(2, 'navigate')
+    expect(recordPosition).toHaveBeenCalledTimes(2)
+    expect(navigate).toHaveBeenCalledTimes(1)
+  })
+
+  it('읽음 표시: 결과(completedLocal · 이벤트)는 버리고 그 단위의 completing · pending 상태를 거둔다', async () => {
+    const d = deferred<DoneResult>()
+    const { session, guard, events, completeUnit } = setup({ actions: { completeUnit: () => d.promise } })
+    const p = session.complete(1)
+    expect(session.getSnapshot().completing).toEqual([1])
+    const baseline = deferred<string | null>()
+    guard.recheck({ currentUserId: () => baseline.promise })
+    d.resolve(done(1, 2))
+    await p
+    expect(events).toEqual([])
+    expect(session.getSnapshot().completedLocal).toEqual([])
+    expect(session.getSnapshot().completing).toEqual([])
+    expect(session.getSnapshot().status).toBeNull()
+    baseline.resolve(VIEWER)
+    await flush()
+    expect(session.canSend()).toBe(true)
+    await session.complete(1)
+    expect(completeUnit).toHaveBeenCalledTimes(2)
+    expect(session.getSnapshot().completedLocal).toEqual([1])
+  })
+
+  it('재확인이 끝나지 않은 채 결과가 와도 성공 · 실패 어느 문구도 만들지 않고, 떠난 화면(detach)은 그대로 비어 있다', async () => {
+    const d = deferred<PosResult>()
+    const { session, guard, events } = setup({ actions: { recordPosition: () => d.promise } })
+    const p = session.go(1, 'navigate')
+    guard.recheck({ currentUserId: () => new Promise<string | null>(() => {}) })
+    d.resolve(fail('temporary'))
+    await p
+    expect(session.getSnapshot().status).toBeNull()
+    expect(session.getSnapshot().navPending).toBeNull()
+    expect(events).toEqual([])
+
+    const d2 = deferred<PosResult>()
+    const gone = setup({ actions: { recordPosition: () => d2.promise } })
+    const p2 = gone.session.go(1, 'navigate')
+    gone.session.detach()
+    gone.guard.recheck({ currentUserId: () => new Promise<string | null>(() => {}) })
+    d2.resolve(pos(1))
+    await p2
+    expect(gone.session.getSnapshot()).toEqual({ navPending: null, completing: [], completedLocal: [], counts: null, status: null, denied: null })
+  })
+})

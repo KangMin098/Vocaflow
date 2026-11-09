@@ -15,6 +15,7 @@ import { ShelfEmptyState } from '@/components/library/shared/ShelfEmptyState';
 import { ComicHeroCard, type ComicHeroItem } from '@/components/comic/ComicHeroCard';
 import { comicBookIdsOf, fetchComicCatalog } from '@/lib/comic/catalog';
 import { applyBookCatalogGate } from '@/lib/library/publish-gate';
+import { isReadingDoneStatus } from '@/lib/library/reading-lifecycle';
 import { fetchPublishedBookWordSetCounts } from '@/lib/library/word-set-counts';
 import type { PublishedBook } from '@/lib/library/published-book';
 import { MATERIAL_LABEL } from '@/lib/learner/plan-activities'
@@ -233,11 +234,12 @@ export default async function LibraryBooksPage({
           firstTextId: r.id,
         };
         cur.total += 1;
-        if (r.status === 'completed') cur.completed += 1;
+        // conquered 도 읽기 완료다 — 'completed' 만 세면 정복한 장이 「이어서 학습」 대상이 되고 진행률이 깎인다.
+        if (isReadingDoneStatus(r.status)) cur.completed += 1;
         // 첫 미완료 chapter = resume target (chapter_idx ASC 정렬됨)
         else if (cur.resumeTextId == null) cur.resumeTextId = r.id;
-        // 재개 라우트와 같은 우선순위: 읽던 장을 아직 시작하지 않은 장보다 먼저 연다.
-        if (r.status === 'in_progress' && cur.inProgressTextId == null) cur.inProgressTextId = r.id;
+        // 재개 라우트(resume-queries)와 같은 우선순위: 읽던 장(in_progress · extracted)을 아직 시작하지 않은 장보다 먼저 연다.
+        if ((r.status === 'in_progress' || r.status === 'extracted') && cur.inProgressTextId == null) cur.inProgressTextId = r.id;
         enrollmentByBook.set(r.library_book_id, cur);
       }
     }

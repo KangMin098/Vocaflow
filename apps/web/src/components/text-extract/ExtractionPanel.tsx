@@ -20,6 +20,7 @@ import type { LucideIcon } from 'lucide-react'
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { createClient } from '@/lib/supabase/client'
 import { tokenizeText } from '@/lib/text-extract/tokenize'
+import { EXTRACT_FAILED_MESSAGE, SAVE_FAILED_MESSAGE } from '@/lib/text-extract/messages'
 import { buildSentenceIndex, firstSentenceContaining } from '@/lib/text-extract/source-sentence'
 import { TokenizationSummary } from '@/components/text-extract/TokenizationSummary'
 import { TextFitVerdict } from '@/components/textfit/TextFitVerdict'
@@ -330,7 +331,9 @@ function ExtractionPanelInner({ text, textId, ownerId, defaultStrategy = 'user',
 
     if (!isCurrent()) return
     if (rpcErr) {
-      setError(rpcErr.message)
+      // RPC 원문(PostgREST · PL/pgSQL 문구)은 학습자 문장이 아니다 — 콘솔에만 남기고 화면은 고정 문구.
+      console.error('[ExtractionPanel] extract_vocabulary_for_user_v2 failed:', rpcErr.message)
+      setError(EXTRACT_FAILED_MESSAGE)
       setLoading(false)
       return
     }
@@ -554,7 +557,9 @@ function ExtractionPanelInner({ text, textId, ownerId, defaultStrategy = 'user',
     // 이미 보낸 쓰기는 취소했다고 하지 않는다 — 다만 지난 맥락의 성공을 새 화면에 띄우거나 onSaved 를 부르지 않는다
     if (!aliveRef.current) return
     if (insertErr) {
-      setError(insertErr.message)
+      // DB 원문(제약 · RLS 문구)은 학습자 문장이 아니다 — 콘솔에만 남기고 화면은 고정 문구 + 같은 단추로 다시 담기.
+      console.error('[ExtractionPanel] vocabularies upsert failed:', insertErr.message)
+      setError(SAVE_FAILED_MESSAGE)
       setSaving(false)
       return
     }
