@@ -1,4 +1,5 @@
 # CHANGELOG
+- fix(echo): 화면 이탈 뒤 늦게 허용된 마이크를 즉시 해제하고, 이전 요청이 새 방문의 마이크를 덮어쓰지 않도록 한다.
 - chore(dev): close ordinary code work with scoped source review/tests; separate live/release acceptance, preserve legacy task approvals, and stop automatic browser gates for new unprotected code contracts.
 - docs(product): freeze nine required learning journeys and finite completion states; preserve accepted work, stop optional expansion and repeated QA, and retain Auth/DB, rights and release gates.
 - feat(flashcard): 어려웠던 단어 회상에서 이전 단어로 돌아가 다시 비교하고, 이동 시 초안·공개 상태와 입력 초점을 초기화한다. 채점·저장·복습 일정은 유지한다.

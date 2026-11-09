@@ -10,6 +10,7 @@ export interface RecordingResult {
 }
 
 let mediaStream: MediaStream | null = null
+let micGeneration = 0
 let audioCtx: AudioContext | null = null
 
 function getAudioContext(): AudioContext {
@@ -24,14 +25,22 @@ function getAudioContext(): AudioContext {
 
 export async function requestMicAccess(): Promise<MediaStream> {
   if (mediaStream && mediaStream.active) return mediaStream
-  mediaStream = await navigator.mediaDevices.getUserMedia({
+  const generation = micGeneration
+  const stream = await navigator.mediaDevices.getUserMedia({
     audio: {
       echoCancellation: true,
       noiseSuppression: true,
       autoGainControl: true,
     },
   })
-  return mediaStream
+  // 권한 창이 열린 동안 화면을 떠났다면 늦게 허용된 마이크도 즉시 해제한다.
+  // 이전 방문의 요청이 새 방문의 스트림을 덮어쓰거나 녹음을 시작하지 못하게 한다.
+  if (generation !== micGeneration) {
+    stream.getTracks().forEach((track) => track.stop())
+    throw new DOMException('Microphone request cancelled', 'AbortError')
+  }
+  mediaStream = stream
+  return stream
 }
 
 export function hasMicPermission(): boolean {
@@ -39,6 +48,7 @@ export function hasMicPermission(): boolean {
 }
 
 export function releaseMic(): void {
+  micGeneration += 1
   if (mediaStream) {
     mediaStream.getTracks().forEach((t) => t.stop())
     mediaStream = null
