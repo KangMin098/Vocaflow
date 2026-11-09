@@ -36,15 +36,20 @@ function kstTodayStartIso(): string {
   return new Date(kst.getTime() - 9 * 60 * 60 * 1000).toISOString()
 }
 
-/** 오늘 이미 받아쓴 문장 집합 (중복 배달 방지). */
+/**
+ * 오늘 이미 받아쓴 문장 집합 (중복 배달 방지).
+ * 조회 오류는 던진다 — 빈 집합으로 접으면 오늘 받아쓴 문장이 그대로 다시 배달된다(머리주석의 「시스템이 나를 보고 있지 않다」).
+ * 호출부(hub-query)는 던짐을 허브 읽기 실패로 그린다(자동 재시도 없음).
+ */
 async function fetchTodayDone(client: SupabaseClient, userId: string): Promise<Set<string>> {
-  const { data } = await client
+  const { data, error } = await client
     .from('dictation_attempts')
     .select('expected')
     .eq('user_id', userId)
     .gte('created_at', kstTodayStartIso())
     .limit(200)
-  return new Set(((data ?? []) as Array<{ expected: string }>).map((r) => r.expected.trim()))
+  if (error || !Array.isArray(data)) throw new Error(`오늘 받아쓴 문장 조회 실패: ${error?.message ?? '배열이 아님'}`)
+  return new Set((data as Array<{ expected: string }>).map((r) => r.expected.trim()))
 }
 
 // ── ① 복습 임박 단어가 사는 문장 ──────────────────────────────────

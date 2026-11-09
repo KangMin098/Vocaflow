@@ -31,7 +31,7 @@ import { fetchDictationCatalog, type DictationCatalog } from './catalog'
 // ⚠️ `./persist` 가 아니라 `./reads` 에서 가져온다 — `persist.ts` 는 `'use client'` 라
 //    서버가 꺼내면 함수가 아니라 클라이언트 참조가 온다(그 자리에서 첫 렌더가 죽는다).
 import {
-  fetchResumableSessionId,
+  readResumableSessionId,
   readDictationOverview,
   readDictationWeakness,
   readRecentDictationSessions,
@@ -95,11 +95,12 @@ export async function loadDictationHubData(
       readDictationWeakness(supabase, 14),
       readRecentDictationSessions(supabase, 5),
       buildDailyDictation(supabase, userId),
-      fetchResumableSessionId(supabase),
+      readResumableSessionId(supabase),
     ])
-    // 기록 셋 중 하나라도 못 읽었으면 화면 전체를 실패로 — 빈 값을 「아직 없어요」로 그리지 않는다(T-0443)
-    if (!overview.ok || !weakness.ok || !recent.ok) {
-      console.error('[Dictation] 허브 기록 조회 실패:', { overview: overview.ok, weakness: weakness.ok, recent: recent.ok })
+    // 기록 넷 중 하나라도 못 읽었으면 화면 전체를 실패로 — 빈 값을 「아직 없어요」로 그리지 않는다(T-0443).
+    // 이어하기 조회도 같다 — 오류를 null 로 접으면 「이어할 세션 없음」으로 보여 학습자가 같은 자료의 세션을 또 만든다
+    if (!overview.ok || !weakness.ok || !recent.ok || !resumeSessionId.ok) {
+      console.error('[Dictation] 허브 기록 조회 실패:', { overview: overview.ok, weakness: weakness.ok, recent: recent.ok, resume: resumeSessionId.ok })
       return failedDictationHubData()
     }
     return {
@@ -108,7 +109,7 @@ export async function loadDictationHubData(
       weakness: weakness.value,
       recent: recent.value,
       daily,
-      resumeSessionId,
+      resumeSessionId: resumeSessionId.value,
       failed: false,
     }
   } catch (e) {

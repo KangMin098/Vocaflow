@@ -6,10 +6,11 @@ import type { SupabaseClient } from '@supabase/supabase-js'
 
 vi.mock('server-only', () => ({}))
 vi.mock('../catalog', () => ({ fetchDictationCatalog: async () => ({ books: [], scripts: [], sets: [] }) }))
-vi.mock('../daily', () => ({ buildDailyDictation: async () => null }))
+vi.mock('../daily', () => ({ buildDailyDictation: vi.fn(async () => null) }))
 
+import { buildDailyDictation } from '../daily'
 import { loadDictationHubData } from '../hub-query'
-import { fetchDictationOverview } from '../reads'
+import { fetchDictationOverview, fetchResumableSessionId } from '../reads'
 
 type Res = { data: unknown; error: unknown } | 'throw'
 const OVERVIEW = { streak: 3, span: 7, weekly_accuracy: 80, total_sentences: 120, total_sessions: 30, best_accuracy: 98 }
@@ -18,7 +19,7 @@ const SESSION = {
   completed_at: '2026-11-01T01:00:00Z', started_at: '2026-11-01T00:00:00Z', resume_item_index: 0,
 }
 
-let fx: { overview: Res; weakness: Res; sessions: Res }
+let fx: { overview: Res; weakness: Res; sessions: Res; resumable: Res }
 const settle = async (r: Res) => {
   if (r === 'throw') throw new Error('network down')
   return r
@@ -28,9 +29,12 @@ function fake(): SupabaseClient {
     auth: { getUser: async () => ({ data: { user: { id: 'u-1' } }, error: null }) },
     rpc: (fn: string) => settle(fn === 'dictation_overview' ? fx.overview : fn === 'dictation_weakness' ? fx.weakness : { data: null, error: null }),
     from: () => {
+      // 이어하기 조회만 `.is('completed_at', null)` 을 거친다 — 같은 표(dictation_sessions)의 두 조회를 가른다
+      let resumable = false
       const c: Record<string, unknown> = {}
-      for (const m of ['select', 'eq', 'is', 'not', 'order', 'in']) c[m] = () => c
-      c.limit = () => settle(fx.sessions)
+      for (const m of ['select', 'eq', 'not', 'order', 'in']) c[m] = () => c
+      c.is = () => { resumable = true; return c }
+      c.limit = () => settle(resumable ? fx.resumable : fx.sessions)
       return c
     },
   } as unknown as SupabaseClient
@@ -38,7 +42,8 @@ function fake(): SupabaseClient {
 
 beforeEach(() => {
   vi.spyOn(console, 'error').mockImplementation(() => {})
-  fx = { overview: { data: OVERVIEW, error: null }, weakness: { data: [], error: null }, sessions: { data: [SESSION], error: null } }
+  vi.mocked(buildDailyDictation).mockReset().mockResolvedValue(null)
+  fx = { overview: { data: OVERVIEW, error: null }, weakness: { data: [], error: null }, sessions: { data: [SESSION], error: null }, resumable: { data: [], error: null } }
 })
 
 describe('loadDictationHubData — 기록 조회 실패는 빈 기록이 아니다', () => {
@@ -61,11 +66,45 @@ describe('loadDictationHubData — 기록 조회 실패는 빈 기록이 아니�
     // 실패 데이터는 0 을 「센 값」으로 내놓지 않는다 — 화면은 failed 로 「—」 · 다시 시도를 그린다
     expect(d.recent).toEqual([])
   })
+  it('(g) 이어하기 세션 조회 오류 → failed(「이어할 것 없음」으로 그리지 않는다)', async () => {
+    fx.resumable = { data: null, error: { message: '503' } }
+    const d = await loadDictationHubData(fake(), 'u-1')
+    expect(d.failed).toBe(true)
+    expect(d.resumeSessionId).toBeNull()
+  })
+  it('(h) 이어하기 세션 조회 예외 → failed', async () => {
+    fx.resumable = 'throw'
+    expect((await loadDictationHubData(fake(), 'u-1')).failed).toBe(true)
+  })
+  it('(i) 오늘의 5문장 조립이 던지면(오늘 받아쓴 문장 조회 실패 등) → failed', async () => {
+    vi.mocked(buildDailyDictation).mockRejectedValueOnce(new Error('오늘 받아쓴 문장 조회 실패: timeout'))
+    const d = await loadDictationHubData(fake(), 'u-1')
+    expect(d.failed).toBe(true)
+    expect(d.daily).toBeNull()
+  })
+})
+
+describe('이어하기 — 확인된 결과는 그대로', () => {
+  it('미완주 세션 없음(0행) → failed 아님 · resumeSessionId null', async () => {
+    const d = await loadDictationHubData(fake(), 'u-1')
+    expect(d.failed).toBe(false)
+    expect(d.resumeSessionId).toBeNull()
+  })
+  it('미완주 세션 있음 → 그 id', async () => {
+    fx.resumable = { data: [{ id: 's-resume' }], error: null }
+    const d = await loadDictationHubData(fake(), 'u-1')
+    expect(d.failed).toBe(false)
+    expect(d.resumeSessionId).toBe('s-resume')
+  })
+  it('관대한 판(fetchResumableSessionId)은 오류에 기존대로 null', async () => {
+    fx.resumable = { data: null, error: { message: '503' } }
+    expect(await fetchResumableSessionId(fake())).toBeNull()
+  })
 })
 
 describe('확인된 결과는 그대로', () => {
   it('(e) 모두 성공 · 빈 기록 → failed 아님 · 0 문항(진짜 빈 상태)', async () => {
-    fx = { overview: { data: { ...OVERVIEW, total_sessions: 0, streak: 0 }, error: null }, weakness: { data: [], error: null }, sessions: { data: [], error: null } }
+    fx = { overview: { data: { ...OVERVIEW, total_sessions: 0, streak: 0 }, error: null }, weakness: { data: [], error: null }, sessions: { data: [], error: null }, resumable: { data: [], error: null } }
     const d = await loadDictationHubData(fake(), 'u-1')
     expect(d.failed).toBe(false)
     expect(d.overview.totalSessions).toBe(0)
