@@ -1,4 +1,6 @@
 # CHANGELOG
+- fix(game): 아케이드 기록의 세트 단어 lazy 승격이 shared_words 조회·vocabularies 담기 실패를 「내 단어 아님」으로 확정하지 않고 저장 미확인(ok:false)으로 돌려 다음 기록 때 다시 담으며, UNIQUE 경합은 기존 내 행을 읽어 이어 간다.
+- fix(vocab): 단어장 담기(subscribeSet)의 다섯 실패 경로가 DB 오류 원문 대신 기존 humanDbError 문구를 토스트에 보인다.
 - fix(library): 정복(conquered)한 장을 읽기 완료로 세지 않던 세 곳(/my/books 책장·/library/books 이어서 학습 CTA·completeChapter 도서 완료 판정)을 reading-lifecycle 의 isReadingDoneStatus 한 정의로 맞춘다.
 - fix(reader): 도서 미리보기 본문 조회 예외와 text/[id] 단어 추출 RPC·vocabularies 오류의 원문(PostgREST·RLS)을 학습자에게 내지 않고 고정 문구로 바꾼다.
 - fix(text): text/[id] 레이아웃의 챕터 단어장 조회 오류를 「없음」으로 접어 「단어」 진입이 사라지지 않도록 기존 도서 정보 안내(다시 열기)를 그린다.
