@@ -8,7 +8,7 @@
 // - uid 는 비교에만 쓴다 — 서버로 보내지 않고, DOM · URL · 이벤트 · 저장소에 싣지 않는다.
 // - 구독 원천은 주입할 수 있다(prop 또는 `StoryAuthSourceContext`) — 시험 · 하네스가 네트워크 없이 로그아웃 · 계정 전환을 만든다.
 
-import { createContext, useContext, useEffect, useRef, useSyncExternalStore } from 'react'
+import { createContext, useCallback, useContext, useEffect, useRef, useSyncExternalStore } from 'react'
 
 import { createClient } from '@/lib/supabase/client'
 
@@ -163,10 +163,13 @@ export const StoryAuthSourceContext = createContext<StoryAuthSource | null>(null
 export function useStoryAuthGuard(
   expectedOwner: string | null,
   source?: StoryAuthSource,
-): { guard: StoryAuthGuard; status: StoryAuthStatus } {
+): { guard: StoryAuthGuard; status: StoryAuthStatus; recheck: () => void } {
   const fromContext = useContext(StoryAuthSourceContext)
   const ref = useRef<StoryAuthGuard | null>(null)
   const injected = source ?? fromContext
+  // 같은 원천을 연결(connect) · BFCache 재확인 · 학습자의 「다시 확인」 이 함께 쓴다(브라우저 원천은 한 번만 만든다).
+  const srcRef = useRef<StoryAuthSource | null>(null)
+  if (srcRef.current === null || (injected !== null && srcRef.current !== injected)) srcRef.current = injected ?? browserStoryAuthSource()
   if (ref.current === null || ref.current.expectedOwner !== expectedOwner) {
     ref.current = new StoryAuthGuard(expectedOwner)
     const known = injected?.testOnlyKnownUserId?.()
@@ -174,8 +177,9 @@ export function useStoryAuthGuard(
   }
   const guard = ref.current
 
+  const src = srcRef.current
+
   useEffect(() => {
-    const src = injected ?? browserStoryAuthSource()
     const off = guard.connect(src)
     // BFCache 복원(뒤로 · 앞으로) — 같은 JS 상태가 되살아나므로 신원을 다시 확인한다(새로 고침 · 새 진입은 새 경계가 확인한다).
     const onPageShow = (e: PageTransitionEvent) => {
@@ -186,9 +190,12 @@ export function useStoryAuthGuard(
       off()
       window.removeEventListener('pageshow', onPageShow)
     }
-  }, [guard, injected])
+  }, [guard, src])
 
   // 서버 렌더 · 첫 수화도 같은 경계 값을 읽는다(브라우저 원천이면 둘 다 checking).
   const status = useSyncExternalStore(guard.subscribe, guard.getStatus, guard.getStatus)
-  return { guard, status }
+  // 학습자의 명시적 「다시 확인」 — 기준선(getSession)이 거부 · 미해결이면 checking 이 영영 남는다(판정을 지어내지 않는 보수 규칙).
+  //   그 화면에 탈출구가 없어 새로 고침 외에는 본문을 볼 수 없었다. 같은 recheck 규칙(same 자동 승격 없음 · 바뀜은 되살리지 않음)으로 다시 읽는다.
+  const recheck = useCallback(() => guard.recheck(src), [guard, src])
+  return { guard, status, recheck }
 }
