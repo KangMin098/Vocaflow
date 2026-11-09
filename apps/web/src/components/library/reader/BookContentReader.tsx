@@ -82,6 +82,13 @@ interface BookContentReaderProps {
   isLoggedIn?: boolean
 }
 
+/**
+ * 본문 조회 실패 안내 — 학습자에게 보이는 문구는 이것 하나다.
+ * 조회 함수(getChapterContent)가 던지는 Error 에는 PostgREST · RLS 원문(`master failed: permission denied …`)이 실리는데,
+ * 그것을 그대로 role=alert 로 보여 주면 학습자는 뜻 모를 영문 오류를 읽고 다음 행동(다시 불러오기)을 놓친다. 원문은 콘솔에만 남긴다.
+ */
+export const CHAPTER_LOAD_FAILURE_MESSAGE = '이 장의 본문을 불러오지 못했어요. 잠시 뒤 다시 불러와 주세요.'
+
 export function BookContentReader({
   libraryBookId,
   bookTitle,
@@ -184,7 +191,8 @@ export function BookContentReader({
       .catch((e) => {
         if (cancelled) return
         retryFocus.current = false
-        setFailure({ idx: activeIdx, message: e instanceof Error ? e.message : 'unknown' })
+        console.error('[BookContentReader] chapter load failed:', e instanceof Error ? e.message : e)
+        setFailure({ idx: activeIdx, message: CHAPTER_LOAD_FAILURE_MESSAGE })
       })
       .finally(() => {
         if (cancelled) return
