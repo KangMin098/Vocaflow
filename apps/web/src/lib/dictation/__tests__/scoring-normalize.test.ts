@@ -17,6 +17,21 @@ describe('smart 채점 — 기호 모양 차이는 정답', () => {
     expect(scoreSentence('Wait… what?', 'wait what', 'smart').accuracy).toBe(100)
   })
 
+  it('대시(– —) · 점 셋(...) 은 낱말 사이 공백 — 앞뒤 낱말이 한 토큰으로 붙어 오답 둘이 되지 않는다', () => {
+    const em = scoreSentence('It was late—and cold.', 'it was late and cold', 'smart')
+    expect(em.accuracy).toBe(100)
+    expect(em.wordResults.map((w) => w.expected)).toEqual(['it', 'was', 'late', 'and', 'cold'])
+    expect(scoreSentence('It was late – and cold.', 'it was late and cold', 'smart').accuracy).toBe(100)
+    expect(scoreSentence('Wait...what?', 'wait what', 'smart').accuracy).toBe(100)
+    // 학습자가 대시를 그대로 쳐도 같다
+    expect(scoreSentence('It was late—and cold.', 'It was late—and cold.', 'smart').accuracy).toBe(100)
+  })
+
+  it('하이픈 낱말 · 숫자는 그대로 한 토큰', () => {
+    expect(scoreSentence('A well-known man in 1999.', 'a well-known man in 1999', 'smart').accuracy).toBe(100)
+    expect(scoreSentence('A well-known man.', 'a well known man', 'smart').accuracy).toBeLessThan(100)
+  })
+
   it('낱말이 다르면 여전히 감점 · 대소문자 무시 · 누락은 0', () => {
     const r = scoreSentence('The cat sat.', 'the cat', 'smart')
     expect(r.accuracy).toBeCloseTo(66.67, 1)
