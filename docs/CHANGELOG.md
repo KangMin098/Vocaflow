@@ -1,4 +1,5 @@
 # CHANGELOG
+- fix(textviewer): 내 라이브러리 코버플로가 Alt/Ctrl/Cmd 조합·IME 조합·상세 팝업 열림·입력란 초점의 ←·→ 를 가로채지 않는다(브라우저 뒤로가기 차단·팝업 뒤 카드 이동 수정).
 - fix(srs): flush 가 카드마다 update 와 그 카드의 learning_records insert 를 한 단위로 써서, 중간 실패 뒤 재전송 때 같은 평가가 D/S 에 두 번 적용되지 않게 한다(기록 insert 실패 시 카드 값 복원).
 - fix(csat-map): 확인 첫 시도의 수행 결속(learning_task_attempts) 조회 오류를 「결속 없음」으로 접지 않고 던져 근거 읽기를 unavailable로 표시하며, 계획 저장·자료 공급이 확인 0건 기준으로 재계산되지 않게 한다.
 - fix(comic): 만화 리더 「단어장 추가」는 사전이 이 낱말을 확정(found·suggestion/고유명사 제외·뜻 있음)했을 때만 사전 원형으로 저장하고, 실패는 다시 시도로 표시한다.
