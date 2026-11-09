@@ -23,6 +23,7 @@ import type { Metadata } from 'next'
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { redirect } from 'next/navigation'
 
+import { IdentityUnavailable } from '@/components/csat/diagnosis/IdentityUnavailable'
 import type { NeedId } from '@/components/csat/home/CsatRail'
 import { HomeLanding } from '@/components/csat/home/HomeLanding'
 import { MapScreen } from '@/components/csat/diagnosis/map/MapScreen'
@@ -82,7 +83,9 @@ export default async function CsatHomePage({ searchParams }: { searchParams: Pro
 
 /** 내 학습 지도 홈 — 지도 데이터는 진단 화면과 같은 loader(관리 클라이언트 · 본인 id) */
 async function MapHome({ from, item, restore }: { from?: string; item?: string; restore: Required<MapReturnCtx> }) {
-  const { userId } = await learnerSession()
+  const { userId, identity } = await learnerSession()
+  // 로그인 확인 실패는 비로그인이 아니다 — 로그인 화면으로 보내지 않고 같은 주소를 다시 열게 한다
+  if (identity === 'unavailable') return <IdentityUnavailable href="/csat" />
   if (!userId) redirect('/login?next=/csat')
   const exams = await railExams()
   let map: MapLoadState = 'preparing'

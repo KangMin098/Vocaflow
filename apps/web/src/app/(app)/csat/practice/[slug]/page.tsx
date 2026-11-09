@@ -7,13 +7,14 @@
 // 지문 글자는 오지 않는다 — 학습자는 자기 문제지를 보고 문장 번호로 답한다.
 import type { Metadata } from 'next'
 import { notFound, redirect } from 'next/navigation'
-import type { SupabaseClient } from '@supabase/supabase-js'
 
 import { FlaskConical } from 'lucide-react'
 
 import { CsatShell } from '@/components/csat/home/CsatShell'
+import { IdentityUnavailable } from '@/components/csat/diagnosis/IdentityUnavailable'
 import { ClaimPractice } from '@/components/knowledge/ClaimPractice'
 import { isFocus } from '@/lib/knowledge/practice-focus'
+import { learnerSession } from '@/lib/csat/diagnosis/learner'
 import { railExams } from '@/lib/csat/rail-data'
 import { getAdminUser } from '@/lib/auth/require-admin'
 import { loginUrlWithReturn } from '@/lib/auth/redirect'
@@ -22,7 +23,6 @@ import { loadMyAttempts, loadMyReviewSessions, loadPracticePool, loadReviewResol
 import { PracticeReservedNotice } from '@/components/knowledge/PracticeReservedNotice'
 import { kstDateOf } from '@/lib/knowledge/review-date'
 import { judgeCapability } from '@/lib/knowledge/protocol'
-import { createClient } from '@/lib/supabase/server'
 
 export const metadata: Metadata = { title: '주장과 근거 — 기출' }
 export const dynamic = 'force-dynamic'
@@ -30,16 +30,22 @@ export const dynamic = 'force-dynamic'
 export default async function PracticePage({ params, searchParams }: { params: { slug: string }; searchParams: { preview?: string; item?: string; focus?: string } }) {
   if (params.slug !== PRACTICE_SLUG) notFound()
   const wantPreview = searchParams.preview === '1'
-  const db = (await createClient()) as unknown as SupabaseClient
-  const {
-    data: { user },
-  } = await db.auth.getUser()
-  if (!user) redirect(loginUrlWithReturn(`/csat/practice/${params.slug}${wantPreview ? '?preview=1' : ''}`))
+  const { db, userId, identity } = await learnerSession()
+  const selfHref = `/csat/practice/${params.slug}${wantPreview ? '?preview=1' : ''}`
+  // 로그인 확인 실패는 비로그인이 아니다 — 로그인 화면으로 보내지 않고 같은 주소를 다시 열게 한다
+  if (identity === 'unavailable') {
+    return (
+      <CsatShell place="practice" exams={await railExams()} pill={<><FlaskConical size={13} aria-hidden="true" />연습 · 주장과 근거</>} bare>
+        <IdentityUnavailable href={selfHref} />
+      </CsatShell>
+    )
+  }
+  if (!userId) redirect(loginUrlWithReturn(selfHref))
   const preview = wantPreview && (await getAdminUser()) !== null
 
   const all = await loadPracticePool({ preview })
   // #281 — 아직 독립 확인으로 예약된 문항(이 학습자가 어떤 경로로도 안 본 확인 문항)은 연습에서 뺀다. 미리보기는 그대로
-  const reservation = preview || all.length === 0 ? { status: 'ok' as const, reserved: new Set<string>() } : await practiceReservation(user.id)
+  const reservation = preview || all.length === 0 ? { status: 'ok' as const, reserved: new Set<string>() } : await practiceReservation(userId)
   const pool = all.filter((p) => !reservation.reserved.has(p.itemId))
   if (pool.length === 0) {
     return (
@@ -48,13 +54,13 @@ export default async function PracticePage({ params, searchParams }: { params: {
       </CsatShell>
     )
   }
-  const attempts = await loadMyAttempts(db, user.id, { preview })
+  const attempts = await loadMyAttempts(db, userId, { preview })
   // 내 복습 — 지도에 걸리지 않는 Practice 예약도 여기서 다시 찾는다(E11). 못 읽으면 목록 대신 「못 불러왔다」 안내(T-0485)
   // T-0485 — 못 읽은 복습 목록을 「다시 볼 것 없음」처럼 숨기지 않는다. 연습은 그대로 · 화면이 못 읽었다고 말한다(자동 재시도 없음)
   let reviewsUnavailable = false
-  const reviewSessions = await loadMyReviewSessions(db, user.id).catch((e) => { console.error('[csat-practice reviews]', e); reviewsUnavailable = true; return [] })
+  const reviewSessions = await loadMyReviewSessions(db, userId).catch((e) => { console.error('[csat-practice reviews]', e); reviewsUnavailable = true; return [] })
   // 해소 근거는 같은 문항의 모든 판단(Practice + 문항 확인 과제 재평가)
-  const resolvers = await loadReviewResolvers(db, user.id, [...new Set(reviewSessions.map((s) => s.item_ref).filter((x): x is string => !!x))])
+  const resolvers = await loadReviewResolvers(db, userId, [...new Set(reviewSessions.map((s) => s.item_ref).filter((x): x is string => !!x))])
     .catch((e) => { console.error('[csat-practice review resolvers]', e); return attempts })
   const reviews = pendingReviews(reviewSessions, resolvers, Date.now()).map((r) => {
     const p = pool.find((x) => x.itemId === r.itemId)

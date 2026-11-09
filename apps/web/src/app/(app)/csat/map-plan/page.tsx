@@ -6,10 +6,14 @@ import { readManagedPlans } from '@/lib/csat/map/management/managed-plan-server'
 import { readLearnerCatalog } from '@/lib/csat/map/management/server'
 import { ManagedStudyPlan } from '@/components/csat/diagnosis/map/ManagedStudyPlan'
 import { DiagnosisShell } from '@/components/csat/diagnosis/DiagnosisShell'
+import { IdentityUnavailable } from '@/components/csat/diagnosis/IdentityUnavailable'
 import { railExams } from '@/lib/csat/rail-data'
 export const dynamic='force-dynamic'
 export default async function ManagedPlansPage({searchParams}:{searchParams:{workspace?:string}}) {
-  const {userId}=await learnerSession();if(!userId)redirect('/login?next=/csat/map-plan')
+  const {userId,identity}=await learnerSession()
+  // 로그인 확인 실패는 비로그인이 아니다 — 로그인 화면으로 보내지 않고 같은 주소를 다시 열게 한다
+  if(identity==='unavailable')return <DiagnosisShell exams={await railExams()} screen="report"><IdentityUnavailable href="/csat/map-plan" /></DiagnosisShell>
+  if(!userId)redirect('/login?next=/csat/map-plan')
   const db=createAdminClient()
   let content
   try {const [plans,current]=await Promise.all([readManagedPlans(db,userId),readLearnerCatalog(db)]);if(current.status==='error')throw Error('catalog unavailable');content=<ManagedStudyPlan initial={plans} catalog={current.catalog} viewerId={userId} initialWorkspace={searchParams.workspace}/>}

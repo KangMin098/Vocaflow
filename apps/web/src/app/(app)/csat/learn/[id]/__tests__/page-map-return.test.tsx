@@ -11,13 +11,15 @@ const state = vi.hoisted(() => ({
   recordOk: true,
   runnerProps: null as Record<string, unknown> | null,
   redirectTo: null as string | null,
+  /** 인증 조회 오류(세션 없음이 아닌) — 로그인 확인 실패 분기 */
+  authError: null as { name: string; message: string } | null,
 }))
 
 vi.mock('next/navigation', () => ({
   notFound: () => { throw new Error('NOT_FOUND') },
   redirect: (to: string) => { state.redirectTo = to; throw new Error('REDIRECT') },
 }))
-vi.mock('@/lib/supabase/server', () => ({ createClient: async () => ({ auth: { getUser: async () => ({ data: { user: state.user } }) } }) }))
+vi.mock('@/lib/supabase/server', () => ({ createClient: async () => ({ auth: { getUser: async () => ({ data: { user: state.user }, error: state.authError }) } }) }))
 vi.mock('@/lib/supabase/admin', () => ({ createAdminClient: () => ({}) }))
 vi.mock('@/lib/csat/rail-data', () => ({ railExams: async () => [] }))
 vi.mock('@/components/csat/home/CsatShell', () => ({ CsatShell: ({ children }: { children: ReactNode }) => <div>{children}</div> }))
@@ -52,9 +54,27 @@ beforeEach(() => {
   state.recordOk = true
   state.runnerProps = null
   state.redirectTo = null
+  state.authError = null
 })
 
 describe('/csat/learn/[id] 분기별 지도 복귀', () => {
+  it('로그인 확인 실패(세션 없음 아님) — 로그인으로 보내지 않고 같은 주소(납품 id · 지도 문맥) 다시 불러오기', async () => {
+    state.user = null
+    state.authError = { name: 'AuthRetryableFetchError', message: 'fetch failed' }
+    const h = await html(FROM_MAP)
+    expect(state.redirectTo).toBeNull()
+    expect(h).toContain('csat-identity-unavailable')
+    expect(h).not.toContain('data-testid="runner"')
+    expect(h).toContain(`href="/csat/learn/${ID}?d=${D}&amp;from=map&amp;map_ws=${WS}&amp;map_plan=3"`)
+  })
+
+  it('세션 없음(AuthSessionMissingError)은 그대로 로그인 next', async () => {
+    state.user = null
+    state.authError = { name: 'AuthSessionMissingError', message: 'Auth session missing!' }
+    await expect(html(FROM_MAP)).rejects.toThrow('REDIRECT')
+    expect(state.redirectTo).not.toBeNull()
+  })
+
   it('비로그인 — 로그인 next 가 납품 id 와 검증된 지도 문맥을 지킨다', async () => {
     state.user = null
     await expect(html(FROM_MAP)).rejects.toThrow('REDIRECT')
