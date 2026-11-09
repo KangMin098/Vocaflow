@@ -183,6 +183,13 @@ export function scoreSentence(
   let normExpected = expected;
   let normActual = actual;
 
+  // 둥근 따옴표 · 말줄임표(원문 · 자동 고침 입력에 흔하다)를 곧은 기호로 — 같은 낱말이 오답(반점)이 되지 않게.
+  //   strict 는 입력 그대로 비교한다(기호까지 받아쓰기).
+  if (rules.ignorePunctuation) {
+    normExpected = normalizeTypography(normExpected);
+    normActual = normalizeTypography(normActual);
+  }
+
   if (rules.ignoreCase) {
     normExpected = normExpected.toLowerCase();
     normActual = normActual.toLowerCase();
@@ -191,6 +198,9 @@ export function scoreSentence(
   if (rules.ignorePunctuation) {
     normExpected = normExpected.replace(/[.,!?;:"()[\]–—]/g, '');
     normActual = normActual.replace(/[.,!?;:"()[\]–—]/g, '');
+    // 낱말 바깥의 작은따옴표(인용 'Yes,' · 끝 소유격)는 지운다 — 낱말 안(don't)은 남겨 축약 펼치기가 본다
+    normExpected = stripEdgeQuotes(normExpected);
+    normActual = stripEdgeQuotes(normActual);
   }
 
   if (rules.allowContractions) {
@@ -271,6 +281,15 @@ export function scoreSentence(
     errorPatterns,
     feedback,
   };
+}
+
+/** ’ ‘ ʼ → '  ·  “ ” „ → "  ·  … → 공백(앞뒤 낱말이 붙지 않게) */
+export function normalizeTypography(text: string): string {
+  return text.replace(/[‘’ʼ]/g, "'").replace(/[“”„]/g, '"').replace(/…/g, ' ');
+}
+
+function stripEdgeQuotes(text: string): string {
+  return text.replace(/(^|\s)'+/g, '$1').replace(/'+(?=\s|$)/g, '');
 }
 
 function generateFeedback(accuracy: number, patternCount: number): string {
