@@ -55,7 +55,9 @@ export async function completeChapter(textId: string): Promise<CompleteChapterRe
     status: string;
   };
 
-  const alreadyCompleted = c.status === 'completed';
+  // conquered 도 완료다 — completed 로 덮어 내리지 않고, 도서 완료 산입은 아래처럼 completed 만 센다.
+  const isDone = (s: string) => s === 'completed' || s === 'conquered';
+  const alreadyCompleted = isDone(c.status);
 
   if (!alreadyCompleted) {
     const { data: updatedRows, error } = await client
