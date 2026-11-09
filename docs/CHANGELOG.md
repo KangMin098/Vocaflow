@@ -1,4 +1,5 @@
 # CHANGELOG
+- fix(story): 독서 화면의 로그인 확인이 끝나지 않을 때(브라우저 세션 읽기 거부·미응답) 「다시 확인」 단추로 같은 경계 규칙을 다시 돌린다(자동 same 승격 없음).
 - fix(game): 아케이드 기록의 세트 단어 lazy 승격이 shared_words 조회·vocabularies 담기 실패를 「내 단어 아님」으로 확정하지 않고 저장 미확인(ok:false)으로 돌려 다음 기록 때 다시 담으며, UNIQUE 경합은 기존 내 행을 읽어 이어 간다.
 - fix(vocab): 단어장 담기(subscribeSet)의 다섯 실패 경로가 DB 오류 원문 대신 기존 humanDbError 문구를 토스트에 보인다.
 - fix(library): 정복(conquered)한 장을 읽기 완료로 세지 않던 세 곳(/my/books 책장·/library/books 이어서 학습 CTA·completeChapter 도서 완료 판정)을 reading-lifecycle 의 isReadingDoneStatus 한 정의로 맞춘다.
