@@ -4,6 +4,9 @@ import fs from 'node:fs'
 import path from 'node:path'
 import ts from 'typescript'
 import { afterEach, describe, expect, it, vi } from 'vitest'
+import { evaluateInput, generateReflectionMessage } from '@/lib/spellforge/scoring'
+import { spellforgeResultToRating } from '@/lib/srs/rating-mapper'
+import { makeRetry } from '../error-retry'
 
 const source = fs.readFileSync(path.resolve(__dirname, '../SpellForge.tsx'), 'utf8').replace(/\r\n/g, '\n')
 const match = /const handleSkip = useCallback\(\(\) => \{([\s\S]*?)\n  \}, \[([^\]]+)\]\)/.exec(source)
@@ -45,7 +48,7 @@ function callback(options: { terminal?: boolean; accepted?: boolean; owner?: boo
     getCachedCard: vi.fn(() => null),
     createNewCard: vi.fn((id: string) => ({ id })),
     applyReview: vi.fn((input: { card: { id: string }; rating: number; reviewedAt: Date }) => ({ card: input.card, log: { rating: input.rating, reviewedAt: input.reviewedAt } })),
-    spellforgeResultToRating: vi.fn(() => 1),
+    spellforgeResultToRating: vi.fn<[{ finalCorrect: boolean; hintsUsed: number; errors: number }], number>(() => 1),
     cacheCard: vi.fn(),
     pushOwnedResult: vi.fn((result: { cardId: string; word: string; rating: number; module: string }, owner: string, current: () => boolean) => ({ result, owner, current })),
     cardToUpdatePayload: vi.fn((card: { id: string }) => ({ id: card.id })),
@@ -76,11 +79,64 @@ function successCallback(index = 0, settledIndexRef = { current: -1 }) {
     playWordAudio: vi.fn(),
     setPauseInfo: vi.fn(),
     SUCCESS_MESSAGES: [{ icon: '', message: '' }],
+    submittedErrorsRef: { current: 0 },
   }
   const compiled = ts.transpileModule(`function success() {\n${successMatch![1]}\n}`, { compilerOptions: { target: ts.ScriptTarget.ES2020, module: ts.ModuleKind.ESNext } }).outputText
   const names = Object.keys(dependencies)
   const run = new Function(...names, compiled + '\nreturn success')(...names.map(name => dependencies[name as keyof typeof dependencies])) as () => void
   return { dependencies, run }
+}
+
+function retryBeforeSuccess(input: string | string[]) {
+  const c = successCallback()
+  const retry = { current: null as (() => boolean) | null }
+  const dependencies = {
+    ...c.dependencies,
+    submittedErrorsRef: c.dependencies.submittedErrorsRef,
+    generateReflectionMessage,
+    retryEpochRef: { current: { current: 0 } },
+    makeRetry,
+    setRetryAction: (store: (() => () => boolean) | null) => { retry.current = store === null ? null : store() },
+    setUserInput: vi.fn(),
+    inputRef: { current: { value: '', focus: vi.fn() } },
+    resetFeedback: vi.fn(),
+    setReflectionMsg: vi.fn(),
+    setFirstErrors: vi.fn(),
+    firstErrorKey: 'session-word',
+    bumpRetryEpoch: vi.fn(),
+    resetHints: vi.fn(),
+    NO_FIRST_ERRORS: {},
+  }
+  const error = /const handleError = useCallback\(\s*([\s\S]*?),\n\s*\[[^\]]*\]\n\s*\)/.exec(source)
+  if (!error) throw new Error('Actual SpellForge error callback not found')
+  const compiled = ts.transpileModule(`const wrong = (${error[1]})`, { compilerOptions: { target: ts.ScriptTarget.ES2020, module: ts.ModuleKind.ESNext } }).outputText
+  const names = Object.keys(dependencies)
+  const wrong = new Function(...names, compiled + '\nreturn wrong')(...names.map(name => dependencies[name as keyof typeof dependencies])) as (result: ReturnType<typeof evaluateInput>, input: string) => void
+  const inputs = typeof input === 'string' ? [input] : input
+  for (const submitted of inputs) {
+    wrong(evaluateInput(submitted, 'resilient'), submitted)
+    expect(retry.current).not.toBeNull()
+    expect(retry.current!()).toBe(true)
+  }
+  expect(dependencies.resetFeedback).toHaveBeenCalledTimes(inputs.length)
+  return { ...c, errorDependencies: dependencies }
+}
+
+function runReset(dependencies: Record<string, unknown>, deps: string) {
+  const tree = ts.createSourceFile('SpellForge.tsx', source, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX)
+  let callbackSource: string | undefined
+  function visit(node: ts.Node) {
+    if (ts.isCallExpression(node) && node.expression.getText(tree) === 'useEffect' && node.arguments[1]?.getText(tree) === deps) {
+      callbackSource = node.arguments[0].getText(tree)
+    }
+    ts.forEachChild(node, visit)
+  }
+  visit(tree)
+  if (!callbackSource) throw new Error(`Actual SpellForge reset effect not found: ${deps}`)
+  const compiled = ts.transpileModule(`const reset = (${callbackSource})`, { compilerOptions: { target: ts.ScriptTarget.ES2020, module: ts.ModuleKind.ESNext } }).outputText
+  const names = Object.keys(dependencies)
+  const reset = new Function(...names, compiled + '\nreturn reset')(...names.map(name => dependencies[name])) as () => void
+  reset()
 }
 
 afterEach(() => { vi.useRealTimers() })
@@ -177,6 +233,53 @@ describe('SpellForge terminal skip — actual parent callback', () => {
 })
 
 describe('SpellForge one outcome per current word — actual parent callbacks', () => {
+  it.each(['xesilient', 'xxsilient'])('retains submitted error evidence after explicit retry: %s', input => {
+    const c = retryBeforeSuccess(input)
+    c.run()
+    const errors = evaluateInput(input, 'resilient').errorPositions.length
+    expect(c.dependencies.spellforgeResultToRating).toHaveBeenCalledWith({ finalCorrect: true, hintsUsed: 0, errors })
+    expect(c.dependencies.recordRating).toHaveBeenCalledWith(expect.objectContaining({ errors, finalCorrect: true }))
+    const actual = c.dependencies.spellforgeResultToRating.mock.calls[0]?.[0]
+    expect(spellforgeResultToRating(actual!)).toBe(errors === 1 ? 3 : 2)
+  })
+
+  it('retains the largest submitted error count across retries without adding attempts together', () => {
+    const c = retryBeforeSuccess(['xxsilient', 'xesilient', 'xesilient'])
+    c.run()
+    expect(c.dependencies.recordRating).toHaveBeenCalledWith(expect.objectContaining({ errors: 2, attempts: 1 }))
+    expect(c.dependencies.spellforgeResultToRating).toHaveBeenCalledWith({ finalCorrect: true, hintsUsed: 0, errors: 2 })
+  })
+
+  it.each(['[currentWord?.id, resetFeedback, resetHints]', '[firstErrorKey]'])('clears previous submitted errors at the actual word/session reset boundary: %s', deps => {
+    const c = retryBeforeSuccess('xxsilient')
+    runReset(c.errorDependencies, deps)
+    c.run()
+    expect(c.dependencies.recordRating).toHaveBeenCalledWith(expect.objectContaining({ errors: 0 }))
+    expect(spellforgeResultToRating(c.dependencies.spellforgeResultToRating.mock.calls[0][0])).toBe(4)
+  })
+
+  it('preserves submitted errors during the same viewer checking to same recheck', () => {
+    const c = retryBeforeSuccess('xxsilient')
+    runReset(c.errorDependencies, '[viewerId, authStatus]')
+    runReset(c.errorDependencies, '[viewerId, authStatus]')
+    c.run()
+    expect(c.dependencies.recordRating).toHaveBeenCalledWith(expect.objectContaining({ errors: 2 }))
+    expect(spellforgeResultToRating(c.dependencies.spellforgeResultToRating.mock.calls[0][0])).toBe(2)
+  })
+
+  it('mode changes preserve submitted errors for the same word', () => {
+    const c = retryBeforeSuccess('xxsilient')
+    runReset(c.errorDependencies, '[mode, resetFeedback, resetHints]')
+    c.run()
+    expect(c.dependencies.recordRating).toHaveBeenCalledWith(expect.objectContaining({ errors: 2 }))
+  })
+
+  it('a first-try correct answer remains zero errors and Easy', () => {
+    const c = successCallback()
+    c.run()
+    expect(c.dependencies.recordRating).toHaveBeenCalledWith(expect.objectContaining({ errors: 0 }))
+    expect(spellforgeResultToRating(c.dependencies.spellforgeResultToRating.mock.calls[0][0])).toBe(4)
+  })
   it('repeated correct submissions before a render enqueue and count the word only once', () => {
     const { dependencies: d, run } = successCallback()
     run()

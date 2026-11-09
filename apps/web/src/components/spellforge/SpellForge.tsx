@@ -157,6 +157,9 @@ export function SpellForge({ textId, textTitle, words, backHref, content, viewer
   const [retryAction, setRetryAction] = useState<(() => boolean) | null>(null)
   // T-0238 이번 판에서 처음 틀리게 제출한 철자 — 판 주인(본인 · 자료 · 판 시작) · 낱말 id + 철자에 묶인 화면 메모리
   const [firstErrors, setFirstErrors] = useState<FirstErrors>(NO_FIRST_ERRORS)
+  // Feedback can be cleared for retry; the current word still had submitted errors.
+  // Keep the largest observed character-error count, rather than counting retries.
+  const submittedErrorsRef = useRef(0)
   // 판 결속 — 본인 · 자료 id · 판 시작 · 지금 props 의 자료 · 낱말(id + 철자). 같은 인스턴스에서 props 가 바뀌면 키가 달라져 즉시 숨고(렌더) 비운다(effect)
   const firstErrorKey = firstErrorOwner(viewerId, textId, session.startedAt.getTime(), firstErrorMaterial(content, words))
   // Recap never teaches a stale session word after parent material/actor replacement.
@@ -175,6 +178,8 @@ export function SpellForge({ textId, textTitle, words, backHref, content, viewer
     return mayRetype(live, key, word, recapActive.current)
   }, [])
   useEffect(() => {
+    // A new owner/material/session clears grading evidence; a same-owner auth recheck does not.
+    submittedErrorsRef.current = 0
     setFirstErrors((prev) => (prev.owner === '' || prev.owner === firstErrorKey ? prev : NO_FIRST_ERRORS))
   }, [firstErrorKey])
   useEffect(() => {
@@ -231,6 +236,7 @@ export function SpellForge({ textId, textTitle, words, backHref, content, viewer
     resetHints()
     setPhase('typing')
     setReflectionMsg('')
+    submittedErrorsRef.current = 0
   }, [currentWord?.id, resetFeedback, resetHints])
 
   /**
@@ -269,7 +275,7 @@ export function SpellForge({ textId, textTitle, words, backHref, content, viewer
 
     // §17 [4] 기억 축 — FSRS applyReview (L4b 시각 생성)
     // sessionStorage 캐시 사용 — DB 연동 시 vocabularies 조회로 교체
-    const errorsCount = result?.errorPositions.length ?? 0
+    const errorsCount = Math.max(submittedErrorsRef.current, result?.errorPositions.length ?? 0)
     const existingCard = getCachedCard(currentWord.id) ?? createNewCard(currentWord.id)
     const reviewResult = applyReview({
       card: existingCard,
@@ -318,6 +324,7 @@ export function SpellForge({ textId, textTitle, words, backHref, content, viewer
       if (currentWord) markMissed(currentWord.id, 'retried')
       // 처음 틀리게 제출한 값 하나만(이후 오답 · 재시도 · 정답은 덮지 않는다) — 주인이 아니면 넣지 않는다
       if (currentWord && ownsSession()) {
+        submittedErrorsRef.current = Math.max(submittedErrorsRef.current, evalResult.errorPositions.length)
         const word = currentWord
         setFirstErrors((prev) => recordFirstError(prev, firstErrorKey, word, submitted))
       }

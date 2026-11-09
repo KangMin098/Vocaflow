@@ -43,6 +43,7 @@ function mount(mode: Mode, owns = { v: true }) {
     resetFeedback: () => (st.feedbackResets += 1),
     inputRef: { current: input },
     errorTimerRef: { current: null as ReturnType<typeof setTimeout> | null },
+    submittedErrorsRef: { current: 0 },
     retryEpochRef: { current: { current: 0 } as RetryEpoch },
     retryRef: { current: null as (() => boolean) | null },
     setRetryAction: (f: () => () => boolean) => (deps.retryRef.current = f()),
