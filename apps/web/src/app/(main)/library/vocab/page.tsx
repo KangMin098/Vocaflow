@@ -75,20 +75,24 @@ export default async function LibraryVocabPage() {
   //   즉흥 랭킹이 아니라 앱의 정본 추천 엔진 재사용. 미진단이면 추천 없음 → 진단 유도.
   let userVLevel = 0
   let recommended: RecommendedSet[] = []
+  // 프로필 · 추천 RPC 조회 **실패**는 「미진단 · 추천 없음」이 아니다 — 그리드가 진단 유도 대신 조회 실패를 말한다(wordvault 허브와 같은 규칙)
+  let recommendedFailed = false
   if (user) {
-    const { data: profile } = await supabase
+    const { data: profile, error: profileErr } = await supabase
       .from('user_profiles')
       .select('current_v_level, diagnostic_completed_at')
       .eq('user_id', user.id)
       .maybeSingle()
+    if (profileErr) recommendedFailed = true
     const p = profile as { current_v_level: number | null; diagnostic_completed_at: string | null } | null
     userVLevel = p?.current_v_level ?? 0
     const diagnosed = !!p?.diagnostic_completed_at && userVLevel > 0
     if (diagnosed) {
-      const { data: recs } = await supabase.rpc('recommend_word_sets_for_user', {
+      const { data: recs, error: recErr } = await supabase.rpc('recommend_word_sets_for_user', {
         p_user_id: user.id,
         p_interests: undefined,
       })
+      if (recErr) recommendedFailed = true
       recommended = ((recs ?? []) as RecommendedSet[]).filter((r) => r.recommendation_type !== 'fallback')
     }
   }
@@ -124,6 +128,7 @@ export default async function LibraryVocabPage() {
           isLoggedIn={!!user}
           userVLevel={userVLevel}
           recommended={recommended}
+          recommendedFailed={recommendedFailed}
         />
       </div>
     </LibraryBrowseFrame>
