@@ -125,14 +125,31 @@ function subtree(entry: string, max = 1500): Set<string> {
 
 function readsIn(files: Iterable<string>): Set<string> {
   const out = new Set<string>()
-  for (const f of files) {
-    const src = strip(readFileSync(f, 'utf8'))
+  const sources = [...files].map((f) => strip(readFileSync(f, 'utf8')))
+  // ④ 단일 이름 상수 — `export const MY_LIBRARY_VIEW_PARAM = 'view'` 를 `searchParams?.[MY_LIBRARY_VIEW_PARAM]`
+  //    이나 `.get(MY_LIBRARY_VIEW_PARAM)` 으로 읽는 화면(/text). 리터럴이 읽는 자리에 없어 ②와 같은 이유로 놓쳤다.
+  //    서브트리 안에서 선언된 상수만 푼다 — 다른 라우트의 상수를 빌려 통과하는 일이 없게.
+  const constants = new Map<string, string>()
+  for (const src of sources) {
+    for (const m of src.matchAll(/\bconst\s+([A-Z][A-Z0-9_]*)\s*(?::\s*[^=]+)?=\s*['"]([a-zA-Z_]\w*)['"]/g)) {
+      constants.set(m[1]!, m[2]!)
+    }
+  }
+  const viaConstant = (ident: string) => {
+    const name = constants.get(ident)
+    if (name) out.add(name)
+  }
+  for (const src of sources) {
     for (const m of src.matchAll(/\.get\(\s*['"]([a-zA-Z_]\w*)['"]/g)) out.add(m[1]!)
+    for (const m of src.matchAll(/\.get\(\s*([A-Z][A-Z0-9_]*)\s*\)/g)) viaConstant(m[1]!)
     for (const m of src.matchAll(/searchParams\s*[:?]\s*\{([\s\S]*?)\}/g)) {
       for (const k of m[1]!.matchAll(/([a-zA-Z_]\w*)\s*\??\s*:/g)) out.add(k[1]!)
     }
     for (const m of src.matchAll(/\b(?:searchParams|sp|params|query)\??\.([a-zA-Z_]\w*)\b/g)) {
       out.add(m[1]!)
+    }
+    for (const m of src.matchAll(/\b(?:searchParams|sp|params|query)\??\.\[\s*([A-Z][A-Z0-9_]*)\s*\]/g)) {
+      viaConstant(m[1]!)
     }
     // ② 별칭 상수 배열 — `RETURN_PARAM_ALIASES = ['next', 'returnTo', 'redirect']`
     for (const m of src.matchAll(/(?:ALIASES|PARAM_KEYS|QUERY_KEYS)\s*(?::[^=]*)?=\s*\[([^\]]*)\]/g)) {
