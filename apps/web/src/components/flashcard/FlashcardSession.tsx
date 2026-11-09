@@ -116,24 +116,29 @@ function FlashcardSessionBody({
     return () => { activeRef.current = false }
   }, [])
   // 이 화면이 실제 만든 평가만 확인한다. 큐 전체 개수 · 큐에서 사라짐은 저장 ACK가 아니다.
-  const saveScope = useRef({ owner: null as string | null, ownerCaptured: false, total: 0, keys: [] as string[], acked: new Set<string>(), captureIncomplete: false })
+  const saveScope = useRef({ owner: null as string | null, ownerCaptured: false, total: 0, keys: [] as string[], acked: new Set<string>(), skipped: new Set<string>(), captureIncomplete: false })
   const saveInFlight = useRef(false)
   const [saveState, setSaveState] = useState<FlashcardSaveState | null>(null)
   const publishSave = (outcome: ScopedFlushOutcome) => {
     if (!activeRef.current || !isCurrent()) return
     const scope = saveScope.current
     if (scope.total === 0) {
-      setSaveState({ phase: 'unconfirmed', total: 0, acked: 0, remaining: 0, retrying: false, captureIncomplete: false })
+      setSaveState({ phase: 'unconfirmed', total: 0, acked: 0, remaining: 0, skipped: 0, retrying: false, captureIncomplete: false })
       return
     }
     if (!scope.owner || getSrsQueueOwner() !== scope.owner || outcome.status === 'identity-unavailable') {
       setSaveState({ phase: 'identity-unavailable', total: scope.total, acked: scope.acked.size })
       return
     }
-    if (outcome.status === 'sent') for (const key of outcome.acked) if (scope.keys.includes(key)) scope.acked.add(key)
+    if (outcome.status === 'sent') {
+      for (const key of outcome.acked) if (scope.keys.includes(key)) scope.acked.add(key)
+      // 서버가 큐에서 내렸지만 적용하지 않은 키(단어장에 없음 등)는 저장이 아니고, 다시 보내도 같은 결과다 — 재전송 대상에서 뺀다.
+      for (const key of outcome.skipped ?? []) if (scope.keys.includes(key) && !scope.acked.has(key)) scope.skipped.add(key)
+    }
     const acked = scope.acked.size
+    const resendable = scope.keys.filter((key) => !scope.acked.has(key) && !scope.skipped.has(key)).length
     if (scope.total > 0 && acked === scope.total && !scope.captureIncomplete) setSaveState({ phase: 'acknowledged', total: scope.total, acked })
-    else setSaveState({ phase: 'unconfirmed', total: scope.total, acked, remaining: scope.keys.filter((key) => !scope.acked.has(key)).length, retrying: false, captureIncomplete: scope.captureIncomplete })
+    else setSaveState({ phase: 'unconfirmed', total: scope.total, acked, remaining: resendable, skipped: scope.skipped.size, retrying: false, captureIncomplete: scope.captureIncomplete })
   }
   const confirmSave = (keys: string[], includeUnscoped = false) => {
     const scope = saveScope.current
@@ -162,9 +167,9 @@ function FlashcardSessionBody({
       publishSave({ status: 'identity-unavailable', acked: [], missing: [] })
       return
     }
-    const remaining = scope.keys.filter((key) => !scope.acked.has(key))
+    const remaining = scope.keys.filter((key) => !scope.acked.has(key) && !scope.skipped.has(key))
     if (remaining.length === 0) return
-    setSaveState({ phase: 'unconfirmed', total: scope.total, acked: scope.acked.size, remaining: remaining.length, retrying: true, captureIncomplete: scope.captureIncomplete })
+    setSaveState({ phase: 'unconfirmed', total: scope.total, acked: scope.acked.size, remaining: remaining.length, skipped: scope.skipped.size, retrying: true, captureIncomplete: scope.captureIncomplete })
     confirmSave(remaining)
   }
 
