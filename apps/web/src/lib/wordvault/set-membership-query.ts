@@ -65,7 +65,9 @@ export async function loadOwnArticleReader(client: SupabaseClient, articleId: st
   try {
     const uid = (await client.auth.getUser()).data.user?.id
     if (!uid) return null
-    const { data: row, error } = await client.from('texts').select('id').eq('user_id', uid).eq('source_url', `article:${articleId}`).maybeSingle()
+    // 같은 마커의 행이 둘 이상일 수 있다(start-learning 의 SELECT→INSERT 경합) — maybeSingle 은 그때 오류라 범위 확인이 통째로 막혔다. 가장 오래된 행을 쓴다
+    const { data: rows, error } = await client.from('texts').select('id').eq('user_id', uid).eq('source_url', `article:${articleId}`).order('created_at', { ascending: true }).limit(1)
+    const row = Array.isArray(rows) ? rows[0] : null
     if (error || !row) return null
     const textId = (row as { id?: unknown }).id
     if (typeof textId !== 'string') return null

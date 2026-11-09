@@ -113,9 +113,12 @@ function depsFor(client: SupabaseClient): ArticlePracticeDeps {
       return (data as { status?: string } | null)?.status ?? null
     },
     findOwnArticleText: async (userId, marker) => {
-      const { data: row, error } = await client.from('texts').select('id').eq('user_id', userId).eq('source_url', marker).maybeSingle()
+      // 같은 마커의 본인 글이 둘 이상일 수 있다(start-learning 의 SELECT→INSERT 경합) — maybeSingle 은 그때 오류(lookup_failed)라
+      //   연습이 통째로 막혔다. start-learning 과 같은 규칙으로 가장 오래된 행(정본)을 쓴다. 조회 오류는 그대로 던진다
+      const { data: rows, error } = await client.from('texts').select('id').eq('user_id', userId).eq('source_url', marker).order('created_at', { ascending: true }).limit(1)
       if (error) throw error
-      if (!row) return null
+      const row = Array.isArray(rows) ? rows[0] : null
+      if (!row || typeof (row as { id?: unknown }).id !== 'string') return null
       const id = (row as { id: string }).id
       // 본문은 기존 본문 계약(get_chapter_content · auth.uid 와 text 소유 확인)으로 읽는다
       const { data: content, error: cErr } = await client.rpc('get_chapter_content', { p_text_id: id })

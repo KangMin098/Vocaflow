@@ -5,6 +5,9 @@
 //
 // 재학습 시 중복 생성 방지: texts.source_url 에 'article:{id}' 마커를 저장하고
 // 동일 마커가 있으면 기존 행 재사용 (마이그레이션 없이 멱등).
+// ⚠️ SELECT→INSERT 두 단계라 UNIQUE 제약 없이는 동시 호출(두 탭 · 서버 리졸버 동시 요청)이 같은 마커 행을 둘 만들 수 있다.
+//    그래서 마커 조회는 maybeSingle 이 아니라 **가장 오래된 행 하나**를 고른다 — 중복이 이미 있어도 다시 열 수 있어야 한다
+//    (article-practice-actions · set-membership-query 의 같은 조회와 같은 규칙). 경합 자체를 막는 제약은 DB 승인 대상이라 여기서 하지 않는다.
 
 'use server'
 
@@ -34,17 +37,19 @@ export async function startArticleLearning(articleId: string): Promise<Result> {
     ).rpc('subscribe_article_word_set', { p_article_id: articleId })
   }
 
-  // 1) 이미 학습 텍스트가 있으면 재사용 (멱등)
-  const { data: existing, error: existingErr } = await supabase
+  // 1) 이미 학습 텍스트가 있으면 재사용 (멱등) — 중복 행이 있으면 가장 오래된 것(정본)을 쓴다
+  const { data: existingRows, error: existingErr } = await supabase
     .from('texts')
     .select('id')
     .eq('user_id', user.id)
     .eq('source_url', marker)
-    .maybeSingle()
+    .order('created_at', { ascending: true })
+    .limit(1)
   if (existingErr) return { ok: false, error: '학습 시작 여부를 확인할 수 없어요. 잠시 뒤 다시 시도해 주세요.' }
-  if (existing && (existing as { id: string }).id) {
+  const existing = Array.isArray(existingRows) ? (existingRows[0] as { id?: unknown } | undefined) : undefined
+  if (existing && typeof existing.id === 'string' && existing.id) {
     await subscribeWordSet()
-    return { ok: true, textId: (existing as { id: string }).id }
+    return { ok: true, textId: existing.id }
   }
 
   // 2) 아티클 본문 로드 (RLS: published + copyright_safe 만 조회 가능)

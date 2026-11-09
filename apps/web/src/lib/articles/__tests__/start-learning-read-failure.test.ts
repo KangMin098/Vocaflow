@@ -19,8 +19,9 @@ vi.mock('@/lib/supabase/server', () => ({
       from: (table: string) => {
         if (table === 'texts') {
           return {
+            // 마커 조회는 가장 오래된 행 하나(order → limit) — 결과 모양은 행 배열이다(article-text-duplicates.test.ts)
             select: () => ({
-              eq: () => ({ eq: () => ({ maybeSingle: async () => state.existing }) }),
+              eq: () => ({ eq: () => ({ order: () => ({ limit: async () => ({ data: state.existing.data ? [state.existing.data] : state.existing.error ? null : [], error: state.existing.error }) }) }) }),
             }),
             insert: (row: Record<string, unknown>) => {
               state.inserts.push(row)
