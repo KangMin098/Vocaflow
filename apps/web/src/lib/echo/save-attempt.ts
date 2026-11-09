@@ -29,6 +29,7 @@ interface SaveContext {
  * 텍스트만으로 키를 잡으면 같은 탭에서 계정이 바뀐 뒤 B 의 시도가 A 의 세션에 붙는다.
  */
 const sessionCache = new Map<string, string>()
+const sessionCreating = new Map<string, Promise<{ ok: true; id: string } | { ok: false; reason: string }>>()
 const cacheKey = (userId: string, textId: string) => `${userId}:${textId}`
 
 export async function saveEchoAttempt(ctx: SaveContext): Promise<{ ok: boolean; reason?: string }> {
@@ -38,24 +39,35 @@ export async function saveEchoAttempt(ctx: SaveContext): Promise<{ ok: boolean; 
   if (!userId) return { ok: false, reason: 'unauthenticated' }
   if (ctx.expectedUserId !== undefined && ctx.expectedUserId !== userId) return { ok: false, reason: 'owner-mismatch' }
 
-  // 세션 ensure
+  // 세션 ensure — 첫 저장 응답 전에 다음 시도가 오면(다시 녹음) 둘 다 캐시를 놓쳐 세션이 두 개 생기고,
+  // 시도가 갈라져 finalize 가 한쪽만 집계했다. 진행 중인 생성 약속을 같은 키로 공유한다(실패면 비워 다음 호출이 다시 만든다).
   const key = cacheKey(userId, ctx.textId)
   let sessionId = sessionCache.get(key)
   if (!sessionId) {
-    const { data: session, error: sErr } = await supabase
-      .from('echo_match_sessions')
-      .insert({
-        user_id: userId,
-        text_id: ctx.textId,
-        library_book_id: ctx.libraryBookId ?? null,
-        total_sentences: null,
-        completed_sentences: 0,
-      })
-      .select('id')
-      .single()
-    if (sErr || !session) return { ok: false, reason: sErr?.message ?? 'session insert failed' }
-    sessionId = (session as { id: string }).id
-    sessionCache.set(key, sessionId)
+    let creating = sessionCreating.get(key)
+    if (!creating) {
+      creating = (async () => {
+        const { data: session, error: sErr } = await supabase
+          .from('echo_match_sessions')
+          .insert({
+            user_id: userId,
+            text_id: ctx.textId,
+            library_book_id: ctx.libraryBookId ?? null,
+            total_sentences: null,
+            completed_sentences: 0,
+          })
+          .select('id')
+          .single()
+        if (sErr || !session) return { ok: false as const, reason: sErr?.message ?? 'session insert failed' }
+        const id = (session as { id: string }).id
+        sessionCache.set(key, id)
+        return { ok: true as const, id }
+      })().finally(() => sessionCreating.delete(key))
+      sessionCreating.set(key, creating)
+    }
+    const made = await creating
+    if (!made.ok) return { ok: false, reason: made.reason }
+    sessionId = made.id
   }
 
   // attempt INSERT
