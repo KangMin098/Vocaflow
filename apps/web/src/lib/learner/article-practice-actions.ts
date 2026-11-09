@@ -301,7 +301,7 @@ export async function submitArticlePractice(
     // 보였던 제시를 모르는 호출 — 영수증 없이 기존 4인자 그대로(새로 읽은 제시로 영수증을 만들지 않는다)
     const { data, error } = await client.rpc('submit_article_practice', base)
     // 기존 경로도 전송 실패면 이미 저장됐을 수 있다 — 다시 제출하게 하는 일반 실패로 바꾸지 않는다.
-    if (error) return isMissingFunction(error) || isKnownSqlRollback(error) ? { ok: false, error: error.message } : OUTCOME_UNKNOWN
+    if (error) return isMissingFunction(error) || isKnownSqlRollback(error) ? { ok: false, error: RECEIPTED_FAILED_COPY } : OUTCOME_UNKNOWN
     return withEvidence(readGradeReceipt(data), access.articleId, matchedItem)
   }
   if (selected === null) {
@@ -316,7 +316,7 @@ export async function submitArticlePractice(
       return isKnownSqlRollback(rec.error as Parameters<typeof isKnownSqlRollback>[0]) ? { ok: false, error: RECEIPTED_FAILED_COPY } : OUTCOME_UNKNOWN
     }
     const { data, error } = await client.rpc('submit_article_practice', base)
-    if (error) return isMissingFunction(error) || isKnownSqlRollback(error) ? { ok: false, error: error.message } : OUTCOME_UNKNOWN
+    if (error) return isMissingFunction(error) || isKnownSqlRollback(error) ? { ok: false, error: RECEIPTED_FAILED_COPY } : OUTCOME_UNKNOWN
     // 기존 경로 — 영수증 없음(기록 링크 · 「기록됨」 을 말하지 않는다)
     return withEvidence(readGradeReceipt(data), access.articleId, matchedItem)
   }

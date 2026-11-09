@@ -421,32 +421,3 @@ export async function fetchSentAssignments(): Promise<{
     })),
   }
 }
-
-/**
- * 과제별 수행 현황 (교사).
- *
- * "봤는데 안 했다" 를 볼 수 있게 열람과 담기를 **따로** 센다 — 합치면 교사에게 가장
- * 쓸모 있는 신호가 사라진다.
- */
-export async function fetchAssignmentProgress(
-  assignmentId: string,
-  classId: string,
-): Promise<AssignmentProgress> {
-  const client = await createClient()
-
-  const [members, progress] = await Promise.all([
-    loose(client).from('class_members').select('user_id').eq('class_id', classId),
-    loose(client)
-      .from('class_assignment_progress')
-      .select('user_id, collected_at')
-      .eq('assignment_id', assignmentId),
-  ])
-
-  const rows = (progress.data ?? []) as { user_id: string; collected_at: string | null }[]
-
-  return {
-    memberCount: (members.data ?? []).length,
-    openedCount: rows.length,
-    collectedCount: rows.filter((r) => r.collected_at !== null).length,
-  }
-}

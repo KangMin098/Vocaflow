@@ -19,6 +19,7 @@ const db = vi.hoisted(() => ({
   failUpdateIds: new Set<string>(),
   failInsertVocabIds: new Set<string>(),
   updates: [] as { id: string; payload: Record<string, unknown> }[],
+  failRecordSelect: false,
 }))
 
 type Filter = { op: 'eq' | 'in' | 'gte' | 'lte'; col: string; val: unknown }
@@ -41,6 +42,7 @@ function chain(table: string, kind: 'select' | 'update', payload?: Record<string
     then: (resolve: (v: unknown) => void) => {
       const rows = (table === 'vocabularies' ? db.vocab : db.records) as Record<string, unknown>[]
       const hit = rows.filter((r) => filters.every((f) => matches(r, f)))
+      if (kind === 'select' && table === 'learning_records' && db.failRecordSelect) return resolve({ data: null, error: { message: 'select failed' } })
       if (kind === 'select') return resolve({ data: hit.map((r) => ({ ...r })), error: null })
       for (const r of hit) {
         if (db.failUpdateIds.has(String(r.id))) return resolve({ data: null, error: { message: `update failed for ${r.id}` } })
@@ -91,6 +93,7 @@ beforeEach(() => {
   db.failUpdateIds = new Set()
   db.failInsertVocabIds = new Set()
   db.updates = []
+  db.failRecordSelect = false
 })
 
 describe('쓰기 중간 실패 뒤 재전송은 같은 평가를 카드에 두 번 적용하지 않는다', () => {
@@ -143,5 +146,15 @@ describe('쓰기 중간 실패 뒤 재전송은 같은 평가를 카드에 두 �
     const res = await flushPendingSrsResults(items())
     expect(res.ok).toBe(false)
     expect('acked' in res).toBe(false)
+  })
+
+  it('멱등 가드 조회가 실패하면 쓰지 않고 ok:false — 재전송 뒤에도 카드는 한 번만 적용', async () => {
+    await flushPendingSrsResults(items())
+    db.failRecordSelect = true
+    const res = await flushPendingSrsResults(items())
+    expect(res.ok).toBe(false)
+    expect('acked' in res).toBe(false)
+    expect(card('va').review_count).toBe(1)
+    expect(recordsOf('va')).toHaveLength(1)
   })
 })

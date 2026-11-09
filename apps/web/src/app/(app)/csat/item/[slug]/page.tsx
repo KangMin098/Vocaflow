@@ -43,7 +43,7 @@ import { loadItemPrinciple } from '@/lib/knowledge/product-server'
 import { theaterMinutes } from '@/lib/csat/theater'
 import { parseScene } from '@/lib/csat/inquiry/scenes'
 import { browseReturn } from '@/lib/csat/browse-url'
-import { mapReturnQuery, parseMapReturn, returnQueryOf } from '@/lib/csat/map-return'
+import { itemHrefWithCarry, mapReturnQuery, parseMapReturn, returnQueryOf } from '@/lib/csat/map-return'
 import { parseMeaningParams, relationsOfUnit } from '@/lib/csat/meaning-support/model'
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { createAdminClient } from '@/lib/supabase/admin'
@@ -215,7 +215,8 @@ export default async function CsatItemTheaterPage({
       mapReturn={fromMap ? `/csat?from=item&item=${toItemSlug(item.id)}${mapCtxQ}` : null}
       typeHref={item.type_id ? `/csat/browse?type=${encodeURIComponent(item.type_id)}` : null}
       // 같은 유형 다음 문항도 기출 탐구 조건(ret)을 이어 간다 — 「뒤로」 가 처음 고른 서가 조건으로 돌아가게
-      next={nextPick ? { href: `/csat/item/${nextPick.item.slug}${browseReturn(first(sp.ret)) ? `?ret=${encodeURIComponent(browseReturn(first(sp.ret))!)}` : ''}`, label: `${nextPick.item.exam_label} ${nextPick.item.no}번` } : null}
+      // 지도에서 왔으면 지도 복귀 문맥(from=map · task · ws · step)도 이어 간다 — 다음 문항에서 「학습 지도로」 가 사라지지 않게
+      next={nextPick ? { href: itemHrefWithCarry(nextPick.item.slug, carry), label: `${nextPick.item.exam_label} ${nextPick.item.no}번` } : null}
       paper={{ catalog: paperCatalog, examId, no: item.no }}
       gate={initial.gate}
       analysisVersion={item.analysis_version ?? null}

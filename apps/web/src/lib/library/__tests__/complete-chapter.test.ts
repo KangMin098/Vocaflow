@@ -150,6 +150,12 @@ describe('completeChapter — [1] 완료 기록', () => {
 });
 
 describe('completeChapter — [2] 멱등', () => {
+  it('conquered 장은 completed 로 덮어 내리지 않고 alreadyCompleted:true', async () => {
+    state.current = { id: 't1', library_book_id: null, chapter_idx: null, status: 'conquered' };
+    const r = await completeChapter('t1');
+    expect(r).toEqual({ ok: true, alreadyCompleted: true, nextChapterTextId: null, bookCompleted: false });
+    expect(updates()).toHaveLength(0);
+  });
   it('이미 completed 면 update 를 다시 부르지 않고 alreadyCompleted:true', async () => {
     state.current = { id: 't1', library_book_id: null, chapter_idx: null, status: 'completed' };
     const r = await completeChapter('t1');

@@ -108,6 +108,15 @@ export function mapReturnQuery(ctx: MapReturnCtx): string {
 }
 
 /**
+ * 문항 화면 사이 이동 링크 — 이미 검증해 만든 이어 갈 문맥 조각(`&ret=…&from=map&task=…`)을 쿼리로 붙인다.
+ * 조각이 비면 맨 경로. 조각은 `&` 로 시작해야 하며 아니면 붙이지 않는다(임의 문자열 거부).
+ */
+export function itemHrefWithCarry(slug: string, carry: string): string {
+  const base = `/csat/item/${slug}`
+  return carry.startsWith('&') && carry.length > 1 ? `${base}?${carry.slice(1)}` : base
+}
+
+/**
  * 지도에서 나가는 문항 링크에 `from=map` 과 문맥을 싣는다. 문항 화면(`/csat/item/…`)과 받은 창작 자료(`/csat/learn/…` · FI-011 C)만 — 연습 · 기록 등 다른 곳은 그대로 둔다.
  * 해시(#principle)는 끝에 유지하고, 이미 있는 같은 키는 덮어쓴다.
  */
