@@ -11,7 +11,9 @@
 //    "테스트를 고치지" 말고 권한을 원복할 것.
 //
 // 데이터는 전부 service_role 로 만들고 finally 에서 지운다 — 공용 DB 를 더럽히지 않는다.
-// SERVICE_ROLE_KEY 없으면 자동 skip.
+// SERVICE_ROLE_KEY · VFC_STORY_DEV_PRODUCER_USER_ID 없으면 자동 skip.
+
+import { randomBytes } from 'node:crypto'
 
 import { createClient, type SupabaseClient } from '@supabase/supabase-js'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
@@ -25,9 +27,21 @@ const SERVICE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY
 const TEST_EMAIL = 'runtime-test-0705@vocaflow.dev'
 const TEST_PASSWORD = process.env.PLAYWRIGHT_RUNTIME_PASSWORD ?? ''
 
+// 학급 주인은 **명시적으로 설정한 합성 개발 계정**만 쓴다(dev-mode.json development_account_configurations ·
+// .env.lcp-story-dev-e2e.local 의 VFC_STORY_DEV_PRODUCER). 실제 계정에 시험 학급을 붙이지 않도록
+// 임의 사용자를 고르지 않는다 — 없으면 skip.
+const OWNER_ID = process.env.VFC_STORY_DEV_PRODUCER_USER_ID?.trim() ?? ''
+
+// 실행마다 고유한 식별자 — 남은 행이 있어도 UNIQUE(invite_code) 충돌이 나지 않고, 이름으로 찾아낼 수 있다.
+const RUN_ID = randomBytes(4).toString('hex')
+const PROBE_PREFIX = `_rls_probe_${RUN_ID}`
+// invite_code: text NOT NULL UNIQUE(CHECK 없음). 가입 RPC 가 upper() 비교하므로 대문자 영숫자로.
+const INVITE_CODE = `RLS${randomBytes(5).toString('hex').toUpperCase()}`
+
 // 자격 증명만으로는 실행하지 않는다(T-0244) — 공유 DB 를 쓰는 검사는 승인된 명시적 로컬 실행(RUN_MUTATING_DB_TESTS=1, CI 아님)에서만.
 //   skip 이면 client 생성 · 로그인 · INSERT/DELETE · 정리 모두 아래 describe 안(beforeAll/afterAll/it)이라 하나도 돌지 않는다
-const skip = !SUPABASE_URL || !ANON_KEY || !SERVICE_KEY || !allowMutatingSharedDbTests(process.env)
+const skip =
+  !SUPABASE_URL || !ANON_KEY || !SERVICE_KEY || !OWNER_ID || !allowMutatingSharedDbTests(process.env)
 
 describe.skipIf(skip)('학급 과제 권한 (실 DB)', () => {
   let svc: SupabaseClient
@@ -37,9 +51,9 @@ describe.skipIf(skip)('학급 과제 권한 (실 DB)', () => {
   let outsiderId: string
 
   /** service_role 로 만든 남의 학급·과제. */
-  let classId: string
+  let classId: string | undefined
   let assignmentId: string
-  let ownerId: string
+  const ownerId = OWNER_ID
 
   beforeAll(async () => {
     svc = createClient(SUPABASE_URL!, SERVICE_KEY!, { auth: { persistSession: false } })
@@ -53,14 +67,14 @@ describe.skipIf(skip)('학급 과제 권한 (실 DB)', () => {
     outsiderId = auth.user!.id
 
     // 과제의 주인은 **다른 사람**이어야 한다 — 검증 계정이 주인이면 "남의 것" 을 못 만든다.
-    const { data: users } = await svc.auth.admin.listUsers()
-    ownerId = (users.users.find((u) => u.id !== outsiderId) ?? users.users[0]!).id
+    if (ownerId === outsiderId) throw new Error('합성 주인 계정이 외부인 로그인 계정과 같다')
 
-    const { data: cls } = await svc
+    const { data: cls, error: clsErr } = await svc
       .from('classes')
-      .insert({ teacher_id: ownerId, name: '_rls_probe', invite_code: 'RLSPRB' })
+      .insert({ teacher_id: ownerId, name: PROBE_PREFIX, invite_code: INVITE_CODE })
       .select('id')
       .single()
+    if (clsErr || !cls) throw new Error(`시험 학급 생성 실패: ${clsErr?.message ?? 'no row'}`)
     classId = (cls as { id: string }).id
 
     const { data: asg } = await svc
@@ -68,7 +82,7 @@ describe.skipIf(skip)('학급 과제 권한 (실 DB)', () => {
       .insert({
         class_id: classId,
         created_by: ownerId,
-        title: '_rls_probe_assignment',
+        title: `${PROBE_PREFIX}_assignment`,
         words: [{ w: 'contingent', m: '~에 달려 있는', v: 8 }],
       })
       .select('id')
@@ -84,8 +98,22 @@ describe.skipIf(skip)('학급 과제 권한 (실 DB)', () => {
 
   afterAll(async () => {
     if (!svc) return
-    // 과제·진도는 학급 삭제로 CASCADE 된다.
-    if (classId) await svc.from('classes').delete().eq('id', classId)
+    // FK 는 ON DELETE CASCADE(class_members·class_assignments → classes, progress → class_assignments)지만,
+    // beforeAll 이 중간에 실패해도 남지 않도록 이번 실행의 행을 이름·코드로 찾아 자식→부모 순으로 지운다.
+    const { data: classes } = await svc
+      .from('classes')
+      .select('id')
+      .or(`invite_code.eq.${INVITE_CODE},name.eq.${PROBE_PREFIX}`)
+    const classIds = [...new Set([...(classes ?? []).map((c: { id: string }) => c.id), ...(classId ? [classId] : [])])]
+    if (classIds.length === 0) return
+    const { data: asgs } = await svc.from('class_assignments').select('id').in('class_id', classIds)
+    const asgIds = (asgs ?? []).map((a: { id: string }) => a.id)
+    if (asgIds.length > 0) {
+      await svc.from('class_assignment_progress').delete().in('assignment_id', asgIds)
+      await svc.from('class_assignments').delete().in('id', asgIds)
+    }
+    await svc.from('class_members').delete().in('class_id', classIds)
+    await svc.from('classes').delete().in('id', classIds)
   })
 
   describe('과제 읽기 — 소속이 유일한 열쇠다', () => {
@@ -163,7 +191,7 @@ describe.skipIf(skip)('학급 과제 권한 (실 DB)', () => {
         .select('title')
         .eq('id', assignmentId)
         .single()
-      expect((data as { title: string }).title).toBe('_rls_probe_assignment')
+      expect((data as { title: string }).title).toBe(`${PROBE_PREFIX}_assignment`)
     })
   })
 
@@ -221,7 +249,7 @@ describe.skipIf(skip)('학급 과제 권한 (실 DB)', () => {
         .insert({
           class_id: classId,
           created_by: ownerId,
-          title: '_rls_probe_ok',
+          title: `${PROBE_PREFIX}_ok`,
           words: [{ w: 'retrieval', m: '인출', v: 9 }],
         })
         .select('id')
