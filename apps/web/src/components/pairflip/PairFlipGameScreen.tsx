@@ -11,7 +11,7 @@ import { useSessionProgress } from '@/components/layout/SessionFrame'
 import { usePairFlipSession } from '@/hooks/usePairFlipSession'
 import type { ContentRef } from '@/lib/content/content-ref'
 import { recordGameScore } from '@/lib/scores/record-score'
-import { flushPendingSession } from '@/lib/srs/flush-session'
+import { flushOnLeave, flushPendingSession } from '@/lib/srs/flush-session'
 import { useSrsFlushOnLeave } from '@/hooks/useSrsFlushOnLeave'
 import { pushOwnedResult } from '@/lib/srs/push-owned'
 import { useStoryAuthGuard, type StoryAuthSource } from '@/components/library/story/use-story-auth-guard'
@@ -71,6 +71,19 @@ export function PairFlipGameScreen({ config, pairs, content, viewerId, authSourc
 
   // 확인 중에 끝난 판(이미 진행 중이던 짝 전이 등)은 붙잡아 두었다가 같은 사람으로 다시 확인되면 처리한다 · 바뀌면 버린다
   const pendingCompleteRef = useRef<PairFlipResultData | null>(null)
+  // 맞춘 짝의 FSRS 평가를 판 주인 몫으로 대기열에 넣는다 — 완주와 중도 이탈이 같은 경로를 쓴다
+  const pushPairResults = (pairResults: PairFlipResultData['pairResults']) => {
+    for (const pr of pairResults) {
+      pushOwnedResult({
+        cardId: pr.pairId, // = vocabularies.id
+        word: pr.word,
+        cardUpdate: {}, // flush 가 서버에서 재계산 — cardUpdate 미사용
+        rating: pr.fsrsRating,
+        reviewedAt: new Date(pr.matchedAt).toISOString(),
+        module: 'pairflip',
+      }, viewerId, () => guardRef.current.status === 'same')
+    }
+  }
   const onComplete = useRef((result: PairFlipResultData) => {
     if (preparationBlockedRef.current) return
     // 바뀐 · 확인 중인 판의 완료는 기록하지 않고 결과 화면으로도 옮기지 않는다(저장 성공으로 치지 않는다)
@@ -85,16 +98,7 @@ export function PairFlipGameScreen({ config, pairs, content, viewerId, authSourc
     const usingReal = !!pairs && pairs.length >= levelPairCount
     // 대기열 주인이 판 주인과 같을 때만 넣는다 · 아직 미정이면 정해진 뒤 같을 때(push-owned) — 다르면 넣지 않는다
     if (usingReal) {
-      for (const pr of result.pairResults) {
-        pushOwnedResult({
-          cardId: pr.pairId, // = vocabularies.id
-          word: pr.word,
-          cardUpdate: {}, // flush 가 서버에서 재계산 — cardUpdate 미사용
-          rating: pr.fsrsRating,
-          reviewedAt: new Date(pr.matchedAt).toISOString(),
-          module: 'pairflip',
-        }, viewerId, () => guardRef.current.status === 'same')
-      }
+      pushPairResults(result.pairResults)
       void flushPendingSession()
     }
 
@@ -172,7 +176,7 @@ export function PairFlipGameScreen({ config, pairs, content, viewerId, authSourc
   // Phase 2: WordVault 컬렉션 연동 시 resource label/position 동적 반영
   // ── 중도 이탈 점수 (2026-09-05) ────────────────────────────────────
   // `onComplete` 는 **판을 다 맞췄을 때만** 불린다. 8쌍 중 5쌍을 맞추고 ✕·Esc·뒤로가기로
-  // 나가면 그 판의 `scores` 행이 남지 않았다(FSRS 평가는 `useSrsFlushOnLeave` 가 이미 챙긴다).
+  // 나가면 그 판의 `scores` 행이 남지 않았다(FSRS 평가도 이 언마운트 정리에서 넣는다).
   // 아케이드 19종은 `useGameSessionRecorder` 가 언마운트에서 flush 하는데, PairFlip 만 셸 밖
   // 형제라 그 훅을 안 거친다 — 같은 규칙을 여기서 지킨다: 화면이 사라지면 그때까지를 남긴다.
   // 완주한 판은 `onComplete` 가 이미 남겼으므로 두 번 적지 않는다.
@@ -184,6 +188,12 @@ export function PairFlipGameScreen({ config, pairs, content, viewerId, authSourc
       if (preparationBlockedRef.current || completedRef.current || s.matchedPairs === 0 || !usable()) return
       const levelPairCount = PAIRFLIP_LEVELS.find((l) => l.id === config.level)?.pairCount ?? 0
       const usingReal = !!pairs && pairs.length >= levelPairCount
+      // 중도 이탈 판의 맞춘 짝도 FSRS 에 남긴다 — 예전엔 완주(onComplete)에서만 넣어 이탈 시 평가가 사라졌다.
+      //   useSrsFlushOnLeave 의 언마운트 flush 는 이 정리보다 먼저 돌므로 넣은 뒤 한 번 더 보낸다(서버 멱등).
+      if (usingReal && s.pairResults.length > 0) {
+        pushPairResults(s.pairResults)
+        flushOnLeave()
+      }
       void writeScore({
         expectedUserId: viewerId,
         module: 'pairflip',
