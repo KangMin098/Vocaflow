@@ -52,7 +52,7 @@ export async function POST(req: Request) {
   }
 
   if (items.length === 0) {
-    return NextResponse.json({ ok: true, persisted: 0, skipped: 0, duplicated: 0 })
+    return NextResponse.json({ ok: true, persisted: 0, skipped: 0, duplicated: 0, unknownModule: 0, acked: [], skippedKeys: [] })
   }
 
   const result = await flushPendingSrsResults(items)

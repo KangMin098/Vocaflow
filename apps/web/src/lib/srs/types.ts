@@ -109,6 +109,20 @@ export function isModuleId(value: unknown): value is ModuleId {
 }
 
 /**
+ * 예전 이름 → 현재 ModuleId. DB enum 에는 초기 마이그레이션의 `pirate_quest`(언더스코어)가 남아 있지만 코드의 ModuleId 는
+ * `pirate-quest` 다(20260809120000 · flush-actions). 지금 생산자(Flashcard · SpellForge · PairFlip · WordVault · Dictation)는 전부 ModuleId 를
+ * 보내므로 실제로 걸리는 것은 예전 형태로 남은 항목뿐이다 — 알려진 별칭은 버리지 않고 정규화해 적용한다.
+ */
+const MODULE_ALIASES: Readonly<Record<string, ModuleId>> = { pirate_quest: 'pirate-quest' };
+
+/** 별칭을 풀어 ModuleId 로 — 모르는 값은 null(건너뛰고 unknownModule 로 센다). */
+export function normalizeModule(value: unknown): ModuleId | null {
+  if (isModuleId(value)) return value;
+  if (typeof value === 'string' && Object.prototype.hasOwnProperty.call(MODULE_ALIASES, value)) return MODULE_ALIASES[value];
+  return null;
+}
+
+/**
  * 사용자 단계 — §17.2 [2] 상태 축 — 사용자 상태
  * Hub 진입 시 user_stats.mastery_level 1쿼리로 조회
  */

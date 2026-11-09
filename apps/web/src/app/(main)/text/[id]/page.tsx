@@ -47,6 +47,7 @@ import {
 import { useTextBookmark, type BookmarkNotice } from '@/lib/text-viewer/bookmark'
 import { useToast } from '@/components/ui/Toast'
 import { annotateSupport } from './text-content-helpers'
+import { chapterProgressPercent } from './chapter-progress'
 import { ArticlePracticeEntry } from './article-practice-entry'
 
 const MODE_STATUS: Record<ModeKey, ModeStatus> = {
@@ -64,8 +65,6 @@ const MODE_STATUS: Record<ModeKey, ModeStatus> = {
   quiz: 'pending',
 }
 
-// DB v_user_book_progress.done_chapters 와 같은 완료 집합(20260508120000_lcp_v2) — 'conquered' 를 빼면 정복한 챕터가 진척률에서 사라진다
-const DONE_CHAPTER_STATUSES: ReadonlySet<string> = new Set(['completed', 'conquered', 'extracted'])
 
 interface PageProps {
   params: { id: string }
@@ -85,15 +84,7 @@ export default function WorkspacePage({ params }: PageProps) {
   const text: LibraryText = useMemo(() => {
     const t = ctx.text
     // 실 데이터 기반 진척률: chapter list 에서 completed 비율
-    let progressPercent = 0
-    if (ctx.chapters.length > 0) {
-      const completed = ctx.chapters.filter((c) => DONE_CHAPTER_STATUSES.has(c.status)).length
-      const current = ctx.chapters.findIndex((c) => c.textId === ctx.textId)
-      // completed + 현재 chapter 의 0.5 기여 (in_progress 일 때만)
-      const inProgressBoost =
-        ctx.currentChapterStatus === 'in_progress' && current >= 0 ? 0.5 : 0
-      progressPercent = Math.round(((completed + inProgressBoost) / ctx.chapters.length) * 100)
-    }
+    const progressPercent = chapterProgressPercent(ctx.chapters, ctx.textId, ctx.currentChapterStatus)
     return {
       id: params.id,
       title: t.title ?? '',

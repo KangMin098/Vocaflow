@@ -15,7 +15,7 @@ import type { SupabaseClient } from '@supabase/supabase-js';
 import { createClient } from '@/lib/supabase/server';
 import { applyReview } from '@/lib/srs';
 import type { RatingValue, SrsCard } from '@/lib/srs';
-import { isModuleId } from './types';
+import { normalizeModule } from './types';
 import {
   rowToCard,
   cardToUpdatePayload,
@@ -52,7 +52,7 @@ export async function flushPendingSrsResults(
   items: FlushItem[],
 ): Promise<FlushResult> {
   if (!Array.isArray(items) || items.length === 0) {
-    return { ok: true, persisted: 0, skipped: 0, duplicated: 0, acked: [] };
+    return { ok: true, persisted: 0, skipped: 0, duplicated: 0, unknownModule: 0, acked: [], skippedKeys: [] };
   }
 
   const client = (await createClient()) as unknown as SupabaseClient;
@@ -75,7 +75,7 @@ export async function flushPendingSrsResults(
   //   클라이언트는 ACK 된 항목만 큐에서 지우므로, 남의 평가는 원 소유자를 위해 기기에 남는다(T-0172 r1 P1-4)
   const acked = items.map((i) => `${i.word}@${i.reviewedAt}@${i.module}`);
   if (words.length === 0)
-    return { ok: true, persisted: 0, skipped: foreign + items.length, duplicated: 0, acked };
+    return { ok: true, persisted: 0, skipped: foreign + items.length, duplicated: 0, unknownModule: 0, acked, skippedKeys: acked };
 
   const { data: rowData, error: fetchErr } = await client
     .from('vocabularies')
@@ -129,21 +129,29 @@ export async function flushPendingSrsResults(
   let persisted = 0;
   let skipped = foreign;
   let duplicated = 0;
+  let unknownModule = 0;
+  // ACK 는 했지만 적용하지 않은 항목(빈 단어 · 학습자 단어장에 없음 · 모르는 모듈) — 저장으로 세면 안 된다
+  const skippedKeys: string[] = [];
+  const keyOf = (i: FlushItem) => `${i.word}@${i.reviewedAt}@${i.module}`;
 
   for (const it of sorted) {
     const key = it.word?.toLowerCase();
     if (!key) {
       skipped += 1;
+      skippedKeys.push(keyOf(it));
       continue;
     }
     const row = byWord.get(key);
     if (!row) {
-      // 사용자 vocabularies 에 없는 단어(mock/챕터 보충) → silent skip.
+      // 사용자 vocabularies 에 없는 단어(mock/챕터 보충) → 적용 없이 ACK · skippedKeys 로 알린다.
       skipped += 1;
+      skippedKeys.push(keyOf(it));
       continue;
     }
     // 이미 들어간 평가면 카드에도 적용하지 않는다 — 기록만 건너뛰고 D/S 는 누적하면
     // 표는 맞는데 난이도만 두 번 움직여, 더 찾기 어려운 어긋남이 된다.
+    // 모듈은 멱등 가드보다 먼저 정규화한다 — 가드 키(vocabulary_id, attempted_at)와 적재 기록이 같은 정규화된 값을 본다.
+    const moduleId = normalizeModule(it.module);
     const dedupeKey = `${row.id}@${Date.parse(it.reviewedAt)}`;
     if (seen.has(dedupeKey)) {
       duplicated += 1;
@@ -153,15 +161,17 @@ export async function flushPendingSrsResults(
     // 모르는 모듈 값은 module_history 와 learning_records.module(NOT NULL module_id enum)에 쓸 수 없다.
     //   기록 없이 D/S 만 움직이면 위 멱등 가드(기록 기준)가 재전송을 못 걸러 이중 적용되고, 그대로 insert 하면
     //   enum 오류로 이 flush 전체가 매번 실패해 큐가 막힌다 — 건너뛴 수로 세고 ACK 해 큐에서 내린다.
-    if (!isModuleId(it.module)) {
+    if (moduleId === null) {
       skipped += 1;
+      unknownModule += 1;
+      skippedKeys.push(keyOf(it));
       continue;
     }
     const card = running.get(key) ?? rowToCard(row);
     const result = applyReview({
       card,
       rating: clampRating(it.rating),
-      module: it.module,
+      module: moduleId,
       reviewedAt: new Date(it.reviewedAt),
     });
     running.set(key, result.card);
@@ -210,5 +220,5 @@ export async function flushPendingSrsResults(
   }
 
   // 모든 쓰기가 성공한 뒤에만 ACK 를 돌려준다(위의 실패는 ok:false 로 먼저 나간다)
-  return { ok: true, persisted, skipped, duplicated, acked };
+  return { ok: true, persisted, skipped, duplicated, unknownModule, acked, skippedKeys };
 }

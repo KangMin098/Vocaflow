@@ -271,7 +271,8 @@ export type StudyAckView =
   | { phase: 'unconfirmed'; total: number; acked: number; remaining: number; retrying: boolean; canRetry: boolean; captureIncomplete?: boolean }
   | { phase: 'identity-unavailable'; total: number; acked: number }
 
-interface AckScope { owner: string | null; keys: readonly string[]; acked: Set<string>; token: number; captureIncomplete: boolean }
+// skipped — 서버가 큐에서 내렸지만 적용하지 않은 키(단어장에 없음 등). 저장이 아니고 다시 보낼 것도 없다(큐에 없다).
+interface AckScope { owner: string | null; keys: readonly string[]; acked: Set<string>; skipped: Set<string>; token: number; captureIncomplete: boolean }
 
 /**
  * 완주 범위(주인 · 이 학습이 만든 평가 키)에 묶인 저장 확인 상태와 「남은 평가만 다시 보내기」.
@@ -303,11 +304,16 @@ function useCompletionAck(viewerId: string | null | undefined, activeRef: { curr
       setView({ phase: 'identity-unavailable', total, acked: scope.acked.size })
       return
     }
-    if (outcome.status === 'sent') for (const k of outcome.acked) if (scope.keys.includes(k)) scope.acked.add(k)
+    if (outcome.status === 'sent') {
+      for (const k of outcome.acked) if (scope.keys.includes(k)) scope.acked.add(k)
+      for (const k of outcome.skipped) if (scope.keys.includes(k) && !scope.acked.has(k)) scope.skipped.add(k)
+    }
     const acked = scope.acked.size
+    // 적용 없이 내려진(skipped) 키는 저장으로 세지 않는다 → 「모두 저장」이 아니라 미확인 문구. 다시 보낼 것은 아니다.
+    const retryable = total - acked - scope.skipped.size
     // 대기열에 넣지 못한(확인 못 한) 평가가 있으면 범위 키를 모두 ACK 받아도 모두 저장이 아니다(F02).
     if (total > 0 && acked === total && !scope.captureIncomplete) setView({ phase: 'acknowledged', total, acked })
-    else setView({ phase: 'unconfirmed', total, acked, remaining: total - acked, retrying: false, canRetry: total - acked > 0, captureIncomplete: scope.captureIncomplete })
+    else setView({ phase: 'unconfirmed', total, acked, remaining: total - acked, retrying: false, canRetry: retryable > 0, captureIncomplete: scope.captureIncomplete })
   }, [identityHolds])
 
   const settle = useCallback((scope: AckScope, generation: number, pending: Promise<ScopedFlushOutcome>) => {
@@ -323,7 +329,7 @@ function useCompletionAck(viewerId: string | null | undefined, activeRef: { curr
 
   const begin = useCallback((completion: StudyCompletion) => {
     if (scopeRef.current) return
-    const scope: AckScope = { owner: completion.owner, keys: [...completion.keys], acked: new Set<string>(), token: guardRef.current.token(), captureIncomplete: completion.captureIncomplete === true }
+    const scope: AckScope = { owner: completion.owner, keys: [...completion.keys], acked: new Set<string>(), skipped: new Set<string>(), token: guardRef.current.token(), captureIncomplete: completion.captureIncomplete === true }
     scopeRef.current = scope
     if (!scope.owner) {
       setView({ phase: 'identity-unavailable', total: scope.keys.length, acked: 0 })
@@ -336,7 +342,7 @@ function useCompletionAck(viewerId: string | null | undefined, activeRef: { curr
   const retry = useCallback(() => {
     const scope = scopeRef.current
     if (!scope || inFlightRef.current || !activeRef.current) return
-    const remaining = scope.keys.filter((k) => !scope.acked.has(k))
+    const remaining = scope.keys.filter((k) => !scope.acked.has(k) && !scope.skipped.has(k))
     if (remaining.length === 0) return
     // 보내기 직전 계정을 다시 확인한다 — 다른 사람 · 로그아웃이면 보내지 않는다.
     if (!scope.owner || !identityHolds(scope.owner, scope.token)) {
