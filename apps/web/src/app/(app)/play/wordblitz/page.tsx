@@ -19,6 +19,7 @@ import dynamic from 'next/dynamic';
 import { useRouter } from 'next/navigation';
 
 import { ResourceContext } from '@/components/layout/ResourceContext';
+import { contentRefFromScope } from '@/lib/content/content-ref';
 import InGameBrief, { useBriefGate } from '@/components/game/brief/InGameBrief';
 import { WordBlitzLoading } from '@/components/game/wordblitz/WordBlitzUI';
 // 게임은 gamekit Word({en,ko,pron?,example?,pos?,inflected?})를 받는다 —
@@ -201,6 +202,11 @@ function WordBlitzRound({
     computeScore: (correct, wrong) => Math.max(0, correct * POINTS.CORRECT - wrong * POINTS.WRONG),
   });
 
+  // 지금 놀고 있는 자료 — 단어별 기록의 lazy 승격 자격(record-result · 결정 3 A안)은 이 값으로 판정한다.
+  //   공용 scaffold(lib/game/play-scaffold.tsx)는 17종에 이 값을 싣는데, 독립 계보인 이 페이지만 빠뜨려서
+  //   세트로 들어와 논 단어가 전부 not-mine 으로 끝났다(복습 일정에 아무것도 남지 않는다).
+  const content = contentRefFromScope({ set: scope.set, text: scope.text, book: scope.book, chapter: scope.chapter });
+
   // 판의 계정 경계 — 단어를 읽은 사람과 브라우저 신원이 같을 때만 게임(개인 단어 · 정답 · 입력 · 음성)을 그린다.
   //   바뀌면 게임을 내린다(언마운트 flush 는 recorder 가 그 판을 무효로 보고 적재하지 않는다).
   if (session.status !== 'same') {
@@ -229,6 +235,7 @@ function WordBlitzRound({
             isCorrect: true,
             module: 'wordblitz',
             assisted: opts?.assisted,
+            content,
           });
         }}
         onWrong={(word, opts) => {
@@ -240,6 +247,7 @@ function WordBlitzRound({
             assisted: opts?.assisted,
             // 무엇과 헷갈렸는지 — 컴포저의 `confusion-log` 유형이 이 신호로 짝을 만든다.
             chosen: opts?.chosen,
+            content,
           });
         }}
         onRestart={() => {
