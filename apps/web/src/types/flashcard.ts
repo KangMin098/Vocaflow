@@ -67,6 +67,8 @@ export interface FlashcardWord {
    * DB 연동 후엔 vocabularies row → rowToCard()로 채워짐.
    */
   srsV2?: SrsCard
+  /** 평가를 보낼 본인 vocabularies.word — 화면 표면형(text)과 다를 수 있다(세트 표면형 → 구독 원형). 없으면 text. */
+  srsWord?: string
 }
 
 export interface DifficultWord {
