@@ -20,7 +20,7 @@ export type FlashcardSaveState =
   | { phase: 'checking'; total: number; acked: number }
   | { phase: 'acknowledged'; total: number; acked: number }
   | { phase: 'identity-unavailable'; total: number; acked: number }
-  | { phase: 'unconfirmed'; total: number; acked: number; remaining: number; retrying: boolean; captureIncomplete: boolean }
+  | { phase: 'unconfirmed'; total: number; acked: number; remaining: number; skipped: number; retrying: boolean; captureIncomplete: boolean }
 
 interface CompletionStateProps {
   stats: SessionStats
@@ -219,7 +219,7 @@ function CompletionSaveStatus({ state, onRetry }: { state: FlashcardSaveState; o
         ? '이번 평가의 계정을 확인할 수 없어 이 화면에서는 저장을 확인하지 못했어요. 확인되지 않은 평가를 저장 완료로 세지 않았어요.'
         : state.total === 0
           ? '이번 학습에는 저장을 확인할 평가가 없어요.'
-          : `평가 ${state.total}개 중 ${state.acked}개의 저장을 확인했어요. 나머지는 저장됐는지 확인하지 못했어요.${state.captureIncomplete ? ' 대기열에 담겼는지 확인하지 못한 평가도 있어요. 새 평가로 다시 만들지 않았어요.' : ''}`
+          : `평가 ${state.total}개 중 ${state.acked}개의 저장을 확인했어요. 나머지는 저장됐는지 확인하지 못했어요.${state.skipped > 0 ? ` 그중 ${state.skipped}개는 단어장에 없는 단어라 복습 일정에 저장되지 않았어요(연습으로만 남아요).` : ''}${state.captureIncomplete ? ' 대기열에 담겼는지 확인하지 못한 평가도 있어요. 새 평가로 다시 만들지 않았어요.' : ''}`
   return (
     <div className="mb-8 flex flex-col items-center gap-3" data-testid="flashcard-save-status" data-phase={state.phase}>
       <p ref={statusRef} role="status" tabIndex={-1} className="break-keep rounded-[var(--r-md)] font-body text-[13px] leading-relaxed text-[var(--t2)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--p)]">{message}</p>

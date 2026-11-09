@@ -233,6 +233,28 @@ describe('Flashcard 완료 저장 ACK', () => {
     expect(await page.evaluate(() => document.activeElement?.getAttribute('role'))).toBe('status')
     await page.close()
   }, 25_000)
+  it('적용 없이 ACK된 키(skipped)는 저장으로도 재전송 대상으로도 세지 않는다', async () => {
+    const page = await completeForAck('normal', 2)
+    const original = await page.evaluate(() => (window as unknown as AckWindow).__scopedCalls[0].keys)
+    await page.evaluate((keys) => (window as unknown as AckWindow).__settleAck(0, { status: 'sent', acked: [keys[0]], missing: [], skipped: [keys[1]] }), original)
+    await page.waitForFunction(() => document.querySelector('[data-testid="flashcard-save-status"]')?.getAttribute('data-phase') === 'unconfirmed')
+    const text = await page.locator('[data-testid="flashcard-save-status"]').textContent()
+    expect(text).toContain('평가 2개 중 1개의 저장을 확인했어요.')
+    expect(text).toContain('1개는 단어장에 없는 단어라 복습 일정에 저장되지 않았어요')
+    expect(text).not.toContain('모두 저장됐어요')
+    expect(await page.getByRole('button', { name: /남은 평가/ }).count()).toBe(0)
+    expect(await page.evaluate(() => (window as unknown as AckWindow).__scopedCalls.length)).toBe(1)
+    await page.close()
+  }, 25_000)
+  it('skipped와 미확인이 섞이면 미확인 키만 다시 보낸다', async () => {
+    const page = await completeForAck('normal', 3)
+    const original = await page.evaluate(() => (window as unknown as AckWindow).__scopedCalls[0].keys)
+    await page.evaluate((keys) => (window as unknown as AckWindow).__settleAck(0, { status: 'sent', acked: [keys[0]], missing: [], skipped: [keys[1]] }), original)
+    await page.getByRole('button', { name: '남은 평가 1개 다시 보내기' }).click()
+    const retry = await page.evaluate(() => (window as unknown as AckWindow).__scopedCalls.map(({ keys }) => keys))
+    expect(retry[1]).toEqual([original[2]])
+    await page.close()
+  }, 30_000)
   it.each(['failed', 'no-ack', 'throw'])('%s는 저장 성공이 아니며 서버 오류 원문을 보이지 않는다', async (kind) => {
     const page = await completeForAck()
     await page.evaluate((k) => {

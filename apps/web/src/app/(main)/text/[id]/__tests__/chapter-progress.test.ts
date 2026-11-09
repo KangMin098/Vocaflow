@@ -10,6 +10,10 @@ describe('chapterProgressPercent', () => {
     const chapters = [ch('a', 'completed'), ch('b', 'conquered'), ch('c', 'extracted'), ch('d', 'locked')]
     expect(chapterProgressPercent(chapters, 'd', 'locked')).toBe(75)
   })
+  it.each(['completed', 'conquered', 'extracted'])('%s 단독도 완료로 센다', (s) => {
+    expect(DONE_CHAPTER_STATUSES.has(s)).toBe(true)
+    expect(chapterProgressPercent([ch('a', s), ch('b', 'locked')], 'b', 'locked')).toBe(50)
+  })
   it('in_progress · available 등은 완료가 아니다', () => {
     for (const s of ['in_progress', 'available', 'locked', 'unlocked']) expect(DONE_CHAPTER_STATUSES.has(s)).toBe(false)
   })

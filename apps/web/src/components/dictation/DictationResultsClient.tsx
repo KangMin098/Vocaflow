@@ -356,7 +356,7 @@ export function DictationResultsClient() {
         {/* 복습으로 넘어간 단어 — 받아쓰기가 단어 기억에 남긴 흔적 */}
         <article className="flex flex-col gap-3 rounded-[var(--r-lg)] border border-[var(--bd)] bg-[var(--bg)] p-5 shadow-[var(--sh-sm)]">
           <h3 className="font-display text-[13px] font-[700] text-[var(--t1)]">
-            복습에 반영된 단어
+            복습으로 보낸 단어
           </h3>
           {agg.hits.length === 0 && agg.misses.length === 0 ? (
             /* 처방을 말하면서 갈 길을 안 주면 그 문장은 조언이 아니라 설명으로 끝난다. */
@@ -395,8 +395,8 @@ export function DictationResultsClient() {
                 ))}
               </div>
               <p className="font-body text-[11px] leading-relaxed text-[var(--t2)]">
-                맞힌 {agg.hits.length}개는 복습 간격이 늘었고, 놓친 {agg.misses.length}개는 곧
-                다시 만나게 됩니다.
+                맞힌 {agg.hits.length}개와 놓친 {agg.misses.length}개의 결과를 복습 기록으로 보냈어요.
+                저장이 확인된 내 단어장 단어만 다음 복습 간격에 반영돼요.
               </p>
               {/* 놓친 낱말 → 내 단어장 검색(DIC-VOC-01) — 주인 확인(same)일 때만. 검색일 뿐 저장·복습 기한을 약속하지 않는다. */}
               {reviewEnabled && agg.misses.length > 0 && (

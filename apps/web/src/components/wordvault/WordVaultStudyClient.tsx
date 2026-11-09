@@ -268,7 +268,7 @@ function StudyBody({
 export type StudyAckView =
   | { phase: 'checking'; total: number; acked: number }
   | { phase: 'acknowledged'; total: number; acked: number }
-  | { phase: 'unconfirmed'; total: number; acked: number; remaining: number; retrying: boolean; canRetry: boolean; captureIncomplete?: boolean }
+  | { phase: 'unconfirmed'; total: number; acked: number; remaining: number; skipped?: number; retrying: boolean; canRetry: boolean; captureIncomplete?: boolean }
   | { phase: 'identity-unavailable'; total: number; acked: number }
 
 // skipped — 서버가 큐에서 내렸지만 적용하지 않은 키(단어장에 없음 등). 저장이 아니고 다시 보낼 것도 없다(큐에 없다).
@@ -313,7 +313,7 @@ function useCompletionAck(viewerId: string | null | undefined, activeRef: { curr
     const retryable = total - acked - scope.skipped.size
     // 대기열에 넣지 못한(확인 못 한) 평가가 있으면 범위 키를 모두 ACK 받아도 모두 저장이 아니다(F02).
     if (total > 0 && acked === total && !scope.captureIncomplete) setView({ phase: 'acknowledged', total, acked })
-    else setView({ phase: 'unconfirmed', total, acked, remaining: total - acked, retrying: false, canRetry: retryable > 0, captureIncomplete: scope.captureIncomplete })
+    else setView({ phase: 'unconfirmed', total, acked, remaining: total - acked, skipped: scope.skipped.size, retrying: false, canRetry: retryable > 0, captureIncomplete: scope.captureIncomplete })
   }, [identityHolds])
 
   const settle = useCallback((scope: AckScope, generation: number, pending: Promise<ScopedFlushOutcome>) => {
@@ -351,7 +351,7 @@ function useCompletionAck(viewerId: string | null | undefined, activeRef: { curr
       return
     }
     inFlightRef.current = true
-    setView({ phase: 'unconfirmed', total: scope.keys.length, acked: scope.acked.size, remaining: remaining.length, retrying: true, canRetry: true, captureIncomplete: scope.captureIncomplete })
+    setView({ phase: 'unconfirmed', total: scope.keys.length, acked: scope.acked.size, remaining: scope.keys.length - scope.acked.size, skipped: scope.skipped.size, retrying: true, canRetry: true, captureIncomplete: scope.captureIncomplete })
     settle(scope, generationRef.current, flushScopedPending(scope.owner, remaining))
   }, [activeRef, identityHolds, settle])
 
@@ -472,11 +472,11 @@ function StudyAckStatus({ ack, onRetry }: { ack: StudyAckView | null; onRetry?: 
         ? `평가 ${ack.total}개가 모두 저장됐어요. 방금 평가한 간격에 맞춰 다시 만나게 돼요.`
         : ack.phase === 'identity-unavailable'
           ? '로그인 상태를 확인하지 못해 이 화면에서는 저장을 확인할 수 없어요. 확인되지 않은 평가는 같은 계정으로 다시 들어오면 그때 보내져요.'
-          : ack.captureIncomplete && ack.remaining === 0
+          : ack.captureIncomplete && ack.remaining === 0 && !ack.skipped
             ? `보낸 평가 ${ack.total}개는 저장됐어요. 다만 이 기기에 남기지 못한 평가가 있어 모든 평가의 저장을 확인할 수는 없어요.`
             : ack.total === 0
               ? '이번 평가의 저장을 확인하지 못했어요.'
-              : `평가 ${ack.total}개 중 ${ack.remaining}개의 저장을 아직 확인하지 못했어요. 다시 매기지 않고 원래 평가 그대로 보낼 수 있어요.${ack.captureIncomplete ? ' 이 기기에 남기지 못한 평가는 확인할 수 없어요.' : ''}`
+              : `평가 ${ack.total}개 중 ${ack.remaining}개의 저장을 아직 확인하지 못했어요.${ack.canRetry ? ' 다시 매기지 않고 원래 평가 그대로 보낼 수 있어요.' : ''}${ack.skipped ? ` 그중 ${ack.skipped}개는 단어장에 없는 단어라 복습 일정에 저장되지 않았어요(연습으로만 남아요).` : ''}${ack.captureIncomplete ? ' 이 기기에 남기지 못한 평가는 확인할 수 없어요.' : ''}`
   return (
     <div className="mb-s-6 flex w-full flex-col items-center gap-s-3">
       <p
@@ -500,7 +500,7 @@ function StudyAckStatus({ ack, onRetry }: { ack: StudyAckView | null; onRetry?: 
           onClick={() => { if (!ack.retrying) onRetry?.() }}
           className="inline-flex min-h-[44px] items-center justify-center rounded-md border border-bd bg-bg px-s-5 font-display text-[13px] font-semibold text-t1 transition-colors duration-normal hover:bg-bg2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--p)] aria-disabled:cursor-wait aria-disabled:text-t2 break-keep"
         >
-          {ack.retrying ? '보내는 중…' : `남은 평가 ${ack.remaining}개 다시 보내기`}
+          {ack.retrying ? '보내는 중…' : `남은 평가 ${ack.remaining - (ack.skipped ?? 0)}개 다시 보내기`}
         </button>
       )}
     </div>
