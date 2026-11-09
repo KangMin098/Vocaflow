@@ -5,9 +5,10 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 import type { SupabaseClient } from '@supabase/supabase-js'
 
 vi.mock('server-only', () => ({}))
-vi.mock('../catalog', () => ({ fetchDictationCatalog: async () => ({ books: [], scripts: [], sets: [] }) }))
+vi.mock('../catalog', () => ({ fetchDictationCatalog: vi.fn(async () => ({ ok: true, value: { books: [], scripts: [], sets: [] } })) }))
 vi.mock('../daily', () => ({ buildDailyDictation: vi.fn(async () => null) }))
 
+import { fetchDictationCatalog } from '../catalog'
 import { buildDailyDictation } from '../daily'
 import { loadDictationHubData } from '../hub-query'
 import { fetchDictationOverview, fetchResumableSessionId } from '../reads'
@@ -43,6 +44,7 @@ function fake(): SupabaseClient {
 beforeEach(() => {
   vi.spyOn(console, 'error').mockImplementation(() => {})
   vi.mocked(buildDailyDictation).mockReset().mockResolvedValue(null)
+  vi.mocked(fetchDictationCatalog).mockReset().mockResolvedValue({ ok: true, value: { books: [], scripts: [], sets: [] } })
   fx = { overview: { data: OVERVIEW, error: null }, weakness: { data: [], error: null }, sessions: { data: [SESSION], error: null }, resumable: { data: [], error: null } }
 })
 
@@ -75,6 +77,19 @@ describe('loadDictationHubData — 기록 조회 실패는 빈 기록이 아니�
   it('(h) 이어하기 세션 조회 예외 → failed', async () => {
     fx.resumable = 'throw'
     expect((await loadDictationHubData(fake(), 'u-1')).failed).toBe(true)
+  })
+  it('(j) 자료 목록(카탈로그) 조회 실패 → failed · 빈 카탈로그를 「아직 없어요」로 내리지 않는다', async () => {
+    vi.mocked(fetchDictationCatalog).mockResolvedValueOnce({ ok: false })
+    const d = await loadDictationHubData(fake(), 'u-1')
+    expect(d.failed).toBe(true)
+    expect(d.catalog).toEqual({ books: [], scripts: [], sets: [] })
+  })
+  it('(k) 자료 목록이 있으면 그대로 내린다', async () => {
+    const books = [{ bookId: 'b1', title: 'B', author: null, coverImageUrl: null, cefr: null, chapterCount: 2, resumeTextId: 't1', resumeChapterIdx: 1, resumeChapterTitle: null }]
+    vi.mocked(fetchDictationCatalog).mockResolvedValueOnce({ ok: true, value: { books, scripts: [], sets: [] } })
+    const d = await loadDictationHubData(fake(), 'u-1')
+    expect(d.failed).toBe(false)
+    expect(d.catalog.books).toEqual(books)
   })
   it('(i) 오늘의 5문장 조립이 던지면(오늘 받아쓴 문장 조회 실패 등) → failed', async () => {
     vi.mocked(buildDailyDictation).mockRejectedValueOnce(new Error('오늘 받아쓴 문장 조회 실패: timeout'))

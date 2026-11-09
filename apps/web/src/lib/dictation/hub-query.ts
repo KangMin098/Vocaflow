@@ -98,14 +98,15 @@ export async function loadDictationHubData(
       readResumableSessionId(supabase),
     ])
     // 기록 넷 중 하나라도 못 읽었으면 화면 전체를 실패로 — 빈 값을 「아직 없어요」로 그리지 않는다(T-0443).
-    // 이어하기 조회도 같다 — 오류를 null 로 접으면 「이어할 세션 없음」으로 보여 학습자가 같은 자료의 세션을 또 만든다
-    if (!overview.ok || !weakness.ok || !recent.ok || !resumeSessionId.ok) {
-      console.error('[Dictation] 허브 기록 조회 실패:', { overview: overview.ok, weakness: weakness.ok, recent: recent.ok, resume: resumeSessionId.ok })
+    // 이어하기 조회도 같다 — 오류를 null 로 접으면 「이어할 세션 없음」으로 보여 학습자가 같은 자료의 세션을 또 만든다.
+    // 자료 목록도 같다 — 빈 카탈로그로 접으면 「받아쓸 자료가 아직 없어요」· SourcePicker 빈 탭이 된다.
+    if (!overview.ok || !catalog.ok || !weakness.ok || !recent.ok || !resumeSessionId.ok) {
+      console.error('[Dictation] 허브 기록 조회 실패:', { overview: overview.ok, catalog: catalog.ok, weakness: weakness.ok, recent: recent.ok, resume: resumeSessionId.ok })
       return failedDictationHubData()
     }
     return {
       overview: overview.value,
-      catalog,
+      catalog: catalog.value,
       weakness: weakness.value,
       recent: recent.value,
       daily,
