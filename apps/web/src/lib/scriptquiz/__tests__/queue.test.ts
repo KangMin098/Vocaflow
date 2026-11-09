@@ -36,12 +36,34 @@ function texts(readThrough: number, total: number, at = '2026-08-01T00:00:00Z') 
   return Array.from({ length: total }, (_, i) => ({
     library_book_id: BOOK,
     chapter_idx: i + 1,
-    status: i < readThrough ? 'extracted' : 'not_started',
+    status: i < readThrough ? 'completed' : 'not_started',
     updated_at: at,
   }))
 }
 
 describe('ScriptQuiz 대기열', () => {
+  it('어휘만 추출한 장은 퀴즈로 열지 않고 다음 읽을 장으로 남긴다', () => {
+    const rows = [
+      { library_book_id: BOOK, chapter_idx: 1, status: 'completed', updated_at: '2026-08-01T00:00:00Z' },
+      { library_book_id: BOOK, chapter_idx: 2, status: 'extracted', updated_at: '2026-08-02T00:00:00Z' },
+      { library_book_id: BOOK, chapter_idx: 3, status: 'not_started', updated_at: '2026-08-03T00:00:00Z' },
+    ]
+    const q = buildQuizQueue(catalog(3), rows, [])
+    expect(q.books[0]!.readChapters.map(c => c.chapterIdx)).toEqual([1])
+    expect(q.books[0]!.nextToRead?.chapterIdx).toBe(2)
+    expect(q.books[0]!.unreadHidden).toBe(2)
+    expect(q.readTotal).toBe(1)
+    expect(q.unconfirmed).toBe(1)
+  })
+
+  it('추출만 한 책은 기존 퀴즈 기록이 있어도 읽은 책으로 표시하지 않는다', () => {
+    const rows = [
+      { library_book_id: BOOK, chapter_idx: 1, status: 'extracted', updated_at: '2026-08-01T00:00:00Z' },
+    ]
+    const scores = [{ content_id: BOOK, content_chapter: 1, accuracy: 80, created_at: '2026-08-02T00:00:00Z' }]
+    expect(buildQuizQueue(catalog(1), rows, scores)).toEqual({ books: [], next: null, readTotal: 0, unconfirmed: 0 })
+  })
+
   it('읽지 않은 챕터는 목록에 들어가지 않는다 (스포일러 차단)', () => {
     const q = buildQuizQueue(catalog(61), texts(19, 61), [])
     const book = q.books[0]!
@@ -53,7 +75,7 @@ describe('ScriptQuiz 대기열', () => {
     expect(q.next!.chapter.chapterIdx).toBeLessThanOrEqual(19)
   })
 
-  it('in_progress·not_started 는 읽은 것이 아니다 (v_user_book_progress 와 같은 집합)', () => {
+  it('extracted·in_progress·not_started 는 읽기 완료가 아니다', () => {
     const rows = [
       { library_book_id: BOOK, chapter_idx: 1, status: 'completed', updated_at: '2026-08-01T00:00:00Z' },
       { library_book_id: BOOK, chapter_idx: 2, status: 'conquered', updated_at: '2026-08-01T00:00:00Z' },
@@ -62,14 +84,14 @@ describe('ScriptQuiz 대기열', () => {
       { library_book_id: BOOK, chapter_idx: 5, status: 'not_started', updated_at: '2026-08-01T00:00:00Z' },
     ]
     const q = buildQuizQueue(catalog(5), rows, [])
-    expect(q.books[0]!.readChapters.map((c) => c.chapterIdx)).toEqual([1, 2, 3])
+    expect(q.books[0]!.readChapters.map((c) => c.chapterIdx)).toEqual([1, 2])
   })
 
   it('다음 한 걸음은 읽은 지 가장 오래된 미확인 챕터다 (간격 인출)', () => {
     const rows = [
-      { library_book_id: BOOK, chapter_idx: 1, status: 'extracted', updated_at: '2026-08-01T00:00:00Z' },
-      { library_book_id: BOOK, chapter_idx: 2, status: 'extracted', updated_at: '2026-07-01T00:00:00Z' }, // 가장 오래됨
-      { library_book_id: BOOK, chapter_idx: 3, status: 'extracted', updated_at: '2026-08-10T00:00:00Z' },
+      { library_book_id: BOOK, chapter_idx: 1, status: 'completed', updated_at: '2026-08-01T00:00:00Z' },
+      { library_book_id: BOOK, chapter_idx: 2, status: 'completed', updated_at: '2026-07-01T00:00:00Z' }, // 가장 오래됨
+      { library_book_id: BOOK, chapter_idx: 3, status: 'completed', updated_at: '2026-08-10T00:00:00Z' },
     ]
     const q = buildQuizQueue(catalog(3), rows, [])
     expect(q.next!.chapter.chapterIdx).toBe(2)
@@ -77,8 +99,8 @@ describe('ScriptQuiz 대기열', () => {
 
   it('이미 확인한 챕터는 다음 한 걸음이 되지 않는다', () => {
     const rows = [
-      { library_book_id: BOOK, chapter_idx: 1, status: 'extracted', updated_at: '2026-07-01T00:00:00Z' },
-      { library_book_id: BOOK, chapter_idx: 2, status: 'extracted', updated_at: '2026-08-01T00:00:00Z' },
+      { library_book_id: BOOK, chapter_idx: 1, status: 'completed', updated_at: '2026-07-01T00:00:00Z' },
+      { library_book_id: BOOK, chapter_idx: 2, status: 'completed', updated_at: '2026-08-01T00:00:00Z' },
     ]
     const scores = [
       { content_id: BOOK, content_chapter: 1, accuracy: 75, created_at: '2026-08-05T00:00:00Z' },
@@ -93,7 +115,7 @@ describe('ScriptQuiz 대기열', () => {
 
   it('여러 번 푼 챕터는 마지막 시도를 쓴다', () => {
     const rows = [
-      { library_book_id: BOOK, chapter_idx: 1, status: 'extracted', updated_at: '2026-07-01T00:00:00Z' },
+      { library_book_id: BOOK, chapter_idx: 1, status: 'completed', updated_at: '2026-07-01T00:00:00Z' },
     ]
     const scores = [
       { content_id: BOOK, content_chapter: 1, accuracy: 20, created_at: '2026-08-01T00:00:00Z' },

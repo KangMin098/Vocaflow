@@ -5,7 +5,8 @@
 // ── 왜 바꿨나 (실측 2026-08-16) ─────────────────────────────────────────────
 // 이전 진입면은 퀴즈가 있는 챕터 **129개를 전부 동일하게 나열**했다(5.57 화면 높이).
 // 그런데 같은 시점 DB 를 보면 학습자의 Pride and Prejudice 는 이랬다:
-//     Ch1–19 `extracted`(읽음) · Ch20 `in_progress` · **Ch21–61 `not_started`**
+//     Ch1–19 `extracted`(당시 읽음으로 간주) · Ch20 `in_progress` · **Ch21–61 `not_started`**
+// 현재는 어휘 추출과 읽기 완료를 분리한다 — 추출만 한 장도 읽기 대상으로 남긴다.
 // 즉 화면은 **아직 읽지도 않은 41개 챕터의 독해 퀴즈를 팔고 있었다.** 그건 쓸모없는 정도가
 // 아니라 **줄거리를 미리 알려주는 것**이다(Pride and Prejudice 41챕터 분량의 스포일러).
 // 고를 근거도 없었다 — 어느 챕터를 읽었는지, 무엇을 이미 확인했는지 화면이 말하지 않았다.
@@ -28,14 +29,9 @@ import type { SupabaseClient } from '@supabase/supabase-js'
 import type { Database } from '@vocaflow/types'
 
 import { pagedSelectIn } from '@/lib/supabase/paged-select'
+import { readingLifecycleFromStatus } from '@/lib/library/reading-lifecycle'
 
 import { fetchChapterQuizCatalog, type ChapterQuizCatalogBook } from './questions'
-
-/**
- * "읽었다" 의 정의 — `v_user_book_progress.done_chapters` 와 **같은 집합**을 쓴다.
- * 여기서 따로 정하면 같은 학습자가 화면마다 다른 진도를 갖는다.
- */
-const READ_STATUSES = ['completed', 'conquered', 'extracted'] as const
 
 export interface QueueChapter {
   chapterIdx: number
@@ -104,7 +100,7 @@ export function buildQuizQueue(
     if (!t.library_book_id || t.chapter_idx == null) continue
     const key = `${t.library_book_id}:${t.chapter_idx}`
     chapterStatus.set(key, t.status ?? '')
-    if (READ_STATUSES.includes((t.status ?? '') as (typeof READ_STATUSES)[number])) {
+    if (readingLifecycleFromStatus(t.status, 0) === 'completed') {
       readAt.set(key, t.updated_at ?? '')
     }
   }

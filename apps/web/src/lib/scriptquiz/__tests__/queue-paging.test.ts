@@ -55,7 +55,7 @@ describe('fetchScriptQuizQueue — 행 상한과 실패', () => {
     const texts = Array.from({ length: 1200 }, (_, i) => ({
       library_book_id: BOOK,
       chapter_idx: i + 1,
-      status: 'extracted',
+      status: 'completed',
       updated_at: READ_AT,
     }))
     const queue = await fetchScriptQuizQueue(clientWith(texts, []), 'u1')
@@ -87,7 +87,7 @@ describe('fetchScriptQuizQueue — 행 상한과 실패', () => {
 
   it('조회가 실패하면 빈 대기열이 아니라 예외를 던진다', async () => {
     const texts = [
-      { library_book_id: BOOK, chapter_idx: 1, status: 'extracted', updated_at: READ_AT },
+      { library_book_id: BOOK, chapter_idx: 1, status: 'completed', updated_at: READ_AT },
     ]
     await expect(
       fetchScriptQuizQueue(clientWith(texts, [], { failScores: true }), 'u1'),
