@@ -74,6 +74,12 @@ describe.skipIf(skip)('학급 과제 권한 (실 DB)', () => {
       .select('id')
       .single()
     assignmentId = (asg as { id: string }).id
+
+    // 남의 학급의 구성원·진도 행 — 「담당이 아닌 계정은 학습자 기록을 못 본다」를 확인할 대상(J09/B04).
+    await svc.from('class_members').insert({ class_id: classId, user_id: ownerId })
+    await svc
+      .from('class_assignment_progress')
+      .insert({ assignment_id: assignmentId, user_id: ownerId })
   })
 
   afterAll(async () => {
@@ -91,6 +97,39 @@ describe.skipIf(skip)('학급 과제 권한 (실 DB)', () => {
     it('소속되지 않은 로그인 사용자도 못 읽는다 — id 를 알아도 마찬가지다', async () => {
       const { data } = await outsider.from('class_assignments').select('id').eq('id', assignmentId)
       expect(data ?? []).toEqual([])
+    })
+  })
+
+  describe('담당 학급 밖 조회 — 다른 교사·외부인은 학습자 기록을 못 본다 (J09/B04)', () => {
+    it('남의 학급 행을 id 로도 못 읽는다', async () => {
+      const { data } = await outsider.from('classes').select('id').eq('id', classId)
+      expect(data ?? []).toEqual([])
+    })
+
+    it('남의 학급 구성원 목록을 못 읽는다', async () => {
+      const { data } = await outsider.from('class_members').select('user_id').eq('class_id', classId)
+      expect(data ?? []).toEqual([])
+    })
+
+    it('남의 과제 진도를 못 읽는다', async () => {
+      const { data } = await outsider
+        .from('class_assignment_progress')
+        .select('user_id')
+        .eq('assignment_id', assignmentId)
+      expect(data ?? []).toEqual([])
+    })
+
+    it('anon 은 구성원·진도를 못 읽는다', async () => {
+      const m = await anon.from('class_members').select('user_id').eq('class_id', classId)
+      const p = await anon.from('class_assignment_progress').select('user_id').eq('assignment_id', assignmentId)
+      expect(m.data ?? []).toEqual([])
+      expect(p.data ?? []).toEqual([])
+    })
+
+    it('남의 학급 구성원을 강제로 빼낼 수 없다', async () => {
+      await outsider.from('class_members').delete().eq('class_id', classId)
+      const { data } = await svc.from('class_members').select('user_id').eq('class_id', classId)
+      expect((data ?? []).length).toBe(1)
     })
   })
 
