@@ -284,13 +284,20 @@ export default async function TextWorkspaceLayout({ children, params }: LayoutPr
   }
 
   // 4.5. v06.30 — workspace UnifiedHeader 챕터 단어장 구독 통계 (library_book only)
+  //   조회 함수는 오류를 throw 한다(books/queries.ts) — 헤더 칩 하나 때문에 읽기 화면 전체가 넘어지지 않게
+  //   여기서 받는다. 실패는 「통계 없음(null)」으로 두되 도서 정보 안내(role=status)로 알린다. 자동 재시도 없음.
   let bookWordSetStats: { subscribed: number; total: number } | null = null;
   if (text?.library_book_id) {
-    bookWordSetStats = await fetchBookWordSetSubscriptionStats(
-      client as unknown as Parameters<typeof fetchBookWordSetSubscriptionStats>[0],
-      text.library_book_id,
-      text.user_id,
-    );
+    try {
+      bookWordSetStats = await fetchBookWordSetSubscriptionStats(
+        client as unknown as Parameters<typeof fetchBookWordSetSubscriptionStats>[0],
+        text.library_book_id,
+        text.user_id,
+      );
+    } catch (err) {
+      console.error('[text/[id]/layout] word set stats failed:', (err as Error)?.message ?? err);
+      bookContextUnavailable = true;
+    }
   }
 
   // 4.6. v06.34 — 현재 챕터의 단어장 set + 도서의 모든 챕터 단어장 (workspace "단어" pill 진입용)
