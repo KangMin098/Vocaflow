@@ -98,6 +98,11 @@ export interface StoryReaderSnapshot {
   completedLocal: readonly number[]
   /** 성공 응답이 말한 완료 수 중 가장 큰 값. */
   counts: { completedUnitCount: number; completed: boolean } | null
+  /**
+   * 이 화면에서 위치 기록 성공이 말한 마지막 단위(서버 응답 lastUnitIndex). 입구의 「마지막으로 연 단위」 · 「이어 읽기」 목적지는
+   * 서버 진도(context.progress — 라우터 캐시로 30초 전 값일 수 있다)보다 이 값을 우선한다. 서버 왕복 없음.
+   */
+  lastUnitIndex: number | null
   status: StoryReaderStatus | null
   /** 서버 거부 — 있으면 화면은 개인 내용을 그리지 않는다. */
   denied: { code: StoryReaderDenialCode; message: string } | null
@@ -120,7 +125,7 @@ export interface StoryReaderSessionOptions {
   refresh: () => void
 }
 
-const EMPTY: StoryReaderSnapshot = { navPending: null, completing: [], completedLocal: [], counts: null, status: null, denied: null }
+const EMPTY: StoryReaderSnapshot = { navPending: null, completing: [], completedLocal: [], counts: null, lastUnitIndex: null, status: null, denied: null }
 
 export const POSITION_FAILED = '위치를 저장하지 못했어요 — 다시 시도해 주세요'
 export const COMPLETE_FAILED = '읽음 표시를 저장하지 못했어요 — 다시 시도해 주세요'
@@ -315,6 +320,7 @@ export class StoryReaderSession {
       ...this.snap,
       navPending: null,
       counts: mergeCounts(this.snap.counts, data.completedUnitCount, data.completed),
+      lastUnitIndex: data.lastUnitIndex,
       status: null,
     })
     this.opts.emit({
