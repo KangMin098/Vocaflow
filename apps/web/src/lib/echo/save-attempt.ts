@@ -23,12 +23,13 @@ interface SaveContext {
   expectedUserId?: string | null
 }
 
-/** 진행 중 세션 id (per-텍스트 한 세션). null 이면 다음 호출에서 생성. */
+/**
+ * 진행 중 세션 id — (사용자, 텍스트) 한 쌍에 한 세션. null 이면 다음 호출에서 생성.
+ * 사용자까지 키에 넣는다: attempts RLS 는 user_id 만 보고 session 소유는 보지 않아,
+ * 텍스트만으로 키를 잡으면 같은 탭에서 계정이 바뀐 뒤 B 의 시도가 A 의 세션에 붙는다.
+ */
 const sessionCache = new Map<string, string>()
-
-function clearSessionCache(textId: string) {
-  sessionCache.delete(textId)
-}
+const cacheKey = (userId: string, textId: string) => `${userId}:${textId}`
 
 export async function saveEchoAttempt(ctx: SaveContext): Promise<{ ok: boolean; reason?: string }> {
   const supabase = createClient()
@@ -38,7 +39,8 @@ export async function saveEchoAttempt(ctx: SaveContext): Promise<{ ok: boolean; 
   if (ctx.expectedUserId !== undefined && ctx.expectedUserId !== userId) return { ok: false, reason: 'owner-mismatch' }
 
   // 세션 ensure
-  let sessionId = sessionCache.get(ctx.textId)
+  const key = cacheKey(userId, ctx.textId)
+  let sessionId = sessionCache.get(key)
   if (!sessionId) {
     const { data: session, error: sErr } = await supabase
       .from('echo_match_sessions')
@@ -53,7 +55,7 @@ export async function saveEchoAttempt(ctx: SaveContext): Promise<{ ok: boolean; 
       .single()
     if (sErr || !session) return { ok: false, reason: sErr?.message ?? 'session insert failed' }
     sessionId = (session as { id: string }).id
-    sessionCache.set(ctx.textId, sessionId)
+    sessionCache.set(key, sessionId)
   }
 
   // attempt INSERT
@@ -76,7 +78,11 @@ export async function saveEchoAttempt(ctx: SaveContext): Promise<{ ok: boolean; 
 /** 세션 종료 — 통계 집계 + ended_at. */
 export async function finalizeEchoSession(textId: string): Promise<void> {
   const supabase = createClient()
-  const sessionId = sessionCache.get(textId)
+  const { data: userData } = await supabase.auth.getUser()
+  const userId = userData.user?.id
+  if (!userId) return
+  const key = cacheKey(userId, textId)
+  const sessionId = sessionCache.get(key)
   if (!sessionId) return
 
   // attempts 통계 집계
@@ -120,5 +126,5 @@ export async function finalizeEchoSession(textId: string): Promise<void> {
       })
       .eq('id', sessionId)
   }
-  clearSessionCache(textId)
+  sessionCache.delete(key)
 }
