@@ -104,13 +104,16 @@ export async function flushPendingSrsResults(
   if (stamps.length > 0 && vocabIds.length > 0) {
     const lo = new Date(Math.min(...stamps)).toISOString();
     const hi = new Date(Math.max(...stamps)).toISOString();
-    const { data: already } = await client
+    const { data: already, error: seenErr } = await client
       .from('learning_records')
       .select('vocabulary_id, attempted_at')
       .eq('user_id', user.id)
       .in('vocabulary_id', vocabIds)
       .gte('attempted_at', lo)
       .lte('attempted_at', hi);
+    // 가드 조회가 실패하면 적재 여부를 모른다 — 빈 결과로 삼키고 진행하면 재전송된 평가가 D/S 에 두 번 적용된다.
+    //   ok:false 로 돌려 큐를 남기고(ACK 없음) 다음 전송에서 다시 판정한다.
+    if (seenErr) return { ok: false, error: seenErr.message };
     for (const r of (already ?? []) as {
       vocabulary_id: string;
       attempted_at: string;
