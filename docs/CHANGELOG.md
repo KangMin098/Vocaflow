@@ -6986,6 +6986,8 @@ V1 은 5편뿐이지만 **그 학년은 지문을 안 쓴다** — 즉 **지문 
   그중 「꼬리를 머리보다 먼저 자르기」가 photojournal 을 실제로 죽이는 것을 회귀가 잡는다.
 - **usgs** — `usa-sr-only` 라벨 제거 + `# CHANGELOG
 
+- fix(journeys): 3차 — 저장 안 된 평가를 저장으로 말하지 않음(Flashcard 다시 보내기 0건이면 숨김 · WordVault 개수·문구 · 받아쓰기 결과 복습 단정 제거) · 받아쓰기 완료는 문항·세션 저장 확인 뒤에만 결과로(실패 시 다시 저장하기) · 둥근 따옴표·말줄임표 채점 정규화 · 기사 학습 시작 실패 안내·다시 열기 · 대시보드 기억 기록·단어 빈도 부분 실패 표시 · 퀴즈 채점 예외 학습자 문구 · 장 진척률 상태별 회귀. tsc 0 · eslint 0 · 관련 684 통과(CRLF 2건 제외, LF 원문 검사 통과).
+
 - fix(j03): 단어 학습 여정 — SRS flush 가 건너뛴 평가(미보유 단어·모르는 모듈)를 skippedKeys 로 돌려 「저장됨」에서 제외, pirate_quest 정규화 · Flashcard 세트 단어는 보유 카드(표면형·원형)에만 평가 반영 · PairFlip 중도 이탈 판의 맞춘 짝 평가 보존 · SpellForge 실시간 모드 힌트 반영 채점 · 장 진척률 헬퍼+회귀 · 쓰이지 않는 옛 WordBlitz 기록 경로 제거. tsc 0 · eslint 0 · 관련 708 통과(CRLF 체크아웃 원인 2건 제외).
 
 - fix(journeys): 후속 3건 — 퀴즈 채점 실패 시 DB 원문 대신 학습자 문구 · SRS flush 가 모르는 module 값을 건너뛰고 ACK(큐 막힘·이중 적용 방지) · 챕터 진척률에 conquered·extracted 포함. tsc 0 · eslint 0 · 관련 테스트 통과(CRLF 체크아웃 원인 2건 제외).
