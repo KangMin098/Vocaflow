@@ -1,0 +1,1388 @@
+{
+  "schema": "vocaflow-existing-contract-amendment/v1",
+  "status": "PROPOSED_NOT_APPROVED",
+  "observed_at": "2026-11-09T02:16:23.593724+00:00",
+  "purpose": "Classify existing48; propose ordinary-code contract changes4 and remote-obligation-only changes16. No execution or completion grant.",
+  "baseline": {
+    "product_main": "a315fdb8b84e8024ff41d1cf07376c6619ba348d",
+    "central_policy_commit": "47fe239bd28bee74eb0b65654b44d20ffa4b7b99",
+    "queue_path": "D:/workspace/Vocaflow-AI-Control/state/TASK_QUEUE.json",
+    "queue_sha256": "e013abc8f8ca7efb4235a37f3fd1e2b8612625e8725f6a87407067378852220b",
+    "queue_updated_at": "2026-11-08T02:40:10.370Z",
+    "total_tasks": 530,
+    "completed_preserved": 482
+  },
+  "classification_counts": {
+    "D": 19,
+    "C": 25,
+    "A": 4,
+    "B": 0
+  },
+  "classifications": [
+    {
+      "task_id": "T-0001",
+      "classification": "D",
+      "vfc_status": "READY",
+      "owner_id": "platform-goal",
+      "code_done": "NOT_ESTABLISHED",
+      "disposition": "PROPOSED_REQUIRED_BACKLOG_EXCLUSION",
+      "reason": "Historical exhaustive audit overlaps finite final ledger; propose exclusion from required implementation backlog, not completion."
+    },
+    {
+      "task_id": "T-0003",
+      "classification": "C",
+      "vfc_status": "READY",
+      "owner_id": "release-quality",
+      "code_done": "NOT_ESTABLISHED",
+      "disposition": "PRESERVE_REQUIRED_ACCEPTANCE",
+      "reason": "Real deployment/E2E acceptance is the task itself; secret/deploy approval and actual execution remain required."
+    },
+    {
+      "task_id": "T-0005",
+      "classification": "C",
+      "vfc_status": "BLOCKED",
+      "owner_id": "r0-learning-journey",
+      "code_done": "NOT_ESTABLISHED",
+      "disposition": "PRESERVE_REQUIRED_ACCEPTANCE",
+      "reason": "Actual completed/100 persistence and reread QA is the task itself. Keep consumed R3/FAIL/BLOCKED and further-QA hold; T0192 code is separate."
+    },
+    {
+      "task_id": "T-0020",
+      "classification": "A",
+      "vfc_status": "READY",
+      "owner_id": "learning-map",
+      "code_done": "NOT_ESTABLISHED",
+      "disposition": "PROPOSED_CONTRACT_AMENDMENT",
+      "reason": "Preserve functional v9 and Claude-only boundaries. Propose replacing fixed historical base and separating generic UI closure from ordinary code completion."
+    },
+    {
+      "task_id": "T-0021",
+      "classification": "D",
+      "vfc_status": "REVIEW",
+      "owner_id": "csat-v3-design",
+      "code_done": "NOT_ESTABLISHED",
+      "disposition": "PROPOSED_REQUIRED_BACKLOG_EXCLUSION",
+      "reason": "Historical v3 design research, not ordinary implementation; propose required-backlog exclusion. Missing declared artifact does not prove completion."
+    },
+    {
+      "task_id": "T-0022",
+      "classification": "A",
+      "vfc_status": "REVIEW",
+      "owner_id": "release-quality",
+      "code_done": "NOT_ESTABLISHED",
+      "disposition": "PROPOSED_CONTRACT_AMENDMENT",
+      "reason": "Preserve 749-pair repair/content-binding checks; replace PR requirement only. Complete source/review/test binding not established."
+    },
+    {
+      "task_id": "T-0023",
+      "classification": "D",
+      "vfc_status": "REVIEW",
+      "owner_id": "csat-v3-design",
+      "code_done": "NOT_ESTABLISHED",
+      "disposition": "PROPOSED_REQUIRED_BACKLOG_EXCLUSION",
+      "reason": "Historical optional teaching-aid design; propose required-backlog exclusion, not promotion of analysis PASS to code completion."
+    },
+    {
+      "task_id": "T-0024",
+      "classification": "D",
+      "vfc_status": "FAILED",
+      "owner_id": "map-unification-20261013",
+      "code_done": "NOT_ESTABLISHED",
+      "disposition": "ALREADY_CANCELLED_OR_SUPERSEDED",
+      "reason": "Official history records user cancellation and revert; preserve FAILED and exclude rerun."
+    },
+    {
+      "task_id": "T-0025",
+      "classification": "C",
+      "vfc_status": "REVIEW",
+      "owner_id": "csat-reading-research",
+      "code_done": "NOT_ESTABLISHED",
+      "disposition": "PRESERVE_REQUIRED_ACCEPTANCE",
+      "reason": "Preregistered original independent content judgments; Git artifact hash confirmed. Research acceptance and actual learner effect remain separate."
+    },
+    {
+      "task_id": "T-0026",
+      "classification": "C",
+      "vfc_status": "REVIEW",
+      "owner_id": "csat-reading-research",
+      "code_done": "NOT_ESTABLISHED",
+      "disposition": "PRESERVE_REQUIRED_ACCEPTANCE",
+      "reason": "Research handoff and original judgment contract; Git report hash confirmed. Independent judgment remains intrinsic."
+    },
+    {
+      "task_id": "T-0027",
+      "classification": "C",
+      "vfc_status": "REVIEW",
+      "owner_id": "csat-reading-research",
+      "code_done": "NOT_ESTABLISHED",
+      "disposition": "PRESERVE_REQUIRED_ACCEPTANCE",
+      "reason": "Research validity/generalization remains blocked; no actual student evidence."
+    },
+    {
+      "task_id": "T-0028",
+      "classification": "C",
+      "vfc_status": "REVIEW",
+      "owner_id": "csat-reading-research",
+      "code_done": "NOT_ESTABLISHED",
+      "disposition": "PRESERVE_REQUIRED_ACCEPTANCE",
+      "reason": "AI research package does not establish teacher/student/rights qualification."
+    },
+    {
+      "task_id": "T-0029",
+      "classification": "C",
+      "vfc_status": "REVIEW",
+      "owner_id": "csat-reading-research",
+      "code_done": "NOT_ESTABLISHED",
+      "disposition": "PRESERVE_REQUIRED_ACCEPTANCE",
+      "reason": "Research delivery supports activity/material-role contracts, not public/assessment eligibility."
+    },
+    {
+      "task_id": "T-0030",
+      "classification": "C",
+      "vfc_status": "REVIEW",
+      "owner_id": "factory-qualification-research",
+      "code_done": "NOT_ESTABLISHED",
+      "disposition": "PRESERVE_REQUIRED_ACCEPTANCE",
+      "reason": "Factory QA research has Gold discrepancies and counterevidence; preserve qualification boundaries."
+    },
+    {
+      "task_id": "T-0031",
+      "classification": "C",
+      "vfc_status": "REVIEW",
+      "owner_id": "factory-qualification-research",
+      "code_done": "NOT_ESTABLISHED",
+      "disposition": "PRESERVE_REQUIRED_ACCEPTANCE",
+      "reason": "Limited AI repair research; actual supply/assessment and A/E/F/G/H remain unknown."
+    },
+    {
+      "task_id": "T-0032",
+      "classification": "C",
+      "vfc_status": "REVIEW",
+      "owner_id": "factory-qualification-research",
+      "code_done": "NOT_ESTABLISHED",
+      "disposition": "PRESERVE_REQUIRED_ACCEPTANCE",
+      "reason": "185 contract checks do not establish actual new-item runner/scorer supply or rights eligibility."
+    },
+    {
+      "task_id": "T-0033",
+      "classification": "D",
+      "vfc_status": "REVIEW",
+      "owner_id": "factory-qualification-research",
+      "code_done": "NOT_ESTABLISHED",
+      "disposition": "PROPOSED_REQUIRED_BACKLOG_EXCLUSION",
+      "reason": "Earlier FAIL review technically followed by T0035 limited acceptance; propose excluding repeat review, preserve FAIL and unconfirmed formal supersession."
+    },
+    {
+      "task_id": "T-0034",
+      "classification": "D",
+      "vfc_status": "REVIEW",
+      "owner_id": "factory-qualification-research",
+      "code_done": "NOT_ESTABLISHED",
+      "disposition": "PROPOSED_REQUIRED_BACKLOG_EXCLUSION",
+      "reason": "Earlier P1 review followed by T0035 repair acceptance; propose excluding repeat review, preserve original FAIL."
+    },
+    {
+      "task_id": "T-0035",
+      "classification": "C",
+      "vfc_status": "REVIEW",
+      "owner_id": "factory-qualification-research",
+      "code_done": "NOT_ESTABLISHED",
+      "disposition": "PRESERVE_REQUIRED_ACCEPTANCE",
+      "reason": "Limited design acceptance; actual reader/Factory/PLAN persistence remains unimplemented/unconnected/untested."
+    },
+    {
+      "task_id": "T-0036",
+      "classification": "D",
+      "vfc_status": "REVIEW",
+      "owner_id": "factory-qualification-research",
+      "code_done": "NOT_ESTABLISHED",
+      "disposition": "PROPOSED_REQUIRED_BACKLOG_EXCLUSION",
+      "reason": "Earlier UX FAIL/HOLD followed by T0037 limited acceptance; propose excluding repeat review without rewriting earlier verdict."
+    },
+    {
+      "task_id": "T-0037",
+      "classification": "C",
+      "vfc_status": "REVIEW",
+      "owner_id": "factory-qualification-research",
+      "code_done": "NOT_ESTABLISHED",
+      "disposition": "PRESERVE_REQUIRED_ACCEPTANCE",
+      "reason": "Evidence-audit UX acceptance is not fresh browser execution; actual E SKIP and persistence NOT_TESTED remain."
+    },
+    {
+      "task_id": "T-0039",
+      "classification": "C",
+      "vfc_status": "REVIEW",
+      "owner_id": "factory-qualification-research",
+      "code_done": "NOT_ESTABLISHED",
+      "disposition": "PRESERVE_REQUIRED_ACCEPTANCE",
+      "reason": "Limited product acceptance, unit49/browser evidence and main ancestry supported; final CI artifact absent, full completion binding unknown."
+    },
+    {
+      "task_id": "T-0040",
+      "classification": "C",
+      "vfc_status": "REVIEW",
+      "owner_id": "lm-g1-2-independent",
+      "code_done": "NOT_ESTABLISHED",
+      "disposition": "PRESERVE_REQUIRED_ACCEPTANCE",
+      "reason": "Limited acceptance report/main ancestry supported; original failures, later runs and final criterion need separate binding."
+    },
+    {
+      "task_id": "T-0041",
+      "classification": "C",
+      "vfc_status": "REVIEW",
+      "owner_id": "lm-g1-3a-independent",
+      "code_done": "NOT_ESTABLISHED",
+      "disposition": "PRESERVE_REQUIRED_ACCEPTANCE",
+      "reason": "Historical product evidence exists, but report hash/commit and missing merge receipt prevent complete evidence binding."
+    },
+    {
+      "task_id": "T-0042",
+      "classification": "C",
+      "vfc_status": "REVIEW",
+      "owner_id": "lm-g1-4-independent",
+      "code_done": "NOT_ESTABLISHED",
+      "disposition": "PRESERVE_REQUIRED_ACCEPTANCE",
+      "reason": "Limited R5 acceptance report supported; final local unit/UI/merge originals absent. Do not mix prior failure with later PASS."
+    },
+    {
+      "task_id": "T-0043",
+      "classification": "C",
+      "vfc_status": "REVIEW",
+      "owner_id": "lm-g1-5a-independent",
+      "code_done": "NOT_ESTABLISHED",
+      "disposition": "PRESERVE_REQUIRED_ACCEPTANCE",
+      "reason": "Inactive-contract acceptance/main ancestry supported; actual V2 BLOCKED_CONTENT and formal UI evidence binding remain."
+    },
+    {
+      "task_id": "T-0044",
+      "classification": "C",
+      "vfc_status": "REVIEW",
+      "owner_id": "factory-i0-277-independent",
+      "code_done": "NOT_ESTABLISHED",
+      "disposition": "PRESERVE_REQUIRED_ACCEPTANCE",
+      "reason": "Focused77 PASS and CONTRACT_ONLY acceptance supported; Factory unconnected, application approval separate, final receipt missing."
+    },
+    {
+      "task_id": "T-0045",
+      "classification": "C",
+      "vfc_status": "BLOCKED",
+      "owner_id": "final-independent-accept",
+      "code_done": "NOT_ESTABLISHED",
+      "disposition": "PRESERVE_REQUIRED_ACCEPTANCE",
+      "reason": "Whole-product independent acceptance is the task; preserve live/rights/final unmet conditions rather than convert to ordinary code."
+    },
+    {
+      "task_id": "T-0046",
+      "classification": "D",
+      "vfc_status": "REVIEW",
+      "owner_id": "tines-instructions-codex",
+      "code_done": "NOT_ESTABLISHED",
+      "disposition": "PROPOSED_REQUIRED_BACKLOG_EXCLUSION",
+      "reason": "Historical design-framework/instruction handoff; propose exclusion from required product-code backlog."
+    },
+    {
+      "task_id": "T-0047",
+      "classification": "A",
+      "vfc_status": "REVIEW",
+      "owner_id": "admin-restructure-20261019",
+      "code_done": "NOT_ESTABLISHED",
+      "disposition": "PROPOSED_CONTRACT_AMENDMENT",
+      "reason": "Simplify ordinary navigation/help code closure only. Permission/publication checks and HIGH independent acceptance stay. Missing commit/artifacts prevent CODE_DONE."
+    },
+    {
+      "task_id": "T-0048",
+      "classification": "D",
+      "vfc_status": "REVIEW",
+      "owner_id": "admin-restructure-20261019",
+      "code_done": "NOT_ESTABLISHED",
+      "disposition": "PROPOSED_REQUIRED_BACKLOG_EXCLUSION",
+      "reason": "Historical submenu-design research; propose required-backlog exclusion. Only part of declared artifact integrity established."
+    },
+    {
+      "task_id": "T-0049",
+      "classification": "A",
+      "vfc_status": "REVIEW",
+      "owner_id": "admin-restructure-20261019",
+      "code_done": "NOT_ESTABLISHED",
+      "disposition": "PROPOSED_CONTRACT_AMENDMENT",
+      "reason": "Preserve functional/data binding. Replace blanket PC/build/push with scoped checks/local integration; actual action permission/identity checks stay."
+    },
+    {
+      "task_id": "T-0051",
+      "classification": "C",
+      "vfc_status": "REVIEW",
+      "owner_id": "admin-restructure-20261019",
+      "code_done": "NOT_ESTABLISHED",
+      "disposition": "PRESERVE_REQUIRED_ACCEPTANCE",
+      "reason": "Preserve REVIEW/run5, DL0300 HOLD and UI NOT_RUN. Hash-matched run2 checks and run3-5 NOT_RUN are separate; account/read validation cannot be waived."
+    },
+    {
+      "task_id": "T-0053",
+      "classification": "D",
+      "vfc_status": "REVIEW",
+      "owner_id": "admin-restructure-20261019",
+      "code_done": "NOT_ESTABLISHED",
+      "disposition": "PROPOSED_REQUIRED_BACKLOG_EXCLUSION",
+      "reason": "Historical operational work overlaps current shared LOCAL_FAST policy; propose backlog exclusion. Missing review/test logs are not PASS."
+    },
+    {
+      "task_id": "T-0064",
+      "classification": "D",
+      "vfc_status": "FAILED",
+      "owner_id": "factory-order-lineage",
+      "code_done": "NOT_ESTABLISHED",
+      "disposition": "ALREADY_CANCELLED_OR_SUPERSEDED",
+      "reason": "Official history records scope replacement; preserve FAILED/evidence and do not resurrect superseded scope."
+    },
+    {
+      "task_id": "T-0091",
+      "classification": "C",
+      "vfc_status": "BLOCKED",
+      "owner_id": "csat-system-learning",
+      "code_done": "NOT_ESTABLISHED",
+      "disposition": "PRESERVE_REQUIRED_ACCEPTANCE",
+      "reason": "Learning-record/grading/mastery boundaries and observed 20px accessibility failure remain. Preserve foreign-write block; do not erase known defect by dropping UI."
+    },
+    {
+      "task_id": "T-0098",
+      "classification": "C",
+      "vfc_status": "BLOCKED",
+      "owner_id": "authored-ai-review",
+      "code_done": "NOT_ESTABLISHED",
+      "disposition": "PRESERVE_REQUIRED_ACCEPTANCE",
+      "reason": "Gold receipt review and exact DB registration approval are intrinsic; rights/human-review/db_write boundaries stay."
+    },
+    {
+      "task_id": "T-0102",
+      "classification": "C",
+      "vfc_status": "REVIEW",
+      "owner_id": "goal-data-independent",
+      "code_done": "NOT_ESTABLISHED",
+      "disposition": "PRESERVE_REQUIRED_ACCEPTANCE",
+      "reason": "Independent DB-write-scope acceptance; retain original receipt binding and zero write. Artifact hash discrepancy unresolved."
+    },
+    {
+      "task_id": "T-0146",
+      "classification": "C",
+      "vfc_status": "READY",
+      "owner_id": "csat-lecture-disclosure",
+      "code_done": "NOT_ESTABLISHED",
+      "disposition": "PRESERVE_REQUIRED_ACCEPTANCE",
+      "reason": "Answer-exposure authorization/recording/fail-closed/no-store contract; code presence does not establish DB/permission acceptance."
+    },
+    {
+      "task_id": "T-0148",
+      "classification": "C",
+      "vfc_status": "BLOCKED",
+      "owner_id": "csat-lecture-audit-c",
+      "code_done": "NOT_ESTABLISHED",
+      "disposition": "PRESERVE_REQUIRED_ACCEPTANCE",
+      "reason": "Grading validity requires actual blind calibration; repeated AI grader adjustment cannot substitute independent human calibration."
+    },
+    {
+      "task_id": "T-0167",
+      "classification": "D",
+      "vfc_status": "FAILED",
+      "owner_id": "csat-lecture-disclosure",
+      "code_done": "NOT_ESTABLISHED",
+      "disposition": "ALREADY_CANCELLED_OR_SUPERSEDED",
+      "reason": "Official history records combined-task replacement; preserve FAILED and exclude rerun."
+    },
+    {
+      "task_id": "T-0179",
+      "classification": "D",
+      "vfc_status": "FAILED",
+      "owner_id": "csat-lecture-disclosure",
+      "code_done": "NOT_ESTABLISHED",
+      "disposition": "ALREADY_CANCELLED_OR_SUPERSEDED",
+      "reason": "Official history records successor with corrected paths; preserve FAILED and prior code handoff."
+    },
+    {
+      "task_id": "T-0180",
+      "classification": "D",
+      "vfc_status": "FAILED",
+      "owner_id": "csat-lecture-disclosure",
+      "code_done": "NOT_ESTABLISHED",
+      "disposition": "ALREADY_CANCELLED_OR_SUPERSEDED",
+      "reason": "Official history records combined T0182 successor; preserve FAILED and exclude rerun."
+    },
+    {
+      "task_id": "T-0181",
+      "classification": "D",
+      "vfc_status": "FAILED",
+      "owner_id": "csat-lecture-disclosure",
+      "code_done": "NOT_ESTABLISHED",
+      "disposition": "ALREADY_CANCELLED_OR_SUPERSEDED",
+      "reason": "Official history records combined T0182 successor; preserve FAILED and exclude rerun."
+    },
+    {
+      "task_id": "T-0182",
+      "classification": "D",
+      "vfc_status": "FAILED",
+      "owner_id": "csat-lecture-disclosure",
+      "code_done": "NOT_ESTABLISHED",
+      "disposition": "ALREADY_CANCELLED_OR_SUPERSEDED",
+      "reason": "Official history records combined successor; preserve FAILED and exclude rerun."
+    },
+    {
+      "task_id": "T-0183",
+      "classification": "D",
+      "vfc_status": "FAILED",
+      "owner_id": "csat-judgment-d",
+      "code_done": "NOT_ESTABLISHED",
+      "disposition": "ALREADY_CANCELLED_OR_SUPERSEDED",
+      "reason": "Official history records combined successor; preserve FAILED and exclude rerun."
+    },
+    {
+      "task_id": "T-0185",
+      "classification": "D",
+      "vfc_status": "FAILED",
+      "owner_id": "learning-map",
+      "code_done": "NOT_ESTABLISHED",
+      "disposition": "ALREADY_CANCELLED_OR_SUPERSEDED",
+      "reason": "Official history records completed T0186/main replacement; preserve FAILED and exclude rerun."
+    },
+    {
+      "task_id": "T-0292",
+      "classification": "D",
+      "vfc_status": "BLOCKED",
+      "owner_id": "codex-plan-batch-repair",
+      "code_done": "NOT_ESTABLISHED",
+      "disposition": "PROPOSED_REQUIRED_BACKLOG_EXCLUSION",
+      "reason": "Historical operational host adapter; source/fixture acceptance is separate from actual handoff FAIL/NOT_RUN. Propose backlog exclusion under no-new-operations mandate."
+    }
+  ],
+  "contract_amendments": [
+    {
+      "task_id": "T-0025",
+      "owner_id": "csat-reading-research",
+      "status_precondition": "REVIEW",
+      "task_snapshot_sha256": "5e7e39e9676f2c57490efe56580c95f2a888a6d6194eb46b0cda265a15f6f88d",
+      "kind": "LOCAL_FAST_REMOTE_OBLIGATION_ONLY",
+      "before": {
+        "acceptance": [
+          "본시험 새32문항 선정 규칙과 v1.1 분류 기준을 최초 판정 전에 고정하고 2025~2026 검증 자료를 열지 않는다",
+          "각 문항의 source hash·원문 대조 수준과 두 독립 최초 판정을 보존하고 실제 일치도·반례·미해결을 산출한다",
+          "재현 검사와 연구 보고·실행 계획 갱신, 제한·예외 기록, 연구 브랜치 커밋/push를 완료하며 DB/UI/기존 v3와 이전 최초판정을 바꾸지 않는다"
+        ],
+        "ui_gate": null,
+        "ui_acceptance": null
+      },
+      "after": {
+        "acceptance": [
+          "본시험 새32문항 선정 규칙과 v1.1 분류 기준을 최초 판정 전에 고정하고 2025~2026 검증 자료를 열지 않는다",
+          "각 문항의 source hash·원문 대조 수준과 두 독립 최초 판정을 보존하고 실제 일치도·반례·미해결을 산출한다",
+          "재현 검사와 연구 보고·실행 계획 갱신, 제한·예외 기록, 연구 브랜치 로컬 커밋(기존 원격 증거 보존·신규 push 불요)를 완료하며 DB/UI/기존 v3와 이전 최초판정을 바꾸지 않는다"
+        ],
+        "ui_gate": null,
+        "ui_acceptance": null
+      },
+      "changed_acceptance_indices": [
+        2
+      ],
+      "separate_live_acceptance": null
+    },
+    {
+      "task_id": "T-0026",
+      "owner_id": "csat-reading-research",
+      "status_precondition": "REVIEW",
+      "task_snapshot_sha256": "392a2bb2e9b050d7b639448b7f69ec6bdf5f7711586c26f009c46b7ad5ac0566",
+      "kind": "LOCAL_FAST_REMOTE_OBLIGATION_ONLY",
+      "before": {
+        "acceptance": [
+          "既存研究/実データ/30TASK/34関係/v6.1資産を版本hashで監査し初期原帳を変更しない",
+          "partial24を実PDFから別入力として復元し未確保/未解決を保持する",
+          "v1.2を新規標本分析前に凍結し独立初期判定・論理反証・軸別gateを報告する",
+          "公開v3×30TASK、34関係、110原理の候補/実検証/unknownを分け、全TASK教授評価とR5/E3/S5/V2詳細を作る",
+          "A~Jと6論理モデル契約・8種coverageを保存、再現検査/commit/pushし実学生の状態・効果を確定しない"
+        ],
+        "ui_gate": null,
+        "ui_acceptance": null
+      },
+      "after": {
+        "acceptance": [
+          "既存研究/実データ/30TASK/34関係/v6.1資産を版本hashで監査し初期原帳を変更しない",
+          "partial24を実PDFから別入力として復元し未確保/未解決を保持する",
+          "v1.2を新規標本分析前に凍結し独立初期判定・論理反証・軸別gateを報告する",
+          "公開v3×30TASK、34関係、110原理の候補/実検証/unknownを分け、全TASK教授評価とR5/E3/S5/V2詳細を作る",
+          "A~Jと6論理モデル契約・8種coverageを保存、再現検査/local commit(既存リモート証拠を保存・新規push不要)し実学生の状態・効果を確定しない"
+        ],
+        "ui_gate": null,
+        "ui_acceptance": null
+      },
+      "changed_acceptance_indices": [
+        4
+      ],
+      "separate_live_acceptance": null
+    },
+    {
+      "task_id": "T-0027",
+      "owner_id": "csat-reading-research",
+      "status_precondition": "REVIEW",
+      "task_snapshot_sha256": "492516f7564db6e1af0ead703e022a10cd098cec690ce4265c206754b08034b9",
+      "kind": "LOCAL_FAST_REMOTE_OBLIGATION_ONLY",
+      "before": {
+        "acceptance": [
+          "v1.2 원장 hash 보존과 v6.2/원문/파생 경계 감사",
+          "새 표본 전 v1.3 등록, 독립 최초 판정과 반증 및 실패 보존",
+          "우선4TASK 실제 근거와 별도 확률표집 감사, 관계 구별 원장",
+          "110원리 중 선정 범위 양쪽 원문 및 교차유형 지지/반례 대조",
+          "교수평가 계약·coverage·제품 전달, 재현 검사와 commit/push; 학생효과 미확정"
+        ],
+        "ui_gate": null,
+        "ui_acceptance": null
+      },
+      "after": {
+        "acceptance": [
+          "v1.2 원장 hash 보존과 v6.2/원문/파생 경계 감사",
+          "새 표본 전 v1.3 등록, 독립 최초 판정과 반증 및 실패 보존",
+          "우선4TASK 실제 근거와 별도 확률표집 감사, 관계 구별 원장",
+          "110원리 중 선정 범위 양쪽 원문 및 교차유형 지지/반례 대조",
+          "교수평가 계약·coverage·제품 전달, 재현 검사와 로컬 commit(기존 원격 증거 보존·신규 push 불요); 학생효과 미확정"
+        ],
+        "ui_gate": null,
+        "ui_acceptance": null
+      },
+      "changed_acceptance_indices": [
+        4
+      ],
+      "separate_live_acceptance": null
+    },
+    {
+      "task_id": "T-0028",
+      "owner_id": "csat-reading-research",
+      "status_precondition": "REVIEW",
+      "task_snapshot_sha256": "c1fef5a4de3cb4cb13cb23cd11f86be07ca37f83a84b78c1143f3c4b590e5243",
+      "kind": "LOCAL_FAST_REMOTE_OBLIGATION_ONLY",
+      "before": {
+        "acceptance": [
+          "이전98artifact/최초판정/노출보존 및 실제입력가용성/새worktree감사",
+          "새판단대상·관계·독립검증계약 동결과 새표본최초/사후판정분리",
+          "핵심4TASK 14계약/6자료역할/실제응답·루브릭·전이·지연 후보",
+          "실제TASK관련성 추가/이중검토불일치/자동과잉·누락,가용원리/교차유형 지지반례",
+          "A~E기계JSON/보고·coverage·금지해석·검사/commit/push;제품/DB/main변경없음"
+        ],
+        "ui_gate": null,
+        "ui_acceptance": null
+      },
+      "after": {
+        "acceptance": [
+          "이전98artifact/최초판정/노출보존 및 실제입력가용성/새worktree감사",
+          "새판단대상·관계·독립검증계약 동결과 새표본최초/사후판정분리",
+          "핵심4TASK 14계약/6자료역할/실제응답·루브릭·전이·지연 후보",
+          "실제TASK관련성 추가/이중검토불일치/자동과잉·누락,가용원리/교차유형 지지반례",
+          "A~E기계JSON/보고·coverage·금지해석·검사/로컬 commit(기존 원격 증거 보존·신규 push 불요);제품/DB/main변경없음"
+        ],
+        "ui_gate": null,
+        "ui_acceptance": null
+      },
+      "changed_acceptance_indices": [
+        4
+      ],
+      "separate_live_acceptance": null
+    },
+    {
+      "task_id": "T-0029",
+      "owner_id": "csat-reading-research",
+      "status_precondition": "REVIEW",
+      "task_snapshot_sha256": "37d5590345fbbd1072c981b6fafae15cf8fba770ce452c4a4d1441bbf68bea4c",
+      "kind": "LOCAL_FAST_REMOTE_OBLIGATION_ONLY",
+      "before": {
+        "acceptance": [
+          "v14 12활동/48facet/Gold 접근 및 hash 보존 감사",
+          "V2/S5 실제 기출 교육·직접확인·전이·지연 후보와 역할·노출·권리 단계 분리",
+          "합성응답 채점의 독립 AI 검토·충돌·수정·미검증 보존",
+          "S-O1/R2/R6 실제 재고와 원천/정답표 공백 읽기전용 감사",
+          "기계 JSON/7보고서/검증/commit/push/검토 제출; DB/UI/main 변경0"
+        ],
+        "ui_gate": null,
+        "ui_acceptance": null
+      },
+      "after": {
+        "acceptance": [
+          "v14 12활동/48facet/Gold 접근 및 hash 보존 감사",
+          "V2/S5 실제 기출 교육·직접확인·전이·지연 후보와 역할·노출·권리 단계 분리",
+          "합성응답 채점의 독립 AI 검토·충돌·수정·미검증 보존",
+          "S-O1/R2/R6 실제 재고와 원천/정답표 공백 읽기전용 감사",
+          "기계 JSON/7보고서/검증/로컬 commit(기존 원격 증거 보존·신규 push 불요)/검토 제출; DB/UI/main 변경0"
+        ],
+        "ui_gate": null,
+        "ui_acceptance": null
+      },
+      "changed_acceptance_indices": [
+        4
+      ],
+      "separate_live_acceptance": null
+    },
+    {
+      "task_id": "T-0030",
+      "owner_id": "factory-qualification-research",
+      "status_precondition": "REVIEW",
+      "task_snapshot_sha256": "c2f731b425fa60c98b4e32a459919f4576d369bd891128df6c5f2df5774fa7f9",
+      "kind": "LOCAL_FAST_REMOTE_OBLIGATION_ONLY",
+      "before": {
+        "acceptance": [
+          "v12-v15 hash·privatefirsts 보존 및 최신 제품/DB 읽기전용 감사",
+          "A-H 및 역할별 QualificationResult/schema/제품 공급 crosswalk 실행가능 계약",
+          "V2/S5 8활동14역할 및 DCP고정 층화표본 실제 의미·TASK·Gold 검토",
+          "Gold5경계 새규칙·반증과 원천/형/정답표/revision 가드",
+          "7문서/기계packet/검사/commit/push/검토 제출;제품DB생산출시main변경0"
+        ],
+        "ui_gate": null,
+        "ui_acceptance": null
+      },
+      "after": {
+        "acceptance": [
+          "v12-v15 hash·privatefirsts 보존 및 최신 제품/DB 읽기전용 감사",
+          "A-H 및 역할별 QualificationResult/schema/제품 공급 crosswalk 실행가능 계약",
+          "V2/S5 8활동14역할 및 DCP고정 층화표본 실제 의미·TASK·Gold 검토",
+          "Gold5경계 새규칙·반증과 원천/형/정답표/revision 가드",
+          "7문서/기계packet/검사/로컬 commit(기존 원격 증거 보존·신규 push 불요)/검토 제출;제품DB생산출시main변경0"
+        ],
+        "ui_gate": null,
+        "ui_acceptance": null
+      },
+      "changed_acceptance_indices": [
+        4
+      ],
+      "separate_live_acceptance": null
+    },
+    {
+      "task_id": "T-0031",
+      "owner_id": "factory-qualification-research",
+      "status_precondition": "REVIEW",
+      "task_snapshot_sha256": "8e80070ab189abf5858fc54e7ec60637c05c81b9cc63ffeb9343348da2d0fd63",
+      "kind": "LOCAL_FAST_REMOTE_OBLIGATION_ONLY",
+      "before": {
+        "acceptance": [
+          "FQ1/v12-v15 hashes and firsts unchanged; latest main/PR253254255/product/DB readonly audit",
+          "Five research defects repaired in frozen new revisions and independently rereviewed with preserved residual ambiguity",
+          "Actual same DCP12 error overlap ledger and new artifact repair candidates with separate source/TASK/Gold gates",
+          "A-H approval C mapping and seven role gate cases executable; original49 regressions retained",
+          "Six reports/machine ledgers/tests/commit/push/reviewsubmit; public/assessment/human/student qualifications honestly separated"
+        ],
+        "ui_gate": null,
+        "ui_acceptance": null
+      },
+      "after": {
+        "acceptance": [
+          "FQ1/v12-v15 hashes and firsts unchanged; latest main/PR253254255/product/DB readonly audit",
+          "Five research defects repaired in frozen new revisions and independently rereviewed with preserved residual ambiguity",
+          "Actual same DCP12 error overlap ledger and new artifact repair candidates with separate source/TASK/Gold gates",
+          "A-H approval C mapping and seven role gate cases executable; original49 regressions retained",
+          "Six reports/machine ledgers/tests/local commit (preserve prior remote evidence; no new push)/reviewsubmit; public/assessment/human/student qualifications honestly separated"
+        ],
+        "ui_gate": null,
+        "ui_acceptance": null
+      },
+      "changed_acceptance_indices": [
+        4
+      ],
+      "separate_live_acceptance": null
+    },
+    {
+      "task_id": "T-0032",
+      "owner_id": "factory-qualification-research",
+      "status_precondition": "REVIEW",
+      "task_snapshot_sha256": "a4aa080bd224efb7ebdfd695f41c222d9022503198184dfc8078634b634a6ac6",
+      "kind": "LOCAL_FAST_REMOTE_OBLIGATION_ONLY",
+      "before": {
+        "acceptance": [
+          "Latest PR258259260/PF8 code and actual DCP type/scoring/runner/13book readonly audit with frozen prior hashes",
+          "Seven types >=2 actual new items goal metadata-fixed before bodies; exclusions/shortages and source/answer/explanation review retained",
+          "LearningActivitySpecification and typed input/scoring/partial/defer/error/feedback/exposure contracts executable without product writes",
+          "Reuse mapping, vocabulary/syntax pedagogic limits, actual countercases and independent review; prior FQ122 regression preserved",
+          "Nine reports/JSON fixtures/checks/commit/push/reviewsubmit; original DB/content/learner/public/main changes0"
+        ],
+        "ui_gate": null,
+        "ui_acceptance": null
+      },
+      "after": {
+        "acceptance": [
+          "Latest PR258259260/PF8 code and actual DCP type/scoring/runner/13book readonly audit with frozen prior hashes",
+          "Seven types >=2 actual new items goal metadata-fixed before bodies; exclusions/shortages and source/answer/explanation review retained",
+          "LearningActivitySpecification and typed input/scoring/partial/defer/error/feedback/exposure contracts executable without product writes",
+          "Reuse mapping, vocabulary/syntax pedagogic limits, actual countercases and independent review; prior FQ122 regression preserved",
+          "Nine reports/JSON fixtures/checks/local commit (preserve prior remote evidence; no new push)/reviewsubmit; original DB/content/learner/public/main changes0"
+        ],
+        "ui_gate": null,
+        "ui_acceptance": null
+      },
+      "changed_acceptance_indices": [
+        4
+      ],
+      "separate_live_acceptance": null
+    },
+    {
+      "task_id": "T-0035",
+      "owner_id": "factory-qualification-research",
+      "status_precondition": "REVIEW",
+      "task_snapshot_sha256": "8b643015357290a609539ad461bf2991d7ae81916caca1ea0056db67c18e7b88",
+      "kind": "LOCAL_FAST_REMOTE_OBLIGATION_ONLY",
+      "before": {
+        "acceptance": [
+          "Freeze latest main/PR266/product HEAD and preserve original r1/v11 artifacts",
+          "Verify lifecycle/own required7 with positive and independent fieldwise attacks; all prior safety groups run",
+          "Audit raw6 R5 results and7 screenshots/spec/HEAD/cleanup and explicit PLAN limit",
+          "Separate GatesA/B/C and design ACCEPT/HOLD/FAIL; docs/checks/commit/push/REVIEW, no product/DB changes"
+        ],
+        "ui_gate": null,
+        "ui_acceptance": null
+      },
+      "after": {
+        "acceptance": [
+          "Freeze latest main/PR266/product HEAD and preserve original r1/v11 artifacts",
+          "Verify lifecycle/own required7 with positive and independent fieldwise attacks; all prior safety groups run",
+          "Audit raw6 R5 results and7 screenshots/spec/HEAD/cleanup and explicit PLAN limit",
+          "Separate GatesA/B/C and design ACCEPT/HOLD/FAIL; docs/checks/local commit (preserve prior remote evidence; no new push)/REVIEW, no product/DB changes"
+        ],
+        "ui_gate": null,
+        "ui_acceptance": null
+      },
+      "changed_acceptance_indices": [
+        3
+      ],
+      "separate_live_acceptance": null
+    },
+    {
+      "task_id": "T-0037",
+      "owner_id": "factory-qualification-research",
+      "status_precondition": "REVIEW",
+      "task_snapshot_sha256": "962c2c0d998b95ad100fbc707c228bdc1d237a1388ae7d9ea241d5f182549747",
+      "kind": "LOCAL_FAST_REMOTE_OBLIGATION_ONLY",
+      "before": {
+        "acceptance": [
+          "Freeze main PR268 implementation/evidence and prior review bindings",
+          "Audit original screenshots DOM measurements scripts and reference; distinguish evidence audit from independent browser",
+          "Rerun original probes and corrected readonly boundary; judge TASK truncation, E isolation, regressions and skip legitimacy",
+          "Write five reports and fixtures; commit push REVIEW with explicit gates and untested persistence boundary"
+        ],
+        "ui_gate": null,
+        "ui_acceptance": null
+      },
+      "after": {
+        "acceptance": [
+          "Freeze main PR268 implementation/evidence and prior review bindings",
+          "Audit original screenshots DOM measurements scripts and reference; distinguish evidence audit from independent browser",
+          "Rerun original probes and corrected readonly boundary; judge TASK truncation, E isolation, regressions and skip legitimacy",
+          "Write five reports and fixtures; local commit (preserve prior remote evidence; no new push) REVIEW with explicit gates and untested persistence boundary"
+        ],
+        "ui_gate": null,
+        "ui_acceptance": null
+      },
+      "changed_acceptance_indices": [
+        3
+      ],
+      "separate_live_acceptance": null
+    },
+    {
+      "task_id": "T-0039",
+      "owner_id": "factory-qualification-research",
+      "status_precondition": "REVIEW",
+      "task_snapshot_sha256": "c1df0bbdc39d4ea4f0f96d6c98df9d329355ae5f6adbf42e26ba6d949869e100",
+      "kind": "LOCAL_FAST_REMOTE_OBLIGATION_ONLY",
+      "before": {
+        "acceptance": [
+          "Pinned main/PR/hash and actual Chromium 1280/1440 discovery and interaction evidence",
+          "Independent design/UX/regression/goal gates and legacy test substitution matrix",
+          "Source-bound return 7/7 boundary and LM-G1 separation; minimal critical P2 fixes with retests if needed",
+          "Report fixtures screenshots commit push and safe-merge PR270 only when all gates pass"
+        ],
+        "ui_gate": true,
+        "ui_acceptance": []
+      },
+      "after": {
+        "acceptance": [
+          "Pinned main/PR/hash and actual Chromium 1280/1440 discovery and interaction evidence",
+          "Independent design/UX/regression/goal gates and legacy test substitution matrix",
+          "Source-bound return 7/7 boundary and LM-G1 separation; minimal critical P2 fixes with retests if needed",
+          "Report fixtures screenshots local commit and official single-writer local integration of the PR270 scope (preserve prior remote evidence; no new push, remote CI or remote merge) only when all gates pass"
+        ],
+        "ui_gate": true,
+        "ui_acceptance": []
+      },
+      "changed_acceptance_indices": [
+        3
+      ],
+      "separate_live_acceptance": null
+    },
+    {
+      "task_id": "T-0040",
+      "owner_id": "lm-g1-2-independent",
+      "status_precondition": "REVIEW",
+      "task_snapshot_sha256": "ed130702c2d2b1cf5e1ea03006a33e003ad2c77aba048348b9411a7620cc9849",
+      "kind": "LOCAL_FAST_REMOTE_OBLIGATION_ONLY",
+      "before": {
+        "acceptance": [
+          "Pinned source, original ledger preservation and real DB source audit",
+          "Adversarial transfer T01-T13 and timing policy boundaries",
+          "PR HEAD actual 1280/1440 vertical path and original regressions",
+          "Atomic/version/auth/failure/limit verification with explicit A-G/T2 verdict",
+          "Source-bound evidence, purpose review, commit/push and merge only when T2 gates pass"
+        ],
+        "ui_gate": true,
+        "ui_acceptance": []
+      },
+      "after": {
+        "acceptance": [
+          "Pinned source, original ledger preservation and real DB source audit",
+          "Adversarial transfer T01-T13 and timing policy boundaries",
+          "PR HEAD actual 1280/1440 vertical path and original regressions",
+          "Atomic/version/auth/failure/limit verification with explicit A-G/T2 verdict",
+          "Source-bound evidence, purpose review, local commit and official single-writer local integration (preserve prior remote evidence; no new push or remote merge) only when T2 gates pass"
+        ],
+        "ui_gate": true,
+        "ui_acceptance": []
+      },
+      "changed_acceptance_indices": [
+        4
+      ],
+      "separate_live_acceptance": null
+    },
+    {
+      "task_id": "T-0041",
+      "owner_id": "lm-g1-3a-independent",
+      "status_precondition": "REVIEW",
+      "task_snapshot_sha256": "68509ec0a1b1d61430aa8f7fd4dfbe38739d3b1e264fc9737438d71b945ac658",
+      "kind": "LOCAL_FAST_REMOTE_OBLIGATION_ONLY",
+      "before": {
+        "acceptance": [
+          "Pinned source and preserved author evidence",
+          "Race and Seoul date/replay safety",
+          "Exam eligibility and coherent goal/scope/ranks/PLAN",
+          "Actual PC1280/1440 and R5/T1/LM-W1 regressions",
+          "Source-bound final verdict, CI and conditional safe merge"
+        ],
+        "ui_gate": true,
+        "ui_acceptance": []
+      },
+      "after": {
+        "acceptance": [
+          "Pinned source and preserved author evidence",
+          "Race and Seoul date/replay safety",
+          "Exam eligibility and coherent goal/scope/ranks/PLAN",
+          "Actual PC1280/1440 and R5/T1/LM-W1 regressions",
+          "Source-bound final verdict, related local automated checks and conditional official single-writer local integration (preserve prior CI/merge evidence; no new remote execution)"
+        ],
+        "ui_gate": true,
+        "ui_acceptance": []
+      },
+      "changed_acceptance_indices": [
+        4
+      ],
+      "separate_live_acceptance": null
+    },
+    {
+      "task_id": "T-0042",
+      "owner_id": "lm-g1-4-independent",
+      "status_precondition": "REVIEW",
+      "task_snapshot_sha256": "9493d0c233b522b8ee9e307545ab24de940a5f63a2da92d35dbe195a95c45562",
+      "kind": "LOCAL_FAST_REMOTE_OBLIGATION_ONLY",
+      "before": {
+        "acceptance": [
+          "Pinned source and original fail ledger preserved",
+          "Exact first-attempt lineage and fail-closed current annotation claims",
+          "Existing independence and lifecycle policies preserved; performance/failure/asof verified",
+          "Actual PC1280/1440 three surfaces and T1/T2/T3 regressions",
+          "Final source-bound report, purpose review, CI and safe merge"
+        ],
+        "ui_gate": true,
+        "ui_acceptance": [],
+        "impact.evidence_required": [
+          "Pinned and revised counterexamples",
+          "Actual loader/hash performance",
+          "PC surfaces and existing regressions",
+          "CI and source-bound verdict"
+        ]
+      },
+      "after": {
+        "acceptance": [
+          "Pinned source and original fail ledger preserved",
+          "Exact first-attempt lineage and fail-closed current annotation claims",
+          "Existing independence and lifecycle policies preserved; performance/failure/asof verified",
+          "Actual PC1280/1440 three surfaces and T1/T2/T3 regressions",
+          "Final source-bound report, purpose review, related local automated checks and official single-writer local integration (preserve prior CI/merge evidence; no new remote execution)"
+        ],
+        "ui_gate": true,
+        "ui_acceptance": [],
+        "impact.evidence_required": [
+          "Pinned and revised counterexamples",
+          "Actual loader/hash performance",
+          "PC surfaces and existing regressions",
+          "related local automated checks (prior CI evidence preserved; no new remote run) and source-bound verdict"
+        ]
+      },
+      "changed_acceptance_indices": [
+        4
+      ],
+      "separate_live_acceptance": null,
+      "changed_impact_evidence_indices": [
+        3
+      ]
+    },
+    {
+      "task_id": "T-0043",
+      "owner_id": "lm-g1-5a-independent",
+      "status_precondition": "REVIEW",
+      "task_snapshot_sha256": "64eaaf958a80ce390749a9085d1df7f4212f3e2df0c4c1b49b2d428628259b93",
+      "kind": "LOCAL_FAST_REMOTE_OBLIGATION_ONLY",
+      "before": {
+        "acceptance": [
+          "Pinned source and initial counterexamples preserved",
+          "Gates A-F with honest inactive content boundary",
+          "PC1280/1440 and existing regressions",
+          "Source-bound report purpose CI safe merge"
+        ],
+        "ui_gate": true,
+        "ui_acceptance": [],
+        "impact.evidence_required": [
+          "Counterexamples",
+          "PC browsers",
+          "Existing API regressions",
+          "CI and source-bound verdict"
+        ]
+      },
+      "after": {
+        "acceptance": [
+          "Pinned source and initial counterexamples preserved",
+          "Gates A-F with honest inactive content boundary",
+          "PC1280/1440 and existing regressions",
+          "Source-bound report purpose related local automated checks and official single-writer local integration (preserve prior CI/merge evidence; no new remote execution)"
+        ],
+        "ui_gate": true,
+        "ui_acceptance": [],
+        "impact.evidence_required": [
+          "Counterexamples",
+          "PC browsers",
+          "Existing API regressions",
+          "related local automated checks (prior CI evidence preserved; no new remote run) and source-bound verdict"
+        ]
+      },
+      "changed_acceptance_indices": [
+        3
+      ],
+      "separate_live_acceptance": null,
+      "changed_impact_evidence_indices": [
+        3
+      ]
+    },
+    {
+      "task_id": "T-0044",
+      "owner_id": "factory-i0-277-independent",
+      "status_precondition": "REVIEW",
+      "task_snapshot_sha256": "82a8e129ad05a80267c845b8d3bf00d3280141c7fd0153054de0089c18a25982",
+      "kind": "LOCAL_FAST_REMOTE_OBLIGATION_ONLY",
+      "before": {
+        "acceptance": [
+          "Submitted SHA and initial counterexamples preserved; main conflict resolved with both histories",
+          "Adversarial shareKey units stock seal lineage crosswalk checks, CONTRACT_ONLY limits",
+          "T1-T4 V2 and 1280/1440 regressions with source-bound completed evidence",
+          "Final purpose CI safe merge and I1 blocker report"
+        ],
+        "ui_gate": null,
+        "ui_acceptance": null,
+        "impact.evidence_required": [
+          "Initial and corrected counterexamples",
+          "Contract tests",
+          "PC regressions",
+          "Source-bound final CI purpose and merge receipts"
+        ]
+      },
+      "after": {
+        "acceptance": [
+          "Submitted SHA and initial counterexamples preserved; main conflict resolved with both histories",
+          "Adversarial shareKey units stock seal lineage crosswalk checks, CONTRACT_ONLY limits",
+          "T1-T4 V2 and 1280/1440 regressions with source-bound completed evidence",
+          "Final purpose related local automated checks and official single-writer local integration (preserve prior CI/merge evidence; no new remote execution) and I1 blocker report"
+        ],
+        "ui_gate": null,
+        "ui_acceptance": null,
+        "impact.evidence_required": [
+          "Initial and corrected counterexamples",
+          "Contract tests",
+          "PC regressions",
+          "Source-bound final related local automated checks (prior CI evidence preserved; no new remote run) purpose and merge receipts"
+        ]
+      },
+      "changed_acceptance_indices": [
+        3
+      ],
+      "separate_live_acceptance": null,
+      "changed_impact_evidence_indices": [
+        3
+      ]
+    },
+    {
+      "task_id": "T-0020",
+      "owner_id": "learning-map",
+      "status_precondition": "READY",
+      "task_snapshot_sha256": "b8443747e7055f3db590a4f6e7a161776f599f376ecd3c20a5844630afe48d21",
+      "kind": "ORDINARY_CODE_COMPLETION",
+      "before": {
+        "acceptance": [
+          "전수 정의 감사표의 총계가 축 6·라인 54·과제 182와 일치하고, 축/트랙 없는 라인 0·과제 없는 라인 0·고아 과제 묶음 0·필수 필드 누락 0을 유지한다. 중복 제목 6종은 화면에서 대상 맥락으로 구분된다.",
+          "기본 지도에서 목표·확인된 근거·아직 모르는 것·오늘 한 가지가 첫 화면에 구분되고, 추천 카드가 추천 이유·근거 수준·관측량·실행 가능한 CTA 또는 준비 중 사유를 표시한다.",
+          "전체 지도는 기본 상태에서 54개 라인을 동시에 의사결정 대상으로 제시하지 않고 5개 질문형 렌즈와 선택 요약을 먼저 제공한다. 검색·역할·근거 상태·트랙 필터로 모든 54개 라인에 도달할 수 있다.",
+          "각 렌즈는 역할별 상태 언어를 사용한다. A 외 노드에 목표율·달성률·숙달 표현이 없고, B/C/D/I/J가 능력 또는 순차 단계처럼 표시되지 않는다.",
+          "능력 하나를 선택하면 연결된 측정 정보·문항 특성·행동/방법·실전 조건이 같은 맥락 패널에 나타나고, 연결의 direct/inferred/pending 구분과 출처가 상세에서 확인된다.",
+          "과제 카드는 목적·재료·방법·시간 또는 주기·산출물·이번 수행 완료 기준·재확인 경로·현재 가능한 CTA를 표시한다. 실행 href가 없으면 ‘준비 중/기록용/외부 수행’ 등 실제 상태와 복귀 행동을 표시하고 가짜 시작 CTA를 만들지 않는다.",
+          "동일 model/settings 입력에서 learnerPath의 steps/focus/evidence/coreSummary/routeAction, FocusStep CTA target, StepSheet와 전체 지도의 SkillView 상태가 구현 전후 동일하다.",
+          "findAttempts undefined·빈 배열과 unverified/verified/still_needed/resolved/expired, 기록 없음·근거 부족·조회 실패·재확인 문항 소진이 서로 다른 문구와 행동을 유지한다.",
+          "활동 체크·Practice 제출·직접 확인 결과·REPAIR·TRANSFER·CHECK·새 시험 재평가를 별도 라벨로 표시하고, 체크만으로 능력 상태나 다음 단계가 열린 것으로 표시하지 않는다.",
+          "기존 core/axis-routing/vnext-alignment/learner-path/skill-diagnosis/skill-prescription 회귀와 TypeScript 검사를 d5fea7ec7 기반에서 실행해 명령·commit·pass/fail/skip을 기록하며 fail=0, skip=0이다.",
+          "실제 학습자 효과는 UI 기능 검증과 분리해 미검증으로 표시하고, 동의·별도 승인 없이는 효과를 측정하거나 입증했다고 쓰지 않는다."
+        ],
+        "ui_gate": true,
+        "ui_acceptance": [
+          "PC 1280×800과 1440×900에서 주요 렌즈·선택 맥락·주 CTA가 문서 전체의 가로 스크롤 없이 보이고 학습/행동·실전/상황 접근 수단이 잘리지 않는다.",
+          "200% 확대에서도 학년 가이드·듣기 트랙·제목이 겹치지 않고 본문/보조 글자와 44px 조작 영역 기준을 충족한다.",
+          "기본 지도에서 추천 이유 보기→과제 계약 확인→지원 실행 링크→뒤로 복귀→이번 수행 결과 확인의 여정을 개인정보 없는 fixture로 검증한다.",
+          "전체 지도의 5개 렌즈와 검색/필터로 54개 라인 모두에 도달하고, 추천을 해제해 다른 영역을 선택할 수 있다.",
+          "A 외 노드에는 능력 점수·숙달·목표율을 표시하지 않으며, direct/inferred/pending 관계는 텍스트와 시각 양쪽에서 구분된다.",
+          "기록 없음·근거 부족·조회 실패·실행 미지원·재확인 소진 상태마다 설명과 다음 행동이 다르고 사용할 수 없는 CTA가 활성화되지 않는다.",
+          "마우스 없이 렌즈 선택·항목 선택·상세 열기·실행 링크·닫기·복귀가 가능하고 대화상자를 닫으면 시작 요소로 초점이 돌아간다.",
+          "UI 기능 통과 결과와 실제 학습자 이해도·학습 효과 미검증 상태를 별도 보고한다."
+        ],
+        "impact.evidence_required": [
+          "전수 정의 감사표의 총계가 축 6·라인 54·과제 182와 일치하고, 축/트랙 없는 라인 0·과제 없는 라인 0·고아 과제 묶음 0·필수 필드 누락 0을 유지한다. 중복 제목 6종은 화면에서 대상 맥락으로 구분된다.",
+          "기본 지도에서 목표·확인된 근거·아직 모르는 것·오늘 한 가지가 첫 화면에 구분되고, 추천 카드가 추천 이유·근거 수준·관측량·실행 가능한 CTA 또는 준비 중 사유를 표시한다.",
+          "전체 지도는 기본 상태에서 54개 라인을 동시에 의사결정 대상으로 제시하지 않고 5개 질문형 렌즈와 선택 요약을 먼저 제공한다. 검색·역할·근거 상태·트랙 필터로 모든 54개 라인에 도달할 수 있다.",
+          "각 렌즈는 역할별 상태 언어를 사용한다. A 외 노드에 목표율·달성률·숙달 표현이 없고, B/C/D/I/J가 능력 또는 순차 단계처럼 표시되지 않는다.",
+          "능력 하나를 선택하면 연결된 측정 정보·문항 특성·행동/방법·실전 조건이 같은 맥락 패널에 나타나고, 연결의 direct/inferred/pending 구분과 출처가 상세에서 확인된다.",
+          "과제 카드는 목적·재료·방법·시간 또는 주기·산출물·이번 수행 완료 기준·재확인 경로·현재 가능한 CTA를 표시한다. 실행 href가 없으면 ‘준비 중/기록용/외부 수행’ 등 실제 상태와 복귀 행동을 표시하고 가짜 시작 CTA를 만들지 않는다.",
+          "동일 model/settings 입력에서 learnerPath의 steps/focus/evidence/coreSummary/routeAction, FocusStep CTA target, StepSheet와 전체 지도의 SkillView 상태가 구현 전후 동일하다.",
+          "findAttempts undefined·빈 배열과 unverified/verified/still_needed/resolved/expired, 기록 없음·근거 부족·조회 실패·재확인 문항 소진이 서로 다른 문구와 행동을 유지한다.",
+          "활동 체크·Practice 제출·직접 확인 결과·REPAIR·TRANSFER·CHECK·새 시험 재평가를 별도 라벨로 표시하고, 체크만으로 능력 상태나 다음 단계가 열린 것으로 표시하지 않는다.",
+          "기존 core/axis-routing/vnext-alignment/learner-path/skill-diagnosis/skill-prescription 회귀와 TypeScript 검사를 d5fea7ec7 기반에서 실행해 명령·commit·pass/fail/skip을 기록하며 fail=0, skip=0이다.",
+          "실제 학습자 효과는 UI 기능 검증과 분리해 미검증으로 표시하고, 동의·별도 승인 없이는 효과를 측정하거나 입증했다고 쓰지 않는다."
+        ]
+      },
+      "after": {
+        "acceptance": [
+          "전수 정의 감사표의 총계가 축 6·라인 54·과제 182와 일치하고, 축/트랙 없는 라인 0·과제 없는 라인 0·고아 과제 묶음 0·필수 필드 누락 0을 유지한다. 중복 제목 6종은 화면에서 대상 맥락으로 구분된다.",
+          "기본 지도에서 목표·확인된 근거·아직 모르는 것·오늘 한 가지가 첫 화면에 구분되고, 추천 카드가 추천 이유·근거 수준·관측량·실행 가능한 CTA 또는 준비 중 사유를 표시한다.",
+          "전체 지도는 기본 상태에서 54개 라인을 동시에 의사결정 대상으로 제시하지 않고 5개 질문형 렌즈와 선택 요약을 먼저 제공한다. 검색·역할·근거 상태·트랙 필터로 모든 54개 라인에 도달할 수 있다.",
+          "각 렌즈는 역할별 상태 언어를 사용한다. A 외 노드에 목표율·달성률·숙달 표현이 없고, B/C/D/I/J가 능력 또는 순차 단계처럼 표시되지 않는다.",
+          "능력 하나를 선택하면 연결된 측정 정보·문항 특성·행동/방법·실전 조건이 같은 맥락 패널에 나타나고, 연결의 direct/inferred/pending 구분과 출처가 상세에서 확인된다.",
+          "과제 카드는 목적·재료·방법·시간 또는 주기·산출물·이번 수행 완료 기준·재확인 경로·현재 가능한 CTA를 표시한다. 실행 href가 없으면 ‘준비 중/기록용/외부 수행’ 등 실제 상태와 복귀 행동을 표시하고 가짜 시작 CTA를 만들지 않는다.",
+          "동일 model/settings 입력에서 learnerPath의 steps/focus/evidence/coreSummary/routeAction, FocusStep CTA target, StepSheet와 전체 지도의 SkillView 상태가 구현 전후 동일하다.",
+          "findAttempts undefined·빈 배열과 unverified/verified/still_needed/resolved/expired, 기록 없음·근거 부족·조회 실패·재확인 문항 소진이 서로 다른 문구와 행동을 유지한다.",
+          "활동 체크·Practice 제출·직접 확인 결과·REPAIR·TRANSFER·CHECK·새 시험 재평가를 별도 라벨로 표시하고, 체크만으로 능력 상태나 다음 단계가 열린 것으로 표시하지 않는다.",
+          "현재 변경 소스의 중요한 문제 없는 리뷰, 변경 영향 범위의 관련 core/axis-routing/vnext-alignment/learner-path/skill-diagnosis/skill-prescription 자동 회귀와 필요한 TypeScript·lint 검사를 확인한다. 변경과 무관한 검사는 사유와 함께 범위 밖으로 구분하고 명령·검증 commit·pass/fail/skip을 기록한다. 같은 소스·범위·환경의 유효한 기존 증거를 재사용하며 고정 과거 base에서 재실행하지 않는다. 미실행·skip은 PASS가 아니다. 기능 기준 0~8·10 및 HIGH 필수 독립 수용은 유지하고 실제 UI/사용자 효과 수용은 별도로 미검증 상태를 보존한다.",
+          "실제 학습자 효과는 UI 기능 검증과 분리해 미검증으로 표시하고, 동의·별도 승인 없이는 효과를 측정하거나 입증했다고 쓰지 않는다."
+        ],
+        "ui_gate": false,
+        "ui_acceptance": [
+          "PC 1280×800과 1440×900에서 주요 렌즈·선택 맥락·주 CTA가 문서 전체의 가로 스크롤 없이 보이고 학습/행동·실전/상황 접근 수단이 잘리지 않는다.",
+          "200% 확대에서도 학년 가이드·듣기 트랙·제목이 겹치지 않고 본문/보조 글자와 44px 조작 영역 기준을 충족한다.",
+          "기본 지도에서 추천 이유 보기→과제 계약 확인→지원 실행 링크→뒤로 복귀→이번 수행 결과 확인의 여정을 개인정보 없는 fixture로 검증한다.",
+          "전체 지도의 5개 렌즈와 검색/필터로 54개 라인 모두에 도달하고, 추천을 해제해 다른 영역을 선택할 수 있다.",
+          "A 외 노드에는 능력 점수·숙달·목표율을 표시하지 않으며, direct/inferred/pending 관계는 텍스트와 시각 양쪽에서 구분된다.",
+          "기록 없음·근거 부족·조회 실패·실행 미지원·재확인 소진 상태마다 설명과 다음 행동이 다르고 사용할 수 없는 CTA가 활성화되지 않는다.",
+          "마우스 없이 렌즈 선택·항목 선택·상세 열기·실행 링크·닫기·복귀가 가능하고 대화상자를 닫으면 시작 요소로 초점이 돌아간다.",
+          "UI 기능 통과 결과와 실제 학습자 이해도·학습 효과 미검증 상태를 별도 보고한다."
+        ],
+        "impact.evidence_required": [
+          "전수 정의 감사표의 총계가 축 6·라인 54·과제 182와 일치하고, 축/트랙 없는 라인 0·과제 없는 라인 0·고아 과제 묶음 0·필수 필드 누락 0을 유지한다. 중복 제목 6종은 화면에서 대상 맥락으로 구분된다.",
+          "기본 지도에서 목표·확인된 근거·아직 모르는 것·오늘 한 가지가 첫 화면에 구분되고, 추천 카드가 추천 이유·근거 수준·관측량·실행 가능한 CTA 또는 준비 중 사유를 표시한다.",
+          "전체 지도는 기본 상태에서 54개 라인을 동시에 의사결정 대상으로 제시하지 않고 5개 질문형 렌즈와 선택 요약을 먼저 제공한다. 검색·역할·근거 상태·트랙 필터로 모든 54개 라인에 도달할 수 있다.",
+          "각 렌즈는 역할별 상태 언어를 사용한다. A 외 노드에 목표율·달성률·숙달 표현이 없고, B/C/D/I/J가 능력 또는 순차 단계처럼 표시되지 않는다.",
+          "능력 하나를 선택하면 연결된 측정 정보·문항 특성·행동/방법·실전 조건이 같은 맥락 패널에 나타나고, 연결의 direct/inferred/pending 구분과 출처가 상세에서 확인된다.",
+          "과제 카드는 목적·재료·방법·시간 또는 주기·산출물·이번 수행 완료 기준·재확인 경로·현재 가능한 CTA를 표시한다. 실행 href가 없으면 ‘준비 중/기록용/외부 수행’ 등 실제 상태와 복귀 행동을 표시하고 가짜 시작 CTA를 만들지 않는다.",
+          "동일 model/settings 입력에서 learnerPath의 steps/focus/evidence/coreSummary/routeAction, FocusStep CTA target, StepSheet와 전체 지도의 SkillView 상태가 구현 전후 동일하다.",
+          "findAttempts undefined·빈 배열과 unverified/verified/still_needed/resolved/expired, 기록 없음·근거 부족·조회 실패·재확인 문항 소진이 서로 다른 문구와 행동을 유지한다.",
+          "활동 체크·Practice 제출·직접 확인 결과·REPAIR·TRANSFER·CHECK·새 시험 재평가를 별도 라벨로 표시하고, 체크만으로 능력 상태나 다음 단계가 열린 것으로 표시하지 않는다.",
+          "현재 변경 소스의 중요한 문제 없는 리뷰, 변경 영향 범위의 관련 core/axis-routing/vnext-alignment/learner-path/skill-diagnosis/skill-prescription 자동 회귀와 필요한 TypeScript·lint 검사를 확인한다. 변경과 무관한 검사는 사유와 함께 범위 밖으로 구분하고 명령·검증 commit·pass/fail/skip을 기록한다. 같은 소스·범위·환경의 유효한 기존 증거를 재사용하며 고정 과거 base에서 재실행하지 않는다. 미실행·skip은 PASS가 아니다. 기능 기준 0~8·10 및 HIGH 필수 독립 수용은 유지하고 실제 UI/사용자 효과 수용은 별도로 미검증 상태를 보존한다.",
+          "실제 학습자 효과는 UI 기능 검증과 분리해 미검증으로 표시하고, 동의·별도 승인 없이는 효과를 측정하거나 입증했다고 쓰지 않는다."
+        ]
+      },
+      "changed_acceptance_indices": [
+        9
+      ],
+      "separate_live_acceptance": {
+        "status": "LIVE_UNVERIFIED",
+        "original_ui_gate": true,
+        "ui_acceptance": [
+          "PC 1280×800과 1440×900에서 주요 렌즈·선택 맥락·주 CTA가 문서 전체의 가로 스크롤 없이 보이고 학습/행동·실전/상황 접근 수단이 잘리지 않는다.",
+          "200% 확대에서도 학년 가이드·듣기 트랙·제목이 겹치지 않고 본문/보조 글자와 44px 조작 영역 기준을 충족한다.",
+          "기본 지도에서 추천 이유 보기→과제 계약 확인→지원 실행 링크→뒤로 복귀→이번 수행 결과 확인의 여정을 개인정보 없는 fixture로 검증한다.",
+          "전체 지도의 5개 렌즈와 검색/필터로 54개 라인 모두에 도달하고, 추천을 해제해 다른 영역을 선택할 수 있다.",
+          "A 외 노드에는 능력 점수·숙달·목표율을 표시하지 않으며, direct/inferred/pending 관계는 텍스트와 시각 양쪽에서 구분된다.",
+          "기록 없음·근거 부족·조회 실패·실행 미지원·재확인 소진 상태마다 설명과 다음 행동이 다르고 사용할 수 없는 CTA가 활성화되지 않는다.",
+          "마우스 없이 렌즈 선택·항목 선택·상세 열기·실행 링크·닫기·복귀가 가능하고 대화상자를 닫으면 시작 요소로 초점이 돌아간다.",
+          "UI 기능 통과 결과와 실제 학습자 이해도·학습 효과 미검증 상태를 별도 보고한다."
+        ],
+        "default_ui_checks_if_no_explicit_list": [],
+        "requirements": "Original UI checks move to separate live acceptance, not PASS or deletion. Functional requirements, known objective defects, authorization/data-safety tests and HIGH independent review remain mandatory for code completion. No new Auth/DB execution granted.",
+        "original_impact_evidence_required": [
+          "전수 정의 감사표의 총계가 축 6·라인 54·과제 182와 일치하고, 축/트랙 없는 라인 0·과제 없는 라인 0·고아 과제 묶음 0·필수 필드 누락 0을 유지한다. 중복 제목 6종은 화면에서 대상 맥락으로 구분된다.",
+          "기본 지도에서 목표·확인된 근거·아직 모르는 것·오늘 한 가지가 첫 화면에 구분되고, 추천 카드가 추천 이유·근거 수준·관측량·실행 가능한 CTA 또는 준비 중 사유를 표시한다.",
+          "전체 지도는 기본 상태에서 54개 라인을 동시에 의사결정 대상으로 제시하지 않고 5개 질문형 렌즈와 선택 요약을 먼저 제공한다. 검색·역할·근거 상태·트랙 필터로 모든 54개 라인에 도달할 수 있다.",
+          "각 렌즈는 역할별 상태 언어를 사용한다. A 외 노드에 목표율·달성률·숙달 표현이 없고, B/C/D/I/J가 능력 또는 순차 단계처럼 표시되지 않는다.",
+          "능력 하나를 선택하면 연결된 측정 정보·문항 특성·행동/방법·실전 조건이 같은 맥락 패널에 나타나고, 연결의 direct/inferred/pending 구분과 출처가 상세에서 확인된다.",
+          "과제 카드는 목적·재료·방법·시간 또는 주기·산출물·이번 수행 완료 기준·재확인 경로·현재 가능한 CTA를 표시한다. 실행 href가 없으면 ‘준비 중/기록용/외부 수행’ 등 실제 상태와 복귀 행동을 표시하고 가짜 시작 CTA를 만들지 않는다.",
+          "동일 model/settings 입력에서 learnerPath의 steps/focus/evidence/coreSummary/routeAction, FocusStep CTA target, StepSheet와 전체 지도의 SkillView 상태가 구현 전후 동일하다.",
+          "findAttempts undefined·빈 배열과 unverified/verified/still_needed/resolved/expired, 기록 없음·근거 부족·조회 실패·재확인 문항 소진이 서로 다른 문구와 행동을 유지한다.",
+          "활동 체크·Practice 제출·직접 확인 결과·REPAIR·TRANSFER·CHECK·새 시험 재평가를 별도 라벨로 표시하고, 체크만으로 능력 상태나 다음 단계가 열린 것으로 표시하지 않는다.",
+          "기존 core/axis-routing/vnext-alignment/learner-path/skill-diagnosis/skill-prescription 회귀와 TypeScript 검사를 d5fea7ec7 기반에서 실행해 명령·commit·pass/fail/skip을 기록하며 fail=0, skip=0이다.",
+          "실제 학습자 효과는 UI 기능 검증과 분리해 미검증으로 표시하고, 동의·별도 승인 없이는 효과를 측정하거나 입증했다고 쓰지 않는다."
+        ]
+      },
+      "changed_impact_evidence_indices": [
+        9
+      ]
+    },
+    {
+      "task_id": "T-0022",
+      "owner_id": "release-quality",
+      "status_precondition": "REVIEW",
+      "task_snapshot_sha256": "934b709ba3e0cebde7da571e423067839b7992a87447a17e674c5edf9ec8912a",
+      "kind": "ORDINARY_CODE_COMPLETION",
+      "before": {
+        "acceptance": [
+          "전량749쌍의 유형 결손을 복구하고 실제 공개 골격의 유형과 일치",
+          "실제 정본에서 partner 유형/공개 projection 회귀 및 누락/충돌 metadata build 가드",
+          "기존 쌍 본문/독립 검수/content binding/749쌍110원리/공개 보류 보존",
+          "검증 결과와 실제 화면 미검증·남은 M5 항목 문서/PR 기록"
+        ],
+        "ui_gate": null,
+        "ui_acceptance": null,
+        "impact.out_of_scope": [
+          "DB 변경",
+          "공개 보류 해제",
+          "교육 효과 판정",
+          "강의/메뉴/학평 확대",
+          "main 병합"
+        ]
+      },
+      "after": {
+        "acceptance": [
+          "전량749쌍의 유형 결손을 복구하고 실제 공개 골격의 유형과 일치",
+          "실제 정본에서 partner 유형/공개 projection 회귀 및 누락/충돌 metadata build 가드",
+          "기존 쌍 본문/독립 검수/content binding/749쌍110원리/공개 보류 보존",
+          "변경 소스 리뷰·관련 자동 테스트·필요한 범위 타입/lint 결과를 검증 commit과 함께 기존 공식 제출 및 로컬 main 통합 근거로 기록한다. 실제 화면 미검증·남은 M5 항목은 별도 미완료로 보존하며 새 PR·push·원격 CI를 요구하지 않는다."
+        ],
+        "ui_gate": null,
+        "ui_acceptance": null,
+        "impact.out_of_scope": [
+          "DB 변경",
+          "공개 보류 해제",
+          "교육 효과 판정",
+          "강의/메뉴/학평 확대",
+          "Owner의 직접 main 병합(기존 단일 writer의 별도 유효 권한에 따른 공식 로컬 통합만 허용)"
+        ]
+      },
+      "changed_acceptance_indices": [
+        3
+      ],
+      "separate_live_acceptance": null,
+      "integration_actor_constraint": "This supplements the original blanket exclusion only for the existing authorized single writer; it grants no producer/main-writer identity, lock, execution or integration privilege."
+    },
+    {
+      "task_id": "T-0047",
+      "owner_id": "admin-restructure-20261019",
+      "status_precondition": "REVIEW",
+      "task_snapshot_sha256": "35642f1b6f3ce2c71ac83b1187f661c947fcfa842754929fba2f0b72bf49448b",
+      "kind": "ORDINARY_CODE_COMPLETION",
+      "before": {
+        "acceptance": [
+          "7개 영역과 모든 관리자 페이지의 도달성",
+          "도서 수집·제작 흐름과 도움말 정합",
+          "권한·발행 정책 보존 및 관련 검사 통과"
+        ],
+        "ui_gate": true,
+        "ui_acceptance": [],
+        "impact.evidence_required": [
+          "라우트 전수 매핑 회귀",
+          "관련 테스트·타입·lint·빌드 및 PC 화면 증거"
+        ]
+      },
+      "after": {
+        "acceptance": [
+          "7개 영역과 모든 관리자 페이지의 도달성",
+          "도서 수집·제작 흐름과 도움말 정합",
+          "권한·발행 정책 보존 및 관련 검사 통과"
+        ],
+        "ui_gate": false,
+        "ui_acceptance": [],
+        "impact.evidence_required": [
+          "라우트 전수 매핑 회귀",
+          "변경 소스 리뷰·관련 자동 테스트·필요한 범위 타입/lint. 기존 build/PC 화면 검증 의무는 별도 LIVE_UNVERIFIED로 보존하며 권한·발행 검사는 유지한다."
+        ]
+      },
+      "changed_acceptance_indices": [],
+      "separate_live_acceptance": {
+        "status": "LIVE_UNVERIFIED",
+        "original_ui_gate": true,
+        "ui_acceptance": [],
+        "default_ui_checks_if_no_explicit_list": [
+          "render",
+          "layout_pc",
+          "readability_hierarchy",
+          "design_system",
+          "journey_interaction",
+          "states",
+          "accessibility",
+          "navigation_progress",
+          "visual_regression",
+          "design_acceptance"
+        ],
+        "requirements": "Original UI checks move to separate live acceptance, not PASS or deletion. Functional requirements, known objective defects, authorization/data-safety tests and HIGH independent review remain mandatory for code completion. No new Auth/DB execution granted.",
+        "original_impact_evidence_required": [
+          "라우트 전수 매핑 회귀",
+          "관련 테스트·타입·lint·빌드 및 PC 화면 증거"
+        ]
+      },
+      "changed_impact_evidence_indices": [
+        1
+      ]
+    },
+    {
+      "task_id": "T-0049",
+      "owner_id": "admin-restructure-20261019",
+      "status_precondition": "REVIEW",
+      "task_snapshot_sha256": "1f6e1defdf7eca3100a42f716fe309d9b4734ce5e39ab89c37b157b6cb73c8f0",
+      "kind": "ORDINARY_CODE_COMPLETION",
+      "before": {
+        "acceptance": [
+          "v1 보존 및 7/22 구조 적용, 89개 기존 경로·필터·상세·도움말 유지",
+          "Factory 정본 지원 범위 확인과 전 단계 조회 범위 표시, 가짜 주문 결속·진척 제거",
+          "기출 출제 사고·근거·원리·제품 적용 연결 및 관리자 개인 이력 분리",
+          "원천별 진단·학습자 이동과 학습지도 지원·Gap 명시, 인물 오결속 금지",
+          "대표 콘텐츠·어휘·홈 작업 진입·실행/복구 표시와 영향 액션 권한 확인",
+          "위험 기반 회귀·PC 브라우저·타입/lint/빌드 검증 및 결정/Gap/증거 문서, 기능 단위 커밋·push"
+        ],
+        "ui_gate": true,
+        "ui_acceptance": [],
+        "impact.evidence_required": [
+          "7/22 경로·조회/권한 계약 회귀",
+          "변경 업무 PC 검증과 Gap 기록"
+        ],
+        "impact.out_of_scope": [
+          "DB 변경·데이터 삭제",
+          "공통 실행 큐·새 주문 DB",
+          "없는 관리자 학습지도 신설",
+          "main 병합"
+        ]
+      },
+      "after": {
+        "acceptance": [
+          "v1 보존 및 7/22 구조 적용, 89개 기존 경로·필터·상세·도움말 유지",
+          "Factory 정본 지원 범위 확인과 전 단계 조회 범위 표시, 가짜 주문 결속·진척 제거",
+          "기출 출제 사고·근거·원리·제품 적용 연결 및 관리자 개인 이력 분리",
+          "원천별 진단·학습자 이동과 학습지도 지원·Gap 명시, 인물 오결속 금지",
+          "대표 콘텐츠·어휘·홈 작업 진입·실행/복구 표시와 영향 액션 권한 확인",
+          "변경 소스 리뷰·관련 자동 회귀·필요한 영향 범위 타입/lint를 통과하고 기존 결정/Gap/증거에 검증 commit·로컬 main 통합을 기록한다. 전체 build·반복 PC 브라우저·push를 일반 코드 종료 조건으로 요구하지 않는다. 기준 0~4와 권한·오결속·데이터 안전성의 관련 검사 및 HIGH 필수 독립 수용은 유지하며 실제 계정/앱 UI 검증은 별도 LIVE_UNVERIFIED로 보존한다."
+        ],
+        "ui_gate": false,
+        "ui_acceptance": [],
+        "impact.evidence_required": [
+          "7/22 경로·조회/권한 계약 회귀",
+          "변경 업무 코드 리뷰·관련 계약 테스트와 Gap 기록. 기존 PC 검증은 별도 LIVE_UNVERIFIED로 보존하며 조회/권한 정합 검사는 유지한다."
+        ],
+        "impact.out_of_scope": [
+          "DB 변경·데이터 삭제",
+          "공통 실행 큐·새 주문 DB",
+          "없는 관리자 학습지도 신설",
+          "Owner의 직접 main 병합(기존 단일 writer의 별도 유효 권한에 따른 공식 로컬 통합만 허용)"
+        ]
+      },
+      "changed_acceptance_indices": [
+        5
+      ],
+      "separate_live_acceptance": {
+        "status": "LIVE_UNVERIFIED",
+        "original_ui_gate": true,
+        "ui_acceptance": [],
+        "default_ui_checks_if_no_explicit_list": [
+          "render",
+          "layout_pc",
+          "readability_hierarchy",
+          "design_system",
+          "journey_interaction",
+          "states",
+          "accessibility",
+          "navigation_progress",
+          "visual_regression",
+          "design_acceptance"
+        ],
+        "requirements": "Original UI checks move to separate live acceptance, not PASS or deletion. Functional requirements, known objective defects, authorization/data-safety tests and HIGH independent review remain mandatory for code completion. No new Auth/DB execution granted.",
+        "original_impact_evidence_required": [
+          "7/22 경로·조회/권한 계약 회귀",
+          "변경 업무 PC 검증과 Gap 기록"
+        ]
+      },
+      "changed_impact_evidence_indices": [
+        1
+      ],
+      "integration_actor_constraint": "This supplements the original blanket exclusion only for the existing authorized single writer; it grants no producer/main-writer identity, lock, execution or integration privilege."
+    }
+  ],
+  "approval_scope": {
+    "user_approved_dl_required": true,
+    "DL_0309_is_not_authority": true,
+    "actual_contracts_changed": 0,
+    "completion_or_execution_granted": false,
+    "proposed_exclusions": [
+      "T-0001",
+      "T-0021",
+      "T-0023",
+      "T-0033",
+      "T-0034",
+      "T-0036",
+      "T-0046",
+      "T-0048",
+      "T-0053",
+      "T-0292"
+    ],
+    "already_terminal_preserved": [
+      "T-0024",
+      "T-0064",
+      "T-0167",
+      "T-0179",
+      "T-0180",
+      "T-0181",
+      "T-0182",
+      "T-0183",
+      "T-0185"
+    ],
+    "preserve": [
+      "All original history/evidence/review/approval/run/verified_commit/owner/worktree/paths/user_goal/design_version",
+      "Completed482 untouched",
+      "FAIL/HOLD/UNKNOWN/NOT_RUN/skip and consumed approvals",
+      "T0051 REVIEW/run5/DL0300 HOLD; T0005 additional QA hold",
+      "T0020 Claude-only/exact session ACK/v6.2-v9 boundaries/no54 simultaneous decisions; completed T0529 carve-out",
+      "HIGH independent acceptance; DB/Auth/RLS/rights/deletion/publication controls"
+    ],
+    "excludes": [
+      "Product or live QA execution",
+      "DB/Auth/rights/deletion/deploy/remote Git/cost",
+      "Automatic CODE_DONE/COMPLETED/LIVE_VERIFIED",
+      "DL0309 or unrelated historical approval reuse"
+    ]
+  },
+  "official_application_constraints": {
+    "current_set_acceptance": "lib/tasks.mjs:setAcceptance requires READY/current owner/user APPROVED DL; cannot update ui_gate/ui_acceptance.",
+    "unsupported_changes": "19 REVIEW contract targets and three overlapping UI-gate separations have no supported current CLI amendment route. No forced state rollback, direct queue JSON edit, evidence reset or weak approval-path bypass.",
+    "minimal_supported_route_required": "After approval of this exact package, apply only via an official history-preserving amendment path supporting these states/fields. Until supported, remain PENDING. Any necessary minimal extension of existing VFC requires scoped regression and independent review before migration; no new management system.",
+    "application_validation": [
+      "Exact package/user APPROVED DL binding and before-contract equality; stop each drifting item",
+      "Change only listed fields/indices; retain previous complete contract in history",
+      "Preserve state/owner/evidence/approval/verified_commit/all completed tasks",
+      "Archive three original UI contracts without marking them PASS; retain separate LIVE_UNVERIFIED acceptance in existing ledger",
+      "Record actual changed count; task completion requires its own source/review/test evidence",
+      "Synchronize only the listed impact.evidence_required/out_of_scope entries; preserve other impact fields. Archive previous impact in contract history. No producer main-write authorization is granted."
+    ],
+    "user_goal_boundary": "T0020 original UG-c8315ad8-0002 v9 approved design/hash/history remains immutable. This exact user-approved supplemental code-closure exception, if granted, affects only criterion9 verification method and code-versus-live UI gate. Functional v9 criteria, Claude-only ACK and separate goal-level/live acceptance remain. Do not declare all v9 or user-goal acceptance satisfied by task closure. If the official goal consistency check cannot support this explicit supplement, block T0020 only."
+  },
+  "code_done_assessment": {
+    "newly_established": [],
+    "reason": "No additional task has complete source/review/test binding sufficient to newly establish CODE_DONE for its scope. Historical limited acceptance candidates are not fresh execution or full contract completion.",
+    "existing_completed_example": "T0192 CODE_DONE/INTEGRATED remains valid; outside48, no rerun."
+  },
+  "evidence_notes": [
+    "Read TASK_QUEUE contracts/evidence/history, declared artifacts and historical Git blobs only; no live QA/Auth/DB/remote actions.",
+    "T0029-37 raw hash mismatches match after CRLF-to-LF; preserve originals, do not allege corruption.",
+    "T0039-44 evidence commits are ancestors of currentmain; ancestry is not substitute for missing final acceptance evidence."
+  ]
+}
