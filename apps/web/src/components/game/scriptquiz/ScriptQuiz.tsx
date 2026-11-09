@@ -321,11 +321,11 @@ function ScriptQuizSession({ showKorean = false, textId, session: sessionProp, p
     let res: ScriptQuizGrade
     try {
       res = await gradeScriptQuizAnswer(session.source, q.id, idx)
-    } catch (e) {
+    } catch {
       if (!permitted(generation) || attempt !== gradeAttempt.current) return
       grading.current = false
       // 채점 실패를 오답으로 번역하지 않는다 — 다시 고를 수 있는 상태로 되돌린다.
-      setGradeError(e instanceof Error ? e.message : '연결이 끊겼어요.')
+      setGradeError('지금은 채점할 수 없어요. 다시 시도해 주세요.')
       setSelectedIdx(null)
       setAnswerState('idle')
       return
