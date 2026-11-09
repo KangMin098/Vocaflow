@@ -10,6 +10,7 @@ export interface RecordingResult {
 }
 
 let mediaStream: MediaStream | null = null
+let micRequest: Promise<MediaStream> | null = null
 let micGeneration = 0
 let audioCtx: AudioContext | null = null
 
@@ -25,22 +26,32 @@ function getAudioContext(): AudioContext {
 
 export async function requestMicAccess(): Promise<MediaStream> {
   if (mediaStream && mediaStream.active) return mediaStream
+  if (micRequest) return micRequest
   const generation = micGeneration
-  const stream = await navigator.mediaDevices.getUserMedia({
+  // 동시에 눌러도 권한 요청 하나를 공유해, 덮어쓰여 해제하지 못하는 스트림을 만들지 않는다.
+  const request = navigator.mediaDevices.getUserMedia({
     audio: {
       echoCancellation: true,
       noiseSuppression: true,
       autoGainControl: true,
     },
+  }).then((stream) => {
+    // 권한 창이 열린 동안 화면을 떠났다면 늦게 허용된 마이크도 즉시 해제한다.
+    // 이전 방문의 요청이 새 방문의 스트림을 덮어쓰거나 녹음을 시작하지 못하게 한다.
+    if (generation !== micGeneration) {
+      stream.getTracks().forEach((track) => track.stop())
+      throw new DOMException('Microphone request cancelled', 'AbortError')
+    }
+    mediaStream = stream
+    return stream
   })
-  // 권한 창이 열린 동안 화면을 떠났다면 늦게 허용된 마이크도 즉시 해제한다.
-  // 이전 방문의 요청이 새 방문의 스트림을 덮어쓰거나 녹음을 시작하지 못하게 한다.
-  if (generation !== micGeneration) {
-    stream.getTracks().forEach((track) => track.stop())
-    throw new DOMException('Microphone request cancelled', 'AbortError')
+  micRequest = request
+  try {
+    return await request
+  } finally {
+    // 이전 요청의 완료가 새 방문에서 대기 중인 요청을 지우면 안 된다.
+    if (micRequest === request) micRequest = null
   }
-  mediaStream = stream
-  return stream
 }
 
 export function hasMicPermission(): boolean {
@@ -49,6 +60,7 @@ export function hasMicPermission(): boolean {
 
 export function releaseMic(): void {
   micGeneration += 1
+  micRequest = null
   if (mediaStream) {
     mediaStream.getTracks().forEach((t) => t.stop())
     mediaStream = null

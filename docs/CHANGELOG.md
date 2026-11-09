@@ -1,4 +1,5 @@
 # CHANGELOG
+- fix(echo): 동시에 누른 마이크 권한 요청을 하나로 합쳐 스트림 유출을 막고, 이전 요청 완료가 새 방문의 대기 요청을 지우지 않도록 한다.
 - fix(practice): 기존 기사 제출과 영수증 미설치 대체 경로의 통신 오류를 저장 여부 미확인으로 처리해 같은 답의 재제출을 권하지 않는다.
 - fix(echo): 화면 이탈 뒤 늦게 허용된 마이크를 즉시 해제하고, 이전 요청이 새 방문의 마이크를 덮어쓰지 않도록 한다.
 - chore(dev): close ordinary code work with scoped source review/tests; separate live/release acceptance, preserve legacy task approvals, and stop automatic browser gates for new unprotected code contracts.
