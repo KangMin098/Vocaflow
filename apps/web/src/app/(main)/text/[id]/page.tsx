@@ -64,6 +64,9 @@ const MODE_STATUS: Record<ModeKey, ModeStatus> = {
   quiz: 'pending',
 }
 
+// DB v_user_book_progress.done_chapters 와 같은 완료 집합(20260508120000_lcp_v2) — 'conquered' 를 빼면 정복한 챕터가 진척률에서 사라진다
+const DONE_CHAPTER_STATUSES: ReadonlySet<string> = new Set(['completed', 'conquered', 'extracted'])
+
 interface PageProps {
   params: { id: string }
 }
@@ -84,7 +87,7 @@ export default function WorkspacePage({ params }: PageProps) {
     // 실 데이터 기반 진척률: chapter list 에서 completed 비율
     let progressPercent = 0
     if (ctx.chapters.length > 0) {
-      const completed = ctx.chapters.filter((c) => c.status === 'completed').length
+      const completed = ctx.chapters.filter((c) => DONE_CHAPTER_STATUSES.has(c.status)).length
       const current = ctx.chapters.findIndex((c) => c.textId === ctx.textId)
       // completed + 현재 chapter 의 0.5 기여 (in_progress 일 때만)
       const inProgressBoost =
