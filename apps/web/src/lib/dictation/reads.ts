@@ -25,12 +25,22 @@ import type { SupabaseClient } from '@supabase/supabase-js'
  * 이어하기로 내놓으면 허브가 자기 손으로 막다른 화면을 만든다.
  */
 export async function fetchResumableSessionId(client: SupabaseClient): Promise<string | null> {
+  const r = await readResumableSessionId(client)
+  return r.ok ? r.value : null
+}
+
+/**
+ * 엄격판(허브용) — 조회 오류 · 배열 아님 · 예외 = `ok: false`. 확인된 「미완주 세션 없음」만 `value: null` 이다.
+ * 관대한 판이 오류를 null 로 접으면 허브가 「이어할 것 없음」으로 그려 학습자가 새 세션을 또 만든다(T-0443 과 같은 결).
+ * 비로그인은 실패가 아니라 확인된 없음이다.
+ */
+export async function readResumableSessionId(client: SupabaseClient): Promise<StrictRead<string | null>> {
   try {
     const {
       data: { user },
     } = await client.auth.getUser()
-    if (!user) return null
-    const { data } = await client
+    if (!user) return { ok: true, value: null }
+    const { data, error } = await client
       .from('dictation_sessions')
       .select('id')
       .eq('user_id', user.id)
@@ -38,9 +48,10 @@ export async function fetchResumableSessionId(client: SupabaseClient): Promise<s
       .not('items', 'is', null)
       .order('started_at', { ascending: false })
       .limit(1)
-    return ((data ?? []) as Array<{ id: string }>)[0]?.id ?? null
+    if (error || !Array.isArray(data)) return { ok: false }
+    return { ok: true, value: (data as Array<{ id: string }>)[0]?.id ?? null }
   } catch {
-    return null
+    return { ok: false }
   }
 }
 
