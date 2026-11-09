@@ -27,6 +27,39 @@ interface VocabInfo {
   cefr_level?: string
   v_level?: number
   example_en?: string
+  /** lookup_word_meaning 매칭 경로 — direct · inflection … · suggestion(다른 낱말 추정) · proper_noun · invalid */
+  match_via?: string
+}
+
+/** 단어장에 담을 확정 항목 — 사전이 **이 낱말**을 찾았고 뜻이 있을 때만. */
+export interface ComicVocabSaveTarget {
+  word: string
+  meaning: string
+  pos: string | null
+  cefrLevel: string | null
+  exampleSentence: string | null
+}
+
+/**
+ * 컷의 낱말 → 단어장 저장 항목. null 이면 담지 않는다(단추 비활성).
+ * - 조회 전 · 실패 · 없음(found ≠ true) · 뜻 없음 → null: 빈 뜻의 낱말을 「추가됨」으로 기록하지 않는다.
+ * - suggestion(다른 낱말 추정) · proper_noun → null: 다른 낱말의 뜻을 이 낱말 아래 저장하지 않는다(story save-word 와 같은 경계).
+ * - 저장 표제어는 사전 원형(resolved_word) — 굴절형마다 따로 쌓이지 않는다(UNIQUE user_id·word).
+ */
+export function comicVocabSaveTarget(surface: string, info: VocabInfo | null | undefined): ComicVocabSaveTarget | null {
+  if (!info || info.found !== true) return null
+  if (info.match_via === 'suggestion' || info.match_via === 'proper_noun' || info.match_via === 'invalid') return null
+  const meaning = typeof info.meaning_ko === 'string' ? info.meaning_ko.trim() : ''
+  if (!meaning) return null
+  const word = (typeof info.resolved_word === 'string' && info.resolved_word.trim() ? info.resolved_word : surface).trim().toLowerCase()
+  if (!word) return null
+  return {
+    word,
+    meaning,
+    pos: typeof info.pos === 'string' && info.pos.trim() ? info.pos : null,
+    cefrLevel: typeof info.cefr_level === 'string' && info.cefr_level.trim() ? info.cefr_level : null,
+    exampleSentence: typeof info.example_en === 'string' && info.example_en.trim() ? info.example_en : null,
+  }
 }
 
 export interface ComicBubble {
@@ -104,7 +137,8 @@ export function ComicReader({ textId, bookTitle, pages, libraryBookId = null, in
   const [coach, setCoach] = useState(false)
   const [vocabInfo, setVocabInfo] = useState<VocabInfo | null>(null)
   const [vocabBusy, setVocabBusy] = useState(false)
-  const [added, setAdded] = useState<'idle' | 'adding' | 'done' | 'exists'>('idle')
+  // error = 저장 실패를 사실대로(조용히 idle 로 되돌리지 않는다 · 같은 단추로 다시 시도)
+  const [added, setAdded] = useState<'idle' | 'adding' | 'done' | 'exists' | 'error'>('idle')
   const [recalled, setRecalled] = useState<Set<string>>(new Set()) // 세션 회상 성공(자기효능감)
   // 읽는 방식 기본값 = 구성 방식(웹툰/만화-스크롤 → 세로 스크롤, 그 외 → 페이지 넘김). 저장된 사용자 선택이 우선(아래 effect).
   const [view, setView] = useState<'page' | 'scroll'>(() => defaultReaderMode(format))
@@ -240,15 +274,23 @@ export function ComicReader({ textId, bookTitle, pages, libraryBookId = null, in
     return () => { alive = false }
   }, [vocab])
 
+  // 담을 수 있는 확정 항목(없으면 단추 비활성 · 뜻도 이 낱말의 것으로 보이지 않는다)
+  const saveTarget = vocab && !vocabBusy ? comicVocabSaveTarget(vocab, vocabInfo) : null
+
   const addToVault = async () => {
-    if (!vocab || added === 'adding') return
+    if (!vocab || !saveTarget || added === 'adding' || added === 'done' || added === 'exists') return
     setAdded('adding')
-    const res = await addWordToVault({
-      word: vocab, meaning: vocabInfo?.meaning_ko ?? null, pronunciation: null,
-      pos: vocabInfo?.pos ?? null, cefrLevel: vocabInfo?.cefr_level ?? null,
-      exampleSentence: vocabInfo?.example_en ?? null, textId,
-    })
-    setAdded(res.ok ? (res.alreadyExists ? 'exists' : 'done') : 'idle')
+    let res: Awaited<ReturnType<typeof addWordToVault>>
+    try {
+      res = await addWordToVault({
+        word: saveTarget.word, meaning: saveTarget.meaning, pronunciation: null,
+        pos: saveTarget.pos, cefrLevel: saveTarget.cefrLevel,
+        exampleSentence: saveTarget.exampleSentence, textId,
+      })
+    } catch {
+      res = { ok: false, error: 'network' }
+    }
+    setAdded(res.ok ? (res.alreadyExists ? 'exists' : 'done') : 'error')
   }
 
   // 스크롤 모드: 현재 컷 추적(IntersectionObserver) + 스크롤 시 크롬 숨김
@@ -522,11 +564,11 @@ export function ComicReader({ textId, bookTitle, pages, libraryBookId = null, in
             </div>
             {vocabBusy ? (
               <p className="mt-3 inline-flex items-center gap-2 font-body text-[13px] text-[var(--t2)]"><Loader2 size={13} className="animate-spin" /> 뜻을 불러오는 중…</p>
-            ) : vocabInfo?.meaning_ko ? (
+            ) : saveTarget ? (
               <>
-                <p className="mt-2 font-body text-[15px] font-[600] leading-snug text-[var(--t1)]">{vocabInfo.meaning_ko}</p>
-                {vocabInfo.example_en && (
-                  <p className="mt-2 border-l-[3px] border-[var(--active)] pl-3 font-serif text-[13px] italic leading-relaxed text-[var(--t2)]">{vocabInfo.example_en}</p>
+                <p className="mt-2 font-body text-[15px] font-[600] leading-snug text-[var(--t1)]">{saveTarget.meaning}</p>
+                {saveTarget.exampleSentence && (
+                  <p className="mt-2 border-l-[3px] border-[var(--active)] pl-3 font-serif text-[13px] italic leading-relaxed text-[var(--t2)]">{saveTarget.exampleSentence}</p>
                 )}
               </>
             ) : (
@@ -538,12 +580,17 @@ export function ComicReader({ textId, bookTitle, pages, libraryBookId = null, in
                 <Link href={`/wordvault/browse?q=${encodeURIComponent(vocab)}`} className="inline-flex min-h-11 items-center gap-2 rounded-[var(--r-full)] border border-[var(--bd)] px-3 py-2 font-display text-[13px] font-[600] text-[var(--t2)] transition-colors hover:border-[var(--active)] hover:text-[var(--t1)]">
                   <BookOpen size={13} aria-hidden /> 단어장
                 </Link>
-                <button type="button" onClick={addToVault} disabled={added === 'adding' || added === 'done' || added === 'exists'} className="inline-flex min-h-11 items-center gap-2 rounded-[var(--r-full)] px-4 py-2 font-display text-[13px] font-[700] disabled:opacity-70" style={{ background: 'var(--active)', color: ON_GOLD }}>
+                <button type="button" onClick={addToVault} disabled={!saveTarget || added === 'adding' || added === 'done' || added === 'exists'} className="inline-flex min-h-11 items-center gap-2 rounded-[var(--r-full)] px-4 py-2 font-display text-[13px] font-[700] disabled:opacity-70" style={{ background: 'var(--active)', color: ON_GOLD }}>
                   {added === 'adding' ? <Loader2 size={13} className="animate-spin" /> : added === 'done' || added === 'exists' ? <Check size={14} /> : <Plus size={14} />}
-                  {added === 'done' ? '추가됨' : added === 'exists' ? '이미 있음' : '단어장 추가'}
+                  {added === 'done' ? '추가됨' : added === 'exists' ? '이미 있음' : added === 'error' ? '다시 시도' : '단어장 추가'}
                 </button>
               </div>
             </div>
+            {added === 'error' && (
+              <p role="status" data-comic-vocab-save-error className="mt-2 break-keep font-body text-[12px] text-[var(--error)]">
+                단어장에 담지 못했어요 — 다시 시도해 주세요.
+              </p>
+            )}
           </div>
         </div>
       )}

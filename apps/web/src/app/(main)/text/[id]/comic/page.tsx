@@ -54,14 +54,61 @@ function ComicEmpty({ textId, message }: { textId: string; message: string }) {
   )
 }
 
+/** 글 행을 읽지 못했을 때 — 글이 없다고 말하지 않는다. 같은 주소 다시 열기(자동 재시도 없음) · 본문으로. */
+function ComicReadFailure({ textId }: { textId: string }) {
+  const href = `/text/${encodeURIComponent(textId)}`
+  return (
+    <div className="mx-auto max-w-[860px] px-4">
+      <section
+        role="alert"
+        data-testid="comic-text-unavailable"
+        className="mt-6 flex flex-col items-center gap-4 rounded-[var(--r-lg)] border border-[var(--bd)] bg-[var(--bg2)] px-6 py-16 text-center"
+      >
+        <BookImage size={26} className="text-[var(--t2)]" aria-hidden />
+        <div>
+          <p className="break-keep font-display text-[16px] font-[800] text-[var(--t1)]">만화를 지금 불러오지 못했어요</p>
+          <p className="mt-1 break-keep font-body text-[13px] text-[var(--t2)]">
+            이 글이 없어진 것은 아니에요. 잠시 뒤 다시 열어 보거나 본문으로 돌아가세요.
+          </p>
+        </div>
+        <div className="flex flex-wrap items-center justify-center gap-2">
+          <a
+            href={`${href}/comic`}
+            data-testid="comic-text-reopen"
+            className="inline-flex min-h-11 items-center rounded-[var(--r-full)] bg-[var(--p)] px-4 font-display text-[13px] font-[600] text-[var(--on-p)] no-underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--p)]"
+          >
+            다시 열기
+          </a>
+          <a
+            href={`${href}?mode=read`}
+            className="inline-flex min-h-11 items-center gap-2 rounded-[var(--r-full)] border border-[var(--bd)] bg-[var(--bg)] px-4 font-display text-[13px] font-[600] text-[var(--t1)] no-underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--p)]"
+          >
+            <ArrowLeft size={14} aria-hidden /> 본문으로
+          </a>
+        </div>
+      </section>
+    </div>
+  )
+}
+
 export default async function ComicModePage({ params }: PageProps) {
   const client = (await createClient()) as unknown as SupabaseClient
 
-  const { data: text } = await client
-    .from('texts')
-    .select('id, title, chapter_title, chapter_idx, library_book_id')
-    .eq('id', params.id)
-    .maybeSingle()
+  // 읽기 오류 · 거부는 「없는 글」이 아니다(T-0411 과 같은 경계) — 404 대신 읽기 실패 화면을 그리고
+  //   만화 RPC · 진도 조회로 넘어가지 않는다. 행 없음(삭제 · 남의 글)만 404.
+  let textData: unknown = null
+  try {
+    const { data, error } = await client
+      .from('texts')
+      .select('id, title, chapter_title, chapter_idx, library_book_id')
+      .eq('id', params.id)
+      .maybeSingle()
+    if (error) return <ComicReadFailure textId={params.id} />
+    textData = data
+  } catch {
+    return <ComicReadFailure textId={params.id} />
+  }
+  const text = textData
 
   if (!text) notFound()
 
