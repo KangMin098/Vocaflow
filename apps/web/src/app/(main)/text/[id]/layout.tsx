@@ -156,6 +156,8 @@ export default async function TextWorkspaceLayout({ children, params }: LayoutPr
   // 도서 · 형제 챕터 읽기 실패 — 본문은 읽혔으니 그대로 보이고, 도서 정보만 못 불러왔다고 알린다.
   //   예전에는 오류를 버려 챕터 목록 · 이전/다음 장 · 저자 · 낭독이 말없이 사라졌다(독립 글처럼 보였다).
   let bookContextUnavailable = false;
+  // 글(article) 정보(보이스 · 단어장 · 출처) 읽기 실패 — 같은 결, 문구만 글에 맞춘다.
+  let articleContextUnavailable = false;
 
   if (text?.library_book_id && text.chapter_idx != null) {
     type Res = { data: unknown; error: unknown };
@@ -345,39 +347,55 @@ export default async function TextWorkspaceLayout({ children, params }: LayoutPr
   // 4.7. v06.51 — direct-script(글) 보이스 + 단어장 (book context 없는 article 파생 텍스트).
   //   texts.source_url = 'article:{uuid}' 마커 → library_articles.audio_url(보이스) + 글 단어장(pill).
   //   책의 librivox chapterAudio / chapter word set 경로에 대응 (글=단일 섹션).
+  //   조회 오류 · 거부는 「글 정보 없음(보이스 · 단어장 · 출처 없음)」이 아니다 — 도서 경로와 같이 본문은 그대로 두고
+  //   「글 정보를 불러오지 못했어요 · 다시 열기」(role=status)로 알린다. 자동 재시도 없음. 원문은 콘솔에만.
+  const articleReadFailed = (what: string, err: unknown) => {
+    console.error(`[text/[id]/layout] article ${what} failed:`, err instanceof Error ? err.message : (err as { message?: string })?.message ?? err);
+    articleContextUnavailable = true;
+  };
   if (text && !text.library_book_id && !text.user_book_group_id) {
-    const { data: srcRow } = await client
-      .from('texts')
-      .select('source_url')
-      .eq('id', text.id)
-      .maybeSingle();
+    let srcRow: unknown = null;
+    try {
+      const res = await client.from('texts').select('source_url').eq('id', text.id).maybeSingle();
+      if (res.error) articleReadFailed('marker', res.error);
+      else srcRow = res.data;
+    } catch (err) {
+      articleReadFailed('marker', err);
+    }
     const marker = (srcRow as { source_url: string | null } | null)?.source_url ?? '';
     const m = marker.match(/^article:([0-9a-fA-F-]{36})$/);
     if (m) {
       const articleId = m[1];
-      const [{ data: artRow }, { data: setRow }, practiceRes] = await Promise.all([
-        client
-          .from('library_articles')
-          .select('audio_url, title, source_url')
-          .eq('id', articleId)
-          .maybeSingle(),
-        client
-          .from('shared_word_sets')
-          .select('id, title')
-          .eq('is_published', true)
-          .eq('category', 'library_article')
-          .eq('curation_query->>article_id', articleId)
-          .maybeSingle(),
-        // R0 — 검수한 발췌 연습이 있는가(정답 없는 조회 함수 · 읽기만). 실패는 「없음」 이 아니다 — 세 상태로 나눈다(T-0204)
-        client.rpc('article_practice_items', { p_article_id: articleId }),
-      ]);
-      articlePractice = classifyPracticeLookup(articleId, practiceRes);
-      if (articlePractice.state === 'available') articlePracticeHref = articlePractice.href;
-      const art = artRow as {
-        audio_url: string | null;
-        title: string | null;
-        source_url: string | null;
-      } | null;
+      type ArtRow = { audio_url: string | null; title: string | null; source_url: string | null };
+      type SetRow = { id: string; title: string };
+      let art: ArtRow | null = null;
+      let set: SetRow | null = null;
+      try {
+        const [artRes, setRes, practiceRes] = await Promise.all([
+          client
+            .from('library_articles')
+            .select('audio_url, title, source_url')
+            .eq('id', articleId)
+            .maybeSingle(),
+          client
+            .from('shared_word_sets')
+            .select('id, title')
+            .eq('is_published', true)
+            .eq('category', 'library_article')
+            .eq('curation_query->>article_id', articleId)
+            .maybeSingle(),
+          // R0 — 검수한 발췌 연습이 있는가(정답 없는 조회 함수 · 읽기만). 실패는 「없음」 이 아니다 — 세 상태로 나눈다(T-0204)
+          client.rpc('article_practice_items', { p_article_id: articleId }),
+        ]);
+        articlePractice = classifyPracticeLookup(articleId, practiceRes);
+        if (articlePractice.state === 'available') articlePracticeHref = articlePractice.href;
+        if (artRes.error) articleReadFailed('library_articles', artRes.error);
+        else art = (artRes.data as ArtRow | null) ?? null;
+        if (setRes.error) articleReadFailed('word set', setRes.error);
+        else set = (setRes.data as SetRow | null) ?? null;
+      } catch (err) {
+        articleReadFailed('context', err);
+      }
       // 원문 출처: 보이스 유무와 무관하게 공개 http(s) 주소만 (내부 마커·javascript: 등은 null)
       articleSourceHref = publicSourceHref(art?.source_url);
       // 보이스: 단일 스트림 ChapterAudio (FloatingAudioPlayer '원어민 성우' 소스로 노출)
@@ -395,17 +413,23 @@ export default async function TextWorkspaceLayout({ children, params }: LayoutPr
         };
       }
       // 단어장: 글 단어장 1개 → workspace "단어" pill
-      const set = setRow as { id: string; title: string } | null;
       if (set) {
         currentChapterWordSet = { id: set.id, title: set.title };
         allChapterWordSets = [{ id: set.id, chapterIdx: 1, title: set.title }];
         // P5 — 인라인 단어 주석 풀 적용: 발행 단어장 shared_words → chapterWords.
         //   VOA=PD 파생 자유 · preview==publish==workspace 동일 어휘로 본문 enrich.
-        const { data: swData } = await client
-          .from('shared_words')
-          .select('word, lemma, meaning_ko, part_of_speech, cefr_level, example_en, source_sentence')
-          .eq('set_id', set.id)
-          .order('sort_order', { ascending: true });
+        let swData: unknown = null;
+        try {
+          const swRes = await client
+            .from('shared_words')
+            .select('word, lemma, meaning_ko, part_of_speech, cefr_level, example_en, source_sentence')
+            .eq('set_id', set.id)
+            .order('sort_order', { ascending: true });
+          if (swRes.error) articleReadFailed('shared_words', swRes.error);
+          else swData = swRes.data;
+        } catch (err) {
+          articleReadFailed('shared_words', err);
+        }
         // 단어별 V-Level — shared_words 에는 없으므로 사전에서 한 번에 조회한다.
         //
         // ⚠️ **표면형이 아니라 원형으로 찾는다.** 단어장 표제어는 글에 나온 그대로라
@@ -416,9 +440,16 @@ export default async function TextWorkspaceLayout({ children, params }: LayoutPr
         const lemmaOf = (w: { word: string; lemma?: string | null }) =>
           (w.lemma?.trim() || w.word).toLowerCase();
         const swWords = ((swData ?? []) as Array<{ word: string; lemma: string | null }>).map(lemmaOf);
-        const { data: vRows } = swWords.length
-          ? await client.from('shared_dictionary').select('word, v_level').in('word', swWords)
-          : { data: [] };
+        let vRows: unknown = [];
+        if (swWords.length) {
+          try {
+            const vRes = await client.from('shared_dictionary').select('word, v_level').in('word', swWords);
+            if (vRes.error) articleReadFailed('v_level', vRes.error);
+            else vRows = vRes.data;
+          } catch (err) {
+            articleReadFailed('v_level', err);
+          }
+        }
         const vByWord = new Map(
           ((vRows ?? []) as Array<{ word: string; v_level: number | null }>).map((r) => [
             r.word,
@@ -521,17 +552,19 @@ export default async function TextWorkspaceLayout({ children, params }: LayoutPr
     <TextContentProvider value={textContentValue}>
       <ReaderViewerGate ownerId={text.user_id} textId={text.id}>
         <ReadingOpenMarker textId={text.id} ownerId={text.user_id} />
-        {bookContextUnavailable && (
+        {(bookContextUnavailable || articleContextUnavailable) && (
           <p
             role="status"
-            data-testid="book-context-unavailable"
+            data-testid={bookContextUnavailable ? 'book-context-unavailable' : 'article-context-unavailable'}
             className="mx-auto m-0 flex max-w-3xl flex-wrap items-center gap-x-3 gap-y-1 break-keep px-4 pt-2 font-body text-[12.5px] text-[var(--t2)]"
           >
-            도서 정보를 불러오지 못했어요 — 본문은 그대로 읽을 수 있어요.
+            {bookContextUnavailable
+              ? '도서 정보를 불러오지 못했어요 — 본문은 그대로 읽을 수 있어요.'
+              : '글 정보(보이스 · 단어장 · 출처)를 불러오지 못했어요 — 본문은 그대로 읽을 수 있어요.'}
             {/* 같은 주소를 다시 연다(쿼리 유지 · 자동 재시도 없음) */}
             <a
               href=""
-              data-testid="book-context-reopen"
+              data-testid={bookContextUnavailable ? 'book-context-reopen' : 'article-context-reopen'}
               className="inline-flex min-h-[44px] items-center rounded-[var(--r-sm)] px-2 font-display text-[12.5px] font-[600] text-[var(--t1)] underline underline-offset-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--p)] focus-visible:ring-offset-2"
             >
               다시 열기

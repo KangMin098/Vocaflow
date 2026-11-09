@@ -23,6 +23,7 @@ import { track } from '@/lib/analytics/client'
 import { CategoryMatrix } from './CategoryMatrix'
 import { VOCAB_CATEGORIES, categoryImportance, type VocabCategoryId } from './categories'
 import { SubscribeSuccessToast, type SubscribeToastData } from './SubscribeSuccessToast'
+import { describeSubscribeFailure } from './subscribe-outcome'
 import { VocabSetCard } from './VocabSetCard'
 import { VocabSetCarousel } from './VocabSetCarousel'
 import { VocabSetPreviewModal } from './VocabSetPreviewModal'
@@ -51,9 +52,11 @@ interface Props {
   userVLevel: number
   /** recommend_word_sets_for_user RPC 결과 (진단 엔진 · 티어·사유). 미진단 시 빈 배열. */
   recommended: RecommendedSet[]
+  /** 추천(프로필 · RPC) 조회가 **실패**했다 — 빈 추천 · 미진단과 다르게 말한다(진단 유도를 띄우지 않는다). */
+  recommendedFailed?: boolean
 }
 
-export function VocabSetGrid({ sets, subscribedIds, isLoggedIn, userVLevel, recommended }: Props) {
+export function VocabSetGrid({ sets, subscribedIds, isLoggedIn, userVLevel, recommended, recommendedFailed = false }: Props) {
   const router = useRouter()
 
   // Optimistic subscribed set — 서버 액션 성공 시 즉시 반영
@@ -119,6 +122,11 @@ export function VocabSetGrid({ sets, subscribedIds, isLoggedIn, userVLevel, reco
   const [pendingId, setPendingId] = useState<string | null>(null)
   const [errors, setErrors] = useState<Record<string, string | null>>({})
   const [toast, setToast] = useState<SubscribeToastData | null>(null)
+  /**
+   * 구독 행은 기록됐는데 단어 적재만 끝내지 못한 세트(부분 성공). 지역 구독 상태는 올리지 않는다 — 그래야 같은 단추(추가)가
+   * subscribeSet 을 다시 불러 단어 담기만 다시 한다(구독 upsert 는 멱등). 「다시 담기」 단추도 같은 핸들러를 부른다.
+   */
+  const [importPending, setImportPending] = useState<Set<string>>(() => new Set())
 
   const [, startTransition] = useTransition()
 
@@ -166,6 +174,12 @@ export function VocabSetGrid({ sets, subscribedIds, isLoggedIn, userVLevel, reco
       if (!ok) return
     }
     setErrors((m) => ({ ...m, [set.id]: null }))
+    setImportPending((s) => {
+      if (!s.has(set.id)) return s
+      const n = new Set(s)
+      n.delete(set.id)
+      return n
+    })
     setPendingId(set.id)
 
     startTransition(async () => {
@@ -188,15 +202,17 @@ export function VocabSetGrid({ sets, subscribedIds, isLoggedIn, userVLevel, reco
         } else {
           const res = await subscribeSet(set.id)
           if (!res.ok) {
-            setErrors((m) => ({
-              ...m,
-              [set.id]:
-                res.reason === 'unauthenticated'
-                  ? '로그인이 필요해요'
-                  : res.reason === 'not_published'
-                    ? '게시되지 않은 세트예요'
-                    : (res.message ?? '잠시 후 다시 시도해 주세요'),
-            }))
+            const outcome = describeSubscribeFailure(
+              res,
+              res.reason === 'unauthenticated'
+                ? '로그인이 필요해요'
+                : res.reason === 'not_published'
+                  ? '게시되지 않은 세트예요'
+                  : (res.message ?? '잠시 후 다시 시도해 주세요'),
+            )
+            setErrors((m) => ({ ...m, [set.id]: outcome.message }))
+            // 부분 성공 — 「다시 담기」 를 둔다(자동 재시도 없음). 구독 상태는 올리지 않는다(위 importPending 주석)
+            if (outcome.importPending) setImportPending((s) => new Set(s).add(set.id))
             return
           }
           setSubscribed((s) => new Set(s).add(set.id))
@@ -429,6 +445,11 @@ export function VocabSetGrid({ sets, subscribedIds, isLoggedIn, userVLevel, reco
               onToggle={handleToggle}
               onPreview={setPreviewing}
             />
+          ) : recommendedFailed ? (
+            // 추천 조회 실패 — 「추천 없음」 · 「진단 받기」 로 접지 않는다(진단 여부도 이 응답으로는 모른다). 자동 재조회 없음
+            <p role="status" data-testid="vocab-recommend-unavailable" className="break-keep px-1 font-body text-[13px] text-[var(--t2)]">
+              내 수준 추천을 지금 불러오지 못했어요. 추천할 단어장이 없다는 뜻은 아니에요.
+            </p>
           ) : !diagnosed ? (
             <DiagnosePrompt />
           ) : null}
@@ -452,21 +473,25 @@ export function VocabSetGrid({ sets, subscribedIds, isLoggedIn, userVLevel, reco
               ))}
             </div>
           )}
+          <ImportRetryList sets={sets} pending={importPending} busyId={pendingId} onRetry={handleToggle} />
         </div>
       ) : (
-        // Dense matrix grid — Are.na / Linear board 영감
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6">
-          {filtered.map((set) => (
-            <VocabSetCard
-              key={set.id}
-              set={set}
-              isSubscribed={subscribed.has(set.id)}
-              isPending={pendingId === set.id}
-              errorMessage={errors[set.id] ?? null}
-              onToggle={handleToggle}
-              onPreview={setPreviewing}
-            />
-          ))}
+        <div className="flex flex-col gap-3">
+          {/* Dense matrix grid — Are.na / Linear board 영감 */}
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6">
+            {filtered.map((set) => (
+              <VocabSetCard
+                key={set.id}
+                set={set}
+                isSubscribed={subscribed.has(set.id)}
+                isPending={pendingId === set.id}
+                errorMessage={errors[set.id] ?? null}
+                onToggle={handleToggle}
+                onPreview={setPreviewing}
+              />
+            ))}
+          </div>
+          <ImportRetryList sets={sets} pending={importPending} busyId={pendingId} onRetry={handleToggle} />
         </div>
       )}
 
@@ -595,5 +620,43 @@ function FeaturedRow({
         })}
       </div>
     </section>
+  )
+}
+
+/**
+ * 부분 성공(구독은 됐는데 단어를 담지 못함) 세트의 「다시 담기」. 같은 토글 핸들러를 부른다 — 지역 구독 상태가 올라가지 않았으므로
+ * subscribeSet 이 다시 실행되고, 구독 upsert 는 멱등이라 단어 담기만 다시 한다. 자동 재시도는 없다(학습자가 누를 때만).
+ */
+function ImportRetryList({
+  sets,
+  pending,
+  busyId,
+  onRetry,
+}: {
+  sets: PublishedVocabSet[]
+  pending: Set<string>
+  busyId: string | null
+  onRetry: (set: PublishedVocabSet) => void
+}) {
+  const items = sets.filter((s) => pending.has(s.id))
+  if (items.length === 0) return null
+  return (
+    <ul data-testid="vocab-import-retry" className="flex flex-col gap-2 px-1">
+      {items.map((set) => (
+        <li key={set.id} className="flex flex-wrap items-center gap-3">
+          <span className="break-keep font-body text-[12px] text-[var(--t2)]">
+            <span className="font-[700] text-[var(--t1)]">{set.title}</span> — 단어 담기를 마치지 못했어요
+          </span>
+          <button
+            type="button"
+            onClick={() => onRetry(set)}
+            disabled={busyId === set.id}
+            className="inline-flex min-h-[44px] items-center rounded-[var(--r-md)] border border-[var(--bd)] bg-[var(--bg)] px-4 font-display text-[12.5px] font-[700] text-[var(--t1)] transition-colors hover:border-[var(--p)] hover:text-[var(--p)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--p)] disabled:cursor-wait disabled:opacity-60"
+          >
+            {busyId === set.id ? '담는 중…' : '다시 담기'}
+          </button>
+        </li>
+      ))}
+    </ul>
   )
 }

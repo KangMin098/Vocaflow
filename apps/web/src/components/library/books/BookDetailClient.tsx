@@ -17,6 +17,7 @@ import { Gwonjeom } from '@/components/ui/press/Gwonjeom'
 import CourseLauncher from '@/components/game/CourseLauncher'
 import { VocabSetPreviewModal } from '@/components/library/vocab/VocabSetPreviewModal'
 import { subscribeSet, unsubscribeSet } from '@/app/(main)/library/vocab/actions'
+import { describeSubscribeFailure } from '@/components/library/vocab/subscribe-outcome'
 import type { PublishedVocabSet } from '@/lib/library/vocab/queries'
 import type { BookComposerSet } from '@/lib/library/books/queries'
 
@@ -83,7 +84,11 @@ export function BookDetailClient({
             return next
           })
         } else {
-          setToggleError({ setId: set.id, message: '단어장 변경 결과를 확인하지 못했어요. 다시 시도해 주세요.' })
+          // 부분 성공(구독은 됐는데 단어 적재만 실패) — 지역 상태는 그대로 두어 같은 단추가 subscribeSet 을 다시 부르게 한다(단어 담기만 다시)
+          const outcome = wasSubscribed
+            ? { message: '단어장 변경 결과를 확인하지 못했어요. 다시 시도해 주세요.' }
+            : describeSubscribeFailure(res, '단어장 변경 결과를 확인하지 못했어요. 다시 시도해 주세요.')
+          setToggleError({ setId: set.id, message: outcome.message })
         }
       } catch {
         setToggleError({ setId: set.id, message: '단어장 변경 결과를 확인하지 못했어요. 다시 시도해 주세요.' })

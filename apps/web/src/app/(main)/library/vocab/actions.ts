@@ -29,7 +29,17 @@ import { createClient } from '@/lib/supabase/server'
 
 export type SubscribeResult =
   | { ok: true; importedCount: number; alreadyOwnedCount: number; totalWords: number }
-  | { ok: false; reason: 'unauthenticated' | 'not_published' | 'error'; message?: string }
+  | {
+      ok: false
+      reason: 'unauthenticated' | 'not_published' | 'error'
+      message?: string
+      /**
+       * 부분 성공 — 구독 행(1단계 upsert)은 기록됐는데 단어 조회 · 적재(2~3단계)만 끝내지 못했다.
+       * 화면은 「구독 안 됨」으로 말하지 않고 「구독은 됐지만 단어를 담지 못했어요 · 다시 담기」로 말한다.
+       * 같은 세트로 subscribeSet 을 다시 부르면 구독 upsert 는 멱등(ignoreDuplicates)이라 단어 담기만 다시 한다.
+       */
+      subscribed?: true
+    }
 
 export type UnsubscribeResult =
   | { ok: true }
@@ -94,7 +104,8 @@ export async function subscribeSet(setId: string): Promise<SubscribeResult> {
         ) => Promise<{ data: number | null; error: { message: string } | null }>
       }
     ).rpc('commit_chapter_vocab', { p_book_id: cq.book_id, p_chapter_idx: cq.chapter_idx })
-    if (cErr) return { ok: false, reason: 'error', message: humanDbError(cErr.message) }
+    // 구독은 이미 기록됐다 — 일반 실패와 가르지 않으면 화면이 「구독 안 됨」으로 말하고 다음 로드에 「구독 중 · 단어 0개」가 된다
+    if (cErr) return { ok: false, reason: 'error', message: humanDbError(cErr.message), subscribed: true }
 
     const { count: total } = await supabase
       .from('shared_words')
@@ -125,7 +136,7 @@ export async function subscribeSet(setId: string): Promise<SubscribeResult> {
     .eq('set_id', setId)
     .order('sort_order', { ascending: true, nullsFirst: false })
     .limit(INITIAL_IMPORT_LIMIT)
-  if (wErr) return { ok: false, reason: 'error', message: humanDbError(wErr.message) }
+  if (wErr) return { ok: false, reason: 'error', message: humanDbError(wErr.message), subscribed: true }
 
   // totalWords 는 **세트 전체 크기** — 이번에 담은 양(words.length)이 아니다.
   //   UI 가 "N개 중 M개 시작" 을 안내할 수 있어야 한다 (상한이 생겼으므로 둘이 다르다).
@@ -156,7 +167,7 @@ export async function subscribeSet(setId: string): Promise<SubscribeResult> {
     .select('word')
     .eq('user_id', user.id)
     .in('word', wordList)
-  if (exErr) return { ok: false, reason: 'error', message: humanDbError(exErr.message) }
+  if (exErr) return { ok: false, reason: 'error', message: humanDbError(exErr.message), subscribed: true }
   const alreadyOwnedCount = existing?.length ?? 0
 
   // 청크 단위 upsert — UNIQUE(user_id, word) 충돌 무시
@@ -192,7 +203,8 @@ export async function subscribeSet(setId: string): Promise<SubscribeResult> {
     const { error } = await supabase
       .from('vocabularies')
       .upsert(chunk, { onConflict: 'user_id,word', ignoreDuplicates: true })
-    if (error) return { ok: false, reason: 'error', message: humanDbError(error.message) }
+    // 앞 조각은 이미 들어갔을 수 있다 — 다시 담기(upsert · ignoreDuplicates)는 멱등이라 남은 조각만 채운다
+    if (error) return { ok: false, reason: 'error', message: humanDbError(error.message), subscribed: true }
   }
 
   revalidatePath('/library/vocab')

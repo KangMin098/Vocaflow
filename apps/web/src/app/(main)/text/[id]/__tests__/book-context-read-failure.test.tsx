@@ -18,6 +18,11 @@ const st = vi.hoisted(() => ({
   books: { data: null, error: null } as unknown,
   siblings: { data: null, error: null } as unknown,
   wordSets: { data: null, error: null } as unknown,
+  // 글(article) 경로 — texts.source_url 마커 · library_articles · 글 단어장(maybeSingle) · shared_words
+  source: { data: null, error: null } as unknown,
+  article: { data: null, error: null } as unknown,
+  articleSet: { data: null, error: null } as unknown,
+  sharedWords: { data: [], error: null } as unknown,
   refresh: 0,
 }))
 
@@ -50,6 +55,9 @@ function builder(table: string) {
   b.maybeSingle = async () => {
     if (table === 'v_text_content') return { data: st.row, error: null }
     if (table === 'library_books') return settle(st.books as Out)
+    if (table === 'texts' && selected === 'source_url') return settle(st.source as Out)
+    if (table === 'library_articles') return settle(st.article as Out)
+    if (table === 'shared_word_sets') return settle(st.articleSet as Out)
     return { data: null, error: null }
   }
   b.single = b.maybeSingle
@@ -58,6 +66,7 @@ function builder(table: string) {
     if (table === 'texts' && selected.includes('chapter_title')) return settle(st.siblings as Out).then(res, rej)
     // 챕터 단어장 목록(shared_word_sets) 도 상황별 — 「단어」 진입 조회 실패를 「단어장 없음」으로 접지 않는지 본다
     if (table === 'shared_word_sets') return settle(st.wordSets as Out).then(res, rej)
+    if (table === 'shared_words') return settle(st.sharedWords as Out).then(res, rej)
     return Promise.resolve({ data: null, error: null }).then(res, rej)
   }
   return b
@@ -91,6 +100,58 @@ beforeEach(() => {
   st.books = { data: BOOK, error: null }
   st.siblings = { data: SIBS, error: null }
   st.wordSets = { data: [], error: null }
+  st.source = { data: null, error: null }
+  st.article = { data: null, error: null }
+  st.articleSet = { data: null, error: null }
+  st.sharedWords = { data: [], error: null }
+})
+
+const ARTICLE_ID = '0f1e2d3c-4b5a-4968-8778-695a4b3c2d1e'
+const ARTICLE_MARKER = { data: { source_url: `article:${ARTICLE_ID}` }, error: null }
+const ARTICLE_ROW = { data: { audio_url: 'https://cdn.example/voice.mp3', title: 'Synthetic Article', source_url: 'https://news.example/a' }, error: null }
+const ARTICLE_SET = { data: { id: 'as1', title: 'Article Words' }, error: null }
+const PG_ERR = { data: null, error: { message: 'permission denied for table library_articles', code: '42501' } }
+
+describe('지문 layout — 글(article) 정보 읽기 실패는 「글 정보 없음」이 아니다', () => {
+  it.each([
+    ['source_url 마커 오류', () => { st.source = PG_ERR }],
+    ['source_url 마커 거부(throw)', () => { st.source = 'throw' }],
+    ['library_articles 오류', () => { st.source = ARTICLE_MARKER; st.article = PG_ERR }],
+    ['글 단어장 오류', () => { st.source = ARTICLE_MARKER; st.article = ARTICLE_ROW; st.articleSet = PG_ERR }],
+    ['shared_words 오류', () => { st.source = ARTICLE_MARKER; st.article = ARTICLE_ROW; st.articleSet = ARTICLE_SET; st.sharedWords = PG_ERR }],
+    ['글 정보 묶음 거부(throw)', () => { st.source = ARTICLE_MARKER; st.article = 'throw' }],
+  ])('독립 글 · %s → 본문 유지 + role=status 「글 정보」 안내 + 다시 열기 · 원문 비노출', async (_n, arrange) => {
+    st.row = BASE
+    arrange()
+    const html = await render()
+    expect(html).toContain('data-child="true"')
+    expect(html).toMatch(/<p role="status"[^>]*data-testid="article-context-unavailable"/)
+    expect(html).toContain('글 정보(보이스 · 단어장 · 출처)를 불러오지 못했어요')
+    expect(html).not.toContain('도서 정보를 불러오지 못했어요')
+    expect(html).not.toContain('permission denied')
+    const a = /<a[^>]*data-testid="article-context-reopen"[^>]*>/.exec(html)?.[0] ?? ''
+    expect(a).toContain('href=""')
+    expect(a).toContain('min-h-[44px]')
+    expect(st.refresh).toBe(0)
+  })
+
+  it('글 정보 성공 → 글 단어장이 실리고 안내 없음', async () => {
+    st.row = BASE
+    st.source = ARTICLE_MARKER
+    st.article = ARTICLE_ROW
+    st.articleSet = ARTICLE_SET
+    const html = await render()
+    expect(html).toContain('chapters=0 book=none set=as1')
+    expect(html).not.toContain('context-unavailable')
+  })
+
+  it('마커 없는 직접 입력 글(확인된 null) → 안내 없음(기존 그대로)', async () => {
+    st.row = BASE
+    st.source = { data: { source_url: null }, error: null }
+    const html = await render()
+    expect(html).toContain('chapters=0 book=none set=none')
+    expect(html).not.toContain('context-unavailable')
+  })
 })
 
 const SETS = [
