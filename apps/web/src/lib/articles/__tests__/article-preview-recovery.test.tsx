@@ -1,6 +1,7 @@
 // apps/web/src/lib/articles/__tests__/article-preview-recovery.test.tsx
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import type { ReactElement } from 'react'
+import { renderToStaticMarkup } from 'react-dom/server'
 
 const mocks = vi.hoisted(() => ({
   start: vi.fn(),
@@ -153,6 +154,23 @@ describe('article resolver learning-start recovery', () => {
     expect(mocks.getUser).not.toHaveBeenCalled()
     expect(mocks.start).not.toHaveBeenCalled()
     expect(mocks.vocab).not.toHaveBeenCalled()
+  })
+
+  it('tells a signed-in learner the start failed and offers one reopen link (J02 dead-end)', async () => {
+    const view = await resolve() as ReactElement<PreviewProps & { startFailed?: boolean }>
+    expect(view.props.startFailed).toBe(true)
+    const html = renderToStaticMarkup(view)
+    expect(html).toContain('data-testid="article-start-failed"')
+    expect(html.match(/data-testid="article-start-retry"/g)?.length).toBe(1)
+    expect(html).toContain('href="/library/scripts/public-a"')
+    expect(html).toContain('min-h-[44px]')
+  })
+
+  it('does not show the start-failure notice to guests or identity-unavailable viewers', async () => {
+    mocks.getUser.mockResolvedValue({ data: { user: null } })
+    const guest = await resolve() as ReactElement<PreviewProps & { startFailed?: boolean }>
+    expect(guest.props.startFailed).toBe(false)
+    expect(renderToStaticMarkup(guest)).not.toContain('article-start-failed')
   })
 
   it('preserves anonymous public preview without trying the learning action', async () => {

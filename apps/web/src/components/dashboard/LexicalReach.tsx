@@ -17,6 +17,13 @@
 import type { Reach } from '@/lib/learner/growth-math'
 
 export function LexicalReach({ reach }: { reach: Reach }) {
+  if (reach.failed) {
+    return (
+      <p role="status" data-testid="lexical-reach-failed" className="break-keep font-body text-[13px] text-[var(--t2)]">
+        단어의 빈도 순위를 지금 불러오지 못했어요. 담아 둔 단어가 없다는 뜻이 아니에요.
+      </p>
+    )
+  }
   if (reach.ranked === 0) return null
 
   const max = Math.max(...reach.bands.map((b) => b.count), 1)

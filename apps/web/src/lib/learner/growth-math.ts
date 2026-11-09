@@ -175,6 +175,8 @@ export interface Reach {
   ranked: number
   /** 순위 중앙값 — "당신의 단어 절반은 이 순위 밖" */
   medianRank: number | null
+  /** 사전 순위 조회가 하나라도 실패했다 — 「순위를 아는 단어 0개」와 다르다(빈 분포로 접지 않는다) */
+  failed?: boolean
 }
 
 /** 정렬된 배열의 중앙값. 비면 null. */
