@@ -283,9 +283,16 @@ export function scoreSentence(
   };
 }
 
-/** ’ ‘ ʼ → '  ·  “ ” „ → "  ·  … → 공백(앞뒤 낱말이 붙지 않게) */
+/**
+ * ’ ‘ ʼ → '  ·  “ ” „ → "  ·  … · ... · 대시(– —) → 공백(앞뒤 낱말이 붙지 않게).
+ * 대시 · 말줄임표를 공백 없이 지우면 `late—and` 가 `lateand` 한 토큰이 돼 정확한 입력이 오답 둘로 채점된다.
+ * 하이픈(-) · 숫자는 손대지 않는다(well-known 은 한 낱말).
+ */
 export function normalizeTypography(text: string): string {
-  return text.replace(/[‘’ʼ]/g, "'").replace(/[“”„]/g, '"').replace(/…/g, ' ');
+  return text
+    .replace(/[‘’ʼ]/g, "'")
+    .replace(/[“”„]/g, '"')
+    .replace(/[–—…]|\.{3}/g, ' ');
 }
 
 function stripEdgeQuotes(text: string): string {
