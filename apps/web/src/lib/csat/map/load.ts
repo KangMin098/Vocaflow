@@ -806,8 +806,13 @@ export function withoutHeld(links: Record<string, MapPracticeLink>, gate: { held
   return out
 }
 
-/** 결과 환류 — 연결된 실행 과제의 본인 수행 기록과 첫 시도. 이 db 는 서버 키라서 user_id 로 직접 좁힌다 */
-async function loadPracticeResults(db: Db, userId: string, links: Record<string, MapPracticeLink>, now: Date): Promise<Record<string, PracticeResult>> {
+/**
+ * 결과 환류 — 연결된 실행 과제의 본인 수행 기록과 첫 시도. 이 db 는 서버 키라서 user_id 로 직접 좁힌다.
+ * 네 조회(연습 · 전이 · 첫 시도 뷰 · 복습 예약) 중 하나라도 실패하면 던진다 — 호출부가 practiceResults 를 undefined(읽기 실패)로 둔다.
+ *   예전에는 전이 · 첫 시도 · 예약 실패를 빈 배열로 접어 summarizePractice 가 transfer null · reviewAt null · next 'move_on' 을
+ *   확정했고, StepSheet 는 복습이 도래했는데 「이 확인은 마쳤어요」, 이미 전이했는데 「다른 지문으로 한 번 더」, 첫 시도 경고 소실을 그렸다.
+ */
+export async function loadPracticeResults(db: Db, userId: string, links: Record<string, MapPracticeLink>, now: Date): Promise<Record<string, PracticeResult>> {
   // 확인 문항 전부 — 첫 문항만 읽으면 다른 확인 문항의 수행 · 복습 예약이 빠진다
   const items = [...new Set(Object.values(links).flatMap((l) => (l.confirm?.length ? l.confirm.map((c) => c.target) : [l.itemId])))]
   const keys = [...new Set(Object.values(links).flatMap((l) => (l.confirm?.length ? l.confirm.map((c) => c.taskKey) : [l.taskKey])))]
@@ -821,18 +826,19 @@ async function loadPracticeResults(db: Db, userId: string, links: Record<string,
     db.from('learning_sessions').select('item_ref, review_at, deleted_at').eq('user_id', userId).in('item_ref', items).not('review_at', 'is', null),
   ])
   if (prac.error) throw new Error(`수행 기록 조회 실패: ${prac.error.message}`)
-  // 전이 조회가 실패하면 전이만 빠진다 — 연습 결과 · 다음 행동은 그대로 보인다
-  if (tran.error) console.error('[csat-map practice transfer]', tran.error.message)
-  const tranRows = tran.error ? [] : (tran.data ?? [])
-  // 첫 시도 뷰 · 예약을 못 읽으면 그 부분만 빠진다(도움 여부 모름 · 예약 없음) — 횟수 · 결과는 그대로 보인다
-  const firstsRaw = first.error ? [] : (first.data ?? []) as (FirstAttemptRow & { attempt_id?: number; session_id?: string | null })[]
+  // 전이 · 첫 시도 · 예약도 접지 않는다 — 빈 배열은 「전이 없음 · 도움 모름 · 예약 없음」이라는 확정 판정이 돼 다음 행동이 틀린다
+  if (tran.error) throw new Error(`전이 기록 조회 실패: ${tran.error.message}`)
+  if (first.error) throw new Error(`첫 시도 조회 실패: ${first.error.message}`)
+  if (rev.error) throw new Error(`복습 예약 조회 실패: ${rev.error.message}`)
+  const tranRows = tran.data ?? []
+  const firstsRaw = (first.data ?? []) as (FirstAttemptRow & { attempt_id?: number; session_id?: string | null })[]
   // 세션을 건너온 도움을 첫 시도 요약에 반영(읽을 때 판정)
   const cross = await loadCrossVerdicts(db, userId, firstsRaw)
   const firsts: FirstAttemptRow[] = firstsRaw.map((f) => {
     const v = cross.get(Number(f.attempt_id)) ?? 'independent'
     return v === 'helped' ? { ...f, help_level: 'viewed_first' } : v === 'uncertain' ? { ...f, timing_uncertain: true } : f
   })
-  const reviews = rev.error ? [] : (rev.data ?? []) as ReviewRow[]
+  const reviews = (rev.data ?? []) as ReviewRow[]
   const out = practiceResultsFor(links, [...(prac.data ?? []), ...tranRows] as AttemptRow[], firsts, reviews, now)
   // 창을 채운 학습자 — 횟수만 정확히 다시 센다(연결 수만큼 head 요청)
   const exact = async (q: PromiseLike<{ count: number | null; error: { message: string } | null }>, what: string) => {

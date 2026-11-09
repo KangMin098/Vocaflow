@@ -197,6 +197,12 @@ export function StepSheet({ data, step, tasks, onClose, startAt, embedded = fals
                           </a>
                         ))}
                         {data.practiceResults?.[t.id] && data.practiceResults[t.id].attempts > 0 && <PracticeResultLine r={data.practiceResults[t.id]} practiceHref={data.practiceNext?.[t.id] ?? null} />}
+                        {/* 수행 요약 읽기 실패(practiceResults undefined) — 확인 링크가 있는 과제에만. 「수행 0건」(요약은 읽었고 attempts 0)과 다르게 말한다 */}
+                        {data.practiceResults === undefined && data.practiceLinks?.[t.id] && (
+                          <span className={l.taskMeta} role="status" data-testid="find-practice-unavailable" data-task={t.id}>
+                            수행 요약을 지금 읽지 못했어요. 확인을 안 했다는 뜻은 아니에요 — 다시 열면 다시 읽어요.
+                          </span>
+                        )}
                       </span>
                     </li>
                   )
