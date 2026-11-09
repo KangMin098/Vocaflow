@@ -25,7 +25,7 @@ import { useGameSessionRecorder } from '../use-session-recorder'
 const scope = { viewerId: 'user-a', kind: 'mine', demo: false } as never
 
 function useMounted() {
-  const recordScoreImpl = vi.fn(async (_arg: unknown) => undefined)
+  const recordScoreImpl = vi.fn<[unknown], Promise<undefined>>(async () => undefined)
   const rec = useGameSessionRecorder({ module: 'wordblitz' as never, scope, recordScoreImpl })
   const unmount = () => h.cleanups.splice(0).forEach((c) => c())
   return { rec, recordScoreImpl, unmount }
