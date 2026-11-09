@@ -71,7 +71,11 @@ export async function flushPendingSession(): Promise<void> {
 
   try {
     const res = await flushPendingSrsResults(items);
-    if (res.ok) removeAckedResults(owner, res.acked ?? []);
+    if (res.ok) {
+      removeAckedResults(owner, res.acked ?? []);
+      // 모르는 module 값으로 적용되지 못한 평가 — 생산자 결함이므로 조용히 삼키지 않고 드러낸다.
+      if ((res.unknownModule ?? 0) > 0) console.warn(`[srs] module 값을 알 수 없어 적용하지 않은 평가 ${res.unknownModule}건`);
+    }
   } catch {
     // 네트워크/서버 오류 — 큐 보존(다음 완료 또는 재진입 시 재시도). 학습 흐름은 끊지 않는다.
   }
@@ -109,8 +113,16 @@ export async function flushScopedPending(
     const acked = (res.acked ?? []).filter((k) => sentKeys.has(k));
     // 원 주인의 큐에서 원 주인의 ACK 키만 지운다(기존 동작). 다른 계정 항목은 남는다.
     removeAckedResults(owner, acked);
+    // 적용하지 않고 ACK 만 한 키는 「저장됨」이 아니다 — 큐에서는 내리되(위) 화면에는 skipped 로 따로 돌려준다.
+    const skippedSet = new Set(res.skippedKeys ?? []);
     const ackedSet = new Set(acked);
-    return { status: 'sent', acked: [...present].filter((k) => ackedSet.has(k)), missing };
+    const inScopeAcked = [...present].filter((k) => ackedSet.has(k));
+    return {
+      status: 'sent',
+      acked: inScopeAcked.filter((k) => !skippedSet.has(k)),
+      missing,
+      skipped: inScopeAcked.filter((k) => skippedSet.has(k)),
+    };
   } catch {
     return { status: 'failed', acked: [], missing };
   }

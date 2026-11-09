@@ -165,12 +165,43 @@ describe('모르는 모듈 값은 module_history · learning_records 에 쓰지 
       { word: 'apple', rating: 3, reviewedAt: T1, module: 'not-a-module', owner: USER },
       { word: 'banana', rating: 3, reviewedAt: T2, module: 'flashcard', owner: USER },
     ])
-    expect(res).toMatchObject({ ok: true, persisted: 1, skipped: 1, duplicated: 0 })
+    expect(res).toMatchObject({ ok: true, persisted: 1, skipped: 1, duplicated: 0, unknownModule: 1 })
     expect(card('va').review_count).toBe(0)
     expect(card('va').module_history).toEqual([])
     expect(recordsOf('va')).toHaveLength(0)
     expect(db.records.every((r) => r.module === 'flashcard')).toBe(true)
     expect(card('vb').module_history).toEqual(['flashcard'])
     expect(res.ok && res.acked).toEqual([`apple@${T1}@not-a-module`, `banana@${T2}@flashcard`])
+    expect(res.ok && res.skippedKeys).toEqual([`apple@${T1}@not-a-module`])
+  })
+})
+
+describe('예전 module 별칭은 버리지 않고 정규화해 적용한다', () => {
+  it('pirate_quest → pirate-quest 로 기록하고, 재전송은 같은 가드로 duplicated', async () => {
+    const item = { word: 'apple', rating: 3, reviewedAt: T1, module: 'pirate_quest', owner: USER }
+    const res = await flushPendingSrsResults([item])
+    expect(res).toMatchObject({ ok: true, persisted: 1, skipped: 0, duplicated: 0, unknownModule: 0 })
+    expect(recordsOf('va').map((r) => r.module)).toEqual(['pirate-quest'])
+    expect(card('va').module_history).toEqual(['pirate-quest'])
+    // ACK 키는 클라이언트 큐의 원래 키(word@reviewedAt@원래 module)여야 큐에서 지워진다
+    expect(res.ok && res.acked).toEqual([`apple@${T1}@pirate_quest`])
+    expect(res.ok && res.skippedKeys).toEqual([])
+    const again = await flushPendingSrsResults([item])
+    expect(again).toMatchObject({ ok: true, persisted: 0, duplicated: 1 })
+    expect(card('va').review_count).toBe(1)
+  })
+})
+
+describe('단어장에 없는 단어는 ACK 하되 skippedKeys 로 따로 알린다', () => {
+  it('없는 단어는 skippedKeys · 중복 재전송은 skippedKeys 가 아니다(이미 저장됨)', async () => {
+    const res = await flushPendingSrsResults([
+      { word: 'nowhere', rating: 3, reviewedAt: T1, module: 'flashcard', owner: USER },
+      { word: 'apple', rating: 3, reviewedAt: T2, module: 'flashcard', owner: USER },
+    ])
+    expect(res).toMatchObject({ ok: true, persisted: 1, skipped: 1 })
+    expect(res.ok && res.skippedKeys).toEqual([`nowhere@${T1}@flashcard`])
+    const again = await flushPendingSrsResults([{ word: 'apple', rating: 3, reviewedAt: T2, module: 'flashcard', owner: USER }])
+    expect(again).toMatchObject({ ok: true, duplicated: 1 })
+    expect(again.ok && again.skippedKeys).toEqual([])
   })
 })
