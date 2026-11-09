@@ -26,7 +26,7 @@
 
 ### 기존 48건의 고유 계약 분류 — 2026-11-09
 
-queue SHA `e013abc8f8ca7efb4235a37f3fd1e2b8612625e8725f6a87407067378852220b`의 비완료 48건: **A 4 / B 0 / C 25 / D 19**. [변경 전후 단일 승인안](./LEGACY_CONTRACT_AMENDMENT_20261109.proposed.json) SHA-256 `0e4c209a620275e94791877889dc7814ad613234d87ba1f8dff0e70471587cf1`. 이 기록은 분류·제안이며 계약 변경이나 제품 실행 수용이 아니다.
+queue SHA `e013abc8f8ca7efb4235a37f3fd1e2b8612625e8725f6a87407067378852220b`의 비완료 48건: **A 4 / B 0 / C 25 / D 19**. [변경 전후 단일 승인안](./LEGACY_CONTRACT_AMENDMENT_20261109.proposed.json) SHA-256 `5984b65ddb660e87765fcddc3a150187bd6bc8ca0464538050f910ecdeff4364`. 이 기록은 분류·제안이며 계약 변경이나 제품 실행 수용이 아니다.
 
 | 분류 | 대상 / 현재 처리 |
 |---|---|
