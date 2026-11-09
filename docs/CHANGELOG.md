@@ -1,4 +1,9 @@
 # CHANGELOG
+- fix(library): 정복(conquered)한 장을 읽기 완료로 세지 않던 세 곳(/my/books 책장·/library/books 이어서 학습 CTA·completeChapter 도서 완료 판정)을 reading-lifecycle 의 isReadingDoneStatus 한 정의로 맞춘다.
+- fix(reader): 도서 미리보기 본문 조회 예외와 text/[id] 단어 추출 RPC·vocabularies 오류의 원문(PostgREST·RLS)을 학습자에게 내지 않고 고정 문구로 바꾼다.
+- fix(text): text/[id] 레이아웃의 챕터 단어장 조회 오류를 「없음」으로 접어 「단어」 진입이 사라지지 않도록 기존 도서 정보 안내(다시 열기)를 그린다.
+- fix(story): 서가가 로그인 확인 일시 실패를 「로그인 상태가 바뀌었어요 — 내 진도를 지웠어요」로 말하지 않고 확인 실패 안내를 우선하며, 독서 세션은 인증 재확인 중 도착한 위치·완료 결과를 버리되 저장 중 잠금을 거둔다.
+- fix(reader): 낱말 뜻 조회 실패를 좁은 창에서 「사전에 없는 단어예요」로 그리지 않고 어느 폭에서나 실패 안내와 다시 불러오기를 보인다.
 - fix(flashcard): 대기열 주인이 아직 정해지지 않았을 때(마운트 직후·세션 읽기 실패) 넣은 카드 평가를 세션 주인(viewerId) 몫으로 표시해 FSRS 에 영영 반영되지 않던 첫 평가들을 살린다(다른 모듈의 pushOwnedResult 규칙과 동일).
 - fix(wordvault): 허브의 추천 단어장 RPC·권장 도서 조회 실패를 「추천 가능한 단어장이 없어요」·「모든 권장 도서를 학습 중」으로 접지 않고 실패 상태로 그린다.
 - fix(practice): 구문·교재 연습 채점의 RPC 오류를 서버 거부(기록 없음 · 다시 제출)와 전송 실패(결과 모름 · 재제출 부추기지 않음)로 갈라 같은 답의 이중 기록을 막고 Postgres 원문 노출을 없앤다.
