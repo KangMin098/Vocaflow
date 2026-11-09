@@ -226,17 +226,20 @@ function attemptIdentity(value: unknown): string | undefined {
 }
 
 /** 확인 문항에서의 내 첫 시도 — 학습자 RLS 클라이언트로 본인 행만. 문항이 없으면 묻지 않는다 */
-async function loadFindAttempts(db: Db, userId: string, items: string[]): Promise<FindAttemptRow[]> {
+export async function loadFindAttempts(db: Db, userId: string, items: string[]): Promise<FindAttemptRow[]> {
   if (items.length === 0) return []
   const { data, error } = await db.from('learning_first_attempts').select('*').eq('user_id', userId).in('item_ref', [...new Set(items)])
   if (error) throw new Error(`확인 결과 조회 실패: ${error.message}`)
   const cross = await loadCrossVerdicts(db, userId, (data ?? []) as Record<string, unknown>[])
-  // 세부 채점(response.grade = { claim, support, relation } 등) — 「어디서 막혔나」 추적용(find-policy.v2). 못 읽으면 세부 없이 판정한다
+  // 세부 채점(response.grade = { claim, support, relation } 등) — 「어디서 막혔나」 추적용(find-policy.v2) + 수행 결속(세션 · 주석 해시).
+  //   조회 오류는 던진다(T-0078) — 「결속 없음」으로 접으면 모든 확인 수행이 sessionId · contentHash null 로 evidence-claims 「보류」가 되는데
+  //   evidenceReadOf 는 ok 로 남아 계획 저장 · 자료 공급이 확인 0건 기준으로 다시 계산된다. 정상 0행만 결속 없음이다
   const ids = ((data ?? []) as Record<string, unknown>[]).map((r) => Number(r.attempt_id)).filter(Number.isFinite)
   const partsById = new Map<number, Record<string, boolean>>()
   const originalById = new Map<string, Record<string, unknown>>()
   if (ids.length) {
-    const { data: rows } = await db.from('learning_task_attempts').select('id,response,session_id,content_hash,task_key,item_ref').eq('user_id', userId).in('id', ids)
+    const { data: rows, error: bindErr } = await db.from('learning_task_attempts').select('id,response,session_id,content_hash,task_key,item_ref').eq('user_id', userId).in('id', ids)
+    if (bindErr) throw new Error(`수행 결속 조회 실패: ${bindErr.message}`)
     for (const row of (rows ?? []) as Record<string, unknown>[]) originalById.set(String(row.id), row)
     for (const row of (rows ?? []) as { id: number; response: { grade?: Record<string, unknown> } | null }[]) {
       const g = row.response?.grade
