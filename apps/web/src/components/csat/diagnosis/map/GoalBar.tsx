@@ -76,7 +76,17 @@ export function useGoal(data: MapPageData) {
     if (attempt.current?.value !== sig) attempt.current = { value: sig, key: crypto.randomUUID() }
     try {
       const res = await fetch('/api/csat/diagnosis/map/goal', { method: 'PUT', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ target: next, exam: more.exam, grade: more.grade, date: more.date, budget: more.budget ?? null, expectedGoalVersion, clientKey: attempt.current.key }) })
-      if (!res.ok) throw new Error((await res.json().catch(() => ({}))).error ?? '저장하지 못했어요')
+      if (!res.ok) {
+        const body = (await res.json().catch(() => ({}))) as { error?: string; code?: string }
+        if (res.status === 409 && body.code === 'goal_changed') {
+          // 다른 기기·탭이 목표를 바꿨다 — 낡은 목표 버전으로 같은 요청을 반복하면 영영 409 다.
+          // 입력값은 두고 서버 snapshot 을 새로 읽은 뒤, 다음 적용이 새 버전·새 요청 키로 가게 한다
+          attempt.current = null
+          startTransition(() => router.refresh())
+          throw new Error('다른 곳에서 목표가 바뀌었어요 — 최신 목표를 불러왔으니 확인 후 다시 적용해 주세요')
+        }
+        throw new Error(body.error ?? '저장하지 못했어요')
+      }
       attempt.current = null
       track({ name: 'csat_map_goal_set', props: { goal: next } })
       startTransition(() => router.refresh())
