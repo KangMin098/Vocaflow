@@ -1,4 +1,8 @@
 # CHANGELOG
+- fix(j02): 글 학습 동시 시작(두 탭)이 같은 기사 마커 행을 둘 만들어도 진행 중 요청을 공유하고 INSERT 뒤 가장 오래된 행을 정본으로 돌려주며, 내 라이브러리 목록도 정본 하나만 보인다(행 삭제 없음 · UNIQUE 제약은 DB 승인 대상).
+- fix(echo): 첫 저장 응답 전에 다음 시도가 와도 세션 생성 약속을 (사용자, 글) 키로 공유해 EchoMatch 세션이 둘로 갈라지지 않는다.
+- test(teacher): 학급 과제 RLS 통합 시험이 임의 사용자 대신 합성 개발 계정(VFC_STORY_DEV_PRODUCER_USER_ID)만 주인으로 쓰고 실행별 고유 코드·정리 순서를 갖춘다(기본 skip · DB 실행 없음).
+- test(routes): 라우트 파라미터 검사가 이름 상수(`searchParams?.[CONST]`)로 읽는 /text 의 `?view=` 를 고아로 신고하지 않는다.
 - fix(articles): 기사 학습 텍스트 마커(article:<id>) 조회 세 곳이 maybeSingle 대신 가장 오래된 행을 골라, 중복 행이 생겨도 학습 시작·기사 연습·단어장 범위 확인이 막히지 않는다(경합 방지 제약은 별도 DB 승인 대상).
 - fix(reports): 주간 리포트 생성 서버 액션이 지정 주 시작일(형식·실재 날짜·월요일·범위)을 검증해 잘못된 값에 RangeError 를 던지지 않고 기존 실패 형식으로 돌려준다.
 - fix(flashcard): 완료 화면 점수 적재에 세션 주인(viewerId)을 expectedUserId 로 넘겨 다른 게임과 같은 계정 결속 규칙을 적용한다.
