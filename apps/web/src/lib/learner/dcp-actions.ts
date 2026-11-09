@@ -13,6 +13,7 @@ import { createClient } from '@/lib/supabase/server'
 
 import type { DcpErrorCause, DcpGradeResult, DcpItem } from './dcp'
 import { remainingAfterAttempts, utcDayStartIso } from './dcp'
+import { OUTCOME_UNKNOWN_COPY, isRpcRejected } from './article-practice-contract'
 import { SERIES_SPINE, cleanItemPayload, isTooShortForPractice, itemHygieneReject, itemWordSpec } from '@vocaflow/library-pipeline'
 
 import { fetchMyTextbooks } from '@/lib/textbook/my-shelf-query'
@@ -326,9 +327,19 @@ export async function gradeTextbookPracticeItem(
   return gradeWith(client as unknown as SupabaseClient, itemId, answer)
 }
 
+/** 서버가 요청을 거부했다(기록 없음) — 백엔드 원문 대신 학습자 문구. 고른 답은 그대로이므로 다시 제출하면 된다 */
+const GRADE_REJECTED_COPY = '채점을 처리하지 못해 이 답은 기록되지 않았어요. 다시 제출해 주세요.'
+
 async function gradeWith(loose: SupabaseClient, itemId: string, answer: Record<string, unknown>): Promise<DcpGradeResult> {
   const { data, error } = await loose.rpc('grade_dcp_item', { p_item_id: itemId, p_answer: answer })
-  if (error) return { ok: false, error: error.message }
+  if (error) {
+    // 거부(코드 있음 · Forbidden 등 RAISE · 없는 함수)는 트랜잭션이 되돌려져 attempt 가 없다 — 다시 제출해도 된다.
+    // 코드 없는 전송 실패는 서버가 이미 채점 · 기록했을 수 있다 — 「한 번 더 제출」 로 부추기면 같은 답이 두 번 기록된다(기사 연습 F02 와 같은 규칙).
+    //   어느 쪽도 Postgres 원문(error.message)을 학습자에게 내지 않는다.
+    return isRpcRejected(error as Parameters<typeof isRpcRejected>[0])
+      ? { ok: false, error: GRADE_REJECTED_COPY }
+      : { ok: false, error: OUTCOME_UNKNOWN_COPY, outcomeUnknown: true }
+  }
   if (!data) return { ok: false, error: '채점 결과가 비어 있어요.' }
   const d = data as { correct?: boolean; attempt_id?: string; answer_key?: Record<string, unknown> | null }
   // `correct` 자체가 없으면 채점이 안 된 것이다 — `false` 로 읽으면 또 오답 판정이 된다.

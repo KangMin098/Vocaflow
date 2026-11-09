@@ -145,6 +145,15 @@ export function pushPendingResultAs(item: PendingSrsResult, owner: string): void
   }
 }
 
+/**
+ * `owner` 로 표시된 대기 평가 중 이 키가 담겨 있는가 — 전역 주인이 아직 미정이어도(pushPendingResultAs 로 넣은 평가) 확인한다.
+ * 화면이 「대기열에 담겼다」 를 세는 용도다. 저장 확인(ACK)이 아니다.
+ */
+export function hasPendingResult(owner: string, key: string): boolean {
+  if (typeof window === 'undefined') return false;
+  return readSafe().some((p) => p.owner === owner && pendingKey(p) === key);
+}
+
 /** **지금 계정의** 대기 평가만 — 다른 계정 · 주인 없는 항목은 보류라 돌려주지 않는다 */
 export function getPendingResults(): PendingSrsResult[] {
   if (!queueOwner) return [];

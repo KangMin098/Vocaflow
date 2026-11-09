@@ -486,6 +486,8 @@ export function ArticlePracticeBridge({
       revisit
       items={items}
       grade={grade}
+      // F02 — 결과 모름 안내는 이 다리가 플레이어 위에 따로 낸다(unknownNote). 플레이어의 기본 안내까지 켜면 같은 말이 두 번 보인다
+      outcomeUnknownNotice={false}
       onGraded={(_item, res) => {
         if (current.current === myToken) savedCount.current = { token: myToken, n: (savedCount.current.token === myToken ? savedCount.current.n : 0) + 1 }
         if (current.current !== myToken) return

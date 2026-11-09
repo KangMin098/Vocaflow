@@ -80,6 +80,11 @@ export interface DcpGradeOk {
 export interface DcpGradeFailed {
   ok: false
   error: string
+  /**
+   * 결과 모름 — 전송 실패 · 응답 없음처럼 **서버가 이미 채점 · 기록했을 수도** 있는 실패. 성공도 「기록 안 됨」 도 아니다.
+   * 화면은 같은 답을 바로 다시 보내라고 부추기지 않는다(두 번 기록). 없으면(서버가 거부 · 함수 없음) 기록이 없어 다시 제출해도 된다.
+   */
+  outcomeUnknown?: true
 }
 
 export type DcpGradeResult = DcpGradeOk | DcpGradeFailed
