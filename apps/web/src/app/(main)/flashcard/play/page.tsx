@@ -43,7 +43,7 @@ export default async function FlashcardPlayPage({ searchParams }: PageProps) {
         <FlashcardViewerGate viewerId={user.id} reopenHref={reopenHref}>
           {scoped.words.length > 0 ? <>
             <ResourceContext resource={{ type: 'vocab', label: scoped.title, position: '이 단어장의 내 단어', href: '/wordvault' }} total={scoped.words.length} />
-            <FlashcardSession initialWords={scoped.words} backHref={backHref} content={contentRefFromScope({ set: owned.setId })} />
+            <FlashcardSession initialWords={scoped.words} backHref={backHref} content={contentRefFromScope({ set: owned.setId })} viewerId={user.id} />
           </> : <ScopedEmpty title={scoped.title} backHref={backHref} owned />}
         </FlashcardViewerGate>
       )
@@ -108,7 +108,7 @@ export default async function FlashcardPlayPage({ searchParams }: PageProps) {
             }}
             total={words.length}
           />
-          <FlashcardSession initialWords={words} backHref={backHref} content={contentRefFromScope({ set, text, chapter })} />
+          <FlashcardSession initialWords={words} backHref={backHref} content={contentRefFromScope({ set, text, chapter })} viewerId={user?.id ?? null} />
         </FlashcardViewerGate>
       )
     }
@@ -161,7 +161,7 @@ export default async function FlashcardPlayPage({ searchParams }: PageProps) {
         }}
         total={words.length}
       />
-      <FlashcardSession initialWords={words} backHref={backHref} content={contentRefFromScope({ set, text, chapter })} />
+      <FlashcardSession initialWords={words} backHref={backHref} content={contentRefFromScope({ set, text, chapter })} viewerId={user.id} />
     </FlashcardViewerGate>
   )
 }

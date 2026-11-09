@@ -34,6 +34,11 @@ interface CompletionStateProps {
   /** 학습 활동 완료와 별개인, 이번 평가 키의 명시적 서버 ACK. */
   saveState?: FlashcardSaveState | null
   onRetrySave?: () => void
+  /**
+   * 이 세션의 주인(서버가 단어를 읽은 사람 · 로그인 없음 = null). 주면 scores 적재의 expectedUserId 가 되어 저장 시점의
+   * 계정이 다르면(다른 탭 로그인) 적재하지 않는다 — SpellForgeCompletion · PairFlip · 아케이드 레코더와 같은 규칙. 권한 증명이 아니다.
+   */
+  viewerId?: string | null
 }
 
 export function CompletionState({
@@ -44,6 +49,7 @@ export function CompletionState({
   recommendation,
   saveState,
   onRetrySave,
+  viewerId,
 }: CompletionStateProps) {
   const totalMinutes = Math.round(stats.durationSeconds / 60)
 
@@ -80,6 +86,7 @@ export function CompletionState({
       honestyScore: stats.honestyScore,
       difficultCount: stats.difficultWords.length,
     },
+    ...(viewerId !== undefined ? { expectedUserId: viewerId } : {}),
   })
 
   return (
