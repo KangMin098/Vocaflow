@@ -8,6 +8,7 @@ import { composeDissection, recordDecision, type DissectionCatalog, type Dissect
 import { cropOf } from '@/lib/csat/reflow/read-paper'
 import { REFLOW_VERSION } from '@/lib/csat/reflow/reflow'
 import type { CachedPaper } from '@/lib/csat/reflow/types'
+import { resumeDecision } from '@/lib/csat/session/resume-decision'
 import { cachedExamIds, loadSyncedDissectionRecord, saveDissectionRecord, loadPaper } from '@/lib/csat/session/store'
 import { PaperDrop } from './PaperDrop'
 import { ItemScreen } from './ItemScreen'
@@ -34,6 +35,8 @@ export function SessionRunner({ catalog, initial, formulaTag, explore, resume }:
   const [loci, setLoci] = useState<Record<string, string>>({})
   const [paper, setPaper] = useState<CachedPaper | null | 'missing'>(null)
   const [memoryOnly, setMemoryOnly] = useState(false)
+  // 세트를 열지 못한 까닭 — server: 이어서인데 서버 사본을 못 읽고 기기 세트도 없음 · failed: 기록 읽기 예외
+  const [blocked, setBlocked] = useState<'server' | 'failed' | null>(null)
   const startCounts = useRef({ predictions: 0, formulas: 0, families: new Set<string>() })
   const saves = useRef(Promise.resolve())
   // 이 세트의 세 번째 문항이 **복습**(같은 공식의 다른 문항)인가 — 시작 · 끝을 한 번씩 센다(ia-design §5)
@@ -46,13 +49,17 @@ export function SessionRunner({ catalog, initial, formulaTag, explore, resume }:
   const paperLoading = useRef(false)
   useEffect(() => {
     let alive = true
-    void Promise.all([loadSyncedDissectionRecord().then(r => r.record), cachedExamIds(REFLOW_VERSION)]).then(([rec, cached]) => {
+    void Promise.all([loadSyncedDissectionRecord(), cachedExamIds(REFLOW_VERSION)]).then(([synced, cached]) => {
       if (!alive) return
+      const rec = synced.record
+      // 「이어서」 인데 서버 사본을 못 읽었고 기기에 이어 갈 세트도 없다 — 새 세트를 짜서 active 를 덮지 않는다(resume-decision)
+      const activeItems = resume && rec.active ? rec.active.items : null
+      const fromUrl = (activeItems ?? initial).map(id => catalog.items.find(i => i.id === id)).filter((i): i is DissectionItem => Boolean(i))
+      const valid = fromUrl.length === 3 && new Set(fromUrl.map(i => i.id)).size === 3 && new Set(fromUrl.map(i => i.type_id)).size === 1 && fromUrl[0].topic !== fromUrl[1].topic
+      if (!explore && resumeDecision({ resume: Boolean(resume), reason: synced.reason, activeValid: activeItems !== null && valid }) === 'unavailable') { setBlocked('server'); return }
       recordRef.current = rec; setRecord(rec)
       startCounts.current = { predictions: rec.predictions.length, formulas: rec.formulas.length, families: new Set(rec.predictions.flatMap(p => p.family ? [p.family] : [])) }
       if (explore) { const siblings = catalog.items.filter(i => i.type_id === catalog.items.find(i => i.id === explore)?.type_id); setSlots(siblings); setIndex(Math.max(0, siblings.findIndex(i => i.id === explore))); const inspected = { ...rec, inspected: [...new Set([...(rec.inspected ?? []), explore])] }; recordRef.current = inspected; setRecord(inspected); saves.current = saves.current.then(async () => { if (!await saveDissectionRecord(inspected)) setMemoryOnly(true) }); return }
-      const fromUrl = (resume && rec.active ? rec.active.items : initial).map(id => catalog.items.find(i => i.id === id)).filter((i): i is DissectionItem => Boolean(i))
-      const valid = fromUrl.length === 3 && new Set(fromUrl.map(i => i.id)).size === 3 && new Set(fromUrl.map(i => i.type_id)).size === 1 && fromUrl[0].topic !== fromUrl[1].topic
       const now = Date.now()
       const chosen = valid ? fromUrl : composeDissection(catalog, rec, now, cached, formulaTag)
       const last = chosen[2]
@@ -70,6 +77,9 @@ export function SessionRunner({ catalog, initial, formulaTag, explore, resume }:
       }
       setSlots(chosen)
       if (resume && rec.active && valid) { setIndex(rec.active.index); setPairSeen(rec.active.pairSeen); setLoci(rec.active.loci) }
+    }).catch(() => {
+      // 기록 읽기가 던졌다 — 「여는 중…」 에 머물지 않고 다시 열기를 보인다(세트를 짜거나 저장하지 않는다)
+      if (alive) setBlocked('failed')
     })
     return () => { alive = false }
   }, [catalog, initial, formulaTag, explore, resume])
@@ -103,6 +113,17 @@ export function SessionRunner({ catalog, initial, formulaTag, explore, resume }:
     focusOnAdvance.current = false
     target.focus({ preventScroll: true })
   }, [index, pairSeen, paper, record])
+  if (blocked) {
+    // 다시 열기는 문서 이동(<a>) — 같은 주소 Link 는 새 읽기를 하지 않을 수 있다. 「새로 시작」 만 학습자의 선택으로 새 세트를 짠다
+    const self = resume ? '/csat/dissect?resume=1' : '/csat/dissect'
+    return (
+      <section className={styles.empty} role={blocked === 'failed' ? 'alert' : 'status'} data-testid="session-blocked" data-reason={blocked}>
+        <p className="break-keep">{blocked === 'server' ? '진행 중이던 세트를 지금 불러오지 못했어요 — 세트가 사라진 게 아니에요. 다른 기기의 진행을 덮지 않으려고 새 세트를 만들지 않았어요.' : '학습 기록을 지금 읽지 못했어요. 잠시 뒤 다시 열어 주세요.'}</p>
+        <a className={styles.primary} href={self} data-testid="session-reload">다시 열기</a>
+        {blocked === 'server' ? <Link className={styles.textButton} href="/csat/dissect" data-testid="session-start-new">새로 시작</Link> : null}
+      </section>
+    )
+  }
   if (!record) return <p aria-busy="true" className={styles.quiet}>해부할 문항을 여는 중…</p>
   if (!slots.length) return <section className={styles.empty}><p>이 공식으로 대조할 문항을 준비하고 있어요.</p><Link className={styles.primary} href="/csat">홈으로</Link></section>
   if (!explore && !reading && index === 2 && !pairSeen) return <section className={styles.pair} data-testid="pair-comparison"><p className={styles.eyebrow}>두 문항을 나란히 기억해 봅니다</p><h1 tabIndex={-1}>같은 유형,<br />어디가 달랐나요?</h1><dl><dt>같았던 것</dt><dd>{slots[0].formula === slots[1].formula ? slots[0].formula : '같은 유형에서도 근거를 연결하는 방식은 달랐어요.'}</dd><dt>달랐던 것</dt><dd>{slots[0].topic} / {slots[1].topic}<br />{slots[0].format} / {slots[1].format}<br />근거 자리 · {loci[slots[0].id]} / {loci[slots[1].id]}</dd></dl><p className={styles.quiet}>마지막 한 문항에서 직접 확인해 보세요.</p><button className={styles.primary} onClick={() => { focusOnAdvance.current = true; setPairSeen(true); window.scrollTo(0, 0) }}>다른 지문에서 확인하기</button></section>

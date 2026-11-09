@@ -23,11 +23,13 @@ const memory = new Map<string, { camera: Camera; selected: string | null }>()
 const ICON = { task: BookOpen, meaning: GitBranch, option: GitBranch, design: Sparkles, principle: Network, comparison: FileText, analysis: FileText }
 const HOME: Camera = { x: -8, y: 8, scale: .8 }
 
-export function AnalysisOverview({ itemId, version, title, typeName, disclosed, inquiry, support, blocks, pairs, skeleton, paper, source, onSource, onReveal, revealPending, revealFailed, onDetail, steps, cursor, onPlay, onStep, interrupted, currentSlug = '', carry = '', returnTo = null }: {
+export function AnalysisOverview({ itemId, version, title, typeName, disclosed, inquiry, support, blocks, pairs, skeleton, paper, source, onSource, onReveal, revealPending, revealFailed, revealFailedText = null, onDetail, steps, cursor, onPlay, onStep, interrupted, currentSlug = '', carry = '', returnTo = null }: {
   itemId: string; version: number | null; title: string; typeName: string | null; disclosed: boolean
   inquiry: InquiryRecord | null; support: MeaningSupportView | null; blocks: TheaterBlock[]; pairs: V3PairView[]; skeleton: SkeletonSentence[] | null
   paper: { catalog: LearnerCatalog; examId: string; no: number }; source: PaperPassage | null
   onSource: (value: PaperPassage) => void; onReveal: () => Promise<boolean>; revealPending: boolean; revealFailed: boolean
+  /** 실패 사유 문구(판본 변경 · 보류 · 로그인 · 그 밖) — 없으면 일반 문구 */
+  revealFailedText?: string | null
   onDetail: (scene: SceneId) => void; steps: TheaterStep[]; cursor: number; onPlay: (from: number) => void; onStep: (index: number) => void
   interrupted: boolean
   /** The item page owns validation of these existing comparison-return values. */
@@ -203,7 +205,7 @@ export function AnalysisOverview({ itemId, version, title, typeName, disclosed, 
             {!disclosed ? <div className={styles.revealNote} data-canvas-panel data-testid="overview-reveal-gate">
               <span className={styles.revealIcon}><GitBranch size={28} /></span><h3>원문에서 판단으로 이어지는 관계</h3><p>정답·해설을 포함한 분석을 열면 의미와 선지의 연결을 함께 볼 수 있어요.</p>
               <button type="button" onClick={() => void openAnalysis()} disabled={revealPending}>{revealPending ? '분석을 여는 중…' : '정답·해설을 포함해 관계 보기'}<ArrowRight size={16} /></button>
-              {revealFailed ? <p role="status">분석을 열지 못했어요. 잠시 뒤 다시 눌러 주세요.</p> : null}
+              {revealFailed ? <p role="status" data-testid="overview-reveal-failed">{revealFailedText ?? '분석을 열지 못했어요. 잠시 뒤 다시 눌러 주세요.'}</p> : null}
             </div> : null}
             {!list && graph.nodes.map(node => {
               const Icon = ICON[node.kind]

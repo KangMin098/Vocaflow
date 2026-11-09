@@ -20,10 +20,14 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react'
 
 import { track } from '@/lib/analytics/client'
+import { LECTURE_LOAD_TEXT, lectureLoadMessage } from '@/lib/csat/lecture/load-error'
 import { LecturePlayer, type PlayerState } from '@/lib/csat/lecture/player'
 import { targetKey } from '@/lib/csat/lecture/targets'
 import { loadVoices, pickVoice, SilentAdapter, WebSpeechAdapter } from '@/lib/csat/lecture/tts'
 import type { Lecture, LectureRole } from '@/lib/csat/lecture/types'
+
+/** 강의 불러오기 실패 — message 는 언제나 닫힌 학습자 문구(load-error) */
+class LectureLoadError extends Error {}
 
 export type LectureMode = 'unknown' | 'voice' | 'silent'
 export type StageStatus = 'idle' | 'loading' | 'playing' | 'paused' | 'ended' | 'error'
@@ -173,8 +177,9 @@ export function LectureStage({
       setError(null)
       try {
         const res = await fetch(`/api/csat/lecture?item=${encodeURIComponent(slug)}${want === 'until' ? '&scope=until' : ''}`, { cache: 'no-store' })
-        const json = (await res.json()) as { ok: boolean; lecture?: Lecture; error?: string; disclosure?: { scope: LectureScope; stopBefore: number } }
-        if (!json.ok || !json.lecture) throw new Error(json.error ?? '강의를 불러오지 못했어요')
+        // 비-JSON(HTML 500 · 프록시) 본문은 null — 파싱 오류 메시지가 화면에 가지 않는다. 실패 문구는 상태 코드로만 고른다(lib/csat/lecture/load-error)
+        const json = (await res.json().catch(() => null)) as { ok?: boolean; lecture?: Lecture; disclosure?: { scope: LectureScope; stopBefore: number } } | null
+        if (!res.ok || !json?.ok || !json.lecture) throw new LectureLoadError(lectureLoadMessage(res.status, json))
         scopeRef.current = want
         setScope(want)
         setStopBefore(json.disclosure?.stopBefore ?? null)
@@ -209,7 +214,8 @@ export function LectureStage({
         return player
       } catch (e) {
         setStatus('error')
-        setError(e instanceof Error ? e.message : '강의를 불러오지 못했어요')
+        // 닫힌 학습자 문구만 — 네트워크 · 음성 초기화 예외의 원문(e.message)은 화면에 내지 않는다
+        setError(e instanceof LectureLoadError ? e.message : LECTURE_LOAD_TEXT.fetch)
         loading.current = null
         return null
       }

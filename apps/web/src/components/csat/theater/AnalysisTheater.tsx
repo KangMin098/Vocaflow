@@ -62,6 +62,7 @@ import { touchedItems, withView } from '@/lib/csat/continuity'
 import { pickNextItem } from '@/lib/csat/next-item'
 import { distractorsAreTrue, teachingModelOf } from '@/lib/csat/teaching-contract'
 import { toItemSlug } from '@/lib/csat/item-slug'
+import { REVEAL_FAILED_TEXT, revealFailureReason, type RevealFailure } from '@/lib/csat/theater-reveal-failure'
 import { createClient as createBrowserClient } from '@/lib/supabase/client'
 import { loadSyncedDissectionRecord, updateDissectionRecord } from '@/lib/csat/session/store'
 import type { CheckAttempt, DissectionRecord, Prediction, ReasoningNote, SelfExplanation } from '@/lib/csat/dissect'
@@ -121,6 +122,13 @@ import finderStyles from '@/components/csat/browse/item-finder.module.css'
 import { EMPTY_FILTER } from '@/lib/csat/browse-model'
 import { EMPTY_SELECTION, finderItemHref, finderOriginFor, selectionFromBrowseHref, type FinderSelection } from '@/lib/csat/item-finder'
 import styles from './theater.module.css'
+
+/** 「정답 보기」 요청 실패 — 사유(상태 코드로 가른 닫힌 값)를 실어 catch 에서 문구로 바꾼다 */
+class RevealRequestFailed extends Error {
+  constructor(readonly reason: RevealFailure) {
+    super(reason)
+  }
+}
 
 const RATES = [0.9, 1, 1.15] as const
 
@@ -365,7 +373,9 @@ export function AnalysisTheater({
     pendingRevealFocus.current = false
     return focusRevealedAnswer(document)
   }, [revealed])
-  const [revealState, setRevealState] = useState<'idle' | 'pending' | 'failed'>('idle')
+  // 실패는 사유별로 — 판본 변경 · 보류 · 로그인 · 신원 확인 실패 · 그 밖(lib/csat/theater-reveal-failure)
+  const [revealState, setRevealState] = useState<'idle' | 'pending' | { failed: RevealFailure }>('idle')
+  const revealFailed = typeof revealState === 'object' ? revealState.failed : null
   const merged = useMemo(
     () =>
       revealed
@@ -981,8 +991,8 @@ export function AnalysisTheater({
         // tool — 화면에 D 판단 도구가 있으면 그 결속(라우트가 지금 결속과 대조), 없으면 null(도구 없는 정상 공개 · T-0161 r2)
         body: JSON.stringify({ analysisVersion, clientExposureId: crypto.randomUUID(), source, tool: judgmentItem ? { analysisVersion: judgmentItem.version.analysisVersion, unitsHash: judgmentItem.version.unitsHash } : null }),
       })
-      const body = (await res.json().catch(() => null)) as { ok?: boolean; reveal?: AnswerReveal } | null
-      if (!res.ok || !body?.ok || !body.reveal) throw new Error(String(res.status))
+      const body = (await res.json().catch(() => null)) as { ok?: boolean; reveal?: AnswerReveal; code?: string } | null
+      if (!res.ok || !body?.ok || !body.reveal) throw new RevealRequestFailed(revealFailureReason(res.status, body))
       // 강의(전체 · 경계 계속)로 연 경우는 포커스 요청을 남기지 않는다(T-0140)
       pendingRevealFocus.current = source === 'judgment_scene' && !overview
       setRevealed(body.reveal)
@@ -991,9 +1001,9 @@ export function AnalysisTheater({
       // 판단 장면에서 학습자가 누른 「정답 보기」 — 누른 단추가 사라지므로 포커스를 공개된 정답 근거 제목으로 옮긴다(문서 밖으로 빠지지 않게).
       // 실제 이동은 revealed 커밋 뒤 useLayoutEffect 가 한다. 강의(전체 · 경계 계속)로 연 경우는 옮기지 않는다(강의 진행이 포커스를 가져가지 않는 계약)
       return true
-    } catch {
-      // 기록 실패 · 판본 변경 · 보류 — 정답을 보이지 않는다(서버도 보내지 않았다)
-      setRevealState('failed')
+    } catch (e) {
+      // 기록 실패 · 판본 변경 · 보류 · 로그인 — 정답을 보이지 않는다(서버도 보내지 않았다). 사유는 문구로 가른다
+      setRevealState({ failed: e instanceof RevealRequestFailed ? e.reason : 'fetch' })
       return false
     }
   }
@@ -1002,9 +1012,9 @@ export function AnalysisTheater({
       <button type="button" className={styles.back} onClick={() => void requestReveal('judgment_scene')} disabled={revealState === 'pending'} data-testid="answer-reveal">
         {revealState === 'pending' ? '정답을 여는 중…' : '정답 보기'}
       </button>
-      {revealState === 'failed' ? (
-        <p className="break-keep" role="status" data-testid="answer-reveal-failed">
-          지금은 정답을 열 수 없어요. 잠시 뒤 다시 눌러 주세요.
+      {revealFailed ? (
+        <p className="break-keep" role="status" data-testid="answer-reveal-failed" data-reason={revealFailed}>
+          {REVEAL_FAILED_TEXT[revealFailed]}
         </p>
       ) : null}
     </>
@@ -1495,7 +1505,7 @@ export function AnalysisTheater({
           disclosed={Boolean(revealed) && !withheld} inquiry={inquiry} support={ms}
           blocks={shownBlocks} pairs={v3Pairs} skeleton={map?.sentences ?? null}
           paper={paper} source={quotePassage} onSource={setQuotePassage}
-          onReveal={() => requestReveal('judgment_scene')} revealPending={revealState === 'pending'} revealFailed={revealState === 'failed'}
+          onReveal={() => requestReveal('judgment_scene')} revealPending={revealState === 'pending'} revealFailed={revealFailed !== null} revealFailedText={revealFailed ? REVEAL_FAILED_TEXT[revealFailed] : null}
           onDetail={(id) => { selectEnvironment(false, 'replace'); selectScene(id) }}
           steps={steps} cursor={cursor} onPlay={requestPlay} onStep={goto}
           interrupted={Boolean(chooser || atBoundary)}
