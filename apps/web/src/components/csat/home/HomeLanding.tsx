@@ -57,6 +57,9 @@ export function HomeLanding({
   const bannerId = useId()
   const returnTask = restore?.task ?? null
   const rec = useCsatRecord()
+  // T-0456 — 서버 사본을 못 읽었다(reason=server_unavailable). 기기 기록이 비어 있어도 「기록 없음 · 처음 시작」이 아니라 「못 읽음」이다.
+  //   ContinueCard · RecordScreen 은 이미 가르는데 홈 레일 · 첫 제안은 같게 그렸다 — 레일 수는 확정하지 않고(null) 첫 제안에는 안내 한 줄을 둔다
+  const recordUnavailable = rec?.reason === 'server_unavailable'
   const due = rec ? dueNow(rec.record, rec.now).length : null
   const set = rec ? activeSet(rec.record) !== null : null
   // 이어서 = 진행 중 세트 또는 오늘 할 복습(기기 기록의 실제 과제) — 둘 다 ContinueCard 가 행동을 맡는다
@@ -79,6 +82,10 @@ export function HomeLanding({
     setTaskFound(true)
   }, [returnTask, map])
   const suggest = pickHomeSuggestion({ map, focusKind, returned: returned !== null, activeSet: ongoing, mapProgress: progress ? { check: !!progress.check, plan: !!progress.plan } : null })
+  // 「이어서」 카드(ContinueCard)가 그려지는 분기 — 그 카드가 같은 못 읽음 안내를 스스로 내므로 홈은 겹쳐 말하지 않는다
+  const continueCardShown = suggest === 'resume' && !(!set && !(due ?? 0) && itemResume)
+  // 기록을 못 읽은 채 「아직 미측정 · 첫 확인을 시작」 순서를 권하지 않는다 — 지도 안내(일반)로 대신한다
+  const startFlow = suggest === 'no_records' && !recordUnavailable
 
   // 홈 상태는 기록을 읽은 **뒤** 한 번만 센다(지속 학습 지표 분모 · ia-design §5) — 이번엔 고른 첫 제안도 함께(닫힌 열거형)
   const sent = useRef(false)
@@ -99,8 +106,9 @@ export function HomeLanding({
   }, [rec, suggest])
 
   return (
-    <div className={styles.root} data-csat-space data-testid="csat-home" data-suggest={rec ? suggest : 'loading'}>
-      <CsatRail place="home" exams={exams} dueCount={rec ? (due ?? 0) + (set ? 1 : 0) : null} />
+    <div className={styles.root} data-csat-space data-testid="csat-home" data-suggest={rec ? suggest : 'loading'} data-record={rec ? (recordUnavailable ? 'unavailable' : 'ok') : 'loading'}>
+      {/* 서버 사본을 못 읽었으면 수를 확정하지 않는다(null) — 기기 기록만의 수를 「이어서 · 복습할 것」으로 팔지 않는다 */}
+      <CsatRail place="home" exams={exams} dueCount={rec && !recordUnavailable ? (due ?? 0) + (set ? 1 : 0) : null} />
 
       <div className={`min-w-0 ${l.main}`}>
         <header className={`${styles.topbar} ${l.topbar}`}>
@@ -123,6 +131,13 @@ export function HomeLanding({
             </svg>
             <div className={l.suggestCard}>
             <div className={l.suggestHeading}><Compass size={15} aria-hidden="true" /><span>지금 이어갈 학습</span><span className={l.suggestBadge}>내 학습 공간</span></div>
+            {recordUnavailable && !continueCardShown && (
+              <p className={`${home.cardLead} break-keep`} role="status" data-testid="home-record-unavailable">
+                <AlertTriangle size={13} aria-hidden="true" /> 저장된 학습 기록을 지금 불러오지 못했어요. 기록이 없다는 뜻이 아니에요.{' '}
+                {/* 문서 다시 불러오기(<a>) — 클라이언트 캐시의 기록 상태를 다시 쓰지 않는다(ContinueCard 와 같은 경로) */}
+                <a href="/csat" className={l.inlineLink} data-testid="home-record-reload">다시 열기<ArrowRight size={14} aria-hidden="true" /></a>
+              </p>
+            )}
             {suggest === 'error' ? (
               <div className={home.card} role="alert" data-testid="home-map-error">
                 <p className={home.cardBack}>
@@ -241,12 +256,12 @@ export function HomeLanding({
                   ? '먼저 목표 점수를 정하면 지도가 지금 근거로 먼저 확인할 것을 골라요.'
                   : suggest === 'check'
                   ? '지도가 지금 근거로 먼저 확인할 것 하나를 골라 두었어요.'
-                  : suggest === 'no_records'
+                  : startFlow
                     // T-0079 — 기록 0 = 미측정 · 시작 전(약점 아님). 시험 기록은 필수 조건이 아니다 — 지도에서 계획 → 자료 → 직접 확인으로 시작할 수 있다
                     ? '아직 미측정이에요. 지도에서 첫 확인을 시작해요.'
                     : '지도에서 지금 근거와 다음 단계(자료 · 대기 이유 포함)를 확인하세요.'}{' '}
                 <Link href="/csat/diagnosis?tab=map" className={l.inlineLink}>학습지도 열기<ArrowRight size={14} aria-hidden="true" /></Link>
-                {suggest === 'no_records' && <span className={l.startFlow} role="list" aria-label="첫 학습 순서"><span role="listitem"><ListChecks size={18} aria-hidden="true" />계획 선택</span><ArrowRight size={15} aria-hidden="true" /><span role="listitem"><Library size={18} aria-hidden="true" />자료 받기</span><ArrowRight size={15} aria-hidden="true" /><span role="listitem"><ClipboardCheck size={18} aria-hidden="true" />직접 확인</span></span>}
+                {startFlow && <span className={l.startFlow} role="list" aria-label="첫 학습 순서"><span role="listitem"><ListChecks size={18} aria-hidden="true" />계획 선택</span><ArrowRight size={15} aria-hidden="true" /><span role="listitem"><Library size={18} aria-hidden="true" />자료 받기</span><ArrowRight size={15} aria-hidden="true" /><span role="listitem"><ClipboardCheck size={18} aria-hidden="true" />직접 확인</span></span>}
               </p>
             )}
             </div>
