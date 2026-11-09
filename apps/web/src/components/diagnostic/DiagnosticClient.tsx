@@ -14,6 +14,7 @@ import { Fragment, useCallback, useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { subscribeSet } from '@/app/(main)/library/vocab/actions'
+import { isImportPending } from '@/components/library/vocab/subscribe-outcome'
 import { useToast } from '@/components/ui/Toast'
 import { SealMark } from '@/components/ui/press'
 import { createClient } from '@/lib/supabase/client'
@@ -792,7 +793,10 @@ export function DiagnosticClient({
         toast.error(
           res.reason === 'not_published'
             ? '이 단어장은 지금 담을 수 없어요. 오늘 할 일에서 다른 걸 골라볼까요?'
-            : (res.message ?? '단어장을 담지 못했어요. 오늘 할 일에서 이어가 주세요.'),
+            : isImportPending(res)
+              // 구독은 기록됐다 — 「담지 못했어요」로만 말하면 공용 단어장에서 「구독 중 · 단어 0개」를 보고 어리둥절하다
+              ? '구독은 됐지만 단어를 담지 못했어요. 공용 단어장에서 「다시 담기」로 마칠 수 있어요.'
+              : (res.message ?? '단어장을 담지 못했어요. 오늘 할 일에서 이어가 주세요.'),
         )
         router.push('/hub')
         return

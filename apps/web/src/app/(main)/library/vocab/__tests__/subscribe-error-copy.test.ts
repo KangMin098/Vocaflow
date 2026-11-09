@@ -86,3 +86,38 @@ describe('subscribeSet — 실패 메시지는 학습자 문장', () => {
     expect((await failed()).length).toBeGreaterThan(0)
   })
 })
+
+async function failure() {
+  const r = await subscribeSet('set-1')
+  if (r.ok) throw new Error('unreachable')
+  return r
+}
+
+describe('subscribeSet — 부분 성공(구독 행은 남고 단어 적재만 실패)은 subscribed:true 로 가른다', () => {
+  it('세트 조회 · 구독 upsert 실패(구독 행 없음) → subscribed 표지 없음', async () => {
+    ctl.tables.shared_word_sets = { data: null, error: { message: 'boom' } }
+    expect((await failure()).subscribed).toBeUndefined()
+    ctl.tables.shared_word_sets = { data: publishedSet, error: null }
+    ctl.tables.user_word_set_subscriptions = { data: null, error: { message: 'boom' } }
+    expect((await failure()).subscribed).toBeUndefined()
+  })
+
+  it('단어 조회 실패 · 보유 조회 실패 · 챕터 RPC 실패 → subscribed:true', async () => {
+    ctl.tables.shared_words = { data: null, error: { message: 'boom' } }
+    expect((await failure()).subscribed).toBe(true)
+    ctl.tables.shared_words = { data: [{ word: 'abated', lemma: 'abate', meaning_ko: '약해지다', source_sentence: null, example_en: null, pronunciation: null, part_of_speech: null, cefr_level: null }], error: null, count: 1 }
+    ctl.tables.vocabularies = { data: null, error: { message: 'boom' } }
+    expect((await failure()).subscribed).toBe(true)
+    ctl.tables.shared_word_sets = { data: { ...publishedSet, category: 'library_book', curation_query: { book_id: 'b1', chapter_idx: 2 } }, error: null }
+    ctl.rpc = { data: null, error: { message: 'boom' } }
+    expect((await failure()).subscribed).toBe(true)
+  })
+
+  it('실패 뒤 같은 세트를 다시 담으면(재호출) 구독 upsert 는 다시 지나가고 단어 담기만 끝낸다 — ok:true', async () => {
+    ctl.tables.shared_words = { data: null, error: { message: 'boom' } }
+    expect((await failure()).subscribed).toBe(true)
+    ctl.tables.shared_words = { data: [{ word: 'abated', lemma: 'abate', meaning_ko: '약해지다', source_sentence: null, example_en: null, pronunciation: null, part_of_speech: null, cefr_level: null }], error: null, count: 1 }
+    const again = await subscribeSet('set-1')
+    expect(again).toMatchObject({ ok: true, importedCount: 1, alreadyOwnedCount: 0, totalWords: 1 })
+  })
+})
