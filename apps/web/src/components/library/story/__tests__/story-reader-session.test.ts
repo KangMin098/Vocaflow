@@ -708,6 +708,33 @@ describe('인증 재확인(BFCache recheck) 중에 도착한 결과 — 적용�
     gone.guard.recheck({ currentUserId: () => new Promise<string | null>(() => {}) })
     d2.resolve(pos(1))
     await p2
-    expect(gone.session.getSnapshot()).toEqual({ navPending: null, completing: [], completedLocal: [], counts: null, status: null, denied: null })
+    expect(gone.session.getSnapshot()).toEqual({ navPending: null, completing: [], completedLocal: [], counts: null, lastUnitIndex: null, status: null, denied: null })
+  })
+})
+
+describe('마지막으로 연 단위 — 위치 기록 성공 결과를 스냅샷에 남긴다(서버 진도보다 우선 · 서버 왕복 없음)', () => {
+  it('성공한 위치 기록의 lastUnitIndex 를 담고, 실패 · 낡은 결과는 바꾸지 않는다', async () => {
+    const { session } = setup()
+    expect(session.getSnapshot().lastUnitIndex).toBeNull()
+    await session.go(0, 'start')
+    expect(session.getSnapshot().lastUnitIndex).toBe(0)
+    await session.go(2, 'navigate')
+    expect(session.getSnapshot().lastUnitIndex).toBe(2)
+
+    const d = deferred<PosResult>()
+    const failing = setup({ actions: { recordPosition: () => d.promise } })
+    const p = failing.session.go(1, 'navigate')
+    d.resolve(fail('temporary'))
+    await p
+    expect(failing.session.getSnapshot().lastUnitIndex).toBeNull()
+  })
+
+  it('화면을 떠나면(detach) 비우고, 완료 기록은 마지막 위치를 바꾸지 않는다', async () => {
+    const { session } = setup()
+    await session.go(1, 'navigate')
+    await session.complete(1)
+    expect(session.getSnapshot().lastUnitIndex).toBe(1)
+    session.detach()
+    expect(session.getSnapshot().lastUnitIndex).toBeNull()
   })
 })

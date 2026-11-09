@@ -753,7 +753,8 @@ function deriveView(state: ReadyState, snap: StoryReaderSnapshot): ReaderView {
   const flag = (context.progress?.completed ?? false) || (snap.counts?.completed ?? false)
   const counts = { completedUnitCount: completedCount, unitCount, completed: flag }
   const hasRecord = context.progress !== null || snap.counts !== null || completed.size > 0
-  const lastUnitIndex = context.progress?.lastUnitIndex ?? null
+  // 이 화면에서 기록한 마지막 위치가 서버 진도(라우터 캐시로 30초 전 값일 수 있다)보다 새롭다 — 「마지막으로 연 단위」 · 「이어 읽기」 목적지
+  const lastUnitIndex = snap.lastUnitIndex ?? context.progress?.lastUnitIndex ?? null
   return {
     toc,
     completed,
