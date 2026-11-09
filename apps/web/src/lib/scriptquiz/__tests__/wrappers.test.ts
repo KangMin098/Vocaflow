@@ -55,7 +55,7 @@ describe('proposed chapter wrapper', () => {
   })
   it('missing new submit never falls back to old answer RPC', async () => {
     rpc.mockResolvedValue({ data: null, error: { message: 'function missing' } })
-    expect((await gradeScriptQuizAnswer(book, Q, 1)).ok).toBe(false)
+    expect(await gradeScriptQuizAnswer(book, Q, 1)).toEqual({ ok: false, error: '지금은 채점할 수 없어요. 다시 시도해 주세요.' })
     expect(rpc.mock.calls.map(x => x[0])).toEqual(['submit_book_chapter_quiz_answer'])
   })
   it('missing new public query throws, no old answer fallback', async () => {
