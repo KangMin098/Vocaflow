@@ -285,7 +285,7 @@ function FlashcardSessionBody({
       // DB 연동 전 임시 큐. 연동 후엔 supabase.from('vocabularies').update(...) 직접 호출.
       const queued = {
         cardId: result.card.id,
-        word: currentWord.text,
+        word: currentWord.srsWord ?? currentWord.text,
         cardUpdate: cardToUpdatePayload(result.card),
         rating: result.log.rating,
         reviewedAt: result.log.reviewedAt.toISOString(),
