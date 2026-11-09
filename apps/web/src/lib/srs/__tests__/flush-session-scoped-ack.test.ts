@@ -66,7 +66,7 @@ describe('flushScopedPending', () => {
     const keys = [key('harbor', 1), key('lantern', 2), key('meadow', 3)]
     h.respond = () => ack([key('harbor', 1)])
     const first = await flush.flushScopedPending('user-A', keys)
-    expect(first).toEqual({ status: 'sent', acked: [key('harbor', 1)], missing: [] })
+    expect(first).toEqual({ status: 'sent', acked: [key('harbor', 1)], missing: [], skipped: [] })
     expect(queue().map((p) => [p.word, p.rating, p.reviewedAt])).toEqual([['lantern', 4, at(2)], ['meadow', 1, at(3)]])
     h.respond = null
     const second = await flush.flushScopedPending('user-A', [key('lantern', 2), key('meadow', 3)])
@@ -94,7 +94,7 @@ describe('flushScopedPending', () => {
     h.respond = () => ack([key('old', 0)])
     const r = await flush.flushScopedPending('user-A', [key('harbor', 1)])
     expect(h.calls[0].map((i) => i.word)).toEqual(['harbor'])
-    expect(r).toEqual({ status: 'sent', acked: [], missing: [] })
+    expect(r).toEqual({ status: 'sent', acked: [], missing: [], skipped: [] })
     expect(queue().map((p) => p.word)).toEqual(['old', 'harbor'])
     // 함께 보낸 경우(includeUnscoped)에는 그 ACK 로 지워도 된다(기존 동작)
     const r2 = await flush.flushScopedPending('user-A', [key('harbor', 1)], { includeUnscoped: true })
@@ -106,7 +106,7 @@ describe('flushScopedPending', () => {
     seed([entry('harbor', 1, 'user-A')])
     const { flush } = await load()
     const r = await flush.flushScopedPending('user-A', [key('harbor', 1), key('ghost', 9)])
-    expect(r).toEqual({ status: 'sent', acked: [key('harbor', 1)], missing: [key('ghost', 9)] })
+    expect(r).toEqual({ status: 'sent', acked: [key('harbor', 1)], missing: [key('ghost', 9)], skipped: [] })
     expect(h.calls[0].map((i) => i.word)).toEqual(['harbor'])
     const none = await flush.flushScopedPending('user-A', [key('ghost', 9)])
     expect(none).toEqual({ status: 'nothing-queued', acked: [], missing: [key('ghost', 9)] })
@@ -142,5 +142,14 @@ describe('flushScopedPending', () => {
     h.respond = () => ack([key('harbor', 1)])
     expect(await flush.flushPendingSession()).toBeUndefined()
     expect(queue().map((p) => p.word)).toEqual(['lantern'])
+  })
+
+  it('적용 없이 ACK 된 키(단어장에 없음 등)는 큐에서 내리되 저장(acked)이 아니라 skipped 로 돌려준다', async () => {
+    seed([entry('harbor', 1, 'user-A'), entry('ghostword', 2, 'user-A')])
+    const { flush } = await load()
+    h.respond = () => ({ ok: true, persisted: 1, skipped: 1, duplicated: 0, unknownModule: 0, acked: [key('harbor', 1), key('ghostword', 2)], skippedKeys: [key('ghostword', 2)] })
+    const r = await flush.flushScopedPending('user-A', [key('harbor', 1), key('ghostword', 2)])
+    expect(r).toEqual({ status: 'sent', acked: [key('harbor', 1)], missing: [], skipped: [key('ghostword', 2)] })
+    expect(queue()).toEqual([])
   })
 })
