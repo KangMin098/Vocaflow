@@ -93,6 +93,9 @@ export function DictationSessionClient() {
     unknownHintCount,
     awaitingFinish,
     finishSaved,
+    finishing,
+    finishFailed,
+    retryFinish,
     submitAnswer,
     consumeHint,
     noteReplay,
@@ -437,6 +440,39 @@ export function DictationSessionClient() {
           ` 그중 힌트를 쓴 문항은 힌트 단계가 남아 있지 않아, 그 안의 단어 ${unknownHintCount}개는 이번 복습 일정에 반영하지 않아요.`}
       </p>
     ) : null
+
+  // 완주 저장 중 · 확정 실패 — 저장이 확인되기 전에는 결과 화면으로 넘어가지 않는다
+  if (session && viewable && (finishing || finishFailed) && !isComplete) {
+    return (
+      <div className="mx-auto flex max-w-md flex-col items-center gap-4 px-4 py-16 text-center" data-dictation-finish={finishFailed ? 'failed' : 'saving'}>
+        {finishFailed ? (
+          <>
+            <div role="alert">
+              <h2 className="break-keep font-display text-[16px] font-[700] text-[var(--t1)]">결과를 저장하지 못했어요</h2>
+              <p className="mt-1.5 break-keep font-body text-[13px] leading-relaxed text-[var(--t2)]">
+                푼 답은 이 화면에 그대로 있어요. 연결을 확인한 뒤 다시 저장해 주세요.
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => {
+                if (usable()) retryFinish()
+              }}
+              className={`inline-flex min-h-[44px] items-center gap-2 rounded-[var(--r-md)] px-4 font-display text-[13px] font-[700] text-[var(--ti)] shadow-[var(--sh-sm)] ${FOCUS_RING}`}
+              style={{ background: `linear-gradient(135deg, ${DICTATION_ACCENT}, #1D4ED8)` }}
+            >
+              다시 저장하기
+              <ArrowRight size={14} aria-hidden />
+            </button>
+          </>
+        ) : (
+          <p role="status" className="break-keep font-body text-[14px] text-[var(--t2)]">
+            결과를 저장하는 중...
+          </p>
+        )}
+      </div>
+    )
+  }
 
   // 모든 문항이 이미 저장됐는데 완주 기록이 없다 — 마지막 문항을 다시 풀게 하지 않고, 누르면 저장된 결과로 마친다
   if (session && awaitingFinish && viewable) {

@@ -242,18 +242,24 @@ export interface AttemptInput {
   targetHits: string[]
 }
 
+/**
+ * 적재 결과 — 완주는 이것을 기다린다(마지막 문항 적재보다 완주가 먼저 끝나 결과 화면에서 그 문항이 빠지지 않게).
+ * saved = 적재(또는 같은 문항 행이 이미 있음) · local = 이 기기 전용 세션 · identity = 로그인 없음/주인과 다른 사용자 · failed = 오류.
+ */
+export type AttemptSaveResult = 'saved' | 'local' | 'identity' | 'failed'
+
 export async function saveDictationAttempt(
   client: SupabaseClient,
   input: AttemptInput,
-): Promise<void> {
-  if (input.sessionId.startsWith('local-')) return
+): Promise<AttemptSaveResult> {
+  if (input.sessionId.startsWith('local-')) return 'local'
   try {
     const {
       data: { user },
     } = await client.auth.getUser()
-    if (!user) return
+    if (!user) return 'identity'
     // 세션 주인과 지금 사용자가 다르면 남기지 않는다(옛 화면의 늦은 제출이 다른 계정으로 적재되지 않게)
-    if (input.expectedOwner !== undefined && input.expectedOwner !== user.id) return
+    if (input.expectedOwner !== undefined && input.expectedOwner !== user.id) return 'identity'
     // upsert + ignoreDuplicates — `uniq_dictation_attempt_item`(session_id, item_idx) 에
     // 걸리면 **조용히 넘긴다**. 그게 옳은 동작이다: 같은 문항의 두 번째 적재는 데이터
     // 오염이지 학습자의 새 시도가 아니다(두 탭에서 같은 세션을 열었을 때 생긴다).
@@ -281,10 +287,15 @@ export async function saveDictationAttempt(
     //    PostgREST 가 onConflict 를 해석하지 못해 **한 행도 안 남는다**(중복보다 나쁘다).
     //    실측 2026-08-16: 인덱스를 내리고 두 탭 시나리오를 돌리니 적재가 0행이었다.
     //    그래서 오류를 통째로 삼키지 않고 흔적을 남긴다 — 학습은 계속하되 진단은 가능하게.
-    if (error) console.error('[dictation] attempt 적재 실패:', error.message)
+    if (error) {
+      console.error('[dictation] attempt 적재 실패:', error.message)
+      return 'failed'
+    }
+    return 'saved'
   } catch (e) {
     // 학습 흐름은 막지 않는다. 다만 "왜 안 남았는지" 를 영영 모르게 두지도 않는다.
     console.error('[dictation] attempt 적재 예외:', e instanceof Error ? e.message : e)
+    return 'failed'
   }
 }
 
@@ -322,6 +333,11 @@ export interface CompleteInput {
 }
 
 export interface CompleteResult {
+  /**
+   * 세션 완주가 DB 에 확정됐다(이 기기 전용 세션은 true). false 면 점수 · FSRS 도 남기지 않았다 —
+   * 호출부는 완료로 넘어가지 말고 다시 시도하게 한다(재시도해도 점수가 두 번 쌓이지 않는다).
+   */
+  sessionSaved: boolean
   /** FSRS 에 실제 반영된 단어 수 (내 vocabularies 에 있는 것만) */
   wordsPersisted: number
   wordsSkipped: number
@@ -336,7 +352,7 @@ export async function completeDictationSession(
   client: SupabaseClient,
   input: CompleteInput,
 ): Promise<CompleteResult> {
-  const result: CompleteResult = { wordsPersisted: 0, wordsSkipped: 0 }
+  const result: CompleteResult = { sessionSaved: false, wordsPersisted: 0, wordsSkipped: 0 }
 
   // 완주 시점의 사용자 — 세션 주인과 다르면(다른 탭 로그인 뒤 옛 화면의 완주) 아무것도 남기지 않는다
   let current: string | null = null
@@ -347,10 +363,11 @@ export async function completeDictationSession(
   }
   if (input.expectedOwner !== undefined && input.expectedOwner !== current) return result
 
-  // 세션 통계
+  // 세션 통계 — 갱신된 행이 실제로 돌아와야 확정이다(오류 · RLS 로 0행이면 미확정 → 점수 · FSRS 도 보류)
   if (!input.sessionId.startsWith('local-')) {
+    if (!current) return result
     try {
-      await client
+      const { data, error } = await client
         .from('dictation_sessions')
         .update({
           completed_items: input.completedItems,
@@ -361,10 +378,14 @@ export async function completeDictationSession(
           completed_at: new Date().toISOString(),
         })
         .eq('id', input.sessionId)
+        .eq('user_id', current)
+        .select('id')
+      if (error || !Array.isArray(data) || data.length === 0) return result
     } catch {
-      /* 통계 갱신 실패 — attempts 는 이미 남아 있다 */
+      return result
     }
   }
+  result.sessionSaved = true
 
   // 홈/대시보드 최근 활동 (scores INSERT 트리거 → daily_activity)
   await recordGameScore({
