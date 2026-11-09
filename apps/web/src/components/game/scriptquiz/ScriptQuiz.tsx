@@ -127,6 +127,9 @@ function ScriptQuizSession({ showKorean = false, textId, session: sessionProp, p
   const mounted = useRef(true)
   const feedbackTimer = useRef<number | null>(null)
   const finishing = useRef(false)
+  const advancedIndex = useRef(-1)
+  const quizRun = useRef(0)
+  const renderedRun = quizRun.current
   const gradeAttempt = useRef(0)
   const grading = useRef(false)
   const pendingChecks = useRef(new Set<() => void>())
@@ -281,6 +284,8 @@ function ScriptQuizSession({ showKorean = false, textId, session: sessionProp, p
   function startQuiz() {
     if (!permitted() || totalQ === 0 || (finishing.current && screen !== 'result')) return
     finishing.current = false
+    advancedIndex.current = -1
+    quizRun.current += 1
     clearFeedbackTimer()
     setScoreStatus(null)
     setScreen('question')
@@ -359,7 +364,9 @@ function ScriptQuizSession({ showKorean = false, textId, session: sessionProp, p
 
   // ── 다음 문항 / 마무리 — 학습자가 누른다 ──
   function goNext() {
-    if (!permitted() || answerState !== 'answered' || finishing.current) return
+    if (!permitted() || renderedRun !== quizRun.current || answerState !== 'answered' || finishing.current || advancedIndex.current >= currentIdx) return
+    // Consume this feedback before React renders again; duplicate or old callbacks cannot skip a question.
+    advancedIndex.current = currentIdx
     clearFeedbackTimer()
     if (currentIdx + 1 >= totalQ) {
       void finishSession(answers)
