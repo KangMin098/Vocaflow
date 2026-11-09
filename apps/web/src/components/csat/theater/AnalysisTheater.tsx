@@ -463,6 +463,8 @@ export function AnalysisTheater({
   const panesRef = useRef<HTMLDivElement>(null)
   // 기기 저장(IndexedDB) 실패 — 기록은 이 탭 메모리에만 있다. 완료처럼 보여도 창을 닫으면 사라진다고 알린다
   const [saveFailed, setSaveFailed] = useState(false)
+  // 열기 기록을 쓰지 못해 세션을 열지 못했다 — 값은 다시 열 주소(같은 문항 · 같은 문맥). 자동 재시도 없음
+  const [openBlocked, setOpenBlocked] = useState<string | null>(null)
   const persist = (fn: (r: DissectionRecord) => DissectionRecord) =>
     updateDissectionRecord(fn).then((res) => {
       if (!res.saved) setSaveFailed(true)
@@ -490,7 +492,14 @@ export function AnalysisTheater({
         opened = o
         return o.record
       })
-      if (!alive || !opened) return
+      if (!alive) return
+      // 기록이 지금 계정에 결속되지 않아 열기를 쓰지 못했다(읽는 사이 계정 전환 · 인증 세대 변화) — 「확인하는 중…」 에 머물지 않고 다시 열기를 보인다
+      if (!opened) {
+        setSession(null)
+        setCommitted(null)
+        setOpenBlocked(`${window.location.pathname}${window.location.search}`)
+        return
+      }
       setSeen(touchedItems(record))
       pickExplained(record)
       pickNotes(record)
@@ -1626,7 +1635,12 @@ export function AnalysisTheater({
                 </div>
                 {/* 스크롤 판은 키보드로도 닿아야 한다(axe scrollable-region-focusable · T-0181) — 지도가 감춰져 포커스할 것이 없을 때도 */}
                 <div className={styles.paneBody} ref={evidencePaneRef} tabIndex={0} role="region" aria-label="근거·관계 내용">
-                  {session === undefined ? <p className={styles.quiet} aria-busy="true">기록을 확인하는 중…</p> : null}
+                  {openBlocked ? (
+                    <p className={`${styles.quiet} break-keep`} role="alert" data-testid="session-open-blocked">
+                      이 문항의 학습 기록을 지금 열지 못했어요 — 로그인 상태가 바뀌었거나 기록을 읽는 사이 계정이 달라졌어요. 기록은 그대로예요.{' '}
+                      <a href={openBlocked} className="underline underline-offset-4" data-testid="session-open-reload">다시 열기</a>
+                    </p>
+                  ) : session === undefined ? <p className={styles.quiet} aria-busy="true">기록을 확인하는 중…</p> : null}
                   {done}
                   {diff}
                   {withheld ? (
