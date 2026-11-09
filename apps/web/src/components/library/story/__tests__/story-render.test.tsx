@@ -331,6 +331,8 @@ describe('표시 문 — 브라우저 신원 긍정 확인(same) 뒤에만 개�
     expect(html).toContain('data-story-private="hidden"')
     expect(html).toContain('data-story-identity="checking"')
     expect(html).toContain('aria-live="polite"')
+    // 기준선을 못 읽어 checking 이 남아도 학습자가 같은 규칙으로 다시 확인할 수 있다(새로 고침 외 탈출구) — 자동 same 승격은 없다
+    expect(html).toMatch(/<button type="button"[^>]*data-story-identity-recheck[^>]*>다시 확인<\/button>/)
     expect(html).toContain('data-story-hook')
     expect(html).toContain('편집 목표 난이도 B1')
     expect(html).toContain('data-story-source-line')
