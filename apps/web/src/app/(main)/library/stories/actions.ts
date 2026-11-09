@@ -18,12 +18,28 @@ import {
 import type { StoryActivity, StoryActivityFeedback, StoryLearnerResult, StoryPositionResult, StoryUnitCompletionResult, StoryWordSaveOutcome } from '@/lib/library/story/learner-types'
 import { saveStoryWord, storyWordSaveFailure, type StoryWordSaveClient } from '@/lib/library/story/save-word'
 import { createClient } from '@/lib/supabase/server'
+import { revalidatePath } from 'next/cache'
+
+/**
+ * 저장이 실제로 됐을 때만 서가 · 독서 화면의 RSC 페이로드를 새로 읽게 한다 — Next 14.2 라우터 캐시는 동적 페이로드도 30초 재사용하므로
+ * 읽음 표시 뒤 「← Stories」 · 「← 목차로」 복귀가 저장 전 진도선 · 「마지막으로 연 단위」를 보여 줬다. 실패 · 거부에는 부르지 않는다(바뀐 것이 없다).
+ * 재검증 자체가 실패해도 저장 결과를 실패로 바꾸지 않는다.
+ */
+function revalidateStoryViews(): void {
+  try {
+    revalidatePath('/library/stories', 'layout')
+  } catch {
+    // 요청 범위 밖(테스트 · 비요청 호출) — 저장 결과에는 영향 없음
+  }
+}
 
 /** 위치 기록(이동만 · 완료 아님). 입력 StoryPositionInput { releaseKey, unitIndex, reason, expectedViewerId(전제일 뿐 권한 아님) }. */
 export async function recordStoryPositionAction(input: unknown): Promise<StoryLearnerResult<StoryPositionResult>> {
   try {
     const client = (await createClient()) as unknown as StoryLearnerClient
-    return await recordStoryPosition({ client }, input)
+    const result = await recordStoryPosition({ client }, input)
+    if (result.ok) revalidateStoryViews()
+    return result
   } catch {
     return storyLearnerFailure('temporary')
   }
@@ -33,7 +49,9 @@ export async function recordStoryPositionAction(input: unknown): Promise<StoryLe
 export async function completeStoryUnitAction(input: unknown): Promise<StoryLearnerResult<StoryUnitCompletionResult>> {
   try {
     const client = (await createClient()) as unknown as StoryLearnerClient
-    return await completeStoryUnit({ client }, input)
+    const result = await completeStoryUnit({ client }, input)
+    if (result.ok) revalidateStoryViews()
+    return result
   } catch {
     return storyLearnerFailure('temporary')
   }

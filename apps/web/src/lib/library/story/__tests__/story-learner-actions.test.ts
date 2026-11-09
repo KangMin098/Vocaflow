@@ -28,6 +28,13 @@ vi.mock('@/lib/supabase/admin', () => ({
   }),
 }))
 
+// 라우터 캐시 재검증 — 저장 성공에만 · 실패 · 거부에는 0회
+vi.mock('next/cache', () => ({
+  revalidatePath: vi.fn((path: string, type?: string) => {
+    h.log.push(`revalidate:${path}:${type ?? 'page'}`)
+  }),
+}))
+
 import { completeStoryUnitAction, recordStoryPositionAction } from '@/app/(main)/library/stories/actions'
 import { createAdminClient } from '@/lib/supabase/admin'
 
@@ -121,7 +128,8 @@ describe('stories/actions 배선', () => {
     h.cookie = fakeCookie({ id: UID })
     const r = await recordStoryPositionAction(POS)
     expect(r).toMatchObject({ ok: true, data: { viewerId: UID, releaseKey: RK, lastUnitIndex: 1, completed: false } })
-    expect(h.log).toEqual(['createClient', 'getUser', 'profile', 'rpc:story_reader_context', 'rpc:story_record_position'])
+    // 저장 성공 뒤 서가 · 독서 화면 RSC 캐시 재검증(30초 라우터 캐시가 저장 전 진도를 보이지 않게)
+    expect(h.log).toEqual(['createClient', 'getUser', 'profile', 'rpc:story_reader_context', 'rpc:story_record_position', 'revalidate:/library/stories:layout'])
     expect(createAdminClient).not.toHaveBeenCalled()
   })
 
@@ -129,14 +137,15 @@ describe('stories/actions 배선', () => {
     h.cookie = fakeCookie({ id: UID })
     const r = await completeStoryUnitAction(DONE)
     expect(r).toMatchObject({ ok: true, data: { viewerId: UID, unitIndex: 2, completedUnitCount: 1 } })
-    expect(h.log).toEqual(['createClient', 'getUser', 'profile', 'rpc:story_reader_context', 'rpc:story_complete_unit'])
+    expect(h.log).toEqual(['createClient', 'getUser', 'profile', 'rpc:story_reader_context', 'rpc:story_complete_unit', 'revalidate:/library/stories:layout'])
   })
 
-  it('화면의 본인(A) ≠ 지금 세션(B) → viewer_changed · RPC 0(두 액션)', async () => {
+  it('화면의 본인(A) ≠ 지금 세션(B) → viewer_changed · RPC 0(두 액션) · 재검증 0', async () => {
     h.cookie = fakeCookie({ id: UID_B })
     expect(await recordStoryPositionAction(POS)).toMatchObject({ ok: false, code: 'viewer_changed', retryable: false })
     expect(await completeStoryUnitAction(DONE)).toMatchObject({ ok: false, code: 'viewer_changed', retryable: false })
     expect(h.log.filter((x) => x.startsWith('rpc:'))).toEqual([])
+    expect(h.log.filter((x) => x.startsWith('revalidate:'))).toEqual([])
   })
 
   it('읽기 문맥 미적용 → reader_not_ready · 저장 RPC 0', async () => {
