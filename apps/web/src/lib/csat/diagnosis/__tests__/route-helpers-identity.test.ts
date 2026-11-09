@@ -7,7 +7,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { NextResponse } from 'next/server'
 
 const H = vi.hoisted(() => ({
-  getUser: vi.fn<() => Promise<unknown>>(),
+  getUser: vi.fn<[], Promise<unknown>>(),
   adminCreates: 0,
 }))
 

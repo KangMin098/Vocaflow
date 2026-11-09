@@ -6,7 +6,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 const H = vi.hoisted(() => ({
-  getUser: vi.fn<() => Promise<unknown>>(),
+  getUser: vi.fn<[], Promise<unknown>>(),
 }))
 
 vi.mock('@/lib/supabase/server', () => ({
