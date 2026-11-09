@@ -52,12 +52,15 @@ interface FlashcardSessionProps {
   backHref?: string
   /** 무엇으로 학습했나 — 완주 기록의 콘텐츠 귀속. 페이지가 스코프에서 계산해 주입. */
   content?: ContentRef
+  /** 이 세션의 주인(서버 getUser · 로그인 없음 = null) — 완료 화면의 scores 적재 경계(expectedUserId). 화면 경계는 FlashcardViewerGate. */
+  viewerId?: string | null
 }
 
 export function FlashcardSession({
   initialWords,
   backHref = '/flashcard',
   content,
+  viewerId,
 }: FlashcardSessionProps) {
   // 뜻 · 예문 · 출처가 바뀌면 옛 큐와 완료 통계를 새 자료에 붙이지 않는다.
   // 같은 값의 새 배열과 SRS 갱신만으로는 진행을 지우지 않는다. 원문은 메모리에서만 비교하고 key 는 세대 번호만 쓴다.
@@ -78,13 +81,14 @@ export function FlashcardSession({
     lifetime.current = { material, generation: lifetime.current.generation + 1 }
   }
   const generation = lifetime.current.generation
-  return <FlashcardSessionBody key={generation} initialWords={initialWords} backHref={backHref} content={content} isCurrent={() => lifetime.current.generation === generation} />
+  return <FlashcardSessionBody key={generation} initialWords={initialWords} backHref={backHref} content={content} viewerId={viewerId} isCurrent={() => lifetime.current.generation === generation} />
 }
 
 function FlashcardSessionBody({
   initialWords,
   backHref = '/flashcard',
   content,
+  viewerId,
   isCurrent,
 }: FlashcardSessionProps & { isCurrent: () => boolean }) {
   // §17.3 추천 축 (3곳 중 1곳: 세션 종료 직후) — 실 사용자 상태 기반 (decide P1~P4)
@@ -377,6 +381,7 @@ function FlashcardSessionBody({
         recommendation={recommendation}
         saveState={saveState}
         onRetrySave={retrySave}
+        viewerId={viewerId}
       />
     )
   }
