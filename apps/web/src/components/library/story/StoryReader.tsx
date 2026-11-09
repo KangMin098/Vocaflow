@@ -123,7 +123,7 @@ export function StoryReader(props: StoryReaderProps) {
   const { state, releaseKey } = props
   const router = useRouter()
   const viewerId = state.status === 'ready' ? state.viewerId : null
-  const { guard, status: authStatus } = useStoryAuthGuard(viewerId, props.authGuard)
+  const { guard, status: authStatus, recheck: recheckAuth } = useStoryAuthGuard(viewerId, props.authGuard)
   const navigate = props.navigate ?? ((href: string) => router.push(href, { scroll: false }))
   const emit = props.onEvent ?? track
   const retry = props.onRetry ?? (() => router.refresh())
@@ -197,6 +197,7 @@ export function StoryReader(props: StoryReaderProps) {
       refresh={refresh}
       guard={guard}
       authStatus={authStatus}
+      recheckAuth={recheckAuth}
       wordLookup={props.wordLookup}
     />
   )
@@ -215,6 +216,7 @@ function ReadyReader({
   refresh,
   guard,
   authStatus,
+  recheckAuth,
   wordLookup,
 }: {
   state: ReadyState
@@ -225,6 +227,8 @@ function ReadyReader({
   refresh: () => void
   guard: StoryAuthGuard
   authStatus: StoryAuthStatus
+  /** 학습자의 명시적 「다시 확인」 — 기준선을 못 읽어 checking 이 남을 때 같은 규칙으로 다시 읽는다 */
+  recheckAuth: () => void
   wordLookup?: ComponentType<StoryWordLookupProps>
 }) {
   const { context, unit, siblings } = state
@@ -492,6 +496,10 @@ function ReadyReader({
         <EntrySelection release={state.release} guidance={state.guidance} />
         <div className={styles.notice} role="status" aria-live="polite" data-story-identity="checking">
           <p className={styles.statusText}>로그인 상태를 확인하고 있어요 — 확인되면 본문과 내 진도가 보여요.</p>
+          {/* 확인이 끝나지 않으면(브라우저 세션 읽기 거부 · 미응답) 이 화면에 머문다 — 학습자가 같은 규칙으로 다시 확인할 수 있어야 한다(자동 승격 없음). */}
+          <button type="button" className={styles.ctaSecondary} onClick={recheckAuth} data-story-identity-recheck>
+            다시 확인
+          </button>
         </div>
         <EntryDetails release={state.release} source={context.source} />
         <Siblings siblings={siblings} onSwitch={switchEdition} />
