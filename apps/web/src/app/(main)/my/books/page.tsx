@@ -8,6 +8,7 @@ import { BookOpen, Library } from 'lucide-react'
 import { Gwonjeom } from '@/components/ui/press/Gwonjeom';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { createClient } from '@/lib/supabase/server';
+import { isReadingDoneStatus } from '@/lib/library/reading-lifecycle';
 import { BooksReadFailure } from './BooksReadRetry';
 
 export const metadata = {
@@ -68,7 +69,9 @@ interface BookSummary {
 }
 
 function classifyStatus(s: string): ChapterStatus {
-  if (s === 'completed') return 'completed';
+  // conquered(단어까지 정복한 장)도 읽기 완료다 — 'completed' 만 세면 정복한 장이 「Not Added」 점으로 보이고
+  // 다 읽은 책이 완독 · 완독 권수에서 빠진다(reading-lifecycle 정본).
+  if (isReadingDoneStatus(s)) return 'completed';
   if (s === 'in_progress' || s === 'extracted') return 'in_progress';
   if (s === 'not_started') return 'not_started';
   return 'other';
