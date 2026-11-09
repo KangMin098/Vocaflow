@@ -1,4 +1,5 @@
 # CHANGELOG
+- fix(reports): 주간 리포트 생성 서버 액션이 지정 주 시작일(형식·실재 날짜·월요일·범위)을 검증해 잘못된 값에 RangeError 를 던지지 않고 기존 실패 형식으로 돌려준다.
 - fix(flashcard): 완료 화면 점수 적재에 세션 주인(viewerId)을 expectedUserId 로 넘겨 다른 게임과 같은 계정 결속 규칙을 적용한다.
 - fix(library): 내 라이브러리 「이어 학습」이 reading-lifecycle 정본으로 읽던 장을 골라 단어 추출(extracted) 장을 건너뛰지 않는다.
 - fix(csat-map): 학습지도 계획 저장 POST 가 검증 실패만 400 으로 돌려주고 충돌 409·미설치 503·그 외 내부 실패는 500 일반 문구로 분리해 내부 메시지를 응답에 싣지 않는다.
