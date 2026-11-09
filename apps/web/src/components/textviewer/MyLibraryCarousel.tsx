@@ -76,6 +76,30 @@ function deriveStatus(text: LibraryText) {
   return readingLifecycleOf(text)
 }
 
+/** 입력란 · 편집 영역 — 여기의 ← · → 는 캐럿 이동이다. */
+function isTextEntry(el: Element | null): boolean {
+  if (!el) return false
+  const tag = el.tagName
+  return tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (el as HTMLElement).isContentEditable === true
+}
+
+/**
+ * 창 전체 ← · → 키 → 코버플로 이전 · 다음. null 이면 막지도 넘기지도 않는다(브라우저 기본 동작 유지).
+ * - 조합키(Alt+← 브라우저 뒤로 · Cmd+← · Ctrl+→)와 IME 입력 조합 중 키는 브라우저 · IME 몫(ComicReader 와 같은 경계).
+ * - 상세 팝업(Dialog)이 열려 있으면 뒤의 카드를 움직이지 않는다 — 닫았을 때 보던 카드가 그대로다.
+ * - 입력란 · 편집 영역에 초점이 있으면 캐럿 이동에 양보한다(교재 면 · 검색).
+ */
+export function carouselKeyIntent(
+  e: Pick<KeyboardEvent, 'key' | 'ctrlKey' | 'metaKey' | 'altKey' | 'isComposing'>,
+  ctx: { dialogOpen: boolean; activeElement: Element | null },
+): 'prev' | 'next' | null {
+  if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return null
+  if (e.ctrlKey || e.metaKey || e.altKey || e.isComposing) return null
+  if (ctx.dialogOpen) return null
+  if (isTextEntry(ctx.activeElement)) return null
+  return e.key === 'ArrowLeft' ? 'prev' : 'next'
+}
+
 const VOCAB_COLOR: Record<string, { from: string; to: string; accent: string }> = {
   elementary: { from: '#34D399', to: '#059669', accent: '#059669' },
   middle: { from: 'var(--learn-progress)', to: '#0891B2', accent: '#0891B2' },
@@ -271,17 +295,15 @@ export function MyLibraryCarousel({
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'ArrowLeft') {
-        e.preventDefault()
-        prev()
-      } else if (e.key === 'ArrowRight') {
-        e.preventDefault()
-        next()
-      }
+      const intent = carouselKeyIntent(e, { dialogOpen: detail !== null, activeElement: document.activeElement })
+      if (!intent) return
+      e.preventDefault()
+      if (intent === 'prev') prev()
+      else next()
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [prev, next])
+  }, [prev, next, detail])
 
   function onTouchStart(e: React.TouchEvent) {
     touchStartX.current = e.touches[0]?.clientX ?? null
