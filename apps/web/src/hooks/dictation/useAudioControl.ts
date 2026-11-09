@@ -186,6 +186,8 @@ export function useAudioControl() {
           }
         }
         if (current(gen)) await systemRef.current?.speak({ text, rate, voiceURI, onError: failIfCurrent(gen) })
+      } catch {
+        if (current(gen)) setSpeechFailed(true)
       } finally {
         // 어떤 경로로 끝나든 **반드시** 푼다. 여기서 안 풀면 버튼이 영영 안 눌린다.
         if (current(gen)) { setIsPlaying(false); setPreparing(false) }
@@ -236,6 +238,8 @@ export function useAudioControl() {
           }
         }
         if (current(gen)) await systemRef.current?.repeat(text, times, rate, pauseMs, voiceURI, (iteration) => { if (current(gen)) setIteration(iteration) }, failIfCurrent(gen))
+      } catch {
+        if (current(gen)) setSpeechFailed(true)
       } finally {
         if (current(gen)) { setIsPlaying(false); setPreparing(false); setIteration(0) }
       }

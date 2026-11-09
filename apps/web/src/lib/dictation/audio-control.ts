@@ -46,22 +46,23 @@ export class AudioController {
   }
 
   /**
-   * 실제 발화 한 번. **어떤 경로로 끝나든 반드시 resolve 한다** —
-   * 안 끝나면 호출부의 `isPlaying` 이 참에 갇혀 재생 버튼이 죽는다.
+   * 실제 발화 한 번. 기기 이벤트는 onError로 알리고 resolve한다.
+   * 시작 예외·무응답 timeout은 reject해 호출부가 실패를 표시하고 반복을 중단하게 한다.
    */
   private utter(
     voices: SpeechSynthesisVoice[],
     options: SpeakOptions,
     gen: number,
   ): Promise<void> {
-    return new Promise((resolve) => {
+    return new Promise((resolve, reject) => {
       const timer: { id?: ReturnType<typeof setTimeout> } = {};
       let done = false;
-      const finish = () => {
+      const finish = (error?: Error) => {
         if (done) return;
         done = true;
         if (timer.id) clearTimeout(timer.id);
-        resolve();
+        if (error) reject(error);
+        else resolve();
       };
 
       const u = new SpeechSynthesisUtterance(options.text);
@@ -81,23 +82,33 @@ export class AudioController {
 
       u.onstart = () => options.onStart?.();
       u.onend = () => {
+        if (done) return;
         options.onEnd?.();
         finish();
       };
       u.onerror = (e) => {
+        if (done) return;
         options.onError?.(e);
         finish();
       };
 
       this.utterance = u;
-      window.speechSynthesis.speak(u);
+      try {
+        window.speechSynthesis.speak(u);
+      } catch {
+        finish(new Error('speech-start-failed'));
+        return;
+      }
+      if (done) return;
 
       // 브라우저가 발화를 조용히 흘리면 onend/onerror 가 영영 안 온다(알려진 동작).
       // 그때도 이 Promise 는 끝나야 한다 — 대략 읽는 데 걸릴 시간의 넉넉한 상한을 둔다.
       const budgetMs = Math.min(120_000, 4_000 + options.text.length * 120);
       timer.id = setTimeout(() => {
-        if (gen === this.generation) window.speechSynthesis.cancel();
-        finish();
+        if (gen !== this.generation) { finish(); return; }
+        // cancel이 interrupted 이벤트를 보내기 전에 timeout 실패를 확정한다.
+        finish(new Error('speech-timeout'));
+        window.speechSynthesis.cancel();
       }, budgetMs);
     });
   }

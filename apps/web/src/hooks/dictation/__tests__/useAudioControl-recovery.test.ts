@@ -41,6 +41,33 @@ it('single play: native onerror on current play → speechFailed after Play retu
   expect(d.systemSpeak).toHaveBeenCalledTimes(1); expect(api.engine).toBe('system'); expect(d.neuralSpeak).not.toHaveBeenCalled()
 })
 
+it.each(['play', 'repeat'] as const)('%s rejection shows failure and releases playback without retrying', async mode => {
+  render()
+  const fn = mode === 'play' ? d.systemSpeak : d.systemRepeat
+  fn.mockRejectedValueOnce(new Error('speech-timeout'))
+  const pending = mode === 'play' ? render().play('A', 1) : render().repeat('A', 3, 1, 0)
+  await expect(pending).resolves.toBeUndefined()
+  expect(render().speechFailed).toBe(true)
+  expect(render().isPlaying).toBe(false)
+  expect(fn).toHaveBeenCalledTimes(1)
+  expect(d.neuralSpeak).not.toHaveBeenCalled()
+  expect(d.neuralRepeat).not.toHaveBeenCalled()
+})
+
+it('late rejection after stop does not mark the next play failed', async () => {
+  render()
+  const old = hold(), pending = render().play('A', 1)
+  await flush()
+  render().stop()
+  const newer = hold(), playing = render().play('B', 1)
+  old.reject(new Error('speech-timeout'))
+  await expect(pending).resolves.toBeUndefined()
+  expect(render().speechFailed).toBe(false)
+  expect(render().isPlaying).toBe(true)
+  newer.resolve()
+  await playing
+})
+
 it('repeat: per-iteration onError passed as optional 7th arg marks current repeat failed', async () => {
   render()
   const x = holdRepeat(); const run = render().repeat('A', 2, 1, 0)

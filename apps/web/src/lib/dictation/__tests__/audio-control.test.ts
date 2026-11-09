@@ -100,7 +100,7 @@ describe('AudioController — 정지가 다음 재생을 죽이지 않는다', (
     expect(spoken.length, '정지 뒤 반복이 죽었다').toBe(2)
   })
 
-  it('발화 Promise 는 반드시 끝난다 — 안 끝나면 재생 버튼이 갇힌다', async () => {
+  it('무응답 발화는 timeout 실패로 끝난다 — 정상 재생으로 표시하지 않는다', async () => {
     const c = new AudioController()
     // onend 를 절대 안 부르는 브라우저를 흉내 (알려진 동작)
     const synth = (globalThis as unknown as { speechSynthesis: { speak: unknown } }).speechSynthesis
@@ -108,10 +108,35 @@ describe('AudioController — 정지가 다음 재생을 죽이지 않는다', (
       /* 조용히 흘린다 */
     }
     vi.useFakeTimers()
-    const p = c.speak({ text: 'dropped' })
+    const outcome = c.speak({ text: 'dropped' }).then(() => null, error => error)
     await vi.advanceTimersByTimeAsync(5_000)
     vi.useRealTimers()
-    await expect(p).resolves.toBeUndefined()
+    expect(await outcome).toMatchObject({ message: 'speech-timeout' })
+  })
+
+  it('무응답 반복은 첫 timeout에서 중단하고 다음 회차를 자동 재생하지 않는다', async () => {
+    const synth = window.speechSynthesis
+    vi.spyOn(synth, 'speak').mockImplementation(() => {})
+    const iteration = vi.fn()
+    vi.useFakeTimers()
+    try {
+      const outcome = new AudioController().repeat('dropped', 3, 1, 0, undefined, iteration).then(() => null, error => error)
+      await vi.advanceTimersByTimeAsync(15_000)
+      expect(await outcome).toMatchObject({ message: 'speech-timeout' })
+      expect(synth.speak).toHaveBeenCalledTimes(1)
+      expect(iteration.mock.calls).toEqual([[1]])
+    } finally {
+      vi.useRealTimers()
+    }
+  })
+
+  it('동기 재생 예외는 닫힌 실패로 반환하고 명시적 다음 재생은 정상 실행한다', async () => {
+    const speak = vi.spyOn(window.speechSynthesis, 'speak')
+    speak.mockImplementationOnce(() => { throw new TypeError('native audio failure') })
+    const c = new AudioController()
+    await expect(c.speak({ text: 'first' })).rejects.toThrow('speech-start-failed')
+    await expect(c.speak({ text: 'retry' })).resolves.toBeUndefined()
+    expect(spoken).toEqual(['retry'])
   })
 
   it('반복의 선택 onError — 첫 실제 오류에서 1회 알리고 남은 회차·쉼 없이 멈춘다(resolve 유지)', async () => {
