@@ -22,15 +22,15 @@ import { createClient } from '@/lib/supabase/server'
  */
 export type LearnerIdentity = 'ok' | 'signed_out' | 'unavailable'
 
-export async function learnerSession(): Promise<{ db: SupabaseClient; userId: string | null; identity: LearnerIdentity }> {
+export async function learnerSession(): Promise<{ db: SupabaseClient; userId: string | null; email: string | null; identity: LearnerIdentity }> {
   const db = (await createClient()) as unknown as SupabaseClient
   try {
     const { data, error } = await db.auth.getUser()
-    if (error && (error as { name?: unknown }).name !== 'AuthSessionMissingError') return { db, userId: null, identity: 'unavailable' }
+    if (error && (error as { name?: unknown }).name !== 'AuthSessionMissingError') return { db, userId: null, email: null, identity: 'unavailable' }
     const userId = data?.user?.id ?? null
-    return { db, userId, identity: userId ? 'ok' : 'signed_out' }
+    return { db, userId, email: userId ? data?.user?.email ?? null : null, identity: userId ? 'ok' : 'signed_out' }
   } catch {
-    return { db, userId: null, identity: 'unavailable' }
+    return { db, userId: null, email: null, identity: 'unavailable' }
   }
 }
 
