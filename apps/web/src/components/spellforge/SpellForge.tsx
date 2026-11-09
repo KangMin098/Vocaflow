@@ -239,6 +239,10 @@ export function SpellForge({ textId, textTitle, words, backHref, content, viewer
     submittedErrorsRef.current = 0
   }, [currentWord?.id, resetFeedback, resetHints])
 
+  // Realtime 정답은 입력 콜백이 부른다 — 그 콜백은 힌트 수 · 오답 근거가 바뀌어도 다시 만들어지지 않아,
+  //   직접 잡으면 옛 handleSuccess(힌트 0)로 평가했다(힌트를 쓰고도 Easy). 늘 이번 렌더의 정답 처리를 부른다.
+  const handleSuccessRef = useRef<() => void>(() => {})
+
   /**
    * 입력 변경
    */
@@ -252,7 +256,7 @@ export function SpellForge({ textId, textTitle, words, backHref, content, viewer
 
       // Realtime 모드 — 즉시 평가
       if (mode === 'realtime' && currentWord && value === currentWord.text.toLowerCase()) {
-        handleSuccess()
+        handleSuccessRef.current()
       }
     },
     [mode, currentWord, checkInput]
@@ -314,6 +318,7 @@ export function SpellForge({ textId, textTitle, words, backHref, content, viewer
       setPhase('paused')
     }, 800)
   }, [currentWord, hintCount, recordRating, result?.errorPositions.length, session.startedAt, session.currentIdx, ownsSession])
+  handleSuccessRef.current = handleSuccess
 
   /**
    * 오답 처리 + Reflection
