@@ -1,4 +1,5 @@
 # CHANGELOG
+- fix(csat): 학습자 화면 6곳(/csat·diagnosis·map-plan·learn·factory·practice)과 학습자 API 공통 learnerContext(25 라우트)가 인증 조회 오류·예외를 비로그인으로 접지 않는다 — 세션 없음이 확인된 경우만 로그인 안내(401)이고, 그 밖은 「로그인 정보를 지금 확인하지 못했어요 · 다시 불러오기」(503 identity_unavailable, no-store)로 둔다.
 - fix(story): 단위 완료 성공 시에만 /library/stories 레이아웃을 재검증하고, 독서 세션이 위치 기록 성공값(lastUnitIndex)을 스냅샷에 담아 「마지막으로 연 단위」·「이어 읽기」 목적지를 라우터 캐시 값 대신 계산한다.
 - fix(text): text/[id] 레이아웃의 글(article) 경로 조회 오류(마커·글 메타·글 단어장·shared_words·v_level)를 「없음」으로 접지 않고 「글 정보를 불러오지 못했어요 · 다시 열기」 안내를 그린다(본문은 그대로).
 - fix(vocab): 단어장 담기의 부분 성공(구독 upsert 뒤 단어 적재 실패)을 「구독 안 됨」으로 말하지 않고 subscribed 표지와 「다시 담기」(멱등 재호출)로 단어 담기만 다시 하며, 공용 단어장의 프로필·추천 RPC 조회 실패를 「미진단·추천 없음」으로 접지 않는다.
