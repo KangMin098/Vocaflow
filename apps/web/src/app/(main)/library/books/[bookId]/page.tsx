@@ -55,18 +55,27 @@ export default async function LibraryBookPreviewPage({
 }: PageProps) {
   const client = (await createClient()) as unknown as SupabaseClient;
 
-  const { data: book } = await client
-    .from('library_books')
-    .select(
-      'id, title, author, source_url, license, cefr_level, cefr_band, book_v_level, ' +
-        'v_level_centroid_precise, cefrj_level, cefrj_confidence, ' +
-        'flesch_kincaid_grade, flesch_reading_ease, ' +
-        'word_count, chapter_count, reading_minutes, vrl_components',
-    )
-    .eq('id', params.bookId)
-    .eq('status', 'published')
-    .eq('copyright_safe_in_kr', true)
-    .maybeSingle();
+  // 읽기 오류 · 거부는 「없는 책」이 아니다(T-0411 과 같은 경계) — 404 대신 읽기 실패 화면을 그리고,
+  //   학습 기록 조회 · redirect · 미리보기로 넘어가지 않는다. 행 없음(미발행 · 없는 id)만 404.
+  let book: unknown = null;
+  try {
+    const { data, error } = await client
+      .from('library_books')
+      .select(
+        'id, title, author, source_url, license, cefr_level, cefr_band, book_v_level, ' +
+          'v_level_centroid_precise, cefrj_level, cefrj_confidence, ' +
+          'flesch_kincaid_grade, flesch_reading_ease, ' +
+          'word_count, chapter_count, reading_minutes, vrl_components',
+      )
+      .eq('id', params.bookId)
+      .eq('status', 'published')
+      .eq('copyright_safe_in_kr', true)
+      .maybeSingle();
+    if (error) return <BookReadFailure bookId={params.bookId} />;
+    book = data;
+  } catch {
+    return <BookReadFailure bookId={params.bookId} />;
+  }
 
   if (!book) notFound();
 
@@ -184,6 +193,42 @@ export default async function LibraryBookPreviewPage({
         resumeTextId={resumeTextId}
         resumeOwnerId={user?.id ?? null}
       />
+    </div>
+  );
+}
+
+/**
+ * 도서 행을 읽지 못했을 때 — 책이 없다고 말하지 않는다. 같은 주소를 다시 여는 링크(자동 재시도 없음)와
+ * 도서 목록으로 돌아가는 링크만 둔다(comics/adapted 상세의 ComicUnavailable 과 같은 모양).
+ */
+function BookReadFailure({ bookId }: { bookId: string }) {
+  return (
+    <div className="book-preview-reference catalog-detail-reference flex flex-col gap-4">
+      <section
+        role="alert"
+        data-testid="book-read-unavailable"
+        className="mx-auto flex w-full max-w-md flex-col items-center gap-4 px-6 py-24 text-center"
+      >
+        <h1 className="break-keep font-editorial text-[18px] font-[700] text-[var(--t1)]">
+          이 책을 지금 불러오지 못했어요
+        </h1>
+        <p className="break-keep font-body text-[13px] leading-relaxed text-[var(--t2)]">
+          없어진 게 아니에요. 잠시 뒤 다시 열어 보거나 도서 목록으로 돌아가세요.
+        </p>
+        <a
+          href={`/library/books/${encodeURIComponent(bookId)}`}
+          data-testid="book-read-reopen"
+          className="inline-flex min-h-[44px] items-center rounded-[var(--r-md)] bg-[var(--p)] px-5 font-display text-[14px] font-[700] text-[var(--on-p)] no-underline transition-colors hover:bg-[var(--p-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--p)] focus-visible:ring-offset-2"
+        >
+          다시 열기
+        </a>
+        <a
+          href="/library/books"
+          className="inline-flex min-h-[44px] items-center rounded-[var(--r-md)] border border-[var(--bd)] bg-[var(--bg)] px-5 font-display text-[14px] font-[700] text-[var(--t1)] no-underline transition-colors hover:border-[var(--p)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--p)] focus-visible:ring-offset-2"
+        >
+          도서 목록
+        </a>
+      </section>
     </div>
   );
 }
