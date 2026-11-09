@@ -5,6 +5,7 @@
 
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { createClient } from '@/lib/supabase/server';
+import { isReadingDoneStatus } from '@/lib/library/reading-lifecycle';
 
 export interface CompleteChapterResult {
   ok: boolean;
@@ -55,9 +56,8 @@ export async function completeChapter(textId: string): Promise<CompleteChapterRe
     status: string;
   };
 
-  // conquered 도 완료다 — completed 로 덮어 내리지 않고, 도서 완료 산입은 아래처럼 completed 만 센다.
-  const isDone = (s: string) => s === 'completed' || s === 'conquered';
-  const alreadyCompleted = isDone(c.status);
+  // conquered 도 완료다 — completed 로 덮어 내리지 않고, 도서 완료 산입도 같은 정의(reading-lifecycle)로 센다.
+  const alreadyCompleted = isReadingDoneStatus(c.status);
 
   if (!alreadyCompleted) {
     const { data: updatedRows, error } = await client
@@ -116,8 +116,9 @@ export async function completeChapter(textId: string): Promise<CompleteChapterRe
     (s) => s.id !== textId && (s.status === 'not_started' || s.status === 'in_progress' || s.status === 'extracted'),
   );
 
+  // 정복한(conquered) 장을 빼면 마지막 장을 완료해도 「책 학습 완료」가 뜨지 않는다 — 읽기 완료 정의 하나로 센다.
   const allCompleted = allChapters.every(
-    (s) => s.id === textId || s.status === 'completed',
+    (s) => s.id === textId || isReadingDoneStatus(s.status),
   );
 
   return {

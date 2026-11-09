@@ -237,27 +237,26 @@ export function WordLookupPopover({ surface, anchorRect, onClose, desktopLearner
             <span className="h-3.5 w-3.5 animate-pulse rounded-full bg-[var(--bg3)]" />
             <span className="font-body text-[12px] text-[var(--t2)]">찾는 중…</span>
           </div>
-        ) : failed && desktopLearner ? (
-          <>
-            <div className="hidden lg:block" role="status">
-              <p className="flex items-center gap-2 font-body text-[13px] font-[600] text-[var(--t1)]">
-                <CircleAlert size={16} className="shrink-0" aria-hidden />
-                뜻을 불러오지 못했어요
-              </p>
-              <p className="mt-2 break-keep font-body text-[12px] leading-relaxed text-[var(--t2)]">
-                연결 상태를 확인하고 다시 시도해 주세요.
-              </p>
-              <button
-                type="button"
-                onClick={retry}
-                className="mt-3 inline-flex min-h-11 items-center gap-2 rounded-full border border-[var(--bd)] px-3 font-body text-[12px] text-[var(--t1)] hover:bg-[var(--bg2)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--p)]"
-              >
-                <RotateCw size={14} aria-hidden />
-                뜻 다시 불러오기
-              </button>
-            </div>
-            <div className="lg:hidden"><NotFoundBody /></div>
-          </>
+        ) : failed ? (
+          // 조회 실패는 「사전에 없음」이 아니다 — 창 폭(lg 미만) · 호출 화면과 무관하게 실패를 말하고 같은 낱말을 다시 찾게 한다.
+          //   예전에는 lg 미만에서 NotFoundBody 를 그려 연결 오류가 「학습 대상에서 제외」로 읽혔다.
+          <div role="status" data-word-lookup="failed">
+            <p className="flex items-center gap-2 font-body text-[13px] font-[600] text-[var(--t1)]">
+              <CircleAlert size={16} className="shrink-0" aria-hidden />
+              뜻을 불러오지 못했어요
+            </p>
+            <p className="mt-2 break-keep font-body text-[12px] leading-relaxed text-[var(--t2)]">
+              연결 상태를 확인하고 다시 시도해 주세요.
+            </p>
+            <button
+              type="button"
+              onClick={retry}
+              className="mt-3 inline-flex min-h-11 items-center gap-2 rounded-full border border-[var(--bd)] px-3 font-body text-[12px] text-[var(--t1)] hover:bg-[var(--bg2)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--p)]"
+            >
+              <RotateCw size={14} aria-hidden />
+              뜻 다시 불러오기
+            </button>
+          </div>
         ) : result?.found && isSuggestion ? (
           <SuggestionBody result={result} />
         ) : result?.found ? (

@@ -117,3 +117,26 @@ describe('BookVault extracted reading hint', () => {
     expect(html).toContain('href="/my/books/b1"')
   })
 })
+
+describe('BookVault conquered chapters count as read', () => {
+  const row = (chapter_idx: number, status: string) => ({ ...book, chapter_idx, status, library_books: { ...book.library_books, chapter_count: 3 } })
+
+  it('a conquered chapter is a Done dot and is counted, not "Not Added" / "시작 대기"', async () => {
+    const html = await renderList({ data: [row(1, 'conquered'), row(2, 'in_progress'), row(3, 'not_started')], error: null })
+    expect(html).toContain('title="Chapter 1 · Done"')
+    expect(html).not.toContain('title="Chapter 1 · Not Added"')
+    expect(html).toContain('aria-label="3장 중 1장 완료"')
+    expect(html).toContain('Chapter <!-- -->2')
+    expect(html).not.toContain('시작 대기')
+  })
+
+  it('a book whose chapters are all completed or conquered is 완독 and counted in the hero', async () => {
+    const html = await renderList({ data: [row(1, 'completed'), row(2, 'conquered'), row(3, 'conquered')], error: null })
+    expect(html).toContain('완독했어요')
+    expect(html).toContain('aria-label="3장 중 3장 완료"')
+    expect(html).not.toContain('시작 대기')
+    expect(html).not.toContain('다음 <strong')
+    // Hero 「완독」 통계가 1 — 정복한 장을 빼면 0 이 된다
+    expect(html).toMatch(/>1<\/dd><dt[^>]*>완독<\/dt>/)
+  })
+})

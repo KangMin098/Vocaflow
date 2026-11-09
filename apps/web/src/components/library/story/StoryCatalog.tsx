@@ -98,14 +98,16 @@ export function StoryCatalog({ state, onEvent, onRetry, authSource, onReload, on
     )
   }
 
-  const authChanged = authStatus === 'changed'
+  // 로그인 확인 자체가 일시 실패(T-0467) — 서버가 signedIn=false · progressError 를 준다(learner.ts checkLearner · 확정된 로그아웃은 progressError=null).
+  //   「로그아웃」으로 보이게 두지 않고, 확인하지 못했다고 말하고 같은 서가를 다시 읽게 한다. 판본 단추는 그대로다(독서 화면이 서버에서 다시 판정한다).
+  //   이때 서버 viewerId 는 null 이라 경계(guard)가 로그인된 브라우저를 「바뀜」으로 판정한다 — 그것은 로그인이 바뀐 것도, 진도를 지운 것도
+  //   아니므로 「로그인 상태가 바뀌었어요 — 내 진도를 지웠어요」 대신 이 안내가 우선한다(확정된 로그아웃 + 로그인된 브라우저만 바뀜이다).
+  const identityUnknown = !state.signedIn && state.progressError !== null
+  const authChanged = authStatus === 'changed' && !identityUnknown
   // 개인 진도 · 기록은 브라우저 사용자 = 서버 viewerId 가 긍정 확인(same)된 뒤에만 그린다(표시 보호 — 받은 바이트 회수는 아님).
   const personal = state.signedIn && authStatus === 'same'
   const checking = state.signedIn && authStatus === 'checking'
   const signedIn = state.signedIn && !authChanged
-  // 로그인 확인 자체가 일시 실패(T-0467) — 서버가 signedIn=false · progressError 를 준다(learner.ts checkLearner · 확정된 로그아웃은 progressError=null).
-  //   「로그아웃」으로 보이게 두지 않고, 확인하지 못했다고 말하고 같은 서가를 다시 읽게 한다. 판본 단추는 그대로다(독서 화면이 서버에서 다시 판정한다).
-  const identityUnknown = !state.signedIn && !authChanged && state.progressError !== null
   const progress = personal ? state.progress : null
   const { works, editions } = countWorksAndEditions(state.releases)
   const grouping = groupCatalogByWork(state.releases, progress)

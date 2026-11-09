@@ -104,6 +104,12 @@ describe('/library/books — existing reader resume priority (T-0524)', () => {
     { statuses: ['not_started', 'not_started'], state: 'enrolled', chapter: 1, label: '학습 시작' },
     { statuses: ['completed', 'not_started', 'not_started'], state: 'in_progress', chapter: 2, label: '이어서 학습' },
     { statuses: ['completed', 'completed'], state: 'completed', chapter: 1, label: '다시 학습' },
+    // conquered(정복) 장은 읽기 완료다 — 「이어서 학습」 대상이 되거나 진행률을 깎지 않는다
+    { statuses: ['conquered', 'completed'], state: 'completed', chapter: 1, label: '다시 학습' },
+    { statuses: ['conquered', 'not_started'], state: 'in_progress', chapter: 2, label: '이어서 학습' },
+    { statuses: ['completed', 'conquered', 'in_progress'], state: 'in_progress', chapter: 3, label: '이어서 학습' },
+    // extracted(단어 추출) 장은 읽던 장이다 — 재개 라우트처럼 아직 시작하지 않은 장보다 먼저 연다
+    { statuses: ['not_started', 'extracted'], state: 'in_progress', chapter: 2, label: '이어서 학습' },
   ])('$statuses → $state, chapter $chapter', async ({ statuses, state, chapter, label }) => {
     ctl.chapters = statuses.map((status, index) => ({ id: `t${index + 1}`, library_book_id: 'b1', chapter_idx: index + 1, status }))
     const h = await html()

@@ -17,6 +17,7 @@ const st = vi.hoisted(() => ({
   row: null as Record<string, unknown> | null,
   books: { data: null, error: null } as unknown,
   siblings: { data: null, error: null } as unknown,
+  wordSets: { data: null, error: null } as unknown,
   refresh: 0,
 }))
 
@@ -55,6 +56,8 @@ function builder(table: string) {
   b.then = (res: (v: unknown) => unknown, rej: (e: unknown) => unknown) => {
     // 형제 챕터 목록(texts · chapter_idx 정렬) 만 상황별, 나머지 표는 빈 성공
     if (table === 'texts' && selected.includes('chapter_title')) return settle(st.siblings as Out).then(res, rej)
+    // 챕터 단어장 목록(shared_word_sets) 도 상황별 — 「단어」 진입 조회 실패를 「단어장 없음」으로 접지 않는지 본다
+    if (table === 'shared_word_sets') return settle(st.wordSets as Out).then(res, rej)
     return Promise.resolve({ data: null, error: null }).then(res, rej)
   }
   return b
@@ -75,7 +78,7 @@ const knownU1: StoryAuthSource = { subscribe: () => () => {}, currentUserId: asy
 /** provider 값을 화면에 드러내는 자식 — 챕터 목록 · 도서가 실제로 실렸는지 본다 */
 function Probe() {
   const c = useTextContent()
-  return <p data-child>{`chapters=${c?.chapters.length ?? -1} book=${c?.book?.title ?? 'none'}`}</p>
+  return <p data-child>{`chapters=${c?.chapters.length ?? -1} book=${c?.book?.title ?? 'none'} set=${c?.currentChapterWordSet?.id ?? 'none'}`}</p>
 }
 
 async function render() {
@@ -87,6 +90,43 @@ beforeEach(() => {
   st.refresh = 0
   st.books = { data: BOOK, error: null }
   st.siblings = { data: SIBS, error: null }
+  st.wordSets = { data: [], error: null }
+})
+
+const SETS = [
+  { id: 's1', title: 'Chapter One Words', curation_query: { book_id: 'b1', chapter_idx: 1 } },
+  { id: 's2', title: 'Chapter Two Words', curation_query: { book_id: 'b1', chapter_idx: 2 } },
+]
+
+describe('지문 layout — 챕터 단어장(shared_word_sets) 조회 실패는 「단어장 없음」이 아니다', () => {
+  it.each([
+    ['조회 오류', () => { st.wordSets = { data: null, error: { message: 'permission denied for table shared_word_sets' } } }],
+    ['조회 거부(throw)', () => { st.wordSets = 'throw' }],
+  ])('도서 챕터 · %s → 본문 · 챕터 목록 유지 + role=status 안내 + 오류 원문 비노출', async (_n, arrange) => {
+    st.row = LIB
+    arrange()
+    const html = await render()
+    expect(html).toContain('chapters=2 book=Synthetic Book set=none')
+    expect(html).toMatch(/<p role="status"[^>]*data-testid="book-context-unavailable"/)
+    expect(html).toContain('도서 정보를 불러오지 못했어요')
+    expect(html).not.toContain('permission denied')
+    expect(st.refresh).toBe(0)
+  })
+
+  it('성공 → 현재 장 단어장이 실리고 안내 없음', async () => {
+    st.row = LIB
+    st.wordSets = { data: SETS, error: null }
+    const html = await render()
+    expect(html).toContain('chapters=2 book=Synthetic Book set=s1')
+    expect(html).not.toContain('book-context-unavailable')
+  })
+
+  it('확인된 빈 목록(단어장 없는 책) → 안내 없음 · set=none', async () => {
+    st.row = LIB
+    const html = await render()
+    expect(html).toContain('set=none')
+    expect(html).not.toContain('book-context-unavailable')
+  })
 })
 
 const ERR = { data: null, error: { message: 'canceling statement due to statement timeout', code: '57014' } }

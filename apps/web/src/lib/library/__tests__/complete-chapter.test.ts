@@ -257,6 +257,36 @@ describe('completeChapter — [3] 도서 챕터', () => {
     });
   });
 
+  it('다른 장이 conquered(정복) 뿐인 마지막 장을 완료하면 bookCompleted:true — 정복한 장을 미완료로 세지 않는다', async () => {
+    state.current = { id: 'c3', library_book_id: 'b1', chapter_idx: 3, status: 'in_progress' };
+    state.siblings = [
+      { id: 'c1', chapter_idx: 1, status: 'conquered' },
+      { id: 'c2', chapter_idx: 2, status: 'completed' },
+      { id: 'c3', chapter_idx: 3, status: 'in_progress' },
+    ];
+    expect(await completeChapter('c3')).toEqual({
+      ok: true,
+      alreadyCompleted: false,
+      nextChapterTextId: null,
+      bookCompleted: true,
+    });
+    expect(updates()).toHaveLength(1);
+  });
+
+  it('extracted(단어 추출) 장은 읽기 완료가 아니라 도서 완료로 세지 않는다', async () => {
+    state.current = { id: 'c2', library_book_id: 'b1', chapter_idx: 2, status: 'in_progress' };
+    state.siblings = [
+      { id: 'c1', chapter_idx: 1, status: 'extracted' },
+      { id: 'c2', chapter_idx: 2, status: 'in_progress' },
+    ];
+    expect(await completeChapter('c2')).toEqual({
+      ok: true,
+      alreadyCompleted: false,
+      nextChapterTextId: 'c1',
+      bookCompleted: false,
+    });
+  });
+
   it('이미 완료한 챕터를 다시 열어도 앞쪽 미완료 챕터를 다음으로 준다', async () => {
     state.current = { id: 'c3', library_book_id: 'b1', chapter_idx: 3, status: 'completed' };
     state.siblings = [
