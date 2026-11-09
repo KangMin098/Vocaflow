@@ -120,7 +120,8 @@ export async function flushPendingSrsResults(
   }
 
   const running = new Map<string, SrsCard>();
-  const records: LearningRecordPayload[] = [];
+  // 카드(단어)별 기록 — 아래에서 그 카드의 update 와 같은 단위로 쓴다
+  const recordsByKey = new Map<string, LearningRecordPayload[]>();
   let persisted = 0;
   let skipped = foreign;
   let duplicated = 0;
@@ -153,11 +154,19 @@ export async function flushPendingSrsResults(
       reviewedAt: new Date(it.reviewedAt),
     });
     running.set(key, result.card);
-    records.push(resultToRecordPayload(result, user.id));
+    const recs = recordsByKey.get(key) ?? [];
+    recs.push(resultToRecordPayload(result, user.id));
+    recordsByKey.set(key, recs);
     persisted += 1;
   }
 
-  // 단어별 최종 카드 1회 update.
+  // ── 쓰기 — 카드 단위로 update 와 그 카드의 기록 insert 를 붙여 쓴다 ─────────
+  // 예전에는 카드 update 를 전부 돌린 뒤 기록을 한 번에 insert 했다. 중간 카드의 update 가 실패하면 앞선 카드는
+  // update 만 되고 기록은 없는 채 ok:false 가 나갔고, 큐가 그대로 재전송되면 위 멱등 가드(기록 기준)가 그 카드를
+  // 못 걸러 같은 평가가 D/S 에 **두 번** 적용됐다(flush-partial-failure.test.ts). 카드마다 update → 그 기록 insert 로
+  // 묶으면 실패 시점까지의 카드는 둘 다 있어 재전송에서 duplicated 로 걸리고, 실패한 카드는 둘 다 없어 다시 적용된다.
+  // 기록 insert 만 실패하면 그 카드를 읽었던 값으로 되돌려 「카드는 바뀌었는데 기록은 없다」 상태를 남기지 않는다
+  // (되돌리기 자체가 실패하는 경우는 서버 트랜잭션(RPC) 없이는 막을 수 없다 — 그때는 ok:false 만 돌려준다).
   for (const [key, card] of running) {
     const row = byWord.get(key);
     if (!row) continue;
@@ -166,14 +175,17 @@ export async function flushPendingSrsResults(
       .update(cardToUpdatePayload(card))
       .eq('id', row.id);
     if (upErr) return { ok: false, error: upErr.message };
-  }
 
-  // 학습 기록(audit) 일괄 insert.
-  if (records.length > 0) {
     const { error: insErr } = await client
       .from('learning_records')
-      .insert(records);
-    if (insErr) return { ok: false, error: insErr.message };
+      .insert(recordsByKey.get(key) ?? []);
+    if (insErr) {
+      await client
+        .from('vocabularies')
+        .update(cardToUpdatePayload(rowToCard(row)))
+        .eq('id', row.id);
+      return { ok: false, error: insErr.message };
+    }
   }
 
   // known_word_count 캐시 재계산 (LingQ형 Implicit Progress · stability>=21).
