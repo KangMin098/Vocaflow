@@ -306,12 +306,24 @@ export default async function TextWorkspaceLayout({ children, params }: LayoutPr
   let currentChapterWordSet: { id: string; title: string } | null = null;
   let allChapterWordSets: Array<{ id: string; chapterIdx: number; title: string }> = [];
   if (text?.library_book_id) {
-    const { data: sets } = await client
-      .from('shared_word_sets')
-      .select('id, title, curation_query')
-      .eq('is_published', true)
-      .eq('category', 'library_book')
-      .eq('curation_query->>book_id', text.library_book_id);
+    //   조회 오류 · 거부는 「이 책에 단어장이 없다」가 아니다 — 접으면 워크스페이스 「단어」 진입이 말없이 사라진다.
+    //   본문은 읽혔으니 그대로 두고 도서 정보 안내(role=status · 다시 열기)로 알린다. 자동 재시도 없음.
+    let sets: unknown = null;
+    try {
+      const res = await client
+        .from('shared_word_sets')
+        .select('id, title, curation_query')
+        .eq('is_published', true)
+        .eq('category', 'library_book')
+        .eq('curation_query->>book_id', text.library_book_id);
+      if (res.error) {
+        console.error('[text/[id]/layout] chapter word sets failed:', res.error.message);
+        bookContextUnavailable = true;
+      } else sets = res.data;
+    } catch (err) {
+      console.error('[text/[id]/layout] chapter word sets threw:', (err as Error)?.message ?? err);
+      bookContextUnavailable = true;
+    }
     const rows = (sets ?? []) as Array<{
       id: string;
       title: string;
