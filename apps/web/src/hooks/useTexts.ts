@@ -14,6 +14,7 @@ import useSWR from 'swr'
 
 import { createClient } from '@/lib/supabase/client'
 import { readingLifecycleFromStatus, readingLifecycleOf } from '@/lib/library/reading-lifecycle'
+import { dedupeByMarker } from '@/lib/articles/canonical-text'
 import type { CEFRLevel, LibraryText } from '@/types/library'
 
 import type { Tables } from '@vocaflow/types'
@@ -382,7 +383,7 @@ export async function fetchTexts(userId: string): Promise<LibraryText[]> {
   // 둘 다 없는 row → standalone (단일 스크립트)
   const bookGroups = new Map<string, JoinedRow[]>()
   const userBookGroups = new Map<string, JoinedRow[]>()
-  const standalone: JoinedRow[] = []
+  const standaloneAll: JoinedRow[] = []
   for (const r of rows) {
     const bid = r.library_book_id
     const ugid = (r as JoinedRow & { user_book_group_id: string | null })
@@ -396,9 +397,14 @@ export async function fetchTexts(userId: string): Promise<LibraryText[]> {
       arr.push(r)
       userBookGroups.set(ugid, arr)
     } else {
-      standalone.push(r)
+      standaloneAll.push(r)
     }
   }
+  // 같은 기사 마커 행이 둘 이상(시작 경합이 남긴 중복)이면 서버 조회와 같은 정본(가장 오래된 행) 하나만 보인다 — 행은 지우지 않는다.
+  const standalone = dedupeByMarker(standaloneAll, (r) => {
+    // 서버 조회와 같은 키(정확한 source_url 문자열)로 묶는다.
+    return articleIdFromMarker(r.source_url) ? (r.source_url as string) : null
+  })
 
   const out: LibraryText[] = []
   for (const [bookId, chapters] of bookGroups) {
