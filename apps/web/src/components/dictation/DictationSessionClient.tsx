@@ -606,14 +606,18 @@ export function DictationSessionClient() {
 
           {/* 영어 음성이 없는 기기 — 예전엔 여기서 안내만 하고 끝났다(무음).
               이제 해결책을 한 번 물어본다. 데이터 소모를 숨기지 않고 크기를 밝힌다. */}
-          {audio.englishVoiceAvailable === false && audio.engine === 'system' && (
+          {/* 신경망 음성 내려받기에 실패하면 engine 은 neural 로 남은 채 시스템 음성으로 되돌아간다(neuralFailed) —
+              그때도 영어 음성이 없으면 같은 무음이므로 같은 안내를 보인다(예전엔 engine==='system' 만 보여 숨겨졌다). */}
+          {audio.englishVoiceAvailable === false && (audio.engine === 'system' || audio.neuralFailed) && (
             <div
               className="mb-3 rounded-[var(--r-md)] border border-[color-mix(in_srgb,var(--warning)_30%,transparent)] bg-[var(--warning-light)] px-3 py-3"
               role="status"
+              data-dictation-no-english-voice={audio.neuralFailed ? 'neural-failed' : 'system'}
             >
               <p className="font-body text-[12px] leading-relaxed text-[var(--t2)]">
-                이 기기에 영어 음성이 없어 소리가 나지 않아요. 기기의 음성(TTS) 설정에서 영어
-                음성을 추가하거나, 아래에서 읽어 줄 음성을 한 번 내려받을 수 있어요.
+                {audio.neuralFailed
+                  ? '읽어 줄 음성을 내려받지 못했고 이 기기에는 영어 음성이 없어 소리가 나지 않아요. 연결을 확인한 뒤 아래에서 다시 내려받거나, 기기의 음성(TTS) 설정에서 영어 음성을 추가해 주세요.'
+                  : '이 기기에 영어 음성이 없어 소리가 나지 않아요. 기기의 음성(TTS) 설정에서 영어 음성을 추가하거나, 아래에서 읽어 줄 음성을 한 번 내려받을 수 있어요.'}
               </p>
               {audio.neuralSupported && (
                 <button
