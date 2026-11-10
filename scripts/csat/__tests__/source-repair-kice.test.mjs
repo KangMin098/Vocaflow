@@ -107,9 +107,11 @@ test('source-repair CLI: 학평과 평가원을 한 계획에 섞으면 DB 를 �
 async function runSync(dbRows, item) {
   const fixture = fs.mkdtempSync(path.join(os.tmpdir(), 'csat-sync-guard-'))
   const methods = []
+  const reads = []
   const server = http.createServer(async (req, res) => {
     for await (const _ of req);
     methods.push(req.method)
+    if (req.method === 'GET') reads.push(req.url)
     res.setHeader('Content-Type', 'application/json')
     res.end(JSON.stringify(req.method === 'GET' ? dbRows : []))
   })
@@ -127,7 +129,7 @@ async function runSync(dbRows, item) {
     child.stdout.on('data', (b) => { log += b })
     child.stderr.on('data', (b) => { log += b })
     const code = await new Promise((resolve, reject) => { child.once('error', reject); child.once('close', resolve) })
-    return { code, log, methods }
+    return { code, log, methods, reads }
   } finally {
     await new Promise((resolve) => server.close(resolve))
     fs.rmSync(fixture, { recursive: true, force: true })
@@ -146,6 +148,20 @@ test('corpus-sync: 원문이 같으면 가드는 통과하고 동기화가 진�
   const r = await runSync([{ id: '2014A#29', passage: syncItem.passage, choices: syncItem.choices }], syncItem)
   assert.doesNotMatch(r.log, /DB 원문과 다른/)
   assert.ok(r.methods.includes('POST'), `upsert 가 없었다: ${r.methods} ${r.log}`)
+})
+
+// csat_items 전량 읽기(원문 대조 가드 · 잔여 문항 보고)는 고유 키 커서다 — offset 없이 order=id.asc · limit=1000.
+// OFFSET 페이징은 뒤 쪽이 앞을 다시 훑어 표가 크면 죽는다(apps/web offset-paging-budget). 한 쪽(1,000행 미만)이면 gt 없이 첫 요청뿐이다.
+test('corpus-sync: csat_items 전량 읽기는 OFFSET 이 아니라 id 커서(order=id.asc · limit=1000)다', async () => {
+  const r = await runSync([{ id: '2014A#29', passage: syncItem.passage, choices: syncItem.choices }], syncItem)
+  const itemReads = r.reads.filter((u) => u.startsWith('/rest/v1/csat_items?'))
+  assert.ok(itemReads.length >= 2, `csat_items 읽기가 둘(대조 가드 · 잔여 보고) 이상이어야 한다: ${r.reads}`)
+  for (const u of itemReads) {
+    const params = new URL(u, 'http://x').searchParams
+    assert.equal(params.get('order'), 'id.asc', u)
+    assert.equal(params.get('limit'), '1000', u)
+    assert.equal(params.has('offset'), false, `OFFSET 페이징으로 되돌아갔다: ${u}`)
+  }
 })
 
 // 실제 build-corpus 를 임시 작업 폴더(입력 사본)에서 돌린다 — 저장소의 corpus.json 은 건드리지 않는다.
