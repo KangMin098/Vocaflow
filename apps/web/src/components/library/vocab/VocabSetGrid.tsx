@@ -47,6 +47,11 @@ type SortKey = (typeof SORT_KEYS)[number]
 interface Props {
   sets: PublishedVocabSet[]
   subscribedIds: string[]
+  /**
+   * 서버가 가려낸 담기 부분 성공 세트(구독 행은 있는데 단어 미적재 · `lib/library/vocab/import-pending.ts`). 지역 구독 상태에서 빼고
+   * 「다시 담기」 목록에 둔다 — 그 세션의 부분 성공과 같은 상태라 같은 단추(추가)가 subscribeSet 을 다시 부른다(구독 upsert 는 멱등).
+   */
+  importPendingIds?: string[]
   isLoggedIn: boolean
   /** 학습자 현재 V-level (진단값). 0=미진단 → 추천 대신 진단 유도. */
   userVLevel: number
@@ -56,11 +61,14 @@ interface Props {
   recommendedFailed?: boolean
 }
 
-export function VocabSetGrid({ sets, subscribedIds, isLoggedIn, userVLevel, recommended, recommendedFailed = false }: Props) {
+export function VocabSetGrid({ sets, subscribedIds, importPendingIds = [], isLoggedIn, userVLevel, recommended, recommendedFailed = false }: Props) {
   const router = useRouter()
 
-  // Optimistic subscribed set — 서버 액션 성공 시 즉시 반영
-  const [subscribed, setSubscribed] = useState<Set<string>>(() => new Set(subscribedIds))
+  // Optimistic subscribed set — 서버 액션 성공 시 즉시 반영. 부분 성공 세트는 구독 중으로 올리지 않는다(아래 importPending 주석)
+  const [subscribed, setSubscribed] = useState<Set<string>>(() => {
+    const pending = new Set(importPendingIds)
+    return new Set(subscribedIds.filter((id) => !pending.has(id)))
+  })
 
   /**
    * 고르던 자리(카테고리·검색어·정렬·내 것만)는 **주소가 기억한다.**
@@ -126,7 +134,7 @@ export function VocabSetGrid({ sets, subscribedIds, isLoggedIn, userVLevel, reco
    * 구독 행은 기록됐는데 단어 적재만 끝내지 못한 세트(부분 성공). 지역 구독 상태는 올리지 않는다 — 그래야 같은 단추(추가)가
    * subscribeSet 을 다시 불러 단어 담기만 다시 한다(구독 upsert 는 멱등). 「다시 담기」 단추도 같은 핸들러를 부른다.
    */
-  const [importPending, setImportPending] = useState<Set<string>>(() => new Set())
+  const [importPending, setImportPending] = useState<Set<string>>(() => new Set(importPendingIds))
 
   const [, startTransition] = useTransition()
 
