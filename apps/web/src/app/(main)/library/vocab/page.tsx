@@ -15,6 +15,7 @@ import {
   fetchUserSubscriptions,
   type RecommendedSet,
 } from '@/lib/library/vocab/queries'
+import { fetchImportPendingSetIds } from '@/lib/library/vocab/import-pending'
 import { measureLadderFill } from '@/lib/library/vocab/rung'
 
 export const metadata = {
@@ -70,6 +71,8 @@ export default async function LibraryVocabPage() {
     fetchPublishedSets(supabase),
     fetchUserSubscriptions(supabase, user?.id ?? null),
   ])
+  // 담기 부분 성공(구독 행만 남고 단어 미적재)을 새로고침 뒤에도 가려낸다 — 그리드가 「구독 중」 대신 「다시 담기」를 보인다(import-pending.ts)
+  const importPending = await fetchImportPendingSetIds(supabase, user?.id ?? null, sets, subscribedSet)
 
   // 학습자 V-level + 개인 맞춤 추천 — recommend_word_sets_for_user RPC(진단 V-level/track 기반, 3~5티어).
   //   즉흥 랭킹이 아니라 앱의 정본 추천 엔진 재사용. 미진단이면 추천 없음 → 진단 유도.
@@ -99,7 +102,8 @@ export default async function LibraryVocabPage() {
 
   const setCount = sets.length
   const totalWords = sets.reduce((sum, s) => sum + s.wordCount, 0)
-  const subscribedCount = subscribedSet.size
+  // 부분 성공 세트는 그리드의 「내 단어장만」 수와 같게 구독 수에서 뺀다(단어가 없는 구독을 담은 것으로 세지 않는다)
+  const subscribedCount = subscribedSet.size - importPending.size
 
   // 사다리를 **실측 재고에 대 본다.** 계단마다 몇 권인지, 학령 밖이 몇 권인지.
   //   목업이 아니다 — 빈 계단이 있으면 빈 채로 나온다(`measureLadderFill`).
@@ -125,6 +129,7 @@ export default async function LibraryVocabPage() {
         <VocabSetGrid
           sets={sets}
           subscribedIds={Array.from(subscribedSet)}
+          importPendingIds={Array.from(importPending)}
           isLoggedIn={!!user}
           userVLevel={userVLevel}
           recommended={recommended}

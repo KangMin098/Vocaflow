@@ -57,7 +57,7 @@ describe('supplyOutcome', () => {
 
 describe('rowState — 받은 자료 한 줄(T0067-P1-2)', () => {
   it('유효함 확인(current true)만 새 학습 링크 · 확인 못 함(null · 누락)은 링크 없음 + 확인 불가', () => {
-    expect(rowState({ current: true, attempted: false, evidence: null })).toEqual({ link: true, label: '아직 안 풂', unknown: false })
+    expect(rowState({ current: true, attempted: false, evidence: null })).toEqual({ link: true, label: '아직 안 풂', unknown: false, evidenceUnknown: false })
     for (const current of [null, undefined]) {
       const s = rowState({ current, attempted: false, evidence: null })
       expect(s.link, `current=${current}`).toBe(false)
@@ -69,5 +69,14 @@ describe('rowState — 받은 자료 한 줄(T0067-P1-2)', () => {
     expect(rowState({ current: false, attempted: true, evidence: true })).toMatchObject({ link: true, unknown: false })
     expect(rowState({ current: false, attempted: false, evidence: null })).toMatchObject({ link: false, unknown: false })
     expect(rowState({ current: null, attempted: true, evidence: true })).toMatchObject({ link: true, label: '풀었어요 · 지도 근거' })
+  })
+  it('결속 조회 실패(evidence unavailable)는 「결속 없음」의 중립 문구가 아니라 읽기 실패 — 링크 · 풀었음은 그대로, 다시 확인 안내', () => {
+    const s = rowState({ current: true, attempted: true, evidence: 'unavailable' })
+    expect(s).toMatchObject({ link: true, evidenceUnknown: true, unknown: false })
+    expect(s.label).toContain('읽지 못했어요')
+    expect(rowState({ current: true, attempted: true, evidence: null })).toMatchObject({ label: '풀었어요', evidenceUnknown: false })
+    // 안 푼 자료 · 철회 자료는 결속 조회와 무관 — 읽기 실패를 말하지 않는다
+    expect(rowState({ current: true, attempted: false, evidence: 'unavailable' })).toMatchObject({ label: '아직 안 풂', evidenceUnknown: false })
+    expect(rowState({ current: false, attempted: true, evidence: 'unavailable' })).toMatchObject({ evidenceUnknown: false })
   })
 })
