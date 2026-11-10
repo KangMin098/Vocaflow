@@ -37,6 +37,8 @@ const ALLOWED_DYNAMIC = new Set([
 
 /** Story 어댑터의 전달부 한 줄 — 예외는 이 줄에만 걸린다(같은 파일의 helper 변수 호출은 위반으로 남는다). */
 const FORWARD = 'res = await client.r' + 'pc(fn, args)'
+/** 체험 연결 저장소(T-0359)의 전달부 한 줄 — 서비스 클라이언트를 느슨한 rpc 뷰로 감싼 뒤 (fn, args) 를 그대로 넘긴다. */
+const TRIAL_FORWARD = 'const { data, error } = await untyped.r' + 'pc(fn, args)'
 
 /**
  * 전달(pass-through) 어댑터 · 테스트 대역 — 함수 이름을 정하지 않고 받은 (fn, args) 를 그대로 넘기기만 한다.
@@ -49,6 +51,8 @@ const PASS_THROUGH: ReadonlyArray<{ file: string; why: string; forward?: string 
   { file: 'lib/library/story/admin.ts', why: 'callStoryRpc 오류·형식 처리 어댑터 — 이름은 admin.ts·witness.ts 의 callStoryRpc(client, \'<리터럴>\', …) 호출부가 정한다', forward: FORWARD },
   { file: 'lib/library/story/learner.ts', why: 'callRpc 오류·형식 처리 어댑터 — 이름은 learner.ts·activity.ts 의 callRpc(client, \'<리터럴>\', …) 호출부가 정한다', forward: FORWARD },
   { file: 'lib/library/story/save-word.ts', why: '파일 내부 rpc 오류·형식 처리 어댑터 — 이름은 같은 파일의 rpc(client, \'<리터럴>\', …) 호출부가 정한다', forward: FORWARD },
+  // 2026-11-10: 주입 가능한 TrialRpc(테스트는 PGlite · 실제는 서비스 클라이언트) 를 유지하면서 이름 8개는 같은 파일의 call(rpc, '<리터럴>', …) 에서 수집한다.
+  { file: 'lib/textfit/trial-link-store.ts', why: 'fit_trial_* 서비스 저장소 전달부 — 이름은 같은 파일의 call(rpc, \'<리터럴>\', …) 8곳이 정한다(아래 helper 수집)', forward: TRIAL_FORWARD },
 ]
 /** 변수 이름 호출 중 예외에 해당하지 않는 것. forward 가 있는 전달 예외는 그 정확한 줄만 면제한다. */
 function offendersOf(sites: ReadonlyArray<CallSite>): CallSite[] {
@@ -62,13 +66,15 @@ function offendersOf(sites: ReadonlyArray<CallSite>): CallSite[] {
 
 /**
  * 전달 어댑터의 호출부 — `helper(client, '<리터럴>', …)` 의 둘째 인자를 RPC 이름으로 수집한다.
- * 범위는 helper 를 정의·사용하는 Story 파일로 좁힌다(다른 곳의 같은 함수 이름을 RPC 로 추정하지 않는다).
+ * 범위는 helper 를 정의·사용하는 파일로 좁힌다(다른 곳의 같은 함수 이름을 RPC 로 추정하지 않는다).
  * 둘째 인자가 변수면 이름 null — `.rpc(변수)` 와 똑같이 위반이다.
  */
 const STORY_HELPERS: ReadonlyArray<{ helper: string; files: ReadonlyArray<string> }> = [
   { helper: 'callStoryRpc', files: ['lib/library/story/admin.ts', 'lib/library/story/witness.ts'] },
   { helper: 'callRpc', files: ['lib/library/story/learner.ts', 'lib/library/story/activity.ts'] },
   { helper: 'rpc', files: ['lib/library/story/save-word.ts'] },
+  // 체험 연결 저장소 — call(rpc, 'fit_trial_<op>', {…}, guard) 8곳이 이름을 정한다(PASS_THROUGH 의 전달부와 짝)
+  { helper: 'call', files: ['lib/textfit/trial-link-store.ts'] },
 ]
 
 function walk(dir: string, out: string[] = []): string[] {

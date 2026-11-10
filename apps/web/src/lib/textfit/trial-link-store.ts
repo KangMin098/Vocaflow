@@ -209,8 +209,11 @@ export function createServiceTrialLinkStore(env: Record<string, string | undefin
   const key = env['SUPABASE_SERVICE_ROLE_KEY']
   if (!url || !key) throw new TrialStoreUnavailable('config')
   const client = createServiceClient(url, key, { auth: { persistSession: false, autoRefreshToken: false } })
+  // `fit_trial_*` 는 생성 Database 타입 밖의 좁은 RPC 라 이름·인자를 느슨하게 받는 뷰로 부른다(동작은 client.rpc 그대로).
+  const untyped = client as unknown as { rpc(fn: string, args?: Record<string, unknown>): PromiseLike<{ data: unknown; error: unknown }> }
   return createRpcTrialLinkStore(async (fn, args) => {
-    const { data, error } = await client.rpc(fn as never, args as never)
+    // 전달부 한 줄 — 이름은 위 createRpcTrialLinkStore 의 call(rpc, '<리터럴>', …) 8곳이 정한다(rpc-call-sites.test.ts PASS_THROUGH).
+    const { data, error } = await untyped.rpc(fn, args)
     return { data, error }
   })
 }
