@@ -297,7 +297,9 @@ describe('경계', () => {
     expect(src).toMatch(/^import 'server-only'$/m)
     expect(src).toMatch(/from '@\/lib\/supabase\/server'/)
     expect(src).not.toMatch(/service_role|SERVICE_ROLE|supabase\/admin|\.from\(/)
-    const rpcs = [...src.matchAll(/rpcOnce\(v\.client, '([a-z_]+)'/g)].map((m) => m[1]).sort()
+    // 호출부가 `.rpc('<리터럴>')` 을 직접 적는다(rpc-call-sites 권한 감사가 수집하는 모양) — 이름 셋 외의 RPC 가 없어야 한다
+    const rpcs = [...src.matchAll(/\.rpc\(\s*'([a-z_]+)'/g)].map((m) => m[1]).sort()
     expect(rpcs).toEqual(['reading_goal_append', 'reading_goal_load', 'reading_goal_status_by_request_key'])
+    expect(src).not.toMatch(/\.rpc\(\s*[A-Za-z_$]/)
   })
 })
