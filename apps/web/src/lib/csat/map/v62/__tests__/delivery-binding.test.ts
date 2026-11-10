@@ -69,6 +69,15 @@ describe('bindDeliveryAttempt — 명시 납품', () => {
     }
     expect(await bindDeliveryAttempt(happy().db, { ...IN, deliveryId: 'not-a-uuid' })).toEqual({ status: 'invalid_delivery' })
   })
+  it('Workspace 조회 실패는 무효 납품이 아니라 확인 불가 — error(납품 id 보존 · RPC 안 부름) · 표 없음은 not_installed', async () => {
+    const down = happy({ learner_workspace: { data: null, error: { code: '57014', message: 'timeout' } } })
+    expect(await bindDeliveryAttempt(down.db, { ...IN, deliveryId: D1 })).toEqual({ status: 'error', deliveryId: D1 })
+    expect(down.calls).toEqual([])
+    const missing = happy({ learner_workspace: { data: null, error: { code: '42P01', message: 'relation missing' } } })
+    expect(await bindDeliveryAttempt(missing.db, { ...IN, deliveryId: D1 })).toEqual({ status: 'not_installed', deliveryId: D1 })
+    // 같은 납품으로 다시 연결(복구 API 가 같은 함수를 부른다) — 조회가 살아나면 그대로 결속된다
+    expect(await bindDeliveryAttempt(happy().db, { ...IN, deliveryId: D1 })).toMatchObject({ status: 'bound', deliveryId: D1 })
+  })
   it('혼자 확인 시도를 전이 납품에 · 전이 시도를 혼자 확인 납품에 결속하지 않는다(role_mismatch · 기록 보존)', async () => {
     const toTransfer = happy({ workspace_content_delivery: { data: [{ ...DELIVERY, role: 'transfer' }], error: null } })
     expect(await bindDeliveryAttempt(toTransfer.db, { ...IN, deliveryId: D1 })).toEqual({ status: 'role_mismatch', deliveryId: D1 })

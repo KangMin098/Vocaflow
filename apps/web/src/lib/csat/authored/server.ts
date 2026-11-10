@@ -376,8 +376,8 @@ export interface DeliveredRow {
   deliveredAt: string
   /** 이 자료(문항)를 푼 기록이 있나 — 어느 납품이든 */
   attempted: boolean
-  /** 이 납품에 결속된 결과: true = 근거로 셈 · false = 연습/비근거 · null = 이 납품에는 결속 없음 */
-  evidence: boolean | null
+  /** 이 납품에 결속된 결과: true = 근거로 셈 · false = 연습/비근거 · null = 이 납품에는 결속 없음 · 'unavailable' = 결속 조회 실패(없음이 아니라 읽지 못함) */
+  evidence: boolean | null | 'unavailable'
   /** 지금 유효한가(FI-007) — false = 철회 · 대체로 지금은 열 수 없음(과거 결과는 남는다) · null = 판정 못 함 */
   current: boolean | null
 }
@@ -396,10 +396,14 @@ export async function listDelivered(learner: SupabaseClient, userId: string, tas
   ])
   if (att.error) throw new Error(`기록 조회 실패: ${att.error.message}`)
   const attempted = new Set(((att.data ?? []) as { item_ref: string }[]).map((x) => x.item_ref))
+  // 결속 조회 실패는 「결속 없음(null)」이 아니다 — 'unavailable' 로 가른다(화면은 근거 여부를 모른다고 말하고 다시 확인을 권한다). 목록 · 풀었나는 그대로.
+  // 결속 표 자체가 없으면(미설치) 결속이 있을 수 없으니 null 그대로
   const ev = new Map<string, boolean>()
   if (!bind.error) for (const b of (bind.data ?? []) as { delivery_id: string; evidence: boolean }[]) ev.set(b.delivery_id, (ev.get(b.delivery_id) ?? false) || b.evidence)
+  const bindUnavailable = !!bind.error && !isMissing(bind.error)
+  const evidenceOf = (id: string): DeliveredRow['evidence'] => (bindUnavailable ? 'unavailable' : ev.has(id) ? ev.get(id)! : null)
   const current = await Promise.all(rows.map((r) => currentOf(learner, r.id)))
-  return rows.map((r, i) => ({ ref: r.artifact_ref, deliveryId: r.id, role: r.role, deliveredAt: r.delivered_at, attempted: attempted.has(r.artifact_ref), evidence: ev.has(r.id) ? ev.get(r.id)! : null, current: current[i] }))
+  return rows.map((r, i) => ({ ref: r.artifact_ref, deliveryId: r.id, role: r.role, deliveredAt: r.delivered_at, attempted: attempted.has(r.artifact_ref), evidence: evidenceOf(r.id), current: current[i] }))
 }
 
 // ── 열기 세션(FI-010) ──────────────────────────────────────────────────
