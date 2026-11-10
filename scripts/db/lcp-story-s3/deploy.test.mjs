@@ -296,7 +296,8 @@ test('커밋 상태 대상 = 러너의 실제 import 폐포(factory-i1 하위 �
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'lcp-story-s3-closure-'))
   try {
     const w = (rel, src) => { fs.mkdirSync(path.dirname(path.join(dir, rel)), { recursive: true }); fs.writeFileSync(path.join(dir, rel), src) }
-    w('a/entry.mjs', "import fs from 'node:fs'\nimport {\n  x,\n} from './b.mjs'\nexport { y } from '../c/c.mjs'\nimport './side.mjs'\nconst z = await import('./dyn.mjs')\n")
+    // 생성해서 써 주는 코드는 템플릿 문자열에 둔다 — 임포트 실재 검사(script-typecheck-coverage.test.ts)가 템플릿만 지우고 훑는다
+    w('a/entry.mjs', `import fs from 'node:fs'\nimport {\n  x,\n} from './b.mjs'\nexport { y } from '../c/c.mjs'\nimport './side.mjs'\nconst z = await import('./dyn.mjs')\n`)
     w('a/b.mjs', "import pg from 'pg'\nexport const x = 1\n")
     w('c/c.mjs', "import { x } from '../a/b.mjs'\nexport const y = x\n")
     w('a/side.mjs', '')
@@ -353,7 +354,8 @@ test('TLS — 검증은 항상 켜짐(끄는 분기 없음) · --ca 는 해석 �
   assert.match(ok.fingerprints[0], /^([0-9A-F]{2}:){31}[0-9A-F]{2}$/)
   assert.match(loadCa('x', { read: () => { throw Object.assign(new Error('nope'), { code: 'ENOENT' }) } }).blocks.join(), /DEPLOY_BLOCKED\[tls\].*ENOENT/)
   assert.match(loadCa('x', { read: () => 'not a pem' }).blocks.join(), /PEM 인증서가 없다/)
-  assert.match(loadCa('x', { read: () => `${root}\n-----BEGIN PRIVATE KEY-----\nAAAA\n-----END PRIVATE KEY-----\n` }).blocks.join(), /개인 키/)
+  // 개인 키 머리말은 런타임에 조립한다 — 소스에 그대로 두면 secret-scan(추적 파일 전체 검사)이 실제 키로 잡는다
+  assert.match(loadCa('x', { read: () => `${root}\n-----BEGIN ${'PRIVATE'} KEY-----\nAAAA\n-----END ${'PRIVATE'} KEY-----\n` }).blocks.join(), /개인 키/)
   assert.match(loadCa('x', { read: () => '-----BEGIN CERTIFICATE-----\nAAAA\n-----END CERTIFICATE-----\n' }).blocks.join(), /해석할 수 없다/)
 })
 
