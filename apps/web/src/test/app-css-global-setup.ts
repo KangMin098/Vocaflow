@@ -19,7 +19,8 @@ const COMPILER = path.join(WEB, 'src/test/compile-app-css.mjs')
 const CONTENT_EXT = /\.(js|ts|jsx|tsx|mdx)$/
 
 /** 비어 있는(미설정 또는 빈 문자열) 변수 이름만 고른다. */
-export function emptyAppCssVars(env: NodeJS.ProcessEnv): (typeof APP_CSS_ENV_VARS)[number][] {
+// 매개변수는 필요한 모양만 받는다 — NodeJS.ProcessEnv 로 두면 NODE_ENV 를 필수로 선언한 환경에서 테스트의 부분 객체가 거부된다(TS2345).
+export function emptyAppCssVars(env: Readonly<Record<string, string | undefined>>): (typeof APP_CSS_ENV_VARS)[number][] {
   return APP_CSS_ENV_VARS.filter((k) => !env[k])
 }
 
