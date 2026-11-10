@@ -1,4 +1,5 @@
 # CHANGELOG
+- perf(wordvault,csat): 세트 단어 조회(set-membership-query)와 기출 corpus-sync 의 csat_items 읽기를 OFFSET `.range()` 대신 pk id 커서(`gt`+`order`+`limit`)로 바꿔 뒤 페이지가 앞을 다시 훑지 않게 한다(산출물 동일 · 대역 테스트 갱신 · OFFSET 예산 214→210).
 - fix(security): secret-scan 이 CSS 선택자·정규식 원본·이메일·not-a- 자리표시자를 값으로 잡지 않되 실제 값 모양은 그대로 잡는다(회귀 테스트 동반). 가짜 토큰·비밀번호·키 픽스처 5파일은 런타임에 조립한다. 추적 파일 전체 스캔 발견 0.
 - fix(learner): 읽기 목표 저장소와 체험 연결 저장소의 RPC 호출을 권한 감사(rpc-call-sites)가 수집할 수 있는 리터럴/전달 예외 형태로 바꾼다(동작 동일).
 - test(guards): 루프 안 단건 쓰기 예산 151→154(flush-actions 카드 단위 원자 쓰기 근거)·OFFSET 페이징 예산 208→214(5파일 7건 근거 기록), 관리자 터치 타깃 허용 목록·CSS 모듈 예외(44px 근거), 관리자 작업 공간 22→23, /practice 결속 검사 호출 모양, deploy 테스트 생성 코드 규약을 현재 상태에 맞춘다(약화 없음).
