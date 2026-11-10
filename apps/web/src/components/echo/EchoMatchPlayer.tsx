@@ -132,6 +132,10 @@ export function EchoMatchPlayer({
   //   같은 주인(서버가 읽은 ownerId)으로 기존 StoryAuthGuard 를 읽는다. 화면 게이트는 부모 몫이다.
   const ownerId = useTextContentSafe()?.ownerId ?? null
   const { guard: authGuard, status: authStatus } = useStoryAuthGuard(ownerId)
+  // 세션 마감(떠나는 길)이 읽을 키 — 정리 effect · pagehide 는 한 번 잡힌 콜백이라 ref 로 지금 값을 본다.
+  //   마감은 사전 조회 없이 (사용자, 텍스트) 캐시 키로만 세션을 찾는다(save-attempt.ts).
+  const closeKeyRef = useRef({ textId, userId: ownerId })
+  closeKeyRef.current = { textId, userId: ownerId }
   // T-0438 — 이번 시도 점수 저장 상태(실패 알림 · 다시 저장). 연습 흐름은 막지 않는다.
   const [saveState, setSaveState] = useState<AttemptSaveState>({ kind: 'none' })
   const saverRef = useRef<ReturnType<typeof createAttemptSaver<SaveEchoPayload>> | null>(null)
@@ -405,6 +409,7 @@ export function EchoMatchPlayer({
         score: result,
         durationMs: userC.durationMs,
         expectedUserId,
+        totalSentences: sentences.length,
       })
       setScore(result)
       setHeard(outcome.heard)
@@ -509,6 +514,9 @@ export function EchoMatchPlayer({
     const onPageHide = () => {
       pageHiddenRef.current = true
       r.stop()
+      // 전체 페이지 이동 · 탭 닫기 — 언마운트 정리가 돌지 않을 수 있다. 세션 마감 PATCH 를 keepalive 로 1회 보낸다
+      //   (정리 effect 가 뒤따라도 캐시가 비어 두 번 보내지 않는다).
+      finalizeEchoSession(closeKeyRef.current)
     }
     const onPageShow = () => {
       pageHiddenRef.current = false
@@ -562,11 +570,13 @@ export function EchoMatchPlayer({
     replayRef.current?.start(target, buffer)
   }
 
-  // unmount 시 stop + 마이크 해제 + 세션 finalize
+  // unmount 시 stop + 마이크 해제 + 세션 마감
   //   M8 — releaseMic() 은 만들어져 있었지만 저장소 어디에서도 불리지 않았다. 그래서 화면을
   //   떠나도 탭의 녹음 표시등과 기기 마이크 LED 가 켜진 채 남았고, 이 화면이 학습자에게 한
   //   약속("녹음해 분석한 뒤 즉시 삭제돼요")과 정면으로 어긋났다. 다음 진입은
   //   requestMicAccess 가 스트림을 새로 만들므로 지장이 없다(audio-recorder.ts:26 active 검사).
+  //   세션 마감(2026-11-10 J06 실측) — 예전엔 여기서 getUser → select → update 를 돌려 전체 페이지 이동이면 끊겼다.
+  //   지금은 캐시된 세션 · 마지막 집계로 keepalive PATCH 1회만 보낸다(사전 조회 없음 · 집계는 시도마다 이미 적혀 있다).
   useEffect(() => {
     return () => {
       // 계정 경계(ReaderViewerGate)가 checking · changed 로 내려도 이 정리가 돈다 — 진행 중 결과 · 버퍼를 버린다
@@ -584,7 +594,7 @@ export function EchoMatchPlayer({
         /* noop */
       }
       releaseMic()
-      void finalizeEchoSession(textId)
+      finalizeEchoSession(closeKeyRef.current)
     }
   }, [textId])
 
