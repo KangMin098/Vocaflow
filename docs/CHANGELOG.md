@@ -1,4 +1,7 @@
 # CHANGELOG
+- fix(api): /api/admin/library/story 읽기 라우트에 /api/admin/* 공통 관문 requireAdminApi 를 추가한다(미통과는 Story 실패 모양 401/403 · 기존 쿠키 사용자·스태프 검사는 그대로). 학습자 라우트 매니페스트에 /csat/map-plan · /practice/receipt/[attemptId] 를 선언한다(사이트맵·계측 누락).
+- fix(web): 회차 전부터 실패하던 학습자 UI·문서 가드 정합 — WordBlitz 조회 실패 화면의 정의 없는 `--b1` 토큰, /fit/link 제목의 중복 브랜드, 이야기 독서 화면과 서가의 정적 제목 중복, /library/scripts 서버 page 의 'use client' 상수 import, LCP Story 어댑터 문서 경로.
+- test(guards): 가드 계약을 현재 정본에 맞춰 갱신(약화 없음) — token-exists 는 스킨의 중첩 @import 를 정의로 따라가고, popover-surface 는 스킨 색 훅 뒤 실측값을 잠그며, sitemap 가드는 /library/stories/[releaseKey] 색인 제외 사유를, route-guards 는 learnerContext 학습자 라우트 3건을 PUBLIC 에 이유와 함께 등록하고, 정답 공개 가드는 한눈에 분석 onReveal 을 네 번째 호출로, 접근성·3B 색 판정은 참조 팔레트 결속 var() 꼴을 읽으며, 링크 그래프 라쳇은 /csat/listening 을 사유와 함께 허용한다.
 - fix(vocab): 도서 챕터 단어장의 담기 부분 성공(구독됨 · 단어 미적재)을 새로고침 뒤에도 식별한다 — 구독 중·출처 행 0 인 세트에 deliver_chapter_vocab 선정기를 다시 돌려 1개 이상이면 「다시 담기」(멱등 재호출), 0개면 정상(i+1 선정 없음)으로 두고, RPC 실패는 후보로 올리지 않는다(DB 변경 없음 · 책당 상한 30).
 - fix(story): 독서 화면에서 위치 기록이 성공한 뒤 「← Stories」·「Stories 서가로」로 돌아갈 때만 서가 RSC 를 새로 읽어(push 뒤 refresh 1회) 「마지막으로 연 단위」가 30초 캐시 값으로 남지 않게 한다(위치 기록 없음·수정키 클릭은 일반 링크 그대로).
 - fix(csat-map): 저장 계획·목표 일정 읽기 실패가 지도 전체를 일반 오류 페이지로 떨어뜨리지 않고 saved.error 로 모여 계획·일정 구간만 「읽지 못했어요 · 다시 불러오기」(PlanSection·GoalSchedule)를 그린다(미설치는 그대로 not_installed · 계획 저장 POST 경로 무변경).
