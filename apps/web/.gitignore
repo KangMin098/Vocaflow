@@ -8,6 +8,8 @@
 
 # testing
 /coverage
+# vitest globalSetup 이 구운 앱 CSS 캐시(src/test/app-css-global-setup.ts) — 입력 해시별 1파일, 재생성 가능
+/.vitest-css/
 
 # next.js
 /.next/

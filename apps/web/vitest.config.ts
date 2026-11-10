@@ -36,6 +36,9 @@ export default defineConfig({
     // 동시 호출하면 statement_timeout 경합 → 간헐 실패. 파일 직렬 실행으로 경합 제거.
     // (CI 는 SERVICE_KEY 부재로 integration skip → 순수 단위 테스트만 직렬, 비용 미미.)
     fileParallelism: false,
+    // 실제 앱 CSS 가 필요한 브라우저 마운트 테스트용 — T0513_CSS 등 여섯 변수가 비어 있으면 한 번 굽고 .vitest-css/ 에 캐시해 채운다.
+    // 손으로 준 변수는 그대로 두며, 컴파일 실패는 경고만 하고 변수를 비워 둔다(테스트는 전처럼 실패). 상세: src/test/app-css-global-setup.ts
+    globalSetup: ['./src/test/app-css-global-setup.ts'],
     testTimeout: 40_000, // 통합 테스트가 대형 도서 select_book_chapter_vocab(~15s+부하) 호출 → 여유
     hookTimeout: 40_000,
   },
