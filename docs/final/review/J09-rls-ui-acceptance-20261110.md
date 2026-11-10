@@ -107,6 +107,18 @@
 
 owner ≠ outsider(다른 uuid) 확인. 시험은 두 id 가 같으면 beforeAll 에서 중단한다.
 
+### 4-2b. QA 학습자 H 의 외부인 적격(2026-11-10 읽기 전용 실측 · main `6b81f9b5a`)
+
+| 조건 | 실측 | 판정 |
+|---|---|---|
+| 학급 주인과 다른 사용자 | `19b59255…` ≠ producer `cc8cf2ed…` | 충족 |
+| 학급 구성원이 아닌 외부인 | `class_members` 0 · `classes`(teacher_id) 0 · `class_assignments`(created_by) 0 · `class_assignment_progress` 0 | 충족 |
+| 일반 user 권한 | `user_profiles.role = user` · `status = active` · `is_admin_or_curator()` 정의(role ∈ admin,curator) 기준 false | 충족 |
+| RLS 우회 권한 없음 | `aud = authenticated` · `app_metadata` 에 role 없음 · provider email. RLS 우회는 service_role 키에서만 가능하며 시험은 그 키를 행 생성·정리에만 쓰고 판정에는 anon/H 세션만 쓴다 | 충족 |
+| P3 의 실제 외부인 인증 컨텍스트 | 테스트가 anon 키 클라이언트로 `signInWithPassword(H)` → authenticated JWT 로 16건 판정(7e346b93d) | 충족 |
+
+결론: **기존 `runtime-test-0705` 비밀번호 재설정 없이 H 경로로 실행한다.** 명령은 §4-1, 파일 SHA `171527cc…0354`(HEAD `6b81f9b5a` 에서 동일 재확인).
+
 ### 4-3. 생성·변경·삭제되는 테이블과 최대 행 수
 
 | 테이블 | 현재 행(기준선) | 시험 중 최대 추가 | 변경 시도(outsider · RLS 로 거부돼야 함) | 종료 후 |
