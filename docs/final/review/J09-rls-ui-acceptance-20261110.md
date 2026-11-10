@@ -17,7 +17,7 @@
 | 역할 | 계정 | 확인(2026-11-10 읽기 전용) |
 |---|---|---|
 | 학급 주인(owner) | `VFC_STORY_DEV_PRODUCER_USER_ID` — 합성 개발 계정(dev-mode `development_account_configurations` · expected_role curator) | AI-Control `.env.lcp-story-dev-e2e.local` 에 설정됨(값 미열람) |
-| 외부인(outsider) | `runtime-test-0705@vocaflow.dev` (anon 키 + 비밀번호 로그인) | `auth.users` 에 1건 존재 |
+| 외부인(outsider) | ① `runtime-test-0705@vocaflow.dev` + `PLAYWRIGHT_RUNTIME_PASSWORD`, 없으면 ② qa-withenv 의 QA 학습자 H(`19b59255…`, user·active, 소유 학급 0·소속 0, 주인과 다른 id) | ① 계정은 존재·확인·차단 없음·2026-10-31 로그인 기록이 있으나 **비밀번호가 현재 어느 env 로딩 경로에도 없어** 빈 값으로 400 `invalid_credentials`(2026-11-10 진단). ② 는 qa-withenv 경유 로그인 1회 성공 확인 |
 | anon | 로그인 없는 anon 클라이언트 | — |
 | 생성자 | service_role(시험 행 생성·정리 전용 · 판정에는 쓰지 않음) | `apps/web/.env.local` 에 키 존재 |
 
@@ -98,7 +98,8 @@
 | 역할 | 식별(앞 8자) | auth 존재 | role · status | 보유 학급 · 소속 |
 |---|---|---|---|---|
 | 학급 주인(owner) = `VFC_STORY_DEV_PRODUCER_USER_ID` | `cc8cf2ed` | 예 | curator · active | 0 · 0 |
-| 외부인(outsider) = `runtime-test-0705@vocaflow.dev` | `c02f0968` | 예 | user · active | 0 · 0 |
+| 외부인(outsider) ① = `runtime-test-0705@vocaflow.dev` (비밀번호 env 부재 → 현재 미사용) | `c02f0968` | 예 | user · active | 0 · 0 |
+| 외부인(outsider) ② = QA 학습자 H (qa-withenv `H_EMAIL`/`H_PASSWORD` · **현재 실행 경로**) | `19b59255` | 예 | user · active | 0 · 0 |
 | anon | — | — | 로그인 없음 | — |
 | 생성·정리 = service_role 키 | — | — | RLS 우회(판정에 미사용) | — |
 | (UI 검증용) learner A / B | `4820844c` / `8ab0fef0` | 예 / 예 | user · active | 0 · 0 |
