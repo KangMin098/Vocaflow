@@ -10,8 +10,13 @@ import { describe, expect, it } from 'vitest'
 const css = fs.readFileSync(path.resolve(__dirname, '../theater.module.css'), 'utf8')
 const tsx = fs.readFileSync(path.resolve(__dirname, '../AnalysisTheater.tsx'), 'utf8')
 
+/**
+ * 토큰의 hex 대비값 — 선언은 `#hex` · `var(--x, #hex)` · `var(--x, var(--y, #hex))`(참조 팔레트 결속 4d793606b 뒤 두 겹) 꼴이다.
+ * 가장 안쪽 hex 가 참조 스킨(csat-reference.css · display-p3) 없이 그릴 때의 실제 색이다. 참조 스킨의 purple-800 은 sRGB ≈ #6741bf 로
+ * purple-200(≈#ece8fd) 위 5.7:1 · 흰 바탕 6.8:1 — 이 정적 판정은 fallback 을, 실제 렌더 판정은 e2e axe 가 맡는다.
+ */
 const hex = (name: string) => {
-  const m = new RegExp(`${name}:\\s*(?:var\\([^,]+,\\s*)?(#[0-9a-fA-F]{6})`).exec(css)
+  const m = new RegExp(`${name}:\\s*(?:var\\([^,]+,\\s*)*(#[0-9a-fA-F]{6})`).exec(css)
   if (!m) throw new Error(`${name} 값 없음`)
   return m[1]
 }
