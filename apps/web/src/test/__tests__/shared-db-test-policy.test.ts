@@ -68,7 +68,8 @@ describe('teacher 실DB suite 의 승인 gate(T-0244)', () => {
   }
   const SUITES = [
     // 2026-11-09 c92845022: 학급 주인을 합성 개발 계정(VFC_STORY_DEV_PRODUCER_USER_ID)으로 고정하며 `!OWNER_ID` 가 AND 로 들어갔고 줄이 나뉘었다 — gate 는 그대로 AND
-    { file: '../../lib/teacher/__tests__/assignment-rls.integration.test.ts', cond: /const skip =\s*!SUPABASE_URL \|\| !ANON_KEY \|\| !SERVICE_KEY \|\| !OWNER_ID \|\| !allowMutatingSharedDbTests\(process\.env\)/, gate: 'describe.skipIf(skip)(' },
+    //   2026-11-10: 외부인 자격(OUTSIDER — PLAYWRIGHT_RUNTIME_PASSWORD 또는 qa-withenv 의 H_*)도 skip 조건에 AND — 빈 비밀번호로 FAIL 하지 않게
+    { file: '../../lib/teacher/__tests__/assignment-rls.integration.test.ts', cond: /const skip =\s*!SUPABASE_URL \|\| !ANON_KEY \|\| !SERVICE_KEY \|\| !OWNER_ID \|\| !OUTSIDER \|\| !allowMutatingSharedDbTests\(process\.env\)/, gate: 'describe.skipIf(skip)(' },
     { file: '../../lib/teacher/__tests__/invite-rpc.integration.test.ts', cond: /const skipIfNoEnv = !URL_BASE \|\| !ANON \|\| !allowMutatingSharedDbTests\(process\.env\)/, gate: 'describe.skipIf(skipIfNoEnv)(' },
   ]
   for (const s of SUITES) {
