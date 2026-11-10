@@ -7,7 +7,9 @@
 //
 // 규칙을 만든 사고: 옛 비밀번호가 문서 1곳 + 코드 56곳에 `process.env.X || '<값>'` 대체값으로 박혀 있었다.
 // 처음 쓴 「password = '…'」 패턴은 그중 5곳만 잡았다 — 그래서 env 대체값 모양을 따로 잡는다.
-// 자리표시자(<…> · […] · YOUR_… · *** · PASSWORD 같은 대문자 낱말)는 오탐이라 뺀다(예: 마이그레이션 주석의 psql 예시).
+// 자리표시자(<…> · […] · YOUR_… · *** · PASSWORD 같은 대문자 낱말 · not-a-token 류)는 오탐이라 뺀다(예: 마이그레이션 주석의 psql 예시).
+// 값이 아닌 **모양**도 뺀다(2026-11-10): CSS 속성 선택자(`password: 'input[type="password"]'`) · 정규식 원본(`(`·`^` 시작) ·
+//   이메일 주소. 값을 허용 목록에 넣지 않고 모양만 거른다 — 회귀는 secret-scan.test.ts 의 모양 규칙 블록.
 
 import { execSync } from 'node:child_process'
 import { readFileSync } from 'node:fs'
@@ -16,7 +18,9 @@ import { fileURLToPath, pathToFileURL } from 'node:url'
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..')
 const BINARY = /\.(png|jpe?g|gif|webp|ico|svg|mp3|wav|ogg|glb|wasm|woff2?|ttf|otf|pdf|zip|mp4|webm)$/i
-const PLACEHOLDER = /^(<[^>]*>|\[[^\]]*\]|\{[^}]*\}|\*+|x+|\.{3}|your[_-].*|.*placeholder.*|changeme|example.*|[A-Z_]{6,}|비밀번호.*)$/i
+const PLACEHOLDER = /^(<[^>]*>|\[[^\]]*\]|\{[^}]*\}|\*+|x+|\.{3}|your[_-].*|.*placeholder.*|changeme|example.*|[A-Z_]{6,}|비밀번호.*|(?:.*[-_])?not-a-.*)$/i
+/** 자격증명이 아닌 모양 — CSS 속성 선택자(`input[type=` 까지가 값으로 잡힌다) · 정규식 원본 · 이메일 주소 */
+const NOT_A_CREDENTIAL = [/^[a-z][\w-]*\[[\w-]+=?$/i, /^[(^]/, /^[\w.+-]+@[\w-]+(?:\.[\w-]+)+$/]
 
 export const RULES = {
   'jwt': /eyJ[A-Za-z0-9_-]{15,}\.[A-Za-z0-9_-]{15,}\.[A-Za-z0-9_-]{10,}/,
@@ -64,6 +68,9 @@ export function scanFiles(list, root = ROOT) {
         // **저장소 상대 경로**도 값이 아니다 — 슬래시로 나뉘고 확장자로 끝난다(`tokens: 'packages/…/tokens.css'`).
         //   비밀값은 이 모양을 갖지 않는다. 규칙이 정당한 코드를 걸면 값을 허용하지 말고 **모양**을 거른다.
         if (value !== undefined && /^[\w@.-]+(?:\/[\w@.-]+)+\.[A-Za-z0-9]{1,6}$/.test(value)) continue
+        // 선택자 표(`loginPassword: 'input[type="password"]'`) · 토큰 정규식 원본(`LOOKUP_TOKEN_SOURCE = "([A-Za-z]…"`) ·
+        //   합성 검수 계정 메일(`SECRET_EMAIL = '…@example.test'`)은 이름에 password/token/secret 이 들어도 값이 자격증명이 아니다.
+        if (value !== undefined && NOT_A_CREDENTIAL.some((re) => re.test(value))) continue
         // 예시 호스트(`db.example.co`)라고 통과시키지 않는다 — `agents/scripts/lib.mjs` 의 가드와 기준을 하나로 둔다.
         // 검사기 자신의 테스트 픽스처는 값을 **런타임에 조립**해 소스에 리터럴을 남기지 않는다(check.test.mjs 의 기존 방식).
         hits.push({ kind, at: `${f}:${i + 1}` })
