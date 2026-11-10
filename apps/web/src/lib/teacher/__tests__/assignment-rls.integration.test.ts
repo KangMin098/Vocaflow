@@ -38,6 +38,12 @@ const OUTSIDER = process.env.PLAYWRIGHT_RUNTIME_PASSWORD
 // .env.lcp-story-dev-e2e.local 의 VFC_STORY_DEV_PRODUCER). 실제 계정에 시험 학급을 붙이지 않도록
 // 임의 사용자를 고르지 않는다 — 없으면 skip.
 const OWNER_ID = process.env.VFC_STORY_DEV_PRODUCER_USER_ID?.trim() ?? ''
+// 주인 **로그인** 자격(같은 합성 계정) — 있으면 「주인은 자기 학급에 과제를 보낼 수 있다」 양성 검사를 돈다. 2026-11-10 실환경 검증에서
+// RLS 를 통과하는 주인의 INSERT 가 CHECK 함수 EXECUTE 권한 누락으로 403 이 나던 결함은 service_role 로 만든 주인 행으로는 잡히지 않았다.
+const OWNER_LOGIN =
+  process.env.VFC_STORY_DEV_PRODUCER_EMAIL && process.env.VFC_STORY_DEV_PRODUCER_PASSWORD
+    ? { email: process.env.VFC_STORY_DEV_PRODUCER_EMAIL, password: process.env.VFC_STORY_DEV_PRODUCER_PASSWORD }
+    : null
 
 // 실행마다 고유한 식별자 — 남은 행이 있어도 UNIQUE(invite_code) 충돌이 나지 않고, 이름으로 찾아낼 수 있다.
 const RUN_ID = randomBytes(4).toString('hex')
@@ -167,6 +173,24 @@ describe.skipIf(skip)('학급 과제 권한 (실 DB)', () => {
       await outsider.from('class_members').delete().eq('class_id', classId)
       const { data } = await svc.from('class_members').select('user_id').eq('class_id', classId)
       expect((data ?? []).length).toBe(1)
+    })
+  })
+
+  describe.skipIf(!OWNER_LOGIN)('과제 쓰기 — 주인은 자기 학급에 보낼 수 있다(양성 · 주인 로그인 세션)', () => {
+    it('주인이 authenticated 세션으로 과제를 만들면 거부되지 않는다(RLS WITH CHECK + CHECK 함수 실행 권한)', async () => {
+      const owner = createClient(SUPABASE_URL!, ANON_KEY!, { auth: { persistSession: false } })
+      const { data: auth, error: authErr } = await owner.auth.signInWithPassword({ email: OWNER_LOGIN!.email, password: OWNER_LOGIN!.password })
+      if (authErr || !auth.user) throw new Error(`주인 로그인 실패(전제): ${authErr?.message ?? 'no user'}`)
+      expect(auth.user.id, '로그인한 주인이 VFC_STORY_DEV_PRODUCER_USER_ID 와 다르다').toBe(ownerId)
+      const { data, error } = await owner
+        .from('class_assignments')
+        .insert({ class_id: classId, created_by: ownerId, title: `${PROBE_PREFIX}_owner`, words: [{ w: 'granted', m: '허용됨', v: 5 }] })
+        .select('id')
+        .single()
+      // 거부되면 그 사유를 그대로 남긴다 — 「permission denied for function …」 는 RLS 가 아니라 CHECK 함수 권한 결함이다
+      expect(error?.message ?? null, '주인의 INSERT 가 거부됐다').toBeNull()
+      expect((data as { id: string } | null)?.id).toBeTruthy()
+      await owner.auth.signOut()
     })
   })
 
