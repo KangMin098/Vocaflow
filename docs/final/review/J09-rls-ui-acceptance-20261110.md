@@ -88,8 +88,8 @@
 
 | 항목 | 값 |
 |---|---|
-| 실행 명령 | `cd apps/web && RUN_MUTATING_DB_TESTS=1 pnpm exec vitest run src/lib/teacher/__tests__/assignment-rls.integration.test.ts` (env 는 `apps/web/.env.local` + AI-Control `.env.lcp-story-dev-e2e.local` + QA 비밀번호 파일을 `dotenv_config_path` 로 주입 · CI 변수 없음 · 값 출력 없음) |
-| 테스트 파일 SHA-256 | `6cdf599ebf3f096eb982c8d6ca569cdceff07916a8c6554725bece0306cff2e8` (main `3ca0b6289` 기준 동일 · LF) |
+| 실행 명령(확정) | `cd D:/workspace/Vocaflow-main-serving/apps/web && RUN_MUTATING_DB_TESTS=1 VFC_STORY_DEV_PRODUCER_USER_ID=<AI-Control .env.lcp-story-dev-e2e.local 값> node D:/workspace/Vocaflow-AI-Control/bin/qa-withenv.mjs -- pnpm exec vitest run src/lib/teacher/__tests__/assignment-rls.integration.test.ts` — vitest 가 `apps/web/.env.local`(URL·anon·service_role)을 스스로 주입하고, `qa-withenv.mjs` 가 QA 학습자 H 자격(H_EMAIL·H_PASSWORD)을 프로세스에만 싣는다. CI 변수 없음 · 값 출력 없음 |
+| 테스트 파일 SHA-256 | `171527cc6a50ef262de94077c400b38bdf140cd846a995d0a65d151c5da0b354` (main `7e346b93d` · LF · 외부인 자격 폴백 반영) — 이전 `6cdf599e…f2e8` 는 폐기 |
 | 대상 Supabase | dev 프로젝트 `jajenrevcbmrpaliomxv` (`https://jajenrevcbmrpaliomxv.supabase.co`) — MCP `get_project_url` 로 확인 |
 | 코드 HEAD | main `3ca0b6289` |
 
