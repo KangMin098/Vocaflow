@@ -72,6 +72,30 @@ const KEY = env('SUPABASE_SERVICE_ROLE_KEY') ?? env('SUPABASE_SERVICE_KEY')
 if (!URL || !KEY) throw new Error('SUPABASE_URL / SUPABASE_SERVICE_ROLE_KEY 를 못 찾았다 (.env.local 확인)')
 const db = createClient(URL, KEY, { auth: { persistSession: false } })
 
+/**
+ * `csat_items` 전량을 **고유 키(pk id) 커서**로 읽는다 — `id > 마지막 id` · `order('id')` · 1,000행씩.
+ * OFFSET(`range`) 페이징은 뒤 쪽일수록 앞을 다시 훑어 표가 크면 죽는다(offset-paging-budget 실측 656,988행) —
+ * 커서는 산출물(id 순 전량)이 같고 깊이 비용이 없다. 한 쪽이 1,000행 미만이면 끝이다.
+ */
+async function readAllCsatItems(columns, failLabel) {
+  const PAGE = 1000
+  const rows = []
+  let cursor = null
+  for (;;) {
+    let q = db.from('csat_items').select(columns)
+    if (cursor !== null) q = q.gt('id', cursor)
+    const { data, error } = await q.order('id').limit(PAGE)
+    if (error) throw new Error(`${failLabel}: ${error.message}`)
+    const page = data ?? []
+    rows.push(...page)
+    if (page.length < PAGE) break
+    const last = page[page.length - 1]?.id
+    if (typeof last !== 'string') throw new Error(`${failLabel}: 커서(id)가 없다 — 다음 쪽을 읽을 수 없다`)
+    cursor = last
+  }
+  return rows
+}
+
 const corpus = JSON.parse(fs.readFileSync(path.join(DIR, SET === 'kice' ? 'corpus.json' : 'corpus-hakpyeong.json'), 'utf8'))
 if (corpus.items.some((i) => !inSet(i.exam))) throw new Error(`${SET} 원장에 다른 집합의 회차가 섞였다`)
 const typeTable = JSON.parse(fs.readFileSync(path.join(DIR, 'classified.json'), 'utf8')).types
@@ -195,13 +219,7 @@ if (ONLY) {
 // 2026-10-24 평가원 표본 40 중 33 이 달랐다: 그대로 올렸다면 각주 복원 · 선지 잔여물 정정이 조용히 되돌아간다.
 // 다른 문항을 의도적으로 되돌릴 때만 --allow-source-overwrite. 수리는 source-repair 로 기록해 원장에 남긴다.
 {
-  const current = []
-  for (let from = 0; ; from += 1000) {
-    const { data, error } = await db.from('csat_items').select('id, passage, choices').order('id').range(from, from + 999)
-    if (error) throw new Error(`원문 대조 읽기 실패: ${error.message}`)
-    current.push(...data)
-    if (data.length < 1000) break
-  }
+  const current = await readAllCsatItems('id, passage, choices', '원문 대조 읽기 실패')
   const overwritten = sourceOverwrites(current, items)
   if (overwritten.length && !ALLOW_SOURCE_OVERWRITE) {
     console.error(`  ✋ DB 원문과 다른 문항 ${overwritten.length}개 — 덮어쓰지 않고 멈춘다(쓰기 없음). 예: ${overwritten.slice(0, 10).join(' ')}`)
@@ -234,14 +252,8 @@ await upsert('csat_items', items)
 // ⚠️ **페이지를 넘겨 가며 읽는다.** PostgREST 는 한 번에 1,000행까지만 준다 —
 //    그냥 `select` 하면 1,350행 중 1,000행만 와서 "남은 문항 406개" 같은 **틀린 수**를 보고한다
 //    (실측 2026-09-03. 잘린 줄 모르고 그 수를 믿을 뻔했다).
-const dbIds = []
-for (let from = 0; ; from += 1000) {
-  const { data, error } = await db.from('csat_items').select('id, section').order('id').range(from, from + 999)
-  if (error) throw new Error(error.message)
-  // 같은 집합 안에서만 비교한다 — 다른 집합의 행은 «빠진 문항» 이 아니다
-  dbIds.push(...(data ?? []).filter((r) => inSet(r.id)))
-  if ((data ?? []).length < 1000) break
-}
+// 같은 집합 안에서만 비교한다 — 다른 집합의 행은 «빠진 문항» 이 아니다
+const dbIds = (await readAllCsatItems('id, section', '잔여 문항 읽기 실패')).filter((r) => inSet(r.id))
 const have = new Set(items.map((i) => i.id))
 const stale = (dbIds ?? []).filter((r) => !have.has(r.id))
 const listening = stale.filter((r) => r.section === '듣기')

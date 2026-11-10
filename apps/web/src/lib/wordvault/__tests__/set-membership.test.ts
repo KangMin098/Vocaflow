@@ -47,7 +47,16 @@ function fakeClient(opts: { set?: unknown; setErr?: unknown; words?: string[]; w
         const q = { select: () => q, eq: () => q, maybeSingle: async () => ({ data: opts.set ?? null, error: opts.setErr ?? null }) }
         return q
       }
-      const q = { select: () => q, eq: () => q, order: () => q, range: async (from: number, to: number) => ({ data: opts.wordsErr ? null : (opts.words ?? []).slice(from, to + 1).map((word) => ({ word })), error: opts.wordsErr ?? null }) }
+      // shared_words — 고유 키(id) 커서 페이징 대역: gt('id', last) 뒤 order('id') · limit(n). 쪽마다 앞을 다시 훑지 않는다.
+      const all = (opts.words ?? []).map((word, i) => ({ id: String(i).padStart(6, '0'), word }))
+      let after: string | null = null
+      const q = {
+        select: () => q,
+        eq: () => q,
+        gt: (_k: string, v: string) => ((after = v), q),
+        order: () => q,
+        limit: async (n: number) => ({ data: opts.wordsErr ? null : all.filter((r) => after === null || r.id > after).slice(0, n), error: opts.wordsErr ?? null }),
+      }
       return q
     },
   } as never

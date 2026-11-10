@@ -34,7 +34,8 @@ function client(body: string, rows: Array<{ word: string; source_sentence: strin
       if (t === 'library_articles') return one({ status: 'published', copyright_safe_in_kr: true, content: body })
       if (t === 'texts') return one({ id: 'text-a' })
       if (t === 'v_text_content') return one({ id: 'text-a', content: body, paragraph_offsets: null })
-      const q = { select: () => q, eq: () => q, order: () => q, range: async () => ({ data: rows, error: null }) }
+      // shared_words — 고유 키(id) 커서 페이징(gt · order · limit). 한 쪽이면 limit 이 전량을 돌려준다.
+      const q = { select: () => q, eq: () => q, gt: () => q, order: () => q, limit: async () => ({ data: rows, error: null }) }
       return q
     },
   } as never

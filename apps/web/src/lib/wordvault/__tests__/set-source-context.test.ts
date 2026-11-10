@@ -17,7 +17,8 @@ function fake(opts: { article?: unknown; rows?: Array<{ word: string; source_sen
       const base = { insert: write, update: write, upsert: write, delete: write }
       if (t === 'shared_word_sets') { const q = { ...base, select: (c: string) => (log.selects.push(`${t}:${c}`), q), eq: () => q, maybeSingle: async () => ({ data: set, error: null }) }; return q }
       if (t === 'library_articles') { const q = { ...base, select: (c: string) => (log.selects.push(`${t}:${c}`), q), eq: () => q, maybeSingle: async () => ({ data: opts.article === undefined ? { status: 'published', copyright_safe_in_kr: true, content: BODY } : opts.article, error: null }) }; return q }
-      const q = { ...base, select: (c: string) => (log.selects.push(`${t}:${c}`), q), eq: () => q, order: () => q, range: async () => ({ data: opts.rows ?? [], error: null }) }
+      // shared_words — 고유 키(id) 커서 페이징(gt · order · limit). 한 쪽이면 limit 이 전량을 돌려준다.
+      const q = { ...base, select: (c: string) => (log.selects.push(`${t}:${c}`), q), eq: () => q, gt: () => q, order: () => q, limit: async () => ({ data: opts.rows ?? [], error: null }) }
       return q
     },
   }

@@ -102,18 +102,23 @@ type Scanner = { scanFile: (file: string) => Hit[]; walk: (dir: string, out?: st
  *   · `lib/flashcard/owned-set-words.ts` +2 (5b815b64b) — 정본 헬퍼 `pagedSelect` 경유 1 + 바로 앞 `shared_word_sets`
  *     maybeSingle 조회가 900자 창에 함께 잡힌 이웃 중복 1. 한 세트의 `shared_words` 만 읽는다(세트당 수십~수백 행).
  *   · `lib/wordvault/set-membership-query.ts` +2 (a8755f290) — 한 세트의 `shared_words` 를 id 순 1,000행씩. 실제 OFFSET 1 +
- *     앞 `library_articles` maybeSingle 이웃 중복 1. 커서(`.gt('id')` + `.limit`)로 바꿀 수 있으나 이 조회를 `range` 로 흉내 내는
- *     테스트 대역이 4 파일(set-membership · set-source-context · set-reader-anchor · set-reader-roundtrip)이라 다음 회차 몫이다.
+ *     앞 `library_articles` maybeSingle 이웃 중복 1. **전환 완료(f136ed8f1)** — `.gt('id')` + `.order('id')` + `.limit(1000)` 커서,
+ *     대역 4 파일(set-membership · set-source-context · set-reader-anchor · set-reader-roundtrip)도 커서 동작으로 갱신.
  *   · `lib/recommend/get-next-action.ts` +1 (eb92e8d78) — 본인 `texts` 를 updated_at desc nullsLast → id asc 로 20행씩, 첫 적격
  *     행에서 멈춘다. 복합 정렬이라 단일 키 커서가 없고 학습자 한 명의 글만 훑는다.
  *   · `scripts/csat/corpus-sync.mjs` +1 (2b0ec8484) — 동기화 전 DB 원문 대조 가드가 `csat_items` 를 id 순 1,000행씩 읽는다
- *     (현재 1,350행 · 2쪽). 기존 「안 올린 문항 보고」 루프와 같은 모양. 가짜 PostgREST 서버 테스트 2건이 Range 응답을 흉내 내므로
- *     커서 전환은 그 대역과 함께 바꿔야 한다.
+ *     (현재 1,350행 · 2쪽). **전환 완료(91feb1ff0)** — 기존 「안 올린 문항 보고」 루프까지 공용 id 커서 헬퍼로 바꿔 이 파일 2건이
+ *     사라졌고, 가짜 PostgREST 서버 테스트가 `order=id.asc` · `limit=1000` · offset 없음을 단언한다.
  *   · `scripts/csat/map/v4/exam-readiness-report.mts` +1 (af3e6f227) — 읽기 전용 보고서의 범용 `all(table)` 헬퍼. 표마다 고유 키가
  *     달라(exam_id · item_id+attribute_code) 공통 커서가 없다. 손으로 돌리는 docs 생성물이다.
- *   ⚠️ 이 중 넓은 표를 훑는 것은 없다 — 전부 한 세트 · 한 학습자 · 문항 1,350행 안이다. 다음에 또 오르면 set-membership-query 부터 커서로 바꾼다.
+ *   ⚠️ 이 중 넓은 표를 훑는 것은 없다 — 전부 한 세트 · 한 학습자 · 문항 1,350행 안이다.
+ *
+ * ── 214 → 210 (2026-11-10 · 커서 전환 2곳) ───────────────────────────
+ * 위 set-membership-query(−2 · f136ed8f1)와 corpus-sync(−2 · 91feb1ff0)를 고유 키 커서로 바꿨다. 같은 스캐너로 전후 실측 214 → 210.
+ * 남은 208 → 214 항목(owned-set-words 헬퍼 경유 · get-next-action 복합 정렬 20행 · exam-readiness-report 범용 헬퍼)은 단일 키 커서가
+ * 없거나 헬퍼 경유다 — 다음 실제 할 일은 2026-09-20 · 09-23 항목이 두 번 적은 「헬퍼 `pagedSelect` 경유를 스캐너가 구분」이다. 올리지 말 것.
  */
-const BASELINE = 214
+const BASELINE = 210
 
 let scanner: Scanner
 
