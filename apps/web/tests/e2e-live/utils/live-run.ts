@@ -7,7 +7,7 @@
 // 서버 액션·서버 컴포넌트가 하는 쓰기(장 완료 · 읽기 세션 · 자동 단어 추출)는 브라우저에 보이지 않으므로 evidence 에 그렇게 표시한다.
 import fs from 'node:fs'
 import path from 'node:path'
-import { expect, type Browser, type Page, type Response } from '@playwright/test'
+import { expect, type Browser, type Locator, type Page, type Response } from '@playwright/test'
 
 export const LIVE_SKIP_REASON = '승인된 B01 live 실행에서만(B01_LIVE_RUN=1)'
 
@@ -383,12 +383,8 @@ export interface ShelfCard {
   percent: number
 }
 
-/** 책장(/my/books)의 도서 카드 — `N / M장 완료 · P%`. bookId 를 주면 그 카드, 없으면 첫 카드. */
-export async function readShelfCard(page: Page, bookId?: string): Promise<ShelfCard | null> {
-  const cards = page.locator(bookId ? `a[href="/my/books/${bookId}"]` : 'a[href^="/my/books/"][aria-label*="이어 읽기"]')
-  await page.locator('main').first().waitFor({ state: 'visible', timeout: 30_000 })
-  if ((await cards.count()) === 0) return null
-  const card = cards.first()
+/** 책장(/my/books)의 도서 카드 한 장을 `N / M장 완료 · P%` 로 읽는다. */
+async function parseShelfCard(card: Locator): Promise<ShelfCard> {
   const href = (await card.getAttribute('href')) ?? ''
   const text = (await card.innerText()).replace(/\s+/g, ' ')
   const title = ((await card.locator('h2').first().innerText().catch(() => '')) || '').trim()
@@ -402,4 +398,25 @@ export async function readShelfCard(page: Page, bookId?: string): Promise<ShelfC
     total: Number(done[2]),
     percent: Number(pct[1]),
   }
+}
+
+/** 책장(/my/books)의 도서 카드 — `N / M장 완료 · P%`. bookId 를 주면 그 카드, 없으면 첫 카드. */
+export async function readShelfCard(page: Page, bookId?: string): Promise<ShelfCard | null> {
+  const cards = page.locator(bookId ? `a[href="/my/books/${bookId}"]` : 'a[href^="/my/books/"][aria-label*="이어 읽기"]')
+  await page.locator('main').first().waitFor({ state: 'visible', timeout: 30_000 })
+  if ((await cards.count()) === 0) return null
+  return parseShelfCard(cards.first())
+}
+
+/**
+ * 책장(/my/books)의 모든 도서 카드 — 화면 순서. 단일 장 글(standalone text)도 `1 / 1장 완료` 카드로 섞여 있으므로
+ * 호출하는 쪽이 `total` 로 가른다(ID 하드코딩 없음). 비어 있으면 빈 배열.
+ */
+export async function readShelfCards(page: Page): Promise<ShelfCard[]> {
+  const cards = page.locator('a[href^="/my/books/"][aria-label*="이어 읽기"]')
+  await page.locator('main').first().waitFor({ state: 'visible', timeout: 30_000 })
+  const n = await cards.count()
+  const out: ShelfCard[] = []
+  for (let i = 0; i < n; i += 1) out.push(await parseShelfCard(cards.nth(i)))
+  return out
 }
