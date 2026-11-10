@@ -1,0 +1,83 @@
+# J09 수용 준비 패킷 — 학급 과제 RLS 통합 시험 · 교사 UI 검증 (2026-11-10)
+
+> **상태: 승인 요청 준비.** 실제 DB 변경 시험(RUN_MUTATING_DB_TESTS=1)과 UI 쓰기는 사용자가 승인하기 전에는 실행하지 않는다.
+> T-0051 REVIEW/run5 · DL-0300 HOLD(관리자 추적 UI)는 이 J09 V0 수용과 **분리**한다 — 여기서는 교사·학습자 조회 정확성과 계정 경계만 다룬다.
+
+## 1. P3 RLS 통합 시험 — 코드 확인
+
+| 항목 | 값 |
+|---|---|
+| 파일 | `apps/web/src/lib/teacher/__tests__/assignment-rls.integration.test.ts` |
+| 파일 SHA-256 | `6cdf599ebf3f096eb982c8d6ca569cdceff07916a8c6554725bece0306cff2e8` (main `2ce0b0cc3` · 마지막 변경 `c92845022` 2026-11-09 · LF) |
+| 실행 조건 | `NEXT_PUBLIC_SUPABASE_URL` · `NEXT_PUBLIC_SUPABASE_ANON_KEY` · `SUPABASE_SERVICE_ROLE_KEY` · `VFC_STORY_DEV_PRODUCER_USER_ID` · `PLAYWRIGHT_RUNTIME_PASSWORD` 모두 있고 `RUN_MUTATING_DB_TESTS=1` 이며 CI 가 아닐 때만. 하나라도 없으면 16건 전부 skip(클라이언트 생성·로그인·쓰기 0) |
+| 실행 명령(승인 뒤) | `cd apps/web && RUN_MUTATING_DB_TESTS=1 pnpm exec vitest run src/lib/teacher/__tests__/assignment-rls.integration.test.ts` (env 는 AI-Control `.env.lcp-story-dev-e2e.local` + `apps/web/.env.local` + QA 비밀번호를 `dotenv_config_path` 로 주입 · 값은 출력하지 않음) |
+
+### 계정 분리
+
+| 역할 | 계정 | 확인(2026-11-10 읽기 전용) |
+|---|---|---|
+| 학급 주인(owner) | `VFC_STORY_DEV_PRODUCER_USER_ID` — 합성 개발 계정(dev-mode `development_account_configurations` · expected_role curator) | AI-Control `.env.lcp-story-dev-e2e.local` 에 설정됨(값 미열람) |
+| 외부인(outsider) | `runtime-test-0705@vocaflow.dev` (anon 키 + 비밀번호 로그인) | `auth.users` 에 1건 존재 |
+| anon | 로그인 없는 anon 클라이언트 | — |
+| 생성자 | service_role(시험 행 생성·정리 전용 · 판정에는 쓰지 않음) | `apps/web/.env.local` 에 키 존재 |
+
+시험은 `ownerId === outsiderId` 면 beforeAll 에서 중단한다(같은 계정으로 「남의 것」을 만들 수 없으므로).
+
+### service_role 로 만드는 행과 정리 순서
+
+| 순서 | 테이블 | 행 | 식별자 |
+|---|---|---|---|
+| 생성 1 | `classes` | 1 (teacher_id = owner) | `name = _rls_probe_<runid>` · `invite_code = RLS<10hex>` (실행별 고유 · UNIQUE 충돌 없음) |
+| 생성 2 | `class_assignments` | 1 (class_id · created_by = owner · words 1) | title `_rls_probe_<runid>_assignment` |
+| 생성 3 | `class_members` | 1 (owner 자신) | class_id |
+| 생성 4 | `class_assignment_progress` | 1 (owner) | assignment_id |
+| 시험 중 | `class_assignments` | 「정상 낱말 목록은 통과한다」 가 service_role 로 1행 추가(형태 제약 확인) | 같은 class_id |
+| 정리(afterAll) | 이번 실행의 `invite_code` 또는 `name` 으로 학급을 다시 찾아 **progress → assignments → members → classes** 순으로 삭제. beforeAll 이 중간에 실패해도 같은 경로로 정리 |
+
+현재 DB 에 지난 실행 잔여 `_rls_probe%` 학급은 0건(읽기 전용 확인). RLS 정책 수: classes 2 · class_members 3 · class_assignments 2 · class_assignment_progress 2.
+
+### 시험 16건 — 기대 결과
+
+| # | 그룹 | 시험 | 기대 |
+|---|---|---|---|
+| 1 | 과제 읽기 | anon 은 과제를 하나도 못 읽는다 | 0행 |
+| 2 | 과제 읽기 | 소속되지 않은 로그인 사용자도 id 를 알아도 못 읽는다 | 0행 |
+| 3 | 담당 밖 조회(J09/B04) | 남의 학급 행을 id 로도 못 읽는다 | 0행 |
+| 4 | 담당 밖 조회 | 남의 학급 구성원 목록을 못 읽는다 | 0행 |
+| 5 | 담당 밖 조회 | 남의 과제 진도를 못 읽는다 | 0행 |
+| 6 | 담당 밖 조회 | anon 은 구성원·진도를 못 읽는다 | 0행·0행 |
+| 7 | 담당 밖 조회 | 남의 학급 구성원을 강제로 빼낼 수 없다 | delete 뒤에도 service_role 조회 1행 유지 |
+| 8 | 과제 쓰기 | 외부인이 남의 학급에 과제를 만들 수 없다 | insert error(RLS) |
+| 9 | 과제 쓰기 | created_by 를 남의 id 로 적어도 막힌다 | insert error |
+| 10 | 과제 쓰기 | 남의 과제를 수정·삭제할 수 없다 | 제목 불변 · 행 유지 |
+| 11 | 진도 | 소속되지 않은 과제에 진도를 못 쓴다 | error |
+| 12 | 진도 | 남의 이름으로 진도를 못 쓴다 | error |
+| 13 | 진도 | anon 은 진도를 읽지도 쓰지도 못한다 | 0행 · error |
+| 14 | 형태 제약 | 문장을 표면형으로 넣을 수 없다 | CHECK 위반 |
+| 15 | 형태 제약 | 뜻 자리에 문단을 넣을 수 없다 | CHECK 위반 |
+| 16 | 형태 제약 | 정상 낱말 목록은 통과한다 | insert ok |
+
+허용 쪽(「담당 학습자 조회 정확성」)은 이 파일이 아니라 아래 UI 검증이 맡는다. 어느 시험이든 실패하면 **시험을 고치지 않고 권한을 원복**한다(파일 머리 규칙).
+
+## 2. 교사 UI 검증 — 계정과 쓰기 범위
+
+교사 화면 `/teacher` 는 역할 게이트가 없고 **클래스 소유(`teacher_id = auth.uid()`)** 로 판정한다. 따라서 별도 teacher 역할 계정은 필요 없다.
+
+| 역할 | 계정 | 하는 일 | 발생하는 쓰기 |
+|---|---|---|---|
+| 교사 | `VFC_STORY_DEV_PRODUCER`(학급 주인) | 학급 개설 → 초대코드 → 과제 전송 → 보낸 과제·진도 조회 | `classes` insert 1 · `class_assignments` insert 1~2 |
+| 학습자 A | `VFC_STORY_DEV_LEARNER_A` | 초대코드로 가입 → 받은 과제 → 단어 담기 → 진도 | `join_class_by_code` RPC(class_members 1) · `vocabularies` upsert(과제 단어 수) · `class_assignment_progress` upsert 1 |
+| 학습자 B | `VFC_STORY_DEV_LEARNER_B` | 가입하지 않은 채 같은 과제·학급 조회 시도(거부 확인) · 가입 뒤 자기 진도만 보임 | 가입 시 class_members 1 |
+
+확인할 것(각각 화면 증거 1장 · 같은 커밋 SHA 기록):
+1. 교사의 「보낸 과제」에 학습자 A 의 진도만 보이고, 담당 밖 학습자(B 가입 전)는 보이지 않는다.
+2. 학습자 B 가 가입 전에는 과제·학급이 보이지 않고(404/빈 상태가 아니라 「없음」이 아닌 접근 거부 처리), 가입 뒤에는 자기 진도만 보인다.
+3. 교사 계정으로 다른 교사(없으면 service_role 로 만든 별도 학급)의 학급·과제가 보이지 않는다.
+
+정리: 검증 뒤 시험 학급을 **progress → assignments → members → classes** 순으로 삭제(service_role · 이름 접두 `_j09_ui_<runid>`). 학습자가 담은 `vocabularies` 행은 학습자 계정 데이터이므로 삭제 범위에 넣을지 **별도 명시 승인**(기본은 남김).
+
+## 3. 요청하는 승인(대상별)
+
+1. **RLS 시험 1회 실행** — service_role 로 위 4종 행 생성·삭제(실행별 고유 식별자 · 정리 순서 고정). 영향: 개발 DB `classes`/`class_assignments`/`class_members`/`class_assignment_progress` 시험 행만. 복구: afterAll 정리, 남으면 `_rls_probe_<runid>` 로 찾아 같은 순서로 삭제.
+2. **교사 UI 검증 실행** — 합성 개발 계정 3개 로그인 · 위 표의 쓰기 범위. 복구: 시험 학급 삭제(위 순서) · vocabularies 는 기본 보존.
+3. (분리) T-0051 UI 10항목 재개 여부 — DL-0300 HOLD 원인은 검증 계정 role=user 가 관리자 가드(admin·curator)에서 막힌 것. reviewer 계정(expected_role admin) 사용 허용 또는 HOLD 유지. **J09 V0 에는 불필요.**
