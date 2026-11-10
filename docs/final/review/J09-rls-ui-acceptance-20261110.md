@@ -81,3 +81,54 @@
 1. **RLS 시험 1회 실행** — service_role 로 위 4종 행 생성·삭제(실행별 고유 식별자 · 정리 순서 고정). 영향: 개발 DB `classes`/`class_assignments`/`class_members`/`class_assignment_progress` 시험 행만. 복구: afterAll 정리, 남으면 `_rls_probe_<runid>` 로 찾아 같은 순서로 삭제.
 2. **교사 UI 검증 실행** — 합성 개발 계정 3개 로그인 · 위 표의 쓰기 범위. 복구: 시험 학급 삭제(위 순서) · vocabularies 는 기본 보존.
 3. (분리) T-0051 UI 10항목 재개 여부 — DL-0300 HOLD 원인은 검증 계정 role=user 가 관리자 가드(admin·curator)에서 막힌 것. reviewer 계정(expected_role admin) 사용 허용 또는 HOLD 유지. **J09 V0 에는 불필요.**
+
+## 4. 실행 승인 자료(2026-11-10 읽기 전용 실측 · 승인 전 미실행)
+
+### 4-1. 명령과 대상
+
+| 항목 | 값 |
+|---|---|
+| 실행 명령 | `cd apps/web && RUN_MUTATING_DB_TESTS=1 pnpm exec vitest run src/lib/teacher/__tests__/assignment-rls.integration.test.ts` (env 는 `apps/web/.env.local` + AI-Control `.env.lcp-story-dev-e2e.local` + QA 비밀번호 파일을 `dotenv_config_path` 로 주입 · CI 변수 없음 · 값 출력 없음) |
+| 테스트 파일 SHA-256 | `6cdf599ebf3f096eb982c8d6ca569cdceff07916a8c6554725bece0306cff2e8` (main `3ca0b6289` 기준 동일 · LF) |
+| 대상 Supabase | dev 프로젝트 `jajenrevcbmrpaliomxv` (`https://jajenrevcbmrpaliomxv.supabase.co`) — MCP `get_project_url` 로 확인 |
+| 코드 HEAD | main `3ca0b6289` |
+
+### 4-2. 계정 역할·식별 관계(비밀값 제외 · `auth.users`/`user_profiles` 실측)
+
+| 역할 | 식별(앞 8자) | auth 존재 | role · status | 보유 학급 · 소속 |
+|---|---|---|---|---|
+| 학급 주인(owner) = `VFC_STORY_DEV_PRODUCER_USER_ID` | `cc8cf2ed` | 예 | curator · active | 0 · 0 |
+| 외부인(outsider) = `runtime-test-0705@vocaflow.dev` | `c02f0968` | 예 | user · active | 0 · 0 |
+| anon | — | — | 로그인 없음 | — |
+| 생성·정리 = service_role 키 | — | — | RLS 우회(판정에 미사용) | — |
+| (UI 검증용) learner A / B | `4820844c` / `8ab0fef0` | 예 / 예 | user · active | 0 · 0 |
+| (분리 · 미사용) reviewer | `11ea81f5` | 예 | admin · active | 0 · 0 |
+
+owner ≠ outsider(다른 uuid) 확인. 시험은 두 id 가 같으면 beforeAll 에서 중단한다.
+
+### 4-3. 생성·변경·삭제되는 테이블과 최대 행 수
+
+| 테이블 | 현재 행(기준선) | 시험 중 최대 추가 | 변경 시도(outsider · RLS 로 거부돼야 함) | 종료 후 |
+|---|---|---|---|---|
+| `classes` | 1 | +1 (`_rls_probe_<runid>` · `RLS<10hex>`) | 없음 | 기준선 1 |
+| `class_assignments` | 0 | +2 (주인 과제 1 · 형태 제약 통과 확인 1) | insert 2회 · update 1회 · delete 1회 모두 거부 | 0 |
+| `class_members` | 0 | +1 (주인 자신) | delete 1회 거부 | 0 |
+| `class_assignment_progress` | 0 | +1 (주인) | insert 2회 거부 | 0 |
+
+RLS 정책 9개 존재 확인: classes_teacher_all·classes_member_read · cm_self_read·cm_teacher_read·cm_delete · ca_teacher_all·ca_member_read · cap_own_all·cap_teacher_read. 다른 표(`vocabularies`·`scores` 등)는 읽지도 쓰지도 않는다.
+
+### 4-4. 실패 시 복구와 잔여 데이터 검증
+
+- 정리(afterAll)는 이번 실행의 `invite_code`/`name` 으로 학급을 다시 찾아 **progress → assignments → members → classes** 순으로 service_role 삭제한다. beforeAll 중간 실패도 같은 경로.
+- 잔여 검증(실행 뒤 읽기 전용): `select count(*) from classes where name like '\_rls\_probe%' or invite_code like 'RLS%'` = 0, 네 표 행 수가 4-3 기준선과 같은지 확인.
+- 정리 실패 시 수동 복구(승인 범위 안 · 같은 식별자만): 위 순서로 `delete … where class_id in (select id from classes where name = '_rls_probe_<runid>')`.
+- 시험이 FAIL 이면 **시험을 고치지 않고** 권한(정책) 원복을 검토한다. 어떤 경우에도 기준선 1개 학급(기존)은 건드리지 않는다.
+
+### 4-5. 예상 PASS · FAIL · SKIP 기준
+
+| 결과 | 기준 |
+|---|---|
+| PASS | 16/16 통과 · 잔여 0 · 기준선 행 수 복귀. 「담당 밖 거부」 증거로 B04 의 J09 구간 충족 |
+| FAIL | 어느 한 건이라도 실패 = 정책 결함 또는 환경 차이. 결과 원문을 보고하고 코드/시험 수정 전 정책 대조 |
+| SKIP | 16/16 skipped = 실행 조건 미충족(env 누락 또는 RUN_MUTATING_DB_TESTS 미설정). 통과로 세지 않는다 |
+| 부분 skip | 발생하지 않는다(describe.skipIf 로 전체 단위 skip) |
