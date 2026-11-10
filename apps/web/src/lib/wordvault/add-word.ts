@@ -7,6 +7,7 @@
 
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { createClient } from '@/lib/supabase/server';
+import { humanDbError } from '@/lib/supabase/error-message';
 
 export interface AddWordInput {
   word: string;
@@ -62,8 +63,9 @@ export async function addWordToVault(input: AddWordInput): Promise<AddWordResult
     if (error.code === '23505') {
       return { ok: true, alreadyExists: true };
     }
+    // DB 오류 원문(HTML 응답 · Postgres 문장)은 로그로만 — 서버 액션 응답은 네트워크에 그대로 실린다(library/vocab/actions 와 같은 규칙)
     console.error('[addWordToVault] insert failed:', error.message);
-    return { ok: false, error: error.message };
+    return { ok: false, error: humanDbError(error.message, '단어를 담지 못했어요 — 잠시 후 다시 시도해 주세요') };
   }
 
   return { ok: true, alreadyExists: false };
