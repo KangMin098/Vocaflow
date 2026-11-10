@@ -12,21 +12,27 @@ const spec = JSON.parse(readFileSync(path.join(ROOT, 'docs/design/refs/3b/meanin
 const css = readFileSync(path.join(__dirname, '../theater.module.css'), 'utf8')
 const vars = Object.fromEntries([...css.matchAll(/--(msp-[a-z-]+):\s*([^;]+);/g)].map((m) => [m[1], m[2].trim()]))
 const px = (n: number) => `${n}px`
+/**
+ * 색 변수 — 2026-10-31 참조 팔레트 결속(4d793606b · packages/design-tokens/src/skins/csat-reference.css, 실측 display-p3) 뒤
+ * `var(--csat-ref-<token>, <명세 hex>)` 꼴이다. 명세 hex 는 참조 스킨이 없을 때의 실제 색(fallback)으로 그대로 남아야 한다.
+ * 기하(px)는 명세 그대로다(csat-app.css 머리: Geometry remains in spec.json).
+ */
+const color = (hex: string) => expect.stringMatching(new RegExp(`^(?:var\\(--csat-ref-[a-z0-9-]+,\\s*)?${hex}\\)?$`))
 
 describe('원문 이해 패널 — 3B 명세 = CSS 변수', () => {
   it('카드 · 입력 상자 · 알약', () => {
     expect(vars).toMatchObject({
-      'msp-card-bg': spec.card.bg,
-      'msp-card-border': spec.card.border,
+      'msp-card-bg': color(spec.card.bg),
+      'msp-card-border': color(spec.card.border),
       'msp-card-radius': px(spec.card.radius),
       'msp-card-gap': px(spec.card.gap),
       'msp-card-inset-x': px(spec.card.insetX),
       'msp-card-pad-y': px(spec.card.padY),
-      'msp-field-bg': spec.field.bg,
+      'msp-field-bg': color(spec.field.bg),
       'msp-field-h': px(spec.field.h),
-      'msp-pill-active-bg': spec.pillActive.bg,
+      'msp-pill-active-bg': color(spec.pillActive.bg),
       'msp-pill-active-h': px(spec.pillActive.h),
-      'msp-pill-soft-bg': spec.pillSoft.bg,
+      'msp-pill-soft-bg': color(spec.pillSoft.bg),
       'msp-pill-soft-h': px(spec.pillSoft.h),
       'msp-min-target': px(spec.deviations.minTarget),
     })

@@ -97,6 +97,25 @@ const PUBLIC: ReadonlyArray<{ route: string; why: string }> = [
   { route: 'csat/factory/[deliveryId]/attempt', why: '공장 DCP 풀이 제출 — 같은 출처 · 로그인 확인은 라우트 안(learnerContext) · 채점은 DB grade_dcp_item · 학습자 세션 RPC' },
   { route: 'csat/factory/[deliveryId]/lesson', why: '공장 요지 연습 진행 · 자기 설명 저장 — 로그인 확인은 라우트 안(learnerContext) · POST 는 같은 출처 · 학습자 세션 RPC' },
   { route: 'csat/diagnosis/map/tasks/[id]', why: '학습 지도 — 본인 과제 완료 체크. 로그인 확인은 라우트 안(learnerContext), 과제 id 는 형식 검증 + FK' },
+  {
+    route: 'csat/item/[slug]/judgment',
+    why:
+      '판단 장면 정답 지연 조회(T-0147) — 로그인 확인은 라우트 안(learnerContext · 401 도 no-store), userId · 합성 여부는 세션에서만. ' +
+      '보류 관문(423) → 분석 버전 결속(409) → 노출 원장 learning_exposure_record 커밋 성공 뒤에만 정답 자료(fail-closed 503)',
+  },
+  {
+    route: 'csat/learning-map/plan',
+    why:
+      '학습 지도 — 본인 자료 계획 버전 조회 · 저장(docs/ROUTES.md §/api/admin/csat 학습자 경로). 로그인 확인은 라우트 안(learnerContext), ' +
+      'POST 는 같은 출처(Origin) · 4000자 상한 · 닫힌 필드 파서, 적용판 결속은 서버가 정한다',
+  },
+  {
+    route: 'fit/trial',
+    why:
+      '/fit 고정 예시 체험 기록 · 계정 연결(T-0359) — 공개 진단과 같은 자리(fit 항목 · CLAUDE.md D1). record · abandon 은 비로그인, ' +
+      'prepare · claim · decline · GET 은 세션 getUser 로만 주체를 정한다(lib/textfit/trial-link-server.ts). ' +
+      'FIT_TRIAL_LINK_ENABLED 가 아니면 404, Origin 정확 일치 · 레이트리밋 · __Host- 쿠키 · 닫힌 본문 키 — 토큰 · userId 는 받을 자리가 없다',
+  },
 ]
 
 const PUBLIC_ROUTES = new Set(PUBLIC.map((p) => p.route))

@@ -181,6 +181,17 @@ export const LEARNER_ROUTES: LearnerRoute[] = [
     section: '학습 관리',
   },
   { path: '/csat/diagnosis/attempts/new', screen: 'csat-diagnosis-attempt', label: '시험 기록(옛 주소 — 내 진단 모달로)', group: 'main', kind: 'redirect' },
+  // 2026-10-31 — 학습 지도 자료 계획 관리(docs/ROUTES.md §/api/admin/csat 학습자 경로 · c82eb8b7c). 본인 계획 버전 조회 · 저장,
+  // 적용판 결속은 서버. 파일은 있었으나 매니페스트에 빠져 사이트맵 · 계측(other)에서 새고 있었다 — learner-routes 회귀가 잡음.
+  {
+    path: '/csat/map-plan',
+    screen: 'csat-map-plan',
+    label: '학습 지도 계획 관리',
+    says: '학습 지도의 자료 계획을 버전으로 보고 저장한다. 로그인한 본인 계획만.',
+    group: 'app',
+    kind: 'screen',
+    section: '학습 관리',
+  },
   // 옛 주소 — 작업 공간이 기출 홈이 됐다(2026-09-24).
   { path: '/csat/space', screen: 'csat-space', label: '기출 작업 공간(옛 주소)', group: 'main', kind: 'redirect' },
   {
@@ -488,6 +499,18 @@ export const LEARNER_ROUTES: LearnerRoute[] = [
     screen: 'practice-article',
     label: '글 중심 의미 연습',
     says: '읽은 글의 발췌문으로 제목 · 주제를 골라 본다.',
+    group: 'main',
+    kind: 'screen',
+    dynamic: true,
+    section: '연습과 세션',
+  },
+  // T-0503 Core 2 — 지난 안내 연습 기록 한 건(docs/ROUTES.md). 진입은 기사 연습 피드백의 「이 답의 기록 보기」(확인된 영수증만).
+  // 읽기 전용(get_article_practice_receipt) · 로그인 필요 · 남의 기록은 「찾지 못함」. 매니페스트 누락을 learner-routes 회귀가 잡음.
+  {
+    path: '/practice/receipt/[attemptId]',
+    screen: 'practice-receipt',
+    label: '지난 안내 연습 기록',
+    says: '그때 보인 문항 · 고른 답 · 돌려준 피드백만 다시 본다.',
     group: 'main',
     kind: 'screen',
     dynamic: true,

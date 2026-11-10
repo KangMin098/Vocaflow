@@ -128,8 +128,16 @@ describe('정답 공개 경로(2026-10-24 P1~P5)', () => {
     expect(choose).toMatch(/void requestReveal\('lecture_full'\)\.then\(\(ok\) => \{\s*if \(!ok\) return setChooser\([^)]*\)\s*setLecturePath\('full'\)\s*lec\?\.start\(from, 'start', 'full'\)/)
     expect(choose.match(/'start', 'full'\)/g)?.length).toBe(1)
     expect(theater).toMatch(/onClick=\{\(\) => void requestReveal\('judgment_scene'\)\}/)
-    // 호출은 위 세 곳뿐 — 효과(useEffect) 안에서 부르지 않는다
-    expect(theater.match(/requestReveal\(/g)?.length).toBe(3)
+    // 네 번째 — 한눈에 분석(DECISIONS 2026-10-31 `view=overview`)은 기존 공개 선택창을 공유한다: AnalysisOverview 의
+    // onReveal prop 으로 넘기고, 그쪽은 「정답·해설을 포함해 관계 보기」 버튼 onClick(openAnalysis) 에서만 부른다
+    expect(theater).toMatch(/onReveal=\{\(\) => requestReveal\('judgment_scene'\)\}/)
+    const overview = read('components/csat/theater/AnalysisOverview.tsx')
+    expect(overview).toMatch(/const openAnalysis = async \(\) => \{\s*if \(await onReveal\(\)\)/)
+    expect(overview).toMatch(/onClick=\{\(\) => void openAnalysis\(\)\}/)
+    expect(overview.match(/onReveal\(\)/g)?.length).toBe(1)
+    expect(overview).not.toMatch(/useEffect\(\(\) => \{[^}]*(onReveal|openAnalysis)/)
+    // 호출은 위 네 곳뿐(정답 보기 · 전체 · 경계 계속 · 한눈에 분석 prop) — 효과(useEffect) 안에서 부르지 않는다
+    expect(theater.match(/requestReveal\(/g)?.length).toBe(4)
     expect(theater).not.toMatch(/useEffect\(\(\) => \{[^}]*requestReveal/)
     // 받은 공개 자료는 컴포넌트 상태에만 — 저장소에 쓰지 않는다(기존 REVEAL_KEY 는 공개 시각 기록 재전송 대기열이고 정답 자료가 아니다)
     expect(reveal).not.toMatch(/setItem|localStorage|sessionStorage|indexedDB/)
