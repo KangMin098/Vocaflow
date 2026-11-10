@@ -17,7 +17,7 @@ import { Gwonjeom } from '@/components/ui/press/Gwonjeom'
 import CourseLauncher from '@/components/game/CourseLauncher'
 import { VocabSetPreviewModal } from '@/components/library/vocab/VocabSetPreviewModal'
 import { subscribeSet, unsubscribeSet } from '@/app/(main)/library/vocab/actions'
-import { describeSubscribeFailure } from '@/components/library/vocab/subscribe-outcome'
+import { IMPORT_PENDING_COPY, describeSubscribeFailure } from '@/components/library/vocab/subscribe-outcome'
 import type { PublishedVocabSet } from '@/lib/library/vocab/queries'
 import type { BookComposerSet } from '@/lib/library/books/queries'
 
@@ -38,6 +38,12 @@ interface Props {
    */
   composerSets?: BookComposerSet[]
   subscribedIds: string[]
+  /**
+   * 서버가 가려낸 챕터 세트 담기 부분 성공(구독 행은 있는데 단어 미적재 · `lib/library/books/import-pending.ts`). 지역 구독 상태에서
+   * 빼고 칩과 미리보기에 「다시 담기」를 보인다 — 그 세션의 부분 성공과 같은 상태라 같은 단추가 subscribeSet 을 다시 부른다
+   * (구독 upsert 는 멱등 · commit_chapter_vocab 도 멱등이라 단어 담기만 다시 한다).
+   */
+  importPendingIds?: string[]
   isLoggedIn: boolean
 }
 
@@ -47,6 +53,7 @@ export function BookDetailClient({
   chapterSets,
   composerSets = [],
   subscribedIds,
+  importPendingIds = [],
   isLoggedIn,
 }: Props) {
   const [primaryExpanded, setPrimaryExpanded] = useState(false)
@@ -63,9 +70,13 @@ export function BookDetailClient({
    *    처음 60개만 그리고 나머지는 눌러서 편다(`/library/books` 카탈로그와 같은 처방).
    */
   const [shownChapters, setShownChapters] = useState(60)
-  const [localSubscribed, setLocalSubscribed] = useState<Set<string>>(
-    () => new Set(subscribedIds),
-  )
+  // 부분 성공 세트는 구독 중으로 올리지 않는다 — 그래야 같은 단추(추가)가 subscribeSet 을 다시 불러 단어 담기만 다시 한다
+  const [localSubscribed, setLocalSubscribed] = useState<Set<string>>(() => {
+    const pending = new Set(importPendingIds)
+    return new Set(subscribedIds.filter((id) => !pending.has(id)))
+  })
+  /** 구독 행은 기록됐는데 단어 적재만 끝내지 못한 세트 — 서버 판정(importPendingIds)과 이 세션의 부분 성공 응답 모두 */
+  const [importPending, setImportPending] = useState<Set<string>>(() => new Set(importPendingIds))
   const [, startTransition] = useTransition()
 
   function handleToggle(set: PublishedVocabSet) {
@@ -83,11 +94,19 @@ export function BookDetailClient({
             else next.add(set.id)
             return next
           })
+          // 다시 담기가 끝났다 — 「다시 담기」 표지를 거둔다
+          setImportPending((prev) => {
+            if (!prev.has(set.id)) return prev
+            const next = new Set(prev)
+            next.delete(set.id)
+            return next
+          })
         } else {
           // 부분 성공(구독은 됐는데 단어 적재만 실패) — 지역 상태는 그대로 두어 같은 단추가 subscribeSet 을 다시 부르게 한다(단어 담기만 다시)
           const outcome = wasSubscribed
-            ? { message: '단어장 변경 결과를 확인하지 못했어요. 다시 시도해 주세요.' }
+            ? { message: '단어장 변경 결과를 확인하지 못했어요. 다시 시도해 주세요.', importPending: false }
             : describeSubscribeFailure(res, '단어장 변경 결과를 확인하지 못했어요. 다시 시도해 주세요.')
+          if (outcome.importPending) setImportPending((prev) => (prev.has(set.id) ? prev : new Set(prev).add(set.id)))
           setToggleError({ setId: set.id, message: outcome.message })
         }
       } catch {
@@ -203,13 +222,14 @@ export function BookDetailClient({
               {chapterSets.slice(0, shownChapters).map((set) => {
                 const subscribed = localSubscribed.has(set.id)
                 const pending = pendingId === set.id
+                const retry = !subscribed && importPending.has(set.id)
                 return (
                   <button
                     key={set.id}
                     type="button"
                     onClick={() => { setToggleError(null); setPreviewSet(set) }}
                     className={`group relative flex flex-col items-start gap-1 rounded-[var(--r-md)] border p-3 text-left shadow-[var(--sh-sm)] transition-all hover:-translate-y-0.5 hover:border-[#D97706] hover:shadow-[var(--sh-md)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D97706] ${subscribed ? 'border-[color-mix(in_srgb,var(--success)_40%,transparent)] bg-[color-mix(in_srgb,var(--success-light)_40%,transparent)]' : 'border-[var(--bd)] bg-[var(--bg)]'}`}
-                    aria-label={`Ch.${set.chapterIdx} — ${set.wordCount}단어 미리보기`}
+                    aria-label={`Ch.${set.chapterIdx} — ${set.wordCount}단어 미리보기${retry ? ' · 다시 담기' : ''}`}
                   >
                     <div className="flex w-full items-center justify-between gap-1">
                       <span className="font-display text-[13px] font-[700] text-[var(--t1)]">
@@ -219,6 +239,9 @@ export function BookDetailClient({
                         <Loader2 size={11} className="animate-spin text-[var(--t2)]" />
                       ) : subscribed ? (
                         <CheckCircle2 size={12} className="text-[var(--success)]" aria-hidden />
+                      ) : retry ? (
+                        // 구독 행은 있는데 단어가 안 담긴 챕터 — 열면 「다시 담기」 단추가 있다
+                        <span className="break-keep font-display text-[10px] font-[700] text-[#B5803A]">다시 담기</span>
                       ) : null}
                     </div>
                     <span className="font-display text-[18px] font-[700] tabular-nums leading-none text-[var(--t1)]">
@@ -336,7 +359,15 @@ export function BookDetailClient({
         set={previewSet}
         isSubscribed={previewSet ? localSubscribed.has(previewSet.id) : false}
         isPending={previewSet ? pendingId === previewSet.id : false}
-        errorMessage={previewSet && toggleError?.setId === previewSet.id ? toggleError.message : null}
+        // 이 세션의 실패 문구가 우선. 없으면 서버가 가려낸 부분 성공 세트에 같은 문구 — 단추는 「다시 담기」(같은 subscribeSet 재호출)
+        errorMessage={
+          previewSet && toggleError?.setId === previewSet.id
+            ? toggleError.message
+            : previewSet && !localSubscribed.has(previewSet.id) && importPending.has(previewSet.id)
+              ? IMPORT_PENDING_COPY
+              : null
+        }
+        importPending={previewSet ? !localSubscribed.has(previewSet.id) && importPending.has(previewSet.id) : false}
         onToggle={handleToggle}
         onClose={() => setPreviewSet(null)}
         fromPath={`/library/books/${bookId}?preview=1`}

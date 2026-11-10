@@ -62,6 +62,11 @@ interface Props {
   isPending: boolean
   /** 선택한 세트의 구독 변경 실패 — 생략하면 기존 표시 유지. */
   errorMessage?: string | null
+  /**
+   * 담기 부분 성공(구독 행은 있는데 단어 미적재) — 추가 단추를 「다시 담기」로 적는다. 같은 onToggle 이 subscribeSet 을 다시 부른다
+   * (구독 upsert 멱등 · 단어 담기만 다시). isSubscribed=false 일 때만 뜻이 있다.
+   */
+  importPending?: boolean
   onToggle: (set: PublishedVocabSet) => void
   onClose: () => void
   /** 챕터 게임 launch 의 닫기 복귀 경로(?from) — 재사용처(/wordvault 등)가 지정. 기본 /library/vocab. */
@@ -195,6 +200,7 @@ export function VocabSetPreviewModal({
   isSubscribed,
   isPending,
   errorMessage,
+  importPending = false,
   onToggle,
   onClose,
   fromPath = '/library/vocab',
@@ -406,7 +412,7 @@ export function VocabSetPreviewModal({
               className={`${isSubscribed ? BTN.soft : BTN.primary} ml-auto`}
             >
               {isPending ? <Loader2 size={14} className="animate-spin" aria-hidden /> : isSubscribed ? <Check size={14} aria-hidden /> : <Plus size={14} aria-hidden />}
-              {isSubscribed ? '구독 해지' : '내 단어장에 추가'}
+              {isSubscribed ? '구독 해지' : importPending ? '다시 담기' : '내 단어장에 추가'}
             </button>
           </div>
         </>
