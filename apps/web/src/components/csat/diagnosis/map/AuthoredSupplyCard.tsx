@@ -16,7 +16,7 @@ import u from './unified.module.css'
 import { withMapReturn, type MapReturnCtx } from '@/lib/csat/map-return'
 
 type Role = 'model_explanation' | 'guided_practice' | 'independent_check' | 'transfer' | 'delayed_check'
-interface Row { ref: string; deliveryId: string; role: Role; deliveredAt: string; attempted: boolean; evidence: boolean | null; current?: boolean | null }
+interface Row { ref: string; deliveryId: string; role: Role; deliveredAt: string; attempted: boolean; evidence: boolean | null | 'unavailable'; current?: boolean | null }
 type Listed = { status: 'loading' } | { status: 'not_installed' } | { status: 'error' } | { status: 'installed'; rows: Row[] }
 interface LineOut { role: Role; requested: number; delivered: string[]; rejected: { ref: string; reason: string }[]; orderOpened: boolean }
 
@@ -37,12 +37,16 @@ const REJECT: Record<string, string> = {
   quantity: '이번 계획 수량을 이미 채웠어요',
 }
 
-/** 받은 자료 한 줄 — 새 학습 링크는 지금 유효함이 확인된 자료(current === true)만 · 이미 푼 자료는 지난 결과 보기 · 확인 못 함은 학습 가능으로 올리지 않는다(T0067-P1-2) */
-export function rowState(r: Pick<Row, 'current' | 'attempted' | 'evidence'>): { link: boolean; label: string; unknown: boolean } {
-  if (r.current === false) return { link: r.attempted, label: r.attempted ? '승인 철회 · 지난 결과만 남음' : '승인 철회 · 지금은 열 수 없음', unknown: false }
-  if (r.current !== true && !r.attempted) return { link: false, label: '지금 열 수 있는지 확인하지 못했어요', unknown: true }
-  if (!r.attempted) return { link: true, label: '아직 안 풂', unknown: false }
-  return { link: true, label: r.evidence === true ? '풀었어요 · 지도 근거' : r.evidence === false ? '풀었어요 · 연습 기록' : '풀었어요', unknown: false }
+/**
+ * 받은 자료 한 줄 — 새 학습 링크는 지금 유효함이 확인된 자료(current === true)만 · 이미 푼 자료는 지난 결과 보기 · 확인 못 함은 학습 가능으로 올리지 않는다(T0067-P1-2).
+ * evidence 'unavailable' = 결속 조회 실패(서버 listDelivered) — 「결속 없음」(null · 중립 「풀었어요」)과 가르고 읽지 못했다고 말한다(evidenceUnknown · 다시 확인 안내)
+ */
+export function rowState(r: Pick<Row, 'current' | 'attempted' | 'evidence'>): { link: boolean; label: string; unknown: boolean; evidenceUnknown: boolean } {
+  if (r.current === false) return { link: r.attempted, label: r.attempted ? '승인 철회 · 지난 결과만 남음' : '승인 철회 · 지금은 열 수 없음', unknown: false, evidenceUnknown: false }
+  if (r.current !== true && !r.attempted) return { link: false, label: '지금 열 수 있는지 확인하지 못했어요', unknown: true, evidenceUnknown: false }
+  if (!r.attempted) return { link: true, label: '아직 안 풂', unknown: false, evidenceUnknown: false }
+  if (r.evidence === 'unavailable') return { link: true, label: '풀었어요 · 근거 여부를 지금 읽지 못했어요', unknown: false, evidenceUnknown: true }
+  return { link: true, label: r.evidence === true ? '풀었어요 · 지도 근거' : r.evidence === false ? '풀었어요 · 연습 기록' : '풀었어요', unknown: false, evidenceUnknown: false }
 }
 
 export interface SupplyOutcome { lines: { role: Role; text: string; kind: 'full' | 'partial' | 'none' }[]; retry: boolean; unknown: boolean }
@@ -179,6 +183,13 @@ function TaskSupplyCard({ task, template, planSaved, past, ctx, kind = 'core', t
         <p className={`${p.cardDesc} break-keep`} data-testid={tid('ws-authored-recheck-note')}>
           일부 자료는 지금 열 수 있는지 확인하지 못했어요.{' '}
           <button type="button" className={p.whitePill} onClick={() => void load()} data-testid={tid('ws-authored-recheck')}>다시 확인하기</button>
+        </p>
+      )}
+      {/* 결속 조회 실패 — 풀이 기록은 그대로이고 근거로 셌는지만 읽지 못했다(수행 기록 없음과 다르다) */}
+      {rows.some((r) => rowState(r).evidenceUnknown) && (
+        <p className={`${p.cardDesc} break-keep`} role="status" data-testid={tid('ws-authored-evidence-unavailable')}>
+          풀이가 지도 근거로 셌는지 지금 읽지 못했어요 — 풀이 기록은 그대로예요.{' '}
+          <button type="button" className={p.whitePill} onClick={() => void load()} data-testid={tid('ws-authored-evidence-recheck')}>다시 확인하기</button>
         </p>
       )}
       {/* T-0071 — 이 TASK 에서 쓴 내 원리 노트(펼칠 때만 읽기 · 정확한 납품 결속만) */}
