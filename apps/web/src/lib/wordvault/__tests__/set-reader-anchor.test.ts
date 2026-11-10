@@ -63,9 +63,11 @@ function fake(o: { uid?: string | null; texts?: TextRow[]; textsErr?: boolean; o
           return q
         },
         order: () => q,
-        range: async () => result(o.rows ?? ROWS),
+        // shared_words 는 고유 키(id) 커서 페이징 — gt('id') · order('id') · limit(1000). 한 쪽이면 limit 이 전량을 돌려준다.
+        gt: () => q,
         // 마커 조회는 order → limit(행 배열) — maybeSingle 과 같은 답을 배열로(article-text-duplicates.test.ts)
         limit: async () => {
+          if (t === 'shared_words') return result(o.rows ?? ROWS)
           const r = await q.maybeSingle()
           return r.error ? r : { data: r.data == null ? [] : [r.data], error: null }
         },

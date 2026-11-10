@@ -124,10 +124,14 @@ export async function loadArticleSetMembership(client: SupabaseClient, rawFilter
     const words: string[] = []
     const contexts: Record<string, string> = {}
     const body = typeof a.content === 'string' ? a.content : null
-    for (let from = 0; ; from += PAGE) {
-      const { data, error } = await client.from('shared_words').select('id, word, source_sentence').eq('set_id', setId).order('id').range(from, from + PAGE - 1)
+    // 고유 키(pk id) 커서 — 뒤 페이지가 앞을 다시 훑지 않는다(offset-paging-budget). 산출물은 id 순 전량으로 같다.
+    let cursor: string | null = null
+    for (;;) {
+      let q = client.from('shared_words').select('id, word, source_sentence').eq('set_id', setId)
+      if (cursor !== null) q = q.gt('id', cursor)
+      const { data, error } = await q.order('id').limit(PAGE)
       if (error) throw error
-      const rows = (data ?? []) as Array<{ word?: unknown; source_sentence?: unknown }>
+      const rows = (data ?? []) as Array<{ id?: unknown; word?: unknown; source_sentence?: unknown }>
       for (const r of rows) {
         if (typeof r.word !== 'string') continue
         words.push(r.word)
@@ -135,6 +139,9 @@ export async function loadArticleSetMembership(client: SupabaseClient, rawFilter
         if (ctx && !Object.prototype.hasOwnProperty.call(contexts, r.word)) contexts[r.word] = ctx
       }
       if (rows.length < PAGE) break
+      const last = rows[rows.length - 1]?.id
+      if (typeof last !== 'string') throw new Error('shared_words 커서(id)가 없다 — 다음 페이지를 읽을 수 없다')
+      cursor = last
     }
     if (Object.keys(contexts).length === 0) return { setId, words, articleId }
     const reader = await loadOwnArticleReader(client, articleId, body, contexts)
