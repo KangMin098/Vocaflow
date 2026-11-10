@@ -53,7 +53,8 @@ export default forwardRef(function Link({ href, prefetch, scroll, ...rest }, ref
 const ENTRY = `import { createElement } from 'react'
 import { createRoot } from 'react-dom/client'
 import { flushSync } from 'react-dom'
-import { SavedReadingGoalsEntry, SCRIPTS_CHOOSER_ID } from '__entry__'
+import { SavedReadingGoalsEntry } from '__entry__'
+import { SCRIPTS_CHOOSER_ID } from '@/components/library/browse/scripts-chooser'
 import { ScriptsBrowser } from '__browser__'
 import { parseArticlePracticeChoiceMode } from '__choice__'
 window.__calls = []; window.__nav = []; window.__keyN = 0

@@ -18,14 +18,12 @@ import {
   readingGoalStatusAction,
 } from '@/app/(main)/library/scripts/actions'
 import { SavedReadingGoals } from '@/components/library/browse/SavedReadingGoals'
+import { SCRIPTS_CHOOSER_ID } from '@/components/library/browse/scripts-chooser'
 import type { StoryAuthSource } from '@/components/library/story/use-story-auth-guard'
 import type { ReadingGoalPort } from '@/lib/learner/reading-goals/types'
 
 /** 서버가 쿠키 세션으로 확인한 본인 — 인증을 읽지 못했으면 unavailable(비로그인과 다르다) */
 export type ReadingGoalViewer = { state: 'own'; id: string } | { state: 'signed_out' } | { state: 'unavailable' }
-
-/** 아래 글 목록(page.tsx 의 ScriptsBrowser 감싸개) — 새 주소를 만들지 않고 같은 화면의 자리로 간다 */
-export const SCRIPTS_CHOOSER_ID = 'scripts-chooser'
 
 /** 모듈 수준 포트 — 정체성이 바뀌지 않는다(컨트롤러를 다시 만들지 않는다) */
 export const readingGoalActionsPort: ReadingGoalPort = {
