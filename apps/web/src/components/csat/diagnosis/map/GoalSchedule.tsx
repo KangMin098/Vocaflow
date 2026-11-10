@@ -1,8 +1,10 @@
 // apps/web/src/components/csat/diagnosis/map/GoalSchedule.tsx
 'use client'
 
+import { useTransition } from 'react'
 import Link from 'next/link'
-import { CalendarDays, PlayCircle } from 'lucide-react'
+import { useRouter } from 'next/navigation'
+import { CalendarDays, PlayCircle, RotateCcw } from 'lucide-react'
 import { withMapReturn } from '@/lib/csat/map-return'
 import { taskOf } from '@/lib/csat/map/v4/definition'
 import { REASON_LABEL } from '@/lib/csat/map/v4/plan-commit'
@@ -19,7 +21,16 @@ const WHY: Record<UnassignedReason, string> = {
 
 export function GoalSchedule({ learning, past, onOpenWs }: { learning: GoalLearning; past: boolean; onOpenWs: (ws: string, tab: 'overview' | 'plan') => void }) {
   const { goal, summary: data, saved, schedule } = learning
-  if (past || !goal || !schedule || saved?.error) return null
+  const router = useRouter()
+  const [retrying, startRetry] = useTransition()
+  if (past) return null
+  // 저장 계획 · 목표 이력을 못 읽었다 — 일정을 비우거나 목표 없음으로 접지 않고 그 자리에서 다시 불러온다(T-0078 MapReadUnavailable 과 같은 결)
+  if (saved?.error) return <section className={u.schedule} role="status" aria-live="polite" data-testid="goal-schedule-unavailable" data-retrying={retrying ? 'yes' : 'no'}>
+    <div className={u.scheduleHead}><h2 className={u.h}><CalendarDays size={16} aria-hidden="true" /> 오늘의 학습</h2><span className={u.headNote}>{WHY.unknown}</span></div>
+    <p className={u.gpNote}>저장한 계획과 목표 일정을 지금 읽지 못했어요. 계획이 없거나 목표가 지워졌다는 뜻은 아니에요 — 저장한 계획 · 목표는 그대로 남아 있어요. 그래서 지금은 배분과 미배정을 계산하지 않아요.</p>
+    <button type="button" className={u.ghost} onClick={() => startRetry(() => router.refresh())} disabled={retrying} data-testid="goal-schedule-retry"><RotateCcw size={14} aria-hidden="true" /> {retrying ? '다시 불러오는 중…' : '다시 불러오기'}</button>
+  </section>
+  if (!goal || !schedule) return null
   const today = schedule.allocations.filter(a => a.date === schedule.today)
   const week = schedule.weeks[0]
   const next = schedule.allocations[0]

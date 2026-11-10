@@ -5,7 +5,7 @@ import { describe, expect, it, vi } from 'vitest'
 
 vi.mock('server-only', () => ({}))
 
-import { commitPlan, loadLatestGoal, loadSavedPlans } from '../plan-store'
+import { commitPlan, loadLatestGoal, loadSavedPlans, loadSavedPlansOrUnavailable } from '../plan-store'
 
 type Row = Record<string, unknown>
 const plan = (ws: string, v: number): Row => ({ workspace_id: ws, plan_version: v, plan: { order: [], tasks: [] }, reason: 'learner_adjust', note: null, restored_from: null, canon_version: 'c', as_of: '2026-10-11T00:00:00Z', created_at: '2026-10-11T00:00:00Z' })
@@ -76,4 +76,42 @@ it('full scoped history retains transfer choice beyond20 UI versions and1000 ser
  expect(s.byTemplate['ws.central-meaning'].transferPolicies?.[1]?.['r.central_meaning']).toBe(2)
  expect(s.byTemplate['ws.central-meaning'].transferPolicies?.[2]?.['r.central_meaning']).toBe(1)
  expect(s.byTemplate['ws.central-meaning'].transferPolicies?.[1002]?.['r.central_meaning']).toBe(1)
+})
+
+// J05 — 지도 로더: 읽기 실패를 던지지 않고 error 로 돌린다(미설치 null 은 그대로 · 정상 읽기는 그대로)
+describe('loadSavedPlansOrUnavailable — 읽기 실패 = error, 미설치 = not_installed', () => {
+  type Res = { data?: unknown; count?: number | null; error: { code?: string; message: string } | null }
+  /** 표별 응답을 고정한 PostgREST 흉내 — head(count) 와 일반 조회를 같은 응답으로 */
+  const dbOf = (tables: Record<string, Res>) => {
+    const chain = (r: Res) => { const c: Record<string, unknown> = {}; for (const k of ['select', 'eq', 'neq', 'in', 'lt', 'order', 'limit']) c[k] = () => c; c.then = (f: (x: Res) => unknown) => Promise.resolve(r).then(f); return c }
+    return { from: (t: string) => chain(tables[t] ?? { data: [], count: 0, error: null }) } as never
+  }
+  it('저장소 확인 자체가 실패하면 error: true · 저장 기능 없음 · 목표 null · onError 한 번', async () => {
+    const seen: unknown[] = []
+    const s = await loadSavedPlansOrUnavailable(dbOf({ learner_workspace_plan: { data: null, error: { code: '57014', message: 'statement timeout' } } }), 'u', (e) => seen.push(e))
+    expect(s).toEqual({ status: 'installed', byTemplate: {}, goalVersionId: null, goal: null, goalHistory: [], error: true })
+    expect(seen).toHaveLength(1)
+    expect(String((seen[0] as Error).message)).toContain('계획 저장소 확인 실패')
+  })
+  it('Workspace · 목표 이력 조회 실패도 error: true 로 모인다(던지지 않음)', async () => {
+    const seen: unknown[] = []
+    const a = await loadSavedPlansOrUnavailable(dbOf({ learner_workspace: { data: null, error: { message: 'boom' } } }), 'u', (e) => seen.push(e))
+    expect(a.error).toBe(true)
+    const b = await loadSavedPlansOrUnavailable(dbOf({ csat_map_goal_version: { data: null, error: { message: 'boom' } } }), 'u', (e) => seen.push(e))
+    expect(b.error).toBe(true)
+    expect(seen).toHaveLength(2)
+  })
+  it('미설치 표(42P01) = not_installed · error 없음 · onError 호출 없음', async () => {
+    const seen: unknown[] = []
+    const s = await loadSavedPlansOrUnavailable(dbOf({ learner_workspace_plan: { data: null, error: { code: '42P01', message: 'relation does not exist' } } }), 'u', (e) => seen.push(e))
+    expect(s.status).toBe('not_installed')
+    expect(s.error).toBeUndefined()
+    expect(seen).toHaveLength(0)
+  })
+  it('정상 읽기는 loadSavedPlans 결과 그대로', async () => {
+    const db = fakeDb({ learner_workspace: [], learner_workspace_plan: [], csat_map_goal_version: [{ id: 7, user_id: 'u', target_score: 85, created_at: 1 }] })
+    const s = await loadSavedPlansOrUnavailable(db, 'u', () => { throw new Error('must not be called') })
+    expect(s.error).toBeUndefined()
+    expect(s.goalVersionId).toBe(7)
+  })
 })
