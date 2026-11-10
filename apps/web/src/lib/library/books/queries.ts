@@ -70,7 +70,9 @@ export async function fetchBookChapterSets(
     .from('shared_word_sets')
     .select(
       // 단어 수는 **임베드 집계**로 함께 받는다(`shared_words(count)`) — 이유는 EMBEDDED_WORD_COUNT 주석.
-      'id, title, description, category, cefr_level, cover_emoji, sort_order, word_count, created_at, curation_query, shared_words(count)',
+      // `vocabularies(count)` 는 **내** 행 중 이 세트 출처(shared_set_id · 단일 FK)의 수 — RLS 가 본인 행만 세고 비로그인은 0.
+      //   구독 중인데 0 이면 담기 부분 성공 후보다(`books/import-pending.ts`). 공용 단어장(`vocab/queries.ts`)과 같은 역임베드.
+      'id, title, description, category, cefr_level, cover_emoji, sort_order, word_count, created_at, curation_query, shared_words(count), vocabularies(count)',
     )
     .eq('is_published', true)
     .eq('category', 'library_book')
@@ -89,6 +91,7 @@ export async function fetchBookChapterSets(
     created_at: string | null
     curation_query: Record<string, unknown>
     shared_words: { count: number }[] | null
+    vocabularies: { count: number }[] | null
   }[]
 
   if (rows.length === 0) return []
@@ -126,6 +129,8 @@ export async function fetchBookChapterSets(
       imprintCode: null,
       qa: null,
       level: null,
+      // 못 센 것(임베드 없음)은 null — 후보로 삼지 않는다(books/import-pending.ts)
+      ownedCount: typeof r.vocabularies?.[0]?.count === 'number' ? r.vocabularies[0].count : null,
       chapterIdx: Number(r.curation_query?.chapter_idx ?? 0),
       curationQuery: r.curation_query ?? {},
     }))
