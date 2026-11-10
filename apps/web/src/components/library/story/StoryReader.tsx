@@ -49,6 +49,7 @@ import { storyVaultHref } from '@/lib/library/story/return-context'
 import { StoryActivity } from './StoryActivity'
 import { activitySlotFor } from './story-activity-view'
 import { STORY_ACTIVITY_SLOTS } from './story-activity-slots'
+import { returnToCatalog, type CatalogReturnClick } from './story-catalog-return'
 import { CONTEXT_NOTES_ID, StoryContextNotes } from './StoryContextNotes'
 import { StoryGuidance } from './StoryGuidance'
 import { StorySourcePanel } from './StorySourcePanel'
@@ -232,6 +233,8 @@ function ReadyReader({
   wordLookup?: ComponentType<StoryWordLookupProps>
 }) {
   const { context, unit, siblings } = state
+  // 서가 복귀 push 는 Link 와 같은 기본 이동(맨 위로 스크롤) — 단위 이동용 navigate(scroll:false)와 다르다.
+  const router = useRouter()
   const latest = useRef({ actions, navigate, emit, refresh })
   latest.current = { actions, navigate, emit, refresh }
 
@@ -335,6 +338,11 @@ function ReadyReader({
     setNotesOpen({ unit: unitIndex, open: false, viaEntry: false })
   }, [unitIndex])
 
+  // 서가 복귀 — 이 화면에서 위치 기록이 성공했으면(snap.lastUnitIndex) 서가 RSC 를 새로 읽는다(story-catalog-return.ts). 없었으면 Link 그대로.
+  const leaveToCatalog = (e: CatalogReturnClick) => {
+    returnToCatalog(e, snap, { href: CATALOG_HREF, push: (href) => router.push(href), refresh })
+  }
+
   const kind = KIND_LABEL[context.kind]
   const header = (
     <header className={styles.head}>
@@ -343,7 +351,7 @@ function ReadyReader({
           ← 목차로
         </Link>
       ) : (
-        <Link href={CATALOG_HREF} className={styles.crumb}>
+        <Link href={CATALOG_HREF} className={styles.crumb} onClick={leaveToCatalog} data-story-catalog-return>
           ← Stories
         </Link>
       )}
@@ -594,6 +602,7 @@ function ReadyReader({
                     onGo={go}
                     vaultHref={vaultAfterHref}
                     onVaultLeave={() => markAnchorLeft(anchorOwner)}
+                    onCatalogLeave={leaveToCatalog}
                   />
                 ) : null}
                 <nav className={styles.navRow} aria-label="단위 이동">
@@ -632,7 +641,7 @@ function ReadyReader({
             <>
               {/* D4-UX01 정보 순서: 고르는 데 필요한 것(첫 장면 · 편집 목표 · 부담 · 접힌 주의) → 시작 행동 → 선택해서 펼치는 상세(첫 장면 전체 · 원천 · 도움 사용법). */}
               <EntrySelection release={state.release} guidance={state.guidance} />
-              <EntryMain view={view} next={next} releaseKey={releaseKey} navLocked={navLocked} onGo={go} otherWorks={state.otherWorks} />
+              <EntryMain view={view} next={next} releaseKey={releaseKey} navLocked={navLocked} onGo={go} otherWorks={state.otherWorks} onCatalogLeave={leaveToCatalog} />
               <EntryDetails release={state.release} source={context.source} withHelp />
             </>
           )}
@@ -859,6 +868,7 @@ export function AfterCompletion({
   showRestart = true,
   vaultHref = null,
   onVaultLeave,
+  onCatalogLeave,
 }: {
   otherWorks: number | null
   releaseKey: string
@@ -869,13 +879,15 @@ export function AfterCompletion({
   vaultHref?: string | null
   /** U03 — 단어장으로 떠날 때(같은 탭 복귀 문장 표지 · 지금 주인의 표식만). */
   onVaultLeave?: () => void
+  /** 서가로 떠날 때 — 이 화면의 위치 기록이 있으면 서가 RSC 를 새로 읽는다(story-catalog-return.ts). */
+  onCatalogLeave?: (e: CatalogReturnClick) => void
 }) {
   const wording = afterCompletionWording(otherWorks)
   return (
     <div className={styles.afterCompletion} data-story-after-completion={otherWorks === null ? 'unknown' : otherWorks > 0 ? 'other-works' : 'only-work'}>
       {wording.note ? <p className={styles.meta}>{wording.note}</p> : null}
       <div className={styles.actionRow}>
-        <Link href={CATALOG_HREF} className={styles.ctaSecondary} data-story-next-story>
+        <Link href={CATALOG_HREF} className={styles.ctaSecondary} data-story-next-story onClick={onCatalogLeave}>
           {wording.label}
         </Link>
         {showRestart ? (
@@ -908,6 +920,7 @@ function EntryMain({
   navLocked,
   onGo,
   otherWorks,
+  onCatalogLeave,
 }: {
   view: ReaderView
   next: StoryNextAction
@@ -915,6 +928,7 @@ function EntryMain({
   navLocked: boolean
   onGo: (unitIndex: number, reason: StoryPositionReason) => void
   otherWorks: number | null
+  onCatalogLeave: (e: CatalogReturnClick) => void
 }) {
   const action = next.type === 'start' || next.type === 'resume' ? next : ({ type: 'start', unitIndex: 0 } as const)
   const target = view.toc.find((e) => e.unitIndex === action.unitIndex)
@@ -952,7 +966,7 @@ function EntryMain({
         ) : null}
       </div>
       {view.fullyCompleted ? (
-        <AfterCompletion otherWorks={otherWorks} releaseKey={releaseKey} navLocked={navLocked} onGo={onGo} showRestart={false} />
+        <AfterCompletion otherWorks={otherWorks} releaseKey={releaseKey} navLocked={navLocked} onGo={onGo} showRestart={false} onCatalogLeave={onCatalogLeave} />
       ) : null}
     </div>
   )

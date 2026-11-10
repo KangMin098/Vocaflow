@@ -445,9 +445,15 @@ export function PlanSection({ view, reason, past, saved, viewer, goal }: { view:
           {store
             ? '계획은 저장 버전으로 남고 다른 기기에서도 같게 보여요. 조정해도 확인 결과와 근거는 바뀌지 않아요.'
             : saved?.error
-              ? '저장된 계획을 불러오지 못했어요. 지금 조정은 이 기기에만 기억돼요.'
+              ? '저장한 계획을 지금 읽지 못했어요. 계획이 없거나 지워졌다는 뜻은 아니에요 — 지금 조정은 이 기기에만 기억되고 저장은 열지 않아요.'
               : '순서 · 계획량 조정은 이 기기에만 기억돼요. 계획 확정 · 변경 기록 저장은 곧 열려요. 조정해도 확인 결과와 근거는 바뀌지 않아요.'}
         </p>
+        {saved?.error && (
+          <button type="button" className={n.ghost} onClick={() => startRefresh(() => router.refresh())} disabled={refreshing} data-testid="plan-read-retry">
+            <RotateCcw size={13} aria-hidden="true" />
+            {refreshing ? '다시 불러오는 중…' : '저장한 계획 다시 불러오기'}
+          </button>
+        )}
         {dirty && (
           <button type="button" className={n.ghost} onClick={() => update(null)} data-testid="plan-reset">
             <RotateCcw size={13} aria-hidden="true" />

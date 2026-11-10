@@ -24,7 +24,7 @@ import { loadPracticePool, practiceHrefsBeyond } from '../../knowledge/practice-
 import { anchorGate, isTransferRole, loadMapPracticeLinks, parseItemTaskRef, type MapPracticeLink } from '../../knowledge/product-server'
 import { toItemSlug } from '../item-slug'
 import type { AsIsSession } from './v4/as-is'
-import { loadSavedPlans, type SavedPlans } from './v4/plan-store'
+import { loadSavedPlansOrUnavailable, type SavedPlans } from './v4/plan-store'
 import { scopeCandidates, type GoalVersion, type ScopeCandidate, type ScopeStatus, type GoalExam } from './v62/target-goal'
 import { examScopeOf, outcomeCandidateOf } from './v62/goal-outcome'
 import type { ActivityRow } from './lifecycle-evidence'
@@ -395,7 +395,8 @@ export async function loadMapPage(db: Db, userId: string, now: Date): Promise<Ma
   const doneRows = await selectSmall<{ task_id: string }>(() => db.from('csat_map_task_done').select('task_id').eq('user_id', userId), 'csat_map_task_done')
 
   // LM-G1.3a — 저장된 목표(점수 · 등급 · 시험 · 목표일) 최신 이력. 목표 시험이 기준 시험 범위를 정한다(미지정 = 기존 평가원 기본)
-  const saved: SavedPlans = await loadSavedPlans(db, userId)
+  // 읽기 실패는 saved.error 로 모은다 — 계획 · 일정 구간만 「읽기 실패 + 다시 불러오기」, 나머지 지도는 그대로(미설치 null 은 loadSavedPlans 가 구분)
+  const saved: SavedPlans = await loadSavedPlansOrUnavailable(db, userId, (e) => console.error('[csat-map saved plans]', e))
   const goalVersion = saved.goal ?? null
   const profile = await loadLatestProfile(db, userId)
   const profileWeeklyMinutes = profile?.weekly_hours === null || profile?.weekly_hours === undefined ? null : profile.weekly_hours * 60
