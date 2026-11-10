@@ -119,6 +119,20 @@ owner ≠ outsider(다른 uuid) 확인. 시험은 두 id 가 같으면 beforeAll
 
 결론: **기존 `runtime-test-0705` 비밀번호 재설정 없이 H 경로로 실행한다.** 명령은 §4-1, 파일 SHA `171527cc…0354`(HEAD `6b81f9b5a` 에서 동일 재확인).
 
+## 5. J09-1 실행 결과(2026-11-10 · 사용자 승인 뒤 정확히 1회 · main `4179e619e`)
+
+| 항목 | 결과 |
+|---|---|
+| 승인 | 이 세션에서 사용자가 J09-1(dev DB · 16건 1회 · 4개 표 최대 5행 · 그 실행 행만 정리) 명시 승인 |
+| 실행 | §4-1 명령 그대로 1회(qa-withenv · H 외부인 · 합성 producer 주인), exit 0 |
+| PASS · FAIL · SKIP | **16 · 0 · 0** |
+| 소유자 허용 / 외부인·anon 거부 | 읽기 2 · 담당 밖 조회 5 · 과제 쓰기 3 · 진도 3 · 형태 제약 3 모두 기대대로(허용·거부 판정은 anon/H 세션만) |
+| 생성 → 삭제 | service_role 생성 최대 5행(classes 1 · class_assignments 2 · class_members 1 · progress 1) → afterAll 정리 |
+| 실행 전/후 행 수 | 1·0·0·0 → 1·0·0·0 (기준선 복귀) |
+| 잔여 | `_rls_probe%`/`RLS%` 학급 0 · 과제 0 · 주인/H 소속 0 |
+| 기록 | `.vfc-runs/j09-rls-20261110/{before.json, vitest.log, after.json}` |
+| 판정 | **J09-1 수용(LIVE_VERIFIED, 이 범위만)** — B04 의 「담당 밖 조회·타 계정 거부」 증거. 교사 UI 조회 정확성(J09-2)은 별도 승인 뒤 |
+
 ### 4-3. 생성·변경·삭제되는 테이블과 최대 행 수
 
 | 테이블 | 현재 행(기준선) | 시험 중 최대 추가 | 변경 시도(outsider · RLS 로 거부돼야 함) | 종료 후 |
