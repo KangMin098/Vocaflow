@@ -269,7 +269,9 @@ describe('ExtractionPanel — 맥락에 묶인 결과 · 안전한 담기 (마�
     expect(await page.evaluate(() => (window as unknown as { __db: { upserts: unknown[] } }).__db.upserts.length)).toBe(1)
     await page.evaluate(() => { (window as unknown as { __fail: Record<string, boolean> }).__fail.upsert = true })
     await page.click('button:has-text("개 담기")')
-    await page.waitForSelector('text=저장 실패(대역)')
+    // aa934e5b3 — upsert 실패는 DB 원문(여기서는 대역 '저장 실패(대역)')이 아니라 고정 문구(SAVE_FAILED_MESSAGE)로 보인다
+    await page.waitForSelector('text=단어를 담지 못했어요')
+    expect(await body(page)).not.toContain('저장 실패(대역)')
     await page.evaluate(() => { (window as unknown as { __fail: Record<string, boolean> }).__fail.upsert = false })
     await page.click('button:has-text("개 담기")')
     await settle(page)

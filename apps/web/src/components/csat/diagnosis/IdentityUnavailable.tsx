@@ -7,7 +7,7 @@
 export function IdentityUnavailable({ href }: { href: string }) {
   return (
     <section className="break-keep p-6" role="alert" data-testid="csat-identity-unavailable">
-      <h2 className="font-display text-[16px] font-[700] text-[var(--t1)]">로그인 정보를 지금 확인하지 못했어요</h2>
+      <h2 className="text-[16px] font-[700] text-[var(--t1)]">로그인 정보를 지금 확인하지 못했어요</h2>
       <p className="my-3 font-body text-[14px] text-[var(--t2)]">로그아웃된 게 아니에요 — 기록 · 계획은 그대로 남아 있어요. 잠시 뒤 다시 불러와 주세요.</p>
       <a href={href} className="inline-flex min-h-11 items-center underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--p)]">
         다시 불러오기
