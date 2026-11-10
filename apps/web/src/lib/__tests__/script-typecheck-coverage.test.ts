@@ -20,6 +20,7 @@
 //   ② 스크립트의 **상대 경로 임포트가 실재하는 파일을 가리키는가** — 루트 `scripts/` 는 아직
 //      대부분 tsconfig 에 안 잡혀 있어서(부채, 아래 주석) 이 값싼 검사로 대신 막는다.
 
+import { execFileSync } from 'node:child_process'
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs'
 import { dirname, extname, join, relative, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -75,10 +76,16 @@ describe('.mts 가 타입체크 밖으로 새지 않는다', () => {
 
   it('본 설정이 안 보는 자리에 `.mts` 가 놓이지 않는다', () => {
     // 본 설정의 include 는 `**/*.ts`·`**/*.tsx` 라 `scripts/` 밖의 `.mts` 는 **아무도 안 본다**.
-    const stray = walk(WEB)
-      .filter((p) => extname(p) === '.mts')
-      .map((p) => relative(WEB, p).replace(/\\/g, '/'))
-      .filter((p) => !p.startsWith('scripts/'))
+    //
+    // **추적 파일만 본다**(`git ls-files`). 디스크를 훑으면 다른 세션이 `apps/web/output/` 같은 작업 폴더에 떨어뜨린
+    // **미추적·.gitignore 무시** `.mts` 산출물(2026-11-10 실측 3개, `apps/web/output/goal-schedule-*` — 저장소 제품이 아니고 지우지도 않는다)에 걸려 이 검사가
+    // 환경에 따라 빨갛게 선다. 타입체크 밖으로 새는지를 지킬 대상은 저장소에 들어 있는 파일이다 — 미추적 파일은
+    // 커밋되는 순간 여기서 잡힌다. git 의 pathspec `*` 는 `/` 를 넘어 맞으므로 하위 폴더까지 한 번에 나온다.
+    const tracked = execFileSync('git', ['ls-files', '-z', '--', '*.mts'], { cwd: WEB, encoding: 'utf8' })
+      .split('\0')
+      .filter(Boolean)
+    expect(tracked.length, '추적된 .mts 가 0개면 이 검사가 아무것도 안 지킨다').toBeGreaterThan(0)
+    const stray = tracked.map((p) => p.replace(/\\/g, '/')).filter((p) => !p.startsWith('scripts/'))
     expect(stray, '이 파일들을 보는 tsconfig 가 없다').toEqual([])
   })
 })
