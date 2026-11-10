@@ -181,10 +181,20 @@ describe.skipIf(skipIfNoEnv)('발행 세트 RLS (integration · 노출 경계)',
 // 마이그레이션: 20260814024656_rpc_inherit_book_gate
 // ─────────────────────────────────────────────────────────────────────────────
 
-const LEARNER_EMAIL = process.env['E2E_TEST_EMAIL'] ?? 'runtime-test-0705@vocaflow.dev'
-const LEARNER_PASSWORD = process.env['E2E_TEST_PASSWORD'] ?? process.env.PLAYWRIGHT_RUNTIME_PASSWORD ?? ''
+// 일반 학습자(role user) 자격 — 셋 중 하나. 비밀값은 process.env 에서만 읽고 어디에도 출력하지 않는다.
+//   ① E2E_TEST_EMAIL/E2E_TEST_PASSWORD(종전 재정의 경로 유지 — 이메일만 주면 기존 검증 계정 runtime-test-0705)
+//   ② 기존 검증 계정 runtime-test-0705 + PLAYWRIGHT_RUNTIME_PASSWORD
+//   ③ AI-Control `bin/qa-withenv.mjs` 가 싣는 QA 학습자(H_EMAIL · H_PASSWORD) — ①②의 비밀번호가 env 에 없을 때(2026-11-10 실측: 어느 env 로딩 경로에도 미설정)
+//   셋 다 없으면 이 describe 만 skip(빈 비밀번호로 400 invalid_credentials 를 맞고 FAIL 하지 않는다). 위 anon 경계 describe 는 로그인이 필요 없어 그대로 돈다.
+// 이 describe 는 읽기만 한다 — deliver_chapter_vocab 는 STABLE DEFINER 조회이고 _enroll_* 은 거부돼야 하는 호출이라 T-0244 쓰기 gate 대상이 아니다.
+const LEARNER_PASSWORD = process.env['E2E_TEST_PASSWORD'] ?? process.env.PLAYWRIGHT_RUNTIME_PASSWORD
+const LEARNER = LEARNER_PASSWORD
+  ? { email: process.env['E2E_TEST_EMAIL'] ?? 'runtime-test-0705@vocaflow.dev', password: LEARNER_PASSWORD }
+  : process.env.H_EMAIL && process.env.H_PASSWORD
+    ? { email: process.env.H_EMAIL, password: process.env.H_PASSWORD }
+    : null
 
-describe.skipIf(skipIfNoEnv)('발행 세트 노출 경계 — SECURITY DEFINER RPC', () => {
+describe.skipIf(skipIfNoEnv || !LEARNER)('발행 세트 노출 경계 — SECURITY DEFINER RPC', () => {
   let learner: SupabaseClient
   let svc: SupabaseClient
   /** 미발행 원본 + 발행 세트를 가진 (book_id, chapter_idx) — 없으면 해당 케이스 미검증 */
@@ -196,11 +206,12 @@ describe.skipIf(skipIfNoEnv)('발행 세트 노출 경계 — SECURITY DEFINER R
     svc = createClient(SUPABASE_URL!, SERVICE_KEY!, { auth: { persistSession: false } })
     learner = createClient(SUPABASE_URL!, ANON_KEY!, { auth: { persistSession: false } })
 
-    const { error } = await learner.auth.signInWithPassword({
-      email: LEARNER_EMAIL,
-      password: LEARNER_PASSWORD,
+    const { data: signIn, error } = await learner.auth.signInWithPassword({
+      email: LEARNER!.email,
+      password: LEARNER!.password,
     })
-    if (error) throw new Error(`검증 계정 로그인 실패: ${error.message}`)
+    // 로그인 실패는 「권한이 막혔다」가 아니라 전제 실패다 — 원인(코드·문구)만 남기고 이메일·비밀값은 남기지 않는다
+    if (error || !signIn.user) throw new Error(`학습자 로그인 실패(전제): ${error?.message ?? 'no user'}`)
 
     const { data: books } = await svc
       .from('library_books')
