@@ -138,6 +138,20 @@ export async function loadSavedPlans(db: Db, userId: string): Promise<SavedPlans
   return { status, byTemplate, goalVersionId: goals[0]?.id ?? null, goal: goals[0] ?? null, goalHistory: goals }
 }
 
+/**
+ * 지도 로더용 — 저장 계획 · 목표 이력 읽기 실패를 던지지 않고 `error: true` 로 돌린다(미설치 null 은 그대로).
+ * 지도 전체가 일반 오류 페이지로 떨어지지 않고 진단 · 근거 · 수행 구간은 그려지며, 계획 · 일정 구간만 「읽기 실패 + 다시 불러오기」가 된다.
+ * status 는 'installed' 로 둔다 — 화면 · 요약(goalPlanRows)의 읽기 실패 분기가 그 값에서만 열리고, error 가 저장 기능을 끈다.
+ */
+export async function loadSavedPlansOrUnavailable(db: Db, userId: string, onError: (error: unknown) => void): Promise<SavedPlans> {
+  try {
+    return await loadSavedPlans(db, userId)
+  } catch (error) {
+    onError(error)
+    return { status: 'installed', byTemplate: {}, goalVersionId: null, goal: null, goalHistory: [], error: true }
+  }
+}
+
 export type CommitResult =
   | { ok: true; workspaceId: string; version: number; reused: boolean }
   | { ok: false; status: 409 | 422 | 503; code: string; detail?: string }
