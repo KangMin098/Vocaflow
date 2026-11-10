@@ -29,7 +29,8 @@
 //   node scripts/qa/r0-live-journey.cjs --evaluate=<write-proof.json> --row-counts=<json>
 //        → 오프라인 최종 판정(파일만 읽는다). 행수는 출력된 읽기 전용 SELECT 결과를 운영자가 옮긴 것.
 //
-// WRITE_CONFIRM_TOKEN = R0-LIVE-WRITE-main134af57f8-LINCOLN-267ef969-A1280-B1440-NOCLEANUP
+// WRITE_CONFIRM_PHRASE = R0-LIVE-WRITE-main134af57f8-LINCOLN-267ef969-A1280-B1440-NOCLEANUP
+//   (운영자가 --confirm= 에 그대로 적는 공개 확인 문구다 — 자격증명이 아니므로 TOKEN 이라 부르지 않는다. secret-scan 이 이름으로 잡는다.)
 //
 // 정리(DELETE)는 하지 않는다. 결과 행은 user_id 로 A/B 를 가른다(출력은 A/B 라벨만, id 값 미출력).
 'use strict'
@@ -40,7 +41,7 @@ const crypto = require('node:crypto')
 const { execFileSync } = require('node:child_process')
 const { createRequire } = require('node:module')
 
-const WRITE_CONFIRM_TOKEN = 'R0-LIVE-WRITE-main134af57f8-LINCOLN-267ef969-A1280-B1440-NOCLEANUP'
+const WRITE_CONFIRM_PHRASE = 'R0-LIVE-WRITE-main134af57f8-LINCOLN-267ef969-A1280-B1440-NOCLEANUP'
 
 const PIN = {
   code: {
@@ -331,7 +332,7 @@ function preflight(args) {
     max_rows_per_account: MAX_ROWS_PER_ACCOUNT, exact_rows_per_account: EXACT_ROWS_PER_ACCOUNT, max_shared: MAX_SHARED,
     binding_sql_readonly: BINDING_SQL_READONLY,
     binding_evidence_shape: BINDING_EVIDENCE_SHAPE,
-    write_requires: `--write --wordset=post-fix --base=http://localhost:<port> --binding-evidence=<json> --confirm=${WRITE_CONFIRM_TOKEN}`,
+    write_requires: `--write --wordset=post-fix --base=http://localhost:<port> --binding-evidence=<json> --confirm=${WRITE_CONFIRM_PHRASE}`,
   }
   return out
 }
@@ -362,7 +363,7 @@ function rowCountSql() {
 
 // ───────────────────────────── 쓰기 모드 ─────────────────────────────
 async function writeMode(args) {
-  if (args.confirm !== WRITE_CONFIRM_TOKEN) throw Error('ConfirmTokenMismatch')
+  if (args.confirm !== WRITE_CONFIRM_PHRASE) throw Error('ConfirmTokenMismatch')
   if (!['pre-fix', 'post-fix'].includes(args.wordset)) throw Error('WordsetExpectationRequired')
   if (args.wordset === 'pre-fix' && !args.allowPreFix) throw Error('PreFixWordsetRefused')
   if (!args.base || !/^http:\/\/localhost:\d+$/.test(args.base)) throw Error('LocalBaseUrlRequired')
