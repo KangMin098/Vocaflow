@@ -3,6 +3,7 @@
 //   호출자(ComicReader)는 고정 문구만 그리지만 서버 액션 반환값은 네트워크 응답에 그대로 실린다 — humanDbError 규칙으로 걸러 보낸다.
 //   원문은 로그(console.error)에만 남고, 실패 사실(ok:false)은 삼키지 않는다.
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import type { MockInstance } from 'vitest'
 
 let insertError: { code: string; message: string } | null = null
 
@@ -21,7 +22,7 @@ import { addWordToVault } from '../add-word'
 const INPUT = { word: 'Harbor', meaning: '항구', pronunciation: null, pos: 'n.', cefrLevel: 'B1', exampleSentence: null, textId: 't-1' }
 
 describe('addWordToVault — 오류 응답', () => {
-  let errorSpy: ReturnType<typeof vi.spyOn>
+  let errorSpy: MockInstance<Parameters<typeof console.error>, void>
   beforeEach(() => {
     errorSpy = vi.spyOn(console, 'error').mockImplementation(() => {})
   })
