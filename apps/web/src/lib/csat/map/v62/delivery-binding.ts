@@ -8,6 +8,7 @@
 //   A 의 PLAN 근거가 사라진다. 그래서:
 //   · deliveryId 가 없으면 결속하지 않는다 — 납품이 있으면 'no_provenance'(기록 보존 · 나중에 명시 id 로 복구), 없으면 'no_delivery'.
 //   · deliveryId 가 있으면 서버가 다시 확인한다: 본인 납품 · 같은 산출물 종류 · 같은 문항 · Workspace active. 어긋나면 'invalid_delivery'.
+//     확인 자체를 못 하면(납품 · Workspace 조회 오류) 'error' — 무효 판정이 아니라 「확인 불가」이며 화면의 다시 연결하기로 같은 납품에 다시 시도한다.
 //   · 시도 모양(activity · phase · 도움)과 납품 역할이 맞지 않으면 결속하지 않는다('role_mismatch') — 잘못된 역할로 영구 결속되지 않게.
 //     (DB 는 맞지 않는 결속도 비근거로 「기록」한다 — 앱은 그 전에 멈춰 올바른 납품으로 복구할 길을 남긴다)
 //   · 같은 제출 재전송(요청 키)은 처음 결속을 그대로 돌려준다(멱등).
@@ -92,7 +93,9 @@ export async function bindDeliveryAttempt(
   const delivery = (d.data as { id: string; role: string; workspace_id: string; artifact_kind: string; artifact_ref: string }[] | null)?.[0]
   if (!delivery || delivery.artifact_kind !== kind || delivery.artifact_ref !== input.itemRef) return { status: 'invalid_delivery' }
   const w = await learner.from('learner_workspace').select('id').eq('id', delivery.workspace_id).eq('user_id', input.userId).eq('status', 'active').limit(1)
-  if (w.error || ((w.data as unknown[] | null) ?? []).length !== 1) return { status: 'invalid_delivery' }
+  // Workspace 조회 실패는 「무효한 납품」이 아니라 「확인 불가」 — 납품 조회(위)와 같은 error 로 돌려줘 화면의 다시 연결하기가 같은 납품으로 다시 시도한다
+  if (w.error) return { status: MISSING.has(codeOf(w.error) ?? '') ? 'not_installed' : 'error', deliveryId: delivery.id }
+  if (((w.data as unknown[] | null) ?? []).length !== 1) return { status: 'invalid_delivery' }
 
   const a = await learner.from('learning_task_attempts').select('id, activity, phase, help_level')
     .eq('user_id', input.userId).eq('item_ref', input.itemRef).eq('client_mutation_id', input.clientMutationId).limit(2)
