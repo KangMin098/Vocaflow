@@ -34,9 +34,13 @@ const SCRIPT = join(ROOT, 'scripts', 'audit', 'learner-linkgraph.mjs')
  *                     테스트가 알고 있어야 한다. 없애든 링크를 달든, 그때 이 목록도 줄인다.)
  * · `/join/[code]` — 교사가 QR·초대 링크로 **밖에서** 들여보내는 화면. 앱 안에 링크가 없는 것이
  *                    정상이다(`lib/teacher/invite-link.ts` 가 주소를 만들어 교사에게 준다).
+ * · `/csat/listening` — 듣기 근거 추적 도구(T-0157 · I5·I8). 로컬 픽스처 두 문항(2023 수능 7 · 10번)뿐이고 원음 없음 ·
+ *                    선지 층 BLOCKED_EVIDENCE · 「서버·DB 연동 미검증」(docs/ROUTES.md · docs/csat-listening/READINESS.md).
+ *                    만들 때(43e9477c6)부터 기출 홈 · 레일에 진입 링크를 단 적이 없고, 학습자 매니페스트(section 연습과 세션)로
+ *                    `/sitemap` 에만 있다. 실자료(선지 · 원음 · DB 적재)가 생겨 홈에 걸 때 이 목록에서 뺀다 — 그 전엔 홈에서 팔지 않는다.
  * (`/csat/practice/[slug]` 는 2026-10-09 E11 에서 기출 문항 확인 과제 아래 진입 링크를 달아 목록에서 뺐다.)
  */
-const ALLOWED_ORPHAN_PAGES = ['/join/[code]']
+const ALLOWED_ORPHAN_PAGES = ['/csat/listening', '/join/[code]']
 
 /**
  * 앱이 부르지 않는 것이 정상인 API — 손으로/외부에서 부른다.
