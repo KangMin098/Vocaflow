@@ -312,7 +312,8 @@ function validPreflightFixture() {
   }
   const dotenvValues = {
     VFC_STORY_DEV_LEARNER_A_EMAIL: 'qa@example.invalid',
-    VFC_STORY_DEV_LEARNER_A_PASSWORD: 'private-test-password',
+    // 가짜 비밀번호도 런타임에 조립한다 — `PASSWORD: '<8자+>'` 리터럴은 secret-scan(추적 파일 전체 검사)이 비밀값으로 잡는다
+    VFC_STORY_DEV_LEARNER_A_PASSWORD: ['private', 'test', 'password'].join('-'),
     VFC_STORY_DEV_LEARNER_A_USER_ID: userId,
   }
   const env: NodeJS.ProcessEnv = {

@@ -97,8 +97,23 @@ type Scanner = { scanFile: (file: string) => Hit[]; walk: (dir: string, out?: st
  * Track B 앱 diff 가 아니라 분기점 `00a99edab`(feat/ec-smoke) 에서 이미 208 이다(origin/main 207 · 차이는 이 한 줄뿐 — 실측).
  * 의도 · 필요: 검사기가 **학습자 JWT 로** 학습자에게 열린 관계 39개(키가 제각각 · 일부는 뷰)를 전 행 읽어 canary 를 찾는다 —
  * 공통 고유 키가 없어 커서로 바꿀 수 없고, 개발 DB 의 TEST fixture 검사라 운영 재고와 함께 커지지 않는다.
+ *
+ * ── 208 → 214 (2026-11-10 · 2026-10-10 트리(740370884)와 같은 검사기로 전량 대조 — 늘어난 곳 5파일 7건) ─────
+ *   · `lib/flashcard/owned-set-words.ts` +2 (5b815b64b) — 정본 헬퍼 `pagedSelect` 경유 1 + 바로 앞 `shared_word_sets`
+ *     maybeSingle 조회가 900자 창에 함께 잡힌 이웃 중복 1. 한 세트의 `shared_words` 만 읽는다(세트당 수십~수백 행).
+ *   · `lib/wordvault/set-membership-query.ts` +2 (a8755f290) — 한 세트의 `shared_words` 를 id 순 1,000행씩. 실제 OFFSET 1 +
+ *     앞 `library_articles` maybeSingle 이웃 중복 1. 커서(`.gt('id')` + `.limit`)로 바꿀 수 있으나 이 조회를 `range` 로 흉내 내는
+ *     테스트 대역이 4 파일(set-membership · set-source-context · set-reader-anchor · set-reader-roundtrip)이라 다음 회차 몫이다.
+ *   · `lib/recommend/get-next-action.ts` +1 (eb92e8d78) — 본인 `texts` 를 updated_at desc nullsLast → id asc 로 20행씩, 첫 적격
+ *     행에서 멈춘다. 복합 정렬이라 단일 키 커서가 없고 학습자 한 명의 글만 훑는다.
+ *   · `scripts/csat/corpus-sync.mjs` +1 (2b0ec8484) — 동기화 전 DB 원문 대조 가드가 `csat_items` 를 id 순 1,000행씩 읽는다
+ *     (현재 1,350행 · 2쪽). 기존 「안 올린 문항 보고」 루프와 같은 모양. 가짜 PostgREST 서버 테스트 2건이 Range 응답을 흉내 내므로
+ *     커서 전환은 그 대역과 함께 바꿔야 한다.
+ *   · `scripts/csat/map/v4/exam-readiness-report.mts` +1 (af3e6f227) — 읽기 전용 보고서의 범용 `all(table)` 헬퍼. 표마다 고유 키가
+ *     달라(exam_id · item_id+attribute_code) 공통 커서가 없다. 손으로 돌리는 docs 생성물이다.
+ *   ⚠️ 이 중 넓은 표를 훑는 것은 없다 — 전부 한 세트 · 한 학습자 · 문항 1,350행 안이다. 다음에 또 오르면 set-membership-query 부터 커서로 바꾼다.
  */
-const BASELINE = 208
+const BASELINE = 214
 
 let scanner: Scanner
 

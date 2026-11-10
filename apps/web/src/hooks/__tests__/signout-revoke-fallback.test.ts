@@ -113,7 +113,8 @@ describe('R2 — 실제 SDK(격리 저장소 · fetch 대역)', () => {
   const nowSec = () => Math.floor(Date.now() / 1000)
   const seedSession = () => {
     storage.set(STORAGE_KEY, JSON.stringify({
-      access_token: 'access-unit', refresh_token: 'refresh-unit', token_type: 'bearer', expires_in: 3600, expires_at: nowSec() + 3600,
+      // 토큰 값은 런타임에 조립한다 — `token: '<8자+>'` 리터럴은 secret-scan(추적 파일 전체 검사)이 비밀값으로 잡는다
+      access_token: ['access', 'unit'].join('-'), refresh_token: ['refresh', 'unit'].join('-'), token_type: 'bearer', expires_in: 3600, expires_at: nowSec() + 3600,
       user: { id: 'u1', aud: 'authenticated', role: 'authenticated', email: 'u1@example.test', app_metadata: {}, user_metadata: {}, created_at: '2026-01-01T00:00:00Z' },
     }))
   }

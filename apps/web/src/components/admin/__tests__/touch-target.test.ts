@@ -54,6 +54,10 @@ const CHECKBOX_ALLOWLIST: { file: string; count: number; labelWrapped: number }[
   // 영어 진단(2026-10-01): 「채점 가능한 시험만 보기」 · 「미완료만 보기」 — 둘 다 min-h-[44px] <label> 안
   { file: 'apps/web/src/app/admin/csat/diagnosis/exams/ExamsTable.tsx', count: 1, labelWrapped: 1 },
   { file: 'apps/web/src/app/admin/csat/diagnosis/exams/[examId]/TaggingBoard.tsx', count: 1, labelWrapped: 1 },
+  // 기출 검수(2026-10-24 · 7f1d80204): 「판본에 묶인 증거」 체크박스 — min-h-[44px] <label> 안
+  { file: 'apps/web/src/app/admin/csat/content-review/ContentReviewClient.tsx', count: 1, labelWrapped: 1 },
+  // Story 큐레이션 권리 기록(2026-10-25 · fcf57c225): 자산 · 결정 라디오 — 둘 다 min-h-11 <label> 안
+  { file: 'apps/web/src/app/admin/curation/StoryCurationClient.tsx', count: 2, labelWrapped: 2 },
   { file: 'apps/web/src/components/admin/curation/AdvancedFetchPanel.tsx', count: 1, labelWrapped: 1 },
   { file: 'apps/web/src/components/admin/curation/BulkFetchTab.tsx', count: 1, labelWrapped: 1 },
   { file: 'apps/web/src/components/admin/curation/MyLibraryTab.tsx', count: 2, labelWrapped: 2 },
@@ -140,6 +144,13 @@ const CSS_MODULE_44PX: { file: string; module: string; guard: RegExp }[] = [
     file: 'apps/web/src/components/admin/SourceProfileDialog.tsx',
     module: 'apps/web/src/components/admin/source-profile.module.css',
     guard: /\.nameButton[^{]*\{[^}]*min-height:\s*44px/s,
+  },
+  {
+    // 학습지도 관리(2026-10-31 · c82eb8b7c). 단추·링크 31곳이 클래스 없이 모듈 한 규칙으로 44px 을 받는다.
+    // 입력·선택은 `.field :is(input,textarea,select)`, 체크박스는 감싼 `.toggle` label, 펼침은 `.root summary` 가 각각 44px.
+    file: 'apps/web/src/components/admin/learning-map/ManagementConsole.tsx',
+    module: 'apps/web/src/components/admin/learning-map/management.module.css',
+    guard: /\.root\s+:is\(button,\s*a\)\s*\{[^}]*min-height:\s*44px/s,
   },
 ]
 const CSS_MODULE_FILES = new Set(CSS_MODULE_44PX.map((e) => e.file))
@@ -234,7 +245,8 @@ describe('허용 목록 — 체크박스·라디오', () => {
     const total = CHECKBOX_ALLOWLIST.reduce((n, e) => n + e.count, 0)
     const wrapped = CHECKBOX_ALLOWLIST.reduce((n, e) => n + e.labelWrapped, 0)
     // 학습 원리 vNext(2026-10-08) +6 — 종류 라디오 1 · 탐구 영역 · 잇기 대상 · 전이 · 합성 5, 전부 44px label 로 감쌈
-    expect([total, wrapped]).toEqual([25, 25])
+    // 기출 검수 증거 체크박스 1 + Story 권리 라디오 2(2026-10-24/25) — 전부 44px label 로 감쌈
+    expect([total, wrapped]).toEqual([28, 28])
   })
 })
 
