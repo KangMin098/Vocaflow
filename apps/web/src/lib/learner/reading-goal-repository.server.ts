@@ -108,10 +108,14 @@ async function verify(deps: ReadingGoalRepositoryDeps, expectedOwnerId: string):
   return { kind: 'ok', client, userId: user.id }
 }
 
-/** RPC 한 번 — 오류 · 예외는 null(전송 불확실) */
-async function rpcOnce(client: ReadingGoalClient, fn: string, args?: Record<string, unknown>): Promise<{ data: unknown } | null> {
+/**
+ * RPC 한 번 — 오류 · 예외는 null(전송 불확실).
+ * 호출부가 `client.rpc('<리터럴>', …)` 를 직접 적고 여기엔 실행 함수만 넘긴다 — 이름을 변수로 넘기면
+ * 권한 감사(rpc-call-sites.test.ts)가 그 RPC 를 「미사용」으로 오분류한다.
+ */
+async function rpcOnce(run: () => PromiseLike<unknown>): Promise<{ data: unknown } | null> {
   try {
-    const r = await (args === undefined ? client.rpc(fn) : client.rpc(fn, args))
+    const r = await run()
     if (!isObj(r) || r.error) return null
     return { data: r.data }
   } catch {
@@ -194,7 +198,7 @@ export function createReadingGoalRepository(deps: ReadingGoalRepositoryDeps = DE
       const v = await verify(deps, expectedOwnerId)
       if (v.kind === 'signed_out') return { state: 'signed_out' }
       if (v.kind === 'error') return { state: 'unavailable' }
-      const r = await rpcOnce(v.client, 'reading_goal_load')
+      const r = await rpcOnce(() => v.client.rpc('reading_goal_load'))
       return r ? parseLoad(r.data, v.userId) : { state: 'unavailable' }
     },
 
@@ -203,14 +207,14 @@ export function createReadingGoalRepository(deps: ReadingGoalRepositoryDeps = DE
       const v = await verify(deps, expectedOwnerId)
       if (v.kind === 'signed_out') return { status: 'signed_out' }
       if (v.kind === 'error') return { status: 'unconfirmed' }
-      const r = await rpcOnce(v.client, 'reading_goal_append', {
+      const r = await rpcOnce(() => v.client.rpc('reading_goal_append', {
         p_request_key: req.requestKey,
         p_action: req.action,
         p_goal_id: req.goalId,
         p_expected_previous_revision: req.expectedPreviousRevision,
         p_template_id: req.templateId,
         p_template_version: req.templateVersion,
-      })
+      }))
       return r ? parseAppend(r.data, req, v.userId) : { status: 'unconfirmed' }
     },
 
@@ -219,7 +223,7 @@ export function createReadingGoalRepository(deps: ReadingGoalRepositoryDeps = DE
       const v = await verify(deps, expectedOwnerId)
       if (v.kind === 'signed_out') return { status: 'signed_out' }
       if (v.kind === 'error') return { status: 'unavailable' }
-      const r = await rpcOnce(v.client, 'reading_goal_status_by_request_key', { p_request_key: requestKey })
+      const r = await rpcOnce(() => v.client.rpc('reading_goal_status_by_request_key', { p_request_key: requestKey }))
       return r ? parseKeyStatus(r.data, requestKey, v.userId) : { status: 'unavailable' }
     },
   }

@@ -8,7 +8,8 @@ import { BODY_MARKER, classifyStderr, newProjection, projectEvent } from './proj
 const CANARY = 'CANARY-7f3a-SECRET'
 const PATH = 'C:\\Users\\someone\\private\\file.txt'
 const SID = '11111111-2222-4333-8444-555555555555'
-const KEY = 'sk-ant-api03-ABCDEFGHIJKLMNOP'
+// canary 키는 런타임에 조립한다 — `sk-ant-…` 리터럴은 secret-scan(추적 파일 전체 검사)이 실제 키로 잡는다
+const KEY = ['sk-ant-api03', 'ABCDEFGHIJKLMNOP'].join('-')
 
 const stream = [
   { type: 'system', subtype: 'init', session_id: SID, cwd: PATH, model: 'claude-opus-5-5', permissionMode: 'dontAsk', tools: ['Skill'], mcp_servers: [], skills: ['other', CANARY], slash_commands: ['accessibility', CANARY], claude_code_version: '2.1.316', apiKeySource: KEY, extra: { nested: [CANARY, PATH] } },

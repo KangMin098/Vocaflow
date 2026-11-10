@@ -119,7 +119,14 @@ type Scanner = {
 // 같은 수정 검사기로 origin/main 150, 통합본 151을 전량 대조했다. 새 1건은 TCP의
 // 이미 수확된 claim 종료 CAS다(호출당 최대 10편, 편당 1.2초 간격). 나머지는 기존 쓰기다.
 // 재검출 19건과 오탐 제외 12건을 모두 읽었으며 실제 바깥 루프를 40줄 밖에서도 유지한다.
-const BASELINE = 151
+// 151 → 154 (2026-11-10 · 기준 d591b8ab4 트리와 같은 검사기로 전량 대조 — 늘어난 곳은 한 파일뿐):
+//   +3  apps/web/src/lib/srs/flush-actions.ts (c972acb60 · 2026-11-09) — 카드마다 vocabularies update → 그 카드의
+//       learning_records insert, 기록 insert 실패 시 되돌리기 update. 예전처럼 카드 update 를 전부 돌린 뒤 기록을 한 번에
+//       insert 하면 중간 실패 때 앞선 카드가 「update 만 되고 기록 없음」이 돼 재전송에서 멱등 가드를 못 거쳐 D/S 가 두 번
+//       움직였다(flush-partial-failure.test.ts). 서버 트랜잭션(RPC) 없이는 카드 단위 묶음이 원자성에 가장 가깝다.
+//       대상은 한 번의 flush 큐(세션 ≤50장)이고 학습자가 평가한 만큼만 돈다 — 09-05/09-06 폭주 경로(수만 행 × 초당 100+)가 아니다.
+//       RPC 로 묶으려면 DB 함수가 필요해 이 회차(DB 변경 없음)에서는 예산만 옮긴다.
+const BASELINE = 154
 
 let scanner: Scanner
 

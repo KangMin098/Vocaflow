@@ -88,8 +88,11 @@ function mockPageDeps() {
 async function chooserProps(queue: unknown) {
   queueRef.current = queue
   mockPageDeps()
-  const mod = (await import(/* @vite-ignore */ PAGE_SRC)) as { default: () => Promise<{ props: { children: { props: Record<string, unknown> } } }> }
-  const el = await mod.default()
+  const mod = (await import(/* @vite-ignore */ PAGE_SRC)) as {
+    default: (props: { searchParams?: Record<string, string | string[] | undefined> }) => Promise<{ props: { children: { props: Record<string, unknown> } } }>
+  }
+  // App Router 페이지는 항상 props 객체를 받는다(T-0508 뒤 searchParams 를 구조분해 — d57e4c30d 가 `= {}` 기본값을 뺐다). 빈 객체가 실제 호출 모양이다.
+  const el = await mod.default({})
   return el.props.children.props
 }
 
