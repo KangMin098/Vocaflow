@@ -18,17 +18,29 @@
 import { createClient, type SupabaseClient } from '@supabase/supabase-js'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 
+import { allowMutatingSharedDbTests } from '@/test/shared-db-test-policy'
+
 const SUPABASE_URL = process.env.NEXT_PUBLIC_SUPABASE_URL
 const ANON_KEY = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
 const SERVICE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY
 
-const TEST_EMAIL = 'runtime-test-0705@vocaflow.dev'
-const TEST_PASSWORD = process.env.PLAYWRIGHT_RUNTIME_PASSWORD ?? ''
+// 일반 학습자(role user · 어느 학급에도 속하지 않은 로그인 사용자) 자격 — 둘 중 하나. 비밀값은 process.env 에서만 읽고 어디에도 출력하지 않는다.
+//   ① 기존 검증 계정 runtime-test-0705 + PLAYWRIGHT_RUNTIME_PASSWORD
+//   ② AI-Control `bin/qa-withenv.mjs` 가 싣는 QA 학습자(H_EMAIL · H_PASSWORD) — ①의 비밀번호가 env 에 없을 때(2026-11-10 실측: 어느 env 로딩 경로에도 미설정)
+//   둘 다 없으면 skip(빈 비밀번호로 400 invalid_credentials 를 맞고 FAIL 하지 않는다).
+const LEARNER = process.env.PLAYWRIGHT_RUNTIME_PASSWORD
+  ? { email: 'runtime-test-0705@vocaflow.dev', password: process.env.PLAYWRIGHT_RUNTIME_PASSWORD }
+  : process.env.H_EMAIL && process.env.H_PASSWORD
+    ? { email: process.env.H_EMAIL, password: process.env.H_PASSWORD }
+    : null
 
 /** 제품이 쓰지 않는데 열려 있던 테이블들. */
 const ORPHAN_TABLES = ['sw_players', 'sw_comments', 'st17_timetables'] as const
 
-const skip = !SUPABASE_URL || !ANON_KEY || !SERVICE_KEY
+// 자격 증명만으로는 실행하지 않는다(T-0244) — 이 파일은 시험 학급을 INSERT 하고 학습자를 RPC 로 가입시킨 뒤 DELETE 한다.
+// 공유 DB 를 쓰는 검사는 승인된 명시적 로컬 실행(RUN_MUTATING_DB_TESTS=1, CI 아님)에서만.
+//   skip 이면 client 생성 · 로그인 · INSERT/RPC/DELETE · 정리 모두 아래 describe 안(beforeAll/afterAll/it)이라 하나도 돌지 않는다
+const skip = !SUPABASE_URL || !ANON_KEY || !SERVICE_KEY || !LEARNER || !allowMutatingSharedDbTests(process.env)
 
 describe.skipIf(skip)('클라이언트에 열려 있으면 안 되는 표면 (실 DB)', () => {
   let anon: SupabaseClient
@@ -42,11 +54,12 @@ describe.skipIf(skip)('클라이언트에 열려 있으면 안 되는 표면 (�
     learner = createClient(SUPABASE_URL!, ANON_KEY!, { auth: { persistSession: false } })
 
     const { data, error } = await learner.auth.signInWithPassword({
-      email: TEST_EMAIL,
-      password: TEST_PASSWORD,
+      email: LEARNER!.email,
+      password: LEARNER!.password,
     })
-    if (error) throw new Error(`검증 계정 로그인 실패: ${error.message}`)
-    uid = data.user!.id
+    // 로그인 실패는 「권한이 막혔다」가 아니라 전제 실패다 — 원인(코드·문구)만 남기고 이메일·비밀값은 남기지 않는다
+    if (error || !data.user) throw new Error(`학습자 로그인 실패(전제): ${error?.message ?? 'no user'}`)
+    uid = data.user.id
   })
 
   afterAll(async () => {

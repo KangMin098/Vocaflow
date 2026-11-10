@@ -205,6 +205,7 @@ pnpm --filter web test:e2e         # 전체 e2e (smoke + 학습루프 + wordvaul
 - 검증 계정: `runtime-test-0705@vocaflow.dev` / 비밀번호는 `.env` 의 `PLAYWRIGHT_RUNTIME_PASSWORD` 참조(2026-09-19 교체 — 옛 값은 무효, design/DECISIONS DD-48) (vocab 10·활동 시드·진단 v11) — EchoMatch 텍스트 `89970bfa-…8317`
   - **stage S3**(2026-07-13 `reading_fluency_log` wpm~160 시드) → hub 처방 ④ **DCP 구문 연습 활성**(order/insert·`/practice/dcp`). CTP DCP 계열 런타임 검증 가능. 시드 되돌리려면 해당 계정 fluency 로그 3건 DELETE → S1 복귀.
 - 새 화면/모듈 런타임 검증을 했으면 그 시나리오를 04-ui-smoke 또는 새 spec 으로 **남겨서** 다음부터 자동 회귀되게 할 것
+- **vitest 안에서 실제 앱 CSS 를 입히는 테스트**(`T0513_CSS` · `T0468_CSS` · `T0458_CSS` · `T0464_CSS` · `APP_CSS` · `CLW_CSS`): 손으로 준 변수가 여전히 우선이고, 비어 있으면 `vitest.config.ts` 의 globalSetup(`src/test/app-css-global-setup.ts`)이 globals.css+토큰+Tailwind 를 한 번 구워 `.vitest-css/app.<입력 해시>.css`(gitignore) 에 캐시해 채운다(첫 실행 ≈10초, 이후 즉시 · 컴파일 실패는 경고만, 테스트는 전처럼 실패).
 - 마이크 실녹음 검증은 fake-mic 플래그 필요: `--use-fake-ui-for-media-stream --use-fake-device-for-media-stream`
 - ⚠️ **dev 서버는 워크스페이스에 1개만** — 멀티 세션이 각자 `next dev` 를 띄우면 `.next` 공유 오염으로 라우트가 무작위 404 (실측 2026-07-07). 이미 떠 있는 서버를 재사용하고, 오염 시 모든 서버 종료 → `.next` 삭제 → 1개만 재기동.
 - ⚠️ **`next build` 는 dev 서버가 뜬 채로 돌리지 말 것 — 돌려도 안전하게 만들어 두었다.** dev 는

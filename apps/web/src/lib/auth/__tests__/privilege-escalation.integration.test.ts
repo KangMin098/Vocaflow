@@ -14,14 +14,27 @@
 import { createClient, type SupabaseClient } from '@supabase/supabase-js'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 
+import { allowMutatingSharedDbTests } from '@/test/shared-db-test-policy'
+
 const SUPABASE_URL = process.env.NEXT_PUBLIC_SUPABASE_URL
 const ANON_KEY = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
 const SERVICE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY
 
-const TEST_EMAIL = 'runtime-test-0705@vocaflow.dev'
-const TEST_PASSWORD = process.env.PLAYWRIGHT_RUNTIME_PASSWORD ?? ''
+// 일반 학습자(role user · active) 자격 — 둘 중 하나. 비밀값은 process.env 에서만 읽고 어디에도 출력하지 않는다.
+//   ① 기존 검증 계정 runtime-test-0705 + PLAYWRIGHT_RUNTIME_PASSWORD
+//   ② AI-Control `bin/qa-withenv.mjs` 가 싣는 QA 학습자(H_EMAIL · H_PASSWORD) — ①의 비밀번호가 env 에 없을 때(2026-11-10 실측: 어느 env 로딩 경로에도 미설정)
+//   둘 다 없으면 skip(빈 비밀번호로 400 invalid_credentials 를 맞고 FAIL 하지 않는다).
+//   어느 계정이든 beforeAll 이 role=user 를 단언한다 — admin 이면 권한 상승 검사가 무의미하다.
+const LEARNER = process.env.PLAYWRIGHT_RUNTIME_PASSWORD
+  ? { email: 'runtime-test-0705@vocaflow.dev', password: process.env.PLAYWRIGHT_RUNTIME_PASSWORD }
+  : process.env.H_EMAIL && process.env.H_PASSWORD
+    ? { email: process.env.H_EMAIL, password: process.env.H_PASSWORD }
+    : null
 
-const skip = !SUPABASE_URL || !ANON_KEY || !SERVICE_KEY
+// 자격 증명만으로는 실행하지 않는다(T-0244) — 이 파일은 그 계정의 user_profiles 행을 실제로 고친다(status suspended · display_name 등,
+// afterAll 이 원복). 공유 DB 를 쓰는 검사는 승인된 명시적 로컬 실행(RUN_MUTATING_DB_TESTS=1, CI 아님)에서만.
+//   skip 이면 client 생성 · 로그인 · UPDATE · 원복 모두 아래 describe 안(beforeAll/afterAll/it)이라 하나도 돌지 않는다
+const skip = !SUPABASE_URL || !ANON_KEY || !SERVICE_KEY || !LEARNER || !allowMutatingSharedDbTests(process.env)
 
 describe.skipIf(skip)('user_profiles 권한 상승 차단 (실 DB)', () => {
   let learner: SupabaseClient
@@ -35,11 +48,12 @@ describe.skipIf(skip)('user_profiles 권한 상승 차단 (실 DB)', () => {
     learner = createClient(SUPABASE_URL!, ANON_KEY!, { auth: { persistSession: false } })
 
     const { data, error } = await learner.auth.signInWithPassword({
-      email: TEST_EMAIL,
-      password: TEST_PASSWORD,
+      email: LEARNER!.email,
+      password: LEARNER!.password,
     })
-    if (error) throw new Error(`검증 계정 로그인 실패: ${error.message}`)
-    uid = data.user!.id
+    // 로그인 실패는 「권한이 막혔다」가 아니라 전제 실패다 — 원인(코드·문구)만 남기고 이메일·비밀값은 남기지 않는다
+    if (error || !data.user) throw new Error(`학습자 로그인 실패(전제): ${error?.message ?? 'no user'}`)
+    uid = data.user.id
 
     const { data: row } = await svc
       .from('user_profiles')
