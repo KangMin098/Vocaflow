@@ -37,6 +37,7 @@ const base = {
   score,
   durationMs: 1234,
   expectedUserId: 'u1',
+  totalSentences: 3,
 }
 
 describe('measureTranscript — 비율 입력 = 표시 문자열', () => {
@@ -125,7 +126,7 @@ describe('gateAfterStop — 계정 · 자료 변경 시 저장 0', () => {
 })
 
 describe('scoredOutcome — 저장 payload 는 기존과 같다', () => {
-  it('기존 saveEchoAttempt 인자 모양 · 값 그대로(transcript 는 싣지 않는다)', () => {
+  it('기존 saveEchoAttempt 인자 모양 · 값 그대로 + 문장 수(transcript 는 싣지 않는다)', () => {
     const o = scoredOutcome({ ...base, prevAttempts: 2, measured: measureTranscript(TARGET, recog({ transcript: 'the cat' })) })
     expect(o.attemptNumber).toBe(3)
     expect(o.save).toStrictEqual({
@@ -136,6 +137,7 @@ describe('scoredOutcome — 저장 payload 는 기존과 같다', () => {
       score,
       durationMs: 1234,
       expectedUserId: 'u1',
+      totalSentences: 3,
     })
     expect(JSON.stringify(o.save)).not.toContain('the cat')
   })

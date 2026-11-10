@@ -112,6 +112,8 @@ export interface EchoSavePayload {
   score: ComparisonScore
   durationMs: number
   expectedUserId: string
+  /** 이 텍스트의 문장 수 — 마지막 문장까지 점수가 나오면 세션을 즉시 닫는 기준(save-attempt.ts). */
+  totalSentences: number
 }
 
 /** ok 인 시도의 결과 — 화면 스냅숏과 기존 저장 payload(모양 · 값 그대로). */
@@ -126,6 +128,7 @@ export function scoredOutcome(input: {
   score: ComparisonScore
   durationMs: number
   expectedUserId: string
+  totalSentences: number
 }): { heard: HeardSnapshot; save: EchoSavePayload; attemptNumber: number } {
   const attemptNumber = input.prevAttempts + 1
   return {
@@ -139,6 +142,7 @@ export function scoredOutcome(input: {
       score: input.score,
       durationMs: input.durationMs,
       expectedUserId: input.expectedUserId,
+      totalSentences: input.totalSentences,
     },
   }
 }
