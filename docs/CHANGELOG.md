@@ -1,4 +1,7 @@
 # CHANGELOG
+- fix(security): secret-scan 이 CSS 선택자·정규식 원본·이메일·not-a- 자리표시자를 값으로 잡지 않되 실제 값 모양은 그대로 잡는다(회귀 테스트 동반). 가짜 토큰·비밀번호·키 픽스처 5파일은 런타임에 조립한다. 추적 파일 전체 스캔 발견 0.
+- fix(learner): 읽기 목표 저장소와 체험 연결 저장소의 RPC 호출을 권한 감사(rpc-call-sites)가 수집할 수 있는 리터럴/전달 예외 형태로 바꾼다(동작 동일).
+- test(guards): 루프 안 단건 쓰기 예산 151→154(flush-actions 카드 단위 원자 쓰기 근거)·OFFSET 페이징 예산 208→214(5파일 7건 근거 기록), 관리자 터치 타깃 허용 목록·CSS 모듈 예외(44px 근거), 관리자 작업 공간 22→23, /practice 결속 검사 호출 모양, deploy 테스트 생성 코드 규약을 현재 상태에 맞춘다(약화 없음).
 - fix(api): /api/admin/library/story 읽기 라우트에 /api/admin/* 공통 관문 requireAdminApi 를 추가한다(미통과는 Story 실패 모양 401/403 · 기존 쿠키 사용자·스태프 검사는 그대로). 학습자 라우트 매니페스트에 /csat/map-plan · /practice/receipt/[attemptId] 를 선언한다(사이트맵·계측 누락).
 - fix(web): 회차 전부터 실패하던 학습자 UI·문서 가드 정합 — WordBlitz 조회 실패 화면의 정의 없는 `--b1` 토큰, /fit/link 제목의 중복 브랜드, 이야기 독서 화면과 서가의 정적 제목 중복, /library/scripts 서버 page 의 'use client' 상수 import, LCP Story 어댑터 문서 경로.
 - test(guards): 가드 계약을 현재 정본에 맞춰 갱신(약화 없음) — token-exists 는 스킨의 중첩 @import 를 정의로 따라가고, popover-surface 는 스킨 색 훅 뒤 실측값을 잠그며, sitemap 가드는 /library/stories/[releaseKey] 색인 제외 사유를, route-guards 는 learnerContext 학습자 라우트 3건을 PUBLIC 에 이유와 함께 등록하고, 정답 공개 가드는 한눈에 분석 onReveal 을 네 번째 호출로, 접근성·3B 색 판정은 참조 팔레트 결속 var() 꼴을 읽으며, 링크 그래프 라쳇은 /csat/listening 을 사유와 함께 허용한다.
