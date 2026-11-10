@@ -80,7 +80,17 @@ function definedNames(): Set<string> {
   // Globals imports the active skins too. Ignoring them made --canvas a false positive.
   const skinImports = [...globals.matchAll(/@import\s+['"]@vocaflow\/design-tokens\/([^'"]+)['"]/g)]
     .map((m) => join(dirname(TOKENS), m[1]))
-  const css = [...new Set([TOKENS, GLOBALS, ...skinImports])].map((p) => stripComments(readFileSync(p, 'utf8'))).join('\n')
+  // A skin may import a sibling sheet (`csat-app.css` → `./csat-reference.css`, 2026-10-30 3B 실측 팔레트).
+  // Next 의 postcss-import 가 그 중첩 import 도 실제로 싣는다 — 여기서도 따라가야 `--csat-ref-*` 가 거짓 양성이 되지 않는다.
+  const files: string[] = []
+  const visit = (p: string) => {
+    if (files.includes(p)) return
+    files.push(p)
+    const raw = stripComments(readFileSync(p, 'utf8'))
+    for (const m of raw.matchAll(/@import\s+['"](\.\.?\/[^'"]+\.css)['"]/g)) visit(resolve(dirname(p), m[1]))
+  }
+  for (const p of [TOKENS, GLOBALS, ...skinImports]) visit(p)
+  const css = files.map((p) => stripComments(readFileSync(p, 'utf8'))).join('\n')
   const set = new Set<string>()
   for (const m of css.matchAll(/(--[a-zA-Z0-9-]+)\s*:/g)) set.add(m[1])
   return set
@@ -92,6 +102,8 @@ const DEFINED = definedNames()
 describe('CSS 변수 — 부르는 이름이 실제로 정의돼 있다', () => {
   it('실제로 import한 스킨의 변수도 정의로 인정한다', () => {
     expect(DEFINED.has('--canvas')).toBe(true)
+    // 스킨이 형제 시트를 중첩 import 한 것도 정의다(csat-app.css → csat-reference.css).
+    expect(DEFINED.has('--csat-ref-elevation-low')).toBe(true)
   })
   it('정의 목록을 실제로 읽었다', () => {
     // 0 이면 파일 경로가 틀린 것이다 — 그 상태로는 아래 검사가 전부 거짓 실패한다.

@@ -11,7 +11,7 @@ import { TrialLinkConsent } from '@/components/textfit/TrialLinkConsent'
 import { TRIAL_LINK_PUBLIC_ENABLED } from '@/lib/textfit/trial-link-contract'
 
 export const metadata: Metadata = {
-  title: '체험 기록 연결 · Vocaflow',
+  title: '체험 기록 연결',
   robots: { index: false, follow: false },
 }
 

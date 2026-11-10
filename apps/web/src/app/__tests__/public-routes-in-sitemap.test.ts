@@ -36,6 +36,12 @@ const NOT_INDEXED: ReadonlyArray<{ prefix: string; why: string }> = [
       '초대가 초대가 아니게 된다(페이지가 robots:{index:false} 를 낸다)',
   },
   { prefix: '/library/textbooks/', why: '교재 계단은 학습자 진도용 화면 (카탈로그가 아니다)' },
+  {
+    prefix: '/library/stories/',
+    why:
+      '이야기 판본 독서 화면(LCP Story S5 · docs/LCP_STORY.md §12) — 미들웨어는 /library 를 공개 접두사로 통과시키지만 loader 가 ' +
+      '쿠키 세션을 직접 확인한 뒤에만 본문 · 목차를 싣고, 페이지가 robots:{index:false} 를 낸다. 색인 입구는 서가 /library/stories 다',
+  },
   { prefix: '/text/', why: '내가 넣은 개인 본문 — 보호 경로' },
   {
     prefix: '/admin',

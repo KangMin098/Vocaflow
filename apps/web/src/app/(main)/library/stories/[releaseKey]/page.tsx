@@ -24,7 +24,7 @@ import { createClient } from '@/lib/supabase/server'
 export const dynamic = 'force-dynamic'
 
 export const metadata = {
-  title: 'Stories',
+  title: '이야기 읽기',
   robots: { index: false },
 }
 
