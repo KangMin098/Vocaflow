@@ -119,6 +119,12 @@ export interface PublishedVocabSet {
    * "대상 수준" 을 말할 수 있게 하는 유일한 근거다 — 학령 계단이 없다고 수준이 없는 게 아니다.
    */
   level: { median: number; min: number; max: number; measured: number } | null
+  /**
+   * **내** vocabularies 중 이 세트 출처(`shared_set_id`)로 담긴 수 — 세트 조회와 같은 왕복의 역임베드(`vocabularies(count)`)라
+   * RLS 가 본인 행만 센다(비로그인 0). 구독 중인데 0 이면 담기 부분 성공(구독 행만 남고 단어 적재 실패) 후보다 —
+   * 판정은 `import-pending.ts`. **null · 생략은 못 셌다**(임베드 없는 fallback 조회 · 공용 서가 밖의 세트 승격) — 후보로 삼지 않는다.
+   */
+  ownedCount?: number | null
 }
 
 export interface SamplePreviewWord {
@@ -185,6 +191,8 @@ interface SharedSetRow {
   ladder_step?: number | null
   /** `shared_words(count)` 임베드 집계 — enrichSets 주석 참조. 조인이 비면 null. */
   shared_words?: { count: number }[] | null
+  /** `vocabularies(count)` 역임베드 — 본인 행만(RLS). fallback 조회에는 없다. */
+  vocabularies?: { count: number }[] | null
 }
 
 export async function fetchPublishedSets(
@@ -195,7 +203,7 @@ export async function fetchPublishedSets(
   const { data, error } = await sb
     .from('shared_word_sets')
     .select(
-      'id, title, description, category, cefr_level, cover_emoji, sort_order, word_count, subscriber_count, created_at, category_id, additional_category_ids, curation_query, cover_image_url, cover_image_meta, brand_fingerprint, ladder_step, slug, version, shared_words(count)',
+      'id, title, description, category, cefr_level, cover_emoji, sort_order, word_count, subscriber_count, created_at, category_id, additional_category_ids, curation_query, cover_image_url, cover_image_meta, brand_fingerprint, ladder_step, slug, version, shared_words(count), vocabularies(count)',
     )
     .eq('is_published', true)
     // 소스 종속 자동생성 세트는 공용 단어장 영역에 노출 X — 각 소스 컨텍스트에서만.
@@ -300,6 +308,7 @@ async function enrichSets(
     imprintCode: s.slug ? `VF-${s.slug}-v${s.version ?? 1}` : null,
     qa: s.curation_query?.qa ?? null,
     level: s.curation_query?.level ?? null,
+    ownedCount: typeof s.vocabularies?.[0]?.count === 'number' ? s.vocabularies[0].count : null,
     }
   })
 }
