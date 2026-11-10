@@ -1,4 +1,5 @@
 # CHANGELOG
+- fix(echo): EchoMatch 세션 마감이 화면 이동 중 끊기던 결함(2026-11-10 실환경 J06 실측 — ended_at null · 완료 0) — 시도 INSERT 마다 집계를 그 자리에서 기록하고(select 없음 · 멱등) 마지막 문장이면 ended_at 즉시, 떠날 때는 keepalive 클라이언트로 사전 조회 없는 PATCH 1회(pagehide·cleanup 중복 방지). 실환경 러너 보정: J02 는 장 2 이상·미완료 도서만 고르고 없으면(enroll 허용 시) 공용 서가에서 담는다, J03 은 선반(VocabSetCarousel) 표지·담기 단추 기준으로 셀렉터 교정.
 - test(live): 실환경 수용 러너 추가 — `playwright.live.config.ts` 와 `tests/e2e-live/` 5파일 10테스트(J09-2 교사 UI · B01 J02 읽기/재진입 · J03 단어장/FSRS · J04 기사 연습/영수증 · J06 받아쓰기/EchoMatch 허용·거부). 게이트 env(B01_LIVE_RUN/J09_LIVE_RUN) 없으면 전부 skip, 합성 개발 계정 실제 /login, service_role 미사용, 단계별 1440 스크린샷·evidence.json 을 .vfc-runs/ 에 보존(승인된 범위만 1회 실행).
 - test(web): 실제 앱 CSS 가 필요한 vitest 6파일(인증 화면 4 · 확대 이미지 · 챕터 단어)이 환경 변수 없이도 돌도록 globalSetup 이 globals.css 를 postcss+tailwind 로 한 번 굽고 입력 해시 캐시(.vitest-css/)로 재사용한다(손으로 준 변수 우선 · 실패 시 경고만 · 단언 변경 없음).
 - test(db): 실DB 통합 테스트 6파일이 학습자 자격을 PLAYWRIGHT_RUNTIME_PASSWORD → qa-withenv 의 QA 학습자(H) → 없으면 skip 순으로 받고 로그인 실패를 전제 실패로 가른다(비밀값 미출력). 공용 DB 에 쓰는 5파일에 T-0244 승인 게이트(RUN_MUTATING_DB_TESTS)를 AND 하고 정책 정적 검사에 등록한다. 떠도는 .mts 검사는 git 추적 파일만 본다.
