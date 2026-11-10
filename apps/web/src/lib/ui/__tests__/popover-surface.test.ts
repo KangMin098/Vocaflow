@@ -35,9 +35,10 @@ describe('팝오버 껍데기', () => {
   })
 
   it('두 벌의 값은 참조 실측과 같다(모서리 10 · 16)', () => {
+    // 2a3bb663e 가 학습자 PC 스킨의 색 훅(`vf-popover-menu` · `vf-popover-card`)을 맨 앞에 붙였다 — 실측값(10 · 16)은 그대로 잠근다.
     const kit = read('ui/tines-kit.ts')
-    expect(kit).toMatch(/POPOVER_MENU = 'rounded-\[10px\]/)
-    expect(kit).toMatch(/'rounded-\[16px\]/)
+    expect(kit).toMatch(/POPOVER_MENU = '(?:vf-popover-menu )?rounded-\[10px\]/)
+    expect(kit).toMatch(/POPOVER_CARD =\s*'(?:vf-popover-card )?rounded-\[16px\]/)
   })
 })
 
