@@ -47,6 +47,8 @@ interface Props {
   /** v06.35 — 이 책으로 만든 컴포저 단어장 (해금·재등장 등). Tier 2 자리를 채운다 */
   composerSets?: BookComposerSet[];
   subscribedIds: string[];
+  /** 서버가 가려낸 챕터 세트 담기 부분 성공(구독 행은 있는데 단어 미적재) — BookDetailClient 가 「다시 담기」로 보인다 */
+  importPendingIds?: string[];
   isLoggedIn: boolean;
   /**
    * T-0408 — 서버가 이 계정의 학습 기록(이어 읽기 위치)을 읽지 못했다. 미등록이 아니다.
@@ -81,6 +83,7 @@ export function UserPreviewClient({
   chapterSets,
   composerSets = [],
   subscribedIds,
+  importPendingIds = [],
   isLoggedIn,
   resumeUnavailable = false,
   resumeTextId = null,
@@ -148,6 +151,7 @@ export function UserPreviewClient({
           chapterSets={chapterSets}
           composerSets={composerSets}
           subscribedIds={subscribedIds}
+          importPendingIds={importPendingIds}
           isLoggedIn={isLoggedIn}
         />
       )}

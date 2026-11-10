@@ -9,6 +9,7 @@ import { bookJsonLd } from '@/lib/seo/structured-data';
 import { getChapterContent, listChapters } from '@/lib/library/reader-queries';
 import { getResumeTarget, isResumeUnavailable } from '@/lib/library/resume-queries';
 import { fetchBookChapterSets, fetchBookComposerSets } from '@/lib/library/books/queries';
+import { fetchChapterImportPendingSetIds } from '@/lib/library/books/import-pending';
 import { fetchUserSubscriptions } from '@/lib/library/vocab/queries';
 import type { ChapterSet } from '@/components/library/books/BookDetailClient';
 import { UserPreviewClient } from './UserPreviewClient';
@@ -143,6 +144,16 @@ export default async function LibraryBookPreviewPage({
     ),
   ]);
 
+  // 챕터 세트 담기 부분 성공(구독 행만 남고 단어 미적재)을 새로고침 뒤에도 가려낸다 — 챕터 칩이 「구독 중」 대신 「다시 담기」를
+  //   보인다(books/import-pending.ts · deliver_chapter_vocab 가 1행 이상인데 이 세트 출처의 내 행이 0). 비로그인 · 후보 없음이면 요청 0.
+  const chapterImportPending = await fetchChapterImportPendingSetIds(
+    client,
+    user?.id ?? null,
+    b.id,
+    chapterSets,
+    subscribedSet,
+  );
+
   return (
     <div className="book-preview-reference catalog-detail-reference flex flex-col gap-4">
       {/*
@@ -188,6 +199,7 @@ export default async function LibraryBookPreviewPage({
         chapterSets={chapterSets}
         composerSets={composerSets}
         subscribedIds={Array.from(subscribedSet)}
+        importPendingIds={Array.from(chapterImportPending)}
         isLoggedIn={!!user}
         resumeUnavailable={resumeUnavailable}
         resumeTextId={resumeTextId}
