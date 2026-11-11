@@ -22,7 +22,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 
-import { expect, test, type BrowserContext, type Page, type Request } from '@playwright/test'
+import { expect, test, type Browser, type BrowserContext, type Page, type Request } from '@playwright/test'
 
 import { REPO_ROOT, VIEWPORT, guardWrites, isAnalyticsEvent, openLearnerContext, redact } from './b01-live-support'
 
@@ -91,6 +91,7 @@ function instrument(): void {
     recorder: { started: 0, chunks: 0, bytes: 0, mime: '' },
     plays: [] as Play[],
     speech: { voices: 0, englishVoices: 0, speakCalls: 0, starts: 0, ends: 0, errors: [] as string[] },
+    recog: { created: 0, starts: 0, results: 0, lastTranscript: '', errors: [] as string[], ends: 0 },
     recorders: [] as MediaRecorder[],
   }
   w.__b05 = state
@@ -166,6 +167,36 @@ function instrument(): void {
     }
   }
 
+  // 앱의 음성 인식(webkitSpeechRecognition) — 인스턴스에 관찰 리스너만 덧붙인다(앱 핸들러는 그대로 받는다).
+  const wr = window as unknown as Record<string, unknown>
+  for (const name of ['SpeechRecognition', 'webkitSpeechRecognition']) {
+    const Orig = wr[name] as (new () => EventTarget) | undefined
+    if (!Orig) continue
+    wr[name] = new Proxy(Orig, {
+      construct(target, args) {
+        const r = Reflect.construct(target, args) as EventTarget
+        state.recog.created += 1
+        r.addEventListener('start', () => {
+          state.recog.starts += 1
+        })
+        r.addEventListener('end', () => {
+          state.recog.ends += 1
+        })
+        r.addEventListener('error', (e) => {
+          state.recog.errors.push(String((e as unknown as { error?: string }).error))
+        })
+        r.addEventListener('result', (e) => {
+          state.recog.results += 1
+          const res = (e as unknown as { results: ArrayLike<ArrayLike<{ transcript: string }>> }).results
+          const parts: string[] = []
+          for (let k = 0; k < res.length; k += 1) parts.push(res[k]![0]?.transcript ?? '')
+          state.recog.lastTranscript = parts.join(' ').trim().slice(0, 120)
+        })
+        return r
+      },
+    })
+  }
+
   const ss = window.speechSynthesis
   if (ss) {
     const origSpeak = ss.speak.bind(ss)
@@ -193,6 +224,7 @@ type B05State = {
   recorder: { started: number; chunks: number; bytes: number; mime: string }
   plays: { duration: number; ctxState: string; t0: number; t1: number | null; bufferRms: number }[]
   speech: { voices: number; englishVoices: number; speakCalls: number; starts: number; ends: number; errors: string[] }
+  recog: { created: number; starts: number; results: number; lastTranscript: string; errors: string[]; ends: number }
 }
 
 async function readState(page: Page): Promise<B05State> {
@@ -210,9 +242,12 @@ class B05Evidence {
   readonly checks: Record<string, { status: 'PASS' | 'FAIL' | 'SKIP'; at: string; detail: Record<string, unknown> }> = {}
   private shots = 0
 
-  constructor(readonly meta: Record<string, unknown>) {
+  constructor(
+    readonly meta: Record<string, unknown>,
+    prefix = 'b05-audio-mic',
+  ) {
     const date = this.startedAt.slice(0, 10).replace(/-/g, '')
-    const base = path.join(REPO_ROOT, '.vfc-runs', `b05-audio-mic-${date}`)
+    const base = path.join(REPO_ROOT, '.vfc-runs', `${prefix}-${date}`)
     const stamp = this.startedAt.slice(11, 19).replace(/:/g, '')
     this.dir = fs.existsSync(path.join(base, 'evidence.json')) ? `${base}-${stamp}` : base
     fs.mkdirSync(this.dir, { recursive: true })
@@ -372,5 +407,116 @@ test.describe('B05 FAKE-DEVICE — 마이크 허용 녹음 프레임 · 예시 �
       }
       await page.close()
     }
+  })
+})
+
+// ── 파일 입력 가짜 마이크(2026-11-12) ──
+// --use-file-for-fake-audio-capture 는 브라우저 실행 옵션이라 파일마다 브라우저를 따로 띄운다.
+//  (c) 무음 파일: 녹음 프레임이 전부 무음 → 「완료」 → 앱은 점수 대신 「비교에 필요한 음성 정보가 부족해요」 를 낸다.
+//      이 경로는 점수 · 저장 전에 돌아간다(EchoMatchPlayer.stopRecording: comparisonAvailability 미달 → setError · return).
+//      그래도 guardWrites 가 모든 쓰기를 0 으로 막는다.
+//  (d) 영어 발화 파일(Windows SAPI Zira, B05_SPEECH_WAV): 녹음 프레임이 무음이 아니고 앱의 음성 인식이 시작된다.
+//      「완료」 는 누르지 않는다 — 유효한 발화는 채점 뒤 시도 저장 · learning_records 쓰기로 이어진다(쓰기 0 승인).
+const SILENCE_WAV = path.join(REPO_ROOT, 'apps', 'web', 'tests', 'fixtures', 'audio', 'silence-3s.wav')
+const SPEECH_WAV = (process.env.B05_SPEECH_WAV ?? '').trim()
+const HIGH_SCORE_RE = /훌륭해요! 억양|좋아요! 자연스러운 억양|Good start! 다시 한 번/
+
+test.describe('B05 FAKE-DEVICE — 파일 입력 마이크: 무음 → 비교 불가 안내 · 영어 발화 → 프레임 · 인식(쓰기 0)', () => {
+  test.skip(!LIVE, '승인된 B05 fake-device 실행에서만(B05_LIVE_RUN=1)')
+  test.describe.configure({ mode: 'serial', retries: 0 })
+
+  test('무음 녹음은 점수가 아니라 비교 불가 안내 · 영어 발화는 무음 아닌 프레임', async ({ playwright, baseURL }) => {
+    test.setTimeout(10 * 60_000)
+    expect(UUID_RE.test(ECHO_TEXT_ID), 'B05_ECHO_TEXT_ID 가 uuid 가 아니다').toBe(true)
+    expect(fs.existsSync(SILENCE_WAV), `${SILENCE_WAV} 가 없다 — node tests/fixtures/audio/make-b05-wavs.mjs`).toBe(true)
+    const origin = new URL(baseURL ?? 'http://localhost:3000').origin
+    const ev = new B05Evidence({ echoTextId: ECHO_TEXT_ID, writeCaps: WRITE_CAPS, flags: ['fake-ui', 'fake-device', 'file-capture', 'autoplay'], headless: true, speechWav: SPEECH_WAV ? path.basename(SPEECH_WAV) : null }, 'b05-audio-file')
+
+    async function recordFrom(wav: string, name: string, then: (page: Page) => Promise<void>): Promise<B05State> {
+      const browser: Browser = await playwright.chromium.launch({
+        args: ['--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream', `--use-file-for-fake-audio-capture=${wav}`, '--autoplay-policy=no-user-gesture-required'],
+      })
+      const log: WriteLog = { rest: {}, rpc: {}, apiPost: {}, serverAction: [], deletes: 0, auth: 0 }
+      try {
+        const ctx = await openLearnerContext(browser, 'A', '/dictate', origin)
+        const guard = await guardWrites(ctx, [
+          { name: 'funnel_events', cap: 0, match: isAnalyticsEvent },
+          { name: 'server_action', cap: 0, match: (m, _u, h) => m === 'POST' && !!h['next-action'] },
+          { name: 'rest_write', cap: 0, match: (m, u) => m !== 'GET' && m !== 'HEAD' && new URL(u).pathname.includes('/rest/v1/') },
+          { name: 'api_write', cap: 0, match: (m, u) => m !== 'GET' && m !== 'HEAD' && new URL(u).origin === origin && new URL(u).pathname.startsWith('/api/') },
+        ])
+        await ctx.grantPermissions(['microphone'], { origin })
+        await ctx.addInitScript(instrument)
+        const page = await ctx.newPage()
+        const unwatch = watch(page, origin, log)
+        try {
+          await page.goto(`${origin}/text/${ECHO_TEXT_ID}/echo`, { waitUntil: 'domcontentloaded' })
+          const gate = page.getByRole('button', { name: /마이크 사용 허용/ })
+          await expect(gate).toBeVisible({ timeout: 45_000 })
+          await gate.click()
+          const start = page.getByRole('button', { name: /^시작/ })
+          await expect(start).toBeEnabled({ timeout: 180_000 })
+          await start.click()
+          await expect(page.getByText('녹음 중')).toBeVisible({ timeout: 90_000 })
+          await page.waitForTimeout(3_500)
+          await page.evaluate(() => {
+            const s = (window as unknown as { __b05: { recorders: MediaRecorder[] } }).__b05
+            for (const r of s.recorders) if (r.state === 'recording') r.requestData()
+          })
+          await page.waitForTimeout(500)
+          await ev.shot(page, `${name}-recording`)
+          const st = await readState(page)
+          await then(page)
+          ev.record(`${name}-writes`, 'PASS', { observed: log, guard })
+          return st
+        } finally {
+          unwatch()
+          assertNoWrites(log)
+          await ctx.close()
+        }
+      } finally {
+        await browser.close()
+      }
+    }
+
+    // ── (c) 무음 ──
+    let silenceUi: Record<string, unknown> = {}
+    const sil = await recordFrom(SILENCE_WAV, 'c-silence', async (page) => {
+      await page.getByRole('button', { name: /완료/ }).click()
+      const notice = page.getByText('비교에 필요한 음성 정보가 부족해요')
+      await expect(notice).toBeVisible({ timeout: 60_000 })
+      await ev.shot(page, 'c-silence-result')
+      const body = (await page.locator('main').innerText().catch(() => '')) || ''
+      silenceUi = {
+        unavailableNotice: true,
+        notRecorded: body.includes('이번 녹음은 점수나 기록에 반영되지 않았어요'),
+        highScoreLabel: HIGH_SCORE_RE.test(body),
+        scoreSaveNotice: /저장|기록됐/.test(body) && !body.includes('반영되지 않았어요'),
+      }
+    })
+    const c = { frames: sil.mic.frames, nonSilentFrames: sil.mic.nonSilentFrames, maxRms: Number(sil.mic.maxRms.toFixed(5)), recorderBytes: sil.recorder.bytes, ...silenceUi }
+    const cok = c.frames >= 10 && c.nonSilentFrames === 0 && silenceUi.unavailableNotice === true && silenceUi.notRecorded === true && silenceUi.highScoreLabel === false
+    ev.record('c-silence-no-score', cok ? 'PASS' : 'FAIL', c)
+    expect(cok, `무음 판정 근거 부족: ${JSON.stringify(c)}`).toBe(true)
+
+    // ── (d) 영어 발화 ──
+    if (!SPEECH_WAV || !fs.existsSync(SPEECH_WAV)) {
+      ev.record('d-speech-frames', 'SKIP', { reason: 'B05_SPEECH_WAV 가 없다 — node tests/fixtures/audio/make-b05-wavs.mjs --speech <out.wav> "<문장>"' })
+      return
+    }
+    const sp = await recordFrom(SPEECH_WAV, 'd-speech', async () => {
+      // 「완료」 를 누르지 않는다(채점 뒤 저장 경로). 화면을 닫으면 녹음 · 인식이 버려진다.
+    })
+    const d = {
+      frames: sp.mic.frames,
+      nonSilentFrames: sp.mic.nonSilentFrames,
+      maxRms: Number(sp.mic.maxRms.toFixed(4)),
+      recorderBytes: sp.recorder.bytes,
+      recognition: sp.recog,
+      note: '인식 결과는 브라우저 음성 인식 서비스에 달렸다 — 결과 0 이어도 FAIL 로 삼지 않고 기록만 한다. 점수 · 억양 선은 「완료」(저장 경로) 뒤에만 그려져 사람 확인 항목으로 남긴다.',
+    }
+    const dok = d.frames >= 10 && d.nonSilentFrames >= 10 && d.recorderBytes > 0
+    ev.record('d-speech-frames', dok ? 'PASS' : 'FAIL', d)
+    expect(dok, `영어 발화 프레임 근거 부족: ${JSON.stringify(d)}`).toBe(true)
   })
 })

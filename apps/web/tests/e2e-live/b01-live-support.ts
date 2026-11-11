@@ -84,11 +84,12 @@ export function learnerStatePath(learner: Learner): string {
  * 학습자 컨텍스트 — 저장된 로그인 상태가 아직 유효하면 재사용하고, 아니면 실제 /login 으로 새로 로그인해 저장한다.
  * 유효성은 나이가 아니라 실제 확인(보호 경로가 /login 으로 튕기는지)으로 판정한다(auth.ts ensureAuthState 와 같은 이유).
  */
-export async function openLearnerContext(browser: Browser, learner: Learner, probePath: string): Promise<BrowserContext> {
+/** baseURL — 러너가 직접 띄운 브라우저(설정의 use.baseURL 이 붙지 않는다)에서만 넘긴다. */
+export async function openLearnerContext(browser: Browser, learner: Learner, probePath: string, baseURL?: string): Promise<BrowserContext> {
   fs.mkdirSync(AUTH_DIR, { recursive: true })
   const statePath = learnerStatePath(learner)
   if (fs.existsSync(statePath)) {
-    const reuse = await browser.newContext({ storageState: statePath, viewport: VIEWPORT })
+    const reuse = await browser.newContext({ storageState: statePath, viewport: VIEWPORT, ...(baseURL ? { baseURL } : {}) })
     const probe = await reuse.newPage()
     let valid = false
     try {
@@ -101,7 +102,7 @@ export async function openLearnerContext(browser: Browser, learner: Learner, pro
     if (valid) return reuse
     await reuse.close()
   }
-  const ctx = await browser.newContext({ viewport: VIEWPORT })
+  const ctx = await browser.newContext({ viewport: VIEWPORT, ...(baseURL ? { baseURL } : {}) })
   const page = await ctx.newPage()
   try {
     await loginAs(page, learner, probePath)
