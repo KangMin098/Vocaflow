@@ -178,13 +178,15 @@ interface MapSnapshot {
 async function openMap(page: Page, reload = false): Promise<void> {
   if (reload) await page.reload({ waitUntil: 'domcontentloaded' })
   else await page.goto(MAP_PATH, { waitUntil: 'domcontentloaded' })
-  await expect(page.locator('#map-goal-input'), '학습 지도 목표 입력이 보이지 않는다').toBeVisible({ timeout: 30_000 })
+  // 목표 입력은 「목표 정하기/바꾸기」 대화상자 안에 있다(GoalRecordBar → GoalPopover) — 지도 진입은 그 버튼으로 확인한다.
+  await expect(page.getByTestId('map-goal-edit'), '학습 지도 목표 버튼이 보이지 않는다').toBeVisible({ timeout: 30_000 })
 }
 
-async function mapSnapshot(page: Page): Promise<MapSnapshot> {
+async function mapSnapshot(page: Page, requirePlan = true): Promise<MapSnapshot> {
   const target = page.getByTestId('goal-target').first()
   const plan = page.getByTestId('goal-plan').first()
-  await expect(plan, '목표 기반 계획(goal-plan)이 보이지 않는다').toBeVisible({ timeout: 30_000 })
+  // 목표가 없으면 계획 요약은 그리지 않는다(GoalPlanSummary: !goalSet → null) — 목표 저장 전 스냅샷은 계획 없음을 허용한다.
+  if (requirePlan) await expect(plan, '목표 기반 계획(goal-plan)이 보이지 않는다').toBeVisible({ timeout: 30_000 })
   const outcome = page.getByTestId('goal-outcome').first()
   const firstRow = plan.getByTestId('goal-plan-list').locator('li').first()
   let firstAction: MapSnapshot['firstAction'] = { kind: 'none', text: '', href: null }
@@ -199,7 +201,7 @@ async function mapSnapshot(page: Page): Promise<MapSnapshot> {
   return {
     goalVersion: (await target.count()) > 0 ? ((await target.getAttribute('data-version')) ?? '') : '',
     goalTarget: (await target.count()) > 0 ? squash(await target.innerText()) : '',
-    planSummary: squash(await plan.locator('summary').first().innerText()),
+    planSummary: (await plan.count()) > 0 ? squash(await plan.locator('summary').first().innerText()) : '',
     outcomeNext: (await outcome.count()) > 0 ? await outcome.getAttribute('data-next') : null,
     firstAction,
   }
@@ -243,14 +245,26 @@ test.describe('B04-J05 live — 목표 → 계획 → 실제 활동 → 재조�
       await openMap(page)
       const counted = await ownCounts(page)
       shared.userA = counted.userId
-      const snap = await mapSnapshot(page)
+      const snap = await mapSnapshot(page, false)
       ev.fact('before', { counts: counted.counts, map: snap })
       await ev.shot(page, 'map-before')
       return { ...counted, snap }
     })
 
     await ev.step('J05-2 목표 「적용」 1회 — PUT 200 · 새 목표 버전', async () => {
+      // 같은 승인 범위의 재시도: 이 실행 묶음에서 이미 저장한 목표 버전(B04_REUSE_GOAL_VERSION)이 화면 버전과 같으면
+      //   다시 PUT 하지 않는다 — 목표 버전 +1 상한을 재시도로 넘기지 않는다.
+      const reuse = process.env.B04_REUSE_GOAL_VERSION ?? ''
+      if (reuse) {
+        const seen = (await page.getByTestId('goal-target').first().getAttribute('data-version')) ?? ''
+        expect(seen, '재사용할 목표 버전이 화면 버전과 다르다').toBe(reuse)
+        ev.fact('goalPut', { reused: true, goalVersionId: Number(reuse), note: '이전 시도에서 저장한 버전 재사용(PUT 없음)' })
+        shared.goalVersion = reuse
+        return
+      }
+      await page.getByTestId('map-goal-edit').click()
       const input = page.locator('#map-goal-input')
+      await expect(input, '목표 대화상자의 직접 입력이 보이지 않는다').toBeVisible({ timeout: 10_000 })
       const current = (await input.inputValue()).trim()
       const target = /^\d{1,3}$/.test(current) && Number(current) <= 100 ? Number(current) : FALLBACK_TARGET
       expect(Number.isInteger(target) && target >= 0 && target <= 100, '목표 점수가 0~100 정수가 아니다').toBe(true)
@@ -265,24 +279,30 @@ test.describe('B04-J05 live — 목표 → 계획 → 실제 활동 → 재조�
       expect(body.goalVersionId ?? null, '목표 버전 id 가 없다(versioned 저장 아님)').not.toBeNull()
       shared.goalVersion = String(body.goalVersionId)
       await ev.shot(page, 'goal-saved')
+      await page.keyboard.press('Escape')
+      await expect(page.getByTestId('goal-dialog')).toHaveCount(0, { timeout: 10_000 })
     })
 
     await ev.step('J05-3 계획에서 아직 하지 않은 과제 1개 고르기 → 완료 체크 1회(실제 활동)', async () => {
       await openMap(page, true)
-      const rows = page.getByTestId('goal-plan').first().getByTestId('goal-plan-task')
+      const planBox = page.getByTestId('goal-plan').first()
+      await expect(planBox, '목표 기반 계획(goal-plan)이 보이지 않는다').toBeVisible({ timeout: 30_000 })
+      // 계획은 접힌 <details> 다 — 펼쳐야 과제 버튼을 누를 수 있다.
+      if ((await planBox.getAttribute('open')) === null) await planBox.locator('summary').first().click()
+      const rows = planBox.getByTestId('goal-plan-task')
       const n = Math.min(await rows.count(), TASK_SCAN_LIMIT)
       expect(n, '목표 기반 계획에 과제가 없다 — 진단 기록/목표가 계획을 만들지 못했다(필수 데이터 부족)').toBeGreaterThan(0)
-      for (let i = 0; i < n && !shared.taskId; i += 1) {
-        await rows.nth(i).click()
-        const inspector = page.getByTestId('task-inspector').first()
-        await expect(inspector, '과제 상세가 열리지 않았다').toBeVisible({ timeout: 10_000 })
-        const id = (await inspector.getAttribute('data-task')) ?? ''
-        if (!id) continue
-        const r = await readAsViewer(page, 'csat_map_task_done', `task_id=eq.${encodeURIComponent(id)}`)
-        if (!r.ok) throw new Error(`과제 완료 여부를 읽지 못했다: ${r.reason}`)
-        if (r.count === 0) shared.taskId = id
-      }
-      expect(shared.taskId, `앞 ${n}개 과제가 모두 이미 완료라 새 활동을 만들 수 없다`).not.toBe('')
+      // 계획 행 버튼은 지도에서 그 과제를 비추기만 한다(chooseTask(id, false)). 과제 id 는 화면이 「추천」 으로 내미는
+      //   다음 행동(umap-next-task 의 data-task)에서 읽는다 — 학습자가 실제로 받는 다음 행동이 곧 이번 활동이다.
+      const next = page.getByTestId('umap-next-task').first()
+      await expect(next, '추천 다음 행동이 보이지 않는다').toBeVisible({ timeout: 10_000 })
+      const id = (await next.getAttribute('data-task')) ?? ''
+      expect(id, '추천 다음 행동에 과제 id 가 없다').not.toBe('')
+      const r = await readAsViewer(page, 'csat_map_task_done', `task_id=eq.${encodeURIComponent(id)}`)
+      if (!r.ok) throw new Error(`과제 완료 여부를 읽지 못했다: ${r.reason}`)
+      if (r.count === 0) shared.taskId = id
+      ev.fact('nextTask', { id, alreadyDone: r.count > 0 })
+      expect(shared.taskId, `추천 과제 ${id} 가 이미 완료라 새 활동을 만들 수 없다`).not.toBe('')
       await ev.shot(page, 'task-selected')
       // useTaskDone.toggle 과 같은 호출(같은 출처 · 세션 쿠키) — 체크 해제(DELETE)는 부르지 않는다
       const status = await page.evaluate(async (id) => (await fetch(`/api/csat/diagnosis/map/tasks/${encodeURIComponent(id)}`, { method: 'POST' })).status, shared.taskId)
