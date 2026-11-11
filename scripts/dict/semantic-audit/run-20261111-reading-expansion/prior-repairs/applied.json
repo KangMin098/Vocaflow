@@ -1,0 +1,77 @@
+{
+  "project_ref": "jajenrevcbmrpaliomxv",
+  "status": "APPLIED_DB_VALUES_VERIFIED",
+  "approved_sha256": "cf34f71a344a42bf58a81688030dcab56b09f75d6a313acb2074cedc3d9c7e6a",
+  "approval_reference": "2026-11-11 current conversation: 해당 SQL 적용 승인; exact cf34f71a344a42bf58a81688030dcab56b09f75d6a313acb2074cedc3d9c7e6a",
+  "dictionary_words": 16,
+  "dictionary_paths": 47,
+  "public_copy_rows": 225,
+  "public_copy_fields": 233,
+  "excluded_public_rows": 14,
+  "checkpoints": [
+    {
+      "phase": "after",
+      "measured_at": "2026-11-11 06:29:25.16483+00",
+      "note": "16 dictionary rows and 225 public copies updated; verify expected values"
+    },
+    {
+      "phase": "before",
+      "measured_at": "2026-11-11 06:29:05.955723+00",
+      "note": "16 dictionary semantic repairs and 225 reviewed public copies"
+    }
+  ],
+  "verified": [
+    {
+      "kind": "dictionary",
+      "expected": 16,
+      "verified": 16
+    },
+    {
+      "kind": "public_copies",
+      "expected": 225,
+      "verified": 225
+    }
+  ],
+  "excluded_unchanged": [
+    {
+      "expected": 14,
+      "unchanged": 14
+    }
+  ],
+  "health_diff": [
+    {
+      "axis": "capacity",
+      "metric": "bloat_sampled_pct",
+      "subject": "csat_item_skeletons",
+      "before_value": "0.00",
+      "after_value": null,
+      "delta": null,
+      "pct": null,
+      "status": "disappeared"
+    },
+    {
+      "axis": "capacity",
+      "metric": "bloat_sampled_pct",
+      "subject": "topic_corpus_docs",
+      "before_value": null,
+      "after_value": "0.00",
+      "delta": null,
+      "pct": null,
+      "status": "appeared"
+    },
+    {
+      "axis": "cron",
+      "metric": "cron_stale_max_hours",
+      "subject": null,
+      "before_value": "85.48",
+      "after_value": "85.49",
+      "delta": "0.01",
+      "pct": "0.01",
+      "status": "changed"
+    }
+  ],
+  "health_diff_note": "37 metrics unchanged. Bloat sample subject rotated (both 0.00%); existing cron stale age +0.01h. No new abnormal measured change attributed to the batch.",
+  "isolated_tests_passed": 9,
+  "independent_review": "vocab dictionary content + library copy/context/SQL, source-less noun husky excluded",
+  "unresolved_prior_holds": 73
+}
