@@ -1,0 +1,474 @@
+{
+  "reviewer": "Claude Fable 5.1 (Claude Code subagent, independent reviewer)",
+  "reviewedAt": "2026-11-11T03:38:06Z",
+  "inputSha256": "f48d31586964abaf91a285bb6c72059cef8a1d9467dfb4f900f39f193a73c7f0",
+  "readEvidence": {
+    "sentencesCounted": {
+      "r5-cm-teach-1": 7,
+      "r5-cm-guided-1": 7,
+      "r5-cm-ind-1": 6,
+      "r5-cm-ind-2": 6,
+      "r5-cm-transfer-1": 6,
+      "r5-cm-transfer-2": 6,
+      "r5-cm-ind-3": 6,
+      "r5-cm-ind-4": 6
+    },
+    "note": "v4 의 body.sentences 를 문항마다 다시 열어 한 문장씩 읽고 셌고, v3 와의 차이(문장·선택지·gold)를 항목별로 대조했다. 문장 번호는 0-based 인덱스. supportDisputed 는 정정 정의(채점 유보 경계 문장)로 판정했다. 참고: REVIEW_BRIEF_v4.md 의 design 값 목록은 too_broad 를 싣고 reversed 를 싣지 않아, Lead 가 알린 정정판(reversed 포함·too_broad 없음)과 어긋난다. 이 검수는 Lead 의 알림대로 reversed 를 유효 값으로 보되 문서 불일치를 기록한다."
+  },
+  "items": [
+    {
+      "id": "r5-cm-teach-1",
+      "verdict": "pass",
+      "facts": {
+        "ok": true,
+        "issues": [
+          "v3 결함 해소 확인: 문장 5가 'find … most of' 에서 'report … much of' 로 바뀌어 연구 비율 단정이 사라졌고, 선택지 ③도 '많은 부분' 으로 맞춰 본문과 어긋나지 않는다. 문장 2의 'often' 완화도 일반론 범위에 든다. 남은 수치·인명 단정 없음."
+        ]
+      },
+      "rights": {
+        "originalityRisk": "low",
+        "suspectedSource": null,
+        "reason": "v4 수정은 부사·동사 교체뿐이라 권리 판단은 v3 와 같다. 실수를 다음 학습 지점의 지도로 보는 비유와 통념→Yet→In fact→이유→음악가 예→재진술 구성이 특정 기출 문장과 일치한다는 근거를 찾지 못했다. 소재(의도적 연습)는 흔하다."
+      },
+      "language": {
+        "issues": [
+          "문장 3 'some of the most useful information' 은 불가산 명사와 어울려 v3 의 'among' 문제가 해소됐다.",
+          "선택지 ③ '연습 시간의 많은 부분을 어려운 부분에 쓴다' 는 '부분' 이 두 번 겹쳐 읽기 거칠다. '많은 시간을 어려운 대목에' 정도로 다듬으면 좋다(선택 사항, 뜻은 모호하지 않다).",
+          "teach 단계 '오답 설계' ② 설명이 '처방으로 바꿔 옮겼다' 로 고쳐져 선택지 ②의 형태와 맞는다."
+        ]
+      },
+      "requiredChanges": []
+    },
+    {
+      "id": "r5-cm-guided-1",
+      "verdict": "pass",
+      "facts": {
+        "ok": true,
+        "issues": [
+          "문장 3이 '나무가 그늘과 증발열 두 경로로 공기를 식힌다' 로 바뀌어 과학적으로 정확하고 선행사 문제도 사라졌다. 증산·에어컨 배열 서술은 사실과 맞으며 수치 단정은 '몇 도' 일반 서술뿐이다."
+        ]
+      },
+      "rights": {
+        "originalityRisk": "low",
+        "suspectedSource": null,
+        "reason": "문장 3 한 줄만 바뀌어 v3 판단과 같다. 주차장 대 공원 도입과 '장식이 아니라 기반 시설' 결론은 녹색 기반 시설 담론의 흔한 표현이지만 특정 교재 문장과 같다고 볼 근거는 없다."
+      },
+      "language": {
+        "issues": [
+          "정정: v3 검수에서 힌트 2의 '판정' 을 지적했으나 원문은 처음부터 '판단' 이었다. 검수자의 오독이며 결함이 아니다.",
+          "오답 ⑤(choice 4) design 'reversed' 는 Lead 알림의 정정 정의표에서는 유효하나 REVIEW_BRIEF_v4.md 본문 목록에는 아직 없다. 팩 결함이 아니라 지시서 문서의 불일치다.",
+          "영어 7문장은 난이도가 고르고 문법 문제가 없다. 한국어 선택지 ③의 '기반 시설로 다룰 필요가 있다' 는 문장 6의 should 와 뜻이 맞는다."
+        ]
+      },
+      "requiredChanges": []
+    },
+    {
+      "id": "r5-cm-ind-1",
+      "verdict": "fix",
+      "answerUnique": {
+        "ok": true,
+        "competingChoices": [],
+        "reason": "v4 에서도 ③만 문장 5의 therefore 결론을 옮겼다. 새 선택지 ④(어른의 본보기)는 문장 2의 '아이 스스로' 와 정면으로 어긋나 정답으로 읽힐 수 없고, ②는 집중력이라는 글에 없는 결과를 말한다."
+      },
+      "indices": {
+        "ok": true,
+        "corrections": [],
+        "note": "gold 는 v3 와 같다. claim 5·support 2,3,4·opposed 0 이 실제 문장과 맞고, 유보 1은 양보와 주장 예고가 섞인 경계 문장이라 정정 정의에 맞는다."
+      },
+      "relationProbe": {
+        "ok": true,
+        "expectedRelation": "example",
+        "reason": "문장 4는 컵 용도 과제에서 지루한 집단이 더 많은 답을 냈다는 연구를 증거 사례로 드는 문장이라 예시 관계가 맞다. v4 수정(플라스틱 컵)으로 사례의 사실성도 맞아졌다."
+      },
+      "distractors": [
+        {
+          "choice": 0,
+          "designOk": true,
+          "whyOk": true,
+          "quality": "good",
+          "reason": "문장 0의 부모 행동을 권고로 옮긴 반대 견해로 분류가 맞고, 첫 문장만 읽은 학습자를 걸러 낸다."
+        },
+        {
+          "choice": 1,
+          "designOk": true,
+          "whyOk": true,
+          "quality": "good",
+          "reason": "문장 4의 결과(용도 수 증가)를 집중력으로 바꾼 비틀기라 distorted 가 맞으며 실험 문장을 대충 읽은 학습자가 고를 만하다."
+        },
+        {
+          "choice": 3,
+          "designOk": true,
+          "whyOk": true,
+          "quality": "weak",
+          "reason": "v4 신규. 문장 2의 '스스로 만든다' 에 글에 없는 전제(어른의 본보기)를 붙였으므로 distorted 로 볼 수 있으나 추가된 내용이 본문에 없어 off_text 와도 경계다. 더 큰 문제는 ⑤(부모가 함께 놀이를 만든다)와 같은 '어른 개입' 처방이라 두 오답이 같은 근거(문장 2)로 한꺼번에 배제된다. v3 의 ④(재능 대 노력)는 창의성 쪽 오독을 따로 잡았는데 그 역할이 사라졌다."
+        },
+        {
+          "choice": 4,
+          "designOk": true,
+          "whyOk": true,
+          "quality": "good",
+          "reason": "부모가 함께 놀이를 만들라는 처방은 글에 없고 문장 2가 반대로 말하므로 off_text 설명이 정확하다. 다만 위 ④와 겹치는 점은 ④ 쪽에서 지적했다."
+        }
+      ],
+      "facts": {
+        "ok": true,
+        "issues": [
+          "v3 결함 해소 확인: 문장 4의 컵이 'plastic cup' 으로 바뀌어 Mann & Cadman 2014(전화번호부 숫자 베끼기 15분 → 폴리스타이렌 컵 용도 나열) 와 일치한다. 성인 대상·15분·용도 수 증가 서술도 맞다. 성인 결과를 아동 결론에 쓰는 비약은 필자의 추론이라 사실 결함으로 보지 않는다."
+        ]
+      },
+      "rights": {
+        "originalityRisk": "low",
+        "suspectedSource": null,
+        "reason": "본문 변경은 낱말 하나뿐이라 v3 판단과 같다. 지루함→창의성 소재와 Mann·Cadman 실험은 널리 인용되지만, 부모의 일정 채우기 도입과 '계획되지 않은 지루한 시간' 결론 문장이 특정 기출 원문과 같다는 기억은 없다."
+      },
+      "language": {
+        "issues": [
+          "새 선택지 ④ '아이가 스스로 놀이를 만들려면 어른이 먼저 본보기를 보여야 한다' 는 한국어로 자연스럽고 모호하지 않다.",
+          "문장 4 끝 'than those who had not' 생략 비교는 v3 와 같이 허용 범위다."
+        ]
+      },
+      "requiredChanges": [
+        "선택지 ④(choice 3)를 ⑤와 다른 오독을 잡는 오답으로 바꾸기 — 예: 문장 2 하나를 요지로 격상한 too_narrow('아이들은 지루할 때 스스로 놀이와 이야기를 지어낸다') 또는 v3 의 창의성 off_text 복원. 현재는 ④·⑤가 같은 근거로 함께 배제된다(비차단, 품질)."
+      ]
+    },
+    {
+      "id": "r5-cm-ind-2",
+      "verdict": "pass",
+      "answerUnique": {
+        "ok": true,
+        "competingChoices": [],
+        "reason": "본문·선택지가 v3 와 같아 ②만 문장 0의 주장을 담는다. ③은 문장 4의 근거를 '믿을 수 없다' 로 부풀린 것이고 ⑤는 문장 3의 반론이라 결론과 반대다."
+      },
+      "indices": {
+        "ok": true,
+        "corrections": [],
+        "note": "claim 0, opposed 3, support 1·2·4·5, 유보 없음 — 모두 실제 문장 기능과 맞고 v4 에서 바뀌지 않았다. 문장 1·2 중복은 분류 결함이 아니다."
+      },
+      "relationProbe": {
+        "ok": true,
+        "expectedRelation": "opposed",
+        "reason": "문장 3은 Some people argue 로 반론을 소개하고 문장 4의 But 이 반박하므로 opposed 가 정확하다. v4 변경 없음."
+      },
+      "distractors": [
+        {
+          "choice": 0,
+          "designOk": true,
+          "whyOk": true,
+          "quality": "good",
+          "reason": "안전은 글에 없지만 길 안내 기기의 상식적 장점이라 off_text 오답으로 기능한다."
+        },
+        {
+          "choice": 2,
+          "designOk": true,
+          "whyOk": true,
+          "quality": "good",
+          "reason": "v4 에서 too_narrow → distorted 로 바뀌었다. 문장 4의 근거를 '믿을 수 없다' 는 다른 결론으로 바꾼 것이므로 distorted 가 더 정확하고 why 의 과장 지적과도 일치한다. 해소 확인."
+        },
+        {
+          "choice": 3,
+          "designOk": true,
+          "whyOk": true,
+          "quality": "good",
+          "reason": "지도 그리기 처방과 기억력 목표가 모두 글에 없어 off_text 가 맞고 설명이 둘을 다 짚는다."
+        },
+        {
+          "choice": 4,
+          "designOk": true,
+          "whyOk": true,
+          "quality": "good",
+          "reason": "문장 3의 반론을 그대로 옮긴 opposed_view 로 정확하다."
+        }
+      ],
+      "facts": {
+        "ok": true,
+        "issues": [
+          "연구·수치·인명 없음. 기기 의존이 공간 이해를 약화한다는 서술은 may be 로 한정돼 단정이 아니다. v4 변경 없음."
+        ]
+      },
+      "rights": {
+        "originalityRisk": "low",
+        "suspectedSource": null,
+        "reason": "본문이 v3 와 같다. GPS 의존·인지 지도 소재는 EBS 연계 교재에 여러 번 나왔으나 이 지문은 연구·인명 없는 일반론이고 반론 소개→기기 고장 반박→스스로 길 찾기 구성이 특정 기출 문장과 같다고 볼 근거는 없다."
+      },
+      "language": {
+        "issues": [
+          "문장 5가 Moreover 로 끝나 마무리 재진술이 없고 문장 1·2가 같은 내용을 반복하는 점은 v3 와 같다. 요지 파악에 지장이 없어 선택 사항으로 둔다."
+        ]
+      },
+      "requiredChanges": []
+    },
+    {
+      "id": "r5-cm-transfer-1",
+      "verdict": "pass",
+      "answerUnique": {
+        "ok": true,
+        "competingChoices": [],
+        "reason": "제목 ②가 문장 4의 결론(표시가 알려 주는 것은 믿는 것보다 훨씬 적다)을 담는다. ④는 문장 5의 조언을 '건강한 식사의 열쇠' 로 넓혀 본문 범위를 넘고 ①은 표시 불신을 자연식품 회피로 바꿔 경쟁하지 않는다. v4 본문 수정은 뜻을 바꾸지 않았다."
+      },
+      "indices": {
+        "ok": true,
+        "corrections": [],
+        "note": "v4 에서 유보가 [0] 으로 줄었다. 문장 5(성분표 조언)는 이제 어느 범주에도 없는데, 주장의 귀결이지 뒷받침 근거가 아니므로 support 밖에 두는 것도 타당하다. 문장 0은 가상 쇼핑객 도입이라 유보가 맞고, claim 4·support 2,3·opposed 1 은 실제 문장과 맞는다."
+      },
+      "relationProbe": {
+        "ok": true,
+        "expectedRelation": "example",
+        "reason": "문장 3은 'Such a drink' 로 문장 2의 일반 진술을 감미료·첨가물이 든 구체 음료로 보여 주므로 예시 관계가 맞다. v4 의 표현 수정으로 예시 연결이 더 분명해졌다."
+      },
+      "distractors": [
+        {
+          "choice": 0,
+          "designOk": true,
+          "whyOk": true,
+          "quality": "good",
+          "reason": "표시 불신을 자연식품 회피로 바꾼 distorted 가 맞고 핵심어가 들어 있어 성급한 학습자를 끈다."
+        },
+        {
+          "choice": 2,
+          "designOk": true,
+          "whyOk": true,
+          "quality": "weak",
+          "reason": "v4 에서 바뀌지 않았다. 첨가물이 단맛을 내는 과정은 글에 없어 분류는 맞지만 문장 3의 낱말만 빌린 제목이라 변별력이 거의 없다. 다섯 중 하나뿐이라 문항 자체를 막지는 않는다."
+        },
+        {
+          "choice": 3,
+          "designOk": true,
+          "whyOk": true,
+          "quality": "good",
+          "reason": "문장 5의 조언을 제목으로 격상한 too_narrow 가 맞고 범위 초과까지 설명해 피드백으로 충분하다."
+        },
+        {
+          "choice": 4,
+          "designOk": true,
+          "whyOk": true,
+          "quality": "good",
+          "reason": "자연 대 인공의 안전성 비교는 글의 질문이 아니라 off_text 가 맞으며 소재가 같아 그럴듯하다."
+        }
+      ],
+      "facts": {
+        "ok": true,
+        "issues": [
+          "가상 상황이고 규정·통계를 단정하지 않는다. 'natural' 표시가 성분을 보장하지 않는다는 서술은 사실과 어긋나지 않는다. v4 변경은 표현뿐이다."
+        ]
+      },
+      "rights": {
+        "originalityRisk": "low",
+        "suspectedSource": null,
+        "reason": "v4 수정은 문장 1·3의 표현이라 권리 판단은 v3 와 같다. 'natural' 표시의 허상은 흔한 소비자 소재이나 가상 쇼핑객 설정의 6문장이 특정 출판물 문장과 겹치는 것을 확인하지 못했다."
+      },
+      "language": {
+        "issues": [
+          "v3 결함 해소 확인: 문장 1이 'as if it were a guarantee of health or safety' 로, 문장 3이 'Such a drink' 로 바뀌어 과잉 가정법과 부자연스러운 '상상된 음료' 표현이 사라졌다.",
+          "문장 2와 4가 거의 같은 말을 반복하는 점은 남아 있으나 요지 파악을 돕는 재진술로 읽혀 선택 사항이다."
+        ]
+      },
+      "requiredChanges": []
+    },
+    {
+      "id": "r5-cm-transfer-2",
+      "verdict": "pass",
+      "answerUnique": {
+        "ok": true,
+        "competingChoices": [],
+        "reason": "③만 문장 1(가르칠 준비→깊은 학습)과 문장 5(가르칠 기대가 공부 방식을 바꾼다)를 함께 담는다. ②는 문장 3 하나를 '어려움' 으로 바꾼 것이고 ⑤는 시험 비판이라 글의 질문과 다르다. v4 의 'one's own' 수정은 뜻을 바꾸지 않았다."
+      },
+      "indices": {
+        "ok": true,
+        "corrections": [],
+        "note": "v4 에서 유보가 비었다. 문장 0(대다수는 시험 통과를 위해 공부)은 비교 기준이지 뒷받침이 아니므로 유보에서 빼고 채점 대상으로 두는 것이 맞다 — 학습자가 이를 뒷받침으로 고르면 오답이 되는 것이 타당하다. claim 1, claimRestated 5, support 2·3·4 는 실제 문장과 맞다."
+      },
+      "relationProbe": {
+        "ok": true,
+        "expectedRelation": "example",
+        "reason": "문장 4는 가르칠 것이라 들은 학생이 더 기억했다는 실험을 주장의 증거 사례로 들고, 실제로 가르치지 않았다는 조건이 주장(기대 자체의 효과)과 맞물린다. 예시가 맞다."
+      },
+      "distractors": [
+        {
+          "choice": 0,
+          "designOk": true,
+          "whyOk": true,
+          "quality": "good",
+          "reason": "exam 핵심어를 빌리되 스트레스는 글에 없어 off_text 가 정확하고 첫 문장만 본 학습자를 잡는다."
+        },
+        {
+          "choice": 1,
+          "designOk": true,
+          "whyOk": true,
+          "quality": "good",
+          "reason": "v4 에서 distorted 로 바뀌고 why 가 '빈틈이 드러난다 → 어렵다' 의 변형을 짚는다. 문장 3은 어려움을 말하지 않으므로 too_narrow 보다 distorted 가 정확하다. 해소 확인."
+        },
+        {
+          "choice": 3,
+          "designOk": true,
+          "whyOk": true,
+          "quality": "good",
+          "reason": "교사의 시험 설계는 글에 없고 teach·test 낱말만 빌려 off_text 로 맞다."
+        },
+        {
+          "choice": 4,
+          "designOk": true,
+          "whyOk": true,
+          "quality": "good",
+          "reason": "시험 대비 대 가르칠 준비의 비교를 시험 제도 비판으로 바꾼 distorted 가 정확하다."
+        }
+      ],
+      "facts": {
+        "ok": true,
+        "issues": [
+          "문장 4는 Nestojko·Bui·Kornell·Bjork 2014(가르칠 기대 집단의 자유 회상 우위, 실제 교수 없음)와 일치한다. v4 변경 없음."
+        ]
+      },
+      "rights": {
+        "originalityRisk": "low",
+        "suspectedSource": null,
+        "reason": "본문이 v3 와 같다. 가르칠 기대 효과는 학습법 지문의 단골 소재이고 실험도 널리 인용되지만 이 6문장의 표현이 특정 기출·교재 문장과 같다는 기억은 없다."
+      },
+      "language": {
+        "issues": [
+          "v3 권고 해소 확인: 선택지 ③이 'one's own understanding' 으로 바뀌어 주제 선택지 관례에 맞는다.",
+          "영어 문장은 문법 문제가 없고 난이도가 다른 문항과 고르다."
+        ]
+      },
+      "requiredChanges": []
+    },
+    {
+      "id": "r5-cm-ind-3",
+      "verdict": "pass",
+      "answerUnique": {
+        "ok": true,
+        "competingChoices": [],
+        "reason": "②만 문장 5의 then 결론(현재 과제에 맞는 정보 선택)을 담는다. ①·⑤는 문장 0의 세부 재현 통념 쪽이고 새 ④(도구 위치 암기가 핵심)는 문장 2가 부정하는 내용이라 정답과 겹치지 않는다."
+      },
+      "indices": {
+        "ok": true,
+        "corrections": [],
+        "note": "gold 는 v3 와 같다. claim 5, support 2·3·4, opposed 0 이 맞고, 유보 1(제빵사 설정)은 사례의 일부로 고를 수도 통념의 인물화로 안 고를 수도 있어 정정 정의에 맞는다."
+      },
+      "relationProbe": {
+        "ok": true,
+        "expectedRelation": "example",
+        "reason": "문장 3은 제빵사 사례 안에서 단계 순서 기억이 새 부엌에서도 돕는다는 구체 장면이므로 주장의 예시가 맞다. v4 변경 없음."
+      },
+      "distractors": [
+        {
+          "choice": 0,
+          "designOk": true,
+          "whyOk": true,
+          "quality": "good",
+          "reason": "문장 0의 통념을 옮긴 opposed_view 로 정확하고, 한국어가 '모든 세부를' 로 바뀌어 원문과 맞아 v3 보다 배제가 덜 쉬워졌다."
+        },
+        {
+          "choice": 2,
+          "designOk": true,
+          "whyOk": true,
+          "quality": "weak",
+          "reason": "얼굴·반복 노출은 글에 없어 분류는 맞지만 제빵사 사례와 접점이 없어 즉시 배제된다. v4 에서 ④가 본문 기반으로 바뀌어 이런 오답이 하나로 줄었으므로 문항을 막지는 않는다."
+        },
+        {
+          "choice": 3,
+          "designOk": true,
+          "whyOk": true,
+          "quality": "good",
+          "reason": "v4 신규. 문장 2가 부정한 '도구 위치 같은 부수 세부' 를 핵심으로 뒤집었으므로 reversed(Lead 정정 정의) 분류와 why 의 3번(0-based 2) 지목이 맞다. 사례를 과대평가하는 학습자가 고를 만하다. 다만 '요리 솜씨' 로 화제를 옮겨 기억 지문의 요지와 어긋남이 다소 드러나는 점은 남는다."
+        },
+        {
+          "choice": 4,
+          "designOk": true,
+          "whyOk": true,
+          "quality": "good",
+          "reason": "세부 집중 처방은 논점을 정확성이라는 다른 목표로 바꾼 것이라 distorted 로 맞고 ①과 한 쌍으로 기능한다."
+        }
+      ],
+      "facts": {
+        "ok": true,
+        "issues": [
+          "명시적 가상 사례이며 연구·수치 단정이 없다. 부수 세부가 새 환경에서 단계 선택에 도움이 안 된다는 사례 내부 논리도 일관된다."
+        ]
+      },
+      "rights": {
+        "originalityRisk": "low",
+        "suspectedSource": null,
+        "reason": "문장 4 표현만 바뀌어 v3 판단과 같다. 선택적 기억 주제는 적응적 망각 지문과 통하지만 제빵사·그릇·숟가락·새 부엌 사례는 특정 출판물에서 본 기억이 없다."
+      },
+      "language": {
+        "issues": [
+          "v3 결함 해소 확인: 문장 4가 'simply leave them in the background' 로 바뀌어 자연스럽고, 선택지 ①이 '모든 세부를' 로 원문과 맞는다.",
+          "문장 2의 'incidental' 어휘 부담은 남지만 허용 범위다."
+        ]
+      },
+      "requiredChanges": []
+    },
+    {
+      "id": "r5-cm-ind-4",
+      "verdict": "pass",
+      "answerUnique": {
+        "ok": true,
+        "competingChoices": [],
+        "reason": "①만 문장 5의 then 결론을 담는다. 고쳐진 ④(잠시 동안 빨라진다)는 문장 1의 양보 부분만 떼어 낸 세부라 결론이 아니고 ⑤는 문장 0의 통상적 선택이라 반대다."
+      },
+      "indices": {
+        "ok": true,
+        "corrections": [],
+        "note": "gold 는 v3 와 같다. claim 5, support 2(기제)·3(결과)·4(역방향 사례), opposed 0 이 맞고, 유보 1(양보)은 서사의 일부로도 반대 진술로도 읽혀 정정 정의에 가장 잘 맞는다."
+      },
+      "relationProbe": {
+        "ok": true,
+        "expectedRelation": "reason",
+        "reason": "문장 2는 But 뒤에서 쉬운 이동이 운전을 유도하고 버스 이용자가 옮겨 온다는 인과 기제를 설명하므로 이유 관계가 맞다. v4 변경 없음."
+      },
+      "distractors": [
+        {
+          "choice": 1,
+          "designOk": true,
+          "whyOk": true,
+          "quality": "good",
+          "reason": "공사 기간 불편은 글에 없고 문장 4(congestion 으로 수정됨)가 오히려 혼잡이 나빠지지 않았다고 하므로 설명이 정확하다."
+        },
+        {
+          "choice": 2,
+          "designOk": true,
+          "whyOk": true,
+          "quality": "good",
+          "reason": "문장 2의 버스 언급을 빌리되 요금은 글에 없어 off_text 로 맞고 접점이 있어 즉시 배제되지 않는다."
+        },
+        {
+          "choice": 3,
+          "designOk": true,
+          "whyOk": true,
+          "quality": "good",
+          "reason": "v3 결함 해소 확인: 선택지가 '잠시 동안' 으로 바뀌어 문장 1의 기간 서술과 맞고, why 의 '잠깐 빨라진다는 부분만 떼어 냈다' 와도 이제 일치한다. too_narrow 로 정확하다."
+        },
+        {
+          "choice": 4,
+          "designOk": true,
+          "whyOk": true,
+          "quality": "good",
+          "reason": "문장 0의 도시의 통상적 선택을 처방으로 옮긴 opposed_view 로 정확하다."
+        }
+      ],
+      "facts": {
+        "ok": true,
+        "issues": [
+          "유발 수요 서술은 확립된 내용이고, 문장 3의 'often' 과 문장 4의 'congestion' 수정으로 단정이 완화되고 지표가 정확해졌다(교통량이 아니라 혼잡이 나빠지지 않았다는 것이 도로 폐쇄 사례의 실제 관찰과 맞는다). 수치·인명 단정 없음."
+        ]
+      },
+      "rights": {
+        "originalityRisk": "low",
+        "suspectedSource": null,
+        "reason": "v4 수정은 낱말 둘이라 권리 판단은 v3 와 같다. 유발 수요·브라에스 역설은 흔한 사회 지문 소재이나 버스 전환과 수리 폐쇄 사례를 잇는 6문장이 특정 기출 원문과 같다고 볼 근거는 없다."
+      },
+      "language": {
+        "issues": [
+          "영어 6문장은 자연스럽고 난이도가 고르다. 한국어 선택지 ④ 수정으로 v3 의 기간 불일치가 사라졌고 ①의 '교통량이 늘어난다' 는 문장 5의 traffic 과 맞는다."
+        ]
+      },
+      "requiredChanges": []
+    }
+  ],
+  "summary": {
+    "pass": 7,
+    "fix": 1,
+    "reject": 0,
+    "blocking": []
+  }
+}

@@ -12,7 +12,8 @@ const ROOT = path.resolve(__dirname, '../../../../../../docs/implementation/lear
 const load = (p: string) => fs.readFileSync(path.join(ROOT, p), 'utf8')
 const body = () => ({
   action: 'preview',
-  set_bytes: fs.readFileSync(path.resolve(__dirname, '../../knowledge/authored/r5-central-meaning.v1.json'), 'utf8'),
+  // 영수증은 검토한 판본(v3 · 682dfbd9…)의 바이트에 결속된다 — 그 바이트 사본으로 경계를 시험한다. 팩이 v4 이후로 바뀌어 현행 파일은 이 영수증으로 통과하지 못한다(정상 · 새 영수증 필요).
+  set_bytes: load('r5-central-meaning.v3.reviewed-source.json'),
   receipt: JSON.parse(load('authored-final-ai-review.json')),
   evidence: {
     claude: { input: load('claude-65b8975d/input.txt'), result: load('claude-65b8975d/result.txt'), session: JSON.parse(load('claude-65b8975d/session.json')) },
