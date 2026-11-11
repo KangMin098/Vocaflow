@@ -1,4 +1,5 @@
 # CHANGELOG
+- fix(library): 번역서는 원작자 사망연도만으로 자동·강제·일괄 게시되지 않는다 — 번역자 권리 확인(사람 기록 또는 번역자 사후 70년) 전 보류. 기존 게시본·DB 불변, 미확인 게시 번역본 63권은 읽기 전용 보고(scripts/library/translation-rights-report.mjs).
 - fix(vocab): 단어장 선반 표지가 DB 의 tines 면 색(panel)으로 칠하고 제목 위·그림 아래로 나눠 그려 제목·사물 겹침을 없앴다(1d99547ee 의 화면 부분만 현 main 에 이식, DB 변경 없음).
 - fix(vocab): DB 가 가리키는 단어장 에디션 표지 55장(/covers/vocab/editions)이 main 에 없어 전부 404 였다 — 미병합 브랜치 1d99547ee 의 기존 자산을 같은 경로에 복원(코드·DB 변경 없음, 화면 확인 LIVE_UNVERIFIED).
 - review(csat): J07 R5 중심의미 팩 v4.2 — Codex·Claude 독립 AI 검수(v3→v4.2 수정·재검수, 8문항 pass) 기록과 v3 검수 원본 사본을 통합했다. ai_review 일 뿐이며 사람 Gold·권리 결정은 보류(EXTERNAL_PENDING).
