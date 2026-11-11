@@ -29,6 +29,8 @@ const ARCADE = process.env.B01_J03_ARCADE !== '0'
  *  이어 간다(새 구독 없음 · DB 쓰기는 평가·세션만). 담은 수는 Team Lead 의 SQL before/after 를 B01_J03_RESUME_IMPORTED 로 넘긴다. */
 const RESUME_SET = process.env.B01_J03_RESUME_SET?.trim() ?? ''
 const RESUME_IMPORTED = process.env.B01_J03_RESUME_IMPORTED ? Number(process.env.B01_J03_RESUME_IMPORTED) : null
+/** 재개 모드의 아케이드 전용 — J03-3~J03-8(새로고침 유지 · Flashcard 평가 · 저장 ACK · 재진입)이 앞선 재개 실행에서 PASS 했을 때 J03-9 만 다시 돈다(평가 쓰기 반복 없음). */
+const ARCADE_ONLY = RESUME_SET !== '' && process.env.B01_J03_ARCADE_ONLY === '1'
 const WRITE_CAP = { user_word_set_subscriptions: 1, vocabularies_insert: 40, vocabularies_update: 10, learning_records: 10, scores: 1 } as const
 
 const FLIP_SUFFIX = ' — 카드 뒤집어 정답 확인'
@@ -208,6 +210,15 @@ test.describe('B01-J03 live — 세트 담기 → Flashcard 평가 → 저장 AC
       await ev.shot(page, 'vocab-library-before')
     })
 
+    if (ARCADE_ONLY) {
+      ev.skip(`J03-2 「추가」 1회 — 담은 수 ≤ 40 · 「다시 담기」 표지 없음(부분 성공 아님)`, 'B01_J03_ARCADE_ONLY — 앞선 재개 실행에서 PASS(evidence 참조) · 평가 쓰기를 반복하지 않는다')
+      ev.skip(`J03-3 새로고침 뒤 구독이 유지된다(표지 「· 추가됨」 · 담기 단추 「추가됨」)`, 'B01_J03_ARCADE_ONLY — 앞선 재개 실행에서 PASS(evidence 참조) · 평가 쓰기를 반복하지 않는다')
+      ev.skip(`J03-4 Flashcard 허브 기준 상태(평가 전)`, 'B01_J03_ARCADE_ONLY — 앞선 재개 실행에서 PASS(evidence 참조) · 평가 쓰기를 반복하지 않는다')
+      ev.skip(`J03-5 Flashcard ?limit=\${FLASHCARD_LIMIT} — 카드마다 「기억나요」 1회`, 'B01_J03_ARCADE_ONLY — 앞선 재개 실행에서 PASS(evidence 참조) · 평가 쓰기를 반복하지 않는다')
+      ev.skip(`J03-6 완료 화면의 저장 ACK — 평가 N개가 모두 저장됐어요`, 'B01_J03_ARCADE_ONLY — 앞선 재개 실행에서 PASS(evidence 참조) · 평가 쓰기를 반복하지 않는다')
+      ev.skip(`J03-7 새로고침 재진입 — 허브 복습 큐가 두 번의 새로고침에서 같고, 지난 평가가 큐를 줄였다`, 'B01_J03_ARCADE_ONLY — 앞선 재개 실행에서 PASS(evidence 참조) · 평가 쓰기를 반복하지 않는다')
+      ev.skip(`J03-8 같은 카드를 다시 평가할 수 없다 — 재진입 세션의 첫 카드가 방금 평가한 낱말이 아니다(평가 없이 떠난다)`, 'B01_J03_ARCADE_ONLY — 앞선 재개 실행에서 PASS(evidence 참조) · 평가 쓰기를 반복하지 않는다')
+    } else {
     if (RESUME_SET) ev.skip('J03-2 「추가」 1회 — 담은 수 ≤ 40 · 「다시 담기」 표지 없음(부분 성공 아님)', `B01_J03_RESUME_SET — 앞선 승인 실행에서 서버 반영(구독 +1 · 단어 ${RESUME_IMPORTED ?? '?'}건) 확인 · 토스트 미관찰은 별도 기록`)
     else await ev.step('J03-2 「추가」 1회 — 담은 수 ≤ 40 · 「다시 담기」 표지 없음(부분 성공 아님)', async () => {
       // 상단 캡션이 아직 고른 권을 가리키는지 확인한 뒤 누른다(담기 단추의 대상 = 캡션의 권).
@@ -310,6 +321,8 @@ test.describe('B01-J03 live — 세트 담기 → Flashcard 평가 → 저장 AC
       await page.goto('/flashcard', { waitUntil: 'domcontentloaded' })
     })
 
+    }
+
     if (!ARCADE) {
       ev.skip('J03-9 (선택) WordBlitz 1판', 'B01_J03_ARCADE=0 — 실행하지 않음(PASS 아님 · scores 쓰기 0)')
     } else {
@@ -317,7 +330,8 @@ test.describe('B01-J03 live — 세트 담기 → Flashcard 평가 → 저장 AC
         await page.goto('/play/wordblitz?from=/arcade', { waitUntil: 'domcontentloaded' })
         // 처음 여는 학습자에게는 브리핑이 먼저 뜬다 — 실제 학습자처럼 「시작하기」 를 누른다(열람 기록 심기 없음).
         const launch = page.getByRole('button', { name: /^(시작하기|계속하기)$/ })
-        if (await launch.isVisible({ timeout: 5_000 }).catch(() => false)) await launch.click()
+        // isVisible 은 기다리지 않는다 — 브리핑이 뜨기 전에 거짓을 받아 보드를 45s 기다리다 멈췄다(2026-11-11 재개 실행). 보일 때까지 기다린다.
+        if (await launch.waitFor({ state: 'visible', timeout: 10_000 }).then(() => true, () => false)) await launch.click()
         const board = page.getByRole('group', { name: /단어 선택|뜻 선택/ })
         // 단계 사이의 「조임 카드 선택」(main.wbz-cards) — 첫 카드를 골라야 다음 단계 보드가 온다. 첫 판은 보드부터 시작한다(phase 초기값 'playing').
         const stageCard = page.locator('main.wbz-cards .wbz-card').first()
