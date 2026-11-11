@@ -1,4 +1,5 @@
 # CHANGELOG
+- data(dict): Applied approved final reading semantic repairs: 48 dictionary words/105 paths and 181 public copies/184 fields. Exact DB values verified 48/48 and 181/181; all 194 context exclusions unchanged. Expanded round totals: 5,236 gap words, 70 semantic words, 426 public copies; 1,051 reading-review holds retained.
 - data(dict): Completed first-pass review of 21,125 reading dictionary words; 1,105 holds retained. Applied approved second fill batch to 2,445 distinct words (2,130 collocations, 221 synonyms, 94 IPA); exact DB target/context verification 2,445/2,445, seven isolated tests passed, separate checkpoints and guarded rollback preserved.
 - data(dict): Applied approved 6-word reading corrections (14 paths) and 20 public copies (28 fields); exact targets verified 6/6 and 20/20, all seven different-context exclusions unchanged, separate checkpoints observed.
 - data(dict): Applied approved repairs for 16 previously held words (47 paths) and 225 public copies (233 fields). Exact DB targets verified 16/16 and 225/225; all 14 excluded copies unchanged, separate checkpoints observed, remaining 73 prior holds retained.

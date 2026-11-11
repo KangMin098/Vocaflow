@@ -1,6 +1,6 @@
 {
   "export_date": "2026-11-11",
-  "status": "IN_PROGRESS",
+  "status": "APPROVED_BATCHES_APPLIED_REVIEW_HOLDS_REMAIN",
   "words": 21125,
   "chunks": 212,
   "previously_reviewed_words_excluded": 11704,
@@ -41,7 +41,8 @@
     "fills",
     "prior-repairs",
     "reading-repairs",
-    "fills-next"
+    "fills-next",
+    "reading-final-repairs"
   ],
   "first_pass": {
     "completed_chunks": 212,
@@ -55,5 +56,19 @@
       "ipa": 551
     },
     "note": "Raw suggestions include held words excluded from DB plans. First-pass triage does not certify absence of all semantic errors."
+  },
+  "remaining_review_holds": {
+    "reading_expansion": 1051,
+    "prior_catalog": 73,
+    "note": "First-pass 1105 holds minus 54 source-verified repaired words. Prior catalog 73 holds remain separate. No exhaustive dictionary certification."
+  },
+  "applied_totals": {
+    "gap_words": 5236,
+    "gap_fields": 5571,
+    "semantic_words": 70,
+    "semantic_paths": 166,
+    "distinct_dictionary_words": 5306,
+    "public_copy_rows": 426,
+    "public_copy_fields": 445
   }
 }
