@@ -34,6 +34,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { db, writeChunks, readOuts } from './w0815-pubvocab.mjs'
+import { gateCollocations, gateSynonyms, gateNote, gateIpa } from './w0906-fill-gates.mjs'
 
 const CMD = process.argv[2]
 const arg = (k, d) => {
@@ -134,77 +135,6 @@ async function doChunk() {
 // ── 게이트 ────────────────────────────────────────────────────────────
 // 넣지 않는 쪽이 기본이다. 애매하면 버린다 — 빈 값이나 엉뚱한 값이 들어가면 다음 chunk 이
 // "완료" 로 세어 그 낱말은 영영 다시 안 잡힌다.
-
-const ASCII_PHRASE = /^[a-zA-Z][a-zA-Z '’\-]*$/
-
-/** 그 구절이 표제어(굴절형 포함)를 담고 있는가 — 연어의 정의가 그것이다 */
-function holdsWord(phrase, word) {
-  const p = phrase.toLowerCase()
-  const w = word.toLowerCase()
-  if (p.includes(w)) return true
-  // 굴절형 — 규칙형만 본다(불규칙까지 요구하면 멀쩡한 연어를 버린다)
-  const stem = w.length > 4 ? w.slice(0, -1) : w
-  return p.includes(stem)
-}
-
-function gateCollocations(v, word) {
-  if (!Array.isArray(v)) return null
-  const out = []
-  for (const raw of v) {
-    if (typeof raw !== 'string') continue
-    const s = raw.trim().replace(/\s+/g, ' ')
-    if (!s || !ASCII_PHRASE.test(s)) continue
-    const words = s.split(' ')
-    if (words.length < 2 || words.length > 5) continue
-    if (s.toLowerCase() === word.toLowerCase()) continue
-    if (!holdsWord(s, word)) continue
-    if (out.some((x) => x.toLowerCase() === s.toLowerCase())) continue
-    out.push(s)
-  }
-  return out.length >= 2 ? out.slice(0, 5) : null
-}
-
-function gateSynonyms(v, word) {
-  if (!Array.isArray(v)) return null
-  const out = []
-  for (const raw of v) {
-    if (typeof raw !== 'string') continue
-    const s = raw.trim().replace(/\s+/g, ' ')
-    if (!s || !ASCII_PHRASE.test(s)) continue
-    if (s.split(' ').length > 3) continue
-    if (s.toLowerCase() === word.toLowerCase()) continue
-    if (out.some((x) => x.toLowerCase() === s.toLowerCase())) continue
-    out.push(s)
-  }
-  return out.length >= 2 ? out.slice(0, 5) : null
-}
-
-/**
- * 한국인 학습자 노트 — **뜻을 다시 쓴 것은 반려한다.**
- *
- * 이 칸의 값은 "뜻" 이 아니라 "한국인이 여기서 틀린다" 다. 뜻을 되풀이하면 카드에 같은 말이
- * 두 번 나오고, 채움률만 오른다.
- */
-function gateNote(v, meaning) {
-  if (typeof v !== 'string') return null
-  const s = v.trim().replace(/\s+/g, ' ')
-  if (s.length < 12 || s.length > 160) return null
-  if (!/[가-힣]/.test(s)) return null
-  const m = String(meaning ?? '').replace(/\s+/g, '')
-  if (m && s.replace(/\s+/g, '').includes(m) && s.length < m.length + 20) return null
-  return s
-}
-
-/** IPA — 한글·괄호 없이, 음성기호 문자를 실제로 담고 있어야 한다 */
-function gateIpa(v) {
-  if (typeof v !== 'string') return null
-  const s = v.trim().replace(/^\/+|\/+$/g, '').replace(/^\[|\]$/g, '').trim()
-  if (!s || s.length > 40) return null
-  if (/[가-힣]/.test(s)) return null
-  if (!/[ˈˌəɪʊɛæɑɔʌʃʒθðŋɹɜː]/.test(s)) return null
-  if (/[0-9]/.test(s)) return null
-  return s
-}
 
 async function doApply() {
   // `readOuts` 는 배열이 아니라 `{ files, rows }` 를 돌려준다 — rows 는 이미 평평하다
