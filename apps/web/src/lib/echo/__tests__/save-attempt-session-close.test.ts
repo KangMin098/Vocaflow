@@ -6,7 +6,9 @@
 //   ② 마지막 문장까지 점수가 나오면 ended_at 을 즉시 적는다(시각 주입)
 //   ③ 떠나는 길의 마감은 사전 조회(getUser · select) 없이 keepalive 클라이언트로 PATCH 1회뿐 · 두 번째 호출은 보내지 않는다
 //   ④ 집계 · 마감 실패는 다시 보내지 않고 예외를 전파하지 않는다
-import { beforeEach, describe, expect, it, vi } from 'vitest'
+//   ⑤ 브라우저에 sendBeacon 이 있으면 떠나는 길의 마감은 같은 출처 /api/echo/session-close 로 1회 beacon(쿠키 세션 · 사전요청 없음) — keepalive 는 폴백
+//      (2026-11-11 실측: Supabase REST 직접 keepalive PATCH 는 CORS 사전요청 때문에 떠나는 순간 도착하지 않았다)
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 type Update = { table: string; patch: Record<string, unknown>; id: string }
 
@@ -97,7 +99,7 @@ vi.mock('@/lib/supabase/keepalive-client', () => ({
   },
 }))
 
-import { finalizeEchoSession, saveEchoAttempt, summarizeEchoAttempts } from '../save-attempt'
+import { ECHO_SESSION_CLOSE_PATH, finalizeEchoSession, saveEchoAttempt, summarizeEchoAttempts } from '../save-attempt'
 
 const T0 = new Date('2026-11-10T09:00:00.000Z')
 const now = () => T0
@@ -337,5 +339,64 @@ describe('④ 실패 — 다시 보내지 않고 예외를 전파하지 않는�
     h.keepalive.createThrows = true
     expect(() => finalizeEchoSession({ textId, userId: 'user-a', now })).not.toThrow()
     expect(h.keepalive.updates).toHaveLength(0)
+  })
+})
+
+describe('⑤ sendBeacon 이 있으면 같은 출처 마감 beacon 1회 — keepalive 는 폴백', () => {
+  afterEach(() => {
+    vi.unstubAllGlobals()
+  })
+
+  it('beacon 큐 성공 → /api/echo/session-close 에 { sessionId, patch } JSON 1회 · keepalive 클라이언트 생성 0 · 두 번째 호출 없음', async () => {
+    const textId = text()
+    await saveEchoAttempt({ textId, sentenceId: 's1', attemptNumber: 1, score: score(70), totalSentences: 3, now })
+    await saveEchoAttempt({ textId, sentenceId: 's2', attemptNumber: 1, score: score(90), totalSentences: 3, now })
+    const sent: Array<{ url: string; body: string }> = []
+    vi.stubGlobal('navigator', {
+      sendBeacon: (url: string, data: Blob) => {
+        sent.push({ url, body: '' })
+        void data.text().then((t) => { sent[sent.length - 1].body = t })
+        return true
+      },
+    })
+    const leave = () => new Date('2026-11-11T00:22:47.000Z')
+    expect(finalizeEchoSession({ textId, userId: 'user-a', now: leave })).toBe(true)
+    await new Promise((r) => setTimeout(r, 5))
+    expect(sent).toHaveLength(1)
+    expect(sent[0].url).toBe(ECHO_SESSION_CLOSE_PATH)
+    expect(JSON.parse(sent[0].body)).toEqual({
+      sessionId: 'session-1',
+      patch: {
+        completed_sentences: 2,
+        avg_pitch_score: 80,
+        avg_energy_score: 80,
+        avg_timing_score: 80,
+        avg_overall_score: 80,
+        best_sentence_score: 90,
+        worst_sentence_score: 70,
+        retried_sentence_ids: [],
+        total_sentences: 3,
+        ended_at: leave().toISOString(),
+      },
+    })
+    expect(h.keepalive.created).toBe(0)
+    expect(h.keepalive.updates).toHaveLength(0)
+    expect(finalizeEchoSession({ textId, userId: 'user-a', now: leave })).toBe(false)
+    expect(sent).toHaveLength(1)
+  })
+
+  it('beacon 큐 거부(false) · 던짐 → keepalive PATCH 로 대신 1회', async () => {
+    const textId = text()
+    await saveEchoAttempt({ textId, sentenceId: 's1', attemptNumber: 1, score: score(70), totalSentences: 3, now })
+    vi.stubGlobal('navigator', { sendBeacon: () => false })
+    expect(finalizeEchoSession({ textId, userId: 'user-a', now })).toBe(true)
+    expect(h.keepalive.updates).toHaveLength(1)
+    expect(h.keepalive.updates[0].patch).toMatchObject({ completed_sentences: 1, ended_at: T0.toISOString() })
+
+    const textId2 = text()
+    await saveEchoAttempt({ textId: textId2, sentenceId: 's1', attemptNumber: 1, score: score(70), totalSentences: 3, now })
+    vi.stubGlobal('navigator', { sendBeacon: () => { throw new Error('beacon unavailable') } })
+    expect(() => finalizeEchoSession({ textId: textId2, userId: 'user-a', now })).not.toThrow()
+    expect(h.keepalive.updates).toHaveLength(2)
   })
 })

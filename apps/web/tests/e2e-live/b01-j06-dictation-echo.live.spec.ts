@@ -290,7 +290,15 @@ test.describe('B01-J06 받아쓰기 · EchoMatch 허용/거부 · 계정 경계'
       // ── 4. 떠남 — 세션 마감(PATCH echo_match_sessions) 이 돌아올 때까지 ──
       await page.goto('/dictate', { waitUntil: 'domcontentloaded' })
       const finalize = await waitForWrite(watch, (w) => w.target === 'echo_match_sessions' && w.method === 'PATCH' && w.status >= 200 && w.status < 300, '세션 마감 PATCH 가 관찰되지 않았다', 20_000)
-      await evidence.step(page, 'echo-left-finalized', { finalizedAt: finalize.at })
+      // PATCH 관찰만으로는 부족하다 — 시도별 집계 PATCH 가 이미 목록에 있어 그것을 잡는다(2026-11-11 실측: 마감은 sendBeacon 으로 서버 라우트에 간다).
+      //   학습자 A 세션(RLS)으로 그 세션 행의 ended_at 이 채워졌는지 직접 읽는다(최대 20s · 읽기만).
+      let closedRows = 0
+      for (let i = 0; i < 20 && closedRows === 0; i += 1) {
+        closedRows = await countAsViewer(page, 'echo_match_sessions', `id=eq.${sessionInsert.insertedId}&ended_at=not.is.null`)
+        if (closedRows === 0) await page.waitForTimeout(1_000)
+      }
+      expect(closedRows, '떠난 뒤 세션 ended_at 이 채워지지 않았다(마감 유실)').toBe(1)
+      await evidence.step(page, 'echo-left-finalized', { finalizedAt: finalize.at, closedRows })
 
       // ── 5. 새로고침(재진입) 뒤 학습자 A 세션으로 읽은 행 수 — 세션 1 · 시도 2 · 이 글의 세션 +1 ──
       await page.goto(`/text/${textId}/echo`, { waitUntil: 'domcontentloaded' })
@@ -370,9 +378,10 @@ test.describe('B01-J06 받아쓰기 · EchoMatch 허용/거부 · 계정 경계'
       const gate = page.getByRole('button', { name: /마이크 사용 허용/ })
       await expect(gate).toBeVisible({ timeout: 45_000 })
       await gate.click()
-      const alert = page.getByRole('alert')
-      await expect(alert, '거부 뒤 안내(alert)가 뜨지 않았다').toBeVisible({ timeout: 15_000 })
-      const alertText = (await alert.innerText()).replace(/\s+/g, ' ').trim()
+      // 라우트 안내자(next-route-announcer)도 빈 role=alert 다 — 마이크 게이트의 안내만 고른다(문구로 거른다).
+      const alert = page.getByRole('alert').filter({ hasText: /마이크/ })
+      await expect(alert.first(), '거부 뒤 안내(alert)가 뜨지 않았다').toBeVisible({ timeout: 15_000 })
+      const alertText = (await alert.first().innerText()).replace(/\s+/g, ' ').trim()
       expect(alertText, `권한 거부 안내가 아니다(환경이 마이크를 못 찾았을 수 있다): ${alertText}`).toContain('마이크 사용이 차단돼 있어요')
       await expect(page.getByRole('button', { name: '다시 시도' })).toBeVisible()
       await expect(page.getByRole('button', { name: /^시작/ })).toHaveCount(0)

@@ -370,13 +370,19 @@ POST `{ id, action: "revalidate" }`: 원문을 보존하고 한 행의 판정 �
 
 ---
 
-## API Routes (29)
+## API Routes (30)
 
 ### `/api/search` (1 · 2026-09-21)
 
 | Route | 설명 |
 |---|---|
 | `GET /api/search?q=` | 공개 화면 전역 검색(`SiteHeader` 검색 모달 · Ctrl/⌘+K). 묶음: 화면(`nav-data`) · 도서(`library_books` 발행본 제목·저자) · 단어(`shared_dictionary` 표제어 앞부분 — **RLS 상 로그인한 사람만**, 익명이면 빈 묶음) · 영상(카탈로그). 요청자 세션으로 조회(권한 우회 0) · 검색어 60자 · PostgREST 필터 문법 글자 제거(`lib/search/global.ts`) · 묶음 실패는 `partial` 로 알린다 · `private, max-age=30` |
+
+### `/api/echo/*` (1 · 2026-11-11)
+
+| 경로 | 파일 | 설명 |
+|---|---|---|
+| `POST /api/echo/session-close` | `api/echo/session-close/route.ts` | EchoMatch 세션 마감 beacon 수신구(`@auth learner` · 쿠키 세션 · RLS 아래 본인 열린 세션만 update). 떠나는 길의 `navigator.sendBeacon` 이 `{ sessionId, patch }` 를 보낸다 — Supabase REST 직접 keepalive PATCH 는 CORS 사전요청 때문에 문서 해제 시 도착하지 않았다(2026-11-11 J06 실측). 어떤 경우에도 204. |
 
 ### `/api/auth/*` (1)
 

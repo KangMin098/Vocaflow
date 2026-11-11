@@ -202,7 +202,10 @@ export async function saveEchoAttempt(ctx: SaveContext): Promise<{ ok: boolean; 
 }
 
 /**
- * 세션 마감 — 떠나는 길에 부른다(언마운트 cleanup · pagehide). 동기적으로 PATCH 1회를 **keepalive** 로 보내고 돌아온다.
+ * 세션 마감 — 떠나는 길에 부른다(언마운트 cleanup · pagehide). 동기적으로 마감 1회를 보내고 돌아온다:
+ *   ① `navigator.sendBeacon('/api/echo/session-close')` — 같은 출처 · 쿠키 세션 · 문서가 사라져도 브라우저가 끝까지 보낸다
+ *      (2026-11-11 실측: Supabase REST 로 직접 보내는 keepalive PATCH 는 CORS 사전요청이 필요해 떠나는 순간 한 건도 도착하지 않았다)
+ *   ② sendBeacon 이 없거나 큐에 넣지 못하면(false) keepalive 클라이언트 PATCH 로 대신 보낸다.
  * 사전 조회(getUser · select)가 없다 — 문서가 해제되는 순간이라 비동기 단계는 하나도 보장되지 않는다.
  *
  * - 캐시된 세션(사용자 · 텍스트 키)이 없으면 아무것도 보내지 않는다(다른 계정의 세션은 건드리지 않는다).
@@ -230,6 +233,7 @@ export function finalizeEchoSession(input: { textId: string; userId: string | nu
     total_sentences: state.totalSentences,
     ended_at: state.endedAt ?? now().toISOString(),
   }
+  if (sendCloseBeacon(state.id, patch)) return true
   try {
     const client = createKeepaliveClient()
     void client
@@ -244,4 +248,22 @@ export function finalizeEchoSession(input: { textId: string; userId: string | nu
     /* 클라이언트 생성 · 전송 예외 — 떠나는 길이라 알릴 곳이 없다. 전파하지 않는다. */
   }
   return true
+}
+
+/** 마감 beacon 주소 — 같은 출처의 서버 라우트(app/api/echo/session-close). */
+export const ECHO_SESSION_CLOSE_PATH = '/api/echo/session-close'
+
+/**
+ * 떠나는 길의 마감을 `navigator.sendBeacon` 으로 큐에 넣는다 — 같은 출처라 쿠키 세션이 실리고 사전요청이 없다.
+ * 큐에 들어갔으면 true. sendBeacon 이 없거나(비브라우저 · 구형) 큐가 거부하면 false → 호출자가 keepalive 로 대신 보낸다.
+ */
+function sendCloseBeacon(sessionId: string, patch: EchoSessionSummary & { total_sentences: number | null; ended_at: string }): boolean {
+  try {
+    const nav = typeof navigator !== 'undefined' ? (navigator as Navigator & { sendBeacon?: (url: string, data: BodyInit) => boolean }) : null
+    if (!nav || typeof nav.sendBeacon !== 'function') return false
+    const body = new Blob([JSON.stringify({ sessionId, patch })], { type: 'application/json' })
+    return nav.sendBeacon(ECHO_SESSION_CLOSE_PATH, body) === true
+  } catch {
+    return false
+  }
 }
