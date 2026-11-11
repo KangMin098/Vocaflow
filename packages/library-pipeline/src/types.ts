@@ -46,6 +46,8 @@ export interface RawBook {
   author_death_year?: number
   language: string
   license: string
+  /** 번역자 이름 — 원천 메타가 알려 줄 때만 (Gutenberg RDF marcrel:trl). 번역 권리 게이트 입력. */
+  translators?: string[]
   raw_content: string //   boilerplate 포함
   fetched_at: Date
   /** 그림책 페이지별 삽화 (StoryWeaver 등). 본문 문단과 idx 정합. */

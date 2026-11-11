@@ -23,6 +23,8 @@
 //   node scripts/lcp/publish-ready-books.mjs --commit
 
 import { makeClient, arg } from '../dict-common.mjs'
+// 번역본 권리 게이트 — lcp/process·force-publish-book 와 같은 판정(J08 2026-11-12). node 24 타입 제거로 .ts 직접 import.
+import { classifyTranslationRights } from '../../packages/library-pipeline/src/rights/translation-rights.ts'
 
 const argv = process.argv.slice(2)
 const COMMIT = argv.includes('--commit')
@@ -35,7 +37,7 @@ async function fetchReady() {
   for (let from = 0; ; from += 1000) {
     const { data, error } = await db
       .from('library_books')
-      .select('id, title, status, copyright_safe_in_kr, chapter_count')
+      .select('id, title, status, copyright_safe_in_kr, chapter_count, source, source_id, author, language, curation_metadata')
       .eq('status', 'ready')
       .order('chapter_count', { ascending: true, nullsFirst: true }) // 가벼운 것부터 — 느린 한 권이 앞을 막지 않게
       .range(from, from + 999)
@@ -54,6 +56,8 @@ async function main() {
   let published = 0
   let blockedGate = 0
   let blockedLicense = 0
+  let blockedTranslation = 0
+  const nowYear = new Date().getUTCFullYear()
   let failed = 0
 
   for (const [i, b] of targets.entries()) {
@@ -62,6 +66,13 @@ async function main() {
     if (b.copyright_safe_in_kr !== true) {
       blockedLicense++
       console.log(`  ⊘ ${tag} — copyright_safe_in_kr 아님`)
+      continue
+    }
+
+    const tr = classifyTranslationRights(b, nowYear)
+    if (tr.status === 'translation_unverified') {
+      blockedTranslation++
+      console.log(`  ⊘ ${tag} — 번역 권리 미확인 (${tr.signals.join(', ')})`)
       continue
     }
 
@@ -101,7 +112,7 @@ async function main() {
     if (published % 20 === 0) console.log(`  … ${published}권 발행`)
   }
 
-  console.log(`\n발행 ${published} · 게이트 차단 ${blockedGate} · 라이선스 차단 ${blockedLicense} · 실패 ${failed}`)
+  console.log(`\n발행 ${published} · 게이트 차단 ${blockedGate} · 라이선스 차단 ${blockedLicense} · 번역 권리 차단 ${blockedTranslation} · 실패 ${failed}`)
   if (!COMMIT) console.log('dry-run — 상태를 바꾸지 않았다. --commit 으로 실행하면 반영된다.')
 }
 

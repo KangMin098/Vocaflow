@@ -15,6 +15,7 @@ import { NextResponse } from 'next/server'
 import { createClient } from '@supabase/supabase-js'
 
 import { requireAdminApi } from '@/lib/auth/require-admin-api'
+import { translationHoldDecision } from '@/lib/library/translation-rights-gate'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
@@ -55,7 +56,7 @@ export async function POST(request: Request): Promise<NextResponse> {
   //   - admin_force_publish_book 의 가드는 requireAdminApi 으로 이미 통과한 상태.
   const { data: book, error: fetchErr } = await client
     .from('library_books')
-    .select('id, copyright_safe_in_kr, status')
+    .select('id, copyright_safe_in_kr, status, source, source_id, author, language, curation_metadata')
     .eq('id', body.book_id)
     .maybeSingle()
 
@@ -65,12 +66,40 @@ export async function POST(request: Request): Promise<NextResponse> {
   if (!book) {
     return NextResponse.json({ error: 'NotFound', message: `Book ${body.book_id} not found` }, { status: 404 })
   }
-  const b = book as { id: string; copyright_safe_in_kr: boolean; status: string }
+  const b = book as {
+    id: string
+    copyright_safe_in_kr: boolean
+    status: string
+    source: string | null
+    source_id: string | null
+    author: string | null
+    language: string | null
+    curation_metadata: unknown
+  }
   if (!b.copyright_safe_in_kr) {
     return NextResponse.json(
       { error: 'CopyrightGate', message: '저작권 미확인 (copyright_safe_in_kr=false) — 게시 불가' },
       { status: 400 },
     )
+  }
+  // 이미 게시된 행은 그대로 둔다(런타임 내림 없음). 새 게시만 번역 권리를 본다 — J08 2026-11-12.
+  if (b.status !== 'published') {
+    const hold = translationHoldDecision(
+      {
+        source: b.source,
+        source_id: b.source_id,
+        author: b.author,
+        language: b.language,
+        curation_metadata: b.curation_metadata,
+      },
+      new Date().getUTCFullYear(),
+    )
+    if (hold) {
+      return NextResponse.json(
+        { error: 'TranslationRightsGate', message: hold.message, signals: hold.signals },
+        { status: 400 },
+      )
+    }
   }
   if (b.status === 'published') {
     return NextResponse.json({ ok: true, already_published: true })
