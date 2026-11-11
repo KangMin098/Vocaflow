@@ -1,4 +1,5 @@
 # CHANGELOG
+- data(dict): Applied approved 6-word reading corrections (14 paths) and 20 public copies (28 fields); exact targets verified 6/6 and 20/20, all seven different-context exclusions unchanged, separate checkpoints observed.
 - data(dict): Applied approved repairs for 16 previously held words (47 paths) and 225 public copies (233 fields). Exact DB targets verified 16/16 and 225/225; all 14 excluded copies unchanged, separate checkpoints observed, remaining 73 prior holds retained.
 - data(dict): Applied approved reading-expansion SQL to dev: 2,791 dictionary words, 1,903 collocation fields, 782 synonym fields and 441 IPA fields. Exact target/context values verified 2,791/2,791; separate before/after checkpoints and guarded rollback preserved. Held words and personal vocabulary excluded.
 - data(dict): 11,704개 공개 단어장 표제어의 1차 선별·교차 검토 후 승인 SQL을 dev DB에 적용했다 — 사전 36단어의 뜻·품사·예문·노트 86경로와 문맥 검토한 공개 복제값 171행 교정. DB 실제값 36/36·171/171 일치, 문맥 제외 8행 미변경, 전후 체크포인트 확인. 보류 89단어·개인 단어·원문은 보존한다.

@@ -60,7 +60,6 @@ for (const entry of cohort) {
 }
 assert.ok(plan.length > 0)
 plan.sort((a, b) => a.word.localeCompare(b.word, 'en'))
-dump(`${batch}.changes.json`, plan)
 const literal = value => "'" + value.replaceAll("'", "''") + "'"
 const json = JSON.stringify(plan)
 assert.ok(!json.includes('$payload$'))
@@ -107,6 +106,7 @@ SELECT status,count(*) FROM public.db_health_checkpoint_diff(${literal(checkpoin
 }
 const count = field => plan.filter(row => Object.hasOwn(row.new_values, field)).length
 const hash = filename => crypto.createHash('sha256').update(fs.readFileSync(path.join(dir, filename))).digest('hex')
+dump(`${batch}.changes.json`, plan)
 const summary = { status: fs.existsSync(path.join(dir, `${batch}.applied.json`)) ? 'APPLIED_DB_VALUES_VERIFIED' : 'PREPARED_NOT_APPROVED', completed_chunks: chunks, judged_words: judged, withheld_words: withheld, rows: plan.length, fields: { collocations: count('collocations'), synonyms: count('synonyms'), ipa: count('ipa') }, apply_sha256: hash(`${batch}.apply.sql`), rollback_sha256: hash(`${batch}.rollback.sql`) }
 dump(`${batch}.scope.json`, summary)
 console.log(JSON.stringify(summary, null, 2))
