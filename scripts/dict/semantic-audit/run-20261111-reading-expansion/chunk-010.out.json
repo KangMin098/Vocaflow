@@ -1,0 +1,1031 @@
+[
+  {
+    "word": "schoolkid",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "schoolchild",
+        "pupil"
+      ],
+      "ipa": "ˈskuːlkɪd"
+    }
+  },
+  {
+    "word": "secularize",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "secularize education",
+        "secularize the state"
+      ],
+      "ipa": "ˈsekjələraɪz"
+    }
+  },
+  {
+    "word": "semi-classical",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "semi-classical music",
+        "a semi-classical piece"
+      ]
+    },
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "sexualize",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "sexualize children",
+        "sexualize advertising"
+      ],
+      "ipa": "ˈsekʃuəlaɪz"
+    }
+  },
+  {
+    "word": "sharpener",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "ipa": "ˈʃɑːpənə"
+    },
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "shawms",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "double-reed shawms",
+        "medieval shawms"
+      ]
+    },
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "shogun",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "the Tokugawa shogun",
+        "a powerful shogun"
+      ]
+    },
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "snouty",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a snouty face",
+        "a snouty pig"
+      ]
+    },
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "sonocutter",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "collocations": "표제어를 포함하는 자연스러운 연어 두 개를 확실히 확보하지 못했다.",
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "spongeplastic",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "collocations": "표제어를 포함하는 자연스러운 연어 두 개를 확실히 확보하지 못했다.",
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "sq",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "ipa": "skweə"
+    },
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "stepfamily",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "ipa": "ˈstepfæməli"
+    },
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "straddle-wise",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "sit straddle-wise",
+        "ride straddle-wise"
+      ],
+      "synonyms": [
+        "astride",
+        "astraddle"
+      ]
+    }
+  },
+  {
+    "word": "subnatural",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "collocations": "표제어를 포함하는 자연스러운 연어 두 개를 확실히 확보하지 못했다.",
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "subplot",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a romantic subplot",
+        "a minor subplot"
+      ],
+      "synonyms": [
+        "secondary plot",
+        "secondary storyline"
+      ]
+    }
+  },
+  {
+    "word": "subtypes",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "subcategories",
+        "subclasses"
+      ],
+      "ipa": "ˈsʌbtaɪps"
+    }
+  },
+  {
+    "word": "sugarhouse",
+    "verdict": "hold",
+    "why": "대표 뜻은 단풍시럽 오두막과 사탕 공장을 모두 수록하지만 노트는 일반 설탕 공장 뜻을 부정한다. 실제 사전의 두 용법 범위를 확인해야 한다.",
+    "skips": {
+      "collocations": "원뜻·용법 검토 보류로 보완도 보류한다.",
+      "synonyms": "원뜻·용법 검토 보류로 보완도 보류한다."
+    }
+  },
+  {
+    "word": "super-personal",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a super-personal identity",
+        "super-personal values"
+      ]
+    },
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "surreys",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "horse-drawn surreys",
+        "surreys with fringed tops"
+      ]
+    },
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "swaddlings",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "wrapped in swaddlings",
+        "linen swaddlings"
+      ]
+    },
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "syncretistically",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "collocations": "표제어를 포함하는 자연스러운 연어 두 개를 확실히 확보하지 못했다.",
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "tabouret",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a small tabouret",
+        "a wooden tabouret"
+      ]
+    },
+    "skips": {
+      "ipa": "표준 발음을 확신하지 못해 사전 대조 전에는 넣지 않는다."
+    }
+  },
+  {
+    "word": "theistically",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "interpret theistically",
+        "understood theistically"
+      ]
+    },
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "thriftiness",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "habitual thriftiness",
+        "a reputation for thriftiness"
+      ],
+      "ipa": "ˈθrɪftɪnəs"
+    }
+  },
+  {
+    "word": "timesaver",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "ipa": "ˈtaɪmseɪvə"
+    },
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "toises",
+    "verdict": "hold",
+    "why": "노트가 영어 복수 toises의 끝소리를 프랑스어처럼 읽어 s를 살리지 않는다고 단정한다. 영어로 정착한 단위의 단복수 표준 발음을 확인해야 한다.",
+    "skips": {
+      "collocations": "원뜻·용법 검토 보류로 보완도 보류한다.",
+      "synonyms": "원뜻·용법 검토 보류로 보완도 보류한다."
+    }
+  },
+  {
+    "word": "tourquoise",
+    "verdict": "hold",
+    "why": "표제어를 turquoise의 변형과 흔한 오타로 동시에 다루며 철자 차이 설명도 정확하지 않다. 실제 옛 철자 변형인지 오타인지 사전 확인이 필요하다.",
+    "skips": {
+      "collocations": "원뜻·용법 검토 보류로 보완도 보류한다.",
+      "synonyms": "원뜻·용법 검토 보류로 보완도 보류한다."
+    }
+  },
+  {
+    "word": "triggerless",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a triggerless rifle",
+        "a triggerless mechanism"
+      ]
+    },
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "unaffiliated",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "unaffiliated voters",
+        "politically unaffiliated"
+      ],
+      "synonyms": [
+        "independent",
+        "unattached"
+      ]
+    }
+  },
+  {
+    "word": "unambiguity",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "semantic unambiguity",
+        "ensure unambiguity"
+      ]
+    },
+    "skips": {
+      "ipa": "표준 발음을 확신하지 못해 사전 대조 전에는 넣지 않는다."
+    }
+  },
+  {
+    "word": "unbailed",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "unbailed prisoners",
+        "remain unbailed"
+      ]
+    },
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "uncitied",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "an uncitied wilderness",
+        "an uncitied land"
+      ]
+    },
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "undercount",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "undercount the population",
+        "undercount minority groups"
+      ]
+    },
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "understanders",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "true understanders",
+        "sympathetic understanders"
+      ]
+    },
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "unfreer",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "collocations": "표제어를 포함하는 자연스러운 연어 두 개를 확실히 확보하지 못했다.",
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "uninhibited",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "an uninhibited laugh",
+        "uninhibited behavior"
+      ],
+      "synonyms": [
+        "unrestrained",
+        "unselfconscious"
+      ]
+    }
+  },
+  {
+    "word": "unmotivated",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "unenthusiastic",
+        "uninterested"
+      ],
+      "ipa": "ˌʌnˈməʊtɪveɪtɪd"
+    }
+  },
+  {
+    "word": "unsurprisingly",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "unsurprisingly enough",
+        "unsurprisingly similar"
+      ],
+      "synonyms": [
+        "predictably",
+        "expectedly"
+      ]
+    }
+  },
+  {
+    "word": "urbanites",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "young urbanites",
+        "affluent urbanites"
+      ],
+      "synonyms": [
+        "city dwellers",
+        "urban dwellers"
+      ]
+    }
+  },
+  {
+    "word": "vedantism",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "Indian Vedantism",
+        "the philosophy of Vedantism"
+      ]
+    },
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "veldtbeest",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "collocations": "표제어를 포함하는 자연스러운 연어 두 개를 확실히 확보하지 못했다.",
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "verbalization",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "verbalization of feelings",
+        "overt verbalization"
+      ],
+      "ipa": "ˌvɜːbəlaɪˈzeɪʃən"
+    }
+  },
+  {
+    "word": "vivifiers",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "collocations": "표제어를 포함하는 자연스러운 연어 두 개를 확실히 확보하지 못했다.",
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "volunteerism",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "promote volunteerism",
+        "community volunteerism"
+      ],
+      "synonyms": [
+        "volunteering",
+        "voluntary work"
+      ]
+    }
+  },
+  {
+    "word": "watchsprings",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "steel watchsprings",
+        "broken watchsprings"
+      ]
+    },
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "weibo",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다.",
+      "ipa": "표준 발음을 확신하지 못해 사전 대조 전에는 넣지 않는다."
+    }
+  },
+  {
+    "word": "whimperingly",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "speak whimperingly",
+        "cry whimperingly"
+      ]
+    },
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "windpower",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "wind energy",
+        "wind-generated power"
+      ],
+      "ipa": "ˈwɪndpaʊə"
+    }
+  },
+  {
+    "word": "witheredness",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "the witheredness of leaves",
+        "physical witheredness"
+      ]
+    },
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "www",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "collocations": "표제어를 포함하는 자연스러운 연어 두 개를 확실히 확보하지 못했다.",
+      "ipa": "표준 발음을 확신하지 못해 사전 대조 전에는 넣지 않는다."
+    }
+  },
+  {
+    "word": "others",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "add",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "add salt",
+        "add to the mixture"
+      ]
+    }
+  },
+  {
+    "word": "women",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "according",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "began",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "started",
+        "commenced"
+      ]
+    }
+  },
+  {
+    "word": "lest",
+    "verdict": "hold",
+    "why": "노트가 lest 뒤의 not을 언제나 틀렸다고 단정한다. 부정되는 내용을 우려하는 문장에서는 별도 not의 가능성이 있으므로 문법 범위를 확인해야 한다.",
+    "skips": {
+      "synonyms": "원뜻·용법 검토 보류로 보완도 보류한다."
+    }
+  },
+  {
+    "word": "brought",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "delivered",
+        "carried"
+      ]
+    }
+  },
+  {
+    "word": "useless",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "ineffective",
+        "worthless"
+      ]
+    }
+  },
+  {
+    "word": "saw",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "saw a bird",
+        "saw him leave"
+      ]
+    }
+  },
+  {
+    "word": "feet",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "moving",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "touching",
+        "affecting"
+      ]
+    }
+  },
+  {
+    "word": "said",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "stated",
+        "uttered"
+      ]
+    }
+  },
+  {
+    "word": "o'clock",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "lye",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "theirs",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "careless",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "negligent",
+        "inattentive"
+      ]
+    }
+  },
+  {
+    "word": "wooden",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "flung",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "hurled",
+        "threw"
+      ]
+    }
+  },
+  {
+    "word": "told",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "informed",
+        "notified"
+      ]
+    }
+  },
+  {
+    "word": "surprised",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "astonished",
+        "amazed"
+      ]
+    }
+  },
+  {
+    "word": "gave",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "provided",
+        "bestowed"
+      ]
+    }
+  },
+  {
+    "word": "agreed",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "consented",
+        "assented"
+      ]
+    }
+  },
+  {
+    "word": "armed",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "known",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "alas",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "alas for him",
+        "but alas"
+      ]
+    }
+  },
+  {
+    "word": "violently",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "forcefully",
+        "fiercely"
+      ]
+    }
+  },
+  {
+    "word": "took",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "seized",
+        "grabbed"
+      ]
+    }
+  },
+  {
+    "word": "sufficiently",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "adequately",
+        "enough"
+      ]
+    }
+  },
+  {
+    "word": "startled",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "alarmed",
+        "surprised"
+      ]
+    }
+  },
+  {
+    "word": "came",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "begun",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "started",
+        "commenced"
+      ]
+    }
+  },
+  {
+    "word": "impatient",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "inclined",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "disposed",
+        "prone"
+      ]
+    }
+  },
+  {
+    "word": "assured",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "confident",
+        "self-possessed"
+      ]
+    }
+  },
+  {
+    "word": "wildly",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "frenziedly",
+        "unrestrainedly"
+      ]
+    }
+  },
+  {
+    "word": "boldly",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "daringly",
+        "fearlessly"
+      ]
+    }
+  },
+  {
+    "word": "patiently",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "tolerantly",
+        "forbearingly"
+      ]
+    }
+  },
+  {
+    "word": "letters",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "missives",
+        "epistles"
+      ]
+    }
+  },
+  {
+    "word": "disposed",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "inclined",
+        "minded"
+      ]
+    }
+  },
+  {
+    "word": "cheerfully",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "happily",
+        "merrily"
+      ]
+    }
+  },
+  {
+    "word": "solemnly",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "gravely",
+        "earnestly"
+      ]
+    }
+  },
+  {
+    "word": "fled",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "escaped",
+        "decamped"
+      ]
+    }
+  },
+  {
+    "word": "bade",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "ordered",
+        "commanded"
+      ]
+    }
+  },
+  {
+    "word": "went",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "departed",
+        "left"
+      ]
+    }
+  },
+  {
+    "word": "faintly",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "dimly",
+        "indistinctly"
+      ]
+    }
+  },
+  {
+    "word": "coldly",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "aloofly",
+        "unfeelingly"
+      ]
+    }
+  },
+  {
+    "word": "whither",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "whither dost thou go",
+        "whither shall we go"
+      ]
+    }
+  },
+  {
+    "word": "confession",
+    "verdict": "hold",
+    "why": "노트가 사랑 고백에는 confession을 쓸 수 없다고 단정한다. confession of love 같은 정상 명사 용법의 사전 근거를 확인해야 한다.",
+    "skips": {
+      "synonyms": "원뜻·용법 검토 보류로 보완도 보류한다."
+    }
+  },
+  {
+    "word": "fro",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "openly",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "publicly",
+        "overtly"
+      ]
+    }
+  }
+]

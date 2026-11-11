@@ -1,0 +1,1194 @@
+[
+  {
+    "word": "monist",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "neutral monist",
+        "materialist monist"
+      ]
+    },
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 유의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "monopolizers",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "market monopolizers",
+        "powerful monopolizers"
+      ],
+      "synonyms": [
+        "monopolists",
+        "cornerers"
+      ]
+    }
+  },
+  {
+    "word": "mothercraft",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "mothercraft classes",
+        "mothercraft training"
+      ]
+    },
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 유의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "mouldiness",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "smell of mouldiness",
+        "musty mouldiness"
+      ]
+    },
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 유의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "muleters",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "collocations": "이 뜻에 맞는 자연스러운 연어 두 개를 확실히 확인하지 못했다.",
+      "ipa": "이 표기형의 표준 발음을 확실히 확인하지 못했다."
+    }
+  },
+  {
+    "word": "mulga",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "mulga scrub",
+        "mulga woodland"
+      ]
+    },
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 유의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "multi-faceted",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "multi-faceted problem",
+        "multi-faceted approach"
+      ],
+      "synonyms": [
+        "multidimensional",
+        "many-sided"
+      ]
+    }
+  },
+  {
+    "word": "multi-floor",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "multi-floor building",
+        "multi-floor office"
+      ],
+      "synonyms": [
+        "multistorey",
+        "multilevel"
+      ]
+    }
+  },
+  {
+    "word": "municipally",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "municipally owned",
+        "municipally funded"
+      ]
+    },
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 유의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "narcotize",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "narcotize the public",
+        "narcotize the patient"
+      ],
+      "ipa": "/ˈnɑːkətaɪz/"
+    }
+  },
+  {
+    "word": "narcotizing",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "narcotizing effect",
+        "narcotizing influence"
+      ],
+      "ipa": "/ˈnɑːkətaɪzɪŋ/"
+    }
+  },
+  {
+    "word": "needlessness",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "needlessness of suffering",
+        "needlessness of worry"
+      ]
+    },
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 유의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "neglectfulness",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "parental neglectfulness",
+        "sheer neglectfulness"
+      ],
+      "ipa": "/nɪˈɡlektfəlnəs/"
+    }
+  },
+  {
+    "word": "neo-liberal",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "neo-liberal policies",
+        "neo-liberal reforms"
+      ]
+    },
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 유의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "neo-paganism",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "modern neo-paganism",
+        "contemporary neo-paganism"
+      ]
+    },
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 유의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "newsmakers",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "leading newsmakers",
+        "major newsmakers"
+      ]
+    },
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 유의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "nightlight",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "ipa": "/ˈnaɪtlaɪt/"
+    },
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 유의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "non-anglophone",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "non-anglophone countries",
+        "non-anglophone students"
+      ]
+    },
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 유의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "non-corporate",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "non-corporate media",
+        "non-corporate businesses"
+      ]
+    },
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 유의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "non-custodial",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "non-custodial sentence",
+        "non-custodial penalties"
+      ]
+    },
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 유의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "non-denominational",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "non-denominational chapel",
+        "non-denominational church"
+      ],
+      "synonyms": [
+        "nondenominational",
+        "undenominational"
+      ]
+    }
+  },
+  {
+    "word": "non-discrimination",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "non-discrimination policy",
+        "non-discrimination clause"
+      ]
+    },
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 유의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "non-disruptive",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "non-disruptive technology",
+        "non-disruptive behavior"
+      ]
+    },
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 유의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "non-dogmatic",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "non-dogmatic approach",
+        "non-dogmatic attitude"
+      ]
+    },
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 유의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "non-hierarchical",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "non-hierarchical organization",
+        "non-hierarchical structure"
+      ],
+      "synonyms": [
+        "nonhierarchical",
+        "hierarchy-free"
+      ]
+    }
+  },
+  {
+    "word": "non-institutional",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "non-institutional care",
+        "non-institutional settings"
+      ]
+    },
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 유의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "non-materialist",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "non-materialist values",
+        "non-materialist philosophy"
+      ]
+    },
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 유의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "non-monastic",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "non-monastic clergy",
+        "non-monastic communities"
+      ]
+    },
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 유의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "non-normal",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "non-normal distribution",
+        "non-normal data"
+      ],
+      "synonyms": [
+        "nonnormal",
+        "abnormal"
+      ]
+    }
+  },
+  {
+    "word": "non-religion",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "study of non-religion",
+        "religion and non-religion"
+      ]
+    },
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 유의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "non-rich",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "non-rich households",
+        "non-rich countries"
+      ]
+    },
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 유의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "non-scholarly",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "non-scholarly sources",
+        "non-scholarly writing"
+      ],
+      "synonyms": [
+        "unscholarly",
+        "nonacademic"
+      ]
+    }
+  },
+  {
+    "word": "non-secular",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "non-secular schools",
+        "non-secular institutions"
+      ],
+      "synonyms": [
+        "religious",
+        "sacred"
+      ]
+    }
+  },
+  {
+    "word": "non-selves",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "collocations": "이 뜻에 맞는 자연스러운 연어 두 개를 확실히 확인하지 못했다.",
+      "synonyms": "대표 뜻과 품사가 같은 확실한 유의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "non-spiritual",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "non-spiritual needs",
+        "non-spiritual matters"
+      ]
+    },
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 유의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "non-subject",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "collocations": "이 뜻에 맞는 자연스러운 연어 두 개를 확실히 확인하지 못했다.",
+      "synonyms": "대표 뜻과 품사가 같은 확실한 유의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "noncompliant",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "noncompliant patient",
+        "noncompliant behavior"
+      ],
+      "ipa": "/ˌnɒnkəmˈplaɪənt/"
+    }
+  },
+  {
+    "word": "nonhierarchical",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "nonhierarchical organization",
+        "nonhierarchical structure"
+      ],
+      "ipa": "/ˌnɒnhaɪəˈrɑːkɪkəl/"
+    }
+  },
+  {
+    "word": "nonsuccess",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "nonsuccess of the attempt",
+        "reasons for nonsuccess"
+      ],
+      "synonyms": [
+        "failure",
+        "lack of success"
+      ]
+    }
+  },
+  {
+    "word": "oarblade",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "wooden oarblade",
+        "broad oarblade"
+      ]
+    },
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 유의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "obsessiveness",
+    "verdict": "hold",
+    "fills": {
+      "collocations": [
+        "obsessiveness about detail",
+        "unhealthy obsessiveness"
+      ],
+      "ipa": "/əbˈsesɪvnəs/"
+    },
+    "why": "노트가 obsessed about을 오류라고 단정한다. 허용되는 보어 및 구성의 범위를 공식 사전으로 확인해야 한다."
+  },
+  {
+    "word": "oomptieth",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "collocations": "이 뜻에 맞는 자연스러운 연어 두 개를 확실히 확인하지 못했다.",
+      "ipa": "이 표기형의 표준 발음을 확실히 확인하지 못했다."
+    }
+  },
+  {
+    "word": "organette",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "collocations": "이 뜻에 맞는 자연스러운 연어 두 개를 확실히 확인하지 못했다.",
+      "synonyms": "대표 뜻과 품사가 같은 확실한 유의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "over-exploitation",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "over-exploitation of resources",
+        "over-exploitation of fisheries"
+      ]
+    },
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 유의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "over-precaution",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "collocations": "이 뜻에 맞는 자연스러운 연어 두 개를 확실히 확인하지 못했다.",
+      "synonyms": "대표 뜻과 품사가 같은 확실한 유의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "over-tilling",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "over-tilling the soil",
+        "damage from over-tilling"
+      ]
+    },
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 유의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "over-vehement",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "over-vehement denial",
+        "over-vehement protest"
+      ]
+    },
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 유의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "overbend",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "overbend the wire",
+        "overbend the knee"
+      ]
+    },
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 유의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "overhearings",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "chance overhearings",
+        "accidental overhearings"
+      ]
+    },
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 유의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "overhunting",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "ipa": "/ˌəʊvəˈhʌntɪŋ/"
+    },
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 유의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "papish",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "collocations": "이 뜻에 맞는 자연스러운 연어 두 개를 확실히 확인하지 못했다.",
+      "synonyms": "대표 뜻과 품사가 같은 확실한 유의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "patrimonialism",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "traditional patrimonialism",
+        "political patrimonialism"
+      ]
+    },
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 유의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "paviers",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "collocations": "이 뜻에 맞는 자연스러운 연어 두 개를 확실히 확인하지 못했다.",
+      "synonyms": "대표 뜻과 품사가 같은 확실한 유의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "paycheque",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "paycheck",
+        "pay packet"
+      ],
+      "ipa": "/ˈpeɪtʃek/"
+    }
+  },
+  {
+    "word": "paycheques",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "paychecks",
+        "pay packets"
+      ],
+      "ipa": "/ˈpeɪtʃeks/"
+    }
+  },
+  {
+    "word": "phenometer",
+    "verdict": "hold",
+    "skips": {
+      "collocations": "이 뜻에 맞는 자연스러운 연어 두 개를 확실히 확인하지 못했다.",
+      "synonyms": "대표 뜻과 품사가 같은 확실한 유의어 두 개를 확보하지 못했다."
+    },
+    "why": "기상 관측기라는 정의가 표제어의 실제 장치 기능과 맞는지 공식 사전 확인이 필요하다."
+  },
+  {
+    "word": "phycocyanin",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "phycocyanin pigment",
+        "phycocyanin content"
+      ]
+    },
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 유의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "phycoerythrin",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "phycoerythrin pigment",
+        "phycoerythrin fluorescence"
+      ]
+    },
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 유의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "piggishness",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "sheer piggishness",
+        "greed and piggishness"
+      ],
+      "ipa": "/ˈpɪɡɪʃnəs/"
+    }
+  },
+  {
+    "word": "platonizing",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "platonizing philosophy",
+        "platonizing tendency"
+      ]
+    },
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 유의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "polyandrous",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "polyandrous species",
+        "polyandrous marriage"
+      ]
+    },
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 유의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "polygynous",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "polygynous species",
+        "polygynous mating"
+      ]
+    },
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 유의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "porphyrin",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "porphyrin ring",
+        "porphyrin synthesis"
+      ]
+    },
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 유의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "post-colonialist",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "post-colonialist theory",
+        "post-colonialist literature"
+      ]
+    },
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 유의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "post-conflict",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "post-conflict reconstruction",
+        "post-conflict societies"
+      ]
+    },
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 유의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "post-days",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "collocations": "이 뜻에 맞는 자연스러운 연어 두 개를 확실히 확인하지 못했다.",
+      "synonyms": "대표 뜻과 품사가 같은 확실한 유의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "post-humanity",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "collocations": "이 뜻에 맞는 자연스러운 연어 두 개를 확실히 확인하지 못했다.",
+      "synonyms": "대표 뜻과 품사가 같은 확실한 유의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "post-industrial",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "post-industrial society",
+        "post-industrial economy"
+      ]
+    },
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 유의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "post-millennial",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "post-millennial generation",
+        "post-millennial culture"
+      ]
+    },
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 유의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "post-recession",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "post-recession recovery",
+        "post-recession economy"
+      ]
+    },
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 유의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "post-rider",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "mounted post-rider",
+        "royal post-rider"
+      ]
+    },
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 유의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "post-traumatic",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "post-traumatic stress",
+        "post-traumatic symptoms"
+      ]
+    },
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 유의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "postmoderns",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "collocations": "이 뜻에 맞는 자연스러운 연어 두 개를 확실히 확인하지 못했다.",
+      "synonyms": "대표 뜻과 품사가 같은 확실한 유의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "pre-empting",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "pre-empting criticism",
+        "pre-empting the market"
+      ]
+    },
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 유의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "pre-exist",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "pre-exist the agreement",
+        "pre-exist the institution"
+      ]
+    },
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 유의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "pre-exists",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "pre-exists the individual",
+        "pre-exists the contract"
+      ]
+    },
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 유의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "pre-menstrual",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "pre-menstrual symptoms",
+        "pre-menstrual syndrome"
+      ]
+    },
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 유의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "pre-modern",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "pre-modern society",
+        "pre-modern Europe"
+      ]
+    },
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 유의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "preparedly",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "collocations": "이 뜻에 맞는 자연스러운 연어 두 개를 확실히 확인하지 못했다.",
+      "synonyms": "대표 뜻과 품사가 같은 확실한 유의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "pro-capitalist",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "pro-capitalist policies",
+        "pro-capitalist position"
+      ]
+    },
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 유의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "pro-life",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "pro-life group",
+        "pro-life movement"
+      ]
+    },
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 유의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "prosthetic",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "prosthetic leg",
+        "prosthetic limb"
+      ]
+    },
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 유의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "pumpkinheaded",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "collocations": "이 뜻에 맞는 자연스러운 연어 두 개를 확실히 확인하지 못했다.",
+      "synonyms": "대표 뜻과 품사가 같은 확실한 유의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "pushback",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "resistance",
+        "opposition"
+      ],
+      "ipa": "/ˈpʊʃbæk/"
+    }
+  },
+  {
+    "word": "quasiparticle",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "quasiparticle excitations",
+        "quasiparticle energy"
+      ]
+    },
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 유의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "rataplan",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "rataplan of drums",
+        "distant rataplan"
+      ]
+    },
+    "skips": {
+      "ipa": "이 표기형의 표준 발음을 확실히 확인하지 못했다."
+    }
+  },
+  {
+    "word": "re-offend",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "likely to re-offend",
+        "re-offend after release"
+      ]
+    },
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 유의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "re-passed",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "passed and re-passed",
+        "re-passed the window"
+      ]
+    },
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 유의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "rebranded",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "ipa": "/ˌriːˈbrændɪd/"
+    },
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 유의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "redescending",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "collocations": "이 뜻에 맞는 자연스러운 연어 두 개를 확실히 확인하지 못했다.",
+      "synonyms": "대표 뜻과 품사가 같은 확실한 유의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "reemergence",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "reemergence of disease",
+        "sudden reemergence"
+      ],
+      "synonyms": [
+        "reappearance",
+        "resurgence"
+      ]
+    }
+  },
+  {
+    "word": "reflowing",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "collocations": "이 뜻에 맞는 자연스러운 연어 두 개를 확실히 확인하지 못했다.",
+      "synonyms": "대표 뜻과 품사가 같은 확실한 유의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "reinvention",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "personal reinvention",
+        "constant reinvention"
+      ]
+    },
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 유의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "reoccurring",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "recurring",
+        "recurrent"
+      ],
+      "ipa": "/ˌriːəˈkɜːrɪŋ/"
+    }
+  },
+  {
+    "word": "representativeness",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "ipa": "/ˌreprɪˈzentətɪvnəs/"
+    },
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 유의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "revengers",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "relentless revengers",
+        "vengeful revengers"
+      ],
+      "synonyms": [
+        "avengers",
+        "vindicators"
+      ]
+    }
+  },
+  {
+    "word": "ribosomic",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "ribosomic proteins",
+        "ribosomic RNA"
+      ]
+    },
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 유의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "ritualize",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "ritualize everyday life",
+        "ritualize social behavior"
+      ],
+      "ipa": "/ˈrɪtʃuəlaɪz/"
+    }
+  },
+  {
+    "word": "rummager",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "collocations": "이 뜻에 맞는 자연스러운 연어 두 개를 확실히 확인하지 못했다.",
+      "synonyms": "대표 뜻과 품사가 같은 확실한 유의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "sandblast",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "sandblast the surface",
+        "sandblast old paint"
+      ]
+    },
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 유의어 두 개를 확보하지 못했다."
+    }
+  }
+]

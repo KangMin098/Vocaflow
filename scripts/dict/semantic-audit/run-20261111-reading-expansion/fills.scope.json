@@ -1,0 +1,14 @@
+{
+  "status": "PREPARED_NOT_APPROVED",
+  "completed_chunks": 41,
+  "judged_words": 4100,
+  "withheld_words": 236,
+  "rows": 2791,
+  "fields": {
+    "collocations": 1903,
+    "synonyms": 782,
+    "ipa": 441
+  },
+  "apply_sha256": "4fc2eb726a280da8f35990d44ef3fcbe3e496e3bfe55ec8a9739e69aa2780a7e",
+  "rollback_sha256": "7c12a281c4707f27c2449f44c288f1497b2486008f627492a54bef7c02623cc8"
+}

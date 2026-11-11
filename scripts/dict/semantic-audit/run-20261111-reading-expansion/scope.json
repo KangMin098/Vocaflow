@@ -1,0 +1,22 @@
+{
+  "export_date": "2026-11-11",
+  "status": "IN_PROGRESS",
+  "words": 21125,
+  "chunks": 212,
+  "previously_reviewed_words_excluded": 11704,
+  "source": "Non-noise lemmas in published library_book_vocabularies plus exact dictionary words in published library_article_vocabularies; archived dictionary rows excluded",
+  "priority": "Missing requested fields first; then distinct published books/articles, occurrence count, frequency rank, word",
+  "gaps": {
+    "collocations": 4737,
+    "synonyms": 5040,
+    "ipa": 665,
+    "missing_any_words": 9283
+  },
+  "semantics": "Direct first-pass review plus source-verified corrections; no_obvious_issue is not exhaustive dictionary certification",
+  "fill_fields": [
+    "collocations",
+    "synonyms",
+    "ipa"
+  ],
+  "db_writes": false
+}

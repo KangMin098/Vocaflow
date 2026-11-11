@@ -1,0 +1,1099 @@
+[
+  {
+    "word": "rien",
+    "verdict": "hold",
+    "skips": {
+      "collocations": "표제어를 포함하는 확실한 자연스러운 연어 두 개를 확인하지 못했다.",
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못했다."
+    },
+    "why": "프랑스어 rien을 영어 감탄사와 천만에라는 응답으로 처리한 설명의 범위가 불확실하다."
+  },
+  {
+    "word": "starveling",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "poor starveling",
+        "little starveling"
+      ]
+    },
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "lynching",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "racial lynching",
+        "history of lynching"
+      ]
+    },
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "raison",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "collocations": "표제어를 포함하는 확실한 자연스러운 연어 두 개를 확인하지 못했다.",
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "greybeard",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "old greybeard",
+        "wise greybeard"
+      ],
+      "ipa": "/ˈɡreɪbɪəd/"
+    }
+  },
+  {
+    "word": "ladylove",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "his ladylove",
+        "young ladylove"
+      ],
+      "ipa": "/ˈleɪdilʌv/"
+    }
+  },
+  {
+    "word": "overplus",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "overplus of grain",
+        "overplus of wealth"
+      ],
+      "ipa": "/ˈəʊvəplʌs/"
+    }
+  },
+  {
+    "word": "overtired",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "exhausted",
+        "fatigued"
+      ],
+      "ipa": "/ˌəʊvəˈtaɪəd/"
+    }
+  },
+  {
+    "word": "saddlebow",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "front saddlebow",
+        "wooden saddlebow"
+      ],
+      "ipa": "/ˈsædəlbəʊ/"
+    }
+  },
+  {
+    "word": "unfixed",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "unfixed meaning",
+        "remain unfixed"
+      ],
+      "ipa": "/ʌnˈfɪkst/"
+    }
+  },
+  {
+    "word": "ungoverned",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "ungoverned territory",
+        "ungoverned spaces"
+      ],
+      "ipa": "/ʌnˈɡʌvənd/"
+    }
+  },
+  {
+    "word": "unsubdued",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "unconquered",
+        "unvanquished"
+      ],
+      "ipa": "/ˌʌnsəbˈdjuːd/"
+    }
+  },
+  {
+    "word": "venturous",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "venturous spirit",
+        "venturous enterprise"
+      ],
+      "ipa": "/ˈventʃərəs/"
+    }
+  },
+  {
+    "word": "mammy",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "my mammy",
+        "her mammy"
+      ],
+      "ipa": "/ˈmæmi/"
+    }
+  },
+  {
+    "word": "cuirassier",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "French cuirassier",
+        "cuirassier regiment"
+      ]
+    },
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "pistoles",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못했다.",
+      "ipa": "이 표기형의 표준 발음을 확실히 확인하지 못했다."
+    }
+  },
+  {
+    "word": "chambre",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "collocations": "표제어를 포함하는 확실한 자연스러운 연어 두 개를 확인하지 못했다.",
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "parle",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "parley",
+        "negotiate"
+      ]
+    },
+    "skips": {
+      "collocations": "표제어를 포함하는 확실한 자연스러운 연어 두 개를 확인하지 못했다."
+    }
+  },
+  {
+    "word": "deliberative",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "deliberative process",
+        "deliberative assembly"
+      ]
+    },
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "fifthly",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "collocations": "표제어를 포함하는 확실한 자연스러운 연어 두 개를 확인하지 못했다.",
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "footpad",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "armed footpad",
+        "highway footpad"
+      ],
+      "ipa": "/ˈfʊtpæd/"
+    }
+  },
+  {
+    "word": "lamplighter",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "old lamplighter",
+        "town lamplighter"
+      ]
+    },
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "procurable",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "readily procurable",
+        "easily procurable"
+      ],
+      "ipa": "/prəˈkjʊərəbəl/"
+    }
+  },
+  {
+    "word": "twopenny",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "twopenny loaf",
+        "twopenny stamp"
+      ],
+      "ipa": "/ˈtʌpəni/"
+    }
+  },
+  {
+    "word": "pippin",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "Cox's Orange Pippin",
+        "pippin apple"
+      ]
+    },
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "despiteful",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "despiteful remarks",
+        "despiteful treatment"
+      ],
+      "ipa": "/dɪˈspaɪtfəl/"
+    }
+  },
+  {
+    "word": "dishonourably",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "dishonourably discharged",
+        "behaved dishonourably"
+      ],
+      "ipa": "/dɪsˈɒnərəbli/"
+    }
+  },
+  {
+    "word": "falteringly",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "spoke falteringly",
+        "answered falteringly"
+      ],
+      "ipa": "/ˈfɔːltərɪŋli/"
+    }
+  },
+  {
+    "word": "furbished",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "furbished swords",
+        "freshly furbished"
+      ],
+      "synonyms": [
+        "polished",
+        "burnished"
+      ]
+    }
+  },
+  {
+    "word": "heartedly",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "collocations": "표제어를 포함하는 확실한 자연스러운 연어 두 개를 확인하지 못했다.",
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "misanthropic",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "misanthropic views",
+        "misanthropic attitude"
+      ],
+      "ipa": "/ˌmɪsənˈθrɒpɪk/"
+    }
+  },
+  {
+    "word": "schemers",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "plotters",
+        "intriguers"
+      ],
+      "ipa": "/ˈskiːməz/"
+    }
+  },
+  {
+    "word": "tidily",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "neatly",
+        "orderly"
+      ],
+      "ipa": "/ˈtaɪdɪli/"
+    }
+  },
+  {
+    "word": "musketeer",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "French musketeer",
+        "royal musketeer"
+      ]
+    },
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "oilcan",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "small oilcan",
+        "metal oilcan"
+      ]
+    },
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "doo",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "collocations": "표제어를 포함하는 확실한 자연스러운 연어 두 개를 확인하지 못했다.",
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "imago",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "adult imago",
+        "parental imago"
+      ]
+    },
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "darky",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "collocations": "표제어를 포함하는 확실한 자연스러운 연어 두 개를 확인하지 못했다.",
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "humourous",
+    "verdict": "hold",
+    "skips": {
+      "collocations": "표제어를 포함하는 확실한 자연스러운 연어 두 개를 확인하지 못했다.",
+      "ipa": "이 표기형의 표준 발음을 확실히 확인하지 못했다."
+    },
+    "why": "대표 뜻에는 영국 표기라고 쓰였지만 노트는 양쪽 영어에서 오기라고 설명한다. 해당 변이형의 역사적 표기 여부와 저장 뜻의 일관성을 확인해야 한다."
+  },
+  {
+    "word": "lettre",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "collocations": "표제어를 포함하는 확실한 자연스러운 연어 두 개를 확인하지 못했다.",
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "perdu",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "lie perdu",
+        "lying perdu"
+      ],
+      "synonyms": [
+        "concealed",
+        "hidden"
+      ]
+    }
+  },
+  {
+    "word": "windbag",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "pompous windbag",
+        "old windbag"
+      ],
+      "ipa": "/ˈwɪndbæɡ/"
+    }
+  },
+  {
+    "word": "bric",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "collocations": "표제어를 포함하는 확실한 자연스러운 연어 두 개를 확인하지 못했다.",
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "drunkenly",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "ipa": "/ˈdrʌŋkənli/"
+    },
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "fervency",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "religious fervency",
+        "fervency of prayer"
+      ],
+      "ipa": "/ˈfɜːvənsi/"
+    }
+  },
+  {
+    "word": "loutish",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "loutish behavior",
+        "loutish manners"
+      ],
+      "ipa": "/ˈlaʊtɪʃ/"
+    }
+  },
+  {
+    "word": "omnivorous",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "omnivorous animals",
+        "omnivorous diet"
+      ]
+    },
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "pailful",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "pailful of water",
+        "pailful of milk"
+      ],
+      "ipa": "/ˈpeɪlfʊl/"
+    }
+  },
+  {
+    "word": "perplexedly",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "looked perplexedly",
+        "asked perplexedly"
+      ]
+    },
+    "skips": {
+      "ipa": "이 표기형의 표준 발음을 확실히 확인하지 못했다."
+    }
+  },
+  {
+    "word": "sentimentalism",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "sentimentality",
+        "mawkishness"
+      ],
+      "ipa": "/ˌsentɪˈmentəlɪzəm/"
+    }
+  },
+  {
+    "word": "mio",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "collocations": "표제어를 포함하는 확실한 자연스러운 연어 두 개를 확인하지 못했다.",
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "cm",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "collocations": "표제어를 포함하는 확실한 자연스러운 연어 두 개를 확인하지 못했다.",
+      "ipa": "이 표기형의 표준 발음을 확실히 확인하지 못했다."
+    }
+  },
+  {
+    "word": "sawbones",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "old sawbones",
+        "army sawbones"
+      ],
+      "ipa": "/ˈsɔːbəʊnz/"
+    }
+  },
+  {
+    "word": "hee",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "collocations": "표제어를 포함하는 확실한 자연스러운 연어 두 개를 확인하지 못했다.",
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "workwoman",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "skilled workwoman",
+        "expert workwoman"
+      ]
+    },
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "cutlas",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "draw a cutlas",
+        "brandish a cutlas"
+      ]
+    },
+    "skips": {
+      "ipa": "이 표기형의 표준 발음을 확실히 확인하지 못했다."
+    }
+  },
+  {
+    "word": "mer",
+    "verdict": "hold",
+    "skips": {
+      "collocations": "표제어를 포함하는 확실한 자연스러운 연어 두 개를 확인하지 못했다.",
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못했다."
+    },
+    "why": "대표 품사는 명사이지만 뜻은 합성 요소이며 상세 뜻 품사는 prefix이다. 독립 명사 용례인지 확인하기 전 보완을 보류한다."
+  },
+  {
+    "word": "costard",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "costard apple",
+        "costard tree"
+      ]
+    },
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "goodwife",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "goodwife of the house",
+        "the innkeeper's goodwife"
+      ]
+    },
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "quoi",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "collocations": "표제어를 포함하는 확실한 자연스러운 연어 두 개를 확인하지 못했다.",
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "axletree",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "wooden axletree",
+        "broken axletree"
+      ]
+    },
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "fruiterer",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "local fruiterer",
+        "fruiterer's shop"
+      ]
+    },
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "immolation",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "ritual immolation",
+        "sacrificial immolation"
+      ]
+    },
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "outmost",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "outmost layer",
+        "outmost ring"
+      ],
+      "ipa": "/ˈaʊtməʊst/"
+    }
+  },
+  {
+    "word": "sublieutenant",
+    "verdict": "hold",
+    "skips": {
+      "collocations": "표제어를 포함하는 확실한 자연스러운 연어 두 개를 확인하지 못했다.",
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못했다."
+    },
+    "why": "sublieutenant를 부사관으로 풀이한 대표 뜻과 해군 위관 계급이라는 노트가 충돌한다. 공식 계급표 대조 후 좁게 교정할 필요가 있다."
+  },
+  {
+    "word": "unshod",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "unshod horse",
+        "unshod feet"
+      ],
+      "ipa": "/ʌnˈʃɒd/"
+    }
+  },
+  {
+    "word": "ast",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "collocations": "표제어를 포함하는 확실한 자연스러운 연어 두 개를 확인하지 못했다.",
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "hawkers",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "street hawkers",
+        "hawkers selling food"
+      ],
+      "synonyms": [
+        "peddlers",
+        "street vendors"
+      ]
+    }
+  },
+  {
+    "word": "indispensably",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "indispensably necessary",
+        "indispensably useful"
+      ]
+    },
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "responsively",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "responded responsively",
+        "listened responsively"
+      ]
+    },
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "shamefacedness",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "ipa": "/ˈʃeɪmfeɪsɪdnəs/"
+    },
+    "skips": {
+      "collocations": "표제어를 포함하는 확실한 자연스러운 연어 두 개를 확인하지 못했다."
+    }
+  },
+  {
+    "word": "simpleness",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "simpleness of heart",
+        "simpleness of life"
+      ],
+      "ipa": "/ˈsɪmpəlnəs/"
+    }
+  },
+  {
+    "word": "temporally",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "temporally separated",
+        "temporally ordered"
+      ]
+    },
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "unforgotten",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "remain unforgotten",
+        "still unforgotten"
+      ]
+    },
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "untravelled",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "untravelled roads",
+        "untravelled paths"
+      ],
+      "ipa": "/ʌnˈtrævəld/"
+    }
+  },
+  {
+    "word": "vs",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "collocations": "표제어를 포함하는 확실한 자연스러운 연어 두 개를 확인하지 못했다.",
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "weel",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "collocations": "표제어를 포함하는 확실한 자연스러운 연어 두 개를 확인하지 못했다.",
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "gie",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "collocations": "표제어를 포함하는 확실한 자연스러운 연어 두 개를 확인하지 못했다.",
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "intellectualism",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "abstract intellectualism",
+        "religious intellectualism"
+      ]
+    },
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "drugget",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "coarse drugget",
+        "drugget carpet"
+      ]
+    },
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "lieutenancy",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "army lieutenancy",
+        "naval lieutenancy"
+      ]
+    },
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "sixthly",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "collocations": "표제어를 포함하는 확실한 자연스러운 연어 두 개를 확인하지 못했다.",
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "holm",
+    "verdict": "hold",
+    "fills": {
+      "collocations": [
+        "holm oak",
+        "holm tree"
+      ]
+    },
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못했다."
+    },
+    "why": "holm oak의 한국어 이름을 털가시나무라고 한 부분의 정확한 종 대응은 확인이 필요하다."
+  },
+  {
+    "word": "pettifogger",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "legal pettifogger",
+        "mere pettifogger"
+      ],
+      "ipa": "/ˈpetifɒɡə/"
+    }
+  },
+  {
+    "word": "tableaux",
+    "verdict": "hold",
+    "fills": {
+      "collocations": [
+        "tableaux vivants",
+        "historical tableaux"
+      ]
+    },
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못했다."
+    },
+    "why": "노트가 tableau와 tableaux의 발음이 같다고 단정하지만 영어 복수형의 발음에 어말 z가 나타날 수 있어 공식 사전 확인이 필요하다."
+  },
+  {
+    "word": "omni",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "collocations": "표제어를 포함하는 확실한 자연스러운 연어 두 개를 확인하지 못했다.",
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "apperceive",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "collocations": "표제어를 포함하는 확실한 자연스러운 연어 두 개를 확인하지 못했다.",
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "monolog",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "ipa": "/ˈmɒnəlɒɡ/"
+    },
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "stickiness",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "tackiness",
+        "adhesiveness"
+      ],
+      "ipa": "/ˈstɪkinəs/"
+    }
+  },
+  {
+    "word": "droit",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "droit de suite",
+        "droit du seigneur"
+      ]
+    },
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "quatre",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "collocations": "표제어를 포함하는 확실한 자연스러운 연어 두 개를 확인하지 못했다.",
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "courant",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "au courant",
+        "courant dance"
+      ]
+    },
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "sola",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "collocations": "표제어를 포함하는 확실한 자연스러운 연어 두 개를 확인하지 못했다.",
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "enchanters",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "powerful enchanters",
+        "evil enchanters"
+      ],
+      "synonyms": [
+        "sorcerers",
+        "magicians"
+      ]
+    }
+  },
+  {
+    "word": "fallings",
+    "verdict": "hold",
+    "skips": {
+      "collocations": "표제어를 포함하는 확실한 자연스러운 연어 두 개를 확인하지 못했다.",
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못했다."
+    },
+    "why": "fallings는 falling의 복수형인데 저장 뜻은 fall의 복수라고 설명한다. 노트의 fall이 보통 불가산이라는 일반화도 다의어 용법 확인이 필요하다."
+  },
+  {
+    "word": "godlessness",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "modern godlessness",
+        "spread of godlessness"
+      ],
+      "ipa": "/ˈɡɒdləsnəs/"
+    }
+  },
+  {
+    "word": "grammatically",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "ipa": "/ɡrəˈmætɪkli/"
+    },
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "horsepond",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "old horsepond",
+        "village horsepond"
+      ]
+    },
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "incomprehension",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "ipa": "/ˌɪnkɒmprɪˈhenʃən/"
+    },
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "innyard",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "crowded innyard",
+        "old innyard"
+      ]
+    },
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못했다."
+    }
+  }
+]

@@ -1,0 +1,888 @@
+[
+  {
+    "word": "cricketer",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 동의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "aesthete",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "cultivated aesthete",
+        "young aesthete"
+      ]
+    }
+  },
+  {
+    "word": "disfranchise",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "disfranchise voters",
+        "disfranchise citizens"
+      ]
+    }
+  },
+  {
+    "word": "fess",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "fess up",
+        "fess up to mistakes"
+      ]
+    }
+  },
+  {
+    "word": "snick",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "snick the thread",
+        "snick the ball"
+      ]
+    }
+  },
+  {
+    "word": "ornery",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "ornery mule",
+        "ornery old man"
+      ]
+    }
+  },
+  {
+    "word": "davit",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 동의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "nighthawk",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "common nighthawk",
+        "confirmed nighthawk"
+      ]
+    }
+  },
+  {
+    "word": "stoup",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "holy water stoup",
+        "stone stoup"
+      ]
+    }
+  },
+  {
+    "word": "polytheism",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 동의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "arrowhead",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 동의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "dandyism",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "literary dandyism",
+        "elegant dandyism"
+      ]
+    }
+  },
+  {
+    "word": "ethically",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "morally",
+        "honorably"
+      ]
+    }
+  },
+  {
+    "word": "smokehouse",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "old smokehouse",
+        "smokehouse ham"
+      ]
+    }
+  },
+  {
+    "word": "snowshoe",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 동의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "stenography",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "learn stenography",
+        "court stenography"
+      ]
+    }
+  },
+  {
+    "word": "summarise",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "ipa": "/ˈsʌməraɪz/"
+    }
+  },
+  {
+    "word": "transferability",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 동의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "trusteeship",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "trusteeship agreement",
+        "international trusteeship"
+      ]
+    }
+  },
+  {
+    "word": "without",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 동의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "abscess",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 동의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "coasted",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "glided",
+        "freewheeled"
+      ]
+    }
+  },
+  {
+    "word": "libretto",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 동의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "sissy",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "such a sissy",
+        "called a sissy"
+      ]
+    }
+  },
+  {
+    "word": "miscellany",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "miscellany of essays",
+        "literary miscellany"
+      ]
+    }
+  },
+  {
+    "word": "cession",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "territorial cession",
+        "cession of rights"
+      ]
+    }
+  },
+  {
+    "word": "curmudgeon",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "grouch",
+        "crank"
+      ]
+    }
+  },
+  {
+    "word": "gorgon",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 동의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "tricolor",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "French tricolor",
+        "tricolor flag"
+      ]
+    }
+  },
+  {
+    "word": "codger",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "old codger",
+        "eccentric codger"
+      ]
+    }
+  },
+  {
+    "word": "sweetbread",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "veal sweetbread",
+        "lamb sweetbread"
+      ]
+    }
+  },
+  {
+    "word": "chivvy",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "chivvy someone along",
+        "chivvy into action"
+      ]
+    }
+  },
+  {
+    "word": "dominus",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "collocations": "표제어를 포함하는 자연스러운 연어 두 개를 확실히 확인하지 못했다."
+    }
+  },
+  {
+    "word": "hornbeam",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 동의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "moonstone",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 동의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "mullein",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "common mullein",
+        "mullein leaves"
+      ]
+    }
+  },
+  {
+    "word": "unguent",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "healing unguent",
+        "soothing unguent"
+      ]
+    }
+  },
+  {
+    "word": "eclogue",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "pastoral eclogue",
+        "Virgilian eclogue"
+      ]
+    }
+  },
+  {
+    "word": "snaffle",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "snaffle bit",
+        "loose-ring snaffle"
+      ]
+    }
+  },
+  {
+    "word": "triton",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "giant triton",
+        "triton shell"
+      ]
+    }
+  },
+  {
+    "word": "chasuble",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 동의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "jiujitsu",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "practice jiujitsu",
+        "jiujitsu training"
+      ]
+    }
+  },
+  {
+    "word": "sutler",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "army sutler",
+        "sutler's store"
+      ]
+    }
+  },
+  {
+    "word": "aneurism",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "brain aneurism",
+        "aortic aneurism"
+      ]
+    }
+  },
+  {
+    "word": "spanker",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "spanker sail",
+        "spanker boom"
+      ]
+    }
+  },
+  {
+    "word": "maist",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "maist deid",
+        "maist likely"
+      ]
+    }
+  },
+  {
+    "word": "grippe",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "attack of grippe",
+        "epidemic grippe"
+      ]
+    }
+  },
+  {
+    "word": "regicide",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 동의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "buildup",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "accumulation",
+        "accretion"
+      ]
+    }
+  },
+  {
+    "word": "choirboy",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 동의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "dispart",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "clouds dispart",
+        "dispart the clouds"
+      ]
+    }
+  },
+  {
+    "word": "granular",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "granular data",
+        "granular structure"
+      ]
+    }
+  },
+  {
+    "word": "guardhouse",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 동의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "novelette",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "romantic novelette",
+        "short novelette"
+      ]
+    }
+  },
+  {
+    "word": "re-enter",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 동의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "rejuvenation",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "urban rejuvenation",
+        "skin rejuvenation"
+      ]
+    }
+  },
+  {
+    "word": "relocate",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "move",
+        "resettle"
+      ]
+    }
+  },
+  {
+    "word": "verifiable",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "verifiable evidence",
+        "independently verifiable"
+      ]
+    }
+  },
+  {
+    "word": "wrongness",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "moral wrongness",
+        "inherent wrongness"
+      ]
+    }
+  },
+  {
+    "word": "shale",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 동의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "biomedical",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 동의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "sera",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 동의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "soloist",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 동의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "prophylactic",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "prophylactic antibiotics",
+        "prophylactic treatment"
+      ]
+    }
+  },
+  {
+    "word": "meningitis",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 동의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "befuddle",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "befuddle the mind",
+        "befuddle the reader"
+      ]
+    }
+  },
+  {
+    "word": "flywheel",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 동의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "tyke",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "little tyke",
+        "cheeky tyke"
+      ]
+    }
+  },
+  {
+    "word": "brainwave",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "sudden brainwave",
+        "brainwave activity"
+      ]
+    }
+  },
+  {
+    "word": "argot",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "criminal argot",
+        "specialized argot"
+      ]
+    }
+  },
+  {
+    "word": "madonna",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "Madonna and Child",
+        "Renaissance madonna"
+      ]
+    }
+  },
+  {
+    "word": "peon",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "lowly peon",
+        "debt peon"
+      ]
+    }
+  },
+  {
+    "word": "meringue",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 동의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "blunderbuss",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 동의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "currycomb",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 동의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "ormolu",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 동의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "rockery",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "rockery plants",
+        "small rockery"
+      ]
+    }
+  },
+  {
+    "word": "wether",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 동의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "blether",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "blether about nothing",
+        "blether on and on"
+      ]
+    }
+  },
+  {
+    "word": "commonweal",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "serve the commonweal",
+        "promote the commonweal"
+      ]
+    }
+  },
+  {
+    "word": "intendant",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 동의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "ragbag",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "ragbag of ideas",
+        "ragbag collection"
+      ]
+    }
+  },
+  {
+    "word": "tenterhooks",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 동의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "tumulus",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "burial tumulus",
+        "prehistoric tumulus"
+      ]
+    }
+  },
+  {
+    "word": "withe",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "willow withe",
+        "pliant withe"
+      ]
+    }
+  },
+  {
+    "word": "coruscate",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "coruscate with wit",
+        "diamonds coruscate"
+      ]
+    }
+  },
+  {
+    "word": "doux",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 동의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "hayseed",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "country hayseed",
+        "ignorant hayseed"
+      ]
+    }
+  },
+  {
+    "word": "heigh",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "collocations": "표제어를 포함하는 자연스러운 연어 두 개를 확실히 확인하지 못했다."
+    }
+  },
+  {
+    "word": "jejune",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "jejune argument",
+        "jejune prose"
+      ]
+    }
+  },
+  {
+    "word": "redbreast",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "robin redbreast",
+        "little redbreast"
+      ]
+    }
+  },
+  {
+    "word": "sumpter",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "sumpter horse",
+        "sumpter mule"
+      ]
+    }
+  },
+  {
+    "word": "foulard",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 동의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "rapscallion",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "little rapscallion",
+        "young rapscallion"
+      ]
+    }
+  },
+  {
+    "word": "viaticum",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 동의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "pursuivant",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 동의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "aigrette",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "diamond aigrette",
+        "feather aigrette"
+      ]
+    }
+  },
+  {
+    "word": "apologue",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "moral apologue",
+        "didactic apologue"
+      ]
+    }
+  },
+  {
+    "word": "gormandize",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "gormandize at the feast",
+        "gormandize on rich food"
+      ]
+    }
+  },
+  {
+    "word": "macaw",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 동의어 두 개를 확보하지 못했다."
+    }
+  }
+]

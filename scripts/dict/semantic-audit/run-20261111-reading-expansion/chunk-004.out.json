@@ -1,0 +1,1167 @@
+[
+  {
+    "word": "maladjustment",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "ipa": "ˌmæləˈdʒʌstmənt"
+    },
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "movingly",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "speak movingly",
+        "write movingly"
+      ],
+      "synonyms": [
+        "touchingly",
+        "poignantly"
+      ]
+    }
+  },
+  {
+    "word": "negress",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "the term negress",
+        "the word negress"
+      ]
+    },
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "pantaloon",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "the stock pantaloon",
+        "play the pantaloon"
+      ]
+    },
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "popish",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "popish practices",
+        "popish superstition"
+      ],
+      "ipa": "ˈpəʊpɪʃ"
+    }
+  },
+  {
+    "word": "ruination",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "financial ruination",
+        "bring ruination"
+      ],
+      "ipa": "ˌruːɪˈneɪʃən"
+    }
+  },
+  {
+    "word": "scurvily",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "behave scurvily",
+        "treat someone scurvily"
+      ]
+    },
+    "skips": {
+      "ipa": "표준 발음을 확신하지 못해 사전 대조 전에는 넣지 않는다."
+    }
+  },
+  {
+    "word": "stockingless",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "stockingless legs",
+        "go stockingless"
+      ]
+    },
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "tyrannise",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "tyrannise over others",
+        "tyrannise over servants"
+      ],
+      "ipa": "ˈtɪrənaɪz"
+    }
+  },
+  {
+    "word": "whoremonger",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "ipa": "ˈhɔːmʌŋɡə"
+    },
+    "skips": {
+      "collocations": "표제어를 포함하는 자연스러운 연어 두 개를 확실히 확보하지 못했다."
+    }
+  },
+  {
+    "word": "worriedly",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "anxiously",
+        "apprehensively"
+      ],
+      "ipa": "ˈwʌrɪdli"
+    }
+  },
+  {
+    "word": "yellowness",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "the yellowness of paper",
+        "a slight yellowness"
+      ],
+      "ipa": "ˈjeləʊnəs"
+    }
+  },
+  {
+    "word": "humph",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "collocations": "표제어를 포함하는 자연스러운 연어 두 개를 확실히 확보하지 못했다.",
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "dure",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "last",
+        "endure"
+      ]
+    },
+    "skips": {
+      "collocations": "표제어를 포함하는 자연스러운 연어 두 개를 확실히 확보하지 못했다."
+    }
+  },
+  {
+    "word": "lait",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "cafe au lait",
+        "cafe au lait spots"
+      ]
+    },
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "mun",
+    "verdict": "hold",
+    "why": "지역 방언의 사람 호칭과 money의 인터넷 약어를 함께 수록했다. 후자의 실제 영어 용법과 사전 근거를 확인해야 한다.",
+    "skips": {
+      "collocations": "원뜻·용법 검토 보류로 보완도 보류한다.",
+      "synonyms": "원뜻·용법 검토 보류로 보완도 보류한다."
+    }
+  },
+  {
+    "word": "sall",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "collocations": "표제어를 포함하는 자연스러운 연어 두 개를 확실히 확보하지 못했다.",
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "solus",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "enter solus",
+        "solus advertising"
+      ],
+      "synonyms": [
+        "alone",
+        "unaccompanied"
+      ]
+    }
+  },
+  {
+    "word": "raff",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "rubbish",
+        "refuse"
+      ]
+    },
+    "skips": {
+      "collocations": "표제어를 포함하는 자연스러운 연어 두 개를 확실히 확보하지 못했다."
+    }
+  },
+  {
+    "word": "cully",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a gullible cully",
+        "a rich cully"
+      ],
+      "synonyms": [
+        "dupe",
+        "gull"
+      ]
+    }
+  },
+  {
+    "word": "ashpit",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "clean the ashpit",
+        "an ashpit door"
+      ]
+    },
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "towhead",
+    "verdict": "hold",
+    "why": "meanings가 towheaded의 형용사 뜻을 towhead 자체의 adjective 항목으로 넣었다. 정상 명사 뜻을 보존하면서 파생형 표기의 계약을 확인해야 한다.",
+    "skips": {
+      "collocations": "원뜻·용법 검토 보류로 보완도 보류한다.",
+      "synonyms": "원뜻·용법 검토 보류로 보완도 보류한다."
+    }
+  },
+  {
+    "word": "mantrap",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a hidden mantrap",
+        "set a mantrap"
+      ],
+      "ipa": "ˈmæntræp"
+    }
+  },
+  {
+    "word": "moneyless",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a moneyless society",
+        "arrive moneyless"
+      ],
+      "synonyms": [
+        "penniless",
+        "impecunious"
+      ]
+    }
+  },
+  {
+    "word": "hist",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "hush",
+        "psst"
+      ]
+    },
+    "skips": {
+      "collocations": "표제어를 포함하는 자연스러운 연어 두 개를 확실히 확보하지 못했다."
+    }
+  },
+  {
+    "word": "bonheur",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "collocations": "표제어를 포함하는 자연스러운 연어 두 개를 확실히 확보하지 못했다.",
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "tantalus",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a mahogany tantalus",
+        "a silver tantalus"
+      ]
+    },
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "caudle",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a warm caudle",
+        "a cup of caudle"
+      ]
+    },
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "lasciviousness",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "sexual lasciviousness",
+        "accusations of lasciviousness"
+      ],
+      "ipa": "ləˈsɪviəsnəs"
+    }
+  },
+  {
+    "word": "melancholia",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "ipa": "ˌmelənˈkəʊliə"
+    },
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "pistole",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a gold pistole",
+        "a Spanish pistole"
+      ]
+    },
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "relocked",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "ipa": "ˌriːˈlɒkt"
+    },
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "strappado",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "the strappado torture",
+        "subjected to strappado"
+      ]
+    },
+    "skips": {
+      "ipa": "표준 발음을 확신하지 못해 사전 대조 전에는 넣지 않는다."
+    }
+  },
+  {
+    "word": "torp",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "fire a torp",
+        "launch a torp"
+      ]
+    },
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "poly",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "poly fabric",
+        "poly blend"
+      ]
+    },
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "ripper",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a hydraulic ripper",
+        "a seam ripper"
+      ]
+    },
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "deus",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "deus ex machina",
+        "deus absconditus"
+      ]
+    },
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "joie",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "joie de vivre",
+        "infectious joie de vivre"
+      ]
+    },
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "chien",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "collocations": "표제어를 포함하는 자연스러운 연어 두 개를 확실히 확보하지 못했다.",
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "amie",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "mon amie",
+        "chere amie"
+      ]
+    },
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "applieth",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "he applieth",
+        "applieth the rule"
+      ]
+    },
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "bubblings",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "soft bubblings",
+        "the bubblings of water"
+      ]
+    },
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "flutteringly",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "collocations": "표제어를 포함하는 자연스러운 연어 두 개를 확실히 확보하지 못했다.",
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "gerfalcon",
+    "verdict": "hold",
+    "why": "노트가 falcon의 l은 묵음이라고 하면서 l에 해당하는 소리를 포함한 발음 표기를 제시한다. 표준 발음의 l 유무를 공식 사전으로 확인해야 한다.",
+    "skips": {
+      "collocations": "원뜻·용법 검토 보류로 보완도 보류한다.",
+      "ipa": "원뜻·용법 검토 보류로 보완도 보류한다."
+    }
+  },
+  {
+    "word": "horsetail",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "horsetail extract",
+        "horsetail plants"
+      ]
+    },
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "impenitence",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "persistent impenitence",
+        "obstinate impenitence"
+      ],
+      "ipa": "ɪmˈpenɪtəns"
+    }
+  },
+  {
+    "word": "insulter",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a habitual insulter",
+        "confront his insulter"
+      ],
+      "synonyms": [
+        "abuser",
+        "reviler"
+      ]
+    }
+  },
+  {
+    "word": "lampblack",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "lampblack pigment",
+        "lampblack ink"
+      ],
+      "ipa": "ˈlæmpblæk"
+    }
+  },
+  {
+    "word": "moidores",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "gold moidores",
+        "Portuguese moidores"
+      ]
+    },
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "mousseline",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "mousseline sauce",
+        "silk mousseline"
+      ]
+    },
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "piecework",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "do piecework",
+        "piecework rates"
+      ]
+    },
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "postilions",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "mounted postilions",
+        "the postilions rode"
+      ]
+    },
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "sempstress",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a skilled sempstress",
+        "a poor sempstress"
+      ]
+    },
+    "skips": {
+      "ipa": "표준 발음을 확신하지 못해 사전 대조 전에는 넣지 않는다."
+    }
+  },
+  {
+    "word": "spatially",
+    "verdict": "hold",
+    "why": "노트가 spacial을 비표준 철자로 단정한다. 실제로 인정되는 철자 변형인지 공식 사전으로 확인하기 전에는 관련 보완을 보류한다.",
+    "skips": {
+      "synonyms": "원뜻·용법 검토 보류로 보완도 보류한다.",
+      "ipa": "원뜻·용법 검토 보류로 보완도 보류한다."
+    }
+  },
+  {
+    "word": "starshine",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "soft starshine",
+        "pale starshine"
+      ]
+    },
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "unthankful",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "an unthankful child",
+        "unthankful people"
+      ],
+      "ipa": "ʌnˈθæŋkfəl"
+    }
+  },
+  {
+    "word": "mindedness",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "open mindedness",
+        "single mindedness"
+      ]
+    },
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "electuary",
+    "verdict": "hold",
+    "why": "꿀 등에 개어 만든 약을 물약으로 정의했으나 electuary는 보통 반죽 형태의 약을 가리킨다. 제형 정의를 공식 사전으로 확인해야 한다.",
+    "skips": {
+      "collocations": "원뜻·용법 검토 보류로 보완도 보류한다.",
+      "synonyms": "원뜻·용법 검토 보류로 보완도 보류한다."
+    }
+  },
+  {
+    "word": "fingermarks",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "fingerprints",
+        "finger smudges"
+      ],
+      "ipa": "ˈfɪŋɡəmɑːks"
+    }
+  },
+  {
+    "word": "sala",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a spacious sala",
+        "the main sala"
+      ]
+    },
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "diarrheal",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "diarrheal disease",
+        "diarrheal illness"
+      ],
+      "ipa": "ˌdaɪəˈriːəl"
+    }
+  },
+  {
+    "word": "immersive",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "ipa": "ɪˈmɜːsɪv"
+    },
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "preindustrial",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "ipa": "ˌpriːɪnˈdʌstriəl"
+    },
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "thous",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a few thous",
+        "several thous thick"
+      ]
+    },
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "frais",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "frais de service",
+        "fromage frais"
+      ]
+    },
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "whoo",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "whoo hoo",
+        "whoo whoo"
+      ]
+    },
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "morte",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "morte d'Arthur",
+        "la morte"
+      ]
+    },
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "curiae",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "Roman curiae",
+        "diocesan curiae"
+      ]
+    },
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "loup",
+    "verdict": "hold",
+    "why": "노트가 loup와 loop의 소리가 다르다고 단정하고 뜻에 확대경도 혼입했을 가능성이 있다. loup와 loupe의 철자·발음·뜻을 공식 사전으로 대조해야 한다.",
+    "skips": {
+      "collocations": "원뜻·용법 검토 보류로 보완도 보류한다.",
+      "synonyms": "원뜻·용법 검토 보류로 보완도 보류한다."
+    }
+  },
+  {
+    "word": "pitter",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "pitter softly",
+        "pitter against the window"
+      ]
+    },
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "catamite",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "collocations": "표제어를 포함하는 자연스러운 연어 두 개를 확실히 확보하지 못했다.",
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "chare",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a narrow chare",
+        "a steep chare"
+      ],
+      "synonyms": [
+        "alley",
+        "lane"
+      ]
+    }
+  },
+  {
+    "word": "faugh",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "ugh",
+        "yuck"
+      ]
+    },
+    "skips": {
+      "collocations": "표제어를 포함하는 자연스러운 연어 두 개를 확실히 확보하지 못했다."
+    }
+  },
+  {
+    "word": "biddie",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "collocations": "표제어를 포함하는 자연스러운 연어 두 개를 확실히 확보하지 못했다.",
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "convergent",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "convergent thinking",
+        "convergent evolution"
+      ]
+    },
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "kreuzer",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a single kreuzer",
+        "a copper kreuzer"
+      ]
+    },
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "leveret",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a young leveret",
+        "a frightened leveret"
+      ]
+    },
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "marchpane",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "sweet marchpane",
+        "a marchpane castle"
+      ]
+    },
+    "skips": {
+      "ipa": "표준 발음을 확신하지 못해 사전 대조 전에는 넣지 않는다."
+    }
+  },
+  {
+    "word": "subcategory",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "subdivision",
+        "subclass"
+      ],
+      "ipa": "ˈsʌbˌkætəɡəri"
+    }
+  },
+  {
+    "word": "cosi",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "collocations": "표제어를 포함하는 자연스러운 연어 두 개를 확실히 확보하지 못했다.",
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "dieu",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "mon dieu",
+        "Dieu et mon droit"
+      ]
+    },
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "garrot",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "collocations": "표제어를 포함하는 자연스러운 연어 두 개를 확실히 확보하지 못했다.",
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "danse",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "danse macabre",
+        "danse noble"
+      ]
+    },
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "poss",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "collocations": "표제어를 포함하는 자연스러운 연어 두 개를 확실히 확보하지 못했다.",
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "toms",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "feral toms",
+        "neutered toms"
+      ],
+      "synonyms": [
+        "tomcats",
+        "male cats"
+      ]
+    }
+  },
+  {
+    "word": "caracol",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "collocations": "표제어를 포함하는 자연스러운 연어 두 개를 확실히 확보하지 못했다.",
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "frae",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "frae Glasgow",
+        "frae the hills"
+      ]
+    },
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "libri",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "libri prohibiti",
+        "libri tres"
+      ]
+    },
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "morts",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "collocations": "표제어를 포함하는 자연스러운 연어 두 개를 확실히 확보하지 못했다.",
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "kittle",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "collocations": "표제어를 포함하는 자연스러운 연어 두 개를 확실히 확보하지 못했다.",
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "chiel",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a young chiel",
+        "a clever chiel"
+      ]
+    },
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "caracole",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "execute a caracole",
+        "a graceful caracole"
+      ]
+    },
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "decurion",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a Roman decurion",
+        "a cavalry decurion"
+      ]
+    },
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "majore",
+    "verdict": "hold",
+    "why": "이탈리아어 장조의 표기가 majore인지 maggiore인지 불명확하고 예문도 minor와 majore를 혼합한다. 실제 영어 차용 표제와 철자를 공식 사전으로 확인해야 한다.",
+    "skips": {
+      "collocations": "원뜻·용법 검토 보류로 보완도 보류한다.",
+      "synonyms": "원뜻·용법 검토 보류로 보완도 보류한다."
+    }
+  },
+  {
+    "word": "barkings",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "the barkings of dogs",
+        "loud barkings"
+      ],
+      "synonyms": [
+        "barks",
+        "woofs"
+      ]
+    }
+  },
+  {
+    "word": "cf",
+    "verdict": "hold",
+    "why": "노트가 cf.를 각주와 괄호 안에서만 쓴다고 제한하지만 예문은 본문에서 사용한다. 참조·비교의 실제 배치 규칙을 확인해야 한다.",
+    "skips": {
+      "collocations": "원뜻·용법 검토 보류로 보완도 보류한다.",
+      "ipa": "원뜻·용법 검토 보류로 보완도 보류한다."
+    }
+  },
+  {
+    "word": "co-heir",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "co-heir to the estate",
+        "a joint co-heir"
+      ],
+      "synonyms": [
+        "joint heir",
+        "fellow heir"
+      ]
+    }
+  },
+  {
+    "word": "contemporaneously",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "occur contemporaneously",
+        "published contemporaneously"
+      ],
+      "synonyms": [
+        "simultaneously",
+        "concurrently"
+      ]
+    }
+  },
+  {
+    "word": "conventionalized",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "conventionalized behavior",
+        "conventionalized gestures"
+      ],
+      "ipa": "kənˈvenʃənəlaɪzd"
+    }
+  },
+  {
+    "word": "creakingly",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "swing creakingly",
+        "open creakingly"
+      ],
+      "ipa": "ˈkriːkɪŋli"
+    }
+  }
+]

@@ -1,0 +1,907 @@
+[
+  {
+    "word": "peasantry",
+    "verdict": "hold",
+    "why": "노트가 집합명사 peasantry를 항상 단수 취급한다고 단정한다. 영국식 집합명사의 복수 동사 일치도 가능한지 공식 사전 확인이 필요하다.",
+    "skips": {
+      "synonyms": "원뜻·용법 검토 보류로 보완도 보류한다."
+    }
+  },
+  {
+    "word": "ergo",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "cogito ergo sum",
+        "ergo it follows"
+      ]
+    }
+  },
+  {
+    "word": "prong",
+    "verdict": "hold",
+    "why": "노트가 예문의 one of the prong을 고치라고 하지만 실제 저장 예문은 이미 prongs이다. 존재하지 않는 오류를 지적하는 노트를 확인해야 한다.",
+    "skips": {
+      "synonyms": "원뜻·용법 검토 보류로 보완도 보류한다."
+    }
+  },
+  {
+    "word": "claimant",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "disputant",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "the rival disputant",
+        "a principal disputant"
+      ]
+    }
+  },
+  {
+    "word": "tattle",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "tattle on someone",
+        "tattle to the teacher"
+      ]
+    }
+  },
+  {
+    "word": "dissimulation",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "ipa": "dɪˌsɪmjəˈleɪʃən"
+    }
+  },
+  {
+    "word": "forepaw",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "irrigation",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "townspeople",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "local townspeople",
+        "the gathered townspeople"
+      ]
+    }
+  },
+  {
+    "word": "unprincipled",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "unscrupulous",
+        "unethical"
+      ]
+    }
+  },
+  {
+    "word": "basilisk",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "constitutionally",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "foulness",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "the foulness of water",
+        "moral foulness"
+      ]
+    }
+  },
+  {
+    "word": "glowworm",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "ironwork",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "penitential",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a penitential prayer",
+        "penitential silence"
+      ]
+    }
+  },
+  {
+    "word": "unsupported",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "unsubstantiated",
+        "unconfirmed"
+      ]
+    }
+  },
+  {
+    "word": "musk",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "fetid",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a fetid smell",
+        "fetid water"
+      ]
+    }
+  },
+  {
+    "word": "naivete",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "youthful naivete",
+        "political naivete"
+      ]
+    }
+  },
+  {
+    "word": "eventide",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "at eventide",
+        "peaceful eventide"
+      ]
+    }
+  },
+  {
+    "word": "hairless",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "bald",
+        "glabrous"
+      ]
+    }
+  },
+  {
+    "word": "alarum",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "raise an alarum",
+        "alarum bells"
+      ]
+    }
+  },
+  {
+    "word": "carnivorous",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "flesh-eating",
+        "meat-eating"
+      ]
+    }
+  },
+  {
+    "word": "deathless",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "deathless fame",
+        "deathless prose"
+      ]
+    }
+  },
+  {
+    "word": "famish",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "famish for food",
+        "famish from hunger"
+      ]
+    }
+  },
+  {
+    "word": "preeminent",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "outstanding",
+        "supreme"
+      ]
+    }
+  },
+  {
+    "word": "invidious",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "an invidious comparison",
+        "an invidious position"
+      ]
+    }
+  },
+  {
+    "word": "maudlin",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "maudlin sentimentality",
+        "get maudlin"
+      ]
+    }
+  },
+  {
+    "word": "tasteless",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "flavorless",
+        "bland"
+      ]
+    }
+  },
+  {
+    "word": "cud",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "chew the cud",
+        "regurgitate cud"
+      ]
+    }
+  },
+  {
+    "word": "adamantine",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "adamantine resolve",
+        "adamantine hardness"
+      ]
+    }
+  },
+  {
+    "word": "alack",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "alas",
+        "woe"
+      ]
+    }
+  },
+  {
+    "word": "hottest",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "insistently",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "persistently",
+        "importunately"
+      ]
+    }
+  },
+  {
+    "word": "insubordination",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "gross insubordination",
+        "an act of insubordination"
+      ]
+    }
+  },
+  {
+    "word": "irremediable",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "incurable",
+        "irreparable"
+      ]
+    }
+  },
+  {
+    "word": "madder",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "get madder",
+        "even madder"
+      ]
+    }
+  },
+  {
+    "word": "vertically",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "wired",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "jittery",
+        "overstimulated"
+      ]
+    }
+  },
+  {
+    "word": "sued",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "magisterial",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a magisterial study",
+        "a magisterial manner"
+      ]
+    }
+  },
+  {
+    "word": "riddance",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "good riddance",
+        "good riddance to rubbish"
+      ]
+    }
+  },
+  {
+    "word": "sententious",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "sententious remarks",
+        "a sententious tone"
+      ]
+    }
+  },
+  {
+    "word": "unfurnished",
+    "verdict": "hold",
+    "why": "노트가 영국 unfurnished 임대 주택은 냉장고 같은 가전도 반드시 직접 사야 한다고 단정한다. 가구 미비치와 기본 가전 포함 여부는 별개이므로 공식 주거 안내 확인이 필요하다.",
+    "skips": {
+      "synonyms": "원뜻·용법 검토 보류로 보완도 보류한다."
+    }
+  },
+  {
+    "word": "enthralled",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "an enthralled audience",
+        "enthralled by the story"
+      ]
+    }
+  },
+  {
+    "word": "fashionably",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "stylishly",
+        "modishly"
+      ]
+    }
+  },
+  {
+    "word": "flinty",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a flinty stare",
+        "flinty eyes"
+      ]
+    }
+  },
+  {
+    "word": "halfhearted",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a halfhearted attempt",
+        "halfhearted support"
+      ]
+    }
+  },
+  {
+    "word": "hatless",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "ingenuously",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "admit ingenuously",
+        "smile ingenuously"
+      ]
+    }
+  },
+  {
+    "word": "mystification",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "ipa": "ˌmɪstɪfɪˈkeɪʃən"
+    }
+  },
+  {
+    "word": "pedantic",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a pedantic insistence",
+        "pedantic detail"
+      ]
+    }
+  },
+  {
+    "word": "surreptitiously",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "glance surreptitiously",
+        "watch surreptitiously"
+      ]
+    }
+  },
+  {
+    "word": "unsightly",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "ugly",
+        "unattractive"
+      ]
+    }
+  },
+  {
+    "word": "unsought",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "ipa": "ʌnˈsɔːt"
+    }
+  },
+  {
+    "word": "vaporous",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "vaporous clouds",
+        "a vaporous mist"
+      ]
+    }
+  },
+  {
+    "word": "wormwood",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "ducat",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "schooner",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "baboon",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "syllogism",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "heifer",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "quartermaster",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "grandee",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "cowslip",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "yellow cowslip flowers",
+        "a cowslip meadow"
+      ]
+    }
+  },
+  {
+    "word": "hunchback",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "the hunchback character",
+        "the term hunchback"
+      ]
+    }
+  },
+  {
+    "word": "venial",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a venial sin",
+        "a venial offense"
+      ]
+    }
+  },
+  {
+    "word": "cloy",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "cloy the appetite",
+        "cloy the palate"
+      ]
+    }
+  },
+  {
+    "word": "pagoda",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "betide",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "woe betide him",
+        "come what may betide"
+      ]
+    }
+  },
+  {
+    "word": "slut",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "the word slut",
+        "the term slut"
+      ]
+    }
+  },
+  {
+    "word": "courtesan",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a Venetian courtesan",
+        "a celebrated courtesan"
+      ]
+    }
+  },
+  {
+    "word": "roan",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "changeling",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a fairy changeling",
+        "a changeling child"
+      ]
+    }
+  },
+  {
+    "word": "interstice",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "gap",
+        "crevice"
+      ]
+    }
+  },
+  {
+    "word": "backwater",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "dolt",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a foolish dolt",
+        "a complete dolt"
+      ]
+    }
+  },
+  {
+    "word": "capon",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "queenly",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "queenly dignity",
+        "a queenly manner"
+      ]
+    }
+  },
+  {
+    "word": "worthiness",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "merit",
+        "deservingness"
+      ]
+    }
+  },
+  {
+    "word": "aspersion",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "cast an aspersion",
+        "an aspersion on character"
+      ]
+    }
+  },
+  {
+    "word": "caitiff",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a cowardly caitiff",
+        "a base caitiff"
+      ]
+    }
+  },
+  {
+    "word": "embower",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "embower the cottage",
+        "embower with roses"
+      ]
+    }
+  },
+  {
+    "word": "prepossession",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a strong prepossession",
+        "a prepossession in favor"
+      ]
+    }
+  },
+  {
+    "word": "rearrangement",
+    "verdict": "hold",
+    "why": "노트가 rearrangement를 물리적 위치나 순서 변경에만 제한한다. 약속·일정·계획의 재조정도 정상 의미인지 공식 사전으로 확인해야 한다.",
+    "skips": {
+      "synonyms": "원뜻·용법 검토 보류로 보완도 보류한다."
+    }
+  },
+  {
+    "word": "sandstone",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "consumptive",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a consumptive patient",
+        "consumptive use"
+      ]
+    }
+  },
+  {
+    "word": "vapid",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "vapid comments",
+        "a vapid smile"
+      ]
+    }
+  },
+  {
+    "word": "ragamuffin",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a little ragamuffin",
+        "a dirty ragamuffin"
+      ]
+    }
+  },
+  {
+    "word": "saturnine",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a saturnine expression",
+        "a saturnine temperament"
+      ]
+    }
+  },
+  {
+    "word": "choler",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "rise in choler",
+        "red with choler"
+      ]
+    }
+  },
+  {
+    "word": "churl",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a rude churl",
+        "a surly churl"
+      ]
+    }
+  },
+  {
+    "word": "coattail",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "discoverable",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "easily discoverable",
+        "discoverable evidence"
+      ]
+    }
+  },
+  {
+    "word": "incontinently",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "depart incontinently",
+        "flee incontinently"
+      ]
+    }
+  },
+  {
+    "word": "unfounded",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "unfounded rumors",
+        "unfounded allegations"
+      ]
+    }
+  },
+  {
+    "word": "ironed",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "pressed",
+        "smoothed"
+      ]
+    }
+  },
+  {
+    "word": "espionage",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "spying",
+        "intelligence gathering"
+      ]
+    }
+  }
+]

@@ -1,0 +1,899 @@
+[
+  {
+    "word": "skyline",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "city skyline",
+        "New York skyline"
+      ]
+    }
+  },
+  {
+    "word": "slackness",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "slackness of discipline",
+        "economic slackness"
+      ]
+    }
+  },
+  {
+    "word": "spongy",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "spongy ground",
+        "spongy texture"
+      ]
+    }
+  },
+  {
+    "word": "tearfully",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "weepingly",
+        "lachrymosely"
+      ]
+    }
+  },
+  {
+    "word": "meaner",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "nastier",
+        "crueler"
+      ]
+    }
+  },
+  {
+    "word": "irretrievably",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "irreversibly",
+        "irrecoverably"
+      ]
+    }
+  },
+  {
+    "word": "unabated",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "undiminished",
+        "unrelenting"
+      ]
+    }
+  },
+  {
+    "word": "dispirited",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "dispirited team",
+        "dispirited mood"
+      ]
+    }
+  },
+  {
+    "word": "frothy",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "frothy coffee",
+        "frothy milk"
+      ]
+    }
+  },
+  {
+    "word": "latchkey",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 동의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "proportionate",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "proportionate response",
+        "proportionate to the risk"
+      ]
+    }
+  },
+  {
+    "word": "reprovingly",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "ipa": "/rɪˈpruːvɪŋli/"
+    }
+  },
+  {
+    "word": "usefully",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "beneficially",
+        "productively"
+      ]
+    }
+  },
+  {
+    "word": "witless",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "witless fool",
+        "scared witless"
+      ]
+    }
+  },
+  {
+    "word": "commissary",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 동의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "pedlar",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "travelling pedlar",
+        "street pedlar"
+      ]
+    }
+  },
+  {
+    "word": "stoke",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "inflame",
+        "fuel"
+      ]
+    }
+  },
+  {
+    "word": "tillage",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "soil tillage",
+        "minimum tillage"
+      ]
+    }
+  },
+  {
+    "word": "stampede",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 동의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "symbolize",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "symbolize peace",
+        "symbolize unity"
+      ]
+    }
+  },
+  {
+    "word": "compatriot",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "countryman",
+        "fellow citizen"
+      ]
+    }
+  },
+  {
+    "word": "chaise",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "post chaise",
+        "horse-drawn chaise"
+      ]
+    }
+  },
+  {
+    "word": "magistracy",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "local magistracy",
+        "appointment to the magistracy"
+      ]
+    }
+  },
+  {
+    "word": "reck",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "reck little",
+        "reck nothing"
+      ]
+    }
+  },
+  {
+    "word": "indivisible",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "inseparable",
+        "indissoluble"
+      ]
+    }
+  },
+  {
+    "word": "naturalness",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "ipa": "/ˈnætʃərəlnəs/"
+    }
+  },
+  {
+    "word": "quadruped",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "terrestrial quadruped",
+        "large quadruped"
+      ]
+    }
+  },
+  {
+    "word": "vestal",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "vestal virgin",
+        "vestal fire"
+      ]
+    }
+  },
+  {
+    "word": "cassock",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 동의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "negatively",
+    "verdict": "hold",
+    "fills": {
+      "synonyms": [
+        "adversely",
+        "unfavorably"
+      ]
+    },
+    "why": "노트가 effect를 명사라서 쓸 수 없다고 일반화하지만 동사 effect도 존재한다. affect와 의미가 다르다는 점을 설명하도록 범위 확인이 필요하다."
+  },
+  {
+    "word": "bidder",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 동의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "statuette",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "bronze statuette",
+        "small statuette"
+      ]
+    }
+  },
+  {
+    "word": "huckster",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "street huckster",
+        "travelling huckster"
+      ]
+    }
+  },
+  {
+    "word": "gent",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "elderly gent",
+        "old gent"
+      ]
+    }
+  },
+  {
+    "word": "limestone",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 동의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "conduit",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "channel",
+        "duct"
+      ]
+    }
+  },
+  {
+    "word": "tilled",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "cultivated",
+        "plowed"
+      ]
+    }
+  },
+  {
+    "word": "eau",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 동의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "unofficial",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "informal",
+        "unauthorized"
+      ]
+    }
+  },
+  {
+    "word": "solder",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 동의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "versa",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 동의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "disinherited",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 동의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "voce",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 동의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "snivel",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "snivel and whine",
+        "snivel about troubles"
+      ]
+    }
+  },
+  {
+    "word": "bedfellow",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 동의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "doting",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "doting parent",
+        "doting grandparents"
+      ]
+    }
+  },
+  {
+    "word": "foully",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "foully murdered",
+        "foully betrayed"
+      ]
+    }
+  },
+  {
+    "word": "repression",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "suppression",
+        "oppression"
+      ]
+    }
+  },
+  {
+    "word": "woodman",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "old woodman",
+        "woodman's axe"
+      ]
+    }
+  },
+  {
+    "word": "catholic",
+    "verdict": "hold",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 동의어 두 개를 확보하지 못했다."
+    },
+    "why": "종교의 가톨릭을 뜻하는 예문에서 catholic이 소문자로 저장되어 대문자를 요구하는 노트와 충돌한다. 표제어 정규화는 유지하고 예문만 확인할 후보이다."
+  },
+  {
+    "word": "gills",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 동의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "foible",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "human foible",
+        "personal foible"
+      ]
+    }
+  },
+  {
+    "word": "sconce",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 동의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "enigmatical",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "ipa": "/ˌenɪɡˈmætɪkəl/"
+    }
+  },
+  {
+    "word": "plenteous",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "plenteous harvest",
+        "plenteous supply"
+      ]
+    }
+  },
+  {
+    "word": "premeditated",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "planned",
+        "deliberate"
+      ]
+    }
+  },
+  {
+    "word": "sacrificial",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 동의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "thirtieth",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 동의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "troublous",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "turbulent",
+        "troubled"
+      ]
+    }
+  },
+  {
+    "word": "unaccompanied",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "unaccompanied minor",
+        "unaccompanied singing"
+      ]
+    }
+  },
+  {
+    "word": "vitally",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "crucially",
+        "essentially"
+      ]
+    }
+  },
+  {
+    "word": "accoutrement",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "military accoutrement",
+        "essential accoutrement"
+      ]
+    }
+  },
+  {
+    "word": "rancour",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "without rancour",
+        "bitter rancour"
+      ]
+    }
+  },
+  {
+    "word": "thenceforward",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "collocations": "표제어를 포함하는 자연스러운 연어 두 개를 확실히 확인하지 못했다."
+    }
+  },
+  {
+    "word": "clumsiness",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "physical clumsiness",
+        "sheer clumsiness"
+      ]
+    }
+  },
+  {
+    "word": "financially",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 동의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "modulation",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "voice modulation",
+        "frequency modulation"
+      ]
+    }
+  },
+  {
+    "word": "preeminently",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "preeminently qualified",
+        "preeminently suited"
+      ]
+    }
+  },
+  {
+    "word": "signification",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "symbolic signification",
+        "signification of the word"
+      ]
+    }
+  },
+  {
+    "word": "tearless",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "ipa": "/ˈtɪələs/"
+    }
+  },
+  {
+    "word": "wholeheartedly",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "unreservedly",
+        "enthusiastically"
+      ]
+    }
+  },
+  {
+    "word": "confidante",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 동의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "noncommittal",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "evasive",
+        "equivocal"
+      ]
+    }
+  },
+  {
+    "word": "inviolate",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "remain inviolate",
+        "kept inviolate"
+      ]
+    }
+  },
+  {
+    "word": "vacuity",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "intellectual vacuity",
+        "moral vacuity"
+      ]
+    }
+  },
+  {
+    "word": "purblind",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "purblind policy",
+        "purblind prejudice"
+      ]
+    }
+  },
+  {
+    "word": "alarmingly",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "worryingly",
+        "disturbingly"
+      ]
+    }
+  },
+  {
+    "word": "convincingly",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "persuasively",
+        "compellingly"
+      ]
+    }
+  },
+  {
+    "word": "debauched",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "debauched lifestyle",
+        "debauched behavior"
+      ]
+    }
+  },
+  {
+    "word": "envenom",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "envenom a quarrel",
+        "envenom the debate"
+      ]
+    }
+  },
+  {
+    "word": "hardheaded",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "hardheaded businessman",
+        "hardheaded approach"
+      ]
+    }
+  },
+  {
+    "word": "horizontally",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 동의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "impossibly",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 동의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "jogging",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 동의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "offensively",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "spoke offensively",
+        "offensively rude"
+      ]
+    }
+  },
+  {
+    "word": "provisionally",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "tentatively",
+        "temporarily"
+      ]
+    }
+  },
+  {
+    "word": "sulphurous",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "ipa": "/ˈsʌlfərəs/"
+    }
+  },
+  {
+    "word": "brig",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 동의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "baronet",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "hereditary baronet",
+        "English baronet"
+      ]
+    }
+  },
+  {
+    "word": "tigress",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 동의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "fife",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 동의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "gunner",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "machine gunner",
+        "tail gunner"
+      ]
+    }
+  },
+  {
+    "word": "rosebush",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "prune a rosebush",
+        "flowering rosebush"
+      ]
+    }
+  },
+  {
+    "word": "skating",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 동의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "alderman",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 동의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "corse",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "pale corse",
+        "lifeless corse"
+      ]
+    }
+  },
+  {
+    "word": "groat",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "silver groat",
+        "worth a groat"
+      ]
+    }
+  },
+  {
+    "word": "perpetuity",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "in perpetuity",
+        "right of perpetuity"
+      ]
+    }
+  },
+  {
+    "word": "caw",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 동의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "denominate",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "collocations": "표제어를 포함하는 자연스러운 연어 두 개를 확실히 확인하지 못했다."
+    }
+  }
+]
