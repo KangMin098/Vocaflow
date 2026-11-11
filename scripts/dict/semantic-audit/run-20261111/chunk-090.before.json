@@ -1,0 +1,203 @@
+[
+  {
+    "word": "excrete",
+    "meaning_ko": "배설하다, 분비해 내보내다",
+    "meanings_ko": [
+      {
+        "pos": "verb",
+        "example": "Kidneys excrete waste products from the bloodstream as urine.",
+        "meaning": "(격식·생리) 배설하다, 노폐물을 몸 밖으로 내보내다",
+        "example_ko": "콩팥은 혈액 속 노폐물을 소변으로 배설한다."
+      }
+    ],
+    "pos": "verb",
+    "cefr_level": "C2",
+    "frequency_rank": 15534,
+    "example_en": "Kidneys excrete waste products from the bloodstream as urine.",
+    "synonyms": [
+      "egest",
+      "eliminate",
+      "pass"
+    ],
+    "antonyms": [
+      "absorb"
+    ],
+    "source": "imported",
+    "verified": true,
+    "created_at": "2026-05-04 17:19:56.020565+00",
+    "updated_at": "2026-11-11 04:52:47.167504+00",
+    "ngsl_sfi": "38.76",
+    "list_tags": [
+      "ngsl_1.2",
+      "moel_1.0"
+    ],
+    "ipa": "/ɪkskɹˈit/",
+    "collocations": [
+      "excrete waste",
+      "excrete toxins",
+      "excrete urine"
+    ],
+    "register": null,
+    "korean_learner_note": "노폐물을 배출하는 맥락에 쓴다. secrete는 샘·세포가 침·호르몬 등을 만들어 내보내는 작용을 가리킨다.",
+    "frequency_sources": {
+      "ngsl_1.2": {
+        "sfi": 38.76,
+        "rank": 15534
+      },
+      "freq_external_a": {
+        "lemma_band": "8k",
+        "total_freq": 441,
+        "inflection_count": 8
+      }
+    },
+    "frequency_band": "top10k",
+    "lemma_band": "8k",
+    "inflections": {
+      "forms": [
+        {
+          "form": "excrete",
+          "freq": 29
+        },
+        {
+          "form": "excreted",
+          "freq": 84
+        },
+        {
+          "form": "excretes",
+          "freq": 2
+        },
+        {
+          "form": "excreting",
+          "freq": 19
+        },
+        {
+          "form": "excretion",
+          "freq": 280
+        },
+        {
+          "form": "excretions",
+          "freq": 16
+        },
+        {
+          "form": "excretive",
+          "freq": 0
+        },
+        {
+          "form": "excretory",
+          "freq": 11
+        }
+      ],
+      "source": "freq_external_a"
+    },
+    "senses": [
+      {
+        "pos": "verb",
+        "examples": [],
+        "register": "neutral",
+        "sense_en": null,
+        "sense_ko": "(격식·생리) 배설하다, 노폐물을 몸 밖으로 내보내다",
+        "sense_idx": 0
+      }
+    ],
+    "primary_pos": "verb",
+    "pos_set": [
+      "verb"
+    ],
+    "ipa_uk": null,
+    "ipa_us": null,
+    "cefr_confidence": "0.95",
+    "v_level_rule_v1": 9,
+    "track_levels_rule_v1": {
+      "literary": null,
+      "csat_korean": 10,
+      "conversational": 6,
+      "academic_english": 9,
+      "business_english": 10,
+      "general_proficiency": 9
+    },
+    "domain_levels_rule_v1": {
+      "general": 5,
+      "academic": null,
+      "business": null,
+      "literature": null,
+      "news_media": null,
+      "science_tech": null,
+      "entertainment": null,
+      "travel_culture": null
+    },
+    "skill_type": "single_word",
+    "skill_level_rule_v1": 4,
+    "vrl_calculated_at": "2026-05-23 10:31:49.435901+00",
+    "v_level": 10,
+    "track_levels": {
+      "literary": 2,
+      "csat_korean": 0,
+      "conversational": 1,
+      "academic_english": 5,
+      "business_english": 3,
+      "general_proficiency": 2
+    },
+    "domain_levels": {
+      "general": 2,
+      "academic": 5,
+      "business": 2,
+      "literature": 1,
+      "news_media": 3,
+      "science_tech": 5,
+      "entertainment": 1,
+      "travel_culture": 1
+    },
+    "skill_level": 3,
+    "claude_reasoning": "L9 R8 Step2: C2 의학 specific (moel) → V10 한국 의대/보건대학원 영역, academic+science_tech dominant, csat=0",
+    "classified_by": "claude_code_opus_4_7",
+    "claude_classified_at": "2026-05-24 15:09:46.546021+00",
+    "audio_url": null,
+    "audio_url_uk": null,
+    "audio_url_us": null,
+    "image_url": null,
+    "mnemonic_ko": "cern(가려내다) → 쓸 것과 버릴 것을 걸러 밖으로 내보내다 → 배설하다",
+    "last_quality_audit_at": null,
+    "cefrj_wordlist_band": null,
+    "cefrj_domain_tags": [],
+    "base_word": null,
+    "spelling_variants": [],
+    "derivation_suffix": null,
+    "word_register": "standard",
+    "inflected_forms": [
+      "excreted",
+      "excretes",
+      "excreting"
+    ],
+    "homophones": null,
+    "rhyme_key": "-it",
+    "derived_forms": [
+      "excretory",
+      "excretion",
+      "excreting"
+    ],
+    "related_terms": [
+      "exhaust",
+      "discharge",
+      "expel",
+      "eject",
+      "release",
+      "sweat",
+      "sudate",
+      "perspire",
+      "exude",
+      "exudate"
+    ],
+    "field_provenance": {
+      "ipa": "cmudict-0.7b",
+      "synonyms": "wordnet-3.1",
+      "rhyme_key": "cmudict-0.7b",
+      "derived_forms": "wordnet-3.1",
+      "related_terms": "wordnet-3.1"
+    },
+    "example_ko": "신장은 혈액 속 노폐물을 소변으로 배설한다.",
+    "archived": false,
+    "archived_reason": null,
+    "archived_at": null,
+    "variant_of": null
+  }
+]

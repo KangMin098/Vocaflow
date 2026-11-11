@@ -1,0 +1,408 @@
+[
+  {
+    "word": "antibiotic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "baseline",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "composite",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "avenue",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "mug",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "undergraduate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "diversify",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "upright",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bloom",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "jungle",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "mentor",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "rug",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "attendant",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "repay",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sodium",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "greenhouse",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "starter",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "biscuit",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "foul",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "scenery",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "lemon",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "veto",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "coordination",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "nickname",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "endorsement",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tiger",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sting",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "landmark",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "viewpoint",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "artery",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "impairment",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "magistrate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "managerial",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "referendum",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "autonomous",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pinch",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pony",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fuse",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "trash",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "snatch",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "referee",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "roast",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "archaeology",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "median",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "shaft",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "inland",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "probable",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "escort",
+    "verdict": "hold",
+    "why": "top 뜻의 매춘 도우미는 해당 sense의 유료 동반자를 성매매로만 단정할 수 있다. 요약 meanings에는 완곡한 유료 동반자로 더 넓게 정의되어 있어 공식 사전과 원본 비교 필요.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "helmet",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "herd",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fertilizer",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sightsee",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "reconstruct",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "peel",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "rugby",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "predictable",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cushion",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "multinational",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "garment",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "herb",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "umbrella",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "proliferation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "deteriorate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "brow",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "graze",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "crisp",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "mound",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sore",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "expire",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "flank",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sow",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "trailer",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "underestimate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "multimedia",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "naive",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "freshman",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "microscope",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "innocence",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "envy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "lure",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "spectator",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "salesperson",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "flour",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "salmon",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fisherman",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "mist",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fetus",
+    "verdict": "hold",
+    "why": "태아를 임신 8주 이후로 정의했는데 수정 후 8주와 마지막 생리 기준 임신 주수를 혼동했을 수 있다. 의학 1차 자료와 원본에서 기준 시점을 확인 필요.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "gauge",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "causal",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "admiration",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "revival",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "scrape",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "kidney",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "optimism",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "reservoir",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "rainfall",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "disruption",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "partition",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "smoothly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sadness",
+    "verdict": "no_obvious_issue"
+  }
+]

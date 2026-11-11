@@ -1,0 +1,487 @@
+[
+  {
+    "word": "hog",
+    "meaning_ko": "돼지; 욕심꾸러기 (구어)",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "The farmer fattened a hog for the autumn market.",
+        "meaning": "돼지 — 특히 식용으로 키우는 다 자란 거세한 수퇘지 (미국식)",
+        "v_level": 9,
+        "example_ko": "농부는 가을 장에 내다 팔려고 돼지 한 마리를 살찌웠다."
+      },
+      {
+        "pos": "noun",
+        "example": "Since the latest upgrade, this program has turned into a CPU hog.",
+        "meaning": "(구어) 욕심꾸러기, 게걸스러운 사람 (whole hog 모든 것을 다 차지하다)",
+        "v_level": 10,
+        "example_ko": "최근 업데이트 이후로 이 프로그램은 CPU를 엄청 잡아먹는 골칫거리가 되었다."
+      }
+    ],
+    "pos": "noun",
+    "cefr_level": "C2",
+    "frequency_rank": 8571,
+    "example_en": "The farmer raised a hog in the barn behind his old wooden house.",
+    "synonyms": [
+      "pig",
+      "grunter",
+      "squealer",
+      "sus scrofa",
+      "hogget",
+      "hogg"
+    ],
+    "antonyms": null,
+    "source": "imported",
+    "verified": true,
+    "created_at": "2026-05-04 17:19:56.452237+00",
+    "updated_at": "2026-10-24 14:51:07.143617+00",
+    "ngsl_sfi": "44.85",
+    "list_tags": [
+      "ngsl_1.2"
+    ],
+    "ipa": "/hˈɑɡ/",
+    "collocations": [
+      "wild hog",
+      "fat hog",
+      "road hog"
+    ],
+    "register": null,
+    "korean_learner_note": "미국에서 hog 는 다 자란 큰 돼지라 pig 와 크기가 다르다. 동사로 쓰면 독차지한다는 뜻이 된다 — hog the road.",
+    "frequency_sources": {
+      "ngsl_1.2": {
+        "sfi": 44.85,
+        "rank": 8571
+      },
+      "freq_external_a": {
+        "lemma_band": "7k",
+        "total_freq": 225,
+        "inflection_count": 4
+      }
+    },
+    "frequency_band": "top10k",
+    "lemma_band": "7k",
+    "inflections": {
+      "forms": [
+        {
+          "form": "hog",
+          "freq": 167
+        },
+        {
+          "form": "hogged",
+          "freq": 9
+        },
+        {
+          "form": "hogging",
+          "freq": 22
+        },
+        {
+          "form": "hogs",
+          "freq": 27
+        }
+      ],
+      "source": "freq_external_a"
+    },
+    "senses": [
+      {
+        "pos": "noun",
+        "examples": [],
+        "register": "neutral",
+        "sense_en": null,
+        "sense_ko": "돼지 — 특히 식용으로 키우는 다 자란 거세한 수퇘지 (미국식)",
+        "sense_idx": 0
+      },
+      {
+        "pos": "noun",
+        "examples": [],
+        "register": "neutral",
+        "sense_en": null,
+        "sense_ko": "(구어) 욕심꾸러기, 게걸스러운 사람 (whole hog 모든 것을 다 차지하다)",
+        "sense_idx": 1
+      }
+    ],
+    "primary_pos": "noun",
+    "pos_set": [
+      "noun"
+    ],
+    "ipa_uk": null,
+    "ipa_us": null,
+    "cefr_confidence": "0.95",
+    "v_level_rule_v1": 9,
+    "track_levels_rule_v1": {
+      "literary": null,
+      "csat_korean": 10,
+      "conversational": 10,
+      "academic_english": 9,
+      "business_english": 10,
+      "general_proficiency": 9
+    },
+    "domain_levels_rule_v1": {
+      "general": 5,
+      "academic": null,
+      "business": null,
+      "literature": null,
+      "news_media": null,
+      "science_tech": null,
+      "entertainment": null,
+      "travel_culture": null
+    },
+    "skill_type": "single_word",
+    "skill_level_rule_v1": 4,
+    "vrl_calculated_at": "2026-05-23 10:31:49.435901+00",
+    "v_level": 9,
+    "track_levels": {
+      "literary": 3,
+      "csat_korean": 0,
+      "conversational": 2,
+      "academic_english": 5,
+      "business_english": 3,
+      "general_proficiency": 3
+    },
+    "domain_levels": {
+      "general": 2,
+      "academic": 5,
+      "business": 3,
+      "literature": 3,
+      "news_media": 3,
+      "science_tech": 4,
+      "entertainment": 2,
+      "travel_culture": 2
+    },
+    "skill_level": 3,
+    "claude_reasoning": "L9 R8 Step4: C2 mid-rank academic (NGSL coverage rank≤15000) → V9 대학원/전문",
+    "classified_by": "claude_code_opus_4_7",
+    "claude_classified_at": "2026-05-24 15:11:44.983879+00",
+    "audio_url": null,
+    "audio_url_uk": null,
+    "audio_url_us": null,
+    "image_url": null,
+    "mnemonic_ko": null,
+    "last_quality_audit_at": null,
+    "cefrj_wordlist_band": null,
+    "cefrj_domain_tags": [],
+    "base_word": null,
+    "spelling_variants": [],
+    "derivation_suffix": null,
+    "word_register": "standard",
+    "inflected_forms": [
+      "hogged",
+      "hogging",
+      "hogs"
+    ],
+    "homophones": [
+      "haag",
+      "hogg",
+      "hogge"
+    ],
+    "rhyme_key": "-ɑɡ",
+    "derived_forms": null,
+    "related_terms": [
+      "swine",
+      "porker",
+      "lamb",
+      "selfish person",
+      "snap up",
+      "snaffle",
+      "grab"
+    ],
+    "field_provenance": {
+      "ipa": "cmudict-0.7b",
+      "synonyms": "wordnet-3.1",
+      "rhyme_key": "cmudict-0.7b",
+      "homophones": "cmudict-0.7b",
+      "derived_forms": "cleared",
+      "related_terms": "wordnet-3.1"
+    },
+    "example_ko": "농부는 낡은 목조 주택 뒤 헛간에서 돼지 한 마리를 길렀다.",
+    "archived": false,
+    "archived_reason": null,
+    "archived_at": null,
+    "variant_of": null
+  },
+  {
+    "word": "picket",
+    "meaning_ko": "파업 농성자; 그 시위; 말뚝",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "Pickets normally endeavor to be non-violent.",
+        "meaning": "파업 농성자 — 사업장 앞을 지키며 출입을 막는 사람; 그 시위",
+        "v_level": 7,
+        "example_ko": "파업 농성자들은 대개 비폭력을 유지하려고 애쓴다."
+      },
+      {
+        "pos": "noun",
+        "example": "He hammered each picket into the ground along the path.",
+        "meaning": "말뚝 — 땅에 박아 세우는 뾰족한 기둥",
+        "v_level": 7,
+        "example_ko": "그는 길을 따라 말뚝을 하나씩 땅에 박아 넣었다."
+      },
+      {
+        "pos": "noun",
+        "example": "The captain posted a picket on the hill above the camp.",
+        "meaning": "(군사) 전초병, 보초 — 적의 접근을 경계하는 병력",
+        "v_level": 8,
+        "example_ko": "대위는 야영지 위 언덕에 보초를 세웠다."
+      },
+      {
+        "pos": "verb",
+        "example": "Nurses picketed the hospital for a week over low pay.",
+        "meaning": "(사업장 앞에서) 파업 감시 시위를 하다",
+        "v_level": 8,
+        "example_ko": "간호사들은 낮은 임금 때문에 일주일 동안 병원 앞에서 파업 시위를 했다."
+      },
+      {
+        "pos": "noun",
+        "example": "Students carried pickets asking for lower tuition outside the gate.",
+        "meaning": "피켓 — 시위 구호·요구를 적어 든 푯말",
+        "v_level": 6,
+        "example_ko": "학생들은 정문 밖에서 등록금 인하를 요구하는 피켓을 들고 있었다."
+      }
+    ],
+    "pos": "noun",
+    "cefr_level": "C2",
+    "frequency_rank": 8591,
+    "example_en": "Striking workers formed a picket outside the factory gates at dawn.",
+    "synonyms": [
+      "piquet",
+      "pale",
+      "lookout",
+      "lookout man",
+      "sentinel",
+      "sentry",
+      "watch",
+      "spotter",
+      "scout"
+    ],
+    "antonyms": null,
+    "source": "imported",
+    "verified": true,
+    "created_at": "2026-05-04 17:19:54.556994+00",
+    "updated_at": "2026-10-24 15:15:21.253761+00",
+    "ngsl_sfi": "44.96",
+    "list_tags": [
+      "ngsl_1.2"
+    ],
+    "ipa": "/pˈɪkɪt/",
+    "collocations": [
+      "picket line",
+      "mass picket",
+      "cross the picket"
+    ],
+    "register": null,
+    "korean_learner_note": "한국에서 말하는 '피켓(손에 든 팻말)'은 영어로 placard·sign 이다. 영어의 picket 은 파업 중 출입을 막고 선 감시 대열을 뜻한다.",
+    "frequency_sources": {
+      "ngsl_1.2": {
+        "sfi": 44.96,
+        "rank": 8591
+      },
+      "freq_external_a": {
+        "lemma_band": "6k",
+        "total_freq": 682,
+        "inflection_count": 6
+      }
+    },
+    "frequency_band": "top10k",
+    "lemma_band": "6k",
+    "inflections": {
+      "forms": [
+        {
+          "form": "picket",
+          "freq": 270
+        },
+        {
+          "form": "picketed",
+          "freq": 40
+        },
+        {
+          "form": "picketer",
+          "freq": 0
+        },
+        {
+          "form": "picketers",
+          "freq": 0
+        },
+        {
+          "form": "picketing",
+          "freq": 163
+        },
+        {
+          "form": "pickets",
+          "freq": 209
+        }
+      ],
+      "source": "freq_external_a"
+    },
+    "senses": [
+      {
+        "pos": "noun",
+        "v_level": 7,
+        "examples": [
+          "Pickets normally endeavor to be non-violent."
+        ],
+        "register": "neutral",
+        "sense_en": null,
+        "sense_ko": "파업 농성자 — 사업장 앞을 지키며 출입을 막는 사람; 그 시위",
+        "sense_idx": 0,
+        "examples_ko": [
+          "파업 농성자들은 보통 비폭력을 지키려고 애쓴다."
+        ]
+      },
+      {
+        "pos": "noun",
+        "v_level": 7,
+        "examples": [
+          "a picket fence"
+        ],
+        "register": "neutral",
+        "sense_en": null,
+        "sense_ko": "말뚝 — 땅에 박아 세우는 뾰족한 기둥",
+        "sense_idx": 1,
+        "examples_ko": [
+          "말뚝 울타리다."
+        ]
+      },
+      {
+        "pos": "noun",
+        "v_level": 8,
+        "examples": [],
+        "register": "neutral",
+        "sense_en": null,
+        "sense_ko": "(군사) 전초병, 보초 — 적의 접근을 경계하는 병력",
+        "sense_idx": 2
+      },
+      {
+        "pos": "verb",
+        "v_level": 8,
+        "examples": [],
+        "register": "neutral",
+        "sense_en": null,
+        "sense_ko": "(사업장 앞에서) 파업 감시 시위를 하다",
+        "sense_idx": 3
+      },
+      {
+        "pos": "noun",
+        "v_level": 6,
+        "examples": [],
+        "register": "neutral",
+        "sense_en": null,
+        "sense_ko": "피켓 — 시위 구호·요구를 적어 든 푯말",
+        "sense_idx": 4
+      }
+    ],
+    "primary_pos": "noun",
+    "pos_set": [
+      "noun",
+      "verb"
+    ],
+    "ipa_uk": null,
+    "ipa_us": null,
+    "cefr_confidence": "0.95",
+    "v_level_rule_v1": 9,
+    "track_levels_rule_v1": {
+      "literary": null,
+      "csat_korean": 10,
+      "conversational": 10,
+      "academic_english": 9,
+      "business_english": 10,
+      "general_proficiency": 9
+    },
+    "domain_levels_rule_v1": {
+      "general": 5,
+      "academic": null,
+      "business": null,
+      "literature": null,
+      "news_media": null,
+      "science_tech": null,
+      "entertainment": null,
+      "travel_culture": null
+    },
+    "skill_type": "single_word",
+    "skill_level_rule_v1": 4,
+    "vrl_calculated_at": "2026-05-23 10:31:49.435901+00",
+    "v_level": 9,
+    "track_levels": {
+      "literary": 3,
+      "csat_korean": 0,
+      "conversational": 2,
+      "academic_english": 5,
+      "business_english": 3,
+      "general_proficiency": 3
+    },
+    "domain_levels": {
+      "general": 2,
+      "academic": 5,
+      "business": 3,
+      "literature": 3,
+      "news_media": 3,
+      "science_tech": 4,
+      "entertainment": 2,
+      "travel_culture": 2
+    },
+    "skill_level": 3,
+    "claude_reasoning": "L9 R8 Step4: C2 mid-rank academic (NGSL coverage rank≤15000) → V9 대학원/전문",
+    "classified_by": "claude_code_opus_4_7",
+    "claude_classified_at": "2026-05-24 15:11:44.983879+00",
+    "audio_url": null,
+    "audio_url_uk": null,
+    "audio_url_us": null,
+    "image_url": null,
+    "mnemonic_ko": "piquer(찌르다)+-et → 땅에 박는 뾰족한 말뚝(푯말) → 피켓",
+    "last_quality_audit_at": null,
+    "cefrj_wordlist_band": null,
+    "cefrj_domain_tags": [],
+    "base_word": null,
+    "spelling_variants": [],
+    "derivation_suffix": null,
+    "word_register": "standard",
+    "inflected_forms": [
+      "picketed",
+      "pickets"
+    ],
+    "homophones": [
+      "pickett"
+    ],
+    "rhyme_key": "-ɪkɪt",
+    "derived_forms": [
+      "picketing"
+    ],
+    "related_terms": [
+      "torture",
+      "torturing",
+      "strip",
+      "military vehicle",
+      "picket boat",
+      "picket ship",
+      "detachment",
+      "watchman",
+      "watcher",
+      "security guard"
+    ],
+    "field_provenance": {
+      "ipa": "cmudict-0.7b",
+      "synonyms": "wordnet-3.1",
+      "homophones": "cmudict-0.7b",
+      "t6_example": "replaced:d0830-t6",
+      "derived_forms": "adjudicated",
+      "related_terms": "wordnet-3.1",
+      "t6_example_before": {
+        "senses": {
+          "1": {
+            "example": "a picket fence",
+            "example_ko": "말뚝으로 두른 울타리"
+          },
+          "4": {
+            "example": null,
+            "example_ko": null
+          }
+        },
+        "example_en": "Striking workers formed a picket outside the factory gates at dawn."
+      }
+    },
+    "example_ko": "파업 노동자들이 새벽에 공장 정문 밖에서 피켓 시위대를 이루었다.",
+    "archived": false,
+    "archived_reason": null,
+    "archived_at": null,
+    "variant_of": null
+  }
+]

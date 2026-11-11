@@ -1,0 +1,403 @@
+[
+  {
+    "word": "bath",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "frequency",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "criticize",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tap",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "philosophy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "lip",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "approval",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "grab",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "lend",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "lending",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "lent",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "exposure",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "conventional",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "edit",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "formation",
+    "verdict": "hold",
+    "why": "예문은 지구 형성이 수십억 년 걸렸다고 단정한다. 지구의 나이와 형성 기간을 혼동한 사실 오류 가능성이 있어 과학 일차자료 확인이 필요하다."
+  },
+  {
+    "word": "deposit",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "par",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pleasant",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "advocate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "rough",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pen",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "recovery",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "seal",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tube",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tower",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "spin",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "spinning",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "operator",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "infant",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dig",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "drag",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "mount",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "mounting",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "wrap",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "diary",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dependent",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "angle",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "angling",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "chicken",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "anxiety",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "virus",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "precisely",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "offence",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "offense",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "detect",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "teenager",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "moderate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "surgery",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "shower",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "illegal",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "absence",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "accurate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "adjust",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "category",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "characteristic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "charity",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "concept",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "consist",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "context",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "define",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "distribute",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "diverse",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "enable",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "error",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "essential",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "expert",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "explosion",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "greet",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "household",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "identity",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "impact",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "initial",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "intelligence",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "internal",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "outline",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "participant",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "participate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "personality",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "presence",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "quantity",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "random",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "relevant",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "request",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "respond",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "response",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "reveal",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "reward",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "technique",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "transform",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "translate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unique",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "vast",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "visible",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "visual",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cigarette",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "consultant",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "historian",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cousin",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "keen",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ethnic",
+    "verdict": "no_obvious_issue"
+  }
+]

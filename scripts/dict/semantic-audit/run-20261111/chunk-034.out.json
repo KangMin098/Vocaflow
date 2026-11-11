@@ -1,0 +1,440 @@
+[
+  {
+    "word": "ideology",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "shy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bake",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "portray",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "calendar",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "suitcase",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "chromosome",
+    "verdict": "hold",
+    "why": "Each human cell contains 23 pairs라는 예문은 생식세포와 적혈구 등 예외를 배제한다. 체세포로 한정하는 사실 교정의 일차 근거 확인이 필요하다."
+  },
+  {
+    "word": "workplace",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "conception",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "needle",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ward",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "forbid",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cliff",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "virtual",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "comparative",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "elder",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "impeachment",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bubble",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "legislative",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "beef",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "costume",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "picnic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "blend",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dislike",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "republic",
+    "verdict": "fix",
+    "why": "프랑스가 1789년 이후 계속 공화국이었다는 예문은 최초 공화정 수립 시점과 이후 왕정·제정 복귀를 잘못 설명한다. 역사 연도를 단순 치환하지 않고 공화국을 사용하는 자체 학습 예문과 대응 번역으로 바꾼다.",
+    "sources": [
+      "https://www.assemblee-nationale.fr/dyn/histoire-et-patrimoine/revolution-francaise",
+      "https://formation-civique.interieur.gouv.fr/fiches-par-thematiques/histoire-geographie-et-culture/les-regimes-politiques-depuis-1789/"
+    ],
+    "changes": [
+      {
+        "column": "example_en",
+        "path": [],
+        "from": "France has been a republic since the revolution of 1789.",
+        "to": "The students discussed how a republic differs from a monarchy."
+      },
+      {
+        "column": "example_ko",
+        "path": [],
+        "from": "프랑스는 1789년 혁명 이후 공화국이었다.",
+        "to": "학생들은 공화국이 군주국과 어떻게 다른지 토론했다."
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "example"
+        ],
+        "from": "France has been a republic since the revolution of 1789.",
+        "to": "The students discussed how a republic differs from a monarchy."
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "example_ko"
+        ],
+        "from": "프랑스는 1789년 혁명 이후 줄곧 공화국이었다.",
+        "to": "학생들은 공화국이 군주국과 어떻게 다른지 토론했다."
+      }
+    ]
+  },
+  {
+    "word": "thesis",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "steer",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "astonish",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "integrity",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "poster",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "youngster",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tide",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "receiver",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "stance",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "frustration",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "commodity",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ambitious",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ambassador",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "loop",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "breakdown",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sketch",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "polish",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "con",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "crystal",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bush",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "terrify",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "detective",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "neutral",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "caution",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "terrace",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cabin",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "nut",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dip",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "grammatical",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "peasant",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "statue",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "chill",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "leaflet",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "verse",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "operational",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "provoke",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "mandate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "specimen",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bounce",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tropical",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "parliamentary",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "riot",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "quotation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "prescription",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sofa",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pizza",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "widow",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "landlord",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "confirmation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "leaf",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "powder",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bull",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "artistic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "mechanical",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "auction",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "blanket",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "uncertain",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "optimistic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "organism",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "neuron",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "disgust",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "inject",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tariff",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "aide",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "carriage",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "mud",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "wheat",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "lawsuit",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "clash",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "administrator",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "adjacent",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "intervene",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ruler",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "lap",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "disappointment",
+    "verdict": "no_obvious_issue"
+  }
+]

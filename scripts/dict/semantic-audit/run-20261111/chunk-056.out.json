@@ -1,0 +1,403 @@
+[
+  {
+    "word": "ethanol",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ethnography",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "exasperate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "excise",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "exemplify",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "explicable",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "feat",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "finite",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "firefight",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "flex",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fluorescent",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "flux",
+    "verdict": "hold",
+    "why": "물리·공학 상세뜻이 단위 면적당 흐르는 양으로 한정되어 있다. flux와 flux density가 구별되는 분야가 있으므로 전 분야에 적용되는 정의인지 검토한다. 일반 유동 뜻과 예문은 정상이다."
+  },
+  {
+    "word": "forgo",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "garrison",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "genesis",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "gentry",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "gigantic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "glint",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "gothic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "gratify",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "grumble",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hegemony",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hesitant",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "holistic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "homogeneous",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hygiene",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hypothetical",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ibid",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ignorant",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "impede",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "impetus",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "imprint",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "inadvertent",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "incarnate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "incinerate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "incise",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "indispensable",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "induct",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "infiltrate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "influx",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "informative",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "injunction",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "inscribe",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "insurgent",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "intolerable",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "intrusion",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "intuitive",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "invert",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "involuntary",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "itch",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "jeep",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "jug",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "juggle",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "lantern",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "liturgy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "locality",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "locus",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "maladjusted",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "malign",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "mar",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "martial",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "mega",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "muffle",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "multitude",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "mundane",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "node",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "notate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "novelty",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ostensible",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "oust",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "outskirts",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pedagogy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "perish",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pervasive",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "polymer",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pornography",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "portable",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "prod",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "proponent",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "psychic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "purify",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "purport",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pyjamas",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "quilt",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "reciprocal",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "reflex",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "regenerate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "reimburse",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "reiterate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "repertoire",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "resonance",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "respirator",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "retard",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "retort",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "rouge",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "salient",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sophistication",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "subdivide",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "subdue",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "submerge",
+    "verdict": "no_obvious_issue"
+  }
+]

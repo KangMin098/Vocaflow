@@ -1,0 +1,403 @@
+[
+  {
+    "word": "ammeter",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "biathlon",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "caesura",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "chronograph",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "contraflow",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cruiserweight",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "diminuendo",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "drongo",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dunnock",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "endothermic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "epicycle",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "extralegal",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "footy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "frag",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "geode",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "heliport",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hijra",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hypoglycemia",
+    "verdict": "hold",
+    "why": "명사 hypoglycemia의 meanings에 별도 표제어 hypoglycemic을 괄호로 적고 형용사 뜻을 넣었다. 파생어 혼입인지 공식 사전과 실제 원본을 확인해야 한다."
+  },
+  {
+    "word": "isotherm",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "lacewing",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "landlubber",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "latina",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "malware",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "metatarsal",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "necrophilia",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "palmistry",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "polyhedron",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pseudoscience",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "rugger",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "serviette",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sheepfold",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "silverfish",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "supermax",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tailplane",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "telekinesis",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tunny",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "turbojet",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ultramodern",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "insulator",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "menopausal",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "answerphone",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "buccaneer",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "confectioner",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "forehand",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "mortification",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "psychosomatic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sturgeon",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sunbeam",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bronco",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "chiropractor",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "gannet",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hypermarket",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "middleweight",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "propitious",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "uncouple",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "viewership",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "canoeist",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "canto",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "epidermis",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "marathoner",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "radiography",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "splint",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "aspirant",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "eroticism",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "factorial",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "prefab",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "weevil",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "whelk",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "abrogate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "aviary",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cultivator",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "homestay",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "stethoscope",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "whist",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "demagogue",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "eon",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "funicular",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pidgin",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "wellington",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "jetliner",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "kingfisher",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bandana",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "engraver",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "grail",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "seasonality",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "brogue",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "launderette",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "penitentiary",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "waterfowl",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "aircrew",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "conformance",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "headgear",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "lifter",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "spacesuit",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "angiography",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "chutney",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "classicism",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "lite",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "plover",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "reroute",
+    "verdict": "no_obvious_issue"
+  }
+]

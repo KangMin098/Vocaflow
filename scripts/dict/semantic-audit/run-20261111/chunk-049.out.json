@@ -1,0 +1,427 @@
+[
+  {
+    "word": "notify",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "numb",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "numeric",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "offspring",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "onset",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "optimal",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "orient",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "outright",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "outset",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "overt",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "paradigm",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "paralyse",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "parcel",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "partisan",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pedestrian",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pending",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pierce",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "plains",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "plausible",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "plough",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "plumbing",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ponder",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "potent",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pragmatic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "preside",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "prone",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "propel",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "proximity",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "prudent",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "puff",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "quantify",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "query",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "quest",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ration",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "reclaim",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "rein",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "reluctance",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "remainder",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "renown",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "replicate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "requisite",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "retention",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "retrospect",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "revenge",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "revolve",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "rove",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "rust",
+    "verdict": "fix",
+    "why": "색을 나타내는 rust의 형용사 용법은 정상이나 녹슨이라는 rusty의 뜻을 섞었다. 적갈색 스웨터 예문에 맞는 색 의미만 남긴다.",
+    "sources": [
+      "https://www.collinsdictionary.com/dictionary/english/rust"
+    ],
+    "changes": [
+      {
+        "column": "meanings_ko",
+        "path": [
+          "2",
+          "meaning"
+        ],
+        "from": "녹슨, 적갈색의(rusty)",
+        "to": "적갈색의, 녹빛의"
+      },
+      {
+        "column": "senses",
+        "path": [
+          "2",
+          "sense_ko"
+        ],
+        "from": "녹슨, 적갈색의(rusty)",
+        "to": "적갈색의, 녹빛의"
+      }
+    ]
+  },
+  {
+    "word": "ruthless",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "seam",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "seasoning",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sever",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sewage",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "shred",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "signify",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "simplicity",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sneak",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "socialise",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "stink",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "stray",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "substantive",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sulphur",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tangible",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "temporal",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "terrific",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "therapeutic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "thereafter",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "throne",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "thump",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "torment",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tranquil",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "transcend",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "transparent",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "trench",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "trickle",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "trivial",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "underline",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "urine",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "utterly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "vicious",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "warfare",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "wee",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "weld",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "whatsoever",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "wilderness",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "withhold",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "worthwhile",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "rehearsal",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pasta",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "brew",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "larva",
+    "verdict": "hold",
+    "why": "나비가 유충으로 생애를 시작한다는 예문은 알 단계를 빠뜨린 사실 오류일 가능성이 있어 공식 생물학 자료 확인을 보류한다."
+  },
+  {
+    "word": "relay",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "thunder",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "confer",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "crane",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "shark",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sunset",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "shiny",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "nephew",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "emperor",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fountain",
+    "verdict": "no_obvious_issue"
+  }
+]

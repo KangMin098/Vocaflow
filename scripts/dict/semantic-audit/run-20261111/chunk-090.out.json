@@ -1,0 +1,405 @@
+[
+  {
+    "word": "silage",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "suckle",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "theism",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unconvinced",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "carnation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "lifeguard",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ostrich",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pall",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "avow",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "polemical",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "scab",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "storefront",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "achiever",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "biotype",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "chieftain",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "circumcision",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "demote",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "feisty",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "gladiator",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "niggle",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "reconsideration",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "antechamber",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "audiology",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bifocal",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bobsleigh",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "brie",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "caddis",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "contraindication",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "contrapuntal",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "copter",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cyclotron",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dimorphism",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "flexor",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hausa",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "herbivorous",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "heterozygous",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "homozygote",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hydrodynamic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "intracranial",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "lazybones",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "madcap",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "megastar",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "misanthrope",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "omnivore",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "paralympic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "physiognomy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "polychrome",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "polygamous",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "reflexology",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sangria",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "stetson",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "synchrony",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "telecast",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "trident",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "triennial",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ultralight",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hoover",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "interrogative",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "reincarnation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tern",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "toot",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cognac",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "colonnade",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "excrete",
+    "verdict": "hold",
+    "why": "top 뜻에 분비해 내보내다가 남아 있어 secrete와 혼동될 수 있다. meanings의 노폐물 배설 정의는 정상이며 top만 최소 보정할지 원본·사전 확인 필요.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "pate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sedative",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "shapely",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "condominium",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "menial",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "millisecond",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "shanty",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "transvestite",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "alto",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "amicable",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "beaker",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "blanch",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "changeable",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "heartache",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "repulse",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sop",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tousle",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bobby",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "canter",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "highbrow",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "innuendo",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "multiplex",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "heathen",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "rota",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sloth",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "wily",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "chiffon",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "complainant",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "gingerbread",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "linoleum",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "logarithm",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "orifice",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "scree",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "somersault",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "truism",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "annexe",
+    "verdict": "no_obvious_issue"
+  }
+]

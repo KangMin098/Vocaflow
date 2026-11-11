@@ -1,0 +1,411 @@
+[
+  {
+    "word": "libertine",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "october",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "solitaire",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "steakhouse",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "troposphere",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "videophone",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "commissionaire",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cookware",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cryptography",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "holism",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ineffectually",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "peaty",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "purser",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "shandy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "wormhole",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "paleontology",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "someway",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "underemployed",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "backboard",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "conjectural",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dustpan",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hypnotherapy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "manta",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "offprint",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "scull",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "chrysalis",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cumulatively",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "intergalactic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "rubella",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "widescreen",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "woodlouse",
+    "verdict": "hold",
+    "why": "woodlouse를 모두 공처럼 마는 공벌레로 정의했는데 공 모양으로 말지 않는 쥐며느리류도 포함할 수 있다. 곤충·절지동물 기관 자료로 실제 범위 확인 필요.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "acrophobia",
+    "verdict": "hold",
+    "why": "명사 acrophobia 아래 다른 파생어 acrophobic의 형용사 뜻이 독립 sense로 포함되어 있다. 원본 및 파생어 처리 계약 확인 필요.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "chicana",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cybernaut",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dodecagon",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dysphasia",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "emoticon",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "heptagon",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "heteronym",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "mahjong",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "mesosphere",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "oceanarium",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "barracuda",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "downswing",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "haltingly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "piranha",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "doily",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "effectually",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sommelier",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "wishbone",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "wunderkind",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "biannual",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "echocardiogram",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "inboard",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "maglev",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "mayfly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "farrow",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "gastronomy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "helipad",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "neolithic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "quadrilateral",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "spaceman",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sublease",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tonsillitis",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "borstal",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "brachiopod",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "topiary",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bodybuilder",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "goner",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hopscotch",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tureen",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "chessman",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "concavity",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "derailment",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "matronly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "scrambler",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "arachnid",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "heatstroke",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "overachiever",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "vacillation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "birdwatcher",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "foghorn",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "onside",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "railcar",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tombola",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "detoxify",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ineffectively",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "julep",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "overachieve",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "seahorse",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "vivisection",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "exhibitionism",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "redial",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bonsai",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "chartreuse",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "concuss",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "flatworm",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hypnotherapist",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "importune",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "luge",
+    "verdict": "hold",
+    "why": "루지를 1인용 종목으로 한정했는데 2인승 루지 경기도 있다. 썰매와 경기 종목 뜻의 구분을 원본·공식 스포츠 정의로 확인 필요.",
+    "changes": [],
+    "sources": []
+  }
+]

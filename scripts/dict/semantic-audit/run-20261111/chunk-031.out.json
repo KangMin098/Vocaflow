@@ -1,0 +1,402 @@
+[
+  {
+    "word": "developer",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "delicious",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "accommodate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "accompany",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "acknowledge",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "acquire",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "adequate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "allege",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "allocate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "amend",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "anticipate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "approximate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "assumption",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "attribute",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "authorise",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bacterium",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "barrier",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "blast",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "catalogue",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cease",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cite",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "civilian",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "civilise",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "clarify",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "coincide",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "combat",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "compensate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "component",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "comprise",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "confine",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "confront",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "considerable",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "constitute",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "constrain",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "continent",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "convey",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "core",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "correspond",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "criteria",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "criticise",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "crucial",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dedicate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dense",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "derive",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "descend",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "designate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "destruction",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "devote",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "discourse",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dispose",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "distinct",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "doctrine",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dominate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "elaborate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "eliminate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "emerge",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "emphasis",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "emphasise",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "encounter",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "endure",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "enhance",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "entitle",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "equivalent",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "evident",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "exceed",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "excess",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "explicit",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "extensive",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "extent",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "extract",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "extraordinary",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "facilitate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "facility",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fade",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fibre",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "flavour",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fragment",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "framework",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fundamental",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "gaze",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "gesture",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "gradual",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "gross",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "headquarters",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "implement",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "implicate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "incorporate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "inflate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "inhabit",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "initiate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "innovate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "inquire",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "insert",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "insight",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "institute",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "interfere",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "interpret",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "justify",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "leak",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "liberate",
+    "verdict": "no_obvious_issue"
+  }
+]

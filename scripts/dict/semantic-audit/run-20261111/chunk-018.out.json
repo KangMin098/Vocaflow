@@ -1,0 +1,511 @@
+[
+  {
+    "word": "in and of itself",
+    "verdict": "fix",
+    "why": "동사 없이 이루어진 관용 표현을 구동사로 표시했다. 공식 사전·문법 자료의 표현 분류에 따라 품사 표시 네 경로만 idiom으로 바로잡는다.",
+    "sources": [
+      "https://www.dictionary.com/browse/in-and-of-itself"
+    ],
+    "changes": [
+      {
+        "column": "pos",
+        "path": [],
+        "from": "phrasal_verb",
+        "to": "idiom"
+      },
+      {
+        "column": "primary_pos",
+        "path": [],
+        "from": "phrasal_verb",
+        "to": "idiom"
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "pos"
+        ],
+        "from": "phrasal_verb",
+        "to": "idiom"
+      },
+      {
+        "column": "senses",
+        "path": [
+          "0",
+          "pos"
+        ],
+        "from": "phrasal verb",
+        "to": "idiom"
+      }
+    ]
+  },
+  {
+    "word": "in contrast",
+    "verdict": "fix",
+    "why": "동사 없이 이루어진 관용 표현을 구동사로 표시했다. 공식 사전·문법 자료의 표현 분류에 따라 품사 표시 네 경로만 idiom으로 바로잡는다.",
+    "sources": [
+      "https://dictionary.cambridge.org/grammar/british-grammar/contrasts",
+      "https://our-languages.canada.ca/en/writing-tips-plus/in-contrast-to"
+    ],
+    "changes": [
+      {
+        "column": "pos",
+        "path": [],
+        "from": "phrasal_verb",
+        "to": "idiom"
+      },
+      {
+        "column": "primary_pos",
+        "path": [],
+        "from": "phrasal_verb",
+        "to": "idiom"
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "pos"
+        ],
+        "from": "phrasal_verb",
+        "to": "idiom"
+      },
+      {
+        "column": "senses",
+        "path": [
+          "0",
+          "pos"
+        ],
+        "from": "phrasal verb",
+        "to": "idiom"
+      }
+    ]
+  },
+  {
+    "word": "in terms of",
+    "verdict": "fix",
+    "why": "동사 없이 이루어진 관용 표현을 구동사로 표시했다. 공식 사전·문법 자료의 표현 분류에 따라 품사 표시 네 경로만 idiom으로 바로잡는다.",
+    "sources": [
+      "https://dictionary.cambridge.org/us/dictionary/english/in-terms-of?topic=topics-and-areas-of-interest"
+    ],
+    "changes": [
+      {
+        "column": "pos",
+        "path": [],
+        "from": "phrasal_verb",
+        "to": "idiom"
+      },
+      {
+        "column": "primary_pos",
+        "path": [],
+        "from": "phrasal_verb",
+        "to": "idiom"
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "pos"
+        ],
+        "from": "phrasal_verb",
+        "to": "idiom"
+      },
+      {
+        "column": "senses",
+        "path": [
+          "0",
+          "pos"
+        ],
+        "from": "phrasal verb",
+        "to": "idiom"
+      }
+    ]
+  },
+  {
+    "word": "inaccurate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "information",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "inner",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "innovation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "inquiry",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "institutional",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "intention",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "intentional",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "interaction",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "interfere with",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "invitation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "involvement",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "judgment",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "largely",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "literally",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "make it",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "meaning",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "meaningful",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "measurable",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "minimize",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "misleading",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "motivation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "mysterious",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "not necessarily",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "personal",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pick up",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "point of view",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "powerful",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "precision",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "prioritize",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "productivity",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "readily",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "reality",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "reasonable",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "reliance",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "relieved",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "rely on",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "remarkable",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "renowned",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "respondent",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "responsibility",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "seemingly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sign up",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "solely",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "survival",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "take advantage of",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "take over",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tendency",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "theorist",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "threaten",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "thrilled",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "typically",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ultimately",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unexpected",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unfamiliar",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unfold",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "universal",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unnecessary",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unusual",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "varied",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "weakness",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "widespread",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "minority",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "origin",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "interpretation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "drama",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "landscape",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "educate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "educated",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "toy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fault",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "exhibit",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "minor",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hunt",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hunted",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hunting",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "storm",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "thick",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "achievement",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "negotiate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "graph",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "peer",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pension",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "wing",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "acquisition",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fax",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "electricity",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "assistance",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "roof",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "roofing",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "retirement",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "variation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "proof",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "soil",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "smart",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "layer",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "upset",
+    "verdict": "no_obvious_issue"
+  }
+]

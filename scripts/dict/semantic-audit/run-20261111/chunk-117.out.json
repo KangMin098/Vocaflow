@@ -1,0 +1,21 @@
+[
+  {
+    "word": "year-long",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "year-round",
+    "verdict": "hold",
+    "why": "대표 예문의 year-round는 동사 grow를 수식하는 부사인데 요약에는 형용사 뜻만 있다. 원본의 정상 부사 sense 누락 여부 확인 필요.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "zero",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "zoological",
+    "verdict": "no_obvious_issue"
+  }
+]

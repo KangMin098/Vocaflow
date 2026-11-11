@@ -1,0 +1,176 @@
+{
+  "word": "leaded",
+  "meaning_ko": "납이 함유된 (휘발유·유리)",
+  "meanings_ko": [
+    {
+      "pos": "adjective",
+      "example": "Leaded petrol was banned here more than twenty years ago.",
+      "meaning": "휘발유에 사염화납이 첨가된 — 환경·건강 문제로 대부분 국가에서 사용 금지",
+      "v_level": 4,
+      "example_ko": "납이 든 휘발유는 20년도 더 전에 이곳에서 금지되었다."
+    },
+    {
+      "pos": "adjective",
+      "example": "Sunlight came through the leaded windows of the old chapel.",
+      "meaning": "(유리·창문에) 납띠로 짜여진 (leaded glass 스테인드글라스)",
+      "v_level": 5,
+      "example_ko": "낡은 예배당의 납띠 창을 통해 햇빛이 들어왔다."
+    }
+  ],
+  "pos": "adjective",
+  "cefr_level": "A2",
+  "frequency_rank": 241,
+  "example_en": "Old cars used to run on leaded fuel before regulations changed.",
+  "synonyms": null,
+  "antonyms": [
+    "unleaded"
+  ],
+  "source": "imported",
+  "verified": true,
+  "created_at": "2026-05-04 17:19:55.941007+00",
+  "updated_at": "2026-10-24 14:51:35.55893+00",
+  "ngsl_sfi": "66.13",
+  "list_tags": [
+    "ngsl_1.2",
+    "ndl_1.1",
+    "ngsl_spoken_1.2"
+  ],
+  "ipa": "/lˈɛdɪd/",
+  "collocations": [
+    "leaded petrol",
+    "leaded glass",
+    "leaded windows"
+  ],
+  "register": null,
+  "korean_learner_note": "여기 lead 는 '납'이라 '레디드'로 발음합니다. '이끌다'의 과거형은 철자부터 다른 led.",
+  "frequency_sources": {
+    "ngsl_1.2": {
+      "sfi": 66.13,
+      "rank": 241
+    },
+    "freq_external_a": {
+      "lemma_band": "8k",
+      "total_freq": 481,
+      "inflection_count": 4
+    }
+  },
+  "frequency_band": "top10k",
+  "lemma_band": "8k",
+  "inflections": {
+    "forms": [
+      {
+        "form": "leaded",
+        "freq": 125
+      },
+      {
+        "form": "leaden",
+        "freq": 121
+      },
+      {
+        "form": "leadenly",
+        "freq": 0
+      },
+      {
+        "form": "unleaded",
+        "freq": 235
+      }
+    ],
+    "source": "freq_external_a"
+  },
+  "senses": [
+    {
+      "pos": "adjective",
+      "examples": [],
+      "register": "neutral",
+      "sense_en": null,
+      "sense_ko": "휘발유에 사염화납이 첨가된 — 환경·건강 문제로 대부분 국가에서 사용 금지",
+      "sense_idx": 0
+    },
+    {
+      "pos": "adjective",
+      "examples": [],
+      "register": "neutral",
+      "sense_en": null,
+      "sense_ko": "(유리·창문에) 납띠로 짜여진 (leaded glass 스테인드글라스)",
+      "sense_idx": 1
+    }
+  ],
+  "primary_pos": "adjective",
+  "pos_set": [
+    "adjective"
+  ],
+  "ipa_uk": null,
+  "ipa_us": null,
+  "cefr_confidence": "0.95",
+  "v_level_rule_v1": 3,
+  "track_levels_rule_v1": {
+    "literary": 2,
+    "csat_korean": 10,
+    "conversational": 2,
+    "academic_english": 8,
+    "business_english": 3,
+    "general_proficiency": 2
+  },
+  "domain_levels_rule_v1": {
+    "general": 2,
+    "academic": null,
+    "business": null,
+    "literature": 2,
+    "news_media": null,
+    "science_tech": null,
+    "entertainment": null,
+    "travel_culture": null
+  },
+  "skill_type": "single_word",
+  "skill_level_rule_v1": 1,
+  "vrl_calculated_at": "2026-05-23 10:31:49.435901+00",
+  "v_level": 2,
+  "track_levels": {
+    "literary": 5,
+    "csat_korean": 4,
+    "conversational": 5,
+    "academic_english": 6,
+    "business_english": 5,
+    "general_proficiency": 6
+  },
+  "domain_levels": {
+    "general": 3,
+    "academic": 3,
+    "business": 4,
+    "literature": 2,
+    "news_media": 3,
+    "science_tech": 4,
+    "entertainment": 2,
+    "travel_culture": 3
+  },
+  "skill_level": 3,
+  "claude_reasoning": "specific 형용사",
+  "classified_by": "claude_code_opus_4_7",
+  "claude_classified_at": "2026-05-24 12:33:12.32233+00",
+  "audio_url": null,
+  "audio_url_uk": null,
+  "audio_url_us": null,
+  "image_url": null,
+  "mnemonic_ko": null,
+  "last_quality_audit_at": null,
+  "cefrj_wordlist_band": null,
+  "cefrj_domain_tags": [],
+  "base_word": null,
+  "spelling_variants": [],
+  "derivation_suffix": null,
+  "word_register": "standard",
+  "inflected_forms": null,
+  "homophones": null,
+  "rhyme_key": "-ɛdɪd",
+  "derived_forms": null,
+  "related_terms": null,
+  "field_provenance": {
+    "ipa": "cmudict-0.7b",
+    "derived_forms": "cleared"
+  },
+  "example_ko": "규제가 바뀌기 전에는 옛날 차들이 유연 휘발유로 달렸다.",
+  "archived": false,
+  "archived_reason": null,
+  "archived_at": null,
+  "variant_of": null
+}

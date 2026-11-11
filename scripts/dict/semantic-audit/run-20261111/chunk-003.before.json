@@ -1,0 +1,278 @@
+[
+  {
+    "word": "near",
+    "meaning_ko": "가까운",
+    "meanings_ko": [
+      {
+        "pos": "adjective",
+        "example": "I can't see near objects very clearly without my glasses.",
+        "meaning": "가까운",
+        "v_level": 1,
+        "example_ko": "나는 안경을 쓰지 않으면 가까이 있는 물건이 잘 보이지 않는다."
+      },
+      {
+        "pos": "adverb",
+        "example": "Stay near at all times.",
+        "meaning": "가까이",
+        "v_level": 1,
+        "example_ko": "항상 가까이 있어라."
+      },
+      {
+        "pos": "verb",
+        "example": "The ship neared the harbor as the sun went down.",
+        "meaning": "다가가다, 접근하다",
+        "v_level": 2,
+        "example_ko": "해가 지는 동안 배가 항구에 다가갔다."
+      }
+    ],
+    "pos": "adjective",
+    "cefr_level": "A1",
+    "frequency_rank": 427,
+    "example_en": "The bus stop is near the station.",
+    "synonyms": [
+      "approach",
+      "come on",
+      "go up",
+      "draw near",
+      "draw close",
+      "come near",
+      "close",
+      "nigh",
+      "approximate",
+      "dear"
+    ],
+    "antonyms": [
+      "far",
+      "distant"
+    ],
+    "source": "imported",
+    "verified": true,
+    "created_at": "2026-05-04 17:19:55.712067+00",
+    "updated_at": "2026-10-24 15:15:16.723095+00",
+    "ngsl_sfi": "63.72",
+    "list_tags": [
+      "ngsl_1.2",
+      "ndl_1.1",
+      "ngsl_gr_1.0",
+      "ngsl_spoken_1.2",
+      "kcurr2022_1",
+      "kice-csat-13y",
+      "kice-csat-core-4y"
+    ],
+    "ipa": "/nˈɪɹ/",
+    "collocations": [
+      "near future",
+      "near miss",
+      "near the end",
+      "very near"
+    ],
+    "register": "neutral",
+    "korean_learner_note": "전치사(near the station)·형용사(the near future)·부사·동사(다가오다)로 모두 쓸 수 있는 유연한 단어다.",
+    "frequency_sources": {
+      "ngsl_1.2": {
+        "sfi": 63.72,
+        "rank": 427
+      },
+      "freq_external_a": {
+        "lemma_band": "1k",
+        "total_freq": 38128,
+        "inflection_count": 10
+      }
+    },
+    "frequency_band": "top1k",
+    "lemma_band": "1k",
+    "inflections": {
+      "forms": [
+        {
+          "form": "near",
+          "freq": 18645
+        },
+        {
+          "form": "nearby",
+          "freq": 3493
+        },
+        {
+          "form": "neared",
+          "freq": 130
+        },
+        {
+          "form": "nearer",
+          "freq": 1710
+        },
+        {
+          "form": "nearest",
+          "freq": 2392
+        },
+        {
+          "form": "nearing",
+          "freq": 311
+        },
+        {
+          "form": "nearly",
+          "freq": 11216
+        },
+        {
+          "form": "nearness",
+          "freq": 110
+        },
+        {
+          "form": "nears",
+          "freq": 50
+        },
+        {
+          "form": "nearside",
+          "freq": 71
+        }
+      ],
+      "source": "freq_external_a"
+    },
+    "senses": [
+      {
+        "pos": "adjective",
+        "v_level": 1,
+        "examples": [
+          "I can't see near objects very clearly without my glasses."
+        ],
+        "register": "neutral",
+        "sense_en": null,
+        "sense_ko": "가까운",
+        "sense_idx": 0,
+        "examples_ko": [
+          "나는 안경 없이는 가까운 물체가 잘 안 보인다."
+        ]
+      },
+      {
+        "pos": "adverb",
+        "v_level": 1,
+        "examples": [
+          "Stay near at all times."
+        ],
+        "register": "neutral",
+        "sense_en": null,
+        "sense_ko": "가까이",
+        "sense_idx": 1,
+        "examples_ko": [
+          "항상 가까이 있어라."
+        ]
+      },
+      {
+        "pos": "verb",
+        "v_level": 2,
+        "examples": [],
+        "register": "neutral",
+        "sense_en": null,
+        "sense_ko": "다가가다, 접근하다",
+        "sense_idx": 2
+      }
+    ],
+    "primary_pos": "adjective",
+    "pos_set": [
+      "adjective",
+      "adverb",
+      "verb"
+    ],
+    "ipa_uk": null,
+    "ipa_us": null,
+    "cefr_confidence": "0.95",
+    "v_level_rule_v1": 4,
+    "track_levels_rule_v1": {
+      "literary": 2,
+      "csat_korean": 10,
+      "conversational": 2,
+      "academic_english": 8,
+      "business_english": 3,
+      "general_proficiency": 2
+    },
+    "domain_levels_rule_v1": {
+      "general": 2,
+      "academic": null,
+      "business": null,
+      "literature": 2,
+      "news_media": null,
+      "science_tech": null,
+      "entertainment": null,
+      "travel_culture": null
+    },
+    "skill_type": "single_word",
+    "skill_level_rule_v1": 1,
+    "vrl_calculated_at": "2026-08-21 13:21:34.226314+00",
+    "v_level": 1,
+    "track_levels": {
+      "literary": 7,
+      "csat_korean": 7,
+      "conversational": 8,
+      "academic_english": 7,
+      "business_english": 7,
+      "general_proficiency": 8
+    },
+    "domain_levels": {
+      "general": 5,
+      "academic": 4,
+      "business": 4,
+      "literature": 4,
+      "news_media": 4,
+      "science_tech": 3,
+      "entertainment": 3,
+      "travel_culture": 4
+    },
+    "skill_level": 3,
+    "claude_reasoning": "NGSL 핵심",
+    "classified_by": "claude_code_opus_4_7",
+    "claude_classified_at": "2026-05-24 12:33:12.32233+00",
+    "audio_url": null,
+    "audio_url_uk": null,
+    "audio_url_us": null,
+    "image_url": null,
+    "mnemonic_ko": null,
+    "last_quality_audit_at": null,
+    "cefrj_wordlist_band": "A1",
+    "cefrj_domain_tags": [],
+    "base_word": null,
+    "spelling_variants": [],
+    "derivation_suffix": null,
+    "word_register": "standard",
+    "inflected_forms": [
+      "neared",
+      "nearest",
+      "nearing",
+      "nears"
+    ],
+    "homophones": [
+      "kneer",
+      "neer",
+      "nir"
+    ],
+    "rhyme_key": "-ɪɹ",
+    "derived_forms": [
+      "nearly",
+      "nearness"
+    ],
+    "related_terms": [
+      "come",
+      "come up",
+      "drive up",
+      "bear down on",
+      "bear down upon",
+      "edge in",
+      "edge up",
+      "close",
+      "push",
+      "crowd"
+    ],
+    "field_provenance": {
+      "ipa": "cmudict-0.7b",
+      "synonyms": "wordnet-3.1",
+      "rhyme_key": "cmudict-0.7b",
+      "cefr_level": "cefrj-wordlist-1.6",
+      "homophones": "cmudict-0.7b",
+      "t6_homonym": "audited:d0830-t6",
+      "derived_forms": "wordnet-3.1",
+      "related_terms": "wordnet-3.1"
+    },
+    "example_ko": "버스 정류장은 역 근처에 있다.",
+    "archived": false,
+    "archived_reason": null,
+    "archived_at": null,
+    "variant_of": null
+  }
+]

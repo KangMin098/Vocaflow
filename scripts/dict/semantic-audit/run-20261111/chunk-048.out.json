@@ -1,0 +1,405 @@
+[
+  {
+    "word": "coefficient",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "coerce",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "coil",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "compassion",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "conclusive",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "condom",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "confederate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "confide",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "congest",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "consecutive",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "consortium",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "conspicuous",
+    "verdict": "hold",
+    "why": "요약 뜻의 눈에 띄게 부족하거나 부재한은 conspicuous 단독보다 conspicuous by its absence 구문의 의미로 보인다. 실제 예문·구문 표기가 원본에 있는지 확인 필요.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "converge",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "conversely",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cosy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "crook",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "daunt",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "deceased",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "definitive",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "degrade",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "demon",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "denounce",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dependency",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "deplete",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "deviate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "differential",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "diffuse",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dilute",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "disapprove",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "discern",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "discrepancy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "disintegrate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dismantle",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "disposition",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dissatisfy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "divert",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dominance",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "drastic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "duplicate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dynamics",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "earnest",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "eccentric",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "efficacy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "elf",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "elicit",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "empower",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "engrave",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "enlist",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "enquire",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ensemble",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "entail",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "escalate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "eternal",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "expanse",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "exquisite",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fabulous",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "facial",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "factual",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fend",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "filth",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "formidable",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "generals",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "glitter",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "harness",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "heave",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "heighten",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "herald",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hinder",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "humanitarian",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hurl",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "immerse",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "incidental",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "incumbent",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "incur",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "indict",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "inflict",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "influenza",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "inhale",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "intercourse",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "intrinsic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "intrude",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "jeopardy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "lateral",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "legion",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "lesion",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "lethal",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "marines",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "mattress",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "memo",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "memoir",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "memorable",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "militia",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "millilitre",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "mimic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "miniature",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "moist",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "morale",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "moulding",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "moustache",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "nominal",
+    "verdict": "no_obvious_issue"
+  }
+]

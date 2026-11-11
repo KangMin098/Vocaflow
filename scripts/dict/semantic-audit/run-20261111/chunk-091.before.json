@@ -1,0 +1,159 @@
+[
+  {
+    "word": "salami",
+    "meaning_ko": "살라미",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "He sliced thin pieces of salami onto the wooden board.",
+        "meaning": "살라미 (이탈리아식 건조 발효 소시지; 향신료를 넣어 숙성시킨 단단한 햄)",
+        "example_ko": "그는 살라미를 얇게 썰어 나무 도마 위에 올렸다."
+      }
+    ],
+    "pos": "noun",
+    "cefr_level": "C2",
+    "frequency_rank": 15969,
+    "example_en": "He sliced thin pieces of salami onto the wooden board.",
+    "synonyms": null,
+    "antonyms": null,
+    "source": "imported",
+    "verified": true,
+    "created_at": "2026-05-04 17:19:54.92639+00",
+    "updated_at": "2026-10-24 14:53:06.278724+00",
+    "ngsl_sfi": "38.69",
+    "list_tags": [
+      "ngsl_1.2",
+      "kice-csat-13y"
+    ],
+    "ipa": "/səlˈɑmi/",
+    "collocations": [
+      "sliced salami",
+      "spicy salami"
+    ],
+    "register": null,
+    "korean_learner_note": "salami 는 보통 불가산으로 다뤄 slices of salami 로 세고 salamis 는 잘 쓰지 않는다. salami tactics 는 조금씩 잘라 먹듯 단계적으로 밀어붙이는 전술을 뜻한다.",
+    "frequency_sources": {
+      "ngsl_1.2": {
+        "sfi": 38.69,
+        "rank": 15969
+      },
+      "freq_external_a": {
+        "lemma_band": "10k",
+        "total_freq": 163,
+        "inflection_count": 2
+      }
+    },
+    "frequency_band": "top10k",
+    "lemma_band": "10k",
+    "inflections": {
+      "forms": [
+        {
+          "form": "salami",
+          "freq": 118
+        },
+        {
+          "form": "salamis",
+          "freq": 45
+        }
+      ],
+      "source": "freq_external_a"
+    },
+    "senses": [
+      {
+        "pos": "noun",
+        "examples": [],
+        "register": "neutral",
+        "sense_en": null,
+        "sense_ko": "살라미 (이탈리아식 건조 발효 소시지; 향신료를 넣어 숙성시킨 단단한 햄)",
+        "sense_idx": 0
+      }
+    ],
+    "primary_pos": "noun",
+    "pos_set": [
+      "noun"
+    ],
+    "ipa_uk": null,
+    "ipa_us": null,
+    "cefr_confidence": "0.95",
+    "v_level_rule_v1": 7,
+    "track_levels_rule_v1": {
+      "literary": null,
+      "csat_korean": 10,
+      "conversational": 10,
+      "academic_english": 9,
+      "business_english": 10,
+      "general_proficiency": 9
+    },
+    "domain_levels_rule_v1": {
+      "general": 5,
+      "academic": null,
+      "business": null,
+      "literature": null,
+      "news_media": null,
+      "science_tech": null,
+      "entertainment": null,
+      "travel_culture": null
+    },
+    "skill_type": "single_word",
+    "skill_level_rule_v1": 4,
+    "vrl_calculated_at": "2026-08-21 13:21:34.226314+00",
+    "v_level": 10,
+    "track_levels": {
+      "literary": 4,
+      "csat_korean": 0,
+      "conversational": 1,
+      "academic_english": 4,
+      "business_english": 2,
+      "general_proficiency": 2
+    },
+    "domain_levels": {
+      "general": 1,
+      "academic": 4,
+      "business": 2,
+      "literature": 4,
+      "news_media": 3,
+      "science_tech": 3,
+      "entertainment": 2,
+      "travel_culture": 1
+    },
+    "skill_level": 3,
+    "claude_reasoning": "L9 R8 Step3: C2 jargon/archaic (rank>15000 or null, no specialty tag) → V10 한국 사용 거의 X, archaic/희귀 lexicon",
+    "classified_by": "claude_code_opus_4_7",
+    "claude_classified_at": "2026-05-24 15:10:26.84439+00",
+    "audio_url": null,
+    "audio_url_uk": null,
+    "audio_url_us": null,
+    "image_url": null,
+    "mnemonic_ko": null,
+    "last_quality_audit_at": null,
+    "cefrj_wordlist_band": null,
+    "cefrj_domain_tags": [],
+    "base_word": null,
+    "spelling_variants": [],
+    "derivation_suffix": null,
+    "word_register": "standard",
+    "inflected_forms": [
+      "salamis"
+    ],
+    "homophones": null,
+    "rhyme_key": "-ɑmi",
+    "derived_forms": null,
+    "related_terms": [
+      "sausage"
+    ],
+    "field_provenance": {
+      "ipa": "cmudict-0.7b",
+      "antonyms": "none:d0830",
+      "synonyms": "none:d0830",
+      "rhyme_key": "cmudict-0.7b",
+      "t6_homonym": "audited:d0830-t6",
+      "derived_forms": "cleared",
+      "related_terms": "wordnet-3.1"
+    },
+    "example_ko": "그는 나무 도마 위에 살라미를 얇게 썰어 놓았다.",
+    "archived": false,
+    "archived_reason": null,
+    "archived_at": null,
+    "variant_of": null
+  }
+]

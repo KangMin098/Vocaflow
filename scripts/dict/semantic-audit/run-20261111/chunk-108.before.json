@@ -1,0 +1,801 @@
+[
+  {
+    "word": "disliked",
+    "meaning_ko": "dislike의 과거형/과거분사 (싫어했다); (형용사) 미움받는",
+    "meanings_ko": [
+      {
+        "pos": "verb",
+        "example": "She disliked the smell of the fish market.",
+        "meaning": "dislike의 과거형/과거분사",
+        "v_level": 2,
+        "example_ko": "그녀는 생선 시장 냄새를 싫어했다."
+      },
+      {
+        "pos": "adjective",
+        "example": "He was the most disliked teacher in the whole school.",
+        "meaning": "싫어하는, 미움받는",
+        "v_level": 3,
+        "example_ko": "그는 학교 전체에서 가장 미움받는 선생님이었다."
+      }
+    ],
+    "pos": "verb",
+    "cefr_level": "A2",
+    "frequency_rank": null,
+    "example_en": "She disliked the cold weather.",
+    "synonyms": [
+      "detested",
+      "hated"
+    ],
+    "antonyms": [
+      "liked"
+    ],
+    "source": "ai-generated",
+    "verified": false,
+    "created_at": "2026-05-11 22:47:23.236865+00",
+    "updated_at": "2026-11-11 04:54:02.695697+00",
+    "ngsl_sfi": null,
+    "list_tags": [],
+    "ipa": "/dɪslˈaɪkt/",
+    "collocations": [
+      "widely disliked",
+      "intensely disliked",
+      "disliked by everyone",
+      "thoroughly disliked"
+    ],
+    "register": null,
+    "korean_learner_note": "dislike 뒤에는 to부정사가 아니라 -ing 를 붙인다(dislike waiting). 일상 대화에서는 don't like 가 더 자연스럽다.",
+    "frequency_sources": {},
+    "frequency_band": "rare",
+    "lemma_band": null,
+    "inflections": {},
+    "senses": [
+      {
+        "pos": "adjective",
+        "examples": [],
+        "register": "neutral",
+        "sense_en": null,
+        "sense_ko": "싫어하는, 미움받는",
+        "sense_idx": 0
+      },
+      {
+        "pos": "verb",
+        "examples": [],
+        "register": "neutral",
+        "sense_en": null,
+        "sense_ko": "dislike의 과거형/과거분사",
+        "sense_idx": 1
+      }
+    ],
+    "primary_pos": "verb",
+    "pos_set": [
+      "adjective",
+      "verb"
+    ],
+    "ipa_uk": null,
+    "ipa_us": null,
+    "cefr_confidence": "0.65",
+    "v_level_rule_v1": 3,
+    "track_levels_rule_v1": {
+      "literary": 2,
+      "csat_korean": 10,
+      "conversational": 2,
+      "academic_english": 8,
+      "business_english": 3,
+      "general_proficiency": 2
+    },
+    "domain_levels_rule_v1": {
+      "general": null,
+      "academic": null,
+      "business": null,
+      "literature": 2,
+      "news_media": null,
+      "science_tech": null,
+      "entertainment": null,
+      "travel_culture": null
+    },
+    "skill_type": "single_word",
+    "skill_level_rule_v1": 1,
+    "vrl_calculated_at": "2026-05-23 10:31:49.435901+00",
+    "v_level": 2,
+    "track_levels": {
+      "literary": 7,
+      "csat_korean": 5,
+      "conversational": 7,
+      "academic_english": 5,
+      "business_english": 4,
+      "general_proficiency": 7
+    },
+    "domain_levels": {
+      "general": 4,
+      "academic": 3,
+      "business": 3,
+      "literature": 4,
+      "news_media": 3,
+      "science_tech": 1,
+      "entertainment": 3,
+      "travel_culture": 1
+    },
+    "skill_level": 3,
+    "claude_reasoning": "일상 (dislike 과거)",
+    "classified_by": "claude_code_opus_4_7",
+    "claude_classified_at": "2026-05-24 12:28:28.483098+00",
+    "audio_url": null,
+    "audio_url_uk": null,
+    "audio_url_us": null,
+    "image_url": null,
+    "mnemonic_ko": null,
+    "last_quality_audit_at": null,
+    "cefrj_wordlist_band": null,
+    "cefrj_domain_tags": [],
+    "base_word": null,
+    "spelling_variants": [],
+    "derivation_suffix": null,
+    "word_register": "standard",
+    "inflected_forms": null,
+    "homophones": null,
+    "rhyme_key": "-aɪkt",
+    "derived_forms": null,
+    "related_terms": null,
+    "field_provenance": {
+      "ipa": "cmudict-0.7b",
+      "antonyms": "wordnet+existing"
+    },
+    "example_ko": "그녀는 추운 날씨를 싫어했다.",
+    "archived": false,
+    "archived_reason": null,
+    "archived_at": null,
+    "variant_of": null
+  },
+  {
+    "word": "dna",
+    "meaning_ko": "디엔에이",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "Scientists studied the DNA to learn about the disease.",
+        "meaning": "디엔에이(DNA), 유전자",
+        "example_ko": "과학자들은 그 질병을 알아내려고 디엔에이를 연구했다."
+      }
+    ],
+    "pos": "noun",
+    "cefr_level": "B2",
+    "frequency_rank": null,
+    "example_en": "Scientists studied the DNA to learn about the disease.",
+    "synonyms": [
+      "deoxyribonucleic acid",
+      "desoxyribonucleic acid"
+    ],
+    "antonyms": null,
+    "source": "imported",
+    "verified": false,
+    "created_at": "2026-05-04 17:19:55.979378+00",
+    "updated_at": "2026-10-24 14:50:14.251874+00",
+    "ngsl_sfi": null,
+    "list_tags": [
+      "kice-csat-13y"
+    ],
+    "ipa": "/dˈiˌɛnˈeɪ/",
+    "collocations": [
+      "dna test",
+      "dna sample",
+      "dna evidence",
+      "extract dna"
+    ],
+    "register": null,
+    "korean_learner_note": "세 글자를 따로 읽고 불가산이라 DNA is(o). 특정 대상을 가리킬 때만 the DNA of ~ 로 씁니다.",
+    "frequency_sources": {},
+    "frequency_band": "rare",
+    "lemma_band": null,
+    "inflections": {},
+    "senses": [
+      {
+        "pos": "noun",
+        "examples": [],
+        "register": "neutral",
+        "sense_en": null,
+        "sense_ko": "디엔에이(DNA), 유전자",
+        "sense_idx": 0
+      }
+    ],
+    "primary_pos": "noun",
+    "pos_set": [
+      "noun"
+    ],
+    "ipa_uk": null,
+    "ipa_us": null,
+    "cefr_confidence": "0.85",
+    "v_level_rule_v1": 6,
+    "track_levels_rule_v1": {
+      "literary": null,
+      "csat_korean": 10,
+      "conversational": 7,
+      "academic_english": 5,
+      "business_english": 7,
+      "general_proficiency": 6
+    },
+    "domain_levels_rule_v1": {
+      "general": null,
+      "academic": null,
+      "business": null,
+      "literature": null,
+      "news_media": null,
+      "science_tech": null,
+      "entertainment": null,
+      "travel_culture": null
+    },
+    "skill_type": "single_word",
+    "skill_level_rule_v1": 3,
+    "vrl_calculated_at": "2026-08-21 13:21:34.226314+00",
+    "v_level": 5,
+    "track_levels": {
+      "conversational": 5,
+      "academic_english": 5
+    },
+    "domain_levels": {
+      "science_tech": 2
+    },
+    "skill_level": 2,
+    "claude_reasoning": "디엔에이.",
+    "classified_by": "claude_code_opus_4_7",
+    "claude_classified_at": "2026-05-23 12:47:16.308387+00",
+    "audio_url": null,
+    "audio_url_uk": null,
+    "audio_url_us": null,
+    "image_url": null,
+    "mnemonic_ko": null,
+    "last_quality_audit_at": "2026-07-12 13:56:30.169516+00",
+    "cefrj_wordlist_band": "B2",
+    "cefrj_domain_tags": [
+      "Education"
+    ],
+    "base_word": null,
+    "spelling_variants": [],
+    "derivation_suffix": null,
+    "word_register": "standard",
+    "inflected_forms": null,
+    "homophones": null,
+    "rhyme_key": "-eɪ",
+    "derived_forms": null,
+    "related_terms": [
+      "polymer",
+      "operon",
+      "complementary dna",
+      "cdna",
+      "episome",
+      "exon",
+      "coding dna",
+      "intron",
+      "noncoding dna",
+      "junk dna"
+    ],
+    "field_provenance": {
+      "ipa": "cmudict-0.7b",
+      "antonyms": "none:d0830",
+      "synonyms": "wordnet-3.1",
+      "rhyme_key": "cmudict-0.7b",
+      "t6_homonym": "audited:d0830-t6",
+      "related_terms": "wordnet-3.1"
+    },
+    "example_ko": "과학자들은 그 질병에 대해 알아내려고 디엔에이를 연구했다.",
+    "archived": false,
+    "archived_reason": null,
+    "archived_at": null,
+    "variant_of": null
+  },
+  {
+    "word": "drop off",
+    "meaning_ko": "내려 주다; 줄어들다; 깜빡 잠들다",
+    "meanings_ko": [
+      {
+        "pos": "phrasal_verb",
+        "example": "My lawyer said some of those charges will be dropped off.",
+        "meaning": "(차로) 사람·물건을 내려 주다, 데려다 주다",
+        "example_ko": "변호사는 그 혐의들 중 일부가 취하될 거라고 했다."
+      },
+      {
+        "pos": "phrasal_verb",
+        "meaning": "(수·강도가) 줄어들다, 감소하다",
+        "v_level": 6
+      },
+      {
+        "pos": "phrasal_verb",
+        "meaning": "깜빡 잠들다",
+        "v_level": 6
+      }
+    ],
+    "pos": "phrasal_verb",
+    "cefr_level": "C2",
+    "frequency_rank": null,
+    "example_en": "My lawyer said some of those charges will be dropped off.",
+    "synonyms": [
+      "fall asleep",
+      "dope off",
+      "flake out",
+      "drift off",
+      "nod off",
+      "doze off",
+      "drowse off",
+      "slip",
+      "drop away",
+      "fall away"
+    ],
+    "antonyms": null,
+    "source": "imported",
+    "verified": false,
+    "created_at": "2026-05-04 17:19:55.827085+00",
+    "updated_at": "2026-09-06 02:29:38.797336+00",
+    "ngsl_sfi": null,
+    "list_tags": [],
+    "ipa": "/dɹˈɑp ˈɔf/",
+    "collocations": [
+      "drop off the kids",
+      "drop off a parcel",
+      "sales drop off",
+      "drop off to sleep"
+    ],
+    "register": null,
+    "korean_learner_note": "사람을 내려 주다·수치가 줄다·깜빡 잠들다 세 뜻이 한 꼴을 쓰므로, 주어가 사람인지 숫자인지로 갈라 읽는다.",
+    "frequency_sources": {},
+    "frequency_band": "phrase",
+    "lemma_band": null,
+    "inflections": {},
+    "senses": [
+      {
+        "pos": "phrasal verb",
+        "examples": [],
+        "register": "neutral",
+        "sense_en": null,
+        "sense_ko": "(차로) 사람·물건을 내려 주다, 데려다 주다; (수·강도가) 줄어들다; 깜빡 잠들다",
+        "sense_idx": 0
+      }
+    ],
+    "primary_pos": "phrasal_verb",
+    "pos_set": [
+      "phrasal verb",
+      "phrasal_verb"
+    ],
+    "ipa_uk": null,
+    "ipa_us": null,
+    "cefr_confidence": "0.75",
+    "v_level_rule_v1": 7,
+    "track_levels_rule_v1": {
+      "literary": null,
+      "csat_korean": 9,
+      "conversational": 10,
+      "academic_english": 9,
+      "business_english": 10,
+      "general_proficiency": 9
+    },
+    "domain_levels_rule_v1": {
+      "general": null,
+      "academic": null,
+      "business": null,
+      "literature": null,
+      "news_media": null,
+      "science_tech": null,
+      "entertainment": null,
+      "travel_culture": null
+    },
+    "skill_type": "phrasal_verb",
+    "skill_level_rule_v1": 3,
+    "vrl_calculated_at": "2026-05-23 10:31:49.435901+00",
+    "v_level": 6,
+    "track_levels": {
+      "conversational": 6
+    },
+    "domain_levels": {
+      "general": 3
+    },
+    "skill_level": 3,
+    "claude_reasoning": "내려주다/줄어들다.",
+    "classified_by": "claude_code_opus_4_7",
+    "claude_classified_at": "2026-05-23 12:47:16.308387+00",
+    "audio_url": null,
+    "audio_url_uk": null,
+    "audio_url_us": null,
+    "image_url": null,
+    "mnemonic_ko": null,
+    "last_quality_audit_at": null,
+    "cefrj_wordlist_band": null,
+    "cefrj_domain_tags": [],
+    "base_word": null,
+    "spelling_variants": [],
+    "derivation_suffix": null,
+    "word_register": "standard",
+    "inflected_forms": null,
+    "homophones": null,
+    "rhyme_key": null,
+    "derived_forms": [
+      "drop-off"
+    ],
+    "related_terms": [
+      "zonk out",
+      "decrease",
+      "diminish",
+      "lessen",
+      "fall",
+      "worsen",
+      "decline",
+      "lapse",
+      "backslide",
+      "regress"
+    ],
+    "field_provenance": {
+      "synonyms": "wordnet-3.1",
+      "t6_senses": "restructured:d0830-t6",
+      "derived_forms": "wordnet-3.1",
+      "related_terms": "wordnet-3.1",
+      "t6_senses_before": [
+        {
+          "pos": "phrasal_verb",
+          "example": "My lawyer said some of those charges will be dropped off.",
+          "meaning": "(차로) 사람·물건을 내려 주다, 데려다 주다; (수·강도가) 줄어들다; 깜빡 잠들다",
+          "example_ko": "변호사는 그 혐의들 중 일부가 취하될 거라고 했다."
+        }
+      ]
+    },
+    "example_ko": null,
+    "archived": false,
+    "archived_reason": null,
+    "archived_at": null,
+    "variant_of": null
+  },
+  {
+    "word": "eat-in",
+    "meaning_ko": "매장 식사용의",
+    "meanings_ko": [
+      {
+        "pos": "adjective",
+        "example": "The house has a large eat-in kitchen with a long wooden table.",
+        "meaning": "매장 식사용의, 매장에서 먹는",
+        "example_ko": "그 집에는 긴 나무 식탁이 놓인 넓은 식사 겸용 부엌이 있다."
+      }
+    ],
+    "pos": "adjective",
+    "cefr_level": "B2",
+    "frequency_rank": null,
+    "example_en": "The house has a large eat-in kitchen with a long wooden table.",
+    "synonyms": null,
+    "antonyms": null,
+    "source": "imported",
+    "verified": false,
+    "created_at": "2026-05-04 17:19:55.015053+00",
+    "updated_at": "2026-10-24 14:50:20.118411+00",
+    "ngsl_sfi": null,
+    "list_tags": [],
+    "ipa": "/ˌit-ɪn/",
+    "collocations": [
+      "eat-in kitchen",
+      "eat-in customers"
+    ],
+    "register": null,
+    "korean_learner_note": "명사 앞에 쓰는 형용사입니다: an eat-in kitchen. 가게에서 '먹고 갈게요'는 for here 나 eat in 으로 말합니다.",
+    "frequency_sources": {},
+    "frequency_band": "compound",
+    "lemma_band": null,
+    "inflections": {},
+    "senses": [
+      {
+        "pos": "adjective",
+        "examples": [],
+        "register": "neutral",
+        "sense_en": null,
+        "sense_ko": "매장 식사용의, 매장에서 먹는",
+        "sense_idx": 0
+      }
+    ],
+    "primary_pos": "adjective",
+    "pos_set": [
+      "adjective"
+    ],
+    "ipa_uk": null,
+    "ipa_us": null,
+    "cefr_confidence": "0.75",
+    "v_level_rule_v1": 7,
+    "track_levels_rule_v1": {
+      "literary": null,
+      "csat_korean": 10,
+      "conversational": 7,
+      "academic_english": 5,
+      "business_english": 7,
+      "general_proficiency": 6
+    },
+    "domain_levels_rule_v1": {
+      "general": null,
+      "academic": null,
+      "business": null,
+      "literature": null,
+      "news_media": null,
+      "science_tech": null,
+      "entertainment": null,
+      "travel_culture": null
+    },
+    "skill_type": "single_word",
+    "skill_level_rule_v1": 3,
+    "vrl_calculated_at": "2026-05-23 10:31:49.435901+00",
+    "v_level": 7,
+    "track_levels": {
+      "conversational": 6,
+      "business_english": 7
+    },
+    "domain_levels": {
+      "business": 2
+    },
+    "skill_level": 3,
+    "claude_reasoning": "매장 식사용. 외식 업계.",
+    "classified_by": "claude_code_opus_4_7",
+    "claude_classified_at": "2026-05-23 12:49:38.402321+00",
+    "audio_url": null,
+    "audio_url_uk": null,
+    "audio_url_us": null,
+    "image_url": null,
+    "mnemonic_ko": null,
+    "last_quality_audit_at": null,
+    "cefrj_wordlist_band": null,
+    "cefrj_domain_tags": [],
+    "base_word": null,
+    "spelling_variants": [],
+    "derivation_suffix": null,
+    "word_register": "standard",
+    "inflected_forms": null,
+    "homophones": null,
+    "rhyme_key": null,
+    "derived_forms": null,
+    "related_terms": null,
+    "field_provenance": {
+      "ipa": "cmudict-hyphen-composed",
+      "synonyms": "cleared"
+    },
+    "example_ko": "그 집에는 긴 나무 식탁이 놓인 넓은 식사 겸용 부엌이 있다.",
+    "archived": false,
+    "archived_reason": null,
+    "archived_at": null,
+    "variant_of": null
+  },
+  {
+    "word": "elbump",
+    "meaning_ko": "엘범프, 팔꿈치 인사",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "They greeted each other with a friendly elbump.",
+        "meaning": "엘범프 (elbow bump의 줄임말, 팔꿈치를 부딪쳐 하는 비접촉식 인사)",
+        "example_ko": "그들은 다정하게 팔꿈치를 맞대며 인사했다."
+      }
+    ],
+    "pos": "noun",
+    "cefr_level": "C2",
+    "frequency_rank": null,
+    "example_en": "They greeted each other with a friendly elbump.",
+    "synonyms": null,
+    "antonyms": null,
+    "source": "imported",
+    "verified": false,
+    "created_at": "2026-05-04 17:19:55.749252+00",
+    "updated_at": "2026-10-24 14:50:22.153423+00",
+    "ngsl_sfi": null,
+    "list_tags": [],
+    "ipa": "ˈɛlbʌmp",
+    "collocations": [],
+    "register": null,
+    "korean_learner_note": "코로나 시기에 잠깐 쓰인 말이라 사전 밖에서는 거의 elbow bump 라고 풀어 쓴다.",
+    "frequency_sources": {},
+    "frequency_band": "rare",
+    "lemma_band": null,
+    "inflections": {},
+    "senses": [
+      {
+        "pos": "noun",
+        "examples": [],
+        "register": "neutral",
+        "sense_en": null,
+        "sense_ko": "엘범프 (elbow bump의 줄임말, 팔꿈치를 부딪쳐 하는 비접촉식 인사)",
+        "sense_idx": 0
+      }
+    ],
+    "primary_pos": "noun",
+    "pos_set": [
+      "noun"
+    ],
+    "ipa_uk": null,
+    "ipa_us": null,
+    "cefr_confidence": "0.75",
+    "v_level_rule_v1": 10,
+    "track_levels_rule_v1": {
+      "literary": null,
+      "csat_korean": 10,
+      "conversational": 10,
+      "academic_english": 9,
+      "business_english": 10,
+      "general_proficiency": 9
+    },
+    "domain_levels_rule_v1": {
+      "general": null,
+      "academic": null,
+      "business": null,
+      "literature": null,
+      "news_media": null,
+      "science_tech": null,
+      "entertainment": null,
+      "travel_culture": null
+    },
+    "skill_type": "single_word",
+    "skill_level_rule_v1": 5,
+    "vrl_calculated_at": "2026-05-23 10:31:49.435901+00",
+    "v_level": 11,
+    "track_levels": {
+      "literary": 4,
+      "csat_korean": 0,
+      "conversational": 1,
+      "academic_english": 3,
+      "business_english": 1,
+      "general_proficiency": 1
+    },
+    "domain_levels": {
+      "general": 1,
+      "academic": 3,
+      "business": 1,
+      "literature": 5,
+      "news_media": 2,
+      "science_tech": 2,
+      "entertainment": 1,
+      "travel_culture": 1
+    },
+    "skill_level": 3,
+    "claude_reasoning": "L10 R9: archaic/jargon (rank>15000 or null, no tags) → V11 한국 사용 거의 X",
+    "classified_by": "claude_code_opus_4_7",
+    "claude_classified_at": "2026-05-24 15:24:27.016271+00",
+    "audio_url": null,
+    "audio_url_uk": null,
+    "audio_url_us": null,
+    "image_url": null,
+    "mnemonic_ko": null,
+    "last_quality_audit_at": "2026-07-12 15:46:26.170861+00",
+    "cefrj_wordlist_band": null,
+    "cefrj_domain_tags": [],
+    "base_word": null,
+    "spelling_variants": [],
+    "derivation_suffix": null,
+    "word_register": "modern_advanced",
+    "inflected_forms": null,
+    "homophones": null,
+    "rhyme_key": null,
+    "derived_forms": null,
+    "related_terms": null,
+    "field_provenance": {},
+    "example_ko": "그들은 다정하게 팔꿈치를 맞대며 인사했다.",
+    "archived": false,
+    "archived_reason": null,
+    "archived_at": null,
+    "variant_of": null
+  },
+  {
+    "word": "etruscan",
+    "meaning_ko": "에트루리아인; 에트루리아어",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "The museum displayed fine Etruscan pottery.",
+        "meaning": "에트루리아인 (고대 이탈리아 중부 에트루리아 문명의 사람들, 로마에 큰 영향을 끼침); 에트루리아어 (그들이 쓰던 사어)",
+        "example_ko": "그 박물관은 정교한 에트루리아 도기를 전시했다."
+      }
+    ],
+    "pos": "noun",
+    "cefr_level": "C2",
+    "frequency_rank": null,
+    "example_en": "The museum displayed fine Etruscan pottery.",
+    "synonyms": null,
+    "antonyms": null,
+    "source": "imported",
+    "verified": false,
+    "created_at": "2026-05-04 17:19:55.015053+00",
+    "updated_at": "2026-10-24 14:50:29.619798+00",
+    "ngsl_sfi": null,
+    "list_tags": [],
+    "ipa": "/ɪtɹˈʌskən/",
+    "collocations": [
+      "etruscan pottery",
+      "etruscan tombs",
+      "the etruscan language",
+      "an etruscan inscription"
+    ],
+    "register": null,
+    "korean_learner_note": "로마 이전 이탈리아 중부 민족이라 로마인과 다르다. 언어도 라틴어 계통이 아니고 아직 완전히 해독되지 않았다.",
+    "frequency_sources": {},
+    "frequency_band": "rare",
+    "lemma_band": null,
+    "inflections": {},
+    "senses": [
+      {
+        "pos": "noun",
+        "examples": [],
+        "register": "neutral",
+        "sense_en": null,
+        "sense_ko": "에트루리아인 (고대 이탈리아 중부 에트루리아 문명의 사람들, 로마에 큰 영향을 끼침); 에트루리아어 (그들이 쓰던 사어)",
+        "sense_idx": 0
+      }
+    ],
+    "primary_pos": "noun",
+    "pos_set": [
+      "noun"
+    ],
+    "ipa_uk": null,
+    "ipa_us": null,
+    "cefr_confidence": "0.75",
+    "v_level_rule_v1": 10,
+    "track_levels_rule_v1": {
+      "literary": null,
+      "csat_korean": 10,
+      "conversational": 10,
+      "academic_english": 9,
+      "business_english": 10,
+      "general_proficiency": 9
+    },
+    "domain_levels_rule_v1": {
+      "general": null,
+      "academic": null,
+      "business": null,
+      "literature": null,
+      "news_media": null,
+      "science_tech": null,
+      "entertainment": null,
+      "travel_culture": null
+    },
+    "skill_type": "single_word",
+    "skill_level_rule_v1": 5,
+    "vrl_calculated_at": "2026-05-23 10:31:49.435901+00",
+    "v_level": 11,
+    "track_levels": {
+      "literary": 4,
+      "csat_korean": 0,
+      "conversational": 1,
+      "academic_english": 3,
+      "business_english": 1,
+      "general_proficiency": 1
+    },
+    "domain_levels": {
+      "general": 1,
+      "academic": 3,
+      "business": 1,
+      "literature": 5,
+      "news_media": 2,
+      "science_tech": 2,
+      "entertainment": 1,
+      "travel_culture": 1
+    },
+    "skill_level": 3,
+    "claude_reasoning": "L10 R9: archaic/jargon (rank>15000 or null, no tags) → V11 한국 사용 거의 X",
+    "classified_by": "claude_code_opus_4_7",
+    "claude_classified_at": "2026-05-24 15:24:27.016271+00",
+    "audio_url": null,
+    "audio_url_uk": null,
+    "audio_url_us": null,
+    "image_url": null,
+    "mnemonic_ko": null,
+    "last_quality_audit_at": "2026-07-12 15:46:26.170861+00",
+    "cefrj_wordlist_band": null,
+    "cefrj_domain_tags": [],
+    "base_word": null,
+    "spelling_variants": [],
+    "derivation_suffix": null,
+    "word_register": "modern_advanced",
+    "inflected_forms": null,
+    "homophones": null,
+    "rhyme_key": "-əskən",
+    "derived_forms": null,
+    "related_terms": [
+      "italian"
+    ],
+    "field_provenance": {
+      "ipa": "cmudict-0.7b",
+      "synonyms": "cleared",
+      "rhyme_key": "cmudict-0.7b",
+      "related_terms": "wordnet-3.1"
+    },
+    "example_ko": "그 박물관은 훌륭한 에트루리아 도자기를 전시했다.",
+    "archived": false,
+    "archived_reason": null,
+    "archived_at": null,
+    "variant_of": null
+  }
+]

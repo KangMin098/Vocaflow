@@ -1,0 +1,171 @@
+[
+  {
+    "word": "jay",
+    "meaning_ko": "어치 (까치과 화려한 깃의 새)",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "A bright blue jay landed on the feeder and scattered the smaller birds.",
+        "meaning": "어치 — 푸른빛 나는 깃과 시끄러운 울음소리가 특징인 까치과의 화려한 새",
+        "example_ko": "선명한 파란색 어치 한 마리가 모이통에 내려앉자 작은 새들이 흩어졌다."
+      }
+    ],
+    "pos": "noun",
+    "cefr_level": "C2",
+    "frequency_rank": 14625,
+    "example_en": "A bright blue jay landed on the feeder and scattered the smaller birds.",
+    "synonyms": [
+      "john jay"
+    ],
+    "antonyms": null,
+    "source": "imported",
+    "verified": true,
+    "created_at": "2026-05-04 17:19:56.452237+00",
+    "updated_at": "2026-10-24 14:51:28.446292+00",
+    "ngsl_sfi": "39.48",
+    "list_tags": [
+      "ngsl_1.2"
+    ],
+    "ipa": "/dʒˈeɪ/",
+    "collocations": [
+      "blue jay",
+      "jay feathers",
+      "noisy jay"
+    ],
+    "register": null,
+    "korean_learner_note": "무단횡단을 뜻하는 jaywalking 이 이 단어에서 왔다. 새 이야기가 아닌 자리에서도 마주친다.",
+    "frequency_sources": {
+      "ngsl_1.2": {
+        "sfi": 39.48,
+        "rank": 14625
+      },
+      "freq_external_a": {
+        "lemma_band": "8k",
+        "total_freq": 992,
+        "inflection_count": 2
+      }
+    },
+    "frequency_band": "top10k",
+    "lemma_band": "8k",
+    "inflections": {
+      "forms": [
+        {
+          "form": "jay",
+          "freq": 947
+        },
+        {
+          "form": "jays",
+          "freq": 45
+        }
+      ],
+      "source": "freq_external_a"
+    },
+    "senses": [
+      {
+        "pos": "noun",
+        "examples": [],
+        "register": "neutral",
+        "sense_en": null,
+        "sense_ko": "어치 — 푸른빛 나는 깃과 시끄러운 울음소리가 특징인 까치과의 화려한 새",
+        "sense_idx": 0
+      }
+    ],
+    "primary_pos": "noun",
+    "pos_set": [
+      "noun"
+    ],
+    "ipa_uk": null,
+    "ipa_us": null,
+    "cefr_confidence": "0.95",
+    "v_level_rule_v1": 9,
+    "track_levels_rule_v1": {
+      "literary": null,
+      "csat_korean": 10,
+      "conversational": 10,
+      "academic_english": 9,
+      "business_english": 10,
+      "general_proficiency": 9
+    },
+    "domain_levels_rule_v1": {
+      "general": 5,
+      "academic": null,
+      "business": null,
+      "literature": null,
+      "news_media": null,
+      "science_tech": null,
+      "entertainment": null,
+      "travel_culture": null
+    },
+    "skill_type": "single_word",
+    "skill_level_rule_v1": 4,
+    "vrl_calculated_at": "2026-05-23 10:31:49.435901+00",
+    "v_level": 9,
+    "track_levels": {
+      "literary": 3,
+      "csat_korean": 0,
+      "conversational": 2,
+      "academic_english": 5,
+      "business_english": 3,
+      "general_proficiency": 3
+    },
+    "domain_levels": {
+      "general": 2,
+      "academic": 5,
+      "business": 3,
+      "literature": 3,
+      "news_media": 3,
+      "science_tech": 4,
+      "entertainment": 2,
+      "travel_culture": 2
+    },
+    "skill_level": 3,
+    "claude_reasoning": "L9 R8 Step4: C2 mid-rank academic (NGSL coverage rank≤15000) → V9 대학원/전문",
+    "classified_by": "claude_code_opus_4_7",
+    "claude_classified_at": "2026-05-24 15:11:44.983879+00",
+    "audio_url": null,
+    "audio_url_uk": null,
+    "audio_url_us": null,
+    "image_url": null,
+    "mnemonic_ko": null,
+    "last_quality_audit_at": null,
+    "cefrj_wordlist_band": null,
+    "cefrj_domain_tags": [],
+    "base_word": null,
+    "spelling_variants": [],
+    "derivation_suffix": null,
+    "word_register": "standard",
+    "inflected_forms": [
+      "jays"
+    ],
+    "homophones": [
+      "jae",
+      "jaye"
+    ],
+    "rhyme_key": "-eɪ",
+    "derived_forms": null,
+    "related_terms": [
+      "corvine bird",
+      "old world jay",
+      "new world jay",
+      "canada jay",
+      "grey jay",
+      "gray jay",
+      "camp robber",
+      "whisker jack",
+      "perisoreus canadensis",
+      "diplomat"
+    ],
+    "field_provenance": {
+      "ipa": "cmudict-0.7b",
+      "synonyms": "wordnet-3.1",
+      "homophones": "cmudict-0.7b",
+      "derived_forms": "cleared",
+      "related_terms": "wordnet-3.1"
+    },
+    "example_ko": "선명한 푸른 어치 한 마리가 모이통에 내려앉아 작은 새들을 흩어 버렸다.",
+    "archived": false,
+    "archived_reason": null,
+    "archived_at": null,
+    "variant_of": null
+  }
+]

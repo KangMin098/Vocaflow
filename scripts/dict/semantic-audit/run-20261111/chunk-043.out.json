@@ -1,0 +1,415 @@
+[
+  {
+    "word": "mechanic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "jar",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tailor",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hum",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sunlight",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "purse",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "disguise",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "knot",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "embassy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "provincial",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "confrontation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "delete",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "monk",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "burial",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "static",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "inhibitor",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "regulator",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "spectacle",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "journalism",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "rigid",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dairy",
+    "verdict": "fix",
+    "why": "어린 시절부터 현재까지 지속된 상태를 since childhood와 나타내므로 단순 현재 is를 현재완료 has been으로 고친다.",
+    "sources": [
+      "https://dictionary.cambridge.org/grammar/british-grammar/since",
+      "https://dictionary.cambridge.org/us/grammar/british-grammar/present-perfect-simple-i-have-worked"
+    ],
+    "changes": [
+      {
+        "column": "example_en",
+        "path": [],
+        "from": "He avoids dairy because he is lactose intolerant since childhood.",
+        "to": "He avoids dairy because he has been lactose intolerant since childhood."
+      }
+    ]
+  },
+  {
+    "word": "maneuver",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "suburban",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "autism",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "batch",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "inhibition",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "subjective",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "telescope",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "artificial",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "barn",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "deadline",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fame",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "imitate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "recreation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "signature",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sincere",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "convertible",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "spike",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "lace",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "streak",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bucket",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "skull",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fashionable",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "congratulation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cord",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "aspiration",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "parasite",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "canvas",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "scar",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "passionate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "transplant",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "lamb",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "addict",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "evolutionary",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "kindness",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "junk",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fox",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "furious",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "breakthrough",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "vet",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "deduction",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "epidemic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "intake",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "valuation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "blaze",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "banana",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "textbook",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hospitality",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "vivid",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "invoke",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "morality",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "stripe",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cautious",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "novelist",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hunter",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "prosperity",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cellular",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "descent",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fossil",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "width",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "gel",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "slump",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sunshine",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "acquaintance",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "outlook",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "feast",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "retrieve",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "reproduction",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "assertion",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "prosecute",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bureaucracy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "encode",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "instrumental",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "lesbian",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "consonant",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "footnote",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dentist",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "missionary",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "leverage",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "privatization",
+    "verdict": "no_obvious_issue"
+  }
+]

@@ -1,0 +1,403 @@
+[
+  {
+    "word": "automobile",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tract",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bracket",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "railroad",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fringe",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "plague",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "rag",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dam",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "gorgeous",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "wreck",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "animate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "rotation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sergeant",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bruise",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ambulance",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "enact",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "geographical",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "faithful",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "columnist",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "squash",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "warrior",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ballet",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cooperative",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cookie",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "instructor",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "indirectly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "spiral",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "breeze",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sexuality",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "surveillance",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hockey",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "nutrient",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "oak",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "stab",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "taxation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "patron",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "analogy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "imperial",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "continuously",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "coherent",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "numerical",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "rob",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "murderer",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "choke",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "vacuum",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "rattle",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "browser",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "subordinate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "induction",
+    "verdict": "hold",
+    "why": "세 번째 상세뜻은 (의학) 표제 아래 분만·마취와 전기 유도를 함께 넣었다. 전기 유도는 물리학 용법이므로 분야 표지를 나눌 필요가 있는지 검토한다. 귀납·입문 뜻과 예문은 정상이다."
+  },
+  {
+    "word": "infinite",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "plural",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "freak",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sway",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "shave",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "handy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "belly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pint",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "predator",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "mobility",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "butterfly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "controller",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "subscription",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "mummy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cleaner",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dolphin",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "whisky",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "conform",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cleavage",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pollute",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "skate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "drought",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "balcony",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "irregular",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "luggage",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hatch",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "imperative",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "excursion",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "rib",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "safeguard",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fertilize",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hail",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "vest",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "embark",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "appetite",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "juvenile",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "instability",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "grim",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "folder",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "glucose",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "doom",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bitch",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "literacy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sparkle",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hatred",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fragile",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "basin",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "wardrobe",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "lender",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "arc",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "embarrassment",
+    "verdict": "no_obvious_issue"
+  }
+]

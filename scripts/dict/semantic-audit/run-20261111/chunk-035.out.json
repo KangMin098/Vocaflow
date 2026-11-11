@@ -1,0 +1,403 @@
+[
+  {
+    "word": "indirect",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "straightforward",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "colorful",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "balloon",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "historically",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "suspension",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "autonomy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hybrid",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "guilt",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "temper",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "incline",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "equality",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fond",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sadly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "lord",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "accumulate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "municipal",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "conceive",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "suite",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "creep",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "demographic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "statutory",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cage",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "syndrome",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "threshold",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ethical",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "stadium",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "roar",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "prejudice",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "glove",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "worship",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "plunge",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "rip",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "elephant",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "speculation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "adaptation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "originate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "resignation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "gut",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "prohibit",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "mold",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "trustee",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "delicate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "prosecution",
+    "verdict": "hold",
+    "why": "검찰 측은 정상이나 원고 측은 민사 plaintiff와 혼동될 수 있다. 형사 기소 측이라는 범위를 검토해야 하므로 해당 보조 번역만 보류한다."
+  },
+  {
+    "word": "fusion",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bold",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "closure",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "oven",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "compact",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "desktop",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hormone",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bleed",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "synthesis",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fry",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "diagnose",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "flush",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "soup",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "textile",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "complement",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "alien",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "electoral",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "affection",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pan",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sensation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dash",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "kindly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "glory",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fluctuation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "liver",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tick",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "subsidy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "intensive",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "protocol",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "articulate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "toe",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "whip",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "intimate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "indoor",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "aggression",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "reign",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "warmth",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "lodge",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "algorithm",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cute",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "inspiration",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "successor",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "surgeon",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "brochure",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "skip",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "collaboration",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unity",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "annually",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "homeless",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hostile",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pill",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "download",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "nominate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "jurisdiction",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "clerk",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "mathematical",
+    "verdict": "no_obvious_issue"
+  }
+]

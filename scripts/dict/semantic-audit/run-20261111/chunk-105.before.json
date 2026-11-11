@@ -1,0 +1,807 @@
+[
+  {
+    "word": "barracouta",
+    "meaning_ko": "꼬치고기",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "The fishermen caught several barracouta.",
+        "meaning": "꼬치고기(남반구산)",
+        "example_ko": "어부들은 꼬치고기를 여러 마리 잡았다."
+      }
+    ],
+    "pos": "noun",
+    "cefr_level": "C2",
+    "frequency_rank": null,
+    "example_en": "The fishermen caught several barracouta.",
+    "synonyms": [
+      "snoek"
+    ],
+    "antonyms": null,
+    "source": "imported",
+    "verified": false,
+    "created_at": "2026-05-04 17:19:56.481374+00",
+    "updated_at": "2026-09-06 01:55:37.509652+00",
+    "ngsl_sfi": null,
+    "list_tags": [],
+    "ipa": "ˌbærəˈkuːtə",
+    "collocations": [
+      "catch barracouta",
+      "several barracouta",
+      "smoked barracouta"
+    ],
+    "register": null,
+    "korean_learner_note": "열대 바다의 사나운 barracuda 와 철자가 비슷하지만 다른 물고기이고, 뉴질랜드·호주에서 쓰는 이름이다.",
+    "frequency_sources": {},
+    "frequency_band": "rare",
+    "lemma_band": null,
+    "inflections": {},
+    "senses": [
+      {
+        "pos": "noun",
+        "examples": [],
+        "register": "neutral",
+        "sense_en": null,
+        "sense_ko": "꼬치고기(남반구산)",
+        "sense_idx": 0
+      }
+    ],
+    "primary_pos": "noun",
+    "pos_set": [
+      "noun"
+    ],
+    "ipa_uk": null,
+    "ipa_us": null,
+    "cefr_confidence": "0.75",
+    "v_level_rule_v1": 10,
+    "track_levels_rule_v1": {
+      "literary": null,
+      "csat_korean": 10,
+      "conversational": 10,
+      "academic_english": 9,
+      "business_english": 10,
+      "general_proficiency": 9
+    },
+    "domain_levels_rule_v1": {
+      "general": null,
+      "academic": null,
+      "business": null,
+      "literature": null,
+      "news_media": null,
+      "science_tech": null,
+      "entertainment": null,
+      "travel_culture": null
+    },
+    "skill_type": "single_word",
+    "skill_level_rule_v1": 5,
+    "vrl_calculated_at": "2026-05-23 10:31:49.435901+00",
+    "v_level": 11,
+    "track_levels": {
+      "literary": 4,
+      "csat_korean": 0,
+      "conversational": 1,
+      "academic_english": 3,
+      "business_english": 1,
+      "general_proficiency": 1
+    },
+    "domain_levels": {
+      "general": 1,
+      "academic": 3,
+      "business": 1,
+      "literature": 5,
+      "news_media": 2,
+      "science_tech": 2,
+      "entertainment": 1,
+      "travel_culture": 1
+    },
+    "skill_level": 3,
+    "claude_reasoning": "L10 R9: archaic/jargon (rank>15000 or null, no tags) → V11 한국 사용 거의 X",
+    "classified_by": "claude_code_opus_4_7",
+    "claude_classified_at": "2026-05-24 15:24:27.016271+00",
+    "audio_url": null,
+    "audio_url_uk": null,
+    "audio_url_us": null,
+    "image_url": null,
+    "mnemonic_ko": null,
+    "last_quality_audit_at": "2026-07-12 15:41:02.844218+00",
+    "cefrj_wordlist_band": null,
+    "cefrj_domain_tags": [],
+    "base_word": null,
+    "spelling_variants": [],
+    "derivation_suffix": null,
+    "word_register": "modern_advanced",
+    "inflected_forms": null,
+    "homophones": null,
+    "rhyme_key": null,
+    "derived_forms": null,
+    "related_terms": [
+      "food fish"
+    ],
+    "field_provenance": {
+      "synonyms": "wordnet-3.1",
+      "related_terms": "wordnet-3.1"
+    },
+    "example_ko": "어부들은 바라쿠타를 여러 마리 잡았다.",
+    "archived": false,
+    "archived_reason": null,
+    "archived_at": null,
+    "variant_of": null
+  },
+  {
+    "word": "be dressed up",
+    "meaning_ko": "차려입고 있다",
+    "meanings_ko": [
+      {
+        "pos": "phrasal_verb",
+        "example": "The children had been dressed up as animals for the school play.",
+        "meaning": "차려입고 있다, 정장하고 있다",
+        "example_ko": "아이들은 학예회를 위해 동물 차림으로 차려입고 있었다."
+      }
+    ],
+    "pos": "phrasal_verb",
+    "cefr_level": "B2",
+    "frequency_rank": null,
+    "example_en": "The children had been dressed up as animals for the school play.",
+    "synonyms": [
+      "be smartly dressed",
+      "be formally dressed"
+    ],
+    "antonyms": null,
+    "source": "imported",
+    "verified": false,
+    "created_at": "2026-05-04 17:19:54.805384+00",
+    "updated_at": "2026-11-11 04:54:02.695697+00",
+    "ngsl_sfi": null,
+    "list_tags": [],
+    "ipa": "/bˈi dɹˈɛst ˈʌp/",
+    "collocations": [
+      "be dressed up as",
+      "be dressed up for dinner"
+    ],
+    "register": null,
+    "korean_learner_note": "be dressed up 은 상태, dress up 은 동작입니다: She dressed up(차려입었다) / She was dressed up(차려입은 상태였다).",
+    "frequency_sources": {},
+    "frequency_band": "phrase",
+    "lemma_band": null,
+    "inflections": {},
+    "senses": [
+      {
+        "pos": "phrasal verb",
+        "examples": [],
+        "register": "neutral",
+        "sense_en": null,
+        "sense_ko": "차려입고 있다, 정장하고 있다",
+        "sense_idx": 0
+      }
+    ],
+    "primary_pos": "phrasal_verb",
+    "pos_set": [
+      "phrasal verb",
+      "phrasal_verb"
+    ],
+    "ipa_uk": null,
+    "ipa_us": null,
+    "cefr_confidence": "0.75",
+    "v_level_rule_v1": 7,
+    "track_levels_rule_v1": {
+      "literary": null,
+      "csat_korean": 10,
+      "conversational": 7,
+      "academic_english": 5,
+      "business_english": 7,
+      "general_proficiency": 6
+    },
+    "domain_levels_rule_v1": {
+      "general": null,
+      "academic": null,
+      "business": null,
+      "literature": null,
+      "news_media": null,
+      "science_tech": null,
+      "entertainment": null,
+      "travel_culture": null
+    },
+    "skill_type": "idiom",
+    "skill_level_rule_v1": 3,
+    "vrl_calculated_at": "2026-05-23 10:31:49.435901+00",
+    "v_level": 5,
+    "track_levels": {
+      "conversational": 5
+    },
+    "domain_levels": {
+      "general": 3
+    },
+    "skill_level": 2,
+    "claude_reasoning": "차려입다. 일상 idiom.",
+    "classified_by": "claude_code_opus_4_7",
+    "claude_classified_at": "2026-05-23 11:37:13.396926+00",
+    "audio_url": null,
+    "audio_url_uk": null,
+    "audio_url_us": null,
+    "image_url": null,
+    "mnemonic_ko": null,
+    "last_quality_audit_at": null,
+    "cefrj_wordlist_band": null,
+    "cefrj_domain_tags": [],
+    "base_word": null,
+    "spelling_variants": [],
+    "derivation_suffix": null,
+    "word_register": "standard",
+    "inflected_forms": null,
+    "homophones": null,
+    "rhyme_key": null,
+    "derived_forms": null,
+    "related_terms": null,
+    "field_provenance": {
+      "t6_senses": "unchanged:d0830-t6"
+    },
+    "example_ko": "아이들은 학교 연극을 위해 동물 분장을 하고 있었다.",
+    "archived": false,
+    "archived_reason": null,
+    "archived_at": null,
+    "variant_of": null
+  },
+  {
+    "word": "best-before date",
+    "meaning_ko": "유통기한",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "Check the best-before date on the milk before you pour it.",
+        "meaning": "유통기한, 품질 유지 기한",
+        "example_ko": "우유를 따르기 전에 유통기한을 확인하세요."
+      }
+    ],
+    "pos": "noun",
+    "cefr_level": "C1",
+    "frequency_rank": null,
+    "example_en": "Check the best-before date on the milk before you pour it.",
+    "synonyms": null,
+    "antonyms": null,
+    "source": "imported",
+    "verified": false,
+    "created_at": "2026-05-04 17:19:55.979378+00",
+    "updated_at": "2026-10-24 14:49:59.380838+00",
+    "ngsl_sfi": null,
+    "list_tags": [],
+    "ipa": "ˈbest bɪfɔː deɪt",
+    "collocations": [
+      "check the best-before date",
+      "past its best-before date"
+    ],
+    "register": null,
+    "korean_learner_note": "안전 기한인 use-by date 와 달라서 이 날짜가 지나도 먹을 수는 있고 맛만 떨어진다. 영국식이라 미국에서는 best-by 를 쓴다.",
+    "frequency_sources": {},
+    "frequency_band": "phrase",
+    "lemma_band": null,
+    "inflections": {},
+    "senses": [
+      {
+        "pos": "noun",
+        "examples": [],
+        "register": "neutral",
+        "sense_en": null,
+        "sense_ko": "유통기한, 품질 유지 기한",
+        "sense_idx": 0
+      }
+    ],
+    "primary_pos": "noun",
+    "pos_set": [
+      "noun"
+    ],
+    "ipa_uk": null,
+    "ipa_us": null,
+    "cefr_confidence": "0.75",
+    "v_level_rule_v1": 9,
+    "track_levels_rule_v1": {
+      "literary": null,
+      "csat_korean": 10,
+      "conversational": 9,
+      "academic_english": 7,
+      "business_english": 9,
+      "general_proficiency": 8
+    },
+    "domain_levels_rule_v1": {
+      "general": null,
+      "academic": null,
+      "business": null,
+      "literature": null,
+      "news_media": null,
+      "science_tech": null,
+      "entertainment": null,
+      "travel_culture": null
+    },
+    "skill_type": "collocation",
+    "skill_level_rule_v1": 4,
+    "vrl_calculated_at": "2026-05-23 10:31:49.435901+00",
+    "v_level": 9,
+    "track_levels": {
+      "literary": 4,
+      "csat_korean": 0,
+      "conversational": 1,
+      "academic_english": 4,
+      "business_english": 2,
+      "general_proficiency": 2
+    },
+    "domain_levels": {
+      "general": 1,
+      "academic": 4,
+      "business": 1,
+      "literature": 4,
+      "news_media": 3,
+      "science_tech": 2,
+      "entertainment": 2,
+      "travel_culture": 1
+    },
+    "skill_level": 4,
+    "claude_reasoning": "L9 R8 Step4: C1 plain rare/archaic → V9 격식체/문어",
+    "classified_by": "claude_code_opus_4_7",
+    "claude_classified_at": "2026-05-24 15:11:44.983879+00",
+    "audio_url": null,
+    "audio_url_uk": null,
+    "audio_url_us": null,
+    "image_url": null,
+    "mnemonic_ko": null,
+    "last_quality_audit_at": null,
+    "cefrj_wordlist_band": null,
+    "cefrj_domain_tags": [],
+    "base_word": null,
+    "spelling_variants": [],
+    "derivation_suffix": null,
+    "word_register": "standard",
+    "inflected_forms": null,
+    "homophones": null,
+    "rhyme_key": null,
+    "derived_forms": null,
+    "related_terms": null,
+    "field_provenance": {},
+    "example_ko": "우유를 따르기 전에 품질 유지 기한을 확인해라.",
+    "archived": false,
+    "archived_reason": null,
+    "archived_at": null,
+    "variant_of": null
+  },
+  {
+    "word": "big bang",
+    "meaning_ko": "빅뱅",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "Many-worlds interpretations of physics suggest that millions of big bangs might be happening as we speak.",
+        "meaning": "빅뱅, 우주 대폭발",
+        "example_ko": "물리학의 다세계 해석에 따르면 지금 이 순간에도 빅뱅이 수백만 번 일어나고 있을지 모른다."
+      }
+    ],
+    "pos": "noun",
+    "cefr_level": "C1",
+    "frequency_rank": null,
+    "example_en": "Many-worlds interpretations of physics suggest that millions of big bangs might be happening as we speak.",
+    "synonyms": null,
+    "antonyms": null,
+    "source": "imported",
+    "verified": false,
+    "created_at": "2026-05-04 17:19:54.757145+00",
+    "updated_at": "2026-09-06 01:55:38.022328+00",
+    "ngsl_sfi": null,
+    "list_tags": [],
+    "ipa": "/ˌbɪɡˈbæŋ/",
+    "collocations": [
+      "the big bang theory",
+      "since the big bang",
+      "big bang cosmology"
+    ],
+    "register": null,
+    "korean_learner_note": "우주론에서는 the Big Bang 처럼 the 를 붙인 대문자 단수로 쓰고, '큰 폭발' 일반을 뜻할 때만 셀 수 있다.",
+    "frequency_sources": {},
+    "frequency_band": "phrase",
+    "lemma_band": null,
+    "inflections": {},
+    "senses": [
+      {
+        "pos": "noun",
+        "examples": [],
+        "register": "neutral",
+        "sense_en": null,
+        "sense_ko": "빅뱅, 우주 대폭발",
+        "sense_idx": 0
+      }
+    ],
+    "primary_pos": "noun",
+    "pos_set": [
+      "noun"
+    ],
+    "ipa_uk": null,
+    "ipa_us": null,
+    "cefr_confidence": "0.75",
+    "v_level_rule_v1": 9,
+    "track_levels_rule_v1": {
+      "literary": null,
+      "csat_korean": 10,
+      "conversational": 9,
+      "academic_english": 7,
+      "business_english": 9,
+      "general_proficiency": 8
+    },
+    "domain_levels_rule_v1": {
+      "general": null,
+      "academic": null,
+      "business": null,
+      "literature": null,
+      "news_media": null,
+      "science_tech": null,
+      "entertainment": null,
+      "travel_culture": null
+    },
+    "skill_type": "collocation",
+    "skill_level_rule_v1": 4,
+    "vrl_calculated_at": "2026-05-23 10:31:49.435901+00",
+    "v_level": 9,
+    "track_levels": {
+      "literary": 4,
+      "csat_korean": 0,
+      "conversational": 1,
+      "academic_english": 4,
+      "business_english": 2,
+      "general_proficiency": 2
+    },
+    "domain_levels": {
+      "general": 1,
+      "academic": 4,
+      "business": 1,
+      "literature": 4,
+      "news_media": 3,
+      "science_tech": 2,
+      "entertainment": 2,
+      "travel_culture": 1
+    },
+    "skill_level": 4,
+    "claude_reasoning": "L9 R8 Step4: C1 plain rare/archaic → V9 격식체/문어",
+    "classified_by": "claude_code_opus_4_7",
+    "claude_classified_at": "2026-05-24 15:11:44.983879+00",
+    "audio_url": null,
+    "audio_url_uk": null,
+    "audio_url_us": null,
+    "image_url": null,
+    "mnemonic_ko": null,
+    "last_quality_audit_at": null,
+    "cefrj_wordlist_band": null,
+    "cefrj_domain_tags": [],
+    "base_word": null,
+    "spelling_variants": [],
+    "derivation_suffix": null,
+    "word_register": "standard",
+    "inflected_forms": null,
+    "homophones": null,
+    "rhyme_key": null,
+    "derived_forms": null,
+    "related_terms": [
+      "explosion",
+      "detonation",
+      "blowup"
+    ],
+    "field_provenance": {
+      "ipa": "kaikki-unverified",
+      "derived_forms": "cleared",
+      "related_terms": "wordnet-3.1"
+    },
+    "example_ko": "물리학의 다세계 해석은 지금 이 순간에도 수백만 번의 빅뱅이 일어나고 있을 수 있다고 말한다.",
+    "archived": false,
+    "archived_reason": null,
+    "archived_at": null,
+    "variant_of": null
+  },
+  {
+    "word": "black hole",
+    "meaning_ko": "블랙홀",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "One way of fighting spam is to use a blackhole list maintained on a blackhole server.",
+        "meaning": "블랙홀",
+        "example_ko": "스팸에 맞서는 한 가지 방법은 블랙홀 서버에서 관리하는 차단 목록을 쓰는 것이다."
+      }
+    ],
+    "pos": "noun",
+    "cefr_level": "C1",
+    "frequency_rank": null,
+    "example_en": "One way of fighting spam is to use a blackhole list maintained on a blackhole server.",
+    "synonyms": null,
+    "antonyms": null,
+    "source": "imported",
+    "verified": false,
+    "created_at": "2026-05-04 17:19:54.757145+00",
+    "updated_at": "2026-09-06 01:55:38.248849+00",
+    "ngsl_sfi": null,
+    "list_tags": [],
+    "ipa": "/blæk ˈhoʊl/",
+    "collocations": [
+      "a supermassive black hole",
+      "fall into a black hole"
+    ],
+    "register": null,
+    "korean_learner_note": "천문 용어 밖에서 '돈과 시간이 빨려 들어가 사라지는 곳'이라는 비유로도 흔히 쓰며, 이때도 가산명사다.",
+    "frequency_sources": {},
+    "frequency_band": "phrase",
+    "lemma_band": null,
+    "inflections": {},
+    "senses": [
+      {
+        "pos": "noun",
+        "examples": [],
+        "register": "neutral",
+        "sense_en": null,
+        "sense_ko": "블랙홀",
+        "sense_idx": 0
+      }
+    ],
+    "primary_pos": "noun",
+    "pos_set": [
+      "noun"
+    ],
+    "ipa_uk": null,
+    "ipa_us": null,
+    "cefr_confidence": "0.75",
+    "v_level_rule_v1": 9,
+    "track_levels_rule_v1": {
+      "literary": null,
+      "csat_korean": 10,
+      "conversational": 9,
+      "academic_english": 7,
+      "business_english": 9,
+      "general_proficiency": 8
+    },
+    "domain_levels_rule_v1": {
+      "general": null,
+      "academic": null,
+      "business": null,
+      "literature": null,
+      "news_media": null,
+      "science_tech": null,
+      "entertainment": null,
+      "travel_culture": null
+    },
+    "skill_type": "collocation",
+    "skill_level_rule_v1": 4,
+    "vrl_calculated_at": "2026-05-23 10:31:49.435901+00",
+    "v_level": 9,
+    "track_levels": {
+      "literary": 4,
+      "csat_korean": 0,
+      "conversational": 1,
+      "academic_english": 4,
+      "business_english": 2,
+      "general_proficiency": 2
+    },
+    "domain_levels": {
+      "general": 1,
+      "academic": 4,
+      "business": 1,
+      "literature": 4,
+      "news_media": 3,
+      "science_tech": 2,
+      "entertainment": 2,
+      "travel_culture": 1
+    },
+    "skill_level": 4,
+    "claude_reasoning": "L9 R8 Step4: C1 plain rare/archaic → V9 격식체/문어",
+    "classified_by": "claude_code_opus_4_7",
+    "claude_classified_at": "2026-05-24 15:11:44.983879+00",
+    "audio_url": null,
+    "audio_url_uk": null,
+    "audio_url_us": null,
+    "image_url": null,
+    "mnemonic_ko": null,
+    "last_quality_audit_at": null,
+    "cefrj_wordlist_band": null,
+    "cefrj_domain_tags": [],
+    "base_word": null,
+    "spelling_variants": [],
+    "derivation_suffix": null,
+    "word_register": "standard",
+    "inflected_forms": null,
+    "homophones": null,
+    "rhyme_key": null,
+    "derived_forms": null,
+    "related_terms": [
+      "region",
+      "part"
+    ],
+    "field_provenance": {
+      "ipa": "kaikki-unverified",
+      "derived_forms": "cleared",
+      "related_terms": "wordnet-3.1"
+    },
+    "example_ko": "스팸을 막는 한 가지 방법은 블랙홀 서버에서 관리하는 차단 목록을 쓰는 것이다.",
+    "archived": false,
+    "archived_reason": null,
+    "archived_at": null,
+    "variant_of": null
+  },
+  {
+    "word": "blow up",
+    "meaning_ko": "폭발하다",
+    "meanings_ko": [
+      {
+        "pos": "phrasal_verb",
+        "example": "The soldiers blew up the bridge before the enemy arrived.",
+        "meaning": "폭발하다, 폭파하다",
+        "example_ko": "병사들은 적이 도착하기 전에 다리를 폭파했다."
+      },
+      {
+        "pos": "phrasal_verb",
+        "meaning": "(공기를 넣어) 부풀리다, 바람을 넣다",
+        "v_level": 5
+      },
+      {
+        "pos": "phrasal_verb",
+        "example": "Dad blew up when he saw the broken window.",
+        "meaning": "화를 내다",
+        "example_ko": "아버지는 깨진 창문을 보시고 불같이 화를 내셨다."
+      }
+    ],
+    "pos": "phrasal_verb",
+    "cefr_level": "C2",
+    "frequency_rank": null,
+    "example_en": "See if you can blow the bubbles up the staircase.",
+    "synonyms": [
+      "enlarge",
+      "magnify",
+      "puff",
+      "puff up",
+      "puff out",
+      "inflate",
+      "expand",
+      "amplify",
+      "detonate",
+      "explode"
+    ],
+    "antonyms": [
+      "reduce"
+    ],
+    "source": "imported",
+    "verified": false,
+    "created_at": "2026-05-04 17:19:55.66155+00",
+    "updated_at": "2026-09-06 01:55:38.427956+00",
+    "ngsl_sfi": null,
+    "list_tags": [],
+    "ipa": "/blˈoʊ ˈʌp/",
+    "collocations": [
+      "blow up a balloon",
+      "blow up the bridge",
+      "blow up in anger"
+    ],
+    "register": null,
+    "korean_learner_note": "'폭파하다'와 '(풍선을) 불다', '사진을 확대하다'가 한 구동사에 다 들어 있고, 대명사 목적어는 blow it up 처럼 사이에 넣는다.",
+    "frequency_sources": {},
+    "frequency_band": "phrase",
+    "lemma_band": null,
+    "inflections": {},
+    "senses": [
+      {
+        "pos": "phrasal verb",
+        "examples": [],
+        "register": "neutral",
+        "sense_en": null,
+        "sense_ko": "폭발하다, 부풀리다",
+        "sense_idx": 0
+      },
+      {
+        "pos": "phrasal verb",
+        "examples": [],
+        "register": "neutral",
+        "sense_en": null,
+        "sense_ko": "화를 내다",
+        "sense_idx": 1
+      }
+    ],
+    "primary_pos": "phrasal_verb",
+    "pos_set": [
+      "phrasal verb",
+      "phrasal_verb"
+    ],
+    "ipa_uk": null,
+    "ipa_us": null,
+    "cefr_confidence": "0.75",
+    "v_level_rule_v1": 10,
+    "track_levels_rule_v1": {
+      "literary": null,
+      "csat_korean": 10,
+      "conversational": 10,
+      "academic_english": 9,
+      "business_english": 10,
+      "general_proficiency": 9
+    },
+    "domain_levels_rule_v1": {
+      "general": null,
+      "academic": null,
+      "business": null,
+      "literature": null,
+      "news_media": null,
+      "science_tech": null,
+      "entertainment": null,
+      "travel_culture": null
+    },
+    "skill_type": "phrasal_verb",
+    "skill_level_rule_v1": 5,
+    "vrl_calculated_at": "2026-05-23 10:31:49.435901+00",
+    "v_level": 11,
+    "track_levels": {
+      "literary": 4,
+      "csat_korean": 0,
+      "conversational": 1,
+      "academic_english": 3,
+      "business_english": 1,
+      "general_proficiency": 1
+    },
+    "domain_levels": {
+      "general": 1,
+      "academic": 3,
+      "business": 1,
+      "literature": 5,
+      "news_media": 2,
+      "science_tech": 2,
+      "entertainment": 1,
+      "travel_culture": 1
+    },
+    "skill_level": 4,
+    "claude_reasoning": "L10 R9: archaic/jargon (rank>15000 or null, no tags) → V11 한국 사용 거의 X",
+    "classified_by": "claude_code_opus_4_7",
+    "claude_classified_at": "2026-05-24 15:24:27.016271+00",
+    "audio_url": null,
+    "audio_url_uk": null,
+    "audio_url_us": null,
+    "image_url": null,
+    "mnemonic_ko": null,
+    "last_quality_audit_at": null,
+    "cefrj_wordlist_band": null,
+    "cefrj_domain_tags": [],
+    "base_word": null,
+    "spelling_variants": [],
+    "derivation_suffix": null,
+    "word_register": "phrase_unit",
+    "inflected_forms": null,
+    "homophones": null,
+    "rhyme_key": null,
+    "derived_forms": [
+      "blowup"
+    ],
+    "related_terms": [
+      "increase",
+      "swell",
+      "swell up",
+      "intumesce",
+      "tumefy",
+      "tumesce",
+      "expand",
+      "reflate",
+      "billow",
+      "surge"
+    ],
+    "field_provenance": {
+      "antonyms": "wordnet+existing",
+      "synonyms": "wordnet-3.1",
+      "t6_senses": "restructured:d0830-t6",
+      "derived_forms": "wordnet-3.1",
+      "related_terms": "wordnet-3.1",
+      "t6_senses_before": [
+        {
+          "pos": "phrasal_verb",
+          "example": "The soldiers blew up the bridge before the enemy arrived.",
+          "meaning": "폭발하다, 부풀리다",
+          "example_ko": "병사들은 적이 도착하기 전에 다리를 폭파했다."
+        },
+        {
+          "pos": "phrasal_verb",
+          "example": "Dad blew up when he saw the broken window.",
+          "meaning": "화를 내다",
+          "example_ko": "아버지는 깨진 창문을 보시고 불같이 화를 내셨다."
+        }
+      ]
+    },
+    "example_ko": "비눗방울을 계단 위로 불어 올릴 수 있는지 해 봐라.",
+    "archived": false,
+    "archived_reason": null,
+    "archived_at": null,
+    "variant_of": null
+  }
+]

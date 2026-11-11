@@ -1,0 +1,356 @@
+[
+  {
+    "word": "lager",
+    "meaning_ko": "라거 (저장 발효 맥주)",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "He ordered a cold lager to go with his meal.",
+        "meaning": "라거 — 저온에서 장기 저장 발효시킨 맑고 깔끔한 황금빛 맥주 (현대 가장 흔한 맥주 유형)",
+        "example_ko": "그는 식사에 곁들일 차가운 라거를 한 잔 주문했다."
+      }
+    ],
+    "pos": "noun",
+    "cefr_level": "C2",
+    "frequency_rank": 9417,
+    "example_en": "He ordered a cold lager to go with his meal.",
+    "synonyms": [
+      "laager",
+      "lager beer"
+    ],
+    "antonyms": null,
+    "source": "imported",
+    "verified": true,
+    "created_at": "2026-05-04 17:19:54.885463+00",
+    "updated_at": "2026-10-24 14:51:33.060336+00",
+    "ngsl_sfi": "43.84",
+    "list_tags": [
+      "ngsl_1.2"
+    ],
+    "ipa": "/lˈɑɡɚ/",
+    "collocations": [
+      "pint of lager",
+      "cold lager",
+      "draft lager"
+    ],
+    "register": null,
+    "korean_learner_note": "larger(더 큰)와 철자가 한 끗 차이라 자주 섞입니다. ale 과 대비되는 맥주 종류이고, 잔 단위로 셀 때는 two lagers 도 가능해요.",
+    "frequency_sources": {
+      "ngsl_1.2": {
+        "sfi": 43.84,
+        "rank": 9417
+      },
+      "freq_external_a": {
+        "lemma_band": "9k",
+        "total_freq": 572,
+        "inflection_count": 2
+      }
+    },
+    "frequency_band": "top10k",
+    "lemma_band": "9k",
+    "inflections": {
+      "forms": [
+        {
+          "form": "lager",
+          "freq": 522
+        },
+        {
+          "form": "lagers",
+          "freq": 50
+        }
+      ],
+      "source": "freq_external_a"
+    },
+    "senses": [
+      {
+        "pos": "noun",
+        "examples": [],
+        "register": "neutral",
+        "sense_en": null,
+        "sense_ko": "라거 — 저온에서 장기 저장 발효시킨 맑고 깔끔한 황금빛 맥주 (현대 가장 흔한 맥주 유형)",
+        "sense_idx": 0
+      }
+    ],
+    "primary_pos": "noun",
+    "pos_set": [
+      "noun"
+    ],
+    "ipa_uk": null,
+    "ipa_us": null,
+    "cefr_confidence": "0.95",
+    "v_level_rule_v1": 9,
+    "track_levels_rule_v1": {
+      "literary": null,
+      "csat_korean": 10,
+      "conversational": 10,
+      "academic_english": 9,
+      "business_english": 10,
+      "general_proficiency": 9
+    },
+    "domain_levels_rule_v1": {
+      "general": 5,
+      "academic": null,
+      "business": null,
+      "literature": null,
+      "news_media": null,
+      "science_tech": null,
+      "entertainment": null,
+      "travel_culture": null
+    },
+    "skill_type": "single_word",
+    "skill_level_rule_v1": 4,
+    "vrl_calculated_at": "2026-05-23 10:31:49.435901+00",
+    "v_level": 9,
+    "track_levels": {
+      "literary": 3,
+      "csat_korean": 0,
+      "conversational": 2,
+      "academic_english": 5,
+      "business_english": 3,
+      "general_proficiency": 3
+    },
+    "domain_levels": {
+      "general": 2,
+      "academic": 5,
+      "business": 3,
+      "literature": 3,
+      "news_media": 3,
+      "science_tech": 4,
+      "entertainment": 2,
+      "travel_culture": 2
+    },
+    "skill_level": 3,
+    "claude_reasoning": "L9 R8 Step4: C2 mid-rank academic (NGSL coverage rank≤15000) → V9 대학원/전문",
+    "classified_by": "claude_code_opus_4_7",
+    "claude_classified_at": "2026-05-24 15:11:44.983879+00",
+    "audio_url": null,
+    "audio_url_uk": null,
+    "audio_url_us": null,
+    "image_url": null,
+    "mnemonic_ko": null,
+    "last_quality_audit_at": null,
+    "cefrj_wordlist_band": null,
+    "cefrj_domain_tags": [],
+    "base_word": null,
+    "spelling_variants": [],
+    "derivation_suffix": null,
+    "word_register": "standard",
+    "inflected_forms": [
+      "lagers"
+    ],
+    "homophones": [
+      "logger"
+    ],
+    "rhyme_key": "-ɑɡɚ",
+    "derived_forms": null,
+    "related_terms": [
+      "camp",
+      "encampment",
+      "cantonment",
+      "bivouac",
+      "beer",
+      "munich beer",
+      "munchener",
+      "bock",
+      "bock beer",
+      "light beer"
+    ],
+    "field_provenance": {
+      "ipa": "cmudict-0.7b",
+      "synonyms": "wordnet-3.1",
+      "rhyme_key": "cmudict-0.7b",
+      "homophones": "cmudict-0.7b",
+      "related_terms": "wordnet-3.1"
+    },
+    "example_ko": "그는 식사에 곁들일 차가운 라거를 주문했다.",
+    "archived": false,
+    "archived_reason": null,
+    "archived_at": null,
+    "variant_of": null
+  },
+  {
+    "word": "repercussion",
+    "meaning_ko": "여파, 영향",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "The scandal had lasting repercussions for the mayor's career.",
+        "meaning": "여파, 영향",
+        "v_level": 8,
+        "example_ko": "그 추문은 시장의 정치 인생에 오래 남을 여파를 미쳤다."
+      },
+      {
+        "pos": "noun",
+        "example": "The drumbeat sent a low repercussion through the empty hall.",
+        "meaning": "반향, 되울림",
+        "v_level": 10,
+        "example_ko": "북소리가 텅 빈 홀에 낮은 울림을 퍼뜨렸다."
+      }
+    ],
+    "pos": "noun",
+    "cefr_level": "C2",
+    "frequency_rank": 9345,
+    "example_en": "The decision had serious repercussion across the entire industry.",
+    "synonyms": [
+      "recoil",
+      "rebound",
+      "backlash",
+      "reverberation"
+    ],
+    "antonyms": [
+      "cause"
+    ],
+    "source": "imported",
+    "verified": true,
+    "created_at": "2026-05-04 17:19:55.827085+00",
+    "updated_at": "2026-09-01 05:12:26.945662+00",
+    "ngsl_sfi": "44.16",
+    "list_tags": [
+      "ngsl_1.2",
+      "kice-csat-13y"
+    ],
+    "ipa": "/ɹˌipɚkˈʌʃən/",
+    "collocations": [
+      "serious repercussion",
+      "political repercussion",
+      "far-reaching repercussion"
+    ],
+    "register": null,
+    "korean_learner_note": "거의 항상 복수 repercussions 로 쓴다. serious repercussion 보다 serious repercussions 가 자연스럽다.",
+    "frequency_sources": {
+      "ngsl_1.2": {
+        "sfi": 44.16,
+        "rank": 9345
+      },
+      "freq_external_a": {
+        "lemma_band": "7k",
+        "total_freq": 316,
+        "inflection_count": 2
+      }
+    },
+    "frequency_band": "top10k",
+    "lemma_band": "7k",
+    "inflections": {
+      "forms": [
+        {
+          "form": "repercussion",
+          "freq": 12
+        },
+        {
+          "form": "repercussions",
+          "freq": 304
+        }
+      ],
+      "source": "freq_external_a"
+    },
+    "senses": [
+      {
+        "pos": "noun",
+        "v_level": 8,
+        "examples": [],
+        "register": "neutral",
+        "sense_en": null,
+        "sense_ko": "여파, 영향",
+        "sense_idx": 0
+      },
+      {
+        "pos": "noun",
+        "v_level": 10,
+        "examples": [],
+        "register": "neutral",
+        "sense_en": null,
+        "sense_ko": "반향, 되울림",
+        "sense_idx": 1
+      }
+    ],
+    "primary_pos": "noun",
+    "pos_set": [
+      "noun"
+    ],
+    "ipa_uk": null,
+    "ipa_us": null,
+    "cefr_confidence": "0.95",
+    "v_level_rule_v1": 7,
+    "track_levels_rule_v1": {
+      "literary": null,
+      "csat_korean": 9,
+      "conversational": 10,
+      "academic_english": 9,
+      "business_english": 10,
+      "general_proficiency": 9
+    },
+    "domain_levels_rule_v1": {
+      "general": 5,
+      "academic": null,
+      "business": null,
+      "literature": null,
+      "news_media": null,
+      "science_tech": null,
+      "entertainment": null,
+      "travel_culture": null
+    },
+    "skill_type": "single_word",
+    "skill_level_rule_v1": 3,
+    "vrl_calculated_at": "2026-05-23 10:31:49.435901+00",
+    "v_level": 8,
+    "track_levels": {
+      "csat_korean": 8,
+      "academic_english": 8,
+      "business_english": 8
+    },
+    "domain_levels": {
+      "academic": 2,
+      "business": 2,
+      "news_media": 3
+    },
+    "skill_level": 3,
+    "claude_reasoning": "C2 ngsl formal.",
+    "classified_by": "claude_code_opus_4_7",
+    "claude_classified_at": "2026-05-23 23:23:08.561035+00",
+    "audio_url": null,
+    "audio_url_uk": null,
+    "audio_url_us": null,
+    "image_url": null,
+    "mnemonic_ko": "re(되받아)+percuss(쳐 울리다)+ion → 되받아 치는 충격 → 여파",
+    "last_quality_audit_at": null,
+    "cefrj_wordlist_band": null,
+    "cefrj_domain_tags": [],
+    "base_word": null,
+    "spelling_variants": [],
+    "derivation_suffix": null,
+    "word_register": "standard",
+    "inflected_forms": [
+      "repercussions"
+    ],
+    "homophones": null,
+    "rhyme_key": "-əʃən",
+    "derived_forms": [
+      "repercuss"
+    ],
+    "related_terms": [
+      "movement",
+      "motion",
+      "bounce",
+      "bouncing",
+      "resilience",
+      "resiliency",
+      "ricochet",
+      "carom",
+      "consequence",
+      "effect"
+    ],
+    "field_provenance": {
+      "ipa": "cmudict-0.7b",
+      "synonyms": "wordnet-3.1",
+      "rhyme_key": "cmudict-0.7b",
+      "t6_homonym": "audited:d0830-t6",
+      "derived_forms": "wordnet-3.1",
+      "related_terms": "wordnet-3.1"
+    },
+    "example_ko": null,
+    "archived": false,
+    "archived_reason": null,
+    "archived_at": null,
+    "variant_of": null
+  }
+]

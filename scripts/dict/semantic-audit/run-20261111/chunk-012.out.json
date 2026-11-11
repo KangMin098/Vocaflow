@@ -1,0 +1,402 @@
+[
+  {
+    "word": "packaging",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "expand",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "commit",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "committed",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "jump",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "weapon",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "host",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "winter",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "district",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "broad",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tire",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tiring",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tyre",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "spring",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "spirit",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "spirited",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "lunch",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pool",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "battle",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tradition",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cash",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "award",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "coach",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "experiment",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "code",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "possibly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "accident",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "impossible",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "revenue",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "afraid",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "active",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "conclude",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "religious",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cancer",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cinema",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "convince",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "convinced",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "environmental",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sun",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "healthy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "blow",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "volume",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "location",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "invest",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "proceeding",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "wash",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "washing",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "actor",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "glad",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tape",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "stone",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "stoned",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sum",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "murder",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "monitor",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "soldier",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "finance",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "financing",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "egg",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "concert",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "shock",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "comfortable",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pack",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "wine",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "camera",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "swim",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "manufacture",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "theatre",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cycle",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "coffee",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "museum",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "visitor",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "construction",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dear",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "objective",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "historical",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "oppose",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "opposed",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "branch",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "vehicle",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "route",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "binding",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "belong",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "belonging",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "taste",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tonight",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fashion",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "danger",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bomb",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dangerous",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "decrease",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hurt",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "council",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "editor",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sight",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sighted",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "generate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "gift",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "delivery",
+    "verdict": "no_obvious_issue"
+  }
+]

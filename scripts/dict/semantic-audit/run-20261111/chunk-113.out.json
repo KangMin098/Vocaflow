@@ -1,0 +1,406 @@
+[
+  {
+    "word": "one-to-one",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "onomastics",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "organize",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "orienteering",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "orthographic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "orthorexia",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "otherwise",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "out of the question",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "outbox",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "outstanding",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "overambitious",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "overbridge",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "overdog",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "overfond",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "overgrown",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "overheard",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "overnight",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "oversea",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "overtourism",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ozone layer",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pacific",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "packet",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "paddleboard",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "panic buying",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "panoramic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pants",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "paperchase",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "paragliding",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "paralympian",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "paralyzed",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "parched",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "patronymic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pavement artist",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pay gap",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pay off",
+    "verdict": "hold",
+    "why": "대표 예문은 경비원에게 뇌물을 주어 매수했다는 용법으로 보이나 상세뜻은 빚 청산·성과만 있다. 실제로 성립하는 보조뜻이므로 기존 뜻 오류로 단정하지 않고 대표 예문 대응을 보류한다."
+  },
+  {
+    "word": "pay up",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "peace",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pediatrics",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pelmanism",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "peloton",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pencil",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pentahedron",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "people",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "perfectly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "perk up",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "perpetually",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "persevering",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "personal trainer",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "personality disorder",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pessimistically",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pétanque",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pharming",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "photo",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "photo opportunity",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "photocall",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "physical education",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "picky",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "picture messaging",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "piñata",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ping-pong",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pitiful",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "plant pot",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "play up",
+    "verdict": "hold",
+    "why": "예문 playing up at the old recreation ground는 장소 부사 up+at로 단순히 경기한다는 뜻일 가능성이 있다. 강조·말썽이라는 현재 구동사 뜻을 명확히 보여 주는지 확인하며 임의로 뜻을 변경하지 않는다."
+  },
+  {
+    "word": "playing card",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pleasantly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "plenty",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pluto",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "podcaster",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "point to",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "poison",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "polished",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "politely",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "polygamy",
+    "verdict": "hold",
+    "why": "일부다처제는 polygyny에 정확히 대응하며 polygamy는 한 사람이 배우자 여러 명을 갖는 복혼 전체를 가리킬 수 있다. top와 상세뜻의 성별 범위가 좁아지는지 일차사전 확인이 필요하다."
+  },
+  {
+    "word": "pompous",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "poolroom",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "populate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "post-war",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "potheen",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "potholing",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pragmatics",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "praise",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pre-order",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "premolar",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "presently",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "press-up",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "preventable",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "price tag",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "price-fixing",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "principally",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "privacy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "prize",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "prodigiously",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "profit margin",
+    "verdict": "hold",
+    "why": "예문은 순이익/순매출=10%의 이익률을 설명하지만 top은 금액인 이윤만, 상세뜻도 이윤·이익률을 혼합한다. margin의 비율 뜻을 보존하는 최소 번역을 확인한다."
+  },
+  {
+    "word": "promisingly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pronounce",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "psychopathy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "publicly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "puffed",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pufferfish",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pull away",
+    "verdict": "no_obvious_issue"
+  }
+]

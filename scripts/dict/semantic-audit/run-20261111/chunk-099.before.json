@@ -1,0 +1,160 @@
+[
+  {
+    "word": "midge",
+    "meaning_ko": "각다귀, 깔따구 (작은 흡혈 모기)",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "A cloud of midges hovered above the loch at sunset.",
+        "meaning": "각다귀, 깔따구 — 사람을 무는 매우 작은 파리목 곤충, 영국·스코틀랜드 시골에서 흔히 떼지어 출몰",
+        "example_ko": "해 질 무렵 깔따구 떼가 호수 위를 구름처럼 맴돌았다."
+      }
+    ],
+    "pos": "noun",
+    "cefr_level": "C2",
+    "frequency_rank": 21975,
+    "example_en": "A cloud of midges hovered above the loch at sunset.",
+    "synonyms": [
+      "gnat",
+      "no-see-um"
+    ],
+    "antonyms": null,
+    "source": "imported",
+    "verified": true,
+    "created_at": "2026-05-04 17:19:56.481374+00",
+    "updated_at": "2026-10-24 14:51:53.064879+00",
+    "ngsl_sfi": "34.35",
+    "list_tags": [
+      "ngsl_1.2"
+    ],
+    "ipa": "/mˈɪdʒ/",
+    "collocations": [
+      "cloud of midges",
+      "biting midge",
+      "Scottish midge"
+    ],
+    "register": null,
+    "korean_learner_note": "mosquito 와 다른 훨씬 작은 벌레로, 스코틀랜드 여행기에 떼로 나오는 midges 가 이것이다.",
+    "frequency_sources": {
+      "ngsl_1.2": {
+        "sfi": 34.35,
+        "rank": 21975
+      },
+      "freq_external_a": {
+        "lemma_band": "13k",
+        "total_freq": 175,
+        "inflection_count": 2
+      }
+    },
+    "frequency_band": "top15k",
+    "lemma_band": "13k",
+    "inflections": {
+      "forms": [
+        {
+          "form": "midge",
+          "freq": 108
+        },
+        {
+          "form": "midges",
+          "freq": 67
+        }
+      ],
+      "source": "freq_external_a"
+    },
+    "senses": [
+      {
+        "pos": "noun",
+        "examples": [],
+        "register": "neutral",
+        "sense_en": null,
+        "sense_ko": "각다귀, 깔따구 — 사람을 무는 매우 작은 파리목 곤충, 영국·스코틀랜드 시골에서 흔히 떼지어 출몰",
+        "sense_idx": 0
+      }
+    ],
+    "primary_pos": "noun",
+    "pos_set": [
+      "noun"
+    ],
+    "ipa_uk": null,
+    "ipa_us": null,
+    "cefr_confidence": "0.95",
+    "v_level_rule_v1": 9,
+    "track_levels_rule_v1": {
+      "literary": null,
+      "csat_korean": 10,
+      "conversational": 10,
+      "academic_english": 9,
+      "business_english": 10,
+      "general_proficiency": 9
+    },
+    "domain_levels_rule_v1": {
+      "general": 5,
+      "academic": null,
+      "business": null,
+      "literature": null,
+      "news_media": null,
+      "science_tech": null,
+      "entertainment": null,
+      "travel_culture": null
+    },
+    "skill_type": "single_word",
+    "skill_level_rule_v1": 4,
+    "vrl_calculated_at": "2026-05-23 10:31:49.435901+00",
+    "v_level": 10,
+    "track_levels": {
+      "literary": 4,
+      "csat_korean": 0,
+      "conversational": 1,
+      "academic_english": 4,
+      "business_english": 2,
+      "general_proficiency": 2
+    },
+    "domain_levels": {
+      "general": 1,
+      "academic": 4,
+      "business": 2,
+      "literature": 4,
+      "news_media": 3,
+      "science_tech": 3,
+      "entertainment": 2,
+      "travel_culture": 1
+    },
+    "skill_level": 3,
+    "claude_reasoning": "L9 R8 Step3: C2 jargon/archaic (rank>15000 or null, no specialty tag) → V10 한국 사용 거의 X, archaic/희귀 lexicon",
+    "classified_by": "claude_code_opus_4_7",
+    "claude_classified_at": "2026-05-24 15:10:26.84439+00",
+    "audio_url": null,
+    "audio_url_uk": null,
+    "audio_url_us": null,
+    "image_url": null,
+    "mnemonic_ko": null,
+    "last_quality_audit_at": null,
+    "cefrj_wordlist_band": null,
+    "cefrj_domain_tags": [],
+    "base_word": null,
+    "spelling_variants": [],
+    "derivation_suffix": null,
+    "word_register": "standard",
+    "inflected_forms": [
+      "midges"
+    ],
+    "homophones": null,
+    "rhyme_key": "-ɪdʒ",
+    "derived_forms": [
+      "midget"
+    ],
+    "related_terms": [
+      "gnat"
+    ],
+    "field_provenance": {
+      "ipa": "cmudict-0.7b",
+      "synonyms": "cleared",
+      "derived_forms": "adjudicated"
+    },
+    "example_ko": "해 질 녘 호수 위로 각다귀 떼가 구름처럼 맴돌았다.",
+    "archived": false,
+    "archived_reason": null,
+    "archived_at": null,
+    "variant_of": null
+  }
+]

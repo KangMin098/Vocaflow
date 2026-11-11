@@ -1,0 +1,189 @@
+[
+  {
+    "word": "vaccine",
+    "meaning_ko": "백신, 예방 접종약",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "Children receive the measles vaccine before they start school.",
+        "meaning": "백신, 예방 접종약",
+        "v_level": 4,
+        "example_ko": "아이들은 학교에 들어가기 전에 홍역 백신을 접종받는다."
+      },
+      {
+        "pos": "noun",
+        "meaning": "백신 프로그램 (안티바이러스)",
+        "v_level": 6
+      }
+    ],
+    "pos": "noun",
+    "cefr_level": "B2",
+    "frequency_rank": 3441,
+    "example_en": "Scientists developed a vaccine to protect children from the disease.",
+    "synonyms": [
+      "vaccinum"
+    ],
+    "antonyms": null,
+    "source": "imported",
+    "verified": true,
+    "created_at": "2026-05-04 17:19:55.827085+00",
+    "updated_at": "2026-10-24 14:53:57.731476+00",
+    "ngsl_sfi": "51.34",
+    "list_tags": [
+      "ngsl_1.2",
+      "ngsl_gr_1.0",
+      "bsl_1.20",
+      "moel_1.0",
+      "csat-prep-core-2k",
+      "kcurr2022_0",
+      "kice-csat-13y"
+    ],
+    "ipa": "/vˌæksˈin/",
+    "collocations": [
+      "develop a vaccine",
+      "flu vaccine",
+      "vaccine rollout"
+    ],
+    "register": null,
+    "korean_learner_note": "컴퓨터의 '백신 프로그램'은 vaccine 이 아니라 antivirus software 다. 발음도 뒷음절에 강세를 준 '백씬'에 가깝다.",
+    "frequency_sources": {
+      "ngsl_1.2": {
+        "sfi": 51.34,
+        "rank": 3441
+      },
+      "freq_external_a": {
+        "lemma_band": "5k",
+        "total_freq": 558,
+        "inflection_count": 2
+      }
+    },
+    "frequency_band": "top5k",
+    "lemma_band": "5k",
+    "inflections": {
+      "forms": [
+        {
+          "form": "vaccine",
+          "freq": 384
+        },
+        {
+          "form": "vaccines",
+          "freq": 174
+        }
+      ],
+      "source": "freq_external_a"
+    },
+    "senses": [
+      {
+        "pos": "noun",
+        "v_level": 4,
+        "examples": [],
+        "register": "neutral",
+        "sense_en": null,
+        "sense_ko": "백신, 예방 접종약",
+        "sense_idx": 0
+      },
+      {
+        "pos": "noun",
+        "v_level": 6,
+        "examples": [],
+        "register": "neutral",
+        "sense_en": null,
+        "sense_ko": "백신 프로그램 (안티바이러스)",
+        "sense_idx": 1
+      }
+    ],
+    "primary_pos": "noun",
+    "pos_set": [
+      "noun"
+    ],
+    "ipa_uk": null,
+    "ipa_us": null,
+    "cefr_confidence": "0.95",
+    "v_level_rule_v1": 7,
+    "track_levels_rule_v1": {
+      "literary": null,
+      "csat_korean": 8,
+      "conversational": 6,
+      "academic_english": 7,
+      "business_english": 9,
+      "general_proficiency": 8
+    },
+    "domain_levels_rule_v1": {
+      "general": 5,
+      "academic": null,
+      "business": 4,
+      "literature": null,
+      "news_media": null,
+      "science_tech": null,
+      "entertainment": 5,
+      "travel_culture": null
+    },
+    "skill_type": "single_word",
+    "skill_level_rule_v1": 3,
+    "vrl_calculated_at": "2026-05-23 10:31:49.435901+00",
+    "v_level": 6,
+    "track_levels": {
+      "csat_korean": 6,
+      "academic_english": 6,
+      "general_proficiency": 6
+    },
+    "domain_levels": {
+      "general": 2,
+      "academic": 2,
+      "news_media": 3,
+      "science_tech": 3
+    },
+    "skill_level": 3,
+    "claude_reasoning": "C1 ngsl/bsl/moel+csat-core News/의학.",
+    "classified_by": "claude_code_opus_4_7",
+    "claude_classified_at": "2026-05-23 23:54:58.798832+00",
+    "audio_url": null,
+    "audio_url_uk": null,
+    "audio_url_us": null,
+    "image_url": null,
+    "mnemonic_ko": null,
+    "last_quality_audit_at": null,
+    "cefrj_wordlist_band": "B2",
+    "cefrj_domain_tags": [
+      "Health and body care",
+      "Travel and services vocab"
+    ],
+    "base_word": null,
+    "spelling_variants": [],
+    "derivation_suffix": null,
+    "word_register": "standard",
+    "inflected_forms": [
+      "vaccines"
+    ],
+    "homophones": null,
+    "rhyme_key": "-in",
+    "derived_forms": [
+      "vaccinate"
+    ],
+    "related_terms": [
+      "immunogen",
+      "immunizing agent",
+      "dpt vaccine",
+      "pneumococcal vaccine",
+      "pneumovax",
+      "poliovirus vaccine",
+      "proteosome vaccine",
+      "proteosome"
+    ],
+    "field_provenance": {
+      "ipa": "cmudict-0.7b",
+      "antonyms": "none:d0830",
+      "synonyms": "none:d0830",
+      "rhyme_key": "cmudict-0.7b",
+      "cefr_level": "cefrj-wordlist-1.6",
+      "t6_homonym": "audited:d0830-t6",
+      "derived_forms": "wordnet-3.1",
+      "related_terms": "wordnet-3.1"
+    },
+    "example_ko": "과학자들은 그 질병으로부터 아이들을 지킬 백신을 개발했다.",
+    "archived": false,
+    "archived_reason": null,
+    "archived_at": null,
+    "variant_of": null
+  }
+]

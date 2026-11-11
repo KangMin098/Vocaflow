@@ -1,0 +1,403 @@
+[
+  {
+    "word": "alumnus",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "deport",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "booster",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "monstrous",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "remission",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "subsistence",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "denomination",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hustle",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "saucer",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hopelessly",
+    "verdict": "hold",
+    "why": "대표 예문 hopelessly in love는 걷잡을 수 없이·완전히 빠진다는 강조인데 top·상세뜻은 절망적으로·희망 없이만 제시한다. 정상적인 강조 용법이므로 단어 자체 오류로 단정하지 않고 번역·예문 대응을 보류한다."
+  },
+  {
+    "word": "pavilion",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "penalize",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "spaghetti",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "carnival",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ailment",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "helm",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "plum",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "brag",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "concur",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "eloquent",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "waterway",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "furrow",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "grudge",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "mitochondrial",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "peat",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pumpkin",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hull",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ecstasy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fright",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "infrared",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "linebacker",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "puncture",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "popcorn",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hairy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "undress",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "lighthouse",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "embroider",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "burner",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "divergence",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tapestry",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "chancellor",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "coax",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "slippery",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "temperate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "spade",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "overdue",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "transgenic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "convex",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "reformation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "obese",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tentatively",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sherry",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "literate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "prognosis",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "canonical",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sneaker",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "detergent",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "diaper",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "relegate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "antagonist",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "meteorologist",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hospitalize",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "legalize",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pancake",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "shopkeeper",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "windsurf",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "annex",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bamboo",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cork",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dab",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "melodic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "isotope",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "iceberg",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "lily",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "radiant",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "transmitter",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "affidavit",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "creamy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "confinement",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "mischief",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "infringement",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "muck",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "renal",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "booze",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "highland",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "plutonium",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "crypt",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "mountainous",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fragrance",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "orphanage",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "undeniable",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "immoral",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "reptile",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "silicon",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "waver",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "aristocracy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "jingle",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "malignant",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "navigator",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "elude",
+    "verdict": "no_obvious_issue"
+  }
+]

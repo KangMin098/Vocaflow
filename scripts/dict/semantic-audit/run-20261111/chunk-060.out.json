@@ -1,0 +1,426 @@
+[
+  {
+    "word": "pathology",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sequel",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "coarse",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "canyon",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "donkey",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "churn",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "excel",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "strawberry",
+    "verdict": "fix",
+    "why": "strawberry 식물은 나무가 아닌 여러해살이 초본이다. 딸기나무라는 잘못된 이름을 식물 뜻의 두 경로에서 바로잡는다.",
+    "sources": [
+      "https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A30014957-2/general-information"
+    ],
+    "changes": [
+      {
+        "column": "meanings_ko",
+        "path": [
+          "2",
+          "meaning"
+        ],
+        "from": "딸기나무 — 딸기가 열리는 식물",
+        "to": "딸기 식물 — 딸기가 열리는 여러해살이풀"
+      },
+      {
+        "column": "senses",
+        "path": [
+          "2",
+          "sense_ko"
+        ],
+        "from": "딸기나무 — 딸기가 열리는 식물",
+        "to": "딸기 식물 — 딸기가 열리는 여러해살이풀"
+      }
+    ]
+  },
+  {
+    "word": "hound",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "stipulate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "rouse",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "invalid",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "orthodox",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "beetle",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "famine",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "attainment",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "flake",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sociological",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "muscular",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "mythology",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "attic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cafeteria",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "airfield",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "boxer",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "disgrace",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hose",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "allergy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "spinal",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "glossy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "rhetorical",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "paddle",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "repeal",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "setback",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dusk",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "wrench",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "reckless",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "precipitate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "climax",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "folly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "footage",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sect",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "seedling",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "censorship",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "millionaire",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "humiliation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "vomit",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bachelor",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dangle",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "gram",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "shilling",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bailout",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "workload",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "advancement",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "friction",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "gadget",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "slick",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "symmetry",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ecosystem",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "nude",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "anthropologist",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "confound",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "shear",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "doorstep",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "syndicate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "trot",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "audition",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pollen",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "recess",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "disconnect",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "reactive",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "compass",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dice",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "repetitive",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "rite",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "arthritis",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "desperation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "telly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pier",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "deception",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "lipid",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sweetheart",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "abolition",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "boiler",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "intestinal",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "stubborn",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "downstream",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "youthful",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "guitarist",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "nutritional",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "plaza",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "predictive",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "mole",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "turtle",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "benign",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "broadcaster",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fumble",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "goddess",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "headmaster",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pixel",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tee",
+    "verdict": "no_obvious_issue"
+  }
+]

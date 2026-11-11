@@ -1,0 +1,499 @@
+[
+  {
+    "word": "geocentric",
+    "meaning_ko": "지구 중심의, 천동설의",
+    "meanings_ko": [
+      {
+        "pos": "adjective",
+        "example": "Every weather satellite follows a geocentric orbit around our planet.",
+        "meaning": "지구를 중심으로 하는, 천동설의 (반대: heliocentric)",
+        "v_level": 10,
+        "example_ko": "모든 기상 위성은 지구를 중심으로 도는 궤도를 따른다."
+      },
+      {
+        "pos": "adjective",
+        "meaning": "(경영·문화) 자국·자기 중심적 시각의",
+        "v_level": 11
+      }
+    ],
+    "pos": "adjective",
+    "cefr_level": "C1",
+    "frequency_rank": 20500,
+    "example_en": "Ptolemy's geocentric model placed the Earth at the center of the universe.",
+    "synonyms": null,
+    "antonyms": [
+      "heliocentric"
+    ],
+    "source": "imported",
+    "verified": false,
+    "created_at": "2026-05-17 15:02:35.321909+00",
+    "updated_at": "2026-10-24 14:50:52.270877+00",
+    "ngsl_sfi": null,
+    "list_tags": [],
+    "ipa": "/dʒˌioʊsˈɛntɹɪk/",
+    "collocations": [
+      "the geocentric model",
+      "a geocentric view",
+      "geocentric orbit"
+    ],
+    "register": null,
+    "korean_learner_note": "천문학에서는 지구를 중심에 둔 배치를, 비유로는 인간 중심의 좁은 시각을 뜻해 갈리고, 맞은편 말은 heliocentric 이다.",
+    "frequency_sources": {
+      "p5a_backfill": "2026-06-20T00:00:00Z",
+      "freq_external_a": {
+        "lemma_band": "20k",
+        "total_freq": 7,
+        "inflection_count": 3
+      }
+    },
+    "frequency_band": "top20k",
+    "lemma_band": "20k",
+    "inflections": {
+      "forms": [
+        {
+          "form": "geocentric",
+          "freq": 7
+        },
+        {
+          "form": "geocentrically",
+          "freq": 0
+        },
+        {
+          "form": "geocentrism",
+          "freq": 0
+        }
+      ],
+      "source": "freq_external_a"
+    },
+    "senses": [
+      {
+        "pos": "adjective",
+        "examples": [],
+        "register": "neutral",
+        "sense_en": null,
+        "sense_ko": "지구를 중심으로 하는, 천동설의 (반대: heliocentric)",
+        "sense_idx": 0
+      },
+      {
+        "pos": "adjective",
+        "examples": [],
+        "register": "neutral",
+        "sense_en": null,
+        "sense_ko": "(경영·문화) 자국·자기 중심적 시각의",
+        "sense_idx": 1
+      }
+    ],
+    "primary_pos": "adjective",
+    "pos_set": [
+      "adjective"
+    ],
+    "ipa_uk": null,
+    "ipa_us": null,
+    "cefr_confidence": "0.75",
+    "v_level_rule_v1": 10,
+    "track_levels_rule_v1": {
+      "literary": null,
+      "csat_korean": 10,
+      "conversational": 9,
+      "academic_english": 7,
+      "business_english": 9,
+      "general_proficiency": 8
+    },
+    "domain_levels_rule_v1": {
+      "general": null,
+      "academic": null,
+      "business": null,
+      "literature": null,
+      "news_media": null,
+      "science_tech": null,
+      "entertainment": null,
+      "travel_culture": null
+    },
+    "skill_type": "single_word",
+    "skill_level_rule_v1": 5,
+    "vrl_calculated_at": "2026-05-23 10:31:49.435901+00",
+    "v_level": 11,
+    "track_levels": {
+      "literary": 4,
+      "csat_korean": 0,
+      "conversational": 1,
+      "academic_english": 3,
+      "business_english": 1,
+      "general_proficiency": 1
+    },
+    "domain_levels": {
+      "general": 1,
+      "academic": 3,
+      "business": 1,
+      "literature": 5,
+      "news_media": 2,
+      "science_tech": 2,
+      "entertainment": 1,
+      "travel_culture": 1
+    },
+    "skill_level": 3,
+    "claude_reasoning": "L10 R9: archaic/jargon (rank>15000 or null, no tags) → V11 한국 사용 거의 X",
+    "classified_by": "claude_code_opus_4_7",
+    "claude_classified_at": "2026-05-24 15:24:27.016271+00",
+    "audio_url": null,
+    "audio_url_uk": null,
+    "audio_url_us": null,
+    "image_url": null,
+    "mnemonic_ko": "geo(지구) → 지구를 중심에 둔 → 지구 중심의, 천동설의",
+    "last_quality_audit_at": null,
+    "cefrj_wordlist_band": null,
+    "cefrj_domain_tags": [],
+    "base_word": null,
+    "spelling_variants": [],
+    "derivation_suffix": null,
+    "word_register": "modern_advanced",
+    "inflected_forms": null,
+    "homophones": null,
+    "rhyme_key": "-ɛntɹɪk",
+    "derived_forms": null,
+    "related_terms": null,
+    "field_provenance": {
+      "ipa": "cmudict-0.7b",
+      "antonyms": "wordnet+existing",
+      "synonyms": "cleared",
+      "t6_example": "replaced:d0830-t6",
+      "derived_forms": "cleared",
+      "related_terms": "cleared",
+      "t6_example_before": {
+        "senses": {
+          "0": {
+            "example": "a geocentric orbit",
+            "example_ko": "지구를 중심으로 도는 궤도"
+          }
+        },
+        "example_en": "Ptolemy's geocentric model placed the Earth at the center of the universe."
+      }
+    },
+    "example_ko": "프톨레마이오스의 천동설 모형은 지구를 우주의 중심에 두었다.",
+    "archived": false,
+    "archived_reason": null,
+    "archived_at": null,
+    "variant_of": null
+  },
+  {
+    "word": "bowerbird",
+    "meaning_ko": "바우어새",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "The male bowerbird decorated his nest with blue objects.",
+        "meaning": "바우어새, 정자새",
+        "example_ko": "수컷 바우어새는 파란 물건들로 둥지를 꾸몄다."
+      }
+    ],
+    "pos": "noun",
+    "cefr_level": "C2",
+    "frequency_rank": 20500,
+    "example_en": "The male bowerbird decorated his nest with blue objects.",
+    "synonyms": [
+      "catbird"
+    ],
+    "antonyms": null,
+    "source": "imported",
+    "verified": false,
+    "created_at": "2026-05-04 17:19:56.452237+00",
+    "updated_at": "2026-09-06 01:55:28.702538+00",
+    "ngsl_sfi": null,
+    "list_tags": [],
+    "ipa": "ˈbaʊəbɜːd",
+    "collocations": [
+      "a male bowerbird",
+      "the bowerbird's bower",
+      "satin bowerbirds"
+    ],
+    "register": null,
+    "korean_learner_note": "bower 는 구애하려고 나뭇가지로 지은 구조물이라 알을 낳는 둥지(nest)가 아니고, 호주 구어에서는 잡동사니를 모으는 사람도 뜻한다.",
+    "frequency_sources": {
+      "p5a_backfill": "2026-06-20T00:00:00Z",
+      "freq_external_a": {
+        "lemma_band": "20k",
+        "total_freq": 12,
+        "inflection_count": 2
+      }
+    },
+    "frequency_band": "top20k",
+    "lemma_band": "20k",
+    "inflections": {
+      "forms": [
+        {
+          "form": "bowerbird",
+          "freq": 6
+        },
+        {
+          "form": "bowerbirds",
+          "freq": 6
+        }
+      ],
+      "source": "freq_external_a"
+    },
+    "senses": [
+      {
+        "pos": "noun",
+        "examples": [],
+        "register": "neutral",
+        "sense_en": null,
+        "sense_ko": "바우어새, 정자새",
+        "sense_idx": 0
+      }
+    ],
+    "primary_pos": "noun",
+    "pos_set": [
+      "noun"
+    ],
+    "ipa_uk": null,
+    "ipa_us": null,
+    "cefr_confidence": "0.75",
+    "v_level_rule_v1": 11,
+    "track_levels_rule_v1": {
+      "literary": null,
+      "csat_korean": 10,
+      "conversational": 10,
+      "academic_english": 9,
+      "business_english": 10,
+      "general_proficiency": 9
+    },
+    "domain_levels_rule_v1": {
+      "general": null,
+      "academic": null,
+      "business": null,
+      "literature": null,
+      "news_media": null,
+      "science_tech": null,
+      "entertainment": null,
+      "travel_culture": null
+    },
+    "skill_type": "single_word",
+    "skill_level_rule_v1": 5,
+    "vrl_calculated_at": "2026-05-23 10:31:49.435901+00",
+    "v_level": 11,
+    "track_levels": {
+      "literary": 4,
+      "csat_korean": 0,
+      "conversational": 1,
+      "academic_english": 3,
+      "business_english": 1,
+      "general_proficiency": 1
+    },
+    "domain_levels": {
+      "general": 1,
+      "academic": 3,
+      "business": 1,
+      "literature": 5,
+      "news_media": 2,
+      "science_tech": 2,
+      "entertainment": 1,
+      "travel_culture": 1
+    },
+    "skill_level": 3,
+    "claude_reasoning": "L11 R10: pure archaic C2 (rank>15000/null, no tags) → V11 한국 사용 거의 X (lexical fossil)",
+    "classified_by": "claude_code_opus_4_7",
+    "claude_classified_at": "2026-05-24 15:27:37.145329+00",
+    "audio_url": null,
+    "audio_url_uk": null,
+    "audio_url_us": null,
+    "image_url": null,
+    "mnemonic_ko": null,
+    "last_quality_audit_at": "2026-07-12 15:38:23.03873+00",
+    "cefrj_wordlist_band": null,
+    "cefrj_domain_tags": [],
+    "base_word": null,
+    "spelling_variants": [],
+    "derivation_suffix": null,
+    "word_register": "modern_advanced",
+    "inflected_forms": [
+      "bowerbirds"
+    ],
+    "homophones": null,
+    "rhyme_key": null,
+    "derived_forms": null,
+    "related_terms": [
+      "oscine",
+      "oscine bird",
+      "satin bowerbird",
+      "satin bird",
+      "ptilonorhynchus violaceus",
+      "great bowerbird",
+      "chlamydera nuchalis"
+    ],
+    "field_provenance": {
+      "synonyms": "wordnet-3.1",
+      "related_terms": "wordnet-3.1"
+    },
+    "example_ko": "수컷 바우어새는 파란 물건들로 둥지를 꾸몄다.",
+    "archived": false,
+    "archived_reason": null,
+    "archived_at": null,
+    "variant_of": null
+  },
+  {
+    "word": "gnat",
+    "meaning_ko": "각다귀, 작은 깔따구",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "A cloud of gnats hovered above the pond in the evening light.",
+        "meaning": "각다귀, 작은 깔따구 — 사람을 무는 작은 파리목 곤충",
+        "example_ko": "저녁 빛 속에서 각다귀 떼가 연못 위를 맴돌았다."
+      }
+    ],
+    "pos": "noun",
+    "cefr_level": "C2",
+    "frequency_rank": 20565,
+    "example_en": "A cloud of gnats hovered above the pond in the evening light.",
+    "synonyms": null,
+    "antonyms": null,
+    "source": "imported",
+    "verified": true,
+    "created_at": "2026-05-04 17:19:56.481374+00",
+    "updated_at": "2026-10-24 14:50:54.824289+00",
+    "ngsl_sfi": "35.59",
+    "list_tags": [
+      "ngsl_1.2"
+    ],
+    "ipa": "/nˈæt/",
+    "collocations": [
+      "swarm of gnats",
+      "cloud of gnats",
+      "gnat bite"
+    ],
+    "register": null,
+    "korean_learner_note": "첫 글자 g 는 소리 내지 않는다(냇/næt). gnaw, gnome 도 같은 유형이다.",
+    "frequency_sources": {
+      "ngsl_1.2": {
+        "sfi": 35.59,
+        "rank": 20565
+      },
+      "freq_external_a": {
+        "lemma_band": "12k",
+        "total_freq": 73,
+        "inflection_count": 2
+      }
+    },
+    "frequency_band": "top15k",
+    "lemma_band": "12k",
+    "inflections": {
+      "forms": [
+        {
+          "form": "gnat",
+          "freq": 43
+        },
+        {
+          "form": "gnats",
+          "freq": 30
+        }
+      ],
+      "source": "freq_external_a"
+    },
+    "senses": [
+      {
+        "pos": "noun",
+        "examples": [],
+        "register": "neutral",
+        "sense_en": null,
+        "sense_ko": "각다귀, 작은 깔따구 — 사람을 무는 작은 파리목 곤충",
+        "sense_idx": 0
+      }
+    ],
+    "primary_pos": "noun",
+    "pos_set": [
+      "noun"
+    ],
+    "ipa_uk": null,
+    "ipa_us": null,
+    "cefr_confidence": "0.95",
+    "v_level_rule_v1": 9,
+    "track_levels_rule_v1": {
+      "literary": null,
+      "csat_korean": 10,
+      "conversational": 10,
+      "academic_english": 9,
+      "business_english": 10,
+      "general_proficiency": 9
+    },
+    "domain_levels_rule_v1": {
+      "general": 5,
+      "academic": null,
+      "business": null,
+      "literature": null,
+      "news_media": null,
+      "science_tech": null,
+      "entertainment": null,
+      "travel_culture": null
+    },
+    "skill_type": "single_word",
+    "skill_level_rule_v1": 4,
+    "vrl_calculated_at": "2026-05-23 10:31:49.435901+00",
+    "v_level": 10,
+    "track_levels": {
+      "literary": 4,
+      "csat_korean": 0,
+      "conversational": 1,
+      "academic_english": 4,
+      "business_english": 2,
+      "general_proficiency": 2
+    },
+    "domain_levels": {
+      "general": 1,
+      "academic": 4,
+      "business": 2,
+      "literature": 4,
+      "news_media": 3,
+      "science_tech": 3,
+      "entertainment": 2,
+      "travel_culture": 1
+    },
+    "skill_level": 3,
+    "claude_reasoning": "L9 R8 Step3: C2 jargon/archaic (rank>15000 or null, no specialty tag) → V10 한국 사용 거의 X, archaic/희귀 lexicon",
+    "classified_by": "claude_code_opus_4_7",
+    "claude_classified_at": "2026-05-24 15:10:26.84439+00",
+    "audio_url": null,
+    "audio_url_uk": null,
+    "audio_url_us": null,
+    "image_url": null,
+    "mnemonic_ko": null,
+    "last_quality_audit_at": null,
+    "cefrj_wordlist_band": null,
+    "cefrj_domain_tags": [],
+    "base_word": null,
+    "spelling_variants": [],
+    "derivation_suffix": null,
+    "word_register": "standard",
+    "inflected_forms": [
+      "gnats"
+    ],
+    "homophones": [
+      "nat"
+    ],
+    "rhyme_key": "-æt",
+    "derived_forms": null,
+    "related_terms": [
+      "mosquito",
+      "dipterous insect",
+      "two-winged insects",
+      "dipteran",
+      "dipteron",
+      "punkie",
+      "punky",
+      "punkey",
+      "no-see-um",
+      "biting midge"
+    ],
+    "field_provenance": {
+      "ipa": "cmudict-0.7b",
+      "synonyms": "cleared",
+      "homophones": "cmudict-0.7b",
+      "derived_forms": "cleared",
+      "related_terms": "wordnet-3.1"
+    },
+    "example_ko": "저녁 햇살 속에 각다귀 떼가 연못 위를 맴돌았다.",
+    "archived": false,
+    "archived_reason": null,
+    "archived_at": null,
+    "variant_of": null
+  }
+]

@@ -1,0 +1,493 @@
+[
+  {
+    "word": "comatose",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fedora",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "interplanetary",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "jailer",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "logbook",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "parakeet",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "rescission",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "stringer",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "anchovy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "apogee",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "aspen",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "astrophysics",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "feedstock",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sightseer",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "speedway",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "thorax",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "zodiac",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "arbitrate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cormorant",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "goatee",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ineffectiveness",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "netball",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bimonthly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "crotchet",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "curable",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "acupressure",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ataxia",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bowerbird",
+    "verdict": "fix",
+    "why": "Cornell Lab의 촬영 자료 해설은 수컷이 장식하는 bower가 둥지가 아니라 구애용 구조물이라고 명시한다. 예문의 nest와 그 한국어 번역만 bower·구애용 정자로 교정한다.",
+    "sources": [
+      "https://academy.allaboutbirds.org/female-satin-bowerbird-visiting-bower/"
+    ],
+    "changes": [
+      {
+        "column": "example_en",
+        "path": [],
+        "from": "The male bowerbird decorated his nest with blue objects.",
+        "to": "The male bowerbird decorated his bower with blue objects."
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          0,
+          "example"
+        ],
+        "from": "The male bowerbird decorated his nest with blue objects.",
+        "to": "The male bowerbird decorated his bower with blue objects."
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          0,
+          "example_ko"
+        ],
+        "from": "수컷 바우어새는 파란 물건들로 둥지를 꾸몄다.",
+        "to": "수컷 바우어새는 파란 물건들로 구애용 정자를 꾸몄다."
+      },
+      {
+        "column": "example_ko",
+        "path": [],
+        "from": "수컷 바우어새는 파란 물건들로 둥지를 꾸몄다.",
+        "to": "수컷 바우어새는 파란 물건들로 구애용 정자를 꾸몄다."
+      }
+    ]
+  },
+  {
+    "word": "bullfinch",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "canasta",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "codfish",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "damselfly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dojo",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dragster",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dromedary",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dysphoria",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "endoderm",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "geocentric",
+    "verdict": "fix",
+    "why": "국제 인사관리 원논문은 ethnocentric의 본국 인력 우선과 geocentric의 출신국과 무관한 인재 선발을 구별한다. 경영 보조뜻의 자국·자기 중심은 반대 개념과 혼동한 번역이다. 천문학 뜻·예문은 보존한다.",
+    "sources": [
+      "https://research.wu.ac.at/ws/portalfiles/portal/18973379/Global_Staffing_OD_(31)_(JS_Ed)_Pr_mie.pdf",
+      "https://resources.workable.com/international-recruitment-policy"
+    ],
+    "changes": [
+      {
+        "column": "meanings_ko",
+        "path": [
+          1,
+          "meaning"
+        ],
+        "from": "(경영·문화) 자국·자기 중심적 시각의",
+        "to": "(경영) 세계 중심의 — 특정 국가에 치우치지 않고 세계적 관점을 취하는"
+      },
+      {
+        "column": "senses",
+        "path": [
+          1,
+          "sense_ko"
+        ],
+        "from": "(경영·문화) 자국·자기 중심적 시각의",
+        "to": "(경영) 세계 중심의 — 특정 국가에 치우치지 않고 세계적 관점을 취하는"
+      },
+      {
+        "column": "korean_learner_note",
+        "path": [],
+        "from": "천문학에서는 지구를 중심에 둔 배치를, 비유로는 인간 중심의 좁은 시각을 뜻해 갈리고, 맞은편 말은 heliocentric 이다.",
+        "to": "천문학에서는 지구 중심의 배치를 뜻한다. 경영에서는 특정 국가에 치우치지 않는 세계적 관점을 가리킨다."
+      }
+    ]
+  },
+  {
+    "word": "gorgonzola",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "heptathlon",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hoopoe",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "horology",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "jitney",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "langoustine",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "mailshot",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "nightjar",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "peahen",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pelota",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pertinacious",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "teleprinter",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "theodicy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "voracity",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "wuss",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "glottal",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "inadmissible",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cartwheel",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "gnat",
+    "verdict": "fix",
+    "why": "Colorado State University 곤충학 자료는 fungus gnat 성충이 사람을 물지 않는다고 명시한다. gnat 전체를 사람을 무는 곤충으로 단정하는 제한만 제거하고 기존 번역·예문은 보존한다.",
+    "sources": [
+      "https://extension.colostate.edu/resource/fungus-gnats-as-houseplant-and-indoor-pests/"
+    ],
+    "changes": [
+      {
+        "column": "meanings_ko",
+        "path": [
+          0,
+          "meaning"
+        ],
+        "from": "각다귀, 작은 깔따구 — 사람을 무는 작은 파리목 곤충",
+        "to": "각다귀, 작은 깔따구 — 작은 파리목 곤충"
+      },
+      {
+        "column": "senses",
+        "path": [
+          0,
+          "sense_ko"
+        ],
+        "from": "각다귀, 작은 깔따구 — 사람을 무는 작은 파리목 곤충",
+        "to": "각다귀, 작은 깔따구 — 작은 파리목 곤충"
+      }
+    ]
+  },
+  {
+    "word": "hypodermic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pinball",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "steeplechase",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "wildcat",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "yardage",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "draper",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "eardrum",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "rookery",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "songbird",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "stratospheric",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "vacillate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "parallelogram",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "teleconference",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "touristy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "earpiece",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "midwinter",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sundial",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "trachea",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "voicemail",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hypotension",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "antiviral",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "deckchair",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "millennial",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sanatorium",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hertz",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "almshouse",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "beeper",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "coot",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "guzzle",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hallucinate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ploughman",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "silkworm",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "boxcar",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "breaststroke",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "marlin",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "mocha",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "stillborn",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "breakneck",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dairyman",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "detoxification",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "flexitime",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "budgie",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "lawnmower",
+    "verdict": "no_obvious_issue"
+  }
+]

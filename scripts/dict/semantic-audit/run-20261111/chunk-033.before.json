@@ -1,0 +1,384 @@
+[
+  {
+    "word": "electron",
+    "meaning_ko": "전자",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "Each electron orbits the nucleus of the atom at incredibly high speeds.",
+        "meaning": "전자",
+        "example_ko": "전자 하나하나가 원자핵 주위를 엄청나게 빠른 속도로 돈다."
+      }
+    ],
+    "pos": "noun",
+    "cefr_level": "B1",
+    "frequency_rank": 3574,
+    "example_en": "Each electron orbits the nucleus of the atom at incredibly high speeds.",
+    "synonyms": [
+      "negatron"
+    ],
+    "antonyms": [
+      "proton",
+      "positron"
+    ],
+    "source": "imported",
+    "verified": true,
+    "created_at": "2026-05-04 17:19:56.05729+00",
+    "updated_at": "2026-10-24 14:50:22.472593+00",
+    "ngsl_sfi": "50.56",
+    "list_tags": [
+      "ngsl_1.2",
+      "nawl_1.2",
+      "ngsl_gr_1.0"
+    ],
+    "ipa": "/ˌɪlˈɛktɹɑn/",
+    "collocations": [
+      "free electron",
+      "electron microscope",
+      "valence electron"
+    ],
+    "register": null,
+    "korean_learner_note": "강세는 -lec- 에 옵니다. 전자제품 전반을 뜻하는 electronics 와는 다른 말입니다.",
+    "frequency_sources": {
+      "ngsl_1.2": {
+        "sfi": 50.56,
+        "rank": 3574
+      },
+      "freq_external_a": {
+        "lemma_band": "4k",
+        "total_freq": 1659,
+        "inflection_count": 2
+      }
+    },
+    "frequency_band": "top5k",
+    "lemma_band": "4k",
+    "inflections": {
+      "forms": [
+        {
+          "form": "electron",
+          "freq": 1037
+        },
+        {
+          "form": "electrons",
+          "freq": 622
+        }
+      ],
+      "source": "freq_external_a"
+    },
+    "senses": [
+      {
+        "pos": "noun",
+        "examples": [],
+        "register": "neutral",
+        "sense_en": null,
+        "sense_ko": "전자",
+        "sense_idx": 0
+      }
+    ],
+    "primary_pos": "noun",
+    "pos_set": [
+      "noun"
+    ],
+    "ipa_uk": null,
+    "ipa_us": null,
+    "cefr_confidence": "0.95",
+    "v_level_rule_v1": 8,
+    "track_levels_rule_v1": {
+      "literary": null,
+      "csat_korean": 10,
+      "conversational": 9,
+      "academic_english": 6,
+      "business_english": 9,
+      "general_proficiency": 8
+    },
+    "domain_levels_rule_v1": {
+      "general": 5,
+      "academic": 3,
+      "business": null,
+      "literature": null,
+      "news_media": null,
+      "science_tech": null,
+      "entertainment": null,
+      "travel_culture": null
+    },
+    "skill_type": "single_word",
+    "skill_level_rule_v1": 4,
+    "vrl_calculated_at": "2026-05-23 10:31:49.435901+00",
+    "v_level": 8,
+    "track_levels": {
+      "literary": 3,
+      "csat_korean": 5,
+      "conversational": 4,
+      "academic_english": 7,
+      "business_english": 3,
+      "general_proficiency": 5
+    },
+    "domain_levels": {
+      "general": 3,
+      "academic": 5,
+      "business": 2,
+      "literature": 2,
+      "news_media": 2,
+      "science_tech": 5,
+      "entertainment": 1,
+      "travel_culture": 1
+    },
+    "skill_level": 3,
+    "claude_reasoning": "C1 NGSL+NAWL physics",
+    "classified_by": "claude_code_opus_4_7",
+    "claude_classified_at": "2026-05-24 10:59:00.023375+00",
+    "audio_url": null,
+    "audio_url_uk": null,
+    "audio_url_us": null,
+    "image_url": null,
+    "mnemonic_ko": null,
+    "last_quality_audit_at": null,
+    "cefrj_wordlist_band": "B1",
+    "cefrj_domain_tags": [
+      "Education",
+      "Technical and legal language"
+    ],
+    "base_word": null,
+    "spelling_variants": [],
+    "derivation_suffix": null,
+    "word_register": "standard",
+    "inflected_forms": [
+      "electrons"
+    ],
+    "homophones": [
+      "elektron"
+    ],
+    "rhyme_key": "-ɛktɹɑn",
+    "derived_forms": [
+      "electronic"
+    ],
+    "related_terms": [
+      "lepton",
+      "delta ray",
+      "free electron",
+      "photoelectron",
+      "valence electron"
+    ],
+    "field_provenance": {
+      "ipa": "cmudict-0.7b",
+      "synonyms": "wordnet-3.1",
+      "rhyme_key": "cmudict-0.7b",
+      "cefr_level": "cefrj-wordlist-1.6",
+      "homophones": "cmudict-0.7b",
+      "derived_forms": "cleared",
+      "related_terms": "wordnet-3.1"
+    },
+    "example_ko": "각 전자는 엄청나게 빠른 속도로 원자핵 주위를 돈다.",
+    "archived": false,
+    "archived_reason": null,
+    "archived_at": null,
+    "variant_of": null
+  },
+  {
+    "word": "pad",
+    "meaning_ko": "패드, 덧대는 것",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "The nurse pressed a clean pad against the bleeding cut.",
+        "meaning": "패드, 덧대는 것",
+        "v_level": 6,
+        "example_ko": "간호사는 피가 나는 상처에 깨끗한 패드를 눌러 댔다."
+      },
+      {
+        "pos": "verb",
+        "example": "The author began to pad her succinct stories with trite descriptions to keep up with current market trends.",
+        "meaning": "덧대다; (분량을) 부풀리다",
+        "v_level": 6,
+        "example_ko": "그 작가는 요즘 시장 흐름에 맞추려고 간결하던 이야기에 뻔한 묘사를 덧붙여 분량을 부풀리기 시작했다."
+      }
+    ],
+    "pos": "noun",
+    "cefr_level": "B2",
+    "frequency_rank": 3620,
+    "example_en": "She placed a soft pad under the laptop to prevent it from overheating quickly.",
+    "synonyms": [
+      "diggings",
+      "digs",
+      "domiciliation",
+      "lodgings",
+      "launching pad",
+      "launchpad",
+      "launch pad",
+      "launch area",
+      "inkpad",
+      "inking pad"
+    ],
+    "antonyms": null,
+    "source": "imported",
+    "verified": true,
+    "created_at": "2026-05-04 17:19:56.379937+00",
+    "updated_at": "2026-10-24 15:15:19.141427+00",
+    "ngsl_sfi": "51.61",
+    "list_tags": [
+      "ngsl_1.2",
+      "tsl_1.2",
+      "ngsl_gr_1.0",
+      "fel_1.2",
+      "kcurr2022_0",
+      "kice-csat-13y"
+    ],
+    "ipa": "/pˈæd/",
+    "collocations": [
+      "notepad",
+      "mouse pad",
+      "launch pad"
+    ],
+    "register": null,
+    "korean_learner_note": "한국어 '패드'와 범위가 다르다. 영어에서는 메모지 묶음(a pad of paper)이나 완충재를 주로 뜻하고 태블릿은 tablet 이다.",
+    "frequency_sources": {
+      "ngsl_1.2": {
+        "sfi": 51.61,
+        "rank": 3620
+      },
+      "freq_external_a": {
+        "lemma_band": "3k",
+        "total_freq": 1986,
+        "inflection_count": 4
+      }
+    },
+    "frequency_band": "top3k",
+    "lemma_band": "3k",
+    "inflections": {
+      "forms": [
+        {
+          "form": "pad",
+          "freq": 831
+        },
+        {
+          "form": "padded",
+          "freq": 536
+        },
+        {
+          "form": "padding",
+          "freq": 183
+        },
+        {
+          "form": "pads",
+          "freq": 436
+        }
+      ],
+      "source": "freq_external_a"
+    },
+    "senses": [
+      {
+        "pos": "noun",
+        "v_level": 6,
+        "examples": [],
+        "register": "neutral",
+        "sense_en": null,
+        "sense_ko": "패드, 덧대는 것",
+        "sense_idx": 0
+      },
+      {
+        "pos": "verb",
+        "v_level": 6,
+        "examples": [
+          "The author began to pad her succinct stories with trite descriptions to keep up with current market trends."
+        ],
+        "register": "neutral",
+        "sense_en": null,
+        "sense_ko": "덧대다; (분량을) 부풀리다",
+        "sense_idx": 1,
+        "examples_ko": [
+          "그 작가는 최근 시장 흐름을 따라가려고 간결한 이야기를 진부한 묘사로 부풀리기 시작했다."
+        ]
+      }
+    ],
+    "primary_pos": "noun",
+    "pos_set": [
+      "noun",
+      "verb"
+    ],
+    "ipa_uk": null,
+    "ipa_us": null,
+    "cefr_confidence": "1.00",
+    "v_level_rule_v1": 7,
+    "track_levels_rule_v1": {
+      "literary": null,
+      "csat_korean": 6,
+      "conversational": 6,
+      "academic_english": 5,
+      "business_english": 7,
+      "general_proficiency": 6
+    },
+    "domain_levels_rule_v1": {
+      "general": 4,
+      "academic": null,
+      "business": null,
+      "literature": null,
+      "news_media": null,
+      "science_tech": null,
+      "entertainment": 4,
+      "travel_culture": null
+    },
+    "skill_type": "single_word",
+    "skill_level_rule_v1": 3,
+    "vrl_calculated_at": "2026-08-21 13:21:34.226314+00",
+    "v_level": 6,
+    "track_levels": {
+      "conversational": 6,
+      "general_proficiency": 6
+    },
+    "domain_levels": {
+      "general": 2,
+      "science_tech": 2
+    },
+    "skill_level": 4,
+    "claude_reasoning": "B2 over-tagged 일상 다의어.",
+    "classified_by": "claude_code_opus_4_7",
+    "claude_classified_at": "2026-05-24 01:05:52.901734+00",
+    "audio_url": null,
+    "audio_url_uk": null,
+    "audio_url_us": null,
+    "image_url": null,
+    "mnemonic_ko": null,
+    "last_quality_audit_at": null,
+    "cefrj_wordlist_band": "B2",
+    "cefrj_domain_tags": [],
+    "base_word": null,
+    "spelling_variants": [],
+    "derivation_suffix": null,
+    "word_register": "standard",
+    "inflected_forms": [
+      "padded",
+      "padding",
+      "pads"
+    ],
+    "homophones": null,
+    "rhyme_key": "-æd",
+    "derived_forms": [
+      "padding"
+    ],
+    "related_terms": [
+      "structure",
+      "anatomical structure",
+      "complex body part",
+      "bodily structure",
+      "body structure",
+      "living quarters",
+      "quarters",
+      "platform",
+      "padding",
+      "cushioning"
+    ],
+    "field_provenance": {
+      "ipa": "cmudict-0.7b",
+      "antonyms": "none:d0830",
+      "synonyms": "wordnet-3.1",
+      "t6_homonym": "audited:d0830-t6",
+      "derived_forms": "wordnet-3.1",
+      "related_terms": "wordnet-3.1"
+    },
+    "example_ko": "그녀는 노트북이 빨리 과열되지 않도록 밑에 부드러운 패드를 깔았다.",
+    "archived": false,
+    "archived_reason": null,
+    "archived_at": null,
+    "variant_of": null
+  }
+]

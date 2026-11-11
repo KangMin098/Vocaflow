@@ -1,0 +1,178 @@
+[
+  {
+    "word": "limpet",
+    "meaning_ko": "삿갓조개; 끈질기게 매달리는 사람",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "A limpet gripped the rock so hard that we could not prise it off.",
+        "meaning": "삿갓조개 — 갈고리 모양으로 바위에 단단히 붙어 사는 원뿔형 조개",
+        "v_level": 10,
+        "example_ko": "삿갓조개가 바위를 어찌나 세게 붙들었는지 떼어낼 수 없었다."
+      },
+      {
+        "pos": "noun",
+        "example": "The little boy clung to his mother like a limpet all afternoon.",
+        "meaning": "비유적으로 끈질기게 들러붙어 떨어지지 않는 사람",
+        "v_level": 11,
+        "example_ko": "그 어린 아이는 오후 내내 엄마에게 껌딱지처럼 달라붙어 있었다."
+      }
+    ],
+    "pos": "noun",
+    "cefr_level": "C2",
+    "frequency_rank": 23174,
+    "example_en": "A small limpet clung tightly to the rock as waves broke over it.",
+    "synonyms": null,
+    "antonyms": null,
+    "source": "imported",
+    "verified": true,
+    "created_at": "2026-05-04 17:19:56.481374+00",
+    "updated_at": "2026-10-24 14:51:38.902572+00",
+    "ngsl_sfi": "33.89",
+    "list_tags": [
+      "ngsl_1.2"
+    ],
+    "ipa": "/ˈlɪmpɪt/",
+    "collocations": [
+      "common limpet",
+      "cling like a limpet",
+      "limpet shell"
+    ],
+    "register": null,
+    "korean_learner_note": "바위에서 안 떨어지는 습성 때문에 cling like a limpet 처럼 사람에게 비유로 쓰고, 선체에 붙이는 폭탄을 limpet mine 이라 한다.",
+    "frequency_sources": {
+      "ngsl_1.2": {
+        "sfi": 33.89,
+        "rank": 23174
+      },
+      "freq_external_a": {
+        "lemma_band": "15k",
+        "total_freq": 71,
+        "inflection_count": 2
+      }
+    },
+    "frequency_band": "top15k",
+    "lemma_band": "15k",
+    "inflections": {
+      "forms": [
+        {
+          "form": "limpet",
+          "freq": 45
+        },
+        {
+          "form": "limpets",
+          "freq": 26
+        }
+      ],
+      "source": "freq_external_a"
+    },
+    "senses": [
+      {
+        "pos": "noun",
+        "examples": [],
+        "register": "neutral",
+        "sense_en": null,
+        "sense_ko": "삿갓조개 — 갈고리 모양으로 바위에 단단히 붙어 사는 원뿔형 조개",
+        "sense_idx": 0
+      },
+      {
+        "pos": "noun",
+        "examples": [],
+        "register": "neutral",
+        "sense_en": null,
+        "sense_ko": "비유적으로 끈질기게 들러붙어 떨어지지 않는 사람",
+        "sense_idx": 1
+      }
+    ],
+    "primary_pos": "noun",
+    "pos_set": [
+      "noun"
+    ],
+    "ipa_uk": null,
+    "ipa_us": null,
+    "cefr_confidence": "0.95",
+    "v_level_rule_v1": 9,
+    "track_levels_rule_v1": {
+      "literary": null,
+      "csat_korean": 10,
+      "conversational": 10,
+      "academic_english": 9,
+      "business_english": 10,
+      "general_proficiency": 9
+    },
+    "domain_levels_rule_v1": {
+      "general": 5,
+      "academic": null,
+      "business": null,
+      "literature": null,
+      "news_media": null,
+      "science_tech": null,
+      "entertainment": null,
+      "travel_culture": null
+    },
+    "skill_type": "single_word",
+    "skill_level_rule_v1": 4,
+    "vrl_calculated_at": "2026-05-23 10:31:49.435901+00",
+    "v_level": 10,
+    "track_levels": {
+      "literary": 4,
+      "csat_korean": 0,
+      "conversational": 1,
+      "academic_english": 4,
+      "business_english": 2,
+      "general_proficiency": 2
+    },
+    "domain_levels": {
+      "general": 1,
+      "academic": 4,
+      "business": 2,
+      "literature": 4,
+      "news_media": 3,
+      "science_tech": 3,
+      "entertainment": 2,
+      "travel_culture": 1
+    },
+    "skill_level": 3,
+    "claude_reasoning": "L9 R8 Step3: C2 jargon/archaic (rank>15000 or null, no specialty tag) → V10 한국 사용 거의 X, archaic/희귀 lexicon",
+    "classified_by": "claude_code_opus_4_7",
+    "claude_classified_at": "2026-05-24 15:10:26.84439+00",
+    "audio_url": null,
+    "audio_url_uk": null,
+    "audio_url_us": null,
+    "image_url": null,
+    "mnemonic_ko": null,
+    "last_quality_audit_at": null,
+    "cefrj_wordlist_band": null,
+    "cefrj_domain_tags": [],
+    "base_word": null,
+    "spelling_variants": [],
+    "derivation_suffix": null,
+    "word_register": "standard",
+    "inflected_forms": [
+      "limpets"
+    ],
+    "homophones": null,
+    "rhyme_key": null,
+    "derived_forms": null,
+    "related_terms": [
+      "seasnail",
+      "common limpet",
+      "patella vulgata",
+      "keyhole limpet",
+      "fissurella apertura",
+      "diodora apertura",
+      "shellfish"
+    ],
+    "field_provenance": {
+      "ipa": "kaikki-unverified",
+      "synonyms": "cleared",
+      "derived_forms": "cleared",
+      "related_terms": "wordnet-3.1"
+    },
+    "example_ko": "파도가 부서지는 동안 작은 삿갓조개가 바위에 단단히 붙어 있었다.",
+    "archived": false,
+    "archived_reason": null,
+    "archived_at": null,
+    "variant_of": null
+  }
+]

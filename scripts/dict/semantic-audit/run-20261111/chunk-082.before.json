@@ -1,0 +1,414 @@
+[
+  {
+    "word": "ovation",
+    "meaning_ko": "기립박수, 큰 환호",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "The soprano received a standing ovation after her aria.",
+        "meaning": "기립박수·큰 환호 — 청중이 일어서서 보내는 열렬한 박수 (a standing ovation)",
+        "example_ko": "그 소프라노는 아리아를 마치고 기립박수를 받았다."
+      }
+    ],
+    "pos": "noun",
+    "cefr_level": "C2",
+    "frequency_rank": 11888,
+    "example_en": "The soprano received a standing ovation after her aria.",
+    "synonyms": [
+      "standing ovation"
+    ],
+    "antonyms": [
+      "jeering"
+    ],
+    "source": "imported",
+    "verified": true,
+    "created_at": "2026-05-04 17:19:56.16518+00",
+    "updated_at": "2026-10-24 14:52:15.473955+00",
+    "ngsl_sfi": "41.84",
+    "list_tags": [
+      "ngsl_1.2"
+    ],
+    "ipa": "/oʊvˈeɪʃən/",
+    "collocations": [
+      "standing ovation",
+      "thunderous ovation",
+      "receive an ovation"
+    ],
+    "register": null,
+    "korean_learner_note": "그냥 박수는 applause 이고 ovation 은 길게 이어지는 열광적 반응입니다. 일어서서 치면 a standing ovation 이라고 합니다.",
+    "frequency_sources": {
+      "ngsl_1.2": {
+        "sfi": 41.84,
+        "rank": 11888
+      },
+      "freq_external_a": {
+        "lemma_band": "9k",
+        "total_freq": 217,
+        "inflection_count": 2
+      }
+    },
+    "frequency_band": "top10k",
+    "lemma_band": "9k",
+    "inflections": {
+      "forms": [
+        {
+          "form": "ovation",
+          "freq": 191
+        },
+        {
+          "form": "ovations",
+          "freq": 26
+        }
+      ],
+      "source": "freq_external_a"
+    },
+    "senses": [
+      {
+        "pos": "noun",
+        "examples": [],
+        "register": "neutral",
+        "sense_en": null,
+        "sense_ko": "기립박수·큰 환호 — 청중이 일어서서 보내는 열렬한 박수 (a standing ovation)",
+        "sense_idx": 0
+      }
+    ],
+    "primary_pos": "noun",
+    "pos_set": [
+      "noun"
+    ],
+    "ipa_uk": null,
+    "ipa_us": null,
+    "cefr_confidence": "0.95",
+    "v_level_rule_v1": 9,
+    "track_levels_rule_v1": {
+      "literary": null,
+      "csat_korean": 10,
+      "conversational": 10,
+      "academic_english": 9,
+      "business_english": 10,
+      "general_proficiency": 9
+    },
+    "domain_levels_rule_v1": {
+      "general": 5,
+      "academic": null,
+      "business": null,
+      "literature": null,
+      "news_media": null,
+      "science_tech": null,
+      "entertainment": null,
+      "travel_culture": null
+    },
+    "skill_type": "single_word",
+    "skill_level_rule_v1": 4,
+    "vrl_calculated_at": "2026-05-23 10:31:49.435901+00",
+    "v_level": 9,
+    "track_levels": {
+      "literary": 3,
+      "csat_korean": 0,
+      "conversational": 2,
+      "academic_english": 5,
+      "business_english": 3,
+      "general_proficiency": 3
+    },
+    "domain_levels": {
+      "general": 2,
+      "academic": 5,
+      "business": 3,
+      "literature": 3,
+      "news_media": 3,
+      "science_tech": 4,
+      "entertainment": 2,
+      "travel_culture": 2
+    },
+    "skill_level": 3,
+    "claude_reasoning": "L9 R8 Step4: C2 mid-rank academic (NGSL coverage rank≤15000) → V9 대학원/전문",
+    "classified_by": "claude_code_opus_4_7",
+    "claude_classified_at": "2026-05-24 15:11:44.983879+00",
+    "audio_url": null,
+    "audio_url_uk": null,
+    "audio_url_us": null,
+    "image_url": null,
+    "mnemonic_ko": "ovation → ovāre(승리를 환호하다·exult)+tion → 우레 같은 환호 → 기립박수·큰 환호",
+    "last_quality_audit_at": null,
+    "cefrj_wordlist_band": null,
+    "cefrj_domain_tags": [],
+    "base_word": null,
+    "spelling_variants": [],
+    "derivation_suffix": null,
+    "word_register": "standard",
+    "inflected_forms": [
+      "ovations"
+    ],
+    "homophones": null,
+    "rhyme_key": "-eɪʃən",
+    "derived_forms": null,
+    "related_terms": [
+      "recognition",
+      "credit"
+    ],
+    "field_provenance": {
+      "ipa": "cmudict-0.7b",
+      "antonyms": "existing-denoised",
+      "synonyms": "wordnet-3.1",
+      "derived_forms": "cleared",
+      "related_terms": "wordnet-3.1"
+    },
+    "example_ko": "그 소프라노는 아리아를 마친 뒤 기립박수를 받았다.",
+    "archived": false,
+    "archived_reason": null,
+    "archived_at": null,
+    "variant_of": null
+  },
+  {
+    "word": "dunk",
+    "meaning_ko": "(음식을 음료에) 살짝 담갔다 먹다, 잠깐 적시다",
+    "meanings_ko": [
+      {
+        "pos": "verb",
+        "example": "I like to dunk my donut in my apple cider.",
+        "meaning": "(음식을 음료에) 살짝 담갔다 먹다, 잠깐 적시다",
+        "v_level": 6,
+        "example_ko": "나는 도넛을 사과 사이다에 살짝 적셔 먹는 걸 좋아한다."
+      },
+      {
+        "pos": "verb",
+        "example": "The center spun quickly and dunked the ball with authority.",
+        "meaning": "(농구) 덩크슛하다 — 림을 잡고 공을 위에서 내리꽂다",
+        "v_level": 6,
+        "example_ko": "센터는 재빨리 몸을 돌려 힘차게 덩크슛을 꽂았다."
+      },
+      {
+        "pos": "noun",
+        "example": "The point guard threaded a pass with pinpoint precision to the power forward for an easy dunk.",
+        "meaning": "(농구) 덩크슛",
+        "v_level": 6,
+        "example_ko": "포인트가드가 파워포워드에게 정확한 패스를 찔러 넣어 손쉬운 덩크슛을 만들어 주었다."
+      },
+      {
+        "pos": "verb",
+        "example": "Fans on social media dunked on him for that awful tweet.",
+        "meaning": "(비격식) 조롱하다, 면박 주다 (dunk on ~ SNS에서 ~를 깎아내리다)",
+        "v_level": 9,
+        "example_ko": "SNS 이용자들은 그 형편없는 트윗을 두고 그를 마구 조롱했다."
+      }
+    ],
+    "pos": "verb",
+    "cefr_level": "C2",
+    "frequency_rank": 11989,
+    "example_en": "He liked to dunk his biscuits in a cup of hot tea.",
+    "synonyms": [
+      "dunk shot",
+      "stuff shot",
+      "dip",
+      "souse",
+      "plunge",
+      "douse"
+    ],
+    "antonyms": null,
+    "source": "imported",
+    "verified": true,
+    "created_at": "2026-05-04 17:19:56.379937+00",
+    "updated_at": "2026-10-24 15:14:58.201187+00",
+    "ngsl_sfi": "41.23",
+    "list_tags": [
+      "ngsl_1.2"
+    ],
+    "ipa": "/dˈʌŋk/",
+    "collocations": [
+      "dunk in coffee",
+      "dunk a biscuit",
+      "slam dunk"
+    ],
+    "register": null,
+    "korean_learner_note": "농구의 덩크슛과 과자를 음료에 적시는 것 둘 다입니다. 영국에서 dunk a biscuit in tea 는 아주 흔한 일상 표현입니다.",
+    "frequency_sources": {
+      "ngsl_1.2": {
+        "sfi": 41.23,
+        "rank": 11989
+      },
+      "freq_external_a": {
+        "lemma_band": "11k",
+        "total_freq": 49,
+        "inflection_count": 4
+      }
+    },
+    "frequency_band": "top15k",
+    "lemma_band": "11k",
+    "inflections": {
+      "forms": [
+        {
+          "form": "dunk",
+          "freq": 22
+        },
+        {
+          "form": "dunked",
+          "freq": 18
+        },
+        {
+          "form": "dunking",
+          "freq": 7
+        },
+        {
+          "form": "dunks",
+          "freq": 2
+        }
+      ],
+      "source": "freq_external_a"
+    },
+    "senses": [
+      {
+        "pos": "verb",
+        "v_level": 6,
+        "examples": [
+          "I like to dunk my donut in my apple cider."
+        ],
+        "register": "neutral",
+        "sense_en": null,
+        "sense_ko": "(음식을 음료에) 살짝 담갔다 먹다, 잠깐 적시다",
+        "sense_idx": 0,
+        "examples_ko": [
+          "나는 도넛을 사과 주스에 살짝 적셔 먹는 것을 좋아한다."
+        ]
+      },
+      {
+        "pos": "verb",
+        "v_level": 6,
+        "examples": [
+          "The center spun quickly and dunked the ball with authority."
+        ],
+        "register": "neutral",
+        "sense_en": null,
+        "sense_ko": "(농구) 덩크슛하다 — 림을 잡고 공을 위에서 내리꽂다",
+        "sense_idx": 1,
+        "examples_ko": [
+          "센터가 재빨리 돌아서 힘 있게 덩크슛을 꽂았다."
+        ]
+      },
+      {
+        "pos": "noun",
+        "v_level": 6,
+        "examples": [
+          "The point guard threaded a pass with pinpoint precision to the power forward for an easy dunk."
+        ],
+        "register": "neutral",
+        "sense_en": null,
+        "sense_ko": "(농구) 덩크슛",
+        "sense_idx": 2,
+        "examples_ko": [
+          "포인트 가드가 파워 포워드에게 정확한 패스를 찔러 넣어 손쉬운 덩크슛을 만들었다."
+        ]
+      },
+      {
+        "pos": "verb",
+        "v_level": 9,
+        "examples": [],
+        "register": "neutral",
+        "sense_en": null,
+        "sense_ko": "(비격식) 조롱하다, 면박 주다 (dunk on ~ SNS에서 ~를 깎아내리다)",
+        "sense_idx": 3
+      }
+    ],
+    "primary_pos": "verb",
+    "pos_set": [
+      "noun",
+      "verb"
+    ],
+    "ipa_uk": null,
+    "ipa_us": null,
+    "cefr_confidence": "0.95",
+    "v_level_rule_v1": 9,
+    "track_levels_rule_v1": {
+      "literary": null,
+      "csat_korean": 10,
+      "conversational": 10,
+      "academic_english": 9,
+      "business_english": 10,
+      "general_proficiency": 9
+    },
+    "domain_levels_rule_v1": {
+      "general": 5,
+      "academic": null,
+      "business": null,
+      "literature": null,
+      "news_media": null,
+      "science_tech": null,
+      "entertainment": null,
+      "travel_culture": null
+    },
+    "skill_type": "single_word",
+    "skill_level_rule_v1": 4,
+    "vrl_calculated_at": "2026-05-23 10:31:49.435901+00",
+    "v_level": 9,
+    "track_levels": {
+      "literary": 3,
+      "csat_korean": 0,
+      "conversational": 2,
+      "academic_english": 5,
+      "business_english": 3,
+      "general_proficiency": 3
+    },
+    "domain_levels": {
+      "general": 2,
+      "academic": 5,
+      "business": 3,
+      "literature": 3,
+      "news_media": 3,
+      "science_tech": 4,
+      "entertainment": 2,
+      "travel_culture": 2
+    },
+    "skill_level": 3,
+    "claude_reasoning": "L9 R8 Step4: C2 mid-rank academic (NGSL coverage rank≤15000) → V9 대학원/전문",
+    "classified_by": "claude_code_opus_4_7",
+    "claude_classified_at": "2026-05-24 15:11:44.983879+00",
+    "audio_url": null,
+    "audio_url_uk": null,
+    "audio_url_us": null,
+    "image_url": null,
+    "mnemonic_ko": null,
+    "last_quality_audit_at": null,
+    "cefrj_wordlist_band": null,
+    "cefrj_domain_tags": [],
+    "base_word": null,
+    "spelling_variants": [],
+    "derivation_suffix": null,
+    "word_register": "standard",
+    "inflected_forms": [
+      "dunked",
+      "dunking",
+      "dunks"
+    ],
+    "homophones": [
+      "dunc"
+    ],
+    "rhyme_key": "-əŋk",
+    "derived_forms": [
+      "dunkard"
+    ],
+    "related_terms": [
+      "basketball shot",
+      "slam dunk",
+      "immerse",
+      "plunge",
+      "sop",
+      "dip",
+      "douse",
+      "duck",
+      "dabble",
+      "shoot"
+    ],
+    "field_provenance": {
+      "ipa": "cmudict-0.7b",
+      "synonyms": "wordnet-3.1",
+      "rhyme_key": "cmudict-0.7b",
+      "homophones": "cmudict-0.7b",
+      "derived_forms": "wordnet-3.1",
+      "related_terms": "wordnet-3.1"
+    },
+    "example_ko": "그는 비스킷을 뜨거운 차에 살짝 적셔 먹는 것을 좋아했다.",
+    "archived": false,
+    "archived_reason": null,
+    "archived_at": null,
+    "variant_of": null
+  }
+]

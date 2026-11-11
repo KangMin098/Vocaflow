@@ -1,0 +1,402 @@
+[
+  {
+    "word": "burger",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "penis",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "postulate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "jockey",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "buckle",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cloudy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "inconsistency",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "clothe",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "infamous",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "newborn",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pod",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unfinished",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "amp",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "mathematician",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bandage",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "chronological",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "turbulent",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "antiquity",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "symphony",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "allude",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ambience",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "amino",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "anaemia",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "anal",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "anonymity",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "apologetic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "appease",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "archetype",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ark",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "assay",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "astronomical",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "atlas",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "attest",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "autograph",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "avail",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "baptise",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "basque",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bereave",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bilingual",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "biotechnology",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "blah",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bloke",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bulldoze",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "burgeon",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "calibrate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "carcinoma",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cardiovascular",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "carp",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cavalier",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "char",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "clockwise",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "clot",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "clout",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "coexist",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cohesive",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "commando",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "compulsion",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "concoct",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "conscript",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "contraception",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "contrive",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "convulse",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cosmology",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "covet",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "craze",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "curt",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "customise",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "daze",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "deceptive",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "decipher",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "decode",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "decompose",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "deconstruct",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "deflate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "delineate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "deodorize",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "detract",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "devoid",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "devolve",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dispel",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dissipate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "distal",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dogged",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dominion",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dysfunction",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ecumenical",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "eject",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "emancipate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "embellish",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "enclave",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "encroach",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "encyclopedia",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "endear",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "engender",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "envoy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "errand",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "erroneous",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "espouse",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "estrange",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ethic",
+    "verdict": "no_obvious_issue"
+  }
+]

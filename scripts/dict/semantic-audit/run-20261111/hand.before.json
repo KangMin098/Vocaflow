@@ -1,0 +1,269 @@
+{
+  "word": "hand",
+  "meaning_ko": "손; 도움; 일손; 시계 바늘; 카드 패",
+  "meanings_ko": [
+    {
+      "pos": "noun",
+      "example": "Her hands are really strong.",
+      "meaning": "손 — 인체의 양 끝 관절 부위",
+      "v_level": 1,
+      "example_ko": "그녀의 손은 정말 힘이 세다."
+    },
+    {
+      "pos": "noun",
+      "example": "Bob gave Alice a hand to move the furniture.",
+      "meaning": "도움, 거듦 (give somebody a hand)",
+      "v_level": 2,
+      "example_ko": "밥은 앨리스가 가구를 옮기는 것을 거들어 주었다."
+    },
+    {
+      "pos": "noun",
+      "example": "Large farms need many farm hands.",
+      "meaning": "일손, 노동자 (farm hand 농장 일꾼)",
+      "v_level": 3,
+      "example_ko": "큰 농장에는 많은 농장 일꾼이 필요하다."
+    },
+    {
+      "pos": "noun",
+      "example": "The hour hand of the old clock had stopped at noon.",
+      "meaning": "시계 바늘 (the hour hand 시침)",
+      "v_level": 3,
+      "example_ko": "낡은 시계의 시침이 정오에 멈춰 있었다."
+    },
+    {
+      "pos": "noun",
+      "example": "She was dealt a strong hand and won the poker game.",
+      "meaning": "카드 게임에서 한 사람이 든 패",
+      "v_level": 4,
+      "example_ko": "그녀는 좋은 패를 받아 그 포커 판에서 이겼다."
+    }
+  ],
+  "pos": "noun",
+  "cefr_level": "A1",
+  "frequency_rank": 198,
+  "example_en": "Wash your hands before eating.",
+  "synonyms": [
+    "helping hand",
+    "manus",
+    "mitt",
+    "paw",
+    "handwriting",
+    "script",
+    "deal",
+    "bridge player",
+    "hired hand",
+    "hired man"
+  ],
+  "antonyms": null,
+  "source": "imported",
+  "verified": true,
+  "created_at": "2026-05-04 17:19:54.717209+00",
+  "updated_at": "2026-10-24 14:51:00.964295+00",
+  "ngsl_sfi": "66.97",
+  "list_tags": [
+    "ngsl_1.2",
+    "ndl_1.1",
+    "ngsl_gr_1.0",
+    "ngsl_spoken_1.2",
+    "kcurr2022_1",
+    "kice-csat-13y",
+    "kice-csat-core-4y"
+  ],
+  "ipa": "/hˈænd/",
+  "collocations": [
+    "shake hands",
+    "hand in hand",
+    "give a hand",
+    "on the other hand"
+  ],
+  "register": "neutral",
+  "korean_learner_note": "'on the other hand'(반면에), 'give someone a hand'(도와주다) 등 관용 표현이 매우 많다.",
+  "frequency_sources": {
+    "ngsl_1.2": {
+      "sfi": 66.97,
+      "rank": 198
+    },
+    "freq_external_a": {
+      "lemma_band": "1k",
+      "total_freq": 62261,
+      "inflection_count": 10
+    }
+  },
+  "frequency_band": "top1k",
+  "lemma_band": "1k",
+  "inflections": {
+    "forms": [
+      {
+        "form": "hand",
+        "freq": 37260
+      },
+      {
+        "form": "handed",
+        "freq": 4304
+      },
+      {
+        "form": "handedly",
+        "freq": 94
+      },
+      {
+        "form": "handedness",
+        "freq": 102
+      },
+      {
+        "form": "hander",
+        "freq": 108
+      },
+      {
+        "form": "handers",
+        "freq": 174
+      },
+      {
+        "form": "handful",
+        "freq": 1354
+      },
+      {
+        "form": "handfuls",
+        "freq": 89
+      },
+      {
+        "form": "handing",
+        "freq": 755
+      },
+      {
+        "form": "hands",
+        "freq": 18021
+      }
+    ],
+    "source": "freq_external_a"
+  },
+  "senses": [
+    {
+      "pos": "noun",
+      "examples": [],
+      "register": "neutral",
+      "sense_en": null,
+      "sense_ko": "손 — 인체의 양 끝 관절 부위",
+      "sense_idx": 0
+    },
+    {
+      "pos": "noun",
+      "examples": [],
+      "register": "neutral",
+      "sense_en": null,
+      "sense_ko": "도움, 거듦 (give somebody a hand)",
+      "sense_idx": 1
+    },
+    {
+      "pos": "noun",
+      "examples": [],
+      "register": "neutral",
+      "sense_en": null,
+      "sense_ko": "일손, 노동자 (farm hand 농장 일꾼)",
+      "sense_idx": 2
+    },
+    {
+      "pos": "noun",
+      "examples": [],
+      "register": "neutral",
+      "sense_en": null,
+      "sense_ko": "시계 바늘 (the hour hand 시침)",
+      "sense_idx": 3
+    },
+    {
+      "pos": "noun",
+      "examples": [],
+      "register": "neutral",
+      "sense_en": null,
+      "sense_ko": "카드 게임에서 한 사람이 든 패",
+      "sense_idx": 4
+    }
+  ],
+  "primary_pos": "noun",
+  "pos_set": [
+    "noun"
+  ],
+  "ipa_uk": null,
+  "ipa_us": null,
+  "cefr_confidence": "0.95",
+  "v_level_rule_v1": 4,
+  "track_levels_rule_v1": {
+    "literary": 2,
+    "csat_korean": 9,
+    "conversational": 2,
+    "academic_english": 8,
+    "business_english": 3,
+    "general_proficiency": 2
+  },
+  "domain_levels_rule_v1": {
+    "general": 2,
+    "academic": null,
+    "business": null,
+    "literature": 2,
+    "news_media": null,
+    "science_tech": null,
+    "entertainment": null,
+    "travel_culture": null
+  },
+  "skill_type": "polysemy",
+  "skill_level_rule_v1": 2,
+  "vrl_calculated_at": "2026-05-23 10:31:49.435901+00",
+  "v_level": 1,
+  "track_levels": {},
+  "domain_levels": {},
+  "skill_level": null,
+  "claude_reasoning": "Round 7 L4 Batch 1 (freq 28-852, n=200). Strict V1 = cefr A1-A2 only. V2 = A2 neutral + cefr B1 basic core forms. V3 = A2-B1 transition + cefr B1 derived (-ing/-ed/-er). V4 = cefr B1 domain (UK sports, tech, business plural, rare adj).",
+  "classified_by": "claude_code_opus_4_7",
+  "claude_classified_at": "2026-05-24 13:39:40.626791+00",
+  "audio_url": null,
+  "audio_url_uk": null,
+  "audio_url_us": null,
+  "image_url": null,
+  "mnemonic_ko": "hand(잡는 부분) → 손에 쥔 카드 묶음 → 손·카드 패",
+  "last_quality_audit_at": null,
+  "cefrj_wordlist_band": "A1",
+  "cefrj_domain_tags": [
+    "Health and body care"
+  ],
+  "base_word": null,
+  "spelling_variants": [],
+  "derivation_suffix": null,
+  "word_register": "standard",
+  "inflected_forms": [
+    "handed",
+    "handing",
+    "hands"
+  ],
+  "homophones": null,
+  "rhyme_key": "-ænd",
+  "derived_forms": [
+    "handedly",
+    "handedness",
+    "handful",
+    "handy"
+  ],
+  "related_terms": [
+    "aid",
+    "assist",
+    "assistance",
+    "help",
+    "forepaw",
+    "pointer",
+    "hour hand",
+    "little hand",
+    "minute hand",
+    "big hand"
+  ],
+  "field_provenance": {
+    "ipa": "cmudict-0.7b",
+    "antonyms": "none:d0830",
+    "synonyms": "wordnet-3.1",
+    "cefr_level": "cefrj-wordlist-1.6",
+    "t6_homonym": "audited:d0830-t6",
+    "related_terms": "wordnet-3.1"
+  },
+  "example_ko": "먹기 전에 손을 씻어라.",
+  "archived": false,
+  "archived_reason": null,
+  "archived_at": null,
+  "variant_of": null
+}

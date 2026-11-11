@@ -1,0 +1,405 @@
+[
+  {
+    "word": "flash",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "friendship",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "profession",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "equation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "assign",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "inflation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "historic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "injure",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "injured",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "remote",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "therapy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "orange",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "accuse",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "altogether",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "amuse",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bind",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "burst",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "capable",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "complicate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "delight",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "entertain",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "expose",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fetch",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "forth",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "frankly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "heap",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "insist",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "instruct",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "intent",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "licence",
+    "verdict": "hold",
+    "why": "명사 면허증 뜻은 정상이나 영국 철자 licence를 동사로도 기록했다. 현대 표준의 동사 license와 구식·변이 허용 범위를 원본·사전으로 확인할 필요가 있다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "lone",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "occur",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "presume",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "recall",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "rely",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "shove",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "slave",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "stiff",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "suck",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "twist",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "wed",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "wicked",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "yell",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "personnel",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "disagree",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "throat",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tackle",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "expenditure",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "joy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pregnant",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "reliable",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "gear",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "geared",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "gearing",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "click",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "senator",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "poet",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fortune",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "leisure",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ceremony",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pile",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pig",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "scholar",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "psychological",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "stake",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "creature",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "partnership",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "clause",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "penalty",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "chamber",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fancy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "poetry",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "chat",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "evolve",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sake",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "shelf",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "boost",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tail",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "possession",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "abortion",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "linguistic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "curious",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "boom",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tale",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "democratic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "equity",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "maintenance",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "consequently",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "jazz",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pot",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "potted",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cow",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cowed",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "strengthen",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fold",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bin",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "induce",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pretend",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "diversity",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pride",
+    "verdict": "no_obvious_issue"
+  }
+]

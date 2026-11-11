@@ -1,0 +1,463 @@
+[
+  {
+    "word": "booking",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "family",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "let",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "again",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "kind",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "keep",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hear",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "system",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "question",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "questioning",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "always",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "big",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "set",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "setting",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "small",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "study",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "follow",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "run",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "turn",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bring",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "early",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hand",
+    "verdict": "fix",
+    "why": "손은 팔 끝의 신체 부위이지 인체의 양 끝 관절 부위가 아니다.",
+    "changes": [
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "meaning"
+        ],
+        "from": "손 — 인체의 양 끝 관절 부위",
+        "to": "손 — 팔 끝에 있으며 손가락과 엄지로 물건을 잡거나 만지는 신체 부위"
+      },
+      {
+        "column": "senses",
+        "path": [
+          "0",
+          "sense_ko"
+        ],
+        "from": "손 — 인체의 양 끝 관절 부위",
+        "to": "손 — 팔 끝에 있으며 손가락과 엄지로 물건을 잡거나 만지는 신체 부위"
+      }
+    ],
+    "sources": [
+      "https://dictionary.cambridge.org/dictionary/english/hand"
+    ]
+  },
+  {
+    "word": "state",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "move",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "money",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fact",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "area",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "provide",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "name",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "reading",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "friend",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "month",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "business",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "open",
+    "verdict": "fix",
+    "why": "시간대 evening 앞의 정관사가 빠져 in evening이 된 비문을 in the evening으로 수정한다.",
+    "changes": [
+      {
+        "column": "example_en",
+        "path": [],
+        "from": "The shop is open every day from nine until eight in evening.",
+        "to": "The shop is open every day from nine until eight in the evening."
+      }
+    ],
+    "sources": [
+      "https://dictionary.cambridge.org/grammar/british-grammar/in-on-and-at-time"
+    ]
+  },
+  {
+    "word": "order",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "government",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "word",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "issue",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "market",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "marketing",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pay",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "build",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hold",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "service",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "servicing",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "believe",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sec",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "second",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "love",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "loving",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "increase",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "increased",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "job",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "four",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "plan",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "result",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "away",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "happen",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "offer",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "young",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "close",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "program",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "programme",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "programming",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "lead",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "leaded",
+    "verdict": "fix",
+    "why": "유연 휘발유의 납 첨가제를 사염화납으로 특정한 것은 잘못이다. 사전의 납 함유 정의로 최소 수정한다.",
+    "changes": [
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "meaning"
+        ],
+        "from": "휘발유에 사염화납이 첨가된 — 환경·건강 문제로 대부분 국가에서 사용 금지",
+        "to": "(휘발유·연료에) 납이 첨가된"
+      },
+      {
+        "column": "senses",
+        "path": [
+          "0",
+          "sense_ko"
+        ],
+        "from": "휘발유에 사염화납이 첨가된 — 환경·건강 문제로 대부분 국가에서 사용 금지",
+        "to": "(휘발유·연료에) 납이 첨가된"
+      }
+    ],
+    "sources": [
+      "https://dictionary.cambridge.org/dictionary/english/leaded",
+      "https://www.dictionary.com/browse/leaded"
+    ]
+  },
+  {
+    "word": "buy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "understand",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "far",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "today",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hour",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "student",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "face",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "facing",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hope",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "idea",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cost",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "room",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "reason",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "reasoning",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "form",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "spend",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "head",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "car",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "learn",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "learning",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "level",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "person",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "experience",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "experienced",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bad",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "city",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "night",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "able",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "support",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "supporting",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "line",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "lining",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "present",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "side",
+    "verdict": "no_obvious_issue"
+  }
+]

@@ -1,0 +1,188 @@
+[
+  {
+    "word": "republic",
+    "meaning_ko": "공화국",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "France has been a republic since the revolution of 1789.",
+        "meaning": "공화국, 공화 정부",
+        "example_ko": "프랑스는 1789년 혁명 이후 줄곧 공화국이었다."
+      }
+    ],
+    "pos": "noun",
+    "cefr_level": "B1",
+    "frequency_rank": 3736,
+    "example_en": "France has been a republic since the revolution of 1789.",
+    "synonyms": [
+      "democracy",
+      "commonwealth"
+    ],
+    "antonyms": [
+      "monarchy",
+      "dictatorship"
+    ],
+    "source": "imported",
+    "verified": true,
+    "created_at": "2026-05-04 17:19:56.308021+00",
+    "updated_at": "2026-10-24 14:52:57.274757+00",
+    "ngsl_sfi": "51.27",
+    "list_tags": [
+      "ngsl_1.2",
+      "nawl_1.2",
+      "ngsl_gr_1.0",
+      "bsl_1.20",
+      "kcurr2022_0"
+    ],
+    "ipa": "/ɹipˈʌblək/",
+    "collocations": [
+      "democratic republic",
+      "banana republic",
+      "republic of"
+    ],
+    "register": null,
+    "korean_learner_note": "왕이 없는 정체가 republic, 국민이 결정권을 갖는 방식이 democracy 라 서로 다른 축이다. 왕이 있는 민주국가(영국)도 있다.",
+    "frequency_sources": {
+      "ngsl_1.2": {
+        "sfi": 51.27,
+        "rank": 3736
+      },
+      "freq_external_a": {
+        "lemma_band": "3k",
+        "total_freq": 8182,
+        "inflection_count": 5
+      }
+    },
+    "frequency_band": "top3k",
+    "lemma_band": "3k",
+    "inflections": {
+      "forms": [
+        {
+          "form": "republic",
+          "freq": 4257
+        },
+        {
+          "form": "republican",
+          "freq": 1869
+        },
+        {
+          "form": "republicanism",
+          "freq": 73
+        },
+        {
+          "form": "republicans",
+          "freq": 527
+        },
+        {
+          "form": "republics",
+          "freq": 1456
+        }
+      ],
+      "source": "freq_external_a"
+    },
+    "senses": [
+      {
+        "pos": "noun",
+        "examples": [],
+        "register": "neutral",
+        "sense_en": null,
+        "sense_ko": "공화국, 공화 정부",
+        "sense_idx": 0
+      }
+    ],
+    "primary_pos": "noun",
+    "pos_set": [
+      "noun"
+    ],
+    "ipa_uk": null,
+    "ipa_us": null,
+    "cefr_confidence": "0.95",
+    "v_level_rule_v1": 8,
+    "track_levels_rule_v1": {
+      "literary": 6,
+      "csat_korean": 10,
+      "conversational": 9,
+      "academic_english": 6,
+      "business_english": 9,
+      "general_proficiency": 8
+    },
+    "domain_levels_rule_v1": {
+      "general": 5,
+      "academic": 3,
+      "business": 4,
+      "literature": 4,
+      "news_media": null,
+      "science_tech": null,
+      "entertainment": null,
+      "travel_culture": null
+    },
+    "skill_type": "single_word",
+    "skill_level_rule_v1": 4,
+    "vrl_calculated_at": "2026-05-23 10:31:49.435901+00",
+    "v_level": 7,
+    "track_levels": {
+      "literary": 7,
+      "csat_korean": 7,
+      "conversational": 7,
+      "academic_english": 8,
+      "business_english": 5,
+      "general_proficiency": 7
+    },
+    "domain_levels": {
+      "general": 3,
+      "academic": 4,
+      "business": 3,
+      "literature": 3,
+      "news_media": 5,
+      "science_tech": 1,
+      "entertainment": 1,
+      "travel_culture": 3
+    },
+    "skill_level": 3,
+    "claude_reasoning": "정치 NGSL",
+    "classified_by": "claude_code_opus_4_7",
+    "claude_classified_at": "2026-05-24 11:53:26.214382+00",
+    "audio_url": null,
+    "audio_url_uk": null,
+    "audio_url_us": null,
+    "image_url": null,
+    "mnemonic_ko": "res(것·thing)+publica(공공의) → 국민 모두의 '공공의 것' → 공화국",
+    "last_quality_audit_at": null,
+    "cefrj_wordlist_band": "B1",
+    "cefrj_domain_tags": [
+      "Nationalities and countries"
+    ],
+    "base_word": null,
+    "spelling_variants": [],
+    "derivation_suffix": null,
+    "word_register": "standard",
+    "inflected_forms": [
+      "republics"
+    ],
+    "homophones": null,
+    "rhyme_key": "-əblək",
+    "derived_forms": [
+      "republicanism"
+    ],
+    "related_terms": [
+      "political system",
+      "form of government",
+      "weimar republic",
+      "parliamentary democracy",
+      "roman republic"
+    ],
+    "field_provenance": {
+      "ipa": "cmudict-0.7b",
+      "rhyme_key": "cmudict-0.7b",
+      "cefr_level": "cefrj-wordlist-1.6",
+      "t6_homonym": "audited:d0830-t6",
+      "derived_forms": "base-word-inverse",
+      "related_terms": "wordnet-3.1"
+    },
+    "example_ko": "프랑스는 1789년 혁명 이후 공화국이었다.",
+    "archived": false,
+    "archived_reason": null,
+    "archived_at": null,
+    "variant_of": null
+  }
+]

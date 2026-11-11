@@ -1,0 +1,403 @@
+[
+  {
+    "word": "patterned",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "application",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hot",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unclear",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bill",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "billing",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "search",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "separate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "separated",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "career",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "anyway",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "speech",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dog",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "officer",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "oil",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dress",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dressed",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dressing",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "profit",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "guess",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fun",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "protect",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "resource",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "science",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "disease",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "diseased",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "balance",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "balanced",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "damage",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "author",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "authoring",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "basic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "encourage",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hair",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "male",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "operate",
+    "verdict": "hold",
+    "why": "top은 작동하다이지만 예문은 기계를 조작·작동시키는 타동사 용법이다. 상세뜻 운영하다가 있어 단어 전체 오류로 확정하지 않고 해당 top 번역 범위를 검토한다."
+  },
+  {
+    "word": "reflect",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "exercise",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "restaurant",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "income",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "property",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dark",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "imagine",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "earn",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "earnings",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "daughter",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "post",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "newspaper",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "defining",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "conclusion",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "clock",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "weekend",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "perform",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "professional",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "debate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "memory",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "green",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "song",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "object",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "maintain",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "credit",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ring",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "discover",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dead",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "afternoon",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "prefer",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "possibility",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "direction",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "variety",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "daily",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "clothes",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "screen",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "track",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dance",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "female",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "original",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sister",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "rock",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dream",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "university",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "easily",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "agency",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dollar",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "garden",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "gardening",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fix",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fixed",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cross",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "distribution",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "candidate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "weight",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "weighting",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "legal",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "proposal",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pound",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "magazine",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "shape",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "shaped",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sea",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "immediately",
+    "verdict": "no_obvious_issue"
+  }
+]

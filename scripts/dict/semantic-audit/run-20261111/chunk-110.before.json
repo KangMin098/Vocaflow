@@ -1,0 +1,122 @@
+[
+  {
+    "word": "if i were you",
+    "meaning_ko": "내가 너라면",
+    "meanings_ko": [
+      {
+        "pos": "idiom",
+        "example": "If I were you, I would take the earlier train.",
+        "meaning": "내가 너라면, 내 입장이라면",
+        "example_ko": "내가 너라면 더 이른 기차를 타겠다."
+      }
+    ],
+    "pos": "idiom",
+    "cefr_level": "B1",
+    "frequency_rank": null,
+    "example_en": "If I were you, I would take the earlier train.",
+    "synonyms": [
+      "in your place",
+      "were I you"
+    ],
+    "antonyms": null,
+    "source": "imported",
+    "verified": false,
+    "created_at": "2026-05-04 17:19:55.097656+00",
+    "updated_at": "2026-10-24 14:51:12.870541+00",
+    "ngsl_sfi": null,
+    "list_tags": [],
+    "ipa": "/ˈɪf aɪ wˈɝ jˈu/",
+    "collocations": [],
+    "register": null,
+    "korean_learner_note": "가정법이라 was 가 아니라 were 를 씁니다. 뒤에는 would 가 따라옵니다 — I would take…",
+    "frequency_sources": {},
+    "frequency_band": "phrase",
+    "lemma_band": null,
+    "inflections": {},
+    "senses": [
+      {
+        "pos": "idiom",
+        "examples": [],
+        "register": "neutral",
+        "sense_en": null,
+        "sense_ko": "내가 너라면, 내 입장이라면",
+        "sense_idx": 0
+      }
+    ],
+    "primary_pos": "idiom",
+    "pos_set": [
+      "idiom"
+    ],
+    "ipa_uk": null,
+    "ipa_us": null,
+    "cefr_confidence": "0.75",
+    "v_level_rule_v1": 5,
+    "track_levels_rule_v1": {
+      "literary": null,
+      "csat_korean": 10,
+      "conversational": 6,
+      "academic_english": 8,
+      "business_english": 5,
+      "general_proficiency": 5
+    },
+    "domain_levels_rule_v1": {
+      "general": null,
+      "academic": null,
+      "business": null,
+      "literature": null,
+      "news_media": null,
+      "science_tech": null,
+      "entertainment": null,
+      "travel_culture": null
+    },
+    "skill_type": "idiom",
+    "skill_level_rule_v1": 2,
+    "vrl_calculated_at": "2026-05-23 10:31:49.435901+00",
+    "v_level": 5,
+    "track_levels": {
+      "literary": 5,
+      "csat_korean": 4,
+      "conversational": 8,
+      "academic_english": 3,
+      "business_english": 4,
+      "general_proficiency": 7
+    },
+    "domain_levels": {
+      "general": 5,
+      "academic": 2,
+      "business": 3,
+      "literature": 4,
+      "news_media": 2,
+      "science_tech": 1,
+      "entertainment": 2,
+      "travel_culture": 1
+    },
+    "skill_level": 4,
+    "claude_reasoning": "subjunctive idiom; conditional",
+    "classified_by": "claude_code_opus_4_7",
+    "claude_classified_at": "2026-05-24 01:59:21.6257+00",
+    "audio_url": null,
+    "audio_url_uk": null,
+    "audio_url_us": null,
+    "image_url": null,
+    "mnemonic_ko": null,
+    "last_quality_audit_at": null,
+    "cefrj_wordlist_band": null,
+    "cefrj_domain_tags": [],
+    "base_word": null,
+    "spelling_variants": [],
+    "derivation_suffix": null,
+    "word_register": "standard",
+    "inflected_forms": null,
+    "homophones": null,
+    "rhyme_key": null,
+    "derived_forms": null,
+    "related_terms": null,
+    "field_provenance": {},
+    "example_ko": "내가 너라면 더 이른 기차를 타겠다.",
+    "archived": false,
+    "archived_reason": null,
+    "archived_at": null,
+    "variant_of": null
+  }
+]

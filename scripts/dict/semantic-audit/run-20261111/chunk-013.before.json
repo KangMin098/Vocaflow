@@ -1,0 +1,228 @@
+[
+  {
+    "word": "corporate",
+    "meaning_ko": "기업의",
+    "meanings_ko": [
+      {
+        "pos": "adjective",
+        "example": "The corporate logo appears on every product they sell.",
+        "meaning": "기업의",
+        "v_level": 5,
+        "example_ko": "그 기업의 로고는 그들이 파는 모든 제품에 찍혀 있다."
+      },
+      {
+        "pos": "adjective",
+        "example": "A company has a corporate identity separate from its owners.",
+        "meaning": "법인의",
+        "v_level": 6,
+        "example_ko": "회사는 소유주와 분리된 법인으로서의 인격을 지닌다."
+      },
+      {
+        "pos": "adjective",
+        "example": "The failure was a corporate one, not the fault of one person.",
+        "meaning": "공동의, 집단의",
+        "v_level": 7,
+        "example_ko": "그 실패는 한 사람의 잘못이 아니라 집단 전체의 것이었다."
+      }
+    ],
+    "pos": "adjective",
+    "cefr_level": "B2",
+    "frequency_rank": 1465,
+    "example_en": "The new corporate policy requires all employees to work in office.",
+    "synonyms": [
+      "bodied",
+      "corporal",
+      "embodied",
+      "incarnate",
+      "incorporated",
+      "collective"
+    ],
+    "antonyms": [
+      "individual",
+      "personal"
+    ],
+    "source": "imported",
+    "verified": true,
+    "created_at": "2026-05-04 17:19:54.460218+00",
+    "updated_at": "2026-09-01 05:07:34.242777+00",
+    "ngsl_sfi": "57.53",
+    "list_tags": [
+      "ngsl_1.2",
+      "ngsl_gr_1.0",
+      "csat-prep-core-2k",
+      "kcurr2022_0",
+      "kice-csat-13y"
+    ],
+    "ipa": "/kˈɔɹpɚət/",
+    "collocations": [
+      "corporate culture",
+      "corporate ladder",
+      "corporate tax"
+    ],
+    "register": null,
+    "korean_learner_note": "cooperate(협력하다)와 철자가 비슷하지만 다른 단어다. 기업 하나는 a corporation 이고 corporate 는 형용사로만 쓴다.",
+    "frequency_sources": {
+      "ngsl_1.2": {
+        "sfi": 57.53,
+        "rank": 1465
+      },
+      "freq_external_a": {
+        "lemma_band": "3k",
+        "total_freq": 14853,
+        "inflection_count": 9
+      }
+    },
+    "frequency_band": "top3k",
+    "lemma_band": "3k",
+    "inflections": {
+      "forms": [
+        {
+          "form": "corporate",
+          "freq": 4632
+        },
+        {
+          "form": "corp",
+          "freq": 5287
+        },
+        {
+          "form": "corporately",
+          "freq": 26
+        },
+        {
+          "form": "corporates",
+          "freq": 39
+        },
+        {
+          "form": "corporation",
+          "freq": 3518
+        },
+        {
+          "form": "corporations",
+          "freq": 1015
+        },
+        {
+          "form": "corporatism",
+          "freq": 159
+        },
+        {
+          "form": "corporatist",
+          "freq": 171
+        },
+        {
+          "form": "corporatists",
+          "freq": 6
+        }
+      ],
+      "source": "freq_external_a"
+    },
+    "senses": [
+      {
+        "pos": "adjective",
+        "v_level": 5,
+        "examples": [],
+        "register": "neutral",
+        "sense_en": null,
+        "sense_ko": "기업의",
+        "sense_idx": 0
+      },
+      {
+        "pos": "adjective",
+        "v_level": 6,
+        "examples": [],
+        "register": "neutral",
+        "sense_en": null,
+        "sense_ko": "법인의",
+        "sense_idx": 1
+      },
+      {
+        "pos": "adjective",
+        "v_level": 7,
+        "examples": [],
+        "register": "neutral",
+        "sense_en": null,
+        "sense_ko": "공동의, 집단의",
+        "sense_idx": 2
+      }
+    ],
+    "primary_pos": "adjective",
+    "pos_set": [
+      "adjective"
+    ],
+    "ipa_uk": null,
+    "ipa_us": null,
+    "cefr_confidence": "0.95",
+    "v_level_rule_v1": 6,
+    "track_levels_rule_v1": {
+      "literary": null,
+      "csat_korean": 5,
+      "conversational": 5,
+      "academic_english": 8,
+      "business_english": 5,
+      "general_proficiency": 5
+    },
+    "domain_levels_rule_v1": {
+      "general": 3,
+      "academic": null,
+      "business": null,
+      "literature": null,
+      "news_media": null,
+      "science_tech": null,
+      "entertainment": null,
+      "travel_culture": null
+    },
+    "skill_type": "single_word",
+    "skill_level_rule_v1": 3,
+    "vrl_calculated_at": "2026-05-23 10:31:49.435901+00",
+    "v_level": 5,
+    "track_levels": {
+      "csat_korean": 5,
+      "business_english": 5,
+      "general_proficiency": 5
+    },
+    "domain_levels": {
+      "general": 2,
+      "business": 3,
+      "news_media": 2
+    },
+    "skill_level": 3,
+    "claude_reasoning": "B1 ngsl+csat-core Biz.",
+    "classified_by": "claude_code_opus_4_7",
+    "claude_classified_at": "2026-05-24 00:44:35.328637+00",
+    "audio_url": null,
+    "audio_url_uk": null,
+    "audio_url_us": null,
+    "image_url": null,
+    "mnemonic_ko": "corp(몸) → 여럿이 모여 한 몸을 이룬 → 기업의",
+    "last_quality_audit_at": null,
+    "cefrj_wordlist_band": "B2",
+    "cefrj_domain_tags": [],
+    "base_word": null,
+    "spelling_variants": [],
+    "derivation_suffix": null,
+    "word_register": "standard",
+    "inflected_forms": [
+      "corporates"
+    ],
+    "homophones": null,
+    "rhyme_key": "-ɔɹpɚət",
+    "derived_forms": [
+      "corporation",
+      "corporatism",
+      "corporatist"
+    ],
+    "related_terms": null,
+    "field_provenance": {
+      "ipa": "cmudict-0.7b",
+      "synonyms": "wordnet-3.1",
+      "rhyme_key": "cmudict-0.7b",
+      "cefr_level": "cefrj-wordlist-1.6",
+      "t6_homonym": "audited:d0830-t6",
+      "derived_forms": "cleared"
+    },
+    "example_ko": "새 회사 방침은 전 직원이 사무실에서 근무할 것을 요구한다.",
+    "archived": false,
+    "archived_reason": null,
+    "archived_at": null,
+    "variant_of": null
+  }
+]

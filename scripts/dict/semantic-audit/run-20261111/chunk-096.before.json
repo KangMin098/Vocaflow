@@ -1,0 +1,669 @@
+[
+  {
+    "word": "castration",
+    "meaning_ko": "거세",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "The vet recommended castration to reduce the male cat's aggressive behavior.",
+        "meaning": "거세, 정관 절제",
+        "example_ko": "수의사는 수컷 고양이의 공격적인 행동을 줄이려면 거세를 하라고 권했다."
+      }
+    ],
+    "pos": "noun",
+    "cefr_level": "C2",
+    "frequency_rank": 18712,
+    "example_en": "The vet recommended castration to reduce the male cat's aggressive behavior.",
+    "synonyms": [
+      "expurgation",
+      "emasculation"
+    ],
+    "antonyms": null,
+    "source": "imported",
+    "verified": true,
+    "created_at": "2026-05-04 17:19:56.090275+00",
+    "updated_at": "2026-11-11 04:52:47.167504+00",
+    "ngsl_sfi": "36.94",
+    "list_tags": [
+      "ngsl_1.2"
+    ],
+    "ipa": "/kˌæstɹˈeɪʃən/",
+    "collocations": [
+      "surgical castration",
+      "chemical castration",
+      "castration of animals"
+    ],
+    "register": null,
+    "korean_learner_note": "시술·과정을 말하는 명사다. 동작을 서술하려면 동사 castrate로 형태를 바꾼다.",
+    "frequency_sources": {
+      "ngsl_1.2": {
+        "sfi": 36.94,
+        "rank": 18712
+      }
+    },
+    "frequency_band": "top20k",
+    "lemma_band": null,
+    "inflections": {},
+    "senses": [
+      {
+        "pos": "noun",
+        "examples": [],
+        "register": "neutral",
+        "sense_en": null,
+        "sense_ko": "거세, 정관 절제",
+        "sense_idx": 0
+      }
+    ],
+    "primary_pos": "noun",
+    "pos_set": [
+      "noun"
+    ],
+    "ipa_uk": null,
+    "ipa_us": null,
+    "cefr_confidence": "0.95",
+    "v_level_rule_v1": 9,
+    "track_levels_rule_v1": {
+      "literary": null,
+      "csat_korean": 10,
+      "conversational": 10,
+      "academic_english": 9,
+      "business_english": 10,
+      "general_proficiency": 9
+    },
+    "domain_levels_rule_v1": {
+      "general": 5,
+      "academic": null,
+      "business": null,
+      "literature": null,
+      "news_media": null,
+      "science_tech": null,
+      "entertainment": null,
+      "travel_culture": null
+    },
+    "skill_type": "single_word",
+    "skill_level_rule_v1": 4,
+    "vrl_calculated_at": "2026-05-23 10:31:49.435901+00",
+    "v_level": 10,
+    "track_levels": {
+      "literary": 4,
+      "csat_korean": 0,
+      "conversational": 1,
+      "academic_english": 4,
+      "business_english": 2,
+      "general_proficiency": 2
+    },
+    "domain_levels": {
+      "general": 1,
+      "academic": 4,
+      "business": 2,
+      "literature": 4,
+      "news_media": 3,
+      "science_tech": 3,
+      "entertainment": 2,
+      "travel_culture": 1
+    },
+    "skill_level": 3,
+    "claude_reasoning": "L9 R8 Step3: C2 jargon/archaic (rank>15000 or null, no specialty tag) → V10 한국 사용 거의 X, archaic/희귀 lexicon",
+    "classified_by": "claude_code_opus_4_7",
+    "claude_classified_at": "2026-05-24 15:10:26.84439+00",
+    "audio_url": null,
+    "audio_url_uk": null,
+    "audio_url_us": null,
+    "image_url": null,
+    "mnemonic_ko": null,
+    "last_quality_audit_at": null,
+    "cefrj_wordlist_band": null,
+    "cefrj_domain_tags": [],
+    "base_word": "castrate",
+    "spelling_variants": [],
+    "derivation_suffix": "-ion",
+    "word_register": "standard",
+    "inflected_forms": null,
+    "homophones": null,
+    "rhyme_key": "-eɪʃən",
+    "derived_forms": [
+      "castrate"
+    ],
+    "related_terms": [
+      "deletion",
+      "bowdlerization",
+      "bowdlerisation",
+      "operation",
+      "surgery",
+      "surgical operation",
+      "surgical procedure",
+      "surgical process",
+      "neutering",
+      "fixing"
+    ],
+    "field_provenance": {
+      "ipa": "cmudict-0.7b",
+      "synonyms": "wordnet-3.1",
+      "derived_forms": "wordnet-3.1",
+      "related_terms": "wordnet-3.1"
+    },
+    "example_ko": "수의사는 수컷 고양이의 공격적인 행동을 줄이려면 중성화가 좋겠다고 권했다.",
+    "archived": false,
+    "archived_reason": null,
+    "archived_at": null,
+    "variant_of": null
+  },
+  {
+    "word": "hexagon",
+    "meaning_ko": "육각형",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "Each cell in the honeycomb forms a perfect hexagon.",
+        "meaning": "(수학) 육각형 — 변과 각이 6개인 다각형 (벌집·축구공의 검은 무늬)",
+        "example_ko": "벌집의 방 하나하나가 완벽한 육각형을 이룬다."
+      }
+    ],
+    "pos": "noun",
+    "cefr_level": "C2",
+    "frequency_rank": 19390,
+    "example_en": "Each cell in the honeycomb forms a perfect hexagon.",
+    "synonyms": null,
+    "antonyms": null,
+    "source": "imported",
+    "verified": true,
+    "created_at": "2026-05-04 17:19:54.805384+00",
+    "updated_at": "2026-10-24 14:51:05.828198+00",
+    "ngsl_sfi": "36.63",
+    "list_tags": [
+      "ngsl_1.2"
+    ],
+    "ipa": "/hˈɛksəɡˌɑn/",
+    "collocations": [
+      "regular hexagon",
+      "draw a hexagon",
+      "hexagon shape"
+    ],
+    "register": null,
+    "korean_learner_note": "명사뿐이라 hexagon shape 가 아니라 형용사형을 쓴 hexagonal shape 가 맞다. 강세는 첫 음절 hex 에 온다.",
+    "frequency_sources": {
+      "ngsl_1.2": {
+        "sfi": 36.63,
+        "rank": 19390
+      },
+      "freq_external_a": {
+        "lemma_band": "10k",
+        "total_freq": 212,
+        "inflection_count": 4
+      }
+    },
+    "frequency_band": "top10k",
+    "lemma_band": "10k",
+    "inflections": {
+      "forms": [
+        {
+          "form": "hexagon",
+          "freq": 59
+        },
+        {
+          "form": "hexagonal",
+          "freq": 130
+        },
+        {
+          "form": "hexagonally",
+          "freq": 0
+        },
+        {
+          "form": "hexagons",
+          "freq": 23
+        }
+      ],
+      "source": "freq_external_a"
+    },
+    "senses": [
+      {
+        "pos": "noun",
+        "examples": [],
+        "register": "neutral",
+        "sense_en": null,
+        "sense_ko": "(수학) 육각형 — 변과 각이 6개인 다각형 (벌집·축구공의 검은 무늬)",
+        "sense_idx": 0
+      }
+    ],
+    "primary_pos": "noun",
+    "pos_set": [
+      "noun"
+    ],
+    "ipa_uk": null,
+    "ipa_us": null,
+    "cefr_confidence": "0.95",
+    "v_level_rule_v1": 9,
+    "track_levels_rule_v1": {
+      "literary": null,
+      "csat_korean": 10,
+      "conversational": 10,
+      "academic_english": 9,
+      "business_english": 10,
+      "general_proficiency": 9
+    },
+    "domain_levels_rule_v1": {
+      "general": 5,
+      "academic": null,
+      "business": null,
+      "literature": null,
+      "news_media": null,
+      "science_tech": null,
+      "entertainment": null,
+      "travel_culture": null
+    },
+    "skill_type": "single_word",
+    "skill_level_rule_v1": 4,
+    "vrl_calculated_at": "2026-05-23 10:31:49.435901+00",
+    "v_level": 10,
+    "track_levels": {
+      "literary": 4,
+      "csat_korean": 0,
+      "conversational": 1,
+      "academic_english": 4,
+      "business_english": 2,
+      "general_proficiency": 2
+    },
+    "domain_levels": {
+      "general": 1,
+      "academic": 4,
+      "business": 2,
+      "literature": 4,
+      "news_media": 3,
+      "science_tech": 3,
+      "entertainment": 2,
+      "travel_culture": 1
+    },
+    "skill_level": 3,
+    "claude_reasoning": "L9 R8 Step3: C2 jargon/archaic (rank>15000 or null, no specialty tag) → V10 한국 사용 거의 X, archaic/희귀 lexicon",
+    "classified_by": "claude_code_opus_4_7",
+    "claude_classified_at": "2026-05-24 15:10:26.84439+00",
+    "audio_url": null,
+    "audio_url_uk": null,
+    "audio_url_us": null,
+    "image_url": null,
+    "mnemonic_ko": null,
+    "last_quality_audit_at": null,
+    "cefrj_wordlist_band": null,
+    "cefrj_domain_tags": [],
+    "base_word": null,
+    "spelling_variants": [],
+    "derivation_suffix": null,
+    "word_register": "standard",
+    "inflected_forms": [
+      "hexagons"
+    ],
+    "homophones": null,
+    "rhyme_key": "-ɛksəɡɑn",
+    "derived_forms": [
+      "hexagonal"
+    ],
+    "related_terms": [
+      "polygon",
+      "polygonal shape",
+      "regular hexagon"
+    ],
+    "field_provenance": {
+      "ipa": "cmudict-0.7b",
+      "synonyms": "cleared",
+      "rhyme_key": "cmudict-0.7b",
+      "derived_forms": "wordnet-3.1",
+      "related_terms": "wordnet-3.1"
+    },
+    "example_ko": "벌집의 각 칸은 완벽한 육각형을 이룬다.",
+    "archived": false,
+    "archived_reason": null,
+    "archived_at": null,
+    "variant_of": null
+  },
+  {
+    "word": "kilowatt",
+    "meaning_ko": "킬로와트 (kW, 1,000 W)",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "The new heater consumes about two kilowatt of power per hour.",
+        "meaning": "킬로와트 (kW) — 1,000 와트의 전력 단위",
+        "example_ko": "그 새 히터는 시간당 약 2킬로와트의 전력을 쓴다."
+      }
+    ],
+    "pos": "noun",
+    "cefr_level": "C2",
+    "frequency_rank": 19054,
+    "example_en": "The new heater consumes about two kilowatt of power per hour.",
+    "synonyms": [
+      "kw"
+    ],
+    "antonyms": null,
+    "source": "imported",
+    "verified": true,
+    "created_at": "2026-05-04 17:19:56.05729+00",
+    "updated_at": "2026-11-11 04:52:47.167504+00",
+    "ngsl_sfi": "36.66",
+    "list_tags": [
+      "ngsl_1.2"
+    ],
+    "ipa": "/kˈɪləwˌɑt/",
+    "collocations": [
+      "one kilowatt",
+      "kilowatt hour",
+      "peak kilowatt"
+    ],
+    "register": null,
+    "korean_learner_note": "수 뒤에서는 two kilowatts처럼 복수형을 쓴다. 전력 단위 kW와 에너지 단위 kWh를 구별한다.",
+    "frequency_sources": {
+      "ngsl_1.2": {
+        "sfi": 36.66,
+        "rank": 19054
+      },
+      "freq_external_a": {
+        "lemma_band": "9k",
+        "total_freq": 255,
+        "inflection_count": 3
+      }
+    },
+    "frequency_band": "top10k",
+    "lemma_band": "9k",
+    "inflections": {
+      "forms": [
+        {
+          "form": "kilowatt",
+          "freq": 56
+        },
+        {
+          "form": "kilowatts",
+          "freq": 44
+        },
+        {
+          "form": "kw",
+          "freq": 155
+        }
+      ],
+      "source": "freq_external_a"
+    },
+    "senses": [
+      {
+        "pos": "noun",
+        "examples": [],
+        "register": "neutral",
+        "sense_en": null,
+        "sense_ko": "킬로와트 (kW) — 1,000 와트의 전력 단위",
+        "sense_idx": 0
+      }
+    ],
+    "primary_pos": "noun",
+    "pos_set": [
+      "noun"
+    ],
+    "ipa_uk": null,
+    "ipa_us": null,
+    "cefr_confidence": "0.95",
+    "v_level_rule_v1": 9,
+    "track_levels_rule_v1": {
+      "literary": null,
+      "csat_korean": 10,
+      "conversational": 10,
+      "academic_english": 9,
+      "business_english": 10,
+      "general_proficiency": 9
+    },
+    "domain_levels_rule_v1": {
+      "general": 5,
+      "academic": null,
+      "business": null,
+      "literature": null,
+      "news_media": null,
+      "science_tech": null,
+      "entertainment": null,
+      "travel_culture": null
+    },
+    "skill_type": "single_word",
+    "skill_level_rule_v1": 4,
+    "vrl_calculated_at": "2026-05-23 10:31:49.435901+00",
+    "v_level": 10,
+    "track_levels": {
+      "literary": 4,
+      "csat_korean": 0,
+      "conversational": 1,
+      "academic_english": 4,
+      "business_english": 2,
+      "general_proficiency": 2
+    },
+    "domain_levels": {
+      "general": 1,
+      "academic": 4,
+      "business": 2,
+      "literature": 4,
+      "news_media": 3,
+      "science_tech": 3,
+      "entertainment": 2,
+      "travel_culture": 1
+    },
+    "skill_level": 3,
+    "claude_reasoning": "L9 R8 Step3: C2 jargon/archaic (rank>15000 or null, no specialty tag) → V10 한국 사용 거의 X, archaic/희귀 lexicon",
+    "classified_by": "claude_code_opus_4_7",
+    "claude_classified_at": "2026-05-24 15:10:26.84439+00",
+    "audio_url": null,
+    "audio_url_uk": null,
+    "audio_url_us": null,
+    "image_url": null,
+    "mnemonic_ko": null,
+    "last_quality_audit_at": null,
+    "cefrj_wordlist_band": null,
+    "cefrj_domain_tags": [],
+    "base_word": null,
+    "spelling_variants": [],
+    "derivation_suffix": null,
+    "word_register": "standard",
+    "inflected_forms": [
+      "kilowatts"
+    ],
+    "homophones": null,
+    "rhyme_key": "-ɪləwɑt",
+    "derived_forms": null,
+    "related_terms": [
+      "power unit"
+    ],
+    "field_provenance": {
+      "ipa": "cmudict-0.7b",
+      "synonyms": "wordnet-3.1",
+      "rhyme_key": "cmudict-0.7b",
+      "derived_forms": "cleared",
+      "related_terms": "wordnet-3.1"
+    },
+    "example_ko": null,
+    "archived": false,
+    "archived_reason": null,
+    "archived_at": null,
+    "variant_of": null
+  },
+  {
+    "word": "labial",
+    "meaning_ko": "입술의; (해부) 음순의",
+    "meanings_ko": [
+      {
+        "pos": "adjective",
+        "example": "The dentist noticed swelling on the labial surface of the front teeth.",
+        "meaning": "입술의; (해부) 음순의",
+        "v_level": 8,
+        "example_ko": "치과의사는 앞니의 입술 쪽 면이 부어 있는 것을 발견했다."
+      },
+      {
+        "pos": "adjective",
+        "example": "The sounds /p/ and /m/ are labial consonants in English.",
+        "meaning": "(음성학) 입술로 조음하는, 순음의 (b, m, w 등)",
+        "v_level": 9,
+        "example_ko": "영어에서 /p/ 와 /m/ 은 입술로 조음하는 순음 자음이다."
+      },
+      {
+        "pos": "noun",
+        "example": "In this language every word begins with a labial such as /b/.",
+        "meaning": "(음성학) 순음, 입술소리",
+        "v_level": 9,
+        "example_ko": "이 언어에서는 모든 낱말이 /b/ 같은 순음으로 시작한다."
+      }
+    ],
+    "pos": "adjective",
+    "cefr_level": "C2",
+    "frequency_rank": 18962,
+    "example_en": "In English, /p/ and /b/ are classified as a labial.",
+    "synonyms": [
+      "labial consonant"
+    ],
+    "antonyms": null,
+    "source": "imported",
+    "verified": true,
+    "created_at": "2026-05-04 17:19:55.015053+00",
+    "updated_at": "2026-11-11 04:52:47.167504+00",
+    "ngsl_sfi": "28.33",
+    "list_tags": [
+      "ngsl_1.2"
+    ],
+    "ipa": "/ˈleɪbiəl/",
+    "collocations": [
+      "bilabial labial",
+      "voiced labial"
+    ],
+    "register": null,
+    "korean_learner_note": "형용사이면 labial consonants처럼 명사를 꾸민다. 자음 하나를 뜻하는 명사 용법도 있어 관사와 수 일치를 살핀다.",
+    "frequency_sources": {
+      "ngsl_1.2": {
+        "sfi": 28.33,
+        "rank": 18962
+      },
+      "freq_external_a": {
+        "lemma_band": "17k",
+        "total_freq": 27,
+        "inflection_count": 2
+      }
+    },
+    "frequency_band": "top20k",
+    "lemma_band": "17k",
+    "inflections": {
+      "forms": [
+        {
+          "form": "labial",
+          "freq": 27
+        },
+        {
+          "form": "labially",
+          "freq": 0
+        }
+      ],
+      "source": "freq_external_a"
+    },
+    "senses": [
+      {
+        "pos": "adjective",
+        "v_level": 8,
+        "examples": [],
+        "register": "neutral",
+        "sense_en": null,
+        "sense_ko": "입술의; (해부) 음순의",
+        "sense_idx": 0
+      },
+      {
+        "pos": "adjective",
+        "v_level": 9,
+        "examples": [],
+        "register": "neutral",
+        "sense_en": null,
+        "sense_ko": "(음성학) 입술로 조음하는, 순음의 (b, m, w 등)",
+        "sense_idx": 1
+      },
+      {
+        "pos": "noun",
+        "v_level": 9,
+        "examples": [],
+        "register": "neutral",
+        "sense_en": null,
+        "sense_ko": "(음성학) 순음, 입술소리",
+        "sense_idx": 2
+      }
+    ],
+    "primary_pos": "adjective",
+    "pos_set": [
+      "adjective",
+      "noun"
+    ],
+    "ipa_uk": null,
+    "ipa_us": null,
+    "cefr_confidence": "0.95",
+    "v_level_rule_v1": 9,
+    "track_levels_rule_v1": {
+      "literary": null,
+      "csat_korean": 10,
+      "conversational": 10,
+      "academic_english": 9,
+      "business_english": 10,
+      "general_proficiency": 9
+    },
+    "domain_levels_rule_v1": {
+      "general": 5,
+      "academic": null,
+      "business": null,
+      "literature": null,
+      "news_media": null,
+      "science_tech": null,
+      "entertainment": null,
+      "travel_culture": null
+    },
+    "skill_type": "single_word",
+    "skill_level_rule_v1": 4,
+    "vrl_calculated_at": "2026-05-23 10:31:49.435901+00",
+    "v_level": 10,
+    "track_levels": {
+      "literary": 4,
+      "csat_korean": 0,
+      "conversational": 1,
+      "academic_english": 4,
+      "business_english": 2,
+      "general_proficiency": 2
+    },
+    "domain_levels": {
+      "general": 1,
+      "academic": 4,
+      "business": 2,
+      "literature": 4,
+      "news_media": 3,
+      "science_tech": 3,
+      "entertainment": 2,
+      "travel_culture": 1
+    },
+    "skill_level": 3,
+    "claude_reasoning": "L9 R8 Step3: C2 jargon/archaic (rank>15000 or null, no specialty tag) → V10 한국 사용 거의 X, archaic/희귀 lexicon",
+    "classified_by": "claude_code_opus_4_7",
+    "claude_classified_at": "2026-05-24 15:10:26.84439+00",
+    "audio_url": null,
+    "audio_url_uk": null,
+    "audio_url_us": null,
+    "image_url": null,
+    "mnemonic_ko": null,
+    "last_quality_audit_at": null,
+    "cefrj_wordlist_band": null,
+    "cefrj_domain_tags": [],
+    "base_word": null,
+    "spelling_variants": [],
+    "derivation_suffix": null,
+    "word_register": "standard",
+    "inflected_forms": null,
+    "homophones": null,
+    "rhyme_key": "-eɪbiəl",
+    "derived_forms": null,
+    "related_terms": [
+      "consonant",
+      "bilabial",
+      "labial stop"
+    ],
+    "field_provenance": {
+      "ipa": "kaikki-unverified",
+      "synonyms": "wordnet-3.1",
+      "derived_forms": "cleared",
+      "related_terms": "wordnet-3.1"
+    },
+    "example_ko": null,
+    "archived": false,
+    "archived_reason": null,
+    "archived_at": null,
+    "variant_of": null
+  }
+]

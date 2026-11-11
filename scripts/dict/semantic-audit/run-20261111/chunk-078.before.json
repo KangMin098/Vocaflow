@@ -1,0 +1,179 @@
+[
+  {
+    "word": "paralysis",
+    "meaning_ko": "마비; 기능 정지",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "The disease caused paralysis in both of his legs.",
+        "meaning": "(의학) 마비 — 근육·감각의 운동 능력이 사라진 상태",
+        "v_level": 8,
+        "example_ko": "그 병으로 그는 두 다리가 마비되었다."
+      },
+      {
+        "pos": "noun",
+        "example": "Budget disputes led to complete political paralysis for several months.",
+        "meaning": "비유적으로 시스템·정책의 기능 정지 (political paralysis 정치적 마비)",
+        "v_level": 9,
+        "example_ko": "예산 다툼으로 몇 달 동안 정치가 완전히 마비되어 돌아가지 않았다."
+      }
+    ],
+    "pos": "noun",
+    "cefr_level": "B2",
+    "frequency_rank": 10613,
+    "example_en": "The stroke left him with partial paralysis on his left side.",
+    "synonyms": [
+      "palsy"
+    ],
+    "antonyms": [
+      "mobility",
+      "action"
+    ],
+    "source": "imported",
+    "verified": true,
+    "created_at": "2026-05-04 17:19:55.749252+00",
+    "updated_at": "2026-10-24 14:52:19.474458+00",
+    "ngsl_sfi": "43.09",
+    "list_tags": [
+      "ngsl_1.2",
+      "csat-prep-core-2k"
+    ],
+    "ipa": "/pɚˈæləsəs/",
+    "collocations": [
+      "partial paralysis",
+      "political paralysis",
+      "cause paralysis"
+    ],
+    "register": null,
+    "korean_learner_note": "명사라서 be동사 뒤에 바로 못 붙입니다. '그는 마비됐다'는 He was paralysis(x), He was paralyzed(o). 강세는 두 번째 음절 pa-RAL-y-sis.",
+    "frequency_sources": {
+      "ngsl_1.2": {
+        "sfi": 43.09,
+        "rank": 10613
+      },
+      "freq_external_a": {
+        "lemma_band": "8k",
+        "total_freq": 206,
+        "inflection_count": 1
+      }
+    },
+    "frequency_band": "top10k",
+    "lemma_band": "8k",
+    "inflections": {
+      "forms": [
+        {
+          "form": "paralysis",
+          "freq": 206
+        }
+      ],
+      "source": "freq_external_a"
+    },
+    "senses": [
+      {
+        "pos": "noun",
+        "examples": [],
+        "register": "neutral",
+        "sense_en": null,
+        "sense_ko": "(의학) 마비 — 근육·감각의 운동 능력이 사라진 상태",
+        "sense_idx": 0
+      },
+      {
+        "pos": "noun",
+        "examples": [],
+        "register": "neutral",
+        "sense_en": null,
+        "sense_ko": "비유적으로 시스템·정책의 기능 정지 (political paralysis 정치적 마비)",
+        "sense_idx": 1
+      }
+    ],
+    "primary_pos": "noun",
+    "pos_set": [
+      "noun"
+    ],
+    "ipa_uk": null,
+    "ipa_us": null,
+    "cefr_confidence": "0.95",
+    "v_level_rule_v1": 7,
+    "track_levels_rule_v1": {
+      "literary": null,
+      "csat_korean": 7,
+      "conversational": 10,
+      "academic_english": 9,
+      "business_english": 10,
+      "general_proficiency": 9
+    },
+    "domain_levels_rule_v1": {
+      "general": 5,
+      "academic": null,
+      "business": null,
+      "literature": null,
+      "news_media": null,
+      "science_tech": null,
+      "entertainment": null,
+      "travel_culture": null
+    },
+    "skill_type": "polysemy",
+    "skill_level_rule_v1": 3,
+    "vrl_calculated_at": "2026-05-23 10:31:49.435901+00",
+    "v_level": 8,
+    "track_levels": {
+      "literary": 7,
+      "academic_english": 7
+    },
+    "domain_levels": {
+      "science_tech": 3
+    },
+    "skill_level": 4,
+    "claude_reasoning": "8k NGSL csat-prep-core.",
+    "classified_by": "claude_code_opus_4_7",
+    "claude_classified_at": "2026-05-23 13:20:32.217109+00",
+    "audio_url": null,
+    "audio_url_uk": null,
+    "audio_url_us": null,
+    "image_url": null,
+    "mnemonic_ko": "paralysis → para-(한쪽)+-lysis(풀림, 그리스 lúō 풀다) → 한쪽 신경이 풀려 못 움직임 → 마비",
+    "last_quality_audit_at": null,
+    "cefrj_wordlist_band": "B2",
+    "cefrj_domain_tags": [
+      "Health and body care",
+      "Travel and services vocab"
+    ],
+    "base_word": null,
+    "spelling_variants": [],
+    "derivation_suffix": null,
+    "word_register": "standard",
+    "inflected_forms": null,
+    "homophones": null,
+    "rhyme_key": "-æləsəs",
+    "derived_forms": [
+      "paralytic",
+      "paralytical"
+    ],
+    "related_terms": [
+      "dysfunction",
+      "disfunction",
+      "akinesis",
+      "akinesia",
+      "alalia",
+      "cystoplegia",
+      "cystoparalysis",
+      "diplegia",
+      "erb's palsy",
+      "erb-duchenne paralysis"
+    ],
+    "field_provenance": {
+      "ipa": "cmudict-0.7b",
+      "synonyms": "wordnet-3.1",
+      "rhyme_key": "cmudict-0.7b",
+      "cefr_level": "cefrj-wordlist-1.6",
+      "t6_homonym": "audited:d0830-t6",
+      "derived_forms": "wordnet-3.1",
+      "related_terms": "wordnet-3.1"
+    },
+    "example_ko": "뇌졸중으로 그의 왼쪽 몸에 부분 마비가 남았다.",
+    "archived": false,
+    "archived_reason": null,
+    "archived_at": null,
+    "variant_of": null
+  }
+]

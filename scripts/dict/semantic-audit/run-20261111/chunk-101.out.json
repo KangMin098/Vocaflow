@@ -1,0 +1,440 @@
+[
+  {
+    "word": "sublet",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "reaper",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "toddle",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "courtside",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "spendthrift",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sty",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "aqualung",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "incommode",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "mortem",
+    "verdict": "hold",
+    "why": "mortem 단독을 post-mortem의 일반적 단축형인 영어 명사로 제시한 근거가 불명확하다. 라틴어 형태 및 실제 영어 post-mortem과 구별할 일차사전 확인이 필요하며 임의 의미를 만들지 않는다."
+  },
+  {
+    "word": "orangeade",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "panchromatic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pericardium",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tilde",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "conker",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ironmonger",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "preachy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tartar",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "nosedive",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "quadriplegic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "racquetball",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "runt",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "stationer",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "underweight",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "nullity",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "stockman",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "stowage",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ahistorical",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "gyroscope",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "spacewalk",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bather",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "contrail",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "proposer",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "readmit",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "misogynist",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "monotheism",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "railhead",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "stickleback",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "triceps",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "centipede",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "oarsman",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pilchard",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sociopath",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "metonymy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "backstop",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pedestrianization",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "stingray",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "coniferous",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "guppy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hatchway",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "housemate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "monorail",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "parachutist",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "paraplegic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "predawn",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "chiropractic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "crawler",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "nonentity",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "arachnophobia",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bowfin",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cockchafer",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "decagon",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "destine",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "girn",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "kefir",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "limeade",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "netiquette",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "nonagon",
+    "verdict": "fix",
+    "why": "Wolfram MathWorld는 구각형을 변이 아홉 개인 다각형, 같은 길이의 변을 갖는 특수형을 regular nonagon으로 구별한다. 일반 구각형의 모든 변 길이가 같다는 예문 단정에서 equal만 제거한다.",
+    "sources": [
+      "https://mathworld.wolfram.com/Nonagon.html",
+      "https://dictionary.cambridge.org/dictionary/english/nonagon"
+    ],
+    "changes": [
+      {
+        "column": "example_en",
+        "path": [],
+        "from": "A nonagon has nine equal sides.",
+        "to": "A nonagon has nine sides."
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          0,
+          "example"
+        ],
+        "from": "A nonagon has nine equal sides.",
+        "to": "A nonagon has nine sides."
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          0,
+          "example_ko"
+        ],
+        "from": "구각형은 길이가 같은 아홉 개의 변을 가진다.",
+        "to": "구각형은 아홉 개의 변을 가진다."
+      },
+      {
+        "column": "example_ko",
+        "path": [],
+        "from": "구각형은 길이가 같은 변이 아홉 개다.",
+        "to": "구각형은 아홉 개의 변을 가진다."
+      }
+    ]
+  },
+  {
+    "word": "toponym",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tsarina",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "jawbone",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "mimosa",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "minibar",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "speakerphone",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "swimwear",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "welsh",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "wrasse",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "beluga",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "parkway",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "payphone",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "repugnance",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "acacia",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "greenfly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tweet",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "backgammon",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "isotonic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "librarianship",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "paintball",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "skive",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tarantula",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cirrus",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "endoscope",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "mantis",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "parley",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "primitivism",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "retrench",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "rowboat",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "airbase",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "angelfish",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "effectual",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "heraldry",
+    "verdict": "no_obvious_issue"
+  }
+]

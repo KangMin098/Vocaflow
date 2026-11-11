@@ -1,0 +1,156 @@
+[
+  {
+    "word": "gizzard",
+    "meaning_ko": "모이주머니, 사낭",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "The bird grinds its food inside a muscular gizzard.",
+        "meaning": "(조류) 모래주머니, 사낭 (조류가 먹이를 갈아 소화시키는 근육질 위)",
+        "example_ko": "새는 근육질의 모이주머니 안에서 먹이를 잘게 간다."
+      }
+    ],
+    "pos": "noun",
+    "cefr_level": "C2",
+    "frequency_rank": 16500,
+    "example_en": "The bird grinds its food inside a muscular gizzard.",
+    "synonyms": [
+      "ventriculus",
+      "gastric mill"
+    ],
+    "antonyms": null,
+    "source": "imported",
+    "verified": false,
+    "created_at": "2026-05-04 17:19:56.452237+00",
+    "updated_at": "2026-10-24 14:50:53.685761+00",
+    "ngsl_sfi": null,
+    "list_tags": [],
+    "ipa": "/ɡˈɪzɚd/",
+    "collocations": [
+      "chicken gizzards",
+      "a muscular gizzard",
+      "gizzard stones"
+    ],
+    "register": null,
+    "korean_learner_note": "사람에게는 없는 기관이라 사람 몸을 말할 때 쓰면 틀리고, 구어 stick in one's gizzard 는 '비위에 거슬리다' 라는 뜻이다.",
+    "frequency_sources": {
+      "p5a_backfill": "2026-06-20T00:00:00Z",
+      "freq_external_a": {
+        "lemma_band": "16k",
+        "total_freq": 27,
+        "inflection_count": 2
+      }
+    },
+    "frequency_band": "top20k",
+    "lemma_band": "16k",
+    "inflections": {
+      "forms": [
+        {
+          "form": "gizzard",
+          "freq": 21
+        },
+        {
+          "form": "gizzards",
+          "freq": 6
+        }
+      ],
+      "source": "freq_external_a"
+    },
+    "senses": [
+      {
+        "pos": "noun",
+        "examples": [],
+        "register": "neutral",
+        "sense_en": null,
+        "sense_ko": "(조류) 모래주머니, 사낭 (조류가 먹이를 갈아 소화시키는 근육질 위)",
+        "sense_idx": 0
+      }
+    ],
+    "primary_pos": "noun",
+    "pos_set": [
+      "noun"
+    ],
+    "ipa_uk": null,
+    "ipa_us": null,
+    "cefr_confidence": "0.75",
+    "v_level_rule_v1": 10,
+    "track_levels_rule_v1": {
+      "literary": null,
+      "csat_korean": 10,
+      "conversational": 10,
+      "academic_english": 9,
+      "business_english": 10,
+      "general_proficiency": 9
+    },
+    "domain_levels_rule_v1": {
+      "general": null,
+      "academic": null,
+      "business": null,
+      "literature": null,
+      "news_media": null,
+      "science_tech": null,
+      "entertainment": null,
+      "travel_culture": null
+    },
+    "skill_type": "single_word",
+    "skill_level_rule_v1": 5,
+    "vrl_calculated_at": "2026-05-23 10:31:49.435901+00",
+    "v_level": 11,
+    "track_levels": {
+      "literary": 4,
+      "csat_korean": 0,
+      "conversational": 1,
+      "academic_english": 3,
+      "business_english": 1,
+      "general_proficiency": 1
+    },
+    "domain_levels": {
+      "general": 1,
+      "academic": 3,
+      "business": 1,
+      "literature": 5,
+      "news_media": 2,
+      "science_tech": 2,
+      "entertainment": 1,
+      "travel_culture": 1
+    },
+    "skill_level": 3,
+    "claude_reasoning": "L10 R9: archaic/jargon (rank>15000 or null, no tags) → V11 한국 사용 거의 X",
+    "classified_by": "claude_code_opus_4_7",
+    "claude_classified_at": "2026-05-24 15:24:27.016271+00",
+    "audio_url": null,
+    "audio_url_uk": null,
+    "audio_url_us": null,
+    "image_url": null,
+    "mnemonic_ko": null,
+    "last_quality_audit_at": null,
+    "cefrj_wordlist_band": null,
+    "cefrj_domain_tags": [],
+    "base_word": null,
+    "spelling_variants": [],
+    "derivation_suffix": null,
+    "word_register": "modern_advanced",
+    "inflected_forms": [
+      "gizzards"
+    ],
+    "homophones": null,
+    "rhyme_key": "-ɪzɚd",
+    "derived_forms": null,
+    "related_terms": [
+      "pouch",
+      "pocket"
+    ],
+    "field_provenance": {
+      "ipa": "cmudict-0.7b",
+      "synonyms": "wordnet-3.1",
+      "rhyme_key": "cmudict-0.7b",
+      "derived_forms": "cleared",
+      "related_terms": "wordnet-3.1"
+    },
+    "example_ko": "그 새는 근육질의 모래주머니 안에서 먹이를 간다.",
+    "archived": false,
+    "archived_reason": null,
+    "archived_at": null,
+    "variant_of": null
+  }
+]

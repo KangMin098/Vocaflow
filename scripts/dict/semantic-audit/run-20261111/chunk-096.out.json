@@ -1,0 +1,492 @@
+[
+  {
+    "word": "pacifism",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pollinate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "roe",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "zoologist",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "aeronautical",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "infirmity",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "lacrosse",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "shamble",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sobriety",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cabby",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "instigation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "matrimony",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tonsil",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "castration",
+    "verdict": "fix",
+    "why": "거세와 정관 절제는 다른 수술이다. 정상 top 뜻을 보존하고 잘못 섞인 정관 절제 번역만 두 의미 경로에서 제거한다.",
+    "sources": [
+      "https://www.cancer.gov/publications/dictionaries/cancer-terms/def/castration"
+    ],
+    "changes": [
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "meaning"
+        ],
+        "from": "거세, 정관 절제",
+        "to": "거세"
+      },
+      {
+        "column": "senses",
+        "path": [
+          "0",
+          "sense_ko"
+        ],
+        "from": "거세, 정관 절제",
+        "to": "거세"
+      }
+    ]
+  },
+  {
+    "word": "disinfect",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ischaemia",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "transsexual",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "colic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "gabble",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "microelectronic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ruff",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "weightless",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "airship",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "comptroller",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "extracurricular",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hibernate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "futurist",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "loon",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "scrimmage",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bedsit",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "clef",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "heterozygote",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "labial",
+    "verdict": "fix",
+    "why": "/p/와 /b/ 두 자음을 단수 a labial로 함께 분류한 수 일치 오류다. 표제어 뜻은 보존하고 대표 예문의 명사만 복수형으로 고친다.",
+    "sources": [
+      "https://www.collinsdictionary.com/us/dictionary/english/labial"
+    ],
+    "changes": [
+      {
+        "column": "example_en",
+        "path": [],
+        "from": "In English, /p/ and /b/ are classified as a labial.",
+        "to": "In English, /p/ and /b/ are classified as labials."
+      }
+    ]
+  },
+  {
+    "word": "prefigure",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sinew",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "vertebral",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "antimicrobial",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "furlough",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "partiality",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "surrealism",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ascension",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "collarbone",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "equinox",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "extramarital",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "gridiron",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hardball",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "imperil",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "kilowatt",
+    "verdict": "fix",
+    "why": "킬로와트는 전력이며 시간당 전력 소비량 단위가 아니다. 수량 뒤 복수형과 단위를 바로잡고 같은 예문의 한국어도 정합하게 수정한다.",
+    "sources": [
+      "https://www.eia.gov/energyexplained/electricity/measuring-electricity.php"
+    ],
+    "changes": [
+      {
+        "column": "example_en",
+        "path": [],
+        "from": "The new heater consumes about two kilowatt of power per hour.",
+        "to": "The new heater uses about two kilowatts of power."
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "example"
+        ],
+        "from": "The new heater consumes about two kilowatt of power per hour.",
+        "to": "The new heater uses about two kilowatts of power."
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "example_ko"
+        ],
+        "from": "그 새 히터는 시간당 약 2킬로와트의 전력을 쓴다.",
+        "to": "그 새 히터는 약 2킬로와트의 전력을 쓴다."
+      }
+    ]
+  },
+  {
+    "word": "marquis",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "palatal",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "weightlessness",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dispensary",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "editorialist",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "haddock",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "kneecap",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "mozzarella",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "adulterous",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "backstroke",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "daybreak",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "elide",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "faultless",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "straggler",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sunburst",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cattleman",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "centigrade",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "freewheel",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "optimistically",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "regatta",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "countess",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "denture",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "drawbridge",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "masterwork",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ruck",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sharecropper",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "autopilot",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "autumnal",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "barnacle",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "headband",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "superman",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "velar",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "saltwater",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "smoothie",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "telemarketing",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "timeout",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "drake",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hangman",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hexagon",
+    "verdict": "fix",
+    "why": "전통적인 흑백 축구공의 검은 패널은 오각형이다. 육각형 정의의 예시에서 검은 무늬를 흰 패널로 바로잡는다.",
+    "sources": [
+      "https://www.adidas.com/us/go/campaign/trionda"
+    ],
+    "changes": [
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "meaning"
+        ],
+        "from": "(수학) 육각형 — 변과 각이 6개인 다각형 (벌집·축구공의 검은 무늬)",
+        "to": "(수학) 육각형 — 변과 각이 6개인 다각형 (벌집·전통적인 흑백 축구공의 흰 패널)"
+      },
+      {
+        "column": "senses",
+        "path": [
+          "0",
+          "sense_ko"
+        ],
+        "from": "(수학) 육각형 — 변과 각이 6개인 다각형 (벌집·축구공의 검은 무늬)",
+        "to": "(수학) 육각형 — 변과 각이 6개인 다각형 (벌집·전통적인 흑백 축구공의 흰 패널)"
+      }
+    ]
+  },
+  {
+    "word": "hookworm",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "prismatic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "vasectomy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "impressionism",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "intercede",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "intermission",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "surfboard",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "admissibility",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bivalve",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "jubilation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "miscarry",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "shipmate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "timidity",
+    "verdict": "no_obvious_issue"
+  }
+]

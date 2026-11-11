@@ -1,0 +1,405 @@
+[
+  {
+    "word": "coloring",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "colour",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "coloured",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "colouring",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "reach",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "social",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "period",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "note",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "history",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "drive",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "type",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sound",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "eye",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "music",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "game",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "political",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "free",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "receive",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "moment",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sale",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "policy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "body",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "require",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "appear",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "team",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "easy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "black",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "perhaps",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "rule",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pass",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "produce",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sell",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "short",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "shorts",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "agree",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "law",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "research",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "six",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cover",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "paper",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "position",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "near",
+    "verdict": "hold",
+    "why": "대표 예문 near the station은 전치사 용법인데 요약 meanings에는 형용사·부사·동사만 있다. 전치사 sense가 원본에도 누락됐는지 확인 필요하며 기존 형용사 뜻 자체는 정상이다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "computer",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "staff",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "activity",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "film",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "morning",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "account",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "accounting",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "shop",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "major",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "design",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "event",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "special",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sometimes",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "condition",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "carry",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "choose",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "father",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fathering",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "decision",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "table",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "certain",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "forward",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "main",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "die",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bear",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bearing",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "born",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cut",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "strong",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "rise",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "girl",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "maybe",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "community",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "role",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "difficult",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "please",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pleased",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "detail",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "difference",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "action",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "health",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "eat",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "step",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "true",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "phone",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "draw",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "drawing",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "drawn",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "white",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "date",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dating",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "practice",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "practise",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "model",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "modelling",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "raise",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "customer",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "front",
+    "verdict": "no_obvious_issue"
+  }
+]

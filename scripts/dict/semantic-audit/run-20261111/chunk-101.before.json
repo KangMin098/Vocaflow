@@ -1,0 +1,145 @@
+[
+  {
+    "word": "nonagon",
+    "meaning_ko": "구각형",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "A nonagon has nine equal sides.",
+        "meaning": "(수학) 구각형 — 변과 각이 9개인 다각형",
+        "example_ko": "구각형은 길이가 같은 아홉 개의 변을 가진다."
+      }
+    ],
+    "pos": "noun",
+    "cefr_level": "C2",
+    "frequency_rank": 24500,
+    "example_en": "A nonagon has nine equal sides.",
+    "synonyms": null,
+    "antonyms": null,
+    "source": "imported",
+    "verified": false,
+    "created_at": "2026-05-04 17:19:54.805384+00",
+    "updated_at": "2026-10-24 14:52:07.384636+00",
+    "ngsl_sfi": null,
+    "list_tags": [],
+    "ipa": "/ˈnɑn.ə.ɡɑn/",
+    "collocations": [
+      "a regular nonagon",
+      "the sides of a nonagon",
+      "draw a nonagon"
+    ],
+    "register": null,
+    "korean_learner_note": "non- 이 부정 접두사처럼 보이지만 여기서는 라틴어 아홉이라, 아닌 것 이라는 뜻이 전혀 아니다.",
+    "frequency_sources": {
+      "p5a_backfill": "2026-06-20T00:00:00Z",
+      "freq_external_a": {
+        "lemma_band": "24k",
+        "total_freq": 3,
+        "inflection_count": 1
+      }
+    },
+    "frequency_band": "top25k",
+    "lemma_band": "24k",
+    "inflections": {
+      "forms": [
+        {
+          "form": "nonagon",
+          "freq": 3
+        }
+      ],
+      "source": "freq_external_a"
+    },
+    "senses": [
+      {
+        "pos": "noun",
+        "examples": [],
+        "register": "neutral",
+        "sense_en": null,
+        "sense_ko": "(수학) 구각형 — 변과 각이 9개인 다각형",
+        "sense_idx": 0
+      }
+    ],
+    "primary_pos": "noun",
+    "pos_set": [
+      "noun"
+    ],
+    "ipa_uk": null,
+    "ipa_us": null,
+    "cefr_confidence": "0.75",
+    "v_level_rule_v1": 11,
+    "track_levels_rule_v1": {
+      "literary": null,
+      "csat_korean": 10,
+      "conversational": 10,
+      "academic_english": 9,
+      "business_english": 10,
+      "general_proficiency": 9
+    },
+    "domain_levels_rule_v1": {
+      "general": null,
+      "academic": null,
+      "business": null,
+      "literature": null,
+      "news_media": null,
+      "science_tech": null,
+      "entertainment": null,
+      "travel_culture": null
+    },
+    "skill_type": "single_word",
+    "skill_level_rule_v1": 5,
+    "vrl_calculated_at": "2026-05-23 10:31:49.435901+00",
+    "v_level": 11,
+    "track_levels": {
+      "literary": 4,
+      "csat_korean": 0,
+      "conversational": 1,
+      "academic_english": 3,
+      "business_english": 1,
+      "general_proficiency": 1
+    },
+    "domain_levels": {
+      "general": 1,
+      "academic": 3,
+      "business": 1,
+      "literature": 5,
+      "news_media": 2,
+      "science_tech": 2,
+      "entertainment": 1,
+      "travel_culture": 1
+    },
+    "skill_level": 3,
+    "claude_reasoning": "L11 R10: pure archaic C2 (rank>15000/null, no tags) → V11 한국 사용 거의 X (lexical fossil)",
+    "classified_by": "claude_code_opus_4_7",
+    "claude_classified_at": "2026-05-24 15:27:37.145329+00",
+    "audio_url": null,
+    "audio_url_uk": null,
+    "audio_url_us": null,
+    "image_url": null,
+    "mnemonic_ko": null,
+    "last_quality_audit_at": "2026-07-12 15:41:02.844218+00",
+    "cefrj_wordlist_band": null,
+    "cefrj_domain_tags": [],
+    "base_word": null,
+    "spelling_variants": [],
+    "derivation_suffix": null,
+    "word_register": "modern_advanced",
+    "inflected_forms": null,
+    "homophones": null,
+    "rhyme_key": null,
+    "derived_forms": null,
+    "related_terms": [
+      "polygon",
+      "polygonal shape"
+    ],
+    "field_provenance": {
+      "ipa": "kaikki-unverified",
+      "synonyms": "cleared",
+      "related_terms": "wordnet-3.1"
+    },
+    "example_ko": "구각형은 길이가 같은 변이 아홉 개다.",
+    "archived": false,
+    "archived_reason": null,
+    "archived_at": null,
+    "variant_of": null
+  }
+]

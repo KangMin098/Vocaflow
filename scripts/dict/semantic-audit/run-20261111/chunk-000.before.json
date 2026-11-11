@@ -1,0 +1,211 @@
+[
+  {
+    "word": "but",
+    "meaning_ko": "그러나, 하지만",
+    "meanings_ko": [
+      {
+        "pos": "adverb",
+        "example": "I'll have to go home early but.",
+        "meaning": "그러나, 하지만",
+        "v_level": 2,
+        "example_ko": "그래도 나는 집에 일찍 가야 해."
+      },
+      {
+        "pos": "adverb",
+        "example": "Christmas comes but once a year, so we can but wait till then.",
+        "meaning": "단지, 그저, ~에 불과한",
+        "v_level": 3,
+        "example_ko": "크리스마스는 일 년에 단 한 번 올 뿐이니, 우리는 그저 그때까지 기다릴 수밖에 없다."
+      },
+      {
+        "pos": "noun",
+        "example": "He agreed to help me with no ifs or buts.",
+        "meaning": "이의, 반론",
+        "v_level": 6,
+        "example_ko": "그는 아무런 토도 달지 않고 나를 돕기로 했다."
+      }
+    ],
+    "pos": "adverb",
+    "cefr_level": "A1",
+    "frequency_rank": 25,
+    "example_en": "There are no buts about going to school.",
+    "synonyms": [
+      "merely",
+      "simply",
+      "just",
+      "only"
+    ],
+    "antonyms": [
+      "agreement"
+    ],
+    "source": "imported",
+    "verified": true,
+    "created_at": "2026-05-04 17:19:55.138842+00",
+    "updated_at": "2026-10-24 15:14:46.67879+00",
+    "ngsl_sfi": "77.06",
+    "list_tags": [
+      "ngsl_1.2",
+      "ndl_1.1",
+      "ngsl_gr_1.0",
+      "ngsl_spoken_1.2",
+      "kcurr2022_1"
+    ],
+    "ipa": "/bˈʌt/",
+    "collocations": [
+      "no buts",
+      "ifs and buts",
+      "buts about"
+    ],
+    "register": null,
+    "korean_learner_note": "although·though 와 함께 쓰지 않습니다 — Although it rained, but we went(x). 둘 중 하나만 남깁니다.",
+    "frequency_sources": {
+      "ngsl_1.2": {
+        "sfi": 77.06,
+        "rank": 25
+      },
+      "freq_external_a": {
+        "lemma_band": "1k",
+        "total_freq": 446944,
+        "inflection_count": 2
+      }
+    },
+    "frequency_band": "top1k",
+    "lemma_band": "1k",
+    "inflections": {
+      "forms": [
+        {
+          "form": "but",
+          "freq": 446897
+        },
+        {
+          "form": "buts",
+          "freq": 47
+        }
+      ],
+      "source": "freq_external_a"
+    },
+    "senses": [
+      {
+        "pos": "adverb",
+        "v_level": 2,
+        "examples": [
+          "I'll have to go home early but."
+        ],
+        "register": "neutral",
+        "sense_en": null,
+        "sense_ko": "그러나, 하지만",
+        "sense_idx": 0
+      },
+      {
+        "pos": "adverb",
+        "v_level": 3,
+        "examples": [
+          "Christmas comes but once a year, so we can but wait till then."
+        ],
+        "register": "neutral",
+        "sense_en": null,
+        "sense_ko": "단지, 그저, ~에 불과한",
+        "sense_idx": 1,
+        "examples_ko": [
+          "크리스마스는 일 년에 단 한 번 오니, 그때까지 그저 기다릴 수밖에 없다."
+        ]
+      },
+      {
+        "pos": "noun",
+        "v_level": 6,
+        "examples": [],
+        "register": "neutral",
+        "sense_en": null,
+        "sense_ko": "이의, 반론",
+        "sense_idx": 2
+      }
+    ],
+    "primary_pos": "adverb",
+    "pos_set": [
+      "adverb",
+      "noun"
+    ],
+    "ipa_uk": null,
+    "ipa_us": null,
+    "cefr_confidence": "0.95",
+    "v_level_rule_v1": 3,
+    "track_levels_rule_v1": {
+      "literary": null,
+      "csat_korean": 10,
+      "conversational": 2,
+      "academic_english": 8,
+      "business_english": 3,
+      "general_proficiency": 2
+    },
+    "domain_levels_rule_v1": {
+      "general": 2,
+      "academic": null,
+      "business": null,
+      "literature": null,
+      "news_media": null,
+      "science_tech": null,
+      "entertainment": null,
+      "travel_culture": null
+    },
+    "skill_type": "single_word",
+    "skill_level_rule_v1": 1,
+    "vrl_calculated_at": "2026-05-23 10:31:49.435901+00",
+    "v_level": 1,
+    "track_levels": {
+      "literary": 7,
+      "csat_korean": 8,
+      "conversational": 8,
+      "academic_english": 8,
+      "business_english": 8,
+      "general_proficiency": 8
+    },
+    "domain_levels": {
+      "general": 5,
+      "academic": 5,
+      "business": 5,
+      "literature": 5,
+      "news_media": 5,
+      "science_tech": 4,
+      "entertainment": 4,
+      "travel_culture": 3
+    },
+    "skill_level": 3,
+    "claude_reasoning": "NGSL 최핵심 (#25)",
+    "classified_by": "claude_code_opus_4_7",
+    "claude_classified_at": "2026-05-24 12:18:57.348835+00",
+    "audio_url": null,
+    "audio_url_uk": null,
+    "audio_url_us": null,
+    "image_url": null,
+    "mnemonic_ko": null,
+    "last_quality_audit_at": null,
+    "cefrj_wordlist_band": "A1",
+    "cefrj_domain_tags": [],
+    "base_word": null,
+    "spelling_variants": [],
+    "derivation_suffix": null,
+    "word_register": "standard",
+    "inflected_forms": [
+      "buts"
+    ],
+    "homophones": [
+      "butt"
+    ],
+    "rhyme_key": "-ət",
+    "derived_forms": null,
+    "related_terms": null,
+    "field_provenance": {
+      "ipa": "cmudict-0.7b",
+      "synonyms": "wordnet-3.1",
+      "rhyme_key": "cmudict-0.7b",
+      "cefr_level": "cefrj-wordlist-1.6",
+      "t6_homonym": "audited:d0830-t6",
+      "derived_forms": "cleared"
+    },
+    "example_ko": "학교에 가는 것에 이러쿵저러쿵 토를 달 것 없다.",
+    "archived": false,
+    "archived_reason": null,
+    "archived_at": null,
+    "variant_of": null
+  }
+]

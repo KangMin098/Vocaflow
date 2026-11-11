@@ -1,0 +1,436 @@
+[
+  {
+    "word": "door",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "outside",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "economic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "economics",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "site",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "approach",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "teacher",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "land",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "charge",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "charged",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sign",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "claim",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "relationship",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "travel",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "enjoy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "death",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "nice",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "amount",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "improve",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "picture",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "boy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "organization",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "happy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "couple",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "coupling",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "acting",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "range",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "quality",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "project",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "round",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "rounded",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "rounders",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "opportunity",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "road",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "accord",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "list",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "listing",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "therefore",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "wear",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fund",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "funding",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "rest",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "rested",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "kid",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "industry",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "education",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "measure",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "kill",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "killing",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "serve",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "likely",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "teach",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "field",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fielding",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "security",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "air",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "airing",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "benefit",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "trade",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "trading",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "risk",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "news",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "standard",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "vote",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "voting",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "focus",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "stage",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "space",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "realize",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "usually",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "single",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "address",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "performance",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "chance",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "accept",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "society",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "technology",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "choice",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "save",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "saving",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "common",
+    "verdict": "fix",
+    "why": "Collins는 common의 문법 용법을 명사를 수식하는 형용사로 구분한다. common noun 전체를 common 단독의 명사 뜻으로 넣은 부분을 바로잡고 공유지라는 정상 명사 뜻은 보존한다.",
+    "sources": [
+      "https://www.collinsdictionary.com/dictionary/english/common",
+      "https://dictionary.cambridge.org/us/dictionary/english/common-noun?a=british"
+    ],
+    "changes": [
+      {
+        "column": "meanings_ko",
+        "path": [
+          "3",
+          "pos"
+        ],
+        "from": "noun",
+        "to": "adjective"
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "3",
+          "meaning"
+        ],
+        "from": "(문법) 보통명사 (common noun)",
+        "to": "(문법) 보통의 (common noun: 보통명사)"
+      },
+      {
+        "column": "senses",
+        "path": [
+          "1",
+          "sense_ko"
+        ],
+        "from": "공유지; 보통명사",
+        "to": "공유지"
+      }
+    ]
+  },
+  {
+    "word": "total",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "demanding",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "material",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "listen",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "due",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "wrong",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "foot",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "effort",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "check",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "checked",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "lie",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pick",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "reduce",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ground",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "grounding",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "actual",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "animal",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "apparent",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "arrange",
+    "verdict": "no_obvious_issue"
+  }
+]

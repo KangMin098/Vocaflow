@@ -1,0 +1,375 @@
+[
+  {
+    "word": "intermittent",
+    "meaning_ko": "간헐적인, 단속적인",
+    "meanings_ko": [
+      {
+        "pos": "adjective",
+        "example": "The forecast warned of intermittent showers throughout the afternoon.",
+        "meaning": "일정 간격으로 끊겼다 이어지기를 반복하는 (intermittent rain)",
+        "example_ko": "일기예보는 오후 내내 간헐적인 소나기가 내릴 것이라고 알렸다."
+      }
+    ],
+    "pos": "adjective",
+    "cefr_level": "C2",
+    "frequency_rank": 10115,
+    "example_en": "The forecast warned of intermittent showers throughout the afternoon.",
+    "synonyms": [
+      "sporadic",
+      "discontinuous"
+    ],
+    "antonyms": [
+      "continuous",
+      "constant"
+    ],
+    "source": "imported",
+    "verified": true,
+    "created_at": "2026-05-04 17:19:54.594512+00",
+    "updated_at": "2026-11-11 04:54:02.695697+00",
+    "ngsl_sfi": "43.21",
+    "list_tags": [
+      "ngsl_1.2"
+    ],
+    "ipa": "/ˌɪntɚmˈɪtənt/",
+    "collocations": [
+      "intermittent rain",
+      "intermittent fasting",
+      "intermittent pain"
+    ],
+    "register": null,
+    "korean_learner_note": "inter-(사이)+mit(보내다) 구조입니다. 끊겼다 이어졌다 하는 것이라 계속되는 continuous 와 정반대예요.",
+    "frequency_sources": {
+      "ngsl_1.2": {
+        "sfi": 43.21,
+        "rank": 10115
+      },
+      "freq_external_a": {
+        "lemma_band": "6k",
+        "total_freq": 543,
+        "inflection_count": 2
+      }
+    },
+    "frequency_band": "top10k",
+    "lemma_band": "6k",
+    "inflections": {
+      "forms": [
+        {
+          "form": "intermittent",
+          "freq": 341
+        },
+        {
+          "form": "intermittently",
+          "freq": 202
+        }
+      ],
+      "source": "freq_external_a"
+    },
+    "senses": [
+      {
+        "pos": "adjective",
+        "examples": [],
+        "register": "neutral",
+        "sense_en": null,
+        "sense_ko": "일정 간격으로 끊겼다 이어지기를 반복하는 (intermittent rain)",
+        "sense_idx": 0
+      }
+    ],
+    "primary_pos": "adjective",
+    "pos_set": [
+      "adjective"
+    ],
+    "ipa_uk": null,
+    "ipa_us": null,
+    "cefr_confidence": "0.95",
+    "v_level_rule_v1": 9,
+    "track_levels_rule_v1": {
+      "literary": null,
+      "csat_korean": 10,
+      "conversational": 10,
+      "academic_english": 9,
+      "business_english": 10,
+      "general_proficiency": 9
+    },
+    "domain_levels_rule_v1": {
+      "general": 5,
+      "academic": null,
+      "business": null,
+      "literature": null,
+      "news_media": null,
+      "science_tech": null,
+      "entertainment": null,
+      "travel_culture": null
+    },
+    "skill_type": "single_word",
+    "skill_level_rule_v1": 4,
+    "vrl_calculated_at": "2026-05-23 10:31:49.435901+00",
+    "v_level": 9,
+    "track_levels": {
+      "literary": 3,
+      "csat_korean": 0,
+      "conversational": 2,
+      "academic_english": 5,
+      "business_english": 3,
+      "general_proficiency": 3
+    },
+    "domain_levels": {
+      "general": 2,
+      "academic": 5,
+      "business": 3,
+      "literature": 3,
+      "news_media": 3,
+      "science_tech": 4,
+      "entertainment": 2,
+      "travel_culture": 2
+    },
+    "skill_level": 3,
+    "claude_reasoning": "L9 R8 Step4: C2 mid-rank academic (NGSL coverage rank≤15000) → V9 대학원/전문",
+    "classified_by": "claude_code_opus_4_7",
+    "claude_classified_at": "2026-05-24 15:11:44.983879+00",
+    "audio_url": null,
+    "audio_url_uk": null,
+    "audio_url_us": null,
+    "image_url": null,
+    "mnemonic_ko": "inter(사이에)+mit(보내다) → 사이사이 끊어 보내다 → 간헐적인",
+    "last_quality_audit_at": null,
+    "cefrj_wordlist_band": null,
+    "cefrj_domain_tags": [],
+    "base_word": null,
+    "spelling_variants": [],
+    "derivation_suffix": null,
+    "word_register": "standard",
+    "inflected_forms": null,
+    "homophones": null,
+    "rhyme_key": "-ɪtənt",
+    "derived_forms": [
+      "intermittence",
+      "intermittency",
+      "intermittently"
+    ],
+    "related_terms": null,
+    "field_provenance": {
+      "ipa": "cmudict-0.7b",
+      "synonyms": "cleared",
+      "rhyme_key": "cmudict-0.7b",
+      "derived_forms": "wordnet-3.1",
+      "related_terms": "cleared"
+    },
+    "example_ko": "일기 예보는 오후 내내 간간이 소나기가 내린다고 알렸다.",
+    "archived": false,
+    "archived_reason": null,
+    "archived_at": null,
+    "variant_of": null
+  },
+  {
+    "word": "precondition",
+    "meaning_ko": "전제 조건, 선결 요건",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "Full disclosure was a precondition for signing the contract.",
+        "meaning": "전제 조건, 선결 요건",
+        "v_level": 9,
+        "example_ko": "전면 공개가 그 계약에 서명하기 위한 전제 조건이었다."
+      },
+      {
+        "pos": "verb",
+        "example": "Years of praise had preconditioned him to expect applause.",
+        "meaning": "미리 ~하도록 길들이다, 사전에 조건 지어 두다",
+        "v_level": 10,
+        "example_ko": "여러 해 받은 칭찬이 그를 박수를 기대하도록 길들여 놓았다."
+      },
+      {
+        "pos": "noun",
+        "example": "The insurer refused the claim, citing an undisclosed precondition.",
+        "meaning": "(보험) 기왕증 — 보험 가입 전부터 있던 질병",
+        "v_level": 11,
+        "example_ko": "보험사는 알리지 않은 기왕증을 이유로 청구를 거절했다."
+      }
+    ],
+    "pos": "noun",
+    "cefr_level": "C2",
+    "frequency_rank": 10020,
+    "example_en": "A ceasefire was set as a precondition for any further peace talks.",
+    "synonyms": [
+      "given",
+      "presumption",
+      "condition",
+      "stipulation"
+    ],
+    "antonyms": null,
+    "source": "imported",
+    "verified": true,
+    "created_at": "2026-05-04 17:19:55.097656+00",
+    "updated_at": "2026-10-24 14:52:37.094801+00",
+    "ngsl_sfi": "43.09",
+    "list_tags": [
+      "ngsl_1.2"
+    ],
+    "ipa": "/pɹˌikəndˈɪʃən/",
+    "collocations": [
+      "essential precondition",
+      "set a precondition",
+      "precondition for"
+    ],
+    "register": null,
+    "korean_learner_note": "for(또는 of)를 붙인다 — a precondition for talks. 동사 precondition 은 '미리 길들이다'라는 다른 뜻.",
+    "frequency_sources": {
+      "ngsl_1.2": {
+        "sfi": 43.09,
+        "rank": 10020
+      },
+      "freq_external_a": {
+        "lemma_band": "8k",
+        "total_freq": 307,
+        "inflection_count": 4
+      }
+    },
+    "frequency_band": "top10k",
+    "lemma_band": "8k",
+    "inflections": {
+      "forms": [
+        {
+          "form": "precondition",
+          "freq": 182
+        },
+        {
+          "form": "preconditioned",
+          "freq": 7
+        },
+        {
+          "form": "preconditioning",
+          "freq": 16
+        },
+        {
+          "form": "preconditions",
+          "freq": 102
+        }
+      ],
+      "source": "freq_external_a"
+    },
+    "senses": [
+      {
+        "pos": "noun",
+        "v_level": 9,
+        "examples": [],
+        "register": "neutral",
+        "sense_en": null,
+        "sense_ko": "전제 조건, 선결 요건",
+        "sense_idx": 0
+      },
+      {
+        "pos": "verb",
+        "v_level": 10,
+        "examples": [],
+        "register": "neutral",
+        "sense_en": null,
+        "sense_ko": "미리 ~하도록 길들이다, 사전에 조건 지어 두다",
+        "sense_idx": 1
+      },
+      {
+        "pos": "noun",
+        "v_level": 11,
+        "examples": [],
+        "register": "neutral",
+        "sense_en": null,
+        "sense_ko": "(보험) 기왕증 — 보험 가입 전부터 있던 질병",
+        "sense_idx": 2
+      }
+    ],
+    "primary_pos": "noun",
+    "pos_set": [
+      "noun",
+      "verb"
+    ],
+    "ipa_uk": null,
+    "ipa_us": null,
+    "cefr_confidence": "0.95",
+    "v_level_rule_v1": 9,
+    "track_levels_rule_v1": {
+      "literary": null,
+      "csat_korean": 10,
+      "conversational": 10,
+      "academic_english": 9,
+      "business_english": 10,
+      "general_proficiency": 9
+    },
+    "domain_levels_rule_v1": {
+      "general": 5,
+      "academic": null,
+      "business": null,
+      "literature": null,
+      "news_media": null,
+      "science_tech": null,
+      "entertainment": null,
+      "travel_culture": null
+    },
+    "skill_type": "single_word",
+    "skill_level_rule_v1": 4,
+    "vrl_calculated_at": "2026-05-23 10:31:49.435901+00",
+    "v_level": 9,
+    "track_levels": {
+      "literary": 3,
+      "csat_korean": 0,
+      "conversational": 2,
+      "academic_english": 5,
+      "business_english": 3,
+      "general_proficiency": 3
+    },
+    "domain_levels": {
+      "general": 2,
+      "academic": 5,
+      "business": 3,
+      "literature": 3,
+      "news_media": 3,
+      "science_tech": 4,
+      "entertainment": 2,
+      "travel_culture": 2
+    },
+    "skill_level": 3,
+    "claude_reasoning": "L9 R8 Step4: C2 mid-rank academic (NGSL coverage rank≤15000) → V9 대학원/전문",
+    "classified_by": "claude_code_opus_4_7",
+    "claude_classified_at": "2026-05-24 15:11:44.983879+00",
+    "audio_url": null,
+    "audio_url_uk": null,
+    "audio_url_us": null,
+    "image_url": null,
+    "mnemonic_ko": "precondition → pre(미리)+condition(조건) → 미리 충족돼야 하는 조건 → 전제 조건, 선결 요건",
+    "last_quality_audit_at": null,
+    "cefrj_wordlist_band": null,
+    "cefrj_domain_tags": [],
+    "base_word": null,
+    "spelling_variants": [],
+    "derivation_suffix": null,
+    "word_register": "standard",
+    "inflected_forms": [
+      "preconditions"
+    ],
+    "homophones": null,
+    "rhyme_key": "-ɪʃən",
+    "derived_forms": null,
+    "related_terms": [
+      "prerequisite",
+      "requirement",
+      "assumption",
+      "supposition",
+      "supposal",
+      "premise",
+      "premiss",
+      "boundary condition",
+      "provision",
+      "proviso"
+    ],
+    "field_provenance": {
+      "ipa": "cmudict-0.7b",
+      "synonyms": "wordnet-3.1",
+      "rhyme_key": "cmudict-0.7b",
+      "derived_forms": "cleared",
+      "related_terms": "wordnet-3.1"
+    },
+    "example_ko": "추가 평화 회담의 전제 조건으로 휴전이 정해졌다.",
+    "archived": false,
+    "archived_reason": null,
+    "archived_at": null,
+    "variant_of": null
+  }
+]

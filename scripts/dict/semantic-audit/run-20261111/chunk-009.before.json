@@ -1,0 +1,230 @@
+[
+  {
+    "word": "appropriate",
+    "meaning_ko": "적절한; 착복하다",
+    "meanings_ko": [
+      {
+        "pos": "adjective",
+        "example": "Rescuing animals is an appropriate thing to do.",
+        "meaning": "적절한, 알맞은",
+        "v_level": 5,
+        "example_ko": "동물을 구조하는 것은 적절한 일이다."
+      },
+      {
+        "pos": "verb",
+        "example": "Let no man appropriate the use of a common benefit.",
+        "meaning": "착복하다, 도용하다",
+        "v_level": 8,
+        "example_ko": "누구도 공공의 이익을 제 것으로 착복하지 못하게 하라."
+      }
+    ],
+    "pos": "adjective",
+    "cefr_level": "A2",
+    "frequency_rank": 1019,
+    "example_en": "The committee voted to appropriate funds for the new library project.",
+    "synonyms": [
+      "allow",
+      "earmark",
+      "set aside",
+      "reserve",
+      "capture",
+      "seize",
+      "conquer"
+    ],
+    "antonyms": [
+      "return",
+      "relinquish",
+      "inappropriate"
+    ],
+    "source": "imported",
+    "verified": true,
+    "created_at": "2026-05-04 17:19:56.272715+00",
+    "updated_at": "2026-09-01 05:06:41.120444+00",
+    "ngsl_sfi": "59.51",
+    "list_tags": [
+      "ngsl_1.2",
+      "ngsl_gr_1.0",
+      "csat-prep-core-2k",
+      "csat-prep-ext-1.8k",
+      "kcurr2022_2",
+      "kice-csat-13y",
+      "kice-csat-core-4y",
+      "ebs-voca-1306"
+    ],
+    "ipa": "/əpɹˈoʊpɹiət/",
+    "collocations": [
+      "appropriate funds",
+      "appropriate money",
+      "appropriate resources"
+    ],
+    "register": null,
+    "korean_learner_note": "형용사는 끝을 [-프리엇], 동사(예산을 배정하다·무단 사용하다)는 [-프리에이트]로 읽는다. 상황은 appropriate for/to 로 붙인다.",
+    "frequency_sources": {
+      "ngsl_1.2": {
+        "sfi": 59.51,
+        "rank": 1019
+      },
+      "freq_external_a": {
+        "lemma_band": "3k",
+        "total_freq": 13967,
+        "inflection_count": 8
+      }
+    },
+    "frequency_band": "top3k",
+    "lemma_band": "3k",
+    "inflections": {
+      "forms": [
+        {
+          "form": "appropriate",
+          "freq": 11453
+        },
+        {
+          "form": "appropriacy",
+          "freq": 7
+        },
+        {
+          "form": "appropriately",
+          "freq": 881
+        },
+        {
+          "form": "appropriateness",
+          "freq": 224
+        },
+        {
+          "form": "inappropriacy",
+          "freq": 1
+        },
+        {
+          "form": "inappropriate",
+          "freq": 1240
+        },
+        {
+          "form": "inappropriately",
+          "freq": 122
+        },
+        {
+          "form": "inappropriateness",
+          "freq": 39
+        }
+      ],
+      "source": "freq_external_a"
+    },
+    "senses": [
+      {
+        "pos": "verb",
+        "examples": [],
+        "register": "neutral",
+        "sense_en": null,
+        "sense_ko": "착복하다, 도용하다",
+        "sense_idx": 0
+      },
+      {
+        "pos": "verb",
+        "examples": [],
+        "register": "neutral",
+        "sense_en": null,
+        "sense_ko": "전용하다, 충당하다",
+        "sense_idx": 1
+      }
+    ],
+    "primary_pos": "verb",
+    "pos_set": [
+      "adjective",
+      "verb"
+    ],
+    "ipa_uk": null,
+    "ipa_us": null,
+    "cefr_confidence": "0.95",
+    "v_level_rule_v1": 6,
+    "track_levels_rule_v1": {
+      "literary": 3,
+      "csat_korean": 5,
+      "conversational": 5,
+      "academic_english": 8,
+      "business_english": 5,
+      "general_proficiency": 5
+    },
+    "domain_levels_rule_v1": {
+      "general": 3,
+      "academic": null,
+      "business": null,
+      "literature": 3,
+      "news_media": null,
+      "science_tech": null,
+      "entertainment": null,
+      "travel_culture": null
+    },
+    "skill_type": "single_word",
+    "skill_level_rule_v1": 3,
+    "vrl_calculated_at": "2026-05-23 10:31:49.435901+00",
+    "v_level": 5,
+    "track_levels": {
+      "csat_korean": 5,
+      "academic_english": 5,
+      "business_english": 5,
+      "general_proficiency": 5
+    },
+    "domain_levels": {
+      "general": 2,
+      "academic": 2,
+      "business": 2
+    },
+    "skill_level": 4,
+    "claude_reasoning": "B1 over-tagged 핵심 다의어.",
+    "classified_by": "claude_code_opus_4_7",
+    "claude_classified_at": "2026-05-24 00:18:42.814046+00",
+    "audio_url": null,
+    "audio_url_uk": null,
+    "audio_url_us": null,
+    "image_url": null,
+    "mnemonic_ko": null,
+    "last_quality_audit_at": null,
+    "cefrj_wordlist_band": "A2",
+    "cefrj_domain_tags": [],
+    "base_word": null,
+    "spelling_variants": [],
+    "derivation_suffix": null,
+    "word_register": "standard",
+    "inflected_forms": null,
+    "homophones": null,
+    "rhyme_key": "-oʊpɹiət",
+    "derived_forms": [
+      "appropriable",
+      "appropriately",
+      "appropriateness",
+      "appropriation",
+      "appropriative",
+      "appropriator",
+      "inappropriate",
+      "inappropriately"
+    ],
+    "related_terms": [
+      "assign",
+      "allot",
+      "portion",
+      "assume",
+      "usurp",
+      "seize",
+      "take over",
+      "arrogate",
+      "carry",
+      "apropos"
+    ],
+    "field_provenance": {
+      "ipa": "cmudict-0.7b",
+      "antonyms": "wordnet+existing",
+      "synonyms": "wordnet-3.1",
+      "rhyme_key": "cmudict-0.7b",
+      "t6_senses": "unchanged:d0830-t6",
+      "cefr_level": "cefrj-wordlist-1.6",
+      "t6_homonym": "audited:d0830-t6",
+      "derived_forms": "wordnet-3.1",
+      "related_terms": "wordnet-3.1"
+    },
+    "example_ko": "위원회는 새 도서관 사업에 예산을 배정하기로 표결했다.",
+    "archived": false,
+    "archived_reason": null,
+    "archived_at": null,
+    "variant_of": null
+  }
+]
