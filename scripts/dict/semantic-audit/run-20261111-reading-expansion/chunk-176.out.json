@@ -1,0 +1,405 @@
+[
+  {
+    "word": "purveyance",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "reinstatement",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "retardation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "seawall",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sermonize",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sharpers",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "shipbuilding",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "southernmost",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "spaceflight",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "stonewall",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "teachable",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "thunderously",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unbaptized",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unbefitting",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unburned",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unchastity",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "uncheered",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unclenched",
+    "verdict": "hold",
+    "why": "대표·상세 품사는 형용사만 제시되지만 예문은 목적어를 받는 동사 과거형이므로 전체 원본의 품사 수록 범위를 확인한다."
+  },
+  {
+    "word": "uncomely",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "uncooked",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "uncurled",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "undigested",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unpossessed",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unpressed",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unshriven",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unsleeping",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unsold",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unsubstantiated",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unweariedly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unwept",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "uprush",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "volatility",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "wastefulness",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "waterfront",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "woodcarving",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "maltster",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "roebuck",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "doge",
+    "verdict": "hold",
+    "why": "대표 뜻은 베네치아·제노바 공국의 통치자라고 하나 상세 뜻은 공화국의 선출직 수장이라 정치체제 표기의 충돌을 확인한다."
+  },
+  {
+    "word": "redshift",
+    "verdict": "hold",
+    "why": "상세 뜻은 빛이 붉게 보이는 현상이라고 하여 노트의 실제로 붉게 보이는 것은 아니라는 설명과 충돌하므로 파장 이동의 정확한 정의를 확인한다."
+  },
+  {
+    "word": "piglet",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bathos",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "adobe",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "doc",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sawhorse",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "rustler",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "lifeline",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "zither",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "rupee",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cougar",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "affective",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fornicator",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "determinism",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "gar",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "divisor",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "grazier",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unleash",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "peso",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bloodstream",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tabor",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "lapidary",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unicellular",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "assegai",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "godown",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "marquess",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bootlegger",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "apportionment",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "booklet",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ethnographic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "gell",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "transposition",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "no",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pipeline",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "rampage",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tubular",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "oversimplify",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bifurcate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bop",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "humanistic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "quintet",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "rubbery",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "candidature",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "alembic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "arbutus",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "militarist",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fetishism",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "nightclub",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "plutocracy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sware",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tumblerful",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "blog",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "warhead",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "reconstitute",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "stomp",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "gentile",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "goo",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "loony",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "overdrive",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "knockout",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "radioactivity",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fistula",
+    "verdict": "no_obvious_issue"
+  }
+]

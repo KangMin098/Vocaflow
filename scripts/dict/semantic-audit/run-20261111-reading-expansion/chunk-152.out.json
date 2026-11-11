@@ -1,0 +1,408 @@
+[
+  {
+    "word": "celibacy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "decadence",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "linguist",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "clique",
+    "verdict": "hold",
+    "why": "노트가 클라이크 발음을 배제하는데 미국 영어의 허용 발음 변이인지 확인한다."
+  },
+  {
+    "word": "arsenic",
+    "verdict": "hold",
+    "why": "대표·상세 뜻은 비소를 비금속으로 정의하므로 공식 원소 분류에서 준금속으로 보는지 확인한다."
+  },
+  {
+    "word": "golly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "phonograph",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "rhubarb",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "seigneur",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "jibe",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "boggle",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "infraction",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "riband",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "exorcism",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dilapidation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pomade",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "quince",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "desperado",
+    "verdict": "hold",
+    "why": "노트가 절박한 사람 뜻을 부정하지만 상세 뜻에는 해당 의미가 있어 모순을 확인한다."
+  },
+  {
+    "word": "casuistry",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "anatomical",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "displacement",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "enwrap",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "messy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "objectively",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "resultant",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "schoolteacher",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sensitivity",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unauthorized",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "uncorrupted",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "universality",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unwanted",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "uprose",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "womenfolk",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fallible",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "backer",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "idealistic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "choppy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "largesse",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "orthography",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sedan",
+    "verdict": "hold",
+    "why": "상세 뜻이 운전석·뒷좌석이 분리된 차로 설명하는데 세단 차체 구획과 승객실 구조 정의가 정확한지 확인한다."
+  },
+  {
+    "word": "irrefutable",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "skittish",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sledgehammer",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cranky",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "southerly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "chequered",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "nefarious",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hobgoblin",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "savoir",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "contumacy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "avowedly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "clownish",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "competency",
+    "verdict": "hold",
+    "why": "대표·상세 뜻이 competency를 고어로 규정하지만 현대 법률·직무 역량에도 쓰이므로 시대 표기의 정확성을 확인한다."
+  },
+  {
+    "word": "conciliation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "darksome",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "desirability",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "drainage",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "enroll",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "entreatingly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "habiliment",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "idealized",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "impertinently",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "inhumanly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "mastership",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "overseas",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pedantry",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "poetically",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "psychologically",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pyramidal",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "storybook",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "uninterruptedly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "banal",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "stagnate",
+    "verdict": "hold",
+    "why": "노트는 자동사만 가능하다고 하나 상세 뜻에는 정체시키다의 타동사도 있어 내부 모순을 확인한다."
+  },
+  {
+    "word": "pulsate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sketchy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "transverse",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "infantile",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "quandary",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "rancid",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "urbane",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "swipe",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "childbearing",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unequivocal",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "vaunted",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bedecked",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "rainwater",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "debility",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "satiated",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ambrosia",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "larceny",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "admonitory",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "doomsday",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "swains",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cranium",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "laggard",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "landward",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "inauspicious",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "shrewish",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ably",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "absentmindedness",
+    "verdict": "no_obvious_issue"
+  }
+]

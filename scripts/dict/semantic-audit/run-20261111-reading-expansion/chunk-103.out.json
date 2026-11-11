@@ -1,0 +1,405 @@
+[
+  {
+    "word": "concentration",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ruling",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "enmity",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "vehemence",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "oblivion",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "carelessness",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "doubtfully",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "troubling",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "consternation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "asunder",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fondly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dragon",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "vanquish",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "retrace",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "babe",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "preservation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "slavery",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "giddy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "coldness",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dreamy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "imperious",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "narrowly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "gush",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "extinguish",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "girdle",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "saunter",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "shrivel",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "impudent",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sordid",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "envious",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "perspiration",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "freshness",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "magnificence",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "entangled",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "haggard",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "homeward",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "improbable",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "nightfall",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "casually",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "indescribable",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "mould",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "defile",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "profane",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hoist",
+    "verdict": "hold",
+    "why": "hoist를 기계·장비로 드는 경우로 제한하고 사람이 손으로 드는 경우에는 쓰지 않는다는 노트는 직접 들어 올리는 용례 확인이 필요하다."
+  },
+  {
+    "word": "strait",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "allot",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "vex",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "beseech",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "wanton",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sap",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "strew",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "decency",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fidelity",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unequal",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "firmness",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dingy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "china",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "boldness",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unmistakable",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "accurately",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "inquisitive",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fetter",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "patter",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "grease",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "relinquish",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "habitation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "smear",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "disappearance",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "piety",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "exclusively",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "overhang",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "oppressive",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "eighth",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "insensible",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "charitable",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "spat",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "skilful",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "repeatedly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "stark",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "menacing",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "needful",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "scientist",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "preacher",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dame",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "besiege",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "shelve",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "peculiarity",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "relatively",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "usage",
+    "verdict": "hold",
+    "why": "대표뜻에 사용을 포함하면서 노트는 사용량에 usage를 쓰지 않는다고 구분하여 water usage 같은 일반 용례와 충돌한다."
+  },
+  {
+    "word": "dilate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sublime",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "divinity",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "recompense",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "miraculous",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "impudence",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "foolishly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "vicinity",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "deference",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "luckily",
+    "verdict": "hold",
+    "why": "luckily가 동사를 수식할 수 없다고 제한한 노트는 문중·행동 결과를 표현하는 실제 용법 확인이 필요하다."
+  },
+  {
+    "word": "infected",
+    "verdict": "no_obvious_issue"
+  }
+]

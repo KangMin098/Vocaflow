@@ -1,0 +1,407 @@
+[
+  {
+    "word": "woe",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "adorn",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "residence",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "idiot",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "consolation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "noisy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "innumerable",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "observing",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "vaguely",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hateful",
+    "verdict": "hold",
+    "why": "상세뜻에 혐오스러운·미움을 살 만한을 포함하면서 노트는 증오를 뿜는 방향만 제시하여 다의어 설명이 충돌한다."
+  },
+  {
+    "word": "laden",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unwilling",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "rejoin",
+    "verdict": "hold",
+    "why": "다시 합류하다와 말대꾸하다의 강세가 다르다는 노트는 통상 같은 발음·강세로 제시되는지 공식 사전 확인이 필요하다."
+  },
+  {
+    "word": "frenzy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "readiness",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "forsake",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "chap",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "crave",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "captive",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "yawn",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ruffle",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "seventy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "rotten",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "remorse",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sunk",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "vigorous",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "absorbed",
+    "verdict": "hold",
+    "why": "absorbed by를 물리적 흡수로만 읽는다는 노트는 이야기·활동 등에 몰두한다는 비유 용법을 배제할 수 있어 사전 확인이 필요하다."
+  },
+  {
+    "word": "chuckle",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "national",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pang",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "virtuous",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "departed",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "vengeance",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "shrewd",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "brightly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dimly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "widely",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "indignant",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "beautifully",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "satisfactory",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "profess",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sniff",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "loom",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "gnaw",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "stagger",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unaware",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "awhile",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "reassure",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "scold",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "recollect",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sweetness",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "frightful",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "obviously",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "shooting",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "warmly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pledge",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "loosen",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "injustice",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unjust",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "trifling",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fuss",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "horribly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "thankful",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "distressed",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "catching",
+    "verdict": "hold",
+    "why": "catching을 서술형으로만 한정하고 a catching disease를 틀렸다고 한 노트는 명사 앞 전염성 의미 용례 확인이 필요하다."
+  },
+  {
+    "word": "creak",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "straighten",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "gossip",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "glimmer",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "disagreeable",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "few",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "considerably",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "humbly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "clatter",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "massive",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ten",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "momentary",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "wisely",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hurriedly",
+    "verdict": "hold",
+    "why": "hurry를 자동사로 쓰면 up을 붙여야 한다는 노트는 hurry home·hurry to the station 등의 용법을 배제한다."
+  },
+  {
+    "word": "subdued",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "thirteen",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "purely",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "heroic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "annoyance",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "zeal",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "originally",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unworthy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "piercing",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "painting",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "exalt",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "writhe",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "grope",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "muddy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "admirable",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "infinitely",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "swollen",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "lifetime",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "vainly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fairy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "saddle",
+    "verdict": "no_obvious_issue"
+  }
+]

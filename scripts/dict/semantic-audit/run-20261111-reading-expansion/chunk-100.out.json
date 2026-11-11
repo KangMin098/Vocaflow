@@ -1,0 +1,409 @@
+[
+  {
+    "word": "gait",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "idly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ha",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fleet",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sprinkle",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "slant",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "twinkle",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "neighborhood",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "onward",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sweetly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "richly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "speedily",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "privately",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "untouched",
+    "verdict": "hold",
+    "why": "untouched를 감정이 움직이지 않은 뜻에는 쓸 수 없다고 제한한 노트는 unmoved와 겹치는 비유 의미 확인이 필요하다."
+  },
+  {
+    "word": "witch",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ox",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "snare",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "birthday",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bait",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "exertion",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "occurrence",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "treacherous",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "serene",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "melting",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ardent",
+    "verdict": "hold",
+    "why": "상세뜻에 타는 듯 뜨거운을 포함하면서 노트는 사물의 온도에 쓰지 않는다고 단정하여 설명이 충돌한다."
+  },
+  {
+    "word": "disregard",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "conference",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "absurdity",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "haughty",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dripping",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "engaging",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "speechless",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "streaming",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dreaded",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "persistent",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "feign",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "shun",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pretence",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "wickedness",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "paradise",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "quaint",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "endurance",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "clearness",
+    "verdict": "hold",
+    "why": "대표뜻에 명료함을 싣고 노트는 물·하늘의 맑음에만 쓰인다고 제한하여 의미 설명이 충돌한다."
+  },
+  {
+    "word": "detached",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "prowl",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "percent",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "humor",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "snuff",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "blur",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ware",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "alteration",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "abate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bliss",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "totter",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "correspondence",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "superfluous",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unkind",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "madly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "stricken",
+    "verdict": "hold",
+    "why": "상세뜻에 맞은·무력해진을 포함하면서 노트는 재난·슬픔에만 한정한 형태라고 하여 실제 과거분사 용법 범위 확인이 필요하다."
+  },
+  {
+    "word": "animated",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "coolly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "profoundly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "frock",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "thicket",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tyranny",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "recoil",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "indication",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "lavish",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "maze",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hark",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "plight",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "lifeless",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "trousers",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "vexed",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "yawning",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "earnestness",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "leisurely",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fleeting",
+    "verdict": "hold",
+    "why": "fleeting을 서술어 자리에 쓰지 않고 brief로 바꿔야 한다는 노트는 Life is fleeting 같은 일반 용법 확인이 필요하다."
+  },
+  {
+    "word": "ominous",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sloping",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "undone",
+    "verdict": "hold",
+    "why": "undone을 하지 않은 뜻이 아니라고 하면서 leave it undone을 손대지 않고 남기는 뜻으로 설명하여 내부적으로 충돌한다."
+  },
+  {
+    "word": "sincerely",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "peal",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "foreigner",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "logical",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "taint",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "entreaty",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ebb",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "salvation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "apparition",
+    "verdict": "hold",
+    "why": "갑작스러운 출현을 상세뜻에 포함하면서 노트는 유령이 나타나는 것만 뜻한다고 한정하여 의미 설명이 충돌한다."
+  },
+  {
+    "word": "speck",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "accuracy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "mouthful",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "meek",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "neighbourhood",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "insolence",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "idleness",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "involuntarily",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "countless",
+    "verdict": "no_obvious_issue"
+  }
+]

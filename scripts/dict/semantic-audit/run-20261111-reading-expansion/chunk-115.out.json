@@ -1,0 +1,404 @@
+[
+  {
+    "word": "paroxysm",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "currently",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "topple",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "stronghold",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "windowsill",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "spurt",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "indecision",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "widower",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "magnanimous",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unbecoming",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bedclothes",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "populace",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "conflagration",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "rivalry",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ineffable",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fickle",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cheerily",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "kingly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "poetical",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tying",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "predicament",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "lethargy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "trustworthy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "twinge",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hoary",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unavoidable",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "lucid",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "practicable",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "stupor",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "yellowish",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "delirious",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "flatly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unseemly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "enthusiastically",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "surprisingly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unsafe",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unheeded",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "studious",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fierceness",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "reputed",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ruefully",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "talker",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "coffer",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "absolve",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sulk",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "penitence",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "alleviate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tally",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fanatic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "irregularity",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "divest",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "impersonal",
+    "verdict": "hold",
+    "why": "상세뜻에 개인 감정을 드러내지 않는 객관적인 뜻을 포함하면서 노트는 인간미 없는 부정 평가로만 한정하여 의미 설명이 충돌한다."
+  },
+  {
+    "word": "broach",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bode",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "chagrin",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bide",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "worldwide",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "witchcraft",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "betrothed",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "frailty",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "peaceable",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unclean",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "entrails",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "disobedience",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "populous",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "imperceptibly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "insistence",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "irresponsible",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "precedence",
+    "verdict": "hold",
+    "why": "대표뜻과 상세뜻에 선례를 제시하지만 노트는 선례를 precedent로 구분한다. 우선권과 앞선 사례의 실제 사전 뜻을 확인해야 한다."
+  },
+  {
+    "word": "onwards",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "demure",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "stubbornly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "mien",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "diabolical",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "adorable",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "grimy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "intentionally",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "successively",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "luxuriant",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "melodious",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "imperfectly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "immaculate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "gruff",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "prosaic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tardy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "aimless",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "apologetically",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "insistent",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ecstatic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "penetration",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "curtly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fearlessly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "steeple",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "guinea",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "firearm",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cardinal",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hermit",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "revile",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "gong",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "lonesome",
+    "verdict": "no_obvious_issue"
+  }
+]

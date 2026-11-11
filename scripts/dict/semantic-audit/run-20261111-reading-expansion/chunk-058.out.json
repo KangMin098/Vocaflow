@@ -1,0 +1,873 @@
+[
+  {
+    "word": "survivorship",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "ipa": "səˈvaɪvəʃɪp"
+    }
+  },
+  {
+    "word": "tartlet",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "thankings",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "warm thankings",
+        "many thankings"
+      ]
+    }
+  },
+  {
+    "word": "theocratic",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "unreleased",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "unpublished",
+        "unissued"
+      ]
+    }
+  },
+  {
+    "word": "unviolated",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "unviolated territory",
+        "unviolated rights"
+      ]
+    }
+  },
+  {
+    "word": "usd",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "US dollar",
+        "American dollar"
+      ]
+    }
+  },
+  {
+    "word": "yep",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "yep that's right",
+        "yep I agree"
+      ]
+    }
+  },
+  {
+    "word": "alumni",
+    "verdict": "hold",
+    "why": "상세 뜻에 졸업생 집단과 동문회 조직을 함께 넣었다. alumni와 alumni association을 구별해야 하는지 공식 사전으로 확인해야 한다.",
+    "skips": {
+      "synonyms": "원뜻·용법 검토 보류로 보완도 보류한다."
+    }
+  },
+  {
+    "word": "ghetto",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "multi",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "multi purpose",
+        "multi cultural"
+      ]
+    }
+  },
+  {
+    "word": "ballistic",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "granule",
+    "verdict": "hold",
+    "why": "노트가 granule은 인위적으로 만든 알갱이라고 제한하지만 상세 뜻에는 자연적인 세포 과립도 포함한다. 자연 발생 입자를 배제할 근거를 확인해야 한다.",
+    "skips": {
+      "synonyms": "원뜻·용법 검토 보류로 보완도 보류한다."
+    }
+  },
+  {
+    "word": "moratorium",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "suspension",
+        "postponement"
+      ]
+    }
+  },
+  {
+    "word": "unitary",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "putative",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "presumed",
+        "supposed"
+      ]
+    }
+  },
+  {
+    "word": "interception",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "venous",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "catalytic",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "minted",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "newly made",
+        "newly produced"
+      ]
+    }
+  },
+  {
+    "word": "upstate",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "deadpan",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a deadpan expression",
+        "deadpan humor"
+      ]
+    }
+  },
+  {
+    "word": "effuse",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "effuse praise",
+        "effuse through a membrane"
+      ]
+    }
+  },
+  {
+    "word": "fornicate",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "gauche",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a gauche remark",
+        "a gauche manner"
+      ]
+    }
+  },
+  {
+    "word": "overpopulated",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "pixie",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a pixie cut",
+        "a mischievous pixie"
+      ]
+    }
+  },
+  {
+    "word": "polygamist",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "scat",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "scat singing",
+        "animal scat"
+      ]
+    }
+  },
+  {
+    "word": "teleological",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "unbeknownst",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "unbeknownst to her",
+        "unbeknownst to the public"
+      ]
+    }
+  },
+  {
+    "word": "wham",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "with a wham",
+        "a loud wham"
+      ]
+    }
+  },
+  {
+    "word": "yahoo",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a drunken yahoo",
+        "a loutish yahoo"
+      ]
+    }
+  },
+  {
+    "word": "carriageway",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "geopolitical",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "annunciation",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "the feast of the Annunciation",
+        "an annunciation scene"
+      ]
+    }
+  },
+  {
+    "word": "batty",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a bit batty",
+        "drive someone batty"
+      ]
+    }
+  },
+  {
+    "word": "cardsharp",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a professional cardsharp",
+        "a notorious cardsharp"
+      ]
+    }
+  },
+  {
+    "word": "caret",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "faux",
+    "verdict": "hold",
+    "why": "노트가 faux 끝의 s는 묵음이라고 했지만 표제어에는 s가 없고 x로 끝난다. 학습자에게 틀린 철자·발음 규칙을 제시하는 노트를 확인해야 한다.",
+    "skips": {
+      "collocations": "원뜻·용법 검토 보류로 보완도 보류한다."
+    }
+  },
+  {
+    "word": "pogrom",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "syncopate",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "viz",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "viz the following",
+        "viz these examples"
+      ]
+    }
+  },
+  {
+    "word": "diphtheria",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "bismuth",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "bismuth subsalicylate",
+        "bismuth crystals"
+      ]
+    }
+  },
+  {
+    "word": "daguerreotype",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "embryology",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "endive",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "Belgian endive",
+        "curly endive"
+      ]
+    }
+  },
+  {
+    "word": "ersatz",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "ersatz coffee",
+        "an ersatz version"
+      ]
+    }
+  },
+  {
+    "word": "lat",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "lat pulldown",
+        "lat exercises"
+      ]
+    }
+  },
+  {
+    "word": "leery",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "leery of strangers",
+        "a leery look"
+      ]
+    }
+  },
+  {
+    "word": "occident",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "the Orient and Occident",
+        "culture of the Occident"
+      ]
+    }
+  },
+  {
+    "word": "operant",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "operative",
+        "effective"
+      ]
+    }
+  },
+  {
+    "word": "preempt",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "preempt a crisis",
+        "preempt criticism"
+      ]
+    }
+  },
+  {
+    "word": "primus",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a Primus stove",
+        "a Primus burner"
+      ]
+    }
+  },
+  {
+    "word": "riposte",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a witty riposte",
+        "a sharp riposte"
+      ]
+    }
+  },
+  {
+    "word": "vert",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "austral",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "bubonic",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "caraway",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "caraway seeds",
+        "caraway oil"
+      ]
+    }
+  },
+  {
+    "word": "chowder",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "diem",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "eider",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "eider duck",
+        "eider down"
+      ]
+    }
+  },
+  {
+    "word": "larkspur",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "lingua",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "lingua franca",
+        "lingua materna"
+      ]
+    }
+  },
+  {
+    "word": "longshore",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "alongshore",
+        "coastal"
+      ]
+    }
+  },
+  {
+    "word": "mineralogy",
+    "verdict": "hold",
+    "why": "광물학을 암석학의 하위 분야라고 정의했지만 노트는 광물학과 암석학의 연구 대상을 구별한다. 지질학의 관련 분과 관계를 공식 자료로 확인해야 한다.",
+    "skips": {
+      "synonyms": "원뜻·용법 검토 보류로 보완도 보류한다."
+    }
+  },
+  {
+    "word": "nob",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a wealthy nob",
+        "a society nob"
+      ]
+    }
+  },
+  {
+    "word": "ovoid",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "an ovoid shape",
+        "an ovoid form"
+      ]
+    }
+  },
+  {
+    "word": "pommy",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a pommy accent",
+        "a pommy tourist"
+      ]
+    }
+  },
+  {
+    "word": "revenant",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a ghostly revenant",
+        "a returning revenant"
+      ]
+    }
+  },
+  {
+    "word": "scrimp",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "scrimp and save",
+        "scrimp on food"
+      ]
+    }
+  },
+  {
+    "word": "sulphuric",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "sulphuric acid",
+        "a sulphuric acid plant"
+      ]
+    }
+  },
+  {
+    "word": "tessera",
+    "verdict": "hold",
+    "why": "adjective 항목이 tesseral이라는 다른 표제의 뜻을 포함한다. tessera의 명사 용법과 파생 형용사의 품사를 분리할 표시 계약 확인이 필요하다.",
+    "skips": {
+      "synonyms": "원뜻·용법 검토 보류로 보완도 보류한다."
+    }
+  },
+  {
+    "word": "topside",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "tripper",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a day tripper",
+        "a holiday tripper"
+      ]
+    }
+  },
+  {
+    "word": "trompe",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "bergamot",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "bergamot oil",
+        "oil of bergamot"
+      ]
+    }
+  },
+  {
+    "word": "caftan",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a silk caftan",
+        "an embroidered caftan"
+      ]
+    }
+  },
+  {
+    "word": "ellipsoid",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "an oblate ellipsoid",
+        "the reference ellipsoid"
+      ]
+    }
+  },
+  {
+    "word": "gigolo",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a professional gigolo",
+        "a handsome gigolo"
+      ]
+    }
+  },
+  {
+    "word": "hypochondria",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "severe hypochondria",
+        "suffer from hypochondria"
+      ]
+    }
+  },
+  {
+    "word": "luxe",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a luxe hotel",
+        "luxe accommodation"
+      ]
+    }
+  },
+  {
+    "word": "oxtail",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "ruminant",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "afoul",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "antinomian",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "arrowroot",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "arrowroot powder",
+        "arrowroot starch"
+      ]
+    }
+  },
+  {
+    "word": "bambino",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a little bambino",
+        "a sleeping bambino"
+      ]
+    }
+  },
+  {
+    "word": "biddy",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "an old biddy",
+        "a nosy biddy"
+      ]
+    }
+  },
+  {
+    "word": "bottler",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "chickweed",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "common chickweed",
+        "chickweed flowers"
+      ]
+    }
+  },
+  {
+    "word": "cour",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "fantail",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "habeas",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "histoire",
+    "verdict": "hold",
+    "why": "예문이 프랑스어 차용 명사 histoire 앞에 a를 두었다. h가 묵음인 표준 발음이라면 an이 필요한지 공식 발음·용례 확인이 필요하다.",
+    "skips": {
+      "collocations": "원뜻·용법 검토 보류로 보완도 보류한다."
+    }
+  },
+  {
+    "word": "mewl",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "mewl softly",
+        "kittens mewl"
+      ]
+    }
+  },
+  {
+    "word": "ragtag",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a ragtag group",
+        "a ragtag army"
+      ]
+    }
+  },
+  {
+    "word": "schist",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "semitone",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a semitone interval",
+        "rise by a semitone"
+      ]
+    }
+  }
+]

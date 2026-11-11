@@ -1,0 +1,406 @@
+[
+  {
+    "word": "complementary",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "jewellery",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "partaken",
+    "verdict": "hold",
+    "why": "대표뜻과 상세뜻에 참여한만 있으나 예문 partaken of the soup는 음식을 먹은 의미여서 예문 해석에 필요한 뜻이 빠졌다."
+  },
+  {
+    "word": "streetlamp",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "terrorize",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cereal",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "snapshot",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "crisscross",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dastardly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "rollicking",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "preen",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "virulence",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "backdoor",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fainthearted",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "glorification",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "handcuffs",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "heedlessness",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "impersonation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "mythical",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "nevermore",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "predominantly",
+    "verdict": "hold",
+    "why": "대표뜻과 상세뜻을 우세하게로만 제시했지만 predominantly residential은 대부분 주거용이라는 구성 비중을 뜻하므로 기본 의미 보완 확인이 필요하다."
+  },
+  {
+    "word": "prejudicial",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "prolongation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "riven",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tactless",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unbend",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "wordless",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "mammoth",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "overestimate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "vaulting",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "monde",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "adage",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "quizzical",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "waggle",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "irresponsibility",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "nous",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sublimate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "gorse",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "lintel",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "amphibious",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "prudish",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "rotund",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "treasonable",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dazzlingly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ideally",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "indeterminate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "inflammable",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "personification",
+    "verdict": "hold",
+    "why": "상단 예문 personification of a blindfolded woman은 여성을 의인화한다는 구조여서 정의를 여성의 모습으로 의인화한다는 의도와 맞는지 구문 확인이 필요하다."
+  },
+  {
+    "word": "slothful",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "squeaky",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "titanic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "untenable",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "versatile",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "eavesdrop",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "excruciating",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "preponderance",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "diametrically",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "locomotion",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "overrated",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "autocratic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "seedy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "serried",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "shifty",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "gangrene",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "marriageable",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "adroitness",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "boisterously",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "briskness",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "considerately",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "exordium",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "farseeing",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "formidably",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "genuineness",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "gibberish",
+    "verdict": "hold",
+    "why": "첫 g를 /ɡ/로 읽지 않는다고 배제한 노트는 /ˈɡɪbərɪʃ/도 인정되는 표준 발음인지 공식 사전 확인이 필요하다."
+  },
+  {
+    "word": "intrepidity",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "introductory",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "mirthful",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "passivity",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pasturage",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "prepossessing",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sainted",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "slightingly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "taciturnity",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tradespeople",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unfruitful",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unsavoury",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "wreathe",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "variability",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "renegade",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "yeah",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fiddler",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "piazza",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "buckskin",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "holler",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "degeneracy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "globular",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "predicate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "resilience",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "palfrey",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "derivation",
+    "verdict": "no_obvious_issue"
+  }
+]

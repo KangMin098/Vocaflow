@@ -1,0 +1,409 @@
+[
+  {
+    "word": "sidetrack",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "strafe",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "grapefruit",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "mistreat",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dauphin",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sharpshooter",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "interregnum",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fission",
+    "verdict": "hold",
+    "why": "상세 정의가 핵분열을 중성자 흡수 후에만 일어나는 반응으로 한정하므로 자발 핵분열을 포함하는 정의인지 확인한다."
+  },
+  {
+    "word": "treadle",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "misfire",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "mollycoddle",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "postulant",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "gudgeon",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "shako",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "stoat",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "grapeshot",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "strongroom",
+    "verdict": "hold",
+    "why": "노트가 vault보다 더 큰 방이라고 크기 관계를 단정하는데 vault도 방 규모일 수 있어 근거를 확인한다."
+  },
+  {
+    "word": "birthmark",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "chignon",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "stepbrother",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "marque",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "buttery",
+    "verdict": "hold",
+    "why": "노트가 명사 용법 자체를 배제하지만 대학 식당·식료품실을 뜻하는 명사 buttery도 가능한지 확인한다."
+  },
+  {
+    "word": "cultus",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dumping",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "empowerment",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hypnotist",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "idyl",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "initiator",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "lawmaker",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "midterm",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "scrofulous",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "supersensible",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "wineskin",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "are",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "automate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "benchmark",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "naturalise",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pulmonary",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "soy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "borderline",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "immobilize",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "crossover",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "undercover",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "maverick",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "axial",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "nexus",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sensitize",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "teak",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bartender",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "puke",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "titillate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unionize",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bespectacled",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "carapace",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hallelujah",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "participle",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cakewalk",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "emplacement",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "investiture",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "imam",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "catacomb",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "outclass",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "stooge",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "domiciliary",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "archeologist",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "patchouli",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "apposition",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cadaver",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bandolier",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "gourmand",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "weathervane",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "chilblain",
+    "verdict": "hold",
+    "why": "동창을 가벼운 동상의 단계로 정의한 부분이 비동결성 동창과 동결성 frostbite의 구별에 맞는지 의료 원전 확인이 필요하다."
+  },
+  {
+    "word": "gyre",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "helot",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "smokestack",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ashlar",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "astrakhan",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tinpot",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "downriver",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "minim",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "marten",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "wardship",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hurly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "samite",
+    "verdict": "hold",
+    "why": "대표·상세 정의가 금사 혼합을 필수로 제시하므로 일반 사미트 직물의 정의에 금실이 필수인지 확인한다."
+  },
+  {
+    "word": "catspaw",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "persiflage",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "halbert",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "handsel",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "malison",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "gammon",
+    "verdict": "hold",
+    "why": "정의가 가몬을 반드시 훈제한 고기로 한정하는데 비훈제 제품도 포함하는지 확인한다."
+  },
+  {
+    "word": "atheistic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "milkweed",
+    "verdict": "hold",
+    "why": "밀크위드를 박주가리속으로 정의했는데 모나크 먹이 식물 Asclepias와 Metaplexis의 속 구별을 식물 원전으로 확인한다."
+  },
+  {
+    "word": "chicory",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "about",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "absoluteness",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "anathematize",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "auroral",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "biggish",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "boatload",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "brooklet",
+    "verdict": "no_obvious_issue"
+  }
+]

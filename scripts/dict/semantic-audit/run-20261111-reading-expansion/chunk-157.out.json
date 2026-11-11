@@ -1,0 +1,405 @@
+[
+  {
+    "word": "myrmidon",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fencer",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "palely",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hundredweight",
+    "verdict": "hold",
+    "why": "상세뜻은 미국식 100파운드를 제시하면서 노트는 100파운드가 아니라고 단정하여 지역별 단위 설명이 충돌한다."
+  },
+  {
+    "word": "futilely",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "abjectly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "anticlimax",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bathtub",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "impiously",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "individualistic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "misinterpretation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "playacting",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "preparedness",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "prolixity",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "readjust",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "reciprocally",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "scary",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "spaciousness",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tactical",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tartness",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unappreciated",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unpitied",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "offshore",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "reshape",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cleric",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bemuse",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "flagging",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "nozzle",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "inept",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "propulsion",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "assertive",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bombshell",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "insular",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "brackish",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "colloquial",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "inane",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "clairvoyant",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "coagulate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "wrongful",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "colossus",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ocular",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "quixotic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "scurrilous",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "gab",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "winsome",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "stroller",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "decrepitude",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "rigmarole",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "racecourse",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pendulous",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "indefensible",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "brickbat",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "onrush",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "piebald",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "postdoctoral",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "reptilian",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "chaffing",
+    "verdict": "hold",
+    "why": "피부 마찰로 쓸리는 뜻은 통상 chafing인데 chaffing의 뜻에 함께 실어 두 철자와 의미를 혼합했는지 공식 사전 확인이 필요하다."
+  },
+  {
+    "word": "fatalistic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pugnacious",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "noddle",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "defaulter",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "requiem",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "statuesque",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "academical",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "aeroplane",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "aforethought",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "appreciably",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "caliber",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "castanets",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "champaign",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "coquettishly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "coyly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "disparagingly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fatter",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fecundity",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fittingly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "flagrantly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "guiltiness",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "gutted",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hardens",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hindmost",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "homeliness",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "inconsequential",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "indebtedness",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "indissolubly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "irrefragable",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "modish",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "officiousness",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pinprick",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "plenteously",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "readjustment",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "reset",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "saucily",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "savageness",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "setup",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "solicitously",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tauntingly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "twenty",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unacknowledged",
+    "verdict": "hold",
+    "why": "acknowledge의 k를 묵음이라고 설명한 노트는 실제 첫 음절 끝의 /k/ 소리를 누락하므로 발음 확인이 필요하다."
+  },
+  {
+    "word": "uncomprehending",
+    "verdict": "no_obvious_issue"
+  }
+]

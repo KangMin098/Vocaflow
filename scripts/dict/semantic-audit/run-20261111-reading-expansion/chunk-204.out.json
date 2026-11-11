@@ -1,0 +1,407 @@
+[
+  {
+    "word": "manciple",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "morceaux",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "epigraph",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sectarianism",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "silencer",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "oceanography",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "burqa",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bedel",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "calcimine",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "centesimal",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "defeasance",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dentifrice",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "enfeoff",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "engrail",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ephebe",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fluoroscope",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "gonfalon",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hoke",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hullaballoo",
+    "verdict": "hold",
+    "why": "노트가 hullabaloo가 더 일반적인 철자라고 주장하므로 표준 hullabaloo/hullaballoo 변이 정보를 확인한다."
+  },
+  {
+    "word": "introit",
+    "verdict": "hold",
+    "why": "상세 형용사 항목이 별도 파생어 introital의 뜻을 표제어 introit에 수록하여 표제어 혼입 여부를 확인한다."
+  },
+  {
+    "word": "jehu",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "jiggery",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ligneous",
+    "verdict": "hold",
+    "why": "노트가 나무로 만든 것을 배제하지만 상세 뜻은 나무로 된을 포함하여 의미 범위의 모순을 확인한다."
+  },
+  {
+    "word": "liman",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "lustrate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "lustrum",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "mangel",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "minnesinger",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "erratum",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "mouthwash",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "gangling",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "nobble",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "prokaryotic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "friday",
+    "verdict": "hold",
+    "why": "대표 예문에서 요일 friday가 소문자로 쓰여 노트의 대문자 원칙과도 충돌하므로 예문 표기를 확인한다."
+  },
+  {
+    "word": "showboat",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "atonal",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "macula",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "patella",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "peckish",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pluperfect",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "shoplifter",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "rondo",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "gingery",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hubcap",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "persimmon",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "flapjack",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "headrest",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "exterminator",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "malapropism",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "capybara",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "assonance",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "underskirt",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "skink",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "meadowlark",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "muezzin",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "goulash",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tubercular",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "grackle",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "april",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "overact",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cesarean",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "incrimination",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "mangosteen",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "raceway",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "a-burning",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "a-foraging",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "a-gaping",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "a-healing",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "a-missing",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "a-mousing",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "a-musing",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "a-reasoning",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "a-recruiting",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "a-sinking",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "a-sprawling",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "a-stealing",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ableism",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "absolutist",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "abstractionist",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "acidic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "adaptor",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "aerodynamics",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "aftermost",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "aggregator",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "airflow",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "airshow",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "alit",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "altruist",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "amateurism",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ambiance",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ambulatory",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "anarchic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "anti-colonial",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "anti-competitive",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "anti-inflammatory",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "anti-materialistic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "anti-vaccination",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "antitrust",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "antivehicle",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "arthritic",
+    "verdict": "hold",
+    "why": "노트가 arthritis와 arthritic의 강세 위치가 이동한다고 하는데 두 단어 모두 두 번째 음절에 강세가 오는지 확인한다."
+  }
+]

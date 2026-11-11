@@ -1,0 +1,872 @@
+[
+  {
+    "word": "excreta",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "human excreta",
+        "animal excreta"
+      ]
+    }
+  },
+  {
+    "word": "fluorine",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "gente",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "collocations": "표제어를 포함하는 자연스러운 학습용 결합 두 개를 확신하기 어려워 보류한다."
+    }
+  },
+  {
+    "word": "guff",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "absolute guff",
+        "a load of guff"
+      ]
+    }
+  },
+  {
+    "word": "gulden",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "Dutch gulden",
+        "one gulden"
+      ]
+    }
+  },
+  {
+    "word": "gusset",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "underarm gusset",
+        "triangular gusset"
+      ]
+    }
+  },
+  {
+    "word": "mandamus",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "writ of mandamus",
+        "petition for mandamus"
+      ]
+    }
+  },
+  {
+    "word": "moire",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "moire pattern",
+        "moire silk"
+      ]
+    }
+  },
+  {
+    "word": "moll",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a gangster's moll",
+        "a gun moll"
+      ]
+    }
+  },
+  {
+    "word": "muzzy",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "feel muzzy",
+        "a muzzy head"
+      ]
+    }
+  },
+  {
+    "word": "nymphomaniac",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "collocations": "표제어를 포함하는 자연스러운 학습용 결합 두 개를 확신하기 어려워 보류한다."
+    }
+  },
+  {
+    "word": "objets",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "percept",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "visual percept",
+        "auditory percept"
+      ]
+    }
+  },
+  {
+    "word": "pimento",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "red pimento",
+        "pimento cheese"
+      ]
+    }
+  },
+  {
+    "word": "pinking",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "strop",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "subtend",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "subtend an angle",
+        "subtend a right angle"
+      ]
+    }
+  },
+  {
+    "word": "tapir",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "volute",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "Ionic volute",
+        "carved volute"
+      ]
+    }
+  },
+  {
+    "word": "togetherness",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "closeness",
+        "intimacy"
+      ]
+    }
+  },
+  {
+    "word": "albino",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "conveyancer",
+    "verdict": "hold",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    },
+    "why": "노트가 미국 글에는 나오지 않는다고 단정하지만 미국에서도 부동산 양도 업무와 그 담당자를 지칭할 수 있어 지역 제한을 재확인할 필요가 있다."
+  },
+  {
+    "word": "aeolian",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "aeolian deposits",
+        "aeolian erosion"
+      ]
+    }
+  },
+  {
+    "word": "artesian",
+    "verdict": "hold",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    },
+    "why": "뜻이 모든 artesian well에 지표로 저절로 분출하는 성질이 있다고 설명한다. 피압 대수층의 물이 지표까지 솟는 flowing artesian well과 구별이 필요한지 확인해야 한다."
+  },
+  {
+    "word": "beaucoup",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "beaucoup money",
+        "beaucoup bucks"
+      ]
+    }
+  },
+  {
+    "word": "bren",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "Bren gun",
+        "Bren gunner"
+      ]
+    }
+  },
+  {
+    "word": "bub",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "collocations": "표제어를 포함하는 자연스러운 학습용 결합 두 개를 확신하기 어려워 보류한다."
+    }
+  },
+  {
+    "word": "capella",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "bright Capella",
+        "observe Capella"
+      ]
+    }
+  },
+  {
+    "word": "chinoiserie",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "cripes",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "collocations": "표제어를 포함하는 자연스러운 학습용 결합 두 개를 확신하기 어려워 보류한다."
+    }
+  },
+  {
+    "word": "dolmen",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "Neolithic dolmen",
+        "stone dolmen"
+      ]
+    }
+  },
+  {
+    "word": "finis",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "write finis",
+        "marked finis"
+      ]
+    }
+  },
+  {
+    "word": "flexure",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "beam flexure",
+        "elastic flexure"
+      ]
+    }
+  },
+  {
+    "word": "genomics",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "hokey",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "hokey dialogue",
+        "a hokey ending"
+      ]
+    }
+  },
+  {
+    "word": "lugger",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "mezzo",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "mezzo forte",
+        "mezzo piano"
+      ]
+    }
+  },
+  {
+    "word": "peregrinate",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "peregrinate through Europe",
+        "peregrinate across Asia"
+      ]
+    }
+  },
+  {
+    "word": "potshot",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "rosin",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "violin rosin",
+        "apply rosin"
+      ]
+    }
+  },
+  {
+    "word": "saltire",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "diagonal cross",
+        "Saint Andrew's cross"
+      ]
+    }
+  },
+  {
+    "word": "sodomite",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "collocations": "표제어를 포함하는 자연스러운 학습용 결합 두 개를 확신하기 어려워 보류한다."
+    }
+  },
+  {
+    "word": "staph",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "staph infection",
+        "staph bacteria"
+      ]
+    }
+  },
+  {
+    "word": "whin",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "yellow whin",
+        "flowering whin"
+      ]
+    }
+  },
+  {
+    "word": "ancien",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "arnica",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "cruzado",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "deadhead",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "dhow",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "extrasolar",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "gilder",
+    "verdict": "hold",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    },
+    "why": "노트가 gilder와 guilder의 발음이 다르다고 하지만 두 단어는 통상 같은 발음이므로 발음 구별 안내를 확인해야 한다."
+  },
+  {
+    "word": "highfalutin",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "highfalutin language",
+        "highfalutin nonsense"
+      ]
+    }
+  },
+  {
+    "word": "instar",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "lodestar",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a guiding lodestar",
+        "a moral lodestar"
+      ]
+    }
+  },
+  {
+    "word": "mana",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "maraschino",
+    "verdict": "hold",
+    "fills": {
+      "collocations": [
+        "maraschino cherry",
+        "maraschino liqueur"
+      ]
+    },
+    "why": "노트가 이탈리아어 원음을 마라스치노라고 적었으나 이탈리아어 sch는 이 환경에서 /sk/로 읽으므로 원음 설명을 확인해야 한다."
+  },
+  {
+    "word": "mondo",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "mondo party",
+        "mondo burger"
+      ]
+    }
+  },
+  {
+    "word": "paten",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "polonaise",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "poppycock",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "absolute poppycock",
+        "utter poppycock"
+      ]
+    }
+  },
+  {
+    "word": "quicklime",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "quicklime powder",
+        "burn quicklime"
+      ]
+    }
+  },
+  {
+    "word": "scram",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "scram out of here",
+        "scram right now"
+      ]
+    }
+  },
+  {
+    "word": "technocracy",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "wampum",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "wampum belt",
+        "wampum beads"
+      ]
+    }
+  },
+  {
+    "word": "whicker",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "whicker softly",
+        "whicker with excitement"
+      ]
+    }
+  },
+  {
+    "word": "aitch",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "ampulla",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "archimandrite",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "an Orthodox archimandrite",
+        "the monastery's archimandrite"
+      ]
+    }
+  },
+  {
+    "word": "aspidistra",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "potted aspidistra",
+        "an aspidistra plant"
+      ]
+    }
+  },
+  {
+    "word": "auscultate",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "boondocks",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "in the boondocks",
+        "out in the boondocks"
+      ]
+    }
+  },
+  {
+    "word": "cento",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "geometer",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a Greek geometer",
+        "a skilled geometer"
+      ]
+    }
+  },
+  {
+    "word": "gooseflesh",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "give someone gooseflesh",
+        "gooseflesh on her arms"
+      ]
+    }
+  },
+  {
+    "word": "hominy",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "hotchpotch",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a complete hotchpotch",
+        "a hotchpotch of styles"
+      ]
+    }
+  },
+  {
+    "word": "hyperbola",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "ichor",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "golden ichor",
+        "divine ichor"
+      ]
+    }
+  },
+  {
+    "word": "lenten",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "austere",
+        "abstemious"
+      ]
+    }
+  },
+  {
+    "word": "libero",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "manilla",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "manilla envelope",
+        "manilla folder"
+      ]
+    }
+  },
+  {
+    "word": "nauseam",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "oast",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "obligato",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "violin obligato",
+        "flute obligato"
+      ]
+    }
+  },
+  {
+    "word": "parlement",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "perlite",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "pomander",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "preterite",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "preterite tense",
+        "preterite forms"
+      ]
+    }
+  },
+  {
+    "word": "quadrature",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "quai",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "along the quai",
+        "a riverside quai"
+      ]
+    }
+  },
+  {
+    "word": "ragweed",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "ragweed pollen",
+        "ragweed allergy"
+      ]
+    }
+  },
+  {
+    "word": "sainte",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "collocations": "표제어를 포함하는 자연스러운 학습용 결합 두 개를 확신하기 어려워 보류한다."
+    }
+  },
+  {
+    "word": "tike",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "little tike",
+        "cheeky tike"
+      ]
+    }
+  },
+  {
+    "word": "vires",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "powers",
+        "authority"
+      ]
+    }
+  },
+  {
+    "word": "wintergreen",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "wintergreen oil",
+        "wintergreen flavor"
+      ]
+    }
+  },
+  {
+    "word": "benzine",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "petroleum benzine",
+        "benzine solvent"
+      ]
+    }
+  },
+  {
+    "word": "candlewick",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "combi",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "consanguineous",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "consanguineous marriage",
+        "consanguineous relatives"
+      ]
+    }
+  },
+  {
+    "word": "coreopsis",
+    "verdict": "hold",
+    "fills": {
+      "collocations": [
+        "yellow coreopsis",
+        "coreopsis flowers"
+      ]
+    },
+    "why": "상세 뜻이 기생초속 전체를 다년초로 설명하지만 이 속에는 일년생 기생초도 포함되므로 생육형을 한정한 정의를 확인해야 한다."
+  }
+]

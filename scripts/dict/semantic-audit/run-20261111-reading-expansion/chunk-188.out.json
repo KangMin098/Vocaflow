@@ -1,0 +1,406 @@
+[
+  {
+    "word": "roustabout",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "costive",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "peart",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tallage",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "crosswalk",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "consumable",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "disengagement",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "disorientation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "mandoline",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "nonstop",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "palatine",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pm",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "schematic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dichotomy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sclerosis",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "storytelling",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ostracise",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "boomer",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "extrude",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bikini",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "vocalist",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bicarbonate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "geste",
+    "verdict": "hold",
+    "why": "상세 형용사 항목이 별도 단어 gestural의 뜻을 geste 자체 뜻처럼 제시하여 혼입 여부를 확인한다."
+  },
+  {
+    "word": "prophylaxis",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bairn",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "disestablish",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "quaternary",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hippocampus",
+    "verdict": "hold",
+    "why": "노트가 hippocampuses 복수형을 배제하는데 영어식 복수도 허용하는 표준 사전과 맞는지 확인한다."
+  },
+  {
+    "word": "archon",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "exogamy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "roughneck",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "thorium",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "arroyo",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "joshing",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pigmentation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "noetic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pemmican",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "anteater",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "longhorn",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "moorhen",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "exarch",
+    "verdict": "hold",
+    "why": "대표·상세 뜻의 총주교가 patriarch와 별도인 동방교회의 exarch 직함에 맞는지 교회 원전 확인이 필요하다."
+  },
+  {
+    "word": "yashmak",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bobcat",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "googly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "along",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "beta",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bushranger",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "co-design",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cyclical",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "denominationalism",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "echolocation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "eclecticism",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "frumpy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hedonism",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "institutionalized",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "internalize",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "misalliance",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "normalcy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "readability",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "reportedly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "salesmanship",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "spontoon",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "subfield",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "programmer",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hype",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "majors",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "contraceptive",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "coworker",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fiduciary",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pharaoh",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "weaponry",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "android",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "goof",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "predate",
+    "verdict": "hold",
+    "why": "노트가 잡아먹다 용법을 배제하지만 상세 뜻에 해당 동사 뜻이 있어 모순을 확인한다."
+  },
+  {
+    "word": "springer",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "breastfeed",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "schizophrenic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "angina",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "disjunction",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hereinafter",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sanitize",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "screenwriter",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "disenfranchise",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "encyclical",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pharisee",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bleacher",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "reassessment",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "legume",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "wiper",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "shaman",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "doorman",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dreadnought",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hula",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sundae",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "troublemaker",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "humanism",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "beatnik",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "emend",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "streptococcus",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pusher",
+    "verdict": "no_obvious_issue"
+  }
+]

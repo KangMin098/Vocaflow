@@ -1,0 +1,406 @@
+[
+  {
+    "word": "unscathed",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "gist",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "piquant",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "punctilious",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "springy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "affably",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "beardless",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "brokenly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hopefulness",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hungrily",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ignorantly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "incoherently",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "indistinctly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "lavishly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "loquacity",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "thankless",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "undeveloped",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unrecognizable",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "badger",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "statistical",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "media",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "wow",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "align",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "mace",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "soothsayer",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pallet",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "diagram",
+    "verdict": "hold",
+    "why": "make a diagram을 틀린 조합으로 배제한 노트는 도표를 만들다라는 자연스러운 영어 결합 확인이 필요하다."
+  },
+  {
+    "word": "penal",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "assimilation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "census",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hedgehog",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "prayerbook",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unscrew",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "redound",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "scrutinise",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "scepter",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ogle",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "availability",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "teacup",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pedant",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "malcontent",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "posse",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "whittle",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ruse",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "opine",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "irreconcilable",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "coquette",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pickpocket",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "buttercup",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "condolence",
+    "verdict": "hold",
+    "why": "단수 condolence는 명사 앞에서만 자연스럽다는 노트가 대표 예문 card of condolence와 직접 충돌한다."
+  },
+  {
+    "word": "idealist",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "append",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fetish",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "foment",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "caustic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "serenade",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "vesper",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "osier",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "jackal",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "counterpoise",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "irascible",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sorrel",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "attenuate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dependant",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "broadside",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "functionary",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "impale",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ogre",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "lynx",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "seasick",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "devastation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "incitement",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "knightly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "nuptials",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "delve",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pretentious",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "exponent",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "incendiary",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "clarion",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "domesticated",
+    "verdict": "hold",
+    "why": "상세뜻에는 가정에 익숙한을 싣고 노트는 야생 동식물을 길들인 뜻뿐이라고 단정하여 의미 설명이 충돌한다."
+  },
+  {
+    "word": "judicially",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "miserly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bizarre",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "thrall",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "underworld",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "irreverent",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "underrate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "disquisition",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "disagreeably",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "eggshell",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "falsity",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "gluttony",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "nonexistent",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "shepherdess",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "steadfastness",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unrestricted",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "impromptu",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ramshackle",
+    "verdict": "hold",
+    "why": "ramshackle이 명사 앞에서만 쓰이는 형용사라고 단정한 노트는 서술 형용사 용법 확인이 필요하다."
+  },
+  {
+    "word": "succulent",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "spittle",
+    "verdict": "no_obvious_issue"
+  }
+]

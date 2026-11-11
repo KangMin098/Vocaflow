@@ -1,0 +1,407 @@
+[
+  {
+    "word": "canny",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "accusative",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "equine",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bouillon",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "grouch",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "lam",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "litigious",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "simian",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "magenta",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "breadfruit",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hidebound",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "essayist",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "overlord",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "harmonica",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unreadable",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bookmaker",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "overshoot",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "personable",
+    "verdict": "hold",
+    "why": "노트가 외모 평가를 배제하지만 상세 뜻에는 외모·성격 양쪽의 매력이 명시되어 있어 노트 범위를 확인한다."
+  },
+  {
+    "word": "meteoric",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "farrago",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "robustly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fracas",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hasp",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "mammon",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "moue",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tinny",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dressy",
+    "verdict": "hold",
+    "why": "노트가 사람에게 쓰면 어색하다고 배제하지만 상세 뜻에는 옷을 잘 차려입는 뜻도 있어 확인한다."
+  },
+  {
+    "word": "jonquil",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "subsoil",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "effervescent",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "convolvulus",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "jeremiad",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "gamely",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "nervy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "febrile",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "twisty",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "baa",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "rangy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "supersensitive",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "broody",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "grandam",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "matutinal",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "conviviality",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "belladonna",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bluebird",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "rheumy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "shipload",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tigerish",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "abridgement",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "acreage",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "additive",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "aftereffect",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "anemic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "animalism",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "arbitrariness",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "artfulness",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "astrological",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "auricular",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "begetter",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bestead",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bossy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "calumnious",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "churlishness",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cloudburst",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "collapsible",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "comedown",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "conflux",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cooings",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "copiousness",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "crazily",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "discordance",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dispersal",
+    "verdict": "hold",
+    "why": "대표 품사가 adjective인데 상세 뜻의 모든 항목과 예문 및 노트는 noun이므로 원본 품사 경로를 확인한다."
+  },
+  {
+    "word": "distressfully",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "egotistic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ejection",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "extirpation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "functionally",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "handily",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "harrying",
+    "verdict": "hold",
+    "why": "노트는 y 앞에 자음이 없다고 하나 철자 r이 있으므로 -ing 결합 규칙 설명을 확인한다."
+  },
+  {
+    "word": "honied",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "housebreaker",
+    "verdict": "hold",
+    "why": "상세 뜻이 사람이 없는 집에서의 절도만으로 한정되어 있어 실제 침입 절도 의미에 점유자 부재가 필수인지 확인한다."
+  },
+  {
+    "word": "huffily",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "immaturity",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "imposingly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "improbably",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "irreplaceable",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "liturgical",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "mealymouthed",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "opposers",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "outface",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "overmatched",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "overpast",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pacifically",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "panicky",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "participator",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pervious",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "quenchless",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "re-ascend",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "repainted",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sodomy",
+    "verdict": "no_obvious_issue"
+  }
+]

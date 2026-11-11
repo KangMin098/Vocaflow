@@ -1,0 +1,407 @@
+[
+  {
+    "word": "deposition",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dope",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "aggressor",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "libation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "confute",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "chancel",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hyacinth",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "doorkeeper",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "specialize",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "invalidate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "gunwale",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "crystallize",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "seacoast",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "stigma",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "armament",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "crinkle",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "auctioneer",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "capsize",
+    "verdict": "hold",
+    "why": "상세뜻에 배를 뒤집는 타동사 용법을 포함하면서 노트는 자동사로만 쓰는 것처럼 제한하여 구문 설명이 충돌한다."
+  },
+  {
+    "word": "pigtail",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "actuality",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "seminary",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hawking",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "petrify",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "trumpeter",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "afeard",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cynic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dishonored",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "importation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "kinsfolk",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "regional",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "negligible",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "wiggle",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hoodwink",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sward",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "quadrangle",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "grandsire",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "neutralize",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "shortage",
+    "verdict": "hold",
+    "why": "상단 예문이 shortage를 쓰는 완결 문장이 아니라 deficit의 의미를 설명하는 조각처럼 저장되어 표제어 용법을 보여 주지 못한다."
+  },
+  {
+    "word": "habituate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "aphorism",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bigotry",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "scurvy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "demented",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "restorative",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bauble",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "analytical",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "epicure",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "mangy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "swain",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "null",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "incandescent",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bugbear",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fairytale",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "gunshot",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "seawater",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "affluent",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "oasis",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "quip",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "incoherence",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "mentality",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "opulence",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "outdoors",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unwound",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "lotus",
+    "verdict": "hold",
+    "why": "연꽃을 수련과 식물로 분류했지만 일반적인 연꽃 Nelumbo와 수련류는 별도 과로 구별되므로 공식 생물 자료 확인이 필요하다."
+  },
+  {
+    "word": "disconcert",
+    "verdict": "hold",
+    "why": "사람이 주어면 수동형이어야 한다는 노트는 한 사람이 다른 사람을 당혹시키는 타동사 능동 용법을 배제한다."
+  },
+  {
+    "word": "gory",
+    "verdict": "hold",
+    "why": "상세뜻에 시시콜콜한·지나치게 상세한을 포함하면서 노트는 피가 보이는 장면에만 쓴다고 제한하여 의미 설명이 충돌한다."
+  },
+  {
+    "word": "savory",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "trenchant",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "vociferous",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "argumentative",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "quintessence",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "punishable",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cadaverous",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "affrighted",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "appreciatively",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ashy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "crisply",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "exhaustive",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "highborn",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "rhythmical",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sedulously",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "spitefully",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unbiased",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "uncivil",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "uncut",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unjustifiable",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "untaught",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "untrustworthy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bobbed",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "disorganized",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sequester",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "terse",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "meticulous",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pith",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bribery",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "handshake",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "phosphorescent",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hackneyed",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "venturesome",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "barefaced",
+    "verdict": "no_obvious_issue"
+  }
+]

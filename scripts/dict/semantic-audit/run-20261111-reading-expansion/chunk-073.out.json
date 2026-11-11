@@ -1,0 +1,802 @@
+[
+  {
+    "word": "carboxylase",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "carboxylation",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "chemiosmotic",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "compensators",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "criminalize",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "criminalize possession",
+        "criminalize dissent"
+      ]
+    }
+  },
+  {
+    "word": "doggery",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a low doggery",
+        "a dirty doggery"
+      ]
+    }
+  },
+  {
+    "word": "esport",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "ethnographer",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "extralocal",
+    "verdict": "hold",
+    "why": "extralocal이 서술어 자리에 올 수 없다는 노트의 품사 제한은 근거가 불분명하여 사전 대조가 필요하다.",
+    "skips": {
+      "synonyms": "원뜻·용법 검토 보류로 보완도 보류한다."
+    }
+  },
+  {
+    "word": "extremal",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "functionalist",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "gerontologist",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "clinical gerontologist",
+        "a leading gerontologist"
+      ]
+    }
+  },
+  {
+    "word": "indrawal",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "inhibitory",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "inhibitory effect",
+        "inhibitory neurons"
+      ]
+    }
+  },
+  {
+    "word": "login",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "microalgae",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "multi-perspectival",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "nightsoil",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "nightsoil collection",
+        "nightsoil manure"
+      ]
+    }
+  },
+  {
+    "word": "non-immigrant",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "nonzero",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "pathologist",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "forensic pathologist",
+        "clinical pathologist"
+      ]
+    }
+  },
+  {
+    "word": "peripartum",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "polycentric",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "postmodernity",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "prophetism",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "proteome",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "rescript",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "imperial rescript",
+        "papal rescript"
+      ]
+    }
+  },
+  {
+    "word": "resocialized",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "were resocialized",
+        "resocialized the recruits"
+      ]
+    }
+  },
+  {
+    "word": "samadhi",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "semi-professional",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "subcultural",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "tangential",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "tangential force",
+        "tangential remarks"
+      ]
+    }
+  },
+  {
+    "word": "waxlight",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "carcinogen",
+    "verdict": "hold",
+    "why": "carcinogen의 강세를 두 번째 음절이라고 안내한 발음 노트는 통상 첫 음절 강세와 달라 공식 사전 확인이 필요하다.",
+    "skips": {
+      "synonyms": "원뜻·용법 검토 보류로 보완도 보류한다."
+    }
+  },
+  {
+    "word": "spectra",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "pulsar",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "hermeneutic",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "myocardial",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "ethnocentric",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "overspend",
+    "verdict": "hold",
+    "why": "목적어 없이 자동사로만 쓴다는 노트는 overspend a budget 같은 타동사 용법을 배제하므로 공식 사전 확인이 필요하다.",
+    "skips": {
+      "synonyms": "원뜻·용법 검토 보류로 보완도 보류한다."
+    }
+  },
+  {
+    "word": "cellophane",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "chomp",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "chomp on carrots",
+        "chomp at the bit"
+      ]
+    }
+  },
+  {
+    "word": "constructivism",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "gasket",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "templar",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a medieval Templar",
+        "a Templar knight"
+      ]
+    }
+  },
+  {
+    "word": "academe",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "the halls of academe",
+        "the world of academe"
+      ]
+    }
+  },
+  {
+    "word": "dreadlock",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "gastritis",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "parametric",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "phospholipid",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "salmonella",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "bauxite",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "ciprofloxacin",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "oral ciprofloxacin",
+        "ciprofloxacin resistance"
+      ]
+    }
+  },
+  {
+    "word": "fink",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a dirty fink",
+        "a rat fink"
+      ]
+    }
+  },
+  {
+    "word": "okapi",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a young okapi",
+        "okapi habitat"
+      ]
+    }
+  },
+  {
+    "word": "phosphor",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "pinto",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "quinone",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "quinone formation",
+        "quinone derivatives"
+      ]
+    }
+  },
+  {
+    "word": "anticlerical",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "clich",
+    "verdict": "hold",
+    "why": "clich는 cliché에서 액센트만 뺀 표기가 아니다. 무액센트 표기는 cliche이므로 표제어·노트의 철자 손상 여부 확인이 필요하다.",
+    "skips": {
+      "collocations": "원뜻·용법 검토 보류로 보완도 보류한다."
+    }
+  },
+  {
+    "word": "epigenetic",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "musculoskeletal",
+    "verdict": "hold",
+    "why": "형용사여서 늘 뒤에 명사가 붙는다는 노트는 서술 용법을 배제하는 과도한 제한이므로 확인이 필요하다.",
+    "skips": {
+      "synonyms": "원뜻·용법 검토 보류로 보완도 보류한다."
+    }
+  },
+  {
+    "word": "necropsy",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "perform a necropsy",
+        "necropsy findings"
+      ]
+    }
+  },
+  {
+    "word": "sashay",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "sashay across the room",
+        "sashay down the runway"
+      ]
+    }
+  },
+  {
+    "word": "stroma",
+    "verdict": "hold",
+    "why": "복수형 stromas를 틀린 형태로 단정한 노트는 stromata와 함께 인정되는지 사전 확인이 필요하다.",
+    "skips": {
+      "synonyms": "원뜻·용법 검토 보류로 보완도 보류한다."
+    }
+  },
+  {
+    "word": "underpants",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "homophobic",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "dyspnoea",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "severe dyspnoea",
+        "exertional dyspnoea"
+      ]
+    }
+  },
+  {
+    "word": "escapement",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "lepton",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "locution",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "an awkward locution",
+        "an archaic locution"
+      ]
+    }
+  },
+  {
+    "word": "screener",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "subcontinent",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "barf",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "barf up lunch",
+        "almost barf"
+      ]
+    }
+  },
+  {
+    "word": "biophysics",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "biosensor",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "bunion",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "hoplite",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "jackhammer",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "pneumatic jackhammer",
+        "operate a jackhammer"
+      ]
+    }
+  },
+  {
+    "word": "querida",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "collocations": "표제어를 포함하는 자연스러운 연어 두 개를 확실히 확보하지 못했다."
+    }
+  },
+  {
+    "word": "ureter",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "veld",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "open veld",
+        "dry veld"
+      ]
+    }
+  },
+  {
+    "word": "receivership",
+    "verdict": "hold",
+    "why": "bankruptcy를 청산이 끝난 상태라고 설명하여 파산 절차와 청산 완료를 혼동한다. 법률 용어 사전 확인이 필요하다.",
+    "skips": {
+      "synonyms": "원뜻·용법 검토 보류로 보완도 보류한다."
+    }
+  },
+  {
+    "word": "auberge",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a country auberge",
+        "a charming auberge"
+      ]
+    }
+  },
+  {
+    "word": "chloramphenicol",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "chloramphenicol resistance",
+        "topical chloramphenicol"
+      ]
+    }
+  },
+  {
+    "word": "compleat",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "the compleat angler",
+        "a compleat professional"
+      ]
+    }
+  },
+  {
+    "word": "crabapple",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "crabapple tree",
+        "crabapple blossoms"
+      ]
+    }
+  },
+  {
+    "word": "disconfirm",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "refute",
+        "disprove"
+      ]
+    }
+  },
+  {
+    "word": "fumarole",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "kiva",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "megachurch",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "micronutrient",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "moa",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "ovipositor",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "photonic",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "quintile",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "scrummage",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a contested scrummage",
+        "scrummage formation"
+      ]
+    }
+  },
+  {
+    "word": "strep",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "strep throat",
+        "strep infection"
+      ]
+    }
+  },
+  {
+    "word": "tubercle",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "greater tubercle",
+        "tubercle bacillus"
+      ]
+    }
+  },
+  {
+    "word": "airtime",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  }
+]

@@ -1,0 +1,405 @@
+[
+  {
+    "word": "ex",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "stutter",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "knead",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dressmaker",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "schoolroom",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "leopard",
+    "verdict": "hold",
+    "why": "노트가 한국어에서는 leopard·cheetah·jaguar를 모두 표범이라고 부른다고 하지만 치타와 재규어는 한국어에서도 구별된 동물 이름이므로 종명 비교 설명을 확인해야 한다."
+  },
+  {
+    "word": "infidelity",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "southeast",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "slum",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "discontinue",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "manacle",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "overdo",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pamper",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "covetous",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "reopen",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "satirical",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "forewarn",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fanaticism",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "covetousness",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "illiterate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "immorality",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "recipient",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "insipid",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "endlessly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pygmy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "deportment",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "lassitude",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "healthful",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sepulchral",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "three",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "stranded",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "conjugal",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "wantonly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "paramount",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sparse",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sardonic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hearsay",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "coy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "domination",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "favorably",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "honorably",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hospitably",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "stimulant",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "immutable",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "estimable",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "passable",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "flabby",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "efficiently",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "intertwine",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "lustrous",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "suitably",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "thankfully",
+    "verdict": "hold",
+    "why": "노트가 감사하며라는 동사 수식 용법을 어색하다고 배제하지만 thankfully에는 감사하는 태도로라는 뜻도 있어 문장부사 전용이라는 설명을 확인해야 한다."
+  },
+  {
+    "word": "unbuttoned",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unobtrusive",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "untroubled",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unwieldy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "suave",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "abruptness",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "impartially",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "inexpressibly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "thoughtfulness",
+    "verdict": "hold",
+    "why": "노트가 thoughtful의 생각에 잠긴 뜻을 배제하지만 thoughtful에는 배려하는 뜻 외 깊이 생각하는 뜻도 있어 의미 제한을 확인해야 한다."
+  },
+  {
+    "word": "bray",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "rector",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "printer",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dogma",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "uniformity",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "eradicate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pertain",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "entity",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "wean",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "presuppose",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sluice",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "acclamation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "gangway",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "invigorate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "mitigation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "moonbeam",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "reecho",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cant",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "wheedle",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "declivity",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "devotee",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "clarity",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dapple",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "vial",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "debar",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "propitiate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "malefactor",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "blazon",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "layman",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fester",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "basely",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "flooding",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dearth",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "toleration",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "candor",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "seaward",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "headdress",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "multiplication",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "obsolete",
+    "verdict": "no_obvious_issue"
+  }
+]

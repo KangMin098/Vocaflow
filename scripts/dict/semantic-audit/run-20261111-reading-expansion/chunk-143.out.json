@@ -1,0 +1,408 @@
+[
+  {
+    "word": "cornet",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "workroom",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "delegation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "diffusion",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "imitator",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "showman",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "interrogatory",
+    "verdict": "hold",
+    "why": "노트는 형용사 용법을 interrogative로만 돌리지만 상세 뜻에 interrogatory의 형용사 질문하는이 있어 모순을 확인한다."
+  },
+  {
+    "word": "impersonate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "outlast",
+    "verdict": "hold",
+    "why": "노트가 사람보다 오래 사는 뜻을 배제하는데 상세 뜻의 오래 살아남다와 실제 용법 범위를 확인한다."
+  },
+  {
+    "word": "guerdon",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "enactment",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "patronise",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "eschew",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "lather",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dramatist",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "paramour",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "baste",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "materialistic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "platitude",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "botanist",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "brunette",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tun",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "peroration",
+    "verdict": "hold",
+    "why": "노트는 연설 마지막 부분만으로 한정하지만 상세 뜻에는 독립적인 장황한 연설도 있어 확인한다."
+  },
+  {
+    "word": "cupidity",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "frugality",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pinpoint",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "vampire",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fop",
+    "verdict": "hold",
+    "why": "상세 형용사 항목이 별도 파생어 foppish의 뜻을 fop 자체 뜻처럼 수록하여 표제어 혼입 여부를 확인한다."
+  },
+  {
+    "word": "posy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "gimlet",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "souse",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "forebode",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "frequenter",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "immersion",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sugarcane",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "germinate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "itinerant",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "commemoration",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "blackberry",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "baying",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bricklayer",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "predestination",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "apostrophize",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "nonexistence",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "temporize",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "outgrow",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "brawn",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "guffaw",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fritter",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "navigable",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sluggard",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "chaplet",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "congestion",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "gravitate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "headsman",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "subconsciously",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "eerie",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "provisional",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "quirk",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "grandiose",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "idealism",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "nonplussed",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "escutcheon",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "undistinguished",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "underclothes",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "coiffure",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "accredited",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "awfulness",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "countrywoman",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "disgracefully",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "manageable",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "mythological",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "peacefulness",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "slanderous",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "traitorous",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unequally",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tang",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "creepy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "onerous",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "surcharge",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "battlement",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "outshine",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "stucco",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unrecognized",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fealty",
+    "verdict": "hold",
+    "why": "노트가 마음가짐의 충성을 배제하고 공개 맹세 행위로 한정하지만 상세 뜻은 충성·헌신을 포함하므로 확인한다."
+  },
+  {
+    "word": "slipshod",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unrequited",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "plucky",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tortoiseshell",
+    "verdict": "hold",
+    "why": "상세 뜻이 tortoiseshell 고양이를 삼색 고양이로 정의하여 흰색을 포함하는 calico와의 구별에 맞는지 확인한다."
+  },
+  {
+    "word": "authoritatively",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bungling",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "monarchical",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pathless",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "superscription",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unavoidably",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unmerited",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "longevity",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "scathing",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "appetizing",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "glib",
+    "verdict": "no_obvious_issue"
+  }
+]

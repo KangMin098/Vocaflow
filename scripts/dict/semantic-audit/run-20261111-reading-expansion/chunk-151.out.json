@@ -1,0 +1,405 @@
+[
+  {
+    "word": "honeyed",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hourglass",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "imperatively",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "incriminating",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "livelong",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "overborne",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pebbly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "powerlessness",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "progressively",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "proprietary",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "rotundity",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "satirically",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sickeningly",
+    "verdict": "hold",
+    "why": "상단 예문은 sickeningly 대신 disgustingly를 쓰는 문장 조각이어서 표제어 자체의 용법을 보여 주지 못한다."
+  },
+  {
+    "word": "signally",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sublimely",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tastefully",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tediousness",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "traditionally",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unconquered",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "uncritical",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "undismayed",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unknowingly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unprejudiced",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unsolved",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "waxy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "abbess",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tumor",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "accretion",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "debut",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "quantitative",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ferryman",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "adjutant",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "coyote",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "suction",
+    "verdict": "hold",
+    "why": "상세뜻에 흡입하다라는 동사를 포함하면서 노트는 suction 자체를 동사로 쓰지 말라고 하여 품사 설명이 충돌한다."
+  },
+  {
+    "word": "troupe",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dike",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "altruistic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sophism",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "auditory",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fibers",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "huntress",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "summarize",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "reciprocity",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "earthwork",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fourpence",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "missus",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "objector",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "striker",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "grizzly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "procreation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "rightfully",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cameo",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ingot",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tanner",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "brutalize",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "coffeehouse",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "plumber",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "mandarin",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dissenter",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "forecastle",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "somewhere",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "symbolical",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "registry",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cognition",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "rowdy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "retrograde",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "carte",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "splotch",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "misdemeanour",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "overpass",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "airtight",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fruitfulness",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "wildflower",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "juror",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "debilitate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "stoic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "alchemy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "wholehearted",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "reactionary",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "temperamental",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "baton",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "horsepower",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "crucifixion",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "lazuli",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "vegetate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "anodyne",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "genealogical",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "agitator",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "easterly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pattens",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "contrariety",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "arithmetical",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "clayey",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "credibility",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "lockup",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "plurality",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "shipment",
+    "verdict": "hold",
+    "why": "대표뜻과 상세뜻은 선적 행위만 제시하지만 예문의 shipment arrived는 운송된 화물·발송품을 뜻하여 필요한 사물 의미가 빠졌다."
+  },
+  {
+    "word": "traceable",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sensory",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "casing",
+    "verdict": "no_obvious_issue"
+  }
+]

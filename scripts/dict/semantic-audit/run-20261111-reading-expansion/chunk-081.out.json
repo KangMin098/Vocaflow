@@ -1,0 +1,838 @@
+[
+  {
+    "word": "timbale",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "seafood timbale",
+        "vegetable timbale"
+      ]
+    }
+  },
+  {
+    "word": "tootsie",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "sweetheart",
+        "darling"
+      ]
+    }
+  },
+  {
+    "word": "tope",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "tope shark",
+        "catch a tope"
+      ]
+    }
+  },
+  {
+    "word": "tourmaline",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "transshipment",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "trillium",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "white trillium",
+        "red trillium"
+      ]
+    }
+  },
+  {
+    "word": "tuberculin",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "whipsaw",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "collocations": "표제어를 포함하는 자연스러운 학습용 결합 두 개를 확신하기 어려워 보류한다."
+    }
+  },
+  {
+    "word": "theologically",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "meta",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "self-referential",
+        "self-reflexive"
+      ]
+    }
+  },
+  {
+    "word": "solenoid",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "floodwater",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "actinic",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "ani",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "beefeater",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a uniformed beefeater",
+        "a Tower beefeater"
+      ]
+    }
+  },
+  {
+    "word": "biomedicine",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "boric",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "boric acid",
+        "boric oxide"
+      ]
+    }
+  },
+  {
+    "word": "breccia",
+    "verdict": "hold",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    },
+    "why": "노트가 breccia에 없는 철자 ch의 발음을 설명한다. 실제 철자 cc가 /tʃ/로 실현되는 설명인지 확인해야 한다."
+  },
+  {
+    "word": "carbonyl",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "carbonyl group",
+        "carbonyl compound"
+      ]
+    }
+  },
+  {
+    "word": "chorea",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "Huntington's chorea",
+        "Sydenham's chorea"
+      ]
+    }
+  },
+  {
+    "word": "cogito",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "confab",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a private confab",
+        "a friendly confab"
+      ]
+    }
+  },
+  {
+    "word": "cytosol",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "diatomic",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "diluent",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "aqueous diluent",
+        "a suitable diluent"
+      ]
+    }
+  },
+  {
+    "word": "duiker",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "embouchure",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "trumpet embouchure",
+        "develop an embouchure"
+      ]
+    }
+  },
+  {
+    "word": "estradiol",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "estradiol levels",
+        "estradiol production"
+      ]
+    }
+  },
+  {
+    "word": "ethnomethodology",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "fletch",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "glop",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a sticky glop",
+        "a bowl of glop"
+      ]
+    }
+  },
+  {
+    "word": "gustatory",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "gustatory receptors",
+        "gustatory experience"
+      ]
+    }
+  },
+  {
+    "word": "heteronomous",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "hypochondriacal",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "hypochondriacal tendencies",
+        "hypochondriacal fears"
+      ]
+    }
+  },
+  {
+    "word": "inglenook",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "an inglenook fireplace",
+        "a cozy inglenook"
+      ]
+    }
+  },
+  {
+    "word": "kibosh",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "put the kibosh on",
+        "the kibosh on plans"
+      ]
+    }
+  },
+  {
+    "word": "lacrimal",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "lacrimal gland",
+        "lacrimal duct"
+      ]
+    }
+  },
+  {
+    "word": "lacustrine",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "muscatel",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "sweet muscatel",
+        "muscatel wine"
+      ]
+    }
+  },
+  {
+    "word": "neroli",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "neurodegenerative",
+    "verdict": "hold",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    },
+    "why": "노트가 명사 앞에서만 쓰며 disease·disorder를 반드시 붙여야 한다고 단정하지만 서술적으로도 쓸 수 있는 형용사라 문법 제한을 확인해야 한다."
+  },
+  {
+    "word": "obi",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "silk obi",
+        "tie an obi"
+      ]
+    }
+  },
+  {
+    "word": "objet",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "ogee",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "ogee arch",
+        "ogee molding"
+      ]
+    }
+  },
+  {
+    "word": "optima",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "palp",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "pilar",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "platen",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "poleax",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "poleax the victim",
+        "poleax with the news"
+      ]
+    }
+  },
+  {
+    "word": "prosopopoeia",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "use prosopopoeia",
+        "an example of prosopopoeia"
+      ]
+    }
+  },
+  {
+    "word": "pterosaur",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "pterosaur fossils",
+        "a flying pterosaur"
+      ]
+    }
+  },
+  {
+    "word": "ranched",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "recto",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "rigatoni",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "ripcord",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "rube",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a country rube",
+        "a gullible rube"
+      ]
+    }
+  },
+  {
+    "word": "ruction",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a noisy ruction",
+        "cause a ruction"
+      ]
+    }
+  },
+  {
+    "word": "salicylate",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "saxifrage",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "purple saxifrage",
+        "alpine saxifrage"
+      ]
+    }
+  },
+  {
+    "word": "scoter",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "black scoter",
+        "surf scoter"
+      ]
+    }
+  },
+  {
+    "word": "scuttlebutt",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "office scuttlebutt",
+        "the latest scuttlebutt"
+      ]
+    }
+  },
+  {
+    "word": "siliceous",
+    "verdict": "hold",
+    "fills": {
+      "collocations": [
+        "siliceous rocks",
+        "siliceous sediment"
+      ]
+    },
+    "why": "대표 뜻이 규소와 실리카를 괄호로 동일시하지만 규소는 원소이고 실리카는 이산화규소라 상세 뜻과의 화학적 구별을 확인해야 한다."
+  },
+  {
+    "word": "stogie",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a cheap stogie",
+        "smoke a stogie"
+      ]
+    }
+  },
+  {
+    "word": "stope",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "supernormal",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "supernormal stimulus",
+        "supernormal profits"
+      ]
+    }
+  },
+  {
+    "word": "sutra",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "tactual",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "tactual perception",
+        "tactual sensitivity"
+      ]
+    }
+  },
+  {
+    "word": "transdisciplinary",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "transoceanic",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "trochanter",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "tropism",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "ulnar",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "vancomycin",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "intravenous vancomycin",
+        "vancomycin resistance"
+      ]
+    }
+  },
+  {
+    "word": "yid",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "collocations": "표제어를 포함하는 자연스러운 학습용 결합 두 개를 확신하기 어려워 보류한다."
+    }
+  },
+  {
+    "word": "strapless",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "curbside",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "barbiturate",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "constitutionalism",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "armband",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "acetabulum",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "fracture of the acetabulum",
+        "the right acetabulum"
+      ]
+    }
+  },
+  {
+    "word": "acta",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "collocations": "표제어를 포함하는 자연스러운 학습용 결합 두 개를 확신하기 어려워 보류한다."
+    }
+  },
+  {
+    "word": "agapanthus",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "blue agapanthus",
+        "agapanthus flowers"
+      ]
+    }
+  },
+  {
+    "word": "amyl",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "amyotrophic",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "annus",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "anser",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "Anser anser",
+        "Anser albifrons"
+      ]
+    }
+  },
+  {
+    "word": "bacteremia",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "persistent bacteremia",
+        "bacteremia treatment"
+      ]
+    }
+  },
+  {
+    "word": "biopsychosocial",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "blastula",
+    "verdict": "hold",
+    "fills": {
+      "collocations": [
+        "hollow blastula",
+        "early blastula"
+      ]
+    },
+    "why": "상세 뜻이 포배를 배반포 직전의 단계라고 하지만 배반포는 포유류의 포배에 해당하는 변형 형태이므로 단계 관계 설명을 확인해야 한다."
+  },
+  {
+    "word": "bluestone",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "bodge",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "bodge a repair",
+        "bodge the job"
+      ]
+    }
+  },
+  {
+    "word": "bulla",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a tense bulla",
+        "a papal bulla"
+      ]
+    }
+  },
+  {
+    "word": "centrum",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "chaque",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "collocations": "표제어를 포함하는 자연스러운 학습용 결합 두 개를 확신하기 어려워 보류한다."
+    }
+  },
+  {
+    "word": "cholla",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "jumping cholla",
+        "cholla cactus"
+      ]
+    }
+  },
+  {
+    "word": "colossi",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "communicational",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "croix",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "cubing",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "damar",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "damar resin",
+        "damar varnish"
+      ]
+    }
+  }
+]

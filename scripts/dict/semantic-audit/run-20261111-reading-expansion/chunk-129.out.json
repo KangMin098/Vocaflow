@@ -1,0 +1,407 @@
+[
+  {
+    "word": "sinewy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "colorless",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "estranged",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "insensibility",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "meager",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "remorseful",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "remoteness",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "roundly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unanswered",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "delectable",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tireless",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "execrable",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "impetuosity",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "imploringly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "thunderstruck",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unending",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "uninvited",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "prevalence",
+    "verdict": "hold",
+    "why": "예문과 노트는 질환의 유병률 측정인데 대표 뜻과 상세 뜻은 보급·유행뿐이라 핵심 역학 의미 전달을 확인해야 한다."
+  },
+  {
+    "word": "summerhouse",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bandit",
+    "verdict": "hold",
+    "why": "대표 뜻과 노트가 무리로 다니는 강도만 bandit이라고 한정하지만 혼자인 무장 강도도 지칭할 수 있어 필수 집단성 제한을 확인해야 한다."
+  },
+  {
+    "word": "goblin",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cracker",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "contractor",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "grownup",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "satyr",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "requisition",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pyre",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "venerate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "utilize",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "briar",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "affirmation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cavalcade",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "rapier",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "girth",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "efficacious",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "idolatry",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "revoke",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "jab",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "inordinate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "charger",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "gibe",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sheepskin",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "outpouring",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "scud",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "profligate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "newfangled",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "atonement",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "economically",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "retaliation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "prominence",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "riverside",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "wick",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "lukewarm",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "knell",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "buoyancy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "denizen",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ensnare",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "rhythmic",
+    "verdict": "hold",
+    "why": "노트가 모음 글자는 y뿐이고 th는 묵음이라고 하지만 rhythmic에는 i도 있고 th는 통상 /ð/로 발음하므로 철자·발음 설명을 확인해야 한다."
+  },
+  {
+    "word": "rudimentary",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "reinstate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "rhinoceros",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fatality",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "chaotic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "verdant",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "maw",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "phraseology",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sightless",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "impervious",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "progeny",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "harbinger",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "intrepid",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "arrant",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "whitish",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "gainsay",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "astonishingly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "oftentimes",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "undiminished",
+    "verdict": "hold",
+    "why": "노트가 diminution에는 sh 소리가 사라진다고 설명하지만 통상 발음의 -tion에는 /ʃ/가 있어 발음 설명을 확인해야 한다."
+  },
+  {
+    "word": "subservient",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "emboss",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "exorbitant",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "disgorge",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "staid",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "guileless",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "strictness",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "complaisance",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "assortment",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "circuitous",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "comradeship",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "erudition",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ingeniously",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "plentifully",
+    "verdict": "hold",
+    "why": "노트가 plenty를 부사로 쓸 수 없다고 하지만 plenty good·plenty fast 등 부사 용법이 있으므로 품사 배제를 확인해야 한다."
+  },
+  {
+    "word": "scooped",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "stolidly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "thieving",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "outermost",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "abortive",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "redness",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bountiful",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "mockingly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bun",
+    "verdict": "no_obvious_issue"
+  }
+]

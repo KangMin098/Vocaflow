@@ -1,0 +1,838 @@
+[
+  {
+    "word": "angleworm",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a fishing angleworm",
+        "dig up an angleworm"
+      ]
+    }
+  },
+  {
+    "word": "bellringer",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "caregiving",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "care provision",
+        "care work"
+      ]
+    }
+  },
+  {
+    "word": "chirurgeon",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a skilled chirurgeon",
+        "a battlefield chirurgeon"
+      ]
+    }
+  },
+  {
+    "word": "chromos",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "colored chromos",
+        "cheap chromos"
+      ]
+    }
+  },
+  {
+    "word": "citywide",
+    "verdict": "hold",
+    "why": "노트가 citywide는 명사 앞에만 놓고 서술적으로 쓰면 어색하다고 제한한다. The ban is citywide 같은 정상 서술 형용사 용법을 공식 사전으로 확인해야 한다.",
+    "skips": {
+      "synonyms": "원뜻·용법 검토 보류로 보완도 보류한다."
+    }
+  },
+  {
+    "word": "cowardy",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "cowardy custard",
+        "a cowardy fellow"
+      ]
+    }
+  },
+  {
+    "word": "decarbonisation",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "disorganize",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "disorganize the work",
+        "disorganize the system"
+      ]
+    }
+  },
+  {
+    "word": "embezzler",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a convicted embezzler",
+        "a suspected embezzler"
+      ]
+    }
+  },
+  {
+    "word": "entomologist",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "ethnically",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "featherless",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a featherless chick",
+        "a featherless bird"
+      ]
+    }
+  },
+  {
+    "word": "fishwoman",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "gotcha",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "horsehide",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "innervate",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "instinctual",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "instinctive",
+        "innate"
+      ]
+    }
+  },
+  {
+    "word": "judgmental",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "censorious",
+        "hypercritical"
+      ]
+    }
+  },
+  {
+    "word": "lifecycle",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "linkman",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "the television linkman",
+        "a studio linkman"
+      ]
+    }
+  },
+  {
+    "word": "logistical",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "logistical support",
+        "logistical difficulties"
+      ]
+    }
+  },
+  {
+    "word": "mack",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a rainproof mack",
+        "an old mack"
+      ]
+    }
+  },
+  {
+    "word": "miniaturize",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "miniaturize electronic components",
+        "miniaturize the circuitry"
+      ]
+    }
+  },
+  {
+    "word": "objectification",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "phenomenological",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "polarisation",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "ipa": "ˌpəʊləraɪˈzeɪʃən"
+    }
+  },
+  {
+    "word": "postural",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "pre-war",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "re-evaluate",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "reassess",
+        "reconsider"
+      ]
+    }
+  },
+  {
+    "word": "realisable",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "achievable",
+        "attainable"
+      ]
+    }
+  },
+  {
+    "word": "regardlessness",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "regardlessness of consequences",
+        "careless regardlessness"
+      ]
+    }
+  },
+  {
+    "word": "regild",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "retraining",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "reskilling",
+        "reeducation"
+      ]
+    }
+  },
+  {
+    "word": "scrutinous",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a scrutinous gaze",
+        "a scrutinous look"
+      ]
+    }
+  },
+  {
+    "word": "selfie",
+    "verdict": "hold",
+    "why": "노트가 사진을 찍는 동사로 shoot a selfie를 쓰지 않는다고 단정한다. take와 shoot의 실제 사진 용례 차이를 공식 자료로 확인해야 한다.",
+    "skips": {
+      "synonyms": "원뜻·용법 검토 보류로 보완도 보류한다."
+    }
+  },
+  {
+    "word": "stockfish",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "stockpot",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "stupidness",
+    "verdict": "hold",
+    "why": "노트가 stupidness를 표준어가 아니며 시험에서 감점된다고 단정한다. 드물지만 사전에 등재된 정상 명사인지 확인하고 미확인 채점 주장을 검토해야 한다.",
+    "skips": {
+      "collocations": "원뜻·용법 검토 보류로 보완도 보류한다."
+    }
+  },
+  {
+    "word": "subtype",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "subcategory",
+        "subclass"
+      ]
+    }
+  },
+  {
+    "word": "tumultuary",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a tumultuary crowd",
+        "tumultuary proceedings"
+      ]
+    }
+  },
+  {
+    "word": "tyrannicide",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "urinary",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "utilisation",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "ipa": "ˌjuːtɪlaɪˈzeɪʃən"
+    }
+  },
+  {
+    "word": "wearable",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a wearable device",
+        "wearable technology"
+      ]
+    }
+  },
+  {
+    "word": "workspace",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "been",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "did",
+    "verdict": "hold",
+    "why": "노트가 did 뒤에는 반드시 동사원형이라고 일반화하지만 대표 예문은 본동사 did가 명사 homework를 받는다. 조동사와 본동사 용법을 구별한 설명이 필요하다.",
+    "skips": {
+      "synonyms": "원뜻·용법 검토 보류로 보완도 보류한다."
+    }
+  },
+  {
+    "word": "skiing",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "briefed",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "informed",
+        "apprised"
+      ]
+    }
+  },
+  {
+    "word": "guru",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "fascism",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "tutorial",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "cubism",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "defuse",
+    "verdict": "hold",
+    "why": "노트가 동사 diffuse의 발음을 끝소리 s로 제시한다. 동사와 형용사의 끝소리 차이와 defuse와의 발음 관계를 공식 사전으로 확인해야 한다.",
+    "skips": {
+      "synonyms": "원뜻·용법 검토 보류로 보완도 보류한다."
+    }
+  },
+  {
+    "word": "idiosyncratic",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "distinctive",
+        "peculiar"
+      ]
+    }
+  },
+  {
+    "word": "jacked",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "muscular",
+        "ripped"
+      ]
+    }
+  },
+  {
+    "word": "ontological",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "satan",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "Satan himself",
+        "the temptation of Satan"
+      ]
+    }
+  },
+  {
+    "word": "vascular",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "yankee",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a Yankee accent",
+        "a Yankee soldier"
+      ]
+    }
+  },
+  {
+    "word": "patchy",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "uneven",
+        "inconsistent"
+      ]
+    }
+  },
+  {
+    "word": "quintessential",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "archetypal",
+        "prototypical"
+      ]
+    }
+  },
+  {
+    "word": "billionaire",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "extravaganza",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "panned",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "slammed",
+        "trashed"
+      ]
+    }
+  },
+  {
+    "word": "prix",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "colonialism",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "onboard",
+    "verdict": "hold",
+    "why": "노트가 onboard를 명사 앞 형용사로 쓸 때만 붙인다고 단정하지만 대표 예문은 신규 직원을 적응시키는 동사이다. 동사 onboard의 정상 붙여쓰기를 설명에서 누락했다.",
+    "skips": {
+      "synonyms": "원뜻·용법 검토 보류로 보완도 보류한다."
+    }
+  },
+  {
+    "word": "sweatshirt",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "extremism",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "radicalism",
+        "fanaticism"
+      ]
+    }
+  },
+  {
+    "word": "bam",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "with a bam",
+        "a loud bam"
+      ]
+    }
+  },
+  {
+    "word": "dei",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "emery",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "inbreed",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "meme",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "metallurgy",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "nouveau",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "patina",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "sideshow",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "spitfire",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "worksheet",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "federally",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "sen",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "chauvinism",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "male chauvinism",
+        "national chauvinism"
+      ]
+    }
+  },
+  {
+    "word": "cirque",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a glacial cirque",
+        "an alpine cirque"
+      ]
+    }
+  },
+  {
+    "word": "counterweight",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a heavy counterweight",
+        "a counterweight to power"
+      ]
+    }
+  },
+  {
+    "word": "hunker",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "hunker down",
+        "hunker in a corner"
+      ]
+    }
+  },
+  {
+    "word": "iconoclast",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a cultural iconoclast",
+        "a religious iconoclast"
+      ]
+    }
+  },
+  {
+    "word": "lac",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "malnourished",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "undernourished",
+        "ill-nourished"
+      ]
+    }
+  },
+  {
+    "word": "matchstick",
+    "verdict": "hold",
+    "why": "노트가 matchstick을 다 쓴 나무 막대에만 제한하는지 불명확하다. 불붙이기 전 성냥의 막대도 포함하는 일반 용법을 공식 사전으로 확인해야 한다.",
+    "skips": {
+      "synonyms": "원뜻·용법 검토 보류로 보완도 보류한다."
+    }
+  },
+  {
+    "word": "nitric",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "nitric acid",
+        "nitric oxide"
+      ]
+    }
+  },
+  {
+    "word": "polyunsaturated",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "riffle",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "riffle through pages",
+        "riffle a deck"
+      ]
+    }
+  },
+  {
+    "word": "snot",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "runny snot",
+        "a nose full of snot"
+      ]
+    }
+  },
+  {
+    "word": "sync",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "in sync",
+        "out of sync"
+      ]
+    }
+  },
+  {
+    "word": "alkaloid",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "antichrist",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "cathartic",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a cathartic experience",
+        "a cathartic release"
+      ]
+    }
+  }
+]

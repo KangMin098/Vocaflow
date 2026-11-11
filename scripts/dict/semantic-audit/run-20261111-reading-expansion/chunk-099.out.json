@@ -1,0 +1,406 @@
+[
+  {
+    "word": "twitch",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "contemplation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "winning",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ivory",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "passionately",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "reluctantly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ascertain",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dodge",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "rim",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "anticipation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "awfully",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "brutal",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "customary",
+    "verdict": "hold",
+    "why": "노트가 개인 습관에는 customary를 쓰지 않는다고 하지만 his customary smile 등 개인의 평소 행동에도 정상적으로 쓰여 의미 범위를 확인해야 한다."
+  },
+  {
+    "word": "ingenious",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bowing",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "obedient",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "anew",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pistol",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "strangle",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "rascal",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "nigh",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tickle",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "purity",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "mirth",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "mainly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "peculiarly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "joyous",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "blazing",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "amiss",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "irritated",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "vigorously",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "keenly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "poke",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "planning",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "digging",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "prudence",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "annoyed",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "everlasting",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "overwhelming",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "comparatively",
+    "verdict": "hold",
+    "why": "노트가 compare A and B를 오답으로 표시하지만 두 대상을 비교하는 정상적인 타동사 구문이므로 문형 안내를 확인해야 한다."
+  },
+  {
+    "word": "duly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "curved",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "revelation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "reappear",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "lapse",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "less",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "prostrate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "abundance",
+    "verdict": "hold",
+    "why": "노트가 관사 없이 홀로 쓰면 어색하다고 하지만 추상적인 풍부함을 나타내는 abundance는 무관사로 단독 사용도 가능하므로 사용 제한을 확인해야 한다."
+  },
+  {
+    "word": "eighty",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "seven",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "worldly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "invariably",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "merrily",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "helping",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "swelling",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unlucky",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "uneasily",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "avenge",
+    "verdict": "hold",
+    "why": "노트가 avenge는 남을 위해서만, revenge는 자신을 위해서만이라고 구분하지만 avenge oneself 등 자기 피해에 대한 복수도 가능하므로 배타적 구분을 확인해야 한다."
+  },
+  {
+    "word": "rebuke",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pane",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "denial",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "upwards",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "worried",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "wearily",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unreasonable",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "joyful",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unusually",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hardened",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "snarl",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tilt",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "repress",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hearth",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "clump",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "extremity",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "announcement",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "din",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "notwithstanding",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "rustling",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "desolation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "impossibility",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unconsciously",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "soothing",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "remarkably",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "shattered",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "resolutely",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "footing",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "inwardly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unbroken",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "watchful",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "intensely",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "mantle",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "crackle",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "meddle",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "scorch",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "observer",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "shabby",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "summons",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "stony",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "affectionate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "coolness",
+    "verdict": "no_obvious_issue"
+  }
+]

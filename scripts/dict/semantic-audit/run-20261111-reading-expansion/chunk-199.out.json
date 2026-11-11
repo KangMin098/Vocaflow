@@ -1,0 +1,403 @@
+[
+  {
+    "word": "entourage",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "horrendous",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "plywood",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "rhino",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "secretariat",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tarmac",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "totalitarian",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "vibe",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "transitive",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "colitis",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "convoluted",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "gestate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sizeable",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "stylist",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "egalitarian",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "leftist",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fundraise",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "devalue",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "airwave",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "blowtorch",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "colosseum",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "communique",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "conflate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "demob",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "disincentive",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "expo",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "figurine",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "mach",
+    "verdict": "hold",
+    "why": "과학자 이름에서 온 마하 수 표기는 Mach인데 예문에 mach 2로 소문자 표기하여 노트의 표기와 충돌한다."
+  },
+  {
+    "word": "methyl",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "minuscule",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "phallus",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "recap",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tacky",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tad",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "thermodynamic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "vinaigrette",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "voyeur",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "lactate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hairstyle",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "residency",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "acuity",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "benzene",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bi",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "blacklist",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "burp",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cellphone",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "centennial",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "chauvinist",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "downplay",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "exogenous",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "goalie",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "jinx",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "nub",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "overlie",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "parka",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "radiograph",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "raptor",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ratchet",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "somatic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "subcutaneous",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "typeface",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "blurb",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "globalize",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "qualifier",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "veggie",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "glitch",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "babysitter",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "polarity",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "babysit",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pressurize",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "roadblock",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "intransitive",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "biliary",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bimbo",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cathode",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "countervailing",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "debunk",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "desensitize",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ethylene",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "gantry",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "goon",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "manhandle",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "morph",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "obfuscate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "oddball",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "outsource",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "oxygenate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "praxis",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "prefabricated",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sassy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sorbet",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tungsten",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "kosher",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dehydration",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "abrasive",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "limo",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "marsupial",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "foreword",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "agribusiness",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "coed",
+    "verdict": "no_obvious_issue"
+  }
+]

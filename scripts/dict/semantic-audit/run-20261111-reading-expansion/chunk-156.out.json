@@ -1,0 +1,407 @@
+[
+  {
+    "word": "newsboy",
+    "verdict": "hold",
+    "why": "대표 뜻은 배달 소년으로 한정되지만 예문은 거리 신문 판매를 나타내므로 판매 뜻의 수록 여부를 확인한다."
+  },
+  {
+    "word": "specification",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "elective",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "figment",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dialectic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "capitulation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sheepdog",
+    "verdict": "hold",
+    "why": "노트는 양을 지키는 역할을 배제하지만 수록 뜻에는 몰기와 지키기가 함께 있어 노트의 배타성을 확인한다."
+  },
+  {
+    "word": "falchion",
+    "verdict": "hold",
+    "why": "상세 뜻의 단검 분류가 외날 도검을 뜻하는 표제어와 맞는지 원전 확인이 필요하다."
+  },
+  {
+    "word": "apostolic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "citation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hymnbook",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unlace",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "blues",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "parch",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pictorial",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "derange",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "quadrant",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sampler",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "blazer",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "wallop",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "viceroy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "modus",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "narcissus",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dumpling",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "mendacious",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bally",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "adorably",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "amalgamation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "lyrical",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "wickerwork",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cos",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "attacker",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "custodian",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "armoury",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "exchequer",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "recast",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "granny",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "charlatan",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sequin",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bunting",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "chopper",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "presumptive",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tryst",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "disabuse",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "protestant",
+    "verdict": "hold",
+    "why": "예문의 종교 집단 명칭 protestants의 대문자 표기를 확인한다."
+  },
+  {
+    "word": "asthmatic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bookworm",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "catcall",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "poultice",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "girder",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "vicarage",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "periwinkle",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "knickerbocker",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "seraph",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "swallowtail",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "swash",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ringer",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "floodgate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "blench",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "equipoise",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fakir",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "advisor",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "anaemic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bedeck",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "blackish",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bucketful",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "candelabrum",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "concatenation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fluidity",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "iconic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "professorship",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "riverbed",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "schoolmistress",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "simplification",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "undeservedly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "uprightly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "vail",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "zoom",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "busted",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sectarian",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "federation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "decimate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "douse",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "digress",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "truncate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tiredness",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hygienic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "lopsided",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "titbit",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "molasses",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "careering",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "afterlife",
+    "verdict": "hold",
+    "why": "노트의 불가산 단정과 예문의 an afterlife가 충돌하므로 가산 용법 설명을 확인한다."
+  },
+  {
+    "word": "mutable",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "titular",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "rile",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "quiescence",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "exculpate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fusty",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "joggle",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "matin",
+    "verdict": "no_obvious_issue"
+  }
+]

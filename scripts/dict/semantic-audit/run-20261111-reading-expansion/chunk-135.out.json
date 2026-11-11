@@ -1,0 +1,405 @@
+[
+  {
+    "word": "blackening",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bounteous",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cynically",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "interposition",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "laconically",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "noticeably",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "playfulness",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "resentfully",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "suppertime",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tenderhearted",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unattended",
+    "verdict": "hold",
+    "why": "대표 뜻 '곁에 없는, 돌보지 않는'은 부재자·돌보는 주체처럼 읽히지만 예문의 짐은 지켜보거나 돌보는 사람이 없는 상태라 피수식 대상과 한역 방향을 확인해야 한다."
+  },
+  {
+    "word": "vortex",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "gypsy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "mermaid",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "eunuch",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "lamppost",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "alder",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "loafer",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "brazier",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "milliner",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "leprosy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ambuscade",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "attainable",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hoax",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tabernacle",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "phial",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unharness",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "promoter",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "interlocutor",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "underling",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "observatory",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "astern",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "recreate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "superintendence",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "luminary",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "overstep",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "menagerie",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "gad",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "refutation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dent",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "permanence",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "deify",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "winnow",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "snowstorm",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cutthroat",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "designation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "progenitor",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "prima",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "instalment",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pommel",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hemlock",
+    "verdict": "hold",
+    "why": "소크라테스가 마신 poison hemlock은 통상 Conium maculatum인데 한역 독미나리는 Cicuta 계열을 가리킬 수 있어 독당근·독미나리 종명과 예문 연결을 식물학 원전으로 확인해야 한다."
+  },
+  {
+    "word": "exhalation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "irrespective",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pasteboard",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "statuary",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "touchy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "intolerant",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "quicksilver",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "exactitude",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "appurtenance",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "skillfully",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sumptuously",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unaltered",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "coherence",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hilarious",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unwind",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "overburden",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "virulent",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "recumbent",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sisterly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "conceivably",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "constructive",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "delusive",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "geniality",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "leaky",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "lifelike",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "lustful",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "menacingly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pestilent",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unmeaning",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "derelict",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cryptic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ephemeral",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "irradiate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "rapacious",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "magnetism",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "rakish",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "jiffy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "beneficence",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "benignity",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "connivance",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "imperturbably",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "inborn",
+    "verdict": "hold",
+    "why": "노트가 질병에는 inborn 대신 congenital을 써야 한다고 구분하지만 inborn errors of metabolism 등 의학적 결합도 있어 대상 제한을 확인해야 한다."
+  },
+  {
+    "word": "jauntily",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "prettiness",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "providential",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "soldiery",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unconcernedly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "wakefulness",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "weedy",
+    "verdict": "no_obvious_issue"
+  }
+]

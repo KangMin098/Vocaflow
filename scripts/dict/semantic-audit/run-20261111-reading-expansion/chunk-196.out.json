@@ -1,0 +1,407 @@
+[
+  {
+    "word": "myelin",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ethnocentrism",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "intergroup",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "blimp",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "septet",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "insolation",
+    "verdict": "hold",
+    "why": "insolation과 insulation의 철자 차이는 모음 o/u인데 노트가 s 하나를 차이처럼 제시하여 혼동을 유발할 수 있다."
+  },
+  {
+    "word": "counterculture",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "neoliberal",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hairball",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "intersex",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "letterbox",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sociopathy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "altarpiece",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "gentamicin",
+    "verdict": "hold",
+    "why": "항생제 중 gentamicin만 -micin으로 끝난다는 노트는 다른 -micin 약물명 존재 여부를 의약 원전으로 확인해야 한다."
+  },
+  {
+    "word": "saboteur",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "quare",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ceftazidime",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "epidemiologic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "heterosexuality",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hippie",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "usability",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "outperform",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "paediatric",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "inseminate",
+    "verdict": "hold",
+    "why": "정자 주입 행위를 곧바로 임신시키는 것으로 정의하여 insemination과 수정·임신 성립을 구별하는 원전 확인이 필요하다."
+  },
+  {
+    "word": "skinhead",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "nan",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cephalosporin",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "thane",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "technophile",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bicarb",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "patrilineal",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cefotaxime",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cohabitating",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "conceptualize",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "patriarchy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "recidivism",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "stigmatization",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sunstone",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "normative",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "stockpile",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "plasmid",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ionic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tetracycline",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "phage",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "aftershock",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cottonmouth",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "lumpenproletariat",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "margrave",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "adaption",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "anglerfish",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "droplets",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "feminization",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "habitualization",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "insemination",
+    "verdict": "hold",
+    "why": "정액·정자 주입인 insemination을 수정으로만 제시하여 fertilization과의 구별을 사전 원전 확인해야 한다."
+  },
+  {
+    "word": "nontraditional",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "preschool",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "revitalization",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "mechanise",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "rookie",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "epsilon",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "lumen",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "nifty",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "crevasse",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "psychopathology",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "vole",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "anomie",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dacha",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "rhesus",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sucrose",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "thunk",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bouncer",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cyborg",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "nightstick",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dilly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "mahout",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "theropod",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cartouche",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "erythromycin",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "okra",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "androcentric",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "burka",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pertussis",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ergometer",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "theodolite",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fryer",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "gingersnap",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "catamount",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "holotype",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "aquaplane",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bioactive",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "panoptic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "exigible",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "transvaluation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "disharmony",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "agriculturalist",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "alga",
+    "verdict": "hold",
+    "why": "단일 조류 개체는 현미경 없이는 보이지 않는다는 예문은 대형 조류까지 포함하는 alga의 범위를 과도하게 좁힐 수 있어 확인이 필요하다."
+  },
+  {
+    "word": "bowline",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "co-creation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "concessional",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "conflictual",
+    "verdict": "no_obvious_issue"
+  }
+]

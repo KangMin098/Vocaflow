@@ -1,0 +1,103 @@
+[
+  {
+    "word": "unstuck",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unsupervised",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "untaken",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "untenability",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "untraced",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "untypical",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "urbanized",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "valedictorian",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "vaporization",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "vedettes",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "verbalized",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "vicarship",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "villenage",
+    "verdict": "hold",
+    "why": "villenage가 village와 어원이 다르다는 노트는 villein·villain·village의 공통 어근 여부를 원전 확인할 필요가 있다."
+  },
+  {
+    "word": "vulnerary",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "walkthrough",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "watchable",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "wellbore",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "wheatsheaf",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "whispery",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "whity",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "wholesalers",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "woodyard",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "woolsey",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "xl",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "zonal",
+    "verdict": "no_obvious_issue"
+  }
+]

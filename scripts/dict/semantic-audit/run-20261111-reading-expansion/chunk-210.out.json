@@ -1,0 +1,409 @@
+[
+  {
+    "word": "shedder",
+    "verdict": "hold",
+    "why": "대표 예문에 표제어 shedder 대신 spiller가 들어 있어 실제 단어의 용례로 적합한지 확인한다."
+  },
+  {
+    "word": "shirker",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "shogged",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "showgrounds",
+    "verdict": "hold",
+    "why": "대표 영어 예문이 null이므로 실제 결손 여부를 확인한다."
+  },
+  {
+    "word": "showoff",
+    "verdict": "hold",
+    "why": "대표 영어 예문이 null이므로 실제 결손 여부를 확인한다."
+  },
+  {
+    "word": "silvan",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "singlehood",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "singst",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "situational",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "skyping",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "slashings",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sledging",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "slingshot",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "slipcover",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "slouchy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "smallarms",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "snippy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "solvable",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "songwriting",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "southland",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sovereigntist",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sparsity",
+    "verdict": "hold",
+    "why": "뜻을 값이 거의 0인 정도로만 한정하는데 일반적인 듬성함·희소함도 포함하는지 확인한다."
+  },
+  {
+    "word": "spectacularly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sphinxlike",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "spicular",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "spiritism",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "spiritistic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "splotchy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "spoofing",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "st",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "stabilization",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "standardise",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "startup",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "stateless",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "statist",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sthenic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "stirringly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "stockily",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "stockroom",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "stoked",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sub-proletariat",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "subtext",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sunblind",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "surfing",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "synching",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tabletop",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "techie",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "teleprint",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "teleprinting",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "terminative",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "terran",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "thinkst",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "thrashings",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "thumpy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tightens",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "toolmaker",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "topless",
+    "verdict": "hold",
+    "why": "예문은 지붕 없는 자동차를 나타내는데 대표·상세 뜻에는 상의를 입지 않은 사람 뜻만 있어 실제 의미 수록을 확인한다."
+  },
+  {
+    "word": "torrential",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tradespersons",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "transferor",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "transmissible",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "treatable",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "trouncings",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tugboat",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unabsolved",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unadmiring",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unaffordable",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unambiguously",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unarguable",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unashamedly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "uncharacteristic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "uncleansed",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unconsolable",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "under",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "underappreciated",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "underestimation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "underexplored",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "undermanning",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "underrecognized",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "underserved",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "undertrained",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "uneconomical",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unfarmed",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unflaggingly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unhired",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unhonoured",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unidirectional",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unionist",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unmanfully",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unpasted",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unpersuaded",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unreliability",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unreserved",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unrestored",
+    "verdict": "hold",
+    "why": "예문은 복원되지 않은 그림을 나타내지만 대표·상세 뜻은 회복되지 않은으로만 제시하여 해당 문맥 번역을 확인한다."
+  },
+  {
+    "word": "unserious",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unsharable",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unshown",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unslipping",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unsquared",
+    "verdict": "hold",
+    "why": "예문 목재를 각지게 다듬지 않은 뜻이 노트에는 있으나 대표·상세 뜻은 직각·정리 여부만 제시하여 정확한 목공 뜻을 확인한다."
+  },
+  {
+    "word": "unstructured",
+    "verdict": "no_obvious_issue"
+  }
+]

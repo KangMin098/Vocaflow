@@ -1,0 +1,406 @@
+[
+  {
+    "word": "inhuman",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "uncouth",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "powerfully",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "obediently",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "untied",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tumultuous",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "loath",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "stupidly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "irksome",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "deity",
+    "verdict": "hold",
+    "why": "deity를 디이티로 읽으면 틀리다고 배제한 노트는 /ˈdiːəti/도 표준 변이인지 공식 사전 확인이 필요하다."
+  },
+  {
+    "word": "mutton",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "parlour",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sheaf",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "stag",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "glorify",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "chisel",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "executioner",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pervert",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "wallow",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pout",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "beget",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "impertinent",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "delirium",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "intimation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "profusion",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "triple",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "observant",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "paltry",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "wayside",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "apiece",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fondness",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "intoxication",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "persistently",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "furtive",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "soberly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "spoilt",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "strangeness",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "wilful",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "heedless",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "mightily",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "overpowering",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "whit",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "distasteful",
+    "verdict": "hold",
+    "why": "음식 맛이 불쾌한 의미는 아니라고 배제한 노트는 문자 그대로의 불쾌한 맛 의미가 인정되는지 사전 확인이 필요하다."
+  },
+  {
+    "word": "enormously",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "invaluable",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "squarely",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "armor",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "spout",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "levy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "accost",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bridal",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "chastity",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "caprice",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "reminiscence",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "nearby",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "primarily",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "artillery",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "remonstrance",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "vestige",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cleft",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "deuce",
+    "verdict": "hold",
+    "why": "테니스와 배구의 듀스를 함께 설명하면서 모두 40-40인 것처럼 적어 배구 점수 체계와 맞지 않는다. 종목별 정의 확인이 필요하다."
+  },
+  {
+    "word": "defensive",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "lustre",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "harmonious",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "zealous",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "likelihood",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "northeast",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "eastward",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "deplorable",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "incomplete",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fanciful",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "nervousness",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "surly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "devilish",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cramped",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "businesslike",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "shaven",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "deafening",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "furtively",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "standstill",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "vantage",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "priceless",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "askance",
+    "verdict": "hold",
+    "why": "상세뜻에 옆으로·비스듬히를 포함하면서 노트는 비스듬히 본다는 뜻이 아니라고 배제하여 의미 설명이 충돌한다."
+  },
+  {
+    "word": "exquisitely",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "acquiesce",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "penitent",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "atone",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "plait",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bask",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "flinch",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sensibility",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "desist",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "twirl",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "barefoot",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "allay",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bewitch",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "detachment",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ignoble",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "encompass",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "chivalry",
+    "verdict": "no_obvious_issue"
+  }
+]

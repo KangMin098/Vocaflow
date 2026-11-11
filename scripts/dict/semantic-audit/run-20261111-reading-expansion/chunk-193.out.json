@@ -1,0 +1,405 @@
+[
+  {
+    "word": "intaglio",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "stocktaking",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "mescal",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "lithely",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cattail",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "coltish",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "osteopath",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "aseptic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "rusk",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "a-breaking",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "a-grazing",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "a-growing",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "a-spying",
+    "verdict": "hold",
+    "why": "spy를 자동사로만 설명하며 spy someone을 금지한 노트는 발견하다라는 타동사 뜻과 충돌할 수 있어 확인이 필요하다."
+  },
+  {
+    "word": "a-thieving",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "acrobatics",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "aeration",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "aflash",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "aflush",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "airway",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "alienist",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "alumna",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "anaesthetize",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "anecdotal",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "animistic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "anklebone",
+    "verdict": "hold",
+    "why": "한국어 복사뼈와 노트의 해부학 명칭 talus(거골)가 서로 다른 부위를 가리킬 수 있어 사전·해부학 원전 확인이 필요하다."
+  },
+  {
+    "word": "arabic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "archetypal",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ashake",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "asphyxiation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "astronomic",
+    "verdict": "hold",
+    "why": "상세 뜻에는 엄청나게 큰 비유적 뜻이 있으나 학습 노트가 astronomic을 천문학 문맥으로만 제한하여 내부 충돌이 있다."
+  },
+  {
+    "word": "authentically",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "authoritarianism",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "backlash",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "baldheaded",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ballgame",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bandog",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "barbican",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "basinful",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "beatifically",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bedquilt",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "behavioural",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "beseechings",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bifurcation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "birdsong",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "blurry",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bonze",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bootblacks",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "botanic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "brainpower",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "broadwise",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "buddha",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "calculability",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "calfskin",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "catholicism",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ceasefire",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "centrality",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "centric",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "certification",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "chairwoman",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "christianity",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "chronologist",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "clangorous",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "clarification",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cliffy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "clownishly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "co-op",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cola",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "collectivistic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "coloration",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "combo",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "commercialized",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "competitiveness",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "conformist",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "congressman",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cookstove",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cosmogonic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "counterfactual",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "countrypeople",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cross-referencing",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cyclopedia",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "daimyo",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "danged",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "decentralization",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "deceptively",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "decontamination",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "delated",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "democratization",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "depressant",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dinnerless",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "directionless",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "discretely",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "discrowned",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dishpan",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "disposable",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "doorkeys",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dungarees",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dustcart",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "earmarked",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "embattle",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "endlong",
+    "verdict": "no_obvious_issue"
+  }
+]

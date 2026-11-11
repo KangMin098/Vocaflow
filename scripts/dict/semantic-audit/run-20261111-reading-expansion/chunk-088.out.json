@@ -1,0 +1,830 @@
+[
+  {
+    "word": "gallowsbird",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a notorious gallowsbird",
+        "an old gallowsbird"
+      ]
+    }
+  },
+  {
+    "word": "gatling",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "Gatling gun",
+        "Gatling battery"
+      ]
+    }
+  },
+  {
+    "word": "ged",
+    "verdict": "hold",
+    "why": "스코틀랜드 방언 ged의 물고기 뜻을 민물대구로 제시했지만 보통 pike를 뜻하는 것으로 알려져 공식 사전 확인이 필요하다.",
+    "skips": {
+      "synonyms": "원뜻·용법 검토 보류로 보완도 보류한다."
+    }
+  },
+  {
+    "word": "geeky",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "nerdy",
+        "dorky"
+      ]
+    }
+  },
+  {
+    "word": "genderless",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "genocidal",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "geobiological",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "geochemist",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "gerontocrats",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "gestational",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "gettable",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "easily gettable",
+        "still gettable"
+      ]
+    }
+  },
+  {
+    "word": "ghettoize",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "ghettoize minority groups",
+        "ghettoize whole communities"
+      ]
+    }
+  },
+  {
+    "word": "gigachurch",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "gigue",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a lively gigue",
+        "a Baroque gigue"
+      ]
+    }
+  },
+  {
+    "word": "glycerate",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "gobbler",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a greedy gobbler",
+        "a turkey gobbler"
+      ]
+    }
+  },
+  {
+    "word": "goodhearted",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "kindhearted",
+        "benevolent"
+      ]
+    }
+  },
+  {
+    "word": "governmentality",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "grandmamma",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "dear Grandmamma",
+        "old Grandmamma"
+      ]
+    }
+  },
+  {
+    "word": "grandparenthood",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "guernsey",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a woolen guernsey",
+        "a football guernsey"
+      ]
+    }
+  },
+  {
+    "word": "gunnel",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "over the gunnel",
+        "grip the gunnel"
+      ]
+    }
+  },
+  {
+    "word": "gunsmithing",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "gynecology",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "hackles",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "raise hackles",
+        "hackles rose"
+      ]
+    }
+  },
+  {
+    "word": "hairnet",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "hallux",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "handbell",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "handedness",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "left handedness",
+        "mixed handedness"
+      ]
+    }
+  },
+  {
+    "word": "handkins",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "collocations": "표제어를 포함하는 자연스러운 연어 두 개를 확실히 확보하지 못했다."
+    }
+  },
+  {
+    "word": "helical",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "helical structure",
+        "helical spring"
+      ]
+    }
+  },
+  {
+    "word": "heliosphere",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "heriot",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "heterosexism",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "heterosocial",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "heterotrophy",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "hickorynut",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "hmm",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "collocations": "표제어를 포함하는 자연스러운 연어 두 개를 확실히 확보하지 못했다."
+    }
+  },
+  {
+    "word": "holdall",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "canvas holdall",
+        "leather holdall"
+      ]
+    }
+  },
+  {
+    "word": "homepage",
+    "verdict": "hold",
+    "why": "웹사이트의 홈페이지와 휴대전화의 홈 화면을 같은 표제어로 제시한 예문이 일반적인 homepage와 home screen 구분에 맞는지 확인이 필요하다.",
+    "skips": {
+      "collocations": "원뜻·용법 검토 보류로 보완도 보류한다."
+    }
+  },
+  {
+    "word": "homogenization",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "cultural homogenization",
+        "milk homogenization"
+      ]
+    }
+  },
+  {
+    "word": "hoodie",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "hooliganism",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "football hooliganism",
+        "violent hooliganism"
+      ]
+    }
+  },
+  {
+    "word": "horsehead",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "carved horsehead",
+        "horsehead ornament"
+      ]
+    }
+  },
+  {
+    "word": "horseless",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "humourless",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "ipa": "ˈhjuːmələs"
+    }
+  },
+  {
+    "word": "hurty",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a hurty knee",
+        "a hurty tummy"
+      ]
+    }
+  },
+  {
+    "word": "hypnagogic",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "hypnagogic hallucinations",
+        "hypnagogic state"
+      ]
+    }
+  },
+  {
+    "word": "hypnoid",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "immunologist",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "immunotherapy",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "imo",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "IMO the best",
+        "IMO it works"
+      ]
+    }
+  },
+  {
+    "word": "impactful",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "powerful",
+        "influential"
+      ]
+    }
+  },
+  {
+    "word": "improvers",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "inclosure",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a fenced inclosure",
+        "Inclosure Acts"
+      ]
+    }
+  },
+  {
+    "word": "incommunicableness",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "the incommunicableness of grief",
+        "the incommunicableness of experience"
+      ]
+    }
+  },
+  {
+    "word": "incontrovertibly",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "incontrovertibly true",
+        "incontrovertibly established"
+      ]
+    }
+  },
+  {
+    "word": "indecisiveness",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "chronic indecisiveness",
+        "political indecisiveness"
+      ]
+    }
+  },
+  {
+    "word": "indevoutness",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "collocations": "표제어를 포함하는 자연스러운 연어 두 개를 확실히 확보하지 못했다."
+    }
+  },
+  {
+    "word": "inequitable",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "inequitable distribution",
+        "inequitable treatment"
+      ]
+    }
+  },
+  {
+    "word": "inescapably",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "inescapably linked",
+        "inescapably true"
+      ]
+    }
+  },
+  {
+    "word": "inferential",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "inferential statistics",
+        "inferential reasoning"
+      ]
+    }
+  },
+  {
+    "word": "inflowings",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "collocations": "표제어를 포함하는 자연스러운 연어 두 개를 확실히 확보하지 못했다."
+    }
+  },
+  {
+    "word": "ingulf",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "ingulf the valley",
+        "ingulf the ship"
+      ]
+    }
+  },
+  {
+    "word": "inkslinger",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a newspaper inkslinger",
+        "an old inkslinger"
+      ]
+    }
+  },
+  {
+    "word": "insulating",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "intellectualization",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "intentionality",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "interactionalism",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "symbolic interactionalism",
+        "social interactionalism"
+      ]
+    }
+  },
+  {
+    "word": "intercontinental",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "interferometric",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "intermediately",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "collocations": "표제어를 포함하는 자연스러운 연어 두 개를 확실히 확보하지 못했다."
+    }
+  },
+  {
+    "word": "interoperable",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "intersectional",
+    "verdict": "hold",
+    "why": "intersectional을 일반적인 교차·교차점의 형용사 뜻이 아니라고 배제한 노트는 사회학 밖 용례 확인이 필요하다.",
+    "skips": {
+      "synonyms": "원뜻·용법 검토 보류로 보완도 보류한다."
+    }
+  },
+  {
+    "word": "intertidal",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "intragenerational",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "inurn",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "ip",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "IP address",
+        "IP rights"
+      ]
+    }
+  },
+  {
+    "word": "ironfaced",
+    "verdict": "hold",
+    "why": "iron의 r 발음을 명사일 때 읽지 않는다고 설명했지만 품사보다 방언의 rhotic 여부와 관련되어 발음 노트 확인이 필요하다.",
+    "skips": {
+      "collocations": "원뜻·용법 검토 보류로 보완도 보류한다."
+    }
+  },
+  {
+    "word": "jitters",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "pre wedding jitters",
+        "market jitters"
+      ]
+    }
+  },
+  {
+    "word": "junglefowl",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "keyholing",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "collocations": "표제어를 포함하는 자연스러운 연어 두 개를 확실히 확보하지 못했다."
+    }
+  },
+  {
+    "word": "khmer",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "kinetoscopic",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "ko",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "win by KO",
+        "a first round KO"
+      ]
+    }
+  },
+  {
+    "word": "kofta",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "labrick",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "collocations": "표제어를 포함하는 자연스러운 연어 두 개를 확실히 확보하지 못했다."
+    }
+  },
+  {
+    "word": "lan",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "wireless LAN",
+        "LAN connection"
+      ]
+    }
+  },
+  {
+    "word": "landmasses",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "landmines",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "landsknecht",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a German landsknecht",
+        "landsknecht soldiers"
+      ]
+    }
+  },
+  {
+    "word": "layup",
+    "verdict": "hold",
+    "why": "layup shot을 콩글리시라고 단정했지만 실제 영어에서도 쓰이는 결합이므로 공식 사전·종목 자료 확인이 필요하다.",
+    "skips": {
+      "synonyms": "원뜻·용법 검토 보류로 보완도 보류한다."
+    }
+  },
+  {
+    "word": "lbw",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "leachate",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "leaguered",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a leaguered town",
+        "a leaguered city"
+      ]
+    }
+  },
+  {
+    "word": "learnedest",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "the learnedest man",
+        "the learnedest scholar"
+      ]
+    }
+  },
+  {
+    "word": "libertarianism",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "lightsomely",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "trip lightsomely",
+        "dance lightsomely"
+      ]
+    }
+  },
+  {
+    "word": "limerance",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "collocations": "표제어를 포함하는 자연스러운 연어 두 개를 확실히 확보하지 못했다."
+    }
+  },
+  {
+    "word": "liquidator",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "appoint a liquidator",
+        "an official liquidator"
+      ]
+    }
+  }
+]

@@ -1,0 +1,849 @@
+[
+  {
+    "word": "reorientation",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "ipa": "ˌriːɔːriənˈteɪʃən"
+    }
+  },
+  {
+    "word": "repave",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "replicable",
+    "verdict": "hold",
+    "why": "replicable의 일반적인 복제 가능 의미를 틀린 것으로 배제한 노트는 과학적 재현성 뜻에 지나치게 한정되어 사전 확인이 필요하다.",
+    "skips": {
+      "ipa": "원뜻·용법 검토 보류로 보완도 보류한다."
+    }
+  },
+  {
+    "word": "reprimed",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "reprimed the musket",
+        "reprimed the walls"
+      ]
+    }
+  },
+  {
+    "word": "repurpose",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "ipa": "ˌriːˈpɜːpəs"
+    }
+  },
+  {
+    "word": "resale",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "residentially",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "resocializing",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "resocializing prisoners",
+        "resocializing new recruits"
+      ]
+    }
+  },
+  {
+    "word": "responsibly",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "conscientiously",
+        "dutifully"
+      ]
+    }
+  },
+  {
+    "word": "retrial",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "revitalized",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "revitalized economy",
+        "revitalized neighborhood"
+      ]
+    }
+  },
+  {
+    "word": "rhyolitic",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "rippleless",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "rippleless lake",
+        "rippleless surface"
+      ]
+    }
+  },
+  {
+    "word": "rom",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "Rom community",
+        "Rom families"
+      ]
+    }
+  },
+  {
+    "word": "romanticize",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "romanticize the past",
+        "romanticize rural life"
+      ]
+    }
+  },
+  {
+    "word": "rpm",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "engine RPM",
+        "high RPM"
+      ]
+    }
+  },
+  {
+    "word": "rumpot",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "an old rumpot",
+        "a drunken rumpot"
+      ]
+    }
+  },
+  {
+    "word": "saggingly",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "collocations": "표제어를 포함하는 자연스러운 연어 두 개를 확실히 확보하지 못했다."
+    }
+  },
+  {
+    "word": "sailorly",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "sailorly gait",
+        "sailorly manner"
+      ]
+    }
+  },
+  {
+    "word": "salvationism",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "satanical",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "satanical pride",
+        "satanical laughter"
+      ]
+    }
+  },
+  {
+    "word": "saucerfuls",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "sawlog",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "scaldings",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "collocations": "표제어를 포함하는 자연스러운 연어 두 개를 확실히 확보하지 못했다."
+    }
+  },
+  {
+    "word": "seamanly",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "seamanly skill",
+        "seamanly fashion"
+      ]
+    }
+  },
+  {
+    "word": "seamlessly",
+    "verdict": "hold",
+    "why": "seam을 납땜 자국이라는 뜻으로 설명한 노트는 일반적인 이음매·봉합선 의미와 달라 사전 확인이 필요하다.",
+    "skips": {
+      "synonyms": "원뜻·용법 검토 보류로 보완도 보류한다."
+    }
+  },
+  {
+    "word": "semantically",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "semi-permanent",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "semiautomatic",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "semiautomatic rifle",
+        "semiautomatic pistol"
+      ]
+    }
+  },
+  {
+    "word": "sempiternal",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "sempiternal truth",
+        "sempiternal life"
+      ]
+    }
+  },
+  {
+    "word": "sensationalist",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "sensationalist headlines",
+        "sensationalist reporting"
+      ]
+    }
+  },
+  {
+    "word": "sensibleness",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "the sensibleness of advice",
+        "practical sensibleness"
+      ]
+    }
+  },
+  {
+    "word": "serialized",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "shallott",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "shallott bulbs",
+        "chopped shallott"
+      ]
+    }
+  },
+  {
+    "word": "sharpeneth",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "sharpeneth the blade",
+        "sharpeneth the sword"
+      ]
+    }
+  },
+  {
+    "word": "shinplaster",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "shopboy",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a young shopboy",
+        "an apprentice shopboy"
+      ]
+    }
+  },
+  {
+    "word": "shopful",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "shortwave",
+    "verdict": "hold",
+    "why": "붙여 쓴 shortwave는 형용사이고 명사로는 띄어 써야 한다는 노트는 단파·단파방송을 뜻하는 명사 shortwave와 충돌할 수 있어 확인이 필요하다.",
+    "skips": {
+      "synonyms": "원뜻·용법 검토 보류로 보완도 보류한다."
+    }
+  },
+  {
+    "word": "simious",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "simious features",
+        "simious face"
+      ]
+    }
+  },
+  {
+    "word": "skateboarding",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "skreeks",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "the gate skreeks",
+        "the hinge skreeks"
+      ]
+    }
+  },
+  {
+    "word": "sleepover",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "slimpsy",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "slimpsy fabric",
+        "slimpsy dress"
+      ]
+    }
+  },
+  {
+    "word": "slipnoose",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "slummish",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a slummish street",
+        "a slummish neighborhood"
+      ]
+    }
+  },
+  {
+    "word": "smoggiest",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "sneakingness",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "collocations": "표제어를 포함하는 자연스러운 연어 두 개를 확실히 확보하지 못했다."
+    }
+  },
+  {
+    "word": "sniffy",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "sniffy attitude",
+        "sniffy about food"
+      ]
+    }
+  },
+  {
+    "word": "sociologically",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "solubility",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "water solubility",
+        "low solubility"
+      ]
+    }
+  },
+  {
+    "word": "sparkly",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "sparkly shoes",
+        "sparkly dress"
+      ]
+    }
+  },
+  {
+    "word": "sparrowhawk",
+    "verdict": "hold",
+    "why": "대표뜻은 새매와 황조롱이를 나란히 제시하지만 노트는 둘을 다른 새라고 구별한다. 미국식 옛 용례 포함 여부를 공식 사전으로 확인해야 한다.",
+    "skips": {
+      "synonyms": "원뜻·용법 검토 보류로 보완도 보류한다."
+    }
+  },
+  {
+    "word": "specialisation",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "ipa": "ˌspeʃəlaɪˈzeɪʃən"
+    }
+  },
+  {
+    "word": "spelunk",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "spelunk in caves",
+        "spelunk underground"
+      ]
+    }
+  },
+  {
+    "word": "sphynx",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "splashy",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "splashy debut",
+        "splashy headlines"
+      ]
+    }
+  },
+  {
+    "word": "splitteth",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "splitteth the log",
+        "splitteth the wood"
+      ]
+    }
+  },
+  {
+    "word": "standardisation",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "ipa": "ˌstændədaɪˈzeɪʃən"
+    }
+  },
+  {
+    "word": "stealable",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "stibium",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "collocations": "표제어를 포함하는 자연스러운 연어 두 개를 확실히 확보하지 못했다."
+    }
+  },
+  {
+    "word": "stimulator",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "stomachful",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "strangulate",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "strangulate the bowel",
+        "strangulate intestinal tissue"
+      ]
+    }
+  },
+  {
+    "word": "streamgages",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "streetful",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "striptease",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "striptease act",
+        "striptease dancer"
+      ]
+    }
+  },
+  {
+    "word": "strokings",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "gentle strokings",
+        "repeated strokings"
+      ]
+    }
+  },
+  {
+    "word": "structuralism",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "ipa": "ˈstrʌktʃərəlɪzəm"
+    }
+  },
+  {
+    "word": "subclavian",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "subcontractor",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "subeditor",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "subgroup",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "subset",
+        "subdivision"
+      ]
+    }
+  },
+  {
+    "word": "suboptimal",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "ipa": "ˌsʌbˈɒptɪməl"
+    }
+  },
+  {
+    "word": "subsumption",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "logical subsumption",
+        "subsumption under a rule"
+      ]
+    }
+  },
+  {
+    "word": "summation",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "summation formula",
+        "algebraic summation"
+      ]
+    }
+  },
+  {
+    "word": "superabundantly",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "superabundantly clear",
+        "superabundantly supplied"
+      ]
+    }
+  },
+  {
+    "word": "superaddition",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a later superaddition",
+        "an unnecessary superaddition"
+      ]
+    }
+  },
+  {
+    "word": "superannuation",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "superannuation fund",
+        "superannuation contributions"
+      ]
+    }
+  },
+  {
+    "word": "supereminently",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "supereminently qualified",
+        "supereminently suited"
+      ]
+    }
+  },
+  {
+    "word": "superordinary",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "superordinary powers",
+        "superordinary ability"
+      ]
+    }
+  },
+  {
+    "word": "superpower",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a global superpower",
+        "a nuclear superpower"
+      ]
+    }
+  },
+  {
+    "word": "suprahuman",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "suprahuman strength",
+        "suprahuman powers"
+      ]
+    }
+  },
+  {
+    "word": "surveil",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "surveil a suspect",
+        "surveil communications"
+      ]
+    }
+  },
+  {
+    "word": "suspire",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "suspire softly",
+        "suspire deeply"
+      ]
+    }
+  },
+  {
+    "word": "sweetstuff",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a bag of sweetstuff",
+        "buy some sweetstuff"
+      ]
+    }
+  },
+  {
+    "word": "synonymously",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "systematization",
+    "verdict": "hold",
+    "why": "조직화라는 대표뜻을 제시하면서 organization과 뜻이 겹치지 않는다고 한 노트는 사전 의미 범위 확인이 필요하다.",
+    "skips": {
+      "ipa": "원뜻·용법 검토 보류로 보완도 보류한다."
+    }
+  },
+  {
+    "word": "technologically",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "terracing",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "tetanic",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "teutonic",
+    "verdict": "hold",
+    "why": "민족·문화에 관한 고유명사 형용사 Teutonic을 상단 예문에서 소문자로 적은 상태라 대문자 표기를 확인해야 한다.",
+    "skips": {
+      "collocations": "원뜻·용법 검토 보류로 보완도 보류한다."
+    }
+  },
+  {
+    "word": "thanatologists",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "that",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "tidewater",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "tidewater glacier",
+        "tidewater region"
+      ]
+    }
+  },
+  {
+    "word": "tiredly",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "ipa": "ˈtaɪədli"
+    }
+  },
+  {
+    "word": "titlepage",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "toggery",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "winter toggery",
+        "fine toggery"
+      ]
+    }
+  },
+  {
+    "word": "tonsilitis",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "toolmaking",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  }
+]

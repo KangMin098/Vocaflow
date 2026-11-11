@@ -1,0 +1,405 @@
+[
+  {
+    "word": "peek",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "laity",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fen",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "archipelago",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "refectory",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "corset",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "belligerent",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bookkeeping",
+    "verdict": "hold",
+    "why": "bookkeeping에서 k가 세 개 연달아 온다고 한 노트는 실제 연속 kk와 달라 철자 수를 잘못 안내한다."
+  },
+  {
+    "word": "admixture",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "westerly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "embezzle",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "buckwheat",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "exploitation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "incursion",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "munition",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "registrar",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "regale",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "evaporation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "incriminate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cabal",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fusillade",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bounder",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "neckerchief",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "alehouse",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "durance",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "orientation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "replacement",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "territorial",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "typify",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fluke",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "reflector",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "keg",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "depopulate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "squelch",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "allegorical",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "briny",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "indigent",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "appallingly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cannonball",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "chargeable",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "compeer",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "esthetic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "freethinker",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "nudity",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "rightness",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sterility",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "transgressor",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "reconnaissance",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ingrain",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "travesty",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "peony",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dahlia",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sociability",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "antediluvian",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unconscionable",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "paganism",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "beady",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "abridged",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ascendant",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "champ",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pennyworth",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "slumped",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "thereabout",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "watchmaker",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "wistfulness",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cumbersome",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "disaffect",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sliver",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "finesse",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "inauguration",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dud",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "mope",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "rabid",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "reconnoiter",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "rosemary",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "nomenclature",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "disastrously",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "inshore",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "traduce",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "arras",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "puissance",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tomcat",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "goldfinch",
+    "verdict": "hold",
+    "why": "상세뜻에서 유럽종과 북미종 모두 붉은 얼굴이 특징인 것처럼 설명하지만 북미 goldfinch의 외형과 맞는지 공식 조류 자료 확인이 필요하다."
+  },
+  {
+    "word": "unchristian",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "baldness",
+    "verdict": "hold",
+    "why": "bald /bɔːld/와 bold /bəʊld/의 소리가 겹친다고 한 노트는 통상 구별되는 모음을 혼동하도록 안내한다."
+  },
+  {
+    "word": "calamitous",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "corrective",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hollowness",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "indelibly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "insertion",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "paralytic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pocketknife",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sunburned",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "undetermined",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unexpressed",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "elate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tweak",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "surreptitious",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "emblazon",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "holocaust",
+    "verdict": "no_obvious_issue"
+  }
+]

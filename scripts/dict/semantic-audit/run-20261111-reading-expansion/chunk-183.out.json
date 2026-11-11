@@ -1,0 +1,405 @@
+[
+  {
+    "word": "inflow",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "interconnected",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "intermittence",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "latin",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "mileage",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "mutineer",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "packthread",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "patentee",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pleonasm",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "porkpie",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pragmatically",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "profitability",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "readmission",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "reconnoissance",
+    "verdict": "hold",
+    "why": "노트의 reconnaissance 두 번째 음절 강세 주장이 표준 발음과 맞는지 확인한다."
+  },
+  {
+    "word": "reimbursement",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "resolvable",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "rollout",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "separateness",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "staghound",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "stranglehold",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tameless",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "towrope",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "triangulation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tribesman",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "worldview",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bonding",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "litre",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dissident",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "disparate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "simplistic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "utopia",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "suffix",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "exponential",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "nutty",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "subsume",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "visceral",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "autobiographical",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "denim",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "copulate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "drool",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "emotive",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "gullible",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "oversized",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "silica",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "umbilical",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "redevelopment",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "launder",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "edgy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "conjugate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "nemesis",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "restaurateur",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "suture",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "nominative",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "genitive",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "lakeside",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "aberrant",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "faeces",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "juridical",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "luminescence",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "misappropriate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "oversize",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "palladium",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "plenum",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "psych",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "scrappy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "upend",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "verve",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "believable",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "instrumentation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "insofar",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "primo",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "salacious",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "uppers",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "valance",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "vestigial",
+    "verdict": "hold",
+    "why": "노트가 아직 살아 있는 전통·제도에 사용할 수 없다고 배제하지만 생물 이외 흔적만 남은 용법과 맞는지 확인한다."
+  },
+  {
+    "word": "conductivity",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ungrammatical",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "agglomerate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "alchemical",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "aplenty",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "creosote",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cushy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dace",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dietetic",
+    "verdict": "hold",
+    "why": "표제어 dietetic의 상세 명사 항목이 별도 단어 dietetics의 뜻을 기재하여 표제어 혼입 여부를 확인한다."
+  },
+  {
+    "word": "excoriate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fey",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "honorarium",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "overstretch",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "vertiginous",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "wisteria",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cancerous",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "livid",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "juggernaut",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "laxative",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "adumbrate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "curlicue",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cutaneous",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "japonica",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "jink",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "scarp",
+    "verdict": "no_obvious_issue"
+  }
+]

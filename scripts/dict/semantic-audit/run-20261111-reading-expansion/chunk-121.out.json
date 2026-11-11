@@ -1,0 +1,407 @@
+[
+  {
+    "word": "annihilation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bloodthirsty",
+    "verdict": "hold",
+    "why": "thirsty를 배가 고프다는 뜻이라고 설명한 노트는 목마른과 hungry의 구별이 잘못되어 있다."
+  },
+  {
+    "word": "questionable",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unparalleled",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "distraught",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "taut",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "showy",
+    "verdict": "hold",
+    "why": "상세뜻에 보기 좋게 화사한을 포함하면서 노트는 칭찬이 아니라고 배제하여 꽃·식물 묘사의 의미 설명이 충돌한다."
+  },
+  {
+    "word": "bluntly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "deadened",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "mildness",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "prudently",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "meritorious",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "impressively",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "jealously",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "liberally",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "manfully",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "portentous",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "revengeful",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sarcastically",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "equanimity",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "shamefaced",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "alertness",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "daintily",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unconquerable",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "potter",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "friar",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "publishing",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fake",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "despoil",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "turkey",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "commoner",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fender",
+    "verdict": "hold",
+    "why": "fender를 미국에서만 쓰는 말이라고 한 노트는 배의 방현재·난로 울 등의 영국 용법까지 배제하여 상세뜻과 충돌한다."
+  },
+  {
+    "word": "imp",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "plebeian",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "renunciation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "housing",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "barbarism",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "blond",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "reestablish",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "belch",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "playmate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ensign",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "obsession",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "depravity",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bleach",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "upstart",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "simpleton",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "interrogation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "mosaic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "rivulet",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "overwork",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "plush",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "transfigure",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "au",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "saturate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "astute",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dissension",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ringlet",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "imprecation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "makers",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "savor",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "irrevocable",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "impure",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "scarecrow",
+    "verdict": "hold",
+    "why": "straw man이 실제 허수아비를 뜻하지 않는다고 한 노트는 문자적 의미와 논증의 비유적 의미를 구분하는 사전 확인이 필요하다."
+  },
+  {
+    "word": "oppressor",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "parentage",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "reflective",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "veneration",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "furry",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tincture",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "camping",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ostentatious",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "amazingly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "outlandish",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "wavy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "befell",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "blameless",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "deathly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "feebleness",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "honourably",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "narrowness",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "frigid",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "effrontery",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "artfully",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "contortion",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "defenceless",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "thrifty",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tightening",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "uncontrollable",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pathetically",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "grudgingly",
+    "verdict": "hold",
+    "why": "대표뜻과 상세뜻이 원하게로 저장되어 마지못해·기꺼이 하지 않고라는 예문 및 노트의 의미를 제대로 전달하지 못한다."
+  },
+  {
+    "word": "piously",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "shortened",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unrestrained",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "wasteful",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "clammy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "therefrom",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "limitless",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "uncertainly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "specie",
+    "verdict": "no_obvious_issue"
+  }
+]

@@ -1,0 +1,407 @@
+[
+  {
+    "word": "sortie",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "procrastinate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "siphon",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "snoop",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "palliative",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "spigot",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "novitiate",
+    "verdict": "hold",
+    "why": "노트가 사람 뜻을 배제하지만 상세 뜻에는 수련 수도자·초심자도 있어 내부 모순을 확인한다."
+  },
+  {
+    "word": "blowout",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "coddle",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "satirize",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pontiff",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "acquittance",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "alignment",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "incorrectly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pageboy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "reestablishment",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "snobbishness",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "woodpile",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "worsen",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cylindrical",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "quash",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "heckle",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "digger",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cognisance",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ghoul",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "promiscuity",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "snooze",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "proctor",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "vamp",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "wold",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "coronal",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "stultify",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "contravention",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "impecunious",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "malinger",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fuchsia",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "filet",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "gangplank",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "intreat",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "blueness",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "kettledrum",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "comfit",
+    "verdict": "hold",
+    "why": "예문의 full of ... comfit이 가산명사 복수 comfits여야 하는지 용례를 확인한다."
+  },
+  {
+    "word": "animadversion",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "asseveration",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "backwardness",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "banditti",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "childbed",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "coke",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "competently",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "contumacious",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "crossbeam",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "geographically",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "holt",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "innovator",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "insulated",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "intermixture",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "marauders",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "purgation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "rationality",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "revocation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "untwist",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "flair",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "discursive",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "crux",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "remunerate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tights",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "plop",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "salty",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "reintroduce",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dependable",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "adhesion",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "chancery",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "irritant",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "vats",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "timbre",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "overgrowth",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "critter",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "mislay",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "chicanery",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "immolate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "beefy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "refract",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "prolix",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tush",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "stodgy",
+    "verdict": "hold",
+    "why": "대표 뜻 느끼한이 기름지고 역한 맛과 혼동될 수 있어 예문의 무겁고 소화하기 힘든 음식 뜻을 정확히 나타내는지 확인한다."
+  },
+  {
+    "word": "tonnage",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "typhus",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "couchant",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "harmonium",
+    "verdict": "hold",
+    "why": "상세 뜻이 페달로 바람을 보내는 방식만으로 한정되어 손으로 풀무를 움직이는 하모니움도 포함하는지 확인한다."
+  },
+  {
+    "word": "gloze",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "enfranchisement",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "uncommunicative",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "lapwing",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ratiocination",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "abdominal",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "applicability",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "authorization",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "backwoods",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "betterment",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "celibate",
+    "verdict": "hold",
+    "why": "노트가 결혼하지 않은 뜻을 배제하지만 대표·상세 뜻은 독신의도 포함하므로 범위 모순을 확인한다."
+  }
+]

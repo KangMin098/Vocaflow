@@ -20,7 +20,7 @@
   ],
   "db_writes": true,
   "work_allocation": {
-    "root": "SQL, aggregate verification, prior 89 holds and reading mw/sublieutenant/tare/gravelly/fireball/magma",
+    "root": "SQL, aggregate verification, chunks086/089/092 (300 words), prior holds and six reading repairs",
     "vocab_batches": {
       "words": 9500,
       "rule": "mod3=0 chunks000..210 plus transferred mod3=2 chunks140..209"
@@ -30,8 +30,8 @@
       "rule": "mod3=1 chunks001..211"
     },
     "learning_batches": {
-      "words": 4600,
-      "rule": "mod3=2 chunks002..137"
+      "words": 4300,
+      "rule": "mod3=2 chunks002..137 except root086/089/092"
     },
     "reason": "24 unstarted chunks reassigned after observed progress difference; existing outputs and SQL approvals preserved",
     "concurrency_slots": 4,
@@ -39,6 +39,21 @@
   },
   "applied_batches": [
     "fills",
-    "prior-repairs"
-  ]
+    "prior-repairs",
+    "reading-repairs",
+    "fills-next"
+  ],
+  "first_pass": {
+    "completed_chunks": 212,
+    "words": 21125,
+    "no_obvious_issue": 20020,
+    "hold": 1105,
+    "validation_failures": 0,
+    "raw_fill_fields": {
+      "collocations": 4121,
+      "synonyms": 1033,
+      "ipa": 551
+    },
+    "note": "Raw suggestions include held words excluded from DB plans. First-pass triage does not certify absence of all semantic errors."
+  }
 }

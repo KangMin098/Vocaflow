@@ -1,0 +1,408 @@
+[
+  {
+    "word": "waistcoat",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "lamentation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "grievance",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "filthy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "rebellion",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "victorious",
+    "verdict": "hold",
+    "why": "노트가 victorious를 서술 형용사라고 한정하지만 예문 자체가 the victorious team이라는 명사 앞 수식 용법이어서 품사 용법 안내를 확인해야 한다."
+  },
+  {
+    "word": "deprived",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "stead",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "inexplicable",
+    "verdict": "hold",
+    "why": "노트가 inexplicable의 강세를 -plic-라고 설명하지만 표준 주강세는 -ex-에 있어 발음 안내를 확인해야 한다."
+  },
+  {
+    "word": "instinctive",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dashing",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "oddly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "rudely",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "snore",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "quarry",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "chestnut",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "breech",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "beset",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ninety",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "merriment",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "newcomer",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "notorious",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "contemptuous",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "nursing",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "thickly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unnoticed",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "scornful",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sorely",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hare",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bulge",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "refreshment",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "chafe",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "wherefore",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "irritation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "compensation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "excellence",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "correctly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "arched",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "boundless",
+    "verdict": "hold",
+    "why": "노트가 공간의 넓이에는 boundless를 쓰지 않는 것으로 구분하지만 boundless ocean·boundless space 같은 물리적 공간 표현도 가능하므로 의미 제한을 확인해야 한다."
+  },
+  {
+    "word": "barbarous",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "rugged",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "discouraged",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "murderous",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "emphatically",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "musician",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "mumble",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "yoke",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "abyss",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "admirer",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "civilized",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "aught",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "apparel",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "morsel",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "forwards",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "airy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "gladness",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "impenetrable",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "casting",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "mysteriously",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "kindred",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "loosely",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "doubting",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "foolishness",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "horrified",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "darkly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "don",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "enclosure",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "delusion",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "indulgence",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "forbear",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "waken",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "scoundrel",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "recount",
+    "verdict": "hold",
+    "why": "노트가 붙인 recount는 이야기하다, re-count는 다시 세다로 철자별 뜻을 나누지만 붙여 쓴 recount에도 다시 세다·재검표하다가 있어 철자 설명을 확인해야 한다."
+  },
+  {
+    "word": "impel",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "occupant",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pry",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tidy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "extravagance",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "widen",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "nap",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "scanty",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bathing",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dusky",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "courageous",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "gilt",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "delicately",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "immensely",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "downwards",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "accidentally",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "joyfully",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "doubly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "taper",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "partake",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "except",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "overpower",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tinkle",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "prophesy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unfit",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "times",
+    "verdict": "hold",
+    "why": "노트가 times는 three times부터 쓰고 two times는 어색하다고 설명하지만 two times도 정상적인 횟수·배수 표현이므로 배타적 안내를 확인해야 한다."
+  },
+  {
+    "word": "accursed",
+    "verdict": "hold",
+    "why": "노트가 제시한 /əˈkɜːr.sɪd/는 세 음절인데 두 음절이라고 적어 발음 설명 내부의 모순을 확인해야 한다."
+  }
+]

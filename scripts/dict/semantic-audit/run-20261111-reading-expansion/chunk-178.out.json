@@ -1,0 +1,406 @@
+[
+  {
+    "word": "carton",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "coachmaker",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "commercialism",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cookmaid",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cross-section",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cutwater",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dishonorably",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "distinctiveness",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "doggie",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "enlistment",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "generalizability",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "groundbreaking",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "identifiable",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "immutability",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "interpretative",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "irrationality",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "kickoff",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "loincloth",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "lunchroom",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "manful",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "nationalization",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "newsletter",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "regenerative",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "regrettably",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "religiousness",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "saltpeter",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "separatist",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "shirtwaist",
+    "verdict": "hold",
+    "why": "상의인 shirtwaist와 원피스형 shirtwaister를 영미 대응어로 동일시한 예문·노트는 원전 확인이 필요하다."
+  },
+  {
+    "word": "spaceport",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sterilize",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "suppliers",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "underdeveloped",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unshapen",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unspecified",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unsurpassable",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "briefs",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "humanities",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "knowledgeable",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "conglomerate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "automotive",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "epitomise",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "gourmet",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pundit",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "savannah",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "skeletal",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sludge",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "icing",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "alkaline",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "attrition",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "mayhem",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sesame",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "phony",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unease",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "deportation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "commonality",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "integer",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "modality",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "outmoded",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "powerhouse",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "vandalism",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unbeaten",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cadre",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "clobber",
+    "verdict": "hold",
+    "why": "학습 노트의 차갑고 축축하다는 설명은 clobber의 제시 뜻들과 무관하여 다른 표제어 설명 혼입을 확인해야 한다."
+  },
+  {
+    "word": "cusp",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "gambit",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "jiggle",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "outsize",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "rutted",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "utopian",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "overblown",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "solver",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "trope",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "undersea",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cornucopia",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ethnology",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "mindset",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "peripatetic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "petunia",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "potable",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "quintuple",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "redemptive",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "skyrocket",
+    "verdict": "hold",
+    "why": "상세 뜻에는 타동사 용법이 있으나 학습 노트가 목적어 사용을 전면 금지하여 내부 설명이 충돌한다."
+  },
+  {
+    "word": "vin",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dicta",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "natty",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "potash",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "corny",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "allusive",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cosset",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "literati",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "quotidian",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sobriquet",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tubby",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "lollipop",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "capuchin",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "nitroglycerine",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "primp",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "protrusion",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "rectilinear",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "offside",
+    "verdict": "hold",
+    "why": "축구·하키 오프사이드를 공보다 앞선 위치만으로 일반화한 정의는 종목별 성립 조건과 다를 수 있어 확인이 필요하다."
+  }
+]

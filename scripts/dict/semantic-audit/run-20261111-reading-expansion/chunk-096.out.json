@@ -1,0 +1,411 @@
+[
+  {
+    "word": "anguish",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "terribly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "landing",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "succession",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "deliberately",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "forbidden",
+    "verdict": "hold",
+    "why": "노트가 forbid from을 어색한 문형으로 배제하지만 forbid someone from doing도 가능한 구문이므로 사용 제한을 확인해야 한다."
+  },
+  {
+    "word": "unseen",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "briefly",
+    "verdict": "hold",
+    "why": "노트가 He explained briefly를 NOT으로 표시한 뒤 둘 다 가능하다고 덧붙여 서로 모순되므로 정상 어순의 오답 표시를 확인해야 한다."
+  },
+  {
+    "word": "hurrying",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fourteen",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "clad",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "telling",
+    "verdict": "hold",
+    "why": "대표 뜻이 현재분사 뜻 대신 telling 자체를 반복하고 있어 실제 말하고 있다는 뜻을 전달하는 한국어 설명인지 확인해야 한다."
+  },
+  {
+    "word": "glittering",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fortunately",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "prick",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "driver",
+    "verdict": "hold",
+    "why": "노트가 컴퓨터 구동 프로그램은 device driver라고 앞말을 붙여야 통한다고 하지만 문맥상 driver만으로도 일반적으로 통하므로 의무적 제한을 확인해야 한다."
+  },
+  {
+    "word": "recollection",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "crossing",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "aged",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "trample",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "upstairs",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "rubbing",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bitterness",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "inhabitant",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "crouch",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "wretch",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cruelty",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sickness",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "developed",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hearty",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pressing",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "breathless",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "combination",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "regain",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "seventeen",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "whispering",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cutting",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "indifference",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unnatural",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "earthly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tore",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "repeating",
+    "verdict": "hold",
+    "why": "노트가 repeat에 목적어가 필요하다고 단정하지만 Please repeat처럼 목적어를 생략하거나 자동사로 쓰는 문맥도 있어 필수 문형 안내를 확인해야 한다."
+  },
+  {
+    "word": "lick",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "blot",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "obedience",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "childish",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hiss",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "slumber",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "lofty",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "horrid",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "vile",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "mixture",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ample",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "foam",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dealing",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bloody",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "eldest",
+    "verdict": "hold",
+    "why": "노트가 eldest를 형제자매의 맏이에만 쓴다고 한정하지만 다른 사람들로 이루어진 집단 중 가장 나이 많은 사람도 지칭할 수 있어 범위 제한을 확인해야 한다."
+  },
+  {
+    "word": "distinguished",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "swimming",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "practically",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "proudly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "lodging",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "mankind",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "beckon",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "missed",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hoarse",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "exciting",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "carelessly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "agitation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "incapable",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "panting",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tightly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "inclination",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "gone",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dining",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "reverence",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tenderness",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sleepy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "liking",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "deserved",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "stooped",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "throng",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "foe",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "spending",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "promptly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "wonderfully",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bravely",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "stifle",
+    "verdict": "hold",
+    "why": "노트는 숨 막혀 죽는 것은 suffocate라며 구별하지만 stifle에도 질식시키거나 질식해 죽게 하는 뜻이 있어 강도만으로 나눈 설명을 확인해야 한다."
+  },
+  {
+    "word": "disdain",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "scared",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dignified",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "procure",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "disturbance",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "greatness",
+    "verdict": "hold",
+    "why": "노트가 추상명사이므로 a greatness·greatnesses가 모두 불가능하다고 단정하지만 한정된 위대함이나 종류·사례의 문맥을 일괄 금지하는지 확인해야 한다."
+  },
+  {
+    "word": "weariness",
+    "verdict": "hold",
+    "why": "노트가 a weariness를 불가능하다고 단정하지만 특정한 피로감을 한정해 a weariness처럼 쓰는 문학적 용례가 있어 관사 금지를 확인해야 한다."
+  },
+  {
+    "word": "fiercely",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pretending",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "heavenly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "honestly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "shaken",
+    "verdict": "no_obvious_issue"
+  }
+]

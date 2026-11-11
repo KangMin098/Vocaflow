@@ -1,0 +1,405 @@
+[
+  {
+    "word": "interwoven",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "refill",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "religiously",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "encircling",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hereabouts",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ostensibly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "valiantly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "waltz",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fallacy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fertility",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sorcerer",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "scape",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tier",
+    "verdict": "hold",
+    "why": "tier와 tear의 발음이 다르다고 한 뒤 눈물 의미의 tear와 같은 /tɪr/를 제시하여 발음 안내가 내부적으로 충돌한다."
+  },
+  {
+    "word": "concord",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "declaim",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "highness",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "liken",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "spindle",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "minstrel",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "chunk",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "civilisation",
+    "verdict": "hold",
+    "why": "대표뜻과 상세뜻이 문명화 과정만 제시하지만 예문은 고대 이집트 문명 자체를 가리키고 노트도 그 의미를 구분하여 필수 의미가 빠졌다."
+  },
+  {
+    "word": "insurrection",
+    "verdict": "hold",
+    "why": "revolution은 성공한 것, insurrection은 진압당한 것이라고 결과로 구별한 노트는 실제 정치·역사 용어의 정의와 맞는지 확인이 필요하다."
+  },
+  {
+    "word": "anarchy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "undertaker",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "deviation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "restitution",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "scamp",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ledger",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "congeal",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "abomination",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "scaffolding",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "betoken",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "manservant",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "flirtation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fitter",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "saintly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "gauntlet",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "antagonism",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "analogous",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "crucify",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "discompose",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "overmaster",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "slough",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "brushwood",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "rheumatism",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unwritten",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "lax",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "nectar",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "spinster",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "demonstrative",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "jewelry",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "suppression",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "contrite",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "desultory",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "abet",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "inaction",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "prickly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "untried",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "boastful",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "meed",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "enjoyable",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "illogical",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "infrequent",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "instantaneously",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "makeup",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "recognizable",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "underfoot",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "protracted",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dormant",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "haphazard",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "despondent",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dexterous",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ceremonious",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "conspicuously",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "easygoing",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "irregularly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "notably",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ridiculously",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "strikingly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tenacity",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "eloquently",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "rejoinder",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "affability",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "courageously",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "forbore",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "indisposed",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "matchless",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ripening",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "stunning",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "frustrated",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "apprehensively",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cheaply",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "closeness",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "faulty",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "gripping",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "threateningly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "brigand",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "adjective",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cannibal",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "manger",
+    "verdict": "no_obvious_issue"
+  }
+]

@@ -1,0 +1,406 @@
+[
+  {
+    "word": "motorcar",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "shoemaker",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "lope",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "demigod",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "blare",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "greatcoat",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "corrode",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "daub",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "scepticism",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "milestone",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "glutton",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "courser",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bye",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "curtsey",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "glut",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "folio",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "raze",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ascetic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "clipping",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unmask",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "metamorphose",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "contemn",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "despot",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "disable",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unsettle",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "condone",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "transmute",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "moralize",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "appendage",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "firstborn",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "scientifically",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hurtle",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "snuggle",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "gourd",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fount",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "nosegay",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "enlargement",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "watchers",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "forerunner",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "initiation",
+    "verdict": "hold",
+    "why": "대표뜻과 상세뜻은 개시만 제시하지만 예문은 입회·입문 의식을 가리켜 현재 예문 해석에 필요한 뜻이 빠졌다."
+  },
+  {
+    "word": "amenable",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "reprieve",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "soliloquy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fulfillment",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "luckless",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "luster",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "variegated",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sentient",
+    "verdict": "hold",
+    "why": "센티언트 발음을 틀린 것으로 배제한 노트는 /ˈsentiənt/도 표준 변이로 인정되는지 사전 확인이 필요하다."
+  },
+  {
+    "word": "awestruck",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "torpor",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "badness",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "expostulation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "expiration",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "geometrical",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "imperishable",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sacrilegious",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sewn",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "skeptical",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sublimity",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "exuberant",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "serpentine",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "decorous",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "gentility",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "trice",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "honeysuckle",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "barrenness",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dejectedly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "gloating",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "heavenward",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "progression",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "roguish",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "promiscuous",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tactful",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "stubbornness",
+    "verdict": "hold",
+    "why": "stubbornness에서 n이 세 번 이어진다고 한 노트는 실제 철자의 연속 nn과 달라 문자 수를 잘못 안내한다."
+  },
+  {
+    "word": "copiously",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "foregone",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "galling",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "homecoming",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "intentness",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sportive",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "superbly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "superficially",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "miscellaneous",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bravado",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "apropos",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unapproachable",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "apathetic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "defenseless",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dispassionately",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "indestructible",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "nighttime",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "undisguised",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unsophisticated",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "untiring",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "vacantly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "knapsack",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hawthorn",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "warder",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "verandah",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "heretic",
+    "verdict": "hold",
+    "why": "대표뜻에 이교자를 포함하지만 상세뜻과 노트는 같은 종교 내부의 이단자로 구별한다. 이단과 다른 종교 신자의 구분을 공식 사전으로 확인해야 한다."
+  }
+]

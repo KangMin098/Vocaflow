@@ -1,0 +1,404 @@
+[
+  {
+    "word": "brawl",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "forestall",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "encumber",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "brandish",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cringe",
+    "verdict": "hold",
+    "why": "노트가 형용사 용법에는 cringeworthy만 쓴다고 제한하지만 현대 비격식 영어의 cringe 형용사 용법도 있어 품사 안내를 확인해야 한다."
+  },
+  {
+    "word": "childlike",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "royalty",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "labyrinth",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "azure",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "illumine",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "omission",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "farmhouse",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "regal",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "steering",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "whiz",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "northward",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "prophetic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "constancy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "chaff",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "budge",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "gaudy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "covert",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fervently",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "atrocious",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "conscientiously",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "prejudiced",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "prematurely",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tearful",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sanguine",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "gallantly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "inexhaustible",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "scrupulously",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "undoing",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "talkative",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "commandment",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "consign",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "parlor",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "descry",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "vibration",
+    "verdict": "hold",
+    "why": "노트가 good vibrations를 어색한 표현으로 표시하지만 좋은 느낌·분위기를 나타내는 정상 구어 표현이므로 의미와 결합 안내를 확인해야 한다."
+  },
+  {
+    "word": "rummage",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "garret",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "deter",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "incite",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "animosity",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "scrawl",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "teem",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "christen",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "halo",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "truce",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dexterity",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "quietness",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "visionary",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dishearten",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sticky",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "condescension",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "supremacy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "blissful",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unsettled",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "forefather",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "mutually",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sorrowfully",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "stagnant",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "jovial",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "amorous",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "distaste",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "heretofore",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "steadfastly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "broadly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "genuinely",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "neatness",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "realise",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "characterize",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dissemble",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "resurrection",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "solidity",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "swish",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "scamper",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "orb",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "avarice",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "harangue",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "rampart",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "providence",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "irrational",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "treetop",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sixpence",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "deprecate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "remonstrate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unroll",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "perturb",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "individuality",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "gash",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "reverend",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "acknowledgment",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "prodigal",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "virtually",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "froth",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sagacity",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "relaxation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "flimsy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "submissive",
+    "verdict": "no_obvious_issue"
+  }
+]

@@ -1,0 +1,406 @@
+[
+  {
+    "word": "knocker",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "billet",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "mildew",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hiccup",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "coxcomb",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "apothecary",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "depreciate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "officiate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "mallet",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "potentate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "arbiter",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "promulgate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "stingy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "palsy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "mulberry",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "buffoon",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "patrician",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "haggle",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "garter",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "blessedness",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "aggravation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "foolery",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unsound",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "reassert",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "mart",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "thoroughbred",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pomegranate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "consecration",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "discomfit",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "foreleg",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unclasp",
+    "verdict": "hold",
+    "why": "노트가 걸쇠가 있는 물건에만 쓴다고 제한하지만 clasped hands 등을 푸는 동작에도 unclasp를 쓰므로 목적어 범위 제한을 확인해야 한다."
+  },
+  {
+    "word": "thrift",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "enunciate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dirge",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "inconstancy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dampness",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "distortion",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "lengthening",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sickroom",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "suffocation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "atrocity",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "headway",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "premonition",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "vengeful",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "egotism",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "filch",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "avowal",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "avoidance",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "extravagantly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "impalpable",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "incorrect",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "roundness",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "soundness",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ablaze",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "undercurrent",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "baleful",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "scaly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fruition",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "buxom",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "alleviation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "communicative",
+    "verdict": "hold",
+    "why": "노트가 의사소통의라는 뜻을 배제하지만 communicative competence 등 의사소통 관련 뜻도 있어 의미 설명을 확인해야 한다."
+  },
+  {
+    "word": "conversant",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dryness",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "legendary",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "obligingly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "petulance",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "uplifting",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "very",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "paragon",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "glum",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "adroit",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "harmoniously",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "insuperable",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "flatness",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "impartiality",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "inactivity",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "inextricably",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "numbness",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "promptness",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "thinness",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "waylaid",
+    "verdict": "hold",
+    "why": "대표 뜻과 상세 뜻은 매복 공격했다뿐이지만 예문·노트는 기자들이 가수를 길에서 붙잡은 비폭력적 뜻이라 해당 뜻 누락을 확인해야 한다."
+  },
+  {
+    "word": "prolific",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "strident",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "entranced",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "flagrant",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tepid",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "humdrum",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "beggarly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "endurable",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "inhospitable",
+    "verdict": "hold",
+    "why": "노트가 강세를 세 번째 음절이라고 하지만 표준 주강세는 두 번째 -hos-에 있어 발음 설명을 확인해야 한다."
+  },
+  {
+    "word": "negligently",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "searchingly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "undying",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "uninjured",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "git",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "grotto",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "churchman",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "leper",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pooh",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "rant",
+    "verdict": "no_obvious_issue"
+  }
+]

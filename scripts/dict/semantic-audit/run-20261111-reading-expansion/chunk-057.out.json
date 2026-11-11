@@ -1,0 +1,840 @@
+[
+  {
+    "word": "semaphore",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 동의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "abacus",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 동의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "burlap",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "burlap sack",
+        "burlap bag"
+      ]
+    }
+  },
+  {
+    "word": "caisson",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "concrete caisson",
+        "caisson foundation"
+      ]
+    }
+  },
+  {
+    "word": "lobelia",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 동의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "mayflower",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "trailing mayflower",
+        "mayflower blossoms"
+      ]
+    }
+  },
+  {
+    "word": "sarcophagus",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 동의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "alimentary",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "alimentary canal",
+        "alimentary tract"
+      ]
+    }
+  },
+  {
+    "word": "cacique",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "local cacique",
+        "tribal cacique"
+      ]
+    }
+  },
+  {
+    "word": "clop",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "clop along",
+        "clop down the road"
+      ]
+    }
+  },
+  {
+    "word": "copra",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 동의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "noggin",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "use your noggin",
+        "scratch your noggin"
+      ]
+    }
+  },
+  {
+    "word": "tater",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "tater tots",
+        "fried taters"
+      ]
+    }
+  },
+  {
+    "word": "blub",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "blub like a baby",
+        "start to blub"
+      ]
+    }
+  },
+  {
+    "word": "chamfer",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "chamfer the edges",
+        "chamfer the corners"
+      ]
+    }
+  },
+  {
+    "word": "gimp",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "collocations": "표제어를 포함하는 자연스러운 연어 두 개를 확실히 확인하지 못했다."
+    }
+  },
+  {
+    "word": "pterodactyl",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 동의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "theosophy",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 동의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "uncountable",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "innumerable",
+        "countless"
+      ]
+    }
+  },
+  {
+    "word": "cantonment",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "military cantonment",
+        "cantonment area"
+      ]
+    }
+  },
+  {
+    "word": "ladybug",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "red ladybug",
+        "ladybug larvae"
+      ]
+    }
+  },
+  {
+    "word": "polyandry",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 동의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "primula",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "primula flowers",
+        "primula plants"
+      ]
+    }
+  },
+  {
+    "word": "llama",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 동의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "cris",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "Javanese cris",
+        "ornate cris"
+      ]
+    }
+  },
+  {
+    "word": "hortatory",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "hortatory speech",
+        "hortatory address"
+      ]
+    }
+  },
+  {
+    "word": "kleptomaniac",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 동의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "regnum",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "collocations": "표제어를 포함하는 자연스러운 연어 두 개를 확실히 확인하지 못했다."
+    }
+  },
+  {
+    "word": "tiffin",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "tiffin box",
+        "tiffin carrier"
+      ]
+    }
+  },
+  {
+    "word": "copyhold",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 동의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "decalogue",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "moral decalogue",
+        "modern decalogue"
+      ]
+    }
+  },
+  {
+    "word": "trireme",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 동의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "catalepsy",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 동의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "gnomon",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 동의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "gratia",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 동의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "lascar",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 동의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "photogravure",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "photogravure print",
+        "photogravure process"
+      ]
+    }
+  },
+  {
+    "word": "socio",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 동의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "viceregal",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 동의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "bubo",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "inguinal bubo",
+        "painful bubo"
+      ]
+    }
+  },
+  {
+    "word": "consubstantial",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 동의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "crake",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 동의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "periphrasis",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "verbal periphrasis",
+        "tedious periphrasis"
+      ]
+    }
+  },
+  {
+    "word": "vair",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 동의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "monism",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 동의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "beagle",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 동의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "bacchic",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "bacchic revelry",
+        "bacchic celebration"
+      ]
+    }
+  },
+  {
+    "word": "demimonde",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 동의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "phut",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 동의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "cerebration",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "unconscious cerebration",
+        "much cerebration"
+      ]
+    }
+  },
+  {
+    "word": "crocket",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 동의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "lectureship",
+    "verdict": "hold",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 동의어 두 개를 확보하지 못했다."
+    },
+    "why": "대표·상세 뜻이 영국 lectureship을 정규직으로 한정한다. 전임 강사직이라도 기간제 임용이 가능한지 대학의 공식 채용 계약 확인이 필요하다."
+  },
+  {
+    "word": "amaranthine",
+    "verdict": "hold",
+    "fills": {
+      "collocations": [
+        "amaranthine glory",
+        "amaranthine beauty"
+      ]
+    },
+    "why": "노트가 색이 아니라 시들지 않는 뜻이라고 배제하지만 상세 뜻에는 자줏빛 색상 뜻이 존재한다. 다의어 배제 설명 확인이 필요하다."
+  },
+  {
+    "word": "cuspidor",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "brass cuspidor",
+        "ornate cuspidor"
+      ]
+    }
+  },
+  {
+    "word": "wardroom",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 동의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "jackrabbit",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 동의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "algal",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 동의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "angelically",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 동의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "archival",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 동의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "barleycorn",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "single barleycorn",
+        "barleycorn measure"
+      ]
+    }
+  },
+  {
+    "word": "binocular",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 동의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "bluejay",
+    "verdict": "hold",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 동의어 두 개를 확보하지 못했다."
+    },
+    "why": "노트가 blue jay가 북미 동부에만 산다고 한정한다. 중부 등 실제 분포 범위를 조류 기관 자료로 확인해야 한다."
+  },
+  {
+    "word": "declaimers",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "public declaimers",
+        "political declaimers"
+      ]
+    }
+  },
+  {
+    "word": "democratically",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 동의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "detachable",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "removable",
+        "separable"
+      ]
+    }
+  },
+  {
+    "word": "deterrence",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "nuclear deterrence",
+        "effective deterrence"
+      ]
+    }
+  },
+  {
+    "word": "excision",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "surgical excision",
+        "complete excision"
+      ]
+    }
+  },
+  {
+    "word": "feasters",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "hungry feasters",
+        "merry feasters"
+      ]
+    }
+  },
+  {
+    "word": "genitalia",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "external genitalia",
+        "male genitalia"
+      ]
+    }
+  },
+  {
+    "word": "halberdier",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 동의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "here's",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 동의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "homegrown",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "native",
+        "domestic"
+      ]
+    }
+  },
+  {
+    "word": "interchangeably",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 동의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "kitchenette",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 동의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "knockdown",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 동의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "lansquenet",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "German lansquenet",
+        "mercenary lansquenet"
+      ]
+    }
+  },
+  {
+    "word": "lighterman",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "Thames lighterman",
+        "licensed lighterman"
+      ]
+    }
+  },
+  {
+    "word": "lunkhead",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "such a lunkhead",
+        "complete lunkhead"
+      ]
+    }
+  },
+  {
+    "word": "mainline",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 동의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "mediumistic",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 동의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "methodist",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "Methodist church",
+        "Methodist minister"
+      ]
+    }
+  },
+  {
+    "word": "modernist",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 동의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "ophthalmia",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "purulent ophthalmia",
+        "ophthalmia neonatorum"
+      ]
+    }
+  },
+  {
+    "word": "optimization",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "search engine optimization",
+        "route optimization"
+      ]
+    }
+  },
+  {
+    "word": "organically",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 동의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "oversleep",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 동의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "proofread",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "proofread the manuscript",
+        "proofread carefully"
+      ]
+    }
+  },
+  {
+    "word": "puncheon",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 동의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "qualitatively",
+    "verdict": "hold",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 동의어 두 개를 확보하지 못했다."
+    },
+    "why": "노트가 qualitatively와 quantitatively를 한 글자 차이라고 설명하지만 여러 글자 차이가 있다. 철자 비교 안내 확인이 필요하다."
+  },
+  {
+    "word": "redistribute",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 동의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "reintegration",
+    "verdict": "hold",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 동의어 두 개를 확보하지 못했다."
+    },
+    "why": "대표·상세 뜻이 통합으로만 되어 재편입이라는 re 의미가 빠졌고 노트도 이를 지적한다. 재통합으로 좁혀 교정할 후보이다."
+  },
+  {
+    "word": "religiosity",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "level of religiosity",
+        "religiosity and spirituality"
+      ]
+    }
+  },
+  {
+    "word": "remarriage",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 동의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "repatriation",
+    "verdict": "hold",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 동의어 두 개를 확보하지 못했다."
+    },
+    "why": "노트가 본인 의사나 합의에 따른 송환으로 한정한다. forced repatriation처럼 비자발적 본국 송환도 가능한지 확인해야 한다."
+  },
+  {
+    "word": "revivalist",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "revivalist preacher",
+        "revivalist movement"
+      ]
+    }
+  },
+  {
+    "word": "rutty",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "rutty road",
+        "rutty lane"
+      ]
+    }
+  },
+  {
+    "word": "seasonally",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 동의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "shaw",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "collocations": "표제어를 포함하는 자연스러운 연어 두 개를 확실히 확인하지 못했다."
+    }
+  },
+  {
+    "word": "shelly",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 동의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "slavey",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "young slavey",
+        "poor slavey"
+      ]
+    }
+  }
+]

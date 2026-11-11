@@ -1,0 +1,405 @@
+[
+  {
+    "word": "cult",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "disband",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "highwayman",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "gravitation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "encroachment",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "witticism",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "adamant",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "inkstand",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "subordination",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "interpolate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "barrack",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "primal",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "chamberlain",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "abjure",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ignite",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "misrepresent",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "carnal",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "godly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "lout",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "indecency",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "rigor",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "speculator",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sanctum",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "talisman",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tirade",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "optical",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "proficiency",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "rekindle",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "wrongdoing",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "whack",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "augury",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "conclusively",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "intellectually",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "noontide",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "embattled",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pasty",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "inappropriate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "slavish",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "technically",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unbidden",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "culpable",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "demean",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "principality",
+    "verdict": "hold",
+    "why": "공국을 공작이 다스리는 나라로만 설명했지만 principality는 prince가 통치하는 영역이므로 duke와 prince의 계급·번역 구분 확인이 필요하다."
+  },
+  {
+    "word": "jowl",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "nebulous",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "imbed",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "duplicity",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fidgety",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "impudently",
+    "verdict": "hold",
+    "why": "상단 예문의 answered impudently to his teacher에서 응답 상대 앞 to가 필요한지 동사 answer의 목적어 구문 확인이 필요하다."
+  },
+  {
+    "word": "peevishly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "rosebud",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "strategic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unbending",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unfeigned",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "apex",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "enigmatic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "crystalline",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "exonerate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "luscious",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "foolhardy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unabashed",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "insurmountable",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pellucid",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "disapprobation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bespoke",
+    "verdict": "hold",
+    "why": "bespoke를 speak의 옛 과거형이라고 한 노트는 bespeak의 과거형과 speak의 과거형 spoke를 혼동한다."
+  },
+  {
+    "word": "derisively",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "disconsolately",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "disproportionate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "externally",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "nonchalance",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "prodigality",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "quietude",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "urbanity",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "womankind",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "environs",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "trite",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hilly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fearsome",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "gorged",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "abatement",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bickering",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "checkered",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "filmy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fitfully",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "flawless",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "groundwork",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "naively",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "periodically",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "promptitude",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "purposeless",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "shamelessly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sheepishly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "thoughtlessness",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unaccountably",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unresisting",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "vat",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "usury",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hyena",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ecclesiastic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "beadle",
+    "verdict": "no_obvious_issue"
+  }
+]

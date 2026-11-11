@@ -1,0 +1,808 @@
+[
+  {
+    "word": "overwatchful",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "an overwatchful parent",
+        "an overwatchful eye"
+      ]
+    }
+  },
+  {
+    "word": "oxaloacetic",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "oxygenation",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "oz",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "paingiving",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "paingiving memories",
+        "paingiving cold"
+      ]
+    }
+  },
+  {
+    "word": "paleontological",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "palmist",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a professional palmist",
+        "consult a palmist"
+      ]
+    }
+  },
+  {
+    "word": "panfull",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "parabolic",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "parabolic trajectory",
+        "parabolic reflector"
+      ]
+    }
+  },
+  {
+    "word": "parasangs",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "pawings",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "paye",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "PAYE system",
+        "PAYE tax"
+      ]
+    }
+  },
+  {
+    "word": "paywall",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "paywalls",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "peccancies",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "minor peccancies",
+        "human peccancies"
+      ]
+    }
+  },
+  {
+    "word": "pediatrician",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "consult a pediatrician",
+        "a board-certified pediatrician"
+      ]
+    }
+  },
+  {
+    "word": "pedophilia",
+    "verdict": "hold",
+    "skips": {
+      "collocations": "표제어를 포함하는 자연스러운 학습용 결합 두 개를 확신하기 어려워 보류한다."
+    },
+    "why": "예문과 노트가 소아성애 자체를 범죄라고 동일시하지만 임상적 성적 관심과 실제 성범죄 행위는 구별되므로 용어 설명과 법적 단정의 확인이 필요하다."
+  },
+  {
+    "word": "peewee",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a little peewee",
+        "a tiny peewee"
+      ]
+    }
+  },
+  {
+    "word": "pelties",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "collocations": "표제어를 포함하는 자연스러운 학습용 결합 두 개를 확신하기 어려워 보류한다."
+    }
+  },
+  {
+    "word": "percenters",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "permeability",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "soil permeability",
+        "magnetic permeability"
+      ]
+    }
+  },
+  {
+    "word": "petrologist",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "pettishness",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "childish pettishness",
+        "a fit of pettishness"
+      ]
+    }
+  },
+  {
+    "word": "pharmacological",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "pharmacological effects",
+        "pharmacological treatment"
+      ]
+    }
+  },
+  {
+    "word": "pharos",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "an ancient pharos",
+        "a coastal pharos"
+      ]
+    }
+  },
+  {
+    "word": "phosphine",
+    "verdict": "hold",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    },
+    "why": "예문이 금성에서 phosphine이 검출되었다고 확정하지만 해당 검출은 논쟁과 재분석 대상인 관측이므로 확정적 사실 예문으로 적합한지 원전 확인이 필요하다."
+  },
+  {
+    "word": "phosphoglycolate",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "photochemistry",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "photoprinting",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "pibroch",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "picketing",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "pigmy",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a mere pigmy",
+        "a political pigmy"
+      ]
+    }
+  },
+  {
+    "word": "pilcher",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "collocations": "표제어를 포함하는 자연스러운 학습용 결합 두 개를 확신하기 어려워 보류한다."
+    }
+  },
+  {
+    "word": "plannest",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "plantings",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "policymaking",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "pollinators",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "popper",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "party popper",
+        "corn popper"
+      ]
+    }
+  },
+  {
+    "word": "popularised",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "popularization",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "pornographer",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a convicted pornographer",
+        "a commercial pornographer"
+      ]
+    }
+  },
+  {
+    "word": "portability",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "portmantles",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "leather portmantles",
+        "heavy portmantles"
+      ]
+    }
+  },
+  {
+    "word": "post-apocalyptic",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "post-doctoral",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "post-operative",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "post-secondary",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "posthumanity",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "postmaterialism",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "postmenopausal",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "potass",
+    "verdict": "hold",
+    "skips": {
+      "collocations": "표제어를 포함하는 자연스러운 학습용 결합 두 개를 확신하기 어려워 보류한다."
+    },
+    "why": "대표 뜻과 예문은 탄산칼륨을 지칭하지만 노트는 potass를 원소 potassium의 옛 형태라고 설명하므로 칼륨 원소·칼리 화합물의 구별을 확인해야 한다."
+  },
+  {
+    "word": "pr",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "PR campaign",
+        "PR team"
+      ]
+    }
+  },
+  {
+    "word": "pre-assigned",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "predetermined",
+        "prearranged"
+      ]
+    }
+  },
+  {
+    "word": "pre-game",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "prejudgment",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "without prejudgment",
+        "avoid prejudgment"
+      ]
+    }
+  },
+  {
+    "word": "prettyish",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "previsive",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a previsive insight",
+        "a previsive warning"
+      ]
+    }
+  },
+  {
+    "word": "princeliness",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "quiet princeliness",
+        "an air of princeliness"
+      ]
+    }
+  },
+  {
+    "word": "prioritisation",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "pro-democracy",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "pro-technology",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "proconsular",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "professionalism",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "prohibitively",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "promiscuousness",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "sexual promiscuousness",
+        "indiscriminate promiscuousness"
+      ]
+    }
+  },
+  {
+    "word": "protectionism",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "protectively",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "protestantism",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "protestors",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "demonstrators",
+        "protesters"
+      ]
+    }
+  },
+  {
+    "word": "provands",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "military provands",
+        "their daily provands"
+      ]
+    }
+  },
+  {
+    "word": "publically",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "publically announced",
+        "publically available"
+      ]
+    }
+  },
+  {
+    "word": "publicise",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "publicise an event",
+        "publicise the findings"
+      ]
+    }
+  },
+  {
+    "word": "puffiness",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "ipa": "/ˈpʌfinəs/"
+    }
+  },
+  {
+    "word": "pulpwood",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "punchings",
+    "verdict": "hold",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    },
+    "why": "예문과 노트의 punchings는 펀칭 후 떨어져 나온 조각을 지칭하지만 대표 뜻과 상세 뜻은 작업 행위만 적어 해당 명사 뜻이 누락되었는지 확인해야 한다."
+  },
+  {
+    "word": "punky",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a punky hairstyle",
+        "a punky jacket"
+      ]
+    }
+  },
+  {
+    "word": "purism",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "quantifiable",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "measurable",
+        "countable"
+      ]
+    }
+  },
+  {
+    "word": "quantification",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "radiogenic",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "radiometric",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "rascalion",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a little rascalion",
+        "a dishonest rascalion"
+      ]
+    }
+  },
+  {
+    "word": "rationalise",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "rationalise the decision",
+        "rationalise bad behavior"
+      ]
+    }
+  },
+  {
+    "word": "re-conducting",
+    "verdict": "hold",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    },
+    "why": "노트가 reconduct 동사는 사실상 없다고 설명하지만 입력 표제어와 뜻은 그 동사의 분사형으로 제시하여 실제 사전 등재·역사 용례 확인이 필요하다."
+  },
+  {
+    "word": "re-election",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "re-examination",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "reconsideration",
+        "review"
+      ]
+    }
+  },
+  {
+    "word": "re-imagined",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "rearview",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "rebless",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "rebless the chapel",
+        "rebless the altar"
+      ]
+    }
+  },
+  {
+    "word": "rec",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "reconstructive",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "redefinition",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "redo",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "redo the work",
+        "redo the exercise"
+      ]
+    }
+  },
+  {
+    "word": "refocus",
+    "verdict": "hold",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    },
+    "why": "노트가 on만 허용하며 타동사 구문을 오답 처리하지만 refocus는 논의·관심의 초점을 바꾸는 타동사로도 쓰이므로 문형 제한을 확인해야 한다."
+  },
+  {
+    "word": "reinvest",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "reinvestment",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "reinvests",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "reinvision",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "collocations": "표제어를 포함하는 자연스러운 학습용 결합 두 개를 확신하기 어려워 보류한다."
+    }
+  },
+  {
+    "word": "relocking",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "renegotiation",
+    "verdict": "hold",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    },
+    "why": "대표 뜻과 상세 뜻은 단순 협상으로 적었으나 예문과 노트는 기존 계약을 다시 협상하는 재협상으로 설명하여 재- 의미 누락을 확인해야 한다."
+  }
+]
