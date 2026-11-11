@@ -35,7 +35,8 @@ vi.mock('@/lib/supabase/server', () => ({
   }),
 }))
 
-import { POST, parseSessionClose } from '../session-close/route'
+import { parseSessionClose } from '@/lib/echo/session-close'
+import { POST } from '../session-close/route'
 
 const SESSION = '11111111-1111-4111-8111-111111111111'
 const patch = {

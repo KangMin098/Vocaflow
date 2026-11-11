@@ -21,59 +21,10 @@
 
 import { NextResponse } from 'next/server'
 
+import { parseSessionClose } from '@/lib/echo/session-close'
 import { createClient } from '@/lib/supabase/server'
 
-const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i
 const MAX_BODY_BYTES = 8 * 1024
-const MAX_RETRIED = 500
-
-export interface EchoSessionClosePatch {
-  completed_sentences: number
-  total_sentences: number | null
-  avg_pitch_score: number | null
-  avg_energy_score: number | null
-  avg_timing_score: number | null
-  avg_overall_score: number | null
-  best_sentence_score: number | null
-  worst_sentence_score: number | null
-  retried_sentence_ids: string[]
-  ended_at: string
-}
-
-const numberOrNull = (v: unknown): v is number | null => v === null || (typeof v === 'number' && Number.isFinite(v))
-const countLike = (v: unknown): v is number => typeof v === 'number' && Number.isInteger(v) && v >= 0 && v <= 10_000
-
-/** 본문 → 검증된 마감 payload. 하나라도 어긋나면 null(버린다). */
-export function parseSessionClose(body: unknown): { sessionId: string; patch: EchoSessionClosePatch } | null {
-  if (typeof body !== 'object' || body === null) return null
-  const { sessionId, patch } = body as { sessionId?: unknown; patch?: unknown }
-  if (typeof sessionId !== 'string' || !UUID.test(sessionId)) return null
-  if (typeof patch !== 'object' || patch === null) return null
-  const p = patch as Record<string, unknown>
-  if (!countLike(p.completed_sentences)) return null
-  if (!(p.total_sentences === null || countLike(p.total_sentences))) return null
-  for (const k of ['avg_pitch_score', 'avg_energy_score', 'avg_timing_score', 'avg_overall_score', 'best_sentence_score', 'worst_sentence_score'] as const) {
-    if (!numberOrNull(p[k])) return null
-  }
-  const retried = p.retried_sentence_ids
-  if (!Array.isArray(retried) || retried.length > MAX_RETRIED || !retried.every((id) => typeof id === 'string' && id.length <= 64)) return null
-  if (typeof p.ended_at !== 'string' || Number.isNaN(Date.parse(p.ended_at))) return null
-  return {
-    sessionId,
-    patch: {
-      completed_sentences: p.completed_sentences,
-      total_sentences: p.total_sentences as number | null,
-      avg_pitch_score: p.avg_pitch_score as number | null,
-      avg_energy_score: p.avg_energy_score as number | null,
-      avg_timing_score: p.avg_timing_score as number | null,
-      avg_overall_score: p.avg_overall_score as number | null,
-      best_sentence_score: p.best_sentence_score as number | null,
-      worst_sentence_score: p.worst_sentence_score as number | null,
-      retried_sentence_ids: retried as string[],
-      ended_at: new Date(p.ended_at).toISOString(),
-    },
-  }
-}
 
 /** beacon 은 응답을 읽지 못한다 — 어떤 경우에도 204. 이유는 서버 로그에만. */
 function done(): NextResponse {
