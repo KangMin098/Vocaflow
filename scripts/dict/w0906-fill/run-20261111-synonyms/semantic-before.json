@@ -1,0 +1,58 @@
+[
+  {
+    "word": "fern",
+    "meaning_ko": "양치류, 고사리",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "A delicate fern grew in the shaded corner of the garden.",
+        "meaning": "양치류 (꽃 없이 포자로 번식하는 잎이 갈라진 식물 — 고사리·관음죽 등)",
+        "example_ko": "정원의 그늘진 구석에 여린 고사리가 자라고 있었다."
+      }
+    ],
+    "senses": [
+      {
+        "pos": "noun",
+        "examples": [],
+        "register": "neutral",
+        "sense_en": null,
+        "sense_ko": "양치류 (꽃 없이 포자로 번식하는 잎이 갈라진 식물 — 고사리·관음죽 등)",
+        "sense_idx": 0
+      }
+    ],
+    "pos": "noun",
+    "primary_pos": "noun",
+    "example_en": "A delicate fern grew in the shaded corner of the garden.",
+    "synonyms": null,
+    "updated_at": "2026-10-24 14:50:37.954045+00",
+    "archived": false
+  },
+  {
+    "word": "pyromania",
+    "meaning_ko": "방화광, 방화벽",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "His pyromania led him to set several fires.",
+        "meaning": "(정신의학) 방화광, 방화벽 (불을 지르려는 충동을 억누르지 못하는 충동 조절 장애)",
+        "example_ko": "그는 방화광이어서 여러 차례 불을 질렀다."
+      }
+    ],
+    "senses": [
+      {
+        "pos": "noun",
+        "examples": [],
+        "register": "neutral",
+        "sense_en": null,
+        "sense_ko": "(정신의학) 방화광, 방화벽 (불을 지르려는 충동을 억누르지 못하는 충동 조절 장애)",
+        "sense_idx": 0
+      }
+    ],
+    "pos": "noun",
+    "primary_pos": "noun",
+    "example_en": "His pyromania led him to set several fires.",
+    "synonyms": null,
+    "updated_at": "2026-10-24 14:52:46.030123+00",
+    "archived": false
+  }
+]

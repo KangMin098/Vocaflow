@@ -1,0 +1,1238 @@
+[
+  {
+    "word": "frankenfood",
+    "pos": "noun",
+    "meaning_ko": "프랑켄푸드, 유전자 변형 식품 (경멸어)",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "Critics called the modified crop frankenfood.",
+        "meaning": "프랑켄푸드 (유전자 변형 식품 GMO를 경멸적으로 일컫는 신조어, 프랑켄슈타인에서 따옴)",
+        "example_ko": "비판자들은 그 개량 작물을 프랑켄푸드라고 불렀다."
+      }
+    ],
+    "example_en": "Critics called the modified crop frankenfood.",
+    "cefr": "C2",
+    "rank": null,
+    "v_level": 11,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "frenemy",
+    "pos": "noun",
+    "meaning_ko": "프레너미, 친구인 척하는 적",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "She smiled sweetly at her frenemy across the room.",
+        "meaning": "프레너미 (friend + enemy의 합성어, 친구인 척하지만 속으로는 경쟁심·적의를 품은 사람)",
+        "example_ko": "그녀는 방 건너편의 친구인 척하는 그 사람에게 상냥하게 웃어 보였다."
+      }
+    ],
+    "example_en": "She smiled sweetly at her frenemy across the room.",
+    "cefr": "C2",
+    "rank": null,
+    "v_level": 11,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "gigafactory",
+    "pos": "noun",
+    "meaning_ko": "기가팩토리 (대규모 배터리·전기차 공장)",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "The company built a huge gigafactory for batteries.",
+        "meaning": "기가팩토리 — 테슬라가 명명한 초대형 배터리·전기차 생산 공장",
+        "example_ko": "그 회사는 배터리를 만들 거대한 기가팩토리를 지었다."
+      }
+    ],
+    "example_en": "The company built a huge gigafactory for batteries.",
+    "cefr": "C2",
+    "rank": null,
+    "v_level": 11,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "glamping",
+    "pos": "noun",
+    "meaning_ko": "글램핑 (호화 캠핑)",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "They tried glamping in a luxury tent.",
+        "meaning": "글램핑 — 편의 시설을 갖춘 호화로운 캠핑 (glamorous + camping)",
+        "example_ko": "그들은 고급 텐트에서 글램핑을 해 봤다."
+      }
+    ],
+    "example_en": "They tried glamping in a luxury tent.",
+    "cefr": "C2",
+    "rank": null,
+    "v_level": 11,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "gmo",
+    "pos": "noun",
+    "meaning_ko": "GMO, 유전자변형 생물체",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "The label states that the food contains no gmo.",
+        "meaning": "GMO (Genetically Modified Organism) — 유전자가 인공적으로 변형된 생물체",
+        "example_ko": "그 표시에는 이 식품에 유전자변형 생물체가 들어 있지 않다고 적혀 있다."
+      }
+    ],
+    "example_en": "The label states that the food contains no gmo.",
+    "cefr": "C2",
+    "rank": null,
+    "v_level": 11,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "goldwasser",
+    "pos": "noun",
+    "meaning_ko": "골트바서 (금박이 든 단치히산 약초 리큐어)",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "He poured a small glass of goldwasser.",
+        "meaning": "골트바서 — 단치히(현 그단스크) 발상의 약초 리큐어로, 작은 금박 조각이 떠다니는 것이 특징",
+        "example_ko": "그는 골트바서를 작은 잔에 따랐다."
+      }
+    ],
+    "example_en": "He poured a small glass of goldwasser.",
+    "cefr": "C2",
+    "rank": null,
+    "v_level": 11,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "grilse",
+    "pos": "noun",
+    "meaning_ko": "그릴스 (바다에서 처음 강으로 돌아온 어린 연어)",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "The angler landed a shining grilse.",
+        "meaning": "그릴스 — 바다 회유를 마치고 처음 강으로 돌아온 어린 대서양 연어",
+        "example_ko": "낚시꾼이 은빛으로 반짝이는 그릴스 한 마리를 낚아 올렸다."
+      }
+    ],
+    "example_en": "The angler landed a shining grilse.",
+    "cefr": "C2",
+    "rank": null,
+    "v_level": 11,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "grow on",
+    "pos": "phrasal_verb",
+    "meaning_ko": "점점 마음에 들기 시작하다",
+    "meanings_ko": [
+      {
+        "pos": "phrasal_verb",
+        "example": "I didn't like this song at first, but now it's starting to grow on me.",
+        "meaning": "처음에는 별로였으나 점점 마음에 들거나 좋아지기 시작하다",
+        "example_ko": "이 노래가 처음엔 마음에 안 들었는데, 지금은 점점 좋아지기 시작한다."
+      }
+    ],
+    "example_en": "I didn't like this song at first, but now it's starting to grow on me.",
+    "cefr": "C2",
+    "rank": null,
+    "v_level": 11,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "growbag",
+    "pos": "noun",
+    "meaning_ko": "그로백 (식물 재배용 흙 자루)",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "She planted tomatoes in a growbag on the patio.",
+        "meaning": "그로백 — 토마토 등을 직접 심어 키울 수 있도록 흙이 채워진 비닐 자루형 화분",
+        "example_ko": "그녀는 테라스에 놓은 그로백에 토마토를 심었다."
+      }
+    ],
+    "example_en": "She planted tomatoes in a growbag on the patio.",
+    "cefr": "C2",
+    "rank": null,
+    "v_level": 11,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "hashtag",
+    "pos": "noun",
+    "meaning_ko": "해시태그 (#)",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "Her post reached thousands of readers thanks to one clever hashtag.",
+        "meaning": "해시태그 (#)",
+        "v_level": 11,
+        "example_ko": "그녀의 게시물은 재치 있는 해시태그 하나 덕분에 수천 명에게 닿았다."
+      },
+      {
+        "pos": "verb",
+        "example": "He hashtagged every photo from the trip with the city name.",
+        "meaning": "해시태그를 붙이다",
+        "v_level": 11,
+        "example_ko": "그는 여행 사진마다 도시 이름으로 해시태그를 달았다."
+      }
+    ],
+    "example_en": "The campaign spread quickly under a catchy hashtag.",
+    "cefr": "C2",
+    "rank": null,
+    "v_level": 11,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "healthspan",
+    "pos": "noun",
+    "meaning_ko": "건강수명",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "Good habits can extend your healthspan, not just your lifespan.",
+        "meaning": "건강수명 — 큰 질병이나 장애 없이 건강하게 살아가는 기간 (수명 lifespan 과 구분)",
+        "example_ko": "좋은 습관은 수명뿐 아니라 건강수명도 늘려 준다."
+      }
+    ],
+    "example_en": "Good habits can extend your healthspan, not just your lifespan.",
+    "cefr": "C2",
+    "rank": null,
+    "v_level": 11,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "helmswoman",
+    "pos": "noun",
+    "meaning_ko": "키잡이 (여성)",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "The steady helmswoman guided the yacht into port.",
+        "meaning": "키잡이 — 배의 키를 잡고 방향을 잡는 여성 선원",
+        "example_ko": "침착한 여자 키잡이가 요트를 항구로 몰고 들어왔다."
+      }
+    ],
+    "example_en": "The steady helmswoman guided the yacht into port.",
+    "cefr": "C2",
+    "rank": null,
+    "v_level": 11,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "hendecagon",
+    "pos": "noun",
+    "meaning_ko": "십일각형",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "A hendecagon has eleven sides.",
+        "meaning": "(수학) 십일각형 — 변과 각이 11개인 다각형",
+        "example_ko": "십일각형은 변이 열한 개다."
+      }
+    ],
+    "example_en": "A hendecagon has eleven sides.",
+    "cefr": "C2",
+    "rank": null,
+    "v_level": 11,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "hexahedron",
+    "pos": "noun",
+    "meaning_ko": "육면체",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "A cube is a common kind of hexahedron.",
+        "meaning": "(수학) 육면체 — 면이 6개인 입체 도형 (정육면체 cube 가 대표적)",
+        "example_ko": "정육면체는 흔히 볼 수 있는 육면체의 하나다."
+      }
+    ],
+    "example_en": "A cube is a common kind of hexahedron.",
+    "cefr": "C2",
+    "rank": null,
+    "v_level": 11,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "hiit",
+    "pos": "noun",
+    "meaning_ko": "HIIT, 고강도 인터벌 트레이닝",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "She does a short hiit workout every morning.",
+        "meaning": "HIIT (High-Intensity Interval Training) — 짧고 강한 운동과 짧은 휴식을 번갈아 반복하는 운동 방식",
+        "example_ko": "그녀는 아침마다 짧은 고강도 인터벌 운동을 한다."
+      }
+    ],
+    "example_en": "She does a short hiit workout every morning.",
+    "cefr": "C2",
+    "rank": null,
+    "v_level": 11,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "historiographical",
+    "pos": "adjective",
+    "meaning_ko": "역사기술학의",
+    "meanings_ko": [
+      {
+        "pos": "adjective",
+        "example": "The essay takes a historiographical view and asks how each age retold the same war.",
+        "meaning": "역사기술학의 — 역사가 어떻게 기술·해석되어 왔는지를 다루는",
+        "example_ko": "그 글은 역사기술학의 관점에서 시대마다 같은 전쟁을 어떻게 다시 이야기했는지를 묻는다."
+      }
+    ],
+    "example_en": "The essay takes a historiographical view and asks how each age retold the same war.",
+    "cefr": "C2",
+    "rank": null,
+    "v_level": 11,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "hoki",
+    "pos": "noun",
+    "meaning_ko": "호키, 뉴질랜드대구",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "The chips were made with fresh hoki.",
+        "meaning": "호키 — 뉴질랜드·호주 해역에 분포하는 대구과의 흰살 식용 바닷물고기",
+        "example_ko": "그 감자튀김은 신선한 호키로 만든 것이었다."
+      }
+    ],
+    "example_en": "The chips were made with fresh hoki.",
+    "cefr": "C2",
+    "rank": null,
+    "v_level": 11,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "hungover",
+    "pos": "adjective",
+    "meaning_ko": "숙취에 시달리는",
+    "meanings_ko": [
+      {
+        "pos": "adjective",
+        "example": "She woke up hungover and promised never to stay out so late again.",
+        "meaning": "숙취에 시달리는 — 과음한 다음 날 머리가 아프고 메스꺼운 상태",
+        "example_ko": "그녀는 숙취에 시달리며 깨어나 다시는 그렇게 늦게까지 밖에 있지 않겠다고 다짐했다."
+      }
+    ],
+    "example_en": "She woke up hungover and promised never to stay out so late again.",
+    "cefr": "C2",
+    "rank": null,
+    "v_level": 11,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "hydrospeed",
+    "pos": "noun",
+    "meaning_ko": "하이드로스피드 (보드형 급류 타기)",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "They tried hydrospeed down the fast river.",
+        "meaning": "하이드로스피드 — 부력 보드에 엎드려 잡고 급류를 헤엄쳐 내려가는 익스트림 수상 스포츠 (river boarding)",
+        "example_ko": "그들은 물살이 빠른 강에서 하이드로스피드를 타 보았다."
+      }
+    ],
+    "example_en": "They tried hydrospeed down the fast river.",
+    "cefr": "C2",
+    "rank": null,
+    "v_level": 11,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "inbounds",
+    "pos": "adjective",
+    "meaning_ko": "경기 구역 안의, 인바운드의 (스포츠)",
+    "meanings_ko": [
+      {
+        "pos": "adjective",
+        "example": "The referee ruled that the ball was still inbounds when she caught it.",
+        "meaning": "(스포츠) 경기 구역 안에 있는, 인바운드 (반대: out of bounds)",
+        "example_ko": "심판은 그녀가 공을 잡았을 때 공이 아직 경기 구역 안에 있었다고 판정했다."
+      }
+    ],
+    "example_en": "The referee ruled that the ball was still inbounds when she caught it.",
+    "cefr": "C2",
+    "rank": null,
+    "v_level": 11,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "kitesurfing",
+    "pos": "noun",
+    "meaning_ko": "카이트서핑",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "Kitesurfing is thrilling on a windy day.",
+        "meaning": "카이트서핑 — 보드 위에 서서 큰 연(kite)을 잡고 바람의 힘으로 수면을 활주하는 익스트림 수상 스포츠",
+        "example_ko": "카이트서핑은 바람 부는 날에 하면 짜릿하다."
+      }
+    ],
+    "example_en": "Kitesurfing is thrilling on a windy day.",
+    "cefr": "C2",
+    "rank": null,
+    "v_level": 11,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "kleptomania",
+    "pos": "noun",
+    "meaning_ko": "도벽, 절도 충동 (정신의학)",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "Her kleptomania made her steal small, useless things.",
+        "meaning": "(정신의학) 도벽 — 필요·이득과 무관하게 물건을 훔치고 싶은 충동을 통제하지 못하는 충동조절장애",
+        "example_ko": "그녀는 도벽 때문에 쓸모없는 작은 물건들을 훔치곤 했다."
+      }
+    ],
+    "example_en": "Her kleptomania made her steal small, useless things.",
+    "cefr": "C2",
+    "rank": null,
+    "v_level": 11,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "koi",
+    "pos": "noun",
+    "meaning_ko": "비단잉어, 코이",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "Bright koi swam in the garden pond.",
+        "meaning": "비단잉어 — 다양한 색·무늬가 화려한 일본 관상용 잉어",
+        "example_ko": "정원 연못에서 빛깔 고운 비단잉어들이 헤엄치고 있었다."
+      }
+    ],
+    "example_en": "Bright koi swam in the garden pond.",
+    "cefr": "C2",
+    "rank": null,
+    "v_level": 11,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "lanternfish",
+    "pos": "noun",
+    "meaning_ko": "랜턴피시, 발광어",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "The lanternfish glows softly in the deep sea.",
+        "meaning": "랜턴피시 — 깊은 바다에 살며 몸의 발광 기관으로 빛을 내는 작은 발광 어류",
+        "example_ko": "랜턴피시는 깊은 바다에서 은은하게 빛을 낸다."
+      }
+    ],
+    "example_en": "The lanternfish glows softly in the deep sea.",
+    "cefr": "C2",
+    "rank": null,
+    "v_level": 11,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "lazarus",
+    "pos": "noun",
+    "meaning_ko": "라자로 (성서·은유 부활하는 인물)",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "The failing company made a Lazarus-like recovery.",
+        "meaning": "라자로 — 신약성서에서 예수가 죽음에서 다시 살린 인물, 비유적으로 죽었다가 되살아난 듯한 부활을 가리킬 때 사용",
+        "example_ko": "쓰러져 가던 그 회사는 라자로처럼 되살아났다."
+      }
+    ],
+    "example_en": "The failing company made a Lazarus-like recovery.",
+    "cefr": "C2",
+    "rank": null,
+    "v_level": 11,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "longboard",
+    "pos": "noun",
+    "meaning_ko": "롱보드 (긴 서핑보드·스케이트보드)",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "She cruised down the hill on her longboard.",
+        "meaning": "롱보드 — 일반보다 긴 서핑보드, 또는 길게 만든 크루징용 스케이트보드",
+        "example_ko": "그녀는 롱보드를 타고 언덕을 미끄러져 내려갔다."
+      }
+    ],
+    "example_en": "She cruised down the hill on her longboard.",
+    "cefr": "C2",
+    "rank": null,
+    "v_level": 11,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "longboat",
+    "pos": "noun",
+    "meaning_ko": "롱보트",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "The crew lowered the longboat to carry supplies to the shore.",
+        "meaning": "롱보트 — 큰 배에 딸린 대형 노 젓는 보트 (선원·짐을 실어 나르는 함재정)",
+        "v_level": 11,
+        "example_ko": "선원들은 물자를 해안으로 나르려고 함재 보트를 내렸다."
+      },
+      {
+        "pos": "noun",
+        "example": "A Viking longboat with a carved prow lay buried in the mound.",
+        "meaning": "롱보트 — 길고 좁으며 양 끝이 솟은 형태의 노 젓는 큰 보트, 특히 바이킹 시대의 전투·항해선",
+        "v_level": 11,
+        "example_ko": "뱃머리에 조각이 새겨진 바이킹 롱보트가 그 봉분 속에 묻혀 있었다."
+      }
+    ],
+    "example_en": "The sailors rowed the longboat toward the rocky shore.",
+    "cefr": "C2",
+    "rank": null,
+    "v_level": 11,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "mahurat",
+    "pos": "noun",
+    "meaning_ko": "무후라트 (인도 영화 첫 촬영 의식)",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "The film began shooting after a traditional mahurat.",
+        "meaning": "무후라트 — 인도 영화·텔레비전 제작에서 새 작품의 첫 촬영을 기리는 행운 기원 의식",
+        "example_ko": "그 영화는 전통 무후라트 의식을 치른 뒤 촬영에 들어갔다."
+      }
+    ],
+    "example_en": "The film began shooting after a traditional mahurat.",
+    "cefr": "C2",
+    "rank": null,
+    "v_level": 11,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "martian",
+    "pos": "adjective",
+    "meaning_ko": "화성의",
+    "meanings_ko": [
+      {
+        "pos": "adjective",
+        "example": "Martian dust storms can cover the whole planet for weeks.",
+        "meaning": "화성의",
+        "v_level": 11,
+        "example_ko": "화성의 먼지 폭풍은 몇 주 동안 행성 전체를 덮을 수 있다."
+      },
+      {
+        "pos": "noun",
+        "example": "In the old film, a Martian lands in a quiet English village.",
+        "meaning": "화성인",
+        "v_level": 11,
+        "example_ko": "그 오래된 영화에서는 화성인 하나가 조용한 영국 마을에 내려앉는다."
+      }
+    ],
+    "example_en": "The rover sent back pictures of a wide red Martian valley.",
+    "cefr": "C2",
+    "rank": null,
+    "v_level": 11,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "mbe",
+    "pos": "noun",
+    "meaning_ko": "MBE (대영제국 훈장 5등급)",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "She was awarded an mbe for her community work.",
+        "meaning": "(영국) MBE (Member of the Order of the British Empire) — 대영제국 훈장 5등급, 공헌이 큰 시민에게 수여",
+        "example_ko": "그녀는 지역 사회 봉사 공로로 대영제국 훈장 5등급을 받았다."
+      }
+    ],
+    "example_en": "She was awarded an mbe for her community work.",
+    "cefr": "C2",
+    "rank": null,
+    "v_level": 11,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "misdial",
+    "pos": "verb",
+    "meaning_ko": "잘못 다이얼하다, 잘못 걸다",
+    "meanings_ko": [
+      {
+        "pos": "verb",
+        "example": "It is easy to misdial a number when you are in a hurry.",
+        "meaning": "전화번호를 잘못 눌러 엉뚱한 곳에 전화를 걸다",
+        "example_ko": "급할 때는 번호를 잘못 누르기 쉽다."
+      }
+    ],
+    "example_en": "It is easy to misdial a number when you are in a hurry.",
+    "cefr": "C2",
+    "rank": null,
+    "v_level": 11,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "née",
+    "pos": "adjective",
+    "meaning_ko": "결혼 전 성씨가 ~인 (격식)",
+    "meanings_ko": [
+      {
+        "pos": "adjective",
+        "example": "The invitation named her as Mary Clark, née Brown, in the old family style.",
+        "meaning": "(격식) 결혼 전 성이 ~인 — 기혼 여성의 결혼 전 성을 표시할 때 사용 (Mary Smith, née Brown, 프랑스어 유래)",
+        "example_ko": "청첩장에는 옛 집안 방식대로 그녀가 '메리 클라크, 결혼 전 성은 브라운' 으로 적혀 있었다."
+      }
+    ],
+    "example_en": "The invitation named her as Mary Clark, née Brown, in the old family style.",
+    "cefr": "C2",
+    "rank": null,
+    "v_level": 11,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "noughties",
+    "pos": "noun",
+    "meaning_ko": "노티즈 (2000년대, 영국)",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "The band was hugely popular in the noughties.",
+        "meaning": "(영국) 노티즈 — 2000~2009년 시기를 가리키는 비공식 표현 (nought + decade)",
+        "example_ko": "그 밴드는 2000년대에 엄청난 인기를 누렸다."
+      }
+    ],
+    "example_en": "The band was hugely popular in the noughties.",
+    "cefr": "C2",
+    "rank": null,
+    "v_level": 11,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "ocd",
+    "pos": "noun",
+    "meaning_ko": "OCD, 강박장애",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "His ocd makes him check the door many times.",
+        "meaning": "(정신의학) OCD (Obsessive-Compulsive Disorder) — 강박적 사고와 강박 행동이 반복되는 정신 질환",
+        "example_ko": "강박장애 때문에 그는 문을 몇 번이고 확인한다."
+      }
+    ],
+    "example_en": "His ocd makes him check the door many times.",
+    "cefr": "C2",
+    "rank": null,
+    "v_level": 11,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "onomastics",
+    "pos": "noun",
+    "meaning_ko": "고유명사학 (이름 연구)",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "Onomastics is the study of names and their origins.",
+        "meaning": "(언어학) 고유명사학·이름학 — 사람·장소 이름의 기원·역사·구조를 연구하는 분야",
+        "example_ko": "고유명사학은 이름과 그 유래를 연구하는 학문이다."
+      }
+    ],
+    "example_en": "Onomastics is the study of names and their origins.",
+    "cefr": "C2",
+    "rank": null,
+    "v_level": 11,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "orienteering",
+    "pos": "noun",
+    "meaning_ko": "오리엔티어링 (지도·나침반 경기)",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "They went orienteering through the woods.",
+        "meaning": "오리엔티어링 — 지도와 나침반만으로 정해진 코스의 체크포인트를 가장 빨리 찾아가는 야외 스포츠",
+        "example_ko": "그들은 숲을 가로지르며 오리엔티어링을 했다."
+      }
+    ],
+    "example_en": "They went orienteering through the woods.",
+    "cefr": "C2",
+    "rank": null,
+    "v_level": 11,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "orthorexia",
+    "pos": "noun",
+    "meaning_ko": "오소렉시아 (건강 식이 강박)",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "Her strict diet slowly turned into orthorexia.",
+        "meaning": "(의학) 오소렉시아 — '깨끗하고 건강한 음식' 만 먹으려는 강박적 집착이 일상생활을 방해할 정도가 된 식이 행동 장애",
+        "example_ko": "그녀의 엄격한 식단은 차츰 건강 식이 강박으로 변해 갔다."
+      }
+    ],
+    "example_en": "Her strict diet slowly turned into orthorexia.",
+    "cefr": "C2",
+    "rank": null,
+    "v_level": 11,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "overgrown",
+    "pos": "adjective",
+    "meaning_ko": "잡초가 우거진; 너무 큰",
+    "meanings_ko": [
+      {
+        "pos": "adjective",
+        "example": "Nobody had cut the hedge, and the path was completely overgrown.",
+        "meaning": "식물·잡초가 마구 자라 우거진 (an overgrown garden)",
+        "v_level": 10,
+        "example_ko": "아무도 산울타리를 손질하지 않아 오솔길이 온통 풀로 뒤덮여 있었다."
+      },
+      {
+        "pos": "adjective",
+        "example": "He looked like an overgrown schoolboy squeezed into that tiny chair.",
+        "meaning": "제 나이·역할에 비해 너무 큰 (an overgrown child)",
+        "v_level": 11,
+        "example_ko": "그는 그 조그만 의자에 끼어 앉아 덩치만 커진 학생처럼 보였다."
+      }
+    ],
+    "example_en": "The overgrown garden was full of tall weeds and wild roses.",
+    "cefr": "C2",
+    "rank": null,
+    "v_level": 11,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "paddleboard",
+    "pos": "noun",
+    "meaning_ko": "패들보드",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "He tied the paddleboard to the roof of the car.",
+        "meaning": "패들보드",
+        "v_level": 11,
+        "example_ko": "그는 패들보드를 차 지붕에 묶었다."
+      },
+      {
+        "pos": "verb",
+        "example": "We paddleboarded across the calm lake early in the morning.",
+        "meaning": "패들보드를 타다",
+        "v_level": 11,
+        "example_ko": "우리는 이른 아침 잔잔한 호수를 패들보드로 가로질렀다."
+      }
+    ],
+    "example_en": "She balanced carefully on the paddleboard.",
+    "cefr": "C2",
+    "rank": null,
+    "v_level": 11,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "pentahedron",
+    "pos": "noun",
+    "meaning_ko": "오면체",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "A pentahedron is a solid with five faces.",
+        "meaning": "(수학) 오면체 — 면이 5개인 입체 도형 (사각뿔·삼각기둥 등)",
+        "example_ko": "오면체는 면이 다섯 개인 입체다."
+      }
+    ],
+    "example_en": "A pentahedron is a solid with five faces.",
+    "cefr": "C2",
+    "rank": null,
+    "v_level": 11,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "pharming",
+    "pos": "noun",
+    "meaning_ko": "파밍 (피싱 사기 변종, 보안)",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "Pharming redirects users to a fake website.",
+        "meaning": "(보안) 파밍 — DNS 등을 조작해 사용자가 정상 사이트에 접속해도 가짜 사이트로 유도해 정보를 탈취하는 사이버 사기 (사용 주의 — 사이버 범죄)",
+        "example_ko": "파밍은 사용자를 가짜 웹사이트로 돌린다."
+      }
+    ],
+    "example_en": "Pharming redirects users to a fake website.",
+    "cefr": "C2",
+    "rank": null,
+    "v_level": 11,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "piñata",
+    "pos": "noun",
+    "meaning_ko": "피냐타 (멕시코 사탕 항아리 인형)",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "The children took turns hitting the piñata.",
+        "meaning": "피냐타 — 종이·도자기로 만든 화려한 인형·동물 모양 통에 사탕을 채워 매달아 두고, 아이들이 막대로 두드려 부수는 멕시코 전통 파티 놀이",
+        "example_ko": "아이들이 번갈아 가며 피냐타를 두드렸다."
+      }
+    ],
+    "example_en": "The children took turns hitting the piñata.",
+    "cefr": "C2",
+    "rank": null,
+    "v_level": 11,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "prodigiously",
+    "pos": "adverb",
+    "meaning_ko": "엄청나게, 굉장히",
+    "meanings_ko": [
+      {
+        "pos": "adverb",
+        "example": "The young scholar worked prodigiously through the long winter.",
+        "meaning": "엄청나게, 굉장히",
+        "example_ko": "그 젊은 학자는 긴 겨울 내내 엄청나게 열심히 공부했다."
+      }
+    ],
+    "example_en": "The young scholar worked prodigiously through the long winter.",
+    "cefr": "C2",
+    "rank": null,
+    "v_level": 11,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "pyromania",
+    "pos": "noun",
+    "meaning_ko": "방화광, 방화벽",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "His pyromania led him to set several fires.",
+        "meaning": "(정신의학) 방화광, 방화벽 (불을 지르려는 충동을 억누르지 못하는 충동 조절 장애)",
+        "example_ko": "그는 방화광이어서 여러 차례 불을 질렀다."
+      }
+    ],
+    "example_en": "His pyromania led him to set several fires.",
+    "cefr": "C2",
+    "rank": null,
+    "v_level": 11,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "railcard",
+    "pos": "noun",
+    "meaning_ko": "철도 할인 카드",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "Her railcard gives a third off every ticket.",
+        "meaning": "(영국) 철도 할인 카드 (특정 연령·자격을 가진 사람이 기차 요금을 할인받는 카드)",
+        "example_ko": "그녀의 철도 할인 카드는 모든 표를 3분의 1 깎아 준다."
+      }
+    ],
+    "example_en": "Her railcard gives a third off every ticket.",
+    "cefr": "C2",
+    "rank": null,
+    "v_level": 11,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "rebirthing",
+    "pos": "noun",
+    "meaning_ko": "리버싱 호흡 요법",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "She tried rebirthing to release old tension.",
+        "meaning": "리버싱 (호흡 조절로 출생 트라우마를 해소한다고 주장하는 대체 요법; 사용 주의 — 의학적 효과 미입증)",
+        "example_ko": "그녀는 오래 쌓인 긴장을 풀려고 리버싱 호흡 요법을 해 보았다."
+      }
+    ],
+    "example_en": "She tried rebirthing to release old tension.",
+    "cefr": "C2",
+    "rank": null,
+    "v_level": 11,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "sidestroke",
+    "pos": "noun",
+    "meaning_ko": "횡영, 사이드스트로크",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "He swam a slow sidestroke across the calm lake.",
+        "meaning": "(수영) 횡영, 사이드스트로크 (옆으로 누워 한쪽 팔로 물을 끌어당기며 헤엄치는 영법)",
+        "example_ko": "그는 잔잔한 호수를 가로질러 느릿느릿 횡영으로 헤엄쳤다."
+      }
+    ],
+    "example_en": "He swam a slow sidestroke across the calm lake.",
+    "cefr": "C2",
+    "rank": null,
+    "v_level": 11,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "sinologist",
+    "pos": "noun",
+    "meaning_ko": "중국학자",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "The sinologist translated the ancient poem.",
+        "meaning": "중국학자, 시놀로지스트 (중국의 언어·역사·문화·사회를 학문적으로 연구하는 학자)",
+        "example_ko": "그 중국학자가 그 옛 시를 번역했다."
+      }
+    ],
+    "example_en": "The sinologist translated the ancient poem.",
+    "cefr": "C2",
+    "rank": null,
+    "v_level": 11,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "sinology",
+    "pos": "noun",
+    "meaning_ko": "중국학",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "She studied sinology at university.",
+        "meaning": "중국학 (중국의 언어·역사·문화·사상을 종합 연구하는 학문 분야)",
+        "example_ko": "그녀는 대학에서 중국학을 공부했다."
+      }
+    ],
+    "example_en": "She studied sinology at university.",
+    "cefr": "C2",
+    "rank": null,
+    "v_level": 11,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "superwoman",
+    "pos": "noun",
+    "meaning_ko": "슈퍼우먼",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "She juggles work and family like a superwoman.",
+        "meaning": "일·가정·자기 계발을 모두 능숙히 해내는 비범한 여성",
+        "example_ko": "그녀는 슈퍼우먼처럼 일과 가정을 동시에 해낸다."
+      }
+    ],
+    "example_en": "She juggles work and family like a superwoman.",
+    "cefr": "C2",
+    "rank": null,
+    "v_level": 11,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "termly",
+    "pos": "adjective",
+    "meaning_ko": "학기별의, 학기마다의",
+    "meanings_ko": [
+      {
+        "pos": "adjective",
+        "example": "Every pupil sits a termly test in mathematics.",
+        "meaning": "학기별의, 학기마다의",
+        "v_level": 11,
+        "example_ko": "모든 학생이 학기마다 치르는 수학 시험을 본다."
+      },
+      {
+        "pos": "adverb",
+        "example": "Fees are paid termly rather than in one lump sum.",
+        "meaning": "학기마다, 학기별로",
+        "v_level": 11,
+        "example_ko": "수업료는 한꺼번에 내지 않고 학기마다 나누어 낸다."
+      }
+    ],
+    "example_en": "Parents receive a termly report on each child.",
+    "cefr": "C2",
+    "rank": null,
+    "v_level": 11,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "tetrathlon",
+    "pos": "noun",
+    "meaning_ko": "4종 경기",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "The tetrathlon includes riding, running, shooting, and swimming.",
+        "meaning": "한 선수가 네 종목을 연속으로 치르는 종합 경기",
+        "example_ko": "4종 경기는 승마, 달리기, 사격, 수영으로 이루어진다."
+      }
+    ],
+    "example_en": "The tetrathlon includes riding, running, shooting, and swimming.",
+    "cefr": "C2",
+    "rank": null,
+    "v_level": 11,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "thermosphere",
+    "pos": "noun",
+    "meaning_ko": "열권",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "The thermosphere is a very hot layer of the atmosphere.",
+        "meaning": "중간권 위에 있어 고도가 높아질수록 기온이 올라가는 대기층",
+        "example_ko": "열권은 대기 중에서 매우 뜨거운 층이다."
+      }
+    ],
+    "example_en": "The thermosphere is a very hot layer of the atmosphere.",
+    "cefr": "C2",
+    "rank": null,
+    "v_level": 11,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "tiddlywinks",
+    "pos": "noun",
+    "meaning_ko": "티들리윙크스",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "The children flicked counters in a game of tiddlywinks.",
+        "meaning": "작은 원반을 큰 원반으로 눌러 컵에 튀겨 넣는 영국식 보드 놀이",
+        "example_ko": "아이들은 티들리윙크스 놀이를 하며 말을 튕겼다."
+      }
+    ],
+    "example_en": "The children flicked counters in a game of tiddlywinks.",
+    "cefr": "C2",
+    "rank": null,
+    "v_level": 11,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "toiletries",
+    "pos": "noun",
+    "meaning_ko": "세면도구, 화장용품",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "He packed his toiletries in a small bag.",
+        "meaning": "비누·치약·샴푸 등 몸을 씻거나 단장할 때 쓰는 용품 일습",
+        "example_ko": "그는 세면도구를 작은 가방에 챙겨 넣었다."
+      }
+    ],
+    "example_en": "He packed his toiletries in a small bag.",
+    "cefr": "C2",
+    "rank": null,
+    "v_level": 11,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "tombstoning",
+    "pos": "noun",
+    "meaning_ko": "절벽 다이빙",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "The signs warn against dangerous tombstoning off the pier.",
+        "meaning": "높은 절벽·구조물에서 곧장 발부터 물에 뛰어내리는 위험한 행위(사용 주의)",
+        "example_ko": "표지판들은 부두에서 뛰어내리는 위험한 절벽 다이빙을 하지 말라고 경고한다."
+      }
+    ],
+    "example_en": "The signs warn against dangerous tombstoning off the pier.",
+    "cefr": "C2",
+    "rank": null,
+    "v_level": 11,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "trihedron",
+    "pos": "noun",
+    "meaning_ko": "삼면체",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "A trihedron is formed by three meeting planes.",
+        "meaning": "한 점에서 만나는 세 평면이 이루는 입체 도형",
+        "example_ko": "삼면체는 세 평면이 만나 이루어진다."
+      }
+    ],
+    "example_en": "A trihedron is formed by three meeting planes.",
+    "cefr": "C2",
+    "rank": null,
+    "v_level": 11,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "unmute",
+    "pos": "verb",
+    "meaning_ko": "음소거를 해제하다",
+    "meanings_ko": [
+      {
+        "pos": "verb",
+        "example": "Please unmute yourself before you answer the question.",
+        "meaning": "꺼 두었던 마이크·소리 출력을 다시 켜다",
+        "example_ko": "질문에 답하기 전에 음소거를 해제해 주세요."
+      }
+    ],
+    "example_en": "Please unmute yourself before you answer the question.",
+    "cefr": "C2",
+    "rank": null,
+    "v_level": 11,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "upsell",
+    "pos": "verb",
+    "meaning_ko": "상위 상품을 권하다, 추가 판매하다",
+    "meanings_ko": [
+      {
+        "pos": "verb",
+        "example": "They were obsessed with trying to upsell me over and over again.",
+        "meaning": "상위 상품을 권하다, 추가 판매하다",
+        "v_level": 11,
+        "example_ko": "그들은 나에게 더 비싼 상품을 팔려고 몇 번이고 매달렸다."
+      },
+      {
+        "pos": "noun",
+        "example": "The extra warranty is a classic upsell at the checkout.",
+        "meaning": "업셀, 상위 상품 판매",
+        "v_level": 11,
+        "example_ko": "추가 보증은 계산대에서 흔히 권하는 전형적인 상위 상품 판매다."
+      }
+    ],
+    "example_en": "The waiter tried to upsell a larger meal.",
+    "cefr": "C2",
+    "rank": null,
+    "v_level": 11,
+    "need": [
+      "synonyms"
+    ]
+  }
+]

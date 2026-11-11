@@ -1,0 +1,482 @@
+[
+  {
+    "word": "paintball",
+    "decision": "skip",
+    "sense": "페인트볼 경기",
+    "why": "sport와 shooting은 상위 활동이고 다른 사격 종목은 같은 경기명이 아니다."
+  },
+  {
+    "word": "endoscope",
+    "decision": "skip",
+    "sense": "내시경",
+    "why": "scope는 더 넓고 gastroscope는 특정 부위 검사 도구라 전체 장치명과 같은 두 동의어가 아니다."
+  },
+  {
+    "word": "parley",
+    "decision": "fill",
+    "sense": "휴전·평화 협상",
+    "why": "전투 당사자가 평화나 휴전을 논의하는 명사 뜻에 두 표현을 맞춘다."
+  },
+  {
+    "word": "retrench",
+    "decision": "fill",
+    "sense": "비용을 줄이고 긴축하다",
+    "why": "지출을 줄이는 자동사 뜻을 두 경제적 절약 표현이 나타낸다."
+  },
+  {
+    "word": "airbase",
+    "decision": "skip",
+    "sense": "공군 기지",
+    "why": "airport와 airfield는 군사 용도가 보장되지 않아 두 동의어로 채우지 않는다."
+  },
+  {
+    "word": "heraldry",
+    "decision": "skip",
+    "sense": "문장학",
+    "why": "genealogy는 족보 연구이며 coat of arms는 대상 문장이라 같은 학문명이 아니다."
+  },
+  {
+    "word": "troposphere",
+    "decision": "skip",
+    "sense": "대류권",
+    "why": "atmosphere는 대기 전체이고 다른 대기층 명칭은 해당 층과 다르다."
+  },
+  {
+    "word": "videophone",
+    "decision": "skip",
+    "sense": "화상 전화",
+    "why": "video telephone은 가능하지만 다른 통신 앱이나 카메라를 같은 기기로 넣지 않는다."
+  },
+  {
+    "word": "peaty",
+    "decision": "skip",
+    "sense": "이탄이 섞인",
+    "why": "smoky는 향의 연관어이며 대표 뜻인 이탄 성분을 보존하는 두 동의어가 없다."
+  },
+  {
+    "word": "purser",
+    "decision": "skip",
+    "sense": "선박·항공기의 사무장",
+    "why": "steward는 일반 승무원까지 넓고 cashier는 업무 일부라 같은 직급 두 개를 확보하지 못했다."
+  },
+  {
+    "word": "wormhole",
+    "decision": "skip",
+    "sense": "가설적인 시공간 통로",
+    "why": "black hole은 다른 개념이고 tunnel은 비유적 상위어라 전문 명칭의 동의어가 아니다."
+  },
+  {
+    "word": "underemployed",
+    "decision": "skip",
+    "sense": "능력에 비해 일이 적은",
+    "why": "part-time은 근무 시간만 말하고 unemployed는 무직이므로 같은 고용 상태로 쓰지 않는다."
+  },
+  {
+    "word": "hypnotherapy",
+    "decision": "skip",
+    "sense": "최면 치료",
+    "why": "hypnosis는 최면 자체이며 psychotherapy는 상위 치료군이라 두 동의어가 아니다."
+  },
+  {
+    "word": "scull",
+    "decision": "skip",
+    "sense": "양손에 쥐고 젓는 노",
+    "why": "oar는 상위 도구이고 paddle은 사용 방식이 달라 정확한 동의어 둘을 확보하지 못했다."
+  },
+  {
+    "word": "intergalactic",
+    "decision": "skip",
+    "sense": "은하 사이의",
+    "why": "interstellar는 항성 사이이고 cosmic은 우주 일반이라 같은 범위가 아니다."
+  },
+  {
+    "word": "widescreen",
+    "decision": "skip",
+    "sense": "가로로 넓은 화면비의",
+    "why": "panoramic과 cinematic은 화면비를 보장하지 않아 형용사 동의어로 쓰지 않는다."
+  },
+  {
+    "word": "barracuda",
+    "decision": "skip",
+    "sense": "바라쿠다",
+    "why": "fish는 상위 분류이고 다른 어종명은 같은 물고기가 아니다."
+  },
+  {
+    "word": "effectually",
+    "decision": "fill",
+    "sense": "실효적으로",
+    "why": "원하는 결과가 실제로 이루어진다는 부사 뜻에 두 표현이 겹친다."
+  },
+  {
+    "word": "inboard",
+    "decision": "skip",
+    "sense": "선체 안에 장착된",
+    "why": "internal은 일반 위치이고 onboard는 배 위에 있다는 다른 위치라 두 정확한 동의어가 아니다."
+  },
+  {
+    "word": "gastronomy",
+    "decision": "skip",
+    "sense": "미식의 기술·학문",
+    "why": "cooking과 cuisine은 조리·요리 자체여서 미식 연구 전체와 같은 두 동의어가 아니다."
+  },
+  {
+    "word": "helipad",
+    "decision": "skip",
+    "sense": "헬리콥터 이착륙 패드",
+    "why": "heliport는 부대시설을 포함할 수 있고 landing pad는 다른 기체도 포함해 두 개를 채우지 않는다."
+  },
+  {
+    "word": "tonsillitis",
+    "decision": "skip",
+    "sense": "편도염",
+    "why": "sore throat는 증상이고 pharyngitis는 다른 부위 염증이므로 동의어로 넣지 않는다."
+  },
+  {
+    "word": "topiary",
+    "decision": "skip",
+    "sense": "나무를 모양내어 다듬는 기술",
+    "why": "pruning은 상위 작업이고 sculpture는 결과와 재료가 더 넓어 같은 원예 기술이 아니다."
+  },
+  {
+    "word": "hopscotch",
+    "decision": "skip",
+    "sense": "사방치기 놀이",
+    "why": "jumping은 동작이고 다른 어린이 놀이는 같은 종목이 아니다."
+  },
+  {
+    "word": "tureen",
+    "decision": "skip",
+    "sense": "수프를 담아 내는 큰 그릇",
+    "why": "bowl은 상위 용기이고 ladle은 국자라 같은 물건 명칭 두 개가 아니다."
+  },
+  {
+    "word": "derailment",
+    "decision": "skip",
+    "sense": "기차가 선로에서 벗어남",
+    "why": "accident와 crash는 상위 사고 유형이라 정확한 탈선 동의어로 쓰지 않는다."
+  },
+  {
+    "word": "matronly",
+    "decision": "skip",
+    "sense": "중년 부인다운",
+    "why": "motherly는 모성적인 태도이고 middle-aged는 연령만 말해 같은 형용사 둘을 확보하지 못했다."
+  },
+  {
+    "word": "overachiever",
+    "decision": "skip",
+    "sense": "기대 이상 성취하는 사람",
+    "why": "high achiever는 기대 대비 초과 여부를 보장하지 않고 workaholic은 행동 원인·특성이 달라 생략한다."
+  },
+  {
+    "word": "onside",
+    "decision": "skip",
+    "sense": "스포츠에서 정상 위치의",
+    "why": "legal은 넓고 inbounds는 경기장 경계에 관한 다른 규칙이므로 같은 상태의 동의어가 아니다."
+  },
+  {
+    "word": "overachieve",
+    "decision": "skip",
+    "sense": "기대 이상 성취하다",
+    "why": "excel과 outperform은 기준·비교 대상이 달라 정확한 같은 동의어 두 개를 확정하지 못했다."
+  },
+  {
+    "word": "redial",
+    "decision": "fill",
+    "sense": "다시 전화번호를 누르다",
+    "why": "전화를 다시 시도한다는 같은 동사 뜻의 짧은 표현 두 개다."
+  },
+  {
+    "word": "bonsai",
+    "decision": "skip",
+    "sense": "분재",
+    "why": "miniature tree는 방식·재배 전통이 더 넓고 tree는 상위어라 채우지 않는다."
+  },
+  {
+    "word": "concuss",
+    "decision": "skip",
+    "sense": "뇌진탕을 일으키다",
+    "why": "injure는 상위 행동이고 stun은 뇌진탕이 아닐 수도 있어 같은 동사로 쓰지 않는다."
+  },
+  {
+    "word": "hypnotherapist",
+    "decision": "skip",
+    "sense": "최면 치료사",
+    "why": "hypnotist는 공연자도 포함하고 therapist는 상위 직업이라 두 동의어가 아니다."
+  },
+  {
+    "word": "manhattan",
+    "decision": "skip",
+    "sense": "맨해튼 칵테일",
+    "why": "cocktail은 상위 음료군이며 다른 칵테일 이름은 같은 조합이 아니다."
+  },
+  {
+    "word": "godson",
+    "decision": "skip",
+    "sense": "남성 대자",
+    "why": "godchild는 성별을 특정하지 않는 상위어이고 son은 실제 아들로 관계가 다르다."
+  },
+  {
+    "word": "echolalia",
+    "decision": "skip",
+    "sense": "들은 말을 반복하는 반향어",
+    "why": "repetition은 일반 행동이고 mimicry는 의도적 흉내도 포함해 같은 증상명이 아니다."
+  },
+  {
+    "word": "exoskeleton",
+    "decision": "skip",
+    "sense": "외골격",
+    "why": "shell과 armor는 관련 보호 구조이지만 외골격 전체와 동일한 두 명칭이 아니다."
+  },
+  {
+    "word": "flatfish",
+    "decision": "skip",
+    "sense": "넙치류",
+    "why": "flounder와 sole은 특정 유형이라 상위 어류군의 동의어로 채우지 않는다."
+  },
+  {
+    "word": "bibliographer",
+    "decision": "skip",
+    "sense": "서지학자",
+    "why": "librarian과 cataloguer는 다른 직무이며 같은 학자 명칭 둘을 확보하지 못했다."
+  },
+  {
+    "word": "conservancy",
+    "decision": "fill",
+    "sense": "보존",
+    "why": "대상을 훼손하지 않고 지키는 명사 뜻에서 두 표현이 겹친다."
+  },
+  {
+    "word": "packhorse",
+    "decision": "skip",
+    "sense": "짐을 운반하는 말",
+    "why": "horse는 상위어이고 mule은 다른 동물이라 정확한 동의어로 넣지 않는다."
+  },
+  {
+    "word": "lungfish",
+    "decision": "skip",
+    "sense": "폐어",
+    "why": "fish는 상위어이며 특정 폐어 종의 이름은 전체 분류와 같지 않다."
+  },
+  {
+    "word": "stowaway",
+    "decision": "skip",
+    "sense": "몰래 무임승선한 사람",
+    "why": "passenger는 상위어이고 trespasser는 장소 범위가 달라 두 개로 채우지 않는다."
+  },
+  {
+    "word": "underemployment",
+    "decision": "skip",
+    "sense": "불완전 고용",
+    "why": "unemployment는 다른 상태이고 part-time work는 불완전 고용 전체를 포괄하지 않는다."
+  },
+  {
+    "word": "monoplane",
+    "decision": "skip",
+    "sense": "단엽기",
+    "why": "airplane은 상위 분류이고 biplane은 다른 날개 구조라 동의어가 아니다."
+  },
+  {
+    "word": "pentathlon",
+    "decision": "skip",
+    "sense": "5종 경기",
+    "why": "athletics는 상위 종목군이고 decathlon은 종목 수가 달라 같은 경기명이 아니다."
+  },
+  {
+    "word": "sputnik",
+    "decision": "skip",
+    "sense": "소련의 스푸트니크 위성",
+    "why": "satellite는 상위어이고 다른 위성 이름은 고유 명칭의 동의어가 아니다."
+  },
+  {
+    "word": "whitebait",
+    "decision": "skip",
+    "sense": "요리용 작은 어린 생선",
+    "why": "특정 물고기 종이나 일반 fry는 대상 범위가 달라 정확한 두 동의어를 확정하지 못했다."
+  },
+  {
+    "word": "couchette",
+    "decision": "skip",
+    "sense": "야간열차의 간이 침대",
+    "why": "berth는 가능하지만 seat와 sleeper는 구조·객차 범위가 달라 두 개를 채우지 않는다."
+  },
+  {
+    "word": "exoplanet",
+    "decision": "skip",
+    "sense": "태양계 밖 행성",
+    "why": "extrasolar planet 한 개는 가능하지만 planet은 상위어라 두 동의어로 채우지 않는다."
+  },
+  {
+    "word": "griot",
+    "decision": "skip",
+    "sense": "서아프리카 구전 음유시인",
+    "why": "bard와 storyteller는 문화·전승 역할이 더 넓어 두 동의어로 쓰지 않는다."
+  },
+  {
+    "word": "microlight",
+    "decision": "fill",
+    "sense": "초경량 항공기",
+    "why": "ultralight라는 같은 항공기 명칭의 명사 용법과 그 완전한 명사구를 선택했다."
+  },
+  {
+    "word": "penumbra",
+    "decision": "skip",
+    "sense": "부분 그림자·반영",
+    "why": "shadow는 상위어이고 umbra는 본그림자이므로 구분해야 한다."
+  },
+  {
+    "word": "backslash",
+    "decision": "skip",
+    "sense": "백슬래시 문자",
+    "why": "slash는 반대 방향의 다른 문자이고 virgule도 이 기호와 동일하지 않다."
+  },
+  {
+    "word": "shopaholic",
+    "decision": "fill",
+    "sense": "쇼핑 중독자",
+    "why": "자제하기 어려울 정도로 쇼핑하는 사람이라는 같은 명사 뜻이다."
+  },
+  {
+    "word": "hexagram",
+    "decision": "skip",
+    "sense": "육각성",
+    "why": "hexagon은 육각형이고 star는 상위 도형이라 같은 모양 이름 둘로 채우지 않는다."
+  },
+  {
+    "word": "incivility",
+    "decision": "fill",
+    "sense": "무례함",
+    "why": "예의 없는 태도나 행동이라는 같은 명사 뜻이다."
+  },
+  {
+    "word": "submariner",
+    "decision": "skip",
+    "sense": "잠수함 승무원",
+    "why": "sailor는 상위 직군이고 diver는 다른 역할이라 같은 승무원 명칭 둘이 아니다."
+  },
+  {
+    "word": "genealogist",
+    "decision": "skip",
+    "sense": "계보학자",
+    "why": "historian은 더 넓고 geneticist는 다른 연구 분야라 동일한 학자 명칭이 아니다."
+  },
+  {
+    "word": "ampersand",
+    "decision": "skip",
+    "sense": "앰퍼샌드 기호",
+    "why": "and는 기호가 나타내는 낱말이고 conjunction은 품사라 기호명 동의어로 넣지 않는다."
+  },
+  {
+    "word": "lido",
+    "decision": "fill",
+    "sense": "야외 수영장",
+    "why": "노천 수영장이라는 대표 장소 뜻에 두 명사구가 맞는다."
+  },
+  {
+    "word": "elver",
+    "decision": "skip",
+    "sense": "어린 뱀장어",
+    "why": "eel은 나이를 한정하지 않고 fry는 다른 어린 물고기도 포함해 두 개를 채우지 않는다."
+  },
+  {
+    "word": "microsecond",
+    "decision": "skip",
+    "sense": "백만분의 일 초",
+    "why": "second와 nanosecond는 크기가 다른 시간 단위라 동의어가 아니다."
+  },
+  {
+    "word": "obe",
+    "decision": "skip",
+    "sense": "영국 훈장 OBE",
+    "why": "CBE와 MBE는 다른 등급이고 honour는 상위어라 같은 훈장명의 동의어가 아니다."
+  },
+  {
+    "word": "origami",
+    "decision": "skip",
+    "sense": "종이접기",
+    "why": "paper folding은 가능하지만 papercraft는 자르기 등도 포함해 두 정확한 동의어가 아니다."
+  },
+  {
+    "word": "mouser",
+    "decision": "skip",
+    "sense": "쥐를 잘 잡는 고양이",
+    "why": "cat은 상위어이고 ratcatcher는 사람도 포함해 두 동일한 동물 명칭이 아니다."
+  },
+  {
+    "word": "squarish",
+    "decision": "fill",
+    "sense": "거의 정사각형인",
+    "why": "정확한 정사각형은 아니나 그에 가깝다는 같은 형용사구다."
+  },
+  {
+    "word": "hereupon",
+    "decision": "fill",
+    "sense": "이에·이것에 따라",
+    "why": "방금 일어난 일에 이어 반응한다는 부사 뜻에 두 표현을 맞췄다."
+  },
+  {
+    "word": "spritzer",
+    "decision": "skip",
+    "sense": "와인과 탄산수를 섞은 음료",
+    "why": "cocktail은 상위어이고 다른 와인 음료는 배합이 달라 같은 음료명 둘이 아니다."
+  },
+  {
+    "word": "hyperspace",
+    "decision": "skip",
+    "sense": "공상과학의 초공간",
+    "why": "space와 wormhole은 다른 개념이며 동일한 공간 명칭 두 개를 확보하지 못했다."
+  },
+  {
+    "word": "grappa",
+    "decision": "skip",
+    "sense": "이탈리아 포도 증류주",
+    "why": "brandy는 더 넓은 술 종류이고 다른 지역 증류주는 동일한 술명이 아니다."
+  },
+  {
+    "word": "ecotourism",
+    "decision": "skip",
+    "sense": "생태 관광",
+    "why": "nature tourism은 친환경 보전을 보장하지 않으며 sustainable tourism은 더 넓어 두 동의어로 채우지 않는다."
+  },
+  {
+    "word": "rainmaker",
+    "decision": "skip",
+    "sense": "사업·수익을 끌어오는 사람",
+    "why": "salesperson과 dealmaker는 모든 수익 창출 역할과 같지 않아 두 개를 확정하지 못했다."
+  },
+  {
+    "word": "carbonara",
+    "decision": "skip",
+    "sense": "카르보나라 소스·요리",
+    "why": "pasta sauce는 상위어이고 다른 소스 이름은 같은 요리가 아니다."
+  },
+  {
+    "word": "mentee",
+    "decision": "skip",
+    "sense": "멘토의 지도를 받는 사람",
+    "why": "pupil과 trainee는 일반 교육 관계로 더 넓어 같은 멘토링 역할 명칭 둘이 아니다."
+  },
+  {
+    "word": "pachyderm",
+    "decision": "skip",
+    "sense": "후피동물이라는 옛 분류",
+    "why": "elephant와 rhinoceros는 구성 동물 사례여서 분류 전체의 동의어로 넣지 않는다."
+  },
+  {
+    "word": "hake",
+    "decision": "skip",
+    "sense": "민대구",
+    "why": "fish는 상위어이고 cod 등 다른 어종을 같은 물고기로 취급하지 않는다."
+  },
+  {
+    "word": "burpee",
+    "decision": "skip",
+    "sense": "버피 운동",
+    "why": "exercise는 상위어이고 squat thrust는 동작 구성 차이를 확인하지 않고 같은 운동으로 넣지 않는다."
+  },
+  {
+    "word": "hurling",
+    "decision": "skip",
+    "sense": "아일랜드 구기 허링",
+    "why": "hockey는 다른 종목이고 field sport는 상위 범주라 두 동의어가 아니다."
+  }
+]

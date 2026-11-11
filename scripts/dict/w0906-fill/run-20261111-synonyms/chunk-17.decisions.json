@@ -1,0 +1,482 @@
+[
+  {
+    "word": "robotics",
+    "decision": "skip",
+    "sense": "로봇 공학",
+    "why": "자동화 일반이나 개별 제어 기술은 학문 전체의 동의어가 아니다."
+  },
+  {
+    "word": "role-playing game",
+    "decision": "skip",
+    "sense": "역할 놀이 게임",
+    "why": "RPG 하나 외에 같은 게임 종류의 대체명 둘이 부족하다."
+  },
+  {
+    "word": "round bracket",
+    "decision": "skip",
+    "sense": "소괄호",
+    "why": "parenthesis 외의 bracket는 다른 괄호도 포함해 보류한다."
+  },
+  {
+    "word": "saturn",
+    "decision": "skip",
+    "sense": "토성",
+    "why": "다른 행성명이나 천체 일반을 동의어로 넣지 않는다."
+  },
+  {
+    "word": "screen reader",
+    "decision": "skip",
+    "sense": "화면 낭독 프로그램",
+    "why": "음성 합성기 일반은 화면 접근성 기능 전체와 다르다."
+  },
+  {
+    "word": "single-decker",
+    "decision": "skip",
+    "sense": "단층 버스",
+    "why": "bus는 더 넓고 다른 차량 종류는 동일하지 않다."
+  },
+  {
+    "word": "space shuttle",
+    "decision": "skip",
+    "sense": "우주 왕복선",
+    "why": "spacecraft는 상위 분류이고 다른 우주선은 같은 기종이 아니다."
+  },
+  {
+    "word": "spray paint",
+    "decision": "skip",
+    "sense": "분무식 도료",
+    "why": "aerosol paint 하나 외에 같은 제품명 둘을 확정하지 않는다."
+  },
+  {
+    "word": "staycation",
+    "decision": "skip",
+    "sense": "자택·근거리 휴가",
+    "why": "holiday at home는 맞지만 다른 여행 형태는 조건이 달라 보류한다."
+  },
+  {
+    "word": "store card",
+    "decision": "skip",
+    "sense": "매장 자체 신용카드",
+    "why": "loyalty card는 결제 신용을 전제하지 않아 같은 카드가 아니다."
+  },
+  {
+    "word": "sudoku",
+    "decision": "skip",
+    "sense": "스도쿠",
+    "why": "숫자 퍼즐 일반이나 다른 퍼즐 이름은 동일 종목이 아니다."
+  },
+  {
+    "word": "test tube",
+    "decision": "skip",
+    "sense": "시험관",
+    "why": "실험 용기 일반이나 다른 용기는 모양·기능이 다르다."
+  },
+  {
+    "word": "treasure hunt",
+    "decision": "skip",
+    "sense": "보물찾기",
+    "why": "scavenger hunt는 수집 과제 방식이 달라 두 개를 확정하지 않는다."
+  },
+  {
+    "word": "unwillingly",
+    "decision": "fill",
+    "sense": "마지못해",
+    "why": "내키지 않지만 행동하는 부사 뜻에서 두 후보가 겹친다."
+  },
+  {
+    "word": "up against something",
+    "decision": "skip",
+    "sense": "어떤 어려움에 직면한",
+    "why": "대상을 포함한 구문과 3단어 이내의 대체 표현 둘을 확정하지 않는다."
+  },
+  {
+    "word": "wage slave",
+    "decision": "skip",
+    "sense": "임금 노예",
+    "why": "employee는 비판적 뉘앙스와 임금 의존 조건이 없는 상위어다."
+  },
+  {
+    "word": "weight belt",
+    "decision": "skip",
+    "sense": "무게 추 벨트",
+    "why": "다이빙용과 역도용 벨트의 기능이 달라 정확한 두 이름이 부족하다."
+  },
+  {
+    "word": "word search",
+    "decision": "skip",
+    "sense": "단어 찾기 퍼즐",
+    "why": "다른 단어 퍼즐은 같은 규칙의 게임이 아니다."
+  },
+  {
+    "word": "tern",
+    "decision": "skip",
+    "sense": "제비갈매기",
+    "why": "gull은 다른 새이고 seabird는 상위 분류라 제외한다."
+  },
+  {
+    "word": "cognac",
+    "decision": "skip",
+    "sense": "코냑",
+    "why": "brandy는 다른 산지 브랜디까지 포함하므로 상위어로 채우지 않는다."
+  },
+  {
+    "word": "beaker",
+    "decision": "skip",
+    "sense": "실험용 비커",
+    "why": "cup은 다른 의미이고 실험 용기 일반도 같은 기구가 아니다."
+  },
+  {
+    "word": "chiffon",
+    "decision": "skip",
+    "sense": "시폰",
+    "why": "silk는 재료 일반이고 gauze는 다른 직물이라 보류한다."
+  },
+  {
+    "word": "gingerbread",
+    "decision": "skip",
+    "sense": "진저브레드",
+    "why": "생강이 든 다른 과자 종류와 빵 일반은 같은 음식 범위가 아니다."
+  },
+  {
+    "word": "truism",
+    "decision": "fill",
+    "sense": "자명한 이치",
+    "why": "너무 뻔하여 새로울 것이 없는 진술이라는 명사 뜻에서 겹친다."
+  },
+  {
+    "word": "capitulate",
+    "decision": "fill",
+    "sense": "굴복·항복하다",
+    "why": "상대의 힘이나 요구에 저항을 멈춘다는 동사 뜻으로 맞춘다."
+  },
+  {
+    "word": "infallible",
+    "decision": "fill",
+    "sense": "결코 틀리지 않는",
+    "why": "판단이나 수행에서 오류가 없다는 형용사 뜻으로 두 후보를 고른다."
+  },
+  {
+    "word": "bootstrap",
+    "decision": "skip",
+    "sense": "자력 기동·컴퓨터 부팅",
+    "why": "자립 과정과 부팅 절차를 섞지 않고 한 뜻의 두 명칭이 부족하다."
+  },
+  {
+    "word": "cremation",
+    "decision": "skip",
+    "sense": "화장",
+    "why": "장례 일반이나 매장 방식은 같은 시신 처리 방법이 아니다."
+  },
+  {
+    "word": "transept",
+    "decision": "skip",
+    "sense": "교회의 익부",
+    "why": "cross aisle은 가깝지만 일반 통로·익랑과 정확히 같은 두 후보를 확정하지 않는다."
+  },
+  {
+    "word": "utilitarianism",
+    "decision": "skip",
+    "sense": "공리주의",
+    "why": "실용주의 일반과 최대 행복의 윤리 이론은 같은 사상이 아니다."
+  },
+  {
+    "word": "baroness",
+    "decision": "skip",
+    "sense": "남작 부인·여남작",
+    "why": "다른 귀족 지위나 noblewoman 같은 상위 신분은 제외한다."
+  },
+  {
+    "word": "biometric",
+    "decision": "skip",
+    "sense": "생체 인식·측정의",
+    "why": "biological은 더 넓고 통계 관련 일반 형용사도 같은 분야가 아니다."
+  },
+  {
+    "word": "planetarium",
+    "decision": "skip",
+    "sense": "천체투영관",
+    "why": "관측소는 다른 시설이고 dome는 구조 일부라 제외한다."
+  },
+  {
+    "word": "epitaph",
+    "decision": "fill",
+    "sense": "묘비명",
+    "why": "묘비에 새긴 추모 글이라는 같은 명사 뜻을 가리킨다."
+  },
+  {
+    "word": "veracity",
+    "decision": "fill",
+    "sense": "정보·진술의 진실성",
+    "why": "진술이 실제 사실에 맞는 정도라는 명사 뜻에서 겹친다."
+  },
+  {
+    "word": "heirloom",
+    "decision": "skip",
+    "sense": "가보",
+    "why": "antique는 나이 기준이고 inheritance는 유산 전체라 같은 물건 범위가 아니다."
+  },
+  {
+    "word": "gloriously",
+    "decision": "fill",
+    "sense": "눈부시게 훌륭하게",
+    "why": "더할 나위 없이 훌륭한 상태·모습을 나타내는 부사 뜻에 맞춘다."
+  },
+  {
+    "word": "loam",
+    "decision": "skip",
+    "sense": "양토",
+    "why": "soil은 상위어이고 다른 토양 성분·유형은 별개다."
+  },
+  {
+    "word": "mackerel",
+    "decision": "skip",
+    "sense": "고등어",
+    "why": "다른 생선이나 fish 일반을 동의어로 채우지 않는다."
+  },
+  {
+    "word": "salami",
+    "decision": "skip",
+    "sense": "살라미",
+    "why": "sausage는 더 넓고 다른 소시지 종류는 동일하지 않다."
+  },
+  {
+    "word": "venison",
+    "decision": "skip",
+    "sense": "사슴 고기",
+    "why": "meat는 상위어이고 다른 동물 고기는 다른 음식이다."
+  },
+  {
+    "word": "causally",
+    "decision": "skip",
+    "sense": "인과적으로",
+    "why": "연관성을 뜻하는 말은 인과를 보장하지 않아 두 후보를 확정하지 않는다."
+  },
+  {
+    "word": "penthouse",
+    "decision": "skip",
+    "sense": "최상층 고급 주거",
+    "why": "apartment는 상위 주거 유형이고 rooftop은 지붕 공간 자체다."
+  },
+  {
+    "word": "allergen",
+    "decision": "skip",
+    "sense": "알레르겐",
+    "why": "antigen은 더 넓고 자극 물질 일반도 알레르기 유발과 다르다."
+  },
+  {
+    "word": "supremacist",
+    "decision": "skip",
+    "sense": "우월주의자",
+    "why": "racist는 우월주의의 일부 맥락에만 맞아 두 후보로 채우지 않는다."
+  },
+  {
+    "word": "pentagon",
+    "decision": "skip",
+    "sense": "오각형·국방부 청사",
+    "why": "다각형 일반과 국방부 조직명은 서로 다른 뜻이어서 혼합하지 않는다."
+  },
+  {
+    "word": "sleet",
+    "decision": "skip",
+    "sense": "비와 눈이 섞인 강수",
+    "why": "hail은 다른 강수이고 ice pellets는 미국식 보조 뜻이라 대표 뜻에 붙이지 않는다."
+  },
+  {
+    "word": "leasehold",
+    "decision": "skip",
+    "sense": "임차 보유권",
+    "why": "tenancy는 가깝지만 lease는 계약 자체도 가리켜 동일 권리명 둘을 확정하지 않는다."
+  },
+  {
+    "word": "oscillator",
+    "decision": "skip",
+    "sense": "발진기",
+    "why": "signal generator는 다른 생성 방식도 포함하므로 동의어로 채우지 않는다."
+  },
+  {
+    "word": "catamaran",
+    "decision": "skip",
+    "sense": "쌍동선",
+    "why": "boat는 상위어이고 다른 다동선은 선체 수가 다르다."
+  },
+  {
+    "word": "forecourt",
+    "decision": "skip",
+    "sense": "건물 앞 포장 공간",
+    "why": "courtyard는 건물 사이 안뜰도 포함하고 front yard는 포장을 전제하지 않는다."
+  },
+  {
+    "word": "lathe",
+    "decision": "skip",
+    "sense": "공작 기계 선반",
+    "why": "다른 절삭 장비와 기계 일반은 같은 공구가 아니다."
+  },
+  {
+    "word": "workaholic",
+    "decision": "fill",
+    "sense": "일 중독자",
+    "why": "지나치게 강박적으로 일에 매달리는 사람이라는 명사 뜻이 겹친다."
+  },
+  {
+    "word": "pelican",
+    "decision": "skip",
+    "sense": "펠리컨",
+    "why": "물새 일반이나 다른 새 종류는 같은 동물이 아니다."
+  },
+  {
+    "word": "stiletto",
+    "decision": "skip",
+    "sense": "가늘고 높은 힐·단도",
+    "why": "구두와 무기 뜻을 섞지 않고 정확한 두 동의어를 확정하지 않는다."
+  },
+  {
+    "word": "polygraph",
+    "decision": "fill",
+    "sense": "거짓말 탐지기",
+    "why": "거짓말 여부를 평가하는 검사 장치라는 통상 명사 뜻으로 맞춘다."
+  },
+  {
+    "word": "homophobia",
+    "decision": "skip",
+    "sense": "동성애 혐오",
+    "why": "편견 일반과 다른 성적 지향에 대한 혐오는 같은 범위가 아니다."
+  },
+  {
+    "word": "sapling",
+    "decision": "fill",
+    "sense": "어린나무",
+    "why": "아직 다 자라지 않은 나무라는 명사 뜻을 가리키는 두 표현이다."
+  },
+  {
+    "word": "arthropod",
+    "decision": "skip",
+    "sense": "절지동물",
+    "why": "특정 절지동물 종류나 무척추동물 전체는 동의어가 아니다."
+  },
+  {
+    "word": "pupa",
+    "decision": "skip",
+    "sense": "번데기",
+    "why": "larva는 다른 성장 단계이고 chrysalis는 특정 곤충 번데기라 보류한다."
+  },
+  {
+    "word": "atheism",
+    "decision": "skip",
+    "sense": "무신론",
+    "why": "불신 일반과 불가지론은 신의 부정이라는 입장과 다르다."
+  },
+  {
+    "word": "evacuee",
+    "decision": "skip",
+    "sense": "대피자",
+    "why": "refugee는 피난 경위가 넓고 displaced person도 대피 조치를 전제하지 않는다."
+  },
+  {
+    "word": "talon",
+    "decision": "skip",
+    "sense": "갈고리 모양 발톱",
+    "why": "claw는 가깝지만 다른 발톱 명칭은 범위가 달라 둘을 확정하지 않는다."
+  },
+  {
+    "word": "anus",
+    "decision": "skip",
+    "sense": "항문",
+    "why": "rectum은 직장으로 다른 부위이고 완곡어는 범위가 모호하다."
+  },
+  {
+    "word": "jasmine",
+    "decision": "skip",
+    "sense": "재스민 식물",
+    "why": "다른 꽃이나 향료 일반을 식물 이름의 동의어로 넣지 않는다."
+  },
+  {
+    "word": "shipper",
+    "decision": "skip",
+    "sense": "화주·화물 운송업자",
+    "why": "보내는 주체와 운송을 맡는 주체를 한 동의어 목록에 혼합하지 않는다."
+  },
+  {
+    "word": "strikeout",
+    "decision": "skip",
+    "sense": "야구의 삼진",
+    "why": "out은 더 넓고 실패·취소선이라는 다른 뜻으로 채우지 않는다."
+  },
+  {
+    "word": "cornea",
+    "decision": "skip",
+    "sense": "각막",
+    "why": "눈 조직의 다른 이름이나 막 일반은 동일 부위가 아니다."
+  },
+  {
+    "word": "incrementally",
+    "decision": "fill",
+    "sense": "조금씩 단계적으로",
+    "why": "작은 단계에 따라 변화가 진행된다는 부사 뜻으로 맞춘다."
+  },
+  {
+    "word": "shrubbery",
+    "decision": "skip",
+    "sense": "관목 정원·관목 숲",
+    "why": "shrubs는 식물 자체이고 정원 일반은 관목 조건이 없어서 보류한다."
+  },
+  {
+    "word": "cranial",
+    "decision": "skip",
+    "sense": "두개골의",
+    "why": "cephalic은 머리 전체로 넓고 다른 해부 방향 형용사도 동일하지 않다."
+  },
+  {
+    "word": "anion",
+    "decision": "skip",
+    "sense": "음이온",
+    "why": "negative ion 하나 외에 다른 이름 둘을 확정하지 않는다."
+  },
+  {
+    "word": "morrow",
+    "decision": "skip",
+    "sense": "다음 날",
+    "why": "next day는 맞지만 tomorrow는 기준일이 달라 두 표현으로 확정하지 않는다."
+  },
+  {
+    "word": "sweatshop",
+    "decision": "skip",
+    "sense": "노동 착취 공장",
+    "why": "factory는 근로 조건을 포함하지 않는 상위어다."
+  },
+  {
+    "word": "jurisdictional",
+    "decision": "skip",
+    "sense": "관할권의",
+    "why": "judicial은 사법 일반이고 territorial은 공간 일반이라 보류한다."
+  },
+  {
+    "word": "slurp",
+    "decision": "skip",
+    "sense": "후루룩 먹거나 마시다",
+    "why": "sip과 gulp는 소리를 필수로 포함하지 않아 두 동의어로 쓰지 않는다."
+  },
+  {
+    "word": "shipowner",
+    "decision": "skip",
+    "sense": "선박 소유주",
+    "why": "owner는 상위어이고 shipping operator는 소유를 전제하지 않는다."
+  },
+  {
+    "word": "auspicious",
+    "decision": "fill",
+    "sense": "상서로운·길조의",
+    "why": "좋은 결과를 예고하는 조짐이라는 형용사 뜻에서 겹친다."
+  },
+  {
+    "word": "retriever",
+    "decision": "skip",
+    "sense": "리트리버",
+    "why": "특정 리트리버 품종이나 hunting dog라는 상위 분류는 제외한다."
+  },
+  {
+    "word": "puffin",
+    "decision": "skip",
+    "sense": "퍼핀",
+    "why": "다른 바다오리 종류와 seabird 일반은 같은 종의 이름이 아니다."
+  }
+]

@@ -1,0 +1,386 @@
+[
+  {
+    "word": "consumerism",
+    "decision": "skip",
+    "sense": "소비 만능주의",
+    "why": "materialism은 물질 중시라는 더 넓은 가치관이고 shopping은 행위라 같은 이념의 동의어 둘이 아니다."
+  },
+  {
+    "word": "dew",
+    "decision": "skip",
+    "sense": "이슬",
+    "why": "moisture는 수분 전체이고 condensation은 생성 과정이라 같은 물방울 현상명 둘이 아니다."
+  },
+  {
+    "word": "workhouse",
+    "decision": "skip",
+    "sense": "구빈원",
+    "why": "poorhouse와 일부 겹치지만 shelter는 노동 의무와 역사적 제도를 보존하지 않아 두 개를 채우지 않는다."
+  },
+  {
+    "word": "befriend",
+    "decision": "fill",
+    "sense": "친구가 되다",
+    "why": "친구 관계를 맺는 동사 뜻에 두 구동사 표현을 맞췄다. 단순히 돕는다는 보조 뜻과 섞지 않는다."
+  },
+  {
+    "word": "landlady",
+    "decision": "skip",
+    "sense": "여성 집주인",
+    "why": "landlord와 property owner는 성별이나 임대 역할 범위가 달라 두 동의어로 넣지 않는다."
+  },
+  {
+    "word": "rudder",
+    "decision": "skip",
+    "sense": "방향타",
+    "why": "helm은 조타 장치 전체나 키를 잡는 부분도 뜻하고 fin은 다른 구조라 두 대체어를 확보하지 못했다."
+  },
+  {
+    "word": "accreditation",
+    "decision": "fill",
+    "sense": "공식 인증·인가",
+    "why": "기관이 공식적으로 인정·승인받는다는 대표 뜻을 두 명사구로 보존한다. 인증 제도의 기술적 구분과 섞지 않는다."
+  },
+  {
+    "word": "minimalist",
+    "decision": "skip",
+    "sense": "미니멀리스트",
+    "why": "ascetic은 금욕주의이고 simple person은 성향이 달라 같은 생활·예술 지향 인물명 둘이 아니다."
+  },
+  {
+    "word": "bough",
+    "decision": "fill",
+    "sense": "큰 나뭇가지",
+    "why": "작은 잔가지와 구별되는 큰 가지라는 명사 뜻을 두 표현이 유지한다."
+  },
+  {
+    "word": "neurotransmitter",
+    "decision": "skip",
+    "sense": "신경전달물질",
+    "why": "hormone과 chemical은 다른 물질군 또는 상위 범주라 동의어가 아니다."
+  },
+  {
+    "word": "catheter",
+    "decision": "skip",
+    "sense": "카테터",
+    "why": "tube는 상위 구조이고 cannula는 용도·형태가 달라 같은 도구명 둘로 채우지 않는다."
+  },
+  {
+    "word": "autonomic",
+    "decision": "skip",
+    "sense": "자율신경의",
+    "why": "automatic과 involuntary는 더 넓은 작동 방식이며 자율신경계 관련이라는 뜻과 동일하지 않다."
+  },
+  {
+    "word": "billiard",
+    "decision": "skip",
+    "sense": "당구의",
+    "why": "pool과 snooker는 특정 종목명이므로 당구 관련 형용사의 정확한 대체어 둘로 쓰지 않는다."
+  },
+  {
+    "word": "colonoscopy",
+    "decision": "skip",
+    "sense": "대장 내시경 검사",
+    "why": "endoscopy는 상위 검사이고 sigmoidoscopy는 검사 부위가 달라 동의어가 아니다."
+  },
+  {
+    "word": "cortical",
+    "decision": "skip",
+    "sense": "피질의",
+    "why": "cerebral은 뇌 전체를 가리키며 cortex라는 명사는 품사가 달라 두 형용사를 확보하지 못했다."
+  },
+  {
+    "word": "covariance",
+    "decision": "skip",
+    "sense": "공분산",
+    "why": "correlation은 다른 통계량이고 joint variation은 기술 설명이어서 정확한 두 전문 동의어를 확정하지 못했다."
+  },
+  {
+    "word": "endometrium",
+    "decision": "skip",
+    "sense": "자궁내막",
+    "why": "uterine lining 외에 정확한 두 번째 동의어가 없고 mucosa는 더 넓은 조직 종류다."
+  },
+  {
+    "word": "eugenic",
+    "decision": "skip",
+    "sense": "우생학의",
+    "why": "genetic은 유전 관련 전체로 더 넓으며 selective breeding은 과정 명사라 채우지 않는다."
+  },
+  {
+    "word": "euphoric",
+    "decision": "fill",
+    "sense": "극도로 행복하고 들뜬",
+    "why": "큰 기쁨으로 고양된 감정 상태라는 같은 형용사 뜻이다."
+  },
+  {
+    "word": "geopolitics",
+    "decision": "skip",
+    "sense": "지정학",
+    "why": "international relations는 더 넓은 분야이고 geography는 다른 학문 범주다."
+  },
+  {
+    "word": "governess",
+    "decision": "skip",
+    "sense": "여성 가정교사",
+    "why": "tutor는 성별·근무 환경을 특정하지 않고 nanny는 돌봄 역할이어서 두 동의어로 채우지 않는다."
+  },
+  {
+    "word": "herbivore",
+    "decision": "skip",
+    "sense": "초식 동물",
+    "why": "animal은 상위어이고 vegetarian은 보통 식습관의 다른 범주라 동일한 동물 분류 두 개가 아니다."
+  },
+  {
+    "word": "hypothermia",
+    "decision": "skip",
+    "sense": "저체온증",
+    "why": "coldness는 증상을 특정하지 않고 frostbite는 다른 손상이므로 채우지 않는다."
+  },
+  {
+    "word": "macrophage",
+    "decision": "skip",
+    "sense": "대식세포",
+    "why": "phagocyte와 immune cell은 더 넓은 세포군이라 특정 세포명 동의어로 쓰지 않는다."
+  },
+  {
+    "word": "misnomer",
+    "decision": "fill",
+    "sense": "잘못된 명칭",
+    "why": "대상을 부정확하게 부르는 이름이라는 같은 명사 뜻이다."
+  },
+  {
+    "word": "monogram",
+    "decision": "skip",
+    "sense": "이니셜을 도안화한 문양",
+    "why": "initials는 재료 문자이고 logo는 상위 디자인 범주라 같은 문양의 동의어 둘이 아니다."
+  },
+  {
+    "word": "multidimensional",
+    "decision": "fill",
+    "sense": "여러 측면을 지닌",
+    "why": "문제가 한 측면에 그치지 않는다는 대표 비유 뜻을 두 형용사로 나타낸다."
+  },
+  {
+    "word": "neonatal",
+    "decision": "skip",
+    "sense": "신생아의",
+    "why": "newborn은 생후 초기와 겹치지만 infantile은 더 넓은 시기라 두 개를 채우지 않는다."
+  },
+  {
+    "word": "platonic",
+    "decision": "skip",
+    "sense": "성적 관심 없는 플라토닉의",
+    "why": "nonsexual 외에 친밀감과 관계의 뜻을 보존하는 두 번째 형용사를 확정하지 못했다."
+  },
+  {
+    "word": "poetics",
+    "decision": "skip",
+    "sense": "시학",
+    "why": "poetry는 작품·장르 자체이고 literary theory는 더 넓은 이론 분야라 생략한다."
+  },
+  {
+    "word": "premeditate",
+    "decision": "fill",
+    "sense": "사전에 계획하다",
+    "why": "사건을 실행하기 전에 계획한다는 같은 동사 뜻을 짧은 구문 둘로 보존한다."
+  },
+  {
+    "word": "prescient",
+    "decision": "fill",
+    "sense": "선견지명이 있는",
+    "why": "앞으로 일어날 일을 미리 내다보는 성격이라는 같은 형용사 뜻이다."
+  },
+  {
+    "word": "swahili",
+    "decision": "skip",
+    "sense": "스와힐리어",
+    "why": "다른 아프리카 언어 이름이나 language라는 상위어를 동의어로 넣지 않는다."
+  },
+  {
+    "word": "pelvic",
+    "decision": "skip",
+    "sense": "골반의",
+    "why": "hip과 abdominal은 부위·품사가 달라 정확한 같은 형용사 둘이 아니다."
+  },
+  {
+    "word": "mutate",
+    "decision": "fill",
+    "sense": "변형되다",
+    "why": "대표 뜻에 명시된 일반 변형 뜻에 두 동사를 맞춘다. 모든 변화가 유전적 돌연변이라는 뜻으로 쓰지는 않는다."
+  },
+  {
+    "word": "inconclusive",
+    "decision": "fill",
+    "sense": "결론을 내릴 수 없는",
+    "why": "검사 결과가 확정적 판단을 주지 못한다는 같은 형용사 뜻에서 두 표현이 겹친다."
+  },
+  {
+    "word": "homologous",
+    "decision": "skip",
+    "sense": "진화적 기원이 같은 상동의",
+    "why": "analogous는 다른 생물학적 관계이고 similar는 상위 일반 표현이라 정확한 동의어가 아니다."
+  },
+  {
+    "word": "hotline",
+    "decision": "skip",
+    "sense": "긴급 상담 전화선",
+    "why": "helpline 한 개는 가능하지만 telephone line은 긴급 응대 기능을 보장하지 않아 두 개를 채우지 않는다."
+  },
+  {
+    "word": "fairway",
+    "decision": "skip",
+    "sense": "골프 페어웨이",
+    "why": "course는 경기장 전체이고 green은 다른 구역이어서 해당 구간의 동의어가 아니다."
+  },
+  {
+    "word": "pheasant",
+    "decision": "skip",
+    "sense": "꿩",
+    "why": "bird는 상위 분류이고 다른 사냥새 이름은 같은 종명이 아니다."
+  },
+  {
+    "word": "casserole",
+    "decision": "skip",
+    "sense": "오븐에 구운 캐서롤 요리",
+    "why": "stew와 bake는 조리 방식·범위가 달라 동일한 요리명 두 개로 확정하지 못했다."
+  },
+  {
+    "word": "fuselage",
+    "decision": "skip",
+    "sense": "항공기 동체",
+    "why": "body는 상위 일반어이고 airframe은 날개 등도 포함해 같은 범위를 보존하지 않는다."
+  },
+  {
+    "word": "lynch",
+    "decision": "skip",
+    "sense": "군중이 재판 없이 사적 처형하다",
+    "why": "kill과 execute는 더 넓고 mob violence는 행위 명사라 같은 동사 뜻 두 개를 확보하지 못했다."
+  },
+  {
+    "word": "snooker",
+    "decision": "skip",
+    "sense": "당구 종목 스누커",
+    "why": "billiards는 상위 종목군이며 속이다라는 보조 동사 뜻을 명사에 섞지 않는다."
+  },
+  {
+    "word": "polyester",
+    "decision": "skip",
+    "sense": "폴리에스테르 섬유",
+    "why": "synthetic fabric은 상위 재료군이고 nylon은 다른 섬유 종류다."
+  },
+  {
+    "word": "unhelpful",
+    "decision": "skip",
+    "sense": "도움이 안 되는",
+    "why": "useless는 일부 겹치지만 uncooperative는 협조 태도라는 보조 뜻이라 두 개를 채우지 않는다."
+  },
+  {
+    "word": "foal",
+    "decision": "skip",
+    "sense": "망아지",
+    "why": "colt와 filly는 각각 성별로 좁아 새끼 말 전체의 동의어로 넣지 않는다."
+  },
+  {
+    "word": "snowboard",
+    "decision": "skip",
+    "sense": "스노보드",
+    "why": "board는 상위 기구명이며 skis는 다른 장비라 두 동의어가 아니다."
+  },
+  {
+    "word": "stanza",
+    "decision": "fill",
+    "sense": "시의 연",
+    "why": "verse의 행 묶음 뜻과 strophe의 시구 묶음 뜻을 같은 명사 의미로 선택했다."
+  },
+  {
+    "word": "formalism",
+    "decision": "skip",
+    "sense": "형식·규칙의 과도한 중시",
+    "why": "rigidity는 넓은 성향이고 legalism은 법·규범의 다른 맥락으로 두 정확한 동의어를 확정하지 못했다."
+  },
+  {
+    "word": "coo",
+    "decision": "skip",
+    "sense": "비둘기가 낮게 구구 울다",
+    "why": "chirp는 다른 새소리이고 croon과 whisper는 사람 목소리 용법이 강해 두 개를 채우지 않는다."
+  },
+  {
+    "word": "skateboard",
+    "decision": "skip",
+    "sense": "스케이트보드",
+    "why": "board는 상위 명칭이고 scooter는 다른 탈것이라 동의어로 쓰지 않는다."
+  },
+  {
+    "word": "secretarial",
+    "decision": "skip",
+    "sense": "비서 업무의",
+    "why": "clerical과 administrative는 더 넓은 사무 업무 범위라 같은 역할의 두 형용사로 채우지 않는다."
+  },
+  {
+    "word": "teapot",
+    "decision": "skip",
+    "sense": "찻주전자",
+    "why": "kettle은 물을 끓이는 용도이고 pot은 상위 용기명이라 두 동의어가 아니다."
+  },
+  {
+    "word": "endoscopic",
+    "decision": "skip",
+    "sense": "내시경을 이용한",
+    "why": "minimally invasive는 더 넓은 시술 방식이고 내시경 자체와 같은 뜻이 아니다."
+  },
+  {
+    "word": "mulch",
+    "decision": "skip",
+    "sense": "식물 보호 덮개",
+    "why": "compost와 bark는 사용될 수 있는 재료이지 멀치 전체의 동의어가 아니다."
+  },
+  {
+    "word": "quarantine",
+    "decision": "skip",
+    "sense": "감염 확산 방지 격리·검역",
+    "why": "isolation은 일부 겹치지만 감염 관리에서 대상·적용이 구별될 수 있어 두 전문 동의어로 단정하지 않는다."
+  },
+  {
+    "word": "greyhound",
+    "decision": "skip",
+    "sense": "그레이하운드 견종",
+    "why": "hound는 상위 견종군이고 race dog는 다른 경주견도 포함해 같은 품종명이 아니다."
+  },
+  {
+    "word": "oar",
+    "decision": "skip",
+    "sense": "보트의 노",
+    "why": "paddle은 지지·사용 방식이 다르고 sweep은 특정 노 종류라 두 동의어로 채우지 않는다."
+  },
+  {
+    "word": "stockbroker",
+    "decision": "skip",
+    "sense": "주식 중개인",
+    "why": "broker는 더 넓고 dealer는 자기 거래 역할이 달라 정확한 두 동의어를 확정하지 못했다."
+  },
+  {
+    "word": "orbital",
+    "decision": "skip",
+    "sense": "궤도의",
+    "why": "circular는 원형이고 revolving은 회전 운동 일반이라 특정 궤도 관련 형용사와 같지 않다."
+  },
+  {
+    "word": "multidisciplinary",
+    "decision": "skip",
+    "sense": "다학제적인",
+    "why": "interdisciplinary와 cross-disciplinary는 분야 간 통합·관계에서 구별될 수 있어 동일하다고 단정하지 않는다."
+  },
+  {
+    "word": "psalm",
+    "decision": "skip",
+    "sense": "찬송시·성가",
+    "why": "hymn과 일부 겹치지만 canticle은 전통에 따라 시편과 구별되어 두 개의 확실한 동의어를 채우지 않는다."
+  },
+  {
+    "word": "psychosis",
+    "decision": "skip",
+    "sense": "정신증",
+    "why": "mental illness는 상위 질환군이고 neurosis는 다른 용어라 같은 진단명의 동의어가 아니다."
+  }
+]

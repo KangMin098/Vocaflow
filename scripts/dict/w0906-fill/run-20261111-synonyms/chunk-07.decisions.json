@@ -1,0 +1,392 @@
+[
+  {
+    "word": "drummer",
+    "decision": "skip",
+    "sense": "드럼 연주자",
+    "why": "percussionist는 다른 타악기 연주자도 포함해 정확한 두 동의어가 부족하다."
+  },
+  {
+    "word": "curly",
+    "decision": "fill",
+    "sense": "곱슬한 머리의",
+    "why": "직선이 아니라 굽이치거나 말린 머리 모양을 나타내는 형용사 뜻에서 겹친다."
+  },
+  {
+    "word": "potassium",
+    "decision": "skip",
+    "sense": "칼륨",
+    "why": "원소의 다른 언어 이름이나 다른 원소를 동의어로 채우지 않는다."
+  },
+  {
+    "word": "configure",
+    "decision": "fill",
+    "sense": "구성하다·배치하다",
+    "why": "부품이나 요소를 특정 형태로 맞춘다는 동사 뜻에서 두 후보가 겹친다."
+  },
+  {
+    "word": "precinct",
+    "decision": "skip",
+    "sense": "경찰 관할 구역·관할서",
+    "why": "district는 더 넓고 station은 시설에 한정되므로 두 뜻을 섞지 않는다."
+  },
+  {
+    "word": "bumper",
+    "decision": "skip",
+    "sense": "차량 범퍼",
+    "why": "buffer는 가깝지만 shock absorber는 차량의 별도 장치를 가리킬 수 있어 보류한다."
+  },
+  {
+    "word": "ale",
+    "decision": "skip",
+    "sense": "에일",
+    "why": "beer는 다른 발효 방식의 맥주도 포함하는 상위어라 제외한다."
+  },
+  {
+    "word": "prairie",
+    "decision": "skip",
+    "sense": "대초원·프레리",
+    "why": "grassland는 가깝지만 plain은 초지를 전제하지 않아 두 후보를 확정하지 않는다."
+  },
+  {
+    "word": "parrot",
+    "decision": "skip",
+    "sense": "앵무새",
+    "why": "bird는 상위어이고 특정 앵무새 이름은 하위어이므로 제외한다."
+  },
+  {
+    "word": "sandal",
+    "decision": "skip",
+    "sense": "샌들",
+    "why": "shoe는 상위어이고 flip-flop은 특정 유형이라 두 동의어로 넣지 않는다."
+  },
+  {
+    "word": "shampoo",
+    "decision": "skip",
+    "sense": "샴푸",
+    "why": "cleanser는 상위어이고 soap은 다른 세정 제품이라 보류한다."
+  },
+  {
+    "word": "negation",
+    "decision": "skip",
+    "sense": "논리·문법의 부정",
+    "why": "denial과 refutation은 일반 부인·반박 뜻으로 달라 전문 뜻의 두 동의어를 확정하지 않는다."
+  },
+  {
+    "word": "satin",
+    "decision": "skip",
+    "sense": "새틴·공단",
+    "why": "silk는 재료이고 satin은 직조 방식이어서 같은 직물명 두 후보로 채우지 않는다."
+  },
+  {
+    "word": "vodka",
+    "decision": "skip",
+    "sense": "보드카",
+    "why": "spirit는 상위어이고 다른 증류주 이름은 별개여서 제외한다."
+  },
+  {
+    "word": "apartheid",
+    "decision": "skip",
+    "sense": "인종 격리 정책",
+    "why": "racial segregation은 가깝지만 차별 일반은 더 넓어 두 개를 확정하지 않는다."
+  },
+  {
+    "word": "warden",
+    "decision": "skip",
+    "sense": "감시원·교도소장·사감",
+    "why": "서로 다른 직무를 하나의 일반 관리인 명칭 둘로 덮지 않는다."
+  },
+  {
+    "word": "lunar",
+    "decision": "skip",
+    "sense": "달의",
+    "why": "selenian 같은 희귀 형용사의 실제 대체 범위를 확정하지 못해 보류한다."
+  },
+  {
+    "word": "yoga",
+    "decision": "skip",
+    "sense": "요가",
+    "why": "exercise와 meditation은 일부 요소나 상위 활동이어서 동의어가 아니다."
+  },
+  {
+    "word": "activism",
+    "decision": "skip",
+    "sense": "행동주의·사회 운동",
+    "why": "campaigning은 가깝지만 advocacy는 행동 중심이라는 조건이 달라 보류한다."
+  },
+  {
+    "word": "herein",
+    "decision": "fill",
+    "sense": "본 문서 안에",
+    "why": "문서 안의 내용을 가리키는 격식 부사를 뜻이 같은 짧은 부사구로 풀어 쓴다."
+  },
+  {
+    "word": "pessimistic",
+    "decision": "fill",
+    "sense": "비관적인",
+    "why": "전망이나 결과를 어둡게 보는 형용사 뜻으로 고른다."
+  },
+  {
+    "word": "fingertip",
+    "decision": "skip",
+    "sense": "손가락 끝",
+    "why": "tip은 신체 부위를 특정하지 않고 손가락의 다른 부분 이름은 같지 않다."
+  },
+  {
+    "word": "libertarian",
+    "decision": "skip",
+    "sense": "자유지상주의자",
+    "why": "liberal이나 anarchist는 사상 범위가 달라 정확한 두 동의어가 부족하다."
+  },
+  {
+    "word": "troublesome",
+    "decision": "fill",
+    "sense": "성가신·문제를 일으키는",
+    "why": "불편이나 문제를 일으키는 성질이라는 형용사 뜻에서 겹친다."
+  },
+  {
+    "word": "cation",
+    "decision": "skip",
+    "sense": "양이온",
+    "why": "positive ion은 정확하지만 독립된 다른 동의어를 확정하지 못했다."
+  },
+  {
+    "word": "lobe",
+    "decision": "skip",
+    "sense": "장기의 엽",
+    "why": "projection은 다른 보조 뜻이고 organ은 상위어라 대표 해부 뜻의 동의어로 쓰지 않는다."
+  },
+  {
+    "word": "scaffold",
+    "decision": "skip",
+    "sense": "공사장 비계",
+    "why": "platform은 상위 구조이고 framework는 보조적인 골격 뜻에 가까워 보류한다."
+  },
+  {
+    "word": "aback",
+    "decision": "skip",
+    "sense": "taken aback의 놀란 상태",
+    "why": "surprised와 astonished는 전체 구문의 형용사라 부사 aback 자체의 동의어로 넣지 않는다."
+  },
+  {
+    "word": "appropriable",
+    "decision": "skip",
+    "sense": "전유 가능한",
+    "why": "available은 넓고 ownable은 소유 가능성과 전유 가능성의 차이가 있어 보류한다."
+  },
+  {
+    "word": "biochemical",
+    "decision": "skip",
+    "sense": "생화학의",
+    "why": "chemical은 생체 조건이 없고 biological은 화학 작용에 한정되지 않아 제외한다."
+  },
+  {
+    "word": "biomass",
+    "decision": "skip",
+    "sense": "생물량·연료용 유기물",
+    "why": "organic matter는 더 넓고 연료 종류는 일부여서 같은 뜻 두 개를 확정하지 않는다."
+  },
+  {
+    "word": "bloat",
+    "decision": "fill",
+    "sense": "부풀다·팽창시키다",
+    "why": "가스나 액체 등으로 부피가 늘어나는 동사 뜻에서 겹친다."
+  },
+  {
+    "word": "bon",
+    "decision": "skip",
+    "sense": "차용구 속의 좋은",
+    "why": "일반 영어 형용사로 독립 사용되지 않는 차용구 요소여서 good 등의 목록으로 채우지 않는다."
+  },
+  {
+    "word": "disinterested",
+    "decision": "fill",
+    "sense": "공정한·사심 없는",
+    "why": "무관심한 뜻을 섞지 않고 이해관계에 치우치지 않는 형용사 뜻에 맞춘다."
+  },
+  {
+    "word": "hydrate",
+    "decision": "skip",
+    "sense": "수분을 공급하다",
+    "why": "moisten은 표면을 적시는 데 치우치며 물 마시기·수화 반응과 한 목록에 섞지 않는다."
+  },
+  {
+    "word": "incredulous",
+    "decision": "fill",
+    "sense": "믿지 못하는",
+    "why": "주장이나 말을 선뜻 믿지 못하는 형용사 뜻에서 겹친다."
+  },
+  {
+    "word": "intrusive",
+    "decision": "fill",
+    "sense": "사생활을 침해하고 방해하는",
+    "why": "지질학 뜻은 제외하고 남의 영역에 불필요하게 들어오는 형용사 뜻으로 맞춘다."
+  },
+  {
+    "word": "malpractice",
+    "decision": "fill",
+    "sense": "전문직의 과실·부정행위",
+    "why": "의료를 포함한 전문직 수행상의 과실·잘못을 가리키는 명사구로 고른다."
+  },
+  {
+    "word": "memorabilia",
+    "decision": "fill",
+    "sense": "기념품·추억의 수집품",
+    "why": "기억할 만한 사람이나 사건을 떠올리게 하는 보존 물품이라는 명사 뜻에서 겹친다."
+  },
+  {
+    "word": "monolith",
+    "decision": "skip",
+    "sense": "거석·거대한 단일체",
+    "why": "menhir는 특정 거석 유형이고 monument는 다른 재료·구조까지 포함해 보류한다."
+  },
+  {
+    "word": "monoxide",
+    "decision": "skip",
+    "sense": "일산화물",
+    "why": "oxide는 더 넓고 carbon monoxide는 특정 화합물이라 제외한다."
+  },
+  {
+    "word": "perceptive",
+    "decision": "fill",
+    "sense": "통찰력 있는",
+    "why": "대상의 성질을 예리하게 알아보는 형용사 뜻으로 두 후보를 맞춘다."
+  },
+  {
+    "word": "sabbath",
+    "decision": "skip",
+    "sense": "종교적 안식일",
+    "why": "day of rest 하나만 확실하며 다른 요일·예배일은 종교별로 달라 보류한다."
+  },
+  {
+    "word": "chronology",
+    "decision": "skip",
+    "sense": "연대기",
+    "why": "timeline은 가깝지만 chronicle은 사건 서술 범위가 달라 확실한 두 개를 채우지 않는다."
+  },
+  {
+    "word": "burglary",
+    "decision": "skip",
+    "sense": "주거 침입 절도",
+    "why": "break-in은 절도가 없을 수 있고 theft는 침입을 전제하지 않아 두 개를 확정하지 않는다."
+  },
+  {
+    "word": "biographer",
+    "decision": "skip",
+    "sense": "전기 작가",
+    "why": "writer는 상위어이며 희귀한 직업 별칭을 확실히 확인하지 못해 보류한다."
+  },
+  {
+    "word": "caretaker",
+    "decision": "skip",
+    "sense": "시설 관리인",
+    "why": "janitor와 custodian은 업무 범위가 달라 일반 관리인에 정확히 겹치는 두 개를 확정하지 않는다."
+  },
+  {
+    "word": "saga",
+    "decision": "skip",
+    "sense": "대하소설·무용담",
+    "why": "story는 넓고 chronicle과 epic은 형식·범위가 달라 두 개를 확정하지 않는다."
+  },
+  {
+    "word": "simmer",
+    "decision": "skip",
+    "sense": "뭉근히 끓이다",
+    "why": "boil은 더 센 끓임이고 stew는 조리 방식이 달라 두 동의어로 채우지 않는다."
+  },
+  {
+    "word": "newsroom",
+    "decision": "skip",
+    "sense": "보도국·뉴스룸",
+    "why": "office는 상위 장소이고 editorial office는 다른 출판 편집실도 가리켜 보류한다."
+  },
+  {
+    "word": "rectangle",
+    "decision": "skip",
+    "sense": "직사각형",
+    "why": "quadrilateral은 상위 분류이고 oblong은 정사각형 제외 여부가 달라 두 개를 확정하지 않는다."
+  },
+  {
+    "word": "inquest",
+    "decision": "skip",
+    "sense": "검시·사인 규명 조사",
+    "why": "inquiry는 더 넓고 autopsy는 시신 검사 절차라 같은 법적 조사 뜻 두 개가 아니다."
+  },
+  {
+    "word": "monograph",
+    "decision": "skip",
+    "sense": "단일 주제 학술서",
+    "why": "study는 넓고 treatise와 함께 같은 범위의 두 후보를 확정하기 어려워 보류한다."
+  },
+  {
+    "word": "geologist",
+    "decision": "skip",
+    "sense": "지질학자",
+    "why": "scientist는 상위 직업이고 세부 연구 분야 직업명은 하위어이므로 제외한다."
+  },
+  {
+    "word": "wreckage",
+    "decision": "fill",
+    "sense": "파괴된 물체의 잔해",
+    "why": "사고나 파괴 뒤 남은 물체 조각이라는 명사 뜻에서 겹친다."
+  },
+  {
+    "word": "flea",
+    "decision": "skip",
+    "sense": "벼룩",
+    "why": "insect는 상위 분류이고 다른 기생곤충은 같은 동물이 아니다."
+  },
+  {
+    "word": "screenplay",
+    "decision": "fill",
+    "sense": "영화 시나리오",
+    "why": "영화 제작용 대본이라는 동일한 명사 뜻을 나타내는 두 표현이다."
+  },
+  {
+    "word": "courthouse",
+    "decision": "fill",
+    "sense": "법원 청사",
+    "why": "재판이 이루어지는 건물이라는 명사 뜻으로 고르며 재판부 자체와 구별한다."
+  },
+  {
+    "word": "corollary",
+    "decision": "fill",
+    "sense": "어떤 일에 따르는 결과",
+    "why": "수학의 따름정리 뜻을 제외하고 선행 일에서 따라오는 결과라는 명사 뜻에 맞춘다."
+  },
+  {
+    "word": "apprenticeship",
+    "decision": "skip",
+    "sense": "견습·수습 기간",
+    "why": "training은 넓고 internship은 별도 고용·교육 방식이라 두 개를 확정하지 않는다."
+  },
+  {
+    "word": "fern",
+    "decision": "skip",
+    "sense": "양치류·고사리",
+    "why": "plant는 상위어이고 특정 고사리 종류는 하위어라 제외한다."
+  },
+  {
+    "word": "outpatient",
+    "decision": "skip",
+    "sense": "외래환자",
+    "why": "patient는 상위어이고 방문자 일반은 진료를 전제하지 않아 보류한다."
+  },
+  {
+    "word": "scalp",
+    "decision": "skip",
+    "sense": "두피·머리 가죽",
+    "why": "skin은 부위를 특정하지 않고 다른 머리 부위는 동일 조직이 아니다."
+  },
+  {
+    "word": "proton",
+    "decision": "skip",
+    "sense": "양성자",
+    "why": "nucleon은 상위 분류이고 다른 입자는 전하·구성이 달라 제외한다."
+  },
+  {
+    "word": "marina",
+    "decision": "fill",
+    "sense": "요트 정박장",
+    "why": "요트·소형 선박을 수용하는 전용 정박 항만이라는 같은 명사 뜻에 맞춘다."
+  }
+]

@@ -1,0 +1,393 @@
+[
+  {
+    "word": "protein",
+    "decision": "skip",
+    "sense": "단백질",
+    "why": "효소·영양소는 단백질과 같은 범위가 아니며 이 물질군의 대체 이름 두 개가 없다."
+  },
+  {
+    "word": "biking",
+    "decision": "fill",
+    "sense": "자전거 타기",
+    "why": "페달로 움직이는 자전거를 타는 활동이라는 동일한 명사 뜻이다."
+  },
+  {
+    "word": "fossil fuel",
+    "decision": "skip",
+    "sense": "화석 연료",
+    "why": "석탄·석유·가스는 화석 연료의 하위 종류라 동의어로 넣지 않았다."
+  },
+  {
+    "word": "hunted",
+    "decision": "fill",
+    "sense": "쫓기는 듯 겁먹은",
+    "why": "불안하고 겁먹은 표정을 나타내는 형용사 뜻으로 맞췄다."
+  },
+  {
+    "word": "roofing",
+    "decision": "skip",
+    "sense": "지붕 자재; 지붕 공사",
+    "why": "지붕 재료와 지붕 공사는 다른 의미이며 같은 의미의 독립 대체어 두 개가 부족하다."
+  },
+  {
+    "word": "tooth",
+    "decision": "skip",
+    "sense": "이",
+    "why": "molar와 incisor는 치아의 종류이므로 일반 치아와 동의어가 아니다."
+  },
+  {
+    "word": "retail",
+    "decision": "skip",
+    "sense": "소매; 소매하다; 소매의",
+    "why": "판매 일반은 도매도 포함하고 merchandising은 상품 기획도 포함해 소매와 범위가 다르다."
+  },
+  {
+    "word": "zoned",
+    "decision": "skip",
+    "sense": "용도 지정된; 멍한",
+    "why": "용도 지정된 뜻과 멍한 뜻을 섞지 않고 같은 의미의 확실한 대체 형용사 두 개를 찾지 못했다."
+  },
+  {
+    "word": "enterprising",
+    "decision": "fill",
+    "sense": "진취적인, 모험적인",
+    "why": "새 일을 주도하고 기회를 시도하는 성향이라는 형용사 의미가 겹친다."
+  },
+  {
+    "word": "owe",
+    "decision": "fill",
+    "sense": "빚지다",
+    "why": "돈을 갚을 의무가 있는 상태라는 동사구 의미로 두 표현을 선정했다."
+  },
+  {
+    "word": "gated",
+    "decision": "skip",
+    "sense": "출입 통제된",
+    "why": "fenced는 울타리만 뜻할 수 있고 guarded는 경비만 뜻해 출입문 통제와 같지 않다."
+  },
+  {
+    "word": "beer",
+    "decision": "skip",
+    "sense": "맥주",
+    "why": "ale과 lager는 맥주의 종류이므로 상위 명사 beer의 동의어로 채우지 않았다."
+  },
+  {
+    "word": "devoted",
+    "decision": "fill",
+    "sense": "헌신적인",
+    "why": "사람이나 일에 성실히 마음과 노력을 바치는 성향을 공통으로 나타낸다."
+  },
+  {
+    "word": "terrorist",
+    "decision": "skip",
+    "sense": "테러리스트",
+    "why": "반군이나 무장세력은 테러 행위를 하지 않을 수도 있어 관련 집단명을 대체어로 넣지 않았다."
+  },
+  {
+    "word": "database",
+    "decision": "skip",
+    "sense": "데이터베이스",
+    "why": "repository는 파일 저장소도 포함하고 data bank 외에 같은 범위의 별도 대체어를 확신하지 못했다."
+  },
+  {
+    "word": "dividend",
+    "decision": "skip",
+    "sense": "배당금; 보상",
+    "why": "배당금과 보상이라는 다른 뜻을 섞지 않고 수익·이윤을 배당금과 동일시하지 않았다."
+  },
+  {
+    "word": "logging",
+    "decision": "fill",
+    "sense": "벌목, 벌채",
+    "why": "목재를 얻으려고 나무를 베는 활동이라는 명사 뜻이 겹친다."
+  },
+  {
+    "word": "ironing",
+    "decision": "skip",
+    "sense": "다림질",
+    "why": "pressing과 겹치지만 smoothing은 다림질보다 넓은 동작이라 두 개로 채우지 않았다."
+  },
+  {
+    "word": "gendered",
+    "decision": "skip",
+    "sense": "성별화된, 특정 성에 결부된",
+    "why": "sex-specific은 생물학적 성의 구분을 뜻할 수 있어 사회적 성과 연결된 모든 의미의 대체어로 넣지 않았다."
+  },
+  {
+    "word": "spinning",
+    "decision": "skip",
+    "sense": "실 잣기, 스피닝 (운동)",
+    "why": "방적과 실내 자전거 운동은 다른 활동이며 한 의미의 대체어 두 개가 부족하다."
+  },
+  {
+    "word": "angling",
+    "decision": "skip",
+    "sense": "낚시",
+    "why": "fishing은 그물낚시 등 더 넓은 활동을 포함하고 rod fishing 외 별도 동의어가 부족하다."
+  },
+  {
+    "word": "geared",
+    "decision": "fill",
+    "sense": "특정 목적·대상에 맞춰진",
+    "why": "뒤의 목적이나 대상에 맞게 만들어졌다는 형용사 의미로 선정했다."
+  },
+  {
+    "word": "senator",
+    "decision": "skip",
+    "sense": "상원의원",
+    "why": "legislator는 하원 의원도 포함하므로 상원의원의 동의어로 채우지 않았다."
+  },
+  {
+    "word": "partnership",
+    "decision": "skip",
+    "sense": "동업; 합자 회사",
+    "why": "대표 뜻의 동업·합자 관계보다 alliance와 collaboration은 더 넓어 엄격한 동의어 두 개로 채우지 않았다."
+  },
+  {
+    "word": "potted",
+    "decision": "fill",
+    "sense": "요약된",
+    "why": "책이나 설명을 짧게 줄인 형용사 의미에 한정했고 화분의 식물 의미는 제외했다."
+  },
+  {
+    "word": "cowed",
+    "decision": "fill",
+    "sense": "겁먹은, 위축된",
+    "why": "위협이나 압박으로 기세가 꺾인 상태라는 형용사 뜻이 겹친다."
+  },
+  {
+    "word": "guitar",
+    "decision": "skip",
+    "sense": "기타",
+    "why": "다른 현악기는 기타의 동의어가 아니며 동일 악기의 대체 이름 두 개가 없다."
+  },
+  {
+    "word": "ski",
+    "decision": "skip",
+    "sense": "스키",
+    "why": "한 쌍의 스키와 썰매는 다른 장비이며 스키판의 정확한 대체 명칭 두 개가 없다."
+  },
+  {
+    "word": "hopefully",
+    "decision": "skip",
+    "sense": "바라건대",
+    "why": "문장 부사와 희망을 품는 방식의 부사는 다르며 같은 용법의 독립 대체어 두 개가 부족하다."
+  },
+  {
+    "word": "spokesman",
+    "decision": "skip",
+    "sense": "대변인",
+    "why": "남성 대변인이라는 성별 표시를 spokesperson과 mouthpiece는 보존하지 못해 두 개로 채우지 않았다."
+  },
+  {
+    "word": "uncle",
+    "decision": "skip",
+    "sense": "삼촌",
+    "why": "친가·외가·혼인 관계를 포괄하는 친족명으로 특정 관계만 나타내는 말은 하위 뜻이다."
+  },
+  {
+    "word": "verb",
+    "decision": "skip",
+    "sense": "동사",
+    "why": "action word는 상태 동사 전체를 정확히 설명하지 못하며 두 대체 용어를 확정하지 않았다."
+  },
+  {
+    "word": "sheep",
+    "decision": "skip",
+    "sense": "양",
+    "why": "양의 품종·성별 이름이나 다른 가축은 sheep 전체와 같은 뜻이 아니다."
+  },
+  {
+    "word": "leather",
+    "decision": "skip",
+    "sense": "가죽",
+    "why": "hide와 skin은 처리 전 피부도 가리키므로 가공 가죽과 동일한 두 대체어로 넣지 않았다."
+  },
+  {
+    "word": "refugee",
+    "decision": "skip",
+    "sense": "난민",
+    "why": "asylum seeker는 난민 인정 여부가 다르고 displaced person은 국내 실향민도 포함해 동의어로 묶지 않았다."
+  },
+  {
+    "word": "monthly",
+    "decision": "skip",
+    "sense": "매월의; 매월; 월간지",
+    "why": "매월이라는 주기는 고정되어 있으나 독립적인 영어 형용사 대체어 두 개를 확신하지 못했다."
+  },
+  {
+    "word": "democrat",
+    "decision": "skip",
+    "sense": "민주주의자",
+    "why": "민주주의자와 민주당원은 다른 뜻이며 자유주의자를 곧바로 민주주의자와 같게 놓지 않았다."
+  },
+  {
+    "word": "solar",
+    "decision": "skip",
+    "sense": "태양의; 태양 에너지의",
+    "why": "태양 관련과 태양 에너지로 작동하는 뜻을 섞지 않고 같은 뜻의 두 형용사를 확정하지 못했다."
+  },
+  {
+    "word": "residential",
+    "decision": "skip",
+    "sense": "주거의",
+    "why": "domestic은 가정·국내 전반이고 housing은 주택 분야라 주거의 뜻과 범위·품사가 다르다."
+  },
+  {
+    "word": "thereby",
+    "decision": "fill",
+    "sense": "그렇게 함으로써, 그로 인해",
+    "why": "앞선 행위가 뒤의 결과를 이루는 수단임을 나타내는 부사 표현이다."
+  },
+  {
+    "word": "brick",
+    "decision": "skip",
+    "sense": "벽돌",
+    "why": "stone과 block은 재료·형태가 달라 벽돌과 같은 물건 이름으로 쓰지 않았다."
+  },
+  {
+    "word": "campus",
+    "decision": "skip",
+    "sense": "교정",
+    "why": "대학 전체와 건물 하나는 캠퍼스의 동의어가 아니며 같은 범위의 대체어 두 개가 부족하다."
+  },
+  {
+    "word": "actress",
+    "decision": "skip",
+    "sense": "여배우",
+    "why": "female actor와는 같지만 performer는 가수·무용수도 포함하므로 두 개로 억지 채우지 않았다."
+  },
+  {
+    "word": "sandwich",
+    "decision": "skip",
+    "sense": "샌드위치",
+    "why": "burger나 wrap은 다른 음식이고 일반 간식이라는 상위어도 동의어로 넣지 않았다."
+  },
+  {
+    "word": "antibody",
+    "decision": "skip",
+    "sense": "항체",
+    "why": "immunoglobulin 외에 같은 물질군을 가리키는 독립적 대체 명칭 두 개를 확신하지 못했다."
+  },
+  {
+    "word": "politically",
+    "decision": "skip",
+    "sense": "정치적으로",
+    "why": "시민적으로나 이념적으로라는 관련 부사는 정치적으로와 뜻의 범위가 같지 않다."
+  },
+  {
+    "word": "parish",
+    "decision": "skip",
+    "sense": "교구",
+    "why": "교구의 교파별 구분과 행정 구역 의미가 달라 diocese나 congregation을 일괄 대체어로 넣지 않았다."
+  },
+  {
+    "word": "hungry",
+    "decision": "fill",
+    "sense": "배고픈",
+    "why": "배고픔의 정도 차이는 있으나 모두 먹고 싶은 신체 상태를 나타내는 형용사다."
+  },
+  {
+    "word": "congressional",
+    "decision": "skip",
+    "sense": "의회의",
+    "why": "parliamentary는 다른 의회 제도를, legislative는 입법 전반을 가리켜 미국 의회와 범위가 다르다."
+  },
+  {
+    "word": "molecular",
+    "decision": "skip",
+    "sense": "분자의",
+    "why": "atomic은 원자 단위이고 chemical은 화학 전반이므로 분자 단위와 같은 말로 넣지 않았다."
+  },
+  {
+    "word": "mineral",
+    "decision": "skip",
+    "sense": "광물; 무기질",
+    "why": "금속은 광물의 일부이고 nutrient는 더 넓은 영양소라 동의어로 묶지 않았다."
+  },
+  {
+    "word": "butter",
+    "decision": "skip",
+    "sense": "버터",
+    "why": "margarine은 다른 제품이고 fat은 상위 재료 분류라 버터의 동의어가 아니다."
+  },
+  {
+    "word": "lung",
+    "decision": "skip",
+    "sense": "폐",
+    "why": "organ은 상위어이고 한쪽 폐의 부위명은 하위어라 같은 기관 이름 두 개가 부족하다."
+  },
+  {
+    "word": "oxygen",
+    "decision": "skip",
+    "sense": "산소",
+    "why": "gas는 상위 물질 상태이고 air는 혼합물이라 산소의 동의어로 쓰지 않았다."
+  },
+  {
+    "word": "developer",
+    "decision": "fill",
+    "sense": "소프트웨어 개발자",
+    "why": "입력 예문의 소프트웨어 구현자라는 명사 뜻이며 부동산·사진 현상액 의미는 섞지 않았다."
+  },
+  {
+    "word": "civilian",
+    "decision": "skip",
+    "sense": "민간인",
+    "why": "noncombatant에는 비전투 군인도 포함될 수 있어 민간인과 같지 않으며 두 대체어가 부족하다."
+  },
+  {
+    "word": "criteria",
+    "decision": "fill",
+    "sense": "판단·결정에 쓰이는 기준",
+    "why": "평가와 판단에 적용하는 기준이라는 복수 명사 의미가 겹친다."
+  },
+  {
+    "word": "gradual",
+    "decision": "fill",
+    "sense": "조금씩 일어나는",
+    "why": "변화가 한꺼번에가 아니라 단계적으로 진행된다는 형용사 뜻에 한정했다."
+  },
+  {
+    "word": "shrug",
+    "decision": "skip",
+    "sense": "으쓱하다, 어깨 으쓱",
+    "why": "어깨를 웅크리는 hunch와 고개를 끄덕이는 nod는 다른 동작이라 대체어로 넣지 않았다."
+  },
+  {
+    "word": "syllable",
+    "decision": "skip",
+    "sense": "음절",
+    "why": "소리 하나인 phoneme이나 단어 하나인 word는 음절과 언어 단위가 다르다."
+  },
+  {
+    "word": "salad",
+    "decision": "skip",
+    "sense": "샐러드",
+    "why": "샐러드의 재료나 종류를 음식 전체의 동의어로 넣지 않았다."
+  },
+  {
+    "word": "midnight",
+    "decision": "fill",
+    "sense": "자정, 밤 열두 시",
+    "why": "하루 경계의 동일한 시각을 나타내는 명사구이며 낮 열두 시와 구별했다."
+  },
+  {
+    "word": "grandparent",
+    "decision": "skip",
+    "sense": "조부모",
+    "why": "grandfather와 grandmother는 각각 성별로 좁아지는 하위 관계라 두 동의어로 채우지 않았다."
+  },
+  {
+    "word": "mainstream",
+    "decision": "fill",
+    "sense": "주류",
+    "why": "사회의 가장 널리 받아들여지는 흐름이라는 명사 뜻으로 선정했다."
+  },
+  {
+    "word": "silk",
+    "decision": "skip",
+    "sense": "비단",
+    "why": "satin은 직물 조직이고 thread는 재료를 제한하지 않아 명주실·비단과 동의어가 아니다."
+  }
+]
+

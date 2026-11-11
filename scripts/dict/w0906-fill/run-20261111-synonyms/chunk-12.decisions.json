@@ -1,0 +1,483 @@
+[
+  {
+    "word": "grow up",
+    "decision": "fill",
+    "sense": "자라다",
+    "why": "어른이 되는 성장이라는 동사 뜻으로 맞췄고 크기만 커지는 다른 변화는 제외했다."
+  },
+  {
+    "word": "how",
+    "decision": "skip",
+    "sense": "어떻게, 얼마나",
+    "why": "방법과 정도를 묻는 의문 부사라 문장 구조까지 같은 독립 대체어 두 개를 확정하지 못했다."
+  },
+  {
+    "word": "liked",
+    "decision": "fill",
+    "sense": "좋아했다",
+    "why": "호감을 갖거나 즐겼다는 과거 시제 동사 의미로 두 표현을 선정했다."
+  },
+  {
+    "word": "pencil",
+    "decision": "skip",
+    "sense": "연필",
+    "why": "lead pencil은 흑연 연필로 범위를 좁히고 pen은 다른 필기구라 두 동의어로 넣지 않았다."
+  },
+  {
+    "word": "when",
+    "decision": "skip",
+    "sense": "언제",
+    "why": "의문 시점을 묻는 부사에 동등한 독립 대체어 두 개가 없다."
+  },
+  {
+    "word": "where",
+    "decision": "skip",
+    "sense": "어디에",
+    "why": "장소를 묻는 의문 부사이며 here나 there는 대답이 되는 다른 지시어다."
+  },
+  {
+    "word": "would",
+    "decision": "skip",
+    "sense": "~할 것이다 (과거 추측·정중 요청)",
+    "why": "과거 추측·가정·정중함을 표현하는 조동사로 단순 미래나 의무 조동사를 동의어로 넣지 않았다."
+  },
+  {
+    "word": "july",
+    "decision": "skip",
+    "sense": "7월",
+    "why": "달력의 특정 달 이름이며 summer는 더 넓은 계절이라 동의어가 아니다."
+  },
+  {
+    "word": "asleep",
+    "decision": "fill",
+    "sense": "잠든",
+    "why": "수면 중인 상태라는 형용사 의미가 겹친다."
+  },
+  {
+    "word": "disliked",
+    "decision": "fill",
+    "sense": "싫어했다",
+    "why": "싫어하는 감정의 과거형 의미가 겹치며 정도가 강한 표현임을 고려해 선정했다."
+  },
+  {
+    "word": "sir",
+    "decision": "skip",
+    "sense": "선생님, 경 (호칭)",
+    "why": "성별·지위·호칭 기능이 있는 말로 teacher와 gentleman은 같은 호칭이 아니다."
+  },
+  {
+    "word": "yards",
+    "decision": "skip",
+    "sense": "야드 (길이 단위, 약 0.91m); 마당들",
+    "why": "단위와 마당은 다른 뜻이며 metre는 다른 길이 단위라 같은 뜻의 두 개를 채우지 않았다."
+  },
+  {
+    "word": "goods",
+    "decision": "fill",
+    "sense": "상품, 물품",
+    "why": "판매하는 물품이라는 명사 의미로 맞췄고 특정 상품 종류는 넣지 않았다."
+  },
+  {
+    "word": "hotlink",
+    "decision": "fill",
+    "sense": "핫링크",
+    "why": "웹에서 눌러 다른 위치로 이동하는 연결이라는 명사 뜻으로 선정했다."
+  },
+  {
+    "word": "medically",
+    "decision": "skip",
+    "sense": "의학적으로",
+    "why": "clinically는 임상 범위로 좁고 scientifically는 더 넓어 의학적으로의 동의어 두 개로 확정하지 않았다."
+  },
+  {
+    "word": "preventable",
+    "decision": "skip",
+    "sense": "예방할 수 있는",
+    "why": "avoidable과는 겹치지만 같은 범위의 두 번째 익숙한 형용사를 확신하지 못해 보류했다."
+  },
+  {
+    "word": "textual",
+    "decision": "skip",
+    "sense": "본문의, 텍스트의",
+    "why": "written은 기록 방식 일반이고 literary는 문학으로 좁아 텍스트 관련의 두 동의어로 넣지 않았다."
+  },
+  {
+    "word": "apostrophe",
+    "decision": "skip",
+    "sense": "(문장 부호) 아포스트로피 (')",
+    "why": "다른 문장부호는 역할이 다르고 생략·소유 표시의 특정 부호를 가리키는 별도 명칭 두 개가 없다."
+  },
+  {
+    "word": "convenience store",
+    "decision": "skip",
+    "sense": "편의점",
+    "why": "corner shop은 동네 소매점 전반이고 supermarket은 규모·운영이 달라 같은 점포 종류로 채우지 않았다."
+  },
+  {
+    "word": "ice cube",
+    "decision": "skip",
+    "sense": "얼음 조각",
+    "why": "ice는 물질 전체이고 ice block은 크기·용도가 다를 수 있어 얼음 조각의 두 동의어로 넣지 않았다."
+  },
+  {
+    "word": "tortoise",
+    "decision": "skip",
+    "sense": "거북이",
+    "why": "turtle과는 생활 방식·분류가 다를 수 있고 다른 파충류는 별개 동물이라 동의어로 쓰지 않았다."
+  },
+  {
+    "word": "paintbrush",
+    "decision": "skip",
+    "sense": "붓",
+    "why": "brush는 청소용 등 다른 솔도 포함해 붓과 같은 범위의 대체어 두 개가 부족하다."
+  },
+  {
+    "word": "hyperlink",
+    "decision": "fill",
+    "sense": "하이퍼링크",
+    "why": "웹의 클릭 가능한 연결이라는 명사 뜻이며 관계 일반이나 문서 전체는 제외했다."
+  },
+  {
+    "word": "jogger",
+    "decision": "skip",
+    "sense": "조깅하는 사람",
+    "why": "runner는 더 빠른 달리기나 경기 선수도 포함해 조깅하는 사람과 같은 범위의 두 표현이 부족하다."
+  },
+  {
+    "word": "unfasten",
+    "decision": "skip",
+    "sense": "풀다",
+    "why": "undo 외에 loosen은 단지 느슨하게 할 수도 있고 unbuckle은 버클로 한정되어 두 개로 채우지 않았다."
+  },
+  {
+    "word": "chopstick",
+    "decision": "skip",
+    "sense": "젓가락",
+    "why": "식기 전체나 포크는 다른 물건이고 젓가락 한 짝의 독립 대체 이름 두 개가 없다."
+  },
+  {
+    "word": "answerphone",
+    "decision": "skip",
+    "sense": "자동 응답기",
+    "why": "answering machine 외에 같은 장치를 가리키는 별도 대체 명칭 두 개가 부족하다."
+  },
+  {
+    "word": "adventure game",
+    "decision": "skip",
+    "sense": "어드벤처 게임",
+    "why": "다른 게임 장르는 별개 종류이고 video game은 상위어라 동의어로 넣지 않았다."
+  },
+  {
+    "word": "be dressed up",
+    "decision": "fill",
+    "sense": "차려입고 있다",
+    "why": "평소보다 격식을 갖춘 옷차림이라는 동사구 뜻에 맞췄다."
+  },
+  {
+    "word": "be sold out",
+    "decision": "skip",
+    "sense": "매진되다",
+    "why": "unavailable은 품절·매진의 이유를 보존하지 않고 fully booked는 예약으로 한정되어 두 개로 채우지 않았다."
+  },
+  {
+    "word": "bungee jump",
+    "decision": "skip",
+    "sense": "번지점프",
+    "why": "다른 낙하·점프 종목은 다른 운동이며 번지점프 한 번의 동의어 두 개가 없다."
+  },
+  {
+    "word": "bungee jumping",
+    "decision": "skip",
+    "sense": "번지점핑",
+    "why": "다이빙·스카이다이빙은 다른 종목이고 점프 일반은 상위 활동이라 대체하지 않았다."
+  },
+  {
+    "word": "check-in",
+    "decision": "skip",
+    "sense": "체크인",
+    "why": "등록 일반과 도착 신고는 범위가 다를 수 있어 같은 절차의 대체어 두 개를 확정하지 않았다."
+  },
+  {
+    "word": "check-up",
+    "decision": "skip",
+    "sense": "건강 검진",
+    "why": "검사 하나와 진료 일반은 건강 검진 전체와 다르며 같은 범위의 별도 명칭 두 개가 부족하다."
+  },
+  {
+    "word": "e-ticket",
+    "decision": "skip",
+    "sense": "전자 티켓",
+    "why": "electronic ticket 외에 다른 독립적인 동일 티켓 명칭 두 개를 확신하지 못했다."
+  },
+  {
+    "word": "error message",
+    "decision": "skip",
+    "sense": "오류 메시지",
+    "why": "warning은 오류가 아닌 경고도 포함하고 notification은 더 넓어 오류 메시지와 동의어가 아니다."
+  },
+  {
+    "word": "every other",
+    "decision": "fill",
+    "sense": "하나 걸러",
+    "why": "연속된 항목이나 주기에서 하나씩 건너뛰는 간격을 공통으로 나타낸다."
+  },
+  {
+    "word": "extreme sport",
+    "decision": "skip",
+    "sense": "익스트림 스포츠",
+    "why": "adventure sport와 위험한 운동 일반은 범위가 달라 같은 종목군 이름 두 개를 확정하지 않았다."
+  },
+  {
+    "word": "fitness centre",
+    "decision": "fill",
+    "sense": "피트니스 센터",
+    "why": "운동 시설을 이용하는 장소라는 명사 뜻이며 개별 운동 종목은 넣지 않았다."
+  },
+  {
+    "word": "friend request",
+    "decision": "skip",
+    "sense": "친구 요청",
+    "why": "connection request는 다른 관계 요청도 포함하고 초대 일반은 상위어라 같은 요청의 두 이름이 부족하다."
+  },
+  {
+    "word": "full-time",
+    "decision": "skip",
+    "sense": "전임의",
+    "why": "permanent는 근무 기간이고 regular는 규칙성이라 전일제 근로 시간과 같은 말이 아니다."
+  },
+  {
+    "word": "gaily",
+    "decision": "fill",
+    "sense": "명랑하게",
+    "why": "즐겁고 밝은 태도라는 부사 의미이며 색채의 화려함이라는 다른 뜻은 제외했다."
+  },
+  {
+    "word": "games console",
+    "decision": "skip",
+    "sense": "게임기",
+    "why": "gaming console과는 겹치지만 computer는 더 넓은 장비라 두 개로 억지 채우지 않았다."
+  },
+  {
+    "word": "global warming",
+    "decision": "skip",
+    "sense": "지구 온난화",
+    "why": "climate change는 강수 등 다른 변화도 포함하고 global heating 외의 두 번째 정확한 명칭이 부족하다."
+  },
+  {
+    "word": "go round",
+    "decision": "fill",
+    "sense": "돌다",
+    "why": "회전 운동을 한다는 동사 뜻이며 대표 예문의 제멋대로 행동한다는 보조 용법은 제외했다."
+  },
+  {
+    "word": "half hour",
+    "decision": "fill",
+    "sense": "삼십 분",
+    "why": "동일한 시간 길이를 가리키는 명사구 두 개를 선정했다."
+  },
+  {
+    "word": "horse riding",
+    "decision": "skip",
+    "sense": "승마",
+    "why": "horseback riding과는 겹치지만 승마 관련 활동 전체인 equestrianism의 범위를 확정하지 않아 두 개로 채우지 않았다."
+  },
+  {
+    "word": "i know",
+    "decision": "skip",
+    "sense": "알고 있어요",
+    "why": "인지와 동의의 담화 기능이 문맥마다 달라 같은 뜻의 응답 두 개를 확정하지 못했다."
+  },
+  {
+    "word": "middle finger",
+    "decision": "skip",
+    "sense": "중지",
+    "why": "숫자식 손가락 명칭은 세는 관습이 다를 수 있어 검증 없이 두 개를 채우지 않았다."
+  },
+  {
+    "word": "middle name",
+    "decision": "skip",
+    "sense": "중간 이름",
+    "why": "second name은 성을 뜻하기도 해 이름 체계의 중간 이름과 같은 대체어 두 개로 쓰지 않았다."
+  },
+  {
+    "word": "mineral water",
+    "decision": "skip",
+    "sense": "생수",
+    "why": "spring water와 bottled water는 수원·포장 방식이 달라 미네랄 함유 물과 같은 범위가 아니다."
+  },
+  {
+    "word": "mountain biking",
+    "decision": "skip",
+    "sense": "산악자전거 타기",
+    "why": "cycling은 상위 활동이고 다른 자전거 경주 종목은 범위가 달라 동의어로 넣지 않았다."
+  },
+  {
+    "word": "national park",
+    "decision": "skip",
+    "sense": "국립공원",
+    "why": "보호 구역 일반과 다른 등급의 공원은 지정 지위가 달라 같은 명칭 두 개로 쓰지 않았다."
+  },
+  {
+    "word": "physical education",
+    "decision": "fill",
+    "sense": "체육",
+    "why": "학교의 체육 교과를 뜻하는 실제 축약 명칭 두 개를 선정했다."
+  },
+  {
+    "word": "plant pot",
+    "decision": "fill",
+    "sense": "화분",
+    "why": "식물을 심어 기르는 용기라는 명사 뜻으로 맞췄다."
+  },
+  {
+    "word": "playing card",
+    "decision": "skip",
+    "sense": "트럼프 카드",
+    "why": "특정 무늬·인물 카드는 하위 종류이고 카드 일반은 더 넓어 동의어로 넣지 않았다."
+  },
+  {
+    "word": "road trip",
+    "decision": "skip",
+    "sense": "자동차 여행",
+    "why": "journey는 교통수단을 제한하지 않고 drive는 여행이 아닌 운전도 포함하므로 두 개로 채우지 않았다."
+  },
+  {
+    "word": "round trip",
+    "decision": "skip",
+    "sense": "왕복 여행",
+    "why": "return journey 외에 같은 왕복 여행을 가리키는 별도 대체어 두 개가 부족하다."
+  },
+  {
+    "word": "sandcastle",
+    "decision": "skip",
+    "sense": "모래성",
+    "why": "모래 조형물은 성 이외 모양도 포함하고 장난감 성은 재료가 달라 동의어가 아니다."
+  },
+  {
+    "word": "search engine",
+    "decision": "skip",
+    "sense": "검색 엔진",
+    "why": "browser는 기능이 다른 소프트웨어이고 검색 사이트는 구조가 다를 수 있어 동의어 두 개를 확정하지 않았다."
+  },
+  {
+    "word": "soft drink",
+    "decision": "skip",
+    "sense": "청량음료",
+    "why": "soda와 pop은 탄산음료로 좁아질 수 있어 비알코올 청량음료 전체의 두 동의어로 쓰지 않았다."
+  },
+  {
+    "word": "solar system",
+    "decision": "skip",
+    "sense": "태양계",
+    "why": "galaxy와 universe는 규모·구조가 다른 천체 집합이라 같은 말이 아니다."
+  },
+  {
+    "word": "stats",
+    "decision": "fill",
+    "sense": "통계",
+    "why": "수치로 집계한 자료라는 명사 의미이며 수치를 만드는 활동과 구별했다."
+  },
+  {
+    "word": "text-message",
+    "decision": "fill",
+    "sense": "문자를 보내다",
+    "why": "휴대전화 등으로 문자 메시지를 전송하는 동사 행동을 공통으로 나타낸다."
+  },
+  {
+    "word": "time off",
+    "decision": "skip",
+    "sense": "휴식 시간",
+    "why": "free time은 근무 외 시간 전체이고 holiday는 휴가 등으로 좁아 같은 범위의 두 대체어가 부족하다."
+  },
+  {
+    "word": "tree house",
+    "decision": "skip",
+    "sense": "나무 집",
+    "why": "통나무집이나 정원 오두막은 나무 위라는 위치를 보존하지 않아 동의어가 아니다."
+  },
+  {
+    "word": "work experience",
+    "decision": "skip",
+    "sense": "근무 경력",
+    "why": "employment history는 이력 기록이고 expertise는 숙련도라 근무 경험과 같은 뜻으로 두 개를 채우지 않았다."
+  },
+  {
+    "word": "work from home",
+    "decision": "skip",
+    "sense": "재택근무하다",
+    "why": "telework와 telecommute는 집 이외 장소도 포함할 수 있어 재택이라는 장소를 보존하는 두 동의어로 확정하지 않았다."
+  },
+  {
+    "word": "pandemic",
+    "decision": "skip",
+    "sense": "팬데믹, 세계적 유행병",
+    "why": "epidemic은 지역 유행도 포함하고 outbreak는 더 넓어 세계적 유행과 같은 범위가 아니다."
+  },
+  {
+    "word": "stepmother",
+    "decision": "skip",
+    "sense": "계모",
+    "why": "mother는 상위 관계이고 foster mother는 입양·위탁 관계가 달라 동의어로 넣지 않았다."
+  },
+  {
+    "word": "handball",
+    "decision": "skip",
+    "sense": "핸드볼 — 두 팀이 손으로 공을 주고받아 상대 골에 던져 넣는 구기",
+    "why": "다른 공놀이 종목은 별개 경기이고 team sport는 상위 범주라 같은 명칭 두 개가 없다."
+  },
+  {
+    "word": "judo",
+    "decision": "skip",
+    "sense": "유도",
+    "why": "다른 무술은 다른 종목이고 martial art는 상위어라 유도의 동의어가 아니다."
+  },
+  {
+    "word": "scoreboard",
+    "decision": "skip",
+    "sense": "점수판",
+    "why": "점수의 수치나 경기표는 점수를 표시하는 장치와 달라 별도 두 명칭을 확정하지 않았다."
+  },
+  {
+    "word": "helpline",
+    "decision": "fill",
+    "sense": "상담 전화",
+    "why": "정보나 상담·도움을 제공하는 전화 서비스라는 명사구 뜻에 맞췄다."
+  },
+  {
+    "word": "inbox",
+    "decision": "skip",
+    "sense": "받은 편지함",
+    "why": "mailbox는 발신·전체 우편함도 가리킬 수 있어 받은 편지함만의 두 동의어로 쓰지 않았다."
+  },
+  {
+    "word": "spacesuit",
+    "decision": "skip",
+    "sense": "우주복",
+    "why": "pressure suit는 고고도 항공복도 포함하고 space suit는 철자 분리형 하나라 두 개로 채우지 않았다."
+  },
+  {
+    "word": "waterski",
+    "decision": "skip",
+    "sense": "수상스키를 타다",
+    "why": "스키·서핑은 다른 운동이며 수상스키 동작의 독립 대체어 두 개가 없다."
+  },
+  {
+    "word": "art history",
+    "decision": "skip",
+    "sense": "미술사",
+    "why": "history와 art는 각각 더 넓은 학문이며 해당 연구 분야의 별도 명칭 두 개가 없다."
+  },
+  {
+    "word": "boarding school",
+    "decision": "skip",
+    "sense": "기숙학교",
+    "why": "residential school과는 겹치지만 다른 학교 종류는 생활 방식·제도가 달라 두 개로 채우지 않았다."
+  },
+  {
+    "word": "bullet point",
+    "decision": "skip",
+    "sense": "글머리 기호",
+    "why": "bullet 외에 list marker는 숫자 표시도 포함하므로 같은 문장부호의 두 동의어가 부족하다."
+  }
+]
+

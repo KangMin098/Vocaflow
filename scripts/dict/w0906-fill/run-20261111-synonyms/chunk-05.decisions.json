@@ -1,0 +1,392 @@
+[
+  {
+    "word": "unison",
+    "decision": "fill",
+    "sense": "조화·일치",
+    "why": "같은 높이의 음을 뜻하는 음악 용어 대신 입력의 뜻이 맞는 상태로 두 후보를 묶는다."
+  },
+  {
+    "word": "uranium",
+    "decision": "skip",
+    "sense": "우라늄",
+    "why": "원소 이름을 방사성 물질이나 금속 같은 상위어로 바꾸지 않는다."
+  },
+  {
+    "word": "photocopier",
+    "decision": "fill",
+    "sense": "복사기",
+    "why": "문서를 복제하는 기기라는 같은 명사 뜻을 직접 나타낸다."
+  },
+  {
+    "word": "tractor",
+    "decision": "skip",
+    "sense": "농업용 트랙터·견인차",
+    "why": "농기계와 견인 차량의 관련 이름은 범위가 달라 두 동의어를 확정하지 않는다."
+  },
+  {
+    "word": "hourly",
+    "decision": "skip",
+    "sense": "시간당의·매시간의",
+    "why": "per hour는 부사구이며 hour-by-hour와 시간당 임금 뜻을 무리하게 혼합하지 않는다."
+  },
+  {
+    "word": "archbishop",
+    "decision": "skip",
+    "sense": "대주교",
+    "why": "bishop은 더 넓은 직급이고 primate는 별도의 위계라 두 동의어로 쓰지 않는다."
+  },
+  {
+    "word": "attributable",
+    "decision": "fill",
+    "sense": "원인을 돌릴 수 있는",
+    "why": "사건이나 결과를 특정 원인에 귀속한다는 형용사 뜻으로 고른다."
+  },
+  {
+    "word": "placebo",
+    "decision": "skip",
+    "sense": "위약",
+    "why": "dummy pill은 알약에 한정되고 약물 일반·심리 효과는 위약 자체의 동의어가 아니다."
+  },
+  {
+    "word": "trek",
+    "decision": "fill",
+    "sense": "장거리 도보 여행을 하다",
+    "why": "걸어서 긴 길을 이동한다는 동사 뜻에 맞추고 명사 여정 뜻과 섞지 않는다."
+  },
+  {
+    "word": "sterling",
+    "decision": "skip",
+    "sense": "파운드화·표준 순도 은",
+    "why": "통화와 은의 순도라는 서로 다른 뜻을 섞어 두 후보를 채우지 않는다."
+  },
+  {
+    "word": "stunt",
+    "decision": "skip",
+    "sense": "위험한 묘기",
+    "why": "feat는 더 넓고 trick은 위험을 전제하지 않아 정확한 두 후보를 확보하지 못했다."
+  },
+  {
+    "word": "wavelength",
+    "decision": "skip",
+    "sense": "파장",
+    "why": "주파수·빛의 성질은 관련 개념이지 같은 물리량이 아니다."
+  },
+  {
+    "word": "solidarity",
+    "decision": "fill",
+    "sense": "연대·결속",
+    "why": "집단 구성원들이 단결한 상태라는 명사 뜻에서 겹친다."
+  },
+  {
+    "word": "consultancy",
+    "decision": "skip",
+    "sense": "전문 자문·자문업체",
+    "why": "advice는 일반 조언으로 넓고 consulting firm은 업체 뜻에만 맞아 둘을 섞지 않는다."
+  },
+  {
+    "word": "vine",
+    "decision": "skip",
+    "sense": "덩굴식물·포도나무",
+    "why": "climber는 가깝지만 다른 후보는 식물의 종류나 줄기 부분이어서 보류한다."
+  },
+  {
+    "word": "shutter",
+    "decision": "skip",
+    "sense": "창 덧문·카메라 셔터",
+    "why": "blind와 curtain은 다른 창 가림 장치여서 동의어로 채우지 않는다."
+  },
+  {
+    "word": "harmless",
+    "decision": "fill",
+    "sense": "해롭지 않은",
+    "why": "위험이나 해를 끼치지 않는다는 형용사 뜻으로 맞춘다."
+  },
+  {
+    "word": "radioactive",
+    "decision": "skip",
+    "sense": "방사성의",
+    "why": "nuclear는 더 넓고 다른 후보는 특정 방사선 발생 방식으로 좁아져 보류한다."
+  },
+  {
+    "word": "grandson",
+    "decision": "skip",
+    "sense": "손자",
+    "why": "grandchild는 성별을 지운 상위어이며 granddaughter는 다른 성별이라 제외한다."
+  },
+  {
+    "word": "monarchy",
+    "decision": "skip",
+    "sense": "군주제·군주국",
+    "why": "kingdom은 국가 뜻이고 kingship은 왕의 지위라는 차이가 있어 제도 동의어 둘로 확정하지 않는다."
+  },
+  {
+    "word": "turbine",
+    "decision": "skip",
+    "sense": "터빈",
+    "why": "engine은 상위어이고 다른 엔진·원동기 이름은 다른 장치다."
+  },
+  {
+    "word": "hectare",
+    "decision": "skip",
+    "sense": "면적 단위 헥타르",
+    "why": "다른 면적 단위는 환산 가능해도 같은 단위의 동의어가 아니다."
+  },
+  {
+    "word": "superstore",
+    "decision": "skip",
+    "sense": "대형 매장",
+    "why": "megastore는 가깝지만 hypermarket은 취급품목 조건이 있어 두 개를 확정하지 않는다."
+  },
+  {
+    "word": "comet",
+    "decision": "skip",
+    "sense": "혜성",
+    "why": "meteor와 asteroid는 서로 다른 천체·현상이므로 제외한다."
+  },
+  {
+    "word": "homelessness",
+    "decision": "skip",
+    "sense": "집 없음·노숙",
+    "why": "poverty는 원인·관련 상태이고 정확한 독립 동의어 둘을 확정하지 않는다."
+  },
+  {
+    "word": "diabetic",
+    "decision": "skip",
+    "sense": "당뇨병의",
+    "why": "병명·환자 명사를 형용사 동의어로 바꾸지 않으며 확실한 두 형용사가 부족하다."
+  },
+  {
+    "word": "glacier",
+    "decision": "skip",
+    "sense": "빙하",
+    "why": "ice sheet와 icefield는 구체적인 지형 유형이라 일반 빙하의 동의어로 채우지 않는다."
+  },
+  {
+    "word": "hepatitis",
+    "decision": "skip",
+    "sense": "간염",
+    "why": "liver disease는 더 넓고 특정 간염 유형은 하위어이므로 제외한다."
+  },
+  {
+    "word": "coastline",
+    "decision": "skip",
+    "sense": "해안선",
+    "why": "shoreline은 가깝지만 coast와 seashore는 선보다 넓은 구역을 가리켜 보류한다."
+  },
+  {
+    "word": "cockpit",
+    "decision": "skip",
+    "sense": "조종석·경주차 운전석",
+    "why": "flight deck은 일부 항공기 문맥에 맞지만 다른 후보는 다른 공간이나 좌석 일반이다."
+  },
+  {
+    "word": "retrospective",
+    "decision": "skip",
+    "sense": "회고적인",
+    "why": "reflective는 성찰 일반이고 retroactive는 별도 소급 뜻이므로 두 뜻을 섞지 않는다."
+  },
+  {
+    "word": "mast",
+    "decision": "skip",
+    "sense": "돛대·송신탑",
+    "why": "pole과 tower는 상위 형태이며 기능이 다른 구조물로도 쓰여 보류한다."
+  },
+  {
+    "word": "necklace",
+    "decision": "skip",
+    "sense": "목걸이",
+    "why": "chain과 pendant는 목걸이의 일부·유형이므로 같은 물건 전체의 동의어로 채우지 않는다."
+  },
+  {
+    "word": "lava",
+    "decision": "skip",
+    "sense": "용암",
+    "why": "magma는 지하의 용융암이므로 구별하며 확실한 두 후보가 없다."
+  },
+  {
+    "word": "orphan",
+    "decision": "skip",
+    "sense": "고아",
+    "why": "child는 상위어이고 foundling은 부모 사망을 전제하지 않아 제외한다."
+  },
+  {
+    "word": "earring",
+    "decision": "skip",
+    "sense": "귀걸이",
+    "why": "stud와 hoop는 종류이고 jewelry는 상위어이므로 제외한다."
+  },
+  {
+    "word": "augment",
+    "decision": "fill",
+    "sense": "증대시키다",
+    "why": "양이나 규모를 더 크게 만든다는 타동사 뜻에서 겹친다."
+  },
+  {
+    "word": "anthropology",
+    "decision": "skip",
+    "sense": "인류학",
+    "why": "인간을 연구하는 다른 학문이나 학문 상위 분류는 동의어가 아니다."
+  },
+  {
+    "word": "delta",
+    "decision": "skip",
+    "sense": "삼각주",
+    "why": "estuary는 다른 지형이고 다른 삼각주 유형은 하위어라 보류한다."
+  },
+  {
+    "word": "lobbyist",
+    "decision": "skip",
+    "sense": "로비스트",
+    "why": "advocate는 더 넓고 campaigner는 다른 활동까지 포함해 보류한다."
+  },
+  {
+    "word": "bibliography",
+    "decision": "fill",
+    "sense": "참고 문헌 목록",
+    "why": "서지학이라는 학문 뜻은 제외하고 책에 딸린 인용 자료 목록 뜻에 맞춘다."
+  },
+  {
+    "word": "spokeswoman",
+    "decision": "skip",
+    "sense": "여성 대변인",
+    "why": "spokesperson은 성별 중립의 상위어라 대신 넣지 않는다."
+  },
+  {
+    "word": "incremental",
+    "decision": "fill",
+    "sense": "조금씩 단계적으로 증가하는",
+    "why": "변화가 한 번에 일어나지 않고 작은 단계로 진행된다는 뜻을 맞춘다."
+  },
+  {
+    "word": "vocational",
+    "decision": "fill",
+    "sense": "직업의·직업 관련",
+    "why": "직업과 관계된다는 형용사 뜻으로 맞추며 특정 교육 과정 이름은 넣지 않는다."
+  },
+  {
+    "word": "pathology",
+    "decision": "skip",
+    "sense": "병리학",
+    "why": "질병 연구라는 설명과 질환 이름을 학문 자체의 동의어로 채우지 않는다."
+  },
+  {
+    "word": "sociological",
+    "decision": "skip",
+    "sense": "사회학의",
+    "why": "social은 더 넓은 사회 관련 뜻이라 학문 형용사의 정확한 동의어가 아니다."
+  },
+  {
+    "word": "footage",
+    "decision": "fill",
+    "sense": "촬영된 영상 자료",
+    "why": "길이 단위 뜻은 제외하고 촬영된 움직이는 영상이라는 명사 뜻으로 맞춘다."
+  },
+  {
+    "word": "millionaire",
+    "decision": "skip",
+    "sense": "백만장자",
+    "why": "rich person과 tycoon은 자산 기준이 다른 상위·별도 개념이므로 제외한다."
+  },
+  {
+    "word": "bailout",
+    "decision": "skip",
+    "sense": "구제 금융",
+    "why": "rescue는 넓고 loan은 구제 방법의 일부이므로 정확한 두 후보가 부족하다."
+  },
+  {
+    "word": "anthropologist",
+    "decision": "skip",
+    "sense": "인류학자",
+    "why": "researcher와 social scientist는 더 넓은 직업·분야 이름이므로 제외한다."
+  },
+  {
+    "word": "pollen",
+    "decision": "skip",
+    "sense": "꽃가루",
+    "why": "식물 생식세포와 종자는 서로 다른 대상이므로 동의어로 넣지 않는다."
+  },
+  {
+    "word": "arthritis",
+    "decision": "skip",
+    "sense": "관절염",
+    "why": "joint disease는 상위 개념이고 류머티즘 등은 동일 질환 범위가 아니다."
+  },
+  {
+    "word": "honeymoon",
+    "decision": "skip",
+    "sense": "신혼여행·신혼 기간",
+    "why": "holiday는 목적이 넓고 초반 우호 기간이라는 비유와 여행 뜻을 섞지 않는다."
+  },
+  {
+    "word": "implicitly",
+    "decision": "fill",
+    "sense": "암묵적으로",
+    "why": "절대적으로 신뢰한다는 뜻 대신 명시하지 않고 뜻을 전하는 부사 뜻에 한정한다."
+  },
+  {
+    "word": "insecurity",
+    "decision": "fill",
+    "sense": "자기 확신 부족",
+    "why": "신변 위험 뜻을 제외하고 자신을 믿지 못하는 심리 상태의 명사 뜻으로 맞춘다."
+  },
+  {
+    "word": "contractual",
+    "decision": "skip",
+    "sense": "계약상의",
+    "why": "legal은 더 넓고 binding은 계약뿐 아니라 다른 강제성에도 쓰여 보류한다."
+  },
+  {
+    "word": "weekday",
+    "decision": "skip",
+    "sense": "평일",
+    "why": "workday는 근무 일정에 따라 주말일 수도 있어 같은 요일 범위의 동의어 둘을 확정하지 않는다."
+  },
+  {
+    "word": "ore",
+    "decision": "skip",
+    "sense": "광석",
+    "why": "rock과 mineral은 넓고 금속별 광석 이름은 종류이므로 넣지 않는다."
+  },
+  {
+    "word": "sociologist",
+    "decision": "skip",
+    "sense": "사회학자",
+    "why": "학자 일반·사회과학자라는 상위 직업명으로 채우지 않는다."
+  },
+  {
+    "word": "malaria",
+    "decision": "skip",
+    "sense": "말라리아",
+    "why": "증상이나 매개 질병 일반을 동의어로 쓰지 않는다."
+  },
+  {
+    "word": "continual",
+    "decision": "fill",
+    "sense": "거듭되는·반복되는",
+    "why": "중단 없는 지속보다 입력의 반복 발생 뜻에 맞춰 두 형용사를 고른다."
+  },
+  {
+    "word": "housekeeper",
+    "decision": "skip",
+    "sense": "가정부·가사 관리인",
+    "why": "maid는 성별·직무 범위가 다르고 cleaner는 청소 업무에 좁아져 보류한다."
+  },
+  {
+    "word": "mathematician",
+    "decision": "skip",
+    "sense": "수학자",
+    "why": "scientist는 상위어이고 수학 세부분야 직업명은 하위어라 제외한다."
+  },
+  {
+    "word": "basque",
+    "decision": "skip",
+    "sense": "바스크인",
+    "why": "민족명은 다른 지역민 명칭이나 사람 일반으로 바꿀 수 없다."
+  },
+  {
+    "word": "bereave",
+    "decision": "skip",
+    "sense": "사별하게 하다",
+    "why": "deprive는 죽음을 특정하지 않고 두 번째 정확한 동사가 부족하다."
+  }
+]

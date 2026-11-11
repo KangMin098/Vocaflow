@@ -1,0 +1,482 @@
+[
+  {
+    "word": "theodicy",
+    "decision": "skip",
+    "sense": "악의 존재에 관한 신정론",
+    "why": "theology는 상위 학문이고 apologetics는 더 넓은 변증 분야라 같은 논증의 동의어 둘이 아니다."
+  },
+  {
+    "word": "astrobiologist",
+    "decision": "skip",
+    "sense": "우주생물학자",
+    "why": "biologist는 상위 직업이고 astronomer는 다른 전문 분야라 두 동의어로 넣지 않는다."
+  },
+  {
+    "word": "calvados",
+    "decision": "skip",
+    "sense": "칼바도스 증류주",
+    "why": "apple brandy는 상위 술 종류이고 다른 산지의 증류주는 같은 명칭이 아니다."
+  },
+  {
+    "word": "chatline",
+    "decision": "skip",
+    "sense": "전화 채팅 서비스",
+    "why": "hotline과 helpline은 서비스 목적이 달라 같은 통신 서비스명 둘이 아니다."
+  },
+  {
+    "word": "corkage",
+    "decision": "skip",
+    "sense": "식당의 반입 주류 수수료",
+    "why": "fee는 상위어이고 service charge는 다른 비용이라 두 정확한 동의어를 확보하지 못했다."
+  },
+  {
+    "word": "kendo",
+    "decision": "skip",
+    "sense": "검도",
+    "why": "fencing은 다른 경기 체계이고 martial art는 상위 범주라 같은 종목명이 아니다."
+  },
+  {
+    "word": "mesomorph",
+    "decision": "skip",
+    "sense": "중배엽형 근육질 체형",
+    "why": "athlete와 muscular person은 분류 체계의 해당 체형을 보장하지 않아 생략한다."
+  },
+  {
+    "word": "perigee",
+    "decision": "skip",
+    "sense": "지구에 가장 가까운 궤도 지점",
+    "why": "periapsis는 일반적인 근점이고 apogee는 반대 지점이므로 동의어로 채우지 않는다."
+  },
+  {
+    "word": "reiki",
+    "decision": "skip",
+    "sense": "레이키 요법",
+    "why": "energy healing은 상위 요법군이고 massage는 다른 방식이라 동일한 명칭이 아니다."
+  },
+  {
+    "word": "sambal",
+    "decision": "skip",
+    "sense": "동남아 삼발 양념",
+    "why": "chilli sauce는 상위 양념군이며 다른 소스 이름은 동일한 배합이 아니다."
+  },
+  {
+    "word": "sarsaparilla",
+    "decision": "skip",
+    "sense": "사르사파릴라 식물",
+    "why": "vine은 상위 식물 형태이고 root beer는 음료 관련어라 식물명 동의어가 아니다."
+  },
+  {
+    "word": "trimaran",
+    "decision": "skip",
+    "sense": "삼동선",
+    "why": "boat는 상위어이고 catamaran은 다른 선체 수를 가져 같은 배 유형이 아니다."
+  },
+  {
+    "word": "velodrome",
+    "decision": "skip",
+    "sense": "트랙 사이클 경기장",
+    "why": "cycling track과 일부 겹치지만 일반 cycle track은 전용 경기장보다 넓어 두 동의어를 확정하지 못했다."
+  },
+  {
+    "word": "ectomorph",
+    "decision": "skip",
+    "sense": "외배엽형의 마른 체형",
+    "why": "slender person은 해당 체형 분류를 보장하지 않고 thinness는 성질 명사라 생략한다."
+  },
+  {
+    "word": "edam",
+    "decision": "skip",
+    "sense": "에담 치즈",
+    "why": "cheese는 상위 식품군이고 Gouda는 다른 치즈 종류라 동의어가 아니다."
+  },
+  {
+    "word": "endomorph",
+    "decision": "skip",
+    "sense": "내배엽형 체형·그 사람",
+    "why": "overweight person은 해당 분류를 보장하지 않아 체중·외형 연관어를 동의어로 넣지 않는다."
+  },
+  {
+    "word": "eponym",
+    "decision": "skip",
+    "sense": "이름의 유래가 된 사람",
+    "why": "namesake는 관계의 방향이 달라질 수 있어 확인 없이 같은 뜻 둘로 채우지 않는다."
+  },
+  {
+    "word": "raki",
+    "decision": "skip",
+    "sense": "라키 술",
+    "why": "spirit는 상위 음료군이고 ouzo 등 유사한 술은 같은 산지·종류의 동의어가 아니다."
+  },
+  {
+    "word": "repine",
+    "decision": "fill",
+    "sense": "한탄하고 불평하다",
+    "why": "바꿀 수 없는 일을 두고 탄식하거나 불평한다는 기존 동사 뜻에 두 표현이 겹친다."
+  },
+  {
+    "word": "orangeade",
+    "decision": "skip",
+    "sense": "오렌지에이드",
+    "why": "orange juice는 원액이고 soft drink는 상위 음료군이라 두 동의어가 아니다."
+  },
+  {
+    "word": "panchromatic",
+    "decision": "skip",
+    "sense": "가시광 전반에 감응하는",
+    "why": "colour-sensitive는 범위가 더 넓고 monochromatic은 다른 뜻이라 두 정확한 형용사가 없다."
+  },
+  {
+    "word": "pericardium",
+    "decision": "skip",
+    "sense": "심막·심낭",
+    "why": "sac는 상위 구조이고 myocardium은 심장 근육이므로 같은 조직명이 아니다."
+  },
+  {
+    "word": "tilde",
+    "decision": "skip",
+    "sense": "문자 위의 물결 부호",
+    "why": "diacritic은 상위 기호군이고 accent는 다른 부호까지 포함해 두 개로 채우지 않는다."
+  },
+  {
+    "word": "arachnophobia",
+    "decision": "skip",
+    "sense": "거미공포증",
+    "why": "fear와 anxiety는 상위 감정이고 다른 공포증 이름은 같은 질환 용어가 아니다."
+  },
+  {
+    "word": "decagon",
+    "decision": "skip",
+    "sense": "십각형",
+    "why": "polygon은 상위 도형이고 regular polygon은 변 수를 한정하지 않아 동의어가 아니다."
+  },
+  {
+    "word": "kefir",
+    "decision": "skip",
+    "sense": "케피르 발효유",
+    "why": "yogurt는 다른 발효유이고 fermented milk는 상위 식품 범주라 같은 제품명 둘이 아니다."
+  },
+  {
+    "word": "limeade",
+    "decision": "skip",
+    "sense": "라임에이드",
+    "why": "lemonade는 다른 과일 음료이고 juice는 원료·상위 개념이라 동의어가 아니다."
+  },
+  {
+    "word": "nonagon",
+    "decision": "skip",
+    "sense": "구각형",
+    "why": "enneagon 한 개 외에 정확한 같은 도형명 둘을 확보하지 못했으며 polygon은 상위어다."
+  },
+  {
+    "word": "acrophobia",
+    "decision": "skip",
+    "sense": "고소공포증",
+    "why": "vertigo는 어지럼증이며 두려움과 다른 증상이므로 같은 용어로 넣지 않는다."
+  },
+  {
+    "word": "chicana",
+    "decision": "skip",
+    "sense": "멕시코계 미국인 여성 치카나",
+    "why": "Latina는 더 넓은 집단이고 Chicano는 성별 용법이 달라 같은 이름 둘로 채우지 않는다."
+  },
+  {
+    "word": "dodecagon",
+    "decision": "skip",
+    "sense": "십이각형",
+    "why": "polygon은 상위 도형이며 다른 변 수의 도형명은 같은 뜻이 아니다."
+  },
+  {
+    "word": "emoticon",
+    "decision": "skip",
+    "sense": "문자 기호로 나타내는 이모티콘",
+    "why": "emoji는 표현 방식이 다르고 smiley는 특정 표정으로 좁아 두 개로 채우지 않는다."
+  },
+  {
+    "word": "heptagon",
+    "decision": "skip",
+    "sense": "칠각형",
+    "why": "septagon 외에 확실한 같은 도형명 둘을 확보하지 못했으며 polygon은 상위어다."
+  },
+  {
+    "word": "heteronym",
+    "decision": "skip",
+    "sense": "동형이음이의어",
+    "why": "homograph는 더 넓은 관계이고 homophone은 발음 관계가 달라 두 동의어가 아니다."
+  },
+  {
+    "word": "mesosphere",
+    "decision": "skip",
+    "sense": "대기 중간권",
+    "why": "atmosphere는 상위 개념이고 다른 대기층 이름은 같은 층이 아니다."
+  },
+  {
+    "word": "advocaat",
+    "decision": "skip",
+    "sense": "아드보카트 리큐어",
+    "why": "eggnog와 egg liqueur는 범위·제조가 달라 정확한 두 동의어를 확정하지 못했다."
+  },
+  {
+    "word": "agm",
+    "decision": "skip",
+    "sense": "연례 총회",
+    "why": "annual general meeting 외에 shareholder meeting은 구성원·주기를 보장하지 않아 둘을 채우지 않는다."
+  },
+  {
+    "word": "airside",
+    "decision": "skip",
+    "sense": "공항 통제 구역",
+    "why": "airport는 시설 전체이고 runway는 구역 일부라 같은 장소명 둘이 아니다."
+  },
+  {
+    "word": "alcopop",
+    "decision": "skip",
+    "sense": "달콤한 과일 향 주류",
+    "why": "soft drink는 무알코올이고 cocktail은 더 넓은 음료군이라 두 동의어가 아니다."
+  },
+  {
+    "word": "alpr",
+    "decision": "skip",
+    "sense": "자동 번호판 인식",
+    "why": "ANPR 등 약어의 지역·기술 범위를 확인하지 않고 관련 영상 인식 전체를 동의어로 넣지 않는다."
+  },
+  {
+    "word": "anonymize",
+    "decision": "skip",
+    "sense": "익명화하다",
+    "why": "de-identify는 재식별 가능성과 기준 차이가 있을 수 있어 같은 데이터 처리로 단정하지 않는다."
+  },
+  {
+    "word": "australasia",
+    "decision": "skip",
+    "sense": "오스트랄라시아 지역",
+    "why": "Oceania는 지역 범위가 다를 수 있고 Australia는 일부라 같은 명칭 둘이 아니다."
+  },
+  {
+    "word": "backcourt",
+    "decision": "skip",
+    "sense": "코트의 뒤쪽 구역",
+    "why": "court는 경기장 전체이고 backfield는 다른 종목의 구역이라 동의어가 아니다."
+  },
+  {
+    "word": "backcrawl",
+    "decision": "skip",
+    "sense": "배영",
+    "why": "backstroke 외에 다른 수영 영법은 다르므로 두 개를 억지로 채우지 않는다."
+  },
+  {
+    "word": "bauhaus",
+    "decision": "skip",
+    "sense": "바우하우스 양식",
+    "why": "modernism은 상위 운동이고 다른 디자인 사조는 같은 고유 양식이 아니다."
+  },
+  {
+    "word": "berliner",
+    "decision": "skip",
+    "sense": "베를린의",
+    "why": "German은 국가 전체로 넓고 Berlin은 지명 명사라 두 형용사 동의어가 아니다."
+  },
+  {
+    "word": "bhadralok",
+    "decision": "skip",
+    "sense": "벵골의 바드라로크 계층",
+    "why": "middle class는 더 넓은 사회 범주이고 문화적 계층의 정확한 동의어 둘을 확보하지 못했다."
+  },
+  {
+    "word": "bhagwan",
+    "decision": "skip",
+    "sense": "바그완 호칭",
+    "why": "guru와 teacher는 호칭·종교적 지위가 같다고 확정할 수 없어 생략한다."
+  },
+  {
+    "word": "blogroll",
+    "decision": "skip",
+    "sense": "블로그 링크 목록",
+    "why": "link list는 모든 링크를 포함하고 bookmark는 저장 항목이라 같은 기능명 둘이 아니다."
+  },
+  {
+    "word": "bookmaking",
+    "decision": "skip",
+    "sense": "마권 영업",
+    "why": "gambling은 더 넓은 활동이고 betting은 참가자의 내기까지 포함해 직업 활동과 같지 않다."
+  },
+  {
+    "word": "botnet",
+    "decision": "skip",
+    "sense": "봇넷",
+    "why": "network는 상위어이고 malware는 통제에 쓰는 소프트웨어로 대상 체계 전체와 다르다."
+  },
+  {
+    "word": "breton",
+    "decision": "skip",
+    "sense": "브르타뉴어",
+    "why": "French는 다른 언어이고 Celtic은 언어군이라 두 동의어가 아니다."
+  },
+  {
+    "word": "brutalism",
+    "decision": "skip",
+    "sense": "브루탈리즘 건축 양식",
+    "why": "modernism은 상위 운동이고 concrete architecture는 재료만 특정해 같은 사조를 보장하지 않는다."
+  },
+  {
+    "word": "carvery",
+    "decision": "skip",
+    "sense": "고기를 썰어 제공하는 식당",
+    "why": "buffet는 더 넓고 steakhouse는 다른 제공 방식이라 같은 업태명 둘이 아니다."
+  },
+  {
+    "word": "catalan",
+    "decision": "skip",
+    "sense": "카탈루냐어",
+    "why": "Spanish는 다른 언어이고 Romance language는 상위 언어군이라 동의어가 아니다."
+  },
+  {
+    "word": "cbe",
+    "decision": "skip",
+    "sense": "대영제국 훈장의 한 등급",
+    "why": "OBE와 MBE는 등급이 다르고 award는 상위어라 같은 명칭이 아니다."
+  },
+  {
+    "word": "clickjacking",
+    "decision": "skip",
+    "sense": "클릭재킹 공격",
+    "why": "phishing은 다른 공격 유형이고 hacking은 상위 행위라 두 동의어로 채우지 않는다."
+  },
+  {
+    "word": "clickstream",
+    "decision": "skip",
+    "sense": "사용자의 클릭 경로 기록",
+    "why": "traffic은 더 넓은 방문 정보이고 browsing history와도 기록 범위가 달라 생략한다."
+  },
+  {
+    "word": "coasteering",
+    "decision": "skip",
+    "sense": "해안 복합 모험 활동",
+    "why": "climbing과 swimming은 구성 활동일 뿐 해당 스포츠 전체의 동의어가 아니다."
+  },
+  {
+    "word": "compostable",
+    "decision": "skip",
+    "sense": "퇴비화 가능한",
+    "why": "biodegradable은 더 넓은 분해 가능성이라 퇴비화 조건을 동일하게 보장하지 않는다."
+  },
+  {
+    "word": "consequentially",
+    "decision": "fill",
+    "sense": "결과적으로",
+    "why": "앞선 사건 때문에 뒤 결과가 생겼다는 같은 인과적 부사 뜻이다."
+  },
+  {
+    "word": "cosplayer",
+    "decision": "skip",
+    "sense": "코스플레이하는 사람",
+    "why": "fan은 상위 집단이고 actor는 다른 활동 역할이라 같은 인물명 둘이 아니다."
+  },
+  {
+    "word": "couponing",
+    "decision": "skip",
+    "sense": "쿠폰 사용",
+    "why": "shopping과 bargain hunting은 더 넓은 활동이고 할인 수단을 보장하지 않는다."
+  },
+  {
+    "word": "debuff",
+    "decision": "skip",
+    "sense": "게임의 약화 효과",
+    "why": "damage는 다른 효과이고 status effect는 강화도 포함하는 상위 범주라 두 정확한 동의어가 아니다."
+  },
+  {
+    "word": "decahedron",
+    "decision": "skip",
+    "sense": "십면체",
+    "why": "polyhedron은 상위 도형이고 다른 면 수의 입체는 같은 도형명이 아니다."
+  },
+  {
+    "word": "dhaba",
+    "decision": "skip",
+    "sense": "인도의 길가 식당",
+    "why": "restaurant는 상위 업태이고 diner는 다른 문화권 시설이라 같은 명칭으로 단정하지 않는다."
+  },
+  {
+    "word": "dharuk",
+    "decision": "skip",
+    "sense": "다루크어",
+    "why": "다른 오스트레일리아 언어 이름이나 language라는 상위어를 동의어로 넣지 않는다."
+  },
+  {
+    "word": "dodgeball",
+    "decision": "skip",
+    "sense": "피구",
+    "why": "ball game은 상위 범주이고 dodge는 동작으로 해당 경기명이 아니다."
+  },
+  {
+    "word": "dolphinarium",
+    "decision": "skip",
+    "sense": "돌고래 수족관",
+    "why": "aquarium은 다른 수생 동물도 포함해 더 넓고 dolphin exhibit는 시설 일부일 수 있다."
+  },
+  {
+    "word": "drey",
+    "decision": "skip",
+    "sense": "다람쥐 둥지",
+    "why": "nest는 모든 동물 둥지를 포함하고 burrow는 다른 구조라 두 정확한 동의어가 아니다."
+  },
+  {
+    "word": "drysuit",
+    "decision": "skip",
+    "sense": "드라이슈트",
+    "why": "wetsuit는 물 유입·보온 방식이 다르고 diving suit는 상위 장비군이라 동의어가 아니다."
+  },
+  {
+    "word": "edwardian",
+    "decision": "skip",
+    "sense": "에드워드 7세 시대의",
+    "why": "Victorian은 다른 시대이고 historical은 더 넓은 형용사라 같은 뜻이 아니다."
+  },
+  {
+    "word": "egyptologist",
+    "decision": "skip",
+    "sense": "이집트학자",
+    "why": "archaeologist는 다른 지역·분야도 포함해 해당 전문 연구자와 같은 범위가 아니다."
+  },
+  {
+    "word": "egyptology",
+    "decision": "skip",
+    "sense": "이집트학",
+    "why": "archaeology는 더 넓거나 다른 범위의 학문이고 history는 상위 일반 분야다."
+  },
+  {
+    "word": "elbump",
+    "decision": "skip",
+    "sense": "팔꿈치 인사",
+    "why": "elbow bump 외에 정확한 같은 인사 방식의 두 번째 표현을 확정하지 못했다."
+  },
+  {
+    "word": "ems",
+    "decision": "skip",
+    "sense": "응급 의료 서비스·국제 특급 우편",
+    "why": "두 약어 풀이가 서로 다른 뜻이므로 한 동의어 배열에 섞지 않는다."
+  },
+  {
+    "word": "etruscan",
+    "decision": "skip",
+    "sense": "에트루리아인·에트루리아어",
+    "why": "Italian과 Latin은 다른 민족·언어 범위라 같은 고유 명칭으로 쓰지 않는다."
+  },
+  {
+    "word": "filmstrip",
+    "decision": "skip",
+    "sense": "연속 슬라이드 필름",
+    "why": "film은 상위 매체이고 slide는 개별 영상으로 형태 범위가 달라 두 개를 채우지 않는다."
+  },
+  {
+    "word": "fives",
+    "decision": "skip",
+    "sense": "영국 학교 구기 파이브즈",
+    "why": "handball과 squash는 규칙이 다른 종목이라 같은 경기명으로 넣지 않는다."
+  },
+  {
+    "word": "followee",
+    "decision": "skip",
+    "sense": "팔로우를 받는 계정·사람",
+    "why": "follower는 반대 관계이고 user는 상위 범주라 정확한 같은 역할 명칭 둘이 아니다."
+  }
+]
