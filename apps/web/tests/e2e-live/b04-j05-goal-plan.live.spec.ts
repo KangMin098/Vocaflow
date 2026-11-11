@@ -12,9 +12,10 @@
 // 쓰기 상한(학습자 A 만 · B 는 읽기만):
 //   - csat_map_goal_version +1 : 목표 「적용」 1회(새 clientKey → 새 버전 1줄 · 같은 키 재전송 없음)
 //   - csat_map_goal         +1 : 최신 목표 upsert(첫 목표면 insert 1 · 아니면 update 1)
-//   - csat_map_task_done    +1 : 아직 체크하지 않은 과제 1개 완료 체크(POST /api/csat/diagnosis/map/tasks/<id> — useTaskDone 과 같은 호출)
-//   - learner_workspace_plan 0 : 계획 확정 POST 는 부르지 않는다(읽기만)
-//   - funnel_events        ≤ 20 : 화면 진입·토글 분석 이벤트(학습자 세션으로 셀 수 없어 사후 SQL 대조 대상)
+//   - learner_workspace_plan +1 : 지도의 실제 다음 행동 「학습계획 확정하기」 → 「이 계획으로 확정」 1회
+//                                 (POST /api/csat/diagnosis/map/plan · 2026-11-12 사용자 승인 범위 변경 — 과제 완료 체크는 옛 지도 id 형식만 받아 실제 다음 행동이 아니다)
+//   - csat_map_task_done    0  : 부르지 않는다
+//   - funnel_events        ≤ 30 : 화면 진입·토글 분석 이벤트(학습자 세션으로 셀 수 없어 사후 SQL 대조 대상)
 // LIVE_VERIFIED 판정은 사후 before/after SELECT 대조(사람/Team Lead)까지 끝난 뒤다 — 이 러너의 결과는 UI·학습자 세션 증거다.
 
 import fs from 'node:fs'
@@ -29,15 +30,13 @@ const SKIP_REASON = '승인된 B04 live 실행에서만(B04_LIVE_RUN=1)'
 const MAP_PATH = '/csat/diagnosis?tab=map'
 /** 목표 점수 — 지금 저장된 목표가 있으면 그 값을 다시 저장(값 변경 없이 새 버전 1줄)하고, 없을 때만 이 값을 쓴다. */
 const FALLBACK_TARGET = Number(process.env.B04_J05_GOAL_TARGET ?? '70')
-/** 체크할 과제를 찾을 때 훑는 goal-plan 행 상한. */
-const TASK_SCAN_LIMIT = 10
 
 export const WRITE_CAP = {
   csat_map_goal_version: 1,
   csat_map_goal: 1,
-  csat_map_task_done: 1,
-  learner_workspace_plan: 0,
-  funnel_events: 20,
+  csat_map_task_done: 0,
+  learner_workspace_plan: 1,
+  funnel_events: 30,
 } as const
 /** 학습자 세션(RLS)으로 읽어 before/after 를 대조하는 표. 본인 SELECT 정책이 없는 표는 0 으로 읽힐 수 있어 사후 SQL 로 대조한다. */
 const VIEWER_COUNTED = ['csat_map_goal', 'csat_map_task_done', 'csat_map_goal_version', 'learner_workspace_plan'] as const
@@ -283,31 +282,27 @@ test.describe('B04-J05 live — 목표 → 계획 → 실제 활동 → 재조�
       await expect(page.getByTestId('goal-dialog')).toHaveCount(0, { timeout: 10_000 })
     })
 
-    await ev.step('J05-3 계획에서 아직 하지 않은 과제 1개 고르기 → 완료 체크 1회(실제 활동)', async () => {
+    await ev.step('J05-3 다음 행동 「학습계획 확정하기」 → 「이 계획으로 확정」 1회(실제 활동)', async () => {
       await openMap(page, true)
-      const planBox = page.getByTestId('goal-plan').first()
-      await expect(planBox, '목표 기반 계획(goal-plan)이 보이지 않는다').toBeVisible({ timeout: 30_000 })
-      // 계획은 접힌 <details> 다 — 펼쳐야 과제 버튼을 누를 수 있다.
-      if ((await planBox.getAttribute('open')) === null) await planBox.locator('summary').first().click()
-      const rows = planBox.getByTestId('goal-plan-task')
-      const n = Math.min(await rows.count(), TASK_SCAN_LIMIT)
-      expect(n, '목표 기반 계획에 과제가 없다 — 진단 기록/목표가 계획을 만들지 못했다(필수 데이터 부족)').toBeGreaterThan(0)
-      // 계획 행 버튼은 지도에서 그 과제를 비추기만 한다(chooseTask(id, false)). 과제 id 는 화면이 「추천」 으로 내미는
-      //   다음 행동(umap-next-task 의 data-task)에서 읽는다 — 학습자가 실제로 받는 다음 행동이 곧 이번 활동이다.
-      const next = page.getByTestId('umap-next-task').first()
-      await expect(next, '추천 다음 행동이 보이지 않는다').toBeVisible({ timeout: 10_000 })
-      const id = (await next.getAttribute('data-task')) ?? ''
-      expect(id, '추천 다음 행동에 과제 id 가 없다').not.toBe('')
-      const r = await readAsViewer(page, 'csat_map_task_done', `task_id=eq.${encodeURIComponent(id)}`)
-      if (!r.ok) throw new Error(`과제 완료 여부를 읽지 못했다: ${r.reason}`)
-      if (r.count === 0) shared.taskId = id
-      ev.fact('nextTask', { id, alreadyDone: r.count > 0 })
-      expect(shared.taskId, `추천 과제 ${id} 가 이미 완료라 새 활동을 만들 수 없다`).not.toBe('')
-      await ev.shot(page, 'task-selected')
-      // useTaskDone.toggle 과 같은 호출(같은 출처 · 세션 쿠키) — 체크 해제(DELETE)는 부르지 않는다
-      const status = await page.evaluate(async (id) => (await fetch(`/api/csat/diagnosis/map/tasks/${encodeURIComponent(id)}`, { method: 'POST' })).status, shared.taskId)
-      ev.fact('activity', { kind: 'csat_map_task_done', taskId: shared.taskId, status })
-      expect(status, '과제 완료 저장 실패').toBe(200)
+      const cta = page.getByTestId('umap-top-next').first()
+      await expect(cta, '지도의 다음 행동 버튼이 보이지 않는다').toBeVisible({ timeout: 20_000 })
+      const kind = (await cta.getAttribute('data-kind')) ?? ''
+      shared.taskId = (await cta.getAttribute('data-task')) ?? ''
+      ev.fact('nextAction', { kind, task: shared.taskId, text: squash(await cta.innerText()) })
+      expect(kind, '다음 행동이 계획 확정이 아니다 — 승인된 활동(learner_workspace_plan +1)과 다르다').toBe('plan')
+      await cta.click()
+      const save = page.getByTestId('plan-save').first()
+      await expect(save, '계획 확정 버튼이 보이지 않는다').toBeVisible({ timeout: 20_000 })
+      await expect(save, '계획 확정 버튼이 잠겨 있다(자료 준비 전 · 저장 중)').toBeEnabled({ timeout: 20_000 })
+      await ev.shot(page, 'plan-before-save')
+      const post = page.waitForResponse((r) => r.url().includes('/api/csat/diagnosis/map/plan') && r.request().method() === 'POST', { timeout: 30_000 })
+      await save.click()
+      const res = await post
+      ev.fact('activity', { kind: 'learner_workspace_plan', status: res.status() })
+      expect(res.status(), '계획 확정 저장 실패').toBe(200)
+      await expect(page.getByTestId('plan-save-state').first(), '확정 뒤 저장 상태가 saved 가 아니다').toHaveAttribute('data-state', 'saved', { timeout: 20_000 })
+      await ev.shot(page, 'plan-saved')
+      await page.keyboard.press('Escape')
     })
 
     await ev.step('J05-4 새로고침 재조회 ×2 — 같은 목표 버전 · 활동 반영 · 다음 행동 일치 · 쓰기 상한', async () => {
@@ -317,14 +312,13 @@ test.describe('B04-J05 live — 목표 → 계획 → 실제 활동 → 재조�
       await openMap(page, true)
       const second = await mapSnapshot(page)
       const apiVersion = await planApiGoalVersion(page)
-      const done = await readAsViewer(page, 'csat_map_task_done', `task_id=eq.${encodeURIComponent(shared.taskId)}`)
       const after = await ownCounts(page)
-      ev.fact('after', { counts: after.counts, first, second, apiGoalVersion: apiVersion, taskDone: done.ok ? done.count : done.reason })
+      ev.fact('after', { counts: after.counts, first, second, apiGoalVersion: apiVersion })
       expect(after.userId, '재조회 사용자가 바뀌었다').toBe(shared.userA)
       expect(second, '새로고침 두 번의 지도 상태(목표·계획·다음 행동)가 다르다').toEqual(first)
       expect(first.goalVersion, '화면의 목표 버전이 방금 저장한 버전이 아니다').toBe(shared.goalVersion)
       expect(apiVersion, '계획 API 의 목표 버전이 방금 저장한 버전이 아니다').toBe(shared.goalVersion)
-      expect(done.ok && done.count === 1, '완료 체크가 재조회에서 보이지 않는다').toBe(true)
+      expect(first.firstAction.kind, '확정 뒤에도 계획 첫 줄이 「먼저 확정」 관문이다').not.toBe('gate')
       expect(first.firstAction.kind, '재조회 화면에 다음 행동(계획 첫 줄)이 없다').not.toBe('none')
       ev.fact('progressChanged', {
         planSummary: before.snap.planSummary !== first.planSummary,
@@ -343,7 +337,7 @@ test.describe('B04-J05 live — 목표 → 계획 → 실제 활동 → 재조�
         }
       }
       ev.fact('viewerDeltas', deltas)
-      expect(deltas.csat_map_task_done, '본인 과제 완료 행이 정확히 1 늘지 않았다').toBe(1)
+      expect(deltas.csat_map_task_done, '과제 완료 행이 바뀌었다(이번 활동이 아니다)').toBe(0)
     })
     await page.close()
   })
