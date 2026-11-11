@@ -1,0 +1,962 @@
+[
+  {
+    "word": "over",
+    "pos": "adverb",
+    "meaning_ko": "저쪽으로; 넘어서; 끝나서",
+    "example_en": "The bowler delivered a perfect over with six clean balls.",
+    "cefr": "A1",
+    "v_level": 1,
+    "rank": 82,
+    "need": [
+      "collocations"
+    ]
+  },
+  {
+    "word": "may",
+    "pos": "verb",
+    "meaning_ko": "~일지도 모른다; ~해도 된다; (명사) 5월",
+    "example_en": "The wedding is planned for the second weekend of May next year.",
+    "cefr": "A1",
+    "v_level": 2,
+    "rank": 97,
+    "need": [
+      "collocations"
+    ]
+  },
+  {
+    "word": "mark",
+    "pos": "noun",
+    "meaning_ko": "표시, 자국, 흔적",
+    "example_en": "The wet glass left a round mark on the wooden table.",
+    "cefr": "A2",
+    "v_level": 4,
+    "rank": 743,
+    "need": [
+      "collocations"
+    ]
+  },
+  {
+    "word": "transport",
+    "pos": "noun",
+    "meaning_ko": "수송; 교통; 수송하다",
+    "example_en": "The city improved public transport to reduce traffic in the center.",
+    "cefr": "B1",
+    "v_level": 3,
+    "rank": 1210,
+    "need": [
+      "collocations"
+    ]
+  },
+  {
+    "word": "in and of itself",
+    "pos": "phrasal_verb",
+    "meaning_ko": "그 자체로",
+    "example_en": "Money, in and of itself, does not bring happiness.",
+    "cefr": "C1",
+    "v_level": 10,
+    "rank": 1986,
+    "need": [
+      "collocations"
+    ]
+  },
+  {
+    "word": "electric",
+    "pos": "adjective",
+    "meaning_ko": "전기의",
+    "example_en": "The electric heater warmed the small room within a few minutes.",
+    "cefr": "A2",
+    "v_level": 4,
+    "rank": 2420,
+    "need": [
+      "collocations"
+    ]
+  },
+  {
+    "word": "march",
+    "pos": "verb",
+    "meaning_ko": "행진하다, 진군하다",
+    "example_en": "The soldiers began to march slowly along the road toward the square.",
+    "cefr": "A1",
+    "v_level": 2,
+    "rank": 2453,
+    "need": [
+      "collocations"
+    ]
+  },
+  {
+    "word": "flavour",
+    "pos": "noun",
+    "meaning_ko": "맛, 풍미",
+    "example_en": "This tea has a light flavour of lemon and honey.",
+    "cefr": "B1",
+    "v_level": 7,
+    "rank": 3500,
+    "need": [
+      "ipa"
+    ]
+  },
+  {
+    "word": "enrol",
+    "pos": "verb",
+    "meaning_ko": "등록하다",
+    "example_en": "You can enrol in the swimming class at the desk near the door.",
+    "cefr": "B2",
+    "v_level": 8,
+    "rank": 4500,
+    "need": [
+      "ipa"
+    ]
+  },
+  {
+    "word": "tumour",
+    "pos": "noun",
+    "meaning_ko": "종양",
+    "example_en": "The doctors removed the tumour during surgery.",
+    "cefr": "B2",
+    "v_level": 9,
+    "rank": 4500,
+    "need": [
+      "ipa"
+    ]
+  },
+  {
+    "word": "bitch",
+    "pos": "noun",
+    "meaning_ko": "암캐",
+    "example_en": "The farmer sold the bitch and two of her puppies.",
+    "cefr": "C2",
+    "v_level": 9,
+    "rank": 5043,
+    "need": [
+      "collocations"
+    ]
+  },
+  {
+    "word": "paralyse",
+    "pos": "verb",
+    "meaning_ko": "마비시키다 (영국식 철자)",
+    "example_en": "Heavy snow can paralyse the whole city for a day or two.",
+    "cefr": "B1",
+    "v_level": 10,
+    "rank": 5500,
+    "need": [
+      "ipa"
+    ]
+  },
+  {
+    "word": "ibid",
+    "pos": "adverb",
+    "meaning_ko": "같은 책에서, 위의 책",
+    "example_en": "The author repeats this claim in a later chapter (ibid, p. 87).",
+    "cefr": "C1",
+    "v_level": 10,
+    "rank": 6500,
+    "need": [
+      "collocations"
+    ]
+  },
+  {
+    "word": "vapour",
+    "pos": "noun",
+    "meaning_ko": "증기",
+    "example_en": "Warm vapour rose from the cup of tea.",
+    "cefr": "C1",
+    "v_level": 9,
+    "rank": 6500,
+    "need": [
+      "ipa"
+    ]
+  },
+  {
+    "word": "anaemia",
+    "pos": "noun",
+    "meaning_ko": "빈혈",
+    "example_en": "A poor diet can lead to anaemia and tiredness.",
+    "cefr": "C2",
+    "v_level": 10,
+    "rank": 7500,
+    "need": [
+      "ipa"
+    ]
+  },
+  {
+    "word": "blah",
+    "pos": "noun",
+    "meaning_ko": "별 의미 없는 말, 헛소리, 시시한 잡담",
+    "example_en": "He gave the usual blah about working harder.",
+    "cefr": "B2",
+    "v_level": 8,
+    "rank": 7500,
+    "need": [
+      "collocations"
+    ]
+  },
+  {
+    "word": "leukaemia",
+    "pos": "noun",
+    "meaning_ko": "백혈병 (영국식 철자)",
+    "example_en": "New treatments have improved survival rates for leukaemia.",
+    "cefr": "C2",
+    "v_level": 10,
+    "rank": 7500,
+    "need": [
+      "ipa"
+    ]
+  },
+  {
+    "word": "savoury",
+    "pos": "adjective",
+    "meaning_ko": "짭짤한, 감칠맛 나는",
+    "example_en": "She prefers savoury snacks to sweet ones.",
+    "cefr": "C1",
+    "v_level": 9,
+    "rank": 7500,
+    "need": [
+      "ipa"
+    ]
+  },
+  {
+    "word": "unix",
+    "pos": "noun",
+    "meaning_ko": "유닉스 (운영체제)",
+    "example_en": "Most servers in our company still run on Unix.",
+    "cefr": "C1",
+    "v_level": 10,
+    "rank": 7500,
+    "need": [
+      "collocations"
+    ]
+  },
+  {
+    "word": "catalyse",
+    "pos": "verb",
+    "meaning_ko": "촉진하다",
+    "example_en": "The new law helped catalyse a wave of change across the whole industry.",
+    "cefr": "C2",
+    "v_level": 10,
+    "rank": 8500,
+    "need": [
+      "ipa"
+    ]
+  },
+  {
+    "word": "discolour",
+    "pos": "verb",
+    "meaning_ko": "변색되다, 변색시키다",
+    "example_en": "Strong sunlight will discolour the curtains over the years.",
+    "cefr": "C2",
+    "v_level": 10,
+    "rank": 9500,
+    "need": [
+      "ipa"
+    ]
+  },
+  {
+    "word": "firth",
+    "pos": "noun",
+    "meaning_ko": "퍼스, 좁고 긴 만 (스코틀랜드)",
+    "example_en": "Boats sailed slowly up the wide firth.",
+    "cefr": "C2",
+    "v_level": 11,
+    "rank": 10500,
+    "need": [
+      "collocations"
+    ]
+  },
+  {
+    "word": "credo",
+    "pos": "noun",
+    "meaning_ko": "신조, 신념",
+    "example_en": "Honesty in all dealings was the credo by which he lived his entire life.",
+    "cefr": "C1",
+    "v_level": 9,
+    "rank": 12500,
+    "need": [
+      "collocations"
+    ]
+  },
+  {
+    "word": "diatribe",
+    "pos": "noun",
+    "meaning_ko": "신랄한 비난, 통렬한 비판 연설",
+    "example_en": "He launched into a diatribe against the new tax policy.",
+    "cefr": "C2",
+    "v_level": 11,
+    "rank": 12500,
+    "need": [
+      "collocations"
+    ]
+  },
+  {
+    "word": "dystrophy",
+    "pos": "noun",
+    "meaning_ko": "이영양증(異營養症), 근육 위축증",
+    "example_en": "Muscular dystrophy gradually weakens the patient's skeletal muscles.",
+    "cefr": "C2",
+    "v_level": 11,
+    "rank": 12500,
+    "need": [
+      "collocations"
+    ]
+  },
+  {
+    "word": "emigre",
+    "pos": "noun",
+    "meaning_ko": "망명자, (정치적) 이주민",
+    "example_en": "He was a Russian emigre who fled the revolution and settled in Paris.",
+    "cefr": "C1",
+    "v_level": 9,
+    "rank": 12500,
+    "need": [
+      "collocations"
+    ]
+  },
+  {
+    "word": "holograph",
+    "pos": "noun",
+    "meaning_ko": "자필 문서; 홀로그램(영상)",
+    "example_en": "The lawyer authenticated the deceased's holograph will.",
+    "cefr": "C2",
+    "v_level": 11,
+    "rank": 12500,
+    "need": [
+      "collocations"
+    ]
+  },
+  {
+    "word": "monotone",
+    "pos": "noun",
+    "meaning_ko": "단조로운 음조, 한 음높이로만 이어지는 말투",
+    "example_en": "He delivered the entire speech in a dull monotone.",
+    "cefr": "C1",
+    "v_level": 9,
+    "rank": 12500,
+    "need": [
+      "collocations"
+    ]
+  },
+  {
+    "word": "polyphony",
+    "pos": "noun",
+    "meaning_ko": "다성음악, 폴리포니",
+    "example_en": "Renaissance composers mastered the art of polyphony.",
+    "cefr": "C2",
+    "v_level": 11,
+    "rank": 12500,
+    "need": [
+      "collocations"
+    ]
+  },
+  {
+    "word": "poop",
+    "pos": "noun",
+    "meaning_ko": "똥, 응가",
+    "example_en": "The dog left a mess on the lawn and the owner scooped up the poop.",
+    "cefr": "C2",
+    "v_level": 11,
+    "rank": 12500,
+    "need": [
+      "collocations"
+    ]
+  },
+  {
+    "word": "protozoan",
+    "pos": "noun",
+    "meaning_ko": "원생동물",
+    "example_en": "Amoebas are a common type of protozoan.",
+    "cefr": "C2",
+    "v_level": 11,
+    "rank": 12500,
+    "need": [
+      "collocations"
+    ]
+  },
+  {
+    "word": "retroactive",
+    "pos": "adjective",
+    "meaning_ko": "소급 적용되는",
+    "example_en": "The pay raise is retroactive to January.",
+    "cefr": "C1",
+    "v_level": 9,
+    "rank": 12500,
+    "need": [
+      "collocations"
+    ]
+  },
+  {
+    "word": "alsatian",
+    "pos": "noun",
+    "meaning_ko": "셰퍼드 종, 알자스 견",
+    "example_en": "Their alsatian guards the farmhouse at night.",
+    "cefr": "C1",
+    "v_level": 9,
+    "rank": 13500,
+    "need": [
+      "collocations"
+    ]
+  },
+  {
+    "word": "apotheosis",
+    "pos": "noun",
+    "meaning_ko": "신격화 — 인간을 신의 지위에 올리는 일",
+    "example_en": "The novel is regarded as the apotheosis of modernist fiction.",
+    "cefr": "C2",
+    "v_level": 11,
+    "rank": 13500,
+    "need": [
+      "collocations"
+    ]
+  },
+  {
+    "word": "neophyte",
+    "pos": "noun",
+    "meaning_ko": "초심자, 신참",
+    "example_en": "As a neophyte to programming, she struggled with basic syntax.",
+    "cefr": "C1",
+    "v_level": 9,
+    "rank": 13500,
+    "need": [
+      "collocations"
+    ]
+  },
+  {
+    "word": "neoplasm",
+    "pos": "noun",
+    "meaning_ko": "신생물, 종양",
+    "example_en": "The biopsy revealed a benign neoplasm in the patient's liver.",
+    "cefr": "C2",
+    "v_level": 11,
+    "rank": 13500,
+    "need": [
+      "collocations"
+    ]
+  },
+  {
+    "word": "periodontal",
+    "pos": "adjective",
+    "meaning_ko": "치주(齒周)의",
+    "example_en": "Regular brushing helps prevent periodontal disease.",
+    "cefr": "C1",
+    "v_level": 9,
+    "rank": 13500,
+    "need": [
+      "collocations"
+    ]
+  },
+  {
+    "word": "philander",
+    "pos": "verb",
+    "meaning_ko": "바람피우다",
+    "example_en": "He philandered openly throughout the marriage, devastating his wife.",
+    "cefr": "C2",
+    "v_level": 11,
+    "rank": 13500,
+    "need": [
+      "collocations"
+    ]
+  },
+  {
+    "word": "collocate",
+    "pos": "verb",
+    "meaning_ko": "(단어가) 자연스럽게 함께 쓰이다; 연어",
+    "example_en": "The verb \"commit\" often collocates with \"crime\" or \"suicide\".",
+    "cefr": "C1",
+    "v_level": 9,
+    "rank": 14500,
+    "need": [
+      "collocations"
+    ]
+  },
+  {
+    "word": "diachronic",
+    "pos": "adjective",
+    "meaning_ko": "통시적, 역사적 변화에 관한",
+    "example_en": "Diachronic linguistics examines how languages change across centuries.",
+    "cefr": "C2",
+    "v_level": 11,
+    "rank": 14500,
+    "need": [
+      "collocations"
+    ]
+  },
+  {
+    "word": "multifarious",
+    "pos": "adjective",
+    "meaning_ko": "여러 가지의, 다양한",
+    "example_en": "The CEO juggles the multifarious demands of running a global corporation.",
+    "cefr": "C2",
+    "v_level": 11,
+    "rank": 14500,
+    "need": [
+      "collocations"
+    ]
+  },
+  {
+    "word": "pantheist",
+    "pos": "noun",
+    "meaning_ko": "범신론자",
+    "example_en": "As a pantheist, he saw God in every part of nature.",
+    "cefr": "C2",
+    "v_level": 11,
+    "rank": 14500,
+    "need": [
+      "collocations"
+    ]
+  },
+  {
+    "word": "verity",
+    "pos": "noun",
+    "meaning_ko": "진리, 진실성",
+    "example_en": "Philosophers have long debated the eternal verities of human existence.",
+    "cefr": "C1",
+    "v_level": 9,
+    "rank": 14500,
+    "need": [
+      "collocations"
+    ]
+  },
+  {
+    "word": "contrapuntal",
+    "pos": "adjective",
+    "meaning_ko": "(음악) 대위법의",
+    "example_en": "Bach's fugues are admired for their intricate contrapuntal writing.",
+    "cefr": "C2",
+    "v_level": 11,
+    "rank": 15500,
+    "need": [
+      "collocations"
+    ]
+  },
+  {
+    "word": "polychrome",
+    "pos": "adjective",
+    "meaning_ko": "다색의 — 여러 가지 색으로 칠해지거나 장식된",
+    "example_en": "The medieval church contained beautifully preserved polychrome statues.",
+    "cefr": "C2",
+    "v_level": 11,
+    "rank": 15500,
+    "need": [
+      "collocations"
+    ]
+  },
+  {
+    "word": "transvestite",
+    "pos": "noun",
+    "meaning_ko": "이성 복장 착용자",
+    "example_en": "The character in the play is a flamboyant transvestite.",
+    "cefr": "C2",
+    "v_level": 10,
+    "rank": 15564,
+    "need": [
+      "collocations"
+    ]
+  },
+  {
+    "word": "anglophile",
+    "pos": "noun",
+    "meaning_ko": "영국과 영국 문화·사람을 좋아하고 동경하는 사람",
+    "example_en": "As a lifelong anglophile, she travels to London at least once a year.",
+    "cefr": "C1",
+    "v_level": 11,
+    "rank": 16500,
+    "need": [
+      "collocations"
+    ]
+  },
+  {
+    "word": "chromatin",
+    "pos": "noun",
+    "meaning_ko": "염색질",
+    "example_en": "During mitosis the chromatin condenses into visible chromosomes.",
+    "cefr": "C2",
+    "v_level": 11,
+    "rank": 16500,
+    "need": [
+      "collocations"
+    ]
+  },
+  {
+    "word": "orthopedic",
+    "pos": "adjective",
+    "meaning_ko": "정형외과의",
+    "example_en": "He saw an orthopedic surgeon about his knee injury.",
+    "cefr": "C1",
+    "v_level": 11,
+    "rank": 16500,
+    "need": [
+      "collocations"
+    ]
+  },
+  {
+    "word": "polyglot",
+    "pos": "noun",
+    "meaning_ko": "여러 언어를 구사하는 사람",
+    "example_en": "As a true polyglot, she spoke seven languages fluently.",
+    "cefr": "C1",
+    "v_level": 11,
+    "rank": 16500,
+    "need": [
+      "collocations"
+    ]
+  },
+  {
+    "word": "anthropoid",
+    "pos": "adjective",
+    "meaning_ko": "사람을 닮은, 인간의 특징을 지닌",
+    "example_en": "Chimpanzees and gorillas are the closest anthropoid relatives of humans.",
+    "cefr": "C2",
+    "v_level": 11,
+    "rank": 17500,
+    "need": [
+      "collocations"
+    ]
+  },
+  {
+    "word": "antonym",
+    "pos": "noun",
+    "meaning_ko": "반의어, 반대말",
+    "example_en": "\"Generous\" and \"stingy\" are antonyms.",
+    "cefr": "B1",
+    "v_level": 11,
+    "rank": 17500,
+    "need": [
+      "collocations"
+    ]
+  },
+  {
+    "word": "hydroplane",
+    "pos": "noun",
+    "meaning_ko": "수상비행기; 수상 활주정",
+    "example_en": "The car began to hydroplane on the flooded motorway.",
+    "cefr": "C1",
+    "v_level": 11,
+    "rank": 17500,
+    "need": [
+      "collocations"
+    ]
+  },
+  {
+    "word": "hydrotherapy",
+    "pos": "noun",
+    "meaning_ko": "수치료법, 물 치료",
+    "example_en": "After her surgery, she attended hydrotherapy sessions to regain mobility.",
+    "cefr": "C1",
+    "v_level": 11,
+    "rank": 17500,
+    "need": [
+      "collocations"
+    ]
+  },
+  {
+    "word": "podiatry",
+    "pos": "noun",
+    "meaning_ko": "발 의학, 족부 의학",
+    "example_en": "She studied podiatry to help patients with chronic foot pain.",
+    "cefr": "C2",
+    "v_level": 11,
+    "rank": 17500,
+    "need": [
+      "collocations"
+    ]
+  },
+  {
+    "word": "spermatozoon",
+    "pos": "noun",
+    "meaning_ko": "정자(精子) — 단수형; 복수형은 spermatozoa",
+    "example_en": "Each spermatozoon carries half of the genetic material needed for fertilization.",
+    "cefr": "C2",
+    "v_level": 11,
+    "rank": 17500,
+    "need": [
+      "collocations"
+    ]
+  },
+  {
+    "word": "antedate",
+    "pos": "verb",
+    "meaning_ko": "~보다 시기적으로 앞서다; (날짜를) 실제보다 앞으로 적다",
+    "example_en": "These cave paintings antedate the pyramids by several thousand years.",
+    "cefr": "C1",
+    "v_level": 11,
+    "rank": 18500,
+    "need": [
+      "collocations"
+    ]
+  },
+  {
+    "word": "demotic",
+    "pos": "adjective",
+    "meaning_ko": "민중의, 서민의; (그리스어) 구어체의; (고대 이집트) 민용 문자의",
+    "example_en": "The novelist's demotic style brought literature closer to ordinary readers.",
+    "cefr": "C2",
+    "v_level": 11,
+    "rank": 18500,
+    "need": [
+      "collocations"
+    ]
+  },
+  {
+    "word": "retrogress",
+    "pos": "verb",
+    "meaning_ko": "이전의 낮은 단계로 되돌아가다, 퇴보하다",
+    "example_en": "Without proper rehabilitation, patients may retrogress to their earlier condition.",
+    "cefr": "C2",
+    "v_level": 11,
+    "rank": 18500,
+    "need": [
+      "collocations"
+    ]
+  },
+  {
+    "word": "extralegal",
+    "pos": "adjective",
+    "meaning_ko": "법 외의, 초법적인",
+    "example_en": "The regime was accused of carrying out extralegal executions.",
+    "cefr": "C1",
+    "v_level": 11,
+    "rank": 19500,
+    "need": [
+      "collocations"
+    ]
+  },
+  {
+    "word": "hypoglycemia",
+    "pos": "noun",
+    "meaning_ko": "저혈당 (혈당이 비정상적으로 낮은 상태)",
+    "example_en": "The diabetic patient experienced hypoglycemia after skipping breakfast.",
+    "cefr": "C1",
+    "v_level": 11,
+    "rank": 19500,
+    "need": [
+      "collocations"
+    ]
+  },
+  {
+    "word": "necrophilia",
+    "pos": "noun",
+    "meaning_ko": "시체 애호증 — 시체에 대한 병적인 성적 이끌림",
+    "example_en": "Necrophilia is classified as a paraphilic disorder in clinical psychology.",
+    "cefr": "C2",
+    "v_level": 11,
+    "rank": 19500,
+    "need": [
+      "collocations"
+    ]
+  },
+  {
+    "word": "palmistry",
+    "pos": "noun",
+    "meaning_ko": "손금 보기, 수상학",
+    "example_en": "She learned palmistry from an old book of fortune telling.",
+    "cefr": "C2",
+    "v_level": 11,
+    "rank": 19500,
+    "need": [
+      "collocations"
+    ]
+  },
+  {
+    "word": "telekinesis",
+    "pos": "noun",
+    "meaning_ko": "염력(마음만으로 물체를 움직이는 초능력)",
+    "example_en": "In the film, the protagonist discovers she has the power of telekinesis.",
+    "cefr": "C1",
+    "v_level": 11,
+    "rank": 19500,
+    "need": [
+      "collocations"
+    ]
+  },
+  {
+    "word": "ataxia",
+    "pos": "noun",
+    "meaning_ko": "운동 실조(근육 운동의 협응이 어려운 신경학적 증상)",
+    "example_en": "The patient developed cerebellar ataxia after the stroke.",
+    "cefr": "C2",
+    "v_level": 11,
+    "rank": 20500,
+    "need": [
+      "collocations"
+    ]
+  },
+  {
+    "word": "endoderm",
+    "pos": "noun",
+    "meaning_ko": "내배엽",
+    "example_en": "The lining of the digestive tract develops from the endoderm.",
+    "cefr": "C2",
+    "v_level": 11,
+    "rank": 20500,
+    "need": [
+      "collocations"
+    ]
+  },
+  {
+    "word": "voracity",
+    "pos": "noun",
+    "meaning_ko": "탐욕스러움, 게걸스러움",
+    "example_en": "She read with a voracity that astonished her teachers.",
+    "cefr": "C2",
+    "v_level": 11,
+    "rank": 20500,
+    "need": [
+      "collocations"
+    ]
+  },
+  {
+    "word": "hyperthermia",
+    "pos": "noun",
+    "meaning_ko": "고체온증",
+    "example_en": "Marathon runners must guard against hyperthermia in hot weather.",
+    "cefr": "C1",
+    "v_level": 11,
+    "rank": 21500,
+    "need": [
+      "collocations"
+    ]
+  },
+  {
+    "word": "hypercritical",
+    "pos": "adjective",
+    "meaning_ko": "지나치게 비판적인, 흠잡기 좋아하는",
+    "example_en": "Her hypercritical comments discouraged the young writer from submitting any more drafts.",
+    "cefr": "C2",
+    "v_level": 11,
+    "rank": 22500,
+    "need": [
+      "collocations"
+    ]
+  },
+  {
+    "word": "voluptuary",
+    "pos": "noun",
+    "meaning_ko": "육감적 쾌락에 빠진 사람, 향락주의자",
+    "example_en": "The aging voluptuary spent his fortune on lavish banquets.",
+    "cefr": "C2",
+    "v_level": 11,
+    "rank": 22500,
+    "need": [
+      "collocations"
+    ]
+  },
+  {
+    "word": "bowfin",
+    "pos": "noun",
+    "meaning_ko": "보우핀",
+    "example_en": "The angler landed a large bowfin from the lake.",
+    "cefr": "C2",
+    "v_level": 11,
+    "rank": 24500,
+    "need": [
+      "collocations"
+    ]
+  },
+  {
+    "word": "cockchafer",
+    "pos": "noun",
+    "meaning_ko": "풍뎅이",
+    "example_en": "A cockchafer buzzed against the lamp on the summer evening.",
+    "cefr": "C2",
+    "v_level": 11,
+    "rank": 24500,
+    "need": [
+      "collocations"
+    ]
+  },
+  {
+    "word": "toponym",
+    "pos": "noun",
+    "meaning_ko": "지명 — 특정 장소를 가리키는 고유 이름",
+    "example_en": "Many English toponyms preserve traces of Old Norse settlement.",
+    "cefr": "C1",
+    "v_level": 11,
+    "rank": 24500,
+    "need": [
+      "collocations"
+    ]
+  },
+  {
+    "word": "cybernaut",
+    "pos": "noun",
+    "meaning_ko": "사이버노트, 인터넷 사용자",
+    "example_en": "The curious cybernaut explored every corner of the web.",
+    "cefr": "C2",
+    "v_level": 11,
+    "rank": 25500,
+    "need": [
+      "collocations"
+    ]
+  },
+  {
+    "word": "advantageously",
+    "pos": "adverb",
+    "meaning_ko": "유리하게",
+    "example_en": "The little shop is advantageously placed right beside the station.",
+    "cefr": "C1",
+    "v_level": 7,
+    "rank": null,
+    "need": [
+      "ipa"
+    ]
+  },
+  {
+    "word": "after-sales service",
+    "pos": "noun",
+    "meaning_ko": "애프터서비스",
+    "example_en": "The shop is known for good after-sales service if anything breaks.",
+    "cefr": "C1",
+    "v_level": 9,
+    "rank": null,
+    "need": [
+      "ipa"
+    ]
+  },
+  {
+    "word": "agm",
+    "pos": "noun",
+    "meaning_ko": "연례 총회",
+    "example_en": "Shareholders voted on the plan at the annual agm.",
+    "cefr": "C2",
+    "v_level": 11,
+    "rank": null,
+    "need": [
+      "ipa"
+    ]
+  },
+  {
+    "word": "alpr",
+    "pos": "noun",
+    "meaning_ko": "자동 번호판 인식",
+    "example_en": "The car park uses alpr to read number plates.",
+    "cefr": "C2",
+    "v_level": 11,
+    "rank": null,
+    "need": [
+      "ipa"
+    ]
+  },
+  {
+    "word": "american sign language",
+    "pos": "noun",
+    "meaning_ko": "미국 수화",
+    "example_en": "She is learning american sign language so she can talk with her cousin.",
+    "cefr": "B2",
+    "v_level": 8,
+    "rank": null,
+    "need": [
+      "ipa"
+    ]
+  },
+  {
+    "word": "antarctica",
+    "pos": "noun",
+    "meaning_ko": "남극",
+    "example_en": "Scientists travel to Antarctica to study the ice.",
+    "cefr": "B1",
+    "v_level": 7,
+    "rank": null,
+    "need": [
+      "collocations"
+    ]
+  }
+]

@@ -1,0 +1,962 @@
+[
+  {
+    "word": "pandemonium",
+    "pos": "noun",
+    "meaning_ko": "대혼란, 야단법석",
+    "example_en": "Pandemonium broke out when the fire alarm went off.",
+    "cefr": "C1",
+    "v_level": 9,
+    "rank": 12500,
+    "need": [
+      "korean_learner_note"
+    ]
+  },
+  {
+    "word": "chrome",
+    "pos": "noun",
+    "meaning_ko": "크롬, 크롬 도금",
+    "example_en": "The motorcycle gleamed with polished chrome and black paint.",
+    "cefr": "C2",
+    "v_level": 9,
+    "rank": 12517,
+    "need": [
+      "korean_learner_note"
+    ]
+  },
+  {
+    "word": "psychoanalysis",
+    "pos": "noun",
+    "meaning_ko": "정신분석",
+    "example_en": "He underwent psychoanalysis for several years to understand his anxieties.",
+    "cefr": "C1",
+    "v_level": 9,
+    "rank": 12528,
+    "need": [
+      "korean_learner_note"
+    ]
+  },
+  {
+    "word": "sphincter",
+    "pos": "noun",
+    "meaning_ko": "괄약근",
+    "example_en": "The doctor explained that the sphincter controls the opening of the stomach.",
+    "cefr": "C2",
+    "v_level": 9,
+    "rank": 12543,
+    "need": [
+      "korean_learner_note"
+    ]
+  },
+  {
+    "word": "extradite",
+    "pos": "verb",
+    "meaning_ko": "범죄인을 인도하다, 송환하다",
+    "example_en": "The government agreed to extradite the suspect to face trial abroad.",
+    "cefr": "C2",
+    "v_level": 9,
+    "rank": 12563,
+    "need": [
+      "korean_learner_note"
+    ]
+  },
+  {
+    "word": "fillet",
+    "pos": "noun",
+    "meaning_ko": "필레, 저민 고기·생선 살",
+    "example_en": "The chef carefully prepared a fillet of salmon for the evening special.",
+    "cefr": "C2",
+    "v_level": 9,
+    "rank": 12563,
+    "need": [
+      "korean_learner_note"
+    ]
+  },
+  {
+    "word": "mayonnaise",
+    "pos": "noun",
+    "meaning_ko": "마요네즈",
+    "example_en": "She spread a thin layer of mayonnaise on both slices of bread.",
+    "cefr": "C1",
+    "v_level": 8,
+    "rank": 12563,
+    "need": [
+      "korean_learner_note"
+    ]
+  },
+  {
+    "word": "celery",
+    "pos": "noun",
+    "meaning_ko": "셀러리",
+    "example_en": "He chopped the celery into thin slices and added it to the soup.",
+    "cefr": "C1",
+    "v_level": 8,
+    "rank": 12583,
+    "need": [
+      "korean_learner_note"
+    ]
+  },
+  {
+    "word": "aerosol",
+    "pos": "noun",
+    "meaning_ko": "(과학) 에어로졸, 기체에 떠 있는 미세 입자·액적",
+    "example_en": "She sprayed the room with an aerosol to freshen the stale air.",
+    "cefr": "C2",
+    "v_level": 7,
+    "rank": 12605,
+    "need": [
+      "korean_learner_note"
+    ]
+  },
+  {
+    "word": "incarceration",
+    "pos": "noun",
+    "meaning_ko": "수감, 투옥 (격식)",
+    "example_en": "He faced years of incarceration if found guilty of the charges.",
+    "cefr": "C2",
+    "v_level": 9,
+    "rank": 12605,
+    "need": [
+      "korean_learner_note"
+    ]
+  },
+  {
+    "word": "cervix",
+    "pos": "noun",
+    "meaning_ko": "자궁경부, 경부",
+    "example_en": "Regular screening can detect early changes in the cells of the cervix.",
+    "cefr": "C2",
+    "v_level": 9,
+    "rank": 12658,
+    "need": [
+      "korean_learner_note"
+    ]
+  },
+  {
+    "word": "rook",
+    "pos": "noun",
+    "meaning_ko": "떼까마귀 (떼지어 사는 검은 큰 까마귀)",
+    "example_en": "A noisy rook landed on the fence post and surveyed the open field.",
+    "cefr": "C2",
+    "v_level": 9,
+    "rank": 12658,
+    "need": [
+      "korean_learner_note"
+    ]
+  },
+  {
+    "word": "binomial",
+    "pos": "noun",
+    "meaning_ko": "(수학) 이항식",
+    "example_en": "Students learned to expand the binomial using a simple algebraic formula.",
+    "cefr": "C2",
+    "v_level": 9,
+    "rank": 12672,
+    "need": [
+      "korean_learner_note"
+    ]
+  },
+  {
+    "word": "centenary",
+    "pos": "noun",
+    "meaning_ko": "100주년",
+    "example_en": "The town celebrated the centenary of its founding with a grand parade.",
+    "cefr": "C2",
+    "v_level": 9,
+    "rank": 12672,
+    "need": [
+      "korean_learner_note"
+    ]
+  },
+  {
+    "word": "quark",
+    "pos": "noun",
+    "meaning_ko": "쿼크, 쿠바르크",
+    "example_en": "Protons are made up of three quarks bound together.",
+    "cefr": "C2",
+    "v_level": 9,
+    "rank": 12705,
+    "need": [
+      "korean_learner_note"
+    ]
+  },
+  {
+    "word": "canister",
+    "pos": "noun",
+    "meaning_ko": "통, 캐니스터",
+    "example_en": "She kept the flour in a metal canister on the shelf.",
+    "cefr": "C2",
+    "v_level": 9,
+    "rank": 12724,
+    "need": [
+      "korean_learner_note"
+    ]
+  },
+  {
+    "word": "neoclassical",
+    "pos": "adjective",
+    "meaning_ko": "(예술·건축) 신고전주의의",
+    "example_en": "The museum is housed in a grand neoclassical building.",
+    "cefr": "C2",
+    "v_level": 9,
+    "rank": 12731,
+    "need": [
+      "korean_learner_note"
+    ]
+  },
+  {
+    "word": "tote",
+    "pos": "noun",
+    "meaning_ko": "손잡이가 두 개 달린 큼직한 가방(토트백)",
+    "example_en": "She carried her books in a large canvas tote.",
+    "cefr": "C2",
+    "v_level": 9,
+    "rank": 12731,
+    "need": [
+      "korean_learner_note"
+    ]
+  },
+  {
+    "word": "upshot",
+    "pos": "noun",
+    "meaning_ko": "결말, 결국 일어나는 일",
+    "example_en": "The upshot of the meeting was that the project would be delayed.",
+    "cefr": "C2",
+    "v_level": 9,
+    "rank": 12745,
+    "need": [
+      "korean_learner_note"
+    ]
+  },
+  {
+    "word": "conical",
+    "pos": "adjective",
+    "meaning_ko": "원뿔 모양의",
+    "example_en": "The tent had a conical shape with a single pole in the center.",
+    "cefr": "C2",
+    "v_level": 9,
+    "rank": 12866,
+    "need": [
+      "korean_learner_note"
+    ]
+  },
+  {
+    "word": "czar",
+    "pos": "noun",
+    "meaning_ko": "차르; 책임자, 총괄 담당자",
+    "example_en": "The president appointed a new drug czar to oversee national policy.",
+    "cefr": "C2",
+    "v_level": 9,
+    "rank": 12888,
+    "need": [
+      "korean_learner_note"
+    ]
+  },
+  {
+    "word": "mucus",
+    "pos": "noun",
+    "meaning_ko": "점액, 콧물",
+    "example_en": "A cold often produces excess mucus in the nose and throat.",
+    "cefr": "C2",
+    "v_level": 9,
+    "rank": 12888,
+    "need": [
+      "korean_learner_note"
+    ]
+  },
+  {
+    "word": "albatross",
+    "pos": "noun",
+    "meaning_ko": "신천옹, 알바트로스",
+    "example_en": "A huge albatross glided over the waves without flapping its wings.",
+    "cefr": "C2",
+    "v_level": 9,
+    "rank": 12918,
+    "need": [
+      "korean_learner_note"
+    ]
+  },
+  {
+    "word": "paramedic",
+    "pos": "noun",
+    "meaning_ko": "응급 의료원",
+    "example_en": "A paramedic gave first aid to the injured driver at the scene.",
+    "cefr": "B2",
+    "v_level": 8,
+    "rank": 12918,
+    "need": [
+      "korean_learner_note"
+    ]
+  },
+  {
+    "word": "asphalt",
+    "pos": "noun",
+    "meaning_ko": "아스팔트",
+    "example_en": "Workers laid fresh asphalt across the newly widened road.",
+    "cefr": "C2",
+    "v_level": 9,
+    "rank": 12954,
+    "need": [
+      "korean_learner_note"
+    ]
+  },
+  {
+    "word": "bogey",
+    "pos": "noun",
+    "meaning_ko": "골칫거리, 무서운 존재",
+    "example_en": "He finished the round with three bogeys and one birdie.",
+    "cefr": "C2",
+    "v_level": 9,
+    "rank": 12954,
+    "need": [
+      "korean_learner_note"
+    ]
+  },
+  {
+    "word": "foreclose",
+    "pos": "verb",
+    "meaning_ko": "(담보권을 행사해) 압류하다, 저당물을 회수하다",
+    "example_en": "The bank threatened to foreclose on their home if they missed another payment.",
+    "cefr": "C2",
+    "v_level": 9,
+    "rank": 12954,
+    "need": [
+      "korean_learner_note"
+    ]
+  },
+  {
+    "word": "squid",
+    "pos": "noun",
+    "meaning_ko": "오징어",
+    "example_en": "Fried squid is a popular dish in many Mediterranean restaurants.",
+    "cefr": "C1",
+    "v_level": 9,
+    "rank": 12954,
+    "need": [
+      "korean_learner_note"
+    ]
+  },
+  {
+    "word": "recuperate",
+    "pos": "verb",
+    "meaning_ko": "(병·피로에서) 회복하다, 요양하다",
+    "example_en": "She spent two weeks at the coast to recuperate after her surgery.",
+    "cefr": "C2",
+    "v_level": 9,
+    "rank": 12968,
+    "need": [
+      "korean_learner_note"
+    ]
+  },
+  {
+    "word": "skewer",
+    "pos": "noun",
+    "meaning_ko": "(고기 등을 꿰는) 꼬챙이, 꼬치",
+    "example_en": "Thread the chicken and peppers onto a wooden skewer before grilling.",
+    "cefr": "C2",
+    "v_level": 9,
+    "rank": 12979,
+    "need": [
+      "korean_learner_note"
+    ]
+  },
+  {
+    "word": "proviso",
+    "pos": "noun",
+    "meaning_ko": "단서, 조건",
+    "example_en": "She agreed to the deal with the proviso that the deadline be extended.",
+    "cefr": "C2",
+    "v_level": 9,
+    "rank": 13023,
+    "need": [
+      "korean_learner_note"
+    ]
+  },
+  {
+    "word": "femur",
+    "pos": "noun",
+    "meaning_ko": "대퇴골, 넙다리뼈",
+    "example_en": "She fractured her femur in a skiing accident.",
+    "cefr": "C2",
+    "v_level": 9,
+    "rank": 13032,
+    "need": [
+      "korean_learner_note"
+    ]
+  },
+  {
+    "word": "eviction",
+    "pos": "noun",
+    "meaning_ko": "퇴거, 강제 퇴거",
+    "example_en": "The family faced eviction after failing to pay rent for three months.",
+    "cefr": "C2",
+    "v_level": 9,
+    "rank": 13087,
+    "need": [
+      "korean_learner_note"
+    ]
+  },
+  {
+    "word": "truffle",
+    "pos": "noun",
+    "meaning_ko": "트러플, 송로버섯",
+    "example_en": "The chef shaved a fresh truffle over the pasta at the table.",
+    "cefr": "C2",
+    "v_level": 9,
+    "rank": 13087,
+    "need": [
+      "korean_learner_note"
+    ]
+  },
+  {
+    "word": "bream",
+    "pos": "noun",
+    "meaning_ko": "도미",
+    "example_en": "He caught a large bream in the river that morning.",
+    "cefr": "C2",
+    "v_level": 9,
+    "rank": 13106,
+    "need": [
+      "korean_learner_note"
+    ]
+  },
+  {
+    "word": "wart",
+    "pos": "noun",
+    "meaning_ko": "(피부의) 사마귀",
+    "example_en": "The doctor froze the wart on his thumb to remove it.",
+    "cefr": "C2",
+    "v_level": 8,
+    "rank": 13121,
+    "need": [
+      "korean_learner_note"
+    ]
+  },
+  {
+    "word": "hulk",
+    "pos": "noun",
+    "meaning_ko": "폐선, 낡고 거대한 선체",
+    "example_en": "The rusting hulk of an old freighter lay abandoned in the harbor.",
+    "cefr": "C2",
+    "v_level": 9,
+    "rank": 13138,
+    "need": [
+      "korean_learner_note"
+    ]
+  },
+  {
+    "word": "ping",
+    "pos": "verb",
+    "meaning_ko": "띵 하고 울리다; (인터넷) 핑을 보내다",
+    "example_en": "My phone pinged whenever a new message arrived during the meeting.",
+    "cefr": "C2",
+    "v_level": 9,
+    "rank": 13138,
+    "need": [
+      "korean_learner_note"
+    ]
+  },
+  {
+    "word": "basil",
+    "pos": "noun",
+    "meaning_ko": "바질",
+    "example_en": "She sprinkled fresh basil leaves over the tomato salad.",
+    "cefr": "C1",
+    "v_level": 8,
+    "rank": 13167,
+    "need": [
+      "korean_learner_note"
+    ]
+  },
+  {
+    "word": "conifer",
+    "pos": "noun",
+    "meaning_ko": "침엽수",
+    "example_en": "The forest was dominated by tall conifers with dark green needles.",
+    "cefr": "C2",
+    "v_level": 9,
+    "rank": 13167,
+    "need": [
+      "korean_learner_note"
+    ]
+  },
+  {
+    "word": "armpit",
+    "pos": "noun",
+    "meaning_ko": "겨드랑이",
+    "example_en": "He applied deodorant to each armpit before getting dressed.",
+    "cefr": "C2",
+    "v_level": 7,
+    "rank": 13190,
+    "need": [
+      "korean_learner_note"
+    ]
+  },
+  {
+    "word": "camaraderie",
+    "pos": "noun",
+    "meaning_ko": "동지애",
+    "example_en": "There was a strong sense of camaraderie among the team members.",
+    "cefr": "C2",
+    "v_level": 9,
+    "rank": 13224,
+    "need": [
+      "korean_learner_note"
+    ]
+  },
+  {
+    "word": "floodlight",
+    "pos": "noun",
+    "meaning_ko": "투광 조명, 투광등",
+    "example_en": "A bright floodlight illuminated the entire stadium during the night match.",
+    "cefr": "C1",
+    "v_level": 8,
+    "rank": 13224,
+    "need": [
+      "korean_learner_note"
+    ]
+  },
+  {
+    "word": "zap",
+    "pos": "verb",
+    "meaning_ko": "순식간에 처리하다, 없애 버리다",
+    "example_en": "I'll just zap this soup in the microwave for a minute.",
+    "cefr": "C2",
+    "v_level": 9,
+    "rank": 13233,
+    "need": [
+      "korean_learner_note"
+    ]
+  },
+  {
+    "word": "cobalt",
+    "pos": "noun",
+    "meaning_ko": "코발트",
+    "example_en": "The artist painted the sky in a striking shade of cobalt.",
+    "cefr": "C2",
+    "v_level": 9,
+    "rank": 13264,
+    "need": [
+      "korean_learner_note"
+    ]
+  },
+  {
+    "word": "healer",
+    "pos": "noun",
+    "meaning_ko": "치료사",
+    "example_en": "In the village, she was respected as a traditional healer.",
+    "cefr": "C1",
+    "v_level": 9,
+    "rank": 13264,
+    "need": [
+      "korean_learner_note"
+    ]
+  },
+  {
+    "word": "monochrome",
+    "pos": "noun",
+    "meaning_ko": "흑백, 단색",
+    "example_en": "The photographer preferred monochrome to capture stark emotions.",
+    "cefr": "C2",
+    "v_level": 9,
+    "rank": 13264,
+    "need": [
+      "korean_learner_note"
+    ]
+  },
+  {
+    "word": "virtuoso",
+    "pos": "noun",
+    "meaning_ko": "(예술·기예의) 거장, 명연주자",
+    "example_en": "She is a virtuoso on the violin, admired around the world.",
+    "cefr": "C2",
+    "v_level": 9,
+    "rank": 13264,
+    "need": [
+      "korean_learner_note"
+    ]
+  },
+  {
+    "word": "wheelbarrow",
+    "pos": "noun",
+    "meaning_ko": "외바퀴 손수레",
+    "example_en": "He loaded the wheelbarrow with bricks and pushed it to the garden.",
+    "cefr": "C2",
+    "v_level": 9,
+    "rank": 13264,
+    "need": [
+      "korean_learner_note"
+    ]
+  },
+  {
+    "word": "scallop",
+    "pos": "noun",
+    "meaning_ko": "가리비(조개)",
+    "example_en": "We ordered grilled scallop with butter and lemon.",
+    "cefr": "C2",
+    "v_level": 9,
+    "rank": 13294,
+    "need": [
+      "korean_learner_note"
+    ]
+  },
+  {
+    "word": "getaway",
+    "pos": "noun",
+    "meaning_ko": "(범죄 후의) 도주, 도피",
+    "example_en": "The robbers made a quick getaway in a stolen car.",
+    "cefr": "B2",
+    "v_level": 7,
+    "rank": 13341,
+    "need": [
+      "korean_learner_note"
+    ]
+  },
+  {
+    "word": "swab",
+    "pos": "noun",
+    "meaning_ko": "면봉, 소독솜",
+    "example_en": "The nurse used a swab to clean the wound.",
+    "cefr": "C2",
+    "v_level": 9,
+    "rank": 13341,
+    "need": [
+      "korean_learner_note"
+    ]
+  },
+  {
+    "word": "lenient",
+    "pos": "adjective",
+    "meaning_ko": "관대한",
+    "example_en": "The judge was lenient with first-time offenders.",
+    "cefr": "C1",
+    "v_level": 8,
+    "rank": 13370,
+    "need": [
+      "korean_learner_note"
+    ]
+  },
+  {
+    "word": "clipper",
+    "pos": "noun",
+    "meaning_ko": "쾌속 범선",
+    "example_en": "The old clipper raced across the Atlantic in record time.",
+    "cefr": "C2",
+    "v_level": 9,
+    "rank": 13405,
+    "need": [
+      "korean_learner_note"
+    ]
+  },
+  {
+    "word": "amnesia",
+    "pos": "noun",
+    "meaning_ko": "기억상실증",
+    "example_en": "After the accident, she suffered from temporary amnesia and could not recognize her family.",
+    "cefr": "C2",
+    "v_level": 8,
+    "rank": 13427,
+    "need": [
+      "korean_learner_note"
+    ]
+  },
+  {
+    "word": "collegiate",
+    "pos": "adjective",
+    "meaning_ko": "대학의, 대학생의",
+    "example_en": "He played at the collegiate level before being drafted into the professional league.",
+    "cefr": "C2",
+    "v_level": 9,
+    "rank": 13441,
+    "need": [
+      "korean_learner_note"
+    ]
+  },
+  {
+    "word": "termite",
+    "pos": "noun",
+    "meaning_ko": "흰개미",
+    "example_en": "The old wooden house was infested with termite colonies eating through its beams.",
+    "cefr": "C1",
+    "v_level": 9,
+    "rank": 13441,
+    "need": [
+      "korean_learner_note"
+    ]
+  },
+  {
+    "word": "breakout",
+    "pos": "noun",
+    "meaning_ko": "탈출, 탈옥; (질병·분쟁의) 발발",
+    "example_en": "Her breakout performance in the indie film led to several major studio offers.",
+    "cefr": "C2",
+    "v_level": 9,
+    "rank": 13455,
+    "need": [
+      "korean_learner_note"
+    ]
+  },
+  {
+    "word": "eddy",
+    "pos": "noun",
+    "meaning_ko": "소용돌이",
+    "example_en": "A small eddy formed behind the rock where the current curled back on itself.",
+    "cefr": "C2",
+    "v_level": 9,
+    "rank": 13455,
+    "need": [
+      "korean_learner_note"
+    ]
+  },
+  {
+    "word": "ultramarine",
+    "pos": "noun",
+    "meaning_ko": "울트라마린 — 청금석을 갈아 만들던 선명한 청색 안료",
+    "example_en": "The artist mixed ultramarine with white to paint the evening sky.",
+    "cefr": "C1",
+    "v_level": 9,
+    "rank": 13500,
+    "need": [
+      "korean_learner_note"
+    ]
+  },
+  {
+    "word": "ruddy",
+    "pos": "adjective",
+    "meaning_ko": "(얼굴·하늘·불이) 불그스레한, 붉은빛을 띤",
+    "example_en": "His ruddy cheeks suggested he had spent the morning walking in the cold wind.",
+    "cefr": "C2",
+    "v_level": 9,
+    "rank": 13508,
+    "need": [
+      "korean_learner_note"
+    ]
+  },
+  {
+    "word": "springboard",
+    "pos": "noun",
+    "meaning_ko": "(다이빙·체조의) 스프링보드, 도약대",
+    "example_en": "The internship served as a springboard for her successful career in journalism.",
+    "cefr": "C2",
+    "v_level": 9,
+    "rank": 13526,
+    "need": [
+      "korean_learner_note"
+    ]
+  },
+  {
+    "word": "jumbo",
+    "pos": "adjective",
+    "meaning_ko": "초대형의, 아주 큰",
+    "example_en": "They boarded a jumbo bound for New York.",
+    "cefr": "C1",
+    "v_level": 8,
+    "rank": 13570,
+    "need": [
+      "korean_learner_note"
+    ]
+  },
+  {
+    "word": "claret",
+    "pos": "noun",
+    "meaning_ko": "클라레 — 프랑스 보르도산 드라이 레드 와인",
+    "example_en": "He poured a glass of fine claret with the steak.",
+    "cefr": "C2",
+    "v_level": 9,
+    "rank": 13588,
+    "need": [
+      "korean_learner_note"
+    ]
+  },
+  {
+    "word": "microchip",
+    "pos": "noun",
+    "meaning_ko": "마이크로칩, 집적 회로 칩",
+    "example_en": "A tiny microchip controls all the functions of the device.",
+    "cefr": "C1",
+    "v_level": 8,
+    "rank": 13588,
+    "need": [
+      "korean_learner_note"
+    ]
+  },
+  {
+    "word": "battleship",
+    "pos": "noun",
+    "meaning_ko": "전함, 전투함 — 대구경 함포와 두꺼운 장갑을 갖춘 대형 군함",
+    "example_en": "The massive battleship dominated the harbor with its huge guns.",
+    "cefr": "C2",
+    "v_level": 9,
+    "rank": 13624,
+    "need": [
+      "korean_learner_note"
+    ]
+  },
+  {
+    "word": "outboard",
+    "pos": "adjective",
+    "meaning_ko": "(엔진·장비가) 선체 바깥에 장착된 (반대: inboard)",
+    "example_en": "He fitted an outboard motor to the small fishing boat.",
+    "cefr": "C2",
+    "v_level": 9,
+    "rank": 13624,
+    "need": [
+      "korean_learner_note"
+    ]
+  },
+  {
+    "word": "snipe",
+    "pos": "verb",
+    "meaning_ko": "(숨어서) 저격하다",
+    "example_en": "A lone snipe waded through the marsh searching for insects.",
+    "cefr": "C2",
+    "v_level": 9,
+    "rank": 13624,
+    "need": [
+      "korean_learner_note"
+    ]
+  },
+  {
+    "word": "pungent",
+    "pos": "adjective",
+    "meaning_ko": "(냄새가) 코를 찌르는, 톡 쏘는",
+    "example_en": "The pungent smell of garlic filled the kitchen.",
+    "cefr": "C2",
+    "v_level": 9,
+    "rank": 13641,
+    "need": [
+      "korean_learner_note"
+    ]
+  },
+  {
+    "word": "potty",
+    "pos": "noun",
+    "meaning_ko": "유아용 변기",
+    "example_en": "The toddler sat on his little potty for the first time.",
+    "cefr": "C2",
+    "v_level": 9,
+    "rank": 13656,
+    "need": [
+      "korean_learner_note"
+    ]
+  },
+  {
+    "word": "handicraft",
+    "pos": "noun",
+    "meaning_ko": "수공예품, 수공예",
+    "example_en": "The village is famous for traditional handicraft made from local wood.",
+    "cefr": "B2",
+    "v_level": 9,
+    "rank": 13672,
+    "need": [
+      "korean_learner_note"
+    ]
+  },
+  {
+    "word": "feline",
+    "pos": "adjective",
+    "meaning_ko": "고양이의, 고양잇과의",
+    "example_en": "Lions, tigers, and house cats are all members of the feline family.",
+    "cefr": "C2",
+    "v_level": 9,
+    "rank": 13702,
+    "need": [
+      "korean_learner_note"
+    ]
+  },
+  {
+    "word": "navel",
+    "pos": "noun",
+    "meaning_ko": "배꼽 — 탯줄이 떨어진 자리에 남은 배 한가운데의 자국",
+    "example_en": "She wore a short top that revealed her navel.",
+    "cefr": "C2",
+    "v_level": 7,
+    "rank": 13716,
+    "need": [
+      "korean_learner_note"
+    ]
+  },
+  {
+    "word": "sultan",
+    "pos": "noun",
+    "meaning_ko": "술탄",
+    "example_en": "The sultan ruled the kingdom for more than forty years.",
+    "cefr": "C1",
+    "v_level": 9,
+    "rank": 13716,
+    "need": [
+      "korean_learner_note"
+    ]
+  },
+  {
+    "word": "brownie",
+    "pos": "noun",
+    "meaning_ko": "브라우니 — 초콜릿을 넣어 네모지게 구운 진한 케이크",
+    "example_en": "She baked a tray of chocolate brownies for the party.",
+    "cefr": "C2",
+    "v_level": 9,
+    "rank": 13749,
+    "need": [
+      "korean_learner_note"
+    ]
+  },
+  {
+    "word": "stocky",
+    "pos": "adjective",
+    "meaning_ko": "다부진, 땅딸막한",
+    "example_en": "The coach was a short, stocky man with broad shoulders.",
+    "cefr": "C2",
+    "v_level": 9,
+    "rank": 13749,
+    "need": [
+      "korean_learner_note"
+    ]
+  },
+  {
+    "word": "charade",
+    "pos": "noun",
+    "meaning_ko": "허울뿐인 짓",
+    "example_en": "Their happy marriage turned out to be nothing but a charade.",
+    "cefr": "C2",
+    "v_level": 9,
+    "rank": 13766,
+    "need": [
+      "korean_learner_note"
+    ]
+  },
+  {
+    "word": "hyperbole",
+    "pos": "noun",
+    "meaning_ko": "과장법",
+    "example_en": "Saying he ate a mountain of food is obvious hyperbole.",
+    "cefr": "B2",
+    "v_level": 9,
+    "rank": 13766,
+    "need": [
+      "korean_learner_note"
+    ]
+  },
+  {
+    "word": "snout",
+    "pos": "noun",
+    "meaning_ko": "(돼지 등 동물의) 주둥이, 코와 입이 앞으로 튀어나온 부분",
+    "example_en": "The pig pushed its snout into the mud, searching for food.",
+    "cefr": "C2",
+    "v_level": 9,
+    "rank": 13766,
+    "need": [
+      "korean_learner_note"
+    ]
+  },
+  {
+    "word": "aerodynamic",
+    "pos": "adjective",
+    "meaning_ko": "공기역학의",
+    "example_en": "The car's aerodynamic shape helps it cut through the air with less drag.",
+    "cefr": "C2",
+    "v_level": 9,
+    "rank": 13786,
+    "need": [
+      "korean_learner_note"
+    ]
+  }
+]

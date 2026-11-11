@@ -1,0 +1,131 @@
+[
+  {
+    "word": "hookworm",
+    "source": "https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=3434",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "path": [],
+        "from": "갈고리촌충, 십이지장충",
+        "to": "구충, 십이지장충"
+      }
+    ]
+  },
+  {
+    "word": "mayfly",
+    "source": "https://genent.cals.ncsu.edu/insect-identification/order-ephemeroptera/",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "path": [],
+        "from": "하루살이 (실잠자리과)",
+        "to": "하루살이 (하루살이목 곤충)"
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "meaning"
+        ],
+        "from": "하루살이 — 성충으로 하루 정도밖에 살지 못하는 얇은 날개의 작은 곤충",
+        "to": "하루살이 — 유충은 물속에서 살고 성충의 수명이 짧은 하루살이목 곤충"
+      },
+      {
+        "column": "senses",
+        "path": [
+          "0",
+          "sense_ko"
+        ],
+        "from": "하루살이 — 성충으로 하루 정도밖에 살지 못하는 얇은 날개의 작은 곤충",
+        "to": "하루살이 — 유충은 물속에서 살고 성충의 수명이 짧은 하루살이목 곤충"
+      }
+    ]
+  },
+  {
+    "word": "gyroscope",
+    "source": "https://www.analog.com/en/resources/analog-dialogue/articles/imems-angular-rate-sensing-gyroscope.html",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "path": [],
+        "from": "자이로스코프, 회전 의로계",
+        "to": "자이로스코프, 회전의"
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "meaning"
+        ],
+        "from": "자이로스코프 — 빠르게 회전하는 원반의 관성을 이용해 방향·자세를 측정하는 장치 (항공·항법·스마트폰 센서에 사용)",
+        "to": "자이로스코프 — 회전이나 자세 변화를 감지·측정하는 장치로, 항공·항법·스마트폰 등에 쓰인다"
+      },
+      {
+        "column": "senses",
+        "path": [
+          "0",
+          "sense_ko"
+        ],
+        "from": "자이로스코프 — 빠르게 회전하는 원반의 관성을 이용해 방향·자세를 측정하는 장치 (항공·항법·스마트폰 센서에 사용)",
+        "to": "자이로스코프 — 회전이나 자세 변화를 감지·측정하는 장치로, 항공·항법·스마트폰 등에 쓰인다"
+      }
+    ]
+  },
+  {
+    "word": "rhomboid",
+    "source": "https://www.collinsdictionary.com/dictionary/english/rhomboid",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "path": [],
+        "from": "부등변사각형, 장사방형; 마름모근",
+        "to": "장사방형 — 인접한 변 길이가 다른 비스듬한 평행사변형; 마름모근"
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "meaning"
+        ],
+        "from": "부등변사각형, 장사방형 — 마주 보는 변만 같은 평행사변형",
+        "to": "장사방형 — 인접한 변 길이가 다르고 직각이 없는 평행사변형"
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "example_ko"
+        ],
+        "from": "창유리는 저마다 긴 변 둘과 짧은 변 둘을 가진 부등변사각형이었다.",
+        "to": "창유리는 저마다 긴 변 둘과 짧은 변 둘을 가진 비스듬한 평행사변형이었다."
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "1",
+          "meaning"
+        ],
+        "from": "마름모꼴의, 부등변사각형의",
+        "to": "장사방형의, 마름모 비슷한 모양의"
+      },
+      {
+        "column": "senses",
+        "path": [
+          "0",
+          "sense_ko"
+        ],
+        "from": "부등변사각형, 장사방형; 마름모근",
+        "to": "장사방형 — 인접한 변 길이가 다른 비스듬한 평행사변형; 마름모근"
+      },
+      {
+        "column": "senses",
+        "path": [
+          "1",
+          "sense_ko"
+        ],
+        "from": "마름모꼴의, 부등변사각형의",
+        "to": "장사방형의, 마름모 비슷한 모양의"
+      }
+    ]
+  }
+]
