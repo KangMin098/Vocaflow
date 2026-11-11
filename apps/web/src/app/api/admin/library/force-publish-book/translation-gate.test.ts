@@ -58,6 +58,21 @@ describe('force-publish-book 번역 권리 게이트', () => {
     expect(state.updates).toEqual([])
   })
 
+  it('SE 번역본 픽스처(Buddenbrooks · Lowe-Porter)는 400 TranslationRightsGate, UPDATE 없음', async () => {
+    state.row = { ...base, status: 'ready', source: 'standard_ebooks', source_id: 'thomas-mann/buddenbrooks/h-t-lowe-porter', author: 'Thomas Mann' }
+    const res = await POST(req())
+    expect(res.status).toBe(400)
+    expect(((await res.json()) as { error: string }).error).toBe('TranslationRightsGate')
+    expect(state.updates).toEqual([])
+  })
+
+  it('SE 삽화가 조각만 있는 영어 원작(Through the Looking-Glass)은 게시된다', async () => {
+    state.row = { ...base, status: 'ready', source: 'standard_ebooks', source_id: 'lewis-carroll/through-the-looking-glass/john-tenniel', author: 'Lewis Carroll' }
+    const res = await POST(req())
+    expect(res.status).toBe(200)
+    expect(state.updates).toHaveLength(1)
+  })
+
   it('사람 기록으로 확인된 번역본은 게시된다', async () => {
     state.row = {
       ...base,
