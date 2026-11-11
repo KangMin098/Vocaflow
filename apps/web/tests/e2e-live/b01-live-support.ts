@@ -196,3 +196,48 @@ export class Evidence {
     fs.writeFileSync(path.join(this.dir, 'evidence.json'), redact(JSON.stringify(body, null, 2)))
   }
 }
+
+/** 쓰기 상한 규칙 — 브라우저가 내보내는 쓰기 요청 한 종류와 그 승인 상한. */
+export interface WriteCapRule {
+  /** 증거에 남는 이름(표 · API) */
+  name: string
+  /** 이 요청이 이 규칙의 쓰기인가 */
+  match: (method: string, url: string) => boolean
+  /** 승인된 최대 횟수 — 넘는 요청은 보내지 않고 막는다 */
+  cap: number
+}
+
+export interface WriteCapGuard {
+  /** 규칙별 실제로 보낸 횟수(막힌 요청 제외) */
+  sent: Record<string, number>
+  /** 규칙별 상한 도달로 막은 횟수 — 0 이 아니면 러너가 상한에 닿았다는 뜻 */
+  blocked: Record<string, number>
+}
+
+/**
+ * 승인 상한에 닿으면 추가 쓰기를 **보내지 않는다**(2026-11-12 — B04 에서 화면 진입 분석 이벤트가 재시도마다 쌓여
+ *   승인 상한을 넘었다). 컨텍스트의 모든 페이지에 걸린다. 서버가 직접 쓰는 행은 막지 못하므로, 서버 쓰기를 일으키는
+ *   API 호출 자체를 규칙으로 걸어 둔다. 사후 SQL 대조는 그대로 필요하다.
+ */
+export async function guardWrites(ctx: BrowserContext, rules: WriteCapRule[]): Promise<WriteCapGuard> {
+  const guard: WriteCapGuard = { sent: {}, blocked: {} }
+  for (const r of rules) {
+    guard.sent[r.name] = 0
+    guard.blocked[r.name] = 0
+  }
+  await ctx.route('**/*', async (route) => {
+    const req = route.request()
+    const rule = rules.find((r) => r.match(req.method(), req.url()))
+    if (!rule) return route.fallback()
+    if (guard.sent[rule.name] >= rule.cap) {
+      guard.blocked[rule.name] += 1
+      return route.abort('blockedbyclient')
+    }
+    guard.sent[rule.name] += 1
+    return route.fallback()
+  })
+  return guard
+}
+
+/** 분석 이벤트 수신구(/api/analytics/event → funnel_events) 쓰기 */
+export const isAnalyticsEvent = (method: string, url: string): boolean => method === 'POST' && new URL(url).pathname === '/api/analytics/event'

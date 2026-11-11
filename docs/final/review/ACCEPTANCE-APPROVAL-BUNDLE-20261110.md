@@ -93,7 +93,7 @@ B 는 승인이 아니라 **판단**이며 거절·보류 문항은 팩에서 �
 | 대상 | 판정 | 실제 쓰기(SQL 전후) | 비고 |
 |---|---|---|---|
 | B02 T-0195 퀴즈 채점 브라우저 | **LIVE_VERIFIED** | scores 0 · library_chapter_quiz 0 | 「Twenty Years After」 1장 · 학습자 A · 채점 action 1회(같은 id) → 「아쉬워요」 → 2번 문항. 1차는 러너가 시작·목록 action 3건을 채점으로 잘못 세 FAIL(러너 수정, 제품 결함 아님). 증거 `.vfc-runs/b02-rpc-browser-20261111-211916` |
-| B04-J05 목표→계획→활동→재조회·경계 | **LIVE_VERIFIED**(범위 변경 승인 뒤) | csat_map_goal +1 · goal_version +1(1260) · learner_workspace_plan +1 · task_done 0 · **funnel_events +85(상한 30 초과)** | 러너가 옛 지도 기준(과제 완료 체크 — 옛 id 형식만 받음)이라 실제 다음 행동 「학습계획 확정하기」로 바꿈(사용자 승인 「계획 확정으로 바꿔 계속」). 재시도는 목표 버전 1260 재사용으로 버전 +1 유지. funnel 초과는 5회 시도의 진입 이벤트 + 같은 표를 쓰는 다른 세션 합산(분리 불가) — 승인 범위 사후 변경 없음, 사실로 기록. A/B 경계 PASS. 증거 `.vfc-runs/b04-j05-20261111-222020` |
+| B04-J05 목표→계획→활동→재조회·경계 | **LIVE_VERIFIED**(범위 변경 승인 뒤) | csat_map_goal +1 · goal_version +1(1260) · learner_workspace_plan +1 · task_done 0 · **funnel_events +85(상한 30 초과)** | 러너가 옛 지도 기준(과제 완료 체크 — 옛 id 형식만 받음)이라 실제 다음 행동 「학습계획 확정하기」로 바꿈(사용자 승인 「계획 확정으로 바꿔 계속」). 재시도는 목표 버전 1260 재사용으로 버전 +1 유지. funnel 초과(2026-11-12 SQL 재확인): 실행 창(21:19:45~22:22Z)의 85행 전부 이 러너의 두 검증 계정(A 79 · B 6)이며 다른 세션 기여는 0 — 앞선 「다른 세션 합산」 기록은 틀렸다. 원인: 지도 진입마다 csat_map_viewed · csat_workspace_opened 등 2~4건이 기록되는데 러너가 6회 실행 × 새로고침 여러 번을 했다(마지막 성공 1회만도 A 30 · B 6 = 36). 영향: 검증 계정 2개의 분석 이벤트뿐, 학습 데이터 · 다른 사용자 무영향. 사후 승인으로 간주하지 않음. 재발 방지: b01-live-support `guardWrites` — 상한 도달 시 추가 요청을 브라우저에서 차단. A/B 경계 PASS. 증거 `.vfc-runs/b04-j05-20261111-222020` |
 | J07 C register | 완료 | authored_item 0→8 | 개발 관리자(REVIEWER) 세션 · v4.2 · 상한 8 |
 | J07 C human | **사용자 직접 실행 대기** | — | 계약상 본인 관리자 계정으로 호출(`human-reviewed`) |
 | J07 C qualify·release · V0 | 대기 | — | human 단계 뒤 |

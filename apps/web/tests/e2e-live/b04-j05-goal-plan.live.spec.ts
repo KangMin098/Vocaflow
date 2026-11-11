@@ -23,7 +23,7 @@ import path from 'node:path'
 
 import { expect, test, type BrowserContext, type Page } from '@playwright/test'
 
-import { REPO_ROOT, VIEWPORT, openLearnerContext, redact, squash, type EvidenceStep } from './b01-live-support'
+import { REPO_ROOT, VIEWPORT, guardWrites, isAnalyticsEvent, openLearnerContext, redact, squash, type EvidenceStep, type WriteCapGuard } from './b01-live-support'
 
 const LIVE = process.env.B04_LIVE_RUN === '1'
 const SKIP_REASON = '승인된 B04 live 실행에서만(B04_LIVE_RUN=1)'
@@ -38,6 +38,8 @@ export const WRITE_CAP = {
   learner_workspace_plan: 1,
   funnel_events: 30,
 } as const
+/** 분석 이벤트 상한 중 학습자 B(경계 확인) 몫 — 나머지는 A */
+const FUNNEL_RESERVED_FOR_B = 8
 /** 학습자 세션(RLS)으로 읽어 before/after 를 대조하는 표. 본인 SELECT 정책이 없는 표는 0 으로 읽힐 수 있어 사후 SQL 로 대조한다. */
 const VIEWER_COUNTED = ['csat_map_goal', 'csat_map_task_done', 'csat_map_goal_version', 'learner_workspace_plan'] as const
 type CountedTable = (typeof VIEWER_COUNTED)[number]
@@ -238,6 +240,13 @@ test.describe('B04-J05 live — 목표 → 계획 → 실제 활동 → 재조�
   test('학습자 A — 목표 저장 · 계획 읽기 · 과제 1개 완료 · 새로고침 재조회', async ({ browser }) => {
     test.setTimeout(300_000)
     ctxA = await openLearnerContext(browser, 'A', MAP_PATH)
+    // 상한에 닿으면 더 보내지 않는다 — 서버 쓰기를 일으키는 API 호출과 분석 이벤트 모두(B 몫은 아래에서 따로)
+    const guardA: WriteCapGuard = await guardWrites(ctxA, [
+      { name: 'goal_put', cap: 1, match: (m, u) => m === 'PUT' && new URL(u).pathname === '/api/csat/diagnosis/map/goal' },
+      { name: 'plan_post', cap: WRITE_CAP.learner_workspace_plan, match: (m, u) => m === 'POST' && new URL(u).pathname === '/api/csat/diagnosis/map/plan' },
+      { name: 'task_done', cap: WRITE_CAP.csat_map_task_done, match: (m, u) => (m === 'POST' || m === 'DELETE') && new URL(u).pathname.startsWith('/api/csat/diagnosis/map/tasks/') },
+      { name: 'funnel_events', cap: WRITE_CAP.funnel_events - FUNNEL_RESERVED_FOR_B, match: isAnalyticsEvent },
+    ])
     const page = await ctxA.newPage()
 
     const before = await ev.step('J05-1 학습 지도 진입 · 본인 행 수(before) · 목표/계획/다음 행동 읽기', async () => {
@@ -337,6 +346,8 @@ test.describe('B04-J05 live — 목표 → 계획 → 실제 활동 → 재조�
         }
       }
       ev.fact('viewerDeltas', deltas)
+      ev.fact('writeGuardA', guardA)
+      expect(guardA.blocked.goal_put + guardA.blocked.plan_post + guardA.blocked.task_done, '승인 상한을 넘는 쓰기 시도가 있었다(막음)').toBe(0)
       expect(deltas.csat_map_task_done, '과제 완료 행이 바뀌었다(이번 활동이 아니다)').toBe(0)
     })
     await page.close()
@@ -346,6 +357,12 @@ test.describe('B04-J05 live — 목표 → 계획 → 실제 활동 → 재조�
     test.setTimeout(180_000)
     expect(shared.userA, '학습자 A 단계가 사용자 id 를 남기지 않았다').not.toBe('')
     ctxB = await openLearnerContext(browser, 'B', MAP_PATH)
+    // B 는 읽기만 — 지도 쓰기 API 는 0, 분석 이벤트는 남은 몫만
+    const guardB: WriteCapGuard = await guardWrites(ctxB, [
+      { name: 'map_write', cap: 0, match: (m, u) => m !== 'GET' && m !== 'HEAD' && new URL(u).pathname.startsWith('/api/csat/diagnosis/map/') },
+      { name: 'funnel_events', cap: FUNNEL_RESERVED_FOR_B, match: isAnalyticsEvent },
+    ])
+    ev.fact('writeGuardB', guardB)
     const page = await ctxB.newPage()
 
     await ev.step('J05-B1 B 세션으로 A 의 user_id 행 조회 — 모두 0 또는 거부', async () => {
