@@ -28,3 +28,12 @@ Claude(서브에이전트, 웹 대조)와 Codex(gpt-6.1, 독립, 원본 [JSON](.
   - 도서: `UPDATE library_books SET status='published' WHERE id IN ('af9a93ce-928c-41bb-ab64-9f0ab22473a3','f7c5e965-311c-4459-b5c9-d5b630a46b09','c91e577b-c1fa-4a8f-b25c-34e274237463','ed25f0d5-9fe1-4b6a-b043-9567416dbfe3','4d3d763a-dafe-4f7d-bd18-29769f086447');` (published 전환 시 트리거가 단어장 게시를 다시 부른다)
   - 단어장: `UPDATE shared_word_sets SET is_published=true WHERE category='library_book' AND curation_query->>'book_id' IN (위 9권 id);`
 - 삭제 0 · 학습자 데이터 무변경.
+
+## 판본 대조 (2026-11-12 · ai_review — 본문 첫 문장 대조)
+
+| 책 | 일치 판본 | 근거 | 신뢰도 | KR | 조치 |
+|---|---|---|---|---|---|
+| Pinocchio | Gutenberg #16865 = Mary Alice Murray 역(T. Fisher Unwin 1892) — **Della Chiesa(#500) 아님** | SE 콜로폰 원천 = #16865 제작진 · 1장 첫 문장 동일, #500 첫 문장 전혀 다름 | 판본 high · 번역자 Murray medium(#16865 무기명) | unknown(Murray 사망연도 미상, fl. 1911 → 만료 쪽으로 기움) | 공개 유지 · 적격 확정 아님 — Claude 의 「Della Chiesa 1972 보호 위험」은 **틀렸다** |
+| Twenty Years After | Estes & Lauriat(Boston, 1888–93경) 무기명 판 | #1259 1장 첫 문장 = SE Estes & Lauriat 판 | 판본 계열 high · 번역자 low | kr_expired_likely(무기명 · 공표 70년 경과; Robson 이어도 같음) | 공개 유지 · 적격 확정 아님 |
+
+- 두 권 모두 비공개 결정 요청 불필요(현재 근거로 보호 위험 신호 없음). Murray 사망연도가 1963 이후로 확인되면 재검토.
