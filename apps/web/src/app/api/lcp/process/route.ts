@@ -19,6 +19,7 @@ import {
   segmentBook,
   analyzeBook,
 } from '@vocaflow/library-pipeline'
+import { translationHoldDecision } from '@/lib/library/translation-rights-gate'
 
 import { internalTokenMatches } from '@/lib/auth/internal-token'
 import { normalizeAuthor, normalizeTitle } from '@/lib/library/bibliographic'
@@ -83,7 +84,7 @@ export async function POST(request: Request): Promise<NextResponse> {
     // 4-1. library_books row 조회
     const { data: book, error: fetchError } = await client
       .from('library_books')
-      .select('source, source_id')
+      .select('source, source_id, curation_metadata')
       .eq('id', book_id)
       .single()
 
@@ -225,14 +226,36 @@ export async function POST(request: Request): Promise<NextResponse> {
       if (error) console.warn(`[lcp/process] collect_archaic_candidates skipped: ${error.message}`)
     }
 
-    // 4-4. auto_curate
-    const { data: decision, error: curateError } = await client.rpc(
-      'auto_curate_book',
-      { p_book_id: book_id },
+    // 4-4. auto_curate — 번역본은 번역자 권리가 확인될 때까지 자동 게시하지 않는다.
+    //   copyright_safe_in_kr 트리거는 저자 사망연도·license 만 보므로(J08 2026-11-12)
+    //   번역 권리 미확인이면 auto_curate_book 을 부르지 않고 'ready'(사람 검토)로 둔다.
+    const hold = translationHoldDecision(
+      {
+        source: book.source as string,
+        source_id: book.source_id as string,
+        author: raw.author ?? null,
+        language: raw.language,
+        translators: raw.translators ?? null,
+        raw_header: raw.raw_content.slice(0, 6000),
+        curation_metadata: (book as { curation_metadata?: unknown }).curation_metadata ?? null,
+      },
+      new Date().getUTCFullYear(),
     )
+    let decision: unknown
+    if (hold) {
+      await updateStatus('ready')
+      console.warn(`[lcp/process] book_id=${book_id} 번역 권리 미확인 — 자동 게시 보류 (${hold.signals.join(', ')})`)
+      decision = hold
+    } else {
+      const { data, error: curateError } = await client.rpc(
+        'auto_curate_book',
+        { p_book_id: book_id },
+      )
 
-    if (curateError) {
-      throw new Error(`auto_curate_book failed: ${curateError.message}`)
+      if (curateError) {
+        throw new Error(`auto_curate_book failed: ${curateError.message}`)
+      }
+      decision = data
     }
 
     // 4-5. 메시지 archive (성공)

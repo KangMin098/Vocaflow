@@ -70,10 +70,11 @@ export const LCP_HELP: HelpRegistry = {
         {
           label: '저작권 게이트',
           detail:
-            'copyright_safe_in_kr 은 저자 사망연도가 아니라 license 문자열로 판정한다(PD… · CC… · public domain 포함이면 통과). Wikibooks·Wikisource·OpenStax·StoryWeaver 는 모두 여기서 자동 통과 — 각 탭 안내문의 "강제 publish 필요"는 사후 70년 룰을 쓰던 시절 문구다.',
+            'copyright_safe_in_kr 은 저자 사망연도가 아니라 license 문자열로 판정한다(PD… · CC… · public domain 포함이면 통과). Wikibooks·Wikisource·OpenStax·StoryWeaver 는 모두 여기서 자동 통과 — 각 탭 안내문의 "강제 publish 필요"는 사후 70년 룰을 쓰던 시절 문구다. 번역본은 이 플래그와 별도로 번역 권리 게이트를 거친다 — 번역 신호(SE 기여자 경로·번역자 메타·비영어 저자)가 있으면 사람 확인 기록 없이는 자동·강제 게시가 막힌다.',
         },
       ],
       cautions: [
+        'copyright_safe_in_kr 「KR safe ✓」는 저자 기준일 뿐 번역자 권리를 보지 않는다. 번역 권리 미확인 번역본은 파이프라인이 자동 게시하지 않고 ready 로 남기며, 「강제 게시」도 TranslationRightsGate 로 거부된다. 번역자와 사망연도(사후 70년)를 확인해 curation_metadata.translation_rights.status=verified 로 사람 결정을 기록해야 풀린다. 이미 게시된 번역본은 자동으로 내려가지 않는다 — 후보 목록은 node scripts/library/translation-rights-report.mjs(읽기 전용).',
         '도서 상세 안의 삭제·검토 복귀 확인은 별도 팝업이다. Tab은 맨 위 확인창 안에서 순환하고 Escape·뒤로가기는 한 창씩 닫는다. 상세를 닫으면 선택 URL을 지우고 목록의 검색 조건과 열었던 버튼의 포커스를 유지한다. 취소만으로 게시·단어장·원문은 바뀌지 않는다.',
         '「큐 처리 (dev)」·「Dev 일괄 처리」·상세 모달의 「재처리 (dev)」는 dev 서버 전용이다. production 에서는 API 가 거부한다(pg_cron 경로 사용).',
       ],

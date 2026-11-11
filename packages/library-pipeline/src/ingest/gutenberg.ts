@@ -1,6 +1,8 @@
 // packages/library-pipeline/src/ingest/gutenberg.ts
 // LCP v2.0 — Gutenberg API ingester
 // 라이선스: PD-US (저자 사후 70년 경과 책만 KR 노출 — copyright_safe_in_kr 트리거가 자동 판정)
+// ⚠️ 트리거는 **저자**만 본다. 번역본은 번역자 권리가 따로 있어 translators 를 함께 넘기고
+//    lcp/process 가 classifyTranslationRights 로 자동 게시를 보류한다(J08 2026-11-12).
 
 import type { RawBook } from '../types'
 
@@ -19,6 +21,7 @@ interface GutenbergMeta {
   author_death_year?: number
   language: string
   license: string
+  translators: string[]
 }
 
 /**
@@ -69,6 +72,7 @@ export async function ingestFromGutenberg(bookId: string): Promise<RawBook> {
     }),
     language: meta.language,
     license: meta.license,
+    ...(meta.translators.length > 0 && { translators: meta.translators }),
     raw_content: cleaned,
     fetched_at: new Date(),
   }
@@ -94,6 +98,8 @@ function parseRdfMeta(rdfXml: string): GutenbergMeta {
     get(/<dcterms:rights>([^<]+)<\/dcterms:rights>/) ??
     'Public domain in the USA.'
 
+  const translators = parseRdfTranslators(rdfXml)
+
   if (!title) {
     throw new Error('Gutenberg RDF: title not found')
   }
@@ -105,5 +111,16 @@ function parseRdfMeta(rdfXml: string): GutenbergMeta {
     ...(death !== undefined && { author_death_year: parseInt(death, 10) }),
     language,
     license: rights,
+    translators,
   }
+}
+
+/** RDF 의 marcrel:trl(번역자) 역할 블록에서 이름만 모은다. 순수 함수 — 테스트용 export. */
+export function parseRdfTranslators(rdfXml: string): string[] {
+  const out: string[] = []
+  for (const m of rdfXml.matchAll(/<marcrel:trl[\s\S]*?<\/marcrel:trl>/g)) {
+    const name = m[0].match(/<pgterms:name>([^<]+)<\/pgterms:name>/)?.[1]?.trim()
+    if (name) out.push(name)
+  }
+  return out
 }

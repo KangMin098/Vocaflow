@@ -5,6 +5,9 @@ export * from './types'
 export { loadEnv, type Env } from './env'
 export { getServiceClient } from './client'
 
+// 번역 저작물 권리 분류 (J08 2026-11-12 — 저자 사망연도만으로 번역본 KR 안전 판정 금지)
+export * from './rights/translation-rights'
+
 // S2 INGEST — Books (LCP)
 export { ingestFromGutenberg } from './ingest/gutenberg'
 export { ingestFromStandardEbooks } from './ingest/standard-ebooks'
