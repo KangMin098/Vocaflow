@@ -1,0 +1,40 @@
+{
+  "sql_sha256": "3d2de9e000c0b3777c20c9e0c70e77b892db1a9562ef16975ca95eab613e8f0f",
+  "rollback_sha256": "e654f1394eea9e4b334790b70e03b872ae95a9b9f8d3aac155c4a9c83bfb2a21",
+  "project_ref": "jajenrevcbmrpaliomxv",
+  "approval": "Explicit chat approval for this exact SQL hash on 2026-11-11",
+  "status": "APPLIED_DB_VALUES_VERIFIED",
+  "execution": "Three separate MCP execute_sql calls: before checkpoint, atomic data transaction, after checkpoint and diff",
+  "verification": {
+    "dictionary": {
+      "expected": 36,
+      "matched_values_and_source_context": 36,
+      "corrected_paths": 86
+    },
+    "shared_words": {
+      "expected": 171,
+      "matched_values_and_source_context": 171
+    },
+    "excluded_rows": {
+      "expected": 8,
+      "verified_unchanged": 8
+    },
+    "unresolved_triage_words": 89
+  },
+  "checkpoint": {
+    "before_utc": "2026-11-11T05:33:30.759337Z",
+    "after_utc": "2026-11-11T05:33:40.924242Z",
+    "same_metrics": 38,
+    "changed_metrics": [],
+    "rotating_bloat_sample": {
+      "disappeared": "csat_item_analyses",
+      "before_value": "0.86",
+      "appeared": "vocab_enrichment_queue",
+      "after_value": "0.40"
+    }
+  },
+  "rollback_executed": false,
+  "browser_verification": "not run; verification covers stored DB values",
+  "sql_file": "apply.sql",
+  "rollback_file": "rollback.sql"
+}
