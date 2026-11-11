@@ -1,4 +1,5 @@
 # CHANGELOG
+- data(dict): Applied approved reading-expansion SQL to dev: 2,791 dictionary words, 1,903 collocation fields, 782 synonym fields and 441 IPA fields. Exact target/context values verified 2,791/2,791; separate before/after checkpoints and guarded rollback preserved. Held words and personal vocabulary excluded.
 - data(dict): 11,704개 공개 단어장 표제어의 1차 선별·교차 검토 후 승인 SQL을 dev DB에 적용했다 — 사전 36단어의 뜻·품사·예문·노트 86경로와 문맥 검토한 공개 복제값 171행 교정. DB 실제값 36/36·171/171 일치, 문맥 제외 8행 미변경, 전후 체크포인트 확인. 보류 89단어·개인 단어·원문은 보존한다.
 - data(dict): 승인된 두 SQL을 dev DB에 적용해 중복 제외 1,214단어를 개선했다 — 913단어 결손 972필드, 306단어 동의어 632개, 6단어 의미 18경로 교정. 각 배치 913/913·308/308 실제값 대조와 별도 트랜잭션 전후 체크포인트 확인, 원본·복구 SQL·승인 SHA·실행 결과 보존.
 - fix(csat): 원문 내용 판정의 명시된 criteria_version을 검사·보존한다. 정본 v6의 정상 결과를 여분 키로 반려하거나 적재 시 버전을 잃던 문제를 고치고, 구버전 기록은 버전을 추론하지 않은 채 유지한다.
