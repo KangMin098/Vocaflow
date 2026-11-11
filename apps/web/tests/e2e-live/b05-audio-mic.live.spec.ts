@@ -24,7 +24,7 @@ import path from 'node:path'
 
 import { expect, test, type BrowserContext, type Page, type Request } from '@playwright/test'
 
-import { REPO_ROOT, VIEWPORT, openLearnerContext, redact } from './b01-live-support'
+import { REPO_ROOT, VIEWPORT, guardWrites, isAnalyticsEvent, openLearnerContext, redact } from './b01-live-support'
 
 export const WRITE_CAPS = Object.freeze({ rest: 0, apiPost: 0, serverAction: 0, deletes: 0 })
 const LIVE = process.env.B05_LIVE_RUN === '1'
@@ -66,8 +66,9 @@ function watch(page: Page, appOrigin: string, log: WriteLog): () => void {
     else if (c.kind === 'auth') log.auth += 1
     else log[c.kind][c.target] = (log[c.kind][c.target] ?? 0) + 1
   }
-  page.on('request', onRequest)
-  return () => page.off('request', onRequest)
+  // 서버에 실제로 도달해 끝난 요청만 센다 — guardWrites 가 막은 요청(requestfailed)은 쓰기가 아니다.
+  page.on('requestfinished', onRequest)
+  return () => page.off('requestfinished', onRequest)
 }
 
 function assertNoWrites(log: WriteLog): void {
@@ -266,6 +267,13 @@ test.describe('B05 FAKE-DEVICE — 마이크 허용 녹음 프레임 · 예시 �
     const log: WriteLog = { rest: {}, rpc: {}, apiPost: {}, serverAction: [], deletes: 0, auth: 0 }
 
     ctx = await openLearnerContext(browser, 'A', '/dictate')
+    // 쓰기 0 보장(2026-11-12): 1차 실행에서 화면 진입 분석 이벤트 1건 · server action 1건이 나갔다 — 승인 쓰기 0 이므로 브라우저에서 막는다.
+    const guard = await guardWrites(ctx, [
+      { name: 'funnel_events', cap: 0, match: isAnalyticsEvent },
+      { name: 'server_action', cap: 0, match: (m, _u, h) => m === 'POST' && !!h['next-action'] },
+      { name: 'rest_write', cap: 0, match: (m, u) => m !== 'GET' && m !== 'HEAD' && new URL(u).pathname.includes('/rest/v1/') },
+    ])
+    ev.record('write-guard', 'PASS', { note: '상한 0 — 막힌 요청 수(blocked)는 앱이 쓰려 한 횟수다. 실제 전송(sent)은 0 이어야 한다.', guard })
     await ctx.grantPermissions(['microphone'], { origin })
     await ctx.addInitScript(instrument)
     const page = await ctx.newPage()

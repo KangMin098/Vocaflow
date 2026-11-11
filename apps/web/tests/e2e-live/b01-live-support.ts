@@ -202,7 +202,7 @@ export interface WriteCapRule {
   /** 증거에 남는 이름(표 · API) */
   name: string
   /** 이 요청이 이 규칙의 쓰기인가 */
-  match: (method: string, url: string) => boolean
+  match: (method: string, url: string, headers: Record<string, string>) => boolean
   /** 승인된 최대 횟수 — 넘는 요청은 보내지 않고 막는다 */
   cap: number
 }
@@ -227,7 +227,7 @@ export async function guardWrites(ctx: BrowserContext, rules: WriteCapRule[]): P
   }
   await ctx.route('**/*', async (route) => {
     const req = route.request()
-    const rule = rules.find((r) => r.match(req.method(), req.url()))
+    const rule = rules.find((r) => r.match(req.method(), req.url(), req.headers()))
     if (!rule) return route.fallback()
     if (guard.sent[rule.name] >= rule.cap) {
       guard.blocked[rule.name] += 1
