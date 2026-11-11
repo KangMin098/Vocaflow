@@ -155,3 +155,11 @@ WHERE id IN (
 ```
 
 `unknown` 18권은 이 제안에 넣지 않는다 — 번역자·사망연도를 사람이 확인한 뒤 같은 기준으로 다시 분류한다.
+
+## 적용 기록 (2026-11-12)
+
+- 사용자 승인: 「4권 비공개(ready)」(대화) — 안 (a) 만 적용, 안 (b) 미적용.
+- 적용 전 확인: `library_books` 의 status 트리거는 `trg_lb_publish_word_sets`(published 로 **바뀔 때만** 단어장 게시)와 `trg_lb_requeue`(queued 로 바뀔 때만) — ready 전환에는 부작용 없음.
+- 실행: `UPDATE library_books SET status='ready' WHERE id IN (4건) AND status='published'` → RETURNING 4행 모두 ready(R.U.R. · All Quiet on the Western Front · Barlaam and Ioasaph · Buddenbrooks). 삭제 0.
+- 되돌리기: 위 「되돌리기」 SQL(status='published') — 이때 트리거가 단어장 게시를 다시 부른다.
+- 남은 확인: 이 4권에서 파생된 공용 단어장이 따로 공개돼 있는지는 이번 범위 밖(필요하면 별도 승인).
