@@ -18,5 +18,27 @@
     "synonyms",
     "ipa"
   ],
-  "db_writes": false
+  "db_writes": true,
+  "work_allocation": {
+    "root": "SQL, aggregate verification, prior 89 holds and reading mw/sublieutenant/tare/gravelly/fireball/magma",
+    "vocab_batches": {
+      "words": 9500,
+      "rule": "mod3=0 chunks000..210 plus transferred mod3=2 chunks140..209"
+    },
+    "library_batches": {
+      "words": 7025,
+      "rule": "mod3=1 chunks001..211"
+    },
+    "learning_batches": {
+      "words": 4600,
+      "rule": "mod3=2 chunks002..137"
+    },
+    "reason": "24 unstarted chunks reassigned after observed progress difference; existing outputs and SQL approvals preserved",
+    "concurrency_slots": 4,
+    "active_agents_including_root": 4
+  },
+  "applied_batches": [
+    "fills",
+    "prior-repairs"
+  ]
 }

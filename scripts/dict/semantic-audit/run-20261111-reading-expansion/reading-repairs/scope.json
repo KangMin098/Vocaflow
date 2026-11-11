@@ -1,0 +1,12 @@
+{
+  "status": "PREPARED_NOT_APPROVED",
+  "dictionary_words": 6,
+  "dictionary_paths": 14,
+  "public_copy_rows": 20,
+  "public_copy_fields": 28,
+  "excluded_public_rows": 7,
+  "isolated_tests_passed": 9,
+  "independent_review": "vocab dictionary content + library all 27 public copy contexts and SQL; no blocker",
+  "apply_sha256": "4507d6dfe24225eb6a7d5b1b53f4273f8e0d56b8657b9f21fea852e7e998556d",
+  "rollback_sha256": "24a66681ff5bcf074e28df07e625726cc8a858b95099c937b5a1eb31ce5a278d"
+}

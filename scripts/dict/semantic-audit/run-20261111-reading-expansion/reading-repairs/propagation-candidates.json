@@ -1,0 +1,212 @@
+{
+  "candidates": [
+    {
+      "before": {
+        "id": "52785eba-b97f-4b17-9546-b2f492ff1319",
+        "set_id": "e80732fb-e978-44e2-9dc0-4b3bd9ff5026",
+        "word": "tare",
+        "lemma": "tare",
+        "meaning_ko": "용기·포장재의 무게를 뺀 자체 무게, 풍량",
+        "example_en": "The cashier tared the scale before weighing the loose grain.",
+        "part_of_speech": "noun",
+        "definitions_ko_full": null,
+        "source_sentence": "Even as when, collecting grain or tares,"
+      },
+      "why": "문맥의 tare/tares는 저울·용기 무게가 아닌 잡초·가라지이다. 기존 상세사전의 식물 뜻과 예문을 사용한다.",
+      "changes": [
+        {
+          "column": "meaning_ko",
+          "from": "용기·포장재의 무게를 뺀 자체 무게, 풍량",
+          "to": "잡초, 가라지"
+        },
+        {
+          "column": "example_en",
+          "from": "The cashier tared the scale before weighing the loose grain.",
+          "to": "In the parable the servants ask whether to pull up the tares."
+        }
+      ]
+    },
+    {
+      "before": {
+        "id": "54c860f6-2ab9-49cc-b9d5-87c7e9aedd2f",
+        "set_id": "957218ba-c56e-4f05-b7c4-4b6b2cb6dd09",
+        "word": "tare",
+        "lemma": "tare",
+        "meaning_ko": "용기·포장재의 무게를 뺀 자체 무게, 풍량",
+        "example_en": "The cashier tared the scale before weighing the loose grain.",
+        "part_of_speech": "noun",
+        "definitions_ko_full": null,
+        "source_sentence": "And let no tare of heresy grow up amongst you, but preserve the heavenly seed pure and sincere, that it may yield a manifold harvest to the master, when he cometh to demand account of our lives, and to reward us according to our deeds, when the righteous shall shine forth as the sun, but darkness an"
+      },
+      "why": "문맥의 tare/tares는 저울·용기 무게가 아닌 잡초·가라지이다. 기존 상세사전의 식물 뜻과 예문을 사용한다.",
+      "changes": [
+        {
+          "column": "meaning_ko",
+          "from": "용기·포장재의 무게를 뺀 자체 무게, 풍량",
+          "to": "잡초, 가라지"
+        },
+        {
+          "column": "example_en",
+          "from": "The cashier tared the scale before weighing the loose grain.",
+          "to": "In the parable the servants ask whether to pull up the tares."
+        }
+      ]
+    },
+    {
+      "before": {
+        "id": "644f61ab-ff10-4d29-b06d-e2b883718aa2",
+        "set_id": "9768741b-3fa7-45db-bd10-4c0936f78d20",
+        "word": "tare",
+        "lemma": "tare",
+        "meaning_ko": "용기·포장재의 무게를 뺀 자체 무게, 풍량",
+        "example_en": "The cashier tared the scale before weighing the loose grain.",
+        "part_of_speech": "noun",
+        "definitions_ko_full": null,
+        "source_sentence": "But, alas, for the stony ground, and the birds and the tares!"
+      },
+      "why": "문맥의 tare/tares는 저울·용기 무게가 아닌 잡초·가라지이다. 기존 상세사전의 식물 뜻과 예문을 사용한다.",
+      "changes": [
+        {
+          "column": "meaning_ko",
+          "from": "용기·포장재의 무게를 뺀 자체 무게, 풍량",
+          "to": "잡초, 가라지"
+        },
+        {
+          "column": "example_en",
+          "from": "The cashier tared the scale before weighing the loose grain.",
+          "to": "In the parable the servants ask whether to pull up the tares."
+        }
+      ]
+    },
+    {
+      "before": {
+        "id": "6bd0b49b-7f0c-4063-a400-e12e583b2b0c",
+        "set_id": "cdd571b6-1cf1-4a5f-8175-068624d2ba3e",
+        "word": "tare",
+        "lemma": "tare",
+        "meaning_ko": "용기·포장재의 무게를 뺀 자체 무게, 풍량",
+        "example_en": "The cashier tared the scale before weighing the loose grain.",
+        "part_of_speech": "noun",
+        "definitions_ko_full": null,
+        "source_sentence": "The empty husk, and clutched the useless tare,"
+      },
+      "why": "문맥의 tare/tares는 저울·용기 무게가 아닌 잡초·가라지이다. 기존 상세사전의 식물 뜻과 예문을 사용한다.",
+      "changes": [
+        {
+          "column": "meaning_ko",
+          "from": "용기·포장재의 무게를 뺀 자체 무게, 풍량",
+          "to": "잡초, 가라지"
+        },
+        {
+          "column": "example_en",
+          "from": "The cashier tared the scale before weighing the loose grain.",
+          "to": "In the parable the servants ask whether to pull up the tares."
+        }
+      ]
+    },
+    {
+      "before": {
+        "id": "7ef7e564-21db-4534-9961-bd879fadbdc9",
+        "set_id": "6b6cde71-d877-433f-ad7d-3847e9d9caac",
+        "word": "tare",
+        "lemma": "tare",
+        "meaning_ko": "용기·포장재의 무게를 뺀 자체 무게, 풍량",
+        "example_en": "The cashier tared the scale before weighing the loose grain.",
+        "part_of_speech": null,
+        "definitions_ko_full": null,
+        "source_sentence": "He had \"recipes\" for exterminating from a field, blight, tares, foxtail, and all parasitic growths which destroy the wheat."
+      },
+      "why": "문맥의 tare/tares는 저울·용기 무게가 아닌 잡초·가라지이다. 기존 상세사전의 식물 뜻과 예문을 사용한다.",
+      "changes": [
+        {
+          "column": "meaning_ko",
+          "from": "용기·포장재의 무게를 뺀 자체 무게, 풍량",
+          "to": "잡초, 가라지"
+        },
+        {
+          "column": "example_en",
+          "from": "The cashier tared the scale before weighing the loose grain.",
+          "to": "In the parable the servants ask whether to pull up the tares."
+        }
+      ]
+    },
+    {
+      "before": {
+        "id": "809f03ef-c15d-467f-8dd4-6d4a2264e4ff",
+        "set_id": "814bbf16-4af7-40a4-b3f5-0178cb528993",
+        "word": "tare",
+        "lemma": "tare",
+        "meaning_ko": "용기·포장재의 무게를 뺀 자체 무게, 풍량",
+        "example_en": "The cashier tared the scale before weighing the loose grain.",
+        "part_of_speech": "noun",
+        "definitions_ko_full": null,
+        "source_sentence": "Ne set I not the mountance of a tare,452"
+      },
+      "why": "문맥의 tare/tares는 저울·용기 무게가 아닌 잡초·가라지이다. 기존 상세사전의 식물 뜻과 예문을 사용한다.",
+      "changes": [
+        {
+          "column": "meaning_ko",
+          "from": "용기·포장재의 무게를 뺀 자체 무게, 풍량",
+          "to": "잡초, 가라지"
+        },
+        {
+          "column": "example_en",
+          "from": "The cashier tared the scale before weighing the loose grain.",
+          "to": "In the parable the servants ask whether to pull up the tares."
+        }
+      ]
+    },
+    {
+      "before": {
+        "id": "e3c02b40-95f8-49b2-9ca7-86d3d31c1a4c",
+        "set_id": "6a95da75-f992-4029-874c-eac03a95a3a4",
+        "word": "tare",
+        "lemma": "tare",
+        "meaning_ko": "용기·포장재의 무게를 뺀 자체 무게, 풍량",
+        "example_en": "The cashier tared the scale before weighing the loose grain.",
+        "part_of_speech": "noun",
+        "definitions_ko_full": null,
+        "source_sentence": "And as to the power of separating, and shutting up of furious rams, by which he meaneth Christian kings that refuse to submit themselves to the Roman pastor, our Saviour refused to take upon Him that power in this world himself, but advised to let the corn and tares grow up together till the day of "
+      },
+      "why": "문맥의 tare/tares는 저울·용기 무게가 아닌 잡초·가라지이다. 기존 상세사전의 식물 뜻과 예문을 사용한다.",
+      "changes": [
+        {
+          "column": "meaning_ko",
+          "from": "용기·포장재의 무게를 뺀 자체 무게, 풍량",
+          "to": "잡초, 가라지"
+        },
+        {
+          "column": "example_en",
+          "from": "The cashier tared the scale before weighing the loose grain.",
+          "to": "In the parable the servants ask whether to pull up the tares."
+        }
+      ]
+    },
+    {
+      "before": {
+        "id": "f118c9c4-1283-4294-ab3c-73bff11b9fb7",
+        "set_id": "c0da2875-1953-45b0-8508-f193ed963bc2",
+        "word": "tare",
+        "lemma": "tare",
+        "meaning_ko": "용기·포장재의 무게를 뺀 자체 무게, 풍량",
+        "example_en": "The cashier tared the scale before weighing the loose grain.",
+        "part_of_speech": "noun",
+        "definitions_ko_full": null,
+        "source_sentence": "will they never cease to expect corn from tares, and figs from thistles?"
+      },
+      "why": "문맥의 tare/tares는 저울·용기 무게가 아닌 잡초·가라지이다. 기존 상세사전의 식물 뜻과 예문을 사용한다.",
+      "changes": [
+        {
+          "column": "meaning_ko",
+          "from": "용기·포장재의 무게를 뺀 자체 무게, 풍량",
+          "to": "잡초, 가라지"
+        },
+        {
+          "column": "example_en",
+          "from": "The cashier tared the scale before weighing the loose grain.",
+          "to": "In the parable the servants ask whether to pull up the tares."
+        }
+      ]
+    }
+  ]
+}
