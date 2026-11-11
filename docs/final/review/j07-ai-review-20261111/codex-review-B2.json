@@ -1,0 +1,107 @@
+{
+  "reviewer": "GPT-6 (Codex)",
+  "reviewedAt": "2026-11-11T03:32:08Z",
+  "definition": "supportDisputed=채점 유보 경계 문장",
+  "items": [
+    {
+      "id": "r5-cm-ind-1",
+      "indices": {
+        "ok": true,
+        "corrections": [],
+        "reason": "번호는 모두 0-based. claim=5 유지: 아이에게 비계획 시간을 허용하자는 결론이다. support=[2,3,4] 유지: 창작 활동, 창의성의 발생 기제, 성인 연구 사례가 그 결론을 받친다. opposed=[0] 유지: 빈 시간을 활동으로 채우는 부모의 행동이 결론과 대립한다.",
+        "disputedJudgement": [
+          {
+            "sentence": 1,
+            "borderline": true,
+            "reason": "가치 있는 것을 잃을 수 있다는 경고는 빈 시간을 남겨야 할 간접 이유로 읽힌다. 다만 무엇을 잃는지 아직 제시하지 않아 뒤의 근거를 예고하는 평가적 전환으로도 읽힌다. supportDisputed=[1] 유지."
+          }
+        ]
+      }
+    },
+    {
+      "id": "r5-cm-ind-2",
+      "indices": {
+        "ok": true,
+        "corrections": [],
+        "reason": "claim=0 유지: 길 안내 의존이 공간 이해 능력을 약화할 수 있다는 중심 판단이다. support=[1,2,4,5] 유지: 정신적 지도 형성의 생략과 경로 이해 저하, 기기 장애에 대한 반론 반박, 직접 길 찾기에 필요한 주의가 논증을 구성한다. opposed=[3] 유지: 기기가 있으니 문제없다는 반대 견해다. supportDisputed=[] 유지: 판정할 유보 문장이 없다.",
+        "disputedJudgement": []
+      }
+    },
+    {
+      "id": "r5-cm-transfer-1",
+      "indices": {
+        "ok": true,
+        "corrections": [],
+        "reason": "claim=4 유지: 표시가 소비자의 기대보다 적은 정보를 준다는 결론이다. support=[2,3] 유지: 성분을 설명하지 못한다는 한계와 첨가물의 가능성이 이를 입증한다. opposed=[1] 유지: 표시가 건강과 안전을 보장한다는 소비자의 판단이 반박 대상이다.",
+        "disputedJudgement": [
+          {
+            "sentence": 0,
+            "borderline": true,
+            "reason": "표시만 보고 신뢰가 높아지는 가상 사례는 소비자가 과도한 의미를 부여한다는 결론의 한쪽을 예시한다. 동시에 글의 문제 상황을 소개하는 설정이며, 표시의 실제 정보 부족을 자체로 입증하지는 않는다. supportDisputed의 0 유지."
+          },
+          {
+            "sentence": 5,
+            "borderline": true,
+            "reason": "성분표의 상대적 신뢰성을 통해 표시의 정보 한계를 간접적으로 강화할 수 있다. 그러나 앞선 결론에서 도출되는 후속 조언으로 읽으면 결론의 근거가 아니다. supportDisputed의 5 유지."
+          }
+        ]
+      }
+    },
+    {
+      "id": "r5-cm-transfer-2",
+      "indices": {
+        "ok": false,
+        "corrections": [
+          {
+            "field": "supportDisputed",
+            "expected": [],
+            "found": [0],
+            "reason": "0은 보편적인 공부 목적을 제시하는 도입 배경이다. 설명할 준비가 더 깊은 학습으로 이어진다는 판단을 지지하는 이유나 사례가 아니므로 채점 유보 대상에서 제외한다."
+          }
+        ],
+        "reason": "claim=1 유지: 설명할 준비가 더 깊은 학습으로 이어질 수 있다는 판단이다. support=[2,3,4] 유지: 개념 조직과 연결, 이해의 빈틈 발견, 비교 실험 결과가 그 판단을 받친다. opposed=[] 유지: 0은 시험 대비의 우월성을 주장하거나 설명 준비의 이점을 부정하지 않는다.",
+        "disputedJudgement": [
+          {
+            "sentence": 0,
+            "borderline": false,
+            "reason": "시험 통과를 목적으로 공부한다는 사실만으로 설명 준비의 학습 효과는 뒷받침되지 않는다. 4의 실험 비교와 달리 효과 차이에 관한 정보가 없으므로, B의 뒷받침 판정에서는 명백한 비근거 배경 문장이다."
+          }
+        ]
+      }
+    },
+    {
+      "id": "r5-cm-ind-3",
+      "indices": {
+        "ok": true,
+        "corrections": [],
+        "reason": "claim=5 유지: 현재 과제에 필요한 정보를 선택하는 기억의 유용성이 결론이다. support=[2,3,4] 유지: 부수적 세부의 한계, 절차 기억의 효용, 필요한 기억을 선택하는 방법이 사례를 완성한다. opposed=[0] 유지: 정확한 세부 재현량으로 기억을 평가하는 기준이 대조 대상이다.",
+        "disputedJudgement": [
+          {
+            "sentence": 1,
+            "borderline": true,
+            "reason": "제빵사가 부수적 세부를 기억하는 장면은 뒤의 대비 사례에 포함되므로 예시 근거의 일부로 묶을 수 있다. 개별 문장의 기능으로 보면 과제 적합성이나 효용 판단 없이 사례의 조건만 설정한다. supportDisputed=[1] 유지."
+          }
+        ]
+      }
+    },
+    {
+      "id": "r5-cm-ind-4",
+      "indices": {
+        "ok": true,
+        "corrections": [],
+        "reason": "claim=5 유지: 도로 확장이 교통량을 늘리는 경향이 결론이다. support=[2,3,4] 유지: 운전 수요 증가, 재혼잡, 도로 폐쇄 뒤의 이동 적응 사례가 이를 받친다. opposed=[0] 유지: 혼잡 해법으로 도로 건설을 택하는 도시의 관점이 반박 대상이다.",
+        "disputedJudgement": [
+          {
+            "sentence": 1,
+            "borderline": true,
+            "reason": "일시적 속도 개선은 2에서 운전 수요가 증가하는 출발 조건이므로 인과 근거의 일부로 읽을 수 있다. 반면 도로 건설의 단기 이익을 인정하는 양보로 보면 교통량 증가 결론을 직접 받치는 문장은 아니다. supportDisputed=[1] 유지."
+          }
+        ]
+      }
+    }
+  ],
+  "summary": {
+    "ok": 5,
+    "fix": 1
+  }
+}

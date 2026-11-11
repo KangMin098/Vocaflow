@@ -1,0 +1,30 @@
+{
+  "reviewer": "Claude Fable 5.1 (Claude Code subagent, independent reviewer)",
+  "reviewedAt": "2026-11-11T03:48:00Z",
+  "inputSha256": "b16b145139ae0f2c0b770b24f1918d198d2f0a79100dab6681de92fb9533aba3",
+  "id": "r5-cm-teach-1",
+  "verdict": "pass",
+  "readEvidence": {
+    "sentencesCounted": 7,
+    "note": "v4.2 를 v4.1 과 JSON 대조해 teach-1 만 바뀐 것(문장 4 · 선택지 ③)을 확인하고, 7문장·5선택지·teach 설명 7단계를 다시 읽었다. 다른 7문항은 바이트 동일."
+  },
+  "facts": {
+    "ok": true,
+    "issues": [
+      "문장 4가 '모든 실수가 정확히 어디서 기량이 끝나는지 보여 준다' 는 전칭·단정에서 'can show … still falls short' 의 가능성 서술로 바뀌어 과장이 사라졌다. 문장 5의 연주자 관찰 서술(오류 지점에서 멈춰 교정)은 v4.1 과 같이 Duke·Simmons·Cash 2009 와 어긋나지 않고 비율·수치 단정이 없다. 남은 사실 결함 없음."
+    ]
+  },
+  "rights": {
+    "originalityRisk": "low",
+    "suspectedSource": null,
+    "reason": "v4.2 수정은 문장 4의 표현 완화와 한국어 선택지 동사 교체뿐이라 권리 판단은 v4.1 과 같다. 통념→Yet→In fact→이유→음악가 예→재진술 구성과 '다음에 배울 지도' 비유가 특정 기출·교재 문장과 일치한다는 근거를 찾지 못했다."
+  },
+  "language": {
+    "issues": [
+      "문장 4 'A mistake can show where current skill still falls short, so …' 는 문법에 맞고, 'exactly' 를 뺀 뒤에도 so 절(주의를 그 지점으로 돌린다)이 자연스럽게 이어진다. teach 단계 3의 '5번은 왜 쓸모 있는지 이유를 댄다' 설명과 여전히 일치한다.",
+      "선택지 ③ '바르게 연주할 때까지' 로 바뀌어 악기를 특정하지 않는 본문(musicians · played)과 맞고, too_narrow 오답으로서 문장 5와 대응이 정확하다.",
+      "7문장의 난이도가 고르고 한국어 선택지 다섯 개 모두 뜻이 하나로 읽힌다. 남은 언어 결함 없음."
+    ]
+  },
+  "requiredChanges": []
+}
