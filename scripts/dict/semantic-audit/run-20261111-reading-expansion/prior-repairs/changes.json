@@ -1,0 +1,893 @@
+[
+  {
+    "word": "arguably",
+    "revision": "2026-08-30 10:20:22.549431+00",
+    "context": {
+      "pos": "adverb",
+      "primary_pos": "adverb",
+      "example_en": "She is arguably the finest violinist of her generation.",
+      "example_ko": "그녀는 아마도 자기 세대 최고의 바이올리니스트일 것이다."
+    },
+    "old_values": {
+      "meaning_ko": "거의 틀림없이",
+      "meanings_ko": [
+        {
+          "pos": "adverb",
+          "example": "She is arguably the finest violinist of her generation.",
+          "meaning": "거의 틀림없이, 주장하건대",
+          "example_ko": "그녀는 거의 틀림없이 자기 세대 최고의 바이올리니스트다."
+        }
+      ],
+      "senses": [
+        {
+          "pos": "adverb",
+          "examples": [],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "거의 틀림없이, 주장하건대",
+          "sense_idx": 0
+        }
+      ]
+    },
+    "new_values": {
+      "meaning_ko": "논거를 들어 말하자면, ~라고 주장할 수 있게",
+      "meanings_ko": [
+        {
+          "pos": "adverb",
+          "example": "She is arguably the finest violinist of her generation.",
+          "meaning": "논거를 들어 말하자면, ~라고 주장할 수 있게",
+          "example_ko": "그녀는 자기 세대 최고의 바이올리니스트라고 할 만하다."
+        }
+      ],
+      "senses": [
+        {
+          "pos": "adverb",
+          "examples": [],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "논거를 들어 말하자면, ~라고 주장할 수 있게",
+          "sense_idx": 0
+        }
+      ]
+    }
+  },
+  {
+    "word": "best-before date",
+    "revision": "2026-10-24 14:49:59.380838+00",
+    "context": {
+      "pos": "noun",
+      "primary_pos": "noun",
+      "example_en": "Check the best-before date on the milk before you pour it.",
+      "example_ko": "우유를 따르기 전에 품질 유지 기한을 확인해라."
+    },
+    "old_values": {
+      "meaning_ko": "유통기한",
+      "meanings_ko": [
+        {
+          "pos": "noun",
+          "example": "Check the best-before date on the milk before you pour it.",
+          "meaning": "유통기한, 품질 유지 기한",
+          "example_ko": "우유를 따르기 전에 유통기한을 확인하세요."
+        }
+      ],
+      "senses": [
+        {
+          "pos": "noun",
+          "examples": [],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "유통기한, 품질 유지 기한",
+          "sense_idx": 0
+        }
+      ],
+      "korean_learner_note": "안전 기한인 use-by date 와 달라서 이 날짜가 지나도 먹을 수는 있고 맛만 떨어진다. 영국식이라 미국에서는 best-by 를 쓴다."
+    },
+    "new_values": {
+      "meaning_ko": "품질 유지 기한",
+      "meanings_ko": [
+        {
+          "pos": "noun",
+          "example": "Check the best-before date on the milk before you pour it.",
+          "meaning": "품질 유지 기한",
+          "example_ko": "우유를 따르기 전에 품질 유지 기한을 확인하세요."
+        }
+      ],
+      "senses": [
+        {
+          "pos": "noun",
+          "examples": [],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "품질 유지 기한",
+          "sense_idx": 0
+        }
+      ],
+      "korean_learner_note": "best-before는 품질에 관한 날짜이고 use-by는 안전에 관한 날짜입니다. 포장의 보관·개봉 후 지침을 따르고 상태를 확인해야 하며, 날짜가 지났다는 이유만으로 안전하다고 단정하지 않습니다."
+    }
+  },
+  {
+    "word": "brandy",
+    "revision": "2026-08-30 10:31:02.953406+00",
+    "context": {
+      "meaning_ko": "브랜디",
+      "pos": "noun",
+      "primary_pos": "noun",
+      "example_en": "He poured a glass of brandy and warmed it gently by the fire.",
+      "example_ko": "그는 브랜디를 한 잔 따라 난롯가에서 살살 데웠다."
+    },
+    "old_values": {
+      "meanings_ko": [
+        {
+          "pos": "noun",
+          "example": "He poured a glass of brandy and warmed it gently by the fire.",
+          "meaning": "브랜디, 과일주",
+          "example_ko": "그는 브랜디를 한 잔 따라 불 옆에서 천천히 데웠다."
+        }
+      ],
+      "senses": [
+        {
+          "pos": "noun",
+          "examples": [],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "브랜디, 과일주",
+          "sense_idx": 0
+        }
+      ]
+    },
+    "new_values": {
+      "meanings_ko": [
+        {
+          "pos": "noun",
+          "example": "He poured a glass of brandy and warmed it gently by the fire.",
+          "meaning": "브랜디, 와인이나 과일 발효액을 증류한 술",
+          "example_ko": "그는 브랜디를 한 잔 따라 불 옆에서 천천히 데웠다."
+        }
+      ],
+      "senses": [
+        {
+          "pos": "noun",
+          "examples": [],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "브랜디, 와인이나 과일 발효액을 증류한 술",
+          "sense_idx": 0
+        }
+      ]
+    }
+  },
+  {
+    "word": "chromosome",
+    "revision": "2026-08-30 10:41:04.98359+00",
+    "context": {
+      "meaning_ko": "염색체",
+      "senses": [
+        {
+          "pos": "noun",
+          "examples": [],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "염색체",
+          "sense_idx": 0
+        }
+      ],
+      "pos": "noun",
+      "primary_pos": "noun"
+    },
+    "old_values": {
+      "example_en": "Each human cell contains 23 pairs of chromosomes carrying genetic code.",
+      "example_ko": "사람의 세포는 저마다 유전 정보를 담은 23쌍의 염색체를 갖고 있다.",
+      "meanings_ko": [
+        {
+          "pos": "noun",
+          "example": "Each human cell contains 23 pairs of chromosomes carrying genetic code.",
+          "meaning": "염색체",
+          "example_ko": "사람의 세포 하나하나에는 유전 암호를 담은 염색체 23쌍이 들어 있다."
+        }
+      ]
+    },
+    "new_values": {
+      "example_en": "Human chromosomes carry genetic information.",
+      "example_ko": "사람의 염색체는 유전 정보를 담고 있다.",
+      "meanings_ko": [
+        {
+          "pos": "noun",
+          "example": "Human chromosomes carry genetic information.",
+          "meaning": "염색체",
+          "example_ko": "사람의 염색체는 유전 정보를 담고 있다."
+        }
+      ]
+    }
+  },
+  {
+    "word": "dna",
+    "revision": "2026-10-24 14:50:14.251874+00",
+    "context": {
+      "meaning_ko": "디엔에이",
+      "pos": "noun",
+      "primary_pos": "noun",
+      "example_en": "Scientists studied the DNA to learn about the disease.",
+      "example_ko": "과학자들은 그 질병에 대해 알아내려고 디엔에이를 연구했다."
+    },
+    "old_values": {
+      "meanings_ko": [
+        {
+          "pos": "noun",
+          "example": "Scientists studied the DNA to learn about the disease.",
+          "meaning": "디엔에이(DNA), 유전자",
+          "example_ko": "과학자들은 그 질병을 알아내려고 디엔에이를 연구했다."
+        }
+      ],
+      "senses": [
+        {
+          "pos": "noun",
+          "examples": [],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "디엔에이(DNA), 유전자",
+          "sense_idx": 0
+        }
+      ]
+    },
+    "new_values": {
+      "meanings_ko": [
+        {
+          "pos": "noun",
+          "example": "Scientists studied the DNA to learn about the disease.",
+          "meaning": "디엔에이(DNA), 유전 정보를 담는 물질인 디옥시리보핵산",
+          "example_ko": "과학자들은 그 질병을 알아내려고 디엔에이를 연구했다."
+        }
+      ],
+      "senses": [
+        {
+          "pos": "noun",
+          "examples": [],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "디엔에이(DNA), 유전 정보를 담는 물질인 디옥시리보핵산",
+          "sense_idx": 0
+        }
+      ]
+    }
+  },
+  {
+    "word": "drop off",
+    "revision": "2026-09-06 02:29:38.797336+00",
+    "context": {
+      "meaning_ko": "내려 주다; 줄어들다; 깜빡 잠들다",
+      "senses": [
+        {
+          "pos": "phrasal verb",
+          "examples": [],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "(차로) 사람·물건을 내려 주다, 데려다 주다; (수·강도가) 줄어들다; 깜빡 잠들다",
+          "sense_idx": 0
+        }
+      ],
+      "pos": "phrasal_verb",
+      "primary_pos": "phrasal_verb",
+      "example_ko": null
+    },
+    "old_values": {
+      "example_en": "My lawyer said some of those charges will be dropped off.",
+      "meanings_ko": [
+        {
+          "pos": "phrasal_verb",
+          "example": "My lawyer said some of those charges will be dropped off.",
+          "meaning": "(차로) 사람·물건을 내려 주다, 데려다 주다",
+          "example_ko": "변호사는 그 혐의들 중 일부가 취하될 거라고 했다."
+        },
+        {
+          "pos": "phrasal_verb",
+          "meaning": "(수·강도가) 줄어들다, 감소하다",
+          "v_level": 6
+        },
+        {
+          "pos": "phrasal_verb",
+          "meaning": "깜빡 잠들다",
+          "v_level": 6
+        }
+      ]
+    },
+    "new_values": {
+      "example_en": "I will drop the children off at school.",
+      "meanings_ko": [
+        {
+          "pos": "phrasal_verb",
+          "example": "I will drop the children off at school.",
+          "meaning": "(차로) 사람·물건을 내려 주다, 데려다 주다",
+          "example_ko": "나는 아이들을 학교에 차로 데려다줄 것이다."
+        },
+        {
+          "pos": "phrasal_verb",
+          "meaning": "(수·강도가) 줄어들다, 감소하다",
+          "v_level": 6
+        },
+        {
+          "pos": "phrasal_verb",
+          "meaning": "깜빡 잠들다",
+          "v_level": 6
+        }
+      ]
+    }
+  },
+  {
+    "word": "electron",
+    "revision": "2026-10-24 14:50:22.472593+00",
+    "context": {
+      "meaning_ko": "전자",
+      "senses": [
+        {
+          "pos": "noun",
+          "examples": [],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "전자",
+          "sense_idx": 0
+        }
+      ],
+      "pos": "noun",
+      "primary_pos": "noun"
+    },
+    "old_values": {
+      "example_en": "Each electron orbits the nucleus of the atom at incredibly high speeds.",
+      "example_ko": "각 전자는 엄청나게 빠른 속도로 원자핵 주위를 돈다.",
+      "meanings_ko": [
+        {
+          "pos": "noun",
+          "example": "Each electron orbits the nucleus of the atom at incredibly high speeds.",
+          "meaning": "전자",
+          "example_ko": "전자 하나하나가 원자핵 주위를 엄청나게 빠른 속도로 돈다."
+        }
+      ]
+    },
+    "new_values": {
+      "example_en": "An electron carries a negative electric charge.",
+      "example_ko": "전자는 음의 전하를 띤다.",
+      "meanings_ko": [
+        {
+          "pos": "noun",
+          "example": "An electron carries a negative electric charge.",
+          "meaning": "전자",
+          "example_ko": "전자는 음의 전하를 띤다."
+        }
+      ]
+    }
+  },
+  {
+    "word": "full-time",
+    "revision": "2026-10-24 14:50:48.35986+00",
+    "context": {
+      "meaning_ko": "전임의",
+      "pos": "adjective",
+      "primary_pos": "adjective",
+      "example_en": "She left her part-time job for a full-time post at the library."
+    },
+    "old_values": {
+      "meanings_ko": [
+        {
+          "pos": "adjective",
+          "example": "She left her part-time job for a full-time post at the library.",
+          "meaning": "전임의, 정규직의",
+          "example_ko": "그녀는 시간제 일을 그만두고 도서관 전임 자리로 옮겼다."
+        }
+      ],
+      "senses": [
+        {
+          "pos": "adjective",
+          "examples": [],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "전임의, 정규직의",
+          "sense_idx": 0
+        }
+      ],
+      "example_ko": "그녀는 시간제 일을 그만두고 도서관의 정규직 자리로 옮겼다."
+    },
+    "new_values": {
+      "meanings_ko": [
+        {
+          "pos": "adjective",
+          "example": "She left her part-time job for a full-time post at the library.",
+          "meaning": "전임의, 전일제의",
+          "example_ko": "그녀는 시간제 일을 그만두고 도서관 전임 자리로 옮겼다."
+        }
+      ],
+      "senses": [
+        {
+          "pos": "adjective",
+          "examples": [],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "전임의, 전일제의",
+          "sense_idx": 0
+        }
+      ],
+      "example_ko": "그녀는 시간제 일을 그만두고 도서관의 전일제 자리로 옮겼다."
+    }
+  },
+  {
+    "word": "husky",
+    "revision": "2026-09-01 05:08:52.087877+00",
+    "context": {
+      "meaning_ko": "(목소리가) 쉰 듯 낮고 거친",
+      "meanings_ko": [
+        {
+          "pos": "adjective",
+          "example": "Her voice was low and husky after shouting all night.",
+          "meaning": "(목소리가) 쉰 듯 낮고 거친",
+          "v_level": 6,
+          "example_ko": "밤새 소리를 지른 탓에 그녀의 목소리는 낮고 쉬어 있었다."
+        },
+        {
+          "pos": "noun",
+          "example": "A team of huskies pulled the sled across the frozen lake.",
+          "meaning": "허스키 — 썰매를 끄는 개",
+          "v_level": 5,
+          "example_ko": "허스키 무리가 썰매를 끌고 얼어붙은 호수를 건넜다."
+        },
+        {
+          "pos": "adjective",
+          "example": "Two husky teenagers carried the heavy sofa up the stairs.",
+          "meaning": "덩치가 크고 다부진, 건장한",
+          "v_level": 6,
+          "example_ko": "덩치 큰 십 대 두 명이 무거운 소파를 위층으로 옮겼다."
+        }
+      ],
+      "senses": [
+        {
+          "pos": "adjective",
+          "v_level": 6,
+          "examples": [],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "(목소리가) 쉰 듯 낮고 거친",
+          "sense_idx": 0
+        },
+        {
+          "pos": "noun",
+          "v_level": 5,
+          "examples": [],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "허스키 — 썰매를 끄는 개",
+          "sense_idx": 1
+        },
+        {
+          "pos": "adjective",
+          "v_level": 6,
+          "examples": [],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "덩치가 크고 다부진, 건장한",
+          "sense_idx": 2
+        }
+      ],
+      "pos": "adjective",
+      "primary_pos": "noun",
+      "example_ko": null
+    },
+    "old_values": {
+      "example_en": "A team of husky pulled the sled across the frozen lake."
+    },
+    "new_values": {
+      "example_en": "A team of huskies pulled the sled across the frozen lake."
+    }
+  },
+  {
+    "word": "infinitive",
+    "revision": "2026-10-24 14:51:20.156084+00",
+    "context": {
+      "pos": "noun",
+      "primary_pos": "noun",
+      "example_en": "In English, the infinitive usually follows the word 'to', as in 'to learn'.",
+      "example_ko": "영어에서 부정사는 to learn처럼 보통 to 뒤에 온다."
+    },
+    "old_values": {
+      "meaning_ko": "(문법) 부정사 — to + 동사원형 형태; 부정법",
+      "meanings_ko": [
+        {
+          "pos": "noun",
+          "example": "Students often confuse the infinitive with the simple present tense.",
+          "meaning": "(문법) 부정사 — to + 동사원형 형태; 부정법",
+          "v_level": 7,
+          "example_ko": "학생들은 부정사를 단순 현재 시제와 자주 혼동한다."
+        },
+        {
+          "pos": "adjective",
+          "example": "The verb appears here in its infinitive form, without any ending.",
+          "meaning": "(문법) 부정사의, 부정사로 이루어진",
+          "v_level": 9,
+          "example_ko": "그 동사는 여기서 어미 없이 부정사 형태로 나타난다."
+        }
+      ],
+      "senses": [
+        {
+          "pos": "noun",
+          "v_level": 7,
+          "examples": [],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "(문법) 부정사 — to + 동사원형 형태; 부정법",
+          "sense_idx": 0
+        },
+        {
+          "pos": "adjective",
+          "v_level": 9,
+          "examples": [],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "(문법) 부정사의, 부정사로 이루어진",
+          "sense_idx": 1
+        }
+      ]
+    },
+    "new_values": {
+      "meaning_ko": "(문법) 부정사 — 동사원형을 쓰는 형태로, to가 붙거나 생략됨; 부정법",
+      "meanings_ko": [
+        {
+          "pos": "noun",
+          "example": "Students often confuse the infinitive with the simple present tense.",
+          "meaning": "(문법) 부정사 — 동사원형을 쓰는 형태로, to가 붙거나 생략됨; 부정법",
+          "v_level": 7,
+          "example_ko": "학생들은 부정사를 단순 현재 시제와 자주 혼동한다."
+        },
+        {
+          "pos": "adjective",
+          "example": "The verb appears here in its infinitive form, without any ending.",
+          "meaning": "(문법) 부정사의, 부정사로 이루어진",
+          "v_level": 9,
+          "example_ko": "그 동사는 여기서 어미 없이 부정사 형태로 나타난다."
+        }
+      ],
+      "senses": [
+        {
+          "pos": "noun",
+          "v_level": 7,
+          "examples": [],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "(문법) 부정사 — 동사원형을 쓰는 형태로, to가 붙거나 생략됨; 부정법",
+          "sense_idx": 0
+        },
+        {
+          "pos": "adjective",
+          "v_level": 9,
+          "examples": [],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "(문법) 부정사의, 부정사로 이루어진",
+          "sense_idx": 1
+        }
+      ]
+    }
+  },
+  {
+    "word": "intermittent",
+    "revision": "2026-11-11 04:54:02.695697+00",
+    "context": {
+      "meaning_ko": "간헐적인, 단속적인",
+      "pos": "adjective",
+      "primary_pos": "adjective",
+      "example_en": "The forecast warned of intermittent showers throughout the afternoon.",
+      "example_ko": "일기 예보는 오후 내내 간간이 소나기가 내린다고 알렸다."
+    },
+    "old_values": {
+      "meanings_ko": [
+        {
+          "pos": "adjective",
+          "example": "The forecast warned of intermittent showers throughout the afternoon.",
+          "meaning": "일정 간격으로 끊겼다 이어지기를 반복하는 (intermittent rain)",
+          "example_ko": "일기예보는 오후 내내 간헐적인 소나기가 내릴 것이라고 알렸다."
+        }
+      ],
+      "senses": [
+        {
+          "pos": "adjective",
+          "examples": [],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "일정 간격으로 끊겼다 이어지기를 반복하는 (intermittent rain)",
+          "sense_idx": 0
+        }
+      ]
+    },
+    "new_values": {
+      "meanings_ko": [
+        {
+          "pos": "adjective",
+          "example": "The forecast warned of intermittent showers throughout the afternoon.",
+          "meaning": "간헐적인, 끊겼다 이어지기를 반복하는 (intermittent rain)",
+          "example_ko": "일기예보는 오후 내내 간헐적인 소나기가 내릴 것이라고 알렸다."
+        }
+      ],
+      "senses": [
+        {
+          "pos": "adjective",
+          "examples": [],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "간헐적인, 끊겼다 이어지기를 반복하는 (intermittent rain)",
+          "sense_idx": 0
+        }
+      ]
+    }
+  },
+  {
+    "word": "luge",
+    "revision": "2026-11-11 04:52:47.167504+00",
+    "context": {
+      "pos": "noun",
+      "primary_pos": "noun",
+      "example_en": "She won a bronze medal in the women's luge at the Winter Olympics.",
+      "example_ko": "그녀는 동계 올림픽 여자 루지에서 동메달을 땄다."
+    },
+    "old_values": {
+      "meaning_ko": "루지 (1인용 썰매 종목)",
+      "meanings_ko": [
+        {
+          "pos": "noun",
+          "example": "He has trained for the luge since he was twelve.",
+          "meaning": "루지 (1인용 썰매 종목)",
+          "v_level": 10,
+          "example_ko": "그는 열두 살 때부터 루지 종목을 위해 훈련해 왔다."
+        },
+        {
+          "pos": "verb",
+          "example": "They luged down the icy track at terrifying speed.",
+          "meaning": "루지를 타다, 루지로 활주하다",
+          "v_level": 10,
+          "example_ko": "그들은 얼음 트랙을 무서운 속도로 루지를 타고 내려갔다."
+        }
+      ],
+      "senses": [
+        {
+          "pos": "noun",
+          "v_level": 10,
+          "examples": [],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "루지 (1인용 썰매 종목)",
+          "sense_idx": 0
+        },
+        {
+          "pos": "verb",
+          "v_level": 10,
+          "examples": [],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "루지를 타다, 루지로 활주하다",
+          "sense_idx": 1
+        }
+      ]
+    },
+    "new_values": {
+      "meaning_ko": "루지 (누워서 타는 썰매 경기)",
+      "meanings_ko": [
+        {
+          "pos": "noun",
+          "example": "He has trained for the luge since he was twelve.",
+          "meaning": "루지 (누워서 타는 썰매 경기)",
+          "v_level": 10,
+          "example_ko": "그는 열두 살 때부터 루지 종목을 위해 훈련해 왔다."
+        },
+        {
+          "pos": "verb",
+          "example": "They luged down the icy track at terrifying speed.",
+          "meaning": "루지를 타다, 루지로 활주하다",
+          "v_level": 10,
+          "example_ko": "그들은 얼음 트랙을 무서운 속도로 루지를 타고 내려갔다."
+        }
+      ],
+      "senses": [
+        {
+          "pos": "noun",
+          "v_level": 10,
+          "examples": [],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "루지 (누워서 타는 썰매 경기)",
+          "sense_idx": 0
+        },
+        {
+          "pos": "verb",
+          "v_level": 10,
+          "examples": [],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "루지를 타다, 루지로 활주하다",
+          "sense_idx": 1
+        }
+      ]
+    }
+  },
+  {
+    "word": "phosphate",
+    "revision": "2026-10-24 14:52:27.693227+00",
+    "context": {
+      "meaning_ko": "인산염",
+      "pos": "noun",
+      "primary_pos": "noun",
+      "example_en": "Excess phosphate from fertilisers can pollute nearby rivers.",
+      "example_ko": "비료에서 나온 과도한 인산염은 근처 강을 오염시킬 수 있다."
+    },
+    "old_values": {
+      "meanings_ko": [
+        {
+          "pos": "noun",
+          "example": "Excess phosphate from fertilisers can pollute nearby rivers.",
+          "meaning": "인을 함유한 화합물, 비료·세제에 사용",
+          "examples": [],
+          "register": "neutral",
+          "sense_en": "a salt or compound of phosphoric acid",
+          "sense_ko": "인을 함유한 화합물, 비료·세제에 사용",
+          "example_ko": "비료에서 흘러나온 과다한 인산염은 인근 하천을 오염시킬 수 있다."
+        }
+      ],
+      "senses": [
+        {
+          "pos": "noun",
+          "examples": [],
+          "register": "neutral",
+          "sense_en": "a salt or compound of phosphoric acid",
+          "sense_ko": "인을 함유한 화합물, 비료·세제에 사용",
+          "sense_idx": 0
+        }
+      ]
+    },
+    "new_values": {
+      "meanings_ko": [
+        {
+          "pos": "noun",
+          "example": "Excess phosphate from fertilisers can pollute nearby rivers.",
+          "meaning": "인산염 또는 인산 에스터; 비료·세제 등에 쓰임",
+          "examples": [],
+          "register": "neutral",
+          "sense_en": "a salt or compound of phosphoric acid",
+          "sense_ko": "인산염 또는 인산 에스터; 비료·세제 등에 쓰임",
+          "example_ko": "비료에서 흘러나온 과다한 인산염은 인근 하천을 오염시킬 수 있다."
+        }
+      ],
+      "senses": [
+        {
+          "pos": "noun",
+          "examples": [],
+          "register": "neutral",
+          "sense_en": "a salt or compound of phosphoric acid",
+          "sense_ko": "인산염 또는 인산 에스터; 비료·세제 등에 쓰임",
+          "sense_idx": 0
+        }
+      ]
+    }
+  },
+  {
+    "word": "polygamy",
+    "revision": "2026-10-24 14:52:33.639699+00",
+    "context": {
+      "senses": [],
+      "pos": "noun",
+      "primary_pos": "noun",
+      "example_en": "The history book explains how polygamy shaped family life in several old kingdoms."
+    },
+    "old_values": {
+      "meaning_ko": "일부다처제",
+      "meanings_ko": [
+        {
+          "pos": "noun",
+          "example": "The history book explains how polygamy shaped family life in several old kingdoms.",
+          "meaning": "일부다처제",
+          "v_level": 8,
+          "example_ko": "그 역사책은 일부다처제가 옛 여러 왕국의 가정생활을 어떻게 만들어 갔는지 설명한다."
+        }
+      ],
+      "example_ko": "그 역사책은 일부다처제가 몇몇 옛 왕국의 가정생활을 어떻게 형성했는지 설명한다."
+    },
+    "new_values": {
+      "meaning_ko": "복혼, 동시에 배우자를 여럿 두는 혼인 형태",
+      "meanings_ko": [
+        {
+          "pos": "noun",
+          "example": "The history book explains how polygamy shaped family life in several old kingdoms.",
+          "meaning": "복혼, 동시에 배우자를 여럿 두는 혼인 형태",
+          "v_level": 8,
+          "example_ko": "그 역사책은 복혼이 옛 여러 왕국의 가정생활을 어떻게 만들어 갔는지 설명한다."
+        }
+      ],
+      "example_ko": "그 역사책은 복혼이 몇몇 옛 왕국의 가정생활을 어떻게 형성했는지 설명한다."
+    }
+  },
+  {
+    "word": "receptor",
+    "revision": "2026-10-24 14:52:51.752454+00",
+    "context": {
+      "meaning_ko": "수용체",
+      "pos": "noun",
+      "primary_pos": "noun",
+      "example_en": "The drug binds to a specific receptor on the cell surface.",
+      "example_ko": "그 약은 세포 표면의 특정 수용체와 결합한다."
+    },
+    "old_values": {
+      "meanings_ko": [
+        {
+          "pos": "noun",
+          "example": "The drug binds to a specific receptor on the cell surface.",
+          "meaning": "(생물) 수용체 (호르몬·신경전달물질을 받아들이는 세포 표면의 단백질)",
+          "example_ko": "그 약은 세포 표면의 특정 수용체에 결합한다."
+        }
+      ],
+      "senses": [
+        {
+          "pos": "noun",
+          "examples": [],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "(생물) 수용체 (호르몬·신경전달물질을 받아들이는 세포 표면의 단백질)",
+          "sense_idx": 0
+        }
+      ]
+    },
+    "new_values": {
+      "meanings_ko": [
+        {
+          "pos": "noun",
+          "example": "The drug binds to a specific receptor on the cell surface.",
+          "meaning": "(생물) 수용체 — 세포 내부나 표면에서 특정 물질과 결합하여 세포의 반응을 일으키는 분자",
+          "example_ko": "그 약은 세포 표면의 특정 수용체에 결합한다."
+        }
+      ],
+      "senses": [
+        {
+          "pos": "noun",
+          "examples": [],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "(생물) 수용체 — 세포 내부나 표면에서 특정 물질과 결합하여 세포의 반응을 일으키는 분자",
+          "sense_idx": 0
+        }
+      ]
+    }
+  },
+  {
+    "word": "work from home",
+    "revision": "2026-10-24 14:54:09.133314+00",
+    "context": {
+      "meaning_ko": "재택근무하다",
+      "senses": [
+        {
+          "pos": "idiom",
+          "examples": [],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "재택근무하다, 집에서 일하다",
+          "sense_idx": 0
+        }
+      ],
+      "pos": "idiom",
+      "primary_pos": "idiom",
+      "example_ko": "작년부터 나는 일주일에 사흘을 재택근무한다."
+    },
+    "old_values": {
+      "example_en": "Since last year I work from home three days a week.",
+      "meanings_ko": [
+        {
+          "pos": "idiom",
+          "example": "Since last year I work from home three days a week.",
+          "meaning": "재택근무하다, 집에서 일하다",
+          "example_ko": "작년부터 나는 일주일에 사흘 재택근무를 한다."
+        }
+      ]
+    },
+    "new_values": {
+      "example_en": "Since last year I have worked from home three days a week.",
+      "meanings_ko": [
+        {
+          "pos": "idiom",
+          "example": "Since last year I have worked from home three days a week.",
+          "meaning": "재택근무하다, 집에서 일하다",
+          "example_ko": "작년부터 나는 일주일에 사흘 재택근무를 한다."
+        }
+      ]
+    }
+  }
+]

@@ -9,11 +9,13 @@ import { fileURLToPath } from 'node:url'
 const require = createRequire(path.resolve('apps/web/package.json'))
 const { PGlite } = require('@electric-sql/pglite')
 const dir = path.dirname(fileURLToPath(import.meta.url))
+const batch = process.env.DICT_READING_BATCH ?? 'fills'
+assert.ok(/^[a-z][a-z0-9-]{0,31}$/.test(batch))
 const read = name => fs.readFileSync(path.join(dir, name), 'utf8')
-const plan = JSON.parse(read('fills.changes.json'))
+const plan = JSON.parse(read(`${batch}.changes.json`))
 const snapshots = new Map(JSON.parse(read('fills.before.json')).map(r => [r.word, r]))
-const apply = read('fills.apply.sql').split('-- transaction-boundary')[1]
-const rollback = read('fills.rollback.sql').split('-- transaction-boundary')[1]
+const apply = read(`${batch}.apply.sql`).split('-- transaction-boundary')[1]
+const rollback = read(`${batch}.rollback.sql`).split('-- transaction-boundary')[1]
 const literal = value => "'" + value.replaceAll("'", "''") + "'"
 async function fixture() {
   const db = new PGlite()

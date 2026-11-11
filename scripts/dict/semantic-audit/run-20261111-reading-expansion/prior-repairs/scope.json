@@ -1,0 +1,14 @@
+{
+  "status": "PREPARED_NOT_APPROVED",
+  "dictionary_words": 16,
+  "dictionary_paths": 47,
+  "public_copy_rows": 225,
+  "public_copy_fields": 233,
+  "excluded_public_rows": 14,
+  "unresolved_prior_holds": 73,
+  "source": "Source-verified corrections from prior 89 held dictionary words; full originals preserved",
+  "apply_sha256": "cf34f71a344a42bf58a81688030dcab56b09f75d6a313acb2074cedc3d9c7e6a",
+  "rollback_sha256": "0f3677fe259c1e01153b8cb48cbd519265a1e38e5d8dc27ed61eaf1c182ed710",
+  "isolated_tests_passed": 9,
+  "independent_review": "vocab: dictionary corrections no blocker; library: source-less noun husky excluded, no other blocker"
+}

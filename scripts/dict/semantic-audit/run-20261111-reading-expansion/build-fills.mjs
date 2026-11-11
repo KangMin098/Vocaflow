@@ -8,6 +8,8 @@ import { fileURLToPath } from 'node:url'
 import { gateCollocations, gateSynonyms, gateIpa } from '../../w0906-fill-gates.mjs'
 
 const dir = path.dirname(fileURLToPath(import.meta.url))
+const batch = process.argv[2] ?? 'fills'
+assert.ok(/^[a-z][a-z0-9-]{0,31}$/.test(batch), 'Invalid batch name')
 const read = name => JSON.parse(fs.readFileSync(path.join(dir, name), 'utf8'))
 const write = (name, value) => fs.writeFileSync(path.join(dir, name), value)
 const dump = (name, value) => write(name, JSON.stringify(value, null, 2) + '\n')
@@ -19,7 +21,7 @@ const seen = new Set()
 let judged = 0
 let withheld = 0
 let chunks = 0
-const cohort = read('fills.cohort.json')
+const cohort = read(`${batch}.cohort.json`)
 for (const entry of cohort) {
   const filename = entry.file
   assert.ok(/^chunk-\d{3}\.out\.json$/.test(filename))
@@ -58,16 +60,16 @@ for (const entry of cohort) {
 }
 assert.ok(plan.length > 0)
 plan.sort((a, b) => a.word.localeCompare(b.word, 'en'))
-dump('fills.changes.json', plan)
+dump(`${batch}.changes.json`, plan)
 const literal = value => "'" + value.replaceAll("'", "''") + "'"
 const json = JSON.stringify(plan)
 assert.ok(!json.includes('$payload$'))
-const label = 'dict-reading-expansion-20261111-fill'
+const label = 'dict-reading-expansion-20261111-fill' + (batch === 'fills' ? '' : '-' + batch)
 for (const rollback of [false, true]) {
   const guard = rollback ? 'new_values' : 'old_values'
   const aim = rollback ? 'old_values' : 'new_values'
   const checkpoint = label + (rollback ? '-rollback' : '')
-  const sql = `-- scripts/dict/semantic-audit/run-20261111-reading-expansion/fills.${rollback ? 'rollback' : 'apply'}.sql
+  const sql = `-- scripts/dict/semantic-audit/run-20261111-reading-expansion/${batch}.${rollback ? 'rollback' : 'apply'}.sql
 -- ${plan.length} existing dictionary rows; missing collocations/synonyms/IPA only.
 -- Excludes held/fix words. No row insertion/deletion, DDL, publication or personal/copy updates.
 -- Source-context and target-value CAS; three sections MUST execute in separate transactions.
@@ -99,10 +101,12 @@ $fill$;
 SELECT public.record_db_health_checkpoint(${literal(checkpoint)}, 'after', 'Reading gap values updated; verify exact targets');
 SELECT status,count(*) FROM public.db_health_checkpoint_diff(${literal(checkpoint)}) GROUP BY status ORDER BY status;
 `
-  write(`fills.${rollback ? 'rollback' : 'apply'}.sql`, sql)
+  const filename = `${batch}.${rollback ? 'rollback' : 'apply'}.sql`
+  if (fs.existsSync(path.join(dir, `${batch}.applied.json`))) assert.equal(sql, fs.readFileSync(path.join(dir, filename), 'utf8').replaceAll('\r\n', '\n'), 'Cannot revise an already applied SQL batch')
+  write(filename, sql)
 }
 const count = field => plan.filter(row => Object.hasOwn(row.new_values, field)).length
 const hash = filename => crypto.createHash('sha256').update(fs.readFileSync(path.join(dir, filename))).digest('hex')
-const summary = { status: 'PREPARED_NOT_APPROVED', completed_chunks: chunks, judged_words: judged, withheld_words: withheld, rows: plan.length, fields: { collocations: count('collocations'), synonyms: count('synonyms'), ipa: count('ipa') }, apply_sha256: hash('fills.apply.sql'), rollback_sha256: hash('fills.rollback.sql') }
-dump('fills.scope.json', summary)
+const summary = { status: fs.existsSync(path.join(dir, `${batch}.applied.json`)) ? 'APPLIED_DB_VALUES_VERIFIED' : 'PREPARED_NOT_APPROVED', completed_chunks: chunks, judged_words: judged, withheld_words: withheld, rows: plan.length, fields: { collocations: count('collocations'), synonyms: count('synonyms'), ipa: count('ipa') }, apply_sha256: hash(`${batch}.apply.sql`), rollback_sha256: hash(`${batch}.rollback.sql`) }
+dump(`${batch}.scope.json`, summary)
 console.log(JSON.stringify(summary, null, 2))

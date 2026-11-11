@@ -1,0 +1,542 @@
+[
+  {
+    "word": "arguably",
+    "verdict": "fix",
+    "why": "근거를 들어 주장할 수 있다는 유보적 단언을 거의 확실함으로 번역하여 확실성의 정도가 달라졌다. 기존 학습 노트 및 상단 예문 번역과도 불일치한다.",
+    "sources": [
+      "https://www.collinsdictionary.com/dictionary/english/arguably"
+    ],
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "path": [],
+        "from": "거의 틀림없이",
+        "to": "논거를 들어 말하자면, ~라고 주장할 수 있게"
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          0,
+          "meaning"
+        ],
+        "from": "거의 틀림없이, 주장하건대",
+        "to": "논거를 들어 말하자면, ~라고 주장할 수 있게"
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          0,
+          "example_ko"
+        ],
+        "from": "그녀는 거의 틀림없이 자기 세대 최고의 바이올리니스트다.",
+        "to": "그녀는 자기 세대 최고의 바이올리니스트라고 할 만하다."
+      },
+      {
+        "column": "senses",
+        "path": [
+          0,
+          "sense_ko"
+        ],
+        "from": "거의 틀림없이, 주장하건대",
+        "to": "논거를 들어 말하자면, ~라고 주장할 수 있게"
+      }
+    ]
+  },
+  {
+    "word": "intermittent",
+    "verdict": "fix",
+    "why": "간헐적인 현상은 규칙적 또는 불규칙적 간격으로 발생할 수 있으므로 일정 간격이라는 필수 조건을 제거한다.",
+    "sources": [
+      "https://www.collinsdictionary.com/dictionary/english/intermittent"
+    ],
+    "changes": [
+      {
+        "column": "meanings_ko",
+        "path": [
+          0,
+          "meaning"
+        ],
+        "from": "일정 간격으로 끊겼다 이어지기를 반복하는 (intermittent rain)",
+        "to": "간헐적인, 끊겼다 이어지기를 반복하는 (intermittent rain)"
+      },
+      {
+        "column": "senses",
+        "path": [
+          0,
+          "sense_ko"
+        ],
+        "from": "일정 간격으로 끊겼다 이어지기를 반복하는 (intermittent rain)",
+        "to": "간헐적인, 끊겼다 이어지기를 반복하는 (intermittent rain)"
+      }
+    ]
+  },
+  {
+    "word": "brandy",
+    "verdict": "fix",
+    "why": "발효 과일주 자체와 이를 증류한 브랜디를 구분한다.",
+    "sources": [
+      "https://www.collinsdictionary.com/dictionary/english/brandy"
+    ],
+    "changes": [
+      {
+        "column": "meanings_ko",
+        "path": [
+          0,
+          "meaning"
+        ],
+        "from": "브랜디, 과일주",
+        "to": "브랜디, 와인이나 과일 발효액을 증류한 술"
+      },
+      {
+        "column": "senses",
+        "path": [
+          0,
+          "sense_ko"
+        ],
+        "from": "브랜디, 과일주",
+        "to": "브랜디, 와인이나 과일 발효액을 증류한 술"
+      }
+    ]
+  },
+  {
+    "word": "full-time",
+    "verdict": "fix",
+    "why": "근무시간의 전일제 여부와 고용계약의 정규직 여부를 혼동한 뜻과 예문 번역을 수정한다.",
+    "sources": [
+      "https://www.collinsdictionary.com/dictionary/english/full-time"
+    ],
+    "changes": [
+      {
+        "column": "meanings_ko",
+        "path": [
+          0,
+          "meaning"
+        ],
+        "from": "전임의, 정규직의",
+        "to": "전임의, 전일제의"
+      },
+      {
+        "column": "senses",
+        "path": [
+          0,
+          "sense_ko"
+        ],
+        "from": "전임의, 정규직의",
+        "to": "전임의, 전일제의"
+      },
+      {
+        "column": "example_ko",
+        "path": [],
+        "from": "그녀는 시간제 일을 그만두고 도서관의 정규직 자리로 옮겼다.",
+        "to": "그녀는 시간제 일을 그만두고 도서관의 전일제 자리로 옮겼다."
+      }
+    ]
+  },
+  {
+    "word": "infinitive",
+    "verdict": "fix",
+    "why": "부정사에는 to부정사와 to 없는 원형부정사가 모두 포함된다. 기존 학습 노트의 구분과 일치하도록 정의를 바로잡는다.",
+    "sources": [
+      "https://dictionary.cambridge.org/grammar/british-grammar/infinitives"
+    ],
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "path": [],
+        "from": "(문법) 부정사 — to + 동사원형 형태; 부정법",
+        "to": "(문법) 부정사 — 동사원형을 쓰는 형태로, to가 붙거나 생략됨; 부정법"
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          0,
+          "meaning"
+        ],
+        "from": "(문법) 부정사 — to + 동사원형 형태; 부정법",
+        "to": "(문법) 부정사 — 동사원형을 쓰는 형태로, to가 붙거나 생략됨; 부정법"
+      },
+      {
+        "column": "senses",
+        "path": [
+          0,
+          "sense_ko"
+        ],
+        "from": "(문법) 부정사 — to + 동사원형 형태; 부정법",
+        "to": "(문법) 부정사 — 동사원형을 쓰는 형태로, to가 붙거나 생략됨; 부정법"
+      }
+    ]
+  },
+  {
+    "word": "polygamy",
+    "verdict": "fix",
+    "why": "배우자를 동시에 여럿 두는 복혼 전체를 뜻하며 일부다처만을 뜻하지 않는다. 기존 노트와 맞춰 뜻과 번역을 수정한다.",
+    "sources": [
+      "https://www.collinsdictionary.com/dictionary/english/polygamy"
+    ],
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "path": [],
+        "from": "일부다처제",
+        "to": "복혼, 동시에 배우자를 여럿 두는 혼인 형태"
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          0,
+          "meaning"
+        ],
+        "from": "일부다처제",
+        "to": "복혼, 동시에 배우자를 여럿 두는 혼인 형태"
+      },
+      {
+        "column": "example_ko",
+        "path": [],
+        "from": "그 역사책은 일부다처제가 몇몇 옛 왕국의 가정생활을 어떻게 형성했는지 설명한다.",
+        "to": "그 역사책은 복혼이 몇몇 옛 왕국의 가정생활을 어떻게 형성했는지 설명한다."
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          0,
+          "example_ko"
+        ],
+        "from": "그 역사책은 일부다처제가 옛 여러 왕국의 가정생활을 어떻게 만들어 갔는지 설명한다.",
+        "to": "그 역사책은 복혼이 옛 여러 왕국의 가정생활을 어떻게 만들어 갔는지 설명한다."
+      }
+    ]
+  },
+  {
+    "word": "husky",
+    "verdict": "fix",
+    "why": "여러 마리 개로 구성된 무리를 가리키므로 명사 복수형 huskies가 필요하다. 상세 예문에는 이미 올바른 복수형이 있다.",
+    "sources": [
+      "https://www.collinsdictionary.com/dictionary/english/husky"
+    ],
+    "changes": [
+      {
+        "column": "example_en",
+        "path": [],
+        "from": "A team of husky pulled the sled across the frozen lake.",
+        "to": "A team of huskies pulled the sled across the frozen lake."
+      }
+    ]
+  },
+  {
+    "word": "work from home",
+    "verdict": "fix",
+    "why": "과거 특정 시점부터 현재까지 이어지는 상황을 since와 함께 나타내므로 현재완료로 고친다.",
+    "sources": [
+      "https://dictionary.cambridge.org/grammar/british-grammar/present-perfect-simple-i-"
+    ],
+    "changes": [
+      {
+        "column": "example_en",
+        "path": [],
+        "from": "Since last year I work from home three days a week.",
+        "to": "Since last year I have worked from home three days a week."
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          0,
+          "example"
+        ],
+        "from": "Since last year I work from home three days a week.",
+        "to": "Since last year I have worked from home three days a week."
+      }
+    ]
+  },
+  {
+    "word": "dna",
+    "verdict": "fix",
+    "why": "DNA 전체와 그 일부 구간인 유전자를 동의어로 처리한 정의를 구분한다.",
+    "sources": [
+      "https://www.genome.gov/about-genomics/fact-sheets/Deoxyribonucleic-Acid-Fact-Sheet"
+    ],
+    "changes": [
+      {
+        "column": "meanings_ko",
+        "path": [
+          0,
+          "meaning"
+        ],
+        "from": "디엔에이(DNA), 유전자",
+        "to": "디엔에이(DNA), 유전 정보를 담는 물질인 디옥시리보핵산"
+      },
+      {
+        "column": "senses",
+        "path": [
+          0,
+          "sense_ko"
+        ],
+        "from": "디엔에이(DNA), 유전자",
+        "to": "디엔에이(DNA), 유전 정보를 담는 물질인 디옥시리보핵산"
+      }
+    ]
+  },
+  {
+    "word": "chromosome",
+    "verdict": "fix",
+    "why": "사람의 모든 세포가 23쌍을 가진다는 단정에는 생식세포 등의 예외가 있다. 유전 정보를 담는다는 일반적인 사실을 자체 예문으로 제시한다.",
+    "sources": [
+      "https://www.genome.gov/genetics-glossary/Chromosome",
+      "https://research.nih.gov/genetics-glossary/Diploid"
+    ],
+    "changes": [
+      {
+        "column": "example_en",
+        "path": [],
+        "from": "Each human cell contains 23 pairs of chromosomes carrying genetic code.",
+        "to": "Human chromosomes carry genetic information."
+      },
+      {
+        "column": "example_ko",
+        "path": [],
+        "from": "사람의 세포는 저마다 유전 정보를 담은 23쌍의 염색체를 갖고 있다.",
+        "to": "사람의 염색체는 유전 정보를 담고 있다."
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          0,
+          "example"
+        ],
+        "from": "Each human cell contains 23 pairs of chromosomes carrying genetic code.",
+        "to": "Human chromosomes carry genetic information."
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          0,
+          "example_ko"
+        ],
+        "from": "사람의 세포 하나하나에는 유전 암호를 담은 염색체 23쌍이 들어 있다.",
+        "to": "사람의 염색체는 유전 정보를 담고 있다."
+      }
+    ]
+  },
+  {
+    "word": "electron",
+    "verdict": "fix",
+    "why": "모든 전자를 원자핵을 빠르게 공전하는 입자로 표현한 예문을 전자의 음전하라는 일반적 성질로 교체한다.",
+    "sources": [
+      "https://www.energy.gov/science/doe-explainselectrons"
+    ],
+    "changes": [
+      {
+        "column": "example_en",
+        "path": [],
+        "from": "Each electron orbits the nucleus of the atom at incredibly high speeds.",
+        "to": "An electron carries a negative electric charge."
+      },
+      {
+        "column": "example_ko",
+        "path": [],
+        "from": "각 전자는 엄청나게 빠른 속도로 원자핵 주위를 돈다.",
+        "to": "전자는 음의 전하를 띤다."
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          0,
+          "example"
+        ],
+        "from": "Each electron orbits the nucleus of the atom at incredibly high speeds.",
+        "to": "An electron carries a negative electric charge."
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          0,
+          "example_ko"
+        ],
+        "from": "전자 하나하나가 원자핵 주위를 엄청나게 빠른 속도로 돈다.",
+        "to": "전자는 음의 전하를 띤다."
+      }
+    ]
+  },
+  {
+    "word": "phosphate",
+    "verdict": "fix",
+    "why": "인을 포함한 화합물 전체가 아니라 인산의 염 또는 에스터를 가리킨다. meaning과 sense_ko의 중복 경로를 모두 고친다.",
+    "sources": [
+      "https://www.collinsdictionary.com/dictionary/english/phosphate"
+    ],
+    "changes": [
+      {
+        "column": "meanings_ko",
+        "path": [
+          0,
+          "meaning"
+        ],
+        "from": "인을 함유한 화합물, 비료·세제에 사용",
+        "to": "인산염 또는 인산 에스터; 비료·세제 등에 쓰임"
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          0,
+          "sense_ko"
+        ],
+        "from": "인을 함유한 화합물, 비료·세제에 사용",
+        "to": "인산염 또는 인산 에스터; 비료·세제 등에 쓰임"
+      },
+      {
+        "column": "senses",
+        "path": [
+          0,
+          "sense_ko"
+        ],
+        "from": "인을 함유한 화합물, 비료·세제에 사용",
+        "to": "인산염 또는 인산 에스터; 비료·세제 등에 쓰임"
+      }
+    ]
+  },
+  {
+    "word": "receptor",
+    "verdict": "fix",
+    "why": "수용체는 세포 표면뿐 아니라 세포 내부에도 존재하므로 위치를 표면에 한정한 정의를 수정한다.",
+    "sources": [
+      "https://www.cancer.gov/publications/dictionaries/cancer-terms/def/receptor"
+    ],
+    "changes": [
+      {
+        "column": "meanings_ko",
+        "path": [
+          0,
+          "meaning"
+        ],
+        "from": "(생물) 수용체 (호르몬·신경전달물질을 받아들이는 세포 표면의 단백질)",
+        "to": "(생물) 수용체 — 세포 내부나 표면에서 특정 물질과 결합하여 세포의 반응을 일으키는 분자"
+      },
+      {
+        "column": "senses",
+        "path": [
+          0,
+          "sense_ko"
+        ],
+        "from": "(생물) 수용체 (호르몬·신경전달물질을 받아들이는 세포 표면의 단백질)",
+        "to": "(생물) 수용체 — 세포 내부나 표면에서 특정 물질과 결합하여 세포의 반응을 일으키는 분자"
+      }
+    ]
+  },
+  {
+    "word": "luge",
+    "verdict": "fix",
+    "why": "루지에는 1인승과 2인승 경기가 모두 있으므로 종목을 1인용으로 한정하지 않는다.",
+    "sources": [
+      "https://www.fil-luge.org/en/rules/rules-luge-artificial-track"
+    ],
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "path": [],
+        "from": "루지 (1인용 썰매 종목)",
+        "to": "루지 (누워서 타는 썰매 경기)"
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          0,
+          "meaning"
+        ],
+        "from": "루지 (1인용 썰매 종목)",
+        "to": "루지 (누워서 타는 썰매 경기)"
+      },
+      {
+        "column": "senses",
+        "path": [
+          0,
+          "sense_ko"
+        ],
+        "from": "루지 (1인용 썰매 종목)",
+        "to": "루지 (누워서 타는 썰매 경기)"
+      }
+    ]
+  },
+  {
+    "word": "best-before date",
+    "verdict": "fix",
+    "why": "품질 유지 날짜와 유통·소비 기한을 구분한다. 날짜가 지나도 항상 안전하며 맛만 떨어진다는 단정을 제거하고 보관 조건과 상태 확인을 안내한다.",
+    "sources": [
+      "https://www.foodstandards.gov.scot/consumer-advice/food-labels/use-by-and-best-before-dates",
+      "https://www.canada.ca/en/health-canada/services/general-food-safety-tips/how-read-food-date-labels-packaging.html"
+    ],
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "path": [],
+        "from": "유통기한",
+        "to": "품질 유지 기한"
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          0,
+          "meaning"
+        ],
+        "from": "유통기한, 품질 유지 기한",
+        "to": "품질 유지 기한"
+      },
+      {
+        "column": "senses",
+        "path": [
+          0,
+          "sense_ko"
+        ],
+        "from": "유통기한, 품질 유지 기한",
+        "to": "품질 유지 기한"
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          0,
+          "example_ko"
+        ],
+        "from": "우유를 따르기 전에 유통기한을 확인하세요.",
+        "to": "우유를 따르기 전에 품질 유지 기한을 확인하세요."
+      },
+      {
+        "column": "korean_learner_note",
+        "path": [],
+        "from": "안전 기한인 use-by date 와 달라서 이 날짜가 지나도 먹을 수는 있고 맛만 떨어진다. 영국식이라 미국에서는 best-by 를 쓴다.",
+        "to": "best-before는 품질에 관한 날짜이고 use-by는 안전에 관한 날짜입니다. 포장의 보관·개봉 후 지침을 따르고 상태를 확인해야 하며, 날짜가 지났다는 이유만으로 안전하다고 단정하지 않습니다."
+      }
+    ]
+  },
+  {
+    "word": "drop off",
+    "verdict": "fix",
+    "why": "혐의 취하는 drop charges이며 사람을 차로 내려 주는 첫 뜻을 보여 주지 않는다. 해당 뜻의 자체 작성 예문과 번역으로 교체한다.",
+    "sources": [
+      "https://www.collinsdictionary.com/dictionary/english/drop-off"
+    ],
+    "changes": [
+      {
+        "column": "example_en",
+        "path": [],
+        "from": "My lawyer said some of those charges will be dropped off.",
+        "to": "I will drop the children off at school."
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          0,
+          "example"
+        ],
+        "from": "My lawyer said some of those charges will be dropped off.",
+        "to": "I will drop the children off at school."
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          0,
+          "example_ko"
+        ],
+        "from": "변호사는 그 혐의들 중 일부가 취하될 거라고 했다.",
+        "to": "나는 아이들을 학교에 차로 데려다줄 것이다."
+      }
+    ]
+  }
+]
