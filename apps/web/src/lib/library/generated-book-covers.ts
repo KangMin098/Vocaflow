@@ -107,6 +107,54 @@ const GENERATED_BOOK_COVERS: Record<string, { title: string; url: string }> = {
   "1486c4cb-0ac1-4147-8984-7607c1c525ee": {
     "title": "Tractatus Logico-Philosophicus",
     "url": "/images/catalog-artwork/tractatus-logico-philosophicus-20261111.webp"
+  },
+  "42f3bce4-5cae-4cda-ae40-f1da16d8ad99": {
+    "title": "Hamlet",
+    "url": "/images/catalog-artwork/hamlet-20261111.webp"
+  },
+  "37e67ddb-9b24-4121-a85b-9bdf4e357cf2": {
+    "title": "Macbeth",
+    "url": "/images/catalog-artwork/macbeth-20261111.webp"
+  },
+  "7342926e-3e0c-445c-856e-3ae505d3466f": {
+    "title": "King Lear",
+    "url": "/images/catalog-artwork/king-lear-20261111.webp"
+  },
+  "492ba39d-e4ed-4242-847c-8f18416d6a76": {
+    "title": "Northanger Abbey",
+    "url": "/images/catalog-artwork/northanger-abbey-20261111.webp"
+  },
+  "7d104710-ec65-437c-972a-8261c7a63144": {
+    "title": "A Connecticut Yankee in King Arthur’s Court",
+    "url": "/images/catalog-artwork/connecticut-yankee-20261111.webp"
+  },
+  "368b7861-48b9-478d-b15e-7e8236e364b2": {
+    "title": "Children’s Stories",
+    "url": "/images/catalog-artwork/childrens-stories-20261111.webp"
+  },
+  "84a04c2d-d9aa-411c-af6f-a627fc94c20f": {
+    "title": "The Three Musketeers",
+    "url": "/images/catalog-artwork/the-three-musketeers-20261111.webp"
+  },
+  "3c6ba094-65ec-42e1-993a-f9bcd33e1bae": {
+    "title": "The Island of Doctor Moreau",
+    "url": "/images/catalog-artwork/the-island-of-doctor-moreau-20261111.webp"
+  },
+  "a353ff94-a59b-4a24-aff4-b6eb07b8a792": {
+    "title": "Five Weeks in a Balloon",
+    "url": "/images/catalog-artwork/five-weeks-in-a-balloon-20261111.webp"
+  },
+  "1fb12722-2677-4bdf-ab5d-004f6e4005ea": {
+    "title": "Bleak House",
+    "url": "/images/catalog-artwork/bleak-house-20261111.webp"
+  },
+  "b6864c3c-eb1e-4847-8803-177f07ec4b8f": {
+    "title": "A Little Princess",
+    "url": "/images/catalog-artwork/a-little-princess-20261111.webp"
+  },
+  "a769194b-9d7e-4e47-bb6a-083d71e05c0f": {
+    "title": "Tono-Bungay",
+    "url": "/images/catalog-artwork/tono-bungay-20261111.webp"
   }
 }
 

@@ -196,6 +196,114 @@
       "author": "Ludwig Wittgenstein",
       "file": "apps/web/public/images/catalog-artwork/tractatus-logico-philosophicus-20261111.webp",
       "prompt": "Create one original premium fullbleed vertical 2:3 book cover. Title EXACTLY 'TRACTATUS LOGICO-PHILOSOPHICUS', author EXACTLY 'LUDWIG WITTGENSTEIN'. An elegantly constructed architectural maze of thin intersecting lines, translucent planes, logical branching paths and a small doorway opening to a luminous sky. Thoughtful mathematical visual metaphor, ink blue, pale ivory and vermilion. Contemporary editorial gouache illustration and refined textured printmaking, appealing to curious teenage and adult readers. Strong thumbnail-readable visual hierarchy, title large and beautifully typeset with generous safe margins, author smaller at bottom. Flat front cover only. No extra text, badges, logos, watermarks, borders or mockup. Do not copy an existing commercial cover."
+    },
+    {
+      "id": "42f3bce4-5cae-4cda-ae40-f1da16d8ad99",
+      "title": "Hamlet",
+      "author": "William Shakespeare",
+      "file": "apps/web/public/images/catalog-artwork/hamlet-20261111.webp",
+      "prompt": "Create an original premium illustrated literary book cover, fullbleed flat front artwork, vertical2:3 1024x1536, no mockup no logo. Exact beautifully typeset title \"HAMLET\" and author \"WILLIAM SHAKESPEARE\". A thoughtful young adult Danish prince in black Renaissance clothing stands alone on an ancient stone castle balcony above a cold moonlit sea. A small theatrical skull rests on the parapet, white wildflowers and drifting fog, Elsinore towers silhouetted behind. Psychological mystery, melancholy and contemplation, no violence or injury. Deep midnight indigo and sea green with pale silver moonlight and one warm amber window. Luxurious finely detailed painterly editorial illustration, dramatic cinematic depth, visually distinct from film adaptations, no actor likeness. Strong readable ivory serif title upper third, author bottom, no other text. Original composition and design.",
+      "selection_basis": "weekly-author-popularity",
+      "popularity_source": "https://www.gutenberg.org/browse/scores/top"
+    },
+    {
+      "id": "37e67ddb-9b24-4121-a85b-9bdf4e357cf2",
+      "title": "Macbeth",
+      "author": "William Shakespeare",
+      "file": "apps/web/public/images/catalog-artwork/macbeth-20261111.webp",
+      "prompt": "Create an original premium illustrated literary book cover, fullbleed flat front artwork, vertical2:3 1024x1536 no mockup no logos. Exact beautifully typeset title \"MACBETH\" and author \"WILLIAM SHAKESPEARE\". Symbolic Scottish tragedy: a weathered golden crown rests on dark mossy stone in a misty highland forest at twilight, a distant medieval fortress beyond the trees, three faint raven silhouettes in a turbulent smoky sky. Atmospheric image of ambition and fate, no people fighting, no weapons, no blood. Deep forest green and charcoal, cool mist, amber crown catching last light, subtle crimson heather. Rich sophisticated painterly literary illustration with intricate stone and foliage textures, compelling at thumbnail scale. Original cover composition, not a film poster or existing edition copy. Bold legible cream serif title upper quarter, author at bottom. No extra text.",
+      "selection_basis": "weekly-author-popularity",
+      "popularity_source": "https://www.gutenberg.org/browse/scores/top"
+    },
+    {
+      "id": "7342926e-3e0c-445c-856e-3ae505d3466f",
+      "title": "King Lear",
+      "author": "William Shakespeare",
+      "file": "apps/web/public/images/catalog-artwork/king-lear-20261111.webp",
+      "prompt": "Create an original premium illustrated literary book cover, fullbleed flat front artwork, vertical2:3 1024x1536 no mockup no logos. Exact beautifully typeset title \"KING LEAR\" and author \"WILLIAM SHAKESPEARE\". A dignified elderly king with silver hair and a weathered deep burgundy cloak stands on a windswept heath, viewed in three quarter profile, holding a plain walking staff. A small tarnished crown lies among white heather foreground, distant dark fortress and dramatic cloudbreak behind. Painterly image of pride, age, family and fragile humanity, moving and contemplative rather than violent. Storm slate blue, antique silver, burgundy and warm gold rays breaking through clouds; exquisite detailed literary illustration, cinematic landscape depth. Original composition, no actor likeness, no existing cover imitation. Clear large ivory serif title upper third and author bottom, no other words.",
+      "selection_basis": "weekly-author-popularity",
+      "popularity_source": "https://www.gutenberg.org/browse/scores/top"
+    },
+    {
+      "id": "492ba39d-e4ed-4242-847c-8f18416d6a76",
+      "title": "Northanger Abbey",
+      "author": "Jane Austen",
+      "file": "apps/web/public/images/catalog-artwork/northanger-abbey-20261111.webp",
+      "prompt": "Use case: illustration-story. Asset type: original digital literary book cover for an English reading library. Create one finished full-bleed vertical 2:3 cover at 1024x1536. Scene: A grand Gothic English abbey set among winding garden paths, climbing roses and dark cypress trees beneath a luminous violet evening sky; one warmly glowing library window hints at curiosity and imagination. Elegant, witty, romantic literary mystery. Style: premium contemporary editorial gouache illustration with tactile screenprinted grain and richly layered shapes, striking polished composition for teen and adult readers. Palette: dusky plum, moss green, parchment cream, muted rose. Clearly legible large elegant literary serif typography integrated into intentional negative space. Render exact title \"NORTHANGER ABBEY\" and exact author \"JANE AUSTEN\". Long title may be arranged in balanced lines. Keep all typography inside generous safe margins and readable at thumbnail size. No other words. Flat artwork filling canvas, no book mockup, no borders, no logos, no watermark. Original composition, do not imitate an existing edition cover.",
+      "selection_basis": "weekly-author-popularity",
+      "popularity_source": "https://www.gutenberg.org/browse/scores/top"
+    },
+    {
+      "id": "7d104710-ec65-437c-972a-8261c7a63144",
+      "title": "A Connecticut Yankee in King Arthur’s Court",
+      "author": "Mark Twain",
+      "file": "apps/web/public/images/catalog-artwork/connecticut-yankee-20261111.webp",
+      "prompt": "Use case: illustration-story. Asset type: original digital literary book cover for an English reading library. Create one finished full-bleed vertical 2:3 cover at 1024x1536. Scene: An ingenious elegant visual juxtaposition: a medieval stone castle and a tiny armored knight stand beneath a great golden sun whose outer rays subtly resemble clockwork gears, distant emerald rolling hills. Playful imaginative time-travel adventure with sophisticated symbolic composition. Style: premium contemporary editorial gouache illustration with tactile screenprinted grain and richly layered shapes, striking polished composition for teen and adult readers. Palette: royal blue, burnished gold, forest green, cream. Clearly legible large elegant literary serif typography integrated into intentional negative space. Render exact title \"A CONNECTICUT YANKEE IN KING ARTHUR’S COURT\" and exact author \"MARK TWAIN\". Long title may be arranged in balanced lines. Keep all typography inside generous safe margins and readable at thumbnail size. No other words. Flat artwork filling canvas, no book mockup, no borders, no logos, no watermark. Original composition, do not imitate an existing edition cover.",
+      "selection_basis": "weekly-author-popularity",
+      "popularity_source": "https://www.gutenberg.org/browse/scores/top"
+    },
+    {
+      "id": "368b7861-48b9-478d-b15e-7e8236e364b2",
+      "title": "Children’s Stories",
+      "author": "Oscar Wilde",
+      "file": "apps/web/public/images/catalog-artwork/childrens-stories-20261111.webp",
+      "prompt": "Use case: illustration-story. Asset type: original digital literary book cover for an English reading library. Create one finished full-bleed vertical 2:3 cover at 1024x1536. Scene: An enchanting moonlit walled garden with a blossoming tree, a delicate swallow in flight and a beautiful gilded fairy-tale statue in the distance. Lyrical timeless wonder, rich leaves and tiny stars, charming but sophisticated illustrated literature. Style: premium contemporary editorial gouache illustration with tactile screenprinted grain and richly layered shapes, striking polished composition for teen and adult readers. Palette: midnight teal, antique gold, blossom pink, moonlit ivory. Clearly legible large elegant literary serif typography integrated into intentional negative space. Render exact title \"CHILDREN’S STORIES\" and exact author \"OSCAR WILDE\". Long title may be arranged in balanced lines. Keep all typography inside generous safe margins and readable at thumbnail size. No other words. Flat artwork filling canvas, no book mockup, no borders, no logos, no watermark. Original composition, do not imitate an existing edition cover.",
+      "selection_basis": "weekly-author-popularity",
+      "popularity_source": "https://www.gutenberg.org/browse/scores/top"
+    },
+    {
+      "id": "84a04c2d-d9aa-411c-af6f-a627fc94c20f",
+      "title": "The Three Musketeers",
+      "author": "Alexandre Dumas",
+      "file": "apps/web/public/images/catalog-artwork/the-three-musketeers-20261111.webp",
+      "prompt": "Use case: illustration-story. Asset type: learner-facing classic book cover in a streaming-style book catalog. Create an ORIGINAL premium full-bleed vertical 2:3 cover illustration, flat artwork only. Three seventeenth century French musketeers and one young companion, original characters seen mostly from behind in sweeping cloaks and plumed hats, raising slender rapiers together above a rainlit Paris courtyard, dramatic cathedral silhouettes and sunset clouds. Swashbuckling camaraderie, royal blue, crimson and antique gold. Refined painterly editorial detail, polished cinematic light, sophisticated composition and strong thumbnail legibility, appealing to teens and adults learning English. Large elegant precise display typography \"THE THREE MUSKETEERS\" in the upper third, small author typography \"ALEXANDRE DUMAS\" near bottom, generous safe margins. Spell both texts exactly. No other text, logos, watermark, badges, borders, book mockup, existing film adaptation designs or actor likenesses.",
+      "selection_basis": "weekly-author-popularity",
+      "popularity_source": "https://www.gutenberg.org/browse/scores/top"
+    },
+    {
+      "id": "3c6ba094-65ec-42e1-993a-f9bcd33e1bae",
+      "title": "The Island of Doctor Moreau",
+      "author": "H. G. Wells",
+      "file": "apps/web/public/images/catalog-artwork/the-island-of-doctor-moreau-20261111.webp",
+      "prompt": "Use case: illustration-story. Asset type: learner-facing classic book cover in a streaming-style book catalog. Create an ORIGINAL premium full-bleed vertical 2:3 cover illustration, flat artwork only. A mysterious remote tropical island under storm clouds, foreground abandoned Victorian scientific instruments beside a tangled jungle path, a distant illuminated laboratory on a crag, subtle unsettling ambiguous animal shadows in foliage but no gore or violence. Literary science fiction suspense, emerald black, cold turquoise and amber light. Refined painterly editorial detail, polished cinematic light, sophisticated composition and strong thumbnail legibility, appealing to teens and adults learning English. Large elegant precise display typography \"THE ISLAND OF DOCTOR MOREAU\" in the upper third, small author typography \"H. G. WELLS\" near bottom, generous safe margins. Spell both texts exactly. No other text, logos, watermark, badges, borders, book mockup, existing film adaptation designs or actor likenesses.",
+      "selection_basis": "weekly-author-popularity",
+      "popularity_source": "https://www.gutenberg.org/browse/scores/top"
+    },
+    {
+      "id": "a353ff94-a59b-4a24-aff4-b6eb07b8a792",
+      "title": "Five Weeks in a Balloon",
+      "author": "Jules Verne",
+      "file": "apps/web/public/images/catalog-artwork/five-weeks-in-a-balloon-20261111.webp",
+      "prompt": "Use case: illustration-story. Asset type: learner-facing classic book cover in a streaming-style book catalog. Create an ORIGINAL premium full-bleed vertical 2:3 cover illustration, flat artwork only. An elegant enormous nineteenth century hot air balloon with a woven exploration gondola drifting above a spectacular African landscape of savannah, river bends and distant mountains, small explorer silhouettes in basket, luminous dawn sky. Awe and discovery, antique adventure illustration elevated cinematically, warm ochre, sky blue and burnt orange. Refined painterly editorial detail, polished cinematic light, sophisticated composition and strong thumbnail legibility, appealing to teens and adults learning English. Large elegant precise display typography \"FIVE WEEKS IN A BALLOON\" in the upper third, small author typography \"JULES VERNE\" near bottom, generous safe margins. Spell both texts exactly. No other text, logos, watermark, badges, borders, book mockup, existing film adaptation designs or actor likenesses.",
+      "selection_basis": "weekly-author-popularity",
+      "popularity_source": "https://www.gutenberg.org/browse/scores/top"
+    },
+    {
+      "id": "1fb12722-2677-4bdf-ab5d-004f6e4005ea",
+      "title": "Bleak House",
+      "author": "Charles Dickens",
+      "file": "apps/web/public/images/catalog-artwork/bleak-house-20261111.webp",
+      "prompt": "Create a premium original fullbleed portrait 2:3 literary book cover. A mysterious Victorian London street in thick amber fog, grand courthouse facade, a single lit window, drifting paper sheets and a small empty carriage, no people. Richly textured editorial gouache and fine printmaking, cinematic light, clear distinctive composition appealing to teenage and adult readers. Large beautiful serif title EXACTLY 'BLEAK HOUSE' in upper third and author EXACTLY 'CHARLES DICKENS' at bottom. Typography perfectly legible with safe margins. Original scene, no existing edition imitation, no additional copy, no logo, watermark, border or physical book mockup.",
+      "selection_basis": "weekly-author-popularity",
+      "popularity_source": "https://www.gutenberg.org/browse/scores/top"
+    },
+    {
+      "id": "b6864c3c-eb1e-4847-8803-177f07ec4b8f",
+      "title": "A Little Princess",
+      "author": "Frances Hodgson Burnett",
+      "file": "apps/web/public/images/catalog-artwork/a-little-princess-20261111.webp",
+      "prompt": "Create a premium original fullbleed portrait 2:3 literary book cover. A modest Victorian attic transformed by imagination: warm lantern, embroidered fabrics, treasured book, a small potted flower and rain on a skylight, no people, hopeful rich storytelling. Richly textured editorial gouache and fine printmaking, cinematic light, clear distinctive composition appealing to teenage and adult readers. Large beautiful serif title EXACTLY 'A LITTLE PRINCESS' in upper third and author EXACTLY 'FRANCES HODGSON BURNETT' at bottom. Typography perfectly legible with safe margins. Original scene, no existing edition imitation, no additional copy, no logo, watermark, border or physical book mockup.",
+      "selection_basis": "weekly-author-popularity",
+      "popularity_source": "https://www.gutenberg.org/browse/scores/top"
+    },
+    {
+      "id": "a769194b-9d7e-4e47-bb6a-083d71e05c0f",
+      "title": "Tono-Bungay",
+      "author": "H. G. Wells",
+      "file": "apps/web/public/images/catalog-artwork/tono-bungay-20261111.webp",
+      "prompt": "Create a premium original fullbleed portrait 2:3 literary book cover. An elegant fictional amber tonic bottle without any label text rises above early twentieth-century London factories and advertising billboards represented as blank geometric shapes, a distant experimental flying machine, satire of commercial ambition in teal and gold. Richly textured editorial gouache and fine printmaking, cinematic light, clear distinctive composition appealing to teenage and adult readers. Large beautiful serif title EXACTLY 'TONO-BUNGAY' in upper third and author EXACTLY 'H. G. WELLS' at bottom. Typography perfectly legible with safe margins. Original scene, no existing edition imitation, no additional copy, no logo, watermark, border or physical book mockup.",
+      "selection_basis": "weekly-author-popularity",
+      "popularity_source": "https://www.gutenberg.org/browse/scores/top"
     }
   ],
   "failed_titles": [

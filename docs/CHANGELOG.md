@@ -1,4 +1,5 @@
 # CHANGELOG
+- feat(library): 주간 인기 작가의 기존 발행 도서로 표지 12종을 추가해 총 37종에 연결했다. 도서 순위와 작가 인기 기준을 생성 기록에 구분하고 전체 이미지·도서 연결을 계약 테스트로 확인한다.
 - feat(library): Gutenberg 주간 인기와 기존 발행 도서를 대조해 AI 표지 25장을 제작하고 서가·탐색·상세·내 서가에 연결했다. 원본 표지 URL과 DB는 보존하며 제목이 잘리지 않도록 세로 이미지를 담는다. 생성 프롬프트·대상은 scripts/lcp/book-cover-artwork-20261111.json에 보존한다.
 - data(dict): Applied approved final reading semantic repairs: 48 dictionary words/105 paths and 181 public copies/184 fields. Exact DB values verified 48/48 and 181/181; all 194 context exclusions unchanged. Expanded round totals: 5,236 gap words, 70 semantic words, 426 public copies; 1,051 reading-review holds retained.
 - data(dict): Completed first-pass review of 21,125 reading dictionary words; 1,105 holds retained. Applied approved second fill batch to 2,445 distinct words (2,130 collocations, 221 synonyms, 94 IPA); exact DB target/context verification 2,445/2,445, seven isolated tests passed, separate checkpoints and guarded rollback preserved.

@@ -1,5 +1,6 @@
 // apps/web/src/lib/library/__tests__/generated-book-covers.test.ts
 import { describe, expect, it } from 'vitest'
+import { readFileSync } from 'node:fs'
 import { resolveBookCoverImageUrl } from '../generated-book-covers'
 
 const covers = [
@@ -9,6 +10,20 @@ const covers = [
 ] as const
 
 describe('resolveBookCoverImageUrl', () => {
+  it('connects every recorded cover to its book and an existing WebP asset', () => {
+    const root = new URL('../../../../../../', import.meta.url)
+    const manifest = JSON.parse(readFileSync(new URL('scripts/lcp/book-cover-artwork-20261111.json', root), 'utf8')) as {
+      assets: { id: string; title: string; file: string }[]
+    }
+    expect(new Set(manifest.assets.map(asset => asset.id)).size).toBe(manifest.assets.length)
+    for (const asset of manifest.assets) {
+      expect(resolveBookCoverImageUrl(asset)).toBe(asset.file.replace('apps/web/public', ''))
+      const bytes = readFileSync(new URL(asset.file, root))
+      expect(bytes.toString('ascii', 0, 4)).toBe('RIFF')
+      expect(bytes.toString('ascii', 8, 12)).toBe('WEBP')
+    }
+  })
+
   it.each(covers)('uses generated artwork for the matching catalog book %s', (id, title, slug) => {
     expect(resolveBookCoverImageUrl({ id, title, cover_image_url: '/original.webp' }))
       .toBe(`/images/catalog-artwork/${slug}-20261111.webp`)
