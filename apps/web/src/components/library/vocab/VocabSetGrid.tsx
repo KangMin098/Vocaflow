@@ -23,6 +23,7 @@ import { track } from '@/lib/analytics/client'
 import { CategoryMatrix } from './CategoryMatrix'
 import { VOCAB_CATEGORIES, categoryImportance, type VocabCategoryId } from './categories'
 import { SubscribeSuccessToast, type SubscribeToastData } from './SubscribeSuccessToast'
+import { clearSubscribeToast, rememberSubscribeToast, takeSubscribeToast } from '@/lib/library/vocab/pending-toast'
 import { describeSubscribeFailure } from './subscribe-outcome'
 import { VocabSetCard } from './VocabSetCard'
 import { VocabSetCarousel } from './VocabSetCarousel'
@@ -129,7 +130,8 @@ export function VocabSetGrid({ sets, subscribedIds, importPendingIds = [], isLog
   const [previewing, setPreviewingState] = useState<PublishedVocabSet | null>(null)
   const [pendingId, setPendingId] = useState<string | null>(null)
   const [errors, setErrors] = useState<Record<string, string | null>>({})
-  const [toast, setToast] = useState<SubscribeToastData | null>(null)
+  // 담기 성공 토스트 — 서버 액션의 revalidatePath 가 이 그리드를 리마운트해도 살아남게 모듈 기억에서 되찾는다(lib/library/vocab/pending-toast.ts).
+  const [toast, setToast] = useState<SubscribeToastData | null>(() => takeSubscribeToast())
   /**
    * 구독 행은 기록됐는데 단어 적재만 끝내지 못한 세트(부분 성공). 지역 구독 상태는 올리지 않는다 — 그래야 같은 단추(추가)가
    * subscribeSet 을 다시 불러 단어 담기만 다시 한다(구독 upsert 는 멱등). 「다시 담기」 단추도 같은 핸들러를 부른다.
@@ -224,12 +226,14 @@ export function VocabSetGrid({ sets, subscribedIds, importPendingIds = [], isLog
             return
           }
           setSubscribed((s) => new Set(s).add(set.id))
-          setToast({
+          const toastData: SubscribeToastData = {
             setTitle: set.title,
             importedCount: res.importedCount,
             alreadyOwnedCount: res.alreadyOwnedCount,
             totalWords: res.totalWords,
-          })
+          }
+          rememberSubscribeToast(toastData)
+          setToast(toastData)
         }
       } catch {
         // T-0450 — 요청 자체가 던지면(네트워크 끊김 · 서버 액션 실패) 조용히 되돌아가지 않는다.
@@ -514,7 +518,13 @@ export function VocabSetGrid({ sets, subscribedIds, importPendingIds = [], isLog
         onClose={() => setPreviewing(null)}
       />
 
-      <SubscribeSuccessToast data={toast} onClose={() => setToast(null)} />
+      <SubscribeSuccessToast
+        data={toast}
+        onClose={() => {
+          clearSubscribeToast()
+          setToast(null)
+        }}
+      />
     </div>
   )
 }
