@@ -93,6 +93,23 @@ function factoryLane(caption: string): HelpDiagram {
 }
 
 export const CSAT_HELP: HelpRegistry = {
+  'csat-j07-human-decision': {
+    title: 'J07 사람 결정 기록',
+    screen: {
+      summary: 'R5 팩 8문항의 권리 8건 · Gold 6건(p_attest human-reviewed)을 로그인한 내 계정으로 기록하는 화면이에요. 인자는 CLI c-bundle --stage human 과 같아요.',
+      when: '등록(register) 단계가 끝난 뒤, 검수 시트(J07-r5-human-review-sheet-20261110.md)의 결정을 직접 확인했을 때 한 번.',
+      steps: [
+        { title: '표를 확인해요', detail: '문항마다 종류 · basis · scope · 대상 해시가 시트 결정과 같은지 봐요.', done: '「현재 상태」가 전부 「미기록」 또는 일부 「기록됨」.' },
+        { title: '확인란을 체크하고 기록해요', detail: '「내가 직접 검토·결정했다」를 체크해야 버튼이 열려요. 이미 기록된 결정은 건너뛰어요(다시 눌러도 중복 행이 생기지 않아요).', done: '미기록 0건.' },
+      ],
+      cautions: [
+        '되돌릴 수 없어요 — 기록된 결정 행은 지우지 않고, 잘못되면 content_human_decision_revoke 로 철회 행을 따로 남겨야 해요(별도 승인).',
+        '개발 검수·AI 계정(이메일에 story-dev · lcp-story, 또는 서버 env J07_HUMAN_DENY_UIDS · J07_HUMAN_DENY_EMAILS 목록)은 403 으로 거부돼요. 사람 본인 관리자 계정으로 로그인하세요.',
+        '팩 파일 SHA 가 b16b1451… 와 다르면(결정 뒤 바뀐 바이트) 화면과 API 모두 기록을 막아요.',
+        '중간에 실패하면 앞선 행은 남고 나머지는 시도하지 않아요 — 원인을 고친 뒤 다시 누르면 이어서 기록해요.',
+      ],
+    },
+  },
   // ── 새 교재 만들기 ──────────────────────────────────────────────
   // 공정 8칸은 「공장 전체가 어떤가」를 말한다. 여기는 **한 권**만 말한다 — 그 차이가
   // 이 화면이 생긴 이유이므로 도움말도 그 차이부터 적는다.
