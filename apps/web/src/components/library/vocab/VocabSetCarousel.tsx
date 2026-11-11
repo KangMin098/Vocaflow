@@ -437,7 +437,17 @@ const EditionCover = forwardRef<
       }}
     >
       <span className="absolute inset-0 overflow-hidden rounded-[2px] bg-[#1d1d1f]">
-        {ed && failedCover !== ed.src ? (
+        {ed && failedCover !== ed.src && ed.panel ? (
+          // tines — 표지를 그림의 면 색으로 채우고 제목은 위쪽 면에, 그림은 아래쪽 78% 에 앉혀 제목과 사물이 겹치지 않게 한다.
+          <span className="absolute inset-0" style={{ backgroundColor: ed.panel }}>
+            <span className="absolute inset-x-[11%] bottom-0 top-[22%]">
+              <Image src={`${ed.src}?v=${ed.v}`} alt="" fill sizes="170px" className="object-contain object-bottom" draggable={false} onError={() => setFailedCover(ed.src)} />
+            </span>
+            <span className="absolute inset-x-0 top-0 px-3 pt-3 text-left text-[19px] font-[800] leading-[1.05] tracking-[-0.03em] text-white break-keep">
+              {set.title}
+            </span>
+          </span>
+        ) : ed && failedCover !== ed.src ? (
           <>
             <Image src={`${ed.src}?v=${ed.v}`} alt="" fill sizes="220px" className="object-cover" draggable={false} onError={() => setFailedCover(ed.src)} />
             {/* 제목 — 표지 위쪽 30% 의 조용한 면에 앉는다(생성 프롬프트가 비워 둔 자리). 굵고 촘촘하게. */}
