@@ -47,6 +47,8 @@ interface WriteLog {
   restWrites: Record<string, number>
   restDeletes: number
   actionPosts: number
+  /** 클릭 뒤 나간 server action 의 Next-Action id 목록 — 채점과 다른 액션(목록·이벤트)을 가른다 */
+  actionIds: string[]
 }
 
 /** /rest/v1/<table> 쓰기 요청이면 표 이름, 아니면 null. rpc 경로는 쓰기로 세지 않는다(STABLE 확인은 별도). */
@@ -138,13 +140,17 @@ test.describe('B02 live — T-0195 RPC 브라우저 1문항 채점 → 피드백
 
     const quizPath = `/scriptquiz/play?book=${BOOK_ID}&ch=${CHAPTER_IDX}`
     const ev = new B02Evidence({ bookId: BOOK_ID, chapterIdx: CHAPTER_IDX, choiceIndex: CHOICE_INDEX, expectedWrites: EXPECTED_WRITES, deletesMax: DELETES_MAX, gradeCallsMax: GRADE_CALLS_MAX })
-    const log: WriteLog = { restWrites: {}, restDeletes: 0, actionPosts: 0 }
+    const log: WriteLog = { restWrites: {}, restDeletes: 0, actionPosts: 0, actionIds: [] }
 
     ctx = await openLearnerContext(browser, 'A', quizPath)
     const page = await ctx.newPage()
     const onRequest = (req: Request) => {
       const method = req.method()
-      if (method === 'POST' && req.headers()['next-action']) log.actionPosts += 1
+      const actionId = method === 'POST' ? req.headers()['next-action'] : undefined
+      if (actionId) {
+        log.actionPosts += 1
+        log.actionIds.push(actionId)
+      }
       const table = restWriteTable(method, req.url())
       if (table) {
         log.restWrites[table] = (log.restWrites[table] ?? 0) + 1
@@ -174,15 +180,19 @@ test.describe('B02 live — T-0195 RPC 브라우저 1문항 채점 → 피드백
     await ev.step('B02-2 1번 문항 선택 → 서버 채점(T-0195 RPC) → 판정 피드백', async () => {
       const choices = page.locator('main ul button[aria-pressed], main ul[role="radiogroup"] [role="radio"]')
       await expect(choices.first()).toBeVisible({ timeout: 10_000 })
+      // 채점 상한은 「선택 클릭 → 판정」 구간의 같은 액션 id 만 센다 — 시작·목록 액션은 채점이 아니다.
+      log.actionPosts = 0
+      log.actionIds = []
       await choices.nth(CHOICE_INDEX).click()
       const verdict = page.getByText(/^(맞혔어요|아쉬워요)$/).first()
       const failed = page.getByText('채점을 못 했어요 — 오답 처리하지 않았어요.')
       await expect(verdict.or(failed).first(), '채점 응답이 오지 않았다').toBeVisible({ timeout: 45_000 })
       await expect(failed, '서버 채점 실패(RPC 오류 · 계정 · 모양 불일치)').toHaveCount(0)
       const text = squash(await verdict.innerText())
-      ev.fact('feedback', { verdict: text, correct: text === '맞혔어요', actionPosts: log.actionPosts })
+      const gradeCalls = Math.max(0, ...Object.values(log.actionIds.reduce<Record<string, number>>((m, id) => ({ ...m, [id]: (m[id] ?? 0) + 1 }), {})))
+      ev.fact('feedback', { verdict: text, correct: text === '맞혔어요', actionPosts: log.actionPosts, actionIds: log.actionIds })
       await ev.shot(page, 'feedback-1')
-      expect(log.actionPosts, '채점 server action 이 상한보다 많이 나갔다(이중 채점 · 재전송)').toBeLessThanOrEqual(GRADE_CALLS_MAX)
+      expect(gradeCalls, '같은 server action 이 상한보다 많이 나갔다(이중 채점 · 재전송)').toBeLessThanOrEqual(GRADE_CALLS_MAX)
       expect(log.actionPosts, '채점 server action 이 나가지 않았다').toBeGreaterThanOrEqual(1)
     })
 
