@@ -18,6 +18,7 @@
 import { NextResponse } from 'next/server'
 import { setKindOf } from '@/lib/library/vocab/set-kind'
 import { createAdminClient } from '@/lib/supabase/admin'
+import { isDerivedSetSourceServable } from '@/lib/library/vocab/source-gate'
 import { buildVocabColophon, ladderStrip, VOCAB_SERIES_BRAND } from '@vocaflow/library-pipeline/vocab-brand'
 import { buildBookGuide } from '@vocaflow/library-pipeline/vocab-book-guide'
 import { typesetVocabSet, type TypesetWord } from '@vocaflow/library-pipeline/vocab-typeset'
@@ -53,11 +54,15 @@ export async function GET(
 
   const { data: setRow, error: setErr } = await supabase
     .from('shared_word_sets')
-    .select('id, title, is_published, curation_query, created_at, slug, version')
+    .select('id, title, is_published, category, curation_query, created_at, slug, version')
     .eq('id', setId)
     .maybeSingle()
   if (setErr) return NextResponse.json({ error: setErr.message }, { status: 500 })
   if (!setRow || !(setRow as { is_published: boolean }).is_published) {
+    return NextResponse.json({ error: 'not found' }, { status: 404 })
+  }
+  // service-role 은 RLS 를 건너뛴다 — 비공개(게시 철회·권리 미확인) 원천의 파생 세트는 여기서 막는다.
+  if (!(await isDerivedSetSourceServable(supabase as never, setRow as never))) {
     return NextResponse.json({ error: 'not found' }, { status: 404 })
   }
 
