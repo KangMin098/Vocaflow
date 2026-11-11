@@ -1,0 +1,21 @@
+# 번역서 18권 권리 교차검증 (2026-11-12 · ai_review — 법적·사람 결정 아님)
+
+Claude(서브에이전트, 웹 대조)와 Codex(gpt-6.1, 독립, 원본 [JSON](./translation-rights-18-codex-20261112.json))가 서로의 결과를 보지 않고 조사. 다수결로 적격을 확정하지 않는다. 「위험」은 공개 유지 시 침해 가능성이지 위반 확정이 아니다.
+
+| 책 | Claude | Codex | 대조 |
+|---|---|---|---|
+| Short Fiction (Bunin) | 보호 위험(Woolf 1969 · Guerney 1979) | 보호 위험(같은 근거) | **일치 — 위험** |
+| Heidi · Cornelli | unknown · 높음(Stork 생몰 미상) | 보호 위험(Stork 1968 사망) | **위험 방향 일치** — Codex 가 사망연도 근거 추가 |
+| Dr. Mabuse | unknown · 높음 | unknown · 높음 | **일치 — 판단 불가(위험)** |
+| Arsène Lupin vs Herlock Sholmes | unknown · 중간 | unknown · 높음 | **일치 — 판단 불가** |
+| The Adventures of Pinocchio | 보호 위험(Carol Della Chiesa 1972 · PG 500 대본) | unknown · 중간(Mary Alice Murray 귀속, 대본 무기명) | **충돌 — 번역자 귀속이 다름** |
+| Twenty Years After (#1259) | 만료 추정(익명 · 출판 기준) · 중간 | unknown · 높음 | **충돌 — 판본 미특정** |
+| Pan Tadeusz · Fables · Genealogy of Morals · Noli Me Tangere · Metamorphoses · Seneca | 만료 추정 | 만료 추정(같은 사망연도) | 일치 |
+| After the Divorce · Simplicissimus · Discourses on Livy | 만료 추정(추론) | 만료 추정 — Lansdale 1945 · Goodrick 1914 · Thomson 1921 근거 | 일치 · Codex 가 입증 근거 추가 |
+| Against the Grain · Five Weeks in a Balloon | 만료 추정(익명/가명, 출판 기준) | 같음 | 일치 |
+
+## 공용 단어장 노출 (152 + 신규)
+
+- RLS(일반 사용자): 원천 도서 published · copyright_safe 일 때만 — 비공개 4권 파생 152개 안 보임(재시험 안 함).
+- 서버 권한 경로 1곳 노출 → 수정(`api/vocab/[setId]/spread` — 원천 비공개면 404, fail-closed · main b0656f35d).
+- 학습자 실행 SECURITY DEFINER 함수: 원천 필터 있음(deliver_chapter_vocab · enroll · recommend · subscribe_article 등). commit_chapter_vocab 세트 id 조회만 필터 없음(내용은 deliver 가 막음) — 이중 방어 마이그레이션은 선택 제안.

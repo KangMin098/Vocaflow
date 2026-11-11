@@ -1,0 +1,567 @@
+[
+  {
+    "id": "9124af41-6254-4b6e-b921-3c7a74cc4b97",
+    "title": "Twenty Years After",
+    "translators": [
+      {
+        "name": "Unknown (Gutenberg #1259 번역자 미기재)",
+        "deathYear": null,
+        "source": "https://www.gutenberg.org/ebooks/1259"
+      }
+    ],
+    "firstPublished": null,
+    "edition": "Project Gutenberg #1259, 90장 영어 본문. 헤더·서지에 번역자와 종이 대본 발행 정보 없음. 1998은 전자책 공개일이며 번역 초판 연도가 아니다. Robson 번역(1856)의 존재는 확인되나 #1259와 동일한 번역임은 확정하지 못했다.",
+    "krStatus": "unknown",
+    "risk": "high",
+    "reason": "사실: #1259는 번역자를 표시하지 않고 익명의 자원봉사자와 David Widger를 제작자로만 기재한다. 추론: 메타데이터 누락만으로 법적 무명저작물임을 확정할 수 없어 사망·공표 기준의 만료 입증이 부족하다.",
+    "sources": [
+      "https://www.gutenberg.org/cache/epub/1259/pg1259-images.html",
+      "https://wordsworth-editions.com/product/twenty-years-after",
+      "https://www.gutenberg.org/ebooks/1259",
+      "https://m.easylaw.go.kr/MOB/CsmInfoRetrieve.laf?ccfNo=2&cciNo=1&cnpClsNo=2&csmSeq=695"
+    ]
+  },
+  {
+    "id": "3d588592-a18a-494d-94fe-67a07dfe066b",
+    "title": "Pan Tadeusz",
+    "translators": [
+      {
+        "name": "Maude Ashurst Biggs",
+        "deathYear": 1933,
+        "source": "https://repozytorium.amu.edu.pl/items/30249cb9-17dc-441b-965a-1edf33d7404f/full"
+      }
+    ],
+    "firstPublished": 1885,
+    "edition": "SE의 Biggs 번역. Master Thaddeus, or, The Last Foray in Lithuania, 1885, 2권. SE는 Internet Archive의 master-thaddeus-vol-1 및 masterthaddeusor02mick 스캔을 대본으로 기재한다. 다른 영어 번역과 구분.",
+    "krStatus": "kr_expired_likely",
+    "risk": "low",
+    "reason": "사실: SE colophon과 번역 연구가 1885년 번역 및 Biggs의 1933년 사망을 확인한다. 추론: 요청 기준인 사망 ≤1962에 해당하여 번역문 재산권 만료 가능성이 높다.",
+    "sources": [
+      "https://standardebooks.org/ebooks/adam-mickiewicz/pan-tadeusz/maude-ashurst-biggs",
+      "https://github.com/standardebooks/adam-mickiewicz_pan-tadeusz_maude-ashurst-biggs/blob/master/src/epub/text/colophon.xhtml",
+      "https://archive.org/details/master-thaddeus-vol-1",
+      "https://archive.org/details/masterthaddeusor02mick",
+      "https://repozytorium.amu.edu.pl/items/30249cb9-17dc-441b-965a-1edf33d7404f/full",
+      "https://m.easylaw.go.kr/MOB/CsmInfoRetrieve.laf?ccfNo=2&cciNo=1&cnpClsNo=2&csmSeq=695"
+    ]
+  },
+  {
+    "id": "350250ca-2e05-4e2e-96d4-051032abf78b",
+    "title": "Fables",
+    "translators": [
+      {
+        "name": "Vernon Stanley Vernon-Jones (V. S. Vernon Jones)",
+        "deathYear": 1955,
+        "source": "https://magdalene.maxarchiveservices.co.uk/index.php/vernon-jones-vernon-1875-1955-classicist-and-president-of-magdalene-college-cambridge"
+      }
+    ],
+    "firstPublished": 1912,
+    "edition": "SE ← Gutenberg #11339 및 aesopfables00aesoiala 스캔. Aesop's Fables: A New Translation, 1912, V. S. Vernon Jones; G. K. Chesterton 서문, Arthur Rackham 삽화. 번역자와 서문·삽화 저작자는 구분.",
+    "krStatus": "kr_expired_likely",
+    "risk": "low",
+    "reason": "사실: 1912년 대본의 번역자 크레딧과 대학 기록의 1955년 사망이 대조된다. 추론: 사망 ≤1962 기준상 번역문 만료 가능성이 높다.",
+    "sources": [
+      "https://standardebooks.org/ebooks/aesop/fables/v-s-vernon-jones",
+      "https://github.com/standardebooks/aesop_fables_v-s-vernon-jones/blob/master/src/epub/content.opf",
+      "https://www.gutenberg.org/files/11339/11339-h/11339-h.htm",
+      "https://magdalene.maxarchiveservices.co.uk/index.php/vernon-jones-vernon-1875-1955-classicist-and-president-of-magdalene-college-cambridge",
+      "https://m.easylaw.go.kr/MOB/CsmInfoRetrieve.laf?ccfNo=2&cciNo=1&cnpClsNo=2&csmSeq=695"
+    ]
+  },
+  {
+    "id": "a55f616f-0205-49d7-bfea-a73e19347da5",
+    "title": "The Genealogy of Morals",
+    "translators": [
+      {
+        "name": "Horace Barnett Samuel (Horace B. Samuel)",
+        "deathYear": 1950,
+        "source": "https://www.gutenberg.org/ebooks/52319"
+      }
+    ],
+    "firstPublished": 1910,
+    "edition": "SE의 Samuel 번역, 초판 1910(SE colophon·CiNii 일치). 대본은 Gutenberg #52319 및 T. N. Foulis 1913 재판 스캔. PG에는 J. M. Kennedy의 별도 Peoples and Countries가 함께 있으나 SE OPF에는 Samuel만 번역자로 있고 그 부록은 spine에 없다.",
+    "krStatus": "kr_expired_likely",
+    "risk": "low",
+    "reason": "사실: Samuel은 1950년 사망, 1910년 번역을 1913 대본과 구분하였다. 추론: SE에 실제 수록된 Samuel 번역은 사망 ≤1962 기준상 만료 가능성이 높다.",
+    "sources": [
+      "https://standardebooks.org/ebooks/friedrich-nietzsche/the-genealogy-of-morals/horace-b-samuel",
+      "https://github.com/standardebooks/friedrich-nietzsche_the-genealogy-of-morals_horace-b-samuel/blob/master/src/epub/content.opf",
+      "https://github.com/standardebooks/friedrich-nietzsche_the-genealogy-of-morals_horace-b-samuel/blob/master/src/epub/text/colophon.xhtml",
+      "https://ci.nii.ac.jp/ncid/BA36388769",
+      "https://www.gutenberg.org/files/52319/52319-h/52319-h.htm",
+      "https://www.gutenberg.org/ebooks/52319",
+      "https://m.easylaw.go.kr/MOB/CsmInfoRetrieve.laf?ccfNo=2&cciNo=1&cnpClsNo=2&csmSeq=695"
+    ]
+  },
+  {
+    "id": "e478cc59-6ee8-4fdf-af0a-470faeaf3350",
+    "title": "After the Divorce",
+    "translators": [
+      {
+        "name": "Maria Hornor Lansdale",
+        "deathYear": 1945,
+        "source": "https://onlinebooks.library.upenn.edu/webbin/who/Lansdale%2C%20Maria%20Hornor%2C%201860-1945"
+      }
+    ],
+    "firstPublished": 1905,
+    "edition": "SE ← Gutenberg #39834 / Internet Archive cu31924027466022. After the Divorce: A Romance, New York: Henry Holt and Company, 1905, Published March 1905. 이 영어 번역의 발행년이며 이탈리아어 원작 연도와 구분.",
+    "krStatus": "kr_expired_likely",
+    "risk": "low",
+    "reason": "사실: 영어 대본이 Lansdale과 1905년을 명시하며 대학 서지는 1945년 사망으로 기록한다. 추론: 사망 ≤1962 기준상 번역문 만료 가능성이 높다.",
+    "sources": [
+      "https://standardebooks.org/ebooks/grazia-deledda/after-the-divorce/maria-hornor-lansdale",
+      "https://github.com/standardebooks/grazia-deledda_after-the-divorce_maria-hornor-lansdale/blob/master/src/epub/content.opf",
+      "https://www.gutenberg.org/files/39834/39834-h/39834-h.htm",
+      "https://onlinebooks.library.upenn.edu/webbin/who/Lansdale%2C%20Maria%20Hornor%2C%201860-1945",
+      "https://m.easylaw.go.kr/MOB/CsmInfoRetrieve.laf?ccfNo=2&cciNo=1&cnpClsNo=2&csmSeq=695"
+    ]
+  },
+  {
+    "id": "e9b6c98d-93ea-4333-8fd3-c1299ec8b5db",
+    "title": "The Adventurous Simplicissimus",
+    "translators": [
+      {
+        "name": "Alfred Thomas Scrope Goodrick (A. T. S. Goodrick)",
+        "deathYear": 1914,
+        "source": "https://assets.cambridge.org/97811080/53778/frontmatter/9781108053778_frontmatter.pdf"
+      }
+    ],
+    "firstPublished": 1912,
+    "edition": "SE가 명시한 Goodrick의 1912년 영어 번역. London: William Heinemann, 1912; Gutenberg #33858과 대조. 제6권 대부분을 생략하고 일부를 부록으로 옮긴 판본이며 후대 완역과 구분.",
+    "krStatus": "kr_expired_likely",
+    "risk": "low",
+    "reason": "사실: SE는 1912년 Goodrick 번역을, Cambridge University Press는 번역자의 1914년 사망을 확인한다. 추론: 사망 ≤1962 기준상 이 번역문은 만료 가능성이 높다.",
+    "sources": [
+      "https://standardebooks.org/ebooks/hans-jakob-christoffel-von-grimmelshausen/the-adventurous-simplicissimus/alfred-thomas-scrope-goodrick",
+      "https://www.gutenberg.org/ebooks/33858",
+      "https://books.google.com/books?id=A0Q4AQAAIAAJ",
+      "https://assets.cambridge.org/97811080/53778/frontmatter/9781108053778_frontmatter.pdf",
+      "https://m.easylaw.go.kr/MOB/CsmInfoRetrieve.laf?ccfNo=2&cciNo=1&cnpClsNo=2&csmSeq=695"
+    ]
+  },
+  {
+    "id": "af9a93ce-928c-41bb-ab64-9f0ab22473a3",
+    "title": "Short Fiction (Bunin)",
+    "translators": [
+      {
+        "name": "Samuel Solomonovich Koteliansky (S. S. Koteliansky)",
+        "deathYear": 1955,
+        "source": "https://archives.collections.ed.ac.uk/repositories/2/resources/406"
+      },
+      {
+        "name": "David Herbert Lawrence (D. H. Lawrence)",
+        "deathYear": 1930,
+        "source": "https://www.nottingham.ac.uk/manuscriptsandspecialcollections/documents/exhibitions/lawrencebiographers/manylivesoflawrenceexhibitionboards4.pdf"
+      },
+      {
+        "name": "Leonard Sidney Woolf",
+        "deathYear": 1969,
+        "source": "https://www.sussex.ac.uk/library/speccoll/collection_descriptions/leonardwoolf.html"
+      },
+      {
+        "name": "Bernard Guilbert Guerney",
+        "deathYear": 1979,
+        "source": "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/332AC67430AE93EC50F26165714F16D1/S0037677900104887a.pdf/bernard_guilbert_guerney_18941979.pdf"
+      },
+      {
+        "name": "The Russian Review (잡지 명의; 실제 자연인 번역자 미상)",
+        "deathYear": null,
+        "source": "https://en.wikisource.org/wiki/The_Russian_Review/Volume_1/April_1916/Elijah%2C_the_Prophet"
+      },
+      {
+        "name": "Natalie A. Duddington",
+        "deathYear": 1972,
+        "source": "https://research-repository.st-andrews.ac.uk/bitstream/handle/10023/32739/Maslenova_2022_Paralleles_Natalie-Duddington_CC.pdf?sequence=1"
+      }
+    ],
+    "firstPublished": 1916,
+    "edition": "SE 합본의 최초 확인 수록 번역은 1916(합본 전체의 초판년이 아님). Figures·Elijah, the Prophet: The Russian Review, 1916. Gentleman from San Francisco: Lawrence+Koteliansky; Son·Gentle Breathing·Kasimir Stanislavovitch: Koteliansky+Woolf, Hogarth Press 1922 대본(PG #44998; SE foreword는 1923으로 기재하여 불일치). Death·A Goodly Life·A Night Conversation·I Say Nothing·An Evening in Spring·Brethren·The Grammar of Love·Aglaia·The Dreams of Chang·A Compatriot·Gautami: Guerney, 1923. An Unknown Friend: Duddington, 1925. SE colophon의 1916–1923 표기는 Duddington 추가분을 반영하지 않는다.",
+    "krStatus": "kr_protected_risk",
+    "risk": "high",
+    "reason": "사실: 현행 SE OPF와 foreword에 번역 크레딧 여섯이 확인되며 Woolf 1969·Guerney 1979·Duddington 1972 사망이다. 추론: 이들 번역이 포함된 합본 전체 공개는 요청 기준상 보호 위험이 높다; Koteliansky·Lawrence의 만료 가능성을 전집에 확대할 수 없다. 잡지 명의 두 편은 자연인 미상으로 공표 기준 별도 검토 대상이다.",
+    "sources": [
+      "https://standardebooks.org/ebooks/ivan-bunin/short-fiction/various-translators",
+      "https://github.com/standardebooks/ivan-bunin_short-fiction_various-translators/blob/master/src/epub/content.opf",
+      "https://github.com/standardebooks/ivan-bunin_short-fiction_various-translators/blob/master/src/epub/text/foreword.xhtml",
+      "https://github.com/standardebooks/ivan-bunin_short-fiction_various-translators/blob/master/src/epub/text/colophon.xhtml",
+      "https://www.gutenberg.org/files/44998/44998-h/44998-h.htm",
+      "https://en.wikisource.org/wiki/The_Russian_Review/Volume_1/June_1916/Figures",
+      "https://archives.collections.ed.ac.uk/repositories/2/resources/406",
+      "https://www.nottingham.ac.uk/manuscriptsandspecialcollections/documents/exhibitions/lawrencebiographers/manylivesoflawrenceexhibitionboards4.pdf",
+      "https://www.sussex.ac.uk/library/speccoll/collection_descriptions/leonardwoolf.html",
+      "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/332AC67430AE93EC50F26165714F16D1/S0037677900104887a.pdf/bernard_guilbert_guerney_18941979.pdf",
+      "https://en.wikisource.org/wiki/The_Russian_Review/Volume_1/April_1916/Elijah%2C_the_Prophet",
+      "https://research-repository.st-andrews.ac.uk/bitstream/handle/10023/32739/Maslenova_2022_Paralleles_Natalie-Duddington_CC.pdf?sequence=1",
+      "https://m.easylaw.go.kr/MOB/CsmInfoRetrieve.laf?ccfNo=2&cciNo=1&cnpClsNo=2&csmSeq=695"
+    ]
+  },
+  {
+    "id": "150df447-93bd-4725-8dcf-9e75a1684b0b",
+    "title": "Against the Grain",
+    "translators": [
+      {
+        "name": "Anonymous (Groves & Michaux는 출판사 명의)",
+        "deathYear": null,
+        "source": "https://huysmans.org/en/biblioge/bibliog2e.htm"
+      }
+    ],
+    "firstPublished": 1926,
+    "edition": "SE의 첫 무삭제 영어판: Paris: Groves & Michaux, 1926. SE 표면 크레딧은 Groves & Michaux지만 소개문은 익명 번역이라고 설명한다. 1922년 John Howard/Jacob Howard Lewis의 축약 번역과 구분. 대본은 Huysmans.org 전사와 HathiTrust Record 102320950.",
+    "krStatus": "kr_expired_likely",
+    "risk": "medium",
+    "reason": "사실: SE 소개와 전문 서지가 1926년 익명 번역임을 명시한다. 추론: 법적 무명저작물이고 보호기간 중 실명 공개·등록 예외가 없다면 공표 기준으로 이미 만료되었을 가능성이 높다; 실명·등록 이력은 입증하지 못하여 위험은 medium이다.",
+    "sources": [
+      "https://standardebooks.org/ebooks/j-k-huysmans/against-the-grain/groves-michaux",
+      "https://github.com/standardebooks/j-k-huysmans_against-the-grain_groves-michaux/blob/master/src/epub/content.opf",
+      "https://catalog.hathitrust.org/Record/102320950",
+      "https://huysmans.org/en/biblioge/bibliog2e.htm",
+      "https://m.easylaw.go.kr/MOB/CsmInfoRetrieve.laf?ccfNo=2&cciNo=1&cnpClsNo=2&csmSeq=695"
+    ]
+  },
+  {
+    "id": "e29ca9b8-f15c-423c-8161-cd15798b66cf",
+    "title": "The Adventures of Pinocchio",
+    "translators": [
+      {
+        "name": "Mary Alice Murray (1916 Whitman판의 서지상 귀속; 대본 자체 무기명)",
+        "deathYear": null,
+        "source": "https://orca.cardiff.ac.uk/id/eprint/139877/1/2021WilliamsRCphd.pdf"
+      }
+    ],
+    "firstPublished": null,
+    "edition": "SE OPF가 Gutenberg #16865 및 HathiTrust Record 102320971을 지목. PG 대본은 Pinocchio: The Tale of a Puppet, Whitman Publishing Co., Racine, copyright 1916, Alice Carsey 삽화; 번역자 미기재. Cardiff 박사논문의 서지표는 이 1916판을 Murray에 귀속한다. Murray 일반 번역 초판은 1892이나 1916 대본의 개작·재사용 범위가 미확정이므로 firstPublished는 null.",
+    "krStatus": "unknown",
+    "risk": "medium",
+    "reason": "사실: SE·PG에는 번역자가 없고 학술 서지는 Murray에 귀속하나 사망 연도를 확정할 자료는 찾지 못했다. 추론: 무기명 인쇄만으로 공표 기준을 확정하거나 1892년 다른 판본의 권리 상태를 그대로 적용할 수 없어 한국 만료 판정을 보류한다.",
+    "sources": [
+      "https://standardebooks.org/ebooks/carlo-collodi/the-adventures-of-pinocchio",
+      "https://raw.githubusercontent.com/standardebooks/carlo-collodi_the-adventures-of-pinocchio/master/src/epub/content.opf",
+      "https://www.gutenberg.org/cache/epub/16865/pg16865-images.html",
+      "https://catalog.hathitrust.org/Record/102320971",
+      "https://en.wikipedia.org/wiki/The_Adventures_of_Pinocchio",
+      "https://orca.cardiff.ac.uk/id/eprint/139877/1/2021WilliamsRCphd.pdf",
+      "https://m.easylaw.go.kr/MOB/CsmInfoRetrieve.laf?ccfNo=2&cciNo=1&cnpClsNo=2&csmSeq=695"
+    ]
+  },
+  {
+    "id": "c91e577b-c1fa-4a8f-b25c-34e274237463",
+    "title": "Cornelli",
+    "translators": [
+      {
+        "name": "Elisabeth Pausinger Stork (Elisabeth P. Stork)",
+        "deathYear": 1968,
+        "source": "https://en.wikisource.org/wiki/Author:Elisabeth_Pausinger_Stork"
+      }
+    ],
+    "firstPublished": 1920,
+    "edition": "SE의 Stork 번역, 최초 1920. OPF 대본은 Gutenberg #6380 및 Internet Archive cornellistoryofs00spyr(1921판 스캔); 1920년 Lippincott 제2쇄와도 대조. Charles Wharton Stork는 서문 저자이며 번역자가 아니다.",
+    "krStatus": "kr_protected_risk",
+    "risk": "high",
+    "reason": "사실: SE는 Elisabeth P. Stork를 번역자로 명시하며 사망 자료는 1968년이다. 추론: 요청 기준상 1963년 이후 사망에 해당하므로 번역문 공개 유지에 보호 위험이 높다.",
+    "sources": [
+      "https://standardebooks.org/ebooks/johanna-spyri/cornelli/elisabeth-p-stork",
+      "https://github.com/standardebooks/johanna-spyri_cornelli_elisabeth-p-stork/blob/master/src/epub/content.opf",
+      "https://github.com/standardebooks/johanna-spyri_cornelli_elisabeth-p-stork/blob/master/src/epub/text/colophon.xhtml",
+      "https://en.wikisource.org/wiki/Cornelli",
+      "https://www.loc.gov/item/21021762/",
+      "https://www.wikidata.org/wiki/Q58093237",
+      "https://en.wikisource.org/wiki/Author:Elisabeth_Pausinger_Stork",
+      "https://m.easylaw.go.kr/MOB/CsmInfoRetrieve.laf?ccfNo=2&cciNo=1&cnpClsNo=2&csmSeq=695"
+    ]
+  },
+  {
+    "id": "f7c5e965-311c-4459-b5c9-d5b630a46b09",
+    "title": "Heidi",
+    "translators": [
+      {
+        "name": "Elisabeth Pausinger Stork (Elisabeth P. Stork)",
+        "deathYear": 1968,
+        "source": "https://en.wikisource.org/wiki/Author:Elisabeth_Pausinger_Stork"
+      }
+    ],
+    "firstPublished": 1915,
+    "edition": "SE의 Stork 1915년 번역. Gutenberg #20781 Gift Edition: Philadelphia and London, J. B. Lippincott, 1919; 번역 copyright 1915, 추가 삽화·장식 copyright 1919. Charles Wharton Stork는 서문 저자. 원작·다른 영어 번역과 구분.",
+    "krStatus": "kr_protected_risk",
+    "risk": "high",
+    "reason": "사실: 대본은 Elisabeth P. Stork 번역을 명시하고 전기 자료는 1968년 사망이다. 추론: 요청 기준상 1963년 이후 사망이므로 한국 공개 유지에 보호 위험이 높다.",
+    "sources": [
+      "https://standardebooks.org/ebooks/johanna-spyri/heidi/elisabeth-p-stork",
+      "https://github.com/standardebooks/johanna-spyri_heidi_elisabeth-p-stork/blob/master/src/epub/content.opf",
+      "https://www.gutenberg.org/cache/epub/20781/pg20781-images.html",
+      "https://www.wikidata.org/wiki/Q58093237",
+      "https://en.wikisource.org/wiki/Author:Elisabeth_Pausinger_Stork",
+      "https://m.easylaw.go.kr/MOB/CsmInfoRetrieve.laf?ccfNo=2&cciNo=1&cnpClsNo=2&csmSeq=695"
+    ]
+  },
+  {
+    "id": "b0dd02f8-d17c-406c-b6d2-fe03d0a54834",
+    "title": "Noli Me Tangere",
+    "translators": [
+      {
+        "name": "Charles Edward Derbyshire (Charles E. Derbyshire)",
+        "deathYear": 1933,
+        "source": "https://en.wikipedia.org/wiki/Charles_Derbyshire"
+      }
+    ],
+    "firstPublished": 1912,
+    "edition": "SE ← Gutenberg #6737 / socialcancer00derbgoog 스캔. The Social Cancer: A Complete English Version of Noli Me Tangere, Manila: Philippine Education Company; New York: World Book Company, 1912. 1900년 An Eagle Flight 등 다른 축약 번역과 구분.",
+    "krStatus": "kr_expired_likely",
+    "risk": "low",
+    "reason": "사실: 1912 대본과 SE가 Derbyshire 번역을 확인하며 전기는 1933년 사망을 기록한다. 추론: 사망 ≤1962 기준상 번역문 만료 가능성이 높다.",
+    "sources": [
+      "https://standardebooks.org/ebooks/jose-rizal/noli-me-tangere/charles-e-derbyshire",
+      "https://github.com/standardebooks/jose-rizal_noli-me-tangere_charles-e-derbyshire/blob/master/src/epub/content.opf",
+      "https://www.gutenberg.org/files/6737/6737-h/6737-h.htm",
+      "https://en.wikipedia.org/wiki/Charles_Derbyshire",
+      "https://m.easylaw.go.kr/MOB/CsmInfoRetrieve.laf?ccfNo=2&cciNo=1&cnpClsNo=2&csmSeq=695"
+    ]
+  },
+  {
+    "id": "a353ff94-a59b-4a24-aff4-b6eb07b8a792",
+    "title": "Five Weeks in a Balloon",
+    "translators": [
+      {
+        "name": "Anonymous, published as William Lackland (가명; 실명 미상)",
+        "deathYear": null,
+        "source": "https://www.gutenberg.org/ebooks/3526"
+      }
+    ],
+    "firstPublished": 1869,
+    "edition": "SE의 William Lackland 명의 번역, New York: D. Appleton & Co., 1869. OPF는 Gutenberg #3526과 HathiTrust Record 009794114를 지목. Gutenberg는 Lackland를 익명 번역자의 가명으로 설명하고 Smithsonian 서지와 연결한다.",
+    "krStatus": "kr_expired_likely",
+    "risk": "medium",
+    "reason": "사실: 1869년 공표 및 가명 번역임은 PG와 당대 판본 서지로 확인된다. 추론: 실명 공개·등록 예외가 없는 이명저작물이라면 공표 기준으로 만료 가능성이 높다; 자연인의 사망 연도와 예외 이력은 미확인이다.",
+    "sources": [
+      "https://standardebooks.org/ebooks/jules-verne/five-weeks-in-a-balloon/william-lackland",
+      "https://github.com/standardebooks/jules-verne_five-weeks-in-a-balloon_william-lackland/blob/master/src/epub/content.opf",
+      "https://siris-libraries.si.edu/ipac20/ipac.jsp?index=BIB&term=106896",
+      "https://www.ibiblio.org/pub/docs/books/sherwood/The%20Victorian%20Translators%20of%20Verne.htm",
+      "https://www.gutenberg.org/ebooks/3526",
+      "https://m.easylaw.go.kr/MOB/CsmInfoRetrieve.laf?ccfNo=2&cciNo=1&cnpClsNo=2&csmSeq=695"
+    ]
+  },
+  {
+    "id": "4d3d763a-dafe-4f7d-bd18-29769f086447",
+    "title": "Arsène Lupin Versus Herlock Sholmes",
+    "translators": [
+      {
+        "name": "George Morehead",
+        "deathYear": null,
+        "source": "https://www.gutenberg.org/files/40203/40203-h/40203-h.htm"
+      }
+    ],
+    "firstPublished": 1910,
+    "edition": "SE ← Gutenberg #40203 / arsenelupin00leblrich 스캔. Chicago: M. A. Donohue & Co., 1910, George Morehead 번역. Alexander Teixeira de Mattos의 Holmlock Shears 판과 구분. SE OPF 전거는 LoC n2021019271.",
+    "krStatus": "unknown",
+    "risk": "high",
+    "reason": "사실: 1910년 대본이 Morehead를 번역자로 명시하나 이 번역자에 결속되는 사망 자료를 확보하지 못했다. 추론: 오래된 발행년과 미국 PD만으로 한국 만료를 확정할 수 없고, 실명 크레딧을 임의로 무명 공표 기준으로 바꿀 수 없다.",
+    "sources": [
+      "https://standardebooks.org/ebooks/maurice-leblanc/arsene-lupin-versus-herlock-sholmes/george-morehead",
+      "https://github.com/standardebooks/maurice-leblanc_arsene-lupin-versus-herlock-sholmes_george-morehead/blob/master/src/epub/content.opf",
+      "https://www.gutenberg.org/files/40203/40203-h/40203-h.htm",
+      "https://m.easylaw.go.kr/MOB/CsmInfoRetrieve.laf?ccfNo=2&cciNo=1&cnpClsNo=2&csmSeq=695"
+    ]
+  },
+  {
+    "id": "7471d3e4-e64d-4b79-82f6-d0c5b92516a4",
+    "title": "Discourses on Livy",
+    "translators": [
+      {
+        "name": "Ninian Hill Thomson",
+        "deathYear": 1921,
+        "source": "https://en.wikisource.org/wiki/Author:Ninian_Hill_Thomson"
+      }
+    ],
+    "firstPublished": 1883,
+    "edition": "SE ← Gutenberg #10827 및 Internet Archive cu31924030435659. Discourses on the First Decade of Titus Livius, London: Kegan Paul, Trench & Co., 1883, Ninian Hill Thomson 번역.",
+    "krStatus": "kr_expired_likely",
+    "risk": "low",
+    "reason": "사실: SE colophon·번역 서지가 1883년 번역과 Thomson의 1921년 사망을 확인한다. 추론: 사망 ≤1962 기준상 번역문 만료 가능성이 높다.",
+    "sources": [
+      "https://standardebooks.org/ebooks/niccolo-machiavelli/discourses-on-livy/ninian-hill-thomson",
+      "https://github.com/standardebooks/niccolo-machiavelli_discourses-on-livy_ninian-hill-thomson/blob/master/src/epub/content.opf",
+      "https://github.com/standardebooks/niccolo-machiavelli_discourses-on-livy_ninian-hill-thomson/blob/master/src/epub/text/colophon.xhtml",
+      "https://www.gutenberg.org/ebooks/10827",
+      "https://en.wikisource.org/wiki/Author:Ninian_Hill_Thomson",
+      "https://m.easylaw.go.kr/MOB/CsmInfoRetrieve.laf?ccfNo=2&cciNo=1&cnpClsNo=2&csmSeq=695"
+    ]
+  },
+  {
+    "id": "ed25f0d5-9fe1-4b6a-b043-9567416dbfe3",
+    "title": "Dr. Mabuse, the Gambler",
+    "translators": [
+      {
+        "name": "Lilian Ada Clare (Lilian A. Clare)",
+        "deathYear": null,
+        "source": "https://github.com/standardebooks/norbert-jacques_dr-mabuse-the-gambler_lilian-a-clare/blob/master/src/epub/content.opf"
+      }
+    ],
+    "firstPublished": 1923,
+    "edition": "SE ← Gutenberg #75967 및 Internet Archive mabuse-norbert-jacques-1921-eng. 영어판 Dr. Mabuse: Master of Mystery, London: George Allen & Unwin, 1923; 표제지에 Authorized Translation by Lilian A. Clare. 스캔 URL의 1921은 영어 번역 초판년이 아니다.",
+    "krStatus": "unknown",
+    "risk": "high",
+    "reason": "사실: 1923년 번역자 크레딧과 OPF의 풀네임 Lilian Ada Clare를 확인했으나 사망 연도는 확인하지 못했다. 추론: 명명된 번역자의 권리 만료가 입증되지 않아 한국 공개 유지 위험이 높다.",
+    "sources": [
+      "https://standardebooks.org/ebooks/norbert-jacques/dr-mabuse-the-gambler/lilian-a-clare",
+      "https://github.com/standardebooks/norbert-jacques_dr-mabuse-the-gambler_lilian-a-clare/blob/master/src/epub/text/colophon.xhtml",
+      "https://mirrors.xmission.com/gutenberg/7/5/9/6/75967/75967-h/75967-h.htm",
+      "https://www.gutenberg.org/ebooks/75967",
+      "https://github.com/standardebooks/norbert-jacques_dr-mabuse-the-gambler_lilian-a-clare/blob/master/src/epub/content.opf",
+      "https://m.easylaw.go.kr/MOB/CsmInfoRetrieve.laf?ccfNo=2&cciNo=1&cnpClsNo=2&csmSeq=695"
+    ]
+  },
+  {
+    "id": "fa1bdfa3-dd9d-4bcb-ab1f-4f3e8db15483",
+    "title": "Metamorphoses",
+    "translators": [
+      {
+        "name": "John Dryden",
+        "deathYear": 1700,
+        "source": "https://en.wikisource.org/wiki/Author:John_Dryden"
+      },
+      {
+        "name": "Joseph Addison",
+        "deathYear": 1719,
+        "source": "https://en.wikisource.org/wiki/Author:Joseph_Addison"
+      },
+      {
+        "name": "Laurence Eusden",
+        "deathYear": 1730,
+        "source": "https://en.wikisource.org/wiki/Author:Laurence_Eusden"
+      },
+      {
+        "name": "Arthur Maynwaring",
+        "deathYear": 1712,
+        "source": "https://en.wikisource.org/wiki/Dictionary_of_National_Biography%2C_1885-1900/Mainwaring%2C_Arthur"
+      },
+      {
+        "name": "Samuel Croxall",
+        "deathYear": 1752,
+        "source": "https://en.wikisource.org/wiki/Author:Samuel_Croxall"
+      },
+      {
+        "name": "Nahum Tate",
+        "deathYear": 1715,
+        "source": "https://en.wikisource.org/wiki/Author:Nahum_Tate"
+      },
+      {
+        "name": "William Stonestreet",
+        "deathYear": null,
+        "source": "https://search.worldcat.org/title/Ovid%27s-Metamorphoses-in-fifteen-books/oclc/123279498"
+      },
+      {
+        "name": "Edward Vernon (SE 크레딧: Thomas Vernon)",
+        "deathYear": null,
+        "source": "https://research-information.bris.ac.uk/files/197752547/Full_text_PDF_accepted_author_manuscript_.pdf"
+      },
+      {
+        "name": "John Gay",
+        "deathYear": 1732,
+        "source": "https://en.wikisource.org/wiki/Author:John_Gay"
+      },
+      {
+        "name": "Alexander Pope",
+        "deathYear": 1744,
+        "source": "https://en.wikisource.org/wiki/Author:Alexander_Pope"
+      },
+      {
+        "name": "Stephen Harvey",
+        "deathYear": 1707,
+        "source": "https://academic.oup.com/oxford-dictionary-of-national-biography/reference/63486/reference-article-abstract/580641200"
+      },
+      {
+        "name": "William Congreve",
+        "deathYear": 1729,
+        "source": "https://www.dib.ie/biography/congreve-william-a1933"
+      },
+      {
+        "name": "John Ozell",
+        "deathYear": 1743,
+        "source": "https://en.wikisource.org/wiki/Dictionary_of_National_Biography%2C_1885-1900/Ozell%2C_John"
+      },
+      {
+        "name": "Temple Stanyan",
+        "deathYear": 1752,
+        "source": "https://entities.oclc.org/worldcat/entity/E39PBJcGjhY3gY7VYRCd3Tw3cP.html"
+      },
+      {
+        "name": "Alexander Stopford Catcott",
+        "deathYear": 1749,
+        "source": "https://wellcomecollection.org/concepts/sk63rw7h"
+      },
+      {
+        "name": "Nicholas Rowe",
+        "deathYear": 1718,
+        "source": "https://en.wikisource.org/wiki/Author:Nicholas_Rowe"
+      },
+      {
+        "name": "Samuel Garth",
+        "deathYear": 1719,
+        "source": "https://en.wikisource.org/wiki/Author:Samuel_Garth"
+      },
+      {
+        "name": "Leonard Welsted",
+        "deathYear": 1747,
+        "source": "https://en.wikipedia.org/wiki/Leonard_Welsted"
+      }
+    ],
+    "firstPublished": 1717,
+    "edition": "SE의 Garth 편집 다인 번역계열, Ovid's Metamorphoses in Fifteen Books, London: Jacob Tonson, 1717. firstPublished는 이 합본의 발행년이며 Dryden 등의 개별 번역 일부는 그 이전 발표. SE 대본은 HathiTrust Records 100493538·001809312. 18개 번역 크레딧 전원을 열거하되 SE의 Thomas Vernon은 Hopkins(2019)의 원자료 연구와 WorldCat에 따라 Edward Vernon으로 정정. Hopkins의 사망년은 1742/3으로 단일 연도 불확실하여 null. Stonestreet도 동명이인 및 전거 날짜 결속이 불확실하여 null. Huntington 요약의 일부 인명·생몰년 배열은 다른 전거와 충돌하므로 사망년 근거로 일괄 채택하지 않았다.",
+    "krStatus": "kr_expired_likely",
+    "risk": "low",
+    "reason": "사실: 1717년 판본의 번역 크레딧과 SE의 동일 번역계열이 확인되며 확인된 사망년은 모두 18세기다. 추론: 일부 인물의 정확한 사망년은 미확정이나 1717년 활동한 역사적 번역자라는 판본 증거상 1962년 이전 사망·만료 가능성이 매우 높다; 현대 번역과 구분한다.",
+    "sources": [
+      "https://standardebooks.org/ebooks/ovid/metamorphoses/various-translators",
+      "https://github.com/standardebooks/ovid_metamorphoses_various-translators/blob/master/src/epub/content.opf",
+      "https://github.com/standardebooks/ovid_metamorphoses_various-translators/blob/master/src/epub/text/colophon.xhtml",
+      "https://catalog.hathitrust.org/Record/100493538",
+      "https://catalog.hathitrust.org/Record/001809312",
+      "https://www.huntington.org/collections/lib-601833",
+      "https://en.wikisource.org/wiki/Author:John_Dryden",
+      "https://en.wikisource.org/wiki/Author:Joseph_Addison",
+      "https://en.wikisource.org/wiki/Author:Laurence_Eusden",
+      "https://en.wikisource.org/wiki/Dictionary_of_National_Biography%2C_1885-1900/Mainwaring%2C_Arthur",
+      "https://en.wikisource.org/wiki/Author:Samuel_Croxall",
+      "https://en.wikisource.org/wiki/Author:Nahum_Tate",
+      "https://search.worldcat.org/title/Ovid%27s-Metamorphoses-in-fifteen-books/oclc/123279498",
+      "https://research-information.bris.ac.uk/files/197752547/Full_text_PDF_accepted_author_manuscript_.pdf",
+      "https://en.wikisource.org/wiki/Author:John_Gay",
+      "https://en.wikisource.org/wiki/Author:Alexander_Pope",
+      "https://academic.oup.com/oxford-dictionary-of-national-biography/reference/63486/reference-article-abstract/580641200",
+      "https://www.dib.ie/biography/congreve-william-a1933",
+      "https://en.wikisource.org/wiki/Dictionary_of_National_Biography%2C_1885-1900/Ozell%2C_John",
+      "https://entities.oclc.org/worldcat/entity/E39PBJcGjhY3gY7VYRCd3Tw3cP.html",
+      "https://wellcomecollection.org/concepts/sk63rw7h",
+      "https://en.wikisource.org/wiki/Author:Nicholas_Rowe",
+      "https://en.wikisource.org/wiki/Author:Samuel_Garth",
+      "https://en.wikipedia.org/wiki/Leonard_Welsted",
+      "https://m.easylaw.go.kr/MOB/CsmInfoRetrieve.laf?ccfNo=2&cciNo=1&cnpClsNo=2&csmSeq=695"
+    ]
+  },
+  {
+    "id": "ba3267f4-744c-49d5-9dec-2fdb7522190a",
+    "title": "Dialogues (Seneca)",
+    "translators": [
+      {
+        "name": "Aubrey Stewart",
+        "deathYear": 1918,
+        "source": "https://www.gutenberg.org/ebooks/64576"
+      }
+    ],
+    "firstPublished": 1887,
+    "edition": "SE는 Wikisource 전사 및 Internet Archive minordialoguesto00seneuoft·lannaeussenecao00stewgoog 스캔을 사용. On Benefits, George Bell & Sons, 1887과 Minor Dialogues Together with the Dialogue on Clemency, 1889를 합본. firstPublished=1887은 가장 이른 수록 번역; 합본 전체의 단일 초판년이 아니다. SE colophon은 번역 시기를 1887–1898로 기재하며 대본의 1889와 구분.",
+    "krStatus": "kr_expired_likely",
+    "risk": "low",
+    "reason": "사실: SE와 대본의 번역자는 Aubrey Stewart이며 PG 전거는 1844–1918로 식별한다. 추론: 사망 ≤1962 기준상 수록된 Stewart 번역문은 만료 가능성이 높다.",
+    "sources": [
+      "https://standardebooks.org/ebooks/seneca/dialogues/aubrey-stewart",
+      "https://github.com/standardebooks/seneca_dialogues_aubrey-stewart/blob/master/src/epub/content.opf",
+      "https://github.com/standardebooks/seneca_dialogues_aubrey-stewart/blob/master/src/epub/text/colophon.xhtml",
+      "https://en.wikisource.org/wiki/On_Benefits",
+      "https://www.gutenberg.org/files/64576/64576-h/64576-h.htm",
+      "https://millroadcemetery.org.uk/stewart-aubrey/",
+      "https://www.gutenberg.org/ebooks/64576",
+      "https://m.easylaw.go.kr/MOB/CsmInfoRetrieve.laf?ccfNo=2&cciNo=1&cnpClsNo=2&csmSeq=695"
+    ]
+  }
+]
