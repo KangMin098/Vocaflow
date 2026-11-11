@@ -18,6 +18,8 @@ export interface TranslationRightsMeta {
   original_language?: string | null
   /** 번역자 이름 (Gutenberg RDF marcrel:trl · Gutendex translators · SE 기여자) */
   translators?: ReadonlyArray<string> | null
+  /** 삽화가 이름 (SE "Illustrated by") — SE 경로 기여자 조각이 삽화가면 번역 신호에서 뺀다 */
+  illustrators?: ReadonlyArray<string> | null
   /** 확인된 번역자 사망연도 (모든 번역자 중 가장 늦은 해) */
   translator_death_year?: number | null
   /** 본문 앞부분 (Gutenberg 헤더의 "Translator:" 줄 감지용) */
@@ -86,6 +88,29 @@ export function standardEbooksContributorSlugs(sourceId: string | null | undefin
   return parts.slice(2)
 }
 
+/**
+ * SE 경로는 기여자 **역할을 담지 않는다** — '<author>/<title>[/<translator>][/<illustrator>]'.
+ * 번역이 아닌 영어 원작은 세 번째 조각이 곧 삽화가다(예: lewis-carroll/through-the-looking-glass/john-tenniel,
+ * SE 페이지 "Illustrated by John Tenniel", 번역자 줄 없음). 역할은 SE 페이지·OPDS 의 기여자 역할로만 안다.
+ * 여기 있는 슬러그는 SE 페이지에서 삽화가로 확인된 것만 둔다 — 빠진 삽화가는 보수적으로 번역 신호로 남는다.
+ */
+export const KNOWN_SE_ILLUSTRATOR_SLUGS: ReadonlyArray<string> = ['john-tenniel']
+
+function slugify(name: string): string {
+  return name.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
+}
+
+/** 삽화가로 확인되지 않은 SE 기여자 조각('_' 로 묶인 공동 기여자는 각각) */
+export function standardEbooksUnresolvedContributorSlugs(
+  sourceId: string | null | undefined,
+  illustrators?: ReadonlyArray<string> | null,
+): string[] {
+  const known = new Set<string>([...KNOWN_SE_ILLUSTRATOR_SLUGS, ...(illustrators ?? []).map(slugify)])
+  return standardEbooksContributorSlugs(sourceId)
+    .flatMap((seg) => seg.split('_'))
+    .filter((slug) => slug && !known.has(slug))
+}
+
 /** Gutenberg 본문 헤더의 "Translator: X" / "Translated by X" */
 export function translatorFromGutenbergHeader(header: string | null | undefined): string | null {
   if (!header) return null
@@ -126,7 +151,7 @@ export function classifyTranslationRights(meta: TranslationRightsMeta, nowYear: 
   const translators = (meta.translators ?? []).map((t) => t.trim()).filter(Boolean)
   if (translators.length > 0) signals.push('translator_metadata')
 
-  if (meta.source === 'standard_ebooks' && standardEbooksContributorSlugs(meta.source_id).length > 0) {
+  if (meta.source === 'standard_ebooks' && standardEbooksUnresolvedContributorSlugs(meta.source_id, meta.illustrators).length > 0) {
     signals.push('standard_ebooks_contributor_slug')
   }
   if (translatorFromGutenbergHeader(meta.raw_header)) signals.push('gutenberg_header_translator')

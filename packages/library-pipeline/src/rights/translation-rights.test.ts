@@ -31,6 +31,26 @@ describe('classifyTranslationRights', () => {
     ).toBe('translation_unverified')
   })
 
+  it('SE 세 번째 조각이 삽화가(Through the Looking-Glass · John Tenniel)면 영어 원작은 original', () => {
+    const r = classifyTranslationRights(
+      { source: 'standard_ebooks', source_id: 'lewis-carroll/through-the-looking-glass/john-tenniel', author: 'Lewis Carroll', language: 'en' },
+      NOW,
+    )
+    expect(r).toEqual({ status: 'original', signals: [], verified_by: null })
+  })
+
+  it('SE 삽화가 메타(illustrators)로 확인된 조각만 뺀다 — 역할 미상 조각은 번역 신호로 남는다', () => {
+    const base = { source: 'standard_ebooks', source_id: 'some-author/some-book/jane-doe', author: 'Some Author', language: 'en' }
+    expect(translationRightsStatus({ ...base, illustrators: ['Jane Doe'] }, NOW)).toBe('original')
+    expect(translationRightsStatus(base, NOW)).toBe('translation_unverified')
+  })
+
+  it('비영어 원작은 삽화가 조각을 빼도 저자 신호로 unverified', () => {
+    expect(
+      translationRightsStatus({ source: 'standard_ebooks', source_id: 'jules-verne/x/john-tenniel', author: 'Jules Verne', language: 'en' }, NOW),
+    ).toBe('translation_unverified')
+  })
+
   it('번역자 사후 70년 미경과면 unverified', () => {
     expect(translationRightsStatus({ translators: ['X'], translator_death_year: 1960 }, NOW)).toBe('translation_unverified')
   })
