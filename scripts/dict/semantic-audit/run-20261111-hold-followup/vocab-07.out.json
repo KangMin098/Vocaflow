@@ -1,0 +1,195 @@
+[
+  {
+    "word": "gathering",
+    "verdict": "hold",
+    "why": "현재 가족 모임 예문은 맞다. 크기·격식에만 한정한 노트의 범위를 실제 large/formal 용례로 확인하지 않았다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "gladly",
+    "verdict": "hold",
+    "why": "glad의 명사 앞 사용 범위를 공식 사전 문형으로 확인하지 않아 서술 전용 노트는 보류한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "recognition",
+    "verdict": "hold",
+    "why": "상세 예문의 a recognition과 불가산 노트는 충돌하나 한정 추상명사의 문형을 사전으로 확인해야 한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "confession",
+    "verdict": "hold",
+    "why": "confession of love의 공식 용례 확인 전 사랑 고백 배제 노트를 교정하지 않는다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "repeating",
+    "verdict": "hold",
+    "why": "repeat의 목적어 생략과 자동사 용법을 확인하지 않아 필수 목적어라는 노트는 보류한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "greatness",
+    "verdict": "hold",
+    "why": "가산화된 종류·사례의 추상명사 용법을 확인하지 않아 모든 부정형을 일괄 수정하지 않는다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "rejoin",
+    "verdict": "hold",
+    "why": "다시 합류와 응수의 강세·발음 차이를 공식 발음 자료로 대조하지 않았다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "hurriedly",
+    "verdict": "hold",
+    "why": "hurry home 같은 문형의 공식 근거를 아직 확인하지 않아 up 필수라는 노트는 보류한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "minded",
+    "verdict": "hold",
+    "why": "be minded to의 독립 형용사 용법과 복합어 모델 구별을 사전으로 확인해야 한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "hath",
+    "verdict": "hold",
+    "why": "3인칭 단수의 it·명사 주어를 배제하는 노트는 오류 후보이나 고어 문법 원전 확인이 남았다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "sinister",
+    "verdict": "hold",
+    "why": "악의적인 인물과 분위기 수식의 범위를 공식 사전으로 확인하기 전 노트 교정을 보류한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "abundance",
+    "verdict": "hold",
+    "why": "무관사 일반 추상명사 용례를 확인하지 않아 두 문형에만 제한한 노트는 보류한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "mine",
+    "verdict": "no_change",
+    "why": "현재 표제어는 현대 소유대명사이고 mine book이 틀리다는 안내는 그 범위에서 맞다. 고어 mine eyes의 존재만으로 현대 문법 안내를 틀렸다고 할 수 없다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "nineteen",
+    "verdict": "fix",
+    "why": "ninety에는 e가 남아 있는데 e가 빠진다고 가르치는 철자 노트를 고친다.",
+    "changes": [
+      {
+        "column": "korean_learner_note",
+        "path": [],
+        "from": "nine 의 e 를 그대로 두지만 ninth(아홉 번째) 와 ninety(90) 에서는 e 가 빠진다. nineth(x)·ninty(x).",
+        "to": "nineteen과 ninety에는 nine의 e가 남는다. ninth에서는 e가 빠지므로 nineth와 ninty로 적지 않도록 구별한다."
+      }
+    ],
+    "sources": [
+      "https://dictionary.cambridge.org/us/dictionary/english/ninety"
+    ]
+  },
+  {
+    "word": "phantom",
+    "verdict": "hold",
+    "why": "없는 사지의 실제 통증을 가짜 통증으로 오해할 수 있으나 의학 원전과 형용사 비유 범위를 먼저 확인해야 한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "gloomily",
+    "verdict": "hold",
+    "why": "현재 우울하게라는 뜻과 예문은 정상이며 감정 용법을 좁힌 노트는 사전 대조가 남았다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "thine",
+    "verdict": "hold",
+    "why": "my/mine의 역사적 모음 앞 용법도 있어 옛말 설명인지 현대 문법 혼동인지 확인 전 보류한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "slain",
+    "verdict": "hold",
+    "why": "slayed의 살해 의미 변이 허용 여부를 공식 사전으로 확인하지 않아 표준성 교정은 보류한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "hoist",
+    "verdict": "hold",
+    "why": "장비 없이 손으로 드는 용례의 사전 근거 확인을 남겨 둔다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "gurgle",
+    "verdict": "hold",
+    "why": "stomach gurgle의 공식 용례 확인 전 배 소리 배제 노트를 바꾸지 않는다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "transformation",
+    "verdict": "hold",
+    "why": "transformation to의 문맥상 허용 범위는 사전·문법 원전 확인이 필요하다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "scant",
+    "verdict": "hold",
+    "why": "서술형 Evidence is scant의 공식 예문 확인이 필요하며 현재 명사 앞 용법은 정상이다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "loathsome",
+    "verdict": "hold",
+    "why": "노트 발음의 유성·무성 마찰음 표준 변이 여부를 공식 발음으로 대조하지 않았다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "pleasanter",
+    "verdict": "fix",
+    "why": "공식 사전이 정상 비교급 pleasanter를 제시하므로 현대 표준이 아니며 시험 답은 다른 형태라는 부정확한 안내를 고친다.",
+    "changes": [
+      {
+        "column": "korean_learner_note",
+        "path": [],
+        "from": "문어·구식 비교급이다. 현대 표준은 more pleasant 이고 시험 답도 그쪽이다.",
+        "to": "pleasant의 비교급으로 pleasanter와 more pleasant를 모두 쓸 수 있다. 어느 형태를 고를지는 문맥과 문장의 리듬에 따라 달라진다."
+      }
+    ],
+    "sources": [
+      "https://scrabble.merriam.com/finder/pleasant"
+    ]
+  },
+  {
+    "word": "deity",
+    "verdict": "hold",
+    "why": "디이티 계열 발음이 표준 변이인지 공식 사전 발음 확인 전 한글 발음 안내를 수정하지 않는다.",
+    "changes": [],
+    "sources": []
+  }
+]

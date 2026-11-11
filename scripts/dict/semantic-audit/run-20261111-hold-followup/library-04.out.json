@@ -1,0 +1,204 @@
+[
+  {
+    "word": "dalmatic",
+    "verdict": "hold",
+    "why": "부제가 입는 달마티카와 장백의(alb)의 번역이 혼동된 것으로 보인다. 전례 의복의 공식 명칭 확인 전에는 고치지 않는다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "dredger",
+    "verdict": "hold",
+    "why": "형망 어부라는 사람 뜻을 상세 데이터에 포함하지만 노트가 사람을 배제한다. 해당 직업명 어의의 원전 확인이 남는다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "gassing",
+    "verdict": "hold",
+    "why": "gassing about은 동사의 분사 구문인데 상세 품사는 명사이다. 동명사·분사 수록 방식까지 검토하고 대표 품사를 자동 변경하지 않는다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "kerns",
+    "verdict": "hold",
+    "why": "활자의 돌출부와 자간을 조정하는 kerning의 개념이 섞였다. 역사 활자 부위와 현대 조판 용어를 원전 대조해야 한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "loup",
+    "verdict": "hold",
+    "why": "반가면 loup와 확대경 loupe, loop의 발음 관계를 함께 확인해야 한다. 드문 가면 뜻과 방언 동사를 보존하며 보류한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "parboil",
+    "verdict": "hold",
+    "why": "부분 조리의 현대 뜻은 정상이나 par-를 부분 접두사로 설명한 어원은 확인이 필요하다. 후속 굽기·볶기의 필수성도 단정하지 않는다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "raggedly",
+    "verdict": "hold",
+    "why": "호흡 예문은 고르지 않게라는 뜻인데 대표·상세에는 옷차림의 누덕누덕하게만 있다. 실제 사전 다의어 확인 뒤 보완할 후보이다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "reinterpretation",
+    "verdict": "hold",
+    "why": "노트·번역은 재해석인데 정의는 해석만 제시한다. re-의 구체 의미를 공식 사전으로 확인 후 최소 교정할 후보이다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "reversible",
+    "verdict": "hold",
+    "why": "양면 재킷 예문과 되돌릴 수 있는 뜻의 대응이 부족하다. 양면의 사전 어의와 reversible to 구문의 자연스러움을 확인해야 한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "syndic",
+    "verdict": "hold",
+    "why": "케임브리지 임원 외 제네바·수도원 직책이 상세 정의에 있어 노트의 좁은 한정은 불충분하다. 제도별 직함 확인을 보류한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "a-spying",
+    "verdict": "hold",
+    "why": "spy on의 염탐 뜻은 맞지만 spy someone의 발견하다를 배제할 수 있다. 타동사 별도 어의의 원전 확인이 필요하다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "artesian",
+    "verdict": "hold",
+    "why": "피압 대수층과 지표 위로 분출하는 우물을 동일시할 수 없다. 일반 artesian과 flowing artesian의 수문학적 정의 확인이 필요하다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "choses",
+    "verdict": "hold",
+    "why": "채권·계약권 예문은 무형 동산이지만 사람 외 모든 재산이라는 상세 범위는 지나칠 수 있다. 법률상 chose의 범위를 확인한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "convective",
+    "verdict": "hold",
+    "why": "conductive와 convective의 철자 차이는 한 글자보다 많다. 뜻·예문은 정상이라 철자 비교 노트만의 수정은 후순위 보류한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "did",
+    "verdict": "fix",
+    "why": "Cambridge는 do의 본동사와 조동사를 구별하고 조동사의 의문·부정·강조 용법을 모두 싣는다. 본동사 did가 homework를 받는 입력 예문과 충돌하는 항상 동사원형이라는 안내를 조동사에 한정하고 상세 뜻의 강조 용법도 명시한다.",
+    "changes": [
+      {
+        "column": "korean_learner_note",
+        "path": [],
+        "from": "did 뒤에는 반드시 동사원형입니다 — Did you go?(o) / Did you went?(x).",
+        "to": "조동사 did로 의문·부정·강조를 나타낼 때 함께 쓰는 동사는 원형이다: Did you go? 본동사 did는 did her homework처럼 명사를 목적어로 받을 수 있다."
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "1",
+          "meaning"
+        ],
+        "from": "(의문문/부정문 과거 조동사)",
+        "to": "(의문문·부정문·강조의 과거 조동사)"
+      },
+      {
+        "column": "senses",
+        "path": [
+          "1",
+          "sense_ko"
+        ],
+        "from": "(의문문/부정문 과거 조동사)",
+        "to": "(의문문·부정문·강조의 과거 조동사)"
+      }
+    ],
+    "sources": [
+      "https://dictionary.cambridge.org/grammar/british-grammar/do"
+    ]
+  },
+  {
+    "word": "exarch",
+    "verdict": "hold",
+    "why": "Exarch의 교회 직함을 총주교로 옮길 수 있는지 교단별 계급과 관할이 다르다. 비잔틴 총독의 정상 뜻은 보존하고 확인을 보류한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "inexorability",
+    "verdict": "hold",
+    "why": "시간을 의인화한 가차 없음은 가능한 번역이다. 거스를 수 없음 뜻 누락이 실제 오류인지 단순 표현 선호인지 확정하지 않는다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "levelly",
+    "verdict": "hold",
+    "why": "침착하게 바라보는 대표·상세 예문을 평평하게로만 풀이해 태도 부사의 뜻이 누락된 것으로 보인다. 원전 확인 후 보완할 후보이다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "marquetry",
+    "verdict": "hold",
+    "why": "쪽매붙임과 상감의 기법 구별 및 한국어 공예 번역 관행을 함께 확인해야 한다. 유사 기법의 통칭 가능성을 보존한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "nullah",
+    "verdict": "hold",
+    "why": "마른 개울로 한정하는 뜻이 수로 일반을 놓치는지 남아시아 지리 용어의 사전 범위를 확인해야 한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "possessiveness",
+    "verdict": "hold",
+    "why": "possessiveness에 s가 여섯 개인데 네 개라고 설명한 노트는 철자 수량이 다르다. 뜻·예문은 정상이며 이번 우선 의미 교정과 분리해 보류한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "roaster",
+    "verdict": "hold",
+    "why": "구이용 닭의 현재 품종·유통 분류를 확인하지 않은 채 옛 요리책에만 남았다고 단정할 수 없다. 뜻은 유지하고 노트 검증을 보류한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "soir",
+    "verdict": "hold",
+    "why": "soir와 soirée는 서로 다른 프랑스어 형태이며 예문의 영어 차용 근거가 불확실하다. 희귀 차용어를 추측 교정하지 않는다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "stingingly",
+    "verdict": "hold",
+    "why": "찬 바람의 감각 예문은 정상이나 비판으로 마음을 아프게 하는 어의를 노트가 배제한다. 방식 부사의 다의어 확인을 보류한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "symbiotic",
+    "verdict": "hold",
+    "why": "공생을 상호 이익으로만 정의한 방식이 일반 사전의 요약인지 생물학적 범위 오류인지 학술 자료로 확인해야 한다.",
+    "changes": [],
+    "sources": []
+  }
+]

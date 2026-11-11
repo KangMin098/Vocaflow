@@ -1,0 +1,177 @@
+[
+  {
+    "word": "temptation",
+    "verdict": "hold",
+    "why": "resist와 give in에 따라 to부정사·of동명사가 고정된다는 규칙은 의심된다. 명사의 보어 형태와 동사 결합을 나누어 확인해야 한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "fifth",
+    "verdict": "hold",
+    "why": "five에서 e만 빼고 fth를 붙이면 실제 fifth 철자가 되지 않는다. 서수 철자 설명의 보정 대상으로 남긴다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "briefly",
+    "verdict": "hold",
+    "why": "He explained briefly를 NOT이라고 한 뒤 가능하다고 덧붙여 모순된다. 정상 어순을 오답 처리하지 않도록 후속 교정해야 한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "driver",
+    "verdict": "hold",
+    "why": "컴퓨터 문맥에서 driver 단독을 금지하는 노트는 상세 printer driver 뜻과 다르다. 생략 가능한 수식어 범위를 확인해야 한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "angrily",
+    "verdict": "hold",
+    "why": "be 뒤 전체를 금지하면 was angrily protesting 같은 부사 위치도 배제된다. 보어와 진행형 동사 수식을 구분한 교정이 필요하다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "seen",
+    "verdict": "hold",
+    "why": "have 없이 못 쓴다는 노트가 수동태·분사구문도 배제할 수 있다. 비표준 단순과거 금지와 전체 구문 범위를 분리해야 한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "catching",
+    "verdict": "hold",
+    "why": "서술형 전용이라는 노트가 catching disease 등 명사 앞 용례와 맞는지 확인해야 한다. 감정의 전염 예문은 정상이다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "intensity",
+    "verdict": "hold",
+    "why": "소리에는 volume이라고만 한 노트는 물리학 sound intensity와 구별이 필요하다. 음향 원전 확인 전 용어를 단정 교체하지 않는다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "urgent",
+    "verdict": "hold",
+    "why": "I am urgent의 일반적 어색함과 사람의 절박한 요청·태도라는 어의를 구분해야 한다. 드문 사람 주어 용례를 자동 제거하지 않는다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "commonly",
+    "verdict": "hold",
+    "why": "한 사람 습관에는 쓸 수 없다는 노트는 빈도 부사 뜻을 좁힐 수 있다. 현대·역사적 빈도 용례 대조가 필요하다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "comparatively",
+    "verdict": "hold",
+    "why": "compare A and B를 오답으로 표시한 규칙이 의심된다. 두 대상 직접 비교의 공식 타동사 구문 확인을 남긴다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "outstretched",
+    "verdict": "hold",
+    "why": "다리 수식을 금지하는 노트와 신체를 뻗은 일반 뜻의 범위를 확인해야 한다. 현재 팔 예문은 정상이다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "preceding",
+    "verdict": "hold",
+    "why": "명사 앞 전용이라는 노트와 후치 분사 용법을 구별해야 한다. 형용사·동사 분사 지위에 따른 문형 대조가 필요하다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "grandeur",
+    "verdict": "hold",
+    "why": "a grandeur를 절대 금지하는 설명은 특정 성질을 한정하는 구조와 대조가 필요하다. 기본 불가산 안내만으로 오류 확정하지 않는다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "sideways",
+    "verdict": "hold",
+    "why": "희귀 이형 sideway의 등재 여부를 확인하지 못했다. 끝 s를 항상 필수로 단정한 노트는 보류한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "excitedly",
+    "verdict": "hold",
+    "why": "I am exciting은 감정 경험자의 뜻으로는 다르지만 남을 신나게 한다는 의미가 가능하다. 의미 차이를 문법 오류로 단정한 안내를 확인해야 한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "boundless",
+    "verdict": "hold",
+    "why": "공간에는 쓰지 않는다는 노트는 boundless ocean 같은 물리적 비유 용례와 대조해야 한다. 추상명사만으로 한정하지 않는다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "times",
+    "verdict": "hold",
+    "why": "two times를 어색하다고 배제한 노트는 횟수·배수의 실제 용례 확인이 필요하다. once·twice가 있다는 이유로 금지하지 않는다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "needless",
+    "verdict": "hold",
+    "why": "서술어에는 unnecessary만 쓴다는 노트가 It is needless 등의 범위를 배제할 수 있다. 원전 구문 확인을 남긴다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "downright",
+    "verdict": "hold",
+    "why": "긍정 강조를 전면 금지한 뜻·노트를 확인해야 한다. often negative라는 영문 sense는 빈도 설명이지 절대 금지가 아니다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "colossal",
+    "verdict": "hold",
+    "why": "사람 몸집에 못 쓴다는 노트는 일반적인 거대함 뜻과 대조가 필요하다. 현재 사업 규모 예문은 정상이다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "immovable",
+    "verdict": "hold",
+    "why": "immoveable을 오답으로 단정했으나 역사적·현대 변이 여부를 확인하지 못했다. 철자 변이를 자동 삭제하지 않는다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "aghast",
+    "verdict": "hold",
+    "why": "제시 IPA에는 g가 있는데 gh가 묵음이라고 한 노트가 충돌한다. h만의 묵음과 형용사 위치 제한도 함께 확인해야 한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "recital",
+    "verdict": "hold",
+    "why": "독주자 한 명과 여러 참가자의 발표회를 이분한 노트는 학교 발표회 상세 예문과 다르다. 공연 인원 기준의 사전 범위를 확인해야 한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "brilliance",
+    "verdict": "hold",
+    "why": "a brilliance를 전면 금지한 노트는 한정된 광채·재능 표현과 대조가 필요하다. 현재 의미·예문은 정상이라 보류한다.",
+    "changes": [],
+    "sources": []
+  }
+]

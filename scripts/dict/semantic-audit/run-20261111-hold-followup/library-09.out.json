@@ -1,0 +1,223 @@
+[
+  {
+    "word": "diagram",
+    "verdict": "hold",
+    "why": "도표와 도해의 뜻·예문은 맞다. make a diagram을 오답으로 표시한 결합 안내는 공식 사전의 실제 용례 확인 전 보류한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "unstrung",
+    "verdict": "hold",
+    "why": "형용사로 동요된 뜻과 예문은 맞지만 노트가 원형을 string으로 적어 접두사 un을 빠뜨린 듯하다. 공식 활용형 확인 전 보류한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "phoenix",
+    "verdict": "hold",
+    "why": "불사조·부활 상징·봉황이라는 상세 뜻은 각 예문과 일치한다. 노트가 지적하는 도시 동의어는 허용 수정 범위 밖이므로 이에 기대어 뜻을 바꾸지 않는다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "disconcert",
+    "verdict": "hold",
+    "why": "당혹시키는 원인 주어의 예문은 맞다. 사람이 주어이면 반드시 수동이라는 규칙은 타동사의 사람 목적어 구조 확인 전 보류한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "peasantry",
+    "verdict": "hold",
+    "why": "농민 집단이라는 뜻과 예문은 적절하다. 집합명사의 동사 일치를 항상 단수로 단정할 수 있는지 영미 문법 확인 전 보류한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "floral",
+    "verdict": "hold",
+    "why": "꽃 장식·꽃무늬 뜻과 예문은 맞다. floral shop을 전면 배제한 노트는 실제 결합 용례 확인 전 보류한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "thumbnail",
+    "verdict": "hold",
+    "why": "축소 이미지와 엄지손톱 뜻은 맞다. thumbnail sketch를 그림이 아닌 개요로만 한정한 노트는 미술 용법 확인 전 보류한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "inaudibly",
+    "verdict": "hold",
+    "why": "들리지 않게 중얼거리는 예문과 뜻은 맞다. hearable이 쓰이지 않는다는 단정은 단어 등재·사용역 확인 전 보류한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "gibberish",
+    "verdict": "hold",
+    "why": "횡설수설 뜻과 예문은 맞다. 첫 g의 경음 변이를 금지한 발음 안내는 공식 표준 변이 확인 전 보류한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "convivial",
+    "verdict": "hold",
+    "why": "유쾌한 모임 예문은 맞다. 사람의 성격과 비식사 모임을 배제하는 듯한 노트는 사전 범위 확인 전 보류한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "kilt",
+    "verdict": "hold",
+    "why": "킬트와 타탄에 대한 기본 설명은 맞다. skirt라는 포괄 명칭이 언제나 실례라는 문화적 단정은 공식 근거 확인 전 보류한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "knickknacks",
+    "verdict": "hold",
+    "why": "장식 소품의 뜻과 예문은 맞다. 닉냅스라는 발음 표기와 대체 철자의 등재는 공식 발음·철자 확인 전 보류한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "tapestried",
+    "verdict": "hold",
+    "why": "명사 앞의 수식 예문은 맞다. tapestry의 동사 수동 용법까지 불가능하다고 할 근거를 확인 전 보류한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "asseverate",
+    "verdict": "hold",
+    "why": "단언하다의 뜻과 예문은 맞다. ss가 두 번이라는 문구는 s 두 글자를 말한 것일 수도 있어 단순 중의성을 확정 오류로 만들지 않고 보류한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "lour",
+    "verdict": "hold",
+    "why": "어두워진다는 예문과 두 동사 뜻은 맞다. lower의 변이와 별도 ‘낮추다’ 동음철이의어를 구별한 것인지 노트가 불명확해 어원 확인 전 보류한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "unlearn",
+    "verdict": "fix",
+    "why": "Oxford는 이미 배운 것, 특히 잘못된 습관을 의식적으로 버리는 동사로 정의한다. 입력의 나쁜 연주 습관 예문에 맞게 단순 기억 삭제로 읽히는 두 정의를 학습·습관의 탈피로 구체화한다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "path": [],
+        "from": "잊다, 기억을 지우다",
+        "to": "배운 지식·습관을 의식적으로 버리다"
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "meaning"
+        ],
+        "from": "잊다, 기억을 지우다",
+        "to": "배운 지식·습관을 의식적으로 버리다"
+      }
+    ],
+    "sources": [
+      "https://www.oxfordlearnersdictionaries.com/us/definition/english/unlearn"
+    ]
+  },
+  {
+    "word": "indecently",
+    "verdict": "hold",
+    "why": "외설적 노출 예문은 정의에 맞다. 성적 맥락에만 쓴다는 노트는 지나치게 많음·빠름의 비성적 용법 확인 전 보류한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "shovelful",
+    "verdict": "hold",
+    "why": "한 삽 분량과 shovelfuls는 맞다. shovelsful 이형을 배제할 수 있는지는 공식 복수형 확인 전 보류한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "corns",
+    "verdict": "hold",
+    "why": "예문은 발가락의 티눈으로 구체적이며 번역도 맞다. 일반 굳은살과 티눈의 의학적 구별에 따른 번역 범위 확인 전 보류한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "landsman",
+    "verdict": "hold",
+    "why": "뭍사람 뜻과 선원 대조 예문은 맞다. landman을 존재하지 않는 철자로 처리한 노트는 독립 용어 등재 확인 전 보류한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "slaver",
+    "verdict": "hold",
+    "why": "침흘림과 노예 무역의 뜻은 각 예문에 맞다. 두 단어가 동음이라는 노트는 첫 모음의 공식 발음 대조 전 보류한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "clematis",
+    "verdict": "hold",
+    "why": "으아리속 식물이라는 뜻과 예문은 맞다. 복수형을 무변화로만 한정한 노트는 clematises 등 이형의 공식 확인 전 보류한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "gunnery",
+    "verdict": "hold",
+    "why": "포술의 기본 뜻과 예문은 맞다. 함포·야포에만 한정하는 노트가 다른 화기 운용을 배제하는지는 공식 군사용어 확인 전 보류한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "manslaughter",
+    "verdict": "hold",
+    "why": "교통 사망 사고 예문은 비고의적 살해 뜻에 맞다. 모든 관할의 manslaughter를 무살의로 한정할 수 있는지는 법률 원전 확인이 필요하므로 일반 사전 교정으로 확장하지 않는다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "beetroot",
+    "verdict": "fix",
+    "why": "Oxford의 beetroot는 먹는 둥근 짙은 붉은 뿌리이고 Cambridge의 sugar beet는 설탕을 얻는 흰 뿌리 식물이다. 샐러드 예문에 맞게 사탕무라는 혼입을 제거하고 세 정의를 비트의 식용 뿌리로 맞춘다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "path": [],
+        "from": "비트, 사탕무 뿌리",
+        "to": "비트, 붉은 비트의 식용 뿌리"
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "meaning"
+        ],
+        "from": "비트의 식용 뿌리, 붉은 사탕무",
+        "to": "비트의 식용 뿌리, 붉은 비트"
+      },
+      {
+        "column": "senses",
+        "path": [
+          "0",
+          "sense_ko"
+        ],
+        "from": "비트의 식용 뿌리, 붉은 사탕무",
+        "to": "비트의 식용 뿌리, 붉은 비트"
+      }
+    ],
+    "sources": [
+      "https://www.oxfordlearnersdictionaries.com/us/definition/english/beetroot",
+      "https://dictionary.cambridge.org/dictionary/english/sugar-beet"
+    ]
+  }
+]

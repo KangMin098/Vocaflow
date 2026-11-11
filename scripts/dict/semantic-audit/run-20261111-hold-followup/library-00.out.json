@@ -1,0 +1,357 @@
+[
+  {
+    "word": "cringe",
+    "verdict": "fix",
+    "why": "Cambridge가 동사 cringe의 두려움·민망함 뜻과 비격식 형용사를 모두 명시한다. 형용사 예문이 든 둘째 행의 뜻·품사와 노트를 맞추되, 원래 민망함의 동사 뜻은 대표 뜻과 기존 첫 동사 행에 보존해 대표 예문도 설명한다.",
+    "sources": [
+      "https://dictionary.cambridge.org/us/dictionary/english/cringe"
+    ],
+    "changes": [
+      {
+        "column": "meanings_ko",
+        "path": [
+          "1",
+          "pos"
+        ],
+        "from": "verb",
+        "to": "adjective"
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "1",
+          "meaning"
+        ],
+        "from": "(민망해서) 오글거리다, 낯이 뜨거워지다",
+        "to": "(비격식) 몹시 민망한, 오글거리는"
+      },
+      {
+        "column": "senses",
+        "path": [
+          "1",
+          "pos"
+        ],
+        "from": "verb",
+        "to": "adjective"
+      },
+      {
+        "column": "senses",
+        "path": [
+          "1",
+          "sense_ko"
+        ],
+        "from": "(민망해서) 오글거리다, 낯이 뜨거워지다",
+        "to": "(비격식) 몹시 민망한, 오글거리는"
+      },
+      {
+        "column": "korean_learner_note",
+        "path": [],
+        "from": "한국에서 쓰는 크린지와 달리 기본 품사는 동사다. 형용사로 쓰려면 cringeworthy 이고 전치사는 at 이다.",
+        "to": "기본적으로 동사지만 비격식 영어에서는 cringe 자체를 ‘오글거리는’이라는 형용사로도 쓴다. cringe at은 민망함·두려움의 대상을 잇는다."
+      },
+      {
+        "column": "meaning_ko",
+        "path": [],
+        "from": "(혐오·두려움에) 움찔하며 몸을 움츠리다",
+        "to": "(혐오·두려움에) 움찔하며 몸을 움츠리다; (민망해서) 오글거리다, 낯이 뜨거워지다"
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "meaning"
+        ],
+        "from": "(혐오·두려움에) 움찔하며 몸을 움츠리다",
+        "to": "(혐오·두려움에) 움찔하며 몸을 움츠리다; (민망해서) 오글거리다, 낯이 뜨거워지다"
+      },
+      {
+        "column": "senses",
+        "path": [
+          "0",
+          "sense_ko"
+        ],
+        "from": "(혐오·두려움에) 움찔하며 몸을 움츠리다",
+        "to": "(혐오·두려움에) 움찔하며 몸을 움츠리다; (민망해서) 오글거리다, 낯이 뜨거워지다"
+      }
+    ]
+  },
+  {
+    "word": "urchin",
+    "verdict": "hold",
+    "why": "상세 성게 예문이 urchin 단독을 쓰므로 노트의 반드시 sea 조건은 의심스럽다. 해양생물 명칭의 공식 사전 대조 전까지 보류한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "emblem",
+    "verdict": "hold",
+    "why": "평화의 emblem이라는 대표 예문과 추상적 상징을 배제한 노트가 충돌한다. symbol과의 비배타적 관계를 원전 확인할 필요가 남는다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "magnificently",
+    "verdict": "fix",
+    "why": "Oxford는 훌륭하여 칭찬받을 만하게라는 수행 평가 뜻을 명시한다. 웅장함 뜻을 보존하면서 연주 예문에 맞는 훌륭함 뜻·번역과 배타적 노트를 교정한다.",
+    "sources": [
+      "https://www.oxfordlearnersdictionaries.com/us/definition/english/magnificently"
+    ],
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "path": [],
+        "from": "웅장하게",
+        "to": "훌륭하게, 장엄하게, 웅장하게"
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "meaning"
+        ],
+        "from": "웅장하게",
+        "to": "훌륭하게, 장엄하게, 웅장하게"
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "example_ko"
+        ],
+        "from": "어젯밤 관현악단은 웅장하게 연주했다.",
+        "to": "어젯밤 관현악단은 훌륭하게 연주했다."
+      },
+      {
+        "column": "korean_learner_note",
+        "path": [],
+        "from": "크고 웅장한 것에 어울립니다. 작고 예쁜 것에 쓰면 과장으로 들리니 beautifully 를 쓰세요.",
+        "to": "건물·풍경의 장엄함뿐 아니라 공연이나 일의 솜씨가 훌륭함을 칭찬할 때도 쓴다. play magnificently는 훌륭하게 연주한다는 뜻이다."
+      }
+    ]
+  },
+  {
+    "word": "impersonal",
+    "verdict": "hold",
+    "why": "객관적인 보고서와 비인칭 구문의 정상 뜻이 이미 있어 부정 평가만이라는 노트는 지나치다. 객관적 용법 근거 확인 후 최소 노트 교정을 검토한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "calve",
+    "verdict": "fix",
+    "why": "Oxford 발음은 calve /kɑːv, kæv/, 복수 calves /kɑːvz, kævz/로 끝의 /z/가 다르다. 동음이라는 노트만 교정한다.",
+    "sources": [
+      "https://www.oxfordlearnersdictionaries.com/us/definition/english/calve",
+      "https://www.oxfordlearnersdictionaries.com/us/definition/english/calves"
+    ],
+    "changes": [
+      {
+        "column": "korean_learner_note",
+        "path": [],
+        "from": "철자의 l 은 소리 나지 않아 [카브] 로 읽고, calf(송아지)의 복수 calves 와 발음이 같다.",
+        "to": "l은 묵음이다. calve는 영국식 /kɑːv/, 미국식 /kæv/이며, calf의 복수 calves에는 끝에 /z/가 더해져 두 말이 동음은 아니다."
+      }
+    ]
+  },
+  {
+    "word": "abiding",
+    "verdict": "fix",
+    "why": "Oxford는 abiding을 지속되는 뜻, law-abiding을 법을 지키는 뜻으로 구별한다. 지속되는 뜻의 예로 law-abiding을 든 상세 정의와 미러에서 해당 잘못된 괄호만 제거한다.",
+    "sources": [
+      "https://www.collinsdictionary.com/us/dictionary/english/abiding",
+      "https://www.oxfordlearnersdictionaries.com/definition/english/law-abiding"
+    ],
+    "changes": [
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "meaning"
+        ],
+        "from": "지속되는, 변함없는 (law-abiding 등)",
+        "to": "지속되는, 변함없는"
+      },
+      {
+        "column": "senses",
+        "path": [
+          "0",
+          "sense_ko"
+        ],
+        "from": "지속되는, 변함없는 (law-abiding 등)",
+        "to": "지속되는, 변함없는"
+      }
+    ]
+  },
+  {
+    "word": "chastise",
+    "verdict": "hold",
+    "why": "상세 정의의 벌하다와 노트의 체벌 배제가 서로 다르다. 역사적 신체 처벌 뜻의 실제 등재 범위 확인 전에는 변경하지 않는다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "famished",
+    "verdict": "hold",
+    "why": "현재 예문은 식후의 과장된 배고픔이지만 노트가 실제 기아를 배제한다. 문자적 의미의 범위는 원전 확인이 남아 보류한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "windmill",
+    "verdict": "hold",
+    "why": "상세 풍력 발전기 뜻과 노트의 발전기 배제가 충돌한다. 현대 기술 용어와 일반 windmill 명칭의 포함 관계 확인이 필요하다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "pastor",
+    "verdict": "hold",
+    "why": "상세 가톨릭 주임 신부 뜻을 노트가 부정한다. 교단별 pastor 직무 명칭을 확인하기 전에는 임의 한정하지 않는다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "bloodthirsty",
+    "verdict": "fix",
+    "why": "Oxford는 thirsty를 마실 것이 필요한 상태로 정의한다. 배가 고프다는 번역과 bloodthirsty가 thirsty와 무관하다는 노트만 바로잡는다.",
+    "sources": [
+      "https://www.oxfordlearnersdictionaries.com/us/definition/english/thirsty",
+      "https://www.collinsdictionary.com/dictionary/english/bloodthirsty"
+    ],
+    "changes": [
+      {
+        "column": "korean_learner_note",
+        "path": [],
+        "from": "한 단어로 붙여 쓴다 — blood thirsty(x). 배가 고프다는 뜻의 thirsty 와는 무관하고 사람·군중에 쓴다.",
+        "to": "한 단어로 붙여 쓴다. thirsty는 ‘목마른’이며 bloodthirsty는 피를 갈망하듯 폭력·살육을 좋아한다는 뜻이다. 배고픈 것은 hungry다."
+      }
+    ]
+  },
+  {
+    "word": "fender",
+    "verdict": "hold",
+    "why": "자동차 fender의 영미 차이를 단어 전체의 미국 전용으로 확대한 노트가 배·난로 뜻과 충돌한다. 각 용법의 지역 표기를 확인한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "mollify",
+    "verdict": "hold",
+    "why": "고통·걱정과 가죽을 목적어로 하는 상세 뜻이 있어 사람 목적어만 허용하는 노트는 의심된다. 타동사 어의별 원전 검증이 남는다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "lichen",
+    "verdict": "hold",
+    "why": "생물학적 지의류와 일상 이끼 번역의 범위를 구분해야 한다. 대표 정의의 이끼류가 오역인지 일반 번역인지 확인 전 보류한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "insurrection",
+    "verdict": "hold",
+    "why": "봉기 성공·실패만으로 revolution과 구분한 노트의 기준이 불충분하다. 정치 용어 정의의 직접 대조가 남는다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "nationality",
+    "verdict": "hold",
+    "why": "국적 예문 자체는 맞지만 여권상 국적만이라는 노트가 민족 집단 뜻을 배제할 수 있다. 공식 사전 다의어 대조를 보류한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "perjury",
+    "verdict": "hold",
+    "why": "현재 선서 위증 예문은 맞으나 법정 장소를 필수로 제한한 상세 뜻·노트는 관할법 검증이 필요하여 보류한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "thankfully",
+    "verdict": "hold",
+    "why": "현재 문장부사 예문은 정상이다. 감사하며라는 방식 부사 뜻을 배제한 노트의 정확성 확인이 남는다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "thickset",
+    "verdict": "hold",
+    "why": "숲·가시덤불의 정상 상세 뜻과 사람 체격에만 쓴다는 노트가 충돌한다. 사전의 식물 용법 확인 후 조정할 수 있다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "bandit",
+    "verdict": "hold",
+    "why": "단수 bandit 예문은 가능하나 집단 소속의 필수성은 별도 문제이다. 혼자 활동하는 무장 강도 용법을 원전 확인 전 보류한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "reminiscent",
+    "verdict": "fix",
+    "why": "Oxford는 reminiscent of를 무언가를 연상시키는 뜻, 별도로 과거를 회상하는 뜻으로 구별한다. 냄새가 휴가를 떠올리게 하는 현 예문에 맞는 뜻을 보완하고 회상 뜻도 보존한다.",
+    "sources": [
+      "https://www.oxfordlearnersdictionaries.com/us/definition/english/reminiscent"
+    ],
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "path": [],
+        "from": "추억을 떠올리는, 향수의",
+        "to": "~을 연상시키는; 추억을 떠올리는, 향수의"
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "meaning"
+        ],
+        "from": "추억을 떠올리는, 향수의",
+        "to": "~을 연상시키는; 추억을 떠올리는, 향수의"
+      }
+    ]
+  },
+  {
+    "word": "triviality",
+    "verdict": "hold",
+    "why": "현 예문은 이미 trivialities여서 노트가 지적하는 focus on triviality가 없다. 뜻·예문 오류는 확인되지 않았지만 낡은 노트 참조는 남아 보류한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "communicative",
+    "verdict": "hold",
+    "why": "collocations의 communicative skills와 의사소통 뜻을 금지하는 노트가 충돌한다. 사람의 개방적 말투와 의사소통 관련 뜻의 사전 대조가 남는다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "waylaid",
+    "verdict": "fix",
+    "why": "Oxford waylay는 말하거나 공격하려고 가는 사람을 붙잡는 뜻을 모두 인정한다. 기자들이 가수를 붙든 예문에 필요한 비폭력 뜻을 기존 매복 공격 뜻에 추가한다.",
+    "sources": [
+      "https://www.oxfordlearnersdictionaries.com/definition/english/waylay"
+    ],
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "path": [],
+        "from": "매복 공격한 (waylay 과거)",
+        "to": "기다렸다가 붙잡은, 매복 공격한 (waylay의 과거·과거분사)"
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "meaning"
+        ],
+        "from": "매복 공격한 (waylay 과거)",
+        "to": "기다렸다가 붙잡은, 매복 공격한 (waylay의 과거·과거분사)"
+      }
+    ]
+  }
+]

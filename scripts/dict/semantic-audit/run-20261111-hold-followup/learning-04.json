@@ -1,0 +1,4418 @@
+[
+  {
+    "word": "dietetic",
+    "why": "표제어 dietetic의 상세 명사 항목이 별도 단어 dietetics의 뜻을 기재하여 표제어 혼입 여부를 확인한다.",
+    "source_chunk": "chunk-183.out.json",
+    "input": {
+      "rn": 18384,
+      "pos": "adjective",
+      "need": [],
+      "rank": 14500,
+      "word": "dietetic",
+      "v_level": 9,
+      "meanings": [
+        {
+          "pos": "adjective",
+          "meaning": "식사·영양·식이요법과 관련된"
+        },
+        {
+          "pos": "noun",
+          "meaning": "(dietetics) 영양학, 식이학"
+        }
+      ],
+      "book_count": 3,
+      "example_en": "The hospital offers dietetic counseling for patients with heart disease.",
+      "example_ko": null,
+      "meaning_ko": "식이요법의, 영양학의",
+      "updated_at": "2026-09-06T03:05:55.875673+00:00",
+      "occurrences": 3,
+      "primary_pos": "adjective",
+      "article_count": 0,
+      "korean_learner_note": "살 빼기를 뜻하는 다이어트가 아니라 영양과 식이요법 전반을 다루는 전문 용어라, 병원과 학과 이름에 주로 붙는다."
+    },
+    "priority": 1,
+    "owner": "learning",
+    "original": {
+      "word": "dietetic",
+      "meaning_ko": "식이요법의, 영양학의",
+      "meanings_ko": [
+        {
+          "pos": "adjective",
+          "example": "The clinic gives dietetic advice to patients with high blood sugar.",
+          "meaning": "식사·영양·식이요법과 관련된",
+          "v_level": 9,
+          "examples": [
+            "dietetic advice for diabetics"
+          ],
+          "register": "technical",
+          "sense_en": "relating to diet or nutrition",
+          "sense_ko": "식사·영양·식이요법과 관련된",
+          "example_ko": "그 병원은 혈당이 높은 환자에게 식이 상담을 제공한다."
+        },
+        {
+          "pos": "noun",
+          "example": "She studied dietetics and now plans the meals for a large hospital.",
+          "meaning": "(dietetics) 영양학, 식이학",
+          "v_level": 10,
+          "examples": [
+            "She has a degree in dietetics."
+          ],
+          "register": "technical",
+          "sense_en": "the branch of knowledge concerned with diet and nutrition",
+          "sense_ko": "(dietetics) 영양학, 식이학",
+          "example_ko": "그녀는 영양학을 공부해 지금은 큰 병원의 식단을 짠다."
+        }
+      ],
+      "pos": "adjective",
+      "cefr_level": "C1",
+      "frequency_rank": 14500,
+      "example_en": "The hospital offers dietetic counseling for patients with heart disease.",
+      "synonyms": [
+        "dietary",
+        "dietetical"
+      ],
+      "antonyms": [],
+      "source": "imported",
+      "verified": false,
+      "created_at": "2026-05-17 15:02:34.416636+00",
+      "updated_at": "2026-09-06 03:05:55.875673+00",
+      "ngsl_sfi": null,
+      "list_tags": [],
+      "ipa": "/dˌaɪətˈɛtɪk/",
+      "collocations": [
+        "dietetic counseling",
+        "dietetic services",
+        "dietetic advice"
+      ],
+      "register": null,
+      "korean_learner_note": "살 빼기를 뜻하는 다이어트가 아니라 영양과 식이요법 전반을 다루는 전문 용어라, 병원과 학과 이름에 주로 붙는다.",
+      "frequency_sources": {
+        "p5a_backfill": "2026-06-20T00:00:00Z",
+        "freq_external_a": {
+          "lemma_band": "14k",
+          "total_freq": 20,
+          "inflection_count": 2
+        }
+      },
+      "frequency_band": "top15k",
+      "lemma_band": "14k",
+      "inflections": {
+        "forms": [
+          {
+            "form": "dietetic",
+            "freq": 12
+          },
+          {
+            "form": "dietetics",
+            "freq": 8
+          }
+        ],
+        "source": "freq_external_a"
+      },
+      "senses": [
+        {
+          "pos": "adjective",
+          "examples": [
+            "dietetic advice for diabetics"
+          ],
+          "register": "technical",
+          "sense_en": "relating to diet or nutrition",
+          "sense_ko": "식사·영양·식이요법과 관련된",
+          "sense_idx": 0
+        },
+        {
+          "pos": "noun",
+          "examples": [
+            "She has a degree in dietetics."
+          ],
+          "register": "technical",
+          "sense_en": "the branch of knowledge concerned with diet and nutrition",
+          "sense_ko": "(dietetics) 영양학, 식이학",
+          "sense_idx": 1
+        }
+      ],
+      "primary_pos": "adjective",
+      "pos_set": [
+        "adjective",
+        "noun"
+      ],
+      "ipa_uk": null,
+      "ipa_us": null,
+      "cefr_confidence": "0.75",
+      "v_level_rule_v1": 9,
+      "track_levels_rule_v1": {
+        "literary": null,
+        "csat_korean": 10,
+        "conversational": 9,
+        "academic_english": 7,
+        "business_english": 9,
+        "general_proficiency": 8
+      },
+      "domain_levels_rule_v1": {
+        "general": null,
+        "academic": null,
+        "business": null,
+        "literature": null,
+        "news_media": null,
+        "science_tech": null,
+        "entertainment": null,
+        "travel_culture": null
+      },
+      "skill_type": "single_word",
+      "skill_level_rule_v1": 4,
+      "vrl_calculated_at": "2026-05-23 10:31:49.435901+00",
+      "v_level": 9,
+      "track_levels": {
+        "literary": 4,
+        "csat_korean": 0,
+        "conversational": 1,
+        "academic_english": 4,
+        "business_english": 2,
+        "general_proficiency": 2
+      },
+      "domain_levels": {
+        "general": 1,
+        "academic": 4,
+        "business": 1,
+        "literature": 4,
+        "news_media": 3,
+        "science_tech": 2,
+        "entertainment": 2,
+        "travel_culture": 1
+      },
+      "skill_level": 3,
+      "claude_reasoning": "L9 R8 Step4: C1 plain rare/archaic → V9 격식체/문어",
+      "classified_by": "claude_code_opus_4_7",
+      "claude_classified_at": "2026-05-24 15:11:44.983879+00",
+      "audio_url": null,
+      "audio_url_uk": null,
+      "audio_url_us": null,
+      "image_url": null,
+      "mnemonic_ko": null,
+      "last_quality_audit_at": null,
+      "cefrj_wordlist_band": null,
+      "cefrj_domain_tags": [],
+      "base_word": "diet",
+      "spelling_variants": [],
+      "derivation_suffix": "-ic",
+      "word_register": "standard",
+      "inflected_forms": [
+        "dietetics"
+      ],
+      "homophones": null,
+      "rhyme_key": "-ɛtɪk",
+      "derived_forms": [
+        "diet"
+      ],
+      "related_terms": null,
+      "field_provenance": {
+        "ipa": "cmudict-0.7b",
+        "synonyms": "wordnet-3.1",
+        "derived_forms": "wordnet-3.1"
+      },
+      "example_ko": null,
+      "archived": false,
+      "archived_reason": null,
+      "archived_at": null,
+      "variant_of": null
+    }
+  },
+  {
+    "word": "electuary",
+    "why": "꿀 등에 개어 만든 약을 물약으로 정의했으나 electuary는 보통 반죽 형태의 약을 가리킨다. 제형 정의를 공식 사전으로 확인해야 한다.",
+    "source_chunk": "chunk-004.out.json",
+    "input": {
+      "rn": 458,
+      "pos": "noun",
+      "need": [
+        "collocations",
+        "synonyms"
+      ],
+      "rank": null,
+      "word": "electuary",
+      "v_level": 11,
+      "meanings": [
+        {
+          "pos": "noun",
+          "meaning": "전약, 꿀 등에 개어 만든 옛 물약"
+        }
+      ],
+      "book_count": 3,
+      "example_en": "The healer mixed herbs into a sweet electuary.",
+      "example_ko": null,
+      "meaning_ko": "전약, 꿀 등에 개어 만든 옛 물약",
+      "updated_at": "2026-09-06T00:46:30.819497+00:00",
+      "occurrences": 11,
+      "primary_pos": "noun",
+      "article_count": 0,
+      "korean_learner_note": "옛 약전에나 나오는 낱말이고 electricity 와는 아무 관계가 없다. 첫 음절은 [ɪ-]로 약하게 읽는다."
+    },
+    "priority": 1,
+    "owner": "learning",
+    "original": {
+      "word": "electuary",
+      "meaning_ko": "전약, 꿀 등에 개어 만든 옛 물약",
+      "meanings_ko": [
+        {
+          "pos": "noun",
+          "example": "The healer mixed herbs into a sweet electuary.",
+          "meaning": "전약, 꿀 등에 개어 만든 옛 물약",
+          "v_level": 11,
+          "example_ko": "그 치료사는 약초를 개어 달콤한 전약을 만들었다."
+        }
+      ],
+      "pos": "noun",
+      "cefr_level": "C2",
+      "frequency_rank": null,
+      "example_en": "The healer mixed herbs into a sweet electuary.",
+      "synonyms": null,
+      "antonyms": null,
+      "source": "ai-generated",
+      "verified": false,
+      "created_at": "2026-08-15 11:53:59.189494+00",
+      "updated_at": "2026-09-06 00:46:30.819497+00",
+      "ngsl_sfi": null,
+      "list_tags": [],
+      "ipa": "ɪˈlɛktjʊəri",
+      "collocations": [],
+      "register": null,
+      "korean_learner_note": "옛 약전에나 나오는 낱말이고 electricity 와는 아무 관계가 없다. 첫 음절은 [ɪ-]로 약하게 읽는다.",
+      "frequency_sources": {},
+      "frequency_band": null,
+      "lemma_band": null,
+      "inflections": {},
+      "senses": [],
+      "primary_pos": "noun",
+      "pos_set": [
+        "noun"
+      ],
+      "ipa_uk": null,
+      "ipa_us": null,
+      "cefr_confidence": null,
+      "v_level_rule_v1": 10,
+      "track_levels_rule_v1": {},
+      "domain_levels_rule_v1": {},
+      "skill_type": null,
+      "skill_level_rule_v1": null,
+      "vrl_calculated_at": "2026-08-22 01:20:04.684+00",
+      "v_level": 11,
+      "track_levels": {},
+      "domain_levels": {},
+      "skill_level": null,
+      "claude_reasoning": null,
+      "classified_by": "claude_code_opus_5",
+      "claude_classified_at": "2026-08-15 11:53:58.437+00",
+      "audio_url": null,
+      "audio_url_uk": null,
+      "audio_url_us": null,
+      "image_url": null,
+      "mnemonic_ko": null,
+      "last_quality_audit_at": null,
+      "cefrj_wordlist_band": null,
+      "cefrj_domain_tags": [],
+      "base_word": null,
+      "spelling_variants": [],
+      "derivation_suffix": null,
+      "word_register": "archaic_literary",
+      "inflected_forms": null,
+      "homophones": null,
+      "rhyme_key": null,
+      "derived_forms": null,
+      "related_terms": null,
+      "field_provenance": {
+        "basis": "published_book_context",
+        "batch": "w0815-gapword"
+      },
+      "example_ko": null,
+      "archived": false,
+      "archived_reason": null,
+      "archived_at": null,
+      "variant_of": null
+    }
+  },
+  {
+    "word": "granule",
+    "why": "노트가 granule은 인위적으로 만든 알갱이라고 제한하지만 상세 뜻에는 자연적인 세포 과립도 포함한다. 자연 발생 입자를 배제할 근거를 확인해야 한다.",
+    "source_chunk": "chunk-058.out.json",
+    "input": {
+      "rn": 5813,
+      "pos": "noun",
+      "need": [
+        "synonyms"
+      ],
+      "rank": 8500,
+      "word": "granule",
+      "v_level": 8,
+      "meanings": [
+        {
+          "pos": "noun",
+          "meaning": "알갱이, 작은 입자, 과립"
+        },
+        {
+          "pos": "noun",
+          "meaning": "(생물) 과립 — 세포 안의 작은 구조물"
+        }
+      ],
+      "book_count": 3,
+      "example_en": "Instant coffee granules dissolve quickly in hot water.",
+      "example_ko": null,
+      "meaning_ko": "알갱이, 작은 입자, 과립",
+      "updated_at": "2026-08-29T16:52:00.871419+00:00",
+      "occurrences": 3,
+      "primary_pos": "noun",
+      "article_count": 0,
+      "korean_learner_note": "`a grain` 은 자연히 생긴 낟알, `granule` 은 일부러 알갱이로 만든 것입니다. 형용사는 `granular`."
+    },
+    "priority": 1,
+    "owner": "learning",
+    "original": {
+      "word": "granule",
+      "meaning_ko": "알갱이, 작은 입자, 과립",
+      "meanings_ko": [
+        {
+          "pos": "noun",
+          "example": "Sprinkle a spoonful of sugar granules over the warm cake.",
+          "meaning": "알갱이, 작은 입자, 과립",
+          "v_level": 7,
+          "example_ko": "따뜻한 케이크 위에 설탕 알갱이를 한 숟갈 뿌려라."
+        },
+        {
+          "pos": "noun",
+          "example": "Under the microscope we could see dark granules inside each cell.",
+          "meaning": "(생물) 과립 — 세포 안의 작은 구조물",
+          "v_level": 9,
+          "example_ko": "현미경으로 보니 세포마다 안에 어두운 과립이 보였다."
+        }
+      ],
+      "pos": "noun",
+      "cefr_level": "B2",
+      "frequency_rank": 8500,
+      "example_en": "Instant coffee granules dissolve quickly in hot water.",
+      "synonyms": null,
+      "antonyms": [],
+      "source": "ai-generated",
+      "verified": false,
+      "created_at": "2026-05-17 15:02:33.701749+00",
+      "updated_at": "2026-08-29 16:52:00.871419+00",
+      "ngsl_sfi": null,
+      "list_tags": [],
+      "ipa": "/ɡɹˈænjəl/",
+      "collocations": [
+        "coffee granules",
+        "fine granules",
+        "dissolve the granules"
+      ],
+      "register": null,
+      "korean_learner_note": "`a grain` 은 자연히 생긴 낟알, `granule` 은 일부러 알갱이로 만든 것입니다. 형용사는 `granular`.",
+      "frequency_sources": {
+        "p5a_backfill": "2026-06-20T00:00:00Z",
+        "freq_external_a": {
+          "lemma_band": "8k",
+          "total_freq": 436,
+          "inflection_count": 3
+        }
+      },
+      "frequency_band": "top10k",
+      "lemma_band": "8k",
+      "inflections": {
+        "forms": [
+          {
+            "form": "granule",
+            "freq": 73
+          },
+          {
+            "form": "granular",
+            "freq": 72
+          },
+          {
+            "form": "granules",
+            "freq": 291
+          }
+        ],
+        "source": "freq_external_a"
+      },
+      "senses": [
+        {
+          "pos": "noun",
+          "v_level": 7,
+          "examples": [],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "알갱이, 작은 입자, 과립",
+          "sense_idx": 0
+        },
+        {
+          "pos": "noun",
+          "v_level": 9,
+          "examples": [],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "(생물) 과립 — 세포 안의 작은 구조물",
+          "sense_idx": 1
+        }
+      ],
+      "primary_pos": "noun",
+      "pos_set": [
+        "noun"
+      ],
+      "ipa_uk": null,
+      "ipa_us": null,
+      "cefr_confidence": "0.65",
+      "v_level_rule_v1": 7,
+      "track_levels_rule_v1": {
+        "literary": null,
+        "csat_korean": 10,
+        "conversational": 7,
+        "academic_english": 5,
+        "business_english": 7,
+        "general_proficiency": 6
+      },
+      "domain_levels_rule_v1": {
+        "general": null,
+        "academic": null,
+        "business": null,
+        "literature": null,
+        "news_media": null,
+        "science_tech": null,
+        "entertainment": null,
+        "travel_culture": null
+      },
+      "skill_type": "single_word",
+      "skill_level_rule_v1": 3,
+      "vrl_calculated_at": "2026-05-23 10:31:49.435901+00",
+      "v_level": 8,
+      "track_levels": {
+        "academic_english": 7
+      },
+      "domain_levels": {
+        "science_tech": 3
+      },
+      "skill_level": 4,
+      "claude_reasoning": "8k 알갱이.",
+      "classified_by": "claude_code_opus_4_7",
+      "claude_classified_at": "2026-05-23 13:01:24.780495+00",
+      "audio_url": null,
+      "audio_url_uk": null,
+      "audio_url_us": null,
+      "image_url": null,
+      "mnemonic_ko": "granule → granum(낟알)+-ule(작은)〔grain과 같은 뿌리〕 → 아주 작은 낟알 → 알갱이·과립",
+      "last_quality_audit_at": null,
+      "cefrj_wordlist_band": null,
+      "cefrj_domain_tags": [],
+      "base_word": null,
+      "spelling_variants": [],
+      "derivation_suffix": null,
+      "word_register": "standard",
+      "inflected_forms": [
+        "granules"
+      ],
+      "homophones": null,
+      "rhyme_key": "-ænjəl",
+      "derived_forms": null,
+      "related_terms": [
+        "grain",
+        "microsome",
+        "chondrule",
+        "plastid"
+      ],
+      "field_provenance": {
+        "ipa": "cmudict-0.7b",
+        "synonyms": "cleared",
+        "rhyme_key": "cmudict-0.7b",
+        "derived_forms": "cleared",
+        "related_terms": "wordnet-3.1"
+      },
+      "example_ko": null,
+      "archived": false,
+      "archived_reason": null,
+      "archived_at": null,
+      "variant_of": null
+    }
+  },
+  {
+    "word": "kris",
+    "why": "크리스 단검의 칼날을 물결 모양으로만 제한하는 정의·노트는 곧은 날의 전통 크리스도 포함하는지 원전 확인이 필요하다.",
+    "source_chunk": "chunk-181.out.json",
+    "input": {
+      "rn": 18173,
+      "pos": "noun",
+      "need": [],
+      "rank": 20500,
+      "word": "kris",
+      "v_level": 11,
+      "meanings": [
+        {
+          "pos": "noun",
+          "meaning": "말레이·인도네시아 전통의 물결 모양 칼날을 가진 의례용 단검"
+        }
+      ],
+      "book_count": 3,
+      "example_en": "A ceremonial kris was displayed in a velvet-lined case at the museum.",
+      "example_ko": null,
+      "meaning_ko": "크리스(말레이·인도네시아의 물결무늬 단검)",
+      "updated_at": "2026-09-06T07:17:39.270451+00:00",
+      "occurrences": 6,
+      "primary_pos": "noun",
+      "article_count": 0,
+      "korean_learner_note": "사람 이름 Kris 와 철자가 같아 문장 첫머리에서는 오해하기 쉽고, 칼날이 물결 모양인 단검만 가리킨다."
+    },
+    "priority": 1,
+    "owner": "learning",
+    "original": {
+      "word": "kris",
+      "meaning_ko": "크리스(말레이·인도네시아의 물결무늬 단검)",
+      "meanings_ko": [
+        {
+          "pos": "noun",
+          "example": "A ceremonial kris was displayed in a velvet-lined case at the museum.",
+          "meaning": "말레이·인도네시아 전통의 물결 모양 칼날을 가진 의례용 단검",
+          "example_ko": "박물관에는 의례용 크리스 단검이 벨벳을 댄 진열장에 전시되어 있었다."
+        }
+      ],
+      "pos": "noun",
+      "cefr_level": "C2",
+      "frequency_rank": 20500,
+      "example_en": "A ceremonial kris was displayed in a velvet-lined case at the museum.",
+      "synonyms": [
+        "creese",
+        "crease"
+      ],
+      "antonyms": [],
+      "source": "imported",
+      "verified": false,
+      "created_at": "2026-05-17 15:02:35.321909+00",
+      "updated_at": "2026-09-06 07:17:39.270451+00",
+      "ngsl_sfi": null,
+      "list_tags": [],
+      "ipa": "/kɹˈɪs/",
+      "collocations": [
+        "a ceremonial kris",
+        "a wavy-bladed kris",
+        "draw his kris"
+      ],
+      "register": null,
+      "korean_learner_note": "사람 이름 Kris 와 철자가 같아 문장 첫머리에서는 오해하기 쉽고, 칼날이 물결 모양인 단검만 가리킨다.",
+      "frequency_sources": {
+        "p5a_backfill": "2026-06-20T00:00:00Z",
+        "freq_external_a": {
+          "lemma_band": "20k",
+          "total_freq": 19,
+          "inflection_count": 2
+        }
+      },
+      "frequency_band": "top20k",
+      "lemma_band": "20k",
+      "inflections": {
+        "forms": [
+          {
+            "form": "kris",
+            "freq": 18
+          },
+          {
+            "form": "krises",
+            "freq": 1
+          }
+        ],
+        "source": "freq_external_a"
+      },
+      "senses": [
+        {
+          "pos": "noun",
+          "examples": [],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "말레이·인도네시아 전통의 물결 모양 칼날을 가진 의례용 단검",
+          "sense_idx": 0
+        }
+      ],
+      "primary_pos": "noun",
+      "pos_set": [
+        "noun"
+      ],
+      "ipa_uk": null,
+      "ipa_us": null,
+      "cefr_confidence": "0.75",
+      "v_level_rule_v1": 11,
+      "track_levels_rule_v1": {
+        "literary": null,
+        "csat_korean": 10,
+        "conversational": 10,
+        "academic_english": 9,
+        "business_english": 10,
+        "general_proficiency": 9
+      },
+      "domain_levels_rule_v1": {
+        "general": null,
+        "academic": null,
+        "business": null,
+        "literature": null,
+        "news_media": null,
+        "science_tech": null,
+        "entertainment": null,
+        "travel_culture": null
+      },
+      "skill_type": "single_word",
+      "skill_level_rule_v1": 5,
+      "vrl_calculated_at": "2026-05-23 10:31:49.435901+00",
+      "v_level": 11,
+      "track_levels": {
+        "literary": 4,
+        "csat_korean": 0,
+        "conversational": 1,
+        "academic_english": 3,
+        "business_english": 1,
+        "general_proficiency": 1
+      },
+      "domain_levels": {
+        "general": 1,
+        "academic": 3,
+        "business": 1,
+        "literature": 5,
+        "news_media": 2,
+        "science_tech": 2,
+        "entertainment": 1,
+        "travel_culture": 1
+      },
+      "skill_level": 3,
+      "claude_reasoning": "L11 R10: pure archaic C2 (rank>15000/null, no tags) → V11 한국 사용 거의 X (lexical fossil)",
+      "classified_by": "claude_code_opus_4_7",
+      "claude_classified_at": "2026-05-24 15:27:37.145329+00",
+      "audio_url": null,
+      "audio_url_uk": null,
+      "audio_url_us": null,
+      "image_url": null,
+      "mnemonic_ko": null,
+      "last_quality_audit_at": null,
+      "cefrj_wordlist_band": null,
+      "cefrj_domain_tags": [],
+      "base_word": null,
+      "spelling_variants": [],
+      "derivation_suffix": null,
+      "word_register": "modern_advanced",
+      "inflected_forms": [
+        "krises"
+      ],
+      "homophones": [
+        "chris",
+        "chriss",
+        "cris",
+        "criss",
+        "kriss"
+      ],
+      "rhyme_key": "-ɪs",
+      "derived_forms": null,
+      "related_terms": [
+        "dagger",
+        "sticker"
+      ],
+      "field_provenance": {
+        "ipa": "cmudict-0.7b",
+        "synonyms": "wordnet-3.1",
+        "rhyme_key": "cmudict-0.7b",
+        "homophones": "cmudict-0.7b",
+        "derived_forms": "cleared",
+        "related_terms": "wordnet-3.1"
+      },
+      "example_ko": null,
+      "archived": false,
+      "archived_reason": null,
+      "archived_at": null,
+      "variant_of": null
+    }
+  },
+  {
+    "word": "majore",
+    "why": "이탈리아어 장조의 표기가 majore인지 maggiore인지 불명확하고 예문도 minor와 majore를 혼합한다. 실제 영어 차용 표제와 철자를 공식 사전으로 확인해야 한다.",
+    "source_chunk": "chunk-004.out.json",
+    "input": {
+      "rn": 494,
+      "pos": "adjective",
+      "need": [
+        "collocations",
+        "synonyms"
+      ],
+      "rank": 25500,
+      "word": "majore",
+      "v_level": 11,
+      "meanings": [
+        {
+          "pos": "adjective",
+          "meaning": "장조의(음악); 더 큰(이탈리아어 차용)"
+        }
+      ],
+      "book_count": 3,
+      "example_en": "The piece modulates from minor to majore in the final bars.",
+      "example_ko": null,
+      "meaning_ko": "마조레(이탈리아어로 '장조의'; 영어에서는 음악·지명 표기에 사용)",
+      "updated_at": "2026-08-29T17:02:15.35675+00:00",
+      "occurrences": 3,
+      "primary_pos": "adjective",
+      "article_count": 0,
+      "korean_learner_note": "표준 영어 어휘가 아닌 이탈리아어 차용. 'Lago Maggiore' 같은 지명·음악 용어에서만 봄."
+    },
+    "priority": 1,
+    "owner": "learning",
+    "original": {
+      "word": "majore",
+      "meaning_ko": "마조레(이탈리아어로 '장조의'; 영어에서는 음악·지명 표기에 사용)",
+      "meanings_ko": [
+        {
+          "pos": "adjective",
+          "example": "The piece modulates from minor to majore in the final bars.",
+          "meaning": "장조의(음악); 더 큰(이탈리아어 차용)",
+          "example_ko": "그 곡은 마지막 몇 마디에서 단조에서 장조로 옮겨 간다."
+        }
+      ],
+      "pos": "adjective",
+      "cefr_level": "C2",
+      "frequency_rank": 25500,
+      "example_en": "The piece modulates from minor to majore in the final bars.",
+      "synonyms": null,
+      "antonyms": [],
+      "source": "imported",
+      "verified": false,
+      "created_at": "2026-05-17 15:02:36.195116+00",
+      "updated_at": "2026-08-29 17:02:15.35675+00",
+      "ngsl_sfi": null,
+      "list_tags": [],
+      "ipa": "/maˈjɔːreɪ/",
+      "collocations": [],
+      "register": null,
+      "korean_learner_note": "표준 영어 어휘가 아닌 이탈리아어 차용. 'Lago Maggiore' 같은 지명·음악 용어에서만 봄.",
+      "frequency_sources": {
+        "p5a_backfill": "2026-06-20T00:00:00Z",
+        "freq_external_a": {
+          "lemma_band": "25k",
+          "total_freq": 0,
+          "inflection_count": 1
+        }
+      },
+      "frequency_band": "top25k",
+      "lemma_band": "25k",
+      "inflections": {
+        "forms": [
+          {
+            "form": "majore",
+            "freq": 0
+          }
+        ],
+        "source": "freq_external_a"
+      },
+      "senses": [
+        {
+          "pos": "adjective",
+          "examples": [],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "장조의(음악); 더 큰(이탈리아어 차용)",
+          "sense_idx": 0
+        }
+      ],
+      "primary_pos": "adjective",
+      "pos_set": [
+        "adjective"
+      ],
+      "ipa_uk": null,
+      "ipa_us": null,
+      "cefr_confidence": "0.75",
+      "v_level_rule_v1": 11,
+      "track_levels_rule_v1": {
+        "literary": null,
+        "csat_korean": 10,
+        "conversational": 10,
+        "academic_english": 9,
+        "business_english": 10,
+        "general_proficiency": 9
+      },
+      "domain_levels_rule_v1": {
+        "general": null,
+        "academic": null,
+        "business": null,
+        "literature": null,
+        "news_media": null,
+        "science_tech": null,
+        "entertainment": null,
+        "travel_culture": null
+      },
+      "skill_type": "single_word",
+      "skill_level_rule_v1": 5,
+      "vrl_calculated_at": "2026-05-23 10:31:49.435901+00",
+      "v_level": 11,
+      "track_levels": {
+        "literary": 4,
+        "csat_korean": 0,
+        "conversational": 1,
+        "academic_english": 3,
+        "business_english": 1,
+        "general_proficiency": 1
+      },
+      "domain_levels": {
+        "general": 1,
+        "academic": 3,
+        "business": 1,
+        "literature": 5,
+        "news_media": 2,
+        "science_tech": 2,
+        "entertainment": 1,
+        "travel_culture": 1
+      },
+      "skill_level": 3,
+      "claude_reasoning": "L11 R10: pure archaic C2 (rank>15000/null, no tags) → V11 한국 사용 거의 X (lexical fossil)",
+      "classified_by": "claude_code_opus_4_7",
+      "claude_classified_at": "2026-05-24 15:27:37.145329+00",
+      "audio_url": null,
+      "audio_url_uk": null,
+      "audio_url_us": null,
+      "image_url": null,
+      "mnemonic_ko": null,
+      "last_quality_audit_at": null,
+      "cefrj_wordlist_band": null,
+      "cefrj_domain_tags": [],
+      "base_word": null,
+      "spelling_variants": [],
+      "derivation_suffix": null,
+      "word_register": "modern_advanced",
+      "inflected_forms": null,
+      "homophones": null,
+      "rhyme_key": null,
+      "derived_forms": null,
+      "related_terms": null,
+      "field_provenance": {
+        "ipa": "kaikki-unverified",
+        "antonyms": "existing-denoised",
+        "synonyms": "cleared"
+      },
+      "example_ko": null,
+      "archived": false,
+      "archived_reason": null,
+      "archived_at": null,
+      "variant_of": null
+    }
+  },
+  {
+    "word": "predictor",
+    "why": "학습 노트가 사람을 뜻하는 predictor 용법을 전면 배제하므로 실제 예측자 뜻의 존재를 원전 확인할 필요가 있다.",
+    "source_chunk": "chunk-181.out.json",
+    "input": {
+      "rn": 18140,
+      "pos": "noun",
+      "need": [],
+      "rank": null,
+      "word": "predictor",
+      "v_level": 3,
+      "meanings": [
+        {
+          "pos": "noun",
+          "meaning": "예측 변수, 예측 요인"
+        }
+      ],
+      "book_count": 1,
+      "example_en": "Past behavior is a strong predictor of future actions.",
+      "example_ko": null,
+      "meaning_ko": "예측 변수, 예측 요인",
+      "updated_at": "2026-09-01T05:12:14.474005+00:00",
+      "occurrences": 9,
+      "primary_pos": "noun",
+      "article_count": 2,
+      "korean_learner_note": "사람이 아니라 '예측에 쓰이는 요인'입니다. 예언하는 사람은 fortune teller 로 전혀 다릅니다."
+    },
+    "priority": 1,
+    "owner": "learning",
+    "original": {
+      "word": "predictor",
+      "meaning_ko": "예측 변수, 예측 요인",
+      "meanings_ko": [
+        {
+          "pos": "noun",
+          "example": "Past behavior is a strong predictor of future actions.",
+          "meaning": "예측 변수, 예측 요인",
+          "v_level": 3,
+          "example_ko": "과거의 행동은 앞으로의 행동을 가늠하는 강력한 예측 요인이다."
+        }
+      ],
+      "pos": "noun",
+      "cefr_level": "A2",
+      "frequency_rank": null,
+      "example_en": "Past behavior is a strong predictor of future actions.",
+      "synonyms": [
+        "forecaster",
+        "prognosticator",
+        "soothsayer"
+      ],
+      "antonyms": null,
+      "source": "derivational-seed",
+      "verified": false,
+      "created_at": "2026-05-31 04:33:26.523252+00",
+      "updated_at": "2026-09-01 05:12:14.474005+00",
+      "ngsl_sfi": null,
+      "list_tags": [],
+      "ipa": "/pɹɪdˈɪktɚ/",
+      "collocations": [
+        "a strong predictor",
+        "the best predictor of success"
+      ],
+      "register": null,
+      "korean_learner_note": "사람이 아니라 '예측에 쓰이는 요인'입니다. 예언하는 사람은 fortune teller 로 전혀 다릅니다.",
+      "frequency_sources": {},
+      "frequency_band": null,
+      "lemma_band": null,
+      "inflections": {},
+      "senses": [],
+      "primary_pos": "noun",
+      "pos_set": [
+        "noun"
+      ],
+      "ipa_uk": null,
+      "ipa_us": null,
+      "cefr_confidence": "0.55",
+      "v_level_rule_v1": 3,
+      "track_levels_rule_v1": {},
+      "domain_levels_rule_v1": {},
+      "skill_type": null,
+      "skill_level_rule_v1": null,
+      "vrl_calculated_at": "2026-08-22 01:23:06.856+00",
+      "v_level": 3,
+      "track_levels": {},
+      "domain_levels": {},
+      "skill_level": null,
+      "claude_reasoning": null,
+      "classified_by": "claude_code_derivational",
+      "claude_classified_at": null,
+      "audio_url": null,
+      "audio_url_uk": null,
+      "audio_url_us": null,
+      "image_url": null,
+      "mnemonic_ko": null,
+      "last_quality_audit_at": null,
+      "cefrj_wordlist_band": null,
+      "cefrj_domain_tags": [],
+      "base_word": "predict",
+      "spelling_variants": [],
+      "derivation_suffix": "-or",
+      "word_register": "standard",
+      "inflected_forms": null,
+      "homophones": null,
+      "rhyme_key": "-ɪktɚ",
+      "derived_forms": [
+        "predict"
+      ],
+      "related_terms": [
+        "computer",
+        "computing machine",
+        "computing device",
+        "data processor",
+        "electronic computer",
+        "information processing system",
+        "information",
+        "visionary",
+        "illusionist",
+        "seer"
+      ],
+      "field_provenance": {
+        "ipa": "cmudict-0.7b",
+        "synonyms": "wordnet-3.1",
+        "rhyme_key": "cmudict-0.7b",
+        "derived_forms": "wordnet-3.1",
+        "related_terms": "wordnet-3.1"
+      },
+      "example_ko": null,
+      "archived": false,
+      "archived_reason": null,
+      "archived_at": null,
+      "variant_of": null
+    }
+  },
+  {
+    "word": "recommit",
+    "why": "대표·상세 뜻은 다시 저지르다·재회부하다만 있으나 예문과 노트는 다시 헌신하다를 명시하므로 핵심 뜻 누락을 확인한다.",
+    "source_chunk": "chunk-186.out.json",
+    "input": {
+      "rn": 18666,
+      "pos": "verb",
+      "need": [],
+      "rank": null,
+      "word": "recommit",
+      "v_level": 9,
+      "meanings": [
+        {
+          "pos": "verb",
+          "meaning": "다시 저지르다; 재회부하다"
+        }
+      ],
+      "book_count": 3,
+      "example_en": "The team decided to recommit to the original plan.",
+      "example_ko": null,
+      "meaning_ko": "다시 저지르다; 재회부하다",
+      "updated_at": "2026-09-06T02:44:02.417518+00:00",
+      "occurrences": 3,
+      "primary_pos": null,
+      "article_count": 0,
+      "korean_learner_note": "전치사 to 를 붙이면 '다시 헌신하다'가 되고, 목적어를 바로 붙이면 '다시 저지르다'가 되어 뜻이 갈린다."
+    },
+    "priority": 1,
+    "owner": "learning",
+    "original": {
+      "word": "recommit",
+      "meaning_ko": "다시 저지르다; 재회부하다",
+      "meanings_ko": [
+        {
+          "pos": "verb",
+          "example": "The team decided to recommit to the original plan.",
+          "meaning": "다시 저지르다; 재회부하다",
+          "v_level": 9,
+          "example_ko": "팀은 원래 계획에 다시 전념하기로 결정했다."
+        }
+      ],
+      "pos": "verb",
+      "cefr_level": "C1",
+      "frequency_rank": null,
+      "example_en": "The team decided to recommit to the original plan.",
+      "synonyms": [
+        "rededicate",
+        "pledge again"
+      ],
+      "antonyms": null,
+      "source": "ai-generated",
+      "verified": false,
+      "created_at": "2026-07-04 09:13:46.236907+00",
+      "updated_at": "2026-09-06 02:44:02.417518+00",
+      "ngsl_sfi": null,
+      "list_tags": [],
+      "ipa": "/ɹɪkˈɑmɪt/",
+      "collocations": [
+        "recommit to the plan",
+        "recommit resources",
+        "recommit an offence"
+      ],
+      "register": null,
+      "korean_learner_note": "전치사 to 를 붙이면 '다시 헌신하다'가 되고, 목적어를 바로 붙이면 '다시 저지르다'가 되어 뜻이 갈린다.",
+      "frequency_sources": {},
+      "frequency_band": null,
+      "lemma_band": null,
+      "inflections": {},
+      "senses": [
+        {
+          "pos": "verb",
+          "examples": [],
+          "register": "neutral",
+          "sense_en": "to commit again; to refer back",
+          "sense_ko": "다시 저지르다; 재회부하다",
+          "sense_idx": 0
+        }
+      ],
+      "primary_pos": null,
+      "pos_set": [
+        "verb"
+      ],
+      "ipa_uk": null,
+      "ipa_us": null,
+      "cefr_confidence": null,
+      "v_level_rule_v1": 9,
+      "track_levels_rule_v1": {},
+      "domain_levels_rule_v1": {},
+      "skill_type": null,
+      "skill_level_rule_v1": null,
+      "vrl_calculated_at": "2026-08-22 01:23:29.171+00",
+      "v_level": 9,
+      "track_levels": {},
+      "domain_levels": {},
+      "skill_level": null,
+      "claude_reasoning": null,
+      "classified_by": "claude_code_opus_4_7",
+      "claude_classified_at": null,
+      "audio_url": null,
+      "audio_url_uk": null,
+      "audio_url_us": null,
+      "image_url": null,
+      "mnemonic_ko": null,
+      "last_quality_audit_at": "2026-07-12 14:22:50.346255+00",
+      "cefrj_wordlist_band": null,
+      "cefrj_domain_tags": [],
+      "base_word": null,
+      "spelling_variants": [],
+      "derivation_suffix": null,
+      "word_register": "standard",
+      "inflected_forms": null,
+      "homophones": null,
+      "rhyme_key": "-ɑmɪt",
+      "derived_forms": null,
+      "related_terms": [
+        "refer",
+        "entrust",
+        "intrust",
+        "trust",
+        "confide",
+        "commit",
+        "perpetrate",
+        "pull"
+      ],
+      "field_provenance": {
+        "ipa": "cmudict-0.7b",
+        "rhyme_key": "cmudict-0.7b",
+        "related_terms": "wordnet-3.1"
+      },
+      "example_ko": null,
+      "archived": false,
+      "archived_reason": null,
+      "archived_at": null,
+      "variant_of": null
+    }
+  },
+  {
+    "word": "rem",
+    "why": "대표 예문이 수면 단계 약자 rem을 소문자로 쓰므로 표준 REM 대문자 표기를 확인한다.",
+    "source_chunk": "chunk-182.out.json",
+    "input": {
+      "rn": 18215,
+      "pos": "abbreviation",
+      "need": [],
+      "rank": null,
+      "word": "rem",
+      "v_level": 8,
+      "meanings": [
+        {
+          "pos": "abbreviation",
+          "meaning": "렘 (눈동자가 빠르게 움직이는 수면 단계, rapid eye movement)"
+        }
+      ],
+      "book_count": 3,
+      "example_en": "Most vivid dreaming happens during rem sleep.",
+      "example_ko": null,
+      "meaning_ko": "렘 (눈동자가 빠르게 움직이는 수면 단계, rapid eye movement)",
+      "updated_at": "2026-09-06T02:44:02.94376+00:00",
+      "occurrences": 5,
+      "primary_pos": "abbreviation",
+      "article_count": 0,
+      "korean_learner_note": "약자이지만 철자를 하나씩 읽지 않고 한 낱말처럼 소리 내며, 보통 sleep 앞에서만 쓴다."
+    },
+    "priority": 1,
+    "owner": "learning",
+    "original": {
+      "word": "rem",
+      "meaning_ko": "렘 (눈동자가 빠르게 움직이는 수면 단계, rapid eye movement)",
+      "meanings_ko": [
+        {
+          "pos": "abbreviation",
+          "example": "Most vivid dreaming happens during rem sleep.",
+          "meaning": "렘 (눈동자가 빠르게 움직이는 수면 단계, rapid eye movement)",
+          "example_ko": "생생한 꿈은 대부분 렘수면 중에 일어난다."
+        }
+      ],
+      "pos": "abbreviation",
+      "cefr_level": "B2",
+      "frequency_rank": null,
+      "example_en": "Most vivid dreaming happens during rem sleep.",
+      "synonyms": [
+        "paradoxical sleep",
+        "rapid eye movement sleep",
+        "rem sleep",
+        "rapid eye movement"
+      ],
+      "antonyms": null,
+      "source": "ai-generated",
+      "verified": false,
+      "created_at": "2026-08-26 10:44:32.632503+00",
+      "updated_at": "2026-09-06 02:44:02.94376+00",
+      "ngsl_sfi": null,
+      "list_tags": [],
+      "ipa": "rɛm",
+      "collocations": [
+        "rem sleep",
+        "during rem sleep",
+        "rem cycle"
+      ],
+      "register": null,
+      "korean_learner_note": "약자이지만 철자를 하나씩 읽지 않고 한 낱말처럼 소리 내며, 보통 sleep 앞에서만 쓴다.",
+      "frequency_sources": {},
+      "frequency_band": null,
+      "lemma_band": null,
+      "inflections": {},
+      "senses": [],
+      "primary_pos": "abbreviation",
+      "pos_set": [
+        "abbreviation"
+      ],
+      "ipa_uk": null,
+      "ipa_us": null,
+      "cefr_confidence": null,
+      "v_level_rule_v1": null,
+      "track_levels_rule_v1": {},
+      "domain_levels_rule_v1": {},
+      "skill_type": "single_word",
+      "skill_level_rule_v1": null,
+      "vrl_calculated_at": "2026-08-26 10:44:32.919+00",
+      "v_level": 8,
+      "track_levels": {},
+      "domain_levels": {},
+      "skill_level": 3,
+      "claude_reasoning": null,
+      "classified_by": "claude_code_opus_5",
+      "claude_classified_at": "2026-08-26 10:44:32.919+00",
+      "audio_url": null,
+      "audio_url_uk": null,
+      "audio_url_us": null,
+      "image_url": null,
+      "mnemonic_ko": null,
+      "last_quality_audit_at": null,
+      "cefrj_wordlist_band": null,
+      "cefrj_domain_tags": [],
+      "base_word": null,
+      "spelling_variants": [],
+      "derivation_suffix": null,
+      "word_register": "abbreviation",
+      "inflected_forms": null,
+      "homophones": null,
+      "rhyme_key": null,
+      "derived_forms": null,
+      "related_terms": null,
+      "field_provenance": {
+        "v_level": "pending-drain-20260826",
+        "meaning_ko": "claude-code-20260826"
+      },
+      "example_ko": null,
+      "archived": false,
+      "archived_reason": null,
+      "archived_at": null,
+      "variant_of": null
+    }
+  },
+  {
+    "word": "scandalmonger",
+    "why": "상세 뜻에 별도 단어 scandalmongering의 행위 뜻이 섞여 있어 표제어 혼입 여부를 확인한다.",
+    "source_chunk": "chunk-182.out.json",
+    "input": {
+      "rn": 18270,
+      "pos": "noun",
+      "need": [],
+      "rank": 22500,
+      "word": "scandalmonger",
+      "v_level": 11,
+      "meanings": [
+        {
+          "pos": "noun",
+          "meaning": "추문·험담을 퍼뜨리는 사람"
+        },
+        {
+          "pos": "noun",
+          "meaning": "scandalmongering: 추문 유포 행위"
+        }
+      ],
+      "book_count": 3,
+      "example_en": "The tabloid was run by a notorious scandalmonger who exposed celebrity secrets.",
+      "example_ko": null,
+      "meaning_ko": "스캔들을 퍼뜨리는 사람, 뒷말을 일삼는 사람",
+      "updated_at": "2026-09-06T07:17:54.102635+00:00",
+      "occurrences": 4,
+      "primary_pos": "noun",
+      "article_count": 0,
+      "korean_learner_note": "-monger는 '~을 퍼뜨리는 사람'을 뜻하는 부정적 접미사(warmonger, fearmonger 등)와 짝지어 기억하면 좋다."
+    },
+    "priority": 1,
+    "owner": "learning",
+    "original": {
+      "word": "scandalmonger",
+      "meaning_ko": "스캔들을 퍼뜨리는 사람, 뒷말을 일삼는 사람",
+      "meanings_ko": [
+        {
+          "pos": "noun",
+          "example": "Every village has a scandalmonger who knows each neighbor's secrets.",
+          "meaning": "추문·험담을 퍼뜨리는 사람",
+          "v_level": 11,
+          "example_ko": "어느 마을에나 이웃의 비밀을 죄다 아는 험담꾼이 하나쯤 있다."
+        },
+        {
+          "pos": "noun",
+          "example": "The paper made money from scandalmongering rather than serious reporting.",
+          "meaning": "scandalmongering: 추문 유포 행위",
+          "v_level": 11,
+          "example_ko": "그 신문은 진지한 보도가 아니라 추문 유포로 돈을 벌었다."
+        }
+      ],
+      "pos": "noun",
+      "cefr_level": "C2",
+      "frequency_rank": 22500,
+      "example_en": "The tabloid was run by a notorious scandalmonger who exposed celebrity secrets.",
+      "synonyms": [
+        "gossip",
+        "rumormonger"
+      ],
+      "antonyms": [
+        "defender",
+        "protector"
+      ],
+      "source": "imported",
+      "verified": false,
+      "created_at": "2026-05-17 15:02:35.742539+00",
+      "updated_at": "2026-09-06 07:17:54.102635+00",
+      "ngsl_sfi": null,
+      "list_tags": [],
+      "ipa": "/ˈskændlˌmʌŋɡər/",
+      "collocations": [
+        "a notorious scandalmonger",
+        "professional scandalmonger",
+        "gossips and scandalmongers"
+      ],
+      "register": null,
+      "korean_learner_note": "-monger는 '~을 퍼뜨리는 사람'을 뜻하는 부정적 접미사(warmonger, fearmonger 등)와 짝지어 기억하면 좋다.",
+      "frequency_sources": {
+        "p5a_backfill": "2026-06-20T00:00:00Z",
+        "freq_external_a": {
+          "lemma_band": "22k",
+          "total_freq": 10,
+          "inflection_count": 3
+        }
+      },
+      "frequency_band": "top25k",
+      "lemma_band": "22k",
+      "inflections": {
+        "forms": [
+          {
+            "form": "scandalmonger",
+            "freq": 4
+          },
+          {
+            "form": "scandalmongering",
+            "freq": 2
+          },
+          {
+            "form": "scandalmongers",
+            "freq": 4
+          }
+        ],
+        "source": "freq_external_a"
+      },
+      "senses": [
+        {
+          "pos": "noun",
+          "examples": [],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "추문·험담을 퍼뜨리는 사람",
+          "sense_idx": 0
+        },
+        {
+          "pos": "noun",
+          "examples": [],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "scandalmongering: 추문 유포 행위",
+          "sense_idx": 1
+        }
+      ],
+      "primary_pos": "noun",
+      "pos_set": [
+        "noun"
+      ],
+      "ipa_uk": null,
+      "ipa_us": null,
+      "cefr_confidence": "0.75",
+      "v_level_rule_v1": 11,
+      "track_levels_rule_v1": {
+        "literary": null,
+        "csat_korean": 10,
+        "conversational": 10,
+        "academic_english": 9,
+        "business_english": 10,
+        "general_proficiency": 9
+      },
+      "domain_levels_rule_v1": {
+        "general": null,
+        "academic": null,
+        "business": null,
+        "literature": null,
+        "news_media": null,
+        "science_tech": null,
+        "entertainment": null,
+        "travel_culture": null
+      },
+      "skill_type": "single_word",
+      "skill_level_rule_v1": 5,
+      "vrl_calculated_at": "2026-05-23 10:31:49.435901+00",
+      "v_level": 11,
+      "track_levels": {
+        "literary": 4,
+        "csat_korean": 0,
+        "conversational": 1,
+        "academic_english": 3,
+        "business_english": 1,
+        "general_proficiency": 1
+      },
+      "domain_levels": {
+        "general": 1,
+        "academic": 3,
+        "business": 1,
+        "literature": 5,
+        "news_media": 2,
+        "science_tech": 2,
+        "entertainment": 1,
+        "travel_culture": 1
+      },
+      "skill_level": 3,
+      "claude_reasoning": "L11 R10: pure archaic C2 (rank>15000/null, no tags) → V11 한국 사용 거의 X (lexical fossil)",
+      "classified_by": "claude_code_opus_4_7",
+      "claude_classified_at": "2026-05-24 15:27:37.145329+00",
+      "audio_url": null,
+      "audio_url_uk": null,
+      "audio_url_us": null,
+      "image_url": null,
+      "mnemonic_ko": null,
+      "last_quality_audit_at": null,
+      "cefrj_wordlist_band": null,
+      "cefrj_domain_tags": [],
+      "base_word": null,
+      "spelling_variants": [],
+      "derivation_suffix": null,
+      "word_register": "modern_advanced",
+      "inflected_forms": [
+        "scandalmongering",
+        "scandalmongers"
+      ],
+      "homophones": null,
+      "rhyme_key": null,
+      "derived_forms": null,
+      "related_terms": [
+        "gossip",
+        "gossiper",
+        "gossipmonger",
+        "rumormonger",
+        "rumourmonger",
+        "newsmonger"
+      ],
+      "field_provenance": {
+        "ipa": "kaikki-unverified",
+        "synonyms": "cleared",
+        "t7_headword": "ok",
+        "related_terms": "wordnet-3.1"
+      },
+      "example_ko": null,
+      "archived": false,
+      "archived_reason": null,
+      "archived_at": null,
+      "variant_of": null
+    }
+  },
+  {
+    "word": "tessera",
+    "why": "adjective 항목이 tesseral이라는 다른 표제의 뜻을 포함한다. tessera의 명사 용법과 파생 형용사의 품사를 분리할 표시 계약 확인이 필요하다.",
+    "source_chunk": "chunk-058.out.json",
+    "input": {
+      "rn": 5874,
+      "pos": "noun",
+      "need": [
+        "synonyms"
+      ],
+      "rank": 15500,
+      "word": "tessera",
+      "v_level": 11,
+      "meanings": [
+        {
+          "pos": "noun",
+          "meaning": "모자이크 작품을 구성하는 작은 정사각형 모양의 돌·유리·타일 조각"
+        },
+        {
+          "pos": "adjective",
+          "meaning": "(tesseral) 테세라의, 등축의"
+        }
+      ],
+      "book_count": 3,
+      "example_en": "Each tessera in the Byzantine mosaic was carefully placed by hand.",
+      "example_ko": null,
+      "meaning_ko": "테세라 (모자이크에 쓰이는 작은 돌·타일 조각)",
+      "updated_at": "2026-09-06T03:06:00.537527+00:00",
+      "occurrences": 3,
+      "primary_pos": "noun",
+      "article_count": 0,
+      "korean_learner_note": "복수형은 tesserae(불규칙)."
+    },
+    "priority": 1,
+    "owner": "learning",
+    "original": {
+      "word": "tessera",
+      "meaning_ko": "테세라 (모자이크에 쓰이는 작은 돌·타일 조각)",
+      "meanings_ko": [
+        {
+          "pos": "noun",
+          "example": "One blue tessera had fallen from the mosaic onto the floor.",
+          "meaning": "모자이크 작품을 구성하는 작은 정사각형 모양의 돌·유리·타일 조각",
+          "v_level": 11,
+          "example_ko": "모자이크에서 파란 조각 하나가 바닥으로 떨어져 있었다."
+        },
+        {
+          "pos": "adjective",
+          "example": "Garnet forms tesseral crystals with clear cubic symmetry.",
+          "meaning": "(tesseral) 테세라의, 등축의",
+          "v_level": 11,
+          "example_ko": "석류석은 뚜렷한 등축 대칭을 지닌 결정을 이룬다."
+        }
+      ],
+      "pos": "noun",
+      "cefr_level": "C2",
+      "frequency_rank": 15500,
+      "example_en": "Each tessera in the Byzantine mosaic was carefully placed by hand.",
+      "synonyms": null,
+      "antonyms": [],
+      "source": "imported",
+      "verified": false,
+      "created_at": "2026-05-17 15:02:34.66172+00",
+      "updated_at": "2026-09-06 03:06:00.537527+00",
+      "ngsl_sfi": null,
+      "list_tags": [],
+      "ipa": "/ˈtes.ər.ə/",
+      "collocations": [
+        "glass tessera",
+        "mosaic tesserae",
+        "tiny tesserae"
+      ],
+      "register": null,
+      "korean_learner_note": "복수형은 tesserae(불규칙).",
+      "frequency_sources": {
+        "p5a_backfill": "2026-06-20T00:00:00Z",
+        "freq_external_a": {
+          "lemma_band": "15k",
+          "total_freq": 82,
+          "inflection_count": 3
+        }
+      },
+      "frequency_band": "top15k",
+      "lemma_band": "15k",
+      "inflections": {
+        "forms": [
+          {
+            "form": "tessera",
+            "freq": 2
+          },
+          {
+            "form": "tesserae",
+            "freq": 80
+          },
+          {
+            "form": "tesseral",
+            "freq": 0
+          }
+        ],
+        "source": "freq_external_a"
+      },
+      "senses": [
+        {
+          "pos": "n.",
+          "examples": [],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "모자이크 작품을 구성하는 작은 정사각형 모양의 돌·유리·타일 조각",
+          "sense_idx": 0
+        },
+        {
+          "pos": "adj.",
+          "examples": [],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "(tesseral) 테세라의, 등축의",
+          "sense_idx": 1
+        }
+      ],
+      "primary_pos": "noun",
+      "pos_set": [
+        "adjective",
+        "noun"
+      ],
+      "ipa_uk": null,
+      "ipa_us": null,
+      "cefr_confidence": "0.75",
+      "v_level_rule_v1": 10,
+      "track_levels_rule_v1": {
+        "literary": null,
+        "csat_korean": 10,
+        "conversational": 10,
+        "academic_english": 9,
+        "business_english": 10,
+        "general_proficiency": 9
+      },
+      "domain_levels_rule_v1": {
+        "general": null,
+        "academic": null,
+        "business": null,
+        "literature": null,
+        "news_media": null,
+        "science_tech": null,
+        "entertainment": null,
+        "travel_culture": null
+      },
+      "skill_type": "single_word",
+      "skill_level_rule_v1": 5,
+      "vrl_calculated_at": "2026-05-23 10:31:49.435901+00",
+      "v_level": 11,
+      "track_levels": {
+        "literary": 4,
+        "csat_korean": 0,
+        "conversational": 1,
+        "academic_english": 3,
+        "business_english": 1,
+        "general_proficiency": 1
+      },
+      "domain_levels": {
+        "general": 1,
+        "academic": 3,
+        "business": 1,
+        "literature": 5,
+        "news_media": 2,
+        "science_tech": 2,
+        "entertainment": 1,
+        "travel_culture": 1
+      },
+      "skill_level": 3,
+      "claude_reasoning": "L10 R9: archaic/jargon (rank>15000 or null, no tags) → V11 한국 사용 거의 X",
+      "classified_by": "claude_code_opus_4_7",
+      "claude_classified_at": "2026-05-24 15:24:27.016271+00",
+      "audio_url": null,
+      "audio_url_uk": null,
+      "audio_url_us": null,
+      "image_url": null,
+      "mnemonic_ko": null,
+      "last_quality_audit_at": null,
+      "cefrj_wordlist_band": null,
+      "cefrj_domain_tags": [],
+      "base_word": null,
+      "spelling_variants": [],
+      "derivation_suffix": null,
+      "word_register": "modern_advanced",
+      "inflected_forms": [
+        "tesserae"
+      ],
+      "homophones": null,
+      "rhyme_key": null,
+      "derived_forms": [
+        "tessellate"
+      ],
+      "related_terms": [
+        "tile",
+        "tessella"
+      ],
+      "field_provenance": {
+        "ipa": "kaikki-unverified",
+        "synonyms": "cleared",
+        "derived_forms": "wordnet-3.1",
+        "related_terms": "wordnet-3.1"
+      },
+      "example_ko": null,
+      "archived": false,
+      "archived_reason": null,
+      "archived_at": null,
+      "variant_of": null
+    }
+  },
+  {
+    "word": "ageism",
+    "why": "직장 연령차별이 현재 불법이라는 예문은 관할·적용 범위 없는 법적 단정이므로 학습 예문에 적절한지 확인이 필요하다.",
+    "source_chunk": "chunk-187.out.json",
+    "input": {
+      "rn": 18740,
+      "pos": "noun",
+      "need": [],
+      "rank": null,
+      "word": "ageism",
+      "v_level": 2,
+      "meanings": [
+        {
+          "pos": "noun",
+          "meaning": "연령 차별"
+        }
+      ],
+      "book_count": 1,
+      "example_en": "Workplace ageism is now illegal.",
+      "example_ko": null,
+      "meaning_ko": "연령 차별",
+      "updated_at": "2026-09-01T05:06:31.042169+00:00",
+      "occurrences": 21,
+      "primary_pos": "noun",
+      "article_count": 1,
+      "korean_learner_note": "agism 으로도 쓰지만 표준은 e 를 살린 ageism 이다. 발음은 /ˈeɪdʒɪzəm/ 이다."
+    },
+    "priority": 1,
+    "owner": "learning",
+    "original": {
+      "word": "ageism",
+      "meaning_ko": "연령 차별",
+      "meanings_ko": [
+        {
+          "pos": "noun",
+          "example": "Workplace ageism is now illegal.",
+          "meaning": "연령 차별",
+          "v_level": 2,
+          "example_ko": "직장 내 연령 차별은 이제 불법이다."
+        }
+      ],
+      "pos": "noun",
+      "cefr_level": "A2",
+      "frequency_rank": null,
+      "example_en": "Workplace ageism is now illegal.",
+      "synonyms": [
+        "agism"
+      ],
+      "antonyms": null,
+      "source": "derivational-seed",
+      "verified": false,
+      "created_at": "2026-05-31 04:33:26.523252+00",
+      "updated_at": "2026-09-01 05:06:31.042169+00",
+      "ngsl_sfi": null,
+      "list_tags": [],
+      "ipa": "/ˈeɪd͡ʒ.ɪzm̩/",
+      "collocations": [
+        "workplace ageism",
+        "combat ageism"
+      ],
+      "register": null,
+      "korean_learner_note": "agism 으로도 쓰지만 표준은 e 를 살린 ageism 이다. 발음은 /ˈeɪdʒɪzəm/ 이다.",
+      "frequency_sources": {},
+      "frequency_band": null,
+      "lemma_band": null,
+      "inflections": {},
+      "senses": [],
+      "primary_pos": "noun",
+      "pos_set": [
+        "noun"
+      ],
+      "ipa_uk": null,
+      "ipa_us": null,
+      "cefr_confidence": "0.55",
+      "v_level_rule_v1": 3,
+      "track_levels_rule_v1": {},
+      "domain_levels_rule_v1": {},
+      "skill_type": null,
+      "skill_level_rule_v1": null,
+      "vrl_calculated_at": "2026-08-22 01:17:44.973+00",
+      "v_level": 2,
+      "track_levels": {},
+      "domain_levels": {},
+      "skill_level": null,
+      "claude_reasoning": null,
+      "classified_by": "claude_code_derivational",
+      "claude_classified_at": null,
+      "audio_url": null,
+      "audio_url_uk": null,
+      "audio_url_us": null,
+      "image_url": null,
+      "mnemonic_ko": null,
+      "last_quality_audit_at": null,
+      "cefrj_wordlist_band": null,
+      "cefrj_domain_tags": [],
+      "base_word": "age",
+      "spelling_variants": [],
+      "derivation_suffix": "-ism",
+      "word_register": "standard",
+      "inflected_forms": null,
+      "homophones": null,
+      "rhyme_key": null,
+      "derived_forms": null,
+      "related_terms": [
+        "discrimination",
+        "favoritism",
+        "favouritism"
+      ],
+      "field_provenance": {
+        "ipa": "kaikki-unverified",
+        "synonyms": "wordnet-3.1",
+        "related_terms": "wordnet-3.1"
+      },
+      "example_ko": null,
+      "archived": false,
+      "archived_reason": null,
+      "archived_at": null,
+      "variant_of": null
+    }
+  },
+  {
+    "word": "astronomic",
+    "why": "상세 뜻에는 엄청나게 큰 비유적 뜻이 있으나 학습 노트가 astronomic을 천문학 문맥으로만 제한하여 내부 충돌이 있다.",
+    "source_chunk": "chunk-193.out.json",
+    "input": {
+      "rn": 19330,
+      "pos": "adjective",
+      "need": [],
+      "rank": null,
+      "word": "astronomic",
+      "v_level": 8,
+      "meanings": [
+        {
+          "pos": "adjective",
+          "meaning": "천문학의, 천체 관측의"
+        },
+        {
+          "pos": "adjective",
+          "meaning": "천문학적인, 어마어마하게 큰"
+        }
+      ],
+      "book_count": 2,
+      "example_en": "He recorded astronomic data on every clear night.",
+      "example_ko": null,
+      "meaning_ko": "천문학의; 천문학적으로 거대한",
+      "updated_at": "2026-09-06T07:27:55.872837+00:00",
+      "occurrences": 2,
+      "primary_pos": "adjective",
+      "article_count": 0,
+      "korean_learner_note": "숫자가 엄청나다는 뜻으로는 astronomical 을 쓴다 — astronomical prices. astronomic 은 천문학 문맥에 남는다."
+    },
+    "priority": 1,
+    "owner": "learning",
+    "original": {
+      "word": "astronomic",
+      "meaning_ko": "천문학의; 천문학적으로 거대한",
+      "meanings_ko": [
+        {
+          "pos": "adjective",
+          "example": "The observatory keeps astronomic records going back two hundred years.",
+          "meaning": "천문학의, 천체 관측의",
+          "v_level": 8,
+          "example_ko": "그 천문대는 200년 전까지 거슬러 올라가는 천체 관측 기록을 보관하고 있다."
+        },
+        {
+          "pos": "adjective",
+          "example": "Rents in the city centre have reached astronomic levels.",
+          "meaning": "천문학적인, 어마어마하게 큰",
+          "v_level": 8,
+          "example_ko": "도심 집세가 천문학적인 수준까지 올랐다."
+        }
+      ],
+      "pos": "adjective",
+      "cefr_level": "C1",
+      "frequency_rank": null,
+      "example_en": "He recorded astronomic data on every clear night.",
+      "synonyms": [
+        "astronomical",
+        "galactic"
+      ],
+      "antonyms": null,
+      "source": "ai-generated",
+      "verified": false,
+      "created_at": "2026-08-15 11:53:59.527736+00",
+      "updated_at": "2026-09-06 07:27:55.872837+00",
+      "ngsl_sfi": null,
+      "list_tags": [],
+      "ipa": "ˌæstrəˈnɒmɪk",
+      "collocations": [
+        "astronomic data",
+        "astronomic observations",
+        "astronomic costs"
+      ],
+      "register": null,
+      "korean_learner_note": "숫자가 엄청나다는 뜻으로는 astronomical 을 쓴다 — astronomical prices. astronomic 은 천문학 문맥에 남는다.",
+      "frequency_sources": {},
+      "frequency_band": null,
+      "lemma_band": null,
+      "inflections": {},
+      "senses": [
+        {
+          "pos": "adjective",
+          "v_level": 8,
+          "examples": [],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "천문학의, 천체 관측의",
+          "sense_idx": 0
+        },
+        {
+          "pos": "adjective",
+          "v_level": 8,
+          "examples": [],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "천문학적인, 어마어마하게 큰",
+          "sense_idx": 1
+        }
+      ],
+      "primary_pos": "adjective",
+      "pos_set": [
+        "adjective"
+      ],
+      "ipa_uk": null,
+      "ipa_us": null,
+      "cefr_confidence": null,
+      "v_level_rule_v1": 9,
+      "track_levels_rule_v1": {},
+      "domain_levels_rule_v1": {},
+      "skill_type": null,
+      "skill_level_rule_v1": null,
+      "vrl_calculated_at": "2026-08-22 01:18:02.519+00",
+      "v_level": 8,
+      "track_levels": {},
+      "domain_levels": {},
+      "skill_level": null,
+      "claude_reasoning": null,
+      "classified_by": "claude_code_opus_5",
+      "claude_classified_at": "2026-08-15 11:53:58.437+00",
+      "audio_url": null,
+      "audio_url_uk": null,
+      "audio_url_us": null,
+      "image_url": null,
+      "mnemonic_ko": null,
+      "last_quality_audit_at": null,
+      "cefrj_wordlist_band": null,
+      "cefrj_domain_tags": [],
+      "base_word": "astronomy",
+      "spelling_variants": [],
+      "derivation_suffix": "-ic",
+      "word_register": "standard",
+      "inflected_forms": null,
+      "homophones": null,
+      "rhyme_key": null,
+      "derived_forms": null,
+      "related_terms": null,
+      "field_provenance": {
+        "basis": "published_book_context",
+        "batch": "w0815-gapword"
+      },
+      "example_ko": null,
+      "archived": false,
+      "archived_reason": null,
+      "archived_at": null,
+      "variant_of": null
+    }
+  },
+  {
+    "word": "christendom",
+    "why": "학습 노트가 대패시키다·큰 타격을 주다라는 동사 설명으로 기독교 세계라는 표제어 뜻과 무관하여 다른 단어 혼입을 확인해야 한다.",
+    "source_chunk": "chunk-190.out.json",
+    "input": {
+      "rn": 19052,
+      "pos": "noun",
+      "need": [],
+      "rank": 11500,
+      "word": "christendom",
+      "v_level": 9,
+      "meanings": [
+        {
+          "pos": "noun",
+          "meaning": "기독교 세계, 기독교권 (기독교가 지배적인 나라·지역 전체)"
+        }
+      ],
+      "book_count": 2,
+      "example_en": "The cathedral was once the largest in all of Christendom.",
+      "example_ko": null,
+      "meaning_ko": "기독교 세계, 기독교계",
+      "updated_at": "2026-08-30T07:41:27.296976+00:00",
+      "occurrences": 2,
+      "primary_pos": "verb",
+      "article_count": 0,
+      "korean_learner_note": "비격식. 스포츠·경제 기사에서 '대패시키다·큰 타격을 주다' 의미로 자주 사용."
+    },
+    "priority": 1,
+    "owner": "learning",
+    "original": {
+      "word": "christendom",
+      "meaning_ko": "기독교 세계, 기독교계",
+      "meanings_ko": [
+        {
+          "pos": "noun",
+          "meaning": "기독교 세계, 기독교권 (기독교가 지배적인 나라·지역 전체)",
+          "v_level": 9
+        }
+      ],
+      "pos": "noun",
+      "cefr_level": "C1",
+      "frequency_rank": 11500,
+      "example_en": "The cathedral was once the largest in all of Christendom.",
+      "synonyms": [
+        "christianity"
+      ],
+      "antonyms": [
+        "caress"
+      ],
+      "source": "imported",
+      "verified": false,
+      "created_at": "2026-05-17 15:02:34.020945+00",
+      "updated_at": "2026-08-30 07:41:27.296976+00",
+      "ngsl_sfi": null,
+      "list_tags": [],
+      "ipa": "/kɹˈɪsəndəm/",
+      "collocations": [
+        "throughout Christendom",
+        "all of Christendom",
+        "medieval Christendom"
+      ],
+      "register": null,
+      "korean_learner_note": "비격식. 스포츠·경제 기사에서 '대패시키다·큰 타격을 주다' 의미로 자주 사용.",
+      "frequency_sources": {
+        "p5a_backfill": "2026-06-20T00:00:00Z",
+        "freq_external_a": {
+          "lemma_band": "11k",
+          "total_freq": 154,
+          "inflection_count": 1
+        }
+      },
+      "frequency_band": "top15k",
+      "lemma_band": "11k",
+      "inflections": {
+        "forms": [
+          {
+            "form": "christendom",
+            "freq": 154
+          }
+        ],
+        "source": "freq_external_a"
+      },
+      "senses": [
+        {
+          "pos": "v.",
+          "examples": [],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "호되게 때리다, 두들겨 패다",
+          "sense_idx": 0
+        },
+        {
+          "pos": "v.",
+          "examples": [],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "(상대팀 등을) 완패시키다, 타격을 주다",
+          "sense_idx": 1
+        },
+        {
+          "pos": "n.",
+          "examples": [],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "(영국 속어) 옷가지, 짐",
+          "sense_idx": 2
+        }
+      ],
+      "primary_pos": "verb",
+      "pos_set": [
+        "noun",
+        "verb"
+      ],
+      "ipa_uk": null,
+      "ipa_us": null,
+      "cefr_confidence": "0.75",
+      "v_level_rule_v1": 9,
+      "track_levels_rule_v1": {
+        "literary": null,
+        "csat_korean": 10,
+        "conversational": 9,
+        "academic_english": 7,
+        "business_english": 9,
+        "general_proficiency": 8
+      },
+      "domain_levels_rule_v1": {
+        "general": null,
+        "academic": null,
+        "business": null,
+        "literature": null,
+        "news_media": null,
+        "science_tech": null,
+        "entertainment": null,
+        "travel_culture": null
+      },
+      "skill_type": "polysemy",
+      "skill_level_rule_v1": 4,
+      "vrl_calculated_at": "2026-05-23 10:31:49.435901+00",
+      "v_level": 9,
+      "track_levels": {
+        "literary": 4,
+        "csat_korean": 0,
+        "conversational": 1,
+        "academic_english": 4,
+        "business_english": 2,
+        "general_proficiency": 2
+      },
+      "domain_levels": {
+        "general": 1,
+        "academic": 4,
+        "business": 1,
+        "literature": 4,
+        "news_media": 3,
+        "science_tech": 2,
+        "entertainment": 2,
+        "travel_culture": 1
+      },
+      "skill_level": 3,
+      "claude_reasoning": "L9 R8 Step4: C1 plain rare/archaic → V9 격식체/문어",
+      "classified_by": "claude_code_opus_4_7",
+      "claude_classified_at": "2026-05-24 15:11:44.983879+00",
+      "audio_url": null,
+      "audio_url_uk": null,
+      "audio_url_us": null,
+      "image_url": null,
+      "mnemonic_ko": null,
+      "last_quality_audit_at": null,
+      "cefrj_wordlist_band": null,
+      "cefrj_domain_tags": [],
+      "base_word": null,
+      "spelling_variants": [],
+      "derivation_suffix": null,
+      "word_register": "standard",
+      "inflected_forms": null,
+      "homophones": null,
+      "rhyme_key": "-ɪsəndəm",
+      "derived_forms": [
+        "christian"
+      ],
+      "related_terms": [
+        "body"
+      ],
+      "field_provenance": {
+        "ipa": "cmudict-0.7b",
+        "antonyms": "existing-denoised",
+        "synonyms": "wordnet-3.1",
+        "rhyme_key": "cmudict-0.7b",
+        "t6_senses": "restructured:d0830-t6",
+        "derived_forms": "wordnet-3.1",
+        "related_terms": "wordnet-3.1",
+        "t6_senses_before": [
+          {
+            "pos": "verb",
+            "meaning": "호되게 때리다, 두들겨 패다",
+            "v_level": 9
+          },
+          {
+            "pos": "verb",
+            "meaning": "(상대팀 등을) 완패시키다, 타격을 주다",
+            "v_level": 9
+          },
+          {
+            "pos": "noun",
+            "meaning": "(영국 속어) 옷가지, 짐",
+            "v_level": 10
+          }
+        ]
+      },
+      "example_ko": null,
+      "archived": false,
+      "archived_reason": null,
+      "archived_at": null,
+      "variant_of": null
+    }
+  },
+  {
+    "word": "coreopsis",
+    "why": "상세 뜻이 기생초속 전체를 다년초로 설명하지만 이 속에는 일년생 기생초도 포함되므로 생육형을 한정한 정의를 확인해야 한다.",
+    "source_chunk": "chunk-066.out.json",
+    "input": {
+      "rn": 6700,
+      "pos": "noun",
+      "need": [
+        "collocations"
+      ],
+      "rank": 21500,
+      "word": "coreopsis",
+      "v_level": 11,
+      "meanings": [
+        {
+          "pos": "noun",
+          "meaning": "국화과 기생초속 식물 — 노란·주황 꽃이 피는 다년초"
+        }
+      ],
+      "book_count": 2,
+      "example_en": "Bright yellow coreopsis bloomed all summer in the meadow.",
+      "example_ko": null,
+      "meaning_ko": "기생초, 코레옵시스 (국화과 식물의 한 속)",
+      "updated_at": "2026-09-01T05:07:34.057984+00:00",
+      "occurrences": 2,
+      "primary_pos": "noun",
+      "article_count": 0,
+      "korean_learner_note": "원예·식물학 전문어 — 영어권에선 'tickseed' 라는 통칭도 흔함."
+    },
+    "priority": 1,
+    "owner": "learning",
+    "original": {
+      "word": "coreopsis",
+      "meaning_ko": "기생초, 코레옵시스 (국화과 식물의 한 속)",
+      "meanings_ko": [
+        {
+          "pos": "noun",
+          "example": "Bright yellow coreopsis bloomed all summer in the meadow.",
+          "meaning": "국화과 기생초속 식물 — 노란·주황 꽃이 피는 다년초",
+          "example_ko": "선명한 노란색 기생초가 여름 내내 초원에 피어 있었다."
+        }
+      ],
+      "pos": "noun",
+      "cefr_level": "C2",
+      "frequency_rank": 21500,
+      "example_en": "Bright yellow coreopsis bloomed all summer in the meadow.",
+      "synonyms": [
+        "tickseed",
+        "tickweed",
+        "tick-weed"
+      ],
+      "antonyms": [],
+      "source": "imported",
+      "verified": false,
+      "created_at": "2026-05-17 15:02:35.483881+00",
+      "updated_at": "2026-09-01 05:07:34.057984+00",
+      "ngsl_sfi": null,
+      "list_tags": [],
+      "ipa": "/ˌkɔːriˈɒpsɪs/",
+      "collocations": [],
+      "register": null,
+      "korean_learner_note": "원예·식물학 전문어 — 영어권에선 'tickseed' 라는 통칭도 흔함.",
+      "frequency_sources": {
+        "p5a_backfill": "2026-06-20T00:00:00Z",
+        "freq_external_a": {
+          "lemma_band": "21k",
+          "total_freq": 4,
+          "inflection_count": 1
+        }
+      },
+      "frequency_band": "top25k",
+      "lemma_band": "21k",
+      "inflections": {
+        "forms": [
+          {
+            "form": "coreopsis",
+            "freq": 4
+          }
+        ],
+        "source": "freq_external_a"
+      },
+      "senses": [
+        {
+          "pos": "noun",
+          "examples": [],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "국화과 기생초속 식물 — 노란·주황 꽃이 피는 다년초",
+          "sense_idx": 0
+        }
+      ],
+      "primary_pos": "noun",
+      "pos_set": [
+        "noun"
+      ],
+      "ipa_uk": null,
+      "ipa_us": null,
+      "cefr_confidence": "0.75",
+      "v_level_rule_v1": 11,
+      "track_levels_rule_v1": {
+        "literary": null,
+        "csat_korean": 10,
+        "conversational": 10,
+        "academic_english": 9,
+        "business_english": 10,
+        "general_proficiency": 9
+      },
+      "domain_levels_rule_v1": {
+        "general": null,
+        "academic": null,
+        "business": null,
+        "literature": null,
+        "news_media": null,
+        "science_tech": null,
+        "entertainment": null,
+        "travel_culture": null
+      },
+      "skill_type": "single_word",
+      "skill_level_rule_v1": 5,
+      "vrl_calculated_at": "2026-05-23 10:31:49.435901+00",
+      "v_level": 11,
+      "track_levels": {
+        "literary": 4,
+        "csat_korean": 0,
+        "conversational": 1,
+        "academic_english": 3,
+        "business_english": 1,
+        "general_proficiency": 1
+      },
+      "domain_levels": {
+        "general": 1,
+        "academic": 3,
+        "business": 1,
+        "literature": 5,
+        "news_media": 2,
+        "science_tech": 2,
+        "entertainment": 1,
+        "travel_culture": 1
+      },
+      "skill_level": 3,
+      "claude_reasoning": "L11 R10: pure archaic C2 (rank>15000/null, no tags) → V11 한국 사용 거의 X (lexical fossil)",
+      "classified_by": "claude_code_opus_4_7",
+      "claude_classified_at": "2026-05-24 15:27:37.145329+00",
+      "audio_url": null,
+      "audio_url_uk": null,
+      "audio_url_us": null,
+      "image_url": null,
+      "mnemonic_ko": null,
+      "last_quality_audit_at": null,
+      "cefrj_wordlist_band": null,
+      "cefrj_domain_tags": [],
+      "base_word": null,
+      "spelling_variants": [],
+      "derivation_suffix": null,
+      "word_register": "modern_advanced",
+      "inflected_forms": null,
+      "homophones": null,
+      "rhyme_key": null,
+      "derived_forms": null,
+      "related_terms": [
+        "herb",
+        "herbaceous plant",
+        "giant coreopsis",
+        "coreopsis gigantea",
+        "sea dahlia",
+        "coreopsis maritima",
+        "calliopsis",
+        "coreopsis tinctoria"
+      ],
+      "field_provenance": {
+        "ipa": "kaikki-unverified",
+        "synonyms": "wordnet-3.1",
+        "related_terms": "wordnet-3.1"
+      },
+      "example_ko": null,
+      "archived": false,
+      "archived_reason": null,
+      "archived_at": null,
+      "variant_of": null
+    }
+  },
+  {
+    "word": "doon",
+    "why": "Doon 강 고유명사 예문은 언덕·요새 또는 방언 down이라는 제시 의미와 직접 대응하지 않는다.",
+    "source_chunk": "chunk-005.out.json",
+    "input": {
+      "rn": 563,
+      "pos": "noun",
+      "need": [
+        "collocations",
+        "synonyms"
+      ],
+      "rank": 18500,
+      "word": "doon",
+      "v_level": 11,
+      "meanings": [
+        {
+          "pos": "noun",
+          "meaning": "스코틀랜드·아일랜드의 언덕이나 고대 요새 유적을 가리키는 지명 요소"
+        },
+        {
+          "pos": "adverb",
+          "meaning": "스코틀랜드 방언에서 'down(아래로)'의 표기"
+        }
+      ],
+      "book_count": 2,
+      "example_en": "Robert Burns famously wrote of \"the banks and braes o' bonnie Doon.\"",
+      "example_ko": null,
+      "meaning_ko": "둔(스코틀랜드·아일랜드의 언덕·요새); (방언) 'down'",
+      "updated_at": "2026-08-30T01:15:21.088437+00:00",
+      "occurrences": 2,
+      "primary_pos": "noun",
+      "article_count": 0,
+      "korean_learner_note": "스코틀랜드 시·민요(번스의 'Ye Banks and Braes')에서 주로 접하는 어휘."
+    },
+    "priority": 1,
+    "owner": "learning",
+    "original": {
+      "word": "doon",
+      "meaning_ko": "둔(스코틀랜드·아일랜드의 언덕·요새); (방언) 'down'",
+      "meanings_ko": [
+        {
+          "pos": "noun",
+          "example": "Sheep grazed on the doon where an ancient fort once stood.",
+          "meaning": "스코틀랜드·아일랜드의 언덕이나 고대 요새 유적을 가리키는 지명 요소",
+          "v_level": 10,
+          "example_ko": "옛 요새가 서 있던 언덕에서 양들이 풀을 뜯었다."
+        },
+        {
+          "pos": "adverb",
+          "example": "Sit ye doon by the fire and warm your hands.",
+          "meaning": "스코틀랜드 방언에서 'down(아래로)'의 표기",
+          "v_level": 11,
+          "example_ko": "불가에 앉아 손을 좀 녹이렴."
+        }
+      ],
+      "pos": "noun",
+      "cefr_level": "C2",
+      "frequency_rank": 18500,
+      "example_en": "Robert Burns famously wrote of \"the banks and braes o' bonnie Doon.\"",
+      "synonyms": null,
+      "antonyms": [],
+      "source": "imported",
+      "verified": false,
+      "created_at": "2026-05-17 15:02:35.069356+00",
+      "updated_at": "2026-08-30 01:15:21.088437+00",
+      "ngsl_sfi": null,
+      "list_tags": [],
+      "ipa": "/duːn/",
+      "collocations": [],
+      "register": null,
+      "korean_learner_note": "스코틀랜드 시·민요(번스의 'Ye Banks and Braes')에서 주로 접하는 어휘.",
+      "frequency_sources": {
+        "p5a_backfill": "2026-06-20T00:00:00Z",
+        "freq_external_a": {
+          "lemma_band": "18k",
+          "total_freq": 67,
+          "inflection_count": 1
+        }
+      },
+      "frequency_band": "top20k",
+      "lemma_band": "18k",
+      "inflections": {
+        "forms": [
+          {
+            "form": "doon",
+            "freq": 67
+          }
+        ],
+        "source": "freq_external_a"
+      },
+      "senses": [
+        {
+          "pos": "noun",
+          "examples": [],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "스코틀랜드·아일랜드의 언덕이나 고대 요새 유적을 가리키는 지명 요소",
+          "sense_idx": 0
+        },
+        {
+          "pos": "adverb",
+          "examples": [],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "스코틀랜드 방언에서 'down(아래로)'의 표기",
+          "sense_idx": 1
+        }
+      ],
+      "primary_pos": "noun",
+      "pos_set": [
+        "adverb",
+        "noun"
+      ],
+      "ipa_uk": null,
+      "ipa_us": null,
+      "cefr_confidence": "0.75",
+      "v_level_rule_v1": 10,
+      "track_levels_rule_v1": {
+        "literary": null,
+        "csat_korean": 10,
+        "conversational": 10,
+        "academic_english": 9,
+        "business_english": 10,
+        "general_proficiency": 9
+      },
+      "domain_levels_rule_v1": {
+        "general": null,
+        "academic": null,
+        "business": null,
+        "literature": null,
+        "news_media": null,
+        "science_tech": null,
+        "entertainment": null,
+        "travel_culture": null
+      },
+      "skill_type": "single_word",
+      "skill_level_rule_v1": 5,
+      "vrl_calculated_at": "2026-05-23 10:31:49.435901+00",
+      "v_level": 11,
+      "track_levels": {
+        "literary": 4,
+        "csat_korean": 0,
+        "conversational": 1,
+        "academic_english": 3,
+        "business_english": 1,
+        "general_proficiency": 1
+      },
+      "domain_levels": {
+        "general": 1,
+        "academic": 3,
+        "business": 1,
+        "literature": 5,
+        "news_media": 2,
+        "science_tech": 2,
+        "entertainment": 1,
+        "travel_culture": 1
+      },
+      "skill_level": 3,
+      "claude_reasoning": "L10 R9: archaic/jargon (rank>15000 or null, no tags) → V11 한국 사용 거의 X",
+      "classified_by": "claude_code_opus_4_7",
+      "claude_classified_at": "2026-05-24 15:24:27.016271+00",
+      "audio_url": null,
+      "audio_url_uk": null,
+      "audio_url_us": null,
+      "image_url": null,
+      "mnemonic_ko": null,
+      "last_quality_audit_at": null,
+      "cefrj_wordlist_band": null,
+      "cefrj_domain_tags": [],
+      "base_word": null,
+      "spelling_variants": [],
+      "derivation_suffix": null,
+      "word_register": "modern_advanced",
+      "inflected_forms": null,
+      "homophones": null,
+      "rhyme_key": "-uːn",
+      "derived_forms": null,
+      "related_terms": null,
+      "field_provenance": {
+        "ipa": "kaikki-unverified",
+        "synonyms": "cleared"
+      },
+      "example_ko": null,
+      "archived": false,
+      "archived_reason": null,
+      "archived_at": null,
+      "variant_of": null
+    }
+  },
+  {
+    "word": "geste",
+    "why": "상세 형용사 항목이 별도 단어 gestural의 뜻을 geste 자체 뜻처럼 제시하여 혼입 여부를 확인한다.",
+    "source_chunk": "chunk-188.out.json",
+    "input": {
+      "rn": 18823,
+      "pos": "noun",
+      "need": [],
+      "rank": 13500,
+      "word": "geste",
+      "v_level": 11,
+      "meanings": [
+        {
+          "pos": "noun",
+          "meaning": "중세 프랑스의 영웅 서사시나 무용담"
+        },
+        {
+          "pos": "adjective",
+          "meaning": "(gestural 형태) 몸짓의, 제스처의"
+        }
+      ],
+      "book_count": 2,
+      "example_en": "The medieval geste celebrated the deeds of brave knights.",
+      "example_ko": null,
+      "meaning_ko": "무용담, (중세) 영웅담",
+      "updated_at": "2026-09-06T03:05:48.510852+00:00",
+      "occurrences": 4,
+      "primary_pos": "noun",
+      "article_count": 0,
+      "korean_learner_note": "jest(농담) 와 발음이 비슷하지만 다른 단어. 거의 문학 전문 용어."
+    },
+    "priority": 1,
+    "owner": "learning",
+    "original": {
+      "word": "geste",
+      "meaning_ko": "무용담, (중세) 영웅담",
+      "meanings_ko": [
+        {
+          "pos": "noun",
+          "example": "The minstrel sang a geste about a knight who held the mountain pass.",
+          "meaning": "중세 프랑스의 영웅 서사시나 무용담",
+          "example_ko": "음유시인이 산 고갯길을 지켜 낸 기사의 무용담을 노래했다."
+        },
+        {
+          "pos": "adjective",
+          "meaning": "(gestural 형태) 몸짓의, 제스처의"
+        }
+      ],
+      "pos": "noun",
+      "cefr_level": "C2",
+      "frequency_rank": 13500,
+      "example_en": "The medieval geste celebrated the deeds of brave knights.",
+      "synonyms": [
+        "epic",
+        "heroic tale"
+      ],
+      "antonyms": [],
+      "source": "imported",
+      "verified": false,
+      "created_at": "2026-05-17 15:02:34.326338+00",
+      "updated_at": "2026-09-06 03:05:48.510852+00",
+      "ngsl_sfi": null,
+      "list_tags": [],
+      "ipa": "/ʒɛst/",
+      "collocations": [
+        "chanson de geste",
+        "a medieval geste"
+      ],
+      "register": null,
+      "korean_learner_note": "jest(농담) 와 발음이 비슷하지만 다른 단어. 거의 문학 전문 용어.",
+      "frequency_sources": {
+        "p5a_backfill": "2026-06-20T00:00:00Z",
+        "freq_external_a": {
+          "lemma_band": "13k",
+          "total_freq": 74,
+          "inflection_count": 4
+        }
+      },
+      "frequency_band": "top15k",
+      "lemma_band": "13k",
+      "inflections": {
+        "forms": [
+          {
+            "form": "geste",
+            "freq": 26
+          },
+          {
+            "form": "gestes",
+            "freq": 0
+          },
+          {
+            "form": "gestural",
+            "freq": 45
+          },
+          {
+            "form": "gesturally",
+            "freq": 3
+          }
+        ],
+        "source": "freq_external_a"
+      },
+      "senses": [
+        {
+          "pos": "n.",
+          "examples": [],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "중세 프랑스의 영웅 서사시나 무용담",
+          "sense_idx": 0
+        },
+        {
+          "pos": "adj.",
+          "examples": [],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "(gestural 형태) 몸짓의, 제스처의",
+          "sense_idx": 1
+        }
+      ],
+      "primary_pos": "noun",
+      "pos_set": [
+        "adjective",
+        "noun"
+      ],
+      "ipa_uk": null,
+      "ipa_us": null,
+      "cefr_confidence": "0.75",
+      "v_level_rule_v1": 10,
+      "track_levels_rule_v1": {
+        "literary": null,
+        "csat_korean": 10,
+        "conversational": 10,
+        "academic_english": 9,
+        "business_english": 10,
+        "general_proficiency": 9
+      },
+      "domain_levels_rule_v1": {
+        "general": null,
+        "academic": null,
+        "business": null,
+        "literature": null,
+        "news_media": null,
+        "science_tech": null,
+        "entertainment": null,
+        "travel_culture": null
+      },
+      "skill_type": "single_word",
+      "skill_level_rule_v1": 5,
+      "vrl_calculated_at": "2026-05-23 10:31:49.435901+00",
+      "v_level": 11,
+      "track_levels": {
+        "literary": 4,
+        "csat_korean": 0,
+        "conversational": 1,
+        "academic_english": 3,
+        "business_english": 1,
+        "general_proficiency": 1
+      },
+      "domain_levels": {
+        "general": 1,
+        "academic": 3,
+        "business": 1,
+        "literature": 5,
+        "news_media": 2,
+        "science_tech": 2,
+        "entertainment": 1,
+        "travel_culture": 1
+      },
+      "skill_level": 3,
+      "claude_reasoning": "L10 R9: archaic/jargon (rank>15000 or null, no tags) → V11 한국 사용 거의 X",
+      "classified_by": "claude_code_opus_4_7",
+      "claude_classified_at": "2026-05-24 15:24:27.016271+00",
+      "audio_url": null,
+      "audio_url_uk": null,
+      "audio_url_us": null,
+      "image_url": null,
+      "mnemonic_ko": null,
+      "last_quality_audit_at": null,
+      "cefrj_wordlist_band": null,
+      "cefrj_domain_tags": [],
+      "base_word": null,
+      "spelling_variants": [],
+      "derivation_suffix": null,
+      "word_register": "period_cultural",
+      "inflected_forms": [
+        "gestes"
+      ],
+      "homophones": null,
+      "rhyme_key": null,
+      "derived_forms": null,
+      "related_terms": null,
+      "field_provenance": {
+        "ipa": "kaikki-unverified",
+        "synonyms": "cleared",
+        "t7_headword": "ok"
+      },
+      "example_ko": null,
+      "archived": false,
+      "archived_reason": null,
+      "archived_at": null,
+      "variant_of": null
+    }
+  },
+  {
+    "word": "infield",
+    "why": "대표·상세 뜻이 야구·크리켓의 내야를 모두 베이스 안쪽 구역으로 정의하는데 크리켓에는 야구 베이스가 없어 종목별 정의를 확인한다.",
+    "source_chunk": "chunk-191.out.json",
+    "input": {
+      "rn": 19179,
+      "pos": "noun",
+      "need": [],
+      "rank": 19311,
+      "word": "infield",
+      "v_level": 10,
+      "meanings": [
+        {
+          "pos": "noun",
+          "meaning": "(야구·크리켓) 내야 — 베이스 안쪽의 수비 구역"
+        },
+        {
+          "pos": "noun",
+          "meaning": "(경마장·육상 트랙) 트랙에 둘러싸인 안쪽 구역"
+        }
+      ],
+      "book_count": 1,
+      "example_en": "The shortstop covered the infield with quick, precise throws.",
+      "example_ko": null,
+      "meaning_ko": "(야구·크리켓) 내야 — 베이스 안쪽의 수비 구역",
+      "updated_at": "2026-08-30T01:15:29.474279+00:00",
+      "occurrences": 2,
+      "primary_pos": "noun",
+      "article_count": 1,
+      "korean_learner_note": null
+    },
+    "priority": 1,
+    "owner": "learning",
+    "original": {
+      "word": "infield",
+      "meaning_ko": "(야구·크리켓) 내야 — 베이스 안쪽의 수비 구역",
+      "meanings_ko": [
+        {
+          "pos": "noun",
+          "example": "Jones ran out an infield single.",
+          "meaning": "(야구·크리켓) 내야 — 베이스 안쪽의 수비 구역",
+          "v_level": 6,
+          "example_ko": "존스는 내야 안타를 치고 살아 나갔다."
+        },
+        {
+          "pos": "noun",
+          "example": "Fans spread blankets on the infield to watch the race.",
+          "meaning": "(경마장·육상 트랙) 트랙에 둘러싸인 안쪽 구역",
+          "v_level": 8,
+          "example_ko": "관중들은 경주를 보려고 트랙 안쪽 구역에 담요를 깔았다."
+        }
+      ],
+      "pos": "noun",
+      "cefr_level": "C2",
+      "frequency_rank": 19311,
+      "example_en": "The shortstop covered the infield with quick, precise throws.",
+      "synonyms": [
+        "baseball diamond",
+        "diamond"
+      ],
+      "antonyms": [
+        "outfield"
+      ],
+      "source": "imported",
+      "verified": true,
+      "created_at": "2026-05-04 17:19:56.379937+00",
+      "updated_at": "2026-08-30 01:15:29.474279+00",
+      "ngsl_sfi": "35.94",
+      "list_tags": [
+        "ngsl_1.2"
+      ],
+      "ipa": "/ˈɪnfˌild/",
+      "collocations": [
+        "play the infield",
+        "infield single",
+        "infield hit"
+      ],
+      "register": null,
+      "korean_learner_note": null,
+      "frequency_sources": {
+        "ngsl_1.2": {
+          "sfi": 35.94,
+          "rank": 19311
+        },
+        "freq_external_a": {
+          "lemma_band": "14k",
+          "total_freq": 9,
+          "inflection_count": 3
+        }
+      },
+      "frequency_band": "top15k",
+      "lemma_band": "14k",
+      "inflections": {
+        "forms": [
+          {
+            "form": "infield",
+            "freq": 9
+          },
+          {
+            "form": "infielder",
+            "freq": 0
+          },
+          {
+            "form": "infielders",
+            "freq": 0
+          }
+        ],
+        "source": "freq_external_a"
+      },
+      "senses": [
+        {
+          "pos": "noun",
+          "v_level": 6,
+          "examples": [
+            "Jones ran out an infield single."
+          ],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "(야구·크리켓) 내야 — 베이스 안쪽의 수비 구역",
+          "sense_idx": 0
+        },
+        {
+          "pos": "noun",
+          "v_level": 8,
+          "examples": [],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "(경마장·육상 트랙) 트랙에 둘러싸인 안쪽 구역",
+          "sense_idx": 1
+        }
+      ],
+      "primary_pos": "noun",
+      "pos_set": [
+        "noun"
+      ],
+      "ipa_uk": null,
+      "ipa_us": null,
+      "cefr_confidence": "0.95",
+      "v_level_rule_v1": 9,
+      "track_levels_rule_v1": {
+        "literary": null,
+        "csat_korean": 10,
+        "conversational": 10,
+        "academic_english": 9,
+        "business_english": 10,
+        "general_proficiency": 9
+      },
+      "domain_levels_rule_v1": {
+        "general": 5,
+        "academic": null,
+        "business": null,
+        "literature": null,
+        "news_media": null,
+        "science_tech": null,
+        "entertainment": null,
+        "travel_culture": null
+      },
+      "skill_type": "single_word",
+      "skill_level_rule_v1": 4,
+      "vrl_calculated_at": "2026-05-23 10:31:49.435901+00",
+      "v_level": 10,
+      "track_levels": {
+        "literary": 4,
+        "csat_korean": 0,
+        "conversational": 1,
+        "academic_english": 4,
+        "business_english": 2,
+        "general_proficiency": 2
+      },
+      "domain_levels": {
+        "general": 1,
+        "academic": 4,
+        "business": 2,
+        "literature": 4,
+        "news_media": 3,
+        "science_tech": 3,
+        "entertainment": 2,
+        "travel_culture": 1
+      },
+      "skill_level": 3,
+      "claude_reasoning": "L9 R8 Step3: C2 jargon/archaic (rank>15000 or null, no specialty tag) → V10 한국 사용 거의 X, archaic/희귀 lexicon",
+      "classified_by": "claude_code_opus_4_7",
+      "claude_classified_at": "2026-05-24 15:10:26.84439+00",
+      "audio_url": null,
+      "audio_url_uk": null,
+      "audio_url_us": null,
+      "image_url": null,
+      "mnemonic_ko": null,
+      "last_quality_audit_at": null,
+      "cefrj_wordlist_band": null,
+      "cefrj_domain_tags": [],
+      "base_word": null,
+      "spelling_variants": [],
+      "derivation_suffix": null,
+      "word_register": "standard",
+      "inflected_forms": null,
+      "homophones": null,
+      "rhyme_key": "-ɪnfild",
+      "derived_forms": [
+        "infielder"
+      ],
+      "related_terms": [
+        "tract",
+        "piece of land",
+        "piece of ground",
+        "parcel of land",
+        "parcel"
+      ],
+      "field_provenance": {
+        "ipa": "cmudict-0.7b",
+        "synonyms": "wordnet-3.1",
+        "rhyme_key": "cmudict-0.7b",
+        "derived_forms": "wordnet-3.1",
+        "related_terms": "wordnet-3.1"
+      },
+      "example_ko": null,
+      "archived": false,
+      "archived_reason": null,
+      "archived_at": null,
+      "variant_of": null
+    }
+  },
+  {
+    "word": "liverwort",
+    "why": "상세 뜻이 태류를 모두 납작한 엽상체로 정의하여 잎 모양의 leafy liverworts도 포함하는 분류인지 식물 원전을 확인한다.",
+    "source_chunk": "chunk-191.out.json",
+    "input": {
+      "rn": 19190,
+      "pos": "noun",
+      "need": [],
+      "rank": 19500,
+      "word": "liverwort",
+      "v_level": 11,
+      "meanings": [
+        {
+          "pos": "noun",
+          "meaning": "우산이끼류 (선태식물 중 태류 — 잎이끼와 달리 납작한 엽상체를 가진 식물)"
+        }
+      ],
+      "book_count": 2,
+      "example_en": "Damp logs in the forest were carpeted with mosses and liverworts.",
+      "example_ko": null,
+      "meaning_ko": "우산이끼 (이끼 비슷한 선태식물)",
+      "updated_at": "2026-09-06T07:04:40.774588+00:00",
+      "occurrences": 2,
+      "primary_pos": "noun",
+      "article_count": 0,
+      "korean_learner_note": "이름에 liver 가 들어 있어도 간과 무관하고, 잎 모양이 간을 닮았다는 옛 약초 이름에서 왔을 뿐 이끼와도 다른 무리다."
+    },
+    "priority": 1,
+    "owner": "learning",
+    "original": {
+      "word": "liverwort",
+      "meaning_ko": "우산이끼 (이끼 비슷한 선태식물)",
+      "meanings_ko": [
+        {
+          "pos": "noun",
+          "example": "Damp logs in the forest were carpeted with mosses and liverworts.",
+          "meaning": "우산이끼류 (선태식물 중 태류 — 잎이끼와 달리 납작한 엽상체를 가진 식물)",
+          "example_ko": "숲속의 축축한 통나무는 이끼와 우산이끼로 뒤덮여 있었다."
+        }
+      ],
+      "pos": "noun",
+      "cefr_level": "C2",
+      "frequency_rank": 19500,
+      "example_en": "Damp logs in the forest were carpeted with mosses and liverworts.",
+      "synonyms": [
+        "hepatic"
+      ],
+      "antonyms": [],
+      "source": "imported",
+      "verified": false,
+      "created_at": "2026-05-17 15:02:35.234153+00",
+      "updated_at": "2026-09-06 07:04:40.774588+00",
+      "ngsl_sfi": null,
+      "list_tags": [],
+      "ipa": "/lˈɪvɚwɚt/",
+      "collocations": [
+        "mosses and liverworts",
+        "leafy liverworts",
+        "a thallose liverwort"
+      ],
+      "register": null,
+      "korean_learner_note": "이름에 liver 가 들어 있어도 간과 무관하고, 잎 모양이 간을 닮았다는 옛 약초 이름에서 왔을 뿐 이끼와도 다른 무리다.",
+      "frequency_sources": {
+        "p5a_backfill": "2026-06-20T00:00:00Z",
+        "freq_external_a": {
+          "lemma_band": "19k",
+          "total_freq": 27,
+          "inflection_count": 2
+        }
+      },
+      "frequency_band": "top20k",
+      "lemma_band": "19k",
+      "inflections": {
+        "forms": [
+          {
+            "form": "liverwort",
+            "freq": 10
+          },
+          {
+            "form": "liverworts",
+            "freq": 17
+          }
+        ],
+        "source": "freq_external_a"
+      },
+      "senses": [
+        {
+          "pos": "noun",
+          "examples": [],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "우산이끼류 (선태식물 중 태류 — 잎이끼와 달리 납작한 엽상체를 가진 식물)",
+          "sense_idx": 0
+        }
+      ],
+      "primary_pos": "noun",
+      "pos_set": [
+        "noun"
+      ],
+      "ipa_uk": null,
+      "ipa_us": null,
+      "cefr_confidence": "0.75",
+      "v_level_rule_v1": 10,
+      "track_levels_rule_v1": {
+        "literary": null,
+        "csat_korean": 10,
+        "conversational": 10,
+        "academic_english": 9,
+        "business_english": 10,
+        "general_proficiency": 9
+      },
+      "domain_levels_rule_v1": {
+        "general": null,
+        "academic": null,
+        "business": null,
+        "literature": null,
+        "news_media": null,
+        "science_tech": null,
+        "entertainment": null,
+        "travel_culture": null
+      },
+      "skill_type": "single_word",
+      "skill_level_rule_v1": 5,
+      "vrl_calculated_at": "2026-05-23 10:31:49.435901+00",
+      "v_level": 11,
+      "track_levels": {
+        "literary": 4,
+        "csat_korean": 0,
+        "conversational": 1,
+        "academic_english": 3,
+        "business_english": 1,
+        "general_proficiency": 1
+      },
+      "domain_levels": {
+        "general": 1,
+        "academic": 3,
+        "business": 1,
+        "literature": 5,
+        "news_media": 2,
+        "science_tech": 2,
+        "entertainment": 1,
+        "travel_culture": 1
+      },
+      "skill_level": 3,
+      "claude_reasoning": "L10 R9: archaic/jargon (rank>15000 or null, no tags) → V11 한국 사용 거의 X",
+      "classified_by": "claude_code_opus_4_7",
+      "claude_classified_at": "2026-05-24 15:24:27.016271+00",
+      "audio_url": null,
+      "audio_url_uk": null,
+      "audio_url_us": null,
+      "image_url": null,
+      "mnemonic_ko": null,
+      "last_quality_audit_at": null,
+      "cefrj_wordlist_band": null,
+      "cefrj_domain_tags": [],
+      "base_word": null,
+      "spelling_variants": [],
+      "derivation_suffix": null,
+      "word_register": "modern_advanced",
+      "inflected_forms": [
+        "liverworts"
+      ],
+      "homophones": null,
+      "rhyme_key": "-ɪvɚwɚt",
+      "derived_forms": null,
+      "related_terms": [
+        "bryophyte",
+        "nonvascular plant",
+        "hornwort",
+        "leafy liverwort",
+        "scale moss",
+        "hepatica",
+        "marchantia polymorpha"
+      ],
+      "field_provenance": {
+        "ipa": "cmudict-0.7b",
+        "synonyms": "wordnet-3.1",
+        "rhyme_key": "cmudict-0.7b",
+        "derived_forms": "cleared",
+        "related_terms": "wordnet-3.1"
+      },
+      "example_ko": null,
+      "archived": false,
+      "archived_reason": null,
+      "archived_at": null,
+      "variant_of": null
+    }
+  },
+  {
+    "word": "moleskin",
+    "why": "노트가 두더지 가죽을 뜻하지 않는다고 배제하지만 상세 뜻에 실제 두더지 가죽이 명시되어 있다. 직물과 가죽이라는 다의어를 함께 인정하도록 설명 확인이 필요하다.",
+    "source_chunk": "chunk-063.out.json",
+    "input": {
+      "rn": 6396,
+      "pos": "noun",
+      "need": [
+        "synonyms"
+      ],
+      "rank": 28932,
+      "word": "moleskin",
+      "v_level": 10,
+      "meanings": [
+        {
+          "pos": "noun",
+          "meaning": "몰스킨 (두더지 가죽처럼 부드럽고 두툼한 능직 면직물)"
+        },
+        {
+          "pos": "noun",
+          "meaning": "두더지 털, 두더지 가죽"
+        },
+        {
+          "pos": "noun",
+          "meaning": "몰스킨 반창고·패드 (물집을 예방·보호하는 두툼한 접착 패드)"
+        }
+      ],
+      "book_count": 2,
+      "example_en": "He wore a pair of soft moleskin trousers to the countryside walk.",
+      "example_ko": null,
+      "meaning_ko": "몰스킨 (두더지 가죽처럼 부드럽고 두툼한 능직 면직물)",
+      "updated_at": "2026-09-06T07:27:52.857392+00:00",
+      "occurrences": 3,
+      "primary_pos": "noun",
+      "article_count": 0,
+      "korean_learner_note": "두더지 가죽이 아니라 그 촉감을 흉내 낸 두툼한 면직물이며, 같은 이름의 수첩 상표와는 별개다."
+    },
+    "priority": 1,
+    "owner": "learning",
+    "original": {
+      "word": "moleskin",
+      "meaning_ko": "몰스킨 (두더지 가죽처럼 부드럽고 두툼한 능직 면직물)",
+      "meanings_ko": [
+        {
+          "pos": "noun",
+          "example": "The jacket is cut from heavy moleskin that keeps the wind out.",
+          "meaning": "몰스킨 (두더지 가죽처럼 부드럽고 두툼한 능직 면직물)",
+          "v_level": 8,
+          "example_ko": "그 재킷은 바람을 막아 주는 두툼한 몰스킨 천으로 재단되었다."
+        },
+        {
+          "pos": "noun",
+          "example": "Victorian hatters lined their finest hats with moleskin.",
+          "meaning": "두더지 털, 두더지 가죽",
+          "v_level": 8,
+          "example_ko": "빅토리아 시대 모자 장인들은 최고급 모자 안감에 두더지 가죽을 댔다."
+        },
+        {
+          "pos": "noun",
+          "example": "Put moleskin on your heel before the blister gets worse.",
+          "meaning": "몰스킨 반창고·패드 (물집을 예방·보호하는 두툼한 접착 패드)",
+          "v_level": 8,
+          "example_ko": "물집이 더 심해지기 전에 발뒤꿈치에 몰스킨 패드를 붙여라."
+        }
+      ],
+      "pos": "noun",
+      "cefr_level": "C2",
+      "frequency_rank": 28932,
+      "example_en": "He wore a pair of soft moleskin trousers to the countryside walk.",
+      "synonyms": null,
+      "antonyms": null,
+      "source": "imported",
+      "verified": true,
+      "created_at": "2026-05-04 17:19:54.846154+00",
+      "updated_at": "2026-09-06 07:27:52.857392+00",
+      "ngsl_sfi": "19.39",
+      "list_tags": [
+        "ngsl_1.2"
+      ],
+      "ipa": "/mˈɔlɛskˌɪn/",
+      "collocations": [
+        "moleskin trousers",
+        "moleskin jacket",
+        "soft moleskin"
+      ],
+      "register": null,
+      "korean_learner_note": "두더지 가죽이 아니라 그 촉감을 흉내 낸 두툼한 면직물이며, 같은 이름의 수첩 상표와는 별개다.",
+      "frequency_sources": {
+        "ngsl_1.2": {
+          "sfi": 19.39,
+          "rank": 28932
+        },
+        "freq_external_a": {
+          "lemma_band": "17k",
+          "total_freq": 24,
+          "inflection_count": 2
+        }
+      },
+      "frequency_band": "top20k",
+      "lemma_band": "17k",
+      "inflections": {
+        "forms": [
+          {
+            "form": "moleskin",
+            "freq": 23
+          },
+          {
+            "form": "moleskins",
+            "freq": 1
+          }
+        ],
+        "source": "freq_external_a"
+      },
+      "senses": [
+        {
+          "pos": "noun",
+          "v_level": 8,
+          "examples": [],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "몰스킨 (두더지 가죽처럼 부드럽고 두툼한 능직 면직물)",
+          "sense_idx": 0
+        },
+        {
+          "pos": "noun",
+          "v_level": 8,
+          "examples": [],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "두더지 털, 두더지 가죽",
+          "sense_idx": 1
+        },
+        {
+          "pos": "noun",
+          "v_level": 8,
+          "examples": [],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "몰스킨 반창고·패드 (물집을 예방·보호하는 두툼한 접착 패드)",
+          "sense_idx": 2
+        }
+      ],
+      "primary_pos": "noun",
+      "pos_set": [
+        "noun"
+      ],
+      "ipa_uk": null,
+      "ipa_us": null,
+      "cefr_confidence": "0.95",
+      "v_level_rule_v1": 9,
+      "track_levels_rule_v1": {
+        "literary": null,
+        "csat_korean": 10,
+        "conversational": 10,
+        "academic_english": 9,
+        "business_english": 10,
+        "general_proficiency": 9
+      },
+      "domain_levels_rule_v1": {
+        "general": 5,
+        "academic": null,
+        "business": null,
+        "literature": null,
+        "news_media": null,
+        "science_tech": null,
+        "entertainment": null,
+        "travel_culture": null
+      },
+      "skill_type": "single_word",
+      "skill_level_rule_v1": 4,
+      "vrl_calculated_at": "2026-05-23 10:31:49.435901+00",
+      "v_level": 10,
+      "track_levels": {
+        "literary": 4,
+        "csat_korean": 0,
+        "conversational": 1,
+        "academic_english": 4,
+        "business_english": 2,
+        "general_proficiency": 2
+      },
+      "domain_levels": {
+        "general": 1,
+        "academic": 4,
+        "business": 2,
+        "literature": 4,
+        "news_media": 3,
+        "science_tech": 3,
+        "entertainment": 2,
+        "travel_culture": 1
+      },
+      "skill_level": 3,
+      "claude_reasoning": "L9 R8 Step3: C2 jargon/archaic (rank>15000 or null, no specialty tag) → V10 한국 사용 거의 X, archaic/희귀 lexicon",
+      "classified_by": "claude_code_opus_4_7",
+      "claude_classified_at": "2026-05-24 15:10:26.84439+00",
+      "audio_url": null,
+      "audio_url_uk": null,
+      "audio_url_us": null,
+      "image_url": null,
+      "mnemonic_ko": null,
+      "last_quality_audit_at": null,
+      "cefrj_wordlist_band": null,
+      "cefrj_domain_tags": [],
+      "base_word": null,
+      "spelling_variants": [],
+      "derivation_suffix": null,
+      "word_register": "standard",
+      "inflected_forms": [
+        "moleskins"
+      ],
+      "homophones": [
+        "moleskine"
+      ],
+      "rhyme_key": "-ɔlɛskɪn",
+      "derived_forms": null,
+      "related_terms": [
+        "fabric",
+        "cloth",
+        "material",
+        "textile"
+      ],
+      "field_provenance": {
+        "ipa": "cmudict-0.7b",
+        "rhyme_key": "cmudict-0.7b",
+        "homophones": "cmudict-0.7b",
+        "related_terms": "wordnet-3.1"
+      },
+      "example_ko": null,
+      "archived": false,
+      "archived_reason": null,
+      "archived_at": null,
+      "variant_of": null
+    }
+  },
+  {
+    "word": "onboard",
+    "why": "노트가 onboard를 명사 앞 형용사로 쓸 때만 붙인다고 단정하지만 대표 예문은 신규 직원을 적응시키는 동사이다. 동사 onboard의 정상 붙여쓰기를 설명에서 누락했다.",
+    "source_chunk": "chunk-064.out.json",
+    "input": {
+      "rn": 6469,
+      "pos": "adjective",
+      "need": [
+        "synonyms"
+      ],
+      "rank": 10831,
+      "word": "onboard",
+      "v_level": 9,
+      "meanings": [
+        {
+          "pos": "adjective",
+          "meaning": "탑재된, 내장된; 기내의"
+        },
+        {
+          "pos": "verb",
+          "meaning": "신규 직원·고객을 도입·적응시키다"
+        },
+        {
+          "pos": "adverb",
+          "meaning": "차량·선박·항공기에 탑승하여"
+        },
+        {
+          "pos": "adjective",
+          "meaning": "(집단·계획에) 합류한, 동참하는"
+        }
+      ],
+      "book_count": 1,
+      "example_en": "The HR team will onboard the new engineers during their first week.",
+      "example_ko": null,
+      "meaning_ko": "탑재된, 내장된; 기내의",
+      "updated_at": "2026-08-29T17:17:06.310401+00:00",
+      "occurrences": 2,
+      "primary_pos": "adjective",
+      "article_count": 1,
+      "korean_learner_note": "명사 앞 형용사로 쓸 때만 붙입니다 — an onboard computer(o). '배·비행기에 타고 있다'는 띄어서 on board 로 씁니다."
+    },
+    "priority": 1,
+    "owner": "learning",
+    "original": {
+      "word": "onboard",
+      "meaning_ko": "탑재된, 내장된; 기내의",
+      "meanings_ko": [
+        {
+          "pos": "adjective",
+          "example": "The car has an onboard computer that tracks fuel use.",
+          "meaning": "탑재된, 내장된; 기내의",
+          "v_level": 7,
+          "example_ko": "그 차에는 연료 사용량을 기록하는 내장 컴퓨터가 있다."
+        },
+        {
+          "pos": "verb",
+          "example": "The manager will onboard three new hires next Monday.",
+          "meaning": "신규 직원·고객을 도입·적응시키다",
+          "v_level": 8,
+          "example_ko": "매니저가 다음 주 월요일에 신입 직원 세 명의 적응을 맡을 것이다."
+        },
+        {
+          "pos": "adverb",
+          "example": "All passengers were safely onboard before the ferry left.",
+          "meaning": "차량·선박·항공기에 탑승하여",
+          "v_level": 8,
+          "example_ko": "여객선이 출항하기 전에 승객 전원이 무사히 배에 타 있었다."
+        },
+        {
+          "pos": "adjective",
+          "example": "James is onboard as a production manager.",
+          "meaning": "(집단·계획에) 합류한, 동참하는",
+          "v_level": 8,
+          "example_ko": "제임스는 제작 관리자로 합류해 있다."
+        }
+      ],
+      "pos": "adjective",
+      "cefr_level": "C2",
+      "frequency_rank": 10831,
+      "example_en": "The HR team will onboard the new engineers during their first week.",
+      "synonyms": null,
+      "antonyms": [
+        "dismiss"
+      ],
+      "source": "imported",
+      "verified": true,
+      "created_at": "2026-05-04 17:19:54.460218+00",
+      "updated_at": "2026-08-29 17:17:06.310401+00",
+      "ngsl_sfi": "42.27",
+      "list_tags": [
+        "ngsl_1.2"
+      ],
+      "ipa": "/ˈɑnbˌɔɹd/",
+      "collocations": [
+        "onboard new hires",
+        "onboard clients",
+        "onboard quickly"
+      ],
+      "register": null,
+      "korean_learner_note": "명사 앞 형용사로 쓸 때만 붙입니다 — an onboard computer(o). '배·비행기에 타고 있다'는 띄어서 on board 로 씁니다.",
+      "frequency_sources": {
+        "ngsl_1.2": {
+          "sfi": 42.27,
+          "rank": 10831
+        }
+      },
+      "frequency_band": "top20k",
+      "lemma_band": null,
+      "inflections": {},
+      "senses": [
+        {
+          "pos": "adjective",
+          "v_level": 7,
+          "examples": [],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "탑재된, 내장된; 기내의",
+          "sense_idx": 0
+        },
+        {
+          "pos": "verb",
+          "v_level": 8,
+          "examples": [],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "신규 직원·고객을 도입·적응시키다",
+          "sense_idx": 1
+        },
+        {
+          "pos": "adverb",
+          "v_level": 8,
+          "examples": [],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "차량·선박·항공기에 탑승하여",
+          "sense_idx": 2
+        },
+        {
+          "pos": "adjective",
+          "v_level": 8,
+          "examples": [
+            "James is onboard as a production manager."
+          ],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "(집단·계획에) 합류한, 동참하는",
+          "sense_idx": 3
+        }
+      ],
+      "primary_pos": "adjective",
+      "pos_set": [
+        "adjective",
+        "adverb",
+        "verb"
+      ],
+      "ipa_uk": null,
+      "ipa_us": null,
+      "cefr_confidence": "0.95",
+      "v_level_rule_v1": 9,
+      "track_levels_rule_v1": {
+        "literary": null,
+        "csat_korean": 10,
+        "conversational": 10,
+        "academic_english": 9,
+        "business_english": 10,
+        "general_proficiency": 9
+      },
+      "domain_levels_rule_v1": {
+        "general": 5,
+        "academic": null,
+        "business": null,
+        "literature": null,
+        "news_media": null,
+        "science_tech": null,
+        "entertainment": null,
+        "travel_culture": null
+      },
+      "skill_type": "single_word",
+      "skill_level_rule_v1": 4,
+      "vrl_calculated_at": "2026-05-23 10:31:49.435901+00",
+      "v_level": 9,
+      "track_levels": {
+        "literary": 3,
+        "csat_korean": 0,
+        "conversational": 2,
+        "academic_english": 5,
+        "business_english": 3,
+        "general_proficiency": 3
+      },
+      "domain_levels": {
+        "general": 2,
+        "academic": 5,
+        "business": 3,
+        "literature": 3,
+        "news_media": 3,
+        "science_tech": 4,
+        "entertainment": 2,
+        "travel_culture": 2
+      },
+      "skill_level": 3,
+      "claude_reasoning": "L9 R8 Step4: C2 mid-rank academic (NGSL coverage rank≤15000) → V9 대학원/전문",
+      "classified_by": "claude_code_opus_4_7",
+      "claude_classified_at": "2026-05-24 15:11:44.983879+00",
+      "audio_url": null,
+      "audio_url_uk": null,
+      "audio_url_us": null,
+      "image_url": null,
+      "mnemonic_ko": null,
+      "last_quality_audit_at": null,
+      "cefrj_wordlist_band": null,
+      "cefrj_domain_tags": [],
+      "base_word": null,
+      "spelling_variants": [],
+      "derivation_suffix": null,
+      "word_register": "standard",
+      "inflected_forms": null,
+      "homophones": null,
+      "rhyme_key": "-ɑnbɔɹd",
+      "derived_forms": null,
+      "related_terms": null,
+      "field_provenance": {
+        "ipa": "cmudict-0.7b",
+        "antonyms": "existing-denoised",
+        "synonyms": "cleared",
+        "rhyme_key": "cmudict-0.7b",
+        "related_terms": "cleared"
+      },
+      "example_ko": null,
+      "archived": false,
+      "archived_reason": null,
+      "archived_at": null,
+      "variant_of": null
+    }
+  },
+  {
+    "word": "predate",
+    "why": "노트가 잡아먹다 용법을 배제하지만 상세 뜻에 해당 동사 뜻이 있어 모순을 확인한다.",
+    "source_chunk": "chunk-188.out.json",
+    "input": {
+      "rn": 18874,
+      "pos": "verb",
+      "need": [],
+      "rank": 10500,
+      "word": "predate",
+      "v_level": 9,
+      "meanings": [
+        {
+          "pos": "verb",
+          "meaning": "시간상 ~보다 먼저 존재하다"
+        },
+        {
+          "pos": "verb",
+          "meaning": "문서에 실제보다 이른 날짜를 적다"
+        },
+        {
+          "pos": "verb",
+          "meaning": "(동물을) 잡아먹다"
+        }
+      ],
+      "book_count": 1,
+      "example_en": "These cave paintings predate the pyramids by thousands of years.",
+      "example_ko": null,
+      "meaning_ko": "~보다 앞서다; 날짜를 앞당겨 쓰다",
+      "updated_at": "2026-09-01T05:12:14.42666+00:00",
+      "occurrences": 3,
+      "primary_pos": "verb",
+      "article_count": 1,
+      "korean_learner_note": "'~보다 먼저 있었다'는 뜻이라 목적어를 바로 붙입니다 — predate before(x). 동물이 잡아먹는 것은 prey on 이에요."
+    },
+    "priority": 1,
+    "owner": "learning",
+    "original": {
+      "word": "predate",
+      "meaning_ko": "~보다 앞서다; 날짜를 앞당겨 쓰다",
+      "meanings_ko": [
+        {
+          "pos": "verb",
+          "example": "Wooden tools predate metal ones by many thousands of years.",
+          "meaning": "시간상 ~보다 먼저 존재하다",
+          "v_level": 9,
+          "example_ko": "나무 도구는 금속 도구보다 수천 년 앞서 존재했다."
+        },
+        {
+          "pos": "verb",
+          "example": "He predated the contract to make the deal look older.",
+          "meaning": "문서에 실제보다 이른 날짜를 적다",
+          "v_level": 11,
+          "example_ko": "그는 거래가 더 오래된 것처럼 보이게 하려고 계약서 날짜를 앞당겨 적었다."
+        },
+        {
+          "pos": "verb",
+          "example": "Owls predate mice and other small animals at night.",
+          "meaning": "(동물을) 잡아먹다",
+          "v_level": 10,
+          "example_ko": "올빼미는 밤에 쥐를 비롯한 작은 동물을 잡아먹는다."
+        }
+      ],
+      "pos": "verb",
+      "cefr_level": "C1",
+      "frequency_rank": 10500,
+      "example_en": "These cave paintings predate the pyramids by thousands of years.",
+      "synonyms": [
+        "antedate",
+        "foredate",
+        "raven",
+        "prey",
+        "precede",
+        "forego",
+        "forgo",
+        "antecede"
+      ],
+      "antonyms": [
+        "postdate",
+        "follow"
+      ],
+      "source": "imported",
+      "verified": false,
+      "created_at": "2026-05-17 15:02:34.020945+00",
+      "updated_at": "2026-09-01 05:12:14.42666+00",
+      "ngsl_sfi": null,
+      "list_tags": [],
+      "ipa": "/pɹidˈeɪt/",
+      "collocations": [
+        "predate by centuries",
+        "predate the invention",
+        "predate written history"
+      ],
+      "register": null,
+      "korean_learner_note": "'~보다 먼저 있었다'는 뜻이라 목적어를 바로 붙입니다 — predate before(x). 동물이 잡아먹는 것은 prey on 이에요.",
+      "frequency_sources": {
+        "p5a_backfill": "2026-06-20T00:00:00Z",
+        "freq_external_a": {
+          "lemma_band": "10k",
+          "total_freq": 123,
+          "inflection_count": 4
+        }
+      },
+      "frequency_band": "top10k",
+      "lemma_band": "10k",
+      "inflections": {
+        "forms": [
+          {
+            "form": "predate",
+            "freq": 37
+          },
+          {
+            "form": "predated",
+            "freq": 39
+          },
+          {
+            "form": "predates",
+            "freq": 37
+          },
+          {
+            "form": "predating",
+            "freq": 10
+          }
+        ],
+        "source": "freq_external_a"
+      },
+      "senses": [
+        {
+          "pos": "verb",
+          "examples": [],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "시간상 ~보다 먼저 존재하다",
+          "sense_idx": 0
+        },
+        {
+          "pos": "verb",
+          "examples": [],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "문서에 실제보다 이른 날짜를 적다",
+          "sense_idx": 1
+        },
+        {
+          "pos": "verb",
+          "examples": [],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "(동물을) 잡아먹다",
+          "sense_idx": 2
+        }
+      ],
+      "primary_pos": "verb",
+      "pos_set": [
+        "verb"
+      ],
+      "ipa_uk": null,
+      "ipa_us": null,
+      "cefr_confidence": "0.75",
+      "v_level_rule_v1": 9,
+      "track_levels_rule_v1": {
+        "literary": null,
+        "csat_korean": 10,
+        "conversational": 9,
+        "academic_english": 7,
+        "business_english": 9,
+        "general_proficiency": 8
+      },
+      "domain_levels_rule_v1": {
+        "general": null,
+        "academic": null,
+        "business": null,
+        "literature": null,
+        "news_media": null,
+        "science_tech": null,
+        "entertainment": null,
+        "travel_culture": null
+      },
+      "skill_type": "polysemy",
+      "skill_level_rule_v1": 4,
+      "vrl_calculated_at": "2026-05-23 10:31:49.435901+00",
+      "v_level": 9,
+      "track_levels": {
+        "literary": 4,
+        "csat_korean": 0,
+        "conversational": 1,
+        "academic_english": 4,
+        "business_english": 2,
+        "general_proficiency": 2
+      },
+      "domain_levels": {
+        "general": 1,
+        "academic": 4,
+        "business": 1,
+        "literature": 4,
+        "news_media": 3,
+        "science_tech": 2,
+        "entertainment": 2,
+        "travel_culture": 1
+      },
+      "skill_level": 3,
+      "claude_reasoning": "L9 R8 Step4: C1 plain rare/archaic → V9 격식체/문어",
+      "classified_by": "claude_code_opus_4_7",
+      "claude_classified_at": "2026-05-24 15:11:44.983879+00",
+      "audio_url": null,
+      "audio_url_uk": null,
+      "audio_url_us": null,
+      "image_url": null,
+      "mnemonic_ko": null,
+      "last_quality_audit_at": null,
+      "cefrj_wordlist_band": null,
+      "cefrj_domain_tags": [],
+      "base_word": null,
+      "spelling_variants": [],
+      "derivation_suffix": null,
+      "word_register": "standard",
+      "inflected_forms": [
+        "predated",
+        "predates"
+      ],
+      "homophones": null,
+      "rhyme_key": "-eɪt",
+      "derived_forms": [
+        "predation"
+      ],
+      "related_terms": [
+        "chronologize",
+        "chronologise",
+        "forage",
+        "lie"
+      ],
+      "field_provenance": {
+        "ipa": "cmudict-0.7b",
+        "synonyms": "wordnet-3.1",
+        "derived_forms": "wordnet-3.1",
+        "related_terms": "wordnet-3.1"
+      },
+      "example_ko": null,
+      "archived": false,
+      "archived_reason": null,
+      "archived_at": null,
+      "variant_of": null
+    }
+  },
+  {
+    "word": "semiprofessional",
+    "why": "대표·상세 뜻은 반전문가의로 제시되지만 노트는 생업과 병행하는 반프로 활동을 뜻하므로 전문 지식의 부족과 혼동할 번역인지 확인한다. 대표 예문도 null이다.",
+    "source_chunk": "chunk-195.out.json",
+    "input": {
+      "rn": 19524,
+      "pos": "adjective",
+      "need": [],
+      "rank": null,
+      "word": "semiprofessional",
+      "v_level": 9,
+      "meanings": [
+        {
+          "pos": "adjective",
+          "meaning": "반전문가의"
+        }
+      ],
+      "book_count": 2,
+      "example_en": null,
+      "example_ko": null,
+      "meaning_ko": "반전문가의",
+      "updated_at": "2026-09-06T02:44:07.335107+00:00",
+      "occurrences": 2,
+      "primary_pos": "adjective",
+      "article_count": 0,
+      "korean_learner_note": "운동이나 연주로 돈은 벌되 그것만으로 살지는 않는 단계라, 아마추어와 프로 사이를 뜻한다."
+    },
+    "priority": 1,
+    "owner": "learning",
+    "original": {
+      "word": "semiprofessional",
+      "meaning_ko": "반전문가의",
+      "meanings_ko": [
+        {
+          "pos": "adjective",
+          "meaning": "반전문가의",
+          "v_level": 9
+        }
+      ],
+      "pos": "adjective",
+      "cefr_level": "C2",
+      "frequency_rank": null,
+      "example_en": null,
+      "synonyms": [
+        "semipro"
+      ],
+      "antonyms": null,
+      "source": "derivational-seed",
+      "verified": false,
+      "created_at": "2026-06-03 08:45:44.297753+00",
+      "updated_at": "2026-09-06 02:44:07.335107+00",
+      "ngsl_sfi": null,
+      "list_tags": [],
+      "ipa": "ˌsemiprəˈfeʃənl",
+      "collocations": [
+        "a semiprofessional team",
+        "semiprofessional player",
+        "semiprofessional league"
+      ],
+      "register": null,
+      "korean_learner_note": "운동이나 연주로 돈은 벌되 그것만으로 살지는 않는 단계라, 아마추어와 프로 사이를 뜻한다.",
+      "frequency_sources": {},
+      "frequency_band": null,
+      "lemma_band": null,
+      "inflections": {},
+      "senses": [],
+      "primary_pos": "adjective",
+      "pos_set": [
+        "adjective"
+      ],
+      "ipa_uk": null,
+      "ipa_us": null,
+      "cefr_confidence": "0.55",
+      "v_level_rule_v1": 10,
+      "track_levels_rule_v1": {},
+      "domain_levels_rule_v1": {},
+      "skill_type": null,
+      "skill_level_rule_v1": null,
+      "vrl_calculated_at": "2026-08-22 01:24:00.179+00",
+      "v_level": 9,
+      "track_levels": {},
+      "domain_levels": {},
+      "skill_level": null,
+      "claude_reasoning": null,
+      "classified_by": "claude_code_derivational",
+      "claude_classified_at": null,
+      "audio_url": null,
+      "audio_url_uk": null,
+      "audio_url_us": null,
+      "image_url": null,
+      "mnemonic_ko": null,
+      "last_quality_audit_at": null,
+      "cefrj_wordlist_band": null,
+      "cefrj_domain_tags": [],
+      "base_word": null,
+      "spelling_variants": [],
+      "derivation_suffix": null,
+      "word_register": "standard",
+      "inflected_forms": null,
+      "homophones": null,
+      "rhyme_key": null,
+      "derived_forms": null,
+      "related_terms": [
+        "professional",
+        "pro"
+      ],
+      "field_provenance": {
+        "synonyms": "wordnet-3.1",
+        "derived_forms": "cleared",
+        "related_terms": "wordnet-3.1"
+      },
+      "example_ko": null,
+      "archived": false,
+      "archived_reason": null,
+      "archived_at": null,
+      "variant_of": null
+    }
+  },
+  {
+    "word": "squalour",
+    "why": "대표·상세 뜻은 영국·캐나다식 철자로 제시되지만 노트는 영국에서도 쓰지 않는 철자로 단정하여 상충하는 철자 정보를 확인한다.",
+    "source_chunk": "chunk-195.out.json",
+    "input": {
+      "rn": 19535,
+      "pos": "noun",
+      "need": [],
+      "rank": null,
+      "word": "squalour",
+      "v_level": 8,
+      "meanings": [
+        {
+          "pos": "noun",
+          "meaning": "불결, 누추함 (squalor의 영국·캐나다식 철자)"
+        }
+      ],
+      "book_count": 2,
+      "example_en": "Families lived in squalour behind the market.",
+      "example_ko": null,
+      "meaning_ko": "불결, 누추함 (squalor의 영국·캐나다식 철자)",
+      "updated_at": "2026-09-26T01:41:05.352167+00:00",
+      "occurrences": 2,
+      "primary_pos": "noun",
+      "article_count": 0,
+      "korean_learner_note": "영국에서도 표준 철자는 squalor 입니다. colour 처럼 u 를 넣는 단어가 아닙니다."
+    },
+    "priority": 1,
+    "owner": "learning",
+    "original": {
+      "word": "squalour",
+      "meaning_ko": "불결, 누추함 (squalor의 영국·캐나다식 철자)",
+      "meanings_ko": [
+        {
+          "pos": "noun",
+          "example": "Families lived in squalour behind the market.",
+          "meaning": "불결, 누추함 (squalor의 영국·캐나다식 철자)",
+          "v_level": 8,
+          "example_ko": "여러 가족이 시장 뒤편의 누추한 곳에서 살았다."
+        }
+      ],
+      "pos": "noun",
+      "cefr_level": "C1",
+      "frequency_rank": null,
+      "example_en": "Families lived in squalour behind the market.",
+      "synonyms": [
+        "filth",
+        "wretchedness",
+        "grime"
+      ],
+      "antonyms": null,
+      "source": "ai-generated",
+      "verified": false,
+      "created_at": "2026-08-15 12:05:54.708809+00",
+      "updated_at": "2026-09-26 01:41:05.352167+00",
+      "ngsl_sfi": null,
+      "list_tags": [],
+      "ipa": "ˈskwɒlə",
+      "collocations": [
+        "live in squalour",
+        "grinding squalour",
+        "poverty and squalour"
+      ],
+      "register": null,
+      "korean_learner_note": "영국에서도 표준 철자는 squalor 입니다. colour 처럼 u 를 넣는 단어가 아닙니다.",
+      "frequency_sources": {},
+      "frequency_band": null,
+      "lemma_band": null,
+      "inflections": {},
+      "senses": [],
+      "primary_pos": "noun",
+      "pos_set": [
+        "noun"
+      ],
+      "ipa_uk": null,
+      "ipa_us": null,
+      "cefr_confidence": null,
+      "v_level_rule_v1": 9,
+      "track_levels_rule_v1": {},
+      "domain_levels_rule_v1": {},
+      "skill_type": null,
+      "skill_level_rule_v1": null,
+      "vrl_calculated_at": "2026-08-22 01:24:21.55+00",
+      "v_level": 8,
+      "track_levels": {},
+      "domain_levels": {},
+      "skill_level": null,
+      "claude_reasoning": null,
+      "classified_by": "claude_code_opus_5",
+      "claude_classified_at": "2026-08-15 12:05:54.441+00",
+      "audio_url": null,
+      "audio_url_uk": null,
+      "audio_url_us": null,
+      "image_url": null,
+      "mnemonic_ko": null,
+      "last_quality_audit_at": null,
+      "cefrj_wordlist_band": null,
+      "cefrj_domain_tags": [],
+      "base_word": null,
+      "spelling_variants": [],
+      "derivation_suffix": null,
+      "word_register": "standard",
+      "inflected_forms": null,
+      "homophones": null,
+      "rhyme_key": null,
+      "derived_forms": null,
+      "related_terms": null,
+      "field_provenance": {
+        "basis": "published_book_context",
+        "batch": "w0815-gapword"
+      },
+      "example_ko": null,
+      "archived": false,
+      "archived_reason": null,
+      "archived_at": null,
+      "variant_of": "squalor"
+    }
+  },
+  {
+    "word": "sunspot",
+    "why": "학습 노트가 피부 반점 뜻을 전면 부정하므로 sunspot의 피부 관련 용례 존재를 원전 확인해야 한다.",
+    "source_chunk": "chunk-187.out.json",
+    "input": {
+      "rn": 18742,
+      "pos": "noun",
+      "need": [],
+      "rank": null,
+      "word": "sunspot",
+      "v_level": 8,
+      "meanings": [
+        {
+          "pos": "noun",
+          "meaning": "흑점"
+        }
+      ],
+      "book_count": 0,
+      "example_en": "Sunspot activity rises and falls in an eleven-year cycle.",
+      "example_ko": null,
+      "meaning_ko": "흑점",
+      "updated_at": "2026-09-06T02:44:17.838218+00:00",
+      "occurrences": 18,
+      "primary_pos": "noun",
+      "article_count": 2,
+      "korean_learner_note": "태양 표면의 어두운 점을 뜻하는 천문 용어다. 피부의 검버섯은 age spot 이라 해야 하고 이 말로는 통하지 않는다."
+    },
+    "priority": 1,
+    "owner": "learning",
+    "original": {
+      "word": "sunspot",
+      "meaning_ko": "흑점",
+      "meanings_ko": [
+        {
+          "pos": "noun",
+          "example": "Sunspot activity rises and falls in an eleven-year cycle.",
+          "meaning": "흑점",
+          "example_ko": "흑점 활동은 11년 주기로 늘었다 줄었다 한다."
+        }
+      ],
+      "pos": "noun",
+      "cefr_level": "B2",
+      "frequency_rank": null,
+      "example_en": "Sunspot activity rises and falls in an eleven-year cycle.",
+      "synonyms": [
+        "macula"
+      ],
+      "antonyms": null,
+      "source": "ai-generated",
+      "verified": false,
+      "created_at": "2026-08-25 10:34:56.988564+00",
+      "updated_at": "2026-09-06 02:44:17.838218+00",
+      "ngsl_sfi": null,
+      "list_tags": [],
+      "ipa": "ˈsʌnspɒt",
+      "collocations": [
+        "sunspot activity",
+        "the sunspot cycle",
+        "a large sunspot"
+      ],
+      "register": null,
+      "korean_learner_note": "태양 표면의 어두운 점을 뜻하는 천문 용어다. 피부의 검버섯은 age spot 이라 해야 하고 이 말로는 통하지 않는다.",
+      "frequency_sources": {},
+      "frequency_band": null,
+      "lemma_band": null,
+      "inflections": {},
+      "senses": [],
+      "primary_pos": "noun",
+      "pos_set": [
+        "noun"
+      ],
+      "ipa_uk": null,
+      "ipa_us": null,
+      "cefr_confidence": null,
+      "v_level_rule_v1": null,
+      "track_levels_rule_v1": {},
+      "domain_levels_rule_v1": {},
+      "skill_type": "single_word",
+      "skill_level_rule_v1": null,
+      "vrl_calculated_at": "2026-08-25 10:34:56.988564+00",
+      "v_level": 8,
+      "track_levels": {},
+      "domain_levels": {},
+      "skill_level": 3,
+      "claude_reasoning": null,
+      "classified_by": "claude_code_opus_5",
+      "claude_classified_at": "2026-08-25 10:34:56.988564+00",
+      "audio_url": null,
+      "audio_url_uk": null,
+      "audio_url_us": null,
+      "image_url": null,
+      "mnemonic_ko": null,
+      "last_quality_audit_at": null,
+      "cefrj_wordlist_band": null,
+      "cefrj_domain_tags": [],
+      "base_word": null,
+      "spelling_variants": [],
+      "derivation_suffix": null,
+      "word_register": "standard",
+      "inflected_forms": null,
+      "homophones": null,
+      "rhyme_key": null,
+      "derived_forms": null,
+      "related_terms": null,
+      "field_provenance": {
+        "v_level": "pending-words-drain-20260825",
+        "meaning_ko": "claude-code-20260825"
+      },
+      "example_ko": null,
+      "archived": false,
+      "archived_reason": null,
+      "archived_at": null,
+      "variant_of": null
+    }
+  },
+  {
+    "word": "tanager",
+    "why": "상세뜻의 분류군 범위와 예문의 scarlet tanager 현행 분류가 일치하는지 확인이 필요하다.",
+    "source_chunk": "chunk-062.out.json",
+    "input": {
+      "rn": 6276,
+      "pos": "noun",
+      "need": [
+        "synonyms"
+      ],
+      "rank": 18500,
+      "word": "tanager",
+      "v_level": 11,
+      "meanings": [
+        {
+          "pos": "noun",
+          "meaning": "아메리카 대륙에 사는 화려한 빛깔의 소형 명금류. 풍금조과(Thraupidae)에 속한다."
+        }
+      ],
+      "book_count": 2,
+      "example_en": "A scarlet tanager flashed bright red against the dark green leaves.",
+      "example_ko": null,
+      "meaning_ko": "타나거; 아메리카 대륙에 사는 알록달록한 명금",
+      "updated_at": "2026-09-06T07:04:38.26016+00:00",
+      "occurrences": 4,
+      "primary_pos": "noun",
+      "article_count": 0,
+      "korean_learner_note": "한국 조류 도감에서는 '풍금조'로 옮기기도 한다. 일반인은 거의 모르는 새 이름이라, 영어 글에서는 보통 'a tanager (a tropical American songbird)'처럼 풀어쓴다."
+    },
+    "priority": 1,
+    "owner": "learning",
+    "original": {
+      "word": "tanager",
+      "meaning_ko": "타나거; 아메리카 대륙에 사는 알록달록한 명금",
+      "meanings_ko": [
+        {
+          "pos": "noun",
+          "example": "A scarlet tanager flashed bright red against the dark green leaves.",
+          "meaning": "아메리카 대륙에 사는 화려한 빛깔의 소형 명금류. 풍금조과(Thraupidae)에 속한다.",
+          "example_ko": "주홍 타나거 한 마리가 짙은 초록 잎사귀를 배경으로 새빨갛게 번뜩였다."
+        }
+      ],
+      "pos": "noun",
+      "cefr_level": "C2",
+      "frequency_rank": 18500,
+      "example_en": "A scarlet tanager flashed bright red against the dark green leaves.",
+      "synonyms": [],
+      "antonyms": [],
+      "source": "imported",
+      "verified": false,
+      "created_at": "2026-05-17 15:02:35.142284+00",
+      "updated_at": "2026-09-06 07:04:38.26016+00",
+      "ngsl_sfi": null,
+      "list_tags": [],
+      "ipa": "/ˈtænədʒər/",
+      "collocations": [
+        "a scarlet tanager",
+        "a summer tanager",
+        "western tanagers"
+      ],
+      "register": null,
+      "korean_learner_note": "한국 조류 도감에서는 '풍금조'로 옮기기도 한다. 일반인은 거의 모르는 새 이름이라, 영어 글에서는 보통 'a tanager (a tropical American songbird)'처럼 풀어쓴다.",
+      "frequency_sources": {
+        "p5a_backfill": "2026-06-20T00:00:00Z",
+        "freq_external_a": {
+          "lemma_band": "18k",
+          "total_freq": 8,
+          "inflection_count": 2
+        }
+      },
+      "frequency_band": "top20k",
+      "lemma_band": "18k",
+      "inflections": {
+        "forms": [
+          {
+            "form": "tanager",
+            "freq": 4
+          },
+          {
+            "form": "tanagers",
+            "freq": 4
+          }
+        ],
+        "source": "freq_external_a"
+      },
+      "senses": [
+        {
+          "pos": "noun",
+          "examples": [],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "아메리카 대륙에 사는 화려한 빛깔의 소형 명금류. 풍금조과(Thraupidae)에 속한다.",
+          "sense_idx": 0
+        }
+      ],
+      "primary_pos": "noun",
+      "pos_set": [
+        "noun"
+      ],
+      "ipa_uk": null,
+      "ipa_us": null,
+      "cefr_confidence": "0.75",
+      "v_level_rule_v1": 10,
+      "track_levels_rule_v1": {
+        "literary": null,
+        "csat_korean": 10,
+        "conversational": 10,
+        "academic_english": 9,
+        "business_english": 10,
+        "general_proficiency": 9
+      },
+      "domain_levels_rule_v1": {
+        "general": null,
+        "academic": null,
+        "business": null,
+        "literature": null,
+        "news_media": null,
+        "science_tech": null,
+        "entertainment": null,
+        "travel_culture": null
+      },
+      "skill_type": "single_word",
+      "skill_level_rule_v1": 5,
+      "vrl_calculated_at": "2026-05-23 10:31:49.435901+00",
+      "v_level": 11,
+      "track_levels": {
+        "literary": 4,
+        "csat_korean": 0,
+        "conversational": 1,
+        "academic_english": 3,
+        "business_english": 1,
+        "general_proficiency": 1
+      },
+      "domain_levels": {
+        "general": 1,
+        "academic": 3,
+        "business": 1,
+        "literature": 5,
+        "news_media": 2,
+        "science_tech": 2,
+        "entertainment": 1,
+        "travel_culture": 1
+      },
+      "skill_level": 3,
+      "claude_reasoning": "L10 R9: archaic/jargon (rank>15000 or null, no tags) → V11 한국 사용 거의 X",
+      "classified_by": "claude_code_opus_4_7",
+      "claude_classified_at": "2026-05-24 15:24:27.016271+00",
+      "audio_url": null,
+      "audio_url_uk": null,
+      "audio_url_us": null,
+      "image_url": null,
+      "mnemonic_ko": null,
+      "last_quality_audit_at": null,
+      "cefrj_wordlist_band": null,
+      "cefrj_domain_tags": [],
+      "base_word": null,
+      "spelling_variants": [],
+      "derivation_suffix": null,
+      "word_register": "modern_advanced",
+      "inflected_forms": [
+        "tanagers"
+      ],
+      "homophones": null,
+      "rhyme_key": "-ænədʒə(ɹ)",
+      "derived_forms": null,
+      "related_terms": [
+        "oscine",
+        "oscine bird",
+        "scarlet tanager",
+        "piranga olivacea",
+        "redbird",
+        "firebird",
+        "western tanager",
+        "piranga ludoviciana",
+        "summer tanager",
+        "summer redbird"
+      ],
+      "field_provenance": {
+        "ipa": "kaikki-unverified",
+        "related_terms": "wordnet-3.1"
+      },
+      "example_ko": null,
+      "archived": false,
+      "archived_reason": null,
+      "archived_at": null,
+      "variant_of": null
+    }
+  }
+]

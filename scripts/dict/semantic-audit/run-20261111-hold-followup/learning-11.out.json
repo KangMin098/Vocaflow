@@ -1,0 +1,177 @@
+[
+  {
+    "word": "amperage",
+    "verdict": "hold",
+    "why": "불가산이라고 하면서 예문에는 a high amperage가 있다. 다른 전류값의 가산성과 기술 용례를 확인해야 한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "avoirdupois",
+    "verdict": "hold",
+    "why": "제시 발음은 z로 끝나는데 s가 묵음에 가깝다고 설명한다. 영어와 프랑스어 발음을 구분해 확인해야 한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "boarhound",
+    "verdict": "hold",
+    "why": "boarhound 전체와 bore가 동음이라는 듯한 노트는 앞부분 boar만 비교해야 하는지 확인이 필요하다. 개를 뜻하는 핵심 어의는 정상이다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "cadenza",
+    "verdict": "hold",
+    "why": "협주곡의 무반주 부분만이라는 제한이 다른 장르·반주가 있는 카덴차를 배제할 수 있다. 음악 원전 확인을 남긴다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "cheerfuller",
+    "verdict": "hold",
+    "why": "cheerful을 세 음절로 취급한 노트는 실제 음절 수와 대조해야 한다. 고어 비교급 표제 자체는 자동 정규화하지 않는다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "cygnet",
+    "verdict": "hold",
+    "why": "g가 묵음이라면서 signet과 같다고 한 노트가 의심된다. 두 단어의 표준 자음 발음을 확인해야 한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "enviers",
+    "verdict": "hold",
+    "why": "영어가 이런 -er 명사를 잘 만들지 않는다는 일반화는 파생 생산성과 단어 빈도를 구분해야 한다. 실제 복수형은 보존한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "exclusionary",
+    "verdict": "hold",
+    "why": "법률의 exclusionary rule 같은 중립적 기술 용례도 부정 평가로만 봐야 하는지 확인해야 한다. 현재 클럽 예문은 비판적이다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "fishbone",
+    "verdict": "hold",
+    "why": "도표가 뼈와 무관하다는 노트는 물고기 뼈 모양에서 온 도표 명칭과 대조해야 한다. 품질관리 원전 확인을 남긴다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "gilder",
+    "verdict": "hold",
+    "why": "guilder와 발음이 다르다는 노트는 두 표준 발음의 동음 관계 확인이 필요하다. 금박 장인과 화폐 뜻은 구별한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "hybridity",
+    "verdict": "hold",
+    "why": "생물학에서는 hybridization만 쓴다는 노트는 잡종 상태와 교잡 과정의 의미 차이를 놓칠 수 있다. 생물학 어의를 확인해야 한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "lanthorn",
+    "verdict": "hold",
+    "why": "horn과 무관하다는 어원 단정은 뿔 창 재료가 관여한 역사적 철자 설명과 대조해야 한다. 옛 표제어는 보존한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "matchstick",
+    "verdict": "hold",
+    "why": "다 쓴 나무 막대에만 쓰인다는 제한은 미사용 성냥 막대 용례와 대조해야 한다. 모형 재료 예문은 정상이다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "owlet",
+    "verdict": "hold",
+    "why": "다른 종이 아니라고 한 노트는 작은 올빼미류 종 이름에도 쓰이는지 확인이 필요하다. 새끼 뜻은 정상이다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "pumpkinhead",
+    "verdict": "hold",
+    "why": "Baum에서 나온 일반 사전어 아닌 말이라는 설명은 속어의 최초 용례 확인이 필요하다. 작중 머리와 모욕적 뜻을 보존한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "sauterne",
+    "verdict": "hold",
+    "why": "프랑스 Sauternes와 미국 sauterne의 산지·당도 및 변이 표기 관계를 아직 확정하지 못했다. 정상 역사적 변이를 삭제하지 않는다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "stupidness",
+    "verdict": "hold",
+    "why": "비표준이라 시험에서 감점된다는 노트는 채점 근거가 없다. 사전 등재 여부와 빈도 권고를 구분해 확인해야 한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "tautological",
+    "verdict": "hold",
+    "why": "논리학의 중립적 항진 의미까지 군더더기 비판으로 한정하는지 확인해야 한다. 현재 free gift 예문은 언어적 중복이다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "unstated",
+    "verdict": "hold",
+    "why": "말로 하지 않은 것과 문서에 명시하지 않은 것을 배타적으로 나눈 노트는 진술 범위를 확인해야 한다. 현재 전제 예문은 정상이다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "which",
+    "verdict": "hold",
+    "why": "한정사 Which person 등 선택 질문과 관계사 who·which 규칙을 섞었다. 상세 child 관계절의 역사적 용법도 확인해야 한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "annatto",
+    "verdict": "hold",
+    "why": "향신료가 아니라 착색료라고만 분류한 노트는 씨의 요리 용법과 대조해야 한다. 색소·나무·씨라는 상세 어의는 보존한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "anti-gay",
+    "verdict": "hold",
+    "why": "anti-LGBTQ·homophobic을 중립적인 대체어라고 한 노트는 대상 범위와 평가를 구분하지 못한다. 용어 원전 확인 없이 동의 표현을 새 지정하지 않는다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "arthritic",
+    "verdict": "hold",
+    "why": "arthritis와 arthritic의 강세가 이동한다는 노트는 두 발음의 강세 위치를 확인해야 한다. 관절염 뜻 자체는 정상이다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "baggily",
+    "verdict": "hold",
+    "why": "옷 모양에만 쓴다는 노트는 늘어진 피부 등 다른 대상 수식을 배제할 수 있다. 실제 부사 용례 확인이 필요하다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "becalfed",
+    "verdict": "hold",
+    "why": "사전에 없는 작중 조어라는 단정을 원작·역사 사전으로 확인하지 못했다. 희귀 형태를 추정 삭제하거나 다른 단어로 교체하지 않는다.",
+    "changes": [],
+    "sources": []
+  }
+]

@@ -1,0 +1,238 @@
+[
+  {
+    "word": "sedan",
+    "verdict": "hold",
+    "why": "세단의 운전석과 뒷좌석이 분리된다는 구조 설명이 의심된다. 차체의 구획과 객실 분리를 혼동했는지 자동차 정의 원전 확인이 필요하다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "immodesty",
+    "verdict": "fix",
+    "why": "immodesty를 단순 경솔·무례로만 설명해 겸손의 결여와 정숙하지 못함이라는 핵심 뜻을 놓쳤다. 대표·상세 풀이를 구체화한다.",
+    "sources": [
+      "https://www.merriam-webster.com/dictionary/immodesty"
+    ],
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "path": [],
+        "from": "경솔, 무례",
+        "to": "겸손하지 못함, 자만; 정숙하지 못함"
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "meaning"
+        ],
+        "from": "경솔, 무례",
+        "to": "겸손하지 못함, 자만; 정숙하지 못함"
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "example_ko"
+        ],
+        "from": "파티에서 보인 그의 경솔한 언행에 친구들조차 고개를 돌렸다.",
+        "to": "파티에서 보인 그의 겸손하지 못한 태도에 친구들조차 고개를 돌렸다."
+      }
+    ]
+  },
+  {
+    "word": "selfishly",
+    "verdict": "hold",
+    "why": "대표 예문에는 selfishly가 없고 egotistically만 있다. 결손 예문을 새로 쓰는 성격이 있어 이번 확정 교정 대신 보류한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "chaffing",
+    "verdict": "hold",
+    "why": "chafing의 피부 쓸림이 섞인 의심이 강하나 단일 어의 제거·분리 없이 어떤 기존 text leaf를 바꿀지 추가 설계가 필요하다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "goodnight",
+    "verdict": "hold",
+    "why": "한 단어·두 단어 표기와 품사 배타 규칙의 사전 차이를 확인해야 한다. 인사 의미 자체와 waved goodnight는 보존한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "massively",
+    "verdict": "hold",
+    "why": "현 예문은 매출 증가인데 노트는 장식 예문을 비평한다. 실제 본문과 무관한 편집 흔적으로 후속 교정을 남긴다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "protestant",
+    "verdict": "hold",
+    "why": "종교 명칭의 대문자가 top·상세·sense 예문에 반복 누락되었다. 거울 전부를 함께 고칠 후보로 보류한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "chaffinch",
+    "verdict": "hold",
+    "why": "되새라는 한국어 이름이 brambling과 혼동될 수 있다. 종명 Fringilla coelebs와 한국어 표준명을 일차 조류 자료로 확인해야 한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "firma",
+    "verdict": "hold",
+    "why": "회사·상호 뜻과 terra firma의 라틴 형용사 형태가 혼합되어 있다. 독립 영어 표제인지 확인하기 전 원문이나 뜻을 재구성하지 않는다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "helter",
+    "verdict": "hold",
+    "why": "드문 단독 부사 helter가 실제 등재되는지 확인하지 못했다. helter-skelter만 익숙하다는 이유로 기존 용례를 자동 제거하지 않는다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "trop",
+    "verdict": "hold",
+    "why": "프랑스어 trop·이탈리아어 troppo·non trop 예문이 혼합된 의심이 있다. 원래 표제의 언어·인용 용례를 확인해야 한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "airless",
+    "verdict": "hold",
+    "why": "진공의 정상 상세 뜻을 노트가 배제한다. 일상 방의 뜻에 한정한 설명을 전체 뜻으로 오해하지 않도록 후속 교정이 필요하다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "colonization",
+    "verdict": "hold",
+    "why": "신대륙 식민화의 시작 연대를 16세기로 단정한다. 지역과 식민화의 정의에 따른 역사적 범위를 확인해야 한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "distinctively",
+    "verdict": "hold",
+    "why": "distinctly와 한 글자만 다르다는 철자 안내는 부정확하다. 핵심 뜻과 예문은 정상이라 별도 철자 설명 보정으로 남긴다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "mullion",
+    "verdict": "no_change",
+    "why": "의심했던 형용사 뜻은 (mullioned)라고 파생형을 명시한다. 명사 mullion의 정의·품사는 정상이므로 파생 설명을 임의로 삭제하지 않는다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "retaken",
+    "verdict": "hold",
+    "why": "사진을 다시 찍는 예문을 다시 잡힌으로만 번역해 범위가 좁다. retake의 사진·시험·탈환 용법을 사전에서 확인해야 한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "whinny",
+    "verdict": "hold",
+    "why": "neigh보다 반드시 낮고 부드럽다는 정도 비교는 원전 확인이 필요하다. 말 울음이라는 핵심 뜻은 정상이다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "procurator",
+    "verdict": "hold",
+    "why": "빌라도는 prefect라는 비문과 procurator라는 전통 호칭의 관계를 확인해야 한다. 역사적 호칭을 자동 오답으로 처리하지 않는다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "acclivity",
+    "verdict": "no_change",
+    "why": "형용사 항목이 acclivitous라는 별도 파생형 이름을 명시한다. 명사 acclivity의 뜻은 정상이며 명시된 파생 설명 자체를 오류로 판정하지 않는다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "corsair",
+    "verdict": "hold",
+    "why": "사략 면허가 필수라는 노트가 해적이라는 상세 뜻과 충돌한다. 지역·시대에 따른 해적·사략선 범위 확인을 남긴다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "hatband",
+    "verdict": "hold",
+    "why": "모자 챙 둘레인지 몸통 밑둘레인지 위치 설명이 의심된다. 모자 구성 명칭의 공식 정의를 확인한 뒤 고쳐야 한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "humourous",
+    "verdict": "hold",
+    "why": "역사적 변이와 현대 표준 철자 humorous를 구분해야 한다. 변이형 존재를 확인하지 않고 오기라고 단정하지 않는다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "impermeable",
+    "verdict": "fix",
+    "why": "모든 콘크리트가 물을 통과시키지 않는다는 예문은 투수성을 가진 콘크리트를 배제한다. 재료 일반화 대신 막의 특성을 나타내는 자체 예문으로 교정하고 전치사·의복 용법을 배타적으로 금지한 노트도 완화한다.",
+    "sources": [
+      "https://www.concrete.org/frequentlyaskedquestions/faqid/661.aspx",
+      "https://www.merriam-webster.com/dictionary/impermeable"
+    ],
+    "changes": [
+      {
+        "column": "example_en",
+        "path": [],
+        "from": "Concrete is impermeable to water.",
+        "to": "The membrane is impermeable to water."
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "example"
+        ],
+        "from": "Concrete is impermeable to water.",
+        "to": "The membrane is impermeable to water."
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "example_ko"
+        ],
+        "from": "콘크리트는 물이 스며들지 않는다.",
+        "to": "그 막은 물을 통과시키지 않는다."
+      },
+      {
+        "column": "korean_learner_note",
+        "path": [],
+        "from": "전치사 to 가 고정이라 for 나 by 를 쓰면 틀리고, 옷의 방수는 이 낱말이 아니라 waterproof 로 말한다.",
+        "to": "impermeable to water처럼 전치사 to와 자주 함께 쓴다. 재료가 물이나 기체를 통과시키지 않는 성질을 나타낸다."
+      }
+    ]
+  },
+  {
+    "word": "pliancy",
+    "verdict": "hold",
+    "why": "물리적 유연성을 노트가 배제한다. 재료·몸의 유연함과 성격 순응성의 사전 범위를 확인해야 한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "residual",
+    "verdict": "hold",
+    "why": "상세에는 명사 잔여물·잔차가 있는데 노트는 형용사만이라고 한다. 정상 명사 용법을 포함하는 후속 노트 교정이 필요하다.",
+    "changes": [],
+    "sources": []
+  }
+]

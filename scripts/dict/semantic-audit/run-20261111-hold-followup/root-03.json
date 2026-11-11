@@ -1,0 +1,191 @@
+[
+  {
+    "word": "wherewith",
+    "why": "대표 품사를 pronoun으로 분류했으나 예문의 with which에 해당하는 연결 용법과 맞는지 불명확하다. 옛 의문사·관계부사 품사를 구별해야 한다.",
+    "source_chunk": "chunk-001.out.json",
+    "input": {
+      "rn": 134,
+      "pos": "pronoun",
+      "need": [
+        "collocations",
+        "synonyms"
+      ],
+      "rank": 23500,
+      "word": "wherewith",
+      "v_level": 11,
+      "meanings": [
+        {
+          "pos": "pronoun",
+          "meaning": "그것으로써, 그것을 수단으로 하여 (고어·문어)"
+        },
+        {
+          "pos": "adverb",
+          "meaning": "무엇으로(고어 의문사)"
+        }
+      ],
+      "book_count": 60,
+      "example_en": "He lacked the means wherewith to support his family.",
+      "example_ko": null,
+      "meaning_ko": "그것으로써, 그것을 가지고",
+      "updated_at": "2026-08-30T01:16:27.08295+00:00",
+      "occurrences": 64,
+      "primary_pos": "pronoun",
+      "article_count": 0,
+      "korean_learner_note": "현대 영어에서는 거의 쓰이지 않는 고풍스러운 표현; with which로 바꿔 학습"
+    },
+    "priority": 1,
+    "owner": "root",
+    "original": {
+      "word": "wherewith",
+      "meaning_ko": "그것으로써, 그것을 가지고",
+      "meanings_ko": [
+        {
+          "pos": "pronoun",
+          "example": "They had no tools wherewith to mend the broken gate.",
+          "meaning": "그것으로써, 그것을 수단으로 하여 (고어·문어)",
+          "v_level": 11,
+          "example_ko": "그들에게는 부서진 문을 고칠 만한 연장이 없었다."
+        },
+        {
+          "pos": "adverb",
+          "example": "Wherewith shall we repay such great kindness?",
+          "meaning": "무엇으로(고어 의문사)",
+          "v_level": 11,
+          "example_ko": "우리가 무엇으로 그런 큰 은혜를 갚겠는가?"
+        }
+      ],
+      "pos": "pronoun",
+      "cefr_level": "C2",
+      "frequency_rank": 23500,
+      "example_en": "He lacked the means wherewith to support his family.",
+      "synonyms": null,
+      "antonyms": [],
+      "source": "imported",
+      "verified": false,
+      "created_at": "2026-05-17 15:02:35.927186+00",
+      "updated_at": "2026-08-30 01:16:27.08295+00",
+      "ngsl_sfi": null,
+      "list_tags": [],
+      "ipa": "/ˌwɛərˈwɪð/",
+      "collocations": [],
+      "register": null,
+      "korean_learner_note": "현대 영어에서는 거의 쓰이지 않는 고풍스러운 표현; with which로 바꿔 학습",
+      "frequency_sources": {
+        "p5a_backfill": "2026-06-20T00:00:00Z",
+        "freq_external_a": {
+          "lemma_band": "23k",
+          "total_freq": 3,
+          "inflection_count": 1
+        }
+      },
+      "frequency_band": "top25k",
+      "lemma_band": "23k",
+      "inflections": {
+        "forms": [
+          {
+            "form": "wherewith",
+            "freq": 3
+          }
+        ],
+        "source": "freq_external_a"
+      },
+      "senses": [
+        {
+          "pos": "pronoun",
+          "examples": [],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "그것으로써, 그것을 수단으로 하여 (고어·문어)",
+          "sense_idx": 0
+        },
+        {
+          "pos": "adverb",
+          "examples": [],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "무엇으로(고어 의문사)",
+          "sense_idx": 1
+        }
+      ],
+      "primary_pos": "pronoun",
+      "pos_set": [
+        "adverb",
+        "pronoun"
+      ],
+      "ipa_uk": null,
+      "ipa_us": null,
+      "cefr_confidence": "0.75",
+      "v_level_rule_v1": 11,
+      "track_levels_rule_v1": {
+        "literary": null,
+        "csat_korean": 10,
+        "conversational": 10,
+        "academic_english": 9,
+        "business_english": 10,
+        "general_proficiency": 9
+      },
+      "domain_levels_rule_v1": {
+        "general": null,
+        "academic": null,
+        "business": null,
+        "literature": null,
+        "news_media": null,
+        "science_tech": null,
+        "entertainment": null,
+        "travel_culture": null
+      },
+      "skill_type": "single_word",
+      "skill_level_rule_v1": 5,
+      "vrl_calculated_at": "2026-05-23 10:31:49.435901+00",
+      "v_level": 11,
+      "track_levels": {
+        "literary": 4,
+        "csat_korean": 0,
+        "conversational": 1,
+        "academic_english": 3,
+        "business_english": 1,
+        "general_proficiency": 1
+      },
+      "domain_levels": {
+        "general": 1,
+        "academic": 3,
+        "business": 1,
+        "literature": 5,
+        "news_media": 2,
+        "science_tech": 2,
+        "entertainment": 1,
+        "travel_culture": 1
+      },
+      "skill_level": 3,
+      "claude_reasoning": "L11 R10: pure archaic C2 (rank>15000/null, no tags) → V11 한국 사용 거의 X (lexical fossil)",
+      "classified_by": "claude_code_opus_4_7",
+      "claude_classified_at": "2026-05-24 15:27:37.145329+00",
+      "audio_url": null,
+      "audio_url_uk": null,
+      "audio_url_us": null,
+      "image_url": null,
+      "mnemonic_ko": null,
+      "last_quality_audit_at": null,
+      "cefrj_wordlist_band": null,
+      "cefrj_domain_tags": [],
+      "base_word": null,
+      "spelling_variants": [],
+      "derivation_suffix": null,
+      "word_register": "modern_advanced",
+      "inflected_forms": null,
+      "homophones": null,
+      "rhyme_key": "-ɪð",
+      "derived_forms": null,
+      "related_terms": null,
+      "field_provenance": {
+        "ipa": "kaikki-unverified",
+        "synonyms": "cleared"
+      },
+      "example_ko": null,
+      "archived": false,
+      "archived_reason": null,
+      "archived_at": null,
+      "variant_of": null
+    }
+  }
+]

@@ -1,0 +1,195 @@
+[
+  {
+    "word": "trefoil",
+    "verdict": "hold",
+    "why": "클로버과라는 분류가 공식 식물 과명인지 확인해야 한다. 토끼풀·건축 무늬의 정상 다의어는 유지한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "arboreal",
+    "verdict": "hold",
+    "why": "상세 나무의·나무가 우거진 뜻과 동물 서식에만 쓴다는 노트가 충돌한다. 공식 사전의 수목 관련 어의 확인이 필요하다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "freestone",
+    "verdict": "hold",
+    "why": "석재가 어느 방향으로든 가공되는지 결을 따라 가공되는지 대표·상세 풀이가 다르다. 채석·석재 정의를 확인 전 보류한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "invalidism",
+    "verdict": "fix",
+    "why": "상태 명사 invalidism을 사람인 만성 질환자로 옮긴 부분이 Merriam-Webster의 만성 병약 상태 정의와 다르다. 예문에 맞게 상태로 통일하고 사람을 가리키는 뜻을 제거한다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "path": [],
+        "from": "만성 질환자, 환자 신세",
+        "to": "만성적인 병약 상태, 환자 신세"
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "meaning"
+        ],
+        "from": "만성 질환자, 환자 신세",
+        "to": "만성적인 병약 상태, 환자 신세"
+      }
+    ],
+    "sources": [
+      "https://www.merriam-webster.com/dictionary/invalidism"
+    ]
+  },
+  {
+    "word": "personable",
+    "verdict": "hold",
+    "why": "외모·성격이라는 상세 정의와 외모를 배제하는 노트가 다르다. 호감 가는 외모 어의가 현재도 인정되는지 확인이 남는다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "replication",
+    "verdict": "hold",
+    "why": "실험 재현을 복제라고 설명한 예문은 넓은 뜻에서 가능하지만 학술 한국어 대응이 불명확하다. 단순 취향 교정을 하지 않고 보류한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "southwesterly",
+    "verdict": "hold",
+    "why": "top 뜻은 남서쪽의도 포함하는데 노트는 바람 방향으로만 한정한다. 지역·진행 방향 어의를 원전 확인해야 한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "brainsick",
+    "verdict": "hold",
+    "why": "거의 안 쓰임과 현대 영어에 없음은 다른 주장이고 -sick의 범위도 과도하게 좁다. 고어의 현재 등재 여부 확인을 보류한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "distiller",
+    "verdict": "hold",
+    "why": "사람·기계라는 뜻에 건물처럼 번역한 증류소 예문이 혼입됐다. 실제 영문 distiller의 업체 용법도 가능하므로 자동 교정하지 않는다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "iambic",
+    "verdict": "hold",
+    "why": "단모음·장모음 교차는 약강 음절 강세와 같지 않다. 고전 정량 운율까지 보존할 정확한 정의를 문학 원전으로 확인해야 한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "mummer",
+    "verdict": "no_change",
+    "why": "문제 두 행은 (mum/mumm), (mummery)라고 파생형을 명시하고 예문도 각각 mummed와 mummery를 쓴다. 파생형 설명을 표시한 구조라 독립 표제어 혼입으로 삭제하지 않는다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "putrefy",
+    "verdict": "hold",
+    "why": "공기·돈을 주어로 고기·도덕을 썩게 한다는 타동사 상세 예문과 자동사 한정 노트가 충돌한다. 공식 문형 확인 전 보류한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "tierce",
+    "verdict": "hold",
+    "why": "펜싱 제3자세 예문을 3분의1이라는 수량 뜻으로 설명한 정의는 부적합해 보인다. 음악·검술 전문 뜻의 사전 확인이 필요하다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "als",
+    "verdict": "hold",
+    "why": "근위축성 측삭경화증 약어가 예문에서 Als로 표기된다. 의학 기관의 공식 약어 확인 뒤 두 예문 경로를 최소 교정할 후보이다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "calabash",
+    "verdict": "hold",
+    "why": "나무 열매와 덩굴성 호리병박의 한국어 이름이 혼합될 수 있다. 일반 calabash가 포함하는 여러 식물을 원전 대조해야 한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "chromo",
+    "verdict": "hold",
+    "why": "cheap chromo는 결과물 인쇄화의 가산 명사로 보인다. 인쇄 과정과 결과물의 정확한 어의를 공식 사전으로 확인 전 보류한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "cossack",
+    "verdict": "hold",
+    "why": "집단명 대문자 노트와 소문자 예문이 충돌한다. 역사 집단명의 공식 표기 확인 후 표제어 정규화는 보존하고 예문만 고칠 수 있다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "floss",
+    "verdict": "no_change",
+    "why": "상세 형용사 행은 뜻과 senses.pos에서 flossy라고 명시한다. 파생형의 설명을 담은 현재 구조여서 floss 자체의 형용사로 오인하여 삭제하지 않는다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "manhunt",
+    "verdict": "hold",
+    "why": "실종자 뜻을 상세 정의에 싣고 노트는 도주범만 허용한다. 수색 대상의 공식 사전 범위 확인을 보류한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "quatrain",
+    "verdict": "hold",
+    "why": "시·연을 모두 포함한 상세 뜻과 시 전체 네 행을 배제한 노트가 충돌한다. poem·stanza의 사전 정의를 확인하기 전 보류한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "samite",
+    "verdict": "hold",
+    "why": "금사 장식 예문은 정상이나 금실이 직물의 필수 성분인지 별개이다. 역사 직물의 정의를 확인 전 보류한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "singlestick",
+    "verdict": "hold",
+    "why": "senses.sense_en이 한손 목검과 경기를 모두 정의하므로 도구 뜻을 배제한 노트가 지나치다. 역사 검술 도구 어의의 직접 확인이 남는다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "towhead",
+    "verdict": "no_change",
+    "why": "형용사 뜻에 (towheaded)가 명시되고 예문도 towheaded brothers를 사용한다. 파생 형용사를 설명하는 행임이 드러나므로 삭제·품사 교정을 하지 않는다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "amaranthine",
+    "verdict": "hold",
+    "why": "자줏빛·식물의 정상 상세 뜻과 색을 배제한 노트가 충돌한다. 다의어의 공식 등재 검증을 보류한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "cancan",
+    "verdict": "hold",
+    "why": "대표 예문은 a rousing cancan인데 노트는 늘 the라고 한다. 춤 명사의 가산 용법을 직접 확인한 뒤 노트만 조정할 후보이다.",
+    "changes": [],
+    "sources": []
+  }
+]

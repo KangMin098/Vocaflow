@@ -1,0 +1,177 @@
+[
+  {
+    "word": "unplaced",
+    "verdict": "hold",
+    "why": "경주 입상하지 못한 뜻은 정상이지만 일반적인 미배치 의미를 노트가 배제한다. 문맥 한정 권고인지 전체 뜻 부정인지 확인해야 한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "activator",
+    "verdict": "hold",
+    "why": "작동 장치라는 뜻을 제시하면서 기기 스위치에는 쓰지 않는다고 한다. 화학·기계 분야 범위 확인이 필요하다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "alga",
+    "verdict": "hold",
+    "why": "조류 한 개체 전체가 현미경으로만 보인다는 크기 일반화는 대형 조류 원전 대조가 필요하다. 조류 개체 의미 자체는 유지한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "anti-social",
+    "verdict": "hold",
+    "why": "비사교적인 상세 뜻을 노트가 금지한다. 반사회적·비사교적 두 어의의 인정 범위를 확인해야 한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "asexuality",
+    "verdict": "hold",
+    "why": "성적 끌림의 부재와 무관심은 같지 않을 수 있다. 성적 지향의 공식 정의로 범위를 확인하기 전 임의 정의하지 않는다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "biograph",
+    "verdict": "hold",
+    "why": "전기 영화와 초기 영사 장치를 하나로 혼합했다. 역사적 장치·회사명·영화 용법의 원전 확인이 필요하다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "brussels",
+    "verdict": "hold",
+    "why": "방울양배추를 항상 복수라고 단정한다. 단수 Brussels sprout와 대문자 변이의 사전 근거를 확인해야 한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "chlorinity",
+    "verdict": "hold",
+    "why": "염소만 잰다는 정의가 다른 할로겐 환산을 누락했을 수 있다. 해양학의 정밀 정의를 원전에서 확인해야 한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "compressible",
+    "verdict": "hold",
+    "why": "물은 전혀 압축되지 않는다는 단정과 근사적 비압축성 구분이 필요하다. 기술 문맥 근사를 자동 오류로 단정하지 않는다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "corkwood",
+    "verdict": "hold",
+    "why": "숲 뜻이 실제 가능한지 나무·목재 뜻과 구분해 확인해야 한다. wood의 일반 숲 뜻만으로 새 어의를 추론하지 않는다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "deanthropomorphization",
+    "verdict": "hold",
+    "why": "탈인격화가 탈의인화와 혼동될 수 있다. 철학 용어의 한국어 대응과 임상 용어를 확인해야 한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "eightfold",
+    "verdict": "hold",
+    "why": "부사 예문과 형용사 표기가 다르나 대표 품사는 개별 예문을 모두 포괄하지 않을 수 있다. 품사 계약을 확인해야 한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "escallop",
+    "verdict": "hold",
+    "why": "송아지고기 조각이라는 예문 뜻이 상세 어의에 없다. escalope와의 변이·요리 어의 원전 확인을 남긴다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "fishtail",
+    "verdict": "hold",
+    "why": "타동사 예문을 수록하면서 목적어를 금지한 노트가 충돌한다. 미끄러지게 하다의 사전 범위를 확인해야 한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "forensics",
+    "verdict": "hold",
+    "why": "명사 수식어 forensics experts와 형용사 forensic의 선택은 단순 품사 오류로 단정할 수 없다. 실제 용례를 확인해야 한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "frowst",
+    "verdict": "hold",
+    "why": "콧가람이라는 한역이 불명확하다. 원래 답답한 공기·후텁지근함이라는 사전 정의와 한국어 표준어를 확인해야 한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "grayling",
+    "verdict": "hold",
+    "why": "곤들매기와 사루기를 같은 물고기로 병기한 의심이 있다. 연어과의 서로 다른 분류군 및 한국어 종명을 확인해야 한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "handgrip",
+    "verdict": "hold",
+    "why": "악수라는 뜻과 악수는 아니라는 노트가 충돌한다. 손잡기·쥐는 힘·손잡이 어의의 원전 대조가 필요하다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "hypothyroidism",
+    "verdict": "hold",
+    "why": "hypo와 hyper는 한 글자 차이가 아니어서 철자 설명이 틀렸다. 질병 뜻·예문 자체는 유지하고 접두사 안내 보정을 남긴다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "intracellular",
+    "verdict": "hold",
+    "why": "intra와 inter의 철자 차이를 한 글자로 셌다. 세포 내·사이 개념은 정상이고 철자 비교 문구의 후속 교정이 필요하다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "june",
+    "verdict": "hold",
+    "why": "달 이름 june의 예문 소문자가 노트의 June 안내와 충돌한다. 뜻·전치사는 정상이며 표기만 교정할 후보이다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "ligneous",
+    "verdict": "hold",
+    "why": "나무로 된 상세 뜻을 노트가 배제한다. 재료와 목질화 상태의 두 어의가 인정되는지 원전 확인을 남긴다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "longhair",
+    "verdict": "hold",
+    "why": "가산 명사로 긴 털 고양이를 지칭하는 예문과 형용사처럼 쓴다는 노트가 다르다. 동물·인물 명사 뜻을 분명히 하는 교정이 필요하다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "medicaid",
+    "verdict": "hold",
+    "why": "Medicaid 예문의 대문자와 Medicare의 65세 미만 자격 범위가 모두 확인 대상이다. 제도 자격을 연령만으로 새 단정하지 않는다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "mid-range",
+    "verdict": "hold",
+    "why": "가격·성능만 허용하고 크기를 배제한 노트는 범위가 좁을 수 있다. 중간 범위라는 일반 형용사 용례를 확인해야 한다.",
+    "changes": [],
+    "sources": []
+  }
+]

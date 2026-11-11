@@ -1,0 +1,250 @@
+[
+  {
+    "word": "dietetic",
+    "verdict": "no_change",
+    "why": "의심했던 명사 항목은 (dietetics)라는 파생 명사를 명시한다. 식이요법 형용사 dietetic의 핵심 뜻은 정상이라 관련어 설명을 삭제하지 않는다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "electuary",
+    "verdict": "fix",
+    "why": "꿀 등에 약을 개어 만든 반죽 제형을 물약으로 설명한 오류를 고친다. 처방·복용 조언은 추가하지 않는다.",
+    "sources": [
+      "https://www.merriam-webster.com/dictionary/electuary"
+    ],
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "path": [],
+        "from": "전약, 꿀 등에 개어 만든 옛 물약",
+        "to": "전약 — 약을 꿀 등에 개어 만든 반죽 형태의 옛 약제"
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "meaning"
+        ],
+        "from": "전약, 꿀 등에 개어 만든 옛 물약",
+        "to": "전약 — 약을 꿀 등에 개어 만든 반죽 형태의 옛 약제"
+      }
+    ]
+  },
+  {
+    "word": "granule",
+    "verdict": "hold",
+    "why": "인위적으로 만든 알갱이만이라는 노트와 세포 내 자연 과립 뜻이 충돌한다. 자연·인공 구별 규칙의 원전 확인이 필요하다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "kris",
+    "verdict": "fix",
+    "why": "크리스에는 곧은 칼날도 있어 물결 모양만 가능하다는 뜻·노트를 교정한다.",
+    "sources": [
+      "https://collections.peabody.harvard.edu/objects/details/83401?ctx=d0849f2ece72465a24dab50c136ab3fa162f9986&idx=70",
+      "https://www.muzeumazji.pl/maip/uploads/2025/06/eng_ok_indonezja_online.pdf"
+    ],
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "path": [],
+        "from": "크리스(말레이·인도네시아의 물결무늬 단검)",
+        "to": "크리스 — 말레이·인도네시아 지역의 전통 단검"
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "meaning"
+        ],
+        "from": "말레이·인도네시아 전통의 물결 모양 칼날을 가진 의례용 단검",
+        "to": "말레이·인도네시아 지역의 전통 단검으로, 칼날이 곧거나 물결 모양이다"
+      },
+      {
+        "column": "senses",
+        "path": [
+          "0",
+          "sense_ko"
+        ],
+        "from": "말레이·인도네시아 전통의 물결 모양 칼날을 가진 의례용 단검",
+        "to": "말레이·인도네시아 지역의 전통 단검으로, 칼날이 곧거나 물결 모양이다"
+      },
+      {
+        "column": "korean_learner_note",
+        "path": [],
+        "from": "사람 이름 Kris 와 철자가 같아 문장 첫머리에서는 오해하기 쉽고, 칼날이 물결 모양인 단검만 가리킨다.",
+        "to": "사람 이름 Kris와 철자가 같아 문맥으로 구분한다. 크리스 단검에는 물결 모양의 칼날뿐 아니라 곧은 칼날도 있다."
+      }
+    ]
+  },
+  {
+    "word": "majore",
+    "verdict": "hold",
+    "why": "이탈리아어 maggiore와 지명 Maggiore를 majore와 혼동했을 수 있다. 외국어 인용·역사적 표기의 직접 근거 확인이 필요하다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "predictor",
+    "verdict": "hold",
+    "why": "사람을 뜻하지 않는다는 노트가 행위자 명사 용법을 과도하게 배제할 수 있다. 통계 변수와 예측자를 구분해 원전 확인해야 한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "recommit",
+    "verdict": "hold",
+    "why": "현재 예문은 다시 헌신하다인데 뜻에는 없다. to와 목적어 구문을 보존하는 최소 의미 보완을 확인해야 한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "rem",
+    "verdict": "hold",
+    "why": "렘수면의 약어가 예문에서 rem으로 소문자 표기되었다. REM 표기 교정 후보이며 수면 과학 정보는 추가하지 않는다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "scandalmonger",
+    "verdict": "no_change",
+    "why": "두 번째 항목은 scandalmongering이라는 파생 행위 명사를 명시한다. scandalmonger의 사람 뜻은 정상이며 관련어 설명을 혼입 오류로 삭제하지 않는다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "tessera",
+    "verdict": "no_change",
+    "why": "형용사 항목은 (tesseral)이라고 별도 파생형을 명시한다. tessera 명사 정의가 정상이라 파생 설명은 보존한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "ageism",
+    "verdict": "hold",
+    "why": "직장 연령차별 전체가 불법이라는 예문은 관할·연령별 적용 범위가 없다. 법률 사실을 새로 단정하지 않고 보류한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "astronomic",
+    "verdict": "hold",
+    "why": "거대한 규모의 상세 뜻을 노트가 astronomical 전용으로 제한한다. 동형 형용사 어의 범위를 확인해야 한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "christendom",
+    "verdict": "hold",
+    "why": "primary_pos·senses·노트가 때리다·완패시키다·옷가지라는 다른 단어 내용이다. 어의 삭제·신규 작성 없이 이 혼입을 완전히 고칠 수 없어 별도 정리가 필요하다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "coreopsis",
+    "verdict": "fix",
+    "why": "Coreopsis에는 일년생도 있으므로 속 전체를 다년초로 한정한 두 거울 풀이를 고친다.",
+    "sources": [
+      "https://ask.ifas.ufl.edu/publication/FP143"
+    ],
+    "changes": [
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "meaning"
+        ],
+        "from": "국화과 기생초속 식물 — 노란·주황 꽃이 피는 다년초",
+        "to": "국화과 기생초속 식물 — 노란·주황 꽃 등이 피는 초본식물"
+      },
+      {
+        "column": "senses",
+        "path": [
+          "0",
+          "sense_ko"
+        ],
+        "from": "국화과 기생초속 식물 — 노란·주황 꽃이 피는 다년초",
+        "to": "국화과 기생초속 식물 — 노란·주황 꽃 등이 피는 초본식물"
+      }
+    ]
+  },
+  {
+    "word": "doon",
+    "verdict": "hold",
+    "why": "대표 예문의 Doon은 강 이름인데 상세 뜻은 언덕·방언 down이다. 고유명사와 지역어 표제의 실제 관계를 확인해야 한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "geste",
+    "verdict": "no_change",
+    "why": "형용사 항목은 gestural 형태라고 명시한다. geste의 무용담 뜻은 정상이고 관련 파생형 설명 자체를 제거할 근거가 없다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "infield",
+    "verdict": "hold",
+    "why": "크리켓에는 야구 베이스가 없어 두 종목을 같은 베이스 구역으로 정의한 것은 의심된다. 종목별 경기 원전 확인이 필요하다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "liverwort",
+    "verdict": "hold",
+    "why": "태류에는 엽상체형 외 잎이 있는 형태도 가능한지 식물 원전을 확인해야 한다. 전체를 납작한 엽상체로 제한한 정의는 보류한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "moleskin",
+    "verdict": "hold",
+    "why": "실제 두더지 가죽이라는 상세 뜻을 노트가 부정한다. 직물·가죽의 정상 다의어 범위를 확인해야 한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "onboard",
+    "verdict": "hold",
+    "why": "동사 적응시키다와 부사 탑승하여를 수록하면서 형용사만 붙인다는 노트가 충돌한다. 품사별 띄어쓰기 변이 원전을 확인해야 한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "predate",
+    "verdict": "hold",
+    "why": "잡아먹다라는 상세 뜻과 prey on만 허용하는 노트가 충돌한다. 서로 다른 어원 동사의 인정 범위를 확인해야 한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "semiprofessional",
+    "verdict": "hold",
+    "why": "반전문가라는 번역이 생업과 병행하는 반프로를 제대로 전달하는지 확인이 필요하며 예문도 없다. 새 예문은 생성하지 않는다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "squalour",
+    "verdict": "hold",
+    "why": "영국·캐나다식 변이와 오기라는 설명이 서로 충돌한다. 드문 역사적 철자 여부를 확인하기 전 표준형으로 일괄 교체하지 않는다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "sunspot",
+    "verdict": "hold",
+    "why": "피부의 반점에 쓰지 않는다는 노트를 피부과·사전 자료와 대조해야 한다. 현재 태양 흑점 예문 자체는 정상이다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "tanager",
+    "verdict": "hold",
+    "why": "scarlet tanager의 현재 과 분류와 tanager의 전통적 통칭 범위가 다를 수 있다. 조류 분류 변경과 일반 어의를 구분해 확인해야 한다.",
+    "changes": [],
+    "sources": []
+  }
+]

@@ -1,0 +1,205 @@
+[
+  {
+    "word": "neuroticism",
+    "verdict": "fix",
+    "why": "성격 차원인 현재 예문에 필요한 신경증적 성향 뜻을 명시한다. APA가 인정하는 옛 신경증 의미도 보존하여 다의어를 지우지 않는다.",
+    "sources": [
+      "https://dictionary.apa.org/neuroticism",
+      "https://www.ncbi.nlm.nih.gov/mesh/2023435"
+    ],
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "path": [],
+        "from": "신경증, 신경과민",
+        "to": "신경증적 성향; 신경증, 신경과민"
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "meaning"
+        ],
+        "from": "신경증, 신경과민",
+        "to": "신경증적 성향; 신경증, 신경과민"
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "example_ko"
+        ],
+        "from": "신경과민이 심한 탓에 그녀는 아주 사소한 일로 며칠씩 걱정했다.",
+        "to": "신경증적 성향이 높은 그녀는 아주 사소한 일로도 며칠씩 걱정했다."
+      }
+    ]
+  },
+  {
+    "word": "nouvel",
+    "verdict": "hold",
+    "why": "nouvel cuisine은 프랑스어 여성형 nouvelle과 불일치하는 의심이 있다. 표제어 자체를 바꾸지 않고 올바른 인용 표현을 확인해야 한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "parietal",
+    "verdict": "hold",
+    "why": "두정골 명사 용법과 벽측의 상세 어의가 있어 굳은 두 짝으로만 나온다는 노트는 불충분하다. 해부학 어의 범위를 확인해야 한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "phenometer",
+    "verdict": "hold",
+    "why": "기상 관측기라는 정의의 실제 장치 기능을 확인하지 못했다. 희귀 표제이므로 익숙한 장비명으로 추정 교체하지 않는다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "picador",
+    "verdict": "hold",
+    "why": "마타도르가 입장하기 전이라는 투우 순서와 말 보호대의 설명이 전문 자료 확인 대상이다. 현재 일반 역할 뜻은 보존한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "principessa",
+    "verdict": "no_change",
+    "why": "의심했던 백작 딸의 칭호는 상세 뜻이 호칭·별명으로도 쓰인다고 명시하고 예문도 of the household라는 가정 내 비유이다. 실제 왕실 작위를 단정한 문장이 아니다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "redesign",
+    "verdict": "hold",
+    "why": "명사·동사 강세가 앞뒤로 갈린다는 노트는 발음 원전 확인이 필요하다. 현재 재설계하다·재설계 뜻은 정상이다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "sana",
+    "verdict": "hold",
+    "why": "산스크리트 옛·영원한 뜻의 근거가 상세 어의에는 없다. 지명과 다른 언어 형태를 임의로 삭제하지 않고 확인해야 한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "savages",
+    "verdict": "hold",
+    "why": "fresh 원본에 영어 예문·meanings가 없다. 실제 결손이나 새 예문·어의 작성은 이번 범위가 아니므로 보류한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "sepal",
+    "verdict": "hold",
+    "why": "petal과 한 글자 차이라는 노트는 철자 두 위치의 차이를 놓쳤다. 장미의 꽃받침 개수 일반화도 후속 확인 대상이다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "showgrounds",
+    "verdict": "hold",
+    "why": "fresh 원본에도 영어 예문이 없다. 단수처럼 받는다는 노트의 수 일치도 실제 용례 확인이 필요하다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "skua",
+    "verdict": "hold",
+    "why": "도둑갈매기류의 현대 과 분류와 전통적인 갈매깃과 분류 차이를 확인해야 한다. 옛 분류를 문맥 없이 자동 오류로 바꾸지 않는다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "sparrowhawk",
+    "verdict": "hold",
+    "why": "미국식 역사 용례가 kestrel을 가리켰을 수 있다. 새매·황조롱이 병기를 현재 영국 용법만으로 삭제하지 않는다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "steroid",
+    "verdict": "hold",
+    "why": "호르몬계라는 상세 뜻이 전체 화합물 분류를 좁힐 수 있다. 약물 용법과 콜레스테롤 등 일반 화학 범위를 확인해야 한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "systematization",
+    "verdict": "hold",
+    "why": "체계화·조직화라는 뜻을 주면서 organization과 겹치지 않는다는 노트가 과도하다. 과정과 조직체 의미를 구분해 확인해야 한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "teutonic",
+    "verdict": "hold",
+    "why": "민족 형용사 Teutonic의 예문 소문자를 교정할 후보이다. 표제어 정규화와 비유적 태도 묘사는 보존한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "trademarked",
+    "verdict": "hold",
+    "why": "상표 사용과 상표 등록을 동일시한 노트를 확인해야 한다. 미등록 상표도 포함하는 실제 법률 용어 범위가 필요하다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "unrestored",
+    "verdict": "hold",
+    "why": "회복되지 않은은 넓은 번역이나 그림 예문은 복원되지 않은을 뜻한다. restore의 미술·일반 의미 범위를 확인해야 한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "versicle",
+    "verdict": "hold",
+    "why": "예배의 선창·응답 구절을 일반 짧은 시로만 제시한 뜻과 일반 시를 배제한 노트가 충돌한다. 전례 용어 원전 대조가 필요하다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "quickly",
+    "verdict": "hold",
+    "why": "재촉하는 Quickly!를 어색하다고 배제하는 근거가 불충분하다. 명령 맥락의 독립 부사 용례를 확인해야 한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "unable",
+    "verdict": "hold",
+    "why": "사람 주어만 허용한 노트는 기계·시스템의 불능 표현을 배제할 수 있다. 형용사의 주어 선택을 확인해야 한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "slightly",
+    "verdict": "hold",
+    "why": "형용사·비교급 앞에서만 쓰인다는 노트는 동사 수식도 배제한다. 부사 위치·수식 범위의 공식 문법 확인이 필요하다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "tumble",
+    "verdict": "hold",
+    "why": "목적어를 받지 못한다는 노트는 타동사 어의와 대조해야 한다. 현재 자동사·체조·명사 뜻은 유지한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "handkerchief",
+    "verdict": "hold",
+    "why": "handkerchieves 복수 변이의 인정 여부를 확인해야 한다. 일반형 handkerchiefs만 익숙하다는 이유로 변이를 금지하지 않는다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "cunning",
+    "verdict": "hold",
+    "why": "칭찬으로 못 쓴다는 노트가 기발한 계획·솜씨 어의를 배제할 수 있다. 긍정·부정 문맥을 사전에서 확인해야 한다.",
+    "changes": [],
+    "sources": []
+  }
+]

@@ -1,0 +1,177 @@
+[
+  {
+    "word": "swathe",
+    "verdict": "hold",
+    "why": "명사·동사 두 뜻과 예문은 맞다. 철자와 품사에 따른 발음 차이를 영미 차이만으로 설명한 노트는 공식 발음 확인 전 보류한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "vibration",
+    "verdict": "hold",
+    "why": "기차 진동의 뜻과 예문은 일치한다. good vibrations를 어색하다고 표시한 노트는 느낌·분위기의 복수 명사 용법 확인 전 보류한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "unwonted",
+    "verdict": "hold",
+    "why": "평소답지 않다는 뜻과 예문은 일치한다. 모음을 단일 값으로 고정한 안내는 표준 영미 변이 확인 전 보류한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "timely",
+    "verdict": "hold",
+    "why": "시기적절한 형용사 뜻과 예문은 맞다. 부사 timely를 전면 배제하는 노트는 지역·격식 차이를 포함한 사전 확인 전 보류한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "housemaid",
+    "verdict": "hold",
+    "why": "가정부 뜻과 시대극 예문은 적절하다. 현대 maid를 호텔 종사자에만 한정한 노트는 가정 고용 용법 확인 전 보류한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "gingerly",
+    "verdict": "hold",
+    "why": "조심스럽게라는 뜻과 예문은 맞다. ginger와 gingerly의 발음이 같다는 문구는 ly 음절을 누락한 듯하므로 어원·발음을 공식 사전으로 확인할 때까지 보류한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "shamefully",
+    "verdict": "hold",
+    "why": "수치스러운 행동이라는 뜻과 예문은 맞다. 뻔뻔함과 수치스러움을 정반대라고 한 구별은 두 부사의 실제 의미 대조 전 보류한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "curate",
+    "verdict": "hold",
+    "why": "명사 성직자 뜻도 상세 데이터와 대표 뜻에 있어 예문 자체는 다른 정상 뜻으로 읽힌다. 동사 강세가 뒤라는 노트는 공식 발음 확인 전 보류한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "misuse",
+    "verdict": "hold",
+    "why": "오용·남용 뜻과 예문은 맞다. 사람·약물에 대한 misuse를 배제하는 노트는 각 사전 뜻의 범위 확인 전 보류한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "unspeakably",
+    "verdict": "hold",
+    "why": "부정적인 상태를 강조한 예문은 적절하다. 긍정적 형용사와의 결합을 전면 배제한 노트는 실제 문학 용례 확인 전 보류한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "underwent",
+    "verdict": "hold",
+    "why": "과거형과 보수 작업 예문은 맞다. undergo의 고생·불쾌한 경험을 배제한 구문 안내는 공식 정의·용례 확인 전 보류한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "fervor",
+    "verdict": "hold",
+    "why": "열정 뜻과 미국·영국 철자 안내는 맞다. fervorous가 전혀 없다는 파생형 단정은 역사·희귀 용례 확인 전 보류한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "threefold",
+    "verdict": "hold",
+    "why": "세 배와 세 부분이라는 뜻·예문은 일치한다. 노트가 비판하는 synonyms는 이번 허용 수정 범위 밖이므로 이를 근거로 뜻이나 노트를 임의 수정하지 않는다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "tier",
+    "verdict": "hold",
+    "why": "층·등급 뜻과 예문은 맞다. 눈물의 tear와 같은 발음을 제시하면서 다르다고 한 노트는 공식 동음 관계 확인 전 보류한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "mouldy",
+    "verdict": "hold",
+    "why": "go mouldy는 정상 예문이다. become을 불가능하다고 제한한 문법 안내는 실제 용례 확인 전 보류한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "dwellers",
+    "verdict": "hold",
+    "why": "city dwellers 예문과 거주자 뜻은 맞다. 장소를 앞에 반드시 붙여야 한다는 절대 규칙의 범위는 문맥상 단독 명사 용법 확인 전 보류한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "aptly",
+    "verdict": "hold",
+    "why": "aptly named라는 예문과 적절히라는 뜻은 일치한다. 문장 끝 배치를 배제한 노트는 사전·문법 용례 확인 전 보류한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "importantly",
+    "verdict": "hold",
+    "why": "문두 importantly는 적절하지만 상세 뜻에는 동사를 수식하는 예문도 있어 노트와 충돌한다. 태도 부사와 중요성 부사를 공식 사전으로 확인하기 전 보류한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "spoonful",
+    "verdict": "hold",
+    "why": "spoonfuls는 정상 복수형이다. spoonsful이라는 희귀 이형까지 부정할 수 있는지는 공식 사전 등재 확인 전 보류한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "halve",
+    "verdict": "hold",
+    "why": "이등분·절반으로 줄임의 두 뜻과 예문은 맞다. have와 항상 동음이라는 안내는 halve의 영미 모음 차이 확인 전 보류한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "stubbornness",
+    "verdict": "hold",
+    "why": "철자 stubbornness에는 n이 두 번 이어지므로 세 번이라는 노트는 자체 표제어와 충돌한다. 공식 철자 확인 후 교정할 대상으로 보류한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "fluently",
+    "verdict": "hold",
+    "why": "말하기의 fluently 예문은 맞다. 글쓰기 사용을 어색하다고 일반화한 노트는 공식 사전의 유창한 글쓰기 뜻 확인 전 보류한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "eyewitness",
+    "verdict": "hold",
+    "why": "목격자 명사 뜻과 예문은 맞다. eyewitness의 동사 사용을 배제한 노트는 희귀 동사 등재 여부 확인 전 보류한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "unclasp",
+    "verdict": "hold",
+    "why": "목걸이 걸쇠 예문과 뜻은 맞다. 맞잡은 손을 푸는 등 다른 목적어까지 배제한 노트는 공식 사전 용례 확인 전 보류한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "be",
+    "verdict": "hold",
+    "why": "be 동사의 뜻·품사·예문은 맞다. 노트가 지적하는 원소 동의어는 이번 입력 요약과 수정 허용 범위만으로 교정할 대상이 아니므로 기존 설명을 보류한다.",
+    "changes": [],
+    "sources": []
+  }
+]

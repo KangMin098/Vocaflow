@@ -1,0 +1,589 @@
+[
+  {
+    "word": "austerity",
+    "why": "국가의 austerity measures는 긴축 정책인데 뜻이 엄격함만으로 표시되어 경제 의미가 빠졌다.",
+    "sources": [
+      "https://dictionary.cambridge.org/dictionary/english/austerity"
+    ],
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "path": [],
+        "from": "엄격함",
+        "to": "엄격함, 검소함; (경제) 긴축, 긴축 정책"
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "meaning"
+        ],
+        "from": "엄격함",
+        "to": "엄격함, 검소함; (경제) 긴축, 긴축 정책"
+      }
+    ]
+  },
+  {
+    "word": "prevalence",
+    "why": "질환의 prevalence는 특정 시점·기간의 유병 비율을 나타내며 현재 뜻에는 역학의 유병률 뜻이 빠졌다.",
+    "sources": [
+      "https://www.cdc.gov/nchs/hus/sources-definitions/prevalence.htm"
+    ],
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "path": [],
+        "from": "보급, 유행",
+        "to": "보급, 유행; (역학) 유병률"
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "meaning"
+        ],
+        "from": "보급, 유행",
+        "to": "보급, 유행; (역학) 유병률"
+      }
+    ]
+  },
+  {
+    "word": "unattended",
+    "why": "지켜보거나 돌봄을 받지 않는 상태를 돌보지 않는 주체처럼 번역했다.",
+    "sources": [
+      "https://dictionary.cambridge.org/us/dictionary/english/unattended"
+    ],
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "path": [],
+        "from": "곁에 없는, 돌보지 않는",
+        "to": "지켜보는 사람이 없는, 돌봄을 받지 않는"
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "meaning"
+        ],
+        "from": "곁에 없는, 돌보지 않는",
+        "to": "지켜보는 사람이 없는, 돌봄을 받지 않는"
+      }
+    ]
+  },
+  {
+    "word": "unskilful",
+    "why": "영국식 표제어에 미국식 unskillful을 BrE로 표시한 지역 철자 안내를 고친다.",
+    "sources": [
+      "https://dictionary.cambridge.org/dictionary/english/unskilful"
+    ],
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "path": [],
+        "from": "서툰, 미숙한 (BrE unskillful)",
+        "to": "서툰, 미숙한 (영국식 unskilful; 미국식 unskillful)"
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "meaning"
+        ],
+        "from": "서툰, 미숙한 (BrE unskillful)",
+        "to": "서툰, 미숙한 (영국식 unskilful; 미국식 unskillful)"
+      }
+    ]
+  },
+  {
+    "word": "obelisk",
+    "why": "오벨리스크는 사면의 가늘어지는 기둥이며 각각의 옆면이 정사각형이라는 정의는 형상과 맞지 않는다.",
+    "sources": [
+      "https://www.getty.edu/vow/AATFullDisplay?find=&logic=null&note=&subjectid=300007021"
+    ],
+    "changes": [
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "meaning"
+        ],
+        "from": "오벨리스크 — 사면이 정사각형이고 끝이 피라미드 모양인 길고 가는 돌기둥, 고대 이집트에서 유래",
+        "to": "오벨리스크 — 위로 갈수록 가늘어지는 사면의 돌기둥으로, 끝이 피라미드 모양이며 고대 이집트에서 유래"
+      },
+      {
+        "column": "senses",
+        "path": [
+          "0",
+          "sense_ko"
+        ],
+        "from": "오벨리스크 — 사면이 정사각형이고 끝이 피라미드 모양인 길고 가는 돌기둥, 고대 이집트에서 유래",
+        "to": "오벨리스크 — 위로 갈수록 가늘어지는 사면의 돌기둥으로, 끝이 피라미드 모양이며 고대 이집트에서 유래"
+      }
+    ]
+  },
+  {
+    "word": "cad",
+    "why": "컴퓨터 보조 설계의 약자는 CAD로 대문자 표기하며 현재 두 예문의 cad는 잘못된 표기다.",
+    "sources": [
+      "https://dictionary.cambridge.org/us/dictionary/english/cad"
+    ],
+    "changes": [
+      {
+        "column": "example_en",
+        "path": [],
+        "from": "Engineers use cad software to draft precise mechanical drawings.",
+        "to": "Engineers use CAD software to draft precise mechanical drawings."
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "example"
+        ],
+        "from": "Engineers use cad software to draft precise mechanical drawings.",
+        "to": "Engineers use CAD software to draft precise mechanical drawings."
+      }
+    ]
+  },
+  {
+    "word": "competency",
+    "why": "현대 사전과 NIST의 직무 역량 용례에 쓰이는 단어를 고어로 표시한 시대 정보를 제거한다.",
+    "sources": [
+      "https://www.oxfordlearnersdictionaries.com/definition/english/competency",
+      "https://csrc.nist.gov/glossary/term/Competency"
+    ],
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "path": [],
+        "from": "자격, 능력 (고어 — competence)",
+        "to": "자격, 능력, 역량 (competence)"
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "meaning"
+        ],
+        "from": "자격, 능력 (고어 — competence)",
+        "to": "자격, 능력, 역량 (competence)"
+      }
+    ]
+  },
+  {
+    "word": "asphodel",
+    "why": "Asphodelus의 공식 분류는 Asphodelaceae이며 수선화과라는 대표 뜻을 올바른 속·과로 고친다. 상세 뜻의 옛 백합과 분류는 보존한다.",
+    "sources": [
+      "https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A24018-1/general-information"
+    ],
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "path": [],
+        "from": "수선화과의 식물; (그리스 신화) 황천의 꽃",
+        "to": "아스포델속(Asphodelus)의 식물 (아스포델과); (그리스 신화) 황천의 꽃"
+      }
+    ]
+  },
+  {
+    "word": "haut",
+    "why": "의상 차용구의 올바른 철자는 haute couture이다. 표제어 haut 자체와 haut monde는 유지한다.",
+    "sources": [
+      "https://dictionary.cambridge.org/dictionary/english/haute-couture?topic=clothing-general-words"
+    ],
+    "changes": [
+      {
+        "column": "korean_learner_note",
+        "path": [],
+        "from": "프랑스어 차용어로 단독 사용은 드물고 'haut couture', 'haut monde' 등 합성 표현에서 주로 쓰인다.",
+        "to": "프랑스어 차용어로 haut monde 같은 표현에 쓰인다. 고급 맞춤 의상은 haute couture로 적어 haut와 철자를 구별한다."
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "meaning"
+        ],
+        "from": "고급의, 상류의 (주로 'haut monde', 'haut couture'처럼 합성어로 쓰임)",
+        "to": "고급의, 상류의 (주로 'haut monde' 같은 표현에 쓰임; 고급 맞춤 의상은 'haute couture')"
+      },
+      {
+        "column": "senses",
+        "path": [
+          "0",
+          "sense_ko"
+        ],
+        "from": "고급의, 상류의 (주로 'haut monde', 'haut couture'처럼 합성어로 쓰임)",
+        "to": "고급의, 상류의 (주로 'haut monde' 같은 표현에 쓰임; 고급 맞춤 의상은 'haute couture')"
+      }
+    ]
+  },
+  {
+    "word": "inorganic",
+    "why": "무기물은 탄소가 전혀 없는 물질에만 한정되지 않으며 무기 탄소와 이산화탄소가 존재한다.",
+    "sources": [
+      "https://gcos.wmo.int/site/global-climate-observing-system-gcos/essential-climate-variables/inorganic-carbon"
+    ],
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "path": [],
+        "from": "(화학) 무기의 — 탄소를 포함하지 않은",
+        "to": "(화학) 무기의 — 유기 화합물로 분류되지 않는 물질의"
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "meaning"
+        ],
+        "from": "(화학) 무기의 — 탄소를 포함하지 않은",
+        "to": "(화학) 무기의 — 유기 화합물로 분류되지 않는 물질의"
+      },
+      {
+        "column": "senses",
+        "path": [
+          "0",
+          "sense_ko"
+        ],
+        "from": "(화학) 무기의 — 탄소를 포함하지 않은",
+        "to": "(화학) 무기의 — 유기 화합물로 분류되지 않는 물질의"
+      },
+      {
+        "column": "korean_learner_note",
+        "path": [],
+        "from": "화학에서 '탄소 화합물이 아닌'이라는 뜻입니다. 농산물이 유기농이 아니라는 말은 non-organic 이라고 해야 통합니다.",
+        "to": "무기물에도 이산화탄소처럼 탄소를 포함한 물질이 있다. 농산물이 유기농이 아니라는 뜻은 non-organic으로 구별한다."
+      }
+    ]
+  },
+  {
+    "word": "clobber",
+    "why": "세게 때리거나 완패시키는 동사에 차갑고 축축하다는 다른 단어의 학습 노트가 혼입되었다.",
+    "sources": [
+      "https://www.oxfordlearnersdictionaries.com/definition/english/clobber_1"
+    ],
+    "changes": [
+      {
+        "column": "korean_learner_note",
+        "path": [],
+        "from": "불쾌한 느낌의 차갑고 축축함. 단순한 '젖은(wet)'과 다름.",
+        "to": "비격식 표현으로 세게 때리거나 경기에서 크게 이기는 것을 뜻한다. got clobbered는 크게 당하거나 완패했다는 수동 표현이다."
+      }
+    ]
+  },
+  {
+    "word": "between",
+    "why": "between은 두 대상에만 한정되지 않고 개별 관계가 분명한 셋 이상에도 쓸 수 있어 둘/셋 규칙을 고친다.",
+    "sources": [
+      "https://style.mla.org/choosing-between/"
+    ],
+    "changes": [
+      {
+        "column": "korean_learner_note",
+        "path": [],
+        "from": "'between'은 둘 사이, 'among'은 셋 이상.",
+        "to": "between은 개별 대상 사이의 관계를 나타내어 셋 이상에도 쓸 수 있다. among은 집단 속에 있거나 포함된 관계에 흔히 쓴다."
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "meaning"
+        ],
+        "from": "(둘) 사이에",
+        "to": "사이에"
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "sense_ko"
+        ],
+        "from": "(둘) 사이에",
+        "to": "사이에"
+      },
+      {
+        "column": "senses",
+        "path": [
+          "0",
+          "sense_ko"
+        ],
+        "from": "(둘) 사이에",
+        "to": "사이에"
+      }
+    ]
+  },
+  {
+    "word": "reintegration",
+    "why": "이전 상태의 통합으로 되돌리는 reintegration의 재- 의미가 뜻에서 빠져 군인의 사회 복귀 예문과 연결되지 않는다.",
+    "sources": [
+      "https://www.ahdictionary.com/word/search.html?q=reintegrate"
+    ],
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "path": [],
+        "from": "통합",
+        "to": "재통합, 재편입"
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "meaning"
+        ],
+        "from": "통합",
+        "to": "재통합, 재편입"
+      }
+    ]
+  },
+  {
+    "word": "commensurable",
+    "why": "정의상 두 수의 비가 유리수이면 통약 가능하므로 12와 19를 통약 불가능이라고 한 비교 절을 제거한다.",
+    "sources": [
+      "https://www.collinsdictionary.com/us/dictionary/english/commensurable"
+    ],
+    "changes": [
+      {
+        "column": "meanings_ko",
+        "path": [
+          "1",
+          "example"
+        ],
+        "from": "The numbers 12 and 18 are commensurable, as both are divisible by 6, while 12 and 19 are incommensurable.",
+        "to": "The numbers 12 and 18 are commensurable, as both are divisible by 6."
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "1",
+          "example_ko"
+        ],
+        "from": "12와 18은 둘 다 6으로 나누어떨어지므로 통약 가능하지만, 12와 19는 통약 불가능하다.",
+        "to": "12와 18은 둘 다 6으로 나누어떨어지므로 통약 가능하다."
+      }
+    ]
+  },
+  {
+    "word": "nato",
+    "why": "북대서양조약기구의 공식 약자 NATO를 문장 안에서 소문자로 적은 예문만 고친다.",
+    "sources": [
+      "https://nato.int/en/about-us/organization/founding-treaty"
+    ],
+    "changes": [
+      {
+        "column": "example_en",
+        "path": [],
+        "from": "Several nato countries sent tents and blankets after the earthquake.",
+        "to": "Several NATO countries sent tents and blankets after the earthquake."
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "example"
+        ],
+        "from": "Several nato countries sent tents and blankets after the earthquake.",
+        "to": "Several NATO countries sent tents and blankets after the earthquake."
+      }
+    ]
+  },
+  {
+    "word": "nineteen",
+    "why": "ninety에는 e가 남아 있는데 e가 빠진다고 가르치는 철자 노트를 고친다.",
+    "sources": [
+      "https://dictionary.cambridge.org/us/dictionary/english/ninety"
+    ],
+    "changes": [
+      {
+        "column": "korean_learner_note",
+        "path": [],
+        "from": "nine 의 e 를 그대로 두지만 ninth(아홉 번째) 와 ninety(90) 에서는 e 가 빠진다. nineth(x)·ninty(x).",
+        "to": "nineteen과 ninety에는 nine의 e가 남는다. ninth에서는 e가 빠지므로 nineth와 ninty로 적지 않도록 구별한다."
+      }
+    ]
+  },
+  {
+    "word": "pleasanter",
+    "why": "공식 사전이 정상 비교급 pleasanter를 제시하므로 현대 표준이 아니며 시험 답은 다른 형태라는 부정확한 안내를 고친다.",
+    "sources": [
+      "https://scrabble.merriam.com/finder/pleasant"
+    ],
+    "changes": [
+      {
+        "column": "korean_learner_note",
+        "path": [],
+        "from": "문어·구식 비교급이다. 현대 표준은 more pleasant 이고 시험 답도 그쪽이다.",
+        "to": "pleasant의 비교급으로 pleasanter와 more pleasant를 모두 쓸 수 있다. 어느 형태를 고를지는 문맥과 문장의 리듬에 따라 달라진다."
+      }
+    ]
+  },
+  {
+    "word": "unnecessarily",
+    "why": "실제 철자에는 s가 둘인데 s가 하나라고 가르치는 노트의 글자 수만 고친다.",
+    "sources": [
+      "https://www.merriam-webster.com/dictionary/unnecessarily"
+    ],
+    "changes": [
+      {
+        "column": "korean_learner_note",
+        "path": [],
+        "from": "n 은 둘, c 는 하나, s 도 하나입니다. unneccessarily 처럼 c 를 겹쳐 쓰는 실수가 아주 잦습니다.",
+        "to": "n은 둘, c는 하나, s는 둘이다. unnecessarily에서 c를 겹쳐 unneccessarily로 적지 않도록 주의한다."
+      }
+    ]
+  },
+  {
+    "word": "midstream",
+    "why": "강의 상류·중류·하류 중 중류가 아니라 양쪽 강둑 사이 물살의 한가운데를 뜻한다. 가장 깊다는 조건도 정의에서 요구되지 않는다. 비유적 진행 중간 뜻은 보존한다.",
+    "sources": [
+      "https://dictionary.cambridge.org/dictionary/english/midstream?topic=points-in-time"
+    ],
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "path": [],
+        "from": "(강의) 중류 — 강의 가장 깊고 빠른 한가운데",
+        "to": "(강의) 한가운데 — 강둑에서 떨어진 물살의 중심부"
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "meaning"
+        ],
+        "from": "(강의) 중류 — 강의 가장 깊고 빠른 한가운데",
+        "to": "(강의) 한가운데 — 강둑에서 떨어진 물살의 중심부"
+      },
+      {
+        "column": "senses",
+        "path": [
+          "0",
+          "sense_ko"
+        ],
+        "from": "(강의) 중류 — 강의 가장 깊고 빠른 한가운데",
+        "to": "(강의) 한가운데 — 강둑에서 떨어진 물살의 중심부"
+      }
+    ]
+  },
+  {
+    "word": "bookkeeping",
+    "why": "bookkeeping에는 k가 두 개 연속으로 있다. 세 개라는 노트는 실제 표제어 철자와 모순된다.",
+    "sources": [
+      "https://www.merriam-webster.com/dictionary/bookkeeping"
+    ],
+    "changes": [
+      {
+        "column": "korean_learner_note",
+        "path": [],
+        "from": "book 과 keeping 이 붙어 k 가 세 개 연달아 온다. 영어에서 보기 드문 철자다.",
+        "to": "book과 keeping이 이어지며 k가 두 개 연속으로 온다. bookkeeping에는 oo, kk, ee가 차례로 이어지므로 철자를 확인한다."
+      }
+    ]
+  },
+  {
+    "word": "disgruntled",
+    "why": "Merriam-Webster는 gruntled를 비격식이며 흔히 익살스러운 형용사로 등재한다. 익살스러운 말이라는 점과 실제 없는 말이라는 주장을 구분해야 한다.",
+    "sources": [
+      "https://www.merriam-webster.com/dictionary/gruntled"
+    ],
+    "changes": [
+      {
+        "column": "korean_learner_note",
+        "path": [],
+        "from": "반대말 `gruntled` 는 농담으로 만들어진 말이라 실제로는 없습니다. 회사 문맥에서 `a disgruntled employee` 로 자주 나옵니다.",
+        "to": "gruntled도 만족한·기분 좋은이라는 뜻의 비격식적이고 흔히 익살스러운 말로 쓰인다. 회사 문맥에서는 a disgruntled employee처럼 불만을 품은 직원을 말할 때 자주 만난다."
+      }
+    ]
+  },
+  {
+    "word": "explainable",
+    "why": "unexplainable은 표준 사전에 등재된 형용사이다. inexplicable만 표준 부정형이라는 노트가 정상 단어를 오답으로 학습하게 한다.",
+    "sources": [
+      "https://www.merriam-webster.com/dictionary/unexplainable"
+    ],
+    "changes": [
+      {
+        "column": "korean_learner_note",
+        "path": [],
+        "from": "부정형을 unexplainable 로 만들기 쉽지만 표준은 inexplicable 이다. 격식 글에서는 explicable 을 쓴다.",
+        "to": "설명할 수 없다는 뜻으로 unexplainable과 inexplicable을 모두 쓸 수 있다. unexplainable도 사전에 등재된 단어이므로 잘못된 형태로 보지 않는다."
+      }
+    ]
+  },
+  {
+    "word": "defuse",
+    "why": "노트는 퍼뜨리다라는 동사 diffuse에 형용사의 s 발음을 붙였다. 사전은 동사 끝소리를 z, 형용사를 s로 구분한다.",
+    "sources": [
+      "https://www.merriam-webster.com/dictionary/diffuse"
+    ],
+    "changes": [
+      {
+        "column": "korean_learner_note",
+        "path": [],
+        "from": "'diffuse(퍼뜨리다, /dɪˈfjuːs/)'와 발음·철자가 매우 비슷하니 주의.",
+        "to": "동사 diffuse(퍼뜨리다)는 /dɪˈfjuːz/로 끝소리가 z이다. 형용사 diffuse의 끝소리는 s이므로 품사에 따른 발음 차이와 철자를 함께 구별한다."
+      }
+    ]
+  },
+  {
+    "word": "insemination",
+    "why": "insemination은 임신을 위해 정액·정자를 생식 기관에 넣는 행위이며 난자와 정자의 결합 자체인 fertilization과 구별된다. 관용적인 인공 수정 번역은 유지하면서 주입 행위를 명시한다.",
+    "sources": [
+      "https://www.oxfordlearnersdictionaries.com/us/definition/english/inseminate",
+      "https://www.nhs.uk/tests-and-treatments/intrauterine-insemination-iui/"
+    ],
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "path": [],
+        "from": "수정, 인공 수정",
+        "to": "정액·정자 주입, 인공 수정"
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "meaning"
+        ],
+        "from": "수정, 인공 수정",
+        "to": "정액·정자 주입, 인공 수정"
+      }
+    ]
+  },
+  {
+    "word": "tarsus",
+    "why": "발목뼈의 한자 해부학 명칭은 족근골이다. 부근골은 오타이므로 해당 뜻을 복제한 세 경로만 고치고 눈꺼풀·곤충·조류의 다른 뜻은 보존한다.",
+    "sources": [
+      "https://www.law.go.kr/LSW/flDownload.do?bylClsCd=200201&flNm=%5B%EB%B3%84%ED%91%9C%5D+%EA%B5%AD%EB%AF%BC%EC%97%B0%EA%B8%88+%EC%9E%A5%EC%95%A0%EB%93%B1%EA%B8%89+%ED%8C%90%EC%A0%95%EA%B8%B0%EC%A4%80&flSeq=161320353"
+    ],
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "path": [],
+        "from": "발목뼈, 부근골 — 발목과 발 윗부분을 이루는 7개 뼈의 집합",
+        "to": "발목뼈, 족근골 — 발목과 발 윗부분을 이루는 7개 뼈의 집합"
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "meaning"
+        ],
+        "from": "발목뼈, 부근골 — 발목과 발 윗부분을 이루는 7개 뼈의 집합",
+        "to": "발목뼈, 족근골 — 발목과 발 윗부분을 이루는 7개 뼈의 집합"
+      },
+      {
+        "column": "senses",
+        "path": [
+          "0",
+          "sense_ko"
+        ],
+        "from": "발목뼈, 부근골 — 발목과 발 윗부분을 이루는 7개 뼈의 집합",
+        "to": "발목뼈, 족근골 — 발목과 발 윗부분을 이루는 7개 뼈의 집합"
+      }
+    ]
+  }
+]

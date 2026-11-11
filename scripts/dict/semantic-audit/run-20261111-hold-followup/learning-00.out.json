@@ -1,0 +1,270 @@
+[
+  {
+    "word": "smartly",
+    "verdict": "hold",
+    "why": "영리하게라는 상세 뜻과 이를 배제한 노트가 충돌한다. 영국 영어의 지능 관련 용법까지 배제할 사전 근거를 추가로 확인해야 한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "apostle",
+    "verdict": "hold",
+    "why": "열두 사도라는 개별 상세 뜻과 바울까지 포함하는 대표 예문의 범위가 다르다. 정상적인 좁은 어의일 수 있어 임의 확장하지 않는다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "unholy",
+    "verdict": "hold",
+    "why": "난장판을 강조하는 예문은 노트가 설명하지만 뜻에는 종교적 의미만 있다. 강조 용법의 범위를 사전에서 확인한 뒤 보완해야 한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "patients",
+    "verdict": "fix",
+    "why": "복수 patients는 형용사 patient와 끝의 s와 /s/가 달라 동철자·동음이라는 노트를 고친다.",
+    "sources": [
+      "https://www.merriam-webster.com/dictionary/patient"
+    ],
+    "changes": [
+      {
+        "column": "korean_learner_note",
+        "path": [],
+        "from": "형용사 'patient(인내심 있는)'와 발음·철자가 같으니 문맥으로 구분한다.",
+        "to": "patients는 명사 patient의 복수형이다. 형용사 patient(인내심 있는)와 달리 끝에 s가 붙고 /s/ 소리도 난다."
+      }
+    ]
+  },
+  {
+    "word": "insignificance",
+    "verdict": "fix",
+    "why": "작은 무의미함이라는 small insignificance가 한국어 번역의 '하찮게 느껴졌다'를 전달하지 못한다. 작게 느껴졌다는 의미의 자체 예문으로 고친다.",
+    "sources": [
+      "https://www.merriam-webster.com/dictionary/insignificance"
+    ],
+    "changes": [
+      {
+        "column": "example_en",
+        "path": [],
+        "from": "My problems seemed of small insignificance compared to hers.",
+        "to": "My problems paled into insignificance compared to hers."
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "example"
+        ],
+        "from": "My problems seemed of small insignificance compared to hers.",
+        "to": "My problems paled into insignificance compared to hers."
+      }
+    ]
+  },
+  {
+    "word": "flowery",
+    "verdict": "hold",
+    "why": "꽃무늬 원피스라는 정상 상세 용례를 노트가 배제한다. 물리적 꽃무늬와 언어의 화려함을 함께 인정하는 수정 근거가 더 필요하다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "disorderly",
+    "verdict": "hold",
+    "why": "현 품사는 adjective로 정상인데 노트는 잘못된 품사라고 말한다. senses의 부사형 한역까지 함께 검토해야 해 문구 일부만 고치지 않는다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "angelic",
+    "verdict": "hold",
+    "why": "천사에 관한 그림이라는 상세 뜻을 실제 천사에는 소유격만 쓴다는 노트가 부정한다. 소유격 의무 규칙의 원전 확인을 남긴다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "overhung",
+    "verdict": "hold",
+    "why": "수동 의미 overhung과 능동 overhanging의 형태 선택이 의심된다. 역사적 형용사 용법을 확인하기 전 가지 예문을 단정 교체하지 않는다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "epistle",
+    "verdict": "hold",
+    "why": "apostle과 다른 글자는 두 곳인데 노트는 한 글자 차이라고 한다. 핵심 뜻·예문은 정상이며 철자 설명의 후속 교정 대상으로 보류한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "presage",
+    "verdict": "hold",
+    "why": "사람 주어의 예감하다라는 상세 예문과 비인간 주어만 허용한 노트가 충돌한다. 예측·예감 어의의 사전 범위 확인을 남긴다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "graven",
+    "verdict": "fix",
+    "why": "graven은 grave의 과거분사이며 engrave의 과거분사 engraved와 혼동한 설명을 두 거울 필드에서 고친다.",
+    "sources": [
+      "https://www.merriam-webster.com/dictionary/graven"
+    ],
+    "changes": [
+      {
+        "column": "meanings_ko",
+        "path": [
+          "1",
+          "meaning"
+        ],
+        "from": "engrave의 과거분사형 (고어): 새기다",
+        "to": "grave의 과거분사형: 새겨진, 조각된"
+      },
+      {
+        "column": "senses",
+        "path": [
+          "1",
+          "sense_ko"
+        ],
+        "from": "engrave의 과거분사형 (고어): 새기다",
+        "to": "grave의 과거분사형: 새겨진, 조각된"
+      }
+    ]
+  },
+  {
+    "word": "scarecrow",
+    "verdict": "hold",
+    "why": "straw man의 문자적 인형 뜻 존재 여부를 검증해야 한다. 논증 오류라는 비유만으로 동의 관계 전체를 배제하지 않는다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "plaint",
+    "verdict": "fix",
+    "why": "민사 소송 문서를 형사 절차의 고소장으로 옮긴 상세 뜻과 번역을 소장으로 구별한다. 일반 한탄 뜻은 보존한다.",
+    "sources": [
+      "https://www.collinsdictionary.com/dictionary/english/plaint"
+    ],
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "path": [],
+        "from": "(문어) 한탄, 비탄; (법률) 고소장",
+        "to": "(문어) 한탄, 비탄; (법률) 소장"
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "1",
+          "meaning"
+        ],
+        "from": "(영국 법률) 민사 소송의 고소장",
+        "to": "(영국 법률) 민사 소송의 소장"
+      },
+      {
+        "column": "senses",
+        "path": [
+          "1",
+          "sense_ko"
+        ],
+        "from": "(영국 법률) 민사 소송의 고소장",
+        "to": "(영국 법률) 민사 소송의 소장"
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "1",
+          "example_ko"
+        ],
+        "from": "서기는 고소장에 도장을 찍고 심리 날짜를 정했다.",
+        "to": "서기는 소장에 도장을 찍고 심리 날짜를 정했다."
+      }
+    ]
+  },
+  {
+    "word": "loophole",
+    "verdict": "hold",
+    "why": "법·계약만 허용한 노트의 제한이 의심되지만 벽의 구멍·탈출 수단이라는 역사적 어의의 원전 대조가 더 필요하다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "irreproachable",
+    "verdict": "hold",
+    "why": "사람 품행만이라는 노트와 병원 업무 품질 예문이 맞지 않는다. 물건·논리 수식을 포함하는 정도를 확인한 뒤 교정해야 한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "vicar",
+    "verdict": "hold",
+    "why": "가톨릭 대리 성직자·그리스도의 대리자라는 상세 뜻을 성공회 한정 노트가 배제한다. 교파별 직책 범위를 확인해야 한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "si",
+    "verdict": "fix",
+    "why": "국가들의 단위 제도 채택 의지를 근거 없이 비교한 낡은 예문을 SI의 과학적 사용을 보여 주는 자체 예문으로 바꾼다.",
+    "sources": [
+      "https://www.nist.gov/pml/owm/metric-si/si-units"
+    ],
+    "changes": [
+      {
+        "column": "example_en",
+        "path": [],
+        "from": "Today the United States is the only country in the world not totally committed to the Systeme International d'Unites",
+        "to": "Scientists use SI units to report their measurements."
+      }
+    ]
+  },
+  {
+    "word": "thoughtfulness",
+    "verdict": "hold",
+    "why": "생각에 잠기는 뜻을 노트가 배제한다. 배려라는 현재 예문은 정상이며 thoughtful과 명사 thoughtfulness 각각의 어의 확인을 남긴다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "rampant",
+    "verdict": "hold",
+    "why": "식물이 무성하다는 상세 뜻과 나쁜 것만 허용한 노트가 충돌한다. 문장학·생장 용례까지 포함하는 노트 교정 근거가 필요하다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "plentifully",
+    "verdict": "hold",
+    "why": "plenty의 부사 용법을 전면 금지하는 설명이 의심된다. 동사 수식과 형용사 정도 수식을 구분한 원전 확인을 남긴다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "malignity",
+    "verdict": "hold",
+    "why": "노트가 마음의 악의만으로 제한한다. 악성·유해성이라는 역사적 어의를 확인하지 않고 현대 예문만으로 뜻을 삭제하지 않는다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "unseasonable",
+    "verdict": "hold",
+    "why": "unseasoned와 뿌리가 다르다는 어원 설명은 검증이 필요하다. 현재 때 아닌 서리 예문의 뜻은 정상이다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "muffler",
+    "verdict": "hold",
+    "why": "목도리를 뜻하는 상세 예문이 있는데 노트는 scarf만 안내한다. 빈도 권고와 존재 부정을 구분해 후속 교정해야 한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "impudently",
+    "verdict": "hold",
+    "why": "answer to someone이 가능한 역사적 구문인지 확인하지 못했다. 현대 타동사 권고만으로 기존 문장을 확정 비문으로 처리하지 않는다.",
+    "changes": [],
+    "sources": []
+  }
+]

@@ -1,0 +1,177 @@
+[
+  {
+    "word": "multimillionaire",
+    "verdict": "hold",
+    "why": "billionaire보다 반드시 아래라는 노트는 상한이 없는 재산 범주와 대조해야 한다. 수백만 이상이라는 영문 정의는 상한을 두지 않는다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "roommate",
+    "verdict": "hold",
+    "why": "같은 방만 허용한 노트는 미국 영어의 같은 집 동거인 용법과 대조해야 한다. 현재 요리·설거지 예문은 방 공유 여부를 밝히지 않는다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "dossier",
+    "verdict": "hold",
+    "why": "s가 묵음이라는 노트와 도시에이라는 표기의 s 소리가 충돌한다. 프랑스어·영어 발음 차이를 공식 음성으로 확인해야 한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "overly",
+    "verdict": "hold",
+    "why": "too도 형용사 앞에서 수식하므로 둘의 위치가 다르다는 노트는 근거 확인이 필요하다. 현재 worried 수식은 정상이다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "sombrero",
+    "verdict": "hold",
+    "why": "철자에 h가 없는데 h를 발음하지 않는다고 설명한다. 다른 차용어의 노트가 섞였는지 발음과 함께 확인해야 한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "embryonic",
+    "verdict": "hold",
+    "why": "bry 강세 안내가 표준 발음의 on 음절과 맞는지 확인해야 한다. 배아·초기 단계 두 뜻은 정상이다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "lifespan",
+    "verdict": "hold",
+    "why": "실제 수명과 기대 수명 life expectancy를 혼동한 노트가 의심된다. 통계·인구학 원전에서 두 용어를 확인해야 한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "stratify",
+    "verdict": "hold",
+    "why": "stratums 복수를 금지한 노트는 strata 외 정규 복수형 등재와 대조해야 한다. 층을 나누는 동사 뜻은 정상이다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "cheroot",
+    "verdict": "hold",
+    "why": "첫 ch를 ʃ로 안내했으나 tʃ 발음과의 대조가 필요하다. 원어와 영어 차용 발음을 혼동하지 않도록 확인해야 한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "harrying",
+    "verdict": "hold",
+    "why": "y 앞에 자음이 없다는 설명은 실제 r 철자와 맞지 않는다. -ing 결합 때 y를 보존하는 규칙의 보정 대상으로 남긴다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "actualize",
+    "verdict": "hold",
+    "why": "self-actualization에서 나온 동사라는 어원·시대 설명이 의심된다. 최초 용례와 파생 순서를 원전에서 확인해야 한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "holm",
+    "verdict": "hold",
+    "why": "holm oak를 털가시나무로 옮긴 종명이 정확한지 확인해야 한다. 강가 평지·하중도라는 다른 어의는 보존한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "ops",
+    "verdict": "hold",
+    "why": "단수 op를 전면 금지했으나 covert op 같은 군사 용례를 확인해야 한다. operations 축약형이라는 핵심 뜻은 정상이다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "skitter",
+    "verdict": "hold",
+    "why": "사람에게 못 쓴다는 노트는 움직임의 비유 확장을 배제할 수 있다. 작은 동물·돌 예문만으로 주어 제한을 확정하지 않는다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "gerfalcon",
+    "verdict": "hold",
+    "why": "l이 묵음이라면서 팰컨·폴컨으로 적은 노트가 내부 모순이다. falcon 발음 변이를 공식 사전에서 확인해야 한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "militarily",
+    "verdict": "hold",
+    "why": "i가 두 번이라는 노트는 실제 세 번인 철자와 다르다. 군사적으로라는 뜻은 정상이며 철자 수 안내의 후속 교정이 필요하다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "spatially",
+    "verdict": "hold",
+    "why": "spacial을 비표준으로 단정한 노트는 변이 등재 여부 확인이 필요하다. c와 t의 차이를 단순 오기로 처리하지 않는다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "unrealistic",
+    "verdict": "hold",
+    "why": "기대·목표·계획에만 쓰인다는 제한은 묘사·인물·그림 수식과 대조해야 한다. 현재 기대 예문은 정상이다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "begonia",
+    "verdict": "hold",
+    "why": "Bégon을 식물학자라고 부른 노트는 후원자·행정가 전기와 대조해야 한다. 인명 어원 자체와 직업 설명을 구분한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "editorship",
+    "verdict": "hold",
+    "why": "-ship 접미사만으로 불가산이라고 단정한다. 편집장 자리·임기를 세는 용례와 대조가 필요하다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "gimbal",
+    "verdict": "hold",
+    "why": "g를 dʒ로만 읽으라는 노트는 경음 g의 표준 변이와 대조해야 한다. 현재 짐벌 장치·동사 뜻은 보존한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "motivational",
+    "verdict": "hold",
+    "why": "I am motivational은 동기를 받은 뜻과는 다르지만 동기를 주는 사람이라는 의미를 배제할 수 없다. 사람 주어 금지 규칙을 확인해야 한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "repatriation",
+    "verdict": "hold",
+    "why": "자발성·합의가 필수라는 노트는 강제 송환 용례와 대조해야 한다. 난민 송환의 법적 범위를 임의로 새 정의하지 않는다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "sumac",
+    "verdict": "hold",
+    "why": "향신료의 알레르기 위험이 거의 없다는 의료 단정은 확인하지 못했다. 식용 종의 구분과 개인 알레르기 위험을 원전으로 별도 검증해야 한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "unimaginably",
+    "verdict": "hold",
+    "why": "형용사 앞만 허용하고 동사 수식을 금지한 노트는 방식·정도 부사의 배치 용례 확인이 필요하다. 현재 great 수식은 정상이다.",
+    "changes": [],
+    "sources": []
+  }
+]

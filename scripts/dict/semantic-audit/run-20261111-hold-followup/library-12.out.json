@@ -1,0 +1,187 @@
+[
+  {
+    "word": "boxplots",
+    "verdict": "hold",
+    "why": "정의가 상자로 분포를 나타낸다고 설명하는데 노트는 상자와 무관하다고 해 내부적으로 충돌한다. 공식 통계 도표 정의 확인 전 보류한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "breccia",
+    "verdict": "hold",
+    "why": "각력암 뜻과 화산 예문은 맞다. 표제어에 없는 ch를 발음 대상으로 적은 노트는 실제 cc의 표준 발음 확인 전 보류한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "celebratory",
+    "verdict": "hold",
+    "why": "축하의 건배 예문은 맞다. 둘째 음절 강세로 고정한 안내는 영미 발음 변이와 명사 앞 전용 여부 확인 전 보류한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "cloaca",
+    "verdict": "hold",
+    "why": "총배설강·하수도 뜻이 각 예문에 나뉘어 있다. 복수 어말 siː 안내와 배아의 분화 설명은 공식 발음·발생학 원전 확인 전 보류한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "connector",
+    "verdict": "hold",
+    "why": "연결 부품 뜻과 예문은 맞다. 사람을 이어 주는 사람이라는 용법을 전면 배제한 노트는 공식 사전 범위 확인 전 보류한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "dudesses",
+    "verdict": "hold",
+    "why": "입력은 Twain 조어라는 설명을 일관되게 명시한다. 실제 최초 용례·현대 잔존 여부와 dude의 성중립 범위는 역사 자료 확인 전 보류한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "fundamentalism",
+    "verdict": "hold",
+    "why": "종교적 근본주의의 뜻과 예문은 맞다. ism 어미만으로 관사를 금지하는 규칙은 특정 유형·한정 문법 확인 전 보류한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "giardiasis",
+    "verdict": "fix",
+    "why": "NHS는 지아르디아증의 항생제 치료를 설명하고 CDC도 metronidazole 등을 효과적인 약으로 명시한다. 원충 감염이라는 이유로 항생제가 듣지 않는다고 한 노트의 인과적 단정을 바로잡고 처방·용량 권고는 추가하지 않는다.",
+    "changes": [
+      {
+        "column": "korean_learner_note",
+        "path": [],
+        "from": "철자대로 '기아르디아시스'가 아니라 [ˌdʒiːɑːrˈdaɪəsɪs] 로 읽고, 세균이 아니라 원충 감염이라 일반 항생제가 듣지 않는다.",
+        "to": "철자대로 '기아르디아시스'가 아니라 [ˌdʒiːɑːrˈdaɪəsɪs]로 읽는다. 원충 감염이지만 일부 항생제가 치료에 쓰이므로 항생제가 전혀 듣지 않는다고 단정하면 안 된다."
+      }
+    ],
+    "sources": [
+      "https://www.nhs.uk/conditions/giardiasis/",
+      "https://www.cdc.gov/giardia/hcp/clinical-care/"
+    ]
+  },
+  {
+    "word": "headscarf",
+    "verdict": "hold",
+    "why": "머릿수건 뜻과 예문은 맞다. headscarfs를 금지한 복수형 안내는 표준 변이의 공식 등재 확인 전 보류한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "hullaballoo",
+    "verdict": "hold",
+    "why": "큰 소란이라는 뜻과 예문은 맞다. 두 철자의 상대적 표준성·빈도는 사전의 변이 표기 확인 없이는 오류로 확정하지 않는다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "insolation",
+    "verdict": "hold",
+    "why": "일사량 뜻과 예문은 맞다. 두 단어 모두 s가 하나여서 구별 기준으로 제시한 노트가 혼동을 부른다. 공식 철자 확인 후 교정할 대상으로 보류한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "lach",
+    "verdict": "hold",
+    "why": "예문과 상세 뜻은 laches를 명시한다. lach가 실제 역사 단수 표제어인지 확인하기 전 형평법 용어의 형태를 추정해 바꾸지 않는다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "matriarchal",
+    "verdict": "hold",
+    "why": "여성 중심의 상속 예문은 뜻과 맞다. 한국어 근사 표기는 정밀 IPA가 아니므로 자음 오기를 단정하지 않고 공식 발음 대조 전 보류한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "missel",
+    "verdict": "hold",
+    "why": "개똥지빠귀라는 한국어 종명과 missel thrush의 학명 대응이 필요하다. 서로 다른 지빠귀 종을 추측으로 치환하지 않는다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "neurodegenerative",
+    "verdict": "hold",
+    "why": "신경퇴행성 질환 예문과 뜻은 맞다. 형용사 뒤에 disease·disorder를 반드시 붙이라는 규칙은 서술적 의학 용례 확인 전 보류한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "overspend",
+    "verdict": "hold",
+    "why": "과소비 자동사 예문은 맞다. 타동사 목적어를 전면 금지한 노트는 공식 사전의 문형 범위 확인 전 보류한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "phlox",
+    "verdict": "hold",
+    "why": "관상용 식물 뜻과 예문은 맞다. phloxes를 금지하는 노트는 공식 복수형 변이 확인 전 보류한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "polygyny",
+    "verdict": "hold",
+    "why": "일부다처와 동물 번식 뜻은 각 예문에 맞다. polygamy 설명에서 같은 한국어가 반복되어 일부다부와의 상위 개념 구분이 흐려지므로 공식 정의 대조 전 보류한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "refocus",
+    "verdict": "hold",
+    "why": "refocus on 자동사 예문은 맞다. 논의·관심을 목적어로 받는 타동사까지 배제한 것인지 공식 문형 확인 전 보류한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "salivary",
+    "verdict": "hold",
+    "why": "침샘 예문과 타액의 뜻은 맞다. gland 앞에만 가깝게 제한하는 노트는 효소·분비량 등 의학 결합 확인 전 보류한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "squill",
+    "verdict": "hold",
+    "why": "상세 뜻이 Scilla 식물·약제·해총·갯가재를 구별한다. 옛 과 분류를 단순 오류로 만들지 않고 약제 대상 종과 한국어 식물명은 기관 원전 확인 전 보류한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "toises",
+    "verdict": "hold",
+    "why": "프랑스 옛 단위와 예문은 맞다. 영어 복수에서 어말 s를 발음하지 않는다는 노트는 영어와 프랑스어 발음을 나눠 확인할 때까지 보류한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "trivium",
+    "verdict": "hold",
+    "why": "기초 삼학과의 뜻과 예문은 맞다. trivia가 아닌 trivia라는 노트는 자기모순이지만 정확한 허용 복수형을 공식 사전 확인 전 추정하지 않는다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "uncharacteristically",
+    "verdict": "hold",
+    "why": "평소답지 않다는 뜻과 예문은 맞다. 평소 모습을 안다는 의미 조건을 직접 만난 경험의 필수 조건으로 바꾼 노트는 공식 용법 확인 전 보류한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "vitiligo",
+    "verdict": "hold",
+    "why": "백반증의 뜻과 예문은 맞다. 주강세·모음 안내 및 백색증과의 구분을 공식 발음·의학 정의로 대조하기 전 보류한다.",
+    "changes": [],
+    "sources": []
+  }
+]

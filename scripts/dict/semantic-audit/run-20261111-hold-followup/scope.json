@@ -1,0 +1,28 @@
+{
+  "status": "SEMANTIC_REVIEW_COMPLETE_COPY_CONTEXT_IN_PROGRESS",
+  "reviewed_words": 1051,
+  "fix_words": 100,
+  "fix_paths": 201,
+  "no_change_words": 23,
+  "hold_words": 928,
+  "owners": {
+    "root": 76,
+    "vocab": 325,
+    "library": 325,
+    "learning": 325
+  },
+  "available_concurrency_slots": 4,
+  "db_writes": false,
+  "priority": "Learner-visible wrong meaning, POS and example first; harmful categorical grammar notes next.",
+  "review_semantics": "Fix denotes the explicit source-backed paths only, not exhaustive certification of a word. No-change refutes the specific prior suspicion only. Unverified text and valid polysemy are retained.",
+  "copy_candidate_scope": "Agent copy exports include published rows matching actual old changed values. Root separately reviewed all 234 rows of its potentially propagated headwords.",
+  "sql_status": "NOT_GENERATED_NOT_APPROVED",
+  "excluded": [
+    "Personal vocabulary",
+    "Source originals",
+    "Publication state",
+    "Schema",
+    "Row insertion/deletion",
+    "Bulk synonym/IPA/collocation fills"
+  ]
+}

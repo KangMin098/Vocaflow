@@ -1,0 +1,213 @@
+[
+  {
+    "word": "bequeath",
+    "verdict": "hold",
+    "why": "노트의 유언·사후에만 한정하는 문구와 후세에 전한다는 비유 뜻의 관계는 확인되지 않았다. 본뜻과 비유 뜻은 유지하고 절대적 제한은 보류한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "ferret",
+    "verdict": "hold",
+    "why": "흰담비라는 한국어 동물명의 관용 번역 여부와 페럿·흰족제비·담비의 분류를 일차 동물 자료로 대조하지 않아 변경하지 않는다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "artful",
+    "verdict": "hold",
+    "why": "솜씨 좋은 배치라는 상세 뜻이 부정 평가만이라는 노트와 충돌하지만 평가 범위의 사전 용례 확인을 남겨 둔다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "impassable",
+    "verdict": "hold",
+    "why": "지형에만 한정한 노트와 비유적 난관의 상세 뜻이 충돌한다. 비유 용례의 정당성을 확인하기 전 기존 뜻은 유지한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "squadron",
+    "verdict": "hold",
+    "why": "기병 중대라는 상세 뜻과 육군에 쓰지 않는다는 노트가 충돌한다. 국가·군별 단위 체계 근거를 확인하지 않아 보류한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "satisfactorily",
+    "verdict": "hold",
+    "why": "겨우 수준을 채웠다는 노트의 제한은 뜻보다 강하지만 공식 용례에 따른 평가 강도의 확인을 남겨 둔다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "lisp",
+    "verdict": "hold",
+    "why": "made 뒤의 sounds를 명사로도 읽을 수 있어 단순 s 삭제로 문법 오류가 확정되지 않는다. 의도한 사역구조와 산출구조를 추가 확인해야 한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "sociable",
+    "verdict": "hold",
+    "why": "모임의 화기애애함을 나타내는 상세 뜻이 노트의 사람 성격만이라는 제한과 충돌하나 원전 확인을 남겨 둔다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "comparable",
+    "verdict": "hold",
+    "why": "가격과 상점을 비교하는 축약 표현은 교정 후보지만 일상적 비교 생략의 허용 여부를 확인하지 않아 필수 오류로 확정하지 않는다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "swindle",
+    "verdict": "hold",
+    "why": "정상 명사 뜻이 함께 있어 노트의 품사 오류 평가는 낡아 보인다. 명사·동사 자체는 정상이며 편집 평가 문구만 추후 근거 확인한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "mystify",
+    "verdict": "hold",
+    "why": "대표 예문의 당혹스럽게 하다는 정상이고 신비화 뜻을 배제하는 노트 범위만 불확실하므로 보류한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "austerity",
+    "verdict": "fix",
+    "why": "국가의 austerity measures는 긴축 정책인데 뜻이 엄격함만으로 표시되어 경제 의미가 빠졌다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "path": [],
+        "from": "엄격함",
+        "to": "엄격함, 검소함; (경제) 긴축, 긴축 정책"
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "meaning"
+        ],
+        "from": "엄격함",
+        "to": "엄격함, 검소함; (경제) 긴축, 긴축 정책"
+      }
+    ],
+    "sources": [
+      "https://dictionary.cambridge.org/dictionary/english/austerity"
+    ]
+  },
+  {
+    "word": "showy",
+    "verdict": "hold",
+    "why": "꽃의 화사함을 나타내는 상세 뜻이 노트의 부정 평가만이라는 제한과 충돌한다. 꽃 용례의 사전 근거를 아직 확인하지 않았다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "fisher",
+    "verdict": "hold",
+    "why": "현대 성중립 어부 용법이 옛말이라는 노트와 충돌할 가능성이 있으나 현행 공식 용례를 확인하지 않아 보류한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "tenement",
+    "verdict": "hold",
+    "why": "현재 예문의 뉴욕 빈곤층 공동주택 뜻은 맞다. 지역별 중립 용법까지 일반화한 제한은 별도 사전 확인이 필요하다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "naturalist",
+    "verdict": "hold",
+    "why": "naturist와 두 글자가 다른데 한 글자 차이라고 적은 노트는 오기 후보이나 이번 확정 수정은 학습자 뜻·예문 오류부터 우선한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "legged",
+    "verdict": "hold",
+    "why": "명사 앞 four-legged 하이픈이 표준이나 붙임표 생략을 필수 내용 오류로 확정할 스타일 근거는 확인하지 않았다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "bargaining",
+    "verdict": "hold",
+    "why": "노트는 bargain의 거래·합의 뜻을 누락할 수 있지만 대표 협상 뜻과 예문은 정상이다. 노트 범위 확인을 남겨 둔다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "vestment",
+    "verdict": "hold",
+    "why": "직위 예복 뜻과 종교 의식만이라는 노트가 충돌한다. 종교 밖 용례의 현재성 확인 전 보류한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "soever",
+    "verdict": "hold",
+    "why": "실제 예문은 how great soever로 분리되어 노트의 whatsoever라는 지칭이 맞지 않는다. 역사적 문형 근거 확인을 남겨 둔다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "unmitigated",
+    "verdict": "hold",
+    "why": "success와 함께 쓰인 예문과 불가능하다는 노트가 직접 충돌한다. 긍정 명사 결합의 공식 용례를 확인하기 전 양쪽을 보존한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "prevalence",
+    "verdict": "fix",
+    "why": "질환의 prevalence는 특정 시점·기간의 유병 비율을 나타내며 현재 뜻에는 역학의 유병률 뜻이 빠졌다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "path": [],
+        "from": "보급, 유행",
+        "to": "보급, 유행; (역학) 유병률"
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "meaning"
+        ],
+        "from": "보급, 유행",
+        "to": "보급, 유행; (역학) 유병률"
+      }
+    ],
+    "sources": [
+      "https://www.cdc.gov/nchs/hus/sources-definitions/prevalence.htm"
+    ]
+  },
+  {
+    "word": "sallies",
+    "verdict": "hold",
+    "why": "sally의 동사와 명사 재담 뜻이 혼재해 있다. 희귀 동사 재담 용법을 확인하지 않고 정상 명사 뜻을 제거하지 않는다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "unsubstantial",
+    "verdict": "hold",
+    "why": "허술한 구조물 예문에 맞는 견고하지 않다는 뜻의 사전 근거가 더 필요하며 비표준 여부도 확인하지 않아 보류한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "redoubtable",
+    "verdict": "hold",
+    "why": "redoubtably 파생형을 명시한 상세 설명은 파생어 모델일 수 있어 단독 부사 표기만으로 삭제·교정하지 않는다.",
+    "changes": [],
+    "sources": []
+  }
+]

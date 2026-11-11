@@ -1,0 +1,502 @@
+[
+  {
+    "word": "meeting",
+    "why": "업무 회의만으로 뜻을 제한하고 hold/have를 약속 자체와 연결한 설명을 일반 만남과 회의 구문으로 구별한다.",
+    "sources": [
+      "https://dictionary.cambridge.org/dictionary/english/meeting"
+    ],
+    "changes": [
+      {
+        "column": "korean_learner_note",
+        "path": [],
+        "from": "한국어 \"미팅\"의 이성 소개 자리라는 뜻은 없다. 영어 meeting 은 업무 회의이며, 약속은 hold 나 have 와 짝을 이룬다.",
+        "to": "업무 회의뿐 아니라 일반적인 모임·만남에도 쓴다. have/hold a meeting은 회의를 열다는 뜻이며, 사람을 만날 약속은 문맥에 따라 appointment나 plans to meet로 표현한다."
+      }
+    ]
+  },
+  {
+    "word": "given",
+    "why": "문두에 없는 대표 수동태 예문을 문두 전치사 예문이라고 설명한 참조 오류를 고친다.",
+    "sources": [
+      "https://dictionary.cambridge.org/dictionary/english/given"
+    ],
+    "changes": [
+      {
+        "column": "korean_learner_note",
+        "path": [],
+        "from": "예문처럼 문두에 오면 전치사처럼 '~를 고려하면'이라는 뜻이 된다. give 의 과거형은 gave 이고 given 은 과거분사다.",
+        "to": "대표 예문의 was given은 give의 과거분사로, 무엇을 받았다는 수동태이다. Given the rain처럼 이유·상황을 앞세우면 '~을 고려하면'이라는 전치사 용법이다. give의 과거형은 gave다."
+      }
+    ]
+  },
+  {
+    "word": "rapidly",
+    "why": "사람이 말하거나 움직이는 동작에는 부사를 쓸 수 없다고 한 배타적 제한을 완화한다.",
+    "sources": [
+      "https://dictionary.cambridge.org/dictionary/english/rapidly"
+    ],
+    "changes": [
+      {
+        "column": "korean_learner_note",
+        "path": [],
+        "from": "변화·증가·성장의 속도에 어울린다. 사람이 빨리 걷거나 말한다는 뜻으로 쓰면 어색하고 그때는 quickly·fast를 쓴다.",
+        "to": "빠른 변화·증가·성장을 말할 때 자주 쓴다. 동작이 빠르다는 뜻으로도 쓰므로 speak rapidly처럼 말하는 속도를 나타낼 수도 있다."
+      }
+    ]
+  },
+  {
+    "word": "fourth",
+    "why": "현재 my fourth 예문과 충돌하는 서수 앞 the 필수 규칙을 바로잡는다.",
+    "sources": [
+      "https://dictionary.cambridge.org/dictionary/english/fourth",
+      "https://dictionary.cambridge.org/grammar/british-grammar/be"
+    ],
+    "changes": [
+      {
+        "column": "korean_learner_note",
+        "path": [],
+        "from": "forth(앞으로)와 발음이 같아 철자를 섞기 쉽다. 서수라 앞에 the 를 붙이고, 4분의 1이라는 뜻으로도 쓴다.",
+        "to": "forth(앞으로)와 발음이 같아 철자를 구별해야 한다. the fourth floor처럼 the와 쓰기도 하지만 my fourth coffee처럼 소유 한정사 뒤에서는 the를 함께 쓰지 않는다. fourth는 4분의 1이라는 명사 뜻도 있다."
+      }
+    ]
+  },
+  {
+    "word": "mistaken",
+    "why": "정상 상세 예문 mistaken belief를 배제하던 사람·사물 이분법을 고친다.",
+    "sources": [
+      "https://dictionary.cambridge.org/dictionary/english/mistaken"
+    ],
+    "changes": [
+      {
+        "column": "korean_learner_note",
+        "path": [],
+        "from": "사람이 틀렸을 때는 I was mistaken 이고, 사물이 틀렸을 때는 wrong 을 쓴다. mistaken about + 대상 구조이며 mistake 는 명사·동사로 형태가 다르다.",
+        "to": "사람이 잘못 알고 있을 때 be mistaken about ~을 쓴다. a mistaken belief처럼 생각·판단이 잘못됐다는 뜻으로 명사를 꾸밀 수도 있다. mistake는 명사와 동사로도 쓰인다."
+      }
+    ]
+  },
+  {
+    "word": "flying",
+    "why": "날 수 있는 특성을 전면 배제한 설명을 공식 학습사전의 정의에 맞춘다.",
+    "sources": [
+      "https://dictionary.cambridge.org/dictionary/learner-english/flying"
+    ],
+    "changes": [
+      {
+        "column": "korean_learner_note",
+        "path": [],
+        "from": "'나는 중인'이지 '날 수 있는'이 아니다. 비행 자체는 flight 로 a two-hour flight 처럼 쓴다.",
+        "to": "날고 있는 상태뿐 아니라 flying insects처럼 날아다니는 종류나 날 수 있는 특성을 나타내기도 한다. 비행 자체는 flight라 하며 a two-hour flight처럼 쓴다."
+      }
+    ]
+  },
+  {
+    "word": "suspicious",
+    "why": "사람이면 의심하는 쪽이라는 제한이 수상한 사람 용법을 배제하지 않도록 한다.",
+    "sources": [
+      "https://dictionary.cambridge.org/dictionary/english/suspicious"
+    ],
+    "changes": [
+      {
+        "column": "korean_learner_note",
+        "path": [],
+        "from": "방향이 둘이다 — 사람이 주어면 '의심하는'(suspicious of him), 사물이 주어면 '수상한'(a suspicious package). 문맥으로 갈라 읽어야 한다.",
+        "to": "'수상한'과 '의심하는' 두 방향으로 쓰인다. suspicious of ~는 '~을 의심하는' 뜻이며, a suspicious person처럼 사람 자체가 수상하다는 뜻도 가능하므로 문맥으로 구별한다."
+      }
+    ]
+  },
+  {
+    "word": "understood",
+    "why": "현재 대표 예문에 존재하지 않는 the understood provisos를 인용한 낡은 참조를 교체한다.",
+    "sources": [
+      "https://dictionary.cambridge.org/dictionary/english/understood"
+    ],
+    "changes": [
+      {
+        "column": "korean_learner_note",
+        "path": [],
+        "from": "예문의 the understood provisos 는 '말하지 않아도 통하는(암묵의)'이라는 형용사 쓰임이라 '이해했다'는 과거형 풀이와 어긋난다.",
+        "to": "understand의 과거형·과거분사다. 대표 예문의 She understood는 '그녀가 이해했다'라는 과거형이다. it was understood that ~는 문맥에 따라 '~하기로 서로 양해되어 있었다'라는 뜻도 된다."
+      }
+    ]
+  },
+  {
+    "word": "suitable",
+    "why": "현재 suitable for the occasion과 충돌하는 상황=to 고정 규칙을 고친다.",
+    "sources": [
+      "https://dictionary.cambridge.org/dictionary/english/suitable"
+    ],
+    "changes": [
+      {
+        "column": "korean_learner_note",
+        "path": [],
+        "from": "용도·대상은 suitable for, 상황은 suitable to 로 받는다. 전치사 없이 명사를 바로 붙이지 않는다.",
+        "to": "적합한 대상·용도·상황을 말할 때 suitable for ~를 자주 쓴다. suitable to ~도 가능하며, 상황이면 반드시 to를 써야 하는 것은 아니다. a suitable dress처럼 명사 앞에서도 쓸 수 있다."
+      }
+    ]
+  },
+  {
+    "word": "telling",
+    "why": "현재분사의 뜻을 영어 표제어 자체로 반복해 전달하지 못한 대표 한국어 뜻을 보완한다.",
+    "sources": [
+      "https://dictionary.cambridge.org/dictionary/english/tell"
+    ],
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "path": [],
+        "from": "telling; (형용사) 의미심장한, 많은 것을 말해 주는",
+        "to": "말하는, 이야기하는 (tell의 현재분사); (형용사) 의미심장한, 많은 것을 말해 주는"
+      }
+    ]
+  },
+  {
+    "word": "lo",
+    "why": "보라라는 고풍스러운 감탄사 용법을 부사로 표시한 품사와 현대 용례 전면 부정 노트를 고친다.",
+    "sources": [
+      "https://dictionary.cambridge.org/us/dictionary/english/lo?topic=expressions-of-surprise",
+      "https://www.oxfordlearnersdictionaries.com/us/definition/english/lo"
+    ],
+    "changes": [
+      {
+        "column": "pos",
+        "path": [],
+        "from": "adverb",
+        "to": "interjection"
+      },
+      {
+        "column": "primary_pos",
+        "path": [],
+        "from": "adverb",
+        "to": "interjection"
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "pos"
+        ],
+        "from": "adverb",
+        "to": "interjection"
+      },
+      {
+        "column": "senses",
+        "path": [
+          "0",
+          "pos"
+        ],
+        "from": "adverb",
+        "to": "interjection"
+      },
+      {
+        "column": "korean_learner_note",
+        "path": [],
+        "from": "성경·고문에 나오는 감탄사로 현대 영어에서는 쓰지 않는다. 유일하게 남은 형태가 lo and behold 다.",
+        "to": "'보라, 자' 하고 주의를 끄는 고풍스러운 감탄사다. 성경·문학적 문체에서 볼 수 있으며, 현대에는 lo and behold라는 표현에서도 쓰인다."
+      }
+    ]
+  },
+  {
+    "word": "victorious",
+    "why": "현재 명사 앞 수식 예문과 충돌하는 서술 형용사 한정 설명을 고친다.",
+    "sources": [
+      "https://dictionary.cambridge.org/dictionary/english/victorious"
+    ],
+    "changes": [
+      {
+        "column": "korean_learner_note",
+        "path": [],
+        "from": "'이기다'는 win이고 victorious는 be victorious in·over 형태의 서술 형용사다. 승리라는 명사는 victory.",
+        "to": "승리했다는 뜻의 형용사로, the victorious team처럼 명사 앞에서도 쓰고 emerge victorious처럼 서술적으로도 쓴다. 승리라는 명사는 victory다."
+      }
+    ]
+  },
+  {
+    "word": "recount",
+    "why": "붙여 쓰면 이야기하다만 된다는 철자별 의미의 잘못된 배타적 구분을 고친다.",
+    "sources": [
+      "https://dictionary.cambridge.org/dictionary/english/recount"
+    ],
+    "changes": [
+      {
+        "column": "korean_learner_note",
+        "path": [],
+        "from": "붙여 쓴 recount 는 '자세히 이야기하다', 하이픈을 넣은 re-count 는 '다시 세다'로 강세와 뜻이 갈린다.",
+        "to": "recount는 '자세히 이야기하다'와 '다시 세다' 두 동사 뜻이 있다. 다시 세다는 뜻을 re-count로 구별해 적기도 하지만, 붙여 쓴 recount에도 그 뜻이 있다. 재검표를 뜻하는 명사 용법도 구별한다."
+      }
+    ]
+  },
+  {
+    "word": "usage",
+    "why": "water usage의 정상적인 사용량 뜻을 배제한 설명을 고친다.",
+    "sources": [
+      "https://dictionary.cambridge.org/us/example/english/water-usage"
+    ],
+    "changes": [
+      {
+        "column": "korean_learner_note",
+        "path": [],
+        "from": "쓰는 행위·사용량은 use 이고, 관습적으로 굳은 쓰임새·어법이 usage 다 — water use 와 English usage 를 비교해 보면 갈린다.",
+        "to": "언어의 쓰임·어법뿐 아니라 사용이나 사용량도 뜻한다. English usage는 영어 어법, water usage는 물 사용·사용량을 가리킨다. use와 일부 의미가 겹치므로 뜻을 철저히 이분하지 않는다."
+      }
+    ]
+  },
+  {
+    "word": "furnace",
+    "why": "공기를 데우는 난방용 furnace를 물을 데우는 boiler와 같은 보일러로 번역한 뜻과 예문 번역을 고친다.",
+    "sources": [
+      "https://www.regulations.doe.gov/product-lookup/furnaces-and-boilers"
+    ],
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "path": [],
+        "from": "금속을 녹이는 용광로; 건물 난방용 보일러; 비유적으로 매우 뜨거운 장소",
+        "to": "금속을 녹이는 용광로; 건물 난방용 온풍기; 비유적으로 매우 뜨거운 장소"
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "1",
+          "meaning"
+        ],
+        "from": "건물 난방용 보일러",
+        "to": "건물 난방용 온풍기"
+      },
+      {
+        "column": "senses",
+        "path": [
+          "1",
+          "sense_ko"
+        ],
+        "from": "건물 난방용 보일러",
+        "to": "건물 난방용 온풍기"
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "1",
+          "example_ko"
+        ],
+        "from": "냉난방 공조 서비스에는 난방 보일러 정비가 포함된다.",
+        "to": "냉난방 공조 서비스에는 난방 온풍기 정비가 포함된다."
+      }
+    ]
+  },
+  {
+    "word": "stupefy",
+    "why": "멍한 상태를 명한 상태로 잘못 적은 한국어 오타를 기존 대표 뜻·예문 번역과 일치시킨다.",
+    "sources": [
+      "https://dictionary.cambridge.org/dictionary/english/stupefy"
+    ],
+    "changes": [
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "meaning"
+        ],
+        "from": "충격·약물로 정신을 잃거나 명한 상태로 만들다",
+        "to": "충격·약물로 정신을 잃거나 멍한 상태로 만들다"
+      },
+      {
+        "column": "senses",
+        "path": [
+          "0",
+          "sense_ko"
+        ],
+        "from": "충격·약물로 정신을 잃거나 명한 상태로 만들다",
+        "to": "충격·약물로 정신을 잃거나 멍한 상태로 만들다"
+      }
+    ]
+  },
+  {
+    "word": "freshly",
+    "why": "갓 구운이라는 현재 예문 뜻이 없는 신선하게 단독 번역에 시간 뜻을 보완한다.",
+    "sources": [
+      "https://dictionary.cambridge.org/dictionary/english/freshly",
+      "https://www.oxfordlearnersdictionaries.com/definition/english/freshly"
+    ],
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "path": [],
+        "from": "신선하게",
+        "to": "신선하게; 갓, 최근에"
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "meaning"
+        ],
+        "from": "신선하게",
+        "to": "신선하게; 갓, 최근에"
+      }
+    ]
+  },
+  {
+    "word": "seriousness",
+    "why": "현재 예문과 한국어 번역이 가리키는 상황의 심각성을 뜻풀이에 보완한다.",
+    "sources": [
+      "https://dictionary.cambridge.org/dictionary/english/seriousness"
+    ],
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "path": [],
+        "from": "진지함",
+        "to": "진지함; 심각성, 중대함"
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "meaning"
+        ],
+        "from": "진지함",
+        "to": "진지함; 심각성, 중대함"
+      }
+    ]
+  },
+  {
+    "word": "grammar",
+    "why": "정상 가산 문법책과 여러 체계의 복수형까지 금지한 설명을 고친다.",
+    "sources": [
+      "https://dictionary.cambridge.org/dictionary/english/grammar"
+    ],
+    "changes": [
+      {
+        "column": "korean_learner_note",
+        "path": [],
+        "from": "끝을 -er 로 적는 grammer 는 아주 흔한 철자 실수다. 셀 수 없어 grammars 로 쓰지 않는다.",
+        "to": "철자는 grammar이며 grammer로 적지 않도록 주의한다. 문법이라는 추상적 뜻은 보통 불가산이지만, 문법책이나 구별되는 문법 체계를 셀 때는 a grammar·grammars도 가능하다."
+      }
+    ]
+  },
+  {
+    "word": "plod",
+    "why": "대표 동사 예문과 pos가 일치하도록 잘못된 primary_pos를 고치고, 실제 to plod를 명사라고 한 노트를 교체한다.",
+    "sources": [
+      "https://dictionary.cambridge.org/dictionary/english/plod"
+    ],
+    "changes": [
+      {
+        "column": "primary_pos",
+        "path": [],
+        "from": "noun",
+        "to": "verb"
+      },
+      {
+        "column": "korean_learner_note",
+        "path": [],
+        "from": "동사 표제어지만 예문은 터덜터덜 걷는 길이라는 명사 용법이다. 동사로는 plod along·plod on 처럼 방향어와 함께 쓴다.",
+        "to": "대표 예문의 to plod는 '터덜터덜 걷다'라는 동사 용법이다. plod through the mud처럼 방향·장소 표현과 함께 쓰며, a plod는 무겁고 느린 걸음을 뜻하는 명사 용법이다."
+      }
+    ]
+  },
+  {
+    "word": "wrongly",
+    "why": "현재 spelled the word wrongly를 잘못 배제하는 동사 뒤 wrong 고정 규칙을 고친다.",
+    "sources": [
+      "https://dictionary.cambridge.org/dictionary/english/wrongly"
+    ],
+    "changes": [
+      {
+        "column": "korean_learner_note",
+        "path": [],
+        "from": "과거분사나 동사 앞에는 wrongly(wrongly accused), 동사 뒤에는 wrong(You guessed wrong)을 쓴다.",
+        "to": "'잘못, 부정확하게'라는 부사다. wrongly accused처럼 분사 앞에도, spell a word wrongly처럼 동사·목적어 뒤에도 쓸 수 있다. 동사 뒤에 온다는 이유만으로 반드시 wrong으로 바꾸지는 않는다."
+      }
+    ]
+  },
+  {
+    "word": "systematic",
+    "why": "한 글자 차이라는 철자 수를 실제 두 글자 at 차이와 일치시킨다.",
+    "sources": [
+      "https://www.collinsdictionary.com/dictionary/english/systematic"
+    ],
+    "changes": [
+      {
+        "column": "korean_learner_note",
+        "path": [],
+        "from": "systemic(체계 전체에 퍼진)과 한 글자 차이로 뜻이 다르다. 빠짐없이 순서대로 하는 방식이 systematic.",
+        "to": "systemic(체계 전체에 퍼진)과 철자·뜻을 구별한다. systematic에서 at 두 글자를 빼면 systemic이 된다. systematic은 정해진 방법이나 계획에 따라 체계적으로 하는 것을 뜻한다."
+      }
+    ]
+  },
+  {
+    "word": "deuce",
+    "why": "테니스 40-40 점수를 배구에도 적용한 오류를 종목별로 구별하고, 공개 사본 전량 문맥에서 반복 확인한 카드·주사위·옛 구어의 악마 및 강조 용법을 대표 뜻에 보완한다.",
+    "sources": [
+      "https://www.fivb.com/wp-content/uploads/2025/01/FIVB-Volleyball_Rules2025_2028-EN.pdf",
+      "https://www.itftennis.com/en/about-us/organisation/tennis-glossary/",
+      "https://www.collinsdictionary.com/dictionary/english/deuce"
+    ],
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "path": [],
+        "from": "(테니스·배구) 듀스 — 40-40 동점, 연속 2점을 따야 이기는 상황",
+        "to": "듀스(테니스·배구의 동점 상황); 2 끗 카드·주사위의 2; (옛 구어) 악마, 놀람·짜증·강조 표현"
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "meaning"
+        ],
+        "from": "(테니스·배구) 듀스 — 40-40 동점, 연속 2점을 따야 이기는 상황",
+        "to": "듀스 — 테니스의 40-40, 배구의 보통 24-24(최종 5세트는 14-14)부터 두 점 차가 나야 이기는 동점 상황"
+      },
+      {
+        "column": "senses",
+        "path": [
+          "0",
+          "sense_ko"
+        ],
+        "from": "(테니스·배구) 듀스 — 40-40 동점, 연속 2점을 따야 이기는 상황",
+        "to": "듀스 — 테니스의 40-40, 배구의 보통 24-24(최종 5세트는 14-14)부터 두 점 차가 나야 이기는 동점 상황"
+      }
+    ]
+  },
+  {
+    "word": "continuance",
+    "why": "법원이 continuance를 허가한다는 실제 예문에 필요한 심리 연기 뜻을 기존 계속·지속과 함께 수록한다.",
+    "sources": [
+      "https://www.law.cornell.edu/wex/continuance"
+    ],
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "path": [],
+        "from": "계속, 지속",
+        "to": "계속, 지속; (미국 법률) 심리·재판의 연기"
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "meaning"
+        ],
+        "from": "계속, 지속",
+        "to": "계속, 지속; (미국 법률) 심리·재판의 연기"
+      }
+    ]
+  },
+  {
+    "word": "spar",
+    "why": "실제 권투 동사 예문을 배의 활대 명사 예문으로 잘못 참조한 노트를 고친다.",
+    "sources": [
+      "https://www.collinsdictionary.com/dictionary/english/spar"
+    ],
+    "changes": [
+      {
+        "column": "korean_learner_note",
+        "path": [],
+        "from": "권투에서는 spar with ~ 로 with 를 붙인다. 예문처럼 배의 '활대'라는 전혀 다른 명사 뜻이 있어 문맥으로 갈라야 한다.",
+        "to": "대표 예문의 spar with a partner는 상대와 가볍게 치고받으며 권투 연습을 한다는 동사 용법이다. spar는 배의 돛대·활대에 쓰는 긴 원재나 항공기 날개보를 뜻하는 명사로도 쓰인다."
+      }
+    ]
+  }
+]

@@ -1,0 +1,197 @@
+[
+  {
+    "word": "nato",
+    "verdict": "fix",
+    "why": "북대서양조약기구의 공식 약자 NATO를 문장 안에서 소문자로 적은 예문만 고친다.",
+    "changes": [
+      {
+        "column": "example_en",
+        "path": [],
+        "from": "Several nato countries sent tents and blankets after the earthquake.",
+        "to": "Several NATO countries sent tents and blankets after the earthquake."
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "example"
+        ],
+        "from": "Several nato countries sent tents and blankets after the earthquake.",
+        "to": "Several NATO countries sent tents and blankets after the earthquake."
+      }
+    ],
+    "sources": [
+      "https://nato.int/en/about-us/organization/founding-treaty"
+    ]
+  },
+  {
+    "word": "nonsentient",
+    "verdict": "hold",
+    "why": "감각·지각의 유무와 생물·무생물의 범주를 구별할 정의 근거를 확인하지 않아 보류한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "operandi",
+    "verdict": "hold",
+    "why": "라틴어 굴절형의 독립 차용과 modus operandi 생략 허용 범위를 사전으로 확인하지 않았다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "pb",
+    "verdict": "hold",
+    "why": "스포츠 PB 표기 후보이나 납 Pb와 구별되는 공식 스포츠 표기 근거를 아직 확인하지 않았다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "phlogiston",
+    "verdict": "hold",
+    "why": "ACS는 Priestley의 발견과 Lavoisier의 이론 정립을 구별하지만 RSC는 Lavoisier의 발견 주장도 기록한다. 예문이 단독 최초 발견을 명시하지 않아 역사 서술의 최소 교정 범위를 더 확인해야 한다.",
+    "changes": [],
+    "sources": [
+      "https://www.acs.org/education/whatischemistry/landmarks/landmarks-timeline.html"
+    ]
+  },
+  {
+    "word": "plummy",
+    "verdict": "hold",
+    "why": "자두 맛·색 뜻을 노트가 배제하지만 현재 대표 목소리 예문은 정상이고 다른 뜻의 사전 확인이 남았다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "punchings",
+    "verdict": "hold",
+    "why": "펀칭 조각의 공장 용례와 작업 행위의 명사 범위를 원전으로 확인하지 않아 보류한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "replicable",
+    "verdict": "hold",
+    "why": "복제 가능한 일반 뜻을 전면 부정한 노트의 범위는 사전·과학 분야별 정의 확인이 필요하다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "sardius",
+    "verdict": "hold",
+    "why": "홍옥과 홍옥수의 보석명 대응을 공식 사전·보석기관으로 확인하기 전 보류한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "seamlessly",
+    "verdict": "hold",
+    "why": "seam을 solder 자국으로만 정의한 노트는 좁아 보이나 접합·봉제의 공식 뜻 확인을 남겨 둔다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "shedder",
+    "verdict": "hold",
+    "why": "대표 예문에 spiller가 쓰여 표제어 학습 예문으로 미흡하나 새로운 예문·의미를 원전 없이 생성하지 않는다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "showoff",
+    "verdict": "hold",
+    "why": "예문 결손은 실제지만 기존 텍스트 교정 범위라 새 예문은 만들지 않는다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "somedays",
+    "verdict": "hold",
+    "why": "some days와 someday의 비표준 결합형 범위를 확인해야 한다. 표제어를 바꾸거나 뜻을 추측 대체하지 않는다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "sparsity",
+    "verdict": "hold",
+    "why": "수학의 0 원소와 일반 듬성함의 용법 범위를 확인하지 않아 현재 전문 예문을 보존한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "sugarhouse",
+    "verdict": "hold",
+    "why": "설탕 공장 뜻의 역사적 수록 여부와 지역 단풍 시럽 오두막의 범위를 공식 사전으로 확인해야 한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "tastebud",
+    "verdict": "hold",
+    "why": "미뢰가 감각 세포 집단인지 하나의 세포인지 조직학 원전 확인이 필요하다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "thermoconcentrate",
+    "verdict": "hold",
+    "why": "창작 SF 물질의 뜻·용도는 원작 확인 없이는 검증할 수 없어 보류한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "ulceration",
+    "verdict": "no_change",
+    "why": "Stress에는 중증 신체 스트레스도 포함될 수 있고 예문은 can으로 가능성만 말한다. 정신적 스트레스만을 원인으로 단정했다고 볼 근거가 없어 사실 오류로 확정하지 않는다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "unsquared",
+    "verdict": "hold",
+    "why": "직각이 아님과 각지게 다듬지 않은 목재의 용어 대응은 공식 목공 용례 확인이 필요하다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "wheatmeal",
+    "verdict": "hold",
+    "why": "통밀가루와 일부 도정 갈색 밀가루의 지역별 구분을 제분·사전 자료로 확인하지 않았다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "understanding",
+    "verdict": "hold",
+    "why": "불가산 명사도 a deep understanding 같은 한정 구문이 가능해 노트 문구의 범주를 사전으로 확인할 필요가 있다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "lest",
+    "verdict": "hold",
+    "why": "부정 내용을 두려워할 때의 lest not 구문을 공식 문법으로 확인하지 않아 전면 금지 노트는 보류한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "expected",
+    "verdict": "hold",
+    "why": "시제에 따라 than we expect가 가능할 수 있으나 비교 생략·절 문형의 공식 근거 확인이 남았다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "talking",
+    "verdict": "hold",
+    "why": "talk business 같은 목적어 용법의 공식 사전 확인이 필요하며 정상 현재분사·형용사·명사는 유지한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "goodbye",
+    "verdict": "hold",
+    "why": "일상 작별을 배제하는 노트는 과도해 보이나 격식·화용의 실제 사전 근거를 확인하지 않았다.",
+    "changes": [],
+    "sources": []
+  }
+]

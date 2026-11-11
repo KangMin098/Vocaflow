@@ -1,0 +1,218 @@
+[
+  {
+    "word": "cubed",
+    "verdict": "hold",
+    "why": "dice도 작은 주사위 모양 썰기를 뜻할 수 있으나 크기·조리법 문형의 사전 확인이 남았다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "dreamlessly",
+    "verdict": "hold",
+    "why": "문학적 깊은 잠과 문자적 꿈 없음의 구별을 노트가 배제한 범위는 원전 확인 전 보류한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "faience",
+    "verdict": "hold",
+    "why": "이집트 파이앙스의 석영 재료와 유럽 주석 유약 도자기 뜻의 구별은 박물관 원전 확인이 필요하다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "histoire",
+    "verdict": "hold",
+    "why": "프랑스어 차용구의 h 발음과 영어 관사 선택을 확인하지 않아 단순 철자 기준으로 a를 고치지 않는다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "lectureship",
+    "verdict": "hold",
+    "why": "영국 강사직의 기간제 가능성과 미국 lecturer의 일반화는 실제 대학 채용 계약 근거 확인이 필요하다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "mineralogy",
+    "verdict": "hold",
+    "why": "광물학과 암석학의 분과 관계를 공식 학회 정의로 확인하지 않아 범주를 임의 수정하지 않는다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "qualitatively",
+    "verdict": "hold",
+    "why": "한 글자 차이라는 노트는 철자 비교 오기 후보이나 실제 질적 뜻과 예문은 정상이다. 확정 교정 근거를 남겨 둔다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "reintegration",
+    "verdict": "fix",
+    "why": "이전 상태의 통합으로 되돌리는 reintegration의 재- 의미가 뜻에서 빠져 군인의 사회 복귀 예문과 연결되지 않는다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "path": [],
+        "from": "통합",
+        "to": "재통합, 재편입"
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "meaning"
+        ],
+        "from": "통합",
+        "to": "재통합, 재편입"
+      }
+    ],
+    "sources": [
+      "https://www.ahdictionary.com/word/search.html?q=reintegrate"
+    ]
+  },
+  {
+    "word": "reprehensive",
+    "verdict": "hold",
+    "why": "비난하는 것과 비난받을 만한 것의 파생형 관계를 확인하지 못해 reprehensible로 무조건 표준화하지 않는다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "suffragan",
+    "verdict": "hold",
+    "why": "보좌 주교와 관구에 속한 교구 주교의 교파별 뜻을 공식 교회 문서로 확인해야 한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "windstorm",
+    "verdict": "hold",
+    "why": "강수 없는 바람만이라는 노트의 제한은 기상기관 정의 확인 전 보류한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "aquamarine",
+    "verdict": "hold",
+    "why": "청록색과 황록색 녹주석의 분류 경계를 광물기관 원전으로 확인하지 않아 정상 다품사는 유지한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "capriccio",
+    "verdict": "hold",
+    "why": "회화 뜻을 배제한 음악 전용 노트는 상세 뜻과 충돌하지만 미술관 원전 확인을 남겨 둔다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "commensurable",
+    "verdict": "fix",
+    "why": "정의상 두 수의 비가 유리수이면 통약 가능하므로 12와 19를 통약 불가능이라고 한 비교 절을 제거한다.",
+    "changes": [
+      {
+        "column": "meanings_ko",
+        "path": [
+          "1",
+          "example"
+        ],
+        "from": "The numbers 12 and 18 are commensurable, as both are divisible by 6, while 12 and 19 are incommensurable.",
+        "to": "The numbers 12 and 18 are commensurable, as both are divisible by 6."
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "1",
+          "example_ko"
+        ],
+        "from": "12와 18은 둘 다 6으로 나누어떨어지므로 통약 가능하지만, 12와 19는 통약 불가능하다.",
+        "to": "12와 18은 둘 다 6으로 나누어떨어지므로 통약 가능하다."
+      }
+    ],
+    "sources": [
+      "https://www.collinsdictionary.com/us/dictionary/english/commensurable"
+    ]
+  },
+  {
+    "word": "cowbird",
+    "verdict": "hold",
+    "why": "Icteridae와 Sturnidae의 과 및 한국어 조류명 대조는 기관 근거 확인이 필요하다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "dowerless",
+    "verdict": "hold",
+    "why": "dower의 사후 재산과 지참금의 역사적 다의어 관계를 확인하지 않아 기존 뜻을 부정하지 않는다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "hypostasis",
+    "verdict": "hold",
+    "why": "현대 위격과 옛 본질의 hypostasis 용법 차이가 실제 신학 원전에도 있어 시대를 특정하지 않은 예문을 한 뜻으로 강제 교정하지 않는다.",
+    "changes": [],
+    "sources": [
+      "https://www.newadvent.org/fathers/3202038.htm"
+    ]
+  },
+  {
+    "word": "kittiwake",
+    "verdict": "hold",
+    "why": "새 이름의 무변화 복수나 종명 집합 표현 허용 여부를 확인하지 않아 pair of 뒤 단수만으로 오류를 확정하지 않는다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "marabout",
+    "verdict": "hold",
+    "why": "marabou와 같은 철자라는 노트는 문구 오류 후보지만 조류 뜻의 이형 철자 관계 확인이 남았다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "neuro",
+    "verdict": "hold",
+    "why": "신경과 분야와 의사에 대한 전문 구어 약어의 범위를 공식 의학·사전 자료로 확인하지 않았다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "planetoid",
+    "verdict": "hold",
+    "why": "세드나의 확정 왜행성 분류 및 비공식 planetoid 용어 범위를 천문기관으로 확인해야 한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "quarterings",
+    "verdict": "hold",
+    "why": "문장학 단수 quartering의 허용 범위가 확인되지 않아 늘 복수라는 노트를 확정 교정하지 않는다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "shuffleboard",
+    "verdict": "hold",
+    "why": "현재 갑판형 예문은 정상이다. 탁자형과 막대형의 포괄 정의 범위는 공식 경기 자료 확인을 남겨 둔다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "stat",
+    "verdict": "hold",
+    "why": "의료 예문 용량은 농도·적응증이 없어 안전성과 정확성을 확인할 수 없다. 임상 원전 확인 없이 새 약물 수치를 만들지 않는다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "superconsciousness",
+    "verdict": "hold",
+    "why": "psychology라는 분야 표시와 신비주의적 쓰임의 관계를 심리학 원전으로 확인하지 않아 표기를 변경하지 않는다.",
+    "changes": [],
+    "sources": []
+  }
+]

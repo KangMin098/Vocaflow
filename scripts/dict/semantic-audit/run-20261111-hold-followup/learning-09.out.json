@@ -1,0 +1,204 @@
+[
+  {
+    "word": "nonchalant",
+    "verdict": "hold",
+    "why": "끝 t를 묵음이라면서 LAHNT를 제시한 노트가 내부 모순이다. 영어 차용어의 표준·프랑스어 발음을 구별해 확인해야 한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "boor",
+    "verdict": "hold",
+    "why": "bore와 발음이 다르다고 단정했다. 영미 발음 변이에서 동음 여부를 확인하기 전 하나로 통일하지 않는다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "poach",
+    "verdict": "hold",
+    "why": "끓는 물이라는 표현이 약하게 가열하는 조리법과 정확히 맞는지 전문 조리 근거가 필요하다. 밀렵·인재 빼가기 뜻은 보존한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "lotus",
+    "verdict": "fix",
+    "why": "현재 연꽃 Nelumbo를 수련과로 분류한 오류를 속 이름으로 바로잡으며 신화의 열매 뜻은 유지한다.",
+    "sources": [
+      "https://www.nparks.gov.sg/florafaunaweb/flora/2/2/2257"
+    ],
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "path": [],
+        "from": "연꽃, 연 (수련과의 식물)",
+        "to": "연꽃, 연 (Nelumbo속의 수생식물)"
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "meaning"
+        ],
+        "from": "연꽃, 연 (수련과의 식물)",
+        "to": "연꽃, 연 (Nelumbo속의 수생식물)"
+      },
+      {
+        "column": "senses",
+        "path": [
+          "0",
+          "sense_ko"
+        ],
+        "from": "연꽃, 연 (수련과의 식물)",
+        "to": "연꽃, 연 (Nelumbo속의 수생식물)"
+      }
+    ]
+  },
+  {
+    "word": "unfurnished",
+    "verdict": "hold",
+    "why": "영국 임대 주택은 냉장고도 반드시 없다는 노트는 계약별 가전 포함 조건을 단정한다. 공식 주거 안내 확인이 필요하다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "rearrangement",
+    "verdict": "hold",
+    "why": "위치·순서만이라는 노트가 약속·일정 재조정 뜻을 배제할 수 있다. 현재 사무실 예문은 정상이다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "footlights",
+    "verdict": "hold",
+    "why": "개별 조명기구 a footlight가 가능한지 사전 확인을 남긴다. 주로 복수로 쓰인다는 사실만으로 단수 금지하지 않는다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "lense",
+    "verdict": "hold",
+    "why": "표준 lens의 역형성 오기인지 역사적 변이인지 확인하지 못했다. 변이 표제어와 예문을 자동 정규화하지 않는다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "icily",
+    "verdict": "hold",
+    "why": "태도만이라는 노트는 물리적 추위의 부사 용례와 대조해야 한다. 현재 냉랭한 거절 예문은 정상이다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "baldness",
+    "verdict": "hold",
+    "why": "bald와 bold의 모음이 겹친다는 설명을 영미 발음 변이로 확인해야 한다. 한글 볼드 표기만으로 동음을 단정하지 않는다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "chrysanthemum",
+    "verdict": "hold",
+    "why": "미국식 식물명 줄임을 mom이라고 한 노트가 어머니 호칭 변이와 혼동된 의심이 있다. mum의 식물 뜻을 공식 사전에서 확인해야 한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "lint",
+    "verdict": "hold",
+    "why": "정적 검사 도구 이름의 어원이 보푸라기와 무관하다는 단정은 최초 도구 설명을 확인해야 한다. 프로그래밍 어의 자체는 보존한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "unsocial",
+    "verdict": "hold",
+    "why": "antisocial의 비사교적 뜻 인정 범위를 확인해야 한다. 사회에 해로운 뜻만으로 대조한 노트는 전체 동의 관계를 설명하지 못한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "clique",
+    "verdict": "hold",
+    "why": "클라이크 발음을 금지한 노트는 미국식 허용 변이 여부 확인이 필요하다. 프랑스어 원어 발음만으로 영어 변이를 배제하지 않는다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "overdrawn",
+    "verdict": "hold",
+    "why": "사람 주어를 금지한 노트가 I am overdrawn이라는 금융 표현과 대조가 필요하다. 현재 계좌 주어 예문은 정상이다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "beribboned",
+    "verdict": "hold",
+    "why": "beribbon 동사가 없다고 한 노트는 역사 사전의 동사 표제를 확인해야 한다. 훈장·리본 형용사 뜻은 정상이다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "linnet",
+    "verdict": "hold",
+    "why": "홍방울새가 redpoll과 혼동되었을 가능성이 있다. Linaria cannabina의 한국어 표준 종명 원전 확인을 남긴다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "teaspoonful",
+    "verdict": "hold",
+    "why": "teaspoonsful 복수 변이와 of의 생략 가능성을 확인해야 한다. 흔한 teaspoonfuls만으로 다른 형태를 금지하지 않는다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "crocus",
+    "verdict": "hold",
+    "why": "사프란을 crocus 모든 종의 산물처럼 설명한다. 특정 사프란종과 봄꽃 전체 속을 구분하는 식물 원전 확인이 필요하다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "physiognomist",
+    "verdict": "hold",
+    "why": "g 묵음이라는 노트와 표준 발음을 대조해야 한다. 관상가라는 핵심 뜻은 정상이며 g 발음 변이 여부를 확인한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "votive",
+    "verdict": "hold",
+    "why": "vote와 뿌리가 다르다는 노트는 라틴 votum 어원 관계 확인이 필요하다. 봉헌의 형용사·명사 어의는 보존한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "cupful",
+    "verdict": "hold",
+    "why": "cupsful을 금지한 노트는 사전의 복수 변이를 확인해야 한다. 일반형 cupfuls가 있다는 것만으로 다른 형태를 오답 처리하지 않는다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "jeeringly",
+    "verdict": "hold",
+    "why": "jeer him을 오답으로 표시한 노트는 정상 타동사 등재와 대조해야 한다. jeer at him 권고와 목적어 금지를 구분한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "pell",
+    "verdict": "hold",
+    "why": "훈련 말뚝·가죽과 pell-mell 구성 요소의 관계를 확인하지 못했다. 역사적 동형이의어를 하나의 뜻으로 재작성하지 않는다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "insubstantial",
+    "verdict": "hold",
+    "why": "부실한 식사에 못 쓴다는 노트는 양·실질이 부족하다는 뜻의 사전 용례 확인이 필요하다. 논거 예문 자체는 정상이다.",
+    "changes": [],
+    "sources": []
+  }
+]
