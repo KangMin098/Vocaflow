@@ -24,9 +24,13 @@ import {
   readReaderHeader,
   readShelfCard,
   readShelfCards,
+  completeCurrentChapter,
+  expectedResume,
+  readChapterList,
+  summarizeWrites,
   textIdFromUrl,
   watchWrites,
-  type ObservedWrite,
+  type CompleteOutcome,
   type ShelfCard,
   type WriteWatch,
 } from './utils/live-run'
@@ -127,77 +131,6 @@ async function enrollFirstEligibleLibraryBook(
   throw new Error(
     `공용 서가 후보 ${Math.min(candidateIds.length, MAX_ENROLL_CANDIDATES)}권 안에 장 2개 이상·등록 가능한 도서가 없다: ${JSON.stringify(scanned)}`,
   )
-}
-
-interface ChapterRow {
-  chapterIdx: number
-  textId: string
-  status: '완료' | '진행 중' | '시작 전'
-  current: boolean
-}
-
-/** 헤더 「목차」 팝오버의 장 목록 — 상태 아이콘의 aria-label 로 읽는다. 닫고 돌아온다. */
-async function readChapterList(page: Page): Promise<ChapterRow[]> {
-  await page.getByRole('button', { name: '목차' }).first().click()
-  const dialog = page.getByRole('dialog', { name: '장 목록' })
-  await expect(dialog).toBeVisible()
-  const links = dialog.getByRole('list').locator('a[href^="/text/"]')
-  const n = await links.count()
-  const rows: ChapterRow[] = []
-  for (let i = 0; i < n; i += 1) {
-    const a = links.nth(i)
-    const href = (await a.getAttribute('href')) ?? ''
-    const status = (await a.locator('svg[aria-label]').first().getAttribute('aria-label')) ?? ''
-    const idx = Number(((await a.locator('span').first().innerText()) || '').trim())
-    rows.push({
-      chapterIdx: idx,
-      textId: textIdFromUrl(new URL(href, 'http://x').toString()),
-      status: status === '완료' || status === '진행 중' ? status : '시작 전',
-      current: (await a.getAttribute('aria-current')) === 'page',
-    })
-  }
-  await page.keyboard.press('Escape')
-  await expect(dialog).toBeHidden()
-  return rows
-}
-
-/** resume-queries 규칙: 읽던 장(진행 중) 최저 idx → 시작 전 최저 idx → 모두 완료면 첫 장. */
-function expectedResume(rows: ChapterRow[]): ChapterRow | null {
-  const sorted = [...rows].sort((a, b) => a.chapterIdx - b.chapterIdx)
-  return sorted.find((r) => r.status === '진행 중') ?? sorted.find((r) => r.status === '시작 전') ?? sorted[0] ?? null
-}
-
-type CompleteOutcome = 'completed' | 'already-completed' | 'book-completed'
-
-/** 「이 장 완료」 1회 — 저장 결과(다음 장 · 책 완료 · 이미 완료됨)를 돌려준다. 실패 안내가 뜨면 재시도하지 않고 멈춘다. */
-async function completeCurrentChapter(page: Page): Promise<{ outcome: CompleteOutcome; nextByButton: boolean }> {
-  const button = page.getByTestId('complete-chapter')
-  if ((await button.count()) === 0) {
-    await expect(page.getByRole('status').filter({ hasText: '완료됨' })).toBeVisible()
-    return { outcome: 'already-completed', nextByButton: false }
-  }
-  await expect(button).toHaveText(/이 장 완료/)
-  await button.click()
-  const next = page.getByRole('button', { name: '다음 장', exact: true })
-  const bookDone = page.getByText('책 학습 완료!')
-  const failed = page.getByTestId('complete-chapter-error')
-  await expect(next.or(bookDone).or(failed).first()).toBeVisible({ timeout: 30_000 })
-  if ((await failed.count()) > 0) {
-    throw new Error(`장 완료 저장 실패 안내가 떴다(재시도하지 않는다): ${(await failed.innerText()).trim()}`)
-  }
-  if ((await bookDone.count()) > 0) return { outcome: 'book-completed', nextByButton: false }
-  const already = (await page.getByRole('status').filter({ hasText: '이미 완료됨' }).count()) > 0
-  return { outcome: already ? 'already-completed' : 'completed', nextByButton: true }
-}
-
-function summarizeWrites(writes: readonly ObservedWrite[]): Record<string, number> {
-  const out: Record<string, number> = {}
-  for (const w of writes) {
-    if (w.kind === 'auth') continue
-    const key = `${w.kind}:${w.method}:${w.target}`
-    out[key] = (out[key] ?? 0) + 1
-  }
-  return out
 }
 
 test.describe.configure({ mode: 'serial' })
