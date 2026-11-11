@@ -1,0 +1,23 @@
+{
+  "sql_sha256": "1b723658d0f44da4bdd4b9b0122437ce5ce394c2a519f29f079d2284c8be533e",
+  "project_ref": "jajenrevcbmrpaliomxv",
+  "approval": "Explicit chat approval for both exact SQL hashes on 2026-11-11",
+  "execution": "Three separate MCP execute_sql calls: before observation, atomic data update, after observation and diff",
+  "status": "APPLIED_DB_VALUES_VERIFIED",
+  "expected_rows": 913,
+  "matched_expected_values": 913,
+  "checkpoint": {
+    "before_utc": "2026-11-11T04:52:40.370725Z",
+    "after_utc": "2026-11-11T04:52:52.494122Z",
+    "same_metrics": 38,
+    "changed_metrics": [],
+    "rotating_bloat_sample": {
+      "disappeared": "csat_review_runs",
+      "appeared": "pending_words"
+    }
+  },
+  "rollback_executed": false,
+  "browser_verification": "not run; verification covers stored DB values",
+  "sql_file": "apply.sql",
+  "rollback_file": "rollback.sql"
+}

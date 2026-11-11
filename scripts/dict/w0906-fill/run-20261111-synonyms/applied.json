@@ -1,0 +1,42 @@
+{
+  "sql_sha256": "99dfd948b7469b03a6ff3aebd3288ae7808fd9bfdf9e46162e1eafcc97d4d561",
+  "project_ref": "jajenrevcbmrpaliomxv",
+  "approval": "Explicit chat approval for both exact SQL hashes on 2026-11-11",
+  "execution": "Three separate MCP execute_sql calls: before observation, atomic data update, after observation and diff",
+  "status": "APPLIED_DB_VALUES_VERIFIED",
+  "expected_rows": 308,
+  "matched_expected_values": 308,
+  "checkpoint": {
+    "before_utc": "2026-11-11T04:53:51.405494Z",
+    "after_utc": "2026-11-11T04:54:06.496758Z",
+    "same_metrics": 35,
+    "changed_metrics": [
+      {
+        "metric": "table_size_mb",
+        "subject": "db_health_metrics",
+        "before": "8.1",
+        "after": "8.2"
+      },
+      {
+        "metric": "stats_counter_age_min",
+        "subject": null,
+        "before": "39660",
+        "after": "39661"
+      },
+      {
+        "metric": "db_size_mb",
+        "subject": null,
+        "before": "6368.1",
+        "after": "6368.2"
+      }
+    ],
+    "rotating_bloat_sample": {
+      "disappeared": "lexicon_frequencies",
+      "appeared": "csat_review_followups"
+    }
+  },
+  "rollback_executed": false,
+  "browser_verification": "not run; verification covers stored DB values",
+  "sql_file": "apply.sql",
+  "rollback_file": "rollback.sql"
+}
