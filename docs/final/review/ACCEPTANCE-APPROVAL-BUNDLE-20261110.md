@@ -97,3 +97,10 @@ B 는 승인이 아니라 **판단**이며 거절·보류 문항은 팩에서 �
 | J07 C register | 완료 | authored_item 0→8 | 개발 관리자(REVIEWER) 세션 · v4.2 · 상한 8 |
 | J07 C human | **사용자 직접 실행 대기** | — | 계약상 본인 관리자 계정으로 호출(`human-reviewed`) |
 | J07 C qualify·release · V0 | 대기 | — | human 단계 뒤 |
+
+### E 추가(2026-11-12) — B05 가짜 장치 · B01-J08
+
+| 대상 | 판정 | 실제 쓰기(SQL 전후) | 비고 |
+|---|---|---|---|
+| B05 가짜 장치 | **FAKE_DEVICE_EVIDENCE(B05 통과 아님)** | 재실행 funnel 380→380(0) | EchoMatch 예시음 재생 PASS · 마이크 허용 녹음 PASS(webm 44KB) · 받아쓰기 다시 듣기 SKIP(시스템 영어 음성 없음). 1차 실행은 화면 진입 분석 이벤트 1건 · server action 1건이 승인 없이 나갔다(쓰기 0 선언 위반 — 사실 기록, 사후 승인 아님) → guardWrites 로 차단 후 재실행. 실기기 확인은 `B05-human-device-check-20261112.md` |
+| B01-J08 Pride and Prejudice | **LIVE_VERIFIED** | texts +61(enroll 61장) · reading_sessions +3 · vocabularies +61 · funnel A +6 · B +2 · 삭제 0 | 사용자 승인 작품(J08-rights-decision-20261112). 받기 → 1장 완료 → 새로고침 유지 → 다음 장 이어 읽기 · B 경계 PASS · 화면 4곳 PG 문구 0건. 증거 `.vfc-runs/b01-j08-20261111` |
