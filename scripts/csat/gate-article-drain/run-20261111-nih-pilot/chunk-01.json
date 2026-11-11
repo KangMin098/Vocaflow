@@ -1,0 +1,484 @@
+[
+  {
+    "id": "3c71db92-797d-4246-b7ff-c852c1835c43",
+    "title": "Weather Extremes and Your Health",
+    "source": "nih_news_in_health",
+    "source_updated_at": "2026-09-25 09:12:28.191933+00",
+    "content": "Weather affects where we live, what we do, and when we can do it. It can also impact our health. Temperature extremes, hot or cold, can harm our bodies in different ways. Harsh conditions and storms may lead to other health dangers, too.\n\nOver the last few years, wildfires began increasing in frequency and size. Smoke from wildfires contains a mix of complex chemicals, and exposure can cause breathing problems. This hazardous smoke can travel long distances from where a wildfire starts. And when fires reach areas where people live, various other chemicals often enter the mix.\n\nChildren are especially vulnerable to wildfire smoke. Studies have shown that kids exposed to higher levels of air pollution have reduced lung function and growth. These issues can lead to other problems, like asthma or lung disease, later in life. Because kids are still growing and developing, their bodies are also more vulnerable to the effects of toxins.\n\nThere is plenty you can do to reduce the risks of smoke exposure. Check air quality reports daily at AirNow.gov. Keep your windows closed on bad air days. You may want to consider air filters and purifiers to limit your exposure indoors. If you need to be outdoors when air quality is poor, consider wearing a medical or surgical mask. Learn more about weather extremes.",
+    "currentGate": {
+      "retain": {
+        "at": "2026-09-25T09:12:28.122Z",
+        "by": "chunk-llm",
+        "why": "산불 연기가 아이 폐 기능을 해친다는 근거와 대기질 확인·창문 닫기 권유가 한 편 안에서 서서 목적·요지 칸을 채운다.",
+        "basis": "full",
+        "genre": "environment",
+        "round": 10,
+        "slots": {
+          "ages": [
+            "mid",
+            "high1"
+          ],
+          "types": [
+            "purpose",
+            "main_point",
+            "content_match"
+          ],
+          "levels": [
+            "V4"
+          ],
+          "platform": [],
+          "purposes": [
+            "mock",
+            "reading"
+          ]
+        },
+        "retention": "keep",
+        "processing": {
+          "note": "어린이 취약성 단락은 떼어도 서고 vulnerable·toxins 두 개만 바꾸면 중등용이 되며, AirNow.gov 와 끝 링크 문장은 걷는다.",
+          "sample": "Children are especially vulnerable to wildfire",
+          "detachable": true,
+          "standsAlone": true,
+          "vocabAdjustable": true
+        },
+        "criteria_version": 5
+      }
+    },
+    "body_sha256": "e78703c748d376c96f42c19b6b5b23642f5563077deba2002cfee4276f9ce917"
+  },
+  {
+    "id": "4799d951-f615-440a-a48a-fe6e410af037",
+    "title": "Prevent Lead Exposure",
+    "source": "nih_news_in_health",
+    "source_updated_at": "2026-09-25 09:12:29.413215+00",
+    "content": "Lead is toxic. No amount is safe. The more you have in your body, the worse its effects.\n\nLead is a metal found in nature. It can get into your body in many ways. You might breathe, drink, or eat things that have lead.\n\nIn the US, lead used to be added to gasoline and paint. Homes built before 1978 may still have lead paint. When the paint peels and cracks, it makes lead dust you may breathe in or small children may eat.\n\nOlder homes can also have lead in the pipes. It can end up in your drinking water.\n\nBe careful about using lead-glazed pottery and porcelain for food or drinks. Sometimes lead leaches out.\n\nLead can also be found in some painted toys. Kids put toys and their hands into their mouths. And small children are at most risk of lead poisoning.\n\nLead is linked to a lower IQ score, learning challenges, and behavior problems in kids. A high level of lead is also linked to delayed puberty and hearing problems.\n\nIn adults, a high level of lead is linked to high blood pressure and tremor. It also can cause kidney, heart, and nerve problems.\n\nIf you’re concerned about lead, your local health department can tell you how to test for lead in your home. Learn more about lead.",
+    "currentGate": {
+      "retain": {
+        "at": "2026-09-25T09:12:29.258Z",
+        "by": "chunk-llm",
+        "why": "납은 어떤 양도 안전하지 않다는 전제에서 페인트·수도관·도자기·장난감 경로와 아이 피해를 짧은 문장으로 이어 목적·내용 일치 칸을 채운다.",
+        "basis": "full",
+        "genre": "health",
+        "round": 10,
+        "slots": {
+          "ages": [
+            "elem",
+            "mid",
+            "high1"
+          ],
+          "types": [
+            "purpose",
+            "content_match",
+            "order"
+          ],
+          "levels": [
+            "V3",
+            "V4"
+          ],
+          "platform": [],
+          "purposes": [
+            "mock",
+            "school",
+            "reading"
+          ]
+        },
+        "retention": "keep",
+        "processing": {
+          "note": "휘발유·페인트 단락은 과거→현재 인과가 한 줄로 이어져 초등 최소선도 넘고 leaches 하나만 바꾸면 V3가 된다.",
+          "sample": "In the US, lead used to",
+          "detachable": true,
+          "standsAlone": true,
+          "vocabAdjustable": true
+        },
+        "criteria_version": 5
+      }
+    },
+    "body_sha256": "b1fe13d78f43e0db6f40119ec436982cea9af14dd085e6b487316bbeb2081637"
+  },
+  {
+    "id": "48855425-2527-43b9-a8ed-5439c16e6e86",
+    "title": "Delving Into Devices",
+    "source": "nih_news_in_health",
+    "source_updated_at": "2026-09-25 09:12:29.457259+00",
+    "content": "“Screen time” used to mean sitting around and watching TV. For kids, too much time in front of the TV is linked to obesity, as well as trouble in school. But screen time doesn’t refer just to television anymore. Smartphones, tablets, and other handheld devices are now everywhere.\n\nThese new screens pose new challenges for parents, says Dr. Jenny Radesky, a pediatrician at the University of Michigan. “There’s so much content available now on something a child can carry from room to room,” she explains.\n\nAlmost all this new technology was designed for adults, not children, Radesky says. For example, a recent study by her team analyzed ads on YouTube channels marketed to kids. They found that more than half featured some age inappropriate ads, such as those for violent video games.\n\nParents may find it hard to know how much time their kids really spend on handheld devices. Another study from Radesky’s team found that young children who had their own tablets used them almost two hours a day. But only about a third of their parents accurately guessed that amount.\n\nResearchers are exploring how this type of media use affects kids’ developing brains. They’re interested in whether the use of phones and tablets alters the brain’s executive functioning, Radesky explains. That’s the ability to focus on important tasks, resist distractions, and use self-control.\n\n“Devices like tablets give you lots of stuff that’s really exciting, all at once, with no waiting,” Radesky says. Researchers want to know: Does that get in the way of kids doing harder tasks that help them build life skills?\n\nStudies have already shown that too much media use can affect other aspects of kids’ health, including mental health and physical activity.\n\n“And sleep is a major one,” adds Radesky. “A lot of studies have shown that the more kids use media, especially around bedtime, the worse their sleep is.”\n\nBut some uses of handheld devices can have benefits. Kids can use video chat to talk with relatives who live far away. Some educational apps and programs designed especially for children can help them in school. So how can parents find a balance?\n\n“There are ways to set some limits about how much time they can spend on devices,” Radesky says. You can set timers. Some apps let you stop content from continuing to play automatically. For more tips on limiting screen time, see the Wise Choices box.\n\nIt can be hard for parents to track what their children are doing on portable screens. But adults can model thinking critically about what they see when watching TV or other media with their kids. You can talk about what you like and don’t like about a show or ad. You can point out when and why you think something is false or misleading. This can help kids learn these skills and use them on their own.\n\n“From an early age, make it a norm that you can talk about what’s on devices,” says Radesky. “You want kids to come to you if they see something creepy, or if they’re just confused, because they know you can help them understand it.”\n\nSet a good example. Be a role model and limit your own screen time. Create a house rule that limits screen time and enforce it. Don’t allow screens during meals or homework. Give your kids alternatives to screen time. Suggest playing outside, finding a new hobby, or learning a sport. Do other activities together, such as family board games, puzzles, or going for a walk. Don’t put a TV or computer in your child’s bedroom or let them go to bed with a portable device.",
+    "currentGate": {
+      "retain": {
+        "at": "2026-09-25T09:12:29.258Z",
+        "by": "chunk-llm",
+        "why": "휴대 기기가 아이의 집행 기능·수면에 미치는 영향과 부모가 함께 비판적으로 보라는 권유로 논지가 서서 요지·주장·목적 칸을 채운다.",
+        "basis": "full",
+        "genre": "technology",
+        "round": 10,
+        "slots": {
+          "ages": [
+            "mid",
+            "high1",
+            "high2"
+          ],
+          "types": [
+            "main_point",
+            "claim",
+            "purpose",
+            "content_match"
+          ],
+          "levels": [
+            "V4"
+          ],
+          "platform": [],
+          "purposes": [
+            "mock",
+            "csat",
+            "school",
+            "reading"
+          ]
+        },
+        "retention": "keep",
+        "processing": {
+          "note": "부모 추정치 단락은 「두 시간 쓰는데 3분의 1만 맞혔다」는 대조가 한 문단에 있어 바로 쓰이고 어휘도 V4 그대로다.",
+          "sample": "Parents may find it hard to",
+          "detachable": true,
+          "standsAlone": true,
+          "vocabAdjustable": true
+        },
+        "criteria_version": 5
+      }
+    },
+    "body_sha256": "33a731e142ba6f66ccfcfac4e566e1e4b1d3d5041ebd26ef039b4c982ec8338b"
+  },
+  {
+    "id": "4d7ed6e2-7996-4cbb-9470-fbb29c25cca4",
+    "title": "Opioid Facts for Parents",
+    "source": "nih_news_in_health",
+    "source_updated_at": "2026-09-25 09:12:30.074235+00",
+    "content": "If you’re a parent, you may wonder how to talk about opioids with your child. By knowing the facts, you can have an open conversation with your child about the risks. You’ll also be better able to spot signs of a problem with opioids. NIH has developed a guide to help you begin the conversation.\n\nOpioids include medications like prescription painkillers and illegal drugs like heroin. They work by blocking pain signals sent from the brain to the body. At the same time, they release large amounts of dopamine—a chemical in the brain that can make the user want to repeat the experience.\n\nOpioids are among the most addictive drugs. Over time, they can lead to brain changes that cause a strong need to take the drug again. These changes explain why some people who are addicted to opioids continue to take them despite negative consequences.\n\nChildren and teens are more likely than adults to become addicted to drugs. That’s why it’s important to talk with your child early.\n\nStart by being a good listener. Explain the risks of misusing opioids, including the danger to a developing brain. Set clear expectations for your child about avoiding opioids and other drugs. And work to keep those channels of communication open.\n\nHaving this important conver-sation can help kids make better decisions. Learn more.",
+    "currentGate": {
+      "retain": {
+        "at": "2026-09-25T09:12:30.354Z",
+        "by": "chunk-llm",
+        "why": "NIH 가 부모에게 아이와 오피오이드 위험을 일찍 이야기하라고 권하고 중독 기전·청소년 취약성을 까닭으로 대는 안내라 목적·요지 칸을 채운다.",
+        "basis": "full",
+        "genre": "health",
+        "round": 10,
+        "slots": {
+          "ages": [
+            "mid",
+            "high1",
+            "high2"
+          ],
+          "types": [
+            "purpose",
+            "main_point",
+            "content_match"
+          ],
+          "levels": [
+            "V3",
+            "V4"
+          ],
+          "platform": [],
+          "purposes": [
+            "mock",
+            "school",
+            "reading"
+          ]
+        },
+        "retention": "keep",
+        "processing": {
+          "note": "중독 기전 단락은 짧고 인과가 분명해 떼기 쉬우며 consequences 정도만 풀면 중등용이고, 끝의 「Learn more」와 하이픈 깨진 conver-sation 은 고친다.",
+          "sample": "Opioids are among the most addictive",
+          "detachable": true,
+          "standsAlone": true,
+          "vocabAdjustable": true
+        },
+        "criteria_version": 5
+      }
+    },
+    "body_sha256": "fe966d554a8d0cc8776aec791344ad0d049c2eff029e915b99f253562b1da7f8"
+  },
+  {
+    "id": "4d93a0ca-7915-44be-a1a3-29f30fd092f8",
+    "title": "Listen Safely When Summer Sounds Abound",
+    "source": "nih_news_in_health",
+    "source_updated_at": "2026-09-25 09:12:30.106646+00",
+    "content": "When you think of the sounds of summer, you may conjure up the soft tinkle of the ice cream truck ambling down the street or the chirping of crickets outside your window at night. But that’s only part of the story. Some of the sounds you’re exposed to during summer months can be as loud as if you were working in a factory or at a construction site. And people in those occupations are required to wear hearing protection!\n\nAttending summer concerts, watching a monster truck show at the fair, riding a personal watercraft, watching fireworks—these are the activities that make summer so much fun. But they can also wreak havoc on your hearing if they expose you to loud noises for too long. Your power lawn mower, weed trimmer and chainsaw can also damage your hearing if used repeatedly with no earplugs or earmuffs.\n\nHere’s a tip: If you have to shout to be heard over the noise, then it’s likely loud enough to damage your hearing. If you find yourself in those situations, walk away from the sound, turn down the volume or wear hearing protection.\n\nLearn more about how to enjoy the sounds of summer for life at NIH’s Noisy Planet campaign website at www.noisyplanet.nidcd.nih.gov, or call 800-241-1044 or 800-241-1055 (TTY).",
+    "currentGate": {
+      "retain": {
+        "at": "2026-09-25T09:12:30.354Z",
+        "by": "chunk-llm",
+        "why": "여름 소리(공연·불꽃놀이·잔디깎이)가 공장 소음만큼 크다는 대비로 청력 보호를 권하는 안내라 목적·요지 칸을 채운다.",
+        "basis": "full",
+        "genre": "health",
+        "round": 10,
+        "slots": {
+          "ages": [
+            "mid",
+            "high1"
+          ],
+          "types": [
+            "purpose",
+            "main_point",
+            "content_match"
+          ],
+          "levels": [
+            "V4"
+          ],
+          "platform": [],
+          "purposes": [
+            "mock",
+            "reading"
+          ]
+        },
+        "retention": "keep",
+        "processing": {
+          "note": "여름 활동 나열 단락은 But 뒤 경고로 요지가 서고 wreak havoc 만 바꾸면 되며, 끝의 캠페인 주소·전화번호 단락은 걷는다.",
+          "sample": "Attending summer concerts, watching a monster",
+          "detachable": true,
+          "standsAlone": true,
+          "vocabAdjustable": true
+        },
+        "criteria_version": 5
+      }
+    },
+    "body_sha256": "675639677f73f5136f7264ba571e2b50c29274b117a4dd4eed37f2f50a9e003a"
+  },
+  {
+    "id": "4ddf701f-5c99-45e0-b636-b204f97bb7c2",
+    "title": "Grinding Your Teeth?",
+    "source": "nih_news_in_health",
+    "source_updated_at": "2026-09-25 09:12:30.136233+00",
+    "content": "Do you often find that you’re clenching your jaw or rubbing your teeth together? Do you tend to wake up with a sore jaw, ear pain, or headache? If so, you may have a condition called bruxism. That’s the medical term for clenching your jaw or teeth or grinding your teeth.\n\nMild or occasional tooth grinding or clenching may not cause problems. But frequent or severe bruxism can lead to jaw pain, fatigue, and headaches. It can damage your teeth and make them crack, loosen, or even fall out.\n\nBruxism is more common in children than adults. Many people with bruxism don’t realize they have it, especially if it occurs during sleep.\n\nThe causes of bruxism are not fully understood. But the condition has been linked to stress, depression, smoking, alcohol, caffeine, certain medications, and other factors.\n\nIf you think you may be grinding or clenching your teeth, talk to a health care provider. They might suggest ways to reduce stress, relieve depression, or improve sleep. They can also suggest how to protect your teeth and break the habit of tooth grinding.\n\nVisit your dentist regularly. They can check for signs of bruxism, such as tooth wear and jaw muscle tenderness. Learn more about bruxism.",
+    "currentGate": {
+      "retain": {
+        "at": "2026-09-25T09:12:30.354Z",
+        "by": "chunk-llm",
+        "why": "이갈이의 정의·해·원인과 의사 상담 권유가 짧게 이어진 안내라 목적·내용 일치 칸을 채운다.",
+        "basis": "full",
+        "genre": "health",
+        "round": 10,
+        "slots": {
+          "ages": [
+            "mid",
+            "high1"
+          ],
+          "types": [
+            "purpose",
+            "content_match"
+          ],
+          "levels": [
+            "V3",
+            "V4"
+          ],
+          "platform": [],
+          "purposes": [
+            "mock",
+            "reading"
+          ]
+        },
+        "retention": "keep",
+        "processing": {
+          "note": "원인 단락은 한 문장 유보 뒤 원인 목록이라 짧지만 앞 증상 단락과 합쳐야 문항 길이가 나오고 어휘는 이미 쉽다.",
+          "sample": "The causes of bruxism are not",
+          "detachable": true,
+          "standsAlone": true,
+          "vocabAdjustable": true
+        },
+        "criteria_version": 5
+      }
+    },
+    "body_sha256": "7efb1aa3ab41203cd45fdbf4f89319db647707612cb1e619533febff911f33b8"
+  },
+  {
+    "id": "4e0f0a0e-4641-40a4-9648-44ed2eba3583",
+    "title": "Family Health Matters",
+    "source": "nih_news_in_health",
+    "source_updated_at": "2026-09-25 09:12:30.161055+00",
+    "content": "Have you ever met a set of identical twins? Did you have trouble telling them apart? Twins are similar in ways you can’t see, too. That makes twins a powerful tool for studying health and disease.\n\nMany health conditions run in families. If your parents or siblings have a disease, your chance of having it increases. That’s because you share many genes.\n\nGenes are stretches of DNA that you inherit from your parents. They define features like your risk for getting a disease. But that doesn’t mean you’ll get the disease. Many other factors can influence your risk of disease, like how much physical activity you get, your diet, and whether you drink or smoke.\n\nIdentical twins make for a natural experiment. They share many things while growing up: the same DNA, their mother’s womb, the same home environment, and the same parents. But as they get older and start living separate lives, they’re exposed to more unique environments. That lets scientists look at differences between twins’ health and their lifestyles as they age.\n\n“There’s a potential with identical twins who are different in terms of disease to see whether we can find the causes,” explains Dr. Thomas Mack, a twin and chronic disease expert at the University of Southern California. That’s because both twins don’t always get a disease, even though they share the same DNA.\n\nIdentical twins arise when a fertilized egg splits into two identical fertilized eggs. Since the two eggs share the same genes, identical twins are always the same sex and have the same physical features.\n\nThe other type of twin is called fraternal twins. Fraternal twins come from two separate eggs that happened to be fertilized at the same time by two different sperm. These twins get different mixtures of their parents’ genes, so they look just like normal siblings except that they’re the same age.\n\nMack is studying twins to understand what puts women at higher risk for breast cancer. It’s not clear why one person gets cancer but another doesn’t. His team is looking at differences between identical twins, fraternal twins, and normal siblings.\n\n“There are several common risk factors for breast cancer which include the age at which you have your first baby, age of first menstruation, age of menopause, and whether or not you’ve been an alcohol drinker,” Mack explains.\n\nHis work found that fraternal twins and normal siblings had similar risk patterns. But the known risk factors couldn’t explain why one identical twin got breast cancer and the other did not. Now, his team is looking at what else may be involved.\n\n“We want to know what environmental things make a difference between one twin who gets affected by the disease and the other twin who does not,” Mack explains. His team hopes that studying twins will help uncover new risk factors for breast cancer.\n\nWhether or not you’re a twin, knowing your family’s health history is important for your health. It can help your health care team provide better care for you. Talk to your provider about how to lower your risk for diseases that run in your family.\n\nTalk with your family. Write down the names of your close relatives on both sides of your family and the conditions they have or had, and at what age they were first diagnosed. Include causes and ages of any deaths. Ask questions. Ask your relatives about any chronic diseases and conditions, like heart disease, diabetes, high blood pressure, high cholesterol, cancer, or stroke. Record and update the information whenever you learn something new. My Family Health Portrait, a free web-based tool, can help you keep organized. Share family health history information with your doctor. Your health care providers can use it to get a more complete picture of your health and risk for disease. Together, you can work on ways to reduce that risk.",
+    "currentGate": {
+      "retain": {
+        "at": "2026-09-25T09:12:30.354Z",
+        "by": "chunk-llm",
+        "why": "일란성 쌍둥이가 같은 DNA 로 「자연 실험」이 된다는 논리와 유방암 위험 요인 연구가 이어져 주제·빈칸·순서 칸을 채운다.",
+        "basis": "full",
+        "genre": "science",
+        "round": 10,
+        "slots": {
+          "ages": [
+            "mid",
+            "high1",
+            "high2",
+            "high3"
+          ],
+          "types": [
+            "topic",
+            "blank",
+            "order",
+            "content_match"
+          ],
+          "levels": [
+            "V4",
+            "V5"
+          ],
+          "platform": [],
+          "purposes": [
+            "csat",
+            "mock",
+            "school",
+            "reading"
+          ]
+        },
+        "retention": "keep",
+        "processing": {
+          "note": "자연 실험 단락은 「같은 것을 공유 → 커서 환경이 갈림 → 차이를 본다」 순서가 한 문단에 있어 순서·빈칸 모두 쉽다.",
+          "sample": "Identical twins make for a natural",
+          "detachable": true,
+          "standsAlone": true,
+          "vocabAdjustable": true
+        },
+        "criteria_version": 5
+      }
+    },
+    "body_sha256": "7e2e58018fb1f3a5d465df4e1aa4d0502d03e64bc394d6eff6fcfa445437fa92"
+  },
+  {
+    "id": "4f9b6e67-a401-4545-a042-2f1e0b9936cc",
+    "title": "Sidestep Sports Injuries",
+    "source": "nih_news_in_health",
+    "source_updated_at": "2026-09-25 09:12:30.248238+00",
+    "content": "Many people seem to be listening to their doctor’s advice to get active to improve their health. Playing sports can be a fun way to start moving. But a downside of getting in the game can be injuries.\n\nAnyone who exercises should pay attention to injury prevention. But some groups are at increased risk for injury. Young athletes, for example, aren’t small adults. Their bones, muscles, tendons, and ligaments are still growing. That makes them more prone to injury.\n\nSports-related injuries can range from scrapes and bruises to serious brain and spinal cord injuries. The most common for kids are sprains and strains, repetitive-motion injuries, and heat-related illnesses. Learn more about children and sports injuries at Ana’s story and La historia de Ana, a bilingual fotonovela.\n\nMake sure you or your child uses proper gear for a particular sport. Make warm-ups and cool-downs part of the routine before and after participating. Make sure water is available during play so kids stay hydrated. Use sun protection. Avoid playing when very tired or in pain.",
+    "currentGate": {
+      "retain": {
+        "at": "2026-09-25T09:12:30.355Z",
+        "by": "chunk-llm",
+        "why": "운동을 권하면서 성장 중인 아이가 부상에 더 취약하다는 까닭과 보호 장비·준비운동·수분 섭취 권유를 대는 안내라 목적·내용 일치 칸을 채운다.",
+        "basis": "full",
+        "genre": "sports",
+        "round": 10,
+        "slots": {
+          "ages": [
+            "elem",
+            "mid",
+            "high1"
+          ],
+          "types": [
+            "purpose",
+            "content_match"
+          ],
+          "levels": [
+            "V3",
+            "V4"
+          ],
+          "platform": [],
+          "purposes": [
+            "mock",
+            "school",
+            "reading"
+          ]
+        },
+        "retention": "keep",
+        "processing": {
+          "note": "아이 취약성 단락은 「어른의 축소판이 아니다 → 아직 자란다 → 다치기 쉽다」로 이어져 초등 최소선을 넘고, 포토노벨라 링크 문장은 걷는다.",
+          "sample": "Anyone who exercises should pay attention",
+          "detachable": true,
+          "standsAlone": true,
+          "vocabAdjustable": true
+        },
+        "criteria_version": 5
+      }
+    },
+    "body_sha256": "2d3dbd927992703bbae20b4bb2ba9fc202e1e1f5547d1292837d8c99b751cddb"
+  },
+  {
+    "id": "52c8fee2-7185-42a2-b790-247a09ae0660",
+    "title": "Be Sweet to Your Feet",
+    "source": "nih_news_in_health",
+    "source_updated_at": "2026-09-25 08:53:33.439488+00",
+    "content": "Your feet work hard to get you where you need to be. But years of wear and tear can be rough on them. So can disease, bad circulation, poorly trimmed toenails, and wearing shoes that don’t fit.\n\nSo be kind to your feet. Exercise, especially walking, is a great way to increase blood flow, which helps your feet stay healthy. Try simple foot exercises, such as sitting and rotating your ankles one way, then the other.\n\nFoot problems are sometimes the first sign of more serious medical conditions such as arthritis, diabetes, and nerve or circulatory disorders. Check your feet often, looking for cuts, blisters, or ingrown toenails. Talk with a doctor if you notice numbness or severe pain in your feet.\n\nWash your feet regularly, especially between your toes. Wear clean socks. Wear well-fitting, comfy shoes. Wear shoes when you’re outside. Put your feet up when you’re sitting, to help circulation. If you’re sitting for a long time, stand up and move around every now and then. If you cross your legs when sitting, reverse or uncross them often.",
+    "currentGate": {
+      "retain": {
+        "at": "2026-09-25T08:53:32.840Z",
+        "by": "chunk-llm",
+        "why": "발 관리가 왜 필요한지와 운동·점검·청결 수칙을 권하는 짧은 안내가 서서 목적·요지 칸, 중등 읽기에 맞다.",
+        "basis": "full",
+        "genre": "health",
+        "round": 7,
+        "slots": {
+          "ages": [
+            "mid",
+            "high1"
+          ],
+          "types": [
+            "purpose",
+            "main_point",
+            "irrelevant"
+          ],
+          "levels": [
+            "V3",
+            "V4"
+          ],
+          "platform": [],
+          "purposes": [
+            "school",
+            "mock",
+            "reading"
+          ]
+        },
+        "retention": "keep",
+        "processing": {
+          "note": "짧아서 떼기는 쉬웠고 circulatory disorders 를 blood flow problems 로 바꾸니 V3 까지 내려갔다.",
+          "sample": "Foot problems are sometimes the first",
+          "detachable": true,
+          "standsAlone": true,
+          "vocabAdjustable": true
+        },
+        "criteria_version": 5
+      }
+    },
+    "body_sha256": "e500f4d404800571a2d8c25cc0737e40e6d4b1e14fcc6b198ec755d9f028f321"
+  },
+  {
+    "id": "546afb06-3d6b-40eb-875c-e512be33f8a9",
+    "title": "Pink Eye",
+    "source": "nih_news_in_health",
+    "source_updated_at": "2026-09-25 09:12:30.648212+00",
+    "content": "Pink eye, or conjunctivitis, causes swelling and redness inside your eyelid and the white part of your eye. Your eye may also feel itchy and painful. The condition is common and can sometimes spread very easily.\n\nAnyone can get pink eye. It’s usually caused by a virus or bacteria. You can also get it from allergies irritating your eyes. Symptoms include pain in your eye, a very red eye, and a lot of fluid coming from your eye. You may also notice blurred vision or light sensitivity.\n\nPink eye can cause serious health problems for newborn babies. Check for symptoms like puffy red eyelids and unusual fluid discharge from your baby’s eye. Call a doctor immediately if you see these symptoms.\n\nIf you have symptoms of pink eye, talk with your doctor. Usually, it gets better on its own in about 7 to 10 days. But you might need treatment.\n\nThe best way to prevent pink eye is good hygiene. Wash your hands often with soap and water, especially if you’re around someone with pink eye. And be sure to have clean hands before touching your eyes. Don’t share personal items, like makeup, towels, eyeglasses, or pillows, with someone who has pink eye. Learn more about pink eye.",
+    "currentGate": {
+      "retain": {
+        "at": "2026-09-25T09:12:30.356Z",
+        "by": "chunk-llm",
+        "why": "결막염의 원인·증상과 신생아 주의, 손 씻기·물건 나눠 쓰지 않기 권유가 이어진 짧은 안내라 목적·내용 일치 칸을 채운다.",
+        "basis": "full",
+        "genre": "health",
+        "round": 10,
+        "slots": {
+          "ages": [
+            "elem",
+            "mid",
+            "high1"
+          ],
+          "types": [
+            "purpose",
+            "content_match"
+          ],
+          "levels": [
+            "V3",
+            "V4"
+          ],
+          "platform": [],
+          "purposes": [
+            "mock",
+            "school",
+            "reading"
+          ]
+        },
+        "retention": "keep",
+        "processing": {
+          "note": "예방 단락은 「위생이 최선 → 손 씻기 → 눈 만지기 전 → 물건 공유 금지」로 이어져 초등 최소선도 넘고 끝의 링크 문장만 걷는다.",
+          "sample": "The best way to prevent pink",
+          "detachable": true,
+          "standsAlone": true,
+          "vocabAdjustable": true
+        },
+        "criteria_version": 5
+      }
+    },
+    "body_sha256": "7505a06f359f871b8b6840b91e1f2f17f183676833fced71183dbc33ffb59e8e"
+  }
+]

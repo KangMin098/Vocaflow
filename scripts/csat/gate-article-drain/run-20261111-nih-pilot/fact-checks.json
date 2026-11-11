@@ -1,0 +1,163 @@
+{
+  "schema_version": 1,
+  "criteria_version": 6,
+  "review_scope": "chunk-01; full bodies read; content judgments only; no DB import",
+  "checked_on_local_date": "2026-11-11",
+  "rights": {
+    "resolved_by_content_judgment": false,
+    "db_rights_unchanged": true,
+    "stored_evidence": "none",
+    "stored_needsResolution": true,
+    "scope": "All ten selected rows retain their existing unresolved rights tags; primary fact checks do not replace article-specific rights resolution."
+  },
+  "items": [
+    {
+      "id": "3c71db92-797d-4246-b7ff-c852c1835c43",
+      "title": "Weather Extremes and Your Health",
+      "body_sha256": "e78703c748d376c96f42c19b6b5b23642f5563077deba2002cfee4276f9ce917",
+      "source_updated_at": "2026-09-25 09:12:28.191933+00",
+      "verdict": "reject",
+      "genre": "obsolete-fact",
+      "primary_urls": [
+        "https://newsinhealth.nih.gov/2023/09/weather-extremes-your-health",
+        "https://www.cdc.gov/air-quality/media/pdfs/2024/10/NCEH_Outdoor-Air-Quality-Toolkit_Wildfire-Smoke-Fact-Sheet_20240722_1.pdf"
+      ],
+      "evidence_access": "NIH original opened; CDC primary PDF indexed text read",
+      "fact_check_summary": "NIH 원문 마지막 문단의 의료용·수술용 마스크 권고를 확인했으나 CDC 산불 안전자료는 수술용 마스크가 산불 연기로부터 보호하지 않는다고 명시하고 NIOSH 승인 N95를 권한다.",
+      "rights_unresolved": true
+    },
+    {
+      "id": "4799d951-f615-440a-a48a-fe6e410af037",
+      "title": "Prevent Lead Exposure",
+      "body_sha256": "b1fe13d78f43e0db6f40119ec436982cea9af14dd085e6b487316bbeb2081637",
+      "source_updated_at": "2026-09-25 09:12:29.413215+00",
+      "verdict": "use",
+      "genre": "health",
+      "primary_urls": [
+        "https://www.cdc.gov/lead-prevention/prevention/paint.html",
+        "https://stacks.cdc.gov/view/cdc/93877/cdc_93877_DS1.pdf"
+      ],
+      "evidence_access": "CDC current page opened; CDC primary PDF indexed text read",
+      "fact_check_summary": "2026-08-25 검토된 CDC 자료로 1978년 이전 주택의 납 페인트·먼지 노출과 보건당국 검사 문의를 대조했고, CDC 기본자료에서 안전한 아동 혈중 납 수준 미확인 및 도자기·장난감 경로를 확인했다.",
+      "rights_unresolved": true
+    },
+    {
+      "id": "48855425-2527-43b9-a8ed-5439c16e6e86",
+      "title": "Delving Into Devices",
+      "body_sha256": "33a731e142ba6f66ccfcfac4e566e1e4b1d3d5041ebd26ef039b4c982ec8338b",
+      "source_updated_at": "2026-09-25 09:12:29.457259+00",
+      "verdict": "use",
+      "genre": "technology",
+      "primary_urls": [
+        "https://www.healthychildren.org/English/family-life/Media/Pages/How-to-Make-a-Family-Media-Use-Plan.aspx"
+      ],
+      "evidence_access": "AAP primary page opened",
+      "fact_check_summary": "2026-01-20 AAP 가정 미디어 계획은 식사·숙제·취침 전 화면 없는 시간, 자동재생 차단, 양질의 콘텐츠, 광고 비판, 다른 활동과 부모의 모범을 제시해 본문의 권고와 부합한다; 예전 개별 연구의 비율을 현재 전국 유병률처럼 해석하지 않았다.",
+      "rights_unresolved": true
+    },
+    {
+      "id": "4d7ed6e2-7996-4cbb-9470-fbb29c25cca4",
+      "title": "Opioid Facts for Parents",
+      "body_sha256": "fe966d554a8d0cc8776aec791344ad0d049c2eff029e915b99f253562b1da7f8",
+      "source_updated_at": "2026-09-25 09:12:30.074235+00",
+      "verdict": "reject",
+      "genre": "obsolete-fact",
+      "primary_urls": [
+        "https://newsinhealth.nih.gov/2020/04/opioid-facts-parents",
+        "https://www.drugabuse.gov/drugs-abuse/opioids",
+        "https://nida.nih.gov/research-topics/opioids"
+      ],
+      "evidence_access": "NIH original opened; NIDA primary search-index text read; direct NIDA open returned JavaScript verification, not bypassed",
+      "fact_check_summary": "NIH 원문의 뇌에서 몸으로 향하는 통증 신호 설명을 직접 확인했다; NIDA 현행 오피오이드 설명의 신경세포는 몸에서 뇌로 통증 신호를 보내므로 방향을 뒤집은 원문은 그대로 게시하기 어렵다.",
+      "rights_unresolved": true
+    },
+    {
+      "id": "4d93a0ca-7915-44be-a1a3-29f30fd092f8",
+      "title": "Listen Safely When Summer Sounds Abound",
+      "body_sha256": "675639677f73f5136f7264ba571e2b50c29274b117a4dd4eed37f2f50a9e003a",
+      "source_updated_at": "2026-09-25 09:12:30.106646+00",
+      "verdict": "use",
+      "genre": "health",
+      "primary_urls": [
+        "https://www.nidcd.nih.gov/health/hearing-protectors"
+      ],
+      "evidence_access": "NIDCD primary page opened",
+      "fact_check_summary": "2025-04-16 갱신 NIDCD 자료가 공연·불꽃놀이·잔디깎이 소음의 청력 위험과 거리 확보·음량 감소·귀마개·보호용 귀덮개를 제시하며 본문 캠페인 연락처도 동일함을 확인했다.",
+      "rights_unresolved": true
+    },
+    {
+      "id": "4ddf701f-5c99-45e0-b636-b204f97bb7c2",
+      "title": "Grinding Your Teeth?",
+      "body_sha256": "7efb1aa3ab41203cd45fdbf4f89319db647707612cb1e619533febff911f33b8",
+      "source_updated_at": "2026-09-25 09:12:30.136233+00",
+      "verdict": "use",
+      "genre": "health",
+      "primary_urls": [
+        "https://www.nidcr.nih.gov/health-info/bruxism",
+        "https://medlineplus.gov/ency/article/001413.htm"
+      ],
+      "evidence_access": "NIDCR primary page opened; MedlinePlus primary indexed text read",
+      "fact_check_summary": "2025-03 검토 NIDCR 자료의 가벼운 이갈이와 심한 손상 구분, 스트레스·술·카페인·흡연·일부 약물 관련 요인, 정기 치과 진료와 스트레스 관리가 본문과 부합한다; MedlinePlus도 스트레스 감소와 치아 보호를 뒷받침한다.",
+      "rights_unresolved": true
+    },
+    {
+      "id": "4e0f0a0e-4641-40a4-9648-44ed2eba3583",
+      "title": "Family Health Matters",
+      "body_sha256": "7e2e58018fb1f3a5d465df4e1aa4d0502d03e64bc394d6eff6fcfa445437fa92",
+      "source_updated_at": "2026-09-25 09:12:30.161055+00",
+      "verdict": "reject",
+      "genre": "obsolete-fact",
+      "primary_urls": [
+        "https://www.genome.gov/genetics-glossary/identical-twins"
+      ],
+      "evidence_access": "NHGRI primary page opened",
+      "fact_check_summary": "2026-11-10 갱신 NHGRI 정의는 일란성 쌍둥이가 거의 항상 같은 성별이라고 설명하므로 본문 여섯째 문단의 항상 같은 성별이라는 무예외 단정을 그대로 가르칠 수 없다.",
+      "rights_unresolved": true
+    },
+    {
+      "id": "4f9b6e67-a401-4545-a042-2f1e0b9936cc",
+      "title": "Sidestep Sports Injuries",
+      "body_sha256": "2d3dbd927992703bbae20b4bb2ba9fc202e1e1f5547d1292837d8c99b751cddb",
+      "source_updated_at": "2026-09-25 09:12:30.248238+00",
+      "verdict": "use",
+      "genre": "sports",
+      "primary_urls": [
+        "https://www.niams.nih.gov/health-topics/educational-resources/health-lesson-learning-about-muscles",
+        "https://www.niams.nih.gov/health-topics/sports-injuries"
+      ],
+      "evidence_access": "NIAMS muscles primary page opened plus indexed prevention section; NIAMS injuries primary indexed text read",
+      "fact_check_summary": "NIAMS 교육자료의 준비운동·정리운동·보호장비·수분 공급과 스포츠 손상 자료의 성장기 특이 위험을 대조해 본문 예방 권고와 부합함을 확인했다.",
+      "rights_unresolved": true
+    },
+    {
+      "id": "52c8fee2-7185-42a2-b790-247a09ae0660",
+      "title": "Be Sweet to Your Feet",
+      "body_sha256": "e500f4d404800571a2d8c25cc0737e40e6d4b1e14fcc6b198ec755d9f028f321",
+      "source_updated_at": "2026-09-25 08:53:33.439488+00",
+      "verdict": "use",
+      "genre": "health",
+      "primary_urls": [
+        "https://newsinhealth.nih.gov/2023/03/focus-your-feet"
+      ],
+      "evidence_access": "NIH primary page opened",
+      "fact_check_summary": "후속 NIH 발 건강 안내의 규칙적 확인·매일 세척·깨끗한 양말·잘 맞는 보호 신발 및 지속 통증·무감각 진료 권고가 본문과 부합한다; 특정 환자의 치료 처방으로 확대하지 않았다.",
+      "rights_unresolved": true
+    },
+    {
+      "id": "546afb06-3d6b-40eb-875c-e512be33f8a9",
+      "title": "Pink Eye",
+      "body_sha256": "7505a06f359f871b8b6840b91e1f2f17f183676833fced71183dbc33ffb59e8e",
+      "source_updated_at": "2026-09-25 09:12:30.648212+00",
+      "verdict": "use",
+      "genre": "health",
+      "primary_urls": [
+        "https://www.nei.nih.gov/eye-health-information/eye-conditions-and-diseases/pink-eye",
+        "https://www.cdc.gov/conjunctivitis/newborns/index.html",
+        "https://www.cdc.gov/conjunctivitis/treatment/"
+      ],
+      "evidence_access": "NEI primary page opened; CDC primary indexed text read",
+      "fact_check_summary": "2025-11-05 갱신 NEI 자료가 자연 회복 7~10일과 일부 진료 필요, 신생아 즉시 진료, 손 위생·개인 물품 공유 금지를 명시한다; CDC는 원인별 기간 차이를 설명하므로 본문의 7~10일을 모든 원인에 대한 확정치로 확대하지 않았다.",
+      "rights_unresolved": true
+    }
+  ]
+}

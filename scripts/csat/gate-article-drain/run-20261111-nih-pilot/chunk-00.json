@@ -1,0 +1,482 @@
+[
+  {
+    "id": "00dbd718-93d0-436a-85b2-df82f82ef7e0",
+    "title": "Healthy Eating Special Issue",
+    "source": "nih_news_in_health",
+    "source_updated_at": "2026-09-25 09:12:19.21466+00",
+    "content": "Healthy eating is one of the best ways to prevent or delay health problems. What you eat helps shape how you feel and how your body performs. But how do you eat best for your health? Learn about how to reach your healthy eating goals in NIH News in Health’s special issue on healthy eating.\n\nEating well, along with getting enough physical activity, can help you lower your risk of heart disease, diabetes, obesity, and other health problems. But our scientific understanding of what’s healthy to eat and drink is continuously evolving. These changes can be confusing.\n\nStill, the basic ideas have been consistent over time. Healthy eating means getting a variety of foods, limiting certain kinds of carbs and fats, watching out for salt, and being aware of your portion sizes.\n\nTo reach your goals, experts advise making small, gradual changes. It can be a lot easier than you might think to make smart, healthy choices. It takes just a little planning.\n\nRead more in the new special issue. It’s available in English and Spanish. Two other special issues are also available: senior health and parenting.",
+    "currentGate": {
+      "retain": {
+        "at": "2026-09-25T09:12:19.371Z",
+        "by": "chunk-llm",
+        "why": "NIH 소식지가 건강식 특별호를 읽으라고 권하며 그 까닭(작은 변화로 질병 위험을 낮춘다, P1~P3)을 대는 안내문이라 목적 칸이 된다.",
+        "basis": "full",
+        "genre": "health",
+        "round": 10,
+        "slots": {
+          "ages": [
+            "mid",
+            "high1"
+          ],
+          "types": [
+            "purpose",
+            "main_point"
+          ],
+          "levels": [
+            "V3",
+            "V4"
+          ],
+          "platform": [],
+          "purposes": [
+            "mock",
+            "school",
+            "reading"
+          ]
+        },
+        "retention": "keep",
+        "processing": {
+          "note": "P2 「Still, the basic ideas」에서 Still 만 빼면 건강식 원칙 한 단락이 그대로 서고 portion 정도만 쉬운 말로 바꾼다.",
+          "sample": "Still, the basic ideas have been",
+          "detachable": true,
+          "standsAlone": true,
+          "vocabAdjustable": true
+        },
+        "criteria_version": 5
+      }
+    },
+    "body_sha256": "860762e611e1df4f91022c6929b88264bf2a202bdcb262edfffd539aca60b1fa"
+  },
+  {
+    "id": "1092fc3f-0e9e-465f-94a7-a846a6f3c204",
+    "title": "Chew on This",
+    "source": "nih_news_in_health",
+    "source_updated_at": "2026-09-25 09:12:21.399824+00",
+    "content": "Teeth help us bite, chew, speak clearly and smile. Even babies need healthy teeth. But teeth need proper care to stay healthy and strong. It’s never too early to start kids on the path to good dental health.\n\nDiet plays a role in tooth decay. When you eat or drink foods that contain sugar, germs in your mouth use the sugar to make acids. Over time, the acids can cause tooth decay, or Small holes in teeth caused by decay. cavities. Tooth decay is the most common chronic disease in children, yet it’s mostly preventable.\n\nAlthough baby teeth eventually fall out, it’s still important to take care of them. They play an important role in the mouth. “Baby teeth of course are used to chew, but they also guide growth of the jaw bones and create room for permanent teeth to come in,” says Dr. Tim Iafolla, a dental health expert at NIH.\n\n“Start cleaning your baby’s mouth even before the first teeth come in, so your baby gets used to having his or her mouth cleaned. Wipe gums with a clean, soft cloth,” says Iafolla. “When teeth come in, clean them twice a day with a cloth or soft brush, as they are immediately susceptible to tooth decay and Sticky, colorless film that can lead to tooth decay and gum disease. plaque.”\n\nOne important way to protect baby teeth is not putting your baby to bed with a bottle. Milk, formula and juice all contain sugar. If sugary liquids stay on your baby’s teeth too long, it can lead to tooth decay. If you give your baby a bottle to keep at bedtime or to carry around between feedings, fill it only with water.\n\n“It’s important to catch tooth decay early,” Iafolla says. He recommends bringing your child to the dentist by age 1. The dentist can tell if teeth are coming in properly, detect early signs of decay, and give you tips on caring for your child’s teeth.\n\nThe best defense against tooth decay is fluoride, a mineral found in most tap water. If your water doesn’t have fluoride, ask a dentist about fluoride drops, gel or varnish.\n\nStart using fluoride toothpaste at about age 2. Iafolla recommends using just a pea-sized drop of fluoridated toothpaste until kids have the ability to spit and rinse.\n\nYoung kids need help brushing their teeth properly. Try brushing their teeth first and letting them finish. You might try using a timer or a favorite song so your child learns to brush for 2 minutes. Continue to supervise brushing until your child is 7 or 8 years old.\n\nHave kids brush their teeth at least twice daily: in the morning, at bedtime, and preferably after meals.\n\nOffer healthy foods and snacks to children. If kids do eat sugary or sticky foods, they should brush their teeth afterward.\n\nAlso ask your child’s dentist about sealants—a simple, pain-free way to prevent tooth decay. These thin plastic coatings are painted on the chewing surfaces of permanent back teeth. They quickly harden to form a protective shield against germs and food. If a small cavity is accidentally covered by a sealant, the decay won’t spread because germs trapped inside are sealed off from their food supply.\n\nBy following these tips, you can help your children develop healthy dental habits for life.\n\nCheck and clean your baby’s teeth with a cloth or soft toothbrush. Don’t put your baby to bed with a bottle. Or, if you do, fill it with water. Take your child to the dentist by age 1. Start putting a drop of fluoride toothpaste on your child’s toothbrush at about age 2. Feed your child healthy foods. Ask your dentist about sealants to protect children’s teeth. Brush teeth at least twice every day, and preferably after meals.",
+    "currentGate": {
+      "retain": {
+        "at": "2026-09-25T09:12:20.986Z",
+        "by": "chunk-llm",
+        "why": "젖니도 관리해야 하는 까닭(P1~P2)과 부모가 할 일(P3~P11)이 이어져 중등·고1 주제·빈칸 칸을 채운다.",
+        "basis": "full",
+        "genre": "health",
+        "round": 10,
+        "slots": {
+          "ages": [
+            "mid",
+            "high1"
+          ],
+          "types": [
+            "topic",
+            "content_match",
+            "blank"
+          ],
+          "levels": [
+            "V3",
+            "V4"
+          ],
+          "platform": [],
+          "purposes": [
+            "school",
+            "mock",
+            "reading"
+          ]
+        },
+        "retention": "keep",
+        "processing": {
+          "note": "P2 의 「젖니가 턱 성장과 영구치 자리를 이끈다」는 짧고 뜻이 분명해 빈칸으로 가공하기 쉬웠다.",
+          "sample": "Although baby teeth eventually fall out,",
+          "detachable": true,
+          "standsAlone": true,
+          "vocabAdjustable": true
+        },
+        "criteria_version": 5
+      }
+    },
+    "body_sha256": "612792ad79b9ad87cf462bb7d80d598d3727f35e5d7dd991a35183e4a6fe5595"
+  },
+  {
+    "id": "11e2f3db-5460-4e06-8f8c-88311c898d96",
+    "title": "What Can You Do About Headache Pain?",
+    "source": "nih_news_in_health",
+    "source_updated_at": "2026-09-25 09:12:22.022301+00",
+    "content": "Throbbing, aching head? You’re not alone. Nearly everybody has had a headache. It’s one of the major reasons people visit the doctor and miss work or school.\n\nNot all headaches are the same. They can differ in how severe the pain is and how often you get them. Some people may get them only once in a while. Others may get them daily.\n\nWhat causes headaches varies. Some types of headaches run in families. Others can be triggered by stress, alcohol, certain smells, allergies, or even the weather.\n\nTracking your headaches can help your health care provider figure out what causes them and choose a treatment for them. Write down the time of day they happen, what you were doing at the time, how long they lasted, any medicines or food you had beforehand, and anything you notice like noises, smells, or other possible triggers.\n\nYour provider can review this information and your medical history to help figure out what type of headaches you’re having. They can also run lab tests for other medical conditions that may be the cause. Different types of headaches are treated differently.\n\nNot all headaches require medical care. But sudden onset headaches can signal a more serious disorder. Get help right away if you experience a sudden, severe headache along with a stiff neck, fever, nausea, or vomiting. Or if you’re getting headaches more often or more severely over time.\n\nLearn more about headaches.",
+    "currentGate": {
+      "retain": {
+        "at": "2026-09-25T09:12:22.225Z",
+        "by": "chunk-llm",
+        "why": "두통이 사람마다 다르고 기록이 원인·치료를 찾는 열쇠라는 짧은 안내(P1~P5)가 서 중등 주제·내용일치 칸이 된다.",
+        "basis": "full",
+        "genre": "health",
+        "round": 10,
+        "slots": {
+          "ages": [
+            "mid",
+            "high1"
+          ],
+          "types": [
+            "topic",
+            "content_match"
+          ],
+          "levels": [
+            "V3",
+            "V4"
+          ],
+          "platform": [],
+          "purposes": [
+            "school",
+            "reading"
+          ]
+        },
+        "retention": "keep",
+        "processing": {
+          "note": "P3 의 두통 기록 요령은 무엇을 적을지 나열하지만 「왜 기록하나」 문장이 앞에 있어 한 단락으로 섰다.",
+          "sample": "Tracking your headaches can help your",
+          "detachable": true,
+          "standsAlone": true,
+          "vocabAdjustable": true
+        },
+        "criteria_version": 5
+      }
+    },
+    "body_sha256": "cb5ae663472fcaacf2fe822815873ada1c99a5b3d6288adf36ca66ff2ee94f3e"
+  },
+  {
+    "id": "18d6fafe-3768-448b-a132-a37e6f4022a9",
+    "title": "Food Safety Tips",
+    "source": "nih_news_in_health",
+    "source_updated_at": "2026-09-25 09:12:22.448088+00",
+    "content": "Bring on the holidays! But before you start cooking, take a moment to look over some tips on food safety. They can help avoid getting you and others sick.\n\nWhen preparing food, follow four basic steps: clean, separate, cook, and chill. First, wash your hands, countertop, and cutting board with hot soapy water. Make sure that knives and other cooking utensils are clean. Wash the lids of cans before opening. Rinse fruits and vegetables. (But don’t rinse raw meat before cooking. Disease-causing microbes can splash out of the sink and spread around.)\n\nNext, be sure to separate foods. Keep raw meat, poultry, seafood, and eggs away from foods that won’t be cooked. When shopping, put raw meat in a plastic bag. Keep it away from other items in your cart and fridge.\n\nUse a food thermometer when cooking. Make sure that the inside of your food reaches the right temperature to kill bacteria.\n\nOf course, you want to enjoy leftovers. Chill food in the refrigerator within two hours of cooking. Store it in clean, shallow containers with lids. Use or freeze within three to four days. And don’t let hot foods cool before putting them in the fridge—put them in as soon as possible.\n\nFood-related illness is especially dangerous for people who are older or have health problems. If you follow these steps, you’ll enjoy a safe meal. Find more tips on food preparation and storage.",
+    "currentGate": {
+      "retain": {
+        "at": "2026-09-25T09:12:22.226Z",
+        "by": "chunk-llm",
+        "why": "씻기·분리·익히기·식히기 네 단계를 차례로 풀어 쓴 안내(P1~P4)라 순서·내용일치 칸을 채운다.",
+        "basis": "full",
+        "genre": "food",
+        "round": 10,
+        "slots": {
+          "ages": [
+            "mid",
+            "high1"
+          ],
+          "types": [
+            "order",
+            "content_match"
+          ],
+          "levels": [
+            "V3",
+            "V4"
+          ],
+          "platform": [],
+          "purposes": [
+            "school",
+            "mock",
+            "reading"
+          ]
+        },
+        "retention": "keep",
+        "processing": {
+          "note": "P2 「Next, be sure to separate」의 Next 만 빼면 분리 단계가 독립 단락이 되고 네 단계가 순서 문항으로 섰다.",
+          "sample": "Next, be sure to separate foods.",
+          "detachable": true,
+          "standsAlone": true,
+          "vocabAdjustable": true
+        },
+        "criteria_version": 5
+      }
+    },
+    "body_sha256": "6dd8b8f816d7dee8207e15e2744396742e0122d9a657111d4507316ba4b0c851"
+  },
+  {
+    "id": "1d34b1fa-5f27-461e-b707-3fdc5d6cafdb",
+    "title": "Preventing Shingles",
+    "source": "nih_news_in_health",
+    "source_updated_at": "2026-09-25 09:12:23.359997+00",
+    "content": "Did you ever have chickenpox? If so, you’re at risk for getting a disease called shingles. About 1 out of every 3 people will get shingles at some point in their lives.\n\nAfter you’ve had chickenpox, the virus becomes inactive and hides in your body. Shingles is caused by the virus becoming active again, but its symptoms can be much more severe. Burning, itchy rashes and blisters may appear on one side of your body or face. You might also feel fatigue, fever, headache, or an upset stomach.\n\nThe rashes and blisters can take 3 to 5 weeks to heal. However, the pain could last much longer. It’s possible to get shingles more than once.\n\nAs you get older, your risk for getting shingles grows. Shingles most commonly occurs in adults over 50, but it can appear at any age.\n\nThere are now two shingles vaccines approved by the U.S. Food and Drug Administration (FDA) for people over 50. They can help prevent shingles or lower the extent of the effects it may cause.\n\nLearn more about shingles.",
+    "currentGate": {
+      "retain": {
+        "at": "2026-09-25T09:12:23.374Z",
+        "by": "chunk-llm",
+        "why": "수두를 앓은 사람의 대상포진 위험과 백신(P0~P4)을 짧게 설명해 중등·고1 내용일치 칸을 채운다.",
+        "basis": "full",
+        "genre": "health",
+        "round": 10,
+        "slots": {
+          "ages": [
+            "mid",
+            "high1"
+          ],
+          "types": [
+            "content_match",
+            "topic"
+          ],
+          "levels": [
+            "V3",
+            "V4"
+          ],
+          "platform": [],
+          "purposes": [
+            "school",
+            "mock",
+            "reading"
+          ]
+        },
+        "retention": "keep",
+        "processing": {
+          "note": "P1 의 수두 바이러스가 숨었다 다시 깬다는 설명은 인과가 단순해 초급 내용일치로 바로 쓰였다.",
+          "sample": "After you’ve had chickenpox, the virus",
+          "detachable": true,
+          "standsAlone": true,
+          "vocabAdjustable": true
+        },
+        "criteria_version": 5
+      }
+    },
+    "body_sha256": "23ad8f79faf124b11aa3c2fde0a6ed35456cd6615607d1865ae332043f274a5b"
+  },
+  {
+    "id": "25453181-71b6-453e-bf3d-6ccdb9391bad",
+    "title": "Tired or Wired?",
+    "source": "nih_news_in_health",
+    "source_updated_at": "2026-09-25 09:12:24.774916+00",
+    "content": "A hot cup of coffee or tea is a highlight of the morning for some people. It can make you feel awake and alert. Caffeine is the chemical that causes these sensations. But does caffeine have other effects on the brain?\n\nCaffeine is found naturally in tea and coffee. But it is added to energy drinks and many types of soda. It’s even put in some snack foods and medications. More than eight out of 10 adults in the U.S. consume caffeine in some form.\n\nSo how does caffeine wake you up? Your body naturally produces a chemical called adenosine. It builds up in your body during the day.\n\n“The sleepiness you feel at the end of the day—that’s adenosine,” explains Dr. Sergi Ferre, a brain scientist at NIH. Its buildup tells your brain when it’s time to rest.\n\nCaffeine blocks adenosine from working on brain cells. This prevents you from feeling sleepy. “But the body adapts,” Ferre says. If you regularly consume caffeine, your body produces more adenosine. So people need more caffeine over time to get the same wakeful feeling.\n\nAdenosine also makes it unpleasant to quit caffeine suddenly, says Ferre. If you take away the caffeine, extra adenosine in the body can cause feelings of withdrawal for a while. These include headaches and increased sleepiness.\n\nCaffeine also interacts with other chemicals in the brain. If you consume more than normal, some of these interactions are what make you feel “overcaffeinated.” Your heart may race, or you can feel anxious or sick to your stomach.\n\nBut caffeine doesn’t affect everyone the same way. That’s because people’s bodies can break it down at different speeds. How fast your body does this depends largely on your Stretches of DNA, a substance you inherit from your parents, that define characteristics such as how likely you are to get certain diseases. genes, explains Dr. Marilyn Cornelis, a nutrition researcher at Northwestern University.\n\nExperts recommend that some people avoid caffeine. These include people with gut troubles like acid reflux, people who have trouble sleeping, and people who have high blood pressure or heart problems. Children, teens, and women who are pregnant or breastfeeding are often advised to stay away from caffeine, too. Talk with your health care provider if you’re concerned about caffeine and your health.\n\n“Even healthy people should avoid mixing caffeine with alcohol,” explains Ferre. “This is because caffeine can block the brain from feeling the depressant effects of alcohol. This might lead someone to drink more than they normally would, increasing their impairment.”\n\nBut research suggests that caffeine on its own is likely harmless for most healthy adults in low to moderate amounts, says Cornelis. She and others are studying whether it might even have positive effects on thinking, learning, and memory.\n\n“When you drink caffeine, your attention is greater,” she says. “That contributes to our brain’s ability to retain information. That might lead to improvements in long-term cognitive function.” Her team is exploring new ways to measure the effects of caffeine on the brain and the role genes play in your body’s response.\n\nWhile a few cups of unsweetened coffee or tea a day are likely fine for most people, Cornelis adds, some sources of caffeine can contain a lot of sugar. Excess sugar isn’t good for the body or brain, she says. If you’re looking for a pickup without sugar or caffeine, see the Wise Choices box for tips.\n\nGet enough sleep. Most adults need between seven and eight hours of sleep every night to feel rested. Eat regularly. When you don’t eat, your blood sugar levels drop, making you feel tired. Drink enough water. Staying hydrated can help you stay alert. Take a break for exercise. If you’re feeling drained in the middle of the day, it helps to move around.",
+    "currentGate": {
+      "retain": {
+        "at": "2026-09-25T09:12:24.577Z",
+        "by": "chunk-llm",
+        "why": "카페인이 아데노신을 막아 잠을 쫓고 내성이 생기는 기제(P2~P5)와 개인차·주의점이 이어져 중등·고1 빈칸 칸이 선다.",
+        "basis": "full",
+        "genre": "science",
+        "round": 10,
+        "slots": {
+          "ages": [
+            "mid",
+            "high1"
+          ],
+          "types": [
+            "topic",
+            "blank",
+            "order",
+            "content_match"
+          ],
+          "levels": [
+            "V4",
+            "V5"
+          ],
+          "platform": [],
+          "purposes": [
+            "school",
+            "mock",
+            "reading"
+          ]
+        },
+        "retention": "keep",
+        "processing": {
+          "note": "P4 의 카페인이 아데노신을 막고 몸이 적응한다는 순서는 인과가 둘로 딱 나뉘어 빈칸·순서 문항에 모두 맞았다.",
+          "sample": "Caffeine blocks adenosine from working on",
+          "detachable": true,
+          "standsAlone": true,
+          "vocabAdjustable": true
+        },
+        "criteria_version": 5
+      }
+    },
+    "body_sha256": "3356c41c5eb86c5da747d4032e5411a773cfce1bf53b0adc50a7036e103c0f50"
+  },
+  {
+    "id": "366c2fc3-a70d-44e5-bc7b-e53aadfd11c2",
+    "title": "Highly Processed Foods Linked to Weight Gain",
+    "source": "nih_news_in_health",
+    "source_updated_at": "2026-09-25 09:12:27.245212+00",
+    "content": "A study found that when people consumed a diet of highly processed foods, they took in more calories and gained more weight than when on a diet of minimally processed foods.\n\nResearchers compared the effects of a highly processed and a minimally processed diet in 10 men and 10 women residing for four weeks at the NIH Clinical Center. Each diet lasted for two weeks. People received three meals per day plus snacks. They could eat as much or as little as they wanted.\n\nProcessed foods usually have a lot of calories, salt, sugar, and fat and are low in fiber, but the researchers matched the meals for these nutrients.\n\nThe highly processed diet had foods like canned ravioli, hot dogs, chicken nuggets, pork sausage, and tater tots. The minimally processed diet had foods like salad, grilled beef roast and vegetables, and baked fish. People noted that the diets both tasted good and were satisfying.\n\nOn the highly processed diet, people ate more calories and gained an average of 2 pounds. On the unprocessed diet, they ate fewer calories and lost about 2 pounds.\n\nThe results support the benefits of unprocessed foods. But the researchers note that processed foods can be difficult to avoid.\n\n“Just telling people to eat healthier may not be effective for some people without improved access to healthy foods,” says NIH obesity expert Dr. Kevin Hall, who led the study.\n\nMore studies are needed to better understand how processed food affects weight.",
+    "currentGate": {
+      "retain": {
+        "at": "2026-09-25T09:12:26.873Z",
+        "by": "chunk-llm",
+        "why": "영양소를 맞춘 가공식·비가공식 교차 실험에서 가공식 쪽이 더 먹고 살쪘다는 결과(P1~P6)가 서 요지·빈칸 칸이 된다.",
+        "basis": "full",
+        "genre": "food",
+        "round": 10,
+        "slots": {
+          "ages": [
+            "mid",
+            "high1"
+          ],
+          "types": [
+            "main_point",
+            "blank",
+            "summary"
+          ],
+          "levels": [
+            "V3",
+            "V4"
+          ],
+          "platform": [
+            "claim-evidence"
+          ],
+          "purposes": [
+            "mock",
+            "csat",
+            "reading"
+          ]
+        },
+        "retention": "keep",
+        "processing": {
+          "note": "P2 「영양소를 맞췄는데도」 단락은 실험의 핵심 통제를 담아 빈칸 추론 문항으로 가공했다.",
+          "sample": "Processed foods usually have a lot",
+          "detachable": true,
+          "standsAlone": true,
+          "vocabAdjustable": true
+        },
+        "criteria_version": 5
+      }
+    },
+    "body_sha256": "70acab4f964f1ea3febffdb410e516ad0aa742657ac173019220c22809b982db"
+  },
+  {
+    "id": "37c3887c-5f42-42ca-a10b-2e47dbede888",
+    "title": "Shape Your Family’s Habits",
+    "source": "nih_news_in_health",
+    "source_updated_at": "2026-09-25 09:12:27.870393+00",
+    "content": "Many things can influence a child, including friends, teachers, and the things they see when they sit in front of the TV or computer. If you’re a parent, know that your everyday behavior plays a big part in shaping your child’s behavior, too. With your help, kids can learn to develop healthy eating and physical activity habits that last throughout their lives.\n\nHealthy eating and physical activity are essential for children of any age. “They can have many health benefits for children, including promoting heart health and improving mood,” says Dr. Voula Osganian, a child obesity specialist at NIH.\n\nGetting active and eating right may also prevent excess weight and childhood obesity, a growing concern in this country. Today, nearly 1 in 3 children in the United States is overweight or obese. “If someone develops obesity as a child or adolescent, there’s a very high likelihood that they’ll remain obese or overweight as an adult,” Osganian explains. “But studies also show that if you start eating healthy and being active early, you tend to maintain those habits over time.”\n\nAlthough most of us know that it’s a good idea to eat healthy food and move more, it isn’t always easy to do. Children aren’t likely to change their diet and activity habits on their own. It’s up to you to make it easier for your family to make healthy choices.\n\n“Parents are very important in terms of arranging an environment and setting a model for healthy or unhealthy behavior,” says Dr. Leonard H. Epstein, an expert on childhood obesity at the University of Buffalo. “Parents bring foods into the house. They control how much time a child can watch TV. They control what kinds of social activities are paired with foods. And kids learn a huge amount about eating and physical activity from watching and imitating their parents.”\n\nEpstein’s research shows how important parents can be. In NIH-funded work, his team assigned obese children, ages 8 to 12, to different types of weight loss programs. All the groups were taught about healthy diet, behaviors, and exercise. For some groups, positive feedback and encouragement for weight loss and behavior changes were given only to the child. Other groups focused on both the child and an obese parent. Comparison groups received little feedback.\n\nThe researchers found that when obese parents and children worked together, both were more successful at losing weight and making healthy changes. “Our studies suggest that getting the whole family working together really benefits the child,” Epstein says. “Even after 10 years, when these kids were 18 to 22 years old, the ones who had the parent working with them had lost more weight and maintained more weight loss than the ones treated by themselves, and obviously more than the comparison groups.”\n\nOver time, most parents gradually began to regain their lost weight, the researchers found. But after 10 years, more than 40% of the kids who worked with their parents had maintained a weight reduction of at least 20%. “The finding suggests that even if the parents go back to their old behaviors, many of the kids will not,” says Epstein.\n\nWhile it’s never too late to start making healthy changes in your family, research suggests that the earlier your kids learn healthy behaviors, the better.\n\nDr. Julie Lumeng, a pediatrician at the University of Michigan, focuses her NIH-funded research on the factors that affect eating behaviors in young children—especially preschoolers and infants. That’s an ideal time to start exposing your children to a variety of healthy foods, such as fruits and vegetables, so they develop a liking for them.\n\nGetting young ones to accept fruits and vegetables can be a challenge, but some parents give up too quickly if a child rejects a new food. Research suggests that the more times you offer a food, the more likely a child will be to warm up to it. “Kids typically have to taste a new food 9 to 15 times to begin to like it,” Lumeng says.\n\nIf your child doesn’t like a new food right away, stay positive and keep trying over time. Encouraging kids to take just one bite of a new food can help. But avoid creating conflicts and stress over it.\n\n“Trying a new food can be exciting and also stressful in general,” Lumeng says. “Several studies show that kids are more likely to try a new food if they’re eating in a setting that’s relaxing and pleasant.”\n\nChildren under the age of three tend to stop eating on their own when they’re full. “But after age three,” Lumeng says, “the more you put on their plate, the more they’ll eat.” So make sure to give your kids child-size portions.\n\nTake opportunities to teach young children about feelings of fullness. “If your child asks for another helping, instead of saying, ‘No, honey, you’ve had enough,’ try saying something like, ‘You must really be hungry tonight,’ to raise their awareness of their feelings,” Lumeng suggests. “Or when they stop eating, say, ‘Oh, you must feel full now,’ to help teach about hunger and feeling satisfied.”\n\nSeveral studies show that parents can effectively influence healthy behaviors by talking in a positive way or avoiding certain situations altogether. “Instead of telling your children, ‘No, you can’t have any more cookies,’ just keep cookies out of the house altogether,” says Lumeng.\n\nWhen you bring unhealthy food and sugary drinks into the house, “parents essentially become the food police,” adds Epstein. “It’s easier to create an environment in the home where there’s limited access to unhealthy foods and lots of access to healthy foods.”\n\nExperts recommend that most kids get at least an hour of moderate to vigorous physical activity each day. Parents can help by limiting TV and computer time to no more than one or two hours per day.\n\n“Small changes in the home environment can also have a huge effect on physical activity,” says Epstein. You can make sports equipment like balls and jump ropes more accessible by putting them next to the door. Walking fast, bicycling, jumping rope, and playing basketball, soccer, or hopscotch are all good ways for kids to be active.\n\nWhen it comes to food and physical activity, what you say and do around your children can have a lasting effect. Work together as a family to make healthy habits easy and fun.\n\nBe a role model. Eat healthy family meals together. Walk or ride bikes instead of watching TV or surfing the Web. Make healthy choices easy. Put nutritious food where it’s easy to see. Keep balls and other sports gear handy. Focus on fun. Play in the park, or walk through the zoo or on a nature trail. Cook a healthy meal together. Limit screen time. Don’t put a TV in your child’s bedroom. Avoid snacks and meals in front of the TV. Check with caregivers or schools. Make sure they offer healthy foods, active playtime, and limited TV or video games. Change a little at a time. If you drink whole milk, switch to 2% milk for a while, then try even lower fat milks. If you drive everywhere, try walking to a nearby friend’s house, then later try walking a little farther.",
+    "currentGate": {
+      "retain": {
+        "at": "2026-09-25T09:12:28.120Z",
+        "by": "chunk-llm",
+        "why": "부모와 함께한 체중 감량 집단이 10년 뒤에도 성과를 유지했다는 Epstein 연구 단락이 「부모가 아이 습관을 만든다」 논지를 받쳐 요지·주장·빈칸 칸을 채운다.",
+        "basis": "full",
+        "genre": "health",
+        "round": 10,
+        "slots": {
+          "ages": [
+            "mid",
+            "high1",
+            "high2"
+          ],
+          "types": [
+            "main_point",
+            "claim",
+            "blank",
+            "content_match"
+          ],
+          "levels": [
+            "V4",
+            "V5"
+          ],
+          "platform": [],
+          "purposes": [
+            "mock",
+            "csat",
+            "reading"
+          ]
+        },
+        "retention": "keep",
+        "processing": {
+          "note": "연구 결과 단락은 앞 실험 설계 문장 한 줄만 붙이면 서고 maintained·comparison 정도만 바꾸면 V4에 맞으며, 끝의 요령 나열은 걷는다.",
+          "sample": "The researchers found that when obese",
+          "detachable": true,
+          "standsAlone": true,
+          "vocabAdjustable": true
+        },
+        "criteria_version": 5
+      }
+    },
+    "body_sha256": "21d89a54bc4f180ff41075956d875c4efddd67f4f025b40fe9ba945faf102b67"
+  },
+  {
+    "id": "383878ae-bdec-4d19-8a01-113164486bc7",
+    "title": "Communicating Clearly While Wearing a Face Covering",
+    "source": "nih_news_in_health",
+    "source_updated_at": "2026-09-25 09:12:27.892473+00",
+    "content": "Wearing a face covering is an important part of keeping you and others healthy right now. But they can also make talking to those around you more difficult. Face coverings can muffle sound. They can also hide important clues about the speaker’s message and emotions. This can make it hard to understand speech, especially for those with hearing loss.\n\nMillions of people in the U.S have hearing loss, including half of those older than 75. Now, more than ever, it’s important to make an extra effort to communicate. Speak more clearly and louder than you normally would, without shouting. Reduce background noise when possible. Be aware that physical distance can also make hearing more difficult.\n\nMake sure the person you’re speaking with understands you. Ask and adapt if needed. You can also offer to use another method—a smartphone, paper and pen, or whiteboard—to get your message across. When it’s essential that you understand spoken details, like at a doctor’s appointment, consider bringing a friend or family member to help.\n\nFace coverings can make communication challenging for everyone. But people with hearing problems often rely on lip-reading to understand what’s being said. Consider using a clear face covering to make your mouth visible, instead of a cloth covering. With a little extra effort and problem solving, we can all communicate clearly while staying safe.\n\nLearn more tips on improving communication when wearing a face mask.",
+    "currentGate": {
+      "retain": {
+        "at": "2026-09-25T09:12:28.120Z",
+        "by": "chunk-llm",
+        "why": "마스크 착용 중 청각 장애인과 소통하도록 크게·또렷이 말하고 투명 마스크를 쓰라고 권하는 안내로 목적·요지 칸을 채운다.",
+        "basis": "full",
+        "genre": "health",
+        "round": 10,
+        "slots": {
+          "ages": [
+            "mid",
+            "high1"
+          ],
+          "types": [
+            "purpose",
+            "main_point",
+            "content_match"
+          ],
+          "levels": [
+            "V3",
+            "V4"
+          ],
+          "platform": [],
+          "purposes": [
+            "mock",
+            "reading"
+          ]
+        },
+        "retention": "keep",
+        "processing": {
+          "note": "마지막 권유 단락이 입 모양 읽기라는 까닭까지 담아 혼자 서고, 맨 끝 「Learn more tips」 링크 문장만 걷으면 된다.",
+          "sample": "Face coverings can make communication challenging",
+          "detachable": true,
+          "standsAlone": true,
+          "vocabAdjustable": true
+        },
+        "criteria_version": 5
+      }
+    },
+    "body_sha256": "16002d9130ac19de4aefa8b18b58aa44c48100b343063d2a31e189465768500d"
+  },
+  {
+    "id": "3bff41ac-80e3-47d7-9d0f-ff4b7797f8e1",
+    "title": "Mindfulness Matters",
+    "source": "nih_news_in_health",
+    "source_updated_at": "2026-09-25 09:12:28.168238+00",
+    "content": "At some point in your life, someone probably told you: “Enjoy every moment. Life is short.” Maybe you’ve smiled and rolled your eyes at this well-intentioned relative or co-worker. But the fact is, there’s something to it. Trying to enjoy each moment may actually be good for your health.\n\nThe idea is called mindfulness. This ancient practice is about being completely aware of what’s happening in the present—of all that’s going on inside and all that’s happening around you. It means not living your life on “autopilot.” Instead, you experience life as it unfolds moment to moment, good and bad, and without judgment or preconceived notions.\n\n“Many of us go through our lives without really being present in the moment,” says Dr. Margaret Chesney of the University of California, San Francisco. She’s studying how mindfulness affects health. “What is valuable about mindfulness is that it is accessible and can be helpful to so many people.”\n\nStudies suggest that mindfulness practices may help people manage stress, cope better with serious illness and reduce anxiety and depression. Many people who practice mindfulness report an increased ability to relax, a greater enthusiasm for life and improved self-esteem.\n\nOne NIH-supported study found a link between mindfulness meditation and measurable changes in the brain regions involved in memory, learning and emotion. Another NIH-funded researcher reported that mindfulness practices may reduce anxiety and hostility among urban youth and lead to reduced stress, fewer fights and better relationships.\n\nA major benefit of mindfulness is that it encourages you to pay attention to your thoughts, your actions and your body. For example, studies have shown that mindfulness can help people achieve and maintain a healthy weight. “It is so common for people to watch TV and eat snack food out of the box without really attending to how much they are eating,” says Chesney. “With mindful eating, you eat when you’re hungry, focus on each bite, enjoy your food more and stop when you’re full.”\n\nFinding time for mindfulness in our culture, however, can be a challenge. We tend to place great value on how much we can do at once and how fast. Still, being more mindful is within anyone’s reach.\n\nYou can practice mindfulness throughout the day, even while answering e-mails, sitting in traffic or waiting in line. All you have to do is become more aware—of your breath, of your feet on the ground, of your fingers typing, of the people and voices around you.\n\nChesney notes that as people start to learn how to be more mindful, it’s common and normal to realize how much your mind races and focuses on the past and future. You can just notice those thoughts and then return to the present moment. It is these little, regular steps that add up and start to create a more mindful, healthy life.\n\nSo, before you roll your eyes again, take a moment and consider mindfulness.\n\nThe concept of mindfulness is simple, but becoming a more mindful person requires commitment and practice. Here are some tips to help you get started:\n\nTake some deep breaths. Breathe in through your nose to a count of 4, hold for 1 second and then exhale through the mouth to a count of 5. Repeat often. Enjoy a stroll. As you walk, notice your breath and the sights and sounds around you. As thoughts and worries enter your mind, note them but then return to the present. Practice mindful eating. Be aware of taste, textures and flavors in each bite, and listen to your body when you are hungry and full. Find mindfulness resources in your local community, including yoga and meditation classes, mindfulness-based stress reduction programs and books.",
+    "currentGate": {
+      "retain": {
+        "at": "2026-09-25T09:12:28.122Z",
+        "by": "chunk-llm",
+        "why": "「매 순간을 즐겨라」는 흔한 말이 건강에 근거가 있다는 도입과 마음챙김의 뜻·연구·실천이 이어져 주제·요지·빈칸 칸을 채운다.",
+        "basis": "full",
+        "genre": "psychology",
+        "round": 10,
+        "slots": {
+          "ages": [
+            "mid",
+            "high1",
+            "high2"
+          ],
+          "types": [
+            "topic",
+            "main_point",
+            "blank",
+            "content_match"
+          ],
+          "levels": [
+            "V4"
+          ],
+          "platform": [],
+          "purposes": [
+            "mock",
+            "csat",
+            "reading"
+          ]
+        },
+        "retention": "keep",
+        "processing": {
+          "note": "마음챙김 식사 예시 단락은 인용 하나만 줄이면 서고 attending 을 paying attention 으로 바꾸면 V4에 맞는다.",
+          "sample": "A major benefit of mindfulness is",
+          "detachable": true,
+          "standsAlone": true,
+          "vocabAdjustable": true
+        },
+        "criteria_version": 5
+      }
+    },
+    "body_sha256": "d8010e213b58c09816d0b80ff18442994813e59afb2b7e29ebf70b84bc222dc3"
+  }
+]

@@ -1,0 +1,233 @@
+[
+  {
+    "id": "00dbd718-93d0-436a-85b2-df82f82ef7e0",
+    "title": "Healthy Eating Special Issue",
+    "source_updated_at": "2026-09-25 09:12:19.21466+00",
+    "body_sha256": "860762e611e1df4f91022c6929b88264bf2a202bdcb262edfffd539aca60b1fa",
+    "checked_date": "2026-11-11",
+    "status": "CHECKED",
+    "content_verdict": "use",
+    "full_body_read": true,
+    "primary_sources": [
+      {
+        "url": "https://newsinhealth.nih.gov/2019/11/healthy-eating-special-issue",
+        "supports": "특집 읽기 권유와 일반적 건강 식사 설명의 원문을 직접 대조했다."
+      }
+    ],
+    "open_questions": [
+      "특집 발간 시점은 2019년이며 현재 새로 발간한 특집이라는 주장으로 재저작하지 않는다."
+    ],
+    "scope": "원문과 안내 목적 확인이며 모든 영양학 주장에 대한 개별 임상 재심사는 아니다."
+  },
+  {
+    "id": "1092fc3f-0e9e-465f-94a7-a846a6f3c204",
+    "title": "Chew on This",
+    "source_updated_at": "2026-09-25 09:12:21.399824+00",
+    "body_sha256": "612792ad79b9ad87cf462bb7d80d598d3727f35e5d7dd991a35183e4a6fe5595",
+    "checked_date": "2026-11-11",
+    "status": "CHECKED",
+    "content_verdict": "reject",
+    "full_body_read": true,
+    "primary_sources": [
+      {
+        "url": "https://www.cdc.gov/oral-health/prevention/about-fluoride.html",
+        "supports": "세 살 미만의 불소치약 양은 쌀알 크기, 세 살부터 여섯 살까지는 완두콩 크기로 구별한다."
+      },
+      {
+        "url": "https://www.hrsa.gov/oral-health/young-children",
+        "supports": "첫 치아부터 닦기와 세 살 미만 쌀알 크기 지침을 확인했다."
+      }
+    ],
+    "open_questions": [],
+    "scope": "두 살부터 완두콩 크기를 권하는 본문의 구체적 권고가 현재 연령별 용량과 다름을 확인했다."
+  },
+  {
+    "id": "11e2f3db-5460-4e06-8f8c-88311c898d96",
+    "title": "What Can You Do About Headache Pain?",
+    "source_updated_at": "2026-09-25 09:12:22.022301+00",
+    "body_sha256": "cb5ae663472fcaacf2fe822815873ada1c99a5b3d6288adf36ca66ff2ee94f3e",
+    "checked_date": "2026-11-11",
+    "status": "CHECKED",
+    "content_verdict": "use",
+    "full_body_read": true,
+    "primary_sources": [
+      {
+        "url": "https://newsinhealth.nih.gov/2025/09/tension-headaches-migraine-more",
+        "supports": "두통 기록과 갑작스러운 심한 두통 및 동반 증상에 대한 진료 경고를 최신 NIH 설명과 대조했다."
+      },
+      {
+        "url": "https://medlineplus.gov/ency/patientinstructions/000424.htm",
+        "supports": "갑작스럽고 심한 두통 및 발열·목 경직 등 위험 신호에 대한 긴급 진료 안내를 확인했다."
+      }
+    ],
+    "open_questions": [],
+    "scope": "본문의 핵심 기록·진료 안내와 설명문의 자족성을 확인했다."
+  },
+  {
+    "id": "18d6fafe-3768-448b-a132-a37e6f4022a9",
+    "title": "Food Safety Tips",
+    "source_updated_at": "2026-09-25 09:12:22.448088+00",
+    "body_sha256": "6dd8b8f816d7dee8207e15e2744396742e0122d9a657111d4507316ba4b0c851",
+    "checked_date": "2026-11-11",
+    "status": "CHECKED",
+    "content_verdict": "use",
+    "full_body_read": true,
+    "primary_sources": [
+      {
+        "url": "https://www.fda.gov/food/people-risk-foodborne-illness/tips-chill-food-food-safety-moms-be",
+        "supports": "clean/separate/cook/chill의 원칙과 두 시간 안의 냉장 지침을 대조했다."
+      },
+      {
+        "url": "https://www.fda.gov/media/115208/download",
+        "supports": "식사 준비 시 분리·안전 가열·남은 음식 냉장이라는 핵심 절차를 확인했다."
+      }
+    ],
+    "open_questions": [],
+    "scope": "본문의 식품 안전 핵심 구조를 확인했으며 특정 온도 수치나 조리법을 새로 추가하지 않았다."
+  },
+  {
+    "id": "1d34b1fa-5f27-461e-b707-3fdc5d6cafdb",
+    "title": "Preventing Shingles",
+    "source_updated_at": "2026-09-25 09:12:23.359997+00",
+    "body_sha256": "23ad8f79faf124b11aa3c2fde0a6ed35456cd6615607d1865ae332043f274a5b",
+    "checked_date": "2026-11-11",
+    "status": "UNKNOWN",
+    "content_verdict": null,
+    "full_body_read": true,
+    "primary_sources": [
+      {
+        "url": "https://www.cdc.gov/shingles/hcp/vaccine-considerations/",
+        "supports": "Zostavax의 미국 내 이용은 2020년 11월 18일부터 중단되었음을 확인했다."
+      },
+      {
+        "url": "https://www.fda.gov/vaccines-blood-biologics/vaccines/zostavax-herpes-zoster-vaccine-questions-and-answers",
+        "supports": "FDA는 Zostavax를 FDA licensed vaccine으로 설명하므로 판매 중단과 승인 취소를 동일시할 수 없다."
+      }
+    ],
+    "open_questions": [
+      "본문의 두 백신 FDA 승인이라는 표현과 현재 접종 가능성 사이를 구별하는 게시 맥락이 해소되지 않았다."
+    ],
+    "scope": "이용 불가를 승인 취소로 바꾸어 obsolete-fact를 확정하지 않고 판정을 생략한다."
+  },
+  {
+    "id": "25453181-71b6-453e-bf3d-6ccdb9391bad",
+    "title": "Tired or Wired?",
+    "source_updated_at": "2026-09-25 09:12:24.774916+00",
+    "body_sha256": "3356c41c5eb86c5da747d4032e5411a773cfce1bf53b0adc50a7036e103c0f50",
+    "checked_date": "2026-11-11",
+    "status": "UNKNOWN",
+    "content_verdict": null,
+    "full_body_read": true,
+    "primary_sources": [
+      {
+        "url": "https://www.fda.gov/consumers/consumer-updates/spilling-beans-how-much-caffeine-too-much",
+        "supports": "임신·임신 계획·수유 중에는 의료진과 카페인 제한량을 상의하도록 안내한다."
+      },
+      {
+        "url": "https://ods.od.nih.gov/factsheets/Pregnancy-HealthProfessional/",
+        "supports": "임신 중 하루 200mg 이하의 적정 섭취에 관한 ACOG 설명을 소개한다."
+      }
+    ],
+    "open_questions": [
+      "본문의 임신·수유 중 회피 권고가 현재의 제한량 상담과 어떤 범위에서 일치하는지 미해소다.",
+      "카페인 적응을 아데노신 증가로 설명한 기전의 정확성과 본문에 끼어든 genes 용어 풀이를 별도로 검토해야 한다."
+    ],
+    "scope": "부분적으로 확인한 카페인 안전 자료만으로 본문 전체의 의료 적합성을 추정하지 않는다."
+  },
+  {
+    "id": "366c2fc3-a70d-44e5-bc7b-e53aadfd11c2",
+    "title": "Highly Processed Foods Linked to Weight Gain",
+    "source_updated_at": "2026-09-25 09:12:27.245212+00",
+    "body_sha256": "70acab4f964f1ea3febffdb410e516ad0aa742657ac173019220c22809b982db",
+    "checked_date": "2026-11-11",
+    "status": "CHECKED",
+    "content_verdict": "use",
+    "full_body_read": true,
+    "primary_sources": [
+      {
+        "url": "https://www.nih.gov/news-events/news-releases/nih-study-finds-heavily-processed-foods-cause-overeating-and-weight-gain",
+        "supports": "20명 성인 입원 교차 식이 연구의 설계와 두 식단 각 2주 및 체중 결과를 확인했다."
+      },
+      {
+        "url": "https://pubmed.ncbi.nlm.nih.gov/31105044/",
+        "supports": "2019년 원 연구의 표본·섭취량과 약 0.9kg 증가 및 감소 결과를 확인했다."
+      }
+    ],
+    "open_questions": [],
+    "scope": "특정 연구 결과의 보도이며 모든 가공식품이나 모든 사람에 대한 결과로 확대하지 않았다."
+  },
+  {
+    "id": "37c3887c-5f42-42ca-a10b-2e47dbede888",
+    "title": "Shape Your Family’s Habits",
+    "source_updated_at": "2026-09-25 09:12:27.870393+00",
+    "body_sha256": "21d89a54bc4f180ff41075956d875c4efddd67f4f025b40fe9ba945faf102b67",
+    "checked_date": "2026-11-11",
+    "status": "UNKNOWN",
+    "content_verdict": null,
+    "full_body_read": true,
+    "primary_sources": [
+      {
+        "url": "https://www.aap.org/en/patient-care/media-and-children/center-of-excellence-on-social-media-and-youth-mental-health/qa-portal/qa-portal-library/qa-portal-library-questions/screen-time-guidelines",
+        "supports": "화면 이용은 시간뿐 아니라 연령·활동·상호작용의 질과 가족 상황을 고려하도록 설명한다."
+      },
+      {
+        "url": "https://publications.aap.org/pediatrics/article-pdf/doi/10.1542/peds.2025-075320/1907776/pediatrics.2025075320.pdf",
+        "supports": "최신 정책은 유아와 학령기 아동·청소년을 나누고 가족 상황에 따른 시간 경계 설정을 다룬다."
+      }
+    ],
+    "open_questions": [
+      "본문의 아동 전반에 대한 하루 한두 시간 제한과 현재의 연령·상황별 권고 간 적용 범위가 미해소다.",
+      "부모·자녀 체중 감량 연구의 십 년 결과를 원 연구까지 추적해 확인하지 않았다."
+    ],
+    "scope": "유익한 가족 습관 논지만으로 옛 권고와 수치를 모두 현재 유효하다고 인정하지 않는다."
+  },
+  {
+    "id": "383878ae-bdec-4d19-8a01-113164486bc7",
+    "title": "Communicating Clearly While Wearing a Face Covering",
+    "source_updated_at": "2026-09-25 09:12:27.892473+00",
+    "body_sha256": "16002d9130ac19de4aefa8b18b58aa44c48100b343063d2a31e189465768500d",
+    "checked_date": "2026-11-11",
+    "status": "UNKNOWN",
+    "content_verdict": null,
+    "full_body_read": true,
+    "primary_sources": [
+      {
+        "url": "https://www.nidcd.nih.gov/about/nidcd-director-message/cloth-face-coverings-and-distancing-pose-communication-challenges-many/improving-communication-when-wearing-face-covering-text-version",
+        "supports": "입 모양·음량·배경 소음·문자 소통 등 의사소통 요령은 NIDCD 안내와 맞는다."
+      },
+      {
+        "url": "https://www.cdc.gov/respiratory-viruses/prevention/masks.html",
+        "supports": "현재 CDC는 마스크를 호흡기 감염 예방의 추가 전략으로 설명한다."
+      }
+    ],
+    "open_questions": [
+      "본문 첫 문장의 right now와 now more than ever라는 팬데믹 시기 현재형을 현재 독자에게 어떻게 제시할지 미해소다.",
+      "투명 face covering을 천 마스크 대신 권하는 문장이 현재 상황별 방역 성능까지 보장하는 것으로 읽히지 않도록 검토가 필요하다."
+    ],
+    "scope": "소통 요령의 일치만으로 현재 방역 정책의 적합성까지 추정하지 않는다."
+  },
+  {
+    "id": "3bff41ac-80e3-47d7-9d0f-ff4b7797f8e1",
+    "title": "Mindfulness Matters",
+    "source_updated_at": "2026-09-25 09:12:28.168238+00",
+    "body_sha256": "d8010e213b58c09816d0b80ff18442994813e59afb2b7e29ebf70b84bc222dc3",
+    "checked_date": "2026-11-11",
+    "status": "CHECKED",
+    "content_verdict": "use",
+    "full_body_read": true,
+    "primary_sources": [
+      {
+        "url": "https://www.nccih.nih.gov/health/meditation-and-mindfulness-effectiveness-and-safety",
+        "supports": "마음챙김의 정의와 불안·우울 등 일부 효용 가능성 및 연구 한계를 확인했다."
+      },
+      {
+        "url": "https://health.nih.gov/health-topics-a-z/mindfulness",
+        "supports": "일상 활동에 마음챙김을 적용하는 설명을 NIH 안내와 대조했다."
+      }
+    ],
+    "open_questions": [
+      "NCCIH는 연구의 질·안전성·장기 효과에 한계가 있음을 명시하므로 개별 연구 사례를 확정 치료 효과로 확대하면 안 된다."
+    ],
+    "scope": "본문의 may 및 studies suggest라는 신중한 가능성 설명을 수용하며 치료 보장으로 판정하지 않는다."
+  }
+]

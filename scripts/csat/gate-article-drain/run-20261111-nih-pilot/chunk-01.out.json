@@ -1,0 +1,157 @@
+[
+  {
+    "id": "3c71db92-797d-4246-b7ff-c852c1835c43",
+    "source_updated_at": "2026-09-25 09:12:28.191933+00",
+    "body_sha256": "e78703c748d376c96f42c19b6b5b23642f5563077deba2002cfee4276f9ce917",
+    "kind": "content",
+    "basis": "full",
+    "criteria_version": 6,
+    "verdict": "reject",
+    "genre": "obsolete-fact",
+    "uses": [],
+    "why": "마지막 문단이 산불 연기 노출에 수술용 마스크를 권하지만 CDC의 현행 산불 지침은 수술용 마스크로 보호되지 않는다고 명시하므로 그대로 게시할 수 없다."
+  },
+  {
+    "id": "4799d951-f615-440a-a48a-fe6e410af037",
+    "source_updated_at": "2026-09-25 09:12:29.413215+00",
+    "body_sha256": "b1fe13d78f43e0db6f40119ec436982cea9af14dd085e6b487316bbeb2081637",
+    "kind": "content",
+    "basis": "full",
+    "criteria_version": 6,
+    "verdict": "use",
+    "genre": "health",
+    "uses": [
+      "argument",
+      "structured",
+      "factual",
+      "vocab"
+    ],
+    "why": "납의 유입 경로를 페인트·수도관·도자기·장난감으로 나누고 아동과 성인의 피해 및 주택 검사 문의로 연결해 노출 예방이라는 목적이 자족적으로 선다."
+  },
+  {
+    "id": "48855425-2527-43b9-a8ed-5439c16e6e86",
+    "source_updated_at": "2026-09-25 09:12:29.457259+00",
+    "body_sha256": "33a731e142ba6f66ccfcfac4e566e1e4b1d3d5041ebd26ef039b4c982ec8338b",
+    "kind": "content",
+    "basis": "full",
+    "criteria_version": 6,
+    "verdict": "use",
+    "genre": "technology",
+    "uses": [
+      "argument",
+      "structured",
+      "factual",
+      "vocab"
+    ],
+    "why": "부모가 실제 기기 사용량을 잘 모른다는 연구와 수면 영향·교육적 이점을 대조한 뒤 공동 시청과 가정 규칙으로 균형을 찾자는 주장을 완성한다."
+  },
+  {
+    "id": "4d7ed6e2-7996-4cbb-9470-fbb29c25cca4",
+    "source_updated_at": "2026-09-25 09:12:30.074235+00",
+    "body_sha256": "fe966d554a8d0cc8776aec791344ad0d049c2eff029e915b99f253562b1da7f8",
+    "kind": "content",
+    "basis": "full",
+    "criteria_version": 6,
+    "verdict": "reject",
+    "genre": "obsolete-fact",
+    "uses": [],
+    "why": "둘째 문단은 차단되는 통증 신호가 뇌에서 몸으로 간다고 설명하지만 현행 NIDA의 몸에서 뇌로 향하는 신호 설명과 반대여서 약물 작용을 오학습시킨다."
+  },
+  {
+    "id": "4d93a0ca-7915-44be-a1a3-29f30fd092f8",
+    "source_updated_at": "2026-09-25 09:12:30.106646+00",
+    "body_sha256": "675639677f73f5136f7264ba571e2b50c29274b117a4dd4eed37f2f50a9e003a",
+    "kind": "content",
+    "basis": "full",
+    "criteria_version": 6,
+    "verdict": "use",
+    "genre": "health",
+    "uses": [
+      "argument",
+      "structured",
+      "factual",
+      "vocab"
+    ],
+    "why": "잔잔한 여름 소리와 공연·불꽃놀이·정원 장비의 큰 소음을 대비하고 거리 확보·음량 감소·귀마개 사용으로 이어져 청력 보호 권유가 독립적으로 성립한다."
+  },
+  {
+    "id": "4ddf701f-5c99-45e0-b636-b204f97bb7c2",
+    "source_updated_at": "2026-09-25 09:12:30.136233+00",
+    "body_sha256": "7efb1aa3ab41203cd45fdbf4f89319db647707612cb1e619533febff911f33b8",
+    "kind": "content",
+    "basis": "full",
+    "criteria_version": 6,
+    "verdict": "use",
+    "genre": "health",
+    "uses": [
+      "argument",
+      "structured",
+      "factual",
+      "vocab"
+    ],
+    "why": "이갈이의 증상과 경미한 경우·심한 경우의 차이를 설명하고 원인 불확실성을 밝힌 뒤 의료진 상담과 정기 치과 검진을 권해 하나의 안내문으로 선다."
+  },
+  {
+    "id": "4e0f0a0e-4641-40a4-9648-44ed2eba3583",
+    "source_updated_at": "2026-09-25 09:12:30.161055+00",
+    "body_sha256": "7e2e58018fb1f3a5d465df4e1aa4d0502d03e64bc394d6eff6fcfa445437fa92",
+    "kind": "content",
+    "basis": "full",
+    "criteria_version": 6,
+    "verdict": "reject",
+    "genre": "obsolete-fact",
+    "uses": [],
+    "why": "여섯째 문단이 일란성 쌍둥이는 항상 같은 성별이라고 단정하지만 NHGRI의 현행 정의는 거의 항상으로 예외를 인정하므로 이 본문 그대로는 과학적 사실을 잘못 가르친다."
+  },
+  {
+    "id": "4f9b6e67-a401-4545-a042-2f1e0b9936cc",
+    "source_updated_at": "2026-09-25 09:12:30.248238+00",
+    "body_sha256": "2d3dbd927992703bbae20b4bb2ba9fc202e1e1f5547d1292837d8c99b751cddb",
+    "kind": "content",
+    "basis": "full",
+    "criteria_version": 6,
+    "verdict": "use",
+    "genre": "sports",
+    "uses": [
+      "argument",
+      "structured",
+      "factual",
+      "vocab"
+    ],
+    "why": "성장 중인 조직 때문에 어린 선수가 부상에 취약하다는 이유를 제시하고 보호 장비·준비운동·수분 공급으로 대응시켜 운동 안전 권유가 한 편 안에서 이어진다."
+  },
+  {
+    "id": "52c8fee2-7185-42a2-b790-247a09ae0660",
+    "source_updated_at": "2026-09-25 08:53:33.439488+00",
+    "body_sha256": "e500f4d404800571a2d8c25cc0737e40e6d4b1e14fcc6b198ec755d9f028f321",
+    "kind": "content",
+    "basis": "full",
+    "criteria_version": 6,
+    "verdict": "use",
+    "genre": "health",
+    "uses": [
+      "argument",
+      "structured",
+      "factual",
+      "vocab"
+    ],
+    "why": "발의 마모와 질환 위험을 제시한 뒤 걷기·이상 징후 확인·위생·잘 맞는 신발로 연결하고 무감각이나 심한 통증에는 진료를 권해 관리 목적이 분명하다."
+  },
+  {
+    "id": "546afb06-3d6b-40eb-875c-e512be33f8a9",
+    "source_updated_at": "2026-09-25 09:12:30.648212+00",
+    "body_sha256": "7505a06f359f871b8b6840b91e1f2f17f183676833fced71183dbc33ffb59e8e",
+    "kind": "content",
+    "basis": "full",
+    "criteria_version": 6,
+    "verdict": "use",
+    "genre": "health",
+    "uses": [
+      "argument",
+      "structured",
+      "factual",
+      "vocab"
+    ],
+    "why": "결막염의 원인·증상과 신생아의 긴급 진료 필요를 구별하고 자연 회복에도 치료가 필요할 수 있음을 밝힌 뒤 손 위생·물품 공유 금지로 예방 목적을 완성한다."
+  }
+]
