@@ -19,3 +19,12 @@ Claude(서브에이전트, 웹 대조)와 Codex(gpt-6.1, 독립, 원본 [JSON](.
 - RLS(일반 사용자): 원천 도서 published · copyright_safe 일 때만 — 비공개 4권 파생 152개 안 보임(재시험 안 함).
 - 서버 권한 경로 1곳 노출 → 수정(`api/vocab/[setId]/spread` — 원천 비공개면 404, fail-closed · main b0656f35d).
 - 학습자 실행 SECURITY DEFINER 함수: 원천 필터 있음(deliver_chapter_vocab · enroll · recommend · subscribe_article 등). commit_chapter_vocab 세트 id 조회만 필터 없음(내용은 deliver 가 막음) — 이중 방어 마이그레이션은 선택 제안.
+
+## 적용 기록 (2026-11-12 · 사용자 승인 「일치 위험 5권」 · 「비공개 도서 것 모두 false」)
+
+- ① 도서 5권 published→ready: Short Fiction(Bunin) · Heidi · Cornelli · Dr. Mabuse · Arsène Lupin (RETURNING 5행 · 학습자 사본 0). Pinocchio · Twenty Years After 는 충돌 판정이라 **공개 유지**(사용자 선택).
+- ② 파생 공용 단어장 is_published true→false **242행** = 앞선 4권 152 + 이번 5권 90. 적용 후 9권의 library_book 세트 전체 242개가 모두 false(적용 전 전부 true 였음 — 조건 되돌리기가 정확히 같은 행).
+- 되돌리기:
+  - 도서: `UPDATE library_books SET status='published' WHERE id IN ('af9a93ce-928c-41bb-ab64-9f0ab22473a3','f7c5e965-311c-4459-b5c9-d5b630a46b09','c91e577b-c1fa-4a8f-b25c-34e274237463','ed25f0d5-9fe1-4b6a-b043-9567416dbfe3','4d3d763a-dafe-4f7d-bd18-29769f086447');` (published 전환 시 트리거가 단어장 게시를 다시 부른다)
+  - 단어장: `UPDATE shared_word_sets SET is_published=true WHERE category='library_book' AND curation_query->>'book_id' IN (위 9권 id);`
+- 삭제 0 · 학습자 데이터 무변경.
